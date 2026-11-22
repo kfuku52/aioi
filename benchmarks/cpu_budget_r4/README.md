@@ -62,6 +62,8 @@ The [large-family pruning comparison](../../docs/validation/r4-pruning-kernels-2
 
 Kew Tree of Life release 4.0 provides an aligned nuclear coding locus and its gene tree. The registered control uses locus 4471 (D2HGDH), the first numeric locus in that release. Among 16,594 deposited sequences, 11,526 met the coverage, codon and tree-label criteria. A fixed hash order selects 10,000 species. GTR+R4 and LG+R4 use the same specimens, 1,416 nucleotide columns and their 472 translated amino acid columns, and the same induced tree and starting branch lengths. RF measures movement from the published tree. [Kew release](https://sftp.kew.org/pub/treeoflife/releases/4.0/) · [Suite, selection and checksums](kew_4471_suite.json)
 
+The held-out TL17 locus (4691) provides a shorter regression benchmark with 552 nucleotide or 184 amino acid columns and the same 10,000-tip sample size. The next locus in release order, PUR2 (4527), had 628 eligible species. TL17 had 15,344. Selection used deposited order and input eligibility. Its protocol pairs GTR+R4 and LG+R4 at 15 and 120 search CPU seconds. To prepare TL17, add `--locus 4691` to the preparation command below and use a fresh directory for the inputs. [Held-out protocol, source hashes and exclusions](kew_4691_suite.json)
+
 Run the following from the repository root with DendroPy 5.1.3. The preparation checks the two deposited files, the selected label map and every generated inference input against the recorded SHA-256. Each directory must be new except the download cache.
 
 ```sh

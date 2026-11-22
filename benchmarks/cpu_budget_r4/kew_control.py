@@ -112,9 +112,10 @@ def root_sample(tree, aliases):
 
 
 def prepare(suite, sources, destination):
-    tree = dendropy.Tree.get(path=str(sources["4471.tree"]), schema="newick",
+    locus = suite["locus_id"]
+    tree = dendropy.Tree.get(path=str(sources[f"{locus}.tree"]), schema="newick",
                              preserve_underscores=True, rooting="force-rooted")
-    records = read_records(sources["4471.dna.aln.fasta"], suite["rank_prefix"])
+    records = read_records(sources[f"{locus}.dna.aln.fasta"], suite["rank_prefix"])
     tips = sum(1 for _ in tree.leaf_node_iter())
     sample, eligible, exclusions = select_records(records, tree, suite)
     aliases = {label: f"k{i:05d}" for i, label in enumerate(sample)}
@@ -159,12 +160,14 @@ def prepare(suite, sources, destination):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--locus", choices=("4471", "4691"), default="4471",
+                        help="Registered Kew release 4.0 coding locus (default 4471)")
     parser.add_argument("--directory", type=Path, required=True, help="New output directory")
     parser.add_argument("--source-cache", type=Path, required=True, help="Cache for the two Kew files")
     args = parser.parse_args()
     if args.directory.exists():
         parser.error("Choose a new output directory")
-    suite = json.loads(Path(__file__).with_name("kew_4471_suite.json").read_text())
+    suite = json.loads(Path(__file__).with_name(f"kew_{args.locus}_suite.json").read_text())
     args.source_cache.mkdir(parents=True, exist_ok=True)
     sources = {source["file"]: fetch(source, args.source_cache) for source in suite["sources"]}
     args.directory.parent.mkdir(parents=True, exist_ok=True)

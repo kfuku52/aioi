@@ -1,3 +1,7 @@
+## Held-out empirical 10,000-tip FreeRate input (2026-11-23)
+
+The CPU-budget benchmark now rebuilds Kew release 4.0 locus 4691 (TL17) with `kew_control.py --locus 4691`. The deposited alignment and tree yielded 15,344 eligible species. The registered 10,000-species sample has 552 nucleotide or 184 amino acid sites. A fresh build of each registered locus reproduced its label map, both alignments, both gene/species tree pairs, and both mappings byte for byte. The comparison measures sequence-only searches against a shared empirical starting topology. [Protocol and reproduction command](../benchmarks/cpu_budget_r4/README.md#empirical-10000-species-sequence-only-control)
+
 ## Cross-engine checks of 10,000-tip fitted states (2026-11-23)
 
 On two families, aioi and IQ-TREE 3.1.4 evaluated ten fixed GTR+R4 or LG+R4 tree/model combinations. The largest absolute difference in total sequence log likelihood was 0.000045. Crossing the fitted GTR models with both sets of branch lengths quantified the contributions to the short-search gain. The archived states cover fixed-state scoring and do not establish search convergence. [Fitted trees, model parameters and independent replay](validation/fixed-r4-iqtree-20261123/README.md)

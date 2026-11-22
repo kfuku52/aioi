@@ -1,0 +1,127 @@
+{
+  "name": "Kew 4.0 locus 4691 held-out paired sequence-only control",
+  "locus_id": "4691",
+  "release": "https://sftp.kew.org/pub/treeoflife/releases/4.0/",
+  "sources": [
+    {
+      "file": "4691.dna.aln.fasta",
+      "source": "https://sftp.kew.org/pub/treeoflife/releases/4.0/fasta/alignments/4691.dna.aln.fasta",
+      "bytes": 10495597,
+      "sha256": "56482286fa41ff6ee0a271951faf9d30ce85bcc8602d01f7eb14eedf3eff1f8d"
+    },
+    {
+      "file": "4691.tree",
+      "source": "https://sftp.kew.org/pub/treeoflife/releases/4.0/tree/gene/4691.tree",
+      "bytes": 1258977,
+      "sha256": "3496192a3e2d02a71ab47505a593efc63c0bde8b560e193587b8cb61985f5c43"
+    }
+  ],
+  "taxa": 10000,
+  "minimum_called_codons": 92,
+  "rank_prefix": "kew-4.0-4691-v1|",
+  "expected": {
+    "locus": "4691 TL17",
+    "records": 16292,
+    "unique_species": 16292,
+    "tree_tips": 16292,
+    "eligible": 15344,
+    "excluded": {
+      "partial_gap": 253,
+      "unmatched_tree": 244,
+      "stop": 448,
+      "coverage": 3
+    },
+    "tips": 10000,
+    "dna_columns": 552,
+    "protein_columns": 184,
+    "label_map_sha256": "dd3aa22f937c2581c2b00f97e257c1b8f857b2ac6690773582543dde6e3583e4",
+    "inputs": {
+      "dna": {
+        "alignment.fa": "365103e38c0886eddff5ddd549b25a9eee282680ad2fa430bd5601d1648844d5",
+        "gene.nwk": "164533d3e65160dd7455ece4a68d5c6bb47640c8d43a2d943f580618ca85f662",
+        "species.nwk": "164533d3e65160dd7455ece4a68d5c6bb47640c8d43a2d943f580618ca85f662",
+        "mapping.tsv": "ef949059ff0a2651748851cb57a3292854c8f46dbf845db9b16c9a75cc29b952"
+      },
+      "aa": {
+        "alignment.fa": "e2e5c73d6ed494a08d45675d2d5dbd733aca848fbd47e5e30344407c344b63d0",
+        "gene.nwk": "164533d3e65160dd7455ece4a68d5c6bb47640c8d43a2d943f580618ca85f662",
+        "species.nwk": "164533d3e65160dd7455ece4a68d5c6bb47640c8d43a2d943f580618ca85f662",
+        "mapping.tsv": "ef949059ff0a2651748851cb57a3292854c8f46dbf845db9b16c9a75cc29b952"
+      }
+    }
+  },
+  "selection": {
+    "candidate_loci": [
+      "4527",
+      "4691",
+      "4724",
+      "4744"
+    ],
+    "rule": "Take the first candidate in numeric order with 10,000 eligible species and a binary induced tree. Apply the same filters as 4471 with at least half the deposited codons called. Stop after the first qualifying locus.",
+    "assessed": [
+      {
+        "locus_id": "4527",
+        "gene": "PUR2",
+        "records": 19520,
+        "dna_columns": 1299,
+        "sources": [
+          {
+            "file": "4527.dna.aln.fasta",
+            "source": "https://sftp.kew.org/pub/treeoflife/releases/4.0/fasta/alignments/4527.dna.aln.fasta",
+            "bytes": 27155695,
+            "sha256": "95fae64ec5dc051b3a24490811ed32621a5708e737ba529d4c0830c4ca062e0c"
+          },
+          {
+            "file": "4527.tree",
+            "source": "https://sftp.kew.org/pub/treeoflife/releases/4.0/tree/gene/4527.tree",
+            "bytes": 1510395,
+            "sha256": "cc95ca1657cf385a55d5cc233d4efb69c2b01de7a345f0126524fbb463a69603"
+          }
+        ],
+        "outcome": "insufficient eligible species",
+        "minimum_called_codons": 217,
+        "eligible": 628,
+        "excluded": {
+          "partial_gap": 18861,
+          "stop": 26,
+          "unmatched_tree": 5
+        }
+      },
+      {
+        "locus_id": "4691",
+        "gene": "TL17",
+        "outcome": "selected"
+      }
+    ]
+  },
+  "comparisons": [
+    {
+      "mode": "default sequence-only",
+      "models": [
+        "GTR+R4",
+        "LG+R4"
+      ],
+      "threads": 1,
+      "spr_radius": 4,
+      "search_cpu_seconds": [
+        15,
+        120
+      ],
+      "arms": [
+        "899a80c8",
+        "fa77fc78",
+        "GTR sister-pair start with grid off",
+        "grid before the initial branch sweeps",
+        "grid between the two initial sweeps",
+        "grid after the initial sweeps"
+      ],
+      "short_repeat": [
+        "grid off",
+        "grid before the initial sweeps"
+      ],
+      "primary_fits": 24,
+      "additional_fits": 4
+    }
+  ],
+  "rf_reference": "published gene topology restricted to the sampled species"
+}

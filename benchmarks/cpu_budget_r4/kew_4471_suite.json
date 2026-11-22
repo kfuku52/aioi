@@ -1,5 +1,6 @@
 {
   "name": "Kew 4.0 locus 4471 paired sequence-only control",
+  "locus_id": "4471",
   "release": "https://sftp.kew.org/pub/treeoflife/releases/4.0/",
   "sources": [
     {
