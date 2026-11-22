@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/smirarab/1kp/ade5a701c0faffae45c43c884635ff03ea3ecfba/alignments/alignments-FAA-masked.tar.bz",
+    "git_blob": "4591a45eba23ca693dc0b54b89353fca6b27afb9",
+    "bytes": 26688143,
+    "sha256": "1f2c6c123643f9238bfa26c199f44233320ab3673e90ded4d014360f211ebb08"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/smirarab/1kp/ade5a701c0faffae45c43c884635ff03ea3ecfba/alignments/alignments-C12-masked.tar.bz",
+    "git_blob": "da3ef931895059294750d8ebf4839fd5965df61b",
+    "bytes": 32879141,
+    "sha256": "1b81f44c3afb21705f67888f195bbf233aa4ac7d95ec3e79137316388b3ad599"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/smirarab/1kp/ade5a701c0faffae45c43c884635ff03ea3ecfba/genetrees/Best.FAA.tre",
+    "git_blob": "be9c46b858a9f4ee98ea9836ae3569366ecd362f",
+    "bytes": 20226998,
+    "sha256": "54e38226e129509347b4a511e8c2fb4408f96ecd526c909181036c8e93974033"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/smirarab/1kp/ade5a701c0faffae45c43c884635ff03ea3ecfba/genetrees/Best.FNA2AA-C12.tre",
+    "git_blob": "19c8f895885cc8bd05798658454ff4e2570f9b07",
+    "bytes": 20224816,
+    "sha256": "dc2377fe9d3c3ca7f75a0e8ee34ccaea674c3af5c7726cb9e64d8bd7e433cb82"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/smirarab/1kp/ade5a701c0faffae45c43c884635ff03ea3ecfba/genetrees/order.txt",
+    "git_blob": "458cd3d44bbbd87c98d6e6cc7eb391360b779d25",
+    "bytes": 2060,
+    "sha256": "bab50bf24f27c94269df2ad2fb93b552064d94bcaedd8d1ed78c54208d01335f"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/smirarab/1kp/ade5a701c0faffae45c43c884635ff03ea3ecfba/speciestrees/trees/astral_trees_33_percent-FAA/estimated_species_tree.tree",
+    "git_blob": "ea55467484c82c5f22627117a8aa7431b812818a",
+    "bytes": 31016,
+    "sha256": "445c788f62f2820fe1398050dec7b1e4c8685a7371aee1be2477fa849b71e387"
+  }
+]

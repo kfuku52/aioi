@@ -52,6 +52,7 @@ struct SearchModel {
     const LocalMscGuide* local_msc=nullptr;
     std::optional<double> eta_hint;
     double eta_precision=0,eta_center=0;
+    bool probe_distant_tips=false;
 };
 double eta_regularization(double eta,double linear,double precision=0,double center=0);
 JointScore score_tree(const Tree&,SequenceLikelihood&,const ReconciliationBackend*,double eta,double eta_penalty=0,double precision=0,double center=0);

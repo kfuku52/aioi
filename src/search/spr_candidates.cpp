@@ -1,10 +1,60 @@
 #include "aioi/search.hpp"
+#include "aioi/detail/cpu_budget.hpp"
+#include "aioi/detail/tip_spr.hpp"
+#include <bit>
+#include <numeric>
 #include "aioi/error.hpp"
 #include "aioi/timing.hpp"
 #include <algorithm>
 #include <limits>
 
 namespace aioi {
+std::vector<detail::TipSprProposal> detail::propose_tip_spr(const Tree& tree,const Patterns& patterns) {
+    std::vector<NodeId> tips;
+    tips.reserve(patterns.taxa.size());
+    for(NodeId id=0;id<tree.nodes.size();++id) if(tree.nodes[id].leaf()) tips.push_back(id);
+    std::sort(tips.begin(),tips.end(),[&](NodeId a,NodeId b){return tree.nodes[a].label<tree.nodes[b].label;});
+    if(tips.size()!=patterns.taxa.size()) invalid("SPR probe requires the complete alignment");
+    for(std::size_t i=0;i<tips.size();++i)
+        if(tree.nodes[tips[i]].label!=patterns.taxa[i]) invalid("SPR probe tip and alignment labels differ");
+
+    std::vector<std::size_t> rank(tips.size());
+    std::iota(rank.begin(),rank.end(),0);
+    const auto count=std::min<std::size_t>(4,rank.size());
+    std::partial_sort(rank.begin(),rank.begin()+count,rank.end(),[&](auto a,auto b) {
+        auto x=tree.nodes[tips[a]].length.value_or(0),y=tree.nodes[tips[b]].length.value_or(0);
+        return x!=y?x>y:a<b;
+    });
+    struct Counts {double overlap=0,differences=0;};
+    std::vector<Counts> counts(tips.size());
+    const double sites=std::accumulate(patterns.weights.begin(),patterns.weights.end(),0.);
+    std::vector<TipSprProposal> proposals;
+    for(std::size_t q=0;q<count;++q) {
+        const auto query=rank[q];
+        std::fill(counts.begin(),counts.end(),Counts{});
+        for(std::size_t site=0;site<patterns.masks.size();++site) {
+            if(site%32==0 && CpuBudget::expired()) return proposals;
+            const auto& masks=patterns.masks[site];
+            if(!std::has_single_bit(masks[query])) continue;
+            const auto weight=patterns.weights[site];
+            for(std::size_t j=0;j<tips.size();++j) {
+                if(!std::has_single_bit(masks[j])) continue;
+                counts[j].overlap+=weight;
+                if(masks[query]!=masks[j]) counts[j].differences+=weight;
+            }
+        }
+        double best=std::numeric_limits<double>::infinity();
+        std::size_t nearest=query;
+        for(std::size_t j=0;j<tips.size();++j) {
+            if(j==query || counts[j].overlap==0 || counts[j].overlap*2<sites) continue;
+            const double distance=counts[j].differences/counts[j].overlap;
+            if(distance<best) {best=distance;nearest=j;}
+        }
+        if(nearest!=query) proposals.push_back({{tips[query],tips[nearest]},best*.5});
+    }
+    return proposals;
+}
+
 void apply_spr(Tree& tree,SprMove move) {
     const auto u=move.pruned,w=move.target;
     if(u>=tree.nodes.size()||w>=tree.nodes.size()||u==tree.root||!tree.nodes[u].parent) invalid("Invalid SPR move");

@@ -8,6 +8,7 @@
 #include "aioi/memory.hpp"
 #include "aioi/optimize.hpp"
 #include "aioi/detail/candidate_selection.hpp"
+#include "aioi/detail/tip_spr.hpp"
 #include <algorithm>
 #include <cmath>
 #include <set>
@@ -341,6 +342,30 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         trace("parameters");return true;
     };
     if(!all_branches(2)) return result;
+    if(model.probe_distant_tips && options.optimize_branches && options.topology_moves=="spr" &&
+       options.spr_radius==0 && result.evaluations<options.max_evaluations && !MemoryBudget::current()) {
+        ProgressPhase phase("tip_spr_probe");
+        const auto proposals=detail::propose_tip_spr(result.tree,seq.compressed_patterns());
+        for(const auto& proposal:proposals) {
+            const auto [tip,target]=proposal.move;
+            const auto parent=result.tree.nodes[tip].parent;
+            if(parent==result.tree.root || parent==result.tree.nodes[target].parent) continue;
+            Tree candidate=result.tree;
+            apply_spr(candidate,proposal.move);
+            candidate.nodes[tip].length=proposal.pendant_length;
+            JointScore score;
+            if(!evaluate(candidate,score)) return result;
+            ++result.topology_candidates;
+            if(score.objective>result.score.objective+1e-8) {
+                result.tree=std::move(candidate);
+                result.score=score;
+                ++result.accepted_moves;
+                ++result.spr_moves;
+                trace("spr");
+            }
+        }
+        if(stop_cpu()) return result;
+    }
     if(model.fit_sequence_parameters) {
         ProgressPhase progress_phase("sequence_parameter_fitting");
         if(!model.fit_sequence_parameters(result.tree,result.score,result.evaluations,options.max_evaluations)) {result.budget_exhausted=true;result.stop_reason=evaluation_limit_reason();return result;}

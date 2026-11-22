@@ -426,6 +426,7 @@ int run_analysis(const AnalysisOptions& requested,bool infer) {
     bool screen_r4_starts=infer && free_rate && report.model.categories==4 && !report.model.invariant &&
         (report.model.base=="GTR" || report.model.base=="LG") && !free_rates_supplied &&
         report.alignment.masks.size()>=1000;
+    search_model.probe_distant_tips=ml && screen_r4_starts;
     if(ml) {
         estimator=std::make_unique<ParameterEstimator>(report,parse_mapping(read_text(options.input.mapping)),options.input.origin,options.input.ascertainment=="at-least-one",reconciliation_has_x1(report.reconciliation)&&options.input.x_rate=="auto",substitution_parameters,parameters,dtl,search_model,true,options.rate_optimizer=="analytic");
         if(report.model.base!="JC"||report.model.asrv!="constant"||report.model.invariant) search_model.fit_sequence_parameters=[&](const Tree& t,JointScore& s,std::size_t& n,std::size_t budget) {

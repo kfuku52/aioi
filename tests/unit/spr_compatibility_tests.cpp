@@ -1,4 +1,5 @@
 #include "aioi/search.hpp"
+#include "aioi/detail/tip_spr.hpp"
 #include "aioi/error.hpp"
 #include "aioi/local_msc.hpp"
 #include "aioi/timing.hpp"
@@ -11,6 +12,17 @@
 namespace {
 std::size_t checks=0,proposals=0;
 void expect(bool ok,const char* message) {++checks;if(!ok) throw std::runtime_error(message);}
+void tip_distance_proposals() {
+    const auto tree=aioi::parse_newick("(((a:2,b:1):.1,c:.5):.1,(d:.4,(e:.3,f:.2):.1):.1);",false);
+    const auto alignment=aioi::parse_fasta(">a\nAAAACCCC\n>b\nAA??????\n>c\nAAAACCGG\n>d\nAAAACCGG\n>e\nGGGGGGGG\n>f\nGGGGGGGG\n","dna");
+    const auto patterns=aioi::compress_patterns(alignment);
+    const auto candidates=aioi::detail::propose_tip_spr(tree,patterns);
+    expect(candidates.size()==3,"The sparse query must be omitted");
+    const auto& first=candidates.front();
+    expect(tree.nodes[first.move.pruned].label=="a","Longest pendant branch must be tried first");
+    expect(tree.nodes[first.move.target].label=="c","Nearest taxon must meet overlap and use deterministic ties");
+    expect(first.pendant_length==.125,"SPR distance must count weighted sites");
+}
 void identical(const aioi::Tree& a,const aioi::Tree& b) {
     expect(a.root==b.root&&a.unrooted==b.unrooted&&a.nodes.size()==b.nodes.size(),"SPR layout differs");
     for(std::size_t i=0;i<a.nodes.size();++i) {const auto& x=a.nodes[i];const auto& y=b.nodes[i];expect(x.label==y.label&&x.children==y.children&&x.parent==y.parent&&x.length==y.length,"SPR ordered node/optional length differs");}
@@ -45,6 +57,7 @@ void results(const aioi::SearchResult& a,const aioi::SearchResult& b) {
 }
 }
 int main() {try {
+    tip_distance_proposals();
     std::mt19937 rng(2026101503);
     for(const auto& text:{"a;","(a:0,b:10);","((a,b),c);","(((a,b)named,c),(d,e));","[&U] ((a,b),(c,d),e);"}) {
         const auto t=aioi::parse_newick(text,false);for(std::size_t radius:{0U,1U,2U,3U,5U,100U}) stream(t,radius,true);

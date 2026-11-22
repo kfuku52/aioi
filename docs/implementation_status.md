@@ -1,3 +1,9 @@
+## Early tip-guided SPR on large R4 fits (2026-11-22)
+
+The ordinary single-worker binary probes the four longest pendant branches after initial branch fitting in eligible unlimited-SPR searches. A move must improve the full configured objective. In four 1,000-species, 10,000-tip synthetic comparisons the new 90-CPU-second fits exceeded the preceding 300-CPU-second fits. For GTR+R4 and LG+R4 the unrooted RF distance from the generating tree changed from 44 to 0 on the original family and from 114 to 82 on the independently seeded heterogeneous family. All eight fits returned verified partial results. On 1,022 tips from the empirical 1KP dataset, both models reproduced the preceding scores and splits at the same evaluation counts. The final Release build passed 78/78 native CTests and the independent 560-fit standing regression.
+
+[Target workloads, measurements and reproduction](validation/early-tip-spr-20261122/README.md) · [Five-method regression](five_method_comparison.md)
+
 ## FreeRate starting-point screening (2026-11-22)
 
 The regular Release binary screens two additional FreeRate mixtures once after the first branch sweeps on default GTR+R4 and LG+R4 starts with at least 1,000 tips. On two 10,000-tip synthetic alignments the joint log likelihood improved by 1,061.66 and 4,089.10 at the earlier fixed evaluation ceilings. At 300 search CPU seconds the gains were 0.044 and 225.06. The fixed-work runs took 3.3 and 7.7 additional wall seconds on the shared host. Both trees retained their starting topology. The 1,000-tip heterogeneous, correct-topology controls reproduced the previous scores and splits. All 78 native CTests passed, including interruptions during candidate selection, and the independent FreeRate oracle and 560-fit standing audit passed.

@@ -1,3 +1,17 @@
+## Early tip-guided SPR regression (2026-11-22)
+
+The regular binary completed all 560 fits on the registered 112 JC inputs from 20 families. Each method used one worker, nominal SPR radius five and the common 60-second wall ceiling. Aioi had 500,000 total counted evaluations and 100 rounds. All 336 aioi measurements were fresh. Both GeneRax methods reused 112 exact-key, inventory-verified measurements from earlier on 2026-11-22 on the same shared host. Partial, failed, missing and timed-out counts were zero. All trees, objectives and accuracy metrics agreed with the preceding regular binary. All 336 native counted evaluation totals agreed as well. These methods stop under their respective convergence criteria.
+
+| Method | Success / total | Reused | RF | Quartet error | Wall s | Peak MiB | Eta MAE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| GeneRax_DL | 112 / 112 | 112 | 0.1300 | 0.0628 | 0.2019 | 11.2547 | — |
+| GeneRax_DTL | 112 / 112 | 112 | 0.0981 | 0.0466 | 0.2095 | 11.3003 | — |
+| aioi_DL | 112 / 112 | 0 | 0.1336 | 0.0667 | 0.3288 | 6.8394 | — |
+| aioi_DTL | 112 / 112 | 0 | 0.1046 | 0.0510 | 0.3551 | 6.8863 | — |
+| aioi_DTLX | 112 / 112 | 0 | 0.0866 | 0.0426 | 1.1614 | 8.8832 | 0.1716 |
+
+[Independent audit](validation/early-tip-spr-20261122/standing.json) · [R4 target and empirical controls](validation/early-tip-spr-20261122/README.md)
+
 ## FreeRate initialization control (2026-11-22)
 
 The regular binary completed all 560 fits across the registered 112 JC inputs and 20 families. All five methods used one worker, nominal SPR radius five and a 60-second wall ceiling. Aioi had 500,000 counted evaluations and 100 rounds. Each method completed early under its own stopping rule. The 336 aioi records were collected with the final binary on the same shared host on 2026-11-22 and reused by exact execution key and verified output inventory in the final audit. The 224 GeneRax timings in that audit were fresh. Partial, missing, failed and timed-out rows were zero. All 560 trees, objectives and accuracy metrics matched the preceding normal build.
