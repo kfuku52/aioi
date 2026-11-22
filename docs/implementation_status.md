@@ -1,3 +1,7 @@
+## Five traversals for the FreeRate part of a numerical gradient (2026-11-23)
+
+On nine fitted 10,000-tip GTR and LG states, five full-data traversals estimated all six FreeRate derivatives 2.52–2.67 times faster than the separate central evaluations. The method met its registered score and gradient tolerances in 15/15 conditions, including two zero-rate exact fallbacks. The prototype uses exact scores to accept states. The ordinary search speed and terminal likelihood are measured separately. [Numerical errors, timing and source models](validation/r4-score-trajectories-20261123/free-rate-stencil.md)
+
 ## Evaluation ceilings around the first GTR rearrangement (2026-11-23)
 
 Ten new fixed-ceiling searches on 10,000-tip multicopy family B reproduced all four previously observed GTR+R4 120-second endpoint states at their work indices. The parent had higher joint likelihood at all four shared ceilings. The new start gained 15,266.82 units at 432 evaluations after each arm’s first SPR, using 32,645 more total evaluations. Eighteen independent fixed-state replays confirmed the sequence scores. [CPU, exact work and RF](validation/r4-score-trajectories-20261123/gtr-start-default.md#matching-the-work-around-the-first-spr)

@@ -1,0 +1,23 @@
+# Estimating the FreeRate gradient on fitted branch lengths
+
+On nine fitted 10,000-tip GTR+R4 and LG+R4 states, using five full tree traversals to estimate the six FreeRate derivatives sped up the gradient calculation by a factor of 2.52–2.67 compared with separate central differences. This timing measures the FreeRate part of one gradient. GTR frequencies and exchangeabilities, the optimizer line search, branch fitting and topology search have their own cost.
+
+The stock calculation evaluates a center and two bounded perturbations for each of three relative rates and three relative weights. Normalizing each proposed model changes all four effective rates. For each category the five-point calculation brackets the effective rates required by those twelve trials. One full pruning at each of five sets of rates supplies conditional log likelihoods per site and category. A local fourth-degree interpolant estimates those quantities at each requested rate. A weighted log sum gives the twelve trial scores. Optimizer proposals use these slopes and must pass a full exact score before being retained. A zero category invokes the original direct calculations.
+
+Each kernel condition was measured twice per arm. Eleven conditions reused the previously measured central arm after input, binary and numerical trace verification. Four held-out states used fresh central and five-point runs in opposite orders. The six columns of the stock gradient were compared individually. Here normalized derivative error means the absolute error divided by one plus the absolute stock derivative.
+
+| Fitted state | Central CPU s | Five-point CPU s | Speedup | Largest normalized derivative error |
+|---|---:|---:|---:|---:|
+| B-GTR | 1.469 | 0.570 | 2.58× | 6.1e-09 |
+| Kew-GTR | 0.755 | 0.283 | 2.67× | 1.2e-10 |
+| B-LG | 10.821 | 4.133 | 2.62× | 3.3e-11 |
+| Kew-LG | 7.536 | 2.908 | 2.59× | 4e-08 |
+| B600-GTR | 1.421 | 0.565 | 2.52× | 3.9e-08 |
+| A-GTR | 1.461 | 0.563 | 2.59× | 1.4e-09 |
+| A-LG | 10.850 | 4.126 | 2.63× | 2.1e-09 |
+| TL17-GTR | 0.687 | 0.261 | 2.64× | 8.3e-07 |
+| TL17-LG | 5.793 | 2.208 | 2.62× | 1.8e-08 |
+
+The five-point calculation met both registered tolerances on all 15 conditions, including four held-outs, repeated rates, skewed weights and two zero-rate fallbacks. Its maximum absolute trial-score difference was 6.41 × 10⁻¹⁰ and maximum normalized derivative error was 1.97 × 10⁻⁶. All center scores were independently checked. Three traversals using a quadratic fit were faster on the original fitted states (4.25–4.41×), but exceeded the 0.001 normalized derivative tolerance on the 600-second B GTR endpoint. The error there was 0.001832, falling to 3.92 × 10⁻⁸ with five points. All 82 new kernel processes finished successfully. The 60 comparisons for the five-point method use 38 new executions and 22 verified central executions from the first study.
+
+At a model-evaluation ceiling of two, the initial three-point optimizer spent its budget preparing the stencil and kept the starting Kew LG score. Using the remaining budget for the original exact coordinate trials restored the 2.04-unit gain. The corrected five-point executable passed all 107 CTests and 560 standing fits in stock mode. The standard comparison includes 112 successes each for GeneRax DL, GeneRax DTL, aioi DL, aioi DTL and aioi DTLX. The ordinary held-out timed inference comparisons continue separately. [Returned trees and models, both probe sources, all numerical differences, CPU, wall, RSS and five-method protocol](free-rate-stencil.json.gz)

@@ -1,3 +1,7 @@
+## Five-point FreeRate gradient study (2026-11-23)
+
+The exact study executable in stock mode ran all 336 aioi cases on the 112 registered inputs. GeneRax DL, GeneRax DTL, aioi DL, aioi DTL and aioi DTLX each completed 112/112, with family-mean wall seconds 0.202, 0.209, 0.977, 1.039, 3.206, respectively. The 224 GeneRax executions were reused by exact key and verified inventory from November 22 on the same shared host. All 560 returned scientific records and counted evaluations matched. At the common 60-second wall ceiling, nominal radius five and native 500,000-evaluation/100-round ceilings, there were zero missing, partial, failed or timed-out rows. [Large-family gradient study and standing inventory](validation/r4-score-trajectories-20261123/free-rate-stencil.md)
+
 ## Fixed-work follow-up on the native GTR start (2026-11-23)
 
 The two executables in the independent 10,000-tip post-SPR comparison used their existing verified five-method runs from November 23. For each executable all five methods succeeded on all 112 inputs, with zero failed, missing, partial or timed-out canonical rows. Each comparison used 336 native executions and 224 verified GeneRax DL/DTL cache records from November 22. The ten new large-family fits each ended at their specified evaluation ceiling. [Exact execution keys and inventories](validation/r4-score-trajectories-20261123/post-spr-work.json.gz)
