@@ -1,3 +1,7 @@
+## Testing start estimates that account for sister-pair distance (2026-11-23)
+
+On the 10,000-tip Kew 4471 and 4757 alignments, the stratified GTR start gained 177–362 sequence log units over direct counts across the primary 15- and 120-second trials. On the asymmetric multicopy simulation it gained 1,286 joint log units at 15 seconds and lost 318 at 120, with equal RF in each pair. Delaying the FreeRate screen until after the first branch sweep cost 36,458 log units at 15 seconds and gained 3,362 at 120 when both arms made an early SPR. All 107 CLI runs returned verified budget-limited fits. [Fixed-tree checks, timings, RF and all outcomes](validation/r4-score-trajectories-20261123/stratified-start.md)
+
 ## Early topology recovery on the independently generated multicopy family (2026-11-23)
 
 At 15 search CPU seconds, a 32-pattern FreeRate screen followed by one early SPR reduced RF from 120 to 66 under GTR+R4 and to 68 under LG+R4 in both execution orders. The other five arms retained the starting topology. At 120 seconds LG still gained 4,567.85 joint log units over the warm-start control, while DNA reached the same RF 66 and scored 766.36 lower. All 36 processes are accounted for, including the historical LG memory failure and 35 verified partial fits. [Independent suite, quartet changes, first moves, CPU, RSS and all outcomes](validation/r4-score-trajectories-20261123/independent-multicopy.md)
