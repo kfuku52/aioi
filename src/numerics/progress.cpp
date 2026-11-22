@@ -1,3 +1,4 @@
+#include "aioi/detail/cpu_budget.hpp"
 #include "aioi/progress.hpp"
 #include "aioi/error.hpp"
 #include <chrono>
@@ -31,6 +32,7 @@ struct Snapshot {
     JointScore score;
     bool has_score=false,has_round_delta=false,budget_exhausted=false;
     double round_delta=0;
+    std::optional<double> cpu=detail::CpuBudget::snapshot();
     int exit_code=-1;
     Clock::time_point observed=Clock::now();
 };
@@ -101,6 +103,7 @@ struct ProgressSession::Impl {
             std::ostringstream out;out<<std::setprecision(17);
             out<<"{\"schema_version\":\"0.1.0\",\"kind\":\"aioi_inference_progress\",\"record\":"<<++sequence
                <<",\"timestamp_utc\":"<<json_string(timestamp())<<",\"elapsed_seconds\":"<<std::chrono::duration<double>(now-start).count()
+               <<",\"snapshot_cpu_seconds\":"<<(value.cpu?num(*value.cpu):"null")
                <<",\"snapshot_age_seconds\":"<<std::chrono::duration<double>(now-value.observed).count()
                <<",\"event\":"<<json_string(event)<<",\"scope\":"<<json_string(value.scope)<<",\"stage\":"<<json_string(value.stage)
                <<",\"phase\":"<<json_string(value.phase)<<",\"action\":"<<json_string(value.action)
@@ -140,7 +143,7 @@ void ProgressSession::publish(std::string_view action,bool force) noexcept {
         Snapshot value;value.stage=stage_;value.phase=phase_;value.action=action;value.observed=now;value.total=completed_evaluations_+auxiliary_;
         if(search_) {
             const auto& result=search_->result_;value.scope="search";value.search_id=search_->id_;value.round=result.rounds;
-            value.evaluations=result.evaluations;value.total+=result.evaluations;value.score=result.score;value.has_score=true;
+            value.evaluations=result.evaluations;value.total+=result.evaluations;value.score=result.score;value.has_score=result.evaluations!=0;
             value.kind=search_->objective_kind_;value.accepted=result.accepted_moves;value.branch_updates=result.branch_updates;
             value.budget_exhausted=result.budget_exhausted;value.stop_reason=result.stop_reason;
             value.has_round_delta=search_->round_started_;value.round_delta=result.score.objective-search_->round_start_;
@@ -152,7 +155,7 @@ void ProgressSession::auxiliary_evaluations(std::size_t n) noexcept {auxiliary_=
 void ProgressSession::analysis_state(std::string_view phase,const SearchResult& result) noexcept {
     try {
     Snapshot value;value.stage="finalization";value.phase=phase;value.action="phase_start";value.kind="returned_result_objective";
-    value.round=result.rounds;value.evaluations=value.total=result.evaluations;value.score=result.score;value.has_score=true;
+    value.round=result.rounds;value.evaluations=value.total=result.evaluations;value.score=result.score;value.has_score=result.evaluations!=0;
     value.accepted=result.accepted_moves;value.branch_updates=result.branch_updates;value.budget_exhausted=result.budget_exhausted;value.stop_reason=result.stop_reason;
     impl_->store(std::move(value),true);
     } catch(...) {impl_->disable();}

@@ -80,6 +80,64 @@ those lengths. `branch_updates` includes coordinate improvements within candidat
 refinements, even for candidates later discarded. Full tree copies replace move
 rollback; no incremental reconciliation cache has been introduced.
 
+### Inference budgets
+
+An optional `infer --max-cpu-seconds 60` limits the process CPU time used by
+initialization and search. Positive fractional seconds are valid. The clock
+includes user and system time across process threads and starts at analysis
+entry. Branch, root, topology, model, seed and terminal searches share it.
+The first binding work or time limit stops the corresponding search. A trial
+already in flight can finish, and restoring the committed state can take
+additional CPU. On a feasible timed partial, the program returns exit 6 and
+`search.stop_reason = "max-cpu-seconds"` and independently verifies the
+returned tree with its fitted parameters. A limit reached during setup before
+the first score returns exit 6 with `output_contract = "no-scored-state"`,
+zero search evaluations, and a run receipt and diagnostics with no tree or
+scores. With `--force` a fresh unscored receipt supersedes older fit files.
+
+The optional `cpu_budget` records the allowance, charged search CPU, overshoot,
+verification CPU, and CPU through construction of the report in seconds.
+Scored fits also report search wall time and post-verification CPU through
+report construction. Prefix writes, standard output and shutdown follow that
+measurement. Root support, event summaries and parameter diagnostics run
+outside the search allowance. An external deadline or scheduler measures the
+whole job. In progress JSONL, `snapshot_cpu_seconds` timestamps the captured
+state relative to analysis entry. A periodic writer can repeat that snapshot.
+
+Omitting `--max-evaluations` on `infer` selects an automatic evaluation budget.
+For a gene tree with *n* leaves, the round allowance starts from
+`B = max(10000, 2048*n + U)`, where `U = 4*n*n` for unrestricted SPR and zero
+for NNI or radius-limited SPR. The shared hard ceiling is
+`B * max(32, 2*n)`, capped at the smaller of 10¹² and one quarter of the
+platform's maximum size_t. The same platform cap applies to B. These are
+heuristic work allowances. Reconciliation, root scans, branch lengths and
+model fitting all draw on the evaluation budget.
+
+In a full search stage the initialization and first round may use that stage's
+entire share of the hard ceiling to measure one complete neighborhood. After
+each improving round the next allowance is the evaluations already consumed
+plus the larger of B and four times the most expensive completed improving
+round. The stage ceiling always binds. An unexpected later round that consumes
+its entire allowance returns the best available result with exit 6 and stop
+reason `automatic-round-allowance`. At the hard limit the reason is
+`max-evaluations`. The existing likelihood-based stopping rules apply throughout.
+
+Omitting `--max-rounds` selects `max(100, 2*n)` rounds per full search stage,
+up to 100 million. The extra sequence start and its NNI probe keep their
+smaller internal caps. Either numeric CLI flag fixes its own limit
+independently. For the former CLI limits, supply both
+`--max-evaluations 10000` and `--max-rounds 10`. Fixed-tree `evaluate` keeps its existing limits.
+
+The `search_budget` object records the two modes, overall ceiling and per-stage
+work. In a stage with `completed_neighborhoods = 0`, the scan of the enabled
+root, NNI and SPR candidates never finished. A completed neighborhood may
+still be followed by a partial branch or model refinement. `completed_rounds`
+counts only fully finished rounds. A cached seed has no additional physical
+search stage in this list. The usual `search.evaluations` remains the total
+charged to the fit.
+
+### Model and starting-tree optimization
+
 `--parameter-mode ml` is now the default. Native ML estimates shared dated rates or undated propensities
 D/L/T (DL fixes T=0), X1 eta with `--x-rate auto`, HKY/GTR frequencies and relative
 exchangeabilities, Gamma shape and invariant fraction. `--x-rate fixed:VALUE`

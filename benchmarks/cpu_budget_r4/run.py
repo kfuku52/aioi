@@ -1,0 +1,154 @@
+"""Run the registered synthetic, single-family R4 CPU-budget benchmark (POSIX)."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import platform
+import random
+import subprocess
+import time
+
+TIERS = {"quick": [(8, 32, 15), (32, 128, 15)],
+         "medium": [(64, 256, 120), (250, 1000, 120)],
+         "target": [(1000, 10000, 300)]}
+MODELS = {"dna": ("GTR+R4", "ACGT", 768), "aa": ("LG+R4", "ACDEFGHIKLMNPQRSTVWY", 256)}
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def generate(directory, species, leaves, datatype):
+    directory.mkdir(parents=True, exist_ok=True)
+    model, alphabet, length = MODELS[datatype]
+    rng = random.Random(422)
+    seqs = {}
+    labels = [f"g{i:05d}" for i in range(leaves)]
+    taxa = [f"s{i:04d}" for i in range(species)]
+
+    def grow(names, seq=None):
+        if len(names) == 1:
+            if seq is not None:
+                seqs[names[0]] = seq
+            return names[0] + ":0.08"
+        children = []
+        for group in (names[:len(names)//2], names[len(names)//2:]):
+            child = None if seq is None else ''.join(
+                rng.choice(alphabet.replace(base, '')) if rng.random() < .08 else base for base in seq)
+            children.append(grow(group, child))
+        return '(' + ','.join(children) + '):0.08'
+
+    grow(labels, ''.join(rng.choices(alphabet, k=length)))
+    initial = labels.copy()
+    initial[1], initial[leaves//4] = initial[leaves//4], initial[1]
+    files = {"species-tree": ("species.nwk", grow(taxa).removesuffix(":0.08")+";\n"),
+             "gene-tree": ("gene.nwk", grow(initial).removesuffix(":0.08")+";\n"),
+             "mapping": ("mapping.tsv", "gene\tspecies\n"+''.join(
+                 f"{g}\t{taxa[i*species//leaves]}\n" for i, g in enumerate(labels))),
+             "alignment": ("alignment.fa", ''.join(f">{g}\n{seqs[g]}\n" for g in labels))}
+    inputs = {}
+    for key, (name, content) in files.items():
+        inputs[key] = directory / name
+        inputs[key].write_text(content)
+    return inputs
+
+
+def measured(cmd, directory, wall_limit):
+    start = time.monotonic()
+    timed_out = False
+    with (directory/"stderr").open("w") as err, subprocess.Popen(
+            cmd, stderr=err, stdout=subprocess.DEVNULL) as proc:
+        while True:
+            pid, status, usage = os.wait4(proc.pid, os.WNOHANG)
+            if pid:
+                break
+            if time.monotonic()-start >= wall_limit:
+                proc.kill()
+                _, status, usage = os.wait4(proc.pid, 0)
+                timed_out = True
+                break
+            time.sleep(.02)
+        proc.returncode = os.waitstatus_to_exitcode(status)
+    return dict(exit=proc.returncode, timed_out=timed_out, wall_seconds=time.monotonic()-start,
+                process_cpu_seconds=usage.ru_utime+usage.ru_stime,
+                peak_rss_bytes=usage.ru_maxrss*(1 if platform.system()=="Darwin" else 1024))
+
+
+def run(binary, inputs, directory, datatype, leaves, species, seconds, args):
+    directory.mkdir(parents=True)  # Never mix results from different executions.
+    cmd = [str(binary), "infer"]
+    for key, path in inputs.items():
+        cmd += ["--"+key, str(path)]
+    model, _, length = MODELS[datatype]
+    reconciliation = "none" if args.sequence_only else "DTL"
+    cmd += ["--model", model, "--datatype", datatype, "--reconciliation", reconciliation,
+            "--root-search", "fixed" if args.sequence_only else "all",
+            "--root-support", "off", "--threads", "1", "--prefix", str(directory/"fit"),
+            "--profile-timing", str(directory/"timing.json"), "--progress-log", str(directory/"progress.jsonl"),
+            "--progress-interval", "1", "--max-evaluations", str(args.fixed_work or 1000000000),
+            "--max-rounds", "10000"]
+    if args.fixed_work is None:
+        cmd += ["--max-cpu-seconds", str(seconds)]
+    row = dict(binary_sha256=digest(binary), input_sha256={k:digest(v) for k,v in inputs.items()},
+               host=platform.platform(), command=cmd, leaves=leaves, species=species, sites=length,
+               model=model, reconciliation=reconciliation, cpu_limit=None if args.fixed_work else seconds, wall_limit=args.wall_limit)
+    row.update(measured(cmd, directory, args.wall_limit))
+    record = directory/"fit.run.json"
+    row["status"] = "wall_timeout" if row["timed_out"] else "missing_result"
+    if record.exists():
+        fit = json.loads(record.read_text())
+        row.update(status=fit["status"], contract=fit["output_contract"], scores=fit.get("scores"),
+                   cpu=fit.get("cpu_budget"), search=fit["search"], patterns=fit.get("runtime", {}).get("patterns"),
+                   reconciliation_verification_difference=fit.get("final_reconciliation_log_difference"))
+        tree = directory/"fit.gene_tree.nwk"
+        if tree.exists():
+            row["tree_sha256"] = digest(tree)
+    progress = directory/"progress.jsonl"
+    snapshots = [json.loads(line) for line in progress.read_text().splitlines() if line.endswith('}')] if progress.exists() else []
+    # Stage-local seed/probe scores can use different model parameters.
+    primary = [s for s in snapshots if s["stage"]=="primary_search" and s["objective"] is not None
+             and s.get("snapshot_cpu_seconds") is not None]
+    row["first_scored_cpu"] = primary[0]["snapshot_cpu_seconds"] if primary else None
+    row["last_phase"] = snapshots[-1]["phase"] if snapshots else None
+    row["checkpoints"] = {}
+    for point in [15,30,60,120,300]:
+        if point > seconds or args.fixed_work:
+            continue
+        reached = [s for s in primary if s["snapshot_cpu_seconds"] <= point]
+        row["checkpoints"][point] = max((s["objective"] for s in reached), default=None)
+    (directory/"measurement.json").write_text(json.dumps(row, indent=2)+"\n")
+    print(directory.name, model, leaves, row["status"], round(row["wall_seconds"], 2), flush=True)
+    return row
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--aioi", type=Path, required=True)
+    parser.add_argument("--baseline", type=Path, help="Second binary supporting the same requested limits")
+    parser.add_argument("--directory", type=Path, required=True)
+    parser.add_argument("--tier", choices=TIERS, default="quick")
+    parser.add_argument("--datatype", choices=MODELS)
+    parser.add_argument("--sequence-only", action="store_true", help="Run the fixed-root sequence-only control")
+    parser.add_argument("--leaves", type=int, help="Select one registered size from this tier")
+    parser.add_argument("--fixed-work", type=int, help="Use this evaluation cap on both arms, without a CPU limit")
+    parser.add_argument("--wall-limit", type=float, default=600, help="Independent per-process wall timeout")
+    args = parser.parse_args()
+    rows = []
+    root = args.directory.resolve()
+    cases = [case for case in TIERS[args.tier] if args.leaves is None or case[1] == args.leaves]
+    if not cases or args.wall_limit <= 0 or (args.fixed_work is not None and args.fixed_work < 1):
+        parser.error("Choose a registered size and positive budget")
+    for species, leaves, seconds in cases:
+        for datatype in ([args.datatype] if args.datatype else MODELS):
+            case = root/f"{args.tier}-{leaves}-{datatype}"
+            inputs = generate(case/"inputs", species, leaves, datatype)
+            for arm, binary in (("baseline", args.baseline), ("candidate", args.aioi)):
+                if binary:
+                    rows.append(run(binary.resolve(), inputs, case/arm, datatype, leaves, species, seconds, args))
+    if any(r["exit"] not in (0,6) or r["status"]=="missing_result" for r in rows):
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()

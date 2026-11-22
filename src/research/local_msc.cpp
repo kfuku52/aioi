@@ -1,3 +1,4 @@
+#include "aioi/detail/cpu_budget.hpp"
 #include "aioi/local_msc.hpp"
 #include "aioi/error.hpp"
 #include "aioi/optimize.hpp"
@@ -29,10 +30,10 @@ double fit(Tree& tree,SequenceLikelihood& sequence,std::size_t cap,std::size_t& 
     for(unsigned pass=0;pass<4;++pass) {
         const auto before=value;
         for(auto id:postorder(tree)) if(id!=tree.root&&id!=fixed) {
-            if(used+1>=cap) {limited=true;return value;}
+            if(used+1>=cap || detail::CpuBudget::expired()) {limited=true;return value;}
             const auto profile=sequence.edge_likelihood(tree,id);
             auto trial=[&](double x,double& ll) {
-                if(used+1>=cap) {limited=true;return false;}
+                if(used+1>=cap || detail::CpuBudget::expired()) {limited=true;return false;}
                 ++used;ll=profile.evaluate(x);return true;
             };
             const auto best=maximize_bounded(0,10,*tree.nodes[id].length,value,trial,1e-6,12);
@@ -106,12 +107,14 @@ LocalMscGuide::LocalMscGuide(const Tree& species,const std::map<std::string,std:
     std::sort(possible.begin(),possible.end(),[](const auto& a,const auto& b){return a.genes<b.genes;});potential_windows_=possible.size();
     const auto count=std::min(options.max_windows,possible.size());
     for(std::size_t index=0;index<count&&options.evaluation_budget-evaluations_>=3;++index) {
+        if(detail::CpuBudget::expired()) break;
         const auto position=count==1?possible.size()/2:index*(possible.size()-1)/(count-1);
         auto window=possible[position];window.prior=prior(options.prior_mean,window.species_split);
         Alignment local;local.datatype=Datatype::dna;local.sites=alignment.sites;local.columns=alignment.columns;
         for(const auto& gene:window.genes) local.masks[gene]=alignment.masks.at(gene);
         const unsigned pairs[3][4]={{0,1,2,3},{0,2,1,3},{0,3,1,2}};
         for(unsigned j=0;j<3;++j) {
+            if(detail::CpuBudget::expired()) return; // Only complete quartets contribute to a guide.
             const auto* p=pairs[j];const auto& g=window.genes;
             auto tree=parse_newick("(("+quote(g[p[0]])+":.1,"+quote(g[p[1]])+":.1):0,("+quote(g[p[2]])+":.1,"+quote(g[p[3]])+":.1):.1);",false);
             SequenceLikelihood seq(local,make_substitution(parse_model("JC",Datatype::dna),Datatype::dna));

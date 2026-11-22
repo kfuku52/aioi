@@ -1,0 +1,45 @@
+# Single-family R4 CPU-budget benchmark
+
+Each fit starts a single process and uses one inference thread. The registered
+tiers cover both GTR+R4 (768 DNA columns) and LG+R4 (256 protein columns).
+
+| Tier | Species / gene tips in one family | CPU seconds per fit |
+|---|---|---:|
+| quick | 8 / 32 and 32 / 128 | 15 |
+| medium | 64 / 256 and 250 / 1,000 | 120 |
+| target | 1,000 / 10,000 | 300 |
+
+The generator (seed 422) mutates characters along a balanced tree at 8% per
+branch. The starting tree exchanges two tip labels. Both arms receive the same
+files, their SHA-256 hashes, one mapping, undated DTL with fitted rates, and
+all-edge root search. The fixture is a synthetic performance workload. Its
+mutation and copy-assignment rules do not simulate a fitted GTR, LG or DTL
+process. Root support is disabled to isolate search and final verification.
+Evaluation and round limits are explicit and generous for the timed arms.
+
+From the repository root, with Python 3.9+ on macOS or Linux:
+
+```sh
+python3 benchmarks/cpu_budget_r4/run.py --tier quick --aioi /path/to/aioi --directory /tmp/r4-quick
+python3 benchmarks/cpu_budget_r4/run.py --tier medium --aioi /path/to/aioi --directory /tmp/r4-medium
+python3 benchmarks/cpu_budget_r4/run.py --tier target --aioi /path/to/aioi --directory /tmp/r4-target
+```
+
+Supply a second budget-aware executable with `--baseline /path/to/aioi`.
+The quick tier with two arms has at most 120 allocated search CPU seconds,
+plus finalization and cooperative overshoot. Use `--leaves 1000 --tier medium`
+or `--datatype aa` to narrow a run. `--sequence-only` runs the fixed-root
+control on the same alignments. Use `--fixed-work 40000` to compare a
+fixed evaluation count, including with an executable predating CPU budgets.
+Each execution needs a fresh output directory. `--wall-limit` bounds each
+whole process independently (default 600 s).
+
+Each arm writes a measurement.json, full run record, progress log and wall
+profile. Compare the verified final joint objective for equal CPU allowances.
+For fixed work also compare evaluation count, stop reason, score components
+and returned tree hash. Progress checkpoints summarize committed primary-search
+objectives observed by the specified CPU time. They can lag uncommitted branch
+or parameter trials. The 15, 30, 60 and 120 second checkpoints of a medium
+case come from a single fit. The status, exit code and wall timeout distinguish
+a verified partial fit, an unscored receipt, or a missing result. Child CPU and
+peak RSS come from wait4. Child CPU includes final verification and output.

@@ -1,3 +1,49 @@
+## Process CPU budget regression (2026-11-22)
+
+Fresh Release runs on all 112 registered JC inputs from 20 families, one worker,
+60 wall seconds per fit, no CPU deadline, registration unchanged. All 560
+completed. Partial, missing, failed and timeout counts were zero, with no cache
+reuse. The forced evaluation and round limits, nominal SPR radius and starting
+trees match the preceding comparison. Tree hashes, scores, accuracy metrics
+and eta matched for all applicable rows. All 336 aioi evaluation counts and
+stop reasons also matched. Family-balanced wall times include overlapping
+validation workload on the shared host.
+
+| Method | Success / partial / other | Reused (old) | RF | Quartet error | Wall s | Peak MiB | Eta MAE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| GeneRax_DL | 112 / 0 / 0 | 0 (0) | 0.1300 | 0.0628 | 0.2094 | 11.2518 | — |
+| GeneRax_DTL | 112 / 0 / 0 | 0 (0) | 0.0981 | 0.0466 | 0.2154 | 11.3021 | — |
+| aioi_DL | 112 / 0 / 0 | 0 (0) | 0.1336 | 0.0667 | 0.2816 | 6.7820 | — |
+| aioi_DTL | 112 / 0 / 0 | 0 (0) | 0.1046 | 0.0510 | 0.2965 | 6.8146 | — |
+| aioi_DTLX | 112 / 0 / 0 | 0 (0) | 0.0866 | 0.0426 | 0.9254 | 8.6696 | 0.1716 |
+
+[Standing audit](validation/cpu-budget-r4-20261122/standing.json) ·
+[Separate R4 scale study](validation/cpu-budget-r4-20261122/README.md)
+
+## Automatic inference budget regression (2026-11-22)
+
+The changed Release executable ran the standing protocol with explicit
+evaluation and round ceilings on 112 inputs from 20 families. The suite
+runs one worker, with a 60-second wall ceiling, 500,000 native evaluations
+in total, 100 rounds and nominal SPR radius 5. All measurements are fresh.
+Other validation tasks overlapped part of the measurement on the shared host.
+
+| Method | Complete / planned | Reused | Mean normalized RF | Family-balanced wall s |
+|---|---:|---:|---:|---:|
+| GeneRax DL | 112 / 112 | 0 | 0.1300 | 0.1948 |
+| GeneRax DTL | 112 / 112 | 0 | 0.0981 | 0.2046 |
+| aioi DL | 112 / 112 | 0 | 0.1336 | 0.2784 |
+| aioi DTL | 112 / 112 | 0 | 0.1046 | 0.2924 |
+| aioi DTLX | 112 / 112 | 0 | 0.0866 | 0.9209 |
+
+All 560 fits matched version 0.1.41-dev on status, tree hash, objective,
+metrics, eta, counted evaluations and stop reason. Partial, timeout, failed
+and missing counts were zero. The methods share a wall ceiling and consume
+different amounts of time. The separate default-budget study retains the
+partial fits and timeouts on its own denominators.
+[Verified standing results](validation/adaptive-search-budget-20261122/standing.json) ·
+[Default-budget study](validation/adaptive-search-budget-20261122/README.md)
+
 ## Sequence-only search delivery, 0.1.41-dev (2026-11-21)
 
 All five methods ran afresh on 112 registered inputs from 20 families. The

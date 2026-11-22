@@ -43,6 +43,7 @@ add_library(aioi_core
     src/search/optimize.cpp
     src/search/parameters.cpp
     src/io/sha256.cpp
+    src/numerics/cpu_budget.cpp
     src/numerics/timing.cpp
     src/numerics/progress.cpp
     src/numerics/memory.cpp
@@ -69,6 +70,9 @@ add_executable(aioi src/cli/main.cpp)
 target_link_libraries(aioi PRIVATE aioi_core)
 target_compile_definitions(aioi PRIVATE AIOI_SOFTWARE_VERSION="${PROJECT_VERSION}-dev")
 if(BUILD_TESTING)
+    add_executable(aioi_cpu_budget_tests tests/unit/cpu_budget_tests.cpp)
+    target_link_libraries(aioi_cpu_budget_tests PRIVATE aioi_core)
+    add_test(NAME cpu_budget_correctness COMMAND aioi_cpu_budget_tests)
     add_executable(aioi_memory_budget_tests tests/unit/memory_budget_tests.cpp)
     target_link_libraries(aioi_memory_budget_tests PRIVATE aioi_core)
     add_test(NAME memory_budget_correctness COMMAND aioi_memory_budget_tests)

@@ -112,7 +112,14 @@ the DTL file is optional and supplies starting values if present.
 All gene branches need explicit lengths for `evaluate`; `infer` initializes
 missing lengths to 0.1 and records the count. Fixed substitution defaults and
 explicit overrides are documented by `aioi --help`. No model fallback occurs.
-Search budgets return 6 and retain best-so-far; existing outputs require --force.
+The default `infer` budget uses gene tip count and observed round cost. Set
+`--max-evaluations` or `--max-rounds` to fix either limit. Reaching a limit
+returns exit 6 if a feasible fit is available. `--max-cpu-seconds 60` shares
+60 process CPU seconds across initialization and search. Final verification
+and output take additional time. A deadline before the first score returns
+an unscored receipt. Existing outputs require `--force`.
+[Inference budgets and stop diagnostics](docs/file_formats.md#inference-budgets) ·
+[Quick and large-family R4 benchmarks](benchmarks/cpu_budget_r4/README.md).
 
 Auto-DTLX profiles eta in current-tree root candidates and retains an eta=0
 incumbent obtained with a sequence start inside the shared cap. Optional

@@ -4,8 +4,21 @@
   "title": "aioi run record — minimum output contract",
   "description": "A design-time schema, not an example of a completed aioi run.",
   "type": "object",
-  "required": ["schema_version", "software_version", "software_name", "model_id", "status", "exit_code", "inputs", "model", "scores", "search", "warnings"],
+  "required": ["schema_version", "software_version", "software_name", "model_id", "status", "exit_code", "inputs", "search", "warnings"],
   "properties": {
+    "cpu_budget": {
+      "type": "object",
+      "required": ["limit_seconds", "search_seconds", "verification_seconds", "through_report_seconds", "overshoot_seconds"],
+      "properties": {
+        "limit_seconds": {"type": "number", "exclusiveMinimum": 0},
+        "search_seconds": {"type": "number", "minimum": 0},
+        "search_wall_seconds": {"type": "number", "minimum": 0},
+        "verification_seconds": {"type": "number", "minimum": 0},
+        "post_verification_through_report_seconds": {"type": "number", "minimum": 0},
+        "through_report_seconds": {"type": "number", "minimum": 0},
+        "overshoot_seconds": {"type": "number", "minimum": 0}
+      }
+    },
     "memory": {
       "type": "object",
       "description": "Optional whole-process memory plan; RSS observation is not an OS hard limit.",
@@ -191,6 +204,31 @@
       },
       "additionalProperties": true
     },
+    "search_budget": {
+      "type": "object",
+      "required": ["evaluation_mode", "round_mode", "evaluation_ceiling", "round_ceiling_per_start", "leaf_based_allowance", "stages"],
+      "properties": {
+        "evaluation_mode": {"enum": ["automatic", "fixed"]},
+        "round_mode": {"enum": ["automatic", "fixed"]},
+        "evaluation_ceiling": {"type": "integer", "minimum": 1},
+        "round_ceiling_per_start": {"type": "integer", "minimum": 1},
+        "leaf_based_allowance": {"type": "integer", "minimum": 0},
+        "stages": {"type": "array", "items": {
+          "type": "object",
+          "required": ["stage", "evaluation_ceiling", "round_ceiling", "last_evaluation_allowance", "evaluations", "completed_neighborhoods", "completed_rounds", "stop_reason"],
+          "properties": {
+            "stage": {"type": "string"},
+            "evaluation_ceiling": {"type": "integer", "minimum": 1},
+            "round_ceiling": {"type": "integer", "minimum": 1},
+            "last_evaluation_allowance": {"type": "integer", "minimum": 1},
+            "evaluations": {"type": "integer", "minimum": 0},
+            "completed_neighborhoods": {"type": "integer", "minimum": 0},
+            "completed_rounds": {"type": "integer", "minimum": 0},
+            "stop_reason": {"type": "string"}
+          }
+        }}
+      }
+    },
     "runtime": {"type": "object"},
     "warnings": {"type": "array", "items": {"type": "string"}},
     "reconciliation_state": {"$ref": "#/$defs/fixedReconciliationState"},
@@ -365,6 +403,11 @@
     }
   },
   "allOf": [
+    {
+      "if": {"properties": {"output_contract": {"const": "no-scored-state"}}, "required": ["output_contract"]},
+      "then": {"required": ["cpu_budget"], "properties": {"status": {"const": "budget_exhausted"}, "search": {"required": ["evaluations"], "properties": {"evaluations": {"const": 0}, "stop_reason": {"const": "max-cpu-seconds"}}}}, "not": {"anyOf": [{"required": ["scores"]}, {"required": ["outputs"]}]}},
+      "else": {"required": ["model", "scores"]}
+    },
     {
       "if": {"properties": {"status": {"const": "success"}}, "required": ["status"]},
       "then": {"properties": {"exit_code": {"const": 0}, "scores": {"properties": {"feasible": {"const": true}, "objective_value": {"type": "number"}}}}}

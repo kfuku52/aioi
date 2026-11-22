@@ -864,7 +864,8 @@ struct SequenceLikelihood::Impl {
             timing_count(TimingCounter::native_partials);
             auto values=native_partials[id];auto scales=native_scales[id];
             auto& representatives=native_representatives[id];
-            const bool use_repeats=(substitution.states==20 || (substitution.states==61 && !MemoryBudget::current())) && sites>=64;
+            const bool dna_repeats=shared_root && substitution.states==4 && substitution.free_rate && !MemoryBudget::current();
+            const bool use_repeats=(dna_repeats || substitution.states==20 || (substitution.states==61 && !MemoryBudget::current())) && sites>=64;
             Key repeat_key{};
             if(use_repeats) {
                 if(node.leaf()) repeat_key={0,dependencies[id][1],0,0,0};
@@ -932,13 +933,15 @@ struct SequenceLikelihood::Impl {
                     double maximum=0;
                     if(substitution.rates[cat]==0) {
                         for(unsigned i=0;i<substitution.states;++i) {const double value=native_partials[a][a_offset+i]*native_partials[b][b_offset+i];values[offset+i]=value;maximum=std::max(maximum,value);}
-                    } else if(substitution.states==61 && tree.nodes[a].leaf() && tree.nodes[b].leaf()
+                    } else if((substitution.states==61 || (shared_root && substitution.states==20 && substitution.free_rate))
+                              && tree.nodes[a].leaf() && tree.nodes[b].leaf()
                               && std::has_single_bit(patterns.masks[site][dependencies[a][1]])
                               && std::has_single_bit(patterns.masks[site][dependencies[b][1]])) {
                         const auto left=static_cast<std::size_t>(std::countr_zero(patterns.masks[site][dependencies[a][1]]));
                         const auto right=static_cast<std::size_t>(std::countr_zero(patterns.masks[site][dependencies[b][1]]));
-                        for(std::size_t i=0;i<61;++i) {
-                            const auto row=(cat*61+i)*61;
+                        const auto states=substitution.states;
+                        for(std::size_t i=0;i<states;++i) {
+                            const auto row=(cat*states+i)*states;
                             const double value=(native_matrices[a][row+left]+0.0)*(native_matrices[b][row+right]+0.0);
                             values[offset+i]=value;maximum=std::max(maximum,value);
                         }

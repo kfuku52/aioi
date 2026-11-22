@@ -1,3 +1,4 @@
+#include "aioi/detail/cpu_budget.hpp"
 #include "aioi/parameters.hpp"
 #include "aioi/dated.hpp"
 #include "aioi/progress.hpp"
@@ -81,7 +82,7 @@ std::unique_ptr<ReconciliationBackend> ParameterEstimator::make_dtl(DtlParameter
 bool ParameterEstimator::fit(const Tree& tree,JointScore& score,std::size_t& evaluations,std::size_t budget) {
     const double rate_scale=report_.dtl_mode=="dated"?report_.time->scale:1;
     const double rate_upper=report_.dtl_mode=="dated"?100:20;
-    auto consume=[&]() {if(evaluations>=budget) return false;++evaluations;++trials_;progress_poll();return true;};
+    auto consume=[&]() {if(evaluations>=budget || detail::CpuBudget::expired()) return false;++evaluations;++trials_;progress_poll();return true;};
     // Every parameter trial uses the actual likelihood; infeasible processes are
     // rejected. Numerical failures propagate, rather than becoming dummy scores.
     if(dtl_) {
@@ -247,7 +248,7 @@ bool ParameterEstimator::fit(const Tree& tree,JointScore& score,std::size_t& eva
 }
 bool ParameterEstimator::fit_sequence(const Tree& tree,JointScore& score,std::size_t& evaluations,std::size_t budget) {
     TimingScope timing(TimingPhase::sequence_parameter_fit);
-    auto consume=[&]() {if(evaluations>=budget) return false;++evaluations;++trials_;progress_poll();return true;};
+    auto consume=[&]() {if(evaluations>=budget || detail::CpuBudget::expired()) return false;++evaluations;++trials_;progress_poll();return true;};
     // Sequence likelihood is independent of reconciliation parameters. Updating
     // Q/ASRV invalidates every transition matrix before the next pruning pass.
     // Retain every strictly better evaluated state. Convergence and update-count

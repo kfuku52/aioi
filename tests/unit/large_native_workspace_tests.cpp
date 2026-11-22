@@ -112,4 +112,29 @@ int main() {try {
             native.set_substitution(substitution);
         }
     }
+    // Large DNA FreeRate reuses partials for equal ordered child patterns.
+    // Mixing ambiguity, constant columns, a relabelled tree and consecutive
+    // NNIs checks both equality classes and cache invalidation.
+    std::string dna_fasta;
+    const std::string bases="ACGTRYN?";
+    for(unsigned tip=0;tip<tips;++tip) {
+        dna_fasta+=">t"+std::to_string(tip)+"\n";
+        for(unsigned site=0;site<sites;++site)
+            dna_fasta+=site==0?'A':bases[rng()%bases.size()];
+        dna_fasta+='\n';
+    }
+    const auto dna=aioi::parse_fasta(dna_fasta,"dna");
+    const auto dna_model=aioi::make_substitution(aioi::parse_model("GTR+R4",aioi::Datatype::dna),aioi::Datatype::dna,params);
+    aioi::SequenceLikelihood shared_dna(dna,dna_model,true,true),full_dna(dna,dna_model,false);
+    auto dna_tree=original;
+    auto order=aioi::postorder(dna_tree);
+    for(unsigned phase=0;phase<2;++phase) {
+        near(shared_dna.evaluate(dna_tree),full_dna.evaluate(dna_tree));
+        aioi::NniCandidates candidates(dna_tree);
+        for(unsigned i=0;i<3;++i) {
+            if(!candidates.next()) throw std::runtime_error("Missing DNA NNI candidate");
+            near(shared_dna.evaluate(candidates.view()),full_dna.evaluate(candidates.tree()));
+        }
+        std::swap(dna_tree.nodes[order.front()].label,dna_tree.nodes[order[1]].label);
+    }
 } catch(const std::exception& e) {std::cerr<<e.what()<<'\n';return 1;}}

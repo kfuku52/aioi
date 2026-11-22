@@ -1,3 +1,47 @@
+## Process CPU search budget and R4 scale (2026-11-22)
+
+`infer --max-cpu-seconds` limits the process CPU spent from initialization
+through the last search stage, including seed, branch, root, topology and
+parameter trials. Cooperative stops emit a verified partial or an explicit
+unscored receipt. The record separates verification CPU from charged search
+time. The optional progress stream timestamps committed states on the same CPU
+clock. Numeric evaluations and rounds can still bind independently.
+
+The reference-enabled Release build passed 107/107 CTests. The expanded
+large-native FreeRate test also passed on rerun. Forced unscored output,
+input-prefix collision handling, deadline interruption during a branch or
+topology trial, independent rescoring and an earlier evaluation ceiling are
+covered. All 21 bundled source hashes matched. All 560 standing JC fits
+succeeded and matched the preceding fixed-work results. The R4 driver ran
+DNA and protein DTL fits on 32–10,000 tips. The 300-second target returned
+verified partials in both models, with no topology proposals in the default
+schedule. Keeping the two initial branch passes preserves the default search.
+
+[Workloads and measurements](validation/cpu-budget-r4-20261122/README.md) ·
+[Standing comparison](five_method_comparison.md) ·
+[CLI and output contract](file_formats.md#inference-budgets)
+
+## Automatic CLI inference budgets (2026-11-22)
+
+When an inference limit is omitted, the CLI sizes the evaluation ceiling from
+the number of gene tips and the SPR neighborhood. The first round calibrates
+the observed work. Improving rounds receive further allocations based on
+measured round costs. The independent round ceiling scales with tip count.
+Fixed-tree `evaluate` retains its previous limits. Stage diagnostics
+count finished neighborhoods and fully completed rounds, including for fixed
+limits.
+
+All 106 reference-enabled Release CTests passed. Across eight matched inputs,
+the released default hit its evaluation limit in 8/8. The new default
+completed 8/8 and matched the high-budget reference on output tree, score
+components and search counts. Specifying both former limits reproduced the
+released outcomes on 8/8. The 256-tip unrestricted DTL search completed in 131.2 s with 3,457,322 evaluations at the extended ceiling.
+The 1,000-tip default reached the external 90-second wall limit during the
+first SPR scan. The 560 standing results matched the preceding release on
+tree hashes, objective, metrics and stopping reasons.
+[Controls and complete results](validation/adaptive-search-budget-20261122/README.md) ·
+[Standing comparison](five_method_comparison.md#automatic-inference-budget-regression-2026-11-22)
+
 ## Sequence-only search delivery, 0.1.41-dev (2026-11-21)
 
 The release sets the sequence-only SPR radius to four when omitted. The

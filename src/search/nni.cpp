@@ -1,3 +1,4 @@
+#include "aioi/detail/cpu_budget.hpp"
 #include "aioi/search.hpp"
 #include "aioi/detail/mad_rooting.hpp"
 #include "aioi/timing.hpp"
@@ -34,7 +35,7 @@ RootEtaProfile profile_root_eta_impl(const Input& tree,const ReconciliationBacke
     RootEtaProfile best;best.eta=eta;best.score=baseline;
     best.score.reconciliation=best.score.objective=-std::numeric_limits<double>::infinity();
     auto trial=[&](double value,double& objective) {
-        if(evaluations>=budget) {best.complete=false;return false;}
+        if(evaluations>=budget || detail::CpuBudget::expired()) {best.complete=false;return false;}
         ++evaluations;++best.evaluations;progress_poll();
         const auto r=dtl.evaluate(tree,value);auto s=baseline;
         s.reconciliation=r.log_likelihood;s.ascertainment_correction=r.log_ascertainment_correction;
@@ -160,12 +161,23 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
     result.score=score_tree(result.tree,seq,model.reconciliation,model.eta,model.eta_penalty,
                             model.eta_precision,model.eta_center);
     if(options.mad_rooting) detail::apply_mad_root_weight(result.score,result.tree);
-    result.evaluations=1;
+    const auto hard_ceiling=options.max_evaluations;
+    auto evaluation_limit_reason=[&] {
+        if(detail::CpuBudget::expired()) return "max-cpu-seconds";
+        return options.max_evaluations<hard_ceiling?"automatic-round-allowance":"max-evaluations";
+    };
+    result.evaluations=1;result.evaluation_allowance=hard_ceiling;
     ProgressSearch progress(result,model.reconciliation?(model.eta_penalty||model.eta_precision||options.mad_rooting?"penalized_joint_tree":"joint_tree_ml"):"sequence_ml");
     auto trace=[&](const std::string& action) {std::ostringstream out;out<<std::setprecision(17)<<"{\"schema_version\":\"0.1.0\",\"software_version\":\"0.1.41-dev\",\"model_id\":\"search-cached-verified\",\"action\":"<<json_string(action)<<",\"evaluation\":"<<result.evaluations<<",\"objective\":";if(std::isfinite(result.score.objective)) out<<result.score.objective;else out<<"null";out<<"}";result.trace.push_back(out.str());progress_mark(action);};
     trace("initial");
+    auto stop_cpu=[&] {
+        if(!detail::CpuBudget::expired()) return false;
+        result.budget_exhausted=true;result.stop_reason="max-cpu-seconds";
+        return true;
+    };
+    if(stop_cpu()) return result;
     auto evaluate=[&](const Tree& candidate,JointScore& score,const JointScore* same_topology=nullptr,const CandidateTreeView* view=nullptr) {
-        if(result.evaluations>=options.max_evaluations) {result.budget_exhausted=true;result.stop_reason="max-evaluations";return false;}
+        if(result.evaluations>=options.max_evaluations || detail::CpuBudget::expired()) {result.budget_exhausted=true;result.stop_reason=evaluation_limit_reason();return false;}
         // Undated reconciliation does not depend on substitution branch lengths.
         if(same_topology) {score=*same_topology;score.sequence=seq.evaluate(candidate);}
         else if(view) {
@@ -181,6 +193,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
     auto optimize=[&](Tree& current,JointScore& current_score,const std::vector<NodeId>& ids,unsigned passes) {
         TimingScope timing(TimingPhase::branch_optimization);
         ProgressPhase progress_phase("branch_optimization");
+        if(stop_cpu()) return false;
         auto branch_scope=seq.branch_scope(current);
         EdgeLikelihood profile;
         const bool reuse_endpoints=MemoryBudget::current()==nullptr;
@@ -189,6 +202,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         for(unsigned pass=0;pass<passes;++pass) {
             const double before=current_score.objective;
             for(auto id:ids) {
+                if(stop_cpu()) return false;
                 if(id==current.root) continue;
                 const double original=current.nodes[id].length.value_or(.1);
                 seq.prepare_edge_likelihood(current,id,profile);
@@ -196,7 +210,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 auto trial=[&](double length,double& objective,const double* cached=nullptr) {
                     if(length==original) {objective=current_score.objective;return true;}
                     // Reserve one full BEAGLE verification for the best proposal.
-                    if(result.evaluations+1>=options.max_evaluations) {result.budget_exhausted=true;result.stop_reason="max-evaluations";return false;}
+                    if(result.evaluations+1>=options.max_evaluations || detail::CpuBudget::expired()) {result.budget_exhausted=true;result.stop_reason=evaluation_limit_reason();return false;}
                     if(cached) objective=*cached;
                     else {
                         objective=profile.evaluate(length)+current_score.reconciliation+current_score.parameter_prior;
@@ -217,7 +231,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 if(!options.mad_rooting) {
                     TimingScope newton_timing(TimingPhase::branch_newton);
                     for(unsigned iteration=0;iteration<12;++iteration) {
-                        if(result.evaluations+1>=options.max_evaluations) {complete=false;result.budget_exhausted=true;result.stop_reason="max-evaluations";break;}
+                        if(result.evaluations+1>=options.max_evaluations || detail::CpuBudget::expired()) {complete=false;result.budget_exhausted=true;result.stop_reason=evaluation_limit_reason();break;}
                         const auto d=profile.derivatives(x);++result.evaluations;progress_poll();
                         const double objective=d[0]+current_score.reconciliation+current_score.parameter_prior;
                         if(objective>best_objective+1e-8) {best_length=x;best_objective=objective;}
@@ -246,7 +260,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                     constexpr double lo=1e-6, hi=10-lo;
                     x=std::clamp(original,lo,hi);
                     for(unsigned iteration=0;iteration<8;++iteration) {
-                        if(result.evaluations+1>=options.max_evaluations) break;
+                        if(result.evaluations+1>=options.max_evaluations || detail::CpuBudget::expired()) break;
                         std::optional<std::array<double,2>> mad;
                         {
                             TimingScope timing_mad(TimingPhase::mad_branch_derivatives);
@@ -322,14 +336,14 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         ProgressPhase progress_phase("parameter_fitting");
         if(!model.fit_parameters) return true;
         if(!model.fit_parameters(result.tree,result.score,result.evaluations,options.max_evaluations)) {
-            result.budget_exhausted=true;result.stop_reason="max-evaluations";trace("parameters-budget");return false;
+            result.budget_exhausted=true;result.stop_reason=evaluation_limit_reason();trace("parameters-budget");return false;
         }
         trace("parameters");return true;
     };
     if(!all_branches(2)) return result;
     if(model.fit_sequence_parameters) {
         ProgressPhase progress_phase("sequence_parameter_fitting");
-        if(!model.fit_sequence_parameters(result.tree,result.score,result.evaluations,options.max_evaluations)) {result.budget_exhausted=true;result.stop_reason="max-evaluations";return result;}
+        if(!model.fit_sequence_parameters(result.tree,result.score,result.evaluations,options.max_evaluations)) {result.budget_exhausted=true;result.stop_reason=evaluation_limit_reason();return result;}
         trace("initial-DNA-parameters");if(!all_branches(2)) return result;
     }
     // On a poor starting tree, estimating a rate as exactly zero can lock out
@@ -351,9 +365,9 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         if(model.reconciliation&&profile&&model.profile_root_eta) {
             const auto fitted=view?profile_root_eta(*view,*model.reconciliation,score,eta,model.eta_penalty,result.evaluations,options.max_evaluations,model.eta_precision,model.eta_center,model.eta_hint):profile_root_eta(t,*model.reconciliation,score,eta,model.eta_penalty,result.evaluations,options.max_evaluations,model.eta_precision,model.eta_center,model.eta_hint);
             score=fitted.score;eta=fitted.eta;result.root_eta_evaluations+=fitted.evaluations;
-            if(!fitted.complete) {result.budget_exhausted=true;result.stop_reason="max-evaluations";return false;}
+            if(!fitted.complete) {result.budget_exhausted=true;result.stop_reason=evaluation_limit_reason();return false;}
         } else {
-            if(result.evaluations>=options.max_evaluations) {result.budget_exhausted=true;result.stop_reason="max-evaluations";return false;}
+            if(result.evaluations>=options.max_evaluations || detail::CpuBudget::expired()) {result.budget_exhausted=true;result.stop_reason=evaluation_limit_reason();return false;}
             if(model.reconciliation) {
                 const auto r=view?model.reconciliation->evaluate(*view,eta):model.reconciliation->evaluate(t,eta);score.reconciliation=r.log_likelihood;score.ascertainment_correction=r.log_ascertainment_correction;
                 score.parameter_prior=eta_regularization(eta,model.eta_penalty,model.eta_precision,model.eta_center);score.update_objective();
@@ -362,7 +376,23 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         }
         return true;
     };
+    // Initialization and the first neighborhood may cost more than the size
+    // estimate. Let that calibration round use the stage's hard ceiling.
+    std::size_t peak_round_work=0;
+    auto finish_improving_round=[&](std::size_t start) {
+        ++result.completed_rounds;
+        if(options.automatic_round_allowance) {
+            peak_round_work=std::max(peak_round_work,result.evaluations-start);
+            const auto remaining=hard_ceiling-result.evaluations;
+            const auto reserve=std::max(options.automatic_round_allowance,4*std::min(peak_round_work,hard_ceiling/4));
+            options.max_evaluations=result.evaluations+std::min(remaining,reserve);
+            result.evaluation_allowance=options.max_evaluations;
+        }
+        progress_mark("round_end");
+    };
     for(std::size_t round=0;round<options.max_rounds;++round) {
+        if(stop_cpu()) return result;
+        const auto round_start_evaluations=result.evaluations;
         if(!parameters_active&&round>=5) {
             parameters_active=true;if(!fit()||!all_branches(2)) return result;
         }
@@ -433,6 +463,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             return true;
         };
         if(!scan_nni()||(options.topology_moves=="spr"&&!scan_spr())) {commit();return result;}
+        ++result.completed_neighborhoods;
         if(options.optimize_branches) {
             // Union of joint, sequence, reconciliation and evenly spaced
             // exploratory candidates; no single score discards every candidate.
@@ -446,7 +477,10 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             }
             if(options.candidate_refinements&&model.local_msc&&!ranked.empty()) {
                 std::vector<double> guide;guide.reserve(ranked.size());
-                for(const auto& c:ranked) guide.push_back(model.local_msc->rank(view(c)));
+                for(const auto& c:ranked) {
+                    if(stop_cpu()) {commit();return result;}
+                    guide.push_back(model.local_msc->rank(view(c)));
+                }
                 std::iota(indices.begin(),indices.end(),0);
                 std::stable_sort(indices.begin(),indices.end(),[&](auto a,auto b) {
                     if(guide[a]!=guide[b]) return guide[a]>guide[b];
@@ -485,7 +519,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             if(!fit()||!all_branches(8)) return result;
             const double continuous_gain=result.score.objective-before;
             if(continuous_gain>(fit_free_rate?free_rate_round_tolerance:1e-7)) {
-                progress_mark("round_end");
+                finish_improving_round(round_start_evaluations);
                 continue;
             }
             free_rate_plateau=fit_free_rate&&continuous_gain>1e-7;
@@ -524,15 +558,15 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         const auto accepted_before_commit=result.accepted_moves;
         commit();
         if(free_rate_plateau&&result.accepted_moves==accepted_before_commit) {
-            result.stop_reason="free-rate-small-continuous-gain";
+            ++result.completed_rounds;result.stop_reason="free-rate-small-continuous-gain";
             trace("stop");
             return result;
         }
         if(!(result.score.objective>original_score+1e-8)) {
-            result.stop_reason="no-improving-tested-move";trace("stop");return result;
+            ++result.completed_rounds;result.stop_reason="no-improving-tested-move";trace("stop");return result;
         }
         if((parameters_active&&!fit())||!all_branches(4)) return result;
-        progress_mark("round_end");
+        finish_improving_round(round_start_evaluations);
     }
     result.budget_exhausted=true;result.stop_reason="max-rounds";trace("budget");return result;
 }

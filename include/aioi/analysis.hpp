@@ -36,6 +36,8 @@ struct AnalysisOptions {
     std::string terminal_nni="auto";
     unsigned root_cycles=3;
     std::string root_model="circulation";
+    bool automatic_evaluations=false,automatic_rounds=false;
+    std::optional<double> max_cpu_seconds;
 };
 int run_analysis(const AnalysisOptions&,bool infer);
 }

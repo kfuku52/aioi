@@ -1,0 +1,32 @@
+--- a/src/search/nni.cpp
++++ b/src/search/nni.cpp
+@@ -340,7 +340,28 @@
+         }
+         trace("parameters");return true;
+     };
+-    if(!all_branches(2)) return result;
++    const bool early_nni=seq.uses_free_rate() && result.tree.nodes.size()>=1999 && model.fit_sequence_parameters;
++    if(!all_branches(early_nni?1:2)) return result;
++    if(early_nni) {
++        const Tree current=result.tree;
++        NniCandidates moves(current);
++        const auto interval=std::max<std::size_t>(1,(current.nodes.size()-3)/64);
++        std::size_t position=0;
++        Tree best_tree;
++        auto best_score=result.score;
++        while(!stop_cpu() && moves.next()) {
++            if(position++%interval!=0) continue;
++            auto candidate=moves.view();JointScore score;
++            if(!evaluate(candidate.tree(),score,nullptr,&candidate)) break;
++            ++result.topology_candidates;
++            if(score.objective>best_score.objective+1e-8) {best_score=score;best_tree=candidate.tree();}
++        }
++        if(!best_tree.nodes.empty()) {
++            result.tree=std::move(best_tree);result.score=best_score;++result.accepted_moves;
++            trace("early-nni");
++        }
++        if(result.budget_exhausted) return result;
++    }
+     if(model.fit_sequence_parameters) {
+         ProgressPhase progress_phase("sequence_parameter_fitting");
+         if(!model.fit_sequence_parameters(result.tree,result.score,result.evaluations,options.max_evaluations)) {result.budget_exhausted=true;result.stop_reason=evaluation_limit_reason();return result;}

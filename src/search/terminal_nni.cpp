@@ -1,3 +1,4 @@
+#include "aioi/detail/cpu_budget.hpp"
 #include "aioi/detail/terminal_nni.hpp"
 #include "aioi/detail/nonreversible_roots.hpp"
 #include "aioi/error.hpp"
@@ -89,19 +90,20 @@ struct Scorer {
     TerminalNniResult& result;
     std::size_t budget;
     bool charge(std::size_t n) {
-        if (n>budget-result.evaluations) {result.exhausted=true;return false;}
+        if (n>budget-result.evaluations || CpuBudget::expired()) {result.exhausted=true;return false;}
         result.evaluations+=n;
         progress_poll();
         return true;
     }
     using Scores=std::map<Edge,double>;
     Scores reconciliation(const Graph& g) {
-        if (!charge(g.adj.size()-2)) return {};
+        if (g.adj.size()-2>budget-result.evaluations) {result.exhausted=true;return {};}
         const auto tree=g.rooted(g.first_edge());
         RootInsideReuse reuse(&dtl,tree);
         RootCandidates roots(tree);
         Scores out;
         while (roots.next()) {
+            if (!charge(1)) return {};
             const auto& t=roots.tree();
             const auto& ends=t.nodes[t.root].children;
             out.emplace(std::minmax(ends[0],ends[1]),dtl.evaluate(t,eta).log_likelihood);

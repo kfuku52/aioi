@@ -1,0 +1,37 @@
+#include "aioi/detail/cpu_budget.hpp"
+#include "aioi/search.hpp"
+#include <cmath>
+#include <iostream>
+#include <stdexcept>
+
+namespace {
+double ticks=0;
+double step_clock() {return ticks++;}
+void require(bool condition,const char* message) {
+    if(!condition) throw std::runtime_error(message);
+}
+}
+int main() {try {
+    using aioi::detail::CpuBudget;
+    aioi::Alignment alignment;
+    alignment.sites=alignment.columns=24;
+    for(unsigned i=0;i<6;++i)
+        for(unsigned j=0;j<24;++j)
+            alignment.masks[std::string(1,static_cast<char>('a'+i))].push_back(1ULL<<((i+j*j+i*j)%4));
+    const auto tree=aioi::parse_newick("(((a:.2,c:.3):.1,b:.2):.3,((d:.2,f:.3):.1,e:.2):.1);",false);
+    const auto model=aioi::make_substitution(aioi::parse_model("GTR+R4",aioi::Datatype::dna),aioi::Datatype::dna);
+    for(bool branches:{false,true}) for(unsigned limit:{2,8,21,45}) {
+        aioi::SequenceLikelihood sequence(alignment,model);
+        aioi::SearchOptions options;options.max_rounds=100;options.max_evaluations=100000;
+        options.optimize_branches=branches;options.topology_moves="spr";options.root_search="fixed";
+        ticks=0;
+        CpuBudget budget(limit,step_clock);
+        const auto fit=aioi::search_nni(tree,sequence,nullptr,0,options);
+        require(fit.evaluations>0 && fit.evaluations<options.max_evaluations,"unexpected work count");
+        require(fit.budget_exhausted && fit.stop_reason=="max-cpu-seconds","deadline did not bind");
+        aioi::SequenceLikelihood fresh(alignment,model,false);
+        require(std::abs(fresh.evaluate(fit.tree)-fit.score.objective)<1e-7,"partial tree and score disagree");
+    }
+    require(!CpuBudget::expired(),"expired budget leaked out of its scope");
+    return 0;
+} catch(const std::exception& e) {std::cerr<<e.what()<<'\n';return 1;}}

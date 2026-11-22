@@ -35,7 +35,7 @@ Usage:
                 --dtl-parameters rates.json --x-rate fixed:0.1
   aioi infer [evaluate options] [--root-search adaptive|all|fixed]
              [--rate-optimizer legacy|analytic] [--traceback-mode off|viterbi_derivation]
-             [--max-evaluations 10000] [--max-rounds 10]
+             [--max-evaluations N] [--max-rounds N] [--max-cpu-seconds SECONDS]
              (explicit evaluation cap up to 1000000000000 on 64-bit builds)
              [--branch-optimization on|off] [--topology-moves nni|spr]
              [--mad-branch-newton|--mad-branch-brent]
@@ -87,6 +87,9 @@ Fixed DNA options: --frequencies A,C,G,T; --exchangeabilities AC,AG,AT,CG,CT,GT;
 FreeRate options: --free-rate-rates r1,...,rk and --free-rate-weights w1,...,wk.
 infer performs NNI/SPR, bounded continuous branch optimization and root search.
 Root adaptive/all currently scans all edges. SPR radius 0 means all distances.
+Inference budgets default to automatic leaf-count and round-work sizing; explicit limits are binding.
+--max-cpu-seconds sets a shared process CPU allowance from inference initialization.
+A time-limited fit is independently rescored (exit 6). Final reporting uses extra CPU.
 Sequence-only SPR defaults to radius 4. Reconciliation searches default to 0.
 Root cache defaults to 128 MiB; 0 disables retained directions. Its accounting
 limit is separate from process RSS. Larger budgets trade memory for reuse.
@@ -137,7 +140,7 @@ aioi::ValidationOptions arguments(int argc, char** argv,aioi::AnalysisOptions* a
             name.erase(2,5); // Canonicalise legacy aliases before duplicate checking.
         if (!seen.insert(name).second) aioi::invalid("Duplicate option: " + name);
         const std::set<std::string> supported{"--species-tree","--gene-tree","--alignment","--mapping","--datatype","--model","--species-quality","--species-metadata","--species-units","--dtl-mode","--reconciliation","--discordance-model","--x-rate","--origin","--ascertainment","--default-detection","--fragmented-weight","--stem-length","--time-unit","--undated-branch-model","--dated-max-step"};
-        const std::set<std::string> analysis_options{"--omega","--codon-frequencies","--root-model","--root-cycles","--terminal-nni","--root-evidence","--event-support","--support-roots","--support-seed","--support-draws","--mad-rooting","--mad-branch-newton","--mad-branch-brent","--event-stability","--event-decoder","--event-candidates","--event-x-beta","--event-inference","--event-draws","--event-refit-rounds","--event-seed","--parameter-mode","--rate-optimizer","--traceback-mode","--dtl-parameters","--root-search","--max-evaluations","--max-rounds","--branch-optimization","--prefix","--force","--threads","--seed","--frequencies","--exchangeabilities","--kappa","--gamma-shape","--free-rate-rates","--free-rate-weights","--invariant-fraction","--topology-moves","--spr-radius","--candidate-refinements","--sequence-seed","--root-eta-profile","--root-support","--root-cache-mib","--inside-cache-mib","--x-penalty","--local-msc","--local-msc-mean","--local-msc-windows","--msc-eta","--msc-eta-strength","--memory-limit","--profile-timing","--progress-log","--progress-interval"};
+        const std::set<std::string> analysis_options{"--omega","--codon-frequencies","--root-model","--root-cycles","--terminal-nni","--root-evidence","--event-support","--support-roots","--support-seed","--support-draws","--mad-rooting","--mad-branch-newton","--mad-branch-brent","--event-stability","--event-decoder","--event-candidates","--event-x-beta","--event-inference","--event-draws","--event-refit-rounds","--event-seed","--parameter-mode","--rate-optimizer","--traceback-mode","--dtl-parameters","--root-search","--max-evaluations","--max-rounds","--max-cpu-seconds","--branch-optimization","--prefix","--force","--threads","--seed","--frequencies","--exchangeabilities","--kappa","--gamma-shape","--free-rate-rates","--free-rate-weights","--invariant-fraction","--topology-moves","--spr-radius","--candidate-refinements","--sequence-seed","--root-eta-profile","--root-support","--root-cache-mib","--inside-cache-mib","--x-penalty","--local-msc","--local-msc-mean","--local-msc-windows","--msc-eta","--msc-eta-strength","--memory-limit","--profile-timing","--progress-log","--progress-interval"};
         if (!supported.contains(name)&&(!analysis||!analysis_options.contains(name))) aioi::unsupported("Unsupported option: " + name);
         if(analysis&&name=="--force") {analysis->force=true;continue;}
         if(analysis&&name=="--mad-rooting") {analysis->search.mad_rooting=true;continue;}
@@ -248,13 +251,18 @@ aioi::ValidationOptions arguments(int argc, char** argv,aioi::AnalysisOptions* a
                 else analysis->event_decision.seed=static_cast<std::uint64_t>(n);
             }
             else if(name=="--x-penalty") {const double n=aioi::parse_number(value,name);if(n<0||n>1e6) aioi::invalid("x-penalty must be in [0,1000000]");analysis->x_penalty=n;}
+            else if(name=="--max-cpu-seconds") analysis->max_cpu_seconds=aioi::parse_number(value,name);
             else if(name=="--max-evaluations"||name=="--max-rounds") {
                 // Leave headroom for the DTLX boundary budget's multiply by3.
                 // Defaults and the round limit are unchanged; long explicit
                 // inference runs may exceed the former100million trial cap.
                 const double upper=name=="--max-evaluations"?std::min(1000000000000.0,static_cast<double>(std::numeric_limits<std::size_t>::max()/4)):100000000.0;
                 const double n=aioi::parse_number(value,name);if(n<1||n>upper||std::floor(n)!=n) aioi::invalid(name+" must be an integer in [1,"+std::to_string(static_cast<std::size_t>(upper))+"]");
-                if(name=="--max-evaluations") analysis->search.max_evaluations=static_cast<std::size_t>(n);else analysis->search.max_rounds=static_cast<std::size_t>(n);
+                if(name=="--max-evaluations") {
+                    analysis->automatic_evaluations=false;analysis->search.max_evaluations=static_cast<std::size_t>(n);
+                } else {
+                    analysis->automatic_rounds=false;analysis->search.max_rounds=static_cast<std::size_t>(n);
+                }
             } else if(name=="--codon-frequencies"||name=="--frequencies"||name=="--exchangeabilities"||name=="--free-rate-rates"||name=="--free-rate-weights") {
                 std::vector<double> values;std::size_t begin=0;
                 while(true) {const auto end=value.find(',',begin);values.push_back(aioi::parse_number(value.substr(begin,end==std::string::npos?end:end-begin),name));if(end==std::string::npos) break;begin=end+1;}
@@ -283,7 +291,9 @@ int run(int argc, char** argv) {
     } else if (command == "validate") {
         std::cout << aioi::validation_json(aioi::validate_inputs(arguments(argc,argv)));
     } else if(command=="evaluate"||command=="infer") {
-        aioi::AnalysisOptions options;options.search.topology_moves="spr";options.input=arguments(argc,argv,&options);
+        aioi::AnalysisOptions options;options.search.topology_moves="spr";
+        options.automatic_evaluations=options.automatic_rounds=command=="infer";
+        options.input=arguments(argc,argv,&options);
         for(int i=0;i<argc;++i) options.arguments.emplace_back(argv[i]);
         if(command=="infer"&&options.input.reconciliation=="none"&&options.search.topology_moves=="spr"&&
            std::find(options.arguments.begin(),options.arguments.end(),"--spr-radius")==options.arguments.end())
