@@ -15,24 +15,27 @@ The empirical Kew 4471 family has 10,000 tips and a fixed root under sequence-on
 | Linux asymmetric DTL | LG+R4 | 481,325 | 1 / 1 | 269.74 / 270.56 | 269.83 / 270.66 | 3.920 / 2.464 |
 | Linux asymmetric DTL | GTR+R4 | 554,103 | 1 / 1 | 243.93 / 243.68 | 243.98 / 243.78 | 2.550 / 1.849 |
 | Linux Kew | GTR+R4 | 776,185 | 1 / 1 | 188.51 / 185.28 | 188.57 / 185.37 | 3.837 / 3.023 |
-| macOS Kew | LG+R4 | 160,000 | 1 / 1 | 76.83 / 77.45 | 171.56 / 162.41 | 7.855 / 4.207 |
+| macOS Kew | LG+R4 | 160,000 | 2 / 2 | 76.55 / 76.84 | 158.81 / 153.46 | 7.627 / 4.623 |
+| macOS Kew | GTR+R4 | 180,000 | 2 / 2 | 42.83 / 42.40 | 86.69 / 87.17 | 6.862 / 3.658 |
+| macOS asymmetric DTL | LG+R4 | 481,325 | 1 / 1 | 137.94 / 138.29 | 333.13 / 308.60 | 2.745 / 3.563 |
+| macOS asymmetric DTL | GTR+R4 | 554,103 | 1 / 1 | 111.83 / 111.04 | 234.02 / 204.49 | 3.315 / 2.819 |
 
 Linux used GCC 13.3 on AArch64, two VM vCPUs and a 6,500 MiB cgroup for this table. The two shorter empirical controls ran fresh in the same panel. The two asymmetric controls and the longer empirical DNA control reused the same-day execution of the exact preceding binary, arguments and input inventory. The JSON records UTC completion times for each. macOS used Apple clang on an M2 Max shared with other jobs. Only complete, paired repetitions enter the timing table. Their entries are arithmetic means. Each process includes initialization, search, independent sequence and reconciliation verification, and output. The Linux and macOS wall ceilings were 1,800 and 2,400 seconds respectively.
 
 The fresh empirical protein comparison lowered peak RSS from 6.049 to 4.109 GiB. Sampled search peaks were 4.109 and 4.110 GiB, while sampled finalization peaks were 5.999 and 1.161 GiB. Child-process peak RSS is from `wait4`. Samples at approximately 250 ms explain which phase holds the memory. On the asymmetric family the change reduced GTR+R4 peak RSS from 2.550 to 1.849 GiB and LG+R4 from 3.920 to 2.464 GiB. CPU times were close in both comparisons.
 
-At 5,500 MiB, both empirical protein fits completed with identical scores and trees. Whole-process peak RSS was 5.352 / 4.108 GiB, and CPU time was 161.34 / 157.58 s. This cgroup allowed swap equal to its RAM capacity. A cumulative cgroup snapshot after the reference finished recorded swap usage during the panel. The fresh 5,000 MiB zero-swap pair is listed in the coverage table.
+At 5,500 MiB, both empirical protein fits completed with identical scores and trees. Whole-process peak RSS was 5.352 / 4.108 GiB, and CPU time was 161.34 / 157.58 s. This cgroup allowed swap equal to its RAM capacity. A cumulative cgroup snapshot after the reference finished recorded swap usage during the panel. Under 5,000 MiB with swap disabled, the blocked verifier returned the independently checked tree at the 160,000-evaluation ceiling (exit 6, 4.108 GiB peak RSS, 155.39 CPU seconds). In a fresh container with the same settings the preceding binary was killed during finalization (SIGKILL, child status −9). Its cgroup recorded one OOM kill. Neither container used swap.
 
 ## Coverage and numerical checks
 
-Snapshot at 2026-11-22T15:12:05.407540+00:00. Scientific comparisons include input hashes, returned Newick bytes, all log-score components, fitted model and Q, rounds, evaluations, branch updates, topology proposals and accepted moves.
+Snapshot at 2026-11-22T15:49:22.318912+00:00. Scientific comparisons include input hashes, returned Newick bytes, all log-score components, fitted model and Q, rounds, evaluations, branch updates, topology proposals and accepted moves.
 
 | Panel | Memory setting | Planned | Verified at search cap | OOM | Other failure | Timeout | Pending |
 |---|---|---:|---:|---:|---:|---:|---:|
 | Linux AArch64 | 6,500 MiB | 7 | 7 | 0 | 0 | 0 | 0 |
 | Linux Kew LG | 5,500 MiB | 2 | 2 | 0 | 0 | 0 | 0 |
-| Linux Kew LG | 5,000 MiB, swap disabled | 2 | 0 | 0 | 0 | 0 | 2 |
-| macOS arm64 | 64 GiB shared host | 12 | 2 | 0 | 0 | 0 | 10 |
+| Linux Kew LG | 5,000 MiB, swap disabled | 2 | 1 | 1 | 0 | 0 | 0 |
+| macOS arm64 | 64 GiB shared host | 12 | 12 | 0 | 0 | 0 | 0 |
 
 The macOS Release suite passed 83/83. The two affected macOS memory tests passed after adding fitted GTR/LG FreeRate checks with ambiguity, repeated sites and block tails. Linux AArch64 passed the native large-workspace test and the fitted FreeRate memory test. All 24 independent fitted-state probes completed. They tested unblocked BEAGLE and three block widths, with a second execution of the unblocked and default sizes. The table gives whole-probe CPU and peak RSS for those pairs. The score matched across all four block widths in each family and model.
 
