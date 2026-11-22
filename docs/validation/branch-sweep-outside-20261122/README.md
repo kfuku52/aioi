@@ -63,3 +63,5 @@ python3 benchmarks/generax/fair_compare_verify.py --directory "$OUT" --cache "$C
 - [Empirical input registration](../../../benchmarks/cpu_budget_r4/kew_4471_suite.json)
 - [Asymmetric simulation registration](../../../benchmarks/cpu_budget_r4/asymmetric_suite.json)
 - [Five-method protocol](../../../benchmarks/generax/README.md)
+
+[Search quality relative to 899a80c8 at 120 CPU seconds on the 10,000-tip families](cpu-budget-quality.md)
