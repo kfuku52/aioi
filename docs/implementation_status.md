@@ -1,3 +1,7 @@
+## Bounded GTR+R4 and LG+R4 model-fit benchmark (2026-11-22)
+
+The optional release benchmark times the sequence optimizer on a supplied tree and independently verifies its returned model with full BEAGLE pruning. The benchmark target built with testing disabled. On the registered 32-tip inputs, limits of 1 and 12 used exactly that many evaluations for each model. With a limit of 3,000, GTR+R4 finished in 1,158 and LG+R4 in 770. All six scores agreed with the independent verifier. [Build, inputs and JSON fields](../benchmarks/cpu_budget_r4/README.md#fast-fixed-tree-model-fit)
+
 ## Asymmetric 10,000-tip topology recovery (2026-11-22)
 
 A registered AliSim panel covers one uneven 1,000-species family with 4–16 sequenced copies per species. Independent regeneration reproduced all ten input hashes. Starting from unrooted RF 106, the committed GTR+R4 and LG+R4 searches reached RF 66 and 66, respectively, under individual 120-CPU-second limits. Both returned verified partials. [Inputs, component scores and timing](validation/asymmetric-10k-20261122/README.md)

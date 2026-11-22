@@ -93,3 +93,26 @@ aioi infer --alignment "$d/alignment.fa" --gene-tree "$d/gene.nwk" \
 ```
 
 For the protein panel use the `aa` directory, `--datatype aa --model LG+R4` and a new prefix. Report RF against `truth.nwk` alongside Aioi's sequence and DTL components, the joint objective, realized work and stopping reason.
+
+## Fast fixed-tree model fit
+
+The opt-in probe runs the sequence parameter optimizer used by inference. Use it
+to compare the cost of fitting GTR+R4 or LG+R4 on a 10,000-tip tree without
+repeating the initial branch sweeps. It accepts a FASTA alignment, rooted binary
+gene tree with branch lengths, datatype and maximum number of model evaluations.
+
+```sh
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DAIOI_BUILD_BENCHMARKS=ON
+cmake --build build --config Release --target aioi_r4_model_fit_probe
+build/aioi_r4_model_fit_probe /tmp/kew4-4471/dna/alignment.fa /tmp/kew4-4471/dna/gene.nwk dna 12
+```
+
+Use the same alignment, tree
+and evaluation cap for each binary. A cap of 12 exercises the start and early
+parameter trials. Use 60 for a longer fit. The JSON records input hashes,
+evaluation count, completion status, initial and fitted log likelihoods, the
+fitted Q matrix, frequencies, exchangeabilities, rates and weights. Compare
+these fields before comparing times. The reported CPU and wall seconds cover
+the full parameter-fit call, including any per-fit setup. Initial scoring and
+the independent final BEAGLE check run outside this interval. Whole-search
+timing and topology recovery use the inference benchmarks above.
