@@ -1,6 +1,6 @@
 # Reusing the resident site block when scoring branches
 
-On the 1,000-species, 10,000-tip asymmetric family, retaining one block of conditional likelihoods between consecutive edge preparations reduced whole-process CPU by 17–19% on Linux and 22% on macOS for LG+R4 at 1,000 evaluations. Every fixed-work pair returned identical tree lengths, topology, objective components, model parameters and logical search work.
+On the 1,000-species, 10,000-tip asymmetric family, retaining one block of conditional likelihoods between consecutive edge preparations reduced whole-process CPU by 17–19% on Linux and 22% on macOS for LG+R4 with a 1,000-evaluation ceiling. Every fixed-work pair returned identical tree lengths, topology, objective components, model parameters and logical search work.
 
 When an explicit memory budget divides the alignment into site blocks, only one block is resident. Each branch-optimization step needs an edge profile covering all patterns. The new traversal starts at the resident end of the alignment. It stores every contribution at its original pattern index. Subsequent root scoring retains the original summation order. The policy uses the same block widths, allocation plan and final independent verifier.
 
@@ -19,7 +19,7 @@ The component comparison used the same Release settings, one requested worker an
 | GTR+R4, 130 | macOS | 1 | 40.57 → 34.93 | 110.16 → 88.57 | 1.670 → 1.671 |
 | GTR+R4, 130 | macOS | 2 | 42.68 → 37.42 | 102.50 → 95.67 | 1.686 → 1.680 |
 
-At the 6 GiB limit, each protein fit used 58 of 256 patterns per block and the count of native partials fell from 13,799,310 to 11,060,560. The paired DNA fits used 256 patterns per block and the count fell from 1,139,943 to 780,089. With automatic memory selection the LG 1,000-evaluation control fit in a single workspace. Both programs then computed 21,112 partials. CPU was 67.89 → 67.18 seconds on Linux and 32.40 → 33.33 on macOS. The explicit memory limit can materially increase the cost of this workload.
+At the 6 GiB limit, each protein fit used 58 of 256 patterns per block and the count of native partials fell from 13,799,310 to 11,060,560. At the 1,000-evaluation ceiling the protein pairs consumed 1,000 search evaluations on Linux and 999 on macOS. Each arm used the same count as its paired comparator. The paired DNA fits used 256 patterns per block and the count fell from 1,139,943 to 780,089. With automatic memory selection the LG 1,000-evaluation control fit in a single workspace. Both programs then computed 21,112 partials. CPU was 67.89 → 67.18 seconds on Linux and 32.40 → 33.33 on macOS. The explicit memory limit can materially increase the cost of this workload.
 
 The component panel ran all 44 registered processes. The 32 evaluation-limited and eight CPU-limited fits returned verified partials. Four 32 MiB controls returned the expected resource rejection (exit 5). There were zero missing fits, unexpected failures or wall timeouts. At 15 search CPU seconds the LG joint score was identical within each pair, with Linux CPU 78.81 → 82.52 seconds and macOS CPU 45.00 → 44.52. At 120 search CPU seconds the GTR joint score improved by 406.08 on Linux and 411.32 on macOS. These timed outcomes include differences in search progress. [Full component measurements and output inventories](original-measurements.json.gz)
 
@@ -33,6 +33,19 @@ The current integration adds the same change to 340f6d0c. Its entire likelihood 
 | GTR+R4 | 2GiB | 128 / 128 | 28.23 → 23.69 | 81.45 → 67.74 | 0.894 → 0.915 |
 
 On this locus the CPU reduction was 26.8% for LG+R4 and 16.1% for GTR+R4. The extra macOS and GNU integration runs registered in the archive are ongoing. They are outside the completed totals reported here.
+
+## Independent fixed-tree likelihoods
+
+IQ-TREE 3.1.4 and aioi each rescored the four returned trees with the emitted branch lengths, state frequencies, substitution model and four FreeRate categories fixed. The four native replays reproduced the reported sequence scores within 10⁻⁶, and the four IQ-TREE replays within 10⁻⁴. For the multicopy family this verifies the sequence component of the joint objective. IQ-TREE performed zero topology-search iterations in these checks.
+
+| Data | Model | Search evaluations used in source fit | Returned sequence log likelihood | Aioi replay minus returned | IQ-TREE replay minus returned |
+|---|---|---:|---:|---:|---:|
+| Kew 4757 | LG+R4 | 300 | -226826.569717 | +0.000000000 | +0.000016746 |
+| Kew 4757 | GTR+R4 | 300 | -788769.145150 | +0.000000000 | +0.000049694 |
+| Asymmetric multicopy | LG+R4 | 999 | -1317499.313112 | +0.000000000 | +0.000011926 |
+| Asymmetric multicopy | GTR+R4 | 130 | -2902154.269354 | +0.000000000 | -0.000046179 |
+
+The archive contains the four exact trees and models, the eight commands and input/output inventories. [Fixed-tree likelihood replay](fixed-state-replay.json.gz)
 
 ## Five-method regression
 

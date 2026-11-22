@@ -1,6 +1,6 @@
 ## Reusing resident site blocks during branch optimization (2026-11-23)
 
-At 300 evaluations on the 10,000-species Kew 4757 alignment, LG+R4 CPU fell from 67.70 to 49.57 seconds with a 3 GiB limit and GTR+R4 from 28.23 to 23.69 seconds with 2 GiB. Both pairs matched in final tree with lengths, scores, parameters and search work. On the simulated 10,000-tip multicopy family with 6 GiB, LG+R4 used 17–19% less CPU on Linux and 22% less on macOS at 1,000 evaluations. The integrated binary passed 107 CTests and all 336 aioi fits in the 560-fit comparison. [Per-arm CPU, wall time, RSS, scientific checks and limits](validation/blocked-edge-endpoint-20261123/README.md)
+At 300 evaluations on the 10,000-species Kew 4757 alignment, LG+R4 CPU fell from 67.70 to 49.57 seconds with a 3 GiB limit and GTR+R4 from 28.23 to 23.69 seconds with 2 GiB. Both pairs matched in final tree with lengths, scores, parameters and search work. On the simulated 10,000-tip multicopy family with 6 GiB, LG+R4 used 17–19% less CPU on Linux and 22% less on macOS with a 1,000-evaluation ceiling (1,000 consumed on Linux and 999 on macOS). IQ-TREE 3.1.4 independently reproduced all four fixed-tree sequence log likelihoods within 0.0001. The integrated binary passed 107 CTests and all 336 aioi fits in the 560-fit comparison. [Per-arm CPU, wall time, RSS, scientific checks and limits](validation/blocked-edge-endpoint-20261123/README.md)
 
 ## Timing the FreeRate screen within the first branch pass (2026-11-23)
 
