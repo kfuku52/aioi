@@ -44,6 +44,16 @@ case come from a single fit. The status, exit code and wall timeout distinguish
 a verified partial fit, an unscored receipt, or a missing result. Child CPU and
 peak RSS come from wait4. Child CPU includes final verification and output.
 
+`first_topology_move` records the first accepted NNI or SPR update in the
+primary search. With `--baseline`, the candidate's `baseline_target` records
+the first primary-search snapshot within 10⁻⁷ log units of, or above, the
+baseline's verified terminal objective. A baseline stopped at its budget can
+supply this target. The snapshot includes its search CPU timestamp, elapsed
+wall time at logging, score components and evaluation counts. Periodic
+checkpoints can capture a crossing between named updates. A null target
+means the baseline supplied no verified score. A finite target with a null
+crossing means no recorded primary-search snapshot reached it.
+
 The [within-family threading study](../../docs/validation/thread-scaling-r4-20261122/README.md)
 contains the experimental patch and commands for fixed-work, fixed-CPU and
 fixed-tree comparisons on these inputs.

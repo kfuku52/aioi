@@ -1,3 +1,7 @@
+## Time to baseline objective in the 10,000-tip R4 benchmark (2026-11-23)
+
+The paired CPU-budget runner records the first accepted NNI/SPR and the first recorded primary-search state reaching the verified baseline score. Five native CLI smoke runs covered paired and single-binary output. A separate 421-snapshot replay checked all 14 bounded Linux fits across seven conditions, including two crossings inside a branch sweep. With 120 search CPU seconds on the asymmetric GTR+R4 input, 7970c0b3 improved RF from 106 to 66 relative to 899a80c8 but finished 98,148.65 joint log units behind it. [Paired results, timing definitions and stopping limits](validation/r4-score-trajectories-20261123/README.md)
+
 ## Structured DTL residual checks with Clang and explicit memory limits (2026-11-23)
 
 On Linux AArch64, Clang 18 now uses the bounded residual check, and GCC and Clang can use it under an explicit memory limit. On one 10,000-tip family the long fixed-evaluation Clang runs took 272.87 → 237.73 process CPU seconds for GTR+R4 and 328.64 → 301.55 for LG+R4. Across both compilers all eight fixed-work pairs had identical trees, scores, parameters and diagnostics. All 24 bounded fits returned partial results, and all four 32 MiB runs rejected the input. The three numerical replay builds passed 156/156 processes in total. [Conditions and verification](validation/tree-transfer-residual-20261123/README.md#clang-and-explicit-memory-limits)

@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import platform
@@ -75,7 +76,32 @@ def measured(cmd, directory, wall_limit):
                 peak_rss_bytes=usage.ru_maxrss*(1 if platform.system()=="Darwin" else 1024))
 
 
-def run(binary, inputs, directory, datatype, leaves, species, seconds, args):
+def first_snapshot(snapshots):
+    first = min(snapshots, key=lambda s: s["snapshot_cpu_seconds"], default=None)
+    if first is None:
+        return None
+    return {k: first.get(k) for k in ("event", "action", "snapshot_cpu_seconds", "elapsed_seconds",
+                                      "evaluations", "total_evaluations", "objective", "log_sequence",
+                                      "log_reconciliation")}
+
+
+def baseline_crossing(primary, baseline):
+    scores = baseline.get("scores") or {}
+    target = scores.get("objective_value")
+    valid = (baseline["exit"] in (0, 6) and not baseline["timed_out"] and baseline.get("tree_sha256")
+             and scores.get("feasible") and scores.get("objective_kind")
+             and target is not None and math.isfinite(target))
+    crossing = None
+    if valid:
+        crossing = first_snapshot(s for s in primary if s.get("objective_kind") == scores["objective_kind"]
+                                  and s["objective"] >= target - 1e-7)
+    return dict(binary_sha256=baseline["binary_sha256"], exit=baseline["exit"], status=baseline["status"],
+                stop_reason=(baseline.get("search") or {}).get("stop_reason"),
+                objective=target if valid else None, objective_kind=scores.get("objective_kind"),
+                absolute_tolerance=1e-7, first_recorded_reach=crossing)
+
+
+def run(binary, inputs, directory, datatype, leaves, species, seconds, args, baseline=None):
     directory.mkdir(parents=True)  # Never mix results from different executions.
     cmd = [str(binary), "infer"]
     for key, path in inputs.items():
@@ -107,8 +133,12 @@ def run(binary, inputs, directory, datatype, leaves, species, seconds, args):
     progress = directory/"progress.jsonl"
     snapshots = [json.loads(line) for line in progress.read_text().splitlines() if line.endswith('}')] if progress.exists() else []
     # Stage-local seed/probe scores can use different model parameters.
-    primary = [s for s in snapshots if s["stage"]=="primary_search" and s["objective"] is not None
-             and s.get("snapshot_cpu_seconds") is not None]
+    primary = [s for s in snapshots if s["stage"]=="primary_search" and s.get("scope", "search")=="search"
+               and s["objective"] is not None and s.get("snapshot_cpu_seconds") is not None]
+    row["first_topology_move"] = first_snapshot(s for s in primary if s.get("event") == "update"
+                                               and s.get("action") in ("nni", "spr"))
+    if baseline is not None:
+        row["baseline_target"] = baseline_crossing(primary, baseline)
     row["first_scored_cpu"] = primary[0]["snapshot_cpu_seconds"] if primary else None
     row["last_phase"] = snapshots[-1]["phase"] if snapshots else None
     row["checkpoints"] = {}
@@ -143,9 +173,11 @@ def main():
         for datatype in ([args.datatype] if args.datatype else MODELS):
             case = root/f"{args.tier}-{leaves}-{datatype}"
             inputs = generate(case/"inputs", species, leaves, datatype)
-            for arm, binary in (("baseline", args.baseline), ("candidate", args.aioi)):
-                if binary:
-                    rows.append(run(binary.resolve(), inputs, case/arm, datatype, leaves, species, seconds, args))
+            baseline = None
+            if args.baseline:
+                baseline = run(args.baseline.resolve(), inputs, case/"baseline", datatype, leaves, species, seconds, args)
+                rows.append(baseline)
+            rows.append(run(args.aioi.resolve(), inputs, case/"candidate", datatype, leaves, species, seconds, args, baseline))
     if any(r["exit"] not in (0,6) or r["status"]=="missing_result" for r in rows):
         raise SystemExit(1)
 
