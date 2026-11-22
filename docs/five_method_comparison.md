@@ -1,3 +1,7 @@
+## Fixed-work follow-up on the native GTR start (2026-11-23)
+
+The two executables in the independent 10,000-tip post-SPR comparison used their existing verified five-method runs from November 23. For each executable all five methods succeeded on all 112 inputs, with zero failed, missing, partial or timed-out canonical rows. Each comparison used 336 native executions and 224 verified GeneRax DL/DTL cache records from November 22. The ten new large-family fits each ended at their specified evaluation ceiling. [Exact execution keys and inventories](validation/r4-score-trajectories-20261123/post-spr-work.json.gz)
+
 ## DNA branch projection study (2026-11-23)
 
 GeneRax DL, GeneRax DTL, aioi DL, aioi DTL and aioi DTLX each completed all 112 registered inputs across 20 families. Family-mean wall seconds were 0.202, 0.209, 1.463, 1.578, 4.582, respectively. The frozen DNA projection build ran all 336 native fits. Exact keys and verified inventories allowed reuse of 224 GeneRax executions from November 22 on the same shared macOS host. All 560 scientific records and counted evaluations matched the preceding build. The common 60-second wall limit, nominal radius five and native limits of 500,000 evaluations and 100 rounds yielded zero missing, partial, failed or timed-out rows. [Large-family timings and full five-method archive](validation/r4-score-trajectories-20261123/dna-projection.md)

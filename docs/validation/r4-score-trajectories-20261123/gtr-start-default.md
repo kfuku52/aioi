@@ -61,3 +61,21 @@ With one worker for all three fits, the new start recovered the same unrooted to
 | Sister-pair start | -2,818,042.87 | 68 | 68.43 | 629.83 | 2187.65 | 1.58 |
 
 All three returned verified partial fits at their CPU ceiling. The immediate parent and new start had identical reconciliation and ascertainment terms. Scoring all nine tree/model combinations in aioi and IQ-TREE reproduced the sequence scores within 0.0001. On the reported branch lengths, swapping the model and averaging its effect on both trees gave +0.84 sequence log units for the new model. The branch-length contribution averaged −3.46. Optimizing a common branch multiplier on each pairing changed these contributions to −3.02 and +0.39. The terminal difference after scale optimization was −2.63. The four fast scale profiles used 6–7 full traversals per pairing and recovered the same best observed scores as the 49–50-traversal reference. This comparison covers the first of five registered longer-run cohorts. [Three returned trees, score trajectories, independent replays and scale profiles](long-b600-crossover.json.gz)
+
+## Matching the work around the first SPR
+
+On independent family B, each of the four 120-second terminal states was reproduced exactly by applying its recorded evaluation ceiling to the corresponding integrated executable, including its tree, fitted model, sequence and reconciliation scores. The comparison used four workers, GTR+R4 and unrestricted DTL search. All ten new fixed-ceiling fits returned verified partial results. The reported ceiling includes branch trials and full parameter evaluations, which have different CPU costs.
+
+| Requested evaluation ceiling | Evaluations used, parent / new start | RF to truth, parent / new start | RF between fits | New minus parent joint log likelihood | Whole CPU s, parent / new start |
+|---|---:|---:|---:|---:|---:|
+| 528,838 | 528,838 / 528,838 | 66 / 120 | 54 | -3,624.87 | 134.72 / 79.19 |
+| 528,912 | 528,912 / 528,911 | 66 / 120 | 54 | -18,849.75 | 141.00 / 78.61 |
+| 561,431 | 561,431 / 561,431 | 66 / 66 | 0 | -2,187.34 | 248.29 / 131.72 |
+| 561,499 | 561,498 / 561,499 | 66 / 66 | 0 | -2,112.74 | 246.63 / 138.18 |
+| 432 after first SPR | 528,861 / 561,506 | 66 / 66 | 0 | +15,266.82 | 135.78 / 138.40 |
+
+At the parent's two observed ceilings the new start had yet to reach its first SPR. The parent first accepted an SPR at 528,429 evaluations and the new start at 561,074. Even after both had reached RF 66, the parent scored higher at both shared ceilings. When each had exactly 432 evaluations after its own first SPR, the new start scored 15,266.82 units higher. It used 32,645 more total evaluations to reach that checkpoint.
+
+The previously observed 120-second gain changed from 25.72 to 15,177.54 across two executable pairs. The parent gained 15,226.52 units between evaluations 528,838 and 528,912 on identical returned branches. The new start gained 74.70 between evaluations 561,431 and 561,499. Both pairs ended within these narrow intervals. This accounts for the change in the observed gain on this family. At the same evaluation cap, whole-process CPU also differed by almost a factor of two in some rows. Both elapsed CPU and the stopping rule matter when comparing search quality.
+
+One returned state occurred twice. IQ-TREE 3.1.4 and the native evaluator independently scored all nine distinct fixed tree/model states in 18 successful processes. Maximum absolute differences from the terminal sequence score were 0.000044949 and 0.000000001, respectively. [Fixed and timed runs, trees, models, external scores, CPU, wall time and RSS](post-spr-work.json.gz)

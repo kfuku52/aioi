@@ -1,3 +1,7 @@
+## Evaluation ceilings around the first GTR rearrangement (2026-11-23)
+
+Ten new fixed-ceiling searches on 10,000-tip multicopy family B reproduced all four previously observed GTR+R4 120-second endpoint states at their work indices. The parent had higher joint likelihood at all four shared ceilings. The new start gained 15,266.82 units at 432 evaluations after each arm’s first SPR, using 32,645 more total evaluations. Eighteen independent fixed-state replays confirmed the sequence scores. [CPU, exact work and RF](validation/r4-score-trajectories-20261123/gtr-start-default.md#matching-the-work-around-the-first-spr)
+
 ## Integrated GNU/Linux site-block comparison with historical 899a80c8 (2026-11-23)
 
 Four matched 10,000-tip multicopy LG+R4 fits at 1,000 evaluations and 6 GiB on GNU/Linux used 505.89 and 489.03 CPU seconds for the parent, versus 413.85 and 402.99 for the integrated implementation. The returned trees, model parameters, scores and logical evaluation counts matched. At 120 search CPU seconds, the integrated version reached the historical terminal objective at 107.74 seconds on the multicopy family and 114.37 seconds on empirical Kew 4471. All 16 eligible fits returned verified partials and both 32 MiB controls rejected the run. [Endpoint scores, CPU, RSS, RF and per-execution inventories](validation/blocked-edge-endpoint-20261123/README.md#integrated-gnulinux-run-against-899a80c8)
