@@ -1,3 +1,7 @@
+## Shared observations in the independent DTL verifier (2026-11-23)
+
+On two 10,000-tip multicopy families, sharing dense solutions for identical species observations reduced the physical solve count from 19,999 to 10,999 while preserving each tip’s independent residual check. All nine fixed-work macOS pairs returned identical scientific outputs. Four-worker process CPU fell from 221.34 to 212.23 seconds for GTR+R4 and 144.56 to 137.73 for LG+R4 on family A. [Integrated and component measurements, memory, and regression controls](validation/r4-score-trajectories-20261123/leaf-columns.md)
+
 ## Timing the early topology proposal on its own (2026-11-23)
 
 On the independent 10,000-tip family the isolated first SPR recovered RF 66 for GTR+R4 and LG+R4. In the two fresh 15-second pairs it finished below the GTR-start control by 1,952.15 and 417.23 joint units, respectively. The combined FreeRate and SPR schedule outscored the isolated move in the short comparisons. All 22 GNU executions returned verified partial results. [Simulated truth, empirical controls and both longer-budget results](validation/r4-score-trajectories-20261123/early-spr-linux.md)

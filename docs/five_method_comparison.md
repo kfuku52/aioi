@@ -1,3 +1,7 @@
+## Independent multicopy leaf-column verifier (2026-11-23)
+
+The integrated verifier executable completed the common 112 inputs for each of GeneRax DL, GeneRax DTL, aioi DL, aioi DTL and aioi DTLX. Family-mean wall seconds were 0.202, 0.209, 0.939, 0.974, 3.105 in that order. All 336 native executions ran on the shared macOS host. The 224 GeneRax results reused verified November 22 execution keys and inventories. Every scientific field and counted evaluation matched the prior suite, with zero failures, partials, missing rows or timeouts at the common 60-second wall ceiling. [10,000-tip measurements and complete canonical records](validation/r4-score-trajectories-20261123/leaf-columns.md)
+
 ## GNU early-SPR and FreeRate control on 10,000 tips (2026-11-23)
 
 Twenty-two additional searches used the retained GNU executable from the six-arm study. All 22 returned verified partial fits. The five-method results for the common regression suite remain the separately recorded GeneRax DL/DTL and aioi DL/DTL/DTLX comparisons on the shared macOS host. The GNU measurements cover search time limits of 15 and 120 CPU seconds. One historical 120-second GNU protein reference was killed and has no terminal score. [Full 10,000-tip endpoints and paired controls](validation/r4-score-trajectories-20261123/early-spr-linux.md)
