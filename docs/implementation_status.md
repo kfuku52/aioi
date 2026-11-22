@@ -1,3 +1,7 @@
+## Exact quartet counts for early 10,000-tip SPR moves (2026-11-23)
+
+Under a 15-second search CPU ceiling, one early SPR reduced exact quartet error by 10.50%, 13.95% and 9.98% relative to the grid-only control on three simulated families. All 12 pilot fits, including the Kew sequence-only control and local polishing arms, returned partial results. A development-only comparator reproduces corrected and lost quartets from the archived topologies. [Inputs, exact counts, scores and limits](validation/early-spr-quartets-20261123/README.md)
+
 ## Empirical confirmation input for FreeRate site selection (2026-11-23)
 
 The Kew input generator now reproduces locus 4757 (LOC_Os05g06330), selected in release order after TL17. The two preceding loci yielded 63 and zero eligible species. Locus 4757 yielded 17,399, from which the registered sample takes 10,000. The nucleotide alignment has 585 columns and the protein alignment has 195. A separate run through the command-line generator reproduced all ten files byte for byte, including the generated input inventory. [Selection protocol, measurements and input hashes](../benchmarks/cpu_budget_r4/kew_4757_suite.json)

@@ -124,3 +124,14 @@ timing and topology recovery use the inference benchmarks above.
 The [fixed-state IQ-TREE comparison](../../docs/validation/fixed-r4-iqtree-20261123/README.md)
 replays ten sequence log likelihoods from 10,000-tip fits, including crossed
 GTR models and branch lengths. The panel includes the fitted states and commands.
+
+### Exact changes in quartet accuracy
+
+For three binary trees on the same tips, count exactly how many quartets a candidate corrected, lost, or changed between two incorrect resolutions. Supply a simulated truth tree as the reference to measure accuracy. A deposited empirical tree measures agreement with that tree. The script uses DendroPy and ignores branch lengths and Newick rooting.
+
+```sh
+python3 benchmarks/cpu_budget_r4/compare_quartets.py \
+  --reference truth.nwk --control control.nwk --candidate candidate.nwk
+```
+
+The script collapses pendant subtrees that have identical topology in all three inputs. For the remaining groups, it enumerates each combination of four representatives and weights each by the product of its group sizes. It is practical on large trees with localized topological differences. Widely divergent trees can require nearly the full quartet enumeration.
