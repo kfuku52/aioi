@@ -164,6 +164,49 @@ five-method ordinary-search comparison.
 [Protocol, timing and numerical evidence](validation/adaptive-spr-20261121/sequence-search-study.json.gz) ·
 [Standing verification](validation/adaptive-spr-20261121/standing-audit.json)
 
+## Directional final-root evidence with site-rate mixtures (2026-11-21)
+
+Explicit directional root reports now combine site-specific rate mixtures
+with three-cycle DNA, fixed protein NQ.PFAM, or a shared synonymous
+fourfold-box circulation on GY94/MG94. The implementation reuses partials
+across midpoint roots and uniformization powers across rates and branches.
+Rate mixtures are integrated per site and circulation components per family.
+The conditional root report is available from both `infer` and `evaluate`.
+General DNA UNREST profiling remains constant-rate.
+
+All 96 Release/reference and 96 ASan/UBSan/reference tests passed.
+Independent site pruning at all seven candidate midpoints agreed within
+5.7e-13 log likelihood. Root weights and scores matched the initial
+implementation exactly in the timed power-reuse comparison, with a codon
+median wall ratio of 0.479. The paired +R4 benchmark completed all 120
+histories in each alphabet and both arms. Joint versus reconciliation-only
+roots were correct in 93 vs 92 DNA, 85 vs 91 protein, and 87 vs 91 codon
+families. Directed transfer micro-F1 was 0.356 vs 0.335, 0.364 vs 0.361
+and 0.325 vs 0.327 respectively. No alphabet qualified for held-out
+terminal NNI. The new options are explicit.
+[Study and figures](rate_mixture_roots_20261121.md) ·
+[Build and numerical checks](validation/rate-mixture-roots-20261121/verification.json).
+
+A matched-CDS follow-up used the same 900 nucleotides or their exact translation
+in all three representations for 120 families. From a common protein-based NJ
+start, reconciliation-only root accuracy was 90/120 in each representation.
+Adding directional evidence gave 88, 86 and 86 correct roots for DNA, protein
+and codons. The paired median end-to-end codon/DNA wall ratio with joint
+evidence was 95.9. [Matched-CDS comparison and figures](matched_cds_20261121.md).
+
+## UNREST for topology selection from NJ (2026-11-21)
+
+A benchmark-only NNI search fit native UNREST at every tested topology and
+midpoint. Across the same 120 mixed-process families, early versus final-only
+UNREST in matched NNI recovered 99 versus 102 roots and had identical directed
+transfer counts (29 TP, 38 FP, 44 FN); paired median native wall ratio 6.66.
+On the 120 general-UNREST families, roots were 99 versus 97 and directed F1
+0.420 versus 0.436. The two panels overlap by 20 families. Three sweep-capped
+fits in one family retained all accuracy endpoints with an extended search.
+The public CLI and its ordinary search policy stay as at 899eff0. Quartet
+recovery passed in Release and ASan/UBSan, and three affected CTests passed.
+[Study, scope and figures](unrest_search_20261121.md).
+
 ## Faster native root profiles (2026-11-20)
 
 Native DNA UNREST reuses the forward likelihood calculation for the gradient
@@ -254,6 +297,28 @@ The release/reference build passed all 102 tests. ASan/UBSan passed four targete
 ## Observable loss support and family selection (2026-11-19)
 
 A standalone fixed-state probe reproduced 1,200 archived DTLX histories' loss and directed-transfer scores. A loss support threshold trained on 120 separate families improved confirmation recall by 1.18 percentage points (paired 95% interval 0.52 to 1.83) while observed precision increased by 0.52 points. A numerical replication and analytic tests included repeated loss boundaries in transfer cycles. Ascertainment-adjusted single-family loss estimation missed its accuracy gate on 128 newly simulated pairs. The original study used a standalone reporter. On the same 1,200 families, 256 draws added 1.49% to summed task wall time and 1,024 added 4.22%. Ordinary search set the peak resident memory in every family at both depths. [Results, build and verification](loss_validation_20261119.md)
+
+## External AleRax comparison (2026-11-19)
+
+The native AleRax and MrBayes pipeline completed all 1,600 families, of which 1,576 passed the frozen diagnostic criteria. Directional transfer F1 favoured aioi DTLX on the primary simulation and AleRax on the coalescent panel. All seven methods were matched by family, and complete fits with convergence flags were retained for sensitivity analysis. The external comparator uses majority-supported transfer calls sampled under undated DTL. [Seven-method evaluation, figure and source inventory](manuscript_alerax_20261119.md)
+
+## Independent simulation confirmation (2026-11-19)
+
+The release build of aioi 0.1.35-dev and GeneRax 2.1.3 completed all 9,600 ordinary searches on 1,200 new event-labelled families and 400 coalescent genealogies. Each family was fitted by six methods. Failed, partial, missing and timed-out fits each numbered zero. Generating histories, inputs, binary fingerprints, resource use and per-family estimates accompany the report. A second tree library verified every unrooted RF score. DTLX improved pooled directional transfer F1 and reduced false transfers on coalescent controls. Its sensitivity to the registered terminal replacement direction fell by 10.5 percentage points relative to aioi DTL. [Design, measurements and figures](manuscript_confirmation_20261119.md)
+
+## Natural-HGT panel across additional lineages (2026-11-19)
+
+Four case-study families and two separately scored W/S yeast survey families were added. All 36 paired ordinary searches completed. aioi DTL and DTLX each recovered the published direction in 1/4 named cases (URA1); GeneRax DTL recovered 0/4. All three recovered 0/2 survey directions. The extension contains positives only. No inference implementation changed. [Collection, results and limitations](natural_hgt_breadth_20261119.md) · [Input audit](validation/natural-hgt-breadth-20261119/verification.json)
+
+## Expanded empirical evaluation of natural HGT (2026-11-19)
+
+Added 15 plant-to-whitefly families with genomic corroboration, three Orobanchaceae families with independent intron-based donor evidence and 32 BUSCO controls. Re-ran all original inputs and the 50 additions with the same binaries. All 1,134 normal searches and 189 paired support calculations completed within the recorded limits. No partial, failed, missing or timed-out rows. Ordinary aioi DTL recovered 17/23 directions with 28/166 controls called positive. GeneRax DTL recovered 14/23 with 33/166, aioi DTLX 15/23 with 11/166, and the within-family rate mixture 13/23 with 26/166. All 945 family inputs in the combined archive pass SHA-256 verification. The benchmark extends the evidence for the release executable and retains its existing defaults. [Study and figure](distant_hgt_20261119.md) · [Evidence registry](validation/distant-hgt-20261119/positive-evidence.tsv) · [Full results](validation/distant-hgt-20261119/summary.json)
+
+## Four accuracy prototypes with ordinary topology search (2026-11-19)
+
+Development code implements mixed DL/DTL short starts, bootstrap expected-RF selection, a fixed-root inside/outside calculation integrating over within-family D/T/L rates, and a shared-GTR codon-position comparison using IQ-TREE. None qualified for default use. On independent DL and DTL families (120 each), rate integration improved directed F1 by .0233 over plug-in support (paired 95% interval −.0033 to +.0534). The ordinary history recovered 4/5 labelled natural transfer directions and both support decoders recovered 3/5. The sequence-side position model improved mean normalized RF by .0031 on 120 heterogeneous families (interval for improvement −.0044 to +.0110).
+
+Independent reference checks covered 24 labelled bifurcations and verified the shared partition model. The four primary analyses completed. Two auxiliary native GTR+R3 controls returned partial and reproduced their round/evaluation limits. The release binary matched the 182-file source inventory. The standing comparison verified and reused all 560 release runs from the same date. These changes are confined to the benchmark and its report. The applicable native, reference and sanitizer results for this executable are recorded in the delivery entry below. [Study and figures](accuracy_four_20261119.md) · [Run inventory](validation/accuracy-four-20261119/summary.json) · [Numerical checks](validation/accuracy-four-20261119/numerical-check.json)
 
 ## 0.1.35-dev delivery checks (2026-11-19)
 
@@ -5516,35 +5581,17 @@ install/版情報契約を通過。旧版helpに起因する初回74/75の失敗
 [公開検証](validation/recurrence-publication-20261027/publication.json)。
 <!-- END RECURRENCE PUBLICATION 0.1.25 -->
 
-## Directional final-root evidence with site-rate mixtures (2026-11-21)
+## Empirical ILS: ape quartets (2026-11-19)
 
-Explicit directional root reports now combine site-specific rate mixtures
-with three-cycle DNA, fixed protein NQ.PFAM, or a shared synonymous
-fourfold-box circulation on GY94/MG94. The implementation reuses partials
-across midpoint roots and uniformization powers across rates and branches.
-Rate mixtures are integrated per site and circulation components per family.
-The conditional root report is available from both `infer` and `evaluate`.
-General DNA UNREST profiling remains constant-rate.
+Across 58 insertion-marker-supported loci in normal search, aioi DTL called T2 on 25, GeneRax DTL on 27, and aioi DTLX on none; DTLX produced a marker-matched X on 22/58. All three methods completed all scheduled runs (438 total). This externally labelled quartet diagnostic does not change inference defaults and does not identify ILS uniquely. [Inputs, matched-locus results and figure](empirical_ils_20261119.md)
 
-All 96 Release/reference and 96 ASan/UBSan/reference tests passed.
-Independent site pruning at all seven candidate midpoints agreed within
-5.7e-13 log likelihood. Root weights and scores matched the initial
-implementation exactly in the timed power-reuse comparison, with a codon
-median wall ratio of 0.479. The paired +R4 benchmark completed all 120
-histories in each alphabet and both arms. Joint versus reconciliation-only
-roots were correct in 93 vs 92 DNA, 85 vs 91 protein, and 87 vs 91 codon
-families. Directed transfer micro-F1 was 0.356 vs 0.335, 0.364 vs 0.361
-and 0.325 vs 0.327 respectively. No alphabet qualified for held-out
-terminal NNI. The new options are explicit.
-[Study and figures](rate_mixture_roots_20261121.md) ·
-[Build and numerical checks](validation/rate-mixture-roots-20261121/verification.json).
+## Avian insertion-marker replication (2026-11-19)
 
-A matched-CDS follow-up used the same 900 nucleotides or their exact translation
-in all three representations for 120 families. From a common protein-based NJ
-start, reconciliation-only root accuracy was 90/120 in each representation.
-Adding directional evidence gave 88, 86 and 86 correct roots for DNA, protein
-and codons. The paired median end-to-end codon/DNA wall ratio with joint
-evidence was 95.9. [Matched-CDS comparison and figures](matched_cds_20261121.md).
+At 26 discordant avian loci, normal search called T2 on 4 with GeneRax DTL, 2 with aioi DTL and 0 with aioi DTLX. Both native DTL transfers became marker-matched X histories. Only these 2 of 26 discordances were recovered by a matching X in normal search, versus 26/26 on the supplied marker tree. At 85 concordant loci, DTLX called X on 5. All 411 reconciliation runs and 333 post-hoc sequence-only fits completed. [Study, figure and complete inventories](avian_ils_20261119.md)
+
+## Real-data check of mixed-rate root defaults (2026-11-21)
+
+A paired evaluation of 313 real families included 109 with DNA, translated protein and codon views of identical coding alignments. Of 531 planned family–datatype searches, 410 completed, 101 stopped at the round limit and 20 timed out. Adding nonreversible sequence evidence to +R4 final root weights changed yeast WGD-track agreement from 7 to 7 of 65 DNA families, 7 to 5 of 78 protein families, and 2 to 2 of 43 codon families. Directional recovery in the protein-native natural-transfer panel changed from 11 to 10 of 20. The comparison supports retaining automatic reconciliation weighting for +R4 and explicit joint scoring as an option. [Real-data results, completion and figures](real_matched_cds_20261121.md)
 
 ## Shared CDS and 61-state GeneRax codon comparison (2026-11-21)
 
