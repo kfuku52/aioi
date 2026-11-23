@@ -114,3 +114,23 @@ The experimental native fitter evaluates the four discrete rate categories concu
 | TL-aa-full | 1 / 1 | 10.447 | 3.124 | 3.34× | +3.9% | 1.95× |
 
 All 36 fits across eight conditions returned the same per-condition final likelihood, frequencies, exchangeabilities, four rates and weights, rate matrix and evaluation count as the serial production build. Every distinct output model was independently evaluated on the same data, tree and branches with aioi and IQ-TREE 3 (absolute tolerances 1e−6 and 1e−4). C and B are simulated multicopy families. K denotes Kew4757 and TL denotes TL17. The short alignments have 47 empirical or 63 simulated patterns. Fixed-tree fit wall speedups were 3.16–3.40× for LG+R4 and 1.66–2.17× for GTR+R4. Aggregate fit CPU rose 4–11% and 45–66% respectively. The ordinary tree-search timings, CPU-capped search quality and the choice of whether to enable the parallel path require their own comparisons. [Prototype diff, input and executable hashes, all times, memory and independent score checks](category-workers-linux-fixed.json.gz)
+
+## Elapsed time to an identical 10,000-tip search result
+
+Both GNU arm64 executables received four threads and the same fixed work allowance. The experimental build also uses the requested workers during compact FreeRate model fitting. The original build used one worker in this phase and could use four for reconciliation. Each arm ran separately in the shared Linux VM with the same four-vCPU and 6,500 MiB allowance. The wall column covers the complete infer process, including independent final verification and output. All three pairs matched exactly on the final tree with branch lengths, model parameters, counted search work and likelihood components. Each stopped at its evaluation limit. The final sequence score was independently reproduced with native aioi and IQ-TREE. Scores are sequence log likelihood on Kew4757 and TL17 and the joint DTL objective on multicopy C.
+
+| Dataset | Counted evaluations | Whole wall seconds, original → parallel | Speedup | Process CPU seconds | Peak MiB | Final score, both | RF, both | First SPR/NNI wall seconds | First recorded final score, wall seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| TL-aa-short | 709,999 | 197.07 → 113.96 | 1.73× | 196.9 → 202.5 | 1558 → 1558 | -42,391.758 | 0 | — / — | 195.8 / 112.8 |
+| C-dna-short | 599,999 | 162.66 → 146.93 | 1.11× | 211.9 → 214.9 | 894 → 898 | -219,762.612 | 76 | 56.6 / 56.8 | 131.1 / 115.7 |
+| K-dna-short | 710,000 | 21.27 → 13.39 | 1.59× | 21.2 → 22.5 | 349 → 348 | -41,803.351 | 0 | — / — | 21.1 / 13.2 |
+
+The following differences compare the most recently published committed incumbent at the same elapsed time. Positive values favor the parallel build. Real-time checkpoints use time since the native progress logger started. Once the command has exited, its verified terminal score is carried forward. Scores between checkpoints are unobserved. C reached its first improving tree move at practically the same time in both arms, then reached the same final objective 15.4 seconds earlier with parallel fitting.
+
+| Dataset | 15 s | 30 s | 60 s | 90 s | 120 s | 180 s |
+|---|---:|---:|---:|---:|---:|---:|
+| TL-aa-short | +85.31 | +98.11 | +10.79 | +0.00 | +67.61 | +12.39 |
+| C-dna-short | +0.00 | +0.00 | +0.00 | +0.00 | +1,766.28 | +0.00 |
+| K-dna-short | +522.76 | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 |
+
+The short empirical inputs have 47 patterns and C has 63. This first snapshot has independently checked endpoints for six of 28 enrolled processes across fixed-work primary, full-length, controls, reversed orders and same-executable thread-scaling comparisons. The other 22 had no final process receipt in this snapshot. Each displayed speedup is one paired observation. The fixed-work endpoints do not establish convergence of a full external tree search. [All enrolled arms, progress events, peak RSS, command receipts, independent scores and 560 five-method checks](category-ordinary-wall.json.gz)

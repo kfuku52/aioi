@@ -1,3 +1,17 @@
+## November 23 — GNU arm64 four-worker FreeRate qualification
+
+The category-parallel prototype completed all 560 fresh standard runs. The suite uses its registered default thread count and a common 60-second wall ceiling. All 112 pairs per method matched the preceding qualified GNU checkout in scientific output and counted work. The table uses the suite’s family averages on 112 common datasets. The separate 10,000-tip inference comparison explicitly requests four threads.
+
+| Method | Success | Normalized unrooted RF | Mean wall seconds | Mean peak MiB |
+|---|---:|---:|---:|---:|
+| GeneRax DL | 112/112 | 0.1300 | 1.00 | 12.8 |
+| GeneRax DTL | 112/112 | 0.0939 | 1.00 | 12.9 |
+| aioi DL | 112/112 | 0.1336 | 0.37 | 8.4 |
+| aioi DTL | 112/112 | 0.1046 | 1.05 | 8.4 |
+| aioi DTLX | 112/112 | 0.0866 | 5.97 | 9.5 |
+
+[All 560 inventories, timing conditions and ordinary-search comparisons](validation/r4-score-trajectories-20261123/category-ordinary-wall.json.gz)
+
 ## November 23 — macOS repeat of the short-pattern checkout
 
 The Apple-only short-pattern checkout a0f91e4b completed 558 of 560 fresh runs on the shared host under the common 60-second wall ceiling. GeneRax DL, GeneRax DTL, aioi DL and aioi DTL each completed 112/112. aioi DTLX completed 110/112 and timed out on both dtlx-03-eta0-n500 and dtlx-03-eta0.15-n500. All 558 completed outputs matched the earlier source-equivalent suite on measured scientific fields, including tree and counted work. A fresh diagnostic reran all five methods on both affected datasets at the same ceiling. GeneRax DL/DTL and aioi DTL each completed 2/2, aioi DL completed 1/2, and aioi DTLX completed 0/2. All seven completed outputs matched. Both original timeouts and the three diagnostic timeouts remain in the archive. [Original 560 rows, ten diagnostic runs and audited inventories](validation/r4-score-trajectories-20261123/short-pattern-cpu-targets.json.gz)
