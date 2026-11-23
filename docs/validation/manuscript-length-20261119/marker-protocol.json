@@ -1,0 +1,20 @@
+{
+  "binary_sha256": [
+    "aea37b09632eb950f19de9f2e88e9c4eca8430dd970913f6cf2366c51823f884",
+    "41253862cefa911e09a4f075521f3cfc5fbc982ec79fe32307ae8c35c099b4b7"
+  ],
+  "registry_sha256": {
+    "apes": "5efb7710964a177328252936a08e73992cfb4b9d8110f469cc07a442ac2b08e2",
+    "birds": "416dd6d59595984ddc42dbd2b1860641890a88c06ca0e029dec0b2fda21a5ada"
+  },
+  "methods": [
+    "GeneRax DL",
+    "aioi DL",
+    "aioi DLX"
+  ],
+  "tasks": 199,
+  "fixed": "discordant only",
+  "wall": 180,
+  "rss_gib": 6,
+  "cpu": 1
+}
