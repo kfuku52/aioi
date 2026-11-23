@@ -1,3 +1,7 @@
+## November 23 — Four-worker 10,000-tip DNA inference with platform-specific class projection
+
+On multicopy A, two reversed-order pairs at 554,103 evaluations reduced mean whole-process CPU from 200.15 to 179.54 seconds (10.30%) with identical fitted state and score. The first empirical Kew pair took 108.02 and 110.04 seconds for production and the candidate. Independent native and IQ-TREE scoring passed on all six endpoints. The 20-run calibration of this release-only Apple-arm64 candidate continues. [Conditions, complete A repetitions and empirical control](validation/r4-score-trajectories-20261123/dna-projection.md#whole-search-calibration-of-the-apple-arm64-class-projection)
+
 ## November 23 — Standing comparison for three optimizer experiments
 
 The platform-dispatched DNA class projection, protein branch matrix cache and terminal FreeRate interpolation executables each completed all 560 rows with identical scientific fields and counted evaluations relative to the reference. The five methods each contributed 112 fresh successful runs per executable. [Per-method wall means, execution conditions and inventories](five_method_comparison.md#november-23--platform-dispatch-protein-transition-matrices-and-terminal-model-interpolation)
