@@ -100,3 +100,16 @@ An early-update prototype uses the observed per-pattern score covariance with a 
 On the 600-second B GTR model, the smaller joint step gained 4.77 log units where both unit-scaled directions found no improvement. On the Kew GTR and B LG models the smaller steps recovered substantially less of the available gain. The mixed clipped schedule returned the same scores as the clipped joint direction on these nine five-evaluation starts. At two evaluations on B LG, unit-scaled rates alone gained 2,615.25 and the mixed clipped schedule gained 194.30. All methods deferred at an exact zero rate except the stock optimizer, which gained 99.08. These results concern a single model update on fixed branches.
 
 All 96 fits completed and the 39 overlapping stock or unit-direction controls repeated the earlier fitted scientific results exactly. Independent aioi and IQ-TREE replays verified every fitted state. There were 34 new external/native replay pairs and 62 verified exact-state reuses including earlier fits. The largest IQ-TREE discrepancy was 0.000049 log units. [All conditions, exact step choices, previous controls, independent scores and resources](freerate-step-length.json.gz)
+
+## Early FreeRate updates in ordinary 120-CPU-second Kew inference
+
+On Kew locus 4757, the ordinary sequence-only search started from the same 10,000-tip tree with GTR+R4 and one worker. Its historical 899a80c8 endpoint at this budget was -786,037.29. The table reports the verified unsplit and split-sweep fits and the two updates made after the first complete branch sweep. Times to target are the first recorded search CPU times reaching each endpoint. Wall times reflect the shared host.
+
+| Schedule | Final sequence log L | Δ vs stock | CPU s to stock target | CPU s to 899 target | Whole CPU s | Wall s | Peak GiB |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Unsplit stock | -757,251.45 | +0.00 | 120.02 | 1.11 | 120.76 | 451.76 | 1.12 |
+| Split sweeps, no update | -757,240.56 | +10.89 | 120.03 | 0.91 | 120.76 | 433.08 | 1.31 |
+| Split sweeps, rates | -754,491.05 | +2,760.41 | 61.29 | 0.96 | 120.76 | 394.78 | 1.13 |
+| Split sweeps, rates and weights | -755,742.75 | +1,508.70 | 62.43 | 0.97 | 120.85 | 426.83 | 1.14 |
+
+All four fits exhausted the 120-second search CPU limit and retained the starting topology. Independent fixed-tree IQ-TREE and aioi replays of each returned model and its branch lengths agreed within 0.0001 log units. The rates-only update reached the higher endpoint while using 633,392 counted evaluations versus 693,539 in stock. The matched split-sweep control changed the terminal score by only 10.89 log units. These four fits are the first verified portion of a 24-fit external-replay panel covering four dataset/model conditions and six schedules per condition. The two before-sweep schedules and the other three conditions are outside this table. The five-method default-mode comparison on this same binary returned 112 successes per method, including all 336 freshly executed aioi fits. [Inputs, final models, trajectories, historical timing date, external replays and five-method audit](kew-early-r4-cpu.json.gz)
