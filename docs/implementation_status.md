@@ -1,3 +1,7 @@
+## November 23 — Default five-method checks for three 10,000-tip studies
+
+The adaptive early-SPR study, current-checkout repeated reconciliation solver and independent-mixture trial completed 560/560 standard comparisons each. All default scientific fields and counted evaluations matched the common reference across the 1,680 new runs. [Five per-method timing columns and full denominators](five_method_comparison.md#november-23--early-spr-counts-repeated-reconciliation-solves-and-a-donor-freerate-mixture)
+
 ## November 23 — FreeRate updates within the ordinary model fit
 
 Two interpolated steps gained 2,067.63 joint units while executing on B LG+R4/DTL and 2,664.47 sequence units on empirical Kew 4757 GTR+R4. The much larger final B advantage also reflected a 16-second difference in first-SPR time before the update. All eight 120-search-CPU-second runs were independently rescored. [Local gains, equal-time endpoints and matched-work follow-up](validation/r4-score-trajectories-20261123/model-refit-crossover.md#freerate-updates-during-the-ordinary-model-fit)

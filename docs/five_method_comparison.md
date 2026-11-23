@@ -1,3 +1,13 @@
+## November 23 — Early SPR counts, repeated reconciliation solves and a donor FreeRate mixture
+
+Each study executable completed the same 112 inputs with each method and a 60-second wall ceiling on shared Apple arm64. All 1,680 rows were newly measured on November 23. The table gives family-mean wall seconds across 20 equally weighted families. Every tree, objective, accuracy measure, fitted parameter and native evaluation count matched the reference. Every method returned 112 complete results per executable, with zero missing, partial, failed or timed-out rows. The differently sized 10,000-tip trials have their own caps and denominators. [Command and cache keys, all fit timings and five-method inventory checks](validation/r4-score-trajectories-20261123/early-groups-solves-mixtures-standing.json.gz)
+
+| Study executable | GeneRax DL | GeneRax DTL | aioi DL | aioi DTL | aioi DTLX |
+|---|---:|---:|---:|---:|---:|
+| Adaptive number of early SPR groups | 2.774 | 2.547 | 1.835 | 2.012 | 6.187 |
+| Repeated internal reconciliation solves, current checkout | 2.761 | 2.469 | 2.019 | 1.993 | 5.947 |
+| FreeRate mixture from an independent family | 2.615 | 2.579 | 1.812 | 1.916 | 5.823 |
+
 ## November 23 — Initial model fitting and subtree pattern indexing
 
 On shared Apple arm64, each of four executables completed all 112 JC inputs per method and all five methods, across 20 families. Each row gives family-mean wall seconds. All 2,240 runs were fresh, with zero missing, partial, failed or timed-out rows. Scientific outputs and native evaluation counts matched the reference for every input. The suite used one worker, a common 60-second wall ceiling and nominal radius five. Aioi also had 500,000 evaluations and 100 rounds. The separate 10,000-tip studies exercise the new models and kernels. [Four protocols, exact execution keys, output audits and timings](validation/r4-score-trajectories-20261123/pattern-and-model-standing.json.gz)
