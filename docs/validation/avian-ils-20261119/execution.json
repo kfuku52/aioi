@@ -1,0 +1,12 @@
+{
+  "binaries": {
+    "aioi": "aea37b09632eb950f19de9f2e88e9c4eca8430dd970913f6cf2366c51823f884",
+    "generax": "41253862cefa911e09a4f075521f3cfc5fbc982ec79fe32307ae8c35c099b4b7"
+  },
+  "registry_sha256": "416dd6d59595984ddc42dbd2b1860641890a88c06ca0e029dec0b2fda21a5ada",
+  "design_sha256": "76d9c0b5c4428bfa782004c7153f769c28548c27475fbc25ffcd24f0c4071b90",
+  "workers": 4,
+  "threads": 1,
+  "wall_limit_seconds": 180,
+  "rss_limit_gib": 6
+}

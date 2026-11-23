@@ -1,0 +1,26 @@
+{
+  "source_commit": "cf73382223877cba5db144018f8809b261153a5d",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "python": "3.14.7",
+  "biopython": "1.88",
+  "scipy": "1.17.1",
+  "iqtree_version": "3.1.4",
+  "iqtree_sha256": "6590d6faa15f882384dcf606a82e31b3ef56b0b3f67a032dedce109a1edf19d7",
+  "inventory": {
+    "execution.json": "c336bef519d52b7324325c7b031860c3b1425cc708a86efec2feb4dd052ad435",
+    "histories.jsonl.gz": "fa2656aaa792e303362a35480940243de3e385cca07ecb726ac5e8a30cec7a55",
+    "outcomes.png": "78cee39ce5daa124cabbe9c1e4fca2093411c023edeb07ef8952835476f8384f",
+    "per-locus.tsv": "4d350fd5e68705b701b516560867a69d815490a744db6c0dc0263d5d5a2761c4",
+    "registry.zip": "416dd6d59595984ddc42dbd2b1860641890a88c06ca0e029dec0b2fda21a5ada",
+    "sequence-only.tsv": "5ff4e0611366a4d62b53010e5d274d4397f1ab41c55cdeb959542af3abb3c118",
+    "summary.json": "3a8140351ed964bb85ef7aca0ff1c87b5bdc133938813f7aaef4055e410ae50e"
+  },
+  "registry_reconstruction": "uncompressed members identical on second local reconstruction from source tables, chains and cached flank extractions",
+  "sequence_only_fit_statuses": {
+    "success": 333
+  },
+  "primary_fit_statuses": {
+    "success": 411
+  },
+  "bootstrap_note": "One initial worker-import failure before any model execution. Fixed the module-name collision; all published results use the sealed inputs."
+}

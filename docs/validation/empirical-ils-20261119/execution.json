@@ -1,0 +1,56 @@
+{
+  "source_commit": "cf73382223877cba5db144018f8809b261153a5d",
+  "system": "macOS-27.0.1-arm64-arm-64bit",
+  "files": {
+    "xlsx.file": {
+      "url": "https://www.ebi.ac.uk/biostudies/files/S-EPMC3746892/1310914110_sd01.xlsx",
+      "bytes": 23655,
+      "sha256": "be348aad7d5e7c2907a5ff740bff1848f07f1283540b27ac4c7d27f989daffd3"
+    },
+    "s007": {
+      "url": "https://doi.org/10.1371/journal.pbio.1002224.s007",
+      "bytes": 1324032,
+      "sha256": "835c9c16f9b9eb841d38849c214c6f252523915485789db48bd16899fc8029d6"
+    },
+    "s001": {
+      "url": "https://doi.org/10.1371/journal.pbio.1002224.s001",
+      "bytes": 8061975,
+      "sha256": "9b41fadff3def1afc29fc71cc7fa38aae442ce288f6dae37bff0618e3e9d08f7"
+    },
+    "s002": {
+      "url": "https://doi.org/10.1371/journal.pbio.1002224.s002",
+      "bytes": 1152,
+      "sha256": "518fd6954602d76d7a73c9047eef0c4c7c4201e2b7f50fdb207ed1e84af422d0"
+    },
+    "sapp.file": {
+      "url": "https://www.ebi.ac.uk/biostudies/files/S-EPMC3746892/1310914110_sapp.pdf",
+      "bytes": 2539744,
+      "sha256": "d42f5eb257859f41a551068700beebff2a49ad270f9021c2d15ef60be38fcd9a"
+    }
+  },
+  "binary_sha256": {
+    "aioi": "aea37b09632eb950f19de9f2e88e9c4eca8430dd970913f6cf2366c51823f884",
+    "GeneRax": "41253862cefa911e09a4f075521f3cfc5fbc982ec79fe32307ae8c35c099b4b7"
+  },
+  "assembly_ids": [
+    "hg18",
+    "panTro2",
+    "gorGor1",
+    "ponAbe2"
+  ],
+  "track": "multiz44way",
+  "artifacts": {
+    "summary.json": "a19b07fd88c551053506f58f356898828aa0561df0ba637a914b36b25be3bfcf",
+    "histories.jsonl.gz": "05cc2adbb5f464f78c4822a63cdf124c72a2838a78a7983f08cbc08a273c1506",
+    "per-locus.tsv": "0d9fc2d9e26479a59365bf2ba021cd5ddf464beadb6ad8aefc15d41da7527fdf",
+    "outcomes.png": "ed0cf26800a2b8a87374fb078c17fceb096250a1029b7d9427ca9979b7104df0",
+    "registry.zip": "5efb7710964a177328252936a08e73992cfb4b9d8110f469cc07a442ac2b08e2",
+    "generax.jsonl.gz": "35afa652bfbf1300d85f06c75b35f06c70276f3691a242467d6890096b672450"
+  },
+  "n_threads_per_arm": 1,
+  "concurrent_loci": 4,
+  "wall_limit_seconds": 180,
+  "rss_limit_GiB": 6,
+  "design_current_sha256": "ebf581599931126d26034076ebc2aae8f6104181a153058f7e69fe5651d3aa35",
+  "note": "Primary design fixed before native results. GeneRax DTL is a post-hoc external comparator. No synthetic loci or inserted sequences used for inference."
+}

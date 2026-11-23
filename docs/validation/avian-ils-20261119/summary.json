@@ -1,0 +1,164 @@
+{
+  "qc": {
+    "ok": 111,
+    "non-collinear flank": 14,
+    "reference absence not confirmed": 1840,
+    "nonunique or absent first lift": 39,
+    "no eligible quartet": 26,
+    "short or invariant flank": 8,
+    "within 100 kb": 4,
+    "ambiguous ID or coordinate": 65,
+    "unplaced or non-autosomal": 11
+  },
+  "stages": {
+    "discordant/normal/GeneRax DTL": {
+      "scheduled": 26,
+      "success": 26,
+      "T2": 4,
+      "focal_T2": 0,
+      "outgroup_recipient_T2": 4,
+      "X": null,
+      "strict_X": null,
+      "rooted": 0,
+      "unrooted": 2,
+      "wall_seconds": 0.07866629149975779,
+      "cpu_seconds": 0.070436,
+      "peak_rss_bytes": 11501568.0
+    },
+    "discordant/normal/aioi DTL": {
+      "scheduled": 26,
+      "success": 26,
+      "T2": 2,
+      "focal_T2": 0,
+      "outgroup_recipient_T2": 2,
+      "X": 0,
+      "strict_X": null,
+      "rooted": 0,
+      "unrooted": 2,
+      "wall_seconds": 0.14150264599993534,
+      "cpu_seconds": 0.139512,
+      "peak_rss_bytes": 5332992.0
+    },
+    "discordant/normal/aioi DTLX": {
+      "scheduled": 26,
+      "success": 26,
+      "T2": 0,
+      "focal_T2": 0,
+      "outgroup_recipient_T2": 0,
+      "X": 4,
+      "strict_X": 2,
+      "rooted": 2,
+      "unrooted": 2,
+      "wall_seconds": 0.2930378545001986,
+      "cpu_seconds": 0.290244,
+      "peak_rss_bytes": 5595136.0
+    },
+    "discordant/fixed/GeneRax DTL": {
+      "scheduled": 26,
+      "success": 26,
+      "T2": 26,
+      "focal_T2": 26,
+      "outgroup_recipient_T2": 0,
+      "X": null,
+      "strict_X": null,
+      "rooted": 26,
+      "unrooted": 26,
+      "wall_seconds": 0.022138458500194247,
+      "cpu_seconds": 0.018776499999999998,
+      "peak_rss_bytes": 11436032.0
+    },
+    "discordant/fixed/aioi DTL": {
+      "scheduled": 26,
+      "success": 26,
+      "T2": 26,
+      "focal_T2": 26,
+      "outgroup_recipient_T2": 26,
+      "X": 0,
+      "strict_X": null,
+      "rooted": 26,
+      "unrooted": 26,
+      "wall_seconds": 0.02166014600015842,
+      "cpu_seconds": 0.019694499999999997,
+      "peak_rss_bytes": 4726784.0
+    },
+    "discordant/fixed/aioi DTLX": {
+      "scheduled": 26,
+      "success": 26,
+      "T2": 0,
+      "focal_T2": 0,
+      "outgroup_recipient_T2": 0,
+      "X": 26,
+      "strict_X": 26,
+      "rooted": 26,
+      "unrooted": 26,
+      "wall_seconds": 0.026111291500001244,
+      "cpu_seconds": 0.024101499999999998,
+      "peak_rss_bytes": 4849664.0
+    },
+    "concordant/normal/GeneRax DTL": {
+      "scheduled": 85,
+      "success": 85,
+      "T2": 2,
+      "focal_T2": 0,
+      "outgroup_recipient_T2": 2,
+      "X": null,
+      "strict_X": null,
+      "rooted": 83,
+      "unrooted": 83,
+      "wall_seconds": 0.0765252920000421,
+      "cpu_seconds": 0.067593,
+      "peak_rss_bytes": 11485184
+    },
+    "concordant/normal/aioi DTL": {
+      "scheduled": 85,
+      "success": 85,
+      "T2": 2,
+      "focal_T2": 0,
+      "outgroup_recipient_T2": 2,
+      "X": 0,
+      "strict_X": null,
+      "rooted": 83,
+      "unrooted": 83,
+      "wall_seconds": 0.14834533300017938,
+      "cpu_seconds": 0.14656099999999997,
+      "peak_rss_bytes": 5259264
+    },
+    "concordant/normal/aioi DTLX": {
+      "scheduled": 85,
+      "success": 85,
+      "T2": 0,
+      "focal_T2": 0,
+      "outgroup_recipient_T2": 0,
+      "X": 5,
+      "strict_X": null,
+      "rooted": 80,
+      "unrooted": 80,
+      "wall_seconds": 0.2882359590003034,
+      "cpu_seconds": 0.28587199999999996,
+      "peak_rss_bytes": 5537792
+    }
+  },
+  "paired": {
+    "normal": {
+      "n": 26,
+      "T2_lost": 2,
+      "T2_gained": 0,
+      "mcnemar_p": 0.5,
+      "DTL_T2_to_any_X_without_T2": 2,
+      "DTL_T2_to_strict_X_without_T2": 2,
+      "same_unrooted": 24
+    },
+    "fixed": {
+      "n": 26,
+      "T2_lost": 26,
+      "T2_gained": 0,
+      "mcnemar_p": 2.9802322387695312e-08,
+      "DTL_T2_to_any_X_without_T2": 26,
+      "DTL_T2_to_strict_X_without_T2": 26,
+      "same_unrooted": 26
+    }
+  },
+  "statuses": {
+    "success": 411
+  }
+}
