@@ -41,3 +41,18 @@ Under GCC 13 on AArch64 Linux, the cached DNA projection reproduced all 40 regis
 | Multicopy A, GTR+R4 with DTL | 180,000 | 78.88 → 76.07 (−3.6%) | 78.92 → 76.10 | 1.550 → 1.549 | −2,917,357.20479 | 106 to truth |
 
 All eight order-reversed CLI runs returned verified partial fits at the requested evaluation ceiling. For each family, model, full tree with lengths, diagnostics, scores and all logical counters were identical across the four processes. This component experiment used its own frozen parent and a two-CPU container quota. The whole-process percentages above apply to that pair of executables. [Commands, binary hashes, budgets, first interruption and full recovery records](dna-projection-gnu-component.json.gz)
+
+## Reuse during fixed-tree model optimization
+
+A separate experiment retained a child transition-matrix product within a single node and rate category while evaluating a fixed topology. Multiple parent site patterns can use the same child pattern. All 52 direct processes agreed on the complete root-category vectors, baseline likelihood, 12 perturbed likelihoods and six slopes. The registered panel included nine 10,000-tip fitted states and four tied/zero-rate controls. GTR+R4 kernel CPU ratios ranged from 1.22 to 1.36 (stock CPU divided by projected CPU). LG+R4 ratios ranged from 0.95 to 1.02.
+
+| Fixed-tree fit | 40 evaluations, stock / projected process CPU | 112 evaluations, stock / projected process CPU |
+|---|---:|---:|
+| Multicopy B, GTR+R4 | 1.17 | 1.22 |
+| Kew, GTR+R4 | 1.17 | 1.20 |
+| TL17, GTR+R4 | 1.15 | 1.28 |
+| Multicopy B, LG+R4 | 1.00 | 0.94 |
+| Kew, LG+R4 | 0.97 | 0.99 |
+| TL17, LG+R4 | 0.96 | 1.00 |
+
+All 24 optimizer processes agreed within each pair on the returned model (including Q, four rates and weights), number of evaluations, stopping state and final score. The independent final scorer agreed within 0.0000001 log units. Each cell measured one process per arm. The DNA improvement supports an ordinary inference test with this optimization enabled for GTR+R4. The protein fits took up to 6% more process CPU with reuse. [Matched fits, direct traces, experimental kernel and input hashes](fixed-child-classes.json.gz)
