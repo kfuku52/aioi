@@ -1,0 +1,103 @@
+{
+  "native_commit": "cf73382223877cba5db144018f8809b261153a5d",
+  "binaries": {
+    "aioi": {
+      "sha256": "853d893e44d186c889714382662a8ec6177e156c8f9eb5ce151428f05fcd5f82"
+    },
+    "GeneRax": {
+      "sha256": "41253862cefa911e09a4f075521f3cfc5fbc982ec79fe32307ae8c35c099b4b7"
+    },
+    "IQ-TREE": {
+      "sha256": "c362421865ba7926e3026e78000c49924fad97434429dd1f332a035c683b0f0a"
+    }
+  },
+  "native_source_files_verified": 182,
+  "native_manifest": "ce4ac3f800af82da3e123b621cd93dcc93bb52f29d01313c6b53213d6a9280a3",
+  "protocol": "ee5b347ee988ed3dd3512683280a801f205ff87b9c9001ce728abd6c036581f4",
+  "input_archives": {
+    "docs/validation/yeast-duplication-20261111/pilot-inputs.zip": "1cd47daca7fbff07b2a62e71c6908c96bbba82ce67a5d760ed42897a93ac6605",
+    "docs/validation/natural-hgt-20261111/pilot-inputs.zip": "cd94fb229d9d964fcfe941a31803b0e0c4f266cd061c44c355e6ae0bf38de64b",
+    "docs/validation/natural-hgt-heldout-controls-20261112/inputs.zip": "e571a1ddb1823ab7e57e3705684b0564f3fd5cd326faae3ec3e92926cf79042e"
+  },
+  "host": "macOS-27.0.1-arm64-arm-64bit",
+  "date": "2026-11-19 JST",
+  "standing": {
+    "total": 560,
+    "verified_reuse": 560,
+    "collection": "2026-11-19 delivery",
+    "budget_seconds": 60,
+    "timing_epoch": "recorded-host-v1",
+    "methods": [
+      {
+        "method": "GeneRax_DL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 112,
+        "unrooted_rf_normalized": 0.1299934012066365,
+        "root_correct": 0.51875,
+        "wall_seconds": 0.1719809953618096
+      },
+      {
+        "method": "GeneRax_DTL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 112,
+        "unrooted_rf_normalized": 0.09807079562594269,
+        "root_correct": 0.525,
+        "wall_seconds": 0.1788885767775355
+      },
+      {
+        "method": "aioi_DL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 112,
+        "unrooted_rf_normalized": 0.1335510935143288,
+        "root_correct": 0.51875,
+        "wall_seconds": 0.24795683416887188
+      },
+      {
+        "method": "aioi_DTL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 112,
+        "unrooted_rf_normalized": 0.10457720588235295,
+        "root_correct": 0.525,
+        "wall_seconds": 0.2616548834281275
+      },
+      {
+        "method": "aioi_DTLX",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 112,
+        "unrooted_rf_normalized": 0.08661434766214178,
+        "root_correct": 0.51875,
+        "wall_seconds": 0.7815890074940398
+      }
+    ]
+  },
+  "runtime_versions": {
+    "python": "3.12.15",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  },
+  "verified_observation_archives": {
+    "coding-confirmation.jsonl.gz": "b3a1f8c04d9901ee40640996f7a146d16e6b43fb7fa5d046311a7f64409fc00e",
+    "coding-dev.jsonl.gz": "bf6f5af13490f2ef18262dcc70314e0a0310c9376717200d30289ef15457d8bc",
+    "confirmation.jsonl.gz": "d029c08d0060b80aabc6a26ce6e4e5bebe51a0316900f14e6df18ce1a677d59c",
+    "dev.jsonl.gz": "ef9bbab52b0ac468e243500b7e91a608a1fb18c2db49809356f98eae015531ce",
+    "plant.jsonl.gz": "1b096e02dcdb7cd05b8de465725725fb58baffc6d25fab94283a52b211644d5c",
+    "support-profile.jsonl.gz": "6233fc8692c28f728670d51ebd19a0c0cea3f96e039e4916a6a60126cb7586ff",
+    "yeast.jsonl.gz": "a67493ec551d233ed8b2b5cdadc1cb8fdd5bc92750c3050d13a16061cb2d6ef0"
+  }
+}

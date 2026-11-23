@@ -1,0 +1,50 @@
+[
+  {
+    "family": "hetero-5169",
+    "status": "budget_exhausted",
+    "evals": 426567,
+    "search": {
+      "stop_reason": "max-rounds",
+      "rounds": 100,
+      "local_msc_selection_rounds": 0,
+      "parameter_warmup_round_cap": 5
+    },
+    "diagnostics": null,
+    "warnings": [
+      "Bounded local ML/branch optimization and heuristic NNI/SPR/root search; a global optimum is not certified.",
+      "Undated DL/DLX/DTL/DTLX representative traceback is opt-in; histories marginalize nonobserved sides and are not posterior support. Checkpoint/resume and the full inference output contract remain pending.",
+      "Candidate refinement uses joint/sequence/reconciliation/exploratory shortlists. Conditional parameter slices hold other values fixed and are not confidence intervals.",
+      "No quality file: complete detection rho=1 is assumed for every species",
+      "S0: rho=1 strictly excludes undetected extant copies",
+      "S1: rho=1 strictly excludes undetected extant copies",
+      "S2: rho=1 strictly excludes undetected extant copies",
+      "S3: rho=1 strictly excludes undetected extant copies",
+      "S4: rho=1 strictly excludes undetected extant copies",
+      "S5: rho=1 strictly excludes undetected extant copies"
+    ]
+  },
+  {
+    "family": "equal-5175",
+    "status": "budget_exhausted",
+    "evals": 499992,
+    "search": {
+      "stop_reason": "max-evaluations",
+      "rounds": 42,
+      "local_msc_selection_rounds": 0,
+      "parameter_warmup_round_cap": 5
+    },
+    "diagnostics": null,
+    "warnings": [
+      "Bounded local ML/branch optimization and heuristic NNI/SPR/root search; a global optimum is not certified.",
+      "Undated DL/DLX/DTL/DTLX representative traceback is opt-in; histories marginalize nonobserved sides and are not posterior support. Checkpoint/resume and the full inference output contract remain pending.",
+      "Candidate refinement uses joint/sequence/reconciliation/exploratory shortlists. Conditional parameter slices hold other values fixed and are not confidence intervals.",
+      "No quality file: complete detection rho=1 is assumed for every species",
+      "S0: rho=1 strictly excludes undetected extant copies",
+      "S1: rho=1 strictly excludes undetected extant copies",
+      "S2: rho=1 strictly excludes undetected extant copies",
+      "S3: rho=1 strictly excludes undetected extant copies",
+      "S4: rho=1 strictly excludes undetected extant copies",
+      "S5: rho=1 strictly excludes undetected extant copies"
+    ]
+  }
+]
