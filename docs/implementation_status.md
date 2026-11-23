@@ -1,3 +1,7 @@
+## November 23 — qualified Linux protein rerun and full empirical DNA
+
+The adopted four-thread release completed the Linux 10,000-tip multicopy protein comparison in 385.19 seconds against 1,120.03 for the parent at 600,000 identical evaluations. The joint score, model and tree matched. A separate full-length empirical GTR+R4 pair at 900,000 evaluations took 261.77 seconds against 257.41 for the parent. The reverse-order same-binary Kew short Apple control measured 1.38× from one to four workers. [Whole times, first SPR, common targets, resource counters, original signal exits and verified scores](validation/r4-score-trajectories-20261123/terminal-site-sampling.md#linux-protein-rerun-and-full-length-empirical-dna)
+
 ## November 23 — completed Apple whole-command parallel qualification
 
 At 600,000 counted evaluations on 10,000-tip multicopy C LG+R4/DTL, the production release reduced whole elapsed from 596.81 to 270.09 seconds (2.21×) and time to the common terminal score from 578.54 to 253.53 seconds. Peak RSS rose from 2,320 to 2,483 MiB. Three further completed pairs gave 1.00–1.17×. All eight returned matching scientific outputs and passed independent sequence scoring. The full 256-site B protein comparison of the preceding Linux prototype measured 832.53 to 484.77 seconds (1.72×) at equal work. [Runs, platform and implementation differences, and five-method evidence](validation/r4-score-trajectories-20261123/terminal-site-sampling.md#four-completed-apple-production-comparisons)
