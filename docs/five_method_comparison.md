@@ -1,3 +1,14 @@
+## November 23 — Initial model fitting and subtree pattern indexing
+
+On shared Apple arm64, each of four executables completed all 112 JC inputs per method and all five methods, across 20 families. Each row gives family-mean wall seconds. All 2,240 runs were fresh, with zero missing, partial, failed or timed-out rows. Scientific outputs and native evaluation counts matched the reference for every input. The suite used one worker, a common 60-second wall ceiling and nominal radius five. Aioi also had 500,000 evaluations and 100 rounds. The separate 10,000-tip studies exercise the new models and kernels. [Four protocols, exact execution keys, output audits and timings](validation/r4-score-trajectories-20261123/pattern-and-model-standing.json.gz)
+
+| Study executable | GeneRax DL | GeneRax DTL | aioi DL | aioi DTL | aioi DTLX |
+|---|---:|---:|---:|---:|---:|
+| FreeRate update after initial spread screening | 2.487 | 2.249 | 1.576 | 1.699 | 5.170 |
+| Capped initial model fit | 2.848 | 2.649 | 1.743 | 1.908 | 5.797 |
+| First pattern class lookup | 2.584 | 2.465 | 1.586 | 1.806 | 5.333 |
+| Wider and sparse child-pair tables | 2.570 | 2.480 | 1.674 | 1.843 | 5.295 |
+
 ## November 23 — Repeated columns in internal reconciliation verification
 
 On the common 112 JC inputs and 20 equally weighted families, GeneRax DL, GeneRax DTL, aioi DL, aioi DTL and aioi DTLX all completed 112/112. Family-mean elapsed times in that order were 0.2019, 0.2095, 1.2922, 1.4102 and 4.1303 seconds. The 336 native runs were fresh and the 224 GeneRax timings came from verified November 22 execution keys on the same host. Each run had one worker, SPR radius five and a common 60-second wall ceiling. Aioi also had 500,000 evaluations and 100 rounds. The audit verified all 560 inventories, with matching scientific fields and native counts and zero missing, partial, failed or timed-out rows. The separate 10,000-tip suite includes two positive-X timeouts. [Both comparisons and measured execution records](validation/r4-score-trajectories-20261123/internal-reconciliation-solves.json.gz)
