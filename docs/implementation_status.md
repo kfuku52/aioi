@@ -1,3 +1,7 @@
+## November 23 — Matching branch lengths isolates an early SPR topology gain on family C
+
+The two 10,000-tip protein trees shared 19,953 edges and differed by 44 internal splits on each side. With identical lengths on shared edges and 0.1 on each different edge, the early tree gained 283.03–908.74 sequence log units across both fitted LG+R4 mixtures and both sources of shared lengths. All 20 protein cells passed native and IQ-TREE checks. [Conditional contrasts, RF and original fitted lengths](validation/r4-score-trajectories-20261123/independent-multicopy.md#comparing-the-two-protein-topologies-at-matched-branch-lengths)
+
 ## November 23 — Faster 10,000-tip benchmark input preparation
 
 The final generator reduced mean setup CPU from 9.95 to 6.23 seconds (37.4%) and elapsed time from 42.72 to 25.10 seconds. Mean peak RSS went from 159.7 to 150.5 MiB. Both alphabets and four starting RF distances reproduced every expected input hash. The reuse measurements start with an existing simulated family and cover input preparation. [Generator, conditions and full timing evidence](validation/r4-score-trajectories-20261123/independent-multicopy.md#preparing-multiple-starting-trees-on-the-same-10000-tip-alignments)

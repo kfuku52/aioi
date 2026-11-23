@@ -115,3 +115,15 @@ Installing the three-group mixture on the production tree and lengths gained 12,
 ## Preparing multiple starting trees on the same 10,000-tip alignments
 
 Four starting trees displaced 0, 1, 6 and 12 clades on family C, yielding unrooted RF distances of 0, 44, 226 and 408 to truth. All eight DNA and protein input sets matched across methods on all 40 registered file hashes. The reusable generator checked the existing alignments, shared immutable files and parsed the true tree once. It released each cyclic tree after computing its RF distance. The reference regenerated all four inputs with AliSim. The final generator reduced mean setup CPU from 9.95 to 6.23 seconds (37.4%) and elapsed time from 42.72 to 25.10 seconds. Mean peak RSS went from 159.7 to 150.5 MiB. Both methods ran twice in reversed order on the same shared Apple arm64 host. These timings start with the existing family alignment available for reuse and exclude inference. Corrupted input, duplicate starts, concurrent output creation and moving the generated panel were checked. [Commands, per-run timings, source and hash inventories](asymmetric-input-reuse.json.gz)
+
+## Comparing the two protein topologies at matched branch lengths
+
+The production and early three-SPR trees on family C share 19,953 of 19,997 unrooted edges. Each has 44 internal splits absent from the other, for a pairwise RF distance of 88. We gave every shared split the same length on both trees and set each unmatched edge to 0.1. At either fitted mixture, the early topology had the higher sequence likelihood under both choices of shared lengths. The numbers below are early minus production log likelihood.
+
+| Common branch-length assignment | Production LG+R4 mixture | Early LG+R4 mixture |
+|---|---:|---:|
+| Production lengths on shared edges | +326.08 | +283.03 |
+| Early-fit lengths on shared edges | +908.74 | +882.01 |
+| All 19,997 edges fixed to 0.1 | +1,030.94 | +1,068.53 |
+
+Keeping each topology's independently fitted lengths instead gave −1,448.52 at the production mixture and +5,034.37 at the early mixture. Thus the sign reversal in the first column depended on those fitted lengths. The topology contrasts in the table are conditional on the stated assignments. Every serialized tree was checked for the complete split set and all branch lengths, and all 20 fixed-state protein scores agreed between aioi and IQ-TREE within 0.000050 log units. The corresponding 20 GTR+R4 states are the other half of the registered experiment. [Branch vectors, unchanged-edge checks, both models and engine receipts](family-c-shared-edges.json.gz)
