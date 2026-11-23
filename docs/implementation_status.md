@@ -1,3 +1,7 @@
+## November 23 — Complete calibration of the adopted 10,000-tip DNA branch cache
+
+All 18 registered inferences reached their budget with verified output. On B GTR+R4/DTL with one worker, 831dae40 reached the historical 899a80c8 joint score after 34.77 of 120 search CPU seconds, and finished 34,786.06 units higher at RF 66 versus 120. Relative to its immediate code predecessor it gained 2,424.06 sequence units at the same RF. On multicopy A at a fixed 554,103 evaluations the same result used 200.83 versus 211.51 whole-process CPU seconds. The four-worker matched-work LG control retained its previous score and timing. [Complete calibration, timing and native/IQ-TREE verification](validation/r4-score-trajectories-20261123/dna-projection.md#complete-calibration-of-the-adopted-dna-branch-cache)
+
 ## November 23 — Protein likelihood kernels after branch and model changes
 
 Three isolated variants completed 98 direct runs with identical numerical results. Constructing observed-tip columns for all eligible LG+R4 nodes and caching ancestor transition matrices each took more kernel CPU on every fitted 10,000-tip protein alignment. Restricting columns to pairs of observed children gave mixed results. The separate workspace-handoff and transition-arithmetic study binaries each passed 560/560 fresh standing fits. [Four datasets, ambiguity and zero-rate controls, and standing-suite receipts](validation/r4-score-trajectories-20261123/dna-projection.md#exact-kernels-for-observed-protein-tips-and-changed-branches)

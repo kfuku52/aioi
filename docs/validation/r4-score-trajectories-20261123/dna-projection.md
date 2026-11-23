@@ -172,3 +172,17 @@ On four 10,000-tip LG+R4 states, constructing transition columns for observed le
 | Kew TL17 | 5.43 → 6.12 | 5.81 → 5.80 | 3.71 → 3.87 |
 
 All 34 runs in each column study agreed with their controls on root fingerprints, likelihoods and six directional slopes. All 30 branch-edit runs reproduced the complete reference trace and independently checked their terminal score. The two-child shortcut improved kernel CPU from 12.58 to 12.00 seconds on a protein ambiguity control and took 8.81 versus 8.04 seconds on the explicit zero-rate control. These measurements support retaining the current protein kernels. [Protocols, source differences, input and executable fingerprints, numerical traces and resources](protein-kernel-controls.json.gz)
+
+## Complete calibration of the adopted DNA branch cache
+
+On multicopy B DNA, the adopted 831dae40 executable reached the 899a80c8 final joint score after 34.77 search CPU seconds. The earlier 3fdf046b executable reached it after 43.68 seconds. Each used the same 10,000 gene tips, 1,000 species, 768 sites, starting tree, fitted GTR+R4/DTL model, all-root search, one worker and 120-search-CPU-second limit. The 899a80c8 measurement was inventory-verified and reused from 08:12 JST on November 23. The two subsequent measurements were fresh and ran under contention on the same host.
+
+| Executable | Sequence log L | DTL log L | Joint log L | RF to truth | First accepted topology, search CPU s | Whole CPU s | Wall s | Peak GiB |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Historical 899a80c8 | −2,817,157.66 | −36,424.60 | −2,853,582.26 | 120 | None | 144.48 | 293.84 | 4.81 |
+| Previous 3fdf046b | −2,795,282.51 | −25,937.75 | −2,821,220.26 | 66 | 61.09 | 140.69 | 599.40 | 1.58 |
+| Adopted 831dae40 | −2,792,858.46 | −25,937.75 | −2,818,796.20 | 66 | 49.32 | 139.98 | 472.70 | 1.59 |
+
+The adopted build gained 34,786.06 joint units over 899a80c8 and 2,424.06 over its immediate code predecessor. The latter gain came from the sequence term. At the end of its CPU allowance the adopted run performed 561,692 evaluations, versus 561,573 for the predecessor. At fixed work the DNA outputs, counted work, model, branch vector, tree and numerical diagnostics matched in every group. Whole-process CPU fell from 211.51 to 200.83 seconds on A with 554,103 evaluations and four workers, and from 36.25 to 34.06 seconds on B with 180,000 evaluations and four workers. The two reversed-order Kew 4757 pairs at 100,000 evaluations averaged 15.80 versus 14.02 CPU seconds.
+
+All 18 registered searches returned a verified budget-limited result. The four-worker B LG control at 478,940 evaluations used 134.12 versus 134.36 CPU seconds with identical output. At 120 CPU seconds its two adopted runs differed from the previous executable by −8.66 and 0.00 joint units, both at RF 66. The empirical TL17 LG pair differed by +0.34 sequence units at RF 0 to the supplied tree. Every endpoint was independently verified in aioi and IQ-TREE, with ten fresh and eight exact reused replay pairs, plus a fresh pair for historical B DNA. Wall times reflect other processes sharing the host. [Sources, all endpoints, old-target and predecessor-target crossings, execution inventories and independent scores](adopted-dna-calibration.json.gz)
