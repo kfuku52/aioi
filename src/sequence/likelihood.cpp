@@ -124,6 +124,62 @@ void native_inside_class_rows(double* out,double* scales,const double* a,const d
         } else scales[k]=-std::numeric_limits<double>::infinity();
     }
 }
+// A certified edit usually changes one side of each ancestor. Remember the
+// unchanged child's matrix product while the sweep visits that subtree.
+struct DnaBranchProjection {
+    using ChildKey=std::array<std::uint64_t,2>;
+    std::array<ChildKey,2> children{};
+    NodeId parent=0;
+    std::uint64_t model=0,classes=0;
+    unsigned side=2;
+    std::vector<double> projected;
+};
+
+void dna_branch_rows(std::span<double> output,std::span<double> scales,
+                     const std::array<std::span<const double>,2>& partials,
+                     const std::array<std::span<double>,2>& child_scales,
+                     const std::array<std::span<double>,2>& matrices,const std::array<bool,2>& tips,
+                     std::span<const double> rates,std::span<const std::size_t> representatives,
+                     unsigned stable,bool store,std::span<double> projected) {
+    const auto other=1-stable;
+    for(std::size_t site=0;site<representatives.size();++site) {
+        const auto rep=representatives[site];
+        if(rep!=site) {
+            std::copy_n(output.data()+rep*16,16,output.data()+site*16);
+            std::copy_n(scales.data()+rep*4,4,scales.data()+site*4);
+            continue;
+        }
+        for(std::size_t cat=0;cat<4;++cat) {
+            const auto k=site*4+cat;
+            const auto fixed=partials[stable].data()+(tips[stable]?site:k)*4;
+            const auto varying=partials[other].data()+(tips[other]?site:k)*4;
+            auto held=projected.data()+k*4;
+            double maximum=0;
+            for(std::size_t i=0;i<4;++i) {
+                const auto index=cat*16+i*4;
+                if(store) {
+                    if(rates[cat]==0) held[i]=fixed[i];
+                    else {
+                        double x=0;
+                        for(std::size_t v=0;v<4;++v) x+=matrices[stable][index+v]*fixed[v];
+                        held[i]=x;
+                    }
+                }
+                double y=0;
+                if(rates[cat]==0) y=varying[i];
+                else for(std::size_t v=0;v<4;++v) y+=matrices[other][index+v]*varying[v];
+                const double value=stable==0?held[i]*y:y*held[i];
+                output[k*4+i]=value;
+                maximum=std::max(maximum,value);
+            }
+            scales[k]=child_scales[0][k]+child_scales[1][k];
+            if(maximum>0) {
+                for(std::size_t i=0;i<4;++i) output[k*4+i]/=maximum;
+                scales[k]+=std::log(maximum);
+            } else scales[k]=-std::numeric_limits<double>::infinity();
+        }
+    }
+}
 template<std::size_t N,bool arm_protein=false>
 void native_inside_rows(double* out,double* scales,const double* a,const double* as,
                         const double* c,const double* cs,const double* am,const double* cm,
@@ -571,7 +627,14 @@ std::vector<double> transition_matrix(const Substitution& model,double length,st
     for(std::size_t k=0;k<states;++k) decay[k]=std::exp(eigenvalues[k]*length);
     for(std::size_t i=0;i<states;++i) for(std::size_t j=0;j<states;++j) {
         double value=0;
-        for(std::size_t k=0;k<states;++k) value+=eigenvectors[i*states+k]*decay[k]*eigenvectors[j*states+k];
+        for(std::size_t k=0;k<states;++k) {
+#if defined(__aarch64__) && defined(__GNUC__) && !defined(__clang__) && __GNUC__ >= 13
+            // Keep the scalar accumulation used before transition decays were cached.
+            value=__builtin_assoc_barrier(value)+eigenvectors[i*states+k]*decay[k]*eigenvectors[j*states+k];
+#else
+            value+=eigenvectors[i*states+k]*decay[k]*eigenvectors[j*states+k];
+#endif
+        }
         value*=factors.empty()?std::sqrt(frequencies[j]/frequencies[i]):factors[i*states+j];
         if(value < -1e-12) throw Error(ExitCode::numerical,"Negative transition probability");
         result[i*states+j]=std::max(0.0,value);
@@ -745,6 +808,7 @@ struct SequenceLikelihood::Impl {
     std::vector<std::uint64_t> native_representative_tokens;
     std::vector<unsigned char> native_tip_rows;
     std::vector<std::size_t> compact_row_taxon;
+    std::vector<DnaBranchProjection> branch_projections;
     bool native_layout_valid=false;
     bool compact_tip(NodeId id) const {
         return compact_native_tips&&native_tip_rows[id];
@@ -808,6 +872,7 @@ struct SequenceLikelihood::Impl {
     std::weak_ptr<const detail::CandidateEpoch> candidate_owner;
     std::uint64_t candidate_revision=0;
     void end_branch() noexcept {
+        branch_projections.clear();
         branch_tree=nullptr;native_branch_ready=beagle_branch_ready=false;
         branch_rank.clear();native_dirty.clear();beagle_dirty.clear();
     }
@@ -947,7 +1012,15 @@ struct SequenceLikelihood::Impl {
         }
         const std::span<const NodeId> order=candidate_order?*candidate_order:frontier?std::span<const NodeId>(native_dirty):std::span<const NodeId>(native_order);keys(tree,order);
         timing_count(candidate_order?TimingCounter::sequence_candidate_rows:frontier?TimingCounter::sequence_branch_rows:TimingCounter::sequence_checked_rows,order.size());
+        const bool project=frontier && !candidate_order && shared_root && substitution.states==4 &&
+            cats==4 && substitution.free_rate && sites>=64 && !block_patterns && !MemoryBudget::current();
+        if(project && branch_projections.empty()) {
+            constexpr std::size_t doubles_budget=12*1024*1024/sizeof(double);
+            branch_projections.resize(std::min<std::size_t>(32,doubles_budget/sites/16));
+        }
+        std::size_t ancestors=order.size();
         for(auto id:order) {
+            --ancestors;
             const auto& node=tree.nodes[id];
             if(id!=tree.root&&native_lengths[id]!=node.length.value_or(.1)) {
                 timing_count(TimingCounter::native_matrices);
@@ -1021,6 +1094,30 @@ struct SequenceLikelihood::Impl {
             if(node.children.size()==2) {
                 left_child=partial_row(node.children[0]);
                 right_child=partial_row(node.children[1]);
+            }
+            if(project && ancestors<branch_projections.size() && node.children.size()==2 &&
+               !(tree.nodes[node.children[0]].leaf() && tree.nodes[node.children[1]].leaf())) {
+                const auto a=node.children[0],b=node.children[1];
+                auto& slot=branch_projections[ancestors];
+                const std::array<DnaBranchProjection::ChildKey,2> keys{{
+                    {node_tokens[a],std::bit_cast<std::uint64_t>(native_lengths[a])},
+                    {node_tokens[b],std::bit_cast<std::uint64_t>(native_lengths[b])}}};
+                unsigned stable=2;
+                if(slot.parent==id && slot.model==model_token && slot.classes==native_representative_tokens[id]) {
+                    if(keys[0]==slot.children[0]) stable=0;
+                    else if(keys[1]==slot.children[1]) stable=1;
+                }
+                const bool store=slot.side!=stable;
+                slot.parent=id;slot.model=model_token;slot.classes=native_representative_tokens[id];
+                slot.children=keys;slot.side=stable;
+                if(stable<2) {
+                    slot.projected.resize(sites*16);
+                    dna_branch_rows(values,scales,{left_child,right_child},{native_scales[a],native_scales[b]},
+                                    {native_matrices[a],native_matrices[b]},{compact_tip(a),compact_tip(b)},
+                                    substitution.rates,representatives,stable,store,slot.projected);
+                    native_keys[id]=node_tokens[id];
+                    continue;
+                }
             }
             // Internal rows write every state and set each scale from the
             // children, including rows copied from a site representative.
