@@ -163,3 +163,16 @@ For each of the four 10,000-tip conditions, every intervention and its stock con
 | Multicopy B LG | −2,234.37 | −15,533.59 | +411.52 | +210.56 |
 
 On both empirical loci the improvements from rates-only steps came primarily from the fitted model. On B LG, the branch vector accounted for most of the early loss at the emitted model scales. The full comparison covers 20 interventions against their within-condition stock controls, including the split-sweep sham and the rates-and-weights arms. All 64 fixed states passed native and IQ-TREE checks, with 24 verified same-state reuses and 40 fresh cross evaluations in each engine. [All conditional effects, interactions, RF, command and executable hashes, and independent score inventories](early-schedule-crossovers.json.gz)
+
+### Opposite FreeRate effects on empirical and simulated DNA
+
+On empirical Kew 4757 GTR+R4, the four-category FreeRate mixture accounts for nearly all of the gain from updating rates before the two initial branch sweeps. The same schedule on multicopy B DNA loses about 39,500 log units through the mixture. Here each pair uses the stock branch vector first and the intervention's branch vector second. For each vector, the model-block swaps were scored after fitting a common branch multiplier independently to each model. Contributions average the two orders of substitution. They sum to the full-model difference at that vector.
+
+| 10,000-tip DNA input | Rate update timing | GTR frequencies and exchanges | FreeRate rates and weights | Full-model difference |
+|---|---|---:|---:|---:|
+| Kew 4757 | Before both sweeps | +0.38 / +0.39 | +2,226.24 / +2,233.02 | +2,226.62 / +2,233.41 |
+| Multicopy B | Before both sweeps | −26.14 / −26.02 | −39,576.83 / −39,471.54 | −39,602.97 / −39,497.56 |
+| Kew 4757 | Between sweeps | +86.95 / +91.19 | +2,662.34 / +2,677.61 | +2,749.30 / +2,768.80 |
+| Multicopy B | Between sweeps | −988.84 / −991.68 | −2,376.94 / −2,381.54 | −3,365.78 / −3,373.22 |
+
+All 32 DNA block combinations passed independent checks in aioi and IQ-TREE at their original and selected branch scales. Sixteen full-model combinations reused exact verified states and 16 hybrid combinations were new. A separate 56-fit comparison covered four DNA and protein conditions. Given up to nine evaluations on each of 28 states, spending some trials on separate terminal and internal branch factors beat spending them all on the common multiplier in four states, all on B DNA. On the other 24 states the common-only search scored higher. The two largest deficits of the split budget were 8,264.62 and 8,140.70 units on the B DNA reciprocal branch/model swaps. This comparison measures how to spend nine trials on these returned states. [Branch factors, all evaluated likelihoods, returned models, timing, inventories and two-engine checks](scale-and-rate-blocks.json.gz)

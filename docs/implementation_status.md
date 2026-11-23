@@ -1,3 +1,7 @@
+## November 23 — FreeRate schedule sensitivity on empirical and simulated DNA
+
+With the same GTR+R4 block-swap protocol, the early FreeRate mixture gained 2,226–2,233 sequence units on Kew 4757 and lost 39,472–39,577 on multicopy B, conditional on the two fitted branch vectors. Moving the update between the sweeps reduced the B deficit and introduced a material nucleotide-model contribution. All 32 DNA block combinations and 56 branch-scaling tests passed fixed-state native and IQ-TREE verification. [Model contributions, actual CPU, trial counts and selected branch scales](validation/r4-score-trajectories-20261123/free-rate-stencil.md#opposite-freerate-effects-on-empirical-and-simulated-dna)
+
 ## November 23 — IQ-TREE refits on 10,000-tip GeneRax and aioi topologies
 
 Six IQ-TREE fits compared two frozen GTR+R4 topologies on the balanced 10,000-tip simulation. The experimental 300-CPU-second aioi tree exceeded the GeneRax radius-3 checkpoint by 1,326.01 sequence units after model-only fitting, and by 1,293.06 or 1,293.04 after joint model and branch fitting from the two specified initial branch vectors. All returned splits matched their submitted topology and the two fixed-state scorers agreed within 0.00005. [Fitting modes, timing and all returned branch vectors](validation/r4-score-trajectories-20261123/generax-checkpoints.md#refitting-both-topologies-with-iq-tree)
