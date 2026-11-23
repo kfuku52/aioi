@@ -84,3 +84,16 @@ All four pairs matched in every reported scientific field, the full output tree 
 The standard five-method Linux comparison independently verified both 560-run inventories and all 560 matched scientific results. Across operating systems some fitted scores and byte-level tree outputs differ. The table uses only within-Linux pairs. [Executables, build and resource settings, all run inventories, independent scores and platform differences](short-pattern-gnu-qualification.json.gz)
 
 A macOS four-worker repeat on empirical TL17 reversed the process order. Mean CPU over the two orders fell from 224.35 to 145.77 seconds (35.0% less), finishing with the same tree, complete model and score in all four runs. Peak RSS went from 1,284 to 1,395 MiB in the first pair and from 1,225 to 988 MiB in the second. This panel establishes a CPU improvement and leaves the direction of the memory change uncertain. [Both timing orders and fixed-state checks](short-pattern-gnu-qualification.json.gz)
+
+## Short-pattern searches at equal CPU budgets on macOS
+
+Three executables used the same initial tree and search CPU ceiling on 10,000 tips. The historical baseline is 899a80c8. The immediate parent and short-pattern build differ in the fixed-tree model fitter. Four of six enrolled three-arm groups had independently verified endpoints at this snapshot. Scores are sequence-plus-DTL objectives on multicopy C and sequence log likelihoods on empirical TL17. RF is unrooted split distance to simulated truth or the submitted empirical tree. The last two columns record the first observed candidate snapshot reaching each comparison arm’s final objective. Progress records can fall just after a soft CPU ceiling.
+
+| Input | CPU budget (s) | Historical score | Parent score | Short-pattern score | RF, historical / parent / short | First accepted SPR, short (s) | Historical score reached (s) | Parent score reached (s) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| C-dna | 30 | -233,498.75 | -220,232.58 | -219,918.53 | 114 / 76 / 76 | 9.78 | 3.21 | 30.02 |
+| C-aa | 30 | -285,644.22 | -275,074.74 | -275,074.74 | 114 / 76 / 76 | 27.24 | 27.24 | 28.7 |
+| C-dna | 120 | -230,651.19 | -219,701.80 | -219,701.80 | 114 / 78 / 78 | 14.44 | 18.55 | 120.18 |
+| TL | 120 | -42,404.37 | -42,404.37 | -42,404.15 | 0 / 0 / 0 | none | 120.2 | 120.2 |
+
+At 30 CPU seconds short-pattern fitting improved the C DNA joint objective by 314.05 over its immediate parent with the same RF distance. The two DNA objectives matched at 120 seconds. C protein at 30 seconds also matched its parent, while TL17 at 120 seconds gained 0.22 without moving topology. C protein and Kew DNA at 120 seconds lacked a complete three-arm comparison at this snapshot. Each comparison of final scores uses independent native and IQ-TREE fixed-parameter rescoring of the sequence component. [Enrolled jobs, reported targets, process resources and standing-suite timeouts](short-pattern-cpu-targets.json.gz)

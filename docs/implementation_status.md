@@ -1,3 +1,7 @@
+## November 23 — Equal-CPU search after short-pattern fitting
+
+Four of six planned three-arm groups have independently checked 10,000-tip endpoints. Against its immediate parent, short-pattern fitting improved the 30-CPU-second C GTR+R4/DTL objective by 314.05 with RF distance 76 in both arms. At 120 CPU seconds the two C DNA endpoints matched. The corresponding 30-second C LG+R4 endpoints also matched. TL17 gained 0.22 sequence log likelihood at 120 CPU seconds with the submitted topology. The actual Apple-only checkout completed 558/560 common-suite runs and a ten-run diagnostic completed 7/10. [Scores, first reached targets and timeout inventories](validation/r4-score-trajectories-20261123/terminal-site-sampling.md#short-pattern-searches-at-equal-cpu-budgets-on-macos)
+
 ## November 23 — Short-pattern fitting enabled on GNU/Linux arm64
 
 All four paired 10,000-tip ordinary searches on GCC 13 arm64 Release reproduced the parent’s tree including branch lengths, fitted coefficients, scores and search work. Multicopy C LG+R4/DTL used 1,040.44 → 612.29 process CPU seconds (41.1% less). Empirical Kew4757 GTR+R4 used 53.00 → 17.77 seconds (66.5% less). The unified executable repeated all four endpoints. Linux passed 103 CTests, macOS passed 107, and both Linux builds passed all 560 standing comparisons. [All four work-matched comparisons and qualification limits](validation/r4-score-trajectories-20261123/terminal-site-sampling.md#short-pattern-fits-on-gnulinux-arm64)
