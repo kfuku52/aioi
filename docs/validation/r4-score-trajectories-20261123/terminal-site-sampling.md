@@ -35,3 +35,14 @@ Summing each input once, full fits used 44.67 CPU seconds versus 34.68 and 34.19
 ## Stratifying on fitted-tree parsimony
 
 We repeated quarter-site selection after ordering sites by Fitch parsimony score on the fitted tree, then by diversity and coverage. A separate deterministic selector chose a central site in each diversity stratum. At ten evaluations that diversity-center rule recovered 94.07 of the full update's 96.19 units on Kew 4471 protein. The two random diversity quarters had recovered 54.24 and 31.67. The same center rule reduced the Kew 4757 DNA gain to 2,536.61 from 2,672.41 with the full update. On C protein the two random Fitch quarters gained 837.45 and 784.32, above the full gain of 748.37. On C DNA those Fitch gains were 1,911.68 and 1,854.52, below both original diversity-quarter gains. No single stratification recovered the best full score on all inputs. Of 147 processes, 140 returned full scores confirmed by both independent engines and seven rejected the deliberately invalid zero evaluation limit. [All selectors, samples, fit times, peak memory and controls](terminal-site-fitch.json.gz)
+
+## Computing short 10,000-tip likelihoods with compact subtree patterns
+
+An AppleClang 21 arm64 Release prototype lowered the fixed-model subtree-pattern threshold from 64 to 16 when at least 8,192 tips are present. We used 47 distinct observed columns from each of two empirical alignments, retaining observations for all 10,000 tips. The official fixed-tree fitting benchmark ran on the fitted topology with the usual model initialization, with 21 likelihood evaluations per process. Each input had two runs per binary in opposite orders.
+
+| Empirical subset | Final log L, both | Model-fit CPU s, previous → candidate | Whole CPU s | Wall s | Peak MiB |
+|---|---:|---:|---:|---:|---:|
+| Kew 4757, GTR+R4 | −52,320.24 | 0.893 → 0.261 | 1.047 → 0.396 | 4.10 → 0.92 | 220.4 → 221.5 |
+| TL17, LG+R4 | −47,663.19 | 9.690 → 6.489 | 11.074 → 7.905 | 53.61 → 39.39 | 1,505.1 → 1,394.2 |
+
+Both matched pairs per input returned identical model parameters, scores and evaluation counts. Each of the eight returned states passed native and IQ-TREE fixed-state scoring. Whole CPU fell by 62.2% on the DNA subset and 28.6% on the protein subset. Wall times reflect shared-machine contention. These are 8 of 28 scheduled fixed-tree fits. Whole inference, boundary controls and the five-method benchmark have separate registrations. [Full input provenance, threshold patch, resources and eight verified fits](short-pattern-empirical.json.gz)
