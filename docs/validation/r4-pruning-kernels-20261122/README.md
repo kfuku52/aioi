@@ -95,3 +95,14 @@ At 08:55 JST on November 23, the still-running four-thread IQ-TREE 3.1.4 search 
 On the identical alignment, the previously archived aioi evaluation-limited fit had sequence log likelihood −2,913,422.44975 (1,217.10 below that intermediate IQ-TREE score). The aioi fit at 300 search CPU seconds had sequence log likelihood −2,909,476.53137 (2,728.82 above it). Those aioi runs used a joint objective. These differences compare only their sequence components, at different amounts of search work. The terminal default IQ-TREE likelihood and runtime are still open.
 
 IQ-TREE independently replayed the checkpoint’s printed model and branch lengths within 0.000011 of its recorded score. Aioi requires a binary root. Splitting the pendant edge to g00000 preserved all 19,997 unrooted edge lengths exactly. Aioi's built-in full-precision LG frequencies differed from the checkpoint's rounded frequencies by at most 0.00000000460, and the resulting likelihoods differed by 0.00991. Supplying the complete aioi model to IQ-TREE reduced the cross-engine difference to 0.000014. [Frozen checkpoint, tree, executable and input hashes, and all replays](iqtree-lg-live.json.gz)
+
+## How much of the intermediate protein score carries over at common branch lengths?
+
+The supplied tree and the iteration-8 IQ-TREE checkpoint differed by 44 unrooted splits (RF distance). Both contained the original 5,000/5,000 root split. Each topology was scored twice on all 10,000 sequences, once with its own branch lengths and once with every unrooted branch set to 0.08, the median supplied length. Both serializations preserved their 19,997 intended edge lengths exactly. LG+R4 parameters were fixed at the same full-precision values across all four cells. Both engines independently scored every sequence likelihood within 0.0001. Aioi also scored undated DTL under the same root and fixed duplication, transfer and loss parameters of 0.1, 0.1 and 0.2.
+
+| Branch lengths | Δ sequence log likelihood | Δ DTL log likelihood | Δ joint score |
+|---|---:|---:|---:|
+| Each tree’s own lengths | +18,009.41 | +16.25 | +18,025.66 |
+| All unrooted edges at 0.08 | +2,156.64 | +16.25 | +2,172.89 |
+
+Differences compare the IQ-TREE checkpoint with the supplied starting tree. Even with a common branch length, the checkpoint topology scored higher on both components. Equalizing lengths reduced its sequence advantage substantially. The four fixed scores do not determine the final fit obtainable after optimizing each topology’s branch lengths. [All trees, model values, rooting checks, scores and execution inventories](iqtree-lg-length-crossover.json.gz)
