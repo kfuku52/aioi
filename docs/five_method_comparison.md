@@ -1,3 +1,13 @@
+## November 23 — Platform dispatch, protein transition matrices and terminal model interpolation
+
+Each of three executables completed the 112 registered inputs for each of five methods, under the same 60-second wall ceiling. All 1,680 fits ran fresh on shared Apple arm64 on November 23. The table shows family-mean elapsed seconds over 20 equally weighted families. The three audits verified every output inventory and all 336 native budget traces per suite. Fitted scientific fields and evaluation counts matched the reference on 560/560 rows for each executable, with zero partial, failed, missing or timed-out rows. This suite uses default settings. The separately registered 10,000-tip studies exercise the experimental paths and search budgets. [Three protocols, per-method resources, execution keys and audits](validation/r4-score-trajectories-20261123/three-optimizer-standing.json.gz)
+
+| Study executable | GeneRax DL | GeneRax DTL | aioi DL | aioi DTL | aioi DTLX |
+|---|---:|---:|---:|---:|---:|
+| Apple-arm64 DNA class projection | 2.121 | 2.222 | 1.377 | 1.436 | 4.335 |
+| Protein branch transition-matrix cache | 2.042 | 2.046 | 1.395 | 1.400 | 4.412 |
+| Interpolated terminal FreeRate steps | 2.114 | 2.071 | 1.416 | 1.416 | 4.289 |
+
 ## November 23 — Protein transition arithmetic and terminal workspace controls
 
 Both study executables completed all 112 inputs for each of five methods under the common 60-second wall ceiling, with 20 families weighted equally. All 1,120 measurements were fresh on shared Apple arm64 on November 23. Both independent audits matched the reference scientific fields and evaluation counts across all 560 rows. Each run had zero failed, partial, missing or timed-out records. The table gives family-mean elapsed seconds. The 10,000-tip measurements used separate inputs and limits. [Protocols, execution keys, provenance, resource use and audits](validation/r4-score-trajectories-20261123/protein-kernel-controls.json.gz)

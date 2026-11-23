@@ -1,3 +1,7 @@
+## November 23 — Standing comparison for three optimizer experiments
+
+The platform-dispatched DNA class projection, protein branch matrix cache and terminal FreeRate interpolation executables each completed all 560 rows with identical scientific fields and counted evaluations relative to the reference. The five methods each contributed 112 fresh successful runs per executable. [Per-method wall means, execution conditions and inventories](five_method_comparison.md#november-23--platform-dispatch-protein-transition-matrices-and-terminal-model-interpolation)
+
 ## November 23 — Bounded indexing of sparse subtree pattern pairs
 
 Widening the dense lookup and using bounded linear probing for sparse pairs improved the previous constructor prototype on all eight 10,000-tip alignments. Relative to stock in the same run, construction fell from 91–163 to 41–51 ms for protein and from 230–264 to 86–101 ms for DNA. All 100 second-panel processes reproduced the original class identifiers and layout. Whole-inference calibration remains separate. [Per-input timing, actual path counts and large-input fallback](validation/r4-score-trajectories-20261123/pattern-class-construction.md#using-bounded-arrays-for-sparse-child-pairs)
