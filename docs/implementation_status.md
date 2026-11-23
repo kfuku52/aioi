@@ -1,3 +1,7 @@
+## November 23 — Branch order after early SPR at 10,000 tips
+
+Visiting graft endpoints first improved the displaced C3 LG+R4/DTL objective by 124.50 at 30 search CPU seconds and by 10,547.62 at 120 seconds. At 120 seconds the same change lost 339.87 on C3 GTR+R4/DTL and 8.57 on Kew4757 GTR+R4. RF distance stayed the same across the three orderings in all ten complete comparisons. The CPU ceilings allowed different amounts of work. The five-method regression suite completed all 560 runs with matching scientific output. [Actual counts, objectives, controls and partial coverage](validation/r4-score-trajectories-20261123/early-spr-order.md#visiting-graft-adjacent-branches-first-after-early-spr)
+
 ## November 23 — Original 10,000-tip baseline at common elapsed times
 
 On 1,000-species multicopy C, the four-worker prototype’s recorded 120-wall-second joint objective exceeded the single-worker 899a80c8 baseline by 10,888.58 units on GTR+R4 and 10,573.36 on LG+R4. The prototype first reached each original terminal score at 104.2 and 92.1 elapsed seconds respectively. Final RF was 76 versus 114 on both. Original protein runs reached a 180-search-CPU-second ceiling while the parallel runs reached their evaluation limits. Every fit was independently rescored. [Common-time scores, work and stopping conditions on the four matched inputs](validation/r4-score-trajectories-20261123/terminal-site-sampling.md#comparison-with-the-original-single-worker-revision)

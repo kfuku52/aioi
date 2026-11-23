@@ -1,3 +1,7 @@
+## November 23 — Graft-adjacent branch-order prototype
+
+The experimental executable completed all 112 datasets for each of GeneRax DL, GeneRax DTL, aioi DL, aioi DTL and aioi DTLX under the standard 60-second wall ceiling. All 560 runs were fresh. The verifier checked every inventory, process peak RSS, command contract and independently computed tree metric. The fixed suite matched the reference on scientific results and counted work. A separate one-worker 10,000-tip comparison activated the experimental branch-order policies. [Registered suite, resource and score receipts, and 10,000-tip trials](validation/r4-score-trajectories-20261123/graft-first-ordinary.json.gz)
+
 ## November 23 — GNU arm64 four-worker FreeRate qualification
 
 The category-parallel prototype completed all 560 fresh standard runs. The suite uses its registered default thread count and a common 60-second wall ceiling. All 112 pairs per method matched the preceding qualified GNU checkout in scientific output and counted work. The table uses the suite’s family averages on 112 common datasets. The separate 10,000-tip inference comparison explicitly requests four threads.
