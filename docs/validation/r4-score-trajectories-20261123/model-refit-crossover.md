@@ -189,3 +189,15 @@ At the same 120-search-CPU-second ceiling, all three schedules reserving time fo
 | Interpolate both steps | −1,320,198.48 | 120 | 116.86 | −754,592.08 | 106.17 |
 
 On B, the first three arms reached the historical 899a80c8 endpoint at 101.49, 99.46 and 103.09 search CPU seconds. The fourth arm handed off before accepting an SPR and remained 185.69 below that target. Topology selection preceded its terminal interpolation, so this one timed observation cannot attribute its lost SPR to the interpolation rule. The imposed reservation was 15 seconds. On Kew every arm held the same topology, and all three short fits returned with about 14 seconds of the original allowance unused. All eight final states passed independent sequence rescoring and native final verification. These are the first eight of 36 registered full inferences. [Measured crossings, all pairwise RF distances, RAM, wall time and terminal states](terminal-interpolation-ordinary.json.gz)
+
+## FreeRate updates during the ordinary model fit
+
+Eight complete 10,000-tip searches on simulated multicopy B (LG+R4/DTL) and empirical Kew 4757 (GTR+R4, sequence only) tried a rate update after the two initial rate-spread evaluations. Each run used one worker and a 120-search-CPU-second limit. The remaining budget continued the usual model fit. All eight fixed states reproduced their sequence scores in aioi and IQ-TREE.
+
+| Rate update | B joint gain vs off | B gain inside update | Kew sequence gain vs off | Kew gain inside update |
+|---|---:|---:|---:|---:|
+| Fixed grid, 5 evaluations | +11,431.05 | +941.95 | +559.14 | +2,328.50 |
+| Interpolated, 5 evaluations | +11,452.55 | +963.75 | +73.20 | +2,475.26 |
+| Interpolated, 10 evaluations | +12,551.48 | +2,067.63 | +529.86 | +2,664.47 |
+
+All B trees had RF 66 to truth. B's first accepted SPR arrived at 119.57 CPU seconds with the update disabled and at 103.53–105.11 seconds with it enabled. This divergence occurred **before the model update ran**. The two “gain inside update” columns measure the change from entry to exit of the update itself. Kew retained the supplied topology in every arm. The original suite schedules 44 runs. A separate panel fixes the evaluation count around the actual model entry point to control for work accomplished before the CPU cutoff. [Eight fit inventories, original targets, model-step traces and independent checks](postgrid-first-groups.json.gz)

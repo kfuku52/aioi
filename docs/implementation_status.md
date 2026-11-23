@@ -1,3 +1,7 @@
+## November 23 — FreeRate updates within the ordinary model fit
+
+Two interpolated steps gained 2,067.63 joint units while executing on B LG+R4/DTL and 2,664.47 sequence units on empirical Kew 4757 GTR+R4. The much larger final B advantage also reflected a 16-second difference in first-SPR time before the update. All eight 120-search-CPU-second runs were independently rescored. [Local gains, equal-time endpoints and matched-work follow-up](validation/r4-score-trajectories-20261123/model-refit-crossover.md#freerate-updates-during-the-ordinary-model-fit)
+
 ## November 23 — Separating the GTR and FreeRate effects on family C
 
 At 120 search CPU seconds, three early SPR moves recovered a closer DNA tree (RF 16 versus 76) but finished 501.39 joint units below the adaptive model schedule. Using the adaptive run's GTR frequencies and exchangeabilities on the early tree, with its own lengths and mixture, gained 1,287.34 sequence units. Replacing its mixture alone lost 47,379.01. Both inference results and all eight crossed states passed native and IQ-TREE fixed-tree checks. [Parameter combinations and original scores](validation/r4-score-trajectories-20261123/independent-multicopy.md#gtr-exchangeabilities-frequencies-and-freerate-on-family-c)
