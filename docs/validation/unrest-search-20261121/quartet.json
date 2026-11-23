@@ -1,0 +1,60 @@
+{
+  "binaries": {
+    "search": "ae0598acf5e942d43183716b554df3591e28d7517269bbc880458745211e02fa",
+    "search-sanitized": "6db6d19c22a6b97fd566a4391870eab31a357150784aa1f7cb3ef985e9cf8b11"
+  },
+  "results": {
+    "search": {
+      "unrest": {
+        "moves": 1,
+        "proposals": 4,
+        "joint": -1507.42140174373,
+        "fitted_midpoints": 75,
+        "rf": 0,
+        "root_correct": true
+      },
+      "late": {
+        "moves": 1,
+        "proposals": 4,
+        "joint": -1507.42140174373,
+        "fitted_midpoints": 5,
+        "rf": 0,
+        "root_correct": true
+      },
+      "cycle": {
+        "moves": 1,
+        "proposals": 4,
+        "joint": -1511.8046717127431,
+        "fitted_midpoints": 0,
+        "rf": 0,
+        "root_correct": true
+      }
+    },
+    "search-sanitized": {
+      "unrest": {
+        "moves": 1,
+        "proposals": 4,
+        "joint": -1507.421401743546,
+        "fitted_midpoints": 75,
+        "rf": 0,
+        "root_correct": true
+      },
+      "late": {
+        "moves": 1,
+        "proposals": 4,
+        "joint": -1507.421401743546,
+        "fitted_midpoints": 5,
+        "rf": 0,
+        "root_correct": true
+      },
+      "cycle": {
+        "moves": 1,
+        "proposals": 4,
+        "joint": -1511.8046717127431,
+        "fitted_midpoints": 0,
+        "rf": 0,
+        "root_correct": true
+      }
+    }
+  }
+}

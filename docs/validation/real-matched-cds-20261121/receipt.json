@@ -1,0 +1,18 @@
+{
+  "binary": "f8db3777852a401ad19d2e44ee531148ea15d773e8a8ac144248324edf6bd35b",
+  "host": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "processor": "Apple M2 Max",
+    "threads": 1,
+    "environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "collector": "954f36dc56db95b711e48b3cfdbe7f60ff067843fcceb7ceb7c32ea26f0aa224"
+  },
+  "inputs": "b7a3761e99d685e927a2df3cee41ce2a2adec1854575809c2423bb6ee42cefed",
+  "results": "dcff975c7dd8e99a46bee0c898b21459b40eeb194fcce6c3aefd8e3681dc2a10",
+  "run": "3110f98a59594765cd09103600808e4cdda5f350200efe69f988071b4fa0514a",
+  "workers": 8
+}

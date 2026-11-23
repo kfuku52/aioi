@@ -1,0 +1,50 @@
+{
+  "families": 313,
+  "planned_views": 531,
+  "cohorts": [
+    {
+      "name": "grass_control",
+      "matched": false,
+      "n": 51
+    },
+    {
+      "name": "grass_control",
+      "matched": true,
+      "n": 7
+    },
+    {
+      "name": "grass_positive",
+      "matched": false,
+      "n": 1
+    },
+    {
+      "name": "grass_positive",
+      "matched": true,
+      "n": 2
+    },
+    {
+      "name": "protein_control",
+      "matched": false,
+      "n": 132
+    },
+    {
+      "name": "protein_positive",
+      "matched": false,
+      "n": 20
+    },
+    {
+      "name": "yeast",
+      "matched": true,
+      "n": 100
+    }
+  ],
+  "verified_triplet_columns_across_tips": 800513,
+  "verified_tip_sequences": 1627,
+  "same_start_species_map": true,
+  "dna_codon_bytes_equal": true,
+  "translations_exact": true,
+  "historical_yeast_alignment_identical": 99,
+  "new_mafft_alignment_differs": [
+    "pillar154"
+  ]
+}

@@ -1,0 +1,1003 @@
+{
+  "yeast_completion": {
+    "dna": {
+      "paired": {
+        "n": 65,
+        "median_tips": 14,
+        "median_codon_columns": 486
+      },
+      "incomplete": {
+        "n": 35,
+        "median_tips": 18,
+        "median_codon_columns": 476
+      }
+    },
+    "aa": {
+      "paired": {
+        "n": 78,
+        "median_tips": 14.0,
+        "median_codon_columns": 488.5
+      },
+      "incomplete": {
+        "n": 22,
+        "median_tips": 18.0,
+        "median_codon_columns": 474.0
+      }
+    },
+    "codon": {
+      "paired": {
+        "n": 43,
+        "median_tips": 13,
+        "median_codon_columns": 392
+      },
+      "incomplete": {
+        "n": 57,
+        "median_tips": 17,
+        "median_codon_columns": 547
+      }
+    }
+  },
+  "planned": 531,
+  "families": 313,
+  "common_yeast": [
+    "pillar1070",
+    "pillar1075",
+    "pillar1084",
+    "pillar1242",
+    "pillar1407",
+    "pillar1471",
+    "pillar1495",
+    "pillar1541",
+    "pillar1678",
+    "pillar176",
+    "pillar1826",
+    "pillar186",
+    "pillar2385",
+    "pillar2404",
+    "pillar2616",
+    "pillar2618",
+    "pillar2837",
+    "pillar294",
+    "pillar2992",
+    "pillar3015",
+    "pillar3027",
+    "pillar3035",
+    "pillar3055",
+    "pillar3252",
+    "pillar3367",
+    "pillar3390",
+    "pillar3433",
+    "pillar3455",
+    "pillar3681",
+    "pillar3895",
+    "pillar3914",
+    "pillar4047",
+    "pillar4064",
+    "pillar433",
+    "pillar715",
+    "pillar829",
+    "pillar834",
+    "pillar836",
+    "pillar888"
+  ],
+  "statuses": {
+    "protein_control/aa": {
+      "planned": 132,
+      "success": 131,
+      "auto_success": 131,
+      "joint_success": 131,
+      "partial": 1,
+      "auto_not_run": 1,
+      "joint_not_run": 1
+    },
+    "yeast/dna": {
+      "planned": 100,
+      "partial": 35,
+      "auto_not_run": 35,
+      "joint_not_run": 35,
+      "success": 65,
+      "auto_success": 65,
+      "joint_success": 65
+    },
+    "yeast/aa": {
+      "planned": 100,
+      "partial": 22,
+      "auto_not_run": 22,
+      "joint_not_run": 22,
+      "success": 78,
+      "auto_success": 78,
+      "joint_success": 78
+    },
+    "grass_control/dna": {
+      "planned": 58,
+      "success": 58,
+      "auto_success": 58,
+      "joint_success": 58
+    },
+    "protein_positive/aa": {
+      "planned": 20,
+      "success": 20,
+      "auto_success": 20,
+      "joint_success": 20
+    },
+    "grass_positive/aa": {
+      "planned": 2,
+      "partial": 2,
+      "auto_not_run": 2,
+      "joint_not_run": 2
+    },
+    "yeast/codon": {
+      "planned": 100,
+      "success": 43,
+      "auto_success": 43,
+      "joint_success": 43,
+      "timeout": 20,
+      "auto_not_run": 57,
+      "joint_not_run": 57,
+      "partial": 37
+    },
+    "grass_control/codon": {
+      "planned": 7,
+      "success": 7,
+      "auto_success": 7,
+      "joint_success": 7
+    },
+    "grass_control/aa": {
+      "planned": 7,
+      "success": 7,
+      "auto_success": 7,
+      "joint_success": 7
+    },
+    "grass_positive/dna": {
+      "planned": 3,
+      "partial": 2,
+      "auto_not_run": 2,
+      "joint_not_run": 2,
+      "success": 1,
+      "auto_success": 1,
+      "joint_success": 1
+    },
+    "grass_positive/codon": {
+      "planned": 2,
+      "partial": 2,
+      "auto_not_run": 2,
+      "joint_not_run": 2
+    }
+  },
+  "by_type": {
+    "dna": {
+      "yeast": {
+        "n": 65,
+        "auto": 7,
+        "joint": 7,
+        "gains": 3,
+        "losses": 3,
+        "difference": 0.0,
+        "ci": [
+          -0.07692307692307693,
+          0.07692307692307693
+        ],
+        "available": 21,
+        "conditional": {
+          "n": 21,
+          "auto": 7,
+          "joint": 7,
+          "gains": 3,
+          "losses": 3,
+          "difference": 0.0,
+          "ci": [
+            -0.23809523809523808,
+            0.23809523809523808
+          ]
+        },
+        "changed": 26,
+        "tie_sensitivity": {
+          "n": 65,
+          "auto": 7,
+          "joint": 7,
+          "gains": 3,
+          "losses": 3,
+          "difference": 0.0,
+          "ci": [
+            -0.07692307692307693,
+            0.07692307692307693
+          ]
+        }
+      },
+      "yeast_shared": {
+        "n": 39,
+        "auto": 3,
+        "joint": 3,
+        "gains": 2,
+        "losses": 2,
+        "difference": 0.0,
+        "ci": [
+          -0.10256410256410256,
+          0.10256410256410256
+        ],
+        "available": 13,
+        "conditional": {
+          "n": 13,
+          "auto": 3,
+          "joint": 3,
+          "gains": 2,
+          "losses": 2,
+          "difference": 0.0,
+          "ci": [
+            -0.3076923076923077,
+            0.3076923076923077
+          ]
+        },
+        "changed": 15,
+        "tie_sensitivity": {
+          "n": 39,
+          "auto": 3,
+          "joint": 3,
+          "gains": 2,
+          "losses": 2,
+          "difference": 0.0,
+          "ci": [
+            -0.10256410256410256,
+            0.10256410256410256
+          ]
+        }
+      },
+      "grass_root": {
+        "n": 58,
+        "auto": 58,
+        "joint": 57,
+        "gains": 0,
+        "losses": 1,
+        "difference": -0.017241379310344827,
+        "ci": [
+          -0.05172413793103448,
+          0.0
+        ],
+        "available": 58,
+        "conditional": {
+          "n": 58,
+          "auto": 58,
+          "joint": 57,
+          "gains": 0,
+          "losses": 1,
+          "difference": -0.017241379310344827,
+          "ci": [
+            -0.05172413793103448,
+            0.0
+          ]
+        },
+        "changed": 1,
+        "tie_sensitivity": {
+          "n": 58,
+          "auto": 58,
+          "joint": 57,
+          "gains": 0,
+          "losses": 1,
+          "difference": -0.017241379310344827,
+          "ci": [
+            -0.05172413793103448,
+            0.0
+          ]
+        }
+      },
+      "transfer": {
+        "n": 1,
+        "auto": 1,
+        "joint": 1,
+        "gains": 0,
+        "losses": 0,
+        "difference": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "outcomes": {
+          "auto": {
+            "correct_direction": 1
+          },
+          "joint": {
+            "correct_direction": 1
+          }
+        },
+        "changed": []
+      },
+      "vertical": {
+        "n": 58,
+        "auto": 0,
+        "joint": 0,
+        "gains": 0,
+        "losses": 0,
+        "difference": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "outcomes": {
+          "auto": {
+            "no_transfer": 58
+          },
+          "joint": {
+            "no_transfer": 58
+          }
+        },
+        "changed": []
+      },
+      "shared_positive": null,
+      "shared_control": {
+        "n": 7,
+        "auto": 0,
+        "joint": 0,
+        "gains": 0,
+        "losses": 0,
+        "difference": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "outcomes": {
+          "auto": {
+            "no_transfer": 7
+          },
+          "joint": {
+            "no_transfer": 7
+          }
+        },
+        "changed": []
+      },
+      "grass_positive": {
+        "n": 1,
+        "auto": 1,
+        "joint": 1,
+        "gains": 0,
+        "losses": 0,
+        "difference": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "outcomes": {
+          "auto": {
+            "correct_direction": 1
+          },
+          "joint": {
+            "correct_direction": 1
+          }
+        },
+        "changed": []
+      },
+      "grass_control": {
+        "n": 58,
+        "auto": 0,
+        "joint": 0,
+        "gains": 0,
+        "losses": 0,
+        "difference": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "outcomes": {
+          "auto": {
+            "no_transfer": 58
+          },
+          "joint": {
+            "no_transfer": 58
+          }
+        },
+        "changed": []
+      },
+      "protein_positive": null,
+      "protein_control": null,
+      "resources": {
+        "yeast": {
+          "auto": {
+            "total": {
+              "wall": 2.1759903749916703,
+              "cpu": 2.08,
+              "rss": 24.125
+            },
+            "final": {
+              "wall": 0.02300212500267662,
+              "cpu": 0.01,
+              "rss": 8.890625
+            }
+          },
+          "joint": {
+            "total": {
+              "wall": 2.208712582971202,
+              "cpu": 2.1,
+              "rss": 24.125
+            },
+            "final": {
+              "wall": 0.055164749996038154,
+              "cpu": 0.03,
+              "rss": 12.078125
+            }
+          }
+        },
+        "yeast_shared": {
+          "auto": {
+            "total": {
+              "wall": 1.6904749590030406,
+              "cpu": 1.6300000000000001,
+              "rss": 20.109375
+            },
+            "final": {
+              "wall": 0.02028545900247991,
+              "cpu": 0.01,
+              "rss": 7.953125
+            }
+          },
+          "joint": {
+            "total": {
+              "wall": 1.7065751250192989,
+              "cpu": 1.65,
+              "rss": 20.109375
+            },
+            "final": {
+              "wall": 0.045593125018058345,
+              "cpu": 0.03,
+              "rss": 9.21875
+            }
+          }
+        }
+      }
+    },
+    "aa": {
+      "yeast": {
+        "n": 78,
+        "auto": 7,
+        "joint": 5,
+        "gains": 0,
+        "losses": 2,
+        "difference": -0.02564102564102564,
+        "ci": [
+          -0.0641025641025641,
+          0.0
+        ],
+        "available": 28,
+        "conditional": {
+          "n": 28,
+          "auto": 7,
+          "joint": 5,
+          "gains": 0,
+          "losses": 2,
+          "difference": -0.07142857142857142,
+          "ci": [
+            -0.17857142857142858,
+            0.0
+          ]
+        },
+        "changed": 4,
+        "tie_sensitivity": {
+          "n": 78,
+          "auto": 7,
+          "joint": 5,
+          "gains": 0,
+          "losses": 2,
+          "difference": -0.02564102564102564,
+          "ci": [
+            -0.0641025641025641,
+            0.0
+          ]
+        }
+      },
+      "yeast_shared": {
+        "n": 39,
+        "auto": 2,
+        "joint": 1,
+        "gains": 0,
+        "losses": 1,
+        "difference": -0.02564102564102564,
+        "ci": [
+          -0.07692307692307693,
+          0.0
+        ],
+        "available": 16,
+        "conditional": {
+          "n": 16,
+          "auto": 2,
+          "joint": 1,
+          "gains": 0,
+          "losses": 1,
+          "difference": -0.0625,
+          "ci": [
+            -0.1875,
+            0.0
+          ]
+        },
+        "changed": 2,
+        "tie_sensitivity": {
+          "n": 39,
+          "auto": 2,
+          "joint": 1,
+          "gains": 0,
+          "losses": 1,
+          "difference": -0.02564102564102564,
+          "ci": [
+            -0.07692307692307693,
+            0.0
+          ]
+        }
+      },
+      "grass_root": {
+        "n": 7,
+        "auto": 7,
+        "joint": 7,
+        "gains": 0,
+        "losses": 0,
+        "difference": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "available": 7,
+        "conditional": {
+          "n": 7,
+          "auto": 7,
+          "joint": 7,
+          "gains": 0,
+          "losses": 0,
+          "difference": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "changed": 0,
+        "tie_sensitivity": {
+          "n": 7,
+          "auto": 7,
+          "joint": 7,
+          "gains": 0,
+          "losses": 0,
+          "difference": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "transfer": {
+        "n": 20,
+        "auto": 11,
+        "joint": 10,
+        "gains": 0,
+        "losses": 1,
+        "difference": -0.05,
+        "ci": [
+          -0.15,
+          0.0
+        ],
+        "outcomes": {
+          "auto": {
+            "correct_direction": 11,
+            "other_transfer": 3,
+            "reverse_direction": 2,
+            "no_transfer": 4
+          },
+          "joint": {
+            "correct_direction": 10,
+            "other_transfer": 4,
+            "reverse_direction": 2,
+            "no_transfer": 4
+          }
+        },
+        "changed": [
+          "whitefly-Bta08293"
+        ]
+      },
+      "vertical": {
+        "n": 138,
+        "auto": 23,
+        "joint": 23,
+        "gains": 0,
+        "losses": 0,
+        "difference": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "outcomes": {
+          "auto": {
+            "no_transfer": 115,
+            "false_positive": 23
+          },
+          "joint": {
+            "no_transfer": 115,
+            "false_positive": 23
+          }
+        },
+        "changed": []
+      },
+      "shared_positive": null,
+      "shared_control": {
+        "n": 7,
+        "auto": 0,
+        "joint": 0,
+        "gains": 0,
+        "losses": 0,
+        "difference": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "outcomes": {
+          "auto": {
+            "no_transfer": 7
+          },
+          "joint": {
+            "no_transfer": 7
+          }
+        },
+        "changed": []
+      },
+      "grass_positive": null,
+      "grass_control": {
+        "n": 7,
+        "auto": 0,
+        "joint": 0,
+        "gains": 0,
+        "losses": 0,
+        "difference": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "outcomes": {
+          "auto": {
+            "no_transfer": 7
+          },
+          "joint": {
+            "no_transfer": 7
+          }
+        },
+        "changed": []
+      },
+      "protein_positive": {
+        "n": 20,
+        "auto": 11,
+        "joint": 10,
+        "gains": 0,
+        "losses": 1,
+        "difference": -0.05,
+        "ci": [
+          -0.15,
+          0.0
+        ],
+        "outcomes": {
+          "auto": {
+            "correct_direction": 11,
+            "other_transfer": 3,
+            "reverse_direction": 2,
+            "no_transfer": 4
+          },
+          "joint": {
+            "correct_direction": 10,
+            "other_transfer": 4,
+            "reverse_direction": 2,
+            "no_transfer": 4
+          }
+        },
+        "changed": [
+          "whitefly-Bta08293"
+        ]
+      },
+      "protein_control": {
+        "n": 131,
+        "auto": 23,
+        "joint": 23,
+        "gains": 0,
+        "losses": 0,
+        "difference": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "outcomes": {
+          "auto": {
+            "no_transfer": 108,
+            "false_positive": 23
+          },
+          "joint": {
+            "no_transfer": 108,
+            "false_positive": 23
+          }
+        },
+        "changed": []
+      },
+      "resources": {
+        "yeast": {
+          "auto": {
+            "total": {
+              "wall": 7.448312083011842,
+              "cpu": 7.234999999999999,
+              "rss": 31.953125
+            },
+            "final": {
+              "wall": 0.032262229491607286,
+              "cpu": 0.01,
+              "rss": 13.546875
+            }
+          },
+          "joint": {
+            "total": {
+              "wall": 7.455528312522802,
+              "cpu": 7.239999999999999,
+              "rss": 31.953125
+            },
+            "final": {
+              "wall": 0.03521304199239239,
+              "cpu": 0.02,
+              "rss": 14.8984375
+            }
+          }
+        },
+        "yeast_shared": {
+          "auto": {
+            "total": {
+              "wall": 4.718689083005302,
+              "cpu": 4.62,
+              "rss": 27.875
+            },
+            "final": {
+              "wall": 0.02674283299711533,
+              "cpu": 0.01,
+              "rss": 12.6875
+            }
+          },
+          "joint": {
+            "total": {
+              "wall": 4.72383466604515,
+              "cpu": 4.62,
+              "rss": 27.875
+            },
+            "final": {
+              "wall": 0.029125250002834946,
+              "cpu": 0.01,
+              "rss": 13.59375
+            }
+          }
+        }
+      }
+    },
+    "codon": {
+      "yeast": {
+        "n": 43,
+        "auto": 2,
+        "joint": 2,
+        "gains": 0,
+        "losses": 0,
+        "difference": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "available": 13,
+        "conditional": {
+          "n": 13,
+          "auto": 2,
+          "joint": 2,
+          "gains": 0,
+          "losses": 0,
+          "difference": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "changed": 2,
+        "tie_sensitivity": {
+          "n": 43,
+          "auto": 2,
+          "joint": 2,
+          "gains": 0,
+          "losses": 0,
+          "difference": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "yeast_shared": {
+        "n": 39,
+        "auto": 2,
+        "joint": 2,
+        "gains": 0,
+        "losses": 0,
+        "difference": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "available": 13,
+        "conditional": {
+          "n": 13,
+          "auto": 2,
+          "joint": 2,
+          "gains": 0,
+          "losses": 0,
+          "difference": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "changed": 1,
+        "tie_sensitivity": {
+          "n": 39,
+          "auto": 2,
+          "joint": 2,
+          "gains": 0,
+          "losses": 0,
+          "difference": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "grass_root": {
+        "n": 7,
+        "auto": 7,
+        "joint": 7,
+        "gains": 0,
+        "losses": 0,
+        "difference": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "available": 7,
+        "conditional": {
+          "n": 7,
+          "auto": 7,
+          "joint": 7,
+          "gains": 0,
+          "losses": 0,
+          "difference": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "changed": 0,
+        "tie_sensitivity": {
+          "n": 7,
+          "auto": 7,
+          "joint": 7,
+          "gains": 0,
+          "losses": 0,
+          "difference": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "transfer": null,
+      "vertical": {
+        "n": 7,
+        "auto": 0,
+        "joint": 0,
+        "gains": 0,
+        "losses": 0,
+        "difference": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "outcomes": {
+          "auto": {
+            "no_transfer": 7
+          },
+          "joint": {
+            "no_transfer": 7
+          }
+        },
+        "changed": []
+      },
+      "shared_positive": null,
+      "shared_control": {
+        "n": 7,
+        "auto": 0,
+        "joint": 0,
+        "gains": 0,
+        "losses": 0,
+        "difference": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "outcomes": {
+          "auto": {
+            "no_transfer": 7
+          },
+          "joint": {
+            "no_transfer": 7
+          }
+        },
+        "changed": []
+      },
+      "grass_positive": null,
+      "grass_control": {
+        "n": 7,
+        "auto": 0,
+        "joint": 0,
+        "gains": 0,
+        "losses": 0,
+        "difference": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "outcomes": {
+          "auto": {
+            "no_transfer": 7
+          },
+          "joint": {
+            "no_transfer": 7
+          }
+        },
+        "changed": []
+      },
+      "protein_positive": null,
+      "protein_control": null,
+      "resources": {
+        "yeast": {
+          "auto": {
+            "total": {
+              "wall": 125.90394441600074,
+              "cpu": 124.55000000000001,
+              "rss": 91.40625
+            },
+            "final": {
+              "wall": 0.12374029197962955,
+              "cpu": 0.1,
+              "rss": 36.8125
+            }
+          },
+          "joint": {
+            "total": {
+              "wall": 126.17516470700502,
+              "cpu": 124.82000000000001,
+              "rss": 91.40625
+            },
+            "final": {
+              "wall": 0.3165962499915622,
+              "cpu": 0.29,
+              "rss": 51.265625
+            }
+          }
+        },
+        "yeast_shared": {
+          "auto": {
+            "total": {
+              "wall": 134.16753329100902,
+              "cpu": 132.64999999999998,
+              "rss": 91.453125
+            },
+            "final": {
+              "wall": 0.13098179100779817,
+              "cpu": 0.1,
+              "rss": 41.90625
+            }
+          },
+          "joint": {
+            "total": {
+              "wall": 134.3531477499928,
+              "cpu": 132.85,
+              "rss": 91.453125
+            },
+            "final": {
+              "wall": 0.32522595798945986,
+              "cpu": 0.3,
+              "rss": 53.359375
+            }
+          }
+        }
+      }
+    }
+  }
+}
