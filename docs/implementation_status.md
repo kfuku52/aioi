@@ -1,3 +1,7 @@
+## November 23 — Early SPRs on more displaced 10,000-tip starts
+
+At the same 30-second search CPU ceiling, extending early full-score SPRs from three to at most twelve improved the joint score by 3,034.61 on GTR+R4/DTL with twelve displaced clades and 411.82 on LG+R4/DTL with six. RF to the simulated truth fell from 316 to 30 and 118 to 10. Both correct starts retained RF zero. Five complete comparisons are available, including separate native and IQ-TREE sequence checks. [All five schedules, exact denominators and resource use](validation/r4-score-trajectories-20261123/independent-multicopy.md#early-sprs-on-easier-and-more-displaced-starting-trees)
+
 ## November 23 — Standing checks for three ordinary-search prototypes
 
 The terminal GTR update, graft branch ordering and model-budget refill each completed 560 fresh five-method rows. All scientific results and counted native evaluations matched the reference under the common wall ceiling. [Five-method timings and all run inventories](validation/r4-score-trajectories-20261123/terminal-search-standing.json.gz)
