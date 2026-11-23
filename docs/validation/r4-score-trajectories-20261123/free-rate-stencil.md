@@ -150,3 +150,16 @@ The six GTR+R4 schedules on B returned the same unrooted topology (pairwise RF z
 With up to nine full likelihood evaluations to adjust a common branch multiplier independently for each tree/model combination, the fitted early model lost **39,602.97** on the stock branch vector and **39,497.56** on its own. On those same two vectors, swapping the GTR frequencies and exchangeabilities accounted for −26.14 and −26.02 units, respectively, averaged over the two orders of block substitution. Swapping the four FreeRate rates and weights accounted for **−39,576.83** and **−39,471.54**. All mixed models were independently evaluated with native aioi and IQ-TREE at the original and selected scales. This localizes the loss in this family and budget to the returned rate mixture. The observed interaction between the nucleotide and FreeRate blocks was less than four log units after scale adjustment on both trees.
 
 The original, unmixed endpoint scores changed by only +1.19 (stock) and +3.52 (early) under common rescaling. The best common factors for the reciprocal swaps were 1.692 and 0.594. The sequence loss after common rescaling was 39,129.38. Allocating some of the same nine evaluations to separate terminal and internal branch multipliers left a loss of 39,154.38. With the rate step placed between sweeps, the loss after common rescaling was smaller at 3,383.91. The budget-limited scalar searches provide an explicit sensitivity analysis. The remaining empirical and protein comparisons are separate registered cells. [Branch vectors, topology comparisons, substituted model blocks, tested scales and independent scores](early-branch-model-crossover.json.gz)
+
+### Model and branch contributions across all four conditions
+
+For each of the four 10,000-tip conditions, every intervention and its stock control returned the same unrooted topology. Swapping the fitted models between their original branch vectors gave the following sequence-log-likelihood decomposition. The model and branch columns average each contribution over the two orders of substitution and sum to the observed score difference. These values use the emitted branches before any common rescaling.
+
+| Condition | Before sweeps, model | Before sweeps, branches | Between sweeps, model | Between sweeps, branches |
+|---|---:|---:|---:|---:|
+| Kew 4757 GTR | +2,259.10 | −40.89 | +2,765.98 | −5.58 |
+| Kew TL17 LG | +505.88 | −20.33 | +481.26 | −1.16 |
+| Multicopy B GTR | −16,485.21 | −22,646.50 | −3,371.43 | −77.86 |
+| Multicopy B LG | −2,234.37 | −15,533.59 | +411.52 | +210.56 |
+
+On both empirical loci the improvements from rates-only steps came primarily from the fitted model. On B LG, the branch vector accounted for most of the early loss at the emitted model scales. The full comparison covers 20 interventions against their within-condition stock controls, including the split-sweep sham and the rates-and-weights arms. All 64 fixed states passed native and IQ-TREE checks, with 24 verified same-state reuses and 40 fresh cross evaluations in each engine. [All conditional effects, interactions, RF, command and executable hashes, and independent score inventories](early-schedule-crossovers.json.gz)

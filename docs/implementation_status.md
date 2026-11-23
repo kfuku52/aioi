@@ -1,3 +1,7 @@
+## November 23 — Early model and branch effects across all four 10,000-tip conditions
+
+All 20 interventions returned the same unrooted topology as their respective stock comparison. When the rate update preceded both sweeps, the fitted model contributed +2,259.10 log units on Kew GTR and +505.88 on TL17 LG at the emitted branch scales. On multicopy B LG the corresponding model and branch-vector effects were −2,234.37 and −15,533.59. All 64 model/tree combinations passed native and IQ-TREE checks. [Paired contributions and resources](validation/r4-score-trajectories-20261123/free-rate-stencil.md#model-and-branch-contributions-across-all-four-conditions)
+
 ## November 23 — Ordinary LG+R4/DTL controls on held-out 10,000-tip family C
 
 At the 120-second, one-worker search CPU ceiling the adopted 831dae40 build improved over 899a80c8 by 11,566.81 joint log units and reduced unrooted RF to simulated truth from 114 to 76. It reached the historical endpoint at 97.97 search CPU seconds. Whole-process CPU was 149.70 versus 141.63 seconds and peak RSS 4.33 versus 2.10 GiB. These are two verified fits out of 24 registered, one per binary, on a new family with 1,000 species. [Comparable model, branches, CPU, resource use and fixed-state replays](validation/r4-score-trajectories-20261123/independent-multicopy.md#third-independently-generated-family-at-120-cpu-seconds)
