@@ -136,6 +136,22 @@ comparison includes 15- and 120-second search CPU ceilings and a reversed-order
 repeat at 15 seconds for each alphabet. The manifest records the seed derivation
 and all six arms. [Confirmation suite](asymmetric_confirmation_suite.json)
 
+For multiple starting-tree difficulties on the same simulated family C, prepare its
+two alignments once. The start-panel generator checks their registered hashes and
+creates self-contained inputs at 0, 1, 6 and 12 displaced clades (unrooted RF 0,
+44, 226 and 408). Each directory contains both alphabets, with relative links to
+one shared copy of the alignments, truth, species tree and mapping.
+
+```sh
+python3 benchmarks/cpu_budget_r4/asymmetric_control.py --iqtree /path/to/iqtree3 \
+    --suite benchmarks/cpu_budget_r4/asymmetric_tail_confirmation_suite.json --directory /tmp/r4-family-c
+python3 benchmarks/cpu_budget_r4/asymmetric_starts.py --inputs /tmp/r4-family-c --directory /tmp/r4-start-panel
+```
+
+For example, run the inference command above with `d=/tmp/r4-start-panel/6/dna`
+to start at RF 226. Score and timing comparisons should use the same start and
+alignment within each pair.
+
 ## Fast fixed-tree model fit
 
 The opt-in probe runs the sequence parameter optimizer used by inference. Use it

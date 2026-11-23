@@ -1,0 +1,106 @@
+{
+  "name": "Starting-tree perturbations on asymmetric family C",
+  "base_suite": "asymmetric_tail_confirmation_suite.json",
+  "perturbation_seed": 540019,
+  "starts": [
+    {
+      "cut_size_intervals": [],
+      "starting_unrooted_rf": 0,
+      "gene_tree_sha256": "dc2744fa1bf46bb58f74989fed4292fb494dc2b767a50eed5f661828bdb8ffc8"
+    },
+    {
+      "cut_size_intervals": [
+        [
+          2,
+          5
+        ]
+      ],
+      "starting_unrooted_rf": 44,
+      "gene_tree_sha256": "af6b193145f1993feb89774a530c84dbae99ac5428f26a5822e91168a52d5f07"
+    },
+    {
+      "cut_size_intervals": [
+        [
+          2,
+          5
+        ],
+        [
+          15,
+          25
+        ],
+        [
+          35,
+          55
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          15,
+          25
+        ],
+        [
+          35,
+          55
+        ]
+      ],
+      "starting_unrooted_rf": 226,
+      "gene_tree_sha256": "ac70b2aae572d6abbecff5dea3c880421d2fbad3db4bad8e21117ddf5835b187"
+    },
+    {
+      "cut_size_intervals": [
+        [
+          2,
+          5
+        ],
+        [
+          15,
+          25
+        ],
+        [
+          35,
+          55
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          15,
+          25
+        ],
+        [
+          35,
+          55
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          15,
+          25
+        ],
+        [
+          35,
+          55
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          15,
+          25
+        ],
+        [
+          35,
+          55
+        ]
+      ],
+      "starting_unrooted_rf": 408,
+      "gene_tree_sha256": "2794530800af6eaa8e77ad4459769c34f8f5bfc48c00722aab3b30f2b2c01c89"
+    }
+  ]
+}

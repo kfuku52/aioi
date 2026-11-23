@@ -1,3 +1,7 @@
+## November 23 — Faster 10,000-tip benchmark input preparation
+
+The final generator reduced mean setup CPU from 9.95 to 6.23 seconds (37.4%) and elapsed time from 42.72 to 25.10 seconds. Mean peak RSS went from 159.7 to 150.5 MiB. Both alphabets and four starting RF distances reproduced every expected input hash. The reuse measurements start with an existing simulated family and cover input preparation. [Generator, conditions and full timing evidence](validation/r4-score-trajectories-20261123/independent-multicopy.md#preparing-multiple-starting-trees-on-the-same-10000-tip-alignments)
+
 ## November 23 — Reusing identical internal reconciliation solves on 10,000 tips
 
 A four-worker candidate reduced physical dense solves on B LG+R4/DTL from 10,999 to 7,872. One complete 481,325-evaluation search used 523.19 versus 499.18 whole CPU seconds with the same tree, rates and score. On A GTR+R4/DTL the corresponding 554,103-evaluation pair took 216.92 and 214.18 seconds. All 26 returned endpoints passed independent score checks. Both 10,000-tip positive-X DTLX arms timed out at one hour. [Full controls, single-thread result and accounting](validation/r4-score-trajectories-20261123/leaf-columns.md#sharing-identical-internal-reconciliation-solves)
