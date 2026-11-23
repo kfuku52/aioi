@@ -100,6 +100,55 @@ void fixed_r4_parameter_trials() {
         }
     }
 }
+// An uneven division of four categories exercises the two-category worker.
+// Zero and repeated rates, ambiguity and zero-length edges must preserve the serial fit.
+void parallel_fixed_r4_trials() {
+    constexpr unsigned tips = 8192;
+    auto tree = aioi::parse_newick(subtree(0, tips) + ";", false);
+    tree.nodes[tree.nodes[tree.root].children.front()].length = 0.;
+    for (auto datatype : {aioi::Datatype::dna, aioi::Datatype::aa}) {
+        aioi::ValidationReport report;
+        report.alignment.datatype = datatype;
+        report.alignment.columns = report.alignment.sites = 16;
+        const unsigned states = datatype == aioi::Datatype::dna ? 4 : 20;
+        report.model = aioi::parse_model(states == 4 ? "GTR+R4" : "LG+R4", datatype);
+        report.reconciliation = "none";
+        std::mt19937 rng(52237);
+        for (unsigned tip = 0; tip < tips; ++tip) {
+            auto& row = report.alignment.masks["t" + std::to_string(tip)];
+            for (unsigned site = 0; site < report.alignment.sites; ++site) {
+                auto mask = std::uint64_t{1} << (rng() % states);
+                if ((tip + site) % 7 == 0) mask |= 1;
+                row.push_back(mask);
+            }
+        }
+        std::string reference;
+        for (unsigned workers : {1u, 3u}) {
+            aioi::SubstitutionParameters parameters;
+            parameters.free_rate_rates = {0., .25, .25, 2.};
+            parameters.free_rate_weights = {1., 2., 3., 1.};
+            auto model = aioi::make_substitution(report.model, datatype, parameters);
+            aioi::SequenceLikelihood sequence(report.alignment, model, true, true);
+            sequence.set_model_fit_workers(workers);
+            aioi::SearchModel search{sequence};
+            aioi::DtlParameters rates;
+            std::unique_ptr<aioi::ReconciliationBackend> reconciliation;
+            aioi::ParameterEstimator estimator(report, {}, "uniform", true, false, parameters, rates, reconciliation, search);
+            auto score = aioi::score_tree(tree, sequence, nullptr, 0);
+            std::size_t used = 0;
+            if (estimator.fit_sequence(tree, score, used, 5, true) || used != 5)
+                throw std::runtime_error("Unexpected fixed R4 parallel trial count");
+            std::string state;
+            add(state, score.sequence);
+            add(state, parameters.frequencies);
+            add(state, parameters.exchangeabilities);
+            add(state, parameters.free_rate_rates);
+            add(state, parameters.free_rate_weights);
+            if (workers == 1) reference = state;
+            else if (state != reference) throw std::runtime_error("Parallel fixed R4 model differs from serial fit");
+        }
+    }
+}
 void deep_edge_profiles() {
     constexpr unsigned tips = 1000;
     auto newick = subtree(0, 875);
@@ -162,6 +211,7 @@ void large_root_scale_accuracy() {
 int main() {try {
     large_root_scale_accuracy();
     fixed_r4_parameter_trials();
+    parallel_fixed_r4_trials();
     deep_edge_profiles();
     constexpr unsigned tips=1000,sites=67;
     std::mt19937 rng(2026102309);

@@ -21,6 +21,7 @@
 #include <sstream>
 #include <span>
 #include <stdexcept>
+#include <thread>
 #include <type_traits>
 #include <unordered_map>
 #if defined(AIOI_NATIVE_AVX20_ENABLED) && AIOI_NATIVE_AVX20_ENABLED
@@ -758,6 +759,8 @@ struct SequenceLikelihood::Impl {
     std::vector<int> evaluation_buffer,scale_indices;
     std::vector<BeagleOperation> operations;
     std::vector<double> transition_buffer;
+    unsigned model_fit_workers = 1;
+    unsigned model_fit_workers_used = 1;
     // Both pruning workspaces request the same matrix at the same effective
     // length. The cache also survives category changes under the same Q.
     static constexpr std::size_t transition_slots=64;
@@ -1493,15 +1496,27 @@ struct SequenceLikelihood::FixedModelFit::Workspace {
         std::vector<double> scales;
     };
     detail::FixedModelPatternClasses classes;
-    std::vector<Buffer> buffers;
-#if AIOI_APPLE_ARM64_CLANG21_RELEASE
-    std::vector<double> projected_dna;
+    struct PruningBuffers {
+        std::vector<Buffer> slots;
+        std::vector<double> projected_dna;
+    };
+    struct CategoryBuffers {
+        PruningBuffers pruning;
+        std::array<std::uint64_t, Impl::transition_slots> keys;
+        std::vector<double> matrices;
+    };
+    const unsigned workers;
+    PruningBuffers serial;
+    std::array<CategoryBuffers, 4> categories;
+    Buffer combined_root;
 
+#if AIOI_APPLE_ARM64_CLANG21_RELEASE
+    template<std::size_t Categories>
     static void project_dna_classes(double* output, const Buffer& input, std::size_t count,
                                     bool tip, std::size_t category, const std::array<double, 16>& matrix) {
         const auto transposed = transpose_native<4>(matrix.data());
         for (std::size_t row = 0; row < count; ++row) {
-            const double* partial = input.partials.data() + 4 * (tip ? row : 4 * row + category);
+            const double* partial = input.partials.data() + 4 * (tip ? row : Categories * row + category);
             std::array<double, 4> projected{};
             for (std::size_t state = 0; state < 4; ++state)
                 for (std::size_t parent = 0; parent < 4; ++parent)
@@ -1511,82 +1526,182 @@ struct SequenceLikelihood::FixedModelFit::Workspace {
     }
 #endif
 
-    Workspace(const Tree& tree, const Impl& kernel)
-        : classes(tree, kernel.patterns, kernel.taxa), buffers(classes.slot_sizes.size()) {
-        for (std::size_t i = 0; i < buffers.size(); ++i) {
-            const auto rows = classes.slot_sizes[i] * 4;
-            buffers[i].partials.resize(rows * kernel.substitution.states);
-            buffers[i].scales.resize(rows);
+    Workspace(const Tree& tree, const Impl& kernel, unsigned worker_count)
+        : classes(tree, kernel.patterns, kernel.taxa), workers(worker_count) {
+        const auto states = kernel.substitution.states;
+        auto allocate = [&](PruningBuffers& pruning, std::size_t stride) {
+            pruning.slots.resize(classes.slot_sizes.size());
+            for (std::size_t i = 0; i < pruning.slots.size(); ++i) {
+                const auto rows = classes.slot_sizes[i] * stride;
+                pruning.slots[i].partials.resize(rows * states);
+                pruning.slots[i].scales.resize(rows);
+            }
+        };
+        if (workers == 1) {
+            allocate(serial, 4);
+        } else {
+            for (auto& category : categories) {
+                allocate(category.pruning, 1);
+                category.matrices.resize(category.keys.size() * states * states);
+            }
+            const auto rows = classes.nodes[tree.root].children.size() * 4;
+            combined_root.partials.resize(rows * states);
+            combined_root.scales.resize(rows);
+        }
+    }
+
+    template<std::size_t States, std::size_t Categories, class CopyTransition>
+    void prune(const Tree& tree, const Substitution& model, PruningBuffers& storage,
+               unsigned first_category, CopyTransition copy_transition) {
+        auto& buffers = storage.slots;
+#if AIOI_APPLE_ARM64_CLANG21_RELEASE
+        auto& projected_dna = storage.projected_dna;
+#endif
+        for (const NodeId id : classes.order) {
+            const auto& node = tree.nodes[id];
+            const auto& entry = classes.nodes[id];
+            auto& dst = buffers[entry.slot];
+            if (node.leaf()) {
+                for (std::size_t site = 0; site < entry.masks.size(); ++site) {
+                    for (std::size_t i = 0; i < States; ++i)
+                        dst.partials[site * States + i] = (entry.masks[site] >> i) & 1U;
+                }
+                std::fill_n(dst.scales.begin(), entry.masks.size() * Categories, 0.);
+                continue;
+            }
+            const auto left = node.children[0];
+            const auto right = node.children[1];
+            const auto& a = buffers[classes.nodes[left].slot];
+            const auto& b = buffers[classes.nodes[right].slot];
+            std::array<double, States * States> left_matrix, right_matrix;
+            for (std::size_t cat = 0; cat < Categories; ++cat) {
+                const auto rate = model.rates[first_category + cat];
+                copy_transition(tree.nodes[left].length.value_or(.1) * rate, left_matrix);
+                copy_transition(tree.nodes[right].length.value_or(.1) * rate, right_matrix);
+#if AIOI_APPLE_ARM64_CLANG21_RELEASE
+                if constexpr (States == 4) {
+                    const auto& left_classes = classes.nodes[left];
+                    const auto& right_classes = classes.nodes[right];
+                    const bool left_tip = tree.nodes[left].leaf(), right_tip = tree.nodes[right].leaf();
+                    const auto left_rows = left_tip ? left_classes.masks.size() : left_classes.children.size();
+                    const auto right_rows = right_tip ? right_classes.masks.size() : right_classes.children.size();
+                    const auto child_rows = left_rows + right_rows, parent_rows = entry.children.size();
+                    constexpr auto max_rows = (2 * 1024 * 1024) / (4 * sizeof(double));
+                    // Reusing projections pays off when parent pairs share sufficiently many child classes.
+                    if (rate != 0 && parent_rows >= 8 && child_rows <= parent_rows + parent_rows / 2 &&
+                        child_rows <= max_rows) {
+                        projected_dna.resize(4 * child_rows);
+                        double* left_projected = projected_dna.data();
+                        double* right_projected = left_projected + 4 * left_rows;
+                        project_dna_classes<Categories>(left_projected, a, left_rows, left_tip, cat, left_matrix);
+                        project_dna_classes<Categories>(right_projected, b, right_rows, right_tip, cat, right_matrix);
+                        // The projected buffers hold one vector per class. Scales retain the current category stride.
+                        native_inside_class_rows<4, false, true>(
+                            dst.partials.data(), dst.scales.data(), left_projected, a.scales.data(),
+                            right_projected, b.scales.data(), left_matrix.data(), right_matrix.data(),
+                            parent_rows, Categories, cat, true, nullptr, true, true, entry.children.data());
+                        continue;
+                    }
+                }
+#endif
+                native_inside_class_rows<States, States == 20 && ordered_arm_protein, true>(
+                    dst.partials.data(), dst.scales.data(), a.partials.data(), a.scales.data(),
+                    b.partials.data(), b.scales.data(), left_matrix.data(), right_matrix.data(),
+                    entry.children.size(), Categories, cat, rate == 0, nullptr,
+                    tree.nodes[left].leaf(), tree.nodes[right].leaf(), entry.children.data());
+            }
         }
     }
 
     template<std::size_t States>
+    void prune_category(const Tree& tree, const Substitution& model, unsigned cat,
+                        std::span<const double> factors) {
+        auto& storage = categories[cat];
+        // A different model can have different eigenvectors even at the same effective length.
+        // Both signed zeros map to positive zero, so this key cannot be a cache hit.
+        storage.keys.fill(std::bit_cast<std::uint64_t>(-0.0));
+        auto copy_transition = [&](double length, std::span<double> out) {
+            const auto key = std::bit_cast<std::uint64_t>(length == 0 ? 0. : length);
+            auto mixed = (key ^ (key >> 30)) * UINT64_C(0xbf58476d1ce4e5b9);
+            mixed ^= mixed >> 27;
+            const auto slot = mixed % storage.keys.size();
+            auto* cached = storage.matrices.data() + slot * States * States;
+            if (storage.keys[slot] != key) {
+                const auto matrix = transition_matrix(model, length, factors);
+                std::copy(matrix.begin(), matrix.end(), cached);
+                storage.keys[slot] = key;
+            }
+            std::copy_n(cached, out.size(), out.begin());
+        };
+        prune<States, 1>(tree, model, storage.pruning, cat, copy_transition);
+        const auto& entry = classes.nodes[tree.root];
+        const auto& root = storage.pruning.slots[entry.slot];
+        for (std::size_t row = 0; row < entry.children.size(); ++row) {
+            const auto dest = row * 4 + cat;
+            std::copy_n(root.partials.data() + row * States, States, combined_root.partials.data() + dest * States);
+            combined_root.scales[dest] = root.scales[row];
+        }
+    }
+
+    template<std::size_t States>
+    void prune_parallel(const Tree& tree, const Substitution& model) {
+        std::array<double, States * States> factors;
+        for (std::size_t i = 0; i < States; ++i)
+            for (std::size_t j = 0; j < States; ++j)
+                factors[i * States + j] = std::sqrt(model.frequencies[j] / model.frequencies[i]);
+        std::array<std::exception_ptr, 4> errors{};
+        auto run = [&](unsigned worker) {
+            try {
+                for (unsigned cat = worker; cat < 4; cat += workers)
+                    prune_category<States>(tree, model, cat, factors);
+            } catch (...) {
+                errors[worker] = std::current_exception();
+            }
+        };
+        auto* session = TimingSession::current();
+        std::array<TimingSession::WorkerMetrics, 3> metrics{};
+        {
+            std::vector<std::jthread> threads;
+            threads.reserve(workers - 1);
+            for (unsigned w = 1; w < workers; ++w) {
+                threads.emplace_back([&, w] {
+                    TimingSession local(session != nullptr);
+                    {
+                        TimingScope pruning(TimingPhase::native_prepare);
+                        run(w);
+                    }
+                    if (session) metrics[w - 1] = local.worker_metrics();
+                });
+            }
+            run(0);
+        }
+        if (session)
+            for (unsigned w = 1; w < workers; ++w) session->merge_worker(metrics[w - 1], workers);
+        for (const auto& error : errors)
+            if (error) std::rethrow_exception(error);
+    }
+
+    template<std::size_t States>
     double score(const Tree& tree, Impl& kernel) {
-        const auto& model = kernel.substitution;
         {
             TimingScope timing(TimingPhase::native_prepare);
             timing_count(TimingCounter::sequence_checked_rows, classes.order.size());
             timing_count(TimingCounter::native_partials, classes.order.size());
             timing_count(TimingCounter::native_matrices, classes.order.size() - 1);
-            for (const NodeId id : classes.order) {
-                const auto& node = tree.nodes[id];
-                const auto& entry = classes.nodes[id];
-                auto& dst = buffers[entry.slot];
-                if (node.leaf()) {
-                    for (std::size_t site = 0; site < entry.masks.size(); ++site) {
-                        for (std::size_t i = 0; i < States; ++i)
-                            dst.partials[site * States + i] = (entry.masks[site] >> i) & 1U;
-                    }
-                    std::fill_n(dst.scales.begin(), entry.masks.size() * 4, 0.);
-                    continue;
-                }
-                const auto left = node.children[0];
-                const auto right = node.children[1];
-                const auto& a = buffers[classes.nodes[left].slot];
-                const auto& b = buffers[classes.nodes[right].slot];
-                std::array<double, States * States> left_matrix, right_matrix;
-                for (std::size_t cat = 0; cat < 4; ++cat) {
-                    const auto rate = model.rates[cat];
-                    kernel.copy_transition(tree.nodes[left].length.value_or(.1) * rate, left_matrix);
-                    kernel.copy_transition(tree.nodes[right].length.value_or(.1) * rate, right_matrix);
-#if AIOI_APPLE_ARM64_CLANG21_RELEASE
-                    if constexpr (States == 4) {
-                        const auto& left_classes = classes.nodes[left];
-                        const auto& right_classes = classes.nodes[right];
-                        const bool left_tip = tree.nodes[left].leaf(), right_tip = tree.nodes[right].leaf();
-                        const auto left_rows = left_tip ? left_classes.masks.size() : left_classes.children.size();
-                        const auto right_rows = right_tip ? right_classes.masks.size() : right_classes.children.size();
-                        const auto child_rows = left_rows + right_rows, parent_rows = entry.children.size();
-                        constexpr auto max_rows = (2 * 1024 * 1024) / (4 * sizeof(double));
-                        // Reusing projections pays off when parent pairs share sufficiently many child classes.
-                        if (rate != 0 && parent_rows >= 8 && child_rows <= parent_rows + parent_rows / 2 &&
-                            child_rows <= max_rows) {
-                            projected_dna.resize(4 * child_rows);
-                            double* left_projected = projected_dna.data();
-                            double* right_projected = left_projected + 4 * left_rows;
-                            project_dna_classes(left_projected, a, left_rows, left_tip, cat, left_matrix);
-                            project_dna_classes(right_projected, b, right_rows, right_tip, cat, right_matrix);
-                            // The projected buffers hold one vector per class. Scales still have four categories.
-                            native_inside_class_rows<4, false, true>(
-                                dst.partials.data(), dst.scales.data(), left_projected, a.scales.data(),
-                                right_projected, b.scales.data(), left_matrix.data(), right_matrix.data(),
-                                parent_rows, 4, cat, true, nullptr, true, true, entry.children.data());
-                            continue;
-                        }
-                    }
-#endif
-                    native_inside_class_rows<States, States == 20 && ordered_arm_protein, true>(
-                        dst.partials.data(), dst.scales.data(), a.partials.data(), a.scales.data(),
-                        b.partials.data(), b.scales.data(), left_matrix.data(), right_matrix.data(),
-                        entry.children.size(), 4, cat, rate == 0, nullptr,
-                        tree.nodes[left].leaf(), tree.nodes[right].leaf(), entry.children.data());
-                }
+            if (workers == 1) {
+                prune<States, 4>(tree, kernel.substitution, serial, 0, [&](double length, std::span<double> out) {
+                    kernel.copy_transition(length, out);
+                });
+            } else {
+                prune_parallel<States>(tree, kernel.substitution);
+                kernel.model_fit_workers_used = std::max(kernel.model_fit_workers_used, workers);
             }
         }
-        const auto& root = buffers[classes.nodes[tree.root].slot];
-        return weighted_root_log_likelihood(model, kernel.patterns.weights, root.partials, root.scales,
+        const auto& root = workers == 1 ? serial.slots[classes.nodes[tree.root].slot] : combined_root;
+        return weighted_root_log_likelihood(kernel.substitution, kernel.patterns.weights, root.partials, root.scales,
                                             tree.nodes[tree.root].leaf(), classes.root_classes, 0);
     }
+
 };
 
 SequenceLikelihood::FixedModelFit::FixedModelFit(SequenceLikelihood& owner, const Tree& tree, const Model& model)
@@ -1608,9 +1723,15 @@ double SequenceLikelihood::FixedModelFit::evaluate() {
     TimingScope timing(TimingPhase::sequence_evaluate);
     auto& kernel = *owner_.impl_;
     Impl::FailureGuard recovery{kernel};
-    if (!workspace_) workspace_ = std::make_unique<Workspace>(tree_, kernel);
+    if (!workspace_) workspace_ = std::make_unique<Workspace>(tree_, kernel,
+        short_pattern_classes_supported && kernel.taxa.size() >= 8192 && !tree_.nodes[tree_.root].leaf()
+            ? kernel.model_fit_workers : 1u);
     return kernel.substitution.states == 4 ? workspace_->score<4>(tree_, kernel) : workspace_->score<20>(tree_, kernel);
 }
+void SequenceLikelihood::set_model_fit_workers(unsigned workers) {
+    impl_->model_fit_workers = std::clamp(workers, 1u, 4u);
+}
+unsigned SequenceLikelihood::model_fit_workers_used() const { return impl_->model_fit_workers_used; }
 void SequenceLikelihood::release_workspace() noexcept {impl_->release_workspace();}
 void SequenceLikelihood::update_site_categories(const Model& model,const SubstitutionParameters& parameters) {
     auto next=impl_->substitution;

@@ -1,3 +1,7 @@
+## November 23 — production parallel FreeRate checkout, GNU arm64
+
+Each of GeneRax DL, GeneRax DTL, aioi DL, aioi DTL and aioi DTLX completed 112/112 inputs at the registered 60-second wall ceiling. All 560 runs were fresh, with zero partial, failed, timed-out or missing rows. Family-mean wall seconds in that order were 1.180, 1.158, 0.430, 1.153 and 6.449. Output inventories, independently recomputed RF, estimates, objective, returned tree and counted work matched the reference scientifically. This one-worker JC regression suite and the four-worker 10,000-tip FreeRate experiments exercise different model and concurrency settings. [Protocol, status counts, executable fingerprints and all receipts](validation/r4-score-trajectories-20261123/category-checked-gnu.json.gz)
+
 ## November 23 — Graft-adjacent branch-order prototype
 
 The experimental executable completed all 112 datasets for each of GeneRax DL, GeneRax DTL, aioi DL, aioi DTL and aioi DTLX under the standard 60-second wall ceiling. All 560 runs were fresh. The verifier checked every inventory, process peak RSS, command contract and independently computed tree metric. The fixed suite matched the reference on scientific results and counted work. A separate one-worker 10,000-tip comparison activated the experimental branch-order policies. [Registered suite, resource and score receipts, and 10,000-tip trials](validation/r4-score-trajectories-20261123/graft-first-ordinary.json.gz)

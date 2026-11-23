@@ -80,6 +80,8 @@ public:
     std::size_t pattern_count() const;
     std::size_t site_block_patterns() const;
     std::string backend() const;
+    void set_model_fit_workers(unsigned workers);
+    unsigned model_fit_workers_used() const;
 private:
     friend class ParameterEstimator;
     // Scoped to a sequence parameter fit with constant topology and lengths.

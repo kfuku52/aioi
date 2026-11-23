@@ -21,7 +21,7 @@ void print_array(const std::vector<double>& values) {
 
 int main(int argc, char** argv) {
     try {
-        if (argc != 5) throw std::invalid_argument("Expected alignment.fa gene.nwk dna|aa positive_evaluation_limit");
+        if (argc < 5 || argc > 6) throw std::invalid_argument("Expected alignment.fa gene.nwk dna|aa positive_evaluation_limit [workers]");
         const std::string datatype = argv[3];
         if (datatype != "dna" && datatype != "aa") throw std::invalid_argument("Choose dna or aa");
         const std::string_view limit = argv[4];
@@ -44,6 +44,14 @@ int main(int argc, char** argv) {
         aioi::SubstitutionParameters parameters;
         auto substitution = aioi::make_substitution(report.model, report.alignment.datatype, parameters);
         aioi::SequenceLikelihood engine(report.alignment, substitution, true, true);
+        if (argc == 6) {
+            unsigned workers = 0;
+            const std::string_view input = argv[5];
+            const auto converted = std::from_chars(input.data(), input.data() + input.size(), workers);
+            if (converted.ec != std::errc{} || converted.ptr != input.data() + input.size() || workers == 0)
+                throw std::invalid_argument("Expected a positive worker count");
+            engine.set_model_fit_workers(workers);
+        }
         aioi::SearchModel search{engine};
         aioi::DtlParameters rates;
         std::unique_ptr<aioi::ReconciliationBackend> no_reconciliation;
@@ -72,6 +80,7 @@ int main(int argc, char** argv) {
                   << "\",\"tree_sha256\":\"" << aioi::sha256(newick) << "\",\"model\":\"" << report.model.text
                   << "\",\"evaluation_limit\":" << budget << ",\"evaluations\":" << evaluations
                   << ",\"complete\":" << (complete ? "true" : "false") << ",\"cpu_seconds\":" << cpu
+                  << ",\"model_fit_workers_used\":" << engine.model_fit_workers_used()
                   << ",\"wall_seconds\":" << wall << ",\"start_score\":" << start
                   << ",\"score\":" << score.sequence << ",\"independent_score\":" << independent
                   << ",\"frequencies\":";

@@ -1,3 +1,7 @@
+## November 23 — parallel FreeRate model fitting on large arm64 trees
+
+The native compact fitter now distributes GTR+R4 and LG+R4 categories across up to four requested threads on eligible arm64 trees with at least 8,192 tips. On three 10,000-tip Linux inputs, ordinary whole-command wall time improved by 1.04×, 1.47× and 1.69× at identical search work and fitted state. Both initial multicopy C protein attempts received signal 9. Apple's same-binary fixed-fit speedups were 1.12–1.15× on DNA and 2.12–2.33× on protein. Apple and GNU passed 107/107 and 103/103 CTests. All 560 fresh standard comparison runs succeeded. [Search times, CPU, memory, precision, eligibility, failures and reproducibility records](validation/r4-score-trajectories-20261123/terminal-site-sampling.md#production-category-parallel-freerate-fitting)
+
 ## November 23 — 10,000-tip protein checkpoint has the same topology
 
 The experimental 300-search-CPU-second LG+R4 joint fit and IQ-TREE 3.1.4 iteration-10 checkpoint share all unrooted splits on 10,000 tips. Crossing their states attributed +4,184.92 to +4,184.96 sequence log units to the aioi FreeRate coefficients and −2.12 to −2.16 to its branches. The endpoint gain is +4,182.80 against the replayed external checkpoint. Both independent engines scored all four states. IQ-TREE's default search was ongoing. [Comparison and replays](validation/r4-score-trajectories-20261123/iqtree-default-checkpoints.md)

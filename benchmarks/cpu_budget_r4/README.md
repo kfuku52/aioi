@@ -162,8 +162,10 @@ gene tree with branch lengths, datatype and maximum number of model evaluations.
 ```sh
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DAIOI_BUILD_BENCHMARKS=ON
 cmake --build build --config Release --target aioi_r4_model_fit_probe
-build/aioi_r4_model_fit_probe /tmp/kew4-4471/dna/alignment.fa /tmp/kew4-4471/dna/gene.nwk dna 12
+build/aioi_r4_model_fit_probe /tmp/kew4-4471/dna/alignment.fa /tmp/kew4-4471/dna/gene.nwk dna 12 4
 ```
+
+The optional final argument requests model-fitting workers (default 1). On qualified arm64 builds with at least 8,192 tips the compact GTR+R4 and LG+R4 fitter can distribute its four categories across up to four workers. The JSON reports the number used, wall time inside the optimizer and aggregate CPU time.
 
 Use the same alignment, tree
 and evaluation cap for each binary. A cap of 12 exercises the start and early
