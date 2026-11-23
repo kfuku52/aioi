@@ -61,6 +61,11 @@ constexpr bool compact_model_fit_supported = true;
 #else
 constexpr bool compact_model_fit_supported = ordered_arm_protein;
 #endif
+#if defined(__aarch64__)
+constexpr bool short_pattern_classes_supported = compact_model_fit_supported;
+#else
+constexpr bool short_pattern_classes_supported = false;
+#endif
 template<std::size_t N>
 std::array<double,N*N> transpose_native(const double* matrix) {
     std::array<double,N*N> out;
@@ -1593,7 +1598,8 @@ SequenceLikelihood::FixedModelFit::FixedModelFit(SequenceLikelihood& owner, cons
                     (model.base == "LG" && kernel.substitution.states == 20)) &&
                    kernel.substitution.free_rate && kernel.substitution.rates.size() == 4 &&
                    (kernel.patterns.weights.size() >= 64 ||
-                    (AIOI_APPLE_ARM64_CLANG21_RELEASE && kernel.taxa.size() >= 8192 && kernel.patterns.weights.size() >= 16)) &&
+                    (short_pattern_classes_supported && kernel.taxa.size() >= 8192 &&
+                     kernel.patterns.weights.size() >= 16)) &&
                    kernel.patterns.weights.size() <= std::numeric_limits<std::uint32_t>::max();
 }
 SequenceLikelihood::FixedModelFit::~FixedModelFit() = default;

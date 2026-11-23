@@ -1,3 +1,7 @@
+## November 23 — Short-pattern fitting enabled on GNU/Linux arm64
+
+All four paired 10,000-tip ordinary searches on GCC 13 arm64 Release reproduced the parent’s tree including branch lengths, fitted coefficients, scores and search work. Multicopy C LG+R4/DTL used 1,040.44 → 612.29 process CPU seconds (41.1% less). Empirical Kew4757 GTR+R4 used 53.00 → 17.77 seconds (66.5% less). The unified executable repeated all four endpoints. Linux passed 103 CTests, macOS passed 107, and both Linux builds passed all 560 standing comparisons. [All four work-matched comparisons and qualification limits](validation/r4-score-trajectories-20261123/terminal-site-sampling.md#short-pattern-fits-on-gnulinux-arm64)
+
 ## November 23 — Early topology recovery under GTR+R4 and LG+R4
 
 At 30 search CPU seconds, testing up to twelve improving early SPR groups recovered more true splits than three on all four displaced 10,000-tip comparisons. On six displaced clades, RF fell from 118 to 10 under both models. On twelve, RF fell from 316 to 30 for GTR and 320 to 34 for LG. On empirical Kew4757, up to twelve scored 8.34 log-likelihood units below three at 120 search CPU seconds. The production reference scored a further 820.01 units above the three-group prototype. These small panels support retaining the experimental status of the early schedule. [Nine complete groups and all 65 enrolled runs](validation/r4-score-trajectories-20261123/independent-multicopy.md#early-spr-accuracy-across-both-models-and-an-empirical-alignment)

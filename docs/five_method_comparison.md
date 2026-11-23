@@ -1,3 +1,17 @@
+## November 23 — Linux arm64 qualification for 16–63-pattern model fits
+
+On GNU/Linux arm64, all 112 inputs from the 20-family standing JC suite succeeded for each method in both builds. All 1,120 processes ran fresh on November 23. The table gives per-method successes (parent/candidate), family-weighted mean normalized unrooted RF, elapsed seconds and peak MiB. Each single-worker command had the same 60-second wall ceiling and one repetition. All per-input tree hashes, scientific outcomes, estimated parameters and native evaluation counts matched within Linux. No matched-build runs were partial, missing, failed or timed out.
+
+| Method | Successes, parent/candidate | Normalized RF | Mean wall s, parent → candidate | Mean peak MiB, parent → candidate |
+|---|---:|---:|---:|---:|
+| GeneRax DL | 112/112 | 0.12999 | 0.841 → 0.866 | 12.84 → 12.84 |
+| GeneRax DTL | 112/112 | 0.09390 | 0.858 → 0.887 | 12.87 → 12.87 |
+| aioi DL | 112/112 | 0.13355 | 0.332 → 0.344 | 8.32 → 8.33 |
+| aioi DTL | 112/112 | 0.10458 | 0.910 → 0.943 | 8.33 → 8.36 |
+| aioi DTLX | 112/112 | 0.08661 | 5.259 → 5.389 | 9.46 → 9.48 |
+
+Two initial candidate configurations are archived separately. The MPI-enabled GeneRax returned 224 output-contract errors. The non-MPI Release build failed on all 224 external runs. Each diagnostic suite had 336 successful aioi runs. The matched comparison used the serial GeneRax 2.1.3 build with its assertions enabled and project optimization flags. The 10,000-tip GTR/LG timings use distinct alignments and evaluation caps. [All four Linux suites, independent audits and ten-thousand-tip results](validation/r4-score-trajectories-20261123/short-pattern-gnu-qualification.json.gz)
+
 ## November 23 — Compact model fitting on short 10,000-tip alignments
 
 All five methods completed 112/112 registered inputs with one worker and a 60-second common wall ceiling. Family-weighted mean wall seconds were 2.835 for GeneRax DL, 2.819 for GeneRax DTL, 2.028 for aioi DL, 1.990 for aioi DTL and 6.209 for aioi DTLX. All 560 processes ran fresh on November 23. There were zero partial, failed, missing or timed-out rows. The trees, scientific fields and counted evaluations matched the common reference in all 560 rows. The shared-host JC suite provides regression coverage. The GTR/LG performance measurements used separate 10,000-tip inputs. [Run keys, inventories, status by method and 10,000-tip score checks](validation/r4-score-trajectories-20261123/short-pattern-ordinary.json.gz)
