@@ -17,6 +17,31 @@ def formatted(values):
     return ",".join(format(x, ".17g") for x in values)
 
 
+def iqtree_free_rate(rates, weights):
+    if len(rates) != 4 or len(weights) != 4:
+        raise ValueError("The fixed R4 model requires four rates and four weights")
+    if any(not math.isfinite(r) or r < 0 for r in rates) or any(not math.isfinite(w) or w <= 0 for w in weights):
+        raise ValueError("Fixed R4 rates must be nonnegative and weights must be positive and finite")
+    if all(rate > 0 for rate in rates):
+        return "+R4{" + formatted(x for pair in zip(weights, rates) for x in pair) + "}"
+
+    # IQ-TREE's invariant class evaluates an exact identity transition at every edge.
+    positive = [(w, r) for w, r in zip(weights, rates) if r > 0]
+    if not positive:
+        raise ValueError("The fixed R4 model requires at least one positive rate")
+    invariant = math.fsum(w for w, r in zip(weights, rates) if r == 0) / math.fsum(weights)
+    suffix = "+I{" + formatted([invariant]) + "}"
+    if len(positive) == 1:
+        # With +I alone IQ-TREE can refit the invariant mass on a protein tree.
+        # Two identical variable classes keep the whole fixed mixture explicit.
+        return suffix + "+R2{0.5,1,0.5,1}"
+    # FreeRate weights and mean rate are conditional on the variable class.
+    mass = math.fsum(w for w, _ in positive)
+    mean = math.fsum((w / mass) * r for w, r in positive)
+    conditional = ((w / mass, r / mean) for w, r in positive)
+    return suffix + "+R" + str(len(positive)) + "{" + formatted(x for pair in conditional for x in pair) + "}"
+
+
 def commands(args, datatype, model, data, tree):
     dna = datatype == "dna"
     substitution = "GTR" if dna else "LG"
@@ -35,7 +60,7 @@ def commands(args, datatype, model, data, tree):
     iq_model += "+F{" + formatted(frequencies) + "}"
     rates = model["category_rates"]
     weights = model["category_weights"]
-    iq_model += "+R4{" + formatted(x for pair in zip(weights, rates) for x in pair) + "}"
+    iq_model += iqtree_free_rate(rates, weights)
     return {
         "aioi": [args.aioi, "evaluate", "--alignment", data / "alignment.fa", "--species-tree", data / "species.nwk",
                  "--mapping", data / "mapping.tsv", "--gene-tree", tree, "--datatype", datatype,

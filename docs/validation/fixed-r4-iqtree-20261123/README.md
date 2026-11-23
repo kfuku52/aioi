@@ -51,3 +51,18 @@ python3 benchmarks/cpu_budget_r4/kew_control.py --locus 4691 --source-cache /tmp
 ## Independent Kew locus 4757
 
 On a further 10,000-species empirical locus, 32 CPU-limited searches compared FreeRate initializations under GTR+R4 and LG+R4. Aioi and IQ-TREE also scored 44 combinations of the returned branch lengths and model coefficients. The 32-pattern sampler gained 435.58 log units over the earlier 64-pattern sampler for 15-second GTR fits and lost 414.39 at 120 seconds. [Full outcomes, crossed scores and replay](kew-4757.md)
+
+## Fixed models with an exact zero rate
+
+In fixed-tree comparisons, a zero-rate category has identity transitions on every branch. Its likelihood at a site is the stationary mass of the states compatible with every tip. Giving IQ-TREE 3.1.4 the literal four-class model at that boundary produced a different score on the 10,000-tip loci below. The replay driver now encodes the combined weight of all zero-rate categories as an explicit invariant proportion. It normalizes the remaining class proportions and mean rate conditional on variable sites. When only one positive class remains, two identical variable classes enforce the requested rate and proportion. On TL17, a bare invariant-plus-single-rate specification instead reported an invariant proportion of zero.
+
+| Data and fixed model | Zero categories | Aioi log L | IQ-TREE literal R4 | IQ-TREE explicit invariant |
+|---|---:|---:|---:|---:|
+| K4757 GTR | 1 | -771,945.9374 | -770,889.9107 | -771,945.9374 |
+| K4757 GTR | 2 | -842,394.4967 | -826,237.1588 | -842,394.4967 |
+| K4757 GTR | 3 | -881,874.8311 | -855,286.0922 | -881,874.8311 |
+| TL17 LG | 1 | -206,272.2063 | -206,163.2755 | -206,272.2063 |
+| TL17 LG | 2 | -224,695.0469 | -221,345.6751 | -224,695.0469 |
+| TL17 LG | 3 | -235,303.7307 | -229,231.4728 | -235,303.7307 |
+
+All 10 corrected comparisons, including permuted and strictly positive controls on both loci, agreed within 0.000040 log units. All 23 archived positive-rate model states retained their original commands for both engines. On the Kew exact-zero example, independent scaled pruning over all 585 sites using the supplied GTR matrix and analytical identity category gave -771,945.93741822; the literal IQ-TREE log likelihood was -770,889.9107. The positive control also matched the independent pruning calculation. The IQ-TREE safe kernel reproduced the same literal discrepancy. A strictly positive rate of approximately 1e−12 still produced a difference of 1.65 log units on this locus. The benchmark preserves strictly positive rates. [All ten comparisons, normalized model specifications, failed alternatives, per-site reconstruction and safe-kernel controls](zero-rate-boundary.json.gz)
