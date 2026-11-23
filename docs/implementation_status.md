@@ -1,3 +1,11 @@
+## Manuscript benchmark delivery, 0.1.42-dev (2026-11-23)
+
+This delivery adds the archived benchmark designs, code, figures and summaries for 11 studies. The product change is the CMake version metadata. The standing panel was rerun with the final executable.
+
+The delivery entrypoint passed 82/82 Release tests, 106/106 tests with reference checks enabled, the installed version contract and 82/82 macOS ASan/UBSan tests with leak detection disabled. All 21 original specification hashes matched.
+
+[Delivery receipt](validation/manuscript-benchmark-delivery-20261123/delivery-042.json) · [Manuscript benchmark archives](manuscript_benchmark_archives_20261123.md).
+
 ## Sequence-only search delivery, 0.1.41-dev (2026-11-21)
 
 The release sets the sequence-only SPR radius to four when omitted. The

@@ -1,3 +1,17 @@
+## Manuscript benchmark delivery, 0.1.42-dev (2026-11-23)
+
+All 560 searches on 112 inputs from 20 families completed on the final executable and its paired GeneRax controls. Timeout, partial, failed, missing and reused counts were all zero. Tree hashes, objectives, reported accuracy and the recorded search budgets agreed with 0.1.41-dev in all applicable rows.
+
+| Method | Completed | Normalised RF ↓ | Wall (s) ↓ | Peak RSS (MiB) ↓ |
+| --- | ---: | ---: | ---: | ---: |
+| GeneRax DL | 112/112 | 0.1300 | 0.2796 | 11.27 |
+| GeneRax DTL | 112/112 | 0.0981 | 0.2853 | 11.32 |
+| aioi DL | 112/112 | 0.1336 | 0.3515 | 6.77 |
+| aioi DTL | 112/112 | 0.1046 | 0.3710 | 6.80 |
+| aioi DTLX | 112/112 | 0.0866 | 1.2051 | 8.80 |
+
+Metrics and resources are family-weighted means on the measured host. [Delivery and independent audit](validation/manuscript-benchmark-delivery-20261123/delivery-042.json).
+
 ## Sequence-only search delivery, 0.1.41-dev (2026-11-21)
 
 All five methods ran afresh on 112 registered inputs from 20 families. The
