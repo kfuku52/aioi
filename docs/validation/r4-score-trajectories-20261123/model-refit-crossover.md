@@ -291,3 +291,24 @@ For each site, we counted the minimum substitutions under Fitch parsimony and su
 | 4471 | LG+R4 | quartile midpoint | +71.37 | +70.67 | 0.023 | 4.68 |
 
 The recipient-only method exceeded the external bank on one DNA and three protein inputs. External models still gave the larger gains on family C and on DNA family B. The six forward runs together consumed 5.53 whole CPU seconds on GTR and 22.85 on LG. Computing the site summary and partitions took 0.008–0.061 seconds per input. All 16 direct runs completed. Reversing proposal order on C and 4471 reproduced their site summaries, model coefficients and scores. Separate ordinary aioi and IQ-TREE fixed-state evaluations verified all 60 recipient/model combinations. An exhaustive five-tip ancestral-assignment and branch-split check verified 135 site summaries for each alphabet, including missing and ambiguous observations. The effect on an ordinary tree search at a shared CPU ceiling is being measured separately. [All models, costs, data identities and independent score checks](recipient-fitch-mixture.json.gz)
+
+## Choosing the step length of a recipient-derived FreeRate proposal
+
+We held the recipient's topology, branches and substitution parameters fixed. The original four-trial method evaluated the endpoint and midpoint of each of the two recipient-derived FreeRate directions. The adaptive four-trial method scored both endpoints, chose the better direction, scored its midpoint, and used its fourth trial to score a bounded quadratic step. Every accepted score used the full alignment. Trying both midpoints first selected the same final score on all 12 inputs. With equal numbers of trials the adaptive method improved eight inputs and tied four. A six-trial control evaluated a fitted step in both directions.
+
+| Recipient | Model | Original four, gain | Adaptive four, gain | Additional gain | Six trials, gain |
+|---|---|---:|---:|---:|---:|
+| A | GTR+R4 | 0.00 | 323.41 | +323.41 | 467.67 |
+| B | GTR+R4 | 0.00 | 614.30 | +614.30 | 759.94 |
+| C | GTR+R4 | 16,451.86 | 16,451.86 | +0.00 | 16,451.86 |
+| K | GTR+R4 | 2,441.93 | 2,603.93 | +162.00 | 2,603.93 |
+| TL | GTR+R4 | 0.00 | 0.00 | +0.00 | 0.00 |
+| 4471 | GTR+R4 | 2,879.67 | 3,039.07 | +159.41 | 3,039.07 |
+| A | LG+R4 | 655.57 | 656.81 | +1.25 | 656.81 |
+| B | LG+R4 | 1,368.32 | 1,371.86 | +3.54 | 1,371.86 |
+| C | LG+R4 | 14,164.96 | 15,466.20 | +1,301.24 | 15,466.20 |
+| K | LG+R4 | 100.15 | 100.15 | +0.00 | 100.15 |
+| TL | LG+R4 | 476.89 | 476.89 | +0.00 | 476.89 |
+| 4471 | LG+R4 | 71.37 | 72.21 | +0.84 | 72.21 |
+
+Each gain is a within-recipient difference in sequence log likelihood relative to its fitted starting model. All 64 direct fits completed. Separate aioi and IQ-TREE scoring verified 352 model states using 84 distinct alignment/tree/model combinations. The initial protein replay stopped after 28 of 32 fits when a process returned no score. We preserved its outputs and verified the four remaining fits separately. The ordinary inference trial that inserts the proposals after early branch optimization has separate timing and search budgets. These fixed-tree measurements establish an improvement in the proposed continuous parameters. [All direct fits, trial models, independent checks, original incomplete replay and recovery](recipient-rate-line.json.gz)

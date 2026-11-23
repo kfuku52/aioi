@@ -1,3 +1,7 @@
+## November 23 — adaptive four-proposal FreeRate fitting
+
+On 12 fitted 10,000-tip inputs, choosing a step length from scores on the recipient's own FreeRate direction improved eight and tied four with the same number of full-data likelihood trials. The largest further gain was 1,301.24 log units on multicopy C protein. The 64 direct fits and 352 independently replayed model-state observations are complete. These are fixed-tree sequence likelihoods. [Design, results, recovery of four interrupted replays and limits](validation/r4-score-trajectories-20261123/model-refit-crossover.md#choosing-the-step-length-of-a-recipient-derived-freerate-proposal)
+
 ## November 23 — parallel FreeRate model fitting on large arm64 trees
 
 The native compact fitter now distributes GTR+R4 and LG+R4 categories across up to four requested threads on eligible arm64 trees with at least 8,192 tips. On three 10,000-tip Linux inputs, ordinary whole-command wall time improved by 1.04×, 1.47× and 1.69× at identical search work and fitted state. Both initial multicopy C protein attempts received signal 9. Apple's same-binary fixed-fit speedups were 1.12–1.15× on DNA and 2.12–2.33× on protein. Apple and GNU passed 107/107 and 103/103 CTests. All 560 fresh standard comparison runs succeeded. [Search times, CPU, memory, precision, eligibility, failures and reproducibility records](validation/r4-score-trajectories-20261123/terminal-site-sampling.md#production-category-parallel-freerate-fitting)
