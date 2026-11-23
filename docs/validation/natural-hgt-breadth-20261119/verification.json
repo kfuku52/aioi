@@ -1,0 +1,11 @@
+{
+  "previous_families": 189,
+  "new_families": 6,
+  "inference_file_hashes": 30,
+  "aligned_proteins_verified": 35,
+  "labelled_accessions": 8,
+  "old_target_accession_overlap": 0,
+  "yeast_recipients": 22,
+  "organelle_features_verified": 170,
+  "linked_pairs": 4
+}

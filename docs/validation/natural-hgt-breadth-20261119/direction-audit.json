@@ -1,0 +1,2962 @@
+{
+  "archival_binary_sha256": "853d893e44d186c889714382662a8ec6177e156c8f9eb5ce151428f05fcd5f82",
+  "families": [
+    {
+      "DTL": "other_transfer",
+      "DTLX": "no_transfer",
+      "DTLX_root": [
+        [
+          "g0000",
+          "g0001",
+          "g0002",
+          "g0003"
+        ],
+        [
+          "g0004"
+        ]
+      ],
+      "DTLX_transfers": [],
+      "DTL_root": [
+        [
+          "g0000"
+        ],
+        [
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0004"
+        ]
+      ],
+      "DTL_transfers": [
+        [
+          [
+            "g0001",
+            "g0002"
+          ],
+          [
+            "g0004"
+          ],
+          [
+            "Neurospora_crassa",
+            "Phaffia_rhodozyma"
+          ],
+          [
+            "Rhodobacter_capsulatus"
+          ]
+        ]
+      ],
+      "cohort": "breadth-case",
+      "family": "aphid-carotene-desaturase",
+      "same_root_partition": false,
+      "same_rooted_tree": false,
+      "same_unrooted_tree": true
+    },
+    {
+      "DTL": "correct_direction",
+      "DTLX": "correct_direction",
+      "DTLX_root": [
+        [
+          "g0000",
+          "g0005"
+        ],
+        [
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0004"
+        ]
+      ],
+      "DTLX_transfers": [
+        [
+          [
+            "g0003"
+          ],
+          [
+            "g0001",
+            "g0004"
+          ],
+          [
+            "Lactococcus_lactis"
+          ],
+          [
+            "Kluyveromyces_lactis",
+            "Saccharomyces_cerevisiae"
+          ]
+        ]
+      ],
+      "DTL_root": [
+        [
+          "g0000",
+          "g0005"
+        ],
+        [
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0004"
+        ]
+      ],
+      "DTL_transfers": [
+        [
+          [
+            "g0003"
+          ],
+          [
+            "g0001",
+            "g0004"
+          ],
+          [
+            "Lactococcus_lactis"
+          ],
+          [
+            "Kluyveromyces_lactis",
+            "Saccharomyces_cerevisiae"
+          ]
+        ]
+      ],
+      "cohort": "breadth-case",
+      "family": "budding-yeast-URA1",
+      "same_root_partition": true,
+      "same_rooted_tree": true,
+      "same_unrooted_tree": true
+    },
+    {
+      "DTL": "correct_direction",
+      "DTLX": "correct_direction",
+      "DTLX_root": [
+        [
+          "g0000"
+        ],
+        [
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0004",
+          "g0005",
+          "g0006",
+          "g0007"
+        ]
+      ],
+      "DTLX_transfers": [
+        [
+          [
+            "g0006"
+          ],
+          [
+            "g0001",
+            "g0002",
+            "g0003"
+          ],
+          [
+            "Sind"
+          ],
+          [
+            "Caus",
+            "Ccam"
+          ]
+        ],
+        [
+          [
+            "g0001"
+          ],
+          [
+            "g0003"
+          ],
+          [
+            "Caus"
+          ],
+          [
+            "Ccam"
+          ]
+        ]
+      ],
+      "DTL_root": [
+        [
+          "g0000"
+        ],
+        [
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0004",
+          "g0005",
+          "g0006",
+          "g0007"
+        ]
+      ],
+      "DTL_transfers": [
+        [
+          [
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0004",
+            "g0005",
+            "g0006",
+            "g0007"
+          ],
+          [
+            "g0000"
+          ],
+          [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Sind",
+            "Slyc"
+          ],
+          [
+            "Atha"
+          ]
+        ],
+        [
+          [
+            "g0006"
+          ],
+          [
+            "g0001",
+            "g0002",
+            "g0003"
+          ],
+          [
+            "Sind"
+          ],
+          [
+            "Caus",
+            "Ccam"
+          ]
+        ],
+        [
+          [
+            "g0001"
+          ],
+          [
+            "g0003"
+          ],
+          [
+            "Caus"
+          ],
+          [
+            "Ccam"
+          ]
+        ],
+        [
+          [
+            "g0005",
+            "g0007"
+          ],
+          [
+            "g0004"
+          ],
+          [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Slyc"
+          ],
+          [
+            "Dcar"
+          ]
+        ]
+      ],
+      "cohort": "dodder",
+      "family": "dodder-CYP81Q",
+      "same_root_partition": true,
+      "same_rooted_tree": true,
+      "same_unrooted_tree": true
+    },
+    {
+      "DTL": "no_transfer",
+      "DTLX": "no_transfer",
+      "DTLX_root": [
+        [
+          "g0000",
+          "g0003"
+        ],
+        [
+          "g0001",
+          "g0002",
+          "g0004"
+        ]
+      ],
+      "DTLX_transfers": [],
+      "DTL_root": [
+        [
+          "g0000",
+          "g0003"
+        ],
+        [
+          "g0001",
+          "g0002",
+          "g0004"
+        ]
+      ],
+      "DTL_transfers": [],
+      "cohort": "dodder",
+      "family": "dodder-carrot",
+      "same_root_partition": true,
+      "same_rooted_tree": true,
+      "same_unrooted_tree": true
+    },
+    {
+      "DTL": "no_transfer",
+      "DTLX": "no_transfer",
+      "DTLX_root": [
+        [
+          "g0000",
+          "g0001"
+        ],
+        [
+          "g0002",
+          "g0003",
+          "g0004"
+        ]
+      ],
+      "DTLX_transfers": [],
+      "DTL_root": [
+        [
+          "g0000",
+          "g0001"
+        ],
+        [
+          "g0002",
+          "g0003",
+          "g0004"
+        ]
+      ],
+      "DTL_transfers": [],
+      "cohort": "breadth-case",
+      "family": "fern-neochrome",
+      "same_root_partition": true,
+      "same_rooted_tree": true,
+      "same_unrooted_tree": true
+    },
+    {
+      "DTL": "no_transfer",
+      "DTLX": "no_transfer",
+      "DTLX_root": [
+        [
+          "g0000",
+          "g0002",
+          "g0003",
+          "g0004"
+        ],
+        [
+          "g0001"
+        ]
+      ],
+      "DTLX_transfers": [],
+      "DTL_root": [
+        [
+          "g0000",
+          "g0002",
+          "g0003",
+          "g0004"
+        ],
+        [
+          "g0001"
+        ]
+      ],
+      "DTL_transfers": [],
+      "cohort": "breadth-case",
+      "family": "fish-typeII-AFP",
+      "same_root_partition": true,
+      "same_rooted_tree": true,
+      "same_unrooted_tree": true
+    },
+    {
+      "DTL": "correct_direction",
+      "DTLX": "correct_direction",
+      "DTLX_root": [
+        [
+          "g0000",
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0005",
+          "g0006",
+          "g0008",
+          "g0009",
+          "g0010",
+          "g0011",
+          "g0012"
+        ],
+        [
+          "g0004",
+          "g0007"
+        ]
+      ],
+      "DTLX_transfers": [
+        [
+          [
+            "g0011"
+          ],
+          [
+            "g0003"
+          ],
+          [
+            "Ttri"
+          ],
+          [
+            "Asem"
+          ]
+        ]
+      ],
+      "DTL_root": [
+        [
+          "g0000",
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0005",
+          "g0006",
+          "g0008",
+          "g0009",
+          "g0010",
+          "g0011",
+          "g0012"
+        ],
+        [
+          "g0004",
+          "g0007"
+        ]
+      ],
+      "DTL_transfers": [
+        [
+          [
+            "g0011"
+          ],
+          [
+            "g0003"
+          ],
+          [
+            "Ttri"
+          ],
+          [
+            "Asem"
+          ]
+        ]
+      ],
+      "cohort": "grass",
+      "family": "grass-A",
+      "same_root_partition": true,
+      "same_rooted_tree": true,
+      "same_unrooted_tree": true
+    },
+    {
+      "DTL": "correct_direction",
+      "DTLX": "correct_direction",
+      "DTLX_root": [
+        [
+          "g0000",
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0004",
+          "g0005",
+          "g0006",
+          "g0007",
+          "g0008",
+          "g0009",
+          "g0011",
+          "g0012",
+          "g0013",
+          "g0014",
+          "g0015",
+          "g0017",
+          "g0018",
+          "g0019",
+          "g0020",
+          "g0021"
+        ],
+        [
+          "g0010",
+          "g0016"
+        ]
+      ],
+      "DTLX_transfers": [
+        [
+          [
+            "g0017"
+          ],
+          [
+            "g0002"
+          ],
+          [
+            "Ttri"
+          ],
+          [
+            "Asem"
+          ]
+        ],
+        [
+          [
+            "g0019"
+          ],
+          [
+            "g0005"
+          ],
+          [
+            "Ttri"
+          ],
+          [
+            "Asem"
+          ]
+        ],
+        [
+          [
+            "g0018"
+          ],
+          [
+            "g0004"
+          ],
+          [
+            "Ttri"
+          ],
+          [
+            "Asem"
+          ]
+        ],
+        [
+          [
+            "g0013"
+          ],
+          [
+            "g0003"
+          ],
+          [
+            "Sbic"
+          ],
+          [
+            "Asem"
+          ]
+        ]
+      ],
+      "DTL_root": [
+        [
+          "g0000",
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0004",
+          "g0005",
+          "g0006",
+          "g0007",
+          "g0008",
+          "g0009",
+          "g0011",
+          "g0012",
+          "g0013",
+          "g0014",
+          "g0015",
+          "g0017",
+          "g0018",
+          "g0019",
+          "g0020",
+          "g0021"
+        ],
+        [
+          "g0010",
+          "g0016"
+        ]
+      ],
+      "DTL_transfers": [
+        [
+          [
+            "g0017"
+          ],
+          [
+            "g0002"
+          ],
+          [
+            "Ttri"
+          ],
+          [
+            "Asem"
+          ]
+        ],
+        [
+          [
+            "g0019"
+          ],
+          [
+            "g0005"
+          ],
+          [
+            "Ttri"
+          ],
+          [
+            "Asem"
+          ]
+        ],
+        [
+          [
+            "g0018"
+          ],
+          [
+            "g0004"
+          ],
+          [
+            "Ttri"
+          ],
+          [
+            "Asem"
+          ]
+        ],
+        [
+          [
+            "g0013"
+          ],
+          [
+            "g0003"
+          ],
+          [
+            "Sbic"
+          ],
+          [
+            "Asem"
+          ]
+        ]
+      ],
+      "cohort": "grass",
+      "family": "grass-B",
+      "same_root_partition": true,
+      "same_rooted_tree": true,
+      "same_unrooted_tree": true
+    },
+    {
+      "DTL": "correct_direction",
+      "DTLX": "correct_direction",
+      "DTLX_root": [
+        [
+          "g0000",
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0004",
+          "g0005",
+          "g0006",
+          "g0007",
+          "g0008",
+          "g0011"
+        ],
+        [
+          "g0009",
+          "g0010"
+        ]
+      ],
+      "DTLX_transfers": [
+        [
+          [
+            "g0011"
+          ],
+          [
+            "g0002"
+          ],
+          [
+            "Zmay"
+          ],
+          [
+            "Asem"
+          ]
+        ],
+        [
+          [
+            "g0005",
+            "g0006"
+          ],
+          [
+            "g0000"
+          ],
+          [
+            "Imac",
+            "Imem"
+          ],
+          [
+            "Asem"
+          ]
+        ]
+      ],
+      "DTL_root": [
+        [
+          "g0000",
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0004",
+          "g0005",
+          "g0006",
+          "g0007",
+          "g0008",
+          "g0011"
+        ],
+        [
+          "g0009",
+          "g0010"
+        ]
+      ],
+      "DTL_transfers": [
+        [
+          [
+            "g0011"
+          ],
+          [
+            "g0002"
+          ],
+          [
+            "Zmay"
+          ],
+          [
+            "Asem"
+          ]
+        ],
+        [
+          [
+            "g0005",
+            "g0006"
+          ],
+          [
+            "g0000"
+          ],
+          [
+            "Imac",
+            "Imem"
+          ],
+          [
+            "Asem"
+          ]
+        ]
+      ],
+      "cohort": "grass",
+      "family": "grass-C",
+      "same_root_partition": true,
+      "same_rooted_tree": true,
+      "same_unrooted_tree": true
+    },
+    {
+      "DTL": "correct_direction",
+      "DTLX": "other_transfer",
+      "DTLX_root": [
+        [
+          "g0000",
+          "g0008"
+        ],
+        [
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0004",
+          "g0005",
+          "g0006",
+          "g0007",
+          "g0009",
+          "g0010"
+        ]
+      ],
+      "DTLX_transfers": [
+        [
+          [
+            "g0001",
+            "g0010"
+          ],
+          [
+            "g0009"
+          ],
+          [
+            "Arabidopsis_thaliana",
+            "Theobroma_cacao"
+          ],
+          [
+            "Striga_hermonthica"
+          ]
+        ]
+      ],
+      "DTL_root": [
+        [
+          "g0000"
+        ],
+        [
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0004",
+          "g0005",
+          "g0006",
+          "g0007",
+          "g0008",
+          "g0009",
+          "g0010"
+        ]
+      ],
+      "DTL_transfers": [
+        [
+          [
+            "g0010"
+          ],
+          [
+            "g0009"
+          ],
+          [
+            "Theobroma_cacao"
+          ],
+          [
+            "Striga_hermonthica"
+          ]
+        ]
+      ],
+      "cohort": "orobanchaceae",
+      "family": "oro-2270",
+      "same_root_partition": false,
+      "same_rooted_tree": false,
+      "same_unrooted_tree": false
+    },
+    {
+      "DTL": "correct_direction",
+      "DTLX": "correct_direction",
+      "DTLX_root": [
+        [
+          "g0000"
+        ],
+        [
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0004",
+          "g0005",
+          "g0006",
+          "g0007",
+          "g0008",
+          "g0009",
+          "g0010"
+        ]
+      ],
+      "DTLX_transfers": [
+        [
+          [
+            "g0003"
+          ],
+          [
+            "g0009"
+          ],
+          [
+            "Fragaria_vesca"
+          ],
+          [
+            "Phelipanche_aegyptiaca"
+          ]
+        ]
+      ],
+      "DTL_root": [
+        [
+          "g0000"
+        ],
+        [
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0004",
+          "g0005",
+          "g0006",
+          "g0007",
+          "g0008",
+          "g0009",
+          "g0010"
+        ]
+      ],
+      "DTL_transfers": [
+        [
+          [
+            "g0003"
+          ],
+          [
+            "g0009"
+          ],
+          [
+            "Fragaria_vesca"
+          ],
+          [
+            "Phelipanche_aegyptiaca"
+          ]
+        ]
+      ],
+      "cohort": "orobanchaceae",
+      "family": "oro-4067",
+      "same_root_partition": true,
+      "same_rooted_tree": true,
+      "same_unrooted_tree": true
+    },
+    {
+      "DTL": "correct_direction",
+      "DTLX": "correct_direction",
+      "DTLX_root": [
+        [
+          "g0000"
+        ],
+        [
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0004",
+          "g0005",
+          "g0006",
+          "g0007",
+          "g0008",
+          "g0009",
+          "g0010",
+          "g0011"
+        ]
+      ],
+      "DTLX_transfers": [
+        [
+          [
+            "g0011"
+          ],
+          [
+            "g0009"
+          ],
+          [
+            "Theobroma_cacao"
+          ],
+          [
+            "Phelipanche_aegyptiaca"
+          ]
+        ],
+        [
+          [
+            "g0010"
+          ],
+          [
+            "g0004"
+          ],
+          [
+            "Phelipanche_aegyptiaca"
+          ],
+          [
+            "Erythranthe_guttata"
+          ]
+        ]
+      ],
+      "DTL_root": [
+        [
+          "g0000"
+        ],
+        [
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0004",
+          "g0005",
+          "g0006",
+          "g0007",
+          "g0008",
+          "g0009",
+          "g0010",
+          "g0011"
+        ]
+      ],
+      "DTL_transfers": [
+        [
+          [
+            "g0011"
+          ],
+          [
+            "g0009"
+          ],
+          [
+            "Theobroma_cacao"
+          ],
+          [
+            "Phelipanche_aegyptiaca"
+          ]
+        ],
+        [
+          [
+            "g0010"
+          ],
+          [
+            "g0004"
+          ],
+          [
+            "Phelipanche_aegyptiaca"
+          ],
+          [
+            "Erythranthe_guttata"
+          ]
+        ]
+      ],
+      "cohort": "orobanchaceae",
+      "family": "oro-806",
+      "same_root_partition": true,
+      "same_rooted_tree": true,
+      "same_unrooted_tree": true
+    },
+    {
+      "DTL": "correct_direction",
+      "DTLX": "correct_direction",
+      "DTLX_root": [
+        [
+          "g0000",
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0004",
+          "g0005",
+          "g0006"
+        ],
+        [
+          "g0007"
+        ]
+      ],
+      "DTLX_transfers": [
+        [
+          [
+            "g0000"
+          ],
+          [
+            "g0005"
+          ],
+          [
+            "Ananas_comosus"
+          ],
+          [
+            "Momordica_charantia"
+          ]
+        ],
+        [
+          [
+            "g0003",
+            "g0006"
+          ],
+          [
+            "g0001"
+          ],
+          [
+            "Pistacia_vera"
+          ],
+          [
+            "Bemisia_tabaci"
+          ]
+        ],
+        [
+          [
+            "g0006"
+          ],
+          [
+            "g0003"
+          ],
+          [
+            "Pistacia_vera"
+          ],
+          [
+            "Erythroxylum_coca"
+          ]
+        ]
+      ],
+      "DTL_root": [
+        [
+          "g0000",
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0004",
+          "g0005",
+          "g0006"
+        ],
+        [
+          "g0007"
+        ]
+      ],
+      "DTL_transfers": [
+        [
+          [
+            "g0000"
+          ],
+          [
+            "g0005"
+          ],
+          [
+            "Ananas_comosus"
+          ],
+          [
+            "Momordica_charantia"
+          ]
+        ],
+        [
+          [
+            "g0003",
+            "g0006"
+          ],
+          [
+            "g0001"
+          ],
+          [
+            "Pistacia_vera"
+          ],
+          [
+            "Bemisia_tabaci"
+          ]
+        ],
+        [
+          [
+            "g0006"
+          ],
+          [
+            "g0003"
+          ],
+          [
+            "Pistacia_vera"
+          ],
+          [
+            "Erythroxylum_coca"
+          ]
+        ]
+      ],
+      "cohort": "whitefly",
+      "family": "whitefly-Bta01560",
+      "same_root_partition": true,
+      "same_rooted_tree": true,
+      "same_unrooted_tree": true
+    },
+    {
+      "DTL": "no_transfer",
+      "DTLX": "no_transfer",
+      "DTLX_root": [
+        [
+          "g0000",
+          "g0001",
+          "g0002",
+          "g0004",
+          "g0005",
+          "g0006",
+          "g0007"
+        ],
+        [
+          "g0003"
+        ]
+      ],
+      "DTLX_transfers": [],
+      "DTL_root": [
+        [
+          "g0000",
+          "g0001",
+          "g0002",
+          "g0004",
+          "g0005",
+          "g0006",
+          "g0007"
+        ],
+        [
+          "g0003"
+        ]
+      ],
+      "DTL_transfers": [],
+      "cohort": "whitefly",
+      "family": "whitefly-Bta02746",
+      "same_root_partition": true,
+      "same_rooted_tree": false,
+      "same_unrooted_tree": false
+    },
+    {
+      "DTL": "correct_direction",
+      "DTLX": "correct_direction",
+      "DTLX_root": [
+        [
+          "g0000",
+          "g0001",
+          "g0002",
+          "g0004",
+          "g0005",
+          "g0006",
+          "g0007"
+        ],
+        [
+          "g0003"
+        ]
+      ],
+      "DTLX_transfers": [
+        [
+          [
+            "g0005",
+            "g0006"
+          ],
+          [
+            "g0001"
+          ],
+          [
+            "Rhodamnia_argentea"
+          ],
+          [
+            "Bemisia_tabaci"
+          ]
+        ],
+        [
+          [
+            "g0006"
+          ],
+          [
+            "g0005"
+          ],
+          [
+            "Rhodamnia_argentea"
+          ],
+          [
+            "Nyssa_sinensis"
+          ]
+        ]
+      ],
+      "DTL_root": [
+        [
+          "g0000",
+          "g0001",
+          "g0002",
+          "g0004",
+          "g0005",
+          "g0006",
+          "g0007"
+        ],
+        [
+          "g0003"
+        ]
+      ],
+      "DTL_transfers": [
+        [
+          [
+            "g0005",
+            "g0006"
+          ],
+          [
+            "g0001"
+          ],
+          [
+            "Rhodamnia_argentea"
+          ],
+          [
+            "Bemisia_tabaci"
+          ]
+        ],
+        [
+          [
+            "g0006"
+          ],
+          [
+            "g0005"
+          ],
+          [
+            "Rhodamnia_argentea"
+          ],
+          [
+            "Nyssa_sinensis"
+          ]
+        ]
+      ],
+      "cohort": "whitefly",
+      "family": "whitefly-Bta06115",
+      "same_root_partition": true,
+      "same_rooted_tree": true,
+      "same_unrooted_tree": true
+    },
+    {
+      "DTL": "correct_direction",
+      "DTLX": "correct_direction",
+      "DTLX_root": [
+        [
+          "g0000",
+          "g0004",
+          "g0005",
+          "g0006"
+        ],
+        [
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0007"
+        ]
+      ],
+      "DTLX_transfers": [
+        [
+          [
+            "g0001",
+            "g0002"
+          ],
+          [
+            "g0007"
+          ],
+          [
+            "Ensete_ventricosum"
+          ],
+          [
+            "Quercus_suber"
+          ]
+        ],
+        [
+          [
+            "g0002"
+          ],
+          [
+            "g0001"
+          ],
+          [
+            "Ensete_ventricosum"
+          ],
+          [
+            "Bemisia_tabaci"
+          ]
+        ]
+      ],
+      "DTL_root": [
+        [
+          "g0000",
+          "g0004",
+          "g0005",
+          "g0006"
+        ],
+        [
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0007"
+        ]
+      ],
+      "DTL_transfers": [
+        [
+          [
+            "g0001",
+            "g0002"
+          ],
+          [
+            "g0007"
+          ],
+          [
+            "Ensete_ventricosum"
+          ],
+          [
+            "Quercus_suber"
+          ]
+        ],
+        [
+          [
+            "g0002"
+          ],
+          [
+            "g0001"
+          ],
+          [
+            "Ensete_ventricosum"
+          ],
+          [
+            "Bemisia_tabaci"
+          ]
+        ]
+      ],
+      "cohort": "whitefly",
+      "family": "whitefly-Bta06453",
+      "same_root_partition": true,
+      "same_rooted_tree": true,
+      "same_unrooted_tree": true
+    },
+    {
+      "DTL": "no_transfer",
+      "DTLX": "correct_direction",
+      "DTLX_root": [
+        [
+          "g0000",
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0004",
+          "g0007"
+        ],
+        [
+          "g0005",
+          "g0006"
+        ]
+      ],
+      "DTLX_transfers": [
+        [
+          [
+            "g0003"
+          ],
+          [
+            "g0000"
+          ],
+          [
+            "Genlisea_aurea"
+          ],
+          [
+            "Bemisia_tabaci"
+          ]
+        ]
+      ],
+      "DTL_root": [
+        [
+          "g0000"
+        ],
+        [
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0004",
+          "g0005",
+          "g0006",
+          "g0007"
+        ]
+      ],
+      "DTL_transfers": [],
+      "cohort": "whitefly",
+      "family": "whitefly-Bta07117",
+      "same_root_partition": false,
+      "same_rooted_tree": false,
+      "same_unrooted_tree": false
+    },
+    {
+      "DTL": "correct_direction",
+      "DTLX": "correct_direction",
+      "DTLX_root": [
+        [
+          "g0000",
+          "g0002",
+          "g0003",
+          "g0004",
+          "g0005",
+          "g0006",
+          "g0007"
+        ],
+        [
+          "g0001"
+        ]
+      ],
+      "DTLX_transfers": [
+        [
+          [
+            "g0000",
+            "g0002",
+            "g0003",
+            "g0004",
+            "g0005",
+            "g0006",
+            "g0007"
+          ],
+          [
+            "g0001"
+          ],
+          [
+            "Arabis_alpina",
+            "Cannabis_sativa",
+            "Eucalyptus_grandis",
+            "Helianthus_annuus",
+            "Papaver_somniferum",
+            "Zea_mays"
+          ],
+          [
+            "Bemisia_tabaci"
+          ]
+        ],
+        [
+          [
+            "g0003",
+            "g0005"
+          ],
+          [
+            "g0006"
+          ],
+          [
+            "Papaver_somniferum"
+          ],
+          [
+            "Selaginella_moellendorffii"
+          ]
+        ],
+        [
+          [
+            "g0005"
+          ],
+          [
+            "g0003"
+          ],
+          [
+            "Papaver_somniferum"
+          ],
+          [
+            "Eucalyptus_grandis"
+          ]
+        ]
+      ],
+      "DTL_root": [
+        [
+          "g0000",
+          "g0002",
+          "g0003",
+          "g0004",
+          "g0005",
+          "g0006",
+          "g0007"
+        ],
+        [
+          "g0001"
+        ]
+      ],
+      "DTL_transfers": [
+        [
+          [
+            "g0000",
+            "g0002",
+            "g0003",
+            "g0004",
+            "g0005",
+            "g0006",
+            "g0007"
+          ],
+          [
+            "g0001"
+          ],
+          [
+            "Arabis_alpina",
+            "Cannabis_sativa",
+            "Eucalyptus_grandis",
+            "Helianthus_annuus",
+            "Papaver_somniferum",
+            "Zea_mays"
+          ],
+          [
+            "Bemisia_tabaci"
+          ]
+        ],
+        [
+          [
+            "g0003",
+            "g0005"
+          ],
+          [
+            "g0006"
+          ],
+          [
+            "Papaver_somniferum"
+          ],
+          [
+            "Selaginella_moellendorffii"
+          ]
+        ],
+        [
+          [
+            "g0005"
+          ],
+          [
+            "g0003"
+          ],
+          [
+            "Papaver_somniferum"
+          ],
+          [
+            "Eucalyptus_grandis"
+          ]
+        ]
+      ],
+      "cohort": "whitefly",
+      "family": "whitefly-Bta07668",
+      "same_root_partition": true,
+      "same_rooted_tree": true,
+      "same_unrooted_tree": true
+    },
+    {
+      "DTL": "correct_direction",
+      "DTLX": "reverse_direction",
+      "DTLX_root": [
+        [
+          "g0000",
+          "g0002",
+          "g0003",
+          "g0004",
+          "g0005",
+          "g0006",
+          "g0007"
+        ],
+        [
+          "g0001"
+        ]
+      ],
+      "DTLX_transfers": [
+        [
+          [
+            "g0001"
+          ],
+          [
+            "g0004"
+          ],
+          [
+            "Bemisia_tabaci"
+          ],
+          [
+            "Manihot_esculenta"
+          ]
+        ]
+      ],
+      "DTL_root": [
+        [
+          "g0000",
+          "g0001",
+          "g0003",
+          "g0004",
+          "g0005",
+          "g0006",
+          "g0007"
+        ],
+        [
+          "g0002"
+        ]
+      ],
+      "DTL_transfers": [
+        [
+          [
+            "g0001",
+            "g0004",
+            "g0007"
+          ],
+          [
+            "g0006"
+          ],
+          [
+            "Manihot_esculenta"
+          ],
+          [
+            "Selaginella_moellendorffii"
+          ]
+        ],
+        [
+          [
+            "g0001",
+            "g0004"
+          ],
+          [
+            "g0007"
+          ],
+          [
+            "Manihot_esculenta"
+          ],
+          [
+            "Wollemia_nobilis"
+          ]
+        ],
+        [
+          [
+            "g0004"
+          ],
+          [
+            "g0001"
+          ],
+          [
+            "Manihot_esculenta"
+          ],
+          [
+            "Bemisia_tabaci"
+          ]
+        ]
+      ],
+      "cohort": "whitefly",
+      "family": "whitefly-Bta07786",
+      "same_root_partition": false,
+      "same_rooted_tree": false,
+      "same_unrooted_tree": false
+    },
+    {
+      "DTL": "correct_direction",
+      "DTLX": "correct_direction",
+      "DTLX_root": [
+        [
+          "g0000",
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0005",
+          "g0006",
+          "g0007"
+        ],
+        [
+          "g0004"
+        ]
+      ],
+      "DTLX_transfers": [
+        [
+          [
+            "g0007"
+          ],
+          [
+            "g0000"
+          ],
+          [
+            "Durio_zibethinus",
+            "Rhodamnia_argentea"
+          ],
+          [
+            "Bemisia_tabaci"
+          ]
+        ],
+        [
+          [
+            "g0006"
+          ],
+          [
+            "g0005"
+          ],
+          [
+            "Macleaya_cordata"
+          ],
+          [
+            "Durio_zibethinus"
+          ]
+        ]
+      ],
+      "DTL_root": [
+        [
+          "g0000",
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0005",
+          "g0006",
+          "g0007"
+        ],
+        [
+          "g0004"
+        ]
+      ],
+      "DTL_transfers": [
+        [
+          [
+            "g0007"
+          ],
+          [
+            "g0000"
+          ],
+          [
+            "Durio_zibethinus",
+            "Rhodamnia_argentea"
+          ],
+          [
+            "Bemisia_tabaci"
+          ]
+        ],
+        [
+          [
+            "g0006"
+          ],
+          [
+            "g0005"
+          ],
+          [
+            "Macleaya_cordata"
+          ],
+          [
+            "Durio_zibethinus"
+          ]
+        ]
+      ],
+      "cohort": "whitefly",
+      "family": "whitefly-Bta08104",
+      "same_root_partition": true,
+      "same_rooted_tree": true,
+      "same_unrooted_tree": true
+    },
+    {
+      "DTL": "correct_direction",
+      "DTLX": "correct_direction",
+      "DTLX_root": [
+        [
+          "g0000",
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0004",
+          "g0005",
+          "g0006"
+        ],
+        [
+          "g0007"
+        ]
+      ],
+      "DTLX_transfers": [
+        [
+          [
+            "g0004"
+          ],
+          [
+            "g0001"
+          ],
+          [
+            "Hibiscus_syriacus"
+          ],
+          [
+            "Bemisia_tabaci"
+          ]
+        ]
+      ],
+      "DTL_root": [
+        [
+          "g0000",
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0004",
+          "g0005",
+          "g0006"
+        ],
+        [
+          "g0007"
+        ]
+      ],
+      "DTL_transfers": [
+        [
+          [
+            "g0000",
+            "g0002"
+          ],
+          [
+            "g0003"
+          ],
+          [
+            "Asparagus_officinalis",
+            "Brachypodium_distachyon"
+          ],
+          [
+            "Eucalyptus_grandis"
+          ]
+        ],
+        [
+          [
+            "g0004"
+          ],
+          [
+            "g0001"
+          ],
+          [
+            "Eucalyptus_grandis",
+            "Hibiscus_syriacus"
+          ],
+          [
+            "Bemisia_tabaci"
+          ]
+        ]
+      ],
+      "cohort": "whitefly",
+      "family": "whitefly-Bta08293",
+      "same_root_partition": true,
+      "same_rooted_tree": false,
+      "same_unrooted_tree": false
+    },
+    {
+      "DTL": "other_transfer",
+      "DTLX": "no_transfer",
+      "DTLX_root": [
+        [
+          "g0000",
+          "g0001",
+          "g0003",
+          "g0004",
+          "g0005",
+          "g0006",
+          "g0007"
+        ],
+        [
+          "g0002"
+        ]
+      ],
+      "DTLX_transfers": [],
+      "DTL_root": [
+        [
+          "g0000",
+          "g0001",
+          "g0003",
+          "g0004",
+          "g0005",
+          "g0006",
+          "g0007"
+        ],
+        [
+          "g0002"
+        ]
+      ],
+      "DTL_transfers": [
+        [
+          [
+            "g0004"
+          ],
+          [
+            "g0006"
+          ],
+          [
+            "Populus_davidiana"
+          ],
+          [
+            "Theobroma_cacao"
+          ]
+        ]
+      ],
+      "cohort": "whitefly",
+      "family": "whitefly-Bta08851",
+      "same_root_partition": true,
+      "same_rooted_tree": true,
+      "same_unrooted_tree": true
+    },
+    {
+      "DTL": "correct_direction",
+      "DTLX": "reverse_direction",
+      "DTLX_root": [
+        [
+          "g0000",
+          "g0002"
+        ],
+        [
+          "g0001",
+          "g0003",
+          "g0004",
+          "g0005",
+          "g0006",
+          "g0007"
+        ]
+      ],
+      "DTLX_transfers": [
+        [
+          [
+            "g0002"
+          ],
+          [
+            "g0000"
+          ],
+          [
+            "Bemisia_tabaci"
+          ],
+          [
+            "Abrus_precatorius"
+          ]
+        ]
+      ],
+      "DTL_root": [
+        [
+          "g0000",
+          "g0001",
+          "g0002",
+          "g0004",
+          "g0005",
+          "g0006",
+          "g0007"
+        ],
+        [
+          "g0003"
+        ]
+      ],
+      "DTL_transfers": [
+        [
+          [
+            "g0007"
+          ],
+          [
+            "g0000",
+            "g0002"
+          ],
+          [
+            "Zostera_marina"
+          ],
+          [
+            "Abrus_precatorius"
+          ]
+        ],
+        [
+          [
+            "g0000"
+          ],
+          [
+            "g0002"
+          ],
+          [
+            "Abrus_precatorius"
+          ],
+          [
+            "Bemisia_tabaci"
+          ]
+        ]
+      ],
+      "cohort": "whitefly",
+      "family": "whitefly-Bta11221",
+      "same_root_partition": false,
+      "same_rooted_tree": false,
+      "same_unrooted_tree": true
+    },
+    {
+      "DTL": "correct_direction",
+      "DTLX": "correct_direction",
+      "DTLX_root": [
+        [
+          "g0000",
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0004",
+          "g0005",
+          "g0006"
+        ],
+        [
+          "g0007"
+        ]
+      ],
+      "DTLX_transfers": [
+        [
+          [
+            "g0000",
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0004",
+            "g0005",
+            "g0006"
+          ],
+          [
+            "g0007"
+          ],
+          [
+            "Abrus_precatorius",
+            "Aquilegia_coerulea",
+            "Cannabis_sativa",
+            "Carica_papaya"
+          ],
+          [
+            "Selaginella_moellendorffii"
+          ]
+        ],
+        [
+          [
+            "g0000"
+          ],
+          [
+            "g0003"
+          ],
+          [
+            "Abrus_precatorius"
+          ],
+          [
+            "Bemisia_tabaci"
+          ]
+        ],
+        [
+          [
+            "g0004"
+          ],
+          [
+            "g0002",
+            "g0006"
+          ],
+          [
+            "Cannabis_sativa"
+          ],
+          [
+            "Arundo_donax",
+            "Phalaenopsis_equestris"
+          ]
+        ]
+      ],
+      "DTL_root": [
+        [
+          "g0000",
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0004",
+          "g0005",
+          "g0006"
+        ],
+        [
+          "g0007"
+        ]
+      ],
+      "DTL_transfers": [
+        [
+          [
+            "g0000",
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0004",
+            "g0005",
+            "g0006"
+          ],
+          [
+            "g0007"
+          ],
+          [
+            "Abrus_precatorius",
+            "Aquilegia_coerulea",
+            "Cannabis_sativa",
+            "Carica_papaya"
+          ],
+          [
+            "Selaginella_moellendorffii"
+          ]
+        ],
+        [
+          [
+            "g0000"
+          ],
+          [
+            "g0003"
+          ],
+          [
+            "Abrus_precatorius"
+          ],
+          [
+            "Bemisia_tabaci"
+          ]
+        ],
+        [
+          [
+            "g0004"
+          ],
+          [
+            "g0002",
+            "g0006"
+          ],
+          [
+            "Cannabis_sativa"
+          ],
+          [
+            "Arundo_donax",
+            "Phalaenopsis_equestris"
+          ]
+        ]
+      ],
+      "cohort": "whitefly",
+      "family": "whitefly-Bta11842",
+      "same_root_partition": true,
+      "same_rooted_tree": true,
+      "same_unrooted_tree": true
+    },
+    {
+      "DTL": "other_transfer",
+      "DTLX": "other_transfer",
+      "DTLX_root": [
+        [
+          "g0000",
+          "g0002",
+          "g0003",
+          "g0004",
+          "g0005",
+          "g0006",
+          "g0007"
+        ],
+        [
+          "g0001"
+        ]
+      ],
+      "DTLX_transfers": [
+        [
+          [
+            "g0007"
+          ],
+          [
+            "g0002"
+          ],
+          [
+            "Spinacia_oleracea"
+          ],
+          [
+            "Brassica_cretica"
+          ]
+        ],
+        [
+          [
+            "g0006"
+          ],
+          [
+            "g0005"
+          ],
+          [
+            "Selaginella_moellendorffii"
+          ],
+          [
+            "Punica_granatum"
+          ]
+        ]
+      ],
+      "DTL_root": [
+        [
+          "g0000",
+          "g0002",
+          "g0003",
+          "g0004",
+          "g0005",
+          "g0006",
+          "g0007"
+        ],
+        [
+          "g0001"
+        ]
+      ],
+      "DTL_transfers": [
+        [
+          [
+            "g0007"
+          ],
+          [
+            "g0002"
+          ],
+          [
+            "Spinacia_oleracea"
+          ],
+          [
+            "Brassica_cretica"
+          ]
+        ],
+        [
+          [
+            "g0006"
+          ],
+          [
+            "g0005"
+          ],
+          [
+            "Selaginella_moellendorffii"
+          ],
+          [
+            "Punica_granatum"
+          ]
+        ]
+      ],
+      "cohort": "whitefly",
+      "family": "whitefly-Bta13961",
+      "same_root_partition": true,
+      "same_rooted_tree": true,
+      "same_unrooted_tree": true
+    },
+    {
+      "DTL": "other_transfer",
+      "DTLX": "other_transfer",
+      "DTLX_root": [
+        [
+          "g0000",
+          "g0002",
+          "g0003",
+          "g0004",
+          "g0005",
+          "g0006",
+          "g0007"
+        ],
+        [
+          "g0001"
+        ]
+      ],
+      "DTLX_transfers": [
+        [
+          [
+            "g0000",
+            "g0005",
+            "g0006"
+          ],
+          [
+            "g0007"
+          ],
+          [
+            "Ananas_comosus",
+            "Phalaenopsis_equestris"
+          ],
+          [
+            "Salix_viminalis"
+          ]
+        ],
+        [
+          [
+            "g0006"
+          ],
+          [
+            "g0005"
+          ],
+          [
+            "Phalaenopsis_equestris"
+          ],
+          [
+            "Papaver_somniferum"
+          ]
+        ]
+      ],
+      "DTL_root": [
+        [
+          "g0000",
+          "g0002",
+          "g0003",
+          "g0004",
+          "g0005",
+          "g0006",
+          "g0007"
+        ],
+        [
+          "g0001"
+        ]
+      ],
+      "DTL_transfers": [
+        [
+          [
+            "g0000",
+            "g0005",
+            "g0006"
+          ],
+          [
+            "g0007"
+          ],
+          [
+            "Ananas_comosus",
+            "Phalaenopsis_equestris"
+          ],
+          [
+            "Salix_viminalis"
+          ]
+        ],
+        [
+          [
+            "g0006"
+          ],
+          [
+            "g0005"
+          ],
+          [
+            "Phalaenopsis_equestris"
+          ],
+          [
+            "Papaver_somniferum"
+          ]
+        ]
+      ],
+      "cohort": "whitefly",
+      "family": "whitefly-Bta14372",
+      "same_root_partition": true,
+      "same_rooted_tree": true,
+      "same_unrooted_tree": true
+    },
+    {
+      "DTL": "correct_direction",
+      "DTLX": "correct_direction",
+      "DTLX_root": [
+        [
+          "g0000",
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0004",
+          "g0005",
+          "g0006"
+        ],
+        [
+          "g0007"
+        ]
+      ],
+      "DTLX_transfers": [
+        [
+          [
+            "g0005"
+          ],
+          [
+            "g0002"
+          ],
+          [
+            "Dendrobium_catenatum"
+          ],
+          [
+            "Bemisia_tabaci"
+          ]
+        ]
+      ],
+      "DTL_root": [
+        [
+          "g0000",
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0004",
+          "g0005",
+          "g0006"
+        ],
+        [
+          "g0007"
+        ]
+      ],
+      "DTL_transfers": [
+        [
+          [
+            "g0005"
+          ],
+          [
+            "g0002"
+          ],
+          [
+            "Dendrobium_catenatum"
+          ],
+          [
+            "Bemisia_tabaci"
+          ]
+        ]
+      ],
+      "cohort": "whitefly",
+      "family": "whitefly-Bta15659",
+      "same_root_partition": true,
+      "same_rooted_tree": true,
+      "same_unrooted_tree": true
+    }
+  ],
+  "records_sha256": {
+    "distant-hgt-20261119/new.jsonl.gz": "bbe13051bbf91501a91df674a116019129385c0871dec66f91daebea130835a2",
+    "distant-hgt-20261119/original.jsonl.gz": "2b1873275c5873f0756ed8fd55e4b484cdef9e06a1f864899c41d8f7689f87cd",
+    "natural-hgt-breadth-20261119/results.jsonl.gz": "c8e83183d1fb9a8510a4671d3f4c4d309a9de16a7f82d94633b9035fffdf6412"
+  },
+  "replay_binary_sha256": "aea37b09632eb950f19de9f2e88e9c4eca8430dd970913f6cf2366c51823f884",
+  "traces": {
+    "oro-2270": {
+      "copy_tree_root": [
+        [
+          "g0000"
+        ],
+        [
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0004",
+          "g0005",
+          "g0006",
+          "g0007",
+          "g0008",
+          "g0009",
+          "g0010"
+        ]
+      ],
+      "history_sha256": "a398f69485b502af0af2d7d741dd3dd145fb21e2504db96b5aa1364acba3dcbc",
+      "map": {
+        "g0000": "Amborella_trichopoda",
+        "g0001": "Arabidopsis_thaliana",
+        "g0002": "Erythranthe_guttata",
+        "g0003": "Erythranthe_guttata",
+        "g0004": "Erythranthe_guttata",
+        "g0005": "Fragaria_vesca",
+        "g0006": "Glycine_max",
+        "g0007": "Nelumbo_nucifera",
+        "g0008": "Oryza_sativa",
+        "g0009": "Striga_hermonthica",
+        "g0010": "Theobroma_cacao"
+      },
+      "recipient_genes": [
+        "g0009"
+      ],
+      "sequence_tree_root": [
+        [
+          "g0000",
+          "g0008"
+        ],
+        [
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0004",
+          "g0005",
+          "g0006",
+          "g0007",
+          "g0009",
+          "g0010"
+        ]
+      ],
+      "target_donor": [
+        "Theobroma_cacao"
+      ],
+      "target_recipient": [
+        "Striga_hermonthica"
+      ],
+      "x_blocks": [
+        [
+          [
+            "g0001",
+            "g0009",
+            "g0010"
+          ],
+          [
+            "g0001",
+            "g0010"
+          ],
+          [
+            "g0009",
+            "g0010"
+          ],
+          [
+            "g0001"
+          ]
+        ],
+        [
+          [
+            "g0001",
+            "g0005",
+            "g0006",
+            "g0009",
+            "g0010"
+          ],
+          [
+            "g0005",
+            "g0006"
+          ],
+          [
+            "g0001",
+            "g0006",
+            "g0009",
+            "g0010"
+          ],
+          [
+            "g0005"
+          ]
+        ],
+        [
+          [
+            "g0002",
+            "g0003",
+            "g0004"
+          ],
+          [
+            "g0002",
+            "g0004"
+          ],
+          [
+            "g0002",
+            "g0003"
+          ],
+          [
+            "g0004"
+          ]
+        ],
+        [
+          [
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0004",
+            "g0005",
+            "g0006",
+            "g0007",
+            "g0009",
+            "g0010"
+          ],
+          [
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0004",
+            "g0005",
+            "g0006",
+            "g0009",
+            "g0010"
+          ],
+          [
+            "g0001",
+            "g0005",
+            "g0006",
+            "g0007",
+            "g0009",
+            "g0010"
+          ],
+          [
+            "g0002",
+            "g0003",
+            "g0004"
+          ]
+        ],
+        [
+          [
+            "g0000",
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0004",
+            "g0005",
+            "g0006",
+            "g0007",
+            "g0008",
+            "g0009",
+            "g0010"
+          ],
+          [
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0004",
+            "g0005",
+            "g0006",
+            "g0007",
+            "g0008",
+            "g0009",
+            "g0010"
+          ],
+          [
+            "g0000",
+            "g0008"
+          ],
+          [
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0004",
+            "g0005",
+            "g0006",
+            "g0007",
+            "g0009",
+            "g0010"
+          ]
+        ]
+      ]
+    },
+    "whitefly-Bta07117": {
+      "copy_tree_root": [
+        [
+          "g0000",
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0004",
+          "g0005",
+          "g0007"
+        ],
+        [
+          "g0006"
+        ]
+      ],
+      "history_sha256": "85d79d569909c03a2fced523d28439e6563b4a1d0cb58a136111e08df1c98807",
+      "map": {
+        "g0000": "Bemisia_tabaci",
+        "g0001": "Cajanus_cajan",
+        "g0002": "Durio_zibethinus",
+        "g0003": "Genlisea_aurea",
+        "g0004": "Papaver_somniferum",
+        "g0005": "Picea_sitchensis",
+        "g0006": "Selaginella_moellendorffii",
+        "g0007": "Setaria_italica"
+      },
+      "recipient_genes": [
+        "g0000"
+      ],
+      "sequence_tree_root": [
+        [
+          "g0000",
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0004",
+          "g0007"
+        ],
+        [
+          "g0005",
+          "g0006"
+        ]
+      ],
+      "target_donor": [
+        "Cajanus_cajan",
+        "Durio_zibethinus",
+        "Genlisea_aurea",
+        "Papaver_somniferum",
+        "Picea_sitchensis",
+        "Selaginella_moellendorffii",
+        "Setaria_italica"
+      ],
+      "target_recipient": [
+        "Bemisia_tabaci"
+      ],
+      "x_blocks": [
+        [
+          [
+            "g0000",
+            "g0001",
+            "g0002",
+            "g0003"
+          ],
+          [
+            "g0001",
+            "g0002"
+          ],
+          [
+            "g0000",
+            "g0002",
+            "g0003"
+          ],
+          [
+            "g0001"
+          ]
+        ],
+        [
+          [
+            "g0000",
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0004",
+            "g0007"
+          ],
+          [
+            "g0000",
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0004"
+          ],
+          [
+            "g0000",
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0007"
+          ],
+          [
+            "g0004"
+          ]
+        ],
+        [
+          [
+            "g0000",
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0004",
+            "g0005",
+            "g0006",
+            "g0007"
+          ],
+          [
+            "g0000",
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0004",
+            "g0005",
+            "g0007"
+          ],
+          [
+            "g0005",
+            "g0006"
+          ],
+          [
+            "g0000",
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0004",
+            "g0007"
+          ]
+        ]
+      ]
+    },
+    "whitefly-Bta07786": {
+      "copy_tree_root": [
+        [
+          "g0000",
+          "g0002",
+          "g0003",
+          "g0005",
+          "g0006",
+          "g0007"
+        ],
+        [
+          "g0001",
+          "g0004"
+        ]
+      ],
+      "history_sha256": "8b7e9d5d308587a2fa34a8892c6245e13337eb07294b6cb13e12f70a45bd572b",
+      "map": {
+        "g0000": "Artemisia_annua",
+        "g0001": "Bemisia_tabaci",
+        "g0002": "Brachypodium_distachyon",
+        "g0003": "Eucalyptus_grandis",
+        "g0004": "Manihot_esculenta",
+        "g0005": "Phaseolus_vulgaris",
+        "g0006": "Selaginella_moellendorffii",
+        "g0007": "Wollemia_nobilis"
+      },
+      "recipient_genes": [
+        "g0001"
+      ],
+      "sequence_tree_root": [
+        [
+          "g0000",
+          "g0002",
+          "g0003",
+          "g0004",
+          "g0005",
+          "g0006",
+          "g0007"
+        ],
+        [
+          "g0001"
+        ]
+      ],
+      "target_donor": [
+        "Artemisia_annua",
+        "Brachypodium_distachyon",
+        "Eucalyptus_grandis",
+        "Manihot_esculenta",
+        "Phaseolus_vulgaris",
+        "Selaginella_moellendorffii",
+        "Wollemia_nobilis"
+      ],
+      "target_recipient": [
+        "Bemisia_tabaci"
+      ],
+      "x_blocks": [
+        [
+          [
+            "g0000",
+            "g0002",
+            "g0003",
+            "g0005"
+          ],
+          [
+            "g0000",
+            "g0003",
+            "g0005"
+          ],
+          [
+            "g0000",
+            "g0002"
+          ],
+          [
+            "g0003",
+            "g0005"
+          ]
+        ],
+        [
+          [
+            "g0000",
+            "g0002",
+            "g0003",
+            "g0005",
+            "g0006",
+            "g0007"
+          ],
+          [
+            "g0000",
+            "g0002",
+            "g0003",
+            "g0005",
+            "g0007"
+          ],
+          [
+            "g0000",
+            "g0002",
+            "g0003",
+            "g0005",
+            "g0006"
+          ],
+          [
+            "g0007"
+          ]
+        ],
+        [
+          [
+            "g0000",
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0004",
+            "g0005",
+            "g0006",
+            "g0007"
+          ],
+          [
+            "g0001",
+            "g0004"
+          ],
+          [
+            "g0000",
+            "g0002",
+            "g0003",
+            "g0004",
+            "g0005",
+            "g0006",
+            "g0007"
+          ],
+          [
+            "g0001"
+          ]
+        ]
+      ]
+    },
+    "whitefly-Bta11221": {
+      "copy_tree_root": [
+        [
+          "g0000",
+          "g0002"
+        ],
+        [
+          "g0001",
+          "g0003",
+          "g0004",
+          "g0005",
+          "g0006",
+          "g0007"
+        ]
+      ],
+      "history_sha256": "cb5f57fafec6d44ad47ebd2b8a60ae36d1c8dae222b10111a280b0fae173b681",
+      "map": {
+        "g0000": "Abrus_precatorius",
+        "g0001": "Artemisia_annua",
+        "g0002": "Bemisia_tabaci",
+        "g0003": "Cunninghamia_lanceolata",
+        "g0004": "Juglans_regia",
+        "g0005": "Punica_granatum",
+        "g0006": "Ricinus_communis",
+        "g0007": "Zostera_marina"
+      },
+      "recipient_genes": [
+        "g0002"
+      ],
+      "sequence_tree_root": [
+        [
+          "g0000",
+          "g0002"
+        ],
+        [
+          "g0001",
+          "g0003",
+          "g0004",
+          "g0005",
+          "g0006",
+          "g0007"
+        ]
+      ],
+      "target_donor": [
+        "Abrus_precatorius",
+        "Artemisia_annua",
+        "Cunninghamia_lanceolata",
+        "Juglans_regia",
+        "Punica_granatum",
+        "Ricinus_communis",
+        "Zostera_marina"
+      ],
+      "target_recipient": [
+        "Bemisia_tabaci"
+      ],
+      "x_blocks": [
+        [
+          [
+            "g0001",
+            "g0003",
+            "g0004",
+            "g0005",
+            "g0006",
+            "g0007"
+          ],
+          [
+            "g0001",
+            "g0004",
+            "g0005",
+            "g0006",
+            "g0007"
+          ],
+          [
+            "g0001",
+            "g0003",
+            "g0004",
+            "g0005",
+            "g0006"
+          ],
+          [
+            "g0007"
+          ]
+        ]
+      ]
+    }
+  }
+}

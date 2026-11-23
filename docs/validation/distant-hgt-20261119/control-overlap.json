@@ -1,0 +1,7 @@
+{
+  "controls": 32,
+  "published_recipient_ids": 52,
+  "rule": "local alignment, jointly >=65% coverage of both full proteins; flag >=80% identity",
+  "comparisons_over_threshold": 0,
+  "max_identity_at_matching_coverage": null
+}

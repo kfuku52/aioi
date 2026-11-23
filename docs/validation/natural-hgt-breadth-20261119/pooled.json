@@ -1,0 +1,1066 @@
+{
+  "source_results_sha256": {
+    "distant-hgt-20261119/original.jsonl.gz": "2b1873275c5873f0756ed8fd55e4b484cdef9e06a1f864899c41d8f7689f87cd",
+    "distant-hgt-20261119/new.jsonl.gz": "bbe13051bbf91501a91df674a116019129385c0871dec66f91daebea130835a2",
+    "natural-hgt-breadth-20261119/results.jsonl.gz": "c8e83183d1fb9a8510a4671d3f4c4d309a9de16a7f82d94633b9035fffdf6412"
+  },
+  "counts": {
+    "primary": {
+      "GeneRax_DL": {
+        "hits": 0,
+        "n": 27,
+        "wilson95": [
+          0.0,
+          0.12455502974186708
+        ],
+        "outcomes": {
+          "no_transfer": 27
+        }
+      },
+      "GeneRax_DTL": {
+        "hits": 14,
+        "n": 27,
+        "wilson95": [
+          0.33985615754952286,
+          0.6925677302378153
+        ],
+        "outcomes": {
+          "correct_direction": 14,
+          "no_transfer": 4,
+          "other_transfer": 6,
+          "reverse_direction": 3
+        }
+      },
+      "aioi_DL": {
+        "hits": 0,
+        "n": 27,
+        "wilson95": [
+          0.0,
+          0.12455502974186708
+        ],
+        "outcomes": {
+          "no_transfer": 27
+        }
+      },
+      "aioi_DLX": {
+        "hits": 0,
+        "n": 27,
+        "wilson95": [
+          0.0,
+          0.12455502974186708
+        ],
+        "outcomes": {
+          "no_transfer": 27
+        }
+      },
+      "aioi_DTL": {
+        "hits": 18,
+        "n": 27,
+        "wilson95": [
+          0.47824760507320085,
+          0.8135673850128436
+        ],
+        "outcomes": {
+          "correct_direction": 18,
+          "no_transfer": 5,
+          "other_transfer": 4
+        }
+      },
+      "aioi_DTLX": {
+        "hits": 16,
+        "n": 27,
+        "wilson95": [
+          0.4072670096806469,
+          0.7548524292560445
+        ],
+        "outcomes": {
+          "correct_direction": 16,
+          "no_transfer": 6,
+          "reverse_direction": 2,
+          "other_transfer": 3
+        }
+      },
+      "plugin": {
+        "hits": 12,
+        "n": 27,
+        "wilson95": [
+          0.27585858177023004,
+          0.6268697548677552
+        ],
+        "outcomes": {
+          "correct_direction": 12,
+          "no_transfer": 8,
+          "other_transfer": 7
+        }
+      },
+      "mixture": {
+        "hits": 14,
+        "n": 27,
+        "wilson95": [
+          0.33985615754952286,
+          0.6925677302378153
+        ],
+        "outcomes": {
+          "correct_direction": 14,
+          "no_transfer": 7,
+          "other_transfer": 6
+        }
+      }
+    },
+    "with_survey": {
+      "GeneRax_DL": {
+        "hits": 0,
+        "n": 29,
+        "wilson95": [
+          0.0,
+          0.11696979849974073
+        ],
+        "outcomes": {
+          "no_transfer": 29
+        }
+      },
+      "GeneRax_DTL": {
+        "hits": 14,
+        "n": 29,
+        "wilson95": [
+          0.31386090152683477,
+          0.6556897811800527
+        ],
+        "outcomes": {
+          "correct_direction": 14,
+          "no_transfer": 5,
+          "other_transfer": 6,
+          "reverse_direction": 4
+        }
+      },
+      "aioi_DL": {
+        "hits": 0,
+        "n": 29,
+        "wilson95": [
+          0.0,
+          0.11696979849974073
+        ],
+        "outcomes": {
+          "no_transfer": 29
+        }
+      },
+      "aioi_DLX": {
+        "hits": 0,
+        "n": 29,
+        "wilson95": [
+          0.0,
+          0.11696979849974073
+        ],
+        "outcomes": {
+          "no_transfer": 29
+        }
+      },
+      "aioi_DTL": {
+        "hits": 18,
+        "n": 29,
+        "wilson95": [
+          0.44002544205988525,
+          0.7731197789919015
+        ],
+        "outcomes": {
+          "correct_direction": 18,
+          "no_transfer": 6,
+          "other_transfer": 4,
+          "reverse_direction": 1
+        }
+      },
+      "aioi_DTLX": {
+        "hits": 16,
+        "n": 29,
+        "wilson95": [
+          0.3754796321097092,
+          0.7158683197696281
+        ],
+        "outcomes": {
+          "correct_direction": 16,
+          "no_transfer": 7,
+          "reverse_direction": 3,
+          "other_transfer": 3
+        }
+      },
+      "plugin": {
+        "hits": 12,
+        "n": 29,
+        "wilson95": [
+          0.25513177341322396,
+          0.5926216401212141
+        ],
+        "outcomes": {
+          "correct_direction": 12,
+          "no_transfer": 9,
+          "other_transfer": 7,
+          "reverse_direction": 1
+        }
+      },
+      "mixture": {
+        "hits": 14,
+        "n": 29,
+        "wilson95": [
+          0.31386090152683477,
+          0.6556897811800527
+        ],
+        "outcomes": {
+          "correct_direction": 14,
+          "no_transfer": 8,
+          "other_transfer": 6,
+          "reverse_direction": 1
+        }
+      }
+    },
+    "control": {
+      "GeneRax_DL": {
+        "hits": 0,
+        "n": 166,
+        "wilson95": [
+          0.0,
+          0.022617909945943464
+        ],
+        "outcomes": {
+          "no_transfer": 166
+        }
+      },
+      "GeneRax_DTL": {
+        "hits": 33,
+        "n": 166,
+        "wilson95": [
+          0.14520172584970303,
+          0.26601388255146774
+        ],
+        "outcomes": {
+          "no_transfer": 133,
+          "false_positive": 33
+        }
+      },
+      "aioi_DL": {
+        "hits": 0,
+        "n": 166,
+        "wilson95": [
+          0.0,
+          0.022617909945943464
+        ],
+        "outcomes": {
+          "no_transfer": 166
+        }
+      },
+      "aioi_DLX": {
+        "hits": 0,
+        "n": 166,
+        "wilson95": [
+          0.0,
+          0.022617909945943464
+        ],
+        "outcomes": {
+          "no_transfer": 166
+        }
+      },
+      "aioi_DTL": {
+        "hits": 28,
+        "n": 166,
+        "wilson95": [
+          0.1193555418141296,
+          0.23298162742715817
+        ],
+        "outcomes": {
+          "no_transfer": 138,
+          "false_positive": 28
+        }
+      },
+      "aioi_DTLX": {
+        "hits": 11,
+        "n": 166,
+        "wilson95": [
+          0.03740095467368268,
+          0.11474952142400321
+        ],
+        "outcomes": {
+          "no_transfer": 155,
+          "false_positive": 11
+        }
+      },
+      "plugin": {
+        "hits": 21,
+        "n": 166,
+        "wilson95": [
+          0.08425167742952816,
+          0.18565567698792362
+        ],
+        "outcomes": {
+          "no_transfer": 145,
+          "false_positive": 21
+        }
+      },
+      "mixture": {
+        "hits": 26,
+        "n": 166,
+        "wilson95": [
+          0.10918400638521,
+          0.21960178719212467
+        ],
+        "outcomes": {
+          "no_transfer": 140,
+          "false_positive": 26
+        }
+      }
+    },
+    "breadth-case": {
+      "GeneRax_DL": {
+        "hits": 0,
+        "n": 4,
+        "wilson95": [
+          0.0,
+          0.4898908364545973
+        ],
+        "outcomes": {
+          "no_transfer": 4
+        }
+      },
+      "GeneRax_DTL": {
+        "hits": 0,
+        "n": 4,
+        "wilson95": [
+          0.0,
+          0.4898908364545973
+        ],
+        "outcomes": {
+          "no_transfer": 2,
+          "other_transfer": 1,
+          "reverse_direction": 1
+        }
+      },
+      "aioi_DL": {
+        "hits": 0,
+        "n": 4,
+        "wilson95": [
+          0.0,
+          0.4898908364545973
+        ],
+        "outcomes": {
+          "no_transfer": 4
+        }
+      },
+      "aioi_DLX": {
+        "hits": 0,
+        "n": 4,
+        "wilson95": [
+          0.0,
+          0.4898908364545973
+        ],
+        "outcomes": {
+          "no_transfer": 4
+        }
+      },
+      "aioi_DTL": {
+        "hits": 1,
+        "n": 4,
+        "wilson95": [
+          0.04558726080970055,
+          0.6993581574175981
+        ],
+        "outcomes": {
+          "no_transfer": 2,
+          "other_transfer": 1,
+          "correct_direction": 1
+        }
+      },
+      "aioi_DTLX": {
+        "hits": 1,
+        "n": 4,
+        "wilson95": [
+          0.04558726080970055,
+          0.6993581574175981
+        ],
+        "outcomes": {
+          "no_transfer": 3,
+          "correct_direction": 1
+        }
+      },
+      "plugin": {
+        "hits": 1,
+        "n": 4,
+        "wilson95": [
+          0.04558726080970055,
+          0.6993581574175981
+        ],
+        "outcomes": {
+          "no_transfer": 2,
+          "other_transfer": 1,
+          "correct_direction": 1
+        }
+      },
+      "mixture": {
+        "hits": 1,
+        "n": 4,
+        "wilson95": [
+          0.04558726080970055,
+          0.6993581574175981
+        ],
+        "outcomes": {
+          "no_transfer": 2,
+          "other_transfer": 1,
+          "correct_direction": 1
+        }
+      }
+    },
+    "breadth-silver": {
+      "GeneRax_DL": {
+        "hits": 0,
+        "n": 2,
+        "wilson95": [
+          0.0,
+          0.6576197724933469
+        ],
+        "outcomes": {
+          "no_transfer": 2
+        }
+      },
+      "GeneRax_DTL": {
+        "hits": 0,
+        "n": 2,
+        "wilson95": [
+          0.0,
+          0.6576197724933469
+        ],
+        "outcomes": {
+          "reverse_direction": 1,
+          "no_transfer": 1
+        }
+      },
+      "aioi_DL": {
+        "hits": 0,
+        "n": 2,
+        "wilson95": [
+          0.0,
+          0.6576197724933469
+        ],
+        "outcomes": {
+          "no_transfer": 2
+        }
+      },
+      "aioi_DLX": {
+        "hits": 0,
+        "n": 2,
+        "wilson95": [
+          0.0,
+          0.6576197724933469
+        ],
+        "outcomes": {
+          "no_transfer": 2
+        }
+      },
+      "aioi_DTL": {
+        "hits": 0,
+        "n": 2,
+        "wilson95": [
+          0.0,
+          0.6576197724933469
+        ],
+        "outcomes": {
+          "reverse_direction": 1,
+          "no_transfer": 1
+        }
+      },
+      "aioi_DTLX": {
+        "hits": 0,
+        "n": 2,
+        "wilson95": [
+          0.0,
+          0.6576197724933469
+        ],
+        "outcomes": {
+          "reverse_direction": 1,
+          "no_transfer": 1
+        }
+      },
+      "plugin": {
+        "hits": 0,
+        "n": 2,
+        "wilson95": [
+          0.0,
+          0.6576197724933469
+        ],
+        "outcomes": {
+          "reverse_direction": 1,
+          "no_transfer": 1
+        }
+      },
+      "mixture": {
+        "hits": 0,
+        "n": 2,
+        "wilson95": [
+          0.0,
+          0.6576197724933469
+        ],
+        "outcomes": {
+          "reverse_direction": 1,
+          "no_transfer": 1
+        }
+      }
+    },
+    "dodder": {
+      "GeneRax_DL": {
+        "hits": 0,
+        "n": 2,
+        "wilson95": [
+          0.0,
+          0.6576197724933469
+        ],
+        "outcomes": {
+          "no_transfer": 2
+        }
+      },
+      "GeneRax_DTL": {
+        "hits": 0,
+        "n": 2,
+        "wilson95": [
+          0.0,
+          0.6576197724933469
+        ],
+        "outcomes": {
+          "no_transfer": 1,
+          "other_transfer": 1
+        }
+      },
+      "aioi_DL": {
+        "hits": 0,
+        "n": 2,
+        "wilson95": [
+          0.0,
+          0.6576197724933469
+        ],
+        "outcomes": {
+          "no_transfer": 2
+        }
+      },
+      "aioi_DLX": {
+        "hits": 0,
+        "n": 2,
+        "wilson95": [
+          0.0,
+          0.6576197724933469
+        ],
+        "outcomes": {
+          "no_transfer": 2
+        }
+      },
+      "aioi_DTL": {
+        "hits": 1,
+        "n": 2,
+        "wilson95": [
+          0.09453120573423074,
+          0.9054687942657693
+        ],
+        "outcomes": {
+          "no_transfer": 1,
+          "correct_direction": 1
+        }
+      },
+      "aioi_DTLX": {
+        "hits": 1,
+        "n": 2,
+        "wilson95": [
+          0.09453120573423074,
+          0.9054687942657693
+        ],
+        "outcomes": {
+          "no_transfer": 1,
+          "correct_direction": 1
+        }
+      },
+      "plugin": {
+        "hits": 0,
+        "n": 2,
+        "wilson95": [
+          0.0,
+          0.6576197724933469
+        ],
+        "outcomes": {
+          "no_transfer": 2
+        }
+      },
+      "mixture": {
+        "hits": 0,
+        "n": 2,
+        "wilson95": [
+          0.0,
+          0.6576197724933469
+        ],
+        "outcomes": {
+          "no_transfer": 2
+        }
+      }
+    },
+    "grass": {
+      "GeneRax_DL": {
+        "hits": 0,
+        "n": 3,
+        "wilson95": [
+          0.0,
+          0.5614970317550454
+        ],
+        "outcomes": {
+          "no_transfer": 3
+        }
+      },
+      "GeneRax_DTL": {
+        "hits": 3,
+        "n": 3,
+        "wilson95": [
+          0.4385029682449546,
+          1.0
+        ],
+        "outcomes": {
+          "correct_direction": 3
+        }
+      },
+      "aioi_DL": {
+        "hits": 0,
+        "n": 3,
+        "wilson95": [
+          0.0,
+          0.5614970317550454
+        ],
+        "outcomes": {
+          "no_transfer": 3
+        }
+      },
+      "aioi_DLX": {
+        "hits": 0,
+        "n": 3,
+        "wilson95": [
+          0.0,
+          0.5614970317550454
+        ],
+        "outcomes": {
+          "no_transfer": 3
+        }
+      },
+      "aioi_DTL": {
+        "hits": 3,
+        "n": 3,
+        "wilson95": [
+          0.4385029682449546,
+          1.0
+        ],
+        "outcomes": {
+          "correct_direction": 3
+        }
+      },
+      "aioi_DTLX": {
+        "hits": 3,
+        "n": 3,
+        "wilson95": [
+          0.4385029682449546,
+          1.0
+        ],
+        "outcomes": {
+          "correct_direction": 3
+        }
+      },
+      "plugin": {
+        "hits": 3,
+        "n": 3,
+        "wilson95": [
+          0.4385029682449546,
+          1.0
+        ],
+        "outcomes": {
+          "correct_direction": 3
+        }
+      },
+      "mixture": {
+        "hits": 3,
+        "n": 3,
+        "wilson95": [
+          0.4385029682449546,
+          1.0
+        ],
+        "outcomes": {
+          "correct_direction": 3
+        }
+      }
+    },
+    "orobanchaceae": {
+      "GeneRax_DL": {
+        "hits": 0,
+        "n": 3,
+        "wilson95": [
+          0.0,
+          0.5614970317550454
+        ],
+        "outcomes": {
+          "no_transfer": 3
+        }
+      },
+      "GeneRax_DTL": {
+        "hits": 3,
+        "n": 3,
+        "wilson95": [
+          0.4385029682449546,
+          1.0
+        ],
+        "outcomes": {
+          "correct_direction": 3
+        }
+      },
+      "aioi_DL": {
+        "hits": 0,
+        "n": 3,
+        "wilson95": [
+          0.0,
+          0.5614970317550454
+        ],
+        "outcomes": {
+          "no_transfer": 3
+        }
+      },
+      "aioi_DLX": {
+        "hits": 0,
+        "n": 3,
+        "wilson95": [
+          0.0,
+          0.5614970317550454
+        ],
+        "outcomes": {
+          "no_transfer": 3
+        }
+      },
+      "aioi_DTL": {
+        "hits": 3,
+        "n": 3,
+        "wilson95": [
+          0.4385029682449546,
+          1.0
+        ],
+        "outcomes": {
+          "correct_direction": 3
+        }
+      },
+      "aioi_DTLX": {
+        "hits": 2,
+        "n": 3,
+        "wilson95": [
+          0.20765960080204782,
+          0.9385080552796038
+        ],
+        "outcomes": {
+          "correct_direction": 2,
+          "other_transfer": 1
+        }
+      },
+      "plugin": {
+        "hits": 3,
+        "n": 3,
+        "wilson95": [
+          0.4385029682449546,
+          1.0
+        ],
+        "outcomes": {
+          "correct_direction": 3
+        }
+      },
+      "mixture": {
+        "hits": 3,
+        "n": 3,
+        "wilson95": [
+          0.4385029682449546,
+          1.0
+        ],
+        "outcomes": {
+          "correct_direction": 3
+        }
+      }
+    },
+    "whitefly": {
+      "GeneRax_DL": {
+        "hits": 0,
+        "n": 15,
+        "wilson95": [
+          0.0,
+          0.20388330103584862
+        ],
+        "outcomes": {
+          "no_transfer": 15
+        }
+      },
+      "GeneRax_DTL": {
+        "hits": 8,
+        "n": 15,
+        "wilson95": [
+          0.30116980025498397,
+          0.7519046463426261
+        ],
+        "outcomes": {
+          "correct_direction": 8,
+          "no_transfer": 1,
+          "reverse_direction": 2,
+          "other_transfer": 4
+        }
+      },
+      "aioi_DL": {
+        "hits": 0,
+        "n": 15,
+        "wilson95": [
+          0.0,
+          0.20388330103584862
+        ],
+        "outcomes": {
+          "no_transfer": 15
+        }
+      },
+      "aioi_DLX": {
+        "hits": 0,
+        "n": 15,
+        "wilson95": [
+          0.0,
+          0.20388330103584862
+        ],
+        "outcomes": {
+          "no_transfer": 15
+        }
+      },
+      "aioi_DTL": {
+        "hits": 10,
+        "n": 15,
+        "wilson95": [
+          0.41713547738519774,
+          0.8482367556028528
+        ],
+        "outcomes": {
+          "correct_direction": 10,
+          "no_transfer": 2,
+          "other_transfer": 3
+        }
+      },
+      "aioi_DTLX": {
+        "hits": 9,
+        "n": 15,
+        "wilson95": [
+          0.35746830120624595,
+          0.8017550385865843
+        ],
+        "outcomes": {
+          "correct_direction": 9,
+          "no_transfer": 2,
+          "reverse_direction": 2,
+          "other_transfer": 2
+        }
+      },
+      "plugin": {
+        "hits": 5,
+        "n": 15,
+        "wilson95": [
+          0.15176324439714725,
+          0.5828645226148023
+        ],
+        "outcomes": {
+          "other_transfer": 6,
+          "no_transfer": 4,
+          "correct_direction": 5
+        }
+      },
+      "mixture": {
+        "hits": 7,
+        "n": 15,
+        "wilson95": [
+          0.24809535365737387,
+          0.698830199745016
+        ],
+        "outcomes": {
+          "correct_direction": 7,
+          "no_transfer": 3,
+          "other_transfer": 5
+        }
+      }
+    }
+  },
+  "paired_vs_aioi_DTL": {
+    "primary": {
+      "GeneRax_DTL": {
+        "aioi_DTL_only": [
+          "dodder-CYP81Q",
+          "whitefly-Bta06115",
+          "whitefly-Bta07668",
+          "whitefly-Bta11221",
+          "budding-yeast-URA1"
+        ],
+        "other_only": [
+          "whitefly-Bta07117"
+        ],
+        "mcnemar_exact_two_sided": 0.21875
+      },
+      "aioi_DTLX": {
+        "aioi_DTL_only": [
+          "whitefly-Bta07786",
+          "whitefly-Bta11221",
+          "oro-2270"
+        ],
+        "other_only": [
+          "whitefly-Bta07117"
+        ],
+        "mcnemar_exact_two_sided": 0.625
+      }
+    },
+    "with_survey": {
+      "GeneRax_DTL": {
+        "aioi_DTL_only": [
+          "dodder-CYP81Q",
+          "whitefly-Bta06115",
+          "whitefly-Bta07668",
+          "whitefly-Bta11221",
+          "budding-yeast-URA1"
+        ],
+        "other_only": [
+          "whitefly-Bta07117"
+        ],
+        "mcnemar_exact_two_sided": 0.21875
+      },
+      "aioi_DTLX": {
+        "aioi_DTL_only": [
+          "whitefly-Bta07786",
+          "whitefly-Bta11221",
+          "oro-2270"
+        ],
+        "other_only": [
+          "whitefly-Bta07117"
+        ],
+        "mcnemar_exact_two_sided": 0.625
+      }
+    },
+    "control": {
+      "GeneRax_DTL": {
+        "aioi_DTL_only": [
+          "vertical-4888252at2759"
+        ],
+        "other_only": [
+          "grass-heldout-017",
+          "vertical-539632at2759",
+          "vertical-540946at2759",
+          "vertical-4803900at2759",
+          "vertical-4837017at2759",
+          "vertical-4843824at2759"
+        ],
+        "mcnemar_exact_two_sided": 0.125
+      },
+      "aioi_DTLX": {
+        "aioi_DTL_only": [
+          "grass-heldout-029",
+          "dodder-heldout-002",
+          "dodder-heldout-005",
+          "dodder-heldout-029",
+          "dodder-heldout-037",
+          "dodder-heldout-046",
+          "dodder-heldout-049",
+          "dodder-heldout-065",
+          "dodder-heldout-075",
+          "dodder-heldout-079",
+          "dodder-heldout-080",
+          "dodder-heldout-087",
+          "dodder-heldout-090",
+          "vertical-340246at2759",
+          "vertical-345792at2759",
+          "vertical-4823929at2759",
+          "vertical-4888252at2759"
+        ],
+        "other_only": [],
+        "mcnemar_exact_two_sided": 1.52587890625e-05
+      }
+    },
+    "breadth-case": {
+      "GeneRax_DTL": {
+        "aioi_DTL_only": [
+          "budding-yeast-URA1"
+        ],
+        "other_only": [],
+        "mcnemar_exact_two_sided": 1.0
+      },
+      "aioi_DTLX": {
+        "aioi_DTL_only": [],
+        "other_only": [],
+        "mcnemar_exact_two_sided": 1.0
+      }
+    },
+    "breadth-silver": {
+      "GeneRax_DTL": {
+        "aioi_DTL_only": [],
+        "other_only": [],
+        "mcnemar_exact_two_sided": 1.0
+      },
+      "aioi_DTLX": {
+        "aioi_DTL_only": [],
+        "other_only": [],
+        "mcnemar_exact_two_sided": 1.0
+      }
+    },
+    "dodder": {
+      "GeneRax_DTL": {
+        "aioi_DTL_only": [
+          "dodder-CYP81Q"
+        ],
+        "other_only": [],
+        "mcnemar_exact_two_sided": 1.0
+      },
+      "aioi_DTLX": {
+        "aioi_DTL_only": [],
+        "other_only": [],
+        "mcnemar_exact_two_sided": 1.0
+      }
+    },
+    "grass": {
+      "GeneRax_DTL": {
+        "aioi_DTL_only": [],
+        "other_only": [],
+        "mcnemar_exact_two_sided": 1.0
+      },
+      "aioi_DTLX": {
+        "aioi_DTL_only": [],
+        "other_only": [],
+        "mcnemar_exact_two_sided": 1.0
+      }
+    },
+    "orobanchaceae": {
+      "GeneRax_DTL": {
+        "aioi_DTL_only": [],
+        "other_only": [],
+        "mcnemar_exact_two_sided": 1.0
+      },
+      "aioi_DTLX": {
+        "aioi_DTL_only": [
+          "oro-2270"
+        ],
+        "other_only": [],
+        "mcnemar_exact_two_sided": 1.0
+      }
+    },
+    "whitefly": {
+      "GeneRax_DTL": {
+        "aioi_DTL_only": [
+          "whitefly-Bta06115",
+          "whitefly-Bta07668",
+          "whitefly-Bta11221"
+        ],
+        "other_only": [
+          "whitefly-Bta07117"
+        ],
+        "mcnemar_exact_two_sided": 0.625
+      },
+      "aioi_DTLX": {
+        "aioi_DTL_only": [
+          "whitefly-Bta07786",
+          "whitefly-Bta11221"
+        ],
+        "other_only": [
+          "whitefly-Bta07117"
+        ],
+        "mcnemar_exact_two_sided": 1.0
+      }
+    }
+  },
+  "status_counts": {
+    "success": 1170
+  }
+}

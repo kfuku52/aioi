@@ -1,0 +1,53 @@
+{
+  "binary_sha256": {
+    "aioi": "853d893e44d186c889714382662a8ec6177e156c8f9eb5ce151428f05fcd5f82",
+    "GeneRax": "41253862cefa911e09a4f075521f3cfc5fbc982ec79fe32307ae8c35c099b4b7",
+    "IQ-TREE": "c362421865ba7926e3026e78000c49924fad97434429dd1f332a035c683b0f0a",
+    "mafft": "6908b6f8c7927ddd633ff4bb4cdd9b557cdb09b545f2bd1b9ae8099646e4ff00"
+  },
+  "reference_commit": "cf73382223877cba5db144018f8809b261153a5d",
+  "thresholds": {
+    "plugin": {
+      "threshold": 0.7599868464241243,
+      "F1": 0.2692307692307692,
+      "counts": [
+        7,
+        10,
+        28
+      ],
+      "fpr": 0.08333333333333333,
+      "false_families": 2,
+      "negatives": 24
+    },
+    "mixture": {
+      "threshold": 0.4456730554678432,
+      "F1": 0.38596491228070173,
+      "counts": [
+        11,
+        11,
+        24
+      ],
+      "fpr": 0.08333333333333333,
+      "false_families": 2,
+      "negatives": 24
+    }
+  },
+  "threshold_source_sha256": "ddb9fe47024c2f8290a7ca558f75a2f532e5c533314a058911e45979d505032d",
+  "design_sha256": "444d45ed2fa1eb7c885371c3c501f9a7722c28ba9b65defee7675d7df4127adc",
+  "source_catalog_sha256": "a838db14fef425bb4cf05dd92becf5f0d1c7eaf287cada162f5b97984b666a1d",
+  "system": "macOS-27.0.1-arm64-arm-64bit",
+  "processor": "arm",
+  "python": "3.12.15",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "biopython": "1.88",
+  "limits": {
+    "concurrent_searches": 4,
+    "threads_per_search": 1,
+    "max_wall_seconds": 180,
+    "max_rss_GiB": 6,
+    "aioi_total_evaluations": 500000
+  },
+  "initial_design_sha256": "c6571b425eca4f2361dbc771d03050ca65679866b12dc791de2b23c73c7ddbde",
+  "sealed_combined_archive_sha256": "bbef625a4e44263befa5533c3063c50508879af3d9cfb1bb33fa1a8a33b76f7c"
+}
