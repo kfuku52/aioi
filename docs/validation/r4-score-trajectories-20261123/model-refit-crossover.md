@@ -93,3 +93,20 @@ At fixed effective rates, adjusting four category weights while preserving their
 Profiling improved five of six states at cap 5. It lost to ordinary rate steps on three of six at cap 2 and four of six at cap 10. At cap 2 on Kew 4757 it gained 71.67 versus 2,291.75 for rates only. At cap 10 on the two-move B tree it gained 704.89 versus 1,873.95. Reserving one traversal to confirm weights can displace a productive rate proposal. A final full five-slot batch and a fallback after rates stall are under separate evaluation.
 
 All 54 fixed-branch fits (three arms × three ceilings × six states) finished and passed independent native and IQ-TREE scoring, comprising 25 fresh score pairs and 29 exact verified reuses. The maximum absolute IQ-TREE difference from the native fit was 0.000046 after rounding up. Of 18 boundary controls, 15 matched on the first invocation. The three exact-zero controls matched the independent native scores when the same invariant class was expressed explicitly to IQ-TREE. [Registered methods, original discrepancies, source patches, whole-process resources, search traces and replay inventories](reserved-graft-r4.json.gz)
+
+## Optimizing branches and the model on each returned topology
+
+IQ-TREE rescored six ordinary 10,000-tip endpoints using the same substitution family and four FreeRate categories. The gains below are sequence log likelihood over the starting native state. All three refits held the unrooted topology fixed. Branches alone retained the native model, model alone retained the native branch vector, and the combined fit allowed both to vary.
+
+| Starting state | Individual branches alone | Model alone | Branches and model together |
+|---|---:|---:|---:|
+| B LG, three early moves | +2.41 | +2,823.82 | +2,984.58 |
+| B LG, two early moves | +33.77 | +2,129.00 | +2,289.78 |
+| Kew 4757 GTR | +58.40 | +4,094.73 | Wall timeout |
+| Kew TL17 LG | +87.42 | +590.36 | Wall timeout |
+| B GTR, 600-second incumbent | +0.44 | +6.81 | +70.31 |
+| A GTR, 120-second incumbent | +763.37 | +1,254.42 | +1,957.10 |
+
+On B GTR, the combined refit gained 70.31 despite separate gains of only 0.44 and 6.81. On A GTR, branches alone gained 763.37, while on both B protein trees the model accounted for most of the recovered sequence likelihood. These gains come from extra computation on previously returned states.
+
+The original 18 runs produced ten verified fits, six model-only option errors and two 1,800-second wall timeouts. All six model-only reruns using fixed branches and the 1-BFGS optimizer succeeded, for 16 verified states across 24 executed processes. All 16 preserved every input split and passed fixed-state replay with both engines. The two combined timeouts spent 515.96 CPU seconds on Kew 4757 and 634.28 on TL17. Neither wrote a resumable model checkpoint. Separate fresh runs were enrolled with a 7,200-second wall ceiling. [Terminal results, original failures, commands, input and output inventories, resource use and full replays](iq-terminal-continuous-refits.json.gz)
