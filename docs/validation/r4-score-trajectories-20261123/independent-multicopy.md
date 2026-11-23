@@ -82,7 +82,7 @@ The adopted build gained 11,566.81 joint log units. Its first improving topology
 
 ## All eight 120-second protein searches on family C
 
-Family C was generated independently from the previous simulations, using the same model of a 10,000-tip gene family in 1,000 species. All eight pre-specified LG+R4/DTL schedules started from the same tree at unrooted RF 114 to the known generating tree, and used one worker. The early-search prototype combined an initial rate screen, early SPR groups and local branch polishing. Its two- and three-group variants were each run with ordinary continuation and with a short terminal rate fit. Each schedule had a 120-search-CPU-second ceiling. Verification and reporting were charged to whole-process CPU.
+Family C was generated independently from the previous simulations, using the same model of a 10,000-tip gene family in 1,000 species. All eight pre-specified LG+R4/DTL schedules started from the same tree at unrooted RF 114 to the known generating tree, and used one worker. The early-search prototype combined an initial rate screen and early SPR groups that assigned a proposed length to the moved stem. The optional subsequent five-edge polish was disabled. Its two- and three-group variants were each run with ordinary continuation and with a short terminal rate fit. Each schedule had a 120-search-CPU-second ceiling. Verification and reporting were charged to whole-process CPU.
 
 | Schedule | First accepted topology move, search CPU s | True unrooted RF | Final joint score | Search CPU s | Whole CPU s | Shared-host elapsed s |
 |---|---:|---:|---:|---:|---:|---:|

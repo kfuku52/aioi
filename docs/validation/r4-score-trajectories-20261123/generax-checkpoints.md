@@ -29,3 +29,16 @@ IQ-TREE 3.1.4 favored the aioi topology over the GeneRax radius-3 checkpoint in 
 | Fit model and individual lengths, all initial edges 0.1 | −5,204,391.90 | −5,203,098.86 | +1,293.04 | 207.33 / 92.91 |
 
 Each comparison used one worker, the same seed and a 2,700-second wall ceiling. All six optimizations succeeded. The model-only fits estimated 14 parameters and the simultaneous fits estimated 20,011. All 19,997 unrooted edges retained their splits. The largest difference between independent native and IQ-TREE scores on the returned model and branch lengths was below 0.00005. The simultaneous fits, initialized with a fresh model, finished below the model-only fits by about 1,001 units on the checkpoint tree and 1,034 on the aioi tree. Giving the simultaneous fits identical starting edge lengths changed each endpoint by less than 0.01. These runs establish a conditional sequence ranking under three fitting protocols. The external topology searches have different stopping criteria and the GeneRax tree here is an intermediate checkpoint. [All six runs, returned trees, unrounded parameters, resource measurements and independent scores](generax-iq-topology-refits.json.gz)
+
+## Alternating model and branch refits on the two fixed topologies
+
+Each topology was also subjected to two pre-specified IQ-TREE continuations on the original 10,000-tip balanced GTR+R4 alignment. One started from the tree producer's fitted model and lengths. The other started with the preceding IQ-TREE model-only fit. For each start, IQ-TREE optimized branch lengths with the entire starting model fixed and then refitted the 14 GTR+FO+R4 parameters with those lengths fixed. All eight stages preserved their 19,997 unrooted splits and were independently rescored by native and IQ-TREE. A negative increment is the likelihood returned by that optimization stage. The best verified state along each path was retained for comparison.
+
+| Topology and starting model | Branch-only gain | Subsequent model-only gain | Best sequence log L along path | Process CPU s, branch / model |
+|---|---:|---:|---:|---:|
+| GeneRax radius-three checkpoint, original model | +0.0651 | +9.7293 | −5,203,390.8546 | 36.07 / 245.53 |
+| GeneRax radius-three checkpoint, IQ-TREE model-only start | +0.3377 | +0.3225 | −5,203,390.0735 | 41.45 / 260.24 |
+| aioi 300-second tree, original model | +25.0232 | −3.0329 | −5,202,034.1662 | 27.53 / 58.83 |
+| aioi 300-second tree, IQ-TREE model-only start | +28.2522 | −0.0179 | −5,202,036.4734 | 25.09 / 56.81 |
+
+The best verified sequence score across these two paths on the aioi topology exceeded the corresponding GeneRax checkpoint score by 1,355.91 units. Matching the initialization protocol gave differences of 1,356.69 from the original models and 1,353.92 from the IQ-TREE model-only starts. Both measurements include additional IQ-TREE optimization on a specified topology. The ordinary IQ-TREE and GeneRax topology searches had separate stopping rules and were still in progress. [Eight optimization receipts, original and returned models, edge and score checks](iq-warm-continuations.json.gz)

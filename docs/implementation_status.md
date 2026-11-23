@@ -1,3 +1,7 @@
+## November 23 — Warm IQ-TREE continuation on 10,000-tip fixed topologies
+
+Eight independent branch-then-model optimization stages on the balanced GTR+R4 simulation preserved every submitted split. Across two starts per topology, the best verified aioi-topology sequence likelihood was 1,355.91 above the independently refitted GeneRax radius-three checkpoint. Two model refits on the aioi tree returned slightly lower scores than their supplied branches and model, so the report retains both stages. Unconstrained external searches were still running. [Fitted increments, timings and independent scorer receipts](validation/r4-score-trajectories-20261123/generax-checkpoints.md#alternating-model-and-branch-refits-on-the-two-fixed-topologies)
+
 ## November 23 — Early SPR improves accuracy on independent 10,000-tip family C
 
 Under a one-worker 120-search-CPU-second LG+R4/DTL ceiling, three early SPR groups plus a short terminal rate fit improved the joint score by 17,599.28 over production, with true unrooted RF 16 versus 76. The first accepted move occurred at 4.49 versus 97.97 search CPU seconds, and the prototype reached the production endpoint score by 41.08 seconds. Whole-process CPU was 147.09 versus 141.63 seconds. All eight pre-specified protein arms passed independent state rescoring. [Eight schedules, equal ceilings, consumed CPU, RF and target crossings](validation/r4-score-trajectories-20261123/independent-multicopy.md#all-eight-120-second-protein-searches-on-family-c)
