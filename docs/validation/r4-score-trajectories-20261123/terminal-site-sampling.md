@@ -198,3 +198,21 @@ On the **full-length empirical Kew 4757 DNA** input under GNU arm64, 900,000 fix
 An experimental Apple Release build of the production code reused the transition projection for each distinct LG child pattern when many parent patterns share that child. For a single unambiguous tip it read the corresponding matrix column directly. The trial kept the original state summation order for ambiguous tips and internal children. The per-worker scratch ceiling was 2 MiB. All 32 fixed-work fitter and boundary runs returned identical per-input fitted states and passed native and IQ-TREE independent scoring.
 
 On the empirical TL17 short protein alignment, two whole-inference pairs with reversed order went from 126.43 to 95.76 seconds (1.32×) and from 147.91 to 136.89 seconds (1.08×). On the first multicopy C protein pair, elapsed increased from 283.23 to 301.98 seconds. The Kew DNA control measured 29.41 to 29.93 seconds. All these pairs used four threads and the ordinary evaluation ceiling; every paired tree, model, score and count matched. The full-length B protein fixed-fit probe also took longer in its first four-worker pair, 21.01 to 28.99 seconds. The evidence supports retaining this change as a prototype while the additional full-length and reverse-order runs complete. At capture 40/54 registered process receipts had passed both independent scorers and 14 were outstanding. All 107 CTests and 560 fresh five-method comparisons passed. [Implementation patch, full enrollment, completed pairs, source and exact repeated-fit evidence](protein-child-projection-pilot.json.gz)
+
+### Full-length multicopy protein and empirical whole-search scaling
+
+The released Apple arm64 executable completed the 10,000-tip multicopy B LG+R4 joint DTL inference on all 256 sites in **421.78 s**, compared with **863.38 s** for its release parent (2.05×). Both requested four threads and returned the same tree, branch lengths, model coefficients and joint score (−1,307,730.393) at 481,325 evaluations. The first recorded attainment of that score moved from 839.10 to 398.97 s. The model-fitting phase took 630.63 → 230.90 s. Whole-process CPU increased from 465.34 to 498.14 s and peak RSS from 2,148 to 2,771 MiB. The separate GNU VM pair on this full input ended with signal 9 in both arms.
+
+The full empirical TL17 LG+R4 sequence-only pair on the shared GNU arm64 VM went in the other direction. At 899,999 evaluations the parent took 780.87 s and the new executable took 988.16 s, both returning −201,525.206. Model fitting took 292.73 → 103.56 s, but the branch sweep took 482.53 → 879.37 s, including 432.66 → 786.23 s verifying branch coordinates. The verified terminal score first appeared at 777.18 → 984.43 s. Both runs peaked near 1,528 MiB. A single pair under concurrent workloads cannot isolate the cause of the difference in the branch sweep.
+
+With the **same released executable**, these shorter 10,000-tip ordinary searches reached identical results at one and four requested workers. Kew used the mean of two runs per worker count, the other cells one run each. Apple and GNU endpoints were verified separately.
+
+| Input and objective | System | One worker, elapsed s | Four workers, elapsed s | Speedup |
+|---|---|---:|---:|---:|
+| Kew 4757 short, GTR+R4 sequence | Apple | 41.31 | 29.86 | 1.38× |
+| Kew 4757 short, GTR+R4 sequence | GNU | 22.27 | 20.70 | 1.08× |
+| TL17 short, LG+R4 sequence | Apple | 287.24 | 140.97 | 2.04× |
+| TL17 short, LG+R4 sequence | GNU | 225.30 | 131.92 | 1.71× |
+| Multicopy C short, GTR+R4 joint DTL | Apple | 86.90 | 69.05 | 1.26× |
+
+At capture, 25 of 32 registered runs had verified receipts, two had exited with signal 9 and five had no completed receipt. Every reported comparison passed both native and IQ-TREE fixed scoring. [Registered pairs, hash-verified outputs, resource use, timing phases and elapsed score trajectories](category-production-full-and-scaling.json.gz)
