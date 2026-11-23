@@ -1,3 +1,7 @@
+## November 23 — Cost of reserving time for FreeRate under the default topology schedule
+
+In the first complete ordinary four-arm comparison on multicopy B LG+R4, fitting FreeRate for ten evaluations improved the pre-reservation score by 1,682.17 units. Continuing the existing search improved it by 2,231.06 units, yielding a 548.89-unit advantage under the same 120-CPU-second ceiling. The experimental adaptive schedule used 115.80 CPU seconds. The four returned topologies were identical and both fixed-state scorers verified every endpoint. [CPU consumed, scores, first topology moves and comparison with the early-SPR schedules](validation/r4-score-trajectories-20261123/model-refit-crossover.md#reserving-time-with-the-adopted-topology-schedule)
+
 ## November 23 — FreeRate schedule sensitivity on empirical and simulated DNA
 
 With the same GTR+R4 block-swap protocol, the early FreeRate mixture gained 2,226–2,233 sequence units on Kew 4757 and lost 39,472–39,577 on multicopy B, conditional on the two fitted branch vectors. Moving the update between the sweeps reduced the B deficit and introduced a material nucleotide-model contribution. All 32 DNA block combinations and 56 branch-scaling tests passed fixed-state native and IQ-TREE verification. [Model contributions, actual CPU, trial counts and selected branch scales](validation/r4-score-trajectories-20261123/free-rate-stencil.md#opposite-freerate-effects-on-empirical-and-simulated-dna)
