@@ -1,0 +1,31 @@
+{
+  "source": "b1bdf84f8ac99da1f8f1e815e3a974429f3fa3878ab186675b90c0db9cd67a44",
+  "methods": [
+    "GeneRax_DL",
+    "GeneRax_DTL",
+    "aioi_DL",
+    "aioi_DLX",
+    "aioi_DTL",
+    "aioi_DTLX"
+  ],
+  "inputs": 240,
+  "cfg": {
+    "sources": [
+      {
+        "directory": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/rf-power-20261027-v1/feasibility-inputs",
+        "select": "all",
+        "namespace": "feasibility"
+      }
+    ],
+    "budget_seconds": 15,
+    "aioi_total_cap": 200000,
+    "aioi_max_rounds": 100,
+    "spr_radius": 5,
+    "seed": 0
+  },
+  "binary_hashes": {
+    "aioi": "b281bdcf6cc2849c99cd14bcb859d12f8e02cca7950121dda50913c84b658d15",
+    "GeneRax": "cf0ba7204cff5daf5ca3a34933f6293d048e92d3ea2a81a5fb32194b909a744d"
+  },
+  "selection": "all 4/8 species, 100/500 sites, NJ; original coalescent histories; ordinary unrooted RF"
+}

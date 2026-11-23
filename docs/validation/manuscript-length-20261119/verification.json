@@ -1,0 +1,194 @@
+{
+  "scheduled": {
+    "length": 4320,
+    "marker": 1698,
+    "msc": 1440,
+    "release": 672
+  },
+  "status_by_method": {
+    "marker": {
+      "GeneRax_DL": {
+        "success": 283,
+        "partial": 0,
+        "failed": 0,
+        "timeout": 0,
+        "missing": 0
+      },
+      "GeneRax_DTL": {
+        "success": 283,
+        "partial": 0,
+        "failed": 0,
+        "timeout": 0,
+        "missing": 0
+      },
+      "aioi_DL": {
+        "success": 283,
+        "partial": 0,
+        "failed": 0,
+        "timeout": 0,
+        "missing": 0
+      },
+      "aioi_DLX": {
+        "success": 283,
+        "partial": 0,
+        "failed": 0,
+        "timeout": 0,
+        "missing": 0
+      },
+      "aioi_DTL": {
+        "success": 283,
+        "partial": 0,
+        "failed": 0,
+        "timeout": 0,
+        "missing": 0
+      },
+      "aioi_DTLX": {
+        "success": 283,
+        "partial": 0,
+        "failed": 0,
+        "timeout": 0,
+        "missing": 0
+      }
+    },
+    "msc": {
+      "GeneRax_DL": {
+        "success": 240,
+        "partial": 0,
+        "failed": 0,
+        "timeout": 0,
+        "missing": 0
+      },
+      "GeneRax_DTL": {
+        "success": 240,
+        "partial": 0,
+        "failed": 0,
+        "timeout": 0,
+        "missing": 0
+      },
+      "aioi_DL": {
+        "success": 236,
+        "partial": 4,
+        "failed": 0,
+        "timeout": 0,
+        "missing": 0
+      },
+      "aioi_DLX": {
+        "success": 237,
+        "partial": 3,
+        "failed": 0,
+        "timeout": 0,
+        "missing": 0
+      },
+      "aioi_DTL": {
+        "success": 238,
+        "partial": 2,
+        "failed": 0,
+        "timeout": 0,
+        "missing": 0
+      },
+      "aioi_DTLX": {
+        "success": 236,
+        "partial": 4,
+        "failed": 0,
+        "timeout": 0,
+        "missing": 0
+      }
+    },
+    "release": {
+      "GeneRax_DL": {
+        "success": 112,
+        "partial": 0,
+        "failed": 0,
+        "timeout": 0,
+        "missing": 0
+      },
+      "GeneRax_DTL": {
+        "success": 112,
+        "partial": 0,
+        "failed": 0,
+        "timeout": 0,
+        "missing": 0
+      },
+      "aioi_DL": {
+        "success": 112,
+        "partial": 0,
+        "failed": 0,
+        "timeout": 0,
+        "missing": 0
+      },
+      "aioi_DLX": {
+        "success": 112,
+        "partial": 0,
+        "failed": 0,
+        "timeout": 0,
+        "missing": 0
+      },
+      "aioi_DTL": {
+        "success": 112,
+        "partial": 0,
+        "failed": 0,
+        "timeout": 0,
+        "missing": 0
+      },
+      "aioi_DTLX": {
+        "success": 112,
+        "partial": 0,
+        "failed": 0,
+        "timeout": 0,
+        "missing": 0
+      }
+    },
+    "length": {
+      "GeneRax_DL": {
+        "success": 720,
+        "partial": 0,
+        "failed": 0,
+        "timeout": 0,
+        "missing": 0
+      },
+      "GeneRax_DTL": {
+        "success": 720,
+        "partial": 0,
+        "failed": 0,
+        "timeout": 0,
+        "missing": 0
+      },
+      "aioi_DL": {
+        "success": 720,
+        "partial": 0,
+        "failed": 0,
+        "timeout": 0,
+        "missing": 0
+      },
+      "aioi_DLX": {
+        "success": 720,
+        "partial": 0,
+        "failed": 0,
+        "timeout": 0,
+        "missing": 0
+      },
+      "aioi_DTL": {
+        "success": 720,
+        "partial": 0,
+        "failed": 0,
+        "timeout": 0,
+        "missing": 0
+      },
+      "aioi_DTLX": {
+        "success": 720,
+        "partial": 0,
+        "failed": 0,
+        "timeout": 0,
+        "missing": 0
+      }
+    }
+  },
+  "primary_1000nt_paired_rf": {
+    "mean": -0.0036833536833536834,
+    "interval95": [
+      -0.006534518722018722,
+      -0.0011904761904761904
+    ],
+    "n": 120
+  }
+}

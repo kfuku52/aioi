@@ -1,0 +1,56 @@
+{
+  "engines": {
+    "aioi": {
+      "available": true,
+      "path": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/latest-six-20261027-v24/release/build/aioi",
+      "executable_sha256": "b281bdcf6cc2849c99cd14bcb859d12f8e02cca7950121dda50913c84b658d15",
+      "libraries": {
+        "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/latest-six-20261027-v24/release/build/lib/libhmsbeagle-cpu.41.so": "53e7f56b9659f74282353186b0ca9c4b23d449b43196b750aef7496e0e72df20",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/latest-six-20261027-v24/release/build/lib/libhmsbeagle.1.dylib": "8d42a0a5e8f8436f3aa35574044d8ed19b8cc6d977023855ea6ca4b5c3fd8ad3"
+      }
+    },
+    "GeneRax": {
+      "available": true,
+      "path": "/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/build-release-fixed-dlx-20261025/bin/generax",
+      "executable_sha256": "cf0ba7204cff5daf5ca3a34933f6293d048e92d3ea2a81a5fb32194b909a744d",
+      "libraries": {}
+    }
+  },
+  "cfg": {
+    "sources": [
+      {
+        "directory": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/rf-power-20261027-v1/feasibility-inputs",
+        "select": "all",
+        "namespace": "feasibility"
+      }
+    ],
+    "budget_seconds": 120,
+    "aioi_total_cap": 10000000,
+    "aioi_max_rounds": 1000,
+    "spr_radius": 5,
+    "seed": 0
+  },
+  "design_sha256": "ac541f7dcb640a15c613c618480cae235dd67f4db345f44db9c3c6299d07bbdf",
+  "source_sha256": "8df571960a9bd42a45291701fd7215015416967c316cd6a0f02a68fe21036c06",
+  "input_sha256": "ffcfb3323768db99f7e5674d76150e54ec9cd7cc6b27d28bc9e34a33b43a08d8",
+  "original_input_manifest_sha256": "d887c5c628798ad25d2964394a6e768f4c2775f23460b8c4783b2d14a7ccb951",
+  "host": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "processor": "Apple M2 Max",
+    "threads": 1,
+    "environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "collector": "954f36dc56db95b711e48b3cfdbe7f60ff067843fcceb7ceb7c32ea26f0aa224"
+  },
+  "methods": [
+    "GeneRax_DL",
+    "GeneRax_DTL",
+    "aioi_DL",
+    "aioi_DLX",
+    "aioi_DTL",
+    "aioi_DTLX"
+  ]
+}
