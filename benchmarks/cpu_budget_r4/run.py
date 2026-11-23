@@ -85,6 +85,22 @@ def first_snapshot(snapshots):
                                       "log_reconciliation")}
 
 
+def elapsed_scores(primary, row):
+    points = [{k: s.get(k) for k in ("elapsed_seconds", "event", "action", "objective", "objective_kind",
+                                      "log_sequence", "log_reconciliation", "total_evaluations")}
+              for s in primary if s.get("elapsed_seconds") is not None]
+    scores = row.get("scores") or {}
+    if (row["exit"] in (0, 6) and not row["timed_out"] and row.get("tree_sha256")
+            and scores.get("feasible") and scores.get("objective_value") is not None
+            and math.isfinite(scores["objective_value"])
+            and (row.get("search") or {}).get("final_verification_evaluations", 0) > 0):
+        points.append(dict(event="process_return", action=None, elapsed_seconds=row["wall_seconds"],
+                           objective=scores["objective_value"], objective_kind=scores["objective_kind"],
+                           log_sequence=scores.get("log_sequence"), log_reconciliation=scores.get("log_reconciliation"),
+                           total_evaluations=row["search"]["evaluations"]))
+    return points
+
+
 def baseline_crossing(primary, baseline):
     scores = baseline.get("scores") or {}
     target = scores.get("objective_value")
@@ -122,7 +138,7 @@ def terminal_comparison(candidate, baseline, target):
                 baseline_over_candidate_process_cpu=cpu_ratio, baseline_over_candidate_wall=wall_ratio)
 
 
-def run(binary, inputs, directory, datatype, leaves, species, seconds, args, baseline=None):
+def run(binary, inputs, directory, datatype, leaves, species, seconds, args, baseline=None, threads=1):
     directory.mkdir(parents=True)  # Never mix results from different executions.
     cmd = [str(binary), "infer"]
     for key, path in inputs.items():
@@ -131,7 +147,7 @@ def run(binary, inputs, directory, datatype, leaves, species, seconds, args, bas
     reconciliation = "none" if args.sequence_only else "DTL"
     cmd += ["--model", model, "--datatype", datatype, "--reconciliation", reconciliation,
             "--root-search", "fixed" if args.sequence_only else "all",
-            "--root-support", "off", "--threads", "1", "--prefix", str(directory/"fit"),
+            "--root-support", "off", "--threads", str(threads), "--prefix", str(directory/"fit"),
             "--profile-timing", str(directory/"timing.json"), "--progress-log", str(directory/"progress.jsonl"),
             "--progress-interval", "1", "--max-evaluations", str(args.fixed_work or 1000000000),
             "--max-rounds", "10000"]
@@ -139,6 +155,7 @@ def run(binary, inputs, directory, datatype, leaves, species, seconds, args, bas
         cmd += ["--max-cpu-seconds", str(seconds)]
     row = dict(binary_sha256=digest(binary), input_sha256={k:digest(v) for k,v in inputs.items()},
                host=platform.platform(), command=cmd, leaves=leaves, species=species, sites=length,
+               threads_requested=threads, threads_used=None,
                model=model, reconciliation=reconciliation, cpu_limit=None if args.fixed_work else seconds, wall_limit=args.wall_limit)
     row.update(measured(cmd, directory, args.wall_limit))
     record = directory/"fit.run.json"
@@ -147,6 +164,7 @@ def run(binary, inputs, directory, datatype, leaves, species, seconds, args, bas
         fit = json.loads(record.read_text())
         row.update(status=fit["status"], contract=fit["output_contract"], scores=fit.get("scores"),
                    cpu=fit.get("cpu_budget"), search=fit["search"], patterns=fit.get("runtime", {}).get("patterns"),
+                   threads_used=fit.get("runtime", {}).get("threads"),
                    reconciliation_verification_difference=fit.get("final_reconciliation_log_difference"))
         tree = directory/"fit.gene_tree.nwk"
         if tree.exists():
@@ -154,13 +172,26 @@ def run(binary, inputs, directory, datatype, leaves, species, seconds, args, bas
     progress = directory/"progress.jsonl"
     snapshots = [json.loads(line) for line in progress.read_text().splitlines() if line.endswith('}')] if progress.exists() else []
     # Stage-local seed/probe scores can use different model parameters.
-    primary = [s for s in snapshots if s["stage"]=="primary_search" and s.get("scope", "search")=="search"
-               and s["objective"] is not None and s.get("snapshot_cpu_seconds") is not None]
+    committed = [s for s in snapshots if s["stage"]=="primary_search" and s.get("scope", "search")=="search"
+                 and s.get("objective") is not None]
+    primary = [s for s in committed if s.get("snapshot_cpu_seconds") is not None]
+    wall = elapsed_scores(committed, row)
+    verified_return = bool(wall and wall[-1]["event"] == "process_return")
+    row["wall_checkpoints"] = {
+        point: next((s for s in reversed(wall) if s["elapsed_seconds"] <= point), None)
+        if point <= row["wall_seconds"] or verified_return else None
+        for point in (15, 30, 60, 90, 120, 180, 300, 600)
+    }
     row["first_topology_move"] = first_snapshot(s for s in primary if s.get("event") == "update"
                                                and s.get("action") in ("nni", "spr"))
     if baseline is not None:
-        row["baseline_target"] = baseline_crossing(primary, baseline)
-        row["terminal_comparison"] = terminal_comparison(row, baseline, row["baseline_target"])
+        target = baseline_crossing(primary, baseline)
+        target["first_wall_reach"] = None
+        if target["objective"] is not None and (baseline.get("search") or {}).get("final_verification_evaluations", 0) > 0:
+            target["first_wall_reach"] = next((s for s in wall if s["objective_kind"] == target["objective_kind"]
+                                               and s["objective"] >= target["objective"] - target["absolute_tolerance"]), None)
+        row["baseline_target"] = target
+        row["terminal_comparison"] = terminal_comparison(row, baseline, target)
     row["first_scored_cpu"] = primary[0]["snapshot_cpu_seconds"] if primary else None
     row["last_phase"] = snapshots[-1]["phase"] if snapshots else None
     row["checkpoints"] = {}
@@ -178,6 +209,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--aioi", type=Path, required=True)
     parser.add_argument("--baseline", type=Path, help="Second binary used as the score reference")
+    parser.add_argument("--threads", type=int, default=1, help="Requested threads per fit (default 1)")
+    parser.add_argument("--baseline-threads", type=int, help="Override requested threads on the reference arm")
     parser.add_argument("--directory", type=Path, required=True)
     parser.add_argument("--tier", choices=TIERS, default="quick")
     parser.add_argument("--datatype", choices=MODELS)
@@ -197,6 +230,10 @@ def main():
         parser.error("Choose a registered size and positive budget")
     if args.baseline_cpu_seconds is not None and args.baseline is None:
         parser.error("--baseline-cpu-seconds requires --baseline")
+    if args.threads < 1 or (args.baseline_threads is not None and args.baseline_threads < 1):
+        parser.error("Thread counts must be positive")
+    if args.baseline_threads is not None and args.baseline is None:
+        parser.error("--baseline-threads requires --baseline")
     if args.fixed_work is not None and (args.cpu_seconds is not None or args.baseline_cpu_seconds is not None):
         parser.error("--fixed-work cannot be combined with search CPU limits")
     for species, leaves, seconds in cases:
@@ -207,9 +244,10 @@ def main():
             baseline = None
             if args.baseline:
                 baseline = run(args.baseline.resolve(), inputs, case/"baseline", datatype, leaves, species,
-                               args.baseline_cpu_seconds or seconds, args)
+                               args.baseline_cpu_seconds or seconds, args, threads=args.baseline_threads or args.threads)
                 rows.append(baseline)
-            rows.append(run(args.aioi.resolve(), inputs, case/"candidate", datatype, leaves, species, seconds, args, baseline))
+            rows.append(run(args.aioi.resolve(), inputs, case/"candidate", datatype, leaves, species, seconds,
+                            args, baseline, args.threads))
     if any(r["exit"] not in (0,6) or r["status"]=="missing_result" for r in rows):
         raise SystemExit(1)
 

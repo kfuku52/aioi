@@ -1,3 +1,7 @@
+## November 23 — reproducible elapsed-time comparisons across worker counts
+
+The R4 benchmark accepts separate candidate and reference thread counts, records actual usage and elapsed score checkpoints, and measures when the candidate first reaches the verified reference score. Twelve CLI invocations covered both alphabets at 32 and 10,000 tips, the one-thread default, and forced timeouts. Eight independent production traces at one and four workers reproduced all 64 elapsed checkpoints. [Commands and interpretation](../benchmarks/cpu_budget_r4/README.md) · [Verified outputs and elapsed checkpoints](validation/r4-score-trajectories-20261123/elapsed-benchmark-checks.json.gz)
+
 ## November 23 — full-length original-versus-current 10,000-tip searches
 
 In four ordinary full-length R4 fits under the same 300-second search CPU ceiling, the one-worker original took 480–615 elapsed seconds and the four-thread current build took 212–281. Both current DTL runs recovered the generating tree, improving the joint objectives by 8,577.55 and 8,718.11 over the original. Both sequence-only fits also improved their terminal objective. The comparison combines algorithm and worker-count changes. [Matched elapsed checkpoints, topology and independently checked terminal scores](validation/r4-score-trajectories-20261123/iqtree-default-checkpoints.md#original-and-current-aioi-at-the-same-elapsed-times)

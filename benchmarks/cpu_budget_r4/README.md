@@ -1,6 +1,6 @@
 # Single-family R4 CPU-budget benchmark
 
-Each fit starts a single process and uses one inference thread. The registered
+Each fit starts a single process and defaults to one inference thread. The registered
 tiers cover both GTR+R4 (768 DNA columns) and LG+R4 (256 protein columns).
 
 | Tier | Species / gene tips in one family | CPU seconds per fit |
@@ -75,6 +75,27 @@ crossing means no recorded primary-search snapshot reached it.
 The [within-family threading study](../../docs/validation/thread-scaling-r4-20261122/README.md)
 contains the experimental patch and commands for fixed-work, fixed-CPU and
 fixed-tree comparisons on these inputs.
+
+For a whole-inference scaling comparison, pass the same release as both
+executables and specify each worker count. For example:
+
+```sh
+python3 benchmarks/cpu_budget_r4/run.py --tier target --datatype aa \
+  --aioi /path/to/aioi --baseline /path/to/aioi --threads 4 --baseline-threads 1 \
+  --fixed-work 600000 --wall-limit 1800 --directory /tmp/r4-wall-aa
+```
+
+Compare `wall_seconds` at matched tree, scores and evaluation count. Each
+measurement records the requested and reported worker counts. Both arms use
+`--threads` unless `--baseline-threads` overrides the reference. The
+`wall_checkpoints` use elapsed seconds and contain the most recent committed
+primary-search state at 15, 30, 60, 90, 120, 180, 300 and 600 seconds. A
+verified result supplies subsequent checkpoints from process return onward.
+A missing observation or a checkpoint after an unsuccessful return is null.
+The candidate's `baseline_target.first_wall_reach` gives its earliest observed
+attainment of the reference's verified final objective, including a verified
+process return when needed. These elapsed fields also cover fixed-work runs
+with no CPU timestamps. CPU time and peak RSS describe the resources consumed.
 
 The [branch-rescoring experiment](../../docs/validation/branch-site-rescore-20261122/README.md)
 compares four workers before and after splitting branch rescoring by site
