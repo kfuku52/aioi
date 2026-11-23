@@ -1,3 +1,7 @@
+## November 23 — Profiling FreeRate weights during ordinary 10,000-tip searches
+
+Reserving five evaluations for rates and weights instead of rates alone gained 1.46–6.82 log units across the three matched-evaluation GTR/LG searches. Six 120-search-CPU-second pairs improved by 0.62–29.57, and a 15-second Kew pair lost 5.80. Native and IQ-TREE checks passed for all 33 fitted states. Three four-thread requests returned unsupported in this single-worker prototype. The standing five-method benchmark completed 560/560 fresh runs. [Ordinary search comparisons and controls](validation/r4-score-trajectories-20261123/model-refit-crossover.md#fitting-freerate-weights-in-the-final-five-evaluations-of-ordinary-search)
+
 ## November 23 — Choosing better model steps at a fixed budget
 
 With the same 13 full likelihood evaluations, adaptive GTR step lengths improved nine of ten fixed states and tied once. Early C gained 1,191.33 sequence units versus 653.01 with preset lengths. Empirical Kew 4757 gained 225.82 versus 59.81. In a separate 120-cell panel, transferring a complete same-source FreeRate mixture improved 6/10 fitted endpoints and a cross-source mixture improved 1/10. [Equal-work GTR fits](validation/r4-score-trajectories-20261123/gtr-start-default.md#choosing-all-four-gtr-step-lengths-at-the-same-evaluation-cost) · [FreeRate transfer on submitted and fitted branches](validation/r4-score-trajectories-20261123/model-refit-crossover.md#transferring-a-fitted-freerate-mixture-between-gene-families)

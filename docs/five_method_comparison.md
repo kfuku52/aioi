@@ -1,3 +1,7 @@
+## November 23 — A terminal FreeRate update with conditional weights
+
+On 112 inputs across 20 families, all five methods completed every input on November 23. All 560 runs were fresh. Trees, scores, metrics and native evaluation counts matched the reference. With a common 60-second wall ceiling and one worker, the family-mean wall times in seconds were 1.721 (GeneRax DL), 1.839 (GeneRax DTL), 1.142 (aioi DL), 1.214 (aioi DTL) and 3.602 (aioi DTLX). There were zero missing, partial, failed or timed-out rows. The default suite uses JC. The 10,000-tip R4 panel uses separate time or evaluation ceilings. [Verified five-method inventory and timing](validation/r4-score-trajectories-20261123/reserved-profiled-standing.json.gz)
+
 ## November 23 — Early SPR counts, repeated reconciliation solves and a donor FreeRate mixture
 
 Each study executable completed the same 112 inputs with each method and a 60-second wall ceiling on shared Apple arm64. All 1,680 rows were newly measured on November 23. The table gives family-mean wall seconds across 20 equally weighted families. Every tree, objective, accuracy measure, fitted parameter and native evaluation count matched the reference. Every method returned 112 complete results per executable, with zero missing, partial, failed or timed-out rows. The differently sized 10,000-tip trials have their own caps and denominators. [Command and cache keys, all fit timings and five-method inventory checks](validation/r4-score-trajectories-20261123/early-groups-solves-mixtures-standing.json.gz)

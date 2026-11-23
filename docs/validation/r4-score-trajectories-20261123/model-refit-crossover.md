@@ -215,3 +215,22 @@ Each of five recipients was evaluated in DNA and protein on both its submitted t
 | Recipient's own short fit on its endpoint branches | 7 | +257.7 | 9 | +581.5 |
 
 On fitted branches the entire same-source donor could gain 29,345.7 sequence units or lose 21,710.6. Both extremes are included in the table's denominator. The short recipient fit tied once on the fitted branches. The submissions use the same fitted recipient Q, and a previously trained donor has its own fitting cost. Whole-search warm-start trials and sampled candidate screening have separate resource measurements. [All 120 cells, donor and recipient identities, full models and native/IQ-TREE score inventories](freerate-donor-transfer.json.gz)
+
+## Fitting FreeRate weights in the final five evaluations of ordinary search
+
+The single-worker prototype proposed a rate change, profiled the four weights at fixed mean rate, and verified its selected model with the full likelihood. The cost limit for the terminal update was five evaluations in both arms. The six searches capped at 120 search CPU seconds all returned higher objectives with profiling than with rates alone. The three fixed-evaluation pairs isolate the effect of the model update at identical total work. Each row below is one pair. For empirical data RF is relative to the supplied tree.
+
+| Input | Early SPR groups | Budget | Objective change vs rates only | Change vs continuing search | RF, both reserved arms |
+|---|---:|---|---:|---:|---:|
+| B LG+R4/DTL | 3 | 120 CPU s | +0.62 | +1,560.19 | 8 |
+| B LG+R4/DTL | 2 | 120 CPU s | +2.34 | +1,557.63 | 28 |
+| Kew 4757 GTR+R4 | 2 | 120 CPU s | +12.91 | −423.79 | 8 |
+| TL17 LG+R4 | 2 | 120 CPU s | +29.57 | +460.80 | 0 |
+| A GTR+R4/DTL | 2 | 120 CPU s | +7.04 | +1,993.33 | 48 |
+| B GTR+R4/DTL | 3 | 120 CPU s | +17.90 | +2,145.85 | 8 |
+| B LG+R4/DTL | 3 | 160,000 evaluations | +1.46 | +2,503.45 | 8 |
+| Kew 4757 GTR+R4 | 2 | 100,000 evaluations | +6.82 | +697.20 | 8 |
+| A GTR+R4/DTL | 2 | 180,000 evaluations | +6.38 | +6,277.69 | 48 |
+| Kew 4757 GTR+R4 | 2 | 15 CPU s | −5.80 | +687.33 | 8 |
+
+All 33 budget-limited endpoints passed native and IQ-TREE fixed-state checks. The other three of 36 registered processes requested four threads on a single-worker prototype and returned unsupported. All 18 separate boundary controls returned verified native outputs. The size and direction of the 120-second differences also depend on work the primary search completed before its timer fired. [Per-process scores, models, time to baseline, resource use, controls, source changes and replay evidence](reserved-profiled-ordinary.json.gz)
