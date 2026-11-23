@@ -1,3 +1,7 @@
+## November 23 — Whole-process calibration of the first pattern-class lookup on GNU/Linux
+
+All 28 fixed-tree probes and 24 ordinary 10,000-tip inferences passed under GCC on Linux arm64. All 18 fixed-evaluation outputs agreed with production. A DNA at 554,103 evaluations used 301.05 versus 296.87 whole CPU seconds, while Kew DNA at 693,674 used 94.90 versus 96.25. The constructor improvement has mixed whole-process effects. [Full conditions, CPU-budgeted scores and external checks](validation/r4-score-trajectories-20261123/pattern-class-construction.md#whole-inference-gnulinux-calibration-of-the-first-combined-lookup)
+
 ## November 23 — Most of the independent protein-family score gain is associated with its fitted rate mixture
 
 In 16 fixed-state LG+R4 comparisons on 10,000-tip family C, replacing production's mixture with that from the early three-group fit gained 12,565.12 sequence units on production's tree and 19,048.00 on the early tree. Averaging both orders of replacement assigns 15,806.56 to FreeRate and 1,792.93 to the tree plus fitted lengths. Every cell was verified in native and IQ-TREE. [Full four-by-four likelihood table, interaction and RF](validation/r4-score-trajectories-20261123/independent-multicopy.md#crossing-fitted-branch-vectors-and-rate-mixtures-on-family-c)

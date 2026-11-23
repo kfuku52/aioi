@@ -35,3 +35,16 @@ A second 100-process comparison repeated the stock and combined lookup executabl
 | TL17, DNA | 229.60 | 98.71 | 89.80 | 96.13 | 86.08 |
 
 The combined prototype reduced construction CPU by 13–47% over the previous combined lookup on the eight large inputs. The wider table covered 4,703–6,241 of the 9,999 protein joins. The sparse array covered 3,747–5,185 more. An untimed diagnostic counted actual eligible joins and reproduced the same full representation. Five joins on the 4,104-pattern fixture exercised the hash-map fallback. Fresh matched-work and search-CPU inference measurements were registered on macOS and Linux. Their cost includes branch optimization, reconciliation and tree search. [All second-panel runs, scope limits, diagnostic coverage and candidate source](pattern-class-joins.json.gz)
+
+## Whole-inference GNU/Linux calibration of the first combined lookup
+
+The first combined candidate used the direct tip lookup, a dense child-pair table bounded by the pattern count and direct labels for a unique child. On GNU/Linux arm64, all 28 fixed-tree model-probe processes reproduced the parent's fitted scores, trial scores and derivatives. All 24 ordinary 10,000-tip inference processes returned verified endpoints. The 18 matched-evaluation runs covered seven conditions. Within each condition, all compared binaries produced the same tree, parameters, likelihood, reconciliation and counted work. Native and IQ-TREE independently verified the returned sequence scores on all 24 rows.
+
+| Fixed work | Workers | Production whole CPU s | Candidate whole CPU s |
+|---|---:|---:|---:|
+| A DNA, 554,103 evaluations | 4 | 301.05 | 296.87 |
+| B DNA, 180,000 evaluations, two runs each | 4 | 70.49 / 69.50 | 70.32 / 70.95 |
+| Kew 4757 DNA, 693,674 evaluations | 1 | 94.90 | 96.25 |
+| B protein, 1,200 evaluations | 4 | 63.10 | 61.51 |
+
+Under 120 search CPU seconds, joint score on B DNA and sequence score on Kew DNA agreed between binaries. TL17 DNA gained 1.46 sequence units. The input-construction microbenchmark showed a consistent reduction, while whole-inference CPU changes on these GNU/Linux conditions were small and mixed. At 25 Kew DNA evaluations under a 6 GiB explicit limit, where the optimized workspace is disabled, the processes took 2.42 and 3.54 CPU seconds. This separate control also shows the variance of short shared-host timings. The wider dense/sparse candidate has its own registered suite. [All 28 probes, 24 inferences, exact inputs, independent scorer receipts, memory and timings](pattern-class-gnu-inference.json.gz)
