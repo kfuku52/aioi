@@ -176,3 +176,16 @@ At a ceiling of ten likelihood evaluations, interpolating the second step matche
 | Kew TL17, GTR | 0.00 | 0.00 | 0.00 |
 
 At a ceiling of 15, interpolation after the initial rate batch beat the best preset on eight states, tied on two and lost on two. On A protein its gain was 1,797.12 compared with 2,264.90 for repeated rates. Across the 12 states the second-step interpolation consumed 120 evaluations and 63.96 fitting CPU seconds at the ten-trial cap. The repeated-rates control used 95 and 59.29, and the joint control used 120 and 63.94. These measurements apply to fixed trees and branch lengths. Several states come from the same family. All 135 fits, including 15 boundary and cap controls, passed native and IQ-TREE checks. Of the 135 score pairs, 84 were fresh and 51 reused verified identical inputs and outputs. [All twelve states, both caps, actual work, sources and independent replays](terminal-step-interpolation.json.gz)
+
+## Terminal interpolation in full 120-second searches
+
+At the same 120-search-CPU-second ceiling, all three schedules reserving time for ten FreeRate trials finished below uninterrupted search on multicopy B protein and empirical Kew 4757 DNA. The best fixed-tree ten-evaluation result above used interpolation after five rate-only trials. In ordinary search that method gained 1,683.20 on its handoff state on B and 2,739.25 on Kew, but finished 562.97 and 663.02 below uninterrupted search. B used LG+R4/DTL and all-edge rooting. Kew used sequence-only GTR+R4 and fixed rooting. Each arm ran once on one worker.
+
+| Method | B joint | B RF to truth | B search CPU s | Kew sequence | Kew search CPU s |
+|---|---:|---:|---:|---:|---:|
+| Uninterrupted search | −1,309,261.15 | 66 | 120.75 | −753,858.78 | 120.06 |
+| Two adaptive rate steps | −1,309,818.70 | 66 | 115.48 | −754,590.69 | 106.19 |
+| Interpolate second step | −1,309,824.12 | 66 | 116.81 | −754,521.80 | 106.08 |
+| Interpolate both steps | −1,320,198.48 | 120 | 116.86 | −754,592.08 | 106.17 |
+
+On B, the first three arms reached the historical 899a80c8 endpoint at 101.49, 99.46 and 103.09 search CPU seconds. The fourth arm handed off before accepting an SPR and remained 185.69 below that target. Topology selection preceded its terminal interpolation, so this one timed observation cannot attribute its lost SPR to the interpolation rule. The imposed reservation was 15 seconds. On Kew every arm held the same topology, and all three short fits returned with about 14 seconds of the original allowance unused. All eight final states passed independent sequence rescoring and native final verification. These are the first eight of 36 registered full inferences. [Measured crossings, all pairwise RF distances, RAM, wall time and terminal states](terminal-interpolation-ordinary.json.gz)

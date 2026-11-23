@@ -1,3 +1,7 @@
+## November 23 — Realized cost of reserving ten final model evaluations
+
+In full 120-search-CPU-second runs, interpolation in the second FreeRate step finished 562.97 joint units below uninterrupted search on B LG+R4/DTL and 663.02 sequence units below it on Kew 4757 GTR+R4. Kew used only 106.08 of its 120 search CPU seconds. All eight returned states passed native and IQ-TREE checks. [Fit CPU, target crossings, RF and budget boundaries](validation/r4-score-trajectories-20261123/model-refit-crossover.md#terminal-interpolation-in-full-120-second-searches)
+
 ## November 23 — Matching branch lengths isolates an early SPR topology gain on family C
 
 The two 10,000-tip protein trees shared 19,953 edges and differed by 44 internal splits on each side. With identical lengths on shared edges and 0.1 on each different edge, the early tree gained 283.03–908.74 sequence log units across both fitted LG+R4 mixtures and both sources of shared lengths. All 20 protein cells passed native and IQ-TREE checks. [Conditional contrasts, RF and original fitted lengths](validation/r4-score-trajectories-20261123/independent-multicopy.md#comparing-the-two-protein-topologies-at-matched-branch-lengths)
