@@ -1,3 +1,7 @@
+## November 23 — 21:00 JST campaign close
+
+The full 10,000-tip R4 campaign compared production elapsed time to matching scores, repeated original and current searches from the same displaced tree, and independently rescored the IQ-TREE and GeneRax checkpoints. The closing report includes per-platform gains and slowdowns, complete worker and accuracy controls, qualified standard-suite counts, and the state of all four external searches at the deadline. [Campaign results and external stopping state](validation/r4-score-trajectories-20261123/campaign-close.md)
+
 ## November 23 — adaptive rate accuracy confirmed at exactly equal work
 
 The full multicopy LG+R4 follow-up improved the joint score by 14,626.234 at exactly 539,253 evaluations in both one-worker arms. The entire tree and branch lengths were identical, and both terminal states passed independent likelihood replay. Separate held-out inputs include small losses, so this is a data-specific experimental result. [Equal-work evidence](validation/r4-score-trajectories-20261123/model-refit-crossover.md#end-to-end-effect-of-adapting-freerate-steps-after-the-first-branch-sweep)
