@@ -1,3 +1,7 @@
+## November 23 — adaptive rate accuracy confirmed at exactly equal work
+
+The full multicopy LG+R4 follow-up improved the joint score by 14,626.234 at exactly 539,253 evaluations in both one-worker arms. The entire tree and branch lengths were identical, and both terminal states passed independent likelihood replay. Separate held-out inputs include small losses, so this is a data-specific experimental result. [Equal-work evidence](validation/r4-score-trajectories-20261123/model-refit-crossover.md#end-to-end-effect-of-adapting-freerate-steps-after-the-first-branch-sweep)
+
 ## November 23 — completed 10,000-tip adaptive FreeRate search trial
 
 All 24 ordinary trial outputs passed independent rescoring. At 120 aggregate search CPU seconds the full multicopy LG+R4 replacement gained 14,628.36 joint log units on an identical fitted tree and full empirical TL17 gained 57.03. Matched-work results for short empirical GTR+R4 and full multicopy B protein showed small losses. The adaptive step remains experimental. [Data-specific results, budgets, CPU and elapsed traces](validation/r4-score-trajectories-20261123/model-refit-crossover.md#end-to-end-effect-of-adapting-freerate-steps-after-the-first-branch-sweep)
