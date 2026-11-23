@@ -42,3 +42,18 @@ Each topology was also subjected to two pre-specified IQ-TREE continuations on t
 | aioi 300-second tree, IQ-TREE model-only start | +28.2522 | −0.0179 | −5,202,036.4734 | 25.09 / 56.81 |
 
 The best verified sequence score across these two paths on the aioi topology exceeded the corresponding GeneRax checkpoint score by 1,355.91 units. Matching the initialization protocol gave differences of 1,356.69 from the original models and 1,353.92 from the IQ-TREE model-only starts. Both measurements include additional IQ-TREE optimization on a specified topology. The ordinary IQ-TREE and GeneRax topology searches had separate stopping rules and were still in progress. [Eight optimization receipts, original and returned models, edge and score checks](iq-warm-continuations.json.gz)
+
+## Current production versus the ordinary GeneRax DNA and protein checkpoints
+
+The adopted aioi release (`34ff7fd`) started from the original gene tree on each 10,000-tip, 1,000-species alignment. Its four-thread joint DTL fits ran for 255.04 elapsed seconds on DNA and 211.65 seconds on protein under a 300-second search CPU ceiling. GeneRax 2.1.3 had saved a DNA checkpoint at SPR radius 3 and a protein checkpoint at radius 1. Both default searches were still running. We rescored each program's tree, branch lengths and model on the same original alignment, species tree and mapping. For the joint comparison we used the supplied 5,000-tip root split at its original fractional position and the same duplication, transfer and loss propensities of 0.1, 0.1 and 0.2.
+
+| Model | Tree and model source | Sequence log L | Common reconciliation log L | Common joint score | RF to generating tree |
+|---|---|---:|---:|---:|---:|
+| GTR+R4, 768 sites | GeneRax radius 3 | −5,203,390.850 | −43,332.752 | −5,246,723.602 | 44 |
+| GTR+R4, 768 sites | Aioi production | −5,202,034.167 | −43,317.469 | −5,245,351.636 | 0 |
+| LG+R4, 256 sites | GeneRax radius 1 | −2,913,096.316 | −43,333.570 | −2,956,429.886 | 44 |
+| LG+R4, 256 sites | Aioi production | −2,908,022.560 | −43,317.469 | −2,951,340.029 | 0 |
+
+Aioi's full-data sequence scores were higher by 1,356.68 and 5,073.76. Its common joint scores were higher by 1,371.97 and 5,089.86. We also crossed the two parameter vectors with both sets of branches. On DNA the GeneRax parameters favored their own tree and lengths by 2,613.98 log units, while the aioi parameters favored their own tree and lengths by 4,992.81. This interaction limits any attribution of the DNA endpoint difference to tree topology alone.
+
+All eight tree/model combinations passed independent native and IQ-TREE sequence scoring and a fixed common-root DTL evaluation. The largest cross-engine sequence difference was below 0.000040. Root conversion preserved all 19,997 unrooted edges on each tree. Both programs' mappings agreed on all 10,000 gene/species pairs after parsing their respective formats. These comparisons use a common reconciliation likelihood and its stated rates. GeneRax's internal scores, rates, wall time and stopping rules are recorded separately. [Frozen GeneRax checkpoints, ordinary aioi fits, root-preserving trees, eight state combinations and 24 successful scoring receipts](generax-current-full.json.gz)

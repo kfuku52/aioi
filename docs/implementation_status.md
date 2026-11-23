@@ -1,3 +1,7 @@
+## November 23 — full-length ordinary production versus GeneRax checkpoints
+
+For 10,000 tips and 1,000 species under a common DTL root and common propensities, the adopted four-thread joint searches scored +1,371.97 on GTR+R4 and +5,089.86 on LG+R4 against GeneRax's radius-3 DNA and radius-1 protein checkpoints. The sequence components gained +1,356.68 and +5,073.76. Aioi recovered the generating unrooted topology in both cases. GeneRax's checkpoints were each 44 RF splits away and both searches were unfinished. [All 24 fixed-score evaluations, topology and continuous-parameter crossovers](validation/r4-score-trajectories-20261123/generax-checkpoints.md#current-production-versus-the-ordinary-generax-dna-and-protein-checkpoints)
+
 ## November 23 — ordinary four-thread searches versus full IQ-TREE checkpoints
 
 The adopted production release completed four verified 10,000-tip native searches using a 300-second search CPU ceiling and the same original alignment/start as ordinary IQ-TREE. Whole elapsed times were 211.65–281.44 seconds. Aioi sequence-only minus IQ-TREE checkpoint was +424.84 GTR and +2,969.22 LG. With joint DTL the corresponding sequence gains were +1,718.56 and +4,182.79. Only the joint fits recovered both generating topologies. The two IQ-TREE runs were unfinished. [Elapsed times to the checkpoint, RF, stopped fits and fixed-state verification](validation/r4-score-trajectories-20261123/iqtree-default-checkpoints.md#ordinary-production-searches-from-the-shared-starting-tree)
