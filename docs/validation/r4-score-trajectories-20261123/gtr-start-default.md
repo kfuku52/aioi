@@ -107,3 +107,21 @@ On two 10,000-tip GTR+R4 endpoints, we substituted the IQ-TREE 3.1.4 fitted freq
 The Kew fit used 33,175 branch updates, evaluated zero topology candidates and finished with four weights of 0.25. Substituting the R4 rates alone gained 2,734.14. Substituting frequencies alone lost 1,262.76, exchangeabilities alone lost 1,519.77, and the two together gained 1,016.52. On B, substituting the rates alone lost 1.45 and the weights alone lost 5.42, while substituting both gained 5.02. These conditional effects make a case for testing joint model proposals early and accepting them against the full-data likelihood.
 
 Refitting one global branch multiplier preserved the ranking of the four whole-Q / whole-R4 combinations on both endpoints. Eight evaluations reproduced their order from 41–51 evaluations with a wider search, with a worst loss of 0.879 on Kew. Only the common scale was refitted. This interim archive covers two of the six enrolled model-only refits. Each endpoint uses its own alignment, branches and budget. [Scores, timings, model mixtures, branch-scale traces and independent replays](iq-model-blocks-dna.json.gz)
+
+## Joint frequency and exchangeability updates on fixed branches
+
+The prototype estimated derivatives of each observed site pattern on the current tree and used their outer products with a 5% ridge to choose a trial direction. It adjusted three equilibrium-frequency log ratios, five exchangeability log ratios, or all eight. Each arm increased the full score or retained its starting model. The runs used the actual fitted GTR+R4 model, with the FreeRate categories and tree branches held fixed.
+
+Each pair shows the stock optimizer followed by the prototype at the same evaluation ceiling. Scores are gains in sequence log likelihood from the same start. The last column gives whole-process CPU for the 21-evaluation comparison. Each timing is from one process per arm on a shared host.
+
+| Fixed state | Frequency, 11 evaluations | Exchangeabilities, 15 | Joint, 21 | CPU s, stock / joint |
+|---|---:|---:|---:|---:|
+| Kew-GTR | +0.57 / +18.26 | +0.57 / +16.33 | +11.21 / +59.81 | 3.01 / 2.25 |
+| B-GTR | +2.61 / +219.99 | +2.61 / +421.64 | +2.61 / +448.14 | 4.34 / 3.74 |
+| TL17-GTR | +0.00 / +0.00 | +0.00 / +0.00 | +0.00 / +0.00 | 2.79 / 2.14 |
+| B600-GTR | +0.09 / +0.09 | +0.09 / +0.86 | +0.57 / +0.91 | 4.47 / 3.63 |
+| A-GTR | +0.51 / +77.56 | +1.26 / +303.35 | +1.26 / +350.86 | 4.65 / 3.61 |
+| Kew-IQ | +0.00 / +0.00 | +0.00 / +0.00 | +0.01 / +0.01 | 2.97 / 2.89 |
+| Kew-after-R4 | +0.84 / +15.11 | +0.84 / +23.28 | +0.84 / +71.42 | 3.42 / 2.21 |
+
+The two registered numerical step sizes changed the joint gain by at most 1.34e-05 log units. All 49 successful fits were checked independently. IQ-TREE and aioi each replayed 38 distinct fitted states, with maximum absolute discrepancies of 0.000048 and 9.3e-10, respectively. The first stock driver rejected the fitted-start argument in 21 invocations. All 21 were rerun using the verified stock driver. This experiment measures a model update on fixed branches. Ordinary search also spends part of the same budget on branch lengths and topology. [Inputs, rejected invocations, corrected fits, source and all external scores](gtr-site-updates.json.gz)
