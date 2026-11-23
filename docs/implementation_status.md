@@ -1,3 +1,7 @@
+## November 23 — Ordinary LG+R4/DTL controls on held-out 10,000-tip family C
+
+At the 120-second, one-worker search CPU ceiling the adopted 831dae40 build improved over 899a80c8 by 11,566.81 joint log units and reduced unrooted RF to simulated truth from 114 to 76. It reached the historical endpoint at 97.97 search CPU seconds. Whole-process CPU was 149.70 versus 141.63 seconds and peak RSS 4.33 versus 2.10 GiB. These are two verified fits out of 24 registered, one per binary, on a new family with 1,000 species. [Comparable model, branches, CPU, resource use and fixed-state replays](validation/r4-score-trajectories-20261123/independent-multicopy.md#third-independently-generated-family-at-120-cpu-seconds)
+
 ## November 23 — Source of the early rate-step loss on 10,000-tip multicopy B DNA
 
 Under the 120-second, four-worker GTR+R4/DTL schedule all six unrooted topologies on B matched. After adjusting the common branch scale on both returned trees, the fitted early FreeRate mixture accounted for losses of 39,576.83 and 39,471.54 sequence log units. The GTR nucleotide blocks accounted for 26.14 and 26.02. Every returned and crossed state passed native and IQ-TREE checks. Results are scoped to these fitted models, family and budget. [Reciprocal branch/model swaps, conditional contributions and all tested scales](validation/r4-score-trajectories-20261123/free-rate-stencil.md#why-the-early-rate-step-lost-39132-joint-units-on-multicopy-b-dna)

@@ -68,3 +68,14 @@ This macOS comparison used the same 10,000 gene copies mapped to 1,000 species a
 At 120 search CPU seconds the third early move reduced RF from 28 to 8 with both models. Compared with two moves, the three-move GTR fit changed the joint log likelihood by -2,579.44, including -2,593.80 in the sequence term and +14.35 in reconciliation. The corresponding LG differences were -478.51, -492.87 and +14.35. At 15 seconds the third move improved both RF and the joint criterion under both models. RF is measured against known simulated truth. The joint objective also depends on the fitted branch lengths and model parameters at the stopping time. Both alphabets share this family’s three deliberately perturbed clades, so their RF results describe the same starting topology.
 
 The GTR two- and three-move trees had 10,648,229,535 and 61,770,960 discordant quartets, respectively, out of 416,416,712,497,500. The LG two- and three-move trees had 10,602,108,276 and 15,649,701 discordant quartets, respectively, out of 416,416,712,497,500. These exact counts use the same reference and tip set for all arms. [All fitted states, exact quartet counts, scores, historical crossings, time and memory](independent-topology-work.json.gz)
+
+## Third independently generated family at 120 CPU seconds
+
+Family C was registered before inference. Its 10,000 gene tips map to 1,000 species, and its starting gene tree is 114 unrooted RF splits from the known truth. The two LG+R4/DTL ordinary controls used the same 256-site alignment, supplied tree, all-root search, seed and one worker. Both programs exhausted the 120-second search CPU allowance. All ten registered input hashes across DNA and protein matched an independent regeneration.
+
+| Executable | Sequence log L | DTL log L | Joint score | RF to truth | Counted evaluations | Search CPU s | Whole CPU s | Wall s | Peak GiB |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Historical 899a80c8 | −1,265,224.98 | −36,359.97 | −1,301,584.96 | 114 | 539,166 | 120.86 | 149.70 | 707.50 | 4.33 |
+| Adopted 831dae40 | −1,264,145.05 | −25,873.09 | −1,290,018.15 | 76 | 539,200 | 120.57 | 141.63 | 561.72 | 2.10 |
+
+The adopted build gained 11,566.81 joint log units. Its first improving topology change, at 97.97 search CPU seconds, also reached the historical terminal score. The historical fit retained the input topology. Fixed-state native and IQ-TREE checks verified both terminal sequence scores, and the independent native DTL check passed for each. This is one execution per binary on a shared host and the first two of 24 registered fits. Each comparison includes the accumulated changes from 899a80c8 to 831dae40. [Prospective suite, input and executable fingerprints, scientific outputs and recorded time to the historical score](third-family-baselines.json.gz)
