@@ -1,3 +1,7 @@
+## November 23 — Independent short-pattern checks on Linux arm64
+
+Two equal-work 10,000-tip Linux pairs returned exactly matching models and trees. CPU fell 233.96 → 185.12 seconds for one-worker GTR+R4/DTL and 336.31 → 177.33 seconds for four-worker empirical LG+R4. All twenty fixed-model probes passed independent scoring, and the candidate passed all 103 tests in this Linux configuration. A macOS reverse-order repeat confirmed mean CPU 125.54 → 63.71 seconds on multicopy C. The full Linux five-method qualification is still running. Its independent auditor now checks GNU time's KiB peak RSS against the recorded byte count. [Benchmarks and independent checks](validation/r4-score-trajectories-20261123/terminal-site-sampling.md#short-pattern-qualification-on-linux-arm64-and-an-independent-macos-repeat)
+
 ## November 23 — Repeated cut sets in early SPR candidate generation
 
 Reusing exact nearest-outside-tip searches on 10,000-tip alignments gave identical candidate order, stem lengths and deterministic moves in all ten benchmark conditions. Proposal-generation CPU over five inputs per alphabet fell 4.08 → 0.82 seconds for DNA and 1.45 → 0.41 for proteins. These figures measure the proposal stage of the experimental early search. [All 34 processes and the scope of the comparison](validation/r4-score-trajectories-20261123/independent-multicopy.md#reusing-nearest-tip-distances-as-the-topology-changes)

@@ -51,10 +51,22 @@ def main():
             if field != 'status':
                 assert r[field] == value, (r['key'], field)
         checks['complete_cache_inventories'] += 1
-        err = (folder / 'stderr.log').read_text()
-        rss = re.search(r'([0-9]+)\s+maximum resident set size', err)
-        assert rss is not None and int(rss[1]) == r['process_peak_rss_bytes']
-        checks['exact_process_peak_rss'] += 1
+        if proto['host']['platform'].startswith('Linux-'):
+            stats = (folder / 'resource.time').read_text()
+            rss = re.search(r'^\s*Maximum resident set size \(kbytes\):\s*(\d+)\s*$', stats, re.MULTILINE)
+            peak_bytes = int(rss[1]) * 1024 if rss else None
+        else:
+            err = (folder / 'stderr.log').read_text()
+            rss = re.search(r'([0-9]+)\s+maximum resident set size', err)
+            peak_bytes = int(rss[1]) if rss else None
+        if peak_bytes is None:
+            # Killing the Linux process group at its deadline can interrupt GNU time's report.
+            assert proto['host']['platform'].startswith('Linux-') and entry['measurement']['status'] == 'timeout'
+            assert r['resource_fallback'] and r['process_peak_rss_bytes'] is None
+            checks['timeout_without_peak_rss'] += 1
+        else:
+            assert peak_bytes == r['process_peak_rss_bytes']
+            checks['exact_process_peak_rss'] += 1
         args = f.read(folder / 'command.json')
         expected = f.command(d, r['method'], Path(engine['path']), cfg, folder)
         if entry['provenance']['kind'] in ['historical-import', 'verified-cache-import']:
