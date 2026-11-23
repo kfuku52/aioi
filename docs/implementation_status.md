@@ -1,3 +1,7 @@
+## November 23 — Faster construction of subtree site classes on eight 10,000-tip alignments
+
+Bounded lookups for tip observations and child-class pairs, with direct assignment for unique children, reduced median construction CPU from 90–156 to 57–89 ms on four protein inputs and from 223–250 to 97–131 ms on their DNA alignments. All 100 measured processes reproduced the complete stock class representation. This measures fixed-tree model workspace setup. Linux and macOS inference calibrations were registered separately. [All five implementations, per-input times and exact-output checks](validation/r4-score-trajectories-20261123/pattern-class-construction.md)
+
 ## November 23 — Sampling sites to fit FreeRate on six 10,000-tip endpoints
 
 At five evaluations, both quarter-site samples improved multicopy B LG+R4 by 755 full-alignment log units in 3.71–3.74 fit CPU seconds, versus 742 in 5.17 seconds using all sites. On Kew 4471 LG+R4 they retained 18–30 of the full update's 90-unit gain. On TL17 the two subsets placed above and below the full-site score. All 30 reported configurations passed fixed-state native and IQ-TREE scoring. Twenty additional workspace-lifetime controls preserved the fitted result in every run, with mixed peak RSS changes. [Scores, subset seeds, failure recovery and memory](validation/r4-score-trajectories-20261123/terminal-site-sampling.md)
