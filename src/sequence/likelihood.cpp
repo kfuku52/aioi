@@ -27,6 +27,12 @@
 #include <immintrin.h>
 #endif
 
+#if defined(__aarch64__) && defined(__apple_build_version__) && __clang_major__ == 21 && defined(NDEBUG) && defined(__OPTIMIZE__)
+#define AIOI_APPLE_ARM64_CLANG21_RELEASE 1
+#else
+#define AIOI_APPLE_ARM64_CLANG21_RELEASE 0
+#endif
+
 namespace aioi {
 namespace {
 // A second scale buffer keeps long sums of BEAGLE's per-node log factors
@@ -43,7 +49,7 @@ constexpr bool native_fixed_rows=false;
 #endif
 // Vectorize independent output states. Every state retains the original
 // ascending input-state sum, normalization and log-scale addition order.
-#if defined(__aarch64__) && defined(__apple_build_version__) && __clang_major__ == 21 && defined(NDEBUG) && defined(__OPTIMIZE__)
+#if AIOI_APPLE_ARM64_CLANG21_RELEASE
 constexpr bool ordered_arm_protein = true;
 #else
 constexpr bool ordered_arm_protein = false;
@@ -1123,7 +1129,7 @@ struct SequenceLikelihood::Impl {
             // children, including rows copied from a site representative.
             // Expanded tips also overwrite every state, with zero log scales.
             if(node.leaf()) std::fill(scales.begin(),scales.end(),0.0);
-#if defined(__aarch64__) && defined(__apple_build_version__) && __clang_major__ == 21 && defined(NDEBUG) && defined(__OPTIMIZE__)
+#if AIOI_APPLE_ARM64_CLANG21_RELEASE
             // Leave the observed two-tip shortcut in charge of cherries.
             if(shared_root && substitution.free_rate && substitution.states==20 &&
                !MemoryBudget::current() && node.children.size()==2 &&
@@ -1483,6 +1489,22 @@ struct SequenceLikelihood::FixedModelFit::Workspace {
     };
     detail::FixedModelPatternClasses classes;
     std::vector<Buffer> buffers;
+#if AIOI_APPLE_ARM64_CLANG21_RELEASE
+    std::vector<double> projected_dna;
+
+    static void project_dna_classes(double* output, const Buffer& input, std::size_t count,
+                                    bool tip, std::size_t category, const std::array<double, 16>& matrix) {
+        const auto transposed = transpose_native<4>(matrix.data());
+        for (std::size_t row = 0; row < count; ++row) {
+            const double* partial = input.partials.data() + 4 * (tip ? row : 4 * row + category);
+            std::array<double, 4> projected{};
+            for (std::size_t state = 0; state < 4; ++state)
+                for (std::size_t parent = 0; parent < 4; ++parent)
+                    projected[parent] += transposed[4 * state + parent] * partial[state];
+            std::copy(projected.begin(), projected.end(), output + 4 * row);
+        }
+    }
+#endif
 
     Workspace(const Tree& tree, const Impl& kernel)
         : classes(tree, kernel.patterns, kernel.taxa), buffers(classes.slot_sizes.size()) {
@@ -1522,6 +1544,32 @@ struct SequenceLikelihood::FixedModelFit::Workspace {
                     const auto rate = model.rates[cat];
                     kernel.copy_transition(tree.nodes[left].length.value_or(.1) * rate, left_matrix);
                     kernel.copy_transition(tree.nodes[right].length.value_or(.1) * rate, right_matrix);
+#if AIOI_APPLE_ARM64_CLANG21_RELEASE
+                    if constexpr (States == 4) {
+                        const auto& left_classes = classes.nodes[left];
+                        const auto& right_classes = classes.nodes[right];
+                        const bool left_tip = tree.nodes[left].leaf(), right_tip = tree.nodes[right].leaf();
+                        const auto left_rows = left_tip ? left_classes.masks.size() : left_classes.children.size();
+                        const auto right_rows = right_tip ? right_classes.masks.size() : right_classes.children.size();
+                        const auto child_rows = left_rows + right_rows, parent_rows = entry.children.size();
+                        constexpr auto max_rows = (2 * 1024 * 1024) / (4 * sizeof(double));
+                        // Reusing projections pays off when parent pairs share sufficiently many child classes.
+                        if (rate != 0 && parent_rows >= 8 && child_rows <= parent_rows + parent_rows / 2 &&
+                            child_rows <= max_rows) {
+                            projected_dna.resize(4 * child_rows);
+                            double* left_projected = projected_dna.data();
+                            double* right_projected = left_projected + 4 * left_rows;
+                            project_dna_classes(left_projected, a, left_rows, left_tip, cat, left_matrix);
+                            project_dna_classes(right_projected, b, right_rows, right_tip, cat, right_matrix);
+                            // The projected buffers hold one vector per class. Scales still have four categories.
+                            native_inside_class_rows<4, false, true>(
+                                dst.partials.data(), dst.scales.data(), left_projected, a.scales.data(),
+                                right_projected, b.scales.data(), left_matrix.data(), right_matrix.data(),
+                                parent_rows, 4, cat, true, nullptr, true, true, entry.children.data());
+                            continue;
+                        }
+                    }
+#endif
                     native_inside_class_rows<States, States == 20 && ordered_arm_protein, true>(
                         dst.partials.data(), dst.scales.data(), a.partials.data(), a.scales.data(),
                         b.partials.data(), b.scales.data(), left_matrix.data(), right_matrix.data(),

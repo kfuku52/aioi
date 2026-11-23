@@ -1,3 +1,7 @@
+## November 23 — Reusing DNA child-class projections in the working checkout
+
+The release executable completed 560 fresh runs on 112 inputs across 20 equally weighted families. GeneRax DL, GeneRax DTL, aioi DL, aioi DTL and aioi DTLX each returned 112 successes with zero failures, timeouts, partial or missing results. Their family-mean wall times were 2.833, 2.619, 2.377, 2.381 and 7.411 seconds, respectively, with one worker and a common 60-second wall ceiling. All scientific fields, trees and native evaluation counts matched the reference. This JC regression suite and the separate 10,000-tip GTR speed measurements ran on a shared Apple arm64 host. [Executables, run keys, output inventory and times for all five methods](validation/r4-score-trajectories-20261123/checkout-dna-class-standing.json.gz)
+
 ## November 23 — A terminal FreeRate update with conditional weights
 
 On 112 inputs across 20 families, all five methods completed every input on November 23. All 560 runs were fresh. Trees, scores, metrics and native evaluation counts matched the reference. With a common 60-second wall ceiling and one worker, the family-mean wall times in seconds were 1.721 (GeneRax DL), 1.839 (GeneRax DTL), 1.142 (aioi DL), 1.214 (aioi DTL) and 3.602 (aioi DTLX). There were zero missing, partial, failed or timed-out rows. The default suite uses JC. The 10,000-tip R4 panel uses separate time or evaluation ceilings. [Verified five-method inventory and timing](validation/r4-score-trajectories-20261123/reserved-profiled-standing.json.gz)

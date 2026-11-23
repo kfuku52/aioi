@@ -217,3 +217,16 @@ All 20 registered 10,000-tip inferences returned independently verified endpoint
 The performance effect was dataset-dependent. Mean whole CPU fell by 10.30% on A, where the search reached the repeated fixed-tree GTR model fits. In the two 120-search-CPU-second conditions, B GTR gained 2,440.16 joint units at RF 66 and Kew 4757 lost 43.74 sequence units at RF 0 to the supplied topology. These are single pairs at a CPU boundary. All 20 endpoints passed fresh or exact-inventory-reused aioi and IQ-TREE fixed-state checks.
 
 The formatted working-checkout implementation produced a byte-identical compiled likelihood object to the calibrated executable. AppleClang Release and Debug each matched their intended reference preprocessing tokens, and the inactive GCC 13 arm64 release translation unit matched the baseline after preprocessing. The actual working-checkout executable has a distinct hash and its own ordinary, held-out C and five-method comparisons. [Fully registered process timings, independent scores, build identities, preprocessor evidence and 107 study CTests](apple-class-full-calibration.json.gz)
+
+## Adoption in native GTR+R4 model fitting
+
+On optimized AppleClang 21 arm64 builds, the fixed-tree GTR+R4 fitter now computes each eligible child's transition projection once per distinct child pattern and rate category. Parent patterns reuse those projections. The fitter selects internal nodes with at least eight parent classes and at most 1.5 child classes per parent class across both children. It requests at most 2 MiB of projection rows per node. The state summation order and category-specific normalization are identical to the original calculation.
+
+The first two matched-work pairs on the working release executable were as follows. These are whole-process times and peak RSS, including final verification. Each arm was run once per input in this snapshot, candidate first. Wall times reflect concurrent machine load.
+
+| 10,000-tip GTR+R4/DTL input | Workers | Evaluations | Joint log L, both | RF, both | CPU s, previous → new | Wall s, previous → new | GiB, previous → new |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| A | 4 | 554,103 | −2,742,555.25 | 66 | 216.08 → 191.90 | 1,193.76 → 1,065.25 | 1.55 → 1.30 |
+| C, independent family | 1 | 529,497 | −2,912,074.33 | 76 | 144.27 → 128.12 | 841.88 → 709.09 | 1.54 → 1.41 |
+
+Whole CPU fell 11.19% on A and 11.20% on C. Within each pair the output tree hashes, scores, fitted parameters, reconciliation, search records and work counters agreed exactly. All four fits passed native and IQ-TREE fixed-state scoring. These are four verified fits of 16 enrolled on the checkout. Reverse-order repeats and additional GTR and LG controls were outstanding at adoption. The preceding 20-fit study used a byte-identical compiled likelihood object. All 107 checkout CTests passed, and all 560 fresh standing five-method results matched the reference. [Checkout measurements, build identity, verification and registration](checkout-dna-class-adoption.json.gz) · [Five-method comparison](checkout-dna-class-standing.json.gz)

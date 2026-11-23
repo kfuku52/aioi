@@ -1,3 +1,7 @@
+## November 23 — Native 10,000-tip GTR+R4 projection reuse
+
+The release fitter now reuses DNA child-class projections on eligible AppleClang 21 arm64 nodes. At matched evaluations the first checkout pairs reduced whole CPU from 216.08 to 191.90 seconds on A (four threads) and from 144.27 to 128.12 on independent C (one thread), with identical trees, scores, fitted parameters and work counters in both pairs. All four endpoints passed fixed-state aioi and IQ-TREE checks. Four of 16 checkout fits were available at adoption. The preceding qualification completed 20 fits, including empirical and LG controls with dataset-dependent timings. All 107 CTests and 560 fresh common five-method runs passed. [Performance, compiler scope and pending repetitions](validation/r4-score-trajectories-20261123/dna-projection.md#adoption-in-native-gtrr4-model-fitting)
+
 ## November 23 — Profiling FreeRate weights during ordinary 10,000-tip searches
 
 Reserving five evaluations for rates and weights instead of rates alone gained 1.46–6.82 log units across the three matched-evaluation GTR/LG searches. Six 120-search-CPU-second pairs improved by 0.62–29.57, and a 15-second Kew pair lost 5.80. Native and IQ-TREE checks passed for all 33 fitted states. Three four-thread requests returned unsupported in this single-worker prototype. The standing five-method benchmark completed 560/560 fresh runs. [Ordinary search comparisons and controls](validation/r4-score-trajectories-20261123/model-refit-crossover.md#fitting-freerate-weights-in-the-final-five-evaluations-of-ordinary-search)
