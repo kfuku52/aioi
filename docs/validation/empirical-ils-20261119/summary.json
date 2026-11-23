@@ -1,0 +1,272 @@
+{
+  "strata": {
+    "positive/normal/DTL": {
+      "n": 58,
+      "T2": 25,
+      "focal_T2": 0,
+      "X": 0,
+      "strict_X": 0,
+      "marker_rooted": 0,
+      "marker_unrooted": 22
+    },
+    "positive/normal/DTLX": {
+      "n": 58,
+      "T2": 0,
+      "focal_T2": 0,
+      "X": 25,
+      "strict_X": 22,
+      "marker_rooted": 22,
+      "marker_unrooted": 22
+    },
+    "positive/fixed/DTL": {
+      "n": 58,
+      "T2": 58,
+      "focal_T2": 58,
+      "X": 0,
+      "strict_X": 0,
+      "marker_rooted": 58,
+      "marker_unrooted": 58
+    },
+    "positive/fixed/DTLX": {
+      "n": 58,
+      "T2": 0,
+      "focal_T2": 0,
+      "X": 58,
+      "strict_X": 58,
+      "marker_rooted": 58,
+      "marker_unrooted": 58
+    },
+    "PCR/normal/DTL": {
+      "n": 17,
+      "T2": 8,
+      "focal_T2": 0,
+      "X": 0,
+      "strict_X": 0,
+      "marker_rooted": 0,
+      "marker_unrooted": 7
+    },
+    "PCR/normal/DTLX": {
+      "n": 17,
+      "T2": 0,
+      "focal_T2": 0,
+      "X": 8,
+      "strict_X": 7,
+      "marker_rooted": 7,
+      "marker_unrooted": 7
+    },
+    "PCR/fixed/DTL": {
+      "n": 17,
+      "T2": 17,
+      "focal_T2": 17,
+      "X": 0,
+      "strict_X": 0,
+      "marker_rooted": 17,
+      "marker_unrooted": 17
+    },
+    "PCR/fixed/DTLX": {
+      "n": 17,
+      "T2": 0,
+      "focal_T2": 0,
+      "X": 17,
+      "strict_X": 17,
+      "marker_rooted": 17,
+      "marker_unrooted": 17
+    },
+    "HG_BCO/normal/DTL": {
+      "n": 26,
+      "T2": 13,
+      "focal_T2": 0,
+      "X": 0,
+      "strict_X": 0,
+      "marker_rooted": 0,
+      "marker_unrooted": 12
+    },
+    "HG_BCO/normal/DTLX": {
+      "n": 26,
+      "T2": 0,
+      "focal_T2": 0,
+      "X": 13,
+      "strict_X": 12,
+      "marker_rooted": 12,
+      "marker_unrooted": 12
+    },
+    "HG_BCO/fixed/DTL": {
+      "n": 26,
+      "T2": 26,
+      "focal_T2": 26,
+      "X": 0,
+      "strict_X": 0,
+      "marker_rooted": 26,
+      "marker_unrooted": 26
+    },
+    "HG_BCO/fixed/DTLX": {
+      "n": 26,
+      "T2": 0,
+      "focal_T2": 0,
+      "X": 26,
+      "strict_X": 26,
+      "marker_rooted": 26,
+      "marker_unrooted": 26
+    },
+    "BCG_HO/normal/DTL": {
+      "n": 32,
+      "T2": 12,
+      "focal_T2": 0,
+      "X": 0,
+      "strict_X": 0,
+      "marker_rooted": 0,
+      "marker_unrooted": 10
+    },
+    "BCG_HO/normal/DTLX": {
+      "n": 32,
+      "T2": 0,
+      "focal_T2": 0,
+      "X": 12,
+      "strict_X": 10,
+      "marker_rooted": 10,
+      "marker_unrooted": 10
+    },
+    "BCG_HO/fixed/DTL": {
+      "n": 32,
+      "T2": 32,
+      "focal_T2": 32,
+      "X": 0,
+      "strict_X": 0,
+      "marker_rooted": 32,
+      "marker_unrooted": 32
+    },
+    "BCG_HO/fixed/DTLX": {
+      "n": 32,
+      "T2": 0,
+      "focal_T2": 0,
+      "X": 32,
+      "strict_X": 32,
+      "marker_rooted": 32,
+      "marker_unrooted": 32
+    },
+    "paired_positive/normal/DTL": {
+      "n": 30,
+      "T2": 15,
+      "focal_T2": 0,
+      "X": 0,
+      "strict_X": 0,
+      "marker_rooted": 0,
+      "marker_unrooted": 13
+    },
+    "paired_positive/normal/DTLX": {
+      "n": 30,
+      "T2": 0,
+      "focal_T2": 0,
+      "X": 15,
+      "strict_X": 13,
+      "marker_rooted": 13,
+      "marker_unrooted": 13
+    },
+    "paired_positive/fixed/DTL": {
+      "n": 30,
+      "T2": 30,
+      "focal_T2": 30,
+      "X": 0,
+      "strict_X": 0,
+      "marker_rooted": 30,
+      "marker_unrooted": 30
+    },
+    "paired_positive/fixed/DTLX": {
+      "n": 30,
+      "T2": 0,
+      "focal_T2": 0,
+      "X": 30,
+      "strict_X": 30,
+      "marker_rooted": 30,
+      "marker_unrooted": 30
+    },
+    "background/normal/DTL": {
+      "n": 30,
+      "T2": 2,
+      "focal_T2": null,
+      "X": 0,
+      "strict_X": null,
+      "marker_rooted": null,
+      "marker_unrooted": null
+    },
+    "background/normal/DTLX": {
+      "n": 30,
+      "T2": 0,
+      "focal_T2": null,
+      "X": 2,
+      "strict_X": null,
+      "marker_rooted": null,
+      "marker_unrooted": null
+    },
+    "positive/normal/GeneRax DTL": {
+      "n": 58,
+      "T2": 27
+    },
+    "positive/fixed/GeneRax DTL": {
+      "n": 58,
+      "T2": 58
+    },
+    "background/normal/GeneRax DTL": {
+      "n": 30,
+      "T2": 2
+    }
+  },
+  "paired": [
+    {
+      "mode": "normal",
+      "DTL_T2": true,
+      "DTLX_T2": false,
+      "DTLX_X": true,
+      "DTLX_strict_X": true,
+      "n": 22
+    },
+    {
+      "mode": "normal",
+      "DTL_T2": false,
+      "DTLX_T2": false,
+      "DTLX_X": false,
+      "DTLX_strict_X": false,
+      "n": 33
+    },
+    {
+      "mode": "normal",
+      "DTL_T2": true,
+      "DTLX_T2": false,
+      "DTLX_X": true,
+      "DTLX_strict_X": false,
+      "n": 3
+    },
+    {
+      "mode": "fixed",
+      "DTL_T2": true,
+      "DTLX_T2": false,
+      "DTLX_X": true,
+      "DTLX_strict_X": true,
+      "n": 58
+    }
+  ],
+  "statuses": {
+    "success": 292
+  },
+  "positive_unrooted_agreement": {
+    "same_normal_unrooted": 58
+  },
+  "qc": {
+    "ok": 58,
+    "short or invariant flank": 46,
+    "non-collinear mapping": 26,
+    "not autosomal": 7,
+    "linked": 3,
+    "invalidated or unmatched": 4,
+    "zero SNP support": 1,
+    "no SNP row": 27
+  },
+  "bird_markers": 2118,
+  "normal_positive_DTL_T2_edges": {
+    "C>O": 14,
+    "H>O": 11
+  },
+  "external_statuses": {
+    "success": 146
+  }
+}

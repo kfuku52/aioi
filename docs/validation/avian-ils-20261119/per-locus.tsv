@@ -1,0 +1,412 @@
+id	kind	mode	model	status	sites	wall_seconds	cpu_seconds	peak_rss_bytes	T2	focal_T2	outgroup_recipient_T2	rooted	unrooted	split	X	strict_X
+apal_00049	concordant	normal	GeneRax DTL	success	823	0.08819854200010013	0.068064	11419648	False	False	False	True	True	CH		
+apal_00049	concordant	normal	aioi DTL	success	823	0.1049850420004077	0.103003	5160960	False	False	False	True	True	CH	False	
+apal_00049	concordant	normal	aioi DTLX	success	823	0.2026197499999398	0.20052699999999998	5554176	False	False	False	True	True	CH	False	
+apal_00054	concordant	normal	GeneRax DTL	success	1328	0.0779585420004878	0.069381	11517952	False	False	False	True	True	CH		
+apal_00054	concordant	normal	aioi DTL	success	1328	0.2023873749994891	0.186866	5357568	False	False	False	True	True	CH	False	
+apal_00054	concordant	normal	aioi DTLX	success	1328	0.3514025419999598	0.34923	5734400	False	False	False	True	True	CH	False	
+apal_00517	concordant	normal	GeneRax DTL	success	1118	0.07644999999956781	0.067642	11501568	False	False	False	True	True	CH		
+apal_00517	concordant	normal	aioi DTL	success	1118	0.16248804200040468	0.14903699999999998	5308416	False	False	False	True	True	CH	False	
+apal_00517	concordant	normal	aioi DTLX	success	1118	0.2925671670000156	0.29045	5718016	False	False	False	True	True	CH	False	
+apal_01652	discordant	normal	GeneRax DTL	success	1256	0.09185362499920302	0.078691	11501568	False	False	False	False	False	CH		
+apal_01652	discordant	normal	aioi DTL	success	1256	0.1295336249995671	0.12734	5373952	False	False	False	False	False	CH	False	
+apal_01652	discordant	normal	aioi DTLX	success	1256	0.2978631670002869	0.295913	5586944	False	False	False	False	False	CH	False	False
+apal_01652	discordant	fixed	GeneRax DTL	success	1256	0.023435541999788256	0.020198	11452416	True	True	False	True	True	CG		
+apal_01652	discordant	fixed	aioi DTL	success	1256	0.021131499999683	0.019235000000000002	4620288	True	True	True	True	True	CG	False	
+apal_01652	discordant	fixed	aioi DTLX	success	1256	0.02580824999949982	0.02392	4833280	False	False	False	True	True	CG	True	True
+bale_06346	discordant	normal	GeneRax DTL	success	1733	0.07493708299989521	0.066716	11517952	False	False	False	False	False	CH		
+bale_06346	discordant	normal	aioi DTL	success	1733	0.2610779159995218	0.258826	5341184	False	False	False	False	False	CH	False	
+bale_06346	discordant	normal	aioi DTLX	success	1733	0.52655891699942	0.524311	5472256	False	False	False	False	False	CH	False	False
+bale_06346	discordant	fixed	GeneRax DTL	success	1733	0.021170416999666486	0.017783999999999998	11419648	True	True	False	True	True	CG		
+bale_06346	discordant	fixed	aioi DTL	success	1733	0.02094020799995633	0.018935999999999998	4702208	True	True	True	True	True	CG	False	
+bale_06346	discordant	fixed	aioi DTLX	success	1733	0.025111458000537823	0.023208999999999997	4833280	False	False	False	True	True	CG	True	True
+cath_00012	concordant	normal	GeneRax DTL	success	1778	0.0711074170003485	0.061378999999999996	11501568	False	False	False	True	True	CH		
+cath_00012	concordant	normal	aioi DTL	success	1778	0.08088108300034946	0.07899300000000001	5079040	False	False	False	True	True	CH	False	
+cath_00012	concordant	normal	aioi DTLX	success	1778	0.1734357089999321	0.171122	5373952	False	False	False	True	True	CH	False	
+cath_00087	concordant	normal	GeneRax DTL	success	1591	0.07207341699995595	0.062807	11501568	False	False	False	True	True	CH		
+cath_00087	concordant	normal	aioi DTL	success	1591	0.12647187499987922	0.124383	5160960	False	False	False	True	True	CH	False	
+cath_00087	concordant	normal	aioi DTLX	success	1591	0.23962554199988517	0.23755099999999998	5537792	False	False	False	True	True	CH	False	
+cath_00118	concordant	normal	GeneRax DTL	success	1651	0.06947649999983696	0.061028	11468800	False	False	False	True	True	CH		
+cath_00118	concordant	normal	aioi DTL	success	1651	0.12647512500006997	0.124452	5079040	False	False	False	True	True	CH	False	
+cath_00118	concordant	normal	aioi DTLX	success	1651	0.24119204099952185	0.23922	5423104	False	False	False	True	True	CH	False	
+cath_00206	concordant	normal	GeneRax DTL	success	1754	0.07422208299976774	0.066153	11468800	False	False	False	True	True	CH		
+cath_00206	concordant	normal	aioi DTL	success	1754	0.1968586660004803	0.194695	5128192	False	False	False	True	True	CH	False	
+cath_00206	concordant	normal	aioi DTLX	success	1754	0.355594167000163	0.35336399999999996	5505024	False	False	False	True	True	CH	False	
+cath_00250	concordant	normal	GeneRax DTL	success	1398	0.07029449999936332	0.061807999999999995	11419648	False	False	False	True	True	CH		
+cath_00250	concordant	normal	aioi DTL	success	1398	0.09722491699994862	0.095169	5079040	False	False	False	True	True	CH	False	
+cath_00250	concordant	normal	aioi DTLX	success	1398	0.18164100000012695	0.17941799999999997	5308416	False	False	False	True	True	CH	False	
+cath_00647	concordant	normal	GeneRax DTL	success	1784	0.07256725000024744	0.063494	11501568	False	False	False	True	True	CH		
+cath_00647	concordant	normal	aioi DTL	success	1784	0.15501108300031774	0.152602	5210112	False	False	False	True	True	CH	False	
+cath_00647	concordant	normal	aioi DTLX	success	1784	0.2809130419991561	0.27874799999999994	5357568	False	False	False	True	True	CH	False	
+cath_00783	concordant	normal	GeneRax DTL	success	1513	0.074536750000334	0.066479	11436032	False	False	False	True	True	CH		
+cath_00783	concordant	normal	aioi DTL	success	1513	0.14212229199983994	0.13992799999999997	5210112	False	False	False	True	True	CH	False	
+cath_00783	concordant	normal	aioi DTLX	success	1513	0.29279479199976777	0.29039299999999996	5505024	False	False	False	True	True	CH	False	
+cath_01162	concordant	normal	GeneRax DTL	success	1813	0.07440858300014952	0.065747	11468800	False	False	False	True	True	CH		
+cath_01162	concordant	normal	aioi DTL	success	1813	0.16200866700000915	0.16002099999999997	5111808	False	False	False	True	True	CH	False	
+cath_01162	concordant	normal	aioi DTLX	success	1813	0.2924309580002955	0.29003199999999996	5390336	False	False	False	True	True	CH	False	
+cath_01584	concordant	normal	GeneRax DTL	success	1629	0.07142608400044992	0.06275399999999999	11419648	False	False	False	True	True	CH		
+cath_01584	concordant	normal	aioi DTL	success	1629	0.18992558299942175	0.187492	5242880	False	False	False	True	True	CH	False	
+cath_01584	concordant	normal	aioi DTLX	success	1629	0.3313812500000495	0.329022	5423104	False	False	False	True	True	CH	False	
+cath_01792	concordant	normal	GeneRax DTL	success	1673	0.07267374999992171	0.064256	11485184	False	False	False	True	True	CH		
+cath_01792	concordant	normal	aioi DTL	success	1673	0.10240779099967767	0.10064599999999999	5013504	False	False	False	True	True	CH	False	
+cath_01792	concordant	normal	aioi DTLX	success	1673	0.20424629199987976	0.20210399999999998	5390336	False	False	False	True	True	CH	False	
+cath_01860	concordant	normal	GeneRax DTL	success	602	0.06759137500012002	0.058629	11354112	False	False	False	True	True	CH		
+cath_01860	concordant	normal	aioi DTL	success	602	0.16852895800002443	0.16657299999999997	5029888	False	False	False	True	True	CH	False	
+cath_01860	concordant	normal	aioi DTLX	success	602	0.30978008300007787	0.307199	5308416	False	False	False	True	True	CH	False	
+cath_01881	concordant	normal	GeneRax DTL	success	894	0.06959745899985137	0.060315999999999995	11419648	False	False	False	True	True	CH		
+cath_01881	concordant	normal	aioi DTL	success	894	0.17907170800026506	0.176794	5029888	False	False	False	True	True	CH	False	
+cath_01881	concordant	normal	aioi DTLX	success	894	0.2664607500000784	0.264304	5390336	False	False	False	True	True	CH	False	
+cath_01937	concordant	normal	GeneRax DTL	success	1710	0.07408508299977257	0.06569	11468800	False	False	False	True	True	CH		
+cath_01937	concordant	normal	aioi DTL	success	1710	0.17619962499975372	0.173928	5144576	False	False	False	True	True	CH	False	
+cath_01937	concordant	normal	aioi DTLX	success	1710	0.3169813750000685	0.314826	5406720	False	False	False	True	True	CH	False	
+cath_02616	concordant	normal	GeneRax DTL	success	1717	0.0734785409995311	0.064724	11468800	False	False	False	True	True	CH		
+cath_02616	concordant	normal	aioi DTL	success	1717	0.14285587500035035	0.140627	5160960	False	False	False	True	True	CH	False	
+cath_02616	concordant	normal	aioi DTLX	success	1717	0.278456584000196	0.276236	5488640	False	False	False	True	True	CH	False	
+cath_02751	concordant	normal	GeneRax DTL	success	1370	0.06764670800021122	0.058432	11485184	False	False	False	True	True	CH		
+cath_02751	concordant	normal	aioi DTL	success	1370	0.19543799999974	0.193381	5226496	False	False	False	True	True	CH	False	
+cath_02751	concordant	normal	aioi DTLX	success	1370	0.361659041999701	0.358996	5439488	False	False	False	True	True	CH	False	
+cath_03286	concordant	normal	GeneRax DTL	success	1787	0.07504308299940021	0.066689	11468800	False	False	False	True	True	CH		
+cath_03286	concordant	normal	aioi DTL	success	1787	0.163731583000299	0.161557	5177344	False	False	False	True	True	CH	False	
+cath_03286	concordant	normal	aioi DTLX	success	1787	0.3102002920004452	0.307797	5423104	False	False	False	True	True	CH	False	
+cath_03336	concordant	normal	GeneRax DTL	success	1435	0.06986745900030655	0.06057599999999999	11468800	False	False	False	True	True	CH		
+cath_03336	concordant	normal	aioi DTL	success	1435	0.2329138340001009	0.230429	5111808	False	False	False	True	True	CH	False	
+cath_03336	concordant	normal	aioi DTLX	success	1435	0.4166038749999643	0.414153	5373952	False	False	False	True	True	CH	False	
+cath_03623	concordant	normal	GeneRax DTL	success	1701	0.0724478749998525	0.064458	11468800	False	False	False	True	True	CH		
+cath_03623	concordant	normal	aioi DTL	success	1701	0.16320454200013046	0.16114099999999998	5259264	False	False	False	True	True	CH	False	
+cath_03623	concordant	normal	aioi DTLX	success	1701	0.2900415839994821	0.287614	5488640	False	False	False	True	True	CH	False	
+char_02150	discordant	normal	GeneRax DTL	success	962	0.07370587500008696	0.064721	11501568	False	False	False	False	False	CH		
+char_02150	discordant	normal	aioi DTL	success	962	0.11997362500005693	0.117849	5177344	False	False	False	False	False	CH	False	
+char_02150	discordant	normal	aioi DTLX	success	962	0.2690402919997723	0.254894	5570560	False	False	False	False	False	CH	False	False
+char_02150	discordant	fixed	GeneRax DTL	success	962	0.02118454199990083	0.017483	11403264	True	True	False	True	True	CG		
+char_02150	discordant	fixed	aioi DTL	success	962	0.02170816699981515	0.019684999999999998	4669440	True	True	True	True	True	CG	False	
+char_02150	discordant	fixed	aioi DTLX	success	962	0.02657241700035229	0.024684	4718592	False	False	False	True	True	CG	True	True
+coli_02310	concordant	normal	GeneRax DTL	success	1598	0.08458858399990277	0.061828	11419648	False	False	False	True	True	CH		
+coli_02310	concordant	normal	aioi DTL	success	1598	0.15249525000035646	0.15047899999999997	5095424	False	False	False	True	True	CH	False	
+coli_02310	concordant	normal	aioi DTLX	success	1598	0.26775274999999965	0.265514	5406720	False	False	False	True	True	CH	False	
+colu_00830	discordant	normal	GeneRax DTL	success	1749	0.08784966700022778	0.07780799999999999	11534336	False	False	False	False	False	CH		
+colu_00830	discordant	normal	aioi DTL	success	1749	0.11478604199965048	0.112622	5275648	False	False	False	False	False	CH	False	
+colu_00830	discordant	normal	aioi DTLX	success	1749	0.22467358300036722	0.22155599999999998	5488640	False	False	False	False	False	CH	False	False
+colu_00830	discordant	fixed	GeneRax DTL	success	1749	0.02163095899959444	0.018633999999999998	11501568	True	True	False	True	True	CG		
+colu_00830	discordant	fixed	aioi DTL	success	1749	0.02023479099989345	0.018425	4751360	True	True	True	True	True	CG	False	
+colu_00830	discordant	fixed	aioi DTLX	success	1749	0.02547279200007324	0.023603	4882432	False	False	False	True	True	CG	True	True
+colu_01882	discordant	normal	GeneRax DTL	success	1199	0.0775304579992735	0.068034	11517952	False	False	False	False	False	CH		
+colu_01882	discordant	normal	aioi DTL	success	1199	0.14265479200003028	0.140515	5177344	False	False	False	False	False	CH	False	
+colu_01882	discordant	normal	aioi DTLX	success	1199	0.2930255840001337	0.281234	5586944	False	False	False	False	False	CH	False	False
+colu_01882	discordant	fixed	GeneRax DTL	success	1199	0.022121834000245144	0.018694999999999996	11485184	True	True	False	True	True	CG		
+colu_01882	discordant	fixed	aioi DTL	success	1199	0.025417750000087835	0.022757	4685824	True	True	True	True	True	CG	False	
+colu_01882	discordant	fixed	aioi DTLX	success	1199	0.02609862500048621	0.02402	4751360	False	False	False	True	True	CG	True	True
+eury_01397	concordant	normal	GeneRax DTL	success	845	0.0835619580002458	0.075056	11468800	False	False	False	True	True	CH		
+eury_01397	concordant	normal	aioi DTL	success	845	0.136559749999833	0.134294	5242880	False	False	False	True	True	CH	False	
+eury_01397	concordant	normal	aioi DTLX	success	845	0.28767408299972885	0.28545	5521408	False	False	False	True	True	CH	False	
+falc_01126	discordant	normal	GeneRax DTL	success	1849	0.07891599999948085	0.069753	11550720	False	False	False	False	False	CH		
+falc_01126	discordant	normal	aioi DTL	success	1849	0.13598166599967954	0.133863	5324800	False	False	False	False	False	CH	False	
+falc_01126	discordant	normal	aioi DTLX	success	1849	0.24224658299954172	0.24010499999999999	5488640	False	False	False	False	False	CH	False	False
+falc_01126	discordant	fixed	GeneRax DTL	success	1849	0.02189354199981608	0.018659	11452416	True	True	False	True	True	CG		
+falc_01126	discordant	fixed	aioi DTL	success	1849	0.0207879170002343	0.018809	4702208	True	True	True	True	True	CG	False	
+falc_01126	discordant	fixed	aioi DTLX	success	1849	0.025284166000346886	0.023381999999999997	4833280	False	False	False	True	True	CG	True	True
+fulm_00083	discordant	normal	GeneRax DTL	success	1700	0.0762098330005756	0.06664799999999999	11419648	False	False	False	False	False	CH		
+fulm_00083	discordant	normal	aioi DTL	success	1700	0.13006516600034956	0.11976499999999998	5292032	False	False	False	False	False	CH	False	
+fulm_00083	discordant	normal	aioi DTLX	success	1700	0.27794504100074846	0.275645	5570560	False	False	False	False	False	CH	False	False
+fulm_00083	discordant	fixed	GeneRax DTL	success	1700	0.02220308300002216	0.018886	11403264	True	True	False	True	True	CG		
+fulm_00083	discordant	fixed	aioi DTL	success	1700	0.021801709000101255	0.019964	4702208	True	True	True	True	True	CG	False	
+fulm_00083	discordant	fixed	aioi DTLX	success	1700	0.026993292000042857	0.025085	4784128	False	False	False	True	True	CG	True	True
+fulm_00155	discordant	normal	GeneRax DTL	success	1459	0.07751066700075171	0.068396	11517952	True	False	True	False	False	CG		
+fulm_00155	discordant	normal	aioi DTL	success	1459	0.1354710410005282	0.13361299999999998	5226496	False	False	False	False	False	CH	False	
+fulm_00155	discordant	normal	aioi DTLX	success	1459	0.32902124999964144	0.321968	5603328	False	False	False	False	False	CG	True	False
+fulm_00155	discordant	fixed	GeneRax DTL	success	1459	0.02215508300014335	0.018672	11468800	True	True	False	True	True	CO		
+fulm_00155	discordant	fixed	aioi DTL	success	1459	0.02232083299986698	0.019874999999999997	4734976	True	True	True	True	True	CO	False	
+fulm_00155	discordant	fixed	aioi DTLX	success	1459	0.026357708999967144	0.024494	4866048	False	False	False	True	True	CO	True	True
+fulm_02844	concordant	normal	GeneRax DTL	success	1723	0.0780521669994414	0.069666	11517952	False	False	False	True	True	CH		
+fulm_02844	concordant	normal	aioi DTL	success	1723	0.1976838749997114	0.188397	5242880	False	False	False	True	True	CH	False	
+fulm_02844	concordant	normal	aioi DTLX	success	1723	0.3648394580004606	0.362325	5439488	False	False	False	True	True	CH	False	
+fulm_02950	concordant	normal	GeneRax DTL	success	1578	0.07639629200002673	0.067276	11517952	False	False	False	True	True	CH		
+fulm_02950	concordant	normal	aioi DTL	success	1578	0.15420358300070802	0.152192	5341184	False	False	False	True	True	CH	False	
+fulm_02950	concordant	normal	aioi DTLX	success	1578	0.31336845900023036	0.310459	5570560	False	False	False	True	True	CH	False	
+fulm_03199	concordant	normal	GeneRax DTL	success	1805	0.08076837499993417	0.061529	11485184	False	False	False	True	True	CH		
+fulm_03199	concordant	normal	aioi DTL	success	1805	0.12033883399999468	0.118343	5177344	False	False	False	True	True	CH	False	
+fulm_03199	concordant	normal	aioi DTLX	success	1805	0.2316507499999716	0.22951999999999997	5636096	False	False	False	True	True	CH	False	
+fulm_03561	concordant	normal	GeneRax DTL	success	1384	0.07251495899981819	0.063593	11468800	False	False	False	True	True	CH		
+fulm_03561	concordant	normal	aioi DTL	success	1384	0.1449813750004978	0.14288199999999998	5210112	False	False	False	True	True	CH	False	
+fulm_03561	concordant	normal	aioi DTLX	success	1384	0.2588957919997483	0.256565	5537792	False	False	False	True	True	CH	False	
+fulm_03639	discordant	normal	GeneRax DTL	success	1760	0.08210012500057928	0.07384199999999999	11567104	False	False	False	False	False	CH		
+fulm_03639	discordant	normal	aioi DTL	success	1760	0.136165500000061	0.134304	5242880	False	False	False	False	False	CH	False	
+fulm_03639	discordant	normal	aioi DTLX	success	1760	0.288016792000235	0.285971	5488640	False	False	False	False	False	CH	False	False
+fulm_03639	discordant	fixed	GeneRax DTL	success	1760	0.02177479200054222	0.018638	11386880	True	True	False	True	True	CG		
+fulm_03639	discordant	fixed	aioi DTL	success	1760	0.021826207999765757	0.019891	4718592	True	True	True	True	True	CG	False	
+fulm_03639	discordant	fixed	aioi DTLX	success	1760	0.026901542000814516	0.024804	4849664	False	False	False	True	True	CG	True	True
+fulm_04545	concordant	normal	GeneRax DTL	success	1460	0.07335162500021397	0.06459899999999999	11468800	False	False	False	True	True	CH		
+fulm_04545	concordant	normal	aioi DTL	success	1460	0.12774604199967143	0.125641	5210112	False	False	False	True	True	CH	False	
+fulm_04545	concordant	normal	aioi DTLX	success	1460	0.23384470800010604	0.2316	5423104	False	False	False	True	True	CH	False	
+fulm_04905	discordant	normal	GeneRax DTL	success	1649	0.07835583300038707	0.070243	11501568	False	False	False	False	False	CH		
+fulm_04905	discordant	normal	aioi DTL	success	1649	0.15083270900049683	0.14853599999999997	5275648	False	False	False	False	False	CH	False	
+fulm_04905	discordant	normal	aioi DTLX	success	1649	0.27597187500032305	0.27394899999999994	5505024	False	False	False	False	False	CH	False	False
+fulm_04905	discordant	fixed	GeneRax DTL	success	1649	0.02224666599977354	0.01885	11468800	True	True	False	True	True	CO		
+fulm_04905	discordant	fixed	aioi DTL	success	1649	0.020546958000522864	0.01855	4751360	True	True	True	True	True	CO	False	
+fulm_04905	discordant	fixed	aioi DTLX	success	1649	0.02515379199940071	0.023098	4866048	False	False	False	True	True	CO	True	True
+fulm_05165	concordant	normal	GeneRax DTL	success	1758	0.07515962500019668	0.065792	11534336	False	False	False	True	True	CH		
+fulm_05165	concordant	normal	aioi DTL	success	1758	0.12310504200013384	0.12100799999999999	5259264	False	False	False	True	True	CH	False	
+fulm_05165	concordant	normal	aioi DTLX	success	1758	0.24669154200000776	0.24442099999999997	5586944	False	False	False	True	True	CH	False	
+hala_00417	concordant	normal	GeneRax DTL	success	1719	0.07119074999991426	0.062579	11485184	False	False	False	True	True	CH		
+hala_00417	concordant	normal	aioi DTL	success	1719	0.17808087499997782	0.175957	5144576	False	False	False	True	True	CH	False	
+hala_00417	concordant	normal	aioi DTLX	success	1719	0.2951217079998969	0.292725	5455872	False	False	False	True	True	CH	False	
+hala_00468	concordant	normal	GeneRax DTL	success	1272	0.06794437500047934	0.058451	11436032	False	False	False	True	True	CH		
+hala_00468	concordant	normal	aioi DTL	success	1272	0.10506325000005745	0.10302099999999999	4997120	False	False	False	True	True	CH	False	
+hala_00468	concordant	normal	aioi DTLX	success	1272	0.19829883299917128	0.196036	5390336	False	False	False	True	True	CH	False	
+hala_02073	concordant	normal	GeneRax DTL	success	1690	0.07292704199971922	0.064119	11468800	False	False	False	True	True	CH		
+hala_02073	concordant	normal	aioi DTL	success	1690	0.17834475000017846	0.17617899999999997	5193728	False	False	False	True	True	CH	False	
+hala_02073	concordant	normal	aioi DTLX	success	1690	0.32149883300007787	0.31937699999999997	5537792	False	False	False	True	True	CH	False	
+lept_00027	concordant	normal	GeneRax DTL	success	1477	0.08870454099997005	0.080433	11517952	False	False	False	True	True	CH		
+lept_00027	concordant	normal	aioi DTL	success	1477	0.18363262500042765	0.18148499999999998	5570560	False	False	False	True	True	CH	False	
+lept_00027	concordant	normal	aioi DTLX	success	1477	0.39953229099955934	0.39733399999999996	5898240	False	False	False	True	True	CH	False	
+lept_00120	concordant	normal	GeneRax DTL	success	1464	0.08297475000017585	0.075047	11485184	False	False	False	True	True	CH		
+lept_00120	concordant	normal	aioi DTL	success	1464	0.17543904100057262	0.173349	5373952	False	False	False	True	True	CH	False	
+lept_00120	concordant	normal	aioi DTLX	success	1464	0.3452217499998369	0.343074	5718016	False	False	False	True	True	CH	False	
+lept_00140	discordant	normal	GeneRax DTL	success	1530	0.08479437500045606	0.075823	11534336	False	False	False	False	False	CH		
+lept_00140	discordant	normal	aioi DTL	success	1530	0.17533495899988338	0.173237	5423104	False	False	False	False	False	CH	False	
+lept_00140	discordant	normal	aioi DTLX	success	1530	0.34385991700037266	0.341462	5701632	False	False	False	False	False	CH	False	False
+lept_00140	discordant	fixed	GeneRax DTL	success	1530	0.024271000000226195	0.020307	11419648	True	True	False	True	True	CG		
+lept_00140	discordant	fixed	aioi DTL	success	1530	0.021398041999418638	0.019344999999999998	4702208	True	True	True	True	True	CG	False	
+lept_00140	discordant	fixed	aioi DTLX	success	1530	0.025534332999995968	0.023697	4849664	False	False	False	True	True	CG	True	True
+lept_00177	concordant	normal	GeneRax DTL	success	904	0.08198620900020614	0.072596	11501568	False	False	False	True	True	CH		
+lept_00177	concordant	normal	aioi DTL	success	904	0.1379902079997919	0.13579899999999998	5242880	False	False	False	True	True	CH	False	
+lept_00177	concordant	normal	aioi DTLX	success	904	0.2263146670002243	0.224292	5636096	False	False	False	True	True	CH	False	
+lept_00269	concordant	normal	GeneRax DTL	success	1464	0.08506499999930384	0.075938	11485184	False	False	False	True	True	CH		
+lept_00269	concordant	normal	aioi DTL	success	1464	0.3021580829999948	0.29777	5439488	False	False	False	True	True	CH	False	
+lept_00269	concordant	normal	aioi DTLX	success	1464	0.6141061669995906	0.61076	5668864	False	False	False	True	True	CH	False	
+lept_00359	discordant	normal	GeneRax DTL	success	1431	0.08746683299978031	0.078119	11485184	False	False	False	False	False	CH		
+lept_00359	discordant	normal	aioi DTL	success	1431	0.17296695899949555	0.170455	5439488	False	False	False	False	False	CH	False	
+lept_00359	discordant	normal	aioi DTLX	success	1431	0.36209333300030266	0.359026	5668864	False	False	False	False	False	CH	False	False
+lept_00359	discordant	fixed	GeneRax DTL	success	1431	0.024082333000478684	0.020714999999999997	11468800	True	True	False	True	True	CG		
+lept_00359	discordant	fixed	aioi DTL	success	1431	0.024254624999230145	0.02194	4734976	True	True	True	True	True	CG	False	
+lept_00359	discordant	fixed	aioi DTLX	success	1431	0.026851665999856777	0.02479	4800512	False	False	False	True	True	CG	True	True
+lept_00364	discordant	normal	GeneRax DTL	success	1478	0.08201987499978713	0.075603	11485184	False	False	False	False	False	CH		
+lept_00364	discordant	normal	aioi DTL	success	1478	0.26396941599978163	0.261436	5455872	False	False	False	False	False	CH	False	
+lept_00364	discordant	normal	aioi DTLX	success	1478	0.5123397919996933	0.508362	5685248	False	False	False	False	False	CH	False	False
+lept_00364	discordant	fixed	GeneRax DTL	success	1478	0.02236345799974515	0.019491	11370496	True	True	False	True	True	CG		
+lept_00364	discordant	fixed	aioi DTL	success	1478	0.020605790999979945	0.018834999999999998	4718592	True	True	True	True	True	CG	False	
+lept_00364	discordant	fixed	aioi DTLX	success	1478	0.025975999999900523	0.023937	4898816	False	False	False	True	True	CG	True	True
+lept_00448	concordant	normal	GeneRax DTL	success	1691	0.08219179200023063	0.07140099999999999	11485184	False	False	False	True	True	CH		
+lept_00448	concordant	normal	aioi DTL	success	1691	0.1410135830001309	0.13880399999999998	5373952	False	False	False	True	True	CH	False	
+lept_00448	concordant	normal	aioi DTLX	success	1691	0.26734016699992935	0.264491	5685248	False	False	False	True	True	CH	False	
+lept_00532	concordant	normal	GeneRax DTL	success	1417	0.0874035000006188	0.079424	11501568	False	False	False	True	True	CH		
+lept_00532	concordant	normal	aioi DTL	success	1417	0.19722000000001572	0.193792	5439488	False	False	False	True	True	CH	False	
+lept_00532	concordant	normal	aioi DTLX	success	1417	0.39928287499969883	0.39657499999999996	5750784	False	False	False	False	False	CG	True	
+lept_00559	concordant	normal	GeneRax DTL	success	945	0.0867069169999013	0.07927899999999999	11501568	False	False	False	True	True	CH		
+lept_00559	concordant	normal	aioi DTL	success	945	0.11553929199999402	0.11327899999999999	5341184	False	False	False	True	True	CH	False	
+lept_00559	concordant	normal	aioi DTLX	success	945	0.25668204099929426	0.254367	5570560	False	False	False	True	True	CH	False	
+lept_00645	concordant	normal	GeneRax DTL	success	1535	0.08333358399977442	0.07650399999999999	11501568	False	False	False	True	True	CH		
+lept_00645	concordant	normal	aioi DTL	success	1535	0.16307987500022136	0.16083399999999998	5341184	False	False	False	True	True	CH	False	
+lept_00645	concordant	normal	aioi DTLX	success	1535	0.3214707500001168	0.318394	5701632	False	False	False	True	True	CH	False	
+lept_00683	concordant	normal	GeneRax DTL	success	991	0.07688312499976746	0.067991	11517952	False	False	False	True	True	CH		
+lept_00683	concordant	normal	aioi DTL	success	991	0.12522775000070396	0.12285499999999999	5226496	False	False	False	True	True	CH	False	
+lept_00683	concordant	normal	aioi DTLX	success	991	0.23470850000012433	0.23233499999999999	5505024	False	False	False	True	True	CH	False	
+lept_00696	concordant	normal	GeneRax DTL	success	1259	0.08101833300042927	0.072977	11517952	False	False	False	True	True	CH		
+lept_00696	concordant	normal	aioi DTL	success	1259	0.33175200000005134	0.32947099999999996	5341184	False	False	False	True	True	CH	False	
+lept_00696	concordant	normal	aioi DTLX	success	1259	0.6454927080003472	0.642691	5718016	False	False	False	True	True	CH	False	
+lept_01115	discordant	normal	GeneRax DTL	success	1673	0.08065579100002651	0.07213900000000001	11501568	False	False	False	False	False	CH		
+lept_01115	discordant	normal	aioi DTL	success	1673	0.1444309170001361	0.14246	5373952	False	False	False	False	False	CH	False	
+lept_01115	discordant	normal	aioi DTLX	success	1673	0.2928711670001576	0.29010600000000003	5668864	False	False	False	False	False	CH	False	False
+lept_01115	discordant	fixed	GeneRax DTL	success	1673	0.021943042000202695	0.018792999999999997	11403264	True	True	False	True	True	CG		
+lept_01115	discordant	fixed	aioi DTL	success	1673	0.02145891700001812	0.019357	4767744	True	True	True	True	True	CG	False	
+lept_01115	discordant	fixed	aioi DTLX	success	1673	0.02537033299995528	0.023233	4882432	False	False	False	True	True	CG	True	True
+lept_01293	discordant	normal	GeneRax DTL	success	1679	0.07979958299983991	0.071199	11550720	False	False	False	False	False	CH		
+lept_01293	discordant	normal	aioi DTL	success	1679	0.1709296250000989	0.168718	5488640	False	False	False	False	False	CH	False	
+lept_01293	discordant	normal	aioi DTLX	success	1679	0.3290421250003419	0.326394	5718016	False	False	False	False	False	CH	False	False
+lept_01293	discordant	fixed	GeneRax DTL	success	1679	0.02233641700058797	0.01894	11452416	True	True	False	True	True	CO		
+lept_01293	discordant	fixed	aioi DTL	success	1679	0.021354417000111425	0.019490999999999998	4833280	True	True	True	True	True	CO	False	
+lept_01293	discordant	fixed	aioi DTLX	success	1679	0.02612395799951628	0.024026	4833280	False	False	False	True	True	CO	True	True
+lept_01427	concordant	normal	GeneRax DTL	success	1693	0.07542537500012259	0.06693199999999999	11452416	False	False	False	True	True	CH		
+lept_01427	concordant	normal	aioi DTL	success	1693	0.13461324999934732	0.132329	5324800	False	False	False	True	True	CH	False	
+lept_01427	concordant	normal	aioi DTLX	success	1693	0.2936105420003514	0.291053	5701632	False	False	False	True	True	CH	False	
+lept_01493	discordant	normal	GeneRax DTL	success	1095	0.07841658300003473	0.070629	11567104	False	False	False	False	False	CH		
+lept_01493	discordant	normal	aioi DTL	success	1095	0.17911420800010092	0.176249	5406720	False	False	False	False	False	CH	False	
+lept_01493	discordant	normal	aioi DTLX	success	1095	0.33820037499936006	0.336078	5636096	False	False	False	False	False	CH	False	False
+lept_01493	discordant	fixed	GeneRax DTL	success	1095	0.02128637500027253	0.01845	11436032	True	True	False	True	True	CG		
+lept_01493	discordant	fixed	aioi DTL	success	1095	0.021484042000338377	0.019497	4734976	True	True	True	True	True	CG	False	
+lept_01493	discordant	fixed	aioi DTLX	success	1095	0.02624199999991106	0.024345	4800512	False	False	False	True	True	CG	True	True
+lept_01546	concordant	normal	GeneRax DTL	success	1604	0.08294862499951705	0.074379	11534336	False	False	False	True	True	CH		
+lept_01546	concordant	normal	aioi DTL	success	1604	0.1431453330005752	0.140933	5423104	False	False	False	True	True	CH	False	
+lept_01546	concordant	normal	aioi DTLX	success	1604	0.28767783300008887	0.285363	5685248	False	False	False	True	True	CH	False	
+lept_01561	concordant	normal	GeneRax DTL	success	1284	0.08244495799954166	0.07383899999999999	11550720	False	False	False	True	True	CH		
+lept_01561	concordant	normal	aioi DTL	success	1284	0.16344820899939805	0.16146799999999997	5423104	False	False	False	True	True	CH	False	
+lept_01561	concordant	normal	aioi DTLX	success	1284	0.35872141600066243	0.356451	5718016	False	False	False	True	True	CH	False	
+lept_01777	concordant	normal	GeneRax DTL	success	1095	0.08354683400011709	0.07472699999999999	11534336	False	False	False	True	True	CH		
+lept_01777	concordant	normal	aioi DTL	success	1095	0.19998733299962623	0.196436	5357568	False	False	False	True	True	CH	False	
+lept_01777	concordant	normal	aioi DTLX	success	1095	0.3837684589998389	0.38156499999999993	5799936	False	False	False	False	False	CG	True	
+lept_01778	concordant	normal	GeneRax DTL	success	1271	0.0758734999999433	0.067593	11452416	False	False	False	True	True	CH		
+lept_01778	concordant	normal	aioi DTL	success	1271	0.16300425000008545	0.16053599999999998	5210112	False	False	False	True	True	CH	False	
+lept_01778	concordant	normal	aioi DTLX	success	1271	0.31822933300009026	0.314297	5472256	False	False	False	True	True	CH	False	
+lept_01842	concordant	normal	GeneRax DTL	success	1730	0.07971591699970304	0.071749	11452416	True	False	True	False	False	CO		
+lept_01842	concordant	normal	aioi DTL	success	1730	0.16990358400016703	0.167042	5455872	False	False	False	True	True	CH	False	
+lept_01842	concordant	normal	aioi DTLX	success	1730	0.32303933300045173	0.320674	5718016	False	False	False	False	False	CO	True	
+lept_01952	concordant	normal	GeneRax DTL	success	1658	0.08376283400048123	0.07576	11517952	False	False	False	True	True	CH		
+lept_01952	concordant	normal	aioi DTL	success	1658	0.14210787499996513	0.137649	5439488	False	False	False	True	True	CH	False	
+lept_01952	concordant	normal	aioi DTLX	success	1658	0.3121130420004192	0.30978799999999995	5619712	False	False	False	True	True	CH	False	
+lept_01995	concordant	normal	GeneRax DTL	success	1392	0.0840389579998373	0.07628499999999999	11485184	False	False	False	True	True	CH		
+lept_01995	concordant	normal	aioi DTL	success	1392	0.298078333000376	0.295602	5373952	False	False	False	True	True	CH	False	
+lept_01995	concordant	normal	aioi DTLX	success	1392	0.596850834000179	0.594559	5783552	False	False	False	True	True	CH	False	
+lept_02100	concordant	normal	GeneRax DTL	success	1614	0.08081412499996077	0.07255400000000001	11534336	False	False	False	True	True	CH		
+lept_02100	concordant	normal	aioi DTL	success	1614	0.16073654199954035	0.158402	5390336	False	False	False	True	True	CH	False	
+lept_02100	concordant	normal	aioi DTLX	success	1614	0.3144152090007992	0.311955	5734400	False	False	False	True	True	CH	False	
+lept_02172	concordant	normal	GeneRax DTL	success	822	0.07415595800011943	0.067188	11468800	False	False	False	True	True	CH		
+lept_02172	concordant	normal	aioi DTL	success	822	0.13440479200016853	0.13245099999999999	5242880	False	False	False	True	True	CH	False	
+lept_02172	concordant	normal	aioi DTLX	success	822	0.2765669999998863	0.274752	5521408	False	False	False	True	True	CH	False	
+lept_02247	concordant	normal	GeneRax DTL	success	1175	0.0765252920000421	0.067809	11567104	False	False	False	True	True	CH		
+lept_02247	concordant	normal	aioi DTL	success	1175	0.14597666600002412	0.14408500000000002	5341184	False	False	False	True	True	CH	False	
+lept_02247	concordant	normal	aioi DTLX	success	1175	0.2841825000004974	0.281851	5570560	False	False	False	True	True	CH	False	
+lept_02512	concordant	normal	GeneRax DTL	success	1040	0.07508129200050462	0.06614799999999998	11501568	False	False	False	True	True	CH		
+lept_02512	concordant	normal	aioi DTL	success	1040	0.13267345799977193	0.130818	5275648	False	False	False	True	True	CH	False	
+lept_02512	concordant	normal	aioi DTLX	success	1040	0.2890589999997246	0.286634	5685248	False	False	False	True	True	CH	False	
+lept_02582	discordant	normal	GeneRax DTL	success	1732	0.083135083000343	0.0754	11501568	False	False	False	False	False	CH		
+lept_02582	discordant	normal	aioi DTL	success	1732	0.1387580420005179	0.136504	5357568	False	False	False	False	False	CH	False	
+lept_02582	discordant	normal	aioi DTLX	success	1732	0.2740157090001958	0.271638	5701632	False	False	False	False	False	CH	False	False
+lept_02582	discordant	fixed	GeneRax DTL	success	1732	0.02376466599980631	0.021071	11436032	True	True	False	True	True	CO		
+lept_02582	discordant	fixed	aioi DTL	success	1732	0.022604417000366084	0.020654	4833280	True	True	True	True	True	CO	False	
+lept_02582	discordant	fixed	aioi DTLX	success	1732	0.026866125000196917	0.024759	4849664	False	False	False	True	True	CO	True	True
+lept_02654	concordant	normal	GeneRax DTL	success	1432	0.08455066699934832	0.076176	11534336	False	False	False	True	True	CH		
+lept_02654	concordant	normal	aioi DTL	success	1432	0.1501580420008395	0.148084	5439488	False	False	False	True	True	CH	False	
+lept_02654	concordant	normal	aioi DTLX	success	1432	0.3304932920000283	0.32835	5734400	False	False	False	True	True	CH	False	
+lept_02712	concordant	normal	GeneRax DTL	success	1671	0.08147387499957404	0.07314599999999999	11501568	False	False	False	True	True	CH		
+lept_02712	concordant	normal	aioi DTL	success	1671	0.13553533400045126	0.133475	5308416	False	False	False	True	True	CH	False	
+lept_02712	concordant	normal	aioi DTLX	success	1671	0.28864470799999253	0.285949	5636096	False	False	False	True	True	CH	False	
+lept_02739	concordant	normal	GeneRax DTL	success	1011	0.08333995800057892	0.075427	11501568	False	False	False	True	True	CH		
+lept_02739	concordant	normal	aioi DTL	success	1011	0.1745155419994262	0.172287	5292032	False	False	False	True	True	CH	False	
+lept_02739	concordant	normal	aioi DTLX	success	1011	0.3446661250000034	0.34222	5554176	False	False	False	True	True	CH	False	
+lept_02749	discordant	normal	GeneRax DTL	success	1222	0.07807799999955023	0.069772	11468800	False	False	False	False	False	CH		
+lept_02749	discordant	normal	aioi DTL	success	1222	0.1042604169997503	0.102266	5357568	False	False	False	False	False	CH	False	
+lept_02749	discordant	normal	aioi DTLX	success	1222	0.23669245800010685	0.234605	5668864	False	False	False	False	False	CH	False	False
+lept_02749	discordant	fixed	GeneRax DTL	success	1222	0.02326570800050831	0.020002	11436032	True	True	False	True	True	CO		
+lept_02749	discordant	fixed	aioi DTL	success	1222	0.021612125000501692	0.019704	4784128	True	True	True	True	True	CO	False	
+lept_02749	discordant	fixed	aioi DTLX	success	1222	0.02558474999932514	0.023808	4849664	False	False	False	True	True	CO	True	True
+opis_01107	discordant	normal	GeneRax DTL	success	1664	0.07160112499968818	0.062655	11452416	True	False	True	False	True	CO		
+opis_01107	discordant	normal	aioi DTL	success	1664	0.1094779169998219	0.10760099999999999	5275648	True	False	True	False	True	CO	False	
+opis_01107	discordant	normal	aioi DTLX	success	1664	0.15009216599992214	0.14804199999999998	5537792	False	False	False	True	True	CO	True	True
+opis_01107	discordant	fixed	GeneRax DTL	success	1664	0.0212455000000773	0.01817	11403264	True	True	False	True	True	CO		
+opis_01107	discordant	fixed	aioi DTL	success	1664	0.025561249999555002	0.023664	4734976	True	True	True	True	True	CO	False	
+opis_01107	discordant	fixed	aioi DTLX	success	1664	0.03003845800049021	0.028253999999999998	4816896	False	False	False	True	True	CO	True	True
+opis_01451	discordant	normal	GeneRax DTL	success	1630	0.07499304199973267	0.066506	11485184	False	False	False	False	False	CH		
+opis_01451	discordant	normal	aioi DTL	success	1630	0.1403504999998404	0.138509	5193728	False	False	False	False	False	CH	False	
+opis_01451	discordant	normal	aioi DTLX	success	1630	0.24056583299989143	0.238527	5537792	False	False	False	False	False	CH	False	False
+opis_01451	discordant	fixed	GeneRax DTL	success	1630	0.022096249999776774	0.01876	11436032	True	True	False	True	True	CO		
+opis_01451	discordant	fixed	aioi DTL	success	1630	0.02132274999985384	0.019383	4784128	True	True	True	True	True	CO	False	
+opis_01451	discordant	fixed	aioi DTLX	success	1630	0.02580412499992235	0.023843	4849664	False	False	False	True	True	CO	True	True
+opis_03065	discordant	normal	GeneRax DTL	success	1474	0.0774234170003183	0.069849	11485184	True	False	True	False	True	CG		
+opis_03065	discordant	normal	aioi DTL	success	1474	0.13591770800030645	0.133862	5341184	True	False	True	False	True	CG	False	
+opis_03065	discordant	normal	aioi DTLX	success	1474	0.17613395799980935	0.17414	5570560	False	False	False	True	True	CG	True	True
+opis_03065	discordant	fixed	GeneRax DTL	success	1474	0.022472208000181126	0.019076	11419648	True	True	False	True	True	CG		
+opis_03065	discordant	fixed	aioi DTL	success	1474	0.021803374999763037	0.01977	4669440	True	True	True	True	True	CG	False	
+opis_03065	discordant	fixed	aioi DTLX	success	1474	0.027358041000297817	0.025226000000000002	4784128	False	False	False	True	True	CG	True	True
+pele_00288	discordant	normal	GeneRax DTL	success	1682	0.07832133300053101	0.068202	11550720	False	False	False	False	False	CH		
+pele_00288	discordant	normal	aioi DTL	success	1682	0.1594351670000833	0.157297	5242880	False	False	False	False	False	CH	False	
+pele_00288	discordant	normal	aioi DTLX	success	1682	0.3122327499995663	0.30977299999999997	5603328	False	False	False	False	False	CH	False	False
+pele_00288	discordant	fixed	GeneRax DTL	success	1682	0.02085799999986193	0.017634	11436032	True	True	False	True	True	CO		
+pele_00288	discordant	fixed	aioi DTL	success	1682	0.022225875000003725	0.020288	4784128	True	True	True	True	True	CO	False	
+pele_00288	discordant	fixed	aioi DTLX	success	1682	0.02687533300013456	0.024954999999999998	4751360	False	False	False	True	True	CO	True	True
+pele_00353	concordant	normal	GeneRax DTL	success	1238	0.07454537500052538	0.06726599999999999	11485184	False	False	False	True	True	CH		
+pele_00353	concordant	normal	aioi DTL	success	1238	0.14834533300017938	0.14656099999999997	5144576	False	False	False	True	True	CH	False	
+pele_00353	concordant	normal	aioi DTLX	success	1238	0.2882359590003034	0.28587199999999996	5455872	False	False	False	True	True	CH	False	
+pele_00715	concordant	normal	GeneRax DTL	success	1655	0.0750402909998229	0.066756	11468800	False	False	False	True	True	CH		
+pele_00715	concordant	normal	aioi DTL	success	1655	0.155170791999808	0.153007	5275648	False	False	False	True	True	CH	False	
+pele_00715	concordant	normal	aioi DTLX	success	1655	0.3001156250002168	0.29800499999999996	5554176	False	False	False	True	True	CH	False	
+pele_00778	concordant	normal	GeneRax DTL	success	1315	0.07583345799957897	0.06672	11485184	False	False	False	True	True	CH		
+pele_00778	concordant	normal	aioi DTL	success	1315	0.10450316600054066	0.102072	5144576	False	False	False	True	True	CH	False	
+pele_00778	concordant	normal	aioi DTLX	success	1315	0.22032258299987006	0.21813699999999997	5488640	False	False	False	True	True	CH	False	
+pele_00931	concordant	normal	GeneRax DTL	success	1765	0.07383775000016612	0.06612599999999999	11501568	False	False	False	True	True	CH		
+pele_00931	concordant	normal	aioi DTL	success	1765	0.12638658299965755	0.12434799999999999	5210112	False	False	False	True	True	CH	False	
+pele_00931	concordant	normal	aioi DTLX	success	1765	0.26206816700050695	0.259916	5390336	False	False	False	True	True	CH	False	
+pele_01010	concordant	normal	GeneRax DTL	success	1798	0.0755959170001006	0.06763	11567104	False	False	False	True	True	CH		
+pele_01010	concordant	normal	aioi DTL	success	1798	0.1222395000004326	0.12001799999999999	5259264	False	False	False	True	True	CH	False	
+pele_01010	concordant	normal	aioi DTLX	success	1798	0.2471153750002486	0.24495899999999998	5472256	False	False	False	True	True	CH	False	
+pele_01348	concordant	normal	GeneRax DTL	success	1448	0.07955137499993725	0.07150000000000001	11534336	False	False	False	True	True	CH		
+pele_01348	concordant	normal	aioi DTL	success	1448	0.14759483299985732	0.14546499999999998	5357568	False	False	False	True	True	CH	False	
+pele_01348	concordant	normal	aioi DTLX	success	1448	0.2802205000007234	0.278034	5652480	False	False	False	True	True	CH	False	
+pele_01546	concordant	normal	GeneRax DTL	success	1702	0.08071416599977965	0.072166	11501568	False	False	False	True	True	CH		
+pele_01546	concordant	normal	aioi DTL	success	1702	0.11114737499974581	0.109391	5275648	False	False	False	True	True	CH	False	
+pele_01546	concordant	normal	aioi DTLX	success	1702	0.2625043750003897	0.260302	5505024	False	False	False	True	True	CH	False	
+pele_01669	concordant	normal	GeneRax DTL	success	1362	0.07654350000029808	0.067823	11468800	False	False	False	True	True	CH		
+pele_01669	concordant	normal	aioi DTL	success	1362	0.17815083300047263	0.175966	5390336	True	False	True	False	False	CG	False	
+pele_01669	concordant	normal	aioi DTLX	success	1362	0.22446937499989872	0.222208	5734400	False	False	False	False	False	CG	True	
+pele_01846	concordant	normal	GeneRax DTL	success	860	0.07339233299990156	0.06310199999999999	11436032	False	False	False	True	True	CH		
+pele_01846	concordant	normal	aioi DTL	success	860	0.0932518749996234	0.091152	5144576	False	False	False	True	True	CH	False	
+pele_01846	concordant	normal	aioi DTLX	success	860	0.22903620799934288	0.22666899999999998	5406720	False	False	False	True	True	CH	False	
+pele_02080	concordant	normal	GeneRax DTL	success	1700	0.0813844579997749	0.07183699999999998	11485184	False	False	False	True	True	CH		
+pele_02080	concordant	normal	aioi DTL	success	1700	0.1273174170000857	0.125279	5390336	False	False	False	True	True	CH	False	
+pele_02080	concordant	normal	aioi DTLX	success	1700	0.2557450419999441	0.253411	5586944	False	False	False	True	True	CH	False	
+pele_02865	discordant	normal	GeneRax DTL	success	1685	0.0740421669997886	0.06498299999999999	11468800	True	False	True	False	False	CO		
+pele_02865	discordant	normal	aioi DTL	success	1685	0.1329357920003531	0.130884	5210112	False	False	False	False	False	CH	False	
+pele_02865	discordant	normal	aioi DTLX	success	1685	0.2930501250002635	0.290382	5603328	False	False	False	False	False	CO	True	False
+pele_02865	discordant	fixed	GeneRax DTL	success	1685	0.02138804100013658	0.018309	11468800	True	True	False	True	True	CG		
+pele_02865	discordant	fixed	aioi DTL	success	1685	0.021941500000139058	0.019957	4751360	True	True	True	True	True	CG	False	
+pele_02865	discordant	fixed	aioi DTLX	success	1685	0.02758949999952165	0.025426999999999998	4947968	False	False	False	True	True	CG	True	True
+pele_03042	concordant	normal	GeneRax DTL	success	1178	0.07529195799997979	0.06598599999999999	11452416	False	False	False	True	True	CH		
+pele_03042	concordant	normal	aioi DTL	success	1178	0.10376875000019936	0.101792	5177344	False	False	False	True	True	CH	False	
+pele_03042	concordant	normal	aioi DTLX	success	1178	0.23272362500028976	0.230641	5505024	False	False	False	True	True	CH	False	
+pele_03303	concordant	normal	GeneRax DTL	success	1745	0.07749116699960723	0.066164	11501568	False	False	False	True	True	CH		
+pele_03303	concordant	normal	aioi DTL	success	1745	0.13513925000006566	0.13300199999999998	5193728	False	False	False	True	True	CH	False	
+pele_03303	concordant	normal	aioi DTLX	success	1745	0.24592287499945087	0.243747	5423104	False	False	False	True	True	CH	False	
+pele_03516	concordant	normal	GeneRax DTL	success	1614	0.08151649999945221	0.07026299999999999	11468800	False	False	False	True	True	CH		
+pele_03516	concordant	normal	aioi DTL	success	1614	0.182646250000289	0.180616	5406720	False	False	False	True	True	CH	False	
+pele_03516	concordant	normal	aioi DTLX	success	1614	0.346468458000345	0.343887	5718016	False	False	False	True	True	CH	False	
+pele_03771	concordant	normal	GeneRax DTL	success	1563	0.07451904200024728	0.064965	11550720	False	False	False	True	True	CH		
+pele_03771	concordant	normal	aioi DTL	success	1563	0.1575419580003654	0.155435	5275648	False	False	False	True	True	CH	False	
+pele_03771	concordant	normal	aioi DTLX	success	1563	0.3007666249995964	0.298312	5537792	False	False	False	True	True	CH	False	
+pele_03779	concordant	normal	GeneRax DTL	success	720	0.076160250000612	0.06615	11452416	False	False	False	True	True	CH		
+pele_03779	concordant	normal	aioi DTL	success	720	0.17580879199977062	0.174005	5079040	False	False	False	True	True	CH	False	
+pele_03779	concordant	normal	aioi DTLX	success	720	0.35552808299962635	0.35309799999999997	5390336	False	False	False	True	True	CH	False	
+pele_04560	discordant	normal	GeneRax DTL	success	1667	0.08411070799957088	0.074817	11517952	False	False	False	False	False	CH		
+pele_04560	discordant	normal	aioi DTL	success	1667	0.18490783299967006	0.182671	5292032	False	False	False	False	False	CH	False	
+pele_04560	discordant	normal	aioi DTLX	success	1667	0.3497901670007195	0.347611	5554176	False	False	False	False	False	CH	False	False
+pele_04560	discordant	fixed	GeneRax DTL	success	1667	0.023023167000246758	0.019572	11501568	True	True	False	True	True	CO		
+pele_04560	discordant	fixed	aioi DTL	success	1667	0.021748374999333464	0.019802	4669440	True	True	True	True	True	CO	False	
+pele_04560	discordant	fixed	aioi DTLX	success	1667	0.026081957999849692	0.024176999999999997	4882432	False	False	False	True	True	CO	True	True
+phae_02558	concordant	normal	GeneRax DTL	success	1657	0.08312062500044703	0.074461	11534336	False	False	False	True	True	CH		
+phae_02558	concordant	normal	aioi DTL	success	1657	0.17666424999970332	0.174407	5423104	False	False	False	True	True	CH	False	
+phae_02558	concordant	normal	aioi DTLX	success	1657	0.33196316700013995	0.329586	5603328	False	False	False	True	True	CH	False	
+phae_05092	concordant	normal	GeneRax DTL	success	1754	0.08541854199938825	0.076101	11534336	False	False	False	True	True	CH		
+phae_05092	concordant	normal	aioi DTL	success	1754	0.15697550000004412	0.15295299999999998	5259264	False	False	False	True	True	CH	False	
+phae_05092	concordant	normal	aioi DTLX	success	1754	0.3293464589996802	0.326926	5455872	False	False	False	True	True	CH	False	
+phae_05650	concordant	normal	GeneRax DTL	success	1356	0.0805457500000557	0.072477	11501568	False	False	False	True	True	CH		
+phae_05650	concordant	normal	aioi DTL	success	1356	0.13505933299984463	0.132349	5324800	False	False	False	True	True	CH	False	
+phae_05650	concordant	normal	aioi DTLX	success	1356	0.27276537499983533	0.27048300000000003	5603328	False	False	False	True	True	CH	False	
+phae_06114	concordant	normal	GeneRax DTL	success	1169	0.07824287500079663	0.069877	11517952	False	False	False	True	True	CH		
+phae_06114	concordant	normal	aioi DTL	success	1169	0.11675266699967324	0.11456599999999999	5275648	False	False	False	True	True	CH	False	
+phae_06114	concordant	normal	aioi DTLX	success	1169	0.22190066700022726	0.219711	5554176	False	False	False	True	True	CH	False	
+pygo_01811	concordant	normal	GeneRax DTL	success	1763	0.08296195799994166	0.074374	11550720	False	False	False	True	True	CH		
+pygo_01811	concordant	normal	aioi DTL	success	1763	0.12604408300012437	0.123865	5292032	False	False	False	True	True	CH	False	
+pygo_01811	concordant	normal	aioi DTLX	success	1763	0.2624649999997928	0.260051	5603328	False	False	False	True	True	CH	False	
+pygo_01852	concordant	normal	GeneRax DTL	success	1594	0.07696408399988286	0.06768099999999999	11517952	False	False	False	True	True	CH		
+pygo_01852	concordant	normal	aioi DTL	success	1594	0.13486079099948256	0.13272199999999998	5275648	False	False	False	True	True	CH	False	
+pygo_01852	concordant	normal	aioi DTLX	success	1594	0.2133441670002867	0.21112099999999998	5455872	False	False	False	True	True	CH	False	
+pygo_02379	concordant	normal	GeneRax DTL	success	1679	0.08276283400027751	0.073168	11550720	False	False	False	True	True	CH		
+pygo_02379	concordant	normal	aioi DTL	success	1679	0.11732295799993153	0.11520199999999998	5292032	False	False	False	True	True	CH	False	
+pygo_02379	concordant	normal	aioi DTLX	success	1679	0.22594724999999016	0.22381600000000001	5521408	False	False	False	True	True	CH	False	
+pygo_02934	concordant	normal	GeneRax DTL	success	924	0.06762595899999724	0.05828	11468800	False	False	False	True	True	CH		
+pygo_02934	concordant	normal	aioi DTL	success	924	0.26430729200001224	0.26239399999999996	5259264	False	False	False	True	True	CH	False	
+pygo_02934	concordant	normal	aioi DTLX	success	924	0.5357664580005803	0.533064	5472256	False	False	False	True	True	CH	False	
+pygo_03730	concordant	normal	GeneRax DTL	success	1335	0.0741367500004344	0.065493	11485184	False	False	False	True	True	CH		
+pygo_03730	concordant	normal	aioi DTL	success	1335	0.1667558340004689	0.16452999999999998	5341184	False	False	False	True	True	CH	False	
+pygo_03730	concordant	normal	aioi DTLX	success	1335	0.3129993749998903	0.310664	5701632	False	False	False	True	True	CH	False	
+pygo_05541	concordant	normal	GeneRax DTL	success	1284	0.07665908299986768	0.06801099999999999	11534336	False	False	False	True	True	CH		
+pygo_05541	concordant	normal	aioi DTL	success	1284	0.13453683299940167	0.132608	5308416	False	False	False	True	True	CH	False	
+pygo_05541	concordant	normal	aioi DTLX	success	1284	0.25960666599985416	0.256235	5472256	False	False	False	True	True	CH	False	
+pygo_07800	concordant	normal	GeneRax DTL	success	1714	0.0745610839994697	0.06543299999999999	11501568	True	False	True	False	False	CG		
+pygo_07800	concordant	normal	aioi DTL	success	1714	0.16715662499973405	0.16474999999999998	5308416	True	False	True	False	False	CG	False	
+pygo_07800	concordant	normal	aioi DTLX	success	1714	0.21418274999996356	0.211912	5619712	False	False	False	False	False	CG	True	
+pygo_09143	concordant	normal	GeneRax DTL	success	1392	0.08442954099973576	0.07678099999999999	11534336	False	False	False	True	True	CH		
+pygo_09143	concordant	normal	aioi DTL	success	1392	0.14730620800037286	0.14535199999999998	5406720	False	False	False	True	True	CH	False	
+pygo_09143	concordant	normal	aioi DTLX	success	1392	0.275837875000434	0.27357699999999996	5668864	False	False	False	True	True	CH	False	
+pygo_09145	concordant	normal	GeneRax DTL	success	1613	0.07729137499973149	0.070691	11501568	False	False	False	True	True	CH		
+pygo_09145	concordant	normal	aioi DTL	success	1613	0.11129337500005931	0.108999	5210112	False	False	False	True	True	CH	False	
+pygo_09145	concordant	normal	aioi DTLX	success	1613	0.2191655839997111	0.216992	5505024	False	False	False	True	True	CH	False	
+tyto_01949	discordant	normal	GeneRax DTL	success	1530	0.08265624999967258	0.072216	11468800	False	False	False	False	False	CH		
+tyto_01949	discordant	normal	aioi DTL	success	1530	0.15437020900026255	0.15231299999999998	5341184	False	False	False	False	False	CH	False	
+tyto_01949	discordant	normal	aioi DTLX	success	1530	0.33016187500015803	0.32843	5652480	False	False	False	False	False	CH	False	False
+tyto_01949	discordant	fixed	GeneRax DTL	success	1530	0.02198225000029197	0.018661999999999998	11419648	True	True	False	True	True	CG		
+tyto_01949	discordant	fixed	aioi DTL	success	1530	0.020507457999883627	0.018352	4718592	True	True	True	True	True	CG	False	
+tyto_01949	discordant	fixed	aioi DTLX	success	1530	0.026019415999144258	0.023972999999999998	4915200	False	False	False	True	True	CG	True	True
+tyto_02704	discordant	normal	GeneRax DTL	success	940	0.0844624589999512	0.076448	11501568	False	False	False	False	False	CH		
+tyto_02704	discordant	normal	aioi DTL	success	940	0.1741603340005895	0.172008	5406720	False	False	False	False	False	CH	False	
+tyto_02704	discordant	normal	aioi DTLX	success	940	0.39004225000007864	0.38777799999999996	5668864	False	False	False	False	False	CH	False	False
+tyto_02704	discordant	fixed	GeneRax DTL	success	940	0.022936458000003768	0.01958	11534336	True	True	False	True	True	CG		
+tyto_02704	discordant	fixed	aioi DTL	success	940	0.02192612500039104	0.020098	4685824	True	True	True	True	True	CG	False	
+tyto_02704	discordant	fixed	aioi DTLX	success	940	0.026943917000608053	0.024588999999999996	4866048	False	False	False	True	True	CG	True	True

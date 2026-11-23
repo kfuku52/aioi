@@ -1,0 +1,26 @@
+{
+  "s002": {
+    "url": "https://journals.plos.org/plosbiology/article/file?type=supplementary&id=info:doi/10.1371/journal.pbio.1002224.s002",
+    "sha256": "518fd6954602d76d7a73c9047eef0c4c7c4201e2b7f50fdb207ed1e84af422d0"
+  },
+  "TENT.ExaML.tre": {
+    "url": "https://s3.ap-northeast-1.wasabisys.com/gigadb-datasets/live/pub/10.5524/101001_102000/101041/Newick_tree_files/Newick_species_tree_files/TENT.ExaML.tre",
+    "sha256": "ef6dbcf77c6e45eea1760e654fe3ea66d1c7c54d3b7f5d9af0cd3c4d98007f2a"
+  },
+  "nh": {
+    "url": "https://hgdownload.soe.ucsc.edu/goldenPath/galGal6/multiz77way/galGal6.77way.nh",
+    "sha256": "57bad16c57bc3c02f4a334cf311981f602e740aceaf0f695f6fa40b7d2d92bad"
+  },
+  "scientificNames.nh": {
+    "url": "https://hgdownload.soe.ucsc.edu/goldenPath/galGal6/multiz77way/galGal6.77way.scientificNames.nh",
+    "sha256": "e38eab26769c0009352b88c79c8186acd91aca65b6d9caae1c775d76dc1ba760"
+  },
+  "taeGut2ToGalGal4.chain.gz": {
+    "url": "https://hgdownload.soe.ucsc.edu/goldenPath/taeGut2/liftOver/taeGut2ToGalGal4.over.chain.gz",
+    "sha256": "c7009db09fc7e6e035797810534ee21593b1fefbf051df0d3fcc29dcdbe84d63"
+  },
+  "galGal4ToGalGal6.chain.gz": {
+    "url": "https://hgdownload.soe.ucsc.edu/goldenPath/galGal4/liftOver/galGal4ToGalGal6.over.chain.gz",
+    "sha256": "0d02fdd5357ef103440a29d2ec4a32d9bd6bc988ed5b890fa70298723b7bd0cc"
+  }
+}
