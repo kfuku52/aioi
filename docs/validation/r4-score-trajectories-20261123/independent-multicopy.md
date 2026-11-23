@@ -98,3 +98,16 @@ Family C was generated independently from the previous simulations, using the sa
 The three-group schedule with terminal rates gained 17,599.28 joint units relative to production and reduced unrooted RF from 76 to 16. It first matched production's final score in a recorded checkpoint at 41.08 search CPU seconds. Whole-process CPU increased from 141.63 to 147.09 seconds. The two-group schedule with terminal rates crossed that threshold at 38.46 seconds. At fixed early-search policy, five terminal rate evaluations improved the final score by 1,684.43 units after two groups and 1,687.29 after three, at the same respective RF. The adaptive terminal fit with default topology lost 60.40 units against its ordinary continuation.
 
 All eight fits stopped at budget with final joint verification, and independent native and IQ-TREE checks on the returned sequence states. The search suite contains 24 runs. This completed panel covers its eight 120-second protein conditions, with single executions on one independently generated family. The archive includes first target crossings, stop reasons, actual resource use and all model parameters. [Full protein panel and cross-scorer receipts](third-family-protein-search.json.gz)
+
+## Crossing fitted branch vectors and rate mixtures on family C
+
+The four pre-specified LG+R4 schedules each supplied their 10,000-tip tree with fitted lengths and their four-category mixture. All 16 combinations were scored independently by aioi and IQ-TREE with every parameter fixed. The rows give the tree and branch lengths, and columns give the FreeRate mixture. Higher sequence log likelihood is better.
+
+| Tree and branch lengths | Production mixture | Default adaptive | Two early groups + rates | Three early groups + rates |
+|---|---:|---:|---:|---:|
+| Production | −1,264,145.05 | −1,264,205.45 | −1,251,588.96 | −1,251,579.94 |
+| Default adaptive | −1,264,145.05 | −1,264,205.45 | −1,251,588.96 | −1,251,579.94 |
+| Two early groups + rates | −1,265,783.37 | −1,266,228.87 | −1,246,739.43 | −1,246,734.59 |
+| Three early groups + rates | −1,265,593.57 | −1,266,040.43 | −1,246,550.38 | −1,246,545.57 |
+
+Installing the three-group mixture on the production tree and lengths gained 12,565.12 sequence units. The same mixture change on the three-group tree gained 19,048.00. Changing the tree and lengths together lost 1,448.52 units under the production mixture and gained 5,034.37 under the three-group mixture. Averaging over the two orders of replacement assigns 15,806.56 units to the mixture and 1,792.93 to the tree with its branch lengths. Their interaction is 6,482.88 units. The fitted DTL component changed by −0.20 between these endpoints. RF to the simulation truth still fell from 76 to 16. The score decomposition is conditional on these fitted states and combines topology and branch length in the tree block. The registered DNA panel was pending at this snapshot. [All 16 crossed states, input and model identities, RF, resources and scorer receipts](third-family-protein-blocks.json.gz)

@@ -1,3 +1,7 @@
+## November 23 — Most of the independent protein-family score gain is associated with its fitted rate mixture
+
+In 16 fixed-state LG+R4 comparisons on 10,000-tip family C, replacing production's mixture with that from the early three-group fit gained 12,565.12 sequence units on production's tree and 19,048.00 on the early tree. Averaging both orders of replacement assigns 15,806.56 to FreeRate and 1,792.93 to the tree plus fitted lengths. Every cell was verified in native and IQ-TREE. [Full four-by-four likelihood table, interaction and RF](validation/r4-score-trajectories-20261123/independent-multicopy.md#crossing-fitted-branch-vectors-and-rate-mixtures-on-family-c)
+
 ## November 23 — Warm IQ-TREE continuation on 10,000-tip fixed topologies
 
 Eight independent branch-then-model optimization stages on the balanced GTR+R4 simulation preserved every submitted split. Across two starts per topology, the best verified aioi-topology sequence likelihood was 1,355.91 above the independently refitted GeneRax radius-three checkpoint. Two model refits on the aioi tree returned slightly lower scores than their supplied branches and model, so the report retains both stages. Unconstrained external searches were still running. [Fitted increments, timings and independent scorer receipts](validation/r4-score-trajectories-20261123/generax-checkpoints.md#alternating-model-and-branch-refits-on-the-two-fixed-topologies)
