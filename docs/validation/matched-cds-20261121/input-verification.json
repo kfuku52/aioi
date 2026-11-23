@@ -1,0 +1,13 @@
+{
+  "families": 120,
+  "tip_sequences": 2039,
+  "translated_triplets": 611700,
+  "verified_plan_entries": 720,
+  "source_sha256": "2a36f3b08aff609891dd6265181cd5ef79b3e92f49f7a34e5d177a07be0d81d0",
+  "identical_dna_codon_fasta": true,
+  "all_translations_exact": true,
+  "identical_common_start_newick": true,
+  "variable_codon_columns": 22151,
+  "variable_codon_columns_invariant_in_translation": 4247,
+  "median_family_fraction_invariant_after_translation": 0.19171286031042128
+}

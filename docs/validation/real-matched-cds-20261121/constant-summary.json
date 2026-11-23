@@ -1,0 +1,102 @@
+{
+  "design": "bde092c62cf40ff98b1cf199cad400f5c903ab80b6cd47d3021ad6e649b1381f",
+  "binary": "f8db3777852a401ad19d2e44ee531148ea15d773e8a8ac144248324edf6bd35b",
+  "host": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "processor": "Apple M2 Max",
+    "threads": 1,
+    "environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "collector": "954f36dc56db95b711e48b3cfdbe7f60ff067843fcceb7ceb7c32ea26f0aa224"
+  },
+  "run": "9934ed43c4744d8bcdee1501c0ac7902c5e773233768c6288b3eacf1af7ef237",
+  "inputs": "b7a3761e99d685e927a2df3cee41ce2a2adec1854575809c2423bb6ee42cefed",
+  "results": "01d7bcda4f3450166871b69c8f4e4d771fb0278159732391b0913e187c30c63e",
+  "cohorts": {
+    "yeast": {
+      "planned": 100,
+      "paired": 74,
+      "ordinary": {
+        "statuses": {
+          "partial": 26,
+          "success": 74
+        },
+        "roots": 2,
+        "recovered": 0,
+        "false_positive": 0,
+        "terminal_applied": 0,
+        "wall": 2.341086375003215
+      },
+      "auto": {
+        "statuses": {
+          "partial": 26,
+          "success": 74
+        },
+        "roots": 2,
+        "recovered": 0,
+        "false_positive": 0,
+        "terminal_applied": 74,
+        "wall": 2.754831500002183
+      },
+      "root_gains": 0,
+      "root_losses": 0
+    },
+    "grass_positive": {
+      "planned": 3,
+      "paired": 1,
+      "ordinary": {
+        "statuses": {
+          "partial": 2,
+          "success": 1
+        },
+        "roots": 0,
+        "recovered": 1,
+        "false_positive": 0,
+        "terminal_applied": 0,
+        "wall": 0.76849529100582
+      },
+      "auto": {
+        "statuses": {
+          "partial": 2,
+          "success": 1
+        },
+        "roots": 0,
+        "recovered": 1,
+        "false_positive": 0,
+        "terminal_applied": 1,
+        "wall": 0.8879112499998882
+      },
+      "root_gains": 0,
+      "root_losses": 0
+    },
+    "grass_control": {
+      "planned": 58,
+      "paired": 58,
+      "ordinary": {
+        "statuses": {
+          "success": 58
+        },
+        "roots": 43,
+        "recovered": 0,
+        "false_positive": 0,
+        "terminal_applied": 0,
+        "wall": 0.08660279148898553
+      },
+      "auto": {
+        "statuses": {
+          "success": 58
+        },
+        "roots": 43,
+        "recovered": 0,
+        "false_positive": 0,
+        "terminal_applied": 58,
+        "wall": 0.0896386254898971
+      },
+      "root_gains": 0,
+      "root_losses": 0
+    }
+  }
+}

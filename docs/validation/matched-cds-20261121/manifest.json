@@ -1,0 +1,5204 @@
+{
+  "panel": "2a36f3b08aff609891dd6265181cd5ef79b3e92f49f7a34e5d177a07be0d81d0",
+  "archive_fits": "e6c3a981f05ff4be133f026923f46028dc77a4cd15f03b537f7edd0dab044e2e",
+  "archive_results": "39089ccc77e938e0c82cbfc6d9a9b634e62925b335812bdf9debc258c66f7569",
+  "engines": {
+    "setup": {
+      "available": true,
+      "path": "/opt/benchmark/user/.cache/aioi/native-root-speed-20261120/release/build/aioi",
+      "executable_sha256": "23447d894f7514095a1615fd7d33796e4c33a5b207110f3965b407ae4b058346",
+      "libraries": {
+        "/opt/benchmark/user/.cache/aioi/native-root-speed-20261120/release/build/lib/libhmsbeagle-cpu.41.so": "995e70294ad2b647740a1ac349d030cf6c7fd15d1f54fab60931b8df96851433",
+        "/opt/benchmark/user/.cache/aioi/native-root-speed-20261120/release/build/lib/libhmsbeagle.1.dylib": "8d42a0a5e8f8436f3aa35574044d8ed19b8cc6d977023855ea6ca4b5c3fd8ad3"
+      }
+    },
+    "profile": {
+      "available": true,
+      "path": "/opt/benchmark/user/.cache/aioi/rate-mixture-roots-20261121/build/aioi",
+      "executable_sha256": "f8db3777852a401ad19d2e44ee531148ea15d773e8a8ac144248324edf6bd35b",
+      "libraries": {
+        "/opt/benchmark/user/.cache/aioi/rate-mixture-roots-20261121/build/lib/libhmsbeagle-cpu.41.so": "2479c99b4c12b2a978212eedf2953e346868f264529b5343bc7afffe411dfa82",
+        "/opt/benchmark/user/.cache/aioi/rate-mixture-roots-20261121/build/lib/libhmsbeagle.1.dylib": "8d42a0a5e8f8436f3aa35574044d8ed19b8cc6d977023855ea6ca4b5c3fd8ad3"
+      }
+    }
+  },
+  "host": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "processor": "Apple M2 Max",
+    "threads": 1,
+    "environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "collector": "954f36dc56db95b711e48b3cfdbe7f60ff067843fcceb7ceb7c32ea26f0aa224"
+  },
+  "driver": "a5bab0c3d44c1ae9093c3ad361d63ade636b0569e47e72d99e22279d0c73b5f6",
+  "panel_driver": "353c696093a75b2f2ba5f9fd5885f7e4ad9be949ffeaae3194cb2a61073497bb",
+  "decoder": "d749bd50b5426560c9e5c38963b3d530e2b4c89dcc8077684e840be9358a3e74",
+  "design": "097fbb071449ecb164fb4d11906984d6a96b33404298a534c113570a3c0a6294",
+  "inputs": [
+    {
+      "family": "ind-finite_time_asymmetree-DL-000",
+      "tips": 24,
+      "codons": 300,
+      "seed": 1652100000,
+      "cds_sha256": "38affd45a863e6b62713a001ccabaccdf10b16b34064b377212d4b7d0cfba3d4"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-001",
+      "tips": 15,
+      "codons": 300,
+      "seed": 1652101000,
+      "cds_sha256": "a6076ad043648cfdcd2dab8c5811ea01814bfd35a0180368b0e7aff63cd11417"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-002",
+      "tips": 23,
+      "codons": 300,
+      "seed": 1652102000,
+      "cds_sha256": "25f309f0884dfe3732f496adf0a2e6c320979c9f3a9160d3b9e9545856b7f40f"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-003",
+      "tips": 20,
+      "codons": 300,
+      "seed": 1652103000,
+      "cds_sha256": "d4df0bc7f2f9b5d060d1d2af5c8f502cb9019cb78010c64f463dcc8f926bb28e"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-004",
+      "tips": 20,
+      "codons": 300,
+      "seed": 1652104000,
+      "cds_sha256": "8aad48edb24661f8fe5523931609311afe7714f716c893d45d70888062f07bb9"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-005",
+      "tips": 17,
+      "codons": 300,
+      "seed": 1652105000,
+      "cds_sha256": "55d71eb4355a0a322367e4d151b01b96784b9d97daac2ab1b0786591425977cf"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-006",
+      "tips": 16,
+      "codons": 300,
+      "seed": 1652106000,
+      "cds_sha256": "a3a9514f2b2304c98b34d26955e873060737bc9839b4108d76f60397b202e8cb"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-007",
+      "tips": 21,
+      "codons": 300,
+      "seed": 1652107000,
+      "cds_sha256": "32874e7d38a0508f3f40f8d32e663d9ae19181608f302e8597ba82f68c311e1a"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-008",
+      "tips": 14,
+      "codons": 300,
+      "seed": 1652108000,
+      "cds_sha256": "5d1a15c61b112557cdd6b644c9cb7f27093c0669e12682b74852a71c6de6c9c3"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-009",
+      "tips": 21,
+      "codons": 300,
+      "seed": 1652109000,
+      "cds_sha256": "a3e06f6fefe41210fea3c6ab41ac999c40c0bef33bf1f4d49e356b92fbe47726"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-000",
+      "tips": 18,
+      "codons": 300,
+      "seed": 1652400000,
+      "cds_sha256": "b16ff581abcea0141da60c09ef7d76bee0774fc48ada27bba9938ad3404aa1dd"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-001",
+      "tips": 14,
+      "codons": 300,
+      "seed": 1652401000,
+      "cds_sha256": "5fe44d562e73d6d11e621442491d8ff8f347d060cd2607dc0fef2fdaeb46ae0f"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-002",
+      "tips": 15,
+      "codons": 300,
+      "seed": 1652402000,
+      "cds_sha256": "f1d9f2f0ed340f25040fc4499e4764e6f7f07fd4800b1655bf8f99d9dfba1e6c"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-003",
+      "tips": 17,
+      "codons": 300,
+      "seed": 1652403000,
+      "cds_sha256": "4da52da66b20f1250a9039e674b74f23767d2ed40af548e96f8a5eb9822ba0ba"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-004",
+      "tips": 13,
+      "codons": 300,
+      "seed": 1652404000,
+      "cds_sha256": "ead95519c7e8e8c625f27a812ab0db7aa841f86855b7c094fb5e3088badcb7a5"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-005",
+      "tips": 14,
+      "codons": 300,
+      "seed": 1652405000,
+      "cds_sha256": "f9c03348a43bd24c6d88f0f6b5ef4ab72c21e56e9bf9d83b0c51d8d500e4651a"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-006",
+      "tips": 16,
+      "codons": 300,
+      "seed": 1652406000,
+      "cds_sha256": "928bc94ba32dcbce58a993bc9eecb895077cd1628f1bf561870f94c5a297052e"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-007",
+      "tips": 15,
+      "codons": 300,
+      "seed": 1652407000,
+      "cds_sha256": "a66562e54ce50fab5c776d404d001aa07f1655cdd5f25794401745520fff4057"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-008",
+      "tips": 22,
+      "codons": 300,
+      "seed": 1652408000,
+      "cds_sha256": "e4de2826ff58f4fa60ed5bbefed0735c88c5550318c1330691cafccd97a521b4"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-009",
+      "tips": 17,
+      "codons": 300,
+      "seed": 1652409000,
+      "cds_sha256": "69d4ed307b10fea95cdadeb26e6631ff5a39bcd15dedd759d4413002ce3db7c0"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-000",
+      "tips": 12,
+      "codons": 300,
+      "seed": 1652200000,
+      "cds_sha256": "1435b6c1eaf5594d4c084e2e2eecd126a1c6d53bc53ef20c99cce706f73edf34"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-001",
+      "tips": 14,
+      "codons": 300,
+      "seed": 1652201000,
+      "cds_sha256": "b2dab1acd753cfb09e4057fefa2ec152eb777a05a477ec9bd2e3d2bf63d1e095"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-002",
+      "tips": 20,
+      "codons": 300,
+      "seed": 1652202000,
+      "cds_sha256": "ce22cf8319d8380439aa234e89c84b2584c316364e91e68c231572c14d64c0cc"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-003",
+      "tips": 13,
+      "codons": 300,
+      "seed": 1652203000,
+      "cds_sha256": "9676ad44a954111202998c6ebeee01484017fecf644871de303a00ecb0439f6e"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-004",
+      "tips": 22,
+      "codons": 300,
+      "seed": 1652204000,
+      "cds_sha256": "df7dc1dacdd7a1c7a98ed5d2e044916352e98dfa112e8950ad650839962ba8b0"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-005",
+      "tips": 22,
+      "codons": 300,
+      "seed": 1652205000,
+      "cds_sha256": "8a89da3ddde6f67c6716f9cb0d87c7ecd7c463fb6d793877a2e5c11fb43f2f6b"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-006",
+      "tips": 20,
+      "codons": 300,
+      "seed": 1652206000,
+      "cds_sha256": "06b9b8214e9d29ab287579c4d44ecf8466d22b6b5ba0e3d526306b4bff766862"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-007",
+      "tips": 20,
+      "codons": 300,
+      "seed": 1652207000,
+      "cds_sha256": "85023e598ee7f3ec5e36ef15054733af6f656010055755c313c1eaf299351d82"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-008",
+      "tips": 14,
+      "codons": 300,
+      "seed": 1652208000,
+      "cds_sha256": "96efb23db7dd702f86f250723d23b87cca3da9c9f9ea16ab4afe2c60078a303c"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-009",
+      "tips": 18,
+      "codons": 300,
+      "seed": 1652209000,
+      "cds_sha256": "e0a7adda7de0a2908127fb566f5e8eab24b78d0b7f1c794181eae83c27f30cc1"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-000",
+      "tips": 16,
+      "codons": 300,
+      "seed": 1652500000,
+      "cds_sha256": "99ea8aaabddda0bce9a2b68e16053c2671a5540dd64dca222a4aeb676a5bd305"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-001",
+      "tips": 12,
+      "codons": 300,
+      "seed": 1652501000,
+      "cds_sha256": "e9cffac14db0194f3c67d15ab3b6a976fab0636c01b214381293fbcb0a8698c4"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-002",
+      "tips": 14,
+      "codons": 300,
+      "seed": 1652502000,
+      "cds_sha256": "0463eb88ef2dba290f7e62754efd1dc9223e3e374e95c5fa62a90ae8bd542568"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-003",
+      "tips": 16,
+      "codons": 300,
+      "seed": 1652503000,
+      "cds_sha256": "3479d237761b0e47442a8d490f127ce3b4144d6d0a0c227e8e7f217bcbd40d4d"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-004",
+      "tips": 19,
+      "codons": 300,
+      "seed": 1652504000,
+      "cds_sha256": "ded362cf700f4b19dc323c8fe20de9e9740c247a5e8161040343f3d1dd3d2ad5"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-005",
+      "tips": 21,
+      "codons": 300,
+      "seed": 1652505000,
+      "cds_sha256": "6fa6948de75c38f0fceb8a8135ca4fcfd680feff41e9d86bbd86cc73c6e8038c"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-006",
+      "tips": 24,
+      "codons": 300,
+      "seed": 1652506000,
+      "cds_sha256": "9809a3e53a9a744d604e88422aef0f56c7dcb344243e22e344aa7eec1b2e8d42"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-007",
+      "tips": 15,
+      "codons": 300,
+      "seed": 1652507000,
+      "cds_sha256": "4a7fa5cb3ae9a54f19a38b157bd97b66f59c2a1a8be3d17f5521799af74da361"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-008",
+      "tips": 15,
+      "codons": 300,
+      "seed": 1652508000,
+      "cds_sha256": "a5885cbb9547d251a7eba152851bfc55d48433db21790776d53ded90430f5a9b"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-009",
+      "tips": 18,
+      "codons": 300,
+      "seed": 1652509000,
+      "cds_sha256": "661c5e3c630bdf7e975607ea5e5bdc1810717771c5cf11462865058e0226320b"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-000",
+      "tips": 16,
+      "codons": 300,
+      "seed": 1652000000,
+      "cds_sha256": "2bf09ae6696f235d3290d34f272af658254073dc24b5569c76972067b74a6ec4"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-001",
+      "tips": 16,
+      "codons": 300,
+      "seed": 1652001000,
+      "cds_sha256": "0374c9616ff8738e732716872944b361c49920226495bf9d56f98bc1f46c8877"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-002",
+      "tips": 16,
+      "codons": 300,
+      "seed": 1652002000,
+      "cds_sha256": "9b5e008905a691839166be3693b46900e4ab67c7d310f181cb4081e4b510e4ed"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-003",
+      "tips": 16,
+      "codons": 300,
+      "seed": 1652003000,
+      "cds_sha256": "3b520105c0158c17104b63689a835384902f4657c4fd0290a049751529ca0cc9"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-004",
+      "tips": 16,
+      "codons": 300,
+      "seed": 1652004000,
+      "cds_sha256": "cd1ea28aaab4726b21951977ef74a5d956aeef1d9cdd21220e25e3d2969fd7bb"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-005",
+      "tips": 16,
+      "codons": 300,
+      "seed": 1652005000,
+      "cds_sha256": "ee41a980e1bfa5c61d021a6e4e053c963af4979fbea20853c8b57946d5e6e02f"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-006",
+      "tips": 16,
+      "codons": 300,
+      "seed": 1652006000,
+      "cds_sha256": "8ea3cf27835d47c30c45e7fe43da92e1b412bf3ea5857fc1ff7582b9a0534cd0"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-007",
+      "tips": 16,
+      "codons": 300,
+      "seed": 1652007000,
+      "cds_sha256": "2c24eb347507fe8dd6446fb06f78e22ea5b10be864e0ee626567cf43ce2d1812"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-008",
+      "tips": 16,
+      "codons": 300,
+      "seed": 1652008000,
+      "cds_sha256": "465ac5986343b31804b3bab98bcb9c9fa8a93e1d2b51a6c1b659a4b0c58563a5"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-009",
+      "tips": 16,
+      "codons": 300,
+      "seed": 1652009000,
+      "cds_sha256": "ba9aed5ded97a19c407a4868595b62c083b05e5e89a492d8d04493dd1e064471"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-000",
+      "tips": 16,
+      "codons": 300,
+      "seed": 1652300000,
+      "cds_sha256": "a5ac99d6c806abb0d781cc27f43f7073f3e85287843d3e43ead0505d9a596b6e"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-001",
+      "tips": 16,
+      "codons": 300,
+      "seed": 1652301000,
+      "cds_sha256": "2ff2d4e64713d26b24332648f7ac9d8077904213ba79e082bd8133ca334c5d43"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-002",
+      "tips": 16,
+      "codons": 300,
+      "seed": 1652302000,
+      "cds_sha256": "320d0c673dce01bec0de631664c29b8fa658f14b7f830c9d071d82f259a141c6"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-003",
+      "tips": 16,
+      "codons": 300,
+      "seed": 1652303000,
+      "cds_sha256": "e1cb1de6abd61cf521545c47da395fc2ad612b43509e844714b573cb43c06b84"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-004",
+      "tips": 16,
+      "codons": 300,
+      "seed": 1652304000,
+      "cds_sha256": "7645d92b7aff82da2beba13afdb700aec803b2f73d1cb3c587636face1b51855"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-005",
+      "tips": 16,
+      "codons": 300,
+      "seed": 1652305000,
+      "cds_sha256": "4a05ead38d5278ea1fb804721df1a37e33e0a177cdad3e52907ea13446c870e9"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-006",
+      "tips": 16,
+      "codons": 300,
+      "seed": 1652306000,
+      "cds_sha256": "a04e65ac7d019e375178e98ca54ee0380bae054325ef0990af0d9faf5d59a903"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-007",
+      "tips": 16,
+      "codons": 300,
+      "seed": 1652307000,
+      "cds_sha256": "83d183dc6f0306d8e0c8f341d303a91679044289c5d458f1247dc59a0b28ba1f"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-008",
+      "tips": 16,
+      "codons": 300,
+      "seed": 1652308000,
+      "cds_sha256": "faae12af1f5547a74e13ab78ab2f4819ee76fa641d974f8a87cd1b2ab62c020d"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-009",
+      "tips": 16,
+      "codons": 300,
+      "seed": 1652309000,
+      "cds_sha256": "3ce60c4f36f2d56fa9067cba23158a307d51927a8e20f7a4985127da312da5e7"
+    },
+    {
+      "family": "ind-undated_forward-DL-000",
+      "tips": 14,
+      "codons": 300,
+      "seed": 1642100000,
+      "cds_sha256": "eaa6a0026b21d861864d67e49e5614de31e62b7e115f77fd19c7d24c8d78578c"
+    },
+    {
+      "family": "ind-undated_forward-DL-001",
+      "tips": 12,
+      "codons": 300,
+      "seed": 1642101000,
+      "cds_sha256": "18af6cdfbd94ca7981eb75bfdf058544d27039f10c633c5889e2de6d0d60c03c"
+    },
+    {
+      "family": "ind-undated_forward-DL-002",
+      "tips": 16,
+      "codons": 300,
+      "seed": 1642102000,
+      "cds_sha256": "c43d002a031a28d24661f29a90adde4449506b4aa7f8d8a655523b7827a61e25"
+    },
+    {
+      "family": "ind-undated_forward-DL-003",
+      "tips": 14,
+      "codons": 300,
+      "seed": 1642103000,
+      "cds_sha256": "a487c5fb8b76037f869e7e1057ee172338e4d7e62921fe0dbcdbb7a52369800f"
+    },
+    {
+      "family": "ind-undated_forward-DL-004",
+      "tips": 22,
+      "codons": 300,
+      "seed": 1642104000,
+      "cds_sha256": "a13794d82eb647bb4bcee395591694f024845efa2fb7a559a8256b086c0e1445"
+    },
+    {
+      "family": "ind-undated_forward-DL-005",
+      "tips": 13,
+      "codons": 300,
+      "seed": 1642105000,
+      "cds_sha256": "b5665e02cae1742acaa22b7c2d6435a9a089630a533815d5f577b631a93ea81b"
+    },
+    {
+      "family": "ind-undated_forward-DL-006",
+      "tips": 21,
+      "codons": 300,
+      "seed": 1642106000,
+      "cds_sha256": "cdf4cd312ac625948a702d7b077091cbb0cab395dc670c2c10da247bde72d3d3"
+    },
+    {
+      "family": "ind-undated_forward-DL-007",
+      "tips": 20,
+      "codons": 300,
+      "seed": 1642107000,
+      "cds_sha256": "725228029c47d402be42c75fa8b437a2821d2c8756cf29e1e32bbd95b27474bb"
+    },
+    {
+      "family": "ind-undated_forward-DL-008",
+      "tips": 24,
+      "codons": 300,
+      "seed": 1642108000,
+      "cds_sha256": "71ae92c02184fc0ecfe66ba23656d52c0da32d2dda7baad2cc08f335b379169e"
+    },
+    {
+      "family": "ind-undated_forward-DL-009",
+      "tips": 23,
+      "codons": 300,
+      "seed": 1642109000,
+      "cds_sha256": "8fdd95ec74581449ece3bf241a278304c410b212396f867b407f8bda5cc70c0d"
+    },
+    {
+      "family": "ind-undated_forward-DLX-000",
+      "tips": 23,
+      "codons": 300,
+      "seed": 1642400000,
+      "cds_sha256": "cb6e15e78039a457f36de0f899deffb80a8e75ec3a6bcde3e9c29149f4a419d5"
+    },
+    {
+      "family": "ind-undated_forward-DLX-001",
+      "tips": 20,
+      "codons": 300,
+      "seed": 1642401000,
+      "cds_sha256": "9dd2301790200584e81ed94152a58ba55b0c96ce86146e0bfbf3a5e8f6e9b500"
+    },
+    {
+      "family": "ind-undated_forward-DLX-002",
+      "tips": 17,
+      "codons": 300,
+      "seed": 1642402000,
+      "cds_sha256": "8e16465a496a06024e0847ba0382631c0e6967b27f27e31cb03ac95d5290b9bf"
+    },
+    {
+      "family": "ind-undated_forward-DLX-003",
+      "tips": 21,
+      "codons": 300,
+      "seed": 1642403000,
+      "cds_sha256": "1da33df4b0ec30b85380539b8a18968dec68fbfdc666b3d3cd61a1376883b4eb"
+    },
+    {
+      "family": "ind-undated_forward-DLX-004",
+      "tips": 23,
+      "codons": 300,
+      "seed": 1642404000,
+      "cds_sha256": "5faf005d0b87be5defda79390e6df956191ca4d502429721d727da4676f3b6ae"
+    },
+    {
+      "family": "ind-undated_forward-DLX-005",
+      "tips": 17,
+      "codons": 300,
+      "seed": 1642405000,
+      "cds_sha256": "29fc9be777f15bb5a2b509257fc38d73706cbf764a31159b59fef4da3a7a9060"
+    },
+    {
+      "family": "ind-undated_forward-DLX-006",
+      "tips": 14,
+      "codons": 300,
+      "seed": 1642406000,
+      "cds_sha256": "ef76e1dff80f1abb006aea77fad238039eeecc94062cc0473d06d55d5cced080"
+    },
+    {
+      "family": "ind-undated_forward-DLX-007",
+      "tips": 12,
+      "codons": 300,
+      "seed": 1642407000,
+      "cds_sha256": "c88c5a92fc652faefe3c439aa7bf179f0841105bfd5d8d6e1e7448df23ae4a6e"
+    },
+    {
+      "family": "ind-undated_forward-DLX-008",
+      "tips": 17,
+      "codons": 300,
+      "seed": 1642408000,
+      "cds_sha256": "9b0d7c02441b7fb376a29d4d46961814c839d8cbf251ee471238e2cd4edb2f6f"
+    },
+    {
+      "family": "ind-undated_forward-DLX-009",
+      "tips": 15,
+      "codons": 300,
+      "seed": 1642409000,
+      "cds_sha256": "b1eb70f6891c610719b9be78952eca4974b6997e817eb3fda010ba0635a489b7"
+    },
+    {
+      "family": "ind-undated_forward-DTL-000",
+      "tips": 16,
+      "codons": 300,
+      "seed": 1642200000,
+      "cds_sha256": "d0e10082d982125996de1a3f9fe8bd3f4318a4475e1da8a8243bcec510e563c4"
+    },
+    {
+      "family": "ind-undated_forward-DTL-001",
+      "tips": 12,
+      "codons": 300,
+      "seed": 1642201000,
+      "cds_sha256": "e0331f9fbf2f1040c61a26a5e7cfccbdf8039ab1694bf42ad728ef88f86edb4a"
+    },
+    {
+      "family": "ind-undated_forward-DTL-002",
+      "tips": 24,
+      "codons": 300,
+      "seed": 1642202000,
+      "cds_sha256": "827921f773c2618f7ec053174e7dcbfef3cc4ef37bdfe9006432cb71b182b666"
+    },
+    {
+      "family": "ind-undated_forward-DTL-003",
+      "tips": 14,
+      "codons": 300,
+      "seed": 1642203000,
+      "cds_sha256": "72fee7915cd0b6fefbc88cdda6b2cc6c713cfc477804306ba90978b795b84470"
+    },
+    {
+      "family": "ind-undated_forward-DTL-004",
+      "tips": 14,
+      "codons": 300,
+      "seed": 1642204000,
+      "cds_sha256": "06f4bc41a93f317c37636017817a70fe212a69c9ec0d7ffbedd17b5a087745dc"
+    },
+    {
+      "family": "ind-undated_forward-DTL-005",
+      "tips": 16,
+      "codons": 300,
+      "seed": 1642205000,
+      "cds_sha256": "22f23faaa59017f8b60bedfb0dae9df035c9736038e0434062414125253d17b3"
+    },
+    {
+      "family": "ind-undated_forward-DTL-006",
+      "tips": 19,
+      "codons": 300,
+      "seed": 1642206000,
+      "cds_sha256": "efb6fa24a8b5fc70aaccd927f9109386fe065c38b532b428a43fe2feb3ec9281"
+    },
+    {
+      "family": "ind-undated_forward-DTL-007",
+      "tips": 24,
+      "codons": 300,
+      "seed": 1642207000,
+      "cds_sha256": "bc2b5125a0818e3525a1beb67667eb80a73918a141b643610d28cdd7a16a2de6"
+    },
+    {
+      "family": "ind-undated_forward-DTL-008",
+      "tips": 24,
+      "codons": 300,
+      "seed": 1642208000,
+      "cds_sha256": "607c023508751959a3bc6b14e39b8cd1f0a972a5ccc175ff2ccd14fb55b10f5a"
+    },
+    {
+      "family": "ind-undated_forward-DTL-009",
+      "tips": 16,
+      "codons": 300,
+      "seed": 1642209000,
+      "cds_sha256": "1d5cc973f96a6354d8293a68161f041b340aba14d4c6eb9d11465614fbbdd250"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-000",
+      "tips": 14,
+      "codons": 300,
+      "seed": 1642500000,
+      "cds_sha256": "b0de76f67d9dfa0841890f1f8ba196f613b661161b569c2589996f64fea8b488"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-001",
+      "tips": 18,
+      "codons": 300,
+      "seed": 1642501000,
+      "cds_sha256": "0d4db8655ed1b0d1af39c18ee158dfee6ec4f442fe5b24f0bfcd50c35a05c96e"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-002",
+      "tips": 20,
+      "codons": 300,
+      "seed": 1642502000,
+      "cds_sha256": "c85d0b31ad9b7342c23b67d8e7abe73d9e3c11b595b283db17a9a33a0f5c065c"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-003",
+      "tips": 14,
+      "codons": 300,
+      "seed": 1642503000,
+      "cds_sha256": "8772f3954deae7d2bb908a55c881513074bd2b7e7c974665436d11ae984a739e"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-004",
+      "tips": 24,
+      "codons": 300,
+      "seed": 1642504000,
+      "cds_sha256": "719dbc08c4429f847c2d2b62a2dc56b28cbe4031788e65d2e920ab6300d26805"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-005",
+      "tips": 17,
+      "codons": 300,
+      "seed": 1642505000,
+      "cds_sha256": "6b9f0917c8c0267c5aff4717120176919320dcab56d749894b194f242a8e6c0e"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-006",
+      "tips": 18,
+      "codons": 300,
+      "seed": 1642506000,
+      "cds_sha256": "4bb2da93a12d8206f4685c1a18e09048e20753eff9466af24a7ed9d2fcbc076a"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-007",
+      "tips": 17,
+      "codons": 300,
+      "seed": 1642507000,
+      "cds_sha256": "a5353fecfa39b174d57331217b3a67933b2d010303f17769bc379b4d178bbfa3"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-008",
+      "tips": 20,
+      "codons": 300,
+      "seed": 1642508000,
+      "cds_sha256": "f10e7ee5df845d593da1819869c75f5af9b18a55cc58d86824aff09b68d1c583"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-009",
+      "tips": 23,
+      "codons": 300,
+      "seed": 1642509000,
+      "cds_sha256": "ef9a6f78b791e607812dcb64a5e228389109875d293698a5330e20f11aa745d9"
+    },
+    {
+      "family": "ind-undated_forward-S-000",
+      "tips": 13,
+      "codons": 300,
+      "seed": 1642000000,
+      "cds_sha256": "5c5f0e1b783cba070ec4ed4f45031fd10b33d62ff1c72f2648467f13f8f53020"
+    },
+    {
+      "family": "ind-undated_forward-S-001",
+      "tips": 16,
+      "codons": 300,
+      "seed": 1642001000,
+      "cds_sha256": "afb4ba25e01f0d6babc9e74e21c0b64a12aab9a191c0a094809d0f2b70c026b1"
+    },
+    {
+      "family": "ind-undated_forward-S-002",
+      "tips": 16,
+      "codons": 300,
+      "seed": 1642002000,
+      "cds_sha256": "439d3f98eabd24c0a9e1b6c2b7b82a76e8614bd9b9d1196db53d05f37e19a5d6"
+    },
+    {
+      "family": "ind-undated_forward-S-003",
+      "tips": 16,
+      "codons": 300,
+      "seed": 1642003000,
+      "cds_sha256": "346e6c059ffc14b8fec9e2600b8e355875494747702bda80e8ea3989223714a7"
+    },
+    {
+      "family": "ind-undated_forward-S-004",
+      "tips": 16,
+      "codons": 300,
+      "seed": 1642004000,
+      "cds_sha256": "4ffc4dc2ddb2b035b86f0fd116a779a714e2e70245a71a94db59a82dcc63e8d5"
+    },
+    {
+      "family": "ind-undated_forward-S-005",
+      "tips": 16,
+      "codons": 300,
+      "seed": 1642005000,
+      "cds_sha256": "e6ef57aa3d8b464ff79c497ec7b11842040b95048c71a087e6c28926d14c7cfe"
+    },
+    {
+      "family": "ind-undated_forward-S-006",
+      "tips": 16,
+      "codons": 300,
+      "seed": 1642006000,
+      "cds_sha256": "fa0d2d29fe07828f3ac25de75bd5e6539dcf98b8e03ca19cd8b8df531cebeb3b"
+    },
+    {
+      "family": "ind-undated_forward-S-007",
+      "tips": 16,
+      "codons": 300,
+      "seed": 1642007000,
+      "cds_sha256": "2f2f7d365d3639e0e97b758cd3db38c30a2782ed93344e88cf03f204a501b344"
+    },
+    {
+      "family": "ind-undated_forward-S-008",
+      "tips": 14,
+      "codons": 300,
+      "seed": 1642008000,
+      "cds_sha256": "30d4a3c9fdb12e72bd30956b0885a2b9421b5aed76d5e93969eb4906190c61a9"
+    },
+    {
+      "family": "ind-undated_forward-S-009",
+      "tips": 16,
+      "codons": 300,
+      "seed": 1642009000,
+      "cds_sha256": "2fad1f74f36a32da446fe25225e59125d505cfb298297b848d0d4da7d54d22f7"
+    },
+    {
+      "family": "ind-undated_forward-X-000",
+      "tips": 12,
+      "codons": 300,
+      "seed": 1642300000,
+      "cds_sha256": "73e45b4fb42bc7a07a715d2f2926d8eea7266b90dd1de1d2fc85d6679c6bc2a6"
+    },
+    {
+      "family": "ind-undated_forward-X-001",
+      "tips": 16,
+      "codons": 300,
+      "seed": 1642301000,
+      "cds_sha256": "03168168ffdd48095f45dd41ed37decb4a7e0f4a1cd505c5e999094b3898cedd"
+    },
+    {
+      "family": "ind-undated_forward-X-002",
+      "tips": 12,
+      "codons": 300,
+      "seed": 1642302000,
+      "cds_sha256": "3dbf82e349ec260a13ace7870cccb680b0d7d5f193f821d322db848ee885d524"
+    },
+    {
+      "family": "ind-undated_forward-X-003",
+      "tips": 16,
+      "codons": 300,
+      "seed": 1642303000,
+      "cds_sha256": "6d6e7eb2e2f8fcaa0e4b07aacfc5a68149aad420f2b1d32a775c51d469704b69"
+    },
+    {
+      "family": "ind-undated_forward-X-004",
+      "tips": 16,
+      "codons": 300,
+      "seed": 1642304000,
+      "cds_sha256": "c74dff407c8e33a1cf74b2ae7dc6cf662c30cb9b1038c38551fa2e150f56a121"
+    },
+    {
+      "family": "ind-undated_forward-X-005",
+      "tips": 13,
+      "codons": 300,
+      "seed": 1642305000,
+      "cds_sha256": "80aa70f5927d6d3e15dbbffbea1298ac3e1adde676ec9a33866bdbf7a07f331f"
+    },
+    {
+      "family": "ind-undated_forward-X-006",
+      "tips": 16,
+      "codons": 300,
+      "seed": 1642306000,
+      "cds_sha256": "cb83d13447892cadd3c9b71fdbddac339bdba5281d576610332fae73423cc71a"
+    },
+    {
+      "family": "ind-undated_forward-X-007",
+      "tips": 16,
+      "codons": 300,
+      "seed": 1642307000,
+      "cds_sha256": "68912a9c05ace3c0a9dbec324ad5542ca5b32d53258fd6101593a3ec597e6724"
+    },
+    {
+      "family": "ind-undated_forward-X-008",
+      "tips": 12,
+      "codons": 300,
+      "seed": 1642308000,
+      "cds_sha256": "228d66952ba3fa98d6761b737399831daeecab9dae6fffd85f1022f179d786d9"
+    },
+    {
+      "family": "ind-undated_forward-X-009",
+      "tips": 16,
+      "codons": 300,
+      "seed": 1642309000,
+      "cds_sha256": "f91ae5e6860910ac66ece60754095348af283c86d5e55c046f3bb03034fd0767"
+    }
+  ],
+  "plan": [
+    {
+      "family": "ind-finite_time_asymmetree-DL-000",
+      "type": "dna",
+      "start": "common",
+      "input": "13d0598f3385fa5908caaf9109c1013c77c1c4af1ee50e8cb9035ffa735b644b"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-000",
+      "type": "aa",
+      "start": "common",
+      "input": "83d52f8125134c9b33a3176f67d41b77894351eb0a61f82e185d40e651e09d3c"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-000",
+      "type": "codon",
+      "start": "common",
+      "input": "ad2540d29d2be80bfe255b1fec825bbfb5e95f06b73ef9f2eb280688163de221"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-000",
+      "type": "dna",
+      "start": "own",
+      "input": "0ccbc691d07c590c17adb19554b6c97d9ec1091eb08922173bb71a7488b95599"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-000",
+      "type": "aa",
+      "start": "own",
+      "input": "83d52f8125134c9b33a3176f67d41b77894351eb0a61f82e185d40e651e09d3c"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-000",
+      "type": "codon",
+      "start": "own",
+      "input": "34cc45407f1ebdbebab61a67733828202dff2f2c235f66781c229d94dde8c962"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-001",
+      "type": "dna",
+      "start": "common",
+      "input": "8fdccd749401a43c4f9f996cc32bd21ffb4b5e1702a93eb1e5d487ff147e3fb7"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-001",
+      "type": "aa",
+      "start": "common",
+      "input": "f2cd491c154d2a58ad6bdf639995d740c72c859b68a896963023a97ef8be9fc5"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-001",
+      "type": "codon",
+      "start": "common",
+      "input": "2c737ac223edfedbd8c616c8d3ec1909a9a8847e1eb6dc6747d200b868e20a28"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-001",
+      "type": "dna",
+      "start": "own",
+      "input": "d99075d45eb7f43c61a26a0cc92b0310e9914a355fbf8c74d75a21aac06c4d82"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-001",
+      "type": "aa",
+      "start": "own",
+      "input": "f2cd491c154d2a58ad6bdf639995d740c72c859b68a896963023a97ef8be9fc5"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-001",
+      "type": "codon",
+      "start": "own",
+      "input": "bd5f7195f1b9d33e34426dbb610820972c97cafbd763a40e1889d7036f54993b"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-002",
+      "type": "dna",
+      "start": "common",
+      "input": "1674e862a1e1e858d2b874951cd7b141f4fe8b3107c2f4e7d976ba71997194f7"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-002",
+      "type": "aa",
+      "start": "common",
+      "input": "bc7436c4b90a46a2e12d1eea9de8f9e658a97858354f37a6c182cb29226bdea6"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-002",
+      "type": "codon",
+      "start": "common",
+      "input": "83329de9779f67279b07ce95114c701763449528bf043ee3670d408b74f18127"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-002",
+      "type": "dna",
+      "start": "own",
+      "input": "b41eb5a05ae8a7a5c50ac81e980d76a98c78093c78d0bb5f5c04654c298f88a3"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-002",
+      "type": "aa",
+      "start": "own",
+      "input": "bc7436c4b90a46a2e12d1eea9de8f9e658a97858354f37a6c182cb29226bdea6"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-002",
+      "type": "codon",
+      "start": "own",
+      "input": "bfaf95fba7290186a8053dd39ee0b7aea65fa98edd05960282b486893fd76b9d"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-003",
+      "type": "dna",
+      "start": "common",
+      "input": "c3a017d85c913dd1b737372e2c471692f329159b083c448709bf0db9050f92d9"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-003",
+      "type": "aa",
+      "start": "common",
+      "input": "06b09cc2988e81a699cbf1dbc96152da4fe393a21836cdc65b16588b4252dd69"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-003",
+      "type": "codon",
+      "start": "common",
+      "input": "10b55a326939b3f3a62c868943c001c17c4a79308957c7f5e153e2e48aa14d5f"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-003",
+      "type": "dna",
+      "start": "own",
+      "input": "96e81452da296a1e7760d326a3729ad73572e2ff788b990b68b4b91540e55c18"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-003",
+      "type": "aa",
+      "start": "own",
+      "input": "06b09cc2988e81a699cbf1dbc96152da4fe393a21836cdc65b16588b4252dd69"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-003",
+      "type": "codon",
+      "start": "own",
+      "input": "8b4438d09add3d74d4f0c95d8450c57a675bba62dec0d1e1e3859047a16a9f9f"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-004",
+      "type": "dna",
+      "start": "common",
+      "input": "4c7d89175d2f2b84d414734181817856b253a96cae0611b453b5d103aa6b0b77"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-004",
+      "type": "aa",
+      "start": "common",
+      "input": "aec91f4b2c1b0c69cb5f715070757843de8418f78b41ea8c13b2be510b48b4b2"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-004",
+      "type": "codon",
+      "start": "common",
+      "input": "be7e2da7aff2466adafaa36b2ab310f7508d791aa64a558221c768c1b699317e"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-004",
+      "type": "dna",
+      "start": "own",
+      "input": "058e06f4f22f247dbdaa7fef6f58393d536c56961bd41d99f57f074ac07ef8b4"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-004",
+      "type": "aa",
+      "start": "own",
+      "input": "aec91f4b2c1b0c69cb5f715070757843de8418f78b41ea8c13b2be510b48b4b2"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-004",
+      "type": "codon",
+      "start": "own",
+      "input": "680850382e567bd304ea01ccc2c4e1c4db17d41a330b3eb52e62b82e50ca1766"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-005",
+      "type": "dna",
+      "start": "common",
+      "input": "1d52172dd837aa9af537d88cbe0230b4cfbc47969bf125d7de1ed592baa04cac"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-005",
+      "type": "aa",
+      "start": "common",
+      "input": "d0a282e3f7786d0eb461c08db9f7010f43f987e6c7c3514fa22e7fd12eff3583"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-005",
+      "type": "codon",
+      "start": "common",
+      "input": "8d8ebd4dcd8ad0c703555ff63f657d6972c09c168c8cd6138caaa723c38e41e7"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-005",
+      "type": "dna",
+      "start": "own",
+      "input": "b6b963e309b1776a0c8b45d68dac2031d5ec6c5b19ac49eb4260513dce25e2a0"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-005",
+      "type": "aa",
+      "start": "own",
+      "input": "d0a282e3f7786d0eb461c08db9f7010f43f987e6c7c3514fa22e7fd12eff3583"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-005",
+      "type": "codon",
+      "start": "own",
+      "input": "15d776098f425f1a20263a004613fd66859ad8ea1165ec0f89b0c67dd0189a0f"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-006",
+      "type": "dna",
+      "start": "common",
+      "input": "014e5204a6c0b31f2869142f230bb2b72769f3d957be033a97309d4943914268"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-006",
+      "type": "aa",
+      "start": "common",
+      "input": "7510128ed1c71dd689251ff28ee0c66d85e7036bb7902c00e28205d3dd2cf1cd"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-006",
+      "type": "codon",
+      "start": "common",
+      "input": "bfb0d2cdc5be6665e3fe32abec50422bdf3259a4e498b21cb0161c6cae17afaa"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-006",
+      "type": "dna",
+      "start": "own",
+      "input": "df17de0e11b93f11050092f21252d14ae7c83dc33b6191d21cdd7141cf5c1bc1"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-006",
+      "type": "aa",
+      "start": "own",
+      "input": "7510128ed1c71dd689251ff28ee0c66d85e7036bb7902c00e28205d3dd2cf1cd"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-006",
+      "type": "codon",
+      "start": "own",
+      "input": "0581764c85b7f247513efbffd9c39663e588a3dd4220818366cfbd2d18ce8ccf"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-007",
+      "type": "dna",
+      "start": "common",
+      "input": "603dd8f674788e92ed6a4e8764376bfa958993cdc229f02b89f663da2dc2b071"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-007",
+      "type": "aa",
+      "start": "common",
+      "input": "d238e372f733166879cac69f9c7e263e673308f79becaf95e87269dc06ff0afc"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-007",
+      "type": "codon",
+      "start": "common",
+      "input": "76a664c0d75bdec52b6ad93ac91bb6318bce2fbe502928040d12bc6b3f0c3027"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-007",
+      "type": "dna",
+      "start": "own",
+      "input": "ec450cafde457007d411122a8d6c0b05c170ef85ec66a19f39570ec4a0a6f04f"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-007",
+      "type": "aa",
+      "start": "own",
+      "input": "d238e372f733166879cac69f9c7e263e673308f79becaf95e87269dc06ff0afc"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-007",
+      "type": "codon",
+      "start": "own",
+      "input": "4db99c339a30a266531b391c5d492ed9ed28a38df93d0c5881b7730d23ad845d"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-008",
+      "type": "dna",
+      "start": "common",
+      "input": "b862e303b17415ea154c8211ba748f0c812cb89c152ea23a0a0d3742ee4472a8"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-008",
+      "type": "aa",
+      "start": "common",
+      "input": "e4c30fcaf885568db4979d8f31fdab437eda369567545a7fd7cb0c3170ce5506"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-008",
+      "type": "codon",
+      "start": "common",
+      "input": "4b6b1e9bb4b1a1168a89ff12737519576f9b8cb845526559ebc13abd8546e9f4"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-008",
+      "type": "dna",
+      "start": "own",
+      "input": "5aa125e3750617d44680176cc6fe040bba0568379f8b77fa0b174f9de65aaa8a"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-008",
+      "type": "aa",
+      "start": "own",
+      "input": "e4c30fcaf885568db4979d8f31fdab437eda369567545a7fd7cb0c3170ce5506"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-008",
+      "type": "codon",
+      "start": "own",
+      "input": "0705265469ac0873ad5711a9d641a51a2b34df34277a345f3bc30d3cc7c208ab"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-009",
+      "type": "dna",
+      "start": "common",
+      "input": "3fa15aeaca561519611b772020cbdbb157c1465ce18f0d034575ed96059f2599"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-009",
+      "type": "aa",
+      "start": "common",
+      "input": "fcb909002fd374202c137bf742999ffbfea0524fc2f58219f3a50672efc281ae"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-009",
+      "type": "codon",
+      "start": "common",
+      "input": "a1743071b1fc836e809cd2b79bb652f48e36633305b077e7ce742eadcb595658"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-009",
+      "type": "dna",
+      "start": "own",
+      "input": "f81a517da673c5e552a424174706c1d481d50a09a17cff4996217594d8dd1ad3"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-009",
+      "type": "aa",
+      "start": "own",
+      "input": "fcb909002fd374202c137bf742999ffbfea0524fc2f58219f3a50672efc281ae"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DL-009",
+      "type": "codon",
+      "start": "own",
+      "input": "02762c80e26f39e790a06f244f451bbfba0a68e6181aa055f85d6ef3dcb3fb32"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-000",
+      "type": "dna",
+      "start": "common",
+      "input": "4ebb600fd2b8147f4cd54173b397772356730aafd7b8f5d5011dd02701fd7067"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-000",
+      "type": "aa",
+      "start": "common",
+      "input": "7cdfa1d69fa701c8356c99c7718443e10788ff7f9239cc42a04149b2a15c4a5e"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-000",
+      "type": "codon",
+      "start": "common",
+      "input": "5e289e78e7f875968f788f89294eca74990f25aba3079d6f9ca540f3a64871cb"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-000",
+      "type": "dna",
+      "start": "own",
+      "input": "db24b5d17b97cdeaec9a35a859854117a92d25eea53203404036c6607200c636"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-000",
+      "type": "aa",
+      "start": "own",
+      "input": "7cdfa1d69fa701c8356c99c7718443e10788ff7f9239cc42a04149b2a15c4a5e"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-000",
+      "type": "codon",
+      "start": "own",
+      "input": "c573854366557279d99ca9474d2bf9bb3c97ced19d7106858c3cb7e9a538ced9"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-001",
+      "type": "dna",
+      "start": "common",
+      "input": "1b3da5f8bd87abee9fc2abef44fab377c032b5fa21c44cf97f1f706f4915dc0f"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-001",
+      "type": "aa",
+      "start": "common",
+      "input": "927fc7e07b51a5b8ea26d3893edb8e9e9903fc02ee339f9e14b6c5f92fee1b7c"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-001",
+      "type": "codon",
+      "start": "common",
+      "input": "d9c7220e1b244dbc578c62aabb0176899f2c633e73e32a2a0de447eb871dde20"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-001",
+      "type": "dna",
+      "start": "own",
+      "input": "740578c10d94fd10da52cec56e2ac3a5fca3dc0980bf96f9277e0955cd37a9a3"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-001",
+      "type": "aa",
+      "start": "own",
+      "input": "927fc7e07b51a5b8ea26d3893edb8e9e9903fc02ee339f9e14b6c5f92fee1b7c"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-001",
+      "type": "codon",
+      "start": "own",
+      "input": "38ed49a6029433cacf7fa86c647e24b2c9697f1e63ed7c5c3b214e33248a5130"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-002",
+      "type": "dna",
+      "start": "common",
+      "input": "3f0a7309b9918b60ed3eaca4707624944e8e07189ae627ce4af325839db77694"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-002",
+      "type": "aa",
+      "start": "common",
+      "input": "58dffbdf80cafa8c6463e25c1be105763daeba7c0b8b2d062aa8cff72750e0d1"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-002",
+      "type": "codon",
+      "start": "common",
+      "input": "6285ef3c0adfb1f16667da10dea732786db4546265420430dd60afb6c2217083"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-002",
+      "type": "dna",
+      "start": "own",
+      "input": "52aecd8accacb4999f7162d072fc2c5fe338a9bd100489a0a1ae0e7d3a4c7858"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-002",
+      "type": "aa",
+      "start": "own",
+      "input": "58dffbdf80cafa8c6463e25c1be105763daeba7c0b8b2d062aa8cff72750e0d1"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-002",
+      "type": "codon",
+      "start": "own",
+      "input": "9f50d38776e5bf7e4fe0f4000bb7dd585c9a566f0a52ce98f3cfa479bc053944"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-003",
+      "type": "dna",
+      "start": "common",
+      "input": "e5a77740495090d41d974f795c77be4d8d1404498d2e861d40768a53de30bbd1"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-003",
+      "type": "aa",
+      "start": "common",
+      "input": "a1a7e70f3a0f584b25a52bb3d515ac5c7d6b2b67f5a3be5750c664b5d660b4e1"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-003",
+      "type": "codon",
+      "start": "common",
+      "input": "5b8e232e69145093e615120cbebbfd1f376b5709fab899a091affef1d05f47a7"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-003",
+      "type": "dna",
+      "start": "own",
+      "input": "f51c8e7f50e0d07270e2226453ee7326a4823b1db01e87b170c2dc5ced65a516"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-003",
+      "type": "aa",
+      "start": "own",
+      "input": "a1a7e70f3a0f584b25a52bb3d515ac5c7d6b2b67f5a3be5750c664b5d660b4e1"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-003",
+      "type": "codon",
+      "start": "own",
+      "input": "300f576f7c24e03739393a6ab7b317cc8495fa8cf16f6b04fd928906e87e2cca"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-004",
+      "type": "dna",
+      "start": "common",
+      "input": "ffaafc874396ebd408c109ac672984ca81b326e0b647485bf32cada4ed364447"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-004",
+      "type": "aa",
+      "start": "common",
+      "input": "fa28d1b3f782d5aa4cfa09ea783a5b74a911e5acb403b7e28241e076591970de"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-004",
+      "type": "codon",
+      "start": "common",
+      "input": "080f70e1814a66fb949fae31a037dd58b8a75ffd94407099c93cbce5abc0068e"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-004",
+      "type": "dna",
+      "start": "own",
+      "input": "9364f9b183003cc39258d1e9c0ea21735c7d8a125718a95a2d415e3604552965"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-004",
+      "type": "aa",
+      "start": "own",
+      "input": "fa28d1b3f782d5aa4cfa09ea783a5b74a911e5acb403b7e28241e076591970de"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-004",
+      "type": "codon",
+      "start": "own",
+      "input": "a4635c3f0395b06fb46cb75c57016cdfbd397df71c29c68428e0cf10747d1c4e"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-005",
+      "type": "dna",
+      "start": "common",
+      "input": "c3289f331f5cef1f13aa66251ef68898b6e0ad81d9efc10e77b233a4335d6c24"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-005",
+      "type": "aa",
+      "start": "common",
+      "input": "85e6ac6f497b190efb42e860d4d585867f1e065683c218e0dde34256932728d8"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-005",
+      "type": "codon",
+      "start": "common",
+      "input": "9ce20ab697cce81b72513253f13a2240302d1a34541c04a3e69aa2c3c995a5c4"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-005",
+      "type": "dna",
+      "start": "own",
+      "input": "8299f37708ed0cdc45174e2d327d48e950db557baa744e983cbd379f07783530"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-005",
+      "type": "aa",
+      "start": "own",
+      "input": "85e6ac6f497b190efb42e860d4d585867f1e065683c218e0dde34256932728d8"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-005",
+      "type": "codon",
+      "start": "own",
+      "input": "19e72764b78961fc4ace75d51e1e05f440db0c6c2c48435907211aa69299c135"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-006",
+      "type": "dna",
+      "start": "common",
+      "input": "f9f4129d8f696ee4c29da6b5a0af50f6d1b392cfca1a3ef6188f99da4ef766c5"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-006",
+      "type": "aa",
+      "start": "common",
+      "input": "b39e994546d90a745a5bd9616862658f78fc17a85862c7cd84c95a6d3702f4ff"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-006",
+      "type": "codon",
+      "start": "common",
+      "input": "e0de0f7311b249e1a674f7a03767da9d752ae8159080864f94605cea270cb603"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-006",
+      "type": "dna",
+      "start": "own",
+      "input": "3541f99e6d5b76b8768d0af6e658139d19cceb67a44af2a993f01c7023a7af6c"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-006",
+      "type": "aa",
+      "start": "own",
+      "input": "b39e994546d90a745a5bd9616862658f78fc17a85862c7cd84c95a6d3702f4ff"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-006",
+      "type": "codon",
+      "start": "own",
+      "input": "e90312682a156682b9db5fe916a5ccb98b0c8531750b2b6e0ff102be5d6a8212"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-007",
+      "type": "dna",
+      "start": "common",
+      "input": "025fb9898a1147137ac1f51c56f19ac7e13042a60d505d538149183a67d9511e"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-007",
+      "type": "aa",
+      "start": "common",
+      "input": "143f04297f621a4f3a1d8e2cad825ef201f0d7aacc046415d068c8cf5c7afe90"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-007",
+      "type": "codon",
+      "start": "common",
+      "input": "5dfe2b6b79f8560dbb5008577bd274425e184c06fbb81514addfdcb19abde857"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-007",
+      "type": "dna",
+      "start": "own",
+      "input": "a8e1b1d57296e86e4192b6139894059025493d5829300632c386558c4e0cfa21"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-007",
+      "type": "aa",
+      "start": "own",
+      "input": "143f04297f621a4f3a1d8e2cad825ef201f0d7aacc046415d068c8cf5c7afe90"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-007",
+      "type": "codon",
+      "start": "own",
+      "input": "e0ab139b74c5f953922c09f7267cfe69ecb726e55158e4775f8942da8b1f76f8"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-008",
+      "type": "dna",
+      "start": "common",
+      "input": "8570d555ccfc36988f00666068099a5131fad7a9bb52b98260c614320e1c8a90"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-008",
+      "type": "aa",
+      "start": "common",
+      "input": "7de6dda4c95133910c8d82757aa8fefc4312303b861d3a96242a29bcb40c92a8"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-008",
+      "type": "codon",
+      "start": "common",
+      "input": "fc20838741a358f7a71e8fc583c4fffdcbc754d52435664eb81fdb7f567fead8"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-008",
+      "type": "dna",
+      "start": "own",
+      "input": "d450ff22ca0e8d1adcd03ec36c11f16d77935d64823f0b99a2f59a5d8eb68d91"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-008",
+      "type": "aa",
+      "start": "own",
+      "input": "7de6dda4c95133910c8d82757aa8fefc4312303b861d3a96242a29bcb40c92a8"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-008",
+      "type": "codon",
+      "start": "own",
+      "input": "ceaebf78f7cccc85884331009ae6a79bda18bf783ed2a68aa380ee4c401fa309"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-009",
+      "type": "dna",
+      "start": "common",
+      "input": "701b2e2ca1b0f67cd6b8f83a3b4839aa4e5b5e3c30b9c853b24822f466610221"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-009",
+      "type": "aa",
+      "start": "common",
+      "input": "3d99a35e6436058b0767e1a36a60598adf3a1c10032f7cac9c17483b503fa5ed"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-009",
+      "type": "codon",
+      "start": "common",
+      "input": "a1daaedb79d654535dc562ef8d7076cef37adcdf69a5a0c28895b8713b04414d"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-009",
+      "type": "dna",
+      "start": "own",
+      "input": "fe11bdc5c7213aa7e914b58fab86ecc5b2523c24f14b06f4f77f049f4a9b39fb"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-009",
+      "type": "aa",
+      "start": "own",
+      "input": "3d99a35e6436058b0767e1a36a60598adf3a1c10032f7cac9c17483b503fa5ed"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DLX-009",
+      "type": "codon",
+      "start": "own",
+      "input": "09ec45a624df3f32e24f92180c83993ce33da9c47672ca684e3b927a0cbc55e4"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-000",
+      "type": "dna",
+      "start": "common",
+      "input": "de8d07cd61fa2a1f6f4e564bc0499f8ef1f693fe781bbcd1f9687ac6bf2a57c9"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-000",
+      "type": "aa",
+      "start": "common",
+      "input": "78d679b02ee48af13e23258fa24a03364f8743315cb1b31b7a4ea47eef98de4c"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-000",
+      "type": "codon",
+      "start": "common",
+      "input": "a4878e0ade32d468bf10516f8121b6bd42b7db02d82b558793ab7439d8dbc0cd"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-000",
+      "type": "dna",
+      "start": "own",
+      "input": "d6e76c1e0612cf959a768f54b34d081f65cc12eea31a3a791d3dd4281667f628"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-000",
+      "type": "aa",
+      "start": "own",
+      "input": "78d679b02ee48af13e23258fa24a03364f8743315cb1b31b7a4ea47eef98de4c"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-000",
+      "type": "codon",
+      "start": "own",
+      "input": "43e0e729355af732d158d489dddc18fe95514800e4987ced48a27ecff469dfea"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-001",
+      "type": "dna",
+      "start": "common",
+      "input": "362a71519e50d227021d57fcde97b88b2efe54ab1ad8c6d1c3f1e204d6586c6f"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-001",
+      "type": "aa",
+      "start": "common",
+      "input": "d06369a25d7f20e8ba4ffcead996cfc6b3c55a197bb61a3ad1f42fd42662536f"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-001",
+      "type": "codon",
+      "start": "common",
+      "input": "c36c3faad2bdf197b523219afac3d416a8335ef1acaace1e318ff5c02818a2cc"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-001",
+      "type": "dna",
+      "start": "own",
+      "input": "3c296a711c8a6b6d40588354d3b5967811d7755fdcc6872e3bb814092e1917b9"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-001",
+      "type": "aa",
+      "start": "own",
+      "input": "d06369a25d7f20e8ba4ffcead996cfc6b3c55a197bb61a3ad1f42fd42662536f"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-001",
+      "type": "codon",
+      "start": "own",
+      "input": "aaa5874e89e5dc19f53528cd90fb48f495db798b379ff4fa9aaf4762a6600a03"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-002",
+      "type": "dna",
+      "start": "common",
+      "input": "87aa64bdeccbee683da6770bff4b489abe06c85ee08923052a6067458c283313"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-002",
+      "type": "aa",
+      "start": "common",
+      "input": "96766a65d4da592bc23cb3e91505311a2272f0b48b5175423a4cf9a38b100c9e"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-002",
+      "type": "codon",
+      "start": "common",
+      "input": "6bfe3141ce74636b0b31ad43c97e12a498df8b470aa587d7ac878c086af10ba8"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-002",
+      "type": "dna",
+      "start": "own",
+      "input": "bc87f5941999df3ae78dcc7e34858dbea0df71de038ac900a908f1e5902436ac"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-002",
+      "type": "aa",
+      "start": "own",
+      "input": "96766a65d4da592bc23cb3e91505311a2272f0b48b5175423a4cf9a38b100c9e"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-002",
+      "type": "codon",
+      "start": "own",
+      "input": "83e37317ff1c3fd01ef7f14ebbb9aaaaee7dea048d6af2460bdef8fbad541e06"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-003",
+      "type": "dna",
+      "start": "common",
+      "input": "ca966d563b1378f4db031bc3cc1c629a2841312a108852f33978f5826b252e6f"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-003",
+      "type": "aa",
+      "start": "common",
+      "input": "b3e0e2c8bc083d6af32d8f4d3e8c0fa294f048f35d441af39b3071f0a54bed26"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-003",
+      "type": "codon",
+      "start": "common",
+      "input": "a4b6f9278a903c149bca5ef0c8a71dc4ac1465a71cb30598a0745d5c8b056273"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-003",
+      "type": "dna",
+      "start": "own",
+      "input": "7450e21323e14ccb605ab6ce441b88a2ce2f08dc747cb8ba8e71048de7d3b92e"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-003",
+      "type": "aa",
+      "start": "own",
+      "input": "b3e0e2c8bc083d6af32d8f4d3e8c0fa294f048f35d441af39b3071f0a54bed26"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-003",
+      "type": "codon",
+      "start": "own",
+      "input": "f934f9a4ffdd0ce231f15bc978633b08e3cdcc44b861afefeebd06802985018c"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-004",
+      "type": "dna",
+      "start": "common",
+      "input": "549258386e09ffedfb39ae7b1f908fe725ae1b7b5cdcd7fa674d26c6d7142e15"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-004",
+      "type": "aa",
+      "start": "common",
+      "input": "addb3fe045b5f3af657a568c038e354128eb4a83b00c4083054ffb03a75c2448"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-004",
+      "type": "codon",
+      "start": "common",
+      "input": "4be8395b5df9a3063c57ace8c038355e7a782ce79b7099ad073d450a13876518"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-004",
+      "type": "dna",
+      "start": "own",
+      "input": "9c51289cb3360e87705a42a681bf1ee7068d96ecf8ce8ef5624944aa48e789e9"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-004",
+      "type": "aa",
+      "start": "own",
+      "input": "addb3fe045b5f3af657a568c038e354128eb4a83b00c4083054ffb03a75c2448"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-004",
+      "type": "codon",
+      "start": "own",
+      "input": "7419118fdeea41b30031dd29909f62dc9e2692957f0a66c81fcfcc8173012118"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-005",
+      "type": "dna",
+      "start": "common",
+      "input": "68f2ab6a887a5ce3f6d640e5cc27300a5c5fd77de1552c1d3e78aeffca8216ab"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-005",
+      "type": "aa",
+      "start": "common",
+      "input": "a8935316ec134ad426df9277e49666a1f990efcfaabc8e744cbf5ee2c673f2c1"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-005",
+      "type": "codon",
+      "start": "common",
+      "input": "2998af84d3d954e8ded147fa67394fca0565dd6942e8065ee4bac91ebf02a052"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-005",
+      "type": "dna",
+      "start": "own",
+      "input": "13ac91303671d9f9c2a91cb7cee7cf34af33db8e76a818b0da4b2bebb781da6e"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-005",
+      "type": "aa",
+      "start": "own",
+      "input": "a8935316ec134ad426df9277e49666a1f990efcfaabc8e744cbf5ee2c673f2c1"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-005",
+      "type": "codon",
+      "start": "own",
+      "input": "962372f4ee5d71471c09c76e3c738f0c4158bd4ec05dd2a2c704b2a318d3fe87"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-006",
+      "type": "dna",
+      "start": "common",
+      "input": "87d0c5610e102c2123c51cee1230f26bf4cdddc32447511bae6cde7e488a26d3"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-006",
+      "type": "aa",
+      "start": "common",
+      "input": "2655503971f5380f684044e12400fe699b041af7c4af82b23a4e47ccc4f99b6f"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-006",
+      "type": "codon",
+      "start": "common",
+      "input": "64b06d8392368355cc4c755b7c1b311bad01565287a5cead2e9f98a2904b519b"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-006",
+      "type": "dna",
+      "start": "own",
+      "input": "6f94946789b69c98088b98bc479e9875bfa0f55d36f19949b4240b73373ea8ec"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-006",
+      "type": "aa",
+      "start": "own",
+      "input": "2655503971f5380f684044e12400fe699b041af7c4af82b23a4e47ccc4f99b6f"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-006",
+      "type": "codon",
+      "start": "own",
+      "input": "33dfe5f176a51703f736a67168e339f51dd0fc831509e7aaa5488e0ddc7d1a20"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-007",
+      "type": "dna",
+      "start": "common",
+      "input": "0a96efe63fb4a7eae8e3dd2b9076b6e6e68f19af8177c22ae6bfe12f1616c71e"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-007",
+      "type": "aa",
+      "start": "common",
+      "input": "149daf7649f383b3aeae2fe74e292f33b7648e40b58a6d49edccbc288446810c"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-007",
+      "type": "codon",
+      "start": "common",
+      "input": "b4ceb8f662b40f37d8ddbbd84163bf453377a7b8f00de15b31b69798f6de5dfa"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-007",
+      "type": "dna",
+      "start": "own",
+      "input": "ddd207e293c4d2c10dda4b1845dcdcb96e1df75524c8f4b90cf8ca96a808d363"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-007",
+      "type": "aa",
+      "start": "own",
+      "input": "149daf7649f383b3aeae2fe74e292f33b7648e40b58a6d49edccbc288446810c"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-007",
+      "type": "codon",
+      "start": "own",
+      "input": "3680195c7410ca5dbc2039fc584d46f094b8080faf0b607f43e71f3d9e9ccb62"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-008",
+      "type": "dna",
+      "start": "common",
+      "input": "b7c15db4156882bb4284ecff3574edf6903366abc1f1952243cc1a9c0ca62cbc"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-008",
+      "type": "aa",
+      "start": "common",
+      "input": "a2ec129c75d7439b86db7958de588bec969b3cc4f5851b45178d0a57afd7d7a7"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-008",
+      "type": "codon",
+      "start": "common",
+      "input": "5264f44e571844fb7cdcebb0198212ca6776d2cbae8f9ed8444abc6b341f150d"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-008",
+      "type": "dna",
+      "start": "own",
+      "input": "50f6917bbe21607bcd87c05ab19b031139d06b144a2c9f960ffbb5916442e900"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-008",
+      "type": "aa",
+      "start": "own",
+      "input": "a2ec129c75d7439b86db7958de588bec969b3cc4f5851b45178d0a57afd7d7a7"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-008",
+      "type": "codon",
+      "start": "own",
+      "input": "836a2769072d2f8e26d40a7b7d7fa4de7435921c7527e492ce42d61b3c004270"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-009",
+      "type": "dna",
+      "start": "common",
+      "input": "338d2d17acadf56b8a193acd7aa461a20cd282ea1d67feddf9b39cab11fcf464"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-009",
+      "type": "aa",
+      "start": "common",
+      "input": "91171acba23da496528973dd937bf50b82c9e377bd98101bae89521ab76ef53f"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-009",
+      "type": "codon",
+      "start": "common",
+      "input": "53b7012c71e2fb7067db48a2171e5cdc0949f1e6676b26b176bddb964215577e"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-009",
+      "type": "dna",
+      "start": "own",
+      "input": "375d1308f71162a85239653f108de901d648c82a4f764593549740b90f6c71e1"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-009",
+      "type": "aa",
+      "start": "own",
+      "input": "91171acba23da496528973dd937bf50b82c9e377bd98101bae89521ab76ef53f"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTL-009",
+      "type": "codon",
+      "start": "own",
+      "input": "436c617d3d789c57d56110e4224cfdba1172c912c9dc3ea5782e9c45c10186e7"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-000",
+      "type": "dna",
+      "start": "common",
+      "input": "8cfbf708bc42183991602d445cd88c9dc74970a79f02a9960d7c74c4f14bded0"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-000",
+      "type": "aa",
+      "start": "common",
+      "input": "9c2dac9a124c84f1513f238beda95a76c9ed7d77759d2ad46d71d1dd7bd68af3"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-000",
+      "type": "codon",
+      "start": "common",
+      "input": "24960d696e2d84da543b7ce91215a2ffd5a62340cb7cdaa204a11938410ee962"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-000",
+      "type": "dna",
+      "start": "own",
+      "input": "556a92713d16b79e51f8018b389e66df8d0baa9702be4e4eae7e224a9d357a6d"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-000",
+      "type": "aa",
+      "start": "own",
+      "input": "9c2dac9a124c84f1513f238beda95a76c9ed7d77759d2ad46d71d1dd7bd68af3"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-000",
+      "type": "codon",
+      "start": "own",
+      "input": "fc56659fc3f819cd6c015fa65fd1b832ea29e200e37ae05d32c7801de84e3d19"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-001",
+      "type": "dna",
+      "start": "common",
+      "input": "1f1534d0ece9465e42a4e25b5c77e750e601e6f34201e8b9097e4ef7493e39a0"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-001",
+      "type": "aa",
+      "start": "common",
+      "input": "dee5209f413eef873ae6d118b7193243825015caa50c2073311a0af2f3c5ce02"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-001",
+      "type": "codon",
+      "start": "common",
+      "input": "a42af5c6d11767b24c895d5cb4b599c224fa0ad489fb3aa670c1776f00490965"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-001",
+      "type": "dna",
+      "start": "own",
+      "input": "8e9b2e0728f6c496751e026e3eba8bcfb5d6dcf8ea10871f5b6826011cb4bfa4"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-001",
+      "type": "aa",
+      "start": "own",
+      "input": "dee5209f413eef873ae6d118b7193243825015caa50c2073311a0af2f3c5ce02"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-001",
+      "type": "codon",
+      "start": "own",
+      "input": "028e9b8878faa9075cf81715175b681263cb4264e8f3ebaf042b8495dfb665d1"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-002",
+      "type": "dna",
+      "start": "common",
+      "input": "d671bd46c9b979e74333f41a89bcfe175230cc5657a3a124a4e9cb8869217250"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-002",
+      "type": "aa",
+      "start": "common",
+      "input": "9d8a1e964a77361371b69e90844024efaaade76faae12c892814958bf95236ec"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-002",
+      "type": "codon",
+      "start": "common",
+      "input": "b62cb3d38c442df1bc744110f6f08c96c176793e5b9b62929d7b230ce391d643"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-002",
+      "type": "dna",
+      "start": "own",
+      "input": "d8de897dcbaed1802ae41f600ae69dd9a9a00b3b171f451cf46e209fd10f3adc"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-002",
+      "type": "aa",
+      "start": "own",
+      "input": "9d8a1e964a77361371b69e90844024efaaade76faae12c892814958bf95236ec"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-002",
+      "type": "codon",
+      "start": "own",
+      "input": "f81c080e18f6bb0542fcfbd5dd104a49d8e8b5afe2c80fc59c137d150c4d7609"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-003",
+      "type": "dna",
+      "start": "common",
+      "input": "782bd5eacbe60801107199f67fc74f77c86d32917cb76aba683af74b0696bada"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-003",
+      "type": "aa",
+      "start": "common",
+      "input": "2ea75c237c02ee85a6c87e2f77808e327fd458269af8f09eb444bbdb22128ffa"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-003",
+      "type": "codon",
+      "start": "common",
+      "input": "d85af938adfff6c4573b20846e0414ca69a1697eb4a928bcbdbb6de67ced9299"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-003",
+      "type": "dna",
+      "start": "own",
+      "input": "32525d234bd91c69b34cb55531cca8039ab9ad9e99b259ebacc124dfe685a74e"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-003",
+      "type": "aa",
+      "start": "own",
+      "input": "2ea75c237c02ee85a6c87e2f77808e327fd458269af8f09eb444bbdb22128ffa"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-003",
+      "type": "codon",
+      "start": "own",
+      "input": "e283e540a6ddc5e8489ed6f001c765080fe00c9eae49e218a0f7a1c1434872b9"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-004",
+      "type": "dna",
+      "start": "common",
+      "input": "86efe7f1f62610ca5e01f89ca2008289f3cfdee874c2d84f2cdae836d8fbc1b4"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-004",
+      "type": "aa",
+      "start": "common",
+      "input": "4589c2586be1dae85c36e4e410c0951e2d96e267233bd25651f1f9eaa1144493"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-004",
+      "type": "codon",
+      "start": "common",
+      "input": "17f28c4a7513ae64f0adc486a6fe29bd6bd1e88bdf11fcfc573766f67cc37550"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-004",
+      "type": "dna",
+      "start": "own",
+      "input": "9cbef002388c20016eca66b51f586d25d1adff736829c7c98feaf122f163f5e8"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-004",
+      "type": "aa",
+      "start": "own",
+      "input": "4589c2586be1dae85c36e4e410c0951e2d96e267233bd25651f1f9eaa1144493"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-004",
+      "type": "codon",
+      "start": "own",
+      "input": "8e005cf45bc6efcca4a7e9ec699d2ba28b6bb4bf23801289c202be7206cba341"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-005",
+      "type": "dna",
+      "start": "common",
+      "input": "bba3b46f366d3c6a3685a99e696dbd1702d9c3505283de7d092cfdc4f28ad241"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-005",
+      "type": "aa",
+      "start": "common",
+      "input": "6d91797fcd1fd47b413849ccfc3a61e0eb0b93688382923032b4e639dd407881"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-005",
+      "type": "codon",
+      "start": "common",
+      "input": "5842941e7369d23d000ae4d2ae4ad78ca2d95c06df111e5e2169c229ba36cbfc"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-005",
+      "type": "dna",
+      "start": "own",
+      "input": "7f4ad906d299ad0698ac7211cc321e7eb39f5a3c406d89e442557f2182fae814"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-005",
+      "type": "aa",
+      "start": "own",
+      "input": "6d91797fcd1fd47b413849ccfc3a61e0eb0b93688382923032b4e639dd407881"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-005",
+      "type": "codon",
+      "start": "own",
+      "input": "515ac46a67b226f4624e0c21d62e8e044f7fd760027fb0dbd6b5d495a3c8a309"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-006",
+      "type": "dna",
+      "start": "common",
+      "input": "9ac2355b1844575e9be731376a27f4902954e122005c123c6abdb3c3b690ec24"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-006",
+      "type": "aa",
+      "start": "common",
+      "input": "5a7837c49429ab00762d97cc2d00b158ea3b0f2c34d9996812371d50f80f9b30"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-006",
+      "type": "codon",
+      "start": "common",
+      "input": "27235f46c636361a44baa0b90030227504c2fab17461c94a1cabd4a7d8a2da4f"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-006",
+      "type": "dna",
+      "start": "own",
+      "input": "c6870f61025d65b0f77d3346d88cbcb0aaaad81f85ee159baa551343b2e558a6"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-006",
+      "type": "aa",
+      "start": "own",
+      "input": "5a7837c49429ab00762d97cc2d00b158ea3b0f2c34d9996812371d50f80f9b30"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-006",
+      "type": "codon",
+      "start": "own",
+      "input": "27856e69a29af04cb44bc80de4f57c4fae7c2cfe32d74a6c55637c444a6aa17e"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-007",
+      "type": "dna",
+      "start": "common",
+      "input": "f067bce0f4d4562e861a26b92c3eb88076d29d9022ac4bacd4741df2a51fcddd"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-007",
+      "type": "aa",
+      "start": "common",
+      "input": "1d7e69fcc72556ca0de4ef9d52667b0c2b1343359afd97bf6e78b64b2ce749d4"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-007",
+      "type": "codon",
+      "start": "common",
+      "input": "93eb85ee921cfd116f3115687018f9ee7350de0ee7f846ec73ae44209527595a"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-007",
+      "type": "dna",
+      "start": "own",
+      "input": "8e042e2b28c6e505cc540e96fef77ee54be55a975ec4e050bffa20652c429354"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-007",
+      "type": "aa",
+      "start": "own",
+      "input": "1d7e69fcc72556ca0de4ef9d52667b0c2b1343359afd97bf6e78b64b2ce749d4"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-007",
+      "type": "codon",
+      "start": "own",
+      "input": "860563b76ee577038d856f42b4fbfeb77865e054f170bdfdce10e350a058ad9a"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-008",
+      "type": "dna",
+      "start": "common",
+      "input": "c2ebe02cf7cf975ac879be09c4e1505fee5c8ae28a9666281ba126596255525b"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-008",
+      "type": "aa",
+      "start": "common",
+      "input": "11ade07192c024d55303e361499cd7a5b0f5d141f1c242f3cda9aac5d2527519"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-008",
+      "type": "codon",
+      "start": "common",
+      "input": "7c6a7a22d20a69ed286d9d704a9b4c6028176bc34dd0eabd068fa65febb1b64a"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-008",
+      "type": "dna",
+      "start": "own",
+      "input": "a48a0f59c2f992f34abeecb69f89f66479cdc7e3cccfcbce4837431d74efd31b"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-008",
+      "type": "aa",
+      "start": "own",
+      "input": "11ade07192c024d55303e361499cd7a5b0f5d141f1c242f3cda9aac5d2527519"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-008",
+      "type": "codon",
+      "start": "own",
+      "input": "a289ff874934df8b1a18683ef579989f31467a152d16dc264062e0a6ecc6781c"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-009",
+      "type": "dna",
+      "start": "common",
+      "input": "71ea0a003164bb72cd42b7edcf91b8644a08555642bd4a7e2e6e530957a68737"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-009",
+      "type": "aa",
+      "start": "common",
+      "input": "33b5b25df95b82926221fd424e96e60dc83cb2ce8db82470aa8fdc0e889b28ad"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-009",
+      "type": "codon",
+      "start": "common",
+      "input": "7802e86ca5a8a47b146e0a691cc30c40944e4e128d837c593fa2350d1fae11ca"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-009",
+      "type": "dna",
+      "start": "own",
+      "input": "5679fc2e01841c9d66e8da48c1b0b0ef5b8e3f0eb6c50a3274c92b25c84155c1"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-009",
+      "type": "aa",
+      "start": "own",
+      "input": "33b5b25df95b82926221fd424e96e60dc83cb2ce8db82470aa8fdc0e889b28ad"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-DTLX-009",
+      "type": "codon",
+      "start": "own",
+      "input": "dcefd2767fa0fe6dbe0d836c2ca67a32c67deaa343c3fa9155cac9e7f4940231"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-000",
+      "type": "dna",
+      "start": "common",
+      "input": "2227f020f16426f3ce52fd776aa3efb77761cea062b8b3e9b3e11d075208958f"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-000",
+      "type": "aa",
+      "start": "common",
+      "input": "fd9db11e37d5d4de832124d25b4f7781ebaa623e6aa3a9adfa4ecc92f3b96530"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-000",
+      "type": "codon",
+      "start": "common",
+      "input": "5ec85a4be3bfff9e204ee04539c2c1a4ce94e9f4a2ce8abe0600ed8804d9898f"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-000",
+      "type": "dna",
+      "start": "own",
+      "input": "432523706b9f42acf9cae1cd0478e85954f598d1987c2f7d880627213774d5f1"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-000",
+      "type": "aa",
+      "start": "own",
+      "input": "fd9db11e37d5d4de832124d25b4f7781ebaa623e6aa3a9adfa4ecc92f3b96530"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-000",
+      "type": "codon",
+      "start": "own",
+      "input": "93ed97a1502e22159bd3a9ae08111c7b8f1f2dc4cd5a27ce58221f9cf9b302f9"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-001",
+      "type": "dna",
+      "start": "common",
+      "input": "9de41d36908dd542695f23351e860264db7382c3eef7214c8e4317c02f48f7b1"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-001",
+      "type": "aa",
+      "start": "common",
+      "input": "278cf72f806a1ba424c6eb8451339e8a37e08229e270400327b2effe9516ae59"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-001",
+      "type": "codon",
+      "start": "common",
+      "input": "4f1c059100727afbb4fe8119e5f232dc48355982eea7ac02e21d2bc1bc718bca"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-001",
+      "type": "dna",
+      "start": "own",
+      "input": "7dee7d3bc71dc5de96839a2491a7eaf16d4740d1cba6ab32332e0d3a4eaeeeb7"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-001",
+      "type": "aa",
+      "start": "own",
+      "input": "278cf72f806a1ba424c6eb8451339e8a37e08229e270400327b2effe9516ae59"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-001",
+      "type": "codon",
+      "start": "own",
+      "input": "45f410251c50e1f7d8959a6cfc201b929c2e4c7a9d362bc6ca334a1501d1a977"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-002",
+      "type": "dna",
+      "start": "common",
+      "input": "b61675903db92e98085310dae46de54c787297a835c144ac1692161b8f3dbfb3"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-002",
+      "type": "aa",
+      "start": "common",
+      "input": "bd4a988a9a871a97c30b53e77dc4892a69c579e86622db1dac31455278e7f571"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-002",
+      "type": "codon",
+      "start": "common",
+      "input": "a1130b7971caa9ad18103062100d80c98da34128f80ff55bbc168ab81e460dda"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-002",
+      "type": "dna",
+      "start": "own",
+      "input": "e9f76fb643a8f794676df81c9ff9268333537eecd1e2e14824ebf571c5e0fb39"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-002",
+      "type": "aa",
+      "start": "own",
+      "input": "bd4a988a9a871a97c30b53e77dc4892a69c579e86622db1dac31455278e7f571"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-002",
+      "type": "codon",
+      "start": "own",
+      "input": "bcb28c847c54085b8728ebe74cb9a5dbee8a3460aa4b81790719b8e87e937536"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-003",
+      "type": "dna",
+      "start": "common",
+      "input": "e394a075b97eba062ba649a02ad66a555fc62b794d099d64062425a52a323fce"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-003",
+      "type": "aa",
+      "start": "common",
+      "input": "75d3b3e1220db97ef7daed12f4a7c490ed4357fee62047315033c8b5c973e73b"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-003",
+      "type": "codon",
+      "start": "common",
+      "input": "8e204ea2126379e65becc289af5e38e103801d0df87b63913a833a53fd78749c"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-003",
+      "type": "dna",
+      "start": "own",
+      "input": "4728b7c12973918cbf51bf3473639f52a36afa1899bc6deed5ab9d7725a01ede"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-003",
+      "type": "aa",
+      "start": "own",
+      "input": "75d3b3e1220db97ef7daed12f4a7c490ed4357fee62047315033c8b5c973e73b"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-003",
+      "type": "codon",
+      "start": "own",
+      "input": "24586b226c1dd485964f878de912cc368aed8410c67945703f67c9ac2acd28e3"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-004",
+      "type": "dna",
+      "start": "common",
+      "input": "3508694225fa75f7068607d297122ed1f34e53ce2e1571a9a883c0d0910b1517"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-004",
+      "type": "aa",
+      "start": "common",
+      "input": "17269d171b708a2a4c71485d038ceeb084bc28fa4c1226b81c15bce2384ad0d0"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-004",
+      "type": "codon",
+      "start": "common",
+      "input": "f161ddd95b9fb1088f51e9abc5b13fedc7fcce5c7f3135877ab712e74c5ee4f8"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-004",
+      "type": "dna",
+      "start": "own",
+      "input": "97ab07677002f6cdcfa2e25a22ef5cb41d54b07ecaf703de167b65dc7c687c80"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-004",
+      "type": "aa",
+      "start": "own",
+      "input": "17269d171b708a2a4c71485d038ceeb084bc28fa4c1226b81c15bce2384ad0d0"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-004",
+      "type": "codon",
+      "start": "own",
+      "input": "2d9aad18939758e5b60f89e00a64e9dedcf9c1e1b69ce30249d3a3a5f6a2cdc0"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-005",
+      "type": "dna",
+      "start": "common",
+      "input": "3f69efe515954be9a4c2b5d880f23e70736d4c9e67ff93a2cd56c8780218b62b"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-005",
+      "type": "aa",
+      "start": "common",
+      "input": "b7b8838cfb58d4778c9a49b37633c228cdc95a305fe913d2e90e7de1d163fb77"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-005",
+      "type": "codon",
+      "start": "common",
+      "input": "1a68b942d4f03d11e2e936dae9cd43dfdfd4723a69500d1f192028cbbf02e377"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-005",
+      "type": "dna",
+      "start": "own",
+      "input": "a7c854785e5463ff4511b5008e80c684b2eb816377f077b5b944df73db498a7b"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-005",
+      "type": "aa",
+      "start": "own",
+      "input": "b7b8838cfb58d4778c9a49b37633c228cdc95a305fe913d2e90e7de1d163fb77"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-005",
+      "type": "codon",
+      "start": "own",
+      "input": "3605316934838b2592ec81094bba3a8a3674d576e4ba92d8a516508c602bb19e"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-006",
+      "type": "dna",
+      "start": "common",
+      "input": "ba422356765e574324dbd2f86fad7a18002bc91c048015a58a5bae3042bd0f78"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-006",
+      "type": "aa",
+      "start": "common",
+      "input": "fec0234500d1092d8289d6fc2b0f7bfcca3525766aafcfd5073b32204278bc15"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-006",
+      "type": "codon",
+      "start": "common",
+      "input": "1f18bc2058348fffaf8fd47b5885b575b0502cc7a14056b69e5fbb41c35af5e3"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-006",
+      "type": "dna",
+      "start": "own",
+      "input": "bd81a1a2861023e73cf15e37a84060dd73562cd5f2bc49b4af107a4ef537d6ad"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-006",
+      "type": "aa",
+      "start": "own",
+      "input": "fec0234500d1092d8289d6fc2b0f7bfcca3525766aafcfd5073b32204278bc15"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-006",
+      "type": "codon",
+      "start": "own",
+      "input": "552bc9201d4cbd0ac4f65681e4482982a8fee2e5c2fa5b090c76dd08f9afd4f7"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-007",
+      "type": "dna",
+      "start": "common",
+      "input": "e98ac0aa7d48a6ae7a7aee616f6830a4816e8531e381b355c72c441403cc7b23"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-007",
+      "type": "aa",
+      "start": "common",
+      "input": "c46854325c8b831d768342265909f2de70b5ada7a5213e69d84a62e6483ba223"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-007",
+      "type": "codon",
+      "start": "common",
+      "input": "09469c500ac842cdd66e2601ecab4fc992eaaf077561f7d13ecc86031cfb77a3"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-007",
+      "type": "dna",
+      "start": "own",
+      "input": "ebb0f9c137601df24dc9c2a4e6b6bfe149e8d97950ba0b9592800687f7d6d8a7"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-007",
+      "type": "aa",
+      "start": "own",
+      "input": "c46854325c8b831d768342265909f2de70b5ada7a5213e69d84a62e6483ba223"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-007",
+      "type": "codon",
+      "start": "own",
+      "input": "08405dc76e2d34e81664244ce9034c8c79a58de5071cddccac180ad113df294e"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-008",
+      "type": "dna",
+      "start": "common",
+      "input": "d3c82139fa86530339e92ef64691d14f3a4ff1c95819255ae301e83e1d07376c"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-008",
+      "type": "aa",
+      "start": "common",
+      "input": "488ed9183974459e3acd5d2f4672aea31d1d230b06f58c22060e8b9a072c99bb"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-008",
+      "type": "codon",
+      "start": "common",
+      "input": "6a2ca80dc3234f9690ba17ea47efe9135db697f268600a1d26bf47789e1a8604"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-008",
+      "type": "dna",
+      "start": "own",
+      "input": "35d84beae4f24af32ad537f59175faccc4edc768ed62318d26ff756ac2f00a9a"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-008",
+      "type": "aa",
+      "start": "own",
+      "input": "488ed9183974459e3acd5d2f4672aea31d1d230b06f58c22060e8b9a072c99bb"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-008",
+      "type": "codon",
+      "start": "own",
+      "input": "9c81e11c22e49ab34a4f5da2ad9991f0d3e9918c4c8827b01cdd67e97c2da938"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-009",
+      "type": "dna",
+      "start": "common",
+      "input": "4f5f7d865a43b83e5fb693d1aa120f7b4be1d50035145b71f46d4d71dd01eb44"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-009",
+      "type": "aa",
+      "start": "common",
+      "input": "dcdb40fd24115965c89ff007b4ae996de044edc7dd5cd2b23dda58c0d8f11e2e"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-009",
+      "type": "codon",
+      "start": "common",
+      "input": "bdd3b708bfde7e83e80a36536139482429a55f0b0275bc2bc24641ffe21f7bc7"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-009",
+      "type": "dna",
+      "start": "own",
+      "input": "bbbd9103c2c831f3bb9f719f6ed867d0816997db9af8acbe40bb78de59000133"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-009",
+      "type": "aa",
+      "start": "own",
+      "input": "dcdb40fd24115965c89ff007b4ae996de044edc7dd5cd2b23dda58c0d8f11e2e"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-S-009",
+      "type": "codon",
+      "start": "own",
+      "input": "20e1862f19a0502902c4a2dea7411e8b826f07913611275a0b993c05e4b8fb35"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-000",
+      "type": "dna",
+      "start": "common",
+      "input": "53773b9b5892cc19b334fea387bb9efdfe5fd64a63a2c90a80875a80aeb8a886"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-000",
+      "type": "aa",
+      "start": "common",
+      "input": "9cac9c91f46385b6743b05a0d200464eeb5f59f4cb0d8c12f9d70d93646de0d5"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-000",
+      "type": "codon",
+      "start": "common",
+      "input": "27c422099b76881bd79751241c0a124e1cd5aa8f92f3502fc88a7c25d4bbd72f"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-000",
+      "type": "dna",
+      "start": "own",
+      "input": "f3e02561cd72403ca9bd57f1b3cffffe406cec609382a5540e49096dc0d245b5"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-000",
+      "type": "aa",
+      "start": "own",
+      "input": "9cac9c91f46385b6743b05a0d200464eeb5f59f4cb0d8c12f9d70d93646de0d5"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-000",
+      "type": "codon",
+      "start": "own",
+      "input": "2f216efd174d350fe1c78b0a289d8a0a4a6f472c4d17f5e5a9b2c22d8aa6b7d9"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-001",
+      "type": "dna",
+      "start": "common",
+      "input": "2b8433781ca9beb20474c7e3239e312f947bf9bf10ac7c1336aea389c353f4bf"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-001",
+      "type": "aa",
+      "start": "common",
+      "input": "e823bb5216dea73cfd902c3456a8fcd4aac18d026c0b9b635f9feaa003b66f79"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-001",
+      "type": "codon",
+      "start": "common",
+      "input": "23fe9ec31076f4d1cf36b9a50cb56c747da9969e426193defc75cfc2072e5aa7"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-001",
+      "type": "dna",
+      "start": "own",
+      "input": "413ac28e6f8157f54b582cd7d046ac0842a351f27f0bca019906935c1dc2f80f"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-001",
+      "type": "aa",
+      "start": "own",
+      "input": "e823bb5216dea73cfd902c3456a8fcd4aac18d026c0b9b635f9feaa003b66f79"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-001",
+      "type": "codon",
+      "start": "own",
+      "input": "1a97587f3ff4029899742d5a72b6a042a648506cf6111754d10f55ba34d20a3b"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-002",
+      "type": "dna",
+      "start": "common",
+      "input": "8a6d0a59cd50eab1c50397f0fab9fb308472feff4d6a5373c1deee8917ea5d32"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-002",
+      "type": "aa",
+      "start": "common",
+      "input": "f6340b875e4865f3f1f4e25e235fde9e480a28dc316b02310c82d7a555be1573"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-002",
+      "type": "codon",
+      "start": "common",
+      "input": "d8976993c0965734e6ef81c71648a8c33ee2af35fed441a0b7924a24c88bf626"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-002",
+      "type": "dna",
+      "start": "own",
+      "input": "e7eeaf4fbd93fd58d72946d7307cb4bbcd1a8ac467cfb4165d847c25f4c09a9b"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-002",
+      "type": "aa",
+      "start": "own",
+      "input": "f6340b875e4865f3f1f4e25e235fde9e480a28dc316b02310c82d7a555be1573"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-002",
+      "type": "codon",
+      "start": "own",
+      "input": "b039171b2ac75972d7adf4c3db8303ce894aaf52b85562d1712286cdf0d2428d"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-003",
+      "type": "dna",
+      "start": "common",
+      "input": "5cc7f452da9e09496644687d160d5aa3f5544d8dee0c9d997ae5af0f7260919d"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-003",
+      "type": "aa",
+      "start": "common",
+      "input": "c15658eb291a4022e4ac588c39b72c7f28d194facb420e9970fbbd9c9c1dcc81"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-003",
+      "type": "codon",
+      "start": "common",
+      "input": "15a22ddab56881143d03062b57882f5c0c61df31fbe0f4a434d7001ac8b2c084"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-003",
+      "type": "dna",
+      "start": "own",
+      "input": "e24936e0090529c84d42a814221681bd54f9f8247653e37d6afbb869a73b206b"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-003",
+      "type": "aa",
+      "start": "own",
+      "input": "c15658eb291a4022e4ac588c39b72c7f28d194facb420e9970fbbd9c9c1dcc81"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-003",
+      "type": "codon",
+      "start": "own",
+      "input": "3bbfd11d3b6a0dc6c2be2068abc6a2cb4690f74fa0c8603464406960df7fcbde"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-004",
+      "type": "dna",
+      "start": "common",
+      "input": "59539b90e61fe3a683cf1dc75092c02df3f5fd2492b44995bbe548b30fffeab4"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-004",
+      "type": "aa",
+      "start": "common",
+      "input": "418035d5c3285318506f62f77128de47da4fc43c36e45a1c15e4057e44845afd"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-004",
+      "type": "codon",
+      "start": "common",
+      "input": "d4f7f4b109e9ef07185f9aa388ef27560aed53200153942556056fd8725a400d"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-004",
+      "type": "dna",
+      "start": "own",
+      "input": "540586f60b7da5f853fda6bd143518c75550ddf0c44dabbfba282282f79fc34f"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-004",
+      "type": "aa",
+      "start": "own",
+      "input": "418035d5c3285318506f62f77128de47da4fc43c36e45a1c15e4057e44845afd"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-004",
+      "type": "codon",
+      "start": "own",
+      "input": "ed42534de57d6a10854353a5a7952e7cf2dbb204ebe8eac46e9c0f7664349fd8"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-005",
+      "type": "dna",
+      "start": "common",
+      "input": "bbbc9134ff7b74d5a2eb0f046b4aa1cbbd83fd49648ff5577758203a0eb0d6d3"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-005",
+      "type": "aa",
+      "start": "common",
+      "input": "a6d6f3e22b91b05f79bbd101fbadfab762664d98b8ef9b89ed630caff93b11eb"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-005",
+      "type": "codon",
+      "start": "common",
+      "input": "17d18c08a6261143026b0ba846654902d5609b031178b863cde42eed9f1923f0"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-005",
+      "type": "dna",
+      "start": "own",
+      "input": "91595bfe321dbc6844b26715b1ffdd3bbf2eac51301e6f20dc3714eddfbe3760"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-005",
+      "type": "aa",
+      "start": "own",
+      "input": "a6d6f3e22b91b05f79bbd101fbadfab762664d98b8ef9b89ed630caff93b11eb"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-005",
+      "type": "codon",
+      "start": "own",
+      "input": "6b6e9a4527d869621a9d39e782c3a1357699f6febaeca3eaeec386fed9bc4cab"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-006",
+      "type": "dna",
+      "start": "common",
+      "input": "f108a4154babd5f556cd003019fe42f5d33b91e5fee33a5bfa78c3532c55a567"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-006",
+      "type": "aa",
+      "start": "common",
+      "input": "5c283e96bcb903d3c7c99031b4135ea46d152417ab88502712dc6b24ed2198ff"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-006",
+      "type": "codon",
+      "start": "common",
+      "input": "bf931eb8792cc11f7fc3df0d8d23432dcc6ac6b36e3aae1698236115415f2480"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-006",
+      "type": "dna",
+      "start": "own",
+      "input": "3b515efe3c62b60cbe79034899754466e8f5212f28c1b9205ada64f69e6c6496"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-006",
+      "type": "aa",
+      "start": "own",
+      "input": "5c283e96bcb903d3c7c99031b4135ea46d152417ab88502712dc6b24ed2198ff"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-006",
+      "type": "codon",
+      "start": "own",
+      "input": "28efbe1b49784eb0ed2d969b671ab7c61f1f6975427079f88cde1b023ca19f80"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-007",
+      "type": "dna",
+      "start": "common",
+      "input": "bbcc370a9b4416d57d242b488770833a6f0f6b146b9705e35aef325ee492bfca"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-007",
+      "type": "aa",
+      "start": "common",
+      "input": "1de7f427a475d5f4b4e53cd00d2eae795e50cc10d20e6ede42d2c59f8a74e306"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-007",
+      "type": "codon",
+      "start": "common",
+      "input": "4b32e43b6c52be9fadb9db61ab48409d40c9df7c458befc5aaecab3723ce1c25"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-007",
+      "type": "dna",
+      "start": "own",
+      "input": "c31c754d8cf03366318a1cc443d507d862aaba59bb0bbd1ee9868fdd35706b28"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-007",
+      "type": "aa",
+      "start": "own",
+      "input": "1de7f427a475d5f4b4e53cd00d2eae795e50cc10d20e6ede42d2c59f8a74e306"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-007",
+      "type": "codon",
+      "start": "own",
+      "input": "c8792e2b1faec2cfa04a3bda5acffcc538f3d96e04b63e3fc846db5517ce6758"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-008",
+      "type": "dna",
+      "start": "common",
+      "input": "404ca51aea7a7c1f6c82389f8ec18f5afedd4e863d66cff4e10faacc3f2086ff"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-008",
+      "type": "aa",
+      "start": "common",
+      "input": "27d2feed541637a0f9dc939233143d07e1ae407ca90f2ba7256ba2f7ef275f21"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-008",
+      "type": "codon",
+      "start": "common",
+      "input": "2e60066a24d603ff1adf3b1457c5be8870cd5edf64031381bf5903d3fad226d1"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-008",
+      "type": "dna",
+      "start": "own",
+      "input": "1c9f513e9cc9e920cd57b5c62ce735cce2677c52dd5018d7beddc51dc5c83477"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-008",
+      "type": "aa",
+      "start": "own",
+      "input": "27d2feed541637a0f9dc939233143d07e1ae407ca90f2ba7256ba2f7ef275f21"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-008",
+      "type": "codon",
+      "start": "own",
+      "input": "3acaabcfb850676170068b1632c290f653538546204a41135eb1602c4c4f676e"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-009",
+      "type": "dna",
+      "start": "common",
+      "input": "4f5abed74aa45e3e1d4f568ce4b99e5c62da8d195bc34bf28859f22c52f324ad"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-009",
+      "type": "aa",
+      "start": "common",
+      "input": "3bc60a4cbe941a18f4b3a3191895f3df053e925534b24dbaadd87379e20b00aa"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-009",
+      "type": "codon",
+      "start": "common",
+      "input": "f180bfb908b12a90abdb003ee45478ac661b5586af0f831dfefce8a35a0b6fcf"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-009",
+      "type": "dna",
+      "start": "own",
+      "input": "83e2df5135db97e3f5fb2ba600b2ef3aaf4927b982606b8f9f9553a4dadcca18"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-009",
+      "type": "aa",
+      "start": "own",
+      "input": "3bc60a4cbe941a18f4b3a3191895f3df053e925534b24dbaadd87379e20b00aa"
+    },
+    {
+      "family": "ind-finite_time_asymmetree-X-009",
+      "type": "codon",
+      "start": "own",
+      "input": "c82b51299dc602b1543c06a2adc64b28b3ad959ad864e9abefa2fb4a4eb9f7b3"
+    },
+    {
+      "family": "ind-undated_forward-DL-000",
+      "type": "dna",
+      "start": "common",
+      "input": "c1c9f9cd6858c1f367febda8afab49ed28dce4690a74b9b7598efc354905b55a"
+    },
+    {
+      "family": "ind-undated_forward-DL-000",
+      "type": "aa",
+      "start": "common",
+      "input": "239ee2bf8d9b3ce4939ae278d67e40220aa116aa34b16a01f164e3300627f1cb"
+    },
+    {
+      "family": "ind-undated_forward-DL-000",
+      "type": "codon",
+      "start": "common",
+      "input": "d95841c0cd972d316e817417234df7223e24601c33b6a21f169355f079dbd808"
+    },
+    {
+      "family": "ind-undated_forward-DL-000",
+      "type": "dna",
+      "start": "own",
+      "input": "3aa407d541099e0da1fe11a936f704bbb92231a64019878850f565fdbac1a40e"
+    },
+    {
+      "family": "ind-undated_forward-DL-000",
+      "type": "aa",
+      "start": "own",
+      "input": "239ee2bf8d9b3ce4939ae278d67e40220aa116aa34b16a01f164e3300627f1cb"
+    },
+    {
+      "family": "ind-undated_forward-DL-000",
+      "type": "codon",
+      "start": "own",
+      "input": "0ea4c5bb569c702683310446ec71cc350f8e3d82d62bacb609b3ceb34380098e"
+    },
+    {
+      "family": "ind-undated_forward-DL-001",
+      "type": "dna",
+      "start": "common",
+      "input": "73c86da09d823cd27b3d510c82eb52989bc2cfaec2b4751648457c672007976e"
+    },
+    {
+      "family": "ind-undated_forward-DL-001",
+      "type": "aa",
+      "start": "common",
+      "input": "6d6f20f2a75839023c6e6449b5e549bd0439050c172a5c70fb21beb24c713d5c"
+    },
+    {
+      "family": "ind-undated_forward-DL-001",
+      "type": "codon",
+      "start": "common",
+      "input": "1fb2127f5e79767fcba085f6e5070729d6e3ea081b6d182b57c93a5bd0521fd0"
+    },
+    {
+      "family": "ind-undated_forward-DL-001",
+      "type": "dna",
+      "start": "own",
+      "input": "edb476fd6b1d68151767f054628fe704a0dbd2f13f9f4ee5f78c6621d72bd2a3"
+    },
+    {
+      "family": "ind-undated_forward-DL-001",
+      "type": "aa",
+      "start": "own",
+      "input": "6d6f20f2a75839023c6e6449b5e549bd0439050c172a5c70fb21beb24c713d5c"
+    },
+    {
+      "family": "ind-undated_forward-DL-001",
+      "type": "codon",
+      "start": "own",
+      "input": "eb7ec510f9b40b33a6a5375329133b19e8dc3961f42ab02678bde25940f4bfbe"
+    },
+    {
+      "family": "ind-undated_forward-DL-002",
+      "type": "dna",
+      "start": "common",
+      "input": "238a6a7121574a2fdc5ed4fbaa58ef0f6689725fcb4859a59748de5941223b45"
+    },
+    {
+      "family": "ind-undated_forward-DL-002",
+      "type": "aa",
+      "start": "common",
+      "input": "07f2853e15d400356516b1a0dcb02cbd137f12b7ef39cac0ba1b6e020d9876a1"
+    },
+    {
+      "family": "ind-undated_forward-DL-002",
+      "type": "codon",
+      "start": "common",
+      "input": "926b1e29458964684af48cf601e1b10dade118f506797220909b01cbf4bac5ad"
+    },
+    {
+      "family": "ind-undated_forward-DL-002",
+      "type": "dna",
+      "start": "own",
+      "input": "485b0b5a40779f9ee8a8701f3ba1f75dedd59b39acba6084c0c905975bae3462"
+    },
+    {
+      "family": "ind-undated_forward-DL-002",
+      "type": "aa",
+      "start": "own",
+      "input": "07f2853e15d400356516b1a0dcb02cbd137f12b7ef39cac0ba1b6e020d9876a1"
+    },
+    {
+      "family": "ind-undated_forward-DL-002",
+      "type": "codon",
+      "start": "own",
+      "input": "6269654474633db7672905dac17d65dc018be0a7b48c9526bb4945e93cb7372b"
+    },
+    {
+      "family": "ind-undated_forward-DL-003",
+      "type": "dna",
+      "start": "common",
+      "input": "ea2e2a12ade20f789536516b2e381793196d1563448baa0be5b74e8fb43920b0"
+    },
+    {
+      "family": "ind-undated_forward-DL-003",
+      "type": "aa",
+      "start": "common",
+      "input": "aab678fdd0469ee9e3138171046b5f331953f344c06c2b985f9f7d4b6f0dfc83"
+    },
+    {
+      "family": "ind-undated_forward-DL-003",
+      "type": "codon",
+      "start": "common",
+      "input": "923c19434ab579ccf0bf78bef52e9e1b43c93b2ae37d6c89d11bca87ac875ff4"
+    },
+    {
+      "family": "ind-undated_forward-DL-003",
+      "type": "dna",
+      "start": "own",
+      "input": "3d5ab0b0b6dfae41b05478d643b666b3c6c7c2c483a3cf2bfea6d6c10ac80573"
+    },
+    {
+      "family": "ind-undated_forward-DL-003",
+      "type": "aa",
+      "start": "own",
+      "input": "aab678fdd0469ee9e3138171046b5f331953f344c06c2b985f9f7d4b6f0dfc83"
+    },
+    {
+      "family": "ind-undated_forward-DL-003",
+      "type": "codon",
+      "start": "own",
+      "input": "e1a9873952e07bacb65af09cd4104a00bf5004d9513dc28fe5d4bb6a8f046917"
+    },
+    {
+      "family": "ind-undated_forward-DL-004",
+      "type": "dna",
+      "start": "common",
+      "input": "769b26226597ce3ad7e91515946faa337c90325be2b8e95882920bc10d3ac5cf"
+    },
+    {
+      "family": "ind-undated_forward-DL-004",
+      "type": "aa",
+      "start": "common",
+      "input": "24c2d8ef5a610e0442550593a0e0e90cab3ae861215b05302746341ec2986090"
+    },
+    {
+      "family": "ind-undated_forward-DL-004",
+      "type": "codon",
+      "start": "common",
+      "input": "baed117646bbaf89772c59fe059f4f8aa31b5809585a607a80cdceadc611a646"
+    },
+    {
+      "family": "ind-undated_forward-DL-004",
+      "type": "dna",
+      "start": "own",
+      "input": "b9faca83d1615390b67df243f74200dd3c192699409770a5aab9e848d5e514c9"
+    },
+    {
+      "family": "ind-undated_forward-DL-004",
+      "type": "aa",
+      "start": "own",
+      "input": "24c2d8ef5a610e0442550593a0e0e90cab3ae861215b05302746341ec2986090"
+    },
+    {
+      "family": "ind-undated_forward-DL-004",
+      "type": "codon",
+      "start": "own",
+      "input": "8cd44cc7d196f91c1e0509120b0ac0a1573e283e99eca8c4205984983a13cef4"
+    },
+    {
+      "family": "ind-undated_forward-DL-005",
+      "type": "dna",
+      "start": "common",
+      "input": "85e6edc9a5454ef239588458c6a4c6c70a52d2380392c52cf5f06020c0c79d41"
+    },
+    {
+      "family": "ind-undated_forward-DL-005",
+      "type": "aa",
+      "start": "common",
+      "input": "265cb1bef679791e8a0270235a70f73fbacc528f547a28e7779970fb22d5db36"
+    },
+    {
+      "family": "ind-undated_forward-DL-005",
+      "type": "codon",
+      "start": "common",
+      "input": "ac4098fb4408ba229e527b0a6c40602d601558c9bed5447448d3f238285b972c"
+    },
+    {
+      "family": "ind-undated_forward-DL-005",
+      "type": "dna",
+      "start": "own",
+      "input": "adb51d968255b1d4f3d7523271ede5ca11a298eb9a7de98e4c78c240a3888630"
+    },
+    {
+      "family": "ind-undated_forward-DL-005",
+      "type": "aa",
+      "start": "own",
+      "input": "265cb1bef679791e8a0270235a70f73fbacc528f547a28e7779970fb22d5db36"
+    },
+    {
+      "family": "ind-undated_forward-DL-005",
+      "type": "codon",
+      "start": "own",
+      "input": "d4cfa78c20a9b2d1e624b4311adb100bac4e194eff35eb4e09e6263b0679b500"
+    },
+    {
+      "family": "ind-undated_forward-DL-006",
+      "type": "dna",
+      "start": "common",
+      "input": "ad10a57128220969eed9d089e174dcb2150c21af0d6b17d1a23d4b499ce3372e"
+    },
+    {
+      "family": "ind-undated_forward-DL-006",
+      "type": "aa",
+      "start": "common",
+      "input": "6ea33f7039b56658130b20cdb19ce3fc3b826baf685c169661fb2c5185915416"
+    },
+    {
+      "family": "ind-undated_forward-DL-006",
+      "type": "codon",
+      "start": "common",
+      "input": "06f8b898a13b266793545212de3b8f1a24e456e2006291a5c82a6ee851cfed1c"
+    },
+    {
+      "family": "ind-undated_forward-DL-006",
+      "type": "dna",
+      "start": "own",
+      "input": "2dc5f945138193eeec0ecd17becc5d88deb5cec3de81e255f28ca7bcb92b6f79"
+    },
+    {
+      "family": "ind-undated_forward-DL-006",
+      "type": "aa",
+      "start": "own",
+      "input": "6ea33f7039b56658130b20cdb19ce3fc3b826baf685c169661fb2c5185915416"
+    },
+    {
+      "family": "ind-undated_forward-DL-006",
+      "type": "codon",
+      "start": "own",
+      "input": "721ba8eb309344d4571fedbebc86edd2a78b70035862a8453a83613c24b6bc52"
+    },
+    {
+      "family": "ind-undated_forward-DL-007",
+      "type": "dna",
+      "start": "common",
+      "input": "d356e015a21a15bff6d9bd2b88e8596df1f403243e771d33b643f85fc970961b"
+    },
+    {
+      "family": "ind-undated_forward-DL-007",
+      "type": "aa",
+      "start": "common",
+      "input": "96800bda0c409482cbd8fdba38441834a9093a4f6d2241941ad44bbaa2f3f222"
+    },
+    {
+      "family": "ind-undated_forward-DL-007",
+      "type": "codon",
+      "start": "common",
+      "input": "7a8a042c0542ab2844729154d7bb721d94272c5ed519c15ea976cb2a160e9b8f"
+    },
+    {
+      "family": "ind-undated_forward-DL-007",
+      "type": "dna",
+      "start": "own",
+      "input": "c0edf5d17657834aaa97d51906ba5393e3fb54bdc400c6044ef446e143086e4a"
+    },
+    {
+      "family": "ind-undated_forward-DL-007",
+      "type": "aa",
+      "start": "own",
+      "input": "96800bda0c409482cbd8fdba38441834a9093a4f6d2241941ad44bbaa2f3f222"
+    },
+    {
+      "family": "ind-undated_forward-DL-007",
+      "type": "codon",
+      "start": "own",
+      "input": "6efb4531e3458472497d70f744c86264beb760513da3654099a65fd04d397650"
+    },
+    {
+      "family": "ind-undated_forward-DL-008",
+      "type": "dna",
+      "start": "common",
+      "input": "d1465eeb92afa76c21495cf0eb43a8158044cf428e78908ceea15264ca4de348"
+    },
+    {
+      "family": "ind-undated_forward-DL-008",
+      "type": "aa",
+      "start": "common",
+      "input": "9f60a31d99845b0ecad7c1118e670abdc64dabea9120d70bf3bad157df7d537f"
+    },
+    {
+      "family": "ind-undated_forward-DL-008",
+      "type": "codon",
+      "start": "common",
+      "input": "8ea4289e122545eefa2b32f2483778a4f609e050dad0df6626037f318dbff872"
+    },
+    {
+      "family": "ind-undated_forward-DL-008",
+      "type": "dna",
+      "start": "own",
+      "input": "592aa420eb3d30e5727b1ef6493b8ef400c7e9360fdf182868fc93a748ba238b"
+    },
+    {
+      "family": "ind-undated_forward-DL-008",
+      "type": "aa",
+      "start": "own",
+      "input": "9f60a31d99845b0ecad7c1118e670abdc64dabea9120d70bf3bad157df7d537f"
+    },
+    {
+      "family": "ind-undated_forward-DL-008",
+      "type": "codon",
+      "start": "own",
+      "input": "fe0da054bc8a0909fccb19487301b2454870c748d2db3ef8efe1f128c1c00d4a"
+    },
+    {
+      "family": "ind-undated_forward-DL-009",
+      "type": "dna",
+      "start": "common",
+      "input": "70b4367b0d1f9cacdab050133489d950375c5288ab0be4b33052fe81c10f15ff"
+    },
+    {
+      "family": "ind-undated_forward-DL-009",
+      "type": "aa",
+      "start": "common",
+      "input": "3edd48084f25dc0d80d0f0c1e9d93fcdcc535b565d1a05aaabbcd4940114ac8e"
+    },
+    {
+      "family": "ind-undated_forward-DL-009",
+      "type": "codon",
+      "start": "common",
+      "input": "e422a536b58eb31c7e861955a2efd66706714f0bcb59a67cfc6458666403533c"
+    },
+    {
+      "family": "ind-undated_forward-DL-009",
+      "type": "dna",
+      "start": "own",
+      "input": "bb1cbc391601fdc7884ee52b89dbbbbf85d769dd24f589ee9b1ba0a732f2982f"
+    },
+    {
+      "family": "ind-undated_forward-DL-009",
+      "type": "aa",
+      "start": "own",
+      "input": "3edd48084f25dc0d80d0f0c1e9d93fcdcc535b565d1a05aaabbcd4940114ac8e"
+    },
+    {
+      "family": "ind-undated_forward-DL-009",
+      "type": "codon",
+      "start": "own",
+      "input": "5f96a7f7692d989a4cbef8c4bc6c26135a08aae311ee777c76b703ef60d5b135"
+    },
+    {
+      "family": "ind-undated_forward-DLX-000",
+      "type": "dna",
+      "start": "common",
+      "input": "5015ca2915d5276f2b828debf9a2d47a0755d12b06e5711f1b5b9856d52f3f51"
+    },
+    {
+      "family": "ind-undated_forward-DLX-000",
+      "type": "aa",
+      "start": "common",
+      "input": "24f4e19f958cde77248d306a4e83dab3750cee7fbef6d9c0932c6e1aad5a2161"
+    },
+    {
+      "family": "ind-undated_forward-DLX-000",
+      "type": "codon",
+      "start": "common",
+      "input": "37033367e12fa272f3a381b99991317b79197406ed4142c0c2e1c4efe3a9720e"
+    },
+    {
+      "family": "ind-undated_forward-DLX-000",
+      "type": "dna",
+      "start": "own",
+      "input": "b0425ec303d532ed8b67630d3fc80f33910beaf3ed8b051525cea426ec95edd5"
+    },
+    {
+      "family": "ind-undated_forward-DLX-000",
+      "type": "aa",
+      "start": "own",
+      "input": "24f4e19f958cde77248d306a4e83dab3750cee7fbef6d9c0932c6e1aad5a2161"
+    },
+    {
+      "family": "ind-undated_forward-DLX-000",
+      "type": "codon",
+      "start": "own",
+      "input": "1997f16d3c2d64637bd6bd957ab99850eccf4707dff73833006b4e6a852b62f4"
+    },
+    {
+      "family": "ind-undated_forward-DLX-001",
+      "type": "dna",
+      "start": "common",
+      "input": "32d7ef43d26ec9cef5d403d011728b7defbe4c3de50509675be1ba6ce73eb352"
+    },
+    {
+      "family": "ind-undated_forward-DLX-001",
+      "type": "aa",
+      "start": "common",
+      "input": "d79a07ae9b21c46f7dd033f820fd67831358a8f6f38533b5dd25e2a36284f245"
+    },
+    {
+      "family": "ind-undated_forward-DLX-001",
+      "type": "codon",
+      "start": "common",
+      "input": "09afba9122b2f687b1488c087a50bf8505f4354e8c3c56d6e94dfaf7913fb903"
+    },
+    {
+      "family": "ind-undated_forward-DLX-001",
+      "type": "dna",
+      "start": "own",
+      "input": "405724729ff638134a0e981ed1c03d3ab6105ef8b11878984cfa624bf67c1826"
+    },
+    {
+      "family": "ind-undated_forward-DLX-001",
+      "type": "aa",
+      "start": "own",
+      "input": "d79a07ae9b21c46f7dd033f820fd67831358a8f6f38533b5dd25e2a36284f245"
+    },
+    {
+      "family": "ind-undated_forward-DLX-001",
+      "type": "codon",
+      "start": "own",
+      "input": "e5303d30f736171238acf5a982ebfcbf3e7e29a07bad802cf3370316ae122a6a"
+    },
+    {
+      "family": "ind-undated_forward-DLX-002",
+      "type": "dna",
+      "start": "common",
+      "input": "379dc01b713bd92e439b2f7924da42ad07316ab3b09a492c01685fbd72d02c85"
+    },
+    {
+      "family": "ind-undated_forward-DLX-002",
+      "type": "aa",
+      "start": "common",
+      "input": "f9d0142c7b1a4088f64975896ff90e9a1ba0b6065d8e2e30309ed181d4dcff6f"
+    },
+    {
+      "family": "ind-undated_forward-DLX-002",
+      "type": "codon",
+      "start": "common",
+      "input": "a656164fc2503dcf9156984eba2f3f8321efcd2f2700218eec406388c3761614"
+    },
+    {
+      "family": "ind-undated_forward-DLX-002",
+      "type": "dna",
+      "start": "own",
+      "input": "3a2bab201619b1c0daeaaafd81e769b765c530c6b7b1a75e540e04bf9b969d9b"
+    },
+    {
+      "family": "ind-undated_forward-DLX-002",
+      "type": "aa",
+      "start": "own",
+      "input": "f9d0142c7b1a4088f64975896ff90e9a1ba0b6065d8e2e30309ed181d4dcff6f"
+    },
+    {
+      "family": "ind-undated_forward-DLX-002",
+      "type": "codon",
+      "start": "own",
+      "input": "7e8c5c470403c7e32580fcc47b430a5e94c4553dfb2e4b3e2eac67f308aeeca6"
+    },
+    {
+      "family": "ind-undated_forward-DLX-003",
+      "type": "dna",
+      "start": "common",
+      "input": "55b0ae8896b68192cab9b5446900a86d3ded71cbf7ef0051cbe0d3715d168b00"
+    },
+    {
+      "family": "ind-undated_forward-DLX-003",
+      "type": "aa",
+      "start": "common",
+      "input": "5a38fbd10f802fbed17495f88a856ca4f3e6ac6e9aaa146e60a157baacde012c"
+    },
+    {
+      "family": "ind-undated_forward-DLX-003",
+      "type": "codon",
+      "start": "common",
+      "input": "631f993dc9555b5ef0479b73fc5f91f1fd0ffaf137e2dff0f2eeace0351fadb2"
+    },
+    {
+      "family": "ind-undated_forward-DLX-003",
+      "type": "dna",
+      "start": "own",
+      "input": "6487ea5910d0a3d9cc5efc83fa7fbfd61af863a46f68d23cc2a556c7c70f18dd"
+    },
+    {
+      "family": "ind-undated_forward-DLX-003",
+      "type": "aa",
+      "start": "own",
+      "input": "5a38fbd10f802fbed17495f88a856ca4f3e6ac6e9aaa146e60a157baacde012c"
+    },
+    {
+      "family": "ind-undated_forward-DLX-003",
+      "type": "codon",
+      "start": "own",
+      "input": "9fa0078d270eb50b9d0b205ca4f7828dc6daa36cf3ee60c3b6635be4f0374f03"
+    },
+    {
+      "family": "ind-undated_forward-DLX-004",
+      "type": "dna",
+      "start": "common",
+      "input": "bde9810ef1ef797f3162eada7ce77d078c7288e4e564a8851f1fa0b2c58bdfe5"
+    },
+    {
+      "family": "ind-undated_forward-DLX-004",
+      "type": "aa",
+      "start": "common",
+      "input": "14fa7b016a01f258fc045dee6931994a8ec0a6c1c13aca59c8275b008c080440"
+    },
+    {
+      "family": "ind-undated_forward-DLX-004",
+      "type": "codon",
+      "start": "common",
+      "input": "c250a39de0dbd67cd4231595b1d59deb2d33aea760597356364b592aabc12734"
+    },
+    {
+      "family": "ind-undated_forward-DLX-004",
+      "type": "dna",
+      "start": "own",
+      "input": "dc3914c69b95ddd7daebf76dd14d2dd1abde135349eaa0f711707a766db4844c"
+    },
+    {
+      "family": "ind-undated_forward-DLX-004",
+      "type": "aa",
+      "start": "own",
+      "input": "14fa7b016a01f258fc045dee6931994a8ec0a6c1c13aca59c8275b008c080440"
+    },
+    {
+      "family": "ind-undated_forward-DLX-004",
+      "type": "codon",
+      "start": "own",
+      "input": "323b651a13579eeaf115e84a575658e7cf1ba5a4292a6d02447829b7275f9f56"
+    },
+    {
+      "family": "ind-undated_forward-DLX-005",
+      "type": "dna",
+      "start": "common",
+      "input": "5a2b4e69ef067eb93637445a02d247641e80c7e4abef7b99752814d49041dac4"
+    },
+    {
+      "family": "ind-undated_forward-DLX-005",
+      "type": "aa",
+      "start": "common",
+      "input": "87df41f7c21a691c01f90ba5c14da4a8479e1077309a1b08b7dca69da914358c"
+    },
+    {
+      "family": "ind-undated_forward-DLX-005",
+      "type": "codon",
+      "start": "common",
+      "input": "4b5a8886014221a895f20acd9e87fa446d10d1a0a5c59d54337a9fc926a45669"
+    },
+    {
+      "family": "ind-undated_forward-DLX-005",
+      "type": "dna",
+      "start": "own",
+      "input": "f67e785bdcf467c5e88a15529da2e19e7b5728a0d72bf84ca5e03a737691f1e3"
+    },
+    {
+      "family": "ind-undated_forward-DLX-005",
+      "type": "aa",
+      "start": "own",
+      "input": "87df41f7c21a691c01f90ba5c14da4a8479e1077309a1b08b7dca69da914358c"
+    },
+    {
+      "family": "ind-undated_forward-DLX-005",
+      "type": "codon",
+      "start": "own",
+      "input": "0bdb859fcbfbcac00d0230e1b797fe366ba62bfd9faee6e975ae16abbc9f76a0"
+    },
+    {
+      "family": "ind-undated_forward-DLX-006",
+      "type": "dna",
+      "start": "common",
+      "input": "259b3654b4c688fa5106494561a2cac9883de11b48b7811ec3f7c601cda409cb"
+    },
+    {
+      "family": "ind-undated_forward-DLX-006",
+      "type": "aa",
+      "start": "common",
+      "input": "a17fd97c47a937b6b5410da61cca865ca756a64654597c6d2cb3fa0d5ef17b24"
+    },
+    {
+      "family": "ind-undated_forward-DLX-006",
+      "type": "codon",
+      "start": "common",
+      "input": "5b667e5e65b3ce83aa7384539b1b781894106f48c0f0b08016a2b451fe2d1468"
+    },
+    {
+      "family": "ind-undated_forward-DLX-006",
+      "type": "dna",
+      "start": "own",
+      "input": "7456eea88e83523b4eac41fc84ab689f738f8a6fa5b753428fa48c6a34480cd7"
+    },
+    {
+      "family": "ind-undated_forward-DLX-006",
+      "type": "aa",
+      "start": "own",
+      "input": "a17fd97c47a937b6b5410da61cca865ca756a64654597c6d2cb3fa0d5ef17b24"
+    },
+    {
+      "family": "ind-undated_forward-DLX-006",
+      "type": "codon",
+      "start": "own",
+      "input": "624f2d8e7920db599788389827fcb0a1d75f6f7c67e79e4cf0799f5167f3a350"
+    },
+    {
+      "family": "ind-undated_forward-DLX-007",
+      "type": "dna",
+      "start": "common",
+      "input": "663115e3412f427e7fa0f72c3f8e6db48f3d11f881215b628081d8a102758c63"
+    },
+    {
+      "family": "ind-undated_forward-DLX-007",
+      "type": "aa",
+      "start": "common",
+      "input": "a1aa0968ae7d6d636df03483056b7745c5f9d1257bd4e518a9c7772e98ff78b9"
+    },
+    {
+      "family": "ind-undated_forward-DLX-007",
+      "type": "codon",
+      "start": "common",
+      "input": "c69d3459bf805b684885e627bac00258aa7a25ef12575f8235e340e813d11c3d"
+    },
+    {
+      "family": "ind-undated_forward-DLX-007",
+      "type": "dna",
+      "start": "own",
+      "input": "2252ac63d1d65ff505e5e88dc19287a07100031e2e2b51361079a7abef69d089"
+    },
+    {
+      "family": "ind-undated_forward-DLX-007",
+      "type": "aa",
+      "start": "own",
+      "input": "a1aa0968ae7d6d636df03483056b7745c5f9d1257bd4e518a9c7772e98ff78b9"
+    },
+    {
+      "family": "ind-undated_forward-DLX-007",
+      "type": "codon",
+      "start": "own",
+      "input": "c7794f591af8f1712f9188daa42b746db9341877b4d8535108bce7006484028e"
+    },
+    {
+      "family": "ind-undated_forward-DLX-008",
+      "type": "dna",
+      "start": "common",
+      "input": "84e63adb60e16823cd7e8c5a35867b03b51fff606d8956d773eb3c9e7f6adf2b"
+    },
+    {
+      "family": "ind-undated_forward-DLX-008",
+      "type": "aa",
+      "start": "common",
+      "input": "b81422c0a4c3554e3199c2f695f73af42b0d760c0565aecc144ad5ab641f0e76"
+    },
+    {
+      "family": "ind-undated_forward-DLX-008",
+      "type": "codon",
+      "start": "common",
+      "input": "7cd6aadf2d32d6757da6a402fe92bac98a94329b2cbca98933528744139d5584"
+    },
+    {
+      "family": "ind-undated_forward-DLX-008",
+      "type": "dna",
+      "start": "own",
+      "input": "ee8141f78c635005eb896a48dd23790ec414cc9e8ddd072f06e6e5d68e15db4c"
+    },
+    {
+      "family": "ind-undated_forward-DLX-008",
+      "type": "aa",
+      "start": "own",
+      "input": "b81422c0a4c3554e3199c2f695f73af42b0d760c0565aecc144ad5ab641f0e76"
+    },
+    {
+      "family": "ind-undated_forward-DLX-008",
+      "type": "codon",
+      "start": "own",
+      "input": "386563a6717a172e72e6a337bb25a867d56caa48412f78e8ca1038913f69f21f"
+    },
+    {
+      "family": "ind-undated_forward-DLX-009",
+      "type": "dna",
+      "start": "common",
+      "input": "33fb50743dd48fef85a35d27b0d8646bdd5cc685b0e77fed9d4c398bf124821f"
+    },
+    {
+      "family": "ind-undated_forward-DLX-009",
+      "type": "aa",
+      "start": "common",
+      "input": "c79d85ac0483062e8e9cc5323f89c155c1124032efec99a8046004de7aa5d110"
+    },
+    {
+      "family": "ind-undated_forward-DLX-009",
+      "type": "codon",
+      "start": "common",
+      "input": "1c7e7bbfb781c321b8ea0383384fbae144ec0c43243a59fcc7131be356e5ae7c"
+    },
+    {
+      "family": "ind-undated_forward-DLX-009",
+      "type": "dna",
+      "start": "own",
+      "input": "3cf76c947b2749e47dc1b7b0117257c9b2722a46dd8d37fa3eb2b384cf2b6ab6"
+    },
+    {
+      "family": "ind-undated_forward-DLX-009",
+      "type": "aa",
+      "start": "own",
+      "input": "c79d85ac0483062e8e9cc5323f89c155c1124032efec99a8046004de7aa5d110"
+    },
+    {
+      "family": "ind-undated_forward-DLX-009",
+      "type": "codon",
+      "start": "own",
+      "input": "af3846eaed0b7be5dd99ba58b8fb7ecebeb66a8ffb30a277870f07aec0001af4"
+    },
+    {
+      "family": "ind-undated_forward-DTL-000",
+      "type": "dna",
+      "start": "common",
+      "input": "a9ff0ddb5c492947db2d43f9594aa7965b590c015693e1a48a7ff39ceb00ce88"
+    },
+    {
+      "family": "ind-undated_forward-DTL-000",
+      "type": "aa",
+      "start": "common",
+      "input": "878a4a3941945ca9e4786e27183998179b4df45410086ef4cb1070dded186747"
+    },
+    {
+      "family": "ind-undated_forward-DTL-000",
+      "type": "codon",
+      "start": "common",
+      "input": "18d3c37b67ddd25027f1be4cc2840fbac2a0fdc4b9f5dd1b3d1291e569248cc1"
+    },
+    {
+      "family": "ind-undated_forward-DTL-000",
+      "type": "dna",
+      "start": "own",
+      "input": "0d6044ae10fdf42476eda7f4294bc0067f30d35c6c707a702b5ce71ac3822648"
+    },
+    {
+      "family": "ind-undated_forward-DTL-000",
+      "type": "aa",
+      "start": "own",
+      "input": "878a4a3941945ca9e4786e27183998179b4df45410086ef4cb1070dded186747"
+    },
+    {
+      "family": "ind-undated_forward-DTL-000",
+      "type": "codon",
+      "start": "own",
+      "input": "7c37bf210fd4c9c65ee06345b628a90c0b93d5b871c9fd0f118cb5cdce94203b"
+    },
+    {
+      "family": "ind-undated_forward-DTL-001",
+      "type": "dna",
+      "start": "common",
+      "input": "07f715cfac1ac0db573f6e0cd572df3b8d16d7bcdfad646d3bc905716e967d07"
+    },
+    {
+      "family": "ind-undated_forward-DTL-001",
+      "type": "aa",
+      "start": "common",
+      "input": "65902096aff20016762a17f800753f806a4870b1d74a83da65cd61819c7bea13"
+    },
+    {
+      "family": "ind-undated_forward-DTL-001",
+      "type": "codon",
+      "start": "common",
+      "input": "cac66b0035d14d676d448d66598768f083ec8d71744c0bac1d681708bb73cbf3"
+    },
+    {
+      "family": "ind-undated_forward-DTL-001",
+      "type": "dna",
+      "start": "own",
+      "input": "e844102bbac7d90cad7c43022b4ea5ed2c9d76057200857c153af099d32c5b23"
+    },
+    {
+      "family": "ind-undated_forward-DTL-001",
+      "type": "aa",
+      "start": "own",
+      "input": "65902096aff20016762a17f800753f806a4870b1d74a83da65cd61819c7bea13"
+    },
+    {
+      "family": "ind-undated_forward-DTL-001",
+      "type": "codon",
+      "start": "own",
+      "input": "4bc5c9753bc8d6bac8062fdac399fb7e8c7c4793f15c52327951a5c4b37373ad"
+    },
+    {
+      "family": "ind-undated_forward-DTL-002",
+      "type": "dna",
+      "start": "common",
+      "input": "09994dca1671b797cfb7ae9e9e8d1b99c8dc5e4fa292d8d2dcd6c96c4f0bf987"
+    },
+    {
+      "family": "ind-undated_forward-DTL-002",
+      "type": "aa",
+      "start": "common",
+      "input": "10de952e9986e9cbbff8ca50adf4b6dbe436d7f6df966b95f241cb80dd394768"
+    },
+    {
+      "family": "ind-undated_forward-DTL-002",
+      "type": "codon",
+      "start": "common",
+      "input": "11955a378ac100b01a83d20a184a0db4098e30752fc78c198cb2db7b96b271be"
+    },
+    {
+      "family": "ind-undated_forward-DTL-002",
+      "type": "dna",
+      "start": "own",
+      "input": "ba50cfcbb73b26916f1268ec573b634c650899c704505c88bd745b9fee91e3c6"
+    },
+    {
+      "family": "ind-undated_forward-DTL-002",
+      "type": "aa",
+      "start": "own",
+      "input": "10de952e9986e9cbbff8ca50adf4b6dbe436d7f6df966b95f241cb80dd394768"
+    },
+    {
+      "family": "ind-undated_forward-DTL-002",
+      "type": "codon",
+      "start": "own",
+      "input": "13e00c92216c1b2710be77373126f77bc629a70854f7311217ce633f23c381f2"
+    },
+    {
+      "family": "ind-undated_forward-DTL-003",
+      "type": "dna",
+      "start": "common",
+      "input": "73e3ec1de6761476b6def04d73e33fc850a673217d2f45c860a80b0e5246b8a7"
+    },
+    {
+      "family": "ind-undated_forward-DTL-003",
+      "type": "aa",
+      "start": "common",
+      "input": "c2398cefc8559fc8b5bfe54b5ffe67d4716e17ed4697875bf22c315c82563001"
+    },
+    {
+      "family": "ind-undated_forward-DTL-003",
+      "type": "codon",
+      "start": "common",
+      "input": "0e9b1f6a31ee9df50d6b814f551376a5e9d99fb8001a782a7f50ac6c564fb651"
+    },
+    {
+      "family": "ind-undated_forward-DTL-003",
+      "type": "dna",
+      "start": "own",
+      "input": "12da6ea32ace828b65c15843c3c662d2129c02d2179cce28372b55ad75eb7b1a"
+    },
+    {
+      "family": "ind-undated_forward-DTL-003",
+      "type": "aa",
+      "start": "own",
+      "input": "c2398cefc8559fc8b5bfe54b5ffe67d4716e17ed4697875bf22c315c82563001"
+    },
+    {
+      "family": "ind-undated_forward-DTL-003",
+      "type": "codon",
+      "start": "own",
+      "input": "d8c0f48db1bfce83e849112f2820470a421a3a8164d67959b641cebee11bf0dc"
+    },
+    {
+      "family": "ind-undated_forward-DTL-004",
+      "type": "dna",
+      "start": "common",
+      "input": "92d625948a055789da1c203c223d7bba1af38c819682eb88b412eee0d7647a42"
+    },
+    {
+      "family": "ind-undated_forward-DTL-004",
+      "type": "aa",
+      "start": "common",
+      "input": "19bcaed1e91f8e6e731775d2c7ec48b3165870722c0acf31bc87855a3f245972"
+    },
+    {
+      "family": "ind-undated_forward-DTL-004",
+      "type": "codon",
+      "start": "common",
+      "input": "18c221fbcf7c5b9a9f6d58c2541c68ba94560e500d2fb521d22e977d748d0e1c"
+    },
+    {
+      "family": "ind-undated_forward-DTL-004",
+      "type": "dna",
+      "start": "own",
+      "input": "4d032763f0eb9937cb4681b618a4d2fd2f839cc09275b27f76f59dc335f271e9"
+    },
+    {
+      "family": "ind-undated_forward-DTL-004",
+      "type": "aa",
+      "start": "own",
+      "input": "19bcaed1e91f8e6e731775d2c7ec48b3165870722c0acf31bc87855a3f245972"
+    },
+    {
+      "family": "ind-undated_forward-DTL-004",
+      "type": "codon",
+      "start": "own",
+      "input": "8f9a4d0f1036e65f1ec1ced9accaf67876ebcc49b1a3a21caa08ba0d61af09bb"
+    },
+    {
+      "family": "ind-undated_forward-DTL-005",
+      "type": "dna",
+      "start": "common",
+      "input": "269a8fed2aabae59050f7345cc353c0d9d29b3817d7fe5656ec79da42783a47b"
+    },
+    {
+      "family": "ind-undated_forward-DTL-005",
+      "type": "aa",
+      "start": "common",
+      "input": "9fa57ac2333fd1f77383d3a9382c32c7b83d69abbc2d06b47766b6fc0e1ab192"
+    },
+    {
+      "family": "ind-undated_forward-DTL-005",
+      "type": "codon",
+      "start": "common",
+      "input": "cf3743005b051e9e73fe63c7acc65bace754724f2c6a897853f91db1f5fbc684"
+    },
+    {
+      "family": "ind-undated_forward-DTL-005",
+      "type": "dna",
+      "start": "own",
+      "input": "e0b122b09023486ae7f82384711a4274d071cbe39b2511104051f5a50a6229b6"
+    },
+    {
+      "family": "ind-undated_forward-DTL-005",
+      "type": "aa",
+      "start": "own",
+      "input": "9fa57ac2333fd1f77383d3a9382c32c7b83d69abbc2d06b47766b6fc0e1ab192"
+    },
+    {
+      "family": "ind-undated_forward-DTL-005",
+      "type": "codon",
+      "start": "own",
+      "input": "2971b8356765e4eed6f68bd7b541ef0b06abf4aa57141569c1e0c68cc4e38106"
+    },
+    {
+      "family": "ind-undated_forward-DTL-006",
+      "type": "dna",
+      "start": "common",
+      "input": "960ba0bd7b6ef449f1ad1b1316f4ebae74e458867238f72cdd3413ecc67d9af0"
+    },
+    {
+      "family": "ind-undated_forward-DTL-006",
+      "type": "aa",
+      "start": "common",
+      "input": "8135a7c9f7f998bb29a5b34d022f752c66c0f711c3a6dc212fe4229040fe4628"
+    },
+    {
+      "family": "ind-undated_forward-DTL-006",
+      "type": "codon",
+      "start": "common",
+      "input": "7fb69f8f1bc0177d71518df3b8600d8a5eca568da2c5519b04666eefadd15037"
+    },
+    {
+      "family": "ind-undated_forward-DTL-006",
+      "type": "dna",
+      "start": "own",
+      "input": "cd04eead34217ebc13948dfc19174d4e90a476bca3eaf705192a14bc1a420163"
+    },
+    {
+      "family": "ind-undated_forward-DTL-006",
+      "type": "aa",
+      "start": "own",
+      "input": "8135a7c9f7f998bb29a5b34d022f752c66c0f711c3a6dc212fe4229040fe4628"
+    },
+    {
+      "family": "ind-undated_forward-DTL-006",
+      "type": "codon",
+      "start": "own",
+      "input": "37cb82bcbc551684b0b76edf1af96427009fdb8747db481e61d070ce7ff68803"
+    },
+    {
+      "family": "ind-undated_forward-DTL-007",
+      "type": "dna",
+      "start": "common",
+      "input": "942637ebe6d314618080cdf0a9d54b8255939cd1a92d18df645016053bb25eb8"
+    },
+    {
+      "family": "ind-undated_forward-DTL-007",
+      "type": "aa",
+      "start": "common",
+      "input": "4cbfae688d06f7dc57658336c4210dbd90f09232d28a03c3d00889545b278b37"
+    },
+    {
+      "family": "ind-undated_forward-DTL-007",
+      "type": "codon",
+      "start": "common",
+      "input": "18c303c28b0a12a9e17efa33f658842c1e5f3446977633fe1354c625f74ccb74"
+    },
+    {
+      "family": "ind-undated_forward-DTL-007",
+      "type": "dna",
+      "start": "own",
+      "input": "12fee80419a0cc1eee681ce1e48bbc01ca8dbd1a8215afae2e63868b1a40a56c"
+    },
+    {
+      "family": "ind-undated_forward-DTL-007",
+      "type": "aa",
+      "start": "own",
+      "input": "4cbfae688d06f7dc57658336c4210dbd90f09232d28a03c3d00889545b278b37"
+    },
+    {
+      "family": "ind-undated_forward-DTL-007",
+      "type": "codon",
+      "start": "own",
+      "input": "134b4fd21a1ed6fcb38297db62696c28b60dfa90f83f9fc01e956c95d72818f2"
+    },
+    {
+      "family": "ind-undated_forward-DTL-008",
+      "type": "dna",
+      "start": "common",
+      "input": "2ce6920f0a04489688fbeb0997c877dde863a1f88051b0dd3a333aacb751fd49"
+    },
+    {
+      "family": "ind-undated_forward-DTL-008",
+      "type": "aa",
+      "start": "common",
+      "input": "d6a3220b20139f4606f8651a7f5251570924c77bef67dc321e0e8e645eea3c16"
+    },
+    {
+      "family": "ind-undated_forward-DTL-008",
+      "type": "codon",
+      "start": "common",
+      "input": "e726c852ba6f1614c1766e6082594890be62d04c76850fc1d669e8cecbb33fde"
+    },
+    {
+      "family": "ind-undated_forward-DTL-008",
+      "type": "dna",
+      "start": "own",
+      "input": "bc2ccc7f04aa920cfefb6559181778c289b16431823ee6188f1421ef59ee6f89"
+    },
+    {
+      "family": "ind-undated_forward-DTL-008",
+      "type": "aa",
+      "start": "own",
+      "input": "d6a3220b20139f4606f8651a7f5251570924c77bef67dc321e0e8e645eea3c16"
+    },
+    {
+      "family": "ind-undated_forward-DTL-008",
+      "type": "codon",
+      "start": "own",
+      "input": "b0be2a6bb449a84e51de866f590bf96ef4d28bb6a397f98daf01baf2937b12af"
+    },
+    {
+      "family": "ind-undated_forward-DTL-009",
+      "type": "dna",
+      "start": "common",
+      "input": "0899e37b38296891178b2bfd812458c2f394a235886fdb4fcb90542e20d316d8"
+    },
+    {
+      "family": "ind-undated_forward-DTL-009",
+      "type": "aa",
+      "start": "common",
+      "input": "3288b1fede0c9a53f5f0aef79a88c40c63d78911c6258bf5b28ab36f79734ada"
+    },
+    {
+      "family": "ind-undated_forward-DTL-009",
+      "type": "codon",
+      "start": "common",
+      "input": "0576403d7ff3561cd04742119d3e739c42e0d9d3fd94605c4889fd97c2a51075"
+    },
+    {
+      "family": "ind-undated_forward-DTL-009",
+      "type": "dna",
+      "start": "own",
+      "input": "ba665ca9c40018ccab28dad77be9b2b9dabd2d7cafd1d2f88f2d782b511eba64"
+    },
+    {
+      "family": "ind-undated_forward-DTL-009",
+      "type": "aa",
+      "start": "own",
+      "input": "3288b1fede0c9a53f5f0aef79a88c40c63d78911c6258bf5b28ab36f79734ada"
+    },
+    {
+      "family": "ind-undated_forward-DTL-009",
+      "type": "codon",
+      "start": "own",
+      "input": "afe1632dbca50aad612565a35a9aa2d14af02abf908696c0903e16b1d6ec5cd9"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-000",
+      "type": "dna",
+      "start": "common",
+      "input": "1763cbc21ee39dedd86f34ec4b384929d95dff3510799f8dbe8880b4a2216d0c"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-000",
+      "type": "aa",
+      "start": "common",
+      "input": "dd50143fe901318a45f4b7fbade34ec5112659ad325324f46ab85c16be09837e"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-000",
+      "type": "codon",
+      "start": "common",
+      "input": "6f59c8632e4832e033b02282542825a026cce74610dad44b166e9e55d53beb87"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-000",
+      "type": "dna",
+      "start": "own",
+      "input": "6b8c78cb9eea09561cd5d384e11a2a626869644ff31dcf0f07b4d69109628d9e"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-000",
+      "type": "aa",
+      "start": "own",
+      "input": "dd50143fe901318a45f4b7fbade34ec5112659ad325324f46ab85c16be09837e"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-000",
+      "type": "codon",
+      "start": "own",
+      "input": "b7c4006f14b4c87e0c53865bb909584b73578dc7cd23f929726cc1dd9741448d"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-001",
+      "type": "dna",
+      "start": "common",
+      "input": "0267c01c285027203c1029b491462c0d4b0369a2ee7f1b60555320c6c4a85fba"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-001",
+      "type": "aa",
+      "start": "common",
+      "input": "1cfa158b4bee6edb107de31194166b067d3b05144b55e01f0abd24013ea24d43"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-001",
+      "type": "codon",
+      "start": "common",
+      "input": "7f2e6102eeb79b8d4c6a93ab1112cd9e18495224941b2541d7ad605ad443429c"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-001",
+      "type": "dna",
+      "start": "own",
+      "input": "d79cb30bd8e63ae8e718f31c7180e97ded6e7f91e88dfb65c91a672cd1a9ebbc"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-001",
+      "type": "aa",
+      "start": "own",
+      "input": "1cfa158b4bee6edb107de31194166b067d3b05144b55e01f0abd24013ea24d43"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-001",
+      "type": "codon",
+      "start": "own",
+      "input": "c6a3ba197db2d1e529d4fad05106bd3077f0e1a637591697905511203c9c07d6"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-002",
+      "type": "dna",
+      "start": "common",
+      "input": "660868a25e1a51c4aeecc1cdcd006123de44446665306891a373de0eadb5a458"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-002",
+      "type": "aa",
+      "start": "common",
+      "input": "983c081471cc1c49aa63bf45d5401618aa11e18f53c63a0547176e986b2e6e8c"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-002",
+      "type": "codon",
+      "start": "common",
+      "input": "de82b3029dfab82086793ecfacc794e31e39af0f3b3a950595d8b8c9f333bb72"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-002",
+      "type": "dna",
+      "start": "own",
+      "input": "f67d69e285673f45c3cc2154d93ec457412c73fa8edbce031c5733f42e1379ed"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-002",
+      "type": "aa",
+      "start": "own",
+      "input": "983c081471cc1c49aa63bf45d5401618aa11e18f53c63a0547176e986b2e6e8c"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-002",
+      "type": "codon",
+      "start": "own",
+      "input": "277662d79ca2a9e105a9924ac45d2ca34ea6f74c2f3b5264e107f915b038ad38"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-003",
+      "type": "dna",
+      "start": "common",
+      "input": "d9b89277c9458c7507b5a6ce53cbfde60c1f3374062b1cd9cb4a356f8ca79b9b"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-003",
+      "type": "aa",
+      "start": "common",
+      "input": "82669da13b62c862fd3a7fa5aa6b5a1f18d3773721f111040ffbaa08e8b8ce54"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-003",
+      "type": "codon",
+      "start": "common",
+      "input": "e0685f1a9fe2042d0ae1720592ddcb0f8f14d5f626bc9ce41edc401d3e5381d7"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-003",
+      "type": "dna",
+      "start": "own",
+      "input": "5316141afb1279d8e5ee964d09fa9d10d9ed0566e5510a44cca8cd02208857b2"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-003",
+      "type": "aa",
+      "start": "own",
+      "input": "82669da13b62c862fd3a7fa5aa6b5a1f18d3773721f111040ffbaa08e8b8ce54"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-003",
+      "type": "codon",
+      "start": "own",
+      "input": "7a4a6dc9155b5e677d966b2d7cc21c641ffd2cc2ad1a3435bb0403bc2246bd2b"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-004",
+      "type": "dna",
+      "start": "common",
+      "input": "55c7d814fd566beef936ea9475e3e3d9b6815f0bf4fb337d94694c0541fbfdb6"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-004",
+      "type": "aa",
+      "start": "common",
+      "input": "d9f90d911f210f880769ab58f26ac5eaa38c30b74244eba3cd00d210ac7a3391"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-004",
+      "type": "codon",
+      "start": "common",
+      "input": "93ab4a38b207c3e62fa4e5e34b65c8d65930a0e2f137d35576df83d97282472b"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-004",
+      "type": "dna",
+      "start": "own",
+      "input": "4c72f931aad591ac0f6a859b62f88246f2c1a967c296798e1185798d8b338d12"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-004",
+      "type": "aa",
+      "start": "own",
+      "input": "d9f90d911f210f880769ab58f26ac5eaa38c30b74244eba3cd00d210ac7a3391"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-004",
+      "type": "codon",
+      "start": "own",
+      "input": "609c491660a53bbbd1328810e32426849f2aeb49a6f15aee95211c2af14beddb"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-005",
+      "type": "dna",
+      "start": "common",
+      "input": "8855f08c87e12d2b0c2fe76a24d951d0c08ddc269c882e1c16cf30f25dce9742"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-005",
+      "type": "aa",
+      "start": "common",
+      "input": "4c52f46041041591a7fbb64fe55ae1ad6afdf77e5083cf390d0d81f942c7ea96"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-005",
+      "type": "codon",
+      "start": "common",
+      "input": "b741b328f20e4c1aa83dc0cb6ec102d1408bcda69e48ab1e06af00b529267018"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-005",
+      "type": "dna",
+      "start": "own",
+      "input": "b45ab75e27b1153403be07afbcd4ea0ad8d2e7f4f3f42b6962688fe8bd65d1be"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-005",
+      "type": "aa",
+      "start": "own",
+      "input": "4c52f46041041591a7fbb64fe55ae1ad6afdf77e5083cf390d0d81f942c7ea96"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-005",
+      "type": "codon",
+      "start": "own",
+      "input": "e1cd9fec4ab598227118acf37c4c9bc94edeb36dd7befbc2acfd212e758b28d7"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-006",
+      "type": "dna",
+      "start": "common",
+      "input": "390ff534f2908248e81646fdb85e5680f05f50ea9d3b64361f277e9f6eb37954"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-006",
+      "type": "aa",
+      "start": "common",
+      "input": "b8bddcf108655b64d4c674998f98c39d2249c3705571f5cdd0d11b7375050a8c"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-006",
+      "type": "codon",
+      "start": "common",
+      "input": "8ce806020205c7e1b5605160ee6ac726f3c1a7b271969da43f3e8554ea51f253"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-006",
+      "type": "dna",
+      "start": "own",
+      "input": "a14ccee6182b62255ecf45da44bc71a1fcf7c6b6b717130b3a472609b0b86f62"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-006",
+      "type": "aa",
+      "start": "own",
+      "input": "b8bddcf108655b64d4c674998f98c39d2249c3705571f5cdd0d11b7375050a8c"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-006",
+      "type": "codon",
+      "start": "own",
+      "input": "64665181a98f8aa2df37e51db5e97054de0d41141097127820e48111c25b8099"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-007",
+      "type": "dna",
+      "start": "common",
+      "input": "131e6e6149820c6c633b8c81dac509b8de85db1991087b06540ecc2361b641d0"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-007",
+      "type": "aa",
+      "start": "common",
+      "input": "8f5f79d183d49946bf75e3fb178b86c94f5a135cb0038758843049425977493e"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-007",
+      "type": "codon",
+      "start": "common",
+      "input": "4a5888de0a375a5082249f6c08fe4d8c7530a32bb8126aec73f893995d681424"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-007",
+      "type": "dna",
+      "start": "own",
+      "input": "30427739ac70ae15c6996720e9aef45d486f3f70147baef2e16bd4af37eb9ba5"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-007",
+      "type": "aa",
+      "start": "own",
+      "input": "8f5f79d183d49946bf75e3fb178b86c94f5a135cb0038758843049425977493e"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-007",
+      "type": "codon",
+      "start": "own",
+      "input": "3fcda39a9310d0645dd4895692baa76476aa1f7471de70e17f42a1b83235a2f3"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-008",
+      "type": "dna",
+      "start": "common",
+      "input": "fd63509755a0669c94d890a59982af1d3459cadef0dcaac2ca39e4653197ccfe"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-008",
+      "type": "aa",
+      "start": "common",
+      "input": "02df626ef686ba68e6aa2694534f169f9c113ef507294389f294c69c2a84748a"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-008",
+      "type": "codon",
+      "start": "common",
+      "input": "c2f97aa3e14d78fdb91b7cb092f5a474fd65bf3da2dcd08fbc43898315e7a64f"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-008",
+      "type": "dna",
+      "start": "own",
+      "input": "a636e8f35a7225868792051a2c54714bfa47fadac8ce814b98e8dbfb1f0a77e1"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-008",
+      "type": "aa",
+      "start": "own",
+      "input": "02df626ef686ba68e6aa2694534f169f9c113ef507294389f294c69c2a84748a"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-008",
+      "type": "codon",
+      "start": "own",
+      "input": "c9c2b90a7b23fce4987e217504931b8ed1f0c17c3b4c302cadf7ada1d0c3ecd2"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-009",
+      "type": "dna",
+      "start": "common",
+      "input": "5201e116e04551e8603bbf6419e671feb6ee25328173f915be2adccce33da0c4"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-009",
+      "type": "aa",
+      "start": "common",
+      "input": "8d392b59cb4cd918fb9b12b3f095cffd87cd4338721d10396642a8b02d28cf8c"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-009",
+      "type": "codon",
+      "start": "common",
+      "input": "e83eebd5355869bac1e6b162bcb8fa58de4f8c74ecbdeeec5e6155f016e1d5f7"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-009",
+      "type": "dna",
+      "start": "own",
+      "input": "6db4debb6c53231d65b5c1decbbe164befdc421d3fdfee42ebd6d01a6805e92e"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-009",
+      "type": "aa",
+      "start": "own",
+      "input": "8d392b59cb4cd918fb9b12b3f095cffd87cd4338721d10396642a8b02d28cf8c"
+    },
+    {
+      "family": "ind-undated_forward-DTLX-009",
+      "type": "codon",
+      "start": "own",
+      "input": "83a4e59d29347e009e7453b70da1f2b8ec1a6e3ac1fede2625552f62fd720fc8"
+    },
+    {
+      "family": "ind-undated_forward-S-000",
+      "type": "dna",
+      "start": "common",
+      "input": "2ab7b3445727e41477c6da2ce0eaf2eb39036c64416c9e298ede4c22649bc869"
+    },
+    {
+      "family": "ind-undated_forward-S-000",
+      "type": "aa",
+      "start": "common",
+      "input": "3eb17a29dc14a7c53b46b8011609d87a2c54472d499b9590408320d68ff7a7fd"
+    },
+    {
+      "family": "ind-undated_forward-S-000",
+      "type": "codon",
+      "start": "common",
+      "input": "8596a80a28587c03f1817d5b689ca2dff7698fd21be568111a549ce1c4ae93d0"
+    },
+    {
+      "family": "ind-undated_forward-S-000",
+      "type": "dna",
+      "start": "own",
+      "input": "04c91d67d7843b32a09b005683c470faa22c26b1d7bfe380b5a94288022e4023"
+    },
+    {
+      "family": "ind-undated_forward-S-000",
+      "type": "aa",
+      "start": "own",
+      "input": "3eb17a29dc14a7c53b46b8011609d87a2c54472d499b9590408320d68ff7a7fd"
+    },
+    {
+      "family": "ind-undated_forward-S-000",
+      "type": "codon",
+      "start": "own",
+      "input": "219896741f6528fefcedb33dca0857bea6069b677d36a5c94b0bce2d8df30c81"
+    },
+    {
+      "family": "ind-undated_forward-S-001",
+      "type": "dna",
+      "start": "common",
+      "input": "5f28101fa0e4be31c9bbba6b15b34546254ae60386775f873b259ea8bab121bb"
+    },
+    {
+      "family": "ind-undated_forward-S-001",
+      "type": "aa",
+      "start": "common",
+      "input": "395be7f0909eb24f21fde3c1951f8693a1da02b35d07cf432eadc03fe696d37e"
+    },
+    {
+      "family": "ind-undated_forward-S-001",
+      "type": "codon",
+      "start": "common",
+      "input": "40834456ab3b72633df384e00570b9473d8c689835711e40df5640ff947d848a"
+    },
+    {
+      "family": "ind-undated_forward-S-001",
+      "type": "dna",
+      "start": "own",
+      "input": "c0b9a81115aa8edc517d5077429dafa3a983b914120599425cf470303906d465"
+    },
+    {
+      "family": "ind-undated_forward-S-001",
+      "type": "aa",
+      "start": "own",
+      "input": "395be7f0909eb24f21fde3c1951f8693a1da02b35d07cf432eadc03fe696d37e"
+    },
+    {
+      "family": "ind-undated_forward-S-001",
+      "type": "codon",
+      "start": "own",
+      "input": "2b7909937b26090a96e3d92b6ce44a2edbda233d82a8e46c637517202caf1a9b"
+    },
+    {
+      "family": "ind-undated_forward-S-002",
+      "type": "dna",
+      "start": "common",
+      "input": "68d1de9ae1b8d437201ca81a703b55af3ee2b7a1d2bd3980ad23c4c7c4a7f1bd"
+    },
+    {
+      "family": "ind-undated_forward-S-002",
+      "type": "aa",
+      "start": "common",
+      "input": "c74e1395ceecc339a440b4facbd4cb83cf5b8c824ce87a2e987f50f9fad7a344"
+    },
+    {
+      "family": "ind-undated_forward-S-002",
+      "type": "codon",
+      "start": "common",
+      "input": "d04a595d9840b7ea41c6f2f8c7af1588c0e48d4a5d1a21086c93ab00579b544c"
+    },
+    {
+      "family": "ind-undated_forward-S-002",
+      "type": "dna",
+      "start": "own",
+      "input": "9e8d7ef67096b9d3c6ef9d78aa8af5c76852324c59d7235e7cf3600f754ad916"
+    },
+    {
+      "family": "ind-undated_forward-S-002",
+      "type": "aa",
+      "start": "own",
+      "input": "c74e1395ceecc339a440b4facbd4cb83cf5b8c824ce87a2e987f50f9fad7a344"
+    },
+    {
+      "family": "ind-undated_forward-S-002",
+      "type": "codon",
+      "start": "own",
+      "input": "d283f3785bfadae1c8e316c9f95fd603339e8f7b66606d1a774123f5dc49be91"
+    },
+    {
+      "family": "ind-undated_forward-S-003",
+      "type": "dna",
+      "start": "common",
+      "input": "7a1a02557055d026864b9d16868f8555a4d49d43d0c8d1d2732b6ca4199cf682"
+    },
+    {
+      "family": "ind-undated_forward-S-003",
+      "type": "aa",
+      "start": "common",
+      "input": "e6a0a9e03250e735d1519ab35d738e505ed1391f864bc8c4c87f1f146b549428"
+    },
+    {
+      "family": "ind-undated_forward-S-003",
+      "type": "codon",
+      "start": "common",
+      "input": "cfda133f27d9e2e07da73109c2ebfacc8e57959a262ee7803b9c428eda09cf07"
+    },
+    {
+      "family": "ind-undated_forward-S-003",
+      "type": "dna",
+      "start": "own",
+      "input": "b771b6e2dab7c2ab6c353b71ecaa14540f4433e6236811e96fc3412e56ae7a42"
+    },
+    {
+      "family": "ind-undated_forward-S-003",
+      "type": "aa",
+      "start": "own",
+      "input": "e6a0a9e03250e735d1519ab35d738e505ed1391f864bc8c4c87f1f146b549428"
+    },
+    {
+      "family": "ind-undated_forward-S-003",
+      "type": "codon",
+      "start": "own",
+      "input": "55444dc09d01b8140b61ed174b1730c8204d9d4bf6eba3ef1eeefbd9af8ad573"
+    },
+    {
+      "family": "ind-undated_forward-S-004",
+      "type": "dna",
+      "start": "common",
+      "input": "b6c43ecc0137f57c48fe9c48deaf4bb50e8ff861371a4a8342d5c9df242e521a"
+    },
+    {
+      "family": "ind-undated_forward-S-004",
+      "type": "aa",
+      "start": "common",
+      "input": "f27f69a16e8e149a37c6e6665c370d5e20582b05c4c98b86b8b365ecc4c87910"
+    },
+    {
+      "family": "ind-undated_forward-S-004",
+      "type": "codon",
+      "start": "common",
+      "input": "ae4dc4b52623cd66b0547bbd4d5761c92cdb32a6e1625c0a6e8a5e669cdaa400"
+    },
+    {
+      "family": "ind-undated_forward-S-004",
+      "type": "dna",
+      "start": "own",
+      "input": "2633e458efa7cacfb94c057e780cf78a333457ceab3a0227a402bd51a3565aec"
+    },
+    {
+      "family": "ind-undated_forward-S-004",
+      "type": "aa",
+      "start": "own",
+      "input": "f27f69a16e8e149a37c6e6665c370d5e20582b05c4c98b86b8b365ecc4c87910"
+    },
+    {
+      "family": "ind-undated_forward-S-004",
+      "type": "codon",
+      "start": "own",
+      "input": "f02f35ca50850d2e62d91e3f3586545850743f0329dab282d801f55829a99c9a"
+    },
+    {
+      "family": "ind-undated_forward-S-005",
+      "type": "dna",
+      "start": "common",
+      "input": "d0062f8eb4501ce3212052570731fa60c5b25d1436f106cc937b489e605fd060"
+    },
+    {
+      "family": "ind-undated_forward-S-005",
+      "type": "aa",
+      "start": "common",
+      "input": "b07d07eda11abc191ccfc76f1acbebe2ba96678ffe76b3e80f6d4d2a96b8e11d"
+    },
+    {
+      "family": "ind-undated_forward-S-005",
+      "type": "codon",
+      "start": "common",
+      "input": "0cf235a0efea02f25f5a78eb22b582065f40d5b37aaf4c29c2af107dc4edf603"
+    },
+    {
+      "family": "ind-undated_forward-S-005",
+      "type": "dna",
+      "start": "own",
+      "input": "e1e4f344339cb9d3f8fedacfcd32a7076d02a6ae1dd8fbadec6d30b534cacac2"
+    },
+    {
+      "family": "ind-undated_forward-S-005",
+      "type": "aa",
+      "start": "own",
+      "input": "b07d07eda11abc191ccfc76f1acbebe2ba96678ffe76b3e80f6d4d2a96b8e11d"
+    },
+    {
+      "family": "ind-undated_forward-S-005",
+      "type": "codon",
+      "start": "own",
+      "input": "0e6216880a8eb621868470f76da80a7f2df5d4e0abbe68ddcb385a1fcec86bbc"
+    },
+    {
+      "family": "ind-undated_forward-S-006",
+      "type": "dna",
+      "start": "common",
+      "input": "9be472abe7f96111684e3f7c27bd1f5f6acbb5e5f9f263dba4853250f8055975"
+    },
+    {
+      "family": "ind-undated_forward-S-006",
+      "type": "aa",
+      "start": "common",
+      "input": "6574faae6a403d7692ae23e9e0c3fbaa1c4d9dd991d0e043f396951e4c532dcb"
+    },
+    {
+      "family": "ind-undated_forward-S-006",
+      "type": "codon",
+      "start": "common",
+      "input": "a463172719e1c7dcde4de687fecd6c5c2f06fd64816123747069e830658607e8"
+    },
+    {
+      "family": "ind-undated_forward-S-006",
+      "type": "dna",
+      "start": "own",
+      "input": "75822a4757872358a5f4465a6ec14a81828ebf20b41d28c1b730daba2a8d6fc8"
+    },
+    {
+      "family": "ind-undated_forward-S-006",
+      "type": "aa",
+      "start": "own",
+      "input": "6574faae6a403d7692ae23e9e0c3fbaa1c4d9dd991d0e043f396951e4c532dcb"
+    },
+    {
+      "family": "ind-undated_forward-S-006",
+      "type": "codon",
+      "start": "own",
+      "input": "248cd4f3bed2aa6d6d168c5d356d887988f442e167b08c4dd6444bcf671e8108"
+    },
+    {
+      "family": "ind-undated_forward-S-007",
+      "type": "dna",
+      "start": "common",
+      "input": "1fba61d91cf5c83ee586a7d278d7a197890aee3fa628d25a95aee1c69870fd76"
+    },
+    {
+      "family": "ind-undated_forward-S-007",
+      "type": "aa",
+      "start": "common",
+      "input": "823d3aa6424024182107193c2a3450f2065994ea79c457b23a0d32120f057f0b"
+    },
+    {
+      "family": "ind-undated_forward-S-007",
+      "type": "codon",
+      "start": "common",
+      "input": "28add650b653da1ef6ef8b035b7aff1552763aad9123d2c44107ce865c50f98f"
+    },
+    {
+      "family": "ind-undated_forward-S-007",
+      "type": "dna",
+      "start": "own",
+      "input": "e62f853a1b0956a14ed96b04557b0db268e81421bf4fde06e87c183278fcc34a"
+    },
+    {
+      "family": "ind-undated_forward-S-007",
+      "type": "aa",
+      "start": "own",
+      "input": "823d3aa6424024182107193c2a3450f2065994ea79c457b23a0d32120f057f0b"
+    },
+    {
+      "family": "ind-undated_forward-S-007",
+      "type": "codon",
+      "start": "own",
+      "input": "71e79ecbffedfcabc3e9b7cdbbc4372aac09f1dd40141c2e7f4dbc20eee96964"
+    },
+    {
+      "family": "ind-undated_forward-S-008",
+      "type": "dna",
+      "start": "common",
+      "input": "d8a14ad5cbe410de2d94e44e926458e3a4b61007a6160335e32a42ae6a61bc19"
+    },
+    {
+      "family": "ind-undated_forward-S-008",
+      "type": "aa",
+      "start": "common",
+      "input": "1fd9dbfe1bab595916ad6ce0dd33ac73a1ce9544fcea4a97367c6cd30a81ae38"
+    },
+    {
+      "family": "ind-undated_forward-S-008",
+      "type": "codon",
+      "start": "common",
+      "input": "b4c4b71de8ed3a7fa096d799dea17782cf2eee445d3420c17686a4131d119693"
+    },
+    {
+      "family": "ind-undated_forward-S-008",
+      "type": "dna",
+      "start": "own",
+      "input": "6ab94e91cd56225cf7b26261e1a7e3aa719d8d6440311d46a218ad13d571b6fe"
+    },
+    {
+      "family": "ind-undated_forward-S-008",
+      "type": "aa",
+      "start": "own",
+      "input": "1fd9dbfe1bab595916ad6ce0dd33ac73a1ce9544fcea4a97367c6cd30a81ae38"
+    },
+    {
+      "family": "ind-undated_forward-S-008",
+      "type": "codon",
+      "start": "own",
+      "input": "5a7ef13339c7c833b0f6769b4c559b469600e435c58af1df2ecdcda957d5d488"
+    },
+    {
+      "family": "ind-undated_forward-S-009",
+      "type": "dna",
+      "start": "common",
+      "input": "e7ed57b8cdfb2fe28793cb287ce88863b566df95b1b1fbce975471ac73e42a52"
+    },
+    {
+      "family": "ind-undated_forward-S-009",
+      "type": "aa",
+      "start": "common",
+      "input": "ab598e2710a969f1e9465da39c5b45c91a863bf9dd5ef7a715f9bf35a68df2c9"
+    },
+    {
+      "family": "ind-undated_forward-S-009",
+      "type": "codon",
+      "start": "common",
+      "input": "828bfcd016e49bba0c9351337fd44e52932ebcc156f42737a49c0484cda913dc"
+    },
+    {
+      "family": "ind-undated_forward-S-009",
+      "type": "dna",
+      "start": "own",
+      "input": "ab8a888fad4eef8c677b0551aecea1be022b4cf7b0aee5aa3038108cf3756f8a"
+    },
+    {
+      "family": "ind-undated_forward-S-009",
+      "type": "aa",
+      "start": "own",
+      "input": "ab598e2710a969f1e9465da39c5b45c91a863bf9dd5ef7a715f9bf35a68df2c9"
+    },
+    {
+      "family": "ind-undated_forward-S-009",
+      "type": "codon",
+      "start": "own",
+      "input": "4527021cb1900b1991c5621afd93c1b13d2e769c518520f16f5ff803ac37c4ab"
+    },
+    {
+      "family": "ind-undated_forward-X-000",
+      "type": "dna",
+      "start": "common",
+      "input": "018b5bb83d3f17bbabd238eb17bad657f33908a6a0bbc480b35faff92c30b9dd"
+    },
+    {
+      "family": "ind-undated_forward-X-000",
+      "type": "aa",
+      "start": "common",
+      "input": "c85485264f72900a068b4942bff537ba3ec13cf7ab88c2ca0f1541404dd92034"
+    },
+    {
+      "family": "ind-undated_forward-X-000",
+      "type": "codon",
+      "start": "common",
+      "input": "f24d571b41f9481e204f02a1d6a59d01808cd0ba188658ed7f4b65bced00c6d1"
+    },
+    {
+      "family": "ind-undated_forward-X-000",
+      "type": "dna",
+      "start": "own",
+      "input": "43881781bbe1a871f98da3d572c2cefe2588755e74cdc9dd7a693e66f32317c1"
+    },
+    {
+      "family": "ind-undated_forward-X-000",
+      "type": "aa",
+      "start": "own",
+      "input": "c85485264f72900a068b4942bff537ba3ec13cf7ab88c2ca0f1541404dd92034"
+    },
+    {
+      "family": "ind-undated_forward-X-000",
+      "type": "codon",
+      "start": "own",
+      "input": "400fd4b9e8f0937c3f9e66e9c8374be33919df08404569c35884f00535b17e67"
+    },
+    {
+      "family": "ind-undated_forward-X-001",
+      "type": "dna",
+      "start": "common",
+      "input": "45e765641a53d31c4769ffc494e6ebccf8d0ba836a0da49543629e6b84c516b3"
+    },
+    {
+      "family": "ind-undated_forward-X-001",
+      "type": "aa",
+      "start": "common",
+      "input": "06058abd240f3847971c003d00e0c7bdb71465676f1821fcd85fecc6271cf25d"
+    },
+    {
+      "family": "ind-undated_forward-X-001",
+      "type": "codon",
+      "start": "common",
+      "input": "2ec9bf6546cde73cedc6cc4ce0e6f56fadbfa415d7e402857d066fad64c7baa5"
+    },
+    {
+      "family": "ind-undated_forward-X-001",
+      "type": "dna",
+      "start": "own",
+      "input": "6168980b3c31c14f42cd9554c9a1fb40bb39ff1dc5b8a9a0ef61049d82e1dcbf"
+    },
+    {
+      "family": "ind-undated_forward-X-001",
+      "type": "aa",
+      "start": "own",
+      "input": "06058abd240f3847971c003d00e0c7bdb71465676f1821fcd85fecc6271cf25d"
+    },
+    {
+      "family": "ind-undated_forward-X-001",
+      "type": "codon",
+      "start": "own",
+      "input": "73a3827452c73638e5d517d0286eab3522880e86a8c5d1a47f8579010e5818d6"
+    },
+    {
+      "family": "ind-undated_forward-X-002",
+      "type": "dna",
+      "start": "common",
+      "input": "d809428773870f1dd69c6e9683ece9ec4ac5492e6ae984a1829c457e4fc0c792"
+    },
+    {
+      "family": "ind-undated_forward-X-002",
+      "type": "aa",
+      "start": "common",
+      "input": "967be469f801e11c84ffb85d491c721fa9449d43a09022a0aad240410fc7afb2"
+    },
+    {
+      "family": "ind-undated_forward-X-002",
+      "type": "codon",
+      "start": "common",
+      "input": "74e3f8e8d00a6aae7ba3d914a9d58aed6936ef3b6d6c96351ea892576df1fca8"
+    },
+    {
+      "family": "ind-undated_forward-X-002",
+      "type": "dna",
+      "start": "own",
+      "input": "a50693a14983246b5a68c72b855ecc66435537b2a9cc9bcbd27f9b918e64c911"
+    },
+    {
+      "family": "ind-undated_forward-X-002",
+      "type": "aa",
+      "start": "own",
+      "input": "967be469f801e11c84ffb85d491c721fa9449d43a09022a0aad240410fc7afb2"
+    },
+    {
+      "family": "ind-undated_forward-X-002",
+      "type": "codon",
+      "start": "own",
+      "input": "8e9c6509aef6dd3745afa0217c8b0ff8167f3eb304da3e72e3785921e1321220"
+    },
+    {
+      "family": "ind-undated_forward-X-003",
+      "type": "dna",
+      "start": "common",
+      "input": "077b23f15854e49bb44a87a5f4f2b883db24c24264de853d7cb28409713a5d2d"
+    },
+    {
+      "family": "ind-undated_forward-X-003",
+      "type": "aa",
+      "start": "common",
+      "input": "f50ab496a0e1012ec37b16982783d4541007c30169e9311e1eb5c8a74309b05a"
+    },
+    {
+      "family": "ind-undated_forward-X-003",
+      "type": "codon",
+      "start": "common",
+      "input": "57f3fb6b1bb2d9b95daac3ae7aaa44063080fedd6c7ff170a5eb054429c56674"
+    },
+    {
+      "family": "ind-undated_forward-X-003",
+      "type": "dna",
+      "start": "own",
+      "input": "02990919acbe02ac4a57e219b459d0d0833c83bb99c51e01c4f165a3bf953594"
+    },
+    {
+      "family": "ind-undated_forward-X-003",
+      "type": "aa",
+      "start": "own",
+      "input": "f50ab496a0e1012ec37b16982783d4541007c30169e9311e1eb5c8a74309b05a"
+    },
+    {
+      "family": "ind-undated_forward-X-003",
+      "type": "codon",
+      "start": "own",
+      "input": "9779792ff8f6fe6b3054e8b51f64d5bb9a9783a552a7cf7bcda7ddc405d3744f"
+    },
+    {
+      "family": "ind-undated_forward-X-004",
+      "type": "dna",
+      "start": "common",
+      "input": "fa02f4fbd17cc253062c46cfd8fbdd6d1cd0282289da8e3cdbb6306bead41d70"
+    },
+    {
+      "family": "ind-undated_forward-X-004",
+      "type": "aa",
+      "start": "common",
+      "input": "d2e74f37804300f1cd9531c5d9614ce0cc8bced8a90d91780ec611b6ebc93ce6"
+    },
+    {
+      "family": "ind-undated_forward-X-004",
+      "type": "codon",
+      "start": "common",
+      "input": "cbdfe2ae7ea072f56e4baa27aab3bf7740994ef39587e3efc1e9df82ac57c7cd"
+    },
+    {
+      "family": "ind-undated_forward-X-004",
+      "type": "dna",
+      "start": "own",
+      "input": "21636dddd5fe3e279a32223591d913e72b16a0b2db5f1d8dcd93400bdcd74f21"
+    },
+    {
+      "family": "ind-undated_forward-X-004",
+      "type": "aa",
+      "start": "own",
+      "input": "d2e74f37804300f1cd9531c5d9614ce0cc8bced8a90d91780ec611b6ebc93ce6"
+    },
+    {
+      "family": "ind-undated_forward-X-004",
+      "type": "codon",
+      "start": "own",
+      "input": "d756201e29ad4410b440dcba04199fae8ddb000f48be06ea72b40fc1e42f4dd0"
+    },
+    {
+      "family": "ind-undated_forward-X-005",
+      "type": "dna",
+      "start": "common",
+      "input": "9f89b690c6dd4d10c9963355eb3d839410ea9f91006c2d0e39df1c7c85ff44a8"
+    },
+    {
+      "family": "ind-undated_forward-X-005",
+      "type": "aa",
+      "start": "common",
+      "input": "e4a65c794260197219dc2486a6a402d4df8eb8834112d75c2af10253c26d1f9a"
+    },
+    {
+      "family": "ind-undated_forward-X-005",
+      "type": "codon",
+      "start": "common",
+      "input": "d4f8fda49d5a76e8fe1f2c3eced9260a867074b297170225606e89cd3ef83036"
+    },
+    {
+      "family": "ind-undated_forward-X-005",
+      "type": "dna",
+      "start": "own",
+      "input": "d8f0e0ed09df5550a018c25d96662dbed2030b7b86fa16fac44236705497990f"
+    },
+    {
+      "family": "ind-undated_forward-X-005",
+      "type": "aa",
+      "start": "own",
+      "input": "e4a65c794260197219dc2486a6a402d4df8eb8834112d75c2af10253c26d1f9a"
+    },
+    {
+      "family": "ind-undated_forward-X-005",
+      "type": "codon",
+      "start": "own",
+      "input": "dcce3d92f3c056199510b92788a94526c44a5d3468558a5bf12905a60b86d7b0"
+    },
+    {
+      "family": "ind-undated_forward-X-006",
+      "type": "dna",
+      "start": "common",
+      "input": "f80c232a1032e7931930858e1955aef88b9b8eb4036c1041e05127571a9ada9a"
+    },
+    {
+      "family": "ind-undated_forward-X-006",
+      "type": "aa",
+      "start": "common",
+      "input": "2f47be3ab4e9b0c3ab7514b4facdcc5a7272b778bca464a69f5abead78db112b"
+    },
+    {
+      "family": "ind-undated_forward-X-006",
+      "type": "codon",
+      "start": "common",
+      "input": "06dba854c4e9e433f86fdc7734bafdcb89d543c0e3c97d02a422801f489cd6d8"
+    },
+    {
+      "family": "ind-undated_forward-X-006",
+      "type": "dna",
+      "start": "own",
+      "input": "eb222e1ff990870d553b8bf00dce9a6e98ff5ccd842bf17e9eecd28b43da8d02"
+    },
+    {
+      "family": "ind-undated_forward-X-006",
+      "type": "aa",
+      "start": "own",
+      "input": "2f47be3ab4e9b0c3ab7514b4facdcc5a7272b778bca464a69f5abead78db112b"
+    },
+    {
+      "family": "ind-undated_forward-X-006",
+      "type": "codon",
+      "start": "own",
+      "input": "b0ef8f392921da93076aa6d308a4389013a53cefdf9cd707e10bd752d3d6f406"
+    },
+    {
+      "family": "ind-undated_forward-X-007",
+      "type": "dna",
+      "start": "common",
+      "input": "be8acca12e8b9861b2dad5ebcb345d25e279f8a770c1ec6d3ab5d65624c8db60"
+    },
+    {
+      "family": "ind-undated_forward-X-007",
+      "type": "aa",
+      "start": "common",
+      "input": "4fe1462e1b83ab6cb15e14f4df6e82c1bcdcefe515ec59b328ebb1dd6d15c911"
+    },
+    {
+      "family": "ind-undated_forward-X-007",
+      "type": "codon",
+      "start": "common",
+      "input": "b2c800162bc186337eddbd339782b55091187accdb1f4df6ff36d9eb330e8e13"
+    },
+    {
+      "family": "ind-undated_forward-X-007",
+      "type": "dna",
+      "start": "own",
+      "input": "84e5270a94c8db9088ecd824a8de2e5163d943141f442c78e98f269a8f0e501f"
+    },
+    {
+      "family": "ind-undated_forward-X-007",
+      "type": "aa",
+      "start": "own",
+      "input": "4fe1462e1b83ab6cb15e14f4df6e82c1bcdcefe515ec59b328ebb1dd6d15c911"
+    },
+    {
+      "family": "ind-undated_forward-X-007",
+      "type": "codon",
+      "start": "own",
+      "input": "52a0e8a3d97eb676f2caa197496951d28fc0987cd8f8fef139e4468baf9da599"
+    },
+    {
+      "family": "ind-undated_forward-X-008",
+      "type": "dna",
+      "start": "common",
+      "input": "7bdfc2fe9fe3c4b3807b73003662d75ac6e88ffa4726bf0c60058fd903c7c220"
+    },
+    {
+      "family": "ind-undated_forward-X-008",
+      "type": "aa",
+      "start": "common",
+      "input": "e20bc003bb26706320fc3fffebe4b15cb501edb2b5d232dccb7cd928b88b9179"
+    },
+    {
+      "family": "ind-undated_forward-X-008",
+      "type": "codon",
+      "start": "common",
+      "input": "ca7b894400b19e7d4a84000d94f5d2238d6df0a4e86691225769e730c2414ac0"
+    },
+    {
+      "family": "ind-undated_forward-X-008",
+      "type": "dna",
+      "start": "own",
+      "input": "4fd44a1f863ecbe911455d287920bbe588b50592dcb9bf6cd26a5ccd72e906de"
+    },
+    {
+      "family": "ind-undated_forward-X-008",
+      "type": "aa",
+      "start": "own",
+      "input": "e20bc003bb26706320fc3fffebe4b15cb501edb2b5d232dccb7cd928b88b9179"
+    },
+    {
+      "family": "ind-undated_forward-X-008",
+      "type": "codon",
+      "start": "own",
+      "input": "e4bac0111f85e19a2a50ff2cebbdd4e2635b1e2c35867b40dba87eafa1c70e12"
+    },
+    {
+      "family": "ind-undated_forward-X-009",
+      "type": "dna",
+      "start": "common",
+      "input": "960c440d5657509bc2434e81c8a495494d2c215c2c041f3868d9f9afb38d3a9e"
+    },
+    {
+      "family": "ind-undated_forward-X-009",
+      "type": "aa",
+      "start": "common",
+      "input": "3883dac67c98303cd3431f92db4d21de6f5548bdbbc63d8f1aacb2b017f8aa49"
+    },
+    {
+      "family": "ind-undated_forward-X-009",
+      "type": "codon",
+      "start": "common",
+      "input": "939f36219580614ad89e07e337acea0211faa779773bad63e5bfbfff78dfe23f"
+    },
+    {
+      "family": "ind-undated_forward-X-009",
+      "type": "dna",
+      "start": "own",
+      "input": "35decce582d447e82cc180ac88dc9946b42b76b891c235350aef4ad0e65145e3"
+    },
+    {
+      "family": "ind-undated_forward-X-009",
+      "type": "aa",
+      "start": "own",
+      "input": "3883dac67c98303cd3431f92db4d21de6f5548bdbbc63d8f1aacb2b017f8aa49"
+    },
+    {
+      "family": "ind-undated_forward-X-009",
+      "type": "codon",
+      "start": "own",
+      "input": "49e14c8bbd2bab14214c39035eb263a32ac06f101131db03f620ed7d320d540c"
+    }
+  ]
+}

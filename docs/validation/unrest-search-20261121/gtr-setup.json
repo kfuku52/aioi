@@ -1,0 +1,9 @@
+{
+  "results": "3f67c8381016c0f436db16ca58a413122ccd31f2283f320c53c58298d633ba1e",
+  "binary": "6590d6faa15f882384dcf606a82e31b3ef56b0b3f67a032dedce109a1edf19d7",
+  "vectors": "4d3504dbc0cc13e3ce79e727d8ff756ac681f7bee3a836d8ce5a55020ba479ae",
+  "script": "fbb4d41e101f0c9d0d43e87ddc0589d35b376093ccbdca5f850e100d42cd90bc",
+  "families": 220,
+  "workers": 4,
+  "threads": 1
+}

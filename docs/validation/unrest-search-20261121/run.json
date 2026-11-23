@@ -1,0 +1,26 @@
+{
+  "host": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "processor": "Apple M2 Max",
+    "threads": 1,
+    "environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "collector": "954f36dc56db95b711e48b3cfdbe7f60ff067843fcceb7ceb7c32ea26f0aa224"
+  },
+  "workers": 4,
+  "panel": "3d7151647846adcbbb04338fd2b5cb64d3bcee5690733a79b6231ceeee5de5ee",
+  "design": "d0ad11334191852f0e8cc54ee9070d579bf29853921a4f284a0ccf033a47358b",
+  "driver": "b871c2479b3242f7921a229628933d3833df75e05b3364b79831da588fc7b700",
+  "source": "ced556f6806bc2ddb16d8d7cd0d80a75562a8ff293e2b45e3d179b873ffd5091",
+  "cli": "23447d894f7514095a1615fd7d33796e4c33a5b207110f3965b407ae4b058346",
+  "probe": "ae0598acf5e942d43183716b554df3591e28d7517269bbc880458745211e02fa",
+  "gtr": "4d3504dbc0cc13e3ce79e727d8ff756ac681f7bee3a836d8ce5a55020ba479ae",
+  "input_receipt": "331fb01d6fe07a098f18b4e691e351b3ec26a6a020134df8ee38048b70ea9900",
+  "results": "11dd232c749ac78223dc3a61e5641898f1405a814601f81d3fa09dda7ac81413",
+  "statuses": {
+    "success": 480
+  }
+}

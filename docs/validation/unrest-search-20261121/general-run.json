@@ -1,0 +1,25 @@
+{
+  "base": "127f4bfad715cd03e3f9b82e0a8e7d839d153be03b59dc545725f80d532fb9e7",
+  "host": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "processor": "Apple M2 Max",
+    "threads": 1,
+    "environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "collector": "954f36dc56db95b711e48b3cfdbe7f60ff067843fcceb7ceb7c32ea26f0aa224"
+  },
+  "workers": 4,
+  "design": "a4591d8275967c7f1e642a0947842eb13b001e98a4bb449459dd17e0994d7634",
+  "script": "7a69b81c9815cca50247b75196992d1b57bd61ffb22fa71704b879475d120b2a",
+  "results": "f3a7d85eb62f7a133230833c24aaac4dc127fbfc79a8a870b3b3c84d820738f1",
+  "statuses": {
+    "success": 397,
+    "partial": 3
+  },
+  "input": "51e90bc1a3c0eaac6532443ebc2a7874758633ecfaa8936e4e1f88161cce39f6",
+  "overlap": 20,
+  "new_families": 100
+}

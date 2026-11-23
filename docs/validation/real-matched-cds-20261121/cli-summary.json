@@ -1,0 +1,34 @@
+{
+  "families": [
+    "grass-A",
+    "grass-B",
+    "grass-heldout-013",
+    "grass-vertical-24",
+    "pillar1162",
+    "pillar2373",
+    "pillar2404",
+    "pillar3433"
+  ],
+  "binary": "f8db3777852a401ad19d2e44ee531148ea15d773e8a8ac144248324edf6bd35b",
+  "inputs": "b7a3761e99d685e927a2df3cee41ce2a2adec1854575809c2423bb6ee42cefed",
+  "design": "3cc66ae05e25536c165b46165f8075fef841cf47e3941a3ec6aed67bc53d50d5",
+  "results": "753f636039e391c1372e6ea94b0bcf533fa4250f62f176e8102b9acb33ae8586",
+  "script": "bfbef3b6bee2214beb020c40172343609b0a7ecd0e9117521e876a435bb3b4fa",
+  "paired": {
+    "dna": 5,
+    "aa": 4,
+    "codon": 2
+  },
+  "statuses": {
+    "auto": {
+      "partial": 6,
+      "success": 11,
+      "timeout": 7
+    },
+    "joint": {
+      "partial": 6,
+      "success": 12,
+      "timeout": 6
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "results": "dcff975c7dd8e99a46bee0c898b21459b40eeb194fcce6c3aefd8e3681dc2a10",
+  "script": "630d583932fae5988f7f7f7cdd6aa01b688670493ace7f8409fae7b388704303",
+  "reproduced_calls_and_checked_sampling_for": 820,
+  "groups": [
+    {
+      "type": "aa",
+      "arm": "auto",
+      "conditioning": "unrooted_tree_and_fitted_parameters_equal_root_prior",
+      "evidence": "reconciliation",
+      "verified": 236
+    },
+    {
+      "type": "aa",
+      "arm": "joint",
+      "conditioning": "unrooted_tree_and_fitted_parameters_equal_root_prior",
+      "evidence": "joint_stationary_nq.pfam_midpoint_feasible_roots",
+      "verified": 236
+    },
+    {
+      "type": "codon",
+      "arm": "auto",
+      "conditioning": "unrooted_tree_and_fitted_parameters_equal_root_prior",
+      "evidence": "reconciliation",
+      "verified": 50
+    },
+    {
+      "type": "codon",
+      "arm": "joint",
+      "conditioning": "unrooted_tree_and_fitted_parameters_equal_root_prior",
+      "evidence": "joint_stationary_synonymous-cycle_midpoint_feasible_roots",
+      "verified": 50
+    },
+    {
+      "type": "dna",
+      "arm": "auto",
+      "conditioning": "unrooted_tree_and_fitted_parameters_equal_root_prior",
+      "evidence": "reconciliation",
+      "verified": 124
+    },
+    {
+      "type": "dna",
+      "arm": "joint",
+      "conditioning": "unrooted_tree_and_fitted_parameters_equal_root_prior",
+      "evidence": "joint_stationary_circulation_midpoint_feasible_roots",
+      "verified": 124
+    }
+  ]
+}
