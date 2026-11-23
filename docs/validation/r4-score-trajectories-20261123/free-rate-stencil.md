@@ -65,3 +65,18 @@ On fixed 10,000-tip trees with their previously fitted branch lengths, a prototy
 At two evaluations the Kew GTR rates-only step gained 2,291.75 log units, compared with 0.05 for stock. At one available evaluation the proposal deferred and stock gained 0.05. Neither proposal improved the externally refitted Kew start. Both deferred on the exact zero-rate B LG control, where stock gained 99.08. These counts and timings cover the isolated model fit. Ordinary early scheduling has its own opportunity cost in branch and tree search.
 
 Two separately compiled prototypes ran all 39 combinations each. All 39 corrected outputs matched the prior prototype exactly in fitted scientific fields. Across the 78 fits there were 32 distinct fixed input/model states for replay. Each had an independently verified aioi and IQ-TREE replay, with a maximum difference from the model-fit score of 0.000045 in IQ-TREE. Repeat states reused only exact model, tree, input and binary hashes with complete output inventories. [Fits, numerical method, resources and independent model replays](r4-early-step.json.gz)
+
+## CPU cost of the corrected analytical gradient
+
+On one shared Apple silicon host, the five-traversal numerical gradient and the single-traversal analytical gradient were timed twice per state in alternating order, using the same binary and inputs. All 68 processes completed. Every center score matched the separately scored tree within 0.000001, and each analytical slope repeated the numerical-validation experiment exactly. The two zero-rate controls exercised the original 13-traversal path in both arms.
+
+| Model | State | States | Gradient CPU speedup | Whole probe CPU speedup | Peak RSS ratio, analytical / numerical |
+|---|---|---:|---:|---:|---:|
+| GTR+R4 | fitted | 5 | 3.88–5.49 | 1.20–1.57 | 1.00–1.01 |
+| GTR+R4 | all interior | 8 | 3.35–5.49 | 1.07–1.57 | 1.00–1.01 |
+| GTR+R4 | zero | 1 | 1.00 | 0.98 | 1.00 |
+| LG+R4 | fitted | 4 | 2.28–2.40 | 1.38–1.48 | 0.96–1.12 |
+| LG+R4 | all interior | 7 | 2.21–2.40 | 1.37–1.49 | 0.82–1.12 |
+| LG+R4 | zero | 1 | 0.99 | 1.01 | 1.00 |
+
+Ranges span the registered states. The interior rows include the fitted rows. Whole-probe CPU includes reading the data, initialization and independently scoring the tree. Each ratio compares the two-run means within its own state. Peak RSS compares the larger measurement in each arm. These are fixed-state measurements. [Commands, input hashes, gradients, CPU, wall time and RSS from all 68 executions](ordered-gradient-speed.json.gz)
