@@ -230,3 +230,20 @@ A proposal-generator benchmark applied deterministic legal moves over eight succ
 | B | LG+R4 | 90 | 8 | 68/80 | 0.230 → 0.060 | 0.34 → 0.17 |
 
 Across the five DNA inputs, generating the proposals took 4.08 → 0.82 CPU seconds (4.98-fold). Across five protein inputs it took 1.45 → 0.41 seconds (3.53-fold). Whole-process times including input and limb preparation fell by 2.61-fold and 1.88-fold, respectively. The cached column averages the repetitions available for that input. All 34 processes returned and the ten complete comparisons covered both simulated and empirical alignments. Normal search at a shared CPU or evaluation limit has a separate protocol because likelihood pruning, reconciliation and branch optimization add costs. [Complete proposal traces, input identities and resource records](nearest-cut-cache.json.gz)
+
+## Early SPR accuracy across both models and an empirical alignment
+
+Four paired stress tests now cover both models on simulated family C at a 30-second search CPU ceiling. Each alignment has 10,000 tips in 1,000 species. Each column compares at most three early groups with up to twelve, breaking on the first group without an improving move. Both arms tested the full joint objective before accepting a move. RF counts differing unrooted splits against the simulated truth.
+
+| Displaced clades at start | Model | Initial RF | Final RF, up to 3 → up to 12 | Change in final joint score | Accepted early moves, up to 3 → up to 12 |
+|---:|---|---:|---:|---:|---:|
+| 6 | GTR+R4 | 226 | 118 → 10 | +155.16 | 3 → 6 |
+| 6 | LG+R4 | 226 | 118 → 10 | +411.82 | 3 → 6 |
+| 12 | GTR+R4 | 408 | 316 → 30 | +3,034.61 | 3 → 12 |
+| 12 | LG+R4 | 408 | 320 → 34 | +1,298.89 | 3 → 12 |
+
+With a single displaced clade, each experimental GTR schedule accepted one early move and recovered the exact simulated splits (RF 44 → 0). Their final joint scores spanned 1,474.42 units. The CPU ceiling also controls how far branch and model fitting proceed. Both models kept RF zero when started on the correct topology.
+
+On empirical Kew locus 4757, all three experimental schedules accepted three early moves and returned RF 16 to the submitted tree at 120 search CPU seconds. The final sequence log likelihoods were −754,606.18 for up to three groups, −754,614.52 for up to twelve and −754,618.24 for the time-paced policy. The production reference `831dae40` returned −753,786.17 with RF zero. Its branch and model schedule also differs. The three-versus-twelve contrast within the experimental schedule was −8.34. The empirical tree's true splits are unknown.
+
+This snapshot contains 49 independently checked runs of 65 registered (two reused with exact inventories), with nine of thirteen five-arm groups complete. Sixteen enrolled slots were pending. The native final reconciliation check and native and IQ-TREE fixed-model sequence replays apply to the simulated endpoints. The empirical fits used sequence only. Each input and schedule has one run on a shared host. Search CPU, whole-process CPU, wall time and peak RSS are recorded separately. [Per-run inventories, target crossings, budgets, scores and pending slots](early-spr-challenges-extended.json.gz)
