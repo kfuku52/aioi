@@ -1,3 +1,7 @@
+## November 23 — Testing whether to repeat a successful FreeRate direction
+
+All 80 fixed-tree fits in the ten-state panel completed, plus 24 fits on six additional starting states. A successful rate step gave conflicting guidance on the next five evaluations. On a production B LG endpoint the next rate step recovered 47.06 log units and a joint rate-and-weight step recovered 244.29. On the earlier Kew 4757 GTR endpoint the gains were 403.34 and 61.55. Independent native and IQ-TREE checks verified all returned states. [Ten- and fifteen-evaluation results and additional empirical and simulated controls](validation/r4-score-trajectories-20261123/model-refit-crossover.md#when-the-next-freerate-direction-changes)
+
 ## November 23 — Longer search budgets on multicopy and empirical 10,000-tip families
 
 The frozen GTR initialization build reached the historical 899a80c8 600-second joint score in 65.74 search CPU seconds on multicopy A and 71.26 on B. At 600 seconds its incremental changes relative to the immediate parent were +0.44 and −2.62. The 300-second LG control matched its immediate parent. All 15 prespecified fits completed with recorded budget exhaustion. All 45 tree/model combinations and both selected scales for 20 additional comparisons passed independent aioi and IQ-TREE checks. [Five longer searches with per-family limits, RF, resources and score attribution](validation/r4-score-trajectories-20261123/gtr-start-default.md#five-longer-searches-at-300-or-600-cpu-seconds)
