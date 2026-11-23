@@ -1,3 +1,7 @@
+## November 23 — Platform dependence in the fixed-model DNA projection
+
+Across 38 completed macOS and GNU/Linux 10,000-tip inferences, all 28 runs with fixed evaluation limits matched their platform's original fitted outputs. The unconditional projection on A GTR+R4/DTL at 554,103 evaluations used 200.98 versus 176.52 CPU seconds on macOS and 292.33 versus 308.08 on Linux. [Full timings, other loci, CPU-capped outcomes and state checks](validation/r4-score-trajectories-20261123/dna-projection.md#full-macos-and-linux-search-calibration-for-the-unconditional-projection)
+
 ## November 23 — Realized cost of reserving ten final model evaluations
 
 In full 120-search-CPU-second runs, interpolation in the second FreeRate step finished 562.97 joint units below uninterrupted search on B LG+R4/DTL and 663.02 sequence units below it on Kew 4757 GTR+R4. Kew used only 106.08 of its 120 search CPU seconds. All eight returned states passed native and IQ-TREE checks. [Fit CPU, target crossings, RF and budget boundaries](validation/r4-score-trajectories-20261123/model-refit-crossover.md#terminal-interpolation-in-full-120-second-searches)
