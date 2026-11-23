@@ -1,3 +1,7 @@
+## November 23 — Short-pattern model fitting in ordinary 10,000-tip searches
+
+On AppleClang 21 arm64 Release, compact model fits now also cover 16–63 patterns at 8,192 or more tips. Matched-work 10,000-tip inference used 113.97 → 59.61 process CPU seconds for GTR+R4/DTL on multicopy C and 208.64 → 132.54 for four-worker LG+R4 on empirical TL17. Each pair returned identical fitted trees, parameters, scores and work. TL17 used 111 MiB more peak memory. The measured build passed 107 CTests, independent native and IQ sequence checks, and 560 fresh standing comparisons. [Timing, limits and input scope](validation/r4-score-trajectories-20261123/terminal-site-sampling.md#short-pattern-acceleration-in-ordinary-inference)
+
 ## November 23 — Early SPRs on more displaced 10,000-tip starts
 
 At the same 30-second search CPU ceiling, extending early full-score SPRs from three to at most twelve improved the joint score by 3,034.61 on GTR+R4/DTL with twelve displaced clades and 411.82 on LG+R4/DTL with six. RF to the simulated truth fell from 316 to 30 and 118 to 10. Both correct starts retained RF zero. Five complete comparisons are available, including separate native and IQ-TREE sequence checks. [All five schedules, exact denominators and resource use](validation/r4-score-trajectories-20261123/independent-multicopy.md#early-sprs-on-easier-and-more-displaced-starting-trees)

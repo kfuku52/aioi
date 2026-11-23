@@ -1592,7 +1592,8 @@ SequenceLikelihood::FixedModelFit::FixedModelFit(SequenceLikelihood& owner, cons
                    ((model.base == "GTR" && kernel.substitution.states == 4) ||
                     (model.base == "LG" && kernel.substitution.states == 20)) &&
                    kernel.substitution.free_rate && kernel.substitution.rates.size() == 4 &&
-                   kernel.patterns.weights.size() >= 64 &&
+                   (kernel.patterns.weights.size() >= 64 ||
+                    (AIOI_APPLE_ARM64_CLANG21_RELEASE && kernel.taxa.size() >= 8192 && kernel.patterns.weights.size() >= 16)) &&
                    kernel.patterns.weights.size() <= std::numeric_limits<std::uint32_t>::max();
 }
 SequenceLikelihood::FixedModelFit::~FixedModelFit() = default;

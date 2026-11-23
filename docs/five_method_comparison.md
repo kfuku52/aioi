@@ -1,3 +1,7 @@
+## November 23 — Compact model fitting on short 10,000-tip alignments
+
+All five methods completed 112/112 registered inputs with one worker and a 60-second common wall ceiling. Family-weighted mean wall seconds were 2.835 for GeneRax DL, 2.819 for GeneRax DTL, 2.028 for aioi DL, 1.990 for aioi DTL and 6.209 for aioi DTLX. All 560 processes ran fresh on November 23. There were zero partial, failed, missing or timed-out rows. The trees, scientific fields and counted evaluations matched the common reference in all 560 rows. The shared-host JC suite provides regression coverage. The GTR/LG performance measurements used separate 10,000-tip inputs. [Run keys, inventories, status by method and 10,000-tip score checks](validation/r4-score-trajectories-20261123/short-pattern-ordinary.json.gz)
+
 ## November 23 — Three search and model-fitting studies
 
 All three executables completed 112 inputs in each of five methods on November 23, for 1,680 newly measured fits across 20 families. The table shows equal-family mean wall seconds under the common 60-second ceiling on the shared Apple arm64 host. Every tree, scientific outcome and native evaluation count matched the reference. Each method had zero missing, failed, partial or timed-out rows. The default JC suite and the separate 10,000-tip GTR/LG experiments have different models and budgets. [All three protocols, exact keys, output inventories and timings](validation/r4-score-trajectories-20261123/terminal-search-standing.json.gz)

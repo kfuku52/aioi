@@ -46,3 +46,16 @@ An AppleClang 21 arm64 Release prototype lowered the fixed-model subtree-pattern
 | TL17, LG+R4 | −47,663.19 | 9.690 → 6.489 | 11.074 → 7.905 | 53.61 → 39.39 | 1,505.1 → 1,394.2 |
 
 Both matched pairs per input returned identical model parameters, scores and evaluation counts. Each of the eight returned states passed native and IQ-TREE fixed-state scoring. Whole CPU fell by 62.2% on the DNA subset and 28.6% on the protein subset. Wall times reflect shared-machine contention. These are 8 of 28 scheduled fixed-tree fits. Whole inference, boundary controls and the five-method benchmark have separate registrations. [Full input provenance, threshold patch, resources and eight verified fits](short-pattern-empirical.json.gz)
+
+## Short-pattern acceleration in ordinary inference
+
+On 10,000-tip alignments with 16–63 distinct patterns the AppleClang 21 arm64 Release build now also uses compact subtree pattern classes during eligible fixed-tree GTR+R4 and LG+R4 model fits. The shorter-alignment threshold requires at least 8,192 tips. The native inference command on one simulated DNA alignment and one empirical protein alignment reached identical fitted trees, scores, model coefficients and evaluation counts.
+
+| Input and model | Workers | Actual evaluations | Objective | Whole CPU before → after (s) | Wall before → after (s) | Peak RSS before → after (MiB) |
+|---|---:|---:|---:|---:|---:|---:|
+| Multicopy C, 63 patterns, GTR+R4 / DTL | 1 | 600,000 | −219,762.47203 | 113.97 → 59.61 | 581.27 → 322.10 | 629 → 538 |
+| TL17, 47 patterns, LG+R4 / sequence only | 4 | 709,999 | −42,391.75891 | 208.64 → 132.54 | 1,099.49 → 667.13 | 1,284 → 1,395 |
+
+These are single equal-work pairs on a shared machine. Process CPU fell by 47.7% and 36.5%, respectively. Four-worker TL17 used 111 MiB more peak memory. The DNA pair had RF 76 to simulated truth and both empirical outputs had RF zero to the submitted tree. Each endpoint passed a separate aioi and IQ-TREE fixed-state sequence check. Both stopped at the evaluation ceiling. The 28 fixed-tree model-fit processes also reproduced the same fitted science fields in all ten comparison groups, including the 15- and 64-pattern controls. For the reversed order pairs on family C, mean whole process CPU fell from 1.47 to 0.55 seconds for DNA and from 14.42 to 11.43 seconds for protein.
+
+At this snapshot 12 of 40 registered ordinary runs had verified outputs, including the two fixed-work pairs above and the 15-pattern control. The other 28 had no completed process receipt. The complete 107-test suite passed on the measured candidate and all 560 fresh five-method comparisons succeeded. All tracked CMake, source, header, test and reference inputs used for qualifying the candidate matched the working checkout. A second build rooted at the working checkout and a separate test of the short-pattern optimization on Linux AArch64 were in progress. [Inputs, source hashes, fixed-work scientific equality, per-process timing and the five-method results](short-pattern-ordinary.json.gz)
