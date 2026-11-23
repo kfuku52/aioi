@@ -93,3 +93,22 @@ At 120 search CPU seconds the first recorded improvement in topology occurred 6.
 ¹ Sequence-only for Kew. The paired reconciliation score on each multicopy dataset was unchanged. RF is relative to simulated truth for multicopy and to the starting tree for Kew. A dash indicates no recorded event or crossing. A separate actual-checkout study repeats the four-worker LG control and adds a heterogeneous empirical LG control.
 
 All 26 macOS and 20 Linux fits returned independently verified budget-limited results, with zero missing fits, wall timeouts or fit failures. An earlier uncorrected Linux parent failed one of three native correctness tests before running an inference. The corrected parent and candidate passed all three, and the macOS candidate passed 107/107 reference-enabled CTests. On the frozen macOS candidate, the five-method comparison completed 112/112 datasets per method at a shared 60-second wall ceiling. GeneRax DL and DTL reused 224 verified timings from November 22, and all 336 aioi DL, DTL and DTLX fits were measured on November 23. [Inputs, source changes, processes, baseline crossings, resources, test logs and standing comparison](combined-dna-projection.json.gz)
+
+## Recovering scalar transition accuracy and CPU efficiency
+
+AArch64 GCC 13 changed the floating-point contraction of the cached-decay reversible transition loop. On 1,200 historical scalar entries the current Release binary differed in 343 entries. A barrier on the accumulator restored all 1,200 entries both with the release flags and with contraction disabled. Forcing fused multiply-add produced 307 mismatches in the latter build. Restoring scalar order raised the cost of the 20-state GNU LG kernel, motivating a separate protein optimization.
+
+The first experiment computed the decay-weighted source row once. Its results matched the corrected scalar in all seven tested model traces on both platforms. A second experiment accumulated four distinct output entries together in eigenmode order. Both tested layouts reproduced all seven GNU reference traces. On AppleClang they changed bits in LG, WAG and the codon model. The table shows median kernel CPU seconds over four interleaved 200-repetition processes per arm. The weighted-row and four-source-row studies had independent scalar controls. Times measure matrix construction.
+
+| Platform, model | Scalar → weighted row (s) | Scalar → four source rows (s) | Four-source-row trace matches scalar |
+|---|---:|---:|---|
+| macOS AppleClang, Kew GTR | 0.986 → 1.167 | 0.972 → 0.991 | Yes |
+| macOS AppleClang, LG | 1.424 → 1.229 | 1.429 → 0.770 | No |
+| macOS AppleClang, WAG | 1.423 → 1.142 | 1.392 → 0.789 | No |
+| macOS AppleClang, GY94 | 2.298 → 1.979 | 2.235 → 1.100 | No |
+| GNU/Linux GCC 13, Kew GTR | 0.608 → 0.722 | 0.638 → 0.766 | Yes |
+| GNU/Linux GCC 13, LG | 1.547 → 1.227 | 1.654 → 0.675 | Yes |
+| GNU/Linux GCC 13, WAG | 1.546 → 1.316 | 1.645 → 0.676 | Yes |
+| GNU/Linux GCC 13, GY94 | 2.902 → 2.586 | 3.084 → 0.974 | Yes |
+
+The combined prototype calls a separate large-state routine. It uses the weighted row on AppleClang AArch64 and four source rows on GNU AArch64 GCC 13+, with the scalar path for fewer than 20 states. We tested the public transition function and the internal path with cached frequency factors on JC, GTR, skewed GTR, empirical Kew GTR, LG, WAG and GY94. Each compiler and contraction mode compared 9,767,928 matrix entries against its own corrected scalar. All 39,071,712 entries agreed bit for bit across the four builds, and all 56 processes completed. The long timing studies above measured the component implementations, while the broad agreement study tested the combined dispatch. Whole-tree inference with the dispatch is a separate experiment. [Builds, seeded length and rate inputs, negative controls, timings and complete trace inventories](transition-output-kernels.json.gz)
