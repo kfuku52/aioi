@@ -1,3 +1,7 @@
+## November 23 — Protein transition arithmetic in 10,000-tip ordinary searches
+
+All 40 macOS/Linux budget-limited fits passed independent terminal checks. On GNU the 2.45-fold matrix-construction speedup produced whole CPU changes from 31.47 to 30.78 seconds on TL17 LG and from 258.04 to 258.29 on the 478,958-evaluation B LG fit. On AppleClang the latter fit took 149.29 versus 142.59 seconds in one pair. Trees, fitted parameters, scores and work matched in every fixed-work group. [Full inference measurements, timed controls, RF and paired native/IQ scores](validation/r4-score-trajectories-20261123/dna-projection.md#whole-search-effect-of-faster-protein-transition-matrices)
+
 ## November 23 — Testing whether to repeat a successful FreeRate direction
 
 All 80 fixed-tree fits in the ten-state panel completed, plus 24 fits on six additional starting states. A successful rate step gave conflicting guidance on the next five evaluations. On a production B LG endpoint the next rate step recovered 47.06 log units and a joint rate-and-weight step recovered 244.29. On the earlier Kew 4757 GTR endpoint the gains were 403.34 and 61.55. Independent native and IQ-TREE checks verified all returned states. [Ten- and fifteen-evaluation results and additional empirical and simulated controls](validation/r4-score-trajectories-20261123/model-refit-crossover.md#when-the-next-freerate-direction-changes)
