@@ -29,3 +29,18 @@ With the native LG weights retained, replacing rates gained 2,950.17 on the thre
 There were 60 model combinations (3 × 16 GTR and 3 × 4 LG), 120 successful fixed-state engine replays, and a maximum cross-engine absolute log-score difference below 0.000050. We also optimized a single common multiplier of all branch lengths on 24 selected combinations, with 96 successful additional replays. A 32-pattern start plus 6–8 full traversals ranked all four combinations in the same order as the 41–57-traversal reference in all six cases. The largest residual short-search score gap was 2.25 on TL17. Both scale searches ranked the native TL17 model below the weights-only replacement, reversing their fixed-scale order. The two B-graft rankings persisted under both searches. There were zero missing, failed or timed-out rows in this six-case crossover and its 24 scale profiles.
 
 The separate original branch/model/both refit panel enrolled 18 cells. The archived snapshot includes five successful results, four input errors, two wall timeouts and seven outstanding cells. The six successful model-only executions above used the separately recorded corrected settings. [Scores, endpoint reconstructions, full/short scale profiles, process costs and source inventories](model-refit-crossover.json.gz) · [Original two- versus three-move experiment](independent-multicopy.md#two-or-three-early-spr-moves-on-independent-family-b)
+
+## Five native evaluations after the topology search
+
+A native rate-only update on the original two B trees also reversed their ranking, starting from each tree's own native rates and weights. It used one full-data derivative evaluation and four scored trials. On the three-move tree it gained 2,261.85 sequence log units in 5.14 kernel CPU seconds, compared with 557.70 in 5.06 seconds on the two-move tree. Independent fixed-DTL evaluations returned joint scores of −1,307,789.19 and −1,309,014.82 respectively, a **+1,225.63** advantage for the three-move tree. The ordinary five-evaluation coordinate fit gained 13.28 and 29.94 and retained the original ranking. Total CPU including probe setup and verification was 10.24 and 10.12 seconds for the rate-only fits. Peak RSS was 5.30 and 5.28 GiB.
+
+| Returned tree | Rate-only Δ sequence log L | Stock coordinate Δ | Rate-only kernel CPU s |
+|---|---:|---:|---:|
+| Multicopy B LG, three moves | +2,261.85 | +13.28 | 5.14 |
+| Multicopy B LG, two moves | +557.70 | +29.94 | 5.06 |
+| Kew 4757 GTR | +2,336.86 | +0.28 | 0.52 |
+| Kew TL17 LG | +493.06 | +3.01 | 2.81 |
+| Multicopy B GTR, 600-second incumbent | 0.00 | +0.01 | 0.82 |
+| Multicopy A GTR, 120-second incumbent | 0.00 | +0.22 | 0.83 |
+
+The full five-evaluation group comprises 18/18 successful fits (six starting states, three policies). The third policy uses the same first rate step and can switch to a joint direction at higher budgets. Every returned sequence model was checked using native and IQ-TREE fixed-parameter evaluation. On the two B LG trees, ten native fixed-DTL evaluations directly verified the model/weight crossover and the rate-only result with zero topology candidates. The original reporting harness misread the mode string `none` as a move. The corrected audit retained every process's outputs and verified the actual move and candidate counts. The 10- and 20-evaluation groups are separate from this initial readout. These five evaluations were extra work after the original inference. A run that withholds part of the original CPU or evaluation ceiling is needed to measure the corresponding budget tradeoff. [Native optimizer, fixed joint replays, timing and audit](post-graft-rates.json.gz)
