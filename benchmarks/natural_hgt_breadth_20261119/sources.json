@@ -1,0 +1,206 @@
+[
+  {
+    "name": "A0A7R6QV93.fa",
+    "url": "https://rest.uniprot.org/uniprotkb/A0A7R6QV93.fasta",
+    "sha256": "dfa5f56fe83fede4fe8e5e508147bfe31944a7e19e87acfce150b4abeff7075d",
+    "bytes": 641
+  },
+  {
+    "name": "AAA49618.1.fa",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&rettype=fasta&retmode=text&id=AAA49618.1",
+    "sha256": "9f244b98a038492cdf16486789aee5b892a38d45f1add542c8dd97546a2f4682",
+    "bytes": 225
+  },
+  {
+    "name": "AAB28093.1.fa",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&rettype=fasta&retmode=text&id=AAB28093.1",
+    "sha256": "53106923e5e0704ec532145e46f931ba24186c11e6c431f486462102f1afaee1",
+    "bytes": 208
+  },
+  {
+    "name": "BAF37106.1.fa",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&rettype=fasta&retmode=text&id=BAF37106.1",
+    "sha256": "9ed5cea559eab622a670cf38bba432068f7429e4a8b3bf35567433109b115255",
+    "bytes": 237
+  },
+  {
+    "name": "JCM_5958.zip",
+    "url": "https://www.jcm.riken.jp/NBRP/download_files/JCM_5958.zip",
+    "sha256": "e9d2be7be86515b1fca70bf8630d499c93b64ce4d5303c7060fc7c8a0e41a3fb",
+    "bytes": 12200526
+  },
+  {
+    "name": "NC_003552.1.ft",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NC_003552.1&rettype=ft&retmode=text",
+    "sha256": "9e02367bbb16ba5f9b784e8fdc4de11e2b215f3dead29f177701eb25f8b8e505",
+    "bytes": 1502319
+  },
+  {
+    "name": "NC_003901.1.ft",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NC_003901.1&rettype=ft&retmode=text",
+    "sha256": "32836b61ad0256d515d6da97d8206f908172b869bf9d455eff119ab7180a7cd2",
+    "bytes": 1015530
+  },
+  {
+    "name": "NC_009012.1.ft",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NC_009012.1&rettype=ft&retmode=text",
+    "sha256": "1cd2b2c05dcfc1d4f875a0f67a5b60743756a441d515133c9587e5d8d5db49bd",
+    "bytes": 1018912
+  },
+  {
+    "name": "NC_011898.1.ft",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NC_011898.1&rettype=ft&retmode=text",
+    "sha256": "fef28fccd00a43424bee5fea28d601db5de35f2c0df9822df83e090a84692089",
+    "bytes": 966495
+  },
+  {
+    "name": "O13506.fa",
+    "url": "https://rest.uniprot.org/uniprotkb/O13506.fasta",
+    "sha256": "aaae7644d1bfb184a4960f0c565e2bb9fc709e2617d3c42d14da6b8db0903137",
+    "bytes": 685
+  },
+  {
+    "name": "P05066.fa",
+    "url": "https://rest.uniprot.org/uniprotkb/P05066.fasta",
+    "sha256": "0d141ec2812eafb1f18a3749778e226d93377d9ddbd0288112be79fdcfc8775a",
+    "bytes": 730
+  },
+  {
+    "name": "P17054.fa",
+    "url": "https://rest.uniprot.org/uniprotkb/P17054.fasta",
+    "sha256": "7c2efe56bf89f405da94b65ad477aa8934ef46d3ad4e319546201d217f9555b2",
+    "bytes": 696
+  },
+  {
+    "name": "P21334.fa",
+    "url": "https://rest.uniprot.org/uniprotkb/P21334.fasta",
+    "sha256": "b97b6e446eb0784389779a440feac89750393e35934a74f9fd6827cbc75b4f94",
+    "bytes": 764
+  },
+  {
+    "name": "P28272.fa",
+    "url": "https://rest.uniprot.org/uniprotkb/P28272.fasta",
+    "sha256": "0fc0652eb0d14912fa6b224e7f6792699675da8296c126c9b6e6dc8b7f36444e",
+    "bytes": 467
+  },
+  {
+    "name": "P32747.fa",
+    "url": "https://rest.uniprot.org/uniprotkb/P32747.fasta",
+    "sha256": "18dfd21f262871bca20a00e91213037da92e32004e129c1075cc46a370cad9d6",
+    "bytes": 610
+  },
+  {
+    "name": "P53110.fa",
+    "url": "https://rest.uniprot.org/uniprotkb/P53110.fasta",
+    "sha256": "ace6df7f807c792ae31583bada4ccaa0d73f59957010c19f6e3b7d133c25414d",
+    "bytes": 502
+  },
+  {
+    "name": "P54982.fa",
+    "url": "https://rest.uniprot.org/uniprotkb/P54982.fasta",
+    "sha256": "0998d2c05ea88e137cd4c8bcb142f3ace7d92d3352c3f4f0ef822861942632cb",
+    "bytes": 760
+  },
+  {
+    "name": "P77887.fa",
+    "url": "https://rest.uniprot.org/uniprotkb/P77887.fasta",
+    "sha256": "8c82b51f20386782b39c079a6a279397de322957ca220c8204a4c06c39ea4dcf",
+    "bytes": 480
+  },
+  {
+    "name": "P84493.fa",
+    "url": "https://rest.uniprot.org/uniprotkb/P84493.fasta",
+    "sha256": "99fc983472f3ea675705df9a4489db03082cbf158a799822f212b1113de270e8",
+    "bytes": 246
+  },
+  {
+    "name": "Q6CTX8.fa",
+    "url": "https://rest.uniprot.org/uniprotkb/Q6CTX8.fasta",
+    "sha256": "0653519ab7d82df502a1c3554220b3c7fd60469b4ccae501dbab6d3003f600ee",
+    "bytes": 657
+  },
+  {
+    "name": "Q7Z895.fa",
+    "url": "https://rest.uniprot.org/uniprotkb/Q7Z895.fasta",
+    "sha256": "b97444600174f5f565ddc8ddbd3097d3e7d2f3771033fb7a4680c0ff90749560",
+    "bytes": 511
+  },
+  {
+    "name": "Q9CFC9.fa",
+    "url": "https://rest.uniprot.org/uniprotkb/Q9CFC9.fasta",
+    "sha256": "9cde23fb0e47807c180f8a80620caca8b3f1109bba506db175c137c0ba8c767e",
+    "bytes": 463
+  },
+  {
+    "name": "Table_S1.xlsx",
+    "url": "https://ndownloader.figshare.com/files/63199336",
+    "sha256": "20f0cfdd1444bf0f1e09dcfaad43bd63e84ec0c5726e9a555b163eb69f912af6",
+    "bytes": 30257
+  },
+  {
+    "name": "Table_S13.xlsx",
+    "url": "https://ndownloader.figshare.com/files/63199369",
+    "sha256": "bdb79eb85de4a922d9f82c8ec76740cbf247979543032e718da522a536f49475",
+    "bytes": 1596720
+  },
+  {
+    "name": "Table_S2.xlsx",
+    "url": "https://ndownloader.figshare.com/files/63199345",
+    "sha256": "f1b1fbe5ef2251a0487022b27b9776efbc1444f35b0927ab1b62873fcc2afd39",
+    "bytes": 21932179
+  },
+  {
+    "name": "Table_S3-S5.xlsx",
+    "url": "https://ndownloader.figshare.com/files/63199348",
+    "sha256": "372a339366e2a78bec6f40f374739177ee3d26b19f3320d5001e87cf897c8556",
+    "bytes": 1918780
+  },
+  {
+    "name": "YGL159W.tsv",
+    "url": "https://rest.uniprot.org/uniprotkb/search?query=gene_exact%3AYGL159W+AND+organism_id%3A559292+AND+reviewed%3Atrue&size=25&format=tsv&fields=accession%2Cprotein_name%2Corganism_name%2Cgene_names%2Csequence",
+    "sha256": "bbab727395fe79e0d27a8160bdba494828c72770677d9127783cbd0fef38180e",
+    "bytes": 540
+  },
+  {
+    "name": "YOR386W.tsv",
+    "url": "https://rest.uniprot.org/uniprotkb/search?query=gene_exact%3AYOR386W+AND+organism_id%3A559292+AND+reviewed%3Atrue&size=25&format=tsv&fields=accession%2Cprotein_name%2Corganism_name%2Cgene_names%2Csequence",
+    "sha256": "3e1ad35279f01cc2e6cb04814f6b2247a4d50758f3f25097b0c1f1840af83b3f",
+    "bytes": 812
+  },
+  {
+    "name": "amborella.gb",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&rettype=gbwithparts&retmode=text&id=KF754799.1,KF754800.1,KF754801.1,KF754802.1,KF754803.1",
+    "sha256": "c76dd5382d56fe1a7184cdd4daca4923a8d48f050cf725e229464be7ed7bb117",
+    "bytes": 5140208
+  },
+  {
+    "name": "fern.gb",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&rettype=gb&retmode=text&id=KJ194997,KJ194998,KJ194999,KJ195002,KJ128382,AB012082,KJ195015,KJ195011,KJ195016",
+    "sha256": "cf3596baa44690f4aea6c7427a3fa2344a82d0615eada08136efa2c6655c9504",
+    "bytes": 96466
+  },
+  {
+    "name": "methanosarcina-pair.fa",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=WP_015925578.1,WP_015925579.1,WP_003515609.1,WP_041734229.1,WP_015411143.1,WP_011032449.1,WP_011023514.1,WP_011023515.1&rettype=fasta&retmode=text",
+    "sha256": "c288e4a234c0287907816a4f6e641193be1db5f563479664f1f6d53e80439213",
+    "bytes": 3565
+  },
+  {
+    "name": "pez.fa",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&rettype=fasta&retmode=text&id=XP_658058.1,XP_659334.1,XP_661125.1,XP_049968185.1,XP_049973856.1,EAA30990.3,NP_593514.1,XP_657991.1,XP_049972703.1,EAA35598.2",
+    "sha256": "90d47f1fc1cb7f99eae40568846096505864d05498c98e307ce2119167b0f727",
+    "bytes": 5311
+  },
+  {
+    "name": "smelt.fa",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&rettype=fasta&retmode=text&id=AAY58898.1",
+    "sha256": "b4af7e4da530f2865b93cf3866232c802c56f4b67b034937ed2a2c30fafc777e",
+    "bytes": 237
+  },
+  {
+    "name": "tunicate.fa",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&rettype=fasta&retmode=text&id=BAD10864.1,AAR89623.1,BAJ65326.1,BAJ65327.1",
+    "sha256": "ccd9107669a46f83a9ad23745bf94b20834b29b2f8f494c0c8d6c72a0d994a27",
+    "bytes": 5586
+  }
+]

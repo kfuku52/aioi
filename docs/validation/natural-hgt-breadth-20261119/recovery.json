@@ -1,0 +1,134 @@
+{
+  "case": {
+    "GeneRax_DL": {
+      "correct": 0,
+      "scheduled": 4,
+      "status": {
+        "success": 4
+      },
+      "outcomes": {
+        "no_transfer": 4
+      }
+    },
+    "GeneRax_DTL": {
+      "correct": 0,
+      "scheduled": 4,
+      "status": {
+        "success": 4
+      },
+      "outcomes": {
+        "no_transfer": 2,
+        "other_transfer": 1,
+        "reverse_direction": 1
+      }
+    },
+    "aioi_DL": {
+      "correct": 0,
+      "scheduled": 4,
+      "status": {
+        "success": 4
+      },
+      "outcomes": {
+        "no_transfer": 4
+      }
+    },
+    "aioi_DLX": {
+      "correct": 0,
+      "scheduled": 4,
+      "status": {
+        "success": 4
+      },
+      "outcomes": {
+        "no_transfer": 4
+      }
+    },
+    "aioi_DTL": {
+      "correct": 1,
+      "scheduled": 4,
+      "status": {
+        "success": 4
+      },
+      "outcomes": {
+        "no_transfer": 2,
+        "other_transfer": 1,
+        "correct_direction": 1
+      }
+    },
+    "aioi_DTLX": {
+      "correct": 1,
+      "scheduled": 4,
+      "status": {
+        "success": 4
+      },
+      "outcomes": {
+        "no_transfer": 3,
+        "correct_direction": 1
+      }
+    }
+  },
+  "silver": {
+    "GeneRax_DL": {
+      "correct": 0,
+      "scheduled": 2,
+      "status": {
+        "success": 2
+      },
+      "outcomes": {
+        "no_transfer": 2
+      }
+    },
+    "GeneRax_DTL": {
+      "correct": 0,
+      "scheduled": 2,
+      "status": {
+        "success": 2
+      },
+      "outcomes": {
+        "reverse_direction": 1,
+        "no_transfer": 1
+      }
+    },
+    "aioi_DL": {
+      "correct": 0,
+      "scheduled": 2,
+      "status": {
+        "success": 2
+      },
+      "outcomes": {
+        "no_transfer": 2
+      }
+    },
+    "aioi_DLX": {
+      "correct": 0,
+      "scheduled": 2,
+      "status": {
+        "success": 2
+      },
+      "outcomes": {
+        "no_transfer": 2
+      }
+    },
+    "aioi_DTL": {
+      "correct": 0,
+      "scheduled": 2,
+      "status": {
+        "success": 2
+      },
+      "outcomes": {
+        "reverse_direction": 1,
+        "no_transfer": 1
+      }
+    },
+    "aioi_DTLX": {
+      "correct": 0,
+      "scheduled": 2,
+      "status": {
+        "success": 2
+      },
+      "outcomes": {
+        "reverse_direction": 1,
+        "no_transfer": 1
+      }
+    }
+  }
+}

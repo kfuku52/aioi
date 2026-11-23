@@ -1,0 +1,41 @@
+{
+  "source_commit": "cf73382223877cba5db144018f8809b261153a5d",
+  "native_source_changes": [],
+  "aioi_build": "Release, default options (BUILD_TESTING=OFF), audited local BEAGLE sources",
+  "aioi_sha256": "aea37b09632eb950f19de9f2e88e9c4eca8430dd970913f6cf2366c51823f884",
+  "GeneRax_sha256": "41253862cefa911e09a4f075521f3cfc5fbc982ec79fe32307ae8c35c099b4b7",
+  "geneRax_version": "2.1.3",
+  "local_platform": "macOS-27.0.1-arm64-arm-64bit",
+  "python": "3.12.14",
+  "biopython": "1.88",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "input_preparation": {
+    "biopython": "1.88",
+    "MAFFT": "7.526",
+    "IQ-TREE": "3.1.4"
+  },
+  "ceilings": {
+    "wall_seconds": 180,
+    "RSS_GiB": 6,
+    "native_evaluations": 500000,
+    "threads": 1,
+    "concurrent_families": 4
+  },
+  "sha256": {
+    "benchmarks/natural_hgt_breadth_20261119/design.md": "0451f68e52f82deb0d122b97c610fb7ffcf4d0bce03e73ed603f5c2ec26509a0",
+    "benchmarks/natural_hgt_breadth_20261119/sources.json": "1146ddf325c846c57b4d7be8a526863fd3e9c26d6cf06638b0bef522e3edeec1",
+    "docs/validation/distant-hgt-20261119/evaluation-set.zip": "bbef625a4e44263befa5533c3063c50508879af3d9cfb1bb33fa1a8a33b76f7c",
+    "docs/validation/natural-hgt-breadth-20261119/inputs.zip": "3affc07356320f09add916530ee9fda3b654b8e76dfab9d6fc90659f5ce762a6",
+    "docs/validation/natural-hgt-breadth-20261119/collection.zip": "5a9dcbd5cca3f81a8c14d76fb707ee6f3e4b6e9b41cb8e3bbecc11d96a643216",
+    "docs/validation/natural-hgt-breadth-20261119/results.jsonl.gz": "c8e83183d1fb9a8510a4671d3f4c4d309a9de16a7f82d94633b9035fffdf6412",
+    "benchmarks/distant_hgt_20261119/evaluate.py": "d1a7a87304d37e57773aa57607a5e8bd83b79ff86702c4e9b91cf858d38b6a7a",
+    "benchmarks/natural_hgt_20261111/report_pilot.py": "717ae8a99e56bd3eba0b2298789b01d64f13b6902db6cbdf5a4cb3427e26f477"
+  },
+  "six_method_statuses": {
+    "success": 36
+  },
+  "supplementary_support_statuses": {
+    "success": 6
+  }
+}

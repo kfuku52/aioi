@@ -1,0 +1,67 @@
+case	accepted	label_resolution	donor_lineage	recipient	evidence	replicated_assemblies	flanks	scaffold_component	source
+Bta01560	1	kingdom to recipient lineage	plant lineage	Bemisia tabaci	published internal plant placement, recipient genomic integration and restricted animal distribution	MEAM1,MED1,SSA1	MEAM1_Bta01559,MEAM1_Bta01562	Bta01560,Bta01681,Bta05675	10.1093/gbe/evac141
+Bta01681	0	kingdom to recipient lineage	plant lineage	Bemisia tabaci	merged with scaffold component representative	MEAM1,MED1,SSA1	MEAM1_Bta01682	Bta01560,Bta01681,Bta05675	10.1093/gbe/evac141
+Bta02746	1	kingdom to recipient lineage	plant lineage	Bemisia tabaci	published internal plant placement, recipient genomic integration and restricted animal distribution	MEAM1,MED1,SSA1	MEAM1_Bta02745	Bta02746	10.1093/gbe/evac141
+Bta04871	0	kingdom to recipient lineage	plant lineage	Bemisia tabaci	representative lacks qualifying plant hit or external animal flank	MEAM1,MED1,SSA1			10.1093/gbe/evac141
+Bta05675	0	kingdom to recipient lineage	plant lineage	Bemisia tabaci	merged with scaffold component representative	MEAM1,MED1,SSA1	MEAM1_Bta05674,MEAM1_Bta05677	Bta01560,Bta01681,Bta05675	10.1093/gbe/evac141
+Bta06115	1	kingdom to recipient lineage	plant lineage	Bemisia tabaci	published internal plant placement, recipient genomic integration and restricted animal distribution	MEAM1,MED1,SSA1	MEAM1_Bta06114	Bta06115	10.1093/gbe/evac141
+Bta06453	1	kingdom to recipient lineage	plant lineage	Bemisia tabaci	published internal plant placement, recipient genomic integration and restricted animal distribution	MEAM1,MED1,SSA1	MEAM1_Bta06450,MEAM1_Bta06454	Bta06453	10.1093/gbe/evac141
+Bta07117	1	kingdom to recipient lineage	plant lineage	Bemisia tabaci	published internal plant placement, recipient genomic integration and restricted animal distribution	MEAM1,MED1	MEAM1_Bta07116,MEAM1_Bta07118	Bta07117	10.1093/gbe/evac141
+Bta07485	0	kingdom to recipient lineage	plant lineage	Bemisia tabaci	representative lacks qualifying plant hit or external animal flank	MEAM1,MED1,SSA1			10.1093/gbe/evac141
+Bta07668	1	kingdom to recipient lineage	plant lineage	Bemisia tabaci	published internal plant placement, recipient genomic integration and restricted animal distribution	MEAM1,MED1,SSA1	MEAM1_Bta07667,MEAM1_Bta07669	Bta07668	10.1093/gbe/evac141
+Bta07786	1	kingdom to recipient lineage	plant lineage	Bemisia tabaci	published internal plant placement, recipient genomic integration and restricted animal distribution	MEAM1,MED1,SSA1	MEAM1_Bta07785,MEAM1_Bta07787	Bta07786	10.1093/gbe/evac141
+Bta08104	1	kingdom to recipient lineage	plant lineage	Bemisia tabaci	published internal plant placement, recipient genomic integration and restricted animal distribution	MEAM1,MED1,SSA1	MEAM1_Bta08103,MEAM1_Bta08105	Bta08104	10.1093/gbe/evac141
+Bta08293	1	kingdom to recipient lineage	plant lineage	Bemisia tabaci	published internal plant placement, recipient genomic integration and restricted animal distribution	MEAM1,MED1,SSA1	MEAM1_Bta08294	Bta08293	10.1093/gbe/evac141
+Bta08851	1	kingdom to recipient lineage	plant lineage	Bemisia tabaci	published internal plant placement, recipient genomic integration and restricted animal distribution	MEAM1,MED1,SSA1	MEAM1_Bta08850,MEAM1_Bta08852	Bta08851	10.1093/gbe/evac141
+Bta11221	1	kingdom to recipient lineage	plant lineage	Bemisia tabaci	published internal plant placement, recipient genomic integration and restricted animal distribution	MEAM1,SSA1	MEAM1_Bta11220,MEAM1_Bta11223	Bta11221	10.1093/gbe/evac141
+Bta11576	0	kingdom to recipient lineage	plant lineage	Bemisia tabaci	one recipient assembly	MEAM1	MEAM1_Bta11575		10.1093/gbe/evac141
+Bta11842	1	kingdom to recipient lineage	plant lineage	Bemisia tabaci	published internal plant placement, recipient genomic integration and restricted animal distribution	MEAM1,MED1,SSA1	MEAM1_Bta11841,MEAM1_Bta11843	Bta11842	10.1093/gbe/evac141
+Bta13103	0	kingdom to recipient lineage	plant lineage	Bemisia tabaci	paper allows ancestral retention and loss	MEAM1,MED1,SSA1	MEAM1_Bta13102,MEAM1_Bta13104		10.1093/gbe/evac141
+Bta13961	1	kingdom to recipient lineage	plant lineage	Bemisia tabaci	published internal plant placement, recipient genomic integration and restricted animal distribution	MEAM1,MED1,SSA1	MEAM1_Bta13960,MEAM1_Bta13962	Bta13961	10.1093/gbe/evac141
+Bta14372	1	kingdom to recipient lineage	plant lineage	Bemisia tabaci	published internal plant placement, recipient genomic integration and restricted animal distribution	MEAM1,SSA1	MEAM1_Bta14370	Bta14372,Bta14387,Bta14404	10.1093/gbe/evac141
+Bta14387	0	kingdom to recipient lineage	plant lineage	Bemisia tabaci	merged with scaffold component representative	MEAM1,MED1,SSA1	MEAM1_Bta14386,MEAM1_Bta14388	Bta14372,Bta14387,Bta14404	10.1093/gbe/evac141
+Bta14404	0	kingdom to recipient lineage	plant lineage	Bemisia tabaci	merged with scaffold component representative	MEAM1,SSA1	MEAM1_Bta14403	Bta14372,Bta14387,Bta14404	10.1093/gbe/evac141
+Bta14885	0	kingdom to recipient lineage	plant lineage	Bemisia tabaci	paper allows ancestral retention and loss	MEAM1,MED1,SSA1	MEAM1_Bta14884,MEAM1_Bta14886		10.1093/gbe/evac141
+Bta15659	1	kingdom to recipient lineage	plant lineage	Bemisia tabaci	published internal plant placement, recipient genomic integration and restricted animal distribution	MEAM1,MED1,SSA1	MEAM1_Bta15660	Bta15659	10.1093/gbe/evac141
+oro-17	0				outside the three independently resolved intron phylogenies				10.1073/pnas.1608765113
+oro-218	0				outside the three independently resolved intron phylogenies				10.1073/pnas.1608765113
+oro-226	0				outside the three independently resolved intron phylogenies				10.1073/pnas.1608765113
+oro-1021	0				outside the three independently resolved intron phylogenies				10.1073/pnas.1608765113
+oro-1226	0				outside the three independently resolved intron phylogenies				10.1073/pnas.1608765113
+oro-1685	0				outside the three independently resolved intron phylogenies				10.1073/pnas.1608765113
+oro-1886	0				outside the three independently resolved intron phylogenies				10.1073/pnas.1608765113
+oro-2376	0				outside the three independently resolved intron phylogenies				10.1073/pnas.1608765113
+oro-3861	0				outside the three independently resolved intron phylogenies				10.1073/pnas.1608765113
+oro-4572	0				outside the three independently resolved intron phylogenies				10.1073/pnas.1608765113
+oro-4598	0				outside the three independently resolved intron phylogenies				10.1073/pnas.1608765113
+oro-5002	0				outside the three independently resolved intron phylogenies				10.1073/pnas.1608765113
+oro-5896	0				outside the three independently resolved intron phylogenies				10.1073/pnas.1608765113
+oro-8888	0				outside the three independently resolved intron phylogenies				10.1073/pnas.1608765113
+oro-9613	0				outside the three independently resolved intron phylogenies				10.1073/pnas.1608765113
+oro-10050	0				outside the three independently resolved intron phylogenies				10.1073/pnas.1608765113
+oro-10143	0				outside the three independently resolved intron phylogenies				10.1073/pnas.1608765113
+oro-11437	0				outside the three independently resolved intron phylogenies				10.1073/pnas.1608765113
+oro-11841	0				outside the three independently resolved intron phylogenies				10.1073/pnas.1608765113
+oro-12835	0				outside the three independently resolved intron phylogenies				10.1073/pnas.1608765113
+oro-13512	0				outside the three independently resolved intron phylogenies				10.1073/pnas.1608765113
+oro-13656	0				outside the three independently resolved intron phylogenies				10.1073/pnas.1608765113
+oro-13892	0				outside the three independently resolved intron phylogenies				10.1073/pnas.1608765113
+oro-14230	0				outside the three independently resolved intron phylogenies				10.1073/pnas.1608765113
+oro-14233	0				outside the three independently resolved intron phylogenies				10.1073/pnas.1608765113
+oro-14624	0				outside the three independently resolved intron phylogenies				10.1073/pnas.1608765113
+oro-14675	0				outside the three independently resolved intron phylogenies				10.1073/pnas.1608765113
+oro-15149	0				outside the three independently resolved intron phylogenies				10.1073/pnas.1608765113
+oro-15246	0				outside the three independently resolved intron phylogenies				10.1073/pnas.1608765113
+oro-16703	0				outside the three independently resolved intron phylogenies				10.1073/pnas.1608765113
+oro-18354	0				outside the three independently resolved intron phylogenies				10.1073/pnas.1608765113
+oro-18709	0				outside the three independently resolved intron phylogenies				10.1073/pnas.1608765113
+oro-18774	0				outside the three independently resolved intron phylogenies				10.1073/pnas.1608765113
+oro-19297	0				outside the three independently resolved intron phylogenies				10.1073/pnas.1608765113
+oro-19696	0				outside the three independently resolved intron phylogenies				10.1073/pnas.1608765113
+oro-20188	0				outside the three independently resolved intron phylogenies				10.1073/pnas.1608765113
+oro-20190	0				outside the three independently resolved intron phylogenies				10.1073/pnas.1608765113
+oro-23343	0				outside the three independently resolved intron phylogenies				10.1073/pnas.1608765113
+oro-23480	0				outside the three independently resolved intron phylogenies				10.1073/pnas.1608765113
+oro-4067	1	named donor lineage to recipient copy	Fragaria_vesca	Phelipanche_aegyptiaca/PhAeBC5_9762.1	Yang Fig. 3, independent intron tree and genomic structure				10.1073/pnas.1608765113
+oro-806	1	named donor lineage to recipient copy	Theobroma_cacao	Phelipanche_aegyptiaca/PhAeBC5_4239.1	Yang SI Fig. S7A, independently resolved intron tree				10.1073/pnas.1608765113
+oro-2270	1	named donor lineage to recipient copy	Theobroma_cacao	Striga_hermonthica/StHeBC3_2868.1	Yang SI Fig. S7B, independently resolved intron tree				10.1073/pnas.1608765113

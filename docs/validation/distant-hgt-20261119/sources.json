@@ -1,0 +1,81 @@
+{
+  "primary_papers": [
+    "https://doi.org/10.1093/gbe/evac141",
+    "https://doi.org/10.1073/pnas.1608765113"
+  ],
+  "figshare": [
+    "10.6084/m9.figshare.19785883.v3",
+    "10.6084/m9.figshare.17219042.v5",
+    "10.6084/m9.figshare.17278415.v2",
+    "10.6084/m9.figshare.17278340.v2"
+  ],
+  "sources": {
+    "oro.zip": {
+      "url": "https://codeload.github.com/dePamphilis/HGT_PNAS_2016/zip/04e2af7c37cfdf46949bde33255de962b556d40d",
+      "sha256": "e9d8c9f57cf65dd5a8d61effac4c3f63bd8eb11e34660cc452ea0ff39adde518"
+    },
+    "oro-si.pdf": {
+      "url": "https://ftp.ebi.ac.uk/pub/databases/biostudies/S-EPMC/717/S-EPMC5111717/Files/pnas.1608765113.sapp.pdf",
+      "sha256": "49495670bc3dee7b592f094dd65fe67294031237f7bc6fe55f3539aaf28fde5d"
+    },
+    "botan.rda": {
+      "url": "https://raw.githubusercontent.com/jinyizju/V.PhyloMaker2/7af3fb5152f691af2e4ec9d5e2e467d1b50505e9/data/GBOTB.extended.WP.rda",
+      "sha256": "7fc97970fcd9e69f6506b0c860b1296f4a797635193a8ce4bcb052a83fd1f965"
+    },
+    "busco.tgz": {
+      "url": "https://busco-data.ezlab.org/v5/data/lineages/eukaryota_odb12.2.2026-05-13.tar.gz",
+      "sha256": "6267f7b111fe7826e0d9f2a3dcd2e01d5b3bb0c6e54476e3d1b08dcba96424ce"
+    },
+    "19785883-MEAM1_flanks_bestHit_revised.xlsx": {
+      "url": "https://ndownloader.figshare.com/files/37042765",
+      "sha256": "b29bf1206f66cfdfe2ecd652f431e725dcee81c82b40d8b5a7540854e601ad65"
+    },
+    "17219042-Table S1.xlsx": {
+      "url": "https://ndownloader.figshare.com/files/35774069",
+      "sha256": "6bbc6523134822826804a2291146f97a349a7af4efbdf6f88aaf96c235b21ee0"
+    },
+    "17278415-MSA_and_Trees.rar": {
+      "url": "https://ndownloader.figshare.com/files/31925807",
+      "sha256": "949de067f50010ba776f6ba385cf32f547d768accd36339506f158d6d2289a1b"
+    },
+    "17278340-MEAM1_representatives.fa": {
+      "url": "https://ndownloader.figshare.com/files/31925693",
+      "sha256": "a5e68f4ede724d545c18a24eed870d0cbbc642499571d806097a47f4e9b8e699"
+    }
+  },
+  "orthodb_fasta_endpoint": "https://data.orthodb.org/v12/fasta",
+  "orthodb_files": {
+    "115730at2759.fa.gz": "91950239151916269a4d9bc8ec4cb10023b7c3c103942091c170c408d107ff2d",
+    "129234at2759.fa.gz": "b9e79f6685903e0cc653f87ba5187159987d2a92cddd2db1f53618b93fb46ad1",
+    "201273at2759.fa.gz": "71a350004a63da6a642523859d19aa1f4e6e524dd7fa824f1795a4ff1eb399d5",
+    "207567at2759.fa.gz": "49eabfd53445a6d8b3f4cea44eda93aa1051992cea04c1830da33a89b5856eda",
+    "260326at2759.fa.gz": "5af1bf4d2eb39a3561dc09704d1d684e669133e7b5aaf735c20dd5089be5a0bc",
+    "288615at2759.fa.gz": "60251e98e4faf72de8f39ae221094d6c1d1914cccc44409c16ad90dd1e966365",
+    "319730at2759.fa.gz": "85949ca9c56754545395fe8c0392e2ba9bb7466ec21e65d3e42dc6e91e8be66e",
+    "340246at2759.fa.gz": "1c7d72ae8e4e9fd276ae1f46e7041ffb4535f9e12f7083f275c29f33e30a6072",
+    "345792at2759.fa.gz": "899ae22286af396900a17ca0d7c65c421779f76e145f35aef0de97b41b6a3b4e",
+    "3643464at2759.fa.gz": "3e0bf6cbdc8248b461cb3cbf498e53e1da529691082fa44e1836821e6ba560f6",
+    "4613677at2759.fa.gz": "947cda643af9480096d937402981aa23a3379e099449a137cae99c86ea2d3b46",
+    "4764044at2759.fa.gz": "98f6c5fcb754e87984a2e396487d9878919d2ff48e3a040d5b948558b67c80dc",
+    "4803900at2759.fa.gz": "c36682692e856ded8dabe0d8cc26fd84705c96d1d04082271d31e408f7375012",
+    "4810093at2759.fa.gz": "f5f892fd20f86c57eaa6f43d6a7d48f84d29d08b83fab3d7202bcb6f452d8df4",
+    "4823929at2759.fa.gz": "97adceaa8a2ebb46be14404352be553cc1baca3f34d2ac5506908e5a3595747a",
+    "4837017at2759.fa.gz": "cd28153f47b34e74eda45f5d49f2741caf3964ca74e64d696dc98c8bd2ea2664",
+    "4838864at2759.fa.gz": "430488a400bba26597afe6f3252e71f3fb61f2717e9c612b932126a6f3cae980",
+    "4843240at2759.fa.gz": "0e1bdca504e868005f0c67c1fce5d1dc6871a2c694f9ca264325f89650d86f54",
+    "4843824at2759.fa.gz": "caf1b1e7e80cf2b163ebb9d5468fc035c968d2bae229f52afdfcf76d502646af",
+    "4867008at2759.fa.gz": "4686a2b8a6ffcdc9665a03b82ab7b1aed5e79d0393bc66da222c90031e435bd9",
+    "4888252at2759.fa.gz": "22e60df1d5a174f12a915d140d01765fbf7de6abb8b2d3c9e9683446601de97c",
+    "530014at2759.fa.gz": "471862e58c0f22c8350c9fafc0ae9a8a7373ef1b80d872160c34c6848729c8ae",
+    "530740at2759.fa.gz": "55b41c027bab2f7103894caf7aa9b85d331038b5c4ed9d0656514f5ace3a2094",
+    "538728at2759.fa.gz": "6de5c447acbc365d5c475ac448b72a1959756bce2eb786afff1551ef3722a4cc",
+    "539632at2759.fa.gz": "4342be1dca62c3dc9f0392849d7794073e285c97e483485239e8c2f9f75d54fd",
+    "540946at2759.fa.gz": "fa23645326d866d635cf0e317e60dcbd388835203ba9ae22cccd49d394aca335",
+    "554735at2759.fa.gz": "4763b0123bacb8dc074db121245cece385a5e86a71cc63c2c692d413a82e2cf0",
+    "649304at2759.fa.gz": "cc165aed9bbeb4a3448a27c40f9954ae78fd03b50cd07ccfd916b4086650221a",
+    "707076at2759.fa.gz": "2d61774aec20fe3dd827bfacc269a12016ea4fdae8fc370b4288f9598c48f808",
+    "707202at2759.fa.gz": "d0cd064299d5779867339c32454ca1f061b25cd82578fea8e77760b2a7e1174e",
+    "727964at2759.fa.gz": "06f2ed74822c405319846fa34a0c47f0c982910fd9c03ef267d840a3665469f3",
+    "776280at2759.fa.gz": "127853ee9a840e927b9ef47c04587b4cc4e6f79fff68f27374e8ea5c6fb3c63a"
+  }
+}

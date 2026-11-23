@@ -1,0 +1,2407 @@
+{
+  "groups": {
+    "whitefly": {
+      "GeneRax_DL": {
+        "N": 15,
+        "success": 15,
+        "status": {
+          "success": 15
+        },
+        "class": {
+          "no_transfer": 15
+        },
+        "hits": 0,
+        "denominator": 15,
+        "overall_bounds": [
+          0.0,
+          0.0
+        ],
+        "conditional": 0.0,
+        "fraction": 0.0,
+        "interval": [
+          0.0,
+          0.20388330103584862
+        ]
+      },
+      "GeneRax_DTL": {
+        "N": 15,
+        "success": 15,
+        "status": {
+          "success": 15
+        },
+        "class": {
+          "correct_direction": 8,
+          "no_transfer": 1,
+          "reverse_direction": 2,
+          "other_transfer": 4
+        },
+        "hits": 8,
+        "denominator": 15,
+        "overall_bounds": [
+          0.5333333333333333,
+          0.5333333333333333
+        ],
+        "conditional": 0.5333333333333333,
+        "fraction": 0.5333333333333333,
+        "interval": [
+          0.30116980025498397,
+          0.7519046463426261
+        ]
+      },
+      "aioi_DL": {
+        "N": 15,
+        "success": 15,
+        "status": {
+          "success": 15
+        },
+        "class": {
+          "no_transfer": 15
+        },
+        "hits": 0,
+        "denominator": 15,
+        "overall_bounds": [
+          0.0,
+          0.0
+        ],
+        "conditional": 0.0,
+        "fraction": 0.0,
+        "interval": [
+          0.0,
+          0.20388330103584862
+        ]
+      },
+      "aioi_DLX": {
+        "N": 15,
+        "success": 15,
+        "status": {
+          "success": 15
+        },
+        "class": {
+          "no_transfer": 15
+        },
+        "hits": 0,
+        "denominator": 15,
+        "overall_bounds": [
+          0.0,
+          0.0
+        ],
+        "conditional": 0.0,
+        "fraction": 0.0,
+        "interval": [
+          0.0,
+          0.20388330103584862
+        ]
+      },
+      "aioi_DTL": {
+        "N": 15,
+        "success": 15,
+        "status": {
+          "success": 15
+        },
+        "class": {
+          "correct_direction": 10,
+          "no_transfer": 2,
+          "other_transfer": 3
+        },
+        "hits": 10,
+        "denominator": 15,
+        "overall_bounds": [
+          0.6666666666666666,
+          0.6666666666666666
+        ],
+        "conditional": 0.6666666666666666,
+        "fraction": 0.6666666666666666,
+        "interval": [
+          0.41713547738519774,
+          0.8482367556028528
+        ]
+      },
+      "aioi_DTLX": {
+        "N": 15,
+        "success": 15,
+        "status": {
+          "success": 15
+        },
+        "class": {
+          "correct_direction": 9,
+          "no_transfer": 2,
+          "reverse_direction": 2,
+          "other_transfer": 2
+        },
+        "hits": 9,
+        "denominator": 15,
+        "overall_bounds": [
+          0.6,
+          0.6
+        ],
+        "conditional": 0.6,
+        "fraction": 0.6,
+        "interval": [
+          0.35746830120624595,
+          0.8017550385865843
+        ]
+      },
+      "plugin": {
+        "N": 15,
+        "success": 15,
+        "status": {
+          "success": 15
+        },
+        "class": {
+          "other_transfer": 6,
+          "no_transfer": 4,
+          "correct_direction": 5
+        },
+        "hits": 5,
+        "denominator": 15,
+        "overall_bounds": [
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "conditional": 0.3333333333333333,
+        "fraction": 0.3333333333333333,
+        "interval": [
+          0.15176324439714725,
+          0.5828645226148023
+        ]
+      },
+      "mixture": {
+        "N": 15,
+        "success": 15,
+        "status": {
+          "success": 15
+        },
+        "class": {
+          "correct_direction": 7,
+          "no_transfer": 3,
+          "other_transfer": 5
+        },
+        "hits": 7,
+        "denominator": 15,
+        "overall_bounds": [
+          0.4666666666666667,
+          0.4666666666666667
+        ],
+        "conditional": 0.4666666666666667,
+        "fraction": 0.4666666666666667,
+        "interval": [
+          0.24809535365737387,
+          0.698830199745016
+        ]
+      }
+    },
+    "orobanchaceae": {
+      "GeneRax_DL": {
+        "N": 3,
+        "success": 3,
+        "status": {
+          "success": 3
+        },
+        "class": {
+          "no_transfer": 3
+        },
+        "hits": 0,
+        "denominator": 3,
+        "overall_bounds": [
+          0.0,
+          0.0
+        ],
+        "conditional": 0.0,
+        "fraction": 0.0,
+        "interval": [
+          0.0,
+          0.5614970317550454
+        ]
+      },
+      "GeneRax_DTL": {
+        "N": 3,
+        "success": 3,
+        "status": {
+          "success": 3
+        },
+        "class": {
+          "correct_direction": 3
+        },
+        "hits": 3,
+        "denominator": 3,
+        "overall_bounds": [
+          1.0,
+          1.0
+        ],
+        "conditional": 1.0,
+        "fraction": 1.0,
+        "interval": [
+          0.4385029682449546,
+          1.0
+        ]
+      },
+      "aioi_DL": {
+        "N": 3,
+        "success": 3,
+        "status": {
+          "success": 3
+        },
+        "class": {
+          "no_transfer": 3
+        },
+        "hits": 0,
+        "denominator": 3,
+        "overall_bounds": [
+          0.0,
+          0.0
+        ],
+        "conditional": 0.0,
+        "fraction": 0.0,
+        "interval": [
+          0.0,
+          0.5614970317550454
+        ]
+      },
+      "aioi_DLX": {
+        "N": 3,
+        "success": 3,
+        "status": {
+          "success": 3
+        },
+        "class": {
+          "no_transfer": 3
+        },
+        "hits": 0,
+        "denominator": 3,
+        "overall_bounds": [
+          0.0,
+          0.0
+        ],
+        "conditional": 0.0,
+        "fraction": 0.0,
+        "interval": [
+          0.0,
+          0.5614970317550454
+        ]
+      },
+      "aioi_DTL": {
+        "N": 3,
+        "success": 3,
+        "status": {
+          "success": 3
+        },
+        "class": {
+          "correct_direction": 3
+        },
+        "hits": 3,
+        "denominator": 3,
+        "overall_bounds": [
+          1.0,
+          1.0
+        ],
+        "conditional": 1.0,
+        "fraction": 1.0,
+        "interval": [
+          0.4385029682449546,
+          1.0
+        ]
+      },
+      "aioi_DTLX": {
+        "N": 3,
+        "success": 3,
+        "status": {
+          "success": 3
+        },
+        "class": {
+          "correct_direction": 2,
+          "other_transfer": 1
+        },
+        "hits": 2,
+        "denominator": 3,
+        "overall_bounds": [
+          0.6666666666666666,
+          0.6666666666666666
+        ],
+        "conditional": 0.6666666666666666,
+        "fraction": 0.6666666666666666,
+        "interval": [
+          0.20765960080204782,
+          0.9385080552796038
+        ]
+      },
+      "plugin": {
+        "N": 3,
+        "success": 3,
+        "status": {
+          "success": 3
+        },
+        "class": {
+          "correct_direction": 3
+        },
+        "hits": 3,
+        "denominator": 3,
+        "overall_bounds": [
+          1.0,
+          1.0
+        ],
+        "conditional": 1.0,
+        "fraction": 1.0,
+        "interval": [
+          0.4385029682449546,
+          1.0
+        ]
+      },
+      "mixture": {
+        "N": 3,
+        "success": 3,
+        "status": {
+          "success": 3
+        },
+        "class": {
+          "correct_direction": 3
+        },
+        "hits": 3,
+        "denominator": 3,
+        "overall_bounds": [
+          1.0,
+          1.0
+        ],
+        "conditional": 1.0,
+        "fraction": 1.0,
+        "interval": [
+          0.4385029682449546,
+          1.0
+        ]
+      }
+    },
+    "cross-kingdom-control": {
+      "GeneRax_DL": {
+        "N": 32,
+        "success": 32,
+        "status": {
+          "success": 32
+        },
+        "class": {
+          "no_transfer": 32
+        },
+        "hits": 0,
+        "denominator": 32,
+        "overall_bounds": [
+          0.0,
+          0.0
+        ],
+        "conditional": 0.0,
+        "fraction": 0.0,
+        "interval": [
+          0.0,
+          0.1071791982550706
+        ]
+      },
+      "GeneRax_DTL": {
+        "N": 32,
+        "success": 32,
+        "status": {
+          "success": 32
+        },
+        "class": {
+          "false_positive": 15,
+          "no_transfer": 17
+        },
+        "hits": 15,
+        "denominator": 32,
+        "overall_bounds": [
+          0.46875,
+          0.46875
+        ],
+        "conditional": 0.46875,
+        "fraction": 0.46875,
+        "interval": [
+          0.30869387108068835,
+          0.6355048288102536
+        ]
+      },
+      "aioi_DL": {
+        "N": 32,
+        "success": 32,
+        "status": {
+          "success": 32
+        },
+        "class": {
+          "no_transfer": 32
+        },
+        "hits": 0,
+        "denominator": 32,
+        "overall_bounds": [
+          0.0,
+          0.0
+        ],
+        "conditional": 0.0,
+        "fraction": 0.0,
+        "interval": [
+          0.0,
+          0.1071791982550706
+        ]
+      },
+      "aioi_DLX": {
+        "N": 32,
+        "success": 32,
+        "status": {
+          "success": 32
+        },
+        "class": {
+          "no_transfer": 32
+        },
+        "hits": 0,
+        "denominator": 32,
+        "overall_bounds": [
+          0.0,
+          0.0
+        ],
+        "conditional": 0.0,
+        "fraction": 0.0,
+        "interval": [
+          0.0,
+          0.1071791982550706
+        ]
+      },
+      "aioi_DTL": {
+        "N": 32,
+        "success": 32,
+        "status": {
+          "success": 32
+        },
+        "class": {
+          "false_positive": 11,
+          "no_transfer": 21
+        },
+        "hits": 11,
+        "denominator": 32,
+        "overall_bounds": [
+          0.34375,
+          0.34375
+        ],
+        "conditional": 0.34375,
+        "fraction": 0.34375,
+        "interval": [
+          0.20410437924433175,
+          0.5168891202103777
+        ]
+      },
+      "aioi_DTLX": {
+        "N": 32,
+        "success": 32,
+        "status": {
+          "success": 32
+        },
+        "class": {
+          "false_positive": 7,
+          "no_transfer": 25
+        },
+        "hits": 7,
+        "denominator": 32,
+        "overall_bounds": [
+          0.21875,
+          0.21875
+        ],
+        "conditional": 0.21875,
+        "fraction": 0.21875,
+        "interval": [
+          0.11023836252604186,
+          0.3875499364924353
+        ]
+      },
+      "plugin": {
+        "N": 32,
+        "success": 32,
+        "status": {
+          "success": 32
+        },
+        "class": {
+          "false_positive": 6,
+          "no_transfer": 26
+        },
+        "hits": 6,
+        "denominator": 32,
+        "overall_bounds": [
+          0.1875,
+          0.1875
+        ],
+        "conditional": 0.1875,
+        "fraction": 0.1875,
+        "interval": [
+          0.08889544689565956,
+          0.3530915520137595
+        ]
+      },
+      "mixture": {
+        "N": 32,
+        "success": 32,
+        "status": {
+          "success": 32
+        },
+        "class": {
+          "false_positive": 9,
+          "no_transfer": 23
+        },
+        "hits": 9,
+        "denominator": 32,
+        "overall_bounds": [
+          0.28125,
+          0.28125
+        ],
+        "conditional": 0.28125,
+        "fraction": 0.28125,
+        "interval": [
+          0.15564580497742764,
+          0.45374509425916565
+        ]
+      }
+    },
+    "whitefly-three-assemblies-two-flanks": {
+      "GeneRax_DL": {
+        "N": 8,
+        "success": 8,
+        "status": {
+          "success": 8
+        },
+        "class": {
+          "no_transfer": 8
+        },
+        "hits": 0,
+        "denominator": 8,
+        "overall_bounds": [
+          0.0,
+          0.0
+        ],
+        "conditional": 0.0,
+        "fraction": 0.0,
+        "interval": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "GeneRax_DTL": {
+        "N": 8,
+        "success": 8,
+        "status": {
+          "success": 8
+        },
+        "class": {
+          "correct_direction": 5,
+          "other_transfer": 2,
+          "reverse_direction": 1
+        },
+        "hits": 5,
+        "denominator": 8,
+        "overall_bounds": [
+          0.625,
+          0.625
+        ],
+        "conditional": 0.625,
+        "fraction": 0.625,
+        "interval": [
+          0.3057423946026273,
+          0.8631557141764027
+        ]
+      },
+      "aioi_DL": {
+        "N": 8,
+        "success": 8,
+        "status": {
+          "success": 8
+        },
+        "class": {
+          "no_transfer": 8
+        },
+        "hits": 0,
+        "denominator": 8,
+        "overall_bounds": [
+          0.0,
+          0.0
+        ],
+        "conditional": 0.0,
+        "fraction": 0.0,
+        "interval": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "aioi_DLX": {
+        "N": 8,
+        "success": 8,
+        "status": {
+          "success": 8
+        },
+        "class": {
+          "no_transfer": 8
+        },
+        "hits": 0,
+        "denominator": 8,
+        "overall_bounds": [
+          0.0,
+          0.0
+        ],
+        "conditional": 0.0,
+        "fraction": 0.0,
+        "interval": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "aioi_DTL": {
+        "N": 8,
+        "success": 8,
+        "status": {
+          "success": 8
+        },
+        "class": {
+          "correct_direction": 6,
+          "other_transfer": 2
+        },
+        "hits": 6,
+        "denominator": 8,
+        "overall_bounds": [
+          0.75,
+          0.75
+        ],
+        "conditional": 0.75,
+        "fraction": 0.75,
+        "interval": [
+          0.40927543031016883,
+          0.9285207872478909
+        ]
+      },
+      "aioi_DTLX": {
+        "N": 8,
+        "success": 8,
+        "status": {
+          "success": 8
+        },
+        "class": {
+          "correct_direction": 5,
+          "reverse_direction": 1,
+          "no_transfer": 1,
+          "other_transfer": 1
+        },
+        "hits": 5,
+        "denominator": 8,
+        "overall_bounds": [
+          0.625,
+          0.625
+        ],
+        "conditional": 0.625,
+        "fraction": 0.625,
+        "interval": [
+          0.3057423946026273,
+          0.8631557141764027
+        ]
+      },
+      "plugin": {
+        "N": 8,
+        "success": 8,
+        "status": {
+          "success": 8
+        },
+        "class": {
+          "other_transfer": 4,
+          "correct_direction": 3,
+          "no_transfer": 1
+        },
+        "hits": 3,
+        "denominator": 8,
+        "overall_bounds": [
+          0.375,
+          0.375
+        ],
+        "conditional": 0.375,
+        "fraction": 0.375,
+        "interval": [
+          0.13684428582359737,
+          0.6942576053973728
+        ]
+      },
+      "mixture": {
+        "N": 8,
+        "success": 8,
+        "status": {
+          "success": 8
+        },
+        "class": {
+          "correct_direction": 4,
+          "other_transfer": 3,
+          "no_transfer": 1
+        },
+        "hits": 4,
+        "denominator": 8,
+        "overall_bounds": [
+          0.5,
+          0.5
+        ],
+        "conditional": 0.5,
+        "fraction": 0.5,
+        "interval": [
+          0.21521606221387757,
+          0.7847839377861224
+        ]
+      }
+    },
+    "original-positive": {
+      "GeneRax_DL": {
+        "N": 5,
+        "success": 5,
+        "status": {
+          "success": 5
+        },
+        "class": {
+          "no_transfer": 5
+        },
+        "hits": 0,
+        "denominator": 5,
+        "overall_bounds": [
+          0.0,
+          0.0
+        ],
+        "conditional": 0.0,
+        "fraction": 0.0,
+        "interval": [
+          0.0,
+          0.43448246478317476
+        ]
+      },
+      "GeneRax_DTL": {
+        "N": 5,
+        "success": 5,
+        "status": {
+          "success": 5
+        },
+        "class": {
+          "correct_direction": 3,
+          "no_transfer": 1,
+          "other_transfer": 1
+        },
+        "hits": 3,
+        "denominator": 5,
+        "overall_bounds": [
+          0.6,
+          0.6
+        ],
+        "conditional": 0.6,
+        "fraction": 0.6,
+        "interval": [
+          0.23072428127601297,
+          0.8823792257673521
+        ]
+      },
+      "aioi_DL": {
+        "N": 5,
+        "success": 5,
+        "status": {
+          "success": 5
+        },
+        "class": {
+          "no_transfer": 5
+        },
+        "hits": 0,
+        "denominator": 5,
+        "overall_bounds": [
+          0.0,
+          0.0
+        ],
+        "conditional": 0.0,
+        "fraction": 0.0,
+        "interval": [
+          0.0,
+          0.43448246478317476
+        ]
+      },
+      "aioi_DLX": {
+        "N": 5,
+        "success": 5,
+        "status": {
+          "success": 5
+        },
+        "class": {
+          "no_transfer": 5
+        },
+        "hits": 0,
+        "denominator": 5,
+        "overall_bounds": [
+          0.0,
+          0.0
+        ],
+        "conditional": 0.0,
+        "fraction": 0.0,
+        "interval": [
+          0.0,
+          0.43448246478317476
+        ]
+      },
+      "aioi_DTL": {
+        "N": 5,
+        "success": 5,
+        "status": {
+          "success": 5
+        },
+        "class": {
+          "correct_direction": 4,
+          "no_transfer": 1
+        },
+        "hits": 4,
+        "denominator": 5,
+        "overall_bounds": [
+          0.8,
+          0.8
+        ],
+        "conditional": 0.8,
+        "fraction": 0.8,
+        "interval": [
+          0.3755346297625253,
+          0.9637758913675698
+        ]
+      },
+      "aioi_DTLX": {
+        "N": 5,
+        "success": 5,
+        "status": {
+          "success": 5
+        },
+        "class": {
+          "correct_direction": 4,
+          "no_transfer": 1
+        },
+        "hits": 4,
+        "denominator": 5,
+        "overall_bounds": [
+          0.8,
+          0.8
+        ],
+        "conditional": 0.8,
+        "fraction": 0.8,
+        "interval": [
+          0.3755346297625253,
+          0.9637758913675698
+        ]
+      },
+      "plugin": {
+        "N": 5,
+        "success": 5,
+        "status": {
+          "success": 5
+        },
+        "class": {
+          "correct_direction": 3,
+          "no_transfer": 2
+        },
+        "hits": 3,
+        "denominator": 5,
+        "overall_bounds": [
+          0.6,
+          0.6
+        ],
+        "conditional": 0.6,
+        "fraction": 0.6,
+        "interval": [
+          0.23072428127601297,
+          0.8823792257673521
+        ]
+      },
+      "mixture": {
+        "N": 5,
+        "success": 5,
+        "status": {
+          "success": 5
+        },
+        "class": {
+          "correct_direction": 3,
+          "no_transfer": 2
+        },
+        "hits": 3,
+        "denominator": 5,
+        "overall_bounds": [
+          0.6,
+          0.6
+        ],
+        "conditional": 0.6,
+        "fraction": 0.6,
+        "interval": [
+          0.23072428127601297,
+          0.8823792257673521
+        ]
+      }
+    },
+    "new-positive": {
+      "GeneRax_DL": {
+        "N": 18,
+        "success": 18,
+        "status": {
+          "success": 18
+        },
+        "class": {
+          "no_transfer": 18
+        },
+        "hits": 0,
+        "denominator": 18,
+        "overall_bounds": [
+          0.0,
+          0.0
+        ],
+        "conditional": 0.0,
+        "fraction": 0.0,
+        "interval": [
+          0.0,
+          0.17587922364665765
+        ]
+      },
+      "GeneRax_DTL": {
+        "N": 18,
+        "success": 18,
+        "status": {
+          "success": 18
+        },
+        "class": {
+          "correct_direction": 11,
+          "no_transfer": 1,
+          "reverse_direction": 2,
+          "other_transfer": 4
+        },
+        "hits": 11,
+        "denominator": 18,
+        "overall_bounds": [
+          0.6111111111111112,
+          0.6111111111111112
+        ],
+        "conditional": 0.6111111111111112,
+        "fraction": 0.6111111111111112,
+        "interval": [
+          0.38619041602237897,
+          0.7969475342783636
+        ]
+      },
+      "aioi_DL": {
+        "N": 18,
+        "success": 18,
+        "status": {
+          "success": 18
+        },
+        "class": {
+          "no_transfer": 18
+        },
+        "hits": 0,
+        "denominator": 18,
+        "overall_bounds": [
+          0.0,
+          0.0
+        ],
+        "conditional": 0.0,
+        "fraction": 0.0,
+        "interval": [
+          0.0,
+          0.17587922364665765
+        ]
+      },
+      "aioi_DLX": {
+        "N": 18,
+        "success": 18,
+        "status": {
+          "success": 18
+        },
+        "class": {
+          "no_transfer": 18
+        },
+        "hits": 0,
+        "denominator": 18,
+        "overall_bounds": [
+          0.0,
+          0.0
+        ],
+        "conditional": 0.0,
+        "fraction": 0.0,
+        "interval": [
+          0.0,
+          0.17587922364665765
+        ]
+      },
+      "aioi_DTL": {
+        "N": 18,
+        "success": 18,
+        "status": {
+          "success": 18
+        },
+        "class": {
+          "correct_direction": 13,
+          "no_transfer": 2,
+          "other_transfer": 3
+        },
+        "hits": 13,
+        "denominator": 18,
+        "overall_bounds": [
+          0.7222222222222222,
+          0.7222222222222222
+        ],
+        "conditional": 0.7222222222222222,
+        "fraction": 0.7222222222222222,
+        "interval": [
+          0.4912734343970254,
+          0.8750024662044601
+        ]
+      },
+      "aioi_DTLX": {
+        "N": 18,
+        "success": 18,
+        "status": {
+          "success": 18
+        },
+        "class": {
+          "correct_direction": 11,
+          "no_transfer": 2,
+          "reverse_direction": 2,
+          "other_transfer": 3
+        },
+        "hits": 11,
+        "denominator": 18,
+        "overall_bounds": [
+          0.6111111111111112,
+          0.6111111111111112
+        ],
+        "conditional": 0.6111111111111112,
+        "fraction": 0.6111111111111112,
+        "interval": [
+          0.38619041602237897,
+          0.7969475342783636
+        ]
+      },
+      "plugin": {
+        "N": 18,
+        "success": 18,
+        "status": {
+          "success": 18
+        },
+        "class": {
+          "other_transfer": 6,
+          "no_transfer": 4,
+          "correct_direction": 8
+        },
+        "hits": 8,
+        "denominator": 18,
+        "overall_bounds": [
+          0.4444444444444444,
+          0.4444444444444444
+        ],
+        "conditional": 0.4444444444444444,
+        "fraction": 0.4444444444444444,
+        "interval": [
+          0.2455951812700564,
+          0.6628358435795723
+        ]
+      },
+      "mixture": {
+        "N": 18,
+        "success": 18,
+        "status": {
+          "success": 18
+        },
+        "class": {
+          "correct_direction": 10,
+          "no_transfer": 3,
+          "other_transfer": 5
+        },
+        "hits": 10,
+        "denominator": 18,
+        "overall_bounds": [
+          0.5555555555555556,
+          0.5555555555555556
+        ],
+        "conditional": 0.5555555555555556,
+        "fraction": 0.5555555555555556,
+        "interval": [
+          0.33716415642042774,
+          0.7544048187299437
+        ]
+      }
+    },
+    "all-positive": {
+      "GeneRax_DL": {
+        "N": 23,
+        "success": 23,
+        "status": {
+          "success": 23
+        },
+        "class": {
+          "no_transfer": 23
+        },
+        "hits": 0,
+        "denominator": 23,
+        "overall_bounds": [
+          0.0,
+          0.0
+        ],
+        "conditional": 0.0,
+        "fraction": 0.0,
+        "interval": [
+          0.0,
+          0.14311661845042684
+        ]
+      },
+      "GeneRax_DTL": {
+        "N": 23,
+        "success": 23,
+        "status": {
+          "success": 23
+        },
+        "class": {
+          "correct_direction": 14,
+          "no_transfer": 2,
+          "other_transfer": 5,
+          "reverse_direction": 2
+        },
+        "hits": 14,
+        "denominator": 23,
+        "overall_bounds": [
+          0.6086956521739131,
+          0.6086956521739131
+        ],
+        "conditional": 0.6086956521739131,
+        "fraction": 0.6086956521739131,
+        "interval": [
+          0.40785522391381707,
+          0.7784237720752205
+        ]
+      },
+      "aioi_DL": {
+        "N": 23,
+        "success": 23,
+        "status": {
+          "success": 23
+        },
+        "class": {
+          "no_transfer": 23
+        },
+        "hits": 0,
+        "denominator": 23,
+        "overall_bounds": [
+          0.0,
+          0.0
+        ],
+        "conditional": 0.0,
+        "fraction": 0.0,
+        "interval": [
+          0.0,
+          0.14311661845042684
+        ]
+      },
+      "aioi_DLX": {
+        "N": 23,
+        "success": 23,
+        "status": {
+          "success": 23
+        },
+        "class": {
+          "no_transfer": 23
+        },
+        "hits": 0,
+        "denominator": 23,
+        "overall_bounds": [
+          0.0,
+          0.0
+        ],
+        "conditional": 0.0,
+        "fraction": 0.0,
+        "interval": [
+          0.0,
+          0.14311661845042684
+        ]
+      },
+      "aioi_DTL": {
+        "N": 23,
+        "success": 23,
+        "status": {
+          "success": 23
+        },
+        "class": {
+          "correct_direction": 17,
+          "no_transfer": 3,
+          "other_transfer": 3
+        },
+        "hits": 17,
+        "denominator": 23,
+        "overall_bounds": [
+          0.7391304347826086,
+          0.7391304347826086
+        ],
+        "conditional": 0.7391304347826086,
+        "fraction": 0.7391304347826086,
+        "interval": [
+          0.5352999516257464,
+          0.8745138395501366
+        ]
+      },
+      "aioi_DTLX": {
+        "N": 23,
+        "success": 23,
+        "status": {
+          "success": 23
+        },
+        "class": {
+          "correct_direction": 15,
+          "no_transfer": 3,
+          "reverse_direction": 2,
+          "other_transfer": 3
+        },
+        "hits": 15,
+        "denominator": 23,
+        "overall_bounds": [
+          0.6521739130434783,
+          0.6521739130434783
+        ],
+        "conditional": 0.6521739130434783,
+        "fraction": 0.6521739130434783,
+        "interval": [
+          0.44890335377263013,
+          0.8118872406120228
+        ]
+      },
+      "plugin": {
+        "N": 23,
+        "success": 23,
+        "status": {
+          "success": 23
+        },
+        "class": {
+          "correct_direction": 11,
+          "no_transfer": 6,
+          "other_transfer": 6
+        },
+        "hits": 11,
+        "denominator": 23,
+        "overall_bounds": [
+          0.4782608695652174,
+          0.4782608695652174
+        ],
+        "conditional": 0.4782608695652174,
+        "fraction": 0.4782608695652174,
+        "interval": [
+          0.29237157416646653,
+          0.6703726266357259
+        ]
+      },
+      "mixture": {
+        "N": 23,
+        "success": 23,
+        "status": {
+          "success": 23
+        },
+        "class": {
+          "correct_direction": 13,
+          "no_transfer": 5,
+          "other_transfer": 5
+        },
+        "hits": 13,
+        "denominator": 23,
+        "overall_bounds": [
+          0.5652173913043478,
+          0.5652173913043478
+        ],
+        "conditional": 0.5652173913043478,
+        "fraction": 0.5652173913043478,
+        "interval": [
+          0.3681137508501645,
+          0.7436536467432578
+        ]
+      }
+    },
+    "original-negative": {
+      "GeneRax_DL": {
+        "N": 134,
+        "success": 134,
+        "status": {
+          "success": 134
+        },
+        "class": {
+          "no_transfer": 134
+        },
+        "hits": 0,
+        "denominator": 134,
+        "overall_bounds": [
+          0.0,
+          0.0
+        ],
+        "conditional": 0.0,
+        "fraction": 0.0,
+        "interval": [
+          0.0,
+          0.027868675023899322
+        ]
+      },
+      "GeneRax_DTL": {
+        "N": 134,
+        "success": 134,
+        "status": {
+          "success": 134
+        },
+        "class": {
+          "no_transfer": 116,
+          "false_positive": 18
+        },
+        "hits": 18,
+        "denominator": 134,
+        "overall_bounds": [
+          0.13432835820895522,
+          0.13432835820895522
+        ],
+        "conditional": 0.13432835820895522,
+        "fraction": 0.13432835820895522,
+        "interval": [
+          0.08668714372451757,
+          0.20235114099445356
+        ]
+      },
+      "aioi_DL": {
+        "N": 134,
+        "success": 134,
+        "status": {
+          "success": 134
+        },
+        "class": {
+          "no_transfer": 134
+        },
+        "hits": 0,
+        "denominator": 134,
+        "overall_bounds": [
+          0.0,
+          0.0
+        ],
+        "conditional": 0.0,
+        "fraction": 0.0,
+        "interval": [
+          0.0,
+          0.027868675023899322
+        ]
+      },
+      "aioi_DLX": {
+        "N": 134,
+        "success": 134,
+        "status": {
+          "success": 134
+        },
+        "class": {
+          "no_transfer": 134
+        },
+        "hits": 0,
+        "denominator": 134,
+        "overall_bounds": [
+          0.0,
+          0.0
+        ],
+        "conditional": 0.0,
+        "fraction": 0.0,
+        "interval": [
+          0.0,
+          0.027868675023899322
+        ]
+      },
+      "aioi_DTL": {
+        "N": 134,
+        "success": 134,
+        "status": {
+          "success": 134
+        },
+        "class": {
+          "no_transfer": 117,
+          "false_positive": 17
+        },
+        "hits": 17,
+        "denominator": 134,
+        "overall_bounds": [
+          0.12686567164179105,
+          0.12686567164179105
+        ],
+        "conditional": 0.12686567164179105,
+        "fraction": 0.12686567164179105,
+        "interval": [
+          0.08073860616724904,
+          0.19379025579088482
+        ]
+      },
+      "aioi_DTLX": {
+        "N": 134,
+        "success": 134,
+        "status": {
+          "success": 134
+        },
+        "class": {
+          "no_transfer": 130,
+          "false_positive": 4
+        },
+        "hits": 4,
+        "denominator": 134,
+        "overall_bounds": [
+          0.029850746268656716,
+          0.029850746268656716
+        ],
+        "conditional": 0.029850746268656716,
+        "fraction": 0.029850746268656716,
+        "interval": [
+          0.011668334655484842,
+          0.07423803141176377
+        ]
+      },
+      "plugin": {
+        "N": 134,
+        "success": 134,
+        "status": {
+          "success": 134
+        },
+        "class": {
+          "no_transfer": 119,
+          "false_positive": 15
+        },
+        "hits": 15,
+        "denominator": 134,
+        "overall_bounds": [
+          0.11194029850746269,
+          0.11194029850746269
+        ],
+        "conditional": 0.11194029850746269,
+        "fraction": 0.11194029850746269,
+        "interval": [
+          0.06902072046809432,
+          0.17648929596836488
+        ]
+      },
+      "mixture": {
+        "N": 134,
+        "success": 134,
+        "status": {
+          "success": 134
+        },
+        "class": {
+          "no_transfer": 117,
+          "false_positive": 17
+        },
+        "hits": 17,
+        "denominator": 134,
+        "overall_bounds": [
+          0.12686567164179105,
+          0.12686567164179105
+        ],
+        "conditional": 0.12686567164179105,
+        "fraction": 0.12686567164179105,
+        "interval": [
+          0.08073860616724904,
+          0.19379025579088482
+        ]
+      }
+    },
+    "new-negative": {
+      "GeneRax_DL": {
+        "N": 32,
+        "success": 32,
+        "status": {
+          "success": 32
+        },
+        "class": {
+          "no_transfer": 32
+        },
+        "hits": 0,
+        "denominator": 32,
+        "overall_bounds": [
+          0.0,
+          0.0
+        ],
+        "conditional": 0.0,
+        "fraction": 0.0,
+        "interval": [
+          0.0,
+          0.1071791982550706
+        ]
+      },
+      "GeneRax_DTL": {
+        "N": 32,
+        "success": 32,
+        "status": {
+          "success": 32
+        },
+        "class": {
+          "false_positive": 15,
+          "no_transfer": 17
+        },
+        "hits": 15,
+        "denominator": 32,
+        "overall_bounds": [
+          0.46875,
+          0.46875
+        ],
+        "conditional": 0.46875,
+        "fraction": 0.46875,
+        "interval": [
+          0.30869387108068835,
+          0.6355048288102536
+        ]
+      },
+      "aioi_DL": {
+        "N": 32,
+        "success": 32,
+        "status": {
+          "success": 32
+        },
+        "class": {
+          "no_transfer": 32
+        },
+        "hits": 0,
+        "denominator": 32,
+        "overall_bounds": [
+          0.0,
+          0.0
+        ],
+        "conditional": 0.0,
+        "fraction": 0.0,
+        "interval": [
+          0.0,
+          0.1071791982550706
+        ]
+      },
+      "aioi_DLX": {
+        "N": 32,
+        "success": 32,
+        "status": {
+          "success": 32
+        },
+        "class": {
+          "no_transfer": 32
+        },
+        "hits": 0,
+        "denominator": 32,
+        "overall_bounds": [
+          0.0,
+          0.0
+        ],
+        "conditional": 0.0,
+        "fraction": 0.0,
+        "interval": [
+          0.0,
+          0.1071791982550706
+        ]
+      },
+      "aioi_DTL": {
+        "N": 32,
+        "success": 32,
+        "status": {
+          "success": 32
+        },
+        "class": {
+          "false_positive": 11,
+          "no_transfer": 21
+        },
+        "hits": 11,
+        "denominator": 32,
+        "overall_bounds": [
+          0.34375,
+          0.34375
+        ],
+        "conditional": 0.34375,
+        "fraction": 0.34375,
+        "interval": [
+          0.20410437924433175,
+          0.5168891202103777
+        ]
+      },
+      "aioi_DTLX": {
+        "N": 32,
+        "success": 32,
+        "status": {
+          "success": 32
+        },
+        "class": {
+          "false_positive": 7,
+          "no_transfer": 25
+        },
+        "hits": 7,
+        "denominator": 32,
+        "overall_bounds": [
+          0.21875,
+          0.21875
+        ],
+        "conditional": 0.21875,
+        "fraction": 0.21875,
+        "interval": [
+          0.11023836252604186,
+          0.3875499364924353
+        ]
+      },
+      "plugin": {
+        "N": 32,
+        "success": 32,
+        "status": {
+          "success": 32
+        },
+        "class": {
+          "false_positive": 6,
+          "no_transfer": 26
+        },
+        "hits": 6,
+        "denominator": 32,
+        "overall_bounds": [
+          0.1875,
+          0.1875
+        ],
+        "conditional": 0.1875,
+        "fraction": 0.1875,
+        "interval": [
+          0.08889544689565956,
+          0.3530915520137595
+        ]
+      },
+      "mixture": {
+        "N": 32,
+        "success": 32,
+        "status": {
+          "success": 32
+        },
+        "class": {
+          "false_positive": 9,
+          "no_transfer": 23
+        },
+        "hits": 9,
+        "denominator": 32,
+        "overall_bounds": [
+          0.28125,
+          0.28125
+        ],
+        "conditional": 0.28125,
+        "fraction": 0.28125,
+        "interval": [
+          0.15564580497742764,
+          0.45374509425916565
+        ]
+      }
+    },
+    "all-negative": {
+      "GeneRax_DL": {
+        "N": 166,
+        "success": 166,
+        "status": {
+          "success": 166
+        },
+        "class": {
+          "no_transfer": 166
+        },
+        "hits": 0,
+        "denominator": 166,
+        "overall_bounds": [
+          0.0,
+          0.0
+        ],
+        "conditional": 0.0,
+        "fraction": 0.0,
+        "interval": [
+          0.0,
+          0.022617909945943464
+        ]
+      },
+      "GeneRax_DTL": {
+        "N": 166,
+        "success": 166,
+        "status": {
+          "success": 166
+        },
+        "class": {
+          "no_transfer": 133,
+          "false_positive": 33
+        },
+        "hits": 33,
+        "denominator": 166,
+        "overall_bounds": [
+          0.19879518072289157,
+          0.19879518072289157
+        ],
+        "conditional": 0.19879518072289157,
+        "fraction": 0.19879518072289157,
+        "interval": [
+          0.14520172584970303,
+          0.26601388255146774
+        ]
+      },
+      "aioi_DL": {
+        "N": 166,
+        "success": 166,
+        "status": {
+          "success": 166
+        },
+        "class": {
+          "no_transfer": 166
+        },
+        "hits": 0,
+        "denominator": 166,
+        "overall_bounds": [
+          0.0,
+          0.0
+        ],
+        "conditional": 0.0,
+        "fraction": 0.0,
+        "interval": [
+          0.0,
+          0.022617909945943464
+        ]
+      },
+      "aioi_DLX": {
+        "N": 166,
+        "success": 166,
+        "status": {
+          "success": 166
+        },
+        "class": {
+          "no_transfer": 166
+        },
+        "hits": 0,
+        "denominator": 166,
+        "overall_bounds": [
+          0.0,
+          0.0
+        ],
+        "conditional": 0.0,
+        "fraction": 0.0,
+        "interval": [
+          0.0,
+          0.022617909945943464
+        ]
+      },
+      "aioi_DTL": {
+        "N": 166,
+        "success": 166,
+        "status": {
+          "success": 166
+        },
+        "class": {
+          "no_transfer": 138,
+          "false_positive": 28
+        },
+        "hits": 28,
+        "denominator": 166,
+        "overall_bounds": [
+          0.1686746987951807,
+          0.1686746987951807
+        ],
+        "conditional": 0.1686746987951807,
+        "fraction": 0.1686746987951807,
+        "interval": [
+          0.1193555418141296,
+          0.23298162742715817
+        ]
+      },
+      "aioi_DTLX": {
+        "N": 166,
+        "success": 166,
+        "status": {
+          "success": 166
+        },
+        "class": {
+          "no_transfer": 155,
+          "false_positive": 11
+        },
+        "hits": 11,
+        "denominator": 166,
+        "overall_bounds": [
+          0.06626506024096386,
+          0.06626506024096386
+        ],
+        "conditional": 0.06626506024096386,
+        "fraction": 0.06626506024096386,
+        "interval": [
+          0.03740095467368268,
+          0.11474952142400321
+        ]
+      },
+      "plugin": {
+        "N": 166,
+        "success": 166,
+        "status": {
+          "success": 166
+        },
+        "class": {
+          "no_transfer": 145,
+          "false_positive": 21
+        },
+        "hits": 21,
+        "denominator": 166,
+        "overall_bounds": [
+          0.12650602409638553,
+          0.12650602409638553
+        ],
+        "conditional": 0.12650602409638553,
+        "fraction": 0.12650602409638553,
+        "interval": [
+          0.08425167742952816,
+          0.18565567698792362
+        ]
+      },
+      "mixture": {
+        "N": 166,
+        "success": 166,
+        "status": {
+          "success": 166
+        },
+        "class": {
+          "no_transfer": 140,
+          "false_positive": 26
+        },
+        "hits": 26,
+        "denominator": 166,
+        "overall_bounds": [
+          0.1566265060240964,
+          0.1566265060240964
+        ],
+        "conditional": 0.1566265060240964,
+        "fraction": 0.1566265060240964,
+        "interval": [
+          0.10918400638521,
+          0.21960178719212467
+        ]
+      }
+    }
+  },
+  "paired": {
+    "whitefly": {
+      "GeneRax_DTL": {
+        "N": 15,
+        "matched": 15,
+        "ordinary_only": 3,
+        "candidate_only": 1,
+        "paired_difference": -0.13333333333333333,
+        "mcnemar_two_sided": 0.625
+      },
+      "aioi_DTLX": {
+        "N": 15,
+        "matched": 15,
+        "ordinary_only": 2,
+        "candidate_only": 1,
+        "paired_difference": -0.06666666666666667,
+        "mcnemar_two_sided": 1.0
+      },
+      "plugin": {
+        "N": 15,
+        "matched": 15,
+        "ordinary_only": 5,
+        "candidate_only": 0,
+        "paired_difference": -0.3333333333333333,
+        "mcnemar_two_sided": 0.0625
+      },
+      "mixture": {
+        "N": 15,
+        "matched": 15,
+        "ordinary_only": 3,
+        "candidate_only": 0,
+        "paired_difference": -0.2,
+        "mcnemar_two_sided": 0.25
+      }
+    },
+    "orobanchaceae": {
+      "GeneRax_DTL": {
+        "N": 3,
+        "matched": 3,
+        "ordinary_only": 0,
+        "candidate_only": 0,
+        "paired_difference": 0.0,
+        "mcnemar_two_sided": 1.0
+      },
+      "aioi_DTLX": {
+        "N": 3,
+        "matched": 3,
+        "ordinary_only": 1,
+        "candidate_only": 0,
+        "paired_difference": -0.3333333333333333,
+        "mcnemar_two_sided": 1.0
+      },
+      "plugin": {
+        "N": 3,
+        "matched": 3,
+        "ordinary_only": 0,
+        "candidate_only": 0,
+        "paired_difference": 0.0,
+        "mcnemar_two_sided": 1.0
+      },
+      "mixture": {
+        "N": 3,
+        "matched": 3,
+        "ordinary_only": 0,
+        "candidate_only": 0,
+        "paired_difference": 0.0,
+        "mcnemar_two_sided": 1.0
+      }
+    },
+    "cross-kingdom-control": {
+      "GeneRax_DTL": {
+        "N": 32,
+        "matched": 32,
+        "ordinary_only": 1,
+        "candidate_only": 5,
+        "paired_difference": 0.125,
+        "mcnemar_two_sided": 0.21875
+      },
+      "aioi_DTLX": {
+        "N": 32,
+        "matched": 32,
+        "ordinary_only": 4,
+        "candidate_only": 0,
+        "paired_difference": -0.125,
+        "mcnemar_two_sided": 0.125
+      },
+      "plugin": {
+        "N": 32,
+        "matched": 32,
+        "ordinary_only": 5,
+        "candidate_only": 0,
+        "paired_difference": -0.15625,
+        "mcnemar_two_sided": 0.0625
+      },
+      "mixture": {
+        "N": 32,
+        "matched": 32,
+        "ordinary_only": 2,
+        "candidate_only": 0,
+        "paired_difference": -0.0625,
+        "mcnemar_two_sided": 0.5
+      }
+    },
+    "whitefly-three-assemblies-two-flanks": {
+      "GeneRax_DTL": {
+        "N": 8,
+        "matched": 8,
+        "ordinary_only": 1,
+        "candidate_only": 0,
+        "paired_difference": -0.125,
+        "mcnemar_two_sided": 1.0
+      },
+      "aioi_DTLX": {
+        "N": 8,
+        "matched": 8,
+        "ordinary_only": 1,
+        "candidate_only": 0,
+        "paired_difference": -0.125,
+        "mcnemar_two_sided": 1.0
+      },
+      "plugin": {
+        "N": 8,
+        "matched": 8,
+        "ordinary_only": 3,
+        "candidate_only": 0,
+        "paired_difference": -0.375,
+        "mcnemar_two_sided": 0.25
+      },
+      "mixture": {
+        "N": 8,
+        "matched": 8,
+        "ordinary_only": 2,
+        "candidate_only": 0,
+        "paired_difference": -0.25,
+        "mcnemar_two_sided": 0.5
+      }
+    },
+    "original-positive": {
+      "GeneRax_DTL": {
+        "N": 5,
+        "matched": 5,
+        "ordinary_only": 1,
+        "candidate_only": 0,
+        "paired_difference": -0.2,
+        "mcnemar_two_sided": 1.0
+      },
+      "aioi_DTLX": {
+        "N": 5,
+        "matched": 5,
+        "ordinary_only": 0,
+        "candidate_only": 0,
+        "paired_difference": 0.0,
+        "mcnemar_two_sided": 1.0
+      },
+      "plugin": {
+        "N": 5,
+        "matched": 5,
+        "ordinary_only": 1,
+        "candidate_only": 0,
+        "paired_difference": -0.2,
+        "mcnemar_two_sided": 1.0
+      },
+      "mixture": {
+        "N": 5,
+        "matched": 5,
+        "ordinary_only": 1,
+        "candidate_only": 0,
+        "paired_difference": -0.2,
+        "mcnemar_two_sided": 1.0
+      }
+    },
+    "new-positive": {
+      "GeneRax_DTL": {
+        "N": 18,
+        "matched": 18,
+        "ordinary_only": 3,
+        "candidate_only": 1,
+        "paired_difference": -0.1111111111111111,
+        "mcnemar_two_sided": 0.625
+      },
+      "aioi_DTLX": {
+        "N": 18,
+        "matched": 18,
+        "ordinary_only": 3,
+        "candidate_only": 1,
+        "paired_difference": -0.1111111111111111,
+        "mcnemar_two_sided": 0.625
+      },
+      "plugin": {
+        "N": 18,
+        "matched": 18,
+        "ordinary_only": 5,
+        "candidate_only": 0,
+        "paired_difference": -0.2777777777777778,
+        "mcnemar_two_sided": 0.0625
+      },
+      "mixture": {
+        "N": 18,
+        "matched": 18,
+        "ordinary_only": 3,
+        "candidate_only": 0,
+        "paired_difference": -0.16666666666666666,
+        "mcnemar_two_sided": 0.25
+      }
+    },
+    "all-positive": {
+      "GeneRax_DTL": {
+        "N": 23,
+        "matched": 23,
+        "ordinary_only": 4,
+        "candidate_only": 1,
+        "paired_difference": -0.13043478260869565,
+        "mcnemar_two_sided": 0.375
+      },
+      "aioi_DTLX": {
+        "N": 23,
+        "matched": 23,
+        "ordinary_only": 3,
+        "candidate_only": 1,
+        "paired_difference": -0.08695652173913043,
+        "mcnemar_two_sided": 0.625
+      },
+      "plugin": {
+        "N": 23,
+        "matched": 23,
+        "ordinary_only": 6,
+        "candidate_only": 0,
+        "paired_difference": -0.2608695652173913,
+        "mcnemar_two_sided": 0.03125
+      },
+      "mixture": {
+        "N": 23,
+        "matched": 23,
+        "ordinary_only": 4,
+        "candidate_only": 0,
+        "paired_difference": -0.17391304347826086,
+        "mcnemar_two_sided": 0.125
+      }
+    },
+    "original-negative": {
+      "GeneRax_DTL": {
+        "N": 134,
+        "matched": 134,
+        "ordinary_only": 0,
+        "candidate_only": 1,
+        "paired_difference": 0.007462686567164179,
+        "mcnemar_two_sided": 1.0
+      },
+      "aioi_DTLX": {
+        "N": 134,
+        "matched": 134,
+        "ordinary_only": 13,
+        "candidate_only": 0,
+        "paired_difference": -0.09701492537313433,
+        "mcnemar_two_sided": 0.000244140625
+      },
+      "plugin": {
+        "N": 134,
+        "matched": 134,
+        "ordinary_only": 2,
+        "candidate_only": 0,
+        "paired_difference": -0.014925373134328358,
+        "mcnemar_two_sided": 0.5
+      },
+      "mixture": {
+        "N": 134,
+        "matched": 134,
+        "ordinary_only": 0,
+        "candidate_only": 0,
+        "paired_difference": 0.0,
+        "mcnemar_two_sided": 1.0
+      }
+    },
+    "new-negative": {
+      "GeneRax_DTL": {
+        "N": 32,
+        "matched": 32,
+        "ordinary_only": 1,
+        "candidate_only": 5,
+        "paired_difference": 0.125,
+        "mcnemar_two_sided": 0.21875
+      },
+      "aioi_DTLX": {
+        "N": 32,
+        "matched": 32,
+        "ordinary_only": 4,
+        "candidate_only": 0,
+        "paired_difference": -0.125,
+        "mcnemar_two_sided": 0.125
+      },
+      "plugin": {
+        "N": 32,
+        "matched": 32,
+        "ordinary_only": 5,
+        "candidate_only": 0,
+        "paired_difference": -0.15625,
+        "mcnemar_two_sided": 0.0625
+      },
+      "mixture": {
+        "N": 32,
+        "matched": 32,
+        "ordinary_only": 2,
+        "candidate_only": 0,
+        "paired_difference": -0.0625,
+        "mcnemar_two_sided": 0.5
+      }
+    },
+    "all-negative": {
+      "GeneRax_DTL": {
+        "N": 166,
+        "matched": 166,
+        "ordinary_only": 1,
+        "candidate_only": 6,
+        "paired_difference": 0.030120481927710843,
+        "mcnemar_two_sided": 0.125
+      },
+      "aioi_DTLX": {
+        "N": 166,
+        "matched": 166,
+        "ordinary_only": 17,
+        "candidate_only": 0,
+        "paired_difference": -0.10240963855421686,
+        "mcnemar_two_sided": 1.52587890625e-05
+      },
+      "plugin": {
+        "N": 166,
+        "matched": 166,
+        "ordinary_only": 7,
+        "candidate_only": 0,
+        "paired_difference": -0.04216867469879518,
+        "mcnemar_two_sided": 0.015625
+      },
+      "mixture": {
+        "N": 166,
+        "matched": 166,
+        "ordinary_only": 2,
+        "candidate_only": 0,
+        "paired_difference": -0.012048192771084338,
+        "mcnemar_two_sided": 0.5
+      }
+    }
+  },
+  "panel_sizes_min_median_max": {
+    "whitefly": {
+      "leaves": [
+        8,
+        8.0,
+        8
+      ],
+      "sites": [
+        91,
+        341.0,
+        853
+      ]
+    },
+    "orobanchaceae": {
+      "leaves": [
+        11,
+        11.0,
+        12
+      ],
+      "sites": [
+        955,
+        973.0,
+        1418
+      ]
+    },
+    "cross-kingdom-control": {
+      "leaves": [
+        5,
+        7.0,
+        8
+      ],
+      "sites": [
+        121,
+        423.5,
+        1126
+      ]
+    },
+    "whitefly-three-assemblies-two-flanks": {
+      "leaves": [
+        8,
+        8.0,
+        8
+      ],
+      "sites": [
+        91,
+        347.0,
+        389
+      ]
+    },
+    "original-positive": {
+      "leaves": [
+        5,
+        12.0,
+        22
+      ],
+      "sites": [
+        525,
+        1338.0,
+        1659
+      ]
+    },
+    "new-positive": {
+      "leaves": [
+        8,
+        8.0,
+        12
+      ],
+      "sites": [
+        91,
+        358.5,
+        1418
+      ]
+    },
+    "all-positive": {
+      "leaves": [
+        5,
+        8.0,
+        22
+      ],
+      "sites": [
+        91,
+        382.0,
+        1659
+      ]
+    },
+    "original-negative": {
+      "leaves": [
+        6,
+        6.0,
+        6
+      ],
+      "sites": [
+        424,
+        637.0,
+        2817
+      ]
+    },
+    "new-negative": {
+      "leaves": [
+        5,
+        7.0,
+        8
+      ],
+      "sites": [
+        121,
+        423.5,
+        1126
+      ]
+    },
+    "all-negative": {
+      "leaves": [
+        5,
+        6.0,
+        8
+      ],
+      "sites": [
+        121,
+        613.5,
+        2817
+      ]
+    }
+  },
+  "reference_replay_n": 139,
+  "reference_outcomes_matching": {
+    "ordinary": 139,
+    "plugin": 139,
+    "mixture": 139
+  },
+  "median_resources": {
+    "GeneRax_DL": {
+      "wall": 2.3512172498740256,
+      "cpu": 2.2290460000000003,
+      "child_peak": 14794752.0,
+      "worker_peak": 149962752.0
+    },
+    "GeneRax_DTL": {
+      "wall": 2.1696141669526696,
+      "cpu": 2.1060390000000004,
+      "child_peak": 14761984.0,
+      "worker_peak": 149962752.0
+    },
+    "aioi_DL": {
+      "wall": 3.9661868340335786,
+      "cpu": 3.5783120000000004,
+      "child_peak": 18366464.0,
+      "worker_peak": 149962752.0
+    },
+    "aioi_DLX": {
+      "wall": 7.4443634590134025,
+      "cpu": 6.8915429999999995,
+      "child_peak": 19415040.0,
+      "worker_peak": 149962752.0
+    },
+    "aioi_DTL": {
+      "wall": 3.8420672081410885,
+      "cpu": 3.5625709999999997,
+      "child_peak": 18202624.0,
+      "worker_peak": 149962752.0
+    },
+    "aioi_DTLX": {
+      "wall": 7.18388762511313,
+      "cpu": 6.747749,
+      "child_peak": 19562496.0,
+      "worker_peak": 149962752.0
+    },
+    "support": {
+      "wall": 3.888764458242804,
+      "cpu": 3.600031999999999,
+      "child_peak": 18202624.0,
+      "worker_peak": 149962752.0
+    }
+  },
+  "exploratory_new_control_direction_classes": {
+    "GeneRax_DL": {
+      "no_transfer": 32
+    },
+    "GeneRax_DTL": {
+      "plant_to_whitefly_call": 10,
+      "no_transfer": 17,
+      "other_calls_only": 5
+    },
+    "aioi_DL": {
+      "no_transfer": 32
+    },
+    "aioi_DLX": {
+      "no_transfer": 32
+    },
+    "aioi_DTL": {
+      "plant_to_whitefly_call": 7,
+      "no_transfer": 21,
+      "other_calls_only": 4
+    },
+    "aioi_DTLX": {
+      "plant_to_whitefly_call": 6,
+      "no_transfer": 25,
+      "other_calls_only": 1
+    },
+    "plugin": {
+      "plant_to_whitefly_call": 3,
+      "no_transfer": 26,
+      "other_calls_only": 3
+    },
+    "mixture": {
+      "plant_to_whitefly_call": 6,
+      "no_transfer": 23,
+      "other_calls_only": 3
+    }
+  }
+}

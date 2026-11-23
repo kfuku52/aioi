@@ -1,0 +1,32 @@
+{
+  "input_families": 6,
+  "tiers": {
+    "case": 4,
+    "silver": 2
+  },
+  "yeast_screened": 242,
+  "yeast_retained": {
+    "HGT-Bacteria": 18,
+    "HGT-Pezizomycotina": 4
+  },
+  "yeast_100kb_components": 18,
+  "organelle_features": {
+    "moss": 68,
+    "green algal": 102
+  },
+  "linked_archaea": {
+    "genomes": 4,
+    "proteins": 8,
+    "hypotheses": 1,
+    "primary_positive": 0
+  },
+  "tunicate_sequence_hold": 4,
+  "tools": {
+    "mafft": "796e53877d2f14f369efd40c358cf7e75d62b72553d873f205231726437c9664",
+    "iqtree": "6590d6faa15f882384dcf606a82e31b3ef56b0b3f67a032dedce109a1edf19d7"
+  },
+  "archive_sha256": {
+    "inputs.zip": "3affc07356320f09add916530ee9fda3b654b8e76dfab9d6fc90659f5ce762a6",
+    "collection.zip": "5a9dcbd5cca3f81a8c14d76fb707ee6f3e4b6e9b41cb8e3bbecc11d96a643216"
+  }
+}
