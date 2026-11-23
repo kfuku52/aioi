@@ -29,3 +29,19 @@ A second prototype differentiates the conditional likelihoods as they propagate 
 The first 75-process comparison identified two discrepancies among 15 states. In multicopy B LG+R4, two equal rates had different weights. Sorting the mixture put those categories in a different order from the optimizer coordinates. The corrected derivative explicitly maps the sorted categories back to those coordinates. On an empirical TL17 GTR+R4 fitted state, the original central estimate for the first rate slope was −0.029059 and a fourfold smaller step gave +4.759711. Independent five-point differences of per-pattern log likelihoods gave +5.079454 and +5.079450 at the two smaller registered steps. The direct derivative was +5.079457.
 
 All 17 corrected states passed in 70 new processes. Fifteen positive-rate states included both models, empirical loci, tied rates, uneven weights and deliberately permuted categories. The largest absolute derivative error divided by one plus the absolute numerical reference was 0.00000329 at step factor 0.00000625 and 0.00001713 at step factor 0.0000015625. Both zero-rate controls returned exactly the original 13-evaluation bounded differences. The frozen experimental optimizer passed all 107 reference-enabled tests. These measurements establish numerical agreement on fixed trees. End-to-end scores and timings require separate optimizer runs. [Both trials, individual slopes, original failures and independent reference calculations](ordered-gradient.json.gz)
+
+## Fixed-tree optimizer under evaluation limits
+
+The full optimizer was run on seven 10,000-tip fitted states. At 112 counted evaluations, five states gained 11.82–453.77 sequence log units with the five-traversal gradient. The B 600-second and empirical TL17 GTR starts changed by less than 0.00001. The table shows changes against the stock 13-traversal gradient and whole-process CPU for the same runs.
+
+| Fixed state | Δ log L, three traversals | Δ log L, five traversals | CPU s, stock / three / five |
+|---|---:|---:|---:|
+| B GTR | +84.39 | +11.82 | 14.89 / 14.68 / 14.56 |
+| Kew GTR | +275.39 | +274.71 | 7.92 / 7.77 / 7.75 |
+| B LG | +462.55 | +453.77 | 95.95 / 96.00 / 97.99 |
+| Kew LG | +30.41 | +30.40 | 67.58 / 68.93 / 68.80 |
+| B 600 s, GTR | +0.00 | -0.00 | 14.79 / 14.48 / 14.51 |
+| TL17 GTR | +0.00 | +0.00 | 7.48 / 7.18 / 7.81 |
+| TL17 LG | +39.61 | +39.60 | 51.62 / 52.77 / 53.54 |
+
+At a ceiling of 384 evaluations on TL17 LG, all three optimizers converged to the same score within 0.000001. Stock used 372 evaluations and 167.18 process CPU seconds. The three- and five-traversal gradients used 248 and 260 evaluations, taking 114.45 and 118.86 seconds. On B GTR at a 1,800-evaluation ceiling, all three also converged within 0.000001. CPU times were 110.87, 117.52 and 94.47 seconds, respectively. All 54 processes returned independently checked scores across 18 settings, including the short-budget controls. Each timing represents one fixed-tree optimizer run per arm and ceiling on the shared host. [All settings, commands, models, resources and scientific checks](five-traversal-optimizer.json.gz)

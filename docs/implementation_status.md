@@ -1,3 +1,5 @@
+Fifty-four fixed-tree optimizer fits on genuine 10,000-tip GTR+R4/LG+R4 alignments retained independently verified scores. At 112 counted evaluations, the five-traversal gradient raised five of seven sequence log likelihoods by 11.82–453.77. At convergence on TL17 LG it took 260 evaluations and 118.86 process CPU seconds versus 372 and 167.18 with stock. [Whole-optimizer budgets and per-arm measurements](validation/r4-score-trajectories-20261123/free-rate-stencil.md#fixed-tree-optimizer-under-evaluation-limits)
+
 A single-traversal analytical FreeRate derivative passed independent numerical checks on 15 positive 10,000-tip fitted or boundary-adjacent states and exactly matched the original bounded calculation on two zero-rate controls. The second trial corrected category-order handling and distinguished finite-difference truncation from an incorrect slope on a fitted empirical GTR state. The method remains experimental. [All 145 processes and tolerances](validation/r4-score-trajectories-20261123/free-rate-stencil.md#direct-differentiation-of-freerate-on-fitted-branches)
 
 ## Shared species observations in the default DTL verifier (2026-11-23)
