@@ -1,3 +1,7 @@
+## November 23 — 10,000-tip GTR+R4 against the running IQ-TREE default
+
+On 768 sites from 10,000 tips in 1,000 species, the registered 300-search-CPU-second aioi joint DTL fit scored 1,693.53 higher in sequence log likelihood than the IQ-TREE 3.1.4 iteration-3 checkpoint. Crossing their returned states, the tree plus its branch lengths accounted for 628.85 and the model coefficients for 1,064.68–1,064.69. The four crossed scores agreed between independent engines within 0.000049. The external search was unfinished. [Trees, experimental design, input precision and archived replays](validation/r4-score-trajectories-20261123/iqtree-default-checkpoints.md)
+
 ## November 23 — Branch order after early SPR at 10,000 tips
 
 Visiting graft endpoints first improved the displaced C3 LG+R4/DTL objective by 124.50 at 30 search CPU seconds and by 10,547.62 at 120 seconds. At 120 seconds the same change lost 339.87 on C3 GTR+R4/DTL and 8.57 on Kew4757 GTR+R4. RF distance stayed the same across the three orderings in all ten complete comparisons. The CPU ceilings allowed different amounts of work. The five-method regression suite completed all 560 runs with matching scientific output. [Actual counts, objectives, controls and partial coverage](validation/r4-score-trajectories-20261123/early-spr-order.md#visiting-graft-adjacent-branches-first-after-early-spr)
