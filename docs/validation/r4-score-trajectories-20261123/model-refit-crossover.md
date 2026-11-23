@@ -253,3 +253,18 @@ On 10,000-tip B LG+R4/DTL, each arm returned the same branch lengths and topolog
 | Ten evaluations, interpolation | −1,309,439.89 | 104.21 | 146.50 | 757.66 | 1.94 |
 
 Each arm has one timing observation on shared hardware. First-SPR time varied before the model update. Every arm stopped at the common evaluation ceiling, passed native joint verification and passed separate native and IQ-TREE sequence scoring. These are the first four of 20 registered matched-work fits. [Exact budgets, tree hashes, model-step trajectories and output inventories](postgrid-first-matched.json.gz)
+
+## Ranking external FreeRate mixtures after branch fitting
+
+On each recipient's fitted branches, we compared seven or nine whole mixtures, including its incumbent. Candidates were fitted on other families and their geometric midpoints with the recipient. A stratified quarter of the alignment selected the same maximum full-data likelihood as exhaustive scoring in **12 of 12** family/model combinations, including both held-out Kew 4471 alignments. We verified the proposed winner on the full alignment before acceptance. Two independent eighth-site samples each matched the full optimum on 5/6 GTR and 3/6 LG cases.
+
+| Model, six 10,000-tip states | Strategy | Recovered full optimum | Fit CPU s | Whole-process CPU s |
+|---|---|---:|---:|---:|
+| GTR+R4 | Full bank | 6/6 | 6.10 | 6.93 |
+| GTR+R4 | Quarter, seed 0 | 6/6 | 5.44 | 6.29 |
+| GTR+R4 | Eighth, seeds 0 / 1 | 5/6 / 5/6 | 4.93 / 4.76 | 5.66 / 5.62 |
+| LG+R4 | Full bank | 6/6 | 36.15 | 36.57 |
+| LG+R4 | Quarter, seed 0 | 6/6 | 34.80 | 35.17 |
+| LG+R4 | Eighth, seeds 0 / 1 | 3/6 / 3/6 | 31.39 / 32.59 | 31.78 / 32.94 |
+
+Times sum one mean per input, with reverse-order repetitions on C and Kew 4471. The quarter screen was slower than exhaustive scoring on Kew 4757 and TL17 protein. Relative to the starting mixture, the best candidate gained 31,030.70 (GTR) and 17,272.81 (LG) on C, and 2,481.75 and 70.67 on Kew 4471. A DNA and B protein retained their incumbent. Native and IQ-TREE full scores cover all 92 recipient–model combinations, with 56 separately timed screening runs. Banks were available in advance. Their training cost and any subsequent topology search are outside the timings. [All mixtures, winning indices, rejected proposals, process receipts and independent scores](donor-site-ranking.json.gz)
