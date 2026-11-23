@@ -1,3 +1,7 @@
+## November 23 — full-length original-versus-current 10,000-tip searches
+
+In four ordinary full-length R4 fits under the same 300-second search CPU ceiling, the one-worker original took 480–615 elapsed seconds and the four-thread current build took 212–281. Both current DTL runs recovered the generating tree, improving the joint objectives by 8,577.55 and 8,718.11 over the original. Both sequence-only fits also improved their terminal objective. The comparison combines algorithm and worker-count changes. [Matched elapsed checkpoints, topology and independently checked terminal scores](validation/r4-score-trajectories-20261123/iqtree-default-checkpoints.md#original-and-current-aioi-at-the-same-elapsed-times)
+
 ## November 23 — full-length 10,000-tip multicopy protein and empirical timing
 
 The released four-thread Apple build reached the same full-length multicopy LG+R4 joint score in 421.78 s against 863.38 s for its parent, with identical terminal trees and models. The complete empirical TL17 protein pair on the shared GNU host took 988.16 s against 780.87 s, despite a shorter model-fit phase. Independent one- versus four-worker runs of the same executable improved short TL17 elapsed time by 2.04× on Apple and 1.71× on GNU. The fixed-work comparison, peak memory and outstanding or failed runs are recorded in the [whole-search results](validation/r4-score-trajectories-20261123/terminal-site-sampling.md#full-length-multicopy-protein-and-empirical-whole-search-scaling).

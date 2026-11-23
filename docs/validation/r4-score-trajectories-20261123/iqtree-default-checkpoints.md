@@ -38,3 +38,16 @@ The adopted four-thread aioi executable (`34ff7fd`) ran from the original displa
 | LG+R4, joint DTL | 211.65 | 319.56 | 2,139 | −2,908,022.560 | +4,182.79 | 85.80 | 0 / 0 |
 
 The initial topology differed from the generating tree by 44 unrooted RF splits. Both joint searches recovered the generating topology. Sequence-only GTR accepted its first SPR at 280.36 elapsed seconds and ended eight RF splits from the start. Sequence-only LG retained the supplied topology through the CPU stop. The first joint SPRs were recorded at 37.60 seconds for GTR and 83.55 for LG. The time of first reaching an external score uses committed progress records, which can precede or follow an accepted topology move. Whole-process CPU includes the final independent joint verification. All four native results are budget-limited. Deterministic aioi used seed 0, IQ-TREE used seed 7. The archive retains the three initial unsupported native seed-7 exits available at capture. [Full native search commands, input and output hashes, both scoring receipts, actual trees and elapsed score trajectories](full-ordinary-iq-current.json.gz)
+
+### Original and current aioi at the same elapsed times
+
+The original release (`899a80c8`, one worker) and the current release (`34ff7fdb`, four requested workers) each ran all four full-length conditions under the same 300-second aggregate search CPU ceiling. The original release kept the supplied 10,000-tip topology in all four. The current joint fits recovered the generating topology for both alphabets. The table compares **the inference objective** within each row. This includes reconciliation for joint DTL. The comparison combines the accumulated algorithm changes with the different worker counts.
+
+| Case | Original → current whole elapsed s | Current minus original final objective | First observed reach of original terminal objective, current elapsed s | Current minus original incumbent at 120 elapsed s |
+|---|---:|---:|---:|---:|
+| GTR+R4 sequence | 538.14 → 281.44 | +9.87 | 130.24 | +1,059.08 |
+| GTR+R4 joint DTL | 539.13 → 255.04 | +8,577.55 | 38.00 | +9,644.07 |
+| LG+R4 sequence | 479.66 → 264.76 | +228.07 | 261.79 | +9.57 |
+| LG+R4 joint DTL | 615.11 → 211.65 | +8,718.11 | 85.80 | +12,331.54 |
+
+At 30 and 60 elapsed seconds the current sequence-only protein fit trailed the original by 1,240.54 and 1,136.69 log units, respectively. A terminal advantage does not imply dominance throughout a run. Each terminal sequence likelihood was checked using both aioi and IQ-TREE. The 15–600 s comparisons use committed primary-search incumbents and the verified return after a process finishes. Each version has one run per condition on the shared physical host. [Eight search trajectories and model, tree, scoring and resource receipts for the original comparison](full-ordinary-iq-original.json.gz)
