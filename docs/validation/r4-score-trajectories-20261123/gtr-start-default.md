@@ -94,3 +94,16 @@ On multicopy family B, an IQ-TREE branch-only refit of the 600-search-CPU-second
 Independent aioi and IQ-TREE fixed-state evaluations of the serialized fitted models and branches agreed within 0.000021 on both states. On Kew the replays were 0.00609 and 0.00610 log units above the external optimizer's printed endpoint. On B the corresponding deviations were 0.000021 and zero. The external timings use a single worker and a separate wall ceiling of 1,800 seconds.
 
 The first Kew model-only command ended with exit 2 when the default FreeRate optimizer required rescaling the fixed branches. The successful run used IQ-TREE’s simultaneous one-block BFGS optimizer, which normalizes the mean rate while updating weights and rates. This interim record contains two verified fits, one rejected command and 21 further registered comparisons outstanding at the snapshot. The original design has 18 commands and the explicit optimizer follow-up has six. The end-to-end IQ-TREE and GeneRax searches have separate completion and timing records. [Fixed states, independent replays and failed command](iq-refit-first.json.gz) · [IQ-TREE rate normalization](https://github.com/iqtree/iqtree3/blob/v3.1.4/model/ratefree.cpp#L435-L480) · [Fixed-length check](https://github.com/iqtree/iqtree3/blob/v3.1.4/model/modelfactory.cpp#L1715-L1723)
+
+## Which model coefficients account for the fixed-tree gap?
+
+On two 10,000-tip GTR+R4 endpoints, we substituted the IQ-TREE 3.1.4 fitted frequencies, exchangeabilities, FreeRate rates and weights in all 16 combinations. The branches and topology were fixed to each aioi endpoint. Categories were paired by ascending rate, with weights normalized and rates rescaled to a weighted mean of one for each mixture. Aioi and IQ-TREE independently scored all 32 mixtures and agreed within 0.000050 log units. Each average marginal gain in the table averages over all 24 possible orders for substituting the four blocks.
+
+| Fixed endpoint | Frequencies | Exchangeabilities | R4 rates | R4 weights | All four, Δ sequence log L |
+|---|---:|---:|---:|---:|---:|
+| Kew locus 4757, 120 search CPU s, sequence only | +687.11 | +530.56 | +2,827.56 | +49.51 | +4,094.74 |
+| Simulated multicopy B, 600 search CPU s, DTL | −0.08 | +1.38 | +4.62 | +0.90 | +6.82 |
+
+The Kew fit used 33,175 branch updates, evaluated zero topology candidates and finished with four weights of 0.25. Substituting the R4 rates alone gained 2,734.14. Substituting frequencies alone lost 1,262.76, exchangeabilities alone lost 1,519.77, and the two together gained 1,016.52. On B, substituting the rates alone lost 1.45 and the weights alone lost 5.42, while substituting both gained 5.02. These conditional effects make a case for testing joint model proposals early and accepting them against the full-data likelihood.
+
+Refitting one global branch multiplier preserved the ranking of the four whole-Q / whole-R4 combinations on both endpoints. Eight evaluations reproduced their order from 41–51 evaluations with a wider search, with a worst loss of 0.879 on Kew. Only the common scale was refitted. This interim archive covers two of the six enrolled model-only refits. Each endpoint uses its own alignment, branches and budget. [Scores, timings, model mixtures, branch-scale traces and independent replays](iq-model-blocks-dna.json.gz)
