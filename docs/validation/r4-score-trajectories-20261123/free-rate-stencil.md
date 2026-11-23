@@ -45,3 +45,23 @@ The full optimizer was run on seven 10,000-tip fitted states. At 112 counted eva
 | TL17 LG | +39.61 | +39.60 | 51.62 / 52.77 / 53.54 |
 
 At a ceiling of 384 evaluations on TL17 LG, all three optimizers converged to the same score within 0.000001. Stock used 372 evaluations and 167.18 process CPU seconds. The three- and five-traversal gradients used 248 and 260 evaluations, taking 114.45 and 118.86 seconds. On B GTR at a 1,800-evaluation ceiling, all three also converged within 0.000001. CPU times were 110.87, 117.52 and 94.47 seconds, respectively. All 54 processes returned independently checked scores across 18 settings, including the short-budget controls. Each timing represents one fixed-tree optimizer run per arm and ceiling on the shared host. [All settings, commands, models, resources and scientific checks](five-traversal-optimizer.json.gz)
+
+## One FreeRate update before further branch adjustment
+
+On fixed 10,000-tip trees with their previously fitted branch lengths, a prototype computed the six analytical FreeRate slopes and a curvature approximation from the outer products of per-pattern slopes. It tested up to four step lengths and kept the highest full-data score. Each row below used at most five evaluations per arm, including the derivative traversal. The two proposed directions were tested independently. Choosing the better direction with advance knowledge would overstate the expected gain.
+
+| Fitted state | Δ sequence log L, stock | Δ with rates only | Δ with rates and weights | CPU s, stock / rates / both |
+|---|---:|---:|---:|---:|
+| Kew GTR | +0.28 | +2,336.86 | +1,218.75 | 2.22 / 1.97 / 2.05 |
+| B GTR | +0.57 | +0.00 | +1,266.78 | 2.84 / 2.94 / 2.83 |
+| Kew LG | +2.04 | +252.33 | +117.34 | 7.52 / 8.28 / 8.53 |
+| B LG | +13.36 | +2,616.25 | +2,531.01 | 9.80 / 11.00 / 10.95 |
+| B 600 s, GTR | +0.01 | +0.00 | +0.00 | 2.67 / 2.56 / 2.29 |
+| A GTR | +0.31 | +0.00 | +659.46 | 2.64 / 2.56 / 2.60 |
+| A LG | +10.88 | +853.96 | +585.15 | 9.63 / 10.79 / 10.65 |
+| TL17 GTR | +0.00 | +0.00 | +0.00 | 1.84 / 1.80 / 1.69 |
+| TL17 LG | +3.01 | +493.06 | +396.12 | 5.47 / 5.91 / 6.33 |
+
+At two evaluations the Kew GTR rates-only step gained 2,291.75 log units, compared with 0.05 for stock. At one available evaluation the proposal deferred and stock gained 0.05. Neither proposal improved the externally refitted Kew start. Both deferred on the exact zero-rate B LG control, where stock gained 99.08. These counts and timings cover the isolated model fit. Ordinary early scheduling has its own opportunity cost in branch and tree search.
+
+Two separately compiled prototypes ran all 39 combinations each. All 39 corrected outputs matched the prior prototype exactly in fitted scientific fields. Across the 78 fits there were 32 distinct fixed input/model states for replay. Each had an independently verified aioi and IQ-TREE replay, with a maximum difference from the model-fit score of 0.000045 in IQ-TREE. Repeat states reused only exact model, tree, input and binary hashes with complete output inventories. [Fits, numerical method, resources and independent model replays](r4-early-step.json.gz)
