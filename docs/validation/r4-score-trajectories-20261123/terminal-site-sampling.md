@@ -14,3 +14,24 @@ A five-evaluation update used a tangent and two intermediate trials on a stratif
 Both quarter samples improved the final full-alignment score over the full-site update on B protein. On Kew 4471 the same two samples preserved only 33% and 19% of the improvement. The seed changed which method ranked first on TL17 and Kew 4757. These results cover six of eight registered endpoints at five evaluations. The two family-C endpoints were pending when this panel was frozen. Of the first 30 original processes, 28 succeeded. Both TL17 quarter samples had fewer than 64 distinct patterns. A companion executable allowed smaller samples when explicitly requested and supplied both missing estimates. All 30 reported states passed independent native and IQ-TREE fixed-state scoring.
 
 A separate 20-process experiment released the subset scoring workspace before constructing the full candidate workspace. Five conditions each used two fresh runs per executable in reversed order. Scores, accepted parameters, trial histories and evaluation counts agreed in all 20 runs. For B protein with ten evaluations, peak RSS ranged from 3.52 to 3.64 GiB with the subset retained and from 3.14 to 3.45 GiB after release. With five evaluations on the same input the observed ranges overlapped (2.71–4.56 versus 2.70–2.93 GiB), and the TL17 released runs had higher peaks than the retained runs. Whole-process peak RSS on this shared machine did not consistently decrease. These CPU and memory measurements cover one fixed-tree update, including separate whole-process measurements in the archive. [Inputs, commands, frozen rows, original failures, recovery checks and timing](terminal-sample-first-panel.json.gz)
+
+## Two full-data checks after estimating a FreeRate step on fewer sites
+
+All eight registered 10,000-tip states are available. Each table entry is the increase in the log likelihood of the complete alignment at a ten-evaluation ceiling. The two quarter samples used different predetermined seeds.
+
+| Starting state | Full sites | Half sites | Quarter, seed 0 | Quarter, seed 1 |
+|---|---:|---:|---:|---:|
+| B LG+R4 | 825.92 | 831.94 | 862.42 | 842.55 |
+| Kew 4757 GTR+R4 | 2,672.41 | 2,694.17 | 2,616.13 | 2,481.82 |
+| Displaced clade GTR+R4 | 164.95 | 164.24 | 160.06 | 160.07 |
+| TL17 LG+R4 | 533.31 | 420.05 | 411.61 | 505.50 |
+| Kew 4471 LG+R4 | 96.19 | 80.66 | 54.24 | 31.67 |
+| A GTR+R4 | 646.15 | 596.98 | 673.20 | 689.12 |
+| Independent C LG+R4 | 748.37 | 781.25 | 662.47 | 581.31 |
+| Independent C GTR+R4 | 1,857.18 | 2,230.64 | 2,207.33 | 2,892.05 |
+
+Summing each input once, full fits used 44.67 CPU seconds versus 34.68 and 34.19 for the quarter samples. Whole-process CPU was 75.89, 66.50 and 64.69 seconds respectively. In both quarter arms three of eight endpoints exceeded the full-site update and five fell short. On independent C the two alphabets moved in opposite directions. The original 100 processes produced 94 verified fits and six rejected small-workspace requests. A separate build recovered all six and reproduced six overlapping control fits. All 100 enrolled states passed full-alignment native and IQ-TREE checks. [Registered fits, both executable identities, resources and independent scores](terminal-site-complete.json.gz)
+
+## Stratifying on fitted-tree parsimony
+
+We repeated quarter-site selection after ordering sites by Fitch parsimony score on the fitted tree, then by diversity and coverage. A separate deterministic selector chose a central site in each diversity stratum. At ten evaluations that diversity-center rule recovered 94.07 of the full update's 96.19 units on Kew 4471 protein. The two random diversity quarters had recovered 54.24 and 31.67. The same center rule reduced the Kew 4757 DNA gain to 2,536.61 from 2,672.41 with the full update. On C protein the two random Fitch quarters gained 837.45 and 784.32, above the full gain of 748.37. On C DNA those Fitch gains were 1,911.68 and 1,854.52, below both original diversity-quarter gains. No single stratification recovered the best full score on all inputs. Of 147 processes, 140 returned full scores confirmed by both independent engines and seven rejected the deliberately invalid zero evaluation limit. [All selectors, samples, fit times, peak memory and controls](terminal-site-fitch.json.gz)
