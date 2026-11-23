@@ -1,3 +1,7 @@
+## November 23 — Platform-specific eligibility for fixed-tree pattern reuse
+
+Across 104 direct checks of fixed-model child-class projection, a ratio of 1.5 gave the lowest kernel CPU on all five fitted AppleClang GTR+R4 states. It slowed four of five under GCC. All 24 GNU ordinary fits passed independent native and IQ-TREE replays, including exact agreement within every fixed-work group. An AppleClang-only candidate passed 107/107 reference-enabled tests. Both the always-on study and the adaptive terminal-model study completed 560/560 fresh standing fits with zero scientific differences. [Thresholds, GNU whole-search results, guarded build and method inventories](validation/r4-score-trajectories-20261123/dna-projection.md#how-many-child-pattern-classes-justify-reuse)
+
 ## November 23 — Protein transition arithmetic in 10,000-tip ordinary searches
 
 All 40 macOS/Linux budget-limited fits passed independent terminal checks. On GNU the 2.45-fold matrix-construction speedup produced whole CPU changes from 31.47 to 30.78 seconds on TL17 LG and from 258.04 to 258.29 on the 478,958-evaluation B LG fit. On AppleClang the latter fit took 149.29 versus 142.59 seconds in one pair. Trees, fitted parameters, scores and work matched in every fixed-work group. [Full inference measurements, timed controls, RF and paired native/IQ scores](validation/r4-score-trajectories-20261123/dna-projection.md#whole-search-effect-of-faster-protein-transition-matrices)

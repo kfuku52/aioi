@@ -145,3 +145,17 @@ The 20-state transition-matrix experiment above used separate arithmetic paths f
 | Multicopy B | 478,958 | 1 | 149.29 → 142.59 | 258.04 → 258.29 |
 
 At a 120-second search CPU ceiling the LG sequence score on TL17 increased by 433.41 on macOS and 12.86 on Linux. The B joint score changed by 0.00 and +143.79 respectively. On the Kew 4757 DNA control the changes were −6.46 and +0.59. These timed cells have one pair per platform. Their realized work and wall time differ. The 160,000 ceiling on GNU B returned 159,999 counted evaluations in both arms. All 40 search processes returned feasible budget-limited results with a final verification. The three targeted correctness programs passed on both executables on each platform (12/12). The host-side replays used 20 fresh model/tree score pairs and 20 verified exact reuses. IQ-TREE agreed within 0.000051 with every reported sequence likelihood. [All fixed-work and timed cells, shared-host CPU, wall, peak RSS, RF, and recorded reaches of control and historical targets](transition-ordinary-platforms.json.gz)
+
+## How many child pattern classes justify reuse?
+
+At each internal node the experiment applied projection reuse when the sum of the two children's distinct pattern-class counts was at most a chosen multiple of the parent's count. Five fitted GTR+R4 states tested four thresholds from 0.25 to 1.5 plus the unmodified dense calculation. Zero rates, ties, skewed weights and a protein control supplied four further groups. All 52 processes per platform agreed with the dense reference at every score, model-direction slope and root fingerprint. The table shows kernel CPU seconds for 13 traversals per process. B, Kew 4757 and A have two runs per setting, TL17 and the B 600-second endpoint have one.
+
+| Fitted state | AppleClang dense → ratio 1.5 | GCC dense → ratio 1.5 |
+|---|---:|---:|
+| Multicopy B | 1.485 → 1.253 | 1.252 → 1.360 |
+| Kew 4757 | 0.725 → 0.629 | 0.640 → 0.681 |
+| Multicopy A | 1.466 → 1.164 | 1.276 → 1.377 |
+| Kew TL17 | 0.699 → 0.548 | 0.607 → 0.588 |
+| Multicopy B, 600-second endpoint | 1.469 → 1.241 | 1.245 → 1.334 |
+
+The widest tested threshold had the lowest observed CPU on all five fitted Apple states. It increased CPU on four of five GNU states. The GNU whole-search study completed 24/24 inferences, including 18 fixed-ceiling runs with identical models, trees, scores and work. At 120 search CPU seconds the candidate's endpoint differences were −3.33 joint log units on B, −0.05 sequence log units on Kew 4757 and −6.03 on TL17. Every final sequence likelihood passed independent aioi and IQ-TREE checks. The new Apple-only prototype preprocesses to the always-on implementation on the tested AppleClang 21 Release target and to its parent on GCC 13 AArch64. Its macOS reference-enabled build passed 107/107 CTests. Ordinary calibration of this guarded executable is a separate study. [All thresholds, 24 GNU fits, external replays, build comparisons and standing inventories](fixed-model-projection-selectivity.json.gz)
