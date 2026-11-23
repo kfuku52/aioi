@@ -30,3 +30,14 @@ The score change is the joint objective on A and the sequence log likelihood on 
 | Kew 4757 GTR+R4 | 120 | +1,589.18 | 0 → 0 | — → — | 120.66 → 120.65 | 120.03 / 0.88 |
 
 All 28 search processes returned independently verified partial fits at their respective ceilings, with zero failures or wall timeouts. All 40 direct kernel processes completed and matched their paired traces byte for byte, including repeated/zero rates, topology and taxon-label changes, model replacement and an independent terminal scorer. The exact study build passed 107/107 CTests and all five methods completed 112/112 inputs on the standing suite. These results cover the macOS prototype. A separate GNU/Linux component trial retained 25 successful direct probes before a parent process was killed. Its independent retry uses the original memory ceiling. [Commands, kernel source and patch, all per-arm measurements, historical targets and five-method inventory](dna-projection.json.gz)
+
+## GNU/Linux component replication
+
+Under GCC 13 on AArch64 Linux, the cached DNA projection reproduced all 40 registered branch-edit traces. Each comparison matched the trace digest and the independently evaluated endpoint. Six 10,000-tip GTR+R4 conditions used 1.17–1.36 times less kernel CPU per trace (parent CPU divided by candidate CPU). The LG+R4 control ratio was 1.009. The first attempt completed 25 direct measurements before a Kew 4471 parent process received signal 9. The original attempt lacked cgroup OOM counters. The retry revalidated the 25 completed records and ran the remaining 15 at the same 5,000 MiB limit. Three targeted correctness tests passed.
+
+| Ordinary one-worker fit | Evaluations allowed | Mean process CPU s, parent → candidate | Mean wall s, parent → candidate | Maximum peak GiB, parent → candidate | Objective in both arms | RF in both arms |
+|---|---:|---:|---:|---:|---:|---:|
+| Kew locus 4757, GTR+R4 sequence only | 100,000 | 15.62 → 13.61 (−12.8%) | 15.64 → 13.64 | 1.100 → 1.102 | −788,157.73049 | 0 to input |
+| Multicopy A, GTR+R4 with DTL | 180,000 | 78.88 → 76.07 (−3.6%) | 78.92 → 76.10 | 1.550 → 1.549 | −2,917,357.20479 | 106 to truth |
+
+All eight order-reversed CLI runs returned verified partial fits at the requested evaluation ceiling. For each family, model, full tree with lengths, diagnostics, scores and all logical counters were identical across the four processes. This component experiment used its own frozen parent and a two-CPU container quota. The whole-process percentages above apply to that pair of executables. [Commands, binary hashes, budgets, first interruption and full recovery records](dna-projection-gnu-component.json.gz)
