@@ -240,3 +240,16 @@ The two longer IQ-TREE fixed-topology refits on the saved Kew 4757 GTR+R4 and TL
 ## Retaining a productive FreeRate search direction
 
 On eight held-out 10,000-tip states we compared four rules for a second or third batch of five likelihood evaluations. At a ceiling of 15, continuing a productive direction and profiling weights only on a final rate batch improved the displaced-clade GTR fit by 164.79, versus 157.76 under the earlier adaptive rule. On independent C protein the gains were 697.69 versus 674.47. On C DNA they were 1,419.60 versus 1,665.43. Always switching to a joint rate/weight direction reached 914.46 on B protein, compared with 589.07 under either adaptive rule. Each score is relative to its own fixed native state. Two independent engines verified all 64 fits (eight states, two ceilings and four rules). The archive includes the 56 fits first available and the eight completed when the historical C DNA input became available. [Models, direction histories, timing, initial states and likelihood checks](retained-r4-complete.json.gz)
+
+## FreeRate update after the spread screen at exactly 478,946 evaluations
+
+On 10,000-tip B LG+R4/DTL, each arm returned the same branch lengths and topology (identical Newick hash, RF 66). Each active arm entered the model step at evaluation 478,932 and joint score −1,311,512.64. Taking two five-evaluation interpolated steps lifted the final joint score by 2,060.98 over ordinary fitting at the same total evaluation count.
+
+| First model update | Final joint log L | First accepted SPR, CPU s | Whole CPU s | Wall s | Peak GiB |
+|---|---:|---:|---:|---:|---:|
+| Ordinary model fitting | −1,311,500.87 | 116.16 | 156.23 | 761.68 | 2.10 |
+| Five evaluations, rates only | −1,310,560.32 | 106.29 | 146.98 | 795.57 | 1.73 |
+| Five evaluations, interpolation | −1,310,538.82 | 106.22 | 147.53 | 830.35 | 2.00 |
+| Ten evaluations, interpolation | −1,309,439.89 | 104.21 | 146.50 | 757.66 | 1.94 |
+
+Each arm has one timing observation on shared hardware. First-SPR time varied before the model update. Every arm stopped at the common evaluation ceiling, passed native joint verification and passed separate native and IQ-TREE sequence scoring. These are the first four of 20 registered matched-work fits. [Exact budgets, tree hashes, model-step trajectories and output inventories](postgrid-first-matched.json.gz)

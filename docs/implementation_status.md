@@ -1,3 +1,7 @@
+## November 23 — Higher protein score at identical work and tree
+
+On 10,000-tip multicopy B LG+R4/DTL, two interpolated FreeRate steps after the spread screen raised the final joint score by 2,060.98 at exactly 478,946 evaluations. All four arms returned an identical tree including branch lengths and passed native joint and independent native/IQ sequence checks. This four-arm comparison is the first of the enrolled matched-work conditions. [Matched evaluation counts, scores, time and memory](validation/r4-score-trajectories-20261123/model-refit-crossover.md#freerate-update-after-the-spread-screen-at-exactly-478946-evaluations)
+
 ## November 23 — Sampled versus full GTR directions
 
 On eleven fixed 10,000-tip states, quarter-site gradients followed by full-data line trials reduced aggregate fitting CPU from 13.56 to 11.36–11.54 seconds. Both seeds lost likelihood gain on eight states, gained on two and tied on one. On held-out Kew 4471 DNA the full and two quarter fits gained 4,230.38, 4,372.92 and 4,246.69 sequence units. All 48 fits passed independent scoring. [GTR slopes, complete-data trial scores and resources](validation/r4-score-trajectories-20261123/gtr-start-default.md#estimating-a-gtr-direction-from-a-subset-of-sites)
