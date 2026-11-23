@@ -1,3 +1,7 @@
+## November 23 — IQ-TREE refits on 10,000-tip GeneRax and aioi topologies
+
+Six IQ-TREE fits compared two frozen GTR+R4 topologies on the balanced 10,000-tip simulation. The experimental 300-CPU-second aioi tree exceeded the GeneRax radius-3 checkpoint by 1,326.01 sequence units after model-only fitting, and by 1,293.06 or 1,293.04 after joint model and branch fitting from the two specified initial branch vectors. All returned splits matched their submitted topology and the two fixed-state scorers agreed within 0.00005. [Fitting modes, timing and all returned branch vectors](validation/r4-score-trajectories-20261123/generax-checkpoints.md#refitting-both-topologies-with-iq-tree)
+
 ## November 23 — Complete calibration of the adopted 10,000-tip DNA branch cache
 
 All 18 registered inferences reached their budget with verified output. On B GTR+R4/DTL with one worker, 831dae40 reached the historical 899a80c8 joint score after 34.77 of 120 search CPU seconds, and finished 34,786.06 units higher at RF 66 versus 120. Relative to its immediate code predecessor it gained 2,424.06 sequence units at the same RF. On multicopy A at a fixed 554,103 evaluations the same result used 200.83 versus 211.51 whole-process CPU seconds. The four-worker matched-work LG control retained its previous score and timing. [Complete calibration, timing and native/IQ-TREE verification](validation/r4-score-trajectories-20261123/dna-projection.md#complete-calibration-of-the-adopted-dna-branch-cache)
