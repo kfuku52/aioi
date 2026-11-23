@@ -1,3 +1,7 @@
+## November 23 — Repeated cut sets in early SPR candidate generation
+
+Reusing exact nearest-outside-tip searches on 10,000-tip alignments gave identical candidate order, stem lengths and deterministic moves in all ten benchmark conditions. Proposal-generation CPU over five inputs per alphabet fell 4.08 → 0.82 seconds for DNA and 1.45 → 0.41 for proteins. These figures measure the proposal stage of the experimental early search. [All 34 processes and the scope of the comparison](validation/r4-score-trajectories-20261123/independent-multicopy.md#reusing-nearest-tip-distances-as-the-topology-changes)
+
 ## November 23 — Recipient-only FreeRate initialization at 10,000 tips
 
 Four proposals from a gene family's own tree and alignment improved full-data fixed-tree scores on six of six proteins and three of six DNA alignments. On multicopy C the gains over its incumbent were 16,451.86 for GTR+R4 and 14,164.96 for LG+R4. Empirical Kew4471 gained 2,879.67 and 71.37, respectively. Constructing the proposals took 0.008–0.061 CPU seconds. Separate native and IQ-TREE runs verified all 60 fixed model/recipient scores. [All six recipients, comparisons to external models and full costs](validation/r4-score-trajectories-20261123/model-refit-crossover.md#initializing-four-rates-from-the-recipients-own-tree-and-alignment)

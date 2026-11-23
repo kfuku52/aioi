@@ -209,3 +209,24 @@ On simulated family C with 10,000 gene tips in 1,000 species, allowing another e
 RF is the unrooted Robinson–Foulds distance to the generating tree. On the correct starting topology both models retained every split. At 120 search CPU seconds on the three-displacement protein start, the paced schedule gained 10,473.98 joint units over the three-group method at the same RF of 16. This was one time-limited run per arm on a shared Apple arm64 host. CPU limits allow different amounts of branch and model work, and setup and final verification add to whole-process time.
 
 At the snapshot, five of thirteen five-arm comparisons had completed. Of 65 enrolled endpoints, 30 had verified native reconciliation and separate native and IQ-TREE fixed-state sequence scores. One more had a process receipt awaiting checks and 34 had no completed receipt. Two historical timings were reused with matching commands and inventories. The study binary passed 107 CTests and the 560-run common five-method suite. Its early groups ran on the experimental optimizer. The production integration and empirical comparisons were still in progress. [All conditions, target crossing times, score components, execution records and inputs](early-spr-challenges.json.gz)
+
+## Reusing nearest-tip distances as the topology changes
+
+For a given set of tips cut from the tree, the nearest alignment tip outside the cut depends only on those tips' sequences, observation masks and site weights. The early SPR prototype can therefore reuse the previously computed nearest tip and distance when the same set of tip labels occurs again. It recalculates the current attachment edges, clade height, stem length and validity on the current tree. Each search keeps up to 128 entries during its early phase.
+
+A proposal-generator benchmark applied deterministic legal moves over eight successive rounds per input. The old implementation, a fresh uncached build, and the cached build generated identical ordered proposals, stem lengths and chosen moves on all ten inputs. The cut selection was exercised on changing trees. The benchmark did not evaluate likelihoods or select a move by its likelihood. Multiple positions in the execution order repeated the cached arm on C12, C6, K and TL.
+
+| Input | Alignment model | Proposals | Applied moves | Cache hits / queries | Generator CPU before → after (s) | Whole process CPU before → after (s) |
+|---|---|---:|---:|---:|---:|---:|
+| C12 | GTR+R4 | 106 | 8 | 65/80 | 0.687 → 0.207 | 0.92 → 0.48 |
+| K | GTR+R4 | 106 | 8 | 66/80 | 0.508 → 0.138 | 0.68 → 0.32 |
+| C0 | GTR+R4 | 56 | 5 | 70/80 | 0.684 → 0.113 | 0.90 → 0.32 |
+| 4471 | GTR+R4 | 111 | 8 | 67/80 | 1.519 → 0.224 | 1.89 → 0.56 |
+| B | GTR+R4 | 71 | 8 | 67/80 | 0.686 → 0.138 | 0.90 → 0.36 |
+| C6 | LG+R4 | 93 | 8 | 66/80 | 0.228 → 0.065 | 0.36 → 0.19 |
+| TL | LG+R4 | 111 | 8 | 67/80 | 0.157 → 0.061 | 0.25 → 0.15 |
+| C0 | LG+R4 | 75 | 8 | 70/80 | 0.294 → 0.061 | 0.44 → 0.20 |
+| 4471 | LG+R4 | 110 | 8 | 66/80 | 0.543 → 0.163 | 0.73 → 0.41 |
+| B | LG+R4 | 90 | 8 | 68/80 | 0.230 → 0.060 | 0.34 → 0.17 |
+
+Across the five DNA inputs, generating the proposals took 4.08 → 0.82 CPU seconds (4.98-fold). Across five protein inputs it took 1.45 → 0.41 seconds (3.53-fold). Whole-process times including input and limb preparation fell by 2.61-fold and 1.88-fold, respectively. The cached column averages the repetitions available for that input. All 34 processes returned and the ten complete comparisons covered both simulated and empirical alignments. Normal search at a shared CPU or evaluation limit has a separate protocol because likelihood pruning, reconciliation and branch optimization add costs. [Complete proposal traces, input identities and resource records](nearest-cut-cache.json.gz)
