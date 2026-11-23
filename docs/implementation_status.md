@@ -1,3 +1,7 @@
+## November 23 — Separating the GTR and FreeRate effects on family C
+
+At 120 search CPU seconds, three early SPR moves recovered a closer DNA tree (RF 16 versus 76) but finished 501.39 joint units below the adaptive model schedule. Using the adaptive run's GTR frequencies and exchangeabilities on the early tree, with its own lengths and mixture, gained 1,287.34 sequence units. Replacing its mixture alone lost 47,379.01. Both inference results and all eight crossed states passed native and IQ-TREE fixed-tree checks. [Parameter combinations and original scores](validation/r4-score-trajectories-20261123/independent-multicopy.md#gtr-exchangeabilities-frequencies-and-freerate-on-family-c)
+
 ## November 23 — Locally refitting the protein edges that differ
 
 After fitting the 44 topology-specific lengths on each family-C tree, the early topology retained gains of 279.89–918.77 sequence log units across four combinations of shared lengths and mixture. All 24 intermediate states from eight forward-order fits passed independent score checks. [Fixed shared edges, local cost and external replays](validation/r4-score-trajectories-20261123/independent-multicopy.md#fitting-the-44-topology-specific-lengths)

@@ -141,3 +141,20 @@ When fewer independent groups remained, file parsing and subtree identification 
 After three passes of length optimization on the 44 internal edges unique to each tree, the early protein topology continued to win all four comparisons. With production lengths on the 19,953 shared edges its gain was 325.28 log units under the production mixture and 279.89 under the early mixture. With early-fit lengths on shared edges the gains were 918.77 and 890.68. The four pre-optimization contrasts were 326.08, 283.03, 908.74 and 882.01, respectively.
 
 Both trees started at length 0.1 on their unique edges. Each trial used the exact edge likelihood, and each accepted coordinate was checked with a full-tree likelihood evaluation. Three passes through the 44 edges took 0.59–0.66 fitting CPU seconds per state, excluding alignment preparation and external checks. All 24 intermediate trees from the eight forward-order fits passed native and IQ-TREE rescoring, and all their shared lengths and all splits were checked. The full protocol also includes reverse order and DNA. [Per-pass updates, trial counts, CPU, input/output inventories and score replays](family-c-discordant-lengths.json.gz)
+
+## GTR exchangeabilities, frequencies and FreeRate on family C
+
+At 120 search CPU seconds the three-early-SPR schedule with a terminal rate step reached RF 16 on the known 10,000-tip DNA tree. The schedule with ordinary topology order and an adaptive terminal model update reached RF 76 and a **501.39-unit higher joint score**. See the fixed-state comparisons below. Each branch vector stayed attached to its fitted tree. The GTR block contains all stationary frequencies and exchangeabilities. Each FreeRate mixture contains all four rates and weights.
+
+| Tree and lengths | GTR block | FreeRate mixture | Joint log likelihood |
+|---|---|---|---:|
+| Adaptive | Adaptive | Adaptive | −2,913,029.17 |
+| Adaptive | Early | Adaptive | −2,914,050.50 |
+| Adaptive | Adaptive | Early | −2,976,720.90 |
+| Adaptive | Early | Early | −2,975,525.69 |
+| Early | Early | Early | −2,913,530.56 |
+| Early | Adaptive | Early | −2,912,243.22 |
+| Early | Early | Adaptive | −2,960,909.57 |
+| Early | Adaptive | Adaptive | −2,958,467.32 |
+
+On the early tree, retaining its lengths and FreeRate mixture and replacing only its GTR block gained **1,287.34 sequence units**, putting the resulting joint score 785.95 above the adaptive search endpoint. Replacing only its FreeRate mixture lost 47,379.01 units. The original DTL scores differed by 0.20 units. These eight cells show a large dependence between fitted lengths and mixture in this family. The favorable crossed GTR block required a separately completed fit. The two original inference endpoints and all eight crossed sequence scores passed native and IQ-TREE checks. The wider three-arm panel has 27 registered cells. [Original CLI and inputs, fixed-state scores, parameter blocks, conditional effects and engine receipts](family-c-dna-blocks-first-pair.json.gz)
