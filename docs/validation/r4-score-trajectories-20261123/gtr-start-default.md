@@ -179,3 +179,17 @@ On ten fixed 10,000-tip GTR+R4 states, both methods used the same starting score
 | Empirical TL17 | +0.00 | +0.00 |
 
 Nine states gained more with adaptive lengths and one tied within 0.000001 log units. On the early C tree this reduced the 1,431.52-unit deficit to the original production endpoint to 240.19 units, using an extra fixed-tree fit; production's own extra fit gained 1.42. Across the ten equally weighted states the sum of per-state mean fitting CPU was 12.01 seconds for preset lengths and 12.32 seconds for adaptive lengths. Whole-process CPU was 24.77 and 25.13 seconds, respectively. The ordinary-search experiment charges these proposals to the original search budget. [Step lengths, gains, all timings, full output inventories and independent checks](adaptive-gtr-lines.json.gz)
+
+## Estimating a GTR direction from a subset of sites
+
+We estimated all eight GTR-coordinate slopes and their covariance on a stratified half or quarter of the sites. Each of four trial step lengths and the final incumbent used full-alignment likelihood. The full algorithm needed 13 full traversals. Each sampled algorithm needed nine partial and five full traversals, including a separate full center. All 48 returned fits on 11 states passed independent native and IQ-TREE checks. The old and new full implementations reproduced the gains on all ten overlapping controls within 0.00001 log units.
+
+| Fixed GTR+R4 state | Full-site gain | Half | Quarter, seed 0 | Quarter, seed 1 |
+|---|---:|---:|---:|---:|
+| Independent C, three early SPR groups | 1,191.33 | 1,014.18 | 1,279.47 | 1,120.31 |
+| Held-out empirical Kew 4471 | 4,230.38 | 4,305.64 | 4,372.92 | 4,246.69 |
+| Kew 4757 | 225.82 | 224.53 | 200.02 | 200.29 |
+| B, original 120-second endpoint | 502.52 | 489.44 | 456.74 | 472.01 |
+| Kew 4757 after FreeRate fitting | 268.10 | 249.73 | 185.43 | 248.09 |
+
+Averaging repetitions within each state and summing across all eleven, the full, half, quarter-0 and quarter-1 methods used 13.56, 14.00, 11.54 and 11.36 fit CPU seconds. Whole-process CPU was 24.86, 25.23, 23.30 and 22.59 seconds respectively. Each quarter seed surpassed the full-direction update on two states, tied on one and fell short on eight. Halving the sites increased total time in this panel. Full-data adaptive GTR remains the ordinary-search comparator. [All eleven states, traced step lengths, selected coefficients, independent scores, time and RSS](gtr-sampled-forward.json.gz)

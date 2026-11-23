@@ -1,3 +1,7 @@
+## November 23 — Sampled versus full GTR directions
+
+On eleven fixed 10,000-tip states, quarter-site gradients followed by full-data line trials reduced aggregate fitting CPU from 13.56 to 11.36–11.54 seconds. Both seeds lost likelihood gain on eight states, gained on two and tied on one. On held-out Kew 4471 DNA the full and two quarter fits gained 4,230.38, 4,372.92 and 4,246.69 sequence units. All 48 fits passed independent scoring. [GTR slopes, complete-data trial scores and resources](validation/r4-score-trajectories-20261123/gtr-start-default.md#estimating-a-gtr-direction-from-a-subset-of-sites)
+
 ## November 23 — Complete 10,000-tip FreeRate site-subset comparisons
 
 At a ten-evaluation ceiling, using a quarter of the sites for the proposed FreeRate direction cut summed fit CPU from 44.67 to 34.19–34.68 seconds across eight states. Both seeds improved the full-alignment score over the full-site update on three of eight states and lost on five. Fitch-ordered strata recovered more of the independent C protein gain, while a deterministic diversity-center rule improved the Kew 4471 protein result. Independent native and IQ-TREE checks cover all 100 enrolled original conditions, 140 successful stratification fits and 64 direction-retention fits. [Per-input times, gains and failed-process denominators](validation/r4-score-trajectories-20261123/terminal-site-sampling.md#two-full-data-checks-after-estimating-a-freerate-step-on-fewer-sites)
