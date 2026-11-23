@@ -216,3 +216,17 @@ With the **same released executable**, these shorter 10,000-tip ordinary searche
 | Multicopy C short, GTR+R4 joint DTL | Apple | 86.90 | 69.05 | 1.26× |
 
 At capture, 25 of 32 registered runs had verified receipts, two had exited with signal 9 and five had no completed receipt. Every reported comparison passed both native and IQ-TREE fixed scoring. [Registered pairs, hash-verified outputs, resource use, timing phases and elapsed score trajectories](category-production-full-and-scaling.json.gz)
+
+### One, two and four workers in the same Apple release
+
+The same production executable ran each short 10,000-tip search sequentially at the registered worker counts. All twelve commands returned identical scientific results within each input, including tree bytes, model, scores and actual evaluations. Each distinct sequence state passed independent aioi and IQ-TREE scoring. Kew has two observations per count, TL17 and multicopy C have one. The physical host had concurrent workloads.
+
+| Condition | Elapsed s, 1 / 2 / 4 | Seconds to common terminal score, 1 / 2 / 4 | Four-worker speedup | Process CPU s, 1 / 2 / 4 |
+|---|---|---|---:|---|
+| Kew 4757 GTR+R4 sequence | 33.95 / 33.74 / 30.19 | 33.55 / 33.53 / 29.88 | 1.12× | 18.74 / 24.75 / 27.34 |
+| TL17 LG+R4 sequence | 221.37 / 136.06 / 82.88 | 220.72 / 134.64 / 82.03 | 2.67× | 131.43 / 131.48 / 130.97 |
+| Multicopy C GTR+R4 joint DTL | 60.43 / 59.46 / 54.37 | 45.28 / 42.94 / 42.88 | 1.11× | 56.75 / 59.67 / 69.36 |
+
+Four-worker parallel efficiencies were 28%, 67% and 28% respectively. The two-worker comparison shows that most of the protein speedup survived through four workers in this run. Earlier one-versus-four trials above measured different absolute elapsed times on the same shared host. [All twelve production measurements, fixed scores, worker counts, elapsed trajectories and memory](same-release-one-two-four.json.gz)
+
+The completed LG child-projection experiment verified all 54 registered processes. Full-length multicopy B measured 337.81 → 328.08 s, full empirical TL17 345.89 → 353.25 s, and the reverse-order short multicopy C pair 232.73 → 231.96 s. Repeat fixed-tree probes on both full protein inputs were slower on average. The mixed full-inference results leave the production kernel at `34ff7fdb`. [All completed projection trials, independently checked outputs and five-method verification](protein-projection-confirmation.json.gz)
