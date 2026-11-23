@@ -125,3 +125,19 @@ Each pair shows the stock optimizer followed by the prototype at the same evalua
 | Kew-after-R4 | +0.84 / +15.11 | +0.84 / +23.28 | +0.84 / +71.42 | 3.42 / 2.21 |
 
 The two registered numerical step sizes changed the joint gain by at most 1.34e-05 log units. All 49 successful fits were checked independently. IQ-TREE and aioi each replayed 38 distinct fitted states, with maximum absolute discrepancies of 0.000048 and 9.3e-10, respectively. The first stock driver rejected the fitted-start argument in 21 invocations. All 21 were rerun using the verified stock driver. This experiment measures a model update on fixed branches. Ordinary search also spends part of the same budget on branch lengths and topology. [Inputs, rejected invocations, corrected fits, source and all external scores](gtr-site-updates.json.gz)
+
+## Five longer searches at 300 or 600 CPU seconds
+
+The original GTR initialization study continued all three executables on five prespecified 10,000-tip conditions, one worker each. The two multicopy families have 1,000 species and use all-root DTL. Kew uses sequence likelihood. The two difference columns distinguish changes accumulated since 899a80c8 from the incremental contribution of the GTR starting proposal relative to its immediate parent, 62c1e090. These runs used the frozen GTR study executable. Later branch-kernel changes have separate benchmarks.
+
+| Data and model | Search CPU ceiling s | Δ log score vs 899 | Δ vs immediate parent | RF, 899 → candidate | First recorded CPU s reaching 899 | Candidate whole CPU s | Candidate peak GiB |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Multicopy A GTR | 600 | +11,545.44 | +0.44 | 106 → 68 | 65.74 | 628.3 | 1.67 |
+| Multicopy B GTR | 600 | +12,191.70 | −2.62 | 120 → 68 | 71.26 | 629.8 | 1.58 |
+| Kew 4757 GTR | 600 | +47.70 | +8.46 | 0 → 8 | 247.70 | 601.0 | 1.28 |
+| Kew TL17 GTR | 300 | +375.95 | +8.36 | 0 → 2 | 114.88 | 300.9 | 1.08 |
+| Multicopy A LG | 300 | +10,641.67 | 0.00 | 106 → 66 | 100.19 | 330.3 | 2.10 |
+
+For the simulated families, RF measures distance to truth. For the empirical loci, it measures displacement from the supplied tree. The candidate and immediate parent had the same RF to the reference in all five conditions. In these runs the GTR starting proposal's terminal score advantage on the multicopy families was much smaller than the early 120-second advantage previously observed; those earlier comparisons used four workers. All 15 runs exhausted their common search CPU ceilings and passed final verification. None failed or timed out. Dates span November 23 in Japan, and wall times in the archive reflect the shared host.
+
+We separately evaluated all 45 combinations of returned models and trees including their branches in both aioi and IQ-TREE. The maximum between-engine discrepancy was 0.000050 log units. Twenty additional parent/candidate combinations tested a common branch multiplier. The 6–8 evaluation search agreed within 0.000001 log units with the 41–54 evaluation reference on all 20 states. Both choices for each state were independently rescored in both engines. These are fixed-topology diagnostics of the reported endpoints. [All fits, time-to-target snapshots, crossover scores, scale profiles and output inventories](long-warm-starts.json.gz)

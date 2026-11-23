@@ -1,3 +1,7 @@
+## November 23 — Longer search budgets on multicopy and empirical 10,000-tip families
+
+The frozen GTR initialization build reached the historical 899a80c8 600-second joint score in 65.74 search CPU seconds on multicopy A and 71.26 on B. At 600 seconds its incremental changes relative to the immediate parent were +0.44 and −2.62. The 300-second LG control matched its immediate parent. All 15 prespecified fits completed with recorded budget exhaustion. All 45 tree/model combinations and both selected scales for 20 additional comparisons passed independent aioi and IQ-TREE checks. [Five longer searches with per-family limits, RF, resources and score attribution](validation/r4-score-trajectories-20261123/gtr-start-default.md#five-longer-searches-at-300-or-600-cpu-seconds)
+
 ## November 23 — Early FreeRate timing on two empirical loci and multicopy DNA and protein
 
 At 120 search CPU seconds, moving the rate-only model update ahead of both branch sweeps improved Kew 4757 GTR by 2,218.21 and TL17 LG by 485.54, but lowered multicopy B GTR and LG joint scores by 39,131.71 and 17,767.96. Moving it between sweeps produced +2,760.41, +480.10, −3,449.29 and +622.08 respectively. All 24 terminal states passed independent native and IQ-TREE replays. The four-worker B comparisons all finished at RF 66 to truth. [All six schedules, scores, resources and historical targets](validation/r4-score-trajectories-20261123/free-rate-stencil.md#timing-an-early-freerate-step-across-four-10000-tip-conditions)
