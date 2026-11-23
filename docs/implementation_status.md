@@ -1,3 +1,7 @@
+## November 23 — Source of the early rate-step loss on 10,000-tip multicopy B DNA
+
+Under the 120-second, four-worker GTR+R4/DTL schedule all six unrooted topologies on B matched. After adjusting the common branch scale on both returned trees, the fitted early FreeRate mixture accounted for losses of 39,576.83 and 39,471.54 sequence log units. The GTR nucleotide blocks accounted for 26.14 and 26.02. Every returned and crossed state passed native and IQ-TREE checks. Results are scoped to these fitted models, family and budget. [Reciprocal branch/model swaps, conditional contributions and all tested scales](validation/r4-score-trajectories-20261123/free-rate-stencil.md#why-the-early-rate-step-lost-39132-joint-units-on-multicopy-b-dna)
+
 ## November 23 — Platform-specific eligibility for fixed-tree pattern reuse
 
 Across 104 direct checks of fixed-model child-class projection, a ratio of 1.5 gave the lowest kernel CPU on all five fitted AppleClang GTR+R4 states. It slowed four of five under GCC. All 24 GNU ordinary fits passed independent native and IQ-TREE replays, including exact agreement within every fixed-work group. An AppleClang-only candidate passed 107/107 reference-enabled tests. Both the always-on study and the adaptive terminal-model study completed 560/560 fresh standing fits with zero scientific differences. [Thresholds, GNU whole-search results, guarded build and method inventories](validation/r4-score-trajectories-20261123/dna-projection.md#how-many-child-pattern-classes-justify-reuse)
