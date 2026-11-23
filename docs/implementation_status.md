@@ -1,3 +1,7 @@
+## November 23 — 10,000-tip protein checkpoint has the same topology
+
+The experimental 300-search-CPU-second LG+R4 joint fit and IQ-TREE 3.1.4 iteration-10 checkpoint share all unrooted splits on 10,000 tips. Crossing their states attributed +4,184.92 to +4,184.96 sequence log units to the aioi FreeRate coefficients and −2.12 to −2.16 to its branches. The endpoint gain is +4,182.80 against the replayed external checkpoint. Both independent engines scored all four states. IQ-TREE's default search was ongoing. [Comparison and replays](validation/r4-score-trajectories-20261123/iqtree-default-checkpoints.md)
+
 ## November 23 — 10,000-tip GTR+R4 against the running IQ-TREE default
 
 On 768 sites from 10,000 tips in 1,000 species, the registered 300-search-CPU-second aioi joint DTL fit scored 1,693.53 higher in sequence log likelihood than the IQ-TREE 3.1.4 iteration-3 checkpoint. Crossing their returned states, the tree plus its branch lengths accounted for 628.85 and the model coefficients for 1,064.68–1,064.69. The four crossed scores agreed between independent engines within 0.000049. The external search was unfinished. [Trees, experimental design, input precision and archived replays](validation/r4-score-trajectories-20261123/iqtree-default-checkpoints.md)
