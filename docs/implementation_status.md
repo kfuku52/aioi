@@ -1,3 +1,7 @@
+## November 23 — Reusing identical internal reconciliation solves on 10,000 tips
+
+A four-worker candidate reduced physical dense solves on B LG+R4/DTL from 10,999 to 7,872. One complete 481,325-evaluation search used 523.19 versus 499.18 whole CPU seconds with the same tree, rates and score. On A GTR+R4/DTL the corresponding 554,103-evaluation pair took 216.92 and 214.18 seconds. All 26 returned endpoints passed independent score checks. Both 10,000-tip positive-X DTLX arms timed out at one hour. [Full controls, single-thread result and accounting](validation/r4-score-trajectories-20261123/leaf-columns.md#sharing-identical-internal-reconciliation-solves)
+
 ## November 23 — Selecting a FreeRate step at a ten-evaluation limit
 
 On 12 fixed 10,000-tip states, interpolating the second rate update beat the best of three preset schedules ten times and tied twice. Giving the fits fifteen trials produced eight wins, two ties and two losses. At the ten-trial limit the interpolated and joint controls used the same 120 total evaluations and 63.96 versus 63.94 fitting CPU seconds. All 135 experimental and boundary fits passed independent score checks. [Per-state gains, actual expenditures and receipts](validation/r4-score-trajectories-20261123/model-refit-crossover.md#choosing-the-length-of-a-freerate-update-on-a-fixed-tree)
