@@ -41,3 +41,23 @@ The checkout Release executable passed all 97 tests with the mathematical refere
 | Kew 4757 | LG+R4 / sequence only | 1 | 300 | 4.61 | 14.08 | 2.77 | 0 | 0 |
 
 The common five-method comparison ran all 560 executions afresh at a 60-second wall ceiling per fit. All 112 inputs succeeded for each method. Tree digests, objectives, accuracy metrics, fitted parameters and counted evaluations matched the preceding suite across all rows. Tests ran on a shared Apple M2 Max under concurrent campaign load. The fixed-work parent comparisons above measure the cost of the verifier change. [Actual Release checks, smoke inputs and outputs, and five-method audit](leaf-checkout.json.gz)
+
+## GNU/Linux replication on multicopy family B
+
+Both binaries were built with GCC 13 on AArch64 and run serially in a four-CPU container with 6,500 MiB of memory. All 22 processes returned verified budget-limited results. At fixed work all nine pairs agreed on their scientific results. Each pair used one run per arm. Wall and process CPU give different measures of the benefit under four workers.
+
+| Family | Model | Limit | Workers | CPU seconds, parent / new | Wall seconds, parent / new | Δ objective | RF, parent / new |
+|---|---|---:|---:|---:|---:|---:|---:|
+| B | GTR+R4 | 2 evaluations | 1 | 64.44 / 55.41 | 64.48 / 55.47 | +0.00 | 120 / 120 |
+| B | GTR+R4 | 2 evaluations | 4 | 65.46 / 57.58 | 25.91 / 24.35 | +0.00 | 120 / 120 |
+| B | LG+R4 | 1,000 evaluations | 4 | 69.25 / 60.22 | 29.47 / 26.91 | +0.00 | 120 / 120 |
+| B | LG+R4 | 1,000 evaluations | 1 | 67.02 / 60.03 | 67.08 / 60.12 | +0.00 | 120 / 120 |
+| B | GTR+R4 | 561,506 evaluations | 1 | 228.10 / 220.04 | 228.20 / 220.11 | +0.00 | 66 / 66 |
+| B | GTR+R4 | 561,506 evaluations | 4 | 235.25 / 221.13 | 185.54 / 178.72 | +0.00 | 66 / 66 |
+| B | LG+R4 | 481,325 evaluations | 4 | 638.65 / 629.82 | 590.73 / 588.49 | +0.00 | 66 / 66 |
+| B | LG+R4 | 481,325 evaluations | 1 | 663.59 / 633.24 | 663.76 / 633.31 | +0.00 | 66 / 66 |
+| Kew 4757 | LG+R4 | 1 evaluations | 4 | 4.42 / 4.73 | 4.46 / 4.82 | +0.00 | 0 / 0 |
+| B | LG+R4 | 15 CPU s | 4 | 78.73 / 68.27 | 38.01 / 35.23 | -63.19 | 120 / 120 |
+| B | GTR+R4 | 120 CPU s | 4 | 199.10 / 189.61 | 150.39 / 147.74 | +0.00 | 66 / 66 |
+
+At the longer fixed-work limits, four-worker process CPU fell by 6.0% for GTR and 1.4% for LG. The single-copy control performed no dense reconciliation solves and took 0.30 more process CPU seconds. At the 15-CPU-second search limit for LG, the new endpoint was 63.19 joint log units lower with the same RF. At 120 CPU seconds for GTR, both reached the same objective. [Container settings, source hashes, tests, 22 runs and equal-score crossings](gnu-leaf-checkout.json.gz)
