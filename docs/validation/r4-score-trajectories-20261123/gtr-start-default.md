@@ -141,3 +141,22 @@ The original GTR initialization study continued all three executables on five pr
 For the simulated families, RF measures distance to truth. For the empirical loci, it measures displacement from the supplied tree. The candidate and immediate parent had the same RF to the reference in all five conditions. In these runs the GTR starting proposal's terminal score advantage on the multicopy families was much smaller than the early 120-second advantage previously observed; those earlier comparisons used four workers. All 15 runs exhausted their common search CPU ceilings and passed final verification. None failed or timed out. Dates span November 23 in Japan, and wall times in the archive reflect the shared host.
 
 We separately evaluated all 45 combinations of returned models and trees including their branches in both aioi and IQ-TREE. The maximum between-engine discrepancy was 0.000050 log units. Twenty additional parent/candidate combinations tested a common branch multiplier. The 6–8 evaluation search agreed within 0.000001 log units with the 41–54 evaluation reference on all 20 states. Both choices for each state were independently rescored in both engines. These are fixed-topology diagnostics of the reported endpoints. [All fits, time-to-target snapshots, crossover scores, scale profiles and output inventories](long-warm-starts.json.gz)
+
+## Estimating the GTR update in 13 likelihood evaluations
+
+A forward finite difference reuses the current site-pattern likelihoods when estimating the eight GTR coordinate derivatives. One center, eight perturbations and four scored proposals require 13 likelihood evaluations. The centered-difference method used 21. Both used the same regularized score outer product, a common four-point line search and the tree's own fitted lengths and FreeRate mixture. Their gains differed by at most 0.0182 log units on ten fixed states, including empirical loci, independent multicopy families, and near-stationary controls.
+
+| Fixed state | Stock gain, 13 evaluations | Forward gain, 13 | Centered gain, 21 | Forward / centered fit CPU s |
+|---|---:|---:|---:|---:|
+| C, early three SPR moves | +3.83 | +653.01 | +652.99 | 1.52 / 2.46 |
+| C, adaptive/default | +1.14 | +292.93 | +292.92 | 1.55 / 2.48 |
+| C, production | +0.05 | +1.37 | +1.37 | 1.51 / 2.40 |
+| Multicopy A | +0.51 | +350.85 | +350.86 | 1.61 / 2.52 |
+| Multicopy B | +2.61 | +448.14 | +448.14 | 1.53 / 2.49 |
+| B, after 600 search CPU s | +0.09 | +0.91 | +0.91 | 1.55 / 2.71 |
+| Kew 4757 | +0.57 | +59.81 | +59.81 | 0.74 / 1.19 |
+| Kew 4757, after a FreeRate step | +0.84 | +71.42 | +71.42 | 0.81 / 1.26 |
+| Kew 4757, IQ-TREE model start | +0.003 | +0.005 | +0.005 | 0.85 / 1.32 |
+| TL17 | +0.00 | +0.00 | +0.00 | 0.77 / 1.14 |
+
+Giving each state equal weight, the sum of per-state mean fitting CPU fell from 19.98 to 12.44 seconds (37.7%). Including input, setup and independent native verification, process CPU fell from 33.36 to 25.71 seconds (22.9%). The corresponding elapsed times were 164.32 and 119.09 seconds on the shared host. Mean peak RSS across the ten states was 1.76 GiB for centered and 1.78 GiB for forward. On early C a ten-evaluation forward update with just one scored proposal gained 353.68 sequence units. All 64 recorded fits passed native and IQ-TREE scoring checks. One earlier successful probe had its stdout discarded by the timing driver and was repeated to capture the score and gradient. These costs apply to fitting the substitution block on fixed branches. [All 64 fits, measured CPU and memory, full model states and independent score receipts](forward-gtr-fits.json.gz)

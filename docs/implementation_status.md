@@ -1,3 +1,7 @@
+## November 23 — A faster recipient-only GTR update on ten 10,000-tip states
+
+The 13-evaluation forward-difference update recovered the 21-evaluation centered update's gain within 0.0182 log units on all ten fixed states. Fitting CPU fell 37.7% and whole-process CPU fell 22.9%. On the early family-C tree it gained 653.01 sequence units at fixed lengths and mixture, compared with 3.83 for 13 ordinary coordinate evaluations. All 64 fits passed independent checks. The separate full crossover found another 1,734.15 units on that tree with the GTR block from a second completed search. [Per-state fits and resources](validation/r4-score-trajectories-20261123/gtr-start-default.md#estimating-the-gtr-update-in-13-likelihood-evaluations) · [All 27 crossed states](validation/r4-score-trajectories-20261123/family-c-dna-blocks-all.json.gz)
+
 ## November 23 — Complete 20-run AppleClang qualification
 
 At fixed work the DNA projection preserved all 16 fitted states. Mean CPU was 200.15 versus 179.54 seconds on A and 112.57 versus 113.00 seconds on Kew 4757. At 120 search CPU seconds it gained 2,440.16 joint units on B GTR and lost 43.74 sequence units on Kew. The formatted checkout compiled to exactly the same likelihood object as the calibrated candidate. [All 20 fits, per-input timing and checks](validation/r4-score-trajectories-20261123/dna-projection.md#completed-calibration-of-the-appleclang-gated-dna-projection)
