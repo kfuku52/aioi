@@ -61,3 +61,35 @@ All 54 separately budgeted native refits completed on six 10,000-tip starting st
 On B LG, the rates-only three-move tree remained ahead in directly verified joint log likelihood by 168.46 at cap 10 and by the same amount at cap 20. The margin at cap 5 was 1,225.63. Between caps 5 and 10 the two-move tree recovered more, and neither improved further at cap 20. The 10-evaluation rate-only kernels used 10.34 and 10.29 CPU seconds. On multicopy A GTR, rates alone stopped after five evaluations with zero gain. Following the first rate step with joint rate and weight proposals gained 709.37 at cap 20. The different endpoint responses support testing the choice within the ordinary inference budget.
 
 All 54 fits had independent aioi and IQ-TREE fixed-state scores, including 39 fresh pairs and 15 exact-state replay reuses. Fourteen fixed-DTL evaluations validated the B crossover and the rates-only joint scores at all three caps. These measurements add model-fitting work to previously emitted trees. [Complete 54 fits, kernel and whole-process resources, joint scores and verified replays](post-graft-rates.json.gz)
+
+## Reserving part of the ordinary inference budget
+
+On multicopy family B (10,000 protein sequences, 1,000 species, LG+R4 and DTL), setting aside the last ten seconds of a 120-search-CPU-second allowance for a rate update improved the returned joint log likelihood by **1,559.57**. This is the first of eleven registered four-arm comparisons. All four processes used one worker and the same experimental three-early-SPR search. All accepted three SPR moves, returned RF 8 to the generating tree and had the same reconciliation score. Native and IQ-TREE fixed-state evaluations independently checked the returned sequence scores. The native final verification also checked each joint score.
+
+| Use of the final allowance | Returned joint log L | Search CPU s | Whole-process CPU s | Wall s | Peak GiB |
+|---|---:|---:|---:|---:|---:|
+| Continue ordinary search | −1,309,358.14 | 120.75 | 151.33 | 519.45 | 3.66 |
+| Stop after the shortened search | −1,310,052.47 | 110.52 | 141.04 | 479.76 | 2.10 |
+| Up to five coordinate evaluations | −1,310,052.47 | 114.30 | 146.10 | 566.57 | 2.10 |
+| Up to five category-rate evaluations | −1,307,798.58 | 115.80 | 147.20 | 487.91 | 3.68 |
+
+Stopping early alone cost 694.32 joint log units. The rate step improved its own incumbent by 2,253.89 units in 5.34 search CPU seconds and five charged evaluations. The ordinary arm first changed topology at 4.69 CPU seconds and the rate arm at 5.28. Both passed the historical 120-second baseline score before the final update. A CPU ceiling permits different evaluation totals and model states at the cutoff. Wall times reflect shared-machine load.
+
+These four fits all emitted verified budget-exhausted results. The other 40 registered executions are outside this first-group snapshot. The frozen CLI passed 107/107 CTests and returned verified scientific output in 18/18 small budget and option controls. An earlier build omitted the reserve when sequence seeding was enabled; its ten original records are included. The first standing-suite attempt for the corrected experimental CLI encountered a busy cache writer before any rows ran. Its five-method results are pending. The production DNA-cache validation has its own completed five-method comparison.
+
+## Choosing when to refine FreeRate weights
+
+At fixed effective rates, adjusting four category weights while preserving their sum and weighted mean lets the optimizer reuse the category likelihoods. We tested profiling the weights at the starting model and at candidate rates, retaining one charged full-tree evaluation to verify the best profiled proposal. The six starting states include two protein estimates from the same simulated family B. These tests use additional evaluations on saved branches.
+
+| Starting state | Rates only, gain at cap 5 | Rates with weight profiling, gain at cap 5 | Extra log L | Kernel CPU s, rates → profiled |
+|---|---:|---:|---:|---:|
+| B LG, three early moves | +2,261.85 | +2,263.33 | +1.49 | 5.51 → 5.37 |
+| B LG, two early moves | +557.70 | +559.18 | +1.47 | 5.69 → 5.90 |
+| Kew 4757 GTR | +2,336.86 | +2,351.74 | +14.88 | 0.58 → 0.56 |
+| Kew TL17 LG | +493.06 | +499.98 | +6.93 | 2.86 → 2.84 |
+| B GTR, 600-second incumbent | 0.00 | 0.00 | 0.00 | 0.84 → 0.72 |
+| A GTR, 120-second incumbent | 0.00 | +10.09 | +10.09 | 0.90 → 0.86 |
+
+Profiling improved five of six states at cap 5. It lost to ordinary rate steps on three of six at cap 2 and four of six at cap 10. At cap 2 on Kew 4757 it gained 71.67 versus 2,291.75 for rates only. At cap 10 on the two-move B tree it gained 704.89 versus 1,873.95. Reserving one traversal to confirm weights can displace a productive rate proposal. A final full five-slot batch and a fallback after rates stall are under separate evaluation.
+
+All 54 fixed-branch fits (three arms × three ceilings × six states) finished and passed independent native and IQ-TREE scoring, comprising 25 fresh score pairs and 29 exact verified reuses. The maximum absolute IQ-TREE difference from the native fit was 0.000046 after rounding up. Of 18 boundary controls, 15 matched on the first invocation. The three exact-zero controls matched the independent native scores when the same invariant class was expressed explicitly to IQ-TREE. [Registered methods, original discrepancies, source patches, whole-process resources, search traces and replay inventories](reserved-graft-r4.json.gz)
