@@ -159,3 +159,16 @@ At each internal node the experiment applied projection reuse when the sum of th
 | Multicopy B, 600-second endpoint | 1.469 → 1.241 | 1.245 → 1.334 |
 
 The widest tested threshold had the lowest observed CPU on all five fitted Apple states. It increased CPU on four of five GNU states. The GNU whole-search study completed 24/24 inferences, including 18 fixed-ceiling runs with identical models, trees, scores and work. At 120 search CPU seconds the candidate's endpoint differences were −3.33 joint log units on B, −0.05 sequence log units on Kew 4757 and −6.03 on TL17. Every final sequence likelihood passed independent aioi and IQ-TREE checks. The new Apple-only prototype preprocesses to the always-on implementation on the tested AppleClang 21 Release target and to its parent on GCC 13 AArch64. Its macOS reference-enabled build passed 107/107 CTests. Ordinary calibration of this guarded executable is a separate study. [All thresholds, 24 GNU fits, external replays, build comparisons and standing inventories](fixed-model-projection-selectivity.json.gz)
+
+## Exact kernels for observed protein tips and changed branches
+
+On four 10,000-tip LG+R4 states, constructing transition columns for observed leaves at every eligible node increased kernel CPU in all four comparisons. Restricting the same operation to nodes with two observed children produced smaller, mixed differences. Retaining only the transposed transition matrices of the most recent 32 ancestors also took more CPU across all four fitted branch-edit traces. Each number averages two runs per arm in alternating order on shared Apple arm64. The two column studies measured 13 fixed-tree likelihood traversals, and the last study measured 1,536 confirmed edits, including reversions. The arms have separate controls because they ran at different times.
+
+| Fitted protein alignment | All observed leaves, stock → trial CPU s | Two observed children, stock → trial CPU s | Ancestor matrices, stock → trial CPU s |
+|---|---:|---:|---:|
+| Multicopy B | 10.29 → 10.91 | 10.61 → 10.55 | 2.63 → 2.76 |
+| Kew 4757 | 7.42 → 8.03 | 7.75 → 7.96 | 4.15 → 4.42 |
+| Multicopy A | 10.28 → 11.07 | 11.14 → 10.82 | 2.51 → 2.88 |
+| Kew TL17 | 5.43 → 6.12 | 5.81 → 5.80 | 3.71 → 3.87 |
+
+All 34 runs in each column study agreed with their controls on root fingerprints, likelihoods and six directional slopes. All 30 branch-edit runs reproduced the complete reference trace and independently checked their terminal score. The two-child shortcut improved kernel CPU from 12.58 to 12.00 seconds on a protein ambiguity control and took 8.81 versus 8.04 seconds on the explicit zero-rate control. These measurements support retaining the current protein kernels. [Protocols, source differences, input and executable fingerprints, numerical traces and resources](protein-kernel-controls.json.gz)

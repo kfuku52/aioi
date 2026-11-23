@@ -1,3 +1,12 @@
+## November 23 — Protein transition arithmetic and terminal workspace controls
+
+Both study executables completed all 112 inputs for each of five methods under the common 60-second wall ceiling, with 20 families weighted equally. All 1,120 measurements were fresh on shared Apple arm64 on November 23. Both independent audits matched the reference scientific fields and evaluation counts across all 560 rows. Each run had zero failed, partial, missing or timed-out records. The table gives family-mean elapsed seconds. The 10,000-tip measurements used separate inputs and limits. [Protocols, execution keys, provenance, resource use and audits](validation/r4-score-trajectories-20261123/protein-kernel-controls.json.gz)
+
+| Study binary, default configuration | GeneRax DL | GeneRax DTL | aioi DL | aioi DTL | aioi DTLX |
+|---|---:|---:|---:|---:|---:|
+| Protein transition arithmetic | 2.267 | 2.211 | 1.420 | 1.525 | 4.481 |
+| Terminal workspace handoff | 2.156 | 2.170 | 1.476 | 1.555 | 4.832 |
+
 ## November 23 — Fixed-tree class projection and terminal model studies
 
 Each study executable completed 112/112 inputs for every method under the standing 60-second wall ceiling. All 1,120 fits ran on November 23 on shared Apple arm64. Each of the two independent audits verified all 560 output inventories, including 336 native budget and trace records. Every fitted scientific field and evaluation count matched the control. Neither study had missing, partial, failed or timed-out records. The table gives family-mean elapsed seconds in these shared-host runs. The 10,000-tip fixed-work and search-CPU comparisons have separate conditions. [Fingerprints, execution keys, all five methods and both audits](validation/r4-score-trajectories-20261123/fixed-model-projection-selectivity.json.gz)

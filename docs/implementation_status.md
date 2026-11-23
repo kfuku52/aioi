@@ -1,3 +1,7 @@
+## November 23 — Protein likelihood kernels after branch and model changes
+
+Three isolated variants completed 98 direct runs with identical numerical results. Constructing observed-tip columns for all eligible LG+R4 nodes and caching ancestor transition matrices each took more kernel CPU on every fitted 10,000-tip protein alignment. Restricting columns to pairs of observed children gave mixed results. The separate workspace-handoff and transition-arithmetic study binaries each passed 560/560 fresh standing fits. [Four datasets, ambiguity and zero-rate controls, and standing-suite receipts](validation/r4-score-trajectories-20261123/dna-projection.md#exact-kernels-for-observed-protein-tips-and-changed-branches)
+
 ## November 23 — Early model and branch effects across all four 10,000-tip conditions
 
 All 20 interventions returned the same unrooted topology as their respective stock comparison. When the rate update preceded both sweeps, the fitted model contributed +2,259.10 log units on Kew GTR and +505.88 on TL17 LG at the emitted branch scales. On multicopy B LG the corresponding model and branch-vector effects were −2,234.37 and −15,533.59. All 64 model/tree combinations passed native and IQ-TREE checks. [Paired contributions and resources](validation/r4-score-trajectories-20261123/free-rate-stencil.md#model-and-branch-contributions-across-all-four-conditions)
