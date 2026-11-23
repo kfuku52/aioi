@@ -1,3 +1,7 @@
+## November 23 — completed 10,000-tip adaptive FreeRate search trial
+
+All 24 ordinary trial outputs passed independent rescoring. At 120 aggregate search CPU seconds the full multicopy LG+R4 replacement gained 14,628.36 joint log units on an identical fitted tree and full empirical TL17 gained 57.03. Matched-work results for short empirical GTR+R4 and full multicopy B protein showed small losses. The adaptive step remains experimental. [Data-specific results, budgets, CPU and elapsed traces](validation/r4-score-trajectories-20261123/model-refit-crossover.md#end-to-end-effect-of-adapting-freerate-steps-after-the-first-branch-sweep)
+
 ## November 23 — completed full empirical Apple and GNU panels
 
 At 900,000 evaluation ceilings the four-thread production build shortened Apple elapsed time by factors of 1.26 for full empirical Kew GTR+R4 and 1.24 for TL17 LG+R4, with identical fitted outputs versus the release parent. GNU wall ratios were 0.98 and 0.79, respectively. The expanded panel closed with 30 verified runs and two signal-9 exits among 32. [Results by platform, CPU use and time to the common verified score](validation/r4-score-trajectories-20261123/terminal-site-sampling.md#full-empirical-runs-on-both-systems)
