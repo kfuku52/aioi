@@ -887,19 +887,70 @@ ReconciliationScore UndatedDtl::evaluate_batched(const Tree& tree,double eta) co
     }
     std::vector<Inside> f(tree.nodes.size());ReconciliationScore score;
     const std::size_t nodes_per_chunk=detail::DenseLu::tile_width*detail::verification_workers;
-    for(std::size_t start=0;start<levels[0].size();start+=nodes_per_chunk) {
-        const auto end=std::min(start+nodes_per_chunk,levels[0].size());std::vector<std::vector<double>> sources;
-        for(std::size_t k=start;k<end;++k) {
-            const auto id=levels[0][k];const auto& species=p.mapping.at(tree.nodes[id].label);
-            f[id].counts.assign(p.leaf_index.size(),0);f[id].counts[p.leaf_index.at(species)]=1;
-            std::vector<double> source(p.n,0);
-            for(std::size_t i=0;i<p.n;++i) if(p.species.nodes[i].leaf()&&p.species.nodes[i].label==species) source[i]=p.ps[i]*p.rho[i];
-            sources.push_back(std::move(source));
+    const auto& leaves=levels.front();
+    const bool share=!MemoryBudget::current() && leaves.size()>=1000 && p.n>=256 && p.leaf_index.size()<=leaves.size()/2;
+    const auto logical_singleton=leaves.size()%detail::DenseLu::tile_width==1;
+    const std::size_t batch_end=leaves.size()-(share && logical_singleton ? 1 : 0);
+    std::vector<NodeId> representative_of,representatives;
+    std::vector<std::vector<NodeId>> occurrences;
+    auto species=[&](NodeId id)->const std::string& {return p.mapping.at(tree.nodes[id].label);};
+    auto observation=[&](NodeId id) {
+        const auto& label=species(id);
+        std::vector<double> rhs(p.n,0);
+        for(std::size_t i=0;i<p.n;++i) if(p.species.nodes[i].leaf() && p.species.nodes[i].label==label)
+            rhs[i]=p.ps[i]*p.rho[i];
+        return rhs;
+    };
+    auto store=[&](NodeId id,std::vector<double> solved) {
+        auto& val=f[id];
+        val.counts.assign(p.leaf_index.size(),0);
+        val.counts[p.leaf_index.at(species(id))]=1;
+        val.values=std::move(solved);
+        normalize(val);
+    };
+    if(share) {
+        representative_of.resize(tree.nodes.size());
+        std::iota(representative_of.begin(),representative_of.end(),NodeId{0});
+        occurrences.resize(p.leaf_index.size());
+        for(std::size_t k=0;k<batch_end;++k) {
+            const auto id=leaves[k];
+            auto& mapped=occurrences[p.leaf_index.at(species(id))];
+            if(mapped.empty()) representatives.push_back(id);
+            else representative_of[id]=mapped.front();
+            mapped.push_back(id);
         }
-        TimingScope phase(TimingPhase::dtl_linear_solve);auto solved=p.solver->solve_many(sources);
-        p.statistics.dense+=sources.size();timing_count(TimingCounter::dtl_dense_solves,sources.size());phase.finish();
-        for(std::size_t k=start;k<end;++k) {auto& value=f[levels[0][k]];value.values=std::move(solved[k-start]);normalize(value);}
     }
+    const auto& ids=share?representatives:leaves;
+    for(std::size_t start=0;start<ids.size();start+=nodes_per_chunk) {
+        const auto end=std::min(start+nodes_per_chunk,ids.size());
+        detail::DenseLu::Columns sources;
+        for(auto k=start;k<end;++k) sources.push_back(observation(ids[k]));
+        // A singleton tail in the *original* leaf array used the scalar solver.
+        // All other logical leaves must use the same batched arithmetic.
+        if(share && sources.size()%detail::DenseLu::tile_width==1) sources.push_back(sources.back());
+        detail::DenseLu::Columns products;
+        TimingScope phase(TimingPhase::dtl_linear_solve);
+        auto solved=share?p.solver->solve_leaf_columns(sources,products):p.solver->solve_many(sources);
+        p.statistics.dense+=sources.size();
+        timing_count(TimingCounter::dtl_dense_solves,sources.size());
+        phase.finish();
+        for(auto k=start;k<end;++k) {
+            const auto id=ids[k];
+            if(share) for(auto tip:occurrences[p.leaf_index.at(species(id))])
+                detail::DenseLu::check_leaf_residual(observation(tip),products[k-start]);
+            store(id,std::move(solved[k-start]));
+        }
+    }
+    if(share && logical_singleton) {
+        const auto id=leaves.back();
+        TimingScope phase(TimingPhase::dtl_linear_solve);
+        auto single=p.solver->solve_many({observation(id)});
+        ++p.statistics.dense;
+        timing_count(TimingCounter::dtl_dense_solves);
+        phase.finish();
+        store(id,std::move(single.front()));
+    }
+    auto value=[&](NodeId id)->const Inside& {return f[share?representative_of[id]:id];};
     struct Reverse {std::size_t inner,outer;NodeId other;double weight;};
     struct Work {NodeId id;std::size_t base;double weight;std::vector<Reverse> reverse;};
     for(std::size_t level=1;level<levels.size();++level) for(std::size_t start=0;start<levels[level].size();start+=nodes_per_chunk) {
@@ -908,18 +959,18 @@ ReconciliationScore UndatedDtl::evaluate_batched(const Tree& tree,double eta) co
         for(std::size_t k=start;k<end;++k) {
             const auto id=levels[level][k];const auto& node=tree.nodes[id];const auto l=node.children[0],r=node.children[1];
             const unsigned internal=static_cast<unsigned>(!tree.nodes[l].leaf())+static_cast<unsigned>(!tree.nodes[r].leaf());
-            Work current{id,first.size(),internal?1-eta:1,{}};first.emplace_back(&f[l],&f[r]);
+            Work current{id,first.size(),internal?1-eta:1,{}};first.emplace_back(&value(l),&value(r));
             if(eta>0) for(unsigned side=0;side<2;++side) {
                 const auto child=node.children[side],c=node.children[1-side];if(tree.nodes[child].leaf()) continue;
                 const auto a=tree.nodes[child].children[0],d=tree.nodes[child].children[1];
-                current.reverse.push_back({first.size(),0,d,eta/(2*(1+static_cast<unsigned>(!tree.nodes[d].leaf())))});first.emplace_back(&f[a],&f[c]);
-                current.reverse.push_back({first.size(),0,a,eta/(2*(1+static_cast<unsigned>(!tree.nodes[a].leaf())))});first.emplace_back(&f[d],&f[c]);
+                current.reverse.push_back({first.size(),0,d,eta/(2*(1+static_cast<unsigned>(!tree.nodes[d].leaf())))});first.emplace_back(&value(a),&value(c));
+                current.reverse.push_back({first.size(),0,a,eta/(2*(1+static_cast<unsigned>(!tree.nodes[a].leaf())))});first.emplace_back(&value(d),&value(c));
             }
             work.push_back(std::move(current));
         }
         auto raw=join_batched(first);score.bilinear_operations+=first.size();p.cache_stats.joins+=first.size();timing_count(TimingCounter::dtl_joins,first.size());
         std::vector<std::pair<const Inside*,const Inside*>> second;
-        for(auto& current:work) for(auto& rev:current.reverse) {rev.outer=second.size();second.emplace_back(&raw[rev.inner],&f[rev.other]);}
+        for(auto& current:work) for(auto& rev:current.reverse) {rev.outer=second.size();second.emplace_back(&raw[rev.inner],&value(rev.other));}
         auto outer=join_batched(second);score.bilinear_operations+=second.size();p.cache_stats.joins+=second.size();timing_count(TimingCounter::dtl_joins,second.size());
         for(const auto& current:work) {
             std::vector<std::pair<double,const Inside*>> terms{{current.weight,&raw[current.base]}};

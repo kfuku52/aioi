@@ -34,6 +34,45 @@ std::string balanced(const char* prefix,unsigned a,unsigned b) {
     return "("+balanced(prefix,a,m)+","+balanced(prefix,m,b)+")";
 }
 std::string ladder(unsigned n) {std::string value="g0";for(unsigned i=1;i<n;++i) value="("+value+",g"+std::to_string(i)+")";return value;}
+void check_leaf_verification_columns() {
+    // A binary-exact pivoting system lets us check the original A*x separately
+    // from the stored factors, including the placement of each output column.
+    const aioi::detail::DenseLu lu({0., 2., 4., 0.},true);
+    using Columns=aioi::detail::DenseLu::Columns;
+    for(unsigned workers:{1u,4u}) {
+        aioi::detail::VerificationWorkers pool(workers);
+        for(unsigned n:{2u,8u,10u,16u,24u,32u,34u}) {
+            Columns rhs,products;
+            for(unsigned col=0;col<n;++col) rhs.push_back({double(col+1),-double(2*col)});
+            const auto solved=lu.solve_leaf_columns(rhs,products);
+            expect(solved==lu.solve_many(rhs),"Leaf verification changed batched solve order");
+            expect(products.size()==rhs.size(),"Missing original leaf products");
+            for(unsigned col=0;col<n;++col) {
+                expect(products[col]==std::vector<double>{2*solved[col][1],4*solved[col][0]},
+                       "Leaf verification product differs from original matrix times solution");
+                lu.check_leaf_residual(rhs[col],products[col]);
+                bool rejected=false;
+                try { lu.check_leaf_residual(rhs[(col+1)%n],products[col]); }
+                catch(const aioi::Error&) { rejected=true; }
+                expect(rejected,"Unrelated mapped leaf RHS passed verification");
+            }
+        }
+        Columns retained{{17.,29.}};
+        for(unsigned n:{0u,1u,9u,17u,25u}) {
+            bool rejected=false;
+            try { lu.solve_leaf_columns(Columns(n,{1.,2.}),retained); }
+            catch(const aioi::Error&) { rejected=true; }
+            expect(rejected && retained==Columns{{17.,29.}},"Invalid leaf batch published products");
+        }
+        bool rejected=false;
+        try { lu.solve_leaf_columns({{1.,0.},{0.,std::nan("")}},retained); }
+        catch(const aioi::Error&) { rejected=true; }
+        expect(rejected && retained==Columns{{17.,29.}},"Nonfinite leaf solve published products");
+        const Columns clean{{1.,0.},{0.,2.}};
+        lu.solve_leaf_columns(clean,retained);
+        expect(retained==clean,"Failed leaf solve contaminated a later successful verification");
+    }
+}
 void check_parallel_tiles() {
     aioi::TimingSession session(true);
     aioi::TimingScope run(aioi::TimingPhase::run);
@@ -53,6 +92,7 @@ void check_parallel_tiles() {
 }
 int main() {try {
     check_parallel_tiles();
+    check_leaf_verification_columns();
     std::uint64_t matrix_digest=14695981039346656037ULL;
     std::mt19937 rng(2026101601);aioi::TimingSession session(true);aioi::TimingScope run(aioi::TimingPhase::run);
     for(unsigned n:{1u,2u,3u,4u,5u,7u,31u,65u,129u,257u}) {

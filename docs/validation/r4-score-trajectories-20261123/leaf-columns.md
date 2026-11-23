@@ -1,6 +1,6 @@
 # Reusing independent leaf solves for multicopy reconciliation
 
-The independent final DTL check builds a linear-system right-hand side for each gene tip from its mapped species. Ten thousand tips in the two multicopy families represent 1,000 different species. The prototype solves one representative column per species with the dense reference solver. It retains the independently computed full vector of matrix products and checks its residual against the original right-hand side for **every** logical tip and every matrix row. Internal nodes still use the reference joins. The scalar tail of the original batched computation retains its original arithmetic. The optimized inference cache contributes no values to this verifier.
+The independent final DTL check builds a linear-system right-hand side for each gene tip from its mapped species. Ten thousand tips in the two multicopy families represent 1,000 different species. The default large-multicopy DTL verifier solves one representative column per species with the dense reference solver. It retains the independently computed full vector of matrix products and checks its residual against the original right-hand side for **every** logical tip and every matrix row. Internal nodes still use the reference joins. The scalar tail of the original batched computation retains its original arithmetic. The optimized inference cache contributes no values to this verifier.
 
 ## Whole-process measurements
 
@@ -29,3 +29,15 @@ Against historical 899a80c8 on B, the 120-second GTR and LG fits finished 34,625
 The independent component was also measured on the earlier parent tree under GCC 13 AArch64 Linux. At matched fixed work on family A with four workers, GTR used 227.5 versus 206.8 whole CPU seconds at 554,103 evaluations and LG used 269.9 versus 261.2 seconds at 481,325 evaluations. All fixed comparisons retained equivalent fitted states; limited-memory and single-copy controls kept the original path. The two host/compiler measurements use different parent source trees. The separate GNU replication of the integrated binary on family B is pending.
 
 The component evidence contains 40 smaller macOS controls, 24 large macOS and 22 large GNU executions, four ThreadSanitizer checks, and two independent dense numerical comparisons. The integrated candidate passed all 107 reference-enabled tests. Its standard five-method comparison uses the exact candidate executable. GeneRax DL/DTL and aioi DL/DTL/DTLX succeeded on all 112 registered inputs per method. [Integrated runs and historical targets](leaf-columns-mac.json.gz) · [Numerical, thread and component comparisons](leaf-columns-component.json.gz) · [Exact experimental source change](leaf-columns.patch.gz)
+
+## Checkout verification
+
+The checkout Release executable passed all 97 tests with the mathematical reference tests enabled. Three new 10,000-tip CLI runs reproduced the previously measured executable exactly in tree with branch lengths, substitution model and Q, likelihoods, search work, independent reconciliation diagnostics and counters. All three returned a verified partial fit at the evaluation ceiling.
+
+| Input | Model / reconciliation | Workers | Evaluation cap | Whole CPU s | Wall s | Peak GiB | Physical dense solves | RF |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| B | GTR+R4 / DTL | 4 | 2 | 19.03 | 45.41 | 2.16 | 10,999 | 120 |
+| B | LG+R4 / DTL | 4 | 1,000 | 21.86 | 49.11 | 3.21 | 10,999 | 120 |
+| Kew 4757 | LG+R4 / sequence only | 1 | 300 | 4.61 | 14.08 | 2.77 | 0 | 0 |
+
+The common five-method comparison ran all 560 executions afresh at a 60-second wall ceiling per fit. All 112 inputs succeeded for each method. Tree digests, objectives, accuracy metrics, fitted parameters and counted evaluations matched the preceding suite across all rows. Tests ran on a shared Apple M2 Max under concurrent campaign load. The fixed-work parent comparisons above measure the cost of the verifier change. [Actual Release checks, smoke inputs and outputs, and five-method audit](leaf-checkout.json.gz)

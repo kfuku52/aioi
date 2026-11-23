@@ -80,7 +80,28 @@ std::vector<double> DenseLu::positive_witness(double margin) const {
     }
     return h;
 }
-std::vector<std::vector<double>> DenseLu::solve_many(const std::vector<std::vector<double>>& rhs) const {
+DenseLu::Columns DenseLu::solve_many(const Columns& rhs) const {
+    return solve_columns<false>(rhs,nullptr);
+}
+DenseLu::Columns DenseLu::solve_leaf_columns(const Columns& rhs,Columns& products) const {
+    if(rhs.size()<2 || rhs.size()%tile_width==1) throw Error(ExitCode::numerical,"Expected only batched leaf columns");
+    Columns captured(rhs.size(),std::vector<double>(n_));
+    auto solved=solve_columns<true>(rhs,&captured);
+    products=std::move(captured);
+    return solved;
+}
+void DenseLu::check_leaf_residual(const std::vector<double>& source,const std::vector<double>& product) {
+    if(source.empty() || source.size()!=product.size()) throw Error(ExitCode::numerical,"Invalid independent leaf RHS");
+    double norm=0,residual=0;
+    for(std::size_t i=0;i<source.size();++i) {
+        if(!std::isfinite(source[i]) || !std::isfinite(product[i])) throw Error(ExitCode::numerical,"Nonfinite independent leaf residual");
+        norm=std::max(norm,std::abs(source[i]));
+        residual=std::max(residual,std::abs(product[i]-source[i]));
+    }
+    if(residual>1e-10*std::max(norm,1e-100)) throw Error(ExitCode::numerical,"Branching-process linear solve residual exceeds tolerance");
+}
+template<bool capture>
+DenseLu::Columns DenseLu::solve_columns(const Columns& rhs,Columns* products) const {
     if(!reference_) unsupported("Batched LU is an independent reference-only policy");
     std::vector<std::vector<double>> results(rhs.size());
     for(const auto& row:rhs) if(row.size()!=n_) throw Error(ExitCode::numerical,"Dense LU right-hand-side size mismatch");
@@ -144,8 +165,15 @@ std::vector<std::vector<double>> DenseLu::solve_many(const std::vector<std::vect
                     for(std::size_t r=0;r<tile_width;++r) value[row][r]+=coefficient*tile[j*tile_width+r];
                 }
             }
-            for(std::size_t row=0;row<count;++row) for(std::size_t r=0;r<width;++r)
-                residual[r]=std::max(residual[r],std::abs(value[row][r]-source[(begin+row)*tile_width+r]));
+            for(std::size_t row=0;row<count;++row) for(std::size_t r=0;r<width;++r) {
+                const auto observed=source[(begin+row)*tile_width+r];
+                if constexpr(capture) {
+                    if(!std::isfinite(value[row][r]) || !std::isfinite(observed))
+                        throw Error(ExitCode::numerical,"Nonfinite independent leaf residual");
+                    (*products)[start+r][begin+row]=value[row][r];
+                }
+                residual[r]=std::max(residual[r],std::abs(value[row][r]-observed));
+            }
         }
         // Never replace per-column relative residuals with a pooled/global norm.
         for(std::size_t r=0;r<width;++r) if(residual[r]>1e-10*std::max(norm[r],1e-100)) throw Error(ExitCode::numerical,"Branching-process linear solve residual exceeds tolerance");}
