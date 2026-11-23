@@ -1,3 +1,7 @@
+## November 23 — Model fitting at the empirical search-budget boundary
+
+On a 10,000-tip Kew 4757 GTR+R4 tree, 135 additional stock model trials on the same branch vector gained 2,987.03 sequence units. The early-rate schedule's advantage fell from 4,114.54 at 693,539 total evaluations to 14.41 at 700,000. Across three paired 120-search-CPU-second runs its Kew score difference ranged from −85.57 to +2,760.41. On TL17 LG+R4 all three gained 480.10–489.18. Both fixed-state scorers verified all 24 endpoints. [Evaluation counts, repetitions and score crossings](validation/r4-score-trajectories-20261123/common-scale.md#how-the-model-fitting-phase-changes-the-empirical-score-at-a-budget-boundary)
+
 ## November 23 — Four-worker 10,000-tip DNA inference with platform-specific class projection
 
 On multicopy A, two reversed-order pairs at 554,103 evaluations reduced mean whole-process CPU from 200.15 to 179.54 seconds (10.30%) with identical fitted state and score. The first empirical Kew pair took 108.02 and 110.04 seconds for production and the candidate. Independent native and IQ-TREE scoring passed on all six endpoints. The 20-run calibration of this release-only Apple-arm64 candidate continues. [Conditions, complete A repetitions and empirical control](validation/r4-score-trajectories-20261123/dna-projection.md#whole-search-calibration-of-the-apple-arm64-class-projection)

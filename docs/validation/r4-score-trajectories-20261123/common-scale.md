@@ -31,3 +31,20 @@ For protein the stock and grid schedules each evaluated nine topology candidates
 A second six-run GTR+R4 comparison moved a short parameter step between the initial sweeps. Against that executable's own stock schedule, fitting rates alone lost 1,149.65 and 139.37 joint units on A and B. Fitting rates and nucleotide-model parameters lost 1,156.48 and 3,294.98. All six ended at RF 66. Every score comparison here uses the corresponding executable and family.
 
 All 18 study inferences and 16 historical reference conditions returned a verified score at their CPU limit. Fourteen historical inferences were exact inventory-checked reuses with their original timing dates. Fixed-state native and IQ-TREE checks agreed with all 34 terminal sequence scores within 0.000001 and 0.0001 respectively. Each record includes objective and component scores, first observed crossing of each reference, search and whole-process CPU, wall time, peak RSS, fitted model, binary digest and input/output inventories. These finite-budget results measure the cost of installing the model step at this point in topology search. [All 34 fits, traces, scorer receipts and interrupted-pass provenance](schedule-baseline-complete.json.gz)
+
+## How the model-fitting phase changes the empirical score at a budget boundary
+
+The same executable compared the stock schedule with a short rate update between the initial branch sweeps on two empirical 10,000-tip inputs. At 120 search CPU seconds, the update gained 2,760.41, gained 91.61 and lost 85.57 sequence log units across three paired Kew 4757 GTR+R4 runs. On TL17 LG+R4 the corresponding gains were 480.10, 480.10 and 489.18. Each dataset had one previously measured pair, reused with verified original inputs and outputs, and two new pairs with alternating order. These are finite-budget sequence scores. Both empirical trees were compared to their supplied tree for RF.
+
+A second comparison stopped Kew 4757 at six fixed total evaluation counts. The following counts include all search work. The model-trial columns give the optimizer's model-fitting trial counter. At 693,539 and 693,674 evaluations the stock run had the same final branch vector but completed 12 and 147 model trials. Those 135 additional trials gained 2,987.03 log units. At 700,000 evaluations both schedules approached the same score and the gap was 14.41.
+
+| Total evaluations | Stock model trials | Early-rate schedule model trials | Final log L difference, early minus stock |
+|---:|---:|---:|---:|
+| 633,337 | 1 | 24 | +2,378.82 |
+| 633,392 | 1 | 79 | +2,784.74 |
+| 650,000 | 1 | 1,196 | +4,126.34 |
+| 693,539 | 12 | 1,196 | +4,114.54 |
+| 693,674 | 147 | 1,196 | +1,127.52 |
+| 700,000 | 1,399 | 1,196 | +14.41 |
+
+All 24 processes, including the four exact reuses, returned their budget-exhausted fitted result. Independent native and IQ-TREE replays agreed with every reported sequence score. The archive retains actual elapsed, CPU, RSS, phase observations, fitted state and first crossing of each matched stock target. [All 12 pairs, timings and replay receipts](empirical-model-phase-budgets.json.gz)
