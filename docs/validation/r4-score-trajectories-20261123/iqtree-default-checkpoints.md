@@ -51,3 +51,18 @@ The original release (`899a80c8`, one worker) and the current release (`34ff7fdb
 | LG+R4 joint DTL | 615.11 → 211.65 | +8,718.11 | 85.80 | +12,331.54 |
 
 At 30 and 60 elapsed seconds the current sequence-only protein fit trailed the original by 1,240.54 and 1,136.69 log units, respectively. A terminal advantage does not imply dominance throughout a run. Each terminal sequence likelihood was checked using both aioi and IQ-TREE. The 15–600 s comparisons use committed primary-search incumbents and the verified return after a process finishes. Each version has one run per condition on the shared physical host. [Eight search trajectories and model, tree, scoring and resource receipts for the original comparison](full-ordinary-iq-original.json.gz)
+
+### Comparing topologies after a common branch-length fit
+
+For each alphabet, we fixed the substitution and FreeRate parameters to the current joint fit and started every one of the 19,997 individual unrooted branch lengths at 0.1. IQ-TREE 3.1.4 fitted only those lengths on each candidate topology using the same four threads and a 600 s wall ceiling. We checked the number of free parameters, unchanged unrooted splits, preservation of every printed branch on rerooting, and the resulting sequence likelihood in both programs.
+
+| Source of the fixed DNA topology | Sequence log L after refitting | Unrooted RF to joint tree | Elapsed s |
+|---|---:|---:|---:|
+| Aioi joint DTL | −5,202,034.166 | 0 | 295.54 |
+| IQ-TREE ordinary-search checkpoint | −5,202,687.989 | 38 | 429.93 |
+| GeneRax ordinary-search checkpoint | −5,203,317.346 | 44 | 422.54 |
+| Aioi sequence only | −5,203,325.484 | 44 | 312.86 |
+
+With coefficients, initial lengths and branch optimizer held fixed, the joint DNA topology scored 653.82 higher than the saved IQ-TREE topology, 1,283.18 higher than the saved GeneRax topology and 1,291.32 higher than the native sequence-only topology. The branch fits are conditional local estimates on one simulated alignment.
+
+The current joint and IQ protein trees had identical unrooted splits and byte-identical canonical inputs, hence the same conditional problem. The joint and sequence-only protein fits each reached the 600 s ceiling; the IQ row reuses the identical joint timeout. The GeneRax protein topology completed in 407.10 s at −2,909,218.981. Across eight registered rows there were five successful independent fits, two timeouts and one identical-input timeout reuse. All eight initial scores and all five returned scores were independently reproduced. [Sources, canonical hashes, both scorers, full RF matrix, per-fit limits and resource receipts](common-start-conditional-branches.json.gz)

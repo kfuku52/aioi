@@ -1,3 +1,7 @@
+## November 23 — conditional branch fitting on four 10,000-tip topologies
+
+On the full simulated DNA alignment, IQ-TREE reoptimized all 19,997 lengths from 0.1 under one fixed GTR+R4 model. The production joint topology retained a 653.82 sequence log-likelihood advantage over the ordinary IQ-TREE checkpoint topology. All four DNA fits completed and were scored by both engines. The protein joint and IQ checkpoint topologies were identical; two unique protein fits timed out under the 600-second ceiling. [Conditional scores, RF, timing and all eight enrolled rows](validation/r4-score-trajectories-20261123/iqtree-default-checkpoints.md#comparing-topologies-after-a-common-branch-length-fit)
+
 ## November 23 — direct comparison of one, two and four workers
 
 All 12 ordinary searches returned identical outputs within each 10,000-tip input at the three worker counts. The short empirical LG+R4 command took 221.37, 136.06 and 82.88 elapsed seconds; the two GTR+R4 inputs saw smaller four-worker gains of 1.12× and 1.11×. The separate LG projection prototype verified all 54 endpoints but had mixed full-command timings. [Wall time to a common score, process CPU and complete results](validation/r4-score-trajectories-20261123/terminal-site-sampling.md#one-two-and-four-workers-in-the-same-apple-release)
