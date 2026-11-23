@@ -1,3 +1,7 @@
+## November 23 — Historical baseline and all 120-second GTR schedules on family C
+
+Production beat 899a80c8 by 82,143.86 joint units. The three-early-SPR plus rate schedule beat it by 80,712.35 and moved its first clade at 2.71 versus production's 52.05 search CPU seconds. The early schedule finished after consuming 111.03 of its 120 search CPU seconds. At matched shared-edge lengths the early topology gained 417.12–1,580.34 sequence units across four GTR+R4 assignments. [All eight search receipts, time to baseline, memory and both scoring engines](validation/r4-score-trajectories-20261123/independent-multicopy.md#all-eight-120-second-dna-searches-on-family-c)
+
 ## November 23 — A faster recipient-only GTR update on ten 10,000-tip states
 
 The 13-evaluation forward-difference update recovered the 21-evaluation centered update's gain within 0.0182 log units on all ten fixed states. Fitting CPU fell 37.7% and whole-process CPU fell 22.9%. On the early family-C tree it gained 653.01 sequence units at fixed lengths and mixture, compared with 3.83 for 13 ordinary coordinate evaluations. All 64 fits passed independent checks. The separate full crossover found another 1,734.15 units on that tree with the GTR block from a second completed search. [Per-state fits and resources](validation/r4-score-trajectories-20261123/gtr-start-default.md#estimating-the-gtr-update-in-13-likelihood-evaluations) · [All 27 crossed states](validation/r4-score-trajectories-20261123/family-c-dna-blocks-all.json.gz)
