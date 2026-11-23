@@ -1,3 +1,7 @@
+## November 23 — Locally refitting the protein edges that differ
+
+After fitting the 44 topology-specific lengths on each family-C tree, the early topology retained gains of 279.89–918.77 sequence log units across four combinations of shared lengths and mixture. All 24 intermediate states from eight forward-order fits passed independent score checks. [Fixed shared edges, local cost and external replays](validation/r4-score-trajectories-20261123/independent-multicopy.md#fitting-the-44-topology-specific-lengths)
+
 ## November 23 — Exact 10,000-tip quartet accuracy and faster counting
 
 Against the known family-C protein tree, production disagreed on 1.69046% of quartets and the early three-SPR plus FreeRate schedule disagreed on 0.00017845%. Comparing the harder six- and twelve-displacement starts now takes 6.87 CPU seconds on average versus 45.31 in the first completed reference run, with identical counts. Python 3.9 and 3.12 passed independent quartet checks. This speedup applies to accuracy benchmarking. [Denominators, quartets corrected and lost, CPU and peak memory](validation/r4-score-trajectories-20261123/independent-multicopy.md#exact-quartet-accuracy-on-family-c-and-counting-time)
