@@ -1,3 +1,7 @@
+## November 23 — ordinary four-thread searches versus full IQ-TREE checkpoints
+
+The adopted production release completed four verified 10,000-tip native searches using a 300-second search CPU ceiling and the same original alignment/start as ordinary IQ-TREE. Whole elapsed times were 211.65–281.44 seconds. Aioi sequence-only minus IQ-TREE checkpoint was +424.84 GTR and +2,969.22 LG. With joint DTL the corresponding sequence gains were +1,718.56 and +4,182.79. Only the joint fits recovered both generating topologies. The two IQ-TREE runs were unfinished. [Elapsed times to the checkpoint, RF, stopped fits and fixed-state verification](validation/r4-score-trajectories-20261123/iqtree-default-checkpoints.md#ordinary-production-searches-from-the-shared-starting-tree)
+
 ## November 23 — adaptive four-proposal FreeRate fitting
 
 On 12 fitted 10,000-tip inputs, choosing a step length from scores on the recipient's own FreeRate direction improved eight and tied four with the same number of full-data likelihood trials. The largest further gain was 1,301.24 log units on multicopy C protein. The 64 direct fits and 352 independently replayed model-state observations are complete. These are fixed-tree sequence likelihoods. [Design, results, recovery of four interrupted replays and limits](validation/r4-score-trajectories-20261123/model-refit-crossover.md#choosing-the-step-length-of-a-recipient-derived-freerate-proposal)

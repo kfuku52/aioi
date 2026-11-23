@@ -25,3 +25,16 @@ At iteration 10 the IQ-TREE checkpoint and the 300-search-CPU-second aioi joint 
 | Aioi joint DTL fit | −2,912,207.481 | −2,908,022.560 |
 
 The archive records eight successful fixed-score processes, two for each state, using IQ-TREE 3.1.4 and the current Apple arm64 release build of aioi. Each pair agreed within 0.0001 log units. The external checkpoint's reported best was −2,912,205.35041. Replaying its printed parameters and branches on the shared empirical LG frequencies differed by 0.00991. Aioi used 300.24 search CPU seconds and reported 325.85 elapsed seconds. IQ-TREE's checkpoint still marked the default search as running. [Actual checkpoint, branch lengths, FreeRate vectors and independent fixed-score receipts](iqtree-default-checked-aa.json.gz)
+
+## Ordinary production searches from the shared starting tree
+
+The adopted four-thread aioi executable (`34ff7fd`) ran from the original displaced tree on the complete alignments, with a 300-second aggregate search CPU ceiling. Each alphabet used 10,000 tips from 1,000 species. Both the sequence-only and joint DTL fits passed final verification, and separate aioi and IQ-TREE fixed-state evaluations reproduced all four terminal sequence scores within 0.0001. Positive differences below favor aioi on **sequence** log likelihood. The IQ-TREE checkpoints were saved 9.86 hours after its recorded DNA launch and 26.33 hours after its recorded protein launch on the shared host. Both still marked the search as running.
+
+| Aioi model and objective | Whole elapsed s | Process CPU s | Peak MiB | Final sequence log L | Difference to IQ checkpoint | First observed reach of IQ score, elapsed s | RF to IQ / generating tree |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| GTR+R4, sequence only | 281.44 | 300.64 | 1,542 | −5,203,327.884 | +424.84 | 61.59 | 44 / 44 |
+| GTR+R4, joint DTL | 255.04 | 318.23 | 1,692 | −5,202,034.167 | +1,718.56 | 38.00 | 38 / 0 |
+| LG+R4, sequence only | 264.76 | 302.77 | 2,753 | −2,909,236.134 | +2,969.22 | 121.57 | 44 / 44 |
+| LG+R4, joint DTL | 211.65 | 319.56 | 2,139 | −2,908,022.560 | +4,182.79 | 85.80 | 0 / 0 |
+
+The initial topology differed from the generating tree by 44 unrooted RF splits. Both joint searches recovered the generating topology. Sequence-only GTR accepted its first SPR at 280.36 elapsed seconds and ended eight RF splits from the start. Sequence-only LG retained the supplied topology through the CPU stop. The first joint SPRs were recorded at 37.60 seconds for GTR and 83.55 for LG. The time of first reaching an external score uses committed progress records, which can precede or follow an accepted topology move. Whole-process CPU includes the final independent joint verification. All four native results are budget-limited. Deterministic aioi used seed 0, IQ-TREE used seed 7. The archive retains the three initial unsupported native seed-7 exits available at capture. [Full native search commands, input and output hashes, both scoring receipts, actual trees and elapsed score trajectories](full-ordinary-iq-current.json.gz)
