@@ -1,3 +1,7 @@
+## November 23 — completed full empirical Apple and GNU panels
+
+At 900,000 evaluation ceilings the four-thread production build shortened Apple elapsed time by factors of 1.26 for full empirical Kew GTR+R4 and 1.24 for TL17 LG+R4, with identical fitted outputs versus the release parent. GNU wall ratios were 0.98 and 0.79, respectively. The expanded panel closed with 30 verified runs and two signal-9 exits among 32. [Results by platform, CPU use and time to the common verified score](validation/r4-score-trajectories-20261123/terminal-site-sampling.md#full-empirical-runs-on-both-systems)
+
 ## November 23 — conditional branch fitting on four 10,000-tip topologies
 
 On the full simulated DNA alignment, IQ-TREE reoptimized all 19,997 lengths from 0.1 under one fixed GTR+R4 model. The production joint topology retained a 653.82 sequence log-likelihood advantage over the ordinary IQ-TREE checkpoint topology. All four DNA fits completed and were scored by both engines. The protein joint and IQ checkpoint topologies were identical; two unique protein fits timed out under the 600-second ceiling. [Conditional scores, RF, timing and all eight enrolled rows](validation/r4-score-trajectories-20261123/iqtree-default-checkpoints.md#comparing-topologies-after-a-common-branch-length-fit)
