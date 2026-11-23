@@ -44,3 +44,20 @@ A native rate-only update on the original two B trees also reversed their rankin
 | Multicopy A GTR, 120-second incumbent | 0.00 | +0.22 | 0.83 |
 
 The full five-evaluation group comprises 18/18 successful fits (six starting states, three policies). The third policy uses the same first rate step and can switch to a joint direction at higher budgets. Every returned sequence model was checked using native and IQ-TREE fixed-parameter evaluation. On the two B LG trees, ten native fixed-DTL evaluations directly verified the model/weight crossover and the rate-only result with zero topology candidates. The original reporting harness misread the mode string `none` as a move. The corrected audit retained every process's outputs and verified the actual move and candidate counts. The 10- and 20-evaluation groups are separate from this initial readout. These five evaluations were extra work after the original inference. A run that withholds part of the original CPU or evaluation ceiling is needed to measure the corresponding budget tradeoff. [Native optimizer, fixed joint replays, timing and audit](post-graft-rates.json.gz)
+
+## Where a second rate update pays off
+
+All 54 separately budgeted native refits completed on six 10,000-tip starting states. The table reports improvements in sequence log likelihood relative to each state's own input model and branch lengths. Each arm had the same evaluation ceiling within a column group. Evaluations can differ in cost and some policies stopped early.
+
+| Starting state | Rates, cap 10 | Rates, cap 20 | Rates then joint, cap 20 | Stock, cap 20 | Rates-only evaluations used at cap 20 |
+|---|---:|---:|---:|---:|---:|
+| Multicopy B LG, three moves | +2,520.92 | +2,520.92 | +2,777.84 | +659.92 | 15 |
+| Multicopy B LG, two moves | +1,873.95 | +1,873.95 | +1,472.31 | +1,165.52 | 15 |
+| Kew 4757 GTR | +2,649.23 | +2,649.23 | +2,464.97 | +11.21 | 15 |
+| Kew TL17 LG | +529.18 | +540.42 | +518.22 | +437.91 | 20 |
+| Multicopy B GTR, 600 s | +0.00 | +0.00 | +5.07 | +0.57 | 5 |
+| Multicopy A GTR, 120 s | +0.00 | +0.00 | +709.37 | +1.24 | 5 |
+
+On B LG, the rates-only three-move tree remained ahead in directly verified joint log likelihood by 168.46 at cap 10 and by the same amount at cap 20. The margin at cap 5 was 1,225.63. Between caps 5 and 10 the two-move tree recovered more, and neither improved further at cap 20. The 10-evaluation rate-only kernels used 10.34 and 10.29 CPU seconds. On multicopy A GTR, rates alone stopped after five evaluations with zero gain. Following the first rate step with joint rate and weight proposals gained 709.37 at cap 20. The different endpoint responses support testing the choice within the ordinary inference budget.
+
+All 54 fits had independent aioi and IQ-TREE fixed-state scores, including 39 fresh pairs and 15 exact-state replay reuses. Fourteen fixed-DTL evaluations validated the B crossover and the rates-only joint scores at all three caps. These measurements add model-fitting work to previously emitted trees. [Complete 54 fits, kernel and whole-process resources, joint scores and verified replays](post-graft-rates.json.gz)
