@@ -1,3 +1,7 @@
+## November 23 — Four-worker R4 model-fitting prototype on Linux arm64
+
+On eight fixed 10,000-tip conditions, four workers reduced model-fitting wall time by 3.16–3.40× on LG+R4 and 1.66–2.17× on GTR+R4. Aggregate fit CPU rose 4–11% and 45–66% respectively. All 36 processes matched their serial reference on score, fitted parameters and evaluation count, with native and IQ-TREE fixed-parameter replays. The prototype passed 103/103 Linux tests. These timings cover 21 model-optimizer evaluations per process. Ordinary tree-search and cross-platform measurements are reported separately as they finish. [Results and full receipts](validation/r4-score-trajectories-20261123/terminal-site-sampling.md#four-worker-r4-model-fitting-on-gnulinux-arm64)
+
 ## November 23 — Equal-CPU search after short-pattern fitting
 
 Four of six planned three-arm groups have independently checked 10,000-tip endpoints. Against its immediate parent, short-pattern fitting improved the 30-CPU-second C GTR+R4/DTL objective by 314.05 with RF distance 76 in both arms. At 120 CPU seconds the two C DNA endpoints matched. The corresponding 30-second C LG+R4 endpoints also matched. TL17 gained 0.22 sequence log likelihood at 120 CPU seconds with the submitted topology. The actual Apple-only checkout completed 558/560 common-suite runs and a ten-run diagnostic completed 7/10. [Scores, first reached targets and timeout inventories](validation/r4-score-trajectories-20261123/terminal-site-sampling.md#short-pattern-searches-at-equal-cpu-budgets-on-macos)

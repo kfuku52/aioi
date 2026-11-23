@@ -97,3 +97,20 @@ Three executables used the same initial tree and search CPU ceiling on 10,000 ti
 | TL | 120 | -42,404.37 | -42,404.37 | -42,404.15 | 0 / 0 / 0 | none | 120.2 | 120.2 |
 
 At 30 CPU seconds short-pattern fitting improved the C DNA joint objective by 314.05 over its immediate parent with the same RF distance. The two DNA objectives matched at 120 seconds. C protein at 30 seconds also matched its parent, while TL17 at 120 seconds gained 0.22 without moving topology. C protein and Kew DNA at 120 seconds lacked a complete three-arm comparison at this snapshot. Each comparison of final scores uses independent native and IQ-TREE fixed-parameter rescoring of the sequence component. [Enrolled jobs, reported targets, process resources and standing-suite timeouts](short-pattern-cpu-targets.json.gz)
+
+## Four-worker R4 model fitting on GNU/Linux arm64
+
+The experimental native fitter evaluates the four discrete rate categories concurrently on a fixed topology. Each worker visits the same pattern classes, keeps its own partials and transition cache, and writes its category's root likelihoods. The final weighted sum follows the serial order. The test used 10,000 tips, 21 model-optimizer evaluations per process, a four-vCPU Linux arm64 allowance and 6,500 MiB memory. Each condition included the production serial fitter, one worker on the experimental executable, two workers and four workers. Short empirical one- and four-worker runs included both execution orders. The entries compare one and four workers on the **same executable**. Counts give repetitions in each arm. Whole-probe wall time includes process startup, reading inputs and independent rescoring.
+
+| Dataset, alphabet, alignment | Runs at 1 / 4 workers | Fit wall at 1 (s) | Fit wall at 4 (s) | Fit speedup | Fit CPU change | Whole-probe speedup |
+|---|---:|---:|---:|---:|---:|---:|
+| TL-aa-short | 2 / 2 | 7.563 | 2.393 | 3.16× | +8.1% | 2.25× |
+| K-dna-short | 2 / 2 | 0.281 | 0.156 | 1.80× | +46.2% | 1.34× |
+| C-aa-short | 1 / 1 | 12.922 | 3.884 | 3.33× | +10.6% | 2.44× |
+| C-dna-short | 1 / 1 | 0.412 | 0.248 | 1.66× | +66.1% | 1.35× |
+| K-dna-full | 1 / 1 | 1.182 | 0.678 | 1.74× | +57.5% | 1.15× |
+| B-aa-full | 1 / 1 | 18.562 | 5.464 | 3.40× | +10.7% | 2.17× |
+| C-dna-full | 1 / 1 | 2.220 | 1.024 | 2.17× | +44.7% | 1.55× |
+| TL-aa-full | 1 / 1 | 10.447 | 3.124 | 3.34× | +3.9% | 1.95× |
+
+All 36 fits across eight conditions returned the same per-condition final likelihood, frequencies, exchangeabilities, four rates and weights, rate matrix and evaluation count as the serial production build. Every distinct output model was independently evaluated on the same data, tree and branches with aioi and IQ-TREE 3 (absolute tolerances 1e−6 and 1e−4). C and B are simulated multicopy families. K denotes Kew4757 and TL denotes TL17. The short alignments have 47 empirical or 63 simulated patterns. Fixed-tree fit wall speedups were 3.16–3.40× for LG+R4 and 1.66–2.17× for GTR+R4. Aggregate fit CPU rose 4–11% and 45–66% respectively. The ordinary tree-search timings, CPU-capped search quality and the choice of whether to enable the parallel path require their own comparisons. [Prototype diff, input and executable hashes, all times, memory and independent score checks](category-workers-linux-fixed.json.gz)
