@@ -113,3 +113,19 @@ On Kew locus 4757, the ordinary sequence-only search started from the same 10,00
 | Split sweeps, rates and weights | -755,742.75 | +1,508.70 | 62.43 | 0.97 | 120.85 | 426.83 | 1.14 |
 
 All four fits exhausted the 120-second search CPU limit and retained the starting topology. Independent fixed-tree IQ-TREE and aioi replays of each returned model and its branch lengths agreed within 0.0001 log units. The rates-only update reached the higher endpoint while using 633,392 counted evaluations versus 693,539 in stock. The matched split-sweep control changed the terminal score by only 10.89 log units. These four fits are the first verified portion of a 24-fit external-replay panel covering four dataset/model conditions and six schedules per condition. The two before-sweep schedules and the other three conditions are outside this table. The five-method default-mode comparison on this same binary returned 112 successes per method, including all 336 freshly executed aioi fits. [Inputs, final models, trajectories, historical timing date, external replays and five-method audit](kew-early-r4-cpu.json.gz)
+
+## Repeat of the Kew schedule comparison
+
+On the same 10,000 sequences, one worker and a 120 search CPU-second limit, the advantage of updating FreeRate after the first branch sweep changed sign across two frozen experimental builds. Both builds used the same rates-only intervention for this comparison. The second build also contained an optional GTR proposal, disabled in both rows below. The table includes a third unsplit control from the step-length study. All five fits retained the input topology (unrooted RF 0). Within each schedule, the emitted Newick including branch lengths was byte-identical across builds.
+
+| Frozen build | Schedule | Sequence log L | Δ vs same-build unsplit | Counted evaluations | Parameter trials | First CPU s reaching original unsplit |
+|---|---|---:|---:|---:|---:|---:|
+| Ordered FreeRate | Unsplit | -757,251.45 | +0.00 | 693,539 | 12 | 120.02 |
+| Ordered FreeRate | After first sweep | -754,491.05 | +2,760.41 | 633,392 | 79 | 61.29 |
+| GTR proposal study | Unsplit | -754,264.42 | +0.00 | 693,674 | 147 | 120.03 |
+| GTR proposal study | After first sweep | -754,896.97 | -632.54 | 633,337 | 24 | 62.61 |
+| Step-length study | Unsplit | -757,251.73 | +0.00 | 693,529 | 2 | unreached |
+
+The two rates-only fits reached the original unsplit score after about 61–63 recorded search CPU seconds. Only the first surpassed its own unsplit endpoint. The unsplit branch optimizer accepted 37,842 branch updates on all three runs. Counted evaluations excluding the reported parameter trials were identical at 693,527. The final likelihood difference therefore concerns the returned continuous model on identical branches. Whole-process CPU ranged from 120.75 to 121.07 seconds across these five fits and wall time from 372.64 to 461.26 seconds on the shared host. The three executables and host conditions differed. Same-binary paired runs with matched evaluation limits and repeated CPU limits are registered separately to resolve how reproducibly the schedule improves the endpoint.
+
+Independent fixed-tree evaluations with aioi and IQ-TREE 3.1.4 verified all 16 terminal states across the three panels, including all 6 ordered schedules, 6 GTR-study schedules and 4 step-length schedules at this locus and budget. All 16 fits stopped at the requested CPU ceiling and emitted a verified partial result. Maximum absolute discrepancy was below 0.000001 for aioi and 0.00005 for IQ-TREE. Each earlier five-method default-mode suite on the GTR-proposal and step-length executables had 112 successes per method and matched its reference in all 560 scientific outputs and counted evaluations. The 60-second common wall ceiling applied separately to each fit. [All 16 fitted states, independent replays, phase traces and five-method inventories](kew-schedule-repeat.json.gz)
