@@ -14,9 +14,24 @@ def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def linux_processor(cpuinfo):
+    # arm64 Linux can expose the MIDR fields for each core without a model name.
+    cores = []
+    for record in cpuinfo.strip().split('\n\n'):
+        fields = dict((key.strip(), value.strip()) for key, value in
+                      (line.split(':', 1) for line in record.splitlines() if ':' in line))
+        if fields.get('model name'):
+            return fields['model name']
+        if fields.get('CPU implementer') and fields.get('CPU part'):
+            identity = ','.join(f'{key}={fields[key]}' for key in
+                                ('CPU implementer', 'CPU part', 'CPU variant', 'CPU revision') if key in fields)
+            if identity not in cores:
+                cores.append(identity)
+    return ' / '.join([platform.machine(), *sorted(cores)])
+
+
 def linux_host(env):
-    cpu = next(line.split(':', 1)[1].strip() for line in Path('/proc/cpuinfo').read_text().splitlines()
-               if line.startswith('model name'))
+    cpu = linux_processor(Path('/proc/cpuinfo').read_text())
     selected = {key: value for key, value in env.items()
                 if key.startswith(('OMP_', 'OPENBLAS_', 'VECLIB_', 'BEAGLE_', 'LD_'))}
     return dict(platform=platform.platform(), processor=cpu, threads=1,

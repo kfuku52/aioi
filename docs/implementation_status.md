@@ -1,3 +1,7 @@
+## November 23 — Linux arm64 benchmark host identification
+
+The Linux comparison collector now records ARM implementer, part, variant and revision when the kernel supplies those fields instead of a CPU model name. On the arm64 runner the collector read the 112 registered inputs, resolved both executable dependency inventories and measured a GeneRax process successfully. Reordered and repeated CPU records gave the same identification, and an x86-style model name retained its previous value. [Host, execution receipts and verification fixture](validation/r4-score-trajectories-20261123/linux-arm64-collector.json)
+
 ## November 23 — Short-pattern model fitting in ordinary 10,000-tip searches
 
 On AppleClang 21 arm64 Release, compact model fits now also cover 16–63 patterns at 8,192 or more tips. Matched-work 10,000-tip inference used 113.97 → 59.61 process CPU seconds for GTR+R4/DTL on multicopy C and 208.64 → 132.54 for four-worker LG+R4 on empirical TL17. Each pair returned identical fitted trees, parameters, scores and work. TL17 used 111 MiB more peak memory. The measured build passed 107 CTests, independent native and IQ sequence checks, and 560 fresh standing comparisons. [Timing, limits and input scope](validation/r4-score-trajectories-20261123/terminal-site-sampling.md#short-pattern-acceleration-in-ordinary-inference)

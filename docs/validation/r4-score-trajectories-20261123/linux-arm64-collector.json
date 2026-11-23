@@ -1,0 +1,78 @@
+{
+  "host": {
+    "platform": "Linux-7.0.14-linuxkit-aarch64-with-glibc2.39",
+    "processor": "aarch64 / CPU implementer=0x61,CPU part=0x000,CPU variant=0x0,CPU revision=0",
+    "threads": 1,
+    "environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "collector": "1507cc8bb70ce2dc76f3a82b67374f93e9c50837858d23eb4b74c07b39ec8d1f",
+    "node": "74da3ac800fa"
+  },
+  "engines": {
+    "aioi": {
+      "available": true,
+      "path": "/run/build-s/aioi",
+      "executable_sha256": "b43809b2ecb4b6c3a67b293a6ac6202230b0270d3cd9fbcf7d6d0dfeba421857",
+      "libraries": {
+        "/run/build-s/lib/libhmsbeagle-cpu.so.41.0.0": "5410d9f53e14dd746d72260ad8b3cd0ef273fb2142ee6c88a9c7c55bce40e987",
+        "/run/build-s/lib/libhmsbeagle.so.1": "e722f16e1838d809711dc4793931963b2024fae5cdc83454f0e7fe185bf49bef",
+        "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1": "390027e5f45f236bd1838bc54bf464c5ff01d260ab9f8b415ea8276641bce505",
+        "/usr/lib/aarch64-linux-gnu/libc.so.6": "0f1905dc27dbc6715875c70527bc8da846a10084c9c483e9d8ff76dce8d69d0e",
+        "/usr/lib/aarch64-linux-gnu/libgcc_s.so.1": "f2d3ad2bf0b61f6bc944cc37d7b6ab7f88d2582b41ff989ca164803f56cc5f20",
+        "/usr/lib/aarch64-linux-gnu/libm.so.6": "5e0391562de36de323fb9cb0f2c1b6bd6d034c840b1dac018499f5fe4ded1b4a",
+        "/usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33": "6e3112d35cfc86db7ee85b27e1746f67408e2837ff8628b46386c3eabd5682a4"
+      },
+      "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+    },
+    "generax": {
+      "available": true,
+      "path": "/opt/conda/bin/generax",
+      "executable_sha256": "b2844f7d9f1fb38df78bfd463aff6f617f74f97ed086a21b21931996bc6b8958",
+      "libraries": {
+        "/opt/conda/lib/libgcc_s.so.1": "48fef7ea1ce4809a10971762ee6e37959db71d4c9c46f82819eb116d77834ea0",
+        "/opt/conda/lib/libmpi.so.40.30.6": "e9a2e16586ecfd5af21e8948bd99677a2460d1a75952afe4670e464787c3d658",
+        "/opt/conda/lib/libopen-pal.so.40.30.3": "f35846dbab1c6e889332c0c3d0774d1a6ac682eb70ac8e6386faed59b00cee0e",
+        "/opt/conda/lib/libopen-rte.so.40.30.3": "8386fec5f642ca674de6956f5cb9fbe0889fa9a9eb403f895a37fa883636fbc8",
+        "/opt/conda/lib/libstdc++.so.6.0.36": "666dc1e83034d949084f603e04de5934b806c3e0b7b0a105fd5c624aa1d156c6",
+        "/opt/conda/lib/libz.so.1.3.2": "57d9a6bc134c5e4f5295251b03b9723f1714e52a388e8e242de5846e8c634dc7",
+        "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1": "390027e5f45f236bd1838bc54bf464c5ff01d260ab9f8b415ea8276641bce505",
+        "/usr/lib/aarch64-linux-gnu/libc.so.6": "0f1905dc27dbc6715875c70527bc8da846a10084c9c483e9d8ff76dce8d69d0e",
+        "/usr/lib/aarch64-linux-gnu/libdl.so.2": "1c16b2692a155191c97d7fdc5ce937d37c242435f05745046a794a9832b16af4",
+        "/usr/lib/aarch64-linux-gnu/libm.so.6": "5e0391562de36de323fb9cb0f2c1b6bd6d034c840b1dac018499f5fe4ded1b4a",
+        "/usr/lib/aarch64-linux-gnu/libpthread.so.0": "6f1ab9e7d7de142dc5e2feaf6d19faceff0a0f40d5e225c922899f5362b8c353",
+        "/usr/lib/aarch64-linux-gnu/libutil.so.1": "c2c2f3733137b0acaee7b3abb9d6ee8ce05783013bce6e20da363cd7eb986703"
+      },
+      "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+    }
+  },
+  "datasets": 112,
+  "cpu_source": [
+    "CPU implementer\t: 0x61",
+    "CPU part\t: 0x000",
+    "CPU revision\t: 0",
+    "CPU variant\t: 0x0"
+  ],
+  "resource": {
+    "folder": "/work/collector-preflight",
+    "exit_code": 0,
+    "status": "success",
+    "wall_seconds": 0.0863499160000174,
+    "finished_before_deadline": true,
+    "resource_fallback": false,
+    "process_peak_rss_bytes": 12152832,
+    "cpu_seconds": 0.01
+  },
+  "test": "import json,sys,time,os\nfrom pathlib import Path\nsys.path.insert(0,'/repo/benchmarks/generax')\nimport fair_compare as f\nfrom fair_compare_linux import linux_processor,install\ncpu=Path('/proc/cpuinfo').read_text()\nassert 'model name' not in cpu and 'CPU implementer' in cpu\namd='processor : 0\\nmodel name : Generic test processor\\n\\nprocessor : 1\\nmodel name : Generic test processor'\narm='processor: 0\\nCPU implementer: 0x41\\nCPU part: 0xd08\\nCPU variant: 0x1\\nCPU revision: 0'\nother=arm.replace('0xd08','0xd05')\nassert linux_processor(amd)=='Generic test processor'\nassert linux_processor(arm+'\\n\\n'+other)==linux_processor(other+'\\n\\n'+arm)\nassert linux_processor(arm+'\\n\\n'+arm)==linux_processor(arm) and '0xd05' in linux_processor(arm+'\\n\\n'+other)\nassert linux_processor('processor : 0')=='aarch64'\ninstall(vars(f));host=f.host();assert 'CPU implementer=' in host['processor']\nds=f.datasets(f.read(f.ROOT/'benchmarks/generax/fair_suite.json'));assert len(ds)==112\nbins={k:f.engine(p) for k,p in [('aioi','/run/build-s/aioi'),('generax','/opt/conda/bin/generax')]};assert all(z['available'] for z in bins.values())\nz=f.execute(['/opt/conda/bin/generax','--help'],Path('/work/collector-preflight'),time.perf_counter()+60)\nout=dict(host=host,engines=bins,datasets=len(ds),cpu_source=sorted({l for l in cpu.splitlines() if l.startswith(('CPU part','CPU variant','CPU revision','CPU implementer'))}),resource=z)\nPath('/work/preflight.json').write_text(json.dumps(out,indent=2));print(host['processor'],len(ds),str(z)[:145])\n",
+  "invocation": "set -eu\nj=/private/tmp/aioi-10k-campaign.FDbZ5ion\nroot=/opt/benchmark/user/worktrees/snapshot/aioi\nd=\"$j/gnu-short-standing\"\nexec docker run --rm --platform linux/arm64 --pull=never --network none --cpus 1 --memory 700m --mount \"type=bind,source=$root,target=/repo,readonly\" --mount \"type=bind,source=$d,target=/work\" --mount \"type=bind,source=$d/datasets,target=/repo/benchmarks/results,readonly\" --mount \"type=bind,source=$j/gnu-short-patterns,target=/run,readonly\" --mount \"type=bind,source=$d/time/usr/bin/time,target=/usr/bin/time,readonly\" -e PYTHONPATH=/work/python -e OMPI_MCA_plm_rsh_agent=/bin/false --entrypoint /opt/conda/bin/python local/aioi-safety-base:20261026 /work/preflight.py\n",
+  "outputs": {
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout.log": "e7b675309989a9c88e7e5143e68730b1ffe98e7701a1b509642517b694f37ae3",
+    "command.json": "41e2d21e3a3c91e60f974fce5557a969f4353ec96ceed6ef6ec8719b6d7d9648",
+    "resource.time": "0ccf0334013a84e46871eabdb91e65caba2a572822691a82493424c12ae22d18"
+  },
+  "collector": "1507cc8bb70ce2dc76f3a82b67374f93e9c50837858d23eb4b74c07b39ec8d1f",
+  "image": "sha256:875a6b5926b47eabed44cd8de5f6820b416a378da2945e26edaf379317be438a"
+}
