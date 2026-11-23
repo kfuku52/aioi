@@ -1,3 +1,7 @@
+## November 23 — Sampling sites to fit FreeRate on six 10,000-tip endpoints
+
+At five evaluations, both quarter-site samples improved multicopy B LG+R4 by 755 full-alignment log units in 3.71–3.74 fit CPU seconds, versus 742 in 5.17 seconds using all sites. On Kew 4471 LG+R4 they retained 18–30 of the full update's 90-unit gain. On TL17 the two subsets placed above and below the full-site score. All 30 reported configurations passed fixed-state native and IQ-TREE scoring. Twenty additional workspace-lifetime controls preserved the fitted result in every run, with mixed peak RSS changes. [Scores, subset seeds, failure recovery and memory](validation/r4-score-trajectories-20261123/terminal-site-sampling.md)
+
 ## November 23 — Early branch-scale profiling consumed the first topology move on both 10,000-tip protein families
 
 At the same 120 search CPU seconds and one worker, early FreeRate selection with a full-data branch-scale profile left zero topology candidates on both multicopy LG+R4 families. The stock schedules evaluated nine and eight candidates. Their final joint scores were higher by 11,717.89 and 13,200.09 units. On GTR+R4 the same experimental schedule gained 1,279.89 units on B and lost 316.43 on A. Native and IQ-TREE fixed-state replays verified all 34 study and reference endpoints. [Per-family schedules, first accepted moves and consumed budgets](validation/r4-score-trajectories-20261123/common-scale.md#matched-cpu-schedules-on-multicopy-families-a-and-b)
