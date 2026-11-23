@@ -110,3 +110,33 @@ IQ-TREE rescored six ordinary 10,000-tip endpoints using the same substitution f
 On B GTR, the combined refit gained 70.31 despite separate gains of only 0.44 and 6.81. On A GTR, branches alone gained 763.37, while on both B protein trees the model accounted for most of the recovered sequence likelihood. These gains come from extra computation on previously returned states.
 
 The original 18 runs produced ten verified fits, six model-only option errors and two 1,800-second wall timeouts. All six model-only reruns using fixed branches and the 1-BFGS optimizer succeeded, for 16 verified states across 24 executed processes. All 16 preserved every input split and passed fixed-state replay with both engines. The two combined timeouts spent 515.96 CPU seconds on Kew 4757 and 634.28 on TL17. Neither wrote a resumable model checkpoint. Separate fresh runs were enrolled with a 7,200-second wall ceiling. [Terminal results, original failures, commands, input and output inventories, resource use and full replays](iq-terminal-continuous-refits.json.gz)
+
+## Two versus three early moves with a reserved update
+
+Both early-SPR settings on multicopy family B benefited from spending up to five evaluations of the original 120-search-CPU-second allowance on FreeRate rates. Across the eight ordinary LG+R4/DTL fits, the two-move topology had RF 28 and the three-move topology RF 8. Each group used one worker. The final model update kept the incumbent topology and branch lengths.
+
+| Early SPR moves | Joint log L, continue ordinary search | Joint log L, reserved rate step | Gain over continuation | Search CPU s, continue → refit | Whole CPU s, continue → refit | Peak GiB, continue → refit |
+|---|---:|---:|---:|---:|---:|---:|
+| Two | −1,309,572.52 | −1,308,006.97 | +1,565.56 | 120.35 → 115.45 | 150.53 → 145.66 | 2.14 → 4.15 |
+| Three | −1,309,358.14 | −1,307,798.58 | +1,559.57 | 120.75 → 115.80 | 151.33 → 147.20 | 3.66 → 3.68 |
+
+In the two-move group, the unspent reservation cost 700.55 joint units relative to continuation. Spending it on coordinate fitting still cost 687.32. The rate step improved its own incumbent by 2,264.67. The two- and three-move rate arms reached the score of their respective continuation controls by 115.45 and 115.80 CPU seconds. The first accepted topology change occurred at 4.91 and 5.28 seconds, respectively. Both groups passed independent sequence replays and native final DTL verification. These are eight budget-limited fits among 44 registered, on the same family. Three moves finished 214.38 units ahead with ordinary continuation and 208.39 ahead with the reserved rate update. The original independent 120-second runs earlier in this report had a different ordering before refitting. Their terminal branch vectors and model fits depend on how much work the timer admits.
+
+## Choosing the second five-evaluation step
+
+After five rate-only evaluations on a saved state, we tested either trying rates again or moving rates and weights together. A third rule repeated a productive rate step and switched to a joint direction when the first step was flat. A fourth used that rule and also profiled conditional weights in the final batch. The table gives sequence log-likelihood gains over each native starting state at a common ceiling of ten evaluations.
+
+| Starting state | Repeat rates until flat | Always switch to joint | Switch to joint only on flat rates | Also profile weights in last batch |
+|---|---:|---:|---:|---:|
+| Kew 4757 GTR | 2,649.23 | 2,384.73 | 2,649.23 | 2,673.36 |
+| Kew LG | 297.34 | 259.33 | 297.34 | 302.25 |
+| B LG, three early moves | 2,520.92 | 2,488.41 | 2,520.92 | 2,522.41 |
+| B LG, two early moves | 1,873.95 | 883.73 | 1,873.95 | 1,875.41 |
+| A LG | 1,330.33 | 1,126.27 | 1,330.33 | 1,331.53 |
+| Kew TL17 LG | 529.18 | 503.80 | 529.18 | 536.64 |
+| A GTR, 120-second incumbent | 0.00 | 516.22 | 516.22 | 303.50 |
+| B GTR | 0.00 | 584.44 | 584.44 | 321.46 |
+| B GTR, 600-second incumbent | 0.00 | 4.77 | 4.77 | 4.77 |
+| Kew TL17 GTR | 0.00 | 0.00 | 0.00 | 0.00 |
+
+On all six states with an improving first rate step, continuing in the rate direction beat an immediate switch to the joint direction. For the four flat first steps, the joint direction recovered likelihood on three. Profiling weights in the second batch yielded another 1.20–24.12 units on the six productive starts, but displaced better joint proposals on two flat starts. The rates-only arm stopped after five actual evaluations if flat. This is a common cap, with realized per-step and whole-process times in the inventory. All 40 fits passed independent native and IQ-TREE checks, including 30 fresh score pairs and ten verified exact reuses; the largest absolute IQ-TREE difference was below 0.000048. Four starting states extend the preceding six-state panel. Multiple states share a family or locus. The separate 15-evaluation groups remain outside this snapshot. [All eight ordinary fits, per-step work, model-only controls, time to historical and within-group targets, and replay outputs](terminal-rates-two-topologies.json.gz)
