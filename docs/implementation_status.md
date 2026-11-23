@@ -1,3 +1,7 @@
+## November 23 — Early SPR improves accuracy on independent 10,000-tip family C
+
+Under a one-worker 120-search-CPU-second LG+R4/DTL ceiling, three early SPR groups plus a short terminal rate fit improved the joint score by 17,599.28 over production, with true unrooted RF 16 versus 76. The first accepted move occurred at 4.49 versus 97.97 search CPU seconds, and the prototype reached the production endpoint score by 41.08 seconds. Whole-process CPU was 147.09 versus 141.63 seconds. All eight pre-specified protein arms passed independent state rescoring. [Eight schedules, equal ceilings, consumed CPU, RF and target crossings](validation/r4-score-trajectories-20261123/independent-multicopy.md#all-eight-120-second-protein-searches-on-family-c)
+
 ## November 23 — Model fitting at the empirical search-budget boundary
 
 On a 10,000-tip Kew 4757 GTR+R4 tree, 135 additional stock model trials on the same branch vector gained 2,987.03 sequence units. The early-rate schedule's advantage fell from 4,114.54 at 693,539 total evaluations to 14.41 at 700,000. Across three paired 120-search-CPU-second runs its Kew score difference ranged from −85.57 to +2,760.41. On TL17 LG+R4 all three gained 480.10–489.18. Both fixed-state scorers verified all 24 endpoints. [Evaluation counts, repetitions and score crossings](validation/r4-score-trajectories-20261123/common-scale.md#how-the-model-fitting-phase-changes-the-empirical-score-at-a-budget-boundary)

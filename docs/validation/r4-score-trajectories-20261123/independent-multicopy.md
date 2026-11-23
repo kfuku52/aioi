@@ -79,3 +79,22 @@ Family C was registered before inference. Its 10,000 gene tips map to 1,000 spec
 | Adopted 831dae40 | −1,264,145.05 | −25,873.09 | −1,290,018.15 | 76 | 539,200 | 120.57 | 141.63 | 561.72 | 2.10 |
 
 The adopted build gained 11,566.81 joint log units. Its first improving topology change, at 97.97 search CPU seconds, also reached the historical terminal score. The historical fit retained the input topology. Fixed-state native and IQ-TREE checks verified both terminal sequence scores, and the independent native DTL check passed for each. This is one execution per binary on a shared host and the first two of 24 registered fits. Each comparison includes the accumulated changes from 899a80c8 to 831dae40. [Prospective suite, input and executable fingerprints, scientific outputs and recorded time to the historical score](third-family-baselines.json.gz)
+
+## All eight 120-second protein searches on family C
+
+Family C was generated independently from the previous simulations, using the same model of a 10,000-tip gene family in 1,000 species. All eight pre-specified LG+R4/DTL schedules started from the same tree at unrooted RF 114 to the known generating tree, and used one worker. The early-search prototype combined an initial rate screen, early SPR groups and local branch polishing. Its two- and three-group variants were each run with ordinary continuation and with a short terminal rate fit. Each schedule had a 120-search-CPU-second ceiling. Verification and reporting were charged to whole-process CPU.
+
+| Schedule | First accepted topology move, search CPU s | True unrooted RF | Final joint score | Search CPU s | Whole CPU s | Shared-host elapsed s |
+|---|---:|---:|---:|---:|---:|---:|
+| Historical 899a80c8 | none | 114 | −1,301,584.96 | 120.86 | 149.70 | 707.50 |
+| Production 831dae40 | 97.97 | 76 | −1,290,018.15 | 120.57 | 141.63 | 561.72 |
+| Default topology, ordinary continuation | 97.40 | 76 | −1,290,018.15 | 120.73 | 141.68 | 529.39 |
+| Default topology, adaptive terminal fit | 95.87 | 76 | −1,290,078.55 | 115.99 | 137.30 | 537.22 |
+| Two early groups, ordinary continuation | 4.75 | 42 | −1,274,297.05 | 120.08 | 149.16 | 543.86 |
+| Two early groups, terminal rates | 4.63 | 42 | −1,272,612.62 | 115.36 | 145.04 | 573.37 |
+| Three early groups, ordinary continuation | 4.54 | 16 | −1,274,106.16 | 120.56 | 149.33 | 554.92 |
+| Three early groups, terminal rates | 4.49 | 16 | −1,272,418.87 | 116.03 | 147.09 | 688.07 |
+
+The three-group schedule with terminal rates gained 17,599.28 joint units relative to production and reduced unrooted RF from 76 to 16. It first matched production's final score in a recorded checkpoint at 41.08 search CPU seconds. Whole-process CPU increased from 141.63 to 147.09 seconds. The two-group schedule with terminal rates crossed that threshold at 38.46 seconds. At fixed early-search policy, five terminal rate evaluations improved the final score by 1,684.43 units after two groups and 1,687.29 after three, at the same respective RF. The adaptive terminal fit with default topology lost 60.40 units against its ordinary continuation.
+
+All eight fits stopped at budget with final joint verification, and independent native and IQ-TREE checks on the returned sequence states. The search suite contains 24 runs. This completed panel covers its eight 120-second protein conditions, with single executions on one independently generated family. The archive includes first target crossings, stop reasons, actual resource use and all model parameters. [Full protein panel and cross-scorer receipts](third-family-protein-search.json.gz)
