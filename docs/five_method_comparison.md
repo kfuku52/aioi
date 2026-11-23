@@ -1,3 +1,7 @@
+## November 23 — adopted category-parallel Release on Apple arm64
+
+The production binary completed the full default suite. GeneRax DL, GeneRax DTL, aioi DL, aioi DTL and aioi DTLX each succeeded on 112/112 inputs at the registered 60-second wall ceiling, with zero partials, failures, timeouts, missing or reused runs. Family-mean whole wall times in method order were 0.4902, 0.5110, 0.4694, 0.4780 and 1.4246 seconds. All 560 inventories, objective, scientific fields, tree metrics and counted work matched the Apple reference. The one-worker default suite and the separately enrolled four-worker 10,000-tip studies have independent budgets. [Full verified suite, commands and resources](validation/r4-score-trajectories-20261123/category-production-apple-standing.json.gz)
+
 ## November 23 — production parallel FreeRate checkout, GNU arm64
 
 Each of GeneRax DL, GeneRax DTL, aioi DL, aioi DTL and aioi DTLX completed 112/112 inputs at the registered 60-second wall ceiling. All 560 runs were fresh, with zero partial, failed, timed-out or missing rows. Family-mean wall seconds in that order were 1.180, 1.158, 0.430, 1.153 and 6.449. Output inventories, independently recomputed RF, estimates, objective, returned tree and counted work matched the reference scientifically. This one-worker JC regression suite and the four-worker 10,000-tip FreeRate experiments exercise different model and concurrency settings. [Protocol, status counts, executable fingerprints and all receipts](validation/r4-score-trajectories-20261123/category-checked-gnu.json.gz)

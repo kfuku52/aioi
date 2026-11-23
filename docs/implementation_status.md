@@ -1,3 +1,7 @@
+## November 23 — completed Apple whole-command parallel qualification
+
+At 600,000 counted evaluations on 10,000-tip multicopy C LG+R4/DTL, the production release reduced whole elapsed from 596.81 to 270.09 seconds (2.21×) and time to the common terminal score from 578.54 to 253.53 seconds. Peak RSS rose from 2,320 to 2,483 MiB. Three further completed pairs gave 1.00–1.17×. All eight returned matching scientific outputs and passed independent sequence scoring. The full 256-site B protein comparison of the preceding Linux prototype measured 832.53 to 484.77 seconds (1.72×) at equal work. [Runs, platform and implementation differences, and five-method evidence](validation/r4-score-trajectories-20261123/terminal-site-sampling.md#four-completed-apple-production-comparisons)
+
 ## November 23 — full-length ordinary production versus GeneRax checkpoints
 
 For 10,000 tips and 1,000 species under a common DTL root and common propensities, the adopted four-thread joint searches scored +1,371.97 on GTR+R4 and +5,089.86 on LG+R4 against GeneRax's radius-3 DNA and radius-1 protein checkpoints. The sequence components gained +1,356.68 and +5,073.76. Aioi recovered the generating unrooted topology in both cases. GeneRax's checkpoints were each 44 RF splits away and both searches were unfinished. [All 24 fixed-score evaluations, topology and continuous-parameter crossovers](validation/r4-score-trajectories-20261123/generax-checkpoints.md#current-production-versus-the-ordinary-generax-dna-and-protein-checkpoints)
