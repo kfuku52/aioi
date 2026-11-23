@@ -1,3 +1,7 @@
+## November 23 — Choosing better model steps at a fixed budget
+
+With the same 13 full likelihood evaluations, adaptive GTR step lengths improved nine of ten fixed states and tied once. Early C gained 1,191.33 sequence units versus 653.01 with preset lengths. Empirical Kew 4757 gained 225.82 versus 59.81. In a separate 120-cell panel, transferring a complete same-source FreeRate mixture improved 6/10 fitted endpoints and a cross-source mixture improved 1/10. [Equal-work GTR fits](validation/r4-score-trajectories-20261123/gtr-start-default.md#choosing-all-four-gtr-step-lengths-at-the-same-evaluation-cost) · [FreeRate transfer on submitted and fitted branches](validation/r4-score-trajectories-20261123/model-refit-crossover.md#transferring-a-fitted-freerate-mixture-between-gene-families)
+
 ## November 23 — Historical baseline and all 120-second GTR schedules on family C
 
 Production beat 899a80c8 by 82,143.86 joint units. The three-early-SPR plus rate schedule beat it by 80,712.35 and moved its first clade at 2.71 versus production's 52.05 search CPU seconds. The early schedule finished after consuming 111.03 of its 120 search CPU seconds. At matched shared-edge lengths the early topology gained 417.12–1,580.34 sequence units across four GTR+R4 assignments. [All eight search receipts, time to baseline, memory and both scoring engines](validation/r4-score-trajectories-20261123/independent-multicopy.md#all-eight-120-second-dna-searches-on-family-c)

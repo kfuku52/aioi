@@ -160,3 +160,22 @@ A forward finite difference reuses the current site-pattern likelihoods when est
 | TL17 | +0.00 | +0.00 | +0.00 | 0.77 / 1.14 |
 
 Giving each state equal weight, the sum of per-state mean fitting CPU fell from 19.98 to 12.44 seconds (37.7%). Including input, setup and independent native verification, process CPU fell from 33.36 to 25.71 seconds (22.9%). The corresponding elapsed times were 164.32 and 119.09 seconds on the shared host. Mean peak RSS across the ten states was 1.76 GiB for centered and 1.78 GiB for forward. On early C a ten-evaluation forward update with just one scored proposal gained 353.68 sequence units. All 64 recorded fits passed native and IQ-TREE scoring checks. One earlier successful probe had its stdout discarded by the timing driver and was repeated to capture the score and gradient. These costs apply to fitting the substitution block on fixed branches. [All 64 fits, measured CPU and memory, full model states and independent score receipts](forward-gtr-fits.json.gz)
+
+## Choosing all four GTR step lengths at the same evaluation cost
+
+On ten fixed 10,000-tip GTR+R4 states, both methods used the same starting score and eight forward perturbations to estimate the update direction. The reference priced lengths 1, 0.5, 2 and 0.25. The candidate used the four trials to expand while scores improved, up to length 8, and to refine a bracket when scores turned down. Each arm retained its best full-data likelihood including the starting point. All 24 fits consumed exactly 13 evaluations. Independent checks reproduced all 96 trial-length decisions and verified each fitted sequence likelihood in aioi and IQ-TREE.
+
+| Fixed branches | Gain, four preset lengths | Gain, four adaptive lengths |
+|---|---:|---:|
+| Family C, early topology | +653.01 | +1,191.33 |
+| Family C, adaptive/default topology | +292.93 | +302.93 |
+| Family C, production | +1.37 | +1.42 |
+| Multicopy B | +448.14 | +502.52 |
+| Multicopy A | +350.85 | +371.87 |
+| B, after 600 search CPU seconds | +0.909 | +0.914 |
+| Empirical Kew 4757 | +59.81 | +225.82 |
+| Kew 4757 after a rate step | +71.42 | +268.10 |
+| Kew 4757 after external model fitting | +0.0052 | +0.0193 |
+| Empirical TL17 | +0.00 | +0.00 |
+
+Nine states gained more with adaptive lengths and one tied within 0.000001 log units. On the early C tree this reduced the 1,431.52-unit deficit to the original production endpoint to 240.19 units, using an extra fixed-tree fit; production's own extra fit gained 1.42. Across the ten equally weighted states the sum of per-state mean fitting CPU was 12.01 seconds for preset lengths and 12.32 seconds for adaptive lengths. Whole-process CPU was 24.77 and 25.13 seconds, respectively. The ordinary-search experiment charges these proposals to the original search budget. [Step lengths, gains, all timings, full output inventories and independent checks](adaptive-gtr-lines.json.gz)

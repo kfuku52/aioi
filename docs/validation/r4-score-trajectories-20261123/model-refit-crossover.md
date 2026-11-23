@@ -201,3 +201,17 @@ Eight complete 10,000-tip searches on simulated multicopy B (LG+R4/DTL) and empi
 | Interpolated, 10 evaluations | +12,551.48 | +2,067.63 | +529.86 | +2,664.47 |
 
 All B trees had RF 66 to truth. B's first accepted SPR arrived at 119.57 CPU seconds with the update disabled and at 103.53–105.11 seconds with it enabled. This divergence occurred **before the model update ran**. The two “gain inside update” columns measure the change from entry to exit of the update itself. Kew retained the supplied topology in every arm. The original suite schedules 44 runs. A separate panel fixes the evaluation count around the actual model entry point to control for work accomplished before the CPU cutoff. [Eight fit inventories, original targets, model-step traces and independent checks](postgrid-first-groups.json.gz)
+
+## Transferring a fitted FreeRate mixture between gene families
+
+Each of five recipients was evaluated in DNA and protein on both its submitted tree and its fitted endpoint tree, covering 120 fixed states. A donor was another family of the same alphabet. The same-source assignment paired simulations with simulations or plant loci with plant loci. The other-source assignment crossed those groups. The donor choice and complete or midpoint mixture were fixed before evaluation. Frequencies, exchangeabilities, tree and lengths came from the recipient. Both evaluators agreed on every cell.
+
+| Proposal | Improved on submitted branches, /10 | Median change | Improved on fitted branches, /10 | Median change |
+|---|---:|---:|---:|---:|
+| Entire same-source mixture | 7 | +1,333.9 | 6 | +278.2 |
+| Midpoint with same-source mixture | 7 | +1,441.3 | 5 | +59.5 |
+| Entire other-source mixture | 2 | −2,760.9 | 1 | −3,489.0 |
+| Midpoint with other-source mixture | 3 | −1,825.5 | 3 | −1,630.9 |
+| Recipient's own short fit on its endpoint branches | 7 | +257.7 | 9 | +581.5 |
+
+On fitted branches the entire same-source donor could gain 29,345.7 sequence units or lose 21,710.6. Both extremes are included in the table's denominator. The short recipient fit tied once on the fitted branches. The submissions use the same fitted recipient Q, and a previously trained donor has its own fitting cost. Whole-search warm-start trials and sampled candidate screening have separate resource measurements. [All 120 cells, donor and recipient identities, full models and native/IQ-TREE score inventories](freerate-donor-transfer.json.gz)
