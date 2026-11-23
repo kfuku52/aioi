@@ -18,3 +18,20 @@ The table gives median constructor process CPU in milliseconds. Each dataset and
 The pair table uses at most 4,096 labels, and only uses direct indexing when the Cartesian product of the two child classes fits. The direct tip table covers small masks and singleton observations, with the hash-map path for other masks. When one child already has a distinct identifier for every global pattern, every pair at its parent is distinct and can be assigned directly in site order.
 
 All 100 measured processes produced the same complete array fingerprint as their corresponding stock input. The four 16-tip fixtures exercised one, 128, 256 and 4,104 patterns, ambiguous and mostly missing observations, duplicated tips and reversed child order. Their class labels were independently checked at every node. All five probes also reproduced the input parser's rejection of a wholly missing taxon on the original fixture. The initial interruption and all 40 large successful measurements before it are identified in the archive. On the small ambiguous protein fixture the last prototype took 0.247 versus 0.182 ms. The four 10,000-tip protein inputs had zero joins eligible for the original bounded dense pair table. Whole-search timing and likelihood require separate runs of the actual inference executable. [Sources, inputs, construction and end-to-end process timing, memory and hashes](pattern-class-construction.json.gz)
+
+## Using bounded arrays for sparse child pairs
+
+A second 100-process comparison repeated the stock and combined lookup executables. It also widened the direct table to four entries per pattern (at most 4,096 labels), used linear probing to look up sparse child pairs, and combined those two changes. Linear probing compares the complete pair on collision, uses at most 8,192 labels for up to 4,096 global patterns, and leaves the existing hash map available for larger inputs. Each process independently reconstructed the same full class representation. The table gives median constructor CPU in milliseconds under the same rotation and repetition protocol.
+
+| Dataset and alignment | Stock | Prior combined lookup | Wider direct table | Sparse pairs | Wide and sparse |
+|---|---:|---:|---:|---:|---:|
+| Multicopy B, protein | 157.91 | 93.66 | 71.64 | 50.52 | 51.40 |
+| Multicopy B, DNA | 264.09 | 130.07 | 128.27 | 101.39 | 87.01 |
+| Kew 4757, protein | 108.96 | 62.57 | 56.19 | 48.12 | 45.55 |
+| Kew 4757, DNA | 251.97 | 123.82 | 101.55 | 100.61 | 100.73 |
+| Multicopy A, protein | 163.27 | 88.74 | 77.00 | 51.49 | 47.30 |
+| Multicopy A, DNA | 264.49 | 142.83 | 127.37 | 98.63 | 93.14 |
+| TL17, protein | 91.18 | 56.02 | 49.73 | 38.80 | 40.79 |
+| TL17, DNA | 229.60 | 98.71 | 89.80 | 96.13 | 86.08 |
+
+The combined prototype reduced construction CPU by 13–47% over the previous combined lookup on the eight large inputs. The wider table covered 4,703–6,241 of the 9,999 protein joins. The sparse array covered 3,747–5,185 more. An untimed diagnostic counted actual eligible joins and reproduced the same full representation. Five joins on the 4,104-pattern fixture exercised the hash-map fallback. Fresh matched-work and search-CPU inference measurements were registered on macOS and Linux. Their cost includes branch optimization, reconciliation and tree search. [All second-panel runs, scope limits, diagnostic coverage and candidate source](pattern-class-joins.json.gz)

@@ -1,3 +1,7 @@
+## November 23 — Bounded indexing of sparse subtree pattern pairs
+
+Widening the dense lookup and using bounded linear probing for sparse pairs improved the previous constructor prototype on all eight 10,000-tip alignments. Relative to stock in the same run, construction fell from 91–163 to 41–51 ms for protein and from 230–264 to 86–101 ms for DNA. All 100 second-panel processes reproduced the original class identifiers and layout. Whole-inference calibration remains separate. [Per-input timing, actual path counts and large-input fallback](validation/r4-score-trajectories-20261123/pattern-class-construction.md#using-bounded-arrays-for-sparse-child-pairs)
+
 ## November 23 — Faster construction of subtree site classes on eight 10,000-tip alignments
 
 Bounded lookups for tip observations and child-class pairs, with direct assignment for unique children, reduced median construction CPU from 90–156 to 57–89 ms on four protein inputs and from 223–250 to 97–131 ms on their DNA alignments. All 100 measured processes reproduced the complete stock class representation. This measures fixed-tree model workspace setup. Linux and macOS inference calibrations were registered separately. [All five implementations, per-input times and exact-output checks](validation/r4-score-trajectories-20261123/pattern-class-construction.md)
