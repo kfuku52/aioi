@@ -1,3 +1,13 @@
+## November 23 — Three search and model-fitting studies
+
+All three executables completed 112 inputs in each of five methods on November 23, for 1,680 newly measured fits across 20 families. The table shows equal-family mean wall seconds under the common 60-second ceiling on the shared Apple arm64 host. Every tree, scientific outcome and native evaluation count matched the reference. Each method had zero missing, failed, partial or timed-out rows. The default JC suite and the separate 10,000-tip GTR/LG experiments have different models and budgets. [All three protocols, exact keys, output inventories and timings](validation/r4-score-trajectories-20261123/terminal-search-standing.json.gz)
+
+| Executable | GeneRax DL | GeneRax DTL | aioi DL | aioi DTL | aioi DTLX |
+|---|---:|---:|---:|---:|---:|
+| Terminal GTR direction after early moves | 2.644 | 2.553 | 1.942 | 1.996 | 6.262 |
+| Branch selection around grafts | 2.507 | 2.434 | 1.924 | 2.134 | 6.330 |
+| Spending the remaining model budget | 2.809 | 2.737 | 2.057 | 2.120 | 6.948 |
+
 ## November 23 — Reusing DNA child-class projections in the working checkout
 
 The release executable completed 560 fresh runs on 112 inputs across 20 equally weighted families. GeneRax DL, GeneRax DTL, aioi DL, aioi DTL and aioi DTLX each returned 112 successes with zero failures, timeouts, partial or missing results. Their family-mean wall times were 2.833, 2.619, 2.377, 2.381 and 7.411 seconds, respectively, with one worker and a common 60-second wall ceiling. All scientific fields, trees and native evaluation counts matched the reference. This JC regression suite and the separate 10,000-tip GTR speed measurements ran on a shared Apple arm64 host. [Executables, run keys, output inventory and times for all five methods](validation/r4-score-trajectories-20261123/checkout-dna-class-standing.json.gz)

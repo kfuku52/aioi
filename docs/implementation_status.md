@@ -1,3 +1,7 @@
+## November 23 — Standing checks for three ordinary-search prototypes
+
+The terminal GTR update, graft branch ordering and model-budget refill each completed 560 fresh five-method rows. All scientific results and counted native evaluations matched the reference under the common wall ceiling. [Five-method timings and all run inventories](validation/r4-score-trajectories-20261123/terminal-search-standing.json.gz)
+
 ## November 23 — Ranking FreeRate candidates after branch fitting
 
 Scoring candidates on a stratified quarter of the sites recovered the best full-data likelihood in all 12 GTR/LG cases. Whole-process CPU summed over six fixed trees per alphabet fell from 6.93 to 6.29 seconds for GTR and 36.57 to 35.17 for LG. Each eighth-site seed recovered 8/12. Full replays covered all 92 candidate/recipient combinations. The independent four-run GTR kernel comparison also completed on family C, with identical scores and mean CPU 142.20 → 125.82 seconds (−11.52%). [Candidate ranking, data-specific costs and gains](validation/r4-score-trajectories-20261123/model-refit-crossover.md#ranking-external-freerate-mixtures-after-branch-fitting) · [All four C kernel runs](validation/r4-score-trajectories-20261123/checkout-dna-class-c-complete.json.gz)
