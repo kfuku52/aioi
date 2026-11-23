@@ -56,3 +56,40 @@ A separate experiment retained a child transition-matrix product within a single
 | TL17, LG+R4 | 0.96 | 1.00 |
 
 All 24 optimizer processes agreed within each pair on the returned model (including Q, four rates and weights), number of evaluations, stopping state and final score. The independent final scorer agreed within 0.0000001 log units. Each cell measured one process per arm. The DNA improvement supports an ordinary inference test with this optimization enabled for GTR+R4. The protein fits took up to 6% more process CPU with reuse. [Matched fits, direct traces, experimental kernel and input hashes](fixed-child-classes.json.gz)
+
+## Two-platform whole-search comparison on the integrated parent
+
+The unchanged child's four-state transition product can be reused while successive certified branch edits visit the same ancestor. This prototype caches at most 32 ancestors and 12 MiB of projections. It requires an unblocked four-category DNA FreeRate fit with at least 64 compressed patterns. It bypasses protein and explicit-memory-limit fits. Multicopy A and B each have 10,000 tips mapped to 1,000 species. The Kew controls have 10,000 distinct species. The macOS comparison added the cache to the integrated repeated-leaf reconciliation verifier. The AArch64 GNU/Linux comparison used its frozen GTR-start parent with the same scalar-transition arithmetic repair on both arms.
+
+At fixed evaluation counts, both executables returned identical trees including lengths, scores, fitted model, search and logical/physical counters within each comparison. With an explicit memory limit on Linux the cache sizes derived from process memory differed, and the actual streaming/block configuration and its scientific results agreed. The table gives whole-process arithmetic means on the shared host. RSS uses the largest process in each arm.
+
+| Platform | Case | Fixed evaluations | Runs per arm | CPU s, stock → cache | Wall s, stock → cache | Peak GiB, stock → cache |
+|---|---|---:|---:|---:|---:|---:|
+| macOS | Kew 4757 GTR | 100,000 | 2 | 16.16 → 14.01 | 49.47 → 42.04 | 1.63 → 1.82 |
+| macOS | Multicopy B GTR | 180,000 | 2 | 37.44 → 34.77 | 96.54 → 85.87 | 2.16 → 1.78 |
+| macOS | Multicopy A GTR | 554,103 | 1 | 221.11 → 205.25 | 827.89 → 668.38 | 1.55 → 1.58 |
+| macOS | Kew 4471 GTR | 180,000 | 1 | 44.78 → 37.94 | 156.82 → 127.29 | 2.65 → 2.66 |
+| macOS | Multicopy B LG | 1,000 | 1 | 21.39 → 22.25 | 61.73 → 64.41 | 2.17 → 2.03 |
+| macOS | Kew 4757 GTR 6GiB | 1,000 | 1 | 2.33 → 2.42 | 8.41 → 7.99 | 3.04 → 2.21 |
+| macOS | A, true start GTR | 180,000 | 1 | 35.81 → 33.23 | 115.63 → 110.90 | 1.58 → 1.59 |
+| GNU/Linux | Multicopy B GTR | 180,000 | 2 | 80.86 → 78.29 | 41.23 → 38.36 | 1.55 → 1.55 |
+| GNU/Linux | Kew 4757 GTR | 100,000 | 2 | 14.73 → 12.90 | 14.79 → 12.97 | 1.10 → 1.10 |
+| GNU/Linux | Multicopy A GTR | 180,000 | 1 | 121.11 → 104.03 | 64.71 → 50.43 | 1.55 → 1.55 |
+| GNU/Linux | Kew 4757 LG | 1,000 | 1 | 7.12 → 6.69 | 7.32 → 6.84 | 1.55 → 1.55 |
+| GNU/Linux | Kew 4757 GTR 2GiB | 1 | 1 | 2.25 → 2.35 | 2.55 → 2.51 | 0.52 → 0.52 |
+| GNU/Linux | Multicopy A GTR | 554,103 | 1 | 372.44 → 323.26 | 304.49 → 269.69 | 1.62 → 1.62 |
+
+At 120 search CPU seconds the first recorded improvement in topology occurred 6.63–7.88 seconds sooner with the cache in the three multicopy DNA comparisons. The macOS LG control reached its first SPR later and returned a lower joint score. Each row is one pair. The historical 899a80c8 target comes from one-worker macOS fits. The timed multicopy pairs used four workers, Kew used one, and the Linux rows also differ in platform from the historical target. Recorded crossing times have the resolution of emitted search snapshots.
+
+| Platform and dataset | Δ sequence and joint log L¹ | RF, stock → cache | First move CPU s, stock → cache | First CPU s reaching 899, stock → cache | First CPU s reaching paired stock, cache |
+|---|---:|---:|---:|---:|---:|
+| macOS Multicopy B GTR | +156.25 | 66 → 66 | 58.70 → 52.07 | 41.65 → 36.53 | 120.10 |
+| macOS Kew 4757 GTR | +473.48 | 0 → 0 | — → — | 0.78 → 0.86 | 120.02 |
+| macOS Multicopy A GTR | +34.27 | 66 → 66 | 58.00 → 50.12 | 27.97 → 24.70 | 120.11 |
+| macOS Multicopy B LG | -2,239.71 | 66 → 66 | 96.70 → 110.23 | 98.23 → 111.73 | — |
+| GNU/Linux Multicopy B GTR | +31.73 | 66 → 66 | 75.45 → 68.16 | 42.17 → 37.08 | 120.06 |
+| GNU/Linux Kew 4757 GTR | +609.68 | 0 → 0 | — → — | 1.31 → 0.91 | 120.04 |
+
+¹ Sequence-only for Kew. The paired reconciliation score on each multicopy dataset was unchanged. RF is relative to simulated truth for multicopy and to the starting tree for Kew. A dash indicates no recorded event or crossing. A separate actual-checkout study repeats the four-worker LG control and adds a heterogeneous empirical LG control.
+
+All 26 macOS and 20 Linux fits returned independently verified budget-limited results, with zero missing fits, wall timeouts or fit failures. An earlier uncorrected Linux parent failed one of three native correctness tests before running an inference. The corrected parent and candidate passed all three, and the macOS candidate passed 107/107 reference-enabled CTests. On the frozen macOS candidate, the five-method comparison completed 112/112 datasets per method at a shared 60-second wall ceiling. GeneRax DL and DTL reused 224 verified timings from November 22, and all 336 aioi DL, DTL and DTLX fits were measured on November 23. [Inputs, source changes, processes, baseline crossings, resources, test logs and standing comparison](combined-dna-projection.json.gz)
