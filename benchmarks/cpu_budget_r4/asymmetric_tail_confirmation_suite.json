@@ -1,0 +1,138 @@
+{
+  "name": "Third asymmetric family for terminal R4 and topology search",
+  "species": 1000,
+  "tips": 10000,
+  "tree_seed": 540799,
+  "perturbation_seed": 395401,
+  "cut_size_intervals": [
+    [
+      2,
+      5
+    ],
+    [
+      15,
+      25
+    ],
+    [
+      35,
+      55
+    ]
+  ],
+  "starting_unrooted_rf": 114,
+  "IQ_TREE": "3.1.4",
+  "DendroPy": "5.1.3",
+  "panels": {
+    "dna": {
+      "fit_model": "GTR+R4",
+      "simulation_model": "GTR{1.2,4,.7,.8,3,1}+F{.31,.19,.23,.27}+R4{0.40,0.20,0.32,0.60,0.20,1.75,0.08,4.725}",
+      "simulation_seed": 684939,
+      "sites": 768,
+      "sha256": {
+        "alignment.fa": "a808ff8f6932d8687a1b445cc832aecd82ad7b1418289bcd05ee1c6d9e099870",
+        "truth.nwk": "6e2748d3fcfbb9974aa7ddb5e2d9da86be26a5b538b237de66700956a583c0cd",
+        "gene.nwk": "ec8f8e38d9f1e7b9ba082b5cb8fb455f3b42aad1bbea39d41aeeb63ef7276972",
+        "species.nwk": "193c3fff4f29a33ae2590a914866681e86925dcd4aeaebcb5c4a368edf3a5bea",
+        "mapping.tsv": "59be830d2fccae24dd3b58cb1862fb0a46ff08b3cd3d28105e96629e15a4e694"
+      }
+    },
+    "aa": {
+      "fit_model": "LG+R4",
+      "simulation_model": "LG+R4{0.40,0.20,0.32,0.60,0.20,1.75,0.08,4.725}",
+      "simulation_seed": 342892,
+      "sites": 256,
+      "sha256": {
+        "alignment.fa": "8d36e4f0f7a455f16582430335288fec55bc004bc2c9f09e0f6d9b3a033d76fe",
+        "truth.nwk": "6e2748d3fcfbb9974aa7ddb5e2d9da86be26a5b538b237de66700956a583c0cd",
+        "gene.nwk": "ec8f8e38d9f1e7b9ba082b5cb8fb455f3b42aad1bbea39d41aeeb63ef7276972",
+        "species.nwk": "193c3fff4f29a33ae2590a914866681e86925dcd4aeaebcb5c4a368edf3a5bea",
+        "mapping.tsv": "59be830d2fccae24dd3b58cb1862fb0a46ff08b3cd3d28105e96629e15a4e694"
+      }
+    }
+  },
+  "search": {
+    "threads": 1,
+    "reconciliation": "DTL",
+    "root_search": "all",
+    "limits": "maximum 1000000000 evaluations and 10000 rounds per start",
+    "conditions": [
+      {
+        "datatype": "aa",
+        "cpu": 120,
+        "arms": [
+          "899",
+          "831",
+          "default-off",
+          "default-adaptive",
+          "two-off",
+          "two-rates",
+          "three-off",
+          "three-rates"
+        ]
+      },
+      {
+        "datatype": "dna",
+        "cpu": 120,
+        "arms": [
+          "three-rates",
+          "three-off",
+          "two-rates",
+          "two-off",
+          "default-adaptive",
+          "default-off",
+          "831",
+          "899"
+        ]
+      },
+      {
+        "datatype": "dna",
+        "cpu": 15,
+        "arms": [
+          "831",
+          "three-rates",
+          "three-off",
+          "899"
+        ]
+      },
+      {
+        "datatype": "aa",
+        "cpu": 15,
+        "arms": [
+          "899",
+          "three-off",
+          "three-rates",
+          "831"
+        ]
+      }
+    ],
+    "definitions": {
+      "899": "Release 899a80c8",
+      "831": "Release 831dae40",
+      "default-off": "831dae40-based adaptive-tail prototype disabled",
+      "default-adaptive": "Same executable, final one-eighth CPU (up to 15s), first rate-only, optional second rate or joint step with conditional weights",
+      "two-off": "Frozen reserved-graft-v2 with two early SPR probes and ordinary continuation",
+      "three-off": "Same with three early SPR probes",
+      "two-rates": "Two-probe arm with up to five final rate evaluations in the reserved last 10 percent (up to 10s)",
+      "three-rates": "Three-probe arm with the same final rate reservation"
+    }
+  },
+  "seed_derivation": "1 + (first four big-endian bytes of SHA-256('aioi third family for terminal R4 and SPR 20261123/' + role) modulo 1000000); roles tree, displacement, dna and aa",
+  "preregistration_sha256": "dbfe948b333fadb7fc33787bfc53bb1520a47da933333994aa34ec9fc2ffff47",
+  "simulation_and_registration": {
+    "tool_versions": {
+      "IQ-TREE": "3.1.4",
+      "DendroPy": "5.1.3"
+    },
+    "creation": {
+      "seeds": {
+        "tree": 540799,
+        "displacement": 395401,
+        "dna": 684939,
+        "aa": 342892
+      },
+      "generator_sha": "578e55d70a8033d615abd3491b1a38ac9ed5b1a04ddd65236556b950807bd3a9",
+      "iqtree_sha": "c5bc5423664cde56253cf58c8c07dfce86fec8177daf55c50d799e275d0b7a9f",
+      "source_suite_sha": "a1071c70692ef47074f649d64260d90fa7ad3dc81681c27b56aa44bffdceaf79"
+    },
+    "design": "12:41 JST, pre-generation. Independently draw a third synthetic 10,000-copy / 1,000-species family before any likelihood or search outcomes are known. Retain the same simulation models, rate/weight heterogeneity, missingness, numbers of tips/species, disjoint clade displacement sizes, site counts and allele mapping as families A and B. Draw every seed with the fixed role namespace \"aioi third family for terminal R4 and SPR 20261123/\" plus tree, displacement, dna or aa. Keep the resulting starting RF and hashes without reselection. Run the native generator a second time and demand identical ten inputs. At 120 search CPU s run the 899 and 831 reference builds, 831-default-topology tail prototype off/adaptive, and the same three-/two-early-SPR frozen v2 CLI with and without the rate step; eight arms on both models. At 15 CPU s test both release builds and early-three off/rates, four arms on both models. Total 24 independently verified ordinary DTL searches with one worker, all roots, same supplied tree, no distant comparator jobs or tuning on the new family. Freeze arm definitions, commands, versions, simulator, derived seeds and binary SHA before running. Record stop, actual CPU/wall/RSS, seq/DTL/joint, first topology time, first recorded threshold for 899 and each proper same-executable control including final tail if needed, and endpoint RF to true and starting trees. Early two/three policies use the previously registered settings verbatim. Reuse identical results only for independent replay with full output verification. The simulation is an independent family from the same generator, distinct from empirical validation."
+  }
+}
