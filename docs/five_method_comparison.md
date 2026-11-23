@@ -616,6 +616,33 @@ on the GTR/LG sequence-only suite.
 [Standing audit](validation/adaptive-spr-20261121/standing-audit.json) ·
 [Sequence-only trials](validation/adaptive-spr-20261121/sequence-search-study.json.gz)
 
+## Site-rate mixtures and directional root profiles (2026-11-21)
+
+On the standing 112 inputs / 20 families, the final Release executable
+completed 336 native runs. The 224 GeneRax results were measured earlier
+on November 21 on this host during this study and reused by exact execution
+key and verified inventory. All 560 succeeded, with zero partial, failed,
+timeout or missing results. Normalized RF was 0.1300 and 0.0981 for GeneRax
+DL and DTL, and 0.1336, 0.1046 and 0.0866 for aioi DL, DTL and DTLX. The
+reported scientific metrics, tree hashes, eta and objectives matched the
+899eff0 standing results in every row. This constant-rate suite disables
+root reporting. The separate paired +R4 study measures the new options.
+[Five-method table](validation/rate-mixture-roots-20261121/standing-comparison.md) ·
+[Inventory and equivalence](validation/rate-mixture-roots-20261121/standing-equivalence.json) ·
+[Three-alphabet accuracy and resource study](rate_mixture_roots_20261121.md).
+
+## From-NJ UNREST investigation (2026-11-21)
+
+The public 899eff0 binary was checked on the standing 112 inputs from 20
+families. All 560 rows reproduced from exact keys and verified output
+inventories. Mean normalized RF was 0.1300 and 0.0981 for GeneRax DL and DTL,
+and 0.1336, 0.1046 and 0.0866 for aioi DL, DTL and DTLX. All succeeded.
+Standing times come from the November 20 run. The new four-arm study measured
+DTLX topology searches on 220 distinct families. Its matched late-UNREST
+and early-UNREST arms had the same transfer F1 on the original 120 families.
+[Four-arm results and figures](unrest_search_20261121.md) ·
+[Standing output verification](validation/unrest-search-20261121/standing.json).
+
 ## Native root-profile efficiency (2026-11-20)
 
 All 560 standing runs were fresh (112 common inputs, 20 families, one thread,
@@ -790,6 +817,28 @@ DTLXで根を混合すると偽陽性は164件から147件に減り、真陽性�
 ## 喪失位置の回収と家族選抜の検証（2026-11-19）
 
 同じ1,200家族の通常探索後にDTLXの樹と率を固定し、別の120家族で選んだ喪失支持度基準を適用した。位置まで照合した喪失の再現率は61.87%から63.04%へ、適合率は84.94%から85.46%へ変化した。新しい128種樹の対照実験では、家族選抜を尤度で補正すると家族別の損失率の平均絶対誤差が0.110から0.322に増えた。[診断・区間・図](loss_validation_20261119.md) · [同じ1,200家族の6手法と支持度判定](validation/loss-validation-20261119/methods.csv)
+
+## AleRaxを加えた独立シミュレーションの7手法比較（2026-11-19）
+
+同じ1,600家族にAleRaxを追加した。収束基準を満たした主比較1178/1,200家族で、方向付き転移F1はAleRax 0.345、GeneRax DTL 0.249、aioi DTL 0.289、DTLX 0.396。合祖モデルの対応398家族（垂直対照198、転移陽性200）ではAleRaxの方向付き転移F1が0.507、DTLXが0.435だった。従来の6手法は同じ家族に限定して再集計した。 [7手法・全完走家族・図と実行記録](manuscript_alerax_20261119.md)
+
+## 独立1,200家族と合祖モデル400家族による6手法の比較（2026-11-19）
+
+1,000 nt、同じ初期樹からの通常探索で9,600/9,600件が成功し、partial・failed・timeout・missingは各0。主比較で方向付き転移F1はGeneRax DTL 0.252、aioi DTL 0.294、DTLX 0.397だった。DTLXのRFがDTLより小さかった48家族のうち47家族は有限時間の生成条件に属した。別の合祖モデルではDTLXが垂直対照の偽陽性を101/200から64/200に減らし、末端置換型転移の正方向回収も142/200から121/200に減らした。[全6法・区間・図・実行記録](manuscript_confirmation_20261119.md)
+
+## 魚類・菌類・シダを含む自然HGTの追加比較（2026-11-19）
+
+6手法の通常探索36件が完走。独立の文献事例4家族ではaioi DTLとDTLXが同じ1/4、GeneRax DTLは0/4。文献サーベイ由来の酵母2家族は転移対応3法とも0/2。新しい対照はなく、この追加群にはFPRはつけない。[家族ごとの図と出典](natural_hgt_breadth_20261119.md)
+
+## 遠縁系統間の自然HGT正例を加えた実データ比較（2026-11-19）
+
+正例を5件から23件、垂直対照を134件から166件に拡張した。6手法の通常探索1,134件がすべて成功。方向付き転移の回収はGeneRax DTL 14/23、aioi DTL 17/23、aioi DTLX 15/23、垂直対照の偽陽性は各33/166、28/166、11/166。GeneRax DLとaioi DL/DLXは全家族で転移0。前回の支持度閾値を固定した評価は、最尤率固定で正方向11/23・偽陽性21/166、率平均化で13/23・26/166だった。植物から昆虫への15件と、イントロン配列で供与系統を裏づけた3件を別々に集計した。[正例の証拠・採点方法・図](distant_hgt_20261119.md) · [統合評価セットの保管先](manuscript_benchmark_archives_20261123.md)
+
+## Xを使わない精度改善4案の検証（2026-11-19）
+
+独立120 DL＋120 DTL家族の通常探索で、方向付き転移F1はGeneRax DTL .1660、既定aioi DTL .2087、最尤率固定の支持度 .2259、率平均化の支持度 .2492。率平均化と最尤率固定の対応差の95%区間は−.0033～+.0534で、植物の正方向は既定4/5に対し両支持度法とも3/5だった。コドン位置別速度の不等速条件120家族でもRF差の95%区間はゼロを含んだ。4案は研究用プロトタイプとした。[比較設計・実測・図](accuracy_four_20261119.md)
+
+同じ配布用実行物を明示して常設5法を照合した。2026-11-19の配布検証と実行キー・出力inventoryが一致した560/560件を再利用した。各法112/112成功、partial・failed・timeout・missing各0。無根RFはGeneRax DL .1300、DTL .0981、aioi DL .1336、DTL .1046、DTLX .0866。時刻・条件は直下の配布検証のもの。[照合記録](validation/accuracy-four-20261119/provenance.json)
 
 ## 0.1.35-dev のプッシュ前検証（2026-11-19）
 
@@ -3108,20 +3157,13 @@ family内平均後に20familyを等重み集計。同じwall上限は同じ消�
 [独立監査](validation/recurrence-fastpaths-20261027/five-audit.json)。
 <!-- END RECURRENCE FASTPATHS 20261027 -->
 
-## Site-rate mixtures and directional root profiles (2026-11-21)
+## Empirical ILS: ape quartets (2026-11-19)
 
-On the standing 112 inputs / 20 families, the final Release executable
-completed 336 native runs. The 224 GeneRax results were measured earlier
-on November 21 on this host during this study and reused by exact execution
-key and verified inventory. All 560 succeeded, with zero partial, failed,
-timeout or missing results. Normalized RF was 0.1300 and 0.0981 for GeneRax
-DL and DTL, and 0.1336, 0.1046 and 0.0866 for aioi DL, DTL and DTLX. The
-reported scientific metrics, tree hashes, eta and objectives matched the
-899eff0 standing results in every row. This constant-rate suite disables
-root reporting. The separate paired +R4 study measures the new options.
-[Five-method table](validation/rate-mixture-roots-20261121/standing-comparison.md) ·
-[Inventory and equivalence](validation/rate-mixture-roots-20261121/standing-equivalence.json) ·
-[Three-alphabet accuracy and resource study](rate_mixture_roots_20261121.md).
+Across 58 insertion-marker-supported loci in normal search, aioi DTL called T2 on 25, GeneRax DTL on 27, and aioi DTLX on none; DTLX produced a marker-matched X on 22/58. All three methods completed all scheduled runs (438 total). This externally labelled quartet diagnostic does not change inference defaults and does not identify ILS uniquely. [Inputs, matched-locus results and figure](empirical_ils_20261119.md)
+
+## Avian insertion-marker replication (2026-11-19)
+
+At 26 discordant avian loci, normal search called T2 on 4 with GeneRax DTL, 2 with aioi DTL and 0 with aioi DTLX. Both native DTL transfers became marker-matched X histories. Only these 2 of 26 discordances were recovered by a matching X in normal search, versus 26/26 on the supplied marker tree. At 85 concordant loci, DTLX called X on 5. All 411 reconciliation runs and 333 post-hoc sequence-only fits completed. [Study, figure and complete inventories](avian_ils_20261119.md)
 
 ## Shared coding alignments across six methods (2026-11-21)
 
