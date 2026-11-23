@@ -80,3 +80,23 @@ On one shared Apple silicon host, the five-traversal numerical gradient and the 
 | LG+R4 | zero | 1 | 0.99 | 1.01 | 1.00 |
 
 Ranges span the registered states. The interior rows include the fitted rows. Whole-probe CPU includes reading the data, initialization and independently scoring the tree. Each ratio compares the two-run means within its own state. Peak RSS compares the larger measurement in each arm. These are fixed-state measurements. [Commands, input hashes, gradients, CPU, wall time and RSS from all 68 executions](ordered-gradient-speed.json.gz)
+
+## Step length and joint FreeRate directions
+
+An early-update prototype uses the observed per-pattern score covariance with a 5% diagonal ridge. Two ways of scaling its direction were compared. The first made the largest coordinate change equal to one before line search. The second kept the natural step and reduced it only if a coordinate exceeded one. Both used the same derivative, fixed branches and full sequence likelihood. A third schedule tested both clipped directions within the same budget. Every fitted-state row used up to five evaluations. Values are gains in sequence log likelihood.
+
+| State | Unit, rates | Unit, rates and weights | Clipped, rates | Clipped, rates and weights | Both clipped directions |
+|---|---:|---:|---:|---:|---:|
+| Kew-GTR | +2,336.86 | +1,218.75 | +284.64 | +284.27 | +284.27 |
+| B-GTR | +0.00 | +1,266.78 | +510.29 | +584.44 | +584.44 |
+| Kew-LG | +252.33 | +117.34 | +30.32 | +32.21 | +32.21 |
+| B-LG | +2,616.25 | +2,531.01 | +381.83 | +402.22 | +402.22 |
+| B600-GTR | +0.00 | +0.00 | +2.23 | +4.77 | +4.77 |
+| A-GTR | +0.00 | +659.46 | +442.64 | +539.10 | +539.10 |
+| A-LG | +853.96 | +585.15 | +313.17 | +342.57 | +342.57 |
+| TL17-GTR | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 |
+| TL17-LG | +493.06 | +396.12 | +73.81 | +74.13 | +74.13 |
+
+On the 600-second B GTR model, the smaller joint step gained 4.77 log units where both unit-scaled directions found no improvement. On the Kew GTR and B LG models the smaller steps recovered substantially less of the available gain. The mixed clipped schedule returned the same scores as the clipped joint direction on these nine five-evaluation starts. At two evaluations on B LG, unit-scaled rates alone gained 2,615.25 and the mixed clipped schedule gained 194.30. All methods deferred at an exact zero rate except the stock optimizer, which gained 99.08. These results concern a single model update on fixed branches.
+
+All 96 fits completed and the 39 overlapping stock or unit-direction controls repeated the earlier fitted scientific results exactly. Independent aioi and IQ-TREE replays verified every fitted state. There were 34 new external/native replay pairs and 62 verified exact-state reuses including earlier fits. The largest IQ-TREE discrepancy was 0.000049 log units. [All conditions, exact step choices, previous controls, independent scores and resources](freerate-step-length.json.gz)
