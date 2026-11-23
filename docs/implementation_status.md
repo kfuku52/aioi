@@ -1,3 +1,7 @@
+## November 23 — Recipient-only FreeRate initialization at 10,000 tips
+
+Four proposals from a gene family's own tree and alignment improved full-data fixed-tree scores on six of six proteins and three of six DNA alignments. On multicopy C the gains over its incumbent were 16,451.86 for GTR+R4 and 14,164.96 for LG+R4. Empirical Kew4471 gained 2,879.67 and 71.37, respectively. Constructing the proposals took 0.008–0.061 CPU seconds. Separate native and IQ-TREE runs verified all 60 fixed model/recipient scores. [All six recipients, comparisons to external models and full costs](validation/r4-score-trajectories-20261123/model-refit-crossover.md#initializing-four-rates-from-the-recipients-own-tree-and-alignment)
+
 ## November 23 — Linux arm64 benchmark host identification
 
 The Linux comparison collector now records ARM implementer, part, variant and revision when the kernel supplies those fields instead of a CPU model name. On the arm64 runner the collector read the 112 registered inputs, resolved both executable dependency inventories and measured a GeneRax process successfully. Reordered and repeated CPU records gave the same identification, and an x86-style model name retained its previous value. [Host, execution receipts and verification fixture](validation/r4-score-trajectories-20261123/linux-arm64-collector.json)

@@ -268,3 +268,26 @@ On each recipient's fitted branches, we compared seven or nine whole mixtures, i
 | LG+R4 | Eighth, seeds 0 / 1 | 3/6 / 3/6 | 31.39 / 32.59 | 31.78 / 32.94 |
 
 Times sum one mean per input, with reverse-order repetitions on C and Kew 4471. The quarter screen was slower than exhaustive scoring on Kew 4757 and TL17 protein. Relative to the starting mixture, the best candidate gained 31,030.70 (GTR) and 17,272.81 (LG) on C, and 2,481.75 and 70.67 on Kew 4471. A DNA and B protein retained their incumbent. Native and IQ-TREE full scores cover all 92 recipient–model combinations, with 56 separately timed screening runs. Banks were available in advance. Their training cost and any subsequent topology search are outside the timings. [All mixtures, winning indices, rejected proposals, process receipts and independent scores](donor-site-ranking.json.gz)
+
+## Initializing four rates from the recipient's own tree and alignment
+
+Four proposals generated from each recipient alignment improved full-data fixed-tree sequence log likelihood on three of six GTR+R4 and all six LG+R4 inputs. They required no model fit from another gene family. Each recipient had 10,000 tips. The fitted branches and substitution matrix stayed fixed throughout. The starting models and trees matched those used in the previous external-mixture panel.
+
+For each site, we counted the minimum substitutions under Fitch parsimony and summed the lengths of the branches connecting tips with unambiguous observations. Sites with fewer than two such tips or zero connecting length did not enter the proposal. We estimated relative rate from (changes + 0.5) / (connecting length + 0.5), normalized over sites, and grouped rates into four empirical quartiles or by one-dimensional least-squares clustering. Each grouping supplied category means and weights. We evaluated its full proposal and its geometric midpoint with the incumbent, along with the incumbent itself. All five likelihoods used the complete alignment. The table shows differences from that recipient's starting likelihood. The external column uses the best exact score from its previously registered donor bank.
+
+| Input | Model | Best recipient-only proposal | Gain, recipient only | Gain, external bank | Generate proposals (CPU s) | Whole process with five full scores (CPU s) |
+|---|---|---|---:|---:|---:|---:|
+| A | GTR+R4 | incumbent | +0.00 | +0.00 | 0.042 | 0.99 |
+| B | GTR+R4 | incumbent | +0.00 | +1,480.00 | 0.037 | 0.92 |
+| C | GTR+R4 | quartiles | +16,451.86 | +31,030.70 | 0.024 | 0.89 |
+| K | GTR+R4 | quartile midpoint | +2,441.93 | +2,495.04 | 0.030 | 0.66 |
+| TL | GTR+R4 | incumbent | +0.00 | +0.00 | 0.027 | 0.65 |
+| 4471 | GTR+R4 | quartiles | +2,879.67 | +2,481.75 | 0.061 | 1.43 |
+| A | LG+R4 | quartile midpoint | +655.57 | +1,956.19 | 0.010 | 4.24 |
+| B | LG+R4 | cluster midpoint | +1,368.32 | +0.00 | 0.011 | 4.33 |
+| C | LG+R4 | cluster midpoint | +14,164.96 | +17,272.81 | 0.009 | 4.25 |
+| K | LG+R4 | quartile midpoint | +100.15 | +228.41 | 0.014 | 3.15 |
+| TL | LG+R4 | quartile midpoint | +476.89 | +419.18 | 0.008 | 2.19 |
+| 4471 | LG+R4 | quartile midpoint | +71.37 | +70.67 | 0.023 | 4.68 |
+
+The recipient-only method exceeded the external bank on one DNA and three protein inputs. External models still gave the larger gains on family C and on DNA family B. The six forward runs together consumed 5.53 whole CPU seconds on GTR and 22.85 on LG. Computing the site summary and partitions took 0.008–0.061 seconds per input. All 16 direct runs completed. Reversing proposal order on C and 4471 reproduced their site summaries, model coefficients and scores. Separate ordinary aioi and IQ-TREE fixed-state evaluations verified all 60 recipient/model combinations. An exhaustive five-tip ancestral-assignment and branch-split check verified 135 site summaries for each alphabet, including missing and ambiguous observations. The effect on an ordinary tree search at a shared CPU ceiling is being measured separately. [All models, costs, data identities and independent score checks](recipient-fitch-mixture.json.gz)
