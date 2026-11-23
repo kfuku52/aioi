@@ -188,4 +188,4 @@ python3 benchmarks/cpu_budget_r4/compare_quartets.py \
   --reference truth.nwk --control control.nwk --candidate candidate.nwk
 ```
 
-The script collapses pendant subtrees that have identical topology in all three inputs. For the remaining groups, it enumerates each combination of four representatives and weights each by the product of its group sizes. It is practical on large trees with localized topological differences. Widely divergent trees can require nearly the full quartet enumeration.
+The script collapses pendant subtrees that have identical topology in all three inputs. For each pair of representatives, it groups the other representatives by their difference in distance to that pair. Weighted bit counts then compare all choices of the fourth tip together. Counts are exact integers. Runtime depends on how many distinct groups remain after collapsing shared subtrees.

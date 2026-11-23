@@ -1,3 +1,7 @@
+## November 23 — Exact 10,000-tip quartet accuracy and faster counting
+
+Against the known family-C protein tree, production disagreed on 1.69046% of quartets and the early three-SPR plus FreeRate schedule disagreed on 0.00017845%. Comparing the harder six- and twelve-displacement starts now takes 6.87 CPU seconds on average versus 45.31 in the first completed reference run, with identical counts. Python 3.9 and 3.12 passed independent quartet checks. This speedup applies to accuracy benchmarking. [Denominators, quartets corrected and lost, CPU and peak memory](validation/r4-score-trajectories-20261123/independent-multicopy.md#exact-quartet-accuracy-on-family-c-and-counting-time)
+
 ## November 23 — Wider pattern tables in ordinary Linux inference
 
 The bounded sparse pattern table matched all 18 fixed-work outputs and all 28 direct probe fingerprints on Linux. Its whole CPU time ranged from 1.3% slower on B GTR to 1.3% faster on Kew 4757 GTR, with a 0.2-second difference on the 297-second A fit. All 24 inferences passed independent rescoring. Four recent study executables also completed the five-method regression, with matching outputs on every one of their 560 rows. [Linux results](validation/r4-score-trajectories-20261123/pattern-class-construction.md#whole-linux-searches-with-the-wider-and-sparse-pair-tables) · [Five-method results](five_method_comparison.md#november-23--initial-model-fitting-and-subtree-pattern-indexing)

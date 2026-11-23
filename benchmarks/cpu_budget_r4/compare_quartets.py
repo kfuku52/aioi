@@ -1,6 +1,5 @@
 """Count exact changes in unrooted quartets between two fits against a reference."""
 import argparse
-import itertools
 import json
 import math
 from pathlib import Path
@@ -115,34 +114,58 @@ def count_changes(reference, control, candidate):
     matrices = [distances(root) for root in roots]
     sizes = [weights[node] for node in representatives]
     assert sum(sizes) == tip_count
-    corrected = lost = switched = previous_errors = current_errors = 0
-    for a, b, c, d in itertools.combinations(range(len(sizes)), 4):
-        # A quartet with two or more tips inside a common pendant subtree
-        # agrees across all three trees. Every remaining choice of one actual
-        # tip per representative has the same four-point split.
-        splits = []
-        for matrix in matrices:
-            ab = matrix[a][b] + matrix[c][d]
-            ac = matrix[a][c] + matrix[b][d]
-            ad = matrix[a][d] + matrix[b][c]
-            if ab < ac and ab < ad:
-                splits.append(0)
-            elif ac < ad:
-                splits.append(1)
-            else:
-                splits.append(2)
-        gold, before, after = splits
-        weight = sizes[a] * sizes[b] * sizes[c] * sizes[d]
-        if before != gold:
-            previous_errors += weight
-            if after == gold:
-                corrected += weight
-        if after != gold:
-            current_errors += weight
-            if before == gold:
-                lost += weight
-            elif before != after:
-                switched += weight
+    corrected = lost = switched = both_wrong = 0
+    group_count = len(sizes)
+    # The sum of weights in a set is the popcount of each binary digit of
+    # the weights, scaled by that digit. All arithmetic stays integral.
+    weight_masks = []
+    for bit in range(max(sizes).bit_length()):
+        mask = sum(1 << group for group, size in enumerate(sizes) if size & (1 << bit))
+        if mask:
+            weight_masks.append((1 << bit, mask))
+
+    # The benchmark supports Python 3.9 as well as versions with int.bit_count.
+    count_bits = getattr(int, "bit_count", lambda value: bin(value).count("1"))
+
+    def weight(groups):
+        if not groups:
+            return 0
+        return sum(value * count_bits(mask & groups) for value, mask in weight_masks)
+
+    def partitions(matrix, a, b):
+        # For fixed a,b, compare dist(a,c)-dist(b,c) against the same
+        # difference for d. Equality resolves ab|cd, either strict order
+        # gives one of the other resolutions (the four-point condition).
+        differences = [matrix[a][c] - matrix[b][c] for c in range(b + 1, group_count)]
+        equal = {}
+        for c, diff in enumerate(differences, start=b + 1):
+            equal[diff] = equal.get(diff, 0) | (1 << c)
+        lower = 0
+        by_difference = {}
+        for diff, tied in sorted(equal.items()):
+            by_difference[diff] = (lower, tied, ~(lower | tied))
+            lower |= tied
+        return [by_difference[diff] for diff in differences]
+
+    def matching(first, second):
+        return (first[0] & second[0]) | (first[1] & second[1]) | (first[2] & second[2])
+
+    all_groups = (1 << group_count) - 1
+    for a in range(group_count - 3):
+        for b in range(a + 1, group_count - 2):
+            gold, old, new = (partitions(matrix, a, b) for matrix in matrices)
+            for idx, c in enumerate(range(b + 1, group_count - 1)):
+                later = all_groups ^ ((1 << (c + 1)) - 1)
+                old_errors = later & ~matching(gold[idx], old[idx])
+                new_errors = later & ~matching(gold[idx], new[idx])
+                wrong_in_both = old_errors & new_errors
+                prefix_weight = sizes[a] * sizes[b] * sizes[c]
+                corrected += prefix_weight * weight(old_errors & ~new_errors)
+                lost += prefix_weight * weight(new_errors & ~old_errors)
+                both_wrong += prefix_weight * weight(wrong_in_both)
+                switched += prefix_weight * weight(wrong_in_both & ~matching(old[idx], new[idx]))
+    previous_errors = corrected + both_wrong
+    current_errors = lost + both_wrong
     return dict(tips=tip_count, total=math.comb(tip_count, 4),
                 groups=len(sizes), enumerated_representatives=math.comb(len(sizes), 4),
                 control_errors=previous_errors, candidate_errors=current_errors,

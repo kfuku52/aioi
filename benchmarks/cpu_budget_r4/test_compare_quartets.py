@@ -35,6 +35,28 @@ class QuartetChangesTest(unittest.TestCase):
                     self.assertEqual(counts["candidate_errors"] - counts["control_errors"],
                                      lost - corrected)
 
+    def test_three_resolutions_in_one_comparison(self):
+        # Of 70 quartets, 21 change between the two incorrect resolutions.
+        # Another 21 remain incorrect with the same resolution.
+        with tempfile.TemporaryDirectory() as work:
+            paths = []
+            for i, tree in enumerate([
+                "(((a,b),(c,d)),((e,f),(g,h)));",
+                "(((a,c),(f,h)),((b,d),(e,g)));",
+                "(((a,d),(f,h)),((b,c),(e,g)));",
+            ]):
+                path = Path(work) / f"{i}.nwk"
+                path.write_text(tree)
+                paths.append(path)
+            result = count_changes(*paths)
+            self.assertEqual(result["total"], 70)
+            self.assertEqual(result["control_errors"], 50)
+            self.assertEqual(result["candidate_errors"], 50)
+            self.assertEqual(result["corrected"], 8)
+            self.assertEqual(result["lost"], 8)
+            self.assertEqual(result["both_wrong_switched"], 21)
+            self.assertEqual(result["candidate_control_distance"], 37)
+
 
 if __name__ == "__main__":
     unittest.main()
