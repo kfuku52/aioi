@@ -1,3 +1,7 @@
+## November 23 — Early branch-scale profiling consumed the first topology move on both 10,000-tip protein families
+
+At the same 120 search CPU seconds and one worker, early FreeRate selection with a full-data branch-scale profile left zero topology candidates on both multicopy LG+R4 families. The stock schedules evaluated nine and eight candidates. Their final joint scores were higher by 11,717.89 and 13,200.09 units. On GTR+R4 the same experimental schedule gained 1,279.89 units on B and lost 316.43 on A. Native and IQ-TREE fixed-state replays verified all 34 study and reference endpoints. [Per-family schedules, first accepted moves and consumed budgets](validation/r4-score-trajectories-20261123/common-scale.md#matched-cpu-schedules-on-multicopy-families-a-and-b)
+
 ## November 23 — Cost of reserving time for FreeRate under the default topology schedule
 
 In the first complete ordinary four-arm comparison on multicopy B LG+R4, fitting FreeRate for ten evaluations improved the pre-reservation score by 1,682.17 units. Continuing the existing search improved it by 2,231.06 units, yielding a 548.89-unit advantage under the same 120-CPU-second ceiling. The experimental adaptive schedule used 115.80 CPU seconds. The four returned topologies were identical and both fixed-state scorers verified every endpoint. [CPU consumed, scores, first topology moves and comparison with the early-SPR schedules](validation/r4-score-trajectories-20261123/model-refit-crossover.md#reserving-time-with-the-adopted-topology-schedule)
