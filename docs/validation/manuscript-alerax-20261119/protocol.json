@@ -1,0 +1,20 @@
+{
+  "inputs": {
+    "inputs.jsonl.gz": "c116486d1b13136fedcdde30dea676c1aeeb55b4a4e67b03f6079ae5484ea8cc",
+    "protocol.json": "df36ba21a9654fb04a1fa05e22f7d279059aa73f7570e61676c92839460415bb",
+    "family-metrics.csv.gz": "329f1500ec78dd3763a978d4ae35a5214a92ef64c3f9392b3dd3a125b4303871",
+    "summary.json": "b9c9904ea3d972e07783919adb92fee90b073e59abb2f0c12f111614fc23b63f"
+  },
+  "design": "e5b17bdd976e0a4410e15cf73532a2fa007fb0e2ffcd8e918e956f245dfa5670",
+  "runner": "bfb864d4e37bc9a499ab9d732a00f8c4566487f504ed06d6f03957856443dbae",
+  "mb": "1d39e6c931439122a7588b77ae0502aace045bd59e33d3b354a8d9fef0fa218c",
+  "ale": "a341a832510fbde094646a29640abe2f9c04ff80afe190d9b477f7a0f61ee1cd",
+  "tool_paths": [
+    "/opt/benchmark/user/.cache/aioi/alerax-20261119/mb",
+    "/opt/benchmark/user/.cache/aioi/alerax-20261119/build/bin/alerax"
+  ],
+  "scorers": {
+    "trees.py": "91042db69ada923b89c21788f2e5851318fedda84cf77581348d3e4e4e7c6943",
+    "event_accuracy.py": "073664b47050c05403a60ead5d174aee6ffc89e9c0326588d580f7b762806e71"
+  }
+}

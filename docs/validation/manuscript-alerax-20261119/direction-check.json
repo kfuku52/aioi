@@ -1,0 +1,8 @@
+{
+  "sampled_histories": 64,
+  "native_transfer_events": 106,
+  "two_sided": 104,
+  "asymmetric_histories": 64,
+  "all_native_branch_multisets_matched": true,
+  "binary": "a341a832510fbde094646a29640abe2f9c04ff80afe190d9b477f7a0f61ee1cd"
+}

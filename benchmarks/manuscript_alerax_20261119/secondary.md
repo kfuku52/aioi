@@ -1,0 +1,3 @@
+# Effect of summarising the AleRax posterior
+
+Before scoring against truth, add a descriptive check on the same qualified and all-complete families. For each of the 64 sampled histories compute event TP, FP and FN and the coalescent branch-direction and false-transfer indicators. Average counts and indicators over samples within each family, then pool across families. This estimates what one random posterior history would yield, integrating over all 64 possible draws. It does not create independent replicates or choose an event threshold. Keep majority marginal events as the registered headline.

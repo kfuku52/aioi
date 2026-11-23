@@ -1,0 +1,19 @@
+{
+  "independent_families": 1600,
+  "msc_inputs_exactly_regenerated": 400,
+  "vertical_triples": {
+    "0.1": {
+      "families": 100,
+      "discordant": 6,
+      "expected_fraction": 0.09022352215774179,
+      "binomial_p": 0.3817471830456345
+    },
+    "1.0": {
+      "families": 100,
+      "discordant": 58,
+      "expected_fraction": 0.5458205020519878,
+      "binomial_p": 0.5471445605413865
+    }
+  },
+  "scope": "One three-species marginal per vertical family; descriptive check of the Kingman scale. No case selected or excluded by this check."
+}
