@@ -1,3 +1,7 @@
+## November 23 — Selecting a FreeRate step at a ten-evaluation limit
+
+On 12 fixed 10,000-tip states, interpolating the second rate update beat the best of three preset schedules ten times and tied twice. Giving the fits fifteen trials produced eight wins, two ties and two losses. At the ten-trial limit the interpolated and joint controls used the same 120 total evaluations and 63.96 versus 63.94 fitting CPU seconds. All 135 experimental and boundary fits passed independent score checks. [Per-state gains, actual expenditures and receipts](validation/r4-score-trajectories-20261123/model-refit-crossover.md#choosing-the-length-of-a-freerate-update-on-a-fixed-tree)
+
 ## November 23 — Whole-process calibration of the first pattern-class lookup on GNU/Linux
 
 All 28 fixed-tree probes and 24 ordinary 10,000-tip inferences passed under GCC on Linux arm64. All 18 fixed-evaluation outputs agreed with production. A DNA at 554,103 evaluations used 301.05 versus 296.87 whole CPU seconds, while Kew DNA at 693,674 used 94.90 versus 96.25. The constructor improvement has mixed whole-process effects. [Full conditions, CPU-budgeted scores and external checks](validation/r4-score-trajectories-20261123/pattern-class-construction.md#whole-inference-gnulinux-calibration-of-the-first-combined-lookup)

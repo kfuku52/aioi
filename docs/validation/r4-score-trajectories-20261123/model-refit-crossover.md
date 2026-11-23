@@ -161,3 +161,18 @@ On multicopy B LG+R4/DTL, a terminal FreeRate update improved the state at the m
 | Withhold 15 s, up to ten adaptive evaluations | −1,309,818.70 | 115.80 | 138.53 | 2.10 |
 
 Each of the three reserved arms began its terminal phase at −1,311,500.87. The two-step fit recovered 1,682.17 units, used ten evaluations, and stopped 4.20 CPU seconds short of the ceiling. Ordinary continuation gained 2,231.06 over the same handoff score and finished 548.89 higher. Its late progress records were in sequence-model optimization after the accepted SPR move. The two- and three-early-SPR schedules above responded differently to a ten-second reservation. The default-topology experiment uses a fifteen-second reservation and a different handoff point. This is the first complete group of four in a 40-run protocol, with one observation per arm. [Full scores, paired RF distances, timing, late phases, controls and replays](default-topology-tail-b.json.gz)
+
+## Choosing the length of a FreeRate update on a fixed tree
+
+At a ceiling of ten likelihood evaluations, interpolating the second step matched or exceeded the best of three preset step schedules on all 12 registered 10,000-tip states. Ten improved and two tied within 0.000001 log units. Each interpolation fit used all ten evaluations. Its first batch adjusted rates. In the second, full likelihoods at the midpoint and the directional derivative at the current model selected trial lengths for a rates-only and a joint rates-and-weights update. Only a measured full likelihood could replace the incumbent. The three controls repeated rates or switched to one of two preset schedules after the initial batch.
+
+| Starting state | Best preset gain, cap 10 | Interpolated second step | Interpolation from first step |
+|---|---:|---:|---:|
+| Production B, LG | 782.38 | 782.38 | 825.92 |
+| B after three early SPR groups, LG | 2,520.92 | 2,649.47 | 2,913.89 |
+| B after two early SPR groups, LG | 1,873.95 | 1,876.24 | 1,267.53 |
+| B, GTR | 584.44 | 885.27 | 1,763.82 |
+| Kew 4757, GTR | 2,649.23 | 2,741.01 | 2,672.41 |
+| Kew TL17, GTR | 0.00 | 0.00 | 0.00 |
+
+At a ceiling of 15, interpolation after the initial rate batch beat the best preset on eight states, tied on two and lost on two. On A protein its gain was 1,797.12 compared with 2,264.90 for repeated rates. Across the 12 states the second-step interpolation consumed 120 evaluations and 63.96 fitting CPU seconds at the ten-trial cap. The repeated-rates control used 95 and 59.29, and the joint control used 120 and 63.94. These measurements apply to fixed trees and branch lengths. Several states come from the same family. All 135 fits, including 15 boundary and cap controls, passed native and IQ-TREE checks. Of the 135 score pairs, 84 were fresh and 51 reused verified identical inputs and outputs. [All twelve states, both caps, actual work, sources and independent replays](terminal-step-interpolation.json.gz)
