@@ -144,6 +144,8 @@ After three passes of length optimization on the 44 internal edges unique to eac
 
 Both trees started at length 0.1 on their unique edges. Each trial used the exact edge likelihood, and each accepted coordinate was checked with a full-tree likelihood evaluation. Three passes through the 44 edges took 0.59–0.66 fitting CPU seconds per state, excluding alignment preparation and external checks. All 24 intermediate trees from the eight forward-order fits passed native and IQ-TREE rescoring, and all their shared lengths and all splits were checked. The full protocol also includes reverse order and DNA. [Per-pass updates, trial counts, CPU, input/output inventories and score replays](family-c-discordant-lengths.json.gz)
 
+Reversing the order of the 44 optimized edges in each protein tree reproduced all four final early-topology advantages within 0.00011 log units. The eight reverse-order fits contributed another 24 independently verified pass endpoints. Across both visit orders, 48/48 pass endpoints passed the two fixed-state scorers. [Reverse-order results and numerical contrasts](family-c-reverse-discordant-lengths.json.gz)
+
 ## GTR exchangeabilities, frequencies and FreeRate on family C
 
 At 120 search CPU seconds the three-early-SPR schedule with a terminal rate step reached RF 16 on the known 10,000-tip DNA tree. The schedule with ordinary topology order and an adaptive terminal model update reached RF 76 and a **501.39-unit higher joint score**. See the fixed-state comparisons below. Each branch vector stayed attached to its fitted tree. The GTR block contains all stationary frequencies and exchangeabilities. Each FreeRate mixture contains all four rates and weights.
@@ -160,3 +162,9 @@ At 120 search CPU seconds the three-early-SPR schedule with a terminal rate step
 | Early | Adaptive | Adaptive | −2,958,467.32 |
 
 On the early tree, retaining its lengths and FreeRate mixture and replacing only its GTR block gained **1,287.34 sequence units**, putting the resulting joint score 785.95 above the adaptive search endpoint. Replacing only its FreeRate mixture lost 47,379.01 units. The original DTL scores differed by 0.20 units. These eight cells show a large dependence between fitted lengths and mixture in this family. The favorable crossed GTR block required a separately completed fit. The two original inference endpoints and all eight crossed sequence scores passed native and IQ-TREE checks. The wider three-arm panel has 27 registered cells. [Original CLI and inputs, fixed-state scores, parameter blocks, conditional effects and engine receipts](family-c-dna-blocks-first-pair.json.gz)
+
+## Exact quartet accuracy of the DNA search schedules
+
+On the third 10,000-tip simulation, the two-step schedule at 120 search CPU seconds recovered RF 42 and misresolved 4,842,888,702,833 quartets (1.162991%). Three early SPR moves and a terminal rate adjustment reached RF 16 and misresolved 729,937,678 (0.00017529%). The production and adaptive/default-topology schedules returned the same unrooted splits, RF 76 and 7,039,369,785,965 erroneous quartets (1.690463%). The denominator was 416,416,712,497,500 in all cases. Every count in all six pairwise comparisons was independently reproduced.
+
+The corresponding production and three-move joint scores were −2,912,099.04 and −2,913,530.56, respectively. On this alignment the closer tree therefore finished 1,431.52 joint units lower at the common CPU limit. [All pairwise counts, score components, RF, generating-tree and inference hashes](family-c-dna-exact-quartets.json.gz)

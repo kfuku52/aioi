@@ -1,3 +1,7 @@
+## November 23 — DNA quartet accuracy versus joint score on family C
+
+Moving three early SPRs reduced the 120-second GTR+R4/DTL quartet error from 1.690463% (RF 76) on production to 0.00017529% (RF 16). Its joint score still finished 1,431.52 lower. All six pairs of returned trees passed two independent exact quartet implementations. On protein, reversing the optimization order on the 44 differing edges reproduced every topology contrast within 0.00011 log units. [Quartet counts and fitted scores](validation/r4-score-trajectories-20261123/independent-multicopy.md#exact-quartet-accuracy-of-the-dna-search-schedules) · [Reverse-order branch fits](validation/r4-score-trajectories-20261123/family-c-reverse-discordant-lengths.json.gz)
+
 ## November 23 — Default five-method checks for three 10,000-tip studies
 
 The adaptive early-SPR study, current-checkout repeated reconciliation solver and independent-mixture trial completed 560/560 standard comparisons each. All default scientific fields and counted evaluations matched the common reference across the 1,680 new runs. [Five per-method timing columns and full denominators](five_method_comparison.md#november-23--early-spr-counts-repeated-reconciliation-solves-and-a-donor-freerate-mixture)
