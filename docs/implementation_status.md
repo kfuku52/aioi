@@ -1,3 +1,7 @@
+## November 23 — Original 10,000-tip baseline at common elapsed times
+
+On 1,000-species multicopy C, the four-worker prototype’s recorded 120-wall-second joint objective exceeded the single-worker 899a80c8 baseline by 10,888.58 units on GTR+R4 and 10,573.36 on LG+R4. The prototype first reached each original terminal score at 104.2 and 92.1 elapsed seconds respectively. Final RF was 76 versus 114 on both. Original protein runs reached a 180-search-CPU-second ceiling while the parallel runs reached their evaluation limits. Every fit was independently rescored. [Common-time scores, work and stopping conditions on the four matched inputs](validation/r4-score-trajectories-20261123/terminal-site-sampling.md#comparison-with-the-original-single-worker-revision)
+
 ## November 23 — Elapsed time for multicopy LG+R4/DTL
 
 On 10,000 tips and 1,000 species, four requested threads with parallel R4 fitting cut an ordinary 600,000-evaluation run from 658.71 to 303.83 elapsed seconds. The returned tree, branch lengths and joint score matched, and peak memory was 2,202 MiB in both arms. The first improving SPR appeared at 76.2 versus 95.0 seconds, and the final common objective first appeared at 270.2 versus 622.8 seconds. All four original reduced-alignment GTR/LG comparisons have now returned identical endpoints. [Measured wall and CPU times, equal-wall incumbents and serial controls](validation/r4-score-trajectories-20261123/terminal-site-sampling.md#multicopy-lgr4dtl-and-serial-controls)
