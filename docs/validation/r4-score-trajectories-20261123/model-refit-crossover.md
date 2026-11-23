@@ -1,0 +1,31 @@
+# Refitting FreeRate changes the preferred 10,000-tip LG tree
+
+On independent simulated multicopy family B, three early SPR moves recovered RF 8 and two recovered RF 28. The three-move fit initially scored 492.87 sequence log units below the two-move fit after the same 120 search CPU seconds. Giving each returned tree an IQ-TREE model-only refit, with its full branch vector fixed, **reversed the sequence ranking to +201.95**. Refitting model and branches together on each fixed topology gave +201.92. The two topologies and their respective branch vectors came from independent native fits. The native objective at the time limit understated the better-recovered tree's attainable likelihood here.
+
+| LG+R4 on family B | Two SPR, RF 28 | Three SPR, RF 8 | Three minus two |
+|---|---:|---:|---:|
+| Native terminal sequence score | −1,283,646.87 | −1,284,139.74 | −492.87 |
+| External rates, native weights, fixed branches | −1,281,391.57 | −1,281,189.58 | +202.00 |
+| External rates and weights, fixed branches | −1,281,517.87 | −1,281,315.92 | +201.95 |
+| IQ-TREE model and individual branch refit | −1,281,357.09 | −1,281,155.17 | +201.92 |
+
+Both native fits used the same DTL duplication/transfer/loss propensities (0.4, 0.001, 0.2). The independently verified native reconciliation component favored the three-move tree by 14.35. Holding those terms fixed gives a conditional joint difference of −478.51 initially and +216.31 after refitting the sequence model on fixed branches. The IQ-TREE figures are sequence-only. Its additional optimization time falls outside the native 120-second budget. For the individual-branch plus model refits IQ-TREE used 188.49 CPU seconds on the two-move tree and 186.16 on the three-move tree. Each retained the supplied unrooted splits. This experiment compares returned states conditional on their topology. Full default searches have a different stopping rule.
+
+## Which parameters account for the fixed-branch gain?
+
+All six model-only IQ-TREE fits completed. We independently scored every recombination of native and refitted parameter blocks using both engines, while retaining the exact native branch vector. We sorted categories by rate, paired each set of four weights with the corresponding ranks, normalized weights, and normalized mean substitution rate to one. The table gives each block's average marginal gain over all orders of substitution. The columns add to the gain apart from rounding.
+
+| Native fit | Model | Total sequence gain | Frequencies | Exchanges | Category rates | Category weights |
+|---|---|---:|---:|---:|---:|---:|
+| Kew 4757, 120 CPU s | GTR+R4 | +4,094.74 | +687.11 | +530.56 | +2,827.56 | +49.51 |
+| Multicopy A, 120 CPU s | GTR+R4 | +1,254.43 | +61.02 | +445.83 | +677.00 | +70.58 |
+| Multicopy B, 600 CPU s | GTR+R4 | +6.82 | −0.08 | +1.38 | +4.62 | +0.90 |
+| Kew TL17, 120 CPU s | LG+R4 | +590.36 | — | — | +607.27 | −16.90 |
+| Multicopy B, three SPR, 120 CPU s | LG+R4 | +2,823.82 | — | — | +3,081.65 | −257.83 |
+| Multicopy B, two SPR, 120 CPU s | LG+R4 | +2,129.00 | — | — | +2,470.87 | −341.87 |
+
+With the native LG weights retained, replacing rates gained 2,950.17 on the three-move tree and 2,255.30 on the two-move tree. Both mixed states exceeded the externally returned model on the same branches. On TL17 the complete external model instead exceeded the rates-only combination by 38.78. Consequently the two B endpoints support a rates-only proposal as a candidate, while TL17 supports retaining the ability to adjust weights. Testing a native rate update under a charged search budget is a separate comparison.
+
+There were 60 model combinations (3 × 16 GTR and 3 × 4 LG), 120 successful fixed-state engine replays, and a maximum cross-engine absolute log-score difference below 0.000050. We also optimized a single common multiplier of all branch lengths on 24 selected combinations, with 96 successful additional replays. A 32-pattern start plus 6–8 full traversals ranked all four combinations in the same order as the 41–57-traversal reference in all six cases. The largest residual short-search score gap was 2.25 on TL17. Both scale searches ranked the native TL17 model below the weights-only replacement, reversing their fixed-scale order. The two B-graft rankings persisted under both searches. There were zero missing, failed or timed-out rows in this six-case crossover and its 24 scale profiles.
+
+The separate original branch/model/both refit panel enrolled 18 cells. The archived snapshot includes five successful results, four input errors, two wall timeouts and seven outstanding cells. The six successful model-only executions above used the separately recorded corrected settings. [Scores, endpoint reconstructions, full/short scale profiles, process costs and source inventories](model-refit-crossover.json.gz) · [Original two- versus three-move experiment](independent-multicopy.md#two-or-three-early-spr-moves-on-independent-family-b)
