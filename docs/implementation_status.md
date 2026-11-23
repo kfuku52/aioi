@@ -1,3 +1,7 @@
+## November 23 — two experimental extensions on the parallel production parent
+
+The fixed-work empirical TL17 LG+R4 search gained 54.48 terminal log units from its four recipient-derived rate proposals. The same schedule on short Kew GTR+R4 lost 0.00694 despite an immediate gain of 371.53. A separate exact LG child-projection prototype reduced ordinary TL17 wall in two orders, but increased it on the first multicopy C pair. Both remain experimental. Each build passed 107 CTests and the fresh 560-run standard comparison. [Adaptive recipient trials](validation/r4-score-trajectories-20261123/model-refit-crossover.md#four-recipient-derived-proposals-in-the-ordinary-production-search) [LG pruning trial](validation/r4-score-trajectories-20261123/terminal-site-sampling.md#reusing-protein-child-projections-inside-four-worker-fitting)
+
 ## November 23 — qualified Linux protein rerun and full empirical DNA
 
 The adopted four-thread release completed the Linux 10,000-tip multicopy protein comparison in 385.19 seconds against 1,120.03 for the parent at 600,000 identical evaluations. The joint score, model and tree matched. A separate full-length empirical GTR+R4 pair at 900,000 evaluations took 261.77 seconds against 257.41 for the parent. The reverse-order same-binary Kew short Apple control measured 1.38× from one to four workers. [Whole times, first SPR, common targets, resource counters, original signal exits and verified scores](validation/r4-score-trajectories-20261123/terminal-site-sampling.md#linux-protein-rerun-and-full-length-empirical-dna)
