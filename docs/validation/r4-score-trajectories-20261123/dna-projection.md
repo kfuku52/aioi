@@ -200,3 +200,20 @@ The first fixed-work pair on empirical Kew 4757, GTR+R4 with one worker and 693,
 The fixed-tree model-fitting kernel projects each sufficiently reused child pattern once. A separately linked version with this option enabled on both platforms completed 14 macOS and 24 GNU/Linux 10,000-tip inferences. At matched work all ten macOS and eighteen Linux runs reproduced the corresponding platform's stock fitted state, counted work, tree and scores. On macOS, A GTR+R4/DTL used 200.98 versus 176.52 whole-process CPU seconds at 554,103 evaluations and four threads. On Linux arm64 the corresponding pair used 292.33 versus 308.08 seconds. The empirical Kew 4757 GTR fixed-work comparison at 693,674 evaluations used 111.08 versus 109.13 seconds on macOS (two observations per arm) and 94.94 versus 94.74 on Linux (one per arm). Each row used the native executable built for that platform.
 
 At the 120-search-CPU-second limit, Kew improved by 435.88 sequence units on macOS and lost 0.05 on Linux. B GTR improved by 22.56 joint units on macOS and lost 3.33 on Linux. The 24 Linux runs also included TL17, protein and explicit-memory controls. All 38 returned states were independently rescored in aioi and IQ-TREE. All 28 direct Linux probes reproduced the reference fingerprints. The separate AppleClang-only calibration above uses a different executable. [All 38 inferences, 28 direct checks, state equality, target crossings, RAM and compiler configuration](fixed-class-ordinary-platforms.json.gz)
+
+## Completed calibration of the AppleClang-gated DNA projection
+
+All 20 registered 10,000-tip inferences returned independently verified endpoints. All 16 fixed-work runs produced identical scientific outputs, fitted branch lengths, substitution models, reconciliation results and counted work within each comparison. The table gives whole-process CPU seconds measured on a shared Apple arm64 host. The two A runs per arm and the two Kew 4757 runs per arm were measured in opposite orders.
+
+| Input and matched evaluations | Workers | Stock CPU s | Candidate CPU s |
+|---|---:|---:|---:|
+| A GTR+R4/DTL, 554,103 | 4 | 200.15 | 179.54 |
+| Kew 4757 GTR+R4, 693,674 | 1 | 112.57 | 113.00 |
+| TL17 GTR+R4, 180,000 | 1 | 15.62 | 15.80 |
+| B GTR+R4/DTL, 180,000 | 4 | 34.39 | 35.06 |
+| B LG+R4/DTL control, 478,940 | 4 | 138.88 | 136.68 |
+| TL17 LG+R4 control, 1,000 | 1 | 4.52 | 4.03 |
+
+The performance effect was dataset-dependent. Mean whole CPU fell by 10.30% on A, where the search reached the repeated fixed-tree GTR model fits. In the two 120-search-CPU-second conditions, B GTR gained 2,440.16 joint units at RF 66 and Kew 4757 lost 43.74 sequence units at RF 0 to the supplied topology. These are single pairs at a CPU boundary. All 20 endpoints passed fresh or exact-inventory-reused aioi and IQ-TREE fixed-state checks.
+
+The formatted working-checkout implementation produced a byte-identical compiled likelihood object to the calibrated executable. AppleClang Release and Debug each matched their intended reference preprocessing tokens, and the inactive GCC 13 arm64 release translation unit matched the baseline after preprocessing. The actual working-checkout executable has a distinct hash and its own ordinary, held-out C and five-method comparisons. [Fully registered process timings, independent scores, build identities, preprocessor evidence and 107 study CTests](apple-class-full-calibration.json.gz)

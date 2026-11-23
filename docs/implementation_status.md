@@ -1,3 +1,7 @@
+## November 23 — Complete 20-run AppleClang qualification
+
+At fixed work the DNA projection preserved all 16 fitted states. Mean CPU was 200.15 versus 179.54 seconds on A and 112.57 versus 113.00 seconds on Kew 4757. At 120 search CPU seconds it gained 2,440.16 joint units on B GTR and lost 43.74 sequence units on Kew. The formatted checkout compiled to exactly the same likelihood object as the calibrated candidate. [All 20 fits, per-input timing and checks](validation/r4-score-trajectories-20261123/dna-projection.md#completed-calibration-of-the-appleclang-gated-dna-projection)
+
 ## November 23 — DNA quartet accuracy versus joint score on family C
 
 Moving three early SPRs reduced the 120-second GTR+R4/DTL quartet error from 1.690463% (RF 76) on production to 0.00017529% (RF 16). Its joint score still finished 1,431.52 lower. All six pairs of returned trees passed two independent exact quartet implementations. On protein, reversing the optimization order on the 44 differing edges reproduced every topology contrast within 0.00011 log units. [Quartet counts and fitted scores](validation/r4-score-trajectories-20261123/independent-multicopy.md#exact-quartet-accuracy-of-the-dna-search-schedules) · [Reverse-order branch fits](validation/r4-score-trajectories-20261123/family-c-reverse-discordant-lengths.json.gz)
