@@ -1,3 +1,7 @@
+## November 24 — unrooted comparison for optional starts
+
+At the shared 60-second wall ceiling, GeneRax DL, GeneRax DTL, aioi DL, aioi DTL and aioi DTLX each returned 112/112 successes. Family-mean elapsed seconds in method order were 0.195, 0.202, 0.315, 0.290, 0.732. The verifier checked 560 inventories. The 336 aioi results were remeasured, and 224 GeneRax timings came from the same-host November 24 arm64 kernel run. No rows were partial, failed, timed out or missing. All 560 trees, model coefficients, scores and work counts matched the preceding build. [Per-method metrics and audit](validation/streamed-spr-20261124/topology-key.json)
+
 ## November 24 — medium species-tree solver
 
 GeneRax DL, GeneRax DTL, aioi DL, aioi DTL and aioi DTLX each succeeded on 112/112 inputs under the 60-second wall ceiling. The audited run reused 224 same-day GeneRax measurements from the arm64 protein kernel suite and measured all 336 aioi rows anew. There were zero partial, failed, timed-out or missing rows. Family-mean elapsed seconds were 0.195, 0.202, 0.272, 0.251 and 0.637, respectively. Trees, work and objectives matched their parent. Nine rows had small numeric changes in fitted coefficients or score components (largest 5.65e-11). [Per-method metrics and scientific comparisons](validation/streamed-spr-20261124/medium-species-solves.json)

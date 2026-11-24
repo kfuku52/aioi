@@ -16,9 +16,12 @@ void identical(const aioi::Tree& a,const aioi::Tree& b) {
 }
 void compare(const aioi::Tree& input) {
     const auto before=input;const auto legacy=aioi::root_candidates(input);
+    const auto key=aioi::RootCandidates::topology_key(input);
     aioi::RootCandidates stream(input);std::size_t i=0;const aioi::Tree* address=nullptr;
     while(stream.next()) {
         expect(i<legacy.size(),"Extra stream root");identical(stream.tree(),legacy[i++]);++roots;
+        if(input.nodes.size()<=12) expect(aioi::RootCandidates::topology_key(stream.tree())==key,
+            "Rerooting changed the unrooted topology key");
         expect(!address||address==&stream.tree(),"Stream did not reuse its candidate object");address=&stream.tree();
     }
     expect(i==legacy.size(),"Missing stream root");expect(!stream.next(),"Exhausted stream restarted");identical(input,before);
@@ -39,6 +42,10 @@ aioi::Tree balanced(std::size_t n) {
 }
 int main() {try {
     for(const auto& text:{"a;","(a,b);","((a:0,b:0.123)tag,(c,d:10)):9;","[&U](a:0,(b,c):1,d:2);","(('a,b','quote''x'),(c,d));"}) compare(aioi::parse_newick(text,false));
+    const auto key=[](auto text){return aioi::RootCandidates::topology_key(aioi::parse_newick(text,false));};
+    expect(key("(('a''q':2,b:3)inside,(c,d));")==key("(d:1,c:4,(b:2,'a''q':8));"),
+           "Root, child order, numbering, internal names or lengths changed the key");
+    expect(key("((a,b),(c,d));")!=key("((a,c),(b,d));"),"Different quartet splits share a key");
     std::mt19937 rng(2026101601);auto t=aioi::parse_newick("(((a,b),c),(d,(e,f)));",false);
     for(unsigned i=0;i<2000;++i) {
         compare(t);const auto moves=i%3==0?aioi::root_candidates(t):i%3==1?aioi::nni_neighbors(t):aioi::spr_neighbors(t,3);

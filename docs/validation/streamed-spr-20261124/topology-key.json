@@ -1,0 +1,201 @@
+{
+  "executable": "079b77066975df5b2776ceff17980da511ab0871b51489a66ce81f3cd7268b79",
+  "single_key_trials": [
+    {
+      "case": "OG502",
+      "arm": "base",
+      "length": 5018,
+      "seconds": 0.0407172
+    },
+    {
+      "case": "OG502",
+      "arm": "new",
+      "length": 5018,
+      "seconds": 0.0005605
+    },
+    {
+      "case": "OG502",
+      "arm": "new",
+      "length": 5018,
+      "seconds": 0.000499417
+    },
+    {
+      "case": "OG502",
+      "arm": "base",
+      "length": 5018,
+      "seconds": 0.0470186
+    },
+    {
+      "case": "OG502",
+      "arm": "base",
+      "length": 5018,
+      "seconds": 0.0400692
+    },
+    {
+      "case": "OG502",
+      "arm": "new",
+      "length": 5018,
+      "seconds": 0.000400334
+    },
+    {
+      "case": "balanced10k",
+      "arm": "base",
+      "length": 98888,
+      "seconds": 12.2739
+    },
+    {
+      "case": "balanced10k",
+      "arm": "new",
+      "length": 98888,
+      "seconds": 0.00411871
+    },
+    {
+      "case": "balanced10k",
+      "arm": "new",
+      "length": 98888,
+      "seconds": 0.00415708
+    },
+    {
+      "case": "balanced10k",
+      "arm": "base",
+      "length": 98888,
+      "seconds": 13.7611
+    },
+    {
+      "case": "balanced10k",
+      "arm": "base",
+      "length": 98888,
+      "seconds": 13.2065
+    },
+    {
+      "case": "balanced10k",
+      "arm": "new",
+      "length": 98888,
+      "seconds": 0.00412571
+    }
+  ],
+  "standing": {
+    "parent": "v2",
+    "verified": {
+      "status": "verified",
+      "checks": {
+        "complete_cache_inventories": 560,
+        "exact_process_peak_rss": 560,
+        "command_contracts": 560,
+        "generax_model_rate_contract": 224,
+        "independent_RF": 1120,
+        "native_schema_budget_trace": 336,
+        "independent_family_means": 5
+      },
+      "rows": 560,
+      "datasets": 112,
+      "statuses": {
+        "success": 560
+      },
+      "reused": 224,
+      "protocol_sha256": "58d30c6cf6380611fb558a97485d460efaacbdc2f7c486557a29eed3a3592852"
+    },
+    "exact_rows": 560,
+    "compared_rows": 560,
+    "max_numeric_differences": {},
+    "other_changed_fields": [],
+    "geneRax_reuse_session": "2026-11-24 from the first arm64 kernel, same host and timing epoch",
+    "method_family_means": [
+      {
+        "method": "GeneRax_DL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 112,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.1299934012066365,
+        "quartet_error": 0.06276176244635998,
+        "root_correct": 0.51875,
+        "wall_seconds": 0.19471816593650146,
+        "process_peak_rss_bytes": 11803648,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.1299934012066365
+      },
+      {
+        "method": "GeneRax_DTL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 112,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.09807079562594269,
+        "quartet_error": 0.0466387189307081,
+        "root_correct": 0.525,
+        "wall_seconds": 0.20171163362720107,
+        "process_peak_rss_bytes": 11851878.4,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.09807079562594269
+      },
+      {
+        "method": "aioi_DL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.1335510935143288,
+        "quartet_error": 0.06667175091420448,
+        "root_correct": 0.51875,
+        "wall_seconds": 0.31527185133018065,
+        "process_peak_rss_bytes": 7208140.8,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.1335510935143288
+      },
+      {
+        "method": "aioi_DTL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.10457720588235295,
+        "quartet_error": 0.050984578609385114,
+        "root_correct": 0.525,
+        "wall_seconds": 0.2897623621822277,
+        "process_peak_rss_bytes": 7225651.2,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.10457720588235295
+      },
+      {
+        "method": "aioi_DTLX",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.08661434766214178,
+        "quartet_error": 0.042575181955986904,
+        "root_correct": 0.51875,
+        "wall_seconds": 0.7324524956202367,
+        "process_peak_rss_bytes": 9255219.2,
+        "eta_absolute_error": 0.17163938692500283,
+        "complete_only_rf": 0.08661434766214178
+      }
+    ]
+  }
+}

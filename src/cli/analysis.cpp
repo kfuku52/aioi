@@ -530,8 +530,8 @@ int run_analysis(const AnalysisOptions& requested,bool infer) {
                 return output;
             }();
             seed_evaluations=seed.evaluations;
-            auto key=[](const Tree& t) {std::string best;RootCandidates roots(t);while(!detail::CpuBudget::expired() && roots.next()) {auto s=canonical_newick(roots.tree(),false);if(best.empty()||s<best) best=std::move(s);}return best;};
-            distinct=!detail::CpuBudget::expired() && key(seed.tree)!=key(result.tree);
+            const auto primary_key=detail::CpuBudget::expired()?std::string{}:RootCandidates::topology_key(result.tree);
+            distinct=!primary_key.empty() && RootCandidates::topology_key(seed.tree)!=primary_key;
             if(!detail::CpuBudget::expired()&&distinct&&remaining>seed_evaluations+100) {
                 restore(first_substitution,first_rates,first_eta);
                 auto probe_options=stage_search;probe_options.root_search=options.root_search;
@@ -542,7 +542,7 @@ int run_analysis(const AnalysisOptions& requested,bool infer) {
                 probe_model.eta_hint=search_model.eta_hint;probe_model.eta_precision=search_model.eta_precision;probe_model.eta_center=search_model.eta_center;
                 const auto probe=tracked_search(seed.tree,probe_model,probe_options,"sequence_seed_probe");probe_evaluations=probe.evaluations;
                 result.accepted_moves+=probe.accepted_moves;result.branch_updates+=probe.branch_updates;result.rounds+=probe.rounds;result.root_moves+=probe.root_moves;result.spr_moves+=probe.spr_moves;result.root_candidates+=probe.root_candidates;result.topology_candidates+=probe.topology_candidates;result.rescue_candidates+=probe.rescue_candidates;result.root_eta_evaluations+=probe.root_eta_evaluations;result.local_msc_selected+=probe.local_msc_selected;result.local_msc_selection_rounds+=probe.local_msc_selection_rounds;
-                probe_returns_primary=key(probe.tree)==key(result.tree);
+                probe_returns_primary=!detail::CpuBudget::expired()&&RootCandidates::topology_key(probe.tree)==primary_key;
                 if(probe.score.objective>result.score.objective+1e-8) {result.tree=probe.tree;result.score=probe.score;probe_improved=true;}
             }
             // Do not launch a full optional basin with less work than the

@@ -30,6 +30,32 @@ RootCandidates::RootCandidates(const Tree& tree):candidate_(tree),root_(tree.roo
     // No quadratic collection of canonical strings is needed for valid CLI data.
     // Preserve exact legacy deduplication for the duplicate-label native API case.
 }
+std::string RootCandidates::topology_key(const Tree& tree) {
+    if(tree.nodes.at(tree.root).leaf()) return canonical_newick(tree,false);
+    RootCandidates roots(tree);
+    if(roots.deduplicate_) {
+        // Duplicate leaf labels in a native caller may not specify a unique anchor.
+        std::string best;
+        while(roots.next()) {
+            auto key=canonical_newick(roots.tree(),false);
+            if(best.empty()||key<best) best=std::move(key);
+        }
+        return best;
+    }
+    // The pendant edge of a uniquely labelled leaf is invariant to rerooting
+    // and to the order of the nodes or children. Root on that edge only.
+    NodeId tip=tree.nodes.size();
+    for(NodeId i=0;i<tree.nodes.size();++i) if(tree.nodes[i].leaf()&&
+        (tip==tree.nodes.size()||tree.nodes[i].label<tree.nodes[tip].label)) tip=i;
+    const NodeId neighbor=roots.adjacent_[tip].front().first;
+    const auto [a,b]=std::minmax(tip,neighbor);
+    roots.a_=a;
+    const auto& edges=roots.adjacent_[a];
+    const auto edge=std::find_if(edges.begin(),edges.end(),[b](const Edge& e){return e.first==b;});
+    roots.edge_=static_cast<std::size_t>(edge-edges.begin());
+    if(edge==edges.end()||!roots.next()) invalid("Missing anchor edge for unrooted topology");
+    return canonical_newick(roots.tree(),false);
+}
 bool RootCandidates::next() {
     TimingScope timing(TimingPhase::root_generation);
     traversal_.begin();
