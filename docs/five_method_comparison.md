@@ -1,3 +1,7 @@
+## November 24 — compact protein state/partial projections
+
+For GeneRax DL, GeneRax DTL, aioi DL, aioi DTL and aioi DTLX, all five arms completed 112/112 registered inputs under the 60-second wall ceiling. Family-mean wall seconds were 0.195, 0.202, 0.346, 0.324, 0.802, respectively. The verifier checked all 560 inventories, including 336 new aioi rows and 224 exact same-host November 24 GeneRax records. All 560 matched the parent on the scored results, topology, model and counted work. Zero missing, partial, failed or timed-out rows. [Individual controls and per-method metrics](validation/streamed-spr-20261124/compact-arm-protein.json)
+
 ## November 24 — fixed-objective termination
 
 At the 60-second wall ceiling, each of GeneRax DL, GeneRax DTL, aioi DL, aioi DTL and aioi DTLX completed 112/112 registered inputs. Their family-mean elapsed seconds were 0.195, 0.202, 0.294, 0.271, 0.682, respectively. The audit verified 560/560 inventories, including 336 fresh aioi runs and 224 exact GeneRax records from November 24. Topologies, scores and model estimates matched for all 560 rows. All recorded scientific and search-work fields matched for 560 rows. There were zero missing, partial, failed or timed-out rows. [Work-count changes, accuracy metrics and timing](validation/streamed-spr-20261124/fixed-plateau.json)

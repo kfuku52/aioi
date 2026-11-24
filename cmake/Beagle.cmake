@@ -185,6 +185,28 @@ string(REPLACE "        for (int k = startPattern; k < endPattern; k++) {" [=[  
 #endif
         for (int k = startPattern; k < endPattern; k++) {]=] aioi_pp_body "${aioi_pp_body}")
 set(cpu_source "${aioi_pp_prefix}${aioi_pp_body}${aioi_pp_suffix}")
+# The generic compact-tip/partial projection uses a padded 20 by 21 matrix.
+set(aioi_sp_loop [=[        const REALTYPE* partials2Ptr = &partials2[v];
+        REALTYPE* destPtr = &destP[v];
+        for (int k = startPattern; k < endPattern; k++) {
+            int w = l * kMatrixSize;
+            int state1 = states1[k];
+            for (int i = 0; i < kStateCount; i++) {]=])
+string(FIND "${cpu_source}" "${aioi_sp_loop}" aioi_sp_start)
+if(aioi_sp_start LESS 0)
+    message(FATAL_ERROR "Audited BEAGLE state/partial loop changed")
+endif()
+string(REPLACE "${aioi_sp_loop}" [=[        const REALTYPE* partials2Ptr = &partials2[v];
+        REALTYPE* destPtr = &destP[v];
+#if defined(AIOI_BEAGLE_ARM64_PARTIALS) && defined(__aarch64__) && defined(__ARM_NEON)
+        if (kStateCount == 20 && T_PAD == 1 && P_PAD == 0 && destP != partials2 &&
+            aioi_beagle::protein_states(destPtr, states1 + startPattern, partials2Ptr, matrices1 + matrixOffset,
+                                       matrices2 + matrixOffset, endPattern - startPattern)) continue;
+#endif
+        for (int k = startPattern; k < endPattern; k++) {
+            int w = l * kMatrixSize;
+            int state1 = states1[k];
+            for (int i = 0; i < kStateCount; i++) {]=] cpu_source "${cpu_source}")
 # Return failures in assertion-enabled builds too. Preserve other assertions.
 string(FIND "${cpu_source}" "void* BeagleCPUImpl<BEAGLE_CPU_GENERIC>::mallocAligned(size_t size) {" aioi_alloc_begin)
 string(FIND "${cpu_source}" "void BeagleCPUImpl<BEAGLE_CPU_GENERIC>::threadWaiting(" aioi_alloc_end)

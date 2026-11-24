@@ -1,3 +1,7 @@
+## November 24 — compact protein tips on arm64
+
+Ordered SIMD state/partial projections accelerated an LG+R4 SPR prefix on the 10,000-tip unmasked simulation from 3.00 to 2.45 seconds. On 502 empirical copies with 227 compact tips the 4,096-proposal prefix fell from 5.41 to 4.59 seconds. Both runs retained the same scores at every move. The full empirical alignment contained no completely unambiguous tip, and the 70,000-evaluation search on the high-coverage subset had similar whole-run times. All 97 CTests passed. [Eligibility by workload and per-build comparisons](validation/streamed-spr-20261124/README.md#arm64-compact-protein-tips)
+
 ## November 24 — fixed-parameter topology-search termination
 
 With branch optimization off and all parameters fixed, a completed NNI scan on each native empirical endpoint now needs 1,001 evaluations instead of 2,001. Mean wall time on 502 copies fell from 3.96 to 2.36 seconds for GTR+R4 and from 14.14 to 6.89 seconds for LG+R4. The tree, score, 1,000 tested topology proposals and natural stopping reason agreed. All 97 reference-enabled CTests passed. [Full-length NNI and SPR4 measurements](validation/streamed-spr-20261124/README.md#completing-searches-with-fixed-branches-and-model-parameters)

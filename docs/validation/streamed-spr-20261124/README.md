@@ -95,3 +95,16 @@ A fixed objective gives each unchanged candidate the same score on a second pass
 | LG+R4, 501 columns, SPR | 45.58 | 42.07 | 12,233 / 12,233 |
 
 Each value is the mean of two one-worker observations on a shared M2 Max, with build order reversed. Within each case both builds agreed on the tree, independently verified score, distinct search work, accepted moves and stopping reason. The NNI runs stopped for lack of an improving move. SPR4 reached the one-round limit. Continuous ML fitting still performs its post-fit checks when enabled. [Per-run timing, score and search diagnostics](fixed-plateau.json)
+
+## Arm64 compact protein tips
+
+At an internal node with one compact protein tip, the tip selects a transition-matrix element and its sibling contributes an ordered twenty-state projection. The double CPU kernel now shares these matrix coefficients across eight independent patterns. Aliased destinations retain the original path. Each projected value agreed bit-for-bit with the ordered reference across 295,200 tests on each of Apple arm64 and GNU/Linux arm64, including unaligned partitions, missing states and aliased destinations.
+
+| LG+R4 input | Columns | Compact tips / total | SPR proposals | Parent scan s | Revised scan s |
+|---|---:|---:|---:|---:|---:|
+| Full empirical OG | 501 | 0 / 502 | 512 | 1.968 | 1.822 |
+| Empirical high-coverage columns | 129 | 227 / 502 | 4,096 | 5.406 | 4.591 |
+| Masked simulation | 256 | 0 / 10,000 | 256 | 0.666 | 0.613 |
+| Same simulation before masking | 256 | 10,000 / 10,000 | 1,024 | 2.997 | 2.448 |
+
+Apple wall times are two-run means with reversed order. All emitted scores were byte-identical. We selected the 128 empirical columns with greatest amino-acid coverage, then added columns needed to represent every tip. The complete empirical alignment and masked simulation had zero compact tip rows, so their timing differences measure run variability. The Linux 1,024-proposal high-coverage control also produced identical scores. A 70,000-evaluation full ML search on the empirical high-coverage subset took 49.39 and 51.61 seconds on average. The inferred tree, parameters and likelihood were identical. [Individual runs, GNU results and verified five-method comparison](compact-arm-protein.json)

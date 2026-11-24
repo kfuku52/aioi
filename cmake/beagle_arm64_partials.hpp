@@ -42,4 +42,36 @@ inline bool protein_partials(double* dest, const double* left, const double* rig
 inline bool protein_partials(float*, const float*, const float*, const float*, const float*, int) {
     return false;
 }
+
+// A compact tip selects one matrix entry per pattern. The other child
+// uses the same ordered even/odd projection as the two-partial kernel.
+template<int Sites>
+inline void protein_state_tile(double* dest, const int* states, const double* partials,
+                               const double* tip_matrix, const double* partial_matrix) {
+    for (int parent = 0; parent < 20; ++parent) {
+        const double* row = partial_matrix + parent * 21;
+        float64x2_t sums[Sites]{};
+        for (int child = 0; child < 20; child += 2) {
+            const auto coefficient = vld1q_f64(row + child);
+            for (int k = 0; k < Sites; ++k)
+                sums[k] += coefficient * vld1q_f64(partials + k * 20 + child);
+        }
+        for (int k = 0; k < Sites; ++k)
+            dest[k * 20 + parent] = tip_matrix[parent * 21 + states[k]] * vaddvq_f64(sums[k]);
+    }
+}
+
+inline bool protein_states(double* dest, const int* states, const double* partials,
+                           const double* tip_matrix, const double* partial_matrix, int patterns) {
+    int site = 0;
+    for (; patterns - site >= 8; site += 8)
+        protein_state_tile<8>(dest + site * 20, states + site, partials + site * 20, tip_matrix, partial_matrix);
+    for (; site < patterns; ++site)
+        protein_state_tile<1>(dest + site * 20, states + site, partials + site * 20, tip_matrix, partial_matrix);
+    return true;
+}
+
+inline bool protein_states(float*, const int*, const float*, const float*, const float*, int) {
+    return false;
+}
 }
