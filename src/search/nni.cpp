@@ -545,16 +545,37 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             }
             return true;
         };
-        auto scan_spr=[&]() {
-            ProgressPhase progress_phase("spr_scan");
-            if(!options.stream_spr) return scan(spr_neighbors(current,options.spr_radius),"spr");
-            SprCandidates candidates(current,options.spr_radius);
+        // A nearby pass can finish soon enough to use its shortlist. Track
+        // each cut's two outward directions relative to its parent.
+        using DirectionScores=std::array<double,2>;
+        std::vector<DirectionScores> nearby_scores;
+        std::vector<std::size_t> first,last;
+        auto direction=[&](SprMove move) {
+            const auto parent=*current.nodes[move.pruned].parent;
+            const auto& children=current.nodes[parent].children;
+            const auto sibling=children[children[0]==move.pruned?1:0];
+            return unsigned(first[sibling]<=first[move.target] && first[move.target]<last[sibling]);
+        };
+        auto scan_spr=[&](std::size_t radius, bool learn, bool filter) {
+            ProgressPhase progress_phase(learn?"spr_radius2":filter?"spr_radius4_screened":"spr_scan");
+            if(!options.stream_spr) return scan(spr_neighbors(current,radius),"spr");
+            SprCandidates candidates(current,radius);
             const auto size=can_refit?candidates.unrestricted_size():std::nullopt;
             const bool keep_ranked=can_refit&&(!size||*size<=options.max_evaluations-result.evaluations);
             while(candidates.next()) {
+                const auto move=candidates.move();
+                if(filter && (move.pruned+move.target)%16 &&
+                   nearby_scores[move.pruned][direction(move)]<original_score-2.) {
+                    if(stop_cpu()) return false;
+                    continue;
+                }
                 JointScore score;++result.topology_candidates;
                 const auto view=candidates.view();if(!evaluate(candidates.tree(),score,nullptr,&view)) return false;
-                Candidate candidate{score,model.eta,"spr",candidates.move()};
+                if(learn) {
+                    auto& seen=nearby_scores[move.pruned][direction(move)];
+                    if(score.objective>seen) seen=score.objective;
+                }
+                Candidate candidate{score,model.eta,"spr",move};
                 retain(candidate,&candidates.tree());
                 // Ranking is consumed only after a complete neighborhood.
                 if(keep_ranked) ranked.push_back(std::move(candidate));
@@ -590,8 +611,49 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 continue;
             }
         }
-        if(options.topology_moves=="spr"&&!scan_spr()) {commit();return result;}
-        ++result.completed_neighborhoods;
+        bool completed_neighborhood=true;
+        if(options.topology_moves=="spr") {
+            const bool staged=options.spr_staging && options.stream_spr && fit_free_rate && options.optimize_branches &&
+                (options.spr_radius==0 || options.spr_radius>=4) &&
+                !options.mad_rooting && !model.local_msc;
+            bool short_gain=false;
+            if(staged) {
+                first.resize(current.nodes.size());last.resize(current.nodes.size());
+                std::size_t cursor=0;
+                std::vector<NodeId> pending{current.root};
+                while(!pending.empty()) {
+                    const auto id=pending.back();pending.pop_back();
+                    first[id]=cursor++;
+                    for(const auto c:current.nodes[id].children) pending.push_back(c);
+                }
+                for(const auto id:postorder(current)) {
+                    last[id]=first[id]+1;
+                    for(const auto c:current.nodes[id].children) last[id]=std::max(last[id],last[c]);
+                }
+                const double unobserved=-std::numeric_limits<double>::infinity();
+                nearby_scores.assign(current.nodes.size(),DirectionScores{unobserved,unobserved});
+                if(!scan_spr(2,true,false)) {commit();return result;}
+                short_gain=best.score.objective>original_score+1e-8 && best.action=="spr";
+                if(!short_gain) {
+                    ranked.erase(std::remove_if(ranked.begin(),ranked.end(),[](const Candidate& entry) {
+                        return std::holds_alternative<SprMove>(entry.source);
+                    }),ranked.end());
+                    // Directions with no local sample remain eligible.
+                    for(auto& pair:nearby_scores) for(double& value:pair)
+                        if(!std::isfinite(value)) value=original_score;
+                    if(!scan_spr(4,false,true)) {commit();return result;}
+                    short_gain=best.score.objective>original_score+1e-8 && best.action=="spr";
+                }
+            }
+            if(!short_gain) {
+                if(staged) ranked.erase(std::remove_if(ranked.begin(),ranked.end(),[](const Candidate& entry) {
+                    return std::holds_alternative<SprMove>(entry.source);
+                }),ranked.end());
+                if(!scan_spr(options.spr_radius,false,false)) {commit();return result;}
+            }
+            completed_neighborhood=!short_gain;
+        }
+        if(completed_neighborhood) ++result.completed_neighborhoods;
         if(options.optimize_branches) {
             // Union of joint, sequence, reconciliation and evenly spaced
             // exploratory candidates; no single score discards every candidate.

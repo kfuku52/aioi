@@ -76,6 +76,14 @@ scan follows. Each accepted group counts as one decision and its `nni-batch`
 trace gives the number of NNIs. The run report records the effective setting in
 `search.nni_batching_enabled`.
 
+`--spr-staging on` starts the SPR part of a round at radius 2 for four-category
+FreeRate ML inference with branch optimization. If this pass finds no SPR that
+beats the best proposal so far, aioi tries radius 4. That pass retains a sample
+of directions whose best radius-2 score trails the incumbent by more than two
+log units. If it also fails to find a better SPR, aioi scans at the requested
+radius with no directional filter. Use radius 0 or at least 4 with staging.
+The default is `off`. The run report records `search.spr_staging_enabled`.
+
 `--candidate-refinements 8` selects the top eight fully scored joint candidates,
 plus up to four each by sequence and reconciliation score and four evenly spaced
 exploratory candidates (duplicates removed). Zero disables candidate refinements.

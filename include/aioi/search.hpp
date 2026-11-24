@@ -31,6 +31,7 @@ struct SearchOptions {
     // Zero keeps the caller's fixed evaluation limit for every round.
     std::size_t automatic_round_allowance=0;
     bool nni_batching=true;
+    bool spr_staging=false;
 };
 struct SearchResult {
     Tree tree;JointScore score;std::size_t evaluations=0,accepted_moves=0,branch_updates=0,rounds=0;

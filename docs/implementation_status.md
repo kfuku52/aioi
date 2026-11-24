@@ -1,3 +1,7 @@
+## November 24 — optional staged SPR
+
+`--spr-staging on` adds a radius-two pass and a directionally screened radius-four pass before the requested-radius scan for FreeRate ML SPR. On the full 502-copy Triphyophyllum orthogroup with NNI batching explicitly disabled, the default-off production build improved the 125-second DTL objective by 861.62 for GTR+R4 and 27.04 for LG+R4. An earlier independent prototype pair showed the same direction of effect. The 180-second tests with NNI batching enabled ended before reaching the staged passes. All 97 macOS Release reference-enabled tests passed. [Full wall-limited controls and standing audit](validation/upstream-performance-20261124/staged-spr.json)
+
 ## November 24 — NNI batching by default for FreeRate ML SPR
 
 FreeRate ML inference with SPR and branch optimization now uses NNI batching by default. `--nni-batching off` selects the usual SPR scan after single NNI proposals. MAD rooting, local MSC selection and other ineligible searches have batching disabled. The default matched explicit `on` on the integration fixture and reproduced the prior explicit-on tree, branch lengths, model estimates, scores, work and accepted batch sizes in all four OG0000042 controls. The controls used GTR+R4 and LG+R4, each with and without DTL, under fixed evaluation ceilings. All 97 reference-enabled macOS Release CTests passed. [Eligibility, empirical controls and standing audit](validation/streamed-spr-20261124/nni-batching-default.json)
