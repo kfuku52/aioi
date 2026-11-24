@@ -1,0 +1,1363 @@
+{
+  "analytic_free_rate": {
+    "design": "Propagate the category score derivatives through pruning and combine by posterior category probability. The 502-copy runs were unchanged-path controls.",
+    "binaries_sha256": {
+      "default": "d41625bb5a015c16812645fbf393066fbc38d2f2ad53b2cc39d51d462a636781",
+      "trial": "9af42a21b0ce95cf05e051d5bd77ebf84b78e4a035ee3a5120ddeda048a634b1"
+    },
+    "host": "macOS-27.0.1-arm64-arm-64bit",
+    "rows": [
+      {
+        "case": "10k-dna-180-trial",
+        "cohort": "10k",
+        "datatype": "dna",
+        "arm": "trial",
+        "exit": 6,
+        "tree_sha256": "5f09eb9eeb629b9eee356eea08389d02df125457bd15822d4ed54daa927a75d3",
+        "wall_limit": 180,
+        "elapsed_seconds": 191.1787868750398,
+        "rf": 68,
+        "wall_budget": {
+          "limit_seconds": 180,
+          "search_seconds": 180.10418595798546,
+          "overshoot_seconds": 0.10418595798546448,
+          "verification_seconds": 7.61545575002674,
+          "through_report_seconds": 190.68279787502252
+        },
+        "counted": {
+          "evaluations": 1024885,
+          "topology_candidates": 4936,
+          "accepted_moves": 2,
+          "spr_moves": 1,
+          "stop_reason": "max-wall-seconds"
+        },
+        "scores": {
+          "feasible": true,
+          "log_sequence": -2716123.6926469635,
+          "log_reconciliation": -25889.44445109912,
+          "log_ascertainment_correction": 0.14528590799660915,
+          "log_parameter_prior": 0,
+          "objective_value": -2742013.137098063,
+          "objective_kind": "joint_tree_ml"
+        },
+        "independent_iqtree": {
+          "exit": 0,
+          "sequence": -2716123.6926,
+          "difference": 4.696333780884743e-05
+        },
+        "input_sha256": {
+          "alignment": "d14ffa781c04c60a855e634810eba374f5a49010ba671e688a525dadd7ca4cca",
+          "mapping": "1b552933a276afcab5d5a549b9376fdd7b7dc0afa2b9c383dff8d7b0fb2c73e1",
+          "gene-tree": "9118281497b18dedee583d85cf432f39857c0c7012866d7f5af51c2d9b09328a",
+          "species-tree": "85f0bd5c320747926865fa51be0e323b66ef0a035ef7e8575b05142c23faecd5"
+        },
+        "first_topology": {
+          "seconds": 47.470818125,
+          "action": "spr",
+          "objective": -2763280.4251510673
+        },
+        "round_end": [],
+        "initial_model_fit": [
+          {
+            "seconds": 85.368367459,
+            "evaluations": 521250,
+            "objective": -2742651.09251796
+          }
+        ]
+      },
+      {
+        "case": "10k-dna-180-default",
+        "cohort": "10k",
+        "datatype": "dna",
+        "arm": "default",
+        "exit": 6,
+        "tree_sha256": "40174fc03b8cc03b7db956e3345d82ce63efe801865af775e483e10603f6fa98",
+        "wall_limit": 180,
+        "elapsed_seconds": 189.40482033300214,
+        "rf": 68,
+        "wall_budget": {
+          "limit_seconds": 180,
+          "search_seconds": 180.02880054101115,
+          "overshoot_seconds": 0.028800541011150926,
+          "verification_seconds": 7.118096249992959,
+          "through_report_seconds": 189.30692029098282
+        },
+        "counted": {
+          "evaluations": 1025070,
+          "topology_candidates": 4975,
+          "accepted_moves": 2,
+          "spr_moves": 1,
+          "stop_reason": "max-wall-seconds"
+        },
+        "scores": {
+          "feasible": true,
+          "log_sequence": -2716123.6947581167,
+          "log_reconciliation": -25889.44445109912,
+          "log_ascertainment_correction": 0.14528590799660915,
+          "log_parameter_prior": 0,
+          "objective_value": -2742013.139209216,
+          "objective_kind": "joint_tree_ml"
+        },
+        "independent_iqtree": {
+          "exit": 0,
+          "sequence": -2716123.6948,
+          "difference": -4.18834388256073e-05
+        },
+        "input_sha256": {
+          "alignment": "d14ffa781c04c60a855e634810eba374f5a49010ba671e688a525dadd7ca4cca",
+          "mapping": "1b552933a276afcab5d5a549b9376fdd7b7dc0afa2b9c383dff8d7b0fb2c73e1",
+          "gene-tree": "9118281497b18dedee583d85cf432f39857c0c7012866d7f5af51c2d9b09328a",
+          "species-tree": "85f0bd5c320747926865fa51be0e323b66ef0a035ef7e8575b05142c23faecd5"
+        },
+        "first_topology": {
+          "seconds": 46.828165708,
+          "action": "spr",
+          "objective": -2763280.4251510673
+        },
+        "round_end": [],
+        "initial_model_fit": [
+          {
+            "seconds": 85.935668708,
+            "evaluations": 521462,
+            "objective": -2742651.092518217
+          }
+        ]
+      },
+      {
+        "case": "10k-aa-180-default",
+        "cohort": "10k",
+        "datatype": "aa",
+        "arm": "default",
+        "exit": 6,
+        "tree_sha256": "bb51f6096d2f678d64e205e5a4d4b008eeb020e2013e839099f25dc7516ceb4b",
+        "wall_limit": 180,
+        "elapsed_seconds": 192.08817279199138,
+        "rf": 66,
+        "wall_budget": {
+          "limit_seconds": 180,
+          "search_seconds": 180.14767729199957,
+          "overshoot_seconds": 0.14767729199957103,
+          "verification_seconds": 9.223618040967267,
+          "through_report_seconds": 191.99614933301928
+        },
+        "counted": {
+          "evaluations": 481629,
+          "topology_candidates": 9,
+          "accepted_moves": 1,
+          "spr_moves": 1,
+          "stop_reason": "max-wall-seconds"
+        },
+        "scores": {
+          "feasible": true,
+          "log_sequence": -1285639.4470223007,
+          "log_reconciliation": -25889.44445109912,
+          "log_ascertainment_correction": 0.14528590799660915,
+          "log_parameter_prior": 0,
+          "objective_value": -1311528.8914733997,
+          "objective_kind": "joint_tree_ml"
+        },
+        "independent_iqtree": {
+          "exit": 0,
+          "sequence": -1285639.447,
+          "difference": 2.2300751879811287e-05
+        },
+        "input_sha256": {
+          "alignment": "9da34521ab8a185f8bb24374ead6203af5a35039ccac33df4b15d6494e6389ff",
+          "mapping": "1b552933a276afcab5d5a549b9376fdd7b7dc0afa2b9c383dff8d7b0fb2c73e1",
+          "gene-tree": "9118281497b18dedee583d85cf432f39857c0c7012866d7f5af51c2d9b09328a",
+          "species-tree": "85f0bd5c320747926865fa51be0e323b66ef0a035ef7e8575b05142c23faecd5"
+        },
+        "first_topology": {
+          "seconds": 96.988905792,
+          "action": "spr",
+          "objective": -1325452.021067973
+        },
+        "round_end": [],
+        "initial_model_fit": []
+      },
+      {
+        "case": "10k-aa-180-trial",
+        "cohort": "10k",
+        "datatype": "aa",
+        "arm": "trial",
+        "exit": 6,
+        "tree_sha256": "bb51f6096d2f678d64e205e5a4d4b008eeb020e2013e839099f25dc7516ceb4b",
+        "wall_limit": 180,
+        "elapsed_seconds": 190.93522791704163,
+        "rf": 66,
+        "wall_budget": {
+          "limit_seconds": 180,
+          "search_seconds": 180.1127637909958,
+          "overshoot_seconds": 0.1127637909958139,
+          "verification_seconds": 8.530919541954063,
+          "through_report_seconds": 190.86694512498798
+        },
+        "counted": {
+          "evaluations": 481447,
+          "topology_candidates": 9,
+          "accepted_moves": 1,
+          "spr_moves": 1,
+          "stop_reason": "max-wall-seconds"
+        },
+        "scores": {
+          "feasible": true,
+          "log_sequence": -1285638.1948235652,
+          "log_reconciliation": -25889.44445109912,
+          "log_ascertainment_correction": 0.14528590799660915,
+          "log_parameter_prior": 0,
+          "objective_value": -1311527.6392746642,
+          "objective_kind": "joint_tree_ml"
+        },
+        "independent_iqtree": {
+          "exit": 0,
+          "sequence": -1285638.1948,
+          "difference": 2.3565255105495453e-05
+        },
+        "input_sha256": {
+          "alignment": "9da34521ab8a185f8bb24374ead6203af5a35039ccac33df4b15d6494e6389ff",
+          "mapping": "1b552933a276afcab5d5a549b9376fdd7b7dc0afa2b9c383dff8d7b0fb2c73e1",
+          "gene-tree": "9118281497b18dedee583d85cf432f39857c0c7012866d7f5af51c2d9b09328a",
+          "species-tree": "85f0bd5c320747926865fa51be0e323b66ef0a035ef7e8575b05142c23faecd5"
+        },
+        "first_topology": {
+          "seconds": 98.10818875,
+          "action": "spr",
+          "objective": -1325452.021067973
+        },
+        "round_end": [],
+        "initial_model_fit": []
+      },
+      {
+        "case": "OG502-dna-180-default",
+        "cohort": "OG502",
+        "datatype": "dna",
+        "arm": "default",
+        "exit": 6,
+        "tree_sha256": "e5cd52970fa2d86edfca93b8de7ab0fc82084a6058ec5402b5b05d6baca6f37e",
+        "wall_limit": 180,
+        "elapsed_seconds": 180.1133994999691,
+        "rf": 660,
+        "wall_budget": {
+          "limit_seconds": 180,
+          "search_seconds": 180.00244175002445,
+          "overshoot_seconds": 0.002441750024445355,
+          "verification_seconds": 0.05766154098091647,
+          "through_report_seconds": 180.07513241597917
+        },
+        "counted": {
+          "evaluations": 340455,
+          "topology_candidates": 6006,
+          "accepted_moves": 6,
+          "spr_moves": 0,
+          "stop_reason": "max-wall-seconds"
+        },
+        "scores": {
+          "feasible": true,
+          "log_sequence": -155677.79750401064,
+          "log_reconciliation": -2318.223122456273,
+          "log_ascertainment_correction": 1.8852931883512105,
+          "log_parameter_prior": 0,
+          "objective_value": -157996.02062646693,
+          "objective_kind": "joint_tree_ml"
+        },
+        "independent_iqtree": {
+          "exit": 0,
+          "sequence": -155677.7975,
+          "difference": 4.010653356090188e-06
+        },
+        "input_sha256": {
+          "alignment": "457e0c225ba41af359130a31dbbab568a627540789b71a6652ef02b6b2493a34",
+          "mapping": "0b4e85bd05a7cc7e1ccdc6e7f91ceeaa213e92799f39ed705befd10cddc3c6cd",
+          "gene-tree": "e737e5335e928e20c465a385fa02c924697ce6b7896a065bb588b37d638c17be",
+          "species-tree": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18"
+        },
+        "first_topology": {
+          "seconds": 40.017058666000004,
+          "action": "nni-batch",
+          "objective": -159671.51160429014
+        },
+        "round_end": [
+          {
+            "seconds": 55.337917624999996,
+            "evaluations": 101724,
+            "objective": -159349.97098113125
+          },
+          {
+            "seconds": 72.046763625,
+            "evaluations": 147567,
+            "objective": -158994.0160675564
+          },
+          {
+            "seconds": 89.649713875,
+            "evaluations": 195749,
+            "objective": -158826.78436070916
+          },
+          {
+            "seconds": 105.805717875,
+            "evaluations": 242447,
+            "objective": -158705.35346615934
+          },
+          {
+            "seconds": 124.258921333,
+            "evaluations": 294507,
+            "objective": -158625.62041082192
+          }
+        ],
+        "initial_model_fit": [
+          {
+            "seconds": 30.929024375,
+            "evaluations": 31047,
+            "objective": -159919.46743861478
+          }
+        ]
+      },
+      {
+        "case": "OG502-dna-180-trial",
+        "cohort": "OG502",
+        "datatype": "dna",
+        "arm": "trial",
+        "exit": 6,
+        "tree_sha256": "3f2758469206ab985f0eafabda6dcb22d20235ba3fbf9c87a70b04820faefea8",
+        "wall_limit": 180,
+        "elapsed_seconds": 180.0995936249965,
+        "rf": 658,
+        "wall_budget": {
+          "limit_seconds": 180,
+          "search_seconds": 180.00765083299484,
+          "overshoot_seconds": 0.007650832994841039,
+          "verification_seconds": 0.040941375016700476,
+          "through_report_seconds": 180.06048866698984
+        },
+        "counted": {
+          "evaluations": 361964,
+          "topology_candidates": 7007,
+          "accepted_moves": 7,
+          "spr_moves": 0,
+          "stop_reason": "max-wall-seconds"
+        },
+        "scores": {
+          "feasible": true,
+          "log_sequence": -155623.71457485433,
+          "log_reconciliation": -2317.120623580023,
+          "log_ascertainment_correction": 1.8863759440513959,
+          "log_parameter_prior": 0,
+          "objective_value": -157940.83519843436,
+          "objective_kind": "joint_tree_ml"
+        },
+        "independent_iqtree": {
+          "exit": 0,
+          "sequence": -155623.7146,
+          "difference": -2.5145680410787463e-05
+        },
+        "input_sha256": {
+          "alignment": "457e0c225ba41af359130a31dbbab568a627540789b71a6652ef02b6b2493a34",
+          "mapping": "0b4e85bd05a7cc7e1ccdc6e7f91ceeaa213e92799f39ed705befd10cddc3c6cd",
+          "gene-tree": "e737e5335e928e20c465a385fa02c924697ce6b7896a065bb588b37d638c17be",
+          "species-tree": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18"
+        },
+        "first_topology": {
+          "seconds": 41.895446459,
+          "action": "nni-batch",
+          "objective": -159671.51160429014
+        },
+        "round_end": [
+          {
+            "seconds": 56.64162875,
+            "evaluations": 101724,
+            "objective": -159349.97098113125
+          },
+          {
+            "seconds": 72.578369834,
+            "evaluations": 147567,
+            "objective": -158994.0160675564
+          },
+          {
+            "seconds": 90.916169625,
+            "evaluations": 195749,
+            "objective": -158826.78436070916
+          },
+          {
+            "seconds": 107.10796229200001,
+            "evaluations": 242447,
+            "objective": -158705.35346615934
+          },
+          {
+            "seconds": 122.93252491700001,
+            "evaluations": 294507,
+            "objective": -158625.62041082192
+          },
+          {
+            "seconds": 178.080706084,
+            "evaluations": 359795,
+            "objective": -157993.85008393746
+          }
+        ],
+        "initial_model_fit": [
+          {
+            "seconds": 32.98704425,
+            "evaluations": 31047,
+            "objective": -159919.46743861478
+          }
+        ]
+      },
+      {
+        "case": "OG502-aa-180-trial",
+        "cohort": "OG502",
+        "datatype": "aa",
+        "arm": "trial",
+        "exit": 6,
+        "tree_sha256": "5c43081d6ffaa33c98042ffab9347b035f5b4c40b7992e5d9231490cd68e44b2",
+        "wall_limit": 180,
+        "elapsed_seconds": 180.60265579202678,
+        "rf": 658,
+        "wall_budget": {
+          "limit_seconds": 180,
+          "search_seconds": 180.00239866704214,
+          "overshoot_seconds": 0.002398667042143643,
+          "verification_seconds": 0.14089945796877146,
+          "through_report_seconds": 180.15957591700135
+        },
+        "counted": {
+          "evaluations": 108075,
+          "topology_candidates": 2002,
+          "accepted_moves": 2,
+          "spr_moves": 0,
+          "stop_reason": "max-wall-seconds"
+        },
+        "scores": {
+          "feasible": true,
+          "log_sequence": -79275.61945253563,
+          "log_reconciliation": -2818.6707130967065,
+          "log_ascertainment_correction": 0.16818372582862284,
+          "log_parameter_prior": 0,
+          "objective_value": -82094.29016563234,
+          "objective_kind": "joint_tree_ml"
+        },
+        "independent_iqtree": {
+          "exit": 0,
+          "sequence": -79275.6195,
+          "difference": -4.7464374802075326e-05
+        },
+        "input_sha256": {
+          "alignment": "98269ff1557d73b732abd1f5db3204ceeb872ed6043104632b145bc8629106d6",
+          "mapping": "0b4e85bd05a7cc7e1ccdc6e7f91ceeaa213e92799f39ed705befd10cddc3c6cd",
+          "gene-tree": "e737e5335e928e20c465a385fa02c924697ce6b7896a065bb588b37d638c17be",
+          "species-tree": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18"
+        },
+        "first_topology": {
+          "seconds": 97.53799341700001,
+          "action": "nni-batch",
+          "objective": -82297.66646841535
+        },
+        "round_end": [
+          {
+            "seconds": 149.28109279199998,
+            "evaluations": 85695,
+            "objective": -82238.710076468
+          }
+        ],
+        "initial_model_fit": [
+          {
+            "seconds": 68.30364420800001,
+            "evaluations": 23404,
+            "objective": -82366.53357598289
+          }
+        ]
+      },
+      {
+        "case": "OG502-aa-180-default",
+        "cohort": "OG502",
+        "datatype": "aa",
+        "arm": "default",
+        "exit": 6,
+        "tree_sha256": "9ba6e66ed7ef99c1909c653eec4751374fa1a32f9e578d637dd232dc35572b0c",
+        "wall_limit": 180,
+        "elapsed_seconds": 180.17043495899998,
+        "rf": 658,
+        "wall_budget": {
+          "limit_seconds": 180,
+          "search_seconds": 180.0121799170156,
+          "overshoot_seconds": 0.01217991701560095,
+          "verification_seconds": 0.1189339580014348,
+          "through_report_seconds": 180.1466481250245
+        },
+        "counted": {
+          "evaluations": 114711,
+          "topology_candidates": 2002,
+          "accepted_moves": 2,
+          "spr_moves": 0,
+          "stop_reason": "max-wall-seconds"
+        },
+        "scores": {
+          "feasible": true,
+          "log_sequence": -79273.45164140893,
+          "log_reconciliation": -2818.6707130967065,
+          "log_ascertainment_correction": 0.16818372582862284,
+          "log_parameter_prior": 0,
+          "objective_value": -82092.12235450564,
+          "objective_kind": "joint_tree_ml"
+        },
+        "independent_iqtree": {
+          "exit": 0,
+          "sequence": -79273.4516,
+          "difference": 4.1408929973840714e-05
+        },
+        "input_sha256": {
+          "alignment": "98269ff1557d73b732abd1f5db3204ceeb872ed6043104632b145bc8629106d6",
+          "mapping": "0b4e85bd05a7cc7e1ccdc6e7f91ceeaa213e92799f39ed705befd10cddc3c6cd",
+          "gene-tree": "e737e5335e928e20c465a385fa02c924697ce6b7896a065bb588b37d638c17be",
+          "species-tree": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18"
+        },
+        "first_topology": {
+          "seconds": 100.08236983299999,
+          "action": "nni-batch",
+          "objective": -82297.66646841535
+        },
+        "round_end": [
+          {
+            "seconds": 143.542502625,
+            "evaluations": 85695,
+            "objective": -82238.710076468
+          }
+        ],
+        "initial_model_fit": [
+          {
+            "seconds": 68.704819041,
+            "evaluations": 23404,
+            "objective": -82366.53357598289
+          }
+        ]
+      }
+    ],
+    "fixed_tree_gradient_probe": {
+      "dna": {
+        "elapsed_seconds": {
+          "numerical": [
+            0.356427458,
+            0.38441425
+          ],
+          "analytic": [
+            0.310107792,
+            0.104180041
+          ]
+        },
+        "mean_elapsed_seconds": {
+          "numerical": 0.370420854,
+          "analytic": 0.2071439165
+        },
+        "maximum_absolute_derivative_difference": 0.004771812440594658,
+        "maximum_absolute_derivative": 226784.7279901616
+      },
+      "aa": {
+        "elapsed_seconds": {
+          "numerical": [
+            2.538522792,
+            2.628424208
+          ],
+          "analytic": [
+            1.472863875,
+            1.393129917
+          ]
+        },
+        "mean_elapsed_seconds": {
+          "numerical": 2.5834735,
+          "analytic": 1.4329968960000001
+        },
+        "maximum_absolute_derivative_difference": 0.0015469199570361525,
+        "maximum_absolute_derivative": 72031.57746116631
+      }
+    }
+  },
+  "local_nni_scan": {
+    "design": "Run a two-edge frontier first after each accepted batch, with a full scan when it produces no winning batch.",
+    "binaries_sha256": {
+      "default": "d4dbed90599474c63f183ba8262ed0ff395300fe7817d1a2c033be03338373de",
+      "trial": "07b0fdbb868504acd347cd4440046f7ce2546ead875c8996df5de022597c53d3"
+    },
+    "host": "macOS-27.0.1-arm64-arm-64bit",
+    "rows": [
+      {
+        "case": "10k-dna-95-trial",
+        "cohort": "10k",
+        "datatype": "dna",
+        "arm": "trial",
+        "exit": 6,
+        "tree_sha256": "45b9a5f3a3b6026cb3aa0a6425baf40f9c1e8a3a531a391303a8aab5253fedfd",
+        "wall_limit": 95,
+        "elapsed_seconds": 104.68777154100826,
+        "rf": 66,
+        "wall_budget": {
+          "limit_seconds": 95,
+          "search_seconds": 95.00045904202852,
+          "overshoot_seconds": 0.00045904202852398157,
+          "verification_seconds": 8.001421249995474,
+          "through_report_seconds": 104.4126996670384
+        },
+        "counted": {
+          "evaluations": 725202,
+          "topology_candidates": 0,
+          "accepted_moves": 0,
+          "spr_moves": 0,
+          "stop_reason": "max-wall-seconds"
+        },
+        "scores": {
+          "feasible": true,
+          "log_sequence": -2716132.623359813,
+          "log_reconciliation": -36368.1769204233,
+          "log_ascertainment_correction": 0.16826374227192797,
+          "log_parameter_prior": 0,
+          "objective_value": -2752500.800280236,
+          "objective_kind": "joint_tree_ml"
+        },
+        "independent_iqtree": {
+          "exit": 0,
+          "sequence": -2716132.6234,
+          "difference": -4.0187034755945206e-05
+        },
+        "input_sha256": {
+          "alignment": "d14ffa781c04c60a855e634810eba374f5a49010ba671e688a525dadd7ca4cca",
+          "mapping": "1b552933a276afcab5d5a549b9376fdd7b7dc0afa2b9c383dff8d7b0fb2c73e1",
+          "gene-tree": "a6e567cb398bb1067bbccf2d023799d6f4c07a76b2783f22631c14763b7f33cc",
+          "species-tree": "85f0bd5c320747926865fa51be0e323b66ef0a035ef7e8575b05142c23faecd5"
+        },
+        "first_topology": null,
+        "round_end": [],
+        "initial_model_fit": [
+          {
+            "seconds": 73.100538709,
+            "evaluations": 429169,
+            "objective": -2752567.255674509
+          }
+        ]
+      },
+      {
+        "case": "10k-dna-95-default",
+        "cohort": "10k",
+        "datatype": "dna",
+        "arm": "default",
+        "exit": 6,
+        "tree_sha256": "5f1e1fcb0e7dbf1bca3b7a185eb6943b5597952c1d2e3569e7e6b31fd21cc953",
+        "wall_limit": 95,
+        "elapsed_seconds": 103.21298279199982,
+        "rf": 66,
+        "wall_budget": {
+          "limit_seconds": 95,
+          "search_seconds": 95.00024454202503,
+          "overshoot_seconds": 0.00024454202502965927,
+          "verification_seconds": 7.0047685409663245,
+          "through_report_seconds": 103.14655320800375
+        },
+        "counted": {
+          "evaluations": 753746,
+          "topology_candidates": 0,
+          "accepted_moves": 0,
+          "spr_moves": 0,
+          "stop_reason": "max-wall-seconds"
+        },
+        "scores": {
+          "feasible": true,
+          "log_sequence": -2716132.4624160323,
+          "log_reconciliation": -36368.1769204233,
+          "log_ascertainment_correction": 0.16826374227192797,
+          "log_parameter_prior": 0,
+          "objective_value": -2752500.6393364556,
+          "objective_kind": "joint_tree_ml"
+        },
+        "independent_iqtree": {
+          "exit": 0,
+          "sequence": -2716132.4624,
+          "difference": 1.6032252460718155e-05
+        },
+        "input_sha256": {
+          "alignment": "d14ffa781c04c60a855e634810eba374f5a49010ba671e688a525dadd7ca4cca",
+          "mapping": "1b552933a276afcab5d5a549b9376fdd7b7dc0afa2b9c383dff8d7b0fb2c73e1",
+          "gene-tree": "a6e567cb398bb1067bbccf2d023799d6f4c07a76b2783f22631c14763b7f33cc",
+          "species-tree": "85f0bd5c320747926865fa51be0e323b66ef0a035ef7e8575b05142c23faecd5"
+        },
+        "first_topology": null,
+        "round_end": [],
+        "initial_model_fit": [
+          {
+            "seconds": 73.617642209,
+            "evaluations": 429169,
+            "objective": -2752567.255674509
+          }
+        ]
+      },
+      {
+        "case": "10k-aa-95-default",
+        "cohort": "10k",
+        "datatype": "aa",
+        "arm": "default",
+        "exit": 6,
+        "tree_sha256": "96ac88cdd616d8384ffd81083309f0ca0c9c5f251819616fcc9ba1d2d06d5ad7",
+        "wall_limit": 95,
+        "elapsed_seconds": 106.03987066599075,
+        "rf": 106,
+        "wall_budget": {
+          "limit_seconds": 95,
+          "search_seconds": 95.00122487504268,
+          "overshoot_seconds": 0.001224875042680651,
+          "verification_seconds": 9.661935332987923,
+          "through_report_seconds": 105.94839441700606
+        },
+        "counted": {
+          "evaluations": 440441,
+          "topology_candidates": 0,
+          "accepted_moves": 0,
+          "spr_moves": 0,
+          "stop_reason": "max-wall-seconds"
+        },
+        "scores": {
+          "feasible": true,
+          "log_sequence": -1289110.5674686457,
+          "log_reconciliation": -36376.301006367314,
+          "log_ascertainment_correction": 0.16826374227192797,
+          "log_parameter_prior": 0,
+          "objective_value": -1325486.868475013,
+          "objective_kind": "joint_tree_ml"
+        },
+        "independent_iqtree": {
+          "exit": 0,
+          "sequence": -1289110.5675,
+          "difference": -3.1354138627648354e-05
+        },
+        "input_sha256": {
+          "alignment": "9da34521ab8a185f8bb24374ead6203af5a35039ccac33df4b15d6494e6389ff",
+          "mapping": "1b552933a276afcab5d5a549b9376fdd7b7dc0afa2b9c383dff8d7b0fb2c73e1",
+          "gene-tree": "256752fe0279a06fc06acdf4590b19e1f92538889ed6689dc216007f4b2a2a92",
+          "species-tree": "85f0bd5c320747926865fa51be0e323b66ef0a035ef7e8575b05142c23faecd5"
+        },
+        "first_topology": null,
+        "round_end": [],
+        "initial_model_fit": []
+      },
+      {
+        "case": "10k-aa-95-trial",
+        "cohort": "10k",
+        "datatype": "aa",
+        "arm": "trial",
+        "exit": 6,
+        "tree_sha256": "d9af56e00eb6bb760049429503fd0dba57e5e4b44fce774eac2be5bd049cf831",
+        "wall_limit": 95,
+        "elapsed_seconds": 104.55643604201032,
+        "rf": 106,
+        "wall_budget": {
+          "limit_seconds": 95,
+          "search_seconds": 95.1131365839974,
+          "overshoot_seconds": 0.11313658399740234,
+          "verification_seconds": 8.281048125005327,
+          "through_report_seconds": 104.46949133404996
+        },
+        "counted": {
+          "evaluations": 440474,
+          "topology_candidates": 0,
+          "accepted_moves": 0,
+          "spr_moves": 0,
+          "stop_reason": "max-wall-seconds"
+        },
+        "scores": {
+          "feasible": true,
+          "log_sequence": -1289100.0753640938,
+          "log_reconciliation": -36376.301006367314,
+          "log_ascertainment_correction": 0.16826374227192797,
+          "log_parameter_prior": 0,
+          "objective_value": -1325476.3763704612,
+          "objective_kind": "joint_tree_ml"
+        },
+        "independent_iqtree": {
+          "exit": 0,
+          "sequence": -1289100.0754,
+          "difference": -3.590621054172516e-05
+        },
+        "input_sha256": {
+          "alignment": "9da34521ab8a185f8bb24374ead6203af5a35039ccac33df4b15d6494e6389ff",
+          "mapping": "1b552933a276afcab5d5a549b9376fdd7b7dc0afa2b9c383dff8d7b0fb2c73e1",
+          "gene-tree": "256752fe0279a06fc06acdf4590b19e1f92538889ed6689dc216007f4b2a2a92",
+          "species-tree": "85f0bd5c320747926865fa51be0e323b66ef0a035ef7e8575b05142c23faecd5"
+        },
+        "first_topology": null,
+        "round_end": [],
+        "initial_model_fit": []
+      },
+      {
+        "case": "OG502-dna-95-default",
+        "cohort": "OG502",
+        "datatype": "dna",
+        "arm": "default",
+        "exit": 6,
+        "tree_sha256": "46be5af1971b7b6ee23f972267b3f41d808bed54b70b520cd01ff222002fa530",
+        "wall_limit": 95,
+        "elapsed_seconds": 95.09337037499063,
+        "rf": 660,
+        "wall_budget": {
+          "limit_seconds": 95,
+          "search_seconds": 95.00068424997153,
+          "overshoot_seconds": 0.0006842499715276062,
+          "verification_seconds": 0.0389975419966504,
+          "through_report_seconds": 95.05263262498192
+        },
+        "counted": {
+          "evaluations": 242432,
+          "topology_candidates": 7613,
+          "accepted_moves": 5,
+          "spr_moves": 0,
+          "stop_reason": "max-wall-seconds"
+        },
+        "scores": {
+          "feasible": true,
+          "log_sequence": -155652.39881844135,
+          "log_reconciliation": -2792.1655197747896,
+          "log_ascertainment_correction": 0.16818372582862284,
+          "log_parameter_prior": 0,
+          "objective_value": -158444.56433821615,
+          "objective_kind": "joint_tree_ml"
+        },
+        "independent_iqtree": {
+          "exit": 0,
+          "sequence": -155652.3988,
+          "difference": 1.8441351130604744e-05
+        },
+        "input_sha256": {
+          "alignment": "457e0c225ba41af359130a31dbbab568a627540789b71a6652ef02b6b2493a34",
+          "mapping": "0b4e85bd05a7cc7e1ccdc6e7f91ceeaa213e92799f39ed705befd10cddc3c6cd",
+          "gene-tree": "82935e84396667960eb1efa0592bf8db3ea7254c818d97fb919dc7ae239d96c6",
+          "species-tree": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18"
+        },
+        "first_topology": {
+          "seconds": 29.731867292,
+          "action": "nni-batch",
+          "objective": -158680.6186126463
+        },
+        "round_end": [
+          {
+            "seconds": 43.462998709,
+            "evaluations": 86984,
+            "objective": -158656.7872741108
+          },
+          {
+            "seconds": 60.397523417,
+            "evaluations": 139784,
+            "objective": -158576.0380687644
+          },
+          {
+            "seconds": 76.626172084,
+            "evaluations": 189699,
+            "objective": -158507.2377473045
+          },
+          {
+            "seconds": 91.037369667,
+            "evaluations": 237823,
+            "objective": -158449.13443258242
+          }
+        ],
+        "initial_model_fit": [
+          {
+            "seconds": 22.025109375,
+            "evaluations": 22959,
+            "objective": -158704.12788930975
+          }
+        ]
+      },
+      {
+        "case": "OG502-dna-95-trial",
+        "cohort": "OG502",
+        "datatype": "dna",
+        "arm": "trial",
+        "exit": 6,
+        "tree_sha256": "6301c1a75ac063fa62a19f396e528f373139593e9f9ca2349cff72024ea3340d",
+        "wall_limit": 95,
+        "elapsed_seconds": 95.10150133399293,
+        "rf": 662,
+        "wall_budget": {
+          "limit_seconds": 95,
+          "search_seconds": 95.00033049995545,
+          "overshoot_seconds": 0.0003304999554529786,
+          "verification_seconds": 0.04390516702551395,
+          "through_report_seconds": 95.07184920896543
+        },
+        "counted": {
+          "evaluations": 249231,
+          "topology_candidates": 1799,
+          "accepted_moves": 5,
+          "spr_moves": 0,
+          "stop_reason": "max-wall-seconds"
+        },
+        "scores": {
+          "feasible": true,
+          "log_sequence": -155715.0467950266,
+          "log_reconciliation": -2801.9919344908103,
+          "log_ascertainment_correction": 0.16818372582862284,
+          "log_parameter_prior": 0,
+          "objective_value": -158517.0387295174,
+          "objective_kind": "joint_tree_ml"
+        },
+        "independent_iqtree": {
+          "exit": 0,
+          "sequence": -155715.0468,
+          "difference": -4.973408067598939e-06
+        },
+        "input_sha256": {
+          "alignment": "457e0c225ba41af359130a31dbbab568a627540789b71a6652ef02b6b2493a34",
+          "mapping": "0b4e85bd05a7cc7e1ccdc6e7f91ceeaa213e92799f39ed705befd10cddc3c6cd",
+          "gene-tree": "82935e84396667960eb1efa0592bf8db3ea7254c818d97fb919dc7ae239d96c6",
+          "species-tree": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18"
+        },
+        "first_topology": {
+          "seconds": 31.511680583,
+          "action": "nni-batch",
+          "objective": -158680.6186126463
+        },
+        "round_end": [
+          {
+            "seconds": 44.633858792,
+            "evaluations": 86984,
+            "objective": -158656.7872741108
+          },
+          {
+            "seconds": 60.294609,
+            "evaluations": 133334,
+            "objective": -158632.73919173575
+          },
+          {
+            "seconds": 75.663874,
+            "evaluations": 183367,
+            "objective": -158581.62968847807
+          },
+          {
+            "seconds": 89.869688333,
+            "evaluations": 232488,
+            "objective": -158540.74027469958
+          }
+        ],
+        "initial_model_fit": [
+          {
+            "seconds": 23.520137583,
+            "evaluations": 22959,
+            "objective": -158704.12788930975
+          }
+        ]
+      },
+      {
+        "case": "OG502-aa-95-trial",
+        "cohort": "OG502",
+        "datatype": "aa",
+        "arm": "trial",
+        "exit": 6,
+        "tree_sha256": "0d7262e1f80cc0ad69f651f44e50e9cccce16a83907f9f214e37a88ce50cd67b",
+        "wall_limit": 95,
+        "elapsed_seconds": 95.40363645803882,
+        "rf": 656,
+        "wall_budget": {
+          "limit_seconds": 95,
+          "search_seconds": 95.00486733298749,
+          "overshoot_seconds": 0.004867332987487316,
+          "verification_seconds": 0.1423459579818882,
+          "through_report_seconds": 95.15998354100157
+        },
+        "counted": {
+          "evaluations": 50644,
+          "topology_candidates": 1001,
+          "accepted_moves": 1,
+          "spr_moves": 0,
+          "stop_reason": "max-wall-seconds"
+        },
+        "scores": {
+          "feasible": true,
+          "log_sequence": -79243.45208165009,
+          "log_reconciliation": -2808.4618272406174,
+          "log_ascertainment_correction": 0.16818372582862284,
+          "log_parameter_prior": 0,
+          "objective_value": -82051.91390889071,
+          "objective_kind": "joint_tree_ml"
+        },
+        "independent_iqtree": {
+          "exit": 0,
+          "sequence": -79243.4521,
+          "difference": -1.8349906895309687e-05
+        },
+        "input_sha256": {
+          "alignment": "98269ff1557d73b732abd1f5db3204ceeb872ed6043104632b145bc8629106d6",
+          "mapping": "0b4e85bd05a7cc7e1ccdc6e7f91ceeaa213e92799f39ed705befd10cddc3c6cd",
+          "gene-tree": "3195e4dbe5a82b3022f002a99f4c092c3609d99bb7c296c016fb94537176bafe",
+          "species-tree": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18"
+        },
+        "first_topology": {
+          "seconds": 79.389050417,
+          "action": "nni-batch",
+          "objective": -82066.58568162679
+        },
+        "round_end": [],
+        "initial_model_fit": [
+          {
+            "seconds": 51.350380875,
+            "evaluations": 21057,
+            "objective": -82088.68881018781
+          }
+        ]
+      },
+      {
+        "case": "OG502-aa-95-default",
+        "cohort": "OG502",
+        "datatype": "aa",
+        "arm": "default",
+        "exit": 6,
+        "tree_sha256": "ec899523e85fa543d1e21542a9c1d95f267d9853a4b383652b5adf7d07d49376",
+        "wall_limit": 95,
+        "elapsed_seconds": 95.15661825001007,
+        "rf": 656,
+        "wall_budget": {
+          "limit_seconds": 95,
+          "search_seconds": 95.00169683399145,
+          "overshoot_seconds": 0.001696833991445601,
+          "verification_seconds": 0.1098412909777835,
+          "through_report_seconds": 95.12238495895872
+        },
+        "counted": {
+          "evaluations": 49405,
+          "topology_candidates": 1001,
+          "accepted_moves": 1,
+          "spr_moves": 0,
+          "stop_reason": "max-wall-seconds"
+        },
+        "scores": {
+          "feasible": true,
+          "log_sequence": -79243.4911546455,
+          "log_reconciliation": -2808.4618272406174,
+          "log_ascertainment_correction": 0.16818372582862284,
+          "log_parameter_prior": 0,
+          "objective_value": -82051.95298188612,
+          "objective_kind": "joint_tree_ml"
+        },
+        "independent_iqtree": {
+          "exit": 0,
+          "sequence": -79243.4912,
+          "difference": -4.5354507165029645e-05
+        },
+        "input_sha256": {
+          "alignment": "98269ff1557d73b732abd1f5db3204ceeb872ed6043104632b145bc8629106d6",
+          "mapping": "0b4e85bd05a7cc7e1ccdc6e7f91ceeaa213e92799f39ed705befd10cddc3c6cd",
+          "gene-tree": "3195e4dbe5a82b3022f002a99f4c092c3609d99bb7c296c016fb94537176bafe",
+          "species-tree": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18"
+        },
+        "first_topology": {
+          "seconds": 81.408155667,
+          "action": "nni-batch",
+          "objective": -82066.58568162679
+        },
+        "round_end": [],
+        "initial_model_fit": [
+          {
+            "seconds": 51.133440542,
+            "evaluations": 21057,
+            "objective": -82088.68881018781
+          }
+        ]
+      }
+    ]
+  },
+  "incumbent_root_neighborhood": {
+    "design": "Try the roots within three edges of the incumbent; scan all roots every fourth round and before a stall. Only the incumbent scan is screened. Both arms explicitly use adaptive root search.",
+    "binaries_sha256": {
+      "default": "f6392721a935f27462456e5659ca7abdb3440d961d9932ba584d0e5a57a4a425",
+      "trial": "e7b474355cfd07090b8d57e0cf56130c063ad30f85076a798c35a3794e301dae"
+    },
+    "host": "macOS-27.0.1-arm64-arm-64bit",
+    "rows": [
+      {
+        "case": "OG502-dna-110-default",
+        "cohort": "OG502",
+        "datatype": "dna",
+        "arm": "default",
+        "exit": 6,
+        "tree_sha256": "46be5af1971b7b6ee23f972267b3f41d808bed54b70b520cd01ff222002fa530",
+        "wall_limit": 110,
+        "elapsed_seconds": 110.08080499997595,
+        "rf": 660,
+        "wall_budget": {
+          "limit_seconds": 110,
+          "search_seconds": 110.00083625002299,
+          "overshoot_seconds": 0.0008362500229850411,
+          "verification_seconds": 0.03334408299997449,
+          "through_report_seconds": 110.04700804100139
+        },
+        "counted": {
+          "evaluations": 276940,
+          "topology_candidates": 42121,
+          "accepted_moves": 5,
+          "spr_moves": 0,
+          "stop_reason": "max-wall-seconds"
+        },
+        "scores": {
+          "feasible": true,
+          "log_sequence": -155652.39881844135,
+          "log_reconciliation": -2792.1655197747896,
+          "log_ascertainment_correction": 0.16818372582862284,
+          "log_parameter_prior": 0,
+          "objective_value": -158444.56433821615,
+          "objective_kind": "joint_tree_ml"
+        },
+        "independent_iqtree": {
+          "exit": 0,
+          "sequence": -155652.3988,
+          "difference": 1.8441351130604744e-05
+        },
+        "input_sha256": {
+          "alignment": "457e0c225ba41af359130a31dbbab568a627540789b71a6652ef02b6b2493a34",
+          "mapping": "0b4e85bd05a7cc7e1ccdc6e7f91ceeaa213e92799f39ed705befd10cddc3c6cd",
+          "gene-tree": "82935e84396667960eb1efa0592bf8db3ea7254c818d97fb919dc7ae239d96c6",
+          "species-tree": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18"
+        },
+        "first_topology": {
+          "seconds": 26.49904775,
+          "action": "nni-batch",
+          "objective": -158680.6186126463
+        },
+        "round_end": [
+          {
+            "seconds": 37.876774833,
+            "evaluations": 86984,
+            "objective": -158656.7872741108
+          },
+          {
+            "seconds": 50.397006708,
+            "evaluations": 139784,
+            "objective": -158576.0380687644
+          },
+          {
+            "seconds": 62.500353166,
+            "evaluations": 189699,
+            "objective": -158507.2377473045
+          },
+          {
+            "seconds": 74.4065,
+            "evaluations": 237823,
+            "objective": -158449.13443258242
+          }
+        ],
+        "initial_model_fit": [
+          {
+            "seconds": 19.546541708,
+            "evaluations": 22959,
+            "objective": -158704.12788930975
+          }
+        ],
+        "root_candidates": 5005,
+        "root_moves": 1
+      },
+      {
+        "case": "OG502-dna-110-trial",
+        "cohort": "OG502",
+        "datatype": "dna",
+        "arm": "trial",
+        "exit": 6,
+        "tree_sha256": "46be5af1971b7b6ee23f972267b3f41d808bed54b70b520cd01ff222002fa530",
+        "wall_limit": 110,
+        "elapsed_seconds": 110.10108908300754,
+        "rf": 660,
+        "wall_budget": {
+          "limit_seconds": 110,
+          "search_seconds": 110.00115054100752,
+          "overshoot_seconds": 0.0011505410075187683,
+          "verification_seconds": 0.048255000030621886,
+          "through_report_seconds": 110.06824733305257
+        },
+        "counted": {
+          "evaluations": 271082,
+          "topology_candidates": 39245,
+          "accepted_moves": 5,
+          "spr_moves": 0,
+          "stop_reason": "max-wall-seconds"
+        },
+        "scores": {
+          "feasible": true,
+          "log_sequence": -155652.39881844135,
+          "log_reconciliation": -2792.1655197747896,
+          "log_ascertainment_correction": 0.16818372582862284,
+          "log_parameter_prior": 0,
+          "objective_value": -158444.56433821615,
+          "objective_kind": "joint_tree_ml"
+        },
+        "independent_iqtree": {
+          "exit": 0,
+          "sequence": -155652.3988,
+          "difference": 1.8441351130604744e-05
+        },
+        "input_sha256": {
+          "alignment": "457e0c225ba41af359130a31dbbab568a627540789b71a6652ef02b6b2493a34",
+          "mapping": "0b4e85bd05a7cc7e1ccdc6e7f91ceeaa213e92799f39ed705befd10cddc3c6cd",
+          "gene-tree": "82935e84396667960eb1efa0592bf8db3ea7254c818d97fb919dc7ae239d96c6",
+          "species-tree": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18"
+        },
+        "first_topology": {
+          "seconds": 26.505702042,
+          "action": "nni-batch",
+          "objective": -158680.6186126463
+        },
+        "round_end": [
+          {
+            "seconds": 37.901132667,
+            "evaluations": 86984,
+            "objective": -158656.7872741108
+          },
+          {
+            "seconds": 50.192099584,
+            "evaluations": 138790,
+            "objective": -158576.0380687644
+          },
+          {
+            "seconds": 62.326679334,
+            "evaluations": 187711,
+            "objective": -158507.2377473045
+          },
+          {
+            "seconds": 74.306374542,
+            "evaluations": 234841,
+            "objective": -158449.13443258242
+          }
+        ],
+        "initial_model_fit": [
+          {
+            "seconds": 19.701902084,
+            "evaluations": 22959,
+            "objective": -158704.12788930975
+          }
+        ],
+        "root_candidates": 2023,
+        "root_moves": 1
+      },
+      {
+        "case": "OG502-aa-110-trial",
+        "cohort": "OG502",
+        "datatype": "aa",
+        "arm": "trial",
+        "exit": 6,
+        "tree_sha256": "10ff699a0945e213bb2390662016d99ecd1c39c5e152b8c2bd11af8280ee8548",
+        "wall_limit": 110,
+        "elapsed_seconds": 110.36446279200027,
+        "rf": 652,
+        "wall_budget": {
+          "limit_seconds": 110,
+          "search_seconds": 110.00489795900648,
+          "overshoot_seconds": 0.004897959006484598,
+          "verification_seconds": 0.11806658300338313,
+          "through_report_seconds": 110.13600437500281
+        },
+        "counted": {
+          "evaluations": 86504,
+          "topology_candidates": 2002,
+          "accepted_moves": 2,
+          "spr_moves": 0,
+          "stop_reason": "max-wall-seconds"
+        },
+        "scores": {
+          "feasible": true,
+          "log_sequence": -79218.17009385025,
+          "log_reconciliation": -2804.9456398463817,
+          "log_ascertainment_correction": 0.16818372582862284,
+          "log_parameter_prior": 0,
+          "objective_value": -82023.11573369663,
+          "objective_kind": "joint_tree_ml"
+        },
+        "independent_iqtree": {
+          "exit": 0,
+          "sequence": -79218.1701,
+          "difference": -6.1497557908296585e-06
+        },
+        "input_sha256": {
+          "alignment": "98269ff1557d73b732abd1f5db3204ceeb872ed6043104632b145bc8629106d6",
+          "mapping": "0b4e85bd05a7cc7e1ccdc6e7f91ceeaa213e92799f39ed705befd10cddc3c6cd",
+          "gene-tree": "3195e4dbe5a82b3022f002a99f4c092c3609d99bb7c296c016fb94537176bafe",
+          "species-tree": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18"
+        },
+        "first_topology": {
+          "seconds": 65.1719565,
+          "action": "nni-batch",
+          "objective": -82066.58568162679
+        },
+        "round_end": [
+          {
+            "seconds": 102.122181375,
+            "evaluations": 79813,
+            "objective": -82047.93784599399
+          }
+        ],
+        "initial_model_fit": [
+          {
+            "seconds": 43.990432833,
+            "evaluations": 21057,
+            "objective": -82088.68881018781
+          }
+        ],
+        "root_candidates": 1008,
+        "root_moves": 0
+      },
+      {
+        "case": "OG502-aa-110-default",
+        "cohort": "OG502",
+        "datatype": "aa",
+        "arm": "default",
+        "exit": 6,
+        "tree_sha256": "23676662cf3cb3d5d27709cf1c6b72805221292f45c7305911331216fdd132d5",
+        "wall_limit": 110,
+        "elapsed_seconds": 110.1521599169937,
+        "rf": 652,
+        "wall_budget": {
+          "limit_seconds": 110,
+          "search_seconds": 110.00110150000546,
+          "overshoot_seconds": 0.0011015000054612756,
+          "verification_seconds": 0.1062447500298731,
+          "through_report_seconds": 110.11930679198122
+        },
+        "counted": {
+          "evaluations": 86425,
+          "topology_candidates": 2002,
+          "accepted_moves": 2,
+          "spr_moves": 0,
+          "stop_reason": "max-wall-seconds"
+        },
+        "scores": {
+          "feasible": true,
+          "log_sequence": -79218.17412842673,
+          "log_reconciliation": -2804.9456398463817,
+          "log_ascertainment_correction": 0.16818372582862284,
+          "log_parameter_prior": 0,
+          "objective_value": -82023.11976827311,
+          "objective_kind": "joint_tree_ml"
+        },
+        "independent_iqtree": {
+          "exit": 0,
+          "sequence": -79218.1741,
+          "difference": 2.8426729841157794e-05
+        },
+        "input_sha256": {
+          "alignment": "98269ff1557d73b732abd1f5db3204ceeb872ed6043104632b145bc8629106d6",
+          "mapping": "0b4e85bd05a7cc7e1ccdc6e7f91ceeaa213e92799f39ed705befd10cddc3c6cd",
+          "gene-tree": "3195e4dbe5a82b3022f002a99f4c092c3609d99bb7c296c016fb94537176bafe",
+          "species-tree": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18"
+        },
+        "first_topology": {
+          "seconds": 64.31455025,
+          "action": "nni-batch",
+          "objective": -82066.58568162679
+        },
+        "round_end": [
+          {
+            "seconds": 102.56892512499999,
+            "evaluations": 79813,
+            "objective": -82047.93784599399
+          }
+        ],
+        "initial_model_fit": [
+          {
+            "seconds": 43.464621041,
+            "evaluations": 21057,
+            "objective": -82088.68881018781
+          }
+        ],
+        "root_candidates": 2002,
+        "root_moves": 0
+      }
+    ]
+  }
+}

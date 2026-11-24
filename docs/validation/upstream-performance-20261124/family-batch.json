@@ -1,0 +1,877 @@
+{
+  "host": "macOS-27.0.1-arm64-arm-64bit",
+  "processor": "Apple M2 Max",
+  "comparison": "Identical independent DTL inference jobs with different scheduling orders. Each uses a fixed evaluation ceiling; order reverses in the second block.",
+  "estimated_cost_rule": "sites * (max_evaluations + 4 * tips) * (1 for DNA or 5 for protein)",
+  "binary_sha256": "f6392721a935f27462456e5659ca7abdb3440d961d9932ba584d0e5a57a4a425",
+  "runner_sha256": "3444d07fbb5a5857e32f4659e30b34004a3a05c00e52ca54adc0197e4bf92c95",
+  "planned_executions": 72,
+  "scored_partial_executions": 72,
+  "success_executions": 0,
+  "missing_failed_or_timeout_executions": 0,
+  "worker_slots": 4,
+  "threads_per_family": 1,
+  "registered_jobs": [
+    {
+      "job": "10k-aa-24000",
+      "tips": 10000,
+      "sites": 256,
+      "model": "LG+R4",
+      "max_evaluations": 24000,
+      "estimated_cost": 81920000
+    },
+    {
+      "job": "10k-aa-72000",
+      "tips": 10000,
+      "sites": 256,
+      "model": "LG+R4",
+      "max_evaluations": 72000,
+      "estimated_cost": 143360000
+    },
+    {
+      "job": "10k-aa-9000",
+      "tips": 10000,
+      "sites": 256,
+      "model": "LG+R4",
+      "max_evaluations": 9000,
+      "estimated_cost": 62720000
+    },
+    {
+      "job": "10k-dna-230000",
+      "tips": 10000,
+      "sites": 768,
+      "model": "GTR+R4",
+      "max_evaluations": 230000,
+      "estimated_cost": 207360000
+    },
+    {
+      "job": "10k-dna-35000",
+      "tips": 10000,
+      "sites": 768,
+      "model": "GTR+R4",
+      "max_evaluations": 35000,
+      "estimated_cost": 57600000
+    },
+    {
+      "job": "10k-dna-75000",
+      "tips": 10000,
+      "sites": 768,
+      "model": "GTR+R4",
+      "max_evaluations": 75000,
+      "estimated_cost": 88320000
+    },
+    {
+      "job": "OG502-aa-12000",
+      "tips": 502,
+      "sites": 501,
+      "model": "LG+R4",
+      "max_evaluations": 12000,
+      "estimated_cost": 35090040
+    },
+    {
+      "job": "OG502-aa-3000",
+      "tips": 502,
+      "sites": 501,
+      "model": "LG+R4",
+      "max_evaluations": 3000,
+      "estimated_cost": 12545040
+    },
+    {
+      "job": "OG502-aa-7000",
+      "tips": 502,
+      "sites": 501,
+      "model": "LG+R4",
+      "max_evaluations": 7000,
+      "estimated_cost": 22565040
+    },
+    {
+      "job": "OG502-dna-10000",
+      "tips": 502,
+      "sites": 1503,
+      "model": "GTR+R4",
+      "max_evaluations": 10000,
+      "estimated_cost": 18048024
+    },
+    {
+      "job": "OG502-dna-24000",
+      "tips": 502,
+      "sites": 1503,
+      "model": "GTR+R4",
+      "max_evaluations": 24000,
+      "estimated_cost": 39090024
+    },
+    {
+      "job": "OG502-dna-30000",
+      "tips": 502,
+      "sites": 1503,
+      "model": "GTR+R4",
+      "max_evaluations": 30000,
+      "estimated_cost": 48108024
+    }
+  ],
+  "blocks": [
+    {
+      "manifest_order_seed": 147,
+      "execution_order": [
+        "fifo",
+        "largest-first"
+      ],
+      "matched_scientific_outputs": 12,
+      "elapsed_reduction_fraction": 0.0921008665204146,
+      "arms": [
+        {
+          "order": "fifo",
+          "elapsed_seconds": 57.094866375031415,
+          "maximum_single_process_rss_bytes": 3903471616,
+          "job_timing": [
+            {
+              "family": "OG502-dna-10000",
+              "started_seconds": 0.0004635000368580222,
+              "elapsed_seconds": 2.578842540970072,
+              "peak_rss_bytes": 716161024
+            },
+            {
+              "family": "OG502-aa-12000",
+              "started_seconds": 0.0008868750301189721,
+              "elapsed_seconds": 12.945287791022565,
+              "peak_rss_bytes": 1161773056
+            },
+            {
+              "family": "10k-dna-230000",
+              "started_seconds": 0.0006196250324137509,
+              "elapsed_seconds": 34.62031320796814,
+              "peak_rss_bytes": 2321858560
+            },
+            {
+              "family": "10k-aa-72000",
+              "started_seconds": 0.0005148750497028232,
+              "elapsed_seconds": 31.17335216596257,
+              "peak_rss_bytes": 3851681792
+            },
+            {
+              "family": "OG502-dna-24000",
+              "started_seconds": 2.58026812504977,
+              "elapsed_seconds": 6.43202291597845,
+              "peak_rss_bytes": 848527360
+            },
+            {
+              "family": "OG502-aa-3000",
+              "started_seconds": 9.013218333013356,
+              "elapsed_seconds": 2.2676467080018483,
+              "peak_rss_bytes": 1033060352
+            },
+            {
+              "family": "OG502-aa-7000",
+              "started_seconds": 11.28288400004385,
+              "elapsed_seconds": 6.537624082993716,
+              "peak_rss_bytes": 1115635712
+            },
+            {
+              "family": "10k-dna-75000",
+              "started_seconds": 12.948065750009846,
+              "elapsed_seconds": 22.963989666022826,
+              "peak_rss_bytes": 2319450112
+            },
+            {
+              "family": "10k-dna-35000",
+              "started_seconds": 17.821561457996722,
+              "elapsed_seconds": 20.399218083010055,
+              "peak_rss_bytes": 2319024128
+            },
+            {
+              "family": "OG502-dna-30000",
+              "started_seconds": 31.17958079103846,
+              "elapsed_seconds": 13.267985125014093,
+              "peak_rss_bytes": 845791232
+            },
+            {
+              "family": "10k-aa-24000",
+              "started_seconds": 34.62430770799983,
+              "elapsed_seconds": 22.466332167037763,
+              "peak_rss_bytes": 3903471616
+            },
+            {
+              "family": "10k-aa-9000",
+              "started_seconds": 35.91887083300389,
+              "elapsed_seconds": 20.433651917031966,
+              "peak_rss_bytes": 3803660288
+            }
+          ]
+        },
+        {
+          "order": "largest-first",
+          "elapsed_seconds": 51.83637970802374,
+          "maximum_single_process_rss_bytes": 3579969536,
+          "job_timing": [
+            {
+              "family": "10k-dna-230000",
+              "started_seconds": 0.0004075000179000199,
+              "elapsed_seconds": 33.33255737501895,
+              "peak_rss_bytes": 2319581184
+            },
+            {
+              "family": "10k-aa-72000",
+              "started_seconds": 0.0007286249892786145,
+              "elapsed_seconds": 30.739160791039467,
+              "peak_rss_bytes": 3579969536
+            },
+            {
+              "family": "10k-dna-75000",
+              "started_seconds": 0.000926207983866334,
+              "elapsed_seconds": 22.76194450003095,
+              "peak_rss_bytes": 2319204352
+            },
+            {
+              "family": "10k-aa-24000",
+              "started_seconds": 0.0008981660357676446,
+              "elapsed_seconds": 23.66686050000135,
+              "peak_rss_bytes": 3483910144
+            },
+            {
+              "family": "10k-aa-9000",
+              "started_seconds": 22.766527458035853,
+              "elapsed_seconds": 21.414558374963235,
+              "peak_rss_bytes": 3383279616
+            },
+            {
+              "family": "10k-dna-35000",
+              "started_seconds": 23.67155054101022,
+              "elapsed_seconds": 20.12130708398763,
+              "peak_rss_bytes": 2319400960
+            },
+            {
+              "family": "OG502-dna-30000",
+              "started_seconds": 30.746782166010235,
+              "elapsed_seconds": 13.174960125004873,
+              "peak_rss_bytes": 919879680
+            },
+            {
+              "family": "OG502-dna-24000",
+              "started_seconds": 33.33674666599836,
+              "elapsed_seconds": 6.5740849589928985,
+              "peak_rss_bytes": 845791232
+            },
+            {
+              "family": "OG502-aa-12000",
+              "started_seconds": 39.91222795803333,
+              "elapsed_seconds": 11.92251166695496,
+              "peak_rss_bytes": 1161674752
+            },
+            {
+              "family": "OG502-aa-7000",
+              "started_seconds": 43.800284458033275,
+              "elapsed_seconds": 6.01705804199446,
+              "peak_rss_bytes": 1007403008
+            },
+            {
+              "family": "OG502-dna-10000",
+              "started_seconds": 43.923334458027966,
+              "elapsed_seconds": 2.7346980829606764,
+              "peak_rss_bytes": 716177408
+            },
+            {
+              "family": "OG502-aa-3000",
+              "started_seconds": 44.18465075001586,
+              "elapsed_seconds": 2.4250897910096683,
+              "peak_rss_bytes": 1122713600
+            }
+          ]
+        }
+      ],
+      "identical_outputs": {
+        "10k-aa-24000": {
+          "exit_code": 6,
+          "tree_sha256": "c1023be381fd8183d45212d70efa49244cec19d3d69eb0de20714a190170b40a",
+          "objective": -1352710.0560980118,
+          "sequence_log_likelihood": -1316333.7550916444,
+          "reconciliation_log_likelihood": -36376.301006367314,
+          "evaluations": 24000,
+          "stop_reason": "max-evaluations",
+          "full_compared_fields_sha256": "5507fa4efcdb9756880edc6044958ba7f8c07360c4a3fa68de22460aace7c57d"
+        },
+        "10k-aa-72000": {
+          "exit_code": 6,
+          "tree_sha256": "d49ceedb151b0405161bbdef574520c5434ea8226e3415ad966399b7a3fe47cf",
+          "objective": -1350595.8394402843,
+          "sequence_log_likelihood": -1314219.5384339169,
+          "reconciliation_log_likelihood": -36376.301006367314,
+          "evaluations": 72000,
+          "stop_reason": "max-evaluations",
+          "full_compared_fields_sha256": "3852a8ce5a5cbba9d7cc55609960b8586876edf5c0ce42b279a49b7dc3eabc7b"
+        },
+        "10k-aa-9000": {
+          "exit_code": 6,
+          "tree_sha256": "3fca07ceca8c740fa56cb5f40d96db126f223268e0dfde0491cfe4200b9b6eef",
+          "objective": -1353328.331348332,
+          "sequence_log_likelihood": -1316952.0303419647,
+          "reconciliation_log_likelihood": -36376.301006367314,
+          "evaluations": 9000,
+          "stop_reason": "max-evaluations",
+          "full_compared_fields_sha256": "b60d526613cc0acbd4c5aa5f2adce18c92585ef1817ed1f964dfea143168dafc"
+        },
+        "10k-dna-230000": {
+          "exit_code": 6,
+          "tree_sha256": "5975a8d827e85a04491bbfd51aa46309787e28b2aaedd2424621d5190e591242",
+          "objective": -2792850.744421212,
+          "sequence_log_likelihood": -2756474.4434148446,
+          "reconciliation_log_likelihood": -36376.301006367314,
+          "evaluations": 230000,
+          "stop_reason": "max-evaluations",
+          "full_compared_fields_sha256": "79d3e39c4b499e71d2bfad74ba5697c644e610bcacac26ae917c8700fc4fe1e1"
+        },
+        "10k-dna-35000": {
+          "exit_code": 6,
+          "tree_sha256": "85f5c40503334caf7fe82c0bf24a00a5f81c9c5ec96900dec7d6671b28436b18",
+          "objective": -2811948.7924861615,
+          "sequence_log_likelihood": -2775572.491479794,
+          "reconciliation_log_likelihood": -36376.301006367314,
+          "evaluations": 35000,
+          "stop_reason": "max-evaluations",
+          "full_compared_fields_sha256": "e4b834ada229f123fe1963ef7dec50ce290b8eb5a519586d23d9fd7fc18cc2b3"
+        },
+        "10k-dna-75000": {
+          "exit_code": 6,
+          "tree_sha256": "4645e24adef281e3977224e28b33910e504e95d9cd0f14e62b35a3645e1d1a94",
+          "objective": -2809754.127517523,
+          "sequence_log_likelihood": -2773377.8265111553,
+          "reconciliation_log_likelihood": -36376.301006367314,
+          "evaluations": 75000,
+          "stop_reason": "max-evaluations",
+          "full_compared_fields_sha256": "66e0da3b5a2155dd04ca9f6e1935efbf63194665b2ac613e723cd595b388d32f"
+        },
+        "OG502-aa-12000": {
+          "exit_code": 6,
+          "tree_sha256": "569df603e123806ab13390f205c42bed778cb1e845a0af84cbb80cd6e5dc93de",
+          "objective": -82526.4485780169,
+          "sequence_log_likelihood": -79672.30432758229,
+          "reconciliation_log_likelihood": -2854.144250434625,
+          "evaluations": 12000,
+          "stop_reason": "max-evaluations",
+          "full_compared_fields_sha256": "ac0ff8a70c9ecd298792b388a5cde2469c4e0545e6f9c84eb8e62aa9187d5100"
+        },
+        "OG502-aa-3000": {
+          "exit_code": 6,
+          "tree_sha256": "277f25f0cfbc48a344ab90c75a8cbf648cd7683e9e40f07e7f5d9d80c9b4b56b",
+          "objective": -82540.1413810254,
+          "sequence_log_likelihood": -79685.99713059078,
+          "reconciliation_log_likelihood": -2854.144250434625,
+          "evaluations": 3000,
+          "stop_reason": "max-evaluations",
+          "full_compared_fields_sha256": "25e0367d0a54d8fffd46256272a45184cbd13024b1d3b300cbd267f8b6178436"
+        },
+        "OG502-aa-7000": {
+          "exit_code": 6,
+          "tree_sha256": "12da36bf5b1ec2796dfdebc9cbba3475ff5f0699105641f32b2109294a455e12",
+          "objective": -82530.0155584853,
+          "sequence_log_likelihood": -79675.87130805069,
+          "reconciliation_log_likelihood": -2854.144250434625,
+          "evaluations": 7000,
+          "stop_reason": "max-evaluations",
+          "full_compared_fields_sha256": "f67e5a8af1fcd8a9a44fb336a12818805a0cac37f4b6c4bc7b61a1eadbe976e7"
+        },
+        "OG502-dna-10000": {
+          "exit_code": 6,
+          "tree_sha256": "ba0c17f1da3abaae3fb123f2e799252a894b0506ab26e58da106342f6e6ae5a6",
+          "objective": -166522.980013975,
+          "sequence_log_likelihood": -163668.83576354038,
+          "reconciliation_log_likelihood": -2854.144250434625,
+          "evaluations": 10000,
+          "stop_reason": "max-evaluations",
+          "full_compared_fields_sha256": "81a9f1ce245bbafba545e41a26c553f2f23219daba3dbb20259d57b9b7ad6f97"
+        },
+        "OG502-dna-24000": {
+          "exit_code": 6,
+          "tree_sha256": "166d2e6e448654a4b2423269f674332e9ecc584b869a52a504d801f762426cbe",
+          "objective": -165144.43497055332,
+          "sequence_log_likelihood": -162290.2907201187,
+          "reconciliation_log_likelihood": -2854.144250434625,
+          "evaluations": 23999,
+          "stop_reason": "max-evaluations",
+          "full_compared_fields_sha256": "64c46e2679e4fcb5bbb0009ceea6eef073b6b695f396b5e8d1c43e90d52de95a"
+        },
+        "OG502-dna-30000": {
+          "exit_code": 6,
+          "tree_sha256": "dbbd8856506899d06226a2677ad54eff25957ef16876625a636e1e0e24ef5034",
+          "objective": -161148.319870252,
+          "sequence_log_likelihood": -158294.17561981737,
+          "reconciliation_log_likelihood": -2854.144250434625,
+          "evaluations": 30000,
+          "stop_reason": "max-evaluations",
+          "full_compared_fields_sha256": "0ac6d4ccfe228d80a28402de836d80f1b04882d8460f67cc28887913dced229a"
+        }
+      }
+    },
+    {
+      "manifest_order_seed": 503,
+      "execution_order": [
+        "largest-first",
+        "fifo"
+      ],
+      "matched_scientific_outputs": 12,
+      "elapsed_reduction_fraction": 0.14155831443845224,
+      "arms": [
+        {
+          "order": "largest-first",
+          "elapsed_seconds": 51.48326408298453,
+          "maximum_single_process_rss_bytes": 3813801984,
+          "job_timing": [
+            {
+              "family": "10k-dna-230000",
+              "started_seconds": 0.0005200830055400729,
+              "elapsed_seconds": 33.46709745901171,
+              "peak_rss_bytes": 2319876096
+            },
+            {
+              "family": "10k-aa-72000",
+              "started_seconds": 0.0008895000210031867,
+              "elapsed_seconds": 30.55813408299582,
+              "peak_rss_bytes": 3813801984
+            },
+            {
+              "family": "10k-dna-75000",
+              "started_seconds": 0.004023917019367218,
+              "elapsed_seconds": 22.6333053749986,
+              "peak_rss_bytes": 2319548416
+            },
+            {
+              "family": "10k-aa-24000",
+              "started_seconds": 0.010854707972612232,
+              "elapsed_seconds": 23.982119792024605,
+              "peak_rss_bytes": 3708977152
+            },
+            {
+              "family": "10k-aa-9000",
+              "started_seconds": 22.64305366697954,
+              "elapsed_seconds": 21.399000083038118,
+              "peak_rss_bytes": 3366797312
+            },
+            {
+              "family": "10k-dna-35000",
+              "started_seconds": 23.996611749986187,
+              "elapsed_seconds": 20.039374082989525,
+              "peak_rss_bytes": 2320957440
+            },
+            {
+              "family": "OG502-dna-30000",
+              "started_seconds": 30.5624794170144,
+              "elapsed_seconds": 13.222781707998365,
+              "peak_rss_bytes": 846512128
+            },
+            {
+              "family": "OG502-dna-24000",
+              "started_seconds": 33.47387904202333,
+              "elapsed_seconds": 6.367741875001229,
+              "peak_rss_bytes": 845758464
+            },
+            {
+              "family": "OG502-aa-12000",
+              "started_seconds": 39.84268562501529,
+              "elapsed_seconds": 11.639381999964826,
+              "peak_rss_bytes": 1161871360
+            },
+            {
+              "family": "OG502-aa-7000",
+              "started_seconds": 43.78669591702055,
+              "elapsed_seconds": 5.8960572079522535,
+              "peak_rss_bytes": 1197834240
+            },
+            {
+              "family": "OG502-dna-10000",
+              "started_seconds": 44.045938208000734,
+              "elapsed_seconds": 2.5053849589894526,
+              "peak_rss_bytes": 716259328
+            },
+            {
+              "family": "OG502-aa-3000",
+              "started_seconds": 44.0493224170059,
+              "elapsed_seconds": 2.377242499962449,
+              "peak_rss_bytes": 1022705664
+            }
+          ]
+        },
+        {
+          "order": "fifo",
+          "elapsed_seconds": 59.972931124968454,
+          "maximum_single_process_rss_bytes": 4098965504,
+          "job_timing": [
+            {
+              "family": "10k-dna-75000",
+              "started_seconds": 0.00026570900809019804,
+              "elapsed_seconds": 22.097754332993645,
+              "peak_rss_bytes": 2319335424
+            },
+            {
+              "family": "10k-dna-230000",
+              "started_seconds": 0.0005620419979095459,
+              "elapsed_seconds": 32.925790833018254,
+              "peak_rss_bytes": 2319892480
+            },
+            {
+              "family": "10k-aa-9000",
+              "started_seconds": 0.0007200000109151006,
+              "elapsed_seconds": 20.75469074997818,
+              "peak_rss_bytes": 3753689088
+            },
+            {
+              "family": "OG502-aa-7000",
+              "started_seconds": 0.0011108749895356596,
+              "elapsed_seconds": 6.278720709029585,
+              "peak_rss_bytes": 1151107072
+            },
+            {
+              "family": "OG502-dna-10000",
+              "started_seconds": 6.282508666976355,
+              "elapsed_seconds": 2.611579750024248,
+              "peak_rss_bytes": 779157504
+            },
+            {
+              "family": "OG502-dna-24000",
+              "started_seconds": 8.895097250002436,
+              "elapsed_seconds": 6.367581999977119,
+              "peak_rss_bytes": 911507456
+            },
+            {
+              "family": "10k-aa-24000",
+              "started_seconds": 15.26553450000938,
+              "elapsed_seconds": 23.1695382919861,
+              "peak_rss_bytes": 3392323584
+            },
+            {
+              "family": "10k-dna-35000",
+              "started_seconds": 20.75922179198824,
+              "elapsed_seconds": 19.880756707978435,
+              "peak_rss_bytes": 2319319040
+            },
+            {
+              "family": "OG502-aa-3000",
+              "started_seconds": 22.101798959018197,
+              "elapsed_seconds": 2.3821311249630526,
+              "peak_rss_bytes": 855179264
+            },
+            {
+              "family": "OG502-aa-12000",
+              "started_seconds": 24.484972874983214,
+              "elapsed_seconds": 12.62520183401648,
+              "peak_rss_bytes": 1161805824
+            },
+            {
+              "family": "10k-aa-72000",
+              "started_seconds": 32.92985100002261,
+              "elapsed_seconds": 27.039318083960097,
+              "peak_rss_bytes": 4098965504
+            },
+            {
+              "family": "OG502-dna-30000",
+              "started_seconds": 37.11117408401333,
+              "elapsed_seconds": 11.611582665995229,
+              "peak_rss_bytes": 887865344
+            }
+          ]
+        }
+      ],
+      "identical_outputs": {
+        "10k-aa-24000": {
+          "exit_code": 6,
+          "tree_sha256": "c1023be381fd8183d45212d70efa49244cec19d3d69eb0de20714a190170b40a",
+          "objective": -1352710.0560980118,
+          "sequence_log_likelihood": -1316333.7550916444,
+          "reconciliation_log_likelihood": -36376.301006367314,
+          "evaluations": 24000,
+          "stop_reason": "max-evaluations",
+          "full_compared_fields_sha256": "5507fa4efcdb9756880edc6044958ba7f8c07360c4a3fa68de22460aace7c57d"
+        },
+        "10k-aa-72000": {
+          "exit_code": 6,
+          "tree_sha256": "d49ceedb151b0405161bbdef574520c5434ea8226e3415ad966399b7a3fe47cf",
+          "objective": -1350595.8394402843,
+          "sequence_log_likelihood": -1314219.5384339169,
+          "reconciliation_log_likelihood": -36376.301006367314,
+          "evaluations": 72000,
+          "stop_reason": "max-evaluations",
+          "full_compared_fields_sha256": "3852a8ce5a5cbba9d7cc55609960b8586876edf5c0ce42b279a49b7dc3eabc7b"
+        },
+        "10k-aa-9000": {
+          "exit_code": 6,
+          "tree_sha256": "3fca07ceca8c740fa56cb5f40d96db126f223268e0dfde0491cfe4200b9b6eef",
+          "objective": -1353328.331348332,
+          "sequence_log_likelihood": -1316952.0303419647,
+          "reconciliation_log_likelihood": -36376.301006367314,
+          "evaluations": 9000,
+          "stop_reason": "max-evaluations",
+          "full_compared_fields_sha256": "b60d526613cc0acbd4c5aa5f2adce18c92585ef1817ed1f964dfea143168dafc"
+        },
+        "10k-dna-230000": {
+          "exit_code": 6,
+          "tree_sha256": "5975a8d827e85a04491bbfd51aa46309787e28b2aaedd2424621d5190e591242",
+          "objective": -2792850.744421212,
+          "sequence_log_likelihood": -2756474.4434148446,
+          "reconciliation_log_likelihood": -36376.301006367314,
+          "evaluations": 230000,
+          "stop_reason": "max-evaluations",
+          "full_compared_fields_sha256": "79d3e39c4b499e71d2bfad74ba5697c644e610bcacac26ae917c8700fc4fe1e1"
+        },
+        "10k-dna-35000": {
+          "exit_code": 6,
+          "tree_sha256": "85f5c40503334caf7fe82c0bf24a00a5f81c9c5ec96900dec7d6671b28436b18",
+          "objective": -2811948.7924861615,
+          "sequence_log_likelihood": -2775572.491479794,
+          "reconciliation_log_likelihood": -36376.301006367314,
+          "evaluations": 35000,
+          "stop_reason": "max-evaluations",
+          "full_compared_fields_sha256": "e4b834ada229f123fe1963ef7dec50ce290b8eb5a519586d23d9fd7fc18cc2b3"
+        },
+        "10k-dna-75000": {
+          "exit_code": 6,
+          "tree_sha256": "4645e24adef281e3977224e28b33910e504e95d9cd0f14e62b35a3645e1d1a94",
+          "objective": -2809754.127517523,
+          "sequence_log_likelihood": -2773377.8265111553,
+          "reconciliation_log_likelihood": -36376.301006367314,
+          "evaluations": 75000,
+          "stop_reason": "max-evaluations",
+          "full_compared_fields_sha256": "66e0da3b5a2155dd04ca9f6e1935efbf63194665b2ac613e723cd595b388d32f"
+        },
+        "OG502-aa-12000": {
+          "exit_code": 6,
+          "tree_sha256": "569df603e123806ab13390f205c42bed778cb1e845a0af84cbb80cd6e5dc93de",
+          "objective": -82526.4485780169,
+          "sequence_log_likelihood": -79672.30432758229,
+          "reconciliation_log_likelihood": -2854.144250434625,
+          "evaluations": 12000,
+          "stop_reason": "max-evaluations",
+          "full_compared_fields_sha256": "ac0ff8a70c9ecd298792b388a5cde2469c4e0545e6f9c84eb8e62aa9187d5100"
+        },
+        "OG502-aa-3000": {
+          "exit_code": 6,
+          "tree_sha256": "277f25f0cfbc48a344ab90c75a8cbf648cd7683e9e40f07e7f5d9d80c9b4b56b",
+          "objective": -82540.1413810254,
+          "sequence_log_likelihood": -79685.99713059078,
+          "reconciliation_log_likelihood": -2854.144250434625,
+          "evaluations": 3000,
+          "stop_reason": "max-evaluations",
+          "full_compared_fields_sha256": "25e0367d0a54d8fffd46256272a45184cbd13024b1d3b300cbd267f8b6178436"
+        },
+        "OG502-aa-7000": {
+          "exit_code": 6,
+          "tree_sha256": "12da36bf5b1ec2796dfdebc9cbba3475ff5f0699105641f32b2109294a455e12",
+          "objective": -82530.0155584853,
+          "sequence_log_likelihood": -79675.87130805069,
+          "reconciliation_log_likelihood": -2854.144250434625,
+          "evaluations": 7000,
+          "stop_reason": "max-evaluations",
+          "full_compared_fields_sha256": "f67e5a8af1fcd8a9a44fb336a12818805a0cac37f4b6c4bc7b61a1eadbe976e7"
+        },
+        "OG502-dna-10000": {
+          "exit_code": 6,
+          "tree_sha256": "ba0c17f1da3abaae3fb123f2e799252a894b0506ab26e58da106342f6e6ae5a6",
+          "objective": -166522.980013975,
+          "sequence_log_likelihood": -163668.83576354038,
+          "reconciliation_log_likelihood": -2854.144250434625,
+          "evaluations": 10000,
+          "stop_reason": "max-evaluations",
+          "full_compared_fields_sha256": "81a9f1ce245bbafba545e41a26c553f2f23219daba3dbb20259d57b9b7ad6f97"
+        },
+        "OG502-dna-24000": {
+          "exit_code": 6,
+          "tree_sha256": "166d2e6e448654a4b2423269f674332e9ecc584b869a52a504d801f762426cbe",
+          "objective": -165144.43497055332,
+          "sequence_log_likelihood": -162290.2907201187,
+          "reconciliation_log_likelihood": -2854.144250434625,
+          "evaluations": 23999,
+          "stop_reason": "max-evaluations",
+          "full_compared_fields_sha256": "64c46e2679e4fcb5bbb0009ceea6eef073b6b695f396b5e8d1c43e90d52de95a"
+        },
+        "OG502-dna-30000": {
+          "exit_code": 6,
+          "tree_sha256": "dbbd8856506899d06226a2677ad54eff25957ef16876625a636e1e0e24ef5034",
+          "objective": -161148.319870252,
+          "sequence_log_likelihood": -158294.17561981737,
+          "reconciliation_log_likelihood": -2854.144250434625,
+          "evaluations": 30000,
+          "stop_reason": "max-evaluations",
+          "full_compared_fields_sha256": "0ac6d4ccfe228d80a28402de836d80f1b04882d8460f67cc28887913dced229a"
+        }
+      }
+    },
+    {
+      "product_runner": true,
+      "manifest_order_seed": 503,
+      "execution_order": [
+        "largest-first",
+        "fifo"
+      ],
+      "matched_scientific_outputs": 12,
+      "elapsed_reduction_fraction": 0.14880098111054318,
+      "arms": [
+        {
+          "order": "largest-first",
+          "elapsed_seconds": 50.72847491700668,
+          "maximum_single_process_rss_bytes": 3891462144,
+          "job_timing": [
+            {
+              "family": "10k-dna-230000",
+              "started_seconds": 0.00023629202041774988,
+              "elapsed_seconds": 32.66145987500204,
+              "peak_rss_bytes": 2319908864
+            },
+            {
+              "family": "10k-aa-72000",
+              "started_seconds": 0.0037352090002968907,
+              "elapsed_seconds": 30.439408750040457,
+              "peak_rss_bytes": 3861381120
+            },
+            {
+              "family": "10k-dna-75000",
+              "started_seconds": 0.0038094590418040752,
+              "elapsed_seconds": 22.204013332957402,
+              "peak_rss_bytes": 2319220736
+            },
+            {
+              "family": "10k-aa-24000",
+              "started_seconds": 0.0040239590452983975,
+              "elapsed_seconds": 23.110276249994058,
+              "peak_rss_bytes": 3891462144
+            },
+            {
+              "family": "10k-aa-9000",
+              "started_seconds": 22.214667209016625,
+              "elapsed_seconds": 20.733530208002776,
+              "peak_rss_bytes": 3646390272
+            },
+            {
+              "family": "10k-dna-35000",
+              "started_seconds": 23.118365500005893,
+              "elapsed_seconds": 19.80678258399712,
+              "peak_rss_bytes": 2319826944
+            },
+            {
+              "family": "OG502-dna-30000",
+              "started_seconds": 30.450559584016446,
+              "elapsed_seconds": 12.868982749991119,
+              "peak_rss_bytes": 889012224
+            },
+            {
+              "family": "OG502-dna-24000",
+              "started_seconds": 32.67045050003799,
+              "elapsed_seconds": 6.397991166973952,
+              "peak_rss_bytes": 848986112
+            },
+            {
+              "family": "OG502-aa-12000",
+              "started_seconds": 39.069375209044665,
+              "elapsed_seconds": 11.657990499981679,
+              "peak_rss_bytes": 1161789440
+            },
+            {
+              "family": "OG502-aa-7000",
+              "started_seconds": 42.93100941699231,
+              "elapsed_seconds": 5.873811333032791,
+              "peak_rss_bytes": 1153417216
+            },
+            {
+              "family": "OG502-dna-10000",
+              "started_seconds": 42.952127667027526,
+              "elapsed_seconds": 2.606293166987598,
+              "peak_rss_bytes": 786415616
+            },
+            {
+              "family": "OG502-aa-3000",
+              "started_seconds": 43.321227042004466,
+              "elapsed_seconds": 2.4374384580296464,
+              "peak_rss_bytes": 1060945920
+            }
+          ]
+        },
+        {
+          "order": "fifo",
+          "elapsed_seconds": 59.59649129200261,
+          "maximum_single_process_rss_bytes": 3892707328,
+          "job_timing": [
+            {
+              "family": "10k-dna-75000",
+              "started_seconds": 0.0002577499835751951,
+              "elapsed_seconds": 22.208902875019703,
+              "peak_rss_bytes": 2319826944
+            },
+            {
+              "family": "10k-dna-230000",
+              "started_seconds": 0.0006877079722471535,
+              "elapsed_seconds": 32.697381792007945,
+              "peak_rss_bytes": 2320236544
+            },
+            {
+              "family": "10k-aa-9000",
+              "started_seconds": 0.0006202079821377993,
+              "elapsed_seconds": 20.646004292008,
+              "peak_rss_bytes": 3254910976
+            },
+            {
+              "family": "OG502-aa-7000",
+              "started_seconds": 0.00104825000744313,
+              "elapsed_seconds": 6.325228332949337,
+              "peak_rss_bytes": 1167376384
+            },
+            {
+              "family": "OG502-dna-10000",
+              "started_seconds": 6.329137291992083,
+              "elapsed_seconds": 2.687550625007134,
+              "peak_rss_bytes": 716128256
+            },
+            {
+              "family": "OG502-dna-24000",
+              "started_seconds": 9.018491041962989,
+              "elapsed_seconds": 6.258175875002053,
+              "peak_rss_bytes": 907870208
+            },
+            {
+              "family": "10k-aa-24000",
+              "started_seconds": 15.278540916973725,
+              "elapsed_seconds": 22.72748716600472,
+              "peak_rss_bytes": 3892707328
+            },
+            {
+              "family": "10k-dna-35000",
+              "started_seconds": 20.650618082960136,
+              "elapsed_seconds": 19.53102541703265,
+              "peak_rss_bytes": 2321481728
+            },
+            {
+              "family": "OG502-aa-3000",
+              "started_seconds": 22.21645104198251,
+              "elapsed_seconds": 2.429780666017905,
+              "peak_rss_bytes": 877559808
+            },
+            {
+              "family": "OG502-aa-12000",
+              "started_seconds": 24.647529167006724,
+              "elapsed_seconds": 12.690368207986467,
+              "peak_rss_bytes": 1161887744
+            },
+            {
+              "family": "10k-aa-72000",
+              "started_seconds": 32.70512683299603,
+              "elapsed_seconds": 26.88682987500215,
+              "peak_rss_bytes": 3887169536
+            },
+            {
+              "family": "OG502-dna-30000",
+              "started_seconds": 37.339313542004675,
+              "elapsed_seconds": 11.854297165991738,
+              "peak_rss_bytes": 845856768
+            }
+          ]
+        }
+      ],
+      "matches_both_pilot_blocks": true
+    }
+  ],
+  "cli_smoke": {
+    "ordinary_success_exit": 0,
+    "success_with_partial_exit": 6,
+    "native_failure_with_other_job_completed_exit": 1,
+    "unsafe_family_name_rejected_exit": 2,
+    "runner_owned_threads_flag_rejected_exit": 2,
+    "reserved_name_rejected_exit": 2,
+    "case_insensitive_name_collision_rejected_exit": 2
+  },
+  "pilot_runner_sha256": "5b6f05b50e2f6976585f04b9951c41609ccb0b8a0cc9e4c65c323cc83b2d6bb8"
+}

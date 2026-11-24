@@ -212,3 +212,42 @@ python3 benchmarks/cpu_budget_r4/compare_quartets.py \
 ```
 
 The script collapses pendant subtrees that have identical topology in all three inputs. For each pair of representatives, it groups the other representatives by their difference in distance to that pair. Weighted bit counts then compare all choices of the fourth tip together. Counts are exact integers. Runtime depends on how many distinct groups remain after collapsing shared subtrees.
+
+## Scheduling independent families
+
+`benchmarks/family_batch.py` runs a manifest of independent `aioi infer`
+commands in a bounded local pool. Each job supplies a name, a positive
+work estimate in any common unit, and its native inference arguments.
+Family names must be distinct regardless of case.
+The runner assigns unique prefixes and a fixed number of threads per family.
+Input paths resolve from the current working directory.
+
+```json
+{
+  "jobs": [
+    {
+      "family": "OG42",
+      "estimated_cost": 39090024,
+      "args": [
+        "--alignment", "OG42.fa", "--gene-tree", "OG42.nwk",
+        "--species-tree", "species.nwk", "--mapping", "OG42.tsv",
+        "--datatype", "dna", "--model", "GTR+R4",
+        "--reconciliation", "DTL", "--max-evaluations", "24000"
+      ]
+    }
+  ]
+}
+```
+
+```sh
+python3 benchmarks/family_batch.py --aioi /path/to/aioi \
+  --manifest families.json --output /tmp/aioi-families --jobs 4 --threads 1
+```
+
+The output directory must be new. The default order starts families with
+higher estimated cost first. Use `--order fifo` for manifest order.
+The batch record reports total elapsed time and the native exit code of
+each family. Each family's directory has its native outputs, stdout,
+stderr and a job record. The runner exits 0 if all jobs succeed, 6 if at
+least one reaches its inference budget and the others succeed or reach their
+budgets, or 1 if any native run fails or a run record cannot be read.
