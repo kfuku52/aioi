@@ -1,3 +1,7 @@
+## November 24 — exact unrestricted SPR counts
+
+GeneRax DL, GeneRax DTL, aioi DL, aioi DTL and aioi DTLX each completed 112/112 inputs under the 60-second wall ceiling. Family-mean elapsed seconds were 0.195, 0.202, 0.374, 0.329, 0.873, respectively. All 560 rows matched the preceding build on scores, trees, estimates and counted work. The 336 aioi rows ran fresh and the 224 GeneRax rows reused exact verified November 24 records. There were zero missing, partial, failed or timed-out rows. [Metrics, denominators and independent verifier](validation/streamed-spr-20261124/spr-count.json)
+
 ## November 24 — unique rooted SPR enumeration and compact candidate storage
 
 At the 60-second wall ceiling, GeneRax DL, GeneRax DTL, aioi DL, aioi DTL and aioi DTLX each completed 112/112 registered inputs. Family-mean elapsed seconds were 0.195, 0.202, 0.340, 0.314, 0.806, respectively. The audit verified all 560 output inventories. The 336 fresh aioi runs and 224 same-day GeneRax runs reused from the arm64 kernel benchmark matched the parent on scores, trees, estimates and counted search work. No rows were partial, failed, timed out or missing. [Per-method comparison and exact enumeration checks](validation/streamed-spr-20261124/spr-neighborhood.json)

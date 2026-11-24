@@ -524,10 +524,15 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             ProgressPhase progress_phase("spr_scan");
             if(!options.stream_spr) return scan(spr_neighbors(current,options.spr_radius),"spr");
             SprCandidates candidates(current,options.spr_radius);
+            const auto size=candidates.unrestricted_size();
+            const bool can_finish=!size||*size<=options.max_evaluations-result.evaluations;
             while(candidates.next()) {
                 JointScore score;++result.topology_candidates;
                 const auto view=candidates.view();if(!evaluate(candidates.tree(),score,nullptr,&view)) return false;
-                Candidate candidate{score,model.eta,"spr",candidates.move()};retain(candidate,&candidates.tree());ranked.push_back(std::move(candidate));
+                Candidate candidate{score,model.eta,"spr",candidates.move()};
+                retain(candidate,&candidates.tree());
+                // Ranking is consumed only after a complete neighborhood.
+                if(can_finish) ranked.push_back(std::move(candidate));
             }
             return true;
         };

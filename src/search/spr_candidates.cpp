@@ -151,6 +151,17 @@ std::vector<detail::DistanceSprProposal> detail::propose_clade_spr(const Tree& t
     return proposals;
 }
 
+namespace {
+void regraft(Tree& tree,NodeId u,NodeId p,NodeId g,NodeId v,NodeId w) {
+    for(auto& child:tree.nodes[g].children) if(child==p) child=v;
+    tree.nodes[v].parent=g;tree.nodes[v].length=tree.nodes[v].length.value_or(.1)+tree.nodes[p].length.value_or(.1);
+    const auto parent=*tree.nodes[w].parent;
+    for(auto& child:tree.nodes[parent].children) if(child==w) child=p;
+    const double length=tree.nodes[w].length.value_or(.1);
+    tree.nodes[p].parent=parent;tree.nodes[p].length=length*.5;tree.nodes[p].children={u,w};
+    tree.nodes[u].parent=p;tree.nodes[w].parent=p;tree.nodes[w].length=length*.5;
+}
+}
 void apply_spr(Tree& tree,SprMove move) {
     const auto u=move.pruned,w=move.target;
     if(u>=tree.nodes.size()||w>=tree.nodes.size()||u==tree.root||!tree.nodes[u].parent) invalid("Invalid SPR move");
@@ -159,13 +170,7 @@ void apply_spr(Tree& tree,SprMove move) {
     const auto g=*tree.nodes[p].parent,v=tree.nodes[p].children[tree.nodes[p].children[0]==u?1:0];
     if(w==tree.root||w==p) invalid("Invalid SPR target");
     for(auto id=w;;) {if(id==u) invalid("SPR target belongs to the pruned subtree");if(!tree.nodes[id].parent) break;id=*tree.nodes[id].parent;}
-    for(auto& child:tree.nodes[g].children) if(child==p) child=v;
-    tree.nodes[v].parent=g;tree.nodes[v].length=tree.nodes[v].length.value_or(.1)+tree.nodes[p].length.value_or(.1);
-    const auto parent=*tree.nodes[w].parent;
-    for(auto& child:tree.nodes[parent].children) if(child==w) child=p;
-    const double length=tree.nodes[w].length.value_or(.1);
-    tree.nodes[p].parent=parent;tree.nodes[p].length=length*.5;tree.nodes[p].children={u,w};
-    tree.nodes[u].parent=p;tree.nodes[w].parent=p;tree.nodes[w].length=length*.5;
+    regraft(tree,u,p,g,v,w);
 }
 struct SprCandidates::Impl {
     Impl(const Tree&,std::size_t,std::uint64_t);
@@ -176,7 +181,7 @@ struct SprCandidates::Impl {
     Tree source_,candidate_;
     std::vector<NodeId> order_,pending_;
     std::vector<std::size_t> order_rank_,targets_;
-    std::vector<bool> pruned_;
+    std::vector<std::size_t> subtree_begin_;
     std::vector<std::size_t> distance_;
     // SPR preserves child counts and labels. The immutable source owns
     // pre-move fields; retain only the bounded set of edited NodeIds.
@@ -204,11 +209,16 @@ std::size_t SprCandidates::Impl::ShapeHash::operator()(const ShapeKey& key) cons
     return hash&mask;
 }
 SprCandidates::Impl::Impl(const Tree& tree,std::size_t radius,std::uint64_t fingerprint_mask):source_(tree),candidate_(tree),
-    order_(postorder(tree)),order_rank_(radius?tree.nodes.size():0),pruned_(tree.nodes.size()),
+    order_(postorder(tree)),order_rank_(radius?tree.nodes.size():0),subtree_begin_(tree.nodes.size()),
     distance_(radius?tree.nodes.size():0,tree.nodes.size()),
     dependencies_(tree.nodes.size()),tokens_(tree.nodes.size()),leaves_(tree.nodes.size()),shapes_(0,ShapeHash{fingerprint_mask}),nni_clades_(0,ShapeHash{fingerprint_mask}),radius_(radius) {
     TimingScope timing(TimingPhase::spr_generation);
-    if(radius_) for(std::size_t i=0;i<order_.size();++i) order_rank_[order_[i]]=i;
+    for(std::size_t i=0;i<order_.size();++i) {
+        const auto id=order_[i];
+        if(radius_) order_rank_[id]=i;
+        const auto& children=tree.nodes[id].children;
+        subtree_begin_[id]=children.empty()?i:subtree_begin_[children.front()];
+    }
     std::unordered_map<std::string,std::uint64_t> labels;
     for(auto id:order_) if(tree.nodes[id].leaf()) {
         const auto [entry,inserted]=labels.emplace(tree.nodes[id].label,next_token_);
@@ -279,8 +289,6 @@ bool SprCandidates::Impl::next() {
         const auto p=*source_.nodes[u].parent,g=*source_.nodes[p].parent;
         const auto v=source_.nodes[p].children[source_.nodes[p].children[0]==u?1:0];
         if(!ready_) {
-            std::fill(pruned_.begin(),pruned_.end(),false);std::vector<NodeId> stack{u};
-            while(!stack.empty()) {const auto id=stack.back();stack.pop_back();pruned_[id]=true;for(auto child:source_.nodes[id].children) stack.push_back(child);}
             if(radius_) {
                 // Preserve the FIFO workspace and reset only its previous
                 // neighborhood. Unrestricted SPR does not need distances.
@@ -307,14 +315,13 @@ bool SprCandidates::Impl::next() {
         while(target_<(targets_.empty()?order_.size():targets_.size())) {
             rollback();const auto position=targets_.empty()?target_:targets_[target_];++target_;
             const auto w=order_[position];
-            if(w==source_.root||w==p||pruned_[w]) continue;
+            if(w==source_.root||w==p||(position>=subtree_begin_[u]&&position<=cut_)) continue;
+            if(unique_binary_&&!new_binary_neighbor(u,p,g,v,w)) continue;
             const auto parent=w==v?g:*source_.nodes[w].parent;
             for(auto id:{u,p,g,v,w,parent}) if(std::find(undo_.begin(),undo_.begin()+undo_size_,id)==undo_.begin()+undo_size_) {undo_[undo_size_++]=id;traversal_.touch(id);}
-            move_={u,w};apply_spr(candidate_,move_);
-            if(unique_binary_) {
-                if(!new_binary_neighbor(u,p,g,v,w)) continue;
-                traversal_.prepare(candidate_);
-            } else if(!visited_.insert(shape()).second) continue;
+            move_={u,w};regraft(candidate_,u,p,g,v,w);
+            if(unique_binary_) traversal_.prepare(candidate_);
+            else if(!visited_.insert(shape()).second) continue;
             timing_count(TimingCounter::spr_candidates);return true;
         }
         ++cut_;ready_=false;
@@ -328,6 +335,31 @@ SprCandidates& SprCandidates::operator=(const SprCandidates& other) {if(this!=&o
 SprCandidates::SprCandidates(SprCandidates&&) noexcept=default;
 SprCandidates& SprCandidates::operator=(SprCandidates&&) noexcept=default;
 bool SprCandidates::next() {return impl_&&impl_->next();}
+std::optional<std::size_t> SprCandidates::unrestricted_size() const {
+    if(!impl_||!impl_->unique_binary_||impl_->radius_) return std::nullopt;
+    const auto& tree=impl_->source_;
+    const auto nodes=impl_->order_.size();
+    if(nodes<=3) return 0;
+    // Every internal edge gives two distinct rooted NNIs. The other moves
+    // have exactly one (cut, target) representation.
+    std::size_t count=nodes-3;
+    for(std::size_t i=0;i<nodes;++i) {
+        const auto cut=impl_->order_[i];
+        if(cut==tree.root) continue;
+        const auto parent=*tree.nodes[cut].parent;
+        if(parent==tree.root) continue;
+        const auto& children=tree.nodes[parent].children;
+        const auto sibling=children[children[0]==cut?1:0];
+        const auto subtree=i-impl_->subtree_begin_[cut]+1;
+        // Exclude the cut subtree, root, parent, original sibling, and
+        // neighboring graft edges already represented by the rooted NNIs.
+        const auto distant=nodes-subtree-4-tree.nodes[sibling].children.size()-
+                           static_cast<std::size_t>(tree.nodes[parent].parent!=tree.root);
+        if(distant>std::numeric_limits<std::size_t>::max()-count) return std::nullopt;
+        count+=distant;
+    }
+    return count;
+}
 const Tree& SprCandidates::tree() const {if(!impl_) invalid("Moved-from SPR iterator");return impl_->candidate_;}
 SprMove SprCandidates::move() const {if(!impl_) invalid("Moved-from SPR iterator");return impl_->move_;}
 CandidateTreeView SprCandidates::view() const {if(!impl_) invalid("Moved-from SPR iterator");return impl_->traversal_.view(impl_->candidate_);}

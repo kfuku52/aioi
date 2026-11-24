@@ -105,6 +105,9 @@ public:
     SprCandidates(SprCandidates&&) noexcept;
     SprCandidates& operator=(SprCandidates&&) noexcept;
     bool next();
+    // Exact move count on an unrestricted, uniquely labelled binary source tree.
+    // The count is independent of the cursor. Other layouts return no estimate.
+    std::optional<std::size_t> unrestricted_size() const;
     const Tree& tree() const;
     SprMove move() const;
     CandidateTreeView view() const;

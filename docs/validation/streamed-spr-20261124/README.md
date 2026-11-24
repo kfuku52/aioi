@@ -68,3 +68,17 @@ Elapsed times cover move generation and writing the ordered node pairs. Peak RSS
 A complete one-round GTR+R4 sequence search on 502 copies used the first four variable DNA columns plus three columns needed to retain an observation in every sequence. With seven columns, fixed parameters, fixed branch lengths, unrestricted SPR and one worker, both builds scored 978,526 NNI and SPR candidates, accepted the same move, and returned identical verified scores, tree and work counts. Peak RSS fell from 1,744.3 to 177.4 MiB. Mean wall time fell from 29.00 to 18.16 seconds. The original empirical CDS alignment has 1,503 columns. This short alignment isolates neighborhood storage. [Elapsed time, resident memory, exact ordered output hashes and standing audit](spr-neighborhood.json)
 
 The move-generation driver takes a rooted Newick, radius, maximum number of emitted moves and binary output path. A zero radius is unrestricted and zero moves requests exhaustion. Compile it with the same flags as the score driver above, replacing the source with `benchmarks/streamed_spr/move_prefix.cpp`. Its output is two native-endian 64-bit node IDs per accepted descriptor.
+
+## Exact unrestricted neighborhood size and partial scans
+
+For a uniquely labelled rooted binary tree, postorder gives each cut subtree a contiguous interval. Two rooted NNI neighbors per internal edge account for adjacent reattachments. For each eligible cut, add the number of distant source edges outside the cut subtree, excluding the root, the suppressed parent, the original sibling, its children and the other adjacent graft edges. This counts the same ordered search space without materializing trees. If the remaining evaluation ceiling cannot reach the end of that space, aioi still scores all affordable moves and retains each improving incumbent. It can omit the candidate list used after a complete scan.
+
+The empirical 502-copy tree has 977,526 distinct unrestricted SPR neighbors. The balanced 10,000-tip control has 399,535,616. Counts matched the enumerated totals on all 135,135 rooted eight-tip trees. Radius-restricted scans and trees with ambiguous tip identity use the ordinary ranking path.
+
+| 502-copy GTR+R4 control | Parent wall s | Revised wall s | Parent peak MiB | Revised peak MiB |
+|---|---:|---:|---:|---:|
+| 7 columns, 200,000 evaluations | 5.21 | 5.09 | 46.45 | 7.73 |
+| 7 columns, 510,000 evaluations | 10.45 | 10.85 | 94.55 | 7.80 |
+| 1,503 columns, 100,000 evaluations | 141.72 | 146.28 | 286.23 | 352.66 |
+
+These one-worker Apple arm64 runs used fixed branches and parameters. Means cover two observations per build with order reversal on a shared host. The tree, scores, fitted or fixed parameters and counted work agreed exactly within each case. Whole-process RSS and time on the full alignment varied across repeats. The prior generator change alone also had mixed results at 200,000 evaluations on full-length GTR+R4 with DTL and ML fitting. The two elapsed pairs were 250.85 to 273.79 and 265.15 to 265.23 seconds, both with identical trees, branch lengths and scores. On GNU/Linux arm64 the previous generator passed the public and streamed SPR regressions and reproduced the Apple checksum for all 977,526 moves. [Per-run measurements, output comparisons and standing suite](spr-count.json)

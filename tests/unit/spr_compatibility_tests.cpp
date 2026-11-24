@@ -52,11 +52,14 @@ void identical(const aioi::Tree& a,const aioi::Tree& b) {
 void stream(const aioi::Tree& tree,std::size_t radius,bool collisions=false) {
     const auto old=aioi::spr_neighbors(tree,radius);
     aioi::SprCandidates next(tree,radius,collisions?0:~std::uint64_t{0});std::size_t i=0;
+    const auto size=next.unrestricted_size();
+    if(size) expect(*size==old.size(),"Computed SPR size disagreed with the exact neighborhood");
     while(next.next()) {
         expect(i<old.size(),"Extra SPR proposal");identical(next.tree(),old[i++]);++proposals;
         auto replay=tree;aioi::apply_spr(replay,next.move());identical(replay,next.tree());
     }
     expect(i==old.size()&&!next.next(),"Missing SPR proposal/restarted exhausted stream");identical(next.tree(),tree);
+    expect(next.unrestricted_size()==size,"SPR size changed with the cursor");
     auto source=tree;aioi::SprCandidates owned(source,radius);source=aioi::parse_newick("(x,y);",false);
     if(owned.next()) {
         auto copied=owned;aioi::SprCandidates assigned(tree);assigned=owned;
@@ -106,6 +109,8 @@ int main() {try {
     expect(proposals>10000,"Too few SPR apply/rollback comparisons");
     auto balanced=[&](auto&& self,unsigned a,unsigned b)->std::string {if(b-a==1) return "g"+std::to_string(a);const auto m=(a+b)/2;return "("+self(self,a,m)+","+self(self,m,b)+")";};
     const auto big=aioi::parse_newick(balanced(balanced,0,1000)+";",false);
+    expect(aioi::SprCandidates(big,0).unrestricted_size().value_or(0)>1000000,"Large unrestricted size missing");
+    expect(!aioi::SprCandidates(big,4).unrestricted_size(),"Unrestricted size applied to a radius-limited scan");
     {aioi::TimingSession timing(true);aioi::SprCandidates first(big,5);expect(first.next(),"Missing large SPR prefix");expect(timing.counters()[static_cast<std::size_t>(aioi::TimingCounter::spr_candidates)]==1,"Generated an unvisited SPR suffix");}
     const auto species=aioi::parse_newick("((A,B),(C,D));",true),gene=aioi::parse_newick("((a,c),(b,d));",false);
     const auto alignment=aioi::parse_fasta(">a\nACGTNRACGTAC\n>b\nACGTR?ACGTTC\n>c\nTCGTN-ACGTGC\n>d\nTCGTNYACGTGC\n","dna");

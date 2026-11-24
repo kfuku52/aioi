@@ -1,3 +1,7 @@
+## November 24 — evaluation-bounded unrestricted SPR on large trees
+
+The rooted SPR iterator computes the exact size of the distinct unrestricted binary-tree neighborhood in one pass. A partially affordable scan retains its best tree while releasing the need for per-proposal ranking storage. On a 502-copy seven-column GTR+R4 control with 510,000 evaluations the two runs used under 8 MiB each. The full 1,503-column comparison had mixed wall and RSS measurements. All 97 CTests passed. [Full-length control, exact counts and independent checks](validation/streamed-spr-20261124/README.md#exact-unrestricted-neighborhood-size-and-partial-scans)
+
 ## November 24 — exact SPR generation for multicopy and 10,000-tip trees
 
 On 502 empirical gene copies, enumerating all 977,526 unrestricted SPR moves reduced mean peak RSS from 1,418 to 2.7 MiB and mean elapsed time from 9.82 to 1.24 seconds. On the 10,000-tip tree the complete radius-four stream contained the same 259,420 moves in the same order. All 97 tests passed, including the forced-collision and independent neighbor comparisons. [Seven-column whole searches, 10,000-tip measurements and exhaustive equivalence](validation/streamed-spr-20261124/README.md#enumerating-unique-rooted-spr-neighbors)
