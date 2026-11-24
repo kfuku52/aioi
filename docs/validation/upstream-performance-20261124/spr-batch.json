@@ -1,0 +1,875 @@
+{
+  "compiled_sha256": "f6392721a935f27462456e5659ca7abdb3440d961d9932ba584d0e5a57a4a425",
+  "ctest": "97/97 Apple arm64 Release",
+  "protocol": "OG0000042 full alignments, GTR+R4 or LG+R4 with DTL, matched warm inputs, four configured threads, radius 4, NNI batching off, up to 108 elapsed search seconds. The product run reverses arm order. Both arms returned verified wall-limited partial trees (exit 6). RF is the unrooted split distance to the existing IQ-TREE topology.",
+  "pilot": [
+    {
+      "case": "OG502-dna-108-default",
+      "cohort": "OG502",
+      "datatype": "dna",
+      "arm": "default",
+      "wall_limit": 108,
+      "exit": 6,
+      "start_utc": "2026-11-24T14:10:32.119406+00:00",
+      "elapsed_seconds": 108.0811270000413,
+      "cpu_seconds": 106.225587,
+      "memory_bytes": 911654912,
+      "state": "scored",
+      "first_topology": {
+        "seconds": 38.554457958,
+        "action": "spr",
+        "objective": -158609.95383466396
+      },
+      "trace_moves": 4,
+      "milestones": {
+        "initial": [
+          {
+            "seconds": 0.047802917,
+            "evaluations": 1,
+            "objective": -158783.83124480522
+          }
+        ],
+        "branches": [
+          {
+            "seconds": 6.113728333,
+            "evaluations": 22075,
+            "objective": -158712.45159768252
+          },
+          {
+            "seconds": 25.817435874999997,
+            "evaluations": 40852,
+            "objective": -158694.83050503803
+          },
+          {
+            "seconds": 49.549146667,
+            "evaluations": 120095,
+            "objective": -158588.71208494937
+          },
+          {
+            "seconds": 70.492481583,
+            "evaluations": 193435,
+            "objective": -158484.43945269333
+          },
+          {
+            "seconds": 91.99918845799999,
+            "evaluations": 268833,
+            "objective": -158402.3848682669
+          },
+          {
+            "seconds": 107.993691875,
+            "evaluations": 323909,
+            "objective": -158318.49651324222
+          }
+        ],
+        "initial-DNA-parameters": [
+          {
+            "seconds": 19.740407833,
+            "evaluations": 22959,
+            "objective": -158704.12788930975
+          }
+        ],
+        "round_end": [
+          {
+            "seconds": 49.549235125,
+            "evaluations": 120095,
+            "objective": -158588.71208494937
+          },
+          {
+            "seconds": 70.49255870799999,
+            "evaluations": 193435,
+            "objective": -158484.43945269333
+          },
+          {
+            "seconds": 91.999256375,
+            "evaluations": 268833,
+            "objective": -158402.3848682669
+          }
+        ]
+      },
+      "wall_budget": {
+        "limit_seconds": 108,
+        "search_seconds": 108.00161808403209,
+        "overshoot_seconds": 0.0016180840320885181,
+        "verification_seconds": 0.033235957962460816,
+        "through_report_seconds": 108.04769079200923
+      },
+      "scores": {
+        "feasible": true,
+        "log_sequence": -155515.9740098136,
+        "log_reconciliation": -2802.522503428636,
+        "log_ascertainment_correction": 0.16818372582862284,
+        "log_parameter_prior": 0,
+        "objective_value": -158318.49651324222,
+        "objective_kind": "joint_tree_ml"
+      },
+      "counted": {
+        "evaluations": 323909,
+        "topology_candidates": 50712,
+        "accepted_moves": 4,
+        "spr_moves": 4,
+        "stop_reason": "max-wall-seconds"
+      },
+      "rf": 666,
+      "tree_sha256": "9e787bbf1d1cb4e8854ff86fe7b7f40c35566aedcac688968ac9efd3b46d16fc",
+      "independent_iqtree": {
+        "exit": 0,
+        "sequence": -155515.974,
+        "difference": 9.813607903197408e-06
+      },
+      "accepted_spr_batch_events": []
+    },
+    {
+      "case": "OG502-dna-108-trial",
+      "cohort": "OG502",
+      "datatype": "dna",
+      "arm": "trial",
+      "wall_limit": 108,
+      "exit": 6,
+      "start_utc": "2026-11-24T14:12:20.225525+00:00",
+      "elapsed_seconds": 108.08931262500118,
+      "cpu_seconds": 106.13101999999999,
+      "memory_bytes": 865632256,
+      "state": "scored",
+      "first_topology": null,
+      "trace_moves": 0,
+      "milestones": {
+        "initial": [
+          {
+            "seconds": 0.063583583,
+            "evaluations": 1,
+            "objective": -158783.83124480522
+          }
+        ],
+        "branches": [
+          {
+            "seconds": 6.112518875,
+            "evaluations": 22075,
+            "objective": -158712.45159768252
+          },
+          {
+            "seconds": 25.313129958,
+            "evaluations": 40852,
+            "objective": -158694.83050503803
+          },
+          {
+            "seconds": 48.355797875,
+            "evaluations": 98389,
+            "objective": -158157.98184449723
+          },
+          {
+            "seconds": 71.389412875,
+            "evaluations": 157925,
+            "objective": -157881.2093577938
+          },
+          {
+            "seconds": 94.534194667,
+            "evaluations": 217624,
+            "objective": -157579.44211072294
+          },
+          {
+            "seconds": 107.987287833,
+            "evaluations": 239368,
+            "objective": -157423.46461493662
+          }
+        ],
+        "initial-DNA-parameters": [
+          {
+            "seconds": 19.499686958,
+            "evaluations": 22959,
+            "objective": -158704.12788930975
+          }
+        ],
+        "round_end": [
+          {
+            "seconds": 48.355870542,
+            "evaluations": 98389,
+            "objective": -158157.98184449723
+          },
+          {
+            "seconds": 71.389495625,
+            "evaluations": 157925,
+            "objective": -157881.2093577938
+          },
+          {
+            "seconds": 94.534339625,
+            "evaluations": 217624,
+            "objective": -157579.44211072294
+          }
+        ]
+      },
+      "wall_budget": {
+        "limit_seconds": 108,
+        "search_seconds": 108.00068524997914,
+        "overshoot_seconds": 0.0006852499791420996,
+        "verification_seconds": 0.04724858305417001,
+        "through_report_seconds": 108.06072745798156
+      },
+      "scores": {
+        "feasible": true,
+        "log_sequence": -154616.52633621774,
+        "log_reconciliation": -2806.938278718869,
+        "log_ascertainment_correction": 0.16818372582862284,
+        "log_parameter_prior": 0,
+        "objective_value": -157423.46461493662,
+        "objective_kind": "joint_tree_ml"
+      },
+      "counted": {
+        "evaluations": 239368,
+        "topology_candidates": 50780,
+        "accepted_moves": 4,
+        "spr_moves": 32,
+        "stop_reason": "max-wall-seconds"
+      },
+      "rf": 648,
+      "tree_sha256": "351a91a8b25ee757dfbbd8b75737d3e70a3f5b828bc3f1f0afea8365114d1ef6",
+      "independent_iqtree": {
+        "exit": 0,
+        "sequence": -154616.5263,
+        "difference": 3.6217737942934036e-05
+      },
+      "accepted_spr_batch_events": [
+        {
+          "evaluation": 54568,
+          "objective": -158293.51789082828
+        },
+        {
+          "evaluation": 112105,
+          "objective": -157961.8555546717
+        },
+        {
+          "evaluation": 171625,
+          "objective": -157653.37732154952
+        },
+        {
+          "evaluation": 231276,
+          "objective": -157453.3593883217
+        }
+      ]
+    },
+    {
+      "case": "OG502-aa-108-trial",
+      "cohort": "OG502",
+      "datatype": "aa",
+      "arm": "trial",
+      "wall_limit": 108,
+      "exit": 6,
+      "start_utc": "2026-11-24T14:10:32.119669+00:00",
+      "elapsed_seconds": 108.3583357919706,
+      "cpu_seconds": 106.305167,
+      "memory_bytes": 1289945088,
+      "state": "scored",
+      "first_topology": null,
+      "trace_moves": 0,
+      "milestones": {
+        "initial": [
+          {
+            "seconds": 0.135158833,
+            "evaluations": 1,
+            "objective": -82139.5640465598
+          }
+        ],
+        "branches": [
+          {
+            "seconds": 18.563970958000002,
+            "evaluations": 20744,
+            "objective": -82093.1895114007
+          },
+          {
+            "seconds": 62.216142375000004,
+            "evaluations": 37779,
+            "objective": -82084.4466004845
+          },
+          {
+            "seconds": 107.993580833,
+            "evaluations": 59971,
+            "objective": -81925.95128192431
+          }
+        ],
+        "initial-DNA-parameters": [
+          {
+            "seconds": 43.788109875,
+            "evaluations": 21057,
+            "objective": -82088.68881018781
+          }
+        ]
+      },
+      "wall_budget": {
+        "limit_seconds": 108,
+        "search_seconds": 108.00083691696636,
+        "overshoot_seconds": 0.0008369169663637877,
+        "verification_seconds": 0.12333650002256036,
+        "through_report_seconds": 108.13769091694849
+      },
+      "scores": {
+        "feasible": true,
+        "log_sequence": -79108.57239538271,
+        "log_reconciliation": -2817.378886541596,
+        "log_ascertainment_correction": 0.16818372582862284,
+        "log_parameter_prior": 0,
+        "objective_value": -81925.95128192431,
+        "objective_kind": "joint_tree_ml"
+      },
+      "counted": {
+        "evaluations": 59971,
+        "topology_candidates": 12967,
+        "accepted_moves": 1,
+        "spr_moves": 8,
+        "stop_reason": "max-wall-seconds"
+      },
+      "rf": 648,
+      "tree_sha256": "017603a7eeb76f1e9d4d3ee77c1f67776c0a3c7155c24480624a80e71475063f",
+      "independent_iqtree": {
+        "exit": 0,
+        "sequence": -79108.5724,
+        "difference": -4.617293598130345e-06
+      },
+      "accepted_spr_batch_events": [
+        {
+          "evaluation": 51747,
+          "objective": -81952.53061758885
+        }
+      ]
+    },
+    {
+      "case": "OG502-aa-108-default",
+      "cohort": "OG502",
+      "datatype": "aa",
+      "arm": "default",
+      "wall_limit": 108,
+      "exit": 6,
+      "start_utc": "2026-11-24T14:12:20.502380+00:00",
+      "elapsed_seconds": 108.16252095799427,
+      "cpu_seconds": 106.093307,
+      "memory_bytes": 1247920128,
+      "state": "scored",
+      "first_topology": {
+        "seconds": 103.7196575,
+        "action": "spr",
+        "objective": -82032.28527146783
+      },
+      "trace_moves": 1,
+      "milestones": {
+        "initial": [
+          {
+            "seconds": 0.110525542,
+            "evaluations": 1,
+            "objective": -82139.5640465598
+          }
+        ],
+        "branches": [
+          {
+            "seconds": 18.618480833,
+            "evaluations": 20744,
+            "objective": -82093.1895114007
+          },
+          {
+            "seconds": 62.118925708,
+            "evaluations": 37779,
+            "objective": -82084.4466004845
+          },
+          {
+            "seconds": 108.001481542,
+            "evaluations": 77334,
+            "objective": -82031.80493783388
+          }
+        ],
+        "initial-DNA-parameters": [
+          {
+            "seconds": 43.658367,
+            "evaluations": 21057,
+            "objective": -82088.68881018781
+          }
+        ]
+      },
+      "wall_budget": {
+        "limit_seconds": 108,
+        "search_seconds": 108.0069435419864,
+        "overshoot_seconds": 0.006943541986402124,
+        "verification_seconds": 0.12063887499971315,
+        "through_report_seconds": 108.13865366700338
+      },
+      "scores": {
+        "feasible": true,
+        "log_sequence": -79220.98492263864,
+        "log_reconciliation": -2810.8200151952374,
+        "log_ascertainment_correction": 0.16818372582862284,
+        "log_parameter_prior": 0,
+        "objective_value": -82031.80493783388,
+        "objective_kind": "joint_tree_ml"
+      },
+      "counted": {
+        "evaluations": 77334,
+        "topology_candidates": 12966,
+        "accepted_moves": 1,
+        "spr_moves": 1,
+        "stop_reason": "max-wall-seconds"
+      },
+      "rf": 658,
+      "tree_sha256": "9ab3b9efe609ebf8735a2b5dead416cc04a2414dae865b40330ee6d4b4e12695",
+      "independent_iqtree": {
+        "exit": 0,
+        "sequence": -79220.9849,
+        "difference": 2.2638647351413965e-05
+      },
+      "accepted_spr_batch_events": []
+    }
+  ],
+  "product_reversed_order": [
+    {
+      "case": "OG502-dna-108-trial",
+      "cohort": "OG502",
+      "datatype": "dna",
+      "arm": "trial",
+      "wall_limit": 108,
+      "exit": 6,
+      "start_utc": "2026-11-24T14:15:42.662891+00:00",
+      "elapsed_seconds": 108.2949939169921,
+      "cpu_seconds": 94.279716,
+      "memory_bytes": 883458048,
+      "state": "scored",
+      "first_topology": null,
+      "trace_moves": 0,
+      "milestones": {
+        "initial": [
+          {
+            "seconds": 0.229474583,
+            "evaluations": 1,
+            "objective": -158783.83124480522
+          }
+        ],
+        "branches": [
+          {
+            "seconds": 11.309907915999998,
+            "evaluations": 22075,
+            "objective": -158712.45159768252
+          },
+          {
+            "seconds": 39.868179458,
+            "evaluations": 40852,
+            "objective": -158694.83050503803
+          },
+          {
+            "seconds": 64.507944333,
+            "evaluations": 98389,
+            "objective": -158157.98184449723
+          },
+          {
+            "seconds": 89.430786875,
+            "evaluations": 157925,
+            "objective": -157881.2093577938
+          },
+          {
+            "seconds": 107.992621375,
+            "evaluations": 192839,
+            "objective": -157580.0231595314
+          }
+        ],
+        "initial-DNA-parameters": [
+          {
+            "seconds": 32.768854041,
+            "evaluations": 22959,
+            "objective": -158704.12788930975
+          }
+        ],
+        "round_end": [
+          {
+            "seconds": 64.50801054099999,
+            "evaluations": 98389,
+            "objective": -158157.98184449723
+          },
+          {
+            "seconds": 89.43085804100001,
+            "evaluations": 157925,
+            "objective": -157881.2093577938
+          }
+        ]
+      },
+      "wall_budget": {
+        "limit_seconds": 108,
+        "search_seconds": 108.00088470801711,
+        "overshoot_seconds": 0.0008847080171108246,
+        "verification_seconds": 0.04117179196327925,
+        "through_report_seconds": 108.05490133300191
+      },
+      "scores": {
+        "feasible": true,
+        "log_sequence": -154768.23677379923,
+        "log_reconciliation": -2811.7863857321845,
+        "log_ascertainment_correction": 0.16818372582862284,
+        "log_parameter_prior": 0,
+        "objective_value": -157580.0231595314,
+        "objective_kind": "joint_tree_ml"
+      },
+      "counted": {
+        "evaluations": 192839,
+        "topology_candidates": 38129,
+        "accepted_moves": 3,
+        "spr_moves": 24,
+        "stop_reason": "max-wall-seconds"
+      },
+      "rf": 654,
+      "tree_sha256": "cb51c05dad1ff0d292aeec628df0290a0b6a220be520d5a40f6a6fd36efc7f7d",
+      "independent_iqtree": {
+        "exit": 0,
+        "sequence": -154768.2368,
+        "difference": -2.620078157633543e-05
+      },
+      "accepted_spr_batch_events": [
+        {
+          "spr_count": 8,
+          "evaluation": 54568,
+          "objective": -158293.51789082828
+        },
+        {
+          "spr_count": 8,
+          "evaluation": 112105,
+          "objective": -157961.8555546717
+        },
+        {
+          "spr_count": 8,
+          "evaluation": 171625,
+          "objective": -157653.37732154952
+        }
+      ]
+    },
+    {
+      "case": "OG502-dna-108-default",
+      "cohort": "OG502",
+      "datatype": "dna",
+      "arm": "default",
+      "wall_limit": 108,
+      "exit": 6,
+      "start_utc": "2026-11-24T14:17:30.985206+00:00",
+      "elapsed_seconds": 108.08161312504672,
+      "cpu_seconds": 104.97987599999999,
+      "memory_bytes": 886177792,
+      "state": "scored",
+      "first_topology": {
+        "seconds": 41.818477334,
+        "action": "spr",
+        "objective": -158609.95383466396
+      },
+      "trace_moves": 4,
+      "milestones": {
+        "initial": [
+          {
+            "seconds": 0.067679834,
+            "evaluations": 1,
+            "objective": -158783.83124480522
+          }
+        ],
+        "branches": [
+          {
+            "seconds": 6.804314667,
+            "evaluations": 22075,
+            "objective": -158712.45159768252
+          },
+          {
+            "seconds": 28.15881725,
+            "evaluations": 40852,
+            "objective": -158694.83050503803
+          },
+          {
+            "seconds": 54.14822275,
+            "evaluations": 120095,
+            "objective": -158588.71208494937
+          },
+          {
+            "seconds": 77.05806004200001,
+            "evaluations": 193435,
+            "objective": -158484.43945269333
+          },
+          {
+            "seconds": 99.92844041699999,
+            "evaluations": 268833,
+            "objective": -158402.3848682669
+          }
+        ],
+        "initial-DNA-parameters": [
+          {
+            "seconds": 21.429986292,
+            "evaluations": 22959,
+            "objective": -158704.12788930975
+          }
+        ],
+        "round_end": [
+          {
+            "seconds": 54.148310917,
+            "evaluations": 120095,
+            "objective": -158588.71208494937
+          },
+          {
+            "seconds": 77.058205459,
+            "evaluations": 193435,
+            "objective": -158484.43945269333
+          },
+          {
+            "seconds": 99.928517,
+            "evaluations": 268833,
+            "objective": -158402.3848682669
+          }
+        ]
+      },
+      "wall_budget": {
+        "limit_seconds": 108,
+        "search_seconds": 108.00083904195344,
+        "overshoot_seconds": 0.0008390419534407556,
+        "verification_seconds": 0.03912441700231284,
+        "through_report_seconds": 108.05328195897164
+      },
+      "scores": {
+        "feasible": true,
+        "log_sequence": -155536.27653355474,
+        "log_reconciliation": -2802.522503428636,
+        "log_ascertainment_correction": 0.16818372582862284,
+        "log_parameter_prior": 0,
+        "objective_value": -158338.79903698337,
+        "objective_kind": "joint_tree_ml"
+      },
+      "counted": {
+        "evaluations": 279201,
+        "topology_candidates": 47414,
+        "accepted_moves": 4,
+        "spr_moves": 4,
+        "stop_reason": "max-wall-seconds"
+      },
+      "rf": 666,
+      "tree_sha256": "fded04bfeed27ae1b4bab7d56bf94bf30ecff8aab1fef11911b00db04b2d0103",
+      "independent_iqtree": {
+        "exit": 0,
+        "sequence": -155536.2765,
+        "difference": 3.35547374561429e-05
+      },
+      "accepted_spr_batch_events": []
+    },
+    {
+      "case": "OG502-aa-108-default",
+      "cohort": "OG502",
+      "datatype": "aa",
+      "arm": "default",
+      "wall_limit": 108,
+      "exit": 6,
+      "start_utc": "2026-11-24T14:15:42.663070+00:00",
+      "elapsed_seconds": 108.16768712498015,
+      "cpu_seconds": 94.366705,
+      "memory_bytes": 1294663680,
+      "state": "scored",
+      "first_topology": {
+        "seconds": 107.99414379199999,
+        "action": "spr",
+        "objective": -82051.97818966968
+      },
+      "trace_moves": 1,
+      "milestones": {
+        "initial": [
+          {
+            "seconds": 0.13578825,
+            "evaluations": 1,
+            "objective": -82139.5640465598
+          }
+        ],
+        "branches": [
+          {
+            "seconds": 31.909713542,
+            "evaluations": 20744,
+            "objective": -82093.1895114007
+          },
+          {
+            "seconds": 80.037069667,
+            "evaluations": 37779,
+            "objective": -82084.4466004845
+          }
+        ],
+        "initial-DNA-parameters": [
+          {
+            "seconds": 60.192933292,
+            "evaluations": 21057,
+            "objective": -82088.68881018781
+          }
+        ]
+      },
+      "wall_budget": {
+        "limit_seconds": 108,
+        "search_seconds": 108.0003484999761,
+        "overshoot_seconds": 0.00034849997609853745,
+        "verification_seconds": 0.11944516701623797,
+        "through_report_seconds": 108.13382491696393
+      },
+      "scores": {
+        "feasible": true,
+        "log_sequence": -79237.189606507,
+        "log_reconciliation": -2814.788583162676,
+        "log_ascertainment_correction": 0.16818372582862284,
+        "log_parameter_prior": 0,
+        "objective_value": -82051.97818966968,
+        "objective_kind": "joint_tree_ml"
+      },
+      "counted": {
+        "evaluations": 46788,
+        "topology_candidates": 8009,
+        "accepted_moves": 1,
+        "spr_moves": 1,
+        "stop_reason": "max-wall-seconds"
+      },
+      "rf": 658,
+      "tree_sha256": "a09124eb7a3c39d899b2055f1ae39c2c3916654e81ecfcd0f02a94dba117aec6",
+      "independent_iqtree": {
+        "exit": 0,
+        "sequence": -79237.1896,
+        "difference": 6.507005309686065e-06
+      },
+      "accepted_spr_batch_events": []
+    },
+    {
+      "case": "OG502-aa-108-trial",
+      "cohort": "OG502",
+      "datatype": "aa",
+      "arm": "trial",
+      "wall_limit": 108,
+      "exit": 6,
+      "start_utc": "2026-11-24T14:17:30.858287+00:00",
+      "elapsed_seconds": 108.15012983302586,
+      "cpu_seconds": 105.01978199999999,
+      "memory_bytes": 1251540992,
+      "state": "scored",
+      "first_topology": null,
+      "trace_moves": 0,
+      "milestones": {
+        "initial": [
+          {
+            "seconds": 0.13459675,
+            "evaluations": 1,
+            "objective": -82139.5640465598
+          }
+        ],
+        "branches": [
+          {
+            "seconds": 20.242152,
+            "evaluations": 20744,
+            "objective": -82093.1895114007
+          },
+          {
+            "seconds": 67.740860833,
+            "evaluations": 37779,
+            "objective": -82084.4466004845
+          },
+          {
+            "seconds": 107.996828917,
+            "evaluations": 53039,
+            "objective": -81950.67043028606
+          }
+        ],
+        "initial-DNA-parameters": [
+          {
+            "seconds": 47.385577291999994,
+            "evaluations": 21057,
+            "objective": -82088.68881018781
+          }
+        ]
+      },
+      "wall_budget": {
+        "limit_seconds": 108,
+        "search_seconds": 108.00278670800617,
+        "overshoot_seconds": 0.002786708006169647,
+        "verification_seconds": 0.10672062501544133,
+        "through_report_seconds": 108.12043466605246
+      },
+      "scores": {
+        "feasible": true,
+        "log_sequence": -79133.29154374446,
+        "log_reconciliation": -2817.378886541596,
+        "log_ascertainment_correction": 0.16818372582862284,
+        "log_parameter_prior": 0,
+        "objective_value": -81950.67043028606,
+        "objective_kind": "joint_tree_ml"
+      },
+      "counted": {
+        "evaluations": 53039,
+        "topology_candidates": 12967,
+        "accepted_moves": 1,
+        "spr_moves": 8,
+        "stop_reason": "max-wall-seconds"
+      },
+      "rf": 648,
+      "tree_sha256": "7b9a6ba97aaecf7e9f4d9a00ba6f5b3de3842c6574ab96126f08ae417c1d9f2d",
+      "independent_iqtree": {
+        "exit": 0,
+        "sequence": -79133.2915,
+        "difference": 4.374445416033268e-05
+      },
+      "accepted_spr_batch_events": [
+        {
+          "spr_count": 8,
+          "evaluation": 51747,
+          "objective": -81952.53061758885
+        }
+      ]
+    }
+  ],
+  "standing_five_method": {
+    "rows": 560,
+    "unchanged": 560,
+    "changes": [],
+    "audit": {
+      "status": "verified",
+      "checks": {
+        "complete_cache_inventories": 560,
+        "exact_process_peak_rss": 560,
+        "command_contracts": 560,
+        "generax_model_rate_contract": 224,
+        "independent_RF": 1120,
+        "native_schema_budget_trace": 336,
+        "independent_family_means": 5
+      },
+      "rows": 560,
+      "datasets": 112,
+      "statuses": {
+        "success": 560
+      },
+      "reused": 224,
+      "protocol_sha256": "c39b3f63781f526cd9b5bab442fe6c53ddd15d1ed1a5afb7b494ca494fe75f2e"
+    },
+    "method_times": [
+      [
+        "GeneRax_DL",
+        {
+          "success": 112
+        },
+        112,
+        0.19471816593650146
+      ],
+      [
+        "GeneRax_DTL",
+        {
+          "success": 112
+        },
+        112,
+        0.20171163362720107
+      ],
+      [
+        "aioi_DL",
+        {
+          "success": 112
+        },
+        112,
+        0.3423996390651155
+      ],
+      [
+        "aioi_DTL",
+        {
+          "success": 112
+        },
+        112,
+        0.323301965590872
+      ],
+      [
+        "aioi_DTLX",
+        {
+          "success": 112
+        },
+        112,
+        0.796218965917069
+      ]
+    ]
+  }
+}

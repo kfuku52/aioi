@@ -92,6 +92,16 @@ log units. If it also fails to find a better SPR, aioi scans at the requested
 radius with no directional filter. Use radius 0 or at least 4 with staging.
 The default is `off`. The run report records `search.spr_staging_enabled`.
 
+`--spr-batching on` groups improving SPR proposals when the cut-to-graft
+paths and their immediate neighborhoods are disjoint. It tries at most eight
+moves per group. The combined tree must improve on the best single proposal
+under the full objective. If necessary aioi tries the higher-ranked half.
+This applies to SPR rounds for four-category FreeRate ML with branch
+optimization and an explicit positive radius when the default is zero. The
+default setting is `off`. The run report records `search.spr_batching_enabled`.
+An accepted `spr-batch` is one search decision and its trace records the
+individual move count in `spr_count`.
+
 `--candidate-refinements 8` selects the top eight fully scored joint candidates,
 plus up to four each by sequence and reconciliation score and four evenly spaced
 exploratory candidates (duplicates removed). Zero disables candidate refinements.

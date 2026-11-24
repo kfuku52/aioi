@@ -1,3 +1,7 @@
+## November 24 — optional SPR batching
+
+`--spr-batching on` groups disjoint radius-limited SPR moves and verifies that the group improves on the leading single proposal. With NNI batching disabled and a 108-second search ceiling, the pilot and reversed-order Release comparisons on the 502-copy family improved GTR+R4 DTL by 895.03 and 758.78 log units and LG+R4 DTL by 105.85 and 101.31. The Release runs accepted three eight-move DNA batches and one eight-move protein batch. All endpoints reached the elapsed search ceiling and their sequence scores agreed with independent IQ-TREE evaluation within 0.00005. All 97 reference-enabled macOS Release CTests passed. [Paired controls and standing audit](validation/upstream-performance-20261124/spr-batch.json)
+
 ## November 24 — optional branch fits for NNI batch candidates
 
 `--nni-prefit on` fits the center branch of up to eight improving or competitive NNI candidates before grouping them. Candidates within one log unit of the incumbent receive additional local fits. With 110 seconds of search and matched warm starting trees, the two pairs on the 502-copy family improved GTR+R4 DTL by 520.13 and 510.92 log units and LG+R4 DTL by 15.41 and 39.09. The two models come from the same family. The feature is opt-in. All 97 reference-enabled macOS Release CTests passed. [Pilot, reversed-order product results and standard suite](validation/upstream-performance-20261124/nni-prefit.json)

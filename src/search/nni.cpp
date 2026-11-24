@@ -192,7 +192,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
     };
     result.evaluations=1;result.evaluation_allowance=hard_ceiling;
     ProgressSearch progress(result,model.reconciliation?(model.eta_penalty||model.eta_precision||options.mad_rooting?"penalized_joint_tree":"joint_tree_ml"):"sequence_ml");
-    auto trace=[&](const std::string& action,std::size_t batch_size=0) {std::ostringstream out;out<<std::setprecision(17)<<"{\"schema_version\":\"0.1.0\",\"software_version\":\"0.1.41-dev\",\"model_id\":\"search-cached-verified\",\"action\":"<<json_string(action)<<",\"evaluation\":"<<result.evaluations<<",\"objective\":";if(std::isfinite(result.score.objective)) out<<result.score.objective;else out<<"null";if(batch_size) out<<",\"nni_count\":"<<batch_size;out<<"}";result.trace.push_back(out.str());progress_mark(action);};
+    auto trace=[&](const std::string& action,std::size_t batch_size=0) {std::ostringstream out;out<<std::setprecision(17)<<"{\"schema_version\":\"0.1.0\",\"software_version\":\"0.1.41-dev\",\"model_id\":\"search-cached-verified\",\"action\":"<<json_string(action)<<",\"evaluation\":"<<result.evaluations<<",\"objective\":";if(std::isfinite(result.score.objective)) out<<result.score.objective;else out<<"null";if(batch_size) out<<(action=="spr-batch"?",\"spr_count\":":",\"nni_count\":")<<batch_size;out<<"}";result.trace.push_back(out.str());progress_mark(action);};
     trace("initial");
     auto stop_cpu=[&] {
         if(!detail::CpuBudget::expired()) return false;
@@ -706,6 +706,61 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             completed_neighborhood=!short_gain;
         }
         if(completed_neighborhood) ++result.completed_neighborhoods;
+        if(options.spr_batching && options.topology_moves=="spr" && options.spr_radius>0 &&
+           fit_free_rate && options.optimize_branches && !options.mad_rooting && !model.local_msc) {
+            ProgressPhase batching_phase("spr_batching");
+            std::vector<std::size_t> promising;
+            for(std::size_t k=0;k<ranked.size();++k)
+                if(std::holds_alternative<SprMove>(ranked[k].source) &&
+                   ranked[k].score.objective>original_score+1e-8) promising.push_back(k);
+            std::stable_sort(promising.begin(),promising.end(),[&](auto a,auto b) {
+                return ranked[a].score.objective>ranked[b].score.objective;
+            });
+            std::vector<SprMove> moves;
+            std::vector<bool> used(current.nodes.size());
+            for(const auto k:promising) {
+                const auto move=std::get<SprMove>(ranked[k].source);
+                std::vector<NodeId> route;
+                auto a=*current.nodes[move.pruned].parent,b=move.target;
+                std::vector<NodeId> left,right;
+                for(auto id=std::optional<NodeId>{a};id;id=current.nodes[*id].parent) left.push_back(*id);
+                for(auto id=std::optional<NodeId>{b};id;id=current.nodes[*id].parent) right.push_back(*id);
+                while(left.size()>1 && right.size()>1 && left[left.size()-2]==right[right.size()-2]) {
+                    left.pop_back();right.pop_back();
+                }
+                route=left;
+                route.insert(route.end(),right.begin(),right.end());
+                route.push_back(move.pruned);
+                const auto path_size=route.size();
+                for(std::size_t i=0;i<path_size;++i) {
+                    const auto& node=current.nodes[route[i]];
+                    if(node.parent) route.push_back(*node.parent);
+                    route.insert(route.end(),node.children.begin(),node.children.end());
+                }
+                if(std::any_of(route.begin(),route.end(),[&](auto id){return used[id];})) continue;
+                for(const auto id:route) used[id]=true;
+                moves.push_back(move);
+                if(moves.size()==8) break;
+            }
+            for(;moves.size()>=2;moves.resize(moves.size()/2)) {
+                Tree combined=current;
+                for(const auto& move:moves) apply_spr(combined,move);
+                JointScore score;
+                ++result.topology_candidates;
+                if(!evaluate(combined,score)) {commit();return result;}
+                if(score.objective<=best.score.objective+1e-8) continue;
+                result.tree=std::move(combined);
+                result.score=score;
+                ++result.accepted_moves;
+                result.spr_moves+=moves.size();
+                trace("spr-batch",moves.size());
+                if((parameters_active&&!fit())||!all_branches(4)) return result;
+                finish_improving_round(round_start_evaluations);
+                break;
+            }
+            if(moves.size()>=2) continue;
+        }
+
         if(options.optimize_branches) {
             // Union of joint, sequence, reconciliation and evenly spaced
             // exploratory candidates; no single score discards every candidate.

@@ -1,3 +1,7 @@
+## November 24 — optional batches of disjoint SPR moves
+
+GeneRax DL, GeneRax DTL, aioi DL, aioi DTL and aioi DTLX each completed 112/112 registered JC inputs at the common 60-second ceiling. Family-mean elapsed times were 0.195, 0.202, 0.342, 0.323 and 0.796 seconds. All 560 rows matched the preceding comparison on trees, scores, estimates and counted work. The 336 aioi rows ran fresh, and the 224 reused GeneRax rows matched same-host November 24 execution keys and verified file inventories. There were zero missing, failed, partial or timed-out rows. The opt-in FreeRate comparisons used a separate empirical control. [Audit and wall-limited FreeRate comparisons](validation/upstream-performance-20261124/spr-batch.json)
+
 ## November 24 — optional NNI branch fits before batching
 
 GeneRax DL, GeneRax DTL, aioi DL, aioi DTL and aioi DTLX each returned 112/112 successful JC fits under the 60-second ceiling. Their family-mean elapsed times were 0.195, 0.202, 0.340, 0.312, 0.786 seconds. Trees, scores, estimates and work matched the previous suite in all 560 rows. The 336 aioi runs were fresh and the 224 reused GeneRax file inventories matched exact keys from November 24 on the same host. Missing, failed, partial and timed-out counts were zero. [All records and separate FreeRate opt-in controls](validation/upstream-performance-20261124/nni-prefit.json)
