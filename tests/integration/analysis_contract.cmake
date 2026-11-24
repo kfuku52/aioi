@@ -328,6 +328,68 @@ if(roots LESS 5)
     message(FATAL_ERROR "Root search must test actual edges")
 endif()
 expect_exit(3 infer ${inputs} --topology-moves unknown --reconciliation none)
+# An independently rescored combination of two disjoint NNIs wins before
+# the first SPR scan on this twelve-tip, 48-site FreeRate fixture.
+expect_exit(2 infer ${inputs} --reconciliation none --nni-batching invalid)
+expect_exit(3 infer ${inputs} --reconciliation none --nni-batching on)
+file(WRITE "${work}/batch.nwk" [=[(((c:.1,(((l:.1,a:.1):.1,f:.1):.1,j:.1):.1):.1,(k:.1,((h:.1,b:.1):.1,d:.1):.1):.1):.1,(g:.1,(i:.1,e:.1):.1):.1);
+]=])
+file(WRITE "${work}/batch.fa" [=[>a
+ATTTCACCTCTCGGTCTGCTAATGCAAAGCTGTACGAATTGAGGTGGC
+>b
+TTTTCACGTCGAGTGCCTCGGAACAAAACCTCAGCCAATTGTGTGGGC
+>c
+ATTTCAGCTCTAGGTCTGCTAATGCAAAGCTGGACGAATTGAGGTGGC
+>d
+TGCCGACCGGGGGATAAAACCCAGCCAGTCTTGCCAGTTACACTTCCG
+>e
+TGCTGATTGTGGCTGCCACGCCATCAAGCGTTGCCAGTTATAATTCAA
+>f
+TGGTGACCGGGGGATAAAAGCCAATCAGTCTTGGCAGTAACAGTTCAG
+>g
+GCTGTGTAACATGCTTACCTAGTCCTTTGTCTAGCTAATATGTCGAAA
+>h
+GATGTGTCGCACGGTTCACCCGACAAAATGGTCGCACCAATGGTTATA
+>i
+CCTGTGTAACATGCTTACCTAGTCCTTTGTCTAGCTAATATGTCGAGA
+>j
+CTGGGAACGCATGTGTCATGCGCCCACCTGTACCAAATTGTCTCCTTT
+>k
+CTGGTTACACGTCTGCCTTCACACCAAGAGTGCACTGTCGGCTCCTTA
+>l
+CTGGGAACGCATGTGTCATGCGGCCACGTATACAGAATTTCCTCCTTT
+]=])
+file(WRITE "${work}/batch.tsv" [=[gene	species
+a	a
+b	b
+c	c
+d	d
+e	e
+f	f
+g	g
+h	h
+i	i
+j	j
+k	k
+l	l
+]=])
+set(batch --alignment "${work}/batch.fa" --gene-tree "${work}/batch.nwk" --species-tree "${work}/batch.nwk"
+    --mapping "${work}/batch.tsv" --model GTR+R4 --datatype dna --reconciliation none --sequence-seed off
+    --root-search fixed --parameter-mode ml --max-evaluations 200000 --max-rounds 1 --nni-batching on)
+expect_exit(6 infer ${batch} --prefix "${work}/batch" --force)
+string(JSON batch_enabled GET "${last_output}" search nni_batching_enabled)
+string(JSON accepted GET "${last_output}" search accepted_moves)
+string(JSON complete GET "${last_output}" search_budget stages 0 completed_neighborhoods)
+file(STRINGS "${work}/batch.search.jsonl" batches REGEX [=["nni-batch"]=])
+list(LENGTH batches batch_count)
+if(NOT batch_enabled OR NOT accepted EQUAL 1 OR NOT complete EQUAL 0 OR NOT batch_count EQUAL 1)
+    message(FATAL_ERROR "A winning combined move must use one decision and skip the full SPR scan")
+endif()
+string(JSON nni_count GET "${batches}" nni_count)
+if(nni_count LESS 2)
+    message(FATAL_ERROR "A combined NNI trace must report its number of constituent moves")
+endif()
+
 file(WRITE "${work}/unrooted.nwk" "(a:0.1,c:0.1,(b:0.1,d:0.1):0.2);\n")
 set(unrooted_inputs ${inputs})
 list(REMOVE_ITEM unrooted_inputs --gene-tree "${work}/gene.nwk")

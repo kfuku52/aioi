@@ -108,3 +108,24 @@ At an internal node with one compact protein tip, the tip selects a transition-m
 | Same simulation before masking | 256 | 10,000 / 10,000 | 1,024 | 2.997 | 2.448 |
 
 Apple wall times are two-run means with reversed order. All emitted scores were byte-identical. We selected the 128 empirical columns with greatest amino-acid coverage, then added columns needed to represent every tip. The complete empirical alignment and masked simulation had zero compact tip rows, so their timing differences measure run variability. The Linux 1,024-proposal high-coverage control also produced identical scores. A 70,000-evaluation full ML search on the empirical high-coverage subset took 49.39 and 51.61 seconds on average. The inferred tree, parameters and likelihood were identical. [Individual runs, GNU results and verified five-method comparison](compact-arm-protein.json)
+
+## Grouping improving NNIs before an SPR scan
+
+The opt-in `--nni-batching on` takes improving NNIs from the ordinary single-move scan. It selects disjoint five-node neighborhoods in decreasing objective order and verifies the combined topology on the current full sequence or joint model. If the combined move fails to beat the best preceding proposal, it tries the higher-scoring half and resumes ordinary SPR when necessary. Branch and parameter optimization follow acceptance. The default is off.
+
+| Orthogroup, gene copies | Model and objective | Evaluation ceiling | Ordinary elapsed s | Grouped elapsed s | Final objective gain |
+|---|---|---:|---:|---:|---:|
+| OG0000042, 502 | LG+R4 SEQUENCE | 90,000 | 255.70 | 193.68 | +134.93 |
+| OG0000042, 502 | GTR+R4 SEQUENCE | 200,000 | 150.33 | 98.51 | +451.44 |
+| OG0000042, 502 | LG+R4 DTL | 90,000 | 434.20 | 176.96 | +211.14 |
+| OG0000042, 502 | GTR+R4 DTL | 200,000 | 261.87 | 131.84 | +965.02 |
+| OG0000041, 505 | LG+R4 SEQUENCE | 90,000 | 375.43 | 304.32 | +46.98 |
+| OG0000041, 505 | LG+R4 DTL | 90,000 | 538.55 | 286.78 | +137.10 |
+| OG0000043, 493 | LG+R4 SEQUENCE | 90,000 | 257.79 | 179.60 | +5.62 |
+| OG0000043, 493 | LG+R4 DTL | 90,000 | 459.98 | 217.26 | +63.33 |
+
+The primary OG contains 1,503 DNA or 501 protein columns. The additional OGs have 502 and 523 protein columns and were registered by distance to 500 copies before scoring. Each table entry is one one-worker process per algorithm on a shared Apple machine. The ceilings are common within pairs. Some searches reserved their last evaluation for verification. Search order changes the mix of branch, model, root and topology evaluations. The rows are finite-budget endpoints.
+
+On these sixteen returned states, independently fixing the exact fitted branch lengths and model in IQ-TREE reproduced the sequence score to within 0.000045 log units. For the primary OG the unrooted RF distance to the naturally completed IQ-TREE tree fell from 730 to 680 for DNA sequence-only, from 726 to 668 for DNA DTL, from 676 to 660 for protein sequence-only and from 682 to 658 for protein DTL. These distances describe agreement with another inferred tree.
+
+All eight smaller pre-existing sequence controls completed naturally in both prototype arms. Four use Gamma and follow the same sequence under the original research guard. The four FreeRate controls also completed with the shipped flag at both settings; final score differences were below 0.001 log units. The full default five-method audit covered 560 rows. On the four-worker, 10,000-tip simulation, 500,000 GTR+R4 evaluations bought zero topology candidates and 481,325 LG+R4 evaluations bought nine. Neither configuration reached the batched NNI scan, and both returned identical models and scores within datatype. [All endpoints, workload, independent fixed scores and standing suite](nni-batching.json)

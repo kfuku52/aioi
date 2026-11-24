@@ -1,3 +1,7 @@
+## November 24 — optional grouped NNI search for FreeRate ML
+
+Under finite evaluation ceilings, grouped NNI proposals improved the full objective across eight paired comparisons on 493–505 empirical copies. IQ-TREE independently reproduced all 16 returned sequence scores to within 0.000045 log units. The unchanged default passed the 560-row standing suite and all 97 CTests. Use `--nni-batching on` to enable the experimental search. The small FreeRate controls completed naturally at both settings; the empirical comparisons in the table have fixed ceilings. [Coverage, timing and topology agreement](validation/streamed-spr-20261124/README.md#grouping-improving-nnis-before-an-spr-scan)
+
 ## November 24 — compact protein tips on arm64
 
 Ordered SIMD state/partial projections accelerated an LG+R4 SPR prefix on the 10,000-tip unmasked simulation from 3.00 to 2.45 seconds. On 502 empirical copies with 227 compact tips the 4,096-proposal prefix fell from 5.41 to 4.59 seconds. Both runs retained the same scores at every move. The full empirical alignment contained no completely unambiguous tip, and the 70,000-evaluation search on the high-coverage subset had similar whole-run times. All 97 CTests passed. [Eligibility by workload and per-build comparisons](validation/streamed-spr-20261124/README.md#arm64-compact-protein-tips)

@@ -10,6 +10,7 @@
 #include "aioi/detail/candidate_selection.hpp"
 #include "aioi/detail/tip_spr.hpp"
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <set>
 #include <sstream>
@@ -29,6 +30,27 @@ JointScore score_tree(const Tree& tree,SequenceLikelihood& sequence,const Reconc
     score.update_objective();return score;
 }
 namespace {
+// Candidate scores are computed one move at a time on the same tree. Two
+// five-node neighborhoods with no common node can be edited in either order.
+std::vector<NniMove> disjoint_nnis(const Tree& tree,std::vector<std::pair<double,NniMove>>& improving) {
+    std::stable_sort(improving.begin(),improving.end(),[](const auto& a,const auto& b) {
+        return a.first>b.first;
+    });
+    std::vector<bool> used(tree.nodes.size());
+    std::vector<NniMove> moves;
+    for(const auto& proposal:improving) {
+        const auto move=proposal.second;
+        const auto& child=tree.nodes[move.child];
+        const auto parent=*child.parent;
+        const auto& siblings=tree.nodes[parent].children;
+        const auto sibling=siblings[siblings[0]==move.child?1:0];
+        const std::array<NodeId,5> nodes{move.child,parent,child.children[0],child.children[1],sibling};
+        if(std::any_of(nodes.begin(),nodes.end(),[&](NodeId id){return used[id];})) continue;
+        for(auto id:nodes) used[id]=true;
+        moves.push_back(move);
+    }
+    return moves;
+}
 template<class Input>
 RootEtaProfile profile_root_eta_impl(const Input& tree,const ReconciliationBackend& dtl,const JointScore& baseline,
     double eta,double penalty,std::size_t& evaluations,std::size_t budget,
@@ -170,7 +192,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
     };
     result.evaluations=1;result.evaluation_allowance=hard_ceiling;
     ProgressSearch progress(result,model.reconciliation?(model.eta_penalty||model.eta_precision||options.mad_rooting?"penalized_joint_tree":"joint_tree_ml"):"sequence_ml");
-    auto trace=[&](const std::string& action) {std::ostringstream out;out<<std::setprecision(17)<<"{\"schema_version\":\"0.1.0\",\"software_version\":\"0.1.41-dev\",\"model_id\":\"search-cached-verified\",\"action\":"<<json_string(action)<<",\"evaluation\":"<<result.evaluations<<",\"objective\":";if(std::isfinite(result.score.objective)) out<<result.score.objective;else out<<"null";out<<"}";result.trace.push_back(out.str());progress_mark(action);};
+    auto trace=[&](const std::string& action,std::size_t batch_size=0) {std::ostringstream out;out<<std::setprecision(17)<<"{\"schema_version\":\"0.1.0\",\"software_version\":\"0.1.41-dev\",\"model_id\":\"search-cached-verified\",\"action\":"<<json_string(action)<<",\"evaluation\":"<<result.evaluations<<",\"objective\":";if(std::isfinite(result.score.objective)) out<<result.score.objective;else out<<"null";if(batch_size) out<<",\"nni_count\":"<<batch_size;out<<"}";result.trace.push_back(out.str());progress_mark(action);};
     trace("initial");
     auto stop_cpu=[&] {
         if(!detail::CpuBudget::expired()) return false;
@@ -539,7 +561,36 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             }
             return true;
         };
-        if(!scan_nni()||(options.topology_moves=="spr"&&!scan_spr())) {commit();return result;}
+        if(!scan_nni()) {commit();return result;}
+        if(options.nni_batching&&fit_free_rate&&options.optimize_branches&&options.stream_nni&&
+           options.topology_moves=="spr"&&!options.mad_rooting&&!model.local_msc) {
+            std::vector<std::pair<double,NniMove>> improving;
+            for(const auto& candidate:ranked)
+                if(candidate.score.objective>original_score+1e-8)
+                    improving.emplace_back(candidate.score.objective,std::get<NniMove>(candidate.source));
+            auto moves=disjoint_nnis(current,improving);
+            while(moves.size()>=2) {
+                Tree combined=current;
+                for(const auto& move:moves) apply_nni(combined,move);
+                JointScore score;
+                ++result.topology_candidates;
+                if(!evaluate(combined,score)) {commit();return result;}
+                if(score.objective>best.score.objective+1e-8) {
+                    result.tree=std::move(combined);
+                    result.score=score;
+                    ++result.accepted_moves;
+                    trace("nni-batch",moves.size());
+                    break;
+                }
+                moves.resize(moves.size()/2);
+            }
+            if(moves.size()>=2) {
+                if((parameters_active&&!fit())||!all_branches(4)) return result;
+                finish_improving_round(round_start_evaluations);
+                continue;
+            }
+        }
+        if(options.topology_moves=="spr"&&!scan_spr()) {commit();return result;}
         ++result.completed_neighborhoods;
         if(options.optimize_branches) {
             // Union of joint, sequence, reconciliation and evenly spaced
