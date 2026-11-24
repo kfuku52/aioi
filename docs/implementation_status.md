@@ -1,3 +1,7 @@
+## November 24 — eight-pattern protein partials on arm64
+
+Sharing matrix loads across eight site patterns reduced empirical LG+R4 proposal-scoring wall time by a further factor of 1.78 on Apple and 1.50 on GNU AArch64, with identical candidate scores. The Apple Release build passed 97/97 CTests, and the GNU kernel passed the independent arithmetic regression. At a 70,000-evaluation ceiling the first whole-command pair was 1.14× faster. [Workloads, raw measurements and limitations](validation/streamed-spr-20261124/README.md#sharing-protein-matrices-across-patterns)
+
 ## November 24 — comparison of alternative sequence starting trees
 
 Computing one unrooted topology key at 10,000 balanced tips took 0.00413 seconds on Apple arm64, down from 13.21 seconds when all root placements were serialized. On the 502-copy empirical starting tree it took 0.499 milliseconds, down from 40.72 milliseconds. All 97 CTests passed. [Input conditions and scope](validation/streamed-spr-20261124/README.md#comparing-optional-starting-topologies)

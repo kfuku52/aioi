@@ -1,3 +1,7 @@
+## November 24 — eight-pattern protein partials
+
+GeneRax DL, GeneRax DTL, aioi DL, aioi DTL and aioi DTLX each succeeded on 112/112 default JC inputs with a 60-second wall ceiling. Family-mean elapsed seconds were 0.195, 0.202, 0.371, 0.335, 0.873, respectively. All 560 output inventories passed. Trees, model coefficients, scores and work counts matched the preceding build. All 336 native runs were fresh. The 224 GeneRax timings were reused from the same-day, same-host arm64 kernel suite. Zero rows were partial, failed, timed out or missing. [Per-method scores and recorded scope](validation/streamed-spr-20261124/protein-tiles.json)
+
 ## November 24 — unrooted comparison for optional starts
 
 At the shared 60-second wall ceiling, GeneRax DL, GeneRax DTL, aioi DL, aioi DTL and aioi DTLX each returned 112/112 successes. Family-mean elapsed seconds in method order were 0.195, 0.202, 0.315, 0.290, 0.732. The verifier checked 560 inventories. The 336 aioi results were remeasured, and 224 GeneRax timings came from the same-host November 24 arm64 kernel run. No rows were partial, failed, timed out or missing. All 560 trees, model coefficients, scores and work counts matched the preceding build. [Per-method metrics and audit](validation/streamed-spr-20261124/topology-key.json)

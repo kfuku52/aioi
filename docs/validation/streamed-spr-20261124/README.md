@@ -35,3 +35,9 @@ The whole joint searches include sequence scoring and model fitting. At 70,000 e
 For unique tip names, placing the root on the pendant edge of the lexicographically smallest name gives a stable representation of the unrooted tree. The same representation of the primary tree is reused for the optional start and its short search. The native duplicate-label case retains exhaustive canonicalization.
 
 On Apple arm64, medians of three single-key measurements were 40.72 and 0.499 milliseconds on the 502-tip input, and 13.2065 and 0.00413 seconds on a balanced 10,000-tip input, for exhaustive and anchored generation respectively. These times cover one topology key. The test checks equality under rerooting, sibling order and differing branch lengths, as well as inequality for different splits. [Timings and standing audit](topology-key.json)
+
+## Sharing protein matrices across patterns
+
+The arm64 20-state double kernel loads two child-state coefficients from each transition matrix once for eight consecutive site patterns. Each pattern preserves its original multiplication and summation order. The scalar-width tail handles the last one to seven patterns.
+
+On the empirical LG+R4 alignment, 2,048 unrestricted SPR proposals took 23.31 and 13.12 seconds at the median of three runs per arm on a concurrently loaded Apple M2 Max. On GCC 13.3 AArch64, means over two runs per arm for 512 proposals were 3.045 and 2.034 seconds. All proposal scores, including the initial tree, matched byte-for-byte on each platform. The first complete-command Apple pair at 70,000 evaluations took 245.75 and 214.72 seconds with identical final tree, branch lengths, model, score and work. Its stop condition was the work ceiling. [Per-arm timings, hashes and standard suite](protein-tiles.json)
