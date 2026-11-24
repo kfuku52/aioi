@@ -1,5 +1,7 @@
 # Streamed SPR on 502 empirical gene copies
 
+[Full OG0000042 comparison and 10,000-tip elapsed-time and topology checks](empirical-and-10k.md)
+
 A sample of the original LG+R4 joint search found BEAGLE's two-child partial likelihood update at the top of 1,204 of 1,549 active-thread samples. The Apple arm64 Release kernel evaluates the same even and odd state sums in two SIMD lanes. The existing identity-category path and the generic fallback for aliased destinations still apply.
 
 | Workload | Baseline elapsed s | Arm64 kernel elapsed s | Verified result |

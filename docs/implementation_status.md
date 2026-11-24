@@ -1,3 +1,7 @@
+## November 24 — empirical and 10,000-tip search quality
+
+The four full OG0000042 comparisons of grouped NNI against ordinary search at fixed evaluation ceilings yielded higher objectives and shorter elapsed times. On the 10,000-tip simulation, moving targeted SPR earlier recovered an additional split correction under the DNA evaluation ceiling and lowered the protein joint objective. Six independent IQ-TREE checks of native sequence scores agreed within 0.00005 log units. The original empirical comparison had six completed endpoints out of eight at the recorded snapshot. [Program endpoints, wall comparisons, split distances and independent scoring](validation/streamed-spr-20261124/empirical-and-10k.md)
+
 ## November 24 — elapsed-time budgets for parallel inference
 
 `--max-wall-seconds` gives all search stages and threads one monotonic elapsed-time allowance. The search and verification clocks are reported separately. All six 502-copy or 10,000-tip GTR+R4/LG+R4 DTL jobs stopped on their wall limit and returned independently verified partial trees. The macOS Release build passed 97/97 CTests. Both targeted GNU Linux tests passed, and the current run schema validated both unscored timeout modes and six scored field outputs. [Actual search and end-to-end durations](validation/streamed-spr-20261124/README.md#a-wall-clock-search-allowance)
