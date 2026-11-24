@@ -93,8 +93,9 @@ private:
 };
 struct SprMove {NodeId pruned=0,target=0;};
 void apply_spr(Tree&,SprMove);
-// One candidate, bounded node rollback, and exact interned canonical topologies.
-// Hash collisions resolve by full integer-key equality, not a fingerprint.
+// One candidate with bounded rollback. Binary trees with unique tip labels
+// deduplicate NNI-equivalent regrafts by their exact added clade. Other
+// inputs use canonical subtree interning.
 class SprCandidates {
 public:
     explicit SprCandidates(const Tree&,std::size_t radius=0,std::uint64_t fingerprint_mask=~std::uint64_t{0});

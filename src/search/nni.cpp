@@ -16,6 +16,7 @@
 #include <iomanip>
 #include <queue>
 #include <numeric>
+#include <variant>
 
 namespace aioi {
 double eta_regularization(double eta,double linear,double precision,double center) {
@@ -412,7 +413,13 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
     bool parameters_active=!model.fit_parameters;
     const bool fit_free_rate=model.fit_sequence_parameters&&seq.uses_free_rate();
     constexpr double free_rate_round_tolerance=0.001;
-    struct Candidate {Tree tree;JointScore score;std::string action;double eta=0;std::optional<NniMove> move;std::optional<SprMove> spr_move;};
+    struct Candidate {
+        JointScore score;
+        double eta;
+        const char* action;
+        std::variant<NniMove,SprMove,std::unique_ptr<Tree>> source;
+    };
+    struct Incumbent {Tree tree;JointScore score;std::string action;double eta;};
     auto root_weights=[&](const Tree& t) {
         std::optional<detail::MadRootWeights> weights;
         if(options.mad_rooting) weights.emplace(t);
@@ -457,23 +464,25 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             parameters_active=true;if(!fit()||!all_branches(2)) return result;
         }
         result.rounds=round+1;progress_round_start();const Tree current=result.tree;const double original_score=result.score.objective;
-        Candidate best{current,result.score,"none",model.eta};std::vector<Candidate> ranked;
+        Incumbent best{current,result.score,"none",model.eta};std::vector<Candidate> ranked;
         Tree scratch;
         auto view=[&](const Candidate& candidate)->const Tree& {
-            if(!candidate.tree.nodes.empty()) return candidate.tree;
+            if(const auto* tree=std::get_if<std::unique_ptr<Tree>>(&candidate.source)) return **tree;
             scratch=current;
-            if(candidate.move) apply_nni(scratch,*candidate.move);
-            else if(candidate.spr_move) apply_spr(scratch,*candidate.spr_move);
-            else invalid("Lazy search candidate has no move descriptor");
+            if(const auto* nni=std::get_if<NniMove>(&candidate.source)) apply_nni(scratch,*nni);
+            else apply_spr(scratch,std::get<SprMove>(candidate.source));
             return scratch;
         };
-        auto materialize=[&](Candidate& candidate) {if(candidate.tree.nodes.empty()) candidate.tree=view(candidate);};
-        auto retain=[&](const Candidate& candidate) {
-            if(candidate.score.objective>best.score.objective+1e-8) {
-                best=candidate;if(best.tree.nodes.empty()) best.tree=view(candidate);
-            }
+        auto materialize=[&](Candidate& candidate)->Tree& {
+            auto* tree=std::get_if<std::unique_ptr<Tree>>(&candidate.source);
+            if(tree) return **tree;
+            return *candidate.source.emplace<std::unique_ptr<Tree>>(std::make_unique<Tree>(view(candidate)));
         };
-        auto retain_root=[&](const Tree& t,const JointScore& s,double eta) {if(s.objective>best.score.objective+1e-8) best={t,s,"root",eta,{},{}};};
+        auto retain=[&](const Candidate& candidate,const Tree* scored=nullptr) {
+            if(candidate.score.objective>best.score.objective+1e-8)
+                best={scored?*scored:view(candidate),candidate.score,candidate.action,candidate.eta};
+        };
+        auto retain_root=[&](const Tree& t,const JointScore& s,double eta) {if(s.objective>best.score.objective+1e-8) best={t,s,"root",eta};};
         auto commit=[&]() {
             if(best.score.objective>result.score.objective+1e-8) {result.tree=std::move(best.tree);result.score=best.score;model.eta=best.eta;++result.accepted_moves;if(best.action=="root") ++result.root_moves;if(best.action=="spr") ++result.spr_moves;trace(best.action);}
         };
@@ -492,11 +501,11 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 if(!complete) {commit();return result;}
             }
         }
-        auto scan=[&](std::vector<Tree> candidates,const std::string& action) {
+        auto scan=[&](std::vector<Tree> candidates,const char* action) {
             for(auto& t:candidates) {
                 JointScore s;++result.topology_candidates;
                 if(!evaluate(t,s)) return false;
-                Candidate c{std::move(t),s,action,model.eta,{},{}};retain(c);ranked.push_back(std::move(c));
+                Candidate c{s,model.eta,action,std::make_unique<Tree>(std::move(t))};retain(c);ranked.push_back(std::move(c));
             }
             return true;
         };
@@ -507,7 +516,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             while(candidates.next()) {
                 JointScore s;++result.topology_candidates;
                 const auto view=candidates.view();if(!evaluate(candidates.tree(),s,nullptr,&view)) return false;
-                Candidate c{{},s,"nni",model.eta,candidates.move()};retain(c);ranked.push_back(std::move(c));
+                Candidate c{s,model.eta,"nni",candidates.move()};retain(c,&candidates.tree());ranked.push_back(std::move(c));
             }
             return true;
         };
@@ -518,7 +527,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             while(candidates.next()) {
                 JointScore score;++result.topology_candidates;
                 const auto view=candidates.view();if(!evaluate(candidates.tree(),score,nullptr,&view)) return false;
-                Candidate candidate{{},score,"spr",model.eta,{},candidates.move()};retain(candidate);ranked.push_back(std::move(candidate));
+                Candidate candidate{score,model.eta,"spr",candidates.move()};retain(candidate,&candidates.tree());ranked.push_back(std::move(candidate));
             }
             return true;
         };
@@ -551,23 +560,23 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             }else if(options.candidate_refinements) for(std::size_t i=0;i<4&&i<ranked.size();++i) add(i*ranked.size()/4);
             for(auto i:selected) {
                 auto& candidate=ranked[i];
-                materialize(candidate);
+                auto& refined_tree=materialize(candidate);
                 if(model.reconciliation&&options.root_search!="fixed") {
                     ProgressPhase progress_phase("candidate_root_refinement");
                     RootCacheBudget cache_budget(model.reconciliation,options.root_cache);
-                    RootInsideReuse reuse(model.reconciliation,candidate.tree);
-                    const auto weights=root_weights(candidate.tree);
-                    RootCandidates roots(candidate.tree);while(roots.next()) {
+                    RootInsideReuse reuse(model.reconciliation,refined_tree);
+                    const auto weights=root_weights(refined_tree);
+                    RootCandidates roots(refined_tree);while(roots.next()) {
                         const auto view=roots.view();const auto& t=view.tree();
                         auto s=candidate.score;double eta=candidate.eta;++result.root_candidates;
                         const bool complete=root_score(t,s,eta,false,weights,&view);
-                        if(s.objective>candidate.score.objective+1e-8) {candidate.tree=t;candidate.score=s;candidate.eta=eta;}
+                        if(s.objective>candidate.score.objective+1e-8) {refined_tree=t;candidate.score=s;candidate.eta=eta;}
                         if(!complete) {retain(candidate);commit();return result;}
                     }
                 }
                 std::vector<NodeId> changed;
-                for(auto id:postorder(candidate.tree)) if(id!=candidate.tree.root&&(candidate.tree.nodes[id].parent!=current.nodes[id].parent||candidate.tree.nodes[id].children!=current.nodes[id].children||candidate.tree.nodes[id].length!=current.nodes[id].length)) changed.push_back(id);
-                const bool complete=optimize(candidate.tree,candidate.score,changed,2);retain(candidate);
+                for(auto id:postorder(refined_tree)) if(id!=refined_tree.root&&(refined_tree.nodes[id].parent!=current.nodes[id].parent||refined_tree.nodes[id].children!=current.nodes[id].children||refined_tree.nodes[id].length!=current.nodes[id].length)) changed.push_back(id);
+                const bool complete=optimize(refined_tree,candidate.score,changed,2);retain(candidate);
                 if(!complete) {commit();return result;}
             }
         }
@@ -585,7 +594,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             free_rate_plateau=fit_free_rate&&continuous_gain>1e-7;
             // Even a flat parameter update can change another tree's score.
             // Never retain proposals scored under the previous Q or DTL rates.
-            best={result.tree,result.score,"none",model.eta,{},{}};
+            best={result.tree,result.score,"none",model.eta};
             for(auto& c:ranked) {if(!evaluate(view(c),c.score)) {commit();return result;}c.eta=model.eta;retain(c);}
             if(model.reconciliation&&options.root_search!="fixed") {
                 RootCacheBudget cache_budget(model.reconciliation,options.root_cache);
@@ -610,8 +619,8 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             }
             for(auto i:rescue) {
                 auto& candidate=ranked[i];++result.rescue_candidates;
-                materialize(candidate);
-                const bool complete=optimize(candidate.tree,candidate.score,postorder(candidate.tree),1);retain(candidate);
+                auto& refined_tree=materialize(candidate);
+                const bool complete=optimize(refined_tree,candidate.score,postorder(refined_tree),1);retain(candidate);
                 if(!complete) {commit();return result;}
             }
         }

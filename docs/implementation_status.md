@@ -1,3 +1,7 @@
+## November 24 — exact SPR generation for multicopy and 10,000-tip trees
+
+On 502 empirical gene copies, enumerating all 977,526 unrestricted SPR moves reduced mean peak RSS from 1,418 to 2.7 MiB and mean elapsed time from 9.82 to 1.24 seconds. On the 10,000-tip tree the complete radius-four stream contained the same 259,420 moves in the same order. All 97 tests passed, including the forced-collision and independent neighbor comparisons. [Seven-column whole searches, 10,000-tip measurements and exhaustive equivalence](validation/streamed-spr-20261124/README.md#enumerating-unique-rooted-spr-neighbors)
+
 ## November 24 — reconciliation cache for medium species trees with large gene families
 
 On an empirical family with 502 copies in 24 species, retaining unchanged reconciliation subtrees halved DTL proposal time and reduced DTLX proposal time by about 37–39%. Maximum log likelihood difference was 9.1e-13. At 200,000 evaluations the first full GTR+R4 joint command used 219.87 seconds versus 267.30 seconds with identical verified scores, branches and topology. All 97 release tests passed, including an expanded candidate regression for 15, 16 and 24 species. [Measurements and cache scope](validation/streamed-spr-20261124/README.md#updating-only-changed-reconciliation-subtrees)

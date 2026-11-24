@@ -1,3 +1,7 @@
+## November 24 — unique rooted SPR enumeration and compact candidate storage
+
+At the 60-second wall ceiling, GeneRax DL, GeneRax DTL, aioi DL, aioi DTL and aioi DTLX each completed 112/112 registered inputs. Family-mean elapsed seconds were 0.195, 0.202, 0.340, 0.314, 0.806, respectively. The audit verified all 560 output inventories. The 336 fresh aioi runs and 224 same-day GeneRax runs reused from the arm64 kernel benchmark matched the parent on scores, trees, estimates and counted search work. No rows were partial, failed, timed out or missing. [Per-method comparison and exact enumeration checks](validation/streamed-spr-20261124/spr-neighborhood.json)
+
 ## November 24 — cached reconciliation subtrees for medium species trees
 
 Under the 60-second wall ceiling, GeneRax DL, GeneRax DTL, aioi DL, aioi DTL and aioi DTLX each succeeded on 112/112 cases. Family-mean elapsed seconds were 0.195, 0.202, 0.371, 0.342, 0.834, respectively. All 560 inventories were verified, including 336 newly measured aioi runs and 224 same-host GeneRax runs reused from November 24. All scientific fields and work counts matched the parent build. There were zero partial, failed, timed-out or missing cases. [Status, per-method accuracy and audit](validation/streamed-spr-20261124/medium-family-frontier.json)

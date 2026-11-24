@@ -186,11 +186,16 @@ struct SprCandidates::Impl {
     std::vector<std::uint64_t> tokens_,leaves_;
     std::unordered_map<ShapeKey,std::uint64_t,ShapeHash> shapes_;
     std::unordered_set<std::uint64_t> visited_;
+    // On a uniquely labelled binary tree, only one-edge (NNI) changes can
+    // arise from two different cuts. Record their single added clade.
+    bool unique_binary_=false;
+    std::unordered_set<ShapeKey,ShapeHash> nni_clades_;
     std::uint64_t next_token_=1;
     std::size_t radius_,cut_=0,target_=0;
     bool ready_=false;
     SprMove move_;
     std::uint64_t shape();
+    bool new_binary_neighbor(NodeId cut,NodeId parent,NodeId grandparent,NodeId sibling,NodeId target);
     void rollback();
 };
 std::size_t SprCandidates::Impl::ShapeHash::operator()(const ShapeKey& key) const noexcept {
@@ -201,7 +206,7 @@ std::size_t SprCandidates::Impl::ShapeHash::operator()(const ShapeKey& key) cons
 SprCandidates::Impl::Impl(const Tree& tree,std::size_t radius,std::uint64_t fingerprint_mask):source_(tree),candidate_(tree),
     order_(postorder(tree)),order_rank_(radius?tree.nodes.size():0),pruned_(tree.nodes.size()),
     distance_(radius?tree.nodes.size():0,tree.nodes.size()),
-    dependencies_(tree.nodes.size()),tokens_(tree.nodes.size()),leaves_(tree.nodes.size()),shapes_(0,ShapeHash{fingerprint_mask}),radius_(radius) {
+    dependencies_(tree.nodes.size()),tokens_(tree.nodes.size()),leaves_(tree.nodes.size()),shapes_(0,ShapeHash{fingerprint_mask}),nni_clades_(0,ShapeHash{fingerprint_mask}),radius_(radius) {
     TimingScope timing(TimingPhase::spr_generation);
     if(radius_) for(std::size_t i=0;i<order_.size();++i) order_rank_[order_[i]]=i;
     std::unordered_map<std::string,std::uint64_t> labels;
@@ -210,7 +215,28 @@ SprCandidates::Impl::Impl(const Tree& tree,std::size_t radius,std::uint64_t fing
         if(inserted) ++next_token_;
         leaves_[id]=entry->second;
     }
-    visited_.insert(shape());
+    unique_binary_=labels.size()==(order_.size()+1)/2&&std::all_of(order_.begin(),order_.end(),[&](NodeId id) {
+        return tree.nodes[id].leaf()||tree.nodes[id].children.size()==2;
+    });
+    if(!unique_binary_) visited_.insert(shape());
+}
+bool SprCandidates::Impl::new_binary_neighbor(NodeId cut,NodeId parent,NodeId grandparent,NodeId sibling,NodeId target) {
+    if(target==sibling) return false;
+    // Suppress the original cut parent. In the remaining tree the old and
+    // new graft edges can coincide after a *different* cut only when both
+    // meet the parent suppressed by that cut. All nonadjacent grafts are unique.
+    NodeId a=cut,b=target;
+    if(target==grandparent) {
+        // Moving above the grandparent joins the two subtrees left behind.
+        const auto& children=source_.nodes[grandparent].children;
+        a=sibling;b=children[children[0]==parent?1:0];
+    } else {
+        const auto target_parent=*source_.nodes[target].parent;
+        if(target_parent!=sibling&&target_parent!=grandparent) return true;
+    }
+    // The two original subtrees forming the single new clade identify this
+    // NNI exactly in a tree with distinct tip labels, irrespective of the cut.
+    return nni_clades_.insert({std::min(a,b),std::max(a,b),0}).second;
 }
 std::uint64_t SprCandidates::Impl::shape() {
     // After initial interning, only edited nodes and their current ancestors
@@ -285,7 +311,10 @@ bool SprCandidates::Impl::next() {
             const auto parent=w==v?g:*source_.nodes[w].parent;
             for(auto id:{u,p,g,v,w,parent}) if(std::find(undo_.begin(),undo_.begin()+undo_size_,id)==undo_.begin()+undo_size_) {undo_[undo_size_++]=id;traversal_.touch(id);}
             move_={u,w};apply_spr(candidate_,move_);
-            if(!visited_.insert(shape()).second) continue;
+            if(unique_binary_) {
+                if(!new_binary_neighbor(u,p,g,v,w)) continue;
+                traversal_.prepare(candidate_);
+            } else if(!visited_.insert(shape()).second) continue;
             timing_count(TimingCounter::spr_candidates);return true;
         }
         ++cut_;ready_=false;

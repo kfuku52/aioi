@@ -49,3 +49,22 @@ For families with at least 64 gene copies and 16 species the optimized evaluator
 On the 502-copy family, 2,048 DTL candidates at eta zero took 0.234 → 0.112 seconds and 0.213 → 0.101 seconds at the two registered rate sets, using means of reversed pairs. Maximum score difference was zero. At eta 0.3 (DTLX) the corresponding times were 0.935 → 0.589 and 0.957 → 0.588 seconds, with maximum absolute log likelihood difference 9.10e-13. One whole GTR+R4/DTL pair at 200,000 evaluations took 267.30 → 219.87 seconds and reproduced the final tree, branch lengths, score components and 142,264 topology candidates. Each arm accepted one topology move. The host carried concurrent workloads. [Candidate times and verified joint-search results](medium-family-frontier.json)
 
 In the separate solver-only reversal, the 70,000-evaluation protein command took 330.49 → 384.94 elapsed seconds (313.15 → 310.10 CPU seconds). At 200,000 DNA evaluations the reversal took 280.66 → 301.47 elapsed seconds (267.13 → 233.59 CPU seconds). Both reproduced the forward pair's scientific output. [Complete solver pairs](medium-species-solves.json)
+
+## Enumerating unique rooted SPR neighbors
+
+Remove the cut subtree and suppress its parent. In the resulting tree, the old and new attachment positions are edges. Two different cuts can yield the same neighbor only if the second cut makes those positions identical. Removing a disjoint subtree contracts edges incident to its parent. A strict subclade of the first cut leaves at least one of its tips at a different position. A larger clade containing both attachment positions has changed internally, so it cannot be the intact subtree of a second move. Thus distinct, nonadjacent attachment edges identify a unique move.
+
+Adjacent edges produce a rooted NNI. It removes one clade and introduces one other clade, formed by joining two original subtrees. In a binary tree with unique tip labels their two node IDs identify that new clade exactly. aioi records these pairs and excludes reattachments to the original sibling. Trees with repeated labels or a degree-three root use the original exact subtree-interning path. The scan still emits candidates in their original order. During inference a ranked candidate owns a full tree only when it needs its own branch lengths or root.
+
+| Generator workload | Emitted moves | Parent elapsed s | Revised elapsed s | Parent peak MiB | Revised peak MiB |
+|---|---:|---:|---:|---:|---:|
+| 502 copies, unrestricted complete | 977,526 | 9.821 | 1.236 | 1417.984 | 2.695 |
+| 502 copies, radius 4 complete | 11,118 | 0.035 | 0.009 | 19.859 | 2.711 |
+| 10,000 tips, unrestricted prefix | 200,000 | 1.187 | 0.093 | 209.961 | 10.242 |
+| 10,000 tips, radius 4 complete | 259,420 | 2.181 | 0.121 | 282.164 | 12.789 |
+
+Elapsed times cover move generation and writing the ordered node pairs. Peak RSS covers the complete benchmark process. Each value is the mean of two reversed-order runs per build. Every emitted pair matched byte-for-byte. Additional checks compared all 135,135 rooted labelled eight-tip trees over 12,588,660 unrestricted moves, all 10,395 seven-tip trees at three radii and 180 randomized or ladder comparisons with forced hash collisions. The Release build passed 97/97 CTests.
+
+A complete one-round GTR+R4 sequence search on 502 copies used the first four variable DNA columns plus three columns needed to retain an observation in every sequence. With seven columns, fixed parameters, fixed branch lengths, unrestricted SPR and one worker, both builds scored 978,526 NNI and SPR candidates, accepted the same move, and returned identical verified scores, tree and work counts. Peak RSS fell from 1,744.3 to 177.4 MiB. Mean wall time fell from 29.00 to 18.16 seconds. The original empirical CDS alignment has 1,503 columns. This short alignment isolates neighborhood storage. [Elapsed time, resident memory, exact ordered output hashes and standing audit](spr-neighborhood.json)
+
+The move-generation driver takes a rooted Newick, radius, maximum number of emitted moves and binary output path. A zero radius is unrestricted and zero moves requests exhaustion. Compile it with the same flags as the score driver above, replacing the source with `benchmarks/streamed_spr/move_prefix.cpp`. Its output is two native-endian 64-bit node IDs per accepted descriptor.
