@@ -62,7 +62,19 @@ searches. An explicit `--spr-radius 0` scans all distances. SPR preserves the
 root node, while NNI can
 change its child bipartition; fixed is not a constraint that fixes taxon sides of
 the root. Root relocation is explicitly controlled by root-search.
-`--nni-batching on` enables an experimental search for FreeRate ML with SPR and branch optimization. At the beginning of a round, aioi scores the individual NNIs, orders improving moves by objective and groups moves with disjoint five-node neighborhoods. It scores the combined tree on the full objective and accepts it only when it improves on the best single proposal or root found so far. If necessary it retries the higher-ranked half of the group. A successful batch starts the next round after continuous optimization. When no group is accepted, the usual SPR scan follows. Each accepted group counts as one decision and its `nni-batch` trace gives the number of NNIs. The default is `off`. MAD rooting and local MSC selection use their existing search strategies.
+NNI batching is on by default for FreeRate ML inference with SPR and branch
+optimization, for both sequence-only and reconciliation searches. Use
+`--nni-batching off` to disable it. MAD rooting and local MSC selection disable
+batching automatically. Explicit `--nni-batching on` requires an eligible search.
+At the beginning of a round, aioi scores the individual NNIs, orders improving
+moves by objective and groups moves with disjoint five-node neighborhoods. It
+scores the combined tree on the full objective and accepts it only when it
+improves on the best single proposal or root found so far. If necessary it
+retries the higher-ranked half of the group. A successful batch starts the next
+round after continuous optimization. When no group is accepted, the usual SPR
+scan follows. Each accepted group counts as one decision and its `nni-batch`
+trace gives the number of NNIs. The run report records the effective setting in
+`search.nni_batching_enabled`.
 
 `--candidate-refinements 8` selects the top eight fully scored joint candidates,
 plus up to four each by sequence and reconciliation score and four evenly spaced

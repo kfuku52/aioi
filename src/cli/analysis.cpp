@@ -286,9 +286,12 @@ int run_analysis(const AnalysisOptions& requested,bool infer) {
     if(supplied("--frequencies")&&report.alignment.datatype==Datatype::aa) unsupported("LG/WAG use fixed empirical state frequencies");
     if(supplied("--frequencies")&&report.model.base=="JC") unsupported("JC fixes state frequencies to one quarter");
     const bool free_rate=report.model.asrv=="free-rate";
-    if(options.search.nni_batching&&(!infer||!ml||!free_rate||!options.search.optimize_branches||
-       options.search.topology_moves!="spr"||options.search.mad_rooting||options.local_msc=="select"))
+    const bool batch_eligible=infer&&ml&&free_rate&&options.search.optimize_branches&&
+        options.search.topology_moves=="spr"&&options.search.stream_nni&&
+        !options.search.mad_rooting&&options.local_msc!="select";
+    if(supplied("--nni-batching")&&options.search.nni_batching&&!batch_eligible)
         unsupported("--nni-batching on requires FreeRate ML inference with SPR, branch optimization, and ordinary candidate and root scoring");
+    options.search.nni_batching=options.search.nni_batching&&batch_eligible;
     const bool free_rates_supplied=supplied("--free-rate-rates"),free_weights_supplied=supplied("--free-rate-weights");
     if((free_rates_supplied||free_weights_supplied)&&!free_rate) unsupported("FreeRate parameters require +R");
     if(free_rate&&(free_rates_supplied!=free_weights_supplied||(!ml&&!free_rates_supplied)))

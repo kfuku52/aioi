@@ -38,6 +38,8 @@ Usage:
              [--max-evaluations N] [--max-rounds N] [--max-cpu-seconds SECONDS] [--max-wall-seconds SECONDS]
              (explicit evaluation cap up to 1000000000000 on 64-bit builds)
              [--branch-optimization on|off] [--topology-moves nni|spr] [--nni-batching on|off]
+             (NNI batching defaults on for FreeRate ML SPR with branch optimization,
+              ordinary root scoring and no local MSC selection)
              [--mad-branch-newton|--mad-branch-brent]
              [--spr-radius DISTANCE] [--candidate-refinements 8] [--sequence-seed on|off]
              [--root-eta-profile on|off] [--root-support conditional|off]

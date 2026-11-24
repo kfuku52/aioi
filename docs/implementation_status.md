@@ -1,3 +1,7 @@
+## November 24 — NNI batching by default for FreeRate ML SPR
+
+FreeRate ML inference with SPR and branch optimization now uses NNI batching by default. `--nni-batching off` selects the usual SPR scan after single NNI proposals. MAD rooting, local MSC selection and other ineligible searches have batching disabled. The default matched explicit `on` on the integration fixture and reproduced the prior explicit-on tree, branch lengths, model estimates, scores, work and accepted batch sizes in all four OG0000042 controls. The controls used GTR+R4 and LG+R4, each with and without DTL, under fixed evaluation ceilings. All 97 reference-enabled macOS Release CTests passed. [Eligibility, empirical controls and standing audit](validation/streamed-spr-20261124/nni-batching-default.json)
+
 ## November 24 — empirical and 10,000-tip search quality
 
 The four full OG0000042 comparisons of grouped NNI against ordinary search at fixed evaluation ceilings yielded higher objectives and shorter elapsed times. On the 10,000-tip simulation, moving targeted SPR earlier recovered an additional split correction under the DNA evaluation ceiling and lowered the protein joint objective. Six independent IQ-TREE checks of native sequence scores agreed within 0.00005 log units. The original empirical comparison had six completed endpoints out of eight at the recorded snapshot. [Program endpoints, wall comparisons, split distances and independent scoring](validation/streamed-spr-20261124/empirical-and-10k.md)

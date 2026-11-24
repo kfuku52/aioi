@@ -1,3 +1,7 @@
+## November 24 — default NNI batching for FreeRate ML SPR
+
+GeneRax DL, GeneRax DTL, aioi DL, aioi DTL and aioi DTLX each completed 112/112 registered inputs at the existing 60-second end-to-end wall ceiling. Family-mean elapsed seconds were 0.195, 0.202, 0.348, 0.313, 0.846, respectively. All 560 rows matched the previous build on trees, scores, model estimates and counted work. The 336 aioi runs were fresh. The 224 GeneRax runs reuse exact same-host November 24 execution keys with verified file inventories. There were zero missing, partial, failed or timed-out rows. The registered suite uses JC and leaves batching disabled. Four matched-evaluation empirical FreeRate runs test the enabled default. [Run counts, matched outputs and independent audit](validation/streamed-spr-20261124/nni-batching-default.json)
+
 ## November 24 — optional monotonic search deadline
 
 GeneRax DL, GeneRax DTL, aioi DL, aioi DTL and aioi DTLX completed 112/112 registered inputs each under the existing 60-second comparison ceiling. Family-mean elapsed seconds were 0.195, 0.202, 0.357, 0.319, 0.905. All 560 rows matched the prior executable on trees, scores, model estimates and counted work. The 336 aioi rows ran fresh and 224 November 24 GeneRax rows were reused after inventory verification. Missing, partial, failed and timed-out counts were all zero. [Default per-method audit and separately timed field controls](validation/streamed-spr-20261124/wall-budget.json)

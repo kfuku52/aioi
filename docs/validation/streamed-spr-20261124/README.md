@@ -113,7 +113,7 @@ Apple wall times are two-run means with reversed order. All emitted scores were 
 
 ## Grouping improving NNIs before an SPR scan
 
-The opt-in `--nni-batching on` takes improving NNIs from the ordinary single-move scan. It selects disjoint five-node neighborhoods in decreasing objective order and verifies the combined topology on the current full sequence or joint model. If the combined move fails to beat the best preceding proposal, it tries the higher-scoring half and resumes ordinary SPR when necessary. Branch and parameter optimization follow acceptance. The default is off.
+These trials used a build where `--nni-batching on` was opt-in. Batching takes improving NNIs from the ordinary single-move scan. It selects disjoint five-node neighborhoods in decreasing objective order and verifies the combined topology on the current full sequence or joint model. If the combined move fails to beat the best preceding proposal, it tries the higher-scoring half and resumes ordinary SPR when necessary. Branch and parameter optimization follow acceptance. [Current default and opt-out](../../file_formats.md#numerical-search-controls-partial-implementation)
 
 | Orthogroup, gene copies | Model and objective | Evaluation ceiling | Ordinary elapsed s | Grouped elapsed s | Final objective gain |
 |---|---|---:|---:|---:|---:|
@@ -131,6 +131,8 @@ The primary OG contains 1,503 DNA or 501 protein columns. The additional OGs hav
 On these sixteen returned states, independently fixing the exact fitted branch lengths and model in IQ-TREE reproduced the sequence score to within 0.000045 log units. For the primary OG the unrooted RF distance to the naturally completed IQ-TREE tree fell from 730 to 680 for DNA sequence-only, from 726 to 668 for DNA DTL, from 676 to 660 for protein sequence-only and from 682 to 658 for protein DTL. These distances describe agreement with another inferred tree.
 
 All eight smaller pre-existing sequence controls completed naturally in both prototype arms. Four use Gamma and follow the same sequence under the original research guard. The four FreeRate controls also completed with the shipped flag at both settings; final score differences were below 0.001 log units. The full default five-method audit covered 560 rows. On the four-worker, 10,000-tip simulation, 500,000 GTR+R4 evaluations bought zero topology candidates and 481,325 LG+R4 evaluations bought nine. Neither configuration reached the batched NNI scan, and both returned identical models and scores within datatype. [All endpoints, workload, independent fixed scores and standing suite](nni-batching.json)
+
+The later default-enabled build reproduced all four earlier explicit-on OG0000042 runs under the same evaluation ceilings, including output branch lengths and accepted batch sizes. [Default-enabled build and audit](nni-batching-default.json)
 
 ## Four-category partial-likelihood scaling on arm64
 
