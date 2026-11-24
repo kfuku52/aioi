@@ -129,3 +129,16 @@ The primary OG contains 1,503 DNA or 501 protein columns. The additional OGs hav
 On these sixteen returned states, independently fixing the exact fitted branch lengths and model in IQ-TREE reproduced the sequence score to within 0.000045 log units. For the primary OG the unrooted RF distance to the naturally completed IQ-TREE tree fell from 730 to 680 for DNA sequence-only, from 726 to 668 for DNA DTL, from 676 to 660 for protein sequence-only and from 682 to 658 for protein DTL. These distances describe agreement with another inferred tree.
 
 All eight smaller pre-existing sequence controls completed naturally in both prototype arms. Four use Gamma and follow the same sequence under the original research guard. The four FreeRate controls also completed with the shipped flag at both settings; final score differences were below 0.001 log units. The full default five-method audit covered 560 rows. On the four-worker, 10,000-tip simulation, 500,000 GTR+R4 evaluations bought zero topology candidates and 481,325 LG+R4 evaluations bought nine. Neither configuration reached the batched NNI scan, and both returned identical models and scores within datatype. [All endpoints, workload, independent fixed scores and standing suite](nni-batching.json)
+
+## Four-category partial-likelihood scaling on arm64
+
+Each site shares its largest partial across the four rate categories. The CPU backend now finds that maximum two states at a time, scales the row using the same reciprocal as the scalar implementation, and records the log scale. A unit scale avoids extra work. The tested paths cover four DNA states and twenty protein states with double precision, four categories and log scaling. The scalar reference checked signed zeros, all-zero rows, unit rows, padded patterns, multiple magnitudes and cumulative log factors.
+
+| Alignment | Model | SPR scores | Parent mean s | Revised mean s |
+|---|---|---:|---:|---:|
+| 502-copy empirical | GTR+R4 | 4,096 | 5.866 | 4.484 |
+| 502-copy empirical | LG+R4 | 2,048 | 9.728 | 7.633 |
+| 10,000-tip masked simulation | GTR+R4 | 512 | 2.288 | 2.209 |
+| 10,000-tip masked simulation | LG+R4 | 512 | 1.583 | 1.297 |
+
+The one-worker Apple means cover two processes per build in reversed order. The table times the streamed BEAGLE scoring benchmark. Full 10,000-tip inference also uses a separate native pruning backend. GNU arm64 independently reproduced all 1,024 empirical scores for both datatypes. A full-length OG0000042 GTR+R4/DTL inference at 200,000 evaluations and 142,264 topology candidates took 258.23 s with the previous build and 182.53 s with the revised one. That is a single matched pair on the shared Apple host. Its verified score, model, tree and counted work agreed exactly. [Per-run elapsed time, CPU, RSS, independent checks and five-method suite](arm-log-scaling.json)

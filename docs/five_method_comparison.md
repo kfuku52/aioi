@@ -1,3 +1,7 @@
+## November 24 — four-category log scaling
+
+GeneRax DL, GeneRax DTL, aioi DL, aioi DTL and aioi DTLX each completed 112/112 cases under the 60-second wall ceiling. The respective family-mean elapsed seconds were 0.195, 0.202, 0.352, 0.336, 0.807. All 560 verified inventories matched the parent on scores, estimates, topology and counted work. The 336 aioi rows ran fresh and the 224 GeneRax rows reused verified November 24 results on the same machine. There were no missing, partial, failed or timed-out cases. [Accuracy metrics, per-build measurements and audit](validation/streamed-spr-20261124/arm-log-scaling.json)
+
 ## November 24 — executable with optional grouped NNI moves
 
 Under the default search with a 60-second wall ceiling, GeneRax DL, GeneRax DTL, aioi DL, aioi DTL and aioi DTLX each completed 112/112 inputs. Family-mean elapsed seconds were 0.195, 0.202, 0.340, 0.305, 0.781, respectively. All 560 rows matched the previous executable on tree, scores, estimates and counted work, with 336 fresh aioi runs and 224 verified same-host November 24 GeneRax runs. There were no missing, partial, failed or timed-out rows. Separate opt-in controls covered empirical sequence-only and DTL objectives. [Standing audit and experimental arm results](validation/streamed-spr-20261124/nni-batching.json)

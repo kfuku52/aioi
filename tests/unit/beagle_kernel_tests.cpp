@@ -20,12 +20,56 @@ void reference(double* out,const double* p1,const double* m1,const double* p2,co
   out[v+i]=(a1+b1)*(a2+b2);
  }
 }
+#if defined(__aarch64__) && defined(__ARM_NEON)
+#include "beagle_arm64_partials.hpp"
+
+template<int States>
+void check_log_scaling() {
+    constexpr int patterns=11, padded=13;
+    const int stride=padded*States;
+    std::vector<double> input(4*stride,-4);
+    for(int category=0;category<4;++category) for(int site=0;site<patterns;++site) {
+        for(int state=0;state<States;++state) {
+            const int exponent=(37*site+19*category+state)%220-170;
+            double value=std::ldexp(1.+(state+site)/64.,exponent);
+            if(site==0) value=0;
+            if(site==1) value=1;
+            if(site==2) value=state%2?0.:-0.;
+            input[category*stride+site*States+state]=value;
+        }
+    }
+    for(bool cumulative:{false,true}) {
+        auto expected=input,actual=input;
+        std::vector<double> scales(padded,-9),sums(padded,1.25),want_scales=scales,want_sums=sums;
+        for(int site=0;site<patterns;++site) {
+            double maximum=0;
+            for(int category=0;category<4;++category) for(int state=0;state<States;++state)
+                maximum=std::max(maximum,input[category*stride+site*States+state]);
+            if(maximum==0) maximum=1;
+            const double inverse=1./maximum;
+            for(int category=0;category<4;++category) for(int state=0;state<States;++state)
+                expected[category*stride+site*States+state]*=inverse;
+            want_scales[site]=std::log(maximum);
+            if(cumulative) want_sums[site]+=want_scales[site];
+        }
+        aioi_beagle::scale_four_categories<States>(actual.data(),scales.data(),
+            cumulative?sums.data():nullptr,patterns,padded);
+        auto same=[](const auto& a,const auto& b){return std::memcmp(a.data(),b.data(),a.size()*sizeof(double))==0;};
+        if(!same(actual,expected)||!same(scales,want_scales)||!same(sums,want_sums))
+            throw std::runtime_error("Four-category log scaling differs from the ordered scalar reference");
+    }
+}
+#endif
 int main(int argc,char** argv){
  std::uint64_t checks=0,mismatches=0;bool vector_seen=false;bool require_vector=argc>1&&std::string(argv[1])=="--require-vector";
 #if AIOI_TEST_AVX20_ENABLED && (defined(__x86_64__) || defined(_M_X64)) && (defined(__GNUC__) || defined(__clang__))
  __builtin_cpu_init();require_vector|=__builtin_cpu_supports("avx");
 #endif
- try{for(bool vector:{false,true})for(int patterns:{1,17,119,256})for(int cats:{1,5,9}){
+ try{
+#if defined(__aarch64__) && defined(__ARM_NEON)
+    check_log_scaling<4>();check_log_scaling<20>();
+#endif
+for(bool vector:{false,true})for(int patterns:{1,17,119,256})for(int cats:{1,5,9}){
   const long flags=BEAGLE_FLAG_PROCESSOR_CPU|BEAGLE_FLAG_PRECISION_DOUBLE|BEAGLE_FLAG_THREADING_NONE|BEAGLE_FLAG_SCALING_MANUAL|BEAGLE_FLAG_SCALERS_LOG|(vector?BEAGLE_FLAG_VECTOR_AVX:BEAGLE_FLAG_VECTOR_NONE);
   BeagleInstanceDetails details{};int instance=beagleCreateInstance(2,3,0,20,patterns,1,2,cats,1,nullptr,0,flags,flags,&details);
   if(instance<0&&vector){if(require_vector)throw std::runtime_error("Required vector resource unavailable");continue;}check(instance);

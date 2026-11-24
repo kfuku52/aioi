@@ -2,6 +2,7 @@
 #pragma once
 #include <arm_neon.h>
 #include <cstddef>
+#include <cmath>
 
 namespace aioi_beagle {
 
@@ -72,6 +73,41 @@ inline bool protein_states(double* dest, const int* states, const double* partia
 }
 
 inline bool protein_states(float*, const int*, const float*, const float*, const float*, int) {
+    return false;
+}
+
+template<int States>
+inline bool scale_four_categories(double* partials, double* scales, double* cumulative,
+                                  int patterns, int padded_patterns) {
+    const auto stride = static_cast<std::size_t>(padded_patterns) * States;
+    for (int site = 0; site < patterns; ++site) {
+        double* first = partials + static_cast<std::size_t>(site) * States;
+        auto maxima = vdupq_n_f64(0);
+        for (int category = 0; category < 4; ++category) {
+            const double* row = first + category * stride;
+            for (int state = 0; state < States; state += 2)
+                maxima = vmaxnmq_f64(maxima, vld1q_f64(row + state));
+        }
+        double maximum = vmaxnmvq_f64(maxima);
+        if (maximum == 0) maximum = 1;
+        double log_maximum = 0;
+        if (maximum != 1) {
+            const auto reciprocal = vdupq_n_f64(1.0 / maximum);
+            for (int category = 0; category < 4; ++category) {
+                double* row = first + category * stride;
+                for (int state = 0; state < States; state += 2)
+                    vst1q_f64(row + state, vmulq_f64(vld1q_f64(row + state), reciprocal));
+            }
+            log_maximum = std::log(maximum);
+        }
+        scales[site] = log_maximum;
+        if (cumulative) cumulative[site] += log_maximum;
+    }
+    return true;
+}
+
+template<int States>
+inline bool scale_four_categories(float*, float*, float*, int, int) {
     return false;
 }
 }

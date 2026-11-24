@@ -268,6 +268,33 @@ string(REPLACE "gAutoScaleBuffers = (signed short**) malloc(sizeof(signed short*
 set(cpu_source "${aioi_creation_prefix}${aioi_creation_body}${aioi_creation_suffix}")
 
 file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/beagle-overlay/libhmsbeagle/CPU")
+function(aioi_add_log_scaling source_name class_name states)
+    set(body "${${source_name}}")
+    string(FIND "${body}" "void ${class_name}<BEAGLE_CPU_GENERIC>::rescalePartials(" start)
+    if(start LESS 0)
+        message(FATAL_ERROR "Audited BEAGLE ${class_name} scaling method changed")
+    endif()
+    string(SUBSTRING "${body}" ${start} -1 method)
+    string(FIND "${method}" "{" brace)
+    math(EXPR split "${start}+${brace}+1")
+    string(SUBSTRING "${body}" 0 ${split} prefix)
+    string(SUBSTRING "${body}" ${split} -1 suffix)
+    set(${source_name} "${prefix}
+#if defined(AIOI_BEAGLE_ARM64_PARTIALS) && defined(__aarch64__) && defined(__ARM_NEON)
+    if (kStateCount == ${states} && P_PAD == 0 && kCategoryCount == 4 && (kFlags & BEAGLE_FLAG_SCALERS_LOG) &&
+        aioi_beagle::scale_four_categories<${states}>(destP, scaleFactors, cumulativeScaleFactors,
+                                                    kPatternCount, kPaddedPatternCount)) return;
+#endif
+${suffix}" PARENT_SCOPE)
+endfunction()
+aioi_add_log_scaling(cpu_source BeagleCPUImpl 20)
+file(SHA256 "${beagle_src}/CPU/BeagleCPU4StateImpl.hpp" aioi_cpu4_hash)
+if(NOT aioi_cpu4_hash STREQUAL "85f67b8ef6c136d43b78f021e5f11e417a19fc5bb5df38efbcd03d8f5ed074fb")
+    message(FATAL_ERROR "BEAGLE four-state kernel differs from audited commit")
+endif()
+file(READ "${beagle_src}/CPU/BeagleCPU4StateImpl.hpp" cpu4_source)
+aioi_add_log_scaling(cpu4_source BeagleCPU4StateImpl 4)
+file(CONFIGURE OUTPUT "${CMAKE_BINARY_DIR}/beagle-overlay/libhmsbeagle/CPU/BeagleCPU4StateImpl.hpp" CONTENT "${cpu4_source}" @ONLY)
 file(CONFIGURE OUTPUT "${CMAKE_BINARY_DIR}/beagle-overlay/libhmsbeagle/CPU/BeagleCPUImpl.hpp" CONTENT "${cpu_source}" @ONLY)
 add_library(aioi_beagle SHARED
     "${CMAKE_BINARY_DIR}/beagle-overlay/beagle.cpp"
@@ -318,6 +345,7 @@ endif()
 # Explicitly invalidate the CPU object when the generated header changes.
 set_property(SOURCE "${CMAKE_BINARY_DIR}/beagle-overlay/BeagleCPUPlugin.cpp" APPEND PROPERTY OBJECT_DEPENDS
     "${CMAKE_BINARY_DIR}/beagle-overlay/libhmsbeagle/CPU/BeagleCPUImpl.hpp"
+    "${CMAKE_BINARY_DIR}/beagle-overlay/libhmsbeagle/CPU/BeagleCPU4StateImpl.hpp"
     "${CMAKE_BINARY_DIR}/beagle-overlay/libhmsbeagle/CPU/BeagleCPUPlugin.h")
 if(CMAKE_CXX_COMPILER_LAUNCHER MATCHES "(^|/)ccache$")
     # A direct-mode manifest from before this include overlay existed can still

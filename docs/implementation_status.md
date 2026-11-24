@@ -1,3 +1,7 @@
+## November 24 — four-category pruning scale factors
+
+The arm64 BEAGLE kernel now vectorizes four-category log scaling. The full-alignment 502-copy GTR+R4/DTL run at 200,000 evaluations returned the same tree, fitted model, objective and work counts in 182.53 s versus 258.23 s in one matched pair. Reversed-order empirical and simulated scoring prefixes retained every score bit-for-bit on Apple arm64, and the two empirical GNU arm64 controls also matched. The reference-enabled macOS build passed 97/97 CTests. [Prefix distributions and full-command evidence](validation/streamed-spr-20261124/README.md#four-category-partial-likelihood-scaling-on-arm64)
+
 ## November 24 — optional grouped NNI search for FreeRate ML
 
 Under finite evaluation ceilings, grouped NNI proposals improved the full objective across eight paired comparisons on 493–505 empirical copies. IQ-TREE independently reproduced all 16 returned sequence scores to within 0.000045 log units. The unchanged default passed the 560-row standing suite and all 97 CTests. Use `--nni-batching on` to enable the experimental search. The small FreeRate controls completed naturally at both settings; the empirical comparisons in the table have fixed ceilings. [Coverage, timing and topology agreement](validation/streamed-spr-20261124/README.md#grouping-improving-nnis-before-an-spr-scan)
