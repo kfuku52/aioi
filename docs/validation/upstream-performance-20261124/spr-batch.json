@@ -130,8 +130,12 @@
       "cpu_seconds": 106.13101999999999,
       "memory_bytes": 865632256,
       "state": "scored",
-      "first_topology": null,
-      "trace_moves": 0,
+      "first_topology": {
+        "seconds": 36.585406625,
+        "action": "spr-batch",
+        "objective": -158293.51789082828
+      },
+      "trace_moves": 4,
       "milestones": {
         "initial": [
           {
@@ -258,8 +262,12 @@
       "cpu_seconds": 106.305167,
       "memory_bytes": 1289945088,
       "state": "scored",
-      "first_topology": null,
-      "trace_moves": 0,
+      "first_topology": {
+        "seconds": 98.598254416,
+        "action": "spr-batch",
+        "objective": -81952.53061758885
+      },
+      "trace_moves": 1,
       "milestones": {
         "initial": [
           {
@@ -427,8 +435,12 @@
       "cpu_seconds": 94.279716,
       "memory_bytes": 883458048,
       "state": "scored",
-      "first_topology": null,
-      "trace_moves": 0,
+      "first_topology": {
+        "seconds": 51.679235291,
+        "action": "spr-batch",
+        "objective": -158293.51789082828
+      },
+      "trace_moves": 3,
       "milestones": {
         "initial": [
           {
@@ -732,8 +744,12 @@
       "cpu_seconds": 105.01978199999999,
       "memory_bytes": 1251540992,
       "state": "scored",
-      "first_topology": null,
-      "trace_moves": 0,
+      "first_topology": {
+        "seconds": 106.48107425,
+        "action": "spr-batch",
+        "objective": -81952.53061758885
+      },
+      "trace_moves": 1,
       "milestones": {
         "initial": [
           {

@@ -183,7 +183,7 @@ def run(binary, inputs, directory, datatype, leaves, species, seconds, args, bas
         for point in (15, 30, 60, 90, 120, 180, 300, 600)
     }
     row["first_topology_move"] = first_snapshot(s for s in primary if s.get("event") == "update"
-                                               and s.get("action") in ("nni", "spr"))
+                                               and s.get("action") in ("nni", "nni-batch", "spr", "spr-batch"))
     if baseline is not None:
         target = baseline_crossing(primary, baseline)
         target["first_wall_reach"] = None
