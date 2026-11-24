@@ -997,13 +997,14 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
     TimingScope timing(TimingPhase::reconciliation_evaluate);
     if(!(eta>=0&&eta<=1&&std::isfinite(eta))) invalid("X1 eta must be in [0,1]");
     if(tree.unrooted) unsupported("Undated reconciliation currently requires an explicitly rooted binary gene tree");
-    if(!impl_->use_lru&&impl_->n>=63&&tree.nodes.size()>=127) {
+    const bool large_family=impl_->n>=31&&tree.nodes.size()>=127;
+    if(!impl_->use_lru&&large_family) {
         // The first large-tree call has no retained entries. If this backend
         // previously evaluated a small tree, discard its untracked cache once.
         impl_->compact_cache.clear();impl_->compact_raw.clear();impl_->cache_stats.bytes=0;impl_->use_lru=true;
     }
     const auto inside_limits=InsideCacheBudget::current();impl_->constrain_cache(inside_limits);
-    const bool lazy=impl_->optimized_solve==OptimizedSolve::tree_elimination&&impl_->n>=63&&tree.nodes.size()>=127;
+    const bool lazy=impl_->optimized_solve==OptimizedSolve::tree_elimination&&large_family;
     const auto owner=view?view->owner_.lock():std::shared_ptr<const detail::CandidateEpoch>{};
     const bool same_producer=owner&&impl_->prepared_owner.lock()==owner;
     const bool consecutive=same_producer&&(view->revision_==impl_->prepared_revision||view->revision_==impl_->prepared_revision+1);

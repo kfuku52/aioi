@@ -1,0 +1,291 @@
+{
+  "binary_sha256": "687767c2be7a4529546f3195c02668a8b1f9d674c06d5e18b8ef64688f67e0d0",
+  "prefix_proposals": 2048,
+  "rates_D_T_L": [
+    [
+      0.1,
+      0.1,
+      0.2
+    ],
+    [
+      0.15,
+      0.1,
+      0.4
+    ]
+  ],
+  "apple_prefix": [
+    {
+      "rate": "0",
+      "eta": "0",
+      "arm": "tile-build",
+      "wall_s": 0.243605541,
+      "max_score_diff": 0.0
+    },
+    {
+      "rate": "0",
+      "eta": "0",
+      "arm": "frontier",
+      "wall_s": 0.115482917,
+      "max_score_diff": 0.0
+    },
+    {
+      "rate": "0",
+      "eta": "0",
+      "arm": "frontier",
+      "wall_s": 0.108242,
+      "max_score_diff": 0.0
+    },
+    {
+      "rate": "0",
+      "eta": "0",
+      "arm": "tile-build",
+      "wall_s": 0.223973833,
+      "max_score_diff": 0.0
+    },
+    {
+      "rate": "0",
+      "eta": ".3",
+      "arm": "tile-build",
+      "wall_s": 0.930136375,
+      "max_score_diff": 0.0
+    },
+    {
+      "rate": "0",
+      "eta": ".3",
+      "arm": "frontier",
+      "wall_s": 0.558542875,
+      "max_score_diff": 0.0
+    },
+    {
+      "rate": "0",
+      "eta": ".3",
+      "arm": "frontier",
+      "wall_s": 0.620372208,
+      "max_score_diff": 0.0
+    },
+    {
+      "rate": "0",
+      "eta": ".3",
+      "arm": "tile-build",
+      "wall_s": 0.940650125,
+      "max_score_diff": 0.0
+    },
+    {
+      "rate": "1",
+      "eta": "0",
+      "arm": "tile-build",
+      "wall_s": 0.215574833,
+      "max_score_diff": 0.0
+    },
+    {
+      "rate": "1",
+      "eta": "0",
+      "arm": "frontier",
+      "wall_s": 0.096084958,
+      "max_score_diff": 0.0
+    },
+    {
+      "rate": "1",
+      "eta": "0",
+      "arm": "frontier",
+      "wall_s": 0.106781458,
+      "max_score_diff": 0.0
+    },
+    {
+      "rate": "1",
+      "eta": "0",
+      "arm": "tile-build",
+      "wall_s": 0.21105825,
+      "max_score_diff": 0.0
+    },
+    {
+      "rate": "1",
+      "eta": ".3",
+      "arm": "tile-build",
+      "wall_s": 0.985551458,
+      "max_score_diff": 0.0
+    },
+    {
+      "rate": "1",
+      "eta": ".3",
+      "arm": "frontier",
+      "wall_s": 0.586520958,
+      "max_score_diff": 9.094947017729282e-13
+    },
+    {
+      "rate": "1",
+      "eta": ".3",
+      "arm": "frontier",
+      "wall_s": 0.58901725,
+      "max_score_diff": 9.094947017729282e-13
+    },
+    {
+      "rate": "1",
+      "eta": ".3",
+      "arm": "tile-build",
+      "wall_s": 0.927804083,
+      "max_score_diff": 0.0
+    }
+  ],
+  "whole_work": [
+    {
+      "case": "dna-aioi-dtl",
+      "rep": 1,
+      "before_s": 267.2984269169974,
+      "after_s": 219.86693795898464,
+      "cpu_before": 251.121513,
+      "cpu_after": 214.638834,
+      "rf": 0,
+      "max_edge_diff": 0.0,
+      "score_delta": {
+        "objective_value": 0.0,
+        "log_sequence": 0.0,
+        "log_reconciliation": 0.0
+      },
+      "evaluated": [
+        200000,
+        200000
+      ],
+      "topology_candidates": [
+        142264,
+        142264
+      ],
+      "accepted": [
+        1,
+        1
+      ],
+      "status": [
+        "max-evaluations",
+        "max-evaluations"
+      ],
+      "fresh": [
+        1,
+        1
+      ]
+    }
+  ],
+  "standing": {
+    "parent": "tile",
+    "verified": {
+      "status": "verified",
+      "checks": {
+        "complete_cache_inventories": 560,
+        "exact_process_peak_rss": 560,
+        "command_contracts": 560,
+        "generax_model_rate_contract": 224,
+        "independent_RF": 1120,
+        "native_schema_budget_trace": 336,
+        "independent_family_means": 5
+      },
+      "rows": 560,
+      "datasets": 112,
+      "statuses": {
+        "success": 560
+      },
+      "reused": 224,
+      "protocol_sha256": "01bb5cde7e4ce697be5f20c15b1b2de08ba5ef1fcf12635e565950ad22aa3fbe"
+    },
+    "exact_rows": 560,
+    "compared_rows": 560,
+    "max_numeric_differences": {},
+    "other_changed_fields": [],
+    "geneRax_reuse_session": "2026-11-24 from the first arm64 kernel, same host and timing epoch",
+    "method_family_means": [
+      {
+        "method": "GeneRax_DL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 112,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.1299934012066365,
+        "quartet_error": 0.06276176244635998,
+        "root_correct": 0.51875,
+        "wall_seconds": 0.19471816593650146,
+        "process_peak_rss_bytes": 11803648,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.1299934012066365
+      },
+      {
+        "method": "GeneRax_DTL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 112,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.09807079562594269,
+        "quartet_error": 0.0466387189307081,
+        "root_correct": 0.525,
+        "wall_seconds": 0.20171163362720107,
+        "process_peak_rss_bytes": 11851878.4,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.09807079562594269
+      },
+      {
+        "method": "aioi_DL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.1335510935143288,
+        "quartet_error": 0.06667175091420448,
+        "root_correct": 0.51875,
+        "wall_seconds": 0.37119733102845204,
+        "process_peak_rss_bytes": 7235993.6,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.1335510935143288
+      },
+      {
+        "method": "aioi_DTL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.10457720588235295,
+        "quartet_error": 0.050984578609385114,
+        "root_correct": 0.525,
+        "wall_seconds": 0.34248694633570265,
+        "process_peak_rss_bytes": 7285964.8,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.10457720588235295
+      },
+      {
+        "method": "aioi_DTLX",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.08661434766214178,
+        "quartet_error": 0.042575181955986904,
+        "root_correct": 0.51875,
+        "wall_seconds": 0.8337027060097171,
+        "process_peak_rss_bytes": 9390182.4,
+        "eta_absolute_error": 0.17163938692500283,
+        "complete_only_rf": 0.08661434766214178
+      }
+    ]
+  }
+}

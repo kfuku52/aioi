@@ -1,3 +1,7 @@
+## November 24 — reconciliation cache for medium species trees with large gene families
+
+On an empirical family with 502 copies in 24 species, retaining unchanged reconciliation subtrees halved DTL proposal time and reduced DTLX proposal time by about 37–39%. Maximum log likelihood difference was 9.1e-13. At 200,000 evaluations the first full GTR+R4 joint command used 219.87 seconds versus 267.30 seconds with identical verified scores, branches and topology. All 97 release tests passed, including an expanded candidate regression for 15, 16 and 24 species. [Measurements and cache scope](validation/streamed-spr-20261124/README.md#updating-only-changed-reconciliation-subtrees)
+
 ## November 24 — eight-pattern protein partials on arm64
 
 Sharing matrix loads across eight site patterns reduced empirical LG+R4 proposal-scoring wall time by a further factor of 1.78 on Apple and 1.50 on GNU AArch64, with identical candidate scores. The Apple Release build passed 97/97 CTests, and the GNU kernel passed the independent arithmetic regression. At a 70,000-evaluation ceiling the first whole-command pair was 1.14× faster. [Workloads, raw measurements and limitations](validation/streamed-spr-20261124/README.md#sharing-protein-matrices-across-patterns)

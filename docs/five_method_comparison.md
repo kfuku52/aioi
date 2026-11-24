@@ -1,3 +1,7 @@
+## November 24 — cached reconciliation subtrees for medium species trees
+
+Under the 60-second wall ceiling, GeneRax DL, GeneRax DTL, aioi DL, aioi DTL and aioi DTLX each succeeded on 112/112 cases. Family-mean elapsed seconds were 0.195, 0.202, 0.371, 0.342, 0.834, respectively. All 560 inventories were verified, including 336 newly measured aioi runs and 224 same-host GeneRax runs reused from November 24. All scientific fields and work counts matched the parent build. There were zero partial, failed, timed-out or missing cases. [Status, per-method accuracy and audit](validation/streamed-spr-20261124/medium-family-frontier.json)
+
 ## November 24 — eight-pattern protein partials
 
 GeneRax DL, GeneRax DTL, aioi DL, aioi DTL and aioi DTLX each succeeded on 112/112 default JC inputs with a 60-second wall ceiling. Family-mean elapsed seconds were 0.195, 0.202, 0.371, 0.335, 0.873, respectively. All 560 output inventories passed. Trees, model coefficients, scores and work counts matched the preceding build. All 336 native runs were fresh. The 224 GeneRax timings were reused from the same-day, same-host arm64 kernel suite. Zero rows were partial, failed, timed out or missing. [Per-method scores and recorded scope](validation/streamed-spr-20261124/protein-tiles.json)

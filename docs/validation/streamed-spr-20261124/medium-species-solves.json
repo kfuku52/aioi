@@ -283,12 +283,82 @@
       ]
     },
     {
+      "case": "aa-aioi-dtl",
+      "rep": 2,
+      "before_s": 330.49473566701636,
+      "after_s": 384.94328641699394,
+      "cpu_before": 313.15124499999996,
+      "cpu_after": 310.103779,
+      "rf": 0,
+      "max_edge_diff": 0.0,
+      "score_delta": {
+        "objective_value": 0.0,
+        "log_sequence": 0.0,
+        "log_reconciliation": 0.0
+      },
+      "evaluated": [
+        70000,
+        70000
+      ],
+      "topology_candidates": [
+        25027,
+        25027
+      ],
+      "accepted": [
+        1,
+        1
+      ],
+      "status": [
+        "max-evaluations",
+        "max-evaluations"
+      ],
+      "fresh": [
+        1,
+        1
+      ]
+    },
+    {
       "case": "dna-aioi-dtl",
       "rep": 1,
       "before_s": 222.74698162503773,
       "after_s": 218.39062308403663,
       "cpu_before": 210.250644,
       "cpu_after": 211.778846,
+      "rf": 0,
+      "max_edge_diff": 0.0,
+      "score_delta": {
+        "objective_value": 0.0,
+        "log_sequence": 0.0,
+        "log_reconciliation": 0.0
+      },
+      "evaluated": [
+        200000,
+        200000
+      ],
+      "topology_candidates": [
+        142264,
+        142264
+      ],
+      "accepted": [
+        1,
+        1
+      ],
+      "status": [
+        "max-evaluations",
+        "max-evaluations"
+      ],
+      "fresh": [
+        1,
+        1
+      ]
+    },
+    {
+      "case": "dna-aioi-dtl",
+      "rep": 2,
+      "before_s": 280.6563675419893,
+      "after_s": 301.4704729579971,
+      "cpu_before": 267.132251,
+      "cpu_after": 233.592116,
       "rf": 0,
       "max_edge_diff": 0.0,
       "score_delta": {

@@ -51,6 +51,17 @@ int main() {try {
         expect(a&&b,"Invalid late tip accepted");compare(fast,checked,roots.view(),.3);
         auto generation=fast.with_parameters({.03,0,.2}),other=checked.with_parameters({.03,0,.2});compare(*generation,*other,roots.view(),.3);
     }
+    // At the medium-species boundary, exercise the dependency frontier with
+    // a full cold cache, subsequent SPR views, a skipped revision and X1.
+    for(unsigned count:{15U,16U,24U}) {
+        const auto smaller=parse_newick(balanced(0,count)+";",true);
+        auto map=mapping;
+        for(unsigned i=0;i<64;++i) map["g"+std::to_string(i)]="g"+std::to_string(i%count);
+        UndatedDtl fast(smaller,quality,map,{.02,.01,.3}),checked(smaller,quality,map,{.02,.01,.3});
+        UndatedDtl oracle(smaller,quality,map,{.02,.01,.3},"uniform",true,false);
+        SprCandidates stream(gene,3);
+        scan(stream,fast,checked,oracle);
+    }
     {
         RootCandidates original(gene);expect(original.next(),"No root for copy/move");const auto view=original.view();
         auto copy=original;expect(copy.next(),"Copy lost state");expect(&view.tree()==&original.tree(),"Copy invalidated source view");
