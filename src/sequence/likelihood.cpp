@@ -1953,10 +1953,82 @@ double edge_decay(double eigenvalue,double length,double rate) {
     return std::exp(exponent_per_rate*rate);
 }
 }
+#if AIOI_APPLE_ARM64_CLANG21_RELEASE
+namespace {
+// Maintain independent ordered state and category sums for each lane.
+template<bool Derivatives>
+bool edge_pattern_packets(const EdgeLikelihood& edge, double length,
+                          std::array<double,3>& result) {
+    constexpr unsigned States=4;
+    const auto& model=edge.substitution;
+    if(model.states!=States || model.rates.size()!=4 || model.weights.size()!=4 ||
+       edge.pattern_weights.size()<32 ||
+       edge.mixture_centers.size()!=edge.pattern_weights.size() ||
+       edge.category_scales.size()!=4*edge.pattern_weights.size())
+        return false;
+    std::array<double,4*States> decay, slope;
+    for(unsigned c=0;c<4;++c) {
+        if(!(model.rates[c]*length>short_transition_distance) || model.weights[c]<=0) return false;
+        for(unsigned s=0;s<States;++s) {
+            decay[c*States+s]=edge_decay(model.eigenvalues[s],length,model.rates[c]);
+            slope[c*States+s]=model.eigenvalues[s]*model.rates[c];
+        }
+    }
+    constexpr std::size_t stride=4*States;
+    for(std::size_t site=0;site<edge.pattern_weights.size();site+=2) {
+        const auto other=std::min(site+1,edge.pattern_weights.size()-1);
+        const auto* a=edge.coefficients.data()+site*stride;
+        const auto* b=edge.coefficients.data()+other*stride;
+        std::array<double,2> mixture{}, d1{}, d2{};
+        for(unsigned c=0;c<4;++c) {
+            std::array<double,2> prob{}, first{}, second{};
+            for(unsigned s=0;s<States;++s) {
+                const unsigned offset=c*States+s;
+                const std::array<double,2> coeff{a[offset],b[offset]};
+                for(unsigned lane=0;lane<2;++lane) {
+                    if constexpr(Derivatives) {
+                        const auto value=coeff[lane]*decay[offset], lambda=slope[offset];
+                        prob[lane]+=value;
+                        first[lane]+=value*lambda;
+                        second[lane]+=value*lambda*lambda;
+                    } else prob[lane]+=coeff[lane]*decay[offset];
+                }
+            }
+            const std::array<double,2> w{edge.category_scales[site*4+c],edge.category_scales[other*4+c]};
+            for(unsigned lane=0;lane<2;++lane) {
+                if(!(prob[lane]>=1e-9)) return false;
+                mixture[lane]+=w[lane]*prob[lane];
+                if constexpr(Derivatives) {
+                    d1[lane]+=w[lane]*first[lane];
+                    d2[lane]+=w[lane]*second[lane];
+                }
+            }
+        }
+        for(std::size_t k=site;k<=other;++k) {
+            const auto lane=k-site;
+            const auto total=mixture[lane];
+            const auto center=edge.mixture_centers[k];
+            if(!(total>1e-200) || !std::isfinite(center)) return false;
+            result[0]+=edge.pattern_weights[k]*(std::log(total)+center);
+            if constexpr(Derivatives) {
+                const auto d=d1[lane]/total, curvature=d2[lane]/total-d*d;
+                result[1]+=edge.pattern_weights[k]*d;
+                result[2]+=edge.pattern_weights[k]*curvature;
+            }
+        }
+    }
+    return true;
+}
+}
+#endif
 double EdgeLikelihood::evaluate(double length) const {
     MemoryBudget::poll();
     TimingScope timing(TimingPhase::edge_evaluate);
     if(!(length>=0&&std::isfinite(length))) invalid("Edge length must be finite and nonnegative");
+#if AIOI_APPLE_ARM64_CLANG21_RELEASE
+    std::array<double,3> packet{};
+    if(edge_pattern_packets<false>(*this,length,packet)) return packet[0];
+#endif
     const auto& s=substitution;const auto n=s.states;const auto categories=s.rates.size();std::vector<double> decay(categories*n);
     for(std::size_t cat=0;cat<categories;++cat) for(unsigned k=0;k<n;++k) decay[cat*n+k]=edge_decay(s.eigenvalues[k],length,s.rates[cat]);
     std::vector<std::vector<double>> fallback(categories);double result=0;
@@ -2011,6 +2083,10 @@ std::array<double,3> EdgeLikelihood::derivatives(double length) const {
     MemoryBudget::poll();
     TimingScope timing(TimingPhase::edge_derivatives);
     if(!(length>=0&&std::isfinite(length))) invalid("Edge length must be finite and nonnegative");
+#if AIOI_APPLE_ARM64_CLANG21_RELEASE
+    std::array<double,3> packet{};
+    if(edge_pattern_packets<true>(*this,length,packet)) return packet;
+#endif
     const auto& s=substitution;const auto n=s.states;const auto cats=s.rates.size();std::vector<double> decay(cats*n);
     for(std::size_t cat=0;cat<cats;++cat) for(unsigned k=0;k<n;++k) decay[cat*n+k]=edge_decay(s.eigenvalues[k],length,s.rates[cat]);
     std::vector<std::vector<double>> matrix(cats),first(cats),second(cats);std::array<double,3> result{};

@@ -1,3 +1,7 @@
+## November 24 — paired four-category DNA branch calculations
+
+GeneRax DL, GeneRax DTL, aioi DL, aioi DTL and aioi DTLX each completed 112/112 registered inputs at a common 60-second ceiling. Their family-mean elapsed times were 0.195, 0.202, 0.354, 0.316, 0.824 seconds. All 560 rows matched the previous binary in trees, scores, model estimates and counted work. The 336 aioi results ran fresh. The 224 GeneRax rows reused exact keys and verified inventories from the same host on November 24. Missing, failed, partial and timed-out counts were all zero. The four-category GTR+R4 controls are recorded separately in the same receipt. [Standing audit and model-specific measurements](validation/upstream-performance-20261124/branch-packets.json)
+
 ## November 24 — optional staged SPR search
 
 GeneRax DL, GeneRax DTL, aioi DL, aioi DTL and aioi DTLX each completed 112/112 registered JC inputs at the existing 60-second ceiling. Family-mean elapsed seconds were 0.195, 0.202, 0.341, 0.313, 0.800, respectively. Trees, scores, estimates and work matched the preceding comparison in all 560 rows. The 336 aioi rows were fresh and the 224 same-host November 24 GeneRax timings had exact keys and verified file inventories. There were no missing, failed, partial or timeout rows. The opt-in search was tested separately on full GTR+R4 and LG+R4 empirical alignments. [Audit and empirical controls](validation/upstream-performance-20261124/staged-spr.json)
