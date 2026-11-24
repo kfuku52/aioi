@@ -178,6 +178,11 @@ string(REPLACE "        for (int k = startPattern; k < endPattern; k++) {" [=[  
             }
             continue;
         }
+#if defined(AIOI_BEAGLE_ARM64_PARTIALS) && defined(__aarch64__) && defined(__ARM_NEON)
+        if (kStateCount == 20 && T_PAD == 1 && P_PAD == 0 && destP != partials1 && destP != partials2 &&
+            aioi_beagle::protein_partials(destPtr, partials1Ptr, partials2Ptr, matrices1 + matrixOffset,
+                                         matrices2 + matrixOffset, endPattern - startPattern)) continue;
+#endif
         for (int k = startPattern; k < endPattern; k++) {]=] aioi_pp_body "${aioi_pp_body}")
 set(cpu_source "${aioi_pp_prefix}${aioi_pp_body}${aioi_pp_suffix}")
 # Return failures in assertion-enabled builds too. Preserve other assertions.
@@ -249,6 +254,7 @@ add_library(aioi_beagle SHARED
 option(AIOI_ENABLE_CPU_SIMD "Enable runtime guarded 20-state CPU SIMD" ON)
 set(aioi_beagle_avx20 OFF)
 file(READ "${beagle_src}/CPU/BeagleCPUPlugin.cpp" cpu_plugin_source)
+string(PREPEND cpu_plugin_source "#if defined(AIOI_BEAGLE_ARM64_PARTIALS) && defined(__aarch64__) && defined(__ARM_NEON)\n#include \"beagle_arm64_partials.hpp\"\n#endif\n")
 # Match the CPU factory declaration and definition to its loader function type.
 file(SHA256 "${beagle_src}/CPU/BeagleCPUPlugin.h" aioi_cpu_plugin_header_hash)
 if(NOT aioi_cpu_plugin_header_hash STREQUAL "90400024a15200142b892c5af13c460076b5207bd579e64bb308e9b07af0b0de")
@@ -279,6 +285,10 @@ if(AIOI_ENABLE_CPU_SIMD AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64|amd64
 endif()
 file(CONFIGURE OUTPUT "${CMAKE_BINARY_DIR}/beagle-overlay/BeagleCPUPlugin.cpp" CONTENT "${cpu_plugin_source}" @ONLY)
 add_library(aioi_beagle_cpu SHARED "${CMAKE_BINARY_DIR}/beagle-overlay/BeagleCPUPlugin.cpp")
+if(AIOI_ENABLE_CPU_SIMD AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(aarch64|arm64|ARM64)$")
+    target_compile_definitions(aioi_beagle_cpu PRIVATE AIOI_BEAGLE_ARM64_PARTIALS=1)
+    target_include_directories(aioi_beagle_cpu PRIVATE "${CMAKE_CURRENT_LIST_DIR}")
+endif()
 if(aioi_beagle_avx20)
     target_sources(aioi_beagle_cpu PRIVATE "${CMAKE_CURRENT_LIST_DIR}/beagle_avx20.cpp")
 endif()

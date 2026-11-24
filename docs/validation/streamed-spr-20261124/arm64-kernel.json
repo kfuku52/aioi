@@ -1,0 +1,308 @@
+{
+  "control": "755151f0afdba4bd2d7c62d3eb976d18d423bec0",
+  "date": "2026-11-24 JST",
+  "host": "Apple M2 Max macOS arm64, single worker per inference, shared host",
+  "inputs": {
+    "tips": 502,
+    "species": 24,
+    "aa_sites": 501,
+    "dna_sites": 1503,
+    "models": [
+      "LG+R4",
+      "GTR+R4"
+    ],
+    "private": true
+  },
+  "apple_prefix": [
+    {
+      "alphabet": "aa",
+      "index": 0,
+      "arm": "base",
+      "seconds": 19.5531295,
+      "n": 2048,
+      "hash": "800ab37258d8881a0c65d74b9e644690ef641cb94bf88a913a0c63b2e3fbf4de"
+    },
+    {
+      "alphabet": "aa",
+      "index": 1,
+      "arm": "trial",
+      "seconds": 11.93017117,
+      "n": 2048,
+      "hash": "800ab37258d8881a0c65d74b9e644690ef641cb94bf88a913a0c63b2e3fbf4de"
+    },
+    {
+      "alphabet": "aa",
+      "index": 2,
+      "arm": "trial",
+      "seconds": 11.78401625,
+      "n": 2048,
+      "hash": "800ab37258d8881a0c65d74b9e644690ef641cb94bf88a913a0c63b2e3fbf4de"
+    },
+    {
+      "alphabet": "aa",
+      "index": 3,
+      "arm": "base",
+      "seconds": 18.86320717,
+      "n": 2048,
+      "hash": "800ab37258d8881a0c65d74b9e644690ef641cb94bf88a913a0c63b2e3fbf4de"
+    },
+    {
+      "alphabet": "aa",
+      "index": 4,
+      "arm": "base",
+      "seconds": 18.98201275,
+      "n": 2048,
+      "hash": "800ab37258d8881a0c65d74b9e644690ef641cb94bf88a913a0c63b2e3fbf4de"
+    },
+    {
+      "alphabet": "aa",
+      "index": 5,
+      "arm": "trial",
+      "seconds": 11.85167054,
+      "n": 2048,
+      "hash": "800ab37258d8881a0c65d74b9e644690ef641cb94bf88a913a0c63b2e3fbf4de"
+    },
+    {
+      "alphabet": "dna",
+      "index": 0,
+      "arm": "base",
+      "seconds": 2.046385625,
+      "n": 2048,
+      "hash": "8b9070957570152a9287d15681078201bd54a0eb9be2ebfab9a20ade1ec5343a"
+    },
+    {
+      "alphabet": "dna",
+      "index": 1,
+      "arm": "trial",
+      "seconds": 2.038093083,
+      "n": 2048,
+      "hash": "8b9070957570152a9287d15681078201bd54a0eb9be2ebfab9a20ade1ec5343a"
+    },
+    {
+      "alphabet": "dna",
+      "index": 2,
+      "arm": "trial",
+      "seconds": 2.072831916,
+      "n": 2048,
+      "hash": "8b9070957570152a9287d15681078201bd54a0eb9be2ebfab9a20ade1ec5343a"
+    },
+    {
+      "alphabet": "dna",
+      "index": 3,
+      "arm": "base",
+      "seconds": 2.091226167,
+      "n": 2048,
+      "hash": "8b9070957570152a9287d15681078201bd54a0eb9be2ebfab9a20ade1ec5343a"
+    },
+    {
+      "alphabet": "dna",
+      "index": 4,
+      "arm": "base",
+      "seconds": 1.9847145,
+      "n": 2048,
+      "hash": "8b9070957570152a9287d15681078201bd54a0eb9be2ebfab9a20ade1ec5343a"
+    },
+    {
+      "alphabet": "dna",
+      "index": 5,
+      "arm": "trial",
+      "seconds": 2.04370625,
+      "n": 2048,
+      "hash": "8b9070957570152a9287d15681078201bd54a0eb9be2ebfab9a20ade1ec5343a"
+    }
+  ],
+  "gnu_prefix": {
+    "compiler": "GCC 13.3 Linux aarch64 local VM",
+    "model": "LG+R4",
+    "count": 512,
+    "order": [
+      "base",
+      "arm64",
+      "arm64",
+      "base"
+    ],
+    "seconds": [
+      3.669841126,
+      2.466286001,
+      2.49059421,
+      3.663492252
+    ],
+    "score_sha256": "be29dff9b08ba041667bf63d05e5bb03aef411e36805d42f5b96b4f81f3d775a",
+    "baseline_bytes_identical": true
+  },
+  "apple_inference": [
+    {
+      "tag": "base",
+      "wall_s": 281.432486709,
+      "cpu_s": 277.05415300000004,
+      "rss_bytes": 1297219584,
+      "plugin_sha": "ea2205dd57026e2a0dd5bb966195269cb80cc19d5ea315a2328353073877bd20",
+      "executable_sha": "797734bc1e4b8483da758182cadf0dcccc4a9f7878dbe6c436e016217bca6451",
+      "science": {
+        "exit": 6,
+        "stop": "max-evaluations",
+        "evaluations": 70000,
+        "accepted": 1,
+        "candidates": 12118,
+        "score": {
+          "feasible": true,
+          "log_sequence": -79453.05617642442,
+          "log_reconciliation": 0,
+          "log_ascertainment_correction": 0,
+          "log_parameter_prior": 0,
+          "objective_value": -79453.05617642442,
+          "objective_kind": "sequence_ml"
+        },
+        "tree": "eac21dc28224822a3fd968576c33eef7c99a0d2a01fb914fec4e42608649e77e",
+        "full_verifications": 1
+      }
+    },
+    {
+      "tag": "arm-v1",
+      "wall_s": 190.066183625,
+      "cpu_s": 187.556212,
+      "rss_bytes": 1291616256,
+      "plugin_sha": "0fbe9b949216b89d30ac71289b3a730552b175c19e33c498e9a61a3342fbd223",
+      "executable_sha": "1ed419484dafdc6fe9cb5ca985229472d1be5aa98ad7a724c3097a373aa51b86",
+      "science": {
+        "exit": 6,
+        "stop": "max-evaluations",
+        "evaluations": 70000,
+        "accepted": 1,
+        "candidates": 12118,
+        "score": {
+          "feasible": true,
+          "log_sequence": -79453.05617642442,
+          "log_reconciliation": 0,
+          "log_ascertainment_correction": 0,
+          "log_parameter_prior": 0,
+          "objective_value": -79453.05617642442,
+          "objective_kind": "sequence_ml"
+        },
+        "tree": "eac21dc28224822a3fd968576c33eef7c99a0d2a01fb914fec4e42608649e77e",
+        "full_verifications": 1
+      }
+    }
+  ],
+  "five_methods": [
+    {
+      "method": "GeneRax_DL",
+      "runs": 112,
+      "statuses": {
+        "success": 112
+      },
+      "reused": 0,
+      "imported": 0,
+      "eligible": 112,
+      "common_pairs": 112,
+      "complete_pairs": 112,
+      "unrooted_rf_normalized": 0.1299934012066365,
+      "quartet_error": 0.06276176244635998,
+      "root_correct": 0.51875,
+      "wall_seconds": 0.19471816593650146,
+      "process_peak_rss_bytes": 11803648,
+      "eta_absolute_error": null,
+      "complete_only_rf": 0.1299934012066365
+    },
+    {
+      "method": "GeneRax_DTL",
+      "runs": 112,
+      "statuses": {
+        "success": 112
+      },
+      "reused": 0,
+      "imported": 0,
+      "eligible": 112,
+      "common_pairs": 112,
+      "complete_pairs": 112,
+      "unrooted_rf_normalized": 0.09807079562594269,
+      "quartet_error": 0.0466387189307081,
+      "root_correct": 0.525,
+      "wall_seconds": 0.20171163362720107,
+      "process_peak_rss_bytes": 11851878.4,
+      "eta_absolute_error": null,
+      "complete_only_rf": 0.09807079562594269
+    },
+    {
+      "method": "aioi_DL",
+      "runs": 112,
+      "statuses": {
+        "success": 112
+      },
+      "reused": 0,
+      "imported": 0,
+      "eligible": 112,
+      "common_pairs": 112,
+      "complete_pairs": 112,
+      "unrooted_rf_normalized": 0.1335510935143288,
+      "quartet_error": 0.06667175091420448,
+      "root_correct": 0.51875,
+      "wall_seconds": 0.27543984893345624,
+      "process_peak_rss_bytes": 7178854.4,
+      "eta_absolute_error": null,
+      "complete_only_rf": 0.1335510935143288
+    },
+    {
+      "method": "aioi_DTL",
+      "runs": 112,
+      "statuses": {
+        "success": 112
+      },
+      "reused": 0,
+      "imported": 0,
+      "eligible": 112,
+      "common_pairs": 112,
+      "complete_pairs": 112,
+      "unrooted_rf_normalized": 0.10457720588235295,
+      "quartet_error": 0.050984578609385114,
+      "root_correct": 0.525,
+      "wall_seconds": 0.29107256672177756,
+      "process_peak_rss_bytes": 7208857.6,
+      "eta_absolute_error": null,
+      "complete_only_rf": 0.10457720588235295
+    },
+    {
+      "method": "aioi_DTLX",
+      "runs": 112,
+      "statuses": {
+        "success": 112
+      },
+      "reused": 0,
+      "imported": 0,
+      "eligible": 112,
+      "common_pairs": 112,
+      "complete_pairs": 112,
+      "unrooted_rf_normalized": 0.08661434766214178,
+      "quartet_error": 0.042575181955986904,
+      "root_correct": 0.51875,
+      "wall_seconds": 0.9125420728239988,
+      "process_peak_rss_bytes": 9166233.6,
+      "eta_absolute_error": 0.17163938692496686,
+      "complete_only_rf": 0.08661434766214178
+    }
+  ],
+  "audit": {
+    "status": "verified",
+    "checks": {
+      "complete_cache_inventories": 560,
+      "exact_process_peak_rss": 560,
+      "command_contracts": 560,
+      "generax_model_rate_contract": 224,
+      "independent_RF": 1120,
+      "native_schema_budget_trace": 336,
+      "independent_family_means": 5
+    },
+    "rows": 560,
+    "datasets": 112,
+    "statuses": {
+      "success": 560
+    },
+    "reused": 0,
+    "protocol_sha256": "bf9f02812fc78682d3d6d73ea930f45f1152f85177a7a5a9cf010b98c426ce2e"
+  },
+  "apple_ctest": {
+    "passed": 97,
+    "total": 97
+  },
+  "direct_double_comparisons": 9432000
+}

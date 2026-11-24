@@ -1,3 +1,7 @@
+## November 24 — arm64 20-state partial likelihood update
+
+The Apple Release executable completed the default suite. GeneRax DL, GeneRax DTL, aioi DL, aioi DTL and aioi DTLX each succeeded on 112/112 inputs at the common 60-second wall ceiling. All 560 runs were fresh, with zero partial, failed, missing or timed-out rows. Family-mean elapsed seconds in that order were 0.195, 0.202, 0.275, 0.291 and 0.913. This suite uses JC DNA. Protein performance was measured separately on the empirical SPR workload. [Per-method scores and verified execution inventory](validation/streamed-spr-20261124/arm64-kernel.json)
+
 ## November 23 — LG child-projection and adaptive rate-step prototypes
 
 Each Apple Release prototype completed a separate fresh 560-run suite at the common 60-second wall ceiling. GeneRax DL, GeneRax DTL, aioi DL, aioi DTL and aioi DTLX each succeeded on 112/112 inputs in each suite. Both verifiers checked the 560 inventories. Scientific fields and counted evaluations matched the production parent in each comparison, with zero reused timings, partials, failures, timeouts or missing rows. The rate study's default suite used the stock rate policy; the separately registered 10,000-tip experiments exercised the proposed schedule. [LG projection suite](validation/r4-score-trajectories-20261123/protein-child-projection-pilot.json.gz) [Recipient-rate suite](validation/r4-score-trajectories-20261123/parallel-recipient-pilot.json.gz)

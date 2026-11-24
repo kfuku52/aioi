@@ -1,3 +1,7 @@
+## November 24 — arm64 protein likelihood during SPR search
+
+On a 502-copy, 501-column LG+R4 alignment the arm64 kernel reduced the median time for 2,048 sequence proposal scores from 18.98 to 11.85 seconds. All scores matched bit for bit. At a 70,000-evaluation ceiling the complete sequence-only command took 281.43 and 190.07 seconds with identical verified partial outputs. The release passed 97 Apple CTests, the GNU AArch64 arithmetic regression and the standing five-method comparison. [Measurements, commands and coverage](validation/streamed-spr-20261124/README.md)
+
 ## November 23 — 21:00 JST campaign close
 
 The full 10,000-tip R4 campaign compared production elapsed time to matching scores, repeated original and current searches from the same displaced tree, and independently rescored the IQ-TREE and GeneRax checkpoints. The closing report includes per-platform gains and slowdowns, complete worker and accuracy controls, qualified standard-suite counts, and the state of all four external searches at the deadline. [Campaign results and external stopping state](validation/r4-score-trajectories-20261123/campaign-close.md)
