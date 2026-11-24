@@ -412,6 +412,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
     // then alternate ML parameter and tree updates under the same likelihood.
     bool parameters_active=!model.fit_parameters;
     const bool fit_free_rate=model.fit_sequence_parameters&&seq.uses_free_rate();
+    const bool can_refit=model.fit_parameters||options.optimize_branches;
     constexpr double free_rate_round_tolerance=0.001;
     struct Candidate {
         JointScore score;
@@ -505,7 +506,8 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             for(auto& t:candidates) {
                 JointScore s;++result.topology_candidates;
                 if(!evaluate(t,s)) return false;
-                Candidate c{s,model.eta,action,std::make_unique<Tree>(std::move(t))};retain(c);ranked.push_back(std::move(c));
+                Candidate c{s,model.eta,action,std::make_unique<Tree>(std::move(t))};retain(c);
+                if(can_refit) ranked.push_back(std::move(c));
             }
             return true;
         };
@@ -516,7 +518,8 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             while(candidates.next()) {
                 JointScore s;++result.topology_candidates;
                 const auto view=candidates.view();if(!evaluate(candidates.tree(),s,nullptr,&view)) return false;
-                Candidate c{s,model.eta,"nni",candidates.move()};retain(c,&candidates.tree());ranked.push_back(std::move(c));
+                Candidate c{s,model.eta,"nni",candidates.move()};retain(c,&candidates.tree());
+                if(can_refit) ranked.push_back(std::move(c));
             }
             return true;
         };
@@ -524,15 +527,15 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             ProgressPhase progress_phase("spr_scan");
             if(!options.stream_spr) return scan(spr_neighbors(current,options.spr_radius),"spr");
             SprCandidates candidates(current,options.spr_radius);
-            const auto size=candidates.unrestricted_size();
-            const bool can_finish=!size||*size<=options.max_evaluations-result.evaluations;
+            const auto size=can_refit?candidates.unrestricted_size():std::nullopt;
+            const bool keep_ranked=can_refit&&(!size||*size<=options.max_evaluations-result.evaluations);
             while(candidates.next()) {
                 JointScore score;++result.topology_candidates;
                 const auto view=candidates.view();if(!evaluate(candidates.tree(),score,nullptr,&view)) return false;
                 Candidate candidate{score,model.eta,"spr",candidates.move()};
                 retain(candidate,&candidates.tree());
                 // Ranking is consumed only after a complete neighborhood.
-                if(can_finish) ranked.push_back(std::move(candidate));
+                if(keep_ranked) ranked.push_back(std::move(candidate));
             }
             return true;
         };
@@ -586,7 +589,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             }
         }
         bool free_rate_plateau=false;
-        if(best.score.objective<=original_score+1e-8) {
+        if(can_refit&&best.score.objective<=original_score+1e-8) {
             // Finish the current tree's alternating optimization before
             // spending work on broader branch-refined topology proposals.
             const double before=result.score.objective;parameters_active=true;

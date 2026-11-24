@@ -1,3 +1,7 @@
+## November 24 — fixed-objective termination
+
+At the 60-second wall ceiling, each of GeneRax DL, GeneRax DTL, aioi DL, aioi DTL and aioi DTLX completed 112/112 registered inputs. Their family-mean elapsed seconds were 0.195, 0.202, 0.294, 0.271, 0.682, respectively. The audit verified 560/560 inventories, including 336 fresh aioi runs and 224 exact GeneRax records from November 24. Topologies, scores and model estimates matched for all 560 rows. All recorded scientific and search-work fields matched for 560 rows. There were zero missing, partial, failed or timed-out rows. [Work-count changes, accuracy metrics and timing](validation/streamed-spr-20261124/fixed-plateau.json)
+
 ## November 24 — exact unrestricted SPR counts
 
 GeneRax DL, GeneRax DTL, aioi DL, aioi DTL and aioi DTLX each completed 112/112 inputs under the 60-second wall ceiling. Family-mean elapsed seconds were 0.195, 0.202, 0.374, 0.329, 0.873, respectively. All 560 rows matched the preceding build on scores, trees, estimates and counted work. The 336 aioi rows ran fresh and the 224 GeneRax rows reused exact verified November 24 records. There were zero missing, partial, failed or timed-out rows. [Metrics, denominators and independent verifier](validation/streamed-spr-20261124/spr-count.json)

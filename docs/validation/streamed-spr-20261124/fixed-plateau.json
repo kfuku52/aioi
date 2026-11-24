@@ -1,0 +1,348 @@
+{
+  "build": "cc8bf5a5e964d73cda3183cac312ca39bbd47bb6e29fd7f11e365160d0c1da31",
+  "parent": "35443d8416ccf7b8835a0f3fd04303748241f28416c99b60422946a868d24692",
+  "starting_trees": "Native sequence-only natural endpoints, with their own fitted branch lengths and sequence parameters frozen",
+  "cases": [
+    {
+      "datatype": "dna",
+      "neighborhood": "nni",
+      "science": {
+        "candidates": 1000,
+        "accepted": 0,
+        "score": {
+          "feasible": true,
+          "log_sequence": -152152.52690909823,
+          "log_reconciliation": 0,
+          "log_ascertainment_correction": 0,
+          "log_parameter_prior": 0,
+          "objective_value": -152152.52690909823,
+          "objective_kind": "sequence_ml"
+        },
+        "tree": "bd2f419c6c0de412e21be9691744315a43c1641535b88c4b5bd094d89e06f510",
+        "stop": "no-improving-tested-move",
+        "verify": 1
+      },
+      "runs": [
+        {
+          "arm": "counts",
+          "rep": 1,
+          "wall_s": 3.76858966704458,
+          "cpu_s": 2.362069,
+          "peak_rss_bytes": 232833024,
+          "evaluations": 2001
+        },
+        {
+          "arm": "counts",
+          "rep": 2,
+          "wall_s": 4.140690749976784,
+          "cpu_s": 2.535519,
+          "peak_rss_bytes": 237027328,
+          "evaluations": 2001
+        },
+        {
+          "arm": "fixed-stop",
+          "rep": 1,
+          "wall_s": 2.632096041983459,
+          "cpu_s": 1.28277,
+          "peak_rss_bytes": 336723968,
+          "evaluations": 1001
+        },
+        {
+          "arm": "fixed-stop",
+          "rep": 2,
+          "wall_s": 2.091962540987879,
+          "cpu_s": 1.289795,
+          "peak_rss_bytes": 343130112,
+          "evaluations": 1001
+        }
+      ]
+    },
+    {
+      "datatype": "aa",
+      "neighborhood": "nni",
+      "science": {
+        "candidates": 1000,
+        "accepted": 0,
+        "score": {
+          "feasible": true,
+          "log_sequence": -78418.07188056869,
+          "log_reconciliation": 0,
+          "log_ascertainment_correction": 0,
+          "log_parameter_prior": 0,
+          "objective_value": -78418.07188056869,
+          "objective_kind": "sequence_ml"
+        },
+        "tree": "350ac6914c182aac4bf7a284ec8c2146a6e2210a37f7474054042a1df52a357c",
+        "stop": "no-improving-tested-move",
+        "verify": 1
+      },
+      "runs": [
+        {
+          "arm": "counts",
+          "rep": 1,
+          "wall_s": 13.551976082962938,
+          "cpu_s": 8.508609,
+          "peak_rss_bytes": 484966400,
+          "evaluations": 2001
+        },
+        {
+          "arm": "counts",
+          "rep": 2,
+          "wall_s": 14.730550458014477,
+          "cpu_s": 8.66029,
+          "peak_rss_bytes": 659619840,
+          "evaluations": 2001
+        },
+        {
+          "arm": "fixed-stop",
+          "rep": 1,
+          "wall_s": 6.788276125036646,
+          "cpu_s": 4.199342,
+          "peak_rss_bytes": 689995776,
+          "evaluations": 1001
+        },
+        {
+          "arm": "fixed-stop",
+          "rep": 2,
+          "wall_s": 6.993150542024523,
+          "cpu_s": 4.315946,
+          "peak_rss_bytes": 617332736,
+          "evaluations": 1001
+        }
+      ]
+    },
+    {
+      "datatype": "dna",
+      "neighborhood": "spr",
+      "science": {
+        "candidates": 12316,
+        "accepted": 1,
+        "score": {
+          "feasible": true,
+          "log_sequence": -152152.42727273973,
+          "log_reconciliation": 0,
+          "log_ascertainment_correction": 0,
+          "log_parameter_prior": 0,
+          "objective_value": -152152.42727273973,
+          "objective_kind": "sequence_ml"
+        },
+        "tree": "869bbb3f9fa422a80e259b8e9142895ba93b5af0ffaf88592cefeeeb190bbe12",
+        "stop": "max-rounds",
+        "verify": 1
+      },
+      "runs": [
+        {
+          "arm": "counts",
+          "rep": 1,
+          "wall_s": 17.819059458037373,
+          "cpu_s": 14.159877999999999,
+          "peak_rss_bytes": 431603712,
+          "evaluations": 12317
+        },
+        {
+          "arm": "counts",
+          "rep": 2,
+          "wall_s": 15.071160541032441,
+          "cpu_s": 14.47061,
+          "peak_rss_bytes": 432701440,
+          "evaluations": 12317
+        },
+        {
+          "arm": "fixed-stop",
+          "rep": 1,
+          "wall_s": 15.181384666997474,
+          "cpu_s": 14.44189,
+          "peak_rss_bytes": 429309952,
+          "evaluations": 12317
+        },
+        {
+          "arm": "fixed-stop",
+          "rep": 2,
+          "wall_s": 14.84696279198397,
+          "cpu_s": 14.379826,
+          "peak_rss_bytes": 345047040,
+          "evaluations": 12317
+        }
+      ]
+    },
+    {
+      "datatype": "aa",
+      "neighborhood": "spr",
+      "science": {
+        "candidates": 12232,
+        "accepted": 1,
+        "score": {
+          "feasible": true,
+          "log_sequence": -78417.04911317064,
+          "log_reconciliation": 0,
+          "log_ascertainment_correction": 0,
+          "log_parameter_prior": 0,
+          "objective_value": -78417.04911317064,
+          "objective_kind": "sequence_ml"
+        },
+        "tree": "ae0d01e04073c459e97c7bb074c87d402bb033a4cb56d10e3c71f6a1343e364e",
+        "stop": "max-rounds",
+        "verify": 1
+      },
+      "runs": [
+        {
+          "arm": "counts",
+          "rep": 1,
+          "wall_s": 48.01934075000463,
+          "cpu_s": 46.88163,
+          "peak_rss_bytes": 460537856,
+          "evaluations": 12233
+        },
+        {
+          "arm": "counts",
+          "rep": 2,
+          "wall_s": 43.13947533397004,
+          "cpu_s": 42.219626999999996,
+          "peak_rss_bytes": 403996672,
+          "evaluations": 12233
+        },
+        {
+          "arm": "fixed-stop",
+          "rep": 1,
+          "wall_s": 41.502086040971335,
+          "cpu_s": 41.047273,
+          "peak_rss_bytes": 690683904,
+          "evaluations": 12233
+        },
+        {
+          "arm": "fixed-stop",
+          "rep": 2,
+          "wall_s": 42.63748595799552,
+          "cpu_s": 42.017575,
+          "peak_rss_bytes": 690208768,
+          "evaluations": 12233
+        }
+      ]
+    }
+  ],
+  "standing": {
+    "parent": "counts",
+    "verified": {
+      "status": "verified",
+      "checks": {
+        "complete_cache_inventories": 560,
+        "exact_process_peak_rss": 560,
+        "command_contracts": 560,
+        "generax_model_rate_contract": 224,
+        "independent_RF": 1120,
+        "native_schema_budget_trace": 336,
+        "independent_family_means": 5
+      },
+      "rows": 560,
+      "datasets": 112,
+      "statuses": {
+        "success": 560
+      },
+      "reused": 224,
+      "protocol_sha256": "ffd6c57004c7878b2d0c501ad0e345dc981c53c2c0a34ff834b037ecc9fe0f01"
+    },
+    "exact_rows": 560,
+    "compared_rows": 560,
+    "max_numeric_differences": {},
+    "other_changed_fields": [],
+    "geneRax_reuse_session": "2026-11-24 from the first arm64 kernel, same host and timing epoch",
+    "method_family_means": [
+      {
+        "method": "GeneRax_DL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 112,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.1299934012066365,
+        "quartet_error": 0.06276176244635998,
+        "root_correct": 0.51875,
+        "wall_seconds": 0.19471816593650146,
+        "process_peak_rss_bytes": 11803648,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.1299934012066365
+      },
+      {
+        "method": "GeneRax_DTL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 112,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.09807079562594269,
+        "quartet_error": 0.0466387189307081,
+        "root_correct": 0.525,
+        "wall_seconds": 0.20171163362720107,
+        "process_peak_rss_bytes": 11851878.4,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.09807079562594269
+      },
+      {
+        "method": "aioi_DL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.1335510935143288,
+        "quartet_error": 0.06667175091420448,
+        "root_correct": 0.51875,
+        "wall_seconds": 0.2944924002786138,
+        "process_peak_rss_bytes": 7006720,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.1335510935143288
+      },
+      {
+        "method": "aioi_DTL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.10457720588235295,
+        "quartet_error": 0.050984578609385114,
+        "root_correct": 0.525,
+        "wall_seconds": 0.2712788137851021,
+        "process_peak_rss_bytes": 7044812.8,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.10457720588235295
+      },
+      {
+        "method": "aioi_DTLX",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.08661434766214178,
+        "quartet_error": 0.042575181955986904,
+        "root_correct": 0.51875,
+        "wall_seconds": 0.6821947197197005,
+        "process_peak_rss_bytes": 9094246.4,
+        "eta_absolute_error": 0.17163938692500283,
+        "complete_only_rf": 0.08661434766214178
+      }
+    ]
+  },
+  "ctest": "97/97 Apple arm64 Release with reference tests"
+}

@@ -1,3 +1,7 @@
+## November 24 — fixed-parameter topology-search termination
+
+With branch optimization off and all parameters fixed, a completed NNI scan on each native empirical endpoint now needs 1,001 evaluations instead of 2,001. Mean wall time on 502 copies fell from 3.96 to 2.36 seconds for GTR+R4 and from 14.14 to 6.89 seconds for LG+R4. The tree, score, 1,000 tested topology proposals and natural stopping reason agreed. All 97 reference-enabled CTests passed. [Full-length NNI and SPR4 measurements](validation/streamed-spr-20261124/README.md#completing-searches-with-fixed-branches-and-model-parameters)
+
 ## November 24 — evaluation-bounded unrestricted SPR on large trees
 
 The rooted SPR iterator computes the exact size of the distinct unrestricted binary-tree neighborhood in one pass. A partially affordable scan retains its best tree while releasing the need for per-proposal ranking storage. On a 502-copy seven-column GTR+R4 control with 510,000 evaluations the two runs used under 8 MiB each. The full 1,503-column comparison had mixed wall and RSS measurements. All 97 CTests passed. [Full-length control, exact counts and independent checks](validation/streamed-spr-20261124/README.md#exact-unrestricted-neighborhood-size-and-partial-scans)

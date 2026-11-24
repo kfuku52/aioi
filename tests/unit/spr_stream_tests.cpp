@@ -45,6 +45,21 @@ int main() {try {
         expect(timer.counters()[static_cast<std::size_t>(aioi::TimingCounter::spr_candidates)]==1,"Generated unvisited SPR candidates");
     }
     const auto species=aioi::parse_newick("((A,B),(C,D));",true),gene=aioi::parse_newick("((a,c),(b,d));",false);
+    {
+        auto zero=gene;
+        for(auto& node:zero.nodes) node.length=0;
+        const auto conserved=aioi::parse_fasta(">a\nA\n>b\nA\n>c\nA\n>d\nA\n","dna");
+        aioi::SequenceLikelihood sequence(conserved,aioi::make_substitution(aioi::parse_model("JC",aioi::Datatype::dna),aioi::Datatype::dna));
+        aioi::SearchModel fixed{sequence,nullptr,0,{},{}};
+        aioi::SearchOptions options;
+        options.optimize_branches=false;options.topology_moves="spr";options.root_search="fixed";
+        const auto moves=aioi::nni_neighbors(zero).size()+aioi::spr_neighbors(zero).size();
+        options.max_evaluations=moves+1;
+        const auto r=aioi::search_joint(zero,fixed,options);
+        expect(r.stop_reason=="no-improving-tested-move"&&r.evaluations==moves+1&&r.completed_neighborhoods==1,
+               "A fully scored fixed neighborhood should finish without a repeated scan");
+        identical(r.tree,zero);
+    }
     const auto alignment=aioi::parse_fasta(">a\nACGTNRACGTAC\n>b\nACGTR?ACGTTC\n>c\nTCGTN-ACGTGC\n>d\nTCGTNYACGTGC\n","dna");
     aioi::QualityResult quality;for(const auto& label:species.leaf_labels()) quality.species[label].detection=.8;
     const std::map<std::string,std::string> mapping{{"a","A"},{"b","B"},{"c","C"},{"d","D"}};

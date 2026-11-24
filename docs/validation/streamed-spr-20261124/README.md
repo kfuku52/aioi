@@ -82,3 +82,16 @@ The empirical 502-copy tree has 977,526 distinct unrestricted SPR neighbors. The
 | 1,503 columns, 100,000 evaluations | 141.72 | 146.28 | 286.23 | 352.66 |
 
 These one-worker Apple arm64 runs used fixed branches and parameters. Means cover two observations per build with order reversal on a shared host. The tree, scores, fitted or fixed parameters and counted work agreed exactly within each case. Whole-process RSS and time on the full alignment varied across repeats. The prior generator change alone also had mixed results at 200,000 evaluations on full-length GTR+R4 with DTL and ML fitting. The two elapsed pairs were 250.85 to 273.79 and 265.15 to 265.23 seconds, both with identical trees, branch lengths and scores. On GNU/Linux arm64 the previous generator passed the public and streamed SPR regressions and reproduced the Apple checksum for all 977,526 moves. [Per-run measurements, output comparisons and standing suite](spr-count.json)
+
+## Completing searches with fixed branches and model parameters
+
+A fixed objective gives each unchanged candidate the same score on a second pass. When both branch optimization and model fitting are off, aioi now completes the neighborhood once and returns the best checked tree. The NNI runs started on the previous naturally completed OG0000042 sequence-only trees with their fitted branch lengths and R4 parameters frozen. The SPR4 control used the same starting trees; each one-round search accepted an improvement.
+
+| Full-length 502-copy alignment and neighborhood | Parent wall s | Revised wall s | Evaluations, parent / revised |
+|---|---:|---:|---:|
+| GTR+R4, 1,503 columns, NNI | 3.95 | 2.36 | 2,001 / 1,001 |
+| LG+R4, 501 columns, NNI | 14.14 | 6.89 | 2,001 / 1,001 |
+| GTR+R4, 1,503 columns, SPR | 16.45 | 15.01 | 12,317 / 12,317 |
+| LG+R4, 501 columns, SPR | 45.58 | 42.07 | 12,233 / 12,233 |
+
+Each value is the mean of two one-worker observations on a shared M2 Max, with build order reversed. Within each case both builds agreed on the tree, independently verified score, distinct search work, accepted moves and stopping reason. The NNI runs stopped for lack of an improving move. SPR4 reached the one-round limit. Continuous ML fitting still performs its post-fit checks when enabled. [Per-run timing, score and search diagnostics](fixed-plateau.json)
