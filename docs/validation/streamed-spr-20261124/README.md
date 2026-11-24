@@ -21,3 +21,11 @@ c++ -O3 -DNDEBUG -std=c++20 -Iinclude benchmarks/streamed_spr/score_prefix.cpp \
 ```
 
 The Apple release passed all 97 configured CTests, including the mathematical references. The pinned BEAGLE arithmetic test performed 9,432,000 bit comparisons on Apple and also passed on GNU/Linux. The five-method suite verified 560 fresh execution inventories at the standard 60-second wall ceiling. Each method completed all 112 inputs. [Five-method readout](../../five_method_comparison.md)
+
+## Reconciliation on 16–31 species
+
+The optimized DTL backend now uses its residual-checked tree factorization for repeated hidden-lineage solves starting at 16 species. The original eligibility for calculating the subcriticality certificate is preserved. Tests include 15, 16, 24, 32 and 64 species, both ladder and balanced trees, positive transfer, zero transfer, and rate changes.
+
+On the 24-species empirical family, the first 2,048 unrestricted SPR candidates required 40,469 solves. At duplication/transfer/loss propensities (0.1, 0.1, 0.2) and (0.15, 0.1, 0.4), median elapsed time on Apple fell from 0.333 to 0.186 seconds and from 0.397 to 0.171 seconds. Means on the GCC 13.3 AArch64 VM fell from 3.52 to 1.45 seconds and 4.45 to 1.45 seconds. Candidate log likelihoods differed by at most 1.37e-12 across implementations, and the structured Apple scores were within 4.55e-13 of a dense reference on the first 32 candidates per rate set.
+
+The whole joint searches include sequence scoring and model fitting. At 70,000 evaluations the two DNA pairs took about 52 seconds per arm. The first protein pair took 274.62 seconds before and 290.23 seconds after the change. At 200,000 DNA evaluations the first pair took 222.75 and 218.39 seconds. These pairs produced identical verified scores, splits, branch lengths and work counts. The stage-level speedup alone gives little information about time to convergence. [Raw timings, scientific differences and standing audit](medium-species-solves.json)

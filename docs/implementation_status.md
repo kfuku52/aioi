@@ -1,3 +1,7 @@
+## November 24 — hidden-lineage solves on medium species trees
+
+Starting at 16 species, the optimized reconciler reuses the verified tree factorization for repeated right-hand sides. Empirical 24-species DTL proposal scoring was 1.79–2.32× faster on Apple arm64 across two rate sets. Maximum score differences on Apple and GNU were below 1.4e-12. Timings of whole joint searches were mixed. The Apple build passed 97/97 CTests. [Method, whole-search timings and numerical checks](validation/streamed-spr-20261124/README.md#reconciliation-on-1631-species)
+
 ## November 24 — arm64 protein likelihood during SPR search
 
 On a 502-copy, 501-column LG+R4 alignment the arm64 kernel reduced the median time for 2,048 sequence proposal scores from 18.98 to 11.85 seconds. All scores matched bit for bit. At a 70,000-evaluation ceiling the complete sequence-only command took 281.43 and 190.07 seconds with identical verified partial outputs. The release passed 97 Apple CTests, the GNU AArch64 arithmetic regression and the standing five-method comparison. [Measurements, commands and coverage](validation/streamed-spr-20261124/README.md)

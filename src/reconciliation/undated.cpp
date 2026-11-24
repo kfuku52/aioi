@@ -677,7 +677,7 @@ struct UndatedDtl::Impl {
         if(!triangular) {
             hidden_bound=0;const auto means_h=recipient_means(certificate);
             for(std::size_t i=0;i<n;++i) {double value=(1-diagonal[i])*certificate[i]+pt[i]*e[i]*means_h[i];const auto& c=species.nodes[i].children;if(!c.empty()) value+=left[i]*certificate[c[0]]+right[i]*certificate[c[1]];hidden_bound=std::max(hidden_bound,value/certificate[i]);}
-            if(optimized&&n>=63&&optimized_solve==OptimizedSolve::tree_elimination) {
+            if(optimized&&n>=31&&optimized_solve==OptimizedSolve::tree_elimination) {
                 try {
                     TimingScope phase(TimingPhase::dtl_tree_factorization);
                     std::vector<double> c(n,0);

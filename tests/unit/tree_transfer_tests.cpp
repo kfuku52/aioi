@@ -60,7 +60,7 @@ int main() {try {
             expect(caught,"Nonpositive elimination pivot accepted");
         }
     }
-    for(unsigned ns:{8U,32U,64U}) for(bool ladder:{false,true}) {
+    for(unsigned ns:{8U,15U,16U,24U,32U,64U}) for(bool ladder:{false,true}) {
         const auto tree=aioi::parse_newick(species(0,ns,ladder)+";",true);
         const auto gene=aioi::parse_newick(species(0,8,false,"g")+";",false);
         aioi::QualityResult quality;std::map<std::string,std::string> mapping;
@@ -77,7 +77,8 @@ int main() {try {
                 const auto x=fast.evaluate(gene,eta),y=old.evaluate(gene,eta),z=dense.evaluate(gene,eta);
                 expect(std::abs(x.log_likelihood-y.log_likelihood)<1e-9&&std::abs(x.log_likelihood-z.log_likelihood)<1e-9,"DTLX structured/dense score differs");
             }
-            if(ns>=32&&rates.transfer>0) expect(fast.linear_solver_statistics().structured>0,"Large backend did not use structured solve");
+            expect((fast.linear_solver_statistics().structured>0)==(ns>=16&&rates.transfer>0),
+                   "Unexpected structured solve dispatch");
             auto changed=fast.with_parameters({.03,.02,.2});
             aioi::UndatedDtl fresh(tree,quality,mapping,{.03,.02,.2},"uniform",true,false);
             expect(std::abs(changed->evaluate(gene,.3).log_likelihood-fresh.evaluate(gene,.3).log_likelihood)<1e-9,"Rate generation reused stale factor");

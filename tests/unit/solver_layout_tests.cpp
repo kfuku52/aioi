@@ -28,7 +28,11 @@ int main() {try {
         auto s=aioi::parse_newick(balanced(0,ns)+";",true);aioi::QualityResult quality;
         std::map<std::string,std::string> mapping;
         for(unsigned i=0;i<ns;++i) {mapping["g"+std::to_string(i)]="S"+std::to_string(i);quality.species["S"+std::to_string(i)].detection=.6+.04*(i%8);}
-        aioi::UndatedDtl fast(s,quality,mapping,{.02,.01,.3});
+        // Exercise the iterative fallback as well as the default structured solver.
+        const auto solve=ns==16?aioi::OptimizedSolve::legacy:aioi::OptimizedSolve::tree_elimination;
+        aioi::UndatedDtl fast(s,quality,mapping,{.02,.01,.3},"uniform",true,true,true,
+            aioi::RecipientAggregation::explicit_sum,aioi::ReferenceSolve::scalar,
+            aioi::OptimizedRecipients::positive_exceptions,solve);
         for(const auto p:{aioi::DtlParameters{.02,.01,.3},aioi::DtlParameters{.02,0,.3},aioi::DtlParameters{.2,.1,.3}}) {
             auto reused=fast.with_parameters(p);aioi::UndatedDtl dense(s,quality,mapping,p,"uniform",true,false);
             for(unsigned trial=0;trial<32;++trial) {
