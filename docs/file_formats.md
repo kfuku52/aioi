@@ -76,6 +76,14 @@ scan follows. Each accepted group counts as one decision and its `nni-batch`
 trace gives the number of NNIs. The run report records the effective setting in
 `search.nni_batching_enabled`.
 
+`--nni-prefit on` refines the center branch of up to eight top-ranked single
+NNI candidates before forming a batch. It also refines the incident branches
+when that first fit leaves the candidate within one log unit of the incumbent
+or improves it. The batch inherits the refined branch lengths and is scored on
+its full objective. This option requires four-category FreeRate ML with NNI
+batching enabled. It defaults to `off` and is recorded in
+`search.nni_prefit_enabled`.
+
 `--spr-staging on` starts the SPR part of a round at radius 2 for four-category
 FreeRate ML inference with branch optimization. If this pass finds no SPR that
 beats the best proposal so far, aioi tries radius 4. That pass retains a sample

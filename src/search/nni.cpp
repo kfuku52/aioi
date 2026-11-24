@@ -585,14 +585,66 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         if(!scan_nni()) {commit();return result;}
         if(options.nni_batching&&fit_free_rate&&options.optimize_branches&&options.stream_nni&&
            options.topology_moves=="spr"&&!options.mad_rooting&&!model.local_msc) {
+            struct LocalNniFit {
+                NniMove move;
+                std::size_t index;
+                JointScore score;
+                std::vector<std::pair<NodeId,double>> lengths;
+            };
+            std::vector<LocalNniFit> refined;
+            if(options.nni_prefit) {
+                ProgressPhase prefit_phase("nni_candidate_prefit");
+                std::vector<std::size_t> top(ranked.size());
+                std::iota(top.begin(),top.end(),0);
+                const auto count=std::min<std::size_t>(top.size(),8);
+                detail::candidate_score_prefix(top,ranked,0,count);
+                for(std::size_t j=0;j<count;++j) {
+                    const auto k=top[j];
+                    const auto& candidate=ranked[k];
+                    const auto move=std::get<NniMove>(candidate.source);
+                    Tree tree=current;
+                    apply_nni(tree,move);
+                    JointScore score=candidate.score;
+                    const auto parent=*tree.nodes[move.child].parent;
+                    const auto& siblings=tree.nodes[parent].children;
+                    const auto sibling=siblings[siblings[0]==move.child?1:0];
+                    auto complete=optimize(tree,score,{move.child},1);
+                    std::vector<NodeId> edges{move.child};
+                    // Spend the other four fits on candidates close to the incumbent.
+                    if(complete && score.objective>=original_score-1.) {
+                        const auto& child=tree.nodes[move.child];
+                        for(auto x:{parent,sibling,child.children[0],child.children[1]})
+                            if(x!=tree.root) edges.push_back(x);
+                        complete=optimize(tree,score,edges,1);
+                    }
+                    Candidate good{score,candidate.eta,"nni",move};
+                    retain(good,&tree);
+                    if(!complete) {commit();return result;}
+                    LocalNniFit result{move,k,score,{}};
+                    for(auto edge:edges) if(tree.nodes[edge].length!=current.nodes[edge].length)
+                        result.lengths.emplace_back(edge,tree.nodes[edge].length.value_or(.1));
+                    refined.push_back(std::move(result));
+                }
+            }
             std::vector<std::pair<double,NniMove>> improving;
-            for(const auto& candidate:ranked)
-                if(candidate.score.objective>original_score+1e-8)
-                    improving.emplace_back(candidate.score.objective,std::get<NniMove>(candidate.source));
+            for(std::size_t j=0;j<ranked.size();++j) {
+                const auto found=std::find_if(refined.begin(),refined.end(),[&](const auto& x){return x.index==j;});
+                const auto& candidate=ranked[j];
+                const double value=found==refined.end()?candidate.score.objective:found->score.objective;
+                if(value>original_score+1e-8)
+                    improving.emplace_back(value,std::get<NniMove>(candidate.source));
+            }
             auto moves=disjoint_nnis(current,improving);
             while(moves.size()>=2) {
                 Tree combined=current;
-                for(const auto& move:moves) apply_nni(combined,move);
+                for(const auto& move:moves) {
+                    apply_nni(combined,move);
+                    const auto fitted=std::find_if(refined.begin(),refined.end(),[&](const auto& x) {
+                        return x.move.child==move.child && x.move.which==move.which;
+                    });
+                    if(fitted!=refined.end())
+                        for(const auto& [edge,length]:fitted->lengths) combined.nodes[edge].length=length;
+                }
                 JointScore score;
                 ++result.topology_candidates;
                 if(!evaluate(combined,score)) {commit();return result;}

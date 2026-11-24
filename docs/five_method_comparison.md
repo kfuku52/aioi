@@ -1,3 +1,7 @@
+## November 24 — optional NNI branch fits before batching
+
+GeneRax DL, GeneRax DTL, aioi DL, aioi DTL and aioi DTLX each returned 112/112 successful JC fits under the 60-second ceiling. Their family-mean elapsed times were 0.195, 0.202, 0.340, 0.312, 0.786 seconds. Trees, scores, estimates and work matched the previous suite in all 560 rows. The 336 aioi runs were fresh and the 224 reused GeneRax file inventories matched exact keys from November 24 on the same host. Missing, failed, partial and timed-out counts were zero. [All records and separate FreeRate opt-in controls](validation/upstream-performance-20261124/nni-prefit.json)
+
 ## November 24 — paired four-category DNA branch calculations
 
 GeneRax DL, GeneRax DTL, aioi DL, aioi DTL and aioi DTLX each completed 112/112 registered inputs at a common 60-second ceiling. Their family-mean elapsed times were 0.195, 0.202, 0.354, 0.316, 0.824 seconds. All 560 rows matched the previous binary in trees, scores, model estimates and counted work. The 336 aioi results ran fresh. The 224 GeneRax rows reused exact keys and verified inventories from the same host on November 24. Missing, failed, partial and timed-out counts were all zero. The four-category GTR+R4 controls are recorded separately in the same receipt. [Standing audit and model-specific measurements](validation/upstream-performance-20261124/branch-packets.json)
