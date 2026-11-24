@@ -5,16 +5,28 @@ namespace aioi::detail {
 // Process user + system time, in seconds. All nested searches share the
 // analysis origin. Out-of-search final verification can still read elapsed time.
 double process_cpu_seconds();
+double monotonic_seconds();
 class CpuBudget {
 public:
     using Clock = double (*)();
-    explicit CpuBudget(std::optional<double> limit, Clock clock=process_cpu_seconds);
+    explicit CpuBudget(std::optional<double> limit, Clock clock=process_cpu_seconds,
+                       std::optional<double> wall_limit={}, Clock wall_clock=monotonic_seconds);
     ~CpuBudget();
     CpuBudget(const CpuBudget&)=delete;
     CpuBudget& operator=(const CpuBudget&)=delete;
     double elapsed() const { return clock_()-start_; }
-    void finish_search() { limit_.reset(); }
-    static bool expired() { return active_ && active_->limit_ && active_->elapsed()>=*active_->limit_; }
+    double wall_elapsed() const { return wall_clock_()-wall_start_; }
+    void finish_search() { limit_.reset(); wall_limit_.reset(); reason_=nullptr; }
+    static bool expired() {
+        if(!active_) return false;
+        if(!active_->reason_) {
+            if(active_->wall_limit_&&active_->wall_elapsed()>=*active_->wall_limit_) active_->reason_="max-wall-seconds";
+            else if(active_->limit_&&active_->elapsed()>=*active_->limit_) active_->reason_="max-cpu-seconds";
+        }
+        return active_->reason_!=nullptr;
+    }
+    // Valid after a successful deadline poll during the search.
+    static const char* stop_reason() { return active_->reason_; }
     static std::optional<double> snapshot() {
         return active_ ? std::optional<double>(active_->elapsed()) : std::nullopt;
     }
@@ -24,5 +36,9 @@ private:
     std::optional<double> limit_;
     Clock clock_;
     double start_;
+    std::optional<double> wall_limit_;
+    Clock wall_clock_;
+    double wall_start_;
+    const char* reason_=nullptr;
 };
 }

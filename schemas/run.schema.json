@@ -6,6 +6,10 @@
   "type": "object",
   "required": ["schema_version", "software_version", "software_name", "model_id", "status", "exit_code", "inputs", "search", "warnings"],
   "properties": {
+    "wall_budget": {
+      "description": "Monotonic elapsed time in seconds from analysis entry, including preparation. Final verification runs outside the search allowance.",
+      "$ref": "#/properties/cpu_budget"
+    },
     "cpu_budget": {
       "type": "object",
       "required": ["limit_seconds", "search_seconds", "verification_seconds", "through_report_seconds", "overshoot_seconds"],
@@ -405,7 +409,10 @@
   "allOf": [
     {
       "if": {"properties": {"output_contract": {"const": "no-scored-state"}}, "required": ["output_contract"]},
-      "then": {"required": ["cpu_budget"], "properties": {"status": {"const": "budget_exhausted"}, "search": {"required": ["evaluations"], "properties": {"evaluations": {"const": 0}, "stop_reason": {"const": "max-cpu-seconds"}}}}, "not": {"anyOf": [{"required": ["scores"]}, {"required": ["outputs"]}]}},
+      "then": {"anyOf": [
+        {"required": ["cpu_budget"], "properties": {"search": {"properties": {"stop_reason": {"const": "max-cpu-seconds"}}}}},
+        {"required": ["wall_budget"], "properties": {"search": {"properties": {"stop_reason": {"const": "max-wall-seconds"}}}}}
+      ], "properties": {"status": {"const": "budget_exhausted"}, "search": {"required": ["evaluations", "stop_reason"], "properties": {"evaluations": {"const": 0}}}}, "not": {"anyOf": [{"required": ["scores"]}, {"required": ["outputs"]}]}},
       "else": {"required": ["model", "scores"]}
     },
     {

@@ -6,6 +6,9 @@
 
 namespace {
 double ticks=0;
+double cpu_now=0,wall_now=0;
+double cpu_clock() {return cpu_now;}
+double wall_clock() {return wall_now;}
 double step_clock() {return ticks++;}
 void require(bool condition,const char* message) {
     if(!condition) throw std::runtime_error(message);
@@ -13,6 +16,20 @@ void require(bool condition,const char* message) {
 }
 int main() {try {
     using aioi::detail::CpuBudget;
+    {
+        CpuBudget outer(10,cpu_clock,5,wall_clock);
+        cpu_now=2;wall_now=6;
+        require(CpuBudget::expired()&&std::string(CpuBudget::stop_reason())=="max-wall-seconds","wall deadline did not bind");
+        {
+            CpuBudget inner(1,cpu_clock,50,wall_clock);
+            cpu_now=4;
+            require(CpuBudget::expired()&&std::string(CpuBudget::stop_reason())=="max-cpu-seconds","nested CPU deadline did not bind");
+            inner.finish_search();
+            require(!CpuBudget::expired(),"final verification still has a deadline");
+        }
+        require(CpuBudget::expired()&&std::string(CpuBudget::stop_reason())=="max-wall-seconds","outer deadline was lost");
+    }
+
     aioi::Alignment alignment;
     alignment.sites=alignment.columns=24;
     for(unsigned i=0;i<6;++i)

@@ -157,8 +157,8 @@ int run_analysis(const AnalysisOptions& requested,bool infer) {
     if(!requested.threads) invalid("--threads requires a positive integer");
     if(!infer && requested.threads>1) unsupported("Multiple threads are available for infer");
     if(!infer && requested.max_cpu_seconds) unsupported("max-cpu-seconds is an infer option");
-    detail::CpuBudget cpu(requested.max_cpu_seconds);
-    const auto analysis_start=std::chrono::steady_clock::now();
+    if(!infer && requested.max_wall_seconds) unsupported("max-wall-seconds is an infer option");
+    detail::CpuBudget cpu(requested.max_cpu_seconds,detail::process_cpu_seconds,requested.max_wall_seconds);
     auto options=requested;
     if(options.memory_limit) {
         if(!*options.memory_limit) invalid("memory-limit must be positive");
@@ -397,17 +397,23 @@ int run_analysis(const AnalysisOptions& requested,bool infer) {
         progress=std::make_unique<ProgressSession>(*options.progress_log,options.progress_interval,options.search.max_evaluations,options.force);
     }
     auto no_scored_state=[&] {
-        const double search_cpu=cpu.elapsed();
+        const double search_cpu=cpu.elapsed(),search_wall=cpu.wall_elapsed();
         std::ostringstream out;
         out<<"{\"schema_version\":\"0.1.0\",\"software_version\":\"0.1.41-dev\",\"software_name\":\"aioi\","
               "\"status\":\"budget_exhausted\",\"exit_code\":6,\"output_contract\":\"no-scored-state\",\"model_id\":"
            <<json_string(report.model.text+":"+report.reconciliation)
            <<",\"inputs\":{\"species_tree\":"<<file_record(options.input.species_tree)<<",\"gene_tree\":"<<file_record(options.input.gene_tree)
            <<",\"alignment\":"<<file_record(options.input.alignment)<<",\"mapping\":"<<file_record(options.input.mapping)
-           <<"},\"search\":{\"seed\":0,\"exhaustive\":false,\"stop_reason\":\"max-cpu-seconds\",\"evaluations\":0},"
-             "\"warnings\":[],\"cpu_budget\":{\"limit_seconds\":"<<number(*options.max_cpu_seconds)
-           <<",\"search_seconds\":"<<number(search_cpu)<<",\"overshoot_seconds\":"<<number(std::max(0.,search_cpu-*options.max_cpu_seconds))
-           <<",\"verification_seconds\":0,\"through_report_seconds\":"<<number(cpu.elapsed())<<"}}\n";
+           <<"},\"search\":{\"seed\":0,\"exhaustive\":false,\"stop_reason\":"<<json_string(detail::CpuBudget::stop_reason())
+           <<",\"evaluations\":0},\"warnings\":[]";
+        auto add_limit=[&](const char* field,double limit,double elapsed,double total) {
+            out<<","<<json_string(field)<<":{\"limit_seconds\":"<<number(limit)<<",\"search_seconds\":"<<number(elapsed)
+               <<",\"overshoot_seconds\":"<<number(std::max(0.,elapsed-limit))
+               <<",\"verification_seconds\":0,\"through_report_seconds\":"<<number(total)<<"}";
+        };
+        if(options.max_cpu_seconds) add_limit("cpu_budget",*options.max_cpu_seconds,search_cpu,cpu.elapsed());
+        if(options.max_wall_seconds) add_limit("wall_budget",*options.max_wall_seconds,search_wall,cpu.wall_elapsed());
+        out<<"}\n";
         if(options.prefix) {
             const auto base=options.prefix->string();
             atomic_write(base+".diagnostics.json",out.str());
@@ -418,7 +424,7 @@ int run_analysis(const AnalysisOptions& requested,bool infer) {
         std::cout<<out.str();
         run_timing.finish();
         if(options.profile_timing) atomic_write(*options.profile_timing,timing_session.json());
-        if(progress) {SearchResult empty;empty.budget_exhausted=true;empty.stop_reason="max-cpu-seconds";progress->finish(empty,6);}
+        if(progress) {SearchResult empty;empty.budget_exhausted=true;empty.stop_reason=detail::CpuBudget::stop_reason();progress->finish(empty,6);}
         return 6;
     };
     if(detail::CpuBudget::expired()) return no_scored_state();
@@ -582,7 +588,7 @@ int run_analysis(const AnalysisOptions& requested,bool infer) {
             run_sequence_seed(incumbent,boundary_options,0,false);
             if(detail::CpuBudget::expired()) {
                 result=std::move(incumbent);
-                result.budget_exhausted=true;result.stop_reason="max-cpu-seconds";
+                result.budget_exhausted=true;result.stop_reason=detail::CpuBudget::stop_reason();
             } else {
                 const auto boundary_seed_diagnostics=seed_diagnostics;seed_diagnostics="null";
                 search_model.profile_root_eta=options.root_eta_profile;
@@ -640,8 +646,8 @@ int run_analysis(const AnalysisOptions& requested,bool infer) {
         for(auto& entry:result.trace) {const auto begin=entry.find("\"evaluation\":")+13,end=entry.find(',',begin);entry.replace(begin,end-begin,std::to_string(std::stoull(entry.substr(begin,end-begin))+guide_evaluations));}
         result.evaluations+=guide_evaluations;
     }
-    if(detail::CpuBudget::expired() && (!result.budget_exhausted || result.stop_reason.ends_with("max-cpu-seconds"))) {
-        result.budget_exhausted=true;result.stop_reason="max-cpu-seconds";
+    if(detail::CpuBudget::expired() && (!result.budget_exhausted || result.stop_reason.ends_with(detail::CpuBudget::stop_reason()))) {
+        result.budget_exhausted=true;result.stop_reason=detail::CpuBudget::stop_reason();
     }
     eta=search_model.eta;substitution=make_substitution(report.model,report.alignment.datatype,substitution_parameters);
     const double ordinary_objective=result.score.objective;
@@ -662,7 +668,7 @@ int run_analysis(const AnalysisOptions& requested,bool infer) {
                                           options.search.optimize_branches,available?available-1:0);
             result.evaluations+=terminal.evaluations;
             terminal_status=terminal.exhausted?"budget_exhausted":"complete";
-            if(terminal.exhausted) {result.budget_exhausted=true;result.stop_reason=detail::CpuBudget::expired()?"max-cpu-seconds":"terminal-nni-budget";}
+            if(terminal.exhausted) {result.budget_exhausted=true;result.stop_reason=detail::CpuBudget::expired()?detail::CpuBudget::stop_reason():"terminal-nni-budget";}
             if(terminal.tree) {
                 result.tree=std::move(*terminal.tree);
                 terminal.tree.reset();
@@ -679,7 +685,7 @@ int run_analysis(const AnalysisOptions& requested,bool infer) {
     // changes. This is a verification evaluation, separate from the search cap.
     const double search_cpu=cpu.elapsed();
     cpu.finish_search();
-    const double search_wall=std::chrono::duration<double>(std::chrono::steady_clock::now()-analysis_start).count();
+    const double search_wall=cpu.wall_elapsed();
     const unsigned limit=std::min(detail::max_postsearch_workers,options.threads);
     const bool allow_workers=infer && !MemoryBudget::current() && constant_undated && report.reconciliation=="DTL" &&
                              report.alignment.masks.size()>=1000;
@@ -721,6 +727,7 @@ int run_analysis(const AnalysisOptions& requested,bool infer) {
     }
     verification_timing.finish();
     const double verification_cpu=cpu.elapsed()-search_cpu;
+    const double verification_wall=cpu.wall_elapsed()-search_wall;
     const auto solver_stats=dtl?dtl->linear_solver_statistics():LinearSolverStatistics{};
     const auto cache_stats=dtl?dtl->cache_statistics():ReconciliationCacheStatistics{};
     const bool feasible=std::isfinite(result.score.objective);
@@ -891,6 +898,16 @@ int run_analysis(const AnalysisOptions& requested,bool infer) {
             +",\"post_verification_through_report_seconds\":"+number(total_cpu-search_cpu-verification_cpu)
             +",\"through_report_seconds\":"+number(total_cpu)+"}}\n";
     }
+    if(options.max_wall_seconds) {
+        const double total_wall=cpu.wall_elapsed();
+        record.erase(record.size()-2);
+        record+=",\"wall_budget\":{\"limit_seconds\":"+number(*options.max_wall_seconds)
+            +",\"search_seconds\":"+number(search_wall)
+            +",\"overshoot_seconds\":"+number(std::max(0.,search_wall-*options.max_wall_seconds))
+            +",\"verification_seconds\":"+number(verification_wall)
+            +",\"through_report_seconds\":"+number(total_wall)+"}}\n";
+    }
+
     if(options.prefix) {
         const auto base=options.prefix->string();atomic_write(base+".gene_tree.nwk",canonical_newick(result.tree)+"\n");atomic_write(base+".diagnostics.json",record);
         std::string quality_text="species\tsource\tdetection_prob\tselected_from\n";for(const auto& [label,item]:report.quality.species) quality_text+=label+"\t"+item.source+"\t"+number(item.detection)+"\t"+item.selected_from+"\n";

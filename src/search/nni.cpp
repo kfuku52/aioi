@@ -187,7 +187,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
     if(options.mad_rooting) detail::apply_mad_root_weight(result.score,result.tree);
     const auto hard_ceiling=options.max_evaluations;
     auto evaluation_limit_reason=[&] {
-        if(detail::CpuBudget::expired()) return "max-cpu-seconds";
+        if(detail::CpuBudget::expired()) return detail::CpuBudget::stop_reason();
         return options.max_evaluations<hard_ceiling?"automatic-round-allowance":"max-evaluations";
     };
     result.evaluations=1;result.evaluation_allowance=hard_ceiling;
@@ -196,7 +196,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
     trace("initial");
     auto stop_cpu=[&] {
         if(!detail::CpuBudget::expired()) return false;
-        result.budget_exhausted=true;result.stop_reason="max-cpu-seconds";
+        result.budget_exhausted=true;result.stop_reason=detail::CpuBudget::stop_reason();
         return true;
     };
     if(stop_cpu()) return result;

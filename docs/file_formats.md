@@ -84,6 +84,8 @@ rollback; no incremental reconciliation cache has been introduced.
 
 ### Inference budgets
 
+An optional `infer --max-wall-seconds 60` sets a monotonic elapsed-time allowance shared by all search stages and threads. It accepts positive fractional seconds and can be combined with `--max-cpu-seconds` and a work ceiling. The first detected limit governs the stop. If both clocks expire at the same poll, the wall limit takes priority. A running scoring operation can finish before the next poll. Final verification and output take additional time. The `wall_budget` record includes the limit, elapsed search time, overshoot, verification time and elapsed time through reporting. A binding elapsed-time allowance records `max-wall-seconds` as the stopping reason, including a `no-scored-state` receipt if it expires before the first score.
+
 An optional `infer --max-cpu-seconds 60` limits the process CPU time used by
 initialization and search. Positive fractional seconds are valid. The clock
 includes user and system time across process threads and starts at analysis

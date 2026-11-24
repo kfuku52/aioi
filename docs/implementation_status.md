@@ -1,3 +1,7 @@
+## November 24 — elapsed-time budgets for parallel inference
+
+`--max-wall-seconds` gives all search stages and threads one monotonic elapsed-time allowance. The search and verification clocks are reported separately. All six 502-copy or 10,000-tip GTR+R4/LG+R4 DTL jobs stopped on their wall limit and returned independently verified partial trees. The macOS Release build passed 97/97 CTests. Both targeted GNU Linux tests passed, and the current run schema validated both unscored timeout modes and six scored field outputs. [Actual search and end-to-end durations](validation/streamed-spr-20261124/README.md#a-wall-clock-search-allowance)
+
 ## November 24 — four-category pruning scale factors
 
 The arm64 BEAGLE kernel now vectorizes four-category log scaling. The full-alignment 502-copy GTR+R4/DTL run at 200,000 evaluations returned the same tree, fitted model, objective and work counts in 182.53 s versus 258.23 s in one matched pair. Reversed-order empirical and simulated scoring prefixes retained every score bit-for-bit on Apple arm64, and the two empirical GNU arm64 controls also matched. The reference-enabled macOS build passed 97/97 CTests. [Prefix distributions and full-command evidence](validation/streamed-spr-20261124/README.md#four-category-partial-likelihood-scaling-on-arm64)

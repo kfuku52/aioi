@@ -39,6 +39,7 @@ struct AnalysisOptions {
     bool automatic_evaluations=false,automatic_rounds=false;
     std::optional<double> max_cpu_seconds;
     unsigned threads=1;
+    std::optional<double> max_wall_seconds;
 };
 int run_analysis(const AnalysisOptions&,bool infer);
 }

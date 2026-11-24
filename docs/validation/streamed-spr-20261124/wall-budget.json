@@ -1,0 +1,307 @@
+{
+  "build": "9a4cfe229029ee5003e64f2a338153534c017890ee6faf5c8ec678d9a6e6db25",
+  "parent": "bdab30084f6f7ac973b55fcdddcac6a38f68ee8b85317a1fb1d8ff9ae6a297a7",
+  "workload": "full 502-copy OG and 10000-tip asymmetric simulation, R4 DTL, max CPU 36000 seconds, explicit wall clock, default search, shared Apple M2 Max",
+  "rows": [
+    {
+      "cohort": "OG502",
+      "datatype": "dna",
+      "workers": 1,
+      "wall_limit": 4,
+      "wall_time": 4.52631400001701,
+      "cpu_time": 2.356335,
+      "peak_rss": 734150656,
+      "search_wall": 4.002363000006881,
+      "wall_overshoot": 0.002363000006880611,
+      "verification_wall": 0.05075412499718368,
+      "search_cpu": 2.279189,
+      "work": {
+        "evaluations": 9859,
+        "accepted_moves": 0,
+        "topology_candidates": 0,
+        "stop_reason": "max-wall-seconds",
+        "final_verification_evaluations": 1
+      },
+      "scores": {
+        "feasible": true,
+        "log_sequence": -163732.3015224153,
+        "log_reconciliation": -2854.144250434625,
+        "log_ascertainment_correction": 0.16818372582862284,
+        "log_parameter_prior": 0,
+        "objective_value": -166586.44577284993,
+        "objective_kind": "joint_tree_ml"
+      }
+    },
+    {
+      "cohort": "OG502",
+      "datatype": "aa",
+      "workers": 4,
+      "wall_limit": 4,
+      "wall_time": 4.2690086250077,
+      "cpu_time": 2.664499,
+      "peak_rss": 892600320,
+      "search_wall": 4.000068833993282,
+      "wall_overshoot": 6.88339932821691e-05,
+      "verification_wall": 0.22571808303473517,
+      "search_cpu": 2.5066710000000003,
+      "work": {
+        "evaluations": 3819,
+        "accepted_moves": 0,
+        "topology_candidates": 0,
+        "stop_reason": "max-wall-seconds",
+        "final_verification_evaluations": 1
+      },
+      "scores": {
+        "feasible": true,
+        "log_sequence": -79682.18820508017,
+        "log_reconciliation": -2854.144250434625,
+        "log_ascertainment_correction": 0.16818372582862284,
+        "log_parameter_prior": 0,
+        "objective_value": -82536.33245551478,
+        "objective_kind": "joint_tree_ml"
+      }
+    },
+    {
+      "cohort": "10k",
+      "datatype": "aa",
+      "workers": 4,
+      "wall_limit": 30,
+      "wall_time": 45.11898770899279,
+      "cpu_time": 37.591248,
+      "peak_rss": 3380658176,
+      "search_wall": 30.015782834030688,
+      "wall_overshoot": 0.01578283403068781,
+      "verification_wall": 12.871725415985566,
+      "search_cpu": 18.505699,
+      "work": {
+        "evaluations": 118147,
+        "accepted_moves": 0,
+        "topology_candidates": 0,
+        "stop_reason": "max-wall-seconds",
+        "final_verification_evaluations": 1
+      },
+      "scores": {
+        "feasible": true,
+        "log_sequence": -1312217.0524067278,
+        "log_reconciliation": -36376.301006367314,
+        "log_ascertainment_correction": 0.16826374227192797,
+        "log_parameter_prior": 0,
+        "objective_value": -1348593.3534130952,
+        "objective_kind": "joint_tree_ml"
+      }
+    },
+    {
+      "cohort": "10k",
+      "datatype": "dna",
+      "workers": 4,
+      "wall_limit": 30,
+      "wall_time": 39.581891417037696,
+      "cpu_time": 40.291385000000005,
+      "peak_rss": 2319548416,
+      "search_wall": 30.000784165982623,
+      "wall_overshoot": 0.0007841659826226532,
+      "verification_wall": 7.712067749991547,
+      "search_cpu": 21.657022,
+      "work": {
+        "evaluations": 287123,
+        "accepted_moves": 0,
+        "topology_candidates": 0,
+        "stop_reason": "max-wall-seconds",
+        "final_verification_evaluations": 1
+      },
+      "scores": {
+        "feasible": true,
+        "log_sequence": -2744799.3029359053,
+        "log_reconciliation": -36376.301006367314,
+        "log_ascertainment_correction": 0.16826374227192797,
+        "log_parameter_prior": 0,
+        "objective_value": -2781175.6039422727,
+        "objective_kind": "joint_tree_ml"
+      }
+    },
+    {
+      "cohort": "10k",
+      "datatype": "dna",
+      "workers": 1,
+      "wall_limit": 30,
+      "wall_time": 50.014922000002116,
+      "cpu_time": 35.692789000000005,
+      "peak_rss": 2321924096,
+      "search_wall": 30.008484624966513,
+      "wall_overshoot": 0.008484624966513366,
+      "verification_wall": 15.094786250032485,
+      "search_cpu": 20.547283,
+      "work": {
+        "evaluations": 264319,
+        "accepted_moves": 0,
+        "topology_candidates": 0,
+        "stop_reason": "max-wall-seconds",
+        "final_verification_evaluations": 1
+      },
+      "scores": {
+        "feasible": true,
+        "log_sequence": -2749568.99515222,
+        "log_reconciliation": -36376.301006367314,
+        "log_ascertainment_correction": 0.16826374227192797,
+        "log_parameter_prior": 0,
+        "objective_value": -2785945.2961585876,
+        "objective_kind": "joint_tree_ml"
+      }
+    },
+    {
+      "cohort": "10k",
+      "datatype": "aa",
+      "workers": 1,
+      "wall_limit": 30,
+      "wall_time": 58.35727083304664,
+      "cpu_time": 36.812802000000005,
+      "peak_rss": 3913842688,
+      "search_wall": 30.000570208998397,
+      "wall_overshoot": 0.0005702089983969927,
+      "verification_wall": 21.76191254099831,
+      "search_cpu": 20.458833,
+      "work": {
+        "evaluations": 128311,
+        "accepted_moves": 0,
+        "topology_candidates": 0,
+        "stop_reason": "max-wall-seconds",
+        "final_verification_evaluations": 1
+      },
+      "scores": {
+        "feasible": true,
+        "log_sequence": -1311781.2374145696,
+        "log_reconciliation": -36376.301006367314,
+        "log_ascertainment_correction": 0.16826374227192797,
+        "log_parameter_prior": 0,
+        "objective_value": -1348157.538420937,
+        "objective_kind": "joint_tree_ml"
+      }
+    }
+  ],
+  "standing": {
+    "parent": "logscale",
+    "verified": {
+      "status": "verified",
+      "checks": {
+        "complete_cache_inventories": 560,
+        "exact_process_peak_rss": 560,
+        "command_contracts": 560,
+        "generax_model_rate_contract": 224,
+        "independent_RF": 1120,
+        "native_schema_budget_trace": 336,
+        "independent_family_means": 5
+      },
+      "rows": 560,
+      "datasets": 112,
+      "statuses": {
+        "success": 560
+      },
+      "reused": 224,
+      "protocol_sha256": "d86e3fd64ecba39acdd39a0e568c0b4e179fd423527dee8303dc47144bae2a71"
+    },
+    "exact_rows": 560,
+    "compared_rows": 560,
+    "max_numeric_differences": {},
+    "other_changed_fields": [],
+    "geneRax_reuse_session": "2026-11-24 from the first arm64 kernel, same host and timing epoch",
+    "method_family_means": [
+      {
+        "method": "GeneRax_DL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 112,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.1299934012066365,
+        "quartet_error": 0.06276176244635998,
+        "root_correct": 0.51875,
+        "wall_seconds": 0.19471816593650146,
+        "process_peak_rss_bytes": 11803648,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.1299934012066365
+      },
+      {
+        "method": "GeneRax_DTL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 112,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.09807079562594269,
+        "quartet_error": 0.0466387189307081,
+        "root_correct": 0.525,
+        "wall_seconds": 0.20171163362720107,
+        "process_peak_rss_bytes": 11851878.4,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.09807079562594269
+      },
+      {
+        "method": "aioi_DL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.1335510935143288,
+        "quartet_error": 0.06667175091420448,
+        "root_correct": 0.51875,
+        "wall_seconds": 0.3568545150967111,
+        "process_peak_rss_bytes": 6992998.4,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.1335510935143288
+      },
+      {
+        "method": "aioi_DTL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.10457720588235295,
+        "quartet_error": 0.050984578609385114,
+        "root_correct": 0.525,
+        "wall_seconds": 0.3188337234121718,
+        "process_peak_rss_bytes": 7051468.8,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.10457720588235295
+      },
+      {
+        "method": "aioi_DTLX",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.08661434766214178,
+        "quartet_error": 0.042575181955986904,
+        "root_correct": 0.51875,
+        "wall_seconds": 0.905262385396054,
+        "process_peak_rss_bytes": 9064960,
+        "eta_absolute_error": 0.17163938692500283,
+        "complete_only_rf": 0.08661434766214178
+      }
+    ]
+  },
+  "ctest": "97/97 macOS Release and 2/2 targeted GNU Linux tests",
+  "validated_schema_records": 8
+}

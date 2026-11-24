@@ -142,3 +142,18 @@ Each site shares its largest partial across the four rate categories. The CPU ba
 | 10,000-tip masked simulation | LG+R4 | 512 | 1.583 | 1.297 |
 
 The one-worker Apple means cover two processes per build in reversed order. The table times the streamed BEAGLE scoring benchmark. Full 10,000-tip inference also uses a separate native pruning backend. GNU arm64 independently reproduced all 1,024 empirical scores for both datatypes. A full-length OG0000042 GTR+R4/DTL inference at 200,000 evaluations and 142,264 topology candidates took 258.23 s with the previous build and 182.53 s with the revised one. That is a single matched pair on the shared Apple host. Its verified score, model, tree and counted work agreed exactly. [Per-run elapsed time, CPU, RSS, independent checks and five-method suite](arm-log-scaling.json)
+
+## A wall-clock search allowance
+
+`infer --max-wall-seconds N` checks elapsed monotonic time at the same cooperative boundaries as the process CPU allowance. Initialization counts toward the search. If both clocks are supplied, aioi reports each independently. The wall clock takes priority if the same poll first sees both exhausted. The best scored partial still receives final verification. Setup before a feasible score can instead produce a no-scored-state receipt.
+
+| Input | Model | Requested threads | Wall limit s | Search wall s | Whole elapsed s | Evaluations | Verified |
+|---|---|---:|---:|---:|---:|---:|---:|
+| OG502 | GTR+R4 | 1 | 4 | 4.002 | 4.53 | 9,859 | 1 |
+| OG502 | LG+R4 | 4 | 4 | 4.000 | 4.27 | 3,819 | 1 |
+| 10k | LG+R4 | 4 | 30 | 30.016 | 45.12 | 118,147 | 1 |
+| 10k | GTR+R4 | 4 | 30 | 30.001 | 39.58 | 287,123 | 1 |
+| 10k | GTR+R4 | 1 | 30 | 30.008 | 50.01 | 264,319 | 1 |
+| 10k | LG+R4 | 1 | 30 | 30.001 | 58.36 | 128,311 | 1 |
+
+All six DTL runs returned the wall-limit stopping reason and retained an independently verified tree. The 10,000-tip runs used the 30-second search allowance on a shared machine. Whole elapsed time includes final sequence and reconciliation verification and report output. These short runs measure budget enforcement. They do not demonstrate search convergence or isolate the parallel speedup. [Receipts, clock readings, complete outputs and standing audit](wall-budget.json)
