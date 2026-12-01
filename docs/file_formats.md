@@ -95,7 +95,10 @@ The default is `off`. The run report records `search.spr_staging_enabled`.
 With 500–10,000 tips, eligible four-category FreeRate ML scans share sequence
 likelihoods for both NNI exchanges at each internal edge. With 500–999 tips
 the search also shares likelihoods across SPR grafts at radii 2, 4 and
-unrestricted. Likelihoods use the current branch lengths and rate model.
+unrestricted. From 1,000 through 2,000 tips, unrestricted SPR can also
+share graft likelihoods for DNA and for proteins with at least as many
+distinct site patterns as tips. Bounded neighborhoods at these sizes use
+the ordinary scorer. Likelihoods use the current branch lengths and rate model.
 The ordinary scorer verifies contenders near the incumbent, and the search
 still evaluates the reconciliation for each tested rearrangement. Site-blocked
 and explicitly memory-limited analyses retain the streaming scorer.

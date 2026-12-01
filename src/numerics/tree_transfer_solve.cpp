@@ -239,29 +239,27 @@ void TreeTransferSolve::solve_inplace(std::vector<double>& result,double toleran
 #endif
     // Recompute recipient sums from the returned doubles, independently of the
     // elimination's incoming values. No total-minus-path subtraction or clipping.
-    // Node/left elimination sources are dead after the solution pass. Reuse
-    // that storage for a fresh residual calculation from returned doubles.
-    auto& subtree_=node_source_;auto& incomparable_=left_source_;
-    subtree_.assign(result.begin(),result.end());
-    // The independent residual pass likewise assigns every non-root sum.
-    incomparable_.resize(size_);incomparable_[root_]=0;
-    for(const auto& fork:forks_) {
-        subtree_[fork.id]+=subtree_[fork.left];subtree_[fork.id]+=subtree_[fork.right];
-    }
+    // After the subtree sums are formed, the parent consumes both child
+    // sums together. Their slots can then hold their incomparable sums.
+    auto& sums=node_source_;
+    for(auto id:leaves_) sums[id]=result[id];
+    for(const auto& fork:forks_)
+        sums[fork.id]=static_cast<long double>(result[fork.id])+sums[fork.left]+sums[fork.right];
+    sums[root_]=0;
+    long double residual=0;
     for(auto it=forks_.rbegin();it!=forks_.rend();++it) {
         const auto id=it->id,l=it->left,r=it->right;
-        incomparable_[l]=incomparable_[id]+subtree_[r];incomparable_[r]=incomparable_[id]+subtree_[l];
-    }
-    long double residual=0;
-    for(auto id:leaves_) {
-        const long double value=static_cast<long double>(diagonal_[id])*result[id]-recipient_[id]*incomparable_[id];
+        const auto incoming=sums[id];
+        const auto left_incoming=incoming+sums[r];
+        const auto right_incoming=incoming+sums[l];
+        sums[l]=left_incoming;sums[r]=right_incoming;
+        long double value=static_cast<long double>(diagonal_[id])*result[id]-recipient_[id]*incoming;
+        value-=static_cast<long double>(left_[id])*result[l];value-=static_cast<long double>(right_[id])*result[r];
         valid&=std::isfinite(value);
         residual=std::max(residual,std::abs(value-total_source_[id]));
     }
-    for(const auto& fork:forks_) {
-        const auto id=fork.id;
-        long double value=static_cast<long double>(diagonal_[id])*result[id]-recipient_[id]*incomparable_[id];
-        value-=static_cast<long double>(left_[id])*result[fork.left];value-=static_cast<long double>(right_[id])*result[fork.right];
+    for(auto id:leaves_) {
+        const long double value=static_cast<long double>(diagonal_[id])*result[id]-recipient_[id]*sums[id];
         valid&=std::isfinite(value);
         residual=std::max(residual,std::abs(value-total_source_[id]));
     }

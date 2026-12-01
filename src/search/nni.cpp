@@ -595,7 +595,10 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         const bool nni_scoring_eligible=fit_free_rate && (substitution.states==4||substitution.states==20) && substitution.rates.size()==4 &&
             taxa>=500 && taxa<=10'000 && !MemoryBudget::current() && seq.site_block_patterns()==seq.pattern_count() &&
             std::all_of(current.nodes.begin(),current.nodes.end(),[](const auto& node){return node.leaf()||node.children.size()==2;});
-        const bool midpoint_eligible=nni_scoring_eligible&&taxa<1000;
+        // Large protein cut workspaces pay off on alignments with many distinct patterns.
+        const bool broad_spr_scoring=nni_scoring_eligible && taxa<=2000 &&
+            (taxa<1000 || substitution.states==4 || seq.pattern_count()>=taxa);
+        const bool local_spr_scoring=nni_scoring_eligible && taxa<1000;
         auto evaluate_placement=[&](const CandidateTreeView& candidate,JointScore& score,const double* sequence_score) {
             if(sequence_score&&!std::isfinite(*sequence_score)) sequence_score=nullptr;
             if(!evaluate(candidate.tree(),score,nullptr,&candidate,sequence_score)) return false;
@@ -654,7 +657,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             return evaluate_placement(candidate,score,likelihood?&*likelihood:nullptr);
         };
         auto can_batch_spr=[&](std::size_t radius,std::optional<std::size_t> unrestricted_size) {
-            return midpoint_eligible && (unrestricted_size||(radius>0&&radius<=4)) &&
+            return ((unrestricted_size&&broad_spr_scoring)||(radius>0&&radius<=4&&local_spr_scoring)) &&
                    options.max_evaluations-result.evaluations>=current.nodes.size();
         };
         auto scan_spr=[&](std::size_t radius, bool learn, bool filter) {
