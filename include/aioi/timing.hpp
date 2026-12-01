@@ -51,6 +51,7 @@ public:
     };
     static TimingSession* current() noexcept;
     WorkerMetrics worker_metrics() const noexcept { return {phases_,counters_}; }
+    void note_concurrency(unsigned workers) noexcept;
     void merge_worker(const WorkerMetrics&,unsigned concurrency) noexcept;
     std::string json() const;
     bool enabled() const {return enabled_;}

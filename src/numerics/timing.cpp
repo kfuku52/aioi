@@ -49,8 +49,11 @@ TimingSession::~TimingSession() {
     if(enabled_) {assert(!active_scope);assert(active_session==this);active_session=nullptr;}
 }
 TimingSession* TimingSession::current() noexcept { return active_session; }
+void TimingSession::note_concurrency(unsigned workers) noexcept {
+    threads_=std::max(threads_,workers);
+}
 void TimingSession::merge_worker(const WorkerMetrics& worker,unsigned concurrency) noexcept {
-    threads_=std::max(threads_,concurrency);
+    note_concurrency(concurrency);
     for(std::size_t i=0;i<phases_.size();++i) {
         const auto& source=worker.phases[i];auto& dest=phases_[i];
         dest.calls+=source.calls;dest.inclusive_ns+=source.inclusive_ns;dest.exclusive_ns+=source.exclusive_ns;

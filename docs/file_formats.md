@@ -98,6 +98,9 @@ unrestricted. Likelihoods use the current branch lengths and rate model.
 The ordinary scorer verifies contenders near the incumbent, and the search
 still evaluates the reconciliation for each tested rearrangement. Site-blocked
 and explicitly memory-limited analyses retain the streaming scorer.
+With `--threads N`, eligible SPR scans can score up to four cuts concurrently.
+`runtime.spr_scoring_workers` records the largest number actually used.
+The evaluation budget counts each candidate once across all workers.
 
 `--spr-staging radius4-then-full` uses radius 4 with the ordinary branch and
 model refinement. Once a round stalls, it tries the unrestricted SPR
@@ -108,6 +111,17 @@ requires radius 0 and the same FreeRate ML constraints as `on`. The run report
 records `search.spr_staging_mode`, and the search trace records `spr-broaden`
 when expansion is scheduled. Use `--spr-radius 0` explicitly in sequence-only
 inference, which defaults to radius 4.
+
+`--spr-staging radius4-adaptive` accepts the same inputs. It makes one
+all-branch sweep on each side of the initial sequence-model fit. After an
+improving move it makes one sweep and refits active parameters every third
+improving round. With active parameters it also tries unrestricted SPR at
+the end of round six or after two local gains below one log unit. A local
+stall triggers expansion as well. At a stall it refits the incumbent, makes up to three branch
+sweeps, and tests the union of the best eight joint, three sequence and
+three reconciliation candidates before an ordinary unrestricted stop. The
+continuous-gain tolerance is 0.03 log units. As in other modes, reaching a
+time or evaluation limit returns a partial result with its stop reason.
 
 `--spr-batching on` groups improving SPR proposals when the cut-to-graft
 paths and their immediate neighborhoods are disjoint. It tries at most eight

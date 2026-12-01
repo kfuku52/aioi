@@ -104,6 +104,7 @@ void check_midpoint_scores(bool protein) {
     }
     for(std::size_t radius:{0,2,4}) {
         aioi::detail::SprSequenceLikelihood batch(tree,patterns,substitution,radius);
+        aioi::detail::SprSequenceLikelihood parallel(tree,patterns,substitution,radius,4);
         aioi::SprCandidates moves(tree,radius);
         expect(moves.next(),"Midpoint fixture has no graft");
         const auto first=moves.move();
@@ -111,10 +112,20 @@ void check_midpoint_scores(bool protein) {
             aioi::detail::CpuBudget expired(.5,ticking);
             expect(!batch.score(first.pruned,first.target),"Interrupted midpoint batch returned a partial sum");
         }
+        {
+            aioi::detail::CpuBudget expires_during_placement(4.5,ticking);
+            expect(!parallel.score(first.pruned,first.target),"Interrupted workers published a partial sum");
+            expect(parallel.workers_used()==4,"Interruption was not exercised inside a parallel placement batch");
+        }
+        std::size_t tested=0;
         do {
             const auto move=moves.move();
-            const auto value=batch.score(move.pruned,move.target);
+            const auto remaining=tested++<50?std::size_t{1}:std::numeric_limits<std::size_t>::max();
+            const auto value=batch.score(move.pruned,move.target,remaining);
             expect(value.has_value(),"Complete midpoint batch has no score");
+            const auto threaded=parallel.score(move.pruned,move.target,remaining);
+            expect(threaded.has_value(),"Parallel midpoint batch did not recover from cancellation");
+            exact(*threaded,*value);
             const auto full=reference.evaluate(moves.tree());
             expect(*value==full||std::abs(*value-full)<1e-8,"SPR midpoint likelihood differs from whole-tree pruning");
         } while(moves.next());

@@ -3,6 +3,9 @@
 #include "aioi/error.hpp"
 #include "aioi/timing.hpp"
 #include <algorithm>
+#include <atomic>
+#include <exception>
+#include <thread>
 #include <array>
 #include <cmath>
 #include <cstdint>
@@ -156,48 +159,71 @@ std::optional<std::vector<std::array<double,2>>> nni_sequence_likelihoods(
 }
 
 struct SprSequenceLikelihood::Impl {
+    unsigned workers_used=1;
     virtual ~Impl()=default;
-    virtual std::optional<double> score(NodeId cut,NodeId target)=0;
+    virtual std::optional<double> score(NodeId cut,NodeId target,std::size_t remaining)=0;
 };
 
 template<unsigned States>
 struct SprSequenceLikelihood::Workspace final:Impl {
     static constexpr std::size_t block=States==4?64:16,cuts_per_batch=16;
     struct Step {NodeId parent,node,other;};
-    struct Cut {NodeId node,anchor;std::vector<double> scores;std::vector<Step> neighborhood;};
+    struct Cut {
+        NodeId node,anchor;
+        EdgeMatrices<States> sibling_edge;
+        std::vector<double> scores;
+        std::vector<Step> neighborhood;
+    };
     const std::size_t radius;
     const Tree& tree;
     const Patterns& patterns;
     const Substitution& model;
     const std::vector<NodeId> order;
     std::vector<std::size_t> position,taxon;
-    std::vector<EdgeMatrices<States>> edge,suppressed;
+    std::vector<EdgeMatrices<States>> edge;
     // Site blocking bounds memory independently of the alignment length.
-    std::vector<Site<States>> inside,full,half,outside,changed_full,changed_half,source_outside;
-    std::vector<Site<States>*> toward_parent,toward_midpoint;
-    std::vector<NodeId> pending;
+    std::vector<Site<States>> inside,full,half,source_outside;
+    struct Scratch {
+        std::vector<Site<States>> outside,changed_full,changed_half;
+        std::vector<Site<States>*> toward_parent,toward_midpoint;
+        std::vector<NodeId> pending;
+        Scratch(std::size_t nodes,std::size_t depth,Site<States>* full,Site<States>* half):
+            outside(nodes*block),changed_full((depth+1)*block),changed_half(changed_full.size()),
+            toward_parent(nodes),toward_midpoint(nodes) {
+            for(std::size_t id=0;id<nodes;++id) {
+                toward_parent[id]=full+id*block;
+                toward_midpoint[id]=half+id*block;
+            }
+        }
+    };
+    unsigned requested_workers;
+    std::size_t maximum_depth=0;
+    std::vector<Scratch> workers;
     std::vector<Cut> cuts;
+    std::size_t current_cut=0;
 
-    Workspace(const Tree& t,const Patterns& p,const Substitution& s,std::size_t maximum_radius):
+    Workspace(const Tree& t,const Patterns& p,const Substitution& s,std::size_t maximum_radius,unsigned threads):
         radius(maximum_radius),tree(t),patterns(p),model(s),order(postorder(t)),position(t.nodes.size()),taxon(t.nodes.size()),
-        edge(t.nodes.size()),suppressed(t.nodes.size()),inside(t.nodes.size()*block),full(inside.size()),
-        half(inside.size()),outside(inside.size()),changed_full(inside.size()),changed_half(inside.size()),
-        source_outside(radius?inside.size():0),toward_parent(t.nodes.size()),toward_midpoint(t.nodes.size()) {
+        edge(t.nodes.size()),inside(t.nodes.size()*block),full(inside.size()),
+        half(inside.size()),source_outside(radius?inside.size():0),
+        requested_workers(std::clamp(threads,1u,4u)) {
         if(s.states!=States||s.rates.size()!=4||s.weights.size()!=4)
             invalid("SPR midpoint scoring requires four rate categories");
+        std::vector<std::size_t> depth(t.nodes.size());
+        for(auto it=order.rbegin();it!=order.rend();++it) {
+            for(auto child:t.nodes[*it].children) depth[child]=depth[*it]+1;
+            maximum_depth=std::max(maximum_depth,depth[*it]);
+        }
+        workers.reserve(requested_workers);
         for(std::size_t i=0;i<order.size();++i) {
             const auto id=order[i];
             const auto& node=t.nodes[id];
             position[id]=i;
-            toward_parent[id]=full.data()+id*block;
-            toward_midpoint[id]=half.data()+id*block;
             if(node.leaf()) taxon[id]=tip_index(p,node.label);
             else if(node.children.size()!=2) invalid("SPR midpoint scoring requires a binary tree");
             if(id==t.root) continue;
             const auto length=node.length.value_or(.1);
             edge[id]=edge_matrices<States>(s,length);
-            const auto parent=*node.parent;
-            if(parent!=t.root) suppressed[id]=edge_matrices<States>(s,length+t.nodes[parent].length.value_or(.1));
         }
     }
 
@@ -215,14 +241,16 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             }
         }
         for(std::size_t i=0;i<width;++i) {
-            auto& root=outside[tree.root*block+i];
-            for(auto& category:root.values) std::fill_n(category,States,1.);
-            root.exponent=0;
+            for(auto& worker:workers) {
+                auto& root=worker.outside[tree.root*block+i];
+                for(auto& category:root.values) std::fill_n(category,States,1.);
+                root.exponent=0;
+            }
         }
     }
 
     void prepare_original_outside(std::size_t width) {
-        std::copy_n(outside.data()+tree.root*block,width,source_outside.data()+tree.root*block);
+        std::copy_n(workers.front().outside.data()+tree.root*block,width,source_outside.data()+tree.root*block);
         for(auto it=order.rbegin();it!=order.rend();++it) {
             const auto parent=*it;
             const auto& c=tree.nodes[parent].children;
@@ -236,11 +264,12 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         }
     }
     Cut prepare_cut(NodeId node) const {
-        Cut cut{node,tree.root,std::vector<double>(tree.nodes.size()),{}};
-        if(!radius) return cut;
         const auto parent=*tree.nodes[node].parent;
         const auto& kids=tree.nodes[parent].children;
         const auto sibling=kids[kids[0]==node?1:0];
+        const auto length=tree.nodes[sibling].length.value_or(.1)+tree.nodes[parent].length.value_or(.1);
+        Cut cut{node,tree.root,edge_matrices<States>(model,length),std::vector<double>(tree.nodes.size()),{}};
+        if(!radius) return cut;
         cut.anchor=*tree.nodes[parent].parent;
         for(std::size_t i=0;i<radius&&cut.anchor!=tree.root;++i)
             cut.anchor=*tree.nodes[cut.anchor].parent;
@@ -271,7 +300,13 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         return cut;
     }
 
-    bool place(Cut& cut,std::size_t begin,std::size_t width) {
+    bool place(Cut& cut,std::size_t begin,std::size_t width,Scratch& scratch,
+               std::atomic_bool& cancelled,bool owns_clock) {
+        auto& [outside,changed_full,changed_half,toward_parent,toward_midpoint,pending]=scratch;
+        auto stopped=[&]() {
+            if(owns_clock&&CpuBudget::expired()) cancelled.store(true,std::memory_order_relaxed);
+            return cancelled.load(std::memory_order_relaxed);
+        };
         const auto u=cut.node,p=*tree.nodes[u].parent,g=*tree.nodes[p].parent;
         const auto& children=tree.nodes[p].children;
         const auto sibling=children[children[0]==u?1:0];
@@ -281,17 +316,19 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         };
         // Suppress the cut parent. Only the surviving sibling edge and the
         // path from its new parent to the root have different inside messages.
-        toward_parent[sibling]=changed_full.data()+sibling*block;
-        toward_midpoint[sibling]=changed_half.data()+sibling*block;
+        toward_parent[sibling]=changed_full.data();
+        toward_midpoint[sibling]=changed_half.data();
         for(std::size_t i=0;i<width;++i) {
             const auto& row=inside[sibling*block+i];
-            toward_parent[sibling][i]=project(suppressed[sibling].full,row);
-            toward_midpoint[sibling][i]=project(suppressed[sibling].half,row);
+            toward_parent[sibling][i]=project(cut.sibling_edge.full,row);
+            toward_midpoint[sibling][i]=project(cut.sibling_edge.half,row);
         }
+        std::size_t path_slot=0;
         for(auto id=g;id!=cut.anchor;id=*tree.nodes[id].parent) {
+            ++path_slot;
             const auto c=remaining_children(id);
-            toward_parent[id]=changed_full.data()+id*block;
-            toward_midpoint[id]=changed_half.data()+id*block;
+            toward_parent[id]=changed_full.data()+path_slot*block;
+            toward_midpoint[id]=changed_half.data()+path_slot*block;
             for(std::size_t i=0;i<width;++i) {
                 const auto row=product(toward_parent[c[0]][i],toward_parent[c[1]][i]);
                 toward_parent[id][i]=project(edge[id].full,row);
@@ -302,7 +339,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         // A downward pass supplies the opposite side of every target edge.
         auto score_edge=[&](NodeId parent,NodeId w,NodeId other) {
             const bool internal=!tree.nodes[w].leaf();
-            const auto& matrix=w==sibling?suppressed[w]:edge[w];
+            const auto& matrix=w==sibling?cut.sibling_edge:edge[w];
             double sum=0.;
             for(std::size_t i=0;i<width;++i) {
                 const auto adjacent=product(outside[parent*block+i],toward_parent[other][i]);
@@ -316,11 +353,11 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         if(radius) {
             std::copy_n(source_outside.data()+cut.anchor*block,width,outside.data()+cut.anchor*block);
             for(const auto& step:cut.neighborhood) score_edge(step.parent,step.node,step.other);
-            complete=!CpuBudget::expired();
+            complete=!stopped();
         } else {
             pending.clear();pending.push_back(tree.root);
             while(!pending.empty()) {
-                if(CpuBudget::expired()) {complete=false;break;}
+                if(stopped()) {complete=false;break;}
                 const auto parent=pending.back();pending.pop_back();
                 const auto c=remaining_children(parent);
                 for(unsigned side=0;side<2;++side) {
@@ -337,38 +374,76 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         return complete;
     }
 
-    bool fill(NodeId first) {
+    bool fill(NodeId first,std::size_t remaining) {
         TimingScope timing(TimingPhase::spr_midpoint_scoring);
         cuts.clear();
-        for(auto i=position[first];i<order.size()&&cuts.size()<(radius?256:cuts_per_batch);++i) {
+        // A full radius-r ball on a binary tree contains at most
+        // 1 + 3*(2^r - 1) nodes. A short evaluation tail needs fewer cuts.
+        std::size_t targets_per_cut=order.size();
+        if(radius>0&&radius<=4) targets_per_cut=std::min(targets_per_cut,1+3*((std::size_t{1}<<radius)-1));
+        const auto capacity=std::min<std::size_t>(radius?256:cuts_per_batch,
+            std::max<std::size_t>(1,remaining/targets_per_cut));
+        cuts.reserve(capacity);
+        for(auto i=position[first];i<order.size()&&cuts.size()<capacity;++i) {
             const auto id=order[i];
             if(id!=tree.root&&tree.nodes[id].parent!=tree.root)
                 cuts.push_back(prepare_cut(id));
         }
+        const auto count=std::min<std::size_t>(requested_workers,cuts.size());
+        while(workers.size()<count)
+            workers.emplace_back(tree.nodes.size(),maximum_depth,full.data(),half.data());
         for(std::size_t begin=0;begin<patterns.masks.size();begin+=block) {
             if(CpuBudget::expired()) return false;
             const auto width=std::min(block,patterns.masks.size()-begin);
             prepare_inside(begin,width);
             if(radius) prepare_original_outside(width);
-            for(auto& cut:cuts) if(!place(cut,begin,width)) return false;
+            std::atomic_bool cancelled=false;
+            if(count==1) {
+                for(auto& cut:cuts) if(!place(cut,begin,width,workers.front(),cancelled,true)) return false;
+                continue;
+            }
+            // A worker exclusively owns its cuts and scratch. Each candidate's
+            // sites are accumulated in the same order for every worker count.
+            std::array<std::exception_ptr,4> errors{};
+            auto run=[&](std::size_t worker) {
+                try {
+                    for(std::size_t i=worker;i<cuts.size();i+=count)
+                        if(!place(cuts[i],begin,width,workers[worker],cancelled,worker==0)) break;
+                } catch(...) {
+                    errors[worker]=std::current_exception();
+                    cancelled.store(true,std::memory_order_relaxed);
+                }
+            };
+            {
+                std::vector<std::jthread> pool;
+                for(std::size_t i=1;i<count;++i) pool.emplace_back(run,i);
+                workers_used=std::max(workers_used,static_cast<unsigned>(count));
+                if(auto* session=TimingSession::current()) session->note_concurrency(workers_used);
+                run(0);
+            }
+            for(const auto& error:errors) if(error) std::rethrow_exception(error);
+            if(cancelled.load(std::memory_order_relaxed)||CpuBudget::expired()) return false;
         }
         return true;
     }
-    std::optional<double> score(NodeId cut,NodeId target) override {
+    std::optional<double> score(NodeId cut,NodeId target,std::size_t remaining) override {
+        if(!cuts.empty()&&cuts[current_cut].node==cut) return cuts[current_cut].scores[target];
         auto where=std::find_if(cuts.begin(),cuts.end(),[cut](const auto& c){return c.node==cut;});
         if(where==cuts.end()) {
-            if(!fill(cut)) {cuts.clear();return std::nullopt;}
+            if(!fill(cut,remaining)) {cuts.clear();return std::nullopt;}
             where=cuts.begin();
         }
+        current_cut=static_cast<std::size_t>(where-cuts.begin());
         return where->scores[target];
     }
 };
 
-SprSequenceLikelihood::SprSequenceLikelihood(const Tree& t,const Patterns& p,const Substitution& s,std::size_t radius) {
-    if(s.states==4) impl_=std::make_unique<Workspace<4>>(t,p,s,radius);
-    else if(s.states==20) impl_=std::make_unique<Workspace<20>>(t,p,s,radius);
+SprSequenceLikelihood::SprSequenceLikelihood(const Tree& t,const Patterns& p,const Substitution& s,std::size_t radius,unsigned workers) {
+    if(s.states==4) impl_=std::make_unique<Workspace<4>>(t,p,s,radius,workers);
+    else if(s.states==20) impl_=std::make_unique<Workspace<20>>(t,p,s,radius,workers);
     else invalid("SPR midpoint scoring requires DNA or protein states");
 }
 SprSequenceLikelihood::~SprSequenceLikelihood()=default;
-std::optional<double> SprSequenceLikelihood::score(NodeId cut,NodeId target) {return impl_->score(cut,target);}
+unsigned SprSequenceLikelihood::workers_used() const noexcept {return impl_->workers_used;}
+std::optional<double> SprSequenceLikelihood::score(NodeId cut,NodeId target,std::size_t remaining) {return impl_->score(cut,target,remaining);}
 }

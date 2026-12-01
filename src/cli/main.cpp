@@ -42,7 +42,7 @@ Usage:
              (NNI batching defaults on for FreeRate ML SPR with branch optimization,
               ordinary root scoring and no local MSC selection)
              [--mad-branch-newton|--mad-branch-brent]
-             [--spr-radius DISTANCE] [--spr-staging on|off|radius4-then-full] [--spr-batching on|off]
+             [--spr-radius DISTANCE] [--spr-staging on|off|radius4-then-full|radius4-adaptive] [--spr-batching on|off]
              [--candidate-refinements 8] [--sequence-seed on|off|screened]
              [--root-eta-profile on|off] [--root-support conditional|off]
              [--root-cache-mib 0..16384] [--inside-cache-mib 0..16384]
@@ -111,7 +111,7 @@ infer --progress-log writes flushed JSONL snapshots every 30 seconds by default.
 It estimates remaining wall time for the active scan or branch pass when enough work has been measured.
 --progress-interval accepts 0.001..86400 seconds and requires --progress-log.
 Inclusive timings overlap. Exclusive timings are summed across active workers.
-Infer accepts --threads N (default 1). Large undated DTL final verification and rate diagnostics use up to four workers. Search uses one worker (--seed 0).
+Infer accepts --threads N (default 1). Eligible FreeRate model fits and SPR scoring, large undated DTL final verification and rate diagnostics use up to four workers (--seed 0).
 --memory-limit plans the whole-process budget with safety reserve, automatically
 sizes caches and streams site patterns when needed. Explicit cache sizes are
 ceilings. RSS is checked; this option does not install an OS hard RSS limit.
@@ -186,10 +186,11 @@ aioi::ValidationOptions arguments(int argc, char** argv,aioi::AnalysisOptions* a
                 analysis->search.nni_batching=value=="on";
             }
             else if(name=="--spr-staging") {
-                if(value!="on"&&value!="off"&&value!="radius4-then-full")
-                    aioi::invalid("--spr-staging must be on, off or radius4-then-full");
+                if(value!="on"&&value!="off"&&value!="radius4-then-full"&&value!="radius4-adaptive")
+                    aioi::invalid("--spr-staging must be on, off, radius4-then-full or radius4-adaptive");
                 analysis->search.spr_staging=value=="on";
-                analysis->search.spr_expand_on_stall=value=="radius4-then-full";
+                analysis->search.spr_adaptive_fitting=value=="radius4-adaptive";
+                analysis->search.spr_expand_on_stall=(value=="radius4-then-full"||analysis->search.spr_adaptive_fitting);
             }
             else if(name=="--spr-batching") {
                 if(value!="on"&&value!="off") aioi::invalid("--spr-batching must be on or off");

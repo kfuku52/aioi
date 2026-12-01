@@ -36,6 +36,8 @@ struct SearchOptions {
     bool nni_prefit=false;
     bool spr_batching=false;
     bool spr_expand_on_stall=false;
+    bool spr_adaptive_fitting=false;
+    unsigned spr_scoring_workers=1;
 };
 struct SearchResult {
     Tree tree;JointScore score;std::size_t evaluations=0,accepted_moves=0,branch_updates=0,rounds=0;
@@ -47,6 +49,7 @@ struct SearchResult {
     std::vector<std::string> trace;
     std::size_t completed_neighborhoods=0,completed_rounds=0,evaluation_allowance=0;
     double starting_objective=-std::numeric_limits<double>::infinity();
+    unsigned spr_scoring_workers_used=1;
 };
 struct SearchModel {
     SequenceLikelihood& sequence;

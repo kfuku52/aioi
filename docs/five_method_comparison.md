@@ -1,3 +1,15 @@
+## December 2 — SPR workers and adaptive fitting
+
+All five methods completed 112/112 inputs with zero missing, failed, partial or timed-out rows. The 560 objectives, trees and accuracy records matched the pushed build. The 224 GeneRax rows reuse exact execution keys measured on December 2, and all 336 Aioi rows were fresh. The one-worker regression used a 60-second wall ceiling and a 500,000-evaluation cap for Aioi, with concurrent validation on the host. [Per-method records and 1,120 independent RF checks](validation/free-rate-spr-workers-20261202.json)
+
+| Method | Completed | Normalized RF | Family-mean wall seconds |
+|---|---:|---:|---:|
+| GeneRax DL | 112/112 | 0.1300 | 0.179 |
+| GeneRax DTL | 112/112 | 0.0981 | 0.186 |
+| aioi DL | 112/112 | 0.1336 | 0.351 |
+| aioi DTL | 112/112 | 0.1046 | 0.332 |
+| aioi DTLX | 112/112 | 0.0866 | 0.852 |
+
 ## December 2 — bounded candidate scoring and AVX
 
 All 112 registered inputs completed for each method, with zero missing, failures, partials or timeouts. All 560 trees, objectives and accuracy measurements matched the pushed binary. The December 2 one-thread GeneRax timings were reused under their exact execution keys. All Aioi timings were measured again, with other work running on the host. Each command had a 60-second ceiling and Aioi had a 500,000-evaluation cap. [Recorded conditions and 1,120 independent RF checks](validation/free-rate-bounded-candidates-20261202.json)

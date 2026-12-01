@@ -378,7 +378,12 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         }
         if(result.score.objective>previous) trace("initial-GTR-parameters");
     }
-    if(!all_branches(2)) return result;
+    const bool fit_free_rate=model.fit_sequence_parameters&&seq.uses_free_rate();
+    const bool expand_on_stall=options.spr_expand_on_stall&&options.stream_spr&&fit_free_rate&&
+        options.optimize_branches&&options.topology_moves=="spr"&&options.spr_radius==0&&
+        !options.mad_rooting&&!model.local_msc;
+    const bool adaptive=options.spr_adaptive_fitting&&expand_on_stall;
+    if(!all_branches(adaptive?1:2)) return result;
     if(model.probe_distant_tips && options.optimize_branches && options.topology_moves=="spr" &&
        options.spr_radius==0 && result.evaluations<options.max_evaluations && !MemoryBudget::current()) {
         ProgressPhase phase("tip_spr_probe");
@@ -434,15 +439,14 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
     if(model.fit_sequence_parameters) {
         ProgressPhase progress_phase("sequence_parameter_fitting");
         if(!model.fit_sequence_parameters(result.tree,result.score,result.evaluations,options.max_evaluations)) {result.budget_exhausted=true;result.stop_reason=evaluation_limit_reason();return result;}
-        trace("initial-DNA-parameters");if(!all_branches(2)) return result;
+        trace("initial-DNA-parameters");if(!all_branches(adaptive?1:2)) return result;
     }
     // On a poor starting tree, estimating a rate as exactly zero can lock out
     // useful topology changes. First optimize the supplied positive-rate model,
     // then alternate ML parameter and tree updates under the same likelihood.
     bool parameters_active=!model.fit_parameters;
-    const bool fit_free_rate=model.fit_sequence_parameters&&seq.uses_free_rate();
     const bool can_refit=model.fit_parameters||options.optimize_branches;
-    constexpr double free_rate_round_tolerance=0.001;
+    const double free_rate_round_tolerance=adaptive?.03:.001;
     struct Candidate {
         JointScore score;
         double eta;
@@ -473,16 +477,29 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         }
         return true;
     };
-    const bool expand_on_stall=options.spr_expand_on_stall&&options.stream_spr&&fit_free_rate&&
-        options.optimize_branches&&options.topology_moves=="spr"&&options.spr_radius==0&&
-        !options.mad_rooting&&!model.local_msc;
     bool unrestricted_round=false;
+    // Open the full neighborhood after warmup or two small local gains.
+    unsigned small_local_rounds=0,rounds_since_fit=0;
+    auto refit_after_move=[&]() {
+        if(!adaptive) return (!parameters_active||fit())&&all_branches(4);
+        ++rounds_since_fit;
+        if(parameters_active&&rounds_since_fit>=3) {
+            rounds_since_fit=0;
+            if(!fit()) return false;
+        }
+        return all_branches(1);
+    };
     // Initialization and the first neighborhood may cost more than the size
     // estimate. Let that calibration round use the stage's hard ceiling.
     std::size_t peak_round_work=0;
-    auto finish_improving_round=[&](std::size_t start) {
+    auto finish_improving_round=[&](std::size_t start,double starting_score) {
         ++result.completed_rounds;
-        unrestricted_round=false;
+        if(adaptive&&parameters_active&&!unrestricted_round) {
+            const double gain=result.score.objective-starting_score;
+            small_local_rounds=gain<1.?small_local_rounds+1:0;
+            unrestricted_round=result.completed_rounds==6||small_local_rounds>=2;
+            if(unrestricted_round) {small_local_rounds=0;trace("spr-broaden");}
+        } else {unrestricted_round=false;small_local_rounds=0;}
         if(options.automatic_round_allowance) {
             peak_round_work=std::max(peak_round_work,result.evaluations-start);
             const auto remaining=hard_ceiling-result.evaluations;
@@ -605,15 +622,16 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         auto evaluate_spr=[&](const CandidateTreeView& candidate,SprMove move,JointScore& score,
                               std::optional<detail::SprSequenceLikelihood>& batch) {
             std::optional<double> likelihood;
-            if(batch&&options.max_evaluations-result.evaluations>=16*current.nodes.size()) {
-                likelihood=batch->score(move.pruned,move.target);
+            if(batch&&result.evaluations<options.max_evaluations) {
+                likelihood=batch->score(move.pruned,move.target,options.max_evaluations-result.evaluations);
+                result.spr_scoring_workers_used=std::max(result.spr_scoring_workers_used,batch->workers_used());
                 if(!likelihood) {stop_cpu();return false;}
             }
             return evaluate_placement(candidate,score,likelihood?&*likelihood:nullptr);
         };
         auto can_batch_spr=[&](std::size_t radius,std::optional<std::size_t> unrestricted_size) {
             return midpoint_eligible && (unrestricted_size||(radius>0&&radius<=4)) &&
-                   options.max_evaluations-result.evaluations>=16*current.nodes.size();
+                   options.max_evaluations-result.evaluations>=current.nodes.size();
         };
         auto scan_spr=[&](std::size_t radius, bool learn, bool filter) {
             ProgressPhase progress_phase(learn?"spr_radius2":filter?"spr_radius4_screened":"spr_scan");
@@ -625,7 +643,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             if(keep_ranked&&!MemoryBudget::current()) ranked_spr_radius=radius;
             std::optional<detail::SprSequenceLikelihood> batch;
             if(can_batch_spr(radius,size))
-                batch.emplace(current,seq.compressed_patterns(),seq.current_substitution(),radius);
+                batch.emplace(current,seq.compressed_patterns(),seq.current_substitution(),radius,options.spr_scoring_workers);
             ProgressWork work(size?"candidate":"prune_entry",
                 track_work?std::optional{size.value_or(candidates.prune_scan_size())}:std::nullopt);
             while(candidates.next()) {
@@ -726,8 +744,8 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 moves.resize(moves.size()/2);
             }
             if(moves.size()>=2) {
-                if((parameters_active&&!fit())||!all_branches(4)) return result;
-                finish_improving_round(round_start_evaluations);
+                if(!refit_after_move()) return result;
+                finish_improving_round(round_start_evaluations,original_score);
                 continue;
             }
         }
@@ -823,8 +841,8 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 ++result.accepted_moves;
                 result.spr_moves+=moves.size();
                 trace("spr-batch",moves.size());
-                if((parameters_active&&!fit())||!all_branches(4)) return result;
-                finish_improving_round(round_start_evaluations);
+                if(!refit_after_move()) return result;
+                finish_improving_round(round_start_evaluations,original_score);
                 break;
             }
             if(moves.size()>=2) continue;
@@ -885,13 +903,19 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             // Finish the current tree's alternating optimization before
             // spending work on broader branch-refined topology proposals.
             const double before=result.score.objective;parameters_active=true;
-            if(!fit()||!all_branches(8)) return result;
+            if(!fit()||!all_branches(adaptive?3:8)) return result;
             const double continuous_gain=result.score.objective-before;
             if(continuous_gain>(fit_free_rate?free_rate_round_tolerance:1e-7)) {
-                finish_improving_round(round_start_evaluations);
+                finish_improving_round(round_start_evaluations,original_score);
                 continue;
             }
             free_rate_plateau=fit_free_rate&&continuous_gain>1e-7;
+            if(adaptive&&!unrestricted_round) {
+                ++result.completed_rounds;
+                unrestricted_round=true;small_local_rounds=0;
+                trace("spr-broaden");
+                continue;
+            }
             // Even a flat parameter update can change another tree's score.
             // Never retain proposals scored under the previous Q or DTL rates.
             best={result.tree,result.score,"none",model.eta};
@@ -905,7 +929,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                         if(!replay) {
                             replay.emplace(current,*ranked_spr_radius);
                             if(can_batch_spr(*ranked_spr_radius,replay->unrestricted_size()))
-                                batch.emplace(current,seq.compressed_patterns(),seq.current_substitution(),*ranked_spr_radius);
+                                batch.emplace(current,seq.compressed_patterns(),seq.current_substitution(),*ranked_spr_radius,options.spr_scoring_workers);
                         }
                         // Materialized candidates carry their own fitted branches or
                         // roots. Seek past those and any moves skipped by screening.
@@ -946,7 +970,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             // is still a bounded neighborhood check, not a global certificate.
             std::vector<std::size_t> ids(ranked.size()),rescue;std::iota(ids.begin(),ids.end(),0);
             for(unsigned criterion=0;criterion<3;++criterion) {
-                const auto count=criterion==0?std::size_t{32}:std::size_t{8};
+                const std::size_t count=criterion==0?(adaptive?8:32):(adaptive?3:8);
                 detail::candidate_score_prefix(ids,ranked,criterion,count);
                 for(std::size_t j=0;j<std::min(count,ids.size());++j) if(std::find(rescue.begin(),rescue.end(),ids[j])==rescue.end()) rescue.push_back(ids[j]);
             }
@@ -971,8 +995,8 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             trace("stop");
             return result;
         }
-        if((parameters_active&&!fit())||!all_branches(4)) return result;
-        finish_improving_round(round_start_evaluations);
+        if(!refit_after_move()) return result;
+        finish_improving_round(round_start_evaluations,original_score);
     }
     result.budget_exhausted=true;result.stop_reason="max-rounds";trace("budget");return result;
 }

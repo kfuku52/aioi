@@ -467,12 +467,14 @@ if(NOT spr_staging_enabled OR NOT staged_moves EQUAL 1 OR NOT staged_full EQUAL 
     message(FATAL_ERROR "A staged SPR acceptance must be counted without claiming a completed full neighborhood")
 endif()
 expect_exit(3 infer ${batch} --spr-staging radius4-then-full --spr-radius 4)
+expect_exit(3 infer ${batch} --spr-staging radius4-adaptive --spr-radius 4)
 file(WRITE "${work}/flat-r4.fa" ">a\nACGTACGT\n>b\nACGTACGT\n>c\nACGTACGT\n>d\nACGTACGT\n")
-set(fallback --species-tree "${work}/species.nwk" --gene-tree "${work}/gene.nwk"
+set(flat_inputs --species-tree "${work}/species.nwk" --gene-tree "${work}/gene.nwk"
     --alignment "${work}/flat-r4.fa" --mapping "${work}/mapping.tsv"
     --datatype dna --model GTR+R4 --reconciliation none --parameter-mode ml
     --root-search fixed --spr-radius 0 --sequence-seed off --nni-batching off
-    --spr-staging radius4-then-full --max-evaluations 20000)
+    --max-evaluations 20000)
+set(fallback ${flat_inputs} --spr-staging radius4-then-full)
 expect_exit(6 infer ${fallback} --max-rounds 1 --prefix "${work}/local-spr-stall" --force)
 string(JSON full_before GET "${last_output}" search_budget stages 0 completed_neighborhoods)
 file(STRINGS "${work}/local-spr-stall.search.jsonl" widen REGEX [=["spr-broaden"]=])
@@ -484,6 +486,21 @@ string(JSON mode GET "${last_output}" search spr_staging_mode)
 string(JSON full_after GET "${last_output}" search_budget stages 0 completed_neighborhoods)
 if(NOT mode STREQUAL "radius4-then-full" OR NOT full_after EQUAL 1)
     message(FATAL_ERROR "A staged fit must report the full scan before ordinary termination")
+endif()
+
+set(adaptive_spr_inputs ${flat_inputs} --spr-staging radius4-adaptive)
+expect_exit(6 infer ${adaptive_spr_inputs} --max-rounds 1 --prefix "${work}/adaptive-before-full" --force)
+string(JSON full_before GET "${last_output}" search_budget stages 0 completed_neighborhoods)
+if(NOT full_before EQUAL 0)
+    message(FATAL_ERROR "A bounded adaptive round must not count as an unrestricted scan")
+endif()
+expect_exit(0 infer ${adaptive_spr_inputs} --max-rounds 10 --prefix "${work}/adaptive-full" --force)
+string(JSON adaptive_mode GET "${last_output}" search spr_staging_mode)
+string(JSON schedule GET "${last_output}" search parameter_schedule)
+string(JSON full_after GET "${last_output}" search_budget stages 0 completed_neighborhoods)
+if(NOT adaptive_mode STREQUAL "radius4-adaptive" OR NOT schedule MATCHES "refit_every_third"
+   OR full_after LESS 1)
+    message(FATAL_ERROR "An ordinary adaptive stop must report its parameter schedule and unrestricted scan")
 endif()
 
 file(WRITE "${work}/unrooted.nwk" "(a:0.1,c:0.1,(b:0.1,d:0.1):0.2);\n")
