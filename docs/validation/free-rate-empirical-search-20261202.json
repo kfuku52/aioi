@@ -11,6 +11,17 @@
       "full_termination": true,
       "stdout_sha256": "061c2defcc50ad632ff93e4768466638ce0374baa8ef13754ccfb4e111a0cd26"
     },
+    "generax-localmpi4-aa": {
+      "ranks": 4,
+      "rank_check": [
+        "node-e1ac5",
+        "node-e1ac5",
+        "node-e1ac5",
+        "node-e1ac5"
+      ],
+      "full_termination": false,
+      "stdout_sha256": "92267447868ad5131735a25e7eccb3f8c8b934d3d3b73a286e296726d14a154d"
+    },
     "generax-localmpi8-dna": {
       "ranks": 8,
       "rank_check": [
@@ -42,7 +53,7 @@
       "stdout_sha256": "bffa324ec3f3762c8ea76cb40b4d5f6613577d17c0bc2cd785f3a50867e5d9b0"
     }
   },
-  "snapshot_JST": "2026-12-02T08:54:49+09:00",
+  "snapshot_JST": "2026-12-02T08:59:38+09:00",
   "sources": {
     "delivered_revision": "14aba826",
     "model_worker_revision": "f56ff9e0",
@@ -1703,6 +1714,246 @@
           "starting_file_sha256": "3c0033a1725df972e12dd564404fd2eca4eea04da3219bf5e26326c11427609b"
         }
       ]
+    },
+    "afterrates4-aa": {
+      "tree_sha256": "4b6c1883df04481b1539d3a99e0feb18dfc40a2956638f3c11a35270764fe38d",
+      "datatype": "aa",
+      "best": -77912.5643,
+      "delta": 37.90210000000661,
+      "starts": [
+        {
+          "score": -77912.5655,
+          "RF_to_submitted": 0,
+          "treefile_sha256": "ae4c74f22c28887c177f8b4a31faf3f8454b846252a22fb114796059c6034383",
+          "alignment_sha256": "98269ff1557d73b732abd1f5db3204ceeb872ed6043104632b145bc8629106d6",
+          "iqtree_sha256": "c5bc5423664cde56253cf58c8c07dfce86fec8177daf55c50d799e275d0b7a9f",
+          "starting_file_sha256": "cd80edb596765bf67ecb75a61863107c1e930f34a27d8b7fa3a51d603346809c"
+        },
+        {
+          "score": -77912.5643,
+          "RF_to_submitted": 0,
+          "treefile_sha256": "1c914ab9bc59054d9246215577df85c38fb375032621a858ff3a5f56a706d7f5",
+          "alignment_sha256": "98269ff1557d73b732abd1f5db3204ceeb872ed6043104632b145bc8629106d6",
+          "iqtree_sha256": "c5bc5423664cde56253cf58c8c07dfce86fec8177daf55c50d799e275d0b7a9f",
+          "starting_file_sha256": "3745bf8f6f60a43952fe983ba1abad7795e9ad4c179a97ec24714fcf1309312f"
+        }
+      ]
+    },
+    "eightcut-dna-off": {
+      "tree_sha256": "a03bbff3a6f5e2e8b8fd68a7fc246155b51634f98956ad61c9057f73556ce2af",
+      "datatype": "dna",
+      "best": -151912.9777,
+      "delta": -3.7880999999761116,
+      "starts": [
+        {
+          "score": -151912.9777,
+          "RF_to_submitted": 0,
+          "treefile_sha256": "5916b5d440fc5a9aff462b5fee6541cb191c9ab4c87be3c5e1c635e769332e1e",
+          "alignment_sha256": "457e0c225ba41af359130a31dbbab568a627540789b71a6652ef02b6b2493a34",
+          "iqtree_sha256": "c5bc5423664cde56253cf58c8c07dfce86fec8177daf55c50d799e275d0b7a9f",
+          "starting_file_sha256": "062000e4c394d87db27c467bce2d22f9e276f506a4b7ffa35f532a6d5e1a5ef7"
+        },
+        {
+          "score": -151913.0344,
+          "RF_to_submitted": 0,
+          "treefile_sha256": "4cc187ec4fe828de25201524e1906b0c6628e447c87dfacb31b746b14d6e7933",
+          "alignment_sha256": "457e0c225ba41af359130a31dbbab568a627540789b71a6652ef02b6b2493a34",
+          "iqtree_sha256": "c5bc5423664cde56253cf58c8c07dfce86fec8177daf55c50d799e275d0b7a9f",
+          "starting_file_sha256": "ab9dc7e8edec31b1de6338809895cb91502bbf538f88e2d0a8de427dde5a2276"
+        }
+      ]
+    },
+    "follow-aa-off": {
+      "tree_sha256": "d97c2edb9f8110f582aef139d3122bc13200cec35f5b6fe57f17198b2a1fa54d",
+      "datatype": "aa",
+      "best": -77914.7902,
+      "delta": 35.6762000000017,
+      "starts": [
+        {
+          "score": -77914.7902,
+          "RF_to_submitted": 0,
+          "treefile_sha256": "f3967a989bca98a5cdd20dd1cb871ce1c3ece21836704c878038991676ca660d",
+          "alignment_sha256": "98269ff1557d73b732abd1f5db3204ceeb872ed6043104632b145bc8629106d6",
+          "iqtree_sha256": "c5bc5423664cde56253cf58c8c07dfce86fec8177daf55c50d799e275d0b7a9f",
+          "starting_file_sha256": "3ca46638a6f808113c2565d827bc758cef115bd2eb0c37ebce9638d24ccf59ad"
+        },
+        {
+          "score": -77914.8246,
+          "RF_to_submitted": 0,
+          "treefile_sha256": "afeb66810c2b98194e801dbad1f624ede90be41e2d37a7f40b21227d4aae8f09",
+          "alignment_sha256": "98269ff1557d73b732abd1f5db3204ceeb872ed6043104632b145bc8629106d6",
+          "iqtree_sha256": "c5bc5423664cde56253cf58c8c07dfce86fec8177daf55c50d799e275d0b7a9f",
+          "starting_file_sha256": "422da10901255c2d57d525de6670023e9d48a92d6307980e10d6a49e66a1a34a"
+        }
+      ]
+    },
+    "plain1-dtlx-dna": {
+      "tree_sha256": "4a07dbdaee5ab3a2659658c990bb9a17808317af47c830979cd9d992293561f5",
+      "datatype": "dna",
+      "best": -151912.9058,
+      "delta": -3.716199999995297,
+      "starts": [
+        {
+          "score": -151912.9058,
+          "RF_to_submitted": 0,
+          "treefile_sha256": "11f6f281505f9f214bd0682e4a42fb279c58cf8a35077afa12dec3569b617b2b",
+          "alignment_sha256": "457e0c225ba41af359130a31dbbab568a627540789b71a6652ef02b6b2493a34",
+          "iqtree_sha256": "c5bc5423664cde56253cf58c8c07dfce86fec8177daf55c50d799e275d0b7a9f",
+          "starting_file_sha256": "046fb858176492190e4c832463746fe9a1a2044df14c2a924a063206ed51f5ce"
+        },
+        {
+          "score": -151913.0417,
+          "RF_to_submitted": 0,
+          "treefile_sha256": "caceabd7078fa2b3094761fdfd5e507d7e78b440452becbb3e7a6b8e382af199",
+          "alignment_sha256": "457e0c225ba41af359130a31dbbab568a627540789b71a6652ef02b6b2493a34",
+          "iqtree_sha256": "c5bc5423664cde56253cf58c8c07dfce86fec8177daf55c50d799e275d0b7a9f",
+          "starting_file_sha256": "ba1b4826604d95fd94496d47525d78e3951a17e5975ea7f68582ca9490bb7916"
+        }
+      ]
+    },
+    "plain4-aa-off": {
+      "tree_sha256": "ce8230cf671a51841e018ebf7bfb87b388eaf8cec6174ba96c0bee1b62553763",
+      "datatype": "aa",
+      "best": -77914.6229,
+      "delta": 35.84350000000268,
+      "starts": [
+        {
+          "score": -77914.6235,
+          "RF_to_submitted": 0,
+          "treefile_sha256": "82c1ecafce9209aa881779354042064a7c5d9d0074491493a6c4dec54b743ef4",
+          "alignment_sha256": "98269ff1557d73b732abd1f5db3204ceeb872ed6043104632b145bc8629106d6",
+          "iqtree_sha256": "c5bc5423664cde56253cf58c8c07dfce86fec8177daf55c50d799e275d0b7a9f",
+          "starting_file_sha256": "3cfa6d457b3d8171ef1c18d94b2dc31bce826248f1735b45a847aec9214f4d5f"
+        },
+        {
+          "score": -77914.6229,
+          "RF_to_submitted": 0,
+          "treefile_sha256": "01b452e636a7241b0a6b50e862a792bb26ebfe014850e92fcfc8e0eab87b0428",
+          "alignment_sha256": "98269ff1557d73b732abd1f5db3204ceeb872ed6043104632b145bc8629106d6",
+          "iqtree_sha256": "c5bc5423664cde56253cf58c8c07dfce86fec8177daf55c50d799e275d0b7a9f",
+          "starting_file_sha256": "c4ecced16339bb67b057e3190aec8984d5f8866b6267d7ff03f6762a4d0e9607"
+        }
+      ]
+    },
+    "projected-aa-off": {
+      "tree_sha256": "6983a316b91bb96df36b28afc3a22e0adc7923b1ccdda336fa1cfe099701572c",
+      "datatype": "aa",
+      "best": -77914.6104,
+      "delta": 35.85599999999977,
+      "starts": [
+        {
+          "score": -77914.6104,
+          "RF_to_submitted": 0,
+          "treefile_sha256": "e7559a94a50d14ead11c142a6cc77d01329d417903677d2f281ecc457f790203",
+          "alignment_sha256": "98269ff1557d73b732abd1f5db3204ceeb872ed6043104632b145bc8629106d6",
+          "iqtree_sha256": "c5bc5423664cde56253cf58c8c07dfce86fec8177daf55c50d799e275d0b7a9f",
+          "starting_file_sha256": "2de9317a5533cdf048ea2f23e3fb6cc21a3a66d567ff02e86f74283744f26e8f"
+        },
+        {
+          "score": -77914.6106,
+          "RF_to_submitted": 0,
+          "treefile_sha256": "39bbc909c45e4efdd9750a6d0862d6f9764dedc4fe1644110f3db3691eb09f66",
+          "alignment_sha256": "98269ff1557d73b732abd1f5db3204ceeb872ed6043104632b145bc8629106d6",
+          "iqtree_sha256": "c5bc5423664cde56253cf58c8c07dfce86fec8177daf55c50d799e275d0b7a9f",
+          "starting_file_sha256": "754f82468a691d29c4ccb5ed7eb3429a9cb077ba1b4f46b9241bec8117c950fc"
+        }
+      ]
+    },
+    "projected-dtlx-aa": {
+      "tree_sha256": "ce749517cf8862cf9b4abe3d06038990dc22b09e7ec6a61d706cacfdda4c9eaa",
+      "datatype": "aa",
+      "best": -77914.8349,
+      "delta": 35.63150000000314,
+      "starts": [
+        {
+          "score": -77914.8349,
+          "RF_to_submitted": 0,
+          "treefile_sha256": "5f30d78c684b2382a626f7da0babd910309154d8ac1688d44c9ee8b00b6bb761",
+          "alignment_sha256": "98269ff1557d73b732abd1f5db3204ceeb872ed6043104632b145bc8629106d6",
+          "iqtree_sha256": "c5bc5423664cde56253cf58c8c07dfce86fec8177daf55c50d799e275d0b7a9f",
+          "starting_file_sha256": "d25be09d850f77c3f5370172d03df888c40b2e86c2e890c3728e084c0dd07cda"
+        },
+        {
+          "score": -77914.8662,
+          "RF_to_submitted": 0,
+          "treefile_sha256": "9b15d1471db2c01e96693b1a5ebc9f700df02c595aa063a9284cbf9dc7c25ca2",
+          "alignment_sha256": "98269ff1557d73b732abd1f5db3204ceeb872ed6043104632b145bc8629106d6",
+          "iqtree_sha256": "c5bc5423664cde56253cf58c8c07dfce86fec8177daf55c50d799e275d0b7a9f",
+          "starting_file_sha256": "49b2f4e34b06c1e05721c89e20e4b053d47070c9be354e8ec43fe02a56c868d3"
+        }
+      ]
+    },
+    "projected-dtlx-dna": {
+      "tree_sha256": "6173642ed07ba7046eadd0c8a34a14e068edf3fe2454a0cda346bfc98ca11b8e",
+      "datatype": "dna",
+      "best": -151912.9009,
+      "delta": -3.71129999999539,
+      "starts": [
+        {
+          "score": -151912.9009,
+          "RF_to_submitted": 0,
+          "treefile_sha256": "f9da99fb22b07d2c55cf470feb8b8afb3ff700bc326a9be5d65d7873429d71ce",
+          "alignment_sha256": "457e0c225ba41af359130a31dbbab568a627540789b71a6652ef02b6b2493a34",
+          "iqtree_sha256": "c5bc5423664cde56253cf58c8c07dfce86fec8177daf55c50d799e275d0b7a9f",
+          "starting_file_sha256": "7f073a96b561064259ab701b0d811c9f4048a17068da869283d312b32e165e41"
+        },
+        {
+          "score": -151913.0417,
+          "RF_to_submitted": 0,
+          "treefile_sha256": "caceabd7078fa2b3094761fdfd5e507d7e78b440452becbb3e7a6b8e382af199",
+          "alignment_sha256": "457e0c225ba41af359130a31dbbab568a627540789b71a6652ef02b6b2493a34",
+          "iqtree_sha256": "c5bc5423664cde56253cf58c8c07dfce86fec8177daf55c50d799e275d0b7a9f",
+          "starting_file_sha256": "ba1b4826604d95fd94496d47525d78e3951a17e5975ea7f68582ca9490bb7916"
+        }
+      ]
+    },
+    "projectedfour-aa-off": {
+      "tree_sha256": "cb47302e837380a7b70314ba3c54095023578da8ac8e447aaca9516cdda22cda",
+      "datatype": "aa",
+      "best": -77909.1669,
+      "delta": 41.299500000008265,
+      "starts": [
+        {
+          "score": -77909.1685,
+          "RF_to_submitted": 0,
+          "treefile_sha256": "a614d1ba59465d6445e70427364044b3fafa760e08aec4e72cf7fd32bc91267d",
+          "alignment_sha256": "98269ff1557d73b732abd1f5db3204ceeb872ed6043104632b145bc8629106d6",
+          "iqtree_sha256": "c5bc5423664cde56253cf58c8c07dfce86fec8177daf55c50d799e275d0b7a9f",
+          "starting_file_sha256": "87b4014b1f265272fc348feeaebb326248ce41391ff98a90cc440d680bbd9c86"
+        },
+        {
+          "score": -77909.1669,
+          "RF_to_submitted": 0,
+          "treefile_sha256": "b58e884263eac911fe79f494c30135491e0ad0b2d4c8f5e3bc6673daa61ad5a8",
+          "alignment_sha256": "98269ff1557d73b732abd1f5db3204ceeb872ed6043104632b145bc8629106d6",
+          "iqtree_sha256": "c5bc5423664cde56253cf58c8c07dfce86fec8177daf55c50d799e275d0b7a9f",
+          "starting_file_sha256": "92ca5f356c4c043d046b9dd46a51cb027d707d51fdec30bc7f7c319f9b8233f5"
+        }
+      ]
+    },
+    "qualified4-dna-on": {
+      "tree_sha256": "67dcd3b0a536f49cb39b6a5c7a56cd241b8d9ecffc41667b00be96e86c885e8c",
+      "datatype": "dna",
+      "best": -151905.3479,
+      "delta": 3.8417000000190455,
+      "starts": [
+        {
+          "score": -151905.3479,
+          "RF_to_submitted": 0,
+          "treefile_sha256": "b81259308a861573de6d72409deceb442c02eed87f734b8ca2a8e67f6d73e1b6",
+          "alignment_sha256": "457e0c225ba41af359130a31dbbab568a627540789b71a6652ef02b6b2493a34",
+          "iqtree_sha256": "c5bc5423664cde56253cf58c8c07dfce86fec8177daf55c50d799e275d0b7a9f",
+          "starting_file_sha256": "ad8198325255e28081036812adce482ad09d7d8c60e0e10e97a1d5a81595a826"
+        },
+        {
+          "score": -151905.394,
+          "RF_to_submitted": 0,
+          "treefile_sha256": "9562ba8940fd7b54d5240ad45e00134ba56c19e8bad6e8fe94cd9da7a59411ea",
+          "alignment_sha256": "457e0c225ba41af359130a31dbbab568a627540789b71a6652ef02b6b2493a34",
+          "iqtree_sha256": "c5bc5423664cde56253cf58c8c07dfce86fec8177daf55c50d799e275d0b7a9f",
+          "starting_file_sha256": "cb587c13512ee87c887d1886749faf562fdaf12b4e40869eacebc911fe3a5364"
+        }
+      ]
     }
   },
   "enrolled_suites": {
@@ -1710,9 +1961,7 @@
       "expected": 12,
       "states": {
         "completed": 8,
-        "partial: max-wall-seconds (independent profile pending)": 2,
-        "partial: max-wall-seconds": 1,
-        "running-at-snapshot": 1
+        "partial: max-wall-seconds": 4
       },
       "arms": [
         {
@@ -1927,9 +2176,51 @@
         },
         {
           "case": "projected-aa-off",
-          "state": "partial: max-wall-seconds (independent profile pending)",
-          "native_wall_seconds": 3000.2662528348155,
+          "state": "partial: max-wall-seconds",
+          "scores": {
+            "profile_sequence": -77914.6106,
+            "fixed_dtl_combined": -80705.55886354648,
+            "generax_evaluation_combined": -79221.7206
+          },
+          "changes_from_own_start": {
+            "profile_sequence": 35.85580000000482,
+            "fixed_dtl_combined": 78.99737604857364,
+            "generax_evaluation_combined": 77.93580000000657
+          },
+          "details": {
+            "stop_reason": "max-wall-seconds",
+            "evaluations": 7774190,
+            "rounds": 40,
+            "topology_candidates": 6563449,
+            "branch_updates": 41263
+          },
+          "objective": {
+            "feasible": true,
+            "log_sequence": -77915.52648784789,
+            "log_reconciliation": -2291.44653237378,
+            "log_ascertainment_correction": 1.8810097976016864,
+            "log_parameter_prior": 0,
+            "objective_value": -80206.97302022167,
+            "objective_kind": "joint_tree_ml"
+          },
+          "group_sizes": [],
+          "unrooted_RF_to_start": 282,
           "return_code": 6,
+          "native_wall_seconds": 3000.2662528348155,
+          "tree_sha256": "6983a316b91bb96df36b28afc3a22e0adc7923b1ccdda336fa1cfe099701572c",
+          "archive_sha256": "0c6b21e31d9499c4256a48a733c833bd2ef078467ade1d2fcb84dc2d63ab18a3",
+          "fitted_eta": null,
+          "native_work": {
+            "evaluations": 7774190,
+            "accepted_moves": 40,
+            "rounds": 40,
+            "topology_candidates": 6563449,
+            "branch_updates": 41263,
+            "stop_reason": "max-wall-seconds",
+            "final_verification_evaluations": 1
+          },
+          "program_version": "0.1.43-dev",
+          "peak_RSS_KiB": 1404736,
           "job": "133940062",
           "task": "3",
           "host": "node-b4530",
@@ -1984,23 +2275,7 @@
             "3000"
           ],
           "study_flags": {},
-          "started_JST": "2026-12-02T08:02:48+09:00",
-          "archive_sha256": "0c6b21e31d9499c4256a48a733c833bd2ef078467ade1d2fcb84dc2d63ab18a3",
-          "native_work": {
-            "evaluations": 7774190,
-            "topology_candidates": 6563449,
-            "stop_reason": "max-wall-seconds"
-          },
-          "objective": {
-            "feasible": true,
-            "log_sequence": -77915.52648784789,
-            "log_reconciliation": -2291.44653237378,
-            "log_ascertainment_correction": 1.8810097976016864,
-            "log_parameter_prior": 0,
-            "objective_value": -80206.97302022167,
-            "objective_kind": "joint_tree_ml"
-          },
-          "tree_sha256": "6983a316b91bb96df36b28afc3a22e0adc7923b1ccdda336fa1cfe099701572c"
+          "started_JST": "2026-12-02T08:02:48+09:00"
         },
         {
           "case": "projected-aa-on",
@@ -2216,9 +2491,51 @@
         },
         {
           "case": "projected-dtlx-aa",
-          "state": "partial: max-wall-seconds (independent profile pending)",
-          "native_wall_seconds": 3005.7287865420803,
+          "state": "partial: max-wall-seconds",
+          "scores": {
+            "profile_sequence": -77914.8353,
+            "fixed_dtl_combined": -80704.48484539041,
+            "generax_evaluation_combined": -79218.8153
+          },
+          "changes_from_own_start": {
+            "profile_sequence": 35.631099999998696,
+            "fixed_dtl_combined": 80.07139420464227,
+            "generax_evaluation_combined": 80.8411000000051
+          },
+          "details": {
+            "stop_reason": "max-wall-seconds",
+            "evaluations": 6622543,
+            "rounds": 37,
+            "topology_candidates": 5517627,
+            "branch_updates": 38409
+          },
+          "objective": {
+            "feasible": true,
+            "log_sequence": -77915.75591411936,
+            "log_reconciliation": -2294.636399704826,
+            "log_ascertainment_correction": 1.8826978955787126,
+            "log_parameter_prior": 0,
+            "objective_value": -80210.3923138242,
+            "objective_kind": "joint_tree_ml"
+          },
+          "group_sizes": [],
+          "unrooted_RF_to_start": 270,
           "return_code": 6,
+          "native_wall_seconds": 3005.7287865420803,
+          "tree_sha256": "ce749517cf8862cf9b4abe3d06038990dc22b09e7ec6a61d706cacfdda4c9eaa",
+          "archive_sha256": "6f3d446f62d4cbdf8f34e1e92141399fc7c55fddcd84fb0f0ba222336af61a8e",
+          "fitted_eta": 0,
+          "native_work": {
+            "evaluations": 6622543,
+            "accepted_moves": 37,
+            "rounds": 37,
+            "topology_candidates": 5517627,
+            "branch_updates": 38409,
+            "stop_reason": "max-wall-seconds",
+            "final_verification_evaluations": 1
+          },
+          "program_version": "0.1.43-dev",
+          "peak_RSS_KiB": 1404720,
           "job": "133940062",
           "task": "6",
           "host": "node-0e153",
@@ -2273,23 +2590,7 @@
             "3000"
           ],
           "study_flags": {},
-          "started_JST": "2026-12-02T08:02:48+09:00",
-          "archive_sha256": "6f3d446f62d4cbdf8f34e1e92141399fc7c55fddcd84fb0f0ba222336af61a8e",
-          "native_work": {
-            "evaluations": 6622543,
-            "topology_candidates": 5517627,
-            "stop_reason": "max-wall-seconds"
-          },
-          "objective": {
-            "feasible": true,
-            "log_sequence": -77915.75591411936,
-            "log_reconciliation": -2294.636399704826,
-            "log_ascertainment_correction": 1.8826978955787126,
-            "log_parameter_prior": 0,
-            "objective_value": -80210.3923138242,
-            "objective_kind": "joint_tree_ml"
-          },
-          "tree_sha256": "ce749517cf8862cf9b4abe3d06038990dc22b09e7ec6a61d706cacfdda4c9eaa"
+          "started_JST": "2026-12-02T08:02:48+09:00"
         },
         {
           "case": "projectedfour-dna-off",
@@ -2510,8 +2811,50 @@
         {
           "case": "projectedfour-aa-off",
           "state": "completed",
-          "native_wall_seconds": 2961.4806702439673,
+          "scores": {
+            "profile_sequence": -77909.1681,
+            "fixed_dtl_combined": -80700.13502295851,
+            "generax_evaluation_combined": -79216.3381
+          },
+          "changes_from_own_start": {
+            "profile_sequence": 41.298300000009476,
+            "fixed_dtl_combined": 84.42121663654689,
+            "generax_evaluation_combined": 83.31830000001355
+          },
+          "details": {
+            "stop_reason": "two-small-unrestricted-spr-rounds",
+            "evaluations": 12730644,
+            "rounds": 54,
+            "topology_candidates": 11121179,
+            "branch_updates": 53705
+          },
+          "objective": {
+            "feasible": true,
+            "log_sequence": -77909.16722385712,
+            "log_reconciliation": -2291.4285001865946,
+            "log_ascertainment_correction": 1.8809967626230106,
+            "log_parameter_prior": 0,
+            "objective_value": -80200.59572404371,
+            "objective_kind": "joint_tree_ml"
+          },
+          "group_sizes": [],
+          "unrooted_RF_to_start": 316,
           "return_code": 0,
+          "native_wall_seconds": 2961.4806702439673,
+          "tree_sha256": "cb47302e837380a7b70314ba3c54095023578da8ac8e447aaca9516cdda22cda",
+          "archive_sha256": "2d89e8a1468687b5897ebbfed0c13ba5046baf85a13d757db31f3606a8d53783",
+          "fitted_eta": null,
+          "native_work": {
+            "evaluations": 12730644,
+            "accepted_moves": 53,
+            "rounds": 54,
+            "topology_candidates": 11121179,
+            "branch_updates": 53705,
+            "stop_reason": "two-small-unrestricted-spr-rounds",
+            "final_verification_evaluations": 1
+          },
+          "program_version": "0.1.43-dev",
+          "peak_RSS_KiB": 1433772,
           "job": "133940065",
           "task": "3",
           "host": "node-08c0c",
@@ -2569,36 +2912,7 @@
             "3000"
           ],
           "study_flags": {},
-          "started_JST": "2026-12-02T08:03:41+09:00",
-          "archive_sha256": "2d89e8a1468687b5897ebbfed0c13ba5046baf85a13d757db31f3606a8d53783",
-          "native_work": {
-            "evaluations": 12730644,
-            "topology_candidates": 11121179,
-            "stop_reason": "two-small-unrestricted-spr-rounds"
-          },
-          "objective": {
-            "feasible": true,
-            "log_sequence": -77909.16722385712,
-            "log_reconciliation": -2291.4285001865946,
-            "log_ascertainment_correction": 1.8809967626230106,
-            "log_parameter_prior": 0,
-            "objective_value": -80200.59572404371,
-            "objective_kind": "joint_tree_ml"
-          },
-          "tree_sha256": "cb47302e837380a7b70314ba3c54095023578da8ac8e447aaca9516cdda22cda",
-          "scores": {
-            "profile_sequence": -77909.1681,
-            "fixed_dtl_combined": -80700.13502295851,
-            "generax_evaluation_combined": -79216.3381
-          },
-          "changes_from_own_start": {
-            "profile_sequence": 41.298300000009476,
-            "fixed_dtl_combined": 84.42121663654689,
-            "generax_evaluation_combined": 83.31830000001355
-          },
-          "unrooted_RF_to_start": 316,
-          "profile_reused_from": "practical4-aa-off",
-          "profile_source_sha256": "aab2bcb6371c35e53faa27bcfaaeaa7b9306e3044213d06810158c00eae52da9"
+          "started_JST": "2026-12-02T08:03:41+09:00"
         },
         {
           "case": "projectedfour-aa-on",
@@ -2820,18 +3134,51 @@
         },
         {
           "case": "projectedfour-dtlx-aa",
-          "state": "running-at-snapshot",
-          "native_wall_seconds": null,
-          "return_code": null,
-          "last_progress": {
-            "timestamp_utc": "2026-12-01T23:54:05Z",
-            "stage": "dtlx_eta0_boundary",
-            "phase": "spr_scan",
-            "elapsed_seconds": 2910.037704323,
-            "total_evaluations": 10425581,
-            "round": 46,
-            "objective": -80204.01962254399
+          "state": "partial: max-wall-seconds",
+          "scores": {
+            "profile_sequence": -77910.2402,
+            "fixed_dtl_combined": -80701.18846345217,
+            "generax_evaluation_combined": -79217.3502
           },
+          "changes_from_own_start": {
+            "profile_sequence": 40.22620000000461,
+            "fixed_dtl_combined": 83.3677761428844,
+            "generax_evaluation_combined": 82.30620000000636
+          },
+          "details": {
+            "stop_reason": "max-wall-seconds",
+            "evaluations": 10743959,
+            "rounds": 49,
+            "topology_candidates": 9275263,
+            "branch_updates": 49085
+          },
+          "objective": {
+            "feasible": true,
+            "log_sequence": -77910.24067310306,
+            "log_reconciliation": -2291.446531718455,
+            "log_ascertainment_correction": 1.8810097976016864,
+            "log_parameter_prior": 0,
+            "objective_value": -80201.68720482152,
+            "objective_kind": "joint_tree_ml"
+          },
+          "group_sizes": [],
+          "unrooted_RF_to_start": 302,
+          "return_code": 6,
+          "native_wall_seconds": 3005.7368697267957,
+          "tree_sha256": "80b4b7b56e154257e62780330d9569929a228182ff39ba17962c06260b9114ab",
+          "archive_sha256": "1ed5871fcfc0f85b731d64f0eafd56527e84d3ddff552423af32df3d714ae38b",
+          "fitted_eta": 0,
+          "native_work": {
+            "evaluations": 10743959,
+            "accepted_moves": 47,
+            "rounds": 49,
+            "topology_candidates": 9275263,
+            "branch_updates": 49085,
+            "stop_reason": "max-wall-seconds",
+            "final_verification_evaluations": 1
+          },
+          "program_version": "0.1.43-dev",
+          "peak_RSS_KiB": 1433236,
           "job": "133940065",
           "task": "6",
           "host": "node-bc30b",
@@ -2897,9 +3244,7 @@
       "expected": 12,
       "states": {
         "completed": 6,
-        "partial: max-wall-seconds": 3,
-        "partial: max-wall-seconds (independent profile pending)": 1,
-        "running-at-snapshot": 2
+        "partial: max-wall-seconds": 6
       },
       "arms": [
         {
@@ -3700,9 +4045,51 @@
         },
         {
           "case": "plain4-aa-off",
-          "state": "partial: max-wall-seconds (independent profile pending)",
-          "native_wall_seconds": 2070.2208109609783,
+          "state": "partial: max-wall-seconds",
+          "scores": {
+            "profile_sequence": -77914.6235,
+            "fixed_dtl_combined": -80705.57176338135,
+            "generax_evaluation_combined": -79221.7335
+          },
+          "changes_from_own_start": {
+            "profile_sequence": 35.84290000000328,
+            "fixed_dtl_combined": 78.98447621370724,
+            "generax_evaluation_combined": 77.92290000000503
+          },
+          "details": {
+            "stop_reason": "max-wall-seconds",
+            "evaluations": 8507333,
+            "rounds": 43,
+            "topology_candidates": 7226040,
+            "branch_updates": 43393
+          },
+          "objective": {
+            "feasible": true,
+            "log_sequence": -77914.62597810251,
+            "log_reconciliation": -2291.4465315382186,
+            "log_ascertainment_correction": 1.8810097976016864,
+            "log_parameter_prior": 0,
+            "objective_value": -80206.07250964074,
+            "objective_kind": "joint_tree_ml"
+          },
+          "group_sizes": [],
+          "unrooted_RF_to_start": 288,
           "return_code": 6,
+          "native_wall_seconds": 2070.2208109609783,
+          "tree_sha256": "ce8230cf671a51841e018ebf7bfb87b388eaf8cec6174ba96c0bee1b62553763",
+          "archive_sha256": "7b20278e327806449d7c26289b21f8b11a772ff86a124fd527978fdcc2b0d904",
+          "fitted_eta": null,
+          "native_work": {
+            "evaluations": 8507333,
+            "accepted_moves": 42,
+            "rounds": 43,
+            "topology_candidates": 7226040,
+            "branch_updates": 43393,
+            "stop_reason": "max-wall-seconds",
+            "final_verification_evaluations": 1
+          },
+          "program_version": "0.1.43-dev",
+          "peak_RSS_KiB": 1432996,
           "job": "133942770",
           "task": "3",
           "host": "node-09ae2",
@@ -3754,23 +4141,7 @@
             "2070"
           ],
           "study_flags": {},
-          "started_JST": "2026-12-02T08:19:56+09:00",
-          "archive_sha256": "7b20278e327806449d7c26289b21f8b11a772ff86a124fd527978fdcc2b0d904",
-          "native_work": {
-            "evaluations": 8507333,
-            "topology_candidates": 7226040,
-            "stop_reason": "max-wall-seconds"
-          },
-          "objective": {
-            "feasible": true,
-            "log_sequence": -77914.62597810251,
-            "log_reconciliation": -2291.4465315382186,
-            "log_ascertainment_correction": 1.8810097976016864,
-            "log_parameter_prior": 0,
-            "objective_value": -80206.07250964074,
-            "objective_kind": "joint_tree_ml"
-          },
-          "tree_sha256": "ce8230cf671a51841e018ebf7bfb87b388eaf8cec6174ba96c0bee1b62553763"
+          "started_JST": "2026-12-02T08:19:56+09:00"
         },
         {
           "case": "plain4-aa-on",
@@ -3880,9 +4251,51 @@
         },
         {
           "case": "plain4-dtlx-dna",
-          "state": "running-at-snapshot",
-          "native_wall_seconds": null,
-          "return_code": null,
+          "state": "partial: max-wall-seconds",
+          "scores": {
+            "profile_sequence": -151912.96,
+            "fixed_dtl_combined": -154690.76180144897,
+            "generax_evaluation_combined": -153208.91999999998
+          },
+          "changes_from_own_start": {
+            "profile_sequence": -3.760500000003958,
+            "fixed_dtl_combined": 30.33108076726785,
+            "generax_evaluation_combined": 31.479500000015832
+          },
+          "details": {
+            "stop_reason": "max-wall-seconds",
+            "evaluations": 7013932,
+            "rounds": 36,
+            "topology_candidates": 5671394,
+            "branch_updates": 45685
+          },
+          "objective": {
+            "feasible": true,
+            "log_sequence": -151912.8506987099,
+            "log_reconciliation": -2277.56835970993,
+            "log_ascertainment_correction": 1.8893764281245193,
+            "log_parameter_prior": 0,
+            "objective_value": -154190.41905841982,
+            "objective_kind": "joint_tree_ml"
+          },
+          "group_sizes": [],
+          "unrooted_RF_to_start": 144,
+          "return_code": 6,
+          "native_wall_seconds": 2085.492102589924,
+          "tree_sha256": "6173642ed07ba7046eadd0c8a34a14e068edf3fe2454a0cda346bfc98ca11b8e",
+          "archive_sha256": "3b5ca67b05248dc73232a1ed80326c53a040d7268ddb1378dc2a3a6c4a73e3bf",
+          "fitted_eta": 0.010492195569115303,
+          "native_work": {
+            "evaluations": 7013932,
+            "accepted_moves": 33,
+            "rounds": 36,
+            "topology_candidates": 5671394,
+            "branch_updates": 45685,
+            "stop_reason": "max-wall-seconds",
+            "final_verification_evaluations": 1
+          },
+          "program_version": "0.1.43-dev",
+          "peak_RSS_KiB": 1024820,
           "job": "133942770",
           "task": "5",
           "host": "node-09ae2",
@@ -3938,9 +4351,51 @@
         },
         {
           "case": "plain4-dtlx-aa",
-          "state": "running-at-snapshot",
-          "native_wall_seconds": null,
-          "return_code": null,
+          "state": "partial: max-wall-seconds",
+          "scores": {
+            "profile_sequence": -77914.6235,
+            "fixed_dtl_combined": -80705.57176338135,
+            "generax_evaluation_combined": -79221.7335
+          },
+          "changes_from_own_start": {
+            "profile_sequence": 35.84290000000328,
+            "fixed_dtl_combined": 78.98447621370724,
+            "generax_evaluation_combined": 77.92290000000503
+          },
+          "details": {
+            "stop_reason": "max-wall-seconds",
+            "evaluations": 8462972,
+            "rounds": 43,
+            "topology_candidates": 7181679,
+            "branch_updates": 43393
+          },
+          "objective": {
+            "feasible": true,
+            "log_sequence": -77914.62597810251,
+            "log_reconciliation": -2291.4465315382186,
+            "log_ascertainment_correction": 1.8810097976016864,
+            "log_parameter_prior": 0,
+            "objective_value": -80206.07250964074,
+            "objective_kind": "joint_tree_ml"
+          },
+          "group_sizes": [],
+          "unrooted_RF_to_start": 288,
+          "return_code": 6,
+          "native_wall_seconds": 2075.429939709138,
+          "tree_sha256": "ce8230cf671a51841e018ebf7bfb87b388eaf8cec6174ba96c0bee1b62553763",
+          "archive_sha256": "b95fcfd35f6964a223044310e811930d5bd49533a99b8e410bff4df99822d54e",
+          "fitted_eta": 0,
+          "native_work": {
+            "evaluations": 8462972,
+            "accepted_moves": 42,
+            "rounds": 43,
+            "topology_candidates": 7181679,
+            "branch_updates": 43393,
+            "stop_reason": "max-wall-seconds",
+            "final_verification_evaluations": 1
+          },
+          "program_version": "0.1.43-dev",
+          "peak_RSS_KiB": 1432812,
           "job": "133942770",
           "task": "6",
           "host": "node-b4530",
@@ -3999,9 +4454,9 @@
     "OG42_eight_cores_DTL": {
       "expected": 12,
       "states": {
-        "completed": 5,
+        "completed": 6,
         "partial: max-wall-seconds": 3,
-        "running-at-snapshot": 4
+        "running-at-snapshot": 3
       },
       "arms": [
         {
@@ -4706,9 +5161,9 @@
         },
         {
           "case": "eightcut-aa-on",
-          "state": "running-at-snapshot",
-          "native_wall_seconds": null,
-          "return_code": null,
+          "state": "completed",
+          "native_wall_seconds": 970.3196943867952,
+          "return_code": 0,
           "job": "133943758",
           "task": "4",
           "host": "node-b4530",
@@ -4764,7 +5219,37 @@
             "1200"
           ],
           "study_flags": {},
-          "started_JST": "2026-12-02T08:42:28+09:00"
+          "started_JST": "2026-12-02T08:42:28+09:00",
+          "archive_sha256": "26e0fda6a626caaaf112c87452f5baca9ebaa4c7355773fe6825a30f1b5d108e",
+          "native_work": {
+            "evaluations": 4515352,
+            "topology_candidates": 4022445,
+            "stop_reason": "two-small-unrestricted-spr-rounds"
+          },
+          "objective": {
+            "feasible": true,
+            "log_sequence": -77914.29083657068,
+            "log_reconciliation": -2282.223639226492,
+            "log_ascertainment_correction": 1.8822890768904466,
+            "log_parameter_prior": 0,
+            "objective_value": -80196.51447579717,
+            "objective_kind": "joint_tree_ml"
+          },
+          "fitted_eta": null,
+          "tree_sha256": "68c437dc10d8b35bbde64645947b9ff3fcd57df875d957defdd60d75380c981a",
+          "scores": {
+            "profile_sequence": -77914.2776,
+            "fixed_dtl_combined": -80690.30448934335,
+            "generax_evaluation_combined": -79213.3376
+          },
+          "changes_from_own_start": {
+            "profile_sequence": 36.18880000000354,
+            "fixed_dtl_combined": 94.25175025170029,
+            "generax_evaluation_combined": 86.3188000000082
+          },
+          "unrooted_RF_to_start": 344,
+          "profile_reused_from": "checked-practical-aa-on",
+          "profile_source_sha256": "faffe88670ba512083148104b12333dfa0c2d3ec81a4afbe31b7cdb45da62479"
         },
         {
           "case": "clock8-dna-off",
@@ -5106,15 +5591,57 @@
     "OG42_final_midrange_and_solver_build": {
       "expected": 4,
       "states": {
-        "running-at-snapshot": 3,
-        "completed": 1
+        "completed": 2,
+        "running-at-snapshot": 2
       },
       "arms": [
         {
           "case": "qualified4-dna-off",
-          "state": "running-at-snapshot",
-          "native_wall_seconds": null,
-          "return_code": null,
+          "state": "completed",
+          "scores": {
+            "profile_sequence": -151912.9594,
+            "fixed_dtl_combined": -154690.76120144804,
+            "generax_evaluation_combined": -153208.91939999998
+          },
+          "changes_from_own_start": {
+            "profile_sequence": -3.7599000000045635,
+            "fixed_dtl_combined": 30.331680768198567,
+            "generax_evaluation_combined": 31.480100000015227
+          },
+          "details": {
+            "stop_reason": "two-small-unrestricted-spr-rounds",
+            "evaluations": 5010086,
+            "rounds": 26,
+            "topology_candidates": 4117253,
+            "branch_updates": 33021
+          },
+          "objective": {
+            "feasible": true,
+            "log_sequence": -151912.99633939815,
+            "log_reconciliation": -2277.5773639203558,
+            "log_ascertainment_correction": 1.8894263372661435,
+            "log_parameter_prior": 0,
+            "objective_value": -154190.5737033185,
+            "objective_kind": "joint_tree_ml"
+          },
+          "group_sizes": [],
+          "unrooted_RF_to_start": 146,
+          "return_code": 0,
+          "native_wall_seconds": 730.9382203747518,
+          "tree_sha256": "a03bbff3a6f5e2e8b8fd68a7fc246155b51634f98956ad61c9057f73556ce2af",
+          "archive_sha256": "efba24921190a0cad31f916092d71de204062d7ce5981e1c5bd5866180aa6999",
+          "fitted_eta": null,
+          "native_work": {
+            "evaluations": 5010086,
+            "accepted_moves": 26,
+            "rounds": 26,
+            "topology_candidates": 4117253,
+            "branch_updates": 33021,
+            "stop_reason": "two-small-unrestricted-spr-rounds",
+            "final_verification_evaluations": 1
+          },
+          "program_version": "0.1.43-dev",
+          "peak_RSS_KiB": 1022616,
           "job": "133944605",
           "task": "1",
           "host": "node-0e153",
@@ -5394,7 +5921,7 @@
       "expected": 6,
       "states": {
         "completed": 5,
-        "running-at-snapshot": 1
+        "wall-timeout": 1
       },
       "arms": [
         {
@@ -5566,9 +6093,9 @@
         },
         {
           "case": "generax-localmpi4-aa",
-          "state": "running-at-snapshot",
-          "native_wall_seconds": null,
-          "return_code": null,
+          "state": "wall-timeout",
+          "return_code": 124,
+          "native_wall_seconds": 2081.280587261077,
           "job": "133942801",
           "task": "2",
           "host": "node-e1ac5",
@@ -5615,7 +6142,8 @@
             "/work/tmp/133942801.2.ljobs.q/gxmpi-run.NOzddY/result/fit"
           ],
           "study_flags": {},
-          "started_JST": "2026-12-02T08:23:00+09:00"
+          "started_JST": "2026-12-02T08:23:00+09:00",
+          "archive_sha256": "738a7913cc5f873f223a488d87d347c860d7edd9681bb5e6a280b0a1f541d6ec"
         },
         {
           "case": "generax-localmpi8-dna",
@@ -5984,9 +6512,8 @@
     "OG42_previous_and_stricter_stopping": {
       "expected": 11,
       "states": {
-        "completed": 7,
-        "running-at-snapshot": 3,
-        "partial: max-wall-seconds": 1
+        "completed": 8,
+        "partial: max-wall-seconds": 3
       },
       "arms": [
         {
@@ -6092,18 +6619,51 @@
         },
         {
           "case": "checked-practical-dtlx-aa",
-          "state": "running-at-snapshot",
-          "native_wall_seconds": null,
-          "return_code": null,
-          "last_progress": {
-            "timestamp_utc": "2026-12-01T23:53:59Z",
-            "stage": "dtlx_eta0_boundary",
-            "phase": "parameter_fitting",
-            "elapsed_seconds": 3571.582422797,
-            "total_evaluations": 8419804,
-            "round": 42,
-            "objective": -80206.07322052521
+          "state": "partial: max-wall-seconds",
+          "scores": {
+            "profile_sequence": -77912.2933,
+            "fixed_dtl_combined": -80703.24156346307,
+            "generax_evaluation_combined": -79219.4033
           },
+          "changes_from_own_start": {
+            "profile_sequence": 38.17309999999998,
+            "fixed_dtl_combined": 81.31467613198038,
+            "generax_evaluation_combined": 80.25310000000172
+          },
+          "details": {
+            "stop_reason": "max-wall-seconds",
+            "evaluations": 8846525,
+            "rounds": 43,
+            "topology_candidates": 7565232,
+            "branch_updates": 43393
+          },
+          "objective": {
+            "feasible": true,
+            "log_sequence": -77913.2077461742,
+            "log_reconciliation": -2291.4465319415635,
+            "log_ascertainment_correction": 1.8810097976016864,
+            "log_parameter_prior": 0,
+            "objective_value": -80204.65427811576,
+            "objective_kind": "joint_tree_ml"
+          },
+          "group_sizes": [],
+          "unrooted_RF_to_start": 290,
+          "return_code": 6,
+          "native_wall_seconds": 3725.718274507206,
+          "tree_sha256": "7ea1db97f5634437f18d2492f534a4f0ef64e84b80afd5c21bf1a730b49d91ab",
+          "archive_sha256": "e8316f964595f9842a05b1360748097ae1cead70646e656752ba0e48d2758572",
+          "fitted_eta": 0,
+          "native_work": {
+            "evaluations": 8846525,
+            "accepted_moves": 43,
+            "rounds": 43,
+            "topology_candidates": 7565232,
+            "branch_updates": 43393,
+            "stop_reason": "max-wall-seconds",
+            "final_verification_evaluations": 1
+          },
+          "program_version": "0.1.43-dev",
+          "peak_RSS_KiB": 1404724,
           "job": "133939069",
           "task": "9",
           "host": "node-08c0c",
@@ -6648,8 +7208,50 @@
         {
           "case": "cli-aa",
           "state": "completed",
-          "native_wall_seconds": 8066.372112436686,
+          "scores": {
+            "profile_sequence": -77909.1681,
+            "fixed_dtl_combined": -80700.135022864,
+            "generax_evaluation_combined": -79216.3381
+          },
+          "changes_from_own_start": {
+            "profile_sequence": 41.298300000009476,
+            "fixed_dtl_combined": 84.42121673106158,
+            "generax_evaluation_combined": 83.31830000001355
+          },
+          "details": {
+            "stop_reason": "free-rate-small-continuous-gain",
+            "evaluations": 15952152,
+            "rounds": 60,
+            "topology_candidates": 13117861,
+            "branch_updates": 68126
+          },
+          "objective": {
+            "feasible": true,
+            "log_sequence": -77909.1667150626,
+            "log_reconciliation": -2291.4284995251314,
+            "log_ascertainment_correction": 1.8809967626230106,
+            "log_parameter_prior": 0,
+            "objective_value": -80200.59521458774,
+            "objective_kind": "joint_tree_ml"
+          },
+          "group_sizes": [],
+          "unrooted_RF_to_start": 316,
           "return_code": 0,
+          "native_wall_seconds": 8066.372112436686,
+          "tree_sha256": "0a4433ca21139fb5c4910741302e6c16f4da433c77d8a882ac039ee86698b1fb",
+          "archive_sha256": "8639813aed853ed7c9321c0ca871d4d3841009c0d0fe574ba81fe096ee711f14",
+          "fitted_eta": null,
+          "native_work": {
+            "evaluations": 15952152,
+            "accepted_moves": 58,
+            "rounds": 60,
+            "topology_candidates": 13117861,
+            "branch_updates": 68126,
+            "stop_reason": "free-rate-small-continuous-gain",
+            "final_verification_evaluations": 1
+          },
+          "program_version": "0.1.43-dev",
+          "peak_RSS_KiB": 1444032,
           "job": "133932312",
           "task": "2",
           "host": "node-b85d3",
@@ -6698,36 +7300,7 @@
             "radius4-adaptive"
           ],
           "study_flags": {},
-          "started_JST": "2026-12-02T06:39:40+09:00",
-          "archive_sha256": "8639813aed853ed7c9321c0ca871d4d3841009c0d0fe574ba81fe096ee711f14",
-          "native_work": {
-            "evaluations": 15952152,
-            "topology_candidates": 13117861,
-            "stop_reason": "free-rate-small-continuous-gain"
-          },
-          "objective": {
-            "feasible": true,
-            "log_sequence": -77909.1667150626,
-            "log_reconciliation": -2291.4284995251314,
-            "log_ascertainment_correction": 1.8809967626230106,
-            "log_parameter_prior": 0,
-            "objective_value": -80200.59521458774,
-            "objective_kind": "joint_tree_ml"
-          },
-          "tree_sha256": "0a4433ca21139fb5c4910741302e6c16f4da433c77d8a882ac039ee86698b1fb",
-          "scores": {
-            "profile_sequence": -77909.1681,
-            "fixed_dtl_combined": -80700.135022864,
-            "generax_evaluation_combined": -79216.3381
-          },
-          "changes_from_own_start": {
-            "profile_sequence": 41.298300000009476,
-            "fixed_dtl_combined": 84.42121673106158,
-            "generax_evaluation_combined": 83.31830000001355
-          },
-          "unrooted_RF_to_start": 316,
-          "profile_reused_from": "four-checked-aa-clock",
-          "profile_source_sha256": "f2dc557c09d4d15c4be94472a390125ed477c3b2122fffa313ceaa77f14a9ef0"
+          "started_JST": "2026-12-02T06:39:40+09:00"
         },
         {
           "case": "checked-ordinary-dna",
@@ -6830,18 +7403,51 @@
         },
         {
           "case": "checked-ordinary-aa",
-          "state": "running-at-snapshot",
-          "native_wall_seconds": null,
-          "return_code": null,
-          "last_progress": {
-            "timestamp_utc": "2026-12-01T23:53:57Z",
-            "stage": "primary_search",
-            "phase": "branch_optimization",
-            "elapsed_seconds": 3570.074072526,
-            "total_evaluations": 4054829,
-            "round": 37,
-            "objective": -80217.57103326291
+          "state": "partial: max-wall-seconds",
+          "scores": {
+            "profile_sequence": -77931.5421,
+            "fixed_dtl_combined": -80716.66617509874,
+            "generax_evaluation_combined": -79229.5421
           },
+          "changes_from_own_start": {
+            "profile_sequence": 18.924299999998766,
+            "fixed_dtl_combined": 67.89006449631415,
+            "generax_evaluation_combined": 70.1143000000011
+          },
+          "details": {
+            "stop_reason": "max-wall-seconds",
+            "evaluations": 4217924,
+            "rounds": 37,
+            "topology_candidates": 1356569,
+            "branch_updates": 171311
+          },
+          "objective": {
+            "feasible": true,
+            "log_sequence": -77931.53979074596,
+            "log_reconciliation": -2286.031242516997,
+            "log_ascertainment_correction": 1.8902875761262632,
+            "log_parameter_prior": 0,
+            "objective_value": -80217.57103326295,
+            "objective_kind": "joint_tree_ml"
+          },
+          "group_sizes": [],
+          "unrooted_RF_to_start": 244,
+          "return_code": 6,
+          "native_wall_seconds": 3720.2026665499434,
+          "tree_sha256": "d451485460c4089263dae02b40b9154cc76b5d0b8362467c9aab34b4db8940f9",
+          "archive_sha256": "919c3a4dd1c1bb54c4987d7596bb21def1dc6992f8c2e458637263c6b91fccb9",
+          "fitted_eta": null,
+          "native_work": {
+            "evaluations": 4217924,
+            "accepted_moves": 35,
+            "rounds": 37,
+            "topology_candidates": 1356569,
+            "branch_updates": 171311,
+            "stop_reason": "max-wall-seconds",
+            "final_verification_evaluations": 1
+          },
+          "program_version": "0.1.43-dev",
+          "peak_RSS_KiB": 1399276,
           "job": "133939069",
           "task": "6",
           "host": "node-2fdb1",
@@ -6896,18 +7502,51 @@
         },
         {
           "case": "checked-adaptive-dna",
-          "state": "running-at-snapshot",
-          "native_wall_seconds": null,
-          "return_code": null,
-          "last_progress": {
-            "timestamp_utc": "2026-12-01T23:53:57Z",
-            "stage": "primary_search",
-            "phase": "branch_optimization",
-            "elapsed_seconds": 3570.068116017,
-            "total_evaluations": 14847007,
-            "round": 48,
-            "objective": -154190.4029714924
+          "state": "completed",
+          "scores": {
+            "profile_sequence": -151912.8468,
+            "fixed_dtl_combined": -154690.64860144805,
+            "generax_evaluation_combined": -153208.8068
           },
+          "changes_from_own_start": {
+            "profile_sequence": -3.6473000000114553,
+            "fixed_dtl_combined": 30.444280768191675,
+            "generax_evaluation_combined": 31.592700000008335
+          },
+          "details": {
+            "stop_reason": "free-rate-small-continuous-gain",
+            "evaluations": 14943966,
+            "rounds": 50,
+            "topology_candidates": 12140325,
+            "branch_updates": 66268
+          },
+          "objective": {
+            "feasible": true,
+            "log_sequence": -151912.82560757213,
+            "log_reconciliation": -2277.5773639203558,
+            "log_ascertainment_correction": 1.8894263372661435,
+            "log_parameter_prior": 0,
+            "objective_value": -154190.4029714925,
+            "objective_kind": "joint_tree_ml"
+          },
+          "group_sizes": [],
+          "unrooted_RF_to_start": 148,
+          "return_code": 0,
+          "native_wall_seconds": 3619.4325280268677,
+          "tree_sha256": "65ed79219d61cc018747bb5e9a3c3d63dc99bef9bb94ea29b24f14cbcc74b662",
+          "archive_sha256": "65044b501b3e742d695b97d86b876978e1bfa54deecea1f927d61fa799c1e0bc",
+          "fitted_eta": null,
+          "native_work": {
+            "evaluations": 14943966,
+            "accepted_moves": 49,
+            "rounds": 50,
+            "topology_candidates": 12140325,
+            "branch_updates": 66268,
+            "stop_reason": "free-rate-small-continuous-gain",
+            "final_verification_evaluations": 1
+          },
+          "program_version": "0.1.43-dev",
+          "peak_RSS_KiB": 993240,
           "job": "133939069",
           "task": "7",
           "host": "node-08c0c",
@@ -11170,7 +11809,7 @@
     "OG40_protein_holdout": {
       "expected": 21,
       "states": {
-        "running-at-snapshot": 3,
+        "partial: max-wall-seconds (independent profile pending)": 3,
         "scheduler wall timeout": 1,
         "partial: max-wall-seconds": 7,
         "failed, scheduler exit 152": 9,
@@ -11179,9 +11818,9 @@
       "arms": [
         {
           "case": "wide-room-solo",
-          "state": "running-at-snapshot",
-          "native_wall_seconds": null,
-          "return_code": null,
+          "state": "partial: max-wall-seconds (independent profile pending)",
+          "native_wall_seconds": 240.35335809504613,
+          "return_code": 6,
           "job": "133945561",
           "task": "1",
           "host": "node-e1ac5",
@@ -11236,13 +11875,30 @@
             "240"
           ],
           "study_flags": {},
-          "started_JST": "2026-12-02T08:54:13+09:00"
+          "started_JST": "2026-12-02T08:54:13+09:00",
+          "archive_sha256": "0d674bd9d5335c61282d9fa16bbce76ccc67aaa599dc66fe441bac4c95d6b4b9",
+          "native_work": {
+            "evaluations": 139463,
+            "topology_candidates": 9117,
+            "stop_reason": "max-wall-seconds"
+          },
+          "objective": {
+            "feasible": true,
+            "log_sequence": -287571.94314742426,
+            "log_reconciliation": -2067.948905178036,
+            "log_ascertainment_correction": 1.0423318926509142,
+            "log_parameter_prior": 0,
+            "objective_value": -289639.8920526023,
+            "objective_kind": "joint_tree_ml"
+          },
+          "fitted_eta": null,
+          "tree_sha256": "2a583bdd694cea92720a25a4c5396f6576cceecbf7030c2d799e5ba717e4d8c6"
         },
         {
           "case": "wide-room-batch",
-          "state": "running-at-snapshot",
-          "native_wall_seconds": null,
-          "return_code": null,
+          "state": "partial: max-wall-seconds (independent profile pending)",
+          "native_wall_seconds": 240.35166181623936,
+          "return_code": 6,
           "job": "133945561",
           "task": "2",
           "host": "node-bc30b",
@@ -11297,13 +11953,30 @@
             "240"
           ],
           "study_flags": {},
-          "started_JST": "2026-12-02T08:54:13+09:00"
+          "started_JST": "2026-12-02T08:54:13+09:00",
+          "archive_sha256": "831bd657d7cd36795aced5ef812f1fb49231d2cce39d7d992359192ffcdbf68a",
+          "native_work": {
+            "evaluations": 179243,
+            "topology_candidates": 71461,
+            "stop_reason": "max-wall-seconds"
+          },
+          "objective": {
+            "feasible": true,
+            "log_sequence": -287899.1140613455,
+            "log_reconciliation": -2075.1275365490333,
+            "log_ascertainment_correction": 1.0829937260526579,
+            "log_parameter_prior": 0,
+            "objective_value": -289974.2415978946,
+            "objective_kind": "joint_tree_ml"
+          },
+          "fitted_eta": null,
+          "tree_sha256": "fe3fda30881963454dd828fa1c9ae8d04430f850592ad0a0fe3c8591c9cdd141"
         },
         {
           "case": "wide-room-pareto",
-          "state": "running-at-snapshot",
-          "native_wall_seconds": null,
-          "return_code": null,
+          "state": "partial: max-wall-seconds (independent profile pending)",
+          "native_wall_seconds": 240.41224863100797,
+          "return_code": 6,
           "job": "133945561",
           "task": "3",
           "host": "node-09ae2",
@@ -11360,7 +12033,24 @@
           "study_flags": {
             "AIOI_STUDY_PARETO": "1"
           },
-          "started_JST": "2026-12-02T08:54:13+09:00"
+          "started_JST": "2026-12-02T08:54:13+09:00",
+          "archive_sha256": "2a0597b31cf417d02e8b5229db5bd874c594bf6f2a424fc8a2d2dadc9f06bc71",
+          "native_work": {
+            "evaluations": 163123,
+            "topology_candidates": 55341,
+            "stop_reason": "max-wall-seconds"
+          },
+          "objective": {
+            "feasible": true,
+            "log_sequence": -287918.9102649464,
+            "log_reconciliation": -2070.9367669285807,
+            "log_ascertainment_correction": 1.0829937260526579,
+            "log_parameter_prior": 0,
+            "objective_value": -289989.847031875,
+            "objective_kind": "joint_tree_ml"
+          },
+          "fitted_eta": null,
+          "tree_sha256": "4fe3de3d5d5b60c82c5c7fca1352dbb92880a328663aead98d1edbc3d2e6a01f"
         },
         {
           "case": "wide-generax",
@@ -13074,11 +13764,139 @@
             "binary": "2f5c14ecf215a5e8f188006d78b9c7f700257bd245c021f0a678cfcd5796b9a0"
           }
         ]
+      },
+      {
+        "file": "eightcut-verified-pair-5.json",
+        "host": "node-0e153",
+        "model": "LG+R4",
+        "cores": [
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95
+        ],
+        "archive_sha256": "88be87573df09e0c3ff9685bfa55ab473af51333ab3392f51c250fd3b3c24119",
+        "runs": [
+          {
+            "arm": "eightcut",
+            "wall": 90.28881384665146,
+            "tree": "dbf729c7b852507fffc50042c0a5e4c1edb0a100d99f822e8582c9ce329ef632",
+            "model_digest": "5d448317179dce67c9d57ff1095d6295977b1869bf9b01565695fd1f5f152d60",
+            "trace_digest": "fb0dd7e46756468e6e03c9e8dff44140657cb4d6092afc362f5daff56f813bb4",
+            "scores": {
+              "feasible": true,
+              "log_sequence": -77954.10409158023,
+              "log_reconciliation": -2834.089839595054,
+              "log_ascertainment_correction": 0.16818372582862312,
+              "log_parameter_prior": 0,
+              "objective_value": -80788.19393117528,
+              "objective_kind": "joint_tree_ml"
+            },
+            "evaluations": 250000,
+            "proposals": 206339,
+            "solver_seconds": 7.137038061,
+            "solver_calls": 3613813,
+            "stop": "max-evaluations",
+            "rss_KiB": 1337860,
+            "binary": "2f5c14ecf215a5e8f188006d78b9c7f700257bd245c021f0a678cfcd5796b9a0"
+          },
+          {
+            "arm": "projected",
+            "wall": 92.72807323327288,
+            "tree": "dbf729c7b852507fffc50042c0a5e4c1edb0a100d99f822e8582c9ce329ef632",
+            "model_digest": "5d448317179dce67c9d57ff1095d6295977b1869bf9b01565695fd1f5f152d60",
+            "trace_digest": "fb0dd7e46756468e6e03c9e8dff44140657cb4d6092afc362f5daff56f813bb4",
+            "scores": {
+              "feasible": true,
+              "log_sequence": -77954.10409158023,
+              "log_reconciliation": -2834.089839595054,
+              "log_ascertainment_correction": 0.16818372582862312,
+              "log_parameter_prior": 0,
+              "objective_value": -80788.19393117528,
+              "objective_kind": "joint_tree_ml"
+            },
+            "evaluations": 250000,
+            "proposals": 206339,
+            "solver_seconds": 7.229371497000001,
+            "solver_calls": 3613813,
+            "stop": "max-evaluations",
+            "rss_KiB": 1293096,
+            "binary": "014fd1e30d178175c41bd0abc013e2453fa89da5eb91f8e99061eb04570d22f4"
+          }
+        ]
+      },
+      {
+        "file": "eightcut-verified-pair-6.json",
+        "host": "node-09ae2",
+        "model": "LG+R4",
+        "cores": [
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98
+        ],
+        "archive_sha256": "efe9f4ea2888c12351b97f5736940fd5739d3823003d55255036c644d127a732",
+        "runs": [
+          {
+            "arm": "projected",
+            "wall": 101.80818376410753,
+            "tree": "dbf729c7b852507fffc50042c0a5e4c1edb0a100d99f822e8582c9ce329ef632",
+            "model_digest": "5d448317179dce67c9d57ff1095d6295977b1869bf9b01565695fd1f5f152d60",
+            "trace_digest": "fb0dd7e46756468e6e03c9e8dff44140657cb4d6092afc362f5daff56f813bb4",
+            "scores": {
+              "feasible": true,
+              "log_sequence": -77954.10409158023,
+              "log_reconciliation": -2834.089839595054,
+              "log_ascertainment_correction": 0.16818372582862312,
+              "log_parameter_prior": 0,
+              "objective_value": -80788.19393117528,
+              "objective_kind": "joint_tree_ml"
+            },
+            "evaluations": 250000,
+            "proposals": 206339,
+            "solver_seconds": 7.1380042150000005,
+            "solver_calls": 3613813,
+            "stop": "max-evaluations",
+            "rss_KiB": 1293340,
+            "binary": "014fd1e30d178175c41bd0abc013e2453fa89da5eb91f8e99061eb04570d22f4"
+          },
+          {
+            "arm": "eightcut",
+            "wall": 99.61235668184236,
+            "tree": "dbf729c7b852507fffc50042c0a5e4c1edb0a100d99f822e8582c9ce329ef632",
+            "model_digest": "5d448317179dce67c9d57ff1095d6295977b1869bf9b01565695fd1f5f152d60",
+            "trace_digest": "fb0dd7e46756468e6e03c9e8dff44140657cb4d6092afc362f5daff56f813bb4",
+            "scores": {
+              "feasible": true,
+              "log_sequence": -77954.10409158023,
+              "log_reconciliation": -2834.089839595054,
+              "log_ascertainment_correction": 0.16818372582862312,
+              "log_parameter_prior": 0,
+              "objective_value": -80788.19393117528,
+              "objective_kind": "joint_tree_ml"
+            },
+            "evaluations": 250000,
+            "proposals": 206339,
+            "solver_seconds": 7.574178522,
+            "solver_calls": 3613813,
+            "stop": "max-evaluations",
+            "rss_KiB": 1338024,
+            "binary": "2f5c14ecf215a5e8f188006d78b9c7f700257bd245c021f0a678cfcd5796b9a0"
+          }
+        ]
       }
     ],
     "expected_pairs": 6,
-    "complete_pairs": 4,
-    "unreturned_pairs": 2,
+    "complete_pairs": 6,
+    "unreturned_pairs": 0,
     "note": "Both arms have eight physical cores. The trial changes only the maximum number of workers that simultaneously prepare SPR cuts from four to eight. These fixed-work pairs alternate execution order and verify tree, trace, final scores and model. The separate ordinary eight-core trials in the execution inventory use the practical stopping rule."
   }
 }

@@ -1,6 +1,6 @@
 # FreeRate searches on empirical Triphyophyllum families
 
-Receipt prepared 2026-12-02T08:54:49+09:00. The main comparison uses OG0000042 and a common IQ-TREE 3.1.4 starting tree for each alphabet. There are 502 gene copies from 24 species, 1,503 nucleotide columns and 501 amino-acid columns. Elapsed time includes inference and final verification. Independent rescoring is outside the clock. All score changes are relative to the starting tree. Larger values are better. These empirical families have no known true topology.
+Receipt prepared 2026-12-02T08:59:38+09:00. The main comparison uses OG0000042 and a common IQ-TREE 3.1.4 starting tree for each alphabet. There are 502 gene copies from 24 species, 1,503 nucleotide columns and 501 amino-acid columns. Elapsed time includes inference and final verification. Independent rescoring is outside the clock. All score changes are relative to the starting tree. Larger values are better. These empirical families have no known true topology.
 
 ## GTR+R4
 
@@ -14,7 +14,7 @@ Receipt prepared 2026-12-02T08:54:49+09:00. The main comparison uses OG0000042 a
 | Aioi DTLX, individual SPR | 1 | 34.78 | -3.69 | +30.40 | +31.55 | partial: max-wall-seconds |
 | Aioi DTL, individual SPR | 4 | 12.09 | -3.76 | +30.33 | +31.48 | completed |
 | Aioi DTL, grouped SPR | 4 | 9.24 | +3.85 | +21.53 | +20.43 | completed |
-| Aioi DTLX, individual SPR | 4 | — | — | — | — | running-at-snapshot |
+| Aioi DTLX, individual SPR | 4 | 34.76 | -3.76 | +30.33 | +31.48 | partial: max-wall-seconds |
 | Aioi DTL, individual SPR | 8 | 12.11 | -3.76 | +30.33 | +31.48 | completed |
 | Aioi DTL, grouped SPR | 8 | 8.81 | +3.85 | +21.53 | +20.43 | completed |
 
@@ -23,14 +23,14 @@ Receipt prepared 2026-12-02T08:54:49+09:00. The main comparison uses OG0000042 a
 | Method | Physical cores | Wall min | Δ sequence | Δ joint, fixed DTL | Δ joint, GeneRax EVAL | Endpoint |
 |---|---:|---:|---:|---:|---:|---|
 | GeneRax DTL | 1 | 89.22 | +8.16 | +62.41 | +71.28 | completed |
-| GeneRax DTL, MPI | 4 | — | — | — | — | running-at-snapshot |
+| GeneRax DTL, MPI | 4 | 34.69 | — | — | — | wall-timeout |
 | GeneRax DTL, MPI | 8 | 15.27 | +9.03 | +66.94 | +80.34 | completed |
 | Aioi DTL, individual SPR | 1 | 34.50 | +25.77 | +69.90 | +70.85 | partial: max-wall-seconds |
 | Aioi DTL, grouped SPR | 1 | 27.64 | +36.19 | +94.25 | +86.32 | completed |
 | Aioi DTLX, individual SPR | 1 | 34.59 | +29.69 | +73.82 | +74.77 | partial: max-wall-seconds |
-| Aioi DTL, individual SPR | 4 | 34.50 | — | — | — | partial: max-wall-seconds (independent profile pending) |
+| Aioi DTL, individual SPR | 4 | 34.50 | +35.84 | +78.98 | +77.92 | partial: max-wall-seconds |
 | Aioi DTL, grouped SPR | 4 | 19.31 | +36.19 | +94.25 | +86.32 | completed |
-| Aioi DTLX, individual SPR | 4 | — | — | — | — | running-at-snapshot |
+| Aioi DTLX, individual SPR | 4 | 34.59 | +35.84 | +78.98 | +77.92 | partial: max-wall-seconds |
 | Aioi DTL, individual SPR | 8 | 20.00 | +29.62 | +73.74 | +74.70 | partial: max-wall-seconds |
 | Aioi DTL, grouped SPR | 8 | 16.81 | +36.19 | +94.25 | +86.32 | completed |
 
@@ -59,7 +59,7 @@ The principal Aioi timing rows used f56ff9e0. The subsequent cb02a718 build adde
 
 | Method | Physical cores | Wall min | Δ sequence | Δ joint, fixed DTL | Δ joint, GeneRax EVAL | Endpoint |
 |---|---:|---:|---:|---:|---:|---|
-| DNA, individual SPR | 4 | — | — | — | — | running-at-snapshot |
+| DNA, individual SPR | 4 | 12.18 | -3.76 | +30.33 | +31.48 | completed |
 | DNA, grouped SPR | 4 | 10.25 | +3.85 | +21.53 | +20.43 | completed |
 | AA, individual SPR | 4 | — | — | — | — | running-at-snapshot |
 | AA, grouped SPR | 4 | — | — | — | — | running-at-snapshot |
@@ -85,12 +85,12 @@ The diagnostic runs enabled 15-second progress and phase timing. The budget was 
 
 | Method | Physical cores | Wall min | Δ sequence | Δ joint, fixed DTL | Δ joint, GeneRax EVAL | Endpoint |
 |---|---:|---:|---:|---:|---:|---|
-| Aioi DTL, individual SPR | 1 | 50.00 | — | — | — | partial: max-wall-seconds (independent profile pending) |
+| Aioi DTL, individual SPR | 1 | 50.00 | +35.86 | +79.00 | +77.94 | partial: max-wall-seconds |
 | Aioi DTL, grouped SPR | 1 | 29.31 | +36.19 | +94.25 | +86.32 | completed |
 | Aioi DTL, individual SPR | 4 | 49.36 | +41.30 | +84.42 | +83.32 | completed |
 | Aioi DTL, grouped SPR | 4 | 16.25 | +36.19 | +94.25 | +86.32 | completed |
-| Aioi DTLX, individual SPR | 1 | 50.10 | — | — | — | partial: max-wall-seconds (independent profile pending) |
-| Aioi DTLX, individual SPR | 4 | — | — | — | — | running-at-snapshot |
+| Aioi DTLX, individual SPR | 1 | 50.10 | +35.63 | +80.07 | +80.84 | partial: max-wall-seconds |
+| Aioi DTLX, individual SPR | 4 | 50.10 | +40.23 | +83.37 | +82.31 | partial: max-wall-seconds |
 
 ## Comparison with the longer searches
 
@@ -125,9 +125,21 @@ Both protein holdouts began from randomized parsimony trees from IQ-TREE 3.1.4, 
 | Aioi shared pattern fit, 45 min | 1 | 45.01 | +3188.65 | +3312.15 | +3312.71 | partial: max-wall-seconds |
 | Aioi practical stop, individual SPR | 1 | 0.20 | — | — | — | failed, scheduler exit 152 |
 | Aioi practical stop, grouped SPR | 1 | 0.25 | — | — | — | failed, scheduler exit 152 |
-| Aioi individual SPR, 4 min, 10 GiB request | 1 | — | — | — | — | running-at-snapshot |
-| Aioi grouped SPR, 4 min, 10 GiB request | 1 | — | — | — | — | running-at-snapshot |
-| Guard prototype, 4 min, 10 GiB request | 1 | — | — | — | — | running-at-snapshot |
+| Aioi individual SPR, 4 min, 10 GiB request | 1 | 4.01 | — | — | — | partial: max-wall-seconds (independent profile pending) |
+| Aioi grouped SPR, 4 min, 10 GiB request | 1 | 4.01 | — | — | — | partial: max-wall-seconds (independent profile pending) |
+| Guard prototype, 4 min, 10 GiB request | 1 | 4.01 | — | — | — | partial: max-wall-seconds (independent profile pending) |
+
+## Matched search work at larger tree sizes
+
+On the 10,000-copy simulation with 1,000 species, four-core Aioi DTL tested 500,000 evaluations on 768 nucleotides and 481,325 evaluations on 256 amino acids. Three matched pairs per alphabet gave 2.23× and 2.92× median speedups over the preceding implementation. Trees, traces, scores and parameters matched. These searches tested only 13 and 8 topology candidates, respectively. The real 10,000-species Kew check compared 19,996 fixed-branch NNI sequence scores on 1,416 nucleotides or 472 amino acids. Neither experiment measures full 10,000-tip search convergence. [10,000-tip clocks and work counts](free-rate-large-model-workers-20261202.json)
+
+On the independent 1,149-copy Triphyophyllum protein OG0000005 (3,134 columns), two paired runs of the final binary used 124–128 s for 8,837 unrestricted SPR proposals, versus 222–238 s for its parent. Peak memory increased by approximately 101 MiB. These fits estimated model parameters and held branch lengths fixed. Each pair matched exactly on the output tree, scores, parameters, counted work and trace. [Paired output hashes and medium-tree controls](free-rate-midrange-spr-transfer-20261202.json)
+
+## DTLX and quality controls
+
+With phase timing enabled and a 3,000-second search ceiling, the four-core DNA DTLX fit reached its configured stopping rule in 41.11 min. Its fitted eta was 0.0104922. The common DTL re-evaluation gave −3.70 / +30.39 / +31.54. The one-core DNA and protein DTLX fits reached the 3,000-second ceiling. For protein, the four-core run also reached that ceiling, with fitted eta 0 and a common profile of +40.23 / +83.37 / +82.31. The tables distinguish native stopping from a retained partial tree, and the JSON records fitted eta and the native objective separately.
+
+On the independent protein holdouts, the earlier 60-minute OG0000041 search improved the fixed-DTL joint score by 1,181.29, compared with 1,722.10 from individual SPR and 2,873.45 from grouped SPR. On OG0000040 the equivalent 45-minute comparison was 2,511.21 in the reference build, 3,282.34 with adaptive fitting, and 3,312.15 with shared patterns. These are equal-wall partial trees, measured from family-specific starting trees. GeneRax reached the scheduler limits of 160 and 98 minutes, respectively.
 
 ## Eight simultaneous SPR cuts on eight cores
 
@@ -139,8 +151,10 @@ The committed implementation allows up to four simultaneous cut scorers. A trial
 | GTR+R4 | 2 | 77.99 | 79.29 | 0.98× | 859 / 896 |
 | GTR+R4 | 3 | 79.04 | 78.06 | 1.01× | 858 / 896 |
 | LG+R4 | 4 | 95.00 | 91.35 | 1.04× | 1263 / 1308 |
+| LG+R4 | 5 | 92.73 | 90.29 | 1.03× | 1263 / 1307 |
+| LG+R4 | 6 | 101.81 | 99.61 | 1.02× | 1263 / 1307 |
 
-4 of 6 registered pairs returned by the snapshot. The ordinary full-search eight-cut arms, including incomplete fits, are in the inventory.
+6 of 6 registered pairs returned by the snapshot. The eight-cut experiment used approximately 37 MiB more peak RSS on DNA and 45 MiB more on protein. On 250,000 matched evaluations the median paired ratios were 1.00× and 1.03×, respectively. Full DNA fits with eight simultaneous cuts took 13.18 min for individual moves and 9.20 min for grouped moves, compared with 12.11 and 8.81 min under the four-cut ceiling. The grouped protein search with eight simultaneous cuts finished in 16.17 min, compared with 16.81 min for the four-cut ceiling. Both yielded the same independently refitted scores. The higher worker cap remains experimental.
 
 ## Verification
 

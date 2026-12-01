@@ -4968,6 +4968,112 @@
           "midpoint_calls": 0
         }
       ]
+    },
+    {
+      "case": "branch-final-4",
+      "cohort": "multicopy2000",
+      "datatype": "dna",
+      "radius": 0,
+      "rep": 1,
+      "job": "133944938",
+      "host": "node-08c0c",
+      "physical_cores": [
+        1
+      ],
+      "archive_sha256": "6ef89480671ecc4c9f72c704bb29fd6e99f580203e54880e158b96d5b2583d8b",
+      "command": [
+        "runtime/broadfit/bin/aioi",
+        "infer",
+        "--alignment",
+        "input/multicopy2000/dna.fa",
+        "--gene-tree",
+        "input/multicopy2000/start.nwk",
+        "--species-tree",
+        "input/multicopy2000/species.nwk",
+        "--mapping",
+        "input/multicopy2000/mapping.tsv",
+        "--datatype",
+        "dna",
+        "--model",
+        "GTR+R4",
+        "--parameter-mode",
+        "ml",
+        "--reconciliation",
+        "none",
+        "--spr-radius",
+        "0",
+        "--topology-moves",
+        "spr",
+        "--root-search",
+        "fixed",
+        "--sequence-seed",
+        "off",
+        "--nni-batching",
+        "off",
+        "--branch-optimization",
+        "on",
+        "--max-rounds",
+        "1",
+        "--max-evaluations",
+        "90000",
+        "--max-wall-seconds",
+        "330",
+        "--threads",
+        "1",
+        "--profile-timing",
+        "broadfit/phase.json",
+        "--prefix",
+        "broadfit/fit"
+      ],
+      "exact_outputs_and_work": true,
+      "runs": [
+        {
+          "arm": "broadfit",
+          "code": 6,
+          "wall": 11.294347987044603,
+          "rss_KiB": 446380,
+          "binary": "d6856aca1993a3a51010bb985770f8f58abb92d4c5e6f2130520c6a800f1d23e",
+          "tree": "11d9cee09ac00e54dd22dd1b5e8d050d7f2b0433850d238d45c037a1add09a33",
+          "score": {
+            "feasible": true,
+            "log_sequence": -814173.736703878,
+            "log_reconciliation": 0,
+            "log_ascertainment_correction": 0,
+            "log_parameter_prior": 0,
+            "objective_value": -814173.736703878,
+            "objective_kind": "sequence_ml"
+          },
+          "model_digest": "1a29191afa5356be20e3209af6a401fbb22e32b23ef9bfe992cd4cf93780aed5",
+          "trace_sha256": "4afc6d427f300c3c7f2c365bdc62221a4dca0dcf959537003e8f6e8269578307",
+          "evals": 90000,
+          "proposals": 0,
+          "stop": "max-evaluations",
+          "midpoint_calls": 0
+        },
+        {
+          "arm": "projected",
+          "code": 6,
+          "wall": 11.123613707721233,
+          "rss_KiB": 446316,
+          "binary": "014fd1e30d178175c41bd0abc013e2453fa89da5eb91f8e99061eb04570d22f4",
+          "tree": "11d9cee09ac00e54dd22dd1b5e8d050d7f2b0433850d238d45c037a1add09a33",
+          "score": {
+            "feasible": true,
+            "log_sequence": -814173.736703878,
+            "log_reconciliation": 0,
+            "log_ascertainment_correction": 0,
+            "log_parameter_prior": 0,
+            "objective_value": -814173.736703878,
+            "objective_kind": "sequence_ml"
+          },
+          "model_digest": "1a29191afa5356be20e3209af6a401fbb22e32b23ef9bfe992cd4cf93780aed5",
+          "trace_sha256": "4afc6d427f300c3c7f2c365bdc62221a4dca0dcf959537003e8f6e8269578307",
+          "evals": 90000,
+          "proposals": 0,
+          "stop": "max-evaluations",
+          "midpoint_calls": 0
+        }
+      ]
     }
   ],
   "checks": {
