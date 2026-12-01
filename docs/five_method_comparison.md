@@ -1,3 +1,15 @@
+## December 2 — 0.1.43-dev delivery
+
+All 560 runs were measured afresh on December 2 on the 112 registered JC inputs from 20 families. Each command had one worker and a 60-second wall ceiling, with a 500,000-evaluation Aioi cap. There were zero missing, failed, partial or timed-out rows. The table gives family-weighted means. Concurrent local delivery checks can affect wall times. [Five-method verification and original 502-copy endpoints](validation/free-rate-delivery-043-20261202.json)
+
+| Method | Success | Normalized RF | Wall seconds |
+|---|---:|---:|---:|
+| GeneRax DL | 112/112 | 0.1300 | 0.179 |
+| GeneRax DTL | 112/112 | 0.0981 | 0.186 |
+| aioi DL | 112/112 | 0.1336 | 0.261 |
+| aioi DTL | 112/112 | 0.1046 | 0.241 |
+| aioi DTLX | 112/112 | 0.0866 | 0.609 |
+
 ## November 29 — opt-in screening for sequence-based starts
 
 GeneRax DL, GeneRax DTL, aioi DL, aioi DTL and aioi DTLX each completed 112/112 registered JC inputs at a common 60-second end-to-end ceiling. Family-mean wall times were 0.185, 0.192, 0.335, 0.307 and 0.767 seconds. The 336 native fits were measured on November 29. The 224 GeneRax rows reused October 13 measurements on the same host with all execution keys and inventories verified. All 560 outputs matched the preceding build on scores, trees, estimated model parameters and counted work. Missing, failed, partial and timed-out counts were zero. The opt-in policy was measured in a separate empirical probe. [Verification and scope](validation/sequence-seed-screening-20261129.json)

@@ -1,3 +1,9 @@
+## December 2 — 0.1.43-dev delivery
+
+The Release build passed 83 native and 107 reference-enabled tests, including the installed CLI version contract. The sanitizer build passed all 83 native tests. The 21 original specification file hashes matched the bundle manifest. The standing regression completed 560 fresh runs on 112 inputs, with all 1,120 independent RF checks passing.
+
+On Shirokane the six original OG0000042 searches from the IQ-TREE starts reached their native stopping criteria. On LG+R4, DTL, DTLX and GeneRax DTL took 95.11, 162.38 and 1.38 hours on one core each. Common fixed-rate joint log-score gains over the starting topology were 87.77, 88.77 and 62.41. The optimized DNA run and its score tradeoffs are in the November 29 entry. [Delivery checks and completed OG0000042 comparison](validation/free-rate-delivery-043-20261202.json)
+
 ## November 29 — screened sequence-based starts
 
 `--sequence-seed screened` gives a distinct alternate seed up to two complete root and NNI sweeps at the incumbent parameters, with the branch lengths held fixed. It gates the separate full ML search on the resulting score gap and improvement within the probe. A nonfinite or incomplete probe leaves the score-based gate open.

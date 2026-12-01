@@ -1,0 +1,279 @@
+{
+  "version": "0.1.43-dev",
+  "source_commit": "f19fd3f56978e49245f012e71c84977018a1106d",
+  "upstream_before": "d6f804f5e1004004f7ca619cc12f5b7f2342e402",
+  "driver": "benchmarks/accuracy_12_20261025/delivery.py",
+  "phases": {
+    "release": {
+      "driver_sha256": "98a03598eedf80e0e3f0896eea65dad1b3c5d40fb4fff426757b63495211676b",
+      "source_manifest_sha256": "69bfae13a7312da15c6066ce619d37ce460d55a603720a6e69934703ead1feeb",
+      "binary_sha256": "c015c8c20a454a6c7b79210131423c3f7ab3a54bdee4aac89bd99656b1919e34",
+      "environment": {},
+      "commands": {
+        "configure": 0,
+        "build": 0,
+        "native-tests": 0,
+        "install": 0,
+        "installed-version-contract": 0,
+        "reference-configure": 0,
+        "reference-build": 0,
+        "reference-tests": 0,
+        "five-standing": 0
+      },
+      "receipt_sha256": "8b7d3e5692fc1bb467b43fc97846487bd028e7cf5810c885574f4fc95fad6215",
+      "native-tests": {
+        "count": 83,
+        "log_sha256": "21daceb5e1e45a565d43622cb27ca1a22a75c2d2250099f8e9a36f9a51655667"
+      },
+      "reference-tests": {
+        "count": 107,
+        "log_sha256": "ad389790f268e4883b97ed249f6ae130715da2b53691d029afa7c1fa69198da5"
+      }
+    },
+    "safety": {
+      "driver_sha256": "98a03598eedf80e0e3f0896eea65dad1b3c5d40fb4fff426757b63495211676b",
+      "source_manifest_sha256": "69bfae13a7312da15c6066ce619d37ce460d55a603720a6e69934703ead1feeb",
+      "binary_sha256": "e384b5aad31d8af1ff669a25b2ec557f0e46994ff142fb989d7000969c4277e0",
+      "environment": {
+        "ASAN_OPTIONS": "detect_leaks=0:detect_container_overflow=1:halt_on_error=1",
+        "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+      },
+      "commands": {
+        "configure": 0,
+        "build": 0,
+        "native-tests": 0
+      },
+      "receipt_sha256": "f0ad0e771acd030bbda3edc5ec3c9ad7a3cc5b58fcd2f706b314d9b30a6e66b6",
+      "native-tests": {
+        "count": 83,
+        "log_sha256": "74a27bf92c46a64d836279b40876cd5c905934e7ba6f1cb0e56c34b4869aacbc"
+      }
+    }
+  },
+  "installed_binary_sha256": "df33238ddc1924f6bbca808429b9dd0a8751e86b8b8ebec8d5290e52f692ffb2",
+  "original_spec_files_verified": 21,
+  "standing_verification": {
+    "status": "verified",
+    "checks": {
+      "complete_cache_inventories": 560,
+      "exact_process_peak_rss": 560,
+      "command_contracts": 560,
+      "generax_model_rate_contract": 224,
+      "independent_RF": 1120,
+      "native_schema_budget_trace": 336,
+      "independent_family_means": 5
+    },
+    "rows": 560,
+    "datasets": 112,
+    "statuses": {
+      "success": 560
+    },
+    "reused": 0,
+    "protocol_sha256": "e15af06793f5b659843847d3cd529ac4cf8780db90c8fcff5fb72a6a7aa3d34d"
+  },
+  "standing_comparison": {
+    "baseline_results_sha256": "c5b9f8be3eeb5ae62b7a8c56a98109fcb115146542cb31d237ec17cc5a9844e1",
+    "current_results_sha256": "03f460040e220304992fb76c2097556383010ccd77247b289e9c8bbd942c56a1",
+    "equal": {
+      "status": 560,
+      "tree_sha256": 560,
+      "metrics": 560,
+      "eta": 560,
+      "objective": 560
+    },
+    "total": 560
+  },
+  "standing_methods": [
+    {
+      "method": "GeneRax_DL",
+      "runs": 112,
+      "statuses": {
+        "success": 112
+      },
+      "reused": 0,
+      "imported": 0,
+      "eligible": 112,
+      "common_pairs": 112,
+      "complete_pairs": 112,
+      "unrooted_rf_normalized": 0.1299934012066365,
+      "quartet_error": 0.06276176244635998,
+      "root_correct": 0.51875,
+      "wall_seconds": 0.17883216283807996,
+      "process_peak_rss_bytes": 11803443.2,
+      "eta_absolute_error": null,
+      "complete_only_rf": 0.1299934012066365
+    },
+    {
+      "method": "GeneRax_DTL",
+      "runs": 112,
+      "statuses": {
+        "success": 112
+      },
+      "reused": 0,
+      "imported": 0,
+      "eligible": 112,
+      "common_pairs": 112,
+      "complete_pairs": 112,
+      "unrooted_rf_normalized": 0.09807079562594269,
+      "quartet_error": 0.0466387189307081,
+      "root_correct": 0.525,
+      "wall_seconds": 0.1856788021643297,
+      "process_peak_rss_bytes": 11847475.2,
+      "eta_absolute_error": null,
+      "complete_only_rf": 0.09807079562594269
+    },
+    {
+      "method": "aioi_DL",
+      "runs": 112,
+      "statuses": {
+        "success": 112
+      },
+      "reused": 0,
+      "imported": 0,
+      "eligible": 112,
+      "common_pairs": 112,
+      "complete_pairs": 112,
+      "unrooted_rf_normalized": 0.1335510935143288,
+      "quartet_error": 0.06667175091420448,
+      "root_correct": 0.51875,
+      "wall_seconds": 0.2606652281319839,
+      "process_peak_rss_bytes": 6953062.4,
+      "eta_absolute_error": null,
+      "complete_only_rf": 0.1335510935143288
+    },
+    {
+      "method": "aioi_DTL",
+      "runs": 112,
+      "statuses": {
+        "success": 112
+      },
+      "reused": 0,
+      "imported": 0,
+      "eligible": 112,
+      "common_pairs": 112,
+      "complete_pairs": 112,
+      "unrooted_rf_normalized": 0.10457720588235295,
+      "quartet_error": 0.050984578609385114,
+      "root_correct": 0.525,
+      "wall_seconds": 0.2408914489467861,
+      "process_peak_rss_bytes": 6988083.2,
+      "eta_absolute_error": null,
+      "complete_only_rf": 0.10457720588235295
+    },
+    {
+      "method": "aioi_DTLX",
+      "runs": 112,
+      "statuses": {
+        "success": 112
+      },
+      "reused": 0,
+      "imported": 0,
+      "eligible": 112,
+      "common_pairs": 112,
+      "complete_pairs": 112,
+      "unrooted_rf_normalized": 0.08661434766214178,
+      "quartet_error": 0.042575181955986904,
+      "root_correct": 0.51875,
+      "wall_seconds": 0.6087225077644689,
+      "process_peak_rss_bytes": 9008537.6,
+      "eta_absolute_error": 0.17163938692500283,
+      "complete_only_rf": 0.08661434766214178
+    }
+  ],
+  "og502": {
+    "native_build": "b2815545637fa383b403b27e0df71f05cc0c65fa",
+    "common_rescore": "IQ-TREE 2.4.0 two branch starts; Aioi constant fixed DTL max over all 1001 edges and GeneRax EVAL fitted DTL",
+    "archive_sha256": "4b30bd383763a4aa1862aa9cd64c8e4849563ba5c10d7784d44929523cea0a84",
+    "independent_summary_sha256": "2d846a5d7634697576fc070edc83bd852a5c1d998545bbf7c798b7ec23fb13a3",
+    "individual_archive_sha256": {
+      "aa-aioi-dtl.133360680.tar.gz": "d5150d0f01488e332ce68ecefb5232e958669b98c91b03536018ef87a78123ec",
+      "aa-aioi-dtlx.133360680.tar.gz": "ec2bb179e58108afcd137aa41b27b6e203945837fd0e1e1ff50b005ba285fda0",
+      "aa-generax-dtl.133360680.tar.gz": "1e0c03b3191660bd01e506ebd5c87c6ade46fd70c3ea7b24d589f2830a512dbd",
+      "dna-aioi-dtl.133360680.tar.gz": "70ccfed5ac2fcd616c5d5ea01172d176130d2dce71918621664099fff0b29c0b",
+      "dna-aioi-dtlx.133360680.tar.gz": "fec75f69a5d40960ddd933a6e668ab2924783b50daa76a04a48c8a5393796109",
+      "dna-generax-dtl.133360680.tar.gz": "ce667935bc3d751c1611cddd13e8f198db467267c5d34b49ba6a09e306a8e49d"
+    },
+    "rows": [
+      {
+        "datatype": "dna",
+        "arm": "iqtree-start",
+        "rf_from_start": 0,
+        "fitted_eta": null,
+        "native_wall_seconds": null,
+        "profile_sequence": -151909.1995,
+        "fixed_dtl_combined": -154721.09288221624,
+        "generax_evaluation_combined": -153240.3995
+      },
+      {
+        "datatype": "dna",
+        "arm": "aioi-dtl",
+        "rf_from_start": 120,
+        "fitted_eta": null,
+        "native_wall_seconds": 62442.257090603,
+        "profile_sequence": -151903.6145,
+        "fixed_dtl_combined": -154694.34344794313,
+        "generax_evaluation_combined": -153215.8945
+      },
+      {
+        "datatype": "dna",
+        "arm": "aioi-dtlx",
+        "rf_from_start": 118,
+        "fitted_eta": 0.01675165437537913,
+        "native_wall_seconds": 94967.6134207542,
+        "profile_sequence": -151903.6974,
+        "fixed_dtl_combined": -154694.42634794407,
+        "generax_evaluation_combined": -153215.9774
+      },
+      {
+        "datatype": "dna",
+        "arm": "generax-dtl",
+        "rf_from_start": 74,
+        "fitted_eta": null,
+        "native_wall_seconds": 821.9232617109083,
+        "profile_sequence": -151919.3505,
+        "fixed_dtl_combined": -154699.92225299485,
+        "generax_evaluation_combined": -153209.8705
+      },
+      {
+        "datatype": "aa",
+        "arm": "iqtree-start",
+        "rf_from_start": 0,
+        "fitted_eta": null,
+        "native_wall_seconds": null,
+        "profile_sequence": -77950.4664,
+        "fixed_dtl_combined": -80784.55623959505,
+        "generax_evaluation_combined": -79299.6564
+      },
+      {
+        "datatype": "aa",
+        "arm": "aioi-dtl",
+        "rf_from_start": 338,
+        "fitted_eta": null,
+        "native_wall_seconds": 342400.23343937704,
+        "profile_sequence": -77912.2922,
+        "fixed_dtl_combined": -80696.78794399888,
+        "generax_evaluation_combined": -79210.5622
+      },
+      {
+        "datatype": "aa",
+        "arm": "aioi-dtlx",
+        "rf_from_start": 346,
+        "fitted_eta": 0.507078270294536,
+        "native_wall_seconds": 584552.6773006371,
+        "profile_sequence": -77909.3159,
+        "fixed_dtl_combined": -80695.7855731801,
+        "generax_evaluation_combined": -79212.6559
+      },
+      {
+        "datatype": "aa",
+        "arm": "generax-dtl",
+        "rf_from_start": 170,
+        "fitted_eta": null,
+        "native_wall_seconds": 4955.563183857128,
+        "profile_sequence": -77942.3048,
+        "fixed_dtl_combined": -80722.14242078982,
+        "generax_evaluation_combined": -79228.3748
+      }
+    ]
+  }
+}
