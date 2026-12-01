@@ -1,0 +1,3090 @@
+{
+  "date_JST": "2026-12-02",
+  "pushed_baseline": "14aba826",
+  "source_archives": {
+    "projected_implementation_archive": "e5863042373932b8da53d5493c4f7d9399ec722040ca56173c6d1a1bff6b1938",
+    "paired_large_model_fit_probe_candidate": "e40873f1567ac10a4cee8cc765bf92626c4ff700b58a9b1e31c5b817d31bdf92",
+    "paired_large_model_fit_probe_parent": "9569d2651ae91cf33c6d01dccbf7f218a2b9c9f8d5e4ab4f836470e7ad80ec47"
+  },
+  "tests": {
+    "macOS arm64 reference": 107,
+    "macOS ASan and UBSan": 83,
+    "Linux x86_64 GCC 13.2 native": 79
+  },
+  "standing": {
+    "scientific_matches_pushed": {
+      "status": 560,
+      "tree_sha256": 560,
+      "metrics": 560,
+      "eta": 560,
+      "objective": 560
+    },
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "complete_cache_inventories": 560,
+        "exact_process_peak_rss": 560,
+        "command_contracts": 560,
+        "generax_model_rate_contract": 224,
+        "independent_RF": 1120,
+        "native_schema_budget_trace": 336,
+        "independent_family_means": 5
+      },
+      "rows": 560,
+      "datasets": 112,
+      "statuses": {
+        "success": 560
+      },
+      "reused": 224,
+      "protocol_sha256": "4201ed4e222f0239d5ddb7615a93790e1ea62a90653f8da2064a9fd682e2ba3a"
+    },
+    "methods": [
+      {
+        "method": "GeneRax_DL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 112,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.1299934012066365,
+        "quartet_error": 0.06276176244635998,
+        "root_correct": 0.51875,
+        "wall_seconds": 0.17883216283807996,
+        "process_peak_rss_bytes": 11803443.2,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.1299934012066365
+      },
+      {
+        "method": "GeneRax_DTL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 112,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.09807079562594269,
+        "quartet_error": 0.0466387189307081,
+        "root_correct": 0.525,
+        "wall_seconds": 0.1856788021643297,
+        "process_peak_rss_bytes": 11847475.2,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.09807079562594269
+      },
+      {
+        "method": "aioi_DL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.1335510935143288,
+        "quartet_error": 0.06667175091420448,
+        "root_correct": 0.51875,
+        "wall_seconds": 0.29265320183185395,
+        "process_peak_rss_bytes": 7009382.4,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.1335510935143288
+      },
+      {
+        "method": "aioi_DTL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.10457720588235295,
+        "quartet_error": 0.050984578609385114,
+        "root_correct": 0.525,
+        "wall_seconds": 0.27045822080835935,
+        "process_peak_rss_bytes": 7082496,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.10457720588235295
+      },
+      {
+        "method": "aioi_DTLX",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.08661434766214178,
+        "quartet_error": 0.042575181955986904,
+        "root_correct": 0.51875,
+        "wall_seconds": 0.6760390050083516,
+        "process_peak_rss_bytes": 9210982.4,
+        "eta_absolute_error": 0.17163938692500283,
+        "complete_only_rf": 0.08661434766214178
+      }
+    ],
+    "protocol_sha256": "4201ed4e222f0239d5ddb7615a93790e1ea62a90653f8da2064a9fd682e2ba3a",
+    "results_sha256": "b970436955a863cabb735390484a4d606ac9f4c224cf7b32c01bc9204d2f38b1",
+    "binary_sha256": "ccafc24eb4cfe5444a587b31611d6215e783f375935884275e8806ea9fc82216",
+    "missing": 0,
+    "failed": 0,
+    "partial": 0,
+    "timed_out": 0
+  },
+  "metric": "Wall seconds. A pair used the same Shirokane EPYC 9654 core allocation, with order alternated. Model/scorer microbenchmarks use fixed work. The simulation is rooted, 10,000 tips from 1,000 species, 768 nucleotide or 256 protein columns. The two arms of the whole 4-core DTL test both use adaptive staging. The experimental large-fit binary isolates this same projection/worker implementation from other practical-search changes.",
+  "simulation": {
+    "name": "Asymmetric multicopy R4 topology-recovery control",
+    "species": 1000,
+    "tips": 10000,
+    "tree_seed": 710677,
+    "perturbation_seed": 955824,
+    "cut_size_intervals": [
+      [
+        2,
+        5
+      ],
+      [
+        15,
+        25
+      ],
+      [
+        35,
+        55
+      ]
+    ],
+    "starting_unrooted_rf": 106,
+    "IQ_TREE": "3.1.4",
+    "DendroPy": "5.1.3",
+    "panels": {
+      "dna": {
+        "fit_model": "GTR+R4",
+        "simulation_model": "GTR{1.2,4,.7,.8,3,1}+F{.31,.19,.23,.27}+R4{0.40,0.20,0.32,0.60,0.20,1.75,0.08,4.725}",
+        "simulation_seed": 784301,
+        "sites": 768,
+        "sha256": {
+          "alignment.fa": "d14ffa781c04c60a855e634810eba374f5a49010ba671e688a525dadd7ca4cca",
+          "truth.nwk": "41bd05c75d75f7f8d4cfa7c2630734a91f780011de61137c82b2fb765e73e538",
+          "gene.nwk": "9118281497b18dedee583d85cf432f39857c0c7012866d7f5af51c2d9b09328a",
+          "species.nwk": "85f0bd5c320747926865fa51be0e323b66ef0a035ef7e8575b05142c23faecd5",
+          "mapping.tsv": "1b552933a276afcab5d5a549b9376fdd7b7dc0afa2b9c383dff8d7b0fb2c73e1"
+        }
+      },
+      "aa": {
+        "fit_model": "LG+R4",
+        "simulation_model": "LG+R4{0.40,0.20,0.32,0.60,0.20,1.75,0.08,4.725}",
+        "simulation_seed": 314159,
+        "sites": 256,
+        "sha256": {
+          "alignment.fa": "9da34521ab8a185f8bb24374ead6203af5a35039ccac33df4b15d6494e6389ff",
+          "truth.nwk": "41bd05c75d75f7f8d4cfa7c2630734a91f780011de61137c82b2fb765e73e538",
+          "gene.nwk": "9118281497b18dedee583d85cf432f39857c0c7012866d7f5af51c2d9b09328a",
+          "species.nwk": "85f0bd5c320747926865fa51be0e323b66ef0a035ef7e8575b05142c23faecd5",
+          "mapping.tsv": "1b552933a276afcab5d5a549b9376fdd7b7dc0afa2b9c383dff8d7b0fb2c73e1"
+        }
+      }
+    },
+    "search": {
+      "cpu_seconds": [
+        120,
+        300
+      ],
+      "inference_threads": 1,
+      "reconciliation": "DTL",
+      "root_search": "all",
+      "spr_radius": 0
+    }
+  },
+  "fixed_model_projections": [
+    {
+      "task": 1,
+      "job": "133938175",
+      "host": "node-b85d3",
+      "datatype": "dna",
+      "score": -153738.64602691648,
+      "evaluations": 120,
+      "alignment": "457e0c225ba41af359130a31dbbab568a627540789b71a6652ef02b6b2493a34",
+      "tree": "59afef41568c437e5d160eb84d77259118c588e67d0cc0d3148d94e881a59180",
+      "parameter_sha256": "81be15e38e52ae364b2df8c6f5a61100f08545e745a7477f87eab437c820bd64",
+      "arms": [
+        {
+          "arm": "old1",
+          "seconds": 1.908148409,
+          "physical_cores": [
+            7
+          ],
+          "actual_fit_workers": 1,
+          "independent_score": -153738.64602691654,
+          "command": [
+            "runtime/phaseavx/bin/fit_probe",
+            "input/dna.fa",
+            "input/dna.start.nwk",
+            "dna",
+            "120",
+            "1"
+          ]
+        },
+        {
+          "arm": "new1",
+          "seconds": 1.523088047,
+          "physical_cores": [
+            7
+          ],
+          "actual_fit_workers": 1,
+          "independent_score": -153738.64602691654,
+          "command": [
+            "runtime/classsimd/bin/fit_probe",
+            "input/dna.fa",
+            "input/dna.start.nwk",
+            "dna",
+            "120",
+            "1"
+          ]
+        },
+        {
+          "arm": "old4",
+          "seconds": 1.034712841,
+          "physical_cores": [
+            7,
+            8,
+            9,
+            10
+          ],
+          "actual_fit_workers": 4,
+          "independent_score": -153738.64602691654,
+          "command": [
+            "runtime/phaseavx/bin/fit_probe",
+            "input/dna.fa",
+            "input/dna.start.nwk",
+            "dna",
+            "120",
+            "4"
+          ]
+        },
+        {
+          "arm": "new4",
+          "seconds": 0.875430759,
+          "physical_cores": [
+            7,
+            8,
+            9,
+            10
+          ],
+          "actual_fit_workers": 4,
+          "independent_score": -153738.64602691654,
+          "command": [
+            "runtime/classsimd/bin/fit_probe",
+            "input/dna.fa",
+            "input/dna.start.nwk",
+            "dna",
+            "120",
+            "4"
+          ]
+        }
+      ]
+    },
+    {
+      "task": 2,
+      "job": "133938175",
+      "host": "node-09ae2",
+      "datatype": "dna",
+      "score": -153738.64602691648,
+      "evaluations": 120,
+      "alignment": "457e0c225ba41af359130a31dbbab568a627540789b71a6652ef02b6b2493a34",
+      "tree": "59afef41568c437e5d160eb84d77259118c588e67d0cc0d3148d94e881a59180",
+      "parameter_sha256": "81be15e38e52ae364b2df8c6f5a61100f08545e745a7477f87eab437c820bd64",
+      "arms": [
+        {
+          "arm": "new1",
+          "seconds": 1.542929685,
+          "physical_cores": [
+            12
+          ],
+          "actual_fit_workers": 1,
+          "independent_score": -153738.64602691654,
+          "command": [
+            "runtime/classsimd/bin/fit_probe",
+            "input/dna.fa",
+            "input/dna.start.nwk",
+            "dna",
+            "120",
+            "1"
+          ]
+        },
+        {
+          "arm": "old4",
+          "seconds": 0.571535621,
+          "physical_cores": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "actual_fit_workers": 4,
+          "independent_score": -153738.64602691654,
+          "command": [
+            "runtime/phaseavx/bin/fit_probe",
+            "input/dna.fa",
+            "input/dna.start.nwk",
+            "dna",
+            "120",
+            "4"
+          ]
+        },
+        {
+          "arm": "new4",
+          "seconds": 0.479894082,
+          "physical_cores": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "actual_fit_workers": 4,
+          "independent_score": -153738.64602691654,
+          "command": [
+            "runtime/classsimd/bin/fit_probe",
+            "input/dna.fa",
+            "input/dna.start.nwk",
+            "dna",
+            "120",
+            "4"
+          ]
+        },
+        {
+          "arm": "old1",
+          "seconds": 1.917011726,
+          "physical_cores": [
+            12
+          ],
+          "actual_fit_workers": 1,
+          "independent_score": -153738.64602691654,
+          "command": [
+            "runtime/phaseavx/bin/fit_probe",
+            "input/dna.fa",
+            "input/dna.start.nwk",
+            "dna",
+            "120",
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "task": 3,
+      "job": "133938175",
+      "host": "node-08c0c",
+      "datatype": "dna",
+      "score": -153738.64602691648,
+      "evaluations": 120,
+      "alignment": "457e0c225ba41af359130a31dbbab568a627540789b71a6652ef02b6b2493a34",
+      "tree": "59afef41568c437e5d160eb84d77259118c588e67d0cc0d3148d94e881a59180",
+      "parameter_sha256": "81be15e38e52ae364b2df8c6f5a61100f08545e745a7477f87eab437c820bd64",
+      "arms": [
+        {
+          "arm": "old4",
+          "seconds": 0.601554019,
+          "physical_cores": [
+            11,
+            12,
+            13,
+            14
+          ],
+          "actual_fit_workers": 4,
+          "independent_score": -153738.64602691654,
+          "command": [
+            "runtime/phaseavx/bin/fit_probe",
+            "input/dna.fa",
+            "input/dna.start.nwk",
+            "dna",
+            "120",
+            "4"
+          ]
+        },
+        {
+          "arm": "new4",
+          "seconds": 0.497066867,
+          "physical_cores": [
+            11,
+            12,
+            13,
+            14
+          ],
+          "actual_fit_workers": 4,
+          "independent_score": -153738.64602691654,
+          "command": [
+            "runtime/classsimd/bin/fit_probe",
+            "input/dna.fa",
+            "input/dna.start.nwk",
+            "dna",
+            "120",
+            "4"
+          ]
+        },
+        {
+          "arm": "old1",
+          "seconds": 1.981356913,
+          "physical_cores": [
+            11
+          ],
+          "actual_fit_workers": 1,
+          "independent_score": -153738.64602691654,
+          "command": [
+            "runtime/phaseavx/bin/fit_probe",
+            "input/dna.fa",
+            "input/dna.start.nwk",
+            "dna",
+            "120",
+            "1"
+          ]
+        },
+        {
+          "arm": "new1",
+          "seconds": 1.524671675,
+          "physical_cores": [
+            11
+          ],
+          "actual_fit_workers": 1,
+          "independent_score": -153738.64602691654,
+          "command": [
+            "runtime/classsimd/bin/fit_probe",
+            "input/dna.fa",
+            "input/dna.start.nwk",
+            "dna",
+            "120",
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "task": 4,
+      "job": "133938175",
+      "host": "node-08c0c",
+      "datatype": "aa",
+      "score": -77975.96662765829,
+      "evaluations": 120,
+      "alignment": "98269ff1557d73b732abd1f5db3204ceeb872ed6043104632b145bc8629106d6",
+      "tree": "e6d1d68595c48a4079a4c46460d3ad47d93da22d63371985e908596f036a0584",
+      "parameter_sha256": "a5f225f42a7bfe4c6f76f7277d5c17e12a3802bd0732ccc08f0df20719270928",
+      "arms": [
+        {
+          "arm": "new4",
+          "seconds": 1.854695966,
+          "physical_cores": [
+            124,
+            125,
+            126,
+            127
+          ],
+          "actual_fit_workers": 4,
+          "independent_score": -77975.9666276583,
+          "command": [
+            "runtime/classsimd/bin/fit_probe",
+            "input/aa.fa",
+            "input/aa.start.nwk",
+            "aa",
+            "120",
+            "4"
+          ]
+        },
+        {
+          "arm": "old1",
+          "seconds": 7.724970604,
+          "physical_cores": [
+            124
+          ],
+          "actual_fit_workers": 1,
+          "independent_score": -77975.9666276583,
+          "command": [
+            "runtime/phaseavx/bin/fit_probe",
+            "input/aa.fa",
+            "input/aa.start.nwk",
+            "aa",
+            "120",
+            "1"
+          ]
+        },
+        {
+          "arm": "new1",
+          "seconds": 5.531990984,
+          "physical_cores": [
+            124
+          ],
+          "actual_fit_workers": 1,
+          "independent_score": -77975.9666276583,
+          "command": [
+            "runtime/classsimd/bin/fit_probe",
+            "input/aa.fa",
+            "input/aa.start.nwk",
+            "aa",
+            "120",
+            "1"
+          ]
+        },
+        {
+          "arm": "old4",
+          "seconds": 3.830931513,
+          "physical_cores": [
+            124,
+            125,
+            126,
+            127
+          ],
+          "actual_fit_workers": 4,
+          "independent_score": -77975.9666276583,
+          "command": [
+            "runtime/phaseavx/bin/fit_probe",
+            "input/aa.fa",
+            "input/aa.start.nwk",
+            "aa",
+            "120",
+            "4"
+          ]
+        }
+      ]
+    },
+    {
+      "task": 5,
+      "job": "133938175",
+      "host": "node-08c0c",
+      "datatype": "aa",
+      "score": -77975.96662765829,
+      "evaluations": 120,
+      "alignment": "98269ff1557d73b732abd1f5db3204ceeb872ed6043104632b145bc8629106d6",
+      "tree": "e6d1d68595c48a4079a4c46460d3ad47d93da22d63371985e908596f036a0584",
+      "parameter_sha256": "a5f225f42a7bfe4c6f76f7277d5c17e12a3802bd0732ccc08f0df20719270928",
+      "arms": [
+        {
+          "arm": "old1",
+          "seconds": 7.889598978,
+          "physical_cores": [
+            11
+          ],
+          "actual_fit_workers": 1,
+          "independent_score": -77975.9666276583,
+          "command": [
+            "runtime/phaseavx/bin/fit_probe",
+            "input/aa.fa",
+            "input/aa.start.nwk",
+            "aa",
+            "120",
+            "1"
+          ]
+        },
+        {
+          "arm": "new1",
+          "seconds": 5.765672976,
+          "physical_cores": [
+            11
+          ],
+          "actual_fit_workers": 1,
+          "independent_score": -77975.9666276583,
+          "command": [
+            "runtime/classsimd/bin/fit_probe",
+            "input/aa.fa",
+            "input/aa.start.nwk",
+            "aa",
+            "120",
+            "1"
+          ]
+        },
+        {
+          "arm": "old4",
+          "seconds": 2.011421421,
+          "physical_cores": [
+            11,
+            12,
+            13,
+            14
+          ],
+          "actual_fit_workers": 4,
+          "independent_score": -77975.9666276583,
+          "command": [
+            "runtime/phaseavx/bin/fit_probe",
+            "input/aa.fa",
+            "input/aa.start.nwk",
+            "aa",
+            "120",
+            "4"
+          ]
+        },
+        {
+          "arm": "new4",
+          "seconds": 1.52193565,
+          "physical_cores": [
+            11,
+            12,
+            13,
+            14
+          ],
+          "actual_fit_workers": 4,
+          "independent_score": -77975.9666276583,
+          "command": [
+            "runtime/classsimd/bin/fit_probe",
+            "input/aa.fa",
+            "input/aa.start.nwk",
+            "aa",
+            "120",
+            "4"
+          ]
+        }
+      ]
+    },
+    {
+      "task": 6,
+      "job": "133938175",
+      "host": "node-08c0c",
+      "datatype": "aa",
+      "score": -77975.96662765829,
+      "evaluations": 120,
+      "alignment": "98269ff1557d73b732abd1f5db3204ceeb872ed6043104632b145bc8629106d6",
+      "tree": "e6d1d68595c48a4079a4c46460d3ad47d93da22d63371985e908596f036a0584",
+      "parameter_sha256": "a5f225f42a7bfe4c6f76f7277d5c17e12a3802bd0732ccc08f0df20719270928",
+      "arms": [
+        {
+          "arm": "new1",
+          "seconds": 5.94666745,
+          "physical_cores": [
+            11
+          ],
+          "actual_fit_workers": 1,
+          "independent_score": -77975.9666276583,
+          "command": [
+            "runtime/classsimd/bin/fit_probe",
+            "input/aa.fa",
+            "input/aa.start.nwk",
+            "aa",
+            "120",
+            "1"
+          ]
+        },
+        {
+          "arm": "old4",
+          "seconds": 2.071295065,
+          "physical_cores": [
+            11,
+            12,
+            13,
+            14
+          ],
+          "actual_fit_workers": 4,
+          "independent_score": -77975.9666276583,
+          "command": [
+            "runtime/phaseavx/bin/fit_probe",
+            "input/aa.fa",
+            "input/aa.start.nwk",
+            "aa",
+            "120",
+            "4"
+          ]
+        },
+        {
+          "arm": "new4",
+          "seconds": 2.880990228,
+          "physical_cores": [
+            11,
+            12,
+            13,
+            14
+          ],
+          "actual_fit_workers": 4,
+          "independent_score": -77975.9666276583,
+          "command": [
+            "runtime/classsimd/bin/fit_probe",
+            "input/aa.fa",
+            "input/aa.start.nwk",
+            "aa",
+            "120",
+            "4"
+          ]
+        },
+        {
+          "arm": "old1",
+          "seconds": 8.258520072,
+          "physical_cores": [
+            11
+          ],
+          "actual_fit_workers": 1,
+          "independent_score": -77975.9666276583,
+          "command": [
+            "runtime/phaseavx/bin/fit_probe",
+            "input/aa.fa",
+            "input/aa.start.nwk",
+            "aa",
+            "120",
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "task": 7,
+      "job": "133938175",
+      "host": "node-09ae2",
+      "datatype": "dna",
+      "score": -2902155.48768162,
+      "evaluations": 8,
+      "alignment": "d14ffa781c04c60a855e634810eba374f5a49010ba671e688a525dadd7ca4cca",
+      "tree": "9118281497b18dedee583d85cf432f39857c0c7012866d7f5af51c2d9b09328a",
+      "parameter_sha256": "dd0cacfd8807d4c0ba08f5556ba50737d29109cc695adfcce48979eb417082e9",
+      "arms": [
+        {
+          "arm": "old4",
+          "seconds": 1.619490533,
+          "physical_cores": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "actual_fit_workers": 1,
+          "independent_score": -2902155.4876816203,
+          "command": [
+            "runtime/phaseavx/bin/fit_probe",
+            "data/dna/alignment.fa",
+            "data/gene.nwk",
+            "dna",
+            "8",
+            "4"
+          ]
+        },
+        {
+          "arm": "new4",
+          "seconds": 1.303026299,
+          "physical_cores": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "actual_fit_workers": 1,
+          "independent_score": -2902155.4876816203,
+          "command": [
+            "runtime/classsimd/bin/fit_probe",
+            "data/dna/alignment.fa",
+            "data/gene.nwk",
+            "dna",
+            "8",
+            "4"
+          ]
+        },
+        {
+          "arm": "old1",
+          "seconds": 1.619367101,
+          "physical_cores": [
+            8
+          ],
+          "actual_fit_workers": 1,
+          "independent_score": -2902155.4876816203,
+          "command": [
+            "runtime/phaseavx/bin/fit_probe",
+            "data/dna/alignment.fa",
+            "data/gene.nwk",
+            "dna",
+            "8",
+            "1"
+          ]
+        },
+        {
+          "arm": "new1",
+          "seconds": 1.296816587,
+          "physical_cores": [
+            8
+          ],
+          "actual_fit_workers": 1,
+          "independent_score": -2902155.4876816203,
+          "command": [
+            "runtime/classsimd/bin/fit_probe",
+            "data/dna/alignment.fa",
+            "data/gene.nwk",
+            "dna",
+            "8",
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "task": 8,
+      "job": "133938175",
+      "host": "node-0e153",
+      "datatype": "dna",
+      "score": -2902155.48768162,
+      "evaluations": 8,
+      "alignment": "d14ffa781c04c60a855e634810eba374f5a49010ba671e688a525dadd7ca4cca",
+      "tree": "9118281497b18dedee583d85cf432f39857c0c7012866d7f5af51c2d9b09328a",
+      "parameter_sha256": "dd0cacfd8807d4c0ba08f5556ba50737d29109cc695adfcce48979eb417082e9",
+      "arms": [
+        {
+          "arm": "new4",
+          "seconds": 1.301020969,
+          "physical_cores": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "actual_fit_workers": 1,
+          "independent_score": -2902155.4876816203,
+          "command": [
+            "runtime/classsimd/bin/fit_probe",
+            "data/dna/alignment.fa",
+            "data/gene.nwk",
+            "dna",
+            "8",
+            "4"
+          ]
+        },
+        {
+          "arm": "old1",
+          "seconds": 1.635696565,
+          "physical_cores": [
+            6
+          ],
+          "actual_fit_workers": 1,
+          "independent_score": -2902155.4876816203,
+          "command": [
+            "runtime/phaseavx/bin/fit_probe",
+            "data/dna/alignment.fa",
+            "data/gene.nwk",
+            "dna",
+            "8",
+            "1"
+          ]
+        },
+        {
+          "arm": "new1",
+          "seconds": 1.303220661,
+          "physical_cores": [
+            6
+          ],
+          "actual_fit_workers": 1,
+          "independent_score": -2902155.4876816203,
+          "command": [
+            "runtime/classsimd/bin/fit_probe",
+            "data/dna/alignment.fa",
+            "data/gene.nwk",
+            "dna",
+            "8",
+            "1"
+          ]
+        },
+        {
+          "arm": "old4",
+          "seconds": 1.629698242,
+          "physical_cores": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "actual_fit_workers": 1,
+          "independent_score": -2902155.4876816203,
+          "command": [
+            "runtime/phaseavx/bin/fit_probe",
+            "data/dna/alignment.fa",
+            "data/gene.nwk",
+            "dna",
+            "8",
+            "4"
+          ]
+        }
+      ]
+    },
+    {
+      "task": 9,
+      "job": "133938175",
+      "host": "node-08c0c",
+      "datatype": "dna",
+      "score": -2902155.48768162,
+      "evaluations": 8,
+      "alignment": "d14ffa781c04c60a855e634810eba374f5a49010ba671e688a525dadd7ca4cca",
+      "tree": "9118281497b18dedee583d85cf432f39857c0c7012866d7f5af51c2d9b09328a",
+      "parameter_sha256": "dd0cacfd8807d4c0ba08f5556ba50737d29109cc695adfcce48979eb417082e9",
+      "arms": [
+        {
+          "arm": "old1",
+          "seconds": 1.70429939,
+          "physical_cores": [
+            124
+          ],
+          "actual_fit_workers": 1,
+          "independent_score": -2902155.4876816203,
+          "command": [
+            "runtime/phaseavx/bin/fit_probe",
+            "data/dna/alignment.fa",
+            "data/gene.nwk",
+            "dna",
+            "8",
+            "1"
+          ]
+        },
+        {
+          "arm": "new1",
+          "seconds": 1.330678691,
+          "physical_cores": [
+            124
+          ],
+          "actual_fit_workers": 1,
+          "independent_score": -2902155.4876816203,
+          "command": [
+            "runtime/classsimd/bin/fit_probe",
+            "data/dna/alignment.fa",
+            "data/gene.nwk",
+            "dna",
+            "8",
+            "1"
+          ]
+        },
+        {
+          "arm": "old4",
+          "seconds": 1.641817126,
+          "physical_cores": [
+            124,
+            125,
+            126,
+            127
+          ],
+          "actual_fit_workers": 1,
+          "independent_score": -2902155.4876816203,
+          "command": [
+            "runtime/phaseavx/bin/fit_probe",
+            "data/dna/alignment.fa",
+            "data/gene.nwk",
+            "dna",
+            "8",
+            "4"
+          ]
+        },
+        {
+          "arm": "new4",
+          "seconds": 1.384160446,
+          "physical_cores": [
+            124,
+            125,
+            126,
+            127
+          ],
+          "actual_fit_workers": 1,
+          "independent_score": -2902155.4876816203,
+          "command": [
+            "runtime/classsimd/bin/fit_probe",
+            "data/dna/alignment.fa",
+            "data/gene.nwk",
+            "dna",
+            "8",
+            "4"
+          ]
+        }
+      ]
+    },
+    {
+      "task": 10,
+      "job": "133938175",
+      "host": "node-08c0c",
+      "datatype": "aa",
+      "score": -1317525.3793635967,
+      "evaluations": 8,
+      "alignment": "9da34521ab8a185f8bb24374ead6203af5a35039ccac33df4b15d6494e6389ff",
+      "tree": "9118281497b18dedee583d85cf432f39857c0c7012866d7f5af51c2d9b09328a",
+      "parameter_sha256": "9066d2646ab1eb1adf930fd650c3f924e8989ec1f521298ae6f9cd6cfc7d8c94",
+      "arms": [
+        {
+          "arm": "new1",
+          "seconds": 5.923508409,
+          "physical_cores": [
+            11
+          ],
+          "actual_fit_workers": 1,
+          "independent_score": -1317525.3793635967,
+          "command": [
+            "runtime/classsimd/bin/fit_probe",
+            "data/aa/alignment.fa",
+            "data/gene.nwk",
+            "aa",
+            "8",
+            "1"
+          ]
+        },
+        {
+          "arm": "old4",
+          "seconds": 7.486420707,
+          "physical_cores": [
+            11,
+            12,
+            13,
+            14
+          ],
+          "actual_fit_workers": 1,
+          "independent_score": -1317525.3793635967,
+          "command": [
+            "runtime/phaseavx/bin/fit_probe",
+            "data/aa/alignment.fa",
+            "data/gene.nwk",
+            "aa",
+            "8",
+            "4"
+          ]
+        },
+        {
+          "arm": "new4",
+          "seconds": 5.961856377,
+          "physical_cores": [
+            11,
+            12,
+            13,
+            14
+          ],
+          "actual_fit_workers": 1,
+          "independent_score": -1317525.3793635967,
+          "command": [
+            "runtime/classsimd/bin/fit_probe",
+            "data/aa/alignment.fa",
+            "data/gene.nwk",
+            "aa",
+            "8",
+            "4"
+          ]
+        },
+        {
+          "arm": "old1",
+          "seconds": 7.428124128,
+          "physical_cores": [
+            11
+          ],
+          "actual_fit_workers": 1,
+          "independent_score": -1317525.3793635967,
+          "command": [
+            "runtime/phaseavx/bin/fit_probe",
+            "data/aa/alignment.fa",
+            "data/gene.nwk",
+            "aa",
+            "8",
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "task": 11,
+      "job": "133938175",
+      "host": "node-08c0c",
+      "datatype": "aa",
+      "score": -1317525.3793635967,
+      "evaluations": 8,
+      "alignment": "9da34521ab8a185f8bb24374ead6203af5a35039ccac33df4b15d6494e6389ff",
+      "tree": "9118281497b18dedee583d85cf432f39857c0c7012866d7f5af51c2d9b09328a",
+      "parameter_sha256": "9066d2646ab1eb1adf930fd650c3f924e8989ec1f521298ae6f9cd6cfc7d8c94",
+      "arms": [
+        {
+          "arm": "old4",
+          "seconds": 7.51029879,
+          "physical_cores": [
+            140,
+            141,
+            142,
+            143
+          ],
+          "actual_fit_workers": 1,
+          "independent_score": -1317525.3793635967,
+          "command": [
+            "runtime/phaseavx/bin/fit_probe",
+            "data/aa/alignment.fa",
+            "data/gene.nwk",
+            "aa",
+            "8",
+            "4"
+          ]
+        },
+        {
+          "arm": "new4",
+          "seconds": 6.122285897,
+          "physical_cores": [
+            140,
+            141,
+            142,
+            143
+          ],
+          "actual_fit_workers": 1,
+          "independent_score": -1317525.3793635967,
+          "command": [
+            "runtime/classsimd/bin/fit_probe",
+            "data/aa/alignment.fa",
+            "data/gene.nwk",
+            "aa",
+            "8",
+            "4"
+          ]
+        },
+        {
+          "arm": "old1",
+          "seconds": 7.575259708,
+          "physical_cores": [
+            140
+          ],
+          "actual_fit_workers": 1,
+          "independent_score": -1317525.3793635967,
+          "command": [
+            "runtime/phaseavx/bin/fit_probe",
+            "data/aa/alignment.fa",
+            "data/gene.nwk",
+            "aa",
+            "8",
+            "1"
+          ]
+        },
+        {
+          "arm": "new1",
+          "seconds": 6.005105016,
+          "physical_cores": [
+            140
+          ],
+          "actual_fit_workers": 1,
+          "independent_score": -1317525.3793635967,
+          "command": [
+            "runtime/classsimd/bin/fit_probe",
+            "data/aa/alignment.fa",
+            "data/gene.nwk",
+            "aa",
+            "8",
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "task": 12,
+      "job": "133938175",
+      "host": "node-08c0c",
+      "datatype": "aa",
+      "score": -1317525.3793635967,
+      "evaluations": 8,
+      "alignment": "9da34521ab8a185f8bb24374ead6203af5a35039ccac33df4b15d6494e6389ff",
+      "tree": "9118281497b18dedee583d85cf432f39857c0c7012866d7f5af51c2d9b09328a",
+      "parameter_sha256": "9066d2646ab1eb1adf930fd650c3f924e8989ec1f521298ae6f9cd6cfc7d8c94",
+      "arms": [
+        {
+          "arm": "new4",
+          "seconds": 6.062619643,
+          "physical_cores": [
+            27,
+            28,
+            29,
+            30
+          ],
+          "actual_fit_workers": 1,
+          "independent_score": -1317525.3793635967,
+          "command": [
+            "runtime/classsimd/bin/fit_probe",
+            "data/aa/alignment.fa",
+            "data/gene.nwk",
+            "aa",
+            "8",
+            "4"
+          ]
+        },
+        {
+          "arm": "old1",
+          "seconds": 7.593842616,
+          "physical_cores": [
+            27
+          ],
+          "actual_fit_workers": 1,
+          "independent_score": -1317525.3793635967,
+          "command": [
+            "runtime/phaseavx/bin/fit_probe",
+            "data/aa/alignment.fa",
+            "data/gene.nwk",
+            "aa",
+            "8",
+            "1"
+          ]
+        },
+        {
+          "arm": "new1",
+          "seconds": 6.02472287,
+          "physical_cores": [
+            27
+          ],
+          "actual_fit_workers": 1,
+          "independent_score": -1317525.3793635967,
+          "command": [
+            "runtime/classsimd/bin/fit_probe",
+            "data/aa/alignment.fa",
+            "data/gene.nwk",
+            "aa",
+            "8",
+            "1"
+          ]
+        },
+        {
+          "arm": "old4",
+          "seconds": 7.599719198,
+          "physical_cores": [
+            27,
+            28,
+            29,
+            30
+          ],
+          "actual_fit_workers": 1,
+          "independent_score": -1317525.3793635967,
+          "command": [
+            "runtime/phaseavx/bin/fit_probe",
+            "data/aa/alignment.fa",
+            "data/gene.nwk",
+            "aa",
+            "8",
+            "4"
+          ]
+        }
+      ]
+    }
+  ],
+  "fixed_model_large_workers": [
+    {
+      "task": 7,
+      "job": "133938603",
+      "host": "node-08c0c",
+      "datatype": "dna",
+      "score": -2902125.707224082,
+      "evaluations": 21,
+      "alignment": "d14ffa781c04c60a855e634810eba374f5a49010ba671e688a525dadd7ca4cca",
+      "tree": "9118281497b18dedee583d85cf432f39857c0c7012866d7f5af51c2d9b09328a",
+      "parameter_sha256": "c5efc4f75cb4bcdefa81051d06097ce87c3ea7c1bf9183beb1a5fb8c858d70e0",
+      "arms": [
+        {
+          "arm": "old4",
+          "seconds": 3.327959701,
+          "physical_cores": [
+            156,
+            157,
+            158,
+            159
+          ],
+          "actual_fit_workers": 1,
+          "independent_score": -2902125.707224082,
+          "command": [
+            "runtime/classsimd/bin/fit_probe",
+            "data/dna/alignment.fa",
+            "data/gene.nwk",
+            "dna",
+            "21",
+            "4"
+          ]
+        },
+        {
+          "arm": "new4",
+          "seconds": 1.101427766,
+          "physical_cores": [
+            156,
+            157,
+            158,
+            159
+          ],
+          "actual_fit_workers": 4,
+          "independent_score": -2902125.707224082,
+          "command": [
+            "runtime/classlarge/bin/fit_probe",
+            "data/dna/alignment.fa",
+            "data/gene.nwk",
+            "dna",
+            "21",
+            "4"
+          ]
+        },
+        {
+          "arm": "old1",
+          "seconds": 3.357030351,
+          "physical_cores": [
+            156
+          ],
+          "actual_fit_workers": 1,
+          "independent_score": -2902125.707224082,
+          "command": [
+            "runtime/classsimd/bin/fit_probe",
+            "data/dna/alignment.fa",
+            "data/gene.nwk",
+            "dna",
+            "21",
+            "1"
+          ]
+        },
+        {
+          "arm": "new1",
+          "seconds": 3.354192886,
+          "physical_cores": [
+            156
+          ],
+          "actual_fit_workers": 1,
+          "independent_score": -2902125.707224082,
+          "command": [
+            "runtime/classlarge/bin/fit_probe",
+            "data/dna/alignment.fa",
+            "data/gene.nwk",
+            "dna",
+            "21",
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "task": 8,
+      "job": "133938603",
+      "host": "node-08c0c",
+      "datatype": "dna",
+      "score": -2902125.707224082,
+      "evaluations": 21,
+      "alignment": "d14ffa781c04c60a855e634810eba374f5a49010ba671e688a525dadd7ca4cca",
+      "tree": "9118281497b18dedee583d85cf432f39857c0c7012866d7f5af51c2d9b09328a",
+      "parameter_sha256": "c5efc4f75cb4bcdefa81051d06097ce87c3ea7c1bf9183beb1a5fb8c858d70e0",
+      "arms": [
+        {
+          "arm": "new4",
+          "seconds": 1.197545163,
+          "physical_cores": [
+            172,
+            173,
+            174,
+            175
+          ],
+          "actual_fit_workers": 4,
+          "independent_score": -2902125.707224082,
+          "command": [
+            "runtime/classlarge/bin/fit_probe",
+            "data/dna/alignment.fa",
+            "data/gene.nwk",
+            "dna",
+            "21",
+            "4"
+          ]
+        },
+        {
+          "arm": "old1",
+          "seconds": 3.245419555,
+          "physical_cores": [
+            172
+          ],
+          "actual_fit_workers": 1,
+          "independent_score": -2902125.707224082,
+          "command": [
+            "runtime/classsimd/bin/fit_probe",
+            "data/dna/alignment.fa",
+            "data/gene.nwk",
+            "dna",
+            "21",
+            "1"
+          ]
+        },
+        {
+          "arm": "new1",
+          "seconds": 3.403479771,
+          "physical_cores": [
+            172
+          ],
+          "actual_fit_workers": 1,
+          "independent_score": -2902125.707224082,
+          "command": [
+            "runtime/classlarge/bin/fit_probe",
+            "data/dna/alignment.fa",
+            "data/gene.nwk",
+            "dna",
+            "21",
+            "1"
+          ]
+        },
+        {
+          "arm": "old4",
+          "seconds": 3.340829317,
+          "physical_cores": [
+            172,
+            173,
+            174,
+            175
+          ],
+          "actual_fit_workers": 1,
+          "independent_score": -2902125.707224082,
+          "command": [
+            "runtime/classsimd/bin/fit_probe",
+            "data/dna/alignment.fa",
+            "data/gene.nwk",
+            "dna",
+            "21",
+            "4"
+          ]
+        }
+      ]
+    },
+    {
+      "task": 9,
+      "job": "133938603",
+      "host": "node-09ae2",
+      "datatype": "dna",
+      "score": -2902125.707224082,
+      "evaluations": 21,
+      "alignment": "d14ffa781c04c60a855e634810eba374f5a49010ba671e688a525dadd7ca4cca",
+      "tree": "9118281497b18dedee583d85cf432f39857c0c7012866d7f5af51c2d9b09328a",
+      "parameter_sha256": "c5efc4f75cb4bcdefa81051d06097ce87c3ea7c1bf9183beb1a5fb8c858d70e0",
+      "arms": [
+        {
+          "arm": "old1",
+          "seconds": 3.176569185,
+          "physical_cores": [
+            11
+          ],
+          "actual_fit_workers": 1,
+          "independent_score": -2902125.707224082,
+          "command": [
+            "runtime/classsimd/bin/fit_probe",
+            "data/dna/alignment.fa",
+            "data/gene.nwk",
+            "dna",
+            "21",
+            "1"
+          ]
+        },
+        {
+          "arm": "new1",
+          "seconds": 3.222342274,
+          "physical_cores": [
+            11
+          ],
+          "actual_fit_workers": 1,
+          "independent_score": -2902125.707224082,
+          "command": [
+            "runtime/classlarge/bin/fit_probe",
+            "data/dna/alignment.fa",
+            "data/gene.nwk",
+            "dna",
+            "21",
+            "1"
+          ]
+        },
+        {
+          "arm": "old4",
+          "seconds": 3.268269595,
+          "physical_cores": [
+            11,
+            12,
+            13,
+            14
+          ],
+          "actual_fit_workers": 1,
+          "independent_score": -2902125.707224082,
+          "command": [
+            "runtime/classsimd/bin/fit_probe",
+            "data/dna/alignment.fa",
+            "data/gene.nwk",
+            "dna",
+            "21",
+            "4"
+          ]
+        },
+        {
+          "arm": "new4",
+          "seconds": 1.689638809,
+          "physical_cores": [
+            11,
+            12,
+            13,
+            14
+          ],
+          "actual_fit_workers": 4,
+          "independent_score": -2902125.707224082,
+          "command": [
+            "runtime/classlarge/bin/fit_probe",
+            "data/dna/alignment.fa",
+            "data/gene.nwk",
+            "dna",
+            "21",
+            "4"
+          ]
+        }
+      ]
+    },
+    {
+      "task": 10,
+      "job": "133938603",
+      "host": "node-09ae2",
+      "datatype": "aa",
+      "score": -1317304.5315134882,
+      "evaluations": 21,
+      "alignment": "9da34521ab8a185f8bb24374ead6203af5a35039ccac33df4b15d6494e6389ff",
+      "tree": "9118281497b18dedee583d85cf432f39857c0c7012866d7f5af51c2d9b09328a",
+      "parameter_sha256": "10c126611166f6c59fe7390f45344a3a5a9e16abecf3dd72366edaa8b9587e3d",
+      "arms": [
+        {
+          "arm": "new1",
+          "seconds": 15.962935803,
+          "physical_cores": [
+            11
+          ],
+          "actual_fit_workers": 1,
+          "independent_score": -1317304.5315134882,
+          "command": [
+            "runtime/classlarge/bin/fit_probe",
+            "data/aa/alignment.fa",
+            "data/gene.nwk",
+            "aa",
+            "21",
+            "1"
+          ]
+        },
+        {
+          "arm": "old4",
+          "seconds": 15.162165779,
+          "physical_cores": [
+            11,
+            12,
+            13,
+            14
+          ],
+          "actual_fit_workers": 1,
+          "independent_score": -1317304.5315134882,
+          "command": [
+            "runtime/classsimd/bin/fit_probe",
+            "data/aa/alignment.fa",
+            "data/gene.nwk",
+            "aa",
+            "21",
+            "4"
+          ]
+        },
+        {
+          "arm": "new4",
+          "seconds": 3.801955867,
+          "physical_cores": [
+            11,
+            12,
+            13,
+            14
+          ],
+          "actual_fit_workers": 4,
+          "independent_score": -1317304.5315134882,
+          "command": [
+            "runtime/classlarge/bin/fit_probe",
+            "data/aa/alignment.fa",
+            "data/gene.nwk",
+            "aa",
+            "21",
+            "4"
+          ]
+        },
+        {
+          "arm": "old1",
+          "seconds": 15.239303752,
+          "physical_cores": [
+            11
+          ],
+          "actual_fit_workers": 1,
+          "independent_score": -1317304.5315134882,
+          "command": [
+            "runtime/classsimd/bin/fit_probe",
+            "data/aa/alignment.fa",
+            "data/gene.nwk",
+            "aa",
+            "21",
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "task": 11,
+      "job": "133938603",
+      "host": "node-bc30b",
+      "datatype": "aa",
+      "score": -1317304.5315134882,
+      "evaluations": 21,
+      "alignment": "9da34521ab8a185f8bb24374ead6203af5a35039ccac33df4b15d6494e6389ff",
+      "tree": "9118281497b18dedee583d85cf432f39857c0c7012866d7f5af51c2d9b09328a",
+      "parameter_sha256": "10c126611166f6c59fe7390f45344a3a5a9e16abecf3dd72366edaa8b9587e3d",
+      "arms": [
+        {
+          "arm": "old4",
+          "seconds": 14.860345985,
+          "physical_cores": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "actual_fit_workers": 1,
+          "independent_score": -1317304.5315134882,
+          "command": [
+            "runtime/classsimd/bin/fit_probe",
+            "data/aa/alignment.fa",
+            "data/gene.nwk",
+            "aa",
+            "21",
+            "4"
+          ]
+        },
+        {
+          "arm": "new4",
+          "seconds": 4.141079745,
+          "physical_cores": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "actual_fit_workers": 4,
+          "independent_score": -1317304.5315134882,
+          "command": [
+            "runtime/classlarge/bin/fit_probe",
+            "data/aa/alignment.fa",
+            "data/gene.nwk",
+            "aa",
+            "21",
+            "4"
+          ]
+        },
+        {
+          "arm": "old1",
+          "seconds": 14.740426233,
+          "physical_cores": [
+            8
+          ],
+          "actual_fit_workers": 1,
+          "independent_score": -1317304.5315134882,
+          "command": [
+            "runtime/classsimd/bin/fit_probe",
+            "data/aa/alignment.fa",
+            "data/gene.nwk",
+            "aa",
+            "21",
+            "1"
+          ]
+        },
+        {
+          "arm": "new1",
+          "seconds": 14.773578629,
+          "physical_cores": [
+            8
+          ],
+          "actual_fit_workers": 1,
+          "independent_score": -1317304.5315134882,
+          "command": [
+            "runtime/classlarge/bin/fit_probe",
+            "data/aa/alignment.fa",
+            "data/gene.nwk",
+            "aa",
+            "21",
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "task": 12,
+      "job": "133938603",
+      "host": "node-08c0c",
+      "datatype": "aa",
+      "score": -1317304.5315134882,
+      "evaluations": 21,
+      "alignment": "9da34521ab8a185f8bb24374ead6203af5a35039ccac33df4b15d6494e6389ff",
+      "tree": "9118281497b18dedee583d85cf432f39857c0c7012866d7f5af51c2d9b09328a",
+      "parameter_sha256": "10c126611166f6c59fe7390f45344a3a5a9e16abecf3dd72366edaa8b9587e3d",
+      "arms": [
+        {
+          "arm": "new4",
+          "seconds": 4.064102762,
+          "physical_cores": [
+            156,
+            157,
+            158,
+            159
+          ],
+          "actual_fit_workers": 4,
+          "independent_score": -1317304.5315134882,
+          "command": [
+            "runtime/classlarge/bin/fit_probe",
+            "data/aa/alignment.fa",
+            "data/gene.nwk",
+            "aa",
+            "21",
+            "4"
+          ]
+        },
+        {
+          "arm": "old1",
+          "seconds": 15.53182524,
+          "physical_cores": [
+            156
+          ],
+          "actual_fit_workers": 1,
+          "independent_score": -1317304.5315134882,
+          "command": [
+            "runtime/classsimd/bin/fit_probe",
+            "data/aa/alignment.fa",
+            "data/gene.nwk",
+            "aa",
+            "21",
+            "1"
+          ]
+        },
+        {
+          "arm": "new1",
+          "seconds": 15.648213855,
+          "physical_cores": [
+            156
+          ],
+          "actual_fit_workers": 1,
+          "independent_score": -1317304.5315134882,
+          "command": [
+            "runtime/classlarge/bin/fit_probe",
+            "data/aa/alignment.fa",
+            "data/gene.nwk",
+            "aa",
+            "21",
+            "1"
+          ]
+        },
+        {
+          "arm": "old4",
+          "seconds": 15.585440221,
+          "physical_cores": [
+            156,
+            157,
+            158,
+            159
+          ],
+          "actual_fit_workers": 1,
+          "independent_score": -1317304.5315134882,
+          "command": [
+            "runtime/classsimd/bin/fit_probe",
+            "data/aa/alignment.fa",
+            "data/gene.nwk",
+            "aa",
+            "21",
+            "4"
+          ]
+        }
+      ]
+    }
+  ],
+  "whole_DTL_equal_work": [
+    {
+      "sample": "fixed-model-workers-1",
+      "job": "133939430",
+      "host": "node-08c0c",
+      "cpus": [
+        124,
+        125,
+        126,
+        127
+      ],
+      "datatype": "dna",
+      "reconciliation": "DTL",
+      "archive_sha256": "c170d817fd838e3d5e09ec2637de58df7e21cc343757d7e10a6b0dc8bcd8e9f2",
+      "runs": [
+        {
+          "arm": "phaseavx",
+          "code": 6,
+          "wall": 363.8329225787893,
+          "rss_kib": 1701520,
+          "binary": "b655f629abe556b818dd41dfe0a6ee4bd8e759e3f133f91d9905ef9efa731c34",
+          "tree": "c56e8a2cd15fdc517b4ab78940ce1eba17f35193a38fbf7fac4579b7bccdb61a",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -2720941.5009588045,
+            "log_reconciliation": -25889.44445109912,
+            "log_ascertainment_correction": 0.14528590799660904,
+            "log_parameter_prior": 0,
+            "objective_value": -2746830.945409904,
+            "objective_kind": "joint_tree_ml"
+          },
+          "evals": 500000,
+          "proposals": 13,
+          "stop": "max-evaluations",
+          "args": [
+            "runtime/phaseavx/bin/aioi",
+            "infer",
+            "--alignment",
+            "data/dna/alignment.fa",
+            "--species-tree",
+            "data/species.nwk",
+            "--gene-tree",
+            "data/gene.nwk",
+            "--mapping",
+            "data/mapping.tsv",
+            "--datatype",
+            "dna",
+            "--model",
+            "GTR+R4",
+            "--reconciliation",
+            "DTL",
+            "--topology-moves",
+            "spr",
+            "--spr-radius",
+            "0",
+            "--spr-staging",
+            "radius4-adaptive",
+            "--root-search",
+            "all",
+            "--root-support",
+            "off",
+            "--sequence-seed",
+            "screened",
+            "--threads",
+            "4",
+            "--max-rounds",
+            "10000",
+            "--max-evaluations",
+            "500000",
+            "--max-wall-seconds",
+            "1300",
+            "--profile-timing",
+            "phaseavx/phases.json",
+            "--prefix",
+            "phaseavx/fit"
+          ],
+          "rf_to_truth": 66,
+          "model_fingerprint": "b60c6a287f4a356358a444a16a91355aef2ed5200b1b1b8b07f913ba989c85dc"
+        },
+        {
+          "arm": "classlarge",
+          "code": 6,
+          "wall": 163.31911260588095,
+          "rss_kib": 1701032,
+          "binary": "ce941f0cc9deab63a529d1850b3ff989ef27185c4928c41b7f977421ee0006f9",
+          "tree": "c56e8a2cd15fdc517b4ab78940ce1eba17f35193a38fbf7fac4579b7bccdb61a",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -2720941.5009588045,
+            "log_reconciliation": -25889.44445109912,
+            "log_ascertainment_correction": 0.14528590799660904,
+            "log_parameter_prior": 0,
+            "objective_value": -2746830.945409904,
+            "objective_kind": "joint_tree_ml"
+          },
+          "evals": 500000,
+          "proposals": 13,
+          "stop": "max-evaluations",
+          "args": [
+            "runtime/classlarge/bin/aioi",
+            "infer",
+            "--alignment",
+            "data/dna/alignment.fa",
+            "--species-tree",
+            "data/species.nwk",
+            "--gene-tree",
+            "data/gene.nwk",
+            "--mapping",
+            "data/mapping.tsv",
+            "--datatype",
+            "dna",
+            "--model",
+            "GTR+R4",
+            "--reconciliation",
+            "DTL",
+            "--topology-moves",
+            "spr",
+            "--spr-radius",
+            "0",
+            "--spr-staging",
+            "radius4-adaptive",
+            "--root-search",
+            "all",
+            "--root-support",
+            "off",
+            "--sequence-seed",
+            "screened",
+            "--threads",
+            "4",
+            "--max-rounds",
+            "10000",
+            "--max-evaluations",
+            "500000",
+            "--max-wall-seconds",
+            "1300",
+            "--profile-timing",
+            "classlarge/phases.json",
+            "--prefix",
+            "classlarge/fit"
+          ],
+          "rf_to_truth": 66,
+          "model_fingerprint": "b60c6a287f4a356358a444a16a91355aef2ed5200b1b1b8b07f913ba989c85dc"
+        }
+      ]
+    },
+    {
+      "sample": "fixed-model-workers-2",
+      "job": "133939430",
+      "host": "node-08c0c",
+      "cpus": [
+        59,
+        60,
+        61,
+        62
+      ],
+      "datatype": "dna",
+      "reconciliation": "DTL",
+      "archive_sha256": "c9a29eddc78ca96e5de660356b3d40ba14151e2973d2d5a63a6eb0b4c6356fa6",
+      "runs": [
+        {
+          "arm": "classlarge",
+          "code": 6,
+          "wall": 159.21190657606348,
+          "rss_kib": 1701656,
+          "binary": "ce941f0cc9deab63a529d1850b3ff989ef27185c4928c41b7f977421ee0006f9",
+          "tree": "c56e8a2cd15fdc517b4ab78940ce1eba17f35193a38fbf7fac4579b7bccdb61a",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -2720941.5009588045,
+            "log_reconciliation": -25889.44445109912,
+            "log_ascertainment_correction": 0.14528590799660904,
+            "log_parameter_prior": 0,
+            "objective_value": -2746830.945409904,
+            "objective_kind": "joint_tree_ml"
+          },
+          "evals": 500000,
+          "proposals": 13,
+          "stop": "max-evaluations",
+          "rf_to_truth": 66
+        },
+        {
+          "arm": "phaseavx",
+          "code": 6,
+          "wall": 374.92663544183597,
+          "rss_kib": 1701680,
+          "binary": "b655f629abe556b818dd41dfe0a6ee4bd8e759e3f133f91d9905ef9efa731c34",
+          "tree": "c56e8a2cd15fdc517b4ab78940ce1eba17f35193a38fbf7fac4579b7bccdb61a",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -2720941.5009588045,
+            "log_reconciliation": -25889.44445109912,
+            "log_ascertainment_correction": 0.14528590799660904,
+            "log_parameter_prior": 0,
+            "objective_value": -2746830.945409904,
+            "objective_kind": "joint_tree_ml"
+          },
+          "evals": 500000,
+          "proposals": 13,
+          "stop": "max-evaluations",
+          "rf_to_truth": 66
+        }
+      ]
+    },
+    {
+      "sample": "fixed-model-workers-3",
+      "job": "133939430",
+      "host": "node-08c0c",
+      "cpus": [
+        140,
+        141,
+        142,
+        143
+      ],
+      "datatype": "dna",
+      "reconciliation": "DTL",
+      "archive_sha256": "b4987c20edf54b86af1a5029e174cac170471d30e573c411893fe4176585ed24",
+      "runs": [
+        {
+          "arm": "phaseavx",
+          "code": 6,
+          "wall": 372.13978691911325,
+          "rss_kib": 1701100,
+          "binary": "b655f629abe556b818dd41dfe0a6ee4bd8e759e3f133f91d9905ef9efa731c34",
+          "tree": "c56e8a2cd15fdc517b4ab78940ce1eba17f35193a38fbf7fac4579b7bccdb61a",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -2720941.5009588045,
+            "log_reconciliation": -25889.44445109912,
+            "log_ascertainment_correction": 0.14528590799660904,
+            "log_parameter_prior": 0,
+            "objective_value": -2746830.945409904,
+            "objective_kind": "joint_tree_ml"
+          },
+          "evals": 500000,
+          "proposals": 13,
+          "stop": "max-evaluations",
+          "rf_to_truth": 66
+        },
+        {
+          "arm": "classlarge",
+          "code": 6,
+          "wall": 167.93628952512518,
+          "rss_kib": 1700976,
+          "binary": "ce941f0cc9deab63a529d1850b3ff989ef27185c4928c41b7f977421ee0006f9",
+          "tree": "c56e8a2cd15fdc517b4ab78940ce1eba17f35193a38fbf7fac4579b7bccdb61a",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -2720941.5009588045,
+            "log_reconciliation": -25889.44445109912,
+            "log_ascertainment_correction": 0.14528590799660904,
+            "log_parameter_prior": 0,
+            "objective_value": -2746830.945409904,
+            "objective_kind": "joint_tree_ml"
+          },
+          "evals": 500000,
+          "proposals": 13,
+          "stop": "max-evaluations",
+          "rf_to_truth": 66
+        }
+      ]
+    },
+    {
+      "sample": "fixed-model-workers-4",
+      "job": "133939430",
+      "host": "node-bc30b",
+      "cpus": [
+        38,
+        39,
+        40,
+        41
+      ],
+      "datatype": "aa",
+      "reconciliation": "DTL",
+      "archive_sha256": "e5c117b8887aa0deeee49212d7f80478eeee556fde881b08c3146905578bf685",
+      "runs": [
+        {
+          "arm": "classlarge",
+          "code": 6,
+          "wall": 201.3052555900067,
+          "rss_kib": 2264436,
+          "binary": "ce941f0cc9deab63a529d1850b3ff989ef27185c4928c41b7f977421ee0006f9",
+          "tree": "5bb4bf7206f10b4235a3c1e7fa7abff14376e445b6c84b7f439e4827bed9880f",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -1287695.7270054303,
+            "log_reconciliation": -25889.44445109912,
+            "log_ascertainment_correction": 0.14528590799660904,
+            "log_parameter_prior": 0,
+            "objective_value": -1313585.1714565293,
+            "objective_kind": "joint_tree_ml"
+          },
+          "evals": 481325,
+          "proposals": 8,
+          "stop": "max-evaluations",
+          "rf_to_truth": 66
+        },
+        {
+          "arm": "phaseavx",
+          "code": 6,
+          "wall": 586.8437457410619,
+          "rss_kib": 2265096,
+          "binary": "b655f629abe556b818dd41dfe0a6ee4bd8e759e3f133f91d9905ef9efa731c34",
+          "tree": "5bb4bf7206f10b4235a3c1e7fa7abff14376e445b6c84b7f439e4827bed9880f",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -1287695.7270054303,
+            "log_reconciliation": -25889.44445109912,
+            "log_ascertainment_correction": 0.14528590799660904,
+            "log_parameter_prior": 0,
+            "objective_value": -1313585.1714565293,
+            "objective_kind": "joint_tree_ml"
+          },
+          "evals": 481325,
+          "proposals": 8,
+          "stop": "max-evaluations",
+          "rf_to_truth": 66
+        }
+      ]
+    },
+    {
+      "sample": "fixed-model-workers-5",
+      "job": "133939430",
+      "host": "node-e1ac5",
+      "cpus": [
+        91,
+        92,
+        93,
+        94
+      ],
+      "datatype": "aa",
+      "reconciliation": "DTL",
+      "archive_sha256": "0cea997f2e1d7e7eb94f168d06a461429e56f4767063d463d2f3f8a1124f8bcb",
+      "runs": [
+        {
+          "arm": "phaseavx",
+          "code": 6,
+          "wall": 575.3671978968196,
+          "rss_kib": 2264436,
+          "binary": "b655f629abe556b818dd41dfe0a6ee4bd8e759e3f133f91d9905ef9efa731c34",
+          "tree": "5bb4bf7206f10b4235a3c1e7fa7abff14376e445b6c84b7f439e4827bed9880f",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -1287695.7270054303,
+            "log_reconciliation": -25889.44445109912,
+            "log_ascertainment_correction": 0.14528590799660904,
+            "log_parameter_prior": 0,
+            "objective_value": -1313585.1714565293,
+            "objective_kind": "joint_tree_ml"
+          },
+          "evals": 481325,
+          "proposals": 8,
+          "stop": "max-evaluations",
+          "rf_to_truth": 66
+        },
+        {
+          "arm": "classlarge",
+          "code": 6,
+          "wall": 192.39204298099503,
+          "rss_kib": 2265244,
+          "binary": "ce941f0cc9deab63a529d1850b3ff989ef27185c4928c41b7f977421ee0006f9",
+          "tree": "5bb4bf7206f10b4235a3c1e7fa7abff14376e445b6c84b7f439e4827bed9880f",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -1287695.7270054303,
+            "log_reconciliation": -25889.44445109912,
+            "log_ascertainment_correction": 0.14528590799660904,
+            "log_parameter_prior": 0,
+            "objective_value": -1313585.1714565293,
+            "objective_kind": "joint_tree_ml"
+          },
+          "evals": 481325,
+          "proposals": 8,
+          "stop": "max-evaluations",
+          "rf_to_truth": 66
+        }
+      ]
+    },
+    {
+      "sample": "fixed-model-workers-6",
+      "job": "133939430",
+      "host": "node-0e153",
+      "cpus": [
+        56,
+        57,
+        58,
+        59
+      ],
+      "datatype": "aa",
+      "reconciliation": "DTL",
+      "archive_sha256": "9d9cfbc3419b3eaa43056e500027cd5514da7b0a58b532bea6372a26171b8c1e",
+      "runs": [
+        {
+          "arm": "classlarge",
+          "code": 6,
+          "wall": 211.96785491937771,
+          "rss_kib": 2264572,
+          "binary": "ce941f0cc9deab63a529d1850b3ff989ef27185c4928c41b7f977421ee0006f9",
+          "tree": "5bb4bf7206f10b4235a3c1e7fa7abff14376e445b6c84b7f439e4827bed9880f",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -1287695.7270054303,
+            "log_reconciliation": -25889.44445109912,
+            "log_ascertainment_correction": 0.14528590799660904,
+            "log_parameter_prior": 0,
+            "objective_value": -1313585.1714565293,
+            "objective_kind": "joint_tree_ml"
+          },
+          "evals": 481325,
+          "proposals": 8,
+          "stop": "max-evaluations",
+          "rf_to_truth": 66
+        },
+        {
+          "arm": "phaseavx",
+          "code": 6,
+          "wall": 588.8150484762155,
+          "rss_kib": 2264988,
+          "binary": "b655f629abe556b818dd41dfe0a6ee4bd8e759e3f133f91d9905ef9efa731c34",
+          "tree": "5bb4bf7206f10b4235a3c1e7fa7abff14376e445b6c84b7f439e4827bed9880f",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -1287695.7270054303,
+            "log_reconciliation": -25889.44445109912,
+            "log_ascertainment_correction": 0.14528590799660904,
+            "log_parameter_prior": 0,
+            "objective_value": -1313585.1714565293,
+            "objective_kind": "joint_tree_ml"
+          },
+          "evals": 481325,
+          "proposals": 8,
+          "stop": "max-evaluations",
+          "rf_to_truth": 66
+        }
+      ]
+    }
+  ],
+  "whole_DTL_equal_work_summary": {
+    "dna": {
+      "median_paired_speedup": 2.227742465493215,
+      "old_range": [
+        364,
+        375
+      ],
+      "new_range": [
+        159,
+        168
+      ]
+    },
+    "aa": {
+      "median_paired_speedup": 2.915193366517323,
+      "old_range": [
+        575,
+        589
+      ],
+      "new_range": [
+        192,
+        212
+      ]
+    }
+  },
+  "whole_DTL_equal_180_or_400_search_seconds": [
+    {
+      "sample": "large-workers-1",
+      "job": "133938604",
+      "host": "node-e1ac5",
+      "cpus": [
+        107,
+        108,
+        109,
+        110
+      ],
+      "datatype": "dna",
+      "reconciliation": "DTL",
+      "archive_sha256": "1abfe9bbe5ae050e9521df1207943bc1d2e3a11f29405e3099266e3f0243b066",
+      "runs": [
+        {
+          "arm": "phaseavx",
+          "code": 6,
+          "wall": 203.0730497520417,
+          "rss_kib": 1701828,
+          "binary": "b655f629abe556b818dd41dfe0a6ee4bd8e759e3f133f91d9905ef9efa731c34",
+          "tree": "273f7b21a6f5facf504f1c69bc8fa72a935605f6f3b32d61812cd2dc9fd4de44",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -2725171.6982493605,
+            "log_reconciliation": -25889.44445109912,
+            "log_ascertainment_correction": 0.14528590799660904,
+            "log_parameter_prior": 0,
+            "objective_value": -2751061.14270046,
+            "objective_kind": "joint_tree_ml"
+          },
+          "evals": 295429,
+          "proposals": 13,
+          "stop": "max-wall-seconds",
+          "args": [
+            "runtime/phaseavx/bin/aioi",
+            "infer",
+            "--alignment",
+            "data/dna/alignment.fa",
+            "--species-tree",
+            "data/species.nwk",
+            "--gene-tree",
+            "data/gene.nwk",
+            "--mapping",
+            "data/mapping.tsv",
+            "--datatype",
+            "dna",
+            "--model",
+            "GTR+R4",
+            "--reconciliation",
+            "DTL",
+            "--topology-moves",
+            "spr",
+            "--spr-radius",
+            "0",
+            "--spr-staging",
+            "radius4-adaptive",
+            "--root-search",
+            "all",
+            "--root-support",
+            "off",
+            "--sequence-seed",
+            "screened",
+            "--threads",
+            "4",
+            "--max-rounds",
+            "10000",
+            "--max-evaluations",
+            "100000000",
+            "--max-wall-seconds",
+            "180",
+            "--profile-timing",
+            "phaseavx/phases.json",
+            "--prefix",
+            "phaseavx/fit"
+          ],
+          "rf_to_truth": 66,
+          "model_fingerprint": "e0133cc9e667c173e152992a06a5ac8e39026bb56dc9b5aae6dc6f97551ad7f4"
+        },
+        {
+          "arm": "classlarge",
+          "code": 6,
+          "wall": 196.97037566872314,
+          "rss_kib": 1826276,
+          "binary": "ce941f0cc9deab63a529d1850b3ff989ef27185c4928c41b7f977421ee0006f9",
+          "tree": "0e6c1bc83aa880c1581528e35b06e05d0c94809db6c8d26a93c4738e7b1e5d3a",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -2716294.6646941723,
+            "log_reconciliation": -25889.44445109912,
+            "log_ascertainment_correction": 0.14528590799660904,
+            "log_parameter_prior": 0,
+            "objective_value": -2742184.1091452716,
+            "objective_kind": "joint_tree_ml"
+          },
+          "evals": 636071,
+          "proposals": 4882,
+          "stop": "max-wall-seconds",
+          "args": [
+            "runtime/classlarge/bin/aioi",
+            "infer",
+            "--alignment",
+            "data/dna/alignment.fa",
+            "--species-tree",
+            "data/species.nwk",
+            "--gene-tree",
+            "data/gene.nwk",
+            "--mapping",
+            "data/mapping.tsv",
+            "--datatype",
+            "dna",
+            "--model",
+            "GTR+R4",
+            "--reconciliation",
+            "DTL",
+            "--topology-moves",
+            "spr",
+            "--spr-radius",
+            "0",
+            "--spr-staging",
+            "radius4-adaptive",
+            "--root-search",
+            "all",
+            "--root-support",
+            "off",
+            "--sequence-seed",
+            "screened",
+            "--threads",
+            "4",
+            "--max-rounds",
+            "10000",
+            "--max-evaluations",
+            "100000000",
+            "--max-wall-seconds",
+            "180",
+            "--profile-timing",
+            "classlarge/phases.json",
+            "--prefix",
+            "classlarge/fit"
+          ],
+          "rf_to_truth": 68,
+          "model_fingerprint": "b60c6a287f4a356358a444a16a91355aef2ed5200b1b1b8b07f913ba989c85dc"
+        }
+      ]
+    },
+    {
+      "sample": "large-workers-2",
+      "job": "133938604",
+      "host": "node-09ae2",
+      "cpus": [
+        11,
+        12,
+        13,
+        14
+      ],
+      "datatype": "dna",
+      "reconciliation": "DTL",
+      "archive_sha256": "a786c55b2a49cd84b121ffc8ef5db7b243effe13bbe2973cdc0a39c0364b0b88",
+      "runs": [
+        {
+          "arm": "classlarge",
+          "code": 6,
+          "wall": 421.38194715511054,
+          "rss_kib": 1826364,
+          "binary": "ce941f0cc9deab63a529d1850b3ff989ef27185c4928c41b7f977421ee0006f9",
+          "tree": "0e6c1bc83aa880c1581528e35b06e05d0c94809db6c8d26a93c4738e7b1e5d3a",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -2716294.6646941723,
+            "log_reconciliation": -25889.44445109912,
+            "log_ascertainment_correction": 0.14528590799660904,
+            "log_parameter_prior": 0,
+            "objective_value": -2742184.1091452716,
+            "objective_kind": "joint_tree_ml"
+          },
+          "evals": 636384,
+          "proposals": 5195,
+          "stop": "max-wall-seconds",
+          "rf_to_truth": 68
+        },
+        {
+          "arm": "phaseavx",
+          "code": 6,
+          "wall": 418.8938774759881,
+          "rss_kib": 1825376,
+          "binary": "b655f629abe556b818dd41dfe0a6ee4bd8e759e3f133f91d9905ef9efa731c34",
+          "tree": "0e6c1bc83aa880c1581528e35b06e05d0c94809db6c8d26a93c4738e7b1e5d3a",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -2716294.6646941723,
+            "log_reconciliation": -25889.44445109912,
+            "log_ascertainment_correction": 0.14528590799660904,
+            "log_parameter_prior": 0,
+            "objective_value": -2742184.1091452716,
+            "objective_kind": "joint_tree_ml"
+          },
+          "evals": 636084,
+          "proposals": 4895,
+          "stop": "max-wall-seconds",
+          "rf_to_truth": 68
+        }
+      ]
+    },
+    {
+      "sample": "large-workers-3",
+      "job": "133938604",
+      "host": "node-bc30b",
+      "cpus": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "datatype": "aa",
+      "reconciliation": "DTL",
+      "archive_sha256": "a2664bd4e0a3fe7c0887f635e71bbab1ef097e7242eb0438c504341bfbae61da",
+      "runs": [
+        {
+          "arm": "phaseavx",
+          "code": 6,
+          "wall": 205.9640395771712,
+          "rss_kib": 2264476,
+          "binary": "b655f629abe556b818dd41dfe0a6ee4bd8e759e3f133f91d9905ef9efa731c34",
+          "tree": "281c1abc95efe661256a834acc77c38ac7c0745b1f6e23a6a389d0ed00a4246a",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -1288974.168623091,
+            "log_reconciliation": -25889.44445109912,
+            "log_ascertainment_correction": 0.14528590799660904,
+            "log_parameter_prior": 0,
+            "objective_value": -1314863.61307419,
+            "objective_kind": "joint_tree_ml"
+          },
+          "evals": 274970,
+          "proposals": 8,
+          "stop": "max-wall-seconds",
+          "rf_to_truth": 66
+        },
+        {
+          "arm": "classlarge",
+          "code": 6,
+          "wall": 206.48722998378798,
+          "rss_kib": 2264556,
+          "binary": "ce941f0cc9deab63a529d1850b3ff989ef27185c4928c41b7f977421ee0006f9",
+          "tree": "0f7f10539f10b4dd9cd4a779a07f155af4ded9770713bcad46527867340e3ac9",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -1288180.326021636,
+            "log_reconciliation": -25889.44445109912,
+            "log_ascertainment_correction": 0.14528590799660904,
+            "log_parameter_prior": 0,
+            "objective_value": -1314069.770472735,
+            "objective_kind": "joint_tree_ml"
+          },
+          "evals": 388899,
+          "proposals": 8,
+          "stop": "max-wall-seconds",
+          "rf_to_truth": 66
+        }
+      ]
+    },
+    {
+      "sample": "large-workers-4",
+      "job": "133938604",
+      "host": "node-08c0c",
+      "cpus": [
+        156,
+        157,
+        158,
+        159
+      ],
+      "datatype": "aa",
+      "reconciliation": "DTL",
+      "archive_sha256": "db5d898f6fd71cd8cd0dd51b9db9470112e6ce48fbf1aa681fd0cae53d153614",
+      "runs": [
+        {
+          "arm": "classlarge",
+          "code": 6,
+          "wall": 420.00500614289194,
+          "rss_kib": 2661980,
+          "binary": "ce941f0cc9deab63a529d1850b3ff989ef27185c4928c41b7f977421ee0006f9",
+          "tree": "d7fbdb01a368878bed44aae520341c8506b16ab8b36732c327b4dc0b9ffaeff4",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -1285462.7436729174,
+            "log_reconciliation": -25889.444461153267,
+            "log_ascertainment_correction": 0.14528590799660904,
+            "log_parameter_prior": 0,
+            "objective_value": -1311352.1881340707,
+            "objective_kind": "joint_tree_ml"
+          },
+          "evals": 575519,
+          "proposals": 5123,
+          "stop": "max-wall-seconds",
+          "rf_to_truth": 68
+        },
+        {
+          "arm": "phaseavx",
+          "code": 6,
+          "wall": 419.8350708959624,
+          "rss_kib": 2264820,
+          "binary": "b655f629abe556b818dd41dfe0a6ee4bd8e759e3f133f91d9905ef9efa731c34",
+          "tree": "281c1abc95efe661256a834acc77c38ac7c0745b1f6e23a6a389d0ed00a4246a",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -1288968.2692950785,
+            "log_reconciliation": -25889.44445109912,
+            "log_ascertainment_correction": 0.14528590799660904,
+            "log_parameter_prior": 0,
+            "objective_value": -1314857.7137461775,
+            "objective_kind": "joint_tree_ml"
+          },
+          "evals": 275194,
+          "proposals": 8,
+          "stop": "max-wall-seconds",
+          "rf_to_truth": 66
+        }
+      ]
+    },
+    {
+      "sample": "large-workers-5",
+      "job": "133938604",
+      "host": "node-08c0c",
+      "cpus": [
+        172,
+        173,
+        174,
+        175
+      ],
+      "datatype": "dna",
+      "reconciliation": "DTL",
+      "archive_sha256": "f1797377d8333e56396fa01410d6d4317b6c79d1f8a19f22fa64d194353c877c",
+      "runs": [
+        {
+          "arm": "classlarge",
+          "code": 6,
+          "wall": 197.07533625187352,
+          "rss_kib": 1700752,
+          "binary": "ce941f0cc9deab63a529d1850b3ff989ef27185c4928c41b7f977421ee0006f9",
+          "tree": "721848a02287d4e2d6ea1c291383159d1dd63cdc9f671ad483e9f169fafb9993",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -2792140.0540894563,
+            "log_reconciliation": -25937.747262891986,
+            "log_ascertainment_correction": 0.14528586961191728,
+            "log_parameter_prior": 0,
+            "objective_value": -2818077.801352348,
+            "objective_kind": "joint_tree_ml"
+          },
+          "evals": 560402,
+          "proposals": 9,
+          "stop": "max-wall-seconds",
+          "rf_to_truth": 66
+        },
+        {
+          "arm": "phaseavx",
+          "code": 6,
+          "wall": 196.92633140226826,
+          "rss_kib": 1700600,
+          "binary": "b655f629abe556b818dd41dfe0a6ee4bd8e759e3f133f91d9905ef9efa731c34",
+          "tree": "7d2270cf17c556244efb78d3295f1869ec6f2a1c210317cf0997c1c3635c8602",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -2796368.8993781023,
+            "log_reconciliation": -25937.747262891986,
+            "log_ascertainment_correction": 0.14528586961191728,
+            "log_parameter_prior": 0,
+            "objective_value": -2822306.646640994,
+            "objective_kind": "joint_tree_ml"
+          },
+          "evals": 297981,
+          "proposals": 9,
+          "stop": "max-wall-seconds",
+          "rf_to_truth": 66
+        }
+      ]
+    },
+    {
+      "sample": "large-workers-6",
+      "job": "133938604",
+      "host": "node-b85d3",
+      "cpus": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "datatype": "dna",
+      "reconciliation": "DTL",
+      "archive_sha256": "1e58ca783e932c4d28412091567de938b46e05d8576cc9398a5c032344583a46",
+      "runs": [
+        {
+          "arm": "phaseavx",
+          "code": 6,
+          "wall": 419.5134986531921,
+          "rss_kib": 1700816,
+          "binary": "b655f629abe556b818dd41dfe0a6ee4bd8e759e3f133f91d9905ef9efa731c34",
+          "tree": "7d2270cf17c556244efb78d3295f1869ec6f2a1c210317cf0997c1c3635c8602",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -2796032.4286020733,
+            "log_reconciliation": -25937.747262891986,
+            "log_ascertainment_correction": 0.14528586961191728,
+            "log_parameter_prior": 0,
+            "objective_value": -2821970.175864965,
+            "objective_kind": "joint_tree_ml"
+          },
+          "evals": 299091,
+          "proposals": 9,
+          "stop": "max-wall-seconds",
+          "rf_to_truth": 66
+        },
+        {
+          "arm": "classlarge",
+          "code": 6,
+          "wall": 418.140567290131,
+          "rss_kib": 1825772,
+          "binary": "ce941f0cc9deab63a529d1850b3ff989ef27185c4928c41b7f977421ee0006f9",
+          "tree": "9a484c3005339812be6243d20eaef63dc7bd7fdd2b1f171aa3b8635fb64d4226",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -2792140.031358111,
+            "log_reconciliation": -25937.747262891986,
+            "log_ascertainment_correction": 0.14528586961191728,
+            "log_parameter_prior": 0,
+            "objective_value": -2818077.778621003,
+            "objective_kind": "joint_tree_ml"
+          },
+          "evals": 568311,
+          "proposals": 299,
+          "stop": "max-wall-seconds",
+          "rf_to_truth": 68
+        }
+      ]
+    },
+    {
+      "sample": "large-workers-7",
+      "job": "133938604",
+      "host": "node-e1ac5",
+      "cpus": [
+        123,
+        124,
+        125,
+        126
+      ],
+      "datatype": "aa",
+      "reconciliation": "DTL",
+      "archive_sha256": "33da26d0424d1a3f6edecff492d32ad628497b33f29304fdf98ece534bd7f1ab",
+      "runs": [
+        {
+          "arm": "classlarge",
+          "code": 6,
+          "wall": 198.1068487460725,
+          "rss_kib": 2263880,
+          "binary": "ce941f0cc9deab63a529d1850b3ff989ef27185c4928c41b7f977421ee0006f9",
+          "tree": "16d360e2e94520b39d6896c619f2f485c53e577269d8878c126e9dd5baea1ee2",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -1282912.7106159518,
+            "log_reconciliation": -25937.747262891986,
+            "log_ascertainment_correction": 0.14528586961191728,
+            "log_parameter_prior": 0,
+            "objective_value": -1308850.4578788439,
+            "objective_kind": "joint_tree_ml"
+          },
+          "evals": 451877,
+          "proposals": 12,
+          "stop": "max-wall-seconds",
+          "rf_to_truth": 66
+        },
+        {
+          "arm": "phaseavx",
+          "code": 6,
+          "wall": 197.76246351981536,
+          "rss_kib": 2263496,
+          "binary": "b655f629abe556b818dd41dfe0a6ee4bd8e759e3f133f91d9905ef9efa731c34",
+          "tree": "6542f468dea88bb68ae7501d04e1273b2199c7a089cebb62b195a8127fd35b04",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -1285093.9060121046,
+            "log_reconciliation": -25937.747262891986,
+            "log_ascertainment_correction": 0.14528586961191728,
+            "log_parameter_prior": 0,
+            "objective_value": -1311031.6532749967,
+            "objective_kind": "joint_tree_ml"
+          },
+          "evals": 269456,
+          "proposals": 12,
+          "stop": "max-wall-seconds",
+          "rf_to_truth": 66
+        }
+      ]
+    },
+    {
+      "sample": "large-workers-8",
+      "job": "133938604",
+      "host": "node-e1ac5",
+      "cpus": [
+        139,
+        140,
+        141,
+        142
+      ],
+      "datatype": "aa",
+      "reconciliation": "DTL",
+      "archive_sha256": "4ee8015b22651ad4ba4bec903b08e7bdcd5c6dc02c0f39980965a6f64366f1f9",
+      "runs": [
+        {
+          "arm": "phaseavx",
+          "code": 6,
+          "wall": 425.82941960310563,
+          "rss_kib": 2263648,
+          "binary": "b655f629abe556b818dd41dfe0a6ee4bd8e759e3f133f91d9905ef9efa731c34",
+          "tree": "6542f468dea88bb68ae7501d04e1273b2199c7a089cebb62b195a8127fd35b04",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -1285051.2754705374,
+            "log_reconciliation": -25937.747262891986,
+            "log_ascertainment_correction": 0.14528586961191728,
+            "log_parameter_prior": 0,
+            "objective_value": -1310989.0227334294,
+            "objective_kind": "joint_tree_ml"
+          },
+          "evals": 269700,
+          "proposals": 12,
+          "stop": "max-wall-seconds",
+          "rf_to_truth": 66
+        },
+        {
+          "arm": "classlarge",
+          "code": 6,
+          "wall": 418.9126664781943,
+          "rss_kib": 2662956,
+          "binary": "ce941f0cc9deab63a529d1850b3ff989ef27185c4928c41b7f977421ee0006f9",
+          "tree": "bfb3577b6ec05919f5b4a4453f5d39ceac269ae54ec2f360baaafb1ee7e31d74",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -1281666.343122609,
+            "log_reconciliation": -25937.747262891986,
+            "log_ascertainment_correction": 0.14528586961191728,
+            "log_parameter_prior": 0,
+            "objective_value": -1307604.090385501,
+            "objective_kind": "joint_tree_ml"
+          },
+          "evals": 584902,
+          "proposals": 270,
+          "stop": "max-wall-seconds",
+          "rf_to_truth": 68
+        }
+      ]
+    }
+  ],
+  "notes": "Six fixed-work pairs were partial by construction; all matched on the tree, model, objective trace, scores, evaluation and proposal counts, stop reason and raw unrooted RF. All eight matched-search-wall pairs were partial. Both seed controls improved in native objective at 180 seconds, but RF rose from 66 to 68 in the original DNA case. At 400 seconds RF also rose in some comparisons. These endpoints do not establish topological convergence. Distinguish program wall time, including verification, from the configured search wall budget.",
+  "Kew_empirical_NNI_inputs": {
+    "locus": "4471 D2HGDH",
+    "records": 16594,
+    "unique_species": 16594,
+    "tree_tips": 16594,
+    "eligible": 11526,
+    "excluded": {
+      "partial_gap": 771,
+      "coverage": 3327,
+      "stop": 757,
+      "unmatched_tree": 213
+    },
+    "tips": 10000,
+    "dna_columns": 1416,
+    "protein_columns": 472,
+    "label_map_sha256": "c4e7653dc30bfe87cffe710b133600f3f251b8f3a0bbc0ad50da7c722455f930",
+    "inputs": {
+      "dna": {
+        "alignment.fa": "bd21366fb9b62a9cd07b04cb40e23b7edb376f202670d00543bc5e3adfa88dc5",
+        "gene.nwk": "7ea444763a62b92c778eebe01b5ada651983cf88147c8fcaf32b358283a0d0ae",
+        "species.nwk": "7ea444763a62b92c778eebe01b5ada651983cf88147c8fcaf32b358283a0d0ae",
+        "mapping.tsv": "ef949059ff0a2651748851cb57a3292854c8f46dbf845db9b16c9a75cc29b952"
+      },
+      "aa": {
+        "alignment.fa": "a98ac31a8bc470222e463a879370f36e9c4bc00b12789ce5b4a4828f193191ac",
+        "gene.nwk": "7ea444763a62b92c778eebe01b5ada651983cf88147c8fcaf32b358283a0d0ae",
+        "species.nwk": "7ea444763a62b92c778eebe01b5ada651983cf88147c8fcaf32b358283a0d0ae",
+        "mapping.tsv": "ef949059ff0a2651748851cb57a3292854c8f46dbf845db9b16c9a75cc29b952"
+      }
+    }
+  },
+  "Kew_fixed_branch_candidates": [
+    {
+      "job": "133938468",
+      "task": 1,
+      "dt": "dna",
+      "host": "node-09ae2",
+      "cpus": [
+        8
+      ],
+      "rows": [
+        {
+          "binary": "31569b5ee9b3d2ca1454eb396223461b15bb4cc596107f8c6f9ffdc0a770189f",
+          "op": "regular",
+          "arm": "stock",
+          "sha256": "2df13e01d8d2760cf5dc15a5fe33e9527f7883b5037f245be65bb76bbfab229c",
+          "wall": 143.79518816480413,
+          "operator_seconds": 143.332704533,
+          "rss_kib": 2797116,
+          "count": 19996,
+          "max_abs_native": 0.0
+        },
+        {
+          "binary": "2967790d1747d0704ad22bdc80f8f52e6cc9ce3efee6ab91caa4fb5fe2dfff77",
+          "op": "midpoint",
+          "arm": "phaseavx",
+          "sha256": "3705c33b70bd119e82e351278f69e6ca751b1765a4fa2188476c4ebdedf056e0",
+          "wall": 2.607213226146996,
+          "operator_seconds": 2.17213675985,
+          "rss_kib": 414200,
+          "count": 19996,
+          "max_abs_native": 1.1641532182693481e-09
+        },
+        {
+          "binary": "31569b5ee9b3d2ca1454eb396223461b15bb4cc596107f8c6f9ffdc0a770189f",
+          "op": "midpoint",
+          "arm": "stock",
+          "sha256": "3705c33b70bd119e82e351278f69e6ca751b1765a4fa2188476c4ebdedf056e0",
+          "wall": 3.1399400271475315,
+          "operator_seconds": 2.7077762871,
+          "rss_kib": 584044,
+          "count": 19996,
+          "max_abs_native": 1.1641532182693481e-09
+        }
+      ]
+    },
+    {
+      "job": "133938468",
+      "task": 2,
+      "dt": "dna",
+      "host": "node-09ae2",
+      "cpus": [
+        11
+      ],
+      "rows": [
+        {
+          "binary": "2967790d1747d0704ad22bdc80f8f52e6cc9ce3efee6ab91caa4fb5fe2dfff77",
+          "op": "midpoint",
+          "arm": "phaseavx",
+          "sha256": "3705c33b70bd119e82e351278f69e6ca751b1765a4fa2188476c4ebdedf056e0",
+          "wall": 2.840400740969926,
+          "operator_seconds": 2.39471100504,
+          "rss_kib": 414276,
+          "count": 19996,
+          "max_abs_native": 1.1641532182693481e-09
+        },
+        {
+          "binary": "31569b5ee9b3d2ca1454eb396223461b15bb4cc596107f8c6f9ffdc0a770189f",
+          "op": "midpoint",
+          "arm": "stock",
+          "sha256": "3705c33b70bd119e82e351278f69e6ca751b1765a4fa2188476c4ebdedf056e0",
+          "wall": 3.2129567810334265,
+          "operator_seconds": 2.78216138203,
+          "rss_kib": 584212,
+          "count": 19996,
+          "max_abs_native": 1.1641532182693481e-09
+        },
+        {
+          "binary": "31569b5ee9b3d2ca1454eb396223461b15bb4cc596107f8c6f9ffdc0a770189f",
+          "op": "regular",
+          "arm": "stock",
+          "sha256": "2df13e01d8d2760cf5dc15a5fe33e9527f7883b5037f245be65bb76bbfab229c",
+          "wall": 147.69201029278338,
+          "operator_seconds": 147.248444376,
+          "rss_kib": 2797000,
+          "count": 19996,
+          "max_abs_native": 0.0
+        }
+      ]
+    },
+    {
+      "job": "133938468",
+      "task": 3,
+      "dt": "dna",
+      "host": "node-bc30b",
+      "cpus": [
+        6
+      ],
+      "rows": [
+        {
+          "binary": "31569b5ee9b3d2ca1454eb396223461b15bb4cc596107f8c6f9ffdc0a770189f",
+          "op": "midpoint",
+          "arm": "stock",
+          "sha256": "3705c33b70bd119e82e351278f69e6ca751b1765a4fa2188476c4ebdedf056e0",
+          "wall": 3.390930443070829,
+          "operator_seconds": 2.92068304308,
+          "rss_kib": 584056,
+          "count": 19996,
+          "max_abs_native": 1.1641532182693481e-09
+        },
+        {
+          "binary": "31569b5ee9b3d2ca1454eb396223461b15bb4cc596107f8c6f9ffdc0a770189f",
+          "op": "regular",
+          "arm": "stock",
+          "sha256": "2df13e01d8d2760cf5dc15a5fe33e9527f7883b5037f245be65bb76bbfab229c",
+          "wall": 144.8052812819369,
+          "operator_seconds": 144.335933326,
+          "rss_kib": 2796844,
+          "count": 19996,
+          "max_abs_native": 0.0
+        },
+        {
+          "binary": "2967790d1747d0704ad22bdc80f8f52e6cc9ce3efee6ab91caa4fb5fe2dfff77",
+          "op": "midpoint",
+          "arm": "phaseavx",
+          "sha256": "3705c33b70bd119e82e351278f69e6ca751b1765a4fa2188476c4ebdedf056e0",
+          "wall": 2.717132613994181,
+          "operator_seconds": 2.27101676166,
+          "rss_kib": 414240,
+          "count": 19996,
+          "max_abs_native": 1.1641532182693481e-09
+        }
+      ]
+    },
+    {
+      "job": "133938468",
+      "task": 4,
+      "dt": "aa",
+      "host": "node-bc30b",
+      "cpus": [
+        7
+      ],
+      "rows": [
+        {
+          "binary": "31569b5ee9b3d2ca1454eb396223461b15bb4cc596107f8c6f9ffdc0a770189f",
+          "op": "regular",
+          "arm": "stock",
+          "sha256": "ccde20e8150c5d6f9ec61e6f732f64da4828cb1c96196b1152a17fdb0bd132cf",
+          "wall": 187.1610893541947,
+          "operator_seconds": 186.954661595,
+          "rss_kib": 3558820,
+          "count": 19996,
+          "max_abs_native": 0.0
+        },
+        {
+          "binary": "2967790d1747d0704ad22bdc80f8f52e6cc9ce3efee6ab91caa4fb5fe2dfff77",
+          "op": "midpoint",
+          "arm": "phaseavx",
+          "sha256": "f684bdb85b178f8bf482b438c5e1e82610d2cfd5e8598aadb05aa8a4859fee98",
+          "wall": 5.297214711084962,
+          "operator_seconds": 5.15331335319,
+          "rss_kib": 539416,
+          "count": 19996,
+          "max_abs_native": 3.14321368932724e-09
+        },
+        {
+          "binary": "31569b5ee9b3d2ca1454eb396223461b15bb4cc596107f8c6f9ffdc0a770189f",
+          "op": "midpoint",
+          "arm": "stock",
+          "sha256": "f684bdb85b178f8bf482b438c5e1e82610d2cfd5e8598aadb05aa8a4859fee98",
+          "wall": 8.690526511985809,
+          "operator_seconds": 8.53766465373,
+          "rss_kib": 741596,
+          "count": 19996,
+          "max_abs_native": 3.14321368932724e-09
+        }
+      ]
+    },
+    {
+      "job": "133938468",
+      "task": 5,
+      "dt": "aa",
+      "host": "node-2fdb1",
+      "cpus": [
+        0
+      ],
+      "rows": [
+        {
+          "binary": "2967790d1747d0704ad22bdc80f8f52e6cc9ce3efee6ab91caa4fb5fe2dfff77",
+          "op": "midpoint",
+          "arm": "phaseavx",
+          "sha256": "f684bdb85b178f8bf482b438c5e1e82610d2cfd5e8598aadb05aa8a4859fee98",
+          "wall": 5.106203443836421,
+          "operator_seconds": 4.96463490231,
+          "rss_kib": 539416,
+          "count": 19996,
+          "max_abs_native": 3.14321368932724e-09
+        },
+        {
+          "binary": "31569b5ee9b3d2ca1454eb396223461b15bb4cc596107f8c6f9ffdc0a770189f",
+          "op": "midpoint",
+          "arm": "stock",
+          "sha256": "f684bdb85b178f8bf482b438c5e1e82610d2cfd5e8598aadb05aa8a4859fee98",
+          "wall": 8.48537264438346,
+          "operator_seconds": 8.35020529199,
+          "rss_kib": 741792,
+          "count": 19996,
+          "max_abs_native": 3.14321368932724e-09
+        },
+        {
+          "binary": "31569b5ee9b3d2ca1454eb396223461b15bb4cc596107f8c6f9ffdc0a770189f",
+          "op": "regular",
+          "arm": "stock",
+          "sha256": "ccde20e8150c5d6f9ec61e6f732f64da4828cb1c96196b1152a17fdb0bd132cf",
+          "wall": 170.1495726169087,
+          "operator_seconds": 169.999989117,
+          "rss_kib": 3558664,
+          "count": 19996,
+          "max_abs_native": 0.0
+        }
+      ]
+    },
+    {
+      "job": "133938468",
+      "task": 6,
+      "dt": "aa",
+      "host": "node-08c0c",
+      "cpus": [
+        0
+      ],
+      "rows": [
+        {
+          "binary": "31569b5ee9b3d2ca1454eb396223461b15bb4cc596107f8c6f9ffdc0a770189f",
+          "op": "midpoint",
+          "arm": "stock",
+          "sha256": "f684bdb85b178f8bf482b438c5e1e82610d2cfd5e8598aadb05aa8a4859fee98",
+          "wall": 9.539615618065,
+          "operator_seconds": 9.39750141511,
+          "rss_kib": 741796,
+          "count": 19996,
+          "max_abs_native": 3.14321368932724e-09
+        },
+        {
+          "binary": "31569b5ee9b3d2ca1454eb396223461b15bb4cc596107f8c6f9ffdc0a770189f",
+          "op": "regular",
+          "arm": "stock",
+          "sha256": "ccde20e8150c5d6f9ec61e6f732f64da4828cb1c96196b1152a17fdb0bd132cf",
+          "wall": 171.41330767283216,
+          "operator_seconds": 171.273552135,
+          "rss_kib": 3558604,
+          "count": 19996,
+          "max_abs_native": 0.0
+        },
+        {
+          "binary": "2967790d1747d0704ad22bdc80f8f52e6cc9ce3efee6ab91caa4fb5fe2dfff77",
+          "op": "midpoint",
+          "arm": "phaseavx",
+          "sha256": "f684bdb85b178f8bf482b438c5e1e82610d2cfd5e8598aadb05aa8a4859fee98",
+          "wall": 5.196233320981264,
+          "operator_seconds": 5.06032616599,
+          "rss_kib": 539352,
+          "count": 19996,
+          "max_abs_native": 3.14321368932724e-09
+        }
+      ]
+    }
+  ],
+  "Kew_conditions": "Kew data release 4, locus 4471 D2HGDH. A 10,000-species subset with DNA and translated proteins. One worker, all 19,996 NNI alternatives on a fixed input, three paired repeats per alphabet. The stock regular operator fully rescores each candidate, the stock midpoint operator shares messages, and the optimized midpoint operator adds AVX and reuses sibling storage. This measures sequence scoring alone. No reconciliation, branch optimization, convergence or true tree."
+}

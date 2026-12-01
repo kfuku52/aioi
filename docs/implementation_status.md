@@ -1,3 +1,9 @@
+## December 2 — four-core FreeRate fitting on large trees
+
+On AVX-capable x86, fixed-model pruning now reuses child projections for repeated DNA and protein site classes. The adaptive search can divide the four rate categories across physical cores for supported native workspaces from 1,000 tips. Three paired 502-tip fits at 120 evaluations produced identical parameter vectors and scores and reduced one-core wall time by a median factor of 1.25 for GTR+R4 and 1.39 for LG+R4. At 10,000 tips and 21 fixed evaluations, the four-core fit was 2.79× and 3.83× faster than the preceding four-core invocation, which used one worker in this phase.
+
+On 10,000 copies from 1,000 species, three paired four-core DTL searches per alphabet reproduced the tree, objective trace and fitted parameters exactly at matched work. Median paired speedups were 2.23× for GTR+R4 at 500,000 evaluations and 2.92× for LG+R4 at 481,325 evaluations. The final unrooted RF distance to truth was 66, down from 106 at the supplied start. The matched-clock controls include endpoints with a higher native score and a larger RF distance. The real 10,000-species Kew check covers all 19,996 fixed-branch NNI proposals on 1,416 nucleotide and 472 protein columns. The shared SIMD sequence scorer agreed with individual full rescoring to within 3.2×10⁻⁹. [Inputs, wall clocks and validation](validation/free-rate-large-model-workers-20261202.json)
+
 ## December 2 — practical stopping and separately verified SPR additions
 
 The opt-in `--spr-stop-gain 1` inspects gains on two fully scanned unrestricted SPR rounds and verifies the remaining continuous improvement before terminating. With adaptive staging, `--spr-batching on` can accept several disjoint attachment changes after checking each addition against the exact joint objective. The batch trace and the evaluation-budget result both retain the number of accepted cuts.

@@ -762,7 +762,7 @@ struct SequenceLikelihood::Impl {
     std::vector<double> transition_buffer;
     unsigned model_fit_workers = 1;
     unsigned model_fit_workers_used = 1;
-    bool allow_medium_model_fit_classes=false,model_fit_classes_used=false;
+    bool adaptive_model_fit_classes=false,model_fit_classes_used=false;
     // Both pruning workspaces request the same matrix at the same effective
     // length. The cache also survives category changes under the same Q.
     static constexpr std::size_t transition_slots=64;
@@ -1504,7 +1504,7 @@ struct SequenceLikelihood::FixedModelFit::Workspace {
     detail::FixedModelPatternClasses classes;
     struct PruningBuffers {
         std::vector<Buffer> slots;
-        std::vector<double> projected_dna;
+        std::vector<double> projected_classes;
     };
     struct CategoryBuffers {
         PruningBuffers pruning;
@@ -1516,18 +1516,21 @@ struct SequenceLikelihood::FixedModelFit::Workspace {
     std::array<CategoryBuffers, 4> categories;
     Buffer combined_root;
 
-#if AIOI_APPLE_ARM64_CLANG21_RELEASE
-    template<std::size_t Categories>
-    static void project_dna_classes(double* output, const Buffer& input, std::size_t count,
-                                    bool tip, std::size_t category, const std::array<double, 16>& matrix) {
-        const auto transposed = transpose_native<4>(matrix.data());
+#if AIOI_APPLE_ARM64_CLANG21_RELEASE || AIOI_NATIVE_AVX20_ENABLED
+    template<std::size_t States, std::size_t Categories>
+#if AIOI_NATIVE_AVX20_ENABLED
+    __attribute__((target("avx")))
+#endif
+    static void project_classes(double* output, const Buffer& input, std::size_t count,
+                                bool tip, std::size_t category, const std::array<double, States * States>& matrix) {
+        const auto transposed = transpose_native<States>(matrix.data());
         for (std::size_t row = 0; row < count; ++row) {
-            const double* partial = input.partials.data() + 4 * (tip ? row : Categories * row + category);
-            std::array<double, 4> projected{};
-            for (std::size_t state = 0; state < 4; ++state)
-                for (std::size_t parent = 0; parent < 4; ++parent)
-                    projected[parent] += transposed[4 * state + parent] * partial[state];
-            std::copy(projected.begin(), projected.end(), output + 4 * row);
+            const double* partial = input.partials.data() + States * (tip ? row : Categories * row + category);
+            std::array<double, States> projected{};
+            for (std::size_t state = 0; state < States; ++state)
+                for (std::size_t parent = 0; parent < States; ++parent)
+                    projected[parent] += transposed[States * state + parent] * partial[state];
+            std::copy(projected.begin(), projected.end(), output + States * row);
         }
     }
 #endif
@@ -1560,8 +1563,13 @@ struct SequenceLikelihood::FixedModelFit::Workspace {
     void prune(const Tree& tree, const Substitution& model, PruningBuffers& storage,
                unsigned first_category, CopyTransition copy_transition) {
         auto& buffers = storage.slots;
-#if AIOI_APPLE_ARM64_CLANG21_RELEASE
-        auto& projected_dna = storage.projected_dna;
+#if AIOI_APPLE_ARM64_CLANG21_RELEASE || AIOI_NATIVE_AVX20_ENABLED
+        auto& projected_classes = storage.projected_classes;
+#if AIOI_NATIVE_AVX20_ENABLED
+        const bool share_projections = native_avx20_available();
+#else
+        constexpr bool share_projections = States == 4;
+#endif
 #endif
         for (const NodeId id : classes.order) {
             const auto& node = tree.nodes[id];
@@ -1584,25 +1592,25 @@ struct SequenceLikelihood::FixedModelFit::Workspace {
                 const auto rate = model.rates[first_category + cat];
                 copy_transition(tree.nodes[left].length.value_or(.1) * rate, left_matrix);
                 copy_transition(tree.nodes[right].length.value_or(.1) * rate, right_matrix);
-#if AIOI_APPLE_ARM64_CLANG21_RELEASE
-                if constexpr (States == 4) {
+#if AIOI_APPLE_ARM64_CLANG21_RELEASE || AIOI_NATIVE_AVX20_ENABLED
+                if (share_projections) {
                     const auto& left_classes = classes.nodes[left];
                     const auto& right_classes = classes.nodes[right];
                     const bool left_tip = tree.nodes[left].leaf(), right_tip = tree.nodes[right].leaf();
                     const auto left_rows = left_tip ? left_classes.masks.size() : left_classes.children.size();
                     const auto right_rows = right_tip ? right_classes.masks.size() : right_classes.children.size();
                     const auto child_rows = left_rows + right_rows, parent_rows = entry.children.size();
-                    constexpr auto max_rows = (2 * 1024 * 1024) / (4 * sizeof(double));
+                    constexpr auto max_rows = (2 * 1024 * 1024) / (States * sizeof(double));
                     // Reusing projections pays off when parent pairs share sufficiently many child classes.
                     if (rate != 0 && parent_rows >= 8 && child_rows <= parent_rows + parent_rows / 2 &&
                         child_rows <= max_rows) {
-                        projected_dna.resize(4 * child_rows);
-                        double* left_projected = projected_dna.data();
-                        double* right_projected = left_projected + 4 * left_rows;
-                        project_dna_classes<Categories>(left_projected, a, left_rows, left_tip, cat, left_matrix);
-                        project_dna_classes<Categories>(right_projected, b, right_rows, right_tip, cat, right_matrix);
+                        projected_classes.resize(States * child_rows);
+                        double* left_projected = projected_classes.data();
+                        double* right_projected = left_projected + States * left_rows;
+                        project_classes<States, Categories>(left_projected, a, left_rows, left_tip, cat, left_matrix);
+                        project_classes<States, Categories>(right_projected, b, right_rows, right_tip, cat, right_matrix);
                         // The projected buffers hold one vector per class. Scales retain the current category stride.
-                        native_inside_class_rows<4, false, true>(
+                        native_inside_class_rows<States, false, true>(
                             dst.partials.data(), dst.scales.data(), left_projected, a.scales.data(),
                             right_projected, b.scales.data(), left_matrix.data(), right_matrix.data(),
                             parent_rows, Categories, cat, true, nullptr, true, true, entry.children.data());
@@ -1713,7 +1721,7 @@ struct SequenceLikelihood::FixedModelFit::Workspace {
 SequenceLikelihood::FixedModelFit::FixedModelFit(SequenceLikelihood& owner, const Tree& tree, const Model& model)
     : owner_(owner), tree_(tree), use_classes_(false) {
     const auto& kernel = *owner.impl_;
-    const bool eligible_backend=kernel.shared_root||(kernel.allow_medium_model_fit_classes&&kernel.beagle_subtree_scales);
+    const bool eligible_backend=kernel.shared_root||(kernel.adaptive_model_fit_classes&&kernel.beagle_subtree_scales);
     use_classes_ = compact_model_fit_supported && eligible_backend && !kernel.block_patterns && !MemoryBudget::current() && !tree.unrooted &&
                    model.asrv == "free-rate" && model.categories == 4 && !model.invariant &&
                    ((model.base == "GTR" && kernel.substitution.states == 4) ||
@@ -1731,13 +1739,15 @@ double SequenceLikelihood::FixedModelFit::evaluate() {
     auto& kernel = *owner_.impl_;
     Impl::FailureGuard recovery{kernel};
     if (!workspace_) {
-        const bool parallel=kernel.beagle_subtree_scales||(short_pattern_classes_supported&&kernel.taxa.size()>=8192);
+        const bool parallel = kernel.beagle_subtree_scales ||
+            (kernel.adaptive_model_fit_classes && kernel.shared_root && kernel.taxa.size() >= 1000) ||
+            (short_pattern_classes_supported && kernel.taxa.size() >= 8192);
         workspace_ = std::make_unique<Workspace>(tree_,kernel,parallel&&!tree_.nodes[tree_.root].leaf()?kernel.model_fit_workers:1u);
     }
     kernel.model_fit_classes_used=true;
     return kernel.substitution.states == 4 ? workspace_->score<4>(tree_, kernel) : workspace_->score<20>(tree_, kernel);
 }
-void SequenceLikelihood::enable_model_fit_pattern_classes() {impl_->allow_medium_model_fit_classes=true;}
+void SequenceLikelihood::enable_model_fit_pattern_classes() {impl_->adaptive_model_fit_classes=true;}
 bool SequenceLikelihood::model_fit_pattern_classes_used() const {return impl_->model_fit_classes_used;}
 void SequenceLikelihood::set_model_fit_workers(unsigned workers) {
     impl_->model_fit_workers = std::clamp(workers, 1u, 4u);

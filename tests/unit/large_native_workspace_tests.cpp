@@ -102,7 +102,7 @@ void fixed_r4_parameter_trials() {
 }
 // An uneven division of four categories exercises the two-category worker.
 // Zero and repeated rates, ambiguity and zero-length edges must preserve the serial fit.
-void parallel_fixed_r4_trials(unsigned tips,unsigned sites,bool allow_medium_classes) {
+void parallel_fixed_r4_trials(unsigned tips,unsigned sites,bool adaptive_classes) {
     auto tree = aioi::parse_newick(subtree(0, tips) + ";", false);
     tree.nodes[tree.nodes[tree.root].children.front()].length = 0.;
     for (auto datatype : {aioi::Datatype::dna, aioi::Datatype::aa}) {
@@ -129,7 +129,7 @@ void parallel_fixed_r4_trials(unsigned tips,unsigned sites,bool allow_medium_cla
             auto model = aioi::make_substitution(report.model, datatype, parameters);
             aioi::SequenceLikelihood sequence(report.alignment, model, true, true);
             sequence.set_model_fit_workers(workers);
-            if(allow_medium_classes) sequence.enable_model_fit_pattern_classes();
+            if(adaptive_classes) sequence.enable_model_fit_pattern_classes();
             aioi::SearchModel search{sequence};
             aioi::DtlParameters rates;
             std::unique_ptr<aioi::ReconciliationBackend> reconciliation;
@@ -138,11 +138,11 @@ void parallel_fixed_r4_trials(unsigned tips,unsigned sites,bool allow_medium_cla
             std::size_t used = 0;
             if (estimator.fit_sequence(tree, score, used, 5, true) || used != 5)
                 throw std::runtime_error("Unexpected fixed R4 parallel trial count");
-            if(allow_medium_classes) {
+            if(adaptive_classes) {
                 aioi::SequenceLikelihood fresh(report.alignment,aioi::make_substitution(report.model,datatype,parameters),false);
                 near(score.sequence,fresh.evaluate(tree));
                 if(sequence.model_fit_pattern_classes_used()&&sequence.model_fit_workers_used()!=workers)
-                    throw std::runtime_error("Medium FreeRate fit did not use the requested category workers");
+                    throw std::runtime_error("Adaptive FreeRate fit did not use the requested category workers");
             }
             std::string state;
             add(state, score.sequence);
@@ -219,6 +219,7 @@ int main() {try {
     fixed_r4_parameter_trials();
     parallel_fixed_r4_trials(8192,16,false);
     parallel_fixed_r4_trials(502,67,true);
+    parallel_fixed_r4_trials(1024,67,true);
     deep_edge_profiles();
     constexpr unsigned tips=1000,sites=67;
     std::mt19937 rng(2026102309);

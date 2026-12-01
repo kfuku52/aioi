@@ -123,9 +123,12 @@ sweeps, and tests the union of the best eight joint, three sequence and
 three reconciliation candidates before an ordinary unrestricted stop. The
 continuous-gain tolerance is 0.03 log units. As in other modes, reaching a
 time or evaluation limit returns a partial result with its stop reason.
-For eligible GTR+R4 and LG+R4 fits on 500–999 tips, this mode groups identical
-subtree patterns while trying model parameters on fixed branches. It can
-divide four rate categories across the requested threads. The run records
+For eligible GTR+R4 and LG+R4 fits on 500 or more tips, this mode groups
+identical subtree patterns while trying model parameters on fixed branches.
+It divides four rate categories across up to four requested workers on
+supported native builds. With 1,000 or more tips, the large-tree workspace
+uses this parallel path for at least 64 compressed patterns. Supported arm64
+builds also accept 16 compressed patterns at 8,192 or more tips. The run records
 actual use in `runtime.model_fit_pattern_classes` and `runtime.model_fit_workers`.
 
 `--spr-batching on` groups improving SPR proposals when the cut-to-graft

@@ -1,3 +1,15 @@
+## December 2 — Four-core FreeRate fitting on large native trees
+
+The 112 registered inputs completed for every method. All 560 trees, objectives and accuracy records matched the December 2 delivery. Missing, failed, partial and timed-out counts were zero. The 224 one-worker GeneRax timings reuse verified execution keys from December 2. All 336 Aioi fits ran on the new macOS arm64 binary, with concurrent local validation, a 60-second wall ceiling and a 500,000-evaluation cap. [Protocol and independent verification](validation/free-rate-large-model-workers-20261202.json)
+
+| Method | Complete | Normalized RF | Family-mean wall seconds |
+|---|---:|---:|---:|
+| GeneRax DL | 112/112 | 0.1300 | 0.179 |
+| GeneRax DTL | 112/112 | 0.0981 | 0.186 |
+| aioi DL | 112/112 | 0.1336 | 0.293 |
+| aioi DTL | 112/112 | 0.1046 | 0.270 |
+| aioi DTLX | 112/112 | 0.0866 | 0.676 |
+
 ## December 2 — Verified adaptive SPR batches and practical termination
 
 The 112 registered inputs completed for every method. All 560 trees, objectives and accuracy records matched the December 2 delivery. Missing, failed, partial and timed-out counts were zero. The 224 one-worker GeneRax timings reuse verified execution keys from December 2. All 336 Aioi fits ran on the new macOS arm64 binary, with concurrent local validation, a 60-second wall ceiling and a 500,000-evaluation cap. [Protocol and independent verification](validation/free-rate-adaptive-spr-stop-20261202.json)
