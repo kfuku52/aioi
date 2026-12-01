@@ -1,3 +1,17 @@
+## 2026-12-02 — input provenance in 0.1.45-dev
+
+The registered 112-input, 20-family suite ran each method once per input with a single worker, a 60-second wall ceiling and a 500,000-evaluation ceiling for aioi. These are shared wall limits. Actual elapsed time and evaluation counts depend on the method. Other delivery checks ran on the same workstation.
+
+| Method | Success / scheduled | Partial | Failed | Timeout | Missing | Family-mean wall (s) | Family-mean normalized RF |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| GeneRax DL | 112/112 | 0 | 0 | 0 | 0 | 0.2336 | 0.1300 |
+| GeneRax DTL | 112/112 | 0 | 0 | 0 | 0 | 0.2340 | 0.0981 |
+| aioi DL | 112/112 | 0 | 0 | 0 | 0 | 0.3037 | 0.1336 |
+| aioi DTL | 112/112 | 0 | 0 | 0 | 0 | 0.2885 | 0.1046 |
+| aioi DTLX | 112/112 | 0 | 0 | 0 | 0 | 0.6969 | 0.0866 |
+
+The audit verified 1,120 RF distances with 0 reused runs. Relative to 0.1.44-dev, 560/560 paired successful runs produced byte-identical trees and 560/560 reproduced every recorded tree metric and eta. [Verification record](validation/input-provenance-045-20261202/summary.json) · [Per-run results](validation/input-provenance-045-20261202/five-results.csv.gz).
+
 ## 2026-12-02 — rate and history contracts in 0.1.44-dev
 
 The registered 112-input, 20-family suite ran all five methods serially, with one worker and one fresh measurement per input and method. The common wall limit was 60 seconds and aioi's evaluation ceiling was 500,000. Actual time and evaluations can differ across methods. The macOS sanitizer suite was also running at the start of this panel.

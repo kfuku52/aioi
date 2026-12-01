@@ -1,0 +1,280 @@
+{
+  "version": "0.1.45-dev",
+  "pre_push_main": "035a78bedda9aa74fdcf8950300c247b9da8c909",
+  "source_commit": "b1ae5ab62ee9aa3b75fd1a3ffcd7b1eccb525704",
+  "source_manifest_sha256": "d0fadae4bc3e792ecbc2aef86f6b976f7b27085448cca712d7154917e7ffa6cc",
+  "installed_binary_sha256": "378d06e4872dca972675609cfa1f31e4f05d2b8ff22099514d9c569b910edf5e",
+  "delivery_driver": "benchmarks/accuracy_12_20261025/delivery.py",
+  "phases": {
+    "release": {
+      "status": "pass",
+      "steps": [
+        "configure",
+        "build",
+        "native-tests",
+        "install",
+        "installed-version-contract",
+        "reference-configure",
+        "reference-build",
+        "reference-tests",
+        "five-standing"
+      ]
+    },
+    "safety": {
+      "status": "pass",
+      "steps": [
+        "configure",
+        "build",
+        "native-tests"
+      ]
+    }
+  },
+  "checks": {
+    "macos_native": {
+      "passed": 83,
+      "total": 83,
+      "log_sha256": "8bc5ff5d1316c12234f0d9801bb8f1ffee80a226d79bfa9d59430d9a113af2d1"
+    },
+    "macos_reference": {
+      "passed": 107,
+      "total": 107,
+      "log_sha256": "4923d7fb061befc39006a65b0d0787f9177e9dc70c1ec4390b182789afd845aa"
+    },
+    "macos_sanitizers": {
+      "passed": 83,
+      "total": 83,
+      "log_sha256": "e03314306775f69a0bea78dcf9e67e0a33a680afbb612b7d398e47eb216684ec"
+    },
+    "linux_arm64_sanitizer_regressions": {
+      "passed": 4,
+      "total": 4,
+      "log_sha256": "b9e3d6528e219413f9e00a6541f8f6ff0ae00b74b41cd2647f94bb2aea192568"
+    },
+    "linux_arm64_progress_repetitions": 10,
+    "original_spec_files": 21
+  },
+  "input_replacement": {
+    "evaluate": {
+      "fixed_hashes_match": {
+        "species_tree": true,
+        "gene_tree": true,
+        "alignment": true,
+        "mapping": true,
+        "species_quality": true,
+        "species_metadata": true,
+        "dtl_parameters": true
+      },
+      "old_swapped_mapping_hash_matches": false,
+      "output_contract": "baseline-partial",
+      "scores_tree_and_fixed_state_equal": true,
+      "old_mapping_after_swap": "B",
+      "new_mapping_after_swap": "A"
+    },
+    "infer": {
+      "fixed_hashes_match": {
+        "species_tree": true,
+        "gene_tree": true,
+        "alignment": true,
+        "mapping": true,
+        "species_quality": true,
+        "species_metadata": true,
+        "dtl_parameters": true
+      },
+      "old_swapped_mapping_hash_matches": false,
+      "output_contract": "baseline-partial",
+      "scores_tree_and_fixed_state_equal": true,
+      "old_mapping_after_swap": "B",
+      "new_mapping_after_swap": "A"
+    },
+    "unscored": {
+      "fixed_hashes_match": {
+        "species_tree": true,
+        "gene_tree": true,
+        "alignment": true,
+        "mapping": true,
+        "species_quality": true,
+        "species_metadata": true,
+        "dtl_parameters": true
+      },
+      "old_swapped_mapping_hash_matches": false,
+      "output_contract": "no-scored-state"
+    }
+  },
+  "prior_ci_failure": "https://github.com/kfuku52/aioi/actions/runs/46753138015",
+  "standing": {
+    "suite": {
+      "schema": "aioi-five-method-suite-1",
+      "description": "固定された回帰比較。既存コホートの再利用であり、新しい未使用データではない。",
+      "sources": [
+        {
+          "directory": "benchmarks/results/inside-reuse-heldout",
+          "select": "all",
+          "namespace": "inside"
+        },
+        {
+          "directory": "benchmarks/results/generax-ml-heldout",
+          "select": "DL-first-four-families",
+          "namespace": "dl"
+        }
+      ],
+      "budget_seconds": 60.0,
+      "aioi_total_cap": 500000,
+      "repetitions": 1,
+      "seed": 0,
+      "spr_radius": 5,
+      "timing_epoch": "input-provenance-045-20261202"
+    },
+    "host": {
+      "platform": "macOS-27.0.1-arm64-arm-64bit",
+      "processor": "Apple M2 Max",
+      "threads": 1,
+      "environment": {
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "VECLIB_MAXIMUM_THREADS": "1"
+      },
+      "collector": "954f36dc56db95b711e48b3cfdbe7f60ff067843fcceb7ceb7c32ea26f0aa224"
+    },
+    "engines": {
+      "aioi": {
+        "executable_sha256": "0e0b0b0860905413cb29fbfba61563d9a369d55f476a6f664db05eaaf4f2b18e",
+        "libraries": {
+          "libhmsbeagle-cpu.41.so": "758238f6441854b65d421342e4a40abcd245602c80e7f395b44af5e75523d792",
+          "libhmsbeagle.1.dylib": "8d42a0a5e8f8436f3aa35574044d8ed19b8cc6d977023855ea6ca4b5c3fd8ad3"
+        }
+      },
+      "GeneRax": {
+        "executable_sha256": "41253862cefa911e09a4f075521f3cfc5fbc982ec79fe32307ae8c35c099b4b7",
+        "libraries": {}
+      }
+    },
+    "datasets": 112,
+    "families": 20,
+    "statuses": {
+      "success": 560,
+      "partial": 0,
+      "failed": 0,
+      "timeout": 0,
+      "missing": 0,
+      "unavailable": 0,
+      "late-output": 0,
+      "cache-error": 0
+    },
+    "reused": 0,
+    "checks": {
+      "planned_slot": 560,
+      "execution_key_inventory_row": 560,
+      "resource_receipt": 560,
+      "independent_RF": 1120,
+      "GeneRax_output_contract": 224,
+      "native_schema_default_ML_JC_final_DTL": 336
+    },
+    "maximum_independent_JC_error": 1.2732925824820995e-11,
+    "methods": [
+      {
+        "method": "GeneRax_DL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.1299934012066365,
+        "quartet_error": 0.06276176244635998,
+        "root_correct": 0.51875,
+        "wall_seconds": 0.23358648616849678,
+        "process_peak_rss_bytes": 11809382.4,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.1299934012066365
+      },
+      {
+        "method": "GeneRax_DTL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.09807079562594269,
+        "quartet_error": 0.0466387189307081,
+        "root_correct": 0.525,
+        "wall_seconds": 0.2340452078220551,
+        "process_peak_rss_bytes": 11858329.6,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.09807079562594269
+      },
+      {
+        "method": "aioi_DL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.1335510935143288,
+        "quartet_error": 0.06667175091420448,
+        "root_correct": 0.51875,
+        "wall_seconds": 0.3036838299696683,
+        "process_peak_rss_bytes": 7131238.4,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.1335510935143288
+      },
+      {
+        "method": "aioi_DTL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.10457720588235295,
+        "quartet_error": 0.050984578609385114,
+        "root_correct": 0.525,
+        "wall_seconds": 0.28854184426309076,
+        "process_peak_rss_bytes": 7178956.8,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.10457720588235295
+      },
+      {
+        "method": "aioi_DTLX",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.08661434766214178,
+        "quartet_error": 0.042575181955986904,
+        "root_correct": 0.51875,
+        "wall_seconds": 0.6969378783294815,
+        "process_peak_rss_bytes": 9230131.2,
+        "eta_absolute_error": 0.17163938692500283,
+        "complete_only_rf": 0.08661434766214178
+      }
+    ],
+    "protocol_sha256": "b7f0fbe55ab36e7d1a94c9ace581bcf30118dd3d3e36056fccc2f45dcdd3ac32",
+    "rows_csv_sha256": "24dc47211dfdbf7ebeb1ad64da6854d8f91281f7fb1a0202f8b0ae9c56c427ba",
+    "prior_044_protocol_sha256": "2ea0059254580fde4cc648c055d4fcc36cf9fea57e7d84023ca47c3c5d63bdf8",
+    "prior_044_paired": {
+      "both_success": 560,
+      "same_newick_bytes": 560,
+      "same_tree_metrics_and_eta": 560
+    },
+    "timing_conditions": "Single worker on the development workstation. Other delivery and sanitizer verification jobs were launched in the same session."
+  }
+}
