@@ -210,3 +210,47 @@ execute_process(COMMAND "${AIOI_EXECUTABLE}" reconcile
 if(NOT code EQUAL 2 OR EXISTS "${work}/changed-bom.completed.json")
     message(FATAL_ERROR "Legacy restoration accepted an input with the BOM removed")
 endif()
+
+# The reader opens the FIFO before the feeder atomically replaces its pathname.
+# Any later open sees a different, valid mapping.
+set(swap_mapping [=[
+    set -eu
+    cd "$1"; shift
+    rm -f M.tsv
+    mkfifo M.tsv
+    (exec 3>M.tsv; mv M.next M.tsv; cat M.original >&3) &
+    writer=$!
+    trap 'kill "$writer" 2>/dev/null || :' EXIT
+    "$@"
+    wait "$writer"
+]=])
+string(ASCII 239 187 191 bom)
+file(WRITE "${work}/M.original" "${bom}gene\tspecies\r\na\tA\r\nb\tB\r\nc\tC\r\nd\tA\r\n")
+set(replacement "gene\tspecies\na\tB\nb\tA\nc\tC\nd\tA\n")
+file(WRITE "${work}/M.next" "${replacement}")
+execute_process(COMMAND sh -c "${swap_mapping}" sh "${work}" "${AIOI_EXECUTABLE}" evaluate
+    ${inputs} --reconciliation DTL RESULT_VARIABLE code OUTPUT_VARIABLE saved ERROR_VARIABLE error TIMEOUT 20)
+if(NOT code STREQUAL "0")
+    message(FATAL_ERROR "Input replacement interrupted evaluation: ${code} ${error}")
+endif()
+file(SHA256 "${work}/M.original" original_hash)
+string(JSON hash GET "${saved}" inputs mapping sha256)
+string(JSON mapped GET "${saved}" reconciliation_state mapping a)
+if(NOT hash STREQUAL original_hash OR NOT mapped STREQUAL "A")
+    message(FATAL_ERROR "Run provenance or fitted state followed the replacement mapping")
+endif()
+string(JSON legacy REMOVE "${saved}" reconciliation_state_sha256)
+string(JSON legacy REMOVE "${legacy}" reconciliation_state)
+file(WRITE "${work}/swapped-legacy.json" "${legacy}")
+file(WRITE "${work}/M.next" "${replacement}")
+execute_process(COMMAND sh -c "${swap_mapping}" sh "${work}" "${AIOI_EXECUTABLE}" reconcile
+    --run "${work}/swapped-legacy.json" --prefix "${work}/swapped-history"
+    RESULT_VARIABLE code OUTPUT_VARIABLE history ERROR_VARIABLE error TIMEOUT 20)
+if(NOT code STREQUAL "0")
+    message(FATAL_ERROR "Legacy restoration reopened the checked mapping: ${code} ${error}")
+endif()
+string(JSON expected_state GET "${saved}" reconciliation_state_sha256)
+string(JSON restored_state GET "${history}" state_sha256)
+if(NOT restored_state STREQUAL expected_state)
+    message(FATAL_ERROR "Legacy restoration used a mapping other than the one it hashed")
+endif()

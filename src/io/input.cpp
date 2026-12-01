@@ -1,4 +1,5 @@
 #include "aioi/input.hpp"
+#include "aioi/sha256.hpp"
 #include "aioi/detail/codon.hpp"
 #include "aioi/error.hpp"
 #include <algorithm>
@@ -88,6 +89,9 @@ std::uint64_t codon_mask(std::string_view codon) {
 }
 }
 std::string read_text(const std::filesystem::path& path) {
+    return read_text(path,"",nullptr);
+}
+std::string read_text(const std::filesystem::path& path, const std::string& role, InputFiles* files) {
     std::ifstream stream(path, std::ios::binary);
     if (!stream) invalid("Cannot open input: " + path.string());
     std::string text;
@@ -105,6 +109,7 @@ std::string read_text(const std::filesystem::path& path) {
     while (stream.read(buffer.data(),static_cast<std::streamsize>(buffer.size())) || stream.gcount()>0)
         text.append(buffer.data(),static_cast<std::size_t>(stream.gcount()));
     if (stream.bad() || !stream.eof()) invalid("Cannot read input: " + path.string());
+    if (files) (*files)[role]={std::filesystem::absolute(path),sha256(text)};
     if (text.starts_with("\xef\xbb\xbf")) text.erase(0,3);
     utf8(text);
     return text;

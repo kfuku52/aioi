@@ -50,16 +50,22 @@ Json fixed_history_state(const Tree& s,const Tree& g,const QualityResult& q,cons
 namespace {
 Json legacy_state(const Json& run){
  const auto& inputs=run.at("inputs");
- for(const auto& [name,item]:inputs.object()) {
-     (void)name;
-     if(!item.null() && sha256_file(item.at("path").string())!=item.at("sha256").string())
-         invalid("Saved input hash changed; cannot restore exact state");
- }
  ValidationOptions options;options.species_tree=inputs.at("species_tree").at("path").string();options.gene_tree=inputs.at("gene_tree").at("path").string();options.alignment=inputs.at("alignment").at("path").string();options.mapping=inputs.at("mapping").at("path").string();if(!inputs.at("species_quality").null())options.species_quality=inputs.at("species_quality").at("path").string();
+ if(inputs.contains("species_metadata") && !inputs.at("species_metadata").null())
+     options.species_metadata=inputs.at("species_metadata").at("path").string();
  const auto& model=run.at("model");options.datatype=model.at("datatype").string();options.model=model.at("substitution").string();options.species_units=model.at("species_units").string();options.dtl_mode=model.at("dtl_mode").string();options.reconciliation=model.at("reconciliation").string();options.origin=model.at("origin").at("mode").string();options.ascertainment=model.at("ascertainment").string();double eta=model.at("eta").null()?0:model.at("eta").number();options.x_rate="fixed:"+Json(eta).dump();
  const auto& args=run.at("arguments").array();for(std::size_t i=0;i+1<args.size();++i){auto name=args[i].string();if(name=="--default-detection")options.default_detection=parse_number(args[i+1].string(),name);else if(name=="--fragmented-weight")options.fragmented_weight=parse_number(args[i+1].string(),name);}
- auto report=validate_inputs(options);const auto& rates=model.at("dtl_parameters");DtlParameters p{rates.at("duplication").number(),rates.at("transfer").number(),rates.at("loss").number()};auto g=parse_newick(run.at("outputs").at("gene_tree_newick").string(),false);
- return fixed_history_state(report.species_tree,g,report.quality,parse_mapping(read_text(options.mapping)),p,options.origin,options.ascertainment=="at-least-one",eta,options.reconciliation,run.at("scores").at("log_reconciliation").number(),options.species_units);
+ const auto report=validate_inputs(options,true);
+ for(const auto& [name,item] : inputs.object()) {
+     if(item.null()) continue;
+     const auto file=report.input_files.find(name);
+     // Older records can include provenance-only inputs such as the original rates file.
+     const auto digest=file!=report.input_files.end()?file->second.sha256:sha256_file(item.at("path").string());
+     if(digest!=item.at("sha256").string())
+         invalid("Saved input hash changed; cannot restore exact state");
+ }
+ const auto& rates=model.at("dtl_parameters");DtlParameters p{rates.at("duplication").number(),rates.at("transfer").number(),rates.at("loss").number()};auto g=parse_newick(run.at("outputs").at("gene_tree_newick").string(),false);
+ return fixed_history_state(report.species_tree,g,report.quality,report.mapping,p,options.origin,options.ascertainment=="at-least-one",eta,options.reconciliation,run.at("scores").at("log_reconciliation").number(),options.species_units);
 }
 }
 int restore_history(int argc,char** argv)try{

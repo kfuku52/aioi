@@ -35,6 +35,12 @@ struct Table {
     std::vector<std::string> header;
     std::vector<std::map<std::string, std::string>> rows;
 };
+struct InputFile {
+    std::filesystem::path path;
+    std::string sha256;
+};
+using InputFiles = std::map<std::string,InputFile>;
+std::string read_text(const std::filesystem::path& path, const std::string& role, InputFiles* files);
 std::string read_text(const std::filesystem::path& path);
 double parse_number(std::string_view text, const std::string& context);
 bool missing(std::string_view text);
@@ -89,7 +95,10 @@ struct ValidationReport {
     std::string undated_branch_model="constant";
     double dated_max_step=.005;
     std::vector<std::string> warnings;
+    std::map<std::string,std::string> mapping;
+    InputFiles input_files; // Populated when the caller requests raw-byte provenance.
 };
+ValidationReport validate_inputs(const ValidationOptions& options, bool record_input_files);
 ValidationReport validate_inputs(const ValidationOptions& options);
 std::string validation_json(const ValidationReport& report);
 std::string json_string(std::string_view text);
