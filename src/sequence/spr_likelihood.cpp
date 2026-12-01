@@ -10,6 +10,9 @@
 #include <cmath>
 #include <cstdint>
 #include <numbers>
+#if AIOI_NATIVE_AVX20_ENABLED
+#include <immintrin.h>
+#endif
 
 namespace aioi::detail {
 namespace {
@@ -49,11 +52,58 @@ Site<States> tip_likelihood(std::uint64_t mask) {
     return site;
 }
 
+#if AIOI_NATIVE_AVX20_ENABLED
+bool avx_grafts_available() {
+    static const bool available=[] {__builtin_cpu_init();return __builtin_cpu_supports("avx")!=0;}();
+    return available;
+}
+
+template<unsigned States>
+__attribute__((target("avx")))
+Site<States> project_avx(const Matrix<States>& matrix,const Site<States>& inside) {
+    Site<States> out;
+    out.exponent=inside.exponent;
+    for(unsigned k=0;k<4;++k) {
+        __m256d sums[States/4];
+        const auto first=_mm256_set1_pd(inside.values[k][0]);
+        for(unsigned lane=0;lane<States/4;++lane)
+            sums[lane]=_mm256_mul_pd(_mm256_loadu_pd(matrix[k].data()+4*lane),first);
+        for(unsigned j=1;j<States;++j) {
+            const auto partial=_mm256_set1_pd(inside.values[k][j]);
+            for(unsigned lane=0;lane<States/4;++lane) {
+                const auto coefficients=_mm256_loadu_pd(matrix[k].data()+States*j+4*lane);
+                sums[lane]=_mm256_add_pd(sums[lane],_mm256_mul_pd(coefficients,partial));
+            }
+        }
+        for(unsigned lane=0;lane<States/4;++lane) _mm256_storeu_pd(out.values[k]+4*lane,sums[lane]);
+    }
+    return out;
+}
+
+template<unsigned States>
+__attribute__((target("avx")))
+double product_avx(const Site<States>& a,const Site<States>& b,Site<States>& out) {
+    auto maximum=_mm256_setzero_pd();
+    for(unsigned k=0;k<4;++k) for(unsigned i=0;i<States;i+=4) {
+        const auto values=_mm256_mul_pd(_mm256_loadu_pd(a.values[k]+i),_mm256_loadu_pd(b.values[k]+i));
+        _mm256_storeu_pd(out.values[k]+i,values);
+        maximum=_mm256_max_pd(values,maximum);
+    }
+    double maxima[4];
+    _mm256_storeu_pd(maxima,maximum);
+    return std::max({maxima[0],maxima[1],maxima[2],maxima[3]});
+}
+#endif
+
 template<unsigned States>
 Site<States> product(const Site<States>& a,const Site<States>& b) {
     Site<States> out;
     out.exponent=a.exponent+b.exponent;
     double maximum=0.;
+#if AIOI_NATIVE_AVX20_ENABLED
+    if(avx_grafts_available()) maximum=product_avx(a,b,out);
+    else
+#endif
     for(unsigned k=0;k<4;++k) for(unsigned j=0;j<States;++j) {
         out.values[k][j]=a.values[k][j]*b.values[k][j];
         maximum=std::max(maximum,out.values[k][j]);
@@ -69,6 +119,9 @@ Site<States> product(const Site<States>& a,const Site<States>& b) {
 
 template<unsigned States>
 Site<States> project(const Matrix<States>& matrix,const Site<States>& inside) {
+#if AIOI_NATIVE_AVX20_ENABLED
+    if(avx_grafts_available()) return project_avx(matrix,inside);
+#endif
     Site<States> out;
     out.exponent=inside.exponent;
     for(unsigned k=0;k<4;++k) {
@@ -97,16 +150,22 @@ std::optional<std::vector<std::array<double,2>>> nni_scores(const Tree& tree,con
     const auto order=postorder(tree);
     std::vector<Matrix<States>> edge(tree.nodes.size());
     std::vector<std::size_t> taxon(tree.nodes.size());
+    std::vector<NodeId> outside_row(tree.nodes.size());
+    outside_row[tree.root]=tree.root;
     for(auto id:order) {
         const auto& node=tree.nodes[id];
         if(node.leaf()) taxon[id]=tip_index(patterns,node.label);
         else if(node.children.size()!=2) invalid("NNI scoring requires a binary tree");
+        if(!node.leaf()) {
+            outside_row[node.children[0]]=node.children[1];
+            outside_row[node.children[1]]=node.children[0];
+        }
         if(id!=tree.root) edge[id]=transition_matrix<States>(model,node.length.value_or(.1));
     }
     std::vector<std::array<double,2>> scores(tree.nodes.size());
-    std::vector<Site<States>> full(tree.nodes.size()*block),outside(full.size());
+    std::vector<Site<States>> full(tree.nodes.size()*block);
     for(std::size_t i=0;i<block;++i) {
-        auto& root=outside[tree.root*block+i];
+        auto& root=full[tree.root*block+i];
         for(auto& category:root.values) std::fill_n(category,States,1.);
     }
     for(std::size_t begin=0;begin<patterns.masks.size();begin+=block) {
@@ -126,14 +185,14 @@ std::optional<std::vector<std::array<double,2>>> nni_scores(const Tree& tree,con
             if(CpuBudget::expired()) return std::nullopt;
             const auto parent=*it;
             const auto& kids=tree.nodes[parent].children;
+            const auto* outside_parent=full.data()+outside_row[parent]*block;
             for(std::size_t side=0;side<kids.size();++side) {
                 const auto id=kids[side],sibling=kids[1-side];
                 const auto& children=tree.nodes[id].children;
                 if(children.empty()) continue;
                 for(std::size_t i=0;i<width;++i) {
-                    const auto& up=outside[parent*block+i];
-                    const auto& other=full[sibling*block+i];
-                    outside[id*block+i]=project(edge[id],product(up,other));
+                    const auto& up=outside_parent[i];
+                    auto& other=full[sibling*block+i];
                     for(unsigned which=0;which<2;++which) {
                         // apply_nni swaps these subtrees with their stem lengths intact.
                         const auto retained=children[1-which],exchanged=children[which];
@@ -141,6 +200,9 @@ std::optional<std::vector<std::array<double,2>>> nni_scores(const Tree& tree,con
                         scores[id][which]+=patterns.weights[begin+i]*join_log_likelihood(
                             model,up,full[exchanged*block+i],pair);
                     }
+                    // The sibling's inside row has had its last reader. Reuse
+                    // its slot for this child's outside row on the next level.
+                    other=project(edge[id],product(up,other));
                 }
             }
         }

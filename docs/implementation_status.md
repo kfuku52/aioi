@@ -1,3 +1,9 @@
+## December 2 — vectorized graft scores and NNI workspace reuse
+
+The x86 AVX backend projects four parent states together, with the existing order of additions for each state. Shared NNI scoring stores each outside message in its sibling's retired inside row. On a 10,000-tip empirical Kew alignment, reusing this storage saved 166 MiB for DNA and 197 MiB for protein. All 19,996 candidate scores were identical between shared implementations and within 3.15e-9 of independent native scoring. This times a single fixed-branch neighborhood.
+
+On the 502-tip Triphyophyllum family, unrestricted DTL search at 250,000 evaluations ran 4.18× faster with GTR+R4 and 6.76× faster with LG+R4 than the December 2 delivery. The three paired LG+R4 searches took 125–157 s versus 891–936 s. All six pairs matched on the tree, objective, parameterization, proposal counts and trace. Against the immediately preceding build, the median unrestricted gains were 0.99× for DNA and 1.18× for protein. In staged radius-four searches they were 1.07× and 1.09×. [Inputs, wall clocks and validation](validation/free-rate-avx-grafts-20261202.json)
+
 ## December 2 — repeated site patterns and 10,000-tip NNI
 
 Adaptive FreeRate fitting can share identical subtree site patterns on 500–999-tip inputs and divide rate categories across workers. On the 502-tip empirical family, 120 fixed-tree evaluations ran 1.12× faster for GTR+R4 and 1.35× faster for LG+R4 on one EPYC core (median of three pairs). Using four cores gave 1.67× and 2.75× over the earlier one-core fit. All fitted quantities matched between one and four grouped workers. The largest difference in fitted log likelihood against the earlier scorer on Linux was 0.00000044.

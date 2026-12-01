@@ -1,0 +1,3224 @@
+{
+  "date_JST": "2026-12-02",
+  "analysis": "Empirical OG0000042, 502 copies from 24 species, IQ-TREE 3.1.4 start. GTR+R4 is 1,503 nt, LG+R4 is 501 aa. Each 250,000-evaluation DTL search pair ran serially on one pinned physical EPYC 9654 core, with three pairs per model and heuristic configuration. Exit 6 denotes the evaluation ceiling. Matched trace content excludes only version strings. The Kew operator comparison used a 10,000-tip size-controlled subset of release 4.0 locus 4471, with 1,416 nt or 472 amino acids. It isolates sequence scoring and includes no model fit or tree-search stopping criterion. The four Kew arms measure the ordinary scorer, shared scoring, AVX alone and sibling-buffer reuse alone.",
+  "release": "14aba826c2fadd87ffc4fa1a50e140832f6c3556",
+  "standing": {
+    "scientific_matches_pushed": {
+      "status": 560,
+      "tree_sha256": 560,
+      "metrics": 560,
+      "eta": 560,
+      "objective": 560
+    },
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "complete_cache_inventories": 560,
+        "exact_process_peak_rss": 560,
+        "command_contracts": 560,
+        "generax_model_rate_contract": 224,
+        "independent_RF": 1120,
+        "native_schema_budget_trace": 336,
+        "independent_family_means": 5
+      },
+      "rows": 560,
+      "datasets": 112,
+      "statuses": {
+        "success": 560
+      },
+      "reused": 224,
+      "protocol_sha256": "144500691de8394266837d60de3d953c1333116400b85bf2a3e829484ea36304"
+    },
+    "methods": [
+      {
+        "method": "GeneRax_DL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 112,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.1299934012066365,
+        "quartet_error": 0.06276176244635998,
+        "root_correct": 0.51875,
+        "wall_seconds": 0.17883216283807996,
+        "process_peak_rss_bytes": 11803443.2,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.1299934012066365
+      },
+      {
+        "method": "GeneRax_DTL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 112,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.09807079562594269,
+        "quartet_error": 0.0466387189307081,
+        "root_correct": 0.525,
+        "wall_seconds": 0.1856788021643297,
+        "process_peak_rss_bytes": 11847475.2,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.09807079562594269
+      },
+      {
+        "method": "aioi_DL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.1335510935143288,
+        "quartet_error": 0.06667175091420448,
+        "root_correct": 0.51875,
+        "wall_seconds": 0.3519270739532658,
+        "process_peak_rss_bytes": 7080755.2,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.1335510935143288
+      },
+      {
+        "method": "aioi_DTL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.10457720588235295,
+        "quartet_error": 0.050984578609385114,
+        "root_correct": 0.525,
+        "wall_seconds": 0.30511664480436596,
+        "process_peak_rss_bytes": 7129600,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.10457720588235295
+      },
+      {
+        "method": "aioi_DTLX",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.08661434766214178,
+        "quartet_error": 0.042575181955986904,
+        "root_correct": 0.51875,
+        "wall_seconds": 0.7844037487637252,
+        "process_peak_rss_bytes": 9312768,
+        "eta_absolute_error": 0.17163938692500283,
+        "complete_only_rf": 0.08661434766214178
+      }
+    ],
+    "protocol_sha256": "144500691de8394266837d60de3d953c1333116400b85bf2a3e829484ea36304",
+    "results_sha256": "4e5734449627ee173300ba7a955b3cf4e6f303df6daa0af7979ec068bcad54e6",
+    "binary_sha256": "b3677bf4f43549f5ba781f7dd92a681bbef7e377896491575c1b8ddd134f139f",
+    "missing": 0,
+    "failed": 0,
+    "partial": 0,
+    "timed_out": 0
+  },
+  "paired_searches": {
+    "phaseavx-broad": {
+      "pairs": [
+        {
+          "job": "133936719",
+          "cpu": "AMD EPYC 9654 96-Core Processor",
+          "cores": [
+            5
+          ],
+          "host": "node-b85d3",
+          "model": "GTR+R4",
+          "order": [
+            "modelphase",
+            "phaseavx"
+          ],
+          "archive_sha256": "f9cb1139e5170ecccbc9804d9a7f8502fb83c2b348e9cf10c7991ce8153b8449",
+          "matches": [
+            "scores",
+            "evaluations",
+            "stop",
+            "tree_sha256",
+            "trace_content",
+            "model",
+            "substitution_Q",
+            "topology_candidates"
+          ],
+          "wall_speedup": 1.069030966827933,
+          "incumbent": {
+            "feasible": true,
+            "log_sequence": -151926.54279400603,
+            "log_reconciliation": -2811.893382216244,
+            "log_ascertainment_correction": 0.16818372582862312,
+            "log_parameter_prior": 0,
+            "objective_value": -154738.43617622228,
+            "objective_kind": "joint_tree_ml"
+          },
+          "outputs": [
+            {
+              "trace_content": "54ee5f643113bb54409db0ca6a8461b009b46158bdebced2b21c854f48f37442",
+              "arm": "modelphase",
+              "binary_sha256": "9e7af745ebac4cb984ce78692ad17c80f5f28077943bf0dad5ce8201b7731943",
+              "exit_code": 6,
+              "wall_seconds": 119.23067436879501,
+              "peak_rss_kib": 850424,
+              "evaluations": 250000,
+              "stop": "max-evaluations",
+              "tree_sha256": "b9746b48985f0ffe238eece6234bb5732e4cffe8bed7d68f6dce9c902afe55bb",
+              "search_trace_sha256": "535f8376787053d4846af20ccb5979efa250a45a31beaf7ab49afa14851fc64c",
+              "topology_candidates": 194041
+            },
+            {
+              "trace_content": "54ee5f643113bb54409db0ca6a8461b009b46158bdebced2b21c854f48f37442",
+              "arm": "phaseavx",
+              "binary_sha256": "b655f629abe556b818dd41dfe0a6ee4bd8e759e3f133f91d9905ef9efa731c34",
+              "exit_code": 6,
+              "wall_seconds": 111.5315440511331,
+              "peak_rss_kib": 850300,
+              "evaluations": 250000,
+              "stop": "max-evaluations",
+              "tree_sha256": "b9746b48985f0ffe238eece6234bb5732e4cffe8bed7d68f6dce9c902afe55bb",
+              "search_trace_sha256": "535f8376787053d4846af20ccb5979efa250a45a31beaf7ab49afa14851fc64c",
+              "topology_candidates": 194041
+            }
+          ]
+        },
+        {
+          "job": "133936719",
+          "cpu": "AMD EPYC 9654 96-Core Processor",
+          "cores": [
+            7
+          ],
+          "host": "node-b85d3",
+          "model": "GTR+R4",
+          "order": [
+            "phaseavx",
+            "modelphase"
+          ],
+          "archive_sha256": "b07faa6bdd71221d8f709589454ad295ba1c36c9dae378f956d4f804e8b42d46",
+          "matches": [
+            "scores",
+            "evaluations",
+            "stop",
+            "tree_sha256",
+            "trace_content",
+            "model",
+            "substitution_Q",
+            "topology_candidates"
+          ],
+          "wall_speedup": 0.988651942542022,
+          "incumbent": {
+            "feasible": true,
+            "log_sequence": -151926.54279400603,
+            "log_reconciliation": -2811.893382216244,
+            "log_ascertainment_correction": 0.16818372582862312,
+            "log_parameter_prior": 0,
+            "objective_value": -154738.43617622228,
+            "objective_kind": "joint_tree_ml"
+          },
+          "outputs": [
+            {
+              "trace_content": "54ee5f643113bb54409db0ca6a8461b009b46158bdebced2b21c854f48f37442",
+              "arm": "modelphase",
+              "binary_sha256": "9e7af745ebac4cb984ce78692ad17c80f5f28077943bf0dad5ce8201b7731943",
+              "exit_code": 6,
+              "wall_seconds": 114.03919099085033,
+              "peak_rss_kib": 850268,
+              "evaluations": 250000,
+              "stop": "max-evaluations",
+              "tree_sha256": "b9746b48985f0ffe238eece6234bb5732e4cffe8bed7d68f6dce9c902afe55bb",
+              "search_trace_sha256": "535f8376787053d4846af20ccb5979efa250a45a31beaf7ab49afa14851fc64c",
+              "topology_candidates": 194041
+            },
+            {
+              "trace_content": "54ee5f643113bb54409db0ca6a8461b009b46158bdebced2b21c854f48f37442",
+              "arm": "phaseavx",
+              "binary_sha256": "b655f629abe556b818dd41dfe0a6ee4bd8e759e3f133f91d9905ef9efa731c34",
+              "exit_code": 6,
+              "wall_seconds": 115.34816863620654,
+              "peak_rss_kib": 850360,
+              "evaluations": 250000,
+              "stop": "max-evaluations",
+              "tree_sha256": "b9746b48985f0ffe238eece6234bb5732e4cffe8bed7d68f6dce9c902afe55bb",
+              "search_trace_sha256": "535f8376787053d4846af20ccb5979efa250a45a31beaf7ab49afa14851fc64c",
+              "topology_candidates": 194041
+            }
+          ]
+        },
+        {
+          "job": "133936719",
+          "cpu": "AMD EPYC 9654 96-Core Processor",
+          "cores": [
+            2
+          ],
+          "host": "node-2fdb1",
+          "model": "GTR+R4",
+          "order": [
+            "modelphase",
+            "phaseavx"
+          ],
+          "archive_sha256": "8428680103a244dd8133bd659643b8c9e42c7588735deddea474754bb2a0efa0",
+          "matches": [
+            "scores",
+            "evaluations",
+            "stop",
+            "tree_sha256",
+            "trace_content",
+            "model",
+            "substitution_Q",
+            "topology_candidates"
+          ],
+          "wall_speedup": 0.968415467412457,
+          "incumbent": {
+            "feasible": true,
+            "log_sequence": -151926.54279400603,
+            "log_reconciliation": -2811.893382216244,
+            "log_ascertainment_correction": 0.16818372582862312,
+            "log_parameter_prior": 0,
+            "objective_value": -154738.43617622228,
+            "objective_kind": "joint_tree_ml"
+          },
+          "outputs": [
+            {
+              "trace_content": "54ee5f643113bb54409db0ca6a8461b009b46158bdebced2b21c854f48f37442",
+              "arm": "modelphase",
+              "binary_sha256": "9e7af745ebac4cb984ce78692ad17c80f5f28077943bf0dad5ce8201b7731943",
+              "exit_code": 6,
+              "wall_seconds": 94.51727740699425,
+              "peak_rss_kib": 850100,
+              "evaluations": 250000,
+              "stop": "max-evaluations",
+              "tree_sha256": "b9746b48985f0ffe238eece6234bb5732e4cffe8bed7d68f6dce9c902afe55bb",
+              "search_trace_sha256": "535f8376787053d4846af20ccb5979efa250a45a31beaf7ab49afa14851fc64c",
+              "topology_candidates": 194041
+            },
+            {
+              "trace_content": "54ee5f643113bb54409db0ca6a8461b009b46158bdebced2b21c854f48f37442",
+              "arm": "phaseavx",
+              "binary_sha256": "b655f629abe556b818dd41dfe0a6ee4bd8e759e3f133f91d9905ef9efa731c34",
+              "exit_code": 6,
+              "wall_seconds": 97.59992543235421,
+              "peak_rss_kib": 850200,
+              "evaluations": 250000,
+              "stop": "max-evaluations",
+              "tree_sha256": "b9746b48985f0ffe238eece6234bb5732e4cffe8bed7d68f6dce9c902afe55bb",
+              "search_trace_sha256": "535f8376787053d4846af20ccb5979efa250a45a31beaf7ab49afa14851fc64c",
+              "topology_candidates": 194041
+            }
+          ]
+        },
+        {
+          "job": "133936719",
+          "cpu": "AMD EPYC 9654 96-Core Processor",
+          "cores": [
+            23
+          ],
+          "host": "node-b4530",
+          "model": "LG+R4",
+          "order": [
+            "modelphase",
+            "phaseavx"
+          ],
+          "archive_sha256": "845670814161de6c9a1aca57bb578b43594279425f53d9c9a7075fdf401e536e",
+          "matches": [
+            "scores",
+            "evaluations",
+            "stop",
+            "tree_sha256",
+            "trace_content",
+            "model",
+            "substitution_Q",
+            "topology_candidates"
+          ],
+          "wall_speedup": 1.2082236818612995,
+          "incumbent": {
+            "feasible": true,
+            "log_sequence": -77954.10409158023,
+            "log_reconciliation": -2834.089839595054,
+            "log_ascertainment_correction": 0.16818372582862312,
+            "log_parameter_prior": 0,
+            "objective_value": -80788.19393117528,
+            "objective_kind": "joint_tree_ml"
+          },
+          "outputs": [
+            {
+              "trace_content": "4575bd489f04c5ae029bca4df19a224cb390fdc0acd7a1d6dd5f0eabc95fccde",
+              "arm": "modelphase",
+              "binary_sha256": "9e7af745ebac4cb984ce78692ad17c80f5f28077943bf0dad5ce8201b7731943",
+              "exit_code": 6,
+              "wall_seconds": 152.8667770633474,
+              "peak_rss_kib": 1259796,
+              "evaluations": 250000,
+              "stop": "max-evaluations",
+              "tree_sha256": "dbf729c7b852507fffc50042c0a5e4c1edb0a100d99f822e8582c9ce329ef632",
+              "search_trace_sha256": "5fb88b8ae6a51ea84125b2dd987ab0b4c711b974b99b868b2c73c0aa37ba2f4f",
+              "topology_candidates": 206339
+            },
+            {
+              "trace_content": "4575bd489f04c5ae029bca4df19a224cb390fdc0acd7a1d6dd5f0eabc95fccde",
+              "arm": "phaseavx",
+              "binary_sha256": "b655f629abe556b818dd41dfe0a6ee4bd8e759e3f133f91d9905ef9efa731c34",
+              "exit_code": 6,
+              "wall_seconds": 126.52191755408421,
+              "peak_rss_kib": 1259608,
+              "evaluations": 250000,
+              "stop": "max-evaluations",
+              "tree_sha256": "dbf729c7b852507fffc50042c0a5e4c1edb0a100d99f822e8582c9ce329ef632",
+              "search_trace_sha256": "5fb88b8ae6a51ea84125b2dd987ab0b4c711b974b99b868b2c73c0aa37ba2f4f",
+              "topology_candidates": 206339
+            }
+          ]
+        },
+        {
+          "job": "133936719",
+          "cpu": "AMD EPYC 9654 96-Core Processor",
+          "cores": [
+            2
+          ],
+          "host": "node-bc30b",
+          "model": "LG+R4",
+          "order": [
+            "phaseavx",
+            "modelphase"
+          ],
+          "archive_sha256": "760abfad8b75516a9109bcc6302bae545adfc9701c39b9fc560273d2003e4bf2",
+          "matches": [
+            "scores",
+            "evaluations",
+            "stop",
+            "tree_sha256",
+            "trace_content",
+            "model",
+            "substitution_Q",
+            "topology_candidates"
+          ],
+          "wall_speedup": 1.1572066805982275,
+          "incumbent": {
+            "feasible": true,
+            "log_sequence": -77954.10409158023,
+            "log_reconciliation": -2834.089839595054,
+            "log_ascertainment_correction": 0.16818372582862312,
+            "log_parameter_prior": 0,
+            "objective_value": -80788.19393117528,
+            "objective_kind": "joint_tree_ml"
+          },
+          "outputs": [
+            {
+              "trace_content": "4575bd489f04c5ae029bca4df19a224cb390fdc0acd7a1d6dd5f0eabc95fccde",
+              "arm": "modelphase",
+              "binary_sha256": "9e7af745ebac4cb984ce78692ad17c80f5f28077943bf0dad5ce8201b7731943",
+              "exit_code": 6,
+              "wall_seconds": 156.16588856186718,
+              "peak_rss_kib": 1259608,
+              "evaluations": 250000,
+              "stop": "max-evaluations",
+              "tree_sha256": "dbf729c7b852507fffc50042c0a5e4c1edb0a100d99f822e8582c9ce329ef632",
+              "search_trace_sha256": "5fb88b8ae6a51ea84125b2dd987ab0b4c711b974b99b868b2c73c0aa37ba2f4f",
+              "topology_candidates": 206339
+            },
+            {
+              "trace_content": "4575bd489f04c5ae029bca4df19a224cb390fdc0acd7a1d6dd5f0eabc95fccde",
+              "arm": "phaseavx",
+              "binary_sha256": "b655f629abe556b818dd41dfe0a6ee4bd8e759e3f133f91d9905ef9efa731c34",
+              "exit_code": 6,
+              "wall_seconds": 134.95073194801807,
+              "peak_rss_kib": 1259644,
+              "evaluations": 250000,
+              "stop": "max-evaluations",
+              "tree_sha256": "dbf729c7b852507fffc50042c0a5e4c1edb0a100d99f822e8582c9ce329ef632",
+              "search_trace_sha256": "5fb88b8ae6a51ea84125b2dd987ab0b4c711b974b99b868b2c73c0aa37ba2f4f",
+              "topology_candidates": 206339
+            }
+          ]
+        },
+        {
+          "job": "133936719",
+          "cpu": "AMD EPYC 9654 96-Core Processor",
+          "cores": [
+            4
+          ],
+          "host": "node-0e153",
+          "model": "LG+R4",
+          "order": [
+            "modelphase",
+            "phaseavx"
+          ],
+          "archive_sha256": "00264067ecc249f4e6e3d1f773ba0baef460ab1fc7eb5637fa9d3041d6e08eca",
+          "matches": [
+            "scores",
+            "evaluations",
+            "stop",
+            "tree_sha256",
+            "trace_content",
+            "model",
+            "substitution_Q",
+            "topology_candidates"
+          ],
+          "wall_speedup": 1.1835316475709774,
+          "incumbent": {
+            "feasible": true,
+            "log_sequence": -77954.10409158023,
+            "log_reconciliation": -2834.089839595054,
+            "log_ascertainment_correction": 0.16818372582862312,
+            "log_parameter_prior": 0,
+            "objective_value": -80788.19393117528,
+            "objective_kind": "joint_tree_ml"
+          },
+          "outputs": [
+            {
+              "trace_content": "4575bd489f04c5ae029bca4df19a224cb390fdc0acd7a1d6dd5f0eabc95fccde",
+              "arm": "modelphase",
+              "binary_sha256": "9e7af745ebac4cb984ce78692ad17c80f5f28077943bf0dad5ce8201b7731943",
+              "exit_code": 6,
+              "wall_seconds": 184.38381462031975,
+              "peak_rss_kib": 1259612,
+              "evaluations": 250000,
+              "stop": "max-evaluations",
+              "tree_sha256": "dbf729c7b852507fffc50042c0a5e4c1edb0a100d99f822e8582c9ce329ef632",
+              "search_trace_sha256": "5fb88b8ae6a51ea84125b2dd987ab0b4c711b974b99b868b2c73c0aa37ba2f4f",
+              "topology_candidates": 206339
+            },
+            {
+              "trace_content": "4575bd489f04c5ae029bca4df19a224cb390fdc0acd7a1d6dd5f0eabc95fccde",
+              "arm": "phaseavx",
+              "binary_sha256": "b655f629abe556b818dd41dfe0a6ee4bd8e759e3f133f91d9905ef9efa731c34",
+              "exit_code": 6,
+              "wall_seconds": 155.79119916120544,
+              "peak_rss_kib": 1259692,
+              "evaluations": 250000,
+              "stop": "max-evaluations",
+              "tree_sha256": "dbf729c7b852507fffc50042c0a5e4c1edb0a100d99f822e8582c9ce329ef632",
+              "search_trace_sha256": "5fb88b8ae6a51ea84125b2dd987ab0b4c711b974b99b868b2c73c0aa37ba2f4f",
+              "topology_candidates": 206339
+            }
+          ]
+        }
+      ],
+      "command": [
+        {
+          "arm": "modelphase",
+          "binary_sha256": "9e7af745ebac4cb984ce78692ad17c80f5f28077943bf0dad5ce8201b7731943",
+          "runtime_seconds": 119.23067436879501,
+          "peak_rss_kib": 850424,
+          "user_seconds": 117.006316,
+          "system_seconds": 1.117752,
+          "exit_code": 6,
+          "command": [
+            "/work/tmp/133936719.1.ljobs.q/sprint.1iPSLA/runtime/modelphase/bin/aioi",
+            "infer",
+            "--alignment",
+            "input/dna.fa",
+            "--gene-tree",
+            "input/dna.start.nwk",
+            "--species-tree",
+            "input/species.nwk",
+            "--mapping",
+            "input/mapping.tsv",
+            "--datatype",
+            "dna",
+            "--model",
+            "GTR+R4",
+            "--reconciliation",
+            "DTL",
+            "--root-search",
+            "all",
+            "--root-support",
+            "off",
+            "--threads",
+            "1",
+            "--max-rounds",
+            "100000000",
+            "--max-evaluations",
+            "250000",
+            "--progress-log",
+            "/work/tmp/133936719.1.ljobs.q/sprint.1iPSLA/result/modelphase/progress.jsonl",
+            "--progress-interval",
+            "15",
+            "--profile-timing",
+            "/work/tmp/133936719.1.ljobs.q/sprint.1iPSLA/result/modelphase/profile.json",
+            "--prefix",
+            "/work/tmp/133936719.1.ljobs.q/sprint.1iPSLA/result/modelphase/fit"
+          ]
+        },
+        {
+          "arm": "phaseavx",
+          "binary_sha256": "b655f629abe556b818dd41dfe0a6ee4bd8e759e3f133f91d9905ef9efa731c34",
+          "runtime_seconds": 111.5315440511331,
+          "peak_rss_kib": 850300,
+          "user_seconds": 109.514547,
+          "system_seconds": 1.094757,
+          "exit_code": 6,
+          "command": [
+            "/work/tmp/133936719.1.ljobs.q/sprint.1iPSLA/runtime/phaseavx/bin/aioi",
+            "infer",
+            "--alignment",
+            "input/dna.fa",
+            "--gene-tree",
+            "input/dna.start.nwk",
+            "--species-tree",
+            "input/species.nwk",
+            "--mapping",
+            "input/mapping.tsv",
+            "--datatype",
+            "dna",
+            "--model",
+            "GTR+R4",
+            "--reconciliation",
+            "DTL",
+            "--root-search",
+            "all",
+            "--root-support",
+            "off",
+            "--threads",
+            "1",
+            "--max-rounds",
+            "100000000",
+            "--max-evaluations",
+            "250000",
+            "--progress-log",
+            "/work/tmp/133936719.1.ljobs.q/sprint.1iPSLA/result/phaseavx/progress.jsonl",
+            "--progress-interval",
+            "15",
+            "--profile-timing",
+            "/work/tmp/133936719.1.ljobs.q/sprint.1iPSLA/result/phaseavx/profile.json",
+            "--prefix",
+            "/work/tmp/133936719.1.ljobs.q/sprint.1iPSLA/result/phaseavx/fit"
+          ]
+        }
+      ]
+    },
+    "phaseavx-local": {
+      "pairs": [
+        {
+          "job": "133936720",
+          "cpu": "AMD EPYC 9654 96-Core Processor",
+          "cores": [
+            6
+          ],
+          "host": "node-0e153",
+          "model": "GTR+R4",
+          "order": [
+            "modelphase",
+            "phaseavx"
+          ],
+          "archive_sha256": "e05a51002f1697d6083c87668d8e6e35f042f6cad88f4f59cfa63b706ef5a446",
+          "matches": [
+            "scores",
+            "evaluations",
+            "stop",
+            "tree_sha256",
+            "trace_content",
+            "model",
+            "substitution_Q",
+            "topology_candidates"
+          ],
+          "wall_speedup": 0.9835373475265304,
+          "incumbent": {
+            "feasible": true,
+            "log_sequence": -151931.7157881555,
+            "log_reconciliation": -2793.2764226720446,
+            "log_ascertainment_correction": 0.16818372582862312,
+            "log_parameter_prior": 0,
+            "objective_value": -154724.99221082754,
+            "objective_kind": "joint_tree_ml"
+          },
+          "outputs": [
+            {
+              "trace_content": "257aeeab72bb77d5c52f8781ee9cd44035a3ada13f71e08855d4ea7c529480de",
+              "arm": "modelphase",
+              "binary_sha256": "9e7af745ebac4cb984ce78692ad17c80f5f28077943bf0dad5ce8201b7731943",
+              "exit_code": 6,
+              "wall_seconds": 141.30709389783442,
+              "peak_rss_kib": 870792,
+              "evaluations": 250000,
+              "stop": "max-evaluations",
+              "tree_sha256": "10ee4faf349442efe790202bb8e506185226ac2c01e797b062ab471c1ebbc6e3",
+              "search_trace_sha256": "c42e48d9b5f17955dde433017e9e60e4cff16dd4865b8422ef2033a7bb878fe1",
+              "topology_candidates": 26827
+            },
+            {
+              "trace_content": "257aeeab72bb77d5c52f8781ee9cd44035a3ada13f71e08855d4ea7c529480de",
+              "arm": "phaseavx",
+              "binary_sha256": "b655f629abe556b818dd41dfe0a6ee4bd8e759e3f133f91d9905ef9efa731c34",
+              "exit_code": 6,
+              "wall_seconds": 143.6723213950172,
+              "peak_rss_kib": 870740,
+              "evaluations": 250000,
+              "stop": "max-evaluations",
+              "tree_sha256": "10ee4faf349442efe790202bb8e506185226ac2c01e797b062ab471c1ebbc6e3",
+              "search_trace_sha256": "c42e48d9b5f17955dde433017e9e60e4cff16dd4865b8422ef2033a7bb878fe1",
+              "topology_candidates": 26827
+            }
+          ]
+        },
+        {
+          "job": "133936720",
+          "cpu": "AMD EPYC 9654 96-Core Processor",
+          "cores": [
+            1
+          ],
+          "host": "node-e1ac5",
+          "model": "GTR+R4",
+          "order": [
+            "phaseavx",
+            "modelphase"
+          ],
+          "archive_sha256": "e5b5ec6cc253ba4ce37f3b9268059502c2e6890b6a5771c8098cd3bbe663941a",
+          "matches": [
+            "scores",
+            "evaluations",
+            "stop",
+            "tree_sha256",
+            "trace_content",
+            "model",
+            "substitution_Q",
+            "topology_candidates"
+          ],
+          "wall_speedup": 1.0745815815988855,
+          "incumbent": {
+            "feasible": true,
+            "log_sequence": -151931.7157881555,
+            "log_reconciliation": -2793.2764226720446,
+            "log_ascertainment_correction": 0.16818372582862312,
+            "log_parameter_prior": 0,
+            "objective_value": -154724.99221082754,
+            "objective_kind": "joint_tree_ml"
+          },
+          "outputs": [
+            {
+              "trace_content": "257aeeab72bb77d5c52f8781ee9cd44035a3ada13f71e08855d4ea7c529480de",
+              "arm": "modelphase",
+              "binary_sha256": "9e7af745ebac4cb984ce78692ad17c80f5f28077943bf0dad5ce8201b7731943",
+              "exit_code": 6,
+              "wall_seconds": 147.71535453386605,
+              "peak_rss_kib": 870996,
+              "evaluations": 250000,
+              "stop": "max-evaluations",
+              "tree_sha256": "10ee4faf349442efe790202bb8e506185226ac2c01e797b062ab471c1ebbc6e3",
+              "search_trace_sha256": "c42e48d9b5f17955dde433017e9e60e4cff16dd4865b8422ef2033a7bb878fe1",
+              "topology_candidates": 26827
+            },
+            {
+              "trace_content": "257aeeab72bb77d5c52f8781ee9cd44035a3ada13f71e08855d4ea7c529480de",
+              "arm": "phaseavx",
+              "binary_sha256": "b655f629abe556b818dd41dfe0a6ee4bd8e759e3f133f91d9905ef9efa731c34",
+              "exit_code": 6,
+              "wall_seconds": 137.46313640894368,
+              "peak_rss_kib": 870996,
+              "evaluations": 250000,
+              "stop": "max-evaluations",
+              "tree_sha256": "10ee4faf349442efe790202bb8e506185226ac2c01e797b062ab471c1ebbc6e3",
+              "search_trace_sha256": "c42e48d9b5f17955dde433017e9e60e4cff16dd4865b8422ef2033a7bb878fe1",
+              "topology_candidates": 26827
+            }
+          ]
+        },
+        {
+          "job": "133936720",
+          "cpu": "AMD EPYC 9654 96-Core Processor",
+          "cores": [
+            2
+          ],
+          "host": "node-08c0c",
+          "model": "GTR+R4",
+          "order": [
+            "modelphase",
+            "phaseavx"
+          ],
+          "archive_sha256": "afe73ada7bd6d4e9c38cdd0662ab072266381a34a070c24e5e414f2d80c0d26f",
+          "matches": [
+            "scores",
+            "evaluations",
+            "stop",
+            "tree_sha256",
+            "trace_content",
+            "model",
+            "substitution_Q",
+            "topology_candidates"
+          ],
+          "wall_speedup": 1.1030313284483624,
+          "incumbent": {
+            "feasible": true,
+            "log_sequence": -151931.7157881555,
+            "log_reconciliation": -2793.2764226720446,
+            "log_ascertainment_correction": 0.16818372582862312,
+            "log_parameter_prior": 0,
+            "objective_value": -154724.99221082754,
+            "objective_kind": "joint_tree_ml"
+          },
+          "outputs": [
+            {
+              "trace_content": "257aeeab72bb77d5c52f8781ee9cd44035a3ada13f71e08855d4ea7c529480de",
+              "arm": "modelphase",
+              "binary_sha256": "9e7af745ebac4cb984ce78692ad17c80f5f28077943bf0dad5ce8201b7731943",
+              "exit_code": 6,
+              "wall_seconds": 148.48216470703483,
+              "peak_rss_kib": 871008,
+              "evaluations": 250000,
+              "stop": "max-evaluations",
+              "tree_sha256": "10ee4faf349442efe790202bb8e506185226ac2c01e797b062ab471c1ebbc6e3",
+              "search_trace_sha256": "c42e48d9b5f17955dde433017e9e60e4cff16dd4865b8422ef2033a7bb878fe1",
+              "topology_candidates": 26827
+            },
+            {
+              "trace_content": "257aeeab72bb77d5c52f8781ee9cd44035a3ada13f71e08855d4ea7c529480de",
+              "arm": "phaseavx",
+              "binary_sha256": "b655f629abe556b818dd41dfe0a6ee4bd8e759e3f133f91d9905ef9efa731c34",
+              "exit_code": 6,
+              "wall_seconds": 134.61282637901604,
+              "peak_rss_kib": 870804,
+              "evaluations": 250000,
+              "stop": "max-evaluations",
+              "tree_sha256": "10ee4faf349442efe790202bb8e506185226ac2c01e797b062ab471c1ebbc6e3",
+              "search_trace_sha256": "c42e48d9b5f17955dde433017e9e60e4cff16dd4865b8422ef2033a7bb878fe1",
+              "topology_candidates": 26827
+            }
+          ]
+        },
+        {
+          "job": "133936720",
+          "cpu": "AMD EPYC 9654 96-Core Processor",
+          "cores": [
+            8
+          ],
+          "host": "node-08c0c",
+          "model": "LG+R4",
+          "order": [
+            "modelphase",
+            "phaseavx"
+          ],
+          "archive_sha256": "22b1fa3b21c964de4dc85f8cdfe9b6919ce62c80c9bcffefc871ad13c1a6d722",
+          "matches": [
+            "scores",
+            "evaluations",
+            "stop",
+            "tree_sha256",
+            "trace_content",
+            "model",
+            "substitution_Q",
+            "topology_candidates"
+          ],
+          "wall_speedup": 1.0917837226138385,
+          "incumbent": {
+            "feasible": true,
+            "log_sequence": -77960.54989818798,
+            "log_reconciliation": -2809.7898953292724,
+            "log_ascertainment_correction": 0.16818372582862312,
+            "log_parameter_prior": 0,
+            "objective_value": -80770.33979351725,
+            "objective_kind": "joint_tree_ml"
+          },
+          "outputs": [
+            {
+              "trace_content": "360f6ad50af3f7096fa08e86d6866f70dd20410c4a3da4293e1191964b4cc5b1",
+              "arm": "modelphase",
+              "binary_sha256": "9e7af745ebac4cb984ce78692ad17c80f5f28077943bf0dad5ce8201b7731943",
+              "exit_code": 6,
+              "wall_seconds": 250.99630617396906,
+              "peak_rss_kib": 1281620,
+              "evaluations": 250000,
+              "stop": "max-evaluations",
+              "tree_sha256": "bea5f7b6b71fbf295d21010ab0938af9dac39129cbca3627392c7948413a0e32",
+              "search_trace_sha256": "66ca4189bf9aa954439a6f3d9d8e0f59f0d5dbfb764f4420f59684a29ce2d17c",
+              "topology_candidates": 28378
+            },
+            {
+              "trace_content": "360f6ad50af3f7096fa08e86d6866f70dd20410c4a3da4293e1191964b4cc5b1",
+              "arm": "phaseavx",
+              "binary_sha256": "b655f629abe556b818dd41dfe0a6ee4bd8e759e3f133f91d9905ef9efa731c34",
+              "exit_code": 6,
+              "wall_seconds": 229.8956294870004,
+              "peak_rss_kib": 1281948,
+              "evaluations": 250000,
+              "stop": "max-evaluations",
+              "tree_sha256": "bea5f7b6b71fbf295d21010ab0938af9dac39129cbca3627392c7948413a0e32",
+              "search_trace_sha256": "66ca4189bf9aa954439a6f3d9d8e0f59f0d5dbfb764f4420f59684a29ce2d17c",
+              "topology_candidates": 28378
+            }
+          ]
+        },
+        {
+          "job": "133936720",
+          "cpu": "AMD EPYC 9654 96-Core Processor",
+          "cores": [
+            27
+          ],
+          "host": "node-08c0c",
+          "model": "LG+R4",
+          "order": [
+            "phaseavx",
+            "modelphase"
+          ],
+          "archive_sha256": "5ea433de312ba820663bcb82253cfd8f26540fcee2996f2e76c46d846c291f4a",
+          "matches": [
+            "scores",
+            "evaluations",
+            "stop",
+            "tree_sha256",
+            "trace_content",
+            "model",
+            "substitution_Q",
+            "topology_candidates"
+          ],
+          "wall_speedup": 1.0307426819364207,
+          "incumbent": {
+            "feasible": true,
+            "log_sequence": -77960.54989818798,
+            "log_reconciliation": -2809.7898953292724,
+            "log_ascertainment_correction": 0.16818372582862312,
+            "log_parameter_prior": 0,
+            "objective_value": -80770.33979351725,
+            "objective_kind": "joint_tree_ml"
+          },
+          "outputs": [
+            {
+              "trace_content": "360f6ad50af3f7096fa08e86d6866f70dd20410c4a3da4293e1191964b4cc5b1",
+              "arm": "modelphase",
+              "binary_sha256": "9e7af745ebac4cb984ce78692ad17c80f5f28077943bf0dad5ce8201b7731943",
+              "exit_code": 6,
+              "wall_seconds": 216.5892194742337,
+              "peak_rss_kib": 1281808,
+              "evaluations": 250000,
+              "stop": "max-evaluations",
+              "tree_sha256": "bea5f7b6b71fbf295d21010ab0938af9dac39129cbca3627392c7948413a0e32",
+              "search_trace_sha256": "66ca4189bf9aa954439a6f3d9d8e0f59f0d5dbfb764f4420f59684a29ce2d17c",
+              "topology_candidates": 28378
+            },
+            {
+              "trace_content": "360f6ad50af3f7096fa08e86d6866f70dd20410c4a3da4293e1191964b4cc5b1",
+              "arm": "phaseavx",
+              "binary_sha256": "b655f629abe556b818dd41dfe0a6ee4bd8e759e3f133f91d9905ef9efa731c34",
+              "exit_code": 6,
+              "wall_seconds": 210.12928179837763,
+              "peak_rss_kib": 1281824,
+              "evaluations": 250000,
+              "stop": "max-evaluations",
+              "tree_sha256": "bea5f7b6b71fbf295d21010ab0938af9dac39129cbca3627392c7948413a0e32",
+              "search_trace_sha256": "66ca4189bf9aa954439a6f3d9d8e0f59f0d5dbfb764f4420f59684a29ce2d17c",
+              "topology_candidates": 28378
+            }
+          ]
+        },
+        {
+          "job": "133936720",
+          "cpu": "AMD EPYC 9654 96-Core Processor",
+          "cores": [
+            3
+          ],
+          "host": "node-09ae2",
+          "model": "LG+R4",
+          "order": [
+            "modelphase",
+            "phaseavx"
+          ],
+          "archive_sha256": "4c8745d0377b94155f001aa284fad0c94191db869a91d63408583b70ae03a631",
+          "matches": [
+            "scores",
+            "evaluations",
+            "stop",
+            "tree_sha256",
+            "trace_content",
+            "model",
+            "substitution_Q",
+            "topology_candidates"
+          ],
+          "wall_speedup": 1.1822836498909786,
+          "incumbent": {
+            "feasible": true,
+            "log_sequence": -77960.54989818798,
+            "log_reconciliation": -2809.7898953292724,
+            "log_ascertainment_correction": 0.16818372582862312,
+            "log_parameter_prior": 0,
+            "objective_value": -80770.33979351725,
+            "objective_kind": "joint_tree_ml"
+          },
+          "outputs": [
+            {
+              "trace_content": "360f6ad50af3f7096fa08e86d6866f70dd20410c4a3da4293e1191964b4cc5b1",
+              "arm": "modelphase",
+              "binary_sha256": "9e7af745ebac4cb984ce78692ad17c80f5f28077943bf0dad5ce8201b7731943",
+              "exit_code": 6,
+              "wall_seconds": 291.2430893667042,
+              "peak_rss_kib": 1281792,
+              "evaluations": 250000,
+              "stop": "max-evaluations",
+              "tree_sha256": "bea5f7b6b71fbf295d21010ab0938af9dac39129cbca3627392c7948413a0e32",
+              "search_trace_sha256": "66ca4189bf9aa954439a6f3d9d8e0f59f0d5dbfb764f4420f59684a29ce2d17c",
+              "topology_candidates": 28378
+            },
+            {
+              "trace_content": "360f6ad50af3f7096fa08e86d6866f70dd20410c4a3da4293e1191964b4cc5b1",
+              "arm": "phaseavx",
+              "binary_sha256": "b655f629abe556b818dd41dfe0a6ee4bd8e759e3f133f91d9905ef9efa731c34",
+              "exit_code": 6,
+              "wall_seconds": 246.33943757368252,
+              "peak_rss_kib": 1281688,
+              "evaluations": 250000,
+              "stop": "max-evaluations",
+              "tree_sha256": "bea5f7b6b71fbf295d21010ab0938af9dac39129cbca3627392c7948413a0e32",
+              "search_trace_sha256": "66ca4189bf9aa954439a6f3d9d8e0f59f0d5dbfb764f4420f59684a29ce2d17c",
+              "topology_candidates": 28378
+            }
+          ]
+        }
+      ],
+      "command": [
+        {
+          "arm": "modelphase",
+          "binary_sha256": "9e7af745ebac4cb984ce78692ad17c80f5f28077943bf0dad5ce8201b7731943",
+          "runtime_seconds": 141.30709389783442,
+          "peak_rss_kib": 870792,
+          "user_seconds": 138.556796,
+          "system_seconds": 1.396819,
+          "exit_code": 6,
+          "command": [
+            "/work/tmp/133936720.1.ljobs.q/sprint.RBy6LB/runtime/modelphase/bin/aioi",
+            "infer",
+            "--alignment",
+            "input/dna.fa",
+            "--gene-tree",
+            "input/dna.start.nwk",
+            "--species-tree",
+            "input/species.nwk",
+            "--mapping",
+            "input/mapping.tsv",
+            "--datatype",
+            "dna",
+            "--model",
+            "GTR+R4",
+            "--reconciliation",
+            "DTL",
+            "--root-search",
+            "all",
+            "--root-support",
+            "off",
+            "--threads",
+            "1",
+            "--max-rounds",
+            "100000000",
+            "--max-evaluations",
+            "250000",
+            "--progress-log",
+            "/work/tmp/133936720.1.ljobs.q/sprint.RBy6LB/result/modelphase/progress.jsonl",
+            "--progress-interval",
+            "15",
+            "--profile-timing",
+            "/work/tmp/133936720.1.ljobs.q/sprint.RBy6LB/result/modelphase/profile.json",
+            "--prefix",
+            "/work/tmp/133936720.1.ljobs.q/sprint.RBy6LB/result/modelphase/fit",
+            "--spr-staging",
+            "radius4-then-full",
+            "--sequence-seed",
+            "screened"
+          ]
+        },
+        {
+          "arm": "phaseavx",
+          "binary_sha256": "b655f629abe556b818dd41dfe0a6ee4bd8e759e3f133f91d9905ef9efa731c34",
+          "runtime_seconds": 143.6723213950172,
+          "peak_rss_kib": 870740,
+          "user_seconds": 140.835373,
+          "system_seconds": 1.462025,
+          "exit_code": 6,
+          "command": [
+            "/work/tmp/133936720.1.ljobs.q/sprint.RBy6LB/runtime/phaseavx/bin/aioi",
+            "infer",
+            "--alignment",
+            "input/dna.fa",
+            "--gene-tree",
+            "input/dna.start.nwk",
+            "--species-tree",
+            "input/species.nwk",
+            "--mapping",
+            "input/mapping.tsv",
+            "--datatype",
+            "dna",
+            "--model",
+            "GTR+R4",
+            "--reconciliation",
+            "DTL",
+            "--root-search",
+            "all",
+            "--root-support",
+            "off",
+            "--threads",
+            "1",
+            "--max-rounds",
+            "100000000",
+            "--max-evaluations",
+            "250000",
+            "--progress-log",
+            "/work/tmp/133936720.1.ljobs.q/sprint.RBy6LB/result/phaseavx/progress.jsonl",
+            "--progress-interval",
+            "15",
+            "--profile-timing",
+            "/work/tmp/133936720.1.ljobs.q/sprint.RBy6LB/result/phaseavx/profile.json",
+            "--prefix",
+            "/work/tmp/133936720.1.ljobs.q/sprint.RBy6LB/result/phaseavx/fit",
+            "--spr-staging",
+            "radius4-then-full",
+            "--sequence-seed",
+            "screened"
+          ]
+        }
+      ]
+    },
+    "phaseavx-delivery": {
+      "pairs": [
+        {
+          "job": "133936722",
+          "cpu": "AMD EPYC 9654 96-Core Processor",
+          "cores": [
+            1
+          ],
+          "host": "node-b85d3",
+          "model": "GTR+R4",
+          "order": [
+            "pushed",
+            "phaseavx"
+          ],
+          "archive_sha256": "c9c00422779bc5f1a1e266e78a643567b29ac6e4df234fe90ae6887f83e1d4e5",
+          "matches": [
+            "scores",
+            "evaluations",
+            "stop",
+            "tree_sha256",
+            "trace_content",
+            "model",
+            "substitution_Q",
+            "topology_candidates"
+          ],
+          "wall_speedup": 4.179073855119162,
+          "incumbent": {
+            "feasible": true,
+            "log_sequence": -151926.54279400603,
+            "log_reconciliation": -2811.893382216244,
+            "log_ascertainment_correction": 0.16818372582862312,
+            "log_parameter_prior": 0,
+            "objective_value": -154738.43617622228,
+            "objective_kind": "joint_tree_ml"
+          },
+          "outputs": [
+            {
+              "trace_content": "54ee5f643113bb54409db0ca6a8461b009b46158bdebced2b21c854f48f37442",
+              "arm": "pushed",
+              "binary_sha256": "9556746a17980ead4f221fd216d0114f97ae6cefcad825768e73740e4d3fc1bf",
+              "exit_code": 6,
+              "wall_seconds": 403.7795386300422,
+              "peak_rss_kib": 813972,
+              "evaluations": 250000,
+              "stop": "max-evaluations",
+              "tree_sha256": "b9746b48985f0ffe238eece6234bb5732e4cffe8bed7d68f6dce9c902afe55bb",
+              "search_trace_sha256": "535f8376787053d4846af20ccb5979efa250a45a31beaf7ab49afa14851fc64c",
+              "topology_candidates": 194041
+            },
+            {
+              "trace_content": "54ee5f643113bb54409db0ca6a8461b009b46158bdebced2b21c854f48f37442",
+              "arm": "phaseavx",
+              "binary_sha256": "b655f629abe556b818dd41dfe0a6ee4bd8e759e3f133f91d9905ef9efa731c34",
+              "exit_code": 6,
+              "wall_seconds": 96.61938329599798,
+              "peak_rss_kib": 850432,
+              "evaluations": 250000,
+              "stop": "max-evaluations",
+              "tree_sha256": "b9746b48985f0ffe238eece6234bb5732e4cffe8bed7d68f6dce9c902afe55bb",
+              "search_trace_sha256": "535f8376787053d4846af20ccb5979efa250a45a31beaf7ab49afa14851fc64c",
+              "topology_candidates": 194041
+            }
+          ]
+        },
+        {
+          "job": "133936722",
+          "cpu": "AMD EPYC 9654 96-Core Processor",
+          "cores": [
+            8
+          ],
+          "host": "node-b85d3",
+          "model": "GTR+R4",
+          "order": [
+            "phaseavx",
+            "pushed"
+          ],
+          "archive_sha256": "f90a654ee604cab85c0d6621596bf203b4e883267b9a963a1749f9286dcc4562",
+          "matches": [
+            "scores",
+            "evaluations",
+            "stop",
+            "tree_sha256",
+            "trace_content",
+            "model",
+            "substitution_Q",
+            "topology_candidates"
+          ],
+          "wall_speedup": 3.9155625705933548,
+          "incumbent": {
+            "feasible": true,
+            "log_sequence": -151926.54279400603,
+            "log_reconciliation": -2811.893382216244,
+            "log_ascertainment_correction": 0.16818372582862312,
+            "log_parameter_prior": 0,
+            "objective_value": -154738.43617622228,
+            "objective_kind": "joint_tree_ml"
+          },
+          "outputs": [
+            {
+              "trace_content": "54ee5f643113bb54409db0ca6a8461b009b46158bdebced2b21c854f48f37442",
+              "arm": "pushed",
+              "binary_sha256": "9556746a17980ead4f221fd216d0114f97ae6cefcad825768e73740e4d3fc1bf",
+              "exit_code": 6,
+              "wall_seconds": 350.86219673696905,
+              "peak_rss_kib": 813968,
+              "evaluations": 250000,
+              "stop": "max-evaluations",
+              "tree_sha256": "b9746b48985f0ffe238eece6234bb5732e4cffe8bed7d68f6dce9c902afe55bb",
+              "search_trace_sha256": "535f8376787053d4846af20ccb5979efa250a45a31beaf7ab49afa14851fc64c",
+              "topology_candidates": 194041
+            },
+            {
+              "trace_content": "54ee5f643113bb54409db0ca6a8461b009b46158bdebced2b21c854f48f37442",
+              "arm": "phaseavx",
+              "binary_sha256": "b655f629abe556b818dd41dfe0a6ee4bd8e759e3f133f91d9905ef9efa731c34",
+              "exit_code": 6,
+              "wall_seconds": 89.6070974250324,
+              "peak_rss_kib": 850176,
+              "evaluations": 250000,
+              "stop": "max-evaluations",
+              "tree_sha256": "b9746b48985f0ffe238eece6234bb5732e4cffe8bed7d68f6dce9c902afe55bb",
+              "search_trace_sha256": "535f8376787053d4846af20ccb5979efa250a45a31beaf7ab49afa14851fc64c",
+              "topology_candidates": 194041
+            }
+          ]
+        },
+        {
+          "job": "133936722",
+          "cpu": "AMD EPYC 9654 96-Core Processor",
+          "cores": [
+            7
+          ],
+          "host": "node-09ae2",
+          "model": "GTR+R4",
+          "order": [
+            "pushed",
+            "phaseavx"
+          ],
+          "archive_sha256": "5fe8a517a03c8714f89fb9e8dca1d3dc74330af4f535d93057eb1e73c5635459",
+          "matches": [
+            "scores",
+            "evaluations",
+            "stop",
+            "tree_sha256",
+            "trace_content",
+            "model",
+            "substitution_Q",
+            "topology_candidates"
+          ],
+          "wall_speedup": 4.186344196009826,
+          "incumbent": {
+            "feasible": true,
+            "log_sequence": -151926.54279400603,
+            "log_reconciliation": -2811.893382216244,
+            "log_ascertainment_correction": 0.16818372582862312,
+            "log_parameter_prior": 0,
+            "objective_value": -154738.43617622228,
+            "objective_kind": "joint_tree_ml"
+          },
+          "outputs": [
+            {
+              "trace_content": "54ee5f643113bb54409db0ca6a8461b009b46158bdebced2b21c854f48f37442",
+              "arm": "pushed",
+              "binary_sha256": "9556746a17980ead4f221fd216d0114f97ae6cefcad825768e73740e4d3fc1bf",
+              "exit_code": 6,
+              "wall_seconds": 420.2515736874193,
+              "peak_rss_kib": 814076,
+              "evaluations": 250000,
+              "stop": "max-evaluations",
+              "tree_sha256": "b9746b48985f0ffe238eece6234bb5732e4cffe8bed7d68f6dce9c902afe55bb",
+              "search_trace_sha256": "535f8376787053d4846af20ccb5979efa250a45a31beaf7ab49afa14851fc64c",
+              "topology_candidates": 194041
+            },
+            {
+              "trace_content": "54ee5f643113bb54409db0ca6a8461b009b46158bdebced2b21c854f48f37442",
+              "arm": "phaseavx",
+              "binary_sha256": "b655f629abe556b818dd41dfe0a6ee4bd8e759e3f133f91d9905ef9efa731c34",
+              "exit_code": 6,
+              "wall_seconds": 100.38629267225042,
+              "peak_rss_kib": 850400,
+              "evaluations": 250000,
+              "stop": "max-evaluations",
+              "tree_sha256": "b9746b48985f0ffe238eece6234bb5732e4cffe8bed7d68f6dce9c902afe55bb",
+              "search_trace_sha256": "535f8376787053d4846af20ccb5979efa250a45a31beaf7ab49afa14851fc64c",
+              "topology_candidates": 194041
+            }
+          ]
+        },
+        {
+          "job": "133936722",
+          "cpu": "AMD EPYC 9654 96-Core Processor",
+          "cores": [
+            10
+          ],
+          "host": "node-09ae2",
+          "model": "LG+R4",
+          "order": [
+            "pushed",
+            "phaseavx"
+          ],
+          "archive_sha256": "bef814a4d923142d9fbb79893ad3fce6ec0482421574b11428e894b4823521dc",
+          "matches": [
+            "scores",
+            "evaluations",
+            "stop",
+            "tree_sha256",
+            "trace_content",
+            "model",
+            "substitution_Q",
+            "topology_candidates"
+          ],
+          "wall_speedup": 7.287133024222873,
+          "incumbent": {
+            "feasible": true,
+            "log_sequence": -77954.10409158023,
+            "log_reconciliation": -2834.089839595054,
+            "log_ascertainment_correction": 0.16818372582862312,
+            "log_parameter_prior": 0,
+            "objective_value": -80788.19393117528,
+            "objective_kind": "joint_tree_ml"
+          },
+          "outputs": [
+            {
+              "trace_content": "4575bd489f04c5ae029bca4df19a224cb390fdc0acd7a1d6dd5f0eabc95fccde",
+              "arm": "pushed",
+              "binary_sha256": "9556746a17980ead4f221fd216d0114f97ae6cefcad825768e73740e4d3fc1bf",
+              "exit_code": 6,
+              "wall_seconds": 910.6130401310511,
+              "peak_rss_kib": 1192708,
+              "evaluations": 250000,
+              "stop": "max-evaluations",
+              "tree_sha256": "dbf729c7b852507fffc50042c0a5e4c1edb0a100d99f822e8582c9ce329ef632",
+              "search_trace_sha256": "5fb88b8ae6a51ea84125b2dd987ab0b4c711b974b99b868b2c73c0aa37ba2f4f",
+              "topology_candidates": 206339
+            },
+            {
+              "trace_content": "4575bd489f04c5ae029bca4df19a224cb390fdc0acd7a1d6dd5f0eabc95fccde",
+              "arm": "phaseavx",
+              "binary_sha256": "b655f629abe556b818dd41dfe0a6ee4bd8e759e3f133f91d9905ef9efa731c34",
+              "exit_code": 6,
+              "wall_seconds": 124.96176989004016,
+              "peak_rss_kib": 1259552,
+              "evaluations": 250000,
+              "stop": "max-evaluations",
+              "tree_sha256": "dbf729c7b852507fffc50042c0a5e4c1edb0a100d99f822e8582c9ce329ef632",
+              "search_trace_sha256": "5fb88b8ae6a51ea84125b2dd987ab0b4c711b974b99b868b2c73c0aa37ba2f4f",
+              "topology_candidates": 206339
+            }
+          ]
+        },
+        {
+          "job": "133936722",
+          "cpu": "AMD EPYC 9654 96-Core Processor",
+          "cores": [
+            11
+          ],
+          "host": "node-09ae2",
+          "model": "LG+R4",
+          "order": [
+            "phaseavx",
+            "pushed"
+          ],
+          "archive_sha256": "1a336f4ed4be1d5ee89d9f690d3d4f3b3a415a883a0020c7d75f57cfc62a4a0f",
+          "matches": [
+            "scores",
+            "evaluations",
+            "stop",
+            "tree_sha256",
+            "trace_content",
+            "model",
+            "substitution_Q",
+            "topology_candidates"
+          ],
+          "wall_speedup": 5.672961530778752,
+          "incumbent": {
+            "feasible": true,
+            "log_sequence": -77954.10409158023,
+            "log_reconciliation": -2834.089839595054,
+            "log_ascertainment_correction": 0.16818372582862312,
+            "log_parameter_prior": 0,
+            "objective_value": -80788.19393117528,
+            "objective_kind": "joint_tree_ml"
+          },
+          "outputs": [
+            {
+              "trace_content": "4575bd489f04c5ae029bca4df19a224cb390fdc0acd7a1d6dd5f0eabc95fccde",
+              "arm": "pushed",
+              "binary_sha256": "9556746a17980ead4f221fd216d0114f97ae6cefcad825768e73740e4d3fc1bf",
+              "exit_code": 6,
+              "wall_seconds": 891.1212778100744,
+              "peak_rss_kib": 1192688,
+              "evaluations": 250000,
+              "stop": "max-evaluations",
+              "tree_sha256": "dbf729c7b852507fffc50042c0a5e4c1edb0a100d99f822e8582c9ce329ef632",
+              "search_trace_sha256": "5fb88b8ae6a51ea84125b2dd987ab0b4c711b974b99b868b2c73c0aa37ba2f4f",
+              "topology_candidates": 206339
+            },
+            {
+              "trace_content": "4575bd489f04c5ae029bca4df19a224cb390fdc0acd7a1d6dd5f0eabc95fccde",
+              "arm": "phaseavx",
+              "binary_sha256": "b655f629abe556b818dd41dfe0a6ee4bd8e759e3f133f91d9905ef9efa731c34",
+              "exit_code": 6,
+              "wall_seconds": 157.0822000070475,
+              "peak_rss_kib": 1259588,
+              "evaluations": 250000,
+              "stop": "max-evaluations",
+              "tree_sha256": "dbf729c7b852507fffc50042c0a5e4c1edb0a100d99f822e8582c9ce329ef632",
+              "search_trace_sha256": "5fb88b8ae6a51ea84125b2dd987ab0b4c711b974b99b868b2c73c0aa37ba2f4f",
+              "topology_candidates": 206339
+            }
+          ]
+        },
+        {
+          "job": "133936722",
+          "cpu": "AMD EPYC 9654 96-Core Processor",
+          "cores": [
+            7
+          ],
+          "host": "node-0e153",
+          "model": "LG+R4",
+          "order": [
+            "pushed",
+            "phaseavx"
+          ],
+          "archive_sha256": "835bdd95a8ae3c154af7ecb951ffb60200e612a86db12cf32c2b85768bf1d969",
+          "matches": [
+            "scores",
+            "evaluations",
+            "stop",
+            "tree_sha256",
+            "trace_content",
+            "model",
+            "substitution_Q",
+            "topology_candidates"
+          ],
+          "wall_speedup": 6.760419215103121,
+          "incumbent": {
+            "feasible": true,
+            "log_sequence": -77954.10409158023,
+            "log_reconciliation": -2834.089839595054,
+            "log_ascertainment_correction": 0.16818372582862312,
+            "log_parameter_prior": 0,
+            "objective_value": -80788.19393117528,
+            "objective_kind": "joint_tree_ml"
+          },
+          "outputs": [
+            {
+              "trace_content": "4575bd489f04c5ae029bca4df19a224cb390fdc0acd7a1d6dd5f0eabc95fccde",
+              "arm": "pushed",
+              "binary_sha256": "9556746a17980ead4f221fd216d0114f97ae6cefcad825768e73740e4d3fc1bf",
+              "exit_code": 6,
+              "wall_seconds": 935.6042580152862,
+              "peak_rss_kib": 1192788,
+              "evaluations": 250000,
+              "stop": "max-evaluations",
+              "tree_sha256": "dbf729c7b852507fffc50042c0a5e4c1edb0a100d99f822e8582c9ce329ef632",
+              "search_trace_sha256": "5fb88b8ae6a51ea84125b2dd987ab0b4c711b974b99b868b2c73c0aa37ba2f4f",
+              "topology_candidates": 206339
+            },
+            {
+              "trace_content": "4575bd489f04c5ae029bca4df19a224cb390fdc0acd7a1d6dd5f0eabc95fccde",
+              "arm": "phaseavx",
+              "binary_sha256": "b655f629abe556b818dd41dfe0a6ee4bd8e759e3f133f91d9905ef9efa731c34",
+              "exit_code": 6,
+              "wall_seconds": 138.3944143471308,
+              "peak_rss_kib": 1259608,
+              "evaluations": 250000,
+              "stop": "max-evaluations",
+              "tree_sha256": "dbf729c7b852507fffc50042c0a5e4c1edb0a100d99f822e8582c9ce329ef632",
+              "search_trace_sha256": "5fb88b8ae6a51ea84125b2dd987ab0b4c711b974b99b868b2c73c0aa37ba2f4f",
+              "topology_candidates": 206339
+            }
+          ]
+        }
+      ],
+      "command": [
+        {
+          "arm": "pushed",
+          "binary_sha256": "9556746a17980ead4f221fd216d0114f97ae6cefcad825768e73740e4d3fc1bf",
+          "runtime_seconds": 403.7795386300422,
+          "peak_rss_kib": 813972,
+          "user_seconds": 399.162278,
+          "system_seconds": 1.441326,
+          "exit_code": 6,
+          "command": [
+            "/work/tmp/133936722.1.ljobs.q/sprint.pU1trp/runtime/pushed/bin/aioi",
+            "infer",
+            "--alignment",
+            "input/dna.fa",
+            "--gene-tree",
+            "input/dna.start.nwk",
+            "--species-tree",
+            "input/species.nwk",
+            "--mapping",
+            "input/mapping.tsv",
+            "--datatype",
+            "dna",
+            "--model",
+            "GTR+R4",
+            "--reconciliation",
+            "DTL",
+            "--root-search",
+            "all",
+            "--root-support",
+            "off",
+            "--threads",
+            "1",
+            "--max-rounds",
+            "100000000",
+            "--max-evaluations",
+            "250000",
+            "--progress-log",
+            "/work/tmp/133936722.1.ljobs.q/sprint.pU1trp/result/pushed/progress.jsonl",
+            "--progress-interval",
+            "15",
+            "--profile-timing",
+            "/work/tmp/133936722.1.ljobs.q/sprint.pU1trp/result/pushed/profile.json",
+            "--prefix",
+            "/work/tmp/133936722.1.ljobs.q/sprint.pU1trp/result/pushed/fit"
+          ]
+        },
+        {
+          "arm": "phaseavx",
+          "binary_sha256": "b655f629abe556b818dd41dfe0a6ee4bd8e759e3f133f91d9905ef9efa731c34",
+          "runtime_seconds": 96.61938329599798,
+          "peak_rss_kib": 850432,
+          "user_seconds": 94.586387,
+          "system_seconds": 1.053357,
+          "exit_code": 6,
+          "command": [
+            "/work/tmp/133936722.1.ljobs.q/sprint.pU1trp/runtime/phaseavx/bin/aioi",
+            "infer",
+            "--alignment",
+            "input/dna.fa",
+            "--gene-tree",
+            "input/dna.start.nwk",
+            "--species-tree",
+            "input/species.nwk",
+            "--mapping",
+            "input/mapping.tsv",
+            "--datatype",
+            "dna",
+            "--model",
+            "GTR+R4",
+            "--reconciliation",
+            "DTL",
+            "--root-search",
+            "all",
+            "--root-support",
+            "off",
+            "--threads",
+            "1",
+            "--max-rounds",
+            "100000000",
+            "--max-evaluations",
+            "250000",
+            "--progress-log",
+            "/work/tmp/133936722.1.ljobs.q/sprint.pU1trp/result/phaseavx/progress.jsonl",
+            "--progress-interval",
+            "15",
+            "--profile-timing",
+            "/work/tmp/133936722.1.ljobs.q/sprint.pU1trp/result/phaseavx/profile.json",
+            "--prefix",
+            "/work/tmp/133936722.1.ljobs.q/sprint.pU1trp/result/phaseavx/fit"
+          ]
+        }
+      ]
+    }
+  },
+  "operator_trials": [
+    {
+      "trial": 0,
+      "dt": "dna",
+      "host": "node-09ae2",
+      "cpus": [
+        1
+      ],
+      "job": "133936208",
+      "rows": [
+        {
+          "op": "nni",
+          "size": "10k",
+          "radius": 0,
+          "arms": [
+            {
+              "arm": "stock",
+              "args": [
+                "runtime/bin/stock-nni",
+                "flat",
+                "dna",
+                "midpoint",
+                "1",
+                "values"
+              ],
+              "binary": "31569b5ee9b3d2ca1454eb396223461b15bb4cc596107f8c6f9ffdc0a770189f",
+              "wall": 1.896287556272,
+              "operator_seconds": 1.64860944496,
+              "rss_kib": 482188,
+              "values": "c5e4be4cc7070b86926d264af9ecaaf5157e5277ccc3b9ee5a8cd00d714a9e57",
+              "count": 19996
+            },
+            {
+              "arm": "newer",
+              "args": [
+                "runtime/bin/newer-nni",
+                "flat",
+                "dna",
+                "midpoint",
+                "1",
+                "values"
+              ],
+              "binary": "14d0431b2728f09e4182790ca9e059c7747a77bd3583efd2ed52c5117598aade",
+              "wall": 1.6197834410704672,
+              "operator_seconds": 1.358103971,
+              "rss_kib": 482540,
+              "values": "c5e4be4cc7070b86926d264af9ecaaf5157e5277ccc3b9ee5a8cd00d714a9e57",
+              "count": 19996
+            },
+            {
+              "arm": "sibling",
+              "args": [
+                "runtime/bin/sibling-nni",
+                "flat",
+                "dna",
+                "midpoint",
+                "1",
+                "values"
+              ],
+              "binary": "5ff4ccfb4f13b31b678d0d3e62e50f01f3a3a6357f774e7849415ca482c65548",
+              "wall": 1.7660814207047224,
+              "operator_seconds": 1.51796138566,
+              "rss_kib": 312536,
+              "values": "c5e4be4cc7070b86926d264af9ecaaf5157e5277ccc3b9ee5a8cd00d714a9e57",
+              "count": 19996
+            }
+          ]
+        },
+        {
+          "op": "nni",
+          "size": "502",
+          "radius": 0,
+          "arms": [
+            {
+              "arm": "stock",
+              "args": [
+                "runtime/bin/stock-nni",
+                "input",
+                "dna",
+                "midpoint",
+                "1",
+                "values"
+              ],
+              "binary": "31569b5ee9b3d2ca1454eb396223461b15bb4cc596107f8c6f9ffdc0a770189f",
+              "wall": 0.16852264991030097,
+              "operator_seconds": 0.144126113039,
+              "rss_kib": 34544,
+              "values": "b8e286cba6811ef7a81c657b04f4536256a4bfb8f287d42f2a02bcba88addbde",
+              "count": 1000
+            },
+            {
+              "arm": "newer",
+              "args": [
+                "runtime/bin/newer-nni",
+                "input",
+                "dna",
+                "midpoint",
+                "1",
+                "values"
+              ],
+              "binary": "14d0431b2728f09e4182790ca9e059c7747a77bd3583efd2ed52c5117598aade",
+              "wall": 0.19870413606986403,
+              "operator_seconds": 0.174395949114,
+              "rss_kib": 34460,
+              "values": "b8e286cba6811ef7a81c657b04f4536256a4bfb8f287d42f2a02bcba88addbde",
+              "count": 1000
+            },
+            {
+              "arm": "sibling",
+              "args": [
+                "runtime/bin/sibling-nni",
+                "input",
+                "dna",
+                "midpoint",
+                "1",
+                "values"
+              ],
+              "binary": "5ff4ccfb4f13b31b678d0d3e62e50f01f3a3a6357f774e7849415ca482c65548",
+              "wall": 0.1656133346259594,
+              "operator_seconds": 0.140588232782,
+              "rss_kib": 25740,
+              "values": "b8e286cba6811ef7a81c657b04f4536256a4bfb8f287d42f2a02bcba88addbde",
+              "count": 1000
+            }
+          ]
+        },
+        {
+          "op": "site",
+          "size": "502",
+          "radius": 0,
+          "arms": [
+            {
+              "arm": "stock",
+              "args": [
+                "runtime/bin/stock-site",
+                "input",
+                "dna",
+                "midpoint",
+                "16",
+                "values",
+                "0",
+                "1"
+              ],
+              "binary": "bf309f12be07c6c404a37cff502346bdddccd6a4aaeaf09fbcb5ab482b525e7b",
+              "wall": 1.879329982213676,
+              "operator_seconds": 1.84878240293,
+              "rss_kib": 53796,
+              "values": "7ffb2a0430172f93d9e0fcf833efef59d339aae97ed392e85cb6621ea77ef34d",
+              "count": 15916
+            },
+            {
+              "arm": "newer",
+              "args": [
+                "runtime/bin/newer-site",
+                "input",
+                "dna",
+                "midpoint",
+                "16",
+                "values",
+                "0",
+                "1"
+              ],
+              "binary": "a54f3f3f5f9438b81a5bc1b33334a2df71da4b324999d22cbf908eab7888af9a",
+              "wall": 1.5813978649675846,
+              "operator_seconds": 1.55031243106,
+              "rss_kib": 53920,
+              "values": "7ffb2a0430172f93d9e0fcf833efef59d339aae97ed392e85cb6621ea77ef34d",
+              "count": 15916
+            }
+          ]
+        },
+        {
+          "op": "site",
+          "size": "502",
+          "radius": 4,
+          "arms": [
+            {
+              "arm": "stock",
+              "args": [
+                "runtime/bin/stock-site",
+                "input",
+                "dna",
+                "midpoint",
+                "1500",
+                "values",
+                "4",
+                "1"
+              ],
+              "binary": "bf309f12be07c6c404a37cff502346bdddccd6a4aaeaf09fbcb5ab482b525e7b",
+              "wall": 2.1396102998405695,
+              "operator_seconds": 2.1091553322,
+              "rss_kib": 64896,
+              "values": "4c9b84a779d10d20b7f02979d2b71c75919bba9ab1a1870b6cd41e3078805a28",
+              "count": 11342
+            },
+            {
+              "arm": "newer",
+              "args": [
+                "runtime/bin/newer-site",
+                "input",
+                "dna",
+                "midpoint",
+                "1500",
+                "values",
+                "4",
+                "1"
+              ],
+              "binary": "a54f3f3f5f9438b81a5bc1b33334a2df71da4b324999d22cbf908eab7888af9a",
+              "wall": 1.766225343104452,
+              "operator_seconds": 1.73721821699,
+              "rss_kib": 64644,
+              "values": "4c9b84a779d10d20b7f02979d2b71c75919bba9ab1a1870b6cd41e3078805a28",
+              "count": 11342
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trial": 1,
+      "dt": "dna",
+      "host": "node-b85d3",
+      "cpus": [
+        0
+      ],
+      "job": "133936208",
+      "rows": [
+        {
+          "op": "nni",
+          "size": "10k",
+          "radius": 0,
+          "arms": [
+            {
+              "arm": "newer",
+              "args": [
+                "runtime/bin/newer-nni",
+                "flat",
+                "dna",
+                "midpoint",
+                "1",
+                "values"
+              ],
+              "binary": "14d0431b2728f09e4182790ca9e059c7747a77bd3583efd2ed52c5117598aade",
+              "wall": 1.5674506230279803,
+              "operator_seconds": 1.31160546932,
+              "rss_kib": 482552,
+              "values": "c5e4be4cc7070b86926d264af9ecaaf5157e5277ccc3b9ee5a8cd00d714a9e57",
+              "count": 19996
+            },
+            {
+              "arm": "sibling",
+              "args": [
+                "runtime/bin/sibling-nni",
+                "flat",
+                "dna",
+                "midpoint",
+                "1",
+                "values"
+              ],
+              "binary": "5ff4ccfb4f13b31b678d0d3e62e50f01f3a3a6357f774e7849415ca482c65548",
+              "wall": 1.7996565592475235,
+              "operator_seconds": 1.54563366622,
+              "rss_kib": 312660,
+              "values": "c5e4be4cc7070b86926d264af9ecaaf5157e5277ccc3b9ee5a8cd00d714a9e57",
+              "count": 19996
+            },
+            {
+              "arm": "stock",
+              "args": [
+                "runtime/bin/stock-nni",
+                "flat",
+                "dna",
+                "midpoint",
+                "1",
+                "values"
+              ],
+              "binary": "31569b5ee9b3d2ca1454eb396223461b15bb4cc596107f8c6f9ffdc0a770189f",
+              "wall": 1.8381701121106744,
+              "operator_seconds": 1.56773792533,
+              "rss_kib": 482600,
+              "values": "c5e4be4cc7070b86926d264af9ecaaf5157e5277ccc3b9ee5a8cd00d714a9e57",
+              "count": 19996
+            }
+          ]
+        },
+        {
+          "op": "nni",
+          "size": "502",
+          "radius": 0,
+          "arms": [
+            {
+              "arm": "newer",
+              "args": [
+                "runtime/bin/newer-nni",
+                "input",
+                "dna",
+                "midpoint",
+                "1",
+                "values"
+              ],
+              "binary": "14d0431b2728f09e4182790ca9e059c7747a77bd3583efd2ed52c5117598aade",
+              "wall": 0.15555650182068348,
+              "operator_seconds": 0.1283975509,
+              "rss_kib": 34696,
+              "values": "b8e286cba6811ef7a81c657b04f4536256a4bfb8f287d42f2a02bcba88addbde",
+              "count": 1000
+            },
+            {
+              "arm": "sibling",
+              "args": [
+                "runtime/bin/sibling-nni",
+                "input",
+                "dna",
+                "midpoint",
+                "1",
+                "values"
+              ],
+              "binary": "5ff4ccfb4f13b31b678d0d3e62e50f01f3a3a6357f774e7849415ca482c65548",
+              "wall": 0.1700011626817286,
+              "operator_seconds": 0.143301934004,
+              "rss_kib": 26096,
+              "values": "b8e286cba6811ef7a81c657b04f4536256a4bfb8f287d42f2a02bcba88addbde",
+              "count": 1000
+            },
+            {
+              "arm": "stock",
+              "args": [
+                "runtime/bin/stock-nni",
+                "input",
+                "dna",
+                "midpoint",
+                "1",
+                "values"
+              ],
+              "binary": "31569b5ee9b3d2ca1454eb396223461b15bb4cc596107f8c6f9ffdc0a770189f",
+              "wall": 0.1761987218633294,
+              "operator_seconds": 0.149724615272,
+              "rss_kib": 34676,
+              "values": "b8e286cba6811ef7a81c657b04f4536256a4bfb8f287d42f2a02bcba88addbde",
+              "count": 1000
+            }
+          ]
+        },
+        {
+          "op": "site",
+          "size": "502",
+          "radius": 0,
+          "arms": [
+            {
+              "arm": "newer",
+              "args": [
+                "runtime/bin/newer-site",
+                "input",
+                "dna",
+                "midpoint",
+                "16",
+                "values",
+                "0",
+                "1"
+              ],
+              "binary": "a54f3f3f5f9438b81a5bc1b33334a2df71da4b324999d22cbf908eab7888af9a",
+              "wall": 1.6147335721179843,
+              "operator_seconds": 1.58267136989,
+              "rss_kib": 54072,
+              "values": "7ffb2a0430172f93d9e0fcf833efef59d339aae97ed392e85cb6621ea77ef34d",
+              "count": 15916
+            },
+            {
+              "arm": "stock",
+              "args": [
+                "runtime/bin/stock-site",
+                "input",
+                "dna",
+                "midpoint",
+                "16",
+                "values",
+                "0",
+                "1"
+              ],
+              "binary": "bf309f12be07c6c404a37cff502346bdddccd6a4aaeaf09fbcb5ab482b525e7b",
+              "wall": 1.909410101827234,
+              "operator_seconds": 1.87562377891,
+              "rss_kib": 54136,
+              "values": "7ffb2a0430172f93d9e0fcf833efef59d339aae97ed392e85cb6621ea77ef34d",
+              "count": 15916
+            }
+          ]
+        },
+        {
+          "op": "site",
+          "size": "502",
+          "radius": 4,
+          "arms": [
+            {
+              "arm": "newer",
+              "args": [
+                "runtime/bin/newer-site",
+                "input",
+                "dna",
+                "midpoint",
+                "1500",
+                "values",
+                "4",
+                "1"
+              ],
+              "binary": "a54f3f3f5f9438b81a5bc1b33334a2df71da4b324999d22cbf908eab7888af9a",
+              "wall": 1.7758279787376523,
+              "operator_seconds": 1.74537372682,
+              "rss_kib": 64520,
+              "values": "4c9b84a779d10d20b7f02979d2b71c75919bba9ab1a1870b6cd41e3078805a28",
+              "count": 11342
+            },
+            {
+              "arm": "stock",
+              "args": [
+                "runtime/bin/stock-site",
+                "input",
+                "dna",
+                "midpoint",
+                "1500",
+                "values",
+                "4",
+                "1"
+              ],
+              "binary": "bf309f12be07c6c404a37cff502346bdddccd6a4aaeaf09fbcb5ab482b525e7b",
+              "wall": 2.1269561648368835,
+              "operator_seconds": 2.09611248085,
+              "rss_kib": 64740,
+              "values": "4c9b84a779d10d20b7f02979d2b71c75919bba9ab1a1870b6cd41e3078805a28",
+              "count": 11342
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trial": 2,
+      "dt": "dna",
+      "host": "node-b85d3",
+      "cpus": [
+        2
+      ],
+      "job": "133936208",
+      "rows": [
+        {
+          "op": "nni",
+          "size": "10k",
+          "radius": 0,
+          "arms": [
+            {
+              "arm": "sibling",
+              "args": [
+                "runtime/bin/sibling-nni",
+                "flat",
+                "dna",
+                "midpoint",
+                "1",
+                "values"
+              ],
+              "binary": "5ff4ccfb4f13b31b678d0d3e62e50f01f3a3a6357f774e7849415ca482c65548",
+              "wall": 1.7799327541142702,
+              "operator_seconds": 1.51164775202,
+              "rss_kib": 312548,
+              "values": "c5e4be4cc7070b86926d264af9ecaaf5157e5277ccc3b9ee5a8cd00d714a9e57",
+              "count": 19996
+            },
+            {
+              "arm": "stock",
+              "args": [
+                "runtime/bin/stock-nni",
+                "flat",
+                "dna",
+                "midpoint",
+                "1",
+                "values"
+              ],
+              "binary": "31569b5ee9b3d2ca1454eb396223461b15bb4cc596107f8c6f9ffdc0a770189f",
+              "wall": 1.8508418020792305,
+              "operator_seconds": 1.59054208919,
+              "rss_kib": 482600,
+              "values": "c5e4be4cc7070b86926d264af9ecaaf5157e5277ccc3b9ee5a8cd00d714a9e57",
+              "count": 19996
+            },
+            {
+              "arm": "newer",
+              "args": [
+                "runtime/bin/newer-nni",
+                "flat",
+                "dna",
+                "midpoint",
+                "1",
+                "values"
+              ],
+              "binary": "14d0431b2728f09e4182790ca9e059c7747a77bd3583efd2ed52c5117598aade",
+              "wall": 1.604342665988952,
+              "operator_seconds": 1.33884871006,
+              "rss_kib": 482472,
+              "values": "c5e4be4cc7070b86926d264af9ecaaf5157e5277ccc3b9ee5a8cd00d714a9e57",
+              "count": 19996
+            }
+          ]
+        },
+        {
+          "op": "nni",
+          "size": "502",
+          "radius": 0,
+          "arms": [
+            {
+              "arm": "sibling",
+              "args": [
+                "runtime/bin/sibling-nni",
+                "input",
+                "dna",
+                "midpoint",
+                "1",
+                "values"
+              ],
+              "binary": "5ff4ccfb4f13b31b678d0d3e62e50f01f3a3a6357f774e7849415ca482c65548",
+              "wall": 0.16739160614088178,
+              "operator_seconds": 0.141630463768,
+              "rss_kib": 25940,
+              "values": "b8e286cba6811ef7a81c657b04f4536256a4bfb8f287d42f2a02bcba88addbde",
+              "count": 1000
+            },
+            {
+              "arm": "stock",
+              "args": [
+                "runtime/bin/stock-nni",
+                "input",
+                "dna",
+                "midpoint",
+                "1",
+                "values"
+              ],
+              "binary": "31569b5ee9b3d2ca1454eb396223461b15bb4cc596107f8c6f9ffdc0a770189f",
+              "wall": 0.17513330560177565,
+              "operator_seconds": 0.149299162906,
+              "rss_kib": 34512,
+              "values": "b8e286cba6811ef7a81c657b04f4536256a4bfb8f287d42f2a02bcba88addbde",
+              "count": 1000
+            },
+            {
+              "arm": "newer",
+              "args": [
+                "runtime/bin/newer-nni",
+                "input",
+                "dna",
+                "midpoint",
+                "1",
+                "values"
+              ],
+              "binary": "14d0431b2728f09e4182790ca9e059c7747a77bd3583efd2ed52c5117598aade",
+              "wall": 0.2111350828781724,
+              "operator_seconds": 0.184516023844,
+              "rss_kib": 34692,
+              "values": "b8e286cba6811ef7a81c657b04f4536256a4bfb8f287d42f2a02bcba88addbde",
+              "count": 1000
+            }
+          ]
+        },
+        {
+          "op": "site",
+          "size": "502",
+          "radius": 0,
+          "arms": [
+            {
+              "arm": "stock",
+              "args": [
+                "runtime/bin/stock-site",
+                "input",
+                "dna",
+                "midpoint",
+                "16",
+                "values",
+                "0",
+                "1"
+              ],
+              "binary": "bf309f12be07c6c404a37cff502346bdddccd6a4aaeaf09fbcb5ab482b525e7b",
+              "wall": 1.975573108997196,
+              "operator_seconds": 1.94242868992,
+              "rss_kib": 53944,
+              "values": "7ffb2a0430172f93d9e0fcf833efef59d339aae97ed392e85cb6621ea77ef34d",
+              "count": 15916
+            },
+            {
+              "arm": "newer",
+              "args": [
+                "runtime/bin/newer-site",
+                "input",
+                "dna",
+                "midpoint",
+                "16",
+                "values",
+                "0",
+                "1"
+              ],
+              "binary": "a54f3f3f5f9438b81a5bc1b33334a2df71da4b324999d22cbf908eab7888af9a",
+              "wall": 1.5673910728655756,
+              "operator_seconds": 1.53340521781,
+              "rss_kib": 53968,
+              "values": "7ffb2a0430172f93d9e0fcf833efef59d339aae97ed392e85cb6621ea77ef34d",
+              "count": 15916
+            }
+          ]
+        },
+        {
+          "op": "site",
+          "size": "502",
+          "radius": 4,
+          "arms": [
+            {
+              "arm": "stock",
+              "args": [
+                "runtime/bin/stock-site",
+                "input",
+                "dna",
+                "midpoint",
+                "1500",
+                "values",
+                "4",
+                "1"
+              ],
+              "binary": "bf309f12be07c6c404a37cff502346bdddccd6a4aaeaf09fbcb5ab482b525e7b",
+              "wall": 2.1257569873705506,
+              "operator_seconds": 2.09358879412,
+              "rss_kib": 64908,
+              "values": "4c9b84a779d10d20b7f02979d2b71c75919bba9ab1a1870b6cd41e3078805a28",
+              "count": 11342
+            },
+            {
+              "arm": "newer",
+              "args": [
+                "runtime/bin/newer-site",
+                "input",
+                "dna",
+                "midpoint",
+                "1500",
+                "values",
+                "4",
+                "1"
+              ],
+              "binary": "a54f3f3f5f9438b81a5bc1b33334a2df71da4b324999d22cbf908eab7888af9a",
+              "wall": 1.7933441391214728,
+              "operator_seconds": 1.76197912125,
+              "rss_kib": 64588,
+              "values": "4c9b84a779d10d20b7f02979d2b71c75919bba9ab1a1870b6cd41e3078805a28",
+              "count": 11342
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trial": 0,
+      "dt": "aa",
+      "host": "node-b85d3",
+      "cpus": [
+        7
+      ],
+      "job": "133936208",
+      "rows": [
+        {
+          "op": "nni",
+          "size": "10k",
+          "radius": 0,
+          "arms": [
+            {
+              "arm": "stock",
+              "args": [
+                "runtime/bin/stock-nni",
+                "flat",
+                "aa",
+                "midpoint",
+                "1",
+                "values"
+              ],
+              "binary": "31569b5ee9b3d2ca1454eb396223461b15bb4cc596107f8c6f9ffdc0a770189f",
+              "wall": 5.0861762329004705,
+              "operator_seconds": 4.98999352567,
+              "rss_kib": 706616,
+              "values": "cf5a73149e28dbf207655a1e6026ed7f79401135f51d182c773aafc579ee78ff",
+              "count": 19996
+            },
+            {
+              "arm": "newer",
+              "args": [
+                "runtime/bin/newer-nni",
+                "flat",
+                "aa",
+                "midpoint",
+                "1",
+                "values"
+              ],
+              "binary": "14d0431b2728f09e4182790ca9e059c7747a77bd3583efd2ed52c5117598aade",
+              "wall": 3.44991461513564,
+              "operator_seconds": 3.35830798699,
+              "rss_kib": 706536,
+              "values": "cf5a73149e28dbf207655a1e6026ed7f79401135f51d182c773aafc579ee78ff",
+              "count": 19996
+            },
+            {
+              "arm": "sibling",
+              "args": [
+                "runtime/bin/sibling-nni",
+                "flat",
+                "aa",
+                "midpoint",
+                "1",
+                "values"
+              ],
+              "binary": "5ff4ccfb4f13b31b678d0d3e62e50f01f3a3a6357f774e7849415ca482c65548",
+              "wall": 5.025502589996904,
+              "operator_seconds": 4.93401420303,
+              "rss_kib": 504252,
+              "values": "cf5a73149e28dbf207655a1e6026ed7f79401135f51d182c773aafc579ee78ff",
+              "count": 19996
+            }
+          ]
+        },
+        {
+          "op": "nni",
+          "size": "502",
+          "radius": 0,
+          "arms": [
+            {
+              "arm": "stock",
+              "args": [
+                "runtime/bin/stock-nni",
+                "input",
+                "aa",
+                "midpoint",
+                "1",
+                "values"
+              ],
+              "binary": "31569b5ee9b3d2ca1454eb396223461b15bb4cc596107f8c6f9ffdc0a770189f",
+              "wall": 0.4684853171929717,
+              "operator_seconds": 0.456181580201,
+              "rss_kib": 41924,
+              "values": "4d879307a9a4d80eb620e88d8237aabbb680d39846b48a6e06415fd374a45558",
+              "count": 1000
+            },
+            {
+              "arm": "newer",
+              "args": [
+                "runtime/bin/newer-nni",
+                "input",
+                "aa",
+                "midpoint",
+                "1",
+                "values"
+              ],
+              "binary": "14d0431b2728f09e4182790ca9e059c7747a77bd3583efd2ed52c5117598aade",
+              "wall": 0.2974353367462754,
+              "operator_seconds": 0.285685332958,
+              "rss_kib": 41836,
+              "values": "4d879307a9a4d80eb620e88d8237aabbb680d39846b48a6e06415fd374a45558",
+              "count": 1000
+            },
+            {
+              "arm": "sibling",
+              "args": [
+                "runtime/bin/sibling-nni",
+                "input",
+                "aa",
+                "midpoint",
+                "1",
+                "values"
+              ],
+              "binary": "5ff4ccfb4f13b31b678d0d3e62e50f01f3a3a6357f774e7849415ca482c65548",
+              "wall": 0.46770993201062083,
+              "operator_seconds": 0.455799587071,
+              "rss_kib": 31936,
+              "values": "4d879307a9a4d80eb620e88d8237aabbb680d39846b48a6e06415fd374a45558",
+              "count": 1000
+            }
+          ]
+        },
+        {
+          "op": "site",
+          "size": "502",
+          "radius": 0,
+          "arms": [
+            {
+              "arm": "stock",
+              "args": [
+                "runtime/bin/stock-site",
+                "input",
+                "aa",
+                "midpoint",
+                "16",
+                "values",
+                "0",
+                "1"
+              ],
+              "binary": "bf309f12be07c6c404a37cff502346bdddccd6a4aaeaf09fbcb5ab482b525e7b",
+              "wall": 4.863676287699491,
+              "operator_seconds": 4.84604183724,
+              "rss_kib": 76968,
+              "values": "50beabea9cea23c31e5faacf2136b508d23e9e94ed065f07efbb749bcb9f3f6f",
+              "count": 15924
+            },
+            {
+              "arm": "newer",
+              "args": [
+                "runtime/bin/newer-site",
+                "input",
+                "aa",
+                "midpoint",
+                "16",
+                "values",
+                "0",
+                "1"
+              ],
+              "binary": "a54f3f3f5f9438b81a5bc1b33334a2df71da4b324999d22cbf908eab7888af9a",
+              "wall": 3.172217912040651,
+              "operator_seconds": 3.15407949686,
+              "rss_kib": 77016,
+              "values": "50beabea9cea23c31e5faacf2136b508d23e9e94ed065f07efbb749bcb9f3f6f",
+              "count": 15924
+            }
+          ]
+        },
+        {
+          "op": "site",
+          "size": "502",
+          "radius": 4,
+          "arms": [
+            {
+              "arm": "stock",
+              "args": [
+                "runtime/bin/stock-site",
+                "input",
+                "aa",
+                "midpoint",
+                "1500",
+                "values",
+                "4",
+                "1"
+              ],
+              "binary": "bf309f12be07c6c404a37cff502346bdddccd6a4aaeaf09fbcb5ab482b525e7b",
+              "wall": 6.911268070805818,
+              "operator_seconds": 6.89383354131,
+              "rss_kib": 95336,
+              "values": "8bdf859668ae0625a8fd0f2080eabeba33f0a002305bce2cd43e7a28cd7def16",
+              "count": 11336
+            },
+            {
+              "arm": "newer",
+              "args": [
+                "runtime/bin/newer-site",
+                "input",
+                "aa",
+                "midpoint",
+                "1500",
+                "values",
+                "4",
+                "1"
+              ],
+              "binary": "a54f3f3f5f9438b81a5bc1b33334a2df71da4b324999d22cbf908eab7888af9a",
+              "wall": 4.180348156020045,
+              "operator_seconds": 4.16298609599,
+              "rss_kib": 95164,
+              "values": "8bdf859668ae0625a8fd0f2080eabeba33f0a002305bce2cd43e7a28cd7def16",
+              "count": 11336
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trial": 1,
+      "dt": "aa",
+      "host": "node-b85d3",
+      "cpus": [
+        8
+      ],
+      "job": "133936208",
+      "rows": [
+        {
+          "op": "nni",
+          "size": "10k",
+          "radius": 0,
+          "arms": [
+            {
+              "arm": "newer",
+              "args": [
+                "runtime/bin/newer-nni",
+                "flat",
+                "aa",
+                "midpoint",
+                "1",
+                "values"
+              ],
+              "binary": "14d0431b2728f09e4182790ca9e059c7747a77bd3583efd2ed52c5117598aade",
+              "wall": 3.149162777233869,
+              "operator_seconds": 3.06515701674,
+              "rss_kib": 706412,
+              "values": "cf5a73149e28dbf207655a1e6026ed7f79401135f51d182c773aafc579ee78ff",
+              "count": 19996
+            },
+            {
+              "arm": "sibling",
+              "args": [
+                "runtime/bin/sibling-nni",
+                "flat",
+                "aa",
+                "midpoint",
+                "1",
+                "values"
+              ],
+              "binary": "5ff4ccfb4f13b31b678d0d3e62e50f01f3a3a6357f774e7849415ca482c65548",
+              "wall": 4.847560307011008,
+              "operator_seconds": 4.7661009822,
+              "rss_kib": 504228,
+              "values": "cf5a73149e28dbf207655a1e6026ed7f79401135f51d182c773aafc579ee78ff",
+              "count": 19996
+            },
+            {
+              "arm": "stock",
+              "args": [
+                "runtime/bin/stock-nni",
+                "flat",
+                "aa",
+                "midpoint",
+                "1",
+                "values"
+              ],
+              "binary": "31569b5ee9b3d2ca1454eb396223461b15bb4cc596107f8c6f9ffdc0a770189f",
+              "wall": 4.838835692033172,
+              "operator_seconds": 4.75816495297,
+              "rss_kib": 706816,
+              "values": "cf5a73149e28dbf207655a1e6026ed7f79401135f51d182c773aafc579ee78ff",
+              "count": 19996
+            }
+          ]
+        },
+        {
+          "op": "nni",
+          "size": "502",
+          "radius": 0,
+          "arms": [
+            {
+              "arm": "newer",
+              "args": [
+                "runtime/bin/newer-nni",
+                "input",
+                "aa",
+                "midpoint",
+                "1",
+                "values"
+              ],
+              "binary": "14d0431b2728f09e4182790ca9e059c7747a77bd3583efd2ed52c5117598aade",
+              "wall": 0.24976558657363057,
+              "operator_seconds": 0.239006718155,
+              "rss_kib": 41840,
+              "values": "4d879307a9a4d80eb620e88d8237aabbb680d39846b48a6e06415fd374a45558",
+              "count": 1000
+            },
+            {
+              "arm": "sibling",
+              "args": [
+                "runtime/bin/sibling-nni",
+                "input",
+                "aa",
+                "midpoint",
+                "1",
+                "values"
+              ],
+              "binary": "5ff4ccfb4f13b31b678d0d3e62e50f01f3a3a6357f774e7849415ca482c65548",
+              "wall": 0.4242695183493197,
+              "operator_seconds": 0.413186937571,
+              "rss_kib": 31824,
+              "values": "4d879307a9a4d80eb620e88d8237aabbb680d39846b48a6e06415fd374a45558",
+              "count": 1000
+            },
+            {
+              "arm": "stock",
+              "args": [
+                "runtime/bin/stock-nni",
+                "input",
+                "aa",
+                "midpoint",
+                "1",
+                "values"
+              ],
+              "binary": "31569b5ee9b3d2ca1454eb396223461b15bb4cc596107f8c6f9ffdc0a770189f",
+              "wall": 0.42299100989475846,
+              "operator_seconds": 0.412223361898,
+              "rss_kib": 41896,
+              "values": "4d879307a9a4d80eb620e88d8237aabbb680d39846b48a6e06415fd374a45558",
+              "count": 1000
+            }
+          ]
+        },
+        {
+          "op": "site",
+          "size": "502",
+          "radius": 0,
+          "arms": [
+            {
+              "arm": "newer",
+              "args": [
+                "runtime/bin/newer-site",
+                "input",
+                "aa",
+                "midpoint",
+                "16",
+                "values",
+                "0",
+                "1"
+              ],
+              "binary": "a54f3f3f5f9438b81a5bc1b33334a2df71da4b324999d22cbf908eab7888af9a",
+              "wall": 2.8014915720559657,
+              "operator_seconds": 2.78560405318,
+              "rss_kib": 77088,
+              "values": "50beabea9cea23c31e5faacf2136b508d23e9e94ed065f07efbb749bcb9f3f6f",
+              "count": 15924
+            },
+            {
+              "arm": "stock",
+              "args": [
+                "runtime/bin/stock-site",
+                "input",
+                "aa",
+                "midpoint",
+                "16",
+                "values",
+                "0",
+                "1"
+              ],
+              "binary": "bf309f12be07c6c404a37cff502346bdddccd6a4aaeaf09fbcb5ab482b525e7b",
+              "wall": 4.561462530866265,
+              "operator_seconds": 4.54518137779,
+              "rss_kib": 76892,
+              "values": "50beabea9cea23c31e5faacf2136b508d23e9e94ed065f07efbb749bcb9f3f6f",
+              "count": 15924
+            }
+          ]
+        },
+        {
+          "op": "site",
+          "size": "502",
+          "radius": 4,
+          "arms": [
+            {
+              "arm": "newer",
+              "args": [
+                "runtime/bin/newer-site",
+                "input",
+                "aa",
+                "midpoint",
+                "1500",
+                "values",
+                "4",
+                "1"
+              ],
+              "binary": "a54f3f3f5f9438b81a5bc1b33334a2df71da4b324999d22cbf908eab7888af9a",
+              "wall": 3.8655577269382775,
+              "operator_seconds": 3.85009197891,
+              "rss_kib": 95244,
+              "values": "8bdf859668ae0625a8fd0f2080eabeba33f0a002305bce2cd43e7a28cd7def16",
+              "count": 11336
+            },
+            {
+              "arm": "stock",
+              "args": [
+                "runtime/bin/stock-site",
+                "input",
+                "aa",
+                "midpoint",
+                "1500",
+                "values",
+                "4",
+                "1"
+              ],
+              "binary": "bf309f12be07c6c404a37cff502346bdddccd6a4aaeaf09fbcb5ab482b525e7b",
+              "wall": 6.749011678155512,
+              "operator_seconds": 6.73330813833,
+              "rss_kib": 95308,
+              "values": "8bdf859668ae0625a8fd0f2080eabeba33f0a002305bce2cd43e7a28cd7def16",
+              "count": 11336
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trial": 2,
+      "dt": "aa",
+      "host": "node-b4530",
+      "cpus": [
+        26
+      ],
+      "job": "133936208",
+      "rows": [
+        {
+          "op": "nni",
+          "size": "10k",
+          "radius": 0,
+          "arms": [
+            {
+              "arm": "sibling",
+              "args": [
+                "runtime/bin/sibling-nni",
+                "flat",
+                "aa",
+                "midpoint",
+                "1",
+                "values"
+              ],
+              "binary": "5ff4ccfb4f13b31b678d0d3e62e50f01f3a3a6357f774e7849415ca482c65548",
+              "wall": 4.773166786879301,
+              "operator_seconds": 4.6927960529,
+              "rss_kib": 504324,
+              "values": "cf5a73149e28dbf207655a1e6026ed7f79401135f51d182c773aafc579ee78ff",
+              "count": 19996
+            },
+            {
+              "arm": "stock",
+              "args": [
+                "runtime/bin/stock-nni",
+                "flat",
+                "aa",
+                "midpoint",
+                "1",
+                "values"
+              ],
+              "binary": "31569b5ee9b3d2ca1454eb396223461b15bb4cc596107f8c6f9ffdc0a770189f",
+              "wall": 4.795501936227083,
+              "operator_seconds": 4.71132178418,
+              "rss_kib": 706416,
+              "values": "cf5a73149e28dbf207655a1e6026ed7f79401135f51d182c773aafc579ee78ff",
+              "count": 19996
+            },
+            {
+              "arm": "newer",
+              "args": [
+                "runtime/bin/newer-nni",
+                "flat",
+                "aa",
+                "midpoint",
+                "1",
+                "values"
+              ],
+              "binary": "14d0431b2728f09e4182790ca9e059c7747a77bd3583efd2ed52c5117598aade",
+              "wall": 3.0133304349146783,
+              "operator_seconds": 2.92856279016,
+              "rss_kib": 707512,
+              "values": "cf5a73149e28dbf207655a1e6026ed7f79401135f51d182c773aafc579ee78ff",
+              "count": 19996
+            }
+          ]
+        },
+        {
+          "op": "nni",
+          "size": "502",
+          "radius": 0,
+          "arms": [
+            {
+              "arm": "sibling",
+              "args": [
+                "runtime/bin/sibling-nni",
+                "input",
+                "aa",
+                "midpoint",
+                "1",
+                "values"
+              ],
+              "binary": "5ff4ccfb4f13b31b678d0d3e62e50f01f3a3a6357f774e7849415ca482c65548",
+              "wall": 0.45456501515582204,
+              "operator_seconds": 0.443516349886,
+              "rss_kib": 31904,
+              "values": "4d879307a9a4d80eb620e88d8237aabbb680d39846b48a6e06415fd374a45558",
+              "count": 1000
+            },
+            {
+              "arm": "stock",
+              "args": [
+                "runtime/bin/stock-nni",
+                "input",
+                "aa",
+                "midpoint",
+                "1",
+                "values"
+              ],
+              "binary": "31569b5ee9b3d2ca1454eb396223461b15bb4cc596107f8c6f9ffdc0a770189f",
+              "wall": 0.4554835190065205,
+              "operator_seconds": 0.44460926624,
+              "rss_kib": 41680,
+              "values": "4d879307a9a4d80eb620e88d8237aabbb680d39846b48a6e06415fd374a45558",
+              "count": 1000
+            },
+            {
+              "arm": "newer",
+              "args": [
+                "runtime/bin/newer-nni",
+                "input",
+                "aa",
+                "midpoint",
+                "1",
+                "values"
+              ],
+              "binary": "14d0431b2728f09e4182790ca9e059c7747a77bd3583efd2ed52c5117598aade",
+              "wall": 0.2820930299349129,
+              "operator_seconds": 0.270665113814,
+              "rss_kib": 41760,
+              "values": "4d879307a9a4d80eb620e88d8237aabbb680d39846b48a6e06415fd374a45558",
+              "count": 1000
+            }
+          ]
+        },
+        {
+          "op": "site",
+          "size": "502",
+          "radius": 0,
+          "arms": [
+            {
+              "arm": "stock",
+              "args": [
+                "runtime/bin/stock-site",
+                "input",
+                "aa",
+                "midpoint",
+                "16",
+                "values",
+                "0",
+                "1"
+              ],
+              "binary": "bf309f12be07c6c404a37cff502346bdddccd6a4aaeaf09fbcb5ab482b525e7b",
+              "wall": 4.670016122050583,
+              "operator_seconds": 4.65284425765,
+              "rss_kib": 77208,
+              "values": "50beabea9cea23c31e5faacf2136b508d23e9e94ed065f07efbb749bcb9f3f6f",
+              "count": 15924
+            },
+            {
+              "arm": "newer",
+              "args": [
+                "runtime/bin/newer-site",
+                "input",
+                "aa",
+                "midpoint",
+                "16",
+                "values",
+                "0",
+                "1"
+              ],
+              "binary": "a54f3f3f5f9438b81a5bc1b33334a2df71da4b324999d22cbf908eab7888af9a",
+              "wall": 2.952964940108359,
+              "operator_seconds": 2.93524994375,
+              "rss_kib": 76828,
+              "values": "50beabea9cea23c31e5faacf2136b508d23e9e94ed065f07efbb749bcb9f3f6f",
+              "count": 15924
+            }
+          ]
+        },
+        {
+          "op": "site",
+          "size": "502",
+          "radius": 4,
+          "arms": [
+            {
+              "arm": "stock",
+              "args": [
+                "runtime/bin/stock-site",
+                "input",
+                "aa",
+                "midpoint",
+                "1500",
+                "values",
+                "4",
+                "1"
+              ],
+              "binary": "bf309f12be07c6c404a37cff502346bdddccd6a4aaeaf09fbcb5ab482b525e7b",
+              "wall": 6.789337441790849,
+              "operator_seconds": 6.77292014332,
+              "rss_kib": 95004,
+              "values": "8bdf859668ae0625a8fd0f2080eabeba33f0a002305bce2cd43e7a28cd7def16",
+              "count": 11336
+            },
+            {
+              "arm": "newer",
+              "args": [
+                "runtime/bin/newer-site",
+                "input",
+                "aa",
+                "midpoint",
+                "1500",
+                "values",
+                "4",
+                "1"
+              ],
+              "binary": "a54f3f3f5f9438b81a5bc1b33334a2df71da4b324999d22cbf908eab7888af9a",
+              "wall": 3.971725924871862,
+              "operator_seconds": 3.95624229917,
+              "rss_kib": 95192,
+              "values": "8bdf859668ae0625a8fd0f2080eabeba33f0a002305bce2cd43e7a28cd7def16",
+              "count": 11336
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "kew_10000": [
+    {
+      "job": "133937339",
+      "task": 1,
+      "dt": "dna",
+      "host": "node-09ae2",
+      "cpus": [
+        17
+      ],
+      "rows": [
+        {
+          "binary": "31569b5ee9b3d2ca1454eb396223461b15bb4cc596107f8c6f9ffdc0a770189f",
+          "op": "regular",
+          "arm": "stock",
+          "sha256": "2df13e01d8d2760cf5dc15a5fe33e9527f7883b5037f245be65bb76bbfab229c",
+          "wall": 156.2864192207344,
+          "operator_seconds": 155.786245376,
+          "rss_kib": 2796972,
+          "count": 19996,
+          "max_abs_native": 0.0
+        },
+        {
+          "binary": "31569b5ee9b3d2ca1454eb396223461b15bb4cc596107f8c6f9ffdc0a770189f",
+          "op": "midpoint",
+          "arm": "stock",
+          "sha256": "3705c33b70bd119e82e351278f69e6ca751b1765a4fa2188476c4ebdedf056e0",
+          "wall": 3.1883041942492127,
+          "operator_seconds": 2.75922639575,
+          "rss_kib": 584092,
+          "count": 19996,
+          "max_abs_native": 1.1641532182693481e-09
+        },
+        {
+          "binary": "14d0431b2728f09e4182790ca9e059c7747a77bd3583efd2ed52c5117598aade",
+          "op": "midpoint",
+          "arm": "newer",
+          "sha256": "3705c33b70bd119e82e351278f69e6ca751b1765a4fa2188476c4ebdedf056e0",
+          "wall": 2.7209124229848385,
+          "operator_seconds": 2.27580514969,
+          "rss_kib": 583972,
+          "count": 19996,
+          "max_abs_native": 1.1641532182693481e-09
+        },
+        {
+          "binary": "5ff4ccfb4f13b31b678d0d3e62e50f01f3a3a6357f774e7849415ca482c65548",
+          "op": "midpoint",
+          "arm": "sibling",
+          "sha256": "3705c33b70bd119e82e351278f69e6ca751b1765a4fa2188476c4ebdedf056e0",
+          "wall": 3.137427923735231,
+          "operator_seconds": 2.69550739788,
+          "rss_kib": 414144,
+          "count": 19996,
+          "max_abs_native": 1.1641532182693481e-09
+        }
+      ]
+    },
+    {
+      "job": "133937339",
+      "task": 2,
+      "dt": "dna",
+      "host": "node-b4530",
+      "cpus": [
+        4
+      ],
+      "rows": [
+        {
+          "binary": "31569b5ee9b3d2ca1454eb396223461b15bb4cc596107f8c6f9ffdc0a770189f",
+          "op": "midpoint",
+          "arm": "stock",
+          "sha256": "3705c33b70bd119e82e351278f69e6ca751b1765a4fa2188476c4ebdedf056e0",
+          "wall": 3.2188985496759415,
+          "operator_seconds": 2.78573531285,
+          "rss_kib": 584076,
+          "count": 19996,
+          "max_abs_native": 1.1641532182693481e-09
+        },
+        {
+          "binary": "14d0431b2728f09e4182790ca9e059c7747a77bd3583efd2ed52c5117598aade",
+          "op": "midpoint",
+          "arm": "newer",
+          "sha256": "3705c33b70bd119e82e351278f69e6ca751b1765a4fa2188476c4ebdedf056e0",
+          "wall": 2.72906313277781,
+          "operator_seconds": 2.29513795301,
+          "rss_kib": 583932,
+          "count": 19996,
+          "max_abs_native": 1.1641532182693481e-09
+        },
+        {
+          "binary": "5ff4ccfb4f13b31b678d0d3e62e50f01f3a3a6357f774e7849415ca482c65548",
+          "op": "midpoint",
+          "arm": "sibling",
+          "sha256": "3705c33b70bd119e82e351278f69e6ca751b1765a4fa2188476c4ebdedf056e0",
+          "wall": 3.169290964026004,
+          "operator_seconds": 2.74013322499,
+          "rss_kib": 414304,
+          "count": 19996,
+          "max_abs_native": 1.1641532182693481e-09
+        },
+        {
+          "binary": "31569b5ee9b3d2ca1454eb396223461b15bb4cc596107f8c6f9ffdc0a770189f",
+          "op": "regular",
+          "arm": "stock",
+          "sha256": "2df13e01d8d2760cf5dc15a5fe33e9527f7883b5037f245be65bb76bbfab229c",
+          "wall": 142.25917437160388,
+          "operator_seconds": 141.797487144,
+          "rss_kib": 2796872,
+          "count": 19996,
+          "max_abs_native": 0.0
+        }
+      ]
+    },
+    {
+      "job": "133937339",
+      "task": 3,
+      "dt": "dna",
+      "host": "node-0e153",
+      "cpus": [
+        9
+      ],
+      "rows": [
+        {
+          "binary": "14d0431b2728f09e4182790ca9e059c7747a77bd3583efd2ed52c5117598aade",
+          "op": "midpoint",
+          "arm": "newer",
+          "sha256": "3705c33b70bd119e82e351278f69e6ca751b1765a4fa2188476c4ebdedf056e0",
+          "wall": 3.035142306238413,
+          "operator_seconds": 2.58366776304,
+          "rss_kib": 583924,
+          "count": 19996,
+          "max_abs_native": 1.1641532182693481e-09
+        },
+        {
+          "binary": "5ff4ccfb4f13b31b678d0d3e62e50f01f3a3a6357f774e7849415ca482c65548",
+          "op": "midpoint",
+          "arm": "sibling",
+          "sha256": "3705c33b70bd119e82e351278f69e6ca751b1765a4fa2188476c4ebdedf056e0",
+          "wall": 3.4175325692631304,
+          "operator_seconds": 2.97058081301,
+          "rss_kib": 413852,
+          "count": 19996,
+          "max_abs_native": 1.1641532182693481e-09
+        },
+        {
+          "binary": "31569b5ee9b3d2ca1454eb396223461b15bb4cc596107f8c6f9ffdc0a770189f",
+          "op": "regular",
+          "arm": "stock",
+          "sha256": "2df13e01d8d2760cf5dc15a5fe33e9527f7883b5037f245be65bb76bbfab229c",
+          "wall": 149.28407576680183,
+          "operator_seconds": 148.811138412,
+          "rss_kib": 2796800,
+          "count": 19996,
+          "max_abs_native": 0.0
+        },
+        {
+          "binary": "31569b5ee9b3d2ca1454eb396223461b15bb4cc596107f8c6f9ffdc0a770189f",
+          "op": "midpoint",
+          "arm": "stock",
+          "sha256": "3705c33b70bd119e82e351278f69e6ca751b1765a4fa2188476c4ebdedf056e0",
+          "wall": 3.4121852829121053,
+          "operator_seconds": 2.97037711227,
+          "rss_kib": 584088,
+          "count": 19996,
+          "max_abs_native": 1.1641532182693481e-09
+        }
+      ]
+    },
+    {
+      "job": "133937339",
+      "task": 4,
+      "dt": "aa",
+      "host": "node-08c0c",
+      "cpus": [
+        4
+      ],
+      "rows": [
+        {
+          "binary": "31569b5ee9b3d2ca1454eb396223461b15bb4cc596107f8c6f9ffdc0a770189f",
+          "op": "regular",
+          "arm": "stock",
+          "sha256": "ccde20e8150c5d6f9ec61e6f732f64da4828cb1c96196b1152a17fdb0bd132cf",
+          "wall": 234.89126501511782,
+          "operator_seconds": 234.72922555,
+          "rss_kib": 3558588,
+          "count": 19996,
+          "max_abs_native": 0.0
+        },
+        {
+          "binary": "31569b5ee9b3d2ca1454eb396223461b15bb4cc596107f8c6f9ffdc0a770189f",
+          "op": "midpoint",
+          "arm": "stock",
+          "sha256": "f684bdb85b178f8bf482b438c5e1e82610d2cfd5e8598aadb05aa8a4859fee98",
+          "wall": 9.203429986722767,
+          "operator_seconds": 9.05965109589,
+          "rss_kib": 741612,
+          "count": 19996,
+          "max_abs_native": 3.14321368932724e-09
+        },
+        {
+          "binary": "14d0431b2728f09e4182790ca9e059c7747a77bd3583efd2ed52c5117598aade",
+          "op": "midpoint",
+          "arm": "newer",
+          "sha256": "f684bdb85b178f8bf482b438c5e1e82610d2cfd5e8598aadb05aa8a4859fee98",
+          "wall": 5.752416002098471,
+          "operator_seconds": 5.60434846813,
+          "rss_kib": 741624,
+          "count": 19996,
+          "max_abs_native": 3.14321368932724e-09
+        },
+        {
+          "binary": "5ff4ccfb4f13b31b678d0d3e62e50f01f3a3a6357f774e7849415ca482c65548",
+          "op": "midpoint",
+          "arm": "sibling",
+          "sha256": "f684bdb85b178f8bf482b438c5e1e82610d2cfd5e8598aadb05aa8a4859fee98",
+          "wall": 9.223303020000458,
+          "operator_seconds": 9.08177147992,
+          "rss_kib": 539232,
+          "count": 19996,
+          "max_abs_native": 3.14321368932724e-09
+        }
+      ]
+    },
+    {
+      "job": "133937339",
+      "task": 5,
+      "dt": "aa",
+      "host": "node-08c0c",
+      "cpus": [
+        6
+      ],
+      "rows": [
+        {
+          "binary": "31569b5ee9b3d2ca1454eb396223461b15bb4cc596107f8c6f9ffdc0a770189f",
+          "op": "midpoint",
+          "arm": "stock",
+          "sha256": "f684bdb85b178f8bf482b438c5e1e82610d2cfd5e8598aadb05aa8a4859fee98",
+          "wall": 10.6629199096933,
+          "operator_seconds": 10.4955781591,
+          "rss_kib": 741480,
+          "count": 19996,
+          "max_abs_native": 3.14321368932724e-09
+        },
+        {
+          "binary": "14d0431b2728f09e4182790ca9e059c7747a77bd3583efd2ed52c5117598aade",
+          "op": "midpoint",
+          "arm": "newer",
+          "sha256": "f684bdb85b178f8bf482b438c5e1e82610d2cfd5e8598aadb05aa8a4859fee98",
+          "wall": 6.23145295586437,
+          "operator_seconds": 6.08232161682,
+          "rss_kib": 741564,
+          "count": 19996,
+          "max_abs_native": 3.14321368932724e-09
+        },
+        {
+          "binary": "5ff4ccfb4f13b31b678d0d3e62e50f01f3a3a6357f774e7849415ca482c65548",
+          "op": "midpoint",
+          "arm": "sibling",
+          "sha256": "f684bdb85b178f8bf482b438c5e1e82610d2cfd5e8598aadb05aa8a4859fee98",
+          "wall": 9.417828106787056,
+          "operator_seconds": 9.25614269404,
+          "rss_kib": 539336,
+          "count": 19996,
+          "max_abs_native": 3.14321368932724e-09
+        },
+        {
+          "binary": "31569b5ee9b3d2ca1454eb396223461b15bb4cc596107f8c6f9ffdc0a770189f",
+          "op": "regular",
+          "arm": "stock",
+          "sha256": "ccde20e8150c5d6f9ec61e6f732f64da4828cb1c96196b1152a17fdb0bd132cf",
+          "wall": 233.58050833409652,
+          "operator_seconds": 233.424993043,
+          "rss_kib": 3558756,
+          "count": 19996,
+          "max_abs_native": 0.0
+        }
+      ]
+    },
+    {
+      "job": "133937339",
+      "task": 6,
+      "dt": "aa",
+      "host": "node-08c0c",
+      "cpus": [
+        2
+      ],
+      "rows": [
+        {
+          "binary": "14d0431b2728f09e4182790ca9e059c7747a77bd3583efd2ed52c5117598aade",
+          "op": "midpoint",
+          "arm": "newer",
+          "sha256": "f684bdb85b178f8bf482b438c5e1e82610d2cfd5e8598aadb05aa8a4859fee98",
+          "wall": 7.134592494927347,
+          "operator_seconds": 6.98535470571,
+          "rss_kib": 741544,
+          "count": 19996,
+          "max_abs_native": 3.14321368932724e-09
+        },
+        {
+          "binary": "5ff4ccfb4f13b31b678d0d3e62e50f01f3a3a6357f774e7849415ca482c65548",
+          "op": "midpoint",
+          "arm": "sibling",
+          "sha256": "f684bdb85b178f8bf482b438c5e1e82610d2cfd5e8598aadb05aa8a4859fee98",
+          "wall": 10.868606194388121,
+          "operator_seconds": 10.7103075599,
+          "rss_kib": 539220,
+          "count": 19996,
+          "max_abs_native": 3.14321368932724e-09
+        },
+        {
+          "binary": "31569b5ee9b3d2ca1454eb396223461b15bb4cc596107f8c6f9ffdc0a770189f",
+          "op": "regular",
+          "arm": "stock",
+          "sha256": "ccde20e8150c5d6f9ec61e6f732f64da4828cb1c96196b1152a17fdb0bd132cf",
+          "wall": 244.3276994540356,
+          "operator_seconds": 244.162983828,
+          "rss_kib": 3558868,
+          "count": 19996,
+          "max_abs_native": 0.0
+        },
+        {
+          "binary": "31569b5ee9b3d2ca1454eb396223461b15bb4cc596107f8c6f9ffdc0a770189f",
+          "op": "midpoint",
+          "arm": "stock",
+          "sha256": "f684bdb85b178f8bf482b438c5e1e82610d2cfd5e8598aadb05aa8a4859fee98",
+          "wall": 8.894250054843724,
+          "operator_seconds": 8.74940941902,
+          "rss_kib": 741796,
+          "count": 19996,
+          "max_abs_native": 3.14321368932724e-09
+        }
+      ]
+    }
+  ],
+  "kew_input": {
+    "locus": "4471 D2HGDH",
+    "records": 16594,
+    "unique_species": 16594,
+    "tree_tips": 16594,
+    "eligible": 11526,
+    "excluded": {
+      "partial_gap": 771,
+      "coverage": 3327,
+      "stop": 757,
+      "unmatched_tree": 213
+    },
+    "tips": 10000,
+    "dna_columns": 1416,
+    "protein_columns": 472,
+    "label_map_sha256": "c4e7653dc30bfe87cffe710b133600f3f251b8f3a0bbc0ad50da7c722455f930",
+    "inputs": {
+      "dna": {
+        "alignment.fa": "bd21366fb9b62a9cd07b04cb40e23b7edb376f202670d00543bc5e3adfa88dc5",
+        "gene.nwk": "7ea444763a62b92c778eebe01b5ada651983cf88147c8fcaf32b358283a0d0ae",
+        "species.nwk": "7ea444763a62b92c778eebe01b5ada651983cf88147c8fcaf32b358283a0d0ae",
+        "mapping.tsv": "ef949059ff0a2651748851cb57a3292854c8f46dbf845db9b16c9a75cc29b952"
+      },
+      "aa": {
+        "alignment.fa": "a98ac31a8bc470222e463a879370f36e9c4bc00b12789ce5b4a4828f193191ac",
+        "gene.nwk": "7ea444763a62b92c778eebe01b5ada651983cf88147c8fcaf32b358283a0d0ae",
+        "species.nwk": "7ea444763a62b92c778eebe01b5ada651983cf88147c8fcaf32b358283a0d0ae",
+        "mapping.tsv": "ef949059ff0a2651748851cb57a3292854c8f46dbf845db9b16c9a75cc29b952"
+      }
+    }
+  },
+  "checks": {
+    "macOS_reference": "107/107",
+    "linux_native": "79/79",
+    "linux_source_sha256": "9569d2651ae91cf33c6d01dccbf7f218a2b9c9f8d5e4ab4f836470e7ad80ec47",
+    "linux_log_sha256": "fa01ea58c0225a4adf0fb92e25ce98a2179a4c6d35fcd9eff895262225f352a8"
+  }
+}
