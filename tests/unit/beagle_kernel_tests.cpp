@@ -20,9 +20,37 @@ void reference(double* out,const double* p1,const double* m1,const double* p2,co
   out[v+i]=(a1+b1)*(a2+b2);
  }
 }
-#if defined(__aarch64__) && defined(__ARM_NEON)
+#if AIOI_TEST_AVX20_ENABLED && defined(__x86_64__)
+#include "beagle_x86_partials.hpp"
+static void check_dna_avx() {
+    constexpr int patterns=17,padded=19,cats=4;
+    const std::size_t count=padded*4*cats;
+    std::vector<double> a(count),b(count),left(20*cats),right(20*cats),got(count,-3.),want(got);
+    std::vector<int> states(patterns);
+    for(std::size_t i=0;i<count;++i) {a[i]=((i*17)%91)/113.;b[i]=((i*7+1)%89)/97.;}
+    for(std::size_t i=0;i<left.size();++i){left[i]=((i*3+11)%41)/43.;right[i]=((i*13+2)%47)/59.;}
+    for(int i=0;i<patterns;++i) states[i]=i%5;
+    for(bool compact:{false,true}) {
+        const auto ok=compact?aioi_beagle::dna_states(got.data(),states.data(),left.data(),b.data(),right.data(),padded,cats,2,patterns):
+            aioi_beagle::dna_partials(got.data(),a.data(),left.data(),b.data(),right.data(),padded,cats,2,patterns);
+        if(!ok) throw std::runtime_error("DNA AVX rejected distinct partials");
+        for(int k=0;k<cats;++k) for(int i=2;i<patterns;++i) for(int state=0;state<4;++state) {
+            const auto pos=(k*padded+i)*4;
+            const auto m=k*20+state*5;
+            double x=left[m]*a[pos],y=right[m]*b[pos];
+            for(int j=1;j<4;++j) {x+=left[m+j]*a[pos+j];y+=right[m+j]*b[pos+j];}
+            want[pos+state]=(compact?left[m+states[i]]:x)*y;
+        }
+        if(std::memcmp(got.data(),want.data(),count*sizeof(double))) throw std::runtime_error("DNA AVX ordered partials mismatch");
+    }
+    if(aioi_beagle::dna_partials(a.data(),a.data(),left.data(),b.data(),right.data(),padded,cats,0,patterns)||
+       aioi_beagle::dna_states(b.data(),states.data(),left.data(),b.data(),right.data(),padded,cats,0,patterns))
+        throw std::runtime_error("DNA AVX must delegate overlapping buffers to the scalar kernel");
+}
+#elif defined(__aarch64__) && defined(__ARM_NEON)
 #include "beagle_arm64_partials.hpp"
-
+#endif
+#if (AIOI_TEST_AVX20_ENABLED && defined(__x86_64__)) || (defined(__aarch64__) && defined(__ARM_NEON))
 template<int States>
 void check_log_scaling() {
     constexpr int patterns=11, padded=13;
@@ -66,7 +94,9 @@ int main(int argc,char** argv){
  __builtin_cpu_init();require_vector|=__builtin_cpu_supports("avx");
 #endif
  try{
-#if defined(__aarch64__) && defined(__ARM_NEON)
+#if AIOI_TEST_AVX20_ENABLED && defined(__x86_64__)
+    if(__builtin_cpu_supports("avx")) {check_log_scaling<4>();check_log_scaling<20>();check_dna_avx();}
+#elif defined(__aarch64__) && defined(__ARM_NEON)
     check_log_scaling<4>();check_log_scaling<20>();
 #endif
 for(bool vector:{false,true})for(int patterns:{1,17,119,256})for(int cats:{1,5,9}){

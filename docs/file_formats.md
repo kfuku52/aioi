@@ -92,6 +92,13 @@ log units. If it also fails to find a better SPR, aioi scans at the requested
 radius with no directional filter. Use radius 0 or at least 4 with staging.
 The default is `off`. The run report records `search.spr_staging_enabled`.
 
+With 500–999 tips, eligible four-category FreeRate ML scans share sequence
+likelihoods for both NNI exchanges and across SPR grafts at radii 2, 4 and
+unrestricted. Likelihoods use the current branch lengths and rate model.
+The ordinary scorer verifies contenders near the incumbent, and the search
+still evaluates the reconciliation for each tested rearrangement. Site-blocked
+and explicitly memory-limited analyses retain the streaming scorer.
+
 `--spr-staging radius4-then-full` uses radius 4 with the ordinary branch and
 model refinement. Once a round stalls, it tries the unrestricted SPR
 neighborhood. An improvement returns the search to radius 4. A completed

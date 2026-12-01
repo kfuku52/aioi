@@ -280,6 +280,10 @@ function(aioi_add_log_scaling source_name class_name states)
     string(SUBSTRING "${body}" 0 ${split} prefix)
     string(SUBSTRING "${body}" ${split} -1 suffix)
     set(${source_name} "${prefix}
+#if defined(AIOI_BEAGLE_X86_PARTIALS)
+    if (kStateCount == ${states} && P_PAD == 0 && kCategoryCount == 4 && (kFlags & BEAGLE_FLAG_SCALERS_LOG) &&
+        __builtin_cpu_supports(\"avx\") && aioi_beagle::scale_four_categories<${states}>(destP, scaleFactors, cumulativeScaleFactors, kPatternCount, kPaddedPatternCount)) return;
+#endif
 #if defined(AIOI_BEAGLE_ARM64_PARTIALS) && defined(__aarch64__) && defined(__ARM_NEON)
     if (kStateCount == ${states} && P_PAD == 0 && kCategoryCount == 4 && (kFlags & BEAGLE_FLAG_SCALERS_LOG) &&
         aioi_beagle::scale_four_categories<${states}>(destP, scaleFactors, cumulativeScaleFactors,
@@ -288,12 +292,36 @@ function(aioi_add_log_scaling source_name class_name states)
 ${suffix}" PARENT_SCOPE)
 endfunction()
 aioi_add_log_scaling(cpu_source BeagleCPUImpl 20)
+string(PREPEND cpu_source "#if defined(AIOI_BEAGLE_X86_PARTIALS)\n#include \"beagle_x86_partials.hpp\"\n#endif\n")
 file(SHA256 "${beagle_src}/CPU/BeagleCPU4StateImpl.hpp" aioi_cpu4_hash)
 if(NOT aioi_cpu4_hash STREQUAL "85f67b8ef6c136d43b78f021e5f11e417a19fc5bb5df38efbcd03d8f5ed074fb")
     message(FATAL_ERROR "BEAGLE four-state kernel differs from audited commit")
 endif()
 file(READ "${beagle_src}/CPU/BeagleCPU4StateImpl.hpp" cpu4_source)
 aioi_add_log_scaling(cpu4_source BeagleCPU4StateImpl 4)
+foreach(method IN ITEMS calcPartialsPartials calcStatesPartials)
+    string(FIND "${cpu4_source}" "void BeagleCPU4StateImpl<BEAGLE_CPU_GENERIC>::${method}(" start)
+    if(start LESS 0)
+        message(FATAL_ERROR "Audited BEAGLE DNA method ${method} changed")
+    endif()
+    string(SUBSTRING "${cpu4_source}" ${start} -1 body)
+    string(FIND "${body}" "{" brace)
+    math(EXPR split "${start}+${brace}+1")
+    string(SUBSTRING "${cpu4_source}" 0 ${split} prefix)
+    string(SUBSTRING "${cpu4_source}" ${split} -1 suffix)
+    if(method STREQUAL "calcPartialsPartials")
+        set(call "dna_partials(destP,partials1,matrices1,partials2,matrices2")
+    else()
+        set(call "dna_states(destP,states1,matrices1,partials2,matrices2")
+    endif()
+    set(cpu4_source "${prefix}
+#if defined(AIOI_BEAGLE_X86_PARTIALS)
+    if (T_PAD == 1 && P_PAD == 0 && __builtin_cpu_supports(\"avx\") &&
+        aioi_beagle::${call},kPaddedPatternCount,kCategoryCount,startPattern,endPattern)) return;
+#endif
+${suffix}")
+endforeach()
+
 file(CONFIGURE OUTPUT "${CMAKE_BINARY_DIR}/beagle-overlay/libhmsbeagle/CPU/BeagleCPU4StateImpl.hpp" CONTENT "${cpu4_source}" @ONLY)
 file(CONFIGURE OUTPUT "${CMAKE_BINARY_DIR}/beagle-overlay/libhmsbeagle/CPU/BeagleCPUImpl.hpp" CONTENT "${cpu_source}" @ONLY)
 add_library(aioi_beagle SHARED
@@ -340,6 +368,8 @@ if(AIOI_ENABLE_CPU_SIMD AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(aarch64|arm64|ARM6
 endif()
 if(aioi_beagle_avx20)
     target_sources(aioi_beagle_cpu PRIVATE "${CMAKE_CURRENT_LIST_DIR}/beagle_avx20.cpp")
+    target_compile_definitions(aioi_beagle_cpu PRIVATE AIOI_BEAGLE_X86_PARTIALS=1)
+    target_include_directories(aioi_beagle_cpu PRIVATE "${CMAKE_CURRENT_LIST_DIR}")
 endif()
 # A newly introduced include overlay is not in an existing Ninja/Make depfile.
 # Explicitly invalidate the CPU object when the generated header changes.

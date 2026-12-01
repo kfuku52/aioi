@@ -1,0 +1,1130 @@
+{
+  "date_jst": "2026-12-02",
+  "tested_models": [
+    "GTR+R4",
+    "LG+R4"
+  ],
+  "empirical_input": "Triphyophyllum OG0000042, the supplied IQ-TREE starts, 502 copies, 1503 DNA or 501 protein sites.",
+  "spr_radius_and_nni": "A site block supplies the original outside likelihoods. Local cuts update the path up to the highest endpoint in the radius and the affected descendant edges. NNI scores sum both exchanges across every internal edge retaining each exchanged stem.",
+  "arm64_operator_checks": {
+    "full_radius_2_and_4_scans": [
+      {
+        "dt": "dna",
+        "rep": 0,
+        "radius": 4,
+        "times": {
+          "midpoint": 7.43419554201,
+          "regular": 33.2796964999
+        },
+        "count": 11342,
+        "max_absolute": 5.238689482212067e-10
+      },
+      {
+        "dt": "dna",
+        "rep": 1,
+        "radius": 4,
+        "times": {
+          "regular": 19.2894601668,
+          "midpoint": 4.52794666681
+        },
+        "count": 11342,
+        "max_absolute": 5.238689482212067e-10
+      },
+      {
+        "dt": "dna",
+        "rep": 2,
+        "radius": 4,
+        "times": {
+          "midpoint": 8.18105274998,
+          "regular": 24.8678562918
+        },
+        "count": 11342,
+        "max_absolute": 5.238689482212067e-10
+      },
+      {
+        "dt": "aa",
+        "rep": 0,
+        "radius": 4,
+        "times": {
+          "midpoint": 13.8342257091,
+          "regular": 77.5432637918
+        },
+        "count": 11336,
+        "max_absolute": 6.83940015733242e-10
+      },
+      {
+        "dt": "aa",
+        "rep": 1,
+        "radius": 4,
+        "times": {
+          "regular": 41.9831479171,
+          "midpoint": 4.91635816707
+        },
+        "count": 11336,
+        "max_absolute": 6.83940015733242e-10
+      },
+      {
+        "dt": "aa",
+        "rep": 2,
+        "radius": 4,
+        "times": {
+          "midpoint": 5.856726208,
+          "regular": 54.8566533332
+        },
+        "count": 11336,
+        "max_absolute": 6.83940015733242e-10
+      },
+      {
+        "dt": "dna",
+        "rep": 0,
+        "radius": 2,
+        "times": {
+          "midpoint": 0.695339958183,
+          "regular": 2.60247504083
+        },
+        "count": 1994,
+        "max_absolute": 5.238689482212067e-10
+      },
+      {
+        "dt": "dna",
+        "rep": 1,
+        "radius": 2,
+        "times": {
+          "regular": 1.48319095792,
+          "midpoint": 0.773378167069
+        },
+        "count": 1994,
+        "max_absolute": 5.238689482212067e-10
+      },
+      {
+        "dt": "dna",
+        "rep": 2,
+        "radius": 2,
+        "times": {
+          "midpoint": 0.745514250128,
+          "regular": 1.45729229203
+        },
+        "count": 1994,
+        "max_absolute": 5.238689482212067e-10
+      },
+      {
+        "dt": "aa",
+        "rep": 0,
+        "radius": 2,
+        "times": {
+          "midpoint": 3.20051558316,
+          "regular": 7.41270166705
+        },
+        "count": 1994,
+        "max_absolute": 2.0372681319713593e-10
+      },
+      {
+        "dt": "aa",
+        "rep": 1,
+        "radius": 2,
+        "times": {
+          "regular": 6.12256158399,
+          "midpoint": 2.89189079101
+        },
+        "count": 1994,
+        "max_absolute": 2.0372681319713593e-10
+      },
+      {
+        "dt": "aa",
+        "rep": 2,
+        "radius": 2,
+        "times": {
+          "midpoint": 2.58842687495,
+          "regular": 6.65420795884
+        },
+        "count": 1994,
+        "max_absolute": 2.0372681319713593e-10
+      }
+    ],
+    "full_nni_scans": [
+      {
+        "dt": "dna",
+        "rep": 0,
+        "radius": 1,
+        "times": {
+          "midpoint": 0.148083374836,
+          "regular": 1.89241162501
+        },
+        "count": 1000,
+        "max_absolute": 8.731149137020111e-11
+      },
+      {
+        "dt": "dna",
+        "rep": 1,
+        "radius": 1,
+        "times": {
+          "regular": 2.47790095792,
+          "midpoint": 0.0988740418106
+        },
+        "count": 1000,
+        "max_absolute": 8.731149137020111e-11
+      },
+      {
+        "dt": "dna",
+        "rep": 2,
+        "radius": 1,
+        "times": {
+          "midpoint": 0.0837008748204,
+          "regular": 2.45253016707
+        },
+        "count": 1000,
+        "max_absolute": 8.731149137020111e-11
+      },
+      {
+        "dt": "aa",
+        "rep": 0,
+        "radius": 1,
+        "times": {
+          "midpoint": 0.750112375012,
+          "regular": 8.88599975011
+        },
+        "count": 1000,
+        "max_absolute": 1.7462298274040222e-10
+      },
+      {
+        "dt": "aa",
+        "rep": 1,
+        "radius": 1,
+        "times": {
+          "regular": 7.047690209,
+          "midpoint": 0.733496040804
+        },
+        "count": 1000,
+        "max_absolute": 1.7462298274040222e-10
+      },
+      {
+        "dt": "aa",
+        "rep": 2,
+        "radius": 1,
+        "times": {
+          "midpoint": 0.71850358299,
+          "regular": 5.94775270787
+        },
+        "count": 1000,
+        "max_absolute": 1.7462298274040222e-10
+      }
+    ],
+    "unrestricted_spr_prefix": [
+      {
+        "dt": "dna",
+        "rep": 0,
+        "order": [
+          "midpoint",
+          "regular"
+        ],
+        "count": 15916,
+        "max_absolute": 5.820766091346741e-10,
+        "times": {
+          "midpoint": 0.992406458827,
+          "regular": 11.7874672499
+        }
+      },
+      {
+        "dt": "dna",
+        "rep": 1,
+        "order": [
+          "regular",
+          "midpoint"
+        ],
+        "count": 15916,
+        "max_absolute": 5.820766091346741e-10,
+        "times": {
+          "regular": 10.9388794589,
+          "midpoint": 1.00333179091
+        }
+      },
+      {
+        "dt": "dna",
+        "rep": 2,
+        "order": [
+          "midpoint",
+          "regular"
+        ],
+        "count": 15916,
+        "max_absolute": 5.820766091346741e-10,
+        "times": {
+          "midpoint": 1.0552853751,
+          "regular": 11.6706064579
+        }
+      },
+      {
+        "dt": "aa",
+        "rep": 0,
+        "order": [
+          "midpoint",
+          "regular"
+        ],
+        "count": 15924,
+        "max_absolute": 1.7462298274040222e-10,
+        "times": {
+          "midpoint": 5.76783920918,
+          "regular": 82.5492296671
+        }
+      },
+      {
+        "dt": "aa",
+        "rep": 1,
+        "order": [
+          "regular",
+          "midpoint"
+        ],
+        "times": {
+          "regular": 144.466608833,
+          "midpoint": 4.38281620899
+        },
+        "count": 15924,
+        "max_absolute": 1.7462298274040222e-10
+      },
+      {
+        "dt": "aa",
+        "rep": 2,
+        "order": [
+          "midpoint",
+          "regular"
+        ],
+        "times": {
+          "midpoint": 3.962190083,
+          "regular": 68.4591253751
+        },
+        "count": 15924,
+        "max_absolute": 1.7462298274040222e-10
+      }
+    ],
+    "conditions": "Apple M2 Max, one process per arm, three paired repetitions on the same input, mixed host load; timing is descriptive. Every per-proposal sequence log likelihood was checked against the ordinary stream."
+  },
+  "epyc_paired_250000_joint_evaluations": {
+    "radius4_then_full_pushed_against_integrated": [
+      {
+        "model": "GTR+R4",
+        "job": "133931582",
+        "host": "node-0e153",
+        "cores": [
+          12
+        ],
+        "order": [
+          "pushed",
+          "integrated"
+        ],
+        "wall_speedup": 1.3655657835516426,
+        "archive_sha256": "c910af5529ce2d7efc390870209b19c3c2d7a92402c96bd84d3dd1ff4564ba29",
+        "scientific_fields_matched": [
+          "scores",
+          "evaluations",
+          "stop",
+          "tree_sha256",
+          "trace_content",
+          "model",
+          "substitution_Q",
+          "topology_candidates"
+        ],
+        "returned_scores": {
+          "feasible": true,
+          "log_sequence": -151931.7157881555,
+          "log_reconciliation": -2793.2764226720446,
+          "log_ascertainment_correction": 0.16818372582862312,
+          "log_parameter_prior": 0,
+          "objective_value": -154724.99221082754,
+          "objective_kind": "joint_tree_ml"
+        },
+        "runs": [
+          {
+            "trace_content": "257aeeab72bb77d5c52f8781ee9cd44035a3ada13f71e08855d4ea7c529480de",
+            "arm": "pushed",
+            "binary_sha256": "9556746a17980ead4f221fd216d0114f97ae6cefcad825768e73740e4d3fc1bf",
+            "exit_code": 6,
+            "wall_seconds": 192.4530114880763,
+            "peak_rss_kib": 818040,
+            "evaluations": 250000,
+            "stop": "max-evaluations",
+            "tree_sha256": "10ee4faf349442efe790202bb8e506185226ac2c01e797b062ab471c1ebbc6e3",
+            "search_trace_sha256": "c42e48d9b5f17955dde433017e9e60e4cff16dd4865b8422ef2033a7bb878fe1",
+            "topology_candidates": 26827
+          },
+          {
+            "trace_content": "257aeeab72bb77d5c52f8781ee9cd44035a3ada13f71e08855d4ea7c529480de",
+            "arm": "integrated",
+            "binary_sha256": "acd1612d946e8a100d2a41af1301ea33dbbb8dccd65733452a092a63af2d9fa1",
+            "exit_code": 6,
+            "wall_seconds": 140.93280148506165,
+            "peak_rss_kib": 880680,
+            "evaluations": 250000,
+            "stop": "max-evaluations",
+            "tree_sha256": "10ee4faf349442efe790202bb8e506185226ac2c01e797b062ab471c1ebbc6e3",
+            "search_trace_sha256": "c42e48d9b5f17955dde433017e9e60e4cff16dd4865b8422ef2033a7bb878fe1",
+            "topology_candidates": 26827
+          }
+        ]
+      },
+      {
+        "model": "GTR+R4",
+        "job": "133931582",
+        "host": "node-e1ac5",
+        "cores": [
+          2
+        ],
+        "order": [
+          "integrated",
+          "pushed"
+        ],
+        "wall_speedup": 1.3343429418199217,
+        "archive_sha256": "aa2987d07a942e813b295d3291e72a9576fed901432589541992bc473142580d",
+        "scientific_fields_matched": [
+          "scores",
+          "evaluations",
+          "stop",
+          "tree_sha256",
+          "trace_content",
+          "model",
+          "substitution_Q",
+          "topology_candidates"
+        ],
+        "returned_scores": {
+          "feasible": true,
+          "log_sequence": -151931.7157881555,
+          "log_reconciliation": -2793.2764226720446,
+          "log_ascertainment_correction": 0.16818372582862312,
+          "log_parameter_prior": 0,
+          "objective_value": -154724.99221082754,
+          "objective_kind": "joint_tree_ml"
+        },
+        "runs": [
+          {
+            "trace_content": "257aeeab72bb77d5c52f8781ee9cd44035a3ada13f71e08855d4ea7c529480de",
+            "arm": "pushed",
+            "binary_sha256": "9556746a17980ead4f221fd216d0114f97ae6cefcad825768e73740e4d3fc1bf",
+            "exit_code": 6,
+            "wall_seconds": 184.24675395712256,
+            "peak_rss_kib": 817984,
+            "evaluations": 250000,
+            "stop": "max-evaluations",
+            "tree_sha256": "10ee4faf349442efe790202bb8e506185226ac2c01e797b062ab471c1ebbc6e3",
+            "search_trace_sha256": "c42e48d9b5f17955dde433017e9e60e4cff16dd4865b8422ef2033a7bb878fe1",
+            "topology_candidates": 26827
+          },
+          {
+            "trace_content": "257aeeab72bb77d5c52f8781ee9cd44035a3ada13f71e08855d4ea7c529480de",
+            "arm": "integrated",
+            "binary_sha256": "acd1612d946e8a100d2a41af1301ea33dbbb8dccd65733452a092a63af2d9fa1",
+            "exit_code": 6,
+            "wall_seconds": 138.0805100267753,
+            "peak_rss_kib": 880700,
+            "evaluations": 250000,
+            "stop": "max-evaluations",
+            "tree_sha256": "10ee4faf349442efe790202bb8e506185226ac2c01e797b062ab471c1ebbc6e3",
+            "search_trace_sha256": "c42e48d9b5f17955dde433017e9e60e4cff16dd4865b8422ef2033a7bb878fe1",
+            "topology_candidates": 26827
+          }
+        ]
+      },
+      {
+        "model": "GTR+R4",
+        "job": "133931582",
+        "host": "node-e1ac5",
+        "cores": [
+          3
+        ],
+        "order": [
+          "pushed",
+          "integrated"
+        ],
+        "wall_speedup": 1.3949328557240606,
+        "archive_sha256": "e9ad35f39865a6eb34e645902db65c02e598ef9cd324df16d095677b41f12eb4",
+        "scientific_fields_matched": [
+          "scores",
+          "evaluations",
+          "stop",
+          "tree_sha256",
+          "trace_content",
+          "model",
+          "substitution_Q",
+          "topology_candidates"
+        ],
+        "returned_scores": {
+          "feasible": true,
+          "log_sequence": -151931.7157881555,
+          "log_reconciliation": -2793.2764226720446,
+          "log_ascertainment_correction": 0.16818372582862312,
+          "log_parameter_prior": 0,
+          "objective_value": -154724.99221082754,
+          "objective_kind": "joint_tree_ml"
+        },
+        "runs": [
+          {
+            "trace_content": "257aeeab72bb77d5c52f8781ee9cd44035a3ada13f71e08855d4ea7c529480de",
+            "arm": "pushed",
+            "binary_sha256": "9556746a17980ead4f221fd216d0114f97ae6cefcad825768e73740e4d3fc1bf",
+            "exit_code": 6,
+            "wall_seconds": 185.76668929867446,
+            "peak_rss_kib": 818136,
+            "evaluations": 250000,
+            "stop": "max-evaluations",
+            "tree_sha256": "10ee4faf349442efe790202bb8e506185226ac2c01e797b062ab471c1ebbc6e3",
+            "search_trace_sha256": "c42e48d9b5f17955dde433017e9e60e4cff16dd4865b8422ef2033a7bb878fe1",
+            "topology_candidates": 26827
+          },
+          {
+            "trace_content": "257aeeab72bb77d5c52f8781ee9cd44035a3ada13f71e08855d4ea7c529480de",
+            "arm": "integrated",
+            "binary_sha256": "acd1612d946e8a100d2a41af1301ea33dbbb8dccd65733452a092a63af2d9fa1",
+            "exit_code": 6,
+            "wall_seconds": 133.17249539028853,
+            "peak_rss_kib": 880704,
+            "evaluations": 250000,
+            "stop": "max-evaluations",
+            "tree_sha256": "10ee4faf349442efe790202bb8e506185226ac2c01e797b062ab471c1ebbc6e3",
+            "search_trace_sha256": "c42e48d9b5f17955dde433017e9e60e4cff16dd4865b8422ef2033a7bb878fe1",
+            "topology_candidates": 26827
+          }
+        ]
+      },
+      {
+        "model": "LG+R4",
+        "job": "133931582",
+        "host": "node-e1ac5",
+        "cores": [
+          4
+        ],
+        "order": [
+          "pushed",
+          "integrated"
+        ],
+        "wall_speedup": 1.3295292077092902,
+        "archive_sha256": "768a6b8995fdc99e801dcc55af090497fd84523eeeb591c596698692b2d8d961",
+        "scientific_fields_matched": [
+          "scores",
+          "evaluations",
+          "stop",
+          "tree_sha256",
+          "trace_content",
+          "model",
+          "substitution_Q",
+          "topology_candidates"
+        ],
+        "returned_scores": {
+          "feasible": true,
+          "log_sequence": -77960.54989818798,
+          "log_reconciliation": -2809.7898953292724,
+          "log_ascertainment_correction": 0.16818372582862312,
+          "log_parameter_prior": 0,
+          "objective_value": -80770.33979351725,
+          "objective_kind": "joint_tree_ml"
+        },
+        "runs": [
+          {
+            "trace_content": "360f6ad50af3f7096fa08e86d6866f70dd20410c4a3da4293e1191964b4cc5b1",
+            "arm": "pushed",
+            "binary_sha256": "9556746a17980ead4f221fd216d0114f97ae6cefcad825768e73740e4d3fc1bf",
+            "exit_code": 6,
+            "wall_seconds": 378.1774009121582,
+            "peak_rss_kib": 1196948,
+            "evaluations": 250000,
+            "stop": "max-evaluations",
+            "tree_sha256": "bea5f7b6b71fbf295d21010ab0938af9dac39129cbca3627392c7948413a0e32",
+            "search_trace_sha256": "66ca4189bf9aa954439a6f3d9d8e0f59f0d5dbfb764f4420f59684a29ce2d17c",
+            "topology_candidates": 28378
+          },
+          {
+            "trace_content": "360f6ad50af3f7096fa08e86d6866f70dd20410c4a3da4293e1191964b4cc5b1",
+            "arm": "integrated",
+            "binary_sha256": "acd1612d946e8a100d2a41af1301ea33dbbb8dccd65733452a092a63af2d9fa1",
+            "exit_code": 6,
+            "wall_seconds": 284.44459792179987,
+            "peak_rss_kib": 1318968,
+            "evaluations": 250000,
+            "stop": "max-evaluations",
+            "tree_sha256": "bea5f7b6b71fbf295d21010ab0938af9dac39129cbca3627392c7948413a0e32",
+            "search_trace_sha256": "66ca4189bf9aa954439a6f3d9d8e0f59f0d5dbfb764f4420f59684a29ce2d17c",
+            "topology_candidates": 28378
+          }
+        ]
+      },
+      {
+        "model": "LG+R4",
+        "job": "133931582",
+        "host": "node-bc30b",
+        "cores": [
+          12
+        ],
+        "order": [
+          "integrated",
+          "pushed"
+        ],
+        "wall_speedup": 1.48096635941274,
+        "archive_sha256": "46d7b85fb86478298a31e4a8f1ba6a9b2d30e577afefdf436f5dd1defbb74eb5",
+        "scientific_fields_matched": [
+          "scores",
+          "evaluations",
+          "stop",
+          "tree_sha256",
+          "trace_content",
+          "model",
+          "substitution_Q",
+          "topology_candidates"
+        ],
+        "returned_scores": {
+          "feasible": true,
+          "log_sequence": -77960.54989818798,
+          "log_reconciliation": -2809.7898953292724,
+          "log_ascertainment_correction": 0.16818372582862312,
+          "log_parameter_prior": 0,
+          "objective_value": -80770.33979351725,
+          "objective_kind": "joint_tree_ml"
+        },
+        "runs": [
+          {
+            "trace_content": "360f6ad50af3f7096fa08e86d6866f70dd20410c4a3da4293e1191964b4cc5b1",
+            "arm": "pushed",
+            "binary_sha256": "9556746a17980ead4f221fd216d0114f97ae6cefcad825768e73740e4d3fc1bf",
+            "exit_code": 6,
+            "wall_seconds": 346.44183221971616,
+            "peak_rss_kib": 1196796,
+            "evaluations": 250000,
+            "stop": "max-evaluations",
+            "tree_sha256": "bea5f7b6b71fbf295d21010ab0938af9dac39129cbca3627392c7948413a0e32",
+            "search_trace_sha256": "66ca4189bf9aa954439a6f3d9d8e0f59f0d5dbfb764f4420f59684a29ce2d17c",
+            "topology_candidates": 28378
+          },
+          {
+            "trace_content": "360f6ad50af3f7096fa08e86d6866f70dd20410c4a3da4293e1191964b4cc5b1",
+            "arm": "integrated",
+            "binary_sha256": "acd1612d946e8a100d2a41af1301ea33dbbb8dccd65733452a092a63af2d9fa1",
+            "exit_code": 6,
+            "wall_seconds": 233.92957579204813,
+            "peak_rss_kib": 1319272,
+            "evaluations": 250000,
+            "stop": "max-evaluations",
+            "tree_sha256": "bea5f7b6b71fbf295d21010ab0938af9dac39129cbca3627392c7948413a0e32",
+            "search_trace_sha256": "66ca4189bf9aa954439a6f3d9d8e0f59f0d5dbfb764f4420f59684a29ce2d17c",
+            "topology_candidates": 28378
+          }
+        ]
+      },
+      {
+        "model": "LG+R4",
+        "job": "133931582",
+        "host": "node-e1ac5",
+        "cores": [
+          5
+        ],
+        "order": [
+          "pushed",
+          "integrated"
+        ],
+        "wall_speedup": 1.331914343009025,
+        "archive_sha256": "cc5d57b3789a139154ff0920dfa70367f44789b6a9dfb10748a47a31ef58e1de",
+        "scientific_fields_matched": [
+          "scores",
+          "evaluations",
+          "stop",
+          "tree_sha256",
+          "trace_content",
+          "model",
+          "substitution_Q",
+          "topology_candidates"
+        ],
+        "returned_scores": {
+          "feasible": true,
+          "log_sequence": -77960.54989818798,
+          "log_reconciliation": -2809.7898953292724,
+          "log_ascertainment_correction": 0.16818372582862312,
+          "log_parameter_prior": 0,
+          "objective_value": -80770.33979351725,
+          "objective_kind": "joint_tree_ml"
+        },
+        "runs": [
+          {
+            "trace_content": "360f6ad50af3f7096fa08e86d6866f70dd20410c4a3da4293e1191964b4cc5b1",
+            "arm": "pushed",
+            "binary_sha256": "9556746a17980ead4f221fd216d0114f97ae6cefcad825768e73740e4d3fc1bf",
+            "exit_code": 6,
+            "wall_seconds": 378.4125147173181,
+            "peak_rss_kib": 1196944,
+            "evaluations": 250000,
+            "stop": "max-evaluations",
+            "tree_sha256": "bea5f7b6b71fbf295d21010ab0938af9dac39129cbca3627392c7948413a0e32",
+            "search_trace_sha256": "66ca4189bf9aa954439a6f3d9d8e0f59f0d5dbfb764f4420f59684a29ce2d17c",
+            "topology_candidates": 28378
+          },
+          {
+            "trace_content": "360f6ad50af3f7096fa08e86d6866f70dd20410c4a3da4293e1191964b4cc5b1",
+            "arm": "integrated",
+            "binary_sha256": "acd1612d946e8a100d2a41af1301ea33dbbb8dccd65733452a092a63af2d9fa1",
+            "exit_code": 6,
+            "wall_seconds": 284.1117499060929,
+            "peak_rss_kib": 1319256,
+            "evaluations": 250000,
+            "stop": "max-evaluations",
+            "tree_sha256": "bea5f7b6b71fbf295d21010ab0938af9dac39129cbca3627392c7948413a0e32",
+            "search_trace_sha256": "66ca4189bf9aa954439a6f3d9d8e0f59f0d5dbfb764f4420f59684a29ce2d17c",
+            "topology_candidates": 28378
+          }
+        ]
+      }
+    ],
+    "avx_only_historical_production_against_avx": [
+      {
+        "model": "GTR+R4",
+        "job": "133928933",
+        "host": "node-09ae2",
+        "cores": [
+          3
+        ],
+        "order": [
+          "production-seed-screen",
+          "simd"
+        ],
+        "wall_speedup": 1.0078675527630487,
+        "archive_sha256": "aefdfb0390ea5e957d978ed214c157c5e32dbd4927737f6467209e8457888920",
+        "scientific_fields_matched": [
+          "scores",
+          "evaluations",
+          "stop",
+          "tree_sha256",
+          "trace_content",
+          "model",
+          "substitution_Q",
+          "topology_candidates"
+        ],
+        "returned_scores": {
+          "feasible": true,
+          "log_sequence": -151926.54279400603,
+          "log_reconciliation": -2811.893382216244,
+          "log_ascertainment_correction": 0.16818372582862312,
+          "log_parameter_prior": 0,
+          "objective_value": -154738.43617622228,
+          "objective_kind": "joint_tree_ml"
+        },
+        "runs": [
+          {
+            "trace_content": "54ee5f643113bb54409db0ca6a8461b009b46158bdebced2b21c854f48f37442",
+            "arm": "production-seed-screen",
+            "binary_sha256": "1bb8a5eddc510809fabf455534b158cd564bdbfa448f64fb631bc62e169182da",
+            "exit_code": 6,
+            "wall_seconds": 417.99887947971,
+            "peak_rss_kib": 813824,
+            "evaluations": 250000,
+            "stop": "max-evaluations",
+            "tree_sha256": "b9746b48985f0ffe238eece6234bb5732e4cffe8bed7d68f6dce9c902afe55bb",
+            "search_trace_sha256": "b47907eebbe051f52d4c02168c7de3950b0fb3fc764167b5250e55d2e253e439",
+            "topology_candidates": 194041
+          },
+          {
+            "trace_content": "54ee5f643113bb54409db0ca6a8461b009b46158bdebced2b21c854f48f37442",
+            "arm": "simd",
+            "binary_sha256": "9556746a17980ead4f221fd216d0114f97ae6cefcad825768e73740e4d3fc1bf",
+            "exit_code": 6,
+            "wall_seconds": 414.7359227249399,
+            "peak_rss_kib": 813860,
+            "evaluations": 250000,
+            "stop": "max-evaluations",
+            "tree_sha256": "b9746b48985f0ffe238eece6234bb5732e4cffe8bed7d68f6dce9c902afe55bb",
+            "search_trace_sha256": "535f8376787053d4846af20ccb5979efa250a45a31beaf7ab49afa14851fc64c",
+            "topology_candidates": 194041
+          }
+        ]
+      },
+      {
+        "model": "GTR+R4",
+        "job": "133928933",
+        "host": "node-bc30b",
+        "cores": [
+          2
+        ],
+        "order": [
+          "simd",
+          "production-seed-screen"
+        ],
+        "wall_speedup": 1.5657817917172556,
+        "archive_sha256": "29f195c02ab3583a0652cfad1a56318c12c419bc26c4c32d5561f02b4010a67d",
+        "scientific_fields_matched": [
+          "scores",
+          "evaluations",
+          "stop",
+          "tree_sha256",
+          "trace_content",
+          "model",
+          "substitution_Q",
+          "topology_candidates"
+        ],
+        "returned_scores": {
+          "feasible": true,
+          "log_sequence": -151926.54279400603,
+          "log_reconciliation": -2811.893382216244,
+          "log_ascertainment_correction": 0.16818372582862312,
+          "log_parameter_prior": 0,
+          "objective_value": -154738.43617622228,
+          "objective_kind": "joint_tree_ml"
+        },
+        "runs": [
+          {
+            "trace_content": "54ee5f643113bb54409db0ca6a8461b009b46158bdebced2b21c854f48f37442",
+            "arm": "production-seed-screen",
+            "binary_sha256": "1bb8a5eddc510809fabf455534b158cd564bdbfa448f64fb631bc62e169182da",
+            "exit_code": 6,
+            "wall_seconds": 389.5894403718412,
+            "peak_rss_kib": 814036,
+            "evaluations": 250000,
+            "stop": "max-evaluations",
+            "tree_sha256": "b9746b48985f0ffe238eece6234bb5732e4cffe8bed7d68f6dce9c902afe55bb",
+            "search_trace_sha256": "b47907eebbe051f52d4c02168c7de3950b0fb3fc764167b5250e55d2e253e439",
+            "topology_candidates": 194041
+          },
+          {
+            "trace_content": "54ee5f643113bb54409db0ca6a8461b009b46158bdebced2b21c854f48f37442",
+            "arm": "simd",
+            "binary_sha256": "9556746a17980ead4f221fd216d0114f97ae6cefcad825768e73740e4d3fc1bf",
+            "exit_code": 6,
+            "wall_seconds": 248.81464482005686,
+            "peak_rss_kib": 814016,
+            "evaluations": 250000,
+            "stop": "max-evaluations",
+            "tree_sha256": "b9746b48985f0ffe238eece6234bb5732e4cffe8bed7d68f6dce9c902afe55bb",
+            "search_trace_sha256": "535f8376787053d4846af20ccb5979efa250a45a31beaf7ab49afa14851fc64c",
+            "topology_candidates": 194041
+          }
+        ]
+      },
+      {
+        "model": "GTR+R4",
+        "job": "133928933",
+        "host": "node-0e153",
+        "cores": [
+          7
+        ],
+        "order": [
+          "production-seed-screen",
+          "simd"
+        ],
+        "wall_speedup": 1.239453447303355,
+        "archive_sha256": "63b0bf9427a7b0955bfdfb10192d1ac61cf5122a19d0bd6c9f6ab08f41829a08",
+        "scientific_fields_matched": [
+          "scores",
+          "evaluations",
+          "stop",
+          "tree_sha256",
+          "trace_content",
+          "model",
+          "substitution_Q",
+          "topology_candidates"
+        ],
+        "returned_scores": {
+          "feasible": true,
+          "log_sequence": -151926.54279400603,
+          "log_reconciliation": -2811.893382216244,
+          "log_ascertainment_correction": 0.16818372582862312,
+          "log_parameter_prior": 0,
+          "objective_value": -154738.43617622228,
+          "objective_kind": "joint_tree_ml"
+        },
+        "runs": [
+          {
+            "trace_content": "54ee5f643113bb54409db0ca6a8461b009b46158bdebced2b21c854f48f37442",
+            "arm": "production-seed-screen",
+            "binary_sha256": "1bb8a5eddc510809fabf455534b158cd564bdbfa448f64fb631bc62e169182da",
+            "exit_code": 6,
+            "wall_seconds": 476.4247879111208,
+            "peak_rss_kib": 814040,
+            "evaluations": 250000,
+            "stop": "max-evaluations",
+            "tree_sha256": "b9746b48985f0ffe238eece6234bb5732e4cffe8bed7d68f6dce9c902afe55bb",
+            "search_trace_sha256": "b47907eebbe051f52d4c02168c7de3950b0fb3fc764167b5250e55d2e253e439",
+            "topology_candidates": 194041
+          },
+          {
+            "trace_content": "54ee5f643113bb54409db0ca6a8461b009b46158bdebced2b21c854f48f37442",
+            "arm": "simd",
+            "binary_sha256": "9556746a17980ead4f221fd216d0114f97ae6cefcad825768e73740e4d3fc1bf",
+            "exit_code": 6,
+            "wall_seconds": 384.38296246435493,
+            "peak_rss_kib": 814068,
+            "evaluations": 250000,
+            "stop": "max-evaluations",
+            "tree_sha256": "b9746b48985f0ffe238eece6234bb5732e4cffe8bed7d68f6dce9c902afe55bb",
+            "search_trace_sha256": "535f8376787053d4846af20ccb5979efa250a45a31beaf7ab49afa14851fc64c",
+            "topology_candidates": 194041
+          }
+        ]
+      },
+      {
+        "model": "LG+R4",
+        "job": "133928933",
+        "host": "node-2fdb1",
+        "cores": [
+          4
+        ],
+        "order": [
+          "production-seed-screen",
+          "simd"
+        ],
+        "wall_speedup": 1.187883782453487,
+        "archive_sha256": "a1aa3c176377770c47784484e2ae9a26fc134aa9131a9ccfe0ca40edd6f1df5a",
+        "scientific_fields_matched": [
+          "scores",
+          "evaluations",
+          "stop",
+          "tree_sha256",
+          "trace_content",
+          "model",
+          "substitution_Q",
+          "topology_candidates"
+        ],
+        "returned_scores": {
+          "feasible": true,
+          "log_sequence": -77954.10409158023,
+          "log_reconciliation": -2834.089839595054,
+          "log_ascertainment_correction": 0.16818372582862312,
+          "log_parameter_prior": 0,
+          "objective_value": -80788.19393117528,
+          "objective_kind": "joint_tree_ml"
+        },
+        "runs": [
+          {
+            "trace_content": "4575bd489f04c5ae029bca4df19a224cb390fdc0acd7a1d6dd5f0eabc95fccde",
+            "arm": "production-seed-screen",
+            "binary_sha256": "1bb8a5eddc510809fabf455534b158cd564bdbfa448f64fb631bc62e169182da",
+            "exit_code": 6,
+            "wall_seconds": 893.3802307578735,
+            "peak_rss_kib": 1192800,
+            "evaluations": 250000,
+            "stop": "max-evaluations",
+            "tree_sha256": "dbf729c7b852507fffc50042c0a5e4c1edb0a100d99f822e8582c9ce329ef632",
+            "search_trace_sha256": "50801cc8dbe629c89211e8d8cce8defda671e494e339e835d17506f575b9b34e",
+            "topology_candidates": 206339
+          },
+          {
+            "trace_content": "4575bd489f04c5ae029bca4df19a224cb390fdc0acd7a1d6dd5f0eabc95fccde",
+            "arm": "simd",
+            "binary_sha256": "9556746a17980ead4f221fd216d0114f97ae6cefcad825768e73740e4d3fc1bf",
+            "exit_code": 6,
+            "wall_seconds": 752.0771341053769,
+            "peak_rss_kib": 1192640,
+            "evaluations": 250000,
+            "stop": "max-evaluations",
+            "tree_sha256": "dbf729c7b852507fffc50042c0a5e4c1edb0a100d99f822e8582c9ce329ef632",
+            "search_trace_sha256": "5fb88b8ae6a51ea84125b2dd987ab0b4c711b974b99b868b2c73c0aa37ba2f4f",
+            "topology_candidates": 206339
+          }
+        ]
+      },
+      {
+        "model": "LG+R4",
+        "job": "133928933",
+        "host": "node-09ae2",
+        "cores": [
+          4
+        ],
+        "order": [
+          "simd",
+          "production-seed-screen"
+        ],
+        "wall_speedup": 1.1331991586822556,
+        "archive_sha256": "18316af23debf82e3990a78d1600de8423b874015c9ef617a57580affd86b467",
+        "scientific_fields_matched": [
+          "scores",
+          "evaluations",
+          "stop",
+          "tree_sha256",
+          "trace_content",
+          "model",
+          "substitution_Q",
+          "topology_candidates"
+        ],
+        "returned_scores": {
+          "feasible": true,
+          "log_sequence": -77954.10409158023,
+          "log_reconciliation": -2834.089839595054,
+          "log_ascertainment_correction": 0.16818372582862312,
+          "log_parameter_prior": 0,
+          "objective_value": -80788.19393117528,
+          "objective_kind": "joint_tree_ml"
+        },
+        "runs": [
+          {
+            "trace_content": "4575bd489f04c5ae029bca4df19a224cb390fdc0acd7a1d6dd5f0eabc95fccde",
+            "arm": "production-seed-screen",
+            "binary_sha256": "1bb8a5eddc510809fabf455534b158cd564bdbfa448f64fb631bc62e169182da",
+            "exit_code": 6,
+            "wall_seconds": 1003.4429465210997,
+            "peak_rss_kib": 1192712,
+            "evaluations": 250000,
+            "stop": "max-evaluations",
+            "tree_sha256": "dbf729c7b852507fffc50042c0a5e4c1edb0a100d99f822e8582c9ce329ef632",
+            "search_trace_sha256": "50801cc8dbe629c89211e8d8cce8defda671e494e339e835d17506f575b9b34e",
+            "topology_candidates": 206339
+          },
+          {
+            "trace_content": "4575bd489f04c5ae029bca4df19a224cb390fdc0acd7a1d6dd5f0eabc95fccde",
+            "arm": "simd",
+            "binary_sha256": "9556746a17980ead4f221fd216d0114f97ae6cefcad825768e73740e4d3fc1bf",
+            "exit_code": 6,
+            "wall_seconds": 885.4956684648059,
+            "peak_rss_kib": 1192472,
+            "evaluations": 250000,
+            "stop": "max-evaluations",
+            "tree_sha256": "dbf729c7b852507fffc50042c0a5e4c1edb0a100d99f822e8582c9ce329ef632",
+            "search_trace_sha256": "5fb88b8ae6a51ea84125b2dd987ab0b4c711b974b99b868b2c73c0aa37ba2f4f",
+            "topology_candidates": 206339
+          }
+        ]
+      },
+      {
+        "model": "LG+R4",
+        "job": "133928933",
+        "host": "node-09ae2",
+        "cores": [
+          5
+        ],
+        "order": [
+          "production-seed-screen",
+          "simd"
+        ],
+        "wall_speedup": 1.127849078941131,
+        "archive_sha256": "5c6ad6ed4f45a3e397a0e2eeb938866a48d009af6c018e3081af9aeafc0d8cbd",
+        "scientific_fields_matched": [
+          "scores",
+          "evaluations",
+          "stop",
+          "tree_sha256",
+          "trace_content",
+          "model",
+          "substitution_Q",
+          "topology_candidates"
+        ],
+        "returned_scores": {
+          "feasible": true,
+          "log_sequence": -77954.10409158023,
+          "log_reconciliation": -2834.089839595054,
+          "log_ascertainment_correction": 0.16818372582862312,
+          "log_parameter_prior": 0,
+          "objective_value": -80788.19393117528,
+          "objective_kind": "joint_tree_ml"
+        },
+        "runs": [
+          {
+            "trace_content": "4575bd489f04c5ae029bca4df19a224cb390fdc0acd7a1d6dd5f0eabc95fccde",
+            "arm": "production-seed-screen",
+            "binary_sha256": "1bb8a5eddc510809fabf455534b158cd564bdbfa448f64fb631bc62e169182da",
+            "exit_code": 6,
+            "wall_seconds": 1053.7345429649577,
+            "peak_rss_kib": 1192656,
+            "evaluations": 250000,
+            "stop": "max-evaluations",
+            "tree_sha256": "dbf729c7b852507fffc50042c0a5e4c1edb0a100d99f822e8582c9ce329ef632",
+            "search_trace_sha256": "50801cc8dbe629c89211e8d8cce8defda671e494e339e835d17506f575b9b34e",
+            "topology_candidates": 206339
+          },
+          {
+            "trace_content": "4575bd489f04c5ae029bca4df19a224cb390fdc0acd7a1d6dd5f0eabc95fccde",
+            "arm": "simd",
+            "binary_sha256": "9556746a17980ead4f221fd216d0114f97ae6cefcad825768e73740e4d3fc1bf",
+            "exit_code": 6,
+            "wall_seconds": 934.2868320238777,
+            "peak_rss_kib": 1192680,
+            "evaluations": 250000,
+            "stop": "max-evaluations",
+            "tree_sha256": "dbf729c7b852507fffc50042c0a5e4c1edb0a100d99f822e8582c9ce329ef632",
+            "search_trace_sha256": "5fb88b8ae6a51ea84125b2dd987ab0b4c711b974b99b868b2c73c0aa37ba2f4f",
+            "topology_candidates": 206339
+          }
+        ]
+      }
+    ]
+  },
+  "epyc_conditions": "Single AMD EPYC 9654 core pinned for both arms in each repetition, three paired repetitions per alphabet. Every run returned max-evaluations, exit 6. Exact model, trace content, scores, branch-length Newick and counters checked. AVX-only comparator is the earlier 0.1.41-dev benchmark binary. The combined comparator is the 0.1.43-dev source pushed at 14aba826. Combined developmental binary had experimental scheduling disabled; the independent Apple suite used the current checkout.",
+  "linux_x86_ctests": {
+    "tests": 79,
+    "passed": 79,
+    "build_job": "133930664",
+    "scope": "x86 AVX and generic unrestricted SPR, including independent scalar checks and alias fallback"
+  },
+  "macos_reference_ctests": {
+    "tests": 107,
+    "passed": 107,
+    "test_log_sha256": "b9440f3be4953beddc9c1d7474b3aaa26f521d95f1ab4fc4e5e07648df4044a0"
+  },
+  "standing": {
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "complete_cache_inventories": 560,
+        "exact_process_peak_rss": 560,
+        "command_contracts": 560,
+        "generax_model_rate_contract": 224,
+        "independent_RF": 1120,
+        "native_schema_budget_trace": 336,
+        "independent_family_means": 5
+      },
+      "rows": 560,
+      "datasets": 112,
+      "statuses": {
+        "success": 560
+      },
+      "reused": 224,
+      "protocol_sha256": "d54b6838005a2210d3db1a2845109cc329769e82bcbea5093653cf0dc3be1667"
+    },
+    "family_means": [
+      {
+        "method": "GeneRax_DL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 112,
+        "unrooted_rf_normalized": 0.1299934012066365,
+        "wall_seconds": 0.17883216283807996,
+        "process_peak_rss_bytes": 11803443.2
+      },
+      {
+        "method": "GeneRax_DTL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 112,
+        "unrooted_rf_normalized": 0.09807079562594269,
+        "wall_seconds": 0.1856788021643297,
+        "process_peak_rss_bytes": 11847475.2
+      },
+      {
+        "method": "aioi_DL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "unrooted_rf_normalized": 0.1335510935143288,
+        "wall_seconds": 0.6070165711105802,
+        "process_peak_rss_bytes": 7026995.2
+      },
+      {
+        "method": "aioi_DTL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "unrooted_rf_normalized": 0.10457720588235295,
+        "wall_seconds": 0.5044956104233279,
+        "process_peak_rss_bytes": 7086796.8
+      },
+      {
+        "method": "aioi_DTLX",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "unrooted_rf_normalized": 0.08661434766214178,
+        "wall_seconds": 1.395342713543505,
+        "process_peak_rss_bytes": 9284812.8
+      }
+    ],
+    "unchanged_tree_scores_and_accuracy_rows": 560,
+    "reuse_conditions": "Same-day December 2 Apple M2 Max GeneRax measurements from 0.1.43 delivery, one thread, 60 s wall ceiling, 500000 Aioi evaluations, 112 pairs evaluated. Other local work overlapped."
+  }
+}

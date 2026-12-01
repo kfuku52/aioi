@@ -1,0 +1,83 @@
+// Copyright (c) 2026 aioi contributors. MIT license.
+#pragma once
+#include <immintrin.h>
+#include <cmath>
+#include <cstddef>
+#include <cstdint>
+
+namespace aioi_beagle {
+#define AIOI_AVX __attribute__((target("avx")))
+template<int States>
+AIOI_AVX inline bool scale_four_categories(double* partials,double* scales,double* cumulative,int patterns,int padded) {
+    const auto stride=static_cast<std::size_t>(padded)*States;
+    for(int site=0;site<patterns;++site) {
+        double* first=partials+static_cast<std::size_t>(site)*States;
+        auto maxima=_mm256_setzero_pd();
+        for(int cat=0;cat<4;++cat)
+            for(int state=0;state<States;state+=4)
+                maxima=_mm256_max_pd(_mm256_loadu_pd(first+cat*stride+state),maxima);
+        auto halves=_mm_max_pd(_mm256_castpd256_pd128(maxima),_mm256_extractf128_pd(maxima,1));
+        const auto maximum=_mm_cvtsd_f64(_mm_max_sd(halves,_mm_unpackhi_pd(halves,halves)));
+        double factor=0.;
+        if(maximum!=0. && maximum!=1.) {
+            const auto inverse=_mm256_set1_pd(1./maximum);
+            for(int cat=0;cat<4;++cat)
+                for(int state=0;state<States;state+=4) {
+                    double* row=first+cat*stride+state;
+                    _mm256_storeu_pd(row,_mm256_mul_pd(_mm256_loadu_pd(row),inverse));
+                }
+            factor=std::log(maximum);
+        }
+        scales[site]=factor;
+        if(cumulative) cumulative[site]+=factor;
+    }
+    return true;
+}
+template<int States> inline bool scale_four_categories(float*,float*,float*,int,int) {return false;}
+
+struct DnaColumns { __m256d v[5]; };
+AIOI_AVX inline DnaColumns dna_columns(const double* matrix) {
+    DnaColumns out;
+    for(int j=0;j<5;++j)
+        out.v[j]=_mm256_setr_pd(matrix[j],matrix[5+j],matrix[10+j],matrix[15+j]);
+    return out;
+}
+AIOI_AVX inline __m256d dna_project(const DnaColumns& m,const double* p) {
+    auto sum=_mm256_mul_pd(m.v[0],_mm256_set1_pd(p[0]));
+    for(int j=1;j<4;++j) sum=_mm256_add_pd(sum,_mm256_mul_pd(m.v[j],_mm256_set1_pd(p[j])));
+    return sum;
+}
+inline bool overlaps(const double* a,const double* b,std::size_t count) {
+    const auto x=reinterpret_cast<std::uintptr_t>(a),y=reinterpret_cast<std::uintptr_t>(b);
+    return (x>=y?x-y:y-x)<count*sizeof(double);
+}
+AIOI_AVX inline bool dna_partials(double* dest,const double* p1,const double* m1,
+                                  const double* p2,const double* m2,int padded,int cats,int begin,int end) {
+    const auto stride=static_cast<std::size_t>(padded)*4;
+    if(overlaps(dest,p1,stride*cats)||overlaps(dest,p2,stride*cats)) return false;
+    for(int cat=0;cat<cats;++cat) {
+        const auto a=dna_columns(m1+cat*20),b=dna_columns(m2+cat*20);
+        for(int site=begin;site<end;++site) {
+            const auto offset=cat*stride+static_cast<std::size_t>(site)*4;
+            _mm256_storeu_pd(dest+offset,_mm256_mul_pd(dna_project(a,p1+offset),dna_project(b,p2+offset)));
+        }
+    }
+    return true;
+}
+inline bool dna_partials(float*,const float*,const float*,const float*,const float*,int,int,int,int) {return false;}
+AIOI_AVX inline bool dna_states(double* dest,const int* states,const double* m1,
+                                const double* p2,const double* m2,int padded,int cats,int begin,int end) {
+    const auto stride=static_cast<std::size_t>(padded)*4;
+    if(overlaps(dest,p2,stride*cats)) return false;
+    for(int cat=0;cat<cats;++cat) {
+        const auto a=dna_columns(m1+cat*20),b=dna_columns(m2+cat*20);
+        for(int site=begin;site<end;++site) {
+            const auto offset=cat*stride+static_cast<std::size_t>(site)*4;
+            _mm256_storeu_pd(dest+offset,_mm256_mul_pd(a.v[states[site]],dna_project(b,p2+offset)));
+        }
+    }
+    return true;
+}
+inline bool dna_states(float*,const int*,const float*,const float*,const float*,int,int,int,int) {return false;}
+#undef AIOI_AVX
+}

@@ -550,15 +550,40 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             }
             return true;
         };
+        const auto& substitution=seq.current_substitution();
+        const auto taxa=seq.compressed_patterns().taxa.size();
+        const bool midpoint_eligible=fit_free_rate && (substitution.states==4||substitution.states==20) && substitution.rates.size()==4 &&
+            taxa>=500 && taxa<1000 && !MemoryBudget::current() && seq.site_block_patterns()==seq.pattern_count() &&
+            std::all_of(current.nodes.begin(),current.nodes.end(),[](const auto& node){return node.leaf()||node.children.size()==2;});
+        auto evaluate_placement=[&](const CandidateTreeView& candidate,JointScore& score,const double* sequence_score) {
+            if(sequence_score&&!std::isfinite(*sequence_score)) sequence_score=nullptr;
+            if(!evaluate(candidate.tree(),score,nullptr,&candidate,sequence_score)) return false;
+            // Recheck contenders using the usual summation order. Scoring a
+            // proposal twice still consumes one joint comparison.
+            if(sequence_score&&score.objective>=original_score-1e-6) {
+                score.sequence=seq.evaluate(candidate);
+                score.update_objective();
+            }
+            return true;
+        };
         auto scan_nni=[&]() {
             ProgressPhase progress_phase("nni_scan");
             if(!options.stream_nni) return scan(nni_neighbors(current),"nni");
             NniCandidates candidates(current);
-            ProgressWork work("candidate",ProgressWork::enabled()?candidates.size():std::nullopt);
+            const auto count=(ProgressWork::enabled()||midpoint_eligible)?candidates.size():std::nullopt;
+            ProgressWork work("candidate",count);
+            std::optional<std::vector<std::array<double,2>>> scores;
+            if(midpoint_eligible&&count&&options.max_evaluations-result.evaluations>=*count) {
+                scores=detail::nni_sequence_likelihoods(current,seq.compressed_patterns(),substitution);
+                if(!scores) {stop_cpu();return false;}
+            }
             while(candidates.next()) {
                 JointScore s;++result.topology_candidates;
-                const auto view=candidates.view();if(!evaluate(candidates.tree(),s,nullptr,&view)) return false;
-                Candidate c{s,model.eta,"nni",candidates.move()};retain(c,&candidates.tree());
+                const auto view=candidates.view();
+                const auto move=candidates.move();
+                const double* proposed=scores?&(*scores)[move.child][move.which]:nullptr;
+                if(!evaluate_placement(view,s,proposed)) return false;
+                Candidate c{s,model.eta,"nni",move};retain(c,&candidates.tree());
                 if(can_refit) ranked.push_back(std::move(c));
                 work.advance();
             }
@@ -577,26 +602,18 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         };
         // Ranked SPR moves form an ordered subsequence of the retained scan.
         std::optional<std::size_t> ranked_spr_radius;
-        const auto& substitution=seq.current_substitution();
-        const auto taxa=seq.compressed_patterns().taxa.size();
-        const bool midpoint_eligible=fit_free_rate && (substitution.states==4||substitution.states==20) && substitution.rates.size()==4 &&
-            taxa>=500 && taxa<1000 && !MemoryBudget::current() && seq.site_block_patterns()==seq.pattern_count();
         auto evaluate_spr=[&](const CandidateTreeView& candidate,SprMove move,JointScore& score,
                               std::optional<detail::SprSequenceLikelihood>& batch) {
             std::optional<double> likelihood;
             if(batch&&options.max_evaluations-result.evaluations>=16*current.nodes.size()) {
                 likelihood=batch->score(move.pruned,move.target);
                 if(!likelihood) {stop_cpu();return false;}
-                if(!std::isfinite(*likelihood)) likelihood.reset();
             }
-            if(!evaluate(candidate.tree(),score,nullptr,&candidate,likelihood?&*likelihood:nullptr)) return false;
-            // Preserve ordinary accept/tie decisions in the incumbent's numerical
-            // neighborhood. Rechecking the same proposal is one joint comparison.
-            if(likelihood&&score.objective>=original_score-1e-6) {
-                score.sequence=seq.evaluate(candidate);
-                score.update_objective();
-            }
-            return true;
+            return evaluate_placement(candidate,score,likelihood?&*likelihood:nullptr);
+        };
+        auto can_batch_spr=[&](std::size_t radius,std::optional<std::size_t> unrestricted_size) {
+            return midpoint_eligible && (unrestricted_size||(radius>0&&radius<=4)) &&
+                   options.max_evaluations-result.evaluations>=16*current.nodes.size();
         };
         auto scan_spr=[&](std::size_t radius, bool learn, bool filter) {
             ProgressPhase progress_phase(learn?"spr_radius2":filter?"spr_radius4_screened":"spr_scan");
@@ -605,10 +622,10 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             const bool track_work=ProgressWork::enabled();
             const auto size=(can_refit||track_work)?candidates.unrestricted_size():std::nullopt;
             const bool keep_ranked=can_refit&&(!size||*size<=options.max_evaluations-result.evaluations);
-            if(keep_ranked) ranked_spr_radius=radius;
+            if(keep_ranked&&!MemoryBudget::current()) ranked_spr_radius=radius;
             std::optional<detail::SprSequenceLikelihood> batch;
-            if(!radius&&midpoint_eligible&&size&&options.max_evaluations-result.evaluations>=16*current.nodes.size())
-                batch.emplace(current,seq.compressed_patterns(),seq.current_substitution());
+            if(can_batch_spr(radius,size))
+                batch.emplace(current,seq.compressed_patterns(),seq.current_substitution(),radius);
             ProgressWork work(size?"candidate":"prune_entry",
                 track_work?std::optional{size.value_or(candidates.prune_scan_size())}:std::nullopt);
             while(candidates.next()) {
@@ -887,9 +904,8 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                     if(const auto* move=std::get_if<SprMove>(&c.source);move&&ranked_spr_radius) {
                         if(!replay) {
                             replay.emplace(current,*ranked_spr_radius);
-                            if(!*ranked_spr_radius&&midpoint_eligible&&replay->unrestricted_size()&&
-                               options.max_evaluations-result.evaluations>=16*current.nodes.size())
-                                batch.emplace(current,seq.compressed_patterns(),seq.current_substitution());
+                            if(can_batch_spr(*ranked_spr_radius,replay->unrestricted_size()))
+                                batch.emplace(current,seq.compressed_patterns(),seq.current_substitution(),*ranked_spr_radius);
                         }
                         // Materialized candidates carry their own fitted branches or
                         // roots. Seek past those and any moves skipped by screening.

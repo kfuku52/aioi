@@ -24,7 +24,7 @@ constexpr std::array phase_names{
     "reference_lu_factorization","reference_lu_pivots","reference_lu_forward","reference_lu_backward","reference_lu_residual",
     "reference_recipient_explicit","reference_recipient_positive","reference_lu_batch_pack","optimized_recipient_positive","dtl_tree_factorization","dtl_tree_solve",
     "mad_root_weights","mad_branch_trial","branch_newton","branch_endpoint_checks",
-    "branch_brent","branch_brent_endpoint","branch_coordinate_verify","mad_branch_derivatives","spr_midpoint_scoring"};
+    "branch_brent","branch_brent_endpoint","branch_coordinate_verify","mad_branch_derivatives","spr_midpoint_scoring","nni_sequence_scoring"};
 constexpr std::array counter_names{
     "dtl_backends_completed","dtl_iterative_solves","dtl_dense_solves","dtl_triangular_solves",
     "dtl_max_iterations","dtl_subtree_hits","dtl_raw_hits","dtl_joins","dtl_cache_clears",

@@ -82,22 +82,43 @@ void check_midpoint_scores(bool protein) {
     }
     const auto data=aioi::parse_fasta(fasta,protein?"aa":"dna");
     aioi::SequenceLikelihood reference(data,substitution,false);
-    aioi::detail::SprSequenceLikelihood batch(tree,reference.compressed_patterns(),substitution);
-    aioi::SprCandidates moves(tree);
-    expect(moves.next(),"Midpoint fixture has no graft");
-    const auto first=moves.move();
-    {
-        auto ticking=+[]() {static double time=0.;return ++time;};
-        aioi::detail::CpuBudget expired(.5,ticking);
-        expect(!batch.score(first.pruned,first.target),"Interrupted midpoint batch returned a partial sum");
+    // Library callers can retain unused node slots after rerooting.
+    for(auto& node:tree.nodes) {
+        if(node.parent) ++*node.parent;
+        for(auto& child:node.children) ++child;
     }
-    do {
+    ++tree.root;
+    tree.nodes.insert(tree.nodes.begin(),aioi::Node{});
+    const auto& patterns=reference.compressed_patterns();
+    auto ticking=+[]() {static double time=0.;return ++time;};
+    {
+        aioi::detail::CpuBudget expired(.5,ticking);
+        expect(!aioi::detail::nni_sequence_likelihoods(tree,patterns,substitution),"Interrupted NNI pass returned partial scores");
+    }
+    const auto scores=aioi::detail::nni_sequence_likelihoods(tree,patterns,substitution);
+    expect(scores.has_value(),"Completed NNI pass returned no scores");
+    for(aioi::NniCandidates moves(tree);moves.next();) {
         const auto move=moves.move();
-        const auto value=batch.score(move.pruned,move.target);
-        expect(value.has_value(),"Complete midpoint batch has no score");
-        const auto full=reference.evaluate(moves.tree());
-        expect(*value==full||std::abs(*value-full)<1e-8,"SPR midpoint likelihood differs from whole-tree pruning");
-    } while(moves.next());
+        const double value=(*scores)[move.child][move.which],full=reference.evaluate(moves.tree());
+        expect(value==full||std::abs(value-full)<1e-8,"NNI edge score differs from whole-tree pruning");
+    }
+    for(std::size_t radius:{0,2,4}) {
+        aioi::detail::SprSequenceLikelihood batch(tree,patterns,substitution,radius);
+        aioi::SprCandidates moves(tree,radius);
+        expect(moves.next(),"Midpoint fixture has no graft");
+        const auto first=moves.move();
+        {
+            aioi::detail::CpuBudget expired(.5,ticking);
+            expect(!batch.score(first.pruned,first.target),"Interrupted midpoint batch returned a partial sum");
+        }
+        do {
+            const auto move=moves.move();
+            const auto value=batch.score(move.pruned,move.target);
+            expect(value.has_value(),"Complete midpoint batch has no score");
+            const auto full=reference.evaluate(moves.tree());
+            expect(*value==full||std::abs(*value-full)<1e-8,"SPR midpoint likelihood differs from whole-tree pruning");
+        } while(moves.next());
+    }
 }
 }
 int main() {try {

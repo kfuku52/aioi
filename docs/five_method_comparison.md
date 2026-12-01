@@ -1,3 +1,15 @@
+## December 2 — bounded candidate scoring and AVX
+
+All 112 registered inputs completed for each method, with zero missing, failures, partials or timeouts. All 560 trees, objectives and accuracy measurements matched the pushed binary. The December 2 one-thread GeneRax timings were reused under their exact execution keys. All Aioi timings were measured again, with other work running on the host. Each command had a 60-second ceiling and Aioi had a 500,000-evaluation cap. [Recorded conditions and 1,120 independent RF checks](validation/free-rate-bounded-candidates-20261202.json)
+
+| Method | Completed | Normalized RF | Family-mean wall seconds |
+|---|---:|---:|---:|
+| GeneRax DL | 112/112 | 0.1300 | 0.179 |
+| GeneRax DTL | 112/112 | 0.0981 | 0.186 |
+| aioi DL | 112/112 | 0.1336 | 0.607 |
+| aioi DTL | 112/112 | 0.1046 | 0.504 |
+| aioi DTLX | 112/112 | 0.0866 | 1.395 |
+
 ## December 2 — shared SPR scoring
 
 All five methods completed 112/112 registered inputs. All 560 trees, reported objectives and accuracy metrics matched the December 2 delivery. The same-day 224 GeneRax runs were reused and all 336 Aioi runs were measured on the new binary. Missing, failed, partial and timeout counts were all zero. The one-worker, 60-second wall ceilings and the 500,000 Aioi evaluation limit were unchanged. Other local validation work overlapped this correctness run. [Full counts, timing conditions and independent verification](validation/free-rate-spr-midpoint-20261202.json)
