@@ -193,7 +193,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
     };
     result.evaluations=1;result.evaluation_allowance=hard_ceiling;
     ProgressSearch progress(result,model.reconciliation?(model.eta_penalty||model.eta_precision||options.mad_rooting?"penalized_joint_tree":"joint_tree_ml"):"sequence_ml");
-    auto trace=[&](const std::string& action,std::size_t batch_size=0) {std::ostringstream out;out<<std::setprecision(17)<<"{\"schema_version\":\"0.1.0\",\"software_version\":\"0.1.41-dev\",\"model_id\":\"search-cached-verified\",\"action\":"<<json_string(action)<<",\"evaluation\":"<<result.evaluations<<",\"objective\":";if(std::isfinite(result.score.objective)) out<<result.score.objective;else out<<"null";if(batch_size) out<<(action=="spr-batch"?",\"spr_count\":":",\"nni_count\":")<<batch_size;out<<"}";result.trace.push_back(out.str());progress_mark(action);};
+    auto trace=[&](const std::string& action,std::size_t batch_size=0) {std::ostringstream out;out<<std::setprecision(17)<<"{\"schema_version\":\"0.1.0\",\"software_version\":\"0.1.42-dev\",\"model_id\":\"search-cached-verified\",\"action\":"<<json_string(action)<<",\"evaluation\":"<<result.evaluations<<",\"objective\":";if(std::isfinite(result.score.objective)) out<<result.score.objective;else out<<"null";if(batch_size) out<<(action=="spr-batch"?",\"spr_count\":":",\"nni_count\":")<<batch_size;out<<"}";result.trace.push_back(out.str());progress_mark(action);};
     trace("initial");
     auto stop_cpu=[&] {
         if(!detail::CpuBudget::expired()) return false;
