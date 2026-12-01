@@ -1,4 +1,5 @@
 #include "aioi/progress.hpp"
+#include "aioi/detail/cpu_budget.hpp"
 #include "aioi/json.hpp"
 #include "aioi/error.hpp"
 #include <chrono>
@@ -73,6 +74,58 @@ int main() {try {
     }
     expect(gain&&restored&&new_scope,"Missing checkpoint events");
     expect(rows.back().at("exit_code").number()==6&&rows.back().at("budget_exhausted").boolean(),"Partial reported as success");
+    {
+        const auto estimate_path=directory/"estimate.jsonl";
+        detail::CpuBudget budget({},detail::process_cpu_seconds,30.);
+        ProgressSession session(estimate_path,.01,1000);
+        SearchResult advancing;
+        {
+            ProgressSearch search(advancing,"sequence_ml");
+            ProgressPhase phase("spr_scan");
+            ProgressWork work("candidate",1000);
+            progress_mark("cold");
+            std::this_thread::sleep_for(110ms);
+            work.observe(8);
+            progress_mark("initial_pace");
+            for(std::size_t i=1;i<=5;++i) {
+                std::this_thread::sleep_for(110ms);
+                work.observe(8+100*i);
+            }
+            progress_mark("new_pace");
+            const auto deadline=std::chrono::steady_clock::now()+3s;
+            bool stale=false;
+            while(std::chrono::steady_clock::now()<deadline&&!stale) {
+                std::this_thread::sleep_for(25ms);
+                const auto row=records(estimate_path).back();
+                stale=row.at("event").string()=="periodic"&&
+                    row.at("phase_work").at("estimated_remaining_seconds").null();
+            }
+            expect(stale,"Old phase ETA kept counting down during a stalled pass");
+        }
+        progress_mark("after_pass");
+        budget.finish_search();
+        session.finish(advancing,0);
+        double initial=0,updated=0,remaining=0;
+        for(const auto& row:records(estimate_path)) {
+            if(row.at("event").string()!="update") continue;
+            const auto action=row.at("action").string();
+            const auto& work=row.at("phase_work");
+            if(action=="cold") {
+                expect(work.at("unit").string()=="candidate"&&work.at("total").number()==1000&&
+                    work.at("completed").number()==0&&work.at("estimated_remaining_seconds").null(),"Cold ETA uses unobserved work");
+                remaining=row.at("search_wall_budget_remaining_seconds").number();
+            }
+            if(action=="initial_pace") initial=work.at("estimated_remaining_seconds").number()/992.;
+            if(action=="new_pace") {
+                expect(work.at("completed").number()==508,"Completed work was lost");
+                updated=work.at("estimated_remaining_seconds").number()/492.;
+                expect(row.at("search_wall_budget_remaining_seconds").number()<remaining,"Wall allowance did not decrease");
+            }
+            if(action=="after_pass") expect(work.null(),"A finished pass leaked its ETA into the next work");
+        }
+        expect(initial>0&&updated>0&&updated<initial/3.,"ETA did not respond to measured throughput change");
+        expect(records(estimate_path).back().at("search_wall_budget_remaining_seconds").null(),"Ended search kept its wall allowance");
+    }
     bool refused=false;try {ProgressSession collision(path,1,10);}catch(const Error&) {refused=true;}expect(refused,"Existing log overwritten");
     for(double interval:{0.,.0001,86401.}) {refused=false;try {ProgressSession invalid(directory/"invalid",interval,10);}catch(const Error&) {refused=true;}expect(refused,"Invalid interval accepted");}
     try {ProgressSession unwind(directory/"unwind.jsonl",100,10);throw std::runtime_error("deliberate unwind");}catch(const std::runtime_error&) {}

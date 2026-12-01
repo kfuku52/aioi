@@ -92,6 +92,16 @@ log units. If it also fails to find a better SPR, aioi scans at the requested
 radius with no directional filter. Use radius 0 or at least 4 with staging.
 The default is `off`. The run report records `search.spr_staging_enabled`.
 
+`--spr-staging radius4-then-full` uses radius 4 with the ordinary branch and
+model refinement. Once a round stalls, it tries the unrestricted SPR
+neighborhood. An improvement returns the search to radius 4. A completed
+unrestricted round can trigger ordinary termination. Search budgets apply
+throughout, including when the unrestricted scan has yet to start. This mode
+requires radius 0 and the same FreeRate ML constraints as `on`. The run report
+records `search.spr_staging_mode`, and the search trace records `spr-broaden`
+when expansion is scheduled. Use `--spr-radius 0` explicitly in sequence-only
+inference, which defaults to radius 4.
+
 `--spr-batching on` groups improving SPR proposals when the cut-to-graft
 paths and their immediate neighborhoods are disjoint. It tries at most eight
 moves per group. The combined tree must improve on the best single proposal
@@ -202,6 +212,16 @@ alternate. Both starts and the short sequence search share the evaluation cap.
 `--sequence-seed off` disables the extra start. The joint round limit is per start;
 reported joint rounds/candidate/move counts include both starts. `seed_diagnostics`
 records extra work, topology distinctness and whether the incumbent improved.
+
+`--sequence-seed screened` uses the same sequence-only start. It then tries
+up to two root and NNI sweeps at the incumbent model and with fixed branch
+lengths. After a complete probe, a start can continue into full joint search
+if its gap to the incumbent is at most the larger of one log unit and twice
+the improvement during the probe. An interrupted probe cannot reject a start
+on its score gap. `seed_diagnostics` records the gap, margin and decision.
+The screen is heuristic. A start can improve after branch or model fitting
+even when its fixed-model score is low.
+
 The main trace records input-start progress plus the best final seed result, not
 the alternate start's lower intermediate values. Model diagnostics describe the
 selected parameter fit; search evaluations include work from both fits.

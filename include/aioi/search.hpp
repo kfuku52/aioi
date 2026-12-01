@@ -4,6 +4,7 @@
 #include "aioi/tree_update.hpp"
 #include <functional>
 #include <array>
+#include <limits>
 #include <set>
 #include <unordered_map>
 #include <unordered_set>
@@ -34,6 +35,7 @@ struct SearchOptions {
     bool spr_staging=false;
     bool nni_prefit=false;
     bool spr_batching=false;
+    bool spr_expand_on_stall=false;
 };
 struct SearchResult {
     Tree tree;JointScore score;std::size_t evaluations=0,accepted_moves=0,branch_updates=0,rounds=0;
@@ -44,6 +46,7 @@ struct SearchResult {
     std::size_t local_msc_selected=0,local_msc_selection_rounds=0;
     std::vector<std::string> trace;
     std::size_t completed_neighborhoods=0,completed_rounds=0,evaluation_allowance=0;
+    double starting_objective=-std::numeric_limits<double>::infinity();
 };
 struct SearchModel {
     SequenceLikelihood& sequence;
@@ -82,6 +85,7 @@ class NniCandidates {
 public:
     explicit NniCandidates(const Tree&);
     bool next();
+    std::optional<std::size_t> size() const;
     const Tree& tree() const {return candidate_;}
     NniMove move() const {return move_;}
     CandidateTreeView view() const {return traversal_.view(candidate_);}
@@ -112,6 +116,9 @@ public:
     // Exact move count on an unrestricted, uniquely labelled binary source tree.
     // The count is independent of the cursor. Other layouts return no estimate.
     std::optional<std::size_t> unrestricted_size() const;
+    // Traversal progress when the number of distinct proposals is unknown.
+    std::size_t prune_scan_size() const;
+    std::size_t completed_prune_entries() const;
     const Tree& tree() const;
     SprMove move() const;
     CandidateTreeView view() const;
@@ -128,6 +135,7 @@ public:
     // A canonical string for unrooted topology equality, independent of lengths.
     static std::string topology_key(const Tree&);
     bool next();
+    std::optional<std::size_t> size() const;
     const Tree& tree() const {return candidate_;}
     CandidateTreeView view() const {return traversal_.view(candidate_);}
 private:

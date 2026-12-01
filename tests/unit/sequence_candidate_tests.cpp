@@ -13,6 +13,9 @@ void expect(bool ok,const char* message) {++checks;if(!ok) throw std::runtime_er
 void exact(double a,double b) {
     expect(std::bit_cast<std::uint64_t>(a)==std::bit_cast<std::uint64_t>(b),"Candidate sequence arithmetic differs from full traversal");
 }
+void close(double a,double b) {
+    expect(a==b||std::abs(a-b)<1e-8,"Cached subtree scales disagree with the independent full sum");
+}
 std::string balanced(unsigned first,unsigned last) {
     if(last-first==1) return "g"+std::to_string(first)+":0.1";
     const auto mid=(first+last)/2;
@@ -29,25 +32,26 @@ aioi::Alignment alignment(unsigned tips,bool aa) {
 }
 template<class Producer>
 void scan(Producer& producer,aioi::SequenceLikelihood& full,aioi::SequenceLikelihood& fresh,
-          const aioi::Substitution& substitution,std::size_t limit=100000) {
+          const aioi::Substitution& substitution,std::size_t limit=100000,
+          void (*compare)(double,double)=exact) {
     std::size_t i=0;
     while(i<limit&&producer.next()) {
         const auto view=producer.view();const auto& tree=view.tree();
         if(i%13==3) {++i;continue;} // A missed revision must force a full pass.
         if(i%17==5) {full.set_substitution(substitution);fresh.set_substitution(substitution);}
         if(i%19==6) {full.release_workspace();fresh.release_workspace();}
-        exact(full.evaluate(tree),fresh.evaluate(view));
-        exact(full.evaluate(tree),fresh.evaluate(view)); // Same revision is safe.
+        compare(full.evaluate(tree),fresh.evaluate(view));
+        compare(full.evaluate(tree),fresh.evaluate(view)); // Same revision is safe.
         if(i%11==4) {
             auto other=tree;for(auto& node:other.nodes) if(node.parent) node.length=.23;
-            exact(full.evaluate(other),fresh.evaluate(other));
-            exact(full.evaluate(tree),fresh.evaluate(view));
+            compare(full.evaluate(other),fresh.evaluate(other));
+            compare(full.evaluate(tree),fresh.evaluate(view));
         }
         if(i%23==7&&tree.nodes.size()>1) {
             const auto edge=tree.nodes[tree.root].children[0];
-            exact(full.edge_likelihood(tree,edge).evaluate(tree.nodes[edge].length.value_or(.1)),
+            compare(full.edge_likelihood(tree,edge).evaluate(tree.nodes[edge].length.value_or(.1)),
                   fresh.edge_likelihood(tree,edge).evaluate(tree.nodes[edge].length.value_or(.1)));
-            exact(full.evaluate(tree),fresh.evaluate(view));
+            compare(full.evaluate(tree),fresh.evaluate(view));
         }
         ++i;
     }
@@ -86,6 +90,30 @@ int main() {try {
             rejected=false;try {fresh.evaluate(*orphan);}catch(const aioi::Error&) {rejected=true;}
             expect(rejected,"Destroyed producer view accepted");
         }
+    }
+    for(const std::string name:{"GTR+R4","LG+R4"}) {
+        const bool aa=name[0]=='L';const auto type=aa?aioi::Datatype::aa:aioi::Datatype::dna;
+        const auto model=aioi::parse_model(name,type);
+        const auto substitution=aioi::make_substitution(model,type);
+        const auto data=alignment(500,aa);
+        auto tree=aioi::parse_newick(balanced(0,500)+";",false);
+        aioi::SequenceLikelihood full(data,substitution,false),cached(data,substitution,true,true);
+        aioi::NniCandidates nni(tree);scan(nni,full,cached,substitution,32,close);
+        aioi::SprCandidates spr(tree,4);scan(spr,full,cached,substitution,32,close);
+        aioi::RootCandidates roots(tree);scan(roots,full,cached,substitution,32,close);
+        aioi::SubstitutionParameters parameters;
+        parameters.free_rate_rates={.2,.6,1.2,3.4};parameters.free_rate_weights={.1,.4,.3,.2};
+        const auto fitted=aioi::make_substitution(model,type,parameters);
+        full.set_substitution(fitted);cached.set_substitution(fitted);
+        close(full.evaluate(tree),cached.evaluate(tree));
+        const auto edge=tree.nodes[tree.root].children.front();
+        for(double length:{.21,0.,.3,.1}) {
+            tree.nodes[edge].length=length;
+            close(full.evaluate(tree),cached.evaluate(tree));
+        }
+        aioi::SearchOptions controls;controls.max_evaluations=6000;controls.max_rounds=1;
+        const auto fitted_tree=aioi::search_nni(tree,cached,nullptr,0,controls);
+        close(full.evaluate(fitted_tree.tree),fitted_tree.score.sequence);
     }
     // The shared native root/edge path must agree bit for bit, too.
     const auto tree=aioi::parse_newick(balanced(0,1000)+";",false);

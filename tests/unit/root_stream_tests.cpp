@@ -18,6 +18,8 @@ void compare(const aioi::Tree& input) {
     const auto before=input;const auto legacy=aioi::root_candidates(input);
     const auto key=aioi::RootCandidates::topology_key(input);
     aioi::RootCandidates stream(input);std::size_t i=0;const aioi::Tree* address=nullptr;
+    const auto size=stream.size();
+    expect(!size||*size==legacy.size(),"Root scan work total disagrees with the enumerated roots");
     while(stream.next()) {
         expect(i<legacy.size(),"Extra stream root");identical(stream.tree(),legacy[i++]);++roots;
         if(input.nodes.size()<=12) expect(aioi::RootCandidates::topology_key(stream.tree())==key,
@@ -25,6 +27,7 @@ void compare(const aioi::Tree& input) {
         expect(!address||address==&stream.tree(),"Stream did not reuse its candidate object");address=&stream.tree();
     }
     expect(i==legacy.size(),"Missing stream root");expect(!stream.next(),"Exhausted stream restarted");identical(input,before);
+    expect(stream.size()==size,"Root scan work total changed after exhaustion");
     // A producer owns a snapshot even if the caller replaces its source.
     auto changing=input;aioi::RootCandidates captured(changing);changing=aioi::parse_newick("(x,y);",false);
     i=0;while(captured.next()) identical(captured.tree(),legacy[i++]);

@@ -42,8 +42,8 @@ Usage:
              (NNI batching defaults on for FreeRate ML SPR with branch optimization,
               ordinary root scoring and no local MSC selection)
              [--mad-branch-newton|--mad-branch-brent]
-             [--spr-radius DISTANCE] [--spr-staging on|off] [--spr-batching on|off]
-             [--candidate-refinements 8] [--sequence-seed on|off]
+             [--spr-radius DISTANCE] [--spr-staging on|off|radius4-then-full] [--spr-batching on|off]
+             [--candidate-refinements 8] [--sequence-seed on|off|screened]
              [--root-eta-profile on|off] [--root-support conditional|off]
              [--root-cache-mib 0..16384] [--inside-cache-mib 0..16384]
              [--memory-limit POSITIVE_INTEGER[B|KiB|MiB|GiB|TiB]]
@@ -108,6 +108,7 @@ returns the ordinary search tree. Root reporting is configured independently.
 evaluate preserves the tree and requires all gene substitution branch lengths.
 Optional --profile-timing writes all-generation wall times/counters to a separate JSON.
 infer --progress-log writes flushed JSONL snapshots every 30 seconds by default.
+It estimates remaining wall time for the active scan or branch pass when enough work has been measured.
 --progress-interval accepts 0.001..86400 seconds and requires --progress-log.
 Inclusive timings overlap. Exclusive timings are summed across active workers.
 Infer accepts --threads N (default 1). Large undated DTL final verification and rate diagnostics use up to four workers. Search uses one worker (--seed 0).
@@ -185,8 +186,10 @@ aioi::ValidationOptions arguments(int argc, char** argv,aioi::AnalysisOptions* a
                 analysis->search.nni_batching=value=="on";
             }
             else if(name=="--spr-staging") {
-                if(value!="on"&&value!="off") aioi::invalid("--spr-staging must be on or off");
+                if(value!="on"&&value!="off"&&value!="radius4-then-full")
+                    aioi::invalid("--spr-staging must be on, off or radius4-then-full");
                 analysis->search.spr_staging=value=="on";
+                analysis->search.spr_expand_on_stall=value=="radius4-then-full";
             }
             else if(name=="--spr-batching") {
                 if(value!="on"&&value!="off") aioi::invalid("--spr-batching must be on or off");
@@ -247,7 +250,11 @@ aioi::ValidationOptions arguments(int argc, char** argv,aioi::AnalysisOptions* a
             }
             else if(name=="--seed") {if(value!="0") aioi::unsupported("Deterministic baseline supports --seed 0 only");}
             else if(name=="--branch-optimization") {if(value!="on"&&value!="off") aioi::invalid("branch-optimization must be on or off");analysis->search.optimize_branches=value=="on";}
-            else if(name=="--sequence-seed") {if(value!="on"&&value!="off") aioi::invalid("sequence-seed must be on or off");analysis->sequence_seed=value=="on";}
+            else if(name=="--sequence-seed") {
+                if(value!="on"&&value!="off"&&value!="screened") aioi::invalid("sequence-seed must be on, off or screened");
+                analysis->sequence_seed=value!="off";
+                analysis->screen_sequence_seed=value=="screened";
+            }
             else if(name=="--root-eta-profile") {if(value!="on"&&value!="off") aioi::invalid("root-eta-profile must be on or off");analysis->root_eta_profile=value=="on";}
             else if(name=="--root-support") {if(value!="conditional"&&value!="off") aioi::unsupported("root-support must be conditional or off");analysis->root_support=value=="conditional";}
             else if(name=="--root-cache-mib"||name=="--inside-cache-mib") {

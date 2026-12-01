@@ -30,6 +30,8 @@ fsync、checkpoint、resumeの機能はない。通常のstdout、run JSON、樹
 | `round_objective_improvement` | その探索の現在ラウンド開始時からの目的関数改善幅。開始前はnull |
 | `accepted_moves`, `branch_updates` | 同じscopeの採用move数・枝更新数 |
 | `snapshot_age_seconds` | 尤度・探索カウンタを安全に取得してから出力までの秒数 |
+| `phase_work` | 現在の1回の走査または枝長最適化パスの進捗。対象外ではnull |
+| `search_wall_budget_remaining_seconds` | `--max-wall-seconds`で指定された探索時間枠の残り実秒。指定がない場合や探索終了後はnull |
 | `rss_bytes`, `peak_rss_bytes` | 出力時点のプロセスRSSとOSが保持するプロセスpeak RSS。bytes |
 | `budget_exhausted`, `stop_reason`, `exit_code` | 停止状態。exit_codeは最終complete以外null、上限停止は6のまま |
 
@@ -42,7 +44,26 @@ fsync、checkpoint、resumeの機能はない。通常のstdout、run JSON、樹
 
 累積評価数は既存の探索用カウンタで、率trialなどでは実計算前に課金される場合がある。
 独立最終検証・conditional root support・率診断は探索予算と別であり、累積へ追加しない。
-未取得・非有限の尤度や改善幅はnull。ラウンドが続いていても収束時刻の予測にはならない。
+未取得・非有限の尤度や改善幅はnull。
+
+`phase_work`の`completed`と`total`は現在のパスの件数を示す。`unit`は
+`candidate`（NNI・SPR候補）、`root_edge`（根候補）、`branch`（枝長の座標）、
+または`prune_entry`（正確な候補総数が得られないSPRで、切断候補として調べるノード）となる。
+`estimated_remaining_seconds`は、直近の実測速度が続くと仮定した現在のパスの残り実秒。
+計測量が足りない場合や進捗がしばらく更新されない場合はnullを出す。探索開始点、モデル、
+スレッド数に応じた速度は実行中に計測する。SPRの`prune_entry`はノードごとに処理の重さが
+異なるため、候補単位より見積もりが変動しやすい。
+
+樹形の改善が続く間は探索回数が増え、追加初期樹やDTLX適合へ移ることもある。
+`phase_work`の残り時間はそのパスの終了を指す。探索時間枠の残り秒数にも最終検証や出力の時間は含まれない。
+
+残り時間だけを端末で追うには、`jq`で定期行を表示できる。
+
+```sh
+tail -f run.progress.jsonl | jq --unbuffered -r '
+  select(.event == "periodic" and .phase_work.estimated_remaining_seconds != null)
+  | "\(.stage) / \(.phase)  ~\(.phase_work.estimated_remaining_seconds | ceil)s left"'
+```
 
 writer threadは所有するsnapshotだけを読み、モデル、樹、探索変数へアクセスしない。
 推定側は評価境界などで最大約100msに1回、採用やround境界では即時にsnapshotを渡す。

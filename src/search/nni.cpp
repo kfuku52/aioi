@@ -185,6 +185,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
     result.score=score_tree(result.tree,seq,model.reconciliation,model.eta,model.eta_penalty,
                             model.eta_precision,model.eta_center);
     if(options.mad_rooting) detail::apply_mad_root_weight(result.score,result.tree);
+    result.starting_objective=result.score.objective;
     const auto hard_ceiling=options.max_evaluations;
     auto evaluation_limit_reason=[&] {
         if(detail::CpuBudget::expired()) return detail::CpuBudget::stop_reason();
@@ -223,7 +224,11 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         const bool reuse_endpoints=MemoryBudget::current()==nullptr;
         std::optional<detail::MadBranchTrials> mad_trials;
         if(options.mad_rooting) mad_trials.emplace(current);
+        std::optional<std::size_t> coordinates;
+        if(ProgressWork::enabled())
+            coordinates=ids.size()-static_cast<std::size_t>(std::count(ids.begin(),ids.end(),current.root));
         for(unsigned pass=0;pass<passes;++pass) {
+            ProgressWork work("branch",coordinates);
             const double before=current_score.objective;
             for(auto id:ids) {
                 if(stop_cpu()) return false;
@@ -347,6 +352,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                     else seq.set_branch_length(current,id,original);
                 }
                 if(!complete) return false;
+                work.advance();
             }
             if(!(current_score.objective>before+1e-7)) break;
         }
@@ -466,11 +472,16 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         }
         return true;
     };
+    const bool expand_on_stall=options.spr_expand_on_stall&&options.stream_spr&&fit_free_rate&&
+        options.optimize_branches&&options.topology_moves=="spr"&&options.spr_radius==0&&
+        !options.mad_rooting&&!model.local_msc;
+    bool unrestricted_round=false;
     // Initialization and the first neighborhood may cost more than the size
     // estimate. Let that calibration round use the stage's hard ceiling.
     std::size_t peak_round_work=0;
     auto finish_improving_round=[&](std::size_t start) {
         ++result.completed_rounds;
+        unrestricted_round=false;
         if(options.automatic_round_allowance) {
             peak_round_work=std::max(peak_round_work,result.evaluations-start);
             const auto remaining=hard_ceiling-result.evaluations;
@@ -516,20 +527,25 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             RootCacheBudget cache_budget(model.reconciliation,options.root_cache);
             RootInsideReuse reuse(model.reconciliation,current);
             const auto weights=root_weights(current);
-            RootCandidates roots(current);while(roots.next()) {
+            RootCandidates roots(current);
+            ProgressWork work("root_edge",ProgressWork::enabled()?roots.size():std::nullopt);
+            while(roots.next()) {
                 const auto view=roots.view();const auto& t=view.tree();
                 JointScore s=result.score;double eta=model.eta;++result.root_candidates;
                 const bool complete=root_score(t,s,eta,parameters_active,weights,&view);
                 retain_root(t,s,eta);
                 if(!complete) {commit();return result;}
+                work.advance();
             }
         }
         auto scan=[&](std::vector<Tree> candidates,const char* action) {
+            ProgressWork work("candidate",candidates.size());
             for(auto& t:candidates) {
                 JointScore s;++result.topology_candidates;
                 if(!evaluate(t,s)) return false;
                 Candidate c{s,model.eta,action,std::make_unique<Tree>(std::move(t))};retain(c);
                 if(can_refit) ranked.push_back(std::move(c));
+                work.advance();
             }
             return true;
         };
@@ -537,11 +553,13 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             ProgressPhase progress_phase("nni_scan");
             if(!options.stream_nni) return scan(nni_neighbors(current),"nni");
             NniCandidates candidates(current);
+            ProgressWork work("candidate",ProgressWork::enabled()?candidates.size():std::nullopt);
             while(candidates.next()) {
                 JointScore s;++result.topology_candidates;
                 const auto view=candidates.view();if(!evaluate(candidates.tree(),s,nullptr,&view)) return false;
                 Candidate c{s,model.eta,"nni",candidates.move()};retain(c,&candidates.tree());
                 if(can_refit) ranked.push_back(std::move(c));
+                work.advance();
             }
             return true;
         };
@@ -560,9 +578,13 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             ProgressPhase progress_phase(learn?"spr_radius2":filter?"spr_radius4_screened":"spr_scan");
             if(!options.stream_spr) return scan(spr_neighbors(current,radius),"spr");
             SprCandidates candidates(current,radius);
-            const auto size=can_refit?candidates.unrestricted_size():std::nullopt;
+            const bool track_work=ProgressWork::enabled();
+            const auto size=(can_refit||track_work)?candidates.unrestricted_size():std::nullopt;
             const bool keep_ranked=can_refit&&(!size||*size<=options.max_evaluations-result.evaluations);
+            ProgressWork work(size?"candidate":"prune_entry",
+                track_work?std::optional{size.value_or(candidates.prune_scan_size())}:std::nullopt);
             while(candidates.next()) {
+                if(track_work&&!size) work.observe(candidates.completed_prune_entries());
                 const auto move=candidates.move();
                 if(filter && (move.pruned+move.target)%16 &&
                    nearby_scores[move.pruned][direction(move)]<original_score-2.) {
@@ -579,6 +601,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 retain(candidate,&candidates.tree());
                 // Ranking is consumed only after a complete neighborhood.
                 if(keep_ranked) ranked.push_back(std::move(candidate));
+                if(track_work&&size) work.advance();
             }
             return true;
         };
@@ -665,7 +688,8 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         }
         bool completed_neighborhood=true;
         if(options.topology_moves=="spr") {
-            const bool staged=options.spr_staging && options.stream_spr && fit_free_rate && options.optimize_branches &&
+            const bool local_round=expand_on_stall&&!unrestricted_round;
+            const bool staged=!expand_on_stall&&options.spr_staging && options.stream_spr && fit_free_rate && options.optimize_branches &&
                 (options.spr_radius==0 || options.spr_radius>=4) &&
                 !options.mad_rooting && !model.local_msc;
             bool short_gain=false;
@@ -701,9 +725,9 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 if(staged) ranked.erase(std::remove_if(ranked.begin(),ranked.end(),[](const Candidate& entry) {
                     return std::holds_alternative<SprMove>(entry.source);
                 }),ranked.end());
-                if(!scan_spr(options.spr_radius,false,false)) {commit();return result;}
+                if(!scan_spr(local_round?4:options.spr_radius,false,false)) {commit();return result;}
             }
-            completed_neighborhood=!short_gain;
+            completed_neighborhood=!short_gain&&!local_round;
         }
         if(completed_neighborhood) ++result.completed_neighborhoods;
         if(options.spr_batching && options.topology_moves=="spr" && options.spr_radius>0 &&
@@ -794,12 +818,15 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                     RootCacheBudget cache_budget(model.reconciliation,options.root_cache);
                     RootInsideReuse reuse(model.reconciliation,refined_tree);
                     const auto weights=root_weights(refined_tree);
-                    RootCandidates roots(refined_tree);while(roots.next()) {
+                    RootCandidates roots(refined_tree);
+                    ProgressWork work("root_edge",ProgressWork::enabled()?roots.size():std::nullopt);
+                    while(roots.next()) {
                         const auto view=roots.view();const auto& t=view.tree();
                         auto s=candidate.score;double eta=candidate.eta;++result.root_candidates;
                         const bool complete=root_score(t,s,eta,false,weights,&view);
                         if(s.objective>candidate.score.objective+1e-8) {refined_tree=t;candidate.score=s;candidate.eta=eta;}
                         if(!complete) {retain(candidate);commit();return result;}
+                        work.advance();
                     }
                 }
                 std::vector<NodeId> changed;
@@ -828,10 +855,14 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 RootCacheBudget cache_budget(model.reconciliation,options.root_cache);
                 RootInsideReuse reuse(model.reconciliation,result.tree);
                 const auto weights=root_weights(result.tree);
-                RootCandidates roots(result.tree);while(roots.next()) {
+                ProgressPhase progress_phase("incumbent_root_scan");
+                RootCandidates roots(result.tree);
+                ProgressWork work("root_edge",ProgressWork::enabled()?roots.size():std::nullopt);
+                while(roots.next()) {
                     auto score=result.score;double eta=model.eta;++result.root_candidates;
                     const bool complete=root_score(roots.tree(),score,eta,true,weights);retain_root(roots.tree(),score,eta);
                     if(!complete) {commit();return result;}
+                    work.advance();
                 }
             }
         }
@@ -854,13 +885,17 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         }
         const auto accepted_before_commit=result.accepted_moves;
         commit();
-        if(free_rate_plateau&&result.accepted_moves==accepted_before_commit) {
-            ++result.completed_rounds;result.stop_reason="free-rate-small-continuous-gain";
+        const bool parameter_plateau=free_rate_plateau&&result.accepted_moves==accepted_before_commit;
+        if(parameter_plateau||!(result.score.objective>original_score+1e-8)) {
+            ++result.completed_rounds;
+            if(expand_on_stall&&!unrestricted_round) {
+                unrestricted_round=true;
+                trace("spr-broaden");
+                continue;
+            }
+            result.stop_reason=parameter_plateau?"free-rate-small-continuous-gain":"no-improving-tested-move";
             trace("stop");
             return result;
-        }
-        if(!(result.score.objective>original_score+1e-8)) {
-            ++result.completed_rounds;result.stop_reason="no-improving-tested-move";trace("stop");return result;
         }
         if((parameters_active&&!fit())||!all_branches(4)) return result;
         finish_improving_round(round_start_evaluations);

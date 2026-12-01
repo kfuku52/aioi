@@ -1,6 +1,7 @@
 #include "aioi/search.hpp"
 #include "aioi/error.hpp"
 #include "aioi/timing.hpp"
+#include <algorithm>
 
 namespace aioi {
 void apply_nni(Tree& tree,NniMove move) {
@@ -17,6 +18,13 @@ NniCandidates::NniCandidates(const Tree& tree):candidate_(tree),order_(postorder
     TimingScope timing(TimingPhase::nni_generation);
     std::set<std::string> labels;
     for(auto id:order_) if(tree.nodes[id].leaf()&&!labels.insert(tree.nodes[id].label).second) deduplicate_=true;
+}
+std::optional<std::size_t> NniCandidates::size() const {
+    if(deduplicate_) return std::nullopt;
+    return 2*static_cast<std::size_t>(std::count_if(order_.begin(),order_.end(),[this](NodeId id) {
+        const auto& node=candidate_.nodes[id];
+        return !node.leaf()&&id!=candidate_.root;
+    }));
 }
 bool NniCandidates::next() {
     TimingScope timing(TimingPhase::nni_generation);

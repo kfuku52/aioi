@@ -738,6 +738,7 @@ struct SequenceLikelihood::Impl {
     bool incremental;
     bool shared_root; // Conservative measured large-family path; cache policy remains independent.
     bool share_requested=false;
+    const bool beagle_subtree_scales;
     const bool compact_native_tips;
     std::size_t block_patterns=0,block_begin=std::numeric_limits<std::size_t>::max();
     std::unique_ptr<SequenceLikelihood> block;
@@ -1322,6 +1323,9 @@ struct SequenceLikelihood::Impl {
         m.key=key;m.token=fresh_token();timing_count(TimingCounter::outside_messages);
     }
     Impl(Patterns p,Substitution s,bool cache,bool share,std::size_t maximum_block):patterns(std::move(p)),substitution(std::move(s)),incremental(cache),shared_root(cache && share && patterns.taxa.size()>=1000),share_requested(share),
+        beagle_subtree_scales(cache&&share&&!shared_root&&!maximum_block&&!MemoryBudget::current()&&
+                            patterns.taxa.size()>=500&&substitution.free_rate&&substitution.rates.size()==4&&
+                            (substitution.states==4||substitution.states==20)),
         compact_native_tips(shared_root&&substitution.rates.size()>1&&!MemoryBudget::current()) {
         model_token=fresh_token();
         for(std::size_t i=0;i<patterns.taxa.size();++i) taxa[patterns.taxa[i]]=i;
@@ -1405,7 +1409,7 @@ struct SequenceLikelihood::Impl {
         const long flags=BEAGLE_FLAG_PROCESSOR_CPU|BEAGLE_FLAG_PRECISION_DOUBLE|BEAGLE_FLAG_THREADING_NONE|BEAGLE_FLAG_SCALING_MANUAL|BEAGLE_FLAG_SCALERS_LOG;
         // All existing partial and scale buffer IDs are stable. Only tip
         // storage and the exact state/state or state/partial kernel differ.
-        handle=beagleCreateInstance(tips,std::max(tips+1,2*tips-1)-compact_count,compact_count,static_cast<int>(substitution.states),static_cast<int>(patterns.masks.size()),1,2*tips,static_cast<int>(substitution.rates.size()),tips+static_cast<int>(group_root_scales(tips)),nullptr,0,flags,flags,&info);
+        handle=beagleCreateInstance(tips,std::max(tips+1,2*tips-1)-compact_count,compact_count,static_cast<int>(substitution.states),static_cast<int>(patterns.masks.size()),1,2*tips,static_cast<int>(substitution.rates.size()),(beagle_subtree_scales?2*tips-1:tips+static_cast<int>(group_root_scales(tips))),nullptr,0,flags,flags,&info);
         checked(handle,"create CPU double instance");
         try {
             if(!(info.flags&BEAGLE_FLAG_PROCESSOR_CPU)||!(info.flags&BEAGLE_FLAG_PRECISION_DOUBLE)) throw Error(ExitCode::numerical,"BEAGLE did not provide required CPU/double resource");
@@ -2179,16 +2183,17 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
         if(buffer!=impl_->buffer_layout) impl_->beagle_keys.assign(tree.nodes.size(),0);
         impl_->buffer_layout=buffer;
     }
-    // BEAGLE's scale sum always uses the complete postorder. A frontier
-    // restricts the matrix and partial updates only.
-    if(consecutive) for(auto id:impl_->evaluation_order) if(!tree.nodes[id].leaf()) scale_indices.push_back(buffer[id]-tips);
+    // The flat scale sum uses every subtree's local factors. The cached
+    // subtree totals can use the same frontier as the partial updates.
+    const bool subtree_scales=impl_->beagle_subtree_scales;
+    if(consecutive&&!subtree_scales) for(auto id:impl_->evaluation_order) if(!tree.nodes[id].leaf()) scale_indices.push_back(buffer[id]-tips);
 
     for(auto id:order) {
         const auto& node=tree.nodes[id];
         if(node.leaf()) buffer[id]=static_cast<int>(impl_->dependencies[id][1]);
         else {
             if(node.children.size()!=2) unsupported("Baseline sequence backend requires binary gene tree");
-            const int scale=buffer[id]-tips;if(!frontier) scale_indices.push_back(scale);
+            const int scale=buffer[id]-tips;if(!frontier&&!subtree_scales) scale_indices.push_back(scale);
             if(!impl_->incremental||impl_->beagle_keys[id]!=impl_->node_tokens[id])
                 operations.push_back({buffer[id],scale,BEAGLE_OP_NONE,buffer[node.children[0]],static_cast<int>(node.children[0]),buffer[node.children[1]],static_cast<int>(node.children[1])});
             impl_->beagle_keys[id]=impl_->node_tokens[id];
@@ -2210,10 +2215,25 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
         }
     }
     timing_count(TimingCounter::sequence_partials,operations.size());
-    const int cumulative=tips-1;
-    checked(beagleResetScaleFactors(impl_->handle,cumulative),"reset scale");
+    const int root=buffer[tree.root];
+    int cumulative=tips-1;
+    if(!subtree_scales||root<tips) checked(beagleResetScaleFactors(impl_->handle,cumulative),"reset scale");
     if(!operations.empty()) checked(beagleUpdatePartials(impl_->handle,operations.data(),static_cast<int>(operations.size()),BEAGLE_OP_NONE),"scaled pruning");
-    if(group_root_scales(tips)) {
+    if(subtree_scales) {
+        // The postorder partial operations visit each changed subtree after its
+        // children. Cache the sum of all scales owned by that subtree beside
+        // the existing local scale, which BEAGLE rewrites with the partial.
+        for(const auto& operation:operations) {
+            const int dest=operation.destinationPartials;
+            checked(beagleCopyScaleFactors(impl_->handle,dest,operation.destinationScaleWrite),"copy local subtree scale");
+            std::array<int,2> children;
+            int count=0;
+            for(const int child:{operation.child1Partials,operation.child2Partials})
+                if(child>=tips) children[static_cast<std::size_t>(count++)]=child;
+            if(count) checked(beagleAccumulateScaleFactors(impl_->handle,children.data(),count,dest),"accumulate child scale totals");
+        }
+        if(root>=tips) cumulative=root;
+    } else if(group_root_scales(tips)) {
         // The independent CPU backend stores per-node log scale factors. Sum
         // short groups first so 10,000 consecutive additions do not lose the
         // low bits that the native, tree-ordered scale sum preserves.
@@ -2226,7 +2246,7 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
             checked(beagleAccumulateScaleFactors(impl_->handle,&group_buffer,1,cumulative),"accumulate group totals");
         }
     } else if(!scale_indices.empty()) checked(beagleAccumulateScaleFactors(impl_->handle,scale_indices.data(),static_cast<int>(scale_indices.size()),cumulative),"accumulate cached scales");
-    const int root=buffer[tree.root],zero=0;double result=0;
+    const int zero=0;double result=0;
     // A leaf may itself be the root, including a public-API subtree query.
     // BEAGLE's root integrator reads partials, even when pruning uses states.
     if(tree.nodes[tree.root].leaf()&&impl_->compact_root_pending[static_cast<std::size_t>(root)]) {

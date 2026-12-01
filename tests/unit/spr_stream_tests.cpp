@@ -16,11 +16,15 @@ void identical(const aioi::Tree& a,const aioi::Tree& b) {
 }
 void stream(const aioi::Tree& tree,std::size_t radius) {
     const auto old=aioi::spr_neighbors(tree,radius);aioi::SprCandidates candidates(tree,radius);std::size_t count=0;
+    const auto scan_size=candidates.prune_scan_size();std::size_t completed=0;
     while(candidates.next()) {
+        const auto next=candidates.completed_prune_entries();
+        expect(next>=completed&&next<scan_size,"SPR cut progress outside traversal bounds");completed=next;
         expect(count<old.size(),"Extra streamed SPR candidate");identical(candidates.tree(),old[count++]);
         auto rebuilt=tree;aioi::apply_spr(rebuilt,candidates.move());identical(rebuilt,candidates.tree());
     }
     expect(count==old.size()&&!candidates.next(),"Missing SPR candidate or restarted exhausted stream");
+    expect(candidates.completed_prune_entries()==scan_size,"Exhausted SPR scan did not complete its cut traversal");
     auto source=tree;aioi::SprCandidates owned(source,radius);source=aioi::parse_newick("single;",false);count=0;
     while(owned.next()) identical(owned.tree(),old[count++]);
 }

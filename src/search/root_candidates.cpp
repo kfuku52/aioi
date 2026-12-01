@@ -56,6 +56,13 @@ std::string RootCandidates::topology_key(const Tree& tree) {
     if(edge==edges.end()||!roots.next()) invalid("Missing anchor edge for unrooted topology");
     return canonical_newick(roots.tree(),false);
 }
+std::optional<std::size_t> RootCandidates::size() const {
+    if(deduplicate_) return std::nullopt;
+    if(adjacent_.empty()) return 1;
+    std::size_t size=0;
+    for(const auto& edges:adjacent_) size+=edges.size();
+    return size/2;
+}
 bool RootCandidates::next() {
     TimingScope timing(TimingPhase::root_generation);
     traversal_.begin();

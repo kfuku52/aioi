@@ -1,3 +1,33 @@
+## November 29 — screened sequence-based starts
+
+`--sequence-seed screened` gives a distinct alternate seed up to two complete root and NNI sweeps at the incumbent parameters, with the branch lengths held fixed. It gates the separate full ML search on the resulting score gap and improvement within the probe. A nonfinite or incomplete probe leaves the score-based gate open.
+
+Replays with stored models from the 502-copy family completed two sweeps and screened out the alternative in GTR+R4 DTL and DTLX and LG+R4 DTL. Each pilot used 4,003 evaluations. The recorded gaps were 31.35, 27.80 and 89.63 log units, respectively. These are retrospective decisions on one family. The CLI contract also covers an alternate that needs a full parameter fit to become feasible. The macOS Release build passed all 107 reference-enabled CTests and the complete 560-row standing five-method regression. [Probe commands and default-regression evidence](validation/sequence-seed-screening-20261129.json)
+
+The integrated GTR+R4 DTL run from the IQ-TREE start completed normally in 2.49 hours on one EPYC core. It scored 4,003 probe trials and skipped the full alternative. Its Newick and independent score profiles matched the `--sequence-seed off` run exactly. The full alternate previously took about 4.68 hours total on the same node and increased the common profiles by 0.027 log units. This is one empirical family. [Ordinary-stop results and archive checksums](validation/sequence-seed-screening-20261129.json)
+
+In the original LG+R4 DTLX comparison, the final alternate search added 0.669 to the native DTLX objective after 49.81 hours. Its outcome is recorded separately from the three retrospective screening cases. [Full alternate-search measurement](validation/sequence-seed-screening-20261129.json)
+
+## November 27 — radius-four SPR with expansion on a stall
+
+`--spr-staging radius4-then-full` runs the existing radius-four round with branch and rate refinement and tries unrestricted SPR when the search stalls. An improvement returns it to radius four. The search reports ordinary termination after an unrestricted round stalls. The option requires radius zero and four-category FreeRate ML with ordinary root and branch scoring.
+
+On the 502-copy GTR+R4/DTL family starting from the IQ-TREE solution, the isolated prototype reduced the counted work from 33.08 million to 16.17 million evaluations and the proposal count from 26.40 million to 6.40 million. After common rescoring, its fixed-DTL and GeneRax-EVAL joint scores increased by 2.66 and 3.98 log units. Its sequence score decreased by 7.83. Both runs ended normally. They used different Shirokane CPUs, with observed elapsed times of 17.35 and 5.38 hours. The integrated per-subtree scale cache and expansion run used 16.16 million evaluations in 4.68 hours on the same EPYC host as the prototype. It returned the same unrooted splits and independently refitted scores as the prototype. The product is opt-in. All 107 reference-enabled macOS Release CTests and all 560 standing five-method rows passed. [Protocol, scores and verification](validation/staged-spr-fallback-20261127.json)
+
+With the same executable, node and supplied tree, adding `--sequence-seed off` reduced the expansion run to 8.49 million evaluations and 2.45 hours. That fit also stopped normally. Its unrooted RF distance from the extra-seed result was two, and the common sequence and joint scores decreased by 0.027 log units. This is one empirical family. [Matched-input runs and independent score profiles](validation/staged-spr-fallback-20261127.json)
+
+## November 27 — cached BEAGLE subtree scale totals
+
+Four-category FreeRate searches with 500–999 nucleotide or protein copies can reuse cached subtree scale totals when scoring changed branches and topologies. Each total contains the local BEAGLE scale and the two child totals. The independent final scorer uses its existing full accumulation.
+
+Three adjacent Shirokane pairs per model used the 502-copy Triphyophyllum family, one bound EPYC 9654 core per pair and 250,000 counted evaluations per arm. Baseline-to-candidate wall-time ratios were 1.35–1.47 for GTR+R4 and 1.00–1.24 for LG+R4, with medians of 1.46 and 1.15. All six pairs returned identical unrooted splits, and the maximum sequence log-likelihood difference was 0.0000121. The accumulation order can change low-order likelihood bits, branch fitting and the split between branch trials and topology trials. These results measure budget-limited searches. All 107 reference-enabled macOS Release CTests and the 560-row standing comparison passed. [Measurements and verification](validation/beagle-subtree-scales-20261127.json)
+
+## November 26 — elapsed-time estimates in inference progress
+
+The optional JSONL progress log reports completed work and a remaining wall-time estimate for the active NNI, SPR, root scan or branch-optimization pass. It uses recent completed work from the current pass and suppresses the estimate when the pace is stale or insufficiently measured. The log reports the remaining `--max-wall-seconds` search allowance separately. The number of rounds to natural convergence remains open during adaptive search.
+
+The reference-enabled macOS Release build passed 107/107 CTests, including a pace-change and stale-estimate test. On Triphyophyllum OG0000042, one-round fixed-parameter GTR+R4 and LG+R4 DTL tests produced NNI and radius-four SPR estimates. Logging on and off gave identical final trees, model values, scores, search traces and evaluation counts. [Progress log fields and terminal example](inference_progress.md)
+
 ## November 24 — cost-ordered family scheduling
 
 The optional local batch runner starts higher-cost families first in a bounded pool. At four simultaneous one-thread jobs, it reduced elapsed time for the same twelve GTR+R4 or LG+R4 DTL tasks from 57.09 to 51.84 seconds and from 59.97 to 51.48 in the reversed-order pilot. The final runner repeated the second input order in 59.60 and 50.73 seconds. The 502-copy and 10,000-tip inputs all returned verified evaluation-limited partial fits. All 36 matched pairs preserved trees, scores, model estimates, stopping status and counted work. The runner uses only the Python standard library. [Manifest and command](../benchmarks/cpu_budget_r4/README.md#scheduling-independent-families) · [Timing and exit-code checks](validation/upstream-performance-20261124/family-batch.json)

@@ -30,6 +30,10 @@ public:
     static std::optional<double> snapshot() {
         return active_ ? std::optional<double>(active_->elapsed()) : std::nullopt;
     }
+    static std::optional<double> wall_remaining() {
+        if(!active_||!active_->wall_limit_) return std::nullopt;
+        return *active_->wall_limit_-active_->wall_elapsed();
+    }
 private:
     static thread_local CpuBudget* active_;
     CpuBudget* previous_;

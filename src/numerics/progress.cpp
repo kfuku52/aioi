@@ -1,6 +1,7 @@
 #include "aioi/detail/cpu_budget.hpp"
 #include "aioi/progress.hpp"
 #include "aioi/error.hpp"
+#include <algorithm>
 #include <chrono>
 #include <cerrno>
 #include <cmath>
@@ -25,7 +26,14 @@
 namespace aioi {
 namespace {
 using Clock=std::chrono::steady_clock;
+constexpr auto checkpoint_interval=std::chrono::milliseconds(100);
 thread_local ProgressSession* active=nullptr;
+struct WorkSnapshot {
+    std::string unit;
+    std::size_t completed,total;
+    std::optional<double> seconds_per_unit;
+    Clock::time_point last_completion;
+};
 struct Snapshot {
     std::string scope="analysis",stage="initialization",phase="initialization",action="analysis_start",kind="unknown",stop_reason;
     std::size_t search_id=0,round=0,evaluations=0,total=0,accepted=0,branch_updates=0;
@@ -33,10 +41,21 @@ struct Snapshot {
     bool has_score=false,has_round_delta=false,budget_exhausted=false;
     double round_delta=0;
     std::optional<double> cpu=detail::CpuBudget::snapshot();
+    std::optional<double> wall_budget_remaining=detail::CpuBudget::wall_remaining();
+    std::optional<WorkSnapshot> work;
     int exit_code=-1;
     Clock::time_point observed=Clock::now();
 };
 std::string num(double value) {if(!std::isfinite(value)) return "null";std::ostringstream out;out<<std::setprecision(17)<<value;return out.str();}
+std::optional<double> remaining_time(const WorkSnapshot& work,Clock::time_point now) {
+    if(work.completed==work.total) return 0.;
+    if(!work.seconds_per_unit) return std::nullopt;
+    const auto pace=*work.seconds_per_unit;
+    const double age=std::chrono::duration<double>(now-work.last_completion).count();
+    const double remaining=pace*static_cast<double>(work.total-work.completed)-age;
+    if(age>std::max(1.,3*pace)||remaining<=0) return std::nullopt;
+    return remaining;
+}
 std::optional<std::uint64_t> resident_bytes() {
 #ifdef __APPLE__
     mach_task_basic_info_data_t info{};mach_msg_type_number_t count=MACH_TASK_BASIC_INFO_COUNT;
@@ -99,12 +118,13 @@ struct ProgressSession::Impl {
         if(failed) return;
         try {
             const auto now=Clock::now();const bool same=have_previous&&value.scope==previous_record.scope&&value.search_id==previous_record.search_id&&value.stage==previous_record.stage;
+            const double age=std::chrono::duration<double>(now-value.observed).count();
             const double ll=value.score.sequence+value.score.reconciliation;
             std::ostringstream out;out<<std::setprecision(17);
             out<<"{\"schema_version\":\"0.1.0\",\"kind\":\"aioi_inference_progress\",\"record\":"<<++sequence
                <<",\"timestamp_utc\":"<<json_string(timestamp())<<",\"elapsed_seconds\":"<<std::chrono::duration<double>(now-start).count()
                <<",\"snapshot_cpu_seconds\":"<<(value.cpu?num(*value.cpu):"null")
-               <<",\"snapshot_age_seconds\":"<<std::chrono::duration<double>(now-value.observed).count()
+               <<",\"snapshot_age_seconds\":"<<age
                <<",\"event\":"<<json_string(event)<<",\"scope\":"<<json_string(value.scope)<<",\"stage\":"<<json_string(value.stage)
                <<",\"phase\":"<<json_string(value.phase)<<",\"action\":"<<json_string(value.action)
                <<",\"search_id\":"<<(value.search_id?std::to_string(value.search_id):"null")<<",\"round\":"<<value.round
@@ -120,6 +140,17 @@ struct ProgressSession::Impl {
                <<",\"accepted_moves\":"<<value.accepted<<",\"branch_updates\":"<<value.branch_updates
                <<",\"budget_exhausted\":"<<(value.budget_exhausted?"true":"false")<<",\"stop_reason\":"<<json_string(value.stop_reason)
                <<",\"exit_code\":"<<(value.exit_code<0?"null":std::to_string(value.exit_code));
+            out<<",\"search_wall_budget_remaining_seconds\":";
+            if(value.wall_budget_remaining&&event!="aborted"&&event!="complete")
+                out<<num(std::max(0.,*value.wall_budget_remaining-age));
+            else out<<"null";
+            out<<",\"phase_work\":";
+            if(value.work&&!value.budget_exhausted&&event!="aborted") {
+                const auto& work=*value.work;
+                const auto remaining=remaining_time(work,now);
+                out<<"{\"unit\":"<<json_string(work.unit)<<",\"completed\":"<<work.completed
+                   <<",\"total\":"<<work.total<<",\"estimated_remaining_seconds\":"<<(remaining?num(*remaining):"null")<<'}';
+            } else out<<"null";
             const auto rss=resident_bytes(),peak=peak_bytes();
             out<<",\"rss_bytes\":"<<(rss?std::to_string(*rss):"null")<<",\"peak_rss_bytes\":"<<(peak?std::to_string(*peak):"null")<<"}\n";
             const auto line=out.str();if(std::fwrite(line.data(),1,line.size(),file.get())!=line.size()||std::fflush(file.get())!=0) {failure();return;}
@@ -137,9 +168,9 @@ struct ProgressSession::Impl {
 ProgressSession::ProgressSession(const std::filesystem::path& path,double interval,std::size_t cap,bool force)
     :impl_(std::make_unique<Impl>(path,interval,cap,force)),previous_(active) {active=this;}
 ProgressSession::~ProgressSession() {active=previous_;}
-void ProgressSession::publish(std::string_view action,bool force) noexcept {
+void ProgressSession::publish(std::string_view action,bool force,bool refresh) noexcept {
     try {
-        const auto now=Clock::now();if(!force&&now<impl_->next_poll) return;impl_->next_poll=now+std::chrono::milliseconds(100);
+        const auto now=Clock::now();if(!force&&!refresh&&now<impl_->next_poll) return;impl_->next_poll=now+checkpoint_interval;
         Snapshot value;value.stage=stage_;value.phase=phase_;value.action=action;value.observed=now;value.total=completed_evaluations_+auxiliary_;
         if(search_) {
             const auto& result=search_->result_;value.scope="search";value.search_id=search_->id_;value.round=result.rounds;
@@ -148,6 +179,8 @@ void ProgressSession::publish(std::string_view action,bool force) noexcept {
             value.budget_exhausted=result.budget_exhausted;value.stop_reason=result.stop_reason;
             value.has_round_delta=search_->round_started_;value.round_delta=result.score.objective-search_->round_start_;
         }
+        if(work_) value.work=WorkSnapshot{std::string(work_->unit_),work_->completed_,work_->total_,
+            work_->seconds_per_unit(now),work_->last_completion_};
         impl_->store(std::move(value),force);
     } catch(...) {impl_->disable();}
 }
@@ -155,6 +188,7 @@ void ProgressSession::auxiliary_evaluations(std::size_t n) noexcept {auxiliary_=
 void ProgressSession::analysis_state(std::string_view phase,const SearchResult& result) noexcept {
     try {
     Snapshot value;value.stage="finalization";value.phase=phase;value.action="phase_start";value.kind="returned_result_objective";
+        if(phase=="complete") value.wall_budget_remaining.reset();
     value.round=result.rounds;value.evaluations=value.total=result.evaluations;value.score=result.score;value.has_score=result.evaluations!=0;
     value.accepted=result.accepted_moves;value.branch_updates=result.branch_updates;value.budget_exhausted=result.budget_exhausted;value.stop_reason=result.stop_reason;
     impl_->store(std::move(value),true);
@@ -175,6 +209,46 @@ ProgressSearch::~ProgressSearch() {
 }
 ProgressPhase::ProgressPhase(std::string_view phase) noexcept:session_(active) {if(session_) {previous_=session_->phase_;session_->phase_=phase;session_->publish("checkpoint",false);}}
 ProgressPhase::~ProgressPhase() {if(session_) {session_->phase_=previous_;session_->publish("checkpoint",false);}}
+bool ProgressWork::enabled() noexcept {return active!=nullptr;}
+ProgressWork::ProgressWork(std::string_view unit,std::optional<std::size_t> total) noexcept {
+    if(!active||!total||!*total) return;
+    session_=active;
+    unit_=unit;
+    total_=*total;
+    previous_=session_->work_;
+    session_->work_=this;
+    last_completion_=samples_[0].time=Clock::now();
+    session_->publish("checkpoint",/*force=*/false,/*refresh=*/true);
+}
+ProgressWork::~ProgressWork() {
+    if(!session_) return;
+    session_->work_=previous_;
+    session_->publish("checkpoint",/*force=*/false,/*refresh=*/true);
+}
+void ProgressWork::observe(std::size_t completed) noexcept {
+    if(!session_||completed<=completed_) return;
+    completed_=std::min(completed,total_);
+    session_->publish("checkpoint",false);
+}
+std::optional<double> ProgressWork::seconds_per_unit(Clock::time_point now) noexcept {
+    const auto n=samples_.size();
+    const auto latest=(oldest_+sample_count_-1)%n;
+    const auto& previous=samples_[latest];
+    if(completed_>observed_completed_) {
+        observed_completed_=completed_;
+        last_completion_=now;
+    }
+    if(completed_>previous.completed&&now-previous.time>=checkpoint_interval) {
+        samples_[(latest+1)%n]={now,completed_};
+        if(sample_count_==n) oldest_=(oldest_+1)%n;
+        else ++sample_count_;
+    }
+    const auto& first=samples_[oldest_];
+    const auto& last=samples_[(oldest_+sample_count_-1)%n];
+    const auto units=last.completed-first.completed;
+    if(units<4) return std::nullopt;
+    return std::chrono::duration<double>(last.time-first.time).count()/static_cast<double>(units);
+}
 ProgressStage::ProgressStage(std::string_view stage) noexcept:session_(active) {if(session_) {previous_=session_->stage_;session_->stage_=stage;}}
 ProgressStage::~ProgressStage() {if(session_) session_->stage_=previous_;}
 void progress_poll() noexcept {if(active) active->publish("checkpoint",false);}

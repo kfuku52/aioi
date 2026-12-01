@@ -1,3 +1,15 @@
+## November 29 — opt-in screening for sequence-based starts
+
+GeneRax DL, GeneRax DTL, aioi DL, aioi DTL and aioi DTLX each completed 112/112 registered JC inputs at a common 60-second end-to-end ceiling. Family-mean wall times were 0.185, 0.192, 0.335, 0.307 and 0.767 seconds. The 336 native fits were measured on November 29. The 224 GeneRax rows reused October 13 measurements on the same host with all execution keys and inventories verified. All 560 outputs matched the preceding build on scores, trees, estimated model parameters and counted work. Missing, failed, partial and timed-out counts were zero. The opt-in policy was measured in a separate empirical probe. [Verification and scope](validation/sequence-seed-screening-20261129.json)
+
+## November 27 — opt-in SPR expansion at a stall
+
+GeneRax DL, GeneRax DTL, aioi DL, aioi DTL and aioi DTLX each completed 112/112 registered JC inputs under the common 60-second end-to-end ceiling. Family-mean wall times were 0.185, 0.192, 0.346, 0.325 and 0.814 seconds. The 336 native rows ran fresh. The 224 GeneRax rows reused October 13 measurements on the same host with exact keys and verified inventories. All 560 rows matched the preceding build on scores, trees, model estimates and counted search work. Missing, failed, partial and timed-out counts were zero. The new option is exercised by a separate FreeRate integration test and empirical protocol. [Audit and empirical readout](validation/staged-spr-fallback-20261127.json)
+
+## November 27 — cached BEAGLE subtree scale totals
+
+GeneRax DL, GeneRax DTL, aioi DL, aioi DTL and aioi DTLX each completed 112/112 registered JC inputs at the common 60-second end-to-end ceiling. Family-mean wall times were 0.185, 0.192, 0.297, 0.272 and 0.691 seconds. The 336 native fits were measured on November 27. The 224 GeneRax fits reused exact execution keys and verified inventories of October 13 measurements on the same host. All 560 rows matched the preceding binary in trees, scores, model estimates and counted search work. Missing, failed, partial and timed-out counts were zero. The empirical FreeRate timings use a separate fixed-evaluation protocol. [Paired timings, scope and audit](validation/beagle-subtree-scales-20261127.json)
+
 ## November 24 — optional batches of disjoint SPR moves
 
 GeneRax DL, GeneRax DTL, aioi DL, aioi DTL and aioi DTLX each completed 112/112 registered JC inputs at the common 60-second ceiling. Family-mean elapsed times were 0.195, 0.202, 0.342, 0.323 and 0.796 seconds. All 560 rows matched the preceding comparison on trees, scores, estimates and counted work. The 336 aioi rows ran fresh, and the 224 reused GeneRax rows matched same-host November 24 execution keys and verified file inventories. There were zero missing, failed, partial or timed-out rows. The opt-in FreeRate comparisons used a separate empirical control. [Audit and wall-limited FreeRate comparisons](validation/upstream-performance-20261124/spr-batch.json)
