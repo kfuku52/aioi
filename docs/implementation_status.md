@@ -1,3 +1,9 @@
+## December 2 — stricter rate input and DLX restoration in 0.1.44-dev
+
+The CLI reads DTL rates with the common JSON parser and enforces the three numeric rate fields. The standalone fixed-state schema and the copy embedded in the run schema accept DLX and species branches measured in substitutions. Restoration preserves those units for constant undated models and rejects scaled-branch runs. The installed CLI replayed 0.1.43-dev evaluate and infer records with embedded state and also restored legacy-format versions of those records. Valid rate inputs produced identical trees and scores in both versions.
+
+macOS native 83/83, reference-enabled 107/107, ASan/UBSan 83/83, and Linux arm64 reference-enabled 103/103 passed. The installed version contract and 21 original specification hashes passed. [Validation record](validation/rate-state-044-20261202/summary.json) · [Five-method comparison](five_method_comparison.md).
+
 ## December 2 — recoverable output publication on 0.1.43-dev
 
 Forced replacement on the baseline left a new gene tree and diagnostics next to the old run record after an injected final rename error. The shared writer now withdraws the old marker first and publishes the new one last. Scored, no-scored-state and restored-history output have rollback and manual process-interruption recovery. The prefix fault tests cover both sides of the final rename. Five original file hashes matched after rollback and after recovery from a killed writer.
