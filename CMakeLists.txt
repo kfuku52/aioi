@@ -42,6 +42,7 @@ add_library(aioi_core
     src/search/tree_update.cpp
     src/search/optimize.cpp
     src/search/parameters.cpp
+    src/io/output.cpp
     src/io/sha256.cpp
     src/numerics/cpu_budget.cpp
     src/numerics/timing.cpp

@@ -187,7 +187,9 @@ undetected genes. A coherent joint history is available separately with
 
 Analysis JSON meets the minimum run schema, but its **file contract is
 baseline-partial**: gene tree, run/diagnostics, quality and search trace only.
-Latent tree/reconciliation are unavailable; no completed marker is emitted.
+The analysis publishes its run record last. For supported undated saved runs,
+`aioi reconcile` can then publish a representative history with a completion
+marker. [Recovering interrupted output](docs/output_recovery.md).
 `validate` remains a separate input/model-syntax report (analysis_supported=false).
 
 Build the development-only benchmark with `-DAIOI_BUILD_BENCHMARKS=ON`, then run

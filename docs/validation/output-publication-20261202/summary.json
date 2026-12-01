@@ -1,0 +1,332 @@
+{
+  "base": "14aba826c2fadd87ffc4fa1a50e140832f6c3556",
+  "fixture": "Two tips. Changed gene branch lengths from (a:.1,b:.1) to (a:.7,b:.4), injected EIO at the final run record rename.",
+  "fault_before": {
+    "exit": 4,
+    "error": "aioi: internal failure: filesystem error: in rename: Input/output error [\"out.run.json.tmp\"] [\"out.run.json\"]",
+    "old": {
+      "out.diagnostics.json": "36fa045406dbf8b1f3c17d7b01e53f9427f3c28425b544030ea1ee9a71c16b51",
+      "out.gene_tree.nwk": "c6badddbc46ed86bf7fc3c70af25fda157c3095e9218c7f47d285518bbf86d96",
+      "out.run.json": "36fa045406dbf8b1f3c17d7b01e53f9427f3c28425b544030ea1ee9a71c16b51",
+      "out.search.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "out.species_quality.used.tsv": "fd768062f3cd866c6c8c582ae0b759756518e32d8baeb15600fb00c40bbd8fe4"
+    },
+    "after": {
+      "out.diagnostics.json": "9a510f2e7f2cd5c6eeb599fc8903f5431a73cdf6c5fb2423c168769aee1941b0",
+      "out.gene_tree.nwk": "d268716686ef1201134e18f977f933c36bde01a17e7172e982e343eed3f81bdd",
+      "out.run.json": "36fa045406dbf8b1f3c17d7b01e53f9427f3c28425b544030ea1ee9a71c16b51",
+      "out.run.json.tmp": "9a510f2e7f2cd5c6eeb599fc8903f5431a73cdf6c5fb2423c168769aee1941b0",
+      "out.search.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "out.species_quality.used.tsv": "fd768062f3cd866c6c8c582ae0b759756518e32d8baeb15600fb00c40bbd8fe4"
+    },
+    "changed": [
+      "out.diagnostics.json",
+      "out.gene_tree.nwk"
+    ]
+  },
+  "fault_after": {
+    "exit": 5,
+    "error": "aioi: filesystem error: in rename: Input/output error [\"out.completed.json.writer-lock/files/4.new\"] [\"out.run.json\"]",
+    "old": {
+      "out.diagnostics.json": "f8565d64682f4a03f94ae39605bd138948995ba5c211fdd1103e0c35f5c4d71e",
+      "out.gene_tree.nwk": "c6badddbc46ed86bf7fc3c70af25fda157c3095e9218c7f47d285518bbf86d96",
+      "out.run.json": "f8565d64682f4a03f94ae39605bd138948995ba5c211fdd1103e0c35f5c4d71e",
+      "out.search.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "out.species_quality.used.tsv": "fd768062f3cd866c6c8c582ae0b759756518e32d8baeb15600fb00c40bbd8fe4"
+    },
+    "after": {
+      "out.diagnostics.json": "f8565d64682f4a03f94ae39605bd138948995ba5c211fdd1103e0c35f5c4d71e",
+      "out.gene_tree.nwk": "c6badddbc46ed86bf7fc3c70af25fda157c3095e9218c7f47d285518bbf86d96",
+      "out.run.json": "f8565d64682f4a03f94ae39605bd138948995ba5c211fdd1103e0c35f5c4d71e",
+      "out.search.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "out.species_quality.used.tsv": "fd768062f3cd866c6c8c582ae0b759756518e32d8baeb15600fb00c40bbd8fe4"
+    },
+    "changed": []
+  },
+  "tests": {
+    "release_macos_with_reference": {
+      "total": 107,
+      "failed": 0,
+      "log_sha256": "ebc369bb8f525bc94a02d30845a2d3722039a2abf85ee7b1eeea2934c90a75e3"
+    },
+    "linux_arm64_native": {
+      "total": 79,
+      "failed": 0,
+      "log_sha256": "437b4f4eb2150ada7d5cf176e8a38c013308ebe31fc07b199f41159633af6bc5"
+    },
+    "macos_asan_ubsan": {
+      "total": 83,
+      "failed": 0,
+      "log_sha256": "5d968242c62aaa1d4c1909517ade1ac8f24a4a36746a502bebe6e78ed895979d"
+    }
+  },
+  "checked_regressions": [
+    "forced scored publication rollback",
+    "forced no-scored-state publication rollback and transactional removal",
+    "SIGKILL before final marker with five original hashes restored from receipt",
+    "SIGKILL after final marker before receipt promotion",
+    "history rollback failure and committed cleanup failure"
+  ],
+  "five": {
+    "config": {
+      "schema": "aioi-five-method-suite-1",
+      "description": "固定された回帰比較。既存コホートの再利用であり、新しい未使用データではない。",
+      "sources": [
+        {
+          "directory": "benchmarks/results/inside-reuse-heldout",
+          "select": "all",
+          "namespace": "inside"
+        },
+        {
+          "directory": "benchmarks/results/generax-ml-heldout",
+          "select": "DL-first-four-families",
+          "namespace": "dl"
+        }
+      ],
+      "budget_seconds": 60.0,
+      "aioi_total_cap": 500000,
+      "repetitions": 1,
+      "seed": 0,
+      "spr_radius": 5,
+      "timing_epoch": "output-publication-043-20261202"
+    },
+    "engines": {
+      "aioi": {
+        "available": true,
+        "path": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/output-publication-043-20261202/installed/bin/aioi",
+        "executable_sha256": "32582e6e44ac518f7ac818fc8ab68839dccca0a26c9f60838707a02711ffe157",
+        "libraries": {
+          "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/output-publication-043-20261202/installed/lib/libhmsbeagle-cpu.41.so": "74ba911efe2f4eff59dea33a24c0a312f8d8c4e84d5fc3cc4691f0e5d5411a85",
+          "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/output-publication-043-20261202/installed/lib/libhmsbeagle.1.dylib": "9e8ba92766cf13115cc5c81b13b8993da934d5db3f56cc3fd7c6b8d6104a6fbd"
+        }
+      },
+      "GeneRax": {
+        "available": true,
+        "path": "/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/build-optimized/bin/generax",
+        "executable_sha256": "41253862cefa911e09a4f075521f3cfc5fbc982ec79fe32307ae8c35c099b4b7",
+        "libraries": {}
+      }
+    },
+    "host": {
+      "platform": "macOS-27.0.1-arm64-arm-64bit",
+      "processor": "Apple M2 Max",
+      "threads": 1,
+      "environment": {
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "VECLIB_MAXIMUM_THREADS": "1"
+      },
+      "collector": "954f36dc56db95b711e48b3cfdbe7f60ff067843fcceb7ceb7c32ea26f0aa224"
+    },
+    "methods": [
+      {
+        "method": "GeneRax_DL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.1299934012066365,
+        "quartet_error": 0.06276176244635998,
+        "root_correct": 0.51875,
+        "wall_seconds": 0.3452014014852466,
+        "process_peak_rss_bytes": 11818188.8,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.1299934012066365
+      },
+      {
+        "method": "GeneRax_DTL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.09807079562594269,
+        "quartet_error": 0.0466387189307081,
+        "root_correct": 0.525,
+        "wall_seconds": 0.3739154377733939,
+        "process_peak_rss_bytes": 11868467.2,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.09807079562594269
+      },
+      {
+        "method": "aioi_DL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.1335510935143288,
+        "quartet_error": 0.06667175091420448,
+        "root_correct": 0.51875,
+        "wall_seconds": 0.8442091650955262,
+        "process_peak_rss_bytes": 7141171.2,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.1335510935143288
+      },
+      {
+        "method": "aioi_DTL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.10457720588235295,
+        "quartet_error": 0.050984578609385114,
+        "root_correct": 0.525,
+        "wall_seconds": 0.8384760932574864,
+        "process_peak_rss_bytes": 7181926.4,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.10457720588235295
+      },
+      {
+        "method": "aioi_DTLX",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.08661434766214178,
+        "quartet_error": 0.042575181955986904,
+        "root_correct": 0.51875,
+        "wall_seconds": 2.331319231170346,
+        "process_peak_rss_bytes": 9296281.6,
+        "eta_absolute_error": 0.17163938692500283,
+        "complete_only_rf": 0.08661434766214178
+      }
+    ],
+    "statuses": {
+      "success": 560,
+      "partial": 0,
+      "failed": 0,
+      "timeout": 0,
+      "missing": 0,
+      "unavailable": 0,
+      "late-output": 0,
+      "cache-error": 0,
+      "output-error": 0
+    },
+    "independent": {
+      "status": "audit-passed",
+      "all_inferences_success": true,
+      "rows": 560,
+      "inputs": 112,
+      "families": 20,
+      "statuses": {
+        "success": 560,
+        "partial": 0,
+        "failed": 0,
+        "timeout": 0,
+        "missing": 0,
+        "unavailable": 0,
+        "late-output": 0,
+        "cache-error": 0
+      },
+      "by_method": {
+        "GeneRax_DL": {
+          "planned": 112,
+          "statuses": {
+            "success": 112,
+            "partial": 0,
+            "failed": 0,
+            "timeout": 0,
+            "missing": 0,
+            "unavailable": 0,
+            "late-output": 0,
+            "cache-error": 0
+          },
+          "reused": 0
+        },
+        "GeneRax_DTL": {
+          "planned": 112,
+          "statuses": {
+            "success": 112,
+            "partial": 0,
+            "failed": 0,
+            "timeout": 0,
+            "missing": 0,
+            "unavailable": 0,
+            "late-output": 0,
+            "cache-error": 0
+          },
+          "reused": 0
+        },
+        "aioi_DL": {
+          "planned": 112,
+          "statuses": {
+            "success": 112,
+            "partial": 0,
+            "failed": 0,
+            "timeout": 0,
+            "missing": 0,
+            "unavailable": 0,
+            "late-output": 0,
+            "cache-error": 0
+          },
+          "reused": 0
+        },
+        "aioi_DTL": {
+          "planned": 112,
+          "statuses": {
+            "success": 112,
+            "partial": 0,
+            "failed": 0,
+            "timeout": 0,
+            "missing": 0,
+            "unavailable": 0,
+            "late-output": 0,
+            "cache-error": 0
+          },
+          "reused": 0
+        },
+        "aioi_DTLX": {
+          "planned": 112,
+          "statuses": {
+            "success": 112,
+            "partial": 0,
+            "failed": 0,
+            "timeout": 0,
+            "missing": 0,
+            "unavailable": 0,
+            "late-output": 0,
+            "cache-error": 0
+          },
+          "reused": 0
+        }
+      },
+      "reused": 0,
+      "checks": {
+        "planned_slot": 560,
+        "execution_key_inventory_row": 560,
+        "resource_receipt": 560,
+        "independent_RF": 1120,
+        "GeneRax_output_contract": 224,
+        "native_schema_default_ML_JC_final_DTL": 336
+      },
+      "maximum_independent_JC_error": 1.2732925824820995e-11,
+      "protocol_sha256": "e808c4ee3a66e9b97c0733d1a72461a1ca9b22ba9319f988ce62c4681b62a7f3",
+      "limits": "One repeat; equal wall ceilings do not match consumed time/CPU/evaluations"
+    },
+    "result_sha256": "db6f2d4b6645501ab4ec19754f5b5e427af871875eb9fce8cf4239b8194f88a7"
+  }
+}

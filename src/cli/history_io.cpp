@@ -1,15 +1,14 @@
+#include "aioi/output.hpp"
 #include "aioi/history_io.hpp"
 #include "aioi/reconciliation.hpp"
 #include "aioi/search.hpp"
 #include "aioi/sha256.hpp"
 #include "aioi/error.hpp"
-#include <chrono>
 #include <algorithm>
 #include <cmath>
 #include <fstream>
 #include <iostream>
 #include <set>
-#include <unistd.h>
 namespace aioi {
 namespace {
 std::string saved_tree_newick(const Tree& tree) {
@@ -49,27 +48,6 @@ Json fixed_history_state(const Tree& s,const Tree& g,const QualityResult& q,cons
  return Json(Json::Object{{"kind",std::string("fixed_reconciliation_state")},{"schema_version",std::string("0.1.0")},{"species_tree",saved_tree_newick(s)},{"gene_tree",saved_tree_newick(g)},{"mapping",m},{"detection",rho},{"duplication",p.duplication},{"transfer",p.transfer},{"loss",p.loss},{"origin",origin},{"ascertainment",cond},{"eta",eta},{"model",model},{"log_reconciliation",score},{"species_units",units}});
 }
 namespace {
-std::filesystem::path resolved_path(const std::filesystem::path& p){return std::filesystem::weakly_canonical(p);}
-void transaction(const std::map<std::filesystem::path,std::string>& outputs,bool force,const std::vector<std::filesystem::path>& inputs){
- std::vector<std::pair<std::filesystem::path,std::string>> ordered(outputs.begin(),outputs.end());
- std::stable_sort(ordered.begin(),ordered.end(),[](const auto& a,const auto& b){return a.first.string().ends_with(".completed.json")<b.first.string().ends_with(".completed.json");});
- auto preflight=[&](){std::set<std::filesystem::path> distinct;for(const auto& [path,text]:ordered){(void)text;
-  if(std::any_of(inputs.begin(),inputs.end(),[&](const auto& input){return resolved_path(path)==resolved_path(input)||(std::filesystem::exists(path)&&std::filesystem::exists(input)&&std::filesystem::equivalent(path,input));})||!distinct.insert(resolved_path(path)).second)invalid("History output aliases input/another output");
-  const auto status=std::filesystem::symlink_status(path);if(std::filesystem::is_symlink(status)||(std::filesystem::exists(status)&&(!force||!std::filesystem::is_regular_file(status))))invalid("History output exists or is not a regular file: "+path.string());
- }};
- preflight();
- const auto parent=outputs.begin()->first.parent_path();std::filesystem::create_directories(parent.empty()?".":parent);
- struct OutputLock {std::filesystem::path path;explicit OutputLock(std::filesystem::path p):path(std::move(p)){if(!std::filesystem::create_directory(path))throw Error(ExitCode::resource,"History output prefix is locked; inspect the existing transaction");}~OutputLock(){std::error_code error;std::filesystem::remove(path,error);}};
- auto lock_path=outputs.begin()->first;lock_path+=".writer-lock";OutputLock lock(lock_path);preflight();
- auto stage=(parent.empty()?std::filesystem::path("."):parent)/(".aioi-history-"+std::to_string(getpid())+"-"+std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()));if(!std::filesystem::create_directory(stage))throw Error(ExitCode::resource,"Cannot create history staging directory");
- std::vector<std::filesystem::path> installed;try{
-  std::size_t i=0;for(auto [path,content]:ordered){std::ofstream stream(stage/(std::to_string(i++)+".new"),std::ios::binary);stream<<content;stream.close();if(!stream)throw Error(ExitCode::resource,"Cannot stage history output");}
-  preflight();i=0;for(auto [path,content]:ordered){(void)content;if(std::filesystem::exists(path)){std::filesystem::rename(path,stage/(std::to_string(i)+".old"));}std::filesystem::rename(stage/(std::to_string(i++)+".new"),path);installed.push_back(path);}
- }catch(...){bool rollback_failed=false;std::error_code error;for(const auto& path:installed){std::filesystem::remove(path,error);rollback_failed|=bool(error);}std::size_t i=0;for(const auto& [path,content]:ordered){(void)content;auto old=stage/(std::to_string(i++)+".old");if(std::filesystem::exists(old,error)){std::filesystem::rename(old,path,error);rollback_failed|=bool(error);}else rollback_failed|=bool(error);}if(rollback_failed)throw Error(ExitCode::resource,"History rollback incomplete; original backups retained in "+stage.string());std::filesystem::remove_all(stage);throw;}
- // The completion marker is installed. Cleanup can no longer roll back a
- // committed bundle after some old backups have already been deleted.
- std::error_code cleanup_error;std::filesystem::remove_all(stage,cleanup_error);if(cleanup_error)throw Error(ExitCode::resource,"History bundle committed; staging cleanup failed: "+stage.string());
-}
 Json legacy_state(const Json& run){
  const auto& inputs=run.at("inputs");
  for(const auto& [name,item]:inputs.object()) {
@@ -107,6 +85,11 @@ int restore_history(int argc,char** argv)try{
  std::string events="event_id\ttype\tlower_node\tupper_node\tdonor_node\trecipient_node\tmarginalized_species\n";for(const auto& ev:doc.at("reconciliations").array()[0].at("events").array()){events+=ev.at("id").string()+"\t"+ev.at("type").string()+"\t"+ev.at("lower_node").string()+"\t"+ev.at("upper_node").string()+"\t"+(ev.contains("donor_node")?ev.at("donor_node").string():"")+"\t"+(ev.contains("recipient_node")?ev.at("recipient_node").string():"")+"\t"+(ev.contains("annotations")&&!ev.at("annotations").at("marginalized_species").null()?ev.at("annotations").at("marginalized_species").string():"")+"\n";}
  auto record=Json(Json::Object{{"kind",std::string("reconciliation_restoration")},{"schema_version",std::string("0.1.0")},{"inference_status",status},{"history_status",std::string("available")},{"saved_run_sha256",sha256(bytes)},{"state_sha256",sha256(state.dump())},{"refitted",false},{"log_reconciliation",summed.log_likelihood},{"replayed_log_weight",replay.log_weight},{"max_absolute_replay_difference",std::abs(replay.log_weight-history.log_weight)}}).dump();
  auto base=prefix.string();std::map<std::filesystem::path,std::string> outputs{{base+".latent_tree.nwk",canonical_newick(history.latent_tree,false)+"\n"},{base+".reconciliation.json",doc.dump()+"\n"},{base+".events.tsv",events},{base+".history.json",record+"\n"}};
- Json::Object inventory;for(auto [path,content]:outputs)inventory.emplace(path.filename().string(),sha256(content));auto marker=Json(Json::Object{{"kind",std::string("reconciliation_bundle")},{"schema_version",std::string("0.1.0")},{"inference_status",status},{"history_status",std::string("available")},{"files",inventory}}).dump();outputs.emplace(base+".completed.json",marker+"\n");std::vector<std::filesystem::path> protected_inputs{run_path};for(auto [key,input]:run.at("inputs").object()){(void)key;if(!input.null())protected_inputs.emplace_back(input.at("path").string());}transaction(outputs,force,protected_inputs);std::cout<<record<<'\n';return 0;
+ Json::Object inventory;for(const auto& [path,content]:outputs)inventory.emplace(path.filename().string(),sha256(content));auto marker=Json(Json::Object{{"kind",std::string("reconciliation_bundle")},{"schema_version",std::string("0.1.0")},{"inference_status",status},{"history_status",std::string("available")},{"files",inventory}}).dump();marker+="\n";std::vector<std::filesystem::path> protected_inputs{run_path};for(auto [key,input]:run.at("inputs").object()){(void)key;if(!input.null())protected_inputs.emplace_back(input.at("path").string());}
+ std::vector<OutputFile> files;
+ for(const auto& [path,content]:outputs) files.push_back({path,content});
+ files.push_back({base+".completed.json",marker});
+ write_output_bundle(files,base+".completed.json.writer-lock",force,protected_inputs);
+ std::cout<<record<<'\n';return 0;
 }catch(const std::filesystem::filesystem_error& error){throw Error(ExitCode::resource,std::string("History filesystem operation failed: ")+error.what());}
 }

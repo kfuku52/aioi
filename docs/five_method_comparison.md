@@ -1,3 +1,17 @@
+## 2026-12-02 — 0.1.43-dev output publication
+
+The registered 112-input, 20-family panel ran serially with one worker and one fresh observation per input and method. Each process had a 60-second wall ceiling. aioi had a 500,000-evaluation ceiling. Actual time and evaluation counts can differ between methods.
+
+| Method | Success / planned | Partial | Failed | Timeout | Missing | Family-mean wall (s) | Family-mean normalized RF |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| GeneRax DL | 112/112 | 0 | 0 | 0 | 0 | 0.3452 | 0.1300 |
+| GeneRax DTL | 112/112 | 0 | 0 | 0 | 0 | 0.3739 | 0.0981 |
+| aioi DL | 112/112 | 0 | 0 | 0 | 0 | 0.8442 | 0.1336 |
+| aioi DTL | 112/112 | 0 | 0 | 0 | 0 | 0.8385 | 0.1046 |
+| aioi DTLX | 112/112 | 0 | 0 | 0 | 0 | 2.3313 | 0.0866 |
+
+Across all 560 slots, 560 success, 0 partial, 0 failed, 0 timeout, 0 missing, 0 unavailable, 0 late-output, 0 cache-error, 0 output-error. Reused runs 0. [Independent checks and engine hashes](validation/output-publication-20261202/summary.json) · [All measurement rows](validation/output-publication-20261202/five-results.csv.gz).
+
 ## December 2 — 0.1.43-dev delivery
 
 All 560 runs were measured afresh on December 2 on the 112 registered JC inputs from 20 families. Each command had one worker and a 60-second wall ceiling, with a 500,000-evaluation Aioi cap. There were zero missing, failed, partial or timed-out rows. The table gives family-weighted means. Concurrent local delivery checks can affect wall times. [Five-method verification and original 502-copy endpoints](validation/free-rate-delivery-043-20261202.json)

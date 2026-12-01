@@ -1,3 +1,9 @@
+## December 2 — recoverable output publication on 0.1.43-dev
+
+Forced replacement on the baseline left a new gene tree and diagnostics next to the old run record after an injected final rename error. The shared writer now withdraws the old marker first and publishes the new one last. Scored, no-scored-state and restored-history output have rollback and manual process-interruption recovery. The prefix fault tests cover both sides of the final rename. Five original file hashes matched after rollback and after recovery from a killed writer.
+
+macOS Release passed 107/107 reference-enabled tests, Linux arm64 Release passed 79/79 native tests, and macOS ASan/UBSan passed 83/83. The five-method panel completed 560/560 runs. [Recovery instructions](output_recovery.md) · [Fault and test results](validation/output-publication-20261202/summary.json) · [Five-method results](five_method_comparison.md).
+
 ## December 2 — 0.1.43-dev delivery
 
 The Release build passed 83 native and 107 reference-enabled tests, including the installed CLI version contract. The sanitizer build passed all 83 native tests. The 21 original specification file hashes matched the bundle manifest. The standing regression completed 560 fresh runs on 112 inputs, with all 1,120 independent RF checks passing.

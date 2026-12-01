@@ -1,3 +1,4 @@
+#include "aioi/output.hpp"
 #include "aioi/detail/verification_workers.hpp"
 #include <bit>
 #include "aioi/detail/cpu_budget.hpp"
@@ -147,13 +148,8 @@ DtlParameters read_parameters(const std::filesystem::path& path) {
 std::string file_record(const std::filesystem::path& path) {
     return "{\"path\":"+json_string(std::filesystem::absolute(path).string())+",\"sha256\":"+json_string(sha256_file(path))+"}";
 }
-void atomic_write(const std::filesystem::path& path,const std::string& content) {
-    auto temporary=path;temporary+=".tmp";
-    {std::ofstream file(temporary,std::ios::binary);if(!file) throw Error(ExitCode::resource,"Cannot write output: "+temporary.string());file<<content;file.close();if(!file) throw Error(ExitCode::resource,"Failed writing output: "+temporary.string());}
-    std::filesystem::rename(temporary,path);
 }
-}
-int run_analysis(const AnalysisOptions& requested,bool infer) {
+int run_analysis(const AnalysisOptions& requested,bool infer) try {
     if(!requested.threads) invalid("--threads requires a positive integer");
     if(!infer && requested.threads>1) unsupported("Multiple threads are available for infer");
     if(!infer && requested.max_cpu_seconds) unsupported("max-cpu-seconds is an infer option");
@@ -167,34 +163,45 @@ int run_analysis(const AnalysisOptions& requested,bool infer) {
     const bool interval_supplied=std::find(options.arguments.begin(),options.arguments.end(),"--progress-interval")!=options.arguments.end();
     if(!infer&&(options.progress_log||interval_supplied)) unsupported("Progress logging is an infer option");
     if(!options.progress_log&&(interval_supplied||options.progress_interval!=30)) invalid("progress-interval requires --progress-log");
+    std::vector<std::filesystem::path> inputs{options.input.species_tree,options.input.gene_tree,options.input.alignment,options.input.mapping};
+    for(const auto& p:{options.input.species_quality,options.input.species_metadata,options.dtl_parameters})
+        if(p) inputs.push_back(*p);
+    std::vector<std::filesystem::path> reserved;
+    auto protected_paths=inputs;
+    if(options.prefix) {
+        const auto base=options.prefix->string();
+        for(const char* suffix:{".completed.json",".latent_tree.nwk",".reconciliation.json",".events.tsv",".history.json"}) {
+            auto path=base+suffix;
+            if(std::filesystem::exists(std::filesystem::symlink_status(path))) invalid("Reserved output exists: "+path);
+            reserved.push_back(path);
+            protected_paths.push_back(path);
+        }
+        protected_paths.push_back(base+".completed.json.writer-lock");
+        for(const char* suffix:{".gene_tree.nwk",".run.json",".diagnostics.json",".species_quality.used.tsv",".search.jsonl"}) {
+            auto path=base+suffix;
+            check_output_path(path,options.force,protected_paths);
+            protected_paths.push_back(path);
+            protected_paths.emplace_back(path+".tmp");
+        }
+    }
+    if(options.profile_timing) {
+        check_output_path(*options.profile_timing,options.force,protected_paths);
+        protected_paths.push_back(*options.profile_timing);
+        protected_paths.emplace_back(options.profile_timing->string()+".tmp");
+        protected_paths.emplace_back(options.profile_timing->string()+".writer-lock");
+    }
     if(options.progress_log) {
-        if(options.progress_log->empty()) invalid("progress-log requires a nonempty path");
         if(!std::isfinite(options.progress_interval)||options.progress_interval<.001||options.progress_interval>86400) invalid("progress-interval must be in [0.001,86400] seconds");
-        std::vector<std::filesystem::path> protected_paths{options.input.species_tree,options.input.gene_tree,options.input.alignment,options.input.mapping};
-        for(const auto& p:{options.input.species_quality,options.input.species_metadata,options.dtl_parameters}) if(p) protected_paths.push_back(*p);
-        if(options.prefix) for(const std::string suffix:{".gene_tree.nwk",".run.json",".diagnostics.json",".species_quality.used.tsv",".search.jsonl",".completed.json",".latent_tree.nwk",".reconciliation.json",".events.tsv"}) {
-            protected_paths.emplace_back(options.prefix->string()+suffix);protected_paths.emplace_back(options.prefix->string()+suffix+".tmp");
-        }
-        if(options.profile_timing) {protected_paths.push_back(*options.profile_timing);protected_paths.emplace_back(options.profile_timing->string()+".tmp");}
-        const auto target=std::filesystem::weakly_canonical(*options.progress_log);
-        for(const auto& p:protected_paths) if(target==std::filesystem::weakly_canonical(p)||(std::filesystem::exists(*options.progress_log)&&std::filesystem::exists(p)&&std::filesystem::equivalent(*options.progress_log,p))) invalid("Progress log cannot overwrite an input, normal output or timing sidecar");
-        if(std::filesystem::is_symlink(std::filesystem::symlink_status(*options.progress_log))) invalid("Progress log cannot be a symlink");
-        if(std::filesystem::exists(*options.progress_log)) {
-            if(!std::filesystem::is_regular_file(*options.progress_log)) invalid("Progress log must be a regular file");
-            if(!options.force) invalid("Progress output exists (use --force): "+options.progress_log->string());
-        }
+        check_output_path(*options.progress_log,options.force,protected_paths);
     }
     TimingSession timing_session(options.profile_timing.has_value());
     TimingScope run_timing(TimingPhase::run);
-    if(options.profile_timing) {
-        const auto target=std::filesystem::weakly_canonical(*options.profile_timing);
-        std::vector<std::filesystem::path> protected_paths{options.input.species_tree,options.input.gene_tree,options.input.alignment,options.input.mapping};
-        for(const auto& p:{options.input.species_quality,options.input.species_metadata,options.dtl_parameters}) if(p) protected_paths.push_back(*p);
-        if(options.prefix) for(const std::string suffix:{".gene_tree.nwk",".run.json",".diagnostics.json",".species_quality.used.tsv",".search.jsonl",".completed.json",".latent_tree.nwk",".reconciliation.json",".events.tsv"}) protected_paths.emplace_back(options.prefix->string()+suffix);
-        for(const auto& p:protected_paths) if(target==std::filesystem::weakly_canonical(p)) invalid("Timing sidecar cannot overwrite an input or normal output");
-        if(std::filesystem::exists(*options.profile_timing)&&!options.force) invalid("Timing output exists (use --force): "+options.profile_timing->string());
-        if(!options.profile_timing->parent_path().empty()) std::filesystem::create_directories(options.profile_timing->parent_path());
-    }
+    auto write_timing=[&] {
+        if(options.profile_timing) {
+            const auto timing=timing_session.json();
+            write_output_bundle({{*options.profile_timing,timing}},options.profile_timing->string()+".writer-lock",options.force,inputs);
+        }
+    };
     const auto start=std::chrono::steady_clock::now();
     if(options.parameter_mode!="fixed"&&options.parameter_mode!="ml") unsupported("Parameter mode must be fixed or ml; MAP priors are not implemented");
     const bool ml=options.parameter_mode=="ml";
@@ -386,22 +393,6 @@ int run_analysis(const AnalysisOptions& requested,bool infer) {
         if(!infer) invalid("evaluate requires explicit substitution length on every non-root gene branch");
         tree.nodes[id].length=.1;++initialized;
     }
-    const std::vector<std::string> suffixes={".gene_tree.nwk",".run.json",".diagnostics.json",".species_quality.used.tsv",".search.jsonl"};
-    if(options.prefix) {
-        for(const std::string suffix:{".completed.json",".latent_tree.nwk",".reconciliation.json",".events.tsv"})
-            if(std::filesystem::exists(options.prefix->string()+suffix)) invalid("Full-contract output exists; a baseline partial run cannot overwrite it: "+options.prefix->string()+suffix);
-        std::vector<std::filesystem::path> inputs{options.input.species_tree,options.input.gene_tree,options.input.mapping,options.input.alignment};
-        for(const auto& path:{options.input.species_quality,options.input.species_metadata,options.dtl_parameters})
-            if(path) inputs.push_back(*path);
-        for(const auto& suffix:suffixes) {
-            const auto path=options.prefix->string()+suffix;
-            if(!std::filesystem::exists(path)) continue;
-            if(!options.force) invalid("Output exists (use --force): "+path);
-            for(const auto& input:inputs) if(std::filesystem::equivalent(path,input))
-                invalid("Analysis output cannot overwrite an input: "+path);
-        }
-        if(!options.prefix->parent_path().empty()) std::filesystem::create_directories(options.prefix->parent_path());
-    }
     if(supplied("--sequence-seed")&&!ml) unsupported("sequence-seed applies to ML inference only");
     const Tree initial_tree=tree;const auto initial_rates=parameters;const double initial_eta=eta;
     std::unique_ptr<ProgressSession> progress;
@@ -429,14 +420,14 @@ int run_analysis(const AnalysisOptions& requested,bool infer) {
         out<<"}\n";
         if(options.prefix) {
             const auto base=options.prefix->string();
-            atomic_write(base+".diagnostics.json",out.str());
-            if(options.force) for(const auto suffix:{".gene_tree.nwk",".species_quality.used.tsv",".search.jsonl"})
-                if(std::filesystem::is_regular_file(base+suffix)) std::filesystem::remove(base+suffix);
-            atomic_write(base+".run.json",out.str());
+            const auto record=out.str();
+            write_output_bundle({{base+".gene_tree.nwk",std::nullopt},{base+".species_quality.used.tsv",std::nullopt},
+                                 {base+".search.jsonl",std::nullopt},{base+".diagnostics.json",record},{base+".run.json",record}},
+                                base+".completed.json.writer-lock",options.force,inputs,reserved);
         }
         std::cout<<out.str();
         run_timing.finish();
-        if(options.profile_timing) atomic_write(*options.profile_timing,timing_session.json());
+        write_timing();
         if(progress) {SearchResult empty;empty.budget_exhausted=true;empty.stop_reason=detail::CpuBudget::stop_reason();progress->finish(empty,6);}
         return 6;
     };
@@ -944,15 +935,21 @@ int run_analysis(const AnalysisOptions& requested,bool infer) {
     }
 
     if(options.prefix) {
-        const auto base=options.prefix->string();atomic_write(base+".gene_tree.nwk",canonical_newick(result.tree)+"\n");atomic_write(base+".diagnostics.json",record);
+        const auto base=options.prefix->string();
+        const auto newick=canonical_newick(result.tree)+"\n";
         std::string quality_text="species\tsource\tdetection_prob\tselected_from\n";for(const auto& [label,item]:report.quality.species) quality_text+=label+"\t"+item.source+"\t"+number(item.detection)+"\t"+item.selected_from+"\n";
-        atomic_write(base+".species_quality.used.tsv",quality_text);std::string trace;for(const auto& entry:result.trace) trace+=entry+"\n";atomic_write(base+".search.jsonl",trace);atomic_write(base+".run.json",record);
+        std::string trace;for(const auto& entry:result.trace) trace+=entry+"\n";
+        write_output_bundle({{base+".gene_tree.nwk",newick},{base+".species_quality.used.tsv",quality_text},
+                             {base+".search.jsonl",trace},{base+".diagnostics.json",record},{base+".run.json",record}},
+                            base+".completed.json.writer-lock",options.force,inputs,reserved);
     }
     std::cout<<record;
     if(options.profile_timing) std::cout.flush();
     output_timing.finish();run_timing.finish();
-    if(options.profile_timing) atomic_write(*options.profile_timing,timing_session.json());
+    write_timing();
     if(progress) progress->finish(result,code);
     return code;
+} catch(const std::filesystem::filesystem_error& error) {
+    throw Error(ExitCode::resource,error.what());
 }
 }
