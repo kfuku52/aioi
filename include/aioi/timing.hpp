@@ -21,7 +21,7 @@ enum class TimingPhase : std::size_t {
     reference_lu_factorization,reference_lu_pivots,reference_lu_forward,reference_lu_backward,reference_lu_residual,
     reference_recipient_explicit,reference_recipient_positive,reference_lu_batch_pack,optimized_recipient_positive,dtl_tree_factorization,dtl_tree_solve,
     mad_root_weights,mad_branch_trial,branch_newton,branch_endpoint_checks,
-    branch_brent,branch_brent_endpoint,branch_coordinate_verify,mad_branch_derivatives,count
+    branch_brent,branch_brent_endpoint,branch_coordinate_verify,mad_branch_derivatives,spr_midpoint_scoring,count
 };
 enum class TimingCounter : std::size_t {
     dtl_backends_completed,dtl_iterative_solves,dtl_dense_solves,dtl_triangular_solves,

@@ -1,3 +1,15 @@
+## December 2 — shared SPR scoring
+
+All five methods completed 112/112 registered inputs. All 560 trees, reported objectives and accuracy metrics matched the December 2 delivery. The same-day 224 GeneRax runs were reused and all 336 Aioi runs were measured on the new binary. Missing, failed, partial and timeout counts were all zero. The one-worker, 60-second wall ceilings and the 500,000 Aioi evaluation limit were unchanged. Other local validation work overlapped this correctness run. [Full counts, timing conditions and independent verification](validation/free-rate-spr-midpoint-20261202.json)
+
+| Method | Success | Normalized RF | Family-mean wall seconds |
+|---|---:|---:|---:|
+| GeneRax DL | 112/112 | 0.1300 | 0.179 |
+| GeneRax DTL | 112/112 | 0.0981 | 0.186 |
+| aioi DL | 112/112 | 0.1336 | 0.848 |
+| aioi DTL | 112/112 | 0.1046 | 0.742 |
+| aioi DTLX | 112/112 | 0.0866 | 1.962 |
+
 ## December 2 — 0.1.43-dev delivery
 
 All 560 runs were measured afresh on December 2 on the 112 registered JC inputs from 20 families. Each command had one worker and a 60-second wall ceiling, with a 500,000-evaluation Aioi cap. There were zero missing, failed, partial or timed-out rows. The table gives family-weighted means. Concurrent local delivery checks can affect wall times. [Five-method verification and original 502-copy endpoints](validation/free-rate-delivery-043-20261202.json)

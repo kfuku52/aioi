@@ -1,3 +1,7 @@
+## December 2 — shared sequence likelihoods across SPR grafts
+
+A broad SPR scan on 500–999 tips can now reuse the sequence likelihood on both sides of a graft edge. The same cut stem, midpoint branch lengths, candidate order and reconciliation evaluation are used. The ordinary sequence scorer verifies contenders near the incumbent. On the 502-copy GTR+R4 input, three same-core pairs at 250,000 joint evaluations took 362–383 seconds with the previous Shirokane production binary and 132–140 seconds with shared graft scoring. The six capped runs had identical final trees, model parameters and scores. Peak RSS increased by approximately 52 MiB. All 107 reference-enabled CTests passed. [Benchmark records](validation/free-rate-spr-midpoint-20261202.json)
+
 ## December 2 — 0.1.43-dev delivery
 
 The Release build passed 83 native and 107 reference-enabled tests, including the installed CLI version contract. The sanitizer build passed all 83 native tests. The 21 original specification file hashes matched the bundle manifest. The standing regression completed 560 fresh runs on 112 inputs, with all 1,120 independent RF checks passing.

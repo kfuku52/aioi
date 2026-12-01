@@ -1457,6 +1457,7 @@ SequenceLikelihood::BranchScope::~BranchScope() {owner_.impl_->end_branch();}
 void SequenceLikelihood::set_branch_length(Tree& tree,NodeId id,std::optional<double> value) {
     impl_->mark_branch(tree,id);tree.nodes.at(id).length=value;
 }
+const Substitution& SequenceLikelihood::current_substitution() const noexcept {return impl_->substitution;}
 const Patterns& SequenceLikelihood::compressed_patterns() const noexcept {return impl_->patterns;}
 std::size_t SequenceLikelihood::pattern_count() const {return impl_->patterns.masks.size();}
 std::size_t SequenceLikelihood::site_block_patterns() const {return impl_->block_patterns?impl_->block_patterns:impl_->patterns.masks.size();}

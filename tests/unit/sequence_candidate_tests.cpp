@@ -1,4 +1,6 @@
 #include "aioi/search.hpp"
+#include "aioi/detail/spr_likelihood.hpp"
+#include "aioi/detail/cpu_budget.hpp"
 #include "aioi/error.hpp"
 #include "aioi/timing.hpp"
 #include <bit>
@@ -56,8 +58,50 @@ void scan(Producer& producer,aioi::SequenceLikelihood& full,aioi::SequenceLikeli
         ++i;
     }
 }
+void check_midpoint_scores(bool protein) {
+    const auto type=protein?aioi::Datatype::aa:aioi::Datatype::dna;
+    const auto model=aioi::parse_model(protein?"LG+R4":"GTR+R4",type);
+    aioi::SubstitutionParameters params;
+    params.free_rate_rates={0.,.3,1.1,3.};
+    params.free_rate_weights={.1,.3,.4,.2};
+    if(!protein) {params.frequencies={.1,.2,.3,.4};params.exchangeabilities={.7,2.3,1.4,.6,3.,1.};}
+    const auto substitution=aioi::make_substitution(model,type,params);
+    auto tree=aioi::parse_newick(balanced(0,18)+";",false);
+    for(auto id:aioi::postorder(tree)) if(id!=tree.root) {
+        if(id%11==0) tree.nodes[id].length.reset();
+        else tree.nodes[id].length=id%9==0?0.:.01*(id+1);
+    }
+    const std::string alphabet=protein?"ARNDCQEGHILKMFPSTWYVX?-":"ACGTNRY?-";
+    std::mt19937 rng(52);
+    std::string fasta;
+    for(unsigned tip=0;tip<18;++tip) {
+        fasta+=">g"+std::to_string(tip)+"\n";
+        for(unsigned site=0;site<95;++site)
+            fasta.append(1+site%3,alphabet[rng()%alphabet.size()]);
+        fasta+="\n";
+    }
+    const auto data=aioi::parse_fasta(fasta,protein?"aa":"dna");
+    aioi::SequenceLikelihood reference(data,substitution,false);
+    aioi::detail::SprSequenceLikelihood batch(tree,reference.compressed_patterns(),substitution);
+    aioi::SprCandidates moves(tree);
+    expect(moves.next(),"Midpoint fixture has no graft");
+    const auto first=moves.move();
+    {
+        auto ticking=+[]() {static double time=0.;return ++time;};
+        aioi::detail::CpuBudget expired(.5,ticking);
+        expect(!batch.score(first.pruned,first.target),"Interrupted midpoint batch returned a partial sum");
+    }
+    do {
+        const auto move=moves.move();
+        const auto value=batch.score(move.pruned,move.target);
+        expect(value.has_value(),"Complete midpoint batch has no score");
+        const auto full=reference.evaluate(moves.tree());
+        expect(*value==full||std::abs(*value-full)<1e-8,"SPR midpoint likelihood differs from whole-tree pruning");
+    } while(moves.next());
+}
 }
 int main() {try {
+    check_midpoint_scores(false);check_midpoint_scores(true);
     std::mt19937 rng(2026102501);
     for(const std::string model:{"JC","GTR+G4+I","LG+G4+I"}) {
         const bool aa=model[0]=='L';const auto type=aa?aioi::Datatype::aa:aioi::Datatype::dna;

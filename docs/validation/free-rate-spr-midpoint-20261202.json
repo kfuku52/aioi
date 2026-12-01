@@ -1,0 +1,271 @@
+{
+  "date_jst": "2026-12-02",
+  "source_parent": "14aba826c2fadd87ffc4fa1a50e140832f6c3556",
+  "input": "Triphyophyllum OG0000042, 502 gene copies; exactly 1,503 DNA or 501 protein sites, IQ-TREE starts",
+  "production_scope": "Unrestricted streamed reversible R4 SPR with 500–999 tips, ordinary unblocked memory policy, and at least 16 tree-node counts of remaining evaluation allowance. Materialized refinements retain their own branches.",
+  "native_reference_ctests": 107,
+  "standing": {
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "complete_cache_inventories": 560,
+        "exact_process_peak_rss": 560,
+        "command_contracts": 560,
+        "generax_model_rate_contract": 224,
+        "independent_RF": 1120,
+        "native_schema_budget_trace": 336,
+        "independent_family_means": 5
+      },
+      "rows": 560,
+      "datasets": 112,
+      "statuses": {
+        "success": 560
+      },
+      "reused": 224,
+      "protocol_sha256": "34b26a9333581b55302de6d1848ef820cc1271d018441a81c50f570a74f65f13"
+    },
+    "same_tree_model_objective_accuracy_as_pushed": 560,
+    "exact_reuse": "224 GeneRax runs measured 2026-12-02 on the same Apple M2 Max. 336 Aioi runs fresh. One thread, 60 s cap per job and 500,000 Aioi evaluations. Other local work overlapped, so wall times are descriptive only.",
+    "family_means": [
+      {
+        "method": "GeneRax_DL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 112,
+        "unrooted_rf_normalized": 0.1299934012066365,
+        "wall_seconds": 0.17883216283807996,
+        "process_peak_rss_bytes": 11803443.2
+      },
+      {
+        "method": "GeneRax_DTL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 112,
+        "unrooted_rf_normalized": 0.09807079562594269,
+        "wall_seconds": 0.1856788021643297,
+        "process_peak_rss_bytes": 11847475.2
+      },
+      {
+        "method": "aioi_DL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "unrooted_rf_normalized": 0.1335510935143288,
+        "wall_seconds": 0.8482167325244518,
+        "process_peak_rss_bytes": 7126118.4
+      },
+      {
+        "method": "aioi_DTL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "unrooted_rf_normalized": 0.10457720588235295,
+        "wall_seconds": 0.742241868491692,
+        "process_peak_rss_bytes": 7151513.6
+      },
+      {
+        "method": "aioi_DTLX",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "unrooted_rf_normalized": 0.08661434766214178,
+        "wall_seconds": 1.962268698173284,
+        "process_peak_rss_bytes": 9110937.6
+      }
+    ]
+  },
+  "paired_search": {
+    "baseline": "Previous Shirokane production screened-seed binary, 0.1.41-dev",
+    "command": "aioi infer --model GTR+R4 --reconciliation DTL --root-search all --root-support off --threads 1 --max-rounds 100000000 --max-evaluations 250000; same DNA alignment, starting tree, species tree and mapping in each pair. One pinned EPYC 9654 core, order alternated.",
+    "selection": "All three preregistered DNA repetitions. All six runs stopped at the evaluation limit.",
+    "pairs": [
+      {
+        "job": "133930200",
+        "cpu": "AMD EPYC 9654 96-Core Processor",
+        "cores": [
+          4
+        ],
+        "host": "node-b4530",
+        "model": "GTR+R4",
+        "order": [
+          "production-seed-screen",
+          "midboth"
+        ],
+        "archive_sha256": "ddb1f37827a59ff8400516a1c58b540486a7d68a72d67331dd29f4ba238883ac",
+        "matches": [
+          "scores",
+          "evaluations",
+          "stop",
+          "tree_sha256",
+          "model",
+          "substitution_Q",
+          "topology_candidates"
+        ],
+        "wall_speedup": 2.766541702008565,
+        "incumbent": {
+          "feasible": true,
+          "log_sequence": -151926.54279400603,
+          "log_reconciliation": -2811.893382216244,
+          "log_ascertainment_correction": 0.16818372582862312,
+          "log_parameter_prior": 0,
+          "objective_value": -154738.43617622228,
+          "objective_kind": "joint_tree_ml"
+        },
+        "outputs": [
+          {
+            "arm": "production-seed-screen",
+            "binary_sha256": "1bb8a5eddc510809fabf455534b158cd564bdbfa448f64fb631bc62e169182da",
+            "exit_code": 6,
+            "wall_seconds": 381.923687026836,
+            "peak_rss_kib": 814016,
+            "evaluations": 250000,
+            "stop": "max-evaluations",
+            "tree_sha256": "b9746b48985f0ffe238eece6234bb5732e4cffe8bed7d68f6dce9c902afe55bb",
+            "search_trace_sha256": "b47907eebbe051f52d4c02168c7de3950b0fb3fc764167b5250e55d2e253e439",
+            "topology_candidates": 194041
+          },
+          {
+            "arm": "midboth",
+            "binary_sha256": "5e854a718c964ae5f68303c883ddad4ddefe5dcd560b8693e26702e19f2930a5",
+            "exit_code": 6,
+            "wall_seconds": 138.05094163212925,
+            "peak_rss_kib": 867252,
+            "evaluations": 250000,
+            "stop": "max-evaluations",
+            "tree_sha256": "b9746b48985f0ffe238eece6234bb5732e4cffe8bed7d68f6dce9c902afe55bb",
+            "search_trace_sha256": "535f8376787053d4846af20ccb5979efa250a45a31beaf7ab49afa14851fc64c",
+            "topology_candidates": 194041
+          }
+        ]
+      },
+      {
+        "job": "133930200",
+        "cpu": "AMD EPYC 9654 96-Core Processor",
+        "cores": [
+          2
+        ],
+        "host": "node-b85d3",
+        "model": "GTR+R4",
+        "order": [
+          "midboth",
+          "production-seed-screen"
+        ],
+        "archive_sha256": "b70a67baf0e8dfe3c96e1b85c707ead6c60edd9f7bef92732af789d1c4da9efc",
+        "matches": [
+          "scores",
+          "evaluations",
+          "stop",
+          "tree_sha256",
+          "model",
+          "substitution_Q",
+          "topology_candidates"
+        ],
+        "wall_speedup": 2.7453358383158037,
+        "incumbent": {
+          "feasible": true,
+          "log_sequence": -151926.54279400603,
+          "log_reconciliation": -2811.893382216244,
+          "log_ascertainment_correction": 0.16818372582862312,
+          "log_parameter_prior": 0,
+          "objective_value": -154738.43617622228,
+          "objective_kind": "joint_tree_ml"
+        },
+        "outputs": [
+          {
+            "arm": "production-seed-screen",
+            "binary_sha256": "1bb8a5eddc510809fabf455534b158cd564bdbfa448f64fb631bc62e169182da",
+            "exit_code": 6,
+            "wall_seconds": 362.34688281686977,
+            "peak_rss_kib": 813944,
+            "evaluations": 250000,
+            "stop": "max-evaluations",
+            "tree_sha256": "b9746b48985f0ffe238eece6234bb5732e4cffe8bed7d68f6dce9c902afe55bb",
+            "search_trace_sha256": "b47907eebbe051f52d4c02168c7de3950b0fb3fc764167b5250e55d2e253e439",
+            "topology_candidates": 194041
+          },
+          {
+            "arm": "midboth",
+            "binary_sha256": "5e854a718c964ae5f68303c883ddad4ddefe5dcd560b8693e26702e19f2930a5",
+            "exit_code": 6,
+            "wall_seconds": 131.9863594681956,
+            "peak_rss_kib": 867484,
+            "evaluations": 250000,
+            "stop": "max-evaluations",
+            "tree_sha256": "b9746b48985f0ffe238eece6234bb5732e4cffe8bed7d68f6dce9c902afe55bb",
+            "search_trace_sha256": "535f8376787053d4846af20ccb5979efa250a45a31beaf7ab49afa14851fc64c",
+            "topology_candidates": 194041
+          }
+        ]
+      },
+      {
+        "job": "133930200",
+        "cpu": "AMD EPYC 9654 96-Core Processor",
+        "cores": [
+          5
+        ],
+        "host": "node-b4530",
+        "model": "GTR+R4",
+        "order": [
+          "production-seed-screen",
+          "midboth"
+        ],
+        "archive_sha256": "a5f565c2849a136053b5a8e60111bf1a76a44f4e3aa5481c9ec4f3e969e247f3",
+        "matches": [
+          "scores",
+          "evaluations",
+          "stop",
+          "tree_sha256",
+          "model",
+          "substitution_Q",
+          "topology_candidates"
+        ],
+        "wall_speedup": 2.7442796326969643,
+        "incumbent": {
+          "feasible": true,
+          "log_sequence": -151926.54279400603,
+          "log_reconciliation": -2811.893382216244,
+          "log_ascertainment_correction": 0.16818372582862312,
+          "log_parameter_prior": 0,
+          "objective_value": -154738.43617622228,
+          "objective_kind": "joint_tree_ml"
+        },
+        "outputs": [
+          {
+            "arm": "production-seed-screen",
+            "binary_sha256": "1bb8a5eddc510809fabf455534b158cd564bdbfa448f64fb631bc62e169182da",
+            "exit_code": 6,
+            "wall_seconds": 382.51397497206926,
+            "peak_rss_kib": 813912,
+            "evaluations": 250000,
+            "stop": "max-evaluations",
+            "tree_sha256": "b9746b48985f0ffe238eece6234bb5732e4cffe8bed7d68f6dce9c902afe55bb",
+            "search_trace_sha256": "b47907eebbe051f52d4c02168c7de3950b0fb3fc764167b5250e55d2e253e439",
+            "topology_candidates": 194041
+          },
+          {
+            "arm": "midboth",
+            "binary_sha256": "5e854a718c964ae5f68303c883ddad4ddefe5dcd560b8693e26702e19f2930a5",
+            "exit_code": 6,
+            "wall_seconds": 139.38593225507066,
+            "peak_rss_kib": 867412,
+            "evaluations": 250000,
+            "stop": "max-evaluations",
+            "tree_sha256": "b9746b48985f0ffe238eece6234bb5732e4cffe8bed7d68f6dce9c902afe55bb",
+            "search_trace_sha256": "535f8376787053d4846af20ccb5979efa250a45a31beaf7ab49afa14851fc64c",
+            "topology_candidates": 194041
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -20,6 +20,7 @@ add_library(aioi_core
     src/sequence/mixture_roots.cpp
     src/sequence/directional.cpp
     src/sequence/nonreversible_roots.cpp
+    src/sequence/spr_likelihood.cpp
     src/sequence/likelihood.cpp
     src/reconciliation/dated.cpp
     src/reconciliation/undated.cpp
