@@ -135,8 +135,24 @@ under the full objective. If necessary aioi tries the higher-ranked half.
 This applies to SPR rounds for four-category FreeRate ML with branch
 optimization and an explicit positive radius when the default is zero. The
 default setting is `off`. The run report records `search.spr_batching_enabled`.
+With `--spr-staging radius4-adaptive`, batching also supports radius zero.
+It considers improving cuts in descending joint-score order, skips overlapping
+attachment sites, and checks that regrafting is valid on the combined tree.
+It tests at most 64 additions and retains at most 16 moves. Each addition
+must improve the full objective. A group must also beat the best single
+proposal. The report records the policy in `search.spr_batching_policy`.
 An accepted `spr-batch` is one search decision and its trace records the
 individual move count in `spr_count`.
+
+The optional `--spr-stop-gain LOG_UNITS` is an absolute threshold on the
+native objective for adaptive staging. A positive value allows practical
+termination after two fully scanned unrestricted SPR rounds with gains below
+the threshold. Any intervening improving round with a gain at or above the
+threshold resets the count. A final model refit and up to three whole-tree
+branch sweeps must also gain less than the threshold. The run reports
+`two-small-unrestricted-spr-rounds` for this stop. Zero (the default)
+continues the ordinary adaptive search. An exhausted budget still yields
+a partial result.
 
 `--candidate-refinements 8` selects the top eight fully scored joint candidates,
 plus up to four each by sequence and reconciliation score and four evenly spaced

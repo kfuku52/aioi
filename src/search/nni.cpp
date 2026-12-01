@@ -453,7 +453,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         const char* action;
         std::variant<NniMove,SprMove,std::unique_ptr<Tree>> source;
     };
-    struct Incumbent {Tree tree;JointScore score;std::string action;double eta;};
+    struct Incumbent {Tree tree;JointScore score;std::string action;double eta;std::size_t group_size=0;};
     auto root_weights=[&](const Tree& t) {
         std::optional<detail::MadRootWeights> weights;
         if(options.mad_rooting) weights.emplace(t);
@@ -477,7 +477,8 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         }
         return true;
     };
-    bool unrestricted_round=false;
+    bool unrestricted_round=false,scanned_unrestricted=false;
+    unsigned small_full_rounds=0;
     // Open the full neighborhood after warmup or two small local gains.
     unsigned small_local_rounds=0,rounds_since_fit=0;
     auto refit_after_move=[&]() {
@@ -494,6 +495,12 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
     std::size_t peak_round_work=0;
     auto finish_improving_round=[&](std::size_t start,double starting_score) {
         ++result.completed_rounds;
+        // A material local gain resets progress towards the practical stop.
+        if(adaptive&&parameters_active&&options.spr_stop_gain>0.) {
+            const double gain=result.score.objective-starting_score;
+            if(gain>=options.spr_stop_gain) small_full_rounds=0;
+            else if(scanned_unrestricted) ++small_full_rounds;
+        }
         if(adaptive&&parameters_active&&!unrestricted_round) {
             const double gain=result.score.objective-starting_score;
             small_local_rounds=gain<1.?small_local_rounds+1:0;
@@ -511,6 +518,16 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
     };
     for(std::size_t round=0;round<options.max_rounds;++round) {
         if(stop_cpu()) return result;
+        if(small_full_rounds>=2) {
+            const double before=result.score.objective;
+            if(!fit()||!all_branches(3)) return result;
+            if(result.score.objective-before<options.spr_stop_gain) {
+                result.stop_reason="two-small-unrestricted-spr-rounds";trace("stop");return result;
+            }
+            small_full_rounds=0;
+            unrestricted_round=true;
+        }
+        scanned_unrestricted=false;
         const auto round_start_evaluations=result.evaluations;
         if(!parameters_active&&round>=5) {
             parameters_active=true;if(!fit()||!all_branches(2)) return result;
@@ -536,7 +553,13 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         };
         auto retain_root=[&](const Tree& t,const JointScore& s,double eta) {if(s.objective>best.score.objective+1e-8) best={t,s,"root",eta};};
         auto commit=[&]() {
-            if(best.score.objective>result.score.objective+1e-8) {result.tree=std::move(best.tree);result.score=best.score;model.eta=best.eta;++result.accepted_moves;if(best.action=="root") ++result.root_moves;if(best.action=="spr") ++result.spr_moves;trace(best.action);}
+            if(!(best.score.objective>result.score.objective+1e-8)) return;
+            result.tree=std::move(best.tree);result.score=best.score;model.eta=best.eta;
+            ++result.accepted_moves;
+            if(best.action=="root") ++result.root_moves;
+            if(best.action=="spr") ++result.spr_moves;
+            result.spr_moves+=best.group_size;
+            trace(best.action,best.group_size);
         };
         if(options.root_search!="fixed") {
             ProgressPhase progress_phase("incumbent_root_scan");
@@ -670,7 +693,8 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             return true;
         };
         if(!scan_nni()) {commit();return result;}
-        if(options.nni_batching&&fit_free_rate&&options.optimize_branches&&options.stream_nni&&
+        const bool greedy_spr=adaptive&&options.spr_batching;
+        if(!(greedy_spr&&unrestricted_round)&&options.nni_batching&&fit_free_rate&&options.optimize_branches&&options.stream_nni&&
            options.topology_moves=="spr"&&!options.mad_rooting&&!model.local_msc) {
             struct LocalNniFit {
                 NniMove move;
@@ -794,7 +818,8 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             completed_neighborhood=!short_gain&&!local_round;
         }
         if(completed_neighborhood) ++result.completed_neighborhoods;
-        if(options.spr_batching && options.topology_moves=="spr" && options.spr_radius>0 &&
+        scanned_unrestricted=unrestricted_round&&completed_neighborhood;
+        if(options.spr_batching && options.topology_moves=="spr" && (options.spr_radius>0||greedy_spr) &&
            fit_free_rate && options.optimize_branches && !options.mad_rooting && !model.local_msc) {
             ProgressPhase batching_phase("spr_batching");
             std::vector<std::size_t> promising;
@@ -804,49 +829,91 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             std::stable_sort(promising.begin(),promising.end(),[&](auto a,auto b) {
                 return ranked[a].score.objective>ranked[b].score.objective;
             });
-            std::vector<SprMove> moves;
             std::vector<bool> used(current.nodes.size());
-            for(const auto k:promising) {
-                const auto move=std::get<SprMove>(ranked[k].source);
-                std::vector<NodeId> route;
-                auto a=*current.nodes[move.pruned].parent,b=move.target;
-                std::vector<NodeId> left,right;
-                for(auto id=std::optional<NodeId>{a};id;id=current.nodes[*id].parent) left.push_back(*id);
-                for(auto id=std::optional<NodeId>{b};id;id=current.nodes[*id].parent) right.push_back(*id);
-                while(left.size()>1 && right.size()>1 && left[left.size()-2]==right[right.size()-2]) {
-                    left.pop_back();right.pop_back();
-                }
-                route=left;
-                route.insert(route.end(),right.begin(),right.end());
-                route.push_back(move.pruned);
-                const auto path_size=route.size();
-                for(std::size_t i=0;i<path_size;++i) {
-                    const auto& node=current.nodes[route[i]];
-                    if(node.parent) route.push_back(*node.parent);
-                    route.insert(route.end(),node.children.begin(),node.children.end());
-                }
-                if(std::any_of(route.begin(),route.end(),[&](auto id){return used[id];})) continue;
-                for(const auto id:route) used[id]=true;
-                moves.push_back(move);
-                if(moves.size()==8) break;
-            }
-            for(;moves.size()>=2;moves.resize(moves.size()/2)) {
+            if(greedy_spr) {
                 Tree combined=current;
-                for(const auto& move:moves) apply_spr(combined,move);
-                JointScore score;
-                ++result.topology_candidates;
-                if(!evaluate(combined,score)) {commit();return result;}
-                if(score.objective<=best.score.objective+1e-8) continue;
-                result.tree=std::move(combined);
-                result.score=score;
-                ++result.accepted_moves;
-                result.spr_moves+=moves.size();
-                trace("spr-batch",moves.size());
-                if(!refit_after_move()) return result;
-                finish_improving_round(round_start_evaluations,original_score);
-                break;
+                JointScore combined_score=result.score;
+                unsigned accepted=0,tested=0;
+                // Accepted additions strictly increase the group's objective.
+                // Keep the last verified tree, including on a budget interruption.
+                auto retain_group=[&] {
+                    if(accepted>=2&&combined_score.objective>best.score.objective+1e-8)
+                        best={std::move(combined),combined_score,"spr-batch",model.eta,accepted};
+                };
+                for(auto i:promising) {
+                    const auto move=std::get<SprMove>(ranked[i].source);
+                    const auto u=move.pruned,w=move.target,p=*current.nodes[u].parent;
+                    const auto& children=current.nodes[p].children;
+                    const auto sibling=children[children[0]==u?1:0];
+                    const std::array<NodeId,6> endpoints={u,p,*current.nodes[p].parent,sibling,w,*current.nodes[w].parent};
+                    if(std::any_of(endpoints.begin(),endpoints.end(),[&](auto id){return used[id];})) continue;
+                    // An earlier cut can move a whole untouched clade. Check
+                    // ancestry on the current combined tree before regrafting.
+                    bool descendant=false;
+                    for(auto id=std::optional<NodeId>{w};id;id=combined.nodes[*id].parent)
+                        if(*id==u) {descendant=true;break;}
+                    if(descendant) continue;
+                    Tree trial=combined;apply_spr(trial,move);
+                    JointScore score;++result.topology_candidates;
+                    if(!evaluate(trial,score)) {retain_group();commit();return result;}
+                    ++tested;
+                    if(score.objective>combined_score.objective+1e-8) {
+                        for(auto id:endpoints) used[id]=true;
+                        combined=std::move(trial);combined_score=score;++accepted;
+                    }
+                    if(accepted==16||tested==64) break;
+                }
+                retain_group();
+                if(best.group_size) {
+                    commit();
+                    if(!refit_after_move()) return result;
+                    finish_improving_round(round_start_evaluations,original_score);
+                    continue;
+                }
+            } else {
+                std::vector<SprMove> moves;
+                for(const auto k:promising) {
+                    const auto move=std::get<SprMove>(ranked[k].source);
+                    std::vector<NodeId> route;
+                    auto a=*current.nodes[move.pruned].parent,b=move.target;
+                    std::vector<NodeId> left,right;
+                    for(auto id=std::optional<NodeId>{a};id;id=current.nodes[*id].parent) left.push_back(*id);
+                    for(auto id=std::optional<NodeId>{b};id;id=current.nodes[*id].parent) right.push_back(*id);
+                    while(left.size()>1 && right.size()>1 && left[left.size()-2]==right[right.size()-2]) {
+                        left.pop_back();right.pop_back();
+                    }
+                    route=left;
+                    route.insert(route.end(),right.begin(),right.end());
+                    route.push_back(move.pruned);
+                    const auto path_size=route.size();
+                    for(std::size_t i=0;i<path_size;++i) {
+                        const auto& node=current.nodes[route[i]];
+                        if(node.parent) route.push_back(*node.parent);
+                        route.insert(route.end(),node.children.begin(),node.children.end());
+                    }
+                    if(std::any_of(route.begin(),route.end(),[&](auto id){return used[id];})) continue;
+                    for(const auto id:route) used[id]=true;
+                    moves.push_back(move);
+                    if(moves.size()==8) break;
+                }
+                for(;moves.size()>=2;moves.resize(moves.size()/2)) {
+                    Tree combined=current;
+                    for(const auto& move:moves) apply_spr(combined,move);
+                    JointScore score;
+                    ++result.topology_candidates;
+                    if(!evaluate(combined,score)) {commit();return result;}
+                    if(score.objective<=best.score.objective+1e-8) continue;
+                    result.tree=std::move(combined);
+                    result.score=score;
+                    ++result.accepted_moves;
+                    result.spr_moves+=moves.size();
+                    trace("spr-batch",moves.size());
+                    if(!refit_after_move()) return result;
+                    finish_improving_round(round_start_evaluations,original_score);
+                    break;
+                }
+                if(moves.size()>=2) continue;
             }
-            if(moves.size()>=2) continue;
         }
 
         if(options.optimize_branches) {

@@ -1,0 +1,1665 @@
+{
+  "date_JST": "2026-12-02 07:58 snapshot",
+  "implementation_parent": "33d4ba54",
+  "pushed_baseline": "14aba826",
+  "inputs": {
+    "aa.fa": "98269ff1557d73b732abd1f5db3204ceeb872ed6043104632b145bc8629106d6",
+    "species.nwk": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18",
+    "mapping.tsv": "0b4e85bd05a7cc7e1ccdc6e7f91ceeaa213e92799f39ed705befd10cddc3c6cd",
+    "mapping.link": "9badc007431024bee69d474134d9be8e8cc1101fd6ff1b55af1a169093490d82",
+    "dna.fa": "457e0c225ba41af359130a31dbbab568a627540789b71a6652ef02b6b2493a34",
+    "dna.start.nwk": "59afef41568c437e5d160eb84d77259118c588e67d0cc0d3148d94e881a59180",
+    "aa.start.nwk": "e6d1d68595c48a4079a4c46460d3ad47d93da22d63371985e908596f036a0584"
+  },
+  "methods_and_denominators": "The practical arms are opt-in. Both batching settings were scheduled on both alphabets at one and four physical cores. All eight are listed, including pending endpoints at this snapshot. The two GeneRax DTL reference searches used one core apiece. Execution used independent nodes on Shirokane; the four-core entries also differ in node assignment. All wall figures are measured elapsed process seconds. The staging prototypes with study flags are separate from the public CLI. The qualified binary only changes when the last verified combined tree is materialized and the corresponding CLI/test reporting.",
+  "common_scoring": "IQ-TREE 2.4.0 fixed-topology sequence reoptimization from emitted and uniform 0.1 branches, best of two. The common fixed-rate score adds the best all-root undated DTL score at D=.1,T=.1,L=.2. The independent GeneRax EVAL score adds its refitted reconciliation score to the same sequence profile. Deltas reference the IQ-TREE 3.1.4 optimized tree for the same 502-copy alignment. Higher is better. Empirical topological truth is unknown.",
+  "baseline": {
+    "dna": {
+      "datatype": "dna",
+      "arm": "iqtree-start",
+      "rf_from_start": 0,
+      "fitted_eta": null,
+      "native_wall_seconds": null,
+      "native_details": null,
+      "fixed_sequence": {
+        "aioi": -151909.34838311258,
+        "iqtree": -151909.3484
+      },
+      "fixed_sequence_basis": "emitted state",
+      "checkpoint_rf_to_final": null,
+      "profiles": [
+        {
+          "label": "returned",
+          "score": -151909.2816,
+          "folder": "/tmp/133360785.1.mjobs.q/og502-compare.fVeq1Y/comparison/dna-iqtree-start/profile-returned"
+        },
+        {
+          "label": "all-point-one",
+          "score": -151909.1995,
+          "folder": "/tmp/133360785.1.mjobs.q/og502-compare.fVeq1Y/comparison/dna-iqtree-start/profile-all-point-one"
+        }
+      ],
+      "profile_sequence": -151909.1995,
+      "fixed_dtl_reconciliation": -2811.893382216244,
+      "fixed_dtl_combined": -154721.09288221624,
+      "generax_evaluation_reconciliation": -1331.2,
+      "generax_evaluation_combined": -153240.3995
+    },
+    "aa": {
+      "datatype": "aa",
+      "arm": "iqtree-start",
+      "rf_from_start": 0,
+      "fitted_eta": null,
+      "native_wall_seconds": null,
+      "native_details": null,
+      "fixed_sequence": {
+        "aioi": -77950.57052337364,
+        "iqtree": -77950.5704
+      },
+      "fixed_sequence_basis": "emitted state",
+      "checkpoint_rf_to_final": null,
+      "profiles": [
+        {
+          "label": "returned",
+          "score": -77950.4664,
+          "folder": "/tmp/133360785.1.mjobs.q/og502-compare.fVeq1Y/comparison/aa-iqtree-start/profile-returned"
+        },
+        {
+          "label": "all-point-one",
+          "score": -77950.4735,
+          "folder": "/tmp/133360785.1.mjobs.q/og502-compare.fVeq1Y/comparison/aa-iqtree-start/profile-all-point-one"
+        }
+      ],
+      "profile_sequence": -77950.4664,
+      "fixed_dtl_reconciliation": -2834.089839595054,
+      "fixed_dtl_combined": -80784.55623959505,
+      "generax_evaluation_reconciliation": -1349.19,
+      "generax_evaluation_combined": -79299.6564
+    }
+  },
+  "profiles": {
+    "gen-dna": {
+      "case": "gen-dna",
+      "state": "completed",
+      "scores": {
+        "profile_sequence": -151919.3505,
+        "fixed_dtl_combined": -154699.92225299485,
+        "generax_evaluation_combined": -153209.8705
+      },
+      "changes_from_own_start": {
+        "profile_sequence": -10.151000000012573,
+        "fixed_dtl_combined": 21.17062922139303,
+        "generax_evaluation_combined": 30.529000000009546
+      },
+      "details": null,
+      "objective": null,
+      "runtime": null,
+      "group_sizes": [],
+      "comparisons": [
+        {
+          "label": "returned",
+          "score": -151919.3505,
+          "folder": "/tmp/133928585.1.ljobs.q/audit.vSWp6e/comparison/gen-dna/profile-returned"
+        },
+        {
+          "label": "all-point-one",
+          "score": -151919.3754,
+          "folder": "/tmp/133928585.1.ljobs.q/audit.vSWp6e/comparison/gen-dna/profile-all-point-one"
+        }
+      ],
+      "unrooted_RF_to_start": 74,
+      "return_code": 0,
+      "native_wall_seconds": 972.3333223750815,
+      "host": "node-0e153",
+      "cpu_affinity": [
+        0
+      ],
+      "job": "133928221",
+      "task": "1",
+      "start_epoch": 1796157916.540749,
+      "args": [
+        "/work/tmp/133928221.1.ljobs.q/sprint.gYHnmg/runtime/generax/bin/generax",
+        "--families",
+        "result/family.txt",
+        "--species-tree",
+        "/work/tmp/133928221.1.ljobs.q/sprint.gYHnmg/input/species.nwk",
+        "--strategy",
+        "SPR",
+        "--rec-model",
+        "UndatedDTL",
+        "--seed",
+        "0",
+        "--prefix",
+        "result/fit"
+      ],
+      "trial_environment": {},
+      "binary_sha256": "fdaba63bc9bccd7bfdedc42cd8e99029edd16d1c6320166e5a1f1ab5f90149ae",
+      "tree_sha256": "1e4ffe187251054dff9dffe2d35af4acf6ca4a5038b68d26e9c849b4cd266fdf",
+      "archive_sha256": "c9c6818ff40392812ed69bd7c390ee9f60afd9b6ed56afedb130cce96269331a"
+    },
+    "gen-aa": {
+      "case": "gen-aa",
+      "state": "completed",
+      "scores": {
+        "profile_sequence": -77942.3048,
+        "fixed_dtl_combined": -80722.14242078982,
+        "generax_evaluation_combined": -79228.3748
+      },
+      "changes_from_own_start": {
+        "profile_sequence": 8.161600000006729,
+        "fixed_dtl_combined": 62.41381880523113,
+        "generax_evaluation_combined": 71.28160000000207
+      },
+      "details": null,
+      "objective": null,
+      "runtime": null,
+      "group_sizes": [],
+      "comparisons": [
+        {
+          "label": "returned",
+          "score": -77942.3063,
+          "folder": "/tmp/133928585.2.ljobs.q/audit.cEE6QD/comparison/gen-aa/profile-returned"
+        },
+        {
+          "label": "all-point-one",
+          "score": -77942.3048,
+          "folder": "/tmp/133928585.2.ljobs.q/audit.cEE6QD/comparison/gen-aa/profile-all-point-one"
+        }
+      ],
+      "unrooted_RF_to_start": 170,
+      "return_code": 0,
+      "native_wall_seconds": 5353.21254535066,
+      "host": "node-0e153",
+      "cpu_affinity": [
+        1
+      ],
+      "job": "133928221",
+      "task": "2",
+      "start_epoch": 1796157916.5526993,
+      "args": [
+        "/work/tmp/133928221.2.ljobs.q/sprint.kWZhpx/runtime/generax/bin/generax",
+        "--families",
+        "result/family.txt",
+        "--species-tree",
+        "/work/tmp/133928221.2.ljobs.q/sprint.kWZhpx/input/species.nwk",
+        "--strategy",
+        "SPR",
+        "--rec-model",
+        "UndatedDTL",
+        "--seed",
+        "0",
+        "--prefix",
+        "result/fit"
+      ],
+      "trial_environment": {},
+      "binary_sha256": "fdaba63bc9bccd7bfdedc42cd8e99029edd16d1c6320166e5a1f1ab5f90149ae",
+      "tree_sha256": "19e21074c186e0fe3fe4c75afb5afde2c5065039d28d810939320fadad366f1e",
+      "archive_sha256": "9fcb7cdc64091f0cc6351f056ab4ed4f172d70d5ad3ee750a34eb52bcc329c80"
+    },
+    "cli-dna": {
+      "case": "cli-dna",
+      "state": "completed",
+      "scores": {
+        "profile_sequence": -151912.8468,
+        "fixed_dtl_combined": -154690.64860144805,
+        "generax_evaluation_combined": -153208.8068
+      },
+      "changes_from_own_start": {
+        "profile_sequence": -3.6473000000114553,
+        "fixed_dtl_combined": 30.444280768191675,
+        "generax_evaluation_combined": 31.592700000008335
+      },
+      "details": {
+        "stop_reason": "free-rate-small-continuous-gain",
+        "evaluations": 14943254,
+        "rounds": 50,
+        "topology_candidates": 12140325,
+        "branch_updates": 66279
+      },
+      "objective": {
+        "feasible": true,
+        "log_sequence": -151912.8256075025,
+        "log_reconciliation": -2277.5773639203558,
+        "log_ascertainment_correction": 1.8894263372661435,
+        "log_parameter_prior": 0,
+        "objective_value": -154190.40297142288,
+        "objective_kind": "joint_tree_ml"
+      },
+      "runtime": {
+        "seconds": 3615.122298794,
+        "peak_rss_bytes": 1033322496,
+        "system": "Linux",
+        "machine": "x86_64",
+        "threads": 1,
+        "threads_requested": 1,
+        "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-4State-Double",
+        "sites": 1503,
+        "patterns": 1500,
+        "species": 24,
+        "sequences": 502
+      },
+      "group_sizes": [],
+      "comparisons": [
+        {
+          "label": "returned",
+          "score": -151912.8468,
+          "folder": "/tmp/133932313.1.ljobs.q/audit.bsKk2l/comparison/cli-dna/profile-returned"
+        },
+        {
+          "label": "all-point-one",
+          "score": -151913.0241,
+          "folder": "/tmp/133932313.1.ljobs.q/audit.bsKk2l/comparison/cli-dna/profile-all-point-one"
+        }
+      ],
+      "unrooted_RF_to_start": 148,
+      "return_code": 0,
+      "native_wall_seconds": 3615.2017900859937,
+      "host": "node-09ae2",
+      "cpu_affinity": [
+        16
+      ],
+      "job": "133932312",
+      "task": "1",
+      "start_epoch": 1796161180.381791,
+      "args": [
+        "/work/tmp/133932312.1.ljobs.q/sprint.aKthl0/runtime/cliadaptive/bin/aioi",
+        "infer",
+        "--alignment",
+        "/work/tmp/133932312.1.ljobs.q/sprint.aKthl0/input/dna.fa",
+        "--gene-tree",
+        "/work/tmp/133932312.1.ljobs.q/sprint.aKthl0/input/dna.start.nwk",
+        "--species-tree",
+        "/work/tmp/133932312.1.ljobs.q/sprint.aKthl0/input/species.nwk",
+        "--mapping",
+        "/work/tmp/133932312.1.ljobs.q/sprint.aKthl0/input/mapping.tsv",
+        "--datatype",
+        "dna",
+        "--model",
+        "GTR+R4",
+        "--reconciliation",
+        "DTL",
+        "--root-search",
+        "all",
+        "--root-support",
+        "off",
+        "--threads",
+        "1",
+        "--max-rounds",
+        "100000000",
+        "--max-evaluations",
+        "1000000000000",
+        "--sequence-seed",
+        "screened",
+        "--progress-log",
+        "result/progress.jsonl",
+        "--progress-interval",
+        "15",
+        "--profile-timing",
+        "result/profile.json",
+        "--prefix",
+        "result/fit",
+        "--spr-staging",
+        "radius4-adaptive"
+      ],
+      "trial_environment": {},
+      "binary_sha256": "dc840e1580f3ba3f7c4dd5679d6c51fd088543cb0ab7ce7b11d6a8b2a2e3c5ef",
+      "tree_sha256": "027105edc211a83d13159534a7829c9934d0ddd9e64f2fecd4295e1156d577fd",
+      "archive_sha256": "6534c016e2b545d4e66f50ae0df9263de3c4f321cd7b3dc7da559a93c05ba9da"
+    },
+    "stable-dna": {
+      "case": "stable-dna",
+      "state": "completed",
+      "scores": {
+        "profile_sequence": -151905.268,
+        "fixed_dtl_combined": -154699.48114604864,
+        "generax_evaluation_combined": -153219.888
+      },
+      "changes_from_own_start": {
+        "profile_sequence": 3.9314999999769498,
+        "fixed_dtl_combined": 21.61173616760061,
+        "generax_evaluation_combined": 20.511499999993248
+      },
+      "details": {
+        "stop_reason": "two-small-full-spr-rounds",
+        "evaluations": 3511890,
+        "rounds": 16,
+        "topology_candidates": 3036056,
+        "branch_updates": 21717
+      },
+      "objective": {
+        "feasible": true,
+        "log_sequence": -151905.43465552,
+        "log_reconciliation": -2289.905702608224,
+        "log_ascertainment_correction": 1.889342227549947,
+        "log_parameter_prior": 0,
+        "objective_value": -154195.34035812822,
+        "objective_kind": "joint_tree_ml"
+      },
+      "runtime": {
+        "seconds": 905.174329676,
+        "peak_rss_bytes": 1034678272,
+        "system": "Linux",
+        "machine": "x86_64",
+        "threads": 1,
+        "threads_requested": 1,
+        "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-4State-Double",
+        "sites": 1503,
+        "patterns": 1500,
+        "species": 24,
+        "sequences": 502
+      },
+      "group_sizes": [
+        6,
+        2,
+        4
+      ],
+      "comparisons": [
+        {
+          "label": "returned",
+          "score": -151905.268,
+          "folder": "/tmp/133932825.4.ljobs.q/audit.CFBE0a/comparison/stable-dna/profile-returned"
+        },
+        {
+          "label": "all-point-one",
+          "score": -151905.4849,
+          "folder": "/tmp/133932825.4.ljobs.q/audit.CFBE0a/comparison/stable-dna/profile-all-point-one"
+        }
+      ],
+      "unrooted_RF_to_start": 120,
+      "return_code": 0,
+      "native_wall_seconds": 905.2379072699696,
+      "host": "node-09ae2",
+      "cpu_affinity": [
+        40
+      ],
+      "job": "133932824",
+      "task": "4",
+      "start_epoch": 1796161507.3999999,
+      "args": [
+        "/work/tmp/133932824.4.ljobs.q/sprint.WPZuBF/runtime/wave/bin/aioi",
+        "infer",
+        "--alignment",
+        "/work/tmp/133932824.4.ljobs.q/sprint.WPZuBF/input/dna.fa",
+        "--gene-tree",
+        "/work/tmp/133932824.4.ljobs.q/sprint.WPZuBF/input/dna.start.nwk",
+        "--species-tree",
+        "/work/tmp/133932824.4.ljobs.q/sprint.WPZuBF/input/species.nwk",
+        "--mapping",
+        "/work/tmp/133932824.4.ljobs.q/sprint.WPZuBF/input/mapping.tsv",
+        "--datatype",
+        "dna",
+        "--model",
+        "GTR+R4",
+        "--reconciliation",
+        "DTL",
+        "--root-search",
+        "all",
+        "--root-support",
+        "off",
+        "--threads",
+        "1",
+        "--max-rounds",
+        "100000000",
+        "--max-evaluations",
+        "1000000000000",
+        "--sequence-seed",
+        "screened",
+        "--progress-log",
+        "result/progress.jsonl",
+        "--progress-interval",
+        "15",
+        "--profile-timing",
+        "result/profile.json",
+        "--prefix",
+        "result/fit",
+        "--spr-staging",
+        "radius4-adaptive"
+      ],
+      "trial_environment": {
+        "AIOI_STUDY_WAVE": "1",
+        "AIOI_STUDY_STABLE": "1"
+      },
+      "binary_sha256": "8dcd97211bb4b00e61dd4239616fa7d05dd62e6ab27e6616180cc371e163bc5c",
+      "tree_sha256": "4fa89e1da9c254c317e2a4fac0eb1a998fed5710b9b98ed394195d7c23d48849",
+      "archive_sha256": "1688793a3aa236d982657c6d03d4e4361828fde370ff30e1b2a9d6e5427f8249"
+    },
+    "stable-aa": {
+      "case": "stable-aa",
+      "state": "completed",
+      "scores": {
+        "profile_sequence": -77914.2776,
+        "fixed_dtl_combined": -80690.30448934335,
+        "generax_evaluation_combined": -79213.3376
+      },
+      "changes_from_own_start": {
+        "profile_sequence": 36.18880000000354,
+        "fixed_dtl_combined": 94.25175025170029,
+        "generax_evaluation_combined": 86.3188000000082
+      },
+      "details": {
+        "stop_reason": "two-small-full-spr-rounds",
+        "evaluations": 4515638,
+        "rounds": 20,
+        "topology_candidates": 4022445,
+        "branch_updates": 23482
+      },
+      "objective": {
+        "feasible": true,
+        "log_sequence": -77914.29083650761,
+        "log_reconciliation": -2282.2236392264977,
+        "log_ascertainment_correction": 1.8822890768904232,
+        "log_parameter_prior": 0,
+        "objective_value": -80196.51447573412,
+        "objective_kind": "joint_tree_ml"
+      },
+      "runtime": {
+        "seconds": 2498.39486301,
+        "peak_rss_bytes": 1478242304,
+        "system": "Linux",
+        "machine": "x86_64",
+        "threads": 1,
+        "threads_requested": 1,
+        "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-AVX20-Double",
+        "sites": 501,
+        "patterns": 501,
+        "species": 24,
+        "sequences": 502
+      },
+      "group_sizes": [
+        16,
+        8,
+        9,
+        10,
+        4
+      ],
+      "comparisons": [
+        {
+          "label": "returned",
+          "score": -77914.2789,
+          "folder": "/tmp/133932825.6.ljobs.q/audit.y5rRgm/comparison/stable-aa/profile-returned"
+        },
+        {
+          "label": "all-point-one",
+          "score": -77914.2776,
+          "folder": "/tmp/133932825.6.ljobs.q/audit.y5rRgm/comparison/stable-aa/profile-all-point-one"
+        }
+      ],
+      "unrooted_RF_to_start": 344,
+      "return_code": 0,
+      "native_wall_seconds": 2498.4617520710453,
+      "host": "node-bc30b",
+      "cpu_affinity": [
+        3
+      ],
+      "job": "133932824",
+      "task": "6",
+      "start_epoch": 1796161507.899626,
+      "args": [
+        "/work/tmp/133932824.6.ljobs.q/sprint.3xEOb0/runtime/wave/bin/aioi",
+        "infer",
+        "--alignment",
+        "/work/tmp/133932824.6.ljobs.q/sprint.3xEOb0/input/aa.fa",
+        "--gene-tree",
+        "/work/tmp/133932824.6.ljobs.q/sprint.3xEOb0/input/aa.start.nwk",
+        "--species-tree",
+        "/work/tmp/133932824.6.ljobs.q/sprint.3xEOb0/input/species.nwk",
+        "--mapping",
+        "/work/tmp/133932824.6.ljobs.q/sprint.3xEOb0/input/mapping.tsv",
+        "--datatype",
+        "aa",
+        "--model",
+        "LG+R4",
+        "--reconciliation",
+        "DTL",
+        "--root-search",
+        "all",
+        "--root-support",
+        "off",
+        "--threads",
+        "1",
+        "--max-rounds",
+        "100000000",
+        "--max-evaluations",
+        "1000000000000",
+        "--sequence-seed",
+        "screened",
+        "--progress-log",
+        "result/progress.jsonl",
+        "--progress-interval",
+        "15",
+        "--profile-timing",
+        "result/profile.json",
+        "--prefix",
+        "result/fit",
+        "--spr-staging",
+        "radius4-adaptive",
+        "--max-wall-seconds",
+        "5400"
+      ],
+      "trial_environment": {
+        "AIOI_STUDY_WAVE": "1",
+        "AIOI_STUDY_STABLE": "1"
+      },
+      "binary_sha256": "8dcd97211bb4b00e61dd4239616fa7d05dd62e6ab27e6616180cc371e163bc5c",
+      "tree_sha256": "c3845f179226136ad7dce9b56dc0bea378355cb1a821686dac30aa2eccf00a77",
+      "archive_sha256": "848f60cac99e0b63a8bc7ab32180a9429e7ac28bfc242cc97eace21e7d53d525"
+    },
+    "stable-only-dna": {
+      "case": "stable-only-dna",
+      "state": "completed",
+      "scores": {
+        "profile_sequence": -151912.9593,
+        "fixed_dtl_combined": -154690.76110144804,
+        "generax_evaluation_combined": -153208.91929999998
+      },
+      "changes_from_own_start": {
+        "profile_sequence": -3.7597999999998137,
+        "fixed_dtl_combined": 30.331780768203316,
+        "generax_evaluation_combined": 31.480200000019977
+      },
+      "details": {
+        "stop_reason": "two-small-full-spr-rounds",
+        "evaluations": 5010288,
+        "rounds": 26,
+        "topology_candidates": 4117253,
+        "branch_updates": 33020
+      },
+      "objective": {
+        "feasible": true,
+        "log_sequence": -151912.99633915693,
+        "log_reconciliation": -2277.5773639203558,
+        "log_ascertainment_correction": 1.8894263372661435,
+        "log_parameter_prior": 0,
+        "objective_value": -154190.5737030773,
+        "objective_kind": "joint_tree_ml"
+      },
+      "runtime": {
+        "seconds": 1339.336960105,
+        "peak_rss_bytes": 1034489856,
+        "system": "Linux",
+        "machine": "x86_64",
+        "threads": 1,
+        "threads_requested": 1,
+        "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-4State-Double",
+        "sites": 1503,
+        "patterns": 1500,
+        "species": 24,
+        "sequences": 502
+      },
+      "group_sizes": [],
+      "comparisons": [
+        {
+          "label": "returned",
+          "score": -151912.9593,
+          "folder": "/tmp/133934581.1.ljobs.q/audit.xQ3i6i/comparison/stable-only-dna/profile-returned"
+        },
+        {
+          "label": "all-point-one",
+          "score": -151913.0463,
+          "folder": "/tmp/133934581.1.ljobs.q/audit.xQ3i6i/comparison/stable-only-dna/profile-all-point-one"
+        }
+      ],
+      "unrooted_RF_to_start": 146,
+      "return_code": 0,
+      "native_wall_seconds": 1339.440966811031,
+      "host": "node-b4530",
+      "cpu_affinity": [
+        23
+      ],
+      "job": "133934580",
+      "task": "1",
+      "start_epoch": 1796162562.775128,
+      "args": [
+        "/work/tmp/133934580.1.ljobs.q/sprint.7QCrkJ/runtime/wave/bin/aioi",
+        "infer",
+        "--alignment",
+        "/work/tmp/133934580.1.ljobs.q/sprint.7QCrkJ/input/dna.fa",
+        "--gene-tree",
+        "/work/tmp/133934580.1.ljobs.q/sprint.7QCrkJ/input/dna.start.nwk",
+        "--species-tree",
+        "/work/tmp/133934580.1.ljobs.q/sprint.7QCrkJ/input/species.nwk",
+        "--mapping",
+        "/work/tmp/133934580.1.ljobs.q/sprint.7QCrkJ/input/mapping.tsv",
+        "--datatype",
+        "dna",
+        "--model",
+        "GTR+R4",
+        "--reconciliation",
+        "DTL",
+        "--root-search",
+        "all",
+        "--root-support",
+        "off",
+        "--threads",
+        "1",
+        "--max-rounds",
+        "100000000",
+        "--max-evaluations",
+        "1000000000000",
+        "--sequence-seed",
+        "screened",
+        "--progress-log",
+        "result/progress.jsonl",
+        "--progress-interval",
+        "15",
+        "--profile-timing",
+        "result/profile.json",
+        "--prefix",
+        "result/fit",
+        "--spr-staging",
+        "radius4-adaptive",
+        "--max-wall-seconds",
+        "4200"
+      ],
+      "trial_environment": {
+        "AIOI_STUDY_STABLE": "1"
+      },
+      "binary_sha256": "8dcd97211bb4b00e61dd4239616fa7d05dd62e6ab27e6616180cc371e163bc5c",
+      "tree_sha256": "28d2d0021d000c5dd4c4236756dfcdfca3c5805a4b6c096d3689d7641e32998d",
+      "archive_sha256": "914a85571fdeb7845bf326e7a523b6bc3abf9f36eabf21c7d30bd4f2f0a50df5"
+    },
+    "interval-one-dna": {
+      "case": "interval-one-dna",
+      "state": "completed",
+      "scores": {
+        "profile_sequence": -151912.9129,
+        "fixed_dtl_combined": -154690.71470144804,
+        "generax_evaluation_combined": -153208.8729
+      },
+      "changes_from_own_start": {
+        "profile_sequence": -3.713400000007823,
+        "fixed_dtl_combined": 30.378180768195307,
+        "generax_evaluation_combined": 31.526600000011967
+      },
+      "details": {
+        "stop_reason": "two-small-unrestricted-intervals",
+        "evaluations": 7240624,
+        "rounds": 32,
+        "topology_candidates": 6123021,
+        "branch_updates": 39104
+      },
+      "objective": {
+        "feasible": true,
+        "log_sequence": -151912.90657863993,
+        "log_reconciliation": -2277.5773639203558,
+        "log_ascertainment_correction": 1.8894263372661435,
+        "log_parameter_prior": 0,
+        "objective_value": -154190.4839425603,
+        "objective_kind": "joint_tree_ml"
+      },
+      "runtime": {
+        "seconds": 1957.292570964,
+        "peak_rss_bytes": 1017430016,
+        "system": "Linux",
+        "machine": "x86_64",
+        "threads": 1,
+        "threads_requested": 1,
+        "spr_scoring_workers": 1,
+        "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-4State-Double",
+        "sites": 1503,
+        "patterns": 1500,
+        "species": 24,
+        "sequences": 502
+      },
+      "group_sizes": [],
+      "comparisons": [
+        {
+          "label": "returned",
+          "score": -151912.9129,
+          "folder": "/tmp/133935649.1.ljobs.q/audit.Uw46zt/comparison/interval-one-dna/profile-returned"
+        },
+        {
+          "label": "all-point-one",
+          "score": -151913.0463,
+          "folder": "/tmp/133935649.1.ljobs.q/audit.Uw46zt/comparison/interval-one-dna/profile-all-point-one"
+        }
+      ],
+      "unrooted_RF_to_start": 146,
+      "return_code": 0,
+      "native_wall_seconds": 1957.3774801311083,
+      "host": "node-09ae2",
+      "cpu_affinity": [
+        0
+      ],
+      "job": "133935647",
+      "task": "1",
+      "start_epoch": 1796163340.9352264,
+      "args": [
+        "/work/tmp/133935647.1.ljobs.q/sprint.pS0OFz/runtime/patience/bin/aioi",
+        "infer",
+        "--alignment",
+        "/work/tmp/133935647.1.ljobs.q/sprint.pS0OFz/input/dna.fa",
+        "--gene-tree",
+        "/work/tmp/133935647.1.ljobs.q/sprint.pS0OFz/input/dna.start.nwk",
+        "--species-tree",
+        "/work/tmp/133935647.1.ljobs.q/sprint.pS0OFz/input/species.nwk",
+        "--mapping",
+        "/work/tmp/133935647.1.ljobs.q/sprint.pS0OFz/input/mapping.tsv",
+        "--datatype",
+        "dna",
+        "--model",
+        "GTR+R4",
+        "--reconciliation",
+        "DTL",
+        "--root-search",
+        "all",
+        "--root-support",
+        "off",
+        "--threads",
+        "1",
+        "--max-rounds",
+        "100000000",
+        "--max-evaluations",
+        "1000000000000",
+        "--sequence-seed",
+        "screened",
+        "--progress-log",
+        "result/progress.jsonl",
+        "--progress-interval",
+        "15",
+        "--profile-timing",
+        "result/profile.json",
+        "--prefix",
+        "result/fit",
+        "--spr-staging",
+        "radius4-adaptive",
+        "--max-wall-seconds",
+        "4500"
+      ],
+      "trial_environment": {
+        "AIOI_TEST_SPR_GAIN": "1"
+      },
+      "binary_sha256": "b462f5796c2c6df65e8b663e4129321131d882ea51e8c98e4a2413817d05e12a",
+      "tree_sha256": "fa15e4a551ca542ffbe64f1c0c9d890d3952f936fcb8ee60fd607fbf2e642854",
+      "archive_sha256": "f747ac414a264c0e92f5986da239ecf62484f69e1cfdfec83c42aac7f723150c"
+    },
+    "interval-quarter-dna": {
+      "case": "interval-quarter-dna",
+      "state": "completed",
+      "scores": {
+        "profile_sequence": -151912.9129,
+        "fixed_dtl_combined": -154690.71470144804,
+        "generax_evaluation_combined": -153208.8729
+      },
+      "changes_from_own_start": {
+        "profile_sequence": -3.713400000007823,
+        "fixed_dtl_combined": 30.378180768195307,
+        "generax_evaluation_combined": 31.526600000011967
+      },
+      "details": {
+        "stop_reason": "two-small-unrestricted-intervals",
+        "evaluations": 7240624,
+        "rounds": 32,
+        "topology_candidates": 6123021,
+        "branch_updates": 39104
+      },
+      "objective": {
+        "feasible": true,
+        "log_sequence": -151912.90657863993,
+        "log_reconciliation": -2277.5773639203558,
+        "log_ascertainment_correction": 1.8894263372661435,
+        "log_parameter_prior": 0,
+        "objective_value": -154190.4839425603,
+        "objective_kind": "joint_tree_ml"
+      },
+      "runtime": {
+        "seconds": 1840.47798063,
+        "peak_rss_bytes": 1016926208,
+        "system": "Linux",
+        "machine": "x86_64",
+        "threads": 1,
+        "threads_requested": 1,
+        "spr_scoring_workers": 1,
+        "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-4State-Double",
+        "sites": 1503,
+        "patterns": 1500,
+        "species": 24,
+        "sequences": 502
+      },
+      "group_sizes": [],
+      "comparisons": [
+        {
+          "label": "returned",
+          "score": -151912.9129,
+          "folder": "/tmp/133935649.3.ljobs.q/audit.1xvSXl/comparison/interval-quarter-dna/profile-returned"
+        },
+        {
+          "label": "all-point-one",
+          "score": -151913.0463,
+          "folder": "/tmp/133935649.3.ljobs.q/audit.1xvSXl/comparison/interval-quarter-dna/profile-all-point-one"
+        }
+      ],
+      "unrooted_RF_to_start": 146,
+      "return_code": 0,
+      "native_wall_seconds": 1840.5545772230253,
+      "host": "node-09ae2",
+      "cpu_affinity": [
+        9
+      ],
+      "job": "133935647",
+      "task": "3",
+      "start_epoch": 1796163341.2438195,
+      "args": [
+        "/work/tmp/133935647.3.ljobs.q/sprint.gM3wMJ/runtime/patience/bin/aioi",
+        "infer",
+        "--alignment",
+        "/work/tmp/133935647.3.ljobs.q/sprint.gM3wMJ/input/dna.fa",
+        "--gene-tree",
+        "/work/tmp/133935647.3.ljobs.q/sprint.gM3wMJ/input/dna.start.nwk",
+        "--species-tree",
+        "/work/tmp/133935647.3.ljobs.q/sprint.gM3wMJ/input/species.nwk",
+        "--mapping",
+        "/work/tmp/133935647.3.ljobs.q/sprint.gM3wMJ/input/mapping.tsv",
+        "--datatype",
+        "dna",
+        "--model",
+        "GTR+R4",
+        "--reconciliation",
+        "DTL",
+        "--root-search",
+        "all",
+        "--root-support",
+        "off",
+        "--threads",
+        "1",
+        "--max-rounds",
+        "100000000",
+        "--max-evaluations",
+        "1000000000000",
+        "--sequence-seed",
+        "screened",
+        "--progress-log",
+        "result/progress.jsonl",
+        "--progress-interval",
+        "15",
+        "--profile-timing",
+        "result/profile.json",
+        "--prefix",
+        "result/fit",
+        "--spr-staging",
+        "radius4-adaptive",
+        "--max-wall-seconds",
+        "4500"
+      ],
+      "trial_environment": {
+        "AIOI_TEST_SPR_GAIN": "0.25"
+      },
+      "binary_sha256": "b462f5796c2c6df65e8b663e4129321131d882ea51e8c98e4a2413817d05e12a",
+      "tree_sha256": "fa15e4a551ca542ffbe64f1c0c9d890d3952f936fcb8ee60fd607fbf2e642854",
+      "archive_sha256": "edf39d667a96b3fdc9b7bfb13e6117639c07a9d97304e0c2f90f8463b80919ce"
+    },
+    "public-stop-dna-off": {
+      "case": "public-stop-dna-off",
+      "state": "completed",
+      "scores": {
+        "profile_sequence": -151912.9594,
+        "fixed_dtl_combined": -154690.76120144804,
+        "generax_evaluation_combined": -153208.91939999998
+      },
+      "changes_from_own_start": {
+        "profile_sequence": -3.7599000000045635,
+        "fixed_dtl_combined": 30.331680768198567,
+        "generax_evaluation_combined": 31.480100000015227
+      },
+      "details": {
+        "stop_reason": "two-small-unrestricted-spr-rounds",
+        "evaluations": 5010086,
+        "rounds": 26,
+        "topology_candidates": 4117253,
+        "branch_updates": 33021
+      },
+      "objective": {
+        "feasible": true,
+        "log_sequence": -151912.99633939815,
+        "log_reconciliation": -2277.5773639203558,
+        "log_ascertainment_correction": 1.8894263372661435,
+        "log_parameter_prior": 0,
+        "objective_value": -154190.5737033185,
+        "objective_kind": "joint_tree_ml"
+      },
+      "runtime": {
+        "seconds": 1245.279616055,
+        "peak_rss_bytes": 1011851264,
+        "system": "Linux",
+        "machine": "x86_64",
+        "threads": 1,
+        "threads_requested": 1,
+        "spr_scoring_workers": 1,
+        "model_fit_workers": 1,
+        "model_fit_pattern_classes": true,
+        "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-4State-Double",
+        "sites": 1503,
+        "patterns": 1500,
+        "species": 24,
+        "sequences": 502
+      },
+      "group_sizes": [],
+      "comparisons": [
+        {
+          "label": "returned",
+          "score": -151912.9594,
+          "folder": "/tmp/133937667.1.ljobs.q/audit.8mcBIB/comparison/public-stop-dna-off/profile-returned"
+        },
+        {
+          "label": "all-point-one",
+          "score": -151913.0463,
+          "folder": "/tmp/133937667.1.ljobs.q/audit.8mcBIB/comparison/public-stop-dna-off/profile-all-point-one"
+        }
+      ],
+      "unrooted_RF_to_start": 146,
+      "return_code": 0,
+      "native_wall_seconds": 1245.4021251872182,
+      "host": "node-b85d3",
+      "cpu_affinity": [
+        5
+      ],
+      "job": "133937665",
+      "task": "1",
+      "start_epoch": 1796164420.056914,
+      "args": [
+        "/work/tmp/133937665.1.ljobs.q/sprint.fcJ9OT/runtime/gainspr/bin/aioi",
+        "infer",
+        "--alignment",
+        "/work/tmp/133937665.1.ljobs.q/sprint.fcJ9OT/input/dna.fa",
+        "--gene-tree",
+        "/work/tmp/133937665.1.ljobs.q/sprint.fcJ9OT/input/dna.start.nwk",
+        "--species-tree",
+        "/work/tmp/133937665.1.ljobs.q/sprint.fcJ9OT/input/species.nwk",
+        "--mapping",
+        "/work/tmp/133937665.1.ljobs.q/sprint.fcJ9OT/input/mapping.tsv",
+        "--datatype",
+        "dna",
+        "--model",
+        "GTR+R4",
+        "--reconciliation",
+        "DTL",
+        "--root-search",
+        "all",
+        "--root-support",
+        "off",
+        "--threads",
+        "1",
+        "--max-rounds",
+        "100000000",
+        "--max-evaluations",
+        "1000000000000",
+        "--sequence-seed",
+        "screened",
+        "--progress-log",
+        "result/progress.jsonl",
+        "--progress-interval",
+        "15",
+        "--profile-timing",
+        "result/profile.json",
+        "--prefix",
+        "result/fit",
+        "--spr-staging",
+        "radius4-adaptive",
+        "--spr-batching",
+        "off",
+        "--spr-stop-gain",
+        "1",
+        "--max-wall-seconds",
+        "4000"
+      ],
+      "trial_environment": {},
+      "binary_sha256": "fb5ac849b08e4a57084e1e748c45c3fd7516dfe0c7eb3969c15e2d02d8088b99",
+      "tree_sha256": "a03bbff3a6f5e2e8b8fd68a7fc246155b51634f98956ad61c9057f73556ce2af",
+      "archive_sha256": "30fd6f0c8ca7fd2efceeaed633dc8f83f9f620eab9de6a7be27cdd572adf6b24"
+    },
+    "public-stop-dna-on": {
+      "case": "public-stop-dna-on",
+      "state": "completed",
+      "scores": {
+        "profile_sequence": -151905.3509,
+        "fixed_dtl_combined": -154699.56404604862,
+        "generax_evaluation_combined": -153219.9709
+      },
+      "changes_from_own_start": {
+        "profile_sequence": 3.848599999997532,
+        "fixed_dtl_combined": 21.528836167621193,
+        "generax_evaluation_combined": 20.42860000001383
+      },
+      "details": {
+        "stop_reason": "two-small-unrestricted-spr-rounds",
+        "evaluations": 3511889,
+        "rounds": 16,
+        "topology_candidates": 3036056,
+        "branch_updates": 21717
+      },
+      "objective": {
+        "feasible": true,
+        "log_sequence": -151905.43465792525,
+        "log_reconciliation": -2289.905702608224,
+        "log_ascertainment_correction": 1.889342227549947,
+        "log_parameter_prior": 0,
+        "objective_value": -154195.34036053348,
+        "objective_kind": "joint_tree_ml"
+      },
+      "runtime": {
+        "seconds": 886.386839943,
+        "peak_rss_bytes": 1017405440,
+        "system": "Linux",
+        "machine": "x86_64",
+        "threads": 1,
+        "threads_requested": 1,
+        "spr_scoring_workers": 1,
+        "model_fit_workers": 1,
+        "model_fit_pattern_classes": true,
+        "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-4State-Double",
+        "sites": 1503,
+        "patterns": 1500,
+        "species": 24,
+        "sequences": 502
+      },
+      "group_sizes": [
+        6,
+        2,
+        4
+      ],
+      "comparisons": [
+        {
+          "label": "returned",
+          "score": -151905.3509,
+          "folder": "/tmp/133937667.2.ljobs.q/audit.htW2od/comparison/public-stop-dna-on/profile-returned"
+        },
+        {
+          "label": "all-point-one",
+          "score": -151905.4849,
+          "folder": "/tmp/133937667.2.ljobs.q/audit.htW2od/comparison/public-stop-dna-on/profile-all-point-one"
+        }
+      ],
+      "unrooted_RF_to_start": 120,
+      "return_code": 0,
+      "native_wall_seconds": 886.4394393321127,
+      "host": "node-bc30b",
+      "cpu_affinity": [
+        2
+      ],
+      "job": "133937665",
+      "task": "2",
+      "start_epoch": 1796164420.0847375,
+      "args": [
+        "/work/tmp/133937665.2.ljobs.q/sprint.9fEtDR/runtime/gainspr/bin/aioi",
+        "infer",
+        "--alignment",
+        "/work/tmp/133937665.2.ljobs.q/sprint.9fEtDR/input/dna.fa",
+        "--gene-tree",
+        "/work/tmp/133937665.2.ljobs.q/sprint.9fEtDR/input/dna.start.nwk",
+        "--species-tree",
+        "/work/tmp/133937665.2.ljobs.q/sprint.9fEtDR/input/species.nwk",
+        "--mapping",
+        "/work/tmp/133937665.2.ljobs.q/sprint.9fEtDR/input/mapping.tsv",
+        "--datatype",
+        "dna",
+        "--model",
+        "GTR+R4",
+        "--reconciliation",
+        "DTL",
+        "--root-search",
+        "all",
+        "--root-support",
+        "off",
+        "--threads",
+        "1",
+        "--max-rounds",
+        "100000000",
+        "--max-evaluations",
+        "1000000000000",
+        "--sequence-seed",
+        "screened",
+        "--progress-log",
+        "result/progress.jsonl",
+        "--progress-interval",
+        "15",
+        "--profile-timing",
+        "result/profile.json",
+        "--prefix",
+        "result/fit",
+        "--spr-staging",
+        "radius4-adaptive",
+        "--spr-batching",
+        "on",
+        "--spr-stop-gain",
+        "1",
+        "--max-wall-seconds",
+        "4000"
+      ],
+      "trial_environment": {},
+      "binary_sha256": "fb5ac849b08e4a57084e1e748c45c3fd7516dfe0c7eb3969c15e2d02d8088b99",
+      "tree_sha256": "67dcd3b0a536f49cb39b6a5c7a56cd241b8d9ecffc41667b00be96e86c885e8c",
+      "archive_sha256": "a451a9118c7613ff5baf81d909c55343257e4cb9c7df6ea148594bd8a3c282e5"
+    },
+    "public-stop-aa-off": {
+      "case": "public-stop-aa-off",
+      "state": "running",
+      "native_wall_seconds": null
+    },
+    "public-stop-aa-on": {
+      "case": "public-stop-aa-on",
+      "state": "running",
+      "native_wall_seconds": null
+    },
+    "practical4-dna-off": {
+      "case": "practical4-dna-off",
+      "state": "completed",
+      "scores": {
+        "profile_sequence": -151912.9594,
+        "fixed_dtl_combined": -154690.76120144804,
+        "generax_evaluation_combined": -153208.91939999998
+      },
+      "changes_from_own_start": {
+        "profile_sequence": -3.7599000000045635,
+        "fixed_dtl_combined": 30.331680768198567,
+        "generax_evaluation_combined": 31.480100000015227
+      },
+      "details": {
+        "stop_reason": "two-small-unrestricted-spr-rounds",
+        "evaluations": 5010086,
+        "rounds": 26,
+        "topology_candidates": 4117253,
+        "branch_updates": 33021
+      },
+      "objective": {
+        "feasible": true,
+        "log_sequence": -151912.99633939815,
+        "log_reconciliation": -2277.5773639203558,
+        "log_ascertainment_correction": 1.8894263372661435,
+        "log_parameter_prior": 0,
+        "objective_value": -154190.5737033185,
+        "objective_kind": "joint_tree_ml"
+      },
+      "runtime": {
+        "seconds": 800.50072345,
+        "peak_rss_bytes": 1046450176,
+        "system": "Linux",
+        "machine": "x86_64",
+        "threads": 4,
+        "threads_requested": 4,
+        "spr_scoring_workers": 4,
+        "model_fit_workers": 4,
+        "model_fit_pattern_classes": true,
+        "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-4State-Double",
+        "sites": 1503,
+        "patterns": 1500,
+        "species": 24,
+        "sequences": 502
+      },
+      "group_sizes": [],
+      "comparisons": [
+        {
+          "label": "returned",
+          "score": -151912.9594,
+          "folder": "/tmp/133937852.1.ljobs.q/audit.nLc6tT/comparison/practical4-dna-off/profile-returned"
+        },
+        {
+          "label": "all-point-one",
+          "score": -151913.0463,
+          "folder": "/tmp/133937852.1.ljobs.q/audit.nLc6tT/comparison/practical4-dna-off/profile-all-point-one"
+        }
+      ],
+      "unrooted_RF_to_start": 146,
+      "return_code": 0,
+      "native_wall_seconds": 800.5801879842766,
+      "host": "node-08c0c",
+      "cpu_affinity": [
+        172,
+        173,
+        174,
+        175
+      ],
+      "job": "133937850",
+      "task": "1",
+      "start_epoch": 1796164542.4028068,
+      "args": [
+        "/work/tmp/133937850.1.ljobs.q/sprint.IejBi0/runtime/gainspr/bin/aioi",
+        "infer",
+        "--alignment",
+        "/work/tmp/133937850.1.ljobs.q/sprint.IejBi0/input/dna.fa",
+        "--gene-tree",
+        "/work/tmp/133937850.1.ljobs.q/sprint.IejBi0/input/dna.start.nwk",
+        "--species-tree",
+        "/work/tmp/133937850.1.ljobs.q/sprint.IejBi0/input/species.nwk",
+        "--mapping",
+        "/work/tmp/133937850.1.ljobs.q/sprint.IejBi0/input/mapping.tsv",
+        "--datatype",
+        "dna",
+        "--model",
+        "GTR+R4",
+        "--reconciliation",
+        "DTL",
+        "--root-search",
+        "all",
+        "--root-support",
+        "off",
+        "--threads",
+        "4",
+        "--max-rounds",
+        "100000000",
+        "--max-evaluations",
+        "1000000000000",
+        "--sequence-seed",
+        "screened",
+        "--progress-log",
+        "result/progress.jsonl",
+        "--progress-interval",
+        "15",
+        "--profile-timing",
+        "result/profile.json",
+        "--prefix",
+        "result/fit",
+        "--spr-staging",
+        "radius4-adaptive",
+        "--spr-batching",
+        "off",
+        "--spr-stop-gain",
+        "1",
+        "--max-wall-seconds",
+        "4200"
+      ],
+      "trial_environment": {},
+      "binary_sha256": "fb5ac849b08e4a57084e1e748c45c3fd7516dfe0c7eb3969c15e2d02d8088b99",
+      "tree_sha256": "a03bbff3a6f5e2e8b8fd68a7fc246155b51634f98956ad61c9057f73556ce2af",
+      "archive_sha256": "2c70c3ed9469a663e34a3611c6cf5389148ee1bc30c8ec7fff93b37724ed35ae"
+    },
+    "practical4-dna-on": {
+      "case": "practical4-dna-on",
+      "state": "completed",
+      "scores": {
+        "profile_sequence": -151905.3509,
+        "fixed_dtl_combined": -154699.56404604862,
+        "generax_evaluation_combined": -153219.9709
+      },
+      "changes_from_own_start": {
+        "profile_sequence": 3.848599999997532,
+        "fixed_dtl_combined": 21.528836167621193,
+        "generax_evaluation_combined": 20.42860000001383
+      },
+      "details": {
+        "stop_reason": "two-small-unrestricted-spr-rounds",
+        "evaluations": 3511889,
+        "rounds": 16,
+        "topology_candidates": 3036056,
+        "branch_updates": 21717
+      },
+      "objective": {
+        "feasible": true,
+        "log_sequence": -151905.43465792525,
+        "log_reconciliation": -2289.905702608224,
+        "log_ascertainment_correction": 1.889342227549947,
+        "log_parameter_prior": 0,
+        "objective_value": -154195.34036053348,
+        "objective_kind": "joint_tree_ml"
+      },
+      "runtime": {
+        "seconds": 673.238934906,
+        "peak_rss_bytes": 1046781952,
+        "system": "Linux",
+        "machine": "x86_64",
+        "threads": 4,
+        "threads_requested": 4,
+        "spr_scoring_workers": 4,
+        "model_fit_workers": 4,
+        "model_fit_pattern_classes": true,
+        "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-4State-Double",
+        "sites": 1503,
+        "patterns": 1500,
+        "species": 24,
+        "sequences": 502
+      },
+      "group_sizes": [
+        6,
+        2,
+        4
+      ],
+      "comparisons": [
+        {
+          "label": "returned",
+          "score": -151905.3509,
+          "folder": "/tmp/133937852.2.ljobs.q/audit.mMgGG1/comparison/practical4-dna-on/profile-returned"
+        },
+        {
+          "label": "all-point-one",
+          "score": -151905.4849,
+          "folder": "/tmp/133937852.2.ljobs.q/audit.mMgGG1/comparison/practical4-dna-on/profile-all-point-one"
+        }
+      ],
+      "unrooted_RF_to_start": 120,
+      "return_code": 0,
+      "native_wall_seconds": 673.3162393169478,
+      "host": "node-c67be",
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "job": "133937850",
+      "task": "2",
+      "start_epoch": 1796164542.5580297,
+      "args": [
+        "/work/tmp/133937850.2.mjobs.q/sprint.apWrWa/runtime/gainspr/bin/aioi",
+        "infer",
+        "--alignment",
+        "/work/tmp/133937850.2.mjobs.q/sprint.apWrWa/input/dna.fa",
+        "--gene-tree",
+        "/work/tmp/133937850.2.mjobs.q/sprint.apWrWa/input/dna.start.nwk",
+        "--species-tree",
+        "/work/tmp/133937850.2.mjobs.q/sprint.apWrWa/input/species.nwk",
+        "--mapping",
+        "/work/tmp/133937850.2.mjobs.q/sprint.apWrWa/input/mapping.tsv",
+        "--datatype",
+        "dna",
+        "--model",
+        "GTR+R4",
+        "--reconciliation",
+        "DTL",
+        "--root-search",
+        "all",
+        "--root-support",
+        "off",
+        "--threads",
+        "4",
+        "--max-rounds",
+        "100000000",
+        "--max-evaluations",
+        "1000000000000",
+        "--sequence-seed",
+        "screened",
+        "--progress-log",
+        "result/progress.jsonl",
+        "--progress-interval",
+        "15",
+        "--profile-timing",
+        "result/profile.json",
+        "--prefix",
+        "result/fit",
+        "--spr-staging",
+        "radius4-adaptive",
+        "--spr-batching",
+        "on",
+        "--spr-stop-gain",
+        "1",
+        "--max-wall-seconds",
+        "4200"
+      ],
+      "trial_environment": {},
+      "binary_sha256": "fb5ac849b08e4a57084e1e748c45c3fd7516dfe0c7eb3969c15e2d02d8088b99",
+      "tree_sha256": "67dcd3b0a536f49cb39b6a5c7a56cd241b8d9ecffc41667b00be96e86c885e8c",
+      "archive_sha256": "559080ce03ef70ed75823ede0b2aae0ba36546e9602cbd05604524d9e8b4c626"
+    },
+    "practical4-aa-off": {
+      "case": "practical4-aa-off",
+      "state": "running",
+      "native_wall_seconds": null
+    },
+    "practical4-aa-on": {
+      "case": "practical4-aa-on",
+      "state": "completed",
+      "scores": {
+        "profile_sequence": -77914.2776,
+        "fixed_dtl_combined": -80690.30448934335,
+        "generax_evaluation_combined": -79213.3376
+      },
+      "changes_from_own_start": {
+        "profile_sequence": 36.18880000000354,
+        "fixed_dtl_combined": 94.25175025170029,
+        "generax_evaluation_combined": 86.3188000000082
+      },
+      "details": {
+        "stop_reason": "two-small-unrestricted-spr-rounds",
+        "evaluations": 4515352,
+        "rounds": 20,
+        "topology_candidates": 4022445,
+        "branch_updates": 23482
+      },
+      "objective": {
+        "feasible": true,
+        "log_sequence": -77914.29083657068,
+        "log_reconciliation": -2282.223639226492,
+        "log_ascertainment_correction": 1.8822890768904466,
+        "log_parameter_prior": 0,
+        "objective_value": -80196.51447579717,
+        "objective_kind": "joint_tree_ml"
+      },
+      "runtime": {
+        "seconds": 1177.010072572,
+        "peak_rss_bytes": 1471954944,
+        "system": "Linux",
+        "machine": "x86_64",
+        "threads": 4,
+        "threads_requested": 4,
+        "spr_scoring_workers": 4,
+        "model_fit_workers": 4,
+        "model_fit_pattern_classes": true,
+        "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-AVX20-Double",
+        "sites": 501,
+        "patterns": 501,
+        "species": 24,
+        "sequences": 502
+      },
+      "group_sizes": [
+        16,
+        8,
+        9,
+        10,
+        4
+      ],
+      "comparisons": [
+        {
+          "label": "returned",
+          "score": -77914.2789,
+          "folder": "/tmp/133937852.4.ljobs.q/audit.yX9zjH/comparison/practical4-aa-on/profile-returned"
+        },
+        {
+          "label": "all-point-one",
+          "score": -77914.2776,
+          "folder": "/tmp/133937852.4.ljobs.q/audit.yX9zjH/comparison/practical4-aa-on/profile-all-point-one"
+        }
+      ],
+      "unrooted_RF_to_start": 344,
+      "return_code": 0,
+      "native_wall_seconds": 1177.066403129138,
+      "host": "node-351b4",
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "job": "133937850",
+      "task": "4",
+      "start_epoch": 1796164542.608394,
+      "args": [
+        "/work/tmp/133937850.4.mjobs.q/sprint.R5bhne/runtime/gainspr/bin/aioi",
+        "infer",
+        "--alignment",
+        "/work/tmp/133937850.4.mjobs.q/sprint.R5bhne/input/aa.fa",
+        "--gene-tree",
+        "/work/tmp/133937850.4.mjobs.q/sprint.R5bhne/input/aa.start.nwk",
+        "--species-tree",
+        "/work/tmp/133937850.4.mjobs.q/sprint.R5bhne/input/species.nwk",
+        "--mapping",
+        "/work/tmp/133937850.4.mjobs.q/sprint.R5bhne/input/mapping.tsv",
+        "--datatype",
+        "aa",
+        "--model",
+        "LG+R4",
+        "--reconciliation",
+        "DTL",
+        "--root-search",
+        "all",
+        "--root-support",
+        "off",
+        "--threads",
+        "4",
+        "--max-rounds",
+        "100000000",
+        "--max-evaluations",
+        "1000000000000",
+        "--sequence-seed",
+        "screened",
+        "--progress-log",
+        "result/progress.jsonl",
+        "--progress-interval",
+        "15",
+        "--profile-timing",
+        "result/profile.json",
+        "--prefix",
+        "result/fit",
+        "--spr-staging",
+        "radius4-adaptive",
+        "--spr-batching",
+        "on",
+        "--spr-stop-gain",
+        "1",
+        "--max-wall-seconds",
+        "4200"
+      ],
+      "trial_environment": {},
+      "binary_sha256": "fb5ac849b08e4a57084e1e748c45c3fd7516dfe0c7eb3969c15e2d02d8088b99",
+      "tree_sha256": "68c437dc10d8b35bbde64645947b9ff3fcd57df875d957defdd60d75380c981a",
+      "archive_sha256": "44d10e323d847a75a46586b1cec5c308d34ac8ee20347e4204dfcb97664fe241"
+    }
+  },
+  "standing": {
+    "scientific_matches_pushed": {
+      "status": 560,
+      "tree_sha256": 560,
+      "metrics": 560,
+      "eta": 560,
+      "objective": 560
+    },
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "complete_cache_inventories": 560,
+        "exact_process_peak_rss": 560,
+        "command_contracts": 560,
+        "generax_model_rate_contract": 224,
+        "independent_RF": 1120,
+        "native_schema_budget_trace": 336,
+        "independent_family_means": 5
+      },
+      "rows": 560,
+      "datasets": 112,
+      "statuses": {
+        "success": 560
+      },
+      "reused": 224,
+      "protocol_sha256": "f92ab3b3dce660e9d7f640991cb9d3c2bfa126dc07d05a7e4b4a93eb493e495f"
+    },
+    "methods": [
+      {
+        "method": "GeneRax_DL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 112,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.1299934012066365,
+        "quartet_error": 0.06276176244635998,
+        "root_correct": 0.51875,
+        "wall_seconds": 0.17883216283807996,
+        "process_peak_rss_bytes": 11803443.2,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.1299934012066365
+      },
+      {
+        "method": "GeneRax_DTL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 112,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.09807079562594269,
+        "quartet_error": 0.0466387189307081,
+        "root_correct": 0.525,
+        "wall_seconds": 0.1856788021643297,
+        "process_peak_rss_bytes": 11847475.2,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.09807079562594269
+      },
+      {
+        "method": "aioi_DL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.1335510935143288,
+        "quartet_error": 0.06667175091420448,
+        "root_correct": 0.51875,
+        "wall_seconds": 0.3156627641234081,
+        "process_peak_rss_bytes": 7021260.8,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.1335510935143288
+      },
+      {
+        "method": "aioi_DTL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.10457720588235295,
+        "quartet_error": 0.050984578609385114,
+        "root_correct": 0.525,
+        "wall_seconds": 0.2906917482381687,
+        "process_peak_rss_bytes": 7083110.4,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.10457720588235295
+      },
+      {
+        "method": "aioi_DTLX",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.08661434766214178,
+        "quartet_error": 0.042575181955986904,
+        "root_correct": 0.51875,
+        "wall_seconds": 0.732291187714145,
+        "process_peak_rss_bytes": 9074483.2,
+        "eta_absolute_error": 0.17163938692500283,
+        "complete_only_rf": 0.08661434766214178
+      }
+    ],
+    "protocol_sha256": "f92ab3b3dce660e9d7f640991cb9d3c2bfa126dc07d05a7e4b4a93eb493e495f",
+    "results_sha256": "dc96b5d64d09cd47e9a90777a13a270e75c7f6eca2e6277740f79dd99f94b8e0",
+    "binary_sha256": "e4271ac51d4d9272148c34c6e85ef6e082c390f4543939e7a08883e19de76d22",
+    "missing": 0,
+    "failed": 0,
+    "partial": 0,
+    "timed_out": 0
+  },
+  "checks": {
+    "macOS_reference": "107/107 plus targeted analysis_contract after extending budget coverage",
+    "macOS_log_sha256": "a755454606540a255fd7c99e7ada2d6dd33c5da8b38c062eb05c4e982eda5402",
+    "budget_contract_sha256": "c7e4b111435753615e19481121666ab9b58ea68f77e95ceff58c89145009969d",
+    "linux_native": "79/79 GCC 13.2.0",
+    "linux_build_log_sha256": "b53a579a8e213c13e6f467affa5ededf859c3e2ddcfe20e78c4e13a08b51603b",
+    "linux_source_sha256": "65ede207ba4c68efa1b2870d713a0f035ada4f19d200d12110c85d09be1b704f"
+  }
+}

@@ -38,6 +38,7 @@ struct SearchOptions {
     bool spr_expand_on_stall=false;
     bool spr_adaptive_fitting=false;
     unsigned spr_scoring_workers=1;
+    double spr_stop_gain=0.;
 };
 struct SearchResult {
     Tree tree;JointScore score;std::size_t evaluations=0,accepted_moves=0,branch_updates=0,rounds=0;

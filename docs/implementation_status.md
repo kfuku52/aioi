@@ -1,3 +1,11 @@
+## December 2 — practical stopping and separately verified SPR additions
+
+The opt-in `--spr-stop-gain 1` inspects gains on two fully scanned unrestricted SPR rounds and verifies the remaining continuous improvement before terminating. With adaptive staging, `--spr-batching on` can accept several disjoint attachment changes after checking each addition against the exact joint objective. The batch trace and the evaluation-budget result both retain the number of accepted cuts.
+
+On the 502-tip IQ-TREE start, the four-core GTR+R4 DTL fit with batching off terminated after 801 s and 4.12 million topology proposals. Relative to the initial tree, the independently refitted sequence, fixed-DTL joint and GeneRax-EVAL joint scores changed by −3.76, +30.33 and +31.48. Single-core GeneRax finished in 972 s with −10.15, +21.17 and +30.53. The same Aioi setting on one core took 1,245 s. Turning batching on finished in 673 s on four cores but reduced the EVAL gain to 20.43.
+
+For LG+R4 on the same orthogroup, the four-core batched fit terminated after 1,177 s and gained +36.19, +94.25 and +86.32. GeneRax took 5,353 s and gained +8.16, +62.41 and +71.28. These are empirical comparisons with explicit stopping rules, unequal core allocations for the four-core rows, and different assigned nodes. The primary benchmark retains default settings for all five methods. [Inputs, wall clocks and validation](validation/free-rate-adaptive-spr-stop-20261202.json)
+
 ## December 2 — vectorized graft scores and NNI workspace reuse
 
 The x86 AVX backend projects four parent states together, with the existing order of additions for each state. Shared NNI scoring stores each outside message in its sibling's retired inside row. On a 10,000-tip empirical Kew alignment, reusing this storage saved 166 MiB for DNA and 197 MiB for protein. All 19,996 candidate scores were identical between shared implementations and within 3.15e-9 of independent native scoring. This times a single fixed-branch neighborhood.
