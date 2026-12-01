@@ -1,0 +1,1816 @@
+{
+  "date_JST": "2026-12-02",
+  "checks": {
+    "macOS_reference": "107/107",
+    "linux_native": "79/79 GCC 13.2.0",
+    "linux_build_log_sha256": "a6aa350809698f9c54890e433546438f3cef78d43f8c7e48b6e5a9db6f2c4933",
+    "linux_source_sha256": "5ec75f1df8ed0f8eceebbde58ffa5395a3279289f0e71b20af1803292559b13f"
+  },
+  "standing": {
+    "scientific_matches_pushed": {
+      "status": 560,
+      "tree_sha256": 560,
+      "metrics": 560,
+      "eta": 560,
+      "objective": 560
+    },
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "complete_cache_inventories": 560,
+        "exact_process_peak_rss": 560,
+        "command_contracts": 560,
+        "generax_model_rate_contract": 224,
+        "independent_RF": 1120,
+        "native_schema_budget_trace": 336,
+        "independent_family_means": 5
+      },
+      "rows": 560,
+      "datasets": 112,
+      "statuses": {
+        "success": 560
+      },
+      "reused": 224,
+      "protocol_sha256": "784d1d199b0085a4d94040054e592fdb7c99ebf23ab1828af37da6b163017cf6"
+    },
+    "methods": [
+      {
+        "method": "GeneRax_DL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 112,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.1299934012066365,
+        "quartet_error": 0.06276176244635998,
+        "root_correct": 0.51875,
+        "wall_seconds": 0.17883216283807996,
+        "process_peak_rss_bytes": 11803443.2,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.1299934012066365
+      },
+      {
+        "method": "GeneRax_DTL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 112,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.09807079562594269,
+        "quartet_error": 0.0466387189307081,
+        "root_correct": 0.525,
+        "wall_seconds": 0.1856788021643297,
+        "process_peak_rss_bytes": 11847475.2,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.09807079562594269
+      },
+      {
+        "method": "aioi_DL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.1335510935143288,
+        "quartet_error": 0.06667175091420448,
+        "root_correct": 0.51875,
+        "wall_seconds": 0.35402366951748265,
+        "process_peak_rss_bytes": 7105638.4,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.1335510935143288
+      },
+      {
+        "method": "aioi_DTL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.10457720588235295,
+        "quartet_error": 0.050984578609385114,
+        "root_correct": 0.525,
+        "wall_seconds": 0.2943430739411269,
+        "process_peak_rss_bytes": 7160115.2,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.10457720588235295
+      },
+      {
+        "method": "aioi_DTLX",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.08661434766214178,
+        "quartet_error": 0.042575181955986904,
+        "root_correct": 0.51875,
+        "wall_seconds": 0.7547220577907865,
+        "process_peak_rss_bytes": 9105203.2,
+        "eta_absolute_error": 0.17163938692500283,
+        "complete_only_rf": 0.08661434766214178
+      }
+    ],
+    "protocol_sha256": "784d1d199b0085a4d94040054e592fdb7c99ebf23ab1828af37da6b163017cf6",
+    "results_sha256": "f2c154aeb29da1814db7879ead85651a3c8fabc4bc5877d2f6432a523fb99acd",
+    "binary_sha256": "c025ace13ee12e487e2f6b5aea86497ded16ac3c40537c0bf806945d7a74e2b7",
+    "missing": 0,
+    "failed": 0,
+    "partial": 0,
+    "timed_out": 0
+  },
+  "OG42_fit_120_evaluations": {
+    "dna": [
+      {
+        "job": "133933752",
+        "host": "node-e1ac5",
+        "task": 1,
+        "order": [
+          "stock",
+          "class",
+          "class4"
+        ],
+        "alignment": "457e0c225ba41af359130a31dbbab568a627540789b71a6652ef02b6b2493a34",
+        "start_tree": "59afef41568c437e5d160eb84d77259118c588e67d0cc0d3148d94e881a59180",
+        "records": {
+          "stock": {
+            "wall_seconds": 2.193827148,
+            "evaluations": 120,
+            "independent_score": -153738.64602648315,
+            "score": -153738.64602648304,
+            "model_fit_workers_used": 1
+          },
+          "class": {
+            "wall_seconds": 1.965547793,
+            "evaluations": 120,
+            "independent_score": -153738.64602691654,
+            "score": -153738.64602691648,
+            "model_fit_workers_used": 1
+          },
+          "class4": {
+            "wall_seconds": 1.503501233,
+            "evaluations": 120,
+            "independent_score": -153738.64602691654,
+            "score": -153738.64602691648,
+            "model_fit_workers_used": 4
+          }
+        }
+      },
+      {
+        "job": "133933752",
+        "host": "node-e1ac5",
+        "task": 2,
+        "order": [
+          "class",
+          "class4",
+          "stock"
+        ],
+        "alignment": "457e0c225ba41af359130a31dbbab568a627540789b71a6652ef02b6b2493a34",
+        "start_tree": "59afef41568c437e5d160eb84d77259118c588e67d0cc0d3148d94e881a59180",
+        "records": {
+          "class": {
+            "wall_seconds": 1.944188747,
+            "evaluations": 120,
+            "independent_score": -153738.64602691654,
+            "score": -153738.64602691648,
+            "model_fit_workers_used": 1
+          },
+          "class4": {
+            "wall_seconds": 1.06307646,
+            "evaluations": 120,
+            "independent_score": -153738.64602691654,
+            "score": -153738.64602691648,
+            "model_fit_workers_used": 4
+          },
+          "stock": {
+            "wall_seconds": 2.488333571,
+            "evaluations": 120,
+            "independent_score": -153738.64602648315,
+            "score": -153738.64602648304,
+            "model_fit_workers_used": 1
+          }
+        }
+      },
+      {
+        "job": "133933752",
+        "host": "node-b4530",
+        "task": 3,
+        "order": [
+          "class4",
+          "stock",
+          "class"
+        ],
+        "alignment": "457e0c225ba41af359130a31dbbab568a627540789b71a6652ef02b6b2493a34",
+        "start_tree": "59afef41568c437e5d160eb84d77259118c588e67d0cc0d3148d94e881a59180",
+        "records": {
+          "class4": {
+            "wall_seconds": 1.26506225,
+            "evaluations": 120,
+            "independent_score": -153738.64602691654,
+            "score": -153738.64602691648,
+            "model_fit_workers_used": 4
+          },
+          "stock": {
+            "wall_seconds": 2.112610247,
+            "evaluations": 120,
+            "independent_score": -153738.64602648315,
+            "score": -153738.64602648304,
+            "model_fit_workers_used": 1
+          },
+          "class": {
+            "wall_seconds": 1.908466898,
+            "evaluations": 120,
+            "independent_score": -153738.64602691654,
+            "score": -153738.64602691648,
+            "model_fit_workers_used": 1
+          }
+        }
+      }
+    ],
+    "aa": [
+      {
+        "job": "133933752",
+        "host": "node-08c0c",
+        "task": 4,
+        "order": [
+          "stock",
+          "class",
+          "class4"
+        ],
+        "alignment": "98269ff1557d73b732abd1f5db3204ceeb872ed6043104632b145bc8629106d6",
+        "start_tree": "e6d1d68595c48a4079a4c46460d3ad47d93da22d63371985e908596f036a0584",
+        "records": {
+          "stock": {
+            "wall_seconds": 11.245081953,
+            "evaluations": 120,
+            "independent_score": -77975.96662739849,
+            "score": -77975.96662739846,
+            "model_fit_workers_used": 1
+          },
+          "class": {
+            "wall_seconds": 8.149977292,
+            "evaluations": 120,
+            "independent_score": -77975.9666276583,
+            "score": -77975.96662765829,
+            "model_fit_workers_used": 1
+          },
+          "class4": {
+            "wall_seconds": 2.397709141,
+            "evaluations": 120,
+            "independent_score": -77975.9666276583,
+            "score": -77975.96662765829,
+            "model_fit_workers_used": 4
+          }
+        }
+      },
+      {
+        "job": "133933752",
+        "host": "node-e1ac5",
+        "task": 5,
+        "order": [
+          "class",
+          "class4",
+          "stock"
+        ],
+        "alignment": "98269ff1557d73b732abd1f5db3204ceeb872ed6043104632b145bc8629106d6",
+        "start_tree": "e6d1d68595c48a4079a4c46460d3ad47d93da22d63371985e908596f036a0584",
+        "records": {
+          "class": {
+            "wall_seconds": 7.99678509,
+            "evaluations": 120,
+            "independent_score": -77975.9666276583,
+            "score": -77975.96662765829,
+            "model_fit_workers_used": 1
+          },
+          "class4": {
+            "wall_seconds": 3.936594925,
+            "evaluations": 120,
+            "independent_score": -77975.9666276583,
+            "score": -77975.96662765829,
+            "model_fit_workers_used": 4
+          },
+          "stock": {
+            "wall_seconds": 10.830915032,
+            "evaluations": 120,
+            "independent_score": -77975.96662739849,
+            "score": -77975.96662739846,
+            "model_fit_workers_used": 1
+          }
+        }
+      },
+      {
+        "job": "133933752",
+        "host": "node-08c0c",
+        "task": 6,
+        "order": [
+          "class4",
+          "stock",
+          "class"
+        ],
+        "alignment": "98269ff1557d73b732abd1f5db3204ceeb872ed6043104632b145bc8629106d6",
+        "start_tree": "e6d1d68595c48a4079a4c46460d3ad47d93da22d63371985e908596f036a0584",
+        "records": {
+          "class4": {
+            "wall_seconds": 4.16887514,
+            "evaluations": 120,
+            "independent_score": -77975.9666276583,
+            "score": -77975.96662765829,
+            "model_fit_workers_used": 4
+          },
+          "stock": {
+            "wall_seconds": 11.076145882,
+            "evaluations": 120,
+            "independent_score": -77975.96662739849,
+            "score": -77975.96662739846,
+            "model_fit_workers_used": 1
+          },
+          "class": {
+            "wall_seconds": 8.370381281,
+            "evaluations": 120,
+            "independent_score": -77975.9666276583,
+            "score": -77975.96662765829,
+            "model_fit_workers_used": 1
+          }
+        }
+      }
+    ]
+  },
+  "operator_10000_GTR_LG": [
+    {
+      "dt": "dna",
+      "rep": 0,
+      "order": [
+        "midpoint",
+        "regular"
+      ],
+      "measurements": {
+        "midpoint": {
+          "seconds": 1.1480380001,
+          "rss_bytes": 522305536
+        },
+        "regular": {
+          "seconds": 25.6796884579,
+          "rss_bytes": 1601617920
+        }
+      },
+      "max_abs": 1.862645149230957e-09,
+      "count": 19996
+    },
+    {
+      "dt": "dna",
+      "rep": 1,
+      "order": [
+        "regular",
+        "midpoint"
+      ],
+      "measurements": {
+        "regular": {
+          "seconds": 22.9684593331,
+          "rss_bytes": 1601372160
+        },
+        "midpoint": {
+          "seconds": 1.71646258305,
+          "rss_bytes": 522469376
+        }
+      },
+      "max_abs": 1.862645149230957e-09,
+      "count": 19996
+    },
+    {
+      "dt": "dna",
+      "rep": 2,
+      "order": [
+        "midpoint",
+        "regular"
+      ],
+      "measurements": {
+        "midpoint": {
+          "seconds": 1.47520425008,
+          "rss_bytes": 521437184
+        },
+        "regular": {
+          "seconds": 24.4352194159,
+          "rss_bytes": 1601880064
+        }
+      },
+      "max_abs": 1.862645149230957e-09,
+      "count": 19996
+    },
+    {
+      "dt": "aa",
+      "rep": 0,
+      "order": [
+        "midpoint",
+        "regular"
+      ],
+      "measurements": {
+        "midpoint": {
+          "seconds": 6.76774545899,
+          "rss_bytes": 734625792
+        },
+        "regular": {
+          "seconds": 55.5619261249,
+          "rss_bytes": 2111045632
+        }
+      },
+      "max_abs": 9.313225746154785e-10,
+      "count": 19996
+    },
+    {
+      "dt": "aa",
+      "rep": 1,
+      "order": [
+        "regular",
+        "midpoint"
+      ],
+      "measurements": {
+        "regular": {
+          "seconds": 54.531563167,
+          "rss_bytes": 2110423040
+        },
+        "midpoint": {
+          "seconds": 11.0892735419,
+          "rss_bytes": 734216192
+        }
+      },
+      "max_abs": 9.313225746154785e-10,
+      "count": 19996
+    },
+    {
+      "dt": "aa",
+      "rep": 2,
+      "order": [
+        "midpoint",
+        "regular"
+      ],
+      "measurements": {
+        "midpoint": {
+          "seconds": 10.9958338749,
+          "rss_bytes": 734969856
+        },
+        "regular": {
+          "seconds": 98.6616280419,
+          "rss_bytes": 2111782912
+        }
+      },
+      "max_abs": 9.313225746154785e-10,
+      "count": 19996
+    }
+  ],
+  "simulated_input": {
+    "name": "Asymmetric multicopy R4 topology-recovery control",
+    "species": 1000,
+    "tips": 10000,
+    "tree_seed": 710677,
+    "perturbation_seed": 955824,
+    "cut_size_intervals": [
+      [
+        2,
+        5
+      ],
+      [
+        15,
+        25
+      ],
+      [
+        35,
+        55
+      ]
+    ],
+    "starting_unrooted_rf": 106,
+    "IQ_TREE": "3.1.4",
+    "DendroPy": "5.1.3",
+    "panels": {
+      "dna": {
+        "fit_model": "GTR+R4",
+        "simulation_model": "GTR{1.2,4,.7,.8,3,1}+F{.31,.19,.23,.27}+R4{0.40,0.20,0.32,0.60,0.20,1.75,0.08,4.725}",
+        "simulation_seed": 784301,
+        "sites": 768,
+        "sha256": {
+          "alignment.fa": "d14ffa781c04c60a855e634810eba374f5a49010ba671e688a525dadd7ca4cca",
+          "truth.nwk": "41bd05c75d75f7f8d4cfa7c2630734a91f780011de61137c82b2fb765e73e538",
+          "gene.nwk": "9118281497b18dedee583d85cf432f39857c0c7012866d7f5af51c2d9b09328a",
+          "species.nwk": "85f0bd5c320747926865fa51be0e323b66ef0a035ef7e8575b05142c23faecd5",
+          "mapping.tsv": "1b552933a276afcab5d5a549b9376fdd7b7dc0afa2b9c383dff8d7b0fb2c73e1"
+        }
+      },
+      "aa": {
+        "fit_model": "LG+R4",
+        "simulation_model": "LG+R4{0.40,0.20,0.32,0.60,0.20,1.75,0.08,4.725}",
+        "simulation_seed": 314159,
+        "sites": 256,
+        "sha256": {
+          "alignment.fa": "9da34521ab8a185f8bb24374ead6203af5a35039ccac33df4b15d6494e6389ff",
+          "truth.nwk": "41bd05c75d75f7f8d4cfa7c2630734a91f780011de61137c82b2fb765e73e538",
+          "gene.nwk": "9118281497b18dedee583d85cf432f39857c0c7012866d7f5af51c2d9b09328a",
+          "species.nwk": "85f0bd5c320747926865fa51be0e323b66ef0a035ef7e8575b05142c23faecd5",
+          "mapping.tsv": "1b552933a276afcab5d5a549b9376fdd7b7dc0afa2b9c383dff8d7b0fb2c73e1"
+        }
+      }
+    },
+    "search": {
+      "cpu_seconds": [
+        120,
+        300
+      ],
+      "inference_threads": 1,
+      "reconciliation": "DTL",
+      "root_search": "all",
+      "spr_radius": 0
+    }
+  },
+  "ten_thousand_tips_NNI": [
+    {
+      "sample": "large-check-1",
+      "job": "133932422",
+      "host": "node-e1ac5",
+      "cpus": [
+        4
+      ],
+      "datatype": "dna",
+      "reconciliation": "none",
+      "archive_sha256": "261754dc4a345e316e02d63362ce85f04b8d66fe642f0657e50d75d845bc0178",
+      "runs": [
+        {
+          "arm": "pushed",
+          "code": 6,
+          "wall": 972.8961354331113,
+          "rss_kib": 2151720,
+          "binary": "9556746a17980ead4f221fd216d0114f97ae6cefcad825768e73740e4d3fc1bf",
+          "tree": "2ae89fe855da978c634c5e7f21c953c1263cde8dd3ac97d495e511d2c402569d",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -2734332.771580687,
+            "log_reconciliation": 0,
+            "log_ascertainment_correction": 0,
+            "log_parameter_prior": 0,
+            "objective_value": -2734332.771580687,
+            "objective_kind": "sequence_ml"
+          },
+          "evals": 21983,
+          "proposals": 19996,
+          "stop": "max-rounds",
+          "args": [
+            "runtime/pushed/bin/aioi",
+            "infer",
+            "--alignment",
+            "data/dna/alignment.fa",
+            "--species-tree",
+            "data/species.nwk",
+            "--gene-tree",
+            "data/gene.nwk",
+            "--mapping",
+            "data/mapping.tsv",
+            "--datatype",
+            "dna",
+            "--model",
+            "GTR+R4",
+            "--reconciliation",
+            "none",
+            "--topology-moves",
+            "nni",
+            "--branch-optimization",
+            "off",
+            "--root-search",
+            "fixed",
+            "--root-support",
+            "off",
+            "--sequence-seed",
+            "off",
+            "--threads",
+            "1",
+            "--max-rounds",
+            "1",
+            "--max-evaluations",
+            "1000000",
+            "--max-wall-seconds",
+            "1200",
+            "--profile-timing",
+            "pushed/phases.json",
+            "--prefix",
+            "pushed/fit"
+          ],
+          "model_fingerprint": "f4d86de60c2034c22f5d39c5ce165edf29c85b2a0e6c77c4f764a1d38e7d534d"
+        },
+        {
+          "arm": "large",
+          "code": 6,
+          "wall": 553.4339955928735,
+          "rss_kib": 2496432,
+          "binary": "d95e17cc0745836fc34ad838e026f0992ddf3c9b4f3263ece71c419794fc156c",
+          "tree": "2ae89fe855da978c634c5e7f21c953c1263cde8dd3ac97d495e511d2c402569d",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -2734332.771580687,
+            "log_reconciliation": 0,
+            "log_ascertainment_correction": 0,
+            "log_parameter_prior": 0,
+            "objective_value": -2734332.771580687,
+            "objective_kind": "sequence_ml"
+          },
+          "evals": 21983,
+          "proposals": 19996,
+          "stop": "max-rounds",
+          "args": [
+            "runtime/large/bin/aioi",
+            "infer",
+            "--alignment",
+            "data/dna/alignment.fa",
+            "--species-tree",
+            "data/species.nwk",
+            "--gene-tree",
+            "data/gene.nwk",
+            "--mapping",
+            "data/mapping.tsv",
+            "--datatype",
+            "dna",
+            "--model",
+            "GTR+R4",
+            "--reconciliation",
+            "none",
+            "--topology-moves",
+            "nni",
+            "--branch-optimization",
+            "off",
+            "--root-search",
+            "fixed",
+            "--root-support",
+            "off",
+            "--sequence-seed",
+            "off",
+            "--threads",
+            "1",
+            "--max-rounds",
+            "1",
+            "--max-evaluations",
+            "1000000",
+            "--max-wall-seconds",
+            "1200",
+            "--profile-timing",
+            "large/phases.json",
+            "--prefix",
+            "large/fit"
+          ],
+          "model_fingerprint": "f4d86de60c2034c22f5d39c5ce165edf29c85b2a0e6c77c4f764a1d38e7d534d"
+        }
+      ]
+    },
+    {
+      "sample": "large-check-2",
+      "job": "133932422",
+      "host": "node-e1ac5",
+      "cpus": [
+        5
+      ],
+      "datatype": "dna",
+      "reconciliation": "none",
+      "archive_sha256": "6420917fff6967ad4e68550c71a7d8c39fa7fff4a5a94e3915b9e02aefc5d236",
+      "runs": [
+        {
+          "arm": "large",
+          "code": 6,
+          "wall": 668.4505706382915,
+          "rss_kib": 2496600,
+          "binary": "d95e17cc0745836fc34ad838e026f0992ddf3c9b4f3263ece71c419794fc156c",
+          "tree": "2ae89fe855da978c634c5e7f21c953c1263cde8dd3ac97d495e511d2c402569d",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -2734332.771580687,
+            "log_reconciliation": 0,
+            "log_ascertainment_correction": 0,
+            "log_parameter_prior": 0,
+            "objective_value": -2734332.771580687,
+            "objective_kind": "sequence_ml"
+          },
+          "evals": 21983,
+          "proposals": 19996,
+          "stop": "max-rounds"
+        },
+        {
+          "arm": "pushed",
+          "code": 6,
+          "wall": 889.520614201203,
+          "rss_kib": 2152316,
+          "binary": "9556746a17980ead4f221fd216d0114f97ae6cefcad825768e73740e4d3fc1bf",
+          "tree": "2ae89fe855da978c634c5e7f21c953c1263cde8dd3ac97d495e511d2c402569d",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -2734332.771580687,
+            "log_reconciliation": 0,
+            "log_ascertainment_correction": 0,
+            "log_parameter_prior": 0,
+            "objective_value": -2734332.771580687,
+            "objective_kind": "sequence_ml"
+          },
+          "evals": 21983,
+          "proposals": 19996,
+          "stop": "max-rounds"
+        }
+      ]
+    },
+    {
+      "sample": "large-check-3",
+      "job": "133932422",
+      "host": "node-e1ac5",
+      "cpus": [
+        8
+      ],
+      "datatype": "aa",
+      "reconciliation": "none",
+      "archive_sha256": "bf6216e7da8838505bd0ee5b0a1e4d97c1ce0cf90824e6061d257a659efc2582",
+      "runs": [
+        {
+          "arm": "pushed",
+          "code": 6,
+          "wall": 981.5429132408462,
+          "rss_kib": 3561952,
+          "binary": "9556746a17980ead4f221fd216d0114f97ae6cefcad825768e73740e4d3fc1bf",
+          "tree": "a7652382509d1e3ab139c92e618a1d90c1f2ca07e878e510408756ef40eac5e2",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -1296517.0463723761,
+            "log_reconciliation": 0,
+            "log_ascertainment_correction": 0,
+            "log_parameter_prior": 0,
+            "objective_value": -1296517.0463723761,
+            "objective_kind": "sequence_ml"
+          },
+          "evals": 20677,
+          "proposals": 19996,
+          "stop": "max-rounds"
+        },
+        {
+          "arm": "large",
+          "code": 6,
+          "wall": 787.4493662817404,
+          "rss_kib": 4212532,
+          "binary": "d95e17cc0745836fc34ad838e026f0992ddf3c9b4f3263ece71c419794fc156c",
+          "tree": "a7652382509d1e3ab139c92e618a1d90c1f2ca07e878e510408756ef40eac5e2",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -1296517.0463723761,
+            "log_reconciliation": 0,
+            "log_ascertainment_correction": 0,
+            "log_parameter_prior": 0,
+            "objective_value": -1296517.0463723761,
+            "objective_kind": "sequence_ml"
+          },
+          "evals": 20677,
+          "proposals": 19996,
+          "stop": "max-rounds"
+        }
+      ]
+    },
+    {
+      "sample": "large-check-4",
+      "job": "133932422",
+      "host": "node-e1ac5",
+      "cpus": [
+        9
+      ],
+      "datatype": "aa",
+      "reconciliation": "none",
+      "archive_sha256": "97fd187eda33d65ee02aad254b2a7f8c04dd5bbb07e5f82ad56595f1bc0e9836",
+      "runs": [
+        {
+          "arm": "large",
+          "code": 6,
+          "wall": 804.8539260048419,
+          "rss_kib": 4211476,
+          "binary": "d95e17cc0745836fc34ad838e026f0992ddf3c9b4f3263ece71c419794fc156c",
+          "tree": "a7652382509d1e3ab139c92e618a1d90c1f2ca07e878e510408756ef40eac5e2",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -1296517.0463723761,
+            "log_reconciliation": 0,
+            "log_ascertainment_correction": 0,
+            "log_parameter_prior": 0,
+            "objective_value": -1296517.0463723761,
+            "objective_kind": "sequence_ml"
+          },
+          "evals": 20677,
+          "proposals": 19996,
+          "stop": "max-rounds"
+        },
+        {
+          "arm": "pushed",
+          "code": 6,
+          "wall": 971.5913478843868,
+          "rss_kib": 3562120,
+          "binary": "9556746a17980ead4f221fd216d0114f97ae6cefcad825768e73740e4d3fc1bf",
+          "tree": "a7652382509d1e3ab139c92e618a1d90c1f2ca07e878e510408756ef40eac5e2",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -1296517.0463723761,
+            "log_reconciliation": 0,
+            "log_ascertainment_correction": 0,
+            "log_parameter_prior": 0,
+            "objective_value": -1296517.0463723761,
+            "objective_kind": "sequence_ml"
+          },
+          "evals": 20677,
+          "proposals": 19996,
+          "stop": "max-rounds"
+        }
+      ]
+    },
+    {
+      "sample": "large-check-5",
+      "job": "133932422",
+      "host": "node-09ae2",
+      "cpus": [
+        15
+      ],
+      "datatype": "dna",
+      "reconciliation": "DTL",
+      "archive_sha256": "8243c9d741ebe341ccb01f16072ab56b7afe4448b9f5e0ac6c0a14e19708ecc9",
+      "runs": [
+        {
+          "arm": "pushed",
+          "code": 6,
+          "wall": 1251.4534877273254,
+          "rss_kib": 2357332,
+          "binary": "9556746a17980ead4f221fd216d0114f97ae6cefcad825768e73740e4d3fc1bf",
+          "tree": "2ae89fe855da978c634c5e7f21c953c1263cde8dd3ac97d495e511d2c402569d",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -2734332.771580687,
+            "log_reconciliation": -25903.557620638672,
+            "log_ascertainment_correction": 0.14528590799660904,
+            "log_parameter_prior": 0,
+            "objective_value": -2760236.3292013253,
+            "objective_kind": "joint_tree_ml"
+          },
+          "evals": 7208,
+          "proposals": 5219,
+          "stop": "max-wall-seconds"
+        },
+        {
+          "arm": "large",
+          "code": 6,
+          "wall": 1254.0388230532408,
+          "rss_kib": 2629420,
+          "binary": "d95e17cc0745836fc34ad838e026f0992ddf3c9b4f3263ece71c419794fc156c",
+          "tree": "2ae89fe855da978c634c5e7f21c953c1263cde8dd3ac97d495e511d2c402569d",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -2734332.771580687,
+            "log_reconciliation": -25903.557620638672,
+            "log_ascertainment_correction": 0.14528590799660904,
+            "log_parameter_prior": 0,
+            "objective_value": -2760236.3292013253,
+            "objective_kind": "joint_tree_ml"
+          },
+          "evals": 7781,
+          "proposals": 5792,
+          "stop": "max-wall-seconds"
+        }
+      ]
+    },
+    {
+      "sample": "large-check-6",
+      "job": "133932422",
+      "host": "node-09ae2",
+      "cpus": [
+        35
+      ],
+      "datatype": "aa",
+      "reconciliation": "DTL",
+      "archive_sha256": "7d4558cd7ce20ec227f0edc29d3cb104a4bba321ac504eee9459d5c1426531f7",
+      "runs": [
+        {
+          "arm": "large",
+          "code": 6,
+          "wall": 1252.5182557567023,
+          "rss_kib": 4354800,
+          "binary": "d95e17cc0745836fc34ad838e026f0992ddf3c9b4f3263ece71c419794fc156c",
+          "tree": "b1d0fc1e7a2009d729a1784565733258902c14ba7ec3ce9be2652ad0e34cdb8d",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -1296517.367986483,
+            "log_reconciliation": -25903.556862184287,
+            "log_ascertainment_correction": 0.14528590799660904,
+            "log_parameter_prior": 0,
+            "objective_value": -1322420.9248486673,
+            "objective_kind": "joint_tree_ml"
+          },
+          "evals": 6075,
+          "proposals": 5392,
+          "stop": "max-wall-seconds"
+        },
+        {
+          "arm": "pushed",
+          "code": 6,
+          "wall": 1251.3021038286388,
+          "rss_kib": 3767716,
+          "binary": "9556746a17980ead4f221fd216d0114f97ae6cefcad825768e73740e4d3fc1bf",
+          "tree": "b1d0fc1e7a2009d729a1784565733258902c14ba7ec3ce9be2652ad0e34cdb8d",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -1296517.367986483,
+            "log_reconciliation": -25903.556862184287,
+            "log_ascertainment_correction": 0.14528590799660904,
+            "log_parameter_prior": 0,
+            "objective_value": -1322420.9248486673,
+            "objective_kind": "joint_tree_ml"
+          },
+          "evals": 5969,
+          "proposals": 5286,
+          "stop": "max-wall-seconds"
+        }
+      ]
+    }
+  ],
+  "four_physical_cores_equal_evaluations": [
+    {
+      "sample": "large-search-1",
+      "job": "133933676",
+      "host": "node-0e153",
+      "cpus": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "datatype": "dna",
+      "reconciliation": "DTL",
+      "archive_sha256": "38eb709ad353e37a282be9d3a44ad904f491e5a45469c7019f955e8834ced8f3",
+      "runs": [
+        {
+          "arm": "pushed",
+          "code": 6,
+          "wall": 84.59165863273665,
+          "rss_kib": 1625368,
+          "binary": "9556746a17980ead4f221fd216d0114f97ae6cefcad825768e73740e4d3fc1bf",
+          "tree": "c241ae1fc5ea71ee359f4589c276943052742d85c91664ba9fe9fb6dc252577d",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -2727362.4747480047,
+            "log_reconciliation": -36376.301006367314,
+            "log_ascertainment_correction": 0.16826374227192797,
+            "log_parameter_prior": 0,
+            "objective_value": -2763738.775754372,
+            "objective_kind": "joint_tree_ml"
+          },
+          "evals": 500000,
+          "proposals": 0,
+          "stop": "max-evaluations",
+          "args": [
+            "runtime/pushed/bin/aioi",
+            "infer",
+            "--alignment",
+            "data/dna/alignment.fa",
+            "--species-tree",
+            "data/species.nwk",
+            "--gene-tree",
+            "data/gene.nwk",
+            "--mapping",
+            "data/mapping.tsv",
+            "--datatype",
+            "dna",
+            "--model",
+            "GTR+R4",
+            "--reconciliation",
+            "DTL",
+            "--topology-moves",
+            "spr",
+            "--spr-radius",
+            "0",
+            "--spr-staging",
+            "radius4-then-full",
+            "--root-search",
+            "all",
+            "--root-support",
+            "off",
+            "--sequence-seed",
+            "screened",
+            "--threads",
+            "4",
+            "--max-rounds",
+            "10000",
+            "--max-evaluations",
+            "500000",
+            "--max-wall-seconds",
+            "1200",
+            "--profile-timing",
+            "pushed/phases.json",
+            "--prefix",
+            "pushed/fit"
+          ],
+          "rf_to_truth": 106,
+          "model_fingerprint": "ed8ac8c49b28cb1c0ef43b48bf89964b9969b8d6b810acb13c6896d9e706f939"
+        },
+        {
+          "arm": "cliadaptive",
+          "code": 6,
+          "wall": 374.1059271157719,
+          "rss_kib": 1701676,
+          "binary": "dc840e1580f3ba3f7c4dd5679d6c51fd088543cb0ab7ce7b11d6a8b2a2e3c5ef",
+          "tree": "c56e8a2cd15fdc517b4ab78940ce1eba17f35193a38fbf7fac4579b7bccdb61a",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -2720941.5009588045,
+            "log_reconciliation": -25889.44445109912,
+            "log_ascertainment_correction": 0.14528590799660904,
+            "log_parameter_prior": 0,
+            "objective_value": -2746830.945409904,
+            "objective_kind": "joint_tree_ml"
+          },
+          "evals": 500000,
+          "proposals": 13,
+          "stop": "max-evaluations",
+          "args": [
+            "runtime/cliadaptive/bin/aioi",
+            "infer",
+            "--alignment",
+            "data/dna/alignment.fa",
+            "--species-tree",
+            "data/species.nwk",
+            "--gene-tree",
+            "data/gene.nwk",
+            "--mapping",
+            "data/mapping.tsv",
+            "--datatype",
+            "dna",
+            "--model",
+            "GTR+R4",
+            "--reconciliation",
+            "DTL",
+            "--topology-moves",
+            "spr",
+            "--spr-radius",
+            "0",
+            "--spr-staging",
+            "radius4-adaptive",
+            "--root-search",
+            "all",
+            "--root-support",
+            "off",
+            "--sequence-seed",
+            "screened",
+            "--threads",
+            "4",
+            "--max-rounds",
+            "10000",
+            "--max-evaluations",
+            "500000",
+            "--max-wall-seconds",
+            "1200",
+            "--profile-timing",
+            "cliadaptive/phases.json",
+            "--prefix",
+            "cliadaptive/fit"
+          ],
+          "rf_to_truth": 66,
+          "model_fingerprint": "b60c6a287f4a356358a444a16a91355aef2ed5200b1b1b8b07f913ba989c85dc"
+        }
+      ]
+    },
+    {
+      "sample": "large-search-2",
+      "job": "133933676",
+      "host": "node-e1ac5",
+      "cpus": [
+        100,
+        101,
+        102,
+        103
+      ],
+      "datatype": "dna",
+      "reconciliation": "DTL",
+      "archive_sha256": "50dfe7878fbf45b4dde672b68001652c8beecb76962e6dbdd8c7ab47f111023c",
+      "runs": [
+        {
+          "arm": "cliadaptive",
+          "code": 6,
+          "wall": 370.33741155127063,
+          "rss_kib": 1701876,
+          "binary": "dc840e1580f3ba3f7c4dd5679d6c51fd088543cb0ab7ce7b11d6a8b2a2e3c5ef",
+          "tree": "c56e8a2cd15fdc517b4ab78940ce1eba17f35193a38fbf7fac4579b7bccdb61a",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -2720941.5009588045,
+            "log_reconciliation": -25889.44445109912,
+            "log_ascertainment_correction": 0.14528590799660904,
+            "log_parameter_prior": 0,
+            "objective_value": -2746830.945409904,
+            "objective_kind": "joint_tree_ml"
+          },
+          "evals": 500000,
+          "proposals": 13,
+          "stop": "max-evaluations",
+          "rf_to_truth": 66
+        },
+        {
+          "arm": "pushed",
+          "code": 6,
+          "wall": 90.19251006795093,
+          "rss_kib": 1625736,
+          "binary": "9556746a17980ead4f221fd216d0114f97ae6cefcad825768e73740e4d3fc1bf",
+          "tree": "c241ae1fc5ea71ee359f4589c276943052742d85c91664ba9fe9fb6dc252577d",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -2727362.4747480047,
+            "log_reconciliation": -36376.301006367314,
+            "log_ascertainment_correction": 0.16826374227192797,
+            "log_parameter_prior": 0,
+            "objective_value": -2763738.775754372,
+            "objective_kind": "joint_tree_ml"
+          },
+          "evals": 500000,
+          "proposals": 0,
+          "stop": "max-evaluations",
+          "rf_to_truth": 106
+        }
+      ]
+    },
+    {
+      "sample": "large-search-3",
+      "job": "133933676",
+      "host": "node-09ae2",
+      "cpus": [
+        41,
+        42,
+        43,
+        44
+      ],
+      "datatype": "dna",
+      "reconciliation": "DTL",
+      "archive_sha256": "ecdd8961d9f3ce4aaf74e1f42e9fa09343179b95cbba31ae5da8f1792c6e0def",
+      "runs": [
+        {
+          "arm": "pushed",
+          "code": 6,
+          "wall": 79.92945269402117,
+          "rss_kib": 1625016,
+          "binary": "9556746a17980ead4f221fd216d0114f97ae6cefcad825768e73740e4d3fc1bf",
+          "tree": "c241ae1fc5ea71ee359f4589c276943052742d85c91664ba9fe9fb6dc252577d",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -2727362.4747480047,
+            "log_reconciliation": -36376.301006367314,
+            "log_ascertainment_correction": 0.16826374227192797,
+            "log_parameter_prior": 0,
+            "objective_value": -2763738.775754372,
+            "objective_kind": "joint_tree_ml"
+          },
+          "evals": 500000,
+          "proposals": 0,
+          "stop": "max-evaluations",
+          "rf_to_truth": 106
+        },
+        {
+          "arm": "cliadaptive",
+          "code": 6,
+          "wall": 368.673795345705,
+          "rss_kib": 1701068,
+          "binary": "dc840e1580f3ba3f7c4dd5679d6c51fd088543cb0ab7ce7b11d6a8b2a2e3c5ef",
+          "tree": "c56e8a2cd15fdc517b4ab78940ce1eba17f35193a38fbf7fac4579b7bccdb61a",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -2720941.5009588045,
+            "log_reconciliation": -25889.44445109912,
+            "log_ascertainment_correction": 0.14528590799660904,
+            "log_parameter_prior": 0,
+            "objective_value": -2746830.945409904,
+            "objective_kind": "joint_tree_ml"
+          },
+          "evals": 500000,
+          "proposals": 13,
+          "stop": "max-evaluations",
+          "rf_to_truth": 66
+        }
+      ]
+    },
+    {
+      "sample": "large-search-4",
+      "job": "133933676",
+      "host": "node-08c0c",
+      "cpus": [
+        60,
+        61,
+        62,
+        63
+      ],
+      "datatype": "aa",
+      "reconciliation": "DTL",
+      "archive_sha256": "140b447483b7d22de7aafb4922b42875b91f62b429afbe869ed007e9e3526834",
+      "runs": [
+        {
+          "arm": "pushed",
+          "code": 6,
+          "wall": 96.36675202520564,
+          "rss_kib": 2186432,
+          "binary": "9556746a17980ead4f221fd216d0114f97ae6cefcad825768e73740e4d3fc1bf",
+          "tree": "a2286409722fb14037fd4e56eb9fea190bcd9559764cd37878b1ad3a437990a2",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -1289246.7960301815,
+            "log_reconciliation": -36376.301006367314,
+            "log_ascertainment_correction": 0.16826374227192797,
+            "log_parameter_prior": 0,
+            "objective_value": -1325623.097036549,
+            "objective_kind": "joint_tree_ml"
+          },
+          "evals": 481325,
+          "proposals": 0,
+          "stop": "max-evaluations",
+          "rf_to_truth": 106
+        },
+        {
+          "arm": "cliadaptive",
+          "code": 6,
+          "wall": 606.1004793578759,
+          "rss_kib": 2264736,
+          "binary": "dc840e1580f3ba3f7c4dd5679d6c51fd088543cb0ab7ce7b11d6a8b2a2e3c5ef",
+          "tree": "5bb4bf7206f10b4235a3c1e7fa7abff14376e445b6c84b7f439e4827bed9880f",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -1287695.7270054303,
+            "log_reconciliation": -25889.44445109912,
+            "log_ascertainment_correction": 0.14528590799660904,
+            "log_parameter_prior": 0,
+            "objective_value": -1313585.1714565293,
+            "objective_kind": "joint_tree_ml"
+          },
+          "evals": 481325,
+          "proposals": 8,
+          "stop": "max-evaluations",
+          "rf_to_truth": 66
+        }
+      ]
+    },
+    {
+      "sample": "large-search-5",
+      "job": "133933676",
+      "host": "node-e1ac5",
+      "cpus": [
+        116,
+        117,
+        118,
+        119
+      ],
+      "datatype": "aa",
+      "reconciliation": "DTL",
+      "archive_sha256": "49ea3f7f53359c80a7070e8ae359c28e9f160129052ccd4928fbe9f2528eba53",
+      "runs": [
+        {
+          "arm": "cliadaptive",
+          "code": 6,
+          "wall": 599.7168115819804,
+          "rss_kib": 2264560,
+          "binary": "dc840e1580f3ba3f7c4dd5679d6c51fd088543cb0ab7ce7b11d6a8b2a2e3c5ef",
+          "tree": "5bb4bf7206f10b4235a3c1e7fa7abff14376e445b6c84b7f439e4827bed9880f",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -1287695.7270054303,
+            "log_reconciliation": -25889.44445109912,
+            "log_ascertainment_correction": 0.14528590799660904,
+            "log_parameter_prior": 0,
+            "objective_value": -1313585.1714565293,
+            "objective_kind": "joint_tree_ml"
+          },
+          "evals": 481325,
+          "proposals": 8,
+          "stop": "max-evaluations",
+          "rf_to_truth": 66
+        },
+        {
+          "arm": "pushed",
+          "code": 6,
+          "wall": 94.70141263399273,
+          "rss_kib": 2186484,
+          "binary": "9556746a17980ead4f221fd216d0114f97ae6cefcad825768e73740e4d3fc1bf",
+          "tree": "a2286409722fb14037fd4e56eb9fea190bcd9559764cd37878b1ad3a437990a2",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -1289246.7960301815,
+            "log_reconciliation": -36376.301006367314,
+            "log_ascertainment_correction": 0.16826374227192797,
+            "log_parameter_prior": 0,
+            "objective_value": -1325623.097036549,
+            "objective_kind": "joint_tree_ml"
+          },
+          "evals": 481325,
+          "proposals": 0,
+          "stop": "max-evaluations",
+          "rf_to_truth": 106
+        }
+      ]
+    },
+    {
+      "sample": "large-search-6",
+      "job": "133933676",
+      "host": "node-bc30b",
+      "cpus": [
+        12,
+        13,
+        14,
+        15
+      ],
+      "datatype": "aa",
+      "reconciliation": "DTL",
+      "archive_sha256": "74a3626276add3746baae74a53036a7925bb76c984bd308a2a4527fc6054799e",
+      "runs": [
+        {
+          "arm": "pushed",
+          "code": 6,
+          "wall": 91.86630770610645,
+          "rss_kib": 2186732,
+          "binary": "9556746a17980ead4f221fd216d0114f97ae6cefcad825768e73740e4d3fc1bf",
+          "tree": "a2286409722fb14037fd4e56eb9fea190bcd9559764cd37878b1ad3a437990a2",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -1289246.7960301815,
+            "log_reconciliation": -36376.301006367314,
+            "log_ascertainment_correction": 0.16826374227192797,
+            "log_parameter_prior": 0,
+            "objective_value": -1325623.097036549,
+            "objective_kind": "joint_tree_ml"
+          },
+          "evals": 481325,
+          "proposals": 0,
+          "stop": "max-evaluations",
+          "rf_to_truth": 106
+        },
+        {
+          "arm": "cliadaptive",
+          "code": 6,
+          "wall": 591.537471788004,
+          "rss_kib": 2264488,
+          "binary": "dc840e1580f3ba3f7c4dd5679d6c51fd088543cb0ab7ce7b11d6a8b2a2e3c5ef",
+          "tree": "5bb4bf7206f10b4235a3c1e7fa7abff14376e445b6c84b7f439e4827bed9880f",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -1287695.7270054303,
+            "log_reconciliation": -25889.44445109912,
+            "log_ascertainment_correction": 0.14528590799660904,
+            "log_parameter_prior": 0,
+            "objective_value": -1313585.1714565293,
+            "objective_kind": "joint_tree_ml"
+          },
+          "evals": 481325,
+          "proposals": 8,
+          "stop": "max-evaluations",
+          "rf_to_truth": 66
+        }
+      ]
+    }
+  ],
+  "four_physical_cores_equal_400s_search_clock": [
+    {
+      "sample": "large-wall-1",
+      "job": "133935483",
+      "host": "node-bc30b",
+      "cpus": [
+        44,
+        45,
+        46,
+        47
+      ],
+      "datatype": "dna",
+      "reconciliation": "DTL",
+      "archive_sha256": "39361d76c801fcc66979e82ca68b9ac7e96952ce12630196d64ecba1440bed29",
+      "runs": [
+        {
+          "arm": "pushed",
+          "code": 6,
+          "wall": 416.0744797238149,
+          "rss_kib": 1700892,
+          "binary": "9556746a17980ead4f221fd216d0114f97ae6cefcad825768e73740e4d3fc1bf",
+          "tree": "28de965645c31faad77e7649fab034e3c88a164f6ce56e07291e5efbc257831c",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -2716123.694769519,
+            "log_reconciliation": -25889.44445109912,
+            "log_ascertainment_correction": 0.14528590799660904,
+            "log_parameter_prior": 0,
+            "objective_value": -2742013.139220618,
+            "objective_kind": "joint_tree_ml"
+          },
+          "evals": 1022591,
+          "proposals": 1609,
+          "stop": "max-wall-seconds",
+          "args": [
+            "runtime/pushed/bin/aioi",
+            "infer",
+            "--alignment",
+            "data/dna/alignment.fa",
+            "--species-tree",
+            "data/species.nwk",
+            "--gene-tree",
+            "data/gene.nwk",
+            "--mapping",
+            "data/mapping.tsv",
+            "--datatype",
+            "dna",
+            "--model",
+            "GTR+R4",
+            "--reconciliation",
+            "DTL",
+            "--topology-moves",
+            "spr",
+            "--spr-radius",
+            "0",
+            "--spr-staging",
+            "radius4-then-full",
+            "--root-search",
+            "all",
+            "--root-support",
+            "off",
+            "--sequence-seed",
+            "screened",
+            "--threads",
+            "4",
+            "--max-rounds",
+            "10000",
+            "--max-evaluations",
+            "100000000",
+            "--max-wall-seconds",
+            "400",
+            "--profile-timing",
+            "pushed/phases.json",
+            "--prefix",
+            "pushed/fit"
+          ],
+          "rf_to_truth": 68,
+          "model_fingerprint": "60aa5754c85878522b7843d62cfb5af9811fb7977e46d3611c946665429756f3"
+        },
+        {
+          "arm": "cliadaptive",
+          "code": 6,
+          "wall": 417.6280814097263,
+          "rss_kib": 1701260,
+          "binary": "dc840e1580f3ba3f7c4dd5679d6c51fd088543cb0ab7ce7b11d6a8b2a2e3c5ef",
+          "tree": "0e6c1bc83aa880c1581528e35b06e05d0c94809db6c8d26a93c4738e7b1e5d3a",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -2716294.6646941723,
+            "log_reconciliation": -25889.44445109912,
+            "log_ascertainment_correction": 0.14528590799660904,
+            "log_parameter_prior": 0,
+            "objective_value": -2742184.1091452716,
+            "objective_kind": "joint_tree_ml"
+          },
+          "evals": 636075,
+          "proposals": 4886,
+          "stop": "max-wall-seconds",
+          "args": [
+            "runtime/cliadaptive/bin/aioi",
+            "infer",
+            "--alignment",
+            "data/dna/alignment.fa",
+            "--species-tree",
+            "data/species.nwk",
+            "--gene-tree",
+            "data/gene.nwk",
+            "--mapping",
+            "data/mapping.tsv",
+            "--datatype",
+            "dna",
+            "--model",
+            "GTR+R4",
+            "--reconciliation",
+            "DTL",
+            "--topology-moves",
+            "spr",
+            "--spr-radius",
+            "0",
+            "--spr-staging",
+            "radius4-adaptive",
+            "--root-search",
+            "all",
+            "--root-support",
+            "off",
+            "--sequence-seed",
+            "screened",
+            "--threads",
+            "4",
+            "--max-rounds",
+            "10000",
+            "--max-evaluations",
+            "100000000",
+            "--max-wall-seconds",
+            "400",
+            "--profile-timing",
+            "cliadaptive/phases.json",
+            "--prefix",
+            "cliadaptive/fit"
+          ],
+          "rf_to_truth": 68,
+          "model_fingerprint": "b60c6a287f4a356358a444a16a91355aef2ed5200b1b1b8b07f913ba989c85dc"
+        }
+      ]
+    },
+    {
+      "sample": "large-wall-2",
+      "job": "133935483",
+      "host": "node-2fdb1",
+      "cpus": [
+        43,
+        44,
+        45,
+        46
+      ],
+      "datatype": "dna",
+      "reconciliation": "DTL",
+      "archive_sha256": "0e4bb45a380aaf2c540f012bc18b5523646d37f16e0ac847b24219e323dc1e3a",
+      "runs": [
+        {
+          "arm": "cliadaptive",
+          "code": 6,
+          "wall": 420.5189108517952,
+          "rss_kib": 1701048,
+          "binary": "dc840e1580f3ba3f7c4dd5679d6c51fd088543cb0ab7ce7b11d6a8b2a2e3c5ef",
+          "tree": "0e6c1bc83aa880c1581528e35b06e05d0c94809db6c8d26a93c4738e7b1e5d3a",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -2716294.6646941723,
+            "log_reconciliation": -25889.44445109912,
+            "log_ascertainment_correction": 0.14528590799660904,
+            "log_parameter_prior": 0,
+            "objective_value": -2742184.1091452716,
+            "objective_kind": "joint_tree_ml"
+          },
+          "evals": 636064,
+          "proposals": 4875,
+          "stop": "max-wall-seconds",
+          "rf_to_truth": 68
+        },
+        {
+          "arm": "pushed",
+          "code": 6,
+          "wall": 415.69592781737447,
+          "rss_kib": 1701824,
+          "binary": "9556746a17980ead4f221fd216d0114f97ae6cefcad825768e73740e4d3fc1bf",
+          "tree": "28de965645c31faad77e7649fab034e3c88a164f6ce56e07291e5efbc257831c",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -2716123.694769519,
+            "log_reconciliation": -25889.44445109912,
+            "log_ascertainment_correction": 0.14528590799660904,
+            "log_parameter_prior": 0,
+            "objective_value": -2742013.139220618,
+            "objective_kind": "joint_tree_ml"
+          },
+          "evals": 1023483,
+          "proposals": 2501,
+          "stop": "max-wall-seconds",
+          "rf_to_truth": 68
+        }
+      ]
+    },
+    {
+      "sample": "large-wall-3",
+      "job": "133935483",
+      "host": "node-e1ac5",
+      "cpus": [
+        27,
+        28,
+        29,
+        30
+      ],
+      "datatype": "dna",
+      "reconciliation": "DTL",
+      "archive_sha256": "7e6ea654e9d48e7e7011eabf9200e68300db233647a2b2594feb8ac540499dac",
+      "runs": [
+        {
+          "arm": "pushed",
+          "code": 6,
+          "wall": 416.0357627081685,
+          "rss_kib": 1701008,
+          "binary": "9556746a17980ead4f221fd216d0114f97ae6cefcad825768e73740e4d3fc1bf",
+          "tree": "28de965645c31faad77e7649fab034e3c88a164f6ce56e07291e5efbc257831c",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -2716123.694769519,
+            "log_reconciliation": -25889.44445109912,
+            "log_ascertainment_correction": 0.14528590799660904,
+            "log_parameter_prior": 0,
+            "objective_value": -2742013.139220618,
+            "objective_kind": "joint_tree_ml"
+          },
+          "evals": 1022724,
+          "proposals": 1742,
+          "stop": "max-wall-seconds",
+          "rf_to_truth": 68
+        },
+        {
+          "arm": "cliadaptive",
+          "code": 6,
+          "wall": 425.95799197116867,
+          "rss_kib": 1702104,
+          "binary": "dc840e1580f3ba3f7c4dd5679d6c51fd088543cb0ab7ce7b11d6a8b2a2e3c5ef",
+          "tree": "0e6c1bc83aa880c1581528e35b06e05d0c94809db6c8d26a93c4738e7b1e5d3a",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -2716294.6646941723,
+            "log_reconciliation": -25889.44445109912,
+            "log_ascertainment_correction": 0.14528590799660904,
+            "log_parameter_prior": 0,
+            "objective_value": -2742184.1091452716,
+            "objective_kind": "joint_tree_ml"
+          },
+          "evals": 636072,
+          "proposals": 4883,
+          "stop": "max-wall-seconds",
+          "rf_to_truth": 68
+        }
+      ]
+    },
+    {
+      "sample": "large-wall-4",
+      "job": "133935483",
+      "host": "node-09ae2",
+      "cpus": [
+        36,
+        37,
+        38,
+        39
+      ],
+      "datatype": "aa",
+      "reconciliation": "DTL",
+      "archive_sha256": "54ca15a24e6feadec514c7a67a8cd69f2c21c5e8612a76c3fec862b852ad8034",
+      "runs": [
+        {
+          "arm": "pushed",
+          "code": 6,
+          "wall": 419.27683380106464,
+          "rss_kib": 2264688,
+          "binary": "9556746a17980ead4f221fd216d0114f97ae6cefcad825768e73740e4d3fc1bf",
+          "tree": "e927110916c5ad2a45ed77a4cd0aed772fd4df4fc7458efd18ba12c32376373f",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -1285638.42366768,
+            "log_reconciliation": -25889.44445109912,
+            "log_ascertainment_correction": 0.14528590799660904,
+            "log_parameter_prior": 0,
+            "objective_value": -1311527.868118779,
+            "objective_kind": "joint_tree_ml"
+          },
+          "evals": 482298,
+          "proposals": 9,
+          "stop": "max-wall-seconds",
+          "rf_to_truth": 66
+        },
+        {
+          "arm": "cliadaptive",
+          "code": 6,
+          "wall": 419.13126871502027,
+          "rss_kib": 2264608,
+          "binary": "dc840e1580f3ba3f7c4dd5679d6c51fd088543cb0ab7ce7b11d6a8b2a2e3c5ef",
+          "tree": "281c1abc95efe661256a834acc77c38ac7c0745b1f6e23a6a389d0ed00a4246a",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -1288968.2692855638,
+            "log_reconciliation": -25889.44445109912,
+            "log_ascertainment_correction": 0.14528590799660904,
+            "log_parameter_prior": 0,
+            "objective_value": -1314857.7137366629,
+            "objective_kind": "joint_tree_ml"
+          },
+          "evals": 275205,
+          "proposals": 8,
+          "stop": "max-wall-seconds",
+          "rf_to_truth": 66
+        }
+      ]
+    },
+    {
+      "sample": "large-wall-5",
+      "job": "133935483",
+      "host": "node-e1ac5",
+      "cpus": [
+        43,
+        44,
+        45,
+        46
+      ],
+      "datatype": "aa",
+      "reconciliation": "DTL",
+      "archive_sha256": "834484b9507db59f69522350fb12876c896a03b01c33333c18c8a5a0419a75cb",
+      "runs": [
+        {
+          "arm": "cliadaptive",
+          "code": 6,
+          "wall": 421.0731631121598,
+          "rss_kib": 2264620,
+          "binary": "dc840e1580f3ba3f7c4dd5679d6c51fd088543cb0ab7ce7b11d6a8b2a2e3c5ef",
+          "tree": "281c1abc95efe661256a834acc77c38ac7c0745b1f6e23a6a389d0ed00a4246a",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -1288968.2692855638,
+            "log_reconciliation": -25889.44445109912,
+            "log_ascertainment_correction": 0.14528590799660904,
+            "log_parameter_prior": 0,
+            "objective_value": -1314857.7137366629,
+            "objective_kind": "joint_tree_ml"
+          },
+          "evals": 275207,
+          "proposals": 8,
+          "stop": "max-wall-seconds",
+          "rf_to_truth": 66
+        },
+        {
+          "arm": "pushed",
+          "code": 6,
+          "wall": 420.5419869720936,
+          "rss_kib": 2264592,
+          "binary": "9556746a17980ead4f221fd216d0114f97ae6cefcad825768e73740e4d3fc1bf",
+          "tree": "e927110916c5ad2a45ed77a4cd0aed772fd4df4fc7458efd18ba12c32376373f",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -1285638.416104819,
+            "log_reconciliation": -25889.44445109912,
+            "log_ascertainment_correction": 0.14528590799660904,
+            "log_parameter_prior": 0,
+            "objective_value": -1311527.860555918,
+            "objective_kind": "joint_tree_ml"
+          },
+          "evals": 482305,
+          "proposals": 9,
+          "stop": "max-wall-seconds",
+          "rf_to_truth": 66
+        }
+      ]
+    },
+    {
+      "sample": "large-wall-6",
+      "job": "133935483",
+      "host": "node-0e153",
+      "cpus": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "datatype": "aa",
+      "reconciliation": "DTL",
+      "archive_sha256": "e86349a45b246b74d86b29ef8fbc207e69dc676a3e3f3665c85027ca57f8d589",
+      "runs": [
+        {
+          "arm": "pushed",
+          "code": 6,
+          "wall": 426.4044987768866,
+          "rss_kib": 2265804,
+          "binary": "9556746a17980ead4f221fd216d0114f97ae6cefcad825768e73740e4d3fc1bf",
+          "tree": "e927110916c5ad2a45ed77a4cd0aed772fd4df4fc7458efd18ba12c32376373f",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -1285638.42366768,
+            "log_reconciliation": -25889.44445109912,
+            "log_ascertainment_correction": 0.14528590799660904,
+            "log_parameter_prior": 0,
+            "objective_value": -1311527.868118779,
+            "objective_kind": "joint_tree_ml"
+          },
+          "evals": 482297,
+          "proposals": 9,
+          "stop": "max-wall-seconds",
+          "rf_to_truth": 66
+        },
+        {
+          "arm": "cliadaptive",
+          "code": 6,
+          "wall": 420.0381275280379,
+          "rss_kib": 2264596,
+          "binary": "dc840e1580f3ba3f7c4dd5679d6c51fd088543cb0ab7ce7b11d6a8b2a2e3c5ef",
+          "tree": "281c1abc95efe661256a834acc77c38ac7c0745b1f6e23a6a389d0ed00a4246a",
+          "scores": {
+            "feasible": true,
+            "log_sequence": -1288968.2692950785,
+            "log_reconciliation": -25889.44445109912,
+            "log_ascertainment_correction": 0.14528590799660904,
+            "log_parameter_prior": 0,
+            "objective_value": -1314857.7137461775,
+            "objective_kind": "joint_tree_ml"
+          },
+          "evals": 275200,
+          "proposals": 8,
+          "stop": "max-wall-seconds",
+          "rf_to_truth": 66
+        }
+      ]
+    }
+  ],
+  "notes": "NNI check is one round with branches held fixed. Only the no-reconciliation cases finished the full neighborhood. DTL inference includes branch and model fitting. RF is unnormalized unrooted split distance to simulation truth; start RF=106. Code 6 is a partial result, including the max-rounds endpoint. Search wall ceilings exclude final output verification. The 120-evaluation fitting experiment is a fixed-work phase and is incomplete by design."
+}

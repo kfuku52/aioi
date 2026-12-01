@@ -569,9 +569,10 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         };
         const auto& substitution=seq.current_substitution();
         const auto taxa=seq.compressed_patterns().taxa.size();
-        const bool midpoint_eligible=fit_free_rate && (substitution.states==4||substitution.states==20) && substitution.rates.size()==4 &&
-            taxa>=500 && taxa<1000 && !MemoryBudget::current() && seq.site_block_patterns()==seq.pattern_count() &&
+        const bool nni_scoring_eligible=fit_free_rate && (substitution.states==4||substitution.states==20) && substitution.rates.size()==4 &&
+            taxa>=500 && taxa<=10'000 && !MemoryBudget::current() && seq.site_block_patterns()==seq.pattern_count() &&
             std::all_of(current.nodes.begin(),current.nodes.end(),[](const auto& node){return node.leaf()||node.children.size()==2;});
+        const bool midpoint_eligible=nni_scoring_eligible&&taxa<1000;
         auto evaluate_placement=[&](const CandidateTreeView& candidate,JointScore& score,const double* sequence_score) {
             if(sequence_score&&!std::isfinite(*sequence_score)) sequence_score=nullptr;
             if(!evaluate(candidate.tree(),score,nullptr,&candidate,sequence_score)) return false;
@@ -587,10 +588,10 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             ProgressPhase progress_phase("nni_scan");
             if(!options.stream_nni) return scan(nni_neighbors(current),"nni");
             NniCandidates candidates(current);
-            const auto count=(ProgressWork::enabled()||midpoint_eligible)?candidates.size():std::nullopt;
+            const auto count=(ProgressWork::enabled()||nni_scoring_eligible)?candidates.size():std::nullopt;
             ProgressWork work("candidate",count);
             std::optional<std::vector<std::array<double,2>>> scores;
-            if(midpoint_eligible&&count&&options.max_evaluations-result.evaluations>=*count) {
+            if(nni_scoring_eligible&&count&&options.max_evaluations-result.evaluations>=*count) {
                 scores=detail::nni_sequence_likelihoods(current,seq.compressed_patterns(),substitution);
                 if(!scores) {stop_cpu();return false;}
             }

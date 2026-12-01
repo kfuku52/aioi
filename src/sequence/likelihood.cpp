@@ -762,6 +762,7 @@ struct SequenceLikelihood::Impl {
     std::vector<double> transition_buffer;
     unsigned model_fit_workers = 1;
     unsigned model_fit_workers_used = 1;
+    bool allow_medium_model_fit_classes=false,model_fit_classes_used=false;
     // Both pruning workspaces request the same matrix at the same effective
     // length. The cache also survives category changes under the same Q.
     static constexpr std::size_t transition_slots=64;
@@ -1712,7 +1713,8 @@ struct SequenceLikelihood::FixedModelFit::Workspace {
 SequenceLikelihood::FixedModelFit::FixedModelFit(SequenceLikelihood& owner, const Tree& tree, const Model& model)
     : owner_(owner), tree_(tree), use_classes_(false) {
     const auto& kernel = *owner.impl_;
-    use_classes_ = compact_model_fit_supported && kernel.shared_root && !kernel.block_patterns && !MemoryBudget::current() && !tree.unrooted &&
+    const bool eligible_backend=kernel.shared_root||(kernel.allow_medium_model_fit_classes&&kernel.beagle_subtree_scales);
+    use_classes_ = compact_model_fit_supported && eligible_backend && !kernel.block_patterns && !MemoryBudget::current() && !tree.unrooted &&
                    model.asrv == "free-rate" && model.categories == 4 && !model.invariant &&
                    ((model.base == "GTR" && kernel.substitution.states == 4) ||
                     (model.base == "LG" && kernel.substitution.states == 20)) &&
@@ -1728,11 +1730,15 @@ double SequenceLikelihood::FixedModelFit::evaluate() {
     TimingScope timing(TimingPhase::sequence_evaluate);
     auto& kernel = *owner_.impl_;
     Impl::FailureGuard recovery{kernel};
-    if (!workspace_) workspace_ = std::make_unique<Workspace>(tree_, kernel,
-        short_pattern_classes_supported && kernel.taxa.size() >= 8192 && !tree_.nodes[tree_.root].leaf()
-            ? kernel.model_fit_workers : 1u);
+    if (!workspace_) {
+        const bool parallel=kernel.beagle_subtree_scales||(short_pattern_classes_supported&&kernel.taxa.size()>=8192);
+        workspace_ = std::make_unique<Workspace>(tree_,kernel,parallel&&!tree_.nodes[tree_.root].leaf()?kernel.model_fit_workers:1u);
+    }
+    kernel.model_fit_classes_used=true;
     return kernel.substitution.states == 4 ? workspace_->score<4>(tree_, kernel) : workspace_->score<20>(tree_, kernel);
 }
+void SequenceLikelihood::enable_model_fit_pattern_classes() {impl_->allow_medium_model_fit_classes=true;}
+bool SequenceLikelihood::model_fit_pattern_classes_used() const {return impl_->model_fit_classes_used;}
 void SequenceLikelihood::set_model_fit_workers(unsigned workers) {
     impl_->model_fit_workers = std::clamp(workers, 1u, 4u);
 }

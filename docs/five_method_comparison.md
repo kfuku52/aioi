@@ -1,3 +1,15 @@
+## December 2 — Pattern sharing during model fitting and large NNI scans
+
+The 112 registered inputs completed for every method. All 560 trees, objectives and accuracy records matched the December 2 delivery. Missing, failed, partial and timed-out counts were zero. The 224 one-worker GeneRax timings reuse verified execution keys from December 2. All 336 Aioi fits ran on the new macOS arm64 binary, with concurrent local validation, a 60-second wall ceiling and a 500,000-evaluation cap. [Protocol and independent verification](validation/free-rate-pattern-classes-20261202.json)
+
+| Method | Complete | Normalized RF | Family-mean wall seconds |
+|---|---:|---:|---:|
+| GeneRax DL | 112/112 | 0.1300 | 0.179 |
+| GeneRax DTL | 112/112 | 0.0981 | 0.186 |
+| aioi DL | 112/112 | 0.1336 | 0.354 |
+| aioi DTL | 112/112 | 0.1046 | 0.294 |
+| aioi DTLX | 112/112 | 0.0866 | 0.755 |
+
 ## December 2 — SPR workers and adaptive fitting
 
 All five methods completed 112/112 inputs with zero missing, failed, partial or timed-out rows. The 560 objectives, trees and accuracy records matched the pushed build. The 224 GeneRax rows reuse exact execution keys measured on December 2, and all 336 Aioi rows were fresh. The one-worker regression used a 60-second wall ceiling and a 500,000-evaluation cap for Aioi, with concurrent validation on the host. [Per-method records and 1,120 independent RF checks](validation/free-rate-spr-workers-20261202.json)

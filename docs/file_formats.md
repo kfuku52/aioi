@@ -92,8 +92,9 @@ log units. If it also fails to find a better SPR, aioi scans at the requested
 radius with no directional filter. Use radius 0 or at least 4 with staging.
 The default is `off`. The run report records `search.spr_staging_enabled`.
 
-With 500–999 tips, eligible four-category FreeRate ML scans share sequence
-likelihoods for both NNI exchanges and across SPR grafts at radii 2, 4 and
+With 500–10,000 tips, eligible four-category FreeRate ML scans share sequence
+likelihoods for both NNI exchanges at each internal edge. With 500–999 tips
+the search also shares likelihoods across SPR grafts at radii 2, 4 and
 unrestricted. Likelihoods use the current branch lengths and rate model.
 The ordinary scorer verifies contenders near the incumbent, and the search
 still evaluates the reconciliation for each tested rearrangement. Site-blocked
@@ -122,6 +123,10 @@ sweeps, and tests the union of the best eight joint, three sequence and
 three reconciliation candidates before an ordinary unrestricted stop. The
 continuous-gain tolerance is 0.03 log units. As in other modes, reaching a
 time or evaluation limit returns a partial result with its stop reason.
+For eligible GTR+R4 and LG+R4 fits on 500–999 tips, this mode groups identical
+subtree patterns while trying model parameters on fixed branches. It can
+divide four rate categories across the requested threads. The run records
+actual use in `runtime.model_fit_pattern_classes` and `runtime.model_fit_workers`.
 
 `--spr-batching on` groups improving SPR proposals when the cut-to-graft
 paths and their immediate neighborhoods are disjoint. It tries at most eight
