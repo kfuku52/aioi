@@ -1,3 +1,15 @@
+## December 2 — eight-worker large-tree model fit
+
+The selected binary reproduced all 560 previous trees, objectives and accuracy records on the one-worker default suite. Across 112 inputs from 20 families, 336 Aioi runs were fresh and 224 GeneRax runs reused inventory-verified December 2 macOS results. The 60-second wall ceiling and 500,000-evaluation Aioi ceiling yielded zero missing, failed, partial or timed-out results. All 1,120 independently computed RF values matched. These family-mean wall times were recorded during concurrent local validation. [Eight-core fixed-work comparisons and input details](validation/large-freerate-workers-20261202.md)
+
+| Method | Complete | Normalized RF | Family-mean wall seconds |
+| --- | ---: | ---: | ---: |
+| GeneRax DL | 112/112 | 0.1300 | 0.279 |
+| GeneRax DTL | 112/112 | 0.0981 | 0.305 |
+| aioi DL | 112/112 | 0.1336 | 0.264 |
+| aioi DTL | 112/112 | 0.1046 | 0.245 |
+| aioi DTLX | 112/112 | 0.0866 | 0.614 |
+
 ## December 2 — grouped protein DTL grafts and ordered DNA scoring
 
 On the selected executable, all 336 one-worker Aioi runs reproduced their previous rooted trees, objectives and accuracy records. All 224 GeneRax runs reused exact, inventory-verified December 2 macOS results. The 112 inputs came from 20 families. Each method had a 60-second wall ceiling and Aioi had a 500,000-evaluation ceiling. All 1,120 independent RF checks passed. Missing, partial, failed and timed-out counts were zero. Times below were recorded during concurrent local validation. [Eight-core empirical results and verification records](validation/grouped-protein-dtl-20261202.md)

@@ -1,12 +1,16 @@
+## December 2 — eight-worker FreeRate model fitting on 10,000 tips
+
+At the same evaluation ceilings and on the same eight physical cores, splitting the model fit across eight workers reduced full-search wall time by a median 1.16–1.17× on simulated GTR+R4 and 1.08–1.11× on simulated LG+R4. Kew locus 4471 gave 1.025× for GTR+R4 and 0.970× for LG+R4. All 18 paired comparisons reproduced the tree with branch lengths, fitted model, likelihood, trace and evaluation count. Each run stopped at its evaluation ceiling. The selected code passed 108 reference, 84 sanitizer and 75 Linux tests. [Search work, 400-second controls and comparison evidence](validation/large-freerate-workers-20261202.md)
+
 ## December 2 — deterministic DNA scoring and grouped protein SPR
 
 On 502-tip GTR+R4/DTL, paired DNA site scoring and balanced unrestricted cuts reduced median time from 192.10 to 178.06 seconds with identical work and output. On 502-tip LG+R4/DTL, sharing rooted DTL values across grouped SPR attachments reduced median time from 844.87 to 497.99 seconds against 1,034.85 seconds for GeneRax. Two further 505- and 508-copy protein orthogroups improved by 1.36× and 1.27× with the same final trees and objectives. All 3,953,704 empirical attachment scores agreed with ordinary DTL within 3.64 × 10⁻¹². The grouped protein build passed 108 reference, 84 sanitizer and 75 Linux tests. [Complete matched measurements and single-move scope](validation/grouped-protein-dtl-20261202.md)
 
-## December 2 — DNA branch profiles and SPR midpoint scoring
-
 ## December 2 — medium-tree branch and SPR memory
 
 On the 502-tip GTR+R4/DTL search at eight physical cores, the depth-indexed outside profiles, compact tip observations and unrestricted SPR worker expansion reduced median peak RSS from 1,000 to 569 MiB and median process wall time from 216.65 to 188.18 s in four matched allocations. All 5,010,096 evaluations, 26 search rounds and final scores agreed. On the LG+R4 fixed-work control, median RSS fell from 1,289 to 658 MiB at equivalent wall time. The selected source passed 108 reference, 84 sanitizer and 75 Linux tests, and reproduced all 560 default-suite outputs. [Measurements and scope](validation/medium-freerate-memory-20261202.md)
+
+## December 2 — DNA branch profiles and SPR midpoint scoring
 
 On the 502-tip OG0000042 DNA alignment, six unrestricted GTR+R4/DTL searches at eight physical cores matched the preceding Aioi tree, lengths, full trace and score. Median wall times were 373.4 s for the parent, 215.4 s for the selected version and 251.2 s for GeneRax. The selected version defers unused ancestor partials in medium-tree branch sweeps and shares more work across DNA SPR cuts. The AVX midpoint kernel produced bit-identical scores for all 1,981,452 placements across two empirical trees. All 108 macOS reference, 84 sanitizer and 75 Linux native tests passed. The common-score advantages over GeneRax were 9.16 fixed-DTL and 0.95 GeneRax-EVAL joint log units. [Paired times, score-stream checks and controls](validation/dna-edge-scoring-og502-20261202.md)
 
