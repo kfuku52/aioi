@@ -27,4 +27,4 @@ Five size-boundary fixtures reproduced all 27 proposal scores per fixture. The f
 
 The table compares the frozen parent and candidate executables before integration. After applying the cache change to the updated parent, the resulting production executable reproduced both family C endpoints in the table, including the fitted models and search traces. The nine candidate streams above compare that integration directly against its immediate parent. At 00:29 JST on 3 December, all 24 registered Shirokane fixed-ceiling arms and all four five-hour candidate/control arms were awaiting allocation. The attached records preserve the two distinct execution budgets and pending denominators.
 
-The integrated build also passed 75 native Linux tests. Its standing five-method comparison verified 560 outputs, including 336 fresh Aioi fits. [Five-method readout](../five_method_comparison.md)
+The integrated build also passed all 84 Release ASan/UBSan tests on macOS and all 75 native Linux tests. Its standing five-method comparison verified 560 outputs, including 336 fresh Aioi fits. [Five-method readout](../five_method_comparison.md)
