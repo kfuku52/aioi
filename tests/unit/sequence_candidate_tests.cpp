@@ -131,9 +131,35 @@ void check_midpoint_scores(bool protein) {
         } while(moves.next());
     }
 }
+void check_medium_dna_workers() {
+    constexpr std::size_t tips=500;
+    const auto tree=aioi::parse_newick(balanced(0,tips)+";",false);
+    const auto model=aioi::make_substitution(aioi::parse_model("GTR+R4",aioi::Datatype::dna),aioi::Datatype::dna);
+    const auto data=alignment(tips,false);
+    aioi::SequenceLikelihood reference(data,model,false);
+    const auto& patterns=reference.compressed_patterns();
+    for(std::size_t radius:{0,2}) {
+        aioi::detail::SprSequenceLikelihood serial(tree,patterns,model,radius,1);
+        aioi::detail::SprSequenceLikelihood parallel(tree,patterns,model,radius,8);
+        aioi::SprCandidates candidates(tree,radius);
+        for(unsigned sample=0;sample<24;++sample) {
+            expect(candidates.next(),"Missing medium-tree SPR placement");
+            const auto move=candidates.move();
+            const auto remaining=8*tree.nodes.size();
+            const auto one=serial.score(move.pruned,move.target,remaining);
+            const auto many=parallel.score(move.pruned,move.target,remaining);
+            expect(one.has_value() && many.has_value(),"Medium-tree SPR score missing");
+            exact(*one,*many);
+            close(*many,reference.evaluate(candidates.tree()));
+        }
+        expect(parallel.workers_used()==(radius?4u:8u),"Unexpected medium-DNA SPR worker limit");
+    }
+}
+
 }
 int main() {try {
     check_midpoint_scores(false);check_midpoint_scores(true);
+    check_medium_dna_workers();
     std::mt19937 rng(2026102501);
     for(const std::string model:{"JC","GTR+G4+I","LG+G4+I"}) {
         const bool aa=model[0]=='L';const auto type=aa?aioi::Datatype::aa:aioi::Datatype::dna;

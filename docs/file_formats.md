@@ -102,7 +102,8 @@ the ordinary scorer. Likelihoods use the current branch lengths and rate model.
 The ordinary scorer verifies contenders near the incumbent, and the search
 still evaluates the reconciliation for each tested rearrangement. Site-blocked
 and explicitly memory-limited analyses retain the streaming scorer.
-With `--threads N`, eligible SPR scans can score up to four cuts concurrently.
+With `--threads N`, unrestricted DNA SPR scans on 500–999 tips can score up to
+eight cuts concurrently. Other eligible SPR scans can score up to four.
 `runtime.spr_scoring_workers` records the largest number actually used.
 The evaluation budget counts each candidate once across all workers.
 

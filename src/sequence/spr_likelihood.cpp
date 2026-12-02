@@ -309,7 +309,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         radius(maximum_radius),tree(t),patterns(p),model(s),order(postorder(t)),position(t.nodes.size()),taxon(t.nodes.size()),outside_offset(t.nodes.size()),
         edge(t.nodes.size()),inside(t.nodes.size()*block),full(inside.size()),
         half(inside.size()),
-        requested_workers(std::clamp(threads,1u,4u)) {
+        requested_workers(std::clamp(threads,1u,States==4 && !maximum_radius && p.taxa.size()>=500 && p.taxa.size()<1000?8u:4u)) {
         if(s.states!=States||s.rates.size()!=4||s.weights.size()!=4)
             invalid("SPR midpoint scoring requires four rate categories");
         std::vector<std::size_t> depth(t.nodes.size());
@@ -521,7 +521,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             }
             // A worker exclusively owns its cuts and scratch. Each candidate's
             // sites are accumulated in the same order for every worker count.
-            std::array<std::exception_ptr,4> errors{};
+            std::array<std::exception_ptr,8> errors{};
             auto run=[&](std::size_t worker) {
                 try {
                     for(std::size_t i=worker;i<cuts.size();i+=count)
