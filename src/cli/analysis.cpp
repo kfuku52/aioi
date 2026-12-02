@@ -1,3 +1,5 @@
+#include "aioi/detail/streamed_output.hpp"
+#include "root_topology_text.hpp"
 #include "aioi/output.hpp"
 #include "aioi/detail/verification_workers.hpp"
 #include <bit>
@@ -33,7 +35,30 @@ namespace aioi {
 namespace {
 std::string number(double x) {if(!std::isfinite(x)) return "null";std::ostringstream out;out<<std::setprecision(17)<<x;return out.str();}
 std::string array(const std::vector<double>& a) {std::string out="[";for(std::size_t i=0;i<a.size();++i) {if(i) out+=",";out+=number(a[i]);}return out+"]";}
-std::string conditional_roots(const Tree& tree,const ReconciliationBackend& dtl,double eta,bool mad_rooting,
+struct RootSupportReport {
+    struct Row {
+        std::pair<NodeId, NodeId> edge;
+        std::string fields;
+    };
+    std::string header = "null";
+    std::vector<Row> rows;
+    std::optional<detail::RootTopologyText> topology;
+
+    void write(std::ostream& output) {
+        output << header;
+        if (rows.empty()) return;
+        bool first = true;
+        for (const auto& row : rows) {
+            if (!first) output << ',';
+            first = false;
+            output << "{\"gene_tree_newick\":";
+            if (topology) output << topology->render(row.edge.first, row.edge.second);
+            output << row.fields;
+        }
+        output << "]}";
+    }
+};
+RootSupportReport conditional_roots(const Tree& tree,const ReconciliationBackend& dtl,double eta,bool mad_rooting,
                               bool emit_diagnostics,LossRootWeights* loss_weights,
                               const std::string& evidence,const detail::EdgeLogLikelihoods* seq,unsigned root_cycles,
                               const std::string& root_model,const detail::DirectionalFits& fits,bool dense_constant) {
@@ -59,7 +84,12 @@ std::string conditional_roots(const Tree& tree,const ReconciliationBackend& dtl,
     }
     double feasible_peak=-std::numeric_limits<double>::infinity();
     double peak=-std::numeric_limits<double>::infinity();
+    const auto& chosen=tree.nodes[tree.root].children;
+    std::optional<std::size_t> chosen_index;
     while(roots.next()) {
+        const auto& ends=roots.tree().nodes[roots.tree().root].children;
+        if(ends==chosen || (ends.size()==2 && chosen.size()==2 && ends[0]==chosen[1] && ends[1]==chosen[0]))
+            chosen_index=likelihoods.size();
         const double ll=independent ? independent->at(likelihoods.size()) : dtl.evaluate(roots.tree(),eta).log_likelihood;
         likelihoods.push_back(ll);
         const double prior=mad_weights ? mad_weights->log_weight(roots.tree()) : 0.;
@@ -73,10 +103,9 @@ std::string conditional_roots(const Tree& tree,const ReconciliationBackend& dtl,
         if(std::isfinite(ll)) feasible_peak=std::max(feasible_peak,logits.back());
         peak=std::max(peak,logits.back());
     }
-    if(!std::isfinite(peak)) return "null";
+    if(!std::isfinite(peak))return {};
     // RootCandidates preserves the endpoints of each unrooted edge. The
     // input validator guarantees unique tip labels, so each edge is one split.
-    const auto& chosen=tree.nodes[tree.root].children;
     double total=0;for(double ll:logits) total+=std::exp(ll-peak);
     double event_peak=0,event_total=0;
     if(report_only) {
@@ -89,34 +118,14 @@ std::string conditional_roots(const Tree& tree,const ReconciliationBackend& dtl,
         for(std::size_t k=0;k<logits.size();++k)
             if(std::isfinite(likelihoods[k])) feasible_total+=std::exp(logits[k]-feasible_peak);
     }
-    double entropy=0,chosen_weight=0;std::ostringstream items;items<<std::setprecision(17);
-    RootCandidates emitted(tree);std::size_t i=0;
-    while(emitted.next()) {
-        const auto& candidate=emitted.tree();
-        const auto& ends=candidate.nodes[candidate.root].children;
-        const bool returned=ends==chosen ||
-            (ends.size()==2 && chosen.size()==2 && ends[0]==chosen[1] && ends[1]==chosen[0]);
-        const double weight=std::exp(logits[i]-peak)/total;
-        const auto edge=edge_key(candidate);
-        double sampling_weight=weight;
-        if(report_only) sampling_weight=std::exp(event_logits[i]-event_peak)/event_total;
-        else if(evidence=="sequence") sampling_weight=std::isfinite(likelihoods[i]) ?
-            std::exp(logits[i]-feasible_peak)/feasible_total : 0.;
-        if(loss_weights) loss_weights->emplace(edge,sampling_weight);
-        if(!emit_diagnostics) {++i;continue;}
-        if(weight>0) entropy-=weight*std::log(weight);if(returned) chosen_weight+=weight;
-        if(i) items<<",";
-        items<<"{\"gene_tree_newick\":"<<json_string(canonical_newick(emitted.tree(),false))<<",\"log_reconciliation\":"<<number(likelihoods[i]);
-        if(seq) items<<",\"log_sequence_"<<(root_model=="nq.pfam"?"nq_pfam":root_model=="synonymous-cycle"?"synonymous_cycle":root_model)<<"\":"<<number(seq->at(edge))<<",\"event_sampling_weight\":"<<number(sampling_weight);
-        if(auto it=fits.find(edge);it!=fits.end()) {
-            items<<",\"unrest_relative_rates\":"<<array(it->second.relative_rates)
-                 <<",\"unrest_projected_gradient\":"<<number(it->second.projected_gradient)
-                 <<",\"unrest_evaluations\":"<<it->second.evaluations;
+    double entropy=0,chosen_weight=0;
+    if(emit_diagnostics) {
+        for(std::size_t i=0;i<logits.size();++i) {
+            const double weight=std::exp(logits[i]-peak)/total;
+            if(weight>0)entropy-=weight*std::log(weight);
+            if(chosen_index && i==*chosen_index)chosen_weight=weight;
         }
-        if(mad_weights) items<<",\"log_mad_root_weight\":"<<number(mad_weights->log_weight(emitted.tree()));
-        items<<",\"weight\":"<<number(weight)<<",\"returned_root\":"<<(returned?"true":"false")<<"}";++i;
     }
-    if(!emit_diagnostics) return "null";
     std::string kind=mad_rooting?"mad_root_weights":"equal_root_weights";
     if(report_only) kind+="_joint_stationary_"+root_model+"_midpoint_reconciliation_event_weights";
     else if(seq) kind+="_"+evidence+"_stationary_"+root_model+"_midpoint";
@@ -126,7 +135,44 @@ std::string conditional_roots(const Tree& tree,const ReconciliationBackend& dtl,
     const std::string conditioning=seq && root_model=="unrest" ?
         "conditional_on_returned_unrooted_tree_and_edge_lengths_UNREST_profiled_per_root_" :
         "conditional_on_returned_unrooted_tree_and_fixed_fitted_parameters_";
-    return "{"+fields+"\"kind\":\""+conditioning+kind+"\",\"parameter_uncertainty_integrated\":false,\"is_bootstrap_support\":false,\"diagnostic_evaluations\":"+std::to_string(likelihoods.size())+",\"returned_root_weight\":"+number(chosen_weight)+",\"entropy\":"+number(entropy)+",\"normalized_entropy\":"+number(likelihoods.size()>1?entropy/std::log(likelihoods.size()):0)+",\"roots\":["+items.str()+"]}";
+    RootSupportReport report;
+    if(emit_diagnostics) {
+        report.header="{"+fields+"\"kind\":\""+conditioning+kind+"\",\"parameter_uncertainty_integrated\":false,\"is_bootstrap_support\":false,\"diagnostic_evaluations\":"+std::to_string(likelihoods.size())+",\"returned_root_weight\":"+number(chosen_weight)+",\"entropy\":"+number(entropy)+",\"normalized_entropy\":"+number(likelihoods.size()>1?entropy/std::log(likelihoods.size()):0)+",\"roots\":[";
+        report.rows.reserve(likelihoods.size());
+    }
+    RootCandidates emitted(tree);std::size_t i=0;
+    while(emitted.next()) {
+        const auto& candidate=emitted.tree();
+        const bool returned=chosen_index && i==*chosen_index;
+        const double weight=std::exp(logits[i]-peak)/total;
+        const auto edge=edge_key(candidate);
+        double sampling_weight=weight;
+        if(report_only) sampling_weight=std::exp(event_logits[i]-event_peak)/event_total;
+        else if(evidence=="sequence") sampling_weight=std::isfinite(likelihoods[i]) ?
+            std::exp(logits[i]-feasible_peak)/feasible_total : 0.;
+        if(loss_weights) loss_weights->emplace(edge,sampling_weight);
+        if(!emit_diagnostics) {++i;continue;}
+        // The cursor presents a binary rooting even for unrooted inputs.
+        // Copy its orientation once and retain only the endpoints for each row.
+        if (i == 0 && !candidate.nodes[candidate.root].leaf()) {
+            report.topology.emplace(candidate, MemoryBudget::current() ? 0 : 512);
+            if (!report.topology->available()) report.topology.reset();
+        }
+        std::ostringstream items;
+        if (!report.topology) items << json_string(canonical_newick(candidate,false));
+        items<<std::setprecision(17)<<",\"log_reconciliation\":"<<number(likelihoods[i]);
+        if(seq) items<<",\"log_sequence_"<<(root_model=="nq.pfam"?"nq_pfam":root_model=="synonymous-cycle"?"synonymous_cycle":root_model)<<"\":"<<number(seq->at(edge))<<",\"event_sampling_weight\":"<<number(sampling_weight);
+        if(auto it=fits.find(edge);it!=fits.end()) {
+            items<<",\"unrest_relative_rates\":"<<array(it->second.relative_rates)
+                 <<",\"unrest_projected_gradient\":"<<number(it->second.projected_gradient)
+                 <<",\"unrest_evaluations\":"<<it->second.evaluations;
+        }
+        if(mad_weights) items<<",\"log_mad_root_weight\":"<<number(mad_weights->log_weight(emitted.tree()));
+        items<<",\"weight\":"<<number(weight)<<",\"returned_root\":"<<(returned?"true":"false")<<"}";
+        report.rows.push_back({edge, std::move(items).str()});
+        ++i;
+    }
+    return report;
 }
 DtlParameters read_parameters(const std::filesystem::path& path, InputFiles& files) {
     const auto rates=parse_json(read_text(path,"dtl_parameters",&files));
@@ -786,11 +832,11 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
              <<",\"selection_objective\":"<<number(terminal.joint)<<"}";
         result.trace.push_back(trace.str());
     }
-    const auto root_support=(options.root_support || need_weights) && final_dtl && feasible
+    auto root_support=(options.root_support || need_weights) && final_dtl && feasible
         ?conditional_roots(result.tree,*final_dtl,eta,options.search.mad_rooting,options.root_support,
                            need_weights ? &loss_weights : nullptr,options.root_evidence,
                            circulation && sequence_root_scores ? &*sequence_root_scores : nullptr,options.root_cycles,options.root_model,directional_fits,
-                           constant_undated && (report.reconciliation=="DL" || report.reconciliation=="DTL")):"null";
+                           constant_undated && (report.reconciliation=="DL" || report.reconciliation=="DTL")):RootSupportReport{};
     const int code=!feasible?4:result.budget_exhausted?6:0;
     if(options.local_msc=="diagnostic"&&!local_guide) prepare_guide();
     const auto local_diagnostics=local_guide?local_guide->diagnostics(result.tree,options.local_msc=="off"?"eta-"+options.msc_eta:options.local_msc):"null";
@@ -903,14 +949,19 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
        <<",\"initial_best_root_joint\":"<<(terminal_selected?number(terminal.initial_joint):"null")
        <<",\"selection_joint\":"<<(terminal_selected?number(terminal.joint):"null")
        <<",\"log_sequence_circulation\":"<<(terminal_selected?number(terminal.log_sequence):"null")<<"}";
-    out<<",\"seed_diagnostics\":"<<seed_diagnostics<<",\"dtlx_initialization\":"<<dtlx_initialization<<",\"parameter_diagnostics\":"<<parameter_diagnostics<<",\"root_support\":"<<root_support<<",\"local_msc\":"<<local_diagnostics<<",\"msc_eta\":"<<eta_diagnostics<<",\"local_msc_profile_seconds\":"<<local_profile_seconds<<",\"warnings\":[\"Bounded local ML/branch optimization and heuristic NNI/SPR/root search; a global optimum is not certified.\",\"Undated DL/DLX/DTL/DTLX representative traceback is opt-in; histories marginalize nonobserved sides and are not posterior support. Checkpoint/resume and the full inference output contract remain pending.\",\"Candidate refinement uses joint/sequence/reconciliation/exploratory shortlists. Conditional parameter slices hold other values fixed and are not confidence intervals.\"";
+    out<<",\"seed_diagnostics\":"<<seed_diagnostics<<",\"dtlx_initialization\":"<<dtlx_initialization<<",\"parameter_diagnostics\":"<<parameter_diagnostics<<",\"root_support\":";
+    // The root array can be gigabytes. Keep its owned buffer and write the short
+    // prefix and suffix separately instead of copying it through another stream.
+    auto record_prefix=std::move(out).str();
+    out.str({});
+    out<<",\"local_msc\":"<<local_diagnostics<<",\"msc_eta\":"<<eta_diagnostics<<",\"local_msc_profile_seconds\":"<<local_profile_seconds<<",\"warnings\":[\"Bounded local ML/branch optimization and heuristic NNI/SPR/root search; a global optimum is not certified.\",\"Undated DL/DLX/DTL/DTLX representative traceback is opt-in; histories marginalize nonobserved sides and are not posterior support. Checkpoint/resume and the full inference output contract remain pending.\",\"Candidate refinement uses joint/sequence/reconciliation/exploratory shortlists. Conditional parameter slices hold other values fixed and are not confidence intervals.\"";
     if(eta_guided) out<<","<<json_string("Local MSC eta anchor is a single-edge surrogate, not an exact X1 projection or ILS rate. Regularization is an explicit data-dependent empirical penalty, not a posterior or independent likelihood.");
     for(const auto& warning:report.warnings) if(warning.find("M0")==std::string::npos) out<<","<<json_string(warning);
     out<<"],\"substitution_Q\":"<<array(substitution.q)<<",\"outputs\":{\"gene_tree_newick\":"<<json_string(canonical_newick(result.tree))<<",\"latent_tree\":"<<latent<<",\"representative_reconciliation\":"<<representative<<",\"reconciliation_document\":"<<document;
     if (!event_support.null()) out<<",\"observable_event_support\":"<<event_support.dump();
     if (!loss_support.null()) out<<",\"observable_loss_support\":"<<loss_support.dump();
     out<<"}"<<traceback<<"}\n";
-    auto record=out.str();
+    auto record=std::move(out).str();
     if(dtl&&feasible&&report.dtl_mode=="undated"&&report.undated_branch_model=="constant") {auto state=fixed_history_state(report.species_tree,result.tree,report.quality,report.mapping,parameters,options.input.origin,options.input.ascertainment=="at-least-one",eta,report.reconciliation,result.score.reconciliation,report.species_units);record.erase(record.size()-2);record+=",\"reconciliation_state\":"+state.dump()+",\"reconciliation_state_sha256\":"+json_string(sha256(state.dump()))+"}\n";}
     if(options.max_cpu_seconds) {
         const double total_cpu=cpu.elapsed();
@@ -932,16 +983,25 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
             +",\"through_report_seconds\":"+number(total_wall)+"}}\n";
     }
 
+    const detail::FileWriter write_record=[&](std::ostream& stream) {
+        stream<<record_prefix;
+        root_support.write(stream);
+        stream<<record;
+    };
     if(options.prefix) {
         const auto base=options.prefix->string();
         const auto newick=canonical_newick(result.tree)+"\n";
         std::string quality_text="species\tsource\tdetection_prob\tselected_from\n";for(const auto& [label,item]:report.quality.species) quality_text+=label+"\t"+item.source+"\t"+number(item.detection)+"\t"+item.selected_from+"\n";
         std::string trace;for(const auto& entry:result.trace) trace+=entry+"\n";
-        write_output_bundle({{base+".gene_tree.nwk",newick},{base+".species_quality.used.tsv",quality_text},
-                             {base+".search.jsonl",trace},{base+".diagnostics.json",record},{base+".run.json",record}},
-                            base+".completed.json.writer-lock",options.force,inputs,reserved);
+        auto message=[](std::string_view contents)->detail::FileWriter {
+            return [contents](std::ostream& stream){stream<<contents;};
+        };
+        detail::write_streamed_output_bundle({{base+".gene_tree.nwk",message(newick)},
+            {base+".species_quality.used.tsv",message(quality_text)},{base+".search.jsonl",message(trace)},
+            {base+".diagnostics.json",write_record},{base+".run.json",write_record}},
+            base+".completed.json.writer-lock",options.force,inputs,reserved);
     }
-    std::cout<<record;
+    write_record(std::cout);
     if(options.profile_timing) std::cout.flush();
     output_timing.finish();run_timing.finish();
     write_timing();

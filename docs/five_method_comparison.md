@@ -1,3 +1,15 @@
+## December 3 — streamed conditional-root output
+
+All five methods completed 112/112 inputs from 20 families. Missing, partial, failed and timeout counts were zero. All 560 paired outputs agreed with the preceding dense-root build on the native objective, η, tree, status and accuracy. The verifier checked 1,120 RF values. Runs used one worker, a 60-second wall ceiling and up to 500,000 Aioi evaluations. The 336 Aioi runs were fresh on the shared Mac. GeneRax reused 224 verified December 2 executions. The separate full-report tests exercise root output across both sequence alphabets and four directional models. [Output measurements, numerical equivalence and full five-method records](validation/streamed-conditional-roots-20261203.md)
+
+| Method | Success | Family-mean normalized RF | Family-mean wall, s |
+| --- | ---: | ---: | ---: |
+| GeneRax DL | 112/112 | 0.1300 | 0.2794 |
+| GeneRax DTL | 112/112 | 0.0981 | 0.3050 |
+| aioi DL | 112/112 | 0.1336 | 1.4385 |
+| aioi DTL | 112/112 | 0.1046 | 1.2819 |
+| aioi DTLX | 112/112 | 0.0866 | 3.6326 |
+
 ## December 3 — conditional-root likelihoods from independent dense messages
 
 All 560 fits on 112 inputs across 20 families succeeded with zero missing, partial, failed or timed-out runs. The 336 Aioi fits ran fresh on the shared M2 Max. The 224 GeneRax rows reused exact December 2 execution keys and verified output inventories. All 560 trees, objective values, η estimates and accuracy records agreed with the preceding build. Independent verification covered 1,120 RF values. Each process had one worker and a 60-second wall ceiling, with up to 500,000 evaluations for Aioi. Root support is disabled in this suite. The separate empirical all-root comparisons used a single physical Shirokane core. [Empirical pairs, all-root checks and five-method results](validation/dense-conditional-roots-20261203.md)

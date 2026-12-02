@@ -1,3 +1,4 @@
+#include "aioi/detail/streamed_output.hpp"
 #include "aioi/output.hpp"
 #include "aioi/error.hpp"
 #include "aioi/json.hpp"
@@ -7,9 +8,12 @@
 namespace aioi {
 namespace fs = std::filesystem;
 namespace {
-void write_file(const fs::path& path, std::string_view contents) {
+void put(std::ostream& stream, std::string_view text) { stream << text; }
+void put(std::ostream& stream, const detail::FileWriter& write) { write(stream); }
+template<class Contents>
+void write_file(const fs::path& path,const Contents& contents) {
     std::ofstream stream(path,std::ios::binary);
-    stream << contents;
+    put(stream,contents);
     stream.close();
     if (!stream) throw Error(ExitCode::resource,"Cannot stage output: "+path.string());
 }
@@ -27,7 +31,9 @@ void check_output_path(const fs::path& path, bool force, const std::vector<fs::p
             invalid("Output aliases an input or another output: "+path.string());
 }
 
-void write_output_bundle(const std::vector<OutputFile>& files, const fs::path& lock, bool force,
+namespace {
+template<class File>
+void publish_bundle(const std::vector<File>& files, const fs::path& lock, bool force,
                          const std::vector<fs::path>& inputs, const std::vector<fs::path>& reserved) try {
     if (files.empty() || !files.back().contents) throw std::logic_error("Missing output publication marker");
     const auto parent=fs::absolute(lock).parent_path();
@@ -102,4 +108,14 @@ void write_output_bundle(const std::vector<OutputFile>& files, const fs::path& l
 } catch (const fs::filesystem_error& error) {
     throw Error(ExitCode::resource,error.what());
 }
+}
+void write_output_bundle(const std::vector<OutputFile>& files,const fs::path& lock,bool force,
+                         const std::vector<fs::path>& inputs,const std::vector<fs::path>& reserved) {
+    publish_bundle(files,lock,force,inputs,reserved);
+}
+void detail::write_streamed_output_bundle(const std::vector<StreamedOutputFile>& files,const fs::path& lock,
+        bool force,const std::vector<fs::path>& inputs,const std::vector<fs::path>& reserved) {
+    publish_bundle(files,lock,force,inputs,reserved);
+}
+
 }
