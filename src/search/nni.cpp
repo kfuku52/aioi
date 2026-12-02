@@ -10,6 +10,7 @@
 #include "aioi/detail/candidate_selection.hpp"
 #include "aioi/detail/tip_spr.hpp"
 #include "aioi/detail/spr_likelihood.hpp"
+#include "aioi/detail/dtl_graft.hpp"
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -202,13 +203,13 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         return true;
     };
     if(stop_cpu()) return result;
-    auto evaluate=[&](const Tree& candidate,JointScore& score,const JointScore* same_topology=nullptr,const CandidateTreeView* view=nullptr,const double* sequence_score=nullptr) {
+    auto evaluate=[&](const Tree& candidate,JointScore& score,const JointScore* same_topology=nullptr,const CandidateTreeView* view=nullptr,const double* sequence_score=nullptr,const ReconciliationScore* reconciled=nullptr) {
         if(result.evaluations>=options.max_evaluations || detail::CpuBudget::expired()) {result.budget_exhausted=true;result.stop_reason=evaluation_limit_reason();return false;}
         // Undated reconciliation does not depend on substitution branch lengths.
         if(same_topology) {score=*same_topology;score.sequence=seq.evaluate(candidate);}
         else if(view) {
             score.sequence=sequence_score?*sequence_score:seq.evaluate(*view);
-            if(model.reconciliation) {const auto r=model.reconciliation->evaluate(*view,model.eta);
+            if(model.reconciliation) {const auto r=reconciled?*reconciled:model.reconciliation->evaluate(*view,model.eta);
                 score.reconciliation=r.log_likelihood;score.ascertainment_correction=r.log_ascertainment_correction;}
             score.parameter_prior=eta_regularization(model.eta,model.eta_penalty,model.eta_precision,model.eta_center);
         } else score=score_tree(candidate,seq,model.reconciliation,model.eta,model.eta_penalty,model.eta_precision,model.eta_center);
@@ -599,13 +600,18 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         const bool broad_spr_scoring=nni_scoring_eligible && taxa<=2000 &&
             (taxa<1000 || substitution.states==4 || seq.pattern_count()>=taxa);
         const bool local_spr_scoring=nni_scoring_eligible && taxa<1000;
-        auto evaluate_placement=[&](const CandidateTreeView& candidate,JointScore& score,const double* sequence_score) {
+        auto evaluate_placement=[&](const CandidateTreeView& candidate,JointScore& score,const double* sequence_score,const ReconciliationScore* reconciled=nullptr) {
             if(sequence_score&&!std::isfinite(*sequence_score)) sequence_score=nullptr;
-            if(!evaluate(candidate.tree(),score,nullptr,&candidate,sequence_score)) return false;
+            if(!evaluate(candidate.tree(),score,nullptr,&candidate,sequence_score,reconciled)) return false;
             // Recheck contenders using the usual summation order. Scoring a
             // proposal twice still consumes one joint comparison.
-            if(sequence_score&&score.objective>=original_score-1e-6) {
+            if((sequence_score||reconciled)&&score.objective>=original_score-1e-6) {
                 score.sequence=seq.evaluate(candidate);
+                if(reconciled) {
+                    const auto exact=model.reconciliation->evaluate(candidate,model.eta);
+                    score.reconciliation=exact.log_likelihood;
+                    score.ascertainment_correction=exact.log_ascertainment_correction;
+                }
                 score.update_objective();
             }
             return true;
@@ -647,18 +653,31 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         // Ranked SPR moves form an ordered subsequence of the retained scan.
         std::optional<std::size_t> ranked_spr_radius;
         auto evaluate_spr=[&](const CandidateTreeView& candidate,SprMove move,JointScore& score,
-                              std::optional<detail::SprSequenceLikelihood>& batch) {
+                              std::optional<detail::SprSequenceLikelihood>& batch,detail::DtlGraftLikelihood* grafts=nullptr) {
             std::optional<double> likelihood;
             if(batch&&result.evaluations<options.max_evaluations) {
                 likelihood=batch->score(move.pruned,move.target,options.max_evaluations-result.evaluations);
                 result.spr_scoring_workers_used=std::max(result.spr_scoring_workers_used,batch->workers_used());
                 if(!likelihood) {stop_cpu();return false;}
             }
-            return evaluate_placement(candidate,score,likelihood?&*likelihood:nullptr);
+            std::optional<ReconciliationScore> reconciliation;
+            if(grafts && result.evaluations<options.max_evaluations) {
+                reconciliation=grafts->score(move.pruned,move.target,options.max_evaluations-result.evaluations);
+                if(!reconciliation) {stop_cpu();return false;}
+                if(!std::isfinite(reconciliation->log_likelihood)) reconciliation.reset();
+            }
+            return evaluate_placement(candidate,score,likelihood?&*likelihood:nullptr,reconciliation?&*reconciliation:nullptr);
         };
         auto can_batch_spr=[&](std::size_t radius,std::optional<std::size_t> unrestricted_size) {
             return ((unrestricted_size&&broad_spr_scoring)||(radius>0&&radius<=4&&local_spr_scoring)) &&
                    options.max_evaluations-result.evaluations>=current.nodes.size();
+        };
+        auto prepare_dtl_grafts=[&](bool eligible,std::size_t radius) -> std::unique_ptr<detail::DtlGraftLikelihood> {
+            if(!eligible || substitution.states!=4 || taxa>=1000 || options.spr_scoring_workers<8 ||
+               options.inside_cache.bytes<InsideCacheLimits{}.bytes || options.inside_cache.entries<InsideCacheLimits{}.entries ||
+               !options.spr_adaptive_fitting || model.eta!=0 || options.mad_rooting) return {};
+            const auto* undated=dynamic_cast<const UndatedDtl*>(model.reconciliation);
+            return undated?detail::DtlGraftLikelihood::make(*undated,current,options.spr_scoring_workers,radius):nullptr;
         };
         auto scan_spr=[&](std::size_t radius, bool learn, bool filter) {
             ProgressPhase progress_phase(learn?"spr_radius2":filter?"spr_radius4_screened":"spr_scan");
@@ -671,6 +690,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             std::optional<detail::SprSequenceLikelihood> batch;
             if(can_batch_spr(radius,size))
                 batch.emplace(current,seq.compressed_patterns(),seq.current_substitution(),radius,options.spr_scoring_workers);
+            auto grafts=prepare_dtl_grafts(batch && (size || radius==2 || radius==4) && !filter,radius);
             ProgressWork work(size?"candidate":"prune_entry",
                 track_work?std::optional{size.value_or(candidates.prune_scan_size())}:std::nullopt);
             while(candidates.next()) {
@@ -682,7 +702,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                     continue;
                 }
                 JointScore score;++result.topology_candidates;
-                const auto view=candidates.view();if(!evaluate_spr(view,move,score,batch)) return false;
+                const auto view=candidates.view();if(!evaluate_spr(view,move,score,batch,grafts.get())) return false;
                 if(learn) {
                     auto& seen=nearby_scores[move.pruned][direction(move)];
                     if(score.objective>seen) seen=score.objective;
@@ -995,12 +1015,14 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 ProgressWork work("candidate",ranked.size());
                 std::optional<SprCandidates> replay;
                 std::optional<detail::SprSequenceLikelihood> batch;
+                std::unique_ptr<detail::DtlGraftLikelihood> grafts;
                 for(auto& c:ranked) {
                     if(const auto* move=std::get_if<SprMove>(&c.source);move&&ranked_spr_radius) {
                         if(!replay) {
                             replay.emplace(current,*ranked_spr_radius);
                             if(can_batch_spr(*ranked_spr_radius,replay->unrestricted_size()))
                                 batch.emplace(current,seq.compressed_patterns(),seq.current_substitution(),*ranked_spr_radius,options.spr_scoring_workers);
+                            grafts=prepare_dtl_grafts(bool(batch),*ranked_spr_radius);
                         }
                         // Materialized candidates carry their own fitted branches or
                         // roots. Seek past those and any moves skipped by screening.
@@ -1011,7 +1033,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                             if(next.pruned==move->pruned&&next.target==move->target) break;
                         }
                         const auto candidate=replay->view();
-                        if(!evaluate_spr(candidate,*move,c.score,batch)) {commit();return result;}
+                        if(!evaluate_spr(candidate,*move,c.score,batch,grafts.get())) {commit();return result;}
                         c.eta=model.eta;retain(c,&candidate.tree());
                     } else {
                         if(!evaluate(view(c),c.score)) {commit();return result;}

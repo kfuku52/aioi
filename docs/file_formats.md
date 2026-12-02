@@ -106,6 +106,15 @@ With `--threads N`, eligible SPR scans can score up to four cuts concurrently.
 `runtime.spr_scoring_workers` records the largest number actually used.
 The evaluation budget counts each candidate once across all workers.
 
+For adaptive DNA FreeRate SPR with 500–999 gene tips, up to 32 leaves in the
+species tree and at least eight requested threads, aioi can share undated DTL
+likelihoods across attachment sites of the same pruned subtree. This applies
+to full scans and eligible radius-two and radius-four neighborhoods at zero
+eta, with standard or larger inside caches. It propagates the outside weights
+from the current root and verifies contenders using the ordinary DTL scorer.
+The timing profile reports `dtl_graft_scoring`, `dtl_graft_cuts` and
+`dtl_graft_scores`.
+
 `--spr-staging radius4-then-full` uses radius 4 with the ordinary branch and
 model refinement. Once a round stalls, it tries the unrestricted SPR
 neighborhood. An improvement returns the search to radius 4. A completed

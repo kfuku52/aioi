@@ -9,6 +9,7 @@
 #include "aioi/detail/paired_recipients.hpp"
 #include "aioi/detail/recipient_ranges.hpp"
 #include "aioi/detail/tree_transfer_solve.hpp"
+#include "aioi/detail/dtl_graft.hpp"
 #include "aioi/detail/dense_lu.hpp"
 #include <algorithm>
 #include <bit>
@@ -771,6 +772,47 @@ void UndatedDtl::begin_root_reuse(const Tree& tree) const {
     p.clear_directions();p.root_reuse=p.root_graph(tree,p.root_layout,p.root_species);
 }
 void UndatedDtl::end_root_reuse() const {impl_->prepared_owner.reset();impl_->clear_directions();impl_->root_layout.clear();impl_->root_species.clear();impl_->root_reuse=false;}
+std::unique_ptr<detail::DtlGraftLikelihood> detail::DtlGraftLikelihood::make(const UndatedDtl& backend,const Tree& tree,unsigned workers,std::size_t radius) {
+    const auto& p=*backend.impl_;
+    if(!p.optimized || !p.reuse_inside || p.n>max_states || radius>4 || !p.n || MemoryBudget::current()) return {};
+    detail::DtlGraftModel model;
+    model.speciation=p.ps;model.duplication=p.pd;model.transfer=p.pt;model.origin=p.q;
+    model.detection=p.rho;model.species_root=p.species.root;model.species_order=p.order;
+    model.recipients=p.context->recipient_count;
+    model.species_left.resize(p.n);model.species_right.resize(p.n);
+    std::map<std::string,NodeId> tips;
+    for(std::size_t i=0;i<p.n;++i) {
+        const auto& node=p.species.nodes[i];
+        model.species_left[i]=node.leaf()?i:node.children[0];
+        model.species_right[i]=node.leaf()?i:node.children[1];
+        if(node.leaf()) tips.emplace(node.label,i);
+    }
+    model.gene_species.resize(tree.nodes.size());
+    for(std::size_t i=0;i<tree.nodes.size();++i)
+        if(tree.nodes[i].leaf()) model.gene_species[i]=tips.at(p.mapping.at(tree.nodes[i].label));
+    model.ascertainment=p.ascertainment?-std::log(p.z):0;
+    // A nonnegative inverse keeps both inside and transposed products additive.
+    // Use the ordinary scorer when the inverse has large absolute column sums.
+    constexpr double max_inverse_column_sum=1e3;
+    model.inverse.reserve(p.n*p.n);
+    for(std::size_t i=0;i<p.n;++i) {
+        std::vector<double> unit(p.n);unit[i]=1.;
+        std::vector<double> column;
+        try {column=p.solve(std::move(unit));}
+        catch(const Error& error) {
+            if(error.code()!=ExitCode::numerical) throw;
+            return {}; // The ordinary solver still verifies the actual event sources.
+        }
+        double column_sum=0;
+        for(double x:column) {
+            if(!(x>=0) || !std::isfinite(x)) return {};
+            column_sum+=x;
+        }
+        if(column_sum>max_inverse_column_sum) return {};
+        model.inverse.insert(model.inverse.end(),column.begin(),column.end());
+    }
+    return std::unique_ptr<DtlGraftLikelihood>(new DtlGraftLikelihood(tree,std::move(model),workers,radius));
+}
 std::unique_ptr<UndatedDtl> UndatedDtl::with_parameters(DtlParameters p) const {
     return std::unique_ptr<UndatedDtl>(new UndatedDtl(std::make_unique<Impl>(impl_->context,p,impl_->ascertainment,impl_->optimized,impl_->reuse_inside,impl_->reference_aggregation,impl_->reference_solve,impl_->optimized_recipients,impl_->optimized_solve)));
 }

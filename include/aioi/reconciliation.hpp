@@ -6,6 +6,7 @@
 #include <memory>
 
 namespace aioi {
+namespace detail {class DtlGraftLikelihood;}
 class CandidateTreeView;
 struct DtlParameters { double duplication=.1, transfer=.1, loss=.1; };
 enum class RecipientAggregation {explicit_sum,positive_subtrees};
@@ -115,6 +116,7 @@ public:
     void enter_root_scan(const Tree& t) const override {begin_root_reuse(t);}
     void leave_root_scan() const override {end_root_reuse();}
 private:
+    friend class detail::DtlGraftLikelihood;
     friend class RootInsideReuse;
     void begin_root_reuse(const Tree&) const;
     void end_root_reuse() const;

@@ -23,6 +23,7 @@ add_library(aioi_core
     src/sequence/spr_likelihood.cpp
     src/sequence/likelihood.cpp
     src/reconciliation/dated.cpp
+    src/reconciliation/dtl_graft.cpp
     src/reconciliation/undated.cpp
     src/io/json.cpp
     src/cli/history_io.cpp
@@ -97,6 +98,8 @@ if(BUILD_TESTING)
     add_test(NAME dtlx_cache_failure COMMAND aioi_dtlx_cache_failure_tests)
 endif()
 if(AIOI_BUILD_BENCHMARKS)
+    add_executable(aioi_dtl_graft_check benchmarks/free_rate/dtl_graft_check.cpp)
+    target_link_libraries(aioi_dtl_graft_check PRIVATE aioi_core)
     add_executable(aioi_r4_model_fit_probe benchmarks/cpu_budget_r4/model_fit_probe.cpp)
     target_link_libraries(aioi_r4_model_fit_probe PRIVATE aioi_core)
     add_executable(aioi_aa_fixture_generator benchmarks/large_aa_full_20261023/generate_aa.cpp)
@@ -299,6 +302,10 @@ if(BUILD_TESTING)
     add_executable(aioi_recipient_nni_tests tests/unit/recipient_nni_tests.cpp)
     target_link_libraries(aioi_recipient_nni_tests PRIVATE aioi_core)
     add_test(NAME recipient_nni_correctness COMMAND aioi_recipient_nni_tests)
+    add_executable(aioi_dtl_graft_tests tests/unit/dtl_graft_tests.cpp)
+    target_link_libraries(aioi_dtl_graft_tests PRIVATE aioi_core)
+    add_test(NAME dtl_graft_likelihood COMMAND aioi_dtl_graft_tests)
+
     add_executable(aioi_tree_transfer_tests tests/unit/tree_transfer_tests.cpp)
     target_link_libraries(aioi_tree_transfer_tests PRIVATE aioi_core)
     add_test(NAME tree_transfer_correctness COMMAND aioi_tree_transfer_tests)

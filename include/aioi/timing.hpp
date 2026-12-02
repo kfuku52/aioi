@@ -21,7 +21,7 @@ enum class TimingPhase : std::size_t {
     reference_lu_factorization,reference_lu_pivots,reference_lu_forward,reference_lu_backward,reference_lu_residual,
     reference_recipient_explicit,reference_recipient_positive,reference_lu_batch_pack,optimized_recipient_positive,dtl_tree_factorization,dtl_tree_solve,
     mad_root_weights,mad_branch_trial,branch_newton,branch_endpoint_checks,
-    branch_brent,branch_brent_endpoint,branch_coordinate_verify,mad_branch_derivatives,spr_midpoint_scoring,nni_sequence_scoring,count
+    branch_brent,branch_brent_endpoint,branch_coordinate_verify,mad_branch_derivatives,spr_midpoint_scoring,nni_sequence_scoring,dtl_graft_scoring,count
 };
 enum class TimingCounter : std::size_t {
     dtl_backends_completed,dtl_iterative_solves,dtl_dense_solves,dtl_triangular_solves,
@@ -33,7 +33,7 @@ enum class TimingCounter : std::size_t {
     reference_lu_batches,reference_lu_batched_rhs,reference_lu_max_batch_width,
     dtl_directional_hits,dtl_directional_evictions,dtl_recipient_positive_calls,dtl_recipient_positive_rows,dtl_tree_solves,dtl_tree_fallbacks,dtl_tree_certificates,dtl_recipient_paired_calls,
     sequence_checked_rows,sequence_branch_rows,sequence_branch_scopes,sequence_candidate_rows,
-    mad_brent_interior_trials,mad_newton_iterations,mad_newton_coordinates,count
+    mad_brent_interior_trials,mad_newton_iterations,mad_newton_coordinates,dtl_graft_cuts,dtl_graft_scores,count
 };
 struct TimingMetric {
     std::uint64_t calls=0,inclusive_ns=0,exclusive_ns=0,max_ns=0,unwound_calls=0;
