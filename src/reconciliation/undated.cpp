@@ -977,7 +977,7 @@ std::optional<std::vector<double>> UndatedDtl::independent_root_likelihoods(
     const auto& p=*impl_;
     const auto count=roots.size();
     if(p.optimized || p.reference_solve!=ReferenceSolve::batched ||
-       p.reference_aggregation!=RecipientAggregation::positive_subtrees || MemoryBudget::current() || !count)
+       p.reference_aggregation!=RecipientAggregation::positive_subtrees || !count)
         return std::nullopt;
     const auto& tree=roots.tree();
     const auto& adjacent=roots.adjacency();
@@ -991,8 +991,19 @@ std::optional<std::vector<double>> UndatedDtl::independent_root_likelihoods(
         const Inside* value=nullptr;
     };
     // Bound the extra directional workspace. Include tree/schedule metadata,
-    // per-vector allocator overhead and live dense RHS tiles. A model with an
-    // explicit analysis memory plan retains its original per-root evaluation.
+    // per-vector allocator overhead and live dense RHS tiles. With a memory limit,
+    // charge the optional messages against remaining space outside the complete
+    // plan and retain its safety reserve above the observed working set.
+    const auto* budget = MemoryBudget::current();
+    if (budget) {
+        const auto& plan = budget->plan();
+        const auto resident = process_resident_bytes();
+        if (!resident || plan.planned_peak >= plan.limit || plan.safety >= plan.limit ||
+            *resident >= plan.limit - plan.safety)
+            return std::nullopt;
+        max_workspace_bytes = std::min({max_workspace_bytes, plan.limit - plan.planned_peak,
+                                        plan.limit - plan.safety - *resident});
+    }
     constexpr std::size_t block=4*detail::DenseLu::tile_width;
     constexpr std::size_t metadata=sizeof(Direction)+12*sizeof(std::size_t)+64;
     if(p.n>max_workspace_bytes/(sizeof(double)+sizeof(unsigned))) return std::nullopt;
@@ -1056,6 +1067,7 @@ std::optional<std::vector<double>> UndatedDtl::independent_root_likelihoods(
     std::vector<std::pair<const Inside*,const Inside*>> operands;
     operands.reserve(block);
     auto join_operands=[&] {
+        if (budget) budget->check();
         auto values=join_batched(operands);
         p.cache_stats.joins+=values.size();
         timing_count(TimingCounter::dtl_joins,values.size());

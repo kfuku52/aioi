@@ -1,3 +1,15 @@
+## December 3 — Conditional-root scoring within an explicit memory limit
+
+All five methods completed 112/112 cases in 20 families, with zero missing, failed, partial or timed-out rows. All 560 scientific results agreed with the previous certified-row build and all 1,120 independent RF checks passed. The common ceiling was one worker and 60 wall seconds with at most 500,000 Aioi evaluations. The 336 Aioi runs were fresh on the shared Mac. GeneRax reused its 224 verified December 2 timings. [Native comparisons, output checks and scope](validation/memory-limited-conditional-roots-20261203.md)
+
+| Method | Complete | Mean RF | Mean wall s |
+|---|---:|---:|---:|
+| GeneRax DL | 112/112 | 0.1300 | 0.2794 |
+| GeneRax DTL | 112/112 | 0.0981 | 0.3050 |
+| Aioi DL | 112/112 | 0.1336 | 1.0226 |
+| Aioi DTL | 112/112 | 0.1046 | 1.0444 |
+| Aioi DTLX | 112/112 | 0.0866 | 2.7413 |
+
 ## December 3 — large-matrix forward substitution
 
 All five methods completed 112/112 inputs over 20 families with zero missing, failed, partial, or timed-out runs. All 560 scientific results agreed with the certified-row solver, including the objectives and returned trees, and 1,120 independent RF checks passed. Each input had one worker and a 60-second ceiling, with at most 500,000 Aioi evaluations. The 336 Aioi runs were fresh on the shared Mac. The 224 GeneRax records reused verified December 2 timings. The size-gated implementation was exercised on Linux. [Native measurements and matrix sizes](validation/large-dense-forward-20261203.md)

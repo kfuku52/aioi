@@ -1,3 +1,7 @@
+## December 3 — Conditional-root scoring within an explicit memory limit
+
+On 502 Triphyophyllum copies, all 1,001 conditional-root scores agreed across 24 paired comparisons. Under a 256 MiB cap, GTR+R4/DTL took 2.231 seconds before and 0.192 seconds after. With 10,000 copies and an 8 GiB budget, the new code completed all 19,997 outputs in 73.33 and 77.18 seconds. The previous implementation timed out at 180 seconds on both allocations. The completed reports matched the verified unbounded result. [Native comparisons, output checks and scope](validation/memory-limited-conditional-roots-20261203.md)
+
 ## December 3 — fitting compatible NNIs before distant cuts
 
 An experimental order of topology moves improved the objective in 6/6 limited 10,000-copy searches. On held-out simulated protein A it gained 231.70 joint log units and reduced RF to the generating tree from 186 to 150. On real Kew protein the native gain of 19.12 fell to 0.001 after independent fixed-coefficient branch fitting. All 21 IQ-TREE profiles completed. Comparisons used bounded adaptive searches on a shared Mac. The six-pair follow-up includes independent 502-species inputs. [Native and independent endpoints](validation/ten-thousand-nni-first-20261203.md)

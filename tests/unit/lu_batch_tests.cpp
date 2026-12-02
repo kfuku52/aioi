@@ -1,6 +1,7 @@
 #include "aioi/detail/dense_lu.hpp"
 #include "aioi/detail/verification_workers.hpp"
 #include "aioi/error.hpp"
+#include "aioi/memory.hpp"
 #include "aioi/reconciliation.hpp"
 #include "aioi/search.hpp"
 #include "aioi/timing.hpp"
@@ -9,6 +10,7 @@
 #include <bit>
 #include <cstdint>
 #include <iostream>
+#include <limits>
 #include <random>
 #include <stdexcept>
 
@@ -144,6 +146,29 @@ void check_dense_root_directions() {
             RootCandidates roots(tree);
             const auto scores=dense.independent_root_likelihoods(roots);
             expect(scores.has_value(),"Missing independent conditional root scores");
+            if (tree.nodes.size() > 1) {
+                MemoryPlan plan;
+                plan.limit = std::numeric_limits<std::size_t>::max();
+                plan.planned_peak = plan.limit;
+                {
+                    MemoryBudget budget(plan);
+                    expect(!dense.independent_root_likelihoods(roots), "Full memory plan admitted extra messages");
+                }
+                plan.planned_peak = 0;
+                plan.safety = plan.limit;
+                {
+                    MemoryBudget budget(plan);
+                    expect(!dense.independent_root_likelihoods(roots), "Root messages used the safety reserve");
+                }
+                if (process_resident_bytes()) {
+                    plan.safety = 1024;
+                    MemoryBudget budget(plan);
+                    expect(dense.independent_root_likelihoods(roots) == scores,
+                           "Planned root messages changed conditional likelihoods");
+                    expect(!dense.independent_root_likelihoods(roots, 1),
+                           "An ample memory limit overrode the caller's smaller workspace cap");
+                }
+            }
             if(tree.nodes.size()>1)
                 expect(!dense.independent_root_likelihoods(roots,1),"Oversize directional workspace was admitted");
             std::size_t count=0,returned=0;
