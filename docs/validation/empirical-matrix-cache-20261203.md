@@ -31,10 +31,10 @@ On December 3 JST, Shirokane ran a separate whole inference comparison on eight 
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | Simulation B | GTR+R4 | 500,000 | 3/3 | 139.18 → 137.85 | 1.008× | 0 / 6 / 0 |
 | Simulation B | LG+R4 | 481,325 | 3/3 | 183.24 → 162.09 | 1.149× | 0 / 6 / 0 |
-| Kew 4471 | GTR+R4 | 2,000,000 | 0/3 | — | — | 0 / 0 / 0 |
-| Kew 4471 | LG+R4 | 2,000,000 | 0/3 | — | — | 0 / 0 / 0 |
+| Kew 4471 | GTR+R4 | 2,000,000 | 3/3 | 605.73 → 599.38 | 1.005× | 0 / 6 / 0 |
+| Kew 4471 | LG+R4 | 2,000,000 | 3/3 | 1099.76 → 1103.53 | 0.997× | 0 / 6 / 0 |
 
-At the 01:11 JST December 3 snapshot, 6/12 paired allocations had verified result archives. They contained 0 successful, 12 budget-limited partial and 0 failed commands. Of the remaining registered arms, 3 had execution records awaiting archive verification and 9 had no completed record in the local inventory. Every archived pair agreed on the fitted model, tree, search trace, likelihood, evaluation count and RF distance. Both Simulation B alphabets reached RF 66 from an initial RF of 120. A budget-limited endpoint measures progress at that ceiling. A converged three-program comparison at 10,000 tips remains open.
+At the 02:08 JST December 3 snapshot, 12/12 paired allocations had verified result archives. They contained 0 successful, 24 budget-limited partial and 0 failed commands. Every archived pair agreed on the fitted model, tree, search trace, likelihood, evaluation count and RF distance. Both Simulation B alphabets reached RF 66 from an initial RF of 120. Kew ended at RF 1,040 for DNA and 1,108 for protein relative to its starting tree. On Kew protein the three paired speed ratios were 0.997×, 1.006× and 0.993×. The model-only Mac gain did not translate into a whole-search wall-time gain on this input. A budget-limited endpoint measures progress at that ceiling. A converged three-program comparison at 10,000 tips remains open.
 
 ## Measured and integrated executables
 
