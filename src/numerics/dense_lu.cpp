@@ -2,6 +2,7 @@
 #include <thread>
 #include <exception>
 #include "aioi/detail/dense_lu.hpp"
+#include "ordered_avx.hpp"
 #include "aioi/error.hpp"
 #include "aioi/timing.hpp"
 #include <algorithm>
@@ -124,6 +125,10 @@ DenseLu::Columns DenseLu::solve_columns(const Columns& rhs,Columns* products) co
         // Within each row j still increases exactly as in scalar substitution.
         // Finish the intra-block dependencies before publishing each row.
         constexpr std::size_t forward_rows=4;
+#if AIOI_NATIVE_AVX20_ENABLED
+        if(dense_avx::available()) dense_avx::forward(a_.data(),n_,tile.data());
+        else
+#endif
         for(std::size_t begin=0;begin<n_;begin+=forward_rows) {
             const auto count=std::min(forward_rows,n_-begin);
             std::array<std::array<double,tile_width>,forward_rows> rows;
@@ -142,6 +147,10 @@ DenseLu::Columns DenseLu::solve_columns(const Columns& rhs,Columns* products) co
             }
         }}
         {TimingScope phase(TimingPhase::reference_lu_backward);
+#if AIOI_NATIVE_AVX20_ENABLED
+        if(dense_avx::available()) dense_avx::backward(a_.data(),n_,tile.data());
+        else
+#endif
         for(std::size_t i=n_;i-->0;) {
             std::array<double,tile_width> row;
             std::copy_n(tile.data()+i*tile_width,tile_width,row.begin());
@@ -155,10 +164,20 @@ DenseLu::Columns DenseLu::solve_columns(const Columns& rhs,Columns* products) co
         {TimingScope phase(TimingPhase::reference_lu_residual);
         // Retain the j order of each dot product; adjacent rows share RHS
         // loads, while their independent accumulators remain in local storage.
+#if AIOI_NATIVE_AVX20_ENABLED
+        constexpr std::size_t residual_rows=6;
+#else
         constexpr std::size_t residual_rows=4;
+#endif
         for(std::size_t begin=0;begin<n_;begin+=residual_rows) {
             const auto count=std::min(residual_rows,n_-begin);
             std::array<std::array<double,tile_width>,residual_rows> value{};
+#if AIOI_NATIVE_AVX20_ENABLED
+            static_assert(tile_width==8);
+            if(count==residual_rows && dense_avx::available())
+                dense_avx::products<residual_rows>(original_.data()+begin*n_,n_,tile.data(),value);
+            else
+#endif
             for(std::size_t j=0;j<n_;++j) {
                 for(std::size_t row=0;row<count;++row) {
                     const auto coefficient=original_[(begin+row)*n_+j];

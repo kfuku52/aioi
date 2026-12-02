@@ -1,3 +1,15 @@
+## December 3 — vectorized independent dense solves
+
+All five methods completed 112/112 inputs across 20 families. Missing, failed, partial and timeout counts were zero. The prior progress-estimator build and the new binary matched on all 560 scientific records. The verifier checked 1,120 RF distances. The common suite uses one worker, a 60-second wall ceiling and at most 500,000 Aioi evaluations. The 336 Aioi runs were fresh on the shared Mac. GeneRax reused 224 verified execution keys from December 2. Linux fixed-tree tests measured the AVX implementation on the target hardware. [Detailed measurements and accuracy checks](validation/ordered-dense-solves-20261203.md)
+
+| Method | Complete | Mean RF | Mean wall s |
+|---|---:|---:|---:|
+| GeneRax DL | 112/112 | 0.1300 | 0.2794 |
+| GeneRax DTL | 112/112 | 0.0981 | 0.3050 |
+| Aioi DL | 112/112 | 0.1336 | 0.8419 |
+| Aioi DTL | 112/112 | 0.1046 | 0.8116 |
+| Aioi DTLX | 112/112 | 0.0866 | 2.2974 |
+
 ## December 3 — progress estimates during repeated NNI scans
 
 All five methods completed 112/112 inputs across 20 families. The 336 Aioi results were fresh on the shared Apple M2 Max. The 224 GeneRax timings came from verified December 2 executions. Each process used one worker and had a 60-second wall ceiling. Aioi also had a 500,000-evaluation ceiling. The combined binary reproduced the preceding source’s objectives, trees, η values, statuses, accuracy and external scores in 560/560 rows. There were zero missing, partial, failed or timed-out rows. The verifier independently checked 1,120 RF values. [Forecast validation and execution records](validation/nni-progress-eta-20261203.md)

@@ -1,3 +1,7 @@
+## December 3 — vectorized independent dense solves
+
+For the 10,000-copy family C across 1,000 species with GTR+R4/DTL, ordered AVX reduced single-core evaluation with all 19,997 conditional roots from 196.74 to 60.09 seconds on Shirokane. With two additional JSON outputs the reversed pair took 198.21 and 69.40 seconds. All reported roots, weights, scores, ordered Newicks and work counters matched. The Triphyophyllum 502-copy DL/DTL study completed 32 paired fixed-tree measurements across both alphabets and root-output settings. The integrated source passed 110 release/reference, 86 sanitizer and 77 GCC tests. [Fixed-tree timings, matrix checks and ordinary-search scope](validation/ordered-dense-solves-20261203.md)
+
 ## December 3 — reciprocal initial trees on Kew D2HGDH
 
 On the same IQ-TREE 502-species DNA starting tree, the radius-four Aioi search gained 0.39 log units and single-start adaptive SPR gained 165.76 when IQ-TREE independently fitted branch lengths at common GTR+R4 coefficients. The adaptive run from the published protein tree scored 38.99 LG+R4 units above the better of two IQ-TREE replicates in the matched protein profile panel. The default radius-four protein run reached its two-hour wall ceiling. All 59 fixed-topology checks completed. The restarted runs on the shared Mac and the original eight-core Shirokane searches have distinct timing conditions. [Reciprocal searches, branch-length controls and pairwise RF distances](validation/kew502-reciprocal-search-20261203.md)
