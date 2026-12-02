@@ -140,6 +140,7 @@ public:
     static std::string topology_key(const Tree&);
     bool next();
     std::optional<std::size_t> size() const;
+    const auto& adjacency() const {return adjacent_;}
     const Tree& tree() const {return candidate_;}
     CandidateTreeView view() const {return traversal_.view(candidate_);}
 private:

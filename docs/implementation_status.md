@@ -1,3 +1,7 @@
+## December 3 — conditional-root support on 502 and 10,000 gene copies
+
+For constant undated DL and DTL with η zero, the independent dense verifier reuses the two oriented conditional likelihoods at each gene-tree edge. On Triphyophyllum OG0000042 (502 copies, 24 species, 1,503 nt), the time to evaluate the tree and emit all 1,001 root rows fell from 3.351 to 0.244 seconds for DTL and from 3.337 to 0.245 seconds for DL. Each comparison has three matched pairs on one physical Shirokane core. Every printed score, conditional weight and root ordering matched. On simulated family C (10,000 copies across 1,000 species, 768 nt), all 19,997 root rows agreed with the directional reference table. Two prespecified roots also received separate full dense recomputations. The original all-root evaluation on C did not complete. [Empirical pairs, all-root checks and five-method results](validation/dense-conditional-roots-20261203.md)
+
 ## December 3 — distant cut selection on 10,000 tips
 
 All 32 before/after scores across eight GTR+R4 and LG+R4 panels matched independent whole-tree evaluations within 10⁻⁹. Stratified cuts improved the joint score by 630.20 on simulated C DNA and reduced RF from 78 to 38. B DNA gained 2.40 and RF increased from 120 to 122. A capped C DNA native search retained RF 36 when rerooting preceded the distant scan. The selection strategy remains experimental. [Complete panel, matched search budgets and candidate counts](validation/ten-thousand-distant-cuts-20261203.md)

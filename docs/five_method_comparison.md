@@ -1,3 +1,15 @@
+## December 3 — conditional-root likelihoods from independent dense messages
+
+All 560 fits on 112 inputs across 20 families succeeded with zero missing, partial, failed or timed-out runs. The 336 Aioi fits ran fresh on the shared M2 Max. The 224 GeneRax rows reused exact December 2 execution keys and verified output inventories. All 560 trees, objective values, η estimates and accuracy records agreed with the preceding build. Independent verification covered 1,120 RF values. Each process had one worker and a 60-second wall ceiling, with up to 500,000 evaluations for Aioi. Root support is disabled in this suite. The separate empirical all-root comparisons used a single physical Shirokane core. [Empirical pairs, all-root checks and five-method results](validation/dense-conditional-roots-20261203.md)
+
+| Method | Success | Family-mean normalized RF | Family-mean wall, s |
+| --- | ---: | ---: | ---: |
+| GeneRax DL | 112/112 | 0.1300 | 0.2794 |
+| GeneRax DTL | 112/112 | 0.0981 | 0.3050 |
+| aioi DL | 112/112 | 0.1336 | 1.2345 |
+| aioi DTL | 112/112 | 0.1046 | 1.1361 |
+| aioi DTLX | 112/112 | 0.0866 | 3.2230 |
+
 ## December 3 — empirical protein matrix cache
 
 All 560 fits over 112 inputs and 20 families succeeded, with zero missing, partial, failed or timed-out runs. The integrated binary reproduced the previous release candidate’s tree, objective, accuracy measures and η in every row. The verifier independently checked 1,120 RF values. Each fit used one worker on the shared M2 Max and a 60-second wall ceiling, with up to 500,000 evaluations for Aioi. The 224 GeneRax fits reuse the exact December 2 output inventories and timings. All 336 Aioi fits were fresh. The standing suite uses JC DNA. The empirical LG+R4 eight-core speed measurement uses separate matched allocations. [Method records and empirical comparison](validation/empirical-matrix-cache-20261203.md)

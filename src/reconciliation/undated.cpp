@@ -4,6 +4,7 @@
 #include "aioi/likelihood.hpp"
 #include "aioi/error.hpp"
 #include "aioi/memory.hpp"
+#include "aioi/search.hpp"
 #include "aioi/tree_update.hpp"
 #include "aioi/detail/positive_recipients.hpp"
 #include "aioi/detail/paired_recipients.hpp"
@@ -970,6 +971,129 @@ std::vector<Inside> UndatedDtl::join_batched(const std::vector<std::pair<const I
     timing.finish();
     for(std::size_t k=0;k<results.size();++k) {results[k].values=std::move(solved[k]);normalize(results[k]);}
     return results;
+}
+std::optional<std::vector<double>> UndatedDtl::independent_root_likelihoods(
+        const RootCandidates& roots,std::size_t max_workspace_bytes) const {
+    const auto& p=*impl_;
+    const auto count=roots.size();
+    if(p.optimized || p.reference_solve!=ReferenceSolve::batched ||
+       p.reference_aggregation!=RecipientAggregation::positive_subtrees || MemoryBudget::current() || !count)
+        return std::nullopt;
+    const auto& tree=roots.tree();
+    const auto& adjacent=roots.adjacency();
+    if(adjacent.empty()) return std::vector<double>{evaluate(tree,0.).log_likelihood};
+    if(tree.nodes[tree.root].children.size()!=2) return std::nullopt;
+
+    struct Direction {
+        std::array<std::size_t,2> inputs{},consumers{};
+        unsigned pending=0,consumer_count=0;
+        Inside owned;
+        const Inside* value=nullptr;
+    };
+    // Bound the extra directional workspace. Include tree/schedule metadata,
+    // per-vector allocator overhead and live dense RHS tiles. A model with an
+    // explicit analysis memory plan retains its original per-root evaluation.
+    constexpr std::size_t block=4*detail::DenseLu::tile_width;
+    constexpr std::size_t metadata=sizeof(Direction)+12*sizeof(std::size_t)+64;
+    if(p.n>max_workspace_bytes/(sizeof(double)+sizeof(unsigned))) return std::nullopt;
+    const auto state_bytes=p.n*sizeof(double)+p.leaf_index.size()*sizeof(unsigned);
+    if(state_bytes>max_workspace_bytes || metadata>max_workspace_bytes-state_bytes) return std::nullopt;
+    const auto slots=max_workspace_bytes/(state_bytes+metadata);
+    constexpr auto working_slots=8*block;
+    if(slots<=working_slots || *count>(slots-working_slots)/2) return std::nullopt;
+
+    std::vector<Direction> messages(2*(*count));
+    std::vector<std::array<std::size_t,3>> outward(adjacent.size());
+    std::size_t edge_count=0;
+    for(NodeId a=0;a<adjacent.size();++a) {
+        const auto& neighbors=adjacent[a];
+        if(!neighbors.empty() && neighbors.size()!=1 && neighbors.size()!=3) return std::nullopt;
+        for(std::size_t j=0;j<neighbors.size();++j) {
+            const auto b=neighbors[j].first;
+            if(b<=a) continue;
+            // Iterate in exactly the native RootCandidates edge and child order.
+            const auto& other=adjacent[b];
+            const auto reverse=std::find_if(other.begin(),other.end(),[&](const auto& item){return item.first==a;});
+            if(reverse==other.end() || reverse-other.begin()>=3) invalid("Invalid conditional-root edge");
+            outward[a][j]=2*edge_count;
+            outward[b][static_cast<std::size_t>(reverse-other.begin())]=2*edge_count+1;
+            ++edge_count;
+        }
+    }
+    if(edge_count!=*count) invalid("Invalid conditional-root edge count");
+    std::vector<std::size_t> ready;
+    ready.reserve(messages.size());
+    std::vector<const Inside*> observations(p.leaf_index.size());
+    for(NodeId from=0;from<adjacent.size();++from) {
+        const auto degree=adjacent[from].size();
+        for(std::size_t j=0;j<degree;++j) {
+            const auto output=outward[from][j];
+            auto& target=messages[output];
+            if(degree==1) {
+                const auto& label=tree.nodes[from].label;
+                auto& saved=observations[p.leaf_index.at(p.mapping.at(label))];
+                if(!saved) {target.owned=leaf(label);saved=&target.owned;}
+                target.value=saved;
+                ready.push_back(output);
+            }
+            for(std::size_t k=0;k<degree;++k) if(k!=j) {
+                const auto input=outward[from][k]^1;
+                target.inputs[target.pending++]=input;
+                auto& source=messages[input];
+                source.consumers[source.consumer_count++]=output;
+            }
+        }
+    }
+    auto publish=[&](std::size_t id) {
+        const auto& source=messages[id];
+        for(unsigned j=0;j<source.consumer_count;++j) {
+            const auto target=source.consumers[j];
+            if(--messages[target].pending==0) ready.push_back(target);
+        }
+    };
+    const auto leaves=ready.size();
+    for(std::size_t i=0;i<leaves;++i) publish(ready[i]);
+    std::vector<std::pair<const Inside*,const Inside*>> operands;
+    operands.reserve(block);
+    auto join_operands=[&] {
+        auto values=join_batched(operands);
+        p.cache_stats.joins+=values.size();
+        timing_count(TimingCounter::dtl_joins,values.size());
+        return values;
+    };
+    for(std::size_t first=leaves;first<ready.size();) {
+        const auto end=std::min(first+block,ready.size());
+        operands.clear();
+        for(std::size_t i=first;i<end;++i) {
+            const auto& inputs=messages[ready[i]].inputs;
+            operands.emplace_back(messages[inputs[0]].value,messages[inputs[1]].value);
+        }
+        auto joined=join_operands();
+        for(std::size_t i=first;i<end;++i) {
+            const auto id=ready[i];
+            auto& message=messages[id];
+            message.owned=std::move(joined[i-first]);
+            // At eta zero, the independent mixture preserves a finite unit
+            // conditional and zeros the inside vector for an impossible clade.
+            if(message.owned.log_scale==negative_infinity)
+                std::fill(message.owned.values.begin(),message.owned.values.end(),0.);
+            message.value=&message.owned;
+            publish(id);
+        }
+        first=end;
+    }
+    if(ready.size()!=messages.size()) invalid("Incomplete conditional-root directions");
+    const double correction=p.ascertainment?-std::log(p.z):0.;
+    std::vector<double> likelihoods;
+    likelihoods.reserve(edge_count);
+    for(std::size_t first=0;first<edge_count;first+=block) {
+        operands.clear();
+        for(std::size_t i=first;i<std::min(first+block,edge_count);++i)
+            operands.emplace_back(messages[2*i].value,messages[2*i+1].value);
+        for(const auto& root:join_operands())
+            likelihoods.push_back(log_probability(root)+correction);
+    }
+    return likelihoods;
 }
 ReconciliationScore UndatedDtl::evaluate_batched(const Tree& tree,double eta) const {
     TimingScope timing(TimingPhase::reconciliation_evaluate);

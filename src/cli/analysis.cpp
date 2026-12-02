@@ -36,12 +36,14 @@ std::string array(const std::vector<double>& a) {std::string out="[";for(std::si
 std::string conditional_roots(const Tree& tree,const ReconciliationBackend& dtl,double eta,bool mad_rooting,
                               bool emit_diagnostics,LossRootWeights* loss_weights,
                               const std::string& evidence,const detail::EdgeLogLikelihoods* seq,unsigned root_cycles,
-                              const std::string& root_model,const detail::DirectionalFits& fits) {
+                              const std::string& root_model,const detail::DirectionalFits& fits,bool dense_constant) {
     TimingScope timing(TimingPhase::root_diagnostics);
     RootInsideReuse reuse(&dtl,tree);
     std::optional<detail::MadRootWeights> mad_weights;
     if(mad_rooting) mad_weights.emplace(tree);
     RootCandidates roots(tree);std::vector<double> likelihoods,weighted;
+    const auto* dense=dense_constant && eta==0 ? dynamic_cast<const UndatedDtl*>(&dtl) : nullptr;
+    const auto independent=dense ? dense->independent_root_likelihoods(roots) : std::nullopt;
     const bool report_only=evidence=="auto" && seq;
     std::vector<double> event_logits;
     const auto& logits=(mad_weights || seq)?weighted:likelihoods;
@@ -58,7 +60,7 @@ std::string conditional_roots(const Tree& tree,const ReconciliationBackend& dtl,
     double feasible_peak=-std::numeric_limits<double>::infinity();
     double peak=-std::numeric_limits<double>::infinity();
     while(roots.next()) {
-        const double ll=dtl.evaluate(roots.tree(),eta).log_likelihood;
+        const double ll=independent ? independent->at(likelihoods.size()) : dtl.evaluate(roots.tree(),eta).log_likelihood;
         likelihoods.push_back(ll);
         const double prior=mad_weights ? mad_weights->log_weight(roots.tree()) : 0.;
         if(report_only) event_logits.push_back(ll+prior);
@@ -787,7 +789,8 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
     const auto root_support=(options.root_support || need_weights) && final_dtl && feasible
         ?conditional_roots(result.tree,*final_dtl,eta,options.search.mad_rooting,options.root_support,
                            need_weights ? &loss_weights : nullptr,options.root_evidence,
-                           circulation && sequence_root_scores ? &*sequence_root_scores : nullptr,options.root_cycles,options.root_model,directional_fits):"null";
+                           circulation && sequence_root_scores ? &*sequence_root_scores : nullptr,options.root_cycles,options.root_model,directional_fits,
+                           constant_undated && (report.reconciliation=="DL" || report.reconciliation=="DTL")):"null";
     const int code=!feasible?4:result.budget_exhausted?6:0;
     if(options.local_msc=="diagnostic"&&!local_guide) prepare_guide();
     const auto local_diagnostics=local_guide?local_guide->diagnostics(result.tree,options.local_msc=="off"?"eta-"+options.msc_eta:options.local_msc):"null";

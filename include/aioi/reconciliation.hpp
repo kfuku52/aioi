@@ -8,6 +8,7 @@
 namespace aioi {
 namespace detail {class DtlGraftLikelihood;class SprDtlScores;}
 class CandidateTreeView;
+class RootCandidates;
 struct DtlParameters { double duplication=.1, transfer=.1, loss=.1; };
 enum class RecipientAggregation {explicit_sum,positive_subtrees};
 enum class ReferenceSolve {scalar,batched};
@@ -90,6 +91,10 @@ public:
     UndatedDtl& operator=(const UndatedDtl&) = delete;
     Inside leaf(const std::string&) const;
     Inside join(const Inside&, const Inside&) const;
+    // Independent report-only eta-zero scores in native root order. Retain
+    // per-root evaluation when directional storage exceeds the extra allowance.
+    std::optional<std::vector<double>> independent_root_likelihoods(
+        const RootCandidates&,std::size_t max_workspace_bytes=1024ULL*1024*1024) const;
     double log_probability(const Inside&) const;
     ReconciliationScore evaluate(const Tree&, double eta=0) const override;
     ReconciliationScore evaluate(const CandidateTreeView&,double eta=0) const override;

@@ -73,6 +73,45 @@ void check_leaf_verification_columns() {
         expect(retained==clean,"Failed leaf solve contaminated a later successful verification");
     }
 }
+void check_dense_root_directions() {
+    using namespace aioi;
+    const auto species=parse_newick("((A,B),C);",true);
+    QualityResult quality;
+    for(const auto& label:species.leaf_labels()) quality.species[label].detection=.83;
+    const std::map<std::string,std::string> mapping{{"a","A"},{"a2","A"},{"b","B"},{"c","C"}};
+    for(const auto rates:{DtlParameters{.25,0,.1},DtlParameters{.25,.02,.1},DtlParameters{0,0,0}})
+    for(const std::string origin:{"uniform","crown"}) for(const bool condition:{false,true}) {
+        UndatedDtl dense(species,quality,mapping,rates,origin,condition,false,false,
+                         RecipientAggregation::positive_subtrees,ReferenceSolve::batched);
+        for(const auto text:{"(((b,c),a),a2);","((a,b),c);","(c,a2);","a;"}) {
+            const auto tree=parse_newick(text,false);
+            RootCandidates roots(tree);
+            const auto scores=dense.independent_root_likelihoods(roots);
+            expect(scores.has_value(),"Missing independent conditional root scores");
+            if(tree.nodes.size()>1)
+                expect(!dense.independent_root_likelihoods(roots,1),"Oversize directional workspace was admitted");
+            std::size_t count=0,returned=0;
+            const auto& chosen=tree.nodes[tree.root].children;
+            while(roots.next()) {
+                const auto& candidate=roots.tree();
+                const auto& ends=candidate.nodes[candidate.root].children;
+                if(ends==chosen || (ends.size()==2 && chosen.size()==2 && ends[0]==chosen[1] && ends[1]==chosen[0]))
+                    ++returned;
+                close(scores->at(count++),dense.evaluate(candidate,0.).log_likelihood,1e-9);
+            }
+            expect(count==scores->size() && returned==1,"Conditional-root coverage or returned flag differs");
+        }
+    }
+    RootCandidates roots(parse_newick("(((b,c),a),a2);",false));
+    UndatedDtl optimized(species,quality,mapping,{.25,.02,.1});
+    expect(!optimized.independent_root_likelihoods(roots),"Search state used by independent root report");
+    UndatedDtl reference(species,quality,mapping,{.25,.02,.1},"uniform",true,false,false,
+                         RecipientAggregation::positive_subtrees,ReferenceSolve::batched);
+    auto duplicate_tree=parse_newick("((a,a2),b);",false);
+    for(auto& node:duplicate_tree.nodes) if(node.label=="a2") node.label="a";
+    RootCandidates duplicates(duplicate_tree);
+    expect(!reference.independent_root_likelihoods(duplicates),"Duplicate-tip native enumeration changed");
+}
 void check_parallel_tiles() {
     aioi::TimingSession session(true);
     aioi::TimingScope run(aioi::TimingPhase::run);
@@ -92,6 +131,7 @@ void check_parallel_tiles() {
 }
 int main() {try {
     check_parallel_tiles();
+    check_dense_root_directions();
     check_leaf_verification_columns();
     std::uint64_t matrix_digest=14695981039346656037ULL;
     std::mt19937 rng(2026101601);aioi::TimingSession session(true);aioi::TimingScope run(aioi::TimingPhase::run);
