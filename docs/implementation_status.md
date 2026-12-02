@@ -1,3 +1,7 @@
+## December 3 — experimental fixed-mean FreeRate weight update
+
+Two additional full scorer evaluations improved a cold fixed-tree fit on real 10,000-tip Kew DNA by 120.115690 log units. On the same data in ordinary branch-optimizing topology searches, the dedicated eight-core comparisons produced identical DNA and protein trees, branch lengths, coefficients and trace files. Both returned their original likelihoods after one round. Direct post-search reweighting gained 0.002446 on DNA and 0.001050 on protein. The general inference method retains its existing fitting rule. The experiment passed the five-method comparison and release, sanitizer and Linux tests. [Empirical runs, numerical controls and reproducible experimental patch](validation/fixed-mean-r4-weights-20261203.md)
+
 ## December 3 — One and eight workers on the complete conditional-root report
 
 On 10,000 copies the current fixed-topology GTR+R4/DTL report took 46.96 / 42.97 and 46.99 / 43.80 seconds with one / eight workers on paired Shirokane allocations. All 19,997 root records agreed. These capped commands cover verification and report generation without topology exploration. [Per-process measurements](validation/ten-thousand-root-report-thread-scaling-20261203.md)
