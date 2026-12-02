@@ -1,3 +1,7 @@
+## December 2 — search precision on 502-copy DNA and protein
+
+Starting from the same IQ-TREE tree within each alphabet, disabling the explicit one-log-unit SPR stop added 219 seconds on GTR+R4 and 639 seconds on LG+R4 to median eight-core search time. Independent fixed-DTL joint scores improved by 0.1126 and 0.0005 respectively. Both practical endpoints recovered the same positive-length splits as the corresponding stricter search. The 36 DNA and 24 protein fits reached their specified stopping rules and were independently rescored. [DNA results](validation/og502-dna-stopping-20261202.md) and [protein results](validation/og502-protein-stopping-20261202.md)
+
 ## December 2 — eight-worker FreeRate model fitting on 10,000 tips
 
 At the same evaluation ceilings and on the same eight physical cores, splitting the model fit across eight workers reduced full-search wall time by a median 1.16–1.17× on simulated GTR+R4 and 1.08–1.11× on simulated LG+R4. Kew locus 4471 gave 1.025× for GTR+R4 and 0.970× for LG+R4. All 18 paired comparisons reproduced the tree with branch lengths, fitted model, likelihood, trace and evaluation count. Each run stopped at its evaluation ceiling. The selected code passed 108 reference, 84 sanitizer and 75 Linux tests. [Search work, 400-second controls and comparison evidence](validation/large-freerate-workers-20261202.md)
