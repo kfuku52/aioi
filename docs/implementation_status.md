@@ -1,3 +1,9 @@
+## December 2 — shared DTL graft likelihoods on 502-tip DNA
+
+On the 502-copy, 24-species Triphyophyllum OG0000042 DNA alignment (1,503 sites), the adaptive GTR+R4/DTL search now shares rooted reconciliation likelihoods across eligible SPR attachments. Full searches on eight physical Shirokane cores took a median 377.9 s against 731.2 s before this change and 263.7 s for GeneRax 2.1.3 on the same allocations. All 6 matched comparisons reproduced the previous rooted tree with branch lengths, model and native sequence, DTL and joint scores. The respective common fixed-DTL and GeneRax-EVAL joint advantages over GeneRax were 9.16 and 0.95 log units.
+
+Each of macOS and Linux checked 3,962,904 empirical attachment scores over two trees and two rate vectors. The maximum difference from ordinary DTL scoring was 4.09e-12 log units. This acceleration covers zero-eta undated DTL on eligible 500–999-tip adaptive DNA searches with up to 32 species-tree leaves and eight or more requested threads. The unbounded, radius-two and unscreened radius-four scans retain the ordinary contender and final checks. All 108 reference-enabled and all 84 sanitizer tests passed on macOS. [Matched runs, complete numerical checks and wall-budget controls](validation/dtl-graft-og502-20261202.md)
+
 ## December 2 — 0.1.46-dev FreeRate search delivery
 
 Merged the FreeRate improvements with 0.1.45 input provenance and output transaction handling. The FIFO replacement regression now synchronizes at the quality input after parsing the mapping and passed 30 consecutive optimized runs. Release passed 83 native and 107 reference-enabled tests, the installed version check, and all 83 sanitizer tests. All 21 original bundle hashes matched. All 560 fresh default-method fits reproduced the preceding FreeRate trees, scores and RF metrics. [Delivery evidence](validation/free-rate-delivery-046-20261202.json)

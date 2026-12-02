@@ -1,3 +1,15 @@
+## December 2 — DNA DTL graft likelihoods
+
+The registered 112-input suite used the default search and a single worker per fit. All 560 trees, objectives and RF metrics matched the 0.1.46-dev release. All 336 Aioi evaluations are fresh on the selected macOS arm64 binary under concurrent local validation. The 224 GeneRax timings reuse individually verified runs from December 2. Each method had a 60-second wall ceiling and a 500,000-evaluation ceiling. Missing, partial, failed and timeout counts were zero. The independent verifier checked 1,120 RF values. [Matched runs, complete numerical checks and wall-budget controls](validation/dtl-graft-og502-20261202.md)
+
+| Method | Complete | Normalized RF | Family-mean wall seconds |
+|---|---:|---:|---:|
+| GeneRax DL | 112/112 | 0.1300 | 0.279 |
+| GeneRax DTL | 112/112 | 0.0981 | 0.305 |
+| aioi DL | 112/112 | 0.1336 | 0.267 |
+| aioi DTL | 112/112 | 0.1046 | 0.245 |
+| aioi DTLX | 112/112 | 0.0866 | 0.619 |
+
 ## December 2 — 0.1.46-dev FreeRate delivery
 
 112 inputs per method, one worker per fit. All 560 runs were fresh on macOS arm64 during concurrent local verification, with a 60-second wall ceiling and 500,000 evaluation ceiling. All 1,120 independent RF checks passed. Missing, partial, failed and timeout counts were zero. [Protocol and verification](validation/free-rate-delivery-046-20261202.json)
