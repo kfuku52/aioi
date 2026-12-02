@@ -1,3 +1,7 @@
+## December 3 — distant cut selection on 10,000 tips
+
+All 32 before/after scores across eight GTR+R4 and LG+R4 panels matched independent whole-tree evaluations within 10⁻⁹. Stratified cuts improved the joint score by 630.20 on simulated C DNA and reduced RF from 78 to 38. B DNA gained 2.40 and RF increased from 120 to 122. A capped C DNA native search retained RF 36 when rerooting preceded the distant scan. The selection strategy remains experimental. [Complete panel, matched search budgets and candidate counts](validation/ten-thousand-distant-cuts-20261203.md)
+
 ## December 3 — distant SPR moves on 502 Kew species
 
 From the published D2HGDH tree, the existing single-start adaptive SPR search reached −154,091.1350 in 22 rounds. IQ-TREE reproduced its fixed-state likelihood. At shared coefficients and independently refitted branch lengths, the topology scored 4.88 log units above the best of the three completed IQ-TREE trees. From the earlier radius-four endpoint, a single distance-14 SPR gained 138.65 while all 1,000 locally fitted NNIs yielded at most 0.017. The additional sampled-site search spent more evaluations on this locus. [Full search budgets, independent fits and all move screens](validation/kew502-distant-spr-20261203.md)
