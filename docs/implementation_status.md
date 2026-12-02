@@ -1,3 +1,7 @@
+## December 3 — fixed-tree FreeRate probabilities on very short branches
+
+The compact GTR+R4 and LG+R4 model fitter recovers finite likelihoods on positive subnormal branches and preserves zero probability for incompatible states on zero-length branches. All six empirical 502-tip and 10,000-tip fits retained their original coefficients, likelihoods and evaluation counts. Independent pruning covered 4,608 site/category probabilities and 1,120 exact zeros. The actual source passed 110 release/reference, 86 sanitizer and 77 Linux tests, plus the 560-fit standing comparison. [Numerical bounds, six empirical fits and validation](validation/fixed-tree-r4-numerics-20261203.md)
+
 ## December 3 — DTL scoring across large SPR neighborhoods
 
 Eight-core joint inference on 10,000 copies and 1,000 species took 249.94 / 218.72 and 247.15 / 217.46 seconds before / after for GTR+R4. The LG+R4 pairs took 319.54 / 283.14 and 344.20 / 311.58 seconds. All four comparisons reached the same evaluation cap with equal fitted models, scores, trees and accepted-move traces. [Native comparisons, output checks and scope](validation/batched-spr-reconciliation-20261203.md)

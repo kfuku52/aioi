@@ -1,3 +1,15 @@
+## December 3 — extreme branch probabilities during fixed-tree FreeRate fitting
+
+All five methods completed all 112 inputs across 20 families. The new executable preserved all 560 scientific records, including likelihoods, parameter estimates, tree hashes and evaluation counts. Independent verification recomputed 1,120 RF distances. The suite used one worker, a 60-second wall ceiling and up to 500,000 Aioi evaluations. The 336 Aioi runs were fresh on the shared Mac. The 224 GeneRax runs reuse verified December 2 timings. Failed, missing, partial and timed-out counts were zero. [Numerical bounds, six empirical fits and validation](validation/fixed-tree-r4-numerics-20261203.md)
+
+| Method | Complete | Mean RF | Mean wall s |
+|---|---:|---:|---:|
+| GeneRax DL | 112/112 | 0.1300 | 0.2794 |
+| GeneRax DTL | 112/112 | 0.0981 | 0.3050 |
+| Aioi DL | 112/112 | 0.1336 | 1.0962 |
+| Aioi DTL | 112/112 | 0.1046 | 1.0039 |
+| Aioi DTLX | 112/112 | 0.0866 | 2.9069 |
+
 ## December 3 — DTL scoring across large SPR neighborhoods
 
 All five methods completed 112/112 cases in 20 families, with zero missing, failed, partial or timed-out rows. All 560 scientific results agreed with the previous AVX-512 forward build and all 1,120 independent RF checks passed. The common ceiling was one worker and 60 wall seconds with at most 500,000 Aioi evaluations. The 336 Aioi runs were fresh on the shared Mac. GeneRax reused its 224 verified December 2 timings. [Native comparisons, output checks and scope](validation/batched-spr-reconciliation-20261203.md)

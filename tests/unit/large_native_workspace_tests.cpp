@@ -4,6 +4,8 @@
 #include <cmath>
 #include <iostream>
 #include <numeric>
+#include <limits>
+#include <tuple>
 #include <random>
 #include <stdexcept>
 #include <string>
@@ -22,6 +24,82 @@ void near(double a,double b) {
     if(!std::isfinite(a)||!std::isfinite(b)||std::abs(a-b)>1e-7)
         throw std::runtime_error("Large shared-root likelihood differs from independent BEAGLE");
 }
+// The first three observations form a star with a zero edge to A and two
+// positive edges to C (DNA) or R (LG). All other tips are missing at this site.
+// Dropping this column isolates its probability through the public fitter.
+void tiny_fixed_r4_probabilities() {
+    for (const auto datatype : {aioi::Datatype::dna, aioi::Datatype::aa}) {
+        const bool dna = datatype == aioi::Datatype::dna;
+        auto fit = [&](const aioi::Tree& tree, bool include, std::vector<double> rates,
+                       std::vector<double> weights) {
+            aioi::ValidationReport report;
+            report.reconciliation = "none";
+            report.model = aioi::parse_model(dna ? "GTR+R4" : "LG+R4",datatype);
+            auto& al = report.alignment;
+            al.datatype = datatype;
+            al.columns = al.sites = 64 + static_cast<unsigned>(include);
+            const auto missing = (std::uint64_t{1} << (dna ? 4 : 20)) - 1;
+            for (unsigned tip = 0; tip < 502; ++tip) {
+                auto& row = al.masks["t" + std::to_string(tip)];
+                if (include) row.push_back(tip == 0 ? 1 : tip < 3 ? 2 : missing);
+                for (unsigned site = 0; site < 64; ++site)
+                    row.push_back(tip >= 3 && tip < 9 && (site & (1U << (tip - 3))) ? 2 : 1);
+            }
+            aioi::SubstitutionParameters p;
+            p.free_rate_weights = std::move(weights);
+            p.free_rate_rates = std::move(rates);
+            aioi::SequenceLikelihood seq(al,aioi::make_substitution(report.model,datatype,p),true,true);
+            seq.enable_model_fit_pattern_classes();
+            aioi::SearchModel search{seq};
+            aioi::DtlParameters dtl;
+            std::unique_ptr<aioi::ReconciliationBackend> recon;
+            aioi::ParameterEstimator estimator(report,{},"uniform",true,false,p,dtl,recon,search);
+            aioi::JointScore score;
+            score.sequence = -std::numeric_limits<double>::infinity();
+            score.update_objective();
+            std::size_t count = 0;
+            estimator.fit_sequence(tree,score,count,1);
+            if (count != 1) throw std::runtime_error("Unexpected fixed-model regression evaluation count");
+            return std::tuple{score.sequence,aioi::make_substitution(report.model,datatype,p),
+                              seq.model_fit_pattern_classes_used()};
+        };
+        auto tree = [&](std::string first, std::string second) {
+            return aioi::parse_newick("(((t0:0,t1:"+first+"):0,t2:"+second+"):0,"+subtree(3,502)+");",false);
+        };
+        const std::vector<double> equal(4,1.);
+        const auto [calibration,initial,active] = fit(tree(".1",".2"),false,equal,equal);
+        if (!active) continue;
+        const auto tiny = tree("1e-16","5e-324");
+        // Three zero-rate categories isolate the single positive category.
+        // The last profile checks the full mixture at unequal positive rates.
+        for (unsigned profile = 0; profile < 5; ++profile) {
+            std::vector<double> rates = {0.,0.,0.,1.};
+            std::vector<double> weights = {1.,1.,1.,static_cast<double>(profile+1)};
+            if (profile == 4) {rates = {.13,.6,1.,2.7}; weights = {.2,.3,.15,.35};}
+            const auto [with,model,on] = fit(tiny,true,rates,weights);
+            const auto [without,other,enabled] = fit(tiny,false,rates,weights);
+            if (!on || !enabled || model.q != other.q || model.rates != other.rates)
+                throw std::runtime_error("Fixed-model controls selected different parameters");
+            double moment = 0.;
+            for (std::size_t i = 0; i < model.rates.size(); ++i)
+                moment += model.weights[i] * model.rates[i] * model.rates[i];
+            // With equal DNA exchangeabilities this is F81, Q_AC = pi_C/mu.
+            // The LG Q_AR below is obtained directly from the published table,
+            // normalized to unit mean rate with 70-digit decimal arithmetic.
+            const auto& pi = model.frequencies;
+            const double q = dna ? pi[1] / (1 - std::inner_product(pi.begin(),pi.end(),pi.begin(),0.))
+                                 : 0.0237800836188452475;
+            const double expected = std::log(pi[0]) + 2 * std::log(q) + std::log(1e-16)
+                + std::log(std::numeric_limits<double>::denorm_min()) + std::log(moment);
+            if (!std::isfinite(with) || !std::isfinite(without) || std::abs((with-without)-expected)>1e-8)
+                throw std::runtime_error("Fixed-model tiny-branch mixture differs from its analytic probability");
+        }
+        const auto [impossible,zero_model,enabled] = fit(tree("0","0"),true,equal,equal);
+        if (impossible != -std::numeric_limits<double>::infinity())
+            throw std::runtime_error("A conflicting zero-length site received positive probability");
+    }
+}
+
 void fixed_r4_parameter_trials() {
     constexpr unsigned tips = 1000;
     for (const auto datatype : {aioi::Datatype::dna, aioi::Datatype::aa}) {
@@ -215,6 +293,7 @@ void large_root_scale_accuracy() {
 }
 }
 int main() {try {
+    tiny_fixed_r4_probabilities();
     large_root_scale_accuracy();
     fixed_r4_parameter_trials();
     parallel_fixed_r4_trials(8192,16,false);

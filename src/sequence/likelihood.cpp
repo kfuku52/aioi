@@ -17,6 +17,7 @@
 #include <limits>
 #include <map>
 #include <numeric>
+#include <numbers>
 #include <set>
 #include <sstream>
 #include <span>
@@ -1636,9 +1637,90 @@ struct SequenceLikelihood::FixedModelFit::PatternBand {
         }
     }
 
+    template<std::size_t States>
+    static std::array<double, States * States> log_transition(
+            const std::array<double, States * States>& matrix, const Substitution& model,
+            double length, double rate) {
+        constexpr double impossible = -std::numeric_limits<double>::infinity();
+        const double log_time = length > 0 && rate > 0 ? std::log(length) + std::log(rate) : impossible;
+        std::array<double, States * States> result;
+        for (std::size_t k = 0; k < matrix.size(); ++k) {
+            // Fixed-model GTR exchangeabilities and frequency ratios are bounded
+            // by ParameterEstimator; LG has a fixed positive generator. At times
+            // below 2^-512 the omitted terms in a positive off-diagonal Qij*t
+            // are smaller than binary64 relative precision even at those bounds.
+            if (log_time != impossible && log_time < -512 * std::numbers::ln2 &&
+                k / States != k % States && matrix[k] < std::numeric_limits<double>::min())
+                result[k] = std::log(model.q[k]) + log_time;
+            else
+                result[k] = matrix[k] > 0 ? std::log(matrix[k]) : impossible;
+        }
+        return result;
+    }
+
+    // A node with an unsafe lower bound carries logarithmic partials.
+    // Safe parents can read a log-space child across a positive transition.
+    template<std::size_t States, std::size_t Categories>
+    static void log_rows(Buffer& dst, const Buffer& left, const Buffer& right,
+                         const std::array<double, States * States>& left_matrix,
+                         const std::array<double, States * States>& right_matrix,
+                         std::span<const detail::FixedModelPatternClasses::ChildClasses> children,
+                         std::size_t cat, bool left_tip, bool right_tip, bool left_log, bool right_log,
+                         bool output_log, bool root, const Substitution& model,
+                         double left_length, double right_length, double rate) {
+        constexpr double impossible = -std::numeric_limits<double>::infinity();
+        const auto lm = log_transition<States>(left_matrix, model, left_length, rate);
+        const auto rm = log_transition<States>(right_matrix, model, right_length, rate);
+        const auto& frequencies = model.frequencies;
+        for (std::size_t row = 0; row < children.size(); ++row) {
+            const auto l = children[row][0], r = children[row][1];
+            const auto li = l * Categories + cat, ri = r * Categories + cat;
+            const auto target = row * Categories + cat;
+            const double inherited = left.scales[li] + right.scales[ri];
+            auto* output = dst.partials.data() + target * States;
+            const auto* lp = left.partials.data() + States * (left_tip ? l : li);
+            const auto* rp = right.partials.data() + States * (right_tip ? r : ri);
+            std::array<double, States> lx, rx;
+            for (std::size_t i = 0; i < States; ++i) {
+                lx[i] = left_log ? lp[i] : std::log(lp[i]);
+                rx[i] = right_log ? rp[i] : std::log(rp[i]);
+            }
+            double maximum = impossible;
+            for (std::size_t i = 0; i < States; ++i) {
+                double a = impossible, b = impossible;
+                for (std::size_t j = 0; j < States; ++j) {
+                    a = logadd(a, lm[i * States + j] + lx[j]);
+                    b = logadd(b, rm[i * States + j] + rx[j]);
+                }
+                output[i] = a + b;
+                maximum = std::max(maximum, output[i]);
+            }
+            if (root) {
+                // The existing root reduction reads linear partials. Store
+                // the already integrated category likelihood in its scale.
+                double score = impossible;
+                for (std::size_t i = 0; i < States; ++i)
+                    score = logadd(score, std::log(frequencies[i]) + output[i]);
+                const auto peak = static_cast<std::size_t>(std::max_element(frequencies.begin(), frequencies.end()) - frequencies.begin());
+                dst.scales[target] = inherited + score - std::log(frequencies[peak]);
+                std::fill_n(output, States, 0.0);
+                output[peak] = 1.0;
+            } else if (maximum == impossible) {
+                dst.scales[target] = impossible;
+                std::fill_n(output, States, output_log ? impossible : 0.0);
+            } else {
+                dst.scales[target] = inherited + maximum;
+                for (std::size_t i = 0; i < States; ++i) {
+                    output[i] -= maximum;
+                    if (!output_log) output[i] = std::exp(output[i]);
+                }
+            }
+        }
+    }
+
     template<std::size_t States, std::size_t Categories, class CopyTransition>
     void prune(const Tree& tree, const Substitution& model, PruningBuffers& storage,
-               unsigned first_category, CopyTransition copy_transition) {
+               unsigned first_category, std::span<const std::uint8_t> log_categories, CopyTransition copy_transition) {
         auto& buffers = storage.slots;
 #if AIOI_APPLE_ARM64_CLANG21_RELEASE || AIOI_NATIVE_AVX20_ENABLED
         auto& projected_classes = storage.projected_classes;
@@ -1669,6 +1751,14 @@ struct SequenceLikelihood::FixedModelFit::PatternBand {
                 const auto rate = model.rates[first_category + cat];
                 copy_transition(tree.nodes[left].length.value_or(.1) * rate, left_matrix);
                 copy_transition(tree.nodes[right].length.value_or(.1) * rate, right_matrix);
+                const auto bit = 1U << (first_category + cat);
+                if ((log_categories[id] | log_categories[left] | log_categories[right]) & bit) {
+                    log_rows<States, Categories>(dst, a, b, left_matrix, right_matrix, entry.children, cat,
+                        tree.nodes[left].leaf(), tree.nodes[right].leaf(), log_categories[left] & bit,
+                        log_categories[right] & bit, log_categories[id] & bit, id == tree.root, model,
+                        tree.nodes[left].length.value_or(.1), tree.nodes[right].length.value_or(.1), rate);
+                    continue;
+                }
 #if AIOI_APPLE_ARM64_CLANG21_RELEASE || AIOI_NATIVE_AVX20_ENABLED
                 if (share_projections) {
                     const auto& left_classes = classes.nodes[left];
@@ -1706,7 +1796,7 @@ struct SequenceLikelihood::FixedModelFit::PatternBand {
 
     template<std::size_t States>
     void prune_category(const Tree& tree, const Substitution& model, unsigned cat,
-                        std::span<const double> factors,std::span<const double> columns) {
+                        std::span<const double> factors,std::span<const double> columns, std::span<const std::uint8_t> log_categories) {
         auto& storage = categories[cat];
         // A different model can have different eigenvectors even at the same effective length.
         // Both signed zeros map to positive zero, so this key cannot be a cache hit.
@@ -1723,7 +1813,7 @@ struct SequenceLikelihood::FixedModelFit::PatternBand {
             }
             std::copy_n(cached, out.size(), out.begin());
         };
-        prune<States, 1>(tree, model, storage.pruning, cat, copy_transition);
+        prune<States, 1>(tree, model, storage.pruning, cat, log_categories, copy_transition);
         const auto& entry = classes.nodes[tree.root];
         const auto& root = storage.pruning.slots[entry.slot];
         for (std::size_t row = 0; row < entry.children.size(); ++row) {
@@ -1743,19 +1833,85 @@ struct SequenceLikelihood::FixedModelFit::PatternBand {
 
 struct SequenceLikelihood::FixedModelFit::Workspace {
     const unsigned workers;
+    std::vector<double> edge_log_length;
+    std::vector<std::array<double,4>> state_width;
+    std::size_t max_span = 0;
+    bool has_log_categories = false;
+    std::vector<std::uint8_t> log_categories;
+    double shortest_log_length=std::numeric_limits<double>::infinity();
     PatternBand first;
     std::unique_ptr<PatternBand> second;
 
     Workspace(const Tree& tree, const Impl& kernel, unsigned worker_count)
-        : workers(worker_count),
+        : workers(worker_count),edge_log_length(tree.nodes.size()),log_categories(tree.nodes.size()),
           first(tree, kernel, std::span(kernel.patterns.masks).first(
                     workers == 8 ? kernel.patterns.masks.size() / 2 : kernel.patterns.masks.size()), workers == 1) {
+        std::vector<std::size_t> span_counts(tree.nodes.size());
+        for (NodeId id : first.classes.order) {
+            for (NodeId child : tree.nodes[id].children) {
+                const double length = tree.nodes[child].length.value_or(.1);
+                edge_log_length[child] = length > 0 ? std::log2(length) : -std::numeric_limits<double>::infinity();
+                if (length > 0) shortest_log_length = std::min(shortest_log_length, edge_log_length[child]);
+                span_counts[id] += length > 0 ? 1 : span_counts[child];
+            }
+            max_span = std::max(max_span, span_counts[id]);
+        }
         if (workers == 8) {
             const auto masks = std::span(kernel.patterns.masks);
             second = std::make_unique<PatternBand>(tree, kernel, masks.subspan(masks.size() / 2), false);
         }
     }
 
+    void prepare_scaling(const Tree& tree, const Substitution& model) {
+        // If t>0, uniformization of e^(sQ) at s=min(t,1/lambda) gives
+        // Pij(t) >= e^-1 min(qij) s. Multiplication by P(t-s) preserves
+        // that floor. The sum of the two child widths bounds each positive
+        // parent partial relative to its maximum, including along zero edges.
+        double minimum_q = std::numeric_limits<double>::infinity(), lambda = 0;
+        for (std::size_t i = 0; i < model.states; ++i) {
+            lambda = std::max(lambda, -model.q[i * model.states + i]);
+            for (std::size_t j = 0; j < model.states; ++j)
+                if (i != j) minimum_q = std::min(minimum_q, model.q[i * model.states + j]);
+        }
+        constexpr double safe_width = 800.0;  // Leave room for the last transition product and root integration.
+        const bool extreme_root = *std::min_element(model.frequencies.begin(), model.frequencies.end()) < 0x1p-64;
+        const double offset = std::numbers::log2e - std::log2(minimum_q);
+        const double log_lambda = std::log2(lambda);
+        std::array<double, 4> rate_bits;
+        double widest_edge = 0;
+        for (std::size_t cat = 0; cat < 4; ++cat) {
+            rate_bits[cat] = model.rates[cat] > 0 ? -std::log2(model.rates[cat]) : 0.0;
+            if (model.rates[cat] > 0 && std::isfinite(shortest_log_length))
+                widest_edge = std::max(widest_edge, offset + std::max(log_lambda, rate_bits[cat] - shortest_log_length));
+        }
+        if (!extreme_root && (max_span == 0 || widest_edge * static_cast<double>(max_span) <= safe_width)) {
+            if (has_log_categories) std::fill(log_categories.begin(), log_categories.end(), 0);
+            has_log_categories = false;
+            return;
+        }
+        has_log_categories = true;
+        state_width.resize(tree.nodes.size());
+        for (NodeId id : first.classes.order) {
+            if (tree.nodes[id].leaf()) continue;
+            std::uint8_t mask = 0;
+            for (std::size_t cat = 0; cat < 4; ++cat) {
+                double width = 0;
+                if (model.rates[cat] > 0) {
+                    for (NodeId child : tree.nodes[id].children) {
+                        const double log_length = edge_log_length[child];
+                        width += std::isfinite(log_length)
+                            ? offset + std::max(log_lambda, rate_bits[cat] - log_length)
+                            : state_width[child][cat];
+                    }
+                }
+                state_width[id][cat] = width;
+                if (width > safe_width || (id == tree.root && extreme_root)) {
+                    mask |= static_cast<std::uint8_t>(1U << cat);
+                }
+            }
+            log_categories[id] = mask;
+        }
+    }
     template<std::size_t States>
     void prune_parallel(const Tree& tree, Impl& kernel) {
         const auto& model=kernel.substitution;
@@ -1770,7 +1926,7 @@ struct SequenceLikelihood::FixedModelFit::Workspace {
                 const unsigned jobs = second ? 8 : 4;
                 for (unsigned job = worker; job < jobs; job += workers) {
                     auto& band = job < 4 ? first : *second;
-                    band.prune_category<States>(tree, model, job % 4, factors, columns);
+                    band.prune_category<States>(tree, model, job % 4, factors, columns, log_categories);
                 }
             } catch (...) {
                 errors[worker] = std::current_exception();
@@ -1801,13 +1957,14 @@ struct SequenceLikelihood::FixedModelFit::Workspace {
 
     template<std::size_t States>
     double score(const Tree& tree, Impl& kernel) {
+        prepare_scaling(tree,kernel.substitution);
         {
             TimingScope timing(TimingPhase::native_prepare);
             timing_count(TimingCounter::sequence_checked_rows, first.classes.order.size());
             timing_count(TimingCounter::native_partials, first.classes.order.size());
             timing_count(TimingCounter::native_matrices, first.classes.order.size() - 1);
             if (workers == 1) {
-                first.prune<States, 4>(tree, kernel.substitution, first.serial, 0, [&](double length, std::span<double> out) {
+                first.prune<States, 4>(tree, kernel.substitution, first.serial, 0, log_categories, [&](double length, std::span<double> out) {
                     kernel.copy_transition(length, out);
                 });
             } else {
