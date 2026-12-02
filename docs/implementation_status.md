@@ -1,3 +1,7 @@
+## December 3 — unrestricted SPR screening on two independent Kew loci
+
+On published starting trees with 502 single-copy species, screening additional regrafts on 128 sites increased wall time in all four eight-core searches. IQ-TREE fixed-topology refits improved by 26.02 and 25.27 log units for DNA and protein on locus 4691 and fell by 44.57 and 7.54 on locus 4757. All eight searches reached the practical stopping condition. [Matched runs and preregistered species selection](validation/independent-kew-502-search-20261203.md)
+
 ## December 3 — fixed-tree FreeRate probabilities on very short branches
 
 The compact GTR+R4 and LG+R4 model fitter recovers finite likelihoods on positive subnormal branches and preserves zero probability for incompatible states on zero-length branches. All six empirical 502-tip and 10,000-tip fits retained their original coefficients, likelihoods and evaluation counts. Independent pruning covered 4,608 site/category probabilities and 1,120 exact zeros. The actual source passed 110 release/reference, 86 sanitizer and 77 Linux tests, plus the 560-fit standing comparison. [Numerical bounds, six empirical fits and validation](validation/fixed-tree-r4-numerics-20261203.md)
