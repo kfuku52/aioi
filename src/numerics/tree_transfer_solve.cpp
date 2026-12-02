@@ -267,6 +267,71 @@ void TreeTransferSolve::solve_inplace(std::vector<double>& result,double toleran
     if(residual>tolerance*std::max(norm,1e-100)) throw Error(ExitCode::numerical,"Tree-transfer linear solve residual exceeds tolerance");
     restore.committed=true;
 }
+// Reverse accumulation through the linear factored solve. For y=A^-T b,
+// the returned doubles must also satisfy the original transposed equations.
+std::vector<double> TreeTransferSolve::solve_transposed(const std::vector<double>& rhs,double tolerance) const {
+    if(rhs.size()!=size_ || !(tolerance>0 && std::isfinite(tolerance)))
+        throw Error(ExitCode::numerical,"Invalid transposed tree-transfer RHS");
+    auto& incoming_adjoint=incoming_;
+    auto& total_adjoint=total_source_;
+    auto& node_adjoint=node_source_;
+    incoming_adjoint.resize(size_);
+    total_adjoint.resize(size_);
+    node_adjoint.resize(size_);
+    double norm=0.;
+    for(std::size_t i=0;i<size_;++i) {
+        if(!std::isfinite(rhs[i])) throw Error(ExitCode::numerical,"Nonfinite transposed RHS");
+        norm=std::max(norm,std::abs(rhs[i]));
+        incoming_adjoint[i]=node_gain_[i]*rhs[i];
+    }
+    for(const auto& f:forks_)
+        incoming_adjoint[f.id]+=right_gain_[f.id]*incoming_adjoint[f.left]+left_gain_[f.id]*incoming_adjoint[f.right];
+    node_adjoint[root_]=0.;
+    total_adjoint[root_]=0.;
+    std::vector<double> result(size_);
+    for(auto it=forks_.rbegin();it!=forks_.rend();++it) {
+        const auto id=it->id,l=it->left,r=it->right;
+        const auto source=(rhs[id]+node_adjoint[id]+total_adjoint[id])/diagonal_[id];
+        result[id]=static_cast<double>(source);
+        node_adjoint[l]=left_[id]*source;
+        node_adjoint[r]=right_[id]*source;
+        const auto left_sum=incoming_adjoint[r]+total_adjoint[id]+node_gain_[r]*node_adjoint[r];
+        const auto right_sum=incoming_adjoint[l]+total_adjoint[id]+node_gain_[l]*node_adjoint[l];
+        total_adjoint[l]=(left_sum+total_gain_[r]*right_sum)/denominator_[id];
+        total_adjoint[r]=(right_sum+total_gain_[l]*left_sum)/denominator_[id];
+    }
+    for(auto id:leaves_)
+        result[id]=static_cast<double>((rhs[id]+node_adjoint[id]+total_adjoint[id])/diagonal_[id]);
+    // A^T applies the donor-specific transfer coefficient before summing
+    // across incomparable species. The directed child couplings originate
+    // at the parent, including when the two sisters have different weights.
+    auto& sums=node_adjoint;
+    auto& parent_term=total_adjoint;
+    for(auto id:leaves_) sums[id]=static_cast<long double>(recipient_[id])*result[id];
+    for(const auto& f:forks_)
+        sums[f.id]=static_cast<long double>(recipient_[f.id])*result[f.id]+sums[f.left]+sums[f.right];
+    sums[root_]=0.;
+    parent_term[root_]=0.;
+    long double residual=0.;
+    auto check=[&](NodeId id) {
+        const auto v=static_cast<long double>(diagonal_[id])*result[id]-parent_term[id]-sums[id]-rhs[id];
+        if(!std::isfinite(v)) throw Error(ExitCode::numerical,"Nonfinite transposed tree-transfer residual");
+        residual=std::max(residual,std::abs(v));
+    };
+    for(auto it=forks_.rbegin();it!=forks_.rend();++it) {
+        const auto id=it->id,l=it->left,r=it->right;
+        check(id);
+        const auto for_left=sums[id]+sums[r],for_right=sums[id]+sums[l];
+        sums[l]=for_left;sums[r]=for_right;
+        parent_term[l]=static_cast<long double>(left_[id])*result[id];
+        parent_term[r]=static_cast<long double>(right_[id])*result[id];
+    }
+    for(auto id:leaves_) check(id);
+    if(residual>tolerance*std::max(norm,1e-100))
+        throw Error(ExitCode::numerical,"Transposed tree-transfer residual exceeds tolerance");
+    return result;
+}
+
 std::size_t TreeTransferSolve::working_memory_bytes() const {
     std::size_t bytes=sizeof(*this)+leaves_.capacity()*sizeof(NodeId)+forks_.capacity()*sizeof(Fork);
     for(const auto* vector:std::array<const std::vector<double>*,4>{&diagonal_,&left_,&right_,&recipient_}) bytes+=vector->capacity()*sizeof(double);

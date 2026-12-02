@@ -1,0 +1,161 @@
+#include "aioi/detail/spr_dtl_neighborhood.hpp"
+#include "aioi/detail/cpu_budget.hpp"
+#include <algorithm>
+#include <atomic>
+#include <cstdlib>
+#include <new>
+#include <cmath>
+#include <iostream>
+#include <stdexcept>
+
+namespace allocation {
+thread_local bool owner = false;
+thread_local bool counting = false;
+thread_local std::size_t count = 0;
+// A value of -1 disables injection. Only the selected thread class counts.
+std::atomic<long> remaining{-1};
+std::atomic<bool> on_owner{false};
+} // namespace allocation
+void *operator new(std::size_t bytes) {
+    if (allocation::counting)
+        ++allocation::count;
+    if (allocation::remaining.load(std::memory_order_relaxed) >= 0 &&
+        allocation::on_owner.load(std::memory_order_relaxed) == allocation::owner &&
+        allocation::remaining.fetch_sub(1, std::memory_order_relaxed) == 0)
+        throw std::bad_alloc();
+    if (void *p = std::malloc(bytes ? bytes : 1))
+        return p;
+    throw std::bad_alloc();
+}
+void *operator new[](std::size_t bytes) { return ::operator new(bytes); }
+void operator delete(void *p) noexcept { std::free(p); }
+void operator delete[](void *p) noexcept { std::free(p); }
+void operator delete(void *p, std::size_t) noexcept { std::free(p); }
+void operator delete[](void *p, std::size_t) noexcept { std::free(p); }
+
+namespace {
+void check(bool v, const char *msg) {
+    if (!v)
+        throw std::runtime_error(msg);
+}
+double tick() {
+    static double now = 0;
+    return ++now;
+}
+bool close(double x, double y) { return x == y || std::abs(x - y) < 1e-9; }
+std::string tree_text(unsigned first, unsigned last) {
+    if (last - first == 1)
+        return "g" + std::to_string(first);
+    const unsigned middle = (first + last) / 2;
+    return "(" + tree_text(first, middle) + "," + tree_text(middle, last) + ")";
+}
+
+void stream_boundaries() {
+    using namespace aioi;
+    const auto species = parse_newick(tree_text(0, 8) + ";", true);
+    const auto genes = parse_newick(tree_text(0, 72) + ";", false);
+    QualityResult quality;
+    std::map<std::string, std::string> mapping;
+    for (const auto &label : species.leaf_labels())
+        quality.species[label].detection = .9;
+    for (unsigned i = 0; i < 72; ++i)
+        mapping["g" + std::to_string(i)] = "g" + std::to_string((3 * i) % 8);
+    UndatedDtl dtl(species, quality, mapping, {.19, .11, .23});
+    allocation::owner = true;
+    SprCandidates cursor(genes, 0);
+    detail::SprNeighborhoodStream scores(genes, dtl, cursor, 3);
+    constexpr std::size_t count = 8192 + 1217;
+    for (std::size_t i = 0; i < count; ++i) {
+        check(cursor.next(), "Premature end of test SPR cursor");
+        if (i == 0 || i == 8192) {
+            check(!scores.next(cursor.move(), 0), "An empty budget advanced the SPR stream");
+            {
+                detail::CpuBudget budget({}, tick, 3., tick);
+                check(!scores.next(cursor.move(), count - i), "Expired refill exposed a row");
+            }
+            for (bool owner : {true, false, true}) {
+                allocation::on_owner = owner;
+                allocation::remaining = owner ? 2 : 0;
+                bool failed = false;
+                try {
+                    static_cast<void>(scores.next(cursor.move(), count - i));
+                } catch (const std::bad_alloc &) {
+                    failed = true;
+                }
+                allocation::remaining = -1;
+                check(failed, "Allocation fault missed its block");
+            }
+        }
+        const auto value = scores.next(cursor.move(), count - i);
+        check(value.has_value(), "Missing ordered score after retry");
+        if (i % 193 == 0 || i == 8192 || i + 1 == count) {
+            const auto ref = dtl.evaluate(cursor.view());
+            check(close(value->log_likelihood, ref.log_likelihood) &&
+                      close(value->log_unconditional, ref.log_unconditional) &&
+                      value->log_ascertainment_correction == ref.log_ascertainment_correction,
+                  "Block boundary changed the DTL score");
+        }
+    }
+    check(scores.workers_used() > 1 && scores.workers_used() <= 3, "Unexpected worker count");
+    check(cursor.next() && !scores.next(cursor.move(), 12), "Short refill must return control to full scoring");
+}
+} // namespace
+int main() try {
+    using namespace aioi;
+    const auto species = parse_newick("((A,B),(C,D));", true);
+    const auto genes = parse_newick("((((a,b),(c,d)),((e,f),(g,h))),((i,j),(k,l)));", false);
+    std::map<std::string, std::string> mapping;
+    const std::string labels = "ABABABCDABCC";
+    for (std::size_t i = 0; i < labels.size(); ++i)
+        mapping.emplace(std::string(1, static_cast<char>('a' + i)), std::string(1, labels[i]));
+    QualityResult quality;
+    double detection = .13;
+    for (auto &s : species.leaf_labels()) {
+        quality.species[s].detection = detection;
+        detection += .2;
+    }
+    size_t checked = 0;
+    for (const auto params : {DtlParameters{.2, .01, .3}, DtlParameters{.001, .2, .01}, DtlParameters{0, .05, .17}})
+        for (bool condition : {false, true})
+            for (auto origin : {"uniform", "crown"}) {
+                UndatedDtl model(species, quality, mapping, params, origin, condition);
+                UndatedDtl dense(species, quality, mapping, params, origin, condition, false, false);
+                for (unsigned radius : {0, 2, 4}) {
+                    std::vector<SprMove> moves;
+                    std::vector<ReconciliationScore> ordinary, reference;
+                    for (SprCandidates it(genes, radius); it.next();) {
+                        moves.push_back(it.move());
+                        ordinary.push_back(model.evaluate(it.view()));
+                        reference.push_back(dense.evaluate(it.tree()));
+                    }
+                    auto slice = std::span<const SprMove>(moves).subspan(1, moves.size() - 2);
+                    auto single = detail::SprDtlNeighborhood::make(genes, model, 1);
+                    auto multi = detail::SprDtlNeighborhood::make(genes, model, 8);
+                    check(single && multi, "Missing positive-transfer workspace");
+                    const auto serial = single->score(slice), parallel = multi->score(slice);
+                    check(serial.values.size() == slice.size(), "Incomplete SPR results");
+                    check(serial.values == parallel.values, "SPR results depend on worker count");
+                    check(!detail::SprDtlNeighborhood::make(genes, dense, 1),
+                          "Dense reference entered optimized scoring");
+                    for (size_t i = 0; i < slice.size(); ++i) {
+                        check(close(serial.values[i], ordinary[i + 1].log_likelihood) &&
+                                  close(serial.values[i], reference[i + 1].log_likelihood),
+                              "SPR value differs from full ordinary or dense fit");
+                        check(close(serial.ascertainment, reference[i + 1].log_ascertainment_correction),
+                              "Ascertainment mismatch");
+                        ++checked;
+                    }
+                    detail::CpuBudget budget(.1, tick);
+                    check(multi->score(slice).values.empty(), "Interrupted SPR returned partial results");
+                }
+            }
+    UndatedDtl dl(species, quality, mapping, {.1, 0, .2});
+    check(!detail::SprDtlNeighborhood::supports(dl) && !detail::SprDtlNeighborhood::make(genes, dl, 2),
+          "Zero transfer entered the transpose scorer");
+    stream_boundaries();
+    check(checked > 1000, "Insufficient SPR placements checked");
+    std::cout << checked << " signed SPR inspections\n";
+} catch (const std::exception &e) {
+    std::cerr << e.what() << '\n';
+    return 1;
+}

@@ -1,3 +1,7 @@
+## December 3 — DTL scoring across large SPR neighborhoods
+
+Eight-core joint inference on 10,000 copies and 1,000 species took 249.94 / 218.72 and 247.15 / 217.46 seconds before / after for GTR+R4. The LG+R4 pairs took 319.54 / 283.14 and 344.20 / 311.58 seconds. All four comparisons reached the same evaluation cap with equal fitted models, scores, trees and accepted-move traces. [Native comparisons, output checks and scope](validation/batched-spr-reconciliation-20261203.md)
+
 ## December 3 — Conditional-root scoring within an explicit memory limit
 
 On 502 Triphyophyllum copies, all 1,001 conditional-root scores agreed across 24 paired comparisons. Under a 256 MiB cap, GTR+R4/DTL took 2.231 seconds before and 0.192 seconds after. With 10,000 copies and an 8 GiB budget, the new code completed all 19,997 outputs in 73.33 and 77.18 seconds. The previous implementation timed out at 180 seconds on both allocations. The completed reports matched the verified unbounded result. [Native comparisons, output checks and scope](validation/memory-limited-conditional-roots-20261203.md)

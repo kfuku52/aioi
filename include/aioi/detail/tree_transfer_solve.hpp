@@ -15,6 +15,7 @@ public:
     // Reuse an owned RHS as the result. On failure its original bytes are
     // restored so the caller can retry the same equation with another solver.
     void solve_inplace(std::vector<double>&, double tolerance=1e-10) const;
+    std::vector<double> solve_transposed(const std::vector<double>& rhs,double tolerance=1e-12) const;
     std::size_t working_memory_bytes() const;
 private:
     struct Fork {NodeId id,left,right;};

@@ -1,3 +1,4 @@
+#include "aioi/detail/spr_dtl_neighborhood.hpp"
 #include "aioi/detail/cpu_budget.hpp"
 #include "aioi/search.hpp"
 #include "aioi/detail/mad_rooting.hpp"
@@ -656,7 +657,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         std::optional<std::size_t> ranked_spr_radius;
         auto evaluate_spr=[&](const CandidateTreeView& candidate,SprMove move,JointScore& score,
                               std::optional<detail::SprSequenceLikelihood>& batch,detail::DtlGraftLikelihood* grafts=nullptr,
-                              detail::SprDtlScores* parallel=nullptr) {
+                              detail::SprDtlScores* parallel=nullptr, detail::SprNeighborhoodStream* large=nullptr) {
             std::optional<double> likelihood;
             if(batch&&result.evaluations<options.max_evaluations) {
                 likelihood=batch->score(move.pruned,move.target,options.max_evaluations-result.evaluations);
@@ -673,6 +674,11 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 reconciliation=parallel->next(move,options.max_evaluations-result.evaluations);
                 result.spr_scoring_workers_used=std::max(result.spr_scoring_workers_used,parallel->workers_used());
                 if(!reconciliation) {stop_cpu();return false;}
+            }
+            if(large && result.evaluations<options.max_evaluations) {
+                reconciliation=large->next(move,options.max_evaluations-result.evaluations);
+                result.spr_scoring_workers_used=std::max(result.spr_scoring_workers_used,large->workers_used());
+                if(stop_cpu())return false;
             }
             return evaluate_placement(candidate,score,likelihood?&*likelihood:nullptr,reconciliation?&*reconciliation:nullptr);
         };
@@ -710,6 +716,14 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 batch.emplace(current,seq.compressed_patterns(),seq.current_substitution(),radius,
                               parallel?2u:options.spr_scoring_workers,parallel?&parallel->activity():nullptr);
             }
+            std::optional<detail::SprNeighborhoodStream> large;
+            if(!filter && nni_scoring_eligible && taxa>=4096 && model.eta==0 && !options.mad_rooting &&
+               options.inside_cache.bytes==InsideCacheLimits{}.bytes && options.inside_cache.entries==InsideCacheLimits{}.entries &&
+               options.max_evaluations-result.evaluations>=1024) {
+                const auto* dtl=dynamic_cast<const UndatedDtl*>(model.reconciliation);
+                if(dtl && dtl->extinction().size()>=511 && detail::SprDtlNeighborhood::supports(*dtl))
+                    large.emplace(current,*dtl,candidates,options.spr_scoring_workers);
+            }
             auto grafts=prepare_dtl_grafts(batch && (size || radius==2 || radius==4) && !filter,radius);
             ProgressWork work(size?"candidate":"prune_entry",
                 track_work?std::optional{size.value_or(candidates.prune_scan_size())}:std::nullopt);
@@ -722,7 +736,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                     continue;
                 }
                 JointScore score;++result.topology_candidates;
-                const auto view=candidates.view();if(!evaluate_spr(view,move,score,batch,grafts.get(),parallel.get())) return false;
+                const auto view=candidates.view();if(!evaluate_spr(view,move,score,batch,grafts.get(),parallel.get(),large?&*large:nullptr)) return false;
                 if(learn) {
                     auto& seen=nearby_scores[move.pruned][direction(move)];
                     if(score.objective>seen) seen=score.objective;

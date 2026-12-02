@@ -1,3 +1,7 @@
+#include "aioi/detail/spr_dtl_neighborhood.hpp"
+#include "aioi/detail/cpu_budget.hpp"
+#include <atomic>
+#include <future>
 #include "aioi/detail/verification_workers.hpp"
 #include "aioi/reconciliation.hpp"
 #include "aioi/timing.hpp"
@@ -863,6 +867,386 @@ std::unique_ptr<UndatedDtl> UndatedDtl::with_parameters(DtlParameters p) const {
     return std::unique_ptr<UndatedDtl>(new UndatedDtl(std::make_unique<Impl>(impl_->context,p,impl_->ascertainment,impl_->optimized,impl_->reuse_inside,impl_->reference_aggregation,impl_->reference_solve,impl_->optimized_recipients,impl_->optimized_solve)));
 }
 ReconciliationCacheStatistics UndatedDtl::cache_statistics() const {auto s=impl_->cache_stats;s.entries=impl_->cache.size()+impl_->raw_cache.size()+impl_->compact_cache.size()+impl_->compact_raw.size();s.metadata_entries=impl_->shapes.size()+impl_->leaf_shapes.size();return s;}
+struct detail::SprDtlNeighborhood::Workspace {
+    struct Row {
+        Inside inside;
+        std::vector<double> means;
+    };
+    struct Visit {
+        NodeId id;
+        Inside adjoint;
+    };
+    const Tree &tree;
+    const UndatedDtl &model;
+    const UndatedDtl::Impl &config;
+    const std::size_t states;
+
+    const unsigned lanes;
+    std::vector<NodeId> order, rank, sequence;
+    std::vector<std::size_t> ids, depth;
+    std::vector<Row> rows;
+    std::vector<std::unique_ptr<TreeTransferSolve>> factors;
+    std::vector<std::unique_ptr<UndatedDtl>> models;
+    double ascertainment = 0., correction = 0.;
+    std::atomic_bool cancelled = false;
+
+    Workspace(const Tree &source_tree, const UndatedDtl &source_model, unsigned requested)
+        : tree(source_tree), model(source_model), config(*model.impl_), states(config.n),
+          lanes(std::clamp(requested, 1u, 8u)), order(postorder(tree)), rank(tree.nodes.size()),
+          ids(tree.nodes.size()), depth(tree.nodes.size()) {}
+    bool stop(unsigned lane) {
+        if (lane == 0 && CpuBudget::expired())
+            cancelled.store(true, std::memory_order_relaxed);
+        return cancelled.load(std::memory_order_relaxed);
+    }
+    Row finish(Inside value, const UndatedDtl &lane) const {
+        value.counts.clear();
+        Row row{std::move(value), {}};
+        lane.impl_->recipient_means(row.inside.values, row.means);
+        return row;
+    }
+    std::vector<double> source(const Row &a, const Row &b) const {
+        const auto &x = a.inside.values;
+        const auto &y = b.inside.values;
+        std::vector<double> rhs(states);
+        for (std::size_t i = 0; i < states; ++i) {
+            rhs[i] = 2 * config.pd[i] * x[i] * y[i];
+            rhs[i] += config.pt[i] * (x[i] * b.means[i] + y[i] * a.means[i]);
+        }
+        for (const auto &f : config.context->forks)
+            rhs[f.id] += config.ps[f.id] * (x[f.left] * y[f.right] + y[f.left] * x[f.right]);
+        return rhs;
+    }
+    Row join(const Row &a, const Row &b, const UndatedDtl &lane) const {
+        Inside result;
+        result.values = lane.impl_->solve(source(a, b));
+        result.log_scale = a.inside.log_scale + b.inside.log_scale;
+        normalize(result);
+        return finish(std::move(result), lane);
+    }
+    Inside outside_child(const Inside &parent, const Row &sibling, const TreeTransferSolve &factor) const {
+        std::vector<double> rhs(states, 0.);
+        {
+            std::vector<long double> sums(states);
+            for (std::size_t i = 0; i < states; ++i)
+                if (config.context->recipient_count[i])
+                    sums[i] = static_cast<long double>(parent.values[i]) * config.pt[i] * sibling.inside.values[i] /
+                              config.context->recipient_count[i];
+            for (const auto &f : config.context->forks)
+                sums[f.id] += sums[f.left] + sums[f.right];
+            sums[config.species.root] = 0.;
+            for (auto it = config.context->forks.rbegin(); it != config.context->forks.rend(); ++it) {
+                const auto left = sums[it->id] + sums[it->right], right = sums[it->id] + sums[it->left];
+                sums[it->left] = left;
+                sums[it->right] = right;
+            }
+            for (std::size_t i = 0; i < states; ++i)
+                rhs[i] = static_cast<double>(sums[i]);
+        }
+        for (std::size_t i = 0; i < states; ++i) {
+            const auto part = 2 * config.pd[i] * sibling.inside.values[i] + config.pt[i] * sibling.means[i];
+            rhs[i] += parent.values[i] * part;
+        }
+        for (const auto &f : config.context->forks) {
+            const auto weight = parent.values[f.id] * config.ps[f.id];
+            rhs[f.left] += weight * sibling.inside.values[f.right];
+            rhs[f.right] += weight * sibling.inside.values[f.left];
+        }
+        Inside result;
+        result.values = factor.solve_transposed(rhs);
+        result.log_scale = parent.log_scale + sibling.inside.log_scale;
+        normalize(result);
+        return result;
+    }
+    bool initialize() {
+        // Gene subtrees with identical ordered child rows share the same inside likelihood.
+        std::map<std::string, std::size_t> tips;
+        std::map<std::pair<std::size_t, std::size_t>, std::size_t> shapes;
+        std::vector<unsigned> copies(config.leaf_index.size());
+        rows.reserve(tree.nodes.size());
+        for (const auto id : order) {
+            if (stop(0))
+                return false;
+            const auto &node = tree.nodes[id];
+            if (node.leaf()) {
+                const auto &species = config.mapping.at(node.label);
+                ++copies[config.leaf_index.at(species)];
+                auto [it, added] = tips.try_emplace(species, rows.size());
+                if (added)
+                    rows.push_back(finish(model.leaf(node.label), model));
+                ids[id] = it->second;
+            } else {
+                if (node.children.size() != 2)
+                    return false;
+                const auto left = node.children[0], right = node.children[1];
+                auto [it, added] = shapes.try_emplace(std::pair{ids[left], ids[right]}, rows.size());
+                if (added)
+                    rows.push_back(join(rows[ids[left]], rows[ids[right]], model));
+                ids[id] = it->second;
+            }
+        }
+        correction = config.ascertainment ? -std::log(config.z) : 0.;
+        ascertainment = correction;
+        for (const auto count : copies)
+            correction -= std::lgamma(count + 1.);
+        std::vector<double> recipient(states);
+        for (std::size_t i = 0; i < states; ++i)
+            if (config.context->recipient_count[i])
+                recipient[i] = config.pt[i] * config.e[i] / double(config.context->recipient_count[i]);
+        for (unsigned k = 0; k < lanes; ++k) {
+            if (stop(0))
+                return false;
+            factors.push_back(std::make_unique<TreeTransferSolve>(config.species, config.diagonal, config.left,
+                                                                  config.right, recipient));
+            if (k)
+                models.push_back(model.with_parameters(config.parameters));
+        }
+        std::vector<NodeId> pending{tree.root};
+        while (!pending.empty()) {
+            const auto id = pending.back();
+            pending.pop_back();
+            rank[id] = sequence.size();
+            sequence.push_back(id);
+            for (const auto child : tree.nodes[id].children) {
+                depth[child] = depth[id] + 1;
+                pending.push_back(child);
+            }
+        }
+        return true;
+    }
+    SprDtlNeighborhood::Block score(std::span<const SprMove> moves) {
+        if (moves.empty())
+            return {};
+        // Mutable per-lane scratch is overwritten before every solve. A new block may retry the same cursor after
+        // an allocation failure.
+        cancelled.store(false, std::memory_order_relaxed);
+        struct Group {
+            NodeId cut, anchor;
+            std::size_t begin, end;
+        };
+        auto lca = [&](NodeId a, NodeId b) {
+            while (depth[a] > depth[b])
+                a = *tree.nodes[a].parent;
+            while (depth[b] > depth[a])
+                b = *tree.nodes[b].parent;
+            while (a != b) {
+                a = *tree.nodes[a].parent;
+                b = *tree.nodes[b].parent;
+            }
+            return a;
+        };
+        // Consecutive targets of one cut share a pruned tree. Their common ancestor
+        // bounds both the changed inside path and the outside traversal.
+        std::vector<Group> groups;
+        std::vector<bool> anchor_needed(tree.nodes.size()), path_needed(tree.nodes.size());
+        for (std::size_t begin = 0; begin < moves.size();) {
+            const auto cut = moves[begin].pruned;
+            const auto parent = *tree.nodes[cut].parent;
+            const auto grandparent = *tree.nodes[parent].parent;
+            auto lowest = rank[grandparent], highest = rank[grandparent];
+            auto end = begin;
+            while (end < moves.size() && moves[end].pruned == cut) {
+                const auto order_index = rank[moves[end].target];
+                lowest = std::min(lowest, order_index);
+                highest = std::max(highest, order_index);
+                ++end;
+            }
+            const auto anchor = lca(sequence[lowest], sequence[highest]);
+            groups.push_back({cut, anchor, begin, end});
+            anchor_needed[anchor] = true;
+            for (auto p = std::optional<NodeId>{anchor}; p && !path_needed[*p]; p = tree.nodes[*p].parent)
+                path_needed[*p] = true;
+            begin = end;
+        }
+        // Transpose the root likelihood through the unchanged part of the tree once.
+        Inside top;
+        top.values = factors[0]->solve_transposed(config.q);
+        normalize(top);
+        std::vector<Inside> anchor_weights(tree.nodes.size());
+        std::vector<Visit> branches;
+        branches.push_back({tree.root, std::move(top)});
+        while (!branches.empty()) {
+            if (stop(0))
+                return {};
+            auto current = std::move(branches.back());
+            branches.pop_back();
+            const auto &children = tree.nodes[current.id].children;
+            for (std::size_t i = 0; i < children.size(); ++i)
+                if (path_needed[children[i]])
+                    branches.push_back(
+                        {children[i], outside_child(current.adjoint, rows[ids[children[1 - i]]], *factors[0])});
+            if (anchor_needed[current.id])
+                anchor_weights[current.id] = std::move(current.adjoint);
+        }
+        std::vector<double> scores(moves.size(), negative_infinity);
+        std::atomic_size_t next = 0;
+        auto run = [&](unsigned lane) {
+            const auto &local = lane ? *models[lane - 1] : model;
+            std::vector<const Row *> down(tree.nodes.size());
+            for (auto id : order)
+                down[id] = &rows[ids[id]];
+            std::vector<std::size_t> mark(tree.nodes.size(), groups.size()),
+                target(tree.nodes.size(), moves.size());
+            std::vector<Visit> stack;
+            for (auto g = next.fetch_add(1); g < groups.size(); g = next.fetch_add(1)) {
+                if (stop(lane))
+                    return;
+                const auto &group = groups[g];
+                const auto cut = group.cut, anchor = group.anchor;
+                const auto parent = *tree.nodes[cut].parent, grandparent = *tree.nodes[parent].parent;
+                const auto &children = tree.nodes[parent].children;
+                const auto sibling = children[children[0] == cut ? 1 : 0];
+                auto child = [&](NodeId v) { return v == parent ? sibling : v; };
+                // Recompute only the inside rows between the suppressed parent and the anchor.
+                std::vector<Row> path;
+                path.reserve(depth[grandparent] - depth[anchor] + 1);
+                for (auto v = grandparent;; v = *tree.nodes[v].parent) {
+                    const auto &c = tree.nodes[v].children;
+                    path.push_back(join(*down[child(c[0])], *down[child(c[1])], local));
+                    down[v] = &path.back();
+                    if (v == anchor)
+                        break;
+                }
+                for (auto j = group.begin; j < group.end; ++j) {
+                    auto id = moves[j].target;
+                    target[id] = j;
+                    while (mark[id] != g) {
+                        mark[id] = g;
+                        if (id == anchor)
+                            break;
+                        id = (id == sibling) ? grandparent : *tree.nodes[id].parent;
+                    }
+                }
+                stack.push_back({anchor, anchor_weights[anchor]});
+                while (!stack.empty()) {
+                    if (stop(lane))
+                        return;
+                    auto visit = std::move(stack.back());
+                    stack.pop_back();
+                    const auto v = visit.id;
+                    if (target[v] != moves.size()) {
+                        // Applying the anchor adjoint to the graft RHS replaces a full root solve.
+                        const auto rhs = source(rows[ids[cut]], *down[v]);
+                        const auto dot = std::inner_product(visit.adjoint.values.begin(),
+                                                            visit.adjoint.values.end(), rhs.begin(), 0.);
+                        if (std::isfinite(dot) &&
+                            dot > std::numeric_limits<double>::min() * static_cast<double>(states))
+                            scores[target[v]] = std::log(dot) + visit.adjoint.log_scale +
+                                                rows[ids[cut]].inside.log_scale + down[v]->inside.log_scale +
+                                                correction;
+                        target[v] = moves.size();
+                    }
+                    const auto &c = tree.nodes[v].children;
+                    for (std::size_t side = 0; side < c.size(); ++side) {
+                        const auto v2 = child(c[side]);
+                        if (mark[v2] == g)
+                            stack.push_back(
+                                {v2, outside_child(visit.adjoint, *down[child(c[1 - side])], *factors[lane])});
+                    }
+                }
+                for (auto v = grandparent;; v = *tree.nodes[v].parent) {
+                    down[v] = &rows[ids[v]];
+                    if (v == anchor)
+                        break;
+                }
+            }
+        };
+        const auto worker_count = static_cast<unsigned>(std::min<std::size_t>(lanes, groups.size()));
+        std::vector<std::future<void>> futures;
+        futures.reserve(worker_count - 1);
+        for (unsigned lane = 1; lane < worker_count; ++lane)
+            futures.push_back(std::async(std::launch::async, run, lane));
+        run(0);
+        for (auto &task : futures) {
+            while (task.wait_for(std::chrono::milliseconds(2)) != std::future_status::ready)
+                stop(0);
+            task.get();
+        }
+        if (stop(0))
+            return {};
+        return {std::move(scores), ascertainment, worker_count};
+    }
+};
+
+bool detail::SprDtlNeighborhood::supports(const UndatedDtl &model) {
+    const auto &config = *model.impl_;
+    return config.optimized && config.reuse_inside && !config.triangular &&
+           config.optimized_solve == OptimizedSolve::tree_elimination;
+}
+detail::SprDtlNeighborhood::SprDtlNeighborhood(std::unique_ptr<Workspace> value) : workspace_(std::move(value)) {}
+detail::SprDtlNeighborhood::~SprDtlNeighborhood() = default;
+std::unique_ptr<detail::SprDtlNeighborhood>
+detail::SprDtlNeighborhood::make(const Tree &tree, const UndatedDtl &model, unsigned workers) {
+    if (tree.unrooted || !supports(model))
+        return {};
+    const auto &config = *model.impl_;
+    // One inside row and one recipient projection per distinct ordered subtree.
+    const auto max_rows = tree.nodes.size() / 2 + config.leaf_index.size();
+    if (max_rows > (384u * 1024 * 1024) / (2 * sizeof(double) * config.n + sizeof(Workspace::Row)))
+        return {};
+    auto workspace = std::make_unique<Workspace>(tree, model, workers);
+    if (!workspace->initialize())
+        return {};
+    return std::unique_ptr<SprDtlNeighborhood>(new SprDtlNeighborhood(std::move(workspace)));
+}
+detail::SprDtlNeighborhood::Block detail::SprDtlNeighborhood::score(std::span<const SprMove> moves) {
+    return workspace_->score(moves);
+}
+std::optional<ReconciliationScore> detail::SprNeighborhoodStream::next(SprMove move, std::size_t remaining) {
+    if (disabled_ || !remaining || CpuBudget::expired())
+        return {};
+    if (index_ == moves_.size()) {
+        if (remaining < 1024) {
+            disabled_ = true;
+            return {};
+        }
+        // Publish the cursor only after the entire block succeeds. A failed refill can retry this move.
+        SprCandidates trial(producer_);
+        std::vector<SprMove> moves;
+        const auto limit = std::min<std::size_t>(8192, remaining);
+        moves.reserve(limit);
+        while (moves.size() < limit && trial.next()) {
+            if ((moves.size() & 255) == 0 && CpuBudget::expired())
+                return {};
+            moves.push_back(trial.move());
+        }
+        if (moves.size() < 1024) {
+            disabled_ = true;
+            return {};
+        }
+        SprDtlNeighborhood::Block block;
+        try {
+            if (!workspace_)
+                workspace_ = SprDtlNeighborhood::make(tree_, model_, requested_);
+            if (workspace_)
+                block = workspace_->score(moves);
+        } catch (const Error &error) {
+            if (error.code() != ExitCode::numerical)
+                throw;
+            disabled_ = true;
+            return {};
+        }
+        if (block.values.empty()) {
+            disabled_ = true;
+            return {};
+        }
+        if (block.values.size() != moves.size())
+            throw std::logic_error("Incomplete SPR score block");
+        producer_ = std::move(trial);
+        workers_ = std::max(workers_, block.workers);
+        moves_ = std::move(moves);
+        block_ = std::move(block);
+        index_ = 0;
+    }
+    const auto expected = moves_[index_];
+    if (move.pruned != expected.pruned || move.target != expected.target)
+        throw std::logic_error("SPR score and search cursors differ");
+    const double value = block_.values[index_++];
+    if (!std::isfinite(value))
+        return {};
+    return ReconciliationScore{value - block_.ascertainment, block_.ascertainment, value, 0};
+}
+
 std::size_t UndatedDtl::working_memory_bytes() const {
     const auto& p=*impl_;std::size_t bytes=sizeof(Impl)+p.cache_stats.bytes+p.direction_bytes;
     bytes+=p.root_species.capacity()*sizeof(std::size_t)+p.root_layout.capacity()*sizeof(std::vector<NodeId>);

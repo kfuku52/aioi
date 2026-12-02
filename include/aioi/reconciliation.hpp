@@ -6,7 +6,7 @@
 #include <memory>
 
 namespace aioi {
-namespace detail {class DtlGraftLikelihood;class SprDtlScores;}
+namespace detail {class DtlGraftLikelihood;class SprDtlScores;class SprDtlNeighborhood;}
 class CandidateTreeView;
 class RootCandidates;
 struct DtlParameters { double duplication=.1, transfer=.1, loss=.1; };
@@ -123,6 +123,7 @@ public:
 private:
     friend class detail::DtlGraftLikelihood;
     friend class detail::SprDtlScores;
+    friend class detail::SprDtlNeighborhood;
     std::unique_ptr<UndatedDtl> clone_for_parallel_spr() const;
     friend class RootInsideReuse;
     void begin_root_reuse(const Tree&) const;
