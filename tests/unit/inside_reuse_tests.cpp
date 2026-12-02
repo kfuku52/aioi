@@ -65,7 +65,7 @@ int main() {try {
     aioi::UndatedDtl a(species,quality(species,.8),escaped,{.1,.04,.3});
     aioi::UndatedDtl b(species,quality(species,.8),escaped,{.1,.04,.3},"uniform",true,true,false);
     for(const auto& t:aioi::root_candidates(initial)) for(double eta:{0.,.3,1.}) compare(a,b,t,eta);
-    for(unsigned species_count:{4,64}) {
+    for(unsigned species_count:{4,24,64}) {
         const auto s=aioi::parse_newick(balanced(0,species_count)+";",true);
         const auto t=aioi::parse_newick(balanced(0,80)+";",false);
         std::map<std::string,std::string> map;for(unsigned i=0;i<80;++i) map["g"+std::to_string(i)]="g"+std::to_string(i%species_count);
@@ -96,7 +96,7 @@ int main() {try {
                     ++count;
                 }
                 const auto stats=cached.cache_statistics();
-                if(limits.entries==3) expect(species_count==64?stats.lru_evictions>0:stats.clears>0,"Tight budget eviction untested");
+                if(limits.entries==3) expect(species_count>=16?stats.lru_evictions>0:stats.clears>0,"Tight budget eviction untested");
                 if(limits.bytes>64*1024*1024)
                     expect(stats.joins<ordinary.cache_statistics().joins,"Constant cherry raw-join reuse untested");
                 if(expanded) {

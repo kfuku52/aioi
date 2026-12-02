@@ -424,6 +424,25 @@ struct UndatedDtl::Impl {
     mutable std::vector<long double> incomparable;
     mutable std::vector<std::size_t> exception_rows;
     mutable std::vector<double> solve_next,solve_means,join_means_left,join_means_right;
+    // Values may outlive their original clade-cache entries. A token is unique
+    // within this parameter generation, even after its inside value is evicted.
+    struct MeanSlot {
+        std::uint64_t token=0;
+        std::vector<double> means;
+    };
+    static constexpr std::size_t mean_slots=256;
+    mutable std::vector<MeanSlot> recent_means;
+
+    const std::vector<double>& projected_means(const std::vector<double>& values,std::uint64_t token) const {
+        if(recent_means.empty()) recent_means.resize(mean_slots);
+        auto& slot=recent_means[token%mean_slots];
+        if(slot.token!=token) {
+            slot.token=0;
+            recipient_means(values,slot.means);
+            slot.token=token;
+        }
+        return slot.means;
+    }
     RecipientAggregation reference_aggregation;
     ReferenceSolve reference_solve;
     OptimizedRecipients optimized_recipients;
@@ -832,6 +851,8 @@ std::size_t UndatedDtl::working_memory_bytes() const {
     for(const auto* v:std::array<const std::vector<double>*,15>{&p.ps,&p.pd,&p.pt,&p.pl,&p.e,&p.e_ext,&p.certificate,&p.dense_system,&p.diagonal,&p.left,&p.right,&p.solve_next,&p.solve_means,&p.join_means_left,&p.join_means_right}) bytes+=v->capacity()*sizeof(double);
     bytes+=(p.subtree.capacity()+p.ancestors.capacity()+p.incomparable.capacity())*sizeof(long double)+p.exception_rows.capacity()*sizeof(std::size_t);
     if(p.positive_recipients) bytes+=p.positive_recipients->working_memory_bytes();
+    bytes+=p.recent_means.capacity()*sizeof(Impl::MeanSlot);
+    for(const auto& slot:p.recent_means) bytes+=slot.means.capacity()*sizeof(double);
     if(p.paired_recipients) bytes+=p.paired_recipients->working_memory_bytes();
     if(p.solver) bytes+=p.solver->working_memory_bytes();
     if(p.tree_solver) bytes+=p.tree_solver->working_memory_bytes();
@@ -855,7 +876,7 @@ Inside UndatedDtl::leaf(const std::string& gene) const {
 Inside UndatedDtl::join(const Inside& u,const Inside& v) const {
     return join_impl(u,v,false);
 }
-Inside UndatedDtl::join_impl(const Inside& u,const Inside& v,bool skip_recipient_means) const {
+Inside UndatedDtl::join_impl(const Inside& u,const Inside& v,bool skip_recipient_means,std::uint64_t left_token,std::uint64_t right_token) const {
     const auto& p=*impl_;Inside result;result.counts.resize(u.counts.size());double label_scale=0;
     for(std::size_t i=0;i<u.counts.size();++i) {
         result.counts[i]=u.counts[i]+v.counts[i];
@@ -874,9 +895,23 @@ Inside UndatedDtl::join_impl(const Inside& u,const Inside& v,bool skip_recipient
     auto& um=p.optimized?p.join_means_left:um_storage;auto& vm=p.optimized?p.join_means_right:vm_storage;
     // Only normalized internal operands take the zero-transfer shortcut.
     // The independent reference, public join and transfer derivative keep the full operator.
-    if(!skip_recipient_means) p.recipient_pair_means(u.values,v.values,um,vm);
+    std::span<const double> left_means,right_means;
+    if(!skip_recipient_means) {
+        if(left_token && right_token) {
+            left_means=p.projected_means(u.values,left_token);
+            if(left_token!=right_token && left_token%Impl::mean_slots==right_token%Impl::mean_slots) {
+                // Preserve the left operand when the two tokens select one slot.
+                p.recipient_means(v.values,vm);
+                right_means=vm;
+            } else right_means=p.projected_means(v.values,right_token);
+        } else {
+            p.recipient_pair_means(u.values,v.values,um,vm);
+            left_means=um;
+            right_means=vm;
+        }
+    }
     for(std::size_t i=0;i<p.n;++i) {
-        const double wu=skip_recipient_means?0:um[i],wv=skip_recipient_means?0:vm[i];
+        const double wu=skip_recipient_means?0:left_means[i],wv=skip_recipient_means?0:right_means[i];
         source[i]=2*p.pd[i]*u.values[i]*v.values[i]+p.pt[i]*(u.values[i]*wv+v.values[i]*wu);
         const auto& c=p.species.nodes[i].children;
         if(!c.empty()) source[i]+=p.ps[i]*(u.values[c[0]]*v.values[c[1]]+v.values[c[0]]*u.values[c[1]]);
@@ -1053,8 +1088,19 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
         // previously evaluated a small tree, discard its untracked cache once.
         impl_->compact_cache.clear();impl_->compact_raw.clear();impl_->cache_stats.bytes=0;impl_->use_lru=true;
     }
-    const auto inside_limits=InsideCacheBudget::current();impl_->constrain_cache(inside_limits);
     const bool lazy=impl_->optimized_solve==OptimizedSolve::tree_elimination&&large_family;
+    const auto requested_limits=InsideCacheBudget::current();
+    auto inside_limits=requested_limits;
+    const bool cache_means=lazy && impl_->optimized && !impl_->triangular && eta>0 && impl_->n<63 &&
+        !MemoryBudget::current() && inside_limits.entries>=1024 && inside_limits.bytes>=1024*1024;
+    if(cache_means) {
+        // Reserve the whole projection table before admitting clade/raw entries.
+        inside_limits.entries-=Impl::mean_slots;
+        inside_limits.bytes-=Impl::mean_slots*(sizeof(Impl::MeanSlot)+impl_->n*sizeof(double));
+    } else if(!impl_->recent_means.empty()) {
+        std::vector<Impl::MeanSlot>().swap(impl_->recent_means);
+    }
+    impl_->constrain_cache(inside_limits);
     const auto owner=view?view->owner_.lock():std::shared_ptr<const detail::CandidateEpoch>{};
     const bool same_producer=owner&&impl_->prepared_owner.lock()==owner;
     const bool consecutive=same_producer&&(view->revision_==impl_->prepared_revision||view->revision_==impl_->prepared_revision+1);
@@ -1083,12 +1129,12 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
     const auto root_limits=RootCacheBudget::current_for(this);
     const auto bits=std::bit_cast<std::uint64_t>(eta);
     const auto eta_text_bytes=std::to_string(bits).size()+1;
-    const bool cache_constant_cherries=eta>0&&inside_limits.bytes>64*1024*1024;
+    const bool cache_constant_cherries=eta>0&&requested_limits.bytes>64*1024*1024;
     auto b=[&](const Impl::Value& u,const Impl::Value& v)->Impl::Value {
         const auto key=std::make_pair(u->token,v->token);
         if(eta>0) {const auto found=impl_->compact_raw.find(key);if(found!=impl_->compact_raw.end()) {impl_->touch_cache(true,key);++impl_->cache_stats.raw_join_hits;timing_count(TimingCounter::dtl_raw_hits);return found->second;}}
         ++score.bilinear_operations;++impl_->cache_stats.joins;timing_count(TimingCounter::dtl_joins);
-        auto value=std::make_shared<Impl::CachedInside>(Impl::CachedInside{join_impl(u->inside,v->inside,impl_->triangular),impl_->next_token++});
+        auto value=std::make_shared<Impl::CachedInside>(Impl::CachedInside{join_impl(u->inside,v->inside,impl_->triangular,cache_means?u->token:0,cache_means?v->token:0),impl_->next_token++});
         if(eta>0) {
             const auto bytes=Impl::inside_bytes(value->inside)+sizeof(key)+(impl_->use_lru?128:0);impl_->reserve_cache(bytes,inside_limits);
             if(inside_limits.entries&&bytes<=inside_limits.bytes) {impl_->compact_raw.emplace(key,value);impl_->cache_stats.bytes+=bytes;impl_->remember_cache(true,key,bytes);}

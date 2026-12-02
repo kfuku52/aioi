@@ -1,3 +1,7 @@
+## December 3 — reuse of transfer recipient means in DTLX
+
+Positive-eta reconciliation can reuse recipient means on medium gene families with 16–31 leaves in the species tree and sufficient cache capacity. In the 502-copy family, five paired eight-core runs reproduced fitted trees, all score components, complete accepted traces and independent scores. Median wall time fell by 16% on GTR+R4 and 13% on LG+R4. [Timings, memory and verification](validation/dtlx-spr-production-20261203.md)
+
 ## December 2 — medium-tree DTL scoring with fewer than eight workers
 
 Eligible native FreeRate DTL searches on 500–999 tips can reuse the reconciliation calculation across SPR placements at every worker count. All 12 paired searches on the 502-copy empirical family reproduced their fitted trees, likelihoods, model coefficients and independently profiled scores. On four cores DNA took 217.30 s versus 570.55 s and protein took 602.36 s versus 969.50 s. The production executable independently reproduced all four paired DNA and protein endpoints in two repeated conditions and passed 108 reference, 84 sanitizer and 75 native Linux tests. The production scorer returned bit-identical streams across five worker counts covering 7,916,608 placements each. [Wall and CPU times, memory, search work and independent checks](validation/medium-dtl-graft-workers-20261202.md)

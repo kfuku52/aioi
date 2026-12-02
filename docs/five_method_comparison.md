@@ -1,3 +1,15 @@
+## December 3 — recipient means in positive-eta DTLX
+
+The integrated executable completed 112/112 datasets from 20 families for each of the five methods, with zero missing, failed, partial or timed-out rows. All 560 trees, objectives and accuracy records matched the previous build. The protocol used one worker per fit, a 60-second wall ceiling and at most 500,000 Aioi evaluations. The verifier checked 1,120 RF values. GeneRax reused 224 inventory-verified December 2 results. The 336 Aioi fits ran on a shared M2 Max. [Per-method results and executable fingerprints](validation/dtlx-spr-production-20261203.json.gz)
+
+| Method | Success | Family-mean normalized RF | Family-mean wall, s |
+| --- | ---: | ---: | ---: |
+| GeneRax DL | 112/112 | 0.1300 | 0.279 |
+| GeneRax DTL | 112/112 | 0.0981 | 0.305 |
+| Aioi DL | 112/112 | 0.1336 | 0.790 |
+| Aioi DTL | 112/112 | 0.1046 | 0.689 |
+| Aioi DTLX | 112/112 | 0.0866 | 1.972 |
+
 ## December 2 — lower worker counts for medium-tree DTL graft scoring
 
 The executable for `276852fb` reproduced all 560 preceding trees, native objectives and accuracy records. The standing suite covers 112 datasets from 20 families at one worker, a 60-second wall ceiling and a 500,000-evaluation ceiling for Aioi. All five methods finished 112/112 fits. The verifier checked 1,120 RF values. The 224 GeneRax rows reused inventory-verified December 2 timings. The 336 Aioi runs were fresh. The macOS host ran other validations concurrently. [All five methods, executable fingerprints and verification](validation/medium-dtl-graft-workers-20261202.json.gz)
