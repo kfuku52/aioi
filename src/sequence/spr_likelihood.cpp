@@ -280,6 +280,9 @@ struct SprSequenceLikelihood::Workspace final:Impl {
     const Substitution& model;
     const std::vector<NodeId> order;
     std::vector<std::size_t> position,taxon;
+    // Only internal nodes propagate a downward message to another edge.
+    std::vector<std::size_t> outside_offset;
+    std::size_t internal_nodes=0;
     std::vector<EdgeMatrices<States>> edge;
     // Site blocking bounds memory independently of the alignment length.
     std::vector<Site<States>> inside,full,half,source_outside;
@@ -287,8 +290,8 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         std::vector<Site<States>> outside,changed_full,changed_half;
         std::vector<Site<States>*> toward_parent,toward_midpoint;
         std::vector<NodeId> pending;
-        Scratch(std::size_t nodes,std::size_t depth,Site<States>* full,Site<States>* half):
-            outside(nodes*block),changed_full((depth+1)*block),changed_half(changed_full.size()),
+        Scratch(std::size_t nodes,std::size_t internal_nodes,std::size_t depth,Site<States>* full,Site<States>* half):
+            outside(internal_nodes*block),changed_full((depth+1)*block),changed_half(changed_full.size()),
             toward_parent(nodes),toward_midpoint(nodes) {
             for(std::size_t id=0;id<nodes;++id) {
                 toward_parent[id]=full+id*block;
@@ -303,9 +306,9 @@ struct SprSequenceLikelihood::Workspace final:Impl {
     std::size_t current_cut=0;
 
     Workspace(const Tree& t,const Patterns& p,const Substitution& s,std::size_t maximum_radius,unsigned threads):
-        radius(maximum_radius),tree(t),patterns(p),model(s),order(postorder(t)),position(t.nodes.size()),taxon(t.nodes.size()),
+        radius(maximum_radius),tree(t),patterns(p),model(s),order(postorder(t)),position(t.nodes.size()),taxon(t.nodes.size()),outside_offset(t.nodes.size()),
         edge(t.nodes.size()),inside(t.nodes.size()*block),full(inside.size()),
-        half(inside.size()),source_outside(radius?inside.size():0),
+        half(inside.size()),
         requested_workers(std::clamp(threads,1u,4u)) {
         if(s.states!=States||s.rates.size()!=4||s.weights.size()!=4)
             invalid("SPR midpoint scoring requires four rate categories");
@@ -320,11 +323,15 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             const auto& node=t.nodes[id];
             position[id]=i;
             if(node.leaf()) taxon[id]=tip_index(p,node.label);
-            else if(node.children.size()!=2) invalid("SPR midpoint scoring requires a binary tree");
+            else {
+                if(node.children.size()!=2) invalid("SPR midpoint scoring requires a binary tree");
+                outside_offset[id]=internal_nodes++*block;
+            }
             if(id==t.root) continue;
             const auto length=node.length.value_or(.1);
             edge[id]=edge_matrices<States>(s,length);
         }
+        if(radius) source_outside.resize(internal_nodes*block);
     }
 
     void prepare_inside(std::size_t begin,std::size_t width) {
@@ -342,7 +349,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         }
         for(std::size_t i=0;i<width;++i) {
             for(auto& worker:workers) {
-                auto& root=worker.outside[tree.root*block+i];
+                auto& root=worker.outside[outside_offset[tree.root]+i];
                 for(auto& category:root.values) std::fill_n(category,States,1.);
                 root.exponent=0;
             }
@@ -350,7 +357,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
     }
 
     void prepare_original_outside(std::size_t width) {
-        std::copy_n(workers.front().outside.data()+tree.root*block,width,source_outside.data()+tree.root*block);
+        std::copy_n(workers.front().outside.data()+outside_offset[tree.root],width,source_outside.data()+outside_offset[tree.root]);
         for(auto it=order.rbegin();it!=order.rend();++it) {
             const auto parent=*it;
             const auto& c=tree.nodes[parent].children;
@@ -358,8 +365,8 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                 const auto child=c[side];
                 if(tree.nodes[child].leaf()) continue;
                 for(std::size_t i=0;i<width;++i)
-                    source_outside[child*block+i]=project(edge[child].full,
-                        product(source_outside[parent*block+i],full[c[1-side]*block+i]));
+                    source_outside[outside_offset[child]+i]=project(edge[child].full,
+                        product(source_outside[outside_offset[parent]+i],full[c[1-side]*block+i]));
             }
         }
     }
@@ -443,8 +450,8 @@ struct SprSequenceLikelihood::Workspace final:Impl {
 #if AIOI_NATIVE_AVX20_ENABLED
             if constexpr(States==4) {
                 if(avx_grafts_available()) {
-                    cut.scores[w]+=dna_edge_sites(model,matrix,outside.data()+parent*block,toward_parent[other],
-                        toward_midpoint[w],full.data()+u*block,internal?outside.data()+w*block:nullptr,
+                    cut.scores[w]+=dna_edge_sites(model,matrix,outside.data()+outside_offset[parent],toward_parent[other],
+                        toward_midpoint[w],full.data()+u*block,internal?outside.data()+outside_offset[w]:nullptr,
                         patterns.weights.data()+begin,width);
                     return;
                 }
@@ -452,8 +459,8 @@ struct SprSequenceLikelihood::Workspace final:Impl {
 #endif
             double sum=0.;
             for(std::size_t i=0;i<width;++i) {
-                const auto adjacent=product(outside[parent*block+i],toward_parent[other][i]);
-                if(internal) outside[w*block+i]=project(matrix.full,adjacent);
+                const auto adjacent=product(outside[outside_offset[parent]+i],toward_parent[other][i]);
+                if(internal) outside[outside_offset[w]+i]=project(matrix.full,adjacent);
                 const auto opposite=project(matrix.half,adjacent);
                 sum+=patterns.weights[begin+i]*join_log_likelihood(model,toward_midpoint[w][i],opposite,full[u*block+i]);
             }
@@ -461,7 +468,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         };
         bool complete=true;
         if(radius) {
-            std::copy_n(source_outside.data()+cut.anchor*block,width,outside.data()+cut.anchor*block);
+            std::copy_n(source_outside.data()+outside_offset[cut.anchor],width,outside.data()+outside_offset[cut.anchor]);
             for(const auto& step:cut.neighborhood) score_edge(step.parent,step.node,step.other);
             complete=!stopped();
         } else {
@@ -501,7 +508,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         }
         const auto count=std::min<std::size_t>(requested_workers,cuts.size());
         while(workers.size()<count)
-            workers.emplace_back(tree.nodes.size(),maximum_depth,full.data(),half.data());
+            workers.emplace_back(tree.nodes.size(),internal_nodes,maximum_depth,full.data(),half.data());
         for(std::size_t begin=0;begin<patterns.masks.size();begin+=block) {
             if(CpuBudget::expired()) return false;
             const auto width=std::min(block,patterns.masks.size()-begin);
