@@ -622,9 +622,10 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             if(!options.stream_nni) return scan(nni_neighbors(current),"nni");
             NniCandidates candidates(current);
             const auto count=(ProgressWork::enabled()||nni_scoring_eligible)?candidates.size():std::nullopt;
-            ProgressWork work("candidate",count);
+            const bool cached=nni_scoring_eligible&&count&&options.max_evaluations-result.evaluations>=*count;
+            ProgressWork work("candidate",count,cached?ProgressOrder::cached_nni:ProgressOrder::unspecified);
             std::optional<std::vector<std::array<double,2>>> scores;
-            if(nni_scoring_eligible&&count&&options.max_evaluations-result.evaluations>=*count) {
+            if(cached) {
                 scores=detail::nni_sequence_likelihoods(current,seq.compressed_patterns(),substitution);
                 if(!scores) {stop_cpu();return false;}
             }

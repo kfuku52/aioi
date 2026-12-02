@@ -1,4 +1,5 @@
 #include "aioi/detail/cpu_budget.hpp"
+#include "aioi/detail/nni_progress_timing.hpp"
 #include "aioi/progress.hpp"
 #include "aioi/error.hpp"
 #include <algorithm>
@@ -31,7 +32,7 @@ thread_local ProgressSession* active=nullptr;
 struct WorkSnapshot {
     std::string unit;
     std::size_t completed,total;
-    std::optional<double> seconds_per_unit;
+    std::optional<double> seconds_per_unit,ordered_remaining;
     Clock::time_point last_completion;
 };
 struct Snapshot {
@@ -52,7 +53,7 @@ std::optional<double> remaining_time(const WorkSnapshot& work,Clock::time_point 
     if(!work.seconds_per_unit) return std::nullopt;
     const auto pace=*work.seconds_per_unit;
     const double age=std::chrono::duration<double>(now-work.last_completion).count();
-    const double remaining=pace*static_cast<double>(work.total-work.completed)-age;
+    const double remaining=work.ordered_remaining.value_or(pace*static_cast<double>(work.total-work.completed))-age;
     if(age>std::max(1.,3*pace)||remaining<=0) return std::nullopt;
     return remaining;
 }
@@ -86,6 +87,7 @@ struct ProgressSession::Impl {
     std::unique_ptr<std::FILE,decltype(&std::fclose)> file{nullptr,&std::fclose};
     std::mutex mutex;std::condition_variable changed;std::thread worker;
     Snapshot state,previous_record;bool stopping=false,failed=false,finished=false,have_previous=false;
+    detail::NniProgressTiming nni_timing;
     std::size_t cap,sequence=0;double interval;Clock::time_point start=Clock::now(),next_poll=start;
     int exceptions=std::uncaught_exceptions();
     Impl(const std::filesystem::path& path,double seconds,std::size_t evaluation_cap,bool force):cap(evaluation_cap),interval(seconds) {
@@ -179,8 +181,15 @@ void ProgressSession::publish(std::string_view action,bool force,bool refresh) n
             value.budget_exhausted=result.budget_exhausted;value.stop_reason=result.stop_reason;
             value.has_round_delta=search_->round_started_;value.round_delta=result.score.objective-search_->round_start_;
         }
-        if(work_) value.work=WorkSnapshot{std::string(work_->unit_),work_->completed_,work_->total_,
-            work_->seconds_per_unit(now),work_->last_completion_};
+        if(work_) {
+            const auto pace=work_->seconds_per_unit(now);
+            std::optional<double> ordered_remaining;
+            if(work_->ordered_nni_) {
+                impl_->nni_timing.observe(work_->completed_,std::chrono::duration<double>(now-work_->pass_start_).count());
+                ordered_remaining=impl_->nni_timing.remaining();
+            }
+            value.work=WorkSnapshot{std::string(work_->unit_),work_->completed_,work_->total_,pace,ordered_remaining,work_->last_completion_};
+        }
         impl_->store(std::move(value),force);
     } catch(...) {impl_->disable();}
 }
@@ -210,18 +219,27 @@ ProgressSearch::~ProgressSearch() {
 ProgressPhase::ProgressPhase(std::string_view phase) noexcept:session_(active) {if(session_) {previous_=session_->phase_;session_->phase_=phase;session_->publish("checkpoint",false);}}
 ProgressPhase::~ProgressPhase() {if(session_) {session_->phase_=previous_;session_->publish("checkpoint",false);}}
 bool ProgressWork::enabled() noexcept {return active!=nullptr;}
-ProgressWork::ProgressWork(std::string_view unit,std::optional<std::size_t> total) noexcept {
+ProgressWork::ProgressWork(std::string_view unit,std::optional<std::size_t> total) noexcept
+    :ProgressWork(unit,total,ProgressOrder::unspecified) {}
+ProgressWork::ProgressWork(std::string_view unit,std::optional<std::size_t> total,ProgressOrder order) noexcept {
     if(!active||!total||!*total) return;
     session_=active;
     unit_=unit;
     total_=*total;
     previous_=session_->work_;
     session_->work_=this;
-    last_completion_=samples_[0].time=Clock::now();
+    pass_start_=last_completion_=samples_[0].time=Clock::now();
+    ordered_nni_=order==ProgressOrder::cached_nni && session_->search_ && !previous_;
+    if(ordered_nni_) session_->impl_->nni_timing.begin(session_->search_->id_,total_);
     session_->publish("checkpoint",/*force=*/false,/*refresh=*/true);
 }
 ProgressWork::~ProgressWork() {
     if(!session_) return;
+    if(ordered_nni_) {
+        auto& timing=session_->impl_->nni_timing;
+        timing.observe(completed_,std::chrono::duration<double>(Clock::now()-pass_start_).count());
+        timing.finish();
+    }
     session_->work_=previous_;
     session_->publish("checkpoint",/*force=*/false,/*refresh=*/true);
 }

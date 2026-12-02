@@ -1,3 +1,15 @@
+## December 3 — progress estimates during repeated NNI scans
+
+All five methods completed 112/112 inputs across 20 families. The 336 Aioi results were fresh on the shared Apple M2 Max. The 224 GeneRax timings came from verified December 2 executions. Each process used one worker and had a 60-second wall ceiling. Aioi also had a 500,000-evaluation ceiling. The combined binary reproduced the preceding source’s objectives, trees, η values, statuses, accuracy and external scores in 560/560 rows. There were zero missing, partial, failed or timed-out rows. The verifier independently checked 1,120 RF values. [Forecast validation and execution records](validation/nni-progress-eta-20261203.md)
+
+| Method | Successful inputs | Family-mean normalized RF | Family-mean wall, s |
+| --- | ---: | ---: | ---: |
+| GeneRax DL | 112/112 | 0.1300 | 0.2794 |
+| GeneRax DTL | 112/112 | 0.0981 | 0.3050 |
+| Aioi DL | 112/112 | 0.1336 | 0.8801 |
+| Aioi DTL | 112/112 | 0.1046 | 0.8338 |
+| Aioi DTLX | 112/112 | 0.0866 | 2.2351 |
+
 ## December 3 — streamed conditional-root output
 
 All five methods completed 112/112 inputs from 20 families. Missing, partial, failed and timeout counts were zero. All 560 paired outputs agreed with the preceding dense-root build on the native objective, η, tree, status and accuracy. The verifier checked 1,120 RF values. Runs used one worker, a 60-second wall ceiling and up to 500,000 Aioi evaluations. The 336 Aioi runs were fresh on the shared Mac. GeneRax reused 224 verified December 2 executions. The separate full-report tests exercise root output across both sequence alphabets and four directional models. [Output measurements, numerical equivalence and full five-method records](validation/streamed-conditional-roots-20261203.md)

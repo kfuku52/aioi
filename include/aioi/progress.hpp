@@ -45,6 +45,7 @@ public:
     ProgressSearch& operator=(const ProgressSearch&)=delete;
 private:
     friend class ProgressSession;
+    friend class ProgressWork;
     friend void progress_round_start() noexcept;
     ProgressSession* session_=nullptr;
     ProgressSearch* previous_=nullptr;
@@ -64,10 +65,12 @@ private:
     ProgressSession* session_=nullptr;
     std::string_view previous_;
 };
+enum class ProgressOrder { unspecified, cached_nni };
 // One pass with a known denominator. Report units after their work returns.
 class ProgressWork {
 public:
     ProgressWork(std::string_view unit,std::optional<std::size_t> total) noexcept;
+    ProgressWork(std::string_view unit,std::optional<std::size_t> total,ProgressOrder order) noexcept;
     ~ProgressWork();
     ProgressWork(const ProgressWork&)=delete;
     ProgressWork& operator=(const ProgressWork&)=delete;
@@ -82,7 +85,8 @@ private:
     ProgressWork* previous_=nullptr;
     std::string_view unit_;
     std::size_t total_=0,completed_=0,observed_completed_=0;
-    Clock::time_point last_completion_;
+    Clock::time_point last_completion_,pass_start_;
+    bool ordered_nni_=false;
     std::array<Sample,5> samples_{};
     std::size_t oldest_=0,sample_count_=1;
     std::optional<double> seconds_per_unit(Clock::time_point now) noexcept;

@@ -1,5 +1,7 @@
 #include "aioi/progress.hpp"
 #include "aioi/detail/cpu_budget.hpp"
+#include "aioi/detail/nni_progress_timing.hpp"
+#include <cmath>
 #include "aioi/json.hpp"
 #include "aioi/error.hpp"
 #include <chrono>
@@ -13,6 +15,55 @@
 
 namespace {
 void expect(bool ok,const char* message) {if(!ok) throw std::runtime_error(message);}
+void ordered_nni_timing() {
+    aioi::detail::NniProgressTiming timing;
+    constexpr std::size_t total=2048;
+    auto cost=[](std::size_t end) {
+        const auto slow=std::clamp<std::size_t>(end,256,1536)-256;
+        return static_cast<double>(end+19*slow)/100.;
+    };
+    auto train=[&](std::size_t key,std::size_t count,std::size_t finish) {
+        timing.begin(key,count);
+        for(std::size_t i=8;i<=finish;i+=8) timing.observe(i,cost(i));
+        timing.finish();
+    };
+    train(1,total,total/2);
+    timing.begin(1,total);
+    timing.observe(512,cost(512));
+    timing.observe(768,cost(768));
+    expect(!timing.remaining(),"Incomplete NNI scan became timing history");
+    train(1,total,total);
+    timing.begin(1,total);
+    expect(!timing.remaining(),"NNI estimate reused an unmeasured current pace");
+    for(std::size_t i=8;i<=1024;i+=8) timing.observe(i,2*cost(i));
+    auto eta=timing.remaining();
+    expect(eta && std::abs(*eta-2*(cost(total)-cost(1024)))<1e-8,"NNI ETA ignored new allocation speed");
+    for(std::size_t i=1032;i<=1280;i+=8) timing.observe(i,2*cost(1024)+(cost(i)-cost(1024))/2);
+    eta=timing.remaining();
+    expect(eta && std::abs(*eta-(cost(total)-cost(1280))/2)<1e-8,"NNI ETA did not follow a midpass speed change");
+    timing.begin(1,total);
+    for(std::size_t i=8;i<total;i+=8) {
+        timing.observe(i,static_cast<double>(i)/20);
+        expect(!timing.remaining(),"A flat new pass reused a heterogeneous old pass");
+    }
+    timing.begin(1,total);
+    for(std::size_t i=8;i<=64;i+=8) timing.observe(i,static_cast<double>(i)/20);
+    timing.finish();
+    timing.begin(1,total);
+    for(std::size_t i=8;i<=total;i+=8) timing.observe(i,static_cast<double>(i)/20);
+    timing.finish();
+    timing.begin(1,total);
+    for(std::size_t i=8;i<=1280;i+=8) timing.observe(i,cost(i));
+    expect(!timing.remaining(),"A newer uniform full pass retained the old heterogeneous profile");
+    train(1,total/2,total/2);
+    timing.begin(1,total);
+    for(std::size_t i=8;i<=512;i+=8) timing.observe(i,cost(i));
+    expect(!timing.remaining(),"NNI ETA crossed different candidate totals");
+    train(1,total,total);
+    timing.begin(2,total);
+    for(std::size_t i=8;i<=512;i+=8) timing.observe(i,cost(i));
+    expect(!timing.remaining(),"NNI ETA crossed independent searches");
+}
 std::vector<aioi::Json> records(const std::filesystem::path& path) {
     std::ifstream in(path);std::vector<aioi::Json> out;std::string line;
     while(std::getline(in,line)) {if(in.eof()) break;out.push_back(aioi::parse_json(line));}
@@ -21,6 +72,7 @@ std::vector<aioi::Json> records(const std::filesystem::path& path) {
 }
 int main() {try {
     using namespace aioi;using namespace std::chrono_literals;
+    ordered_nni_timing();
     const auto directory=std::filesystem::temp_directory_path()/("aioi-progress-"+std::to_string(getpid()));
     std::filesystem::create_directory(directory);const auto path=directory/"live.jsonl";
     SearchResult result;result.score.sequence=-100;result.score.reconciliation=-20;result.score.parameter_prior=-2;result.score.objective=-122;result.evaluations=1;
