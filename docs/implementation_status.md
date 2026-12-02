@@ -1,3 +1,7 @@
+## December 3 — reusing IQ-TREE coefficients at a supplied starting tree
+
+For Kew D2HGDH DNA on eight Shirokane cores, supplying the donor IQ-TREE frequencies, exchangeabilities and FreeRate parameters reduced adaptive Aioi search time from 141.23 to 115.03 seconds, with identical shared-coefficient topology scores. Across three donors on one core, two paired runs improved and one slowed. The same node-bc30b donor reproduced all scientific outputs at one and eight workers. All eight searches and 16 independent IQ-TREE checks completed. [Individual times, endpoints, stops and CPU use](validation/kew502-iq-model-starts-20261203.md)
+
 ## December 3 — vectorized independent dense solves
 
 For the 10,000-copy family C across 1,000 species with GTR+R4/DTL, ordered AVX reduced single-core evaluation with all 19,997 conditional roots from 196.74 to 60.09 seconds on Shirokane. With two additional JSON outputs the reversed pair took 198.21 and 69.40 seconds. All reported roots, weights, scores, ordered Newicks and work counters matched. The Triphyophyllum 502-copy DL/DTL study completed 32 paired fixed-tree measurements across both alphabets and root-output settings. The integrated source passed 110 release/reference, 86 sanitizer and 77 GCC tests. [Fixed-tree timings, matrix checks and ordinary-search scope](validation/ordered-dense-solves-20261203.md)
