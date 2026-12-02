@@ -28,3 +28,23 @@ Five size-boundary fixtures reproduced all 27 proposal scores per fixture. The f
 The table compares the frozen parent and candidate executables before integration. After applying the cache change to the updated parent, the resulting production executable reproduced both family C endpoints in the table, including the fitted models and search traces. The nine candidate streams above compare that integration directly against its immediate parent. At 00:29 JST on 3 December, all 24 registered Shirokane fixed-ceiling arms and all four five-hour candidate/control arms were awaiting allocation. The attached records preserve the two distinct execution budgets and pending denominators.
 
 The integrated build also passed all 84 Release ASan/UBSan tests on macOS and all 75 native Linux tests. Its standing five-method comparison verified 560 outputs, including 336 fresh Aioi fits. [Five-method readout](../five_method_comparison.md)
+
+## Earlier Shirokane cache experiments
+
+These order-rotated comparisons used earlier frozen implementations of the clade cache on eight physical cores. Each family and sequence model had three paired runs. The baseline binary was identical across the four registered experiments. These timings apply to the historical candidates and predate the production cache change in ece044e5.
+
+The depth filters retained different subsets of clades. The stride filter retained heights from 2 except multiples of 3 below 10. The band filter retained heights 2, 4, 6 and every height from 8 upward. One alternative discarded leaves and another discarded both leaves and cherries. The later release-only candidate dropped each child’s temporary inside vector after its parent consumed it. Its companion enabled the band filter after a proposal evicted more entries than the cache still held. That precursor permanently stored clade heights. The production version computes a height capped at eight on demand.
+
+| Family | Model | Historical candidate | Output and work matched / registered | Median elapsed s, parent → candidate | Median paired speedup | Median peak RSS MiB, parent → candidate |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| B | GTR+R4 | Stride filter | 3/3 | 2,647 → 212 | 12.66× | 1,783 → 1,784 |
+| B | GTR+R4 | Band filter | 3/3 | 2,647 → 208 | 12.60× | 1,783 → 1,784 |
+| B | LG+R4 | Stride filter | 3/3 | 2,509 → 247 | 10.15× | 2,600 → 2,600 |
+| B | LG+R4 | Band filter | 3/3 | 2,509 → 246 | 10.19× | 2,600 → 2,600 |
+| B | GTR+R4 | Discard leaves | 0/3 | 2,659 → 3,016 | — | 1,784 → 1,784 |
+| B | GTR+R4 | Discard leaves and cherries | 3/3 | 2,659 → 206 | 13.10× | 1,784 → 1,784 |
+| B | LG+R4 | Discard leaves | 0/3 | 2,519 → 3,019 | — | 2,601 → 2,601 |
+| B | LG+R4 | Discard leaves and cherries | 3/3 | 2,519 → 256 | 9.79× | 2,601 → 2,601 |
+
+36 of 36 registered arms in the displayed experiments returned a verified native result. Every returned result used the original generating tree for RF and a final uncached dense-LU DTL verification. Time and RSS medians use returned pairs. A speedup requires identical output and consumed work within a pair. The machine-readable records include each run’s allocated CPU set, executable identity, caps, consumed evaluations and partial-neighborhood counts.
+On family B, the leaves-only exclusion exhausted the 3,000-second search allowance in 6 runs. Its endpoints are retained separately. The DNA baseline at 710,000 evaluations examined 20,006 candidate topologies and returned RF 106. The protein baseline at 640,000 evaluations examined 20,009 candidate topologies and returned RF 226.
