@@ -96,6 +96,16 @@ double product_avx(const Site<States>& a,const Site<States>& b,Site<States>& out
 #endif
 
 template<unsigned States>
+void rescale_product(Site<States>& out,double maximum) {
+    if(maximum>0.&&maximum<1e-65) {
+        int exponent=0;
+        std::frexp(maximum,&exponent);
+        for(auto& row:out.values) for(double& x:row) x=std::ldexp(x,-exponent);
+        out.exponent+=exponent;
+    }
+}
+
+template<unsigned States>
 Site<States> product(const Site<States>& a,const Site<States>& b) {
     Site<States> out;
     out.exponent=a.exponent+b.exponent;
@@ -108,12 +118,7 @@ Site<States> product(const Site<States>& a,const Site<States>& b) {
         out.values[k][j]=a.values[k][j]*b.values[k][j];
         maximum=std::max(maximum,out.values[k][j]);
     }
-    if(maximum>0.&&maximum<1e-65) {
-        int exponent=0;
-        std::frexp(maximum,&exponent);
-        for(auto& row:out.values) for(double& x:row) x=std::ldexp(x,-exponent);
-        out.exponent+=exponent;
-    }
+    rescale_product(out,maximum);
     return out;
 }
 
@@ -143,6 +148,39 @@ double join_log_likelihood(const Substitution& model,const Site<States>& a,const
     }
     return std::log(probability)+std::numbers::ln2*(a.exponent+b.exponent+c.exponent);
 }
+
+#if AIOI_NATIVE_AVX20_ENABLED
+// Keep the adjacent partial in the AVX kernel across both edge projections.
+// The four state products are independent; reduce them in the scalar order.
+__attribute__((target("avx")))
+double dna_edge_sites(const Substitution& model,const EdgeMatrices<4>& edge,const Site<4>* above,
+                      const Site<4>* sister,const Site<4>* midpoint,const Site<4>* cut,
+                      Site<4>* below,const double* weights,std::size_t width) {
+    const auto frequencies=_mm256_loadu_pd(model.frequencies.data());
+    double sum=0.;
+    for(std::size_t site=0;site<width;++site) {
+        Site<4> adjacent;
+        adjacent.exponent=above[site].exponent+sister[site].exponent;
+        const double maximum=product_avx(above[site],sister[site],adjacent);
+        rescale_product(adjacent,maximum);
+        if(below) below[site]=project_avx(edge.full,adjacent);
+        const auto opposite=project_avx(edge.half,adjacent);
+        double probability=0.;
+        for(unsigned k=0;k<4;++k) {
+            auto terms=_mm256_mul_pd(frequencies,_mm256_loadu_pd(midpoint[site].values[k]));
+            terms=_mm256_mul_pd(terms,_mm256_loadu_pd(opposite.values[k]));
+            terms=_mm256_mul_pd(terms,_mm256_loadu_pd(cut[site].values[k]));
+            double states[4];
+            _mm256_storeu_pd(states,terms);
+            const double conditional=((0.+states[0])+states[1])+states[2]+states[3];
+            probability+=model.weights[k]*conditional;
+        }
+        const auto exponent=midpoint[site].exponent+opposite.exponent+cut[site].exponent;
+        sum+=weights[site]*(std::log(probability)+std::numbers::ln2*exponent);
+    }
+    return sum;
+}
+#endif
 template<unsigned States>
 std::optional<std::vector<std::array<double,2>>> nni_scores(const Tree& tree,const Patterns& patterns,const Substitution& model) {
     TimingScope timing(TimingPhase::nni_sequence_scoring);
@@ -228,7 +266,7 @@ struct SprSequenceLikelihood::Impl {
 
 template<unsigned States>
 struct SprSequenceLikelihood::Workspace final:Impl {
-    static constexpr std::size_t block=States==4?64:16,cuts_per_batch=16;
+    static constexpr std::size_t block=States==4?64:16,cuts_per_batch=States==4?128:16;
     struct Step {NodeId parent,node,other;};
     struct Cut {
         NodeId node,anchor;
@@ -402,6 +440,16 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         auto score_edge=[&](NodeId parent,NodeId w,NodeId other) {
             const bool internal=!tree.nodes[w].leaf();
             const auto& matrix=w==sibling?cut.sibling_edge:edge[w];
+#if AIOI_NATIVE_AVX20_ENABLED
+            if constexpr(States==4) {
+                if(avx_grafts_available()) {
+                    cut.scores[w]+=dna_edge_sites(model,matrix,outside.data()+parent*block,toward_parent[other],
+                        toward_midpoint[w],full.data()+u*block,internal?outside.data()+w*block:nullptr,
+                        patterns.weights.data()+begin,width);
+                    return;
+                }
+            }
+#endif
             double sum=0.;
             for(std::size_t i=0;i<width;++i) {
                 const auto adjacent=product(outside[parent*block+i],toward_parent[other][i]);
