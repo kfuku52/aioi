@@ -673,7 +673,9 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                    options.max_evaluations-result.evaluations>=current.nodes.size();
         };
         auto prepare_dtl_grafts=[&](bool eligible,std::size_t radius) -> std::unique_ptr<detail::DtlGraftLikelihood> {
-            if(!eligible || substitution.states!=4 || taxa>=1000 || options.spr_scoring_workers<8 ||
+            // Single-move protein shortlists can differ at tied attachment scores.
+            // The grouped path rechecks additions with the ordinary objective.
+            if(!eligible || (substitution.states==20 && !options.spr_batching) || taxa>=1000 || options.spr_scoring_workers<8 ||
                options.inside_cache.bytes<InsideCacheLimits{}.bytes || options.inside_cache.entries<InsideCacheLimits{}.entries ||
                !options.spr_adaptive_fitting || model.eta!=0 || options.mad_rooting) return {};
             const auto* undated=dynamic_cast<const UndatedDtl*>(model.reconciliation);

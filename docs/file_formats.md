@@ -107,9 +107,11 @@ eight cuts concurrently. Other eligible SPR scans can score up to four.
 `runtime.spr_scoring_workers` records the largest number actually used.
 The evaluation budget counts each candidate once across all workers.
 
-For adaptive DNA FreeRate SPR with 500–999 gene tips, up to 32 leaves in the
+For adaptive FreeRate SPR with 500–999 gene tips, up to 32 leaves in the
 species tree and at least eight requested threads, aioi can share undated DTL
-likelihoods across attachment sites of the same pruned subtree. This applies
+likelihoods across attachment sites of the same pruned subtree. DNA searches
+use this path with either SPR batching setting. Protein searches use it with
+`--spr-batching on`. This applies
 to full scans and eligible radius-two and radius-four neighborhoods at zero
 eta, with standard or larger inside caches. It propagates the outside weights
 from the current root and verifies contenders using the ordinary DTL scorer.
