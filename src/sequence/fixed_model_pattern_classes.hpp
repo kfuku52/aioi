@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <array>
 #include <cstdint>
+#include <span>
 #include <unordered_map>
 
 namespace aioi::detail {
@@ -27,19 +28,19 @@ struct FixedModelPatternClasses {
     std::vector<std::size_t> slot_sizes;
     std::vector<ClassId> root_classes;
 
-    FixedModelPatternClasses(const Tree& tree, const Patterns& patterns,
+    FixedModelPatternClasses(const Tree& tree, std::span<const std::vector<std::uint64_t>> masks,
                              const std::map<std::string, std::size_t>& taxa)
         : order(postorder(tree)), nodes(tree.nodes.size()) {
         std::vector<std::size_t> available;
         std::vector<std::vector<ClassId>> site_classes;
         std::unordered_map<std::uint64_t, ClassId> classes;
-        classes.reserve(patterns.weights.size());
+        classes.reserve(masks.size());
         for (const NodeId id : order) {
             const auto& node = tree.nodes[id];
             auto& entry = nodes[id];
             if (available.empty()) {
                 entry.slot = site_classes.size();
-                site_classes.emplace_back(patterns.weights.size());
+                site_classes.emplace_back(masks.size());
                 slot_sizes.push_back(0);
             } else {
                 entry.slot = available.back();
@@ -50,7 +51,7 @@ struct FixedModelPatternClasses {
             if (node.leaf()) {
                 const auto taxon = taxa.at(node.label);
                 for (std::size_t site = 0; site < destination.size(); ++site) {
-                    const auto mask = patterns.masks[site][taxon];
+                    const auto mask = masks[site][taxon];
                     const auto [it, added] = classes.try_emplace(mask, static_cast<ClassId>(classes.size()));
                     if (added) entry.masks.push_back(mask);
                     destination[site] = it->second;

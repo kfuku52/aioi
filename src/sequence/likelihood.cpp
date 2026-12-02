@@ -1516,7 +1516,7 @@ double weighted_root_log_likelihood(const Substitution& model, std::span<const d
 }
 }
 
-struct SequenceLikelihood::FixedModelFit::Workspace {
+struct SequenceLikelihood::FixedModelFit::PatternBand {
     struct Buffer {
         std::vector<double> partials;
         std::vector<double> scales;
@@ -1531,7 +1531,6 @@ struct SequenceLikelihood::FixedModelFit::Workspace {
         std::array<std::uint64_t, Impl::transition_slots> keys;
         std::vector<double> matrices;
     };
-    const unsigned workers;
     PruningBuffers serial;
     std::array<CategoryBuffers, 4> categories;
     Buffer combined_root;
@@ -1555,8 +1554,9 @@ struct SequenceLikelihood::FixedModelFit::Workspace {
     }
 #endif
 
-    Workspace(const Tree& tree, const Impl& kernel, unsigned worker_count)
-        : classes(tree, kernel.patterns, kernel.taxa), workers(worker_count) {
+    PatternBand(const Tree& tree, const Impl& kernel, std::span<const std::vector<std::uint64_t>> masks,
+                bool serial_fit)
+        : classes(tree, masks, kernel.taxa) {
         const auto states = kernel.substitution.states;
         auto allocate = [&](PruningBuffers& pruning, std::size_t stride) {
             pruning.slots.resize(classes.slot_sizes.size());
@@ -1566,7 +1566,7 @@ struct SequenceLikelihood::FixedModelFit::Workspace {
                 pruning.slots[i].scales.resize(rows);
             }
         };
-        if (workers == 1) {
+        if (serial_fit) {
             allocate(serial, 4);
         } else {
             for (auto& category : categories) {
@@ -1677,23 +1677,49 @@ struct SequenceLikelihood::FixedModelFit::Workspace {
         }
     }
 
+    double add_root_score(const Tree& tree, const Impl& kernel, std::span<const double> weights,
+                          bool serial_fit, double accumulated) const {
+        const auto& root = serial_fit ? serial.slots[classes.nodes[tree.root].slot] : combined_root;
+        return weighted_root_log_likelihood(kernel.substitution, weights, root.partials, root.scales,
+                                            tree.nodes[tree.root].leaf(), classes.root_classes, accumulated);
+    }
+};
+
+struct SequenceLikelihood::FixedModelFit::Workspace {
+    const unsigned workers;
+    PatternBand first;
+    std::unique_ptr<PatternBand> second;
+
+    Workspace(const Tree& tree, const Impl& kernel, unsigned worker_count)
+        : workers(worker_count),
+          first(tree, kernel, std::span(kernel.patterns.masks).first(
+                    workers == 8 ? kernel.patterns.masks.size() / 2 : kernel.patterns.masks.size()), workers == 1) {
+        if (workers == 8) {
+            const auto masks = std::span(kernel.patterns.masks);
+            second = std::make_unique<PatternBand>(tree, kernel, masks.subspan(masks.size() / 2), false);
+        }
+    }
+
     template<std::size_t States>
     void prune_parallel(const Tree& tree, const Substitution& model) {
         std::array<double, States * States> factors;
         for (std::size_t i = 0; i < States; ++i)
             for (std::size_t j = 0; j < States; ++j)
                 factors[i * States + j] = std::sqrt(model.frequencies[j] / model.frequencies[i]);
-        std::array<std::exception_ptr, 4> errors{};
+        std::array<std::exception_ptr, 8> errors{};
         auto run = [&](unsigned worker) {
             try {
-                for (unsigned cat = worker; cat < 4; cat += workers)
-                    prune_category<States>(tree, model, cat, factors);
+                const unsigned jobs = second ? 8 : 4;
+                for (unsigned job = worker; job < jobs; job += workers) {
+                    auto& band = job < 4 ? first : *second;
+                    band.prune_category<States>(tree, model, job % 4, factors);
+                }
             } catch (...) {
                 errors[worker] = std::current_exception();
             }
         };
         auto* session = TimingSession::current();
-        std::array<TimingSession::WorkerMetrics, 3> metrics{};
+        std::array<TimingSession::WorkerMetrics, 7> metrics{};
         {
             std::vector<std::jthread> threads;
             threads.reserve(workers - 1);
@@ -1719,11 +1745,11 @@ struct SequenceLikelihood::FixedModelFit::Workspace {
     double score(const Tree& tree, Impl& kernel) {
         {
             TimingScope timing(TimingPhase::native_prepare);
-            timing_count(TimingCounter::sequence_checked_rows, classes.order.size());
-            timing_count(TimingCounter::native_partials, classes.order.size());
-            timing_count(TimingCounter::native_matrices, classes.order.size() - 1);
+            timing_count(TimingCounter::sequence_checked_rows, first.classes.order.size());
+            timing_count(TimingCounter::native_partials, first.classes.order.size());
+            timing_count(TimingCounter::native_matrices, first.classes.order.size() - 1);
             if (workers == 1) {
-                prune<States, 4>(tree, kernel.substitution, serial, 0, [&](double length, std::span<double> out) {
+                first.prune<States, 4>(tree, kernel.substitution, first.serial, 0, [&](double length, std::span<double> out) {
                     kernel.copy_transition(length, out);
                 });
             } else {
@@ -1731,9 +1757,11 @@ struct SequenceLikelihood::FixedModelFit::Workspace {
                 kernel.model_fit_workers_used = std::max(kernel.model_fit_workers_used, workers);
             }
         }
-        const auto& root = workers == 1 ? serial.slots[classes.nodes[tree.root].slot] : combined_root;
-        return weighted_root_log_likelihood(kernel.substitution, kernel.patterns.weights, root.partials, root.scales,
-                                            tree.nodes[tree.root].leaf(), classes.root_classes, 0);
+        // Carry the first band's sum into the second to retain the original pattern order.
+        const auto weights = std::span(kernel.patterns.weights);
+        const auto split = first.classes.root_classes.size();
+        const double total = first.add_root_score(tree, kernel, weights.first(split), workers == 1, 0.);
+        return second ? second->add_root_score(tree, kernel, weights.subspan(split), false, total) : total;
     }
 
 };
@@ -1762,7 +1790,10 @@ double SequenceLikelihood::FixedModelFit::evaluate() {
         const bool parallel = kernel.beagle_subtree_scales ||
             (kernel.adaptive_model_fit_classes && kernel.shared_root && kernel.taxa.size() >= 1000) ||
             (short_pattern_classes_supported && kernel.taxa.size() >= 8192);
-        workspace_ = std::make_unique<Workspace>(tree_,kernel,parallel&&!tree_.nodes[tree_.root].leaf()?kernel.model_fit_workers:1u);
+        const unsigned requested = parallel && !tree_.nodes[tree_.root].leaf() ? kernel.model_fit_workers : 1;
+        const bool split_patterns = kernel.taxa.size() >= 8192 && kernel.patterns.masks.size() >= 128;
+        const unsigned workers = split_patterns && requested == 8 ? 8 : std::min(requested, 4u);
+        workspace_ = std::make_unique<Workspace>(tree_, kernel, workers);
     }
     kernel.model_fit_classes_used=true;
     return kernel.substitution.states == 4 ? workspace_->score<4>(tree_, kernel) : workspace_->score<20>(tree_, kernel);
@@ -1770,7 +1801,7 @@ double SequenceLikelihood::FixedModelFit::evaluate() {
 void SequenceLikelihood::enable_model_fit_pattern_classes() {impl_->adaptive_model_fit_classes=true;}
 bool SequenceLikelihood::model_fit_pattern_classes_used() const {return impl_->model_fit_classes_used;}
 void SequenceLikelihood::set_model_fit_workers(unsigned workers) {
-    impl_->model_fit_workers = std::clamp(workers, 1u, 4u);
+    impl_->model_fit_workers = std::clamp(workers, 1u, 8u);
 }
 unsigned SequenceLikelihood::model_fit_workers_used() const { return impl_->model_fit_workers_used; }
 void SequenceLikelihood::release_workspace() noexcept {impl_->release_workspace();}

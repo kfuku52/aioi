@@ -122,7 +122,7 @@ void parallel_fixed_r4_trials(unsigned tips,unsigned sites,bool adaptive_classes
             }
         }
         std::string reference;
-        for (unsigned workers : {1u, 3u}) {
+        for (unsigned workers : {1u, 3u, 8u}) {
             aioi::SubstitutionParameters parameters;
             parameters.free_rate_rates = {0., .25, .25, 2.};
             parameters.free_rate_weights = {1., 2., 3., 1.};
@@ -141,7 +141,7 @@ void parallel_fixed_r4_trials(unsigned tips,unsigned sites,bool adaptive_classes
             if(adaptive_classes) {
                 aioi::SequenceLikelihood fresh(report.alignment,aioi::make_substitution(report.model,datatype,parameters),false);
                 near(score.sequence,fresh.evaluate(tree));
-                if(sequence.model_fit_pattern_classes_used()&&sequence.model_fit_workers_used()!=workers)
+                if(sequence.model_fit_pattern_classes_used()&&sequence.model_fit_workers_used()!=std::min(workers,4u))
                     throw std::runtime_error("Adaptive FreeRate fit did not use the requested category workers");
             }
             std::string state;

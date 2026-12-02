@@ -94,6 +94,7 @@ private:
         ~FixedModelFit();
         double evaluate();
     private:
+        struct PatternBand;
         struct Workspace;
         SequenceLikelihood& owner_;
         const Tree& tree_;
