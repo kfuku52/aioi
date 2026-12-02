@@ -1,3 +1,7 @@
+## December 2 — DNA branch profiles and SPR midpoint scoring
+
+On the 502-tip OG0000042 DNA alignment, six unrestricted GTR+R4/DTL searches at eight physical cores matched the preceding Aioi tree, lengths, full trace and score. Median wall times were 373.4 s for the parent, 215.4 s for the selected version and 251.2 s for GeneRax. The selected version defers unused ancestor partials in medium-tree branch sweeps and shares more work across DNA SPR cuts. The AVX midpoint kernel produced bit-identical scores for all 1,981,452 placements across two empirical trees. All 108 macOS reference, 84 sanitizer and 75 Linux native tests passed. The common-score advantages over GeneRax were 9.16 fixed-DTL and 0.95 GeneRax-EVAL joint log units. [Paired times, score-stream checks and controls](validation/dna-edge-scoring-og502-20261202.md)
+
 ## December 2 — shared DTL graft likelihoods on 502-tip DNA
 
 On the 502-copy, 24-species Triphyophyllum OG0000042 DNA alignment (1,503 sites), the adaptive GTR+R4/DTL search now shares rooted reconciliation likelihoods across eligible SPR attachments. Full searches on eight physical Shirokane cores took a median 377.9 s against 731.2 s before this change and 263.7 s for GeneRax 2.1.3 on the same allocations. All 6 matched comparisons reproduced the previous rooted tree with branch lengths, model and native sequence, DTL and joint scores. The respective common fixed-DTL and GeneRax-EVAL joint advantages over GeneRax were 9.16 and 0.95 log units.
