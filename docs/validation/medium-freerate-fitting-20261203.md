@@ -38,3 +38,7 @@ The unrooted topology matched in all 24 candidate-to-control comparisons. The fi
 | fullfit502 | 8 | 0/4 | 0 |
 
 The first two Shirokane designs use three ordinary radius-four rounds. The full-search class comparison uses the ordinary second start and a six-hour wall ceiling per arm. The machine-readable record keeps each registered arm, its ceiling and its execution state.
+
+## Repeated trial coordinates
+
+A separate audit kept a 128-entry table of optimizer coordinates within one fixed-tree fit. Across the 96- and 400-evaluation ceilings on the eight empirical starts, only 4 of 1,968 DNA trial vectors and 4 of 1,580 protein trial vectors repeated. Each repeated vector produced the same objective bits. All 48 executions of the control, the auditing implementation and the implementation that used stored scores reproduced their corresponding endpoint and optimizer counts. Avoiding these eight evaluations saves at most 0.23% of the observed trial calls. The default fitter retains its existing evaluation path.
