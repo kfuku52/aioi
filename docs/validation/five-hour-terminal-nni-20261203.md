@@ -28,8 +28,8 @@ The stock executables use the same five-hour adaptive SPR, all-root, screened se
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Mac GTR+R4 | 626,108 | -2,741,893.476607 | -2,741,893.473031 | 98 → 96 | 276.93 → 137.94 | 195.43 → 191.47 | 2,373 → 2,504 |
 | Mac LG+R4 | 400,745 | -1,311,236.038888 | -1,311,234.625991 | 194 → 192 | 585.42 → 437.99 | 482.66 → 480.92 | 4,246 → 3,252 |
-| Shirokane GTR+R4 | baseline not started, transpose not started | — | — | — | — | — | — |
-| Shirokane LG+R4 | baseline not started, transpose not started | — | — | — | — | — | — |
+| Shirokane GTR+R4 | stopped before either arm started | — | — | — | — | — | — |
+| Shirokane LG+R4 | stopped before either arm started | — | — | — | — | — | — |
 
 For both matched Mac pairs the fitted parameters, final score components, tree with branch lengths, full search trace and work counters were identical. The initialization and branch fitting alone raised the DNA objective by 22.6274 and the protein objective by 2.0791. The subsequent NNI gains on those updated branches were 0.0035761 and 1.412897. In each alphabet, the best fixed-parameter swap and the move accepted after refitting changed different splits (unrooted RF 4 between those two neighbor trees). The full runs include one attempted topology after budget saturation, while the profiling counters confirm exactly 19,996 NNI moves and 19,997 root positions per process. The progress profiles count zero generated SPR moves in DNA and one in protein. Both pairs reached the cap after the full NNI and accepted a single NNI. The final dense DTL log-likelihood differences were at most 2.26×10⁻¹⁰.
 
@@ -39,7 +39,7 @@ The prototype selects binary rooted trees with 4,096–10,000 tips, at least 511
 
 ## Execution and reproducibility
 
-Shirokane job 134096052 registered two alphabet tasks with a concurrency limit of one, binding eight physical cores for both sides of each pair. At 2026-12-03 06:27 JST, 0/2 fixed-work pairs had returned and matched. Queue states and per-arm receipts appear in the machine-readable record.
+Shirokane job 134096052 registered two alphabet tasks with a concurrency limit of one, binding eight physical cores for both sides of each pair. The weekly quota stop at 06:36:48 JST on 3 December occurred with both tasks queued. Neither calibration nor any timed arm had started. Coverage was 0/2 pairs, so this experiment has no dedicated eight-core restart timing. The machine-readable record preserves the queue snapshot and the stop time.
 
 ## Replaying the original five-hour scoring software
 
