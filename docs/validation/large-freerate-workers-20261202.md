@@ -15,7 +15,7 @@ In two independent simulations with 1,000 species and 10,000 gene copies, the ei
 
 Each cell comprises three paired repetitions. Both executables requested eight threads on the same eight physical Linux cores within each Shirokane allocation. The order alternated. The four-worker column uses the preceding model-fit implementation. Commit `acbb8562` splits contiguous site patterns into two groups, evaluates four rate categories for each group, and accumulates root contributions in the original order. The gate requires an eligible FreeRate fit, at least 8,192 tips, at least 128 compressed patterns and eight requested workers. Peak RSS is per process. Wall columns show separate medians. The speedup column summarizes the three within-allocation time ratios.
 
-Simulation A and B started at unrooted RF 106 and 120 from their respective known generating trees. Both used adaptive radius-four-to-unrestricted SPR, screened sequence starts, DTL and all-edge root search. The DNA and protein analyses reached their evaluation ceiling after accepting a change in the starting topology, before completing a search round or scanning every root. The Kew release 4 locus 4471 (D2HGDH) retained 10,000 single-copy species. Kew used sequence-only ML, the fixed-root setting and the pruned published tree. Its RF measures difference from that starting tree. Both simulated alignments per alphabet used 768 nucleotides or 256 amino acids. Kew had 1,416 nucleotides or 472 amino acids.
+Simulations A and B started at unrooted RF 106 and 120 from their respective known generating trees. Of 9,997 internal splits, 53 in the first starting tree and 60 in the second differed from the truth. Both used adaptive radius-four-to-unrestricted SPR, screened sequence starts, DTL and all-edge root search. The DNA and protein analyses reached their evaluation ceiling after accepting a change in the starting topology, before completing a search round or scanning every root. The Kew release 4 locus 4471 (D2HGDH) retained 10,000 single-copy species. Kew used sequence-only ML, the fixed-root setting and the pruned published tree. Its RF measures difference from that starting tree. Both simulations used 768 nucleotide sites for DNA and 256 amino-acid sites for protein. Kew had 1,416 nucleotides or 472 amino acids. At the fixed-work endpoint, both alphabets recovered 21 true splits and lost one correct starting split on simulation A. On simulation B they recovered 27 true splits and retained every correct starting split. Each final tree missed 33 of the 9,997 generating splits.
 
 | Cohort and model | Sequence log L | DTL log L | Native objective | SPR candidates | Accepted moves | Completed rounds |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -26,7 +26,18 @@ Simulation A and B started at unrooted RF 106 and 120 from their respective know
 | Kew 4471, GTR+R4 | -1,521,913.1544 | — | -1,521,913.1544 | 80,008 | 6 | 4 |
 | Kew 4471, LG+R4 | -578,769.3582 | — | -578,769.3582 | 100,005 | 8 | 5 |
 
-All 36 outputs have the budget-exhausted status, exit 6 and one final verification. All 36 processes returned a verified partial tree. Zero failed, timed out or were missing. The wall ceilings were 1,800 s for simulation A, 3,600 s for simulation B and 7,200 s for Kew. The common comparison variable here was the number of evaluations consumed. The independent archive check recomputed RF against the corresponding input tree or known truth, verified all tip sets, and compared the stored arguments, input hashes, traces, scores, model, substitution matrix and reconciliation state.
+Average active cores are process user plus system CPU seconds divided by process wall seconds, computed per run and summarized by the median. All allocations assigned eight physical cores. Kew protein consumed 14% more CPU seconds and took 3% longer with the eight-worker model fit.
+
+| Cohort and model | CPU seconds, 4 → 8 | Average active cores, 4 → 8 |
+| --- | --- | --- |
+| Simulation A, GTR+R4 | 352.4 → 406.2 | 2.43 → 3.26 |
+| Simulation A, LG+R4 | 512.0 → 764.3 | 2.65 → 4.27 |
+| Simulation B, GTR+R4 | 462.9 → 536.8 | 2.68 → 3.62 |
+| Simulation B, LG+R4 | 548.8 → 823.2 | 2.74 → 4.55 |
+| Kew 4471, GTR+R4 | 748.0 → 768.3 | 1.20 → 1.27 |
+| Kew 4471, LG+R4 | 1,380.6 → 1,578.7 | 1.16 → 1.30 |
+
+All 36 outputs have the budget-exhausted status, exit 6 and one final verification. All 36 processes returned a verified partial tree. Zero failed, timed out or were missing. The wall ceilings were 1,800 s for simulation A, 3,600 s for simulation B and 7,200 s for Kew. The common comparison variable was the number of logical evaluations consumed. Those include branch-length trials that reuse cached likelihoods. The separate SPR-candidate and completed-round counts show how much topology search the same budget reached. The independent archive check recomputed RF against the corresponding input tree or known truth, verified all tip sets, and compared the stored arguments, input hashes, traces, scores, model, substitution matrix and reconciliation state.
 
 ## What the earlier 400-second searches reached
 
@@ -39,7 +50,13 @@ The archived four-core runs set a 400-second search-wall budget on simulation A.
 | LG+R4, radius 4 then full | 420.5 (419.3–426.4) | 9–9 | 0 | 0 | 66 |
 | LG+R4, adaptive SPR | 420.0 (419.1–421.1) | 8–8 | 0 | 0 | 66 |
 
-The 400-second DNA outputs differ by RF 2 from the later fixed-evaluation DNA output. The corresponding protein trees have RF 0 between experiments. Search effort, branch lengths and model fits can differ at identical topology. These simulations contain one alignment with 10,000 gene copies across 1,000 species.
+The 400-second DNA outputs differ by RF 2 from the later fixed-evaluation DNA output. The corresponding protein trees have RF 0 between experiments. Search effort, branch lengths and model fits can differ at identical topology. These simulations contain one alignment with 10,000 gene copies across 1,000 species. They include four to 16 copies per species (median ten) and 1.36–1.44% missing cells, marked by a question mark. Every simulated sequence is distinct. Kew has one copy per species and 21.40% unobserved cells, including 16.64% gaps and 4.77% unknown states. The empirical alignment includes 9,946 distinct DNA sequences and 9,801 distinct protein sequences.
+
+## Independent likelihood of the same tree and model
+
+For one fixed-work endpoint from each of the six cohort/model combinations, IQ-TREE 3.1.4 independently evaluated the complete Aioi fit. Each run fixed the topology, all branch lengths, base frequencies and exchangeabilities or LG matrix, and all four FreeRate weights and rates. IQ-TREE reported zero free parameters and zero tree-search iterations. The maximum absolute sequence log-likelihood difference was 0.00004120, within the rounding of IQ-TREE's four-decimal output. An uncached dense-LU DTL calculation on the four simulated endpoints also reproduced each native reconciliation score at the exact root and estimated event rates. Maximum absolute difference in the ascertainment correction was 1.11e-16.
+
+All six initial IQ-TREE calls on the raw quoted trees failed taxon matching. IQ-TREE interpreted the single quotes emitted around each alphanumeric leaf label as characters in its name. The successful evaluations retain every raw Aioi tree and input hash. They remove the two quotes surrounding each of 10,000 verified safe labels in a separate IQ-TREE input. An independent parser checked every branch length, node degree and leaf in rooted traversal order before scoring, and all six IQ-TREE output trees had unrooted RF zero to the respective input. The independent profiles also use this conversion when starting from native Aioi lengths.
 
 ## Fixed-tree and regression checks
 
