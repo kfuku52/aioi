@@ -1,4 +1,5 @@
 #pragma once
+#include <array>
 #include <cstddef>
 #include <vector>
 
@@ -23,6 +24,18 @@ public:
 private:
     template<bool capture> Columns solve_columns(const Columns&,Columns*) const;
     std::vector<double> substitute(std::vector<double>) const;
+    struct RowPattern {
+        double common = 0;
+        std::size_t first = 0, count = 0;
+        bool usable = false;
+    };
+    struct Difference { std::size_t column; double delta, magnitude; };
+    void prepare_residual_patterns();
+    bool screen_residual(const std::vector<double>& tile, const std::vector<double>& source,
+                         const std::array<double,tile_width>& norm, std::size_t width,
+                         std::vector<std::size_t>& pending) const;
+    std::vector<RowPattern> residual_patterns_;
+    std::vector<Difference> residual_differences_;
     std::size_t n_;
     std::vector<double> original_,a_;
     std::vector<std::size_t> pivots_;

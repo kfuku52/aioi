@@ -1,3 +1,15 @@
+## December 3 — certified residuals on repeated-coefficient matrix rows
+
+All five methods succeeded on 112/112 inputs from 20 families. Missing, failed, partial and timeout counts were zero. All 560 scientific records agreed with the ordered AVX build, including matching likelihoods and returned trees. The verifier checked 1,120 RF values. Matched one-worker ceilings were 60 wall seconds and up to 500,000 Aioi evaluations. All 336 Aioi rows were fresh on the shared Mac. The 224 exact GeneRax records reused December 2 timings. [Native runs, numerical bounds and failure tests](validation/certified-dense-row-residuals-20261203.md)
+
+| Method | Complete | Mean RF | Mean wall s |
+|---|---:|---:|---:|
+| GeneRax DL | 112/112 | 0.1300 | 0.2794 |
+| GeneRax DTL | 112/112 | 0.0981 | 0.3050 |
+| Aioi DL | 112/112 | 0.1336 | 0.6439 |
+| Aioi DTL | 112/112 | 0.1046 | 0.5808 |
+| Aioi DTLX | 112/112 | 0.0866 | 1.5681 |
+
 ## December 3 — vectorized independent dense solves
 
 All five methods completed 112/112 inputs across 20 families. Missing, failed, partial and timeout counts were zero. The prior progress-estimator build and the new binary matched on all 560 scientific records. The verifier checked 1,120 RF distances. The common suite uses one worker, a 60-second wall ceiling and at most 500,000 Aioi evaluations. The 336 Aioi runs were fresh on the shared Mac. GeneRax reused 224 verified execution keys from December 2. Linux fixed-tree tests measured the AVX implementation on the target hardware. [Detailed measurements and accuracy checks](validation/ordered-dense-solves-20261203.md)

@@ -9,11 +9,14 @@
 #include <array>
 #include <cmath>
 #include <limits>
+#include <cfenv>
+#include "aioi/memory.hpp"
 
 namespace aioi::detail {
 DenseLu::DenseLu(std::vector<double> matrix,bool reference):n_(static_cast<std::size_t>(std::sqrt(matrix.size()))),original_(matrix),a_(std::move(matrix)),pivots_(n_),reference_(reference) {
     TimingScope timing(reference_?TimingPhase::reference_lu_factorization:TimingPhase::dtl_lu_factorization);
     if(!n_||n_*n_!=a_.size()) throw Error(ExitCode::numerical,"Dense LU requires a nonempty square matrix");
+    prepare_residual_patterns();
     for(std::size_t k=0;k<n_;++k) {
         std::size_t pivot=k;for(std::size_t i=k+1;i<n_;++i) if(std::abs(a_[i*n_+k])>std::abs(a_[pivot*n_+k])) pivot=i;
         if(std::abs(a_[pivot*n_+k])<1e-14) throw Error(ExitCode::numerical,"Singular branching-process linear system");
@@ -29,6 +32,118 @@ DenseLu::DenseLu(std::vector<double> matrix,bool reference):n_(static_cast<std::
         }
     }
 }
+
+void DenseLu::prepare_residual_patterns() {
+    // These bounds are part of the error estimate in screen_residual.
+    if (!reference_ || n_ < 256 || n_ > 8192 || MemoryBudget::current() ||
+        !std::numeric_limits<double>::is_iec559 || std::fegetround() != FE_TONEAREST)
+        return;
+#if defined(__FAST_MATH__) || defined(_M_FP_FAST)
+    return;
+#endif
+    std::vector<RowPattern> patterns(n_);
+    constexpr std::size_t budget = 8u << 20;
+    const std::size_t max_differences = (budget - patterns.size() * sizeof(RowPattern)) / sizeof(Difference);
+    std::size_t total = 0, usable = 0;
+    for (std::size_t i = 0; i < n_; ++i) {
+        const double* row = original_.data() + i * n_;
+        auto& pattern = patterns[i];
+        // Majority vote leaves the repeated coefficient when it occurs in at least 7/8 of the row.
+        std::size_t votes = 0;
+        for (std::size_t j = 0; j < n_; ++j) {
+            const double coefficient = row[j];
+            if (!std::isfinite(coefficient) || std::abs(coefficient) > 4.)
+                return;
+            if (!votes)
+                pattern.common = coefficient;
+            if (coefficient == pattern.common)
+                ++votes;
+            else
+                --votes;
+        }
+        const auto same = static_cast<std::size_t>(std::count(row, row + n_, pattern.common));
+        pattern.count = n_ - same;
+        if (pattern.count > n_ / 8)
+            continue;
+        if (pattern.count > max_differences - total)
+            return;
+        pattern.first = total;
+        pattern.usable = true;
+        total += pattern.count;
+        ++usable;
+    }
+    if (usable < n_ - n_ / 4)
+        return;
+
+    std::vector<Difference> differences;
+    differences.reserve(total);
+    for (std::size_t i = 0; i < n_; ++i) {
+        const auto& pattern = patterns[i];
+        if (!pattern.usable)
+            continue;
+        for (std::size_t j = 0; j < n_; ++j) {
+            const double coefficient = original_[i * n_ + j];
+            if (coefficient != pattern.common)
+                differences.push_back({j, coefficient - pattern.common,
+                                        std::abs(coefficient) + std::abs(pattern.common)});
+        }
+    }
+    residual_patterns_ = std::move(patterns);
+    residual_differences_ = std::move(differences);
+}
+
+bool DenseLu::screen_residual(const std::vector<double> &tile, const std::vector<double> &source,
+                              const std::array<double, tile_width> &norm, std::size_t width,
+                              std::vector<std::size_t> &pending) const {
+    if (residual_patterns_.empty() || std::fegetround() != FE_TONEAREST)
+        return false;
+    std::array<double, tile_width> sums{}, magnitudes{};
+    for (std::size_t j = 0; j < n_; ++j)
+        for (std::size_t r = 0; r < width; ++r) {
+            const auto x = tile[j * tile_width + r], b = source[j * tile_width + r];
+            if (!std::isfinite(x) || !std::isfinite(b) || std::abs(x) > 1e50 || std::abs(b) > 1e50)
+                return false;
+            sums[r] += x;
+            magnitudes[r] += std::abs(x);
+        }
+    // Each grouped product and its mass have at most 2*n+4 rounding steps per term.
+    // The slack covers both grouped and ordered products. The absolute allowance
+    // covers subnormal flushing within the guarded coefficient and RHS ranges.
+    const double slack = 32. * static_cast<double>(n_ + 2) * std::numeric_limits<double>::epsilon();
+    for (std::size_t i = 0; i < n_; ++i) {
+        const auto &row = residual_patterns_[i];
+        if (!row.usable) {
+            pending.push_back(i);
+            continue;
+        }
+        std::array<double, tile_width> product{}, mass{};
+        for (std::size_t r = 0; r < width; ++r) {
+            product[r] = row.common * sums[r];
+            mass[r] = std::abs(row.common) * magnitudes[r];
+        }
+        for (std::size_t k = row.first; k < row.first + row.count; ++k) {
+            const auto &change = residual_differences_[k];
+            for (std::size_t r = 0; r < width; ++r) {
+                const double x = tile[change.column * tile_width + r];
+                product[r] += change.delta * x;
+                mass[r] += change.magnitude * std::abs(x);
+            }
+        }
+        for (std::size_t r = 0; r < width; ++r) {
+            const auto threshold = 1e-10 * std::max(norm[r], 1e-100);
+            // Bound rounding in both products, including the reduction with
+            // predominating coefficient factored out. Keep an extra factor
+            // of two between the enclosure and the dense test's acceptance.
+            const auto radius = slack * mass[r] + 1e-200;
+            if (!(std::abs(product[r] - source[i * tile_width + r]) + radius < .5 * threshold)) {
+                pending.push_back(i);
+                break;
+            }
+        }
+    }
+    return pending.size() <= n_ / 2;
+}
+
 std::vector<double> DenseLu::substitute(std::vector<double> b) const {
     if(b.size()!=n_) throw Error(ExitCode::numerical,"Dense LU right-hand-side size mismatch");
     {TimingScope phase(reference_?TimingPhase::reference_lu_pivots:TimingPhase::dtl_lu_pivots);
@@ -164,12 +279,25 @@ DenseLu::Columns DenseLu::solve_columns(const Columns& rhs,Columns* products) co
         {TimingScope phase(TimingPhase::reference_lu_residual);
         // Retain the j order of each dot product; adjacent rows share RHS
         // loads, while their independent accumulators remain in local storage.
+        bool screened=false;
+        if constexpr(!capture) {
+            std::vector<std::size_t> pending;
+            screened=screen_residual(tile,source,norm,width,pending);
+            if(screened) for(const auto i:pending) {
+                std::array<double,tile_width> value{};
+                for(std::size_t j=0;j<n_;++j) {
+                    const auto coefficient=original_[i*n_+j];
+                    for(std::size_t r=0;r<tile_width;++r) value[r]+=coefficient*tile[j*tile_width+r];
+                }
+                for(std::size_t r=0;r<width;++r) residual[r]=std::max(residual[r],std::abs(value[r]-source[i*tile_width+r]));
+            }
+        }
 #if AIOI_NATIVE_AVX20_ENABLED
         constexpr std::size_t residual_rows=6;
 #else
         constexpr std::size_t residual_rows=4;
 #endif
-        for(std::size_t begin=0;begin<n_;begin+=residual_rows) {
+        if(!screened) for(std::size_t begin=0;begin<n_;begin+=residual_rows) {
             const auto count=std::min(residual_rows,n_-begin);
             std::array<std::array<double,tile_width>,residual_rows> value{};
 #if AIOI_NATIVE_AVX20_ENABLED
@@ -232,6 +360,8 @@ DenseLu::Columns DenseLu::solve_columns(const Columns& rhs,Columns* products) co
     return results;
 }
 std::size_t DenseLu::working_memory_bytes() const {
-    return sizeof(*this)+(original_.capacity()+a_.capacity()+tile_.capacity()+source_.capacity())*sizeof(double)+pivots_.capacity()*sizeof(std::size_t);
+    return sizeof(*this) + residual_patterns_.capacity() * sizeof(RowPattern) +
+           residual_differences_.capacity() * sizeof(Difference) + pivots_.capacity() * sizeof(std::size_t) +
+           (original_.capacity() + a_.capacity() + tile_.capacity() + source_.capacity()) * sizeof(double);
 }
 }

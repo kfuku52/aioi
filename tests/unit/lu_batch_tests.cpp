@@ -4,6 +4,7 @@
 #include "aioi/reconciliation.hpp"
 #include "aioi/search.hpp"
 #include "aioi/timing.hpp"
+#include <algorithm>
 #include <cmath>
 #include <bit>
 #include <cstdint>
@@ -34,6 +35,61 @@ std::string balanced(const char* prefix,unsigned a,unsigned b) {
     return "("+balanced(prefix,a,m)+","+balanced(prefix,m,b)+")";
 }
 std::string ladder(unsigned n) {std::string value="g0";for(unsigned i=1;i<n;++i) value="("+value+",g"+std::to_string(i)+")";return value;}
+void check_repeated_coefficient_residuals() {
+    using Lu = aioi::detail::DenseLu;
+    constexpr std::size_t n = 257;
+    std::vector<double> matrix(n * n, -0x1p-13);
+    for (std::size_t i = 0; i < n; ++i) {
+        matrix[i * n + i] = 1.;
+        matrix[i * n + (i + 5) % n] = -.03;
+        if (i % 16 == 0)
+            for (std::size_t j = 1; j < n / 3; ++j)
+                matrix[i * n + (i + j) % n] = .00001 * static_cast<double>(j);
+    }
+    Lu lu(matrix, true);
+    Lu::Columns rhs(10, std::vector<double>(n)), products;
+    for (std::size_t col = 0; col < rhs.size(); ++col)
+        for (std::size_t i = 0; i < n; ++i)
+            rhs[col][i] = std::ldexp(static_cast<double>(static_cast<int>((i + col) % 19) - 9),
+                                     col == 0 ? -480 : static_cast<int>(col) - 7);
+    const auto exact = lu.solve_leaf_columns(rhs, products);
+    for (std::size_t col = 0; col < rhs.size(); ++col)
+        Lu::check_leaf_residual(rhs[col], products[col]);
+    for (unsigned workers : {1u, 2u}) {
+        const aioi::detail::VerificationWorkers scope(workers);
+        expect(lu.solve_many(rhs) == exact, "Residual screening changed a solved column");
+    }
+
+    // A Wilkinson block grows during elimination. A nonsymmetric RHS loses enough
+    // accuracy to fail the original residual check, even with many identity rows.
+    std::fill(matrix.begin(), matrix.end(), 0.);
+    constexpr std::size_t block = 60;
+    for (std::size_t i = 0; i < n; ++i) {
+        matrix[i * n + i] = 1.;
+        if (i < block) {
+            for (std::size_t j = 0; j < i; ++j)
+                matrix[i * n + j] = -1.;
+            matrix[i * n + block - 1] = 1.;
+        }
+    }
+    Lu unstable(matrix, true);
+    for (auto& column : rhs)
+        for (std::size_t i = 0; i < n; ++i)
+            column[i] = static_cast<double>((13 * i + 7) % 23) / 7.;
+    for (bool capture : {true, false}) {
+        bool rejected = false;
+        try {
+            if (capture)
+                static_cast<void>(unstable.solve_leaf_columns(rhs, products));
+            else
+                static_cast<void>(unstable.solve_many(rhs));
+        } catch (const aioi::Error& error) {
+            rejected = std::string(error.what()).find("residual exceeds tolerance") != std::string::npos;
+        }
+        expect(rejected, "A batched solve accepted a failed ordered residual");
+    }
+}
+
 void check_leaf_verification_columns() {
     // A binary-exact pivoting system lets us check the original A*x separately
     // from the stored factors, including the placement of each output column.
@@ -132,6 +188,7 @@ void check_parallel_tiles() {
 int main() {try {
     check_parallel_tiles();
     check_dense_root_directions();
+    check_repeated_coefficient_residuals();
     check_leaf_verification_columns();
     std::uint64_t matrix_digest=14695981039346656037ULL;
     std::mt19937 rng(2026101601);aioi::TimingSession session(true);aioi::TimingScope run(aioi::TimingPhase::run);

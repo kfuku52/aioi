@@ -1,3 +1,7 @@
+## December 3 — certified residuals on repeated-coefficient matrix rows
+
+For the independent verifier on 10,000 copies and 1,000 species, certifying repeated-coefficient rows reduced full conditional-root evaluation from 59.64 to 47.97 seconds, and from 58.88 to 48.42 seconds in the reverse-order sidecar comparison. All 19,997 root outputs and score components agreed. Both compilers sent every one of 118,415 failing test lanes back to ordered dense calculation. The integrated build passed 110 release/reference tests, 86 sanitizer tests, 77 GCC tests and all 560 common fits. [Native runs, numerical bounds and failure tests](validation/certified-dense-row-residuals-20261203.md)
+
 ## December 3 — reusing IQ-TREE coefficients at a supplied starting tree
 
 For Kew D2HGDH DNA on eight Shirokane cores, supplying the donor IQ-TREE frequencies, exchangeabilities and FreeRate parameters reduced adaptive Aioi search time from 141.23 to 115.03 seconds, with identical shared-coefficient topology scores. Across three donors on one core, two paired runs improved and one slowed. The same node-bc30b donor reproduced all scientific outputs at one and eight workers. All eight searches and 16 independent IQ-TREE checks completed. [Individual times, endpoints, stops and CPU use](validation/kew502-iq-model-starts-20261203.md)
