@@ -1,3 +1,15 @@
+## December 3 — Skipping zero leaf multiplicity terms in DTL verification
+
+All five methods completed 112/112 cases in 20 families, with zero missing, failed, partial or timed-out rows. All 560 scientific results agreed with the EPYC backward-solve build and all 1,120 independent RF checks passed. The common ceiling was one worker and 60 wall seconds with at most 500,000 Aioi evaluations. The 336 Aioi runs were fresh on the shared Mac. GeneRax reused its 224 verified December 2 timings. [Native comparisons, output checks and scope](validation/sparse-observation-multiplicities-20261203.md)
+
+| Method | Complete | Mean RF | Mean wall s |
+|---|---:|---:|---:|
+| GeneRax DL | 112/112 | 0.1300 | 0.2794 |
+| GeneRax DTL | 112/112 | 0.0981 | 0.3050 |
+| Aioi DL | 112/112 | 0.1336 | 0.2919 |
+| Aioi DTL | 112/112 | 0.1046 | 0.2658 |
+| Aioi DTLX | 112/112 | 0.0866 | 0.6539 |
+
 ## December 3 — Two-tile backward substitution on EPYC Genoa
 
 All five methods completed 112/112 cases in 20 families, with zero missing, failed, partial or timed-out rows. All 560 scientific results agreed with the previous phase-aware root-report build and all 1,120 independent RF checks passed. The common ceiling was one worker and 60 wall seconds with at most 500,000 Aioi evaluations. The 336 Aioi runs were fresh on the shared Mac. GeneRax reused its 224 verified December 2 timings. [Native comparisons, output checks and scope](validation/hardware-specific-dense-backward-20261203.md)

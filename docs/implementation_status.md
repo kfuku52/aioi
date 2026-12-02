@@ -1,3 +1,7 @@
+## December 3 — Skipping zero leaf multiplicity terms in DTL verification
+
+Four matched one-core 10,000-copy GTR+R4/DTL root reports finished 3.6–7.1% sooner when the independent join skipped zero log-factorial corrections. All 19,997 root records, scores and counters agreed. [Native comparisons, output checks and scope](validation/sparse-observation-multiplicities-20261203.md)
+
 ## December 3 — Matched real 502-copy DTL searches and additional topology controls
 
 On Triphyophyllum OG0000042 (502 gene copies, 24 species, 1,503 nucleotides), Aioi's joint GTR+R4/DTL search with the adaptive stopping policy took 174.93 and 188.59 seconds on two eight-core Shirokane allocations. GeneRax took 195.37 and 282.24 seconds on those same allocations. All four programs reached their native stopping rule. After independent sequence profiling and common DTL rescoring, the Aioi topology scored 9.16 log units higher in both comparisons. [Direct matched comparison and protein inventory](validation/integrated-og502-dtl-20261203.md)

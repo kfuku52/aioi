@@ -1334,7 +1334,9 @@ std::vector<Inside> UndatedDtl::join_batched(const std::vector<std::pair<const I
         result.counts.resize(u.counts.size());double label_scale=0;
         for(std::size_t i=0;i<u.counts.size();++i) {
             result.counts[i]=u.counts[i]+v.counts[i];
-            label_scale+=std::lgamma(u.counts[i]+1.0)+std::lgamma(v.counts[i]+1.0)-std::lgamma(result.counts[i]+1.0);
+            // With either multiplicity zero, log(0!) plus the two equal log factorials cancel exactly.
+            if (u.counts[i] && v.counts[i])
+                label_scale+=std::lgamma(u.counts[i]+1.0)+std::lgamma(v.counts[i]+1.0)-std::lgamma(result.counts[i]+1.0);
         }
         result.log_scale=u.log_scale+v.log_scale+label_scale;
         // Owned by this independent reference backend. Reuse its recipient
