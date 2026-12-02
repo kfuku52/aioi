@@ -1,3 +1,7 @@
+## December 3 — topology-search accuracy on 502 Kew plant species
+
+On one independent 1,416-nt locus, IQ-TREE reached two distinct topologies from the same published start in 327 and 342 seconds. Aioi reached one topology in 3,461–3,494 seconds. Its own frozen GTR+R4 coefficients and independent branch-length fits gave the two IQ-TREE trees likelihood gains of 129.16 and 239.23. Fixed-state scores from the two programs agreed to 0.000049 log units. The alternate Aioi start used 47.0% of all evaluations without improving its endpoint. [Same-allocation searches and model-transfer experiment](validation/kew502-likelihood-20261203.md)
+
 ## December 3 — cached empirical protein transition matrices
 
 Triphyophyllum OG0000042 (502 gene copies, 24 species) reached the same fitted LG+R4/DTL endpoint in 373.40 → 364.52 seconds on eight physical Shirokane cores. All three within-allocation pairs improved, with a median paired speedup of 1.030×. On 10,000 simulated tips the LG+R4 run reached the same evaluation-limited endpoint in 183.24 → 162.09 seconds across three pairs. All model states, trees, search traces and evaluation counts matched. The 10,000-tip runs stopped at their evaluation ceilings. [Eight-core timings, independent scores and validation](validation/empirical-matrix-cache-20261203.md)
