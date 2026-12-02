@@ -1,3 +1,15 @@
+## December 3 — Two-tile backward substitution on EPYC Genoa
+
+All five methods completed 112/112 cases in 20 families, with zero missing, failed, partial or timed-out rows. All 560 scientific results agreed with the previous phase-aware root-report build and all 1,120 independent RF checks passed. The common ceiling was one worker and 60 wall seconds with at most 500,000 Aioi evaluations. The 336 Aioi runs were fresh on the shared Mac. GeneRax reused its 224 verified December 2 timings. [Native comparisons, output checks and scope](validation/hardware-specific-dense-backward-20261203.md)
+
+| Method | Complete | Mean RF | Mean wall s |
+|---|---:|---:|---:|
+| GeneRax DL | 112/112 | 0.1300 | 0.2794 |
+| GeneRax DTL | 112/112 | 0.0981 | 0.3050 |
+| Aioi DL | 112/112 | 0.1336 | 0.4585 |
+| Aioi DTL | 112/112 | 0.1046 | 0.4510 |
+| Aioi DTLX | 112/112 | 0.0866 | 1.2157 |
+
 ## December 3 — Reusing the sequence memory allowance during the conditional-root report
 
 All five methods completed 112/112 cases in 20 families, with zero missing, failed, partial or timed-out rows. All 560 scientific results agreed with the integrated large-family build and all 1,120 independent RF checks passed. The common ceiling was one worker and 60 wall seconds with at most 500,000 Aioi evaluations. The 336 Aioi runs were fresh on the shared Mac. GeneRax reused its 224 verified December 2 timings. [Native comparisons, output checks and scope](validation/phase-memory-conditional-roots-20261203.md)

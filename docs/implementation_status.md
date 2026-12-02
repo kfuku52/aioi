@@ -1,3 +1,7 @@
+## December 3 — Two-tile backward substitution on EPYC Genoa
+
+Ten-thousand-copy all-root wall time fell 5.9–13.3% in four same-allocation EPYC comparisons. Restricting the kernel to AMD family 25, model 17 kept the existing Xeon path. Three Xeon timings differed by at most 1.4% and one was 14.0% slower. All scientific outputs and work counters matched. [Native comparisons, output checks and scope](validation/hardware-specific-dense-backward-20261203.md)
+
 ## December 3 — Reusing the sequence memory allowance during the conditional-root report
 
 With 4–6 GiB application limits, four 10,000-copy GTR+R4/DTL fixed-tree evaluations emitted all 19,997 conditional roots in 58.93–70.52 seconds. The previous build reached the 180-second watchdog on all four matched allocations. Scores, weights and rooted trees agreed with the unrestricted reference. [Native comparisons, output checks and scope](validation/phase-memory-conditional-roots-20261203.md)

@@ -221,13 +221,11 @@ DenseLu::Columns DenseLu::solve_columns(const Columns& rhs,Columns* products) co
     if(!reference_) unsupported("Batched LU is an independent reference-only policy");
     std::vector<std::vector<double>> results(rhs.size());
     for(const auto& row:rhs) if(row.size()!=n_) throw Error(ExitCode::numerical,"Dense LU right-hand-side size mismatch");
-    auto tile_solve=[&](std::size_t start,std::vector<double>& tile,std::vector<double>& source) {
+    using Norm = std::array<double, tile_width>;
+    auto prepare = [&](std::size_t start, std::vector<double>& tile, std::vector<double>& source, Norm& norm) {
         const auto width=std::min(tile_width,rhs.size()-start);
-        if(width==1) {results[start]=solve(rhs[start]);return;}
-        TimingScope solve_timing(TimingPhase::dtl_dense_solve);
         timing_count(TimingCounter::reference_lu_batches);timing_count(TimingCounter::reference_lu_batched_rhs,width);
         timing_max(TimingCounter::reference_lu_max_batch_width,width);
-        std::array<double,tile_width> norm{},residual{};
         {TimingScope phase(TimingPhase::reference_lu_batch_pack);
         tile.assign(n_*tile_width,0);source.assign(n_*tile_width,0);
         for(std::size_t i=0;i<n_;++i) for(std::size_t r=0;r<width;++r) {
@@ -265,6 +263,8 @@ DenseLu::Columns DenseLu::solve_columns(const Columns& rhs,Columns* products) co
                 std::copy(rows[row].begin(),rows[row].end(),tile.data()+i*tile_width);
             }
         }}
+    };
+    auto backward = [&](std::vector<double>& tile) {
         {TimingScope phase(TimingPhase::reference_lu_backward);
 #if AIOI_NATIVE_AVX20_ENABLED
         if(dense_avx::available()) dense_avx::backward(a_.data(),n_,tile.data());
@@ -280,6 +280,10 @@ DenseLu::Columns DenseLu::solve_columns(const Columns& rhs,Columns* products) co
             for(std::size_t r=0;r<tile_width;++r) row[r]/=a_[i*n_+i];
             std::copy(row.begin(),row.end(),tile.data()+i*tile_width);
         }}
+    };
+    auto finish = [&](std::size_t start, std::vector<double>& tile, std::vector<double>& source, const Norm& norm) {
+        const auto width=std::min(tile_width,rhs.size()-start);
+        Norm residual{};
         {TimingScope phase(TimingPhase::reference_lu_residual);
         // Retain the j order of each dot product; adjacent rows share RHS
         // loads, while their independent accumulators remain in local storage.
@@ -331,10 +335,36 @@ DenseLu::Columns DenseLu::solve_columns(const Columns& rhs,Columns* products) co
         {TimingScope phase(TimingPhase::reference_lu_batch_pack);
         for(std::size_t r=0;r<width;++r) {std::vector<double> column(n_);for(std::size_t i=0;i<n_;++i) column[i]=tile[i*tile_width+r];results[start+r]=std::move(column);}}
     };
+    auto tile_solve = [&](std::size_t start, std::vector<double>& tile, std::vector<double>& source) {
+        if (rhs.size()-start == 1) {results[start]=solve(rhs[start]);return;}
+        TimingScope solve_timing(TimingPhase::dtl_dense_solve);
+        Norm norm{};
+        prepare(start,tile,source,norm);
+        backward(tile);
+        finish(start,tile,source,norm);
+    };
     const auto count=(rhs.size()+tile_width-1)/tile_width;
     const auto lanes=std::min<std::size_t>(count,verification_workers);
     if(lanes<=1) {
-        for(std::size_t i=0;i<count;++i) tile_solve(i*tile_width,tile_,source_);
+        std::size_t i=0;
+#if AIOI_NATIVE_AVX20_ENABLED
+        if (n_ >= 1024 && rhs.size() >= 2*tile_width && !MemoryBudget::current() && dense_avx::use_paired_backward()) {
+            std::vector<double> peer,peer_source;
+            for (;(i+2)*tile_width <= rhs.size();i+=2) {
+                TimingScope solve_timing(TimingPhase::dtl_dense_solve);
+                Norm first{}, second{};
+                prepare(i*tile_width,tile_,source_,first);
+                prepare((i+1)*tile_width,peer,peer_source,second);
+                {
+                    TimingScope phase(TimingPhase::reference_lu_backward);
+                    dense_avx::backward_pair(a_.data(),n_,tile_.data(),peer.data());
+                }
+                finish(i*tile_width,tile_,source_,first);
+                finish((i+1)*tile_width,peer,peer_source,second);
+            }
+        }
+#endif
+        for(;i<count;++i) tile_solve(i*tile_width,tile_,source_);
         return results;
     }
     // Final verification alone enables this scope. Each matrix is immutable.

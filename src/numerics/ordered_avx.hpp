@@ -4,6 +4,7 @@
 #include <array>
 #include <cstddef>
 #include <immintrin.h>
+#include <cpuid.h>
 
 namespace aioi::detail::dense_avx {
 
@@ -120,6 +121,35 @@ inline void backward(const double* matrix, std::size_t size, double* tile) {
         const auto diagonal = _mm256_set1_pd(matrix[row * size + row]);
         _mm256_storeu_pd(tile + 8 * row, _mm256_div_pd(low, diagonal));
         _mm256_storeu_pd(tile + 8 * row + 4, _mm256_div_pd(high, diagonal));
+    }
+}
+
+// The two-tile solve improved EPYC Genoa but lost wall time on Xeon 6966P.
+inline bool use_paired_backward() {
+    static const bool supported = [] {
+        if (!available_512() || !__builtin_cpu_is("amd")) return false;
+        unsigned signature, ebx, ecx, edx;
+        if (!__get_cpuid(1, &signature, &ebx, &ecx, &edx)) return false;
+        const unsigned family = ((signature >> 8) & 15) + ((signature >> 20) & 255);
+        const unsigned model = ((signature >> 4) & 15) | ((signature >> 12) & 240);
+        return family == 0x19 && model == 0x11;
+    }();
+    return supported;
+}
+
+__attribute__((target("avx512f")))
+inline void backward_pair(const double* matrix, std::size_t n, double* x, double* y) {
+    for (std::size_t i=n;i-- > 0;) {
+        auto a=_mm512_loadu_pd(x+8*i);
+        auto b=_mm512_loadu_pd(y+8*i);
+        for (std::size_t j=i+1;j<n;++j) {
+            const auto coefficient=_mm512_set1_pd(matrix[i*n+j]);
+            a=_mm512_sub_pd(a,_mm512_mul_pd(coefficient,_mm512_loadu_pd(x+8*j)));
+            b=_mm512_sub_pd(b,_mm512_mul_pd(coefficient,_mm512_loadu_pd(y+8*j)));
+        }
+        const auto diag=_mm512_set1_pd(matrix[i*n+i]);
+        _mm512_storeu_pd(x+8*i,_mm512_div_pd(a,diag));
+        _mm512_storeu_pd(y+8*i,_mm512_div_pd(b,diag));
     }
 }
 
