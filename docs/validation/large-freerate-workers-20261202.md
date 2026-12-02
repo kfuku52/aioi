@@ -260,3 +260,44 @@ Scheduler affinity masks were mapped to the socket and physical core identifiers
 On the first three closed Kew 502-tip DNA Aioi runs, the primary search consumed 6,120,771 evaluations in 67 rounds. Starting-point screening and its subsequent probe used 10,000 evaluations each. A full search from the distinct additional start consumed 5,436,021 evaluations in 66 rounds, or 46.96% of total evaluations. It did not improve the primary tree. Each run stopped naturally at the small continuous-gain criterion.
 
 On the Kew 502-tip LG+R4 alignment (472 amino-acid sites), all six Aioi runs reached the 7,200 s ceiling on the same tree, with native log likelihood −58,458.626919. The three IQ-TREE 3.1.4 searches stopped naturally after 1,040.65, 1,592.36 and 2,746.92 s. Reoptimizing the two starting length profiles on every fixed topology gave IQ-TREE an advantage of 164.123–170.388 log units, with RF distances 236 or 260 to the Aioi tree. Aioi used 1.042–1.045 active cores on average and IQ-TREE used 7.949–7.959. The paired Aioi/IQ-TREE wall ratios were 2.62–6.92 and the process CPU ratios were 0.343–0.909. The evidence contains all 18 native runs, 36 refits, allocation order, complete native-fit parameters, artifact SHA-256 and 45 pairwise RF distances per alphabet.
+
+## Interim topology search on simulation A
+
+2026-12-03T06:36:51.540179+09:00 observation.
+
+Four Aioi runs had a registered five-hour search ceiling on the same two 10,000-copy simulated inputs. Verified endpoint archives 0/4, naturally stopped 0/4, unfinished 4/4, complete common IQ-TREE 3 / fixed-DTL scoring archives 0/4. The weekly stopping condition cut off the unfinished comparisons. Values give the final paired observation available at that cutoff.
+
+Each matched point uses search elapsed time from the executable. CPU seconds include all threads. Terminal RF and independently optimized IQ-TREE/fixed-DTL scores require published output trees. The live progress record gives the incumbent at its most recent safe snapshot. Its age and UTC timestamp are included in the evidence.
+
+| Alphabet | Binary | Host | Search wall s | CPU s | Evaluations | Round | Native sequence log L | Native DTL log L | Native objective |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| DNA | acbb8562 | node-e1ac5 | 6120.022 | 6296.41 | 644,493 | 1 | -2,716,296.756004 | -25,889.444451 | -2,742,186.200455 |
+| DNA | orderedcache | node-e1ac5 | 6120.022 | 6849.57 | 5,273,163 | 12 | -2,715,290.920621 | -23,382.259530 | -2,738,673.180150 |
+| protein | acbb8562 | node-09ae2 | 5640.019 | 6148.40 | 583,026 | 1 | -1,285,465.545411 | -25,889.444451 | -1,311,354.989862 |
+| protein | orderedcache | node-b85d3 | 5640.019 | 6810.03 | 4,290,033 | 7 | -1,285,008.091848 | -23,380.790843 | -1,308,388.882691 |
+
+Both DNA executables ran on node-e1ac5 with disjoint sets of eight physical cores. The protein executables ran on node-09ae2 and node-b85d3. Per-task kernel affinity, actual CPU-package/core identities, executable checksums, allocated node, scheduler state, raw progress digests, CPU time and exact capture times are included. The external six-hour IQ-TREE/GeneRax attempts have their own resource assignments and completion states.
+
+### Official external searches
+
+Both external methods used the registered alignments and initial gene trees with a six-hour wall ceiling. IQ-TREE was run sequence-only and GeneRax with undated DTL. CPU seconds sum the identified analysis processes on each eight-core allocation, omitting the driver, timing and MPI launcher processes. The final column quotes the latest native status available at the observation. The native log shows an iterative state. Independently decoded checkpoint trees appear in the following table.
+
+| Method | Alphabet | Host | Wall s | Analysis CPU s | Analysis processes | Captured trees at 400 s | Current native status |
+|---|---|---|---:|---:|---:|---:|---|
+| GeneRax | DNA | node-18bd0 | 1795.6 | 14235.2 | 8 | 0 | [00:06:27] Optimizing gene trees with radius=1... |
+| GeneRax | protein | node-a17f2 | 1795.8 | 14238.5 | 8 | 0 | [00:06:23] Optimizing gene trees with radius=1... |
+| IQ-TREE 3 | DNA | node-b9efa | 1795.8 | 13607.7 | 1 | 0 | -------------------------------------------------------------------- |
+| IQ-TREE 3 | protein | node-d614e | 1795.8 | 13949.6 | 1 | 0 | -------------------------------------------------------------------- |
+
+Official final archives 0/4. The four 400-second milestone inventories have been checked against their immutable archives. The machine records distinguish eight GeneRax processes from one multithreaded IQ-TREE process.
+
+The running official programs also wrote native recovery files after the 400-second milestone. The following table uses the latest checksum-verified file with a decoded tree for each program and alphabet. The recovery files were sampled at different wall times. Their pairwise order is unsuitable for a time-matched comparison. Reference and starting-tree RF are independent unrooted Robinson–Foulds split counts using all 10,000 aligned labels. The starting tree has RF 106 to the reference.
+
+| Program | Alphabet | Recovery wall s | RF to reference | RF to initial tree | Native checkpoint sequence log L | Fixed-DTL log L |
+|---|---|---:|---:|---:|---:|---:|
+| GeneRax | DNA | 1605.3 | 138 | 64 | — | -36,376.28661 |
+| GeneRax | protein | 881.5 | 106 | 0 | — | -36,376.30101 |
+| IQ-TREE 3 | DNA | 1766.0 | 78 | 182 | -2,715,002.41888 | -36,394.48576 |
+| IQ-TREE 3 | protein | 1766.0 | 312 | 414 | -1,284,698.98784 | -36,574.08618 |
+
+The fixed-DTL check optimizes only the root over 19,997 edges, with fixed duplication, transfer and loss rates 0.1, 0.1 and 0.2, sampling fraction one and uniform origin. A separate solver recomputes the maximizing root. The registered two-start common sequence fits and paired terminal RF apply to published endpoints. The native checkpoint files and their source, checksums, wall times and per-tree RF are inventoried in the machine record.
