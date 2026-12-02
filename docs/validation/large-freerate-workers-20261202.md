@@ -94,15 +94,21 @@ The official IQ-TREE 3.1.4 Linux binary stalled after printing its random seed. 
 
 The common endpoint evaluation fits IQ-TREE sequence likelihood at fixed topology twice, from the returned branch lengths and from uniform 0.1, and uses the higher completed likelihood. A separate fixed-rate DTL calculation scores every root edge. Unrooted RF is measured independently against the generating tree. The fitted sequence likelihood, fixed-rate DTL, their sum and RF address different questions. The original six-hour runs, their timed checkpoints, and any later native checkpoint continuations are recorded separately.
 
-## First completed searches on the empirical 502-tip Kew subset
+## Ordinary searches on the empirical 502-tip Kew subset
 
-Four of the 18 registered program runs had returned by 01:02 JST on December 3. The table uses one closed arm per node allocation. Each returned tree and all fitted outputs were copied while later programs continued and were verified against SHA-256 inventories. The input contains 502 species selected by a hash from Kew locus 4471, with 1,416 nucleotide sites or 472 amino-acid sites. All methods used the induced published tree as their supplied starting tree. Aioi used sequence-only ML and the default topology search. IQ-TREE 3.1.4 used its standard topology search. All four stopped naturally before the 7,200-second limit. The sequence objective was GTR+R4 with optimized frequencies or LG+R4. Each independent fixed-topology IQ-TREE fit ran from the returned lengths and from uniform 0.1. All eight profiles finished with RF zero to their input.
+The 502 species were selected by a fixed hash from the 10,000-species Kew locus 4471. The sequence-only runs began from the same induced published tree and shared eight physical cores within each reversed-order allocation. Their limits were 7,200 seconds per search. The DNA alignment had 1,416 nucleotide sites and the protein alignment had 472 amino acids. Each tree was refitted by IQ-TREE 3.1.4 from the returned lengths and from uniform 0.1, with 1,200 seconds per fit. The common sequence score uses the higher of the two completed fits. RF was zero between each submitted and rescored topology.
 
-| Model | Program | Search wall, s | Native sequence log L | Common log L, returned / uniform lengths | RF to supplied tree |
-| --- | --- | --- | --- | --- | --- |
-| GTR+R4 | Aioi protein SPR build | 3,494.5 | -154,361.6008 | -154,388.7767 / -154,388.6680 | 246 |
-| GTR+R4 | Aioi experimental matrix build | 3,461.1 | -154,361.6008 | -154,388.7610 / -154,388.9370 | 246 |
-| GTR+R4 | IQ-TREE 3.1.4 | 326.8 | -154,231.6316 | -154,250.7582 / -154,251.3677 | 298 |
-| LG+R4 | IQ-TREE 3.1.4 | 2,746.9 | -58,288.3705 | -58,288.5455 / -58,288.9234 | 460 |
+| Model | Program | Verified runs | Natural stops | Median search wall (range), s | Median native sequence log L | Median common sequence log L |
+| --- | --- | --- | --- | --- | --- | --- |
+| GTR+R4 | IQ-TREE 3.1.4 | 3/3 | 3/3 | 342.5 (326.8–451.5) | -154,122.9856 | -154,145.8523 |
+| GTR+R4 | Aioi protein SPR build | 3/3 | 3/3 | 3,465.7 (3,446.8–3,494.5) | -154,361.6008 | -154,388.4675 |
+| GTR+R4 | Aioi experimental matrix build | 3/3 | 3/3 | 3,461.1 (3,447.4–3,487.7) | -154,361.6008 | -154,388.7508 |
 
-Both DNA Aioi builds returned the same serialized tree and branch lengths, and stopped after 133 rounds and 1,574,732 topology candidates. The IQ-TREE and Aioi DNA trees differed at unrooted RF 120. Comparing the higher common fit from each pair of starts, the IQ-TREE topology scored 137.91 to 138.00 log-likelihood units higher. The two fits of the same Aioi tree differed by 0.093 between allocations. The source tree is a published estimate. Its distances measure topology changes during inference. Reversed-order, same-allocation runs and the Aioi protein results were pending at this snapshot.
+| Model | Aioi build | Pairs | Median Aioi / IQ-TREE wall ratio (range) | Median IQ-TREE minus Aioi common log L (range) |
+| --- | --- | --- | --- | --- |
+| GTR+R4 | Aioi protein SPR build | 3/3 | 10.065 (7.740–10.604) | 242.615 (137.702–272.787) |
+| GTR+R4 | Aioi experimental matrix build | 3/3 | 10.107 (7.725–10.548) | 242.909 (137.993–272.578) |
+
+All six Aioi DNA searches returned the same tree and branch lengths and a native sequence log likelihood of −154361.600755. Each had 67 primary rounds and 66 rounds from a distinct additional start. The additional start used 5,436,021 of 11,576,792 evaluations (46.96%) and did not improve the primary result. The three IQ-TREE DNA searches all used seed 7. Their common sequence scores spanned −154250.7582 to −154115.8814 and their unrooted distances to the shared Aioi tree were 120, 152 and 172. The Kew source tree is a published estimate and provides no known generating topology.
+
+The table covers 3 of the six registered allocations. Open allocations are recorded in the evidence. The first protein IQ-TREE arm had already stopped naturally in 2,746.9 seconds with common sequence log likelihood −58288.5455.
