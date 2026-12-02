@@ -1,3 +1,7 @@
+## December 3 — One and eight workers on the complete conditional-root report
+
+On 10,000 copies the current fixed-topology GTR+R4/DTL report took 46.96 / 42.97 and 46.99 / 43.80 seconds with one / eight workers on paired Shirokane allocations. All 19,997 root records agreed. These capped commands cover verification and report generation without topology exploration. [Per-process measurements](validation/ten-thousand-root-report-thread-scaling-20261203.md)
+
 ## December 3 — unrestricted SPR screening on two independent Kew loci
 
 On published starting trees with 502 single-copy species, screening additional regrafts on 128 sites increased wall time in all four eight-core searches. IQ-TREE fixed-topology refits improved by 26.02 and 25.27 log units for DNA and protein on locus 4691 and fell by 44.57 and 7.54 on locus 4757. All eight searches reached the practical stopping condition. [Matched runs and preregistered species selection](validation/independent-kew-502-search-20261203.md)
