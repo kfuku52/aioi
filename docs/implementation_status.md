@@ -1,3 +1,7 @@
+## December 3 — distant SPR moves on 502 Kew species
+
+From the published D2HGDH tree, the existing single-start adaptive SPR search reached −154,091.1350 in 22 rounds. IQ-TREE reproduced its fixed-state likelihood. At shared coefficients and independently refitted branch lengths, the topology scored 30.90 log units above the better of the two earlier IQ-TREE trees. From the earlier radius-four endpoint, a single distance-14 SPR gained 138.65 while all 1,000 locally fitted NNIs yielded at most 0.017. The additional sampled-site search spent more evaluations on this locus. [Full search budgets, independent fits and all move screens](validation/kew502-distant-spr-20261203.md)
+
 ## December 3 — topology-search accuracy on 502 Kew plant species
 
 On one independent 1,416-nt locus, IQ-TREE reached two distinct topologies from the same published start in 327 and 342 seconds. Aioi reached one topology in 3,461–3,494 seconds. Its own frozen GTR+R4 coefficients and independent branch-length fits gave the two IQ-TREE trees likelihood gains of 129.16 and 239.23. Fixed-state scores from the two programs agreed to 0.000049 log units. The alternate Aioi start used 47.0% of all evaluations without improving its endpoint. [Same-allocation searches and model-transfer experiment](validation/kew502-likelihood-20261203.md)
