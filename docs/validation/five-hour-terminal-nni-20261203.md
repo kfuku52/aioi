@@ -31,7 +31,7 @@ The stock executables use the same five-hour adaptive SPR, all-root, screened se
 | Shirokane GTR+R4 | baseline not started, transpose not started | — | — | — | — | — | — |
 | Shirokane LG+R4 | baseline not started, transpose not started | — | — | — | — | — | — |
 
-For both matched Mac pairs the fitted parameters, final score components, tree with branch lengths, full search trace and work counters were identical. The initialization and branch fitting alone raised the DNA objective by 22.6274 and the protein objective by 2.0791. The subsequent NNI gains on those updated branches were 0.0035761 and 1.412897. In each alphabet, the best fixed-parameter swap and the move accepted after refitting changed different splits (unrooted RF 4 between those two neighbor trees). The full runs include one attempted topology after budget saturation, while the profiling counters confirm exactly 19,996 NNI, 19,997 root per process. The progress profiles count zero generated SPR moves in DNA and one in protein. Both pairs reached the cap after the full NNI and accepted a single NNI. The final dense DTL log-likelihood differences were at most 2.26×10⁻¹⁰.
+For both matched Mac pairs the fitted parameters, final score components, tree with branch lengths, full search trace and work counters were identical. The initialization and branch fitting alone raised the DNA objective by 22.6274 and the protein objective by 2.0791. The subsequent NNI gains on those updated branches were 0.0035761 and 1.412897. In each alphabet, the best fixed-parameter swap and the move accepted after refitting changed different splits (unrooted RF 4 between those two neighbor trees). The full runs include one attempted topology after budget saturation, while the profiling counters confirm exactly 19,996 NNI moves and 19,997 root positions per process. The progress profiles count zero generated SPR moves in DNA and one in protein. Both pairs reached the cap after the full NNI and accepted a single NNI. The final dense DTL log-likelihood differences were at most 2.26×10⁻¹⁰.
 
 The two-second progress checkpoints bound the Mac DNA NNI phase at 38.13–40.96 s for ordinary scoring and 4.01–6.96 s for the prototype. Protein ranges were 88.35–92.19 s and 20.07–22.55 s. The shared Mac also showed materially different elapsed times in identical initialization code. The respective whole-run CPU savings were 2.0% and 0.36%. The comparisons stop after this neighborhood and provide no global convergence estimate.
 
@@ -39,10 +39,17 @@ The prototype selects binary rooted trees with 4,096–10,000 tips, at least 511
 
 ## Execution and reproducibility
 
-Shirokane job 134096052 registered two alphabet tasks with a concurrency limit of one, binding eight physical cores for both sides of each pair. At 2026-12-03 05:23 JST, 0/2 fixed-work pairs had returned and matched. Queue states and per-arm receipts appear in the machine-readable record.
+Shirokane job 134096052 registered two alphabet tasks with a concurrency limit of one, binding eight physical cores for both sides of each pair. At 2026-12-03 06:27 JST, 0/2 fixed-work pairs had returned and matched. Queue states and per-arm receipts appear in the machine-readable record.
 
-The original five-hour software is also being audited against the saved DNA endpoint. The archived run covers 10,624/19,996 positions at the last recorded checkpoint.
+## Replaying the original five-hour scoring software
 
-The separate original-software protein sweep has 0/19,996 recorded moves at this checkpoint.
+The original `fused` software was reconstructed from the exact source archive that built the five-hour Linux executable. All three scoring paths below were freshly timed on the same shared 12-core Apple M2 Max with 64 GiB of RAM. Ordinary and historical candidate DTL evaluation used the calling thread, and the transposed evaluator requested eight lanes. Each cell represents one 19,996-move scan at a fixed checkpoint. The timer includes model/input reconstruction and the sequence table. The six independent audits per cell ran after it.
+
+| Saved model | Original → cache-improved ordinary → transposed wall s | Process CPU s | Original vs ordinary bit-identical positions | Different joint rank positions, original vs transposed |
+| --- | ---: | ---: | ---: | ---: |
+| GTR+R4 | 3,355.54 → 66.19 → 8.53 | 985.08 → 17.80 → 3.36 | 19,996/19,996 for sequence, DTL and joint | 0/19,996 |
+| LG+R4 | 3,103.31 → 69.10 → 14.38 | 1,011.24 → 20.66 → 6.60 | 19,996/19,996 for sequence, DTL and joint | 0/19,996 |
+
+Shirokane job 134004510 provided the checkpoints. Its two DNA allocations were on node-09ae2 and node-e1ac5, and its protein allocations were on node-b85d3 and node-0e153. Each ran both original executables on the same eight physically bound cores. Both original versions and repeats returned byte-identical trees and the same fitted coefficients within each alphabet. The archive preserves the exact checkpoint SHA-256 digests, machine assignments, memory and process CPU receipts. The full-neighborhood timings measure rooted NNI at these two saved trees. They do not establish a speed ratio for new five-hour searches, alternative SPR radii or convergence.
 
 The ordinary source matches all 190 build, implementation, header and test files at Git commit `cff809b7f1cc`. The supplied eight-file patch reconstructs all 192 files of the exact transposed source. The archive contains both input alignments, species tree, mapping, simulation truth, original fitted endpoint trees and parameters, every score from all four main scans, their fresh checks, independently reconstructed winning trees, both Mac CLI pairs, source patches and replay instructions. From the extracted archive, `python3 verify.py` checks the file manifest, exact ordering, scores, independent winners and CLI endpoints. [Data, measured scoring sources and replay instructions](five-hour-terminal-nni-20261203.tar.gz)
