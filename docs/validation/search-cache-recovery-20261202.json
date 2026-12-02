@@ -480,6 +480,14 @@
    "direct_dtlx_failure_injections": 1352,
    "direct_dtlx_recoveries": 1352,
    "log_sha256": "deb46a6a2ad35320ab5b5da77b95c42197f72a340ff39a3e92d194144aa73c69"
+  },
+  "directionrecover/Release-sanitizers": {
+   "tests": 84,
+   "passed": 84,
+   "ml_bounds_contract_time_s": 6.06,
+   "cmake_build_type": "Release",
+   "enabled_sanitizers": true,
+   "log_sha256": "c879edf095cc1d435d566479c1b8df81e5ac296a5fdf9ddbda0f57884177b06f"
   }
  }
 }
