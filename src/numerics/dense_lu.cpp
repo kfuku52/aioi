@@ -241,7 +241,11 @@ DenseLu::Columns DenseLu::solve_columns(const Columns& rhs,Columns* products) co
         // Finish the intra-block dependencies before publishing each row.
         constexpr std::size_t forward_rows=4;
 #if AIOI_NATIVE_AVX20_ENABLED
-        if(dense_avx::available()) dense_avx::forward(a_.data(),n_,tile.data());
+        // Eight independent RHS lanes fill one AVX-512 vector on larger species matrices.
+        if (n_ >= 1024 && dense_avx::available_512())
+            dense_avx::forward_512(a_.data(), n_, tile.data());
+        else if (dense_avx::available())
+            dense_avx::forward(a_.data(), n_, tile.data());
         else
 #endif
         for(std::size_t begin=0;begin<n_;begin+=forward_rows) {

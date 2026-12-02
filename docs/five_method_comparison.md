@@ -1,3 +1,15 @@
+## December 3 — large-matrix forward substitution
+
+All five methods completed 112/112 inputs over 20 families with zero missing, failed, partial, or timed-out runs. All 560 scientific results agreed with the certified-row solver, including the objectives and returned trees, and 1,120 independent RF checks passed. Each input had one worker and a 60-second ceiling, with at most 500,000 Aioi evaluations. The 336 Aioi runs were fresh on the shared Mac. The 224 GeneRax records reused verified December 2 timings. The size-gated implementation was exercised on Linux. [Native measurements and matrix sizes](validation/large-dense-forward-20261203.md)
+
+| Method | Complete | Mean RF | Mean wall s |
+|---|---:|---:|---:|
+| GeneRax DL | 112/112 | 0.1300 | 0.2794 |
+| GeneRax DTL | 112/112 | 0.0981 | 0.3050 |
+| Aioi DL | 112/112 | 0.1336 | 0.9352 |
+| Aioi DTL | 112/112 | 0.1046 | 0.8245 |
+| Aioi DTLX | 112/112 | 0.0866 | 2.4247 |
+
 ## December 3 — certified residuals on repeated-coefficient matrix rows
 
 All five methods succeeded on 112/112 inputs from 20 families. Missing, failed, partial and timeout counts were zero. All 560 scientific records agreed with the ordered AVX build, including matching likelihoods and returned trees. The verifier checked 1,120 RF values. Matched one-worker ceilings were 60 wall seconds and up to 500,000 Aioi evaluations. All 336 Aioi rows were fresh on the shared Mac. The 224 exact GeneRax records reused December 2 timings. [Native runs, numerical bounds and failure tests](validation/certified-dense-row-residuals-20261203.md)

@@ -75,6 +75,38 @@ inline void forward(const double* matrix, std::size_t size, double* tile) {
     }
 }
 
+inline bool available_512() {
+    static const bool supported = [] {
+        __builtin_cpu_init();
+        return __builtin_cpu_supports("avx512f") != 0;
+    }();
+    return supported;
+}
+
+__attribute__((target("avx512f"))) inline void forward_512(const double* matrix, std::size_t n, double* x) {
+    constexpr std::size_t rows_per_group = 8;
+    for (std::size_t i = 0; i < n; i += rows_per_group) {
+        const auto count = std::min(rows_per_group, n - i);
+        __m512d rows[rows_per_group];
+        for (std::size_t r = 0; r < count; ++r)
+            rows[r] = _mm512_loadu_pd(x + 8 * (i + r));
+        for (std::size_t j = 0; j < i; ++j) {
+            const auto v = _mm512_loadu_pd(x + 8 * j);
+            for (std::size_t r = 0; r < count; ++r) {
+                const auto a = _mm512_set1_pd(matrix[(i + r) * n + j]);
+                rows[r] = _mm512_sub_pd(rows[r], _mm512_mul_pd(a, v));
+            }
+        }
+        for (std::size_t r = 0; r < count; ++r) {
+            const auto index = i + r;
+            for (std::size_t j = i; j < index; ++j)
+                rows[r] = _mm512_sub_pd(
+                    rows[r], _mm512_mul_pd(_mm512_set1_pd(matrix[index * n + j]), _mm512_loadu_pd(x + 8 * j)));
+            _mm512_storeu_pd(x + 8 * index, rows[r]);
+        }
+    }
+}
+
 __attribute__((target("avx")))
 inline void backward(const double* matrix, std::size_t size, double* tile) {
     for (std::size_t row = size; row-- > 0;) {

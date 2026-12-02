@@ -1,3 +1,7 @@
+## December 3 — AVX-512 forward substitution on large species trees
+
+A guarded eight-lane forward solve reduced single-core wall time for the full 19,997-root GTR+R4/DTL report on 10,000 copies from 50.98 to 46.77 seconds and from 52.34 to 49.87 seconds with sidecars. Output and work agreed in both paired runs. It activates at dimension 1,024 with AVX-512F. [Native measurements and dimension checks](validation/large-dense-forward-20261203.md)
+
 ## December 3 — certified residuals on repeated-coefficient matrix rows
 
 For the independent verifier on 10,000 copies and 1,000 species, certifying repeated-coefficient rows reduced full conditional-root evaluation from 59.64 to 47.97 seconds, and from 58.88 to 48.42 seconds in the reverse-order sidecar comparison. All 19,997 root outputs and score components agreed. Both compilers sent every one of 118,415 failing test lanes back to ordered dense calculation. The integrated build passed 110 release/reference tests, 86 sanitizer tests, 77 GCC tests and all 560 common fits. [Native runs, numerical bounds and failure tests](validation/certified-dense-row-residuals-20261203.md)
