@@ -522,10 +522,16 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             // A worker exclusively owns its cuts and scratch. Each candidate's
             // sites are accumulated in the same order for every worker count.
             std::array<std::exception_ptr,8> errors{};
+            std::atomic_size_t next_cut=count;
             auto run=[&](std::size_t worker) {
                 try {
-                    for(std::size_t i=worker;i<cuts.size();i+=count)
+                    std::size_t i=worker;
+                    while(i<cuts.size()) {
                         if(!place(cuts[i],begin,width,workers[worker],cancelled,worker==0)) break;
+                        // Broad scans have uneven cut costs. Give each worker its first
+                        // cut, then let the next available worker take another.
+                        i=count>4?next_cut.fetch_add(1,std::memory_order_relaxed):i+count;
+                    }
                 } catch(...) {
                     errors[worker]=std::current_exception();
                     cancelled.store(true,std::memory_order_relaxed);

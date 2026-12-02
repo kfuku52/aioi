@@ -22,7 +22,7 @@ void exact(double actual,double expected) {
 }
 void run() {
     const auto tree=aioi::parse_newick("(((a:0,b:0.2):0.1,(c:0.3,d:0.4):0.05):0.07,((e:0.1,f:0.2):0.3,(g:0.4,h:0.1):0.2):0.1);",false);
-    for(const std::string name:{"JC","JC+I","GTR+G4","GTR+G4+I","HKY+G8+I","LG","LG+G4+I","WAG+G8+I","LG+G16+I"}) {
+    for(const std::string name:{"JC","JC+I","GTR+G4","GTR+R4","GTR+G4+I","HKY+G8+I","LG","LG+G4+I","WAG+G8+I","LG+G16+I"}) {
         const bool aa=name.starts_with("LG")||name.starts_with("WAG");
         const auto datatype=aa?aioi::Datatype::aa:aioi::Datatype::dna;
         std::string fasta;

@@ -1994,7 +1994,7 @@ double edge_decay(double eigenvalue,double length,double rate) {
     return std::exp(exponent_per_rate*rate);
 }
 }
-#if AIOI_APPLE_ARM64_CLANG21_RELEASE
+#if AIOI_APPLE_ARM64_CLANG21_RELEASE || AIOI_NATIVE_AVX20_ENABLED
 namespace {
 // Maintain independent ordered state and category sums for each lane.
 template<bool Derivatives>
@@ -2066,7 +2066,7 @@ double EdgeLikelihood::evaluate(double length) const {
     MemoryBudget::poll();
     TimingScope timing(TimingPhase::edge_evaluate);
     if(!(length>=0&&std::isfinite(length))) invalid("Edge length must be finite and nonnegative");
-#if AIOI_APPLE_ARM64_CLANG21_RELEASE
+#if AIOI_APPLE_ARM64_CLANG21_RELEASE || AIOI_NATIVE_AVX20_ENABLED
     std::array<double,3> packet{};
     if(edge_pattern_packets<false>(*this,length,packet)) return packet[0];
 #endif
@@ -2124,7 +2124,7 @@ std::array<double,3> EdgeLikelihood::derivatives(double length) const {
     MemoryBudget::poll();
     TimingScope timing(TimingPhase::edge_derivatives);
     if(!(length>=0&&std::isfinite(length))) invalid("Edge length must be finite and nonnegative");
-#if AIOI_APPLE_ARM64_CLANG21_RELEASE
+#if AIOI_APPLE_ARM64_CLANG21_RELEASE || AIOI_NATIVE_AVX20_ENABLED
     std::array<double,3> packet{};
     if(edge_pattern_packets<true>(*this,length,packet)) return packet;
 #endif
