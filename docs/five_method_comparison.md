@@ -1,3 +1,15 @@
+## December 2 — lower worker counts for medium-tree DTL graft scoring
+
+The executable for `276852fb` reproduced all 560 preceding trees, native objectives and accuracy records. The standing suite covers 112 datasets from 20 families at one worker, a 60-second wall ceiling and a 500,000-evaluation ceiling for Aioi. All five methods finished 112/112 fits. The verifier checked 1,120 RF values. The 224 GeneRax rows reused inventory-verified December 2 timings. The 336 Aioi runs were fresh. The macOS host ran other validations concurrently. [All five methods, executable fingerprints and verification](validation/medium-dtl-graft-workers-20261202.json.gz)
+
+| Method | Success | Missing / failed / partial / timeout | Family-mean normalized RF | Family-mean wall, s |
+| --- | ---: | ---: | ---: | ---: |
+| GeneRax DL | 112/112 | 0 / 0 / 0 / 0 | 0.1300 | 0.279 |
+| GeneRax DTL | 112/112 | 0 / 0 / 0 / 0 | 0.0981 | 0.305 |
+| Aioi DL | 112/112 | 0 / 0 / 0 / 0 | 0.1336 | 0.734 |
+| Aioi DTL | 112/112 | 0 / 0 / 0 / 0 | 0.1046 | 0.675 |
+| Aioi DTLX | 112/112 | 0 / 0 / 0 / 0 | 0.0866 | 1.853 |
+
 ## December 2 — retrying interrupted SPR and root calculations
 
 Both recovery changes reproduced all 560 prior trees, objectives and accuracy records. Each build ran 336 fresh Aioi fits and reused 224 inventory-verified December 2 GeneRax fits. Each method completed 112 inputs from 20 families with zero missing, partial, failed or timed-out runs. The one-worker suite used a 60-second wall ceiling per fit and up to 500,000 Aioi evaluations. Both verifiers checked 1,120 RF values. Family-mean wall times below were measured on an M2 Max during concurrent validation. [Engine fingerprints, both build results and fault injections](validation/search-cache-recovery-20261202.json)
