@@ -11,6 +11,7 @@
 #include "aioi/detail/tip_spr.hpp"
 #include "aioi/detail/spr_likelihood.hpp"
 #include "aioi/detail/dtl_graft.hpp"
+#include "spr_dtl_scores.hpp"
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -653,7 +654,8 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         // Ranked SPR moves form an ordered subsequence of the retained scan.
         std::optional<std::size_t> ranked_spr_radius;
         auto evaluate_spr=[&](const CandidateTreeView& candidate,SprMove move,JointScore& score,
-                              std::optional<detail::SprSequenceLikelihood>& batch,detail::DtlGraftLikelihood* grafts=nullptr) {
+                              std::optional<detail::SprSequenceLikelihood>& batch,detail::DtlGraftLikelihood* grafts=nullptr,
+                              detail::SprDtlScores* parallel=nullptr) {
             std::optional<double> likelihood;
             if(batch&&result.evaluations<options.max_evaluations) {
                 likelihood=batch->score(move.pruned,move.target,options.max_evaluations-result.evaluations);
@@ -665,6 +667,11 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 reconciliation=grafts->score(move.pruned,move.target,options.max_evaluations-result.evaluations);
                 if(!reconciliation) {stop_cpu();return false;}
                 if(!std::isfinite(reconciliation->log_likelihood)) reconciliation.reset();
+            }
+            if(parallel && result.evaluations<options.max_evaluations) {
+                reconciliation=parallel->next(move,options.max_evaluations-result.evaluations);
+                result.spr_scoring_workers_used=std::max(result.spr_scoring_workers_used,parallel->workers_used());
+                if(!reconciliation) {stop_cpu();return false;}
             }
             return evaluate_placement(candidate,score,likelihood?&*likelihood:nullptr,reconciliation?&*reconciliation:nullptr);
         };
@@ -689,9 +696,19 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             const auto size=(can_refit||track_work)?candidates.unrestricted_size():std::nullopt;
             const bool keep_ranked=can_refit&&(!size||*size<=options.max_evaluations-result.evaluations);
             if(keep_ranked&&!MemoryBudget::current()) ranked_spr_radius=radius;
+            std::unique_ptr<detail::SprDtlScores> parallel;
             std::optional<detail::SprSequenceLikelihood> batch;
-            if(can_batch_spr(radius,size))
-                batch.emplace(current,seq.compressed_patterns(),seq.current_substitution(),radius,options.spr_scoring_workers);
+            if(can_batch_spr(radius,size)) {
+                const bool parallel_dtlx=!radius && size && !filter && model.eta>0 && taxa<1000 &&
+                    options.spr_adaptive_fitting && !options.mad_rooting && options.spr_scoring_workers>=8 &&
+                    options.inside_cache.bytes==InsideCacheLimits{}.bytes && options.inside_cache.entries==InsideCacheLimits{}.entries;
+                if(parallel_dtlx) {
+                    if(const auto* dtl=dynamic_cast<const UndatedDtl*>(model.reconciliation))
+                        parallel=detail::SprDtlScores::make(candidates,*dtl,6,options.inside_cache,model.eta);
+                }
+                batch.emplace(current,seq.compressed_patterns(),seq.current_substitution(),radius,
+                              parallel?2u:options.spr_scoring_workers,parallel?&parallel->activity():nullptr);
+            }
             auto grafts=prepare_dtl_grafts(batch && (size || radius==2 || radius==4) && !filter,radius);
             ProgressWork work(size?"candidate":"prune_entry",
                 track_work?std::optional{size.value_or(candidates.prune_scan_size())}:std::nullopt);
@@ -704,7 +721,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                     continue;
                 }
                 JointScore score;++result.topology_candidates;
-                const auto view=candidates.view();if(!evaluate_spr(view,move,score,batch,grafts.get())) return false;
+                const auto view=candidates.view();if(!evaluate_spr(view,move,score,batch,grafts.get(),parallel.get())) return false;
                 if(learn) {
                     auto& seen=nearby_scores[move.pruned][direction(move)];
                     if(score.objective>seen) seen=score.objective;

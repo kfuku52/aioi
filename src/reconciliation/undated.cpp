@@ -120,6 +120,7 @@ struct UndatedDtl::Impl {
             }
         }
     };
+    DtlParameters parameters;
     std::shared_ptr<const Context> context;
     const Tree& species;const std::map<std::string,std::string>& mapping;
     const std::map<std::string,std::size_t>& leaf_index;
@@ -592,7 +593,7 @@ struct UndatedDtl::Impl {
         if(solve_residual>1e-10*std::max(norm,1e-100)) throw Error(ExitCode::numerical,"Triangular reconciliation solve residual exceeds tolerance");
         return result;
     }
-    Impl(std::shared_ptr<const Context> shared,DtlParameters p,bool condition,bool optimize,bool reuse,RecipientAggregation aggregation,ReferenceSolve solve_policy,OptimizedRecipients recipient_policy,OptimizedSolve linear_policy):context(std::move(shared)),species(context->species),mapping(context->mapping),leaf_index(context->leaf_index),rho(context->rho),q(context->q),recipients(context->recipients),ascertainment(condition),optimized_solve(linear_policy),n(species.nodes.size()),optimized(optimize),triangular(optimize&&p.transfer==0),order(context->order),reuse_inside(reuse&&optimize),reference_aggregation(aggregation),reference_solve(solve_policy),optimized_recipients(recipient_policy) {
+    Impl(std::shared_ptr<const Context> shared,DtlParameters p,bool condition,bool optimize,bool reuse,RecipientAggregation aggregation,ReferenceSolve solve_policy,OptimizedRecipients recipient_policy,OptimizedSolve linear_policy):parameters(p),context(std::move(shared)),species(context->species),mapping(context->mapping),leaf_index(context->leaf_index),rho(context->rho),q(context->q),recipients(context->recipients),ascertainment(condition),optimized_solve(linear_policy),n(species.nodes.size()),optimized(optimize),triangular(optimize&&p.transfer==0),order(context->order),reuse_inside(reuse&&optimize),reference_aggregation(aggregation),reference_solve(solve_policy),optimized_recipients(recipient_policy) {
         if(solve_policy==ReferenceSolve::batched&&optimize) unsupported("Batched LU is an independent dense reference path");
         TimingScope timing(TimingPhase::dtl_backend);
         const auto& s=species;
@@ -851,6 +852,11 @@ std::unique_ptr<detail::DtlGraftLikelihood> detail::DtlGraftLikelihood::make(con
         model.inverse.insert(model.inverse.end(),column.begin(),column.end());
     }
     return std::unique_ptr<DtlGraftLikelihood>(new DtlGraftLikelihood(tree,std::move(model),workers,radius));
+}
+std::unique_ptr<UndatedDtl> UndatedDtl::clone_for_parallel_spr() const {
+    if(!impl_->optimized || !impl_->reuse_inside || impl_->n<31 || impl_->n>=63 ||
+       impl_->optimized_solve!=OptimizedSolve::tree_elimination) return {};
+    return with_parameters(impl_->parameters);
 }
 std::unique_ptr<UndatedDtl> UndatedDtl::with_parameters(DtlParameters p) const {
     return std::unique_ptr<UndatedDtl>(new UndatedDtl(std::make_unique<Impl>(impl_->context,p,impl_->ascertainment,impl_->optimized,impl_->reuse_inside,impl_->reference_aggregation,impl_->reference_solve,impl_->optimized_recipients,impl_->optimized_solve)));

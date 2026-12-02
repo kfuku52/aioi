@@ -1,3 +1,7 @@
+## December 3 — ordered parallel positive-η SPR scoring
+
+For a full eight-core adaptive DTLX search on 502 tips, the parallel prototype took 673 seconds on DNA versus 1,234 seconds for the single-cursor indexed scorer (three paired allocations). On protein, combining the index and worker changes reduced 1,897 to 1,076 seconds (two pairs). All search traces, likelihoods and external profiles agreed within pairs. Production adds recovery after interrupted block generation and reproduced 3,903,674 ordinary-run placement scores. [Per-model baselines, timings and tests](validation/dtlx-spr-production-20261203.md)
+
 ## December 3 — clade retention after cache saturation on large gene trees
 
 On 10,000 gene copies from 1,000 species, retaining expensive clades after the cache turned over reduced one family’s time to identical partial endpoints from 5,426 to 277 seconds on DNA and 3,361 to 504 seconds on protein. A second family gave 110 to 119 seconds and 357 to 327 seconds. All four matched on search work, Newick, fitted parameters and component scores. None finished the first NNI round. Peak memory increased in three of four comparisons. [Wall times, memory and validation](validation/large-dtl-cache-20261203.md)

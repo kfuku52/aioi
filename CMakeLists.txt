@@ -36,6 +36,7 @@ add_library(aioi_core
     src/reconciliation/positive_recipients.cpp
     src/reconciliation/paired_recipients.cpp
     src/research/local_msc.cpp
+    src/search/spr_dtl_scores.cpp
     src/search/nni.cpp
     src/search/nni_candidates.cpp
     src/search/spr_candidates.cpp
@@ -245,6 +246,10 @@ if(BUILD_TESTING)
     add_executable(aioi_tree_workspace_tests tests/unit/tree_workspace_tests.cpp tests/reference/legacy_tree_transfer_solve.cpp)
     target_link_libraries(aioi_tree_workspace_tests PRIVATE aioi_core)
     add_test(NAME tree_workspace_correctness COMMAND aioi_tree_workspace_tests)
+    add_executable(aioi_parallel_spr_reconciliation_tests tests/unit/parallel_spr_reconciliation_tests.cpp)
+    target_include_directories(aioi_parallel_spr_reconciliation_tests PRIVATE src/search)
+    target_link_libraries(aioi_parallel_spr_reconciliation_tests PRIVATE aioi_core)
+    add_test(NAME parallel_spr_reconciliation COMMAND aioi_parallel_spr_reconciliation_tests)
     add_executable(aioi_candidate_dp_tests tests/unit/candidate_dp_tests.cpp)
     target_link_libraries(aioi_candidate_dp_tests PRIVATE aioi_core)
     add_test(NAME candidate_dp_correctness COMMAND aioi_candidate_dp_tests)

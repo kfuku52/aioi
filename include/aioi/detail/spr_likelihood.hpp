@@ -1,6 +1,7 @@
 #pragma once
 #include "aioi/likelihood.hpp"
 #include <limits>
+#include <atomic>
 
 namespace aioi::detail {
 // Indexed by the internal child and the index of its exchanged grandchild.
@@ -8,12 +9,36 @@ namespace aioi::detail {
 std::optional<std::vector<std::array<double,2>>> nni_sequence_likelihoods(
     const Tree&,const Patterns&,const Substitution&);
 
+// Concurrent searches can overlap sequence workers with reconciliation workers.
+// Count the threads actually scoring placements, including the main thread.
+class SprScoringActivity {
+public:
+    class Scope {
+    public:
+        explicit Scope(SprScoringActivity* activity) noexcept : activity_(activity) {
+            if(!activity_) return;
+            const auto count=activity_->active_.fetch_add(1,std::memory_order_relaxed)+1;
+            auto peak=activity_->peak_.load(std::memory_order_relaxed);
+            while(peak<count && !activity_->peak_.compare_exchange_weak(peak,count,std::memory_order_relaxed)) {}
+        }
+        ~Scope() {if(activity_) activity_->active_.fetch_sub(1,std::memory_order_relaxed);}
+        Scope(const Scope&)=delete;
+        Scope& operator=(const Scope&)=delete;
+    private:
+        SprScoringActivity* activity_;
+    };
+    unsigned peak() const noexcept {return peak_.load(std::memory_order_relaxed);}
+private:
+    std::atomic_uint active_{0},peak_{0};
+};
+
 // Four-category reversible graft scores from a fixed binary source tree.
 // Moves keep the cut stem and bisect the target edge. All three constructor
 // arguments must outlive this workspace and retain their original values.
 class SprSequenceLikelihood {
 public:
-    SprSequenceLikelihood(const Tree&,const Patterns&,const Substitution&,std::size_t radius=0,unsigned workers=1);
+    SprSequenceLikelihood(const Tree&,const Patterns&,const Substitution&,std::size_t radius=0,unsigned workers=1,
+                          SprScoringActivity* activity=nullptr);
     ~SprSequenceLikelihood();
     unsigned workers_used() const noexcept;
     SprSequenceLikelihood(const SprSequenceLikelihood&)=delete;

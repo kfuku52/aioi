@@ -1,3 +1,15 @@
+## December 3 — ordered parallel DTLX scoring
+
+All 560 searches over 112 datasets and 20 families succeeded. Missing, failed, partial and timeout counts were zero. Every tree, objective and accuracy record agreed with the previous large-clade build, and the verifier checked all 1,120 RF values. The common suite uses one worker, 60 wall seconds and an Aioi ceiling of 500,000 evaluations per fit. The 224 GeneRax fits reuse verified December 2 outputs. The 336 Aioi fits ran fresh on the shared M2 Max. The separate eight-core empirical comparison exercises the new worker path. [Build and method records](validation/dtlx-spr-production-20261203.json.gz)
+
+| Method | Success | Family-mean normalized RF | Family-mean wall, s |
+| --- | ---: | ---: | ---: |
+| GeneRax DL | 112/112 | 0.1300 | 0.279 |
+| GeneRax DTL | 112/112 | 0.0981 | 0.305 |
+| Aioi DL | 112/112 | 0.1336 | 0.609 |
+| Aioi DTL | 112/112 | 0.1046 | 0.534 |
+| Aioi DTLX | 112/112 | 0.0866 | 1.424 |
+
 ## December 3 — large-tree clade retention
 
 At one worker per fit, all five methods finished all 112 datasets from 20 families. Missing, failed, partial and timeout counts were zero. All 560 trees, native objectives and accuracy records matched the preceding build. The ceiling per fit was 60 wall seconds and 500,000 Aioi evaluations. The verifier checked 1,120 RF values. The 224 GeneRax results reuse December 2 inventory-verified times. All 336 Aioi fits were fresh on the shared M2 Max. [Executable fingerprints and five-method verification](validation/large-dtl-cache-20261203.json.gz)

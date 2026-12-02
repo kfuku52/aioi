@@ -301,17 +301,18 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         }
     };
     unsigned requested_workers;
+    SprScoringActivity* activity;
     std::size_t maximum_depth=0;
     std::vector<Scratch> workers;
     std::vector<Cut> cuts;
     std::size_t current_cut=0;
 
-    Workspace(const Tree& t,const Patterns& p,const Substitution& s,std::size_t maximum_radius,unsigned threads):
+    Workspace(const Tree& t,const Patterns& p,const Substitution& s,std::size_t maximum_radius,unsigned threads,SprScoringActivity* shared_activity):
         radius(maximum_radius),cuts_per_batch(States==4 || (threads>=8 && p.taxa.size()>=500 && p.taxa.size()<1000)?128:16),
         tree(t),patterns(p),model(s),order(postorder(t)),position(t.nodes.size()),taxon(t.nodes.size()),outside_offset(t.nodes.size()),
         edge(t.nodes.size()),inside(t.nodes.size()*block),full(inside.size()),
         half(inside.size()),
-        requested_workers(std::clamp(threads,1u,!maximum_radius && p.taxa.size()>=500 && p.taxa.size()<1000?8u:4u)) {
+        requested_workers(std::clamp(threads,1u,!maximum_radius && p.taxa.size()>=500 && p.taxa.size()<1000?8u:4u)),activity(shared_activity) {
         if(s.states!=States||s.rates.size()!=4||s.weights.size()!=4)
             invalid("SPR midpoint scoring requires four rate categories");
         std::vector<std::size_t> depth(t.nodes.size());
@@ -518,6 +519,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             if(radius) prepare_original_outside(width);
             std::atomic_bool cancelled=false;
             if(count==1) {
+                SprScoringActivity::Scope scoring(activity);
                 for(auto& cut:cuts) if(!place(cut,begin,width,workers.front(),cancelled,true)) return false;
                 continue;
             }
@@ -526,6 +528,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             std::array<std::exception_ptr,8> errors{};
             std::atomic_size_t next_cut=count;
             auto run=[&](std::size_t worker) {
+                SprScoringActivity::Scope scoring(activity);
                 try {
                     std::size_t i=worker;
                     while(i<cuts.size()) {
@@ -571,9 +574,9 @@ struct SprSequenceLikelihood::Workspace final:Impl {
     }
 };
 
-SprSequenceLikelihood::SprSequenceLikelihood(const Tree& t,const Patterns& p,const Substitution& s,std::size_t radius,unsigned workers) {
-    if(s.states==4) impl_=std::make_unique<Workspace<4>>(t,p,s,radius,workers);
-    else if(s.states==20) impl_=std::make_unique<Workspace<20>>(t,p,s,radius,workers);
+SprSequenceLikelihood::SprSequenceLikelihood(const Tree& t,const Patterns& p,const Substitution& s,std::size_t radius,unsigned workers,SprScoringActivity* activity) {
+    if(s.states==4) impl_=std::make_unique<Workspace<4>>(t,p,s,radius,workers,activity);
+    else if(s.states==20) impl_=std::make_unique<Workspace<20>>(t,p,s,radius,workers,activity);
     else invalid("SPR midpoint scoring requires DNA or protein states");
 }
 SprSequenceLikelihood::~SprSequenceLikelihood()=default;
