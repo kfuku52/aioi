@@ -1,3 +1,7 @@
+## December 2 — common DTLX rescoring of empirical endpoints
+
+All ten 502-tip DNA and protein endpoints were rescored under four common reconciliation parameter sets per alphabet. The directional scorer and an uncached dense solver agreed within 1.82 × 10⁻¹² at all 40,040 root placements. Strict DTL and DTLX differed by about 0.05 joint log units on DNA. On protein, the winner depended on the common rates. [Absolute scores, comparisons with IQ-TREE starts and GeneRax, and parameter sensitivity](validation/og502-common-dtlx-20261202.md)
+
 ## December 2 — eight-worker protein SPR scoring
 
 On 502-, 505- and 508-tip LG+R4/DTL families, wider unrestricted SPR batches reduced the grouped search wall time by a median paired factor of 1.33×, 1.28× and 1.32×. The 502-tip search took 370.44 seconds against 1,041.73 seconds for GeneRax on the same eight physical cores. The 502-tip individual search improved by 1.14×. All nine Aioi pairs reproduced their complete search traces and endpoints. Peak memory rose by 26–28 MiB. All 1,976,852 empirical midpoint scores agreed across worker configurations. [Allocation-matched timings, independent scores and numerical checks](validation/medium-protein-spr-workers-20261202.md)
