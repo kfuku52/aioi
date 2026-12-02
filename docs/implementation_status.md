@@ -1,3 +1,7 @@
+## December 3 — cached empirical protein transition matrices
+
+Triphyophyllum OG0000042 (502 gene copies, 24 species) reached the same fitted LG+R4/DTL endpoint in 373.40 → 364.52 seconds on eight physical Shirokane cores. All three within-allocation pairs improved, with a median paired speedup of 1.030×. On 10,000 simulated tips the LG+R4 run reached the same evaluation-limited endpoint in 183.24 → 162.09 seconds across three pairs. All model states, trees, search traces and evaluation counts matched. The 10,000-tip runs stopped at their evaluation ceilings. [Eight-core timings, independent scores and validation](validation/empirical-matrix-cache-20261203.md)
+
 ## December 3 — ordered parallel positive-η SPR scoring
 
 For a full eight-core adaptive DTLX search on 502 tips, the parallel prototype took 673 seconds on DNA versus 1,234 seconds for the single-cursor indexed scorer (three paired allocations). On protein, combining the index and worker changes reduced 1,897 to 1,076 seconds (two pairs). All search traces, likelihoods and external profiles agreed within pairs. Production adds recovery after interrupted block generation and reproduced 3,903,674 ordinary-run placement scores. [Per-model baselines, timings and tests](validation/dtlx-spr-production-20261203.md)

@@ -3,6 +3,7 @@
 #include "aioi/search.hpp"
 #include "aioi/error.hpp"
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <iostream>
 #include <limits>
@@ -114,6 +115,21 @@ void run(bool aa) {
     binary_state(cached,uncached,tree,patterns,replacement,false);
     cached.set_substitution(original);uncached.set_substitution(original);
     binary_state(cached,uncached,tree,patterns,original,false);
+
+    if(aa) {
+        const auto lg=aioi::make_substitution(aioi::parse_model("LG+R4",datatype),datatype);
+        const auto wag=aioi::make_substitution(aioi::parse_model("WAG+R4",datatype),datatype);
+        auto flipped=lg;
+        // An eigenvector's sign is arbitrary. Reusing the old transpose
+        // after this change would flip just one factor of its outer product.
+        for(std::size_t state=0;state<lg.states;++state)
+            flipped.eigenvectors[state*lg.states+1]*=-1;
+        aioi::SequenceLikelihood fitted(alignment,lg),fresh(alignment,lg,false);
+        for(const auto* basis:std::array<const aioi::Substitution*,4>{&lg,&flipped,&wag,&lg}) {
+            fitted.set_substitution(*basis);fresh.set_substitution(*basis);
+            binary_state(fitted,fresh,tree,patterns,*basis,false);
+        }
+    }
 
     // Exact zero-rate categories give a length-independent, finite likelihood
     // when every tip has the same singleton/ambiguity/missing observations.

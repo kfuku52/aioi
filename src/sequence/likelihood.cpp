@@ -653,6 +653,47 @@ std::vector<double> transition_matrix(const Substitution& model,double length,st
     }
     return result;
 }
+
+// A model-owned copy of the transposed eigenvectors lets four destination
+// states share the same weighted source row throughout a fixed-basis fit.
+void fill_cached_transition(const Substitution& model,double length,std::span<const double> factors,
+                            std::span<const double> columns,std::span<double> out) {
+    if(columns.empty() || !(length>short_transition_distance && std::isfinite(length))) {
+        const auto matrix=transition_matrix(model,length,factors);
+        std::copy(matrix.begin(),matrix.end(),out.begin());
+        return;
+    }
+    constexpr std::size_t states=20;
+    std::array<double,states> decay;
+    for(std::size_t k=0;k<states;++k) decay[k]=std::exp(model.eigenvalues[k]*length);
+    // The Apple arm64 Release reduction rounds the first sixteen products and
+    // fuses the remaining four. Linux x86 uses rounded products throughout.
+    constexpr std::size_t rounded=ordered_arm_protein?16:states;
+    for(std::size_t i=0;i<states;++i) {
+        std::array<double,states> weights;
+        for(std::size_t k=0;k<states;++k) weights[k]=model.eigenvectors[i*states+k]*decay[k];
+        for(std::size_t j=0;j<states;j+=4) {
+            std::array<double,4> sums{};
+            {
+#ifdef __clang__
+#pragma clang fp contract(off)
+#endif
+                for(std::size_t k=0;k<rounded;++k)
+                    for(std::size_t lane=0;lane<4;++lane)
+                        sums[lane]+=weights[k]*columns[k*states+j+lane];
+            }
+            for(std::size_t k=rounded;k<states;++k)
+                for(std::size_t lane=0;lane<4;++lane)
+                    sums[lane]=std::fma(weights[k],columns[k*states+j+lane],sums[lane]);
+            for(std::size_t lane=0;lane<4;++lane) {
+                const auto index=i*states+j+lane;
+                const double value=sums[lane]*factors[index];
+                if(value < -1e-12) throw Error(ExitCode::numerical,"Negative transition probability");
+                out[index]=std::max(0.,value);
+            }
+        }
+    }
+}
 }
 std::vector<double> Substitution::transition(double length) const {
     return transition_matrix(*this,length);
@@ -770,6 +811,21 @@ struct SequenceLikelihood::Impl {
     std::size_t next_codon_slot=0;
     std::vector<double> transition_cache;
     std::vector<double> transition_factors;
+    std::unique_ptr<std::array<double,400>> protein_columns;
+    std::span<const double> protein_transition_columns() {
+#if (AIOI_APPLE_ARM64_CLANG21_RELEASE && defined(AIOI_ORDERED_APPLE_TRANSITION)) || \
+    (defined(__linux__) && AIOI_NATIVE_AVX20_ENABLED && defined(NDEBUG) && !defined(__FAST_MATH__))
+        if(substitution.states==20 && substitution.free_rate && substitution.rates.size()==4) {
+#if AIOI_NATIVE_AVX20_ENABLED
+            if(!native_avx20_available()) return {};
+#endif
+            if(!protein_columns)
+                protein_columns=std::make_unique<std::array<double,400>>(transpose_native<20>(substitution.eigenvectors.data()));
+            return *protein_columns;
+        }
+#endif
+        return {};
+    }
     bool cache_transitions(const Substitution& model) const {
         return incremental && (model.free_rate || model.states==20 || model.states==61) && !MemoryBudget::current();
     }
@@ -807,8 +863,8 @@ struct SequenceLikelihood::Impl {
                 for(std::size_t i=0;i<n;++i) for(std::size_t j=0;j<n;++j)
                     transition_factors[i*n+j]=std::sqrt(substitution.frequencies[j]/substitution.frequencies[i]);
             }
-            const auto matrix=transition_matrix(substitution,length,transition_factors);
-            std::copy(matrix.begin(),matrix.end(),cached);
+            fill_cached_transition(substitution,length,transition_factors,protein_transition_columns(),
+                                   std::span(cached,width));
             transition_keys[slot]=key;
         }
         std::copy_n(cached,width,destination.begin());
@@ -1452,6 +1508,7 @@ struct SequenceLikelihood::Impl {
         drop(beagle_keys);drop(native_keys);drop(leaf_labels);drop(buffer_layout);
         drop(evaluation_order);drop(native_order);drop(edge_path);drop(evaluation_buffer);
         drop(scale_indices);drop(operations);drop(transition_buffer);drop(transition_cache);drop(transition_factors);
+        protein_columns.reset();
         drop(native_representatives);drop(native_representative_keys);drop(native_representative_tokens);
         drop(native_partials);drop(native_scales);drop(native_matrices);drop(native_tip_rows);drop(compact_row_taxon);
         drop(native_partial_storage);drop(native_scale_storage);drop(native_matrix_storage);
@@ -1649,7 +1706,7 @@ struct SequenceLikelihood::FixedModelFit::PatternBand {
 
     template<std::size_t States>
     void prune_category(const Tree& tree, const Substitution& model, unsigned cat,
-                        std::span<const double> factors) {
+                        std::span<const double> factors,std::span<const double> columns) {
         auto& storage = categories[cat];
         // A different model can have different eigenvectors even at the same effective length.
         // Both signed zeros map to positive zero, so this key cannot be a cache hit.
@@ -1661,8 +1718,7 @@ struct SequenceLikelihood::FixedModelFit::PatternBand {
             const auto slot = mixed % storage.keys.size();
             auto* cached = storage.matrices.data() + slot * States * States;
             if (storage.keys[slot] != key) {
-                const auto matrix = transition_matrix(model, length, factors);
-                std::copy(matrix.begin(), matrix.end(), cached);
+                fill_cached_transition(model,length,factors,columns,std::span(cached,States*States));
                 storage.keys[slot] = key;
             }
             std::copy_n(cached, out.size(), out.begin());
@@ -1701,7 +1757,9 @@ struct SequenceLikelihood::FixedModelFit::Workspace {
     }
 
     template<std::size_t States>
-    void prune_parallel(const Tree& tree, const Substitution& model) {
+    void prune_parallel(const Tree& tree, Impl& kernel) {
+        const auto& model=kernel.substitution;
+        const auto columns=kernel.protein_transition_columns();
         std::array<double, States * States> factors;
         for (std::size_t i = 0; i < States; ++i)
             for (std::size_t j = 0; j < States; ++j)
@@ -1712,7 +1770,7 @@ struct SequenceLikelihood::FixedModelFit::Workspace {
                 const unsigned jobs = second ? 8 : 4;
                 for (unsigned job = worker; job < jobs; job += workers) {
                     auto& band = job < 4 ? first : *second;
-                    band.prune_category<States>(tree, model, job % 4, factors);
+                    band.prune_category<States>(tree, model, job % 4, factors, columns);
                 }
             } catch (...) {
                 errors[worker] = std::current_exception();
@@ -1753,7 +1811,7 @@ struct SequenceLikelihood::FixedModelFit::Workspace {
                     kernel.copy_transition(length, out);
                 });
             } else {
-                prune_parallel<States>(tree, kernel.substitution);
+                prune_parallel<States>(tree, kernel);
                 kernel.model_fit_workers_used = std::max(kernel.model_fit_workers_used, workers);
             }
         }
@@ -1838,6 +1896,7 @@ void SequenceLikelihood::set_substitution(Substitution s) {
         checked(beagleSetCategoryWeights(impl_->handle,0,s.weights.data()),"category weights");
     }
     if(!impl_->transition_cache.empty()&&!same_basis) impl_->transition_keys.fill(std::numeric_limits<std::uint64_t>::max());
+    if(!same_basis) impl_->protein_columns.reset();
     if(!same_frequencies) impl_->transition_factors.clear();
     impl_->substitution=std::move(s);impl_->matrix_lengths.clear();impl_->beagle_keys.clear();
     // Pattern classes depend on immutable masks and topology, not Q or rates.

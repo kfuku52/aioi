@@ -1,3 +1,15 @@
+## December 3 — empirical protein matrix cache
+
+All 560 fits over 112 inputs and 20 families succeeded, with zero missing, partial, failed or timed-out runs. The integrated binary reproduced the previous release candidate’s tree, objective, accuracy measures and η in every row. The verifier independently checked 1,120 RF values. Each fit used one worker on the shared M2 Max and a 60-second wall ceiling, with up to 500,000 evaluations for Aioi. The 224 GeneRax fits reuse the exact December 2 output inventories and timings. All 336 Aioi fits were fresh. The standing suite uses JC DNA. The empirical LG+R4 eight-core speed measurement uses separate matched allocations. [Method records and empirical comparison](validation/empirical-matrix-cache-20261203.md)
+
+| Method | Success | Family-mean normalized RF | Family-mean wall, s |
+| --- | ---: | ---: | ---: |
+| GeneRax DL | 112/112 | 0.1300 | 0.2794 |
+| GeneRax DTL | 112/112 | 0.0981 | 0.3050 |
+| aioi DL | 112/112 | 0.1336 | 0.6872 |
+| aioi DTL | 112/112 | 0.1046 | 0.6435 |
+| aioi DTLX | 112/112 | 0.0866 | 1.8181 |
+
 ## December 3 — ordered parallel DTLX scoring
 
 All 560 searches over 112 datasets and 20 families succeeded. Missing, failed, partial and timeout counts were zero. Every tree, objective and accuracy record agreed with the previous large-clade build, and the verifier checked all 1,120 RF values. The common suite uses one worker, 60 wall seconds and an Aioi ceiling of 500,000 evaluations per fit. The 224 GeneRax fits reuse verified December 2 outputs. The 336 Aioi fits ran fresh on the shared M2 Max. The separate eight-core empirical comparison exercises the new worker path. [Build and method records](validation/dtlx-spr-production-20261203.json.gz)

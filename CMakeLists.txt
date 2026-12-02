@@ -63,6 +63,19 @@ target_compile_features(aioi_core PUBLIC cxx_std_20)
 if(aioi_x86_ordered_fp)
     target_compile_options(aioi_core PUBLIC -ffp-contract=off)
 endif()
+# AppleClang's scalar 20-state spectral dot product contracts a different
+# suffix under -O1, UBSan, or a custom FP mode. Match its two verified
+# configurations when interchanging the state loops in likelihood.cpp.
+if(CMAKE_CXX_COMPILER_ID STREQUAL "AppleClang" AND CMAKE_CXX_FLAGS STREQUAL "" AND NOT AIOI_ENABLE_SANITIZERS)
+    if(CMAKE_CXX_FLAGS_RELEASE STREQUAL "-O3 -DNDEBUG")
+        set_property(SOURCE src/sequence/likelihood.cpp APPEND PROPERTY COMPILE_DEFINITIONS
+            "$<$<CONFIG:Release>:AIOI_ORDERED_APPLE_TRANSITION=1>")
+    endif()
+    if(CMAKE_CXX_FLAGS_RELWITHDEBINFO STREQUAL "-O2 -g -DNDEBUG")
+        set_property(SOURCE src/sequence/likelihood.cpp APPEND PROPERTY COMPILE_DEFINITIONS
+            "$<$<CONFIG:RelWithDebInfo>:AIOI_ORDERED_APPLE_TRANSITION=1>")
+    endif()
+endif()
 target_compile_definitions(aioi_core PRIVATE AIOI_ENABLE_COMPACT_TIPS=$<BOOL:${AIOI_ENABLE_COMPACT_TIPS}>)
 set_target_properties(aioi_core PROPERTIES CXX_EXTENSIONS OFF)
 target_include_directories(aioi_core PUBLIC include)
