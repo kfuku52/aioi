@@ -15,6 +15,11 @@ expect_exit(2 validate)
 expect_exit(2 --version garbage)
 expect_exit(2 evaluate)
 expect_exit(2 infer)
+# Prototype flags had different stopping, optimizer or model semantics.
+foreach(flag IN ITEMS --search-perturbations --perturbation-seed --spr-schedule --dtl-rate-floor
+                      --rate-boundary-restarts --time-limit --transfer-recipients)
+    expect_exit(3 infer ${flag} 1)
+endforeach()
 expect_exit(3 resume)
 expect_exit(3 quality from-busco)
 expect_exit(3 validate --discordance-model X2 --unknown)

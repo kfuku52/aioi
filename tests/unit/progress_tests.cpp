@@ -32,7 +32,7 @@ int main() {try {
             const auto deadline=std::chrono::steady_clock::now()+2s;bool periodic=false;
             while(std::chrono::steady_clock::now()<deadline&&!periodic) {
                 std::this_thread::sleep_for(5ms);
-                for(const auto& row:records(path)) if(row.at("event").string()=="periodic"&&row.at("scope").string()=="search") {
+                for(const auto& row:records(path)) if(row.at("event").string()=="periodic"&&row.at("action").string()=="round_start") {
                     periodic=true;expect(row.at("snapshot_age_seconds").number()>0,"Snapshot age missing during long evaluation");
                     expect(row.at("round").number()==1&&row.at("evaluations").number()==1,"Periodic snapshot read a live counter");
                 }
@@ -49,7 +49,17 @@ int main() {try {
         }
         {
             ProgressStage stage("main");SearchResult next=result;next.evaluations=5;
-            ProgressSearch search(next,"joint_tree_ml");progress_mark("different_objective");
+            ProgressSearch search(next,"joint_tree_ml");
+            const auto deadline=std::chrono::steady_clock::now()+2s;
+            bool repeated_start=false;
+            while(std::chrono::steady_clock::now()<deadline&&!repeated_start) {
+                std::this_thread::sleep_for(5ms);
+                for(const auto& row:records(path))
+                    if(row.at("stage").string()=="main" && row.at("action").string()=="search_start" &&
+                       row.at("event").string()=="periodic") repeated_start=true;
+            }
+            expect(repeated_start,"Missing periodic snapshot of the new search");
+            progress_mark("different_objective");
         }
         result.evaluations=15;result.stop_reason="max-evaluations";result.budget_exhausted=true;session.finish(result,6);
         expect(records(path).back().at("event").string()=="complete","Completion was not flushed");
@@ -68,7 +78,13 @@ int main() {try {
         }
         if(row.at("action").string()=="restored") {restored=true;expect(row.at("search_id").number()==1,"Nested session did not restore outer search");}
         if(row.at("stage").string()=="main"&&row.at("action").string()=="search_start") {
-            new_scope=true;expect(row.at("objective_delta_since_previous").null(),"Gain crossed distinct searches/objectives");
+            const auto& delta=row.at("objective_delta_since_previous");
+            if(row.at("event").string()=="update") {
+                new_scope=true;expect(delta.null(),"Gain crossed distinct searches/objectives");
+            } else {
+                expect(row.at("event").string()=="periodic" && delta.number()==0,
+                       "Repeated search-start snapshot changed the objective");
+            }
             expect(row.at("total_evaluations").number()==15,"Auxiliary/search total mismatch");
         }
     }

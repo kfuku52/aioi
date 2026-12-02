@@ -50,6 +50,9 @@ std::optional<std::vector<double>> metadata_ages(const Table& table, const Tree&
 }
 }
 ValidationReport validate_inputs(const ValidationOptions& options) {
+    return validate_inputs(options,false);
+}
+ValidationReport validate_inputs(const ValidationOptions& options, bool record_input_files) {
     choice(options.species_units,{std::string("time"),std::string("coalescent"),std::string("topology"),std::string("substitutions")},"species units");
     choice(options.dtl_mode,{std::string("auto"),std::string("dated"),std::string("undated")},"DTL mode");
     choice(options.reconciliation,{std::string("none"),std::string("DL"),std::string("DLX"),std::string("DTL"),std::string("DTLX")},"reconciliation");
@@ -65,34 +68,35 @@ ValidationReport validate_inputs(const ValidationOptions& options) {
     if(options.undated_branch_model=="scaled"&&(options.species_units!="substitutions"||options.dtl_mode=="dated")) invalid("Scaled undated branches require --species-units substitutions and undated mode");
     if(!(options.dated_max_step>0&&options.dated_max_step<=.1&&std::isfinite(options.dated_max_step))) invalid("dated-max-step must be in (0,0.1] normalized time units");
     ValidationReport result;
+    auto* files=record_input_files?&result.input_files:nullptr;
     result.undated_branch_model=options.undated_branch_model;result.dated_max_step=options.dated_max_step;
     result.species_units = options.species_units;
     result.reconciliation = options.reconciliation;
-    result.species_tree = parse_newick(read_text(options.species_tree),true);
-    result.gene_tree = parse_newick(read_text(options.gene_tree),false);
-    result.alignment = parse_fasta(read_text(options.alignment),options.datatype);
+    result.species_tree = parse_newick(read_text(options.species_tree,"species_tree",files),true);
+    result.gene_tree = parse_newick(read_text(options.gene_tree,"gene_tree",files),false);
+    result.alignment = parse_fasta(read_text(options.alignment,"alignment",files),options.datatype);
     const auto model = options.model.empty() ? (result.alignment.datatype == Datatype::dna ? "GTR+G4" : result.alignment.datatype == Datatype::aa ? "LG+G4" : "GY94+F3X4+G4") : options.model;
     result.model = parse_model(model,result.alignment.datatype);
-    const auto mapping = parse_mapping(read_text(options.mapping));
+    result.mapping = parse_mapping(read_text(options.mapping,"mapping",files));
     std::vector<std::string> alignment_ids, mapping_ids;
     for (const auto& [id,masks] : result.alignment.masks) { (void)masks; alignment_ids.push_back(id); }
-    for (const auto& [id,species] : mapping) { (void)species; mapping_ids.push_back(id); }
+    for (const auto& [id,species] : result.mapping) { (void)species; mapping_ids.push_back(id); }
     if (alignment_ids != result.gene_tree.leaf_labels() || alignment_ids != mapping_ids) invalid("Gene tree, FASTA and mapping ID sets must match exactly");
     const auto species = result.species_tree.leaf_labels();
     std::map<std::string,std::size_t> observed;
-    for (const auto& [id,sp] : mapping) {
+    for (const auto& [id,sp] : result.mapping) {
         (void)id;
         if (!std::binary_search(species.begin(),species.end(),sp)) invalid("Mapped species is absent from species tree: " + sp);
         ++observed[sp];
     }
     std::optional<Table> quality;
-    if (options.species_quality) quality = parse_tsv(read_text(*options.species_quality));
+    if (options.species_quality) quality = parse_tsv(read_text(*options.species_quality,"species_quality",files));
     result.quality = validate_quality(quality,species,observed,options.default_detection,options.fragmented_weight);
     result.warnings = result.quality.warnings;
     result.dtl_mode = options.dtl_mode == "auto" ? (options.species_units == "time" ? "dated" : "undated") : options.dtl_mode;
     if (result.dtl_mode == "dated" && options.species_units != "time") invalid("Dated DTL requires --species-units time; numeric lengths alone do not declare time");
     if (options.species_metadata) {
-        const auto ages = metadata_ages(parse_tsv(read_text(*options.species_metadata)),result.species_tree,options.species_units == "time");
+        const auto ages = metadata_ages(parse_tsv(read_text(*options.species_metadata,"species_metadata",files)),result.species_tree,options.species_units == "time");
         if (ages) { result.time=TimeMetadata{};result.time->ages=*ages;result.time->source="explicit-node-ages";result.crown_height = (*ages)[result.species_tree.root]; result.warnings.push_back("Species times use the explicit node-age table; Newick branch lengths do not override it"); }
         else if (options.species_units != "time") result.warnings.push_back("Species metadata is validated but does not define time in the declared units");
     }
@@ -176,7 +180,7 @@ std::string validation_json(const ValidationReport& report) {
     std::ostringstream out;
     out.imbue(std::locale::classic());
     out << std::setprecision(17);
-    out << "{\n  \"software_name\": \"aioi\",\n  \"software_version\": \"0.1.43-dev\",\n  \"schema_version\": \"0.1.0\",\n  \"model_id\": " << json_string("validation:" + report.model.text + ":" + report.reconciliation + ":" + report.dtl_mode);
+    out << "{\n  \"software_name\": \"aioi\",\n  \"software_version\": \"0.1.45-dev\",\n  \"schema_version\": \"0.1.0\",\n  \"model_id\": " << json_string("validation:" + report.model.text + ":" + report.reconciliation + ":" + report.dtl_mode);
     out << ",\n  \"report_kind\": \"validation\",\n  \"status\": \"valid\",\n  \"validation_scope\": \"input_and_model_syntax\",\n  \"analysis_supported\": false,\n";
     out << "  \"datatype\": " << json_string(datatype_name(report.alignment.datatype)) << ",\n  \"model\": " << json_string(report.model.text);
     out << ",\n  \"resolved_frequency_mode\": " << json_string(report.model.frequencies) << ",\n  \"species_count\": " << report.species_tree.leaf_labels().size();

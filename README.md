@@ -14,7 +14,7 @@ by default. [Model/options](docs/model.md#dlx-and-experimental-event-decisions),
 # aioi
 
 C++20 software for single-family gene-tree reconstruction with a fixed species
-tree. The contract is [AIOI_SPEC.md](AIOI_SPEC.md) v0.3.0. Software 0.1.43-dev
+tree. The contract is [AIOI_SPEC.md](AIOI_SPEC.md) v0.3.0. Software 0.1.45-dev
 provides a **DNA, AA and standard-code codon scientific baseline in ordinary undated mode**, with summed DTL+X1 likelihoods
 and heuristic NNI/SPR/root search with native ML parameter estimation.
 Dated inference and species-branch exposure are implemented experimental features.
@@ -96,7 +96,8 @@ The workstation's CMake is
 `.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake`, with sibling
 `ctest`. This bootstrap is optional if CMake is already installed.
 
-Put `{"duplication":0.08,"transfer":0.04,"loss":0.15}` in rates.json, then:
+The rates file takes exactly three numeric JSON fields. For example, save
+`{"duplication":0.08,"transfer":0.04,"loss":0.15}` as `rates.json`, then run
 
 ```sh
 build/aioi evaluate --species-tree examples/species.nwk \
@@ -187,7 +188,9 @@ undetected genes. A coherent joint history is available separately with
 
 Analysis JSON meets the minimum run schema, but its **file contract is
 baseline-partial**: gene tree, run/diagnostics, quality and search trace only.
-Latent tree/reconciliation are unavailable; no completed marker is emitted.
+The analysis publishes its run record last. For undated DL, DLX, DTL and DTLX runs with constant branch weights,
+`aioi reconcile` restores a representative history with its saved species
+branch units and writes a completion marker. [Recovering interrupted output](docs/output_recovery.md).
 `validate` remains a separate input/model-syntax report (analysis_supported=false).
 
 Build the development-only benchmark with `-DAIOI_BUILD_BENCHMARKS=ON`, then run

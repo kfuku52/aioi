@@ -61,6 +61,7 @@
     "model": {
       "enum": [
         "DL",
+        "DLX",
         "DTL",
         "DTLX"
       ]
@@ -72,7 +73,8 @@
       "enum": [
         "topology",
         "coalescent",
-        "time"
+        "time",
+        "substitutions"
       ]
     }
   },

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(aioi VERSION 0.1.43 LANGUAGES CXX)
+project(aioi VERSION 0.1.45 LANGUAGES CXX)
 
 include(CTest)
 include(GNUInstallDirs)
@@ -43,6 +43,7 @@ add_library(aioi_core
     src/search/tree_update.cpp
     src/search/optimize.cpp
     src/search/parameters.cpp
+    src/io/output.cpp
     src/io/sha256.cpp
     src/numerics/cpu_budget.cpp
     src/numerics/timing.cpp

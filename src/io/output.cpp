@@ -1,0 +1,105 @@
+#include "aioi/output.hpp"
+#include "aioi/error.hpp"
+#include "aioi/json.hpp"
+#include <fstream>
+#include <unistd.h>
+
+namespace aioi {
+namespace fs = std::filesystem;
+namespace {
+void write_file(const fs::path& path, std::string_view contents) {
+    std::ofstream stream(path,std::ios::binary);
+    stream << contents;
+    stream.close();
+    if (!stream) throw Error(ExitCode::resource,"Cannot stage output: "+path.string());
+}
+}
+
+void check_output_path(const fs::path& path, bool force, const std::vector<fs::path>& protected_paths) {
+    if (path.empty()) invalid("Empty output path");
+    const auto status=fs::symlink_status(path);
+    if (fs::exists(status) && (!force || !fs::is_regular_file(status)))
+        invalid("Output exists or is not a regular file: "+path.string());
+    const auto target=fs::weakly_canonical(fs::absolute(path));
+    for (const auto& input : protected_paths)
+        if (target==fs::weakly_canonical(fs::absolute(input)) ||
+            (fs::exists(status) && fs::exists(input) && fs::equivalent(path,input)))
+            invalid("Output aliases an input or another output: "+path.string());
+}
+
+void write_output_bundle(const std::vector<OutputFile>& files, const fs::path& lock, bool force,
+                         const std::vector<fs::path>& inputs, const std::vector<fs::path>& reserved) try {
+    if (files.empty() || !files.back().contents) throw std::logic_error("Missing output publication marker");
+    const auto parent=fs::absolute(lock).parent_path();
+    fs::create_directories(parent);
+    if (!fs::create_directory(lock))
+        throw Error(ExitCode::resource,"Output prefix is locked; inspect "+lock.string());
+
+    const auto stage=lock/"files", pending=lock/"pending.json", committed=lock/"committed.json";
+    auto slot=[&](std::size_t i, const char* ext) { return stage/(std::to_string(i)+ext); };
+    bool prepared=false;
+    std::size_t installed=0;
+    try {
+        auto protected_paths=inputs;
+        for (const auto& path : reserved)
+            if (fs::exists(fs::symlink_status(path))) invalid("Reserved output exists: "+path.string());
+        fs::create_directory(stage);
+        Json::Array inventory;
+        for (std::size_t i=0; i<files.size(); ++i) {
+            const auto& file=files[i];
+            check_output_path(file.path,force,protected_paths);
+            protected_paths.push_back(file.path);
+            if (file.contents) write_file(slot(i,".new"),*file.contents);
+            inventory.emplace_back(Json::Object{{"name",file.path.filename().string()},
+                {"had_original",fs::exists(file.path)},{"write",file.contents.has_value()}});
+        }
+        write_file(lock/"preparing.json",Json(Json::Object{{"files",std::move(inventory)},
+                   {"pid",static_cast<double>(getpid())}}).dump());
+        fs::rename(lock/"preparing.json",pending);
+        prepared=true;
+
+        // Withdraw the old record first. A killed writer cannot leave an old
+        // record advertising new sidecars. Publish the new record last.
+        for (std::size_t i=files.size(); i-- > 0;)
+            if (fs::exists(files[i].path)) fs::rename(files[i].path,slot(i,".old"));
+        for (; installed<files.size(); ++installed)
+            if (files[installed].contents) fs::rename(slot(installed,".new"),files[installed].path);
+    } catch (...) {
+        if (prepared) {
+            std::error_code error;
+            bool failed=false;
+            while (installed) {
+                const auto& file=files[--installed];
+                if (file.contents) {
+                    fs::remove(file.path,error);
+                    failed |= bool(error);
+                }
+            }
+            for (std::size_t i=0; i<files.size(); ++i) {
+                // Keep the old marker private when a member could not be restored.
+                if (failed && i+1==files.size()) break;
+                if (fs::exists(slot(i,".old"),error)) fs::rename(slot(i,".old"),files[i].path,error);
+                failed |= bool(error);
+            }
+            if (failed) throw Error(ExitCode::resource,"Output rollback incomplete; backups retained in "+lock.string());
+            // Once the old generation is restored, everything remaining is scratch.
+            fs::remove(pending);
+        }
+        fs::remove_all(lock);
+        throw;
+    }
+
+    // The last .new has moved into place. Never roll back after this point.
+    // Keep the receipt until backup cleanup has succeeded.
+    try {
+        fs::rename(pending,committed);
+        fs::remove_all(stage);
+        fs::remove(committed);
+        fs::remove(lock);
+    } catch (const fs::filesystem_error& error) {
+        throw Error(ExitCode::resource,"Output bundle committed; cleanup failed at "+lock.string()+": "+error.what());
+    }
+} catch (const fs::filesystem_error& error) {
+    throw Error(ExitCode::resource,error.what());
+}
+}

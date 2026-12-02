@@ -402,3 +402,15 @@ tree, search objective and terminal NNI retain their existing meanings.
 The 3-cycle DNA report remains the default for eligible DTLX runs.
 [Original constant-rate study](native_models_20261120.md) ·
 [Rate-mixture benchmark and model definitions](rate_mixture_roots_20261121.md).
+
+## Search and transfer options from the development prototype
+
+| Prototype option | Current behavior and migration |
+|---|---|
+| `--time-limit` | Use `--max-wall-seconds` for the elapsed-time search budget. Final verification is timed separately. The prototype reserved part of its limit for verification, so the same numeric limit can stop at a different point. |
+| `--spr-schedule` | Use `--spr-radius` for a fixed neighborhood. Eligible four-category FreeRate ML searches can use `--spr-staging radius4-then-full` with radius 0 to expand from radius four to unrestricted SPR after a stall. The prototype's radius-by-radius schedule has no direct equivalent. |
+| `--search-perturbations`, `--perturbation-seed` | Current inference uses deterministic starts. `--sequence-seed on` or `screened` offers a sequence-based alternative. Random NNI starts and a seed for them belong to the prototype. |
+| `--dtl-rate-floor`, `--rate-boundary-restarts` | ML includes zero in the domain for free D/T/L rates. Use `--dtl-parameters` to supply a starting point for ML or supply fixed rates with `--parameter-mode fixed`. A positive floor would change the fitted model, and forced restarts would change the evaluation budget allocation. |
+| `--transfer-recipients` | The undated model in spec v0.3.0 permits transfer between incomparable species branches. Omit the flag for that model. Allowing descendants would change the recipient set and the normalization of every affected transfer probability. |
+
+All seven prototype option names return exit 3. [Model specification](../AIOI_SPEC.md)

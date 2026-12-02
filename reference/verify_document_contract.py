@@ -29,6 +29,9 @@ def main():
         schema = json.loads(data)
         jsonschema.Draft202012Validator.check_schema(schema)
         schemas[filename] = schema
+    standalone = json.loads((root / "schemas/fixed_reconciliation_state.schema.json").read_text())
+    embedded = json.loads((root / "schemas/run.schema.json").read_text())["$defs"]["fixedReconciliationState"]
+    assert {k: v for k, v in standalone.items() if k not in ("$schema", "$id")} == embedded
     fixture = json.loads((root / "examples/reconciliation/toy_document.json").read_text())
     jsonschema.Draft202012Validator(schemas["reconciliation_document.schema.json"]).validate(fixture)
     original = json.loads((preserved / "manifest_sha256.json").read_text())

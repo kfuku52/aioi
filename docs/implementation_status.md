@@ -49,6 +49,25 @@ A four-category FreeRate fit on 500–999 tips can score both NNI exchanges at e
 ## December 2 — shared sequence likelihoods across SPR grafts
 
 A broad SPR scan on 500–999 tips can now reuse the sequence likelihood on both sides of a graft edge. The same cut stem, midpoint branch lengths, candidate order and reconciliation evaluation are used. The ordinary sequence scorer verifies contenders near the incumbent. On the 502-copy GTR+R4 input, three same-core pairs at 250,000 joint evaluations took 362–383 seconds with the previous Shirokane production binary and 132–140 seconds with shared graft scoring. The six capped runs had identical final trees, model parameters and scores. Peak RSS increased by approximately 52 MiB. All 107 reference-enabled CTests passed. [Benchmark records](validation/free-rate-spr-midpoint-20261202.json)
+## December 2 — input snapshots, allocator recovery and progress tests in 0.1.45-dev
+
+Run records hash each input's original bytes when the parser reads it, including its UTF-8 BOM. Search, event reporting and legacy history restoration use the validated gene-to-species mapping. A FIFO regression replaces the input pathname after open. The installed CLI retained the original hashes for all seven supplied inputs in evaluate, infer and unscored budget records. Valid inputs reproduced 0.1.44-dev scores, trees and fixed states.
+
+The compact-tip allocation test checks recovery after failed initial and replacement allocations for DNA and amino acids with one or five categories. It verifies all 2,448 resulting partial values. Existing memory-budget and event-readout tests cover the other prototype cases, including conditional loss support and both cache ceilings. The CLI migration table records the disposition of all seven prototype options. [Search and transfer options](model.md#search-and-transfer-options-from-the-development-prototype).
+
+The 0.1.44-dev Linux sanitizer failure occurred when a periodic heartbeat repeated the search-start action. The test now distinguishes that unchanged snapshot from the update that started a new search. Linux arm64 ASan/UBSan passed four targeted tests and ten further runs of the affected test. macOS Release passed 83 native and 107 reference-enabled tests. ASan/UBSan passed all 83 native tests. [Validation record](validation/input-provenance-045-20261202/summary.json) · [Five-method comparison](five_method_comparison.md).
+
+## December 2 — stricter rate input and DLX restoration in 0.1.44-dev
+
+The CLI reads DTL rates with the common JSON parser and enforces the three numeric rate fields. The standalone fixed-state schema and the copy embedded in the run schema accept DLX and species branches measured in substitutions. Restoration preserves those units for constant undated models and rejects scaled-branch runs. The installed CLI replayed 0.1.43-dev evaluate and infer records with embedded state and also restored legacy-format versions of those records. Valid rate inputs produced identical trees and scores in both versions.
+
+macOS native 83/83, reference-enabled 107/107, ASan/UBSan 83/83, and Linux arm64 reference-enabled 103/103 passed. The installed version contract and 21 original specification hashes passed. [Validation record](validation/rate-state-044-20261202/summary.json) · [Five-method comparison](five_method_comparison.md).
+
+## December 2 — recoverable output publication on 0.1.43-dev
+
+Forced replacement on the baseline left a new gene tree and diagnostics next to the old run record after an injected final rename error. The shared writer now withdraws the old marker first and publishes the new one last. Scored, no-scored-state and restored-history output have rollback and manual process-interruption recovery. The prefix fault tests cover both sides of the final rename. Five original file hashes matched after rollback and after recovery from a killed writer.
+
+macOS Release passed 107/107 reference-enabled tests, Linux arm64 Release passed 79/79 native tests, and macOS ASan/UBSan passed 83/83. The five-method panel completed 560/560 runs. [Recovery instructions](output_recovery.md) · [Fault and test results](validation/output-publication-20261202/summary.json) · [Five-method results](five_method_comparison.md).
 
 ## December 2 — 0.1.43-dev delivery
 

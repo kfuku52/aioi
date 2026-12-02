@@ -1,5 +1,6 @@
 // Development-only Darwin filesystem fault interposer; never linked to aioi.
 #include <cerrno>
+#include <csignal>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -9,6 +10,11 @@ namespace {
 bool mode(const char* name){const auto* value=std::getenv("AIOI_TEST_FS_FAULT");return value&&std::strcmp(value,name)==0;}
 bool suffix(const char* path,const char* tail){auto n=std::strlen(path),k=std::strlen(tail);return n>=k&&std::strcmp(path+n-k,tail)==0;}
 int injected_rename(const char* from,const char* to){
+ if(suffix(to,".run.json") && (suffix(from,".new") || suffix(from,".tmp"))) {
+  if(mode("analysis-install")){errno=EIO;return -1;}
+  if(mode("analysis-interrupt")) ::kill(getpid(),SIGKILL);
+ }
+ if(mode("after-marker") && suffix(from,"/pending.json") && suffix(to,"/committed.json")) ::kill(getpid(),SIGKILL);
  if((mode("install")||mode("rollback"))&&suffix(from,".new")&&suffix(to,".history.json")){errno=EIO;return -1;}
  if(mode("rollback")&&suffix(from,".old")&&suffix(to,".events.tsv")){errno=EIO;return -1;}
  return ::rename(from,to);

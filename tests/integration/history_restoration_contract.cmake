@@ -6,11 +6,15 @@ file(WRITE "${work}/G.nwk" "((a:0.1,c:0.1):0.1,(b:0.1,d:0.1):0.1);\n")
 file(WRITE "${work}/A.fasta" ">a\nAAAACCCC\n>b\nAAAACCCT\n>c\nTTTTGGGG\n>d\nTTTTGGGA\n")
 file(WRITE "${work}/M.tsv" "gene\tspecies\na\tA\nb\tB\nc\tC\nd\tA\n")
 file(WRITE "${work}/rates.json" "{\"duplication\":0.1,\"transfer\":0.2,\"loss\":0.3}\n")
-set(inputs --species-tree "${work}/S.nwk" --gene-tree "${work}/G.nwk" --alignment "${work}/A.fasta" --mapping "${work}/M.tsv" --datatype dna --model JC --root-support off --parameter-mode fixed --dtl-parameters "${work}/rates.json" --default-detection 0.7)
-foreach(model IN ITEMS DTL DTLX)
-    set(extra)
+set(inputs --species-tree "${work}/S.nwk" --gene-tree "${work}/G.nwk" --alignment "${work}/A.fasta" --mapping "${work}/M.tsv" --datatype dna --model JC --root-support off --parameter-mode fixed --default-detection 0.7)
+file(WRITE "${work}/dlx-rates.json" [=[{"duplication":0.1,"transfer":0,"loss":0.3}]=])
+foreach(model IN ITEMS DTL DTLX DLX)
+    set(extra --dtl-parameters "${work}/rates.json")
     if(model STREQUAL DTLX)
-        set(extra --x-rate fixed:0.67)
+        list(APPEND extra --x-rate fixed:0.67)
+    elseif(model STREQUAL DLX)
+        set(extra --dtl-parameters "${work}/dlx-rates.json" --x-rate fixed:0.67 --species-units substitutions)
+        file(WRITE "${work}/S.nwk" "((A:1,B:1):1,C:1);")
     endif()
     execute_process(COMMAND "${AIOI_EXECUTABLE}" evaluate ${inputs} --reconciliation ${model} ${extra} --prefix "${work}/${model}" RESULT_VARIABLE code ERROR_VARIABLE err OUTPUT_VARIABLE baseline)
     if(NOT code EQUAL 0)
@@ -71,6 +75,27 @@ foreach(model IN ITEMS DTL DTLX)
     if(NOT code EQUAL 0)
         message(FATAL_ERROR "Legacy restore failed: ${err}")
     endif()
+    if(model STREQUAL DLX)
+        foreach(prefix IN ITEMS DLX-history DLX-legacy)
+            file(READ "${work}/${prefix}.reconciliation.json" doc)
+            string(JSON unit GET "${doc}" trees 0 branch_length_unit)
+            if(NOT unit STREQUAL "substitutions")
+                message(FATAL_ERROR "${prefix} lost the saved species units")
+            endif()
+        endforeach()
+        # Equal branch lengths give the same weights even under scaling.
+        # Unsupported scaled runs must never be replayed as constant runs.
+        execute_process(COMMAND "${AIOI_EXECUTABLE}" evaluate ${inputs} --reconciliation DLX ${extra}
+            --undated-branch-model scaled --prefix "${work}/scaled" RESULT_VARIABLE code ERROR_VARIABLE err OUTPUT_QUIET)
+        if(NOT code STREQUAL "0")
+            message(FATAL_ERROR "Scaled fixture failed: ${code} ${err}")
+        endif()
+        execute_process(COMMAND "${AIOI_EXECUTABLE}" reconcile --run "${work}/scaled.run.json"
+            --prefix "${work}/scaled-history" RESULT_VARIABLE code ERROR_QUIET OUTPUT_QUIET)
+        if(NOT code STREQUAL "3" OR EXISTS "${work}/scaled-history.completed.json")
+            message(FATAL_ERROR "Scaled run restored using constant branch weights")
+        endif()
+    endif()
     file(WRITE "${work}/S.nwk" "(A,(B,C));")
     execute_process(COMMAND "${AIOI_EXECUTABLE}" reconcile --run "${work}/legacy.json" --prefix "${work}/${model}-changed" RESULT_VARIABLE code OUTPUT_QUIET ERROR_QUIET)
     if(NOT code EQUAL 2 OR EXISTS "${work}/${model}-changed.completed.json")
@@ -78,6 +103,8 @@ foreach(model IN ITEMS DTL DTLX)
     endif()
     file(WRITE "${work}/S.nwk" "((A,B),C);\n")
 endforeach()
+
+list(APPEND inputs --dtl-parameters "${work}/rates.json")
 
 # No partial writes when another transaction owns the prefix or one target is a directory.
 file(MAKE_DIRECTORY "${work}/locked.completed.json.writer-lock")
@@ -182,4 +209,48 @@ execute_process(COMMAND "${AIOI_EXECUTABLE}" reconcile
     RESULT_VARIABLE code OUTPUT_QUIET ERROR_QUIET)
 if(NOT code EQUAL 2 OR EXISTS "${work}/changed-bom.completed.json")
     message(FATAL_ERROR "Legacy restoration accepted an input with the BOM removed")
+endif()
+
+# The reader opens the FIFO before the feeder atomically replaces its pathname.
+# Any later open sees a different, valid mapping.
+set(swap_mapping [=[
+    set -eu
+    cd "$1"; shift
+    rm -f M.tsv
+    mkfifo M.tsv
+    (exec 3>M.tsv; mv M.next M.tsv; cat M.original >&3) &
+    writer=$!
+    trap 'kill "$writer" 2>/dev/null || :' EXIT
+    "$@"
+    wait "$writer"
+]=])
+string(ASCII 239 187 191 bom)
+file(WRITE "${work}/M.original" "${bom}gene\tspecies\r\na\tA\r\nb\tB\r\nc\tC\r\nd\tA\r\n")
+set(replacement "gene\tspecies\na\tB\nb\tA\nc\tC\nd\tA\n")
+file(WRITE "${work}/M.next" "${replacement}")
+execute_process(COMMAND sh -c "${swap_mapping}" sh "${work}" "${AIOI_EXECUTABLE}" evaluate
+    ${inputs} --reconciliation DTL RESULT_VARIABLE code OUTPUT_VARIABLE saved ERROR_VARIABLE error TIMEOUT 20)
+if(NOT code STREQUAL "0")
+    message(FATAL_ERROR "Input replacement interrupted evaluation: ${code} ${error}")
+endif()
+file(SHA256 "${work}/M.original" original_hash)
+string(JSON hash GET "${saved}" inputs mapping sha256)
+string(JSON mapped GET "${saved}" reconciliation_state mapping a)
+if(NOT hash STREQUAL original_hash OR NOT mapped STREQUAL "A")
+    message(FATAL_ERROR "Run provenance or fitted state followed the replacement mapping")
+endif()
+string(JSON legacy REMOVE "${saved}" reconciliation_state_sha256)
+string(JSON legacy REMOVE "${legacy}" reconciliation_state)
+file(WRITE "${work}/swapped-legacy.json" "${legacy}")
+file(WRITE "${work}/M.next" "${replacement}")
+execute_process(COMMAND sh -c "${swap_mapping}" sh "${work}" "${AIOI_EXECUTABLE}" reconcile
+    --run "${work}/swapped-legacy.json" --prefix "${work}/swapped-history"
+    RESULT_VARIABLE code OUTPUT_VARIABLE history ERROR_VARIABLE error TIMEOUT 20)
+if(NOT code STREQUAL "0")
+    message(FATAL_ERROR "Legacy restoration reopened the checked mapping: ${code} ${error}")
+endif()
+string(JSON expected_state GET "${saved}" reconciliation_state_sha256)
+string(JSON restored_state GET "${history}" state_sha256)
+if(NOT restored_state STREQUAL expected_state)
+    message(FATAL_ERROR "Legacy restoration used a mapping other than the one it hashed")
 endif()

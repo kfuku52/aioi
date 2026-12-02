@@ -1,4 +1,5 @@
 #include "aioi/input.hpp"
+#include "aioi/sha256.hpp"
 #include "aioi/error.hpp"
 #include "aioi/json.hpp"
 #include <bit>
@@ -204,6 +205,16 @@ int main() {
     test("metadata unknown node",[] { Fixture f; f.options.species_metadata=f.write("metadata.tsv","species_node_id\tage\nMISSING\t3\n"); reject(ExitCode::input,[&]{aioi::validate_inputs(f.options);}); });
     test("X2 rejected",[] { Fixture f; f.options.discordance_model="X2"; reject(ExitCode::unsupported,[&]{aioi::validate_inputs(f.options);}); });
     test("x boundaries",[] { Fixture f; f.options.x_rate="fixed:0"; aioi::validate_inputs(f.options); f.options.x_rate="fixed:1"; aioi::validate_inputs(f.options); f.options.x_rate="fixed:1.1"; reject(ExitCode::input,[&]{aioi::validate_inputs(f.options);}); });
+    test("parsed mapping and raw hash survive input replacement",[] {
+        Fixture f;
+        const std::string original="\xef\xbb\xbfgene\tspecies\r\na\tA\r\nb\tB\r\n";
+        f.write("mapping.tsv",original);
+        const auto report=aioi::validate_inputs(f.options,true);
+        const auto& files=report.input_files;
+        f.write("mapping.tsv","gene\tspecies\na\tB\nb\tA\n");
+        require(report.mapping.at("a")=="A" && files.at("mapping").sha256==aioi::sha256(original));
+        require(files.size()==4 && files.at("mapping").path==f.options.mapping);
+    });
     test("invalid UTF8",[] { Fixture f; auto file=f.write("bad.txt",std::string("\xc0\xaf",2)); reject(ExitCode::input,[&]{aioi::read_text(file);}); });
     test("JSON escaping",[] { require(aioi::json_string("a\n\"\\") == "\"a\\u000a\\\"\\\\\""); });
     std::cout << passed << " input-contract checks passed; " << failed << " failed\n";
