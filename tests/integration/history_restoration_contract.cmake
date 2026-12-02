@@ -211,14 +211,16 @@ if(NOT code EQUAL 2 OR EXISTS "${work}/changed-bom.completed.json")
     message(FATAL_ERROR "Legacy restoration accepted an input with the BOM removed")
 endif()
 
-# The reader opens the FIFO before the feeder atomically replaces its pathname.
-# Any later open sees a different, valid mapping.
+# Validation reads quality after parsing the mapping. Block at that next input
+# so replacement cannot race the reader's open of the original mapping.
+file(WRITE "${work}/Q.original" "species\tsource\tcompleteness\tdetection_prob\nA\tgenome\tNA\t0.7\nB\tgenome\tNA\t0.7\nC\tgenome\tNA\t0.7\n")
 set(swap_mapping [=[
     set -eu
     cd "$1"; shift
-    rm -f M.tsv
-    mkfifo M.tsv
-    (exec 3>M.tsv; mv M.next M.tsv; cat M.original >&3) &
+    cp M.original M.tsv
+    rm -f Q.pipe
+    mkfifo Q.pipe
+    (exec 3>Q.pipe; mv M.next M.tsv; cat Q.original >&3) &
     writer=$!
     trap 'kill "$writer" 2>/dev/null || :' EXIT
     "$@"
@@ -229,7 +231,7 @@ file(WRITE "${work}/M.original" "${bom}gene\tspecies\r\na\tA\r\nb\tB\r\nc\tC\r\n
 set(replacement "gene\tspecies\na\tB\nb\tA\nc\tC\nd\tA\n")
 file(WRITE "${work}/M.next" "${replacement}")
 execute_process(COMMAND sh -c "${swap_mapping}" sh "${work}" "${AIOI_EXECUTABLE}" evaluate
-    ${inputs} --reconciliation DTL RESULT_VARIABLE code OUTPUT_VARIABLE saved ERROR_VARIABLE error TIMEOUT 20)
+    ${inputs} --species-quality "${work}/Q.pipe" --reconciliation DTL RESULT_VARIABLE code OUTPUT_VARIABLE saved ERROR_VARIABLE error TIMEOUT 20)
 if(NOT code STREQUAL "0")
     message(FATAL_ERROR "Input replacement interrupted evaluation: ${code} ${error}")
 endif()
