@@ -957,7 +957,8 @@ struct SequenceLikelihood::Impl {
     }
     // Zero-rate categories have identity transitions, with unchanged positive
     // state products, normalization and log-scale addition order.
-    void prepare_native(const Tree& tree,const std::span<const NodeId>* candidate_order=nullptr) {
+    void prepare_native(const Tree& tree,const std::span<const NodeId>* candidate_order=nullptr,
+                        std::optional<NodeId> profile_edge=std::nullopt) {
         TimingScope timing(TimingPhase::native_prepare);
         if(const auto* budget=MemoryBudget::current()) budget->check();
         const auto n=tree.nodes.size(),cats=substitution.rates.size(),sites=patterns.masks.size();
@@ -1027,6 +1028,11 @@ struct SequenceLikelihood::Impl {
             else {sequence_postorder(tree,native_order);rank_branch(tree,native_order);}
         }
         const std::span<const NodeId> order=candidate_order?*candidate_order:frontier?std::span<const NodeId>(native_dirty):std::span<const NodeId>(native_order);keys(tree,order);
+        // An edge profile reads its own inside row and the siblings on its
+        // path to the root. BEAGLE separately verifies the new branch length.
+        // Keep stale strict ancestors for the first profile that needs them.
+        const bool defer=profile_edge && beagle_subtree_scales && frontier && !candidate_order;
+        auto ancestor=defer?tree.nodes[*profile_edge].parent:std::nullopt;
         timing_count(candidate_order?TimingCounter::sequence_candidate_rows:frontier?TimingCounter::sequence_branch_rows:TimingCounter::sequence_checked_rows,order.size());
         const bool project=frontier && !candidate_order && shared_root && substitution.states==4 &&
             cats==4 && substitution.free_rate && sites>=64 && !block_patterns && !MemoryBudget::current();
@@ -1046,6 +1052,11 @@ struct SequenceLikelihood::Impl {
                 native_lengths[id]=node.length.value_or(.1);
             }
             if(incremental&&native_keys[id]==node_tokens[id]) continue;
+            if(ancestor) {
+                while(ancestor && branch_rank[*ancestor]<branch_rank[id])
+                    ancestor=tree.nodes[*ancestor].parent;
+                if(ancestor==id) continue;
+            }
             timing_count(TimingCounter::native_partials);
             auto values=native_partials[id];auto scales=native_scales[id];
             auto& representatives=native_representatives[id];
@@ -1224,7 +1235,16 @@ struct SequenceLikelihood::Impl {
             }
             native_keys[id]=node_tokens[id];
         }
-        if(branch_matches(tree)) {native_branch_ready=true;clean_branch(native_dirty,native_marked);}
+        if(branch_matches(tree)) {
+            native_branch_ready=true;
+            if(defer) {
+                std::erase_if(native_dirty,[&](NodeId id) {
+                    if(native_keys[id]!=node_tokens[id]) return false;
+                    native_marked[id]=0;
+                    return true;
+                });
+            } else clean_branch(native_dirty,native_marked);
+        }
     }
     double normalize(double* values) const {
         const double maximum=*std::max_element(values,values+substitution.states);
@@ -1835,7 +1855,7 @@ void SequenceLikelihood::prepare_edge_likelihood(const Tree& tree,NodeId edge,Ed
     const auto n=s.states,categories=s.rates.size(),count=patterns.masks.size();
     profile.coefficients.resize(count*categories*n);profile.log_scales.resize(count*categories);
     profile.inside.resize(count*categories*n);profile.outside.resize(count*categories*n);
-    impl_->prepare_native(tree);
+    impl_->prepare_native(tree,nullptr,edge);
     const bool observed_leaf=native_fixed_rows&&n==20&&tree.nodes[edge].leaf();
     const bool edge_tip=impl_->compact_tip(edge);
     auto& path=impl_->edge_path;path.clear();for(auto id=*tree.nodes[edge].parent;id!=tree.root;id=*tree.nodes[id].parent) path.push_back(id);std::reverse(path.begin(),path.end());

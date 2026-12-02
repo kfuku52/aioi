@@ -30,8 +30,40 @@ std::vector<double> legacy_transition(const aioi::Substitution& s,double length)
     return result;
 }
 std::string shape(unsigned a,unsigned b,bool ladder) {if(b-a==1) return "g"+std::to_string(a);const auto m=ladder?b-1:(a+b)/2;return "("+shape(a,m,ladder)+","+shape(m,b,ladder)+")";}
+void check_medium_branch_sweep() {
+    auto tree=aioi::parse_newick(shape(0,500,false)+";",false);
+    for(auto id:aioi::postorder(tree)) if(id!=tree.root) tree.nodes[id].length=.07;
+    aioi::Alignment alignment;
+    alignment.sites=alignment.columns=17;
+    std::mt19937_64 random(41);
+    for(const auto& label:tree.leaf_labels()) {
+        auto& row=alignment.masks[label];
+        for(unsigned site=0;site<alignment.sites;++site) row.push_back(std::uint64_t{1}<<(random()%4));
+    }
+    const auto model=aioi::make_substitution(aioi::parse_model("GTR+R4",aioi::Datatype::dna),aioi::Datatype::dna);
+    aioi::SequenceLikelihood sequence(alignment,model,true,true);
+    aioi::SearchModel search{sequence};
+    aioi::SearchOptions options;
+    options.max_evaluations=2000;
+    options.max_rounds=1;
+    const auto result=aioi::search_joint(tree,search,options);
+    expect(result.branch_updates>10,"Medium-tree fixture did not change enough branches");
+    const auto patterns=aioi::compress_patterns(alignment);
+    const auto full=aioi::reference_sequence_log_likelihood(result.tree,patterns,model);
+    expect(std::abs(full-result.score.sequence)<1e-7,"Deferred branch rows changed the fitted likelihood");
+    // A public profile following an interrupted sweep must see the latest
+    // inside and outside partials, including the two sides of the root.
+    for(auto edge:result.tree.nodes[result.tree.root].children) {
+        const auto profile=sequence.edge_likelihood(result.tree,edge);
+        auto edit=result.tree;
+        edit.nodes[edge].length=.19;
+        expect(std::abs(profile.evaluate(.19)-aioi::reference_sequence_log_likelihood(edit,patterns,model))<1e-7,
+               "Deferred ancestors survived the end of a branch sweep");
+    }
+}
 }
 int main() {try {
+    check_medium_branch_sweep();
     aioi::TimingSession session(true);aioi::TimingScope all(aioi::TimingPhase::run);
     std::mt19937_64 rng(2026101612);
     for(const auto* name:{"JC","HKY","GTR+G4+I","GTR+R4+I"}) {
