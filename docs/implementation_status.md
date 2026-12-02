@@ -1,3 +1,8 @@
+## December 2 — retrying interrupted search calculations
+
+The SPR scorers now discard incomplete sequence and DTL cut batches after an allocation fails. The directional root cache also rolls back a queued entry if its corresponding map insertion fails. Previously a retry could read an unfinished score or leave an entry outside the cache's byte accounting. On three 10,000-tip inputs, 6,300 uninterrupted root evaluations reproduced their original score streams, retained sizes, join counts and solve counts. Both builds passed all 108 reference-enabled tests on macOS. The SPR repair passed all 84 Debug sanitizer tests. With the root-cache repair, 83 passed and the ML parameter-bounds test exceeded its 60-second limit, including on two isolated retries. Running its inference command to completion reproduced the preceding build’s fitted coefficients, objective and search counts. [Allocation failures, GCC/Linux checks and five-method verification](validation/search-cache-recovery-20261202.json)
+
+
 ## December 2 — common DTLX rescoring of empirical endpoints
 
 All ten 502-tip DNA and protein endpoints were rescored under four common reconciliation parameter sets per alphabet. The directional scorer and an uncached dense solver agreed within 1.82 × 10⁻¹² at all 40,040 root placements. Strict DTL and DTLX differed by about 0.05 joint log units on DNA. On protein, the winner depended on the common rates. [Absolute scores, comparisons with IQ-TREE starts and GeneRax, and parameter sensitivity](validation/og502-common-dtlx-20261202.md)

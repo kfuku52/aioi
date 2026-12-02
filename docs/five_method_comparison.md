@@ -1,3 +1,16 @@
+## December 2 — retrying interrupted SPR and root calculations
+
+Both recovery changes reproduced all 560 prior trees, objectives and accuracy records. Each build ran 336 fresh Aioi fits and reused 224 inventory-verified December 2 GeneRax fits. Each method completed 112 inputs from 20 families with zero missing, partial, failed or timed-out runs. The one-worker suite used a 60-second wall ceiling per fit and up to 500,000 Aioi evaluations. Both verifiers checked 1,120 RF values. Family-mean wall times below were measured on an M2 Max during concurrent validation. [Engine fingerprints, both build results and fault injections](validation/search-cache-recovery-20261202.json)
+
+| Method | Complete per build | Normalized RF | After SPR repair, s | After both repairs, s |
+| --- | ---: | ---: | ---: | ---: |
+| GeneRax DL | 112/112 | 0.1300 | 0.279 | 0.279 |
+| GeneRax DTL | 112/112 | 0.0981 | 0.305 | 0.305 |
+| Aioi DL | 112/112 | 0.1336 | 0.406 | 0.311 |
+| Aioi DTL | 112/112 | 0.1046 | 0.351 | 0.285 |
+| Aioi DTLX | 112/112 | 0.0866 | 0.908 | 0.736 |
+
+
 ## December 2 — eight-worker medium-protein SPR
 
 The executable with wider protein SPR batches reproduced all 560 previous trees, objectives and accuracy records on the one-worker default suite. Each method processed the same 112 inputs from 20 families under a 60-second ceiling, with up to 500,000 Aioi evaluations. All 1,120 independent RF comparisons matched. The 336 Aioi runs were fresh and 224 GeneRax runs reused inventory-verified December 2 macOS results. Each method had zero missing, partial, failed and timed-out rows. The table gives family-mean wall time during concurrent local validation. [Eight-core Shirokane results and execution fingerprints](validation/medium-protein-spr-workers-20261202.md)

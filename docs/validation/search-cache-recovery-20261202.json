@@ -1,0 +1,485 @@
+{
+ "purpose": "Interrupted allocation recovery in sequence SPR, undated DTL SPR, and the directional root cache. Same-output checks on uninterrupted search; no comparative speed claim.",
+ "defaults": {
+  "graftrecover": {
+   "source_archive_sha256": "4bd71486fdb62c4d12d415be2e5dc0d7241faeb634ca9fda275943c66d86b4af",
+   "engines": {
+    "aioi": "3237a5e3a1e0751bf52305659f6d4ce854472b67bcf5aa4718c3bd55a29fde6f",
+    "GeneRax": "41253862cefa911e09a4f075521f3cfc5fbc982ec79fe32307ae8c35c099b4b7"
+   },
+   "platform": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "processor": "Apple M2 Max",
+    "threads": 1,
+    "environment": {
+     "OMP_NUM_THREADS": "1",
+     "OPENBLAS_NUM_THREADS": "1",
+     "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "collector": "954f36dc56db95b711e48b3cfdbe7f60ff067843fcceb7ceb7c32ea26f0aa224"
+   },
+   "verification": {
+    "status": "verified",
+    "checks": {
+     "complete_cache_inventories": 560,
+     "exact_process_peak_rss": 560,
+     "command_contracts": 560,
+     "generax_model_rate_contract": 224,
+     "independent_RF": 1120,
+     "native_schema_budget_trace": 336,
+     "independent_family_means": 5
+    },
+    "rows": 560,
+    "datasets": 112,
+    "statuses": {
+     "success": 560
+    },
+    "reused": 224,
+    "protocol_sha256": "ec880bb2814e6ffdec6ee5371a2b059404057e6beb3b0100080a068bcf39954e"
+   },
+   "matched_previous": 560,
+   "family_means": [
+    {
+     "method": "GeneRax_DL",
+     "reused": 112,
+     "runs": 112,
+     "statuses": {
+      "success": 112
+     },
+     "unrooted_rf_normalized": 0.1299934012066365,
+     "wall_seconds": 0.2793954612294328
+    },
+    {
+     "method": "GeneRax_DTL",
+     "reused": 112,
+     "runs": 112,
+     "statuses": {
+      "success": 112
+     },
+     "unrooted_rf_normalized": 0.09807079562594269,
+     "wall_seconds": 0.30496050729707347
+    },
+    {
+     "method": "aioi_DL",
+     "reused": 0,
+     "runs": 112,
+     "statuses": {
+      "success": 112
+     },
+     "unrooted_rf_normalized": 0.1335510935143288,
+     "wall_seconds": 0.40600326618587135
+    },
+    {
+     "method": "aioi_DTL",
+     "reused": 0,
+     "runs": 112,
+     "statuses": {
+      "success": 112
+     },
+     "unrooted_rf_normalized": 0.10457720588235295,
+     "wall_seconds": 0.35140135386463955
+    },
+    {
+     "method": "aioi_DTLX",
+     "reused": 0,
+     "runs": 112,
+     "statuses": {
+      "success": 112
+     },
+     "unrooted_rf_normalized": 0.08661434766214178,
+     "wall_seconds": 0.907828162991791
+    }
+   ],
+   "execution_keys_sha256": "cd4251d9a40240b4543e92d01079e818f8e2fa3c6b57cd47cd7136b106517b1b"
+  },
+  "directionrecover": {
+   "source_archive_sha256": "67d21d35251e80b6e6e71e1992d496fc7dd3940b8f504fc997561b0218328bc1",
+   "engines": {
+    "aioi": "6479d54f1c43dc14b7764596d2a5367f99c771da15ad4bd48d1a2e7de43929ed",
+    "GeneRax": "41253862cefa911e09a4f075521f3cfc5fbc982ec79fe32307ae8c35c099b4b7"
+   },
+   "platform": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "processor": "Apple M2 Max",
+    "threads": 1,
+    "environment": {
+     "OMP_NUM_THREADS": "1",
+     "OPENBLAS_NUM_THREADS": "1",
+     "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "collector": "954f36dc56db95b711e48b3cfdbe7f60ff067843fcceb7ceb7c32ea26f0aa224"
+   },
+   "verification": {
+    "status": "verified",
+    "checks": {
+     "complete_cache_inventories": 560,
+     "exact_process_peak_rss": 560,
+     "command_contracts": 560,
+     "generax_model_rate_contract": 224,
+     "independent_RF": 1120,
+     "native_schema_budget_trace": 336,
+     "independent_family_means": 5
+    },
+    "rows": 560,
+    "datasets": 112,
+    "statuses": {
+     "success": 560
+    },
+    "reused": 224,
+    "protocol_sha256": "edc5ba0fb95943e46041fd5f32813c014873a2050a015367a30a11cdc103349f"
+   },
+   "matched_previous": 560,
+   "family_means": [
+    {
+     "method": "GeneRax_DL",
+     "reused": 112,
+     "runs": 112,
+     "statuses": {
+      "success": 112
+     },
+     "unrooted_rf_normalized": 0.1299934012066365,
+     "wall_seconds": 0.2793954612294328
+    },
+    {
+     "method": "GeneRax_DTL",
+     "reused": 112,
+     "runs": 112,
+     "statuses": {
+      "success": 112
+     },
+     "unrooted_rf_normalized": 0.09807079562594269,
+     "wall_seconds": 0.30496050729707347
+    },
+    {
+     "method": "aioi_DL",
+     "reused": 0,
+     "runs": 112,
+     "statuses": {
+      "success": 112
+     },
+     "unrooted_rf_normalized": 0.1335510935143288,
+     "wall_seconds": 0.3107317039481131
+    },
+    {
+     "method": "aioi_DTL",
+     "reused": 0,
+     "runs": 112,
+     "statuses": {
+      "success": 112
+     },
+     "unrooted_rf_normalized": 0.10457720588235295,
+     "wall_seconds": 0.2852914135917672
+    },
+    {
+     "method": "aioi_DTLX",
+     "reused": 0,
+     "runs": 112,
+     "statuses": {
+      "success": 112
+     },
+     "unrooted_rf_normalized": 0.08661434766214178,
+     "wall_seconds": 0.7361054024309851
+    }
+   ],
+   "execution_keys_sha256": "584b4c2587d47dbeb2b830d0cb1786e93300601309a9c241880a07f29c6be2d2"
+  }
+ },
+ "fault_probes": {
+  "graft_before": {
+   "result": "Retry read an unfinished graft score",
+   "log_sha256": "c912729ba2c489e84139f0d45c1b0ca45618971b4dc8c2a8f965ea047d8c11ac"
+  },
+  "graft_sequence-before": {
+   "result": "Retry read an unfinished graft score",
+   "log_sha256": "c912729ba2c489e84139f0d45c1b0ca45618971b4dc8c2a8f965ea047d8c11ac"
+  },
+  "graft_final": {
+   "result": "6 DTL and 64 sequence graft batch faults recovered exactly\n426 block/root/edge allocation faults recovered with exact scores; 426 propagated exceptions, 0 internally handled; 17 non-fault controls",
+   "log_sha256": "0d8450532bbce2080e333f5fe22f751ca7a806c2bd789f0b9ad8917529347033"
+  },
+  "graft_parallel": {
+   "result": "40 DTL and 99 sequence graft batch faults recovered exactly\n426 block/root/edge allocation faults recovered with exact scores; 426 propagated exceptions, 0 internally handled; 17 non-fault controls",
+   "log_sha256": "9f3519a4add108b8e41634ffffd6a623e4b07194e01160ec60444d241a702f8a"
+  },
+  "directional": {
+   "public_before": "Interrupted direction insertion lost a score or a retained entry",
+   "public_after": "passed",
+   "failure": {
+    "fifo_old": {
+     "actual_allocator_failures": 3,
+     "inconsistencies_detected": 3,
+     "same_and_next_verified": 0
+    },
+    "fifo_new": {
+     "actual_allocator_failures": 3,
+     "inconsistencies_detected": 0,
+     "same_and_next_verified": 3
+    },
+    "map_new": {
+     "actual_allocator_failures": 3,
+     "inconsistencies_detected": 0,
+     "same_and_next_verified": 3
+    }
+   },
+   "native_directional": "Directional root checks=31952, retained hits=1366972; scalar dense replay, repeated mappings, eta boundaries, rates/topology/tips/branches and scope release verified",
+   "existing_unit": "{\"allocations\":1350,\"recoveries\":1350}",
+   "patch_sha256": "8aa01f26f16e9f2cbd09ef377a9399fa6bac24284f68182b58cadb8d569ff68f",
+   "uninterrupted_root_scans": [
+    {
+     "co": "primary",
+     "rep": 1,
+     "sha256": "1649db216f8fd5e89aea917aeb9bb9dbbe8b5c0cd77b608ceb3a1d1b72bfee9e",
+     "n": 700,
+     "working_bytes": 71233105,
+     "joins": 8879,
+     "structured_solves": 10143
+    },
+    {
+     "co": "confirm",
+     "rep": 1,
+     "sha256": "23202a0dfd8a8aa9b709f040dda10b2239e0ee74c87b560502f9c12710468fad",
+     "n": 700,
+     "working_bytes": 71236731,
+     "joins": 8394,
+     "structured_solves": 9577
+    },
+    {
+     "co": "third",
+     "rep": 1,
+     "sha256": "f78992cce24e0d9b41d994497d2912fc19fa28f28410e4c3592f8424a901fba6",
+     "n": 700,
+     "working_bytes": 71311420,
+     "joins": 9445,
+     "structured_solves": 10804
+    },
+    {
+     "co": "primary",
+     "rep": 2,
+     "sha256": "1649db216f8fd5e89aea917aeb9bb9dbbe8b5c0cd77b608ceb3a1d1b72bfee9e",
+     "n": 700,
+     "working_bytes": 71233105,
+     "joins": 8879,
+     "structured_solves": 10143
+    },
+    {
+     "co": "confirm",
+     "rep": 2,
+     "sha256": "23202a0dfd8a8aa9b709f040dda10b2239e0ee74c87b560502f9c12710468fad",
+     "n": 700,
+     "working_bytes": 71236731,
+     "joins": 8394,
+     "structured_solves": 9577
+    },
+    {
+     "co": "third",
+     "rep": 2,
+     "sha256": "f78992cce24e0d9b41d994497d2912fc19fa28f28410e4c3592f8424a901fba6",
+     "n": 700,
+     "working_bytes": 71311420,
+     "joins": 9445,
+     "structured_solves": 10804
+    },
+    {
+     "co": "primary",
+     "rep": 3,
+     "sha256": "1649db216f8fd5e89aea917aeb9bb9dbbe8b5c0cd77b608ceb3a1d1b72bfee9e",
+     "n": 700,
+     "working_bytes": 71233105,
+     "joins": 8879,
+     "structured_solves": 10143
+    },
+    {
+     "co": "confirm",
+     "rep": 3,
+     "sha256": "23202a0dfd8a8aa9b709f040dda10b2239e0ee74c87b560502f9c12710468fad",
+     "n": 700,
+     "working_bytes": 71236731,
+     "joins": 8394,
+     "structured_solves": 9577
+    },
+    {
+     "co": "third",
+     "rep": 3,
+     "sha256": "f78992cce24e0d9b41d994497d2912fc19fa28f28410e4c3592f8424a901fba6",
+     "n": 700,
+     "working_bytes": 71311420,
+     "joins": 9445,
+     "structured_solves": 10804
+    }
+   ]
+  }
+ },
+ "build_checks": {
+  "graftrecover/ref": {
+   "tests": 108,
+   "log_sha256": "25b039a93f38f4c4315f04ac93efb47dbec011d4126318d31f9b4e6c33e8eb86"
+  },
+  "graftrecover/san": {
+   "tests": 84,
+   "log_sha256": "4246b60746df6d5c6e05b3919be9c7d666ffcce6bf51da163f1b888dcbce2fd2"
+  },
+  "directionrecover/ref": {
+   "tests": 108,
+   "log_sha256": "14b1373896e3b857f57b2b1b694432eee6ec71153948d9a36dfbfcf414311e6e"
+  },
+  "directionrecover/san": {
+   "passed": 83,
+   "total": 84,
+   "failure": "ml_bounds_contract: bundled 60 s command timed out",
+   "log_sha256": "5ee6650c803705ec24edb4ed8f9db44ad0a5bba3fd8b191fded5fc0ef84b69af",
+   "isolated_retries": [
+    {
+     "scope": "isolated unchanged Debug CTest",
+     "limit_s": 60,
+     "status": "timeout",
+     "log_sha256": "b0d57bd0e1ac7dc7d5aff1613ee8902abb03bcbfa94a36cb210fedbd6b013fbe"
+    },
+    {
+     "scope": "isolated unchanged Debug CTest",
+     "limit_s": 60,
+     "status": "timeout",
+     "log_sha256": "b0d57bd0e1ac7dc7d5aff1613ee8902abb03bcbfa94a36cb210fedbd6b013fbe"
+    }
+   ],
+   "same_command_without_wall_limit": [
+    {
+     "arm": "graftrecover",
+     "code": 0,
+     "wall": 100.420170291,
+     "cpu": 27.160508999999998,
+     "rss_bytes": 453328896,
+     "status": "success",
+     "exchangeabilities": [
+      0.00010000000000000009,
+      5001.505083451958,
+      1100.693171534805,
+      5815.845440190905,
+      10000,
+      1
+     ],
+     "score": {
+      "feasible": true,
+      "log_sequence": -509.49144659593367,
+      "log_reconciliation": -18.356556963586144,
+      "log_ascertainment_correction": 0.26114685019400313,
+      "log_parameter_prior": 0,
+      "objective_value": -527.8480035595198,
+      "objective_kind": "joint_tree_ml"
+     },
+     "search": {
+      "seed": 0,
+      "exhaustive": false,
+      "stop_reason": "no-improving-tested-move",
+      "evaluations": 101531,
+      "accepted_moves": 8,
+      "branch_updates": 5949,
+      "rounds": 27,
+      "root_search_mode": "all",
+      "root_scan": "all_edges_when_enabled",
+      "topology_moves": "spr",
+      "nni_batching_enabled": false,
+      "nni_prefit_enabled": false,
+      "spr_batching_enabled": false,
+      "spr_staging_enabled": false,
+      "spr_radius": 5,
+      "candidate_refinements": 24,
+      "root_moves": 2,
+      "spr_moves": 2,
+      "root_candidates": 7381,
+      "root_eta_profile_enabled": true,
+      "root_eta_evaluations": 1958,
+      "topology_candidates": 1644,
+      "stall_rescue_candidates": 192,
+      "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+      "local_msc_selected_extra": 0,
+      "local_msc_selection_rounds": 0,
+      "local_msc_profile_evaluations_charged": 0,
+      "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+      "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+      "parameter_warmup_round_cap": 5,
+      "final_verification_evaluations": 1,
+      "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+      "branch_trial_bounds": [
+       0,
+       10
+      ],
+      "initialized_branches": 0
+     }
+    },
+    {
+     "arm": "directionrecover",
+     "code": 0,
+     "wall": 74.111670833,
+     "cpu": 28.027043000000003,
+     "rss_bytes": 453378048,
+     "status": "success",
+     "exchangeabilities": [
+      0.00010000000000000009,
+      5001.505083451958,
+      1100.693171534805,
+      5815.845440190905,
+      10000,
+      1
+     ],
+     "score": {
+      "feasible": true,
+      "log_sequence": -509.49144659593367,
+      "log_reconciliation": -18.356556963586144,
+      "log_ascertainment_correction": 0.26114685019400313,
+      "log_parameter_prior": 0,
+      "objective_value": -527.8480035595198,
+      "objective_kind": "joint_tree_ml"
+     },
+     "search": {
+      "seed": 0,
+      "exhaustive": false,
+      "stop_reason": "no-improving-tested-move",
+      "evaluations": 101531,
+      "accepted_moves": 8,
+      "branch_updates": 5949,
+      "rounds": 27,
+      "root_search_mode": "all",
+      "root_scan": "all_edges_when_enabled",
+      "topology_moves": "spr",
+      "nni_batching_enabled": false,
+      "nni_prefit_enabled": false,
+      "spr_batching_enabled": false,
+      "spr_staging_enabled": false,
+      "spr_radius": 5,
+      "candidate_refinements": 24,
+      "root_moves": 2,
+      "spr_moves": 2,
+      "root_candidates": 7381,
+      "root_eta_profile_enabled": true,
+      "root_eta_evaluations": 1958,
+      "topology_candidates": 1644,
+      "stall_rescue_candidates": 192,
+      "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+      "local_msc_selected_extra": 0,
+      "local_msc_selection_rounds": 0,
+      "local_msc_profile_evaluations_charged": 0,
+      "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+      "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+      "parameter_warmup_round_cap": 5,
+      "final_verification_evaluations": 1,
+      "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+      "branch_trial_bounds": [
+       0,
+       10
+      ],
+      "initialized_branches": 0
+     }
+    }
+   ]
+  },
+  "directionrecover/GCC13.3-Linux-aarch64": {
+   "successful_ctests": [
+    "streaming_allocation_recovery",
+    "dtl_graft_likelihood"
+   ],
+   "direct_dtlx_failure_injections": 1352,
+   "direct_dtlx_recoveries": 1352,
+   "log_sha256": "deb46a6a2ad35320ab5b5da77b95c42197f72a340ff39a3e92d194144aa73c69"
+  }
+ }
+}
