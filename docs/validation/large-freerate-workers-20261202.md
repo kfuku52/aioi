@@ -17,7 +17,7 @@ Each cell comprises three paired repetitions. Both executables requested eight t
 
 Simulations A and B started at unrooted RF 106 and 120 from their respective known generating trees. Of 9,997 internal splits, 53 in the first starting tree and 60 in the second differed from the truth. Both used adaptive radius-four-to-unrestricted SPR, screened sequence starts, DTL and all-edge root search. The DNA and protein analyses reached their evaluation ceiling after accepting a change in the starting topology, before completing a search round or scanning every root. The Kew release 4 locus 4471 (D2HGDH) retained 10,000 single-copy species. Kew used sequence-only ML, the fixed-root setting and the pruned published tree. Its RF measures difference from that starting tree. Both simulations used 768 nucleotide sites for DNA and 256 amino-acid sites for protein. Kew had 1,416 nucleotides or 472 amino acids. At the fixed-work endpoint, both alphabets recovered 21 true splits and lost one correct starting split on simulation A. On simulation B they recovered 27 true splits and retained every correct starting split. Each final tree missed 33 of the 9,997 generating splits.
 
-| Cohort and model | Sequence log L | DTL log L | Native objective | Topology candidates | Accepted moves | Completed rounds |
+| Cohort and model | Sequence log L | DTL log L | Native objective | Topology candidates | Accepted moves | Rounds entered |
 | --- | --- | --- | --- | --- | --- | --- |
 | Simulation A, GTR+R4 | -2,720,941.5010 | -25,889.4445 | -2,746,830.9454 | 13 | 1 | 0 |
 | Simulation A, LG+R4 | -1,287,695.7270 | -25,889.4445 | -1,313,585.1715 | 8 | 1 | 0 |
@@ -37,13 +37,13 @@ Average active cores are process user plus system CPU seconds divided by process
 | Kew 4471, GTR+R4 | 748.0 → 768.3 | 1.20 → 1.27 |
 | Kew 4471, LG+R4 | 1,380.6 → 1,578.7 | 1.16 → 1.30 |
 
-All 36 outputs have the budget-exhausted status, exit 6 and one final verification. All 36 processes returned a verified partial tree. Zero failed, timed out or were missing. The wall ceilings were 1,800 s for simulation A, 3,600 s for simulation B and 7,200 s for Kew. The common comparison variable was the number of logical evaluations consumed. Those include branch-length trials that reuse cached likelihoods. The separate topology-candidate and completed-round counts show how much topology search the same budget reached. The independent archive check recomputed RF against the corresponding input tree or known truth, verified all tip sets, and compared the stored arguments, input hashes, traces, scores, model, substitution matrix and reconciliation state.
+All 36 outputs have the budget-exhausted status, exit 6 and one final verification. All 36 processes returned a verified partial tree. Zero failed, timed out or were missing. The wall ceilings were 1,800 s for simulation A, 3,600 s for simulation B and 7,200 s for Kew. The common comparison variable was the number of logical evaluations consumed. Those include branch-length trials that reuse cached likelihoods. The separate topology-candidate and entered-round counts show how much topology search the same budget reached. The independent archive check recomputed RF against the corresponding input tree or known truth, verified all tip sets, and compared the stored arguments, input hashes, traces, scores, model, substitution matrix and reconciliation state.
 
 ## What the earlier 400-second searches reached
 
 The archived four-core runs set a 400-second search-wall budget on simulation A. The full process also paid for independent verification and output. All twelve runs stopped at that time limit. Each accepted at least one topology change. The 10,000-tip tree began at RF 106.
 
-| Case | Process wall, s (median and range) | Topology candidates (range) | Root candidates | Rounds | RF to truth |
+| Case | Process wall, s (median and range) | Topology candidates (range) | Root candidates | Rounds entered | RF to truth |
 | --- | --- | --- | --- | --- | --- |
 | GTR+R4, radius 4 then full | 416.0 (415.7–416.1) | 1,609–2,501 | 19,997 | 1 | 68 |
 | GTR+R4, adaptive SPR | 420.5 (417.6–426.0) | 4,875–4,886 | 19,997 | 1 | 68 |
@@ -66,7 +66,7 @@ The selected source passed all 108 reference-enabled macOS tests, 84 sanitizer t
 
 ## Five-hour search on simulation A
 
-At 22:50 JST on December 2 the first arm of each of four paired allocations had finished, with one DNA and one protein result per implementation. Each requested eight physical cores, a five-hour search ceiling and one trillion evaluations. The four-worker and eight-worker model-fit prototypes ran the same adaptive search with SPR batching disabled. Each completed three rounds, scored 59,991 root positions and stopped at the wall limit. Independent final verification and writing the outputs took the process beyond 18,000 seconds.
+At 22:50 JST on December 2 the first arm of each of four paired allocations had finished, with one DNA and one protein result per implementation. Each requested eight physical cores, a five-hour search ceiling and one trillion evaluations. The four-worker and eight-worker model-fit prototypes ran the same adaptive search with SPR batching disabled. Each entered three rounds, completed the first two and stopped during the third at the wall limit, after 59,991 root-position evaluations. The DNA runs accepted one NNI from the partial third scan. Independent final verification and writing the outputs took the process beyond 18,000 seconds.
 
 | Model | Model-fit workers | Process wall, s | Process CPU, s | Mean active cores | Topology candidates | NNI phase, % | Native objective | RF to truth |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
