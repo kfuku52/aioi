@@ -266,7 +266,7 @@ struct SprSequenceLikelihood::Impl {
 
 template<unsigned States>
 struct SprSequenceLikelihood::Workspace final:Impl {
-    static constexpr std::size_t block=States==4?64:16,cuts_per_batch=States==4?128:16;
+    static constexpr std::size_t block=States==4?64:16;
     struct Step {NodeId parent,node,other;};
     struct Cut {
         NodeId node,anchor;
@@ -275,6 +275,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         std::vector<Step> neighborhood;
     };
     const std::size_t radius;
+    const std::size_t cuts_per_batch;
     const Tree& tree;
     const Patterns& patterns;
     const Substitution& model;
@@ -306,10 +307,11 @@ struct SprSequenceLikelihood::Workspace final:Impl {
     std::size_t current_cut=0;
 
     Workspace(const Tree& t,const Patterns& p,const Substitution& s,std::size_t maximum_radius,unsigned threads):
-        radius(maximum_radius),tree(t),patterns(p),model(s),order(postorder(t)),position(t.nodes.size()),taxon(t.nodes.size()),outside_offset(t.nodes.size()),
+        radius(maximum_radius),cuts_per_batch(States==4 || (threads>=8 && p.taxa.size()>=500 && p.taxa.size()<1000)?128:16),
+        tree(t),patterns(p),model(s),order(postorder(t)),position(t.nodes.size()),taxon(t.nodes.size()),outside_offset(t.nodes.size()),
         edge(t.nodes.size()),inside(t.nodes.size()*block),full(inside.size()),
         half(inside.size()),
-        requested_workers(std::clamp(threads,1u,States==4 && !maximum_radius && p.taxa.size()>=500 && p.taxa.size()<1000?8u:4u)) {
+        requested_workers(std::clamp(threads,1u,!maximum_radius && p.taxa.size()>=500 && p.taxa.size()<1000?8u:4u)) {
         if(s.states!=States||s.rates.size()!=4||s.weights.size()!=4)
             invalid("SPR midpoint scoring requires four rate categories");
         std::vector<std::size_t> depth(t.nodes.size());
