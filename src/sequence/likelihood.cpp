@@ -1870,7 +1870,7 @@ void SequenceLikelihood::prepare_edge_likelihood(const Tree& tree,NodeId edge,Ed
         // The branch sweep follows the entire root-to-edge path. Reuse its common
         // prefix across visits. At most one pair of numeric buffers per visited
         // depth is needed, including on highly unbalanced trees.
-        const bool by_depth=impl_->branch_matches(tree) && impl_->shared_root && s.free_rate && categories==4 && (n==4 || n==20) &&
+        const bool by_depth=impl_->branch_matches(tree) && (impl_->shared_root || impl_->beagle_subtree_scales) && s.free_rate && categories==4 && (n==4 || n==20) &&
                             count>=64 && !impl_->block_patterns && !MemoryBudget::current();
         auto slot=by_depth?NodeId{0}:tree.root;
         const auto child_slot=[&](NodeId child) {return by_depth?slot+1:child;};
