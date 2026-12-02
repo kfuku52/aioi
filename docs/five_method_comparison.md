@@ -1,3 +1,15 @@
+## December 3 — large-tree clade retention
+
+At one worker per fit, all five methods finished all 112 datasets from 20 families. Missing, failed, partial and timeout counts were zero. All 560 trees, native objectives and accuracy records matched the preceding build. The ceiling per fit was 60 wall seconds and 500,000 Aioi evaluations. The verifier checked 1,120 RF values. The 224 GeneRax results reuse December 2 inventory-verified times. All 336 Aioi fits were fresh on the shared M2 Max. [Executable fingerprints and five-method verification](validation/large-dtl-cache-20261203.json.gz)
+
+| Method | Success | Family-mean normalized RF | Family-mean wall, s |
+| --- | ---: | ---: | ---: |
+| GeneRax DL | 112/112 | 0.1300 | 0.279 |
+| GeneRax DTL | 112/112 | 0.0981 | 0.305 |
+| Aioi DL | 112/112 | 0.1336 | 0.512 |
+| Aioi DTL | 112/112 | 0.1046 | 0.462 |
+| Aioi DTLX | 112/112 | 0.0866 | 1.280 |
+
 ## December 3 — indexed DTL and DTLX caches
 
 All five methods completed all 112 inputs (20 families), with zero missing, failed, partial or timed-out rows. The indexed executable reproduced every preceding tree, native objective and accuracy record. Each fit had one worker, a 60-second wall ceiling and an Aioi ceiling of 500,000 evaluations. The 336 Aioi fits ran fresh on a shared M2 Max. The 224 GeneRax fits reused verified December 2 outputs and timings. All 1,120 RF values passed independent checks. [Executable hashes and all five methods](validation/dtlx-spr-production-20261203.json.gz)

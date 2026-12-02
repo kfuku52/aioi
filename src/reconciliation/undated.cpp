@@ -147,6 +147,14 @@ struct UndatedDtl::Impl {
         std::uint64_t token;std::size_t text_bytes;
         std::shared_ptr<const Shape> left,right;
     };
+    // Height is needed only after a large proposal has evicted its complete
+    // inside cache. Stop at eight and leave ordinary clade records untouched.
+    static unsigned bounded_height(const Shape& shape,unsigned limit) noexcept {
+        if(!shape.left || limit==0) return 0;
+        const auto left=1+bounded_height(*shape.left,limit-1);
+        if(left==limit) return limit;
+        return std::max(left,1+bounded_height(*shape.right,limit-1));
+    }
     using ShapePtr=std::shared_ptr<const Shape>;
     struct TokenHash {
         using Key=std::pair<std::uint64_t,std::uint64_t>;
@@ -165,6 +173,7 @@ struct UndatedDtl::Impl {
     mutable std::unordered_map<Pair,RawEntry,TokenHash> compact_raw;
     mutable std::list<Age> cache_lru;
     mutable bool use_lru=false;
+    mutable bool retain_large_clades=false;
     void touch_cache(Position position) const {
         if(use_lru) cache_lru.splice(cache_lru.end(),cache_lru,position);
     }
@@ -1093,6 +1102,7 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
         impl_->compact_cache.clear();impl_->compact_raw.clear();impl_->cache_stats.bytes=0;impl_->use_lru=true;
     }
     const bool lazy=impl_->optimized_solve==OptimizedSolve::tree_elimination&&large_family;
+    const bool release_children=lazy && eta==0 && impl_->n>=511 && tree.nodes.size()>=8191;
     const auto requested_limits=InsideCacheBudget::current();
     auto inside_limits=requested_limits;
     const bool cache_means=lazy && impl_->optimized && !impl_->triangular && eta>0 && impl_->n<63 &&
@@ -1107,6 +1117,9 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
     impl_->constrain_cache(inside_limits);
     const auto owner=view?view->owner_.lock():std::shared_ptr<const detail::CandidateEpoch>{};
     const bool same_producer=owner&&impl_->prepared_owner.lock()==owner;
+    const bool large_proposal=release_children && owner && !owner->roots && !impl_->root_reuse;
+    if(!large_proposal || !same_producer) impl_->retain_large_clades=false;
+    const auto previous_evictions=impl_->cache_stats.lru_evictions;
     const bool consecutive=same_producer&&(view->revision_==impl_->prepared_revision||view->revision_==impl_->prepared_revision+1);
     impl_->prepared_owner.reset();
     const bool prepared=lazy&&consecutive&&impl_->prepare_frontier(tree,view->revision_==impl_->prepared_revision?std::span<const NodeId>{}:view->changed_);
@@ -1204,6 +1217,15 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
                 term(eta/(2*(1+static_cast<unsigned>(!tree.nodes[a].leaf()))),b(b(f[d],f[c]),f[a]));
             }
             f[id]=std::make_shared<Impl::CachedInside>(Impl::CachedInside{add_term_views(std::span(terms).first(term_count)),impl_->next_token++});
+            // With no virtual joins, this parent was the final consumer of
+            // both memo slots. The LRU keeps its own owners under its budget.
+            if(release_children) {f[l].reset();f[r].reset();}
+        }
+        if(impl_->retain_large_clades) {
+            // Preserve checkpoints at alternate shallow heights and retain
+            // all deep clades whose descendants would be costly to rebuild.
+            const auto height=Impl::bounded_height(*shape,8);
+            if(height<2 || height%2) return;
         }
         // Charge the legacy canonical key's byte length to keep numerical
         // eviction cadence and cached operand provenance exactly comparable.
@@ -1213,6 +1235,10 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
         if(directional&&direction_missing) impl_->store_direction(direction_key,shape,f[id],root_limits);
     };
     if(lazy) value(value,tree.root);else for(auto id:impl_->plan_order) value(value,id);
+    // Replacing more than the entire clade cache on one proposal is a
+    // measured loss of locality. Other cursors retain their normal admission.
+    if(large_proposal && impl_->cache_stats.lru_evictions-previous_evictions>impl_->compact_cache.size())
+        impl_->retain_large_clades=true;
     score.log_unconditional=log_probability(f[tree.root]->inside);
     score.log_ascertainment_correction=impl_->ascertainment?-std::log(impl_->z):0;
     score.log_likelihood=score.log_unconditional+score.log_ascertainment_correction;

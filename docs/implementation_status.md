@@ -1,3 +1,7 @@
+## December 3 — clade retention after cache saturation on large gene trees
+
+On 10,000 gene copies from 1,000 species, retaining expensive clades after the cache turned over reduced one family’s time to identical partial endpoints from 5,426 to 277 seconds on DNA and 3,361 to 504 seconds on protein. A second family gave 110 to 119 seconds and 357 to 327 seconds. All four matched on search work, Newick, fitted parameters and component scores. None finished the first NNI round. Peak memory increased in three of four comparisons. [Wall times, memory and validation](validation/large-dtl-cache-20261203.md)
+
 ## December 3 — indexed subtree and raw-join caches
 
 On Triphyophyllum OG0000042 with GTR+R4 and DTLX, indexing cached joins by ordered subtree identifiers reduced the median complete eight-core search from 1,423.23 to 1,233.99 seconds in three paired allocations. All fitted quantities, independent profiles and search traces matched. The isolated index change was measured on DNA. [Measurements and build checks](validation/dtlx-spr-production-20261203.md)
