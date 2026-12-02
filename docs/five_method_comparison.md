@@ -1,3 +1,15 @@
+## December 2 — medium-tree memory and unrestricted DNA workers
+
+All 112 inputs per method completed within a 60-second wall ceiling and a 500,000-evaluation ceiling. On macOS arm64 under concurrent local validation, 336 Aioi runs used the selected executable. The 224 GeneRax results reuse inventory-verified December 2 timings. All 560 trees, reported objectives and accuracy records matched the preceding version. The independent verifier checked 1,120 RF values. Missing, partial, failed and timed-out counts were zero. [Selected source checks and medium-tree eight-core measurements](validation/medium-freerate-memory-20261202.md)
+
+| Method | Complete | Normalized RF | Family-mean wall seconds |
+| --- | ---: | ---: | ---: |
+| GeneRax DL | 112/112 | 0.1300 | 0.279 |
+| GeneRax DTL | 112/112 | 0.0981 | 0.305 |
+| aioi DL | 112/112 | 0.1336 | 0.269 |
+| aioi DTL | 112/112 | 0.1046 | 0.250 |
+| aioi DTLX | 112/112 | 0.0866 | 0.625 |
+
 ## December 2 — deferred branch partials and DNA SPR scoring
 
 The one-worker default search completed all 112 inputs per method at the 60-second wall and 500,000-evaluation ceilings. All 336 Aioi fits ran on the selected macOS arm64 executable during concurrent local verification. The 224 GeneRax timings reuse inventory-verified December 2 runs. All 560 trees, objectives and accuracy records matched the preceding version, and all 1,120 independent RF checks passed. Missing, partial, failed and timed-out counts were zero. [Paired times, score-stream checks and controls](validation/dna-edge-scoring-og502-20261202.md)
