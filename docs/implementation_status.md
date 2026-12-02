@@ -1,3 +1,7 @@
+## December 3 — fitting compatible NNIs before distant cuts
+
+An experimental order of topology moves improved the objective in 6/6 limited 10,000-copy searches. On held-out simulated protein A it gained 231.70 joint log units and reduced RF to the generating tree from 186 to 150. On real Kew protein the native gain of 19.12 fell to 0.001 after independent fixed-coefficient branch fitting. All 21 IQ-TREE profiles completed. Comparisons used bounded adaptive searches on a shared Mac. The six-pair follow-up includes independent 502-species inputs. [Native and independent endpoints](validation/ten-thousand-nni-first-20261203.md)
+
 ## December 3 — AVX-512 forward substitution on large species trees
 
 A guarded eight-lane forward solve reduced single-core wall time for the full 19,997-root GTR+R4/DTL report on 10,000 copies from 50.98 to 46.77 seconds and from 52.34 to 49.87 seconds with sidecars. Output and work agreed in both paired runs. It activates at dimension 1,024 with AVX-512F. [Native measurements and dimension checks](validation/large-dense-forward-20261203.md)
