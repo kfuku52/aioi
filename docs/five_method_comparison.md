@@ -1,3 +1,15 @@
+## December 2 — grouped protein DTL grafts and ordered DNA scoring
+
+On the selected executable, all 336 one-worker Aioi runs reproduced their previous rooted trees, objectives and accuracy records. All 224 GeneRax runs reused exact, inventory-verified December 2 macOS results. The 112 inputs came from 20 families. Each method had a 60-second wall ceiling and Aioi had a 500,000-evaluation ceiling. All 1,120 independent RF checks passed. Missing, partial, failed and timed-out counts were zero. Times below were recorded during concurrent local validation. [Eight-core empirical results and verification records](validation/grouped-protein-dtl-20261202.md)
+
+| Method | Complete | Normalized RF | Family-mean wall seconds |
+| --- | ---: | ---: | ---: |
+| GeneRax DL | 112/112 | 0.1300 | 0.279 |
+| GeneRax DTL | 112/112 | 0.0981 | 0.305 |
+| aioi DL | 112/112 | 0.1336 | 0.272 |
+| aioi DTL | 112/112 | 0.1046 | 0.253 |
+| aioi DTLX | 112/112 | 0.0866 | 0.637 |
+
 ## December 2 — medium-tree memory and unrestricted DNA workers
 
 All 112 inputs per method completed within a 60-second wall ceiling and a 500,000-evaluation ceiling. On macOS arm64 under concurrent local validation, 336 Aioi runs used the selected executable. The 224 GeneRax results reuse inventory-verified December 2 timings. All 560 trees, reported objectives and accuracy records matched the preceding version. The independent verifier checked 1,120 RF values. Missing, partial, failed and timed-out counts were zero. [Selected source checks and medium-tree eight-core measurements](validation/medium-freerate-memory-20261202.md)

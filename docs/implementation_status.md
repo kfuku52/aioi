@@ -1,3 +1,7 @@
+## December 2 — deterministic DNA scoring and grouped protein SPR
+
+On 502-tip GTR+R4/DTL, paired DNA site scoring and balanced unrestricted cuts reduced median time from 192.10 to 178.06 seconds with identical work and output. On 502-tip LG+R4/DTL, sharing rooted DTL values across grouped SPR attachments reduced median time from 844.87 to 497.99 seconds against 1,034.85 seconds for GeneRax. Two further 505- and 508-copy protein orthogroups improved by 1.36× and 1.27× with the same final trees and objectives. All 3,953,704 empirical attachment scores agreed with ordinary DTL within 3.64 × 10⁻¹². The grouped protein build passed 108 reference, 84 sanitizer and 75 Linux tests. [Complete matched measurements and single-move scope](validation/grouped-protein-dtl-20261202.md)
+
 ## December 2 — DNA branch profiles and SPR midpoint scoring
 
 ## December 2 — medium-tree branch and SPR memory

@@ -1,0 +1,19 @@
+# Grouped protein SPR on three Triphyophyllum orthogroups
+
+On OG0000042, commit `a8522ef8` reduced median eight-core LG+R4/DTL search time from 844.87 to 497.99 seconds. GeneRax 2.1.3 took 1,034.85 seconds on the same starting tree. Median within-allocation Aioi speedup was 1.72×. The extra workspace raised median peak RSS from 772 to 775 MiB. GeneRax's peak measurement of 174 MiB describes the largest process observed by GNU time across the MPI command. [Rotated orders, per-run resources, artifact hashes and likelihoods](grouped-protein-dtl-20261202.json)
+
+| Protein alignment | Starting topology | Matched pairs | Reference seconds | Shared DTL seconds | Median paired speedup |
+| --- | --- | ---: | ---: | ---: | ---: |
+| OG0000042, 502 copies, 24 species, 501 aa | IQ-TREE 3.1.4 optimized tree and lengths | 3 | 844.87 | 497.99 | 1.721× |
+| OG0000041, 505 copies, 2 species, 502 aa | One IQ-TREE randomized parsimony start | 2 | 2,606.86 | 1,919.84 | 1.358× |
+| OG0000040, 508 copies, 24 species, 790 aa | One IQ-TREE randomized parsimony start | 2 | 1,567.94 | 1,231.68 | 1.273× |
+
+Each allocation ran both Aioi methods sequentially on the same eight physical AMD EPYC cores. The 502-copy row used the commits immediately before and after the protein change. The two holdouts used binaries differing only in the graft scoring gate, with the larger historical workspace. The holdouts were chosen in advance by proximity to 500 copies. All searches used all roots and an adaptive SPR radius with a practical gain threshold of one. The protein graft path requires grouped SPR, zero eta and an eligible small species tree. The limiter and sequence-model details are in the [search protocol](free-rate-empirical-search-20261202.md).
+
+Every grouped pair retained the same rooted tree with branch lengths, model parameters, fitted reconciliation state and accepted objectives. The 502-copy joint log likelihood was −80196.51447579717 after 20 rounds and 4,022,445 topology proposals. Relative to GeneRax's output, independent fixed-topology profiling gave Aioi +27.1630 sequence log units, +27.3116 joint log units with a common fixed-rate DTL model and +5.9830 joint log units with GeneRax EVAL. On this family, the ordinary contender checks and subsequent refinement used 51 more evaluations and recorded two more branch updates. The 505-copy control used five more evaluations. All endpoint scores and external profiles matched their respective Aioi references in both holdouts.
+
+Across the 502-copy initial and emitted trees, two DTL rate vectors and three SPR radii, all 3,953,704 attachment scores were independently checked against ordinary rooted DTL. Maximum absolute error was 3.64 × 10⁻¹². Extending the same scoring gate to single-move protein searches changed one split and lowered the native joint likelihood by 0.00003578 in both order-reversed controls. Production keeps the single-move scoring path.
+
+The separate GTR+R4 test of commit `6e8d0b22` reduced median wall time from 192.10 to 178.06 seconds in four rotated comparisons with `e0010194`. The median paired speedup was 1.080×. All topology proposals, 5,010,096 evaluations, fitted trees, traces and scores matched. Four-site packets added less than one percent over the selected two-site implementation in this experiment. A separate three-way control measured 372.21 seconds for the earlier reference, 194.91 seconds for `e0010194` and 264.57 seconds for GeneRax.
+
+The seven registered studies in the data file contain 55 completed commands, with zero failed, missing, partial or timed-out endpoints. The default one-worker suite completed 112 inputs per method, with 560 matching trees and accuracy records. The selected sources passed 108 macOS reference tests and 75 Linux tests, and the grouped protein build also passed all 84 macOS sanitizer tests. [Five-method comparison](../five_method_comparison.md)
