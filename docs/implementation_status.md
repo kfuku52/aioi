@@ -1,3 +1,7 @@
+## December 3 — indexed subtree and raw-join caches
+
+On Triphyophyllum OG0000042 with GTR+R4 and DTLX, indexing cached joins by ordered subtree identifiers reduced the median complete eight-core search from 1,423.23 to 1,233.99 seconds in three paired allocations. All fitted quantities, independent profiles and search traces matched. The isolated index change was measured on DNA. [Measurements and build checks](validation/dtlx-spr-production-20261203.md)
+
 ## December 3 — reuse of transfer recipient means in DTLX
 
 Positive-eta reconciliation can reuse recipient means on medium gene families with 16–31 leaves in the species tree and sufficient cache capacity. In the 502-copy family, five paired eight-core runs reproduced fitted trees, all score components, complete accepted traces and independent scores. Median wall time fell by 16% on GTR+R4 and 13% on LG+R4. [Timings, memory and verification](validation/dtlx-spr-production-20261203.md)

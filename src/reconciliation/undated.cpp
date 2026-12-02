@@ -18,6 +18,7 @@
 #include <deque>
 #include <list>
 #include <tuple>
+#include <unordered_map>
 #include <limits>
 #include <numeric>
 #include <span>
@@ -147,27 +148,30 @@ struct UndatedDtl::Impl {
         std::shared_ptr<const Shape> left,right;
     };
     using ShapePtr=std::shared_ptr<const Shape>;
-    struct CompactEntry {ShapePtr shape;Value value;};
-    mutable std::map<std::pair<std::uint64_t,std::uint64_t>,CompactEntry> compact_cache;
-    mutable std::map<std::pair<std::uint64_t,std::uint64_t>,Value> compact_raw;
-    using CacheKey=std::tuple<bool,std::uint64_t,std::uint64_t>;
-    struct CacheAge {std::size_t bytes;std::list<CacheKey>::iterator position;};
-    mutable std::list<CacheKey> cache_lru;
-    mutable std::map<CacheKey,CacheAge> cache_ages;
+    struct TokenHash {
+        using Key=std::pair<std::uint64_t,std::uint64_t>;
+        std::size_t operator()(const Key& key) const noexcept {
+            const auto a=key.first*0x9e3779b97f4a7c15ULL;
+            const auto b=key.second*0xbf58476d1ce4e5b9ULL;
+            return static_cast<std::size_t>(std::rotl(a,23)^b);
+        }
+    };
+    using Pair=TokenHash::Key;
+    struct Age {Pair key;std::size_t bytes;bool raw;};
+    using Position=std::list<Age>::iterator;
+    struct CompactEntry {ShapePtr shape;Value value;Position position;};
+    struct RawEntry {Value value;Position position;};
+    mutable std::unordered_map<Pair,CompactEntry,TokenHash> compact_cache;
+    mutable std::unordered_map<Pair,RawEntry,TokenHash> compact_raw;
+    mutable std::list<Age> cache_lru;
     mutable bool use_lru=false;
-    void touch_cache(bool raw,const std::pair<std::uint64_t,std::uint64_t>& key) const {
-        if(!use_lru) return;const auto found=cache_ages.find({raw,key.first,key.second});
-        if(found!=cache_ages.end()) cache_lru.splice(cache_lru.end(),cache_lru,found->second.position);
+    void touch_cache(Position position) const {
+        if(use_lru) cache_lru.splice(cache_lru.end(),cache_lru,position);
     }
-    void remember_cache(bool raw,const std::pair<std::uint64_t,std::uint64_t>& key,std::size_t bytes) const {
-        if(!use_lru) return;const CacheKey k{raw,key.first,key.second};
-        // The numerical entry and its byte charge are already present. Keep
-        // them only if both LRU metadata allocations succeed; otherwise a
-        // later eviction could dereference an age that was never inserted.
+    void remember_cache(bool raw,const Pair& key,std::size_t bytes,Position& position) const {
+        if(!use_lru) return;
         try {
-            cache_lru.push_back(k);
-            try {cache_ages.emplace(k,CacheAge{bytes,std::prev(cache_lru.end())});}
-            catch(...) {cache_lru.pop_back();throw;}
+            position=cache_lru.insert(cache_lru.end(),Age{key,bytes,raw});
         } catch(...) {
             if(raw) compact_raw.erase(key);else compact_cache.erase(key);
             cache_stats.bytes-=bytes;
@@ -176,7 +180,7 @@ struct UndatedDtl::Impl {
     }
     // Weak interning does not retain dead candidate trees. Parent shapes own
     // child shapes, so a live cached clade cannot lose its structural identity.
-    mutable std::map<std::pair<std::uint64_t,std::uint64_t>,std::weak_ptr<const Shape>> shapes;
+    mutable std::unordered_map<std::pair<std::uint64_t,std::uint64_t>,std::weak_ptr<const Shape>,TokenHash> shapes;
     std::vector<ShapePtr> leaf_shapes;
     mutable std::uint64_t next_shape=1;
     struct Dependency {
@@ -263,10 +267,9 @@ struct UndatedDtl::Impl {
         const auto byte_limit=limits.bytes,entry_limit=limits.entries;
         if(use_lru) {
             while(!cache_lru.empty()&&(compact_cache.size()+compact_raw.size()>=entry_limit||cache_stats.bytes>byte_limit||bytes>byte_limit-cache_stats.bytes)) {
-                const auto key=cache_lru.front();const auto age=cache_ages.find(key);
-                const auto pair=std::make_pair(std::get<1>(key),std::get<2>(key));
-                if(std::get<0>(key)) compact_raw.erase(pair);else compact_cache.erase(pair);
-                cache_stats.bytes-=age->second.bytes;cache_ages.erase(age);cache_lru.pop_front();
+                const auto& age=cache_lru.front();
+                if(age.raw) compact_raw.erase(age.key);else compact_cache.erase(age.key);
+                cache_stats.bytes-=age.bytes;cache_lru.pop_front();
                 ++cache_stats.lru_evictions;
             }
             return;
@@ -850,6 +853,7 @@ std::size_t UndatedDtl::working_memory_bytes() const {
     for(const auto& edges:p.root_layout) bytes+=edges.capacity()*sizeof(NodeId);
     for(const auto* v:std::array<const std::vector<double>*,15>{&p.ps,&p.pd,&p.pt,&p.pl,&p.e,&p.e_ext,&p.certificate,&p.dense_system,&p.diagonal,&p.left,&p.right,&p.solve_next,&p.solve_means,&p.join_means_left,&p.join_means_right}) bytes+=v->capacity()*sizeof(double);
     bytes+=(p.subtree.capacity()+p.ancestors.capacity()+p.incomparable.capacity())*sizeof(long double)+p.exception_rows.capacity()*sizeof(std::size_t);
+    bytes+=(p.shapes.bucket_count()+p.compact_cache.bucket_count()+p.compact_raw.bucket_count())*sizeof(void*);
     if(p.positive_recipients) bytes+=p.positive_recipients->working_memory_bytes();
     bytes+=p.recent_means.capacity()*sizeof(Impl::MeanSlot);
     for(const auto& slot:p.recent_means) bytes+=slot.means.capacity()*sizeof(double);
@@ -1132,12 +1136,12 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
     const bool cache_constant_cherries=eta>0&&requested_limits.bytes>64*1024*1024;
     auto b=[&](const Impl::Value& u,const Impl::Value& v)->Impl::Value {
         const auto key=std::make_pair(u->token,v->token);
-        if(eta>0) {const auto found=impl_->compact_raw.find(key);if(found!=impl_->compact_raw.end()) {impl_->touch_cache(true,key);++impl_->cache_stats.raw_join_hits;timing_count(TimingCounter::dtl_raw_hits);return found->second;}}
+        if(eta>0) {const auto found=impl_->compact_raw.find(key);if(found!=impl_->compact_raw.end()) {impl_->touch_cache(found->second.position);++impl_->cache_stats.raw_join_hits;timing_count(TimingCounter::dtl_raw_hits);return found->second.value;}}
         ++score.bilinear_operations;++impl_->cache_stats.joins;timing_count(TimingCounter::dtl_joins);
         auto value=std::make_shared<Impl::CachedInside>(Impl::CachedInside{join_impl(u->inside,v->inside,impl_->triangular,cache_means?u->token:0,cache_means?v->token:0),impl_->next_token++});
         if(eta>0) {
             const auto bytes=Impl::inside_bytes(value->inside)+sizeof(key)+(impl_->use_lru?128:0);impl_->reserve_cache(bytes,inside_limits);
-            if(inside_limits.entries&&bytes<=inside_limits.bytes) {impl_->compact_raw.emplace(key,value);impl_->cache_stats.bytes+=bytes;impl_->remember_cache(true,key,bytes);}
+            if(inside_limits.entries&&bytes<=inside_limits.bytes) {auto entry=impl_->compact_raw.emplace(key,Impl::RawEntry{value,{}}).first;impl_->cache_stats.bytes+=bytes;impl_->remember_cache(true,key,bytes,entry->second.position);}
         }
         return value;
     };
@@ -1166,7 +1170,7 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
         // Prefer the existing canonical cache to preserve its numerical
         // provenance. Retained directions survive its whole-cache eviction.
         if(found!=impl_->compact_cache.end()) {
-            impl_->touch_cache(false,key);
+            impl_->touch_cache(found->second.position);
             f[id]=found->second.value;++impl_->cache_stats.subtree_hits;timing_count(TimingCounter::dtl_subtree_hits);
             if(directional&&direction_missing) impl_->store_direction(direction_key,shape,f[id],root_limits);
             return;
@@ -1205,7 +1209,7 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
         // eviction cadence and cached operand provenance exactly comparable.
         const auto bytes=Impl::inside_bytes(f[id]->inside)+shape->text_bytes+(node.leaf()?0:constant_cherry?2:eta_text_bytes)+(impl_->use_lru?128:0);
         impl_->reserve_cache(bytes,inside_limits);
-        if(inside_limits.entries&&bytes<=inside_limits.bytes) {impl_->compact_cache.emplace(key,Impl::CompactEntry{shape,f[id]});impl_->cache_stats.bytes+=bytes;impl_->remember_cache(false,key,bytes);}
+        if(inside_limits.entries&&bytes<=inside_limits.bytes) {auto entry=impl_->compact_cache.emplace(key,Impl::CompactEntry{shape,f[id],{}}).first;impl_->cache_stats.bytes+=bytes;impl_->remember_cache(false,key,bytes,entry->second.position);}
         if(directional&&direction_missing) impl_->store_direction(direction_key,shape,f[id],root_limits);
     };
     if(lazy) value(value,tree.root);else for(auto id:impl_->plan_order) value(value,id);

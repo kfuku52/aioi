@@ -1,3 +1,15 @@
+## December 3 — indexed DTL and DTLX caches
+
+All five methods completed all 112 inputs (20 families), with zero missing, failed, partial or timed-out rows. The indexed executable reproduced every preceding tree, native objective and accuracy record. Each fit had one worker, a 60-second wall ceiling and an Aioi ceiling of 500,000 evaluations. The 336 Aioi fits ran fresh on a shared M2 Max. The 224 GeneRax fits reused verified December 2 outputs and timings. All 1,120 RF values passed independent checks. [Executable hashes and all five methods](validation/dtlx-spr-production-20261203.json.gz)
+
+| Method | Success | Family-mean normalized RF | Family-mean wall, s |
+| --- | ---: | ---: | ---: |
+| GeneRax DL | 112/112 | 0.1300 | 0.279 |
+| GeneRax DTL | 112/112 | 0.0981 | 0.305 |
+| Aioi DL | 112/112 | 0.1336 | 0.524 |
+| Aioi DTL | 112/112 | 0.1046 | 0.438 |
+| Aioi DTLX | 112/112 | 0.0866 | 1.203 |
+
 ## December 3 — recipient means in positive-eta DTLX
 
 The integrated executable completed 112/112 datasets from 20 families for each of the five methods, with zero missing, failed, partial or timed-out rows. All 560 trees, objectives and accuracy records matched the previous build. The protocol used one worker per fit, a 60-second wall ceiling and at most 500,000 Aioi evaluations. The verifier checked 1,120 RF values. GeneRax reused 224 inventory-verified December 2 results. The 336 Aioi fits ran on a shared M2 Max. [Per-method results and executable fingerprints](validation/dtlx-spr-production-20261203.json.gz)
