@@ -81,7 +81,7 @@ All searches began from the same supplied tree (unrooted RF 106 to the generatin
 
 The independently refitted generating topology also scored higher than all available five-hour trees under the common joint protocol by GTR+R4 958.989, LG+R4 573.155 log units.
 
-As of 2026-12-03 03:41 JST, 10 of 36 registered search arms have verified result archives. The common scoring check has complete dual profiles and all roots for 16/64 registered method/checkpoint combinations. Search measures and independent scoring have separate ceilings. Two original GeneRax jobs exceeded their 32 GiB job memory limit before emitting a tree. Their scheduler-accounted walls were 439.1 s (DNA) and 441.7 s (protein), with aggregate peak virtual memory of 39.024 and 43.961 GiB and peak RSS of 36.384 and 41.316 GiB. Both had eight MPI ranks. A separate resource retry uses the same seed, start, settings, eight cores and six-hour ceiling, with 32 GiB per slot (256 GiB total). The original four 400-second external checkpoints contained no tree file. [Shirokane per-slot memory documentation](https://gc.hgc.jp/uge/uge-def-slot/)
+As of 2026-12-03 05:02 JST, 10 of 36 registered search arms have verified result archives. The common scoring check has complete dual profiles and all roots for 16/64 registered method/checkpoint combinations. Search measures and independent scoring have separate ceilings. Two original GeneRax jobs exceeded their 32 GiB job memory limit before emitting a tree. Their scheduler-accounted walls were 439.1 s (DNA) and 441.7 s (protein), with aggregate peak virtual memory of 39.024 and 43.961 GiB and peak RSS of 36.384 and 41.316 GiB. Both had eight MPI ranks. A separate resource retry uses the same seed, start, settings, eight cores and six-hour ceiling, with 32 GiB per slot (256 GiB total). The original four 400-second external checkpoints contained no tree file. [Shirokane per-slot memory documentation](https://gc.hgc.jp/uge/uge-def-slot/)
 
 The first two IQ-TREE processes stalled on one CPU during startup. No alignment was opened and the original 400-second captures contained zero trees. A four-tip fixed-tree diagnosis reproduced the stall with the official Linux binary. Only disabling the optional OpenMP tools interface, with `OMP_TOOL=disabled`, reached the alignment and finished, at log likelihood −41.4361. The two original processes received SIGTERM after their job, UID, executable, arguments, working directory and lack of checkpoint were verified. The corrected search and all pending IQ-TREE scoring use the same official executable. [IQ-TREE 3.1.4 startup issue](https://github.com/iqtree/iqtree3/issues/221)
 
@@ -149,7 +149,7 @@ In the initial common starting-tree run for each alphabet, Shirokane's DendroPy 
 | LG+R4 | 400 s, external | GeneRax 2.1.3 | 2 | — | — | — | — | Original GeneRax allocation ended at scheduler memory limit before a usable native checkpoint; follow the separately registered 256 GiB attempt. |
 | LG+R4 | 400 s, external | IQ-TREE 3.1.4 | 4 | — | — | — | — | No validated tree at milestone |
 | LG+R4 | Five-hour external | GeneRax 2.1.3 | 2 | — | — | — | — | Original GeneRax allocation ended at scheduler memory limit before a usable native checkpoint; follow the separately registered 256 GiB attempt. |
-| LG+R4 | Five-hour external | IQ-TREE 3.1.4 | 4 | — | — | — | — | pending |
+| LG+R4 | Five-hour external | IQ-TREE 3.1.4 | 4 | — | — | — | — | No validated tree at milestone |
 | LG+R4 | External six-hour, 256 GiB retry | GeneRax 2.1.3 | 2 | — | — | — | — | pending |
 | LG+R4 | 400 s, 256 GiB retry | GeneRax 2.1.3 | 2 | — | — | — | — | pending |
 | LG+R4 | Five-hour external, 256 GiB retry | GeneRax 2.1.3 | 2 | — | — | — | — | pending |
@@ -181,7 +181,7 @@ In the initial common starting-tree run for each alphabet, Shirokane's DendroPy 
 | GTR+R4 | 400 s, external | GeneRax 2.1.3 | 1 | — | — | — | — | Original GeneRax allocation ended at scheduler memory limit before a usable native checkpoint; follow the separately registered 256 GiB attempt. |
 | GTR+R4 | 400 s, external | IQ-TREE 3.1.4 | 3 | — | — | — | — | No validated tree at milestone |
 | GTR+R4 | Five-hour external | GeneRax 2.1.3 | 1 | — | — | — | — | Original GeneRax allocation ended at scheduler memory limit before a usable native checkpoint; follow the separately registered 256 GiB attempt. |
-| GTR+R4 | Five-hour external | IQ-TREE 3.1.4 | 3 | — | — | — | — | pending |
+| GTR+R4 | Five-hour external | IQ-TREE 3.1.4 | 3 | — | — | — | — | No validated tree at milestone |
 | GTR+R4 | External six-hour, 256 GiB retry | GeneRax 2.1.3 | 1 | — | — | — | — | pending |
 | GTR+R4 | 400 s, 256 GiB retry | GeneRax 2.1.3 | 1 | — | — | — | — | pending |
 | GTR+R4 | Five-hour external, 256 GiB retry | GeneRax 2.1.3 | 1 | — | — | — | — | pending |
@@ -219,9 +219,9 @@ The Kew D2HGDH set uses 502 species selected by hashed label from the 10,000-spe
 | GTR+R4 | Aioi protein SPR build | 3/3 | 3,465.7 | -154,361.601 | -154,388.467 | 246 |
 | GTR+R4 | Aioi experimental matrix build | 3/3 | 3,461.1 | -154,361.601 | -154,388.751 | 246 |
 | GTR+R4 | IQ-TREE 3.1.4 | 3/3 | 342.5 | -154,122.986 | -154,145.852 | 316 |
-| LG+R4 | Aioi protein SPR build | 0/3 | — | — | — | — |
-| LG+R4 | Aioi experimental matrix build | 0/3 | — | — | — | — |
-| LG+R4 | IQ-TREE 3.1.4 | 0/3 | — | — | — | — |
+| LG+R4 | Aioi protein SPR build | 3/3 | 7,200.2 | -58,458.627 | -58,458.884 | 352 |
+| LG+R4 | Aioi experimental matrix build | 3/3 | 7,200.2 | -58,458.627 | -58,458.916 | 352 |
+| LG+R4 | IQ-TREE 3.1.4 | 3/3 | 1,592.4 | -58,288.370 | -58,288.546 | 460 |
 
 ## Timed phases on the 10,000-species Kew protein alignment
 
@@ -258,3 +258,5 @@ In an additional fixed-tree check of each five-hour fit, IQ-TREE 3.1.4 fixed eve
 Scheduler affinity masks were mapped to the socket and physical core identifiers from Linux on all 8 nodes represented in the initial 18 product pairs, four paired five-hour allocations and six Kew 502-tip allocations. Every one of these 28 allocations used eight distinct physical cores.
 
 On the first three closed Kew 502-tip DNA Aioi runs, the primary search consumed 6,120,771 evaluations in 67 rounds. Starting-point screening and its subsequent probe used 10,000 evaluations each. A full search from the distinct additional start consumed 5,436,021 evaluations in 66 rounds, or 46.96% of total evaluations. It did not improve the primary tree. Each run stopped naturally at the small continuous-gain criterion.
+
+On the Kew 502-tip LG+R4 alignment (472 amino-acid sites), all six Aioi runs reached the 7,200 s ceiling on the same tree, with native log likelihood −58,458.626919. The three IQ-TREE 3.1.4 searches stopped naturally after 1,040.65, 1,592.36 and 2,746.92 s. Reoptimizing the two starting length profiles on every fixed topology gave IQ-TREE an advantage of 164.123–170.388 log units, with RF distances 236 or 260 to the Aioi tree. Aioi used 1.042–1.045 active cores on average and IQ-TREE used 7.949–7.959. The paired Aioi/IQ-TREE wall ratios were 2.62–6.92 and the process CPU ratios were 0.343–0.909. The evidence contains all 18 native runs, 36 refits, allocation order, complete native-fit parameters, artifact SHA-256 and 45 pairwise RF distances per alphabet.
