@@ -248,7 +248,15 @@ struct UndatedDtl::Impl {
             auto it=directions.find(direction_fifo.front());direction_fifo.pop_front();direction_bytes-=it->second.bytes;directions.erase(it);
             ++cache_stats.directional_evictions;timing_count(TimingCounter::dtl_directional_evictions);
         }
-        directions.emplace(key,DirectionEntry{shape,value,bytes});direction_fifo.push_back(key);direction_bytes+=bytes;
+        // Both indices must own the direction before charging its bytes.
+        direction_fifo.push_back(key);
+        try {
+            directions.emplace(key,DirectionEntry{shape,value,bytes});
+        } catch(...) {
+            direction_fifo.pop_back();
+            throw;
+        }
+        direction_bytes+=bytes;
         ++cache_stats.directional_stores;cache_stats.directional_peak_bytes=std::max(cache_stats.directional_peak_bytes,direction_bytes);
     }
     void reserve_cache(std::size_t bytes,InsideCacheLimits limits) const {
