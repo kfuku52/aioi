@@ -25,7 +25,24 @@ For each endpoint, the protocol evaluates the Aioi sequence state, evaluates its
 |---|---:|---:|
 | Kew DNA | -1522012.7503 / -1521927.7064 | +85.0439 |
 | C DNA | -2885486.1810 / -2884896.6076 | +589.5734 |
+| B DNA | -2791949.4306 / -2791536.7910 | +412.6396 |
 | Kew AA | -579409.6512 / -579409.6502 | +0.0010 |
 | A AA | -1285298.9076 / -1285090.7941 | +208.1135 |
+| A DNA | -2716002.7687 / -2715604.6266 | +398.1421 |
 
 The table includes pairs with the same alignment, coefficient fingerprint and donor tree. A joint likelihood can also improve through its reconciliation component. The follow-up suite registers both remaining simulated protein panels and four independent Kew 502-species searches from published and IQ-TREE starting trees. Its completed endpoints, where available, are recorded separately in the archive. [Previous distant-cut experiments](ten-thousand-distant-cuts-20261203.md)
+
+## Two-core held-out searches
+
+Each case ran the two programs in sequence on the same two physical Shirokane cores, with the same per-case limits. Sequence-only Kew runs used either the published tree or an IQ-TREE starting tree. For Kew, RF measures displacement from the published starting topology. In the simulated families RF measures the distance to the generating genealogy.
+
+| Input / start | Original / NNI-first elapsed s | Change in native objective | Original / NNI-first RF | Stop |
+|---|---:|---:|---:|---|
+| Kew502 DNA / dna-donor.nwk | 277.93 / 227.50 | -0.0313 | 328 / 324 | two-small-unrestricted-spr-rounds |
+| Kew502 AA / aa-donor.nwk | 386.46 / 400.40 | +0.0104 | 474 / 474 | two-small-unrestricted-spr-rounds |
+| B AA / gene.nwk | 574.66 / 534.71 | +404.2608 | 230 / 0 | max-evaluations |
+| C AA / gene.nwk | 643.81 / 595.49 | +404.9733 | 212 / 180 | max-evaluations |
+| Kew502 DNA / gene.nwk | 234.85 / 291.41 | +1.7379 | 286 / 282 | two-small-unrestricted-spr-rounds |
+| Kew502 AA / gene.nwk | — | — | — | 1/2 completed archives |
+
+11/12 held-out process archives verified. The two added simulations extend the comparison to previously untested LG+R4/DTL alignments. The Kew cases illustrate the dependence on starting tree and locus. A positive change is an improvement in the native objective.

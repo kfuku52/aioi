@@ -22,3 +22,14 @@ With two allocated cores and the ordered dense verifier in both arms, DNA took 3
 ## Correctness and scope
 
 Regression checks include DL and dense fallback, positive transfer under several rate regimes, ascertainment, alternative origins, multiple worker counts, interrupted blocks, short remaining budgets and stream cursor recovery across the 8,192-candidate boundary. The 111 release/reference tests, 87 sanitizer tests and 78 GCC tests passed. All 560 common method fits reproduced the previous scientific outputs and 1,120 independent RF checks completed. [Five-method comparison](../five_method_comparison.md)
+
+## Ordinary search policy follow-up
+
+The additional default-policy jobs used the same limit of 1.1 million evaluations on eight allocated physical cores. The executable chose its normal worker count.
+
+| Case | Old / new wall seconds | State |
+|---|---:|---|
+| A DNA | 352.36 / 354.92 | Same fitted state and work at the cap |
+| C protein | — | 1/2 archived |
+
+The complete A DNA default-policy pair showed no wall-time gain. The earlier four positive eight-core pairs used the explicitly selected adaptive SPR policy.

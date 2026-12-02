@@ -1,3 +1,9 @@
+## December 3 — Matched real 502-copy DTL searches and additional topology controls
+
+On Triphyophyllum OG0000042 (502 gene copies, 24 species, 1,503 nucleotides), Aioi's joint GTR+R4/DTL search with the adaptive stopping policy took 174.93 and 188.59 seconds on two eight-core Shirokane allocations. GeneRax took 195.37 and 282.24 seconds on those same allocations. All four programs reached their native stopping rule. After independent sequence profiling and common DTL rescoring, the Aioi topology scored 9.16 log units higher in both comparisons. [Direct matched comparison and protein inventory](validation/integrated-og502-dtl-20261203.md)
+
+On independent 10,000-copy protein simulations, prioritizing compatible NNIs improved the capped objective by 404.26 and 404.97 units. RF distances to the generating genealogies fell from 230 to 0 and from 212 to 180. In the 502-copy Kew holdouts, effects depend on the starting tree. [Complete and outstanding paired searches](validation/ten-thousand-nni-first-20261203.md) [Direct Kew comparison with IQ-TREE](validation/kew502-eight-core-direct-20261203.md)
+
 ## December 3 — Two-tile backward substitution on EPYC Genoa
 
 Ten-thousand-copy all-root wall time fell 5.9–13.3% in four same-allocation EPYC comparisons. Restricting the kernel to AMD family 25, model 17 kept the existing Xeon path. Three Xeon timings differed by at most 1.4% and one was 14.0% slower. All scientific outputs and work counters matched. [Native comparisons, output checks and scope](validation/hardware-specific-dense-backward-20261203.md)
