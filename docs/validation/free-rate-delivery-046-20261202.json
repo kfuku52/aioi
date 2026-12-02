@@ -1,0 +1,206 @@
+{
+  "version": "0.1.46-dev",
+  "base": "aecc384a1f2cf81de645ccd082ed38621ca45337",
+  "source": "2fe5b2a19ab021c3fb130a535bd42b6565ba4ea8",
+  "prior_sprint": "7469ff7e",
+  "original_bundle_files": 21,
+  "fifo_replacement_repeat": 30,
+  "prior_scientific_matches": {
+    "status": 560,
+    "tree_sha256": 560,
+    "metrics": 560,
+    "eta": 560,
+    "objective": 560
+  },
+  "five_audit": {
+    "status": "verified",
+    "checks": {
+      "complete_cache_inventories": 560,
+      "exact_process_peak_rss": 560,
+      "command_contracts": 560,
+      "generax_model_rate_contract": 224,
+      "independent_RF": 1120,
+      "native_schema_budget_trace": 336,
+      "independent_family_means": 5
+    },
+    "rows": 560,
+    "datasets": 112,
+    "statuses": {
+      "success": 560
+    },
+    "reused": 0,
+    "protocol_sha256": "b23b5f0b98d987e90fccd3b732952e5e38621c83818257357c7629d774119607"
+  },
+  "methods": [
+    {
+      "method": "GeneRax_DL",
+      "runs": 112,
+      "statuses": {
+        "success": 112
+      },
+      "reused": 0,
+      "imported": 0,
+      "eligible": 112,
+      "common_pairs": 112,
+      "complete_pairs": 112,
+      "unrooted_rf_normalized": 0.1299934012066365,
+      "quartet_error": 0.06276176244635998,
+      "root_correct": 0.51875,
+      "wall_seconds": 0.2793954612294328,
+      "process_peak_rss_bytes": 11819520,
+      "eta_absolute_error": null,
+      "complete_only_rf": 0.1299934012066365
+    },
+    {
+      "method": "GeneRax_DTL",
+      "runs": 112,
+      "statuses": {
+        "success": 112
+      },
+      "reused": 0,
+      "imported": 0,
+      "eligible": 112,
+      "common_pairs": 112,
+      "complete_pairs": 112,
+      "unrooted_rf_normalized": 0.09807079562594269,
+      "quartet_error": 0.0466387189307081,
+      "root_correct": 0.525,
+      "wall_seconds": 0.30496050729707347,
+      "process_peak_rss_bytes": 11872153.6,
+      "eta_absolute_error": null,
+      "complete_only_rf": 0.09807079562594269
+    },
+    {
+      "method": "aioi_DL",
+      "runs": 112,
+      "statuses": {
+        "success": 112
+      },
+      "reused": 0,
+      "imported": 0,
+      "eligible": 112,
+      "common_pairs": 112,
+      "complete_pairs": 112,
+      "unrooted_rf_normalized": 0.1335510935143288,
+      "quartet_error": 0.06667175091420448,
+      "root_correct": 0.51875,
+      "wall_seconds": 0.3802648179291282,
+      "process_peak_rss_bytes": 7139123.2,
+      "eta_absolute_error": null,
+      "complete_only_rf": 0.1335510935143288
+    },
+    {
+      "method": "aioi_DTL",
+      "runs": 112,
+      "statuses": {
+        "success": 112
+      },
+      "reused": 0,
+      "imported": 0,
+      "eligible": 112,
+      "common_pairs": 112,
+      "complete_pairs": 112,
+      "unrooted_rf_normalized": 0.10457720588235295,
+      "quartet_error": 0.050984578609385114,
+      "root_correct": 0.525,
+      "wall_seconds": 0.35250115026283313,
+      "process_peak_rss_bytes": 7198617.6,
+      "eta_absolute_error": null,
+      "complete_only_rf": 0.10457720588235295
+    },
+    {
+      "method": "aioi_DTLX",
+      "runs": 112,
+      "statuses": {
+        "success": 112
+      },
+      "reused": 0,
+      "imported": 0,
+      "eligible": 112,
+      "common_pairs": 112,
+      "complete_pairs": 112,
+      "unrooted_rf_normalized": 0.08661434766214178,
+      "quartet_error": 0.042575181955986904,
+      "root_correct": 0.51875,
+      "wall_seconds": 0.9202703229995677,
+      "process_peak_rss_bytes": 9192140.8,
+      "eta_absolute_error": 0.17163938692500283,
+      "complete_only_rf": 0.08661434766214178
+    }
+  ],
+  "platform": "macOS arm64, concurrent delivery builds and tests, 60 seconds and 500,000 evaluations per fit, one inference worker each",
+  "release": {
+    "source_sha256": "904f3c2369d607225a4ab2db777d781af6c1dd6510f5159de236d275adf41b82",
+    "driver_sha256": "98a03598eedf80e0e3f0896eea65dad1b3c5d40fb4fff426757b63495211676b",
+    "binary_sha256": "550b62b23fb348e2240608324307f523d8d4a2e745189126371786fe7b48c338",
+    "commands": [
+      {
+        "name": "configure",
+        "exit": 0,
+        "log_sha256": "f30bfa76dc0861fcb67c425fe06599123446aa08a11f2ebb3d85b8ab1eb9baad"
+      },
+      {
+        "name": "build",
+        "exit": 0,
+        "log_sha256": "ad390fe4670726f7b6010c8b5434521a3cf91c29e3a1c12727419a4a9fdc2269"
+      },
+      {
+        "name": "native-tests",
+        "exit": 0,
+        "log_sha256": "596c01df30bbbc5cd4361df0b8b438eebd8e94513bfc713a369f67883a5c6f10"
+      },
+      {
+        "name": "install",
+        "exit": 0,
+        "log_sha256": "d77020dd451b18cc8e33d1e874671226bd1af71b6050b5d80756f7862ab44e93"
+      },
+      {
+        "name": "installed-version-contract",
+        "exit": 0,
+        "log_sha256": "6ebabf6b01ff895d36d9b9b9f948f9c4de3505a833af6b103e25f5d43a646720"
+      },
+      {
+        "name": "reference-configure",
+        "exit": 0,
+        "log_sha256": "9aa39c41c98e832149298e8a0db034df278797c9e9dd59919743a02d9cd3c5e9"
+      },
+      {
+        "name": "reference-build",
+        "exit": 0,
+        "log_sha256": "683c42adad776642a6327e5dbe46ab356b75a69d524ba4ea91e54ef8ba7db5c3"
+      },
+      {
+        "name": "reference-tests",
+        "exit": 0,
+        "log_sha256": "8cf23f0652c4fda5938e27e70e08ac9252daa6e892bdc2036d2d2604af16385a"
+      },
+      {
+        "name": "five-standing",
+        "exit": 0,
+        "log_sha256": "e791040dc1c0eb2049178e88cc5c654e6970ab010ec60326233143f09e8aadcf"
+      }
+    ]
+  },
+  "safety": {
+    "source_sha256": "904f3c2369d607225a4ab2db777d781af6c1dd6510f5159de236d275adf41b82",
+    "driver_sha256": "98a03598eedf80e0e3f0896eea65dad1b3c5d40fb4fff426757b63495211676b",
+    "binary_sha256": "48adae6d4ec9ca5415ab17d3ccb828cf56396cd55f442e9d0c91b40e8caf5520",
+    "commands": [
+      {
+        "name": "configure",
+        "exit": 0,
+        "log_sha256": "acc488d6ecde453cd8b1952ab99f1cdc39b5bcb0a1d8c679d4ad28599172914e"
+      },
+      {
+        "name": "build",
+        "exit": 0,
+        "log_sha256": "cc95f7a0b8ba13f8a11b38d4ed5170acf12a623d6ce044abec45afc827249359"
+      },
+      {
+        "name": "native-tests",
+        "exit": 0,
+        "log_sha256": "6b01254d0a0b3968e7d6d3cf5f358f9fcc34895a6223307a88cb51a1ce36c6e3"
+      }
+    ]
+  }
+}

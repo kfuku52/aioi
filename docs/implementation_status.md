@@ -1,3 +1,7 @@
+## December 2 — 0.1.46-dev FreeRate search delivery
+
+Merged the FreeRate improvements with 0.1.45 input provenance and output transaction handling. The FIFO replacement regression now synchronizes at the quality input after parsing the mapping and passed 30 consecutive optimized runs. Release passed 83 native and 107 reference-enabled tests, the installed version check, and all 83 sanitizer tests. All 21 original bundle hashes matched. All 560 fresh default-method fits reproduced the preceding FreeRate trees, scores and RF metrics. [Delivery evidence](validation/free-rate-delivery-046-20261202.json)
+
 ## December 2 — matched eight-core empirical DTL searches
 
 On OG0000042 (502 gene copies across 24 species), Aioi and GeneRax 2.1.3 began from the same optimized IQ-TREE 3.1.4 tree for each alphabet. With eight physical cores, individual SPR on GTR+R4 took 12.11 min against 3.21 min for GeneRax. Its independently refitted sequence / fixed-DTL joint / GeneRax-EVAL joint score gains were −3.76 / +30.33 / +31.48 against −10.15 / +21.17 / +30.53. Grouped SPR on LG+R4 took 16.81 min against 15.27 min for GeneRax and scored +36.19 / +94.25 / +86.32 against +9.03 / +66.94 / +80.34. The Aioi settings use adaptive SPR and an explicit stopping tolerance. The standing five-method comparison uses the defaults. [One-, four- and eight-core results, matched-clock controls and holdouts](validation/free-rate-empirical-search-20261202.md)
