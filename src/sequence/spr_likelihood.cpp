@@ -555,7 +555,15 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         if(!cuts.empty()&&cuts[current_cut].node==cut) return cuts[current_cut].scores[target];
         auto where=std::find_if(cuts.begin(),cuts.end(),[cut](const auto& c){return c.node==cut;});
         if(where==cuts.end()) {
-            if(!fill(cut,remaining)) {cuts.clear();return std::nullopt;}
+            try {
+                if(!fill(cut,remaining)) {cuts.clear();return std::nullopt;}
+            } catch(...) {
+                // An interrupted placement may have redirected worker pointers
+                // or left cuts with only part of their site sum.
+                cuts.clear();
+                workers.clear();
+                throw;
+            }
             where=cuts.begin();
         }
         current_cut=static_cast<std::size_t>(where-cuts.begin());

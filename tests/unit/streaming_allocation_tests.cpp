@@ -1,3 +1,8 @@
+#include "aioi/detail/spr_likelihood.hpp"
+#include "aioi/detail/dtl_graft.hpp"
+#include "aioi/search.hpp"
+#include <cmath>
+#include <limits>
 #include "aioi/likelihood.hpp"
 #include "aioi/error.hpp"
 #include <atomic>
@@ -17,7 +22,66 @@ void operator delete(void* p) noexcept {std::free(p);}
 void operator delete[](void* p) noexcept {std::free(p);}
 void operator delete(void* p,std::size_t) noexcept {std::free(p);}
 void operator delete[](void* p,std::size_t) noexcept {std::free(p);}
+namespace {
+template<class Make, class Evaluate>
+long retry_graft_batch(Make make, Evaluate evaluate, aioi::SprMove first, aioi::SprMove next) {
+    constexpr std::size_t unlimited=std::numeric_limits<std::size_t>::max();
+    auto reference=make();
+    const double first_score=evaluate(reference,first,1);
+    const long before=allocations.load();
+    const double next_score=evaluate(reference,next,unlimited);
+    const long count=allocations.load()-before;
+    if(count==0 || !std::isfinite(first_score) || !std::isfinite(next_score))
+        throw std::runtime_error("Expected a finite graft and an allocated second batch");
+    for(long failure=0;failure<count;++failure) {
+        auto scorer=make();
+        if(evaluate(scorer,first,1)!=first_score) throw std::runtime_error("Different starting graft");
+        fail_after=failure;
+        bool caught=false;
+        try {evaluate(scorer,next,unlimited);} catch(const std::bad_alloc&) {caught=true;}
+        fail_after=-1;
+        if(!caught) throw std::runtime_error("Graft allocation fault was missed");
+        if(evaluate(scorer,next,unlimited)!=next_score || evaluate(scorer,first,1)!=first_score)
+            throw std::runtime_error("Retry read an unfinished graft score");
+    }
+    return count;
+}
+void graft_recovery() {
+    const auto tree=aioi::parse_newick("(((a:.1,b:.3):.2,c:.4):.2,((d:.2,e:.3):.1,f:.2):.3);",false);
+    aioi::SprCandidates candidates(tree,0);
+    if(!candidates.next()) throw std::runtime_error("Missing first SPR graft");
+    const auto first=candidates.move();
+    auto next=first;
+    while(candidates.next()) {
+        next=candidates.move();
+        if(next.pruned!=first.pruned) break;
+    }
+    if(next.pruned==first.pruned) throw std::runtime_error("Missing second SPR cut");
+    const auto species=aioi::parse_newick("((A,B),C);",true);
+    aioi::QualityResult quality;
+    for(const auto& label:species.leaf_labels()) quality.species[label].detection=.8;
+    const std::map<std::string,std::string> mapping{{"a","A"},{"b","B"},{"c","A"},{"d","C"},{"e","B"},{"f","C"}};
+    aioi::UndatedDtl model(species,quality,mapping,{.09,.07,.13});
+    const auto dtl_faults=retry_graft_batch([&] {
+            auto scorer=aioi::detail::DtlGraftLikelihood::make(model,tree,1);
+            if(!scorer) throw std::runtime_error("Missing DTL graft workspace");
+            return scorer;
+        },
+        [](auto& scorer,aioi::SprMove move,std::size_t remaining) {
+            return scorer->score(move.pruned,move.target,remaining).value().log_likelihood;
+        },first,next);
+    const auto alignment=aioi::parse_fasta(">a\nACGT\n>b\nGCGT\n>c\nACAT\n>d\nCAAT\n>e\nACGA\n>f\nGTGC\n","dna");
+    const auto patterns=aioi::compress_patterns(alignment);
+    const auto substitution=aioi::make_substitution(aioi::parse_model("GTR+R4",aioi::Datatype::dna),aioi::Datatype::dna);
+    const auto sequence_faults=retry_graft_batch([&] {return aioi::detail::SprSequenceLikelihood(tree,patterns,substitution,0,1);},
+        [](auto& scorer,aioi::SprMove move,std::size_t remaining) {
+            return scorer.score(move.pruned,move.target,remaining).value();
+        },first,next);
+    std::cout<<dtl_faults<<" DTL and "<<sequence_faults<<" sequence graft batch faults recovered exactly\n";
+}
+}
 int main() {try {
+    graft_recovery();
     const auto tree=aioi::parse_newick("((a:.1,b:.2):.3,(c:.4,d:.5):.6);",false);
     aioi::Alignment alignment;alignment.datatype=aioi::Datatype::aa;alignment.sites=9;
     std::size_t taxon=0;

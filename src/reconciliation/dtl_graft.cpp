@@ -230,20 +230,23 @@ std::optional<ReconciliationScore> DtlGraftLikelihood::score(NodeId cut, NodeId 
         if (found == cuts_.end())
             throw std::logic_error("Ineligible DTL cut");
         first_cut_ = static_cast<std::size_t>(found - cuts_.begin());
-        ready_ = std::min({std::size_t(workers_), cuts_.size() - first_cut_,
+        ready_ = 0;
+        const auto count = std::min({std::size_t(workers_), cuts_.size() - first_cut_,
                            std::max(std::size_t(1), remaining / tree_.nodes.size())});
-        timing_count(TimingCounter::dtl_graft_cuts, ready_);
+        timing_count(TimingCounter::dtl_graft_cuts, count);
         if (auto* session = TimingSession::current())
-            session->note_concurrency(static_cast<unsigned>(ready_));
-        scores_.resize(ready_);
+            session->note_concurrency(static_cast<unsigned>(count));
+        scores_.resize(count);
         std::vector<std::future<std::vector<double>>> tasks;
-        for (std::size_t i = 1; i < ready_; ++i) {
+        for (std::size_t i = 1; i < count; ++i) {
             tasks.push_back(
                 std::async(std::launch::async, [this, i] { return score_cut(cuts_[first_cut_ + i]); }));
         }
         scores_[0] = score_cut(cut);
-        for (std::size_t i = 1; i < ready_; ++i)
+        for (std::size_t i = 1; i < count; ++i)
             scores_[i] = tasks[i - 1].get();
+        // Publish only fully populated cuts. A retry rebuilds an interrupted batch.
+        ready_ = count;
     }
     timing_count(TimingCounter::dtl_graft_scores);
     ReconciliationScore result;
