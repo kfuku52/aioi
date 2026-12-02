@@ -1347,7 +1347,7 @@ struct SequenceLikelihood::Impl {
         beagle_subtree_scales(cache&&share&&!shared_root&&!maximum_block&&!MemoryBudget::current()&&
                             patterns.taxa.size()>=500&&substitution.free_rate&&substitution.rates.size()==4&&
                             (substitution.states==4||substitution.states==20)),
-        compact_native_tips(shared_root&&substitution.rates.size()>1&&!MemoryBudget::current()) {
+        compact_native_tips((shared_root || beagle_subtree_scales) && substitution.rates.size()>1 && !MemoryBudget::current()) {
         model_token=fresh_token();
         for(std::size_t i=0;i<patterns.taxa.size();++i) taxa[patterns.taxa[i]]=i;
         if(maximum_block&&maximum_block<patterns.masks.size()) {block_patterns=maximum_block;backend="site-blocked-CPU-double";}
