@@ -1,3 +1,7 @@
+## December 2 — eight-worker protein SPR scoring
+
+On 502-, 505- and 508-tip LG+R4/DTL families, wider unrestricted SPR batches reduced the grouped search wall time by a median paired factor of 1.33×, 1.28× and 1.32×. The 502-tip search took 370.44 seconds against 1,041.73 seconds for GeneRax on the same eight physical cores. The 502-tip individual search improved by 1.14×. All nine Aioi pairs reproduced their complete search traces and endpoints. Peak memory rose by 26–28 MiB. All 1,976,852 empirical midpoint scores agreed across worker configurations. [Allocation-matched timings, independent scores and numerical checks](validation/medium-protein-spr-workers-20261202.md)
+
 ## December 2 — search precision on 502-copy DNA and protein
 
 Starting from the same IQ-TREE tree within each alphabet, disabling the explicit one-log-unit SPR stop added 219 seconds on GTR+R4 and 639 seconds on LG+R4 to median eight-core search time. Independent fixed-DTL joint scores improved by 0.1126 and 0.0005 respectively. Both practical endpoints recovered the same positive-length splits as the corresponding stricter search. The 36 DNA and 24 protein fits reached their specified stopping rules and were independently rescored. [DNA results](validation/og502-dna-stopping-20261202.md) and [protein results](validation/og502-protein-stopping-20261202.md)
