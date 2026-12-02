@@ -19,4 +19,6 @@ Elapsed seconds come from GNU time around each command. The common score combine
 | AA / 4 | — | GeneRax 2.1.3 | — | — | started without a completed archive |
 | AA / 4 | — | Aioi integrated | — | — | no start receipt |
 
-8/12 registered commands have complete archives at 2026-12-03T06:33:42+09:00. The four triplets use different execution orders. Only times from the same triplet form a matched comparison.
+8/12 registered commands have complete archives at 2026-12-03T06:37:14+09:00. The four triplets use different execution orders. Only times from the same triplet form a matched comparison.
+
+The remaining registered comparisons were closed at the December 3 weekly-usage stop (06:36:48 JST). Missing endpoints and interrupted processes carry no final likelihood or convergence claim.

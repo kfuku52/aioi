@@ -14,3 +14,5 @@ Both programs received the same Kew 502-tip locus alignment and the same initial
 | 4 DNA / dna-donor.nwk | aioi | — | — | — | no completed archive |
 
 1/8 planned programs have a verified native stopping result at this snapshot. The independent IQ-TREE checks completed 3/20 registered fits. The first launch failed its IQ-TREE version check before any included measurement.
+
+The remaining registered comparisons were closed at the December 3 weekly-usage stop (06:36:48 JST). Missing endpoints and interrupted processes carry no final likelihood or convergence claim.

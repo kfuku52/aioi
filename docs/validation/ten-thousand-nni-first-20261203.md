@@ -46,3 +46,5 @@ Each case ran the two programs in sequence on the same two physical Shirokane co
 | Kew502 AA / gene.nwk | — | — | — | 1/2 completed archives |
 
 11/12 held-out process archives verified. The two added simulations extend the comparison to previously untested LG+R4/DTL alignments. The Kew cases illustrate the dependence on starting tree and locus. A positive change is an improvement in the native objective.
+
+The remaining registered comparisons were closed at the December 3 weekly-usage stop (06:36:48 JST). Missing endpoints and interrupted processes carry no final likelihood or convergence claim.

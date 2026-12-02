@@ -33,3 +33,5 @@ The additional default-policy jobs used the same limit of 1.1 million evaluation
 | C protein | — | 1/2 archived |
 
 The complete A DNA default-policy pair showed no wall-time gain. The earlier four positive eight-core pairs used the explicitly selected adaptive SPR policy.
+
+The remaining registered comparisons were closed at the December 3 weekly-usage stop (06:36:48 JST). Missing endpoints and interrupted processes carry no final likelihood or convergence claim.
