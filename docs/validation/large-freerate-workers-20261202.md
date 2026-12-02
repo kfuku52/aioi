@@ -17,7 +17,7 @@ Each cell comprises three paired repetitions. Both executables requested eight t
 
 Simulations A and B started at unrooted RF 106 and 120 from their respective known generating trees. Of 9,997 internal splits, 53 in the first starting tree and 60 in the second differed from the truth. Both used adaptive radius-four-to-unrestricted SPR, screened sequence starts, DTL and all-edge root search. The DNA and protein analyses reached their evaluation ceiling after accepting a change in the starting topology, before completing a search round or scanning every root. The Kew release 4 locus 4471 (D2HGDH) retained 10,000 single-copy species. Kew used sequence-only ML, the fixed-root setting and the pruned published tree. Its RF measures difference from that starting tree. Both simulations used 768 nucleotide sites for DNA and 256 amino-acid sites for protein. Kew had 1,416 nucleotides or 472 amino acids. At the fixed-work endpoint, both alphabets recovered 21 true splits and lost one correct starting split on simulation A. On simulation B they recovered 27 true splits and retained every correct starting split. Each final tree missed 33 of the 9,997 generating splits.
 
-| Cohort and model | Sequence log L | DTL log L | Native objective | SPR candidates | Accepted moves | Completed rounds |
+| Cohort and model | Sequence log L | DTL log L | Native objective | Topology candidates | Accepted moves | Completed rounds |
 | --- | --- | --- | --- | --- | --- | --- |
 | Simulation A, GTR+R4 | -2,720,941.5010 | -25,889.4445 | -2,746,830.9454 | 13 | 1 | 0 |
 | Simulation A, LG+R4 | -1,287,695.7270 | -25,889.4445 | -1,313,585.1715 | 8 | 1 | 0 |
@@ -37,13 +37,13 @@ Average active cores are process user plus system CPU seconds divided by process
 | Kew 4471, GTR+R4 | 748.0 → 768.3 | 1.20 → 1.27 |
 | Kew 4471, LG+R4 | 1,380.6 → 1,578.7 | 1.16 → 1.30 |
 
-All 36 outputs have the budget-exhausted status, exit 6 and one final verification. All 36 processes returned a verified partial tree. Zero failed, timed out or were missing. The wall ceilings were 1,800 s for simulation A, 3,600 s for simulation B and 7,200 s for Kew. The common comparison variable was the number of logical evaluations consumed. Those include branch-length trials that reuse cached likelihoods. The separate SPR-candidate and completed-round counts show how much topology search the same budget reached. The independent archive check recomputed RF against the corresponding input tree or known truth, verified all tip sets, and compared the stored arguments, input hashes, traces, scores, model, substitution matrix and reconciliation state.
+All 36 outputs have the budget-exhausted status, exit 6 and one final verification. All 36 processes returned a verified partial tree. Zero failed, timed out or were missing. The wall ceilings were 1,800 s for simulation A, 3,600 s for simulation B and 7,200 s for Kew. The common comparison variable was the number of logical evaluations consumed. Those include branch-length trials that reuse cached likelihoods. The separate topology-candidate and completed-round counts show how much topology search the same budget reached. The independent archive check recomputed RF against the corresponding input tree or known truth, verified all tip sets, and compared the stored arguments, input hashes, traces, scores, model, substitution matrix and reconciliation state.
 
 ## What the earlier 400-second searches reached
 
 The archived four-core runs set a 400-second search-wall budget on simulation A. The full process also paid for independent verification and output. All twelve runs stopped at that time limit. Each accepted at least one topology change. The 10,000-tip tree began at RF 106.
 
-| Case | Process wall, s (median and range) | SPR candidates (range) | Root candidates | Rounds | RF to truth |
+| Case | Process wall, s (median and range) | Topology candidates (range) | Root candidates | Rounds | RF to truth |
 | --- | --- | --- | --- | --- | --- |
 | GTR+R4, radius 4 then full | 416.0 (415.7–416.1) | 1,609–2,501 | 19,997 | 1 | 68 |
 | GTR+R4, adaptive SPR | 420.5 (417.6–426.0) | 4,875–4,886 | 19,997 | 1 | 68 |
@@ -63,3 +63,33 @@ All six initial IQ-TREE calls on the raw quoted trees failed taxon matching. IQ-
 An independent Apple arm64 run compared one, four and eight requested workers at fixed topology over 17 model-fit evaluations. All 36 processes completed their assigned budget. The 12 matched worker triplets agreed exactly on fitted parameters, start and end scores, and independent scores. Maximum absolute discrepancy between the optimized end score and fresh ordinary likelihood was 1.40e-09. On simulation B the within-repetition four-to-eight time ratios were 1.093× (DNA) and 1.002× (protein). On Kew they were 1.040× and 1.069×. The fit-only and whole-process timings measure different work and run on different machines.
 
 The selected source passed all 108 reference-enabled macOS tests, 84 sanitizer tests and 75 native Linux tests. The standing one-worker five-method suite reproduced the preceding 560 trees, objectives and accuracy records, with 112/112 successes per method and 1,120 independent RF checks. The 224 GeneRax rows used inventory-verified December 2 timings. [Five-method comparison](../five_method_comparison.md)
+
+## Five-hour search on simulation A
+
+At 22:50 JST on December 2 the first arm of each of four paired allocations had finished, with one DNA and one protein result per implementation. Each requested eight physical cores, a five-hour search ceiling and one trillion evaluations. The four-worker and eight-worker model-fit prototypes ran the same adaptive search with SPR batching disabled. Each completed three rounds, scored 59,991 root positions and stopped at the wall limit. Independent final verification and writing the outputs took the process beyond 18,000 seconds.
+
+| Model | Model-fit workers | Process wall, s | Process CPU, s | Mean active cores | Topology candidates | NNI phase, % | Native objective | RF to truth |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| GTR+R4 | 4 | 18,017.0 | 18,106.4 | 1.005 | 46,656 | 98.3 | -2,741,916.1040 | 98 |
+| GTR+R4 | 8 | 18,017.0 | 18,166.4 | 1.008 | 46,516 | 98.0 | -2,741,916.1040 | 98 |
+| LG+R4 | 4 | 18,017.4 | 18,201.1 | 1.010 | 46,646 | 97.8 | -1,311,238.1180 | 194 |
+| LG+R4 | 8 | 18,018.9 | 18,448.2 | 1.024 | 45,993 | 97.8 | -1,311,238.1180 | 194 |
+
+The NNI percentage assigns the time between progress samples to the preceding reported phase. Pairwise unrooted RF was zero between the prototypes within each alphabet. All four final reconciliation likelihoods passed a fresh evaluation at the fitted root and event rates. Starting RF was 106. DNA recovered 25 generating splits and lost 21 correct starting splits. Protein recovered 24 and lost 68. The short fixed-evaluation trees above had RF 66 for both alphabets. The five-hour protein fit improved the native joint likelihood while moving further from the generating topology. These first arms ran on different nodes. The second, reversed-order arms, and the production build at the five-hour setting, were still outstanding at this snapshot.
+
+## External 10,000-tip search status
+
+The four initial external searches shared simulation A, its RF-106 starting gene tree and an eight-core allocation. GeneRax used its undated DTL objective with eight MPI ranks. IQ-TREE optimized sequence likelihood on eight threads. Each search had a six-hour ceiling.
+
+| Method | Model | Wall, s | CPU, s | Observed termination | Eligible trees at 400 s / exit |
+| --- | --- | --- | --- | --- | --- |
+| GeneRax | GTR+R4 | 439.1 | 3,465.0 | SGE exit 152, 36.384G aggregate maximum RSS | 0 / 0 |
+| GeneRax | LG+R4 | 441.7 | 3,483.8 | SGE exit 152, 41.316G aggregate maximum RSS | 0 / 0 |
+| IQ-TREE | GTR+R4 | 1,954.7 | 1,944.5 | Exit 143, before alignment opened | 0 / 0 |
+| IQ-TREE | LG+R4 | 1,936.4 | 1,926.3 | Exit 143, before alignment opened | 0 / 0 |
+
+The first GeneRax jobs received 4 GiB per slot and exceeded their 32 GiB allocation before writing a usable tree. SGE reports whole-job accounting. The original per-rank RSS cannot be inferred from those values. The same eight-rank commands were queued with 32 GiB per slot (256 GiB total). [Shirokane slot and memory allocation](https://gc.hgc.jp/uge/uge-def-slot/)
+
+The official IQ-TREE 3.1.4 Linux binary stalled after printing its random seed. A four-tip fixed-tree test on Shirokane reproduced this behavior and finished in 0.021 s with log likelihood −41.4361 after setting `OMP_TOOL=disabled`. The two stalled jobs were stopped after checking their process identities and lack of input or checkpoints. Their table entries use full-process GNU time. The corrected 10,000-tip commands use the same executable, input, seed, model, search options and six-hour ceiling. All four corrected external searches were queued at 22:50 JST. No external search likelihood was available for a convergence comparison at this time. [Upstream IQ-TREE startup report](https://github.com/iqtree/iqtree3/issues/221)
+
+The common endpoint evaluation fits IQ-TREE sequence likelihood at fixed topology twice, from the returned branch lengths and from uniform 0.1, and uses the higher completed likelihood. A separate fixed-rate DTL calculation scores every root edge. Unrooted RF is measured independently against the generating tree. The fitted sequence likelihood, fixed-rate DTL, their sum and RF address different questions. The original six-hour runs, their timed checkpoints, and any later native checkpoint continuations are recorded separately.
