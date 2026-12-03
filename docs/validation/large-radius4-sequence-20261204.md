@@ -49,7 +49,11 @@ The compact runs returned the same rooted Newick and fitted parameters on distin
 
 ## Empirical Kew control
 
-Shirokane job 134282742 has one registered allocation-matched empirical pair (0/1 archived). It uses Kew D2HGDH locus 4471, 10,000 species, 1,416 DNA sites and a shared pruned starting tree. The archive is pending.
+Kew release 4 locus 4471 (D2HGDH) has 10,000 single-copy species, 1,416 DNA sites and 1,414 patterns. The paired Shirokane run starts at the published pruned gene tree and runs sequence-only GTR+R4 with fixed root, one topology round, a 2,000,000-evaluation ceiling and a 900-second search-wall ceiling per command.
+
+The previous build reached the 900-second search ceiling after 832,553 evaluations and 120,993 topology proposals. Its end-to-end time was 901.73 seconds. The updated build completed the first topology round in 385.33 seconds, with 1,318,709 evaluations and 259,094 proposals. Peak RSS was 2,858.32 and 2,893.64 MiB. The sequence log likelihood improved from −1,523,548.021808 to −1,523,428.971969, a gain of 119.049838 units. Both commands returned independently verified budget-limited trees. Their work counts and stopping conditions differ.
+
+The unrooted RF distance between the endpoints was 14. Their distances to the published starting topology were 60 and 58. Fixed-topology IQ-TREE reproduced the two sequence likelihoods within 3.05e-05. The published tree provides the starting topology for this single paired allocation.
 
 ## Verification
 
