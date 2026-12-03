@@ -1,3 +1,17 @@
+## December 4 — Zero-transfer final verification
+
+The new Release executable completed all 112 inputs in each of the five methods. Across the 20 families, all 560 scientific records matched the previous build, including tree hashes, native scores, fitted parameters and evaluation counts. The independent audit verified 1,120 RF calculations and every output inventory. Failed, partial, timeout, unavailable and missing counts were zero. Aioi timings were freshly measured on December 4 JST. GeneRax reused 224 December 2 timings through exact execution keys and verified inventories. Both sets used the shared one-worker and 60-second process ceilings.
+
+| Method | Successful / planned | Normalized unrooted RF | Family-mean wall s | Reused runs |
+| --- | ---: | ---: | ---: | ---: |
+| GeneRax DL | 112/112 | 0.1300 | 0.2794 | 112 |
+| GeneRax DTL | 112/112 | 0.0981 | 0.3050 | 112 |
+| Aioi DL | 112/112 | 0.1336 | 0.2507 | 0 |
+| Aioi DTL | 112/112 | 0.1046 | 0.2333 | 0 |
+| Aioi DTLX | 112/112 | 0.0866 | 0.5827 | 0 |
+
+[Executable identity and validation receipts](validation/zero-transfer-final-verification-20261204.md)
+
 ## December 3 — Balanced SPR scoring and subcritical certificates
 
 The combined Release executable refreshed the standing JC panel of 112 inputs from 20 families on an Apple M2 Max with one worker and a 60-second wall ceiling per command. Each method completed 112/112, with zero partial, failed, timeout, missing or unavailable runs. All 560 outputs reproduced the preceding scientific results, including tree hashes and the native objectives, fitted parameters and work counts. The independent audit checked 1,120 RF values and all output inventories. Aioi timings were newly measured December 3. GeneRax rows reuse exact-key, inventory-verified timings from December 2.

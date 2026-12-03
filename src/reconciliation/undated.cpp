@@ -625,9 +625,26 @@ struct UndatedDtl::Impl {
         // A positive h with M h < h certifies spectral radius(M)<1 even when
         // row sums exceed one (e.g. deterministic finite species speciations).
         {TimingScope certificate_timing(TimingPhase::dtl_certificate);
-        if(triangular) {
+        if(p.transfer==0) {
+            // With zero transfer M is triangular in species postorder.
+            // A unit-RHS witness at radius one can have a weighted row
+            // bound close to one even when every eigenvalue is far from it.
+            constexpr double limit=1-1e-12;
+            const double spectral_radius=2 * *std::max_element(pd.begin(),pd.end());
+            if(!(spectral_radius<limit)) invalid("Undated DTL process is supercritical or critical");
+            const double target=std::max(1-2e-12,std::midpoint(spectral_radius,limit));
+            const auto upper=[](double x) {return std::nextafter(x,std::numeric_limits<double>::infinity());};
             certificate.assign(n,0);
-            for(auto i:order) {double value=1;for(auto c:s.nodes[i].children) value+=ps[i]*certificate[c];certificate[i]=value/(1-2*pd[i]);}
+            for(auto i:order) {
+                double value=1;
+                for(auto c:s.nodes[i].children) value+=ps[i]*certificate[c];
+                certificate[i]=value/(target-2*pd[i]);
+                if(!(certificate[i]>0&&std::isfinite(certificate[i])))
+                    throw Error(ExitCode::numerical,"Nonfinite zero-transfer contraction witness");
+                double mh=upper(2*pd[i]*certificate[i]);
+                for(auto c:s.nodes[i].children) mh=upper(mh+upper(ps[i]*certificate[c]));
+                finite_bound=std::max(finite_bound,upper(mh/certificate[i]));
+            }
         } else {
             bool solved=false;
             if(optimized&&n>=63&&optimized_solve==OptimizedSolve::tree_elimination) {
@@ -660,15 +677,13 @@ struct UndatedDtl::Impl {
                 invalid(std::string("Undated DTL process is not certified subcritical: ")+error.what());
             }
             }
-        }
-        // Zero transfer annihilates every setup-only recipient contribution.
-        // Boundary derivatives still use the full recipient operator below.
-        const auto recipient_certificate=triangular?std::vector<double>(n,0):recipient_means(certificate);
-        for(std::size_t i=0;i<n;++i) {
-            if(!(certificate[i]>0&&std::isfinite(certificate[i]))) invalid("Undated DTL process is supercritical or critical");
-            double mh=(2*pd[i]+pt[i])*certificate[i]+pt[i]*recipient_certificate[i];
-            for(auto c:s.nodes[i].children) mh+=ps[i]*certificate[c];
-            finite_bound=std::max(finite_bound,mh/certificate[i]);
+            const auto recipient_certificate=recipient_means(certificate);
+            for(std::size_t i=0;i<n;++i) {
+                if(!(certificate[i]>0&&std::isfinite(certificate[i]))) invalid("Undated DTL process is supercritical or critical");
+                double mh=(2*pd[i]+pt[i])*certificate[i]+pt[i]*recipient_certificate[i];
+                for(auto c:s.nodes[i].children) mh+=ps[i]*certificate[c];
+                finite_bound=std::max(finite_bound,mh/certificate[i]);
+            }
         }
         if(!(finite_bound<1-1e-12)) invalid("Undated DTL process cannot be certified subcritical within numerical precision");
         }

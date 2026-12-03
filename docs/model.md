@@ -102,7 +102,11 @@ latent labelled trees for 1–6 leaves, with paralogs and species sampling.
 
 Undated implementation: minimal E by monotone iteration from zero, residual-checked
 pivoted LU for (I-A_E), and a positive weighted-norm certificate for spectral
-radius(M)<1. Dense LU proposes a finite positive h, then outward-rounded
+radius(M)<1. With exact zero transfer, species postorder makes M triangular.
+The diagonal determines its spectral radius. A shifted postorder system supplies
+the positive weighted-norm witness, whose bound is checked with outward rounding.
+The independent final likelihood still uses dense LU. With positive transfer,
+dense LU can propose a finite positive h, then outward-rounded
 products, sums and division certify M*h < (1-1e-12)*h, including uncertainty in
 the stored I-M diagonal. This certificate does not require an absolute residual
 against the auxiliary unit RHS; ordinary likelihood scalar/batched LU residual

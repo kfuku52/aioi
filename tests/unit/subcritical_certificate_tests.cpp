@@ -34,6 +34,35 @@ void check_dense_margin() {
         expect(certified==(represented_gap>margin),"Dense row certification disagrees with the known spectral margin");
     }
 }
+void check_zero_transfer_deep_species_tree() {
+    std::string text="s0";
+    for(unsigned i=1;i<32;++i)
+        text="("+text+",s"+std::to_string(i)+")";
+    const auto species=aioi::parse_newick(text+";",true);
+    text.replace(text.find("s0"),2,"(s0,duplicate)");
+    const auto gene=aioi::parse_newick(text+";",false);
+    std::map<std::string,std::string> mapping{{"duplicate","s0"}};
+    aioi::QualityResult quality;
+    for(const auto& label:species.leaf_labels()) {
+        quality.species[label].detection=1.;
+        mapping[label]=label;
+    }
+    const aioi::DtlParameters rates{0.72532763166669845,0.,0.};
+    const aioi::UndatedDtl search(species,quality,mapping,rates);
+    const aioi::UndatedDtl reference(species,quality,mapping,rates,"uniform",true,false,false,
+                                    aioi::RecipientAggregation::positive_subtrees,aioi::ReferenceSolve::batched);
+    expect(search.finite_process_bound()<1-1e-12 && reference.finite_process_bound()<1-1e-12,
+           "Zero-transfer contraction witness failed on a deep tree");
+    const auto score=search.evaluate(gene).log_likelihood;
+    expect(std::isfinite(score)&&std::abs(score-reference.evaluate(gene).log_likelihood)<1e-9,
+           "Zero-transfer optimization and independent dense verification disagree");
+    for(bool optimized:{false,true}) {
+        bool rejected=false;
+        try {aioi::UndatedDtl critical(species,quality,mapping,{1.,0.,0.},"uniform",true,optimized);}
+        catch(const aioi::Error& error) {rejected=error.code()==aioi::ExitCode::input;}
+        expect(rejected,"Critical zero-transfer rate accepted");
+    }
+}
 }
 int main() {try {
     // Relabelled topology of HBG512335_sim, the two Fig.5 final-verifier failures.
@@ -104,6 +133,7 @@ int main() {try {
         expect(rejected,"Invalid certificate margin accepted");
     }
     check_dense_margin();
+    check_zero_transfer_deep_species_tree();
     std::cout<<"Subcritical certificate checks="<<checks<<"; largest witness="<<largest_witness
         <<"; strict unit-RHS rejections="<<strict_unit_rhs_rejections<<"; maximum score difference="<<largest_score_difference<<'\n';
 }catch(const std::exception& error) {std::cerr<<error.what()<<'\n';return 1;}}
