@@ -40,6 +40,7 @@ public:
     SprSequenceLikelihood(const Tree&,const Patterns&,const Substitution&,std::size_t radius=0,unsigned workers=1,
                           SprScoringActivity* activity=nullptr);
     ~SprSequenceLikelihood();
+    static bool supports_large_local(std::size_t states) noexcept;
     unsigned workers_used() const noexcept;
     SprSequenceLikelihood(const SprSequenceLikelihood&)=delete;
     SprSequenceLikelihood& operator=(const SprSequenceLikelihood&)=delete;

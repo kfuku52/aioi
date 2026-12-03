@@ -683,7 +683,9 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             return evaluate_placement(candidate,score,likelihood?&*likelihood:nullptr,reconciliation?&*reconciliation:nullptr);
         };
         auto can_batch_spr=[&](std::size_t radius,std::optional<std::size_t> unrestricted_size) {
-            return ((unrestricted_size&&broad_spr_scoring)||(radius>0&&radius<=4&&local_spr_scoring)) &&
+            const bool large_local=radius==4 && !options.spr_staging && nni_scoring_eligible && taxa>=4096 &&
+                options.spr_scoring_workers>=4 && detail::SprSequenceLikelihood::supports_large_local(substitution.states);
+            return ((unrestricted_size&&broad_spr_scoring)||(radius>0&&radius<=4&&local_spr_scoring)||large_local) &&
                    options.max_evaluations-result.evaluations>=current.nodes.size();
         };
         auto prepare_dtl_grafts=[&](bool eligible,std::size_t radius) -> std::unique_ptr<detail::DtlGraftLikelihood> {

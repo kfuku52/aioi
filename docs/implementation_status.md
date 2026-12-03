@@ -1,3 +1,7 @@
+## December 4 — Batched radius-four sequence scoring
+
+On eight Shirokane cores, the compact DNA batch reduced 760,000 GTR+R4/DTL evaluations from 366–376 to 200–212 seconds. The AVX protein batch reduced 705,000 LG+R4/DTL evaluations from 361–362 to 262–282 seconds. All four production pairs returned the same fitted trees, parameters, traces and likelihoods. In four separate 30-minute DNA runs, the compact prototype reached 4.44 million evaluations and RF 34 to the generating tree. The original build reached 2.43 million and RF 48. The improved endpoints gained 2,872.45 joint log-likelihood units. The 111 Release/reference checks and the standing five-method suite completed. [Measurements and reproducibility](validation/large-radius4-sequence-20261204.md)
+
 ## December 4 — Zero-transfer final verification
 
 The independent final verifier now certifies the zero-transfer branching process through a shifted positive witness in species postorder. On the original 1,999-node species tree with the rates captured from a failed 10,000-copy GTR+R4 run, the old binary exited 2 and the new binary returned a verified result at its requested evaluation limit. The independent dense likelihood matched the search score exactly. Release/reference passed 111/111. The new regression passed under ASan/UBSan and under GCC on Shirokane. [Reproduction, numerical scope and common comparison](validation/zero-transfer-final-verification-20261204.md)
