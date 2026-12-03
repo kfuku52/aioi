@@ -1,5 +1,6 @@
 #pragma once
 #include "aioi/search.hpp"
+#include <array>
 #include <span>
 
 namespace aioi::detail {
@@ -14,6 +15,12 @@ public:
         unsigned workers = 0;
     };
 
+    struct NniScores {
+        std::vector<std::array<double, 2>> values;
+        double ascertainment = 0.;
+    };
+
+    static NniScores score_nni(const Tree&, const UndatedDtl&, unsigned workers);
     static bool supports(const UndatedDtl&);
     static std::unique_ptr<SprDtlNeighborhood> make(const Tree&, const UndatedDtl&, unsigned workers);
     ~SprDtlNeighborhood();
@@ -21,6 +28,8 @@ public:
 
 private:
     struct Workspace;
+    static std::unique_ptr<SprDtlNeighborhood> make_workspace(const Tree&, const UndatedDtl&,
+                                                              unsigned workers, bool keep_nni_shapes);
     explicit SprDtlNeighborhood(std::unique_ptr<Workspace>);
     std::unique_ptr<Workspace> workspace_;
 };

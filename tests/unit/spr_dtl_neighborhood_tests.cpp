@@ -157,6 +157,22 @@ int main() try {
             for (auto origin : {"uniform", "crown"}) {
                 UndatedDtl model(species, quality, mapping, params, origin, condition);
                 UndatedDtl dense(species, quality, mapping, params, origin, condition, false, false);
+                const auto nni_serial = detail::SprDtlNeighborhood::score_nni(genes, model, 1);
+                const auto nni_parallel = detail::SprDtlNeighborhood::score_nni(genes, model, 8);
+                check(nni_serial.values.size() == genes.nodes.size() && nni_serial.values == nni_parallel.values,
+                      "Transposed NNI results depend on worker count");
+                check(close(nni_parallel.ascertainment, dense.evaluate(genes).log_ascertainment_correction),
+                      "Transposed NNI ascertainment mismatch");
+                for (NniCandidates it(genes); it.next();) {
+                    const auto move = it.move();
+                    check(close(nni_parallel.values[move.child][move.which], dense.evaluate(it.tree()).log_likelihood),
+                          "Transposed NNI score differs from dense evaluation");
+                }
+                {
+                    detail::CpuBudget budget(.1, tick);
+                    check(detail::SprDtlNeighborhood::score_nni(genes, model, 8).values.empty(),
+                          "Interrupted NNI returned partial scores");
+                }
                 for (unsigned radius : {0, 2, 4}) {
                     std::vector<SprMove> moves;
                     std::vector<ReconciliationScore> ordinary, reference;

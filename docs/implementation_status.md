@@ -1,3 +1,7 @@
+## December 4 — Transposed rooted NNI reconciliation scoring
+
+Eligible large positive-transfer DTL scans evaluate rooted NNIs with the existing transposed SPR workspace. On Shirokane, the two GTR+R4 and two LG+R4 comparisons reproduced their exact fitted outputs. End-to-end times fell by approximately 6–12%. The direct fixed-tree check covered 19,996 moves per alphabet with a maximum DTL discrepancy of 2.19 × 10⁻¹¹. Both matched whole-search FreeRate profile pairs returned the same result, and directional cache retention slightly increased root-scoring time. The combined Release/reference, focused sanitizer and GCC checks passed. [Measurements and reproducibility](validation/large-rooted-nni-20261204.md)
+
 ## December 4 — Batched radius-four sequence scoring
 
 On eight Shirokane cores, the compact DNA batch reduced 760,000 GTR+R4/DTL evaluations from 366–376 to 200–212 seconds. The AVX protein batch reduced 705,000 LG+R4/DTL evaluations from 361–362 to 262–282 seconds. All four production pairs returned the same fitted trees, parameters, traces and likelihoods. In four separate 30-minute DNA runs, the compact prototype reached 4.44 million evaluations and RF 34 to the generating tree. The original build reached 2.43 million and RF 48. The improved endpoints gained 2,872.45 joint log-likelihood units. The 111 Release/reference checks and the standing five-method suite completed. [Measurements and reproducibility](validation/large-radius4-sequence-20261204.md)

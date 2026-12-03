@@ -900,6 +900,7 @@ struct detail::SprDtlNeighborhood::Workspace {
     std::vector<NodeId> order, rank, sequence;
     std::vector<std::size_t> ids, depth;
     std::vector<Row> rows;
+    std::map<std::pair<std::size_t, std::size_t>, std::size_t> shapes;
     std::vector<std::unique_ptr<TreeTransferSolve>> factors;
     std::vector<std::unique_ptr<UndatedDtl>> models;
     double ascertainment = 0., correction = 0.;
@@ -973,10 +974,10 @@ struct detail::SprDtlNeighborhood::Workspace {
         normalize(result);
         return result;
     }
-    bool initialize() {
+    bool initialize(bool keep_nni_shapes) {
         // Gene subtrees with identical ordered child rows share the same inside likelihood.
         std::map<std::string, std::size_t> tips;
-        std::map<std::pair<std::size_t, std::size_t>, std::size_t> shapes;
+        decltype(shapes) initial_shapes;
         std::vector<unsigned> copies(config.leaf_index.size());
         rows.reserve(tree.nodes.size());
         for (const auto id : order) {
@@ -994,12 +995,14 @@ struct detail::SprDtlNeighborhood::Workspace {
                 if (node.children.size() != 2)
                     return false;
                 const auto left = node.children[0], right = node.children[1];
-                auto [it, added] = shapes.try_emplace(std::pair{ids[left], ids[right]}, rows.size());
+                auto [it, added] = initial_shapes.try_emplace(std::pair{ids[left], ids[right]}, rows.size());
                 if (added)
                     rows.push_back(join(rows[ids[left]], rows[ids[right]], model));
                 ids[id] = it->second;
             }
         }
+        if (keep_nni_shapes)
+            shapes = std::move(initial_shapes);
         correction = config.ascertainment ? -std::log(config.z) : 0.;
         ascertainment = correction;
         for (const auto count : copies)
@@ -1029,6 +1032,98 @@ struct detail::SprDtlNeighborhood::Workspace {
         }
         return true;
     }
+    SprDtlNeighborhood::NniScores score_nni() {
+        std::vector<std::size_t> sizes(tree.nodes.size());
+        for (const auto id : order) {
+            const auto &children = tree.nodes[id].children;
+            if (!children.empty())
+                sizes[id] = 1 + sizes[children[0]] + sizes[children[1]];
+        }
+        const auto native = model.log_probability(rows[ids[tree.root]].inside) + correction;
+        std::vector<std::array<double, 2>> scores(tree.nodes.size());
+        auto visit = [&](const Visit &parent, std::vector<Visit> &pending, unsigned lane) {
+            const auto &local = lane ? *models[lane - 1] : model;
+            const auto &children = tree.nodes[parent.id].children;
+            for (std::size_t side = 0; side < children.size(); ++side) {
+                const auto child = children[side], sister = children[1 - side];
+                const auto &subtrees = tree.nodes[child].children;
+                if (subtrees.empty())
+                    continue;
+                for (unsigned which = 0; which < 2; ++which) {
+                    const auto exchanged = subtrees[which];
+                    if (ids[exchanged] == ids[sister]) {
+                        scores[child][which] = native;
+                        continue;
+                    }
+                    const auto left = ids[which == 0 ? sister : subtrees[0]];
+                    const auto right = ids[which == 0 ? subtrees[1] : sister];
+                    const auto known = shapes.find({left, right});
+                    Row changed;
+                    const Row *value;
+                    if (known != shapes.end())
+                        value = &rows[known->second];
+                    else {
+                        changed = join(rows[left], rows[right], local);
+                        value = &changed;
+                    }
+                    const auto &other = rows[ids[exchanged]];
+                    const auto rhs = side == 0 ? source(*value, other) : source(other, *value);
+                    const auto dot = std::inner_product(parent.adjoint.values.begin(), parent.adjoint.values.end(),
+                                                        rhs.begin(), 0.);
+                    auto &score = scores[child][which];
+                    score = negative_infinity;
+                    if (std::isfinite(dot) && dot > std::numeric_limits<double>::min() * static_cast<double>(states))
+                        score = std::log(dot) + parent.adjoint.log_scale + value->inside.log_scale +
+                                other.inside.log_scale + correction;
+                }
+                if (sizes[child] > 1)
+                    pending.push_back({child, outside_child(parent.adjoint, rows[ids[sister]], *factors[lane])});
+            }
+        };
+        Inside top;
+        top.values = factors.front()->solve_transposed(config.q);
+        normalize(top);
+        std::vector<Visit> tasks;
+        tasks.push_back({tree.root, std::move(top)});
+        // Split the largest unsettled subtrees before handing out independent traversals.
+        while (!tasks.empty() && tasks.size() < 3 * lanes && lanes > 1) {
+            if (stop(0))
+                return {};
+            const auto largest = std::max_element(tasks.begin(), tasks.end(),
+                [&](const auto &a, const auto &b) { return sizes[a.id] < sizes[b.id]; });
+            auto parent = std::move(*largest);
+            tasks.erase(largest);
+            visit(parent, tasks, 0);
+        }
+        std::atomic_size_t next = 0;
+        auto traverse = [&](unsigned lane) {
+            std::vector<Visit> pending;
+            for (auto i = next.fetch_add(1); i < tasks.size(); i = next.fetch_add(1)) {
+                pending.push_back(std::move(tasks[i]));
+                while (!pending.empty()) {
+                    if (stop(lane))
+                        return;
+                    auto parent = std::move(pending.back());
+                    pending.pop_back();
+                    visit(parent, pending, lane);
+                }
+            }
+        };
+        const auto workers = std::min(lanes, static_cast<unsigned>(tasks.size()));
+        std::vector<std::future<void>> pool;
+        for (unsigned lane = 1; lane < workers; ++lane)
+            pool.push_back(std::async(std::launch::async, traverse, lane));
+        traverse(0);
+        for (auto &worker : pool) {
+            while (worker.wait_for(std::chrono::milliseconds(2)) != std::future_status::ready)
+                stop(0);
+            worker.get();
+        }
+        if (stop(0))
+            return {};
+        return {std::move(scores), ascertainment};
+    }
+
     SprDtlNeighborhood::Block score(std::span<const SprMove> moves) {
         if (moves.empty())
             return {};
@@ -1199,6 +1294,11 @@ detail::SprDtlNeighborhood::SprDtlNeighborhood(std::unique_ptr<Workspace> value)
 detail::SprDtlNeighborhood::~SprDtlNeighborhood() = default;
 std::unique_ptr<detail::SprDtlNeighborhood>
 detail::SprDtlNeighborhood::make(const Tree &tree, const UndatedDtl &model, unsigned workers) {
+    return make_workspace(tree, model, workers, false);
+}
+std::unique_ptr<detail::SprDtlNeighborhood>
+detail::SprDtlNeighborhood::make_workspace(const Tree &tree, const UndatedDtl &model, unsigned workers,
+                                            bool keep_nni_shapes) {
     if (tree.unrooted || !supports(model))
         return {};
     const auto &config = *model.impl_;
@@ -1207,9 +1307,15 @@ detail::SprDtlNeighborhood::make(const Tree &tree, const UndatedDtl &model, unsi
     if (max_rows > (384u * 1024 * 1024) / (2 * sizeof(double) * config.n + sizeof(Workspace::Row)))
         return {};
     auto workspace = std::make_unique<Workspace>(tree, model, workers);
-    if (!workspace->initialize())
+    if (!workspace->initialize(keep_nni_shapes))
         return {};
     return std::unique_ptr<SprDtlNeighborhood>(new SprDtlNeighborhood(std::move(workspace)));
+}
+detail::SprDtlNeighborhood::NniScores detail::SprDtlNeighborhood::score_nni(
+    const Tree &tree, const UndatedDtl &model, unsigned workers) {
+    TimingScope phase(TimingPhase::dtl_nni_scoring);
+    auto neighborhood = make_workspace(tree, model, workers, true);
+    return neighborhood ? neighborhood->workspace_->score_nni() : NniScores{};
 }
 detail::SprDtlNeighborhood::Block detail::SprDtlNeighborhood::score(std::span<const SprMove> moves) {
     return workspace_->score(moves);

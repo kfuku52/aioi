@@ -630,12 +630,30 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 scores=detail::nni_sequence_likelihoods(current,seq.compressed_patterns(),substitution);
                 if(!scores) {stop_cpu();return false;}
             }
+            detail::SprDtlNeighborhood::NniScores dtl_scores;
+            if(cached && taxa>=4096 && model.eta==0 && !options.mad_rooting && options.spr_scoring_workers>=4 &&
+               options.inside_cache.bytes==InsideCacheLimits{}.bytes && options.inside_cache.entries==InsideCacheLimits{}.entries) {
+                if(const auto* dtl=dynamic_cast<const UndatedDtl*>(model.reconciliation); dtl && dtl->extinction().size()>=511) {
+                    try {
+                        dtl_scores=detail::SprDtlNeighborhood::score_nni(current,*dtl,options.spr_scoring_workers);
+                    } catch(const Error& error) {
+                        if(error.code()!=ExitCode::numerical) throw;
+                    }
+                    if(stop_cpu()) return false;
+                }
+            }
             while(candidates.next()) {
                 JointScore s;++result.topology_candidates;
                 const auto view=candidates.view();
                 const auto move=candidates.move();
                 const double* proposed=scores?&(*scores)[move.child][move.which]:nullptr;
-                if(!evaluate_placement(view,s,proposed)) return false;
+                std::optional<ReconciliationScore> reconciliation;
+                if(!dtl_scores.values.empty()) {
+                    const double value=dtl_scores.values[move.child][move.which];
+                    if(std::isfinite(value)) reconciliation=ReconciliationScore{
+                        value-dtl_scores.ascertainment,dtl_scores.ascertainment,value,0};
+                }
+                if(!evaluate_placement(view,s,proposed,reconciliation?&*reconciliation:nullptr)) return false;
                 Candidate c{s,model.eta,"nni",move};retain(c,&candidates.tree());
                 if(can_refit) ranked.push_back(std::move(c));
                 work.advance();
