@@ -29,7 +29,20 @@ Both builds ran the same DTL ML command on the registered simulation A with 768 
 | LG+R4 / 1 | node-e1ac5 | 705,000 | 363.09 / 373.85 | 778.84 / 773.66 |
 | LG+R4 / 2 | node-2fdb1 | 705,000 | 356.78 / 368.59 | 781.20 / 779.89 |
 
-A profile records progress at the last committed tree. The four shorter trials logged 217,603 GTR+R4 or 229,199 LG+R4 SPR candidates. The candidate generation totals were below 0.21 s, while inclusive sequence-likelihood times were 252–277 s. Inclusive profiler time can overlap with other work and workers. Long adaptive pairs and a branch-fixed unrestricted CLI comparison are separate scheduled comparisons. Results and scheduler coverage are in the run inventory.
+A profile records progress at the last committed tree. The four shorter trials logged 217,603 GTR+R4 or 229,199 LG+R4 SPR candidates. The candidate generation totals were below 0.21 s, while inclusive sequence-likelihood times were 252–277 s. Inclusive profiler time can overlap with other work and workers.
+
+## Unrestricted SPR under the same search-wall ceiling
+
+Job 134181514 directly enabled unrestricted SPR, with branch lengths and the root fixed, ML sequence model fitting enabled, and both starting-tree reseeding and NNI batching disabled. Each run used a 720-second search ceiling and an 84,000-evaluation limit. All eight processes hit the wall ceiling and independently verified their budget-limited result. Within each pair the branches, tree, fitted model, sequence score and DTL score matched. The total work differed.
+
+| Dataset | Host | Before / split process wall s | Before / split logical SPR candidates | Difference |
+| --- | --- | ---: | ---: | ---: |
+| GTR+R4 / 1 | node-08c0c | 729.38 / 729.82 | 31,470 / 33,708 | +7.1% |
+| GTR+R4 / 2 | node-09ae2 | 730.96 / 729.71 | 32,454 / 33,231 | +2.4% |
+| LG+R4 / 1 | node-b4530 | 732.12 / 731.29 | 8,193 / 9,628 | +17.5% |
+| LG+R4 / 2 | node-e1ac5 | 730.78 / 730.44 | 14,132 / 13,877 | −1.8% |
+
+Logical SPR candidates subtract the 19,996 reported NNIs from the returned topology-candidate count. The generation counter also includes prefetched proposals. Ten-second progress checkpoints put initial sequence parameter fitting at about 448–451 seconds for DNA and 622–627 seconds for the two baseline protein runs. The protein measurements consequently cover less time in unrestricted SPR and vary by allocation. The long adaptive pairs remain running in Shirokane job 134178362, tasks 5 and 6.
 
 ## Numerical certificate at large species matrix dimensions
 
