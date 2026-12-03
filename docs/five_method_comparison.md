@@ -1,3 +1,17 @@
+## December 3 — Balanced SPR scoring and subcritical certificates
+
+The combined Release executable refreshed the standing JC panel of 112 inputs from 20 families on an Apple M2 Max with one worker and a 60-second wall ceiling per command. Each method completed 112/112, with zero partial, failed, timeout, missing or unavailable runs. All 560 outputs reproduced the preceding scientific results, including tree hashes and the native objectives, fitted parameters and work counts. The independent audit checked 1,120 RF values and all output inventories. Aioi timings were newly measured December 3. GeneRax rows reuse exact-key, inventory-verified timings from December 2.
+
+| Method | Successful / planned | Normalized unrooted RF | Family-mean wall s | Reused runs |
+| --- | ---: | ---: | ---: | ---: |
+| GeneRax DL | 112/112 | 0.1300 | 0.2794 | 112 |
+| GeneRax DTL | 112/112 | 0.0981 | 0.3050 | 112 |
+| Aioi DL | 112/112 | 0.1336 | 0.2593 | 0 |
+| Aioi DTL | 112/112 | 0.1046 | 0.2396 | 0 |
+| Aioi DTLX | 112/112 | 0.0866 | 0.5971 | 0 |
+
+The ceiling is shared across methods. Actual elapsed time, search work and stopping rules vary. [Benchmark scope and independent validation](validation/spr-worker-load-20261203.md)
+
 ## December 3 — Skipping zero leaf multiplicity terms in DTL verification
 
 All five methods completed 112/112 cases in 20 families, with zero missing, failed, partial or timed-out rows. All 560 scientific results agreed with the EPYC backward-solve build and all 1,120 independent RF checks passed. The common ceiling was one worker and 60 wall seconds with at most 500,000 Aioi evaluations. The 336 Aioi runs were fresh on the shared Mac. GeneRax reused its 224 verified December 2 timings. [Native comparisons, output checks and scope](validation/sparse-observation-multiplicities-20261203.md)

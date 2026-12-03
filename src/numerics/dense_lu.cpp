@@ -181,7 +181,8 @@ std::vector<double> DenseLu::positive_witness(double margin) const {
         // Recover an upper enclosure of M_ii from the rounded A_ii=1-M_ii.
         // The absolute epsilon covers that stored subtraction's rounding;
         // directed bounds also cover each subsequent positive operation.
-        double mh=upper(upper(upper(1-diagonal)+std::numeric_limits<double>::epsilon())*h[i]);
+        const double diagonal_term=upper(upper(upper(1-diagonal)+std::numeric_limits<double>::epsilon())*h[i]);
+        double mh=diagonal_term;
         for(std::size_t j=0;j<n_;++j) if(j!=i) {
             const double coefficient=-original_[i*n_+j];
             if(!(coefficient>=0&&std::isfinite(coefficient)))
@@ -191,6 +192,20 @@ std::vector<double> DenseLu::positive_witness(double margin) const {
         // Collatz's positive-vector criterion suffices for rho(M)<1.
         // A large valid h need not satisfy a unit-RHS absolute residual:
         // cancellation there was falsely rejecting subcritical final fits.
+        if(upper(mh/h[i])<limit) continue;
+        // Enclose groups separately to limit accumulated upward rounding on
+        // long rows. Each product, subtotal and total is still an upper bound.
+        constexpr std::size_t group_size=32;
+        mh=diagonal_term;
+        for(std::size_t first=0;first<n_;first+=group_size) {
+            const auto last=std::min(first+group_size,n_);
+            double subtotal=0;
+            for(std::size_t j=first;j<last;++j) if(j!=i) {
+                const double coefficient=-original_[i*n_+j];
+                if(coefficient>0) subtotal=upper(subtotal+upper(coefficient*h[j]));
+            }
+            if(subtotal>0) mh=upper(mh+subtotal);
+        }
         if(!(upper(mh/h[i])<limit))
             throw Error(ExitCode::numerical,"Mean-progeny positive witness cannot certify the subcritical margin");
     }

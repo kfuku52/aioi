@@ -14,6 +14,26 @@ bool ancestor(const aioi::Tree& tree,aioi::NodeId a,aioi::NodeId b) {
     while(tree.nodes[b].parent) {b=*tree.nodes[b].parent;if(a==b) return true;}
     return false;
 }
+void check_dense_margin() {
+    constexpr std::size_t n=1025;
+    constexpr double margin=1e-12,diagonal=.5;
+    for(double gap:{1.1e-12,.9e-12}) {
+        const double coupling=std::ldexp(diagonal-gap,-10);
+        // With exactly 1024 equal off-diagonal entries, every row sum of
+        // the nonnegative mean matrix is the known spectral radius.
+        const double represented_gap=diagonal-std::ldexp(coupling,10);
+        std::vector<double> matrix(n*n,-coupling);
+        for(std::size_t i=0;i<n;++i) matrix[i*n+i]=diagonal;
+        bool certified=false;
+        try {
+            const auto witness=aioi::detail::DenseLu(std::move(matrix),true).positive_witness(margin);
+            certified=std::all_of(witness.begin(),witness.end(),[](double v) {return v>0&&std::isfinite(v);});
+        } catch(const aioi::Error& error) {
+            if(error.code()!=aioi::ExitCode::numerical) throw;
+        }
+        expect(certified==(represented_gap>margin),"Dense row certification disagrees with the known spectral margin");
+    }
+}
 }
 int main() {try {
     // Relabelled topology of HBG512335_sim, the two Fig.5 final-verifier failures.
@@ -83,6 +103,7 @@ int main() {try {
         catch(const aioi::Error&) {rejected=true;}
         expect(rejected,"Invalid certificate margin accepted");
     }
+    check_dense_margin();
     std::cout<<"Subcritical certificate checks="<<checks<<"; largest witness="<<largest_witness
         <<"; strict unit-RHS rejections="<<strict_unit_rhs_rejections<<"; maximum score difference="<<largest_score_difference<<'\n';
 }catch(const std::exception& error) {std::cerr<<error.what()<<'\n';return 1;}}

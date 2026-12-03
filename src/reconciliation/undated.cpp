@@ -1039,6 +1039,7 @@ struct detail::SprDtlNeighborhood::Workspace {
         // bounds both the changed inside path and the outside traversal.
         std::vector<Group> groups;
         std::vector<bool> anchor_needed(tree.nodes.size()), path_needed(tree.nodes.size());
+        const auto targets_per_worker = std::max<std::size_t>(1024, (moves.size() + lanes - 1) / lanes);
         for (std::size_t begin = 0; begin < moves.size();) {
             const auto cut = moves[begin].pruned;
             const auto parent = *tree.nodes[cut].parent;
@@ -1052,7 +1053,13 @@ struct detail::SprDtlNeighborhood::Workspace {
                 ++end;
             }
             const auto anchor = lca(sequence[lowest], sequence[highest]);
-            groups.push_back({cut, anchor, begin, end});
+            // An unrestricted block can hold thousands of targets for one cut.
+            // Split the work while retaining the same anchor and score order.
+            for (auto first = begin; first < end;) {
+                const auto last = first + std::min(targets_per_worker, end - first);
+                groups.push_back({cut, anchor, first, last});
+                first = last;
+            }
             anchor_needed[anchor] = true;
             for (auto p = std::optional<NodeId>{anchor}; p && !path_needed[*p]; p = tree.nodes[*p].parent)
                 path_needed[*p] = true;

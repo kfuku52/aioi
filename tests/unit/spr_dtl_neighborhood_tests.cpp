@@ -99,6 +99,43 @@ void stream_boundaries() {
     check(scores.workers_used() > 1 && scores.workers_used() <= 3, "Unexpected worker count");
     check(cursor.next() && !scores.next(cursor.move(), 12), "Short refill must return control to full scoring");
 }
+
+void one_cut_uses_multiple_workers() {
+    using namespace aioi;
+    const auto species = parse_newick(tree_text(0, 8) + ";", true);
+    constexpr unsigned leaves = 1100;
+    const auto genes = parse_newick(tree_text(0, leaves) + ";", false);
+    QualityResult quality;
+    std::map<std::string, std::string> mapping;
+    for (const auto &label : species.leaf_labels())
+        quality.species[label].detection = .9;
+    for (unsigned i = 0; i < leaves; ++i)
+        mapping["g" + std::to_string(i)] = "g" + std::to_string(i % 8);
+    UndatedDtl model(species, quality, mapping, {.19, .11, .23});
+    UndatedDtl dense(species, quality, mapping, {.19, .11, .23}, "uniform", true, false, false);
+    std::vector<SprMove> moves;
+    SprCandidates cursor(genes);
+    while (cursor.next()) {
+        const auto move = cursor.move();
+        if (!moves.empty() && move.pruned != moves.front().pruned)
+            break;
+        moves.push_back(move);
+    }
+    check(moves.size() > 2048, "Test requires a broad unrestricted cut");
+    const auto single = detail::SprDtlNeighborhood::make(genes, model, 1);
+    const auto multi = detail::SprDtlNeighborhood::make(genes, model, 8);
+    check(single && multi, "Missing unrestricted SPR score workspace");
+    const auto serial = single->score(moves), parallel = multi->score(moves);
+    check(parallel.workers > 1, "One large cut was scored by one worker");
+    check(serial.values.size() == moves.size() && serial.values == parallel.values,
+          "Splitting one large cut changed the ordered scores");
+    for (const auto index : {std::size_t{0}, std::size_t{1024}, std::size_t{2048}, moves.size() - 1}) {
+        auto candidate = genes;
+        apply_spr(candidate, moves[index]);
+        check(close(parallel.values[index], dense.evaluate(candidate).log_likelihood),
+              "Split cut score differs from the dense evaluation");
+    }
+}
 } // namespace
 int main() try {
     using namespace aioi;
@@ -153,6 +190,7 @@ int main() try {
     check(!detail::SprDtlNeighborhood::supports(dl) && !detail::SprDtlNeighborhood::make(genes, dl, 2),
           "Zero transfer entered the transpose scorer");
     stream_boundaries();
+    one_cut_uses_multiple_workers();
     check(checked > 1000, "Insufficient SPR placements checked");
     std::cout << checked << " signed SPR inspections\n";
 } catch (const std::exception &e) {

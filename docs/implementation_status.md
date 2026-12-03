@@ -1,3 +1,7 @@
+## December 3 — Balanced SPR scoring and dense subcritical certificates
+
+On the 10,000-copy simulation, the unrestricted DTL scoring command went from 9.11 to 2.90 s on eight selected Shirokane cores, with all 98,304 ordered scores identical. The radius-four control measured 3.09 and 3.08 s. Four adaptive CLI pairs returned identical fixed-budget results through radius four, with small variations in elapsed time. The independent subcriticality proof recovered 11 additional certifiable dense test matrices with the original margin. Release/reference 111/111, ASan/UBSan 87/87 and targeted GCC 2/2 checks passed. The combined build also completed the standing five-method suite. [Measurements, archive coverage and numerical limits](validation/spr-worker-load-20261203.md)
+
 ## December 3 — Skipping zero leaf multiplicity terms in DTL verification
 
 Four matched one-core 10,000-copy GTR+R4/DTL root reports finished 3.6–7.1% sooner when the independent join skipped zero log-factorial corrections. All 19,997 root records, scores and counters agreed. [Native comparisons, output checks and scope](validation/sparse-observation-multiplicities-20261203.md)
