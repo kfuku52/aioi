@@ -1,3 +1,7 @@
+## December 5 — Parallel final DTLX verification at eta zero
+
+Large constant-undated DTLX infer runs can use the existing four-worker dense verifier when final eta is exactly zero and no explicit memory limit applies. Eight GTR+R4 and LG+R4 pairs on 10,000 gene copies and 1,000 species returned identical trees, traces, models, work and independent scores at their 240-evaluation ceiling. Verification was 2.95–4.09 seconds faster, whole wall fell 1.64–4.92 seconds, and peak RSS increased 7.50–13.22 MiB. One-worker, explicit-memory and positive-eta controls retained their original dispatch. Release/reference passed 111 CTests, native ASan/UBSan passed 82, and all 560 fresh standing fits matched. [Measurements and reproduction](validation/dtlx-final-eta-zero-20261205.md)
+
 ## December 4 — Parallel full-pattern fixed-tree LG+R4 fits
 
 The native eight-worker LG+R4 fitter can split a balanced tree at one subtree while sharing the full pattern-class layout. Unsuitable cuts retain the existing two-band implementation. Two paired 705,000-evaluation DTL searches on 10,000 copies reproduced the fitted model, tree, scores and accepted trace, with an 8.1% median elapsed reduction. The Kew 4471 sequence-only first round reproduced all 1,181,013 evaluations and outputs, with wall time 528.45 → 524.38 seconds and CPU 942.69 → 834.44 seconds. The combined Release/reference build passed 111 tests and reproduced all 560 fresh standing fits. [Reproducible fit and search evidence](validation/lg-fixed-model-frontier-20261204.md)

@@ -1,3 +1,17 @@
+## December 5 — Parallel final DTLX verification at eta zero
+
+The Release binary completed all 560 fresh JC fits on December 5 JST across 112 inputs from 20 families. All five methods used one worker and the same 60-second wall ceiling. Consumed wall time and evaluation counts varied by method. All scientific records matched the preceding verified panel. The independent audit checked 560 inventories, process peak RSS records and commands, 336 native schema and trace contracts, and 1,120 RF values. Missing, unavailable, failed, partial, timed-out and reused counts were zero.
+
+| Method | Successful / planned | Normalized unrooted RF | Family-mean wall s | Reused runs |
+| --- | ---: | ---: | ---: | ---: |
+| GeneRax DL | 112/112 | 0.1300 | 0.1736 | 0 |
+| GeneRax DTL | 112/112 | 0.0981 | 0.1794 | 0 |
+| Aioi DL | 112/112 | 0.1336 | 0.2498 | 0 |
+| Aioi DTL | 112/112 | 0.1046 | 0.2337 | 0 |
+| Aioi DTLX | 112/112 | 0.0866 | 0.5898 | 0 |
+
+[Measurements and reproduction](validation/dtlx-final-eta-zero-20261205.md)
+
 ## December 4 — Parallel full-pattern fixed-tree LG+R4 fits
 
 The actual combined Release binary completed all 560 fresh fits on December 4 JST. Each method completed 112 inputs across 20 families at the shared one-worker, 60-second ceiling. The scientific records matched the preceding build. The independent audit verified all 560 inventories and 1,120 RF values. Failed, partial, timeout, unavailable, missing and reused counts were zero.

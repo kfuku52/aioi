@@ -777,10 +777,12 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
     cpu.finish_search();
     const double search_wall=cpu.wall_elapsed();
     const unsigned limit=std::min(detail::max_postsearch_workers,options.threads);
-    const bool allow_workers=infer && !MemoryBudget::current() && constant_undated && report.reconciliation=="DTL" &&
+    const bool allow_workers=infer && !MemoryBudget::current() && constant_undated &&
                              report.alignment.masks.size()>=1000;
-    const unsigned diagnostic_workers=allow_workers && estimator?limit:1;
-    const unsigned verification_workers=allow_workers && dtl && report.species_tree.nodes.size()>=256?limit:1;
+    const bool ordinary_dtl=report.reconciliation=="DTL";
+    const unsigned diagnostic_workers=allow_workers && ordinary_dtl && estimator?limit:1;
+    const bool verify_in_parallel=ordinary_dtl || (report.reconciliation=="DTLX" && eta==0);
+    const unsigned verification_workers=allow_workers && verify_in_parallel && dtl && report.species_tree.nodes.size()>=256?limit:1;
     if(progress) progress->analysis_state("final_verification",result);
     TimingScope verification_timing(TimingPhase::final_verification);
     // Search has finished. Keep metadata for the report, but release its large
