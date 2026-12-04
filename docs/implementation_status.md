@@ -1,3 +1,7 @@
+## December 5 — Compact DNA internal site representatives
+
+The bounded native four-state FreeRate likelihood stores internal representative indices in a 16-bit slab and widens them for the existing branch kernels. Three eight-core GTR+R4/DTL comparisons on 10,000 copies reproduced scientific outputs at 1,050,000 evaluations and reduced matched branch RSS by 44.13–44.25 MiB. Whole-process peak RSS fell by 28.68–163.84 MiB. Wall changes varied with run order and selected-core activity, and process CPU rose by 0.16–0.55%. The native LG+R4 guard matched scientific outputs and peak RSS within 0.02 MiB after rounding. Checked native probes, 111 Release/reference CTests and all 560 fresh standing fits passed. [Measurements and reproduction](validation/dna-narrow-native-representatives-20261205.md)
+
 ## December 5 — Packed LG cherry partials
 
 The native shared-root LG workspace stores one conditional row per exact site class for qualifying cherries. Two eight-core Kew 10,000-sequence LG+R4 comparisons reproduced all scientific output at the first-round boundary of 1,181,013 evaluations. Peak RSS fell by 790–791 MiB (19.2%) and elapsed time grew by 0.52–1.42%. The 1,050,000-evaluation GTR+R4/DTL control matched scientific output and had mixed elapsed changes by order. Integrated first-fit guards also matched the scientific results. Five checked native probes, 111 Release/reference CTests and all 560 fresh standing fits passed. [Measurements and reproduction](validation/lg-packed-cherries-20261205.md)

@@ -1061,6 +1061,13 @@ struct SequenceLikelihood::Impl {
     // Per-node exact site representatives. A pair of child representatives
     // defines equal partials/scales for every category, independent of rates.
     std::vector<std::vector<std::size_t>> native_representatives;
+    // Only internal rows occupy the compact representative slab.
+    std::vector<std::uint16_t> compact_representative_storage;
+    std::vector<std::size_t> compact_representative_offsets;
+    // Deferred branch rows borrow these spans until synchronous dispatch
+    // completes. A scalar row is consumed before preparing the next one.
+    std::array<std::vector<std::size_t>,maximum_branch_rows> branch_representative_scratch;
+    std::vector<std::size_t> scalar_representative_scratch;
     std::vector<Key> native_representative_keys;
     std::vector<std::uint64_t> native_representative_tokens;
     std::vector<unsigned char> native_tip_rows;
@@ -1390,7 +1397,13 @@ struct SequenceLikelihood::Impl {
             native_matrix_storage.resize(product(n,matrix_width));
             native_partials.resize(n);native_scales.resize(n);native_matrices.resize(n);
             const auto* cherry_layout=cherry_storage();
-            std::size_t partial_offset=0,scale_offset=tips?scale_width:0;
+            const bool compact_classes=bounded_observations && shared_root && substitution.states==4 &&
+                sizeof(std::size_t)>=sizeof(std::uint64_t) &&
+                sites-1<=std::numeric_limits<std::uint16_t>::max();
+            if(compact_classes) compact_representative_storage.resize(product(n-tips,sites));
+            else std::vector<std::uint16_t>{}.swap(compact_representative_storage);
+            compact_representative_offsets.assign(compact_classes?n:0,0);
+            std::size_t partial_offset=0,scale_offset=tips?scale_width:0,representative_offset=0;
             for(std::size_t id=0;id<n;++id) {
                 const bool tip=compact_tip(id);
                 const bool detached=cherry_layout && cherry_layout->cherry_rows[id].detached;
@@ -1399,11 +1412,17 @@ struct SequenceLikelihood::Impl {
                 native_scales[id]={native_scale_storage.data()+(tip?0:scale_offset),scale_width};
                 native_matrices[id]={native_matrix_storage.data()+id*matrix_width,matrix_width};
                 partial_offset+=width;
-                if(!tip) scale_offset+=scale_width;
+                if(!tip) {
+                    scale_offset+=scale_width;
+                    if(compact_classes) {
+                        compact_representative_offsets[id]=representative_offset;
+                        representative_offset+=sites;
+                    }
+                }
             }
             compact_row_taxon.clear();
             if(compact_native_tips) compact_row_taxon.assign(n,std::numeric_limits<std::size_t>::max());
-            native_representatives.assign(n,{});
+            native_representatives.assign(compact_classes?0:n,{});
             native_representative_keys.assign(n,{});
             native_representative_tokens.assign(n,0);
             native_keys.assign(n,0);native_lengths.assign(n,std::numeric_limits<double>::quiet_NaN());
@@ -1486,6 +1505,10 @@ struct SequenceLikelihood::Impl {
             if constexpr (packed) return partial_row(child,pins,cherries);
             else return dense_partial_row(child,pins);
         };
+        const bool compact_classes=!packed && !compact_representative_offsets.empty();
+        auto compact_representative_row=[&](NodeId id) {
+            return std::span(compact_representative_storage).subspan(compact_representative_offsets[id],sites);
+        };
         std::size_t ancestors=order.size();
         for(auto id:order) {
             --ancestors;
@@ -1505,7 +1528,6 @@ struct SequenceLikelihood::Impl {
             }
             timing_count(TimingCounter::native_partials);
             auto values=native_partials[id];auto scales=native_scales[id];
-            auto& representatives=native_representatives[id];
             const bool dna_repeats=shared_root && substitution.states==4 && substitution.free_rate && !MemoryBudget::current();
             const bool use_repeats=(dna_repeats || substitution.states==20 || (substitution.states==61 && !MemoryBudget::current())) && sites>=64;
             Key repeat_key{};
@@ -1516,6 +1538,7 @@ struct SequenceLikelihood::Impl {
             if(use_repeats && (!native_representative_tokens[id] || native_representative_keys[id]!=repeat_key)) {
             if(node.leaf()) {
                 if(!dna_tip_masks || !compact_tip(id)) {
+                    auto& representatives=native_representatives[id];
                     representatives.resize(sites);
                     std::unordered_map<std::uint64_t,std::size_t> first;
                     first.reserve(std::min(sites,std::size_t{256}));
@@ -1525,7 +1548,6 @@ struct SequenceLikelihood::Impl {
                     }
                 }
             } else {
-                representatives.resize(sites);
                 const auto a=node.children[0],b=node.children[1];
                 struct Pair {
                     std::size_t a,b;
@@ -1540,23 +1562,33 @@ struct SequenceLikelihood::Impl {
                 first.reserve(sites);
                 const bool masks_a=dna_tip_masks && compact_tip(a);
                 const bool masks_b=dna_tip_masks && compact_tip(b);
-                if(masks_a || masks_b) {
-                    const auto taxon_a=dependencies[a][1],taxon_b=dependencies[b][1];
-                    const auto& reps_a=native_representatives[a];
-                    const auto& reps_b=native_representatives[b];
-                    // Each key component uses a single representation across sites.
-                    // Equal tip masks select the same first site as the old tip IDs.
-                    for(std::size_t site=0;site<sites;++site) {
-                        const std::size_t ra=masks_a?static_cast<std::size_t>(patterns.masks[site][taxon_a]):reps_a[site];
-                        const std::size_t rb=masks_b?static_cast<std::size_t>(patterns.masks[site][taxon_b]):reps_b[site];
-                        auto [it,added]=first.emplace(Pair{ra,rb},site);
-                        representatives[site]=it->second;
+                auto build_classes=[&](auto representatives,auto reps_a,auto reps_b) {
+                    using Site=typename decltype(representatives)::value_type;
+                    if(masks_a || masks_b) {
+                        const auto taxon_a=dependencies[a][1],taxon_b=dependencies[b][1];
+                        // Each key component uses a single representation across sites.
+                        // Equal tip masks select the same first site as the old tip IDs.
+                        for(std::size_t site=0;site<sites;++site) {
+                            const std::size_t ra=masks_a?static_cast<std::size_t>(patterns.masks[site][taxon_a]):reps_a[site];
+                            const std::size_t rb=masks_b?static_cast<std::size_t>(patterns.masks[site][taxon_b]):reps_b[site];
+                            auto [it,added]=first.emplace(Pair{ra,rb},site);
+                            representatives[site]=static_cast<Site>(it->second);
+                        }
+                    } else {
+                        for(std::size_t site=0;site<sites;++site) {
+                            auto [it,added]=first.emplace(Pair{reps_a[site],reps_b[site]},site);
+                            representatives[site]=static_cast<Site>(it->second);
+                        }
                     }
+                };
+                if(compact_classes) {
+                    const auto reps_a=masks_a?std::span<std::uint16_t>{}:compact_representative_row(a);
+                    const auto reps_b=masks_b?std::span<std::uint16_t>{}:compact_representative_row(b);
+                    build_classes(compact_representative_row(id),reps_a,reps_b);
                 } else {
-                    for(std::size_t site=0;site<sites;++site) {
-                        auto [it,added]=first.emplace(Pair{native_representatives[a][site],native_representatives[b][site]},site);
-                        representatives[site]=it->second;
-                    }
+                    auto& wide=native_representatives[id];
+                    wide.resize(sites);
+                    build_classes(std::span(wide),std::span(native_representatives[a]),std::span(native_representatives[b]));
                 }
             }
             // Repeat classes depend on masks/topology, not lengths or model.
@@ -1587,6 +1619,15 @@ struct SequenceLikelihood::Impl {
                 detached=cherries->cherry_rows[id].detached;
                 if(detached) values=cherry_destination(*cherries,tree,id,parallel);
             }
+            std::span<const std::size_t> representatives;
+            if(use_repeats) {
+                if(compact_classes) {
+                    auto& scratch=parallel?branch_representative_scratch[branch_rows.size()]:scalar_representative_scratch;
+                    const auto compact=compact_representative_row(id);
+                    scratch.assign(compact.begin(),compact.end());
+                    representatives=scratch;
+                } else representatives=native_representatives[id];
+            }
             std::span<const double> left_child,right_child;
             if(node.children.size()==2) {
                 left_child=child_row(node.children[0]);
@@ -1596,7 +1637,7 @@ struct SequenceLikelihood::Impl {
                 const auto a=node.children[0],b=node.children[1];
                 branch_rows.push_back({values,scales,{left_child,right_child},{native_scales[a],native_scales[b]},
                                        {native_matrices[a],native_matrices[b]},{compact_tip(a),compact_tip(b)},
-                                       use_repeats?std::span<const std::size_t>(representatives):std::span<const std::size_t>{},
+                                       representatives,
                                        projected,stable,store});
             };
             if(project && ancestors<branch_projections.size() && node.children.size()==2 &&
@@ -1621,7 +1662,7 @@ struct SequenceLikelihood::Impl {
                     else if(protein_projection)
                         protein_branch_rows(values,scales,{left_child,right_child},{native_scales[a],native_scales[b]},
                             {native_matrices[a],native_matrices[b]},{compact_tip(a),compact_tip(b)},substitution.rates,
-                            use_repeats?std::span<const std::size_t>(representatives):std::span<const std::size_t>{},
+                            representatives,
                             stable,store,slot.projected,0,sites);
 #endif
                     else dna_branch_rows(values,scales,{left_child,right_child},{native_scales[a],native_scales[b]},
@@ -1948,7 +1989,10 @@ struct SequenceLikelihood::Impl {
         drop(edge_inside_projection);
         drop(scale_indices);drop(operations);drop(transition_buffer);drop(transition_cache);drop(transition_factors);
         protein_workspace.reset();
-        drop(native_representatives);drop(native_representative_keys);drop(native_representative_tokens);
+        drop(native_representatives);drop(compact_representative_storage);drop(compact_representative_offsets);
+        drop(native_representative_keys);drop(native_representative_tokens);
+        drop(scalar_representative_scratch);
+        for(auto& scratch:branch_representative_scratch) drop(scratch);
         drop(native_partials);drop(native_scales);drop(native_matrices);drop(native_tip_rows);drop(compact_row_taxon);
         drop(native_partial_storage);drop(native_scale_storage);drop(native_matrix_storage);
         drop(observation_slot);drop(observation_rows);
@@ -2739,18 +2783,19 @@ void SequenceLikelihood::prepare_edge_likelihood(const Tree& tree,NodeId edge,Ed
         impl_->sibling_message(tree,edge,slot,edge_slot);
     }
     const auto edge_row=impl_->partial_row(edge);
-    const auto& representatives=impl_->native_representatives[edge];
     // Bound retained scratch to one profile. The native representative row is
     // valid after prepare_native, and the projection is overwritten on each call.
     constexpr std::size_t max_projection_patterns=2048;
     const bool reuse_projection=native_fixed_rows && n==20 && s.free_rate && categories==4 &&
         impl_->incremental && !tree.nodes[edge].leaf() && !MemoryBudget::current() &&
         count>=64 && count<=max_projection_patterns && impl_->native_representative_tokens[edge] &&
-        representatives.size()==count &&
+        impl_->native_representatives[edge].size()==count &&
         std::ranges::equal(s.empirical_exchangeabilities,detail::lg_exchangeabilities);
     auto& projected=impl_->edge_inside_projection;
     if(reuse_projection) projected.resize(count*categories*n);
     auto assemble_profile=[&]<bool Reuse>() {
+    std::span<const std::size_t> representatives;
+    if constexpr(Reuse) representatives=impl_->native_representatives[edge];
     for(std::size_t site=0;site<count;++site) {
         for(std::size_t cat=0;cat<categories;++cat) {
             const auto k=site*categories+cat,offset=k*n,inside_offset=(edge_tip?site:k)*n;
