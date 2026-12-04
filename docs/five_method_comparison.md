@@ -1,3 +1,17 @@
+## December 4 — Parallel SPR sequence preparation
+
+All 560 standing JC fits completed, covering 112 inputs from 20 families. The five methods reproduced the preceding build's scientific records. The independent verifier checked all 560 inventories and 1,120 RF values. Failed, partial, timeout, unavailable and missing counts were zero. Each fit shared the one-worker and 60-second ceiling. The 336 Aioi timings were measured on December 4 JST. The 224 GeneRax timings were measured on December 2 JST and reused by verified exact execution key.
+
+| Method | Successful / planned | Normalized unrooted RF | Family-mean wall s | Reused runs |
+| --- | ---: | ---: | ---: | ---: |
+| GeneRax DL | 112/112 | 0.1300 | 0.2794 | 112 |
+| GeneRax DTL | 112/112 | 0.0981 | 0.3050 | 112 |
+| Aioi DL | 112/112 | 0.1336 | 0.2591 | 0 |
+| Aioi DTL | 112/112 | 0.1046 | 0.2402 | 0 |
+| Aioi DTLX | 112/112 | 0.0866 | 0.5975 | 0 |
+
+[Large FreeRate benchmark and executable receipt](validation/spr-workspace-preparation-20261204.md)
+
 ## December 4 — Transposed rooted NNI reconciliation scoring
 
 The Release binary completed the frozen JC panel of 112 inputs from 20 families in each of the five methods. All 560 scientific records matched the preceding build, with 1,120 independently recalculated RF values and checksum-verified output inventories. Failed, partial, timeout, unavailable and missing counts were zero. The common ceiling was one worker and 60 seconds per process. The 336 Aioi timings were freshly measured on December 4 JST. The 224 GeneRax timings were measured on December 2 and reused by exact execution key.

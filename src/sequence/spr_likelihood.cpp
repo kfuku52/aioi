@@ -317,8 +317,8 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         block(States==4 ? (large_local ? 16 : 64) : (large_local ? 8 : 16)),
         radius(maximum_radius),cuts_per_batch(States==4 || (threads>=8 && p.taxa.size()>=500 && p.taxa.size()<1000)?128:16),
         tree(t),patterns(p),model(s),order(postorder(t)),position(t.nodes.size()),taxon(t.nodes.size()),outside_offset(t.nodes.size()),
-        edge(t.nodes.size()),inside(t.nodes.size()*block),full(inside.size()),
-        half(inside.size()),
+        edge(t.nodes.size()),inside(large_local?0:t.nodes.size()*block),full(t.nodes.size()*block),
+        half(full.size()),
         requested_workers(std::clamp(threads,1u,!maximum_radius && p.taxa.size()>=500 && p.taxa.size()<1000?8u:4u)),activity(shared_activity) {
         if(s.states!=States||s.rates.size()!=4||s.weights.size()!=4)
             invalid("SPR midpoint scoring requires four rate categories");
@@ -344,40 +344,44 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         if(radius) source_outside.resize(internal_nodes*block);
     }
 
-    void prepare_inside(std::size_t begin,std::size_t width) {
+    // The large workspace can reconstruct an unprojected row from its children.
+    Site<States> source_inside(NodeId id,std::size_t begin,std::size_t i) const {
+        const auto& node=tree.nodes[id];
+        if(node.leaf()) return tip_likelihood<States>(patterns.masks[begin+i][taxon[id]]);
+        return product(full[node.children[0]*block+i],full[node.children[1]*block+i]);
+    }
+
+    void prepare_inside(std::size_t begin,std::size_t first,std::size_t last) {
         for(auto id:order) {
-            const auto& node=tree.nodes[id];
-            for(std::size_t i=0;i<width;++i) {
-                auto& row=inside[id*block+i];
-                if(node.leaf()) row=tip_likelihood<States>(patterns.masks[begin+i][taxon[id]]);
-                else row=product(full[node.children[0]*block+i],full[node.children[1]*block+i]);
-                if(id!=tree.root) {
-                    full[id*block+i]=project(edge[id].full,row);
-                    if(half_needed.empty()||half_needed[id]) half[id*block+i]=project(edge[id].half,row);
-                }
+            if(id==tree.root) continue;
+            for(std::size_t i=first;i<last;++i) {
+                const auto row=source_inside(id,begin,i);
+                if(!large_local) inside[id*block+i]=row;
+                full[id*block+i]=project(edge[id].full,row);
+                if(half_needed.empty()||half_needed[id]) half[id*block+i]=project(edge[id].half,row);
             }
         }
         if(!radius) for(auto& worker:workers)
-            set_outside_root(worker.outside,outside_offset[tree.root],width);
+            set_outside_root(worker.outside,outside_offset[tree.root],first,last);
     }
 
-    void set_outside_root(std::vector<Site<States>>& rows,std::size_t offset,std::size_t width) {
-        for(std::size_t i=0;i<width;++i) {
+    void set_outside_root(std::vector<Site<States>>& rows,std::size_t offset,std::size_t first,std::size_t last) {
+        for(std::size_t i=first;i<last;++i) {
             auto& root=rows[offset+i];
             for(auto& category:root.values) std::fill_n(category,States,1.);
             root.exponent=0;
         }
     }
 
-    void prepare_original_outside(std::size_t width) {
-        set_outside_root(source_outside,outside_offset[tree.root],width);
+    void prepare_original_outside(std::size_t first,std::size_t last) {
+        set_outside_root(source_outside,outside_offset[tree.root],first,last);
         for(auto it=order.rbegin();it!=order.rend();++it) {
             const auto parent=*it;
             const auto& c=tree.nodes[parent].children;
             for(std::size_t side=0;side<c.size();++side) {
                 const auto child=c[side];
                 if(tree.nodes[child].leaf()||(!outside_needed.empty()&&!outside_needed[child])) continue;
-                for(std::size_t i=0;i<width;++i)
+                for(std::size_t i=first;i<last;++i)
                     source_outside[outside_offset[child]+i]=project(edge[child].full,
                         product(source_outside[outside_offset[parent]+i],full[c[1-side]*block+i]));
             }
@@ -442,7 +446,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         toward_parent[sibling]=changed_full.data();
         toward_midpoint[sibling]=changed_half.data();
         for(std::size_t i=0;i<width;++i) {
-            const auto& row=inside[sibling*block+i];
+            const auto row=large_local ? source_inside(sibling,begin,i) : inside[sibling*block+i];
             toward_parent[sibling][i]=project(cut.sibling_edge.full,row);
             toward_midpoint[sibling][i]=project(cut.sibling_edge.half,row);
         }
@@ -544,8 +548,23 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         for(std::size_t begin=0;begin<patterns.masks.size();begin+=block) {
             if(CpuBudget::expired()) return false;
             const auto width=std::min(block,patterns.masks.size()-begin);
-            prepare_inside(begin,width);
-            if(radius) prepare_original_outside(width);
+            if(large_local && count>1 && width>=2*count) {
+                // Each worker fills its site range in both passes. Graft
+                // scoring starts after the preparation workers have joined.
+                auto prepare=[&](std::size_t worker) {
+                    const auto first=worker*width/count;
+                    const auto last=(worker+1)*width/count;
+                    prepare_inside(begin,first,last);
+                    prepare_original_outside(first,last);
+                };
+                std::vector<std::jthread> pool;
+                pool.reserve(count-1);
+                for(std::size_t worker=1;worker<count;++worker) pool.emplace_back(prepare,worker);
+                prepare(0);
+            } else {
+                prepare_inside(begin,0,width);
+                if(radius) prepare_original_outside(0,width);
+            }
             std::atomic_bool cancelled=false;
             if(count==1) {
                 SprScoringActivity::Scope scoring(activity);

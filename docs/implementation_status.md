@@ -1,3 +1,9 @@
+## December 4 — Parallel site preparation for large radius-four SPR
+
+Native large-tree GTR+R4 and LG+R4 SPR scoring now prepares independent site ranges in parallel. The scorer reconstructs the unprojected sibling row from existing child likelihoods and keeps only the projected rows for reuse across cuts. Parallel preparation finishes before ordered candidate scoring. The existing four-category eligibility and protein AVX gate apply.
+
+The fixed-candidate and fixed-evaluation Shirokane pairs reproduced scores, candidate order, fitted parameters, tree and branch lengths. The Release build passed 111/111 reference-enabled checks and the focused ASan/UBSan and GCC checks passed. The standing five-method comparison passed all 560 fits and the independent audit checked 1,120 RF values. The validation record includes multi-family throughput, the empirical controls and the status of the matched-wall runs. [Runs and evidence](validation/spr-workspace-preparation-20261204.md)
+
 ## December 4 — Transposed rooted NNI reconciliation scoring
 
 Eligible large positive-transfer DTL scans evaluate rooted NNIs with the existing transposed SPR workspace. On Shirokane, the two GTR+R4 and two LG+R4 comparisons reproduced their exact fitted outputs. End-to-end times fell by approximately 6–12%. The direct fixed-tree check covered 19,996 moves per alphabet with a maximum DTL discrepancy of 2.19 × 10⁻¹¹. Both matched whole-search FreeRate profile pairs returned the same result, and directional cache retention slightly increased root-scoring time. The combined Release/reference, focused sanitizer and GCC checks passed. [Measurements and reproducibility](validation/large-rooted-nni-20261204.md)
