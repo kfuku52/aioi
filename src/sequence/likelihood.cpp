@@ -2979,6 +2979,7 @@ SequenceLikelihood::FixedModelFit::FixedModelFit(SequenceLikelihood& owner, cons
         kernel.substitution.states==4 && kernel.substitution.rates.size()==4 && kernel.substitution.free_rate;
     const auto pattern_count = kernel.patterns.masks.size();
     const bool supported_workers = kernel.model_fit_workers == 8 ||
+        (gtr_bands && (kernel.model_fit_workers == 2 || kernel.model_fit_workers == 4)) ||
         (beagle_matrix_fit_ && kernel.model_fit_workers == 4 && pattern_count == 256);
     try_beagle_bands_ = (beagle_matrix_fit_ || gtr_bands) && !kernel.share_requested && supported_workers &&
         kernel.taxa.size() >= 8192 &&

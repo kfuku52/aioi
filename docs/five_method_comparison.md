@@ -1,3 +1,17 @@
+## December 5 — Two-worker fixed-branch GTR site bands
+
+The integrated Release executable completed all 560 fresh JC fits from the 112-input, 20-family suite. The five methods matched the preceding scientific records. Each used one worker and a common 60-second wall ceiling. Consumed times and evaluation counts varied. Independent verification checked 560 inventories, commands and peak-RSS measurements, 336 native search contracts and 1,120 RF values. Missing, unavailable, failed, partial, timed-out and reused counts were zero. Native x86 runs separately exercised the two-worker GTR+R4 change.
+
+| Method | Version | Successful / planned | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.1781 | 11.24 |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.1861 | 11.29 |
+| Aioi DL | 0.1.47-dev | 112/112 | 0.1336 | 0.2559 | 7.02 |
+| Aioi DTL | 0.1.47-dev | 112/112 | 0.1046 | 0.2390 | 7.07 |
+| Aioi DTLX | 0.1.47-dev | 112/112 | 0.0866 | 0.5967 | 9.07 |
+
+[Two-worker fixed-branch GTR validation](validation/gtr-two-worker-fixed-fit-site-bands-20261205.md)
+
 ## December 5 — Fixed-branch GTR site bands up to 1,536 patterns
 
 The integrated Release executable completed 560 fresh JC fits on the 112-input, 20-family suite. Scientific records matched the preceding verified panel. Each method used one worker and a common 60-second wall ceiling. Consumed times and evaluation counts varied. The independent audit checked 560 inventories, commands and peak-RSS measurements, 336 native search contracts and 1,120 RF values. Missing, unavailable, failed, partial, timed-out and reused counts were zero. The x86 Kew DNA runs separately exercised the larger GTR+R4 band widths.

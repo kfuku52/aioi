@@ -1,3 +1,7 @@
+## December 5 — Two-worker fixed-branch GTR site bands
+
+Eligible nonshared x86 GTR+R4 fixed-branch fits can use the existing two site bands with two or four requested numerical workers. On the 10,000-copy Simulation A alignment with two pinned cores, the qualified 100-evaluation pair matched the fitted model, tree and independent likelihood. Whole-process wall fell from 30.51 to 16.44 seconds, CPU from 30.33 to 29.49 seconds, and peak RSS rose 6.00 MiB. The reverse pair exceeded the measured activity threshold. Requested-four direct controls and composed Kew 1,414-pattern and recovery checks passed, along with 111 Release/reference tests and all 560 fresh standing fits. [Measurements and reproduction](validation/gtr-two-worker-fixed-fit-site-bands-20261205.md)
+
 ## December 5 — Fixed-branch GTR site bands up to 1,536 patterns
 
 The nonshared x86 GTR+R4 fitter can split even 768–1,536-pattern inputs into two equal site bands. On the 1,414-pattern Kew DNA alignment with 10,000 taxa, the activity-qualified 100-evaluation pair matched the model, tree and independent score, with wall 47.41 → 26.36 seconds, CPU 47.06 → 45.73 seconds, and peak RSS about 6 MiB higher. The other order reproduced the scientific result and exceeded the co-load difference threshold. Composed native controls, 111 Release/reference tests and all 560 fresh standing fits passed. [Measurements and reproduction](validation/gtr-larger-fixed-fit-site-bands-20261205.md)
