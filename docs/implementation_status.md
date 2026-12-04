@@ -1,3 +1,7 @@
+## December 4 — Parallel full-pattern fixed-tree LG+R4 fits
+
+The native eight-worker LG+R4 fitter can split a balanced tree at one subtree while sharing the full pattern-class layout. Unsuitable cuts retain the existing two-band implementation. Two paired 705,000-evaluation DTL searches on 10,000 copies reproduced the fitted model, tree, scores and accepted trace, with an 8.1% median elapsed reduction. The Kew 4471 sequence-only first round reproduced all 1,181,013 evaluations and outputs, with wall time 528.45 → 524.38 seconds and CPU 942.69 → 834.44 seconds. The combined Release/reference build passed 111 tests and reproduced all 560 fresh standing fits. [Reproducible fit and search evidence](validation/lg-fixed-model-frontier-20261204.md)
+
 ## December 4 — Conditional DTLX roots at positive eta
 
 Constant undated DTLX can evaluate positive-eta root likelihoods from dense directional inside values, preserving the independent solver's ordered X1 mixture. On OG0000042, all 1,001 scores and weights matched and both 256-draw support reports agreed. The AMD EPYC conditional pair took 11.78 and 4.51 seconds at about 81 MiB peak RSS. The positive-eta 10,000-copy probe returned all 19,997 weights in 143.20 seconds and matched each of three independently rescored roots. The combined CLI still used the sampler preflight to skip root weighting when its mixed-root support was guaranteed unavailable. Release/reference passed 111/111 CTests and all 560 standing fits matched. [Measurements and reproducibility](validation/dtlx-positive-eta-roots-20261204.md)

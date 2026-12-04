@@ -15,6 +15,7 @@
 #include <exception>
 #include <iomanip>
 #include <limits>
+#include <latch>
 #include <map>
 #include <numeric>
 #include <numbers>
@@ -1796,6 +1797,110 @@ struct SequenceLikelihood::FixedModelFit::PatternBand {
     PruningBuffers serial;
     std::array<CategoryBuffers, 4> categories;
     Buffer combined_root;
+    std::array<CategoryBuffers, 4> frontier_categories;
+    std::optional<NodeId> frontier_root;
+    std::size_t frontier_end = 0;
+    std::size_t frontier_join = 0;
+
+    static void allocate(PruningBuffers& pruning, std::span<const std::size_t> slot_sizes,
+                         std::size_t states, std::size_t stride) {
+        pruning.slots.resize(slot_sizes.size());
+        for (std::size_t i = 0; i < pruning.slots.size(); ++i) {
+            const auto rows = slot_sizes[i] * stride;
+            pruning.slots[i].partials.resize(rows * states);
+            pruning.slots[i].scales.resize(rows);
+        }
+    }
+
+    bool prepare_frontier(const Tree& tree) {
+        constexpr std::size_t states = 20;
+        std::vector<double> own(tree.nodes.size()), subtree(tree.nodes.size()), ancestors(tree.nodes.size());
+        auto rows = [&](NodeId id) {
+            const auto& entry = classes.nodes[id];
+            return tree.nodes[id].leaf() ? entry.masks.size() : entry.children.size();
+        };
+        for (const auto id : classes.order) {
+            const auto& children = tree.nodes[id].children;
+            const auto parent_rows = rows(id);
+            if (children.empty()) {
+                own[id] = 1 + parent_rows;
+            } else {
+                const auto child_rows = rows(children[0]) + rows(children[1]);
+                const bool projected = parent_rows >= 8 && child_rows <= parent_rows + parent_rows / 2 &&
+                                       child_rows <= (2 * 1024 * 1024) / (states * sizeof(double));
+                // Scale by one child projection. A transition pair costs about
+                // 86 projected rows, and a direct row about three.
+                own[id] = 86 + (projected ? child_rows + parent_rows : 3 * parent_rows);
+            }
+            subtree[id] = own[id];
+            for (const auto child : children) subtree[id] += subtree[child];
+        }
+        const auto total = subtree[tree.root];
+        double best = 0.6 * total;
+        for (auto it = classes.order.rbegin(); it != classes.order.rend(); ++it) {
+            const auto id = *it;
+            if (const auto parent = tree.nodes[id].parent) {
+                ancestors[id] = ancestors[*parent] + own[*parent];
+                if (ancestors[id] <= 0.02 * total) {
+                    const auto critical = std::max(subtree[id], total - subtree[id] - ancestors[id]) + ancestors[id];
+                    if (critical < best) {
+                        best = critical;
+                        frontier_root = id;
+                    }
+                }
+            }
+        }
+        if (!frontier_root) return false;
+        const auto cut = *frontier_root;
+        enum class Region : unsigned char { main, frontier, ancestors };
+        std::vector<Region> regions(tree.nodes.size(), Region::main);
+        regions[cut] = Region::frontier;
+        for (auto it = classes.order.rbegin(); it != classes.order.rend(); ++it)
+            if (regions[*it] == Region::frontier)
+                for (const auto child : tree.nodes[*it].children) regions[child] = Region::frontier;
+        for (auto parent = tree.nodes[cut].parent; parent; parent = tree.nodes[*parent].parent)
+            regions[*parent] = Region::ancestors;
+
+        std::vector<NodeId> order;
+        order.reserve(classes.order.size());
+        for (const auto id : classes.order)
+            if (regions[id] == Region::frontier) order.push_back(id);
+        frontier_end = order.size();
+        for (const auto id : classes.order)
+            if (regions[id] == Region::main) order.push_back(id);
+        frontier_join = order.size();
+        for (const auto id : classes.order)
+            if (regions[id] == Region::ancestors) order.push_back(id);
+        classes.order.swap(order);
+
+        auto slots_for = [&](std::span<const NodeId> schedule, bool uses_external_child) {
+            std::vector<std::size_t> sizes, reusable;
+            for (const auto id : schedule) {
+                auto& entry = classes.nodes[id];
+                if (reusable.empty()) {
+                    entry.slot = sizes.size();
+                    sizes.push_back(rows(id));
+                } else {
+                    entry.slot = reusable.back();
+                    reusable.pop_back();
+                    sizes[entry.slot] = std::max(sizes[entry.slot], rows(id));
+                }
+                for (const auto child : tree.nodes[id].children)
+                    if (!uses_external_child || child != cut) reusable.push_back(classes.nodes[child].slot);
+            }
+            return sizes;
+        };
+        const auto schedule = std::span(classes.order);
+        const auto remote = slots_for(schedule.first(frontier_end), false);
+        const auto main = slots_for(schedule.subspan(frontier_end), true);
+        for (std::size_t cat = 0; cat < categories.size(); ++cat) {
+            allocate(categories[cat].pruning, main, states, 1);
+            auto& extra = frontier_categories[cat];
+            allocate(extra.pruning, remote, states, 1);
+            extra.matrices.resize(extra.keys.size() * states * states);
+        }
+        return true;
+    }
 
 #if AIOI_APPLE_ARM64_CLANG21_RELEASE || AIOI_NATIVE_AVX20_ENABLED
     template<std::size_t States, std::size_t Categories>
@@ -1820,19 +1925,11 @@ struct SequenceLikelihood::FixedModelFit::PatternBand {
                 bool serial_fit)
         : classes(tree, masks, kernel.taxa) {
         const auto states = kernel.substitution.states;
-        auto allocate = [&](PruningBuffers& pruning, std::size_t stride) {
-            pruning.slots.resize(classes.slot_sizes.size());
-            for (std::size_t i = 0; i < pruning.slots.size(); ++i) {
-                const auto rows = classes.slot_sizes[i] * stride;
-                pruning.slots[i].partials.resize(rows * states);
-                pruning.slots[i].scales.resize(rows);
-            }
-        };
         if (serial_fit) {
-            allocate(serial, 4);
+            allocate(serial, classes.slot_sizes, states, 4);
         } else {
             for (auto& category : categories) {
-                allocate(category.pruning, 1);
+                allocate(category.pruning, classes.slot_sizes, states, 1);
                 category.matrices.resize(category.keys.size() * states * states);
             }
             const auto rows = classes.nodes[tree.root].children.size() * 4;
@@ -1924,7 +2021,8 @@ struct SequenceLikelihood::FixedModelFit::PatternBand {
 
     template<std::size_t States, std::size_t Categories, class CopyTransition>
     void prune(const Tree& tree, const Substitution& model, PruningBuffers& storage,
-               unsigned first_category, std::span<const std::uint8_t> log_categories, CopyTransition copy_transition) {
+               unsigned first_category, std::span<const std::uint8_t> log_categories, CopyTransition copy_transition,
+               std::span<const NodeId> order, const Buffer* external = nullptr) {
         auto& buffers = storage.slots;
 #if AIOI_APPLE_ARM64_CLANG21_RELEASE || AIOI_NATIVE_AVX20_ENABLED
         auto& projected_classes = storage.projected_classes;
@@ -1934,7 +2032,7 @@ struct SequenceLikelihood::FixedModelFit::PatternBand {
         constexpr bool share_projections = States == 4;
 #endif
 #endif
-        for (const NodeId id : classes.order) {
+        for (const NodeId id : order) {
             const auto& node = tree.nodes[id];
             const auto& entry = classes.nodes[id];
             auto& dst = buffers[entry.slot];
@@ -1948,8 +2046,8 @@ struct SequenceLikelihood::FixedModelFit::PatternBand {
             }
             const auto left = node.children[0];
             const auto right = node.children[1];
-            const auto& a = buffers[classes.nodes[left].slot];
-            const auto& b = buffers[classes.nodes[right].slot];
+            const auto& a = external && left == frontier_root ? *external : buffers[classes.nodes[left].slot];
+            const auto& b = external && right == frontier_root ? *external : buffers[classes.nodes[right].slot];
             std::array<double, States * States> left_matrix, right_matrix;
             for (std::size_t cat = 0; cat < Categories; ++cat) {
                 const auto rate = model.rates[first_category + cat];
@@ -2000,8 +2098,10 @@ struct SequenceLikelihood::FixedModelFit::PatternBand {
 
     template<std::size_t States>
     void prune_category(const Tree& tree, const Substitution& model, unsigned cat,
-                        std::span<const double> factors,std::span<const double> columns, std::span<const std::uint8_t> log_categories) {
-        auto& storage = categories[cat];
+                        std::span<const double> factors,std::span<const double> columns,
+                        std::span<const std::uint8_t> log_categories, bool frontier_worker = false,
+                        std::latch* frontier_ready = nullptr, const std::exception_ptr* remote_error = nullptr) {
+        auto& storage = frontier_worker ? frontier_categories[cat] : categories[cat];
         // A different model can have different eigenvectors even at the same effective length.
         // Both signed zeros map to positive zero, so this key cannot be a cache hit.
         storage.keys.fill(std::bit_cast<std::uint64_t>(-0.0));
@@ -2017,7 +2117,23 @@ struct SequenceLikelihood::FixedModelFit::PatternBand {
             }
             std::copy_n(cached, out.size(), out.begin());
         };
-        prune<States, 1>(tree, model, storage.pruning, cat, log_categories, copy_transition);
+        const auto schedule = std::span(classes.order);
+        if (frontier_worker) {
+            prune<States, 1>(tree, model, storage.pruning, cat, log_categories, copy_transition,
+                             schedule.first(frontier_end));
+            return;
+        }
+        if (frontier_ready) {
+            prune<States, 1>(tree, model, storage.pruning, cat, log_categories, copy_transition,
+                             schedule.subspan(frontier_end, frontier_join - frontier_end));
+            frontier_ready->wait();
+            if (*remote_error) return;
+            const auto& external = frontier_categories[cat].pruning.slots[classes.nodes[*frontier_root].slot];
+            prune<States, 1>(tree, model, storage.pruning, cat, log_categories, copy_transition,
+                             schedule.subspan(frontier_join), &external);
+        } else {
+            prune<States, 1>(tree, model, storage.pruning, cat, log_categories, copy_transition, schedule);
+        }
         const auto& entry = classes.nodes[tree.root];
         const auto& root = storage.pruning.slots[entry.slot];
         for (std::size_t row = 0; row < entry.children.size(); ++row) {
@@ -2043,15 +2159,46 @@ struct SequenceLikelihood::FixedModelFit::Workspace {
     bool has_log_categories = false;
     std::vector<std::uint8_t> log_categories;
     double shortest_log_length=std::numeric_limits<double>::infinity();
-    PatternBand first;
+    std::optional<PatternBand> first;
     std::unique_ptr<PatternBand> second;
 
+    static bool consider_frontier(const Tree& tree, const Impl& kernel, unsigned count) {
+#if AIOI_NATIVE_AVX20_ENABLED
+        if (count != 8 || kernel.substitution.states != 20 || !native_avx20_available()) return false;
+        // Reject markedly unbalanced topologies before constructing a full
+        // class layout. The exact work estimate can narrow eligibility again.
+        const auto minimum = (tree.nodes.size() * 36 + 99) / 100;
+        const auto maximum = tree.nodes.size() * 64 / 100;
+        std::vector<std::size_t> subtree_size(tree.nodes.size(),1);
+        for (const auto id : postorder(tree)) {
+            for (const auto child : tree.nodes[id].children) subtree_size[id] += subtree_size[child];
+            if (subtree_size[id] >= minimum && subtree_size[id] <= maximum) return true;
+        }
+        return false;
+#else
+        (void)tree;
+        (void)kernel;
+        (void)count;
+        return false;
+#endif
+    }
+
     Workspace(const Tree& tree, const Impl& kernel, unsigned worker_count)
-        : workers(worker_count),edge_log_length(tree.nodes.size()),log_categories(tree.nodes.size()),
-          first(tree, kernel, std::span(kernel.patterns.masks).first(
-                    workers == 8 ? kernel.patterns.masks.size() / 2 : kernel.patterns.masks.size()), workers == 1) {
+        : workers(worker_count),edge_log_length(tree.nodes.size()),log_categories(tree.nodes.size()) {
+        const auto masks = std::span(kernel.patterns.masks);
+        const bool try_frontier = consider_frontier(tree, kernel, workers);
+        if (workers == 8) {
+            if (try_frontier) {
+                first.emplace(tree, kernel, masks, false);
+                if (!first->prepare_frontier(tree)) first.reset();
+            }
+            if (!first) {
+                first.emplace(tree, kernel, masks.first(masks.size() / 2), false);
+                second = std::make_unique<PatternBand>(tree, kernel, masks.subspan(masks.size() / 2), false);
+            }
+        } else first.emplace(tree, kernel, masks, workers == 1);
         std::vector<std::size_t> span_counts(tree.nodes.size());
-        for (NodeId id : first.classes.order) {
+        for (NodeId id : first->classes.order) {
             for (NodeId child : tree.nodes[id].children) {
                 const double length = tree.nodes[child].length.value_or(.1);
                 edge_log_length[child] = length > 0 ? std::log2(length) : -std::numeric_limits<double>::infinity();
@@ -2059,10 +2206,6 @@ struct SequenceLikelihood::FixedModelFit::Workspace {
                 span_counts[id] += length > 0 ? 1 : span_counts[child];
             }
             max_span = std::max(max_span, span_counts[id]);
-        }
-        if (workers == 8) {
-            const auto masks = std::span(kernel.patterns.masks);
-            second = std::make_unique<PatternBand>(tree, kernel, masks.subspan(masks.size() / 2), false);
         }
     }
 
@@ -2095,7 +2238,7 @@ struct SequenceLikelihood::FixedModelFit::Workspace {
         }
         has_log_categories = true;
         state_width.resize(tree.nodes.size());
-        for (NodeId id : first.classes.order) {
+        for (NodeId id : first->classes.order) {
             if (tree.nodes[id].leaf()) continue;
             std::uint8_t mask = 0;
             for (std::size_t cat = 0; cat < 4; ++cat) {
@@ -2125,11 +2268,25 @@ struct SequenceLikelihood::FixedModelFit::Workspace {
             for (std::size_t j = 0; j < States; ++j)
                 factors[i * States + j] = std::sqrt(model.frequencies[j] / model.frequencies[i]);
         std::array<std::exception_ptr, 8> errors{};
+        std::array<std::latch, 4> ready{std::latch{1}, std::latch{1}, std::latch{1}, std::latch{1}};
+        const bool frontier = first->frontier_root.has_value();
         auto run = [&](unsigned worker) {
+            if (frontier) {
+                const auto cat = worker % 4;
+                const bool cut_worker = worker >= 4;
+                try {
+                    first->prune_category<States>(tree, model, cat, factors, columns, log_categories,
+                                                 cut_worker, &ready[cat], &errors[cat + 4]);
+                } catch (...) {
+                    errors[worker] = std::current_exception();
+                }
+                if (cut_worker) ready[cat].count_down();
+                return;
+            }
             try {
                 const unsigned jobs = second ? 8 : 4;
                 for (unsigned job = worker; job < jobs; job += workers) {
-                    auto& band = job < 4 ? first : *second;
+                    auto& band = job < 4 ? *first : *second;
                     band.prune_category<States>(tree, model, job % 4, factors, columns, log_categories);
                 }
             } catch (...) {
@@ -2141,16 +2298,20 @@ struct SequenceLikelihood::FixedModelFit::Workspace {
         {
             std::vector<std::jthread> threads;
             threads.reserve(workers - 1);
-            for (unsigned w = 1; w < workers; ++w) {
-                threads.emplace_back([&, w] {
+            auto launch = [&](unsigned worker) {
+                threads.emplace_back([&, worker] {
                     TimingSession local(session != nullptr);
                     {
                         TimingScope pruning(TimingPhase::native_prepare);
-                        run(w);
+                        run(worker);
                     }
-                    if (session) metrics[w - 1] = local.worker_metrics();
+                    if (session) metrics[worker - 1] = local.worker_metrics();
                 });
-            }
+            };
+            // Start every producer before consumers can block on their latch.
+            if (frontier)
+                for (unsigned worker = 4; worker < 8; ++worker) launch(worker);
+            for (unsigned worker = 1; worker < (frontier ? 4 : workers); ++worker) launch(worker);
             run(0);
         }
         if (session)
@@ -2164,13 +2325,13 @@ struct SequenceLikelihood::FixedModelFit::Workspace {
         prepare_scaling(tree,kernel.substitution);
         {
             TimingScope timing(TimingPhase::native_prepare);
-            timing_count(TimingCounter::sequence_checked_rows, first.classes.order.size());
-            timing_count(TimingCounter::native_partials, first.classes.order.size());
-            timing_count(TimingCounter::native_matrices, first.classes.order.size() - 1);
+            timing_count(TimingCounter::sequence_checked_rows, first->classes.order.size());
+            timing_count(TimingCounter::native_partials, first->classes.order.size());
+            timing_count(TimingCounter::native_matrices, first->classes.order.size() - 1);
             if (workers == 1) {
-                first.prune<States, 4>(tree, kernel.substitution, first.serial, 0, log_categories, [&](double length, std::span<double> out) {
+                first->prune<States, 4>(tree, kernel.substitution, first->serial, 0, log_categories, [&](double length, std::span<double> out) {
                     kernel.copy_transition(length, out);
-                });
+                }, first->classes.order);
             } else {
                 prune_parallel<States>(tree, kernel);
                 kernel.model_fit_workers_used = std::max(kernel.model_fit_workers_used, workers);
@@ -2178,8 +2339,8 @@ struct SequenceLikelihood::FixedModelFit::Workspace {
         }
         // Carry the first band's sum into the second to retain the original pattern order.
         const auto weights = std::span(kernel.patterns.weights);
-        const auto split = first.classes.root_classes.size();
-        const double total = first.add_root_score(tree, kernel, weights.first(split), workers == 1, 0.);
+        const auto split = first->classes.root_classes.size();
+        const double total = first->add_root_score(tree, kernel, weights.first(split), workers == 1, 0.);
         return second ? second->add_root_score(tree, kernel, weights.subspan(split), false, total) : total;
     }
 
