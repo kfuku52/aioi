@@ -1,4 +1,4 @@
-# Parallel scoring for large undated DTL root scans
+# Root and branch likelihood performance
 
 The whole-root table scores batches of independent directional rows and root joins. Each worker owns its reconciliation backend and applies the same recipient aggregation, tree solve and normalization as the ordinary single-join calculation. A batch holds up to 32 independent joins, using up to four workers. The search consumes root scores in the original candidate order and independently checks scores close to the incumbent. The active path is the existing four-state FreeRate, fixed-eta-zero, positive-transfer DTL scan with the default cache limits and no explicit analysis memory limit.
 
@@ -19,6 +19,18 @@ Median paired wall reduction was 10.2% for the process and 54.5% for root scorin
 On Apple arm64 and separately with GCC 13.2.0 on Shirokane, the equal-parameter check compared all 19,997 candidate scores for each transfer propensity in 0.00001, 0.001, 0.003 and 0.01. With D=0.4 and L=0.2, all 79,988 scores and the winning root in each check matched the ordinary cursor exactly. Expired scans returned no table.
 
 The root-only Release build passed the 111 reference-enabled CTests. The standing regression completed 560 fresh fits with identical scientific records and 1,120 independently recalculated RF values. [Five-method comparison](../five_method_comparison.md)
+
+## Thirty-minute GTR+R4 DTL search
+
+The same simulation was run with identical 1,800-second search ceilings in three crossovers. All six searches reached the wall limit and returned independently verified outputs. Whole-process elapsed time was 1,804.43–1,805.50 seconds including final verification and output. All six returned the same fitted model, rooted tree with branch lengths and joint log likelihood of −2,738,954.226329. The unrooted RF distance to the generating tree was 24. Each search compared 1,719,742 root placements.
+
+| Host | Root scoring s | Evaluations | Topology proposals | Time to intermediate objective s | Peak RSS MiB |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| node-c67be | 593.71 → 218.41 | 6,133,351 → 6,272,846 | 1,880,742 → 2,020,237 | 1299.31 → 929.75 | 1990.2 → 2047.3 |
+| node-96dc3 | 408.85 → 171.33 | 6,285,515 → 6,382,078 | 2,032,906 → 2,129,469 | 971.66 → 736.96 | 1988.1 → 2041.8 |
+| node-732cd | 412.02 → 174.15 | 6,262,102 → 6,367,432 | 2,009,493 → 2,114,823 | 1040.68 → 796.85 | 1988.9 → 2116.0 |
+
+The recorded branch-sweep objective of −2,738,989.086640 was reached 235–370 seconds sooner. In all six progress logs the first committed observation of the eventual joint objective was near 1,799.8 seconds. The median paired process CPU increased 10.1%, and the number of scored topology proposals increased 4.8–7.4% in the same search time.
 
 ## Persistent eta workers on a 502-copy DTLX family
 
@@ -45,10 +57,21 @@ Kew 4471 has 10,000 single-copy species and 472 protein patterns. The search opt
 | Initial prototype, node-bc30b | 801.83 → 741.61 | 361.23 → 310.48 | 4329.6 → 4332.1 | round / round |
 | Initial prototype, node-324bc | 568.73 → 515.12 | 213.46 → 175.21 | 4329.9 → 4328.5 | round / round |
 | Initial prototype, node-c67be | 905.31 → 797.87 | 405.92 → 357.74 | 4330.3 → 4333.7 | wall / round |
+| Initial prototype, node-c67be repeat | 673.77 → 725.26 | 287.25 → 294.03 | 4331.0 → 4331.9 | round / round |
 | Selected build, node-b9efa | 563.55 → 548.66 | 217.25 → 183.33 | 4327.4 → 4330.0 | round / round |
 
-The selected build saved 2.6% process wall on its Kew pair and 15.6% in branch verification. The two completed initial prototype pairs saved 7.5% and 9.4% process wall. The wall-limited baseline in the third initial pair completed 1,009,074 evaluations and returned a verified partial. All equal-work pairs agreed in branch lengths, fitted model, likelihood and accepted-search trace.
+The selected build saved 2.6% process wall on its Kew pair and 15.6% in branch verification. The three equal-work prototype runs used the same cache path as the selected build on Kew. Their elapsed changes were 7.5% faster, 9.4% faster and 7.6% slower. The wall-limited baseline in the initial node-c67be allocation completed 1,009,074 evaluations and returned a verified partial. All equal-work pairs agreed in branch lengths, fitted model, likelihood and accepted-search trace.
 
 The 256-pattern simulation uses 10,000 gene copies from 1,000 species and positive-transfer DTL. Three pairs of the original prototype had process changes of 2.6% slower, 7.1% slower and 12.2% faster at 705,000 evaluations. All endpoints matched. The selected AVX dispatch requires at least 4,096 tips and 384 patterns. This eligibility cutoff lies between the two tested protein pattern counts. Three fixed-work controls with the selected binary continued to match exactly on the short alignment. Whole-process times varied from 5.0% faster to 6.3% slower, and the changes included time in model fitting and SPR phases.
 
 The build with both selected changes passed 111 reference-enabled CTests and reproduced all 560 freshly measured five-method scientific records. [Five-method comparison](../five_method_comparison.md)
+
+## Eight-core orthogroup throughput
+
+The empirical batch contains eight fits on four Triphyophyllum orthogroups. The LG+R4 DTL alignments have 502, 505, 508 and 1,149 copies with 501, 502, 790 and 3,134 sites, respectively. Two of these alignments also run LG+R4 DTLX. The 502-copy, 1,503-site DNA alignment runs GTR+R4 DTL and DTLX. Each layout uses the baseline executable at `3701bb5f`, the same starts and search rules and eight physical cores. There are two allocations per layout. Larger-cost families start first. Peak memory is the highest sampled sum of process RSS and includes shared pages counted by more than one process.
+
+The commands use a 7,500-second search ceiling per fit and a one-billion-evaluation allowance. Each result retains its actual stop reason.
+
+The one- and two-thread allocations both completed seven fits by their usual stopping rule. OG0000005, the 1,149-copy LG+R4 DTL fit, used its full search ceiling in all four allocations. The seven normal fits matched in their trees, fitted parameters, work and objective values. Reconstructing the elapsed time along each assigned core group from its ordered fit durations places the last normally stopped fit at 70.2 minutes with four two-thread slots and 93.8–95.9 minutes with eight one-thread slots. The whole batch used about 125 minutes in both layouts. Peak sampled total RSS was 5.14–5.15 GiB with four slots and 7.13 GiB with eight slots.
+
+At the shared 7,500-second ceiling, the large family reached joint log likelihoods of −262,019.125395 and −261,972.729853 with two workers. Both one-worker runs reached −262,420.357263. These are verified budget-limited scores at different evaluation counts.
