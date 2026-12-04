@@ -139,7 +139,7 @@ struct ResidualBound {
     }
 };
 }
-bool TreeTransferSolve::residual_enclosed(const std::vector<double>& x,const std::vector<long double>& rhs,double threshold) const {
+bool TreeTransferSolve::residual_enclosed(const std::vector<double>& x,const std::vector<double>& rhs,double threshold) const {
     if(!(threshold>0 && std::isfinite(threshold))) return false;
     // Nonfinite bounds return to the established numerical check. A special zero
     // coefficient must not turn an infinite intermediate into a certified zero.
@@ -176,12 +176,12 @@ bool TreeTransferSolve::residual_enclosed(const std::vector<double>& x,const std
         range=ResidualBound::sub(range,{original,original});
         return range.lo>=-threshold && range.hi<=threshold && range.lo<=range.hi;
     };
-    for(auto id:leaves_) if(!inside(diagonal_term(id),static_cast<double>(rhs[id]))) return false;
+    for(auto id:leaves_) if(!inside(diagonal_term(id),rhs[id])) return false;
     for(const auto& f:forks_) {
         auto row=diagonal_term(f.id);
         row=ResidualBound::sub(row,ResidualBound::product(left_[f.id],{x[f.left],x[f.left]}));
         row=ResidualBound::sub(row,ResidualBound::product(right_[f.id],{x[f.right],x[f.right]}));
-        if(!inside(row,static_cast<double>(rhs[f.id]))) return false;
+        if(!inside(row,rhs[f.id])) return false;
     }
     return true;
 }
@@ -190,37 +190,36 @@ void TreeTransferSolve::solve_inplace(std::vector<double>& result,double toleran
     const auto& source=result;
     if(source.size()!=size_||!(tolerance>0&&std::isfinite(tolerance)))
         throw Error(ExitCode::numerical,"Tree-transfer RHS size or tolerance mismatch");
-    // Every source entry is written in postorder before it is read. Every
-    // non-root internal incoming entry is written by its parent in preorder.
-    // Retain capacity without clearing values that these passes overwrite;
-    // only the root boundary is an input to the pass, never a warm start.
-    node_source_.resize(size_);total_source_.resize(size_);
-    left_source_.resize(size_);right_source_.resize(size_);incoming_.resize(size_);incoming_[root_]=0;
+    // Upward totals are written in postorder and are dead before the
+    // downward pass reads incoming values. Reuse the same extended storage.
+    node_source_.resize(size_);incoming_.resize(size_);
+    left_source_.resize(size_);right_source_.resize(size_);
+    auto& total_source=incoming_;
     double norm=0;bool valid=true;
     for(auto id:leaves_) {
         valid&=std::isfinite(source[id]);norm=std::max(norm,std::abs(source[id]));
-        node_source_[id]=total_source_[id]=source[id]/static_cast<long double>(diagonal_[id]);
-        valid&=std::isfinite(total_source_[id]);
+        node_source_[id]=total_source[id]=source[id]/static_cast<long double>(diagonal_[id]);
+        valid&=std::isfinite(total_source[id]);
     }
     for(const auto& fork:forks_) {
         const auto id=fork.id,l=fork.left,r=fork.right;
         valid&=std::isfinite(source[id]);norm=std::max(norm,std::abs(source[id]));
-        left_source_[id]=(total_source_[l]+total_gain_[l]*total_source_[r])/denominator_[id];
-        right_source_[id]=(total_source_[r]+total_gain_[r]*total_source_[l])/denominator_[id];
+        left_source_[id]=(total_source[l]+total_gain_[l]*total_source[r])/denominator_[id];
+        right_source_[id]=(total_source[r]+total_gain_[r]*total_source[l])/denominator_[id];
         node_source_[id]=(source[id]+left_[id]*(node_gain_[l]*right_source_[id]+node_source_[l])+
             right_[id]*(node_gain_[r]*left_source_[id]+node_source_[r]))/diagonal_[id];
-        total_source_[id]=node_source_[id]+left_source_[id]+right_source_[id];
-        valid&=std::isfinite(total_source_[id]);
+        total_source[id]=node_source_[id]+left_source_[id]+right_source_[id];
+        valid&=std::isfinite(total_source[id]);
     }
     if(!valid) throw Error(ExitCode::numerical,"Nonfinite tree-transfer RHS elimination value");
-    // Total-source elimination values are dead after this postorder. Borrow
-    // their existing storage for an exact contiguous snapshot of the RHS.
-    // Keep the original scalar passes and returned-double residual independent.
-    total_source_.assign(source.begin(),source.end());
+    original_rhs_.resize(size_);
+    const auto rhs_bytes=size_*sizeof(double);
+    std::memcpy(original_rhs_.data(),source.data(),rhs_bytes);
     struct Restore {
-        std::vector<double>& rhs;const std::vector<long double>& originals;bool committed=false;
-        ~Restore() {if(!committed) std::copy(originals.begin(),originals.end(),rhs.begin());}
-    } restore{result,total_source_};
+        double* rhs;const double* originals;std::size_t bytes;bool committed=false;
+        ~Restore() {if(!committed) std::memcpy(rhs,originals,bytes);}
+    } restore{result.data(),original_rhs_.data(),rhs_bytes};
+    incoming_[root_]=0;
     auto materialize=[&](NodeId id,long double incoming) {
         result[id]=static_cast<double>(node_gain_[id]*incoming+node_source_[id]);
         valid&=std::isfinite(result[id]);
@@ -240,7 +239,7 @@ void TreeTransferSolve::solve_inplace(std::vector<double>& result,double toleran
     if(!valid) throw Error(ExitCode::numerical,"Nonfinite tree-transfer solution value");
 #if defined(__linux__) && defined(__aarch64__) && defined(__GNUC__) && FLT_RADIX == 2 && LDBL_MANT_DIG == 113 && DBL_MANT_DIG == 53 && defined(NDEBUG) && defined(__OPTIMIZE__) && !defined(__FAST_MATH__)
     if(size_>=1023 && normal_arm_fp_environment() &&
-       residual_enclosed(result,total_source_,tolerance*std::max(norm,1e-100))) {
+       residual_enclosed(result,original_rhs_,tolerance*std::max(norm,1e-100))) {
         restore.committed=true;
         return;
     }
@@ -261,7 +260,7 @@ void TreeTransferSolve::solve_inplace(std::vector<double>& result,double toleran
     auto check_leaf=[&](NodeId id,long double incoming) {
         const long double value=static_cast<long double>(diagonal_[id])*result[id]-recipient_[id]*incoming;
         valid&=std::isfinite(value);
-        residual=std::max(residual,std::abs(value-total_source_[id]));
+        residual=std::max(residual,std::abs(value-static_cast<long double>(original_rhs_[id])));
     };
     for(auto it=forks_.rbegin();it!=forks_.rend();++it) {
         const auto id=it->id,l=it->left,r=it->right;
@@ -271,7 +270,7 @@ void TreeTransferSolve::solve_inplace(std::vector<double>& result,double toleran
         long double value=static_cast<long double>(diagonal_[id])*result[id]-recipient_[id]*incoming;
         value-=static_cast<long double>(left_[id])*result[l];value-=static_cast<long double>(right_[id])*result[r];
         valid&=std::isfinite(value);
-        residual=std::max(residual,std::abs(value-total_source_[id]));
+        residual=std::max(residual,std::abs(value-static_cast<long double>(original_rhs_[id])));
         if(it->left_leaf) check_leaf(l,left_incoming);
         else sums[l]=left_incoming;
         if(it->right_leaf) check_leaf(r,right_incoming);
@@ -288,7 +287,8 @@ std::vector<double> TreeTransferSolve::solve_transposed(const std::vector<double
     if(rhs.size()!=size_ || !(tolerance>0 && std::isfinite(tolerance)))
         throw Error(ExitCode::numerical,"Invalid transposed tree-transfer RHS");
     auto& incoming_adjoint=incoming_;
-    auto& total_adjoint=total_source_;
+    // The following forward solve overwrites left_source_ before using it.
+    auto& total_adjoint=left_source_;
     auto& node_adjoint=node_source_;
     incoming_adjoint.resize(size_);
     total_adjoint.resize(size_);
@@ -349,8 +349,8 @@ std::vector<double> TreeTransferSolve::solve_transposed(const std::vector<double
 
 std::size_t TreeTransferSolve::working_memory_bytes() const {
     std::size_t bytes=sizeof(*this)+leaves_.capacity()*sizeof(NodeId)+forks_.capacity()*sizeof(Fork);
-    for(const auto* vector:std::array<const std::vector<double>*,4>{&diagonal_,&left_,&right_,&recipient_}) bytes+=vector->capacity()*sizeof(double);
-    for(const auto* vector:std::array<const std::vector<long double>*,10>{&total_gain_,&node_gain_,&left_gain_,&right_gain_,&denominator_,&node_source_,&total_source_,&left_source_,&right_source_,&incoming_}) bytes+=vector->capacity()*sizeof(long double);
+    for(const auto* vector:std::array<const std::vector<double>*,5>{&diagonal_,&left_,&right_,&recipient_,&original_rhs_}) bytes+=vector->capacity()*sizeof(double);
+    for(const auto* vector:std::array<const std::vector<long double>*,9>{&total_gain_,&node_gain_,&left_gain_,&right_gain_,&denominator_,&node_source_,&left_source_,&right_source_,&incoming_}) bytes+=vector->capacity()*sizeof(long double);
     return bytes;
 }
 }
