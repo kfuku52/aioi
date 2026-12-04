@@ -1,3 +1,17 @@
+## December 5 — Parallel LG transition generation for fixed-branch fits
+
+The integrated Release executable completed 560 fresh JC fits on the 112-input, 20-family suite. Scientific records matched the preceding verified panel. Each method used one worker and a common 60-second wall ceiling. Consumed times and evaluation counts varied. The independent audit checked 560 inventories, commands and peak-RSS measurements, 336 native search contracts and 1,120 RF values. Missing, unavailable, failed, partial, timed-out and reused counts were zero. Separate x86 LG+R4 runs exercised the parallel matrix path.
+
+| Method | Version | Successful / planned | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.1726 | 11.24 |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.1772 | 11.28 |
+| Aioi DL | 0.1.47-dev | 112/112 | 0.1336 | 0.2551 | 7.02 |
+| Aioi DTL | 0.1.47-dev | 112/112 | 0.1046 | 0.2363 | 7.06 |
+| Aioi DTLX | 0.1.47-dev | 112/112 | 0.0866 | 0.5878 | 9.13 |
+
+[Fixed-branch LG model fitting validation](validation/lg-parallel-beagle-matrices-20261205.md)
+
 ## December 5 — Fixed-width DNA branch profile assembly
 
 The rebuilt Release executable completed all 560 fresh JC fits on the 112-input, 20-family suite. Its arm64 digest matched the preceding executable, and all scientific records matched the preceding panel. Each method used one worker and a common 60-second wall ceiling. Consumed times and evaluation counts varied. The independent audit checked 560 inventories, commands and peak-RSS measurements, 336 native search contracts and 1,120 RF values. Missing, unavailable, failed, partial, timed-out and reused counts were zero. Native x86 builds separately exercised the four-state assembly path.

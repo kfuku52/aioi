@@ -10,6 +10,7 @@
 #include <algorithm>
 #include <bit>
 #include <cmath>
+#include <cfenv>
 #include <cstring>
 #include <functional>
 #include <exception>
@@ -1043,18 +1044,23 @@ struct SequenceLikelihood::Impl {
     bool cache_transitions(const Substitution& model) const {
         return incremental && (model.free_rate || model.states==20 || model.states==61) && !MemoryBudget::current();
     }
+    struct MatrixBatch;
+    static std::pair<std::uint64_t,std::size_t> transition_slot(double length) {
+        // Negative zero is the same identity transition as positive zero.
+        const auto key=std::bit_cast<std::uint64_t>(length==0?0.:length);
+        auto mixed=key^(key>>30);
+        mixed*=0xbf58476d1ce4e5b9ULL;
+        mixed^=mixed>>27;
+        return {key,static_cast<std::size_t>(mixed%transition_slots)};
+    }
     void copy_transition(double length,std::span<double> destination) {
         if(!cache_transitions(substitution) || !(length>=0 && std::isfinite(length))) {
             const auto matrix=substitution.transition(length);
             std::copy(matrix.begin(),matrix.end(),destination.begin());
             return;
         }
-        // Negative zero has the same identity transition as positive zero.
-        const auto key=std::bit_cast<std::uint64_t>(length==0?0.:length);
-        auto mixed=key^(key>>30);
-        mixed*=0xbf58476d1ce4e5b9ULL;
-        mixed^=mixed>>27;
-        auto slot=static_cast<std::size_t>(mixed%transition_slots);
+        const auto [key,direct_slot]=transition_slot(length);
+        auto slot=direct_slot;
         const auto width=destination.size();
         if(transition_cache.empty()) {
             transition_cache.resize(transition_slots*width);
@@ -2087,6 +2093,141 @@ struct SequenceLikelihood::Impl {
     }
     ~Impl() {if(handle>=0) beagleFinalizeInstance(handle);}
 };
+struct SequenceLikelihood::Impl::MatrixBatch {
+    static constexpr std::size_t edges=128, categories=4, width=400, capacity=edges*categories;
+    struct Miss {
+        double length;
+        std::uint64_t key;
+        std::size_t slot;
+        std::exception_ptr failure;
+    };
+
+    explicit MatrixBatch(Impl& kernel) : owner(kernel) {}
+    ~MatrixBatch() {
+        {const std::lock_guard lock(mutex);stopping=true;}
+        ready.notify_all();
+        threads.clear();
+    }
+
+    // Only plan key ownership. Existing rows and published keys stay untouched
+    // until the ordinary owner reaches each matrix request.
+    bool plan(const Tree& tree,std::span<const NodeId> order) {
+        if(owner.transition_cache.empty() || owner.transition_factors.size()!=width) return false;
+        auto keys=owner.transition_keys;
+        requests=0;misses=0;current=0;
+        for(auto id:order) {
+            const auto length=tree.nodes[id].length.value_or(.1);
+            if(id==tree.root || owner.matrix_lengths[id]==length) continue;
+            for(double rate:owner.substitution.rates) {
+                const double effective=length*rate;
+                if(!(effective>=0 && std::isfinite(effective))) return false;
+                const auto [key,slot]=Impl::transition_slot(effective);
+                if(keys[slot]==key) {
+                    request[requests++]=capacity;
+                } else {
+                    keys[slot]=key;
+                    request[requests++]=misses;
+                    jobs[misses++]={effective,key,slot,{}};
+                }
+            }
+        }
+        return misses>=64;
+    }
+
+    void start(unsigned workers) {
+        if(!threads.empty()) return;
+        matrices=std::make_unique_for_overwrite<double[]>(capacity*width);
+        threads.reserve(workers-1);
+        for(unsigned number=1;number<workers;++number)
+            threads.emplace_back([this,number]{work(number);});
+    }
+
+    void fill() {
+        {
+            const std::lock_guard lock(mutex);
+            pending=threads.size();
+            ++generation;
+        }
+        ready.notify_all();
+        run(0);
+        std::unique_lock lock(mutex);
+        done.wait(lock,[&] {return !pending;});
+    }
+
+    void copy(double length,std::span<double> destination) {
+        const auto matrix=request[current++];
+        if(matrix!=capacity) {
+            const auto& job=jobs[matrix];
+            if(job.failure) std::rethrow_exception(job.failure);
+            const auto* saved=matrices.get()+matrix*width;
+            std::copy_n(saved,width,owner.transition_cache.data()+job.slot*width);
+            owner.transition_keys[job.slot]=job.key;
+            std::copy_n(saved,width,destination.begin());
+        } else {
+            // This slot can have been populated in this batch, or overwritten
+            // several times. The ordered publisher sees the original value.
+            const auto slot=Impl::transition_slot(length).second;
+            std::copy_n(owner.transition_cache.data()+slot*width,width,destination.begin());
+        }
+    }
+
+private:
+    void run(std::size_t worker) {
+        const auto count=threads.size()+1;
+        const auto first=worker*misses/count,last=(worker+1)*misses/count;
+        const auto& kernel=owner.substitution;
+        const auto& workspace=owner.protein_workspace;
+        const std::span<const double> columns=workspace&&workspace->columns?
+            std::span<const double>(*workspace->columns):std::span<const double>{};
+        for(auto i=first;i<last;++i) {
+            auto& job=jobs[i];
+            try {
+                fill_cached_transition(kernel,job.length,owner.transition_factors,columns,
+                                       {matrices.get()+i*width,width});
+            } catch(...) {job.failure=std::current_exception();}
+        }
+    }
+    void work(std::size_t number) {
+        std::unique_lock lock(mutex);
+        std::size_t seen=0;
+        while(true) {
+            ready.wait(lock,[&] {return stopping||generation!=seen;});
+            if(stopping) return;
+            seen=generation;
+            lock.unlock();
+            run(number);
+            lock.lock();
+            if(!--pending) done.notify_one();
+        }
+    }
+
+    Impl& owner;
+    std::unique_ptr<double[]> matrices;
+    std::array<Miss,capacity> jobs;
+    std::array<std::size_t,capacity> request;
+    std::size_t requests=0,misses=0,current=0;
+    std::mutex mutex;
+    std::condition_variable ready,done;
+    std::size_t generation=0,pending=0;
+    bool stopping=false;
+    std::vector<std::jthread> threads;
+};
+
+namespace {
+bool parallel_matrix_environment() {
+#if defined(__linux__) && defined(__x86_64__)
+    // POSIX workers inherit the creating thread's floating-point environment.
+    // Keep other control modes on the original serial path.
+    unsigned csr;
+    unsigned short control;
+    __asm__("stmxcsr %0" : "=m"(csr));
+    __asm__("fnstcw %0" : "=m"(control));
+    return std::fegetround()==FE_TONEAREST && (csr&0xffc0u)==0x1f80u && control==0x037fu;
+#else
+    return false;
+#endif
+}
+}
 SequenceLikelihood::SequenceLikelihood(const Alignment& a,Substitution s,bool cache):SequenceLikelihood(a,std::move(s),cache,false) {}
 SequenceLikelihood::SequenceLikelihood(const Alignment& a,Substitution s,bool cache,bool share):SequenceLikelihood(a,std::move(s),cache,share,0) {}
 SequenceLikelihood::SequenceLikelihood(const Alignment& a,Substitution s,bool cache,bool share,std::size_t maximum_block):impl_([&] {
@@ -2710,9 +2851,13 @@ struct SequenceLikelihood::FixedModelFit::Workspace {
 };
 
 SequenceLikelihood::FixedModelFit::FixedModelFit(SequenceLikelihood& owner, const Tree& tree, const Model& model)
-    : owner_(owner), tree_(tree), use_classes_(false) {
+    : owner_(owner), tree_(tree), use_classes_(false), beagle_matrix_fit_(false) {
     const auto& kernel = *owner.impl_;
     const bool eligible_backend=kernel.shared_root||(kernel.adaptive_model_fit_classes&&kernel.beagle_subtree_scales);
+    beagle_matrix_fit_=!kernel.shared_root && !kernel.block_patterns && !MemoryBudget::current() &&
+        model.base=="LG" && model.asrv=="free-rate" && model.categories==4 && !model.invariant &&
+        kernel.substitution.states==20 && kernel.substitution.rates.size()==4 && kernel.substitution.free_rate &&
+        kernel.model_fit_workers>1 && tree.nodes.size()>=2047 && !tree.unrooted;
     use_classes_ = compact_model_fit_supported && eligible_backend && !kernel.block_patterns && !MemoryBudget::current() && !tree.unrooted &&
                    model.asrv == "free-rate" && model.categories == 4 && !model.invariant &&
                    ((model.base == "GTR" && kernel.substitution.states == 4) ||
@@ -2725,7 +2870,7 @@ SequenceLikelihood::FixedModelFit::FixedModelFit(SequenceLikelihood& owner, cons
 }
 SequenceLikelihood::FixedModelFit::~FixedModelFit() = default;
 double SequenceLikelihood::FixedModelFit::evaluate() {
-    if (!use_classes_) return owner_.evaluate(tree_);
+    if (!use_classes_) return owner_.evaluate_impl(tree_,nullptr,nullptr,beagle_matrix_fit_);
     TimingScope timing(TimingPhase::sequence_evaluate);
     auto& kernel = *owner_.impl_;
     Impl::FailureGuard recovery{kernel};
@@ -3294,7 +3439,7 @@ double SequenceLikelihood::evaluate(const Tree& tree) {
 double SequenceLikelihood::evaluate(const CandidateTreeView& view) {
     return evaluate_impl(view.tree(),&view);
 }
-double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeView* view,double* ordered_accumulator) {
+double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeView* view,double* ordered_accumulator,bool beagle_matrix_fit) {
     MemoryBudget::poll();
     TimingScope timing(TimingPhase::sequence_evaluate);
     if(tree.unrooted) unsupported("Baseline likelihood needs a rooted binary gene tree; unrooted root search is pending");
@@ -3350,7 +3495,7 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
     const bool subtree_scales=impl_->beagle_subtree_scales;
     if(consecutive&&!subtree_scales) for(auto id:impl_->evaluation_order) if(!tree.nodes[id].leaf()) scale_indices.push_back(buffer[id]-tips);
 
-    for(auto id:order) {
+    auto visit=[&]<bool Batch>(NodeId id,Impl::MatrixBatch* packet) {
         const auto& node=tree.nodes[id];
         if(node.leaf()) buffer[id]=static_cast<int>(impl_->dependencies[id][1]);
         else {
@@ -3365,8 +3510,12 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
             if(impl_->cache_transitions(s)) {
                 const auto width=s.states*s.states;
                 matrices.resize(width*s.rates.size());
-                for(std::size_t cat=0;cat<s.rates.size();++cat)
-                    impl_->copy_transition(node.length.value_or(.1)*s.rates[cat],std::span(matrices).subspan(cat*width,width));
+                for(std::size_t cat=0;cat<s.rates.size();++cat) {
+                    const double length=node.length.value_or(.1)*s.rates[cat];
+                    auto destination=std::span(matrices).subspan(cat*width,width);
+                    if constexpr(Batch) packet->copy(length,destination);
+                    else impl_->copy_transition(length,destination);
+                }
             } else {
                 matrices.clear();
                 for(double rate:s.rates) {auto matrix=s.transition(node.length.value_or(.1)*rate);matrices.insert(matrices.end(),matrix.begin(),matrix.end());}
@@ -3374,6 +3523,41 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
             timing_count(TimingCounter::sequence_matrices);
             checked(beagleSetTransitionMatrix(impl_->handle,static_cast<int>(id),matrices.data(),1),"transition matrix");
             impl_->matrix_lengths[id]=node.length.value_or(.1);
+        }
+    };
+    const bool parallel_fit=beagle_matrix_fit && !frontier && impl_->cache_transitions(s) &&
+        parallel_matrix_environment() && std::any_of(order.begin(),order.end(),[&](NodeId id) {
+            return id!=tree.root && impl_->matrix_lengths[id]!=tree.nodes[id].length.value_or(.1);
+        });
+    if(!parallel_fit) {
+        for(auto id:order) visit.template operator()<false>(id,nullptr);
+    } else {
+        std::unique_ptr<Impl::MatrixBatch> packet;
+        bool allow_setup=true;
+        for(std::size_t begin=0;begin<order.size();begin+=Impl::MatrixBatch::edges) {
+            const auto chunk=order.subspan(begin,std::min(Impl::MatrixBatch::edges,order.size()-begin));
+            bool ready=false;
+            // The first serial chunk initializes the model-owned factors and
+            // optional protein columns before any worker reads their storage.
+            if(begin && allow_setup) {
+                try {
+                    if(!packet) packet=std::make_unique<Impl::MatrixBatch>(*impl_);
+                    ready=packet->plan(tree,chunk);
+                    if(ready) {
+                        packet->start(impl_->model_fit_workers);
+                        packet->fill(); // All worker reads finish before any publication.
+                    }
+                } catch(const std::system_error&) {
+                    packet.reset();allow_setup=false;ready=false;
+                } catch(const std::bad_alloc&) {
+                    packet.reset();allow_setup=false;ready=false;
+                }
+            }
+            if(ready) {
+                impl_->model_fit_workers_used=impl_->model_fit_workers;
+                if(auto* timing=TimingSession::current()) timing->note_concurrency(impl_->model_fit_workers);
+                for(auto id:chunk) visit.template operator()<true>(id,packet.get());
+            } else for(auto id:chunk) visit.template operator()<false>(id,nullptr);
         }
     }
     timing_count(TimingCounter::sequence_partials,operations.size());

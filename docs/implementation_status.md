@@ -1,3 +1,7 @@
+## December 5 — Parallel LG transition generation for fixed-branch fits
+
+Large fixed-branch LG+R4 fits on the native x86 nonshared BEAGLE path can generate missing matrices in bounded batches. Matrix publication, pruning and root scoring keep the same order and handle. At 100 evaluations on 10,000 Sim A protein copies, the clean eight-core pair fell from 111.18 to 99.29 seconds elapsed with identical scientific results and independent verification. Process CPU rose 1.14%, and peak RSS remained at approximately 3,469.43 MiB. Both orders of the diagnostic pair reproduced the timing gain. Clean native controls, 111 Release/reference tests and 560 fresh standing fits passed. [Measurements and reproduction](validation/lg-parallel-beagle-matrices-20261205.md)
+
 ## December 5 — Cumulative Kew DNA performance through `fd38edff`
 
 An eight-core fixed-work crossover compared `aff12cd5` and `fd38edff` on 10,000 empirical Kew sequences under GTR+R4. Both completed the first topology round and independent verification at 1,318,709 evaluations with identical fitted models, trees, traces and sequence likelihood. Wall was 325.71 → 215.30 seconds, CPU 531.19 → 549.27 seconds and peak RSS 2,856.75 → 2,666.76 MiB. This pair ran the checkpoint first, with lower other-core activity in its window. Both fresh native builds passed 78/78 tests. [Matched measurements and reproduction](validation/cumulative-kew-dna-20261205.md)

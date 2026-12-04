@@ -101,12 +101,14 @@ private:
         SequenceLikelihood& owner_;
         const Tree& tree_;
         bool use_classes_;
+        bool beagle_matrix_fit_;
         std::unique_ptr<Workspace> workspace_;
     };
     void update_site_categories(const Model&,const SubstitutionParameters&);
     bool uses_free_rate() const;
     const Substitution& current_substitution() const noexcept;
-    double evaluate_impl(const Tree&,const CandidateTreeView*,double* ordered_accumulator=nullptr);
+    double evaluate_impl(const Tree&,const CandidateTreeView*,double* ordered_accumulator=nullptr,
+                         bool beagle_matrix_fit=false);
     explicit SequenceLikelihood(std::unique_ptr<Impl>);
     friend SearchResult search_joint(Tree,SearchModel&,SearchOptions);
     class BranchScope {
