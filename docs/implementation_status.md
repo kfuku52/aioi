@@ -1,3 +1,7 @@
+## December 5 — Cumulative 10,000-tip comparison through `8207db0d`
+
+Twelve eight-core native benchmark runs compare the cycle-start `aff12cd5` with `8207db0d` at fixed work. The runs reproduced the scientific results for Sim A GTR+R4/DTL and fixed-eta DTLX, and the empirical Kew LG+R4 first round. Kew peak RSS fell by 23.35% and CPU by 13.36–13.43%. DTLX wall fell by 17.30–17.79% and peak RSS by 5.50% at 40 evaluations. GTR+R4/DTL peak RSS fell by 83–86 MiB, with observed wall changes in opposite directions as host activity varied. [Matched conditions, outcomes and receipts](validation/cumulative-10k-checkpoint-20261205.md)
+
 ## December 5 — Parallel verification on long LG branch paths
 
 The native x86 LG FreeRate verifier can dispatch existing pattern-band workers on long certified branch paths when both pin banks have room. In both orders of a clean eight-core Kew 10,000-sequence LG+R4 crossover, the first 1,181,013 evaluations reproduced the registered model, scores, tree, trace and work counts. Branch verification fell by 64.14–67.78%, whole wall by 23.97–24.84%, process CPU rose by 3.32–3.76% and peak RSS changed by +2.94 and −5.34 MiB. Short clean latest-source and simulation guards matched. Fourteen asserted native controls, 111 Release/reference CTests and all 560 fresh standing fits passed. [Measurements and reproduction](validation/lg-long-path-branch-workers-20261205.md)
