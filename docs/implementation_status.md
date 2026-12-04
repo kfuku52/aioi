@@ -1,3 +1,7 @@
+## December 5 — Parallel verification on long DNA branch paths
+
+Native x86 GTR+R4 branch verification can dispatch long certified paths with up to 1 MiB of additional representative scratch and fewer than 64 compact-observation accesses. Two opposite-order eight-core Kew DNA pairs completed the first topology round at 1,318,709 evaluations and 56,938 branch verifications with identical scientific outputs. Whole elapsed fell by 28.27–33.48% and verification by 56.65–57.81%. Process CPU rose by 5.65–5.66%, and all four peaks were within 4 MiB. Latest-source native short and boundary comparisons, 111 Release/reference CTests and 560 fresh standing fits passed. [Measurements and reproduction](validation/dna-long-path-branch-workers-20261205.md)
+
 ## December 5 — Exact zero-length projections in large LG SPR scoring
 
 The pooled x86 radius-four LG FreeRate scorer can reuse the exact identity projection for zero-length branches under the default floating-point environment. In two eight-core Kew first-round comparisons with 1,181,013 evaluations and identical scientific outputs, SPR midpoint scoring fell by 9.90–13.71% and process CPU by 1.20–2.46%. Observed whole wall fell 1.31% in one order and rose 4.98% in the other, alongside recorded occupancy changes. Peak RSS rose by about 2 MiB. The cleaned x86 build reproduced about 10.8% faster first-fill scans with exact ordered scores. Native checked controls, 111 Release/reference CTests and all 560 fresh standing fits passed. [Measurements and reproduction](validation/lg-spr-identity-projections-20261205.md)

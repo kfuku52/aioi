@@ -339,6 +339,13 @@ public:
 
     void forget_rows() noexcept { rows_={}; }
 
+    static constexpr std::size_t overflow_representative_sites=1024*1024/sizeof(std::size_t);
+    std::span<std::size_t> prepare_overflow_representatives() {
+        if(!overflow_representatives_)
+            overflow_representatives_=std::make_unique_for_overwrite<std::size_t[]>(overflow_representative_sites);
+        return {overflow_representatives_.get(),overflow_representative_sites};
+    }
+
 private:
     void run(std::size_t number) const {
         const auto first=number*sites_/active_, last=(number+1)*sites_/active_;
@@ -390,6 +397,7 @@ private:
     std::size_t generation_=0,sites_=0;
     std::span<const double> rates_;
     std::span<const Row> rows_;
+    std::unique_ptr<std::size_t[]> overflow_representatives_;
     // Destroy and join the threads while their synchronization state is alive.
     std::vector<std::jthread> threads_;
 };
@@ -1324,6 +1332,18 @@ struct SequenceLikelihood::Impl {
         }
         return true;
     }
+    bool long_dna_branch_rows_fit(const Tree& tree,std::span<const NodeId> order,std::size_t sites) const {
+        const auto rows_limit=maximum_branch_rows+BranchRescoreWorkers::overflow_representative_sites/sites;
+        std::size_t rows=0,observation_reads=0;
+        for(auto id:order) {
+            if(native_keys[id]==node_tokens[id] || compact_tip(id)) continue;
+            if(++rows>rows_limit) return false;
+            for(auto child:tree.nodes[id].children) observation_reads+=compact_tip(child);
+            // The serial reader can still reserve one observation slot.
+            if(observation_reads>=observation_slots) return false;
+        }
+        return true;
+    }
     // Zero-rate categories have identity transitions, with unchanged positive
     // state products, normalization and log-scale addition order.
     void prepare_native(const Tree& tree,const std::span<const NodeId>* candidate_order=nullptr,
@@ -1474,15 +1494,21 @@ struct SequenceLikelihood::Impl {
         }
         // Keep the extra observation pins bounded. On a length-only edit a
         // path this short cannot occupy all 64 compact observation slots.
+        const bool dna_long=order.size()>maximum_branch_rows && substitution.states==4 &&
+            !profile_edge && !candidate_order && frontier && native_fixed_rows && shared_root &&
+            substitution.free_rate && cats==4 && sites>=128 && !block_patterns && !MemoryBudget::current() &&
+            bounded_observations && !compact_representative_offsets.empty() && model_fit_workers>1 &&
+            long_dna_branch_rows_fit(tree,order,sites);
         const unsigned workers=native_fixed_rows && frontier && !candidate_order && shared_root &&
             substitution.free_rate && cats==4 && (substitution.states==4||substitution.states==20) &&
             sites>=128 && !MemoryBudget::current() && order.size()>=5 &&
-            (order.size()<=maximum_branch_rows ||
+            (order.size()<=maximum_branch_rows || dna_long ||
              (substitution.states==20 && !profile_edge && !block_patterns && bounded_observations && model_fit_workers>1 &&
               taxa.size()>=4096 && sites<=512 && eligible_cherry_model(substitution) &&
               long_branch_rows_fit(tree,order))) ?
             std::min<unsigned>(model_fit_workers,static_cast<unsigned>(sites/64)) : 1;
         bool parallel=workers>1;
+        std::span<std::size_t> overflow_representatives;
         std::uint64_t pinned=0;
         if(parallel) {
             try {
@@ -1490,6 +1516,7 @@ struct SequenceLikelihood::Impl {
                 branch_workers->prepare(workers);
                 branch_rows.clear();
                 branch_rows.reserve(order.size());
+                if(dna_long) overflow_representatives=branch_workers->prepare_overflow_representatives();
             } catch(const std::system_error&) {
                 branch_workers.reset();
                 parallel=false;
@@ -1503,7 +1530,7 @@ struct SequenceLikelihood::Impl {
         if(auto* cherries=cherry_storage())
             prepare_native_rows<true>(tree,order,cats,sites,project,protein_projection,workers,parallel,pinned,dna_tip_masks,ancestor,cherries);
         else
-            prepare_native_rows<false>(tree,order,cats,sites,project,protein_projection,workers,parallel,pinned,dna_tip_masks,ancestor,nullptr);
+            prepare_native_rows<false>(tree,order,cats,sites,project,protein_projection,workers,parallel,pinned,dna_tip_masks,ancestor,nullptr,overflow_representatives);
         if(branch_matches(tree)) {
             native_branch_ready=true;
             if(defer) {
@@ -1518,7 +1545,8 @@ struct SequenceLikelihood::Impl {
     template<bool packed>
     void prepare_native_rows(const Tree& tree,std::span<const NodeId> order,std::size_t cats,std::size_t sites,
                              bool project,[[maybe_unused]] bool protein_projection,unsigned workers,bool parallel,
-                             std::uint64_t pinned,bool dna_tip_masks,std::optional<NodeId> ancestor,CherryStorage* cherries) {
+                             std::uint64_t pinned,bool dna_tip_masks,std::optional<NodeId> ancestor,CherryStorage* cherries,
+                             std::span<std::size_t> overflow_representatives={}) {
         if constexpr (packed) {
             cherries->cherry_pending.clear();
             cherries->cherry_pins=0;
@@ -1646,10 +1674,18 @@ struct SequenceLikelihood::Impl {
             std::span<const std::size_t> representatives;
             if(use_repeats) {
                 if(compact_classes) {
-                    auto& scratch=parallel?branch_representative_scratch[branch_rows.size()]:scalar_representative_scratch;
                     const auto compact=compact_representative_row(id);
-                    scratch.assign(compact.begin(),compact.end());
-                    representatives=scratch;
+                    if(parallel && branch_rows.size()>=maximum_branch_rows) {
+                        // Each descriptor borrows its own immutable slice until dispatch completes.
+                        const auto start=(branch_rows.size()-maximum_branch_rows)*sites;
+                        auto scratch=overflow_representatives.subspan(start,sites);
+                        std::copy(compact.begin(),compact.end(),scratch.begin());
+                        representatives=scratch;
+                    } else {
+                        auto& scratch=parallel?branch_representative_scratch[branch_rows.size()]:scalar_representative_scratch;
+                        scratch.assign(compact.begin(),compact.end());
+                        representatives=scratch;
+                    }
                 } else representatives=native_representatives[id];
             }
             std::span<const double> left_child,right_child;
@@ -1800,6 +1836,10 @@ struct SequenceLikelihood::Impl {
                 cherries->cherry_pending.clear();
                 cherries->cherry_pins=0;
                 cherries->cherry_last=cherry_slots;
+            }
+            if(!overflow_representatives.empty()) {
+                branch_workers->forget_rows();
+                branch_rows.clear();
             }
             branch_rescore_workers_used=std::max(branch_rescore_workers_used,workers);
             if(auto* timing=TimingSession::current()) timing->note_concurrency(workers);
