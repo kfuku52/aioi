@@ -7,6 +7,7 @@
 #include "aioi/analysis.hpp"
 #include "aioi/detail/codon.hpp"
 #include "aioi/detail/directional.hpp"
+#include "aioi/detail/event_expression_limit.hpp"
 #include "aioi/detail/mad_rooting.hpp"
 #include "aioi/detail/nonreversible_roots.hpp"
 #include "aioi/detail/terminal_nni.hpp"
@@ -822,9 +823,13 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
         !options.memory_limit && feasible;
     const bool event_possible=options.supported_events!=SupportedEvents::off &&
         (parameters.duplication>0 || eta>0 || (options.supported_events==SupportedEvents::dtx && parameters.transfer>0));
-    const bool need_weights = mix_losses && report.species_tree.nodes.size()<=2048 && (event_possible || parameters.loss>0 ||
+    const bool sample_mixed_support = mix_losses && report.species_tree.nodes.size()<=2048 && (event_possible || parameters.loss>0 ||
         std::any_of(report.quality.species.begin(),report.quality.species.end(),
             [](const auto& entry){return entry.second.detection!=1;}));
+    const bool skip_mixed_weights = sample_mixed_support && !options.root_support && !circulation &&
+        !supplied("--root-evidence") && detail::event_expression_limit_unavoidable(
+            report.species_tree.nodes.size(),result.tree.nodes.size());
+    const bool need_weights = sample_mixed_support && !skip_mixed_weights;
     std::optional<detail::EdgeLogLikelihoods> sequence_root_scores;
     const bool score_report=circulation && (options.root_support || need_weights);
     double confirmed=-std::numeric_limits<double>::infinity();
@@ -902,8 +907,8 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
                 const bool conditioned=options.input.ascertainment=="at-least-one";
                 auto reports=observable_support(report.species_tree,report.quality,mapping,
                     parameters,options.input.origin,conditioned,result.tree,eta,options.loss_support_draws,
-                    options.loss_support_seed,mix_losses ? &loss_weights : nullptr,options.search.mad_rooting,
-                    options.supported_events);
+                    options.loss_support_seed,mix_losses && !skip_mixed_weights ? &loss_weights : nullptr,
+                    options.search.mad_rooting,options.supported_events);
                 loss_support=std::move(reports.losses);
                 event_support=std::move(reports.events);
             } catch (const Error& e) {

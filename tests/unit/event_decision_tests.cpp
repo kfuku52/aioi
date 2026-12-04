@@ -1,4 +1,5 @@
 #include "aioi/event_decision.hpp"
+#include "aioi/detail/event_expression_limit.hpp"
 #include "aioi/json.hpp"
 #include "aioi/search.hpp"
 #include <algorithm>
@@ -8,6 +9,14 @@
 #include <stdexcept>
 using namespace aioi;
 namespace {
+constexpr std::size_t boundary_species_nodes=1999;
+constexpr std::size_t expression_cap=detail::event_expression_limit(boundary_species_nodes);
+static_assert(expression_cap==4002);
+static_assert(!detail::event_expression_limit_unavoidable(boundary_species_nodes,expression_cap));
+static_assert(!detail::event_expression_limit_unavoidable(boundary_species_nodes,expression_cap+1));
+static_assert(detail::event_expression_limit_unavoidable(boundary_species_nodes,expression_cap+2));
+static_assert(!detail::event_expression_limit_unavoidable(0,expression_cap+2));
+
 void require(bool v,const char* m){if(!v)throw std::runtime_error(m);}
 std::set<std::string> names(const Json& v){std::set<std::string> out;for(const auto& x:v.array())out.insert(x.string());return out;}
 }

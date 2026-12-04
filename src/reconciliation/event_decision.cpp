@@ -1,4 +1,5 @@
 #include "aioi/event_decision.hpp"
+#include "aioi/detail/event_expression_limit.hpp"
 #include "aioi/search.hpp"
 #include "aioi/optimize.hpp"
 #include "aioi/json.hpp"
@@ -77,7 +78,7 @@ struct Sampler {
   }
   bs.clear();
  }
- void account(){if(expr.size()>8000000/p.s.nodes.size())throw Error(ExitCode::resource,"Event decision expression ceiling exceeded");}
+ void account(){if(expr.size()>detail::event_expression_limit(p.s.nodes.size()))throw Error(ExitCode::resource,"Event decision expression ceiling exceeded");}
  std::size_t B(std::size_t a,std::size_t b){auto key=std::make_pair(a,b);if(auto it=bs.find(key);it!=bs.end())return it->second;
   account();Expr e;e.join=true;e.a=a;e.b=b;e.value=k.join(expr[a].value,expr[b].value);
   const auto& left=expr[a].value.counts;

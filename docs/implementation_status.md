@@ -1,3 +1,9 @@
+## December 4 — DTLX support above the sampler limit
+
+For feasible constant undated DTLX, the CLI skips internal mixed-root weights when every root would exceed the existing sampler expression limit and root diagnostics and evidence are unrequested. The sampler still supplies the unavailable report, and the analytic-empty loss fallback retains mixed conditioning.
+
+On the 10,000-copy eta-zero simulation, the complete Stage A pair went from 37.61 to 9.99 seconds with identical native and support outputs. The eta=.5 and event-only mixed baselines remained in root support at the 180-second watchdog, while the candidate completed in 30.96 and 25.55 seconds with the existing sampler outcomes. Explicit root diagnostics and boundary controls matched. The combined build passed 111 reference-enabled tests and 560 fresh standing fits. [Measurements and reproduction](validation/dtlx-unavailable-support-20261204.md)
+
 ## December 4 — DTLX conditional roots at eta zero
 
 Constant undated DTLX uses the independent dense directional scorer for conditional root likelihoods when the final eta is zero and the directional workspace fits. On OG0000042, all 1,001 likelihoods and weights and both 256-draw support reports matched on Apple M2 Max and GCC/Xeon. The Xeon conditional pair took 3.79 and 2.04 seconds, with 78 MiB peak RSS in both arms. On the 10,000-copy simulation the candidate computed all 19,997 root weights. Three independently rescored roots matched exactly. The subsequent sampler reported the existing event-decision expression ceiling. Release/reference macOS passed 111/111 CTests, both GCC arms passed both focused checks, and the standing comparison passed all 560 fits. [Measurements and reproducibility](validation/dtlx-eta-zero-roots-20261204.md)
