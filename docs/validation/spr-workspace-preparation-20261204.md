@@ -17,16 +17,29 @@ The data contain 10,000 gene copies from 1,000 species, 768 DNA or 256 amino-aci
 
 Each returned pair matches the tree, branch lengths, fitted coefficients, accepted trace, work counts and likelihood components. The short candidate replay scores 20,000 proposals per run and compares the ordered double-precision score tables by byte hash.
 
-| Model | 20,000-candidate process wall reduction | Peak RSS reduction | Fixed-evaluation end-to-end paired median wall reduction |
-| --- | ---: | ---: | ---: |
-| GTR+R4 | 38.4–51.2% | 41.8 MiB | 4.3% |
-| LG+R4 | 37.2–43.3% | 97.5 MiB | 9.5% |
+| Model | 20,000-candidate process wall reduction | Peak RSS reduction | Median paired wall reduction | Median paired CPU change |
+| --- | ---: | ---: | ---: | ---: |
+| GTR+R4 | 38.4–51.2% | 41.8 MiB | 4.3% | +0.7% |
+| LG+R4 | 37.2–43.3% | 97.5 MiB | 9.5% | +4.7% |
 
 The comparison also measures distance-table reuse, saving only the sibling rows for the active batch, recomputing those rows, raising placement workers from four to eight, and parallelizing only the preparation. The production change combines recomputation with parallel preparation. The unadopted variants and the order-reversed pairs remain in the receipt. The timing noise is visible in sequence fitting even when it uses identical inputs and identical trial counts. The first scheduler submission failed at the eight-worker fixture's former four-worker assertion. The subsequent build updated that fixture only for the experimental eight-worker binary and reran all variants.
 
 At fixed topology and branches, the FreeRate pilot split the ordered site patterns at 40%, 50% or 60% and fitted up to 96 evaluations. The corrected split moved both band boundaries and reproduced all fitted values and scores in both alphabets on simulation A and Kew 4471. The extreme alternatives had mixed timings, so the current 50% split remains the dispatch. The initial diagnostic run moved one boundary and returned verification errors or incomplete scores. Its individual exits are preserved.
 
 ## Equal-ceiling searches and empirical Kew control
+
+The equal-wall simulation uses independent eight-core allocations. The wall ceiling is 1,800 seconds of search, with final verification and output outside the ceiling. It includes two runs per build and model. Node and affinity details are in the receipt.
+
+| Model / task | Arm | Host | Wall s | Evaluations | Proposals | Objective | RF | Stop |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| GTR+R4 / 1 | before | node-f3eaa | 1,804.94 | 5,481,796 | 1,676,909 | -2,738,993.620294 | 26 | max-wall-seconds |
+| GTR+R4 / 2 | combined | node-f0a71 | 1,804.36 | 6,049,927 | 1,797,318 | -2,738,954.226329 | 24 | max-wall-seconds |
+| GTR+R4 / 3 | before | node-257f5 | 1,804.42 | 6,109,762 | 1,857,153 | -2,738,954.226329 | 24 | max-wall-seconds |
+| GTR+R4 / 4 | combined | node-700f1 | 1,805.00 | 6,129,353 | 1,876,744 | -2,738,954.226329 | 24 | max-wall-seconds |
+| LG+R4 / 5 | before | node-f3eaa | 1,806.28 | 4,149,300 | 1,891,496 | -1,308,070.241201 | 32 | max-wall-seconds |
+| LG+R4 / 6 | combined | node-af65d | 1,805.61 | 4,316,995 | 2,059,191 | -1,308,070.241201 | 32 | max-wall-seconds |
+| LG+R4 / 7 | before | node-0205f | 1,805.61 | 4,227,934 | 1,970,130 | -1,308,070.241201 | 32 | max-wall-seconds |
+| LG+R4 / 8 | combined | node-f0a71 | 1,805.72 | 4,229,725 | 1,971,921 | -1,308,070.241201 | 32 | max-wall-seconds |
 
 Kew release 4 locus 4471 uses 10,000 distinct species and sequence-only ML. DNA has 1,416 sites and protein has 472. Both arms use a one-round ceiling, two million evaluations and a 900-second search ceiling within each matched eight-core allocation. RF on Kew is distance to the published starting tree.
 
@@ -36,18 +49,29 @@ Kew release 4 locus 4471 uses 10,000 distinct species and sequence-only ML. DNA 
 | GTR+R4 / 1 | combined | node-abe13 | 347.47 | 1,318,709 | 259,094 | -1,523,428.971969 | 58 | max-rounds |
 | GTR+R4 / 2 | combined | node-ec424 | 369.11 | 1,318,709 | 259,094 | -1,523,428.971969 | 58 | max-rounds |
 | GTR+R4 / 2 | before | node-ec424 | 353.79 | 1,318,709 | 259,094 | -1,523,428.971969 | 58 | max-rounds |
+| LG+R4 / 3 | before | node-7d3d7 | 654.30 | 1,181,013 | 259,142 | -579,729.601227 | 206 | max-rounds |
+| LG+R4 / 3 | combined | node-7d3d7 | 622.38 | 1,181,013 | 259,142 | -579,729.601227 | 206 | max-rounds |
+| LG+R4 / 4 | combined | node-96dc3 | 595.32 | 1,181,013 | 259,142 | -579,729.601227 | 206 | max-rounds |
+| LG+R4 / 4 | before | node-96dc3 | 623.02 | 1,181,013 | 259,142 | -579,729.601227 | 206 | max-rounds |
 
-The 30-minute simulation and remaining empirical controls were in progress when this implementation was committed. The receipt holds the available paired results and the job registrations.
+All 8 simulation runs reached the search-wall ceiling and returned independently verified endpoints. Across all native endpoints the independent IQ-TREE replay matched the fixed sequence likelihood within 4.2e-05 log units. The IQ-TREE check explicitly supplies the native stationary frequencies in both alphabets.
 
 ## Triphyophyllum OG0000042
 
-The matched runs start from the same IQ-TREE tree within each alphabet and use eight distinct physical cores. Aioi compares DTL and DTLX, and GeneRax uses its native UndatedDTL SPR stopping rule. Each unrooted endpoint is independently fitted by IQ-TREE under the same FreeRate profile protocol and scored with the same fixed DTL rates at the best root. The common DTL score also describes the DTLX trees when they are evaluated under that common DTL model.
+The family has 502 copies across 24 species and 1,503 nucleotide or 501 amino-acid columns. The matched runs start from the same IQ-TREE tree within each alphabet and use eight distinct physical cores. Aioi compares DTL and DTLX, and GeneRax uses its native UndatedDTL SPR stopping rule. Each unrooted endpoint is independently fitted by IQ-TREE under the same FreeRate profile protocol and scored with the same fixed DTL rates at the best root. The common DTL score also describes the DTLX trees when they are evaluated under that common DTL model.
 
 | Model | Tree inferred by | Host | Wall s | Common joint score | Stop |
 | --- | --- | --- | ---: | ---: | --- |
-| dna | before DTL | node-e9e14 | 204.25 | — | two-small-unrestricted-spr-rounds |
-| dna | generax DTL | node-e9e14 | 207.38 | — | radii 1–5 |
-| dna | combined DTL | node-e9e14 | 200.82 | — | two-small-unrestricted-spr-rounds |
+| GTR+R4 | before DTLX | node-d614e | 1,158.69 | -154,695.7539 | two-small-unrestricted-spr-rounds |
+| GTR+R4 | combined DTLX | node-d614e | 1,106.17 | -154,695.7539 | two-small-unrestricted-spr-rounds |
+| LG+R4 | combined DTLX | node-e0a17 | 1,809.32 | -80,689.9377 | two-small-unrestricted-spr-rounds |
+| LG+R4 | before DTLX | node-e0a17 | 1,694.65 | -80,689.9377 | two-small-unrestricted-spr-rounds |
+| GTR+R4 | before DTL | node-e9e14 | 204.25 | -154,696.2740 | two-small-unrestricted-spr-rounds |
+| GTR+R4 | generax DTL | node-e9e14 | 207.38 | -154,699.9223 | radii 1–5 |
+| GTR+R4 | combined DTL | node-e9e14 | 200.82 | -154,696.2740 | two-small-unrestricted-spr-rounds |
+| LG+R4 | combined DTL | node-e0a17 | 492.91 | -80,689.9373 | two-small-unrestricted-spr-rounds |
+| LG+R4 | generax DTL | node-e0a17 | 1,325.02 | -80,717.6166 | radii 1–5 |
+| LG+R4 | before DTL | node-e0a17 | 485.58 | -80,689.9373 | two-small-unrestricted-spr-rounds |
 
 The first two GeneRax launches exited during MPI resource-manager setup. The repeated DTL allocations use the previously verified local MPI launcher and stay on the assigned eight physical cores. The first two Aioi pairs and both failed launches remain in the receipt.
 

@@ -2,7 +2,7 @@
 
 Native large-tree GTR+R4 and LG+R4 SPR scoring now prepares independent site ranges in parallel. The scorer reconstructs the unprojected sibling row from existing child likelihoods and keeps only the projected rows for reuse across cuts. Parallel preparation finishes before ordered candidate scoring. The existing four-category eligibility and protein AVX gate apply.
 
-The fixed-candidate and fixed-evaluation Shirokane pairs reproduced scores, candidate order, fitted parameters, tree and branch lengths. The Release build passed 111/111 reference-enabled checks and the focused ASan/UBSan and GCC checks passed. The standing five-method comparison passed all 560 fits and the independent audit checked 1,120 RF values. The validation record includes multi-family throughput, the empirical controls and the status of the matched-wall runs. [Runs and evidence](validation/spr-workspace-preparation-20261204.md)
+The six fixed-evaluation Shirokane pairs reproduced scores, candidate order, fitted parameters, trees and branch lengths. The median elapsed time fell 4.3% on GTR+R4 and 9.5% on LG+R4, while peak RSS fell 42 and 97 MiB. The eight 30-minute runs returned independently verified endpoints. The Kew first-round pairs reproduced their outputs, and the OG0000042 DTL and DTLX controls reached their respective stopping rules. The Release build passed 111/111 reference-enabled checks, and the focused ASan/UBSan and GCC checks passed. The standing five-method comparison passed all 560 fits and the independent audit checked 1,120 RF values. [Runs and evidence](validation/spr-workspace-preparation-20261204.md)
 
 ## December 4 — Transposed rooted NNI reconciliation scoring
 
