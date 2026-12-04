@@ -1,3 +1,7 @@
+## December 5 — Cumulative Kew DNA performance through `fd38edff`
+
+An eight-core fixed-work crossover compared `aff12cd5` and `fd38edff` on 10,000 empirical Kew sequences under GTR+R4. Both completed the first topology round and independent verification at 1,318,709 evaluations with identical fitted models, trees, traces and sequence likelihood. Wall was 325.71 → 215.30 seconds, CPU 531.19 → 549.27 seconds and peak RSS 2,856.75 → 2,666.76 MiB. This pair ran the checkpoint first, with lower other-core activity in its window. Both fresh native builds passed 78/78 tests. [Matched measurements and reproduction](validation/cumulative-kew-dna-20261205.md)
+
 ## December 5 — Fixed-width DNA branch profile assembly
 
 The native x86 four-state FreeRate branch path specializes the existing ordered profile assembly. A Kew DNA first-round pair with 1,318,709 evaluations returned identical scores, models, scientific outputs and work at 60,112 edge profiles. Edge outside time fell from 20.47 to 11.97 seconds. Whole CPU rose 0.69%, peak RSS stayed within 0.02 MiB, and elapsed fell 1.32% with lower other-core activity. Both short orders reproduced the stage savings with lower process CPU. Native exact controls, 111 Release/reference tests and 560 fresh standing fits passed. [Measurements and reproduction](validation/dna-native-profile-assembly-20261205.md)
