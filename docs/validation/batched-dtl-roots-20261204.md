@@ -72,6 +72,20 @@ The empirical batch contains eight fits on four Triphyophyllum orthogroups. The 
 
 The commands use a 7,500-second search ceiling per fit and a one-billion-evaluation allowance. Each result retains its actual stop reason.
 
-The one- and two-thread allocations both completed seven fits by their usual stopping rule. OG0000005, the 1,149-copy LG+R4 DTL fit, used its full search ceiling in all four allocations. The seven normal fits matched in their trees, fitted parameters, work and objective values. Reconstructing the elapsed time along each assigned core group from its ordered fit durations places the last normally stopped fit at 70.2 minutes with four two-thread slots and 93.8–95.9 minutes with eight one-thread slots. The whole batch used about 125 minutes in both layouts. Peak sampled total RSS was 5.14–5.15 GiB with four slots and 7.13 GiB with eight slots.
+All six allocations ran on Intel Xeon 6966P-C hosts. The same seven fits in each allocation reached their usual stopping rule and matched in their trees, fitted parameters, work and objective values. OG0000005, the 1,149-copy LG+R4 DTL family, used its full search ceiling in all six allocations. Every run returned an independently verified endpoint.
 
-At the shared 7,500-second ceiling, the large family reached joint log likelihoods of −262,019.125395 and −261,972.729853 with two workers. Both one-worker runs reached −262,420.357263. These are verified budget-limited scores at different evaluation counts.
+| Concurrent fits × threads | Normally stopped / planned per allocation | Whole-batch wall min | Time to last normally stopped fit min | Normally stopped fits per hour over whole batch | Peak total RSS GiB |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1 × 8 | 7/8 | 232.9–239.4 | 232.9–239.4 | 1.75–1.80 | 2.64–2.70 |
+| 4 × 2 | 7/8 | 125.0 | 70.2 | 3.36 | 5.14–5.15 |
+| 8 × 1 | 7/8 | 125.0 | 93.8–95.9 | 3.36 | 7.13 |
+
+Time to the last normally stopped fit uses the cumulative recorded fit durations along each assigned core group. The serial allocations spent 125 minutes on the budget-limited family before completing their remaining four fits. In the concurrent allocations that family ran alongside the normal fits and determined the overall end time.
+
+| Workers per fit | OG0000005 evaluations | Joint log likelihood at the 7,500-second search ceiling |
+| ---: | ---: | ---: |
+| 1 | 5,845,288–5,855,138 | −262,420.357263 in both runs |
+| 2 | 6,226,185–6,322,038 | −262,019.125395 and −261,972.729853 |
+| 8 | 6,600,479–6,601,410 | −261,858.175830 in both runs |
+
+The 48 batch endpoints and 42 optimization-study endpoints all passed fixed-branch, fixed-model IQ-TREE sequence checks. The differences stayed within IQ-TREE's displayed precision at 5.00e-05 log units. All 21 registered optimization pairs and six throughput allocations returned complete archives. [Machine-readable commands, input and binary hashes, scores, timing and verification](batched-dtl-roots-20261204.json.gz)

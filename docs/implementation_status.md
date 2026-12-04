@@ -6,6 +6,8 @@ On large AVX protein alignments with at least 384 patterns, native branch verifi
 
 Large GTR+R4 DTL root scans compute ready directional and root joins with private worker backends. The 10,000-copy simulation reproduced all six fixed-work endpoints and traces. Relative paired elapsed time fell 10.2% for the process and 54.5% for root scoring at the medians. The Release build passed 111 reference-enabled tests and all 560 fresh standing fits. [Large FreeRate validation](validation/batched-dtl-roots-20261204.md)
 
+Three paired 30-minute GTR+R4 searches reproduced their final joint scores and RF to truth. They reached the same earlier branch-sweep objective 235–370 seconds sooner. The empirical orthogroup batch completed seven normal fits per eight-fit allocation in all three worker layouts. Four two-thread fits reached all seven in about 70 minutes, compared with 94–96 minutes for eight one-thread fits. In all six allocations the 1,149-copy LG+R4 DTL fit reached the 7,500-second ceiling. [Equal-wall and throughput results](validation/batched-dtl-roots-20261204.md#eight-core-orthogroup-throughput)
+
 ## December 4 — 0.1.47-dev performance delivery
 
 The delivery procedure passed 87 native Release tests, 111 reference-enabled tests, the installed version contract and 87 sanitizer tests. All 21 original-specification hashes matched. The 560 fresh standing fits reproduced the previous scientific records and independent RF values. The release source contains the prior unpublished FreeRate, DTL and DTLX optimizations plus synchronized version strings. [Delivery evidence](validation/performance-delivery-047-20261204.json)
