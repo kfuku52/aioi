@@ -1,3 +1,7 @@
+## December 5 — Cumulative performance on Simulation B
+
+Two eight-core comparisons of `aff12cd5` and `0898823f` on the independent 10,000-copy, 1,000-species Simulation B family matched all fitted models, scores and search outputs within each alphabet. At 500,000 GTR+R4/DTL evaluations, wall was 169.06 → 142.77 seconds and peak RSS 1,582.82 → 1,481.25 MiB. At 481,325 LG+R4/DTL evaluations, wall was 162.83 → 122.81 seconds and peak RSS 2,134.18 → 1,703.77 MiB. Each result accepted one SPR and improved unrooted RF to truth from 120 to 66. Both are fixed-work pairs and both checkpoint windows had higher other-core activity. [Measurements and reproduction](validation/cumulative-sim-b-20261205.md)
+
 ## December 5 — Parallel LG transition generation for fixed-branch fits
 
 Large fixed-branch LG+R4 fits on the native x86 nonshared BEAGLE path can generate missing matrices in bounded batches. Matrix publication, pruning and root scoring keep the same order and handle. At 100 evaluations on 10,000 Sim A protein copies, the clean eight-core pair fell from 111.18 to 99.29 seconds elapsed with identical scientific results and independent verification. Process CPU rose 1.14%, and peak RSS remained at approximately 3,469.43 MiB. Both orders of the diagnostic pair reproduced the timing gain. Clean native controls, 111 Release/reference tests and 560 fresh standing fits passed. [Measurements and reproduction](validation/lg-parallel-beagle-matrices-20261205.md)

@@ -1,0 +1,16 @@
+# Cumulative 10,000-copy performance on Simulation B
+
+Simulation B is the independent, previously registered `confirm` family with 10,000 gene copies mapped to 1,000 species. Its frozen alignments have 768 DNA columns and 256 amino-acid columns, all distinct patterns after compression. Both alphabets use the same starting tree and mapping. The comparison uses Aioi 0.1.47-dev at goal start `aff12cd5` and checkpoint `0898823f` with the same GCC 13.2 Release and BEAGLE build settings. The goal-start executable was reused after verifying its exact source, binary and runtime inventories. All four inference timings are new.
+
+Each pair used identical eight-core physical placement within one Shirokane host and a 600-second search wall ceiling. Both arms in each pair used DTL reconciliation, adaptive radius-four SPR staging, a screened sequence seed, all-edge root search and the same frozen start. All four reached their respective evaluation limits and returned exit 6 with independently verified results. The two workloads use different run orders, with one measured pair per workload.
+
+| Workload, job and arm order | Evaluations | SPR proposals | Process wall s | Process CPU s | GNU peak RSS MiB | Other busy core equivalents |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GTR+R4, 134409882, checkpoint first | 500,000 | 9 | 169.06 → 142.77 | 470.56 → 464.16 | 1,582.82 → 1,481.25 | 0.338 → 0.499 |
+| LG+R4, 134409881, goal start first | 481,325 | 12 | 162.83 → 122.81 | 647.62 → 438.44 | 2,134.18 → 1,703.77 | 0.332 → 1.239 |
+
+Values read from goal start to checkpoint. Observed wall fell 15.55% for GTR+R4 and 24.58% for LG+R4. Process CPU fell 1.36% and 32.30%, and peak RSS fell 101.57 and 430.41 MiB, respectively. The LG checkpoint started after exhausting its occupancy preview. Both candidate windows recorded more activity from other work on their selected cores.
+
+The model and Q matrix, score terms, tree, trace, search work and phase call counts matched within each alphabet. The two new DTL counters were zero in the checkpoint runs. Each arm accepted one SPR and reached unrooted RF distance 66 to truth, from 120 at the start. The returned tree recovered 27 true splits and removed 27 incorrect splits. The matched post-SPR fit checkpoint was at 299,303 evaluations for DNA and 269,913 for protein. Inclusive model-fitting time went from 121.868 to 99.400 seconds on DNA and from 108.398 to 73.735 seconds on protein.
+
+The receipt records frozen input hashes, build and command identities, per-arm occupancy, the matched phase boundaries, peak RSS, independent verifier receipts and the RF calculation. [Machine-readable receipt](cumulative-sim-b-20261205.json.gz)
