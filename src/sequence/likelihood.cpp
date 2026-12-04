@@ -945,6 +945,7 @@ struct SequenceLikelihood::Impl {
     // Owned per-backend scratch, overwritten on every invocation. No result
     // or profile borrows these arrays; independent verifiers own their own.
     std::vector<NodeId> evaluation_order,native_order,edge_path;
+    std::vector<double> edge_inside_projection;
     std::vector<int> evaluation_buffer,scale_indices;
     std::vector<BeagleOperation> operations;
     std::vector<double> transition_buffer;
@@ -1733,6 +1734,7 @@ struct SequenceLikelihood::Impl {
         drop(compact_root_pending);drop(compact_tips);
         drop(beagle_keys);drop(native_keys);drop(leaf_labels);drop(buffer_layout);
         drop(evaluation_order);drop(native_order);drop(edge_path);drop(evaluation_buffer);
+        drop(edge_inside_projection);
         drop(scale_indices);drop(operations);drop(transition_buffer);drop(transition_cache);drop(transition_factors);
         protein_columns.reset();
         drop(native_representatives);drop(native_representative_keys);drop(native_representative_tokens);
@@ -2519,6 +2521,18 @@ void SequenceLikelihood::prepare_edge_likelihood(const Tree& tree,NodeId edge,Ed
         impl_->sibling_message(tree,edge,slot,edge_slot);
     }
     const auto edge_row=impl_->partial_row(edge);
+    const auto& representatives=impl_->native_representatives[edge];
+    // Bound retained scratch to one profile. The native representative row is
+    // valid after prepare_native, and the projection is overwritten on each call.
+    constexpr std::size_t max_projection_patterns=2048;
+    const bool reuse_projection=native_fixed_rows && n==20 && s.free_rate && categories==4 &&
+        impl_->incremental && !tree.nodes[edge].leaf() && !MemoryBudget::current() &&
+        count>=64 && count<=max_projection_patterns && impl_->native_representative_tokens[edge] &&
+        representatives.size()==count &&
+        std::ranges::equal(s.empirical_exchangeabilities,detail::lg_exchangeabilities);
+    auto& projected=impl_->edge_inside_projection;
+    if(reuse_projection) projected.resize(count*categories*n);
+    auto assemble_profile=[&]<bool Reuse>() {
     for(std::size_t site=0;site<count;++site) {
         for(std::size_t cat=0;cat<categories;++cat) {
             const auto k=site*categories+cat,offset=k*n,inside_offset=(edge_tip?site:k)*n;
@@ -2549,7 +2563,29 @@ void SequenceLikelihood::prepare_edge_likelihood(const Tree& tree,NodeId edge,Ed
                 const auto mask=patterns.masks[site][impl_->dependencies[edge][1]];
                 if(std::has_single_bit(mask)) observed=static_cast<std::size_t>(std::countr_zero(mask));
             }
-            if(observed<n) {
+            if constexpr(Reuse) {
+                const auto representative=representatives[site];
+                if(representative==site) {
+                    for(unsigned k=0;k<n;++k) {
+                        double left=0,right=0;
+                        for(unsigned i=0;i<n;++i) {
+                            left+=outside[i]*left_basis[i*n+k];
+                            right+=edge_row[inside_offset+i]*right_basis[i*n+k];
+                        }
+                        projected[offset+k]=right;
+                        profile.coefficients[offset+k]=left*right;
+                    }
+                } else {
+                    // Only the inside vector is shared. Keep the outside dot
+                    // product ordered and independent for every site.
+                    const auto source=(representative*categories+cat)*n;
+                    for(unsigned k=0;k<n;++k) {
+                        double left=0;
+                        for(unsigned i=0;i<n;++i) left+=outside[i]*left_basis[i*n+k];
+                        profile.coefficients[offset+k]=left*projected[source+k];
+                    }
+                }
+            } else if(observed<n) {
                 // The native leaf vector is exactly one-hot. Adding positive
                 // zero preserves the old dot product's signed-zero result.
                 for(unsigned k=0;k<n;++k) {
@@ -2574,6 +2610,9 @@ void SequenceLikelihood::prepare_edge_likelihood(const Tree& tree,NodeId edge,Ed
             }
         }
     }
+    };
+    if(reuse_projection) assemble_profile.template operator()<true>();
+    else assemble_profile.template operator()<false>();
     outside_timing.finish();
     if(impl_->incremental) profile.prepare_mixture();
     else {profile.mixture_centers.clear();profile.category_scales.clear();}
