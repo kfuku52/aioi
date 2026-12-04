@@ -1849,6 +1849,7 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
     }
     const bool lazy=impl_->optimized_solve==OptimizedSolve::tree_elimination&&large_family;
     const bool release_children=lazy && eta==0 && impl_->n>=511 && tree.nodes.size()>=8191;
+    const bool release_grandchildren=lazy && eta>0 && impl_->n>=511 && tree.nodes.size()>=8191;
     const auto requested_limits=InsideCacheBudget::current();
     auto inside_limits=requested_limits;
     const bool cache_means=lazy && impl_->optimized && !impl_->triangular && eta>0 && impl_->n<63 &&
@@ -1966,6 +1967,11 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
             // With no virtual joins, this parent was the final consumer of
             // both memo slots. The LRU keeps its own owners under its budget.
             if(release_children) {f[l].reset();f[r].reset();}
+            // X1 last reads these memo slots in the completed rotations.
+            // Immediate children stay live for their parent's rotations.
+            if(release_grandchildren)
+                for(auto child:node.children)
+                    for(auto grandchild:tree.nodes[child].children) f[grandchild].reset();
         }
         if(impl_->retain_large_clades) {
             // Preserve checkpoints at alternate shallow heights and retain

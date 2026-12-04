@@ -1,3 +1,9 @@
+## December 4 — X1 inside-row lifetime
+
+Large-tree lazy X1 evaluation releases a grandchild's temporary inside row after its final use in the current node's rotations. The change applies at positive eta with at least 511 species-tree nodes and 8,191 gene-tree nodes. The shared caches retain their own row owners.
+
+On the 10,000-copy GTR+R4 DTLX simulation at fixed eta=.5, the paired Release runs used 40 evaluations and returned identical trees, fitted state, scores, search traces and cache counts. Whole-process peak RSS fell from 2,291.84 to 2,165.84 MiB, and elapsed time went from 114.90 to 113.45 seconds in this pair. Both outputs were independently verified at the evaluation cap. The 240-evaluation fitted control returned eta=0 and matched outcomes. All 24 fixed-tree checks agreed on likelihood and cache/solver counts, all 111 reference-enabled CTests passed, and all 560 fresh standing fits matched. [Measurements and reproducibility](validation/x1-memo-lifetime-20261204.md)
+
 ## December 4 — Reuse of LG+R4 branch projections
 
 On large AVX protein alignments with at least 384 patterns, native branch verification can reuse the unchanged child's matrix projection. On Kew 4471 the selected build reduced verification time from 217.25 to 183.33 seconds and whole-process time from 563.55 to 548.66 seconds at the same fixed work. The independent branch replay matched all 50,563 ordered verifications. All 111 Release/reference CTests and 560 fresh standing comparisons passed. [Large FreeRate validation](validation/batched-dtl-roots-20261204.md)

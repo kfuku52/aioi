@@ -1,3 +1,17 @@
+## December 4 — X1 inside-row lifetime
+
+All 560 fresh JC fits completed on December 4 JST across 112 inputs from 20 families. The five methods used one worker and a shared 60-second ceiling, with no missing, unavailable, failed, partial, timed-out or reused results. All scientific records matched the previous panel. The independent audit checked 560 complete inventories and 1,120 RF values.
+
+| Method | Successful / planned | Normalized unrooted RF | Family-mean wall s | Reused runs |
+| --- | ---: | ---: | ---: | ---: |
+| GeneRax DL | 112/112 | 0.1300 | 0.1717 | 0 |
+| GeneRax DTL | 112/112 | 0.0981 | 0.1780 | 0 |
+| Aioi DL | 112/112 | 0.1336 | 0.2544 | 0 |
+| Aioi DTL | 112/112 | 0.1046 | 0.2311 | 0 |
+| Aioi DTLX | 112/112 | 0.0866 | 0.5701 | 0 |
+
+[Measurements and validation](validation/x1-memo-lifetime-20261204.md)
+
 ## December 4 — LG+R4 branch projection reuse
 
 All 560 fresh JC fits completed on December 4 JST, covering 112 inputs from 20 families. Each method used one worker and the 60-second ceiling. All previous scientific records matched, and the independent audit checked 560 inventories and 1,120 RF values. Failed, partial, timeout, unavailable and missing counts were zero.
