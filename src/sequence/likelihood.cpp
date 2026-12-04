@@ -1276,6 +1276,8 @@ struct SequenceLikelihood::Impl {
                 parallel=false;
             }
         }
+        const bool dna_tip_masks=bounded_observations && substitution.states==4 &&
+            sizeof(std::size_t)>=sizeof(std::uint64_t);
         std::size_t ancestors=order.size();
         for(auto id:order) {
             --ancestors;
@@ -1304,15 +1306,18 @@ struct SequenceLikelihood::Impl {
                 else repeat_key={1,native_representative_tokens[node.children[0]],native_representative_tokens[node.children[1]],0,0};
             }
             if(use_repeats && (!native_representative_tokens[id] || native_representative_keys[id]!=repeat_key)) {
-            representatives.resize(sites);
             if(node.leaf()) {
-                std::unordered_map<std::uint64_t,std::size_t> first;
-                first.reserve(std::min(sites,std::size_t{256}));
-                for(std::size_t site=0;site<sites;++site) {
-                    auto [it,added]=first.emplace(patterns.masks[site][dependencies[id][1]],site);
-                    representatives[site]=it->second;
+                if(!dna_tip_masks || !compact_tip(id)) {
+                    representatives.resize(sites);
+                    std::unordered_map<std::uint64_t,std::size_t> first;
+                    first.reserve(std::min(sites,std::size_t{256}));
+                    for(std::size_t site=0;site<sites;++site) {
+                        auto [it,added]=first.emplace(patterns.masks[site][dependencies[id][1]],site);
+                        representatives[site]=it->second;
+                    }
                 }
             } else {
+                representatives.resize(sites);
                 const auto a=node.children[0],b=node.children[1];
                 struct Pair {
                     std::size_t a,b;
@@ -1325,9 +1330,25 @@ struct SequenceLikelihood::Impl {
                 };
                 std::unordered_map<Pair,std::size_t,Hash> first;
                 first.reserve(sites);
-                for(std::size_t site=0;site<sites;++site) {
-                    auto [it,added]=first.emplace(Pair{native_representatives[a][site],native_representatives[b][site]},site);
-                    representatives[site]=it->second;
+                const bool masks_a=dna_tip_masks && compact_tip(a);
+                const bool masks_b=dna_tip_masks && compact_tip(b);
+                if(masks_a || masks_b) {
+                    const auto taxon_a=dependencies[a][1],taxon_b=dependencies[b][1];
+                    const auto& reps_a=native_representatives[a];
+                    const auto& reps_b=native_representatives[b];
+                    // Each key component uses a single representation across sites.
+                    // Equal tip masks select the same first site as the old tip IDs.
+                    for(std::size_t site=0;site<sites;++site) {
+                        const std::size_t ra=masks_a?static_cast<std::size_t>(patterns.masks[site][taxon_a]):reps_a[site];
+                        const std::size_t rb=masks_b?static_cast<std::size_t>(patterns.masks[site][taxon_b]):reps_b[site];
+                        auto [it,added]=first.emplace(Pair{ra,rb},site);
+                        representatives[site]=it->second;
+                    }
+                } else {
+                    for(std::size_t site=0;site<sites;++site) {
+                        auto [it,added]=first.emplace(Pair{native_representatives[a][site],native_representatives[b][site]},site);
+                        representatives[site]=it->second;
+                    }
                 }
             }
             // Repeat classes depend on masks/topology, not lengths or model.
