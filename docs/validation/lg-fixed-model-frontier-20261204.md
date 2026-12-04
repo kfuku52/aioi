@@ -25,6 +25,26 @@ The median paired elapsed reduction was 8.11%. Three earlier prototype pairs ret
 
 The Kew 4471 empirical control uses 10,000 single-copy tips and 472 amino-acid patterns. Both arms used the same fixed root and finished the first sequence-only topology round at 1,181,013 evaluations. The likelihood, fitted model, branches and accepted moves matched. On node-0205f, total wall time was 528.45 → 524.38 seconds, sequence fitting was 61.49 → 57.76 seconds, and process CPU was 942.69 → 834.44 seconds. Peak RSS was 4329.96 → 4331.28 MiB, an increase of 1.32 MiB. The elapsed change was 0.77%. The earlier prototype crossover on node-a17f2 put the candidate first and returned the same work and scientific outputs at 528.26 → 507.73 seconds.
 
+## 300-second LG+R4/DTL search
+
+On December 4–5 JST, two paired eight-core Shirokane allocations compared the published projection-reuse build `73777a14` with the frontier build `cdbfbf97`. Both ran simulation A from the same registered start, alignment and mapping. Each pair used the same eight physical cores on one Intel Xeon 6966P-C host. The adaptive SPR and batching settings matched the fixed-work experiment, and both builds ran with root support off. All four runs reached the 300-second search ceiling and returned independently verified outputs with exit 6 and stop reason `max-wall-seconds`. The wall times below include final verification and reporting.
+
+| Host | Order | Process wall s | Search wall s | Final verification s | Process CPU s | Evaluations | Peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| node-ec424 | 73777a14 first | 309.05 → 308.83 | 300.58 → 300.00 | 5.88 → 6.24 | 1005.54 → 891.74 | 1,771,967 → 1,959,292 | 3195.87 → 3195.96 |
+| node-7d3d7 | cdbfbf97 first | 308.69 → 309.10 | 300.04 → 300.00 | 6.02 → 6.50 | 1027.43 → 888.93 | 1,805,841 → 1,961,714 | 3196.43 → 3196.44 |
+
+Values are baseline → candidate in both tables.
+
+| Host | Sequence log likelihood | Joint log likelihood | Unrooted RF to truth |
+| --- | ---: | ---: | ---: |
+| node-ec424 | -1285062.199214 → -1285008.301511 | -1310944.483535 → -1310890.529950 | 58 → 50 |
+| node-7d3d7 | -1285062.199214 → -1285008.301386 | -1310944.483535 → -1310890.529825 | 58 → 50 |
+
+The first nine trace records matched exactly in each pair. Both builds reached the first sequence-parameter checkpoint at evaluation 275,369 with identical objective values. That checkpoint arrived 14.80 seconds earlier on node-ec424 and 13.62 seconds earlier on node-7d3d7. By the wall limit, the candidate completed 10.57% and 8.63% more evaluations. The fitted endpoint improved by 53.95 joint log units and eight RF splits in each pair. These measurements cover this registered simulation and time ceiling. The fixed-evaluation study above measures an independent performance endpoint.
+
+The GCC 13.2.0 Linux executable SHA-256 was `ded70b13b9f6063da3df4c2ae417ffb2dd7ceeb730874483e691e16cb89fb80e` for `73777a14` and `73435231eb965f6c48bf98028222826da9c46b368aa0c06b3c9f3393290f5b3f` for `cdbfbf97`. The [run receipts](lg-fixed-model-frontier-20261204.json.gz) include exact commands, source and input hashes, verified archives and independently calculated RF.
+
 ## Verification
 
 The actual candidate built on `1869d278` passed 111 Release/reference CTests. The eight-core Linux smoke on the same base reproduced the scientific outputs and work on two balanced fits and two unsuitable-layout fits. Every fit used eight workers, and the unsuitable-layout peak RSS changed by −92 and +72 KiB. The earlier combined `552dfb9f` candidate passed 87 ASan/UBSan CTests. The selected isolated Linux build passed five focused GCC CTests.
