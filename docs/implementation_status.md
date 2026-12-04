@@ -1,3 +1,7 @@
+## December 5 — Terminal work in the structured DTL solve
+
+The structured solver materializes terminal doubles and checks terminal residual equations when their parent produces the needed incoming values. On three eight-core 10,000-copy DTLX pairs at fixed eta=.5 and 40 evaluations, process CPU and wall fell by approximately six seconds, with identical scientific outputs and all 842,746 structured solves and cache fields. The ordinary 1,050,000-evaluation GTR+R4/DTL controls matched scientific results and had lower process CPU. Direct profiled solve time fell from 53.09 to 46.06 microseconds per call. Native x86 checked numerical replays, active Linux AArch64 binary128 enclosure and scalar fallback controls, 111 integrated Release/reference CTests and all 560 fresh standing fits passed. [Measurements and reproduction](validation/tree-transfer-leaf-fusion-20261205.md)
+
 ## December 5 — Cumulative 10,000-tip comparison through `8207db0d`
 
 Twelve eight-core native benchmark runs compare the cycle-start `aff12cd5` with `8207db0d` at fixed work. The runs reproduced the scientific results for Sim A GTR+R4/DTL and fixed-eta DTLX, and the empirical Kew LG+R4 first round. Kew peak RSS fell by 23.35% and CPU by 13.36–13.43%. DTLX wall fell by 17.30–17.79% and peak RSS by 5.50% at 40 evaluations. GTR+R4/DTL peak RSS fell by 83–86 MiB, with observed wall changes in opposite directions as host activity varied. [Matched conditions, outcomes and receipts](validation/cumulative-10k-checkpoint-20261205.md)

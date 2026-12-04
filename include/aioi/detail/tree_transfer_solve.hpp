@@ -18,7 +18,7 @@ public:
     std::vector<double> solve_transposed(const std::vector<double>& rhs,double tolerance=1e-12) const;
     std::size_t working_memory_bytes() const;
 private:
-    struct Fork {NodeId id,left,right;};
+    struct Fork {NodeId id,left,right;bool left_leaf,right_leaf;};
     std::size_t size_; NodeId root_;
     std::vector<NodeId> leaves_;
     std::vector<Fork> forks_;

@@ -62,7 +62,8 @@ TreeTransferSolve::TreeTransferSolve(const Tree& tree,std::vector<double> diagon
     for(auto id:order_) {
         if(left_child_[id]==size_) leaves_.push_back(id);
         else {
-            forks_.push_back({id,left_child_[id],right_child_[id]});
+            const auto l=left_child_[id],r=right_child_[id];
+            forks_.push_back({id,l,r,left_child_[l]==size_,left_child_[r]==size_});
             // These immutable multipliers are only used in the incoming pass
             // after factorization. Perform the same rounded addition once.
             left_gain_[id]=1+left_gain_[id];right_gain_[id]=1+right_gain_[id];
@@ -190,8 +191,8 @@ void TreeTransferSolve::solve_inplace(std::vector<double>& result,double toleran
     if(source.size()!=size_||!(tolerance>0&&std::isfinite(tolerance)))
         throw Error(ExitCode::numerical,"Tree-transfer RHS size or tolerance mismatch");
     // Every source entry is written in postorder before it is read. Every
-    // non-root incoming entry is written by its parent in preorder. Retain
-    // capacity without clearing values that these passes fully overwrite;
+    // non-root internal incoming entry is written by its parent in preorder.
+    // Retain capacity without clearing values that these passes overwrite;
     // only the root boundary is an input to the pass, never a warm start.
     node_source_.resize(size_);total_source_.resize(size_);
     left_source_.resize(size_);right_source_.resize(size_);incoming_.resize(size_);incoming_[root_]=0;
@@ -220,15 +221,22 @@ void TreeTransferSolve::solve_inplace(std::vector<double>& result,double toleran
         std::vector<double>& rhs;const std::vector<long double>& originals;bool committed=false;
         ~Restore() {if(!committed) std::copy(originals.begin(),originals.end(),rhs.begin());}
     } restore{result,total_source_};
+    auto materialize=[&](NodeId id,long double incoming) {
+        result[id]=static_cast<double>(node_gain_[id]*incoming+node_source_[id]);
+        valid&=std::isfinite(result[id]);
+    };
     for(auto it=forks_.rbegin();it!=forks_.rend();++it) {
         const auto id=it->id;
-        result[id]=static_cast<double>(node_gain_[id]*incoming_[id]+node_source_[id]);valid&=std::isfinite(result[id]);
-        incoming_[it->left]=right_gain_[id]*incoming_[id]+right_source_[id];
-        incoming_[it->right]=left_gain_[id]*incoming_[id]+left_source_[id];
+        const auto incoming=incoming_[id];
+        materialize(id,incoming);
+        const long double left_incoming=right_gain_[id]*incoming+right_source_[id];
+        const long double right_incoming=left_gain_[id]*incoming+left_source_[id];
+        if(it->left_leaf) materialize(it->left,left_incoming);
+        else incoming_[it->left]=left_incoming;
+        if(it->right_leaf) materialize(it->right,right_incoming);
+        else incoming_[it->right]=right_incoming;
     }
-    for(auto id:leaves_) {
-        result[id]=static_cast<double>(node_gain_[id]*incoming_[id]+node_source_[id]);valid&=std::isfinite(result[id]);
-    }
+    if(forks_.empty()) materialize(root_,incoming_[root_]);
     if(!valid) throw Error(ExitCode::numerical,"Nonfinite tree-transfer solution value");
 #if defined(__linux__) && defined(__aarch64__) && defined(__GNUC__) && FLT_RADIX == 2 && LDBL_MANT_DIG == 113 && DBL_MANT_DIG == 53 && defined(NDEBUG) && defined(__OPTIMIZE__) && !defined(__FAST_MATH__)
     if(size_>=1023 && normal_arm_fp_environment() &&
@@ -242,27 +250,34 @@ void TreeTransferSolve::solve_inplace(std::vector<double>& result,double toleran
     // After the subtree sums are formed, the parent consumes both child
     // sums together. Their slots can then hold their incomparable sums.
     auto& sums=node_source_;
-    for(auto id:leaves_) sums[id]=result[id];
+    auto subtotal=[&](NodeId id,bool leaf) {
+        return leaf?static_cast<long double>(result[id]):sums[id];
+    };
     for(const auto& fork:forks_)
-        sums[fork.id]=static_cast<long double>(result[fork.id])+sums[fork.left]+sums[fork.right];
+        sums[fork.id]=static_cast<long double>(result[fork.id])+
+            subtotal(fork.left,fork.left_leaf)+subtotal(fork.right,fork.right_leaf);
     sums[root_]=0;
     long double residual=0;
+    auto check_leaf=[&](NodeId id,long double incoming) {
+        const long double value=static_cast<long double>(diagonal_[id])*result[id]-recipient_[id]*incoming;
+        valid&=std::isfinite(value);
+        residual=std::max(residual,std::abs(value-total_source_[id]));
+    };
     for(auto it=forks_.rbegin();it!=forks_.rend();++it) {
         const auto id=it->id,l=it->left,r=it->right;
         const auto incoming=sums[id];
-        const auto left_incoming=incoming+sums[r];
-        const auto right_incoming=incoming+sums[l];
-        sums[l]=left_incoming;sums[r]=right_incoming;
+        const long double left_incoming=incoming+subtotal(r,it->right_leaf);
+        const long double right_incoming=incoming+subtotal(l,it->left_leaf);
         long double value=static_cast<long double>(diagonal_[id])*result[id]-recipient_[id]*incoming;
         value-=static_cast<long double>(left_[id])*result[l];value-=static_cast<long double>(right_[id])*result[r];
         valid&=std::isfinite(value);
         residual=std::max(residual,std::abs(value-total_source_[id]));
+        if(it->left_leaf) check_leaf(l,left_incoming);
+        else sums[l]=left_incoming;
+        if(it->right_leaf) check_leaf(r,right_incoming);
+        else sums[r]=right_incoming;
     }
-    for(auto id:leaves_) {
-        const long double value=static_cast<long double>(diagonal_[id])*result[id]-recipient_[id]*sums[id];
-        valid&=std::isfinite(value);
-        residual=std::max(residual,std::abs(value-total_source_[id]));
-    }
+    if(forks_.empty()) check_leaf(root_,0.);
     if(!valid) throw Error(ExitCode::numerical,"Nonfinite tree-transfer residual value");
     if(residual>tolerance*std::max(norm,1e-100)) throw Error(ExitCode::numerical,"Tree-transfer linear solve residual exceeds tolerance");
     restore.committed=true;
