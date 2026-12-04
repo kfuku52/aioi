@@ -2871,21 +2871,26 @@ bool recoverable_beagle_band_failure(std::exception_ptr failure) {
 
 struct SequenceLikelihood::FixedModelFit::BeagleBands {
     static constexpr std::size_t minimum_patterns = 256, maximum_patterns = 512;
+    static constexpr std::size_t gtr_patterns = 768;
     const std::size_t width;
+    const bool matrix_fit;
     std::array<std::unique_ptr<SequenceLikelihood>, 2> lanes;
-    std::array<std::array<double, maximum_patterns / 2>, 2> sites;
+    std::array<std::array<double, gtr_patterns / 2>, 2> sites;
 
-    static bool supports_pattern_count(std::size_t count) {
+    static bool supports_pattern_count(std::size_t states, std::size_t count) {
+        if (states == 4) return count == gtr_patterns;
         return count >= minimum_patterns && count <= maximum_patterns && count % 2 == 0;
     }
 
     static bool worth_splitting(const Impl& kernel) {
         const auto& masks = kernel.patterns.masks;
         const auto width = masks.size() / 2;
+        const auto states = kernel.substitution.states;
+        const auto state_limit = std::uint64_t{1} << states;
         std::size_t compact_gain = 0;
         for (std::size_t tip = 0; tip < kernel.patterns.taxa.size(); ++tip) {
-            const auto one_hot = [tip](const auto& column) {
-                return std::has_single_bit(column[tip]) && column[tip] < (std::uint64_t{1} << 20);
+            const auto one_hot = [tip, state_limit](const auto& column) {
+                return std::has_single_bit(column[tip]) && column[tip] < state_limit;
             };
             const bool left = std::all_of(masks.begin(), masks.begin() + width, one_hot);
             const bool right = std::all_of(masks.begin() + width, masks.end(), one_hot);
@@ -2893,12 +2898,15 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
         }
         // Charge the second transition-matrix allocation against the saving
         // in tip partials. These layouts have 2 matrix rows per tip.
-        const auto bytes_saved = compact_gain * width * 20 * 4 * sizeof(double);
-        const auto extra_matrix_bytes = kernel.patterns.taxa.size() * 2 * 4 * 20 * 20 * sizeof(double);
+        const auto bytes_saved = compact_gain * width * states * 4 * sizeof(double);
+        // The four-state BEAGLE resource allocates an extra column.
+        const auto matrix_columns = states == 4 ? 5 : states;
+        const auto extra_matrix_bytes = kernel.patterns.taxa.size() * 2 * 4 * states * matrix_columns * sizeof(double);
         return bytes_saved >= 2 * extra_matrix_bytes;
     }
 
-    explicit BeagleBands(SequenceLikelihood& owner) : width(owner.impl_->patterns.masks.size() / 2) {
+    BeagleBands(SequenceLikelihood& owner, bool beagle_matrix_fit)
+        : width(owner.impl_->patterns.masks.size() / 2), matrix_fit(beagle_matrix_fit) {
         const auto& kernel = *owner.impl_;
         owner.release_workspace();
         for (std::size_t lane = 0; lane < lanes.size(); ++lane) {
@@ -2909,7 +2917,7 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
                           {full.weights.begin() + begin, full.weights.begin() + begin + width}};
             lanes[lane].reset(new SequenceLikelihood(
                 std::make_unique<Impl>(std::move(part), kernel.substitution, kernel.incremental, false, 0)));
-            lanes[lane]->set_model_fit_workers(4);
+            lanes[lane]->set_model_fit_workers(matrix_fit ? 4 : 1);
         }
     }
 
@@ -2920,7 +2928,7 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
                 auto& sequence = *lanes[lane];
                 // The owner finalizes both handles after joining, even if one
                 // lane throws while the other is in BEAGLE.
-                sequence.evaluate_impl(tree, nullptr, nullptr, true, false);
+                sequence.evaluate_impl(tree, nullptr, nullptr, matrix_fit, false);
                 checked(beagleGetSiteLogLikelihoods(sequence.impl_->handle, sites[lane].data()), "fit band site likelihoods");
             } catch (...) {
                 errors[lane] = std::current_exception();
@@ -2936,7 +2944,7 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
             });
             run(0);
         }
-        if (session) session->merge_worker(metrics, 8);
+        if (session) session->merge_worker(metrics, matrix_fit ? 8 : 2);
         // A recoverable failure may be retried; an independent scientific
         // error from either lane must still propagate.
         for (const auto& error : errors)
@@ -2964,8 +2972,12 @@ SequenceLikelihood::FixedModelFit::FixedModelFit(SequenceLikelihood& owner, cons
         kernel.substitution.states==20 && kernel.substitution.rates.size()==4 && kernel.substitution.free_rate &&
         kernel.model_fit_workers>1 && tree.nodes.size()>=2047 && !tree.unrooted;
 #if AIOI_ENABLE_COMPACT_TIPS && defined(AIOI_NATIVE_AVX20_ENABLED) && AIOI_NATIVE_AVX20_ENABLED
-    try_beagle_bands_ = beagle_matrix_fit_ && !kernel.share_requested && kernel.model_fit_workers == 8 &&
-        kernel.taxa.size() >= 8192 && BeagleBands::supports_pattern_count(kernel.patterns.masks.size()) &&
+    const bool gtr_bands = !kernel.shared_root && !kernel.block_patterns && !MemoryBudget::current() &&
+        !tree.unrooted && model.base=="GTR" && model.asrv=="free-rate" && model.categories==4 && !model.invariant &&
+        kernel.substitution.states==4 && kernel.substitution.rates.size()==4 && kernel.substitution.free_rate;
+    try_beagle_bands_ = (beagle_matrix_fit_ || gtr_bands) && !kernel.share_requested && kernel.model_fit_workers == 8 &&
+        kernel.taxa.size() >= 8192 &&
+        BeagleBands::supports_pattern_count(kernel.substitution.states, kernel.patterns.masks.size()) &&
         native_avx20_available() && parallel_matrix_environment();
 #endif
     use_classes_ = compact_model_fit_supported && eligible_backend && !kernel.block_patterns && !MemoryBudget::current() && !tree.unrooted &&
@@ -3001,7 +3013,7 @@ double SequenceLikelihood::FixedModelFit::evaluate() {
         try {
             if (!beagle_bands_) {
                 try_beagle_bands_ = BeagleBands::worth_splitting(*owner_.impl_);
-                if (try_beagle_bands_) beagle_bands_ = std::make_unique<BeagleBands>(owner_);
+                if (try_beagle_bands_) beagle_bands_ = std::make_unique<BeagleBands>(owner_, beagle_matrix_fit_);
             }
             if (beagle_bands_) return beagle_bands_->evaluate(tree_, *owner_.impl_);
         } catch (...) {

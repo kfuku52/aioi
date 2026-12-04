@@ -1,3 +1,7 @@
+## December 5 — Independent site bands in fixed-branch GTR fits
+
+Eligible x86 GTR+R4 fits with 768 patterns can score two contiguous bands concurrently and preserve the globally ordered weighted sum. The activity-qualified comparison on 10,000-copy Sim A matched all results at 100 evaluations with elapsed 30.03 → 16.07 seconds, CPU 29.84 → 28.72 seconds, and peak RSS approximately 6 MiB higher. A second order returned the same result with a baseline outside the activity threshold. Direct A/B checks, native exact failure controls, 111 Release/reference CTests and 560 fresh standing fits passed. [Measurements and reproduction](validation/gtr-fixed-fit-site-bands-20261205.md)
+
 ## December 5 — Fixed-branch LG site bands up to 512 patterns
 
 The x86 nonshared LG+R4 fitter can divide even 256–512-pattern alignments into equal bands under the existing ownership and resource gates. On 10,000 Kew protein sequences with 472 distinct patterns, a same-core 100-evaluation pair gave 186.92 → 107.62 seconds wall with identical scientific output and independent likelihood. CPU rose 2.08% and peak RSS rose 5.98 MiB, with higher other-core activity in the candidate window. Direct exact controls include the 235-pattern half-band case and second-handle allocation failure. Both native CTest arms, all 111 Release/reference tests and 560 fresh standing fits passed. [Measurements and reproduction](validation/lg-larger-fixed-fit-site-bands-20261205.md)
