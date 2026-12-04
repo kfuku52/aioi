@@ -1,3 +1,17 @@
+## December 5 — Pooled LG+R4 SPR half-edge matrices
+
+The Release binary built from the pool source completed 560 fresh JC fits across the 112-input, 20-family suite. All scientific records matched the preceding verified panel. Each method used one worker and the shared 60-second wall ceiling. Consumed times and likelihood-evaluation counts varied. The independent audit checked all 560 inventories, commands and process peak RSS records, 336 native schema and search contracts, and 1,120 RF values. Missing, unavailable, failed, partial, timed-out and reused counts were zero.
+
+| Method | Version | Successful / planned | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.1745 | 11.24 |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.1812 | 11.28 |
+| Aioi DL | 0.1.47-dev | 112/112 | 0.1336 | 0.2527 | 6.90 |
+| Aioi DTL | 0.1.47-dev | 112/112 | 0.1046 | 0.2351 | 6.93 |
+| Aioi DTLX | 0.1.47-dev | 112/112 | 0.0866 | 0.5836 | 8.88 |
+
+[Large-alignment crossover and reproduction](validation/lg-spr-half-matrices-20261205.md)
+
 ## December 5 — Parallel final DTLX verification at positive eta
 
 The combined Release binary completed 560 fresh JC fits on December 5 JST. Each of the five methods ran all 112 inputs across 20 families at the shared one-worker, 60-second wall ceiling. Consumed time and evaluation counts varied by method. The scientific records matched the preceding verified panel. The independent audit checked all 560 inventories, commands and process peak RSS records, 336 native schema and trace contracts, and 1,120 RF values. Missing, unavailable, failed, partial, timed-out and reused counts were zero.
