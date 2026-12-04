@@ -1,3 +1,7 @@
+## December 5 — Fixed-branch GTR site bands up to 1,536 patterns
+
+The nonshared x86 GTR+R4 fitter can split even 768–1,536-pattern inputs into two equal site bands. On the 1,414-pattern Kew DNA alignment with 10,000 taxa, the activity-qualified 100-evaluation pair matched the model, tree and independent score, with wall 47.41 → 26.36 seconds, CPU 47.06 → 45.73 seconds, and peak RSS about 6 MiB higher. The other order reproduced the scientific result and exceeded the co-load difference threshold. Composed native controls, 111 Release/reference tests and all 560 fresh standing fits passed. [Measurements and reproduction](validation/gtr-larger-fixed-fit-site-bands-20261205.md)
+
 ## December 5 — Four-worker site bands in fixed-branch LG fits
 
 Eligible x86 256-pattern LG+R4 fixed-branch fits can use two independent BEAGLE site bands with four requested numerical workers. On 10,000 Sim A protein copies, the composed-source matched pair reduced 100-evaluation wall from 99.92 to 55.34 seconds with identical fitted results and independent likelihood. Process CPU rose 2.78% and peak RSS rose 7.50 MiB. One opposite-order pair on the earlier source met the activity gate and reproduced the wall reduction. Native failure controls, 111 Release/reference CTests and 560 fresh standing fits passed. [Measurements and reproduction](validation/lg-four-worker-fixed-fit-bands-20261205.md)

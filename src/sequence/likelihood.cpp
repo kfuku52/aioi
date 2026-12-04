@@ -2871,15 +2871,15 @@ bool recoverable_beagle_band_failure(std::exception_ptr failure) {
 
 struct SequenceLikelihood::FixedModelFit::BeagleBands {
     static constexpr std::size_t minimum_patterns = 256, maximum_patterns = 512;
-    static constexpr std::size_t gtr_patterns = 768;
+    static constexpr std::size_t minimum_gtr_patterns = 768, maximum_gtr_patterns = 1536;
     const std::size_t width;
     const bool matrix_fit;
     const unsigned lane_workers;
     std::array<std::unique_ptr<SequenceLikelihood>, 2> lanes;
-    std::array<std::array<double, gtr_patterns / 2>, 2> sites;
+    std::array<std::array<double, maximum_gtr_patterns / 2>, 2> sites;
 
     static bool supports_pattern_count(std::size_t states, std::size_t count) {
-        if (states == 4) return count == gtr_patterns;
+        if (states == 4) return count >= minimum_gtr_patterns && count <= maximum_gtr_patterns && count % 2 == 0;
         return count >= minimum_patterns && count <= maximum_patterns && count % 2 == 0;
     }
 
