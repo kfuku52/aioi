@@ -1,3 +1,7 @@
+## December 5 — Fixed-width DNA branch profile assembly
+
+The native x86 four-state FreeRate branch path specializes the existing ordered profile assembly. A Kew DNA first-round pair with 1,318,709 evaluations returned identical scores, models, scientific outputs and work at 60,112 edge profiles. Edge outside time fell from 20.47 to 11.97 seconds. Whole CPU rose 0.69%, peak RSS stayed within 0.02 MiB, and elapsed fell 1.32% with lower other-core activity. Both short orders reproduced the stage savings with lower process CPU. Native exact controls, 111 Release/reference tests and 560 fresh standing fits passed. [Measurements and reproduction](validation/dna-native-profile-assembly-20261205.md)
+
 ## December 5 — Ordered AVX categories in LG branch trials
 
 Native x86 LG FreeRate branch profiles can evaluate four categories in AVX lanes while keeping the state sums and scalar reductions in their existing order. On a matched first-round Kew protein pair with 1,181,013 search evaluations, the likelihood and derivative trial phases fell from 33.15 to 18.59 seconds. Whole CPU fell 0.83%, peak RSS rose 1.63 MiB, and observed elapsed fell 5.62% with lower other-core activity in the candidate arm. Both builds returned identical results. The integrated live-profile guard preserved the trajectory in both short run orders, and x86, SIMD-off, 111 Release/reference tests and 560 fresh standing fits passed. [Measurements and reproduction](validation/lg-branch-category-packets-20261205.md)

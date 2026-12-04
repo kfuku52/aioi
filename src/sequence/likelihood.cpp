@@ -402,6 +402,27 @@ private:
     std::vector<std::jthread> threads_;
 };
 
+template<bool compact>
+void native_dna_edge_profile(EdgeLikelihood& profile,const double* inside,const double* outside,
+                             const double* inside_scales,const double* outside_scales,
+                             const double* left_basis,const double* right_basis,std::size_t sites) {
+    for(std::size_t site=0;site<sites;++site) for(std::size_t cat=0;cat<4;++cat) {
+        const auto k=site*4+cat;
+        const auto* x=outside+k*4;
+        const auto* y=inside+(compact?site:k)*4;
+        std::copy_n(x,4,profile.outside.data()+k*4);
+        std::copy_n(y,4,profile.inside.data()+k*4);
+        profile.log_scales[k]=outside_scales[k]+inside_scales[k];
+        std::array<double,4> left{},right{};
+        for(std::size_t i=0;i<4;++i) for(std::size_t component=0;component<4;++component) {
+            left[component]+=x[i]*left_basis[i*4+component];
+            right[component]+=y[i]*right_basis[i*4+component];
+        }
+        for(std::size_t component=0;component<4;++component)
+            profile.coefficients[k*4+component]=left[component]*right[component];
+    }
+}
+
 template<std::size_t N>
 void native_sibling_rows(double* out,double* scales,const double* source,const double* ss,
                          const double* sibling,const double* bs,const double* matrix,
@@ -2834,11 +2855,12 @@ void SequenceLikelihood::prepare_edge_likelihood(const Tree& tree,NodeId edge,Ed
     auto normalize=[n](double* values) {const double maximum=*std::max_element(values,values+n);if(maximum==0) return -std::numeric_limits<double>::infinity();for(unsigned i=0;i<n;++i) values[i]/=maximum;return std::log(maximum);};
     TimingScope outside_timing(TimingPhase::edge_outside);
     NodeId edge_slot=edge;
+    bool by_depth=false;
     if(impl_->incremental) {
         // The branch sweep follows the entire root-to-edge path. Reuse its common
         // prefix across visits. At most one pair of numeric buffers per visited
         // depth is needed, including on highly unbalanced trees.
-        const bool by_depth=impl_->branch_matches(tree) && (impl_->shared_root || impl_->beagle_subtree_scales) && s.free_rate && categories==4 && (n==4 || n==20) &&
+        by_depth=impl_->branch_matches(tree) && (impl_->shared_root || impl_->beagle_subtree_scales) && s.free_rate && categories==4 && (n==4 || n==20) &&
                             count>=64 && !impl_->block_patterns && !MemoryBudget::current();
         auto slot=by_depth?NodeId{0}:tree.root;
         const auto child_slot=[&](NodeId child) {return by_depth?slot+1:child;};
@@ -2853,6 +2875,15 @@ void SequenceLikelihood::prepare_edge_likelihood(const Tree& tree,NodeId edge,Ed
         impl_->sibling_message(tree,edge,slot,edge_slot);
     }
     const auto edge_row=impl_->partial_row(edge);
+    if(native_fixed_rows && by_depth && n==4 && impl_->shared_root && count>=128) {
+        const auto& message=impl_->outgoing[edge_slot];
+        const auto kernel=edge_tip?native_dna_edge_profile<true>:native_dna_edge_profile<false>;
+        kernel(profile,edge_row.data(),message.values.data(),impl_->native_scales[edge].data(),message.scales.data(),
+               left_basis.data(),right_basis.data(),count);
+        outside_timing.finish();
+        profile.prepare_mixture();
+        return;
+    }
     // Bound retained scratch to one profile. The native representative row is
     // valid after prepare_native, and the projection is overwritten on each call.
     constexpr std::size_t max_projection_patterns=2048;
