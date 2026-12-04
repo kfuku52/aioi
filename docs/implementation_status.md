@@ -1,3 +1,7 @@
+## December 5 — Parallel final DTLX verification at positive eta
+
+Large constant-undated DTLX infer runs can use two final dense verification workers at positive eta while retaining the original eight-node X1 batches. CPUs with the existing paired backward solve retain one worker. On 10,000-copy GTR+R4 at fixed eta .5 and the 40-evaluation ceiling, four Intel and Apple pairs returned exact outputs and cut verification wall by 7.37–8.45 seconds. The EPYC control retained its original paired solve and exact output. Release/reference passed 111 CTests, the focused ASan/UBSan checks passed, and all 560 fresh standing fits matched. [Measurements and reproduction](validation/dtlx-final-positive-eta-20261205.md)
+
 ## December 5 — Parallel final DTLX verification at eta zero
 
 Large constant-undated DTLX infer runs can use the existing four-worker dense verifier when final eta is exactly zero and no explicit memory limit applies. Eight GTR+R4 and LG+R4 pairs on 10,000 gene copies and 1,000 species returned identical trees, traces, models, work and independent scores at their 240-evaluation ceiling. Verification was 2.95–4.09 seconds faster, whole wall fell 1.64–4.92 seconds, and peak RSS increased 7.50–13.22 MiB. One-worker, explicit-memory and positive-eta controls retained their original dispatch. Release/reference passed 111 CTests, native ASan/UBSan passed 82, and all 560 fresh standing fits matched. [Measurements and reproduction](validation/dtlx-final-eta-zero-20261205.md)

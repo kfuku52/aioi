@@ -781,8 +781,14 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
                              report.alignment.masks.size()>=1000;
     const bool ordinary_dtl=report.reconciliation=="DTL";
     const unsigned diagnostic_workers=allow_workers && ordinary_dtl && estimator?limit:1;
-    const bool verify_in_parallel=ordinary_dtl || (report.reconciliation=="DTLX" && eta==0);
-    const unsigned verification_workers=allow_workers && verify_in_parallel && dtl && report.species_tree.nodes.size()>=256?limit:1;
+    unsigned verification_workers=1;
+    if(allow_workers && dtl && report.species_tree.nodes.size()>=256) {
+        const bool dtlx=report.reconciliation=="DTLX";
+        if(ordinary_dtl || (dtlx && eta==0)) verification_workers=limit;
+        // Genoa already shares coefficient reads across adjacent tiles.
+        else if(dtlx && eta>0 && !detail::reference_lu_prefers_paired_backward())
+            verification_workers=std::min(2u,limit);
+    }
     if(progress) progress->analysis_state("final_verification",result);
     TimingScope verification_timing(TimingPhase::final_verification);
     // Search has finished. Keep metadata for the report, but release its large

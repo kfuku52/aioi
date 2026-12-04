@@ -1797,7 +1797,9 @@ ReconciliationScore UndatedDtl::evaluate_batched(const Tree& tree,double eta) co
         levels[heights[id]].push_back(id);
     }
     std::vector<Inside> f(tree.nodes.size());ReconciliationScore score;
-    const std::size_t nodes_per_chunk=detail::DenseLu::tile_width*detail::verification_workers;
+    // Positive eta expands a node into several B operations. Preserve the
+    // original eight-node batches and parallelize only their existing RHS tiles.
+    const std::size_t nodes_per_chunk=detail::DenseLu::tile_width*(eta>0?1:detail::verification_workers);
     const auto& leaves=levels.front();
     const bool share=!MemoryBudget::current() && leaves.size()>=1000 && p.n>=256 && p.leaf_index.size()<=leaves.size()/2;
     const auto logical_singleton=leaves.size()%detail::DenseLu::tile_width==1;

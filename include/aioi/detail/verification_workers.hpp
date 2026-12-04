@@ -4,6 +4,7 @@
 namespace aioi::detail {
 inline constexpr unsigned max_postsearch_workers=4;
 inline thread_local unsigned verification_workers=1;
+bool reference_lu_prefers_paired_backward();
 
 class VerificationWorkers {
 public:
