@@ -2,6 +2,9 @@
 #include "aioi/detail/cpu_budget.hpp"
 #include "aioi/detail/empirical_aa.hpp"
 #include "aioi/error.hpp"
+#include "aioi/memory.hpp"
+#include <bit>
+#include <cfenv>
 #include "aioi/timing.hpp"
 #include <algorithm>
 #include <atomic>
@@ -23,6 +26,18 @@ template<unsigned States> struct Site {
     int exponent=0;
 };
 template<unsigned States> struct EdgeMatrices {Matrix<States> full,half;};
+
+bool zero_length_bits(double value) noexcept {
+    return (std::bit_cast<std::uint64_t>(value)<<1)==0;
+}
+bool default_projection_policy() noexcept {
+#if AIOI_NATIVE_AVX20_ENABLED
+    // Ignore sticky exception flags. Match default masks, rounding, and gradual underflow.
+    return (_mm_getcsr() & ~0x3fU)==0x1f80U && std::fegetround()==FE_TONEAREST;
+#else
+    return false;
+#endif
+}
 
 template<unsigned States>
 Matrix<States> transition_matrix(const Substitution& model,double length) {
@@ -267,7 +282,8 @@ struct SprSequenceLikelihood::Impl {
 
 template<unsigned States>
 struct SprSequenceLikelihood::Workspace final:Impl {
-    const bool large_local,pooled_half;
+    const bool large_local,pooled_half,default_matrix_policy;
+    bool identity_projection=false;
     const std::size_t block;
     struct Step {
         NodeId node, other;
@@ -278,6 +294,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         EdgeMatrices<States> sibling_edge;
         std::vector<double> scores;
         std::vector<Step> neighborhood;
+        bool sibling_identity;
     };
     const std::size_t radius;
     const std::size_t cuts_per_batch;
@@ -323,6 +340,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         large_local(maximum_radius==4 && p.taxa.size()>=4096 && supports_large_local(States)),
         pooled_half(States==20 && large_local && s.free_rate &&
                     std::ranges::equal(s.empirical_exchangeabilities,lg_exchangeabilities)),
+        default_matrix_policy(pooled_half && !MemoryBudget::current() && default_projection_policy()),
         block(States==4 ? (large_local ? 16 : 64) : (large_local ? 8 : 16)),
         radius(maximum_radius),cuts_per_batch(States==4 || (threads>=8 && p.taxa.size()>=500 && p.taxa.size()<1000)?128:16),
         tree(t),patterns(p),model(s),order(postorder(t)),position(t.nodes.size()),taxon(t.nodes.size()),outside_offset(t.nodes.size()),
@@ -363,6 +381,18 @@ struct SprSequenceLikelihood::Workspace final:Impl {
     const Matrix<States>& half_matrix(NodeId id) const {
         if constexpr(States==20) if(pooled_half) return *original_half[id];
         return edge[id].half;
+    }
+
+    bool original_identity(NodeId id) const noexcept {
+        if constexpr(States==20)
+            return identity_projection && zero_length_bits(tree.nodes[id].length.value_or(.1));
+        else return false;
+    }
+
+    static Site<States> graft_project(const Matrix<States>& matrix,const Site<States>& row,
+                                      bool identity) {
+        if constexpr(States==20) if(identity) return row;
+        return project(matrix,row);
     }
 
     void prepare_half_matrices() {
@@ -414,11 +444,13 @@ struct SprSequenceLikelihood::Workspace final:Impl {
     void prepare_inside(std::size_t begin,std::size_t first,std::size_t last) {
         for(auto id:order) {
             if(id==tree.root) continue;
+            const auto identity=original_identity(id);
             for(std::size_t i=first;i<last;++i) {
                 const auto row=source_inside(id,begin,i);
                 if(!large_local) inside[id*block+i]=row;
-                full[id*block+i]=project(full_matrix(id),row);
-                if(half_needed.empty()||half_needed[id]) half[id*block+i]=project(half_matrix(id),row);
+                full[id*block+i]=graft_project(full_matrix(id),row,identity);
+                if(half_needed.empty()||half_needed[id])
+                    half[id*block+i]=graft_project(half_matrix(id),row,identity);
             }
         }
         if(!radius) for(auto& worker:workers)
@@ -441,9 +473,11 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             for(std::size_t side=0;side<c.size();++side) {
                 const auto child=c[side];
                 if(tree.nodes[child].leaf()||(!outside_needed.empty()&&!outside_needed[child])) continue;
+                const auto identity=original_identity(child);
                 for(std::size_t i=first;i<last;++i)
-                    source_outside[outside_offset[child]+i]=project(full_matrix(child),
-                        product(source_outside[outside_offset[parent]+i],full[c[1-side]*block+i]));
+                    source_outside[outside_offset[child]+i]=graft_project(full_matrix(child),
+                        product(source_outside[outside_offset[parent]+i],full[c[1-side]*block+i]),
+                        identity);
             }
         }
     }
@@ -452,7 +486,8 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         const auto& kids=tree.nodes[parent].children;
         const auto sibling=kids[kids[0]==node?1:0];
         const auto length=tree.nodes[sibling].length.value_or(.1)+tree.nodes[parent].length.value_or(.1);
-        Cut cut{node,tree.root,edge_matrices<States>(model,length),std::vector<double>(radius?0:tree.nodes.size()),{}};
+        Cut cut{node,tree.root,edge_matrices<States>(model,length),
+                std::vector<double>(radius?0:tree.nodes.size()),{},identity_projection&&zero_length_bits(length)};
         if(!radius) return cut;
         cut.anchor=*tree.nodes[parent].parent;
         for(std::size_t i=0;i<radius&&cut.anchor!=tree.root;++i)
@@ -507,8 +542,8 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         toward_midpoint[sibling]=changed_half.data();
         for(std::size_t i=0;i<width;++i) {
             const auto row=large_local ? source_inside(sibling,begin,i) : inside[sibling*block+i];
-            toward_parent[sibling][i]=project(cut.sibling_edge.full,row);
-            toward_midpoint[sibling][i]=project(cut.sibling_edge.half,row);
+            toward_parent[sibling][i]=graft_project(cut.sibling_edge.full,row,cut.sibling_identity);
+            toward_midpoint[sibling][i]=graft_project(cut.sibling_edge.half,row,cut.sibling_identity);
         }
         std::size_t path_slot=0;
         for(auto id=g;id!=cut.anchor;id=*tree.nodes[id].parent) {
@@ -516,10 +551,11 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             const auto c=remaining_children(id);
             toward_parent[id]=changed_full.data()+path_slot*block;
             toward_midpoint[id]=changed_half.data()+path_slot*block;
+            const auto identity=original_identity(id);
             for(std::size_t i=0;i<width;++i) {
                 const auto row=product(toward_parent[c[0]][i],toward_parent[c[1]][i]);
-                toward_parent[id][i]=project(full_matrix(id),row);
-                toward_midpoint[id][i]=project(half_matrix(id),row);
+                toward_parent[id][i]=graft_project(full_matrix(id),row,identity);
+                toward_midpoint[id][i]=graft_project(half_matrix(id),row,identity);
             }
         }
         // By reversibility the tree can be scored at the graft midpoint.
@@ -539,11 +575,12 @@ struct SprSequenceLikelihood::Workspace final:Impl {
 #endif
             const auto& full_edge=w==sibling?cut.sibling_edge.full:full_matrix(w);
             const auto& half_edge=w==sibling?cut.sibling_edge.half:half_matrix(w);
+            const auto identity=w==sibling?cut.sibling_identity:original_identity(w);
             double sum=0.;
             for(std::size_t i=0;i<width;++i) {
                 const auto adjacent=product(outside[parent_row+i],toward_parent[other][i]);
-                if(internal) outside[node_row+i]=project(full_edge,adjacent);
-                const auto opposite=project(half_edge,adjacent);
+                if(internal) outside[node_row+i]=graft_project(full_edge,adjacent,identity);
+                const auto opposite=graft_project(half_edge,adjacent,identity);
                 sum+=patterns.weights[begin+i]*join_log_likelihood(model,toward_midpoint[w][i],opposite,full[u*block+i]);
             }
             score+=sum;
@@ -578,6 +615,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
 
     bool fill(NodeId first,std::size_t remaining) {
         TimingScope timing(TimingPhase::spr_midpoint_scoring);
+        identity_projection=default_matrix_policy && !MemoryBudget::current() && default_projection_policy();
         cuts.clear();
         // A full radius-r ball on a binary tree contains at most
         // 1 + 3*(2^r - 1) nodes. A short evaluation tail needs fewer cuts.

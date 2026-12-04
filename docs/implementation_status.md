@@ -1,3 +1,7 @@
+## December 5 — Exact zero-length projections in large LG SPR scoring
+
+The pooled x86 radius-four LG FreeRate scorer can reuse the exact identity projection for zero-length branches under the default floating-point environment. In two eight-core Kew first-round comparisons with 1,181,013 evaluations and identical scientific outputs, SPR midpoint scoring fell by 9.90–13.71% and process CPU by 1.20–2.46%. Observed whole wall fell 1.31% in one order and rose 4.98% in the other, alongside recorded occupancy changes. Peak RSS rose by about 2 MiB. The cleaned x86 build reproduced about 10.8% faster first-fill scans with exact ordered scores. Native checked controls, 111 Release/reference CTests and all 560 fresh standing fits passed. [Measurements and reproduction](validation/lg-spr-identity-projections-20261205.md)
+
 ## December 5 — Cumulative fixed-eta DTLX through `21d30c91`
 
 Eight verified fixed-work runs compare goal-start `aff12cd5` with `21d30c91` on 10,000 copies from 1,000 species at eta=.5 and 40 evaluations. Scientific outcomes matched in both models. Two clean eight-core GTR+R4 pairs reduced whole wall by 26.39–27.07% and process CPU by 19.61–20.33%. A clean LG+R4 pair reduced wall by 25.81% and CPU by 19.03%. Peak RSS fell by 126 MiB in every pair. The separate instrumented GTR pair reproduced 842,746 structured solves while reducing their inclusive time from 45.919 to 35.365 seconds. [Paired measurements and reproducibility](validation/cumulative-dtlx-10k-20261205.md)
