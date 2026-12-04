@@ -850,7 +850,7 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
         ?conditional_roots(result.tree,*final_dtl,eta,options.search.mad_rooting,options.root_support,
                            need_weights ? &loss_weights : nullptr,options.root_evidence,
                            circulation && sequence_root_scores ? &*sequence_root_scores : nullptr,options.root_cycles,options.root_model,directional_fits,
-                           constant_undated && (report.reconciliation=="DL" || report.reconciliation=="DTL")):RootSupportReport{};
+                           constant_undated && (report.reconciliation=="DL" || report.reconciliation=="DTL" || report.reconciliation=="DTLX")):RootSupportReport{};
     const int code=!feasible?4:result.budget_exhausted?6:0;
     if(options.local_msc=="diagnostic"&&!local_guide) prepare_guide();
     const auto local_diagnostics=local_guide?local_guide->diagnostics(result.tree,options.local_msc=="off"?"eta-"+options.msc_eta:options.local_msc):"null";

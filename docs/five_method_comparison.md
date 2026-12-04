@@ -1,3 +1,17 @@
+## December 4 — DTLX conditional roots at eta zero
+
+All 560 fresh JC fits completed on December 4 JST across 112 inputs from 20 families. All methods used one worker under the same 60-second wall ceiling. Consumed times and likelihood-evaluation counts differ by method. No fits were missing, unavailable, failed, partial, timed out or reused. The trees, RF and other recorded scientific results matched the previous panel, including the seeded support results. The independent audit checked all 560 inventories and 1,120 RF values.
+
+| Method | Successful / planned | Normalized unrooted RF | Family-mean wall s | Reused runs |
+| --- | ---: | ---: | ---: | ---: |
+| GeneRax DL | 112/112 | 0.1300 | 0.2138 | 0 |
+| GeneRax DTL | 112/112 | 0.0981 | 0.2178 | 0 |
+| Aioi DL | 112/112 | 0.1336 | 0.2752 | 0 |
+| Aioi DTL | 112/112 | 0.1046 | 0.2588 | 0 |
+| Aioi DTLX | 112/112 | 0.0866 | 0.6438 | 0 |
+
+[Root scoring and independent verification](validation/dtlx-eta-zero-roots-20261204.md)
+
 ## December 4 — X1 inside-row lifetime
 
 All 560 fresh JC fits completed on December 4 JST across 112 inputs from 20 families. The five methods used one worker and a shared 60-second ceiling, with no missing, unavailable, failed, partial, timed-out or reused results. All scientific records matched the previous panel. The independent audit checked 560 complete inventories and 1,120 RF values.

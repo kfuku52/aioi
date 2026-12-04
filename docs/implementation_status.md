@@ -1,3 +1,7 @@
+## December 4 — DTLX conditional roots at eta zero
+
+Constant undated DTLX uses the independent dense directional scorer for conditional root likelihoods when the final eta is zero and the directional workspace fits. On OG0000042, all 1,001 likelihoods and weights and both 256-draw support reports matched on Apple M2 Max and GCC/Xeon. The Xeon conditional pair took 3.79 and 2.04 seconds, with 78 MiB peak RSS in both arms. On the 10,000-copy simulation the candidate computed all 19,997 root weights. Three independently rescored roots matched exactly. The subsequent sampler reported the existing event-decision expression ceiling. Release/reference macOS passed 111/111 CTests, both GCC arms passed both focused checks, and the standing comparison passed all 560 fits. [Measurements and reproducibility](validation/dtlx-eta-zero-roots-20261204.md)
+
 ## December 4 — X1 inside-row lifetime
 
 Large-tree lazy X1 evaluation releases a grandchild's temporary inside row after its final use in the current node's rotations. The change applies at positive eta with at least 511 species-tree nodes and 8,191 gene-tree nodes. The shared caches retain their own row owners.
