@@ -1,3 +1,7 @@
+## December 5 — Four-worker site bands in fixed-branch LG fits
+
+Eligible x86 256-pattern LG+R4 fixed-branch fits can use two independent BEAGLE site bands with four requested numerical workers. On 10,000 Sim A protein copies, the composed-source matched pair reduced 100-evaluation wall from 99.92 to 55.34 seconds with identical fitted results and independent likelihood. Process CPU rose 2.78% and peak RSS rose 7.50 MiB. One opposite-order pair on the earlier source met the activity gate and reproduced the wall reduction. Native failure controls, 111 Release/reference CTests and 560 fresh standing fits passed. [Measurements and reproduction](validation/lg-four-worker-fixed-fit-bands-20261205.md)
+
 ## December 5 — Independent site bands in fixed-branch GTR fits
 
 Eligible x86 GTR+R4 fits with 768 patterns can score two contiguous bands concurrently and preserve the globally ordered weighted sum. The activity-qualified comparison on 10,000-copy Sim A matched all results at 100 evaluations with elapsed 30.03 → 16.07 seconds, CPU 29.84 → 28.72 seconds, and peak RSS approximately 6 MiB higher. A second order returned the same result with a baseline outside the activity threshold. Direct A/B checks, native exact failure controls, 111 Release/reference CTests and 560 fresh standing fits passed. [Measurements and reproduction](validation/gtr-fixed-fit-site-bands-20261205.md)

@@ -2874,6 +2874,7 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
     static constexpr std::size_t gtr_patterns = 768;
     const std::size_t width;
     const bool matrix_fit;
+    const unsigned lane_workers;
     std::array<std::unique_ptr<SequenceLikelihood>, 2> lanes;
     std::array<std::array<double, gtr_patterns / 2>, 2> sites;
 
@@ -2906,7 +2907,8 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
     }
 
     BeagleBands(SequenceLikelihood& owner, bool beagle_matrix_fit)
-        : width(owner.impl_->patterns.masks.size() / 2), matrix_fit(beagle_matrix_fit) {
+        : width(owner.impl_->patterns.masks.size() / 2), matrix_fit(beagle_matrix_fit),
+          lane_workers(matrix_fit ? owner.impl_->model_fit_workers / 2 : 1) {
         const auto& kernel = *owner.impl_;
         owner.release_workspace();
         for (std::size_t lane = 0; lane < lanes.size(); ++lane) {
@@ -2917,7 +2919,7 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
                           {full.weights.begin() + begin, full.weights.begin() + begin + width}};
             lanes[lane].reset(new SequenceLikelihood(
                 std::make_unique<Impl>(std::move(part), kernel.substitution, kernel.incremental, false, 0)));
-            lanes[lane]->set_model_fit_workers(matrix_fit ? 4 : 1);
+            lanes[lane]->set_model_fit_workers(lane_workers);
         }
     }
 
@@ -2944,7 +2946,7 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
             });
             run(0);
         }
-        if (session) session->merge_worker(metrics, matrix_fit ? 8 : 2);
+        if (session) session->merge_worker(metrics, 2 * lane_workers);
         // A recoverable failure may be retried; an independent scientific
         // error from either lane must still propagate.
         for (const auto& error : errors)
@@ -2975,9 +2977,12 @@ SequenceLikelihood::FixedModelFit::FixedModelFit(SequenceLikelihood& owner, cons
     const bool gtr_bands = !kernel.shared_root && !kernel.block_patterns && !MemoryBudget::current() &&
         !tree.unrooted && model.base=="GTR" && model.asrv=="free-rate" && model.categories==4 && !model.invariant &&
         kernel.substitution.states==4 && kernel.substitution.rates.size()==4 && kernel.substitution.free_rate;
-    try_beagle_bands_ = (beagle_matrix_fit_ || gtr_bands) && !kernel.share_requested && kernel.model_fit_workers == 8 &&
+    const auto pattern_count = kernel.patterns.masks.size();
+    const bool supported_workers = kernel.model_fit_workers == 8 ||
+        (beagle_matrix_fit_ && kernel.model_fit_workers == 4 && pattern_count == 256);
+    try_beagle_bands_ = (beagle_matrix_fit_ || gtr_bands) && !kernel.share_requested && supported_workers &&
         kernel.taxa.size() >= 8192 &&
-        BeagleBands::supports_pattern_count(kernel.substitution.states, kernel.patterns.masks.size()) &&
+        BeagleBands::supports_pattern_count(kernel.substitution.states, pattern_count) &&
         native_avx20_available() && parallel_matrix_environment();
 #endif
     use_classes_ = compact_model_fit_supported && eligible_backend && !kernel.block_patterns && !MemoryBudget::current() && !tree.unrooted &&
