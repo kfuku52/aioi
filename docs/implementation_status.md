@@ -1,3 +1,7 @@
+## December 5 — Packed LG cherry partials
+
+The native shared-root LG workspace stores one conditional row per exact site class for qualifying cherries. Two eight-core Kew 10,000-sequence LG+R4 comparisons reproduced all scientific output at the first-round boundary of 1,181,013 evaluations. Peak RSS fell by 790–791 MiB (19.2%) and elapsed time grew by 0.52–1.42%. The 1,050,000-evaluation GTR+R4/DTL control matched scientific output and had mixed elapsed changes by order. Integrated first-fit guards also matched the scientific results. Five checked native probes, 111 Release/reference CTests and all 560 fresh standing fits passed. [Measurements and reproduction](validation/lg-packed-cherries-20261205.md)
+
 ## December 5 — Reuse of X1 parent recipient projections
 
 Large native positive-eta candidate evaluations can reuse recipient mean vectors across X1 rotations within one parent. Three eight-core GTR+R4/DTLX comparisons on 10,000 gene copies reproduced all scientific results at 40 evaluations and fixed eta=.5. Whole elapsed time fell 10.77–11.70%, near unchanged peak RSS. Ordinary GTR+R4/DTL outputs matched in both orders. The comparable-load GTR guard had similar elapsed time and a late RSS increase of 122.59 MiB. Repeated runs of an unchanged executable showed approximately the same late RSS variation. Release/reference passed 111/111 tests and all 560 fresh standing fits matched. [Measurements and reproduction](validation/dtlx-parent-recipient-projections-20261205.md)

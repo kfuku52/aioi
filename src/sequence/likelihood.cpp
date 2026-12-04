@@ -28,6 +28,7 @@
 #include <mutex>
 #include <type_traits>
 #include <unordered_map>
+#include <unordered_set>
 #if defined(AIOI_NATIVE_AVX20_ENABLED) && AIOI_NATIVE_AVX20_ENABLED
 #include <immintrin.h>
 #endif
@@ -335,6 +336,8 @@ public:
         std::unique_lock lock(mutex_);
         done_.wait(lock,[this] {return pending_==0;});
     }
+
+    void forget_rows() noexcept { rows_={}; }
 
 private:
     void run(std::size_t number) const {
@@ -960,7 +963,40 @@ struct SequenceLikelihood::Impl {
     std::size_t next_codon_slot=0;
     std::vector<double> transition_cache;
     std::vector<double> transition_factors;
-    std::unique_ptr<std::array<double,400>> protein_columns;
+    // Only the initial cherry IDs are omitted from the native slab. A
+    // topology edit can give one of those IDs a dense row without moving
+    // any other row or invalidating captured branch descriptors.
+    static constexpr std::size_t maximum_branch_rows=32;
+    static constexpr std::size_t cherry_slots=2*maximum_branch_rows, cherry_site_width=80;
+    static_assert(cherry_slots<=std::numeric_limits<std::uint64_t>::digits);
+    struct CherryRow {
+        std::unique_ptr<double[]> values;
+        std::vector<std::uint16_t> site_class;
+        std::uint64_t classes=0;
+        std::size_t size=0, packed_width=0, slot=cherry_slots;
+        bool detached=false;
+    };
+    struct CherryStorage {
+        std::vector<CherryRow> cherry_rows;
+        std::vector<double> cherry_bank;
+        std::array<NodeId,cherry_slots> cherry_owner{};
+        std::vector<NodeId> cherry_pending;
+        std::size_t cherry_next=0, cherry_last=cherry_slots, cherry_width=0;
+        std::uint64_t cherry_pins=0;
+        bool cherry_model=false;
+    };
+    struct ProteinWorkspace {
+        std::optional<std::array<double,400>> columns;
+        std::unique_ptr<CherryStorage> cherries;
+    };
+    std::unique_ptr<ProteinWorkspace> protein_workspace;
+    ProteinWorkspace& ensure_protein_workspace() {
+        if(!protein_workspace) protein_workspace=std::make_unique<ProteinWorkspace>();
+        return *protein_workspace;
+    }
+    CherryStorage* cherry_storage() const {
+        return protein_workspace ? protein_workspace->cherries.get() : nullptr;
+    }
     std::span<const double> protein_transition_columns() {
 #if (AIOI_APPLE_ARM64_CLANG21_RELEASE && defined(AIOI_ORDERED_APPLE_TRANSITION)) || \
     (defined(__linux__) && AIOI_NATIVE_AVX20_ENABLED && defined(NDEBUG) && !defined(__FAST_MATH__))
@@ -968,9 +1004,9 @@ struct SequenceLikelihood::Impl {
 #if AIOI_NATIVE_AVX20_ENABLED
             if(!native_avx20_available()) return {};
 #endif
-            if(!protein_columns)
-                protein_columns=std::make_unique<std::array<double,400>>(transpose_native<20>(substitution.eigenvectors.data()));
-            return *protein_columns;
+            auto& columns=ensure_protein_workspace().columns;
+            if(!columns) columns.emplace(transpose_native<20>(substitution.eigenvectors.data()));
+            return *columns;
         }
 #endif
         return {};
@@ -1042,7 +1078,104 @@ struct SequenceLikelihood::Impl {
     std::vector<std::size_t> observation_slot;
     std::array<std::size_t,observation_slots> observation_owner{};
     std::size_t next_observation=0,last_observation=observation_slots;
+    static bool is_cherry(const Tree& tree,NodeId id) {
+        const auto& children=tree.nodes[id].children;
+        return children.size()==2 && tree.nodes[children[0]].leaf() && tree.nodes[children[1]].leaf();
+    }
+    static bool eligible_cherry_model(const Substitution& model) {
+        return model.states==20 && model.rates.size()==4 && model.free_rate &&
+            std::equal(model.empirical_exchangeabilities.begin(),model.empirical_exchangeabilities.end(),
+                       detail::lg_exchangeabilities.begin(),detail::lg_exchangeabilities.end());
+    }
+    void invalidate_cherry_slot(CherryStorage& cherries,NodeId id) {
+        auto& row=cherries.cherry_rows[id];
+        if(row.slot==cherry_slots) return;
+        cherries.cherry_owner[row.slot]=cherries.cherry_rows.size();
+        row.slot=cherry_slots;
+    }
+    std::span<double> cherry_workspace(CherryStorage& cherries,NodeId id,bool parallel,bool write) {
+        auto& row=cherries.cherry_rows[id];
+        if(row.slot==cherry_slots) {
+            auto slot=cherries.cherry_next;
+            // A queued row references two packed inputs or one packed
+            // output. During dispatch preparation last is already pinned,
+            // so every miss before the 2*maximum_branch_rows limit has an
+            // available slot. Serial reads only reserve the last slot.
+            while(slot==cherries.cherry_last || (parallel && (cherries.cherry_pins & (std::uint64_t{1}<<slot))))
+                slot=(slot+1)%cherry_slots;
+            cherries.cherry_next=(slot+1)%cherry_slots;
+            if(cherries.cherry_owner[slot]<cherries.cherry_rows.size()) cherries.cherry_rows[cherries.cherry_owner[slot]].slot=cherry_slots;
+            cherries.cherry_owner[slot]=id;
+            row.slot=slot;
+            if(!write) {
+                auto* out=cherries.cherry_bank.data()+slot*cherries.cherry_width;
+                for(std::size_t site=0;site<row.site_class.size();++site)
+                    std::memcpy(out+site*cherry_site_width,row.values.get()+row.site_class[site]*cherry_site_width,
+                                cherry_site_width*sizeof(double));
+            }
+        }
+        cherries.cherry_last=row.slot;
+        if(parallel) cherries.cherry_pins|=std::uint64_t{1}<<row.slot;
+        return {cherries.cherry_bank.data()+row.slot*cherries.cherry_width,cherries.cherry_width};
+    }
+    std::span<double> cherry_destination(CherryStorage& cherries,const Tree& tree,NodeId id,bool parallel) {
+        auto& row=cherries.cherry_rows[id];
+        const auto& reps=native_representatives[id];
+        std::size_t width=cherries.cherry_width;
+        if(cherries.cherry_model && is_cherry(tree,id)) {
+            if(row.classes!=native_representative_tokens[id]) {
+                std::size_t count=0;
+                for(std::size_t site=0;site<reps.size();++site) count+=reps[site]==site;
+                if(count<=reps.size()/4) {
+                    row.site_class.resize(reps.size());
+                    std::uint16_t next=0;
+                    for(std::size_t site=0;site<reps.size();++site)
+                        row.site_class[site]=reps[site]==site ? next++ : row.site_class[reps[site]];
+                    row.packed_width=count*cherry_site_width;
+                } else {
+                    row.site_class.clear();
+                    row.packed_width=0;
+                }
+                row.classes=native_representative_tokens[id];
+            }
+            if(row.packed_width) width=row.packed_width;
+        } else {
+            row.site_class.clear();
+            row.classes=0;row.packed_width=0;
+        }
+        if(row.size!=width) {
+            row.values=std::make_unique_for_overwrite<double[]>(width);
+            row.size=width;
+        }
+        if(row.site_class.empty()) {
+            invalidate_cherry_slot(cherries,id);
+            return {row.values.get(),width};
+        }
+        if(parallel) cherries.cherry_pending.push_back(id);
+        return cherry_workspace(cherries,id,parallel,true);
+    }
+    void commit_cherry(CherryStorage& cherries,NodeId id) {
+        auto& row=cherries.cherry_rows[id];
+        if(row.site_class.empty()) return;
+        const auto& reps=native_representatives[id];
+        const auto* dense=cherries.cherry_bank.data()+row.slot*cherries.cherry_width;
+        for(std::size_t site=0;site<reps.size();++site)
+            if(reps[site]==site)
+                std::memcpy(row.values.get()+row.site_class[site]*cherry_site_width,dense+site*cherry_site_width,
+                            cherry_site_width*sizeof(double));
+    }
     std::span<const double> partial_row(NodeId id, std::uint64_t* pinned=nullptr) {
+        return partial_row(id,pinned,cherry_storage());
+    }
+    std::span<const double> partial_row(NodeId id, std::uint64_t* pinned,CherryStorage* cherries) {
+        if(cherries && cherries->cherry_rows[id].detached) {
+            const auto& row=cherries->cherry_rows[id];
+            if(!row.site_class.empty()) return cherry_workspace(*cherries,id,pinned!=nullptr,false);
+            return {row.values.get(),row.size};
+        }
+        return dense_partial_row(id,pinned);
+    }
+    std::span<const double> dense_partial_row(NodeId id, std::uint64_t* pinned) {
         if(!bounded_observations || !compact_tip(id)) return native_partials[id];
         const std::size_t taxon=dependencies[id][1];
         auto slot=observation_slot[taxon];
@@ -1208,15 +1341,60 @@ struct SequenceLikelihood::Impl {
                     tips+=native_tip_rows[id];
                 }
             }
-            native_partial_storage.resize(full_partial_size-tips*(partial_width-tip_width));
+            const bool rebuilding_cherries=cherry_storage()!=nullptr;
+            if(rebuilding_cherries) protein_workspace->cherries.reset();
+            std::size_t cherries=0;
+            if(native_fixed_rows && bounded_observations && shared_root && !block_patterns &&
+               taxa.size()>=4096 && sites>=128 && sites<=512 &&
+               eligible_cherry_model(substitution)) {
+                // Count exact ordered pairs of leaf observation masks
+                // before laying out the slab. For a cherry these classes
+                // coincide with the existing native site representatives.
+                using MaskPair=std::array<std::uint64_t,2>;
+                auto hash=[](const MaskPair& pair) {
+                    return pair[0]^(pair[1]+std::uint64_t{0x9e3779b9}+(pair[0]<<6)+(pair[0]>>2));
+                };
+                std::unordered_set<MaskPair,decltype(hash)> pairs(0,hash);
+                pairs.reserve(1+sites/4);
+                auto& storage=*(ensure_protein_workspace().cherries=std::make_unique<CherryStorage>());
+                storage.cherry_model=true;
+                storage.cherry_rows.resize(n);
+                for(NodeId id=0;id<n;++id) {
+                    if(!is_cherry(tree,id)) continue;
+                    const auto& children=tree.nodes[id].children;
+                    const auto a=taxa.at(tree.nodes[children[0]].label);
+                    const auto b=taxa.at(tree.nodes[children[1]].label);
+                    pairs.clear();
+                    for(const auto& site:patterns.masks) {
+                        pairs.insert({site[a],site[b]});
+                        if(pairs.size()>sites/4) break;
+                    }
+                    storage.cherry_rows[id].detached=pairs.size()<=sites/4;
+                    cherries+=storage.cherry_rows[id].detached;
+                }
+                if(cherries) {
+                    storage.cherry_width=partial_width;
+                    storage.cherry_bank.resize(product(cherry_slots,storage.cherry_width));
+                    storage.cherry_owner.fill(n);
+                    storage.cherry_next=0;storage.cherry_last=cherry_slots;
+                    storage.cherry_pending.reserve(maximum_branch_rows);
+                } else protein_workspace->cherries.reset();
+            }
+            // A public tree may rebuild this layout with a different number
+            // of detached cherries. Release the old slab before resizing
+            // so its capacity cannot retain dense rows or inflate peak RSS.
+            if(cherries||rebuilding_cherries) std::vector<double>().swap(native_partial_storage);
+            native_partial_storage.resize(full_partial_size-tips*(partial_width-tip_width)-cherries*partial_width);
             native_scale_storage.resize(product(n-tips+(tips!=0),scale_width));
             if(tips) std::fill_n(native_scale_storage.data(),scale_width,0.0);
             native_matrix_storage.resize(product(n,matrix_width));
             native_partials.resize(n);native_scales.resize(n);native_matrices.resize(n);
+            const auto* cherry_layout=cherry_storage();
             std::size_t partial_offset=0,scale_offset=tips?scale_width:0;
             for(std::size_t id=0;id<n;++id) {
                 const bool tip=compact_tip(id);
-                const auto width=tip?tip_width:partial_width;
+                const bool detached=cherry_layout && cherry_layout->cherry_rows[id].detached;
+                const auto width=tip?tip_width:detached?0:partial_width;
                 native_partials[id]={native_partial_storage.data()+partial_offset,width};
                 native_scales[id]={native_scale_storage.data()+(tip?0:scale_offset),scale_width};
                 native_matrices[id]={native_matrix_storage.data()+id*matrix_width,matrix_width};
@@ -1259,7 +1437,7 @@ struct SequenceLikelihood::Impl {
         // path this short cannot occupy all 64 compact observation slots.
         const unsigned workers=native_fixed_rows && frontier && !candidate_order && shared_root &&
             substitution.free_rate && cats==4 && (substitution.states==4||substitution.states==20) &&
-            sites>=128 && !MemoryBudget::current() && order.size()>=5 && order.size()<=32 ?
+            sites>=128 && !MemoryBudget::current() && order.size()>=5 && order.size()<=maximum_branch_rows ?
             std::min<unsigned>(model_fit_workers,static_cast<unsigned>(sites/64)) : 1;
         bool parallel=workers>1;
         std::uint64_t pinned=0;
@@ -1279,6 +1457,35 @@ struct SequenceLikelihood::Impl {
         }
         const bool dna_tip_masks=bounded_observations && substitution.states==4 &&
             sizeof(std::size_t)>=sizeof(std::uint64_t);
+        if(auto* cherries=cherry_storage())
+            prepare_native_rows<true>(tree,order,cats,sites,project,protein_projection,workers,parallel,pinned,dna_tip_masks,ancestor,cherries);
+        else
+            prepare_native_rows<false>(tree,order,cats,sites,project,protein_projection,workers,parallel,pinned,dna_tip_masks,ancestor,nullptr);
+        if(branch_matches(tree)) {
+            native_branch_ready=true;
+            if(defer) {
+                std::erase_if(native_dirty,[&](NodeId id) {
+                    if(native_keys[id]!=node_tokens[id]) return false;
+                    native_marked[id]=0;
+                    return true;
+                });
+            } else clean_branch(native_dirty,native_marked);
+        }
+    }
+    template<bool packed>
+    void prepare_native_rows(const Tree& tree,std::span<const NodeId> order,std::size_t cats,std::size_t sites,
+                             bool project,[[maybe_unused]] bool protein_projection,unsigned workers,bool parallel,
+                             std::uint64_t pinned,bool dna_tip_masks,std::optional<NodeId> ancestor,CherryStorage* cherries) {
+        if constexpr (packed) {
+            cherries->cherry_pending.clear();
+            cherries->cherry_pins=0;
+            cherries->cherry_last=cherry_slots;
+        }
+        auto child_row=[&](NodeId child) {
+            auto* pins=parallel?&pinned:nullptr;
+            if constexpr (packed) return partial_row(child,pins,cherries);
+            else return dense_partial_row(child,pins);
+        };
         std::size_t ancestors=order.size();
         for(auto id:order) {
             --ancestors;
@@ -1375,10 +1582,15 @@ struct SequenceLikelihood::Impl {
                 native_keys[id]=node_tokens[id];
                 continue;
             }
+            bool detached=false;
+            if constexpr (packed) {
+                detached=cherries->cherry_rows[id].detached;
+                if(detached) values=cherry_destination(*cherries,tree,id,parallel);
+            }
             std::span<const double> left_child,right_child;
             if(node.children.size()==2) {
-                left_child=partial_row(node.children[0],parallel?&pinned:nullptr);
-                right_child=partial_row(node.children[1],parallel?&pinned:nullptr);
+                left_child=child_row(node.children[0]);
+                right_child=child_row(node.children[1]);
             }
             auto append_branch_row=[&](unsigned stable,bool store,std::span<double> projected) {
                 const auto a=node.children[0],b=node.children[1];
@@ -1511,22 +1723,21 @@ struct SequenceLikelihood::Impl {
                 }
             }
             }
+            if constexpr (packed) {if(detached) commit_cherry(*cherries,id);}
             native_keys[id]=node_tokens[id];
         }
         if(parallel && !branch_rows.empty()) {
             branch_workers->dispatch(workers,substitution.states,substitution.rates,sites,branch_rows);
+            if constexpr (packed) {
+                branch_workers->forget_rows();
+                branch_rows.clear();
+                for(auto id:cherries->cherry_pending) commit_cherry(*cherries,id);
+                cherries->cherry_pending.clear();
+                cherries->cherry_pins=0;
+                cherries->cherry_last=cherry_slots;
+            }
             branch_rescore_workers_used=std::max(branch_rescore_workers_used,workers);
             if(auto* timing=TimingSession::current()) timing->note_concurrency(workers);
-        }
-        if(branch_matches(tree)) {
-            native_branch_ready=true;
-            if(defer) {
-                std::erase_if(native_dirty,[&](NodeId id) {
-                    if(native_keys[id]!=node_tokens[id]) return false;
-                    native_marked[id]=0;
-                    return true;
-                });
-            } else clean_branch(native_dirty,native_marked);
         }
     }
     double normalize(double* values) const {
@@ -1736,7 +1947,7 @@ struct SequenceLikelihood::Impl {
         drop(evaluation_order);drop(native_order);drop(edge_path);drop(evaluation_buffer);
         drop(edge_inside_projection);
         drop(scale_indices);drop(operations);drop(transition_buffer);drop(transition_cache);drop(transition_factors);
-        protein_columns.reset();
+        protein_workspace.reset();
         drop(native_representatives);drop(native_representative_keys);drop(native_representative_tokens);
         drop(native_partials);drop(native_scales);drop(native_matrices);drop(native_tip_rows);drop(compact_row_taxon);
         drop(native_partial_storage);drop(native_scale_storage);drop(native_matrix_storage);
@@ -2426,7 +2637,14 @@ void SequenceLikelihood::set_substitution(Substitution s) {
     const bool same_frequencies=reuse_transition_basis&&identical(s.frequencies,old.frequencies);
     const bool same_basis=same_frequencies&&identical(s.q,old.q)&&identical(s.eigenvalues,old.eigenvalues)
         &&identical(s.eigenvectors,old.eigenvectors);
-    if(same_basis&&identical(s.rates,old.rates)&&identical(s.weights,old.weights)&&!MemoryBudget::current()) {
+    bool cherry_model_changed=false;
+    if(auto* cherries=impl_->cherry_storage()) {
+        const bool eligible=Impl::eligible_cherry_model(s);
+        cherry_model_changed=eligible!=cherries->cherry_model;
+        cherries->cherry_model=eligible;
+    }
+    if(same_basis&&identical(s.rates,old.rates)&&identical(s.weights,old.weights)&&
+       !cherry_model_changed&&!MemoryBudget::current()) {
         impl_->substitution=std::move(s);
         return;
     }
@@ -2442,7 +2660,7 @@ void SequenceLikelihood::set_substitution(Substitution s) {
         checked(beagleSetCategoryWeights(impl_->handle,0,s.weights.data()),"category weights");
     }
     if(!impl_->transition_cache.empty()&&!same_basis) impl_->transition_keys.fill(std::numeric_limits<std::uint64_t>::max());
-    if(!same_basis) impl_->protein_columns.reset();
+    if(!same_basis && impl_->protein_workspace) impl_->protein_workspace->columns.reset();
     if(!same_frequencies) impl_->transition_factors.clear();
     impl_->substitution=std::move(s);impl_->matrix_lengths.clear();impl_->beagle_keys.clear();
     // Pattern classes depend on immutable masks and topology, not Q or rates.
