@@ -1,3 +1,7 @@
+## December 5 — Four-worker LG site bands up to 512 patterns
+
+The nonshared x86 fixed-branch LG+R4 fitter can use two site bands across the existing even 256–512 pattern range with four requested numerical workers. The qualified Kew 10,000-protein comparison used 472 patterns and 100 evaluations. Whole-process wall fell from 167.84 to 96.23 seconds, exact results and independent likelihood matched, CPU rose 2.08%, and peak RSS rose 7.49 MiB. An initial attempt completed the parent and omitted the candidate after its quiet preview. The native composition passed 78 CTests with exact owner and fit checks. All 111 integrated Release/reference tests and 560 fresh standing fits passed. [Measurements and reproduction](validation/lg-four-worker-larger-fixed-fit-site-bands-20261205.md)
+
 ## December 5 — Two-worker fixed-branch GTR site bands
 
 Eligible nonshared x86 GTR+R4 fixed-branch fits can use the existing two site bands with two or four requested numerical workers. On the 10,000-copy Simulation A alignment with two pinned cores, the qualified 100-evaluation pair matched the fitted model, tree and independent likelihood. Whole-process wall fell from 30.51 to 16.44 seconds, CPU from 30.33 to 29.49 seconds, and peak RSS rose 6.00 MiB. The reverse pair exceeded the measured activity threshold. Requested-four direct controls and composed Kew 1,414-pattern and recovery checks passed, along with 111 Release/reference tests and all 560 fresh standing fits. [Measurements and reproduction](validation/gtr-two-worker-fixed-fit-site-bands-20261205.md)
