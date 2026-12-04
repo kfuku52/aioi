@@ -142,7 +142,7 @@ void native_inside_class_rows(double* out,double* scales,const double* a,const d
 }
 // A certified edit usually changes one side of each ancestor. Remember the
 // unchanged child's matrix product while the sweep visits that subtree.
-struct DnaBranchProjection {
+struct BranchProjection {
     using ChildKey=std::array<std::uint64_t,2>;
     std::array<ChildKey,2> children{};
     NodeId parent=0;
@@ -212,20 +212,25 @@ bool native_avx20_available() {
     return available;
 }
 // AVX floating-point operations suffice; do not require AVX2 or fuse products.
+template<bool Project>
 __attribute__((target("avx")))
-void native_inside_avx20(double* out,double* scales,const double* a,const double* as,
+void native_inside_avx20_impl(double* out,double* scales,const double* a,const double* as,
                         const double* c,const double* cs,const double* am,const double* cm,
                         std::size_t sites,std::size_t cats,std::size_t cat,bool identity,
-                        const std::size_t* representatives,bool a_tip,bool c_tip,std::size_t first=0) {
+                        const std::size_t* representatives,bool a_tip,bool c_tip,std::size_t first,
+                        unsigned stable=2,bool store=false,double* projected=nullptr) {
     if(identity) {
         native_inside_rows<20>(out,scales,a,as,c,cs,am,cm,sites,cats,cat,true,representatives,a_tip,c_tip,first);
         return;
     }
-    const auto at=transpose_native<20>(am),ct=transpose_native<20>(cm);
+    std::array<double,400> at,ct;
+    if(!Project || store || stable!=0) at=transpose_native<20>(am);
+    if(!Project || store || stable!=1) ct=transpose_native<20>(cm);
     for(std::size_t site=first;site<sites;++site) {
         const auto k=site*cats+cat,offset=k*20;
-        if(representatives && representatives[site]!=site && representatives[site]>=first) {
-            const auto source=representatives[site]*cats+cat;
+        const auto representative=representatives?representatives[site]:site;
+        if(representative!=site && representative>=first) {
+            const auto source=representative*cats+cat;
             std::copy_n(out+source*20,20,out+offset);scales[k]=scales[source];continue;
         }
         const auto a_offset=(a_tip?site:k)*20,c_offset=(c_tip?site:k)*20;
@@ -235,8 +240,18 @@ void native_inside_avx20(double* out,double* scales,const double* a,const double
         for(std::size_t j=0;j<20;++j) {
             const auto aj=_mm256_set1_pd(a[a_offset+j]),cj=_mm256_set1_pd(c[c_offset+j]);
             for(unsigned v=0;v<5;++v) {
-                x[v]=_mm256_add_pd(x[v],_mm256_mul_pd(_mm256_loadu_pd(at.data()+j*20+v*4),aj));
-                y[v]=_mm256_add_pd(y[v],_mm256_mul_pd(_mm256_loadu_pd(ct.data()+j*20+v*4),cj));
+                if(!Project || store || stable!=0)
+                    x[v]=_mm256_add_pd(x[v],_mm256_mul_pd(_mm256_loadu_pd(at.data()+j*20+v*4),aj));
+                if(!Project || store || stable!=1)
+                    y[v]=_mm256_add_pd(y[v],_mm256_mul_pd(_mm256_loadu_pd(ct.data()+j*20+v*4),cj));
+            }
+        }
+        if constexpr(Project) {
+            auto* row=projected+20*((store?site:representative)*cats+cat);
+            auto& fixed=stable==0?x:y;
+            for(unsigned v=0;v<5;++v) {
+                if(store) _mm256_storeu_pd(row+4*v,fixed[v]);
+                else fixed[v]=_mm256_loadu_pd(row+4*v);
             }
         }
         for(unsigned v=0;v<5;++v) _mm256_storeu_pd(out+offset+v*4,_mm256_mul_pd(x[v],y[v]));
@@ -246,6 +261,26 @@ void native_inside_avx20(double* out,double* scales,const double* a,const double
             for(std::size_t i=0;i<20;++i) out[offset+i]/=maximum;
             scales[k]+=std::log(maximum);
         } else scales[k]=-std::numeric_limits<double>::infinity();
+    }
+}
+void native_inside_avx20(double* out,double* scales,const double* a,const double* as,
+                        const double* c,const double* cs,const double* am,const double* cm,
+                        std::size_t sites,std::size_t cats,std::size_t cat,bool identity,
+                        const std::size_t* representatives,bool a_tip,bool c_tip,std::size_t first=0) {
+    native_inside_avx20_impl<false>(out,scales,a,as,c,cs,am,cm,sites,cats,cat,
+                                    identity,representatives,a_tip,c_tip,first);
+}
+void protein_branch_rows(std::span<double> output,std::span<double> scales,
+                         const std::array<std::span<const double>,2>& partials,
+                         const std::array<std::span<double>,2>& child_scales,
+                         const std::array<std::span<double>,2>& matrices,const std::array<bool,2>& tips,
+                         std::span<const double> rates,std::span<const std::size_t> representatives,
+                         unsigned stable,bool store,std::span<double> projected,std::size_t first,std::size_t last) {
+    for(std::size_t cat=0;cat<rates.size();++cat) {
+        native_inside_avx20_impl<true>(output.data(),scales.data(),partials[0].data(),child_scales[0].data(),
+            partials[1].data(),child_scales[1].data(),matrices[0].data()+cat*400,matrices[1].data()+cat*400,
+            last,rates.size(),cat,rates[cat]==0,representatives.data(),tips[0],tips[1],first,
+            stable,store,projected.data());
     }
 }
 #endif
@@ -309,6 +344,13 @@ private:
 #endif
         for(const auto& row:rows_) {
             if(row.stable<2) {
+#if defined(AIOI_NATIVE_AVX20_ENABLED) && AIOI_NATIVE_AVX20_ENABLED
+                if(states_==20) {
+                    protein_branch_rows(row.output,row.scales,row.children,row.child_scales,row.matrices,row.tips,
+                                        rates_,row.representatives,row.stable,row.store,row.projected,first,last);
+                    continue;
+                }
+#endif
                 dna_branch_rows(row.output,row.scales,row.children,row.child_scales,row.matrices,row.tips,
                                 rates_,row.representatives,row.stable,row.store,row.projected,first,last);
                 continue;
@@ -985,7 +1027,7 @@ struct SequenceLikelihood::Impl {
     std::vector<std::uint64_t> native_representative_tokens;
     std::vector<unsigned char> native_tip_rows;
     std::vector<std::size_t> compact_row_taxon;
-    std::vector<DnaBranchProjection> branch_projections;
+    std::vector<BranchProjection> branch_projections;
     std::unique_ptr<BranchRescoreWorkers> branch_workers;
     std::vector<BranchRescoreWorkers::Row> branch_rows;
     bool native_layout_valid=false;
@@ -1199,11 +1241,17 @@ struct SequenceLikelihood::Impl {
         const bool defer=profile_edge && beagle_subtree_scales && frontier && !candidate_order;
         auto ancestor=defer?tree.nodes[*profile_edge].parent:std::nullopt;
         timing_count(candidate_order?TimingCounter::sequence_candidate_rows:frontier?TimingCounter::sequence_branch_rows:TimingCounter::sequence_checked_rows,order.size());
-        const bool project=frontier && !candidate_order && shared_root && substitution.states==4 &&
+        bool protein_projection=false;
+#if defined(AIOI_NATIVE_AVX20_ENABLED) && AIOI_NATIVE_AVX20_ENABLED
+        // Reusing the projected row paid off on longer alignments. Short
+        // protein alignments can spend more time maintaining the cache.
+        protein_projection=substitution.states==20 && taxa.size()>=4096 && sites>=384 && native_avx20_available();
+#endif
+        const bool project=frontier && !candidate_order && shared_root && (substitution.states==4 || protein_projection) &&
             cats==4 && substitution.free_rate && sites>=64 && !block_patterns && !MemoryBudget::current();
         if(project && branch_projections.empty()) {
             constexpr std::size_t doubles_budget=12*1024*1024/sizeof(double);
-            branch_projections.resize(std::min<std::size_t>(32,doubles_budget/sites/16));
+            branch_projections.resize(std::min<std::size_t>(32,doubles_budget/sites/(cats*substitution.states)));
         }
         // Keep the extra observation pins bounded. On a length-only edit a
         // path this short cannot occupy all 64 compact observation slots.
@@ -1320,7 +1368,7 @@ struct SequenceLikelihood::Impl {
                !(tree.nodes[node.children[0]].leaf() && tree.nodes[node.children[1]].leaf())) {
                 const auto a=node.children[0],b=node.children[1];
                 auto& slot=branch_projections[ancestors];
-                const std::array<DnaBranchProjection::ChildKey,2> keys{{
+                const std::array<BranchProjection::ChildKey,2> keys{{
                     {node_tokens[a],std::bit_cast<std::uint64_t>(native_lengths[a])},
                     {node_tokens[b],std::bit_cast<std::uint64_t>(native_lengths[b])}}};
                 unsigned stable=2;
@@ -1332,8 +1380,15 @@ struct SequenceLikelihood::Impl {
                 slot.parent=id;slot.model=model_token;slot.classes=native_representative_tokens[id];
                 slot.children=keys;slot.side=stable;
                 if(stable<2) {
-                    slot.projected.resize(sites*16);
+                    slot.projected.resize(sites*cats*substitution.states);
                     if(parallel) append_branch_row(stable,store,slot.projected);
+#if defined(AIOI_NATIVE_AVX20_ENABLED) && AIOI_NATIVE_AVX20_ENABLED
+                    else if(protein_projection)
+                        protein_branch_rows(values,scales,{left_child,right_child},{native_scales[a],native_scales[b]},
+                            {native_matrices[a],native_matrices[b]},{compact_tip(a),compact_tip(b)},substitution.rates,
+                            use_repeats?std::span<const std::size_t>(representatives):std::span<const std::size_t>{},
+                            stable,store,slot.projected,0,sites);
+#endif
                     else dna_branch_rows(values,scales,{left_child,right_child},{native_scales[a],native_scales[b]},
                                     {native_matrices[a],native_matrices[b]},{compact_tip(a),compact_tip(b)},
                                     substitution.rates,representatives,stable,store,slot.projected);

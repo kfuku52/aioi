@@ -1,3 +1,7 @@
+## December 4 — Reuse of LG+R4 branch projections
+
+On large AVX protein alignments with at least 384 patterns, native branch verification can reuse the unchanged child's matrix projection. On Kew 4471 the selected build reduced verification time from 217.25 to 183.33 seconds and whole-process time from 563.55 to 548.66 seconds at the same fixed work. The independent branch replay matched all 50,563 ordered verifications. All 111 Release/reference CTests and 560 fresh standing comparisons passed. [Large FreeRate validation](validation/batched-dtl-roots-20261204.md)
+
 ## December 4 — Parallel scoring in large DNA DTL root scans
 
 Large GTR+R4 DTL root scans compute ready directional and root joins with private worker backends. The 10,000-copy simulation reproduced all six fixed-work endpoints and traces. Relative paired elapsed time fell 10.2% for the process and 54.5% for root scoring at the medians. The Release build passed 111 reference-enabled tests and all 560 fresh standing fits. [Large FreeRate validation](validation/batched-dtl-roots-20261204.md)
