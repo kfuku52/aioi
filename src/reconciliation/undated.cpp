@@ -1496,6 +1496,15 @@ std::optional<std::vector<double>> UndatedDtl::independent_root_likelihoods(
        p.reference_aggregation!=RecipientAggregation::positive_subtrees) return std::nullopt;
     return directional_root_likelihoods(roots,max_workspace_bytes,false);
 }
+std::optional<std::vector<double>> UndatedDtl::independent_x1_root_likelihoods(
+        const RootCandidates& roots,double eta,std::size_t max_workspace_bytes) const {
+    if(!(eta>=0&&eta<=1&&std::isfinite(eta))) invalid("X1 eta must be in [0,1]");
+    if(eta==0.) return independent_root_likelihoods(roots,max_workspace_bytes);
+    const auto& p=*impl_;
+    if(p.optimized || p.reference_solve!=ReferenceSolve::batched ||
+       p.reference_aggregation!=RecipientAggregation::positive_subtrees) return std::nullopt;
+    return directional_root_likelihoods(roots,max_workspace_bytes,false,1,eta);
+}
 std::optional<std::vector<double>> UndatedDtl::search_root_likelihoods(const RootCandidates& roots) const {
     return search_root_likelihoods(roots,1);
 }
@@ -1515,13 +1524,13 @@ std::optional<std::vector<double>> UndatedDtl::search_root_likelihoods(const Roo
     }
 }
 std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
-        const RootCandidates& roots,std::size_t max_workspace_bytes,bool search,unsigned workers) const {
+        const RootCandidates& roots,std::size_t max_workspace_bytes,bool search,unsigned workers,double eta) const {
     const auto& p=*impl_;
     const auto count=roots.size();
     if(!count) return std::nullopt;
     const auto& tree=roots.tree();
     const auto& adjacent=roots.adjacency();
-    if(adjacent.empty()) return std::vector<double>{evaluate(tree,0.).log_likelihood};
+    if(adjacent.empty()) return std::vector<double>{evaluate(tree,eta).log_likelihood};
     if(tree.nodes[tree.root].children.size()!=2) return std::nullopt;
 
     struct Direction {
@@ -1551,7 +1560,7 @@ std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
     const auto state_bytes=p.n*sizeof(double)+p.leaf_index.size()*sizeof(unsigned);
     if(state_bytes>max_workspace_bytes || metadata>max_workspace_bytes-state_bytes) return std::nullopt;
     const auto slots=max_workspace_bytes/(state_bytes+metadata);
-    constexpr auto working_slots=8*block;
+    const auto working_slots=(eta>0 ? 40 : 8)*block;
     if(slots<=working_slots || *count>(slots-working_slots)/2) return std::nullopt;
 
     std::vector<Direction> messages(2*(*count));
@@ -1633,8 +1642,64 @@ std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
     for(std::size_t i=0;i<leaves;++i) publish(ready[i]);
     std::vector<std::pair<const Inside*,const Inside*>> operands;
     operands.reserve(block);
+    std::vector<std::array<std::size_t,2>> pairs;
+    if(eta>0) pairs.reserve(block);
+    auto append_operands=[&](std::size_t a,std::size_t b) {
+        operands.emplace_back(messages[a].value,messages[b].value);
+        if(eta>0) pairs.push_back({a,b});
+    };
+    auto mixed_values=[&] {
+        struct Reverse {std::size_t inner,outer,other;double weight;};
+        struct Work {std::size_t base;double weight;std::array<Reverse,4> reverse;unsigned count;};
+        std::vector<Work> work;
+        work.reserve(pairs.size());
+        std::vector<std::pair<const Inside*,const Inside*>> first;
+        first.reserve(5*pairs.size());
+        for(const auto& children:pairs) {
+            const auto l=children[0],r=children[1];
+            Work current{first.size(),messages[l].terminal && messages[r].terminal ? 1. : 1.-eta,{},0};
+            first.emplace_back(messages[l].value,messages[r].value);
+            for(unsigned side=0;side<2;++side) {
+                const auto& child=messages[children[side]];
+                if(child.terminal) continue;
+                const auto* c=messages[children[1-side]].value;
+                for(unsigned k=0;k<2;++k) {
+                    const auto other=child.inputs[1-k];
+                    const double w=eta/(2*(1+static_cast<unsigned>(!messages[other].terminal)));
+                    current.reverse[current.count++]={first.size(),0,other,w};
+                    first.emplace_back(messages[child.inputs[k]].value,c);
+                }
+            }
+            work.push_back(current);
+        }
+        auto raw=join_batched(first);
+        std::vector<std::pair<const Inside*,const Inside*>> second;
+        second.reserve(4*pairs.size());
+        for(auto& current:work) for(unsigned k=0;k<current.count;++k) {
+            auto& reverse=current.reverse[k];
+            reverse.outer=second.size();
+            second.emplace_back(&raw[reverse.inner],messages[reverse.other].value);
+        }
+        const auto outer=join_batched(second);
+        std::vector<Inside> values;
+        values.reserve(work.size());
+        for(const auto& current:work) {
+            std::array<std::pair<double,const Inside*>,5> terms;
+            terms[0]={current.weight,&raw[current.base]};
+            for(unsigned k=0;k<current.count;++k) {
+                const auto& reverse=current.reverse[k];
+                terms[k+1]={reverse.weight,&outer[reverse.outer]};
+            }
+            values.push_back(add_term_views(std::span(terms).first(1+current.count)));
+        }
+        const auto operations=first.size()+second.size();
+        p.cache_stats.joins+=operations;
+        timing_count(TimingCounter::dtl_joins,operations);
+        return values;
+    };
     auto join_operands=[&] {
         if (budget) budget->check();
+        if(eta>0) return mixed_values();
         std::vector<Inside> values;
         if(search) {
             values.resize(operands.size());
@@ -1667,13 +1732,14 @@ std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
         const auto root_count=std::min(block,ready_roots.size());
         const auto end=std::min(first+block-root_count,ready.size());
         operands.clear();
+        pairs.clear();
         for(std::size_t i=0;i<root_count;++i) {
             const auto edge=ready_roots[i];
-            operands.emplace_back(messages[2*edge].value,messages[2*edge+1].value);
+            append_operands(2*edge,2*edge+1);
         }
         for(std::size_t i=first;i<end;++i) {
             const auto& inputs=messages[ready[i]].inputs;
-            operands.emplace_back(messages[inputs[0]].value,messages[inputs[1]].value);
+            append_operands(inputs[0],inputs[1]);
         }
         auto joined=join_operands();
         for(std::size_t i=0;i<root_count;++i) {
@@ -1704,8 +1770,9 @@ std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
     likelihoods.reserve(edge_count);
     for(std::size_t first=0;first<edge_count;first+=block) {
         operands.clear();
+        pairs.clear();
         for(std::size_t i=first;i<std::min(first+block,edge_count);++i)
-            operands.emplace_back(messages[2*i].value,messages[2*i+1].value);
+            append_operands(2*i,2*i+1);
         for(const auto& root:join_operands())
             likelihoods.push_back(log_probability(root)+correction);
     }

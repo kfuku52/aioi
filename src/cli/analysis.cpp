@@ -68,9 +68,13 @@ RootSupportReport conditional_roots(const Tree& tree,const ReconciliationBackend
     std::optional<detail::MadRootWeights> mad_weights;
     if(mad_rooting) mad_weights.emplace(tree);
     RootCandidates roots(tree);std::vector<double> likelihoods,weighted;
-    const auto* dense=dense_constant && eta==0 ? dynamic_cast<const UndatedDtl*>(&dtl) : nullptr;
+    const auto* dense=dense_constant ? dynamic_cast<const UndatedDtl*>(&dtl) : nullptr;
     const auto independent = [&]() -> std::optional<std::vector<double>> {
         if (!dense) return std::nullopt;
+        const auto dense_scores=[&] {
+            if(eta==0) return dense->independent_root_likelihoods(roots);
+            return dense->independent_x1_root_likelihoods(roots,eta);
+        };
         // The search workspace was released and the independent sequence verifier
         // has gone out of scope before this report. Its site buffers can fund
         // directional messages while the fixed plan, caches and RSS reserve stay live.
@@ -79,9 +83,9 @@ RootSupportReport conditional_roots(const Tree& tree,const ReconciliationBackend
             phase.planned_peak -= phase.sequence;
             phase.sequence = 0;
             MemoryBudget report_budget(std::move(phase));
-            return dense->independent_root_likelihoods(roots);
+            return dense_scores();
         }
-        return dense->independent_root_likelihoods(roots);
+        return dense_scores();
     }();
     const bool report_only=evidence=="auto" && seq;
     std::vector<double> event_logits;

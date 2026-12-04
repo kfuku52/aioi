@@ -1,3 +1,7 @@
+## December 4 — Conditional DTLX roots at positive eta
+
+Constant undated DTLX can evaluate positive-eta root likelihoods from dense directional inside values, preserving the independent solver's ordered X1 mixture. On OG0000042, all 1,001 scores and weights matched and both 256-draw support reports agreed. The AMD EPYC conditional pair took 11.78 and 4.51 seconds at about 81 MiB peak RSS. The positive-eta 10,000-copy probe returned all 19,997 weights in 143.20 seconds and matched each of three independently rescored roots. The combined CLI still used the sampler preflight to skip root weighting when its mixed-root support was guaranteed unavailable. Release/reference passed 111/111 CTests and all 560 standing fits matched. [Measurements and reproducibility](validation/dtlx-positive-eta-roots-20261204.md)
+
 ## December 4 — DTLX support above the sampler limit
 
 For feasible constant undated DTLX, the CLI skips internal mixed-root weights when every root would exceed the existing sampler expression limit and root diagnostics and evidence are unrequested. The sampler still supplies the unavailable report, and the analytic-empty loss fallback retains mixed conditioning.

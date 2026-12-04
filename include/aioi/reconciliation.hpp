@@ -95,6 +95,9 @@ public:
     // per-root evaluation when directional storage exceeds the extra allowance.
     std::optional<std::vector<double>> independent_root_likelihoods(
         const RootCandidates&,std::size_t max_workspace_bytes=1024ULL*1024*1024) const;
+    // Positive-eta X1 report scores with ordered dense reference terms.
+    std::optional<std::vector<double>> independent_x1_root_likelihoods(
+        const RootCandidates&,double eta,std::size_t max_workspace_bytes=1024ULL*1024*1024) const;
     // Fixed-rate eta-zero search scores in native root-candidate order.
     // An empty result leaves the ordinary cursor available to the search.
     std::optional<std::vector<double>> search_root_likelihoods(const RootCandidates&) const;
@@ -138,7 +141,7 @@ private:
     ReconciliationScore evaluate_optimized(const Tree&,double,const CandidateTreeView*) const;
     ReconciliationScore evaluate_batched(const Tree&,double) const;
     std::optional<std::vector<double>> directional_root_likelihoods(
-        const RootCandidates&,std::size_t max_workspace_bytes,bool search,unsigned workers=1) const;
+        const RootCandidates&,std::size_t max_workspace_bytes,bool search,unsigned workers=1,double eta=0.) const;
     Inside join_impl(const Inside&,const Inside&,bool skip_recipient_means,
                      std::uint64_t left_token=0,std::uint64_t right_token=0) const;
     std::vector<Inside> join_batched(const std::vector<std::pair<const Inside*,const Inside*>>&) const;
