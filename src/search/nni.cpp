@@ -480,6 +480,32 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         }
         return true;
     };
+    auto root_table=[&](const RootCandidates& roots) -> std::optional<std::vector<double>> {
+        if(!model.reconciliation || model.eta!=0 || model.profile_root_eta || options.mad_rooting ||
+           !fit_free_rate || seq.current_substitution().states!=4 ||
+           seq.compressed_patterns().taxa.size()<4096 ||
+           options.root_cache.bytes!=RootCacheLimits{}.bytes ||
+           options.root_cache.entries!=RootCacheLimits{}.entries) return std::nullopt;
+        const auto count=roots.size();
+        if(!count || options.max_evaluations-result.evaluations<*count) return std::nullopt;
+        const auto* dtl=dynamic_cast<const UndatedDtl*>(model.reconciliation);
+        if(!dtl) return std::nullopt;
+        TimingScope timing(TimingPhase::root_scoring);
+        return dtl->search_root_likelihoods(roots);
+    };
+    auto table_root_score=[&](const std::optional<std::vector<double>>& table,std::size_t& index,
+                              double cutoff,JointScore& score) {
+        if(!table || result.evaluations>=options.max_evaluations || detail::CpuBudget::expired()) return false;
+        auto proposed=score;
+        proposed.reconciliation=(*table)[index++];
+        proposed.update_objective();
+        // The ordinary scorer resolves close decisions in its usual order.
+        if(proposed.objective>=cutoff-1e-6) return false;
+        score=proposed;
+        ++result.evaluations;
+        progress_poll();
+        return true;
+    };
     bool unrestricted_round=false,scanned_unrestricted=false;
     unsigned small_full_rounds=0;
     // Open the full neighborhood after warmup or two small local gains.
@@ -572,11 +598,15 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             RootInsideReuse reuse(model.reconciliation,current);
             const auto weights=root_weights(current);
             RootCandidates roots(current);
+            const auto table=root_table(roots);
+            if(stop_cpu()) return result;
+            std::size_t root_index=0;
             ProgressWork work("root_edge",ProgressWork::enabled()?roots.size():std::nullopt);
             while(roots.next()) {
                 const auto view=roots.view();const auto& t=view.tree();
                 JointScore s=result.score;double eta=model.eta;++result.root_candidates;
-                const bool complete=root_score(t,s,eta,parameters_active,weights,&view);
+                const bool complete=table_root_score(table,root_index,best.score.objective,s) ||
+                    root_score(t,s,eta,parameters_active,weights,&view);
                 retain_root(t,s,eta);
                 if(!complete) {commit();return result;}
                 work.advance();
@@ -1027,11 +1057,15 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                     RootInsideReuse reuse(model.reconciliation,refined_tree);
                     const auto weights=root_weights(refined_tree);
                     RootCandidates roots(refined_tree);
+                    const auto table=root_table(roots);
+                    if(stop_cpu()) {retain(candidate);commit();return result;}
+                    std::size_t root_index=0;
                     ProgressWork work("root_edge",ProgressWork::enabled()?roots.size():std::nullopt);
                     while(roots.next()) {
                         const auto view=roots.view();const auto& t=view.tree();
                         auto s=candidate.score;double eta=candidate.eta;++result.root_candidates;
-                        const bool complete=root_score(t,s,eta,false,weights,&view);
+                        const bool complete=table_root_score(table,root_index,candidate.score.objective,s) ||
+                            root_score(t,s,eta,false,weights,&view);
                         if(s.objective>candidate.score.objective+1e-8) {refined_tree=t;candidate.score=s;candidate.eta=eta;}
                         if(!complete) {retain(candidate);commit();return result;}
                         work.advance();

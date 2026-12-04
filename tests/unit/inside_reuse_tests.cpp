@@ -1,4 +1,5 @@
 #include "aioi/reconciliation.hpp"
+#include "aioi/detail/cpu_budget.hpp"
 #include "aioi/search.hpp"
 #include "aioi/timing.hpp"
 #include <cmath>
@@ -20,8 +21,32 @@ void compare(const aioi::UndatedDtl& a,const aioi::UndatedDtl& b,const aioi::Tre
     const auto p=a.cache_statistics();
     expect(p.entries<=4096&&p.bytes<=64*1024*1024,"Inside cache charge limit exceeded");
 }
+double advance_clock() {static double seconds=0;return seconds++;}
+void check_search_root_table() {
+    const auto species=aioi::parse_newick(balanced(0,256)+";",true);
+    const auto gene=aioi::parse_newick(balanced(0,320)+";",false);
+    std::map<std::string,std::string> mapping;
+    for(unsigned i=0;i<320;++i) mapping["g"+std::to_string(i)]="g"+std::to_string(i%256);
+    aioi::UndatedDtl backend(species,quality(species,.9),mapping,{.4,.001,.2});
+    aioi::RootCandidates roots(gene);
+    {
+        aioi::detail::CpuBudget budget({},advance_clock,.5,advance_clock);
+        expect(!backend.search_root_likelihoods(roots),"Interrupted root scan returned incomplete scores");
+    }
+    const auto table=backend.search_root_likelihoods(roots);
+    expect(table && table->size()==637,"Search root table has the wrong number of scores");
+    aioi::RootInsideReuse reuse(&backend,gene);
+    std::size_t index=0;
+    while(roots.next()) {
+        const auto score=backend.evaluate(roots.view()).log_likelihood;
+        expect(table->at(index++)==score,"Search root table changed a score or the candidate order");
+    }
+    expect(index==table->size(),"Search root table did not cover the traversal");
+}
+
 }
 int main() {try {
+    check_search_root_table();
     auto species=aioi::parse_newick("((A,B),(C,D));",true);
     const std::map<std::string,std::string> mapping{{"a","A"},{"b","B"},{"c","C"},{"d","D"},{"e","A"},{"f","B"},{"alias","A"}};
     const auto initial=aioi::parse_newick("(((a,b),c),(d,(e,f)));",false);

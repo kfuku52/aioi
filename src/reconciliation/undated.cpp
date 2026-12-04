@@ -1489,10 +1489,28 @@ std::vector<Inside> UndatedDtl::join_batched(const std::vector<std::pair<const I
 std::optional<std::vector<double>> UndatedDtl::independent_root_likelihoods(
         const RootCandidates& roots,std::size_t max_workspace_bytes) const {
     const auto& p=*impl_;
-    const auto count=roots.size();
     if(p.optimized || p.reference_solve!=ReferenceSolve::batched ||
-       p.reference_aggregation!=RecipientAggregation::positive_subtrees || !count)
+       p.reference_aggregation!=RecipientAggregation::positive_subtrees) return std::nullopt;
+    return directional_root_likelihoods(roots,max_workspace_bytes,false);
+}
+std::optional<std::vector<double>> UndatedDtl::search_root_likelihoods(const RootCandidates& roots) const {
+    const auto& p=*impl_;
+    if(!p.optimized || !p.reuse_inside || p.n<511 || p.triangular ||
+       p.optimized_solve!=OptimizedSolve::tree_elimination || MemoryBudget::current()) return std::nullopt;
+    try {
+        return directional_root_likelihoods(roots,1024ULL*1024*1024,true);
+    } catch(const std::bad_alloc&) {
         return std::nullopt;
+    } catch(const Error& error) {
+        if(error.code()!=ExitCode::numerical) throw;
+        return std::nullopt;
+    }
+}
+std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
+        const RootCandidates& roots,std::size_t max_workspace_bytes,bool search) const {
+    const auto& p=*impl_;
+    const auto count=roots.size();
+    if(!count) return std::nullopt;
     const auto& tree=roots.tree();
     const auto& adjacent=roots.adjacency();
     if(adjacent.empty()) return std::vector<double>{evaluate(tree,0.).log_likelihood};
@@ -1500,7 +1518,8 @@ std::optional<std::vector<double>> UndatedDtl::independent_root_likelihoods(
 
     struct Direction {
         std::array<std::size_t,2> inputs{},consumers{};
-        unsigned pending=0,consumer_count=0;
+        unsigned pending=0,consumer_count=0,remaining=0;
+        bool terminal=false,published=false;
         Inside owned;
         const Inside* value=nullptr;
     };
@@ -1555,6 +1574,7 @@ std::optional<std::vector<double>> UndatedDtl::independent_root_likelihoods(
             const auto output=outward[from][j];
             auto& target=messages[output];
             if(degree==1) {
+                target.terminal=true;
                 const auto& label=tree.nodes[from].label;
                 auto& saved=observations[p.leaf_index.at(p.mapping.at(label))];
                 if(!saved) {target.owned=leaf(label);saved=&target.owned;}
@@ -1569,12 +1589,37 @@ std::optional<std::vector<double>> UndatedDtl::independent_root_likelihoods(
             }
         }
     }
+    const double correction=p.ascertainment?-std::log(p.z):0.;
+    std::vector<double> likelihoods;
+    if(search) {
+        likelihoods.resize(edge_count);
+        for(auto& message:messages) message.remaining=message.consumer_count+1;
+    }
+    auto release=[&](std::size_t id) {
+        auto& input=messages[id];
+        if(--input.remaining || input.terminal) return;
+        input.owned={};
+        input.value=nullptr;
+    };
     auto publish=[&](std::size_t id) {
-        const auto& source=messages[id];
+        auto& source=messages[id];
+        source.published=true;
         for(unsigned j=0;j<source.consumer_count;++j) {
             const auto target=source.consumers[j];
             if(--messages[target].pending==0) ready.push_back(target);
         }
+        if(!search || !messages[id^1].published) return;
+        // The other direction was already available. Score this root now
+        // and free each direction after its final downstream consumer.
+        const auto edge=id/2;
+        auto root=join_impl(*messages[2*edge].value,*messages[2*edge+1].value,false);
+        if(root.log_scale==negative_infinity)
+            std::fill(root.values.begin(),root.values.end(),0.);
+        likelihoods[edge]=log_probability(root)+correction;
+        ++p.cache_stats.joins;
+        timing_count(TimingCounter::dtl_joins);
+        release(id);
+        release(id^1);
     };
     const auto leaves=ready.size();
     for(std::size_t i=0;i<leaves;++i) publish(ready[i]);
@@ -1582,12 +1627,17 @@ std::optional<std::vector<double>> UndatedDtl::independent_root_likelihoods(
     operands.reserve(block);
     auto join_operands=[&] {
         if (budget) budget->check();
-        auto values=join_batched(operands);
+        std::vector<Inside> values;
+        if(search) {
+            values.reserve(operands.size());
+            for(const auto& [left,right]:operands) values.push_back(join_impl(*left,*right,false));
+        } else values=join_batched(operands);
         p.cache_stats.joins+=values.size();
         timing_count(TimingCounter::dtl_joins,values.size());
         return values;
     };
     for(std::size_t first=leaves;first<ready.size();) {
+        if(search && detail::CpuBudget::expired()) return std::nullopt;
         const auto end=std::min(first+block,ready.size());
         operands.clear();
         for(std::size_t i=first;i<end;++i) {
@@ -1598,6 +1648,7 @@ std::optional<std::vector<double>> UndatedDtl::independent_root_likelihoods(
         for(std::size_t i=first;i<end;++i) {
             const auto id=ready[i];
             auto& message=messages[id];
+            if(search) for(auto input:message.inputs) release(input);
             message.owned=std::move(joined[i-first]);
             // At eta zero, the independent mixture preserves a finite unit
             // conditional and zeros the inside vector for an impossible clade.
@@ -1609,8 +1660,7 @@ std::optional<std::vector<double>> UndatedDtl::independent_root_likelihoods(
         first=end;
     }
     if(ready.size()!=messages.size()) invalid("Incomplete conditional-root directions");
-    const double correction=p.ascertainment?-std::log(p.z):0.;
-    std::vector<double> likelihoods;
+    if(search) return likelihoods;
     likelihoods.reserve(edge_count);
     for(std::size_t first=0;first<edge_count;first+=block) {
         operands.clear();
