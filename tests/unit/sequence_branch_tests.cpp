@@ -61,9 +61,51 @@ void check_medium_branch_sweep() {
                "Deferred ancestors survived the end of a branch sweep");
     }
 }
+void check_parallel_branch_sweep() {
+    auto tree=aioi::parse_newick(shape(0,1000,false)+";",false);
+    for(auto id:aioi::postorder(tree)) if(id!=tree.root) tree.nodes[id].length=.07;
+    for(const auto datatype:{aioi::Datatype::dna,aioi::Datatype::aa}) {
+        const bool dna=datatype==aioi::Datatype::dna;
+        const unsigned alphabet=dna?4:20;
+        aioi::Alignment alignment;
+        alignment.sites=alignment.columns=193;
+        std::mt19937_64 random(54);
+        for(const auto& label:tree.leaf_labels()) {
+            auto& row=alignment.masks[label];
+            const bool variable=std::stoul(label.substr(1))%64==0;
+            auto previous=std::uint64_t{1};
+            for(unsigned site=0;site<alignment.sites;++site) {
+                if(variable || site%3==0) previous=std::uint64_t{1}<<(random()%alphabet);
+                row.push_back(random()%79==0?(std::uint64_t{1}<<alphabet)-1:previous);
+            }
+        }
+        aioi::SubstitutionParameters parameters;
+        parameters.free_rate_rates={0,.5,1,2.5};
+        parameters.free_rate_weights={.25,.25,.25,.25};
+        const auto model=aioi::make_substitution(aioi::parse_model(dna?"GTR+R4":"LG+R4",datatype),
+                                                 datatype,parameters);
+        aioi::SequenceLikelihood serial(alignment,model,true,true), parallel(alignment,model,true,true);
+        parallel.set_model_fit_workers(4);
+        aioi::SearchModel serial_search{serial}, parallel_search{parallel};
+        aioi::SearchOptions options;
+        options.max_evaluations=2200;
+        options.max_rounds=1;
+        const auto a=aioi::search_joint(tree,serial_search,options);
+        const auto b=aioi::search_joint(tree,parallel_search,options);
+#if defined(__x86_64__) && (defined(__GNUC__) || defined(__clang__))
+        expect(parallel.branch_rescore_workers_used()==3,"Eligible branch path did not use three site bands");
+#endif
+        expect(a.evaluations==b.evaluations && a.branch_updates==b.branch_updates &&
+               a.trace==b.trace && bits({a.score.sequence},{b.score.sequence}) &&
+               aioi::canonical_newick(a.tree)==aioi::canonical_newick(b.tree),
+               "Parallel branch verification changed the search path");
+    }
+}
+
 }
 int main() {try {
     check_medium_branch_sweep();
+    check_parallel_branch_sweep();
     aioi::TimingSession session(true);aioi::TimingScope all(aioi::TimingPhase::run);
     std::mt19937_64 rng(2026101612);
     for(const auto* name:{"JC","HKY","GTR+G4+I","GTR+R4+I"}) {

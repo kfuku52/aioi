@@ -23,6 +23,8 @@
 #include <span>
 #include <stdexcept>
 #include <thread>
+#include <condition_variable>
+#include <mutex>
 #include <type_traits>
 #include <unordered_map>
 #if defined(AIOI_NATIVE_AVX20_ENABLED) && AIOI_NATIVE_AVX20_ENABLED
@@ -79,12 +81,13 @@ template<std::size_t N,bool arm_protein,bool indexed>
 void native_inside_class_rows(double* out,double* scales,const double* a,const double* as,
                         const double* c,const double* cs,const double* am,const double* cm,
                         std::size_t sites,std::size_t cats,std::size_t cat,bool identity,const std::size_t* representatives,
-                        bool a_tip,bool c_tip,const detail::FixedModelPatternClasses::ChildClasses* children) {
+                        bool a_tip,bool c_tip,const detail::FixedModelPatternClasses::ChildClasses* children,
+                        std::size_t first=0) {
     std::array<double,N*N> at{},ct{};
     if(!identity) {at=transpose_native<N>(am);ct=transpose_native<N>(cm);}
-    for(std::size_t site=0;site<sites;++site) {
+    for(std::size_t site=first;site<sites;++site) {
         const auto k=site*cats+cat,offset=k*N;
-        if(representatives && representatives[site]!=site) {
+        if(representatives && representatives[site]!=site && representatives[site]>=first) {
             const auto source=representatives[site]*cats+cat;
             std::copy_n(out+source*N,N,out+offset);scales[k]=scales[source];continue;
         }
@@ -153,11 +156,13 @@ void dna_branch_rows(std::span<double> output,std::span<double> scales,
                      const std::array<std::span<double>,2>& child_scales,
                      const std::array<std::span<double>,2>& matrices,const std::array<bool,2>& tips,
                      std::span<const double> rates,std::span<const std::size_t> representatives,
-                     unsigned stable,bool store,std::span<double> projected) {
+                     unsigned stable,bool store,std::span<double> projected,
+                     std::size_t first=0,std::size_t last=0) {
+    if(!last) last=representatives.size();
     const auto other=1-stable;
-    for(std::size_t site=0;site<representatives.size();++site) {
+    for(std::size_t site=first;site<last;++site) {
         const auto rep=representatives[site];
-        if(rep!=site) {
+        if(rep!=site && rep>=first) {
             std::copy_n(output.data()+rep*16,16,output.data()+site*16);
             std::copy_n(scales.data()+rep*4,4,scales.data()+site*4);
             continue;
@@ -166,7 +171,7 @@ void dna_branch_rows(std::span<double> output,std::span<double> scales,
             const auto k=site*4+cat;
             const auto fixed=partials[stable].data()+(tips[stable]?site:k)*4;
             const auto varying=partials[other].data()+(tips[other]?site:k)*4;
-            auto held=projected.data()+k*4;
+            auto held=projected.data()+(store?k:(rep*4+cat))*4;
             double maximum=0;
             for(std::size_t i=0;i<4;++i) {
                 const auto index=cat*16+i*4;
@@ -197,9 +202,9 @@ template<std::size_t N,bool arm_protein=false>
 void native_inside_rows(double* out,double* scales,const double* a,const double* as,
                         const double* c,const double* cs,const double* am,const double* cm,
                         std::size_t sites,std::size_t cats,std::size_t cat,bool identity,const std::size_t* representatives,
-                        bool a_tip,bool c_tip) {
+                        bool a_tip,bool c_tip,std::size_t first=0) {
     native_inside_class_rows<N,arm_protein,false>(out,scales,a,as,c,cs,am,cm,sites,cats,cat,
-                                                  identity,representatives,a_tip,c_tip,nullptr);
+                                                  identity,representatives,a_tip,c_tip,nullptr,first);
 }
 #if defined(AIOI_NATIVE_AVX20_ENABLED) && AIOI_NATIVE_AVX20_ENABLED
 bool native_avx20_available() {
@@ -211,15 +216,15 @@ __attribute__((target("avx")))
 void native_inside_avx20(double* out,double* scales,const double* a,const double* as,
                         const double* c,const double* cs,const double* am,const double* cm,
                         std::size_t sites,std::size_t cats,std::size_t cat,bool identity,
-                        const std::size_t* representatives,bool a_tip,bool c_tip) {
+                        const std::size_t* representatives,bool a_tip,bool c_tip,std::size_t first=0) {
     if(identity) {
-        native_inside_rows<20>(out,scales,a,as,c,cs,am,cm,sites,cats,cat,true,representatives,a_tip,c_tip);
+        native_inside_rows<20>(out,scales,a,as,c,cs,am,cm,sites,cats,cat,true,representatives,a_tip,c_tip,first);
         return;
     }
     const auto at=transpose_native<20>(am),ct=transpose_native<20>(cm);
-    for(std::size_t site=0;site<sites;++site) {
+    for(std::size_t site=first;site<sites;++site) {
         const auto k=site*cats+cat,offset=k*20;
-        if(representatives && representatives[site]!=site) {
+        if(representatives && representatives[site]!=site && representatives[site]>=first) {
             const auto source=representatives[site]*cats+cat;
             std::copy_n(out+source*20,20,out+offset);scales[k]=scales[source];continue;
         }
@@ -244,6 +249,104 @@ void native_inside_avx20(double* out,double* scales,const double* a,const double
     }
 }
 #endif
+
+// One dispatch per branch path. All workers traverse the same dirty rows
+// and each reads and writes only its own patterns. A repeated pattern owned
+// by another worker is computed locally using the same child values.
+class BranchRescoreWorkers {
+public:
+    struct Row {
+        std::span<double> output, scales;
+        std::array<std::span<const double>,2> children;
+        std::array<std::span<double>,2> child_scales, matrices;
+        std::array<bool,2> tips;
+        std::span<const std::size_t> representatives;
+        std::span<double> projected;
+        unsigned stable=2;
+        bool store=false;
+    };
+
+    ~BranchRescoreWorkers() {
+        {
+            const std::lock_guard lock(mutex_);
+            stopping_=true;
+        }
+        ready_.notify_all();
+    }
+
+    void prepare(unsigned workers) {
+        while(threads_.size()+1<workers) {
+            const auto number=threads_.size()+1;
+            const auto initial=generation_;
+            threads_.emplace_back([this,number,initial] {work(number,initial);});
+        }
+    }
+
+    void dispatch(unsigned workers, unsigned states, std::span<const double> rates,
+                  std::size_t sites, std::span<const Row> rows) {
+        {
+            const std::lock_guard lock(mutex_);
+            states_=states;
+            rates_=rates;
+            rows_=rows;
+            sites_=sites;
+            active_=workers;
+            pending_=workers-1;
+            ++generation_;
+        }
+        ready_.notify_all();
+        run(0);
+        std::unique_lock lock(mutex_);
+        done_.wait(lock,[this] {return pending_==0;});
+    }
+
+private:
+    void run(std::size_t number) const {
+        const auto first=number*sites_/active_, last=(number+1)*sites_/active_;
+        auto prune=states_==4?native_inside_rows<4>:native_inside_rows<20>;
+#if defined(AIOI_NATIVE_AVX20_ENABLED) && AIOI_NATIVE_AVX20_ENABLED
+        if(states_==20 && native_avx20_available()) prune=native_inside_avx20;
+#endif
+        for(const auto& row:rows_) {
+            if(row.stable<2) {
+                dna_branch_rows(row.output,row.scales,row.children,row.child_scales,row.matrices,row.tips,
+                                rates_,row.representatives,row.stable,row.store,row.projected,first,last);
+                continue;
+            }
+            for(std::size_t cat=0;cat<rates_.size();++cat) {
+                const auto matrix=cat*states_*states_;
+                prune(row.output.data(),row.scales.data(),row.children[0].data(),row.child_scales[0].data(),
+                      row.children[1].data(),row.child_scales[1].data(),row.matrices[0].data()+matrix,
+                      row.matrices[1].data()+matrix,last,rates_.size(),cat,rates_[cat]==0,
+                      row.representatives.data(),row.tips[0],row.tips[1],first);
+            }
+        }
+    }
+
+    void work(std::size_t number,std::size_t seen) {
+        std::unique_lock lock(mutex_);
+        while(true) {
+            ready_.wait(lock,[&] {return stopping_ || generation_!=seen;});
+            if(stopping_) return;
+            seen=generation_;
+            if(number>=active_) continue;
+            lock.unlock();
+            run(number);
+            lock.lock();
+            if(--pending_==0) done_.notify_one();
+        }
+    }
+
+    std::mutex mutex_;
+    std::condition_variable ready_,done_;
+    bool stopping_=false;
+    unsigned active_=0, pending_=0, states_=0;
+    std::size_t generation_=0,sites_=0;
+    std::span<const double> rates_;
+    std::span<const Row> rows_;
+    // Destroy and join the threads while their synchronization state is alive.
+    std::vector<std::jthread> threads_;
+};
 
 template<std::size_t N>
 void native_sibling_rows(double* out,double* scales,const double* source,const double* ss,
@@ -804,6 +907,7 @@ struct SequenceLikelihood::Impl {
     std::vector<double> transition_buffer;
     unsigned model_fit_workers = 1;
     unsigned model_fit_workers_used = 1;
+    unsigned branch_rescore_workers_used = 1;
     bool adaptive_model_fit_classes=false,model_fit_classes_used=false;
     // Both pruning workspaces request the same matrix at the same effective
     // length. The cache also survives category changes under the same Q.
@@ -882,6 +986,8 @@ struct SequenceLikelihood::Impl {
     std::vector<unsigned char> native_tip_rows;
     std::vector<std::size_t> compact_row_taxon;
     std::vector<DnaBranchProjection> branch_projections;
+    std::unique_ptr<BranchRescoreWorkers> branch_workers;
+    std::vector<BranchRescoreWorkers::Row> branch_rows;
     bool native_layout_valid=false;
     bool compact_tip(NodeId id) const {
         return compact_native_tips&&native_tip_rows[id];
@@ -892,7 +998,7 @@ struct SequenceLikelihood::Impl {
     std::vector<std::size_t> observation_slot;
     std::array<std::size_t,observation_slots> observation_owner{};
     std::size_t next_observation=0,last_observation=observation_slots;
-    std::span<const double> partial_row(NodeId id) {
+    std::span<const double> partial_row(NodeId id, std::uint64_t* pinned=nullptr) {
         if(!bounded_observations || !compact_tip(id)) return native_partials[id];
         const std::size_t taxon=dependencies[id][1];
         auto slot=observation_slot[taxon];
@@ -901,7 +1007,8 @@ struct SequenceLikelihood::Impl {
         if(slot==observation_slots) {
             slot=next_observation;
             // Reserve the last returned row when loading its sister.
-            if(slot==last_observation) slot=(slot+1)%observation_slots;
+            while(slot==last_observation || (pinned && (*pinned & (std::uint64_t{1}<<slot))))
+                slot=(slot+1)%observation_slots;
             next_observation=(slot+1)%observation_slots;
             const auto old=observation_owner[slot];
             if(old<observation_slot.size()) observation_slot[old]=observation_slots;
@@ -916,6 +1023,7 @@ struct SequenceLikelihood::Impl {
             observation_owner[slot]=taxon;observation_slot[taxon]=slot;
         }
         last_observation=slot;
+        if(pinned) *pinned |= std::uint64_t{1}<<slot;
         return {observation_rows.data()+slot*width,width};
     }
     std::vector<double> left_basis,right_basis;
@@ -1097,6 +1205,28 @@ struct SequenceLikelihood::Impl {
             constexpr std::size_t doubles_budget=12*1024*1024/sizeof(double);
             branch_projections.resize(std::min<std::size_t>(32,doubles_budget/sites/16));
         }
+        // Keep the extra observation pins bounded. On a length-only edit a
+        // path this short cannot occupy all 64 compact observation slots.
+        const unsigned workers=native_fixed_rows && frontier && !candidate_order && shared_root &&
+            substitution.free_rate && cats==4 && (substitution.states==4||substitution.states==20) &&
+            sites>=128 && !MemoryBudget::current() && order.size()>=5 && order.size()<=32 ?
+            std::min<unsigned>(model_fit_workers,static_cast<unsigned>(sites/64)) : 1;
+        bool parallel=workers>1;
+        std::uint64_t pinned=0;
+        if(parallel) {
+            try {
+                if(!branch_workers) branch_workers=std::make_unique<BranchRescoreWorkers>();
+                branch_workers->prepare(workers);
+                branch_rows.clear();
+                branch_rows.reserve(order.size());
+            } catch(const std::system_error&) {
+                branch_workers.reset();
+                parallel=false;
+            } catch(const std::bad_alloc&) {
+                branch_workers.reset();
+                parallel=false;
+            }
+        }
         std::size_t ancestors=order.size();
         for(auto id:order) {
             --ancestors;
@@ -1176,9 +1306,16 @@ struct SequenceLikelihood::Impl {
             }
             std::span<const double> left_child,right_child;
             if(node.children.size()==2) {
-                left_child=partial_row(node.children[0]);
-                right_child=partial_row(node.children[1]);
+                left_child=partial_row(node.children[0],parallel?&pinned:nullptr);
+                right_child=partial_row(node.children[1],parallel?&pinned:nullptr);
             }
+            auto append_branch_row=[&](unsigned stable,bool store,std::span<double> projected) {
+                const auto a=node.children[0],b=node.children[1];
+                branch_rows.push_back({values,scales,{left_child,right_child},{native_scales[a],native_scales[b]},
+                                       {native_matrices[a],native_matrices[b]},{compact_tip(a),compact_tip(b)},
+                                       use_repeats?std::span<const std::size_t>(representatives):std::span<const std::size_t>{},
+                                       projected,stable,store});
+            };
             if(project && ancestors<branch_projections.size() && node.children.size()==2 &&
                !(tree.nodes[node.children[0]].leaf() && tree.nodes[node.children[1]].leaf())) {
                 const auto a=node.children[0],b=node.children[1];
@@ -1196,12 +1333,18 @@ struct SequenceLikelihood::Impl {
                 slot.children=keys;slot.side=stable;
                 if(stable<2) {
                     slot.projected.resize(sites*16);
-                    dna_branch_rows(values,scales,{left_child,right_child},{native_scales[a],native_scales[b]},
+                    if(parallel) append_branch_row(stable,store,slot.projected);
+                    else dna_branch_rows(values,scales,{left_child,right_child},{native_scales[a],native_scales[b]},
                                     {native_matrices[a],native_matrices[b]},{compact_tip(a),compact_tip(b)},
                                     substitution.rates,representatives,stable,store,slot.projected);
                     native_keys[id]=node_tokens[id];
                     continue;
                 }
+            }
+            if(parallel && node.children.size()==2) {
+                append_branch_row(2,false,{});
+                native_keys[id]=node_tokens[id];
+                continue;
             }
             // Internal rows write every state and set each scale from the
             // children, including rows copied from a site representative.
@@ -1286,11 +1429,16 @@ struct SequenceLikelihood::Impl {
                            native_matrices[a].data()+cat*substitution.states*substitution.states,
                            native_matrices[c].data()+cat*substitution.states*substitution.states,
                            sites,cats,cat,substitution.rates[cat]==0,use_repeats?representatives.data():nullptr,
-                           compact_tip(a),compact_tip(c));
+                           compact_tip(a),compact_tip(c),0);
                 }
             }
             }
             native_keys[id]=node_tokens[id];
+        }
+        if(parallel && !branch_rows.empty()) {
+            branch_workers->dispatch(workers,substitution.states,substitution.rates,sites,branch_rows);
+            branch_rescore_workers_used=std::max(branch_rescore_workers_used,workers);
+            if(auto* timing=TimingSession::current()) timing->note_concurrency(workers);
         }
         if(branch_matches(tree)) {
             native_branch_ready=true;
@@ -1515,6 +1663,7 @@ struct SequenceLikelihood::Impl {
         drop(native_partial_storage);drop(native_scale_storage);drop(native_matrix_storage);
         drop(observation_slot);drop(observation_rows);
         drop(incoming);drop(outgoing);
+        branch_workers.reset();drop(branch_rows);
         drop(branch_rank);drop(native_dirty);drop(beagle_dirty);drop(native_marked);drop(beagle_marked);
     }
     ~Impl() {if(handle>=0) beagleFinalizeInstance(handle);}
@@ -2019,6 +2168,7 @@ void SequenceLikelihood::set_model_fit_workers(unsigned workers) {
     impl_->model_fit_workers = std::clamp(workers, 1u, 8u);
 }
 unsigned SequenceLikelihood::model_fit_workers_used() const { return impl_->model_fit_workers_used; }
+unsigned SequenceLikelihood::branch_rescore_workers_used() const { return impl_->branch_rescore_workers_used; }
 void SequenceLikelihood::release_workspace() noexcept {impl_->release_workspace();}
 void SequenceLikelihood::update_site_categories(const Model& model,const SubstitutionParameters& parameters) {
     auto next=impl_->substitution;

@@ -82,6 +82,7 @@ public:
     std::string backend() const;
     void set_model_fit_workers(unsigned workers);
     unsigned model_fit_workers_used() const;
+    unsigned branch_rescore_workers_used() const;
     // Permit fixed-tree pattern classes for medium-size FreeRate fits as well.
     void enable_model_fit_pattern_classes();
     bool model_fit_pattern_classes_used() const;
