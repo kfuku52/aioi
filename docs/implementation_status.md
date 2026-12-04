@@ -1,3 +1,7 @@
+## December 4 — 0.1.47-dev performance delivery
+
+The delivery procedure passed 87 native Release tests, 111 reference-enabled tests, the installed version contract and 87 sanitizer tests. All 21 original-specification hashes matched. The 560 fresh standing fits reproduced the previous scientific records and independent RF values. The release source contains the prior unpublished FreeRate, DTL and DTLX optimizations plus synchronized version strings. [Delivery evidence](validation/performance-delivery-047-20261204.json)
+
 ## December 4 — Parallel FreeRate branch rescoring and faster DNA reconciliation search
 
 Native x86 branch verification assigns site pattern ranges to persistent workers. Each range recomputes the edited branch's dependency path and the coordinator sums it in the existing pattern order. Large four-state FreeRate DTL searches can reuse directed inside likelihoods across a complete root scan. Each row is released after its final consumer. Close root candidates receive ordinary rescoring. Medium four-category FreeRate DNA DTLX profiles evaluate already prescribed eta seeds in private workers before the standard serial refinement.

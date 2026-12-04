@@ -1,3 +1,17 @@
+## December 4 — 0.1.47-dev performance delivery
+
+All 560 fresh fits completed on December 4 JST, with 112 inputs from 20 families. Both GeneRax and all three Aioi methods ran with one worker and a 60-second ceiling. The exact-build comparison reproduced all prior scientific records, and the independent audit checked all 560 inventories and 1,120 RF values. No measurements were reused. Failed, partial, timeout, unavailable and missing counts were zero.
+
+| Method | Successful / planned | Normalized unrooted RF | Family-mean wall s | Reused runs |
+| --- | ---: | ---: | ---: | ---: |
+| GeneRax DL | 112/112 | 0.1300 | 0.1802 | 0 |
+| GeneRax DTL | 112/112 | 0.0981 | 0.1861 | 0 |
+| Aioi DL | 112/112 | 0.1336 | 0.2679 | 0 |
+| Aioi DTL | 112/112 | 0.1046 | 0.2473 | 0 |
+| Aioi DTLX | 112/112 | 0.0866 | 0.6057 | 0 |
+
+[Delivery evidence](validation/performance-delivery-047-20261204.json)
+
 ## December 4 — Parallel branch rescoring, DNA root scans and DTLX eta seed scoring
 
 All 560 fits completed across 112 inputs from 20 families. The independent audit checked all 560 inventories and 1,120 RF values. The five methods reproduced their previous scientific records. Every fit shared the one-worker, 60-second ceiling. The 336 Aioi timings were measured on December 4 JST. The 224 GeneRax timings were measured on December 2 JST and reused by verified exact execution key. Failed, partial, timeout, unavailable and missing counts were zero.
