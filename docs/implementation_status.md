@@ -1,3 +1,7 @@
+## December 5 — Cumulative fixed-eta DTLX through `21d30c91`
+
+Eight verified fixed-work runs compare goal-start `aff12cd5` with `21d30c91` on 10,000 copies from 1,000 species at eta=.5 and 40 evaluations. Scientific outcomes matched in both models. Two clean eight-core GTR+R4 pairs reduced whole wall by 26.39–27.07% and process CPU by 19.61–20.33%. A clean LG+R4 pair reduced wall by 25.81% and CPU by 19.03%. Peak RSS fell by 126 MiB in every pair. The separate instrumented GTR pair reproduced 842,746 structured solves while reducing their inclusive time from 45.919 to 35.365 seconds. [Paired measurements and reproducibility](validation/cumulative-dtlx-10k-20261205.md)
+
 ## December 5 — Binary64 snapshots for structured DTL solves
 
 The structured solver reuses extended-precision elimination scratch and snapshots the original RHS in binary64. Two opposite-order 10,000-copy GTR+R4/DTLX pairs at fixed eta=.5 and 40 evaluations reproduced scientific output, all 842,746 structured solves and all cache fields. Wall fell by 4.03–4.08 seconds and CPU by 3.88–3.98 seconds, with peak RSS within 1.08 MiB. An ordinary GTR+R4/DTL guard reproduced scientific results at 1,050,000 evaluations and lowered direct solve time from 46.68 to 42.29 µs per call. Its peak RSS rose by 19.65 MiB. The checked x86 and AArch64 replays, exact memory and rate-cache guards, 111 Release/reference CTests and all 560 fresh standing fits passed. [Measurements and reproduction](validation/tree-transfer-typed-rhs-20261205.md)
