@@ -142,8 +142,14 @@ private:
     ReconciliationScore evaluate_batched(const Tree&,double) const;
     std::optional<std::vector<double>> directional_root_likelihoods(
         const RootCandidates&,std::size_t max_workspace_bytes,bool search,unsigned workers=1,double eta=0.) const;
+    struct RecipientProjection {
+        std::vector<double>* output;
+        bool held;
+    };
+    template<bool UseProjections=false>
     Inside join_impl(const Inside&,const Inside&,bool skip_recipient_means,
-                     std::uint64_t left_token=0,std::uint64_t right_token=0) const;
+                     std::uint64_t left_token=0,std::uint64_t right_token=0,
+                     RecipientProjection left={},RecipientProjection right={}) const;
     std::vector<Inside> join_batched(const std::vector<std::pair<const Inside*,const Inside*>>&) const;
     explicit UndatedDtl(std::unique_ptr<Impl>);
     std::unique_ptr<Impl> impl_;

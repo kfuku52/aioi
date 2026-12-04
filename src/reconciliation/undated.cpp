@@ -1411,7 +1411,10 @@ Inside UndatedDtl::leaf(const std::string& gene) const {
 Inside UndatedDtl::join(const Inside& u,const Inside& v) const {
     return join_impl(u,v,false);
 }
-Inside UndatedDtl::join_impl(const Inside& u,const Inside& v,bool skip_recipient_means,std::uint64_t left_token,std::uint64_t right_token) const {
+template<bool UseProjections>
+Inside UndatedDtl::join_impl(const Inside& u,const Inside& v,bool skip_recipient_means,
+                             std::uint64_t left_token,std::uint64_t right_token,
+                             RecipientProjection left,RecipientProjection right) const {
     const auto& p=*impl_;Inside result;result.counts.resize(u.counts.size());double label_scale=0;
     for(std::size_t i=0;i<u.counts.size();++i) {
         result.counts[i]=u.counts[i]+v.counts[i];
@@ -1439,6 +1442,18 @@ Inside UndatedDtl::join_impl(const Inside& u,const Inside& v,bool skip_recipient
                 p.recipient_means(v.values,vm);
                 right_means=vm;
             } else right_means=p.projected_means(v.values,right_token);
+        } else if constexpr (UseProjections) {
+            auto& left_output=left.output?*left.output:um;
+            // Both lanes can refer to one F token. The fused API requires
+            // distinct output vectors even when its inputs are identical.
+            auto& right_output=right.output&&(right.output!=left.output||right.held)?*right.output:vm;
+            if(!left.held&&!right.held) p.recipient_pair_means(u.values,v.values,left_output,right_output);
+            else {
+                if(!left.held) p.recipient_means(u.values,left_output);
+                if(!right.held) p.recipient_means(v.values,right_output);
+            }
+            left_means=left_output;
+            right_means=right_output;
         } else {
             p.recipient_pair_means(u.values,v.values,um,vm);
             left_means=um;
@@ -1963,99 +1978,140 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
     const auto bits=std::bit_cast<std::uint64_t>(eta);
     const auto eta_text_bytes=std::to_string(bits).size()+1;
     const bool cache_constant_cherries=eta>0&&requested_limits.bytes>64*1024*1024;
-    auto b=[&](const Impl::Value& u,const Impl::Value& v)->Impl::Value {
-        const auto key=std::make_pair(u->token,v->token);
-        if(eta>0) {const auto found=impl_->compact_raw.find(key);if(found!=impl_->compact_raw.end()) {impl_->touch_cache(found->second.position);++impl_->cache_stats.raw_join_hits;timing_count(TimingCounter::dtl_raw_hits);return found->second.value;}}
-        ++score.bilinear_operations;++impl_->cache_stats.joins;timing_count(TimingCounter::dtl_joins);
-        auto value=std::make_shared<Impl::CachedInside>(Impl::CachedInside{join_impl(u->inside,v->inside,impl_->triangular,cache_means?u->token:0,cache_means?v->token:0),impl_->next_token++});
-        if(eta>0) {
-            const auto bytes=Impl::inside_bytes(value->inside)+sizeof(key)+(impl_->use_lru?128:0);impl_->reserve_cache(bytes,inside_limits);
-            if(inside_limits.entries&&bytes<=inside_limits.bytes) {auto entry=impl_->compact_raw.emplace(key,Impl::RawEntry{value,{}}).first;impl_->cache_stats.bytes+=bytes;impl_->remember_cache(true,key,bytes,entry->second.position);}
-        }
-        return value;
-    };
-    // Large-species elimination can reuse a complete cached F without visiting
-    // its descendants. X1 explicitly requests its grandchildren when needed;
-    // raw B and channel-applied F retain separate identities. Small models keep
-    // the historical traversal/cache provenance for the regression cohort.
-    auto value=[&](auto&& self,NodeId id)->void {
-        if(f[id]) return;
-        if(lazy) impl_->evaluation_touched.push_back(id);
-        const auto& node=tree.nodes[id];const auto shape=impl_->plan[id];
-        // A cherry has no eligible internal child, hence no X1 term. Keeping
-        // its F token across eta trials also reuses raw joins of constant
-        // cherries/tips. Preserve historical default-cache accounting.
-        const bool constant_cherry=cache_constant_cherries&&node.children.size()==2&&
-            tree.nodes[node.children[0]].leaf()&&tree.nodes[node.children[1]].leaf();
-        const auto eta_bits=node.leaf()||constant_cherry?std::uint64_t{0}:bits;
-        const auto key=std::make_pair(eta_bits,shape->token);
-        NodeId excluded=tree.root;
-        if(id!=tree.root) {excluded=*node.parent;if(excluded==tree.root) {const auto& c=tree.nodes[tree.root].children;excluded=c[c[0]==id?1:0];}}
-        const auto direction_key=Impl::DirectionKey{eta_bits,id,excluded};
-        const bool directional=impl_->root_reuse&&id!=tree.root;
-        const auto direction=directional?impl_->directions.find(direction_key):impl_->directions.end();
-        const bool direction_missing=direction==impl_->directions.end();
-        const auto found=impl_->compact_cache.find(key);
-        // Prefer the existing canonical cache to preserve its numerical
-        // provenance. Retained directions survive its whole-cache eviction.
-        if(found!=impl_->compact_cache.end()) {
-            impl_->touch_cache(found->second.position);
-            f[id]=found->second.value;++impl_->cache_stats.subtree_hits;timing_count(TimingCounter::dtl_subtree_hits);
+    const InsideCacheLimits default_inside_limits;
+    const bool reuse_parent_projections=release_grandchildren && owner && !owner->roots &&
+        !impl_->root_reuse && impl_->optimized && !impl_->triangular && impl_->reference_ready &&
+        impl_->optimized_recipients==OptimizedRecipients::positive_exceptions &&
+        !MemoryBudget::current() && requested_limits.entries==default_inside_limits.entries &&
+        requested_limits.bytes==default_inside_limits.bytes;
+    auto score_inside=[&]<bool UseProjections>() {
+        std::array<std::vector<double>,6> parent_projections;
+        std::array<std::uint64_t,6> operands{};
+        unsigned operand_count=0,projected=0;
+        auto b=[&](const Impl::Value& u,const Impl::Value& v)->Impl::Value {
+            const auto key=std::make_pair(u->token,v->token);
+            if(eta>0) {const auto found=impl_->compact_raw.find(key);if(found!=impl_->compact_raw.end()) {impl_->touch_cache(found->second.position);++impl_->cache_stats.raw_join_hits;timing_count(TimingCounter::dtl_raw_hits);return found->second.value;}}
+            ++score.bilinear_operations;++impl_->cache_stats.joins;timing_count(TimingCounter::dtl_joins);
+            Inside joined;
+            if constexpr (UseProjections) {
+                const auto select=[&](std::uint64_t token) {
+                    for(unsigned i=0;i<operand_count;++i) if(operands[i]==token) {
+                        const auto bit=1U<<i;
+                        return std::pair{RecipientProjection{&parent_projections[i],(projected&bit)!=0},bit};
+                    }
+                    return std::pair{RecipientProjection{},0U};
+                };
+                const auto [left,left_bit]=select(u->token);
+                const auto [right,right_bit]=select(v->token);
+                joined=join_impl<true>(u->inside,v->inside,false,0,0,left,right);
+                projected|=left_bit|right_bit;
+            } else {
+                joined=join_impl(u->inside,v->inside,impl_->triangular,
+                                 cache_means?u->token:0,cache_means?v->token:0);
+            }
+            auto value=std::make_shared<Impl::CachedInside>(Impl::CachedInside{std::move(joined),impl_->next_token++});
+            if(eta>0) {
+                const auto bytes=Impl::inside_bytes(value->inside)+sizeof(key)+(impl_->use_lru?128:0);impl_->reserve_cache(bytes,inside_limits);
+                if(inside_limits.entries&&bytes<=inside_limits.bytes) {auto entry=impl_->compact_raw.emplace(key,Impl::RawEntry{value,{}}).first;impl_->cache_stats.bytes+=bytes;impl_->remember_cache(true,key,bytes,entry->second.position);}
+            }
+            return value;
+        };
+        // Large-species elimination can reuse a complete cached F without visiting
+        // its descendants. X1 explicitly requests its grandchildren when needed;
+        // raw B and channel-applied F retain separate identities. Small models keep
+        // the historical traversal/cache provenance for the regression cohort.
+        auto value=[&](auto&& self,NodeId id)->void {
+            if(f[id]) return;
+            if(lazy) impl_->evaluation_touched.push_back(id);
+            const auto& node=tree.nodes[id];const auto shape=impl_->plan[id];
+            // A cherry has no eligible internal child, hence no X1 term. Keeping
+            // its F token across eta trials also reuses raw joins of constant
+            // cherries/tips. Preserve historical default-cache accounting.
+            const bool constant_cherry=cache_constant_cherries&&node.children.size()==2&&
+                tree.nodes[node.children[0]].leaf()&&tree.nodes[node.children[1]].leaf();
+            const auto eta_bits=node.leaf()||constant_cherry?std::uint64_t{0}:bits;
+            const auto key=std::make_pair(eta_bits,shape->token);
+            NodeId excluded=tree.root;
+            if(id!=tree.root) {excluded=*node.parent;if(excluded==tree.root) {const auto& c=tree.nodes[tree.root].children;excluded=c[c[0]==id?1:0];}}
+            const auto direction_key=Impl::DirectionKey{eta_bits,id,excluded};
+            const bool directional=impl_->root_reuse&&id!=tree.root;
+            const auto direction=directional?impl_->directions.find(direction_key):impl_->directions.end();
+            const bool direction_missing=direction==impl_->directions.end();
+            const auto found=impl_->compact_cache.find(key);
+            // Prefer the existing canonical cache to preserve its numerical
+            // provenance. Retained directions survive its whole-cache eviction.
+            if(found!=impl_->compact_cache.end()) {
+                impl_->touch_cache(found->second.position);
+                f[id]=found->second.value;++impl_->cache_stats.subtree_hits;timing_count(TimingCounter::dtl_subtree_hits);
+                if(directional&&direction_missing) impl_->store_direction(direction_key,shape,f[id],root_limits);
+                return;
+            }
+            if(direction!=impl_->directions.end()&&direction->second.shape==shape) {
+                f[id]=direction->second.value;++impl_->cache_stats.directional_hits;timing_count(TimingCounter::dtl_directional_hits);return;
+            }
+            if(node.leaf()) f[id]=std::make_shared<Impl::CachedInside>(Impl::CachedInside{leaf(node.label),impl_->next_token++});
+            else {
+                const auto l=node.children[0],r=node.children[1];
+                if(lazy) {
+                    self(self,l);self(self,r);
+                    if(eta>0) for(auto child:node.children) if(!tree.nodes[child].leaf())
+                        for(auto grandchild:tree.nodes[child].children) self(self,grandchild);
+                }
+                if constexpr (UseProjections) {
+                    // All recursive work is complete. Only live F operands of
+                    // this parent can contribute projections to its rotations.
+                    operand_count=0;
+                    projected=0;
+                    for(auto child:node.children) {
+                        operands[operand_count++]=f[child]->token;
+                        for(auto grandchild:tree.nodes[child].children)
+                            operands[operand_count++]=f[grandchild]->token;
+                    }
+                }
+                const unsigned internal=static_cast<unsigned>(!tree.nodes[l].leaf())+static_cast<unsigned>(!tree.nodes[r].leaf());
+                // A binary node has the base term and at most two terms per
+                // internal child. Retain all five owners across cache eviction.
+                std::array<Impl::Value,5> owners;
+                std::array<std::pair<double,const Inside*>,5> terms;
+                std::size_t term_count=0;
+                auto term=[&](double weight,Impl::Value value) {
+                    terms[term_count]={weight,&value->inside};owners[term_count++]=std::move(value);
+                };
+                term(internal?1-eta:1,b(f[l],f[r]));
+                if(eta>0) for(unsigned side=0;side<2;++side) {
+                    const auto child=node.children[side],c=node.children[1-side];
+                    if(tree.nodes[child].leaf()) continue;
+                    const auto a=tree.nodes[child].children[0],d=tree.nodes[child].children[1];
+                    term(eta/(2*(1+static_cast<unsigned>(!tree.nodes[d].leaf()))),b(b(f[a],f[c]),f[d]));
+                    term(eta/(2*(1+static_cast<unsigned>(!tree.nodes[a].leaf()))),b(b(f[d],f[c]),f[a]));
+                }
+                f[id]=std::make_shared<Impl::CachedInside>(Impl::CachedInside{add_term_views(std::span(terms).first(term_count)),impl_->next_token++});
+                // With no virtual joins, this parent was the final consumer of
+                // both memo slots. The LRU keeps its own owners under its budget.
+                if(release_children) {f[l].reset();f[r].reset();}
+                // X1 last reads these memo slots in the completed rotations.
+                // Immediate children stay live for their parent's rotations.
+                if(release_grandchildren)
+                    for(auto child:node.children)
+                        for(auto grandchild:tree.nodes[child].children) f[grandchild].reset();
+            }
+            if(impl_->retain_large_clades) {
+                // Preserve checkpoints at alternate shallow heights and retain
+                // all deep clades whose descendants would be costly to rebuild.
+                const auto height=Impl::bounded_height(*shape,8);
+                if(height<2 || height%2) return;
+            }
+            // Charge the legacy canonical key's byte length to keep numerical
+            // eviction cadence and cached operand provenance exactly comparable.
+            const auto bytes=Impl::inside_bytes(f[id]->inside)+shape->text_bytes+(node.leaf()?0:constant_cherry?2:eta_text_bytes)+(impl_->use_lru?128:0);
+            impl_->reserve_cache(bytes,inside_limits);
+            if(inside_limits.entries&&bytes<=inside_limits.bytes) {auto entry=impl_->compact_cache.emplace(key,Impl::CompactEntry{shape,f[id],{}}).first;impl_->cache_stats.bytes+=bytes;impl_->remember_cache(false,key,bytes,entry->second.position);}
             if(directional&&direction_missing) impl_->store_direction(direction_key,shape,f[id],root_limits);
-            return;
-        }
-        if(direction!=impl_->directions.end()&&direction->second.shape==shape) {
-            f[id]=direction->second.value;++impl_->cache_stats.directional_hits;timing_count(TimingCounter::dtl_directional_hits);return;
-        }
-        if(node.leaf()) f[id]=std::make_shared<Impl::CachedInside>(Impl::CachedInside{leaf(node.label),impl_->next_token++});
-        else {
-            const auto l=node.children[0],r=node.children[1];
-            if(lazy) {
-                self(self,l);self(self,r);
-                if(eta>0) for(auto child:node.children) if(!tree.nodes[child].leaf())
-                    for(auto grandchild:tree.nodes[child].children) self(self,grandchild);
-            }
-            const unsigned internal=static_cast<unsigned>(!tree.nodes[l].leaf())+static_cast<unsigned>(!tree.nodes[r].leaf());
-            // A binary node has the base term and at most two terms per
-            // internal child. Retain all five owners across cache eviction.
-            std::array<Impl::Value,5> owners;
-            std::array<std::pair<double,const Inside*>,5> terms;
-            std::size_t term_count=0;
-            auto term=[&](double weight,Impl::Value value) {
-                terms[term_count]={weight,&value->inside};owners[term_count++]=std::move(value);
-            };
-            term(internal?1-eta:1,b(f[l],f[r]));
-            if(eta>0) for(unsigned side=0;side<2;++side) {
-                const auto child=node.children[side],c=node.children[1-side];
-                if(tree.nodes[child].leaf()) continue;
-                const auto a=tree.nodes[child].children[0],d=tree.nodes[child].children[1];
-                term(eta/(2*(1+static_cast<unsigned>(!tree.nodes[d].leaf()))),b(b(f[a],f[c]),f[d]));
-                term(eta/(2*(1+static_cast<unsigned>(!tree.nodes[a].leaf()))),b(b(f[d],f[c]),f[a]));
-            }
-            f[id]=std::make_shared<Impl::CachedInside>(Impl::CachedInside{add_term_views(std::span(terms).first(term_count)),impl_->next_token++});
-            // With no virtual joins, this parent was the final consumer of
-            // both memo slots. The LRU keeps its own owners under its budget.
-            if(release_children) {f[l].reset();f[r].reset();}
-            // X1 last reads these memo slots in the completed rotations.
-            // Immediate children stay live for their parent's rotations.
-            if(release_grandchildren)
-                for(auto child:node.children)
-                    for(auto grandchild:tree.nodes[child].children) f[grandchild].reset();
-        }
-        if(impl_->retain_large_clades) {
-            // Preserve checkpoints at alternate shallow heights and retain
-            // all deep clades whose descendants would be costly to rebuild.
-            const auto height=Impl::bounded_height(*shape,8);
-            if(height<2 || height%2) return;
-        }
-        // Charge the legacy canonical key's byte length to keep numerical
-        // eviction cadence and cached operand provenance exactly comparable.
-        const auto bytes=Impl::inside_bytes(f[id]->inside)+shape->text_bytes+(node.leaf()?0:constant_cherry?2:eta_text_bytes)+(impl_->use_lru?128:0);
-        impl_->reserve_cache(bytes,inside_limits);
-        if(inside_limits.entries&&bytes<=inside_limits.bytes) {auto entry=impl_->compact_cache.emplace(key,Impl::CompactEntry{shape,f[id],{}}).first;impl_->cache_stats.bytes+=bytes;impl_->remember_cache(false,key,bytes,entry->second.position);}
-        if(directional&&direction_missing) impl_->store_direction(direction_key,shape,f[id],root_limits);
+        };
+        if(lazy) value(value,tree.root);else for(auto id:impl_->plan_order) value(value,id);
     };
-    if(lazy) value(value,tree.root);else for(auto id:impl_->plan_order) value(value,id);
+    if(reuse_parent_projections) score_inside.template operator()<true>();
+    else score_inside.template operator()<false>();
     // Replacing more than the entire clade cache on one proposal is a
     // measured loss of locality. Other cursors retain their normal admission.
     if(large_proposal && impl_->cache_stats.lru_evictions-previous_evictions>impl_->compact_cache.size())
