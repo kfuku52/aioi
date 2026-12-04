@@ -1,3 +1,7 @@
+## December 5 — Fixed-branch LG site bands up to 512 patterns
+
+The x86 nonshared LG+R4 fitter can divide even 256–512-pattern alignments into equal bands under the existing ownership and resource gates. On 10,000 Kew protein sequences with 472 distinct patterns, a same-core 100-evaluation pair gave 186.92 → 107.62 seconds wall with identical scientific output and independent likelihood. CPU rose 2.08% and peak RSS rose 5.98 MiB, with higher other-core activity in the candidate window. Direct exact controls include the 235-pattern half-band case and second-handle allocation failure. Both native CTest arms, all 111 Release/reference tests and 560 fresh standing fits passed. [Measurements and reproduction](validation/lg-larger-fixed-fit-site-bands-20261205.md)
+
 ## December 5 — Independent BEAGLE site bands in fixed-branch LG fits
 
 Eligible x86 LG+R4 fits with 256 patterns can score two contiguous site bands in private BEAGLE workspaces and preserve the original ordered weighted root sum. Both eight-core run orders on 10,000 Sim A protein copies returned identical models and verified results at 100 evaluations. Whole elapsed fell 47.82–48.80%, process CPU rose 2.01–2.62%, and peak RSS rose about 6 MiB. The Linux owner-side cleanup controls, 111 Release/reference CTests and 560 fresh standing fits passed. [Measurements and reproduction](validation/lg-fixed-fit-site-bands-20261205.md)

@@ -2870,12 +2870,18 @@ bool recoverable_beagle_band_failure(std::exception_ptr failure) {
 }
 
 struct SequenceLikelihood::FixedModelFit::BeagleBands {
-    static constexpr std::size_t width = 128;
+    static constexpr std::size_t minimum_patterns = 256, maximum_patterns = 512;
+    const std::size_t width;
     std::array<std::unique_ptr<SequenceLikelihood>, 2> lanes;
-    std::array<std::array<double, width>, 2> sites;
+    std::array<std::array<double, maximum_patterns / 2>, 2> sites;
+
+    static bool supports_pattern_count(std::size_t count) {
+        return count >= minimum_patterns && count <= maximum_patterns && count % 2 == 0;
+    }
 
     static bool worth_splitting(const Impl& kernel) {
         const auto& masks = kernel.patterns.masks;
+        const auto width = masks.size() / 2;
         std::size_t compact_gain = 0;
         for (std::size_t tip = 0; tip < kernel.patterns.taxa.size(); ++tip) {
             const auto one_hot = [tip](const auto& column) {
@@ -2892,7 +2898,7 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
         return bytes_saved >= 2 * extra_matrix_bytes;
     }
 
-    explicit BeagleBands(SequenceLikelihood& owner) {
+    explicit BeagleBands(SequenceLikelihood& owner) : width(owner.impl_->patterns.masks.size() / 2) {
         const auto& kernel = *owner.impl_;
         owner.release_workspace();
         for (std::size_t lane = 0; lane < lanes.size(); ++lane) {
@@ -2959,7 +2965,7 @@ SequenceLikelihood::FixedModelFit::FixedModelFit(SequenceLikelihood& owner, cons
         kernel.model_fit_workers>1 && tree.nodes.size()>=2047 && !tree.unrooted;
 #if AIOI_ENABLE_COMPACT_TIPS && defined(AIOI_NATIVE_AVX20_ENABLED) && AIOI_NATIVE_AVX20_ENABLED
     try_beagle_bands_ = beagle_matrix_fit_ && !kernel.share_requested && kernel.model_fit_workers == 8 &&
-        kernel.taxa.size() >= 8192 && kernel.patterns.masks.size() == 2 * BeagleBands::width &&
+        kernel.taxa.size() >= 8192 && BeagleBands::supports_pattern_count(kernel.patterns.masks.size()) &&
         native_avx20_available() && parallel_matrix_environment();
 #endif
     use_classes_ = compact_model_fit_supported && eligible_backend && !kernel.block_patterns && !MemoryBudget::current() && !tree.unrooted &&
