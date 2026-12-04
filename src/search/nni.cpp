@@ -589,7 +589,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         const auto* dtl=dynamic_cast<const UndatedDtl*>(model.reconciliation);
         if(!dtl) return std::nullopt;
         TimingScope timing(TimingPhase::root_scoring);
-        return dtl->search_root_likelihoods(roots);
+        return dtl->search_root_likelihoods(roots,options.spr_scoring_workers);
     };
     auto table_root_score=[&](const std::optional<std::vector<double>>& table,std::size_t& index,
                               double cutoff,JointScore& score) {

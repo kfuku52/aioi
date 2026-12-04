@@ -1497,12 +1497,17 @@ std::optional<std::vector<double>> UndatedDtl::independent_root_likelihoods(
     return directional_root_likelihoods(roots,max_workspace_bytes,false);
 }
 std::optional<std::vector<double>> UndatedDtl::search_root_likelihoods(const RootCandidates& roots) const {
+    return search_root_likelihoods(roots,1);
+}
+std::optional<std::vector<double>> UndatedDtl::search_root_likelihoods(const RootCandidates& roots,unsigned workers) const {
     const auto& p=*impl_;
     if(!p.optimized || !p.reuse_inside || p.n<511 || p.triangular ||
        p.optimized_solve!=OptimizedSolve::tree_elimination || MemoryBudget::current()) return std::nullopt;
     try {
-        return directional_root_likelihoods(roots,1024ULL*1024*1024,true);
+        return directional_root_likelihoods(roots,1024ULL*1024*1024,true,workers);
     } catch(const std::bad_alloc&) {
+        return std::nullopt;
+    } catch(const std::system_error&) {
         return std::nullopt;
     } catch(const Error& error) {
         if(error.code()!=ExitCode::numerical) throw;
@@ -1510,7 +1515,7 @@ std::optional<std::vector<double>> UndatedDtl::search_root_likelihoods(const Roo
     }
 }
 std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
-        const RootCandidates& roots,std::size_t max_workspace_bytes,bool search) const {
+        const RootCandidates& roots,std::size_t max_workspace_bytes,bool search,unsigned workers) const {
     const auto& p=*impl_;
     const auto count=roots.size();
     if(!count) return std::nullopt;
@@ -1594,9 +1599,17 @@ std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
     }
     const double correction=p.ascertainment?-std::log(p.z):0.;
     std::vector<double> likelihoods;
+    std::vector<std::size_t> ready_roots;
+    std::vector<std::unique_ptr<UndatedDtl>> lanes;
     if(search) {
         likelihoods.resize(edge_count);
         for(auto& message:messages) message.remaining=message.consumer_count+1;
+        if(edge_count>=8191) {
+            for(unsigned lane=1;lane<std::min(workers,4u);++lane) {
+                if(detail::CpuBudget::expired()) return std::nullopt;
+                lanes.push_back(with_parameters(p.parameters));
+            }
+        }
     }
     auto release=[&](std::size_t id) {
         auto& input=messages[id];
@@ -1612,17 +1625,9 @@ std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
             if(--messages[target].pending==0) ready.push_back(target);
         }
         if(!search || !messages[id^1].published) return;
-        // The other direction was already available. Score this root now
-        // and free each direction after its final downstream consumer.
-        const auto edge=id/2;
-        auto root=join_impl(*messages[2*edge].value,*messages[2*edge+1].value,false);
-        if(root.log_scale==negative_infinity)
-            std::fill(root.values.begin(),root.values.end(),0.);
-        likelihoods[edge]=log_probability(root)+correction;
-        ++p.cache_stats.joins;
-        timing_count(TimingCounter::dtl_joins);
-        release(id);
-        release(id^1);
+        // Retain each direction until this root and all dependent directions
+        // have consumed it.
+        ready_roots.push_back(id/2);
     };
     const auto leaves=ready.size();
     for(std::size_t i=0;i<leaves;++i) publish(ready[i]);
@@ -1632,27 +1637,59 @@ std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
         if (budget) budget->check();
         std::vector<Inside> values;
         if(search) {
-            values.reserve(operands.size());
-            for(const auto& [left,right]:operands) values.push_back(join_impl(*left,*right,false));
+            values.resize(operands.size());
+            const unsigned active=operands.size()<8?1:static_cast<unsigned>(lanes.size()+1);
+            auto run=[&](unsigned lane) {
+                const auto& model=lane?*lanes[lane-1]:*this;
+                for(std::size_t i=lane;i<operands.size();i+=active)
+                    values[i]=model.join_impl(*operands[i].first,*operands[i].second,false);
+            };
+            auto* session=TimingSession::current();
+            std::array<std::future<TimingSession::WorkerMetrics>,3> pending;
+            for(unsigned lane=1;lane<active;++lane)
+                pending[lane-1]=std::async(std::launch::async,[&,lane] {
+                    TimingSession local(session!=nullptr);
+                    run(lane);
+                    return local.worker_metrics();
+                });
+            run(0);
+            for(unsigned lane=1;lane<active;++lane) {
+                const auto metrics=pending[lane-1].get();
+                if(session) session->merge_worker(metrics,active);
+            }
         } else values=join_batched(operands);
         p.cache_stats.joins+=values.size();
         timing_count(TimingCounter::dtl_joins,values.size());
         return values;
     };
-    for(std::size_t first=leaves;first<ready.size();) {
+    for(std::size_t first=leaves;first<ready.size() || !ready_roots.empty();) {
         if(search && detail::CpuBudget::expired()) return std::nullopt;
-        const auto end=std::min(first+block,ready.size());
+        const auto root_count=std::min(block,ready_roots.size());
+        const auto end=std::min(first+block-root_count,ready.size());
         operands.clear();
+        for(std::size_t i=0;i<root_count;++i) {
+            const auto edge=ready_roots[i];
+            operands.emplace_back(messages[2*edge].value,messages[2*edge+1].value);
+        }
         for(std::size_t i=first;i<end;++i) {
             const auto& inputs=messages[ready[i]].inputs;
             operands.emplace_back(messages[inputs[0]].value,messages[inputs[1]].value);
         }
         auto joined=join_operands();
+        for(std::size_t i=0;i<root_count;++i) {
+            const auto edge=ready_roots[i];
+            if(joined[i].log_scale==negative_infinity)
+                std::fill(joined[i].values.begin(),joined[i].values.end(),0.);
+            likelihoods[edge]=log_probability(joined[i])+correction;
+            release(2*edge);
+            release(2*edge+1);
+        }
+        ready_roots.erase(ready_roots.begin(),ready_roots.begin()+static_cast<std::ptrdiff_t>(root_count));
         for(std::size_t i=first;i<end;++i) {
             const auto id=ready[i];
             auto& message=messages[id];
             if(search) for(auto input:message.inputs) release(input);
-            message.owned=std::move(joined[i-first]);
+            message.owned=std::move(joined[root_count+i-first]);
             // At eta zero, the independent mixture preserves a finite unit
             // conditional and zeros the inside vector for an impossible clade.
             if(message.owned.log_scale==negative_infinity)

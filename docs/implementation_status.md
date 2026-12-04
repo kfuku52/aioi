@@ -1,3 +1,7 @@
+## December 4 — Parallel scoring in large DNA DTL root scans
+
+Large GTR+R4 DTL root scans compute ready directional and root joins with private worker backends. The 10,000-copy simulation reproduced all six fixed-work endpoints and traces. Relative paired elapsed time fell 10.2% for the process and 54.5% for root scoring at the medians. The Release build passed 111 reference-enabled tests and all 560 fresh standing fits. [Large FreeRate validation](validation/batched-dtl-roots-20261204.md)
+
 ## December 4 — 0.1.47-dev performance delivery
 
 The delivery procedure passed 87 native Release tests, 111 reference-enabled tests, the installed version contract and 87 sanitizer tests. All 21 original-specification hashes matched. The 560 fresh standing fits reproduced the previous scientific records and independent RF values. The release source contains the prior unpublished FreeRate, DTL and DTLX optimizations plus synchronized version strings. [Delivery evidence](validation/performance-delivery-047-20261204.json)

@@ -43,10 +43,23 @@ void check_search_root_table() {
     }
     expect(index==table->size(),"Search root table did not cover the traversal");
 }
-
+void check_batched_search_root_table() {
+    constexpr unsigned tips=4097;
+    const auto species=aioi::parse_newick(balanced(0,256)+";",true);
+    const auto gene=aioi::parse_newick(balanced(0,tips)+";",false);
+    std::map<std::string,std::string> mapping;
+    for(unsigned i=0;i<tips;++i) mapping["g"+std::to_string(i)]="g"+std::to_string(i%256);
+    aioi::UndatedDtl backend(species,quality(species,.9),mapping,{.4,.001,.2});
+    const aioi::RootCandidates roots(gene);
+    const auto serial=backend.search_root_likelihoods(roots,1);
+    expect(serial && serial->size()==2*tips-3,"Serial root table is incomplete");
+    const auto parallel=backend.search_root_likelihoods(roots,4);
+    expect(parallel==serial,"Batched search root table changed scores or their order");
+}
 }
 int main() {try {
     check_search_root_table();
+    check_batched_search_root_table();
     auto species=aioi::parse_newick("((A,B),(C,D));",true);
     const std::map<std::string,std::string> mapping{{"a","A"},{"b","B"},{"c","C"},{"d","D"},{"e","A"},{"f","B"},{"alias","A"}};
     const auto initial=aioi::parse_newick("(((a,b),c),(d,(e,f)));",false);

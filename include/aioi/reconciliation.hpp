@@ -98,6 +98,7 @@ public:
     // Fixed-rate eta-zero search scores in native root-candidate order.
     // An empty result leaves the ordinary cursor available to the search.
     std::optional<std::vector<double>> search_root_likelihoods(const RootCandidates&) const;
+    std::optional<std::vector<double>> search_root_likelihoods(const RootCandidates&,unsigned workers) const;
     std::unique_ptr<UndatedDtl> root_eta_worker() const;
     double log_probability(const Inside&) const;
     ReconciliationScore evaluate(const Tree&, double eta=0) const override;
@@ -137,7 +138,7 @@ private:
     ReconciliationScore evaluate_optimized(const Tree&,double,const CandidateTreeView*) const;
     ReconciliationScore evaluate_batched(const Tree&,double) const;
     std::optional<std::vector<double>> directional_root_likelihoods(
-        const RootCandidates&,std::size_t max_workspace_bytes,bool search) const;
+        const RootCandidates&,std::size_t max_workspace_bytes,bool search,unsigned workers=1) const;
     Inside join_impl(const Inside&,const Inside&,bool skip_recipient_means,
                      std::uint64_t left_token=0,std::uint64_t right_token=0) const;
     std::vector<Inside> join_batched(const std::vector<std::pair<const Inside*,const Inside*>>&) const;

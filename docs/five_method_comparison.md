@@ -1,3 +1,17 @@
+## December 4 — Parallel scoring in large DNA DTL root scans
+
+All 560 fresh fits completed on December 4 JST, covering 112 inputs from 20 families under the same one-worker, 60-second ceiling. The five methods reproduced all previous scientific records. The independent audit checked all inventories and 1,120 RF values. Failed, partial, timeout, unavailable and missing counts were zero.
+
+| Method | Successful / planned | Normalized unrooted RF | Family-mean wall s | Reused runs |
+| --- | ---: | ---: | ---: | ---: |
+| GeneRax DL | 112/112 | 0.1300 | 0.1751 | 0 |
+| GeneRax DTL | 112/112 | 0.0981 | 0.1821 | 0 |
+| Aioi DL | 112/112 | 0.1336 | 0.2546 | 0 |
+| Aioi DTL | 112/112 | 0.1046 | 0.2369 | 0 |
+| Aioi DTLX | 112/112 | 0.0866 | 0.5945 | 0 |
+
+[Large FreeRate validation](validation/batched-dtl-roots-20261204.md)
+
 ## December 4 — 0.1.47-dev performance delivery
 
 All 560 fresh fits completed on December 4 JST, with 112 inputs from 20 families. Both GeneRax and all three Aioi methods ran with one worker and a 60-second ceiling. The exact-build comparison reproduced all prior scientific records, and the independent audit checked all 560 inventories and 1,120 RF values. No measurements were reused. Failed, partial, timeout, unavailable and missing counts were zero.
