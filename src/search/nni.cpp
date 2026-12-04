@@ -578,17 +578,27 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
     };
     const bool parallel_root_eta=model.profile_root_eta && fit_free_rate &&
         seq.current_substitution().states==4 && seq.current_substitution().rates.size()==4;
-    auto root_table=[&](const RootCandidates& roots) -> std::optional<std::vector<double>> {
+    auto root_table=[&](const RootCandidates& roots,bool capped_refinement=false) -> std::optional<std::vector<double>> {
         if(!model.reconciliation || model.eta!=0 || model.profile_root_eta || options.mad_rooting ||
            !fit_free_rate || seq.current_substitution().states!=4 ||
            seq.compressed_patterns().taxa.size()<4096 ||
            options.root_cache.bytes!=RootCacheLimits{}.bytes ||
            options.root_cache.entries!=RootCacheLimits{}.entries) return std::nullopt;
         const auto count=roots.size();
-        if(!count || options.max_evaluations-result.evaluations<*count) return std::nullopt;
+        if(!count) return std::nullopt;
+        const auto remaining=options.max_evaluations-result.evaluations;
+        std::optional<std::size_t> prefix;
+        if(remaining<*count) {
+            // Both directions of every selected root can depend on distant
+            // clades. Keep short tails on the warm ordinary cursor.
+            if(!capped_refinement || !options.batch_capped_dtl_root_prefix || options.spr_scoring_workers<4 ||
+               remaining<8192 || remaining<(*count+1)/2) return std::nullopt;
+            prefix=remaining;
+        }
         const auto* dtl=dynamic_cast<const UndatedDtl*>(model.reconciliation);
         if(!dtl) return std::nullopt;
         TimingScope timing(TimingPhase::root_scoring);
+        if(prefix) return dtl->search_root_likelihoods(roots,options.spr_scoring_workers,prefix);
         return dtl->search_root_likelihoods(roots,options.spr_scoring_workers);
     };
     auto table_root_score=[&](const std::optional<std::vector<double>>& table,std::size_t& index,
@@ -1156,7 +1166,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                     RootInsideReuse reuse(model.reconciliation,refined_tree);
                     const auto weights=root_weights(refined_tree);
                     RootCandidates roots(refined_tree);
-                    const auto table=root_table(roots);
+                    const auto table=root_table(roots,true);
                     if(stop_cpu()) {retain(candidate);commit();return result;}
                     std::size_t root_index=0;
                     ProgressWork work("root_edge",ProgressWork::enabled()?roots.size():std::nullopt);

@@ -35,7 +35,8 @@ constexpr std::array counter_names{
     "reference_lu_batches","reference_lu_batched_rhs","reference_lu_max_batch_width",
     "dtl_directional_hits","dtl_directional_evictions","dtl_recipient_positive_calls","dtl_recipient_positive_rows","dtl_tree_solves","dtl_tree_fallbacks","dtl_tree_certificates","dtl_recipient_paired_calls",
     "sequence_checked_rows","sequence_branch_rows","sequence_branch_scopes","sequence_candidate_rows",
-    "mad_brent_interior_trials","mad_newton_iterations","mad_newton_coordinates","dtl_graft_cuts","dtl_graft_scores"};
+    "mad_brent_interior_trials","mad_newton_iterations","mad_newton_coordinates","dtl_graft_cuts","dtl_graft_scores",
+    "dtl_capped_root_scores","dtl_capped_root_directions"};
 static_assert(phase_names.size()==static_cast<std::size_t>(TimingPhase::count));
 static_assert(counter_names.size()==static_cast<std::size_t>(TimingCounter::count));
 }

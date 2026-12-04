@@ -562,6 +562,8 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
     const auto search_cap=options.search.max_evaluations-guide_evaluations;
     auto effective_search=options.search;effective_search.max_evaluations=search_cap;
     effective_search.spr_scoring_workers=options.threads;
+    effective_search.batch_capped_dtl_root_prefix=report.reconciliation=="DTL" &&
+        !options.automatic_evaluations && !options.max_cpu_seconds && !options.max_wall_seconds;
     effective_search.mad_branch_newton=mad_branch_search&&constant_undated&&!options.mad_branch_brent;
     struct SequenceSeed {
         Tree tree;
