@@ -1304,6 +1304,26 @@ struct SequenceLikelihood::Impl {
             if(!node_tokens[id]||dependencies[id]!=key) {dependencies[id]=key;node_tokens[id]=fresh_token();}
         }
     }
+    bool long_branch_rows_fit(const Tree& tree,std::span<const NodeId> order) const {
+        const auto* cherries=cherry_storage();
+        std::size_t observation_reads=0,cherry_touches=0;
+        for(auto id:order) {
+            if(native_keys[id]==node_tokens[id]) continue;
+            const auto& children=tree.nodes[id].children;
+            if(children.empty()) continue;
+            // Count possible packed outputs even if the stored row needs
+            // expansion, and count detached inputs even when already dense.
+            if(cherries && cherries->cherry_rows[id].detached && is_cherry(tree,id))
+                ++cherry_touches;
+            for(auto child:children) {
+                observation_reads+=compact_tip(child);
+                if(cherries && cherries->cherry_rows[child].detached) ++cherry_touches;
+            }
+            // One slot may still be reserved by a preceding serial read.
+            if(observation_reads>=observation_slots || cherry_touches>=cherry_slots) return false;
+        }
+        return true;
+    }
     // Zero-rate categories have identity transitions, with unchanged positive
     // state products, normalization and log-scale addition order.
     void prepare_native(const Tree& tree,const std::span<const NodeId>* candidate_order=nullptr,
@@ -1456,7 +1476,11 @@ struct SequenceLikelihood::Impl {
         // path this short cannot occupy all 64 compact observation slots.
         const unsigned workers=native_fixed_rows && frontier && !candidate_order && shared_root &&
             substitution.free_rate && cats==4 && (substitution.states==4||substitution.states==20) &&
-            sites>=128 && !MemoryBudget::current() && order.size()>=5 && order.size()<=maximum_branch_rows ?
+            sites>=128 && !MemoryBudget::current() && order.size()>=5 &&
+            (order.size()<=maximum_branch_rows ||
+             (substitution.states==20 && !profile_edge && !block_patterns && bounded_observations && model_fit_workers>1 &&
+              taxa.size()>=4096 && sites<=512 && eligible_cherry_model(substitution) &&
+              long_branch_rows_fit(tree,order))) ?
             std::min<unsigned>(model_fit_workers,static_cast<unsigned>(sites/64)) : 1;
         bool parallel=workers>1;
         std::uint64_t pinned=0;
