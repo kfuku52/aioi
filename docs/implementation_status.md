@@ -1,3 +1,7 @@
+## December 5 — Ordered AVX categories in LG branch trials
+
+Native x86 LG FreeRate branch profiles can evaluate four categories in AVX lanes while keeping the state sums and scalar reductions in their existing order. On a matched first-round Kew protein pair with 1,181,013 search evaluations, the likelihood and derivative trial phases fell from 33.15 to 18.59 seconds. Whole CPU fell 0.83%, peak RSS rose 1.63 MiB, and observed elapsed fell 5.62% with lower other-core activity in the candidate arm. Both builds returned identical results. The integrated live-profile guard preserved the trajectory in both short run orders, and x86, SIMD-off, 111 Release/reference tests and 560 fresh standing fits passed. [Measurements and reproduction](validation/lg-branch-category-packets-20261205.md)
+
 ## December 5 — Parallel verification on long DNA branch paths
 
 Native x86 GTR+R4 branch verification can dispatch long certified paths with up to 1 MiB of additional representative scratch and fewer than 64 compact-observation accesses. Two opposite-order eight-core Kew DNA pairs completed the first topology round at 1,318,709 evaluations and 56,938 branch verifications with identical scientific outputs. Whole elapsed fell by 28.27–33.48% and verification by 56.65–57.81%. Process CPU rose by 5.65–5.66%, and all four peaks were within 4 MiB. Latest-source native short and boundary comparisons, 111 Release/reference CTests and 560 fresh standing fits passed. [Measurements and reproduction](validation/dna-long-path-branch-workers-20261205.md)

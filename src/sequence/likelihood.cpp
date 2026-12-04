@@ -2784,10 +2784,16 @@ void SequenceLikelihood::prepare_edge_likelihood(const Tree& tree,NodeId edge,Ed
     impl_->candidate_owner.reset();
     profile.zero_rate_slots.clear();
     profile.zero_rate_probabilities.clear();
+    profile.lg_branch_category_packets=false;
     TimingScope timing(TimingPhase::edge_prepare);
     if(edge==tree.root||tree.unrooted) invalid("An edge likelihood requires a non-root edge of a rooted tree");
     Impl::FailureGuard recovery{*impl_};
     const auto& s=impl_->substitution;const auto& patterns=impl_->patterns;
+#if defined(AIOI_NATIVE_AVX20_ENABLED) && AIOI_NATIVE_AVX20_ENABLED
+    profile.lg_branch_category_packets=impl_->branch_tree==&tree && impl_->shared_root &&
+        !impl_->block_patterns && !MemoryBudget::current() && patterns.weights.size()>=128 &&
+        Impl::eligible_cherry_model(s) && native_avx20_available();
+#endif
     if(impl_->block_patterns) {
         const auto cats=s.rates.size(),states=s.states,count=patterns.masks.size();
         profile.substitution=s;profile.pattern_weights=patterns.weights;
@@ -3062,6 +3068,82 @@ bool edge_pattern_packets(const EdgeLikelihood& edge, double length,
 }
 }
 #endif
+#if defined(AIOI_NATIVE_AVX20_ENABLED) && AIOI_NATIVE_AVX20_ENABLED
+namespace {
+bool lg_edge_category_packet_shape(const EdgeLikelihood& edge) {
+    const auto& model=edge.substitution;
+    return model.states==20 && model.rates.size()==4 && model.weights.size()==4 &&
+        model.eigenvalues.size()==20 && edge.pattern_weights.size()<=edge.coefficients.size()/80 &&
+        native_avx20_available();
+}
+template<bool Derivatives>
+__attribute__((target("avx")))
+bool lg_edge_category_packets(const EdgeLikelihood& edge,double length,std::array<double,3>& result) {
+    const auto& model=edge.substitution;
+    const auto sites=edge.pattern_weights.size();
+    if(edge.mixture_centers.size()!=sites || edge.category_scales.size()!=4*sites) return false;
+    __m256d decay[20],slope[20];
+    alignas(32) std::array<double,4> decays,slopes;
+    for(unsigned cat=0;cat<4;++cat)
+        if(!(model.rates[cat]*length>short_transition_distance) || !(model.weights[cat]>0)) return false;
+    for(unsigned state=0;state<20;++state) {
+        for(unsigned cat=0;cat<4;++cat) {
+            decays[cat]=edge_decay(model.eigenvalues[state],length,model.rates[cat]);
+            if constexpr(Derivatives) slopes[cat]=model.eigenvalues[state]*model.rates[cat];
+        }
+        decay[state]=_mm256_load_pd(decays.data());
+        if constexpr(Derivatives) slope[state]=_mm256_load_pd(slopes.data());
+    }
+    for(std::size_t site=0;site<sites;++site) {
+        const auto* coefficients=edge.coefficients.data()+site*80;
+        auto probability=_mm256_setzero_pd(),first=probability,second=probability;
+        for(unsigned block=0;block<20;block+=4) {
+            const auto a=_mm256_loadu_pd(coefficients+block);
+            const auto b=_mm256_loadu_pd(coefficients+20+block);
+            const auto c=_mm256_loadu_pd(coefficients+40+block);
+            const auto d=_mm256_loadu_pd(coefficients+60+block);
+            const auto ab0=_mm256_unpacklo_pd(a,b),ab1=_mm256_unpackhi_pd(a,b);
+            const auto cd0=_mm256_unpacklo_pd(c,d),cd1=_mm256_unpackhi_pd(c,d);
+            const __m256d rows[4]{
+                _mm256_permute2f128_pd(ab0,cd0,0x20),_mm256_permute2f128_pd(ab1,cd1,0x20),
+                _mm256_permute2f128_pd(ab0,cd0,0x31),_mm256_permute2f128_pd(ab1,cd1,0x31)
+            };
+            for(unsigned offset=0;offset<4;++offset) {
+                const auto state=block+offset;
+                const auto value=_mm256_mul_pd(rows[offset],decay[state]);
+                probability=_mm256_add_pd(probability,value);
+                if constexpr(Derivatives) {
+                    const auto weighted=_mm256_mul_pd(value,slope[state]);
+                    first=_mm256_add_pd(first,weighted);
+                    second=_mm256_add_pd(second,_mm256_mul_pd(weighted,slope[state]));
+                }
+            }
+        }
+        alignas(32) std::array<double,4> p,a,b;
+        _mm256_store_pd(p.data(),probability);
+        if constexpr(Derivatives) {_mm256_store_pd(a.data(),first);_mm256_store_pd(b.data(),second);}
+        // Site and category sums keep their scalar order. Restart the trial
+        // in the original path if a category needs positive products.
+        double total=0,d1=0,d2=0;
+        for(unsigned cat=0;cat<4;++cat) {
+            if(!(p[cat]>=1e-9)) return false;
+            const double weight=edge.category_scales[site*4+cat];
+            total+=weight*p[cat];
+            if constexpr(Derivatives) {d1+=weight*a[cat];d2+=weight*b[cat];}
+        }
+        const auto center=edge.mixture_centers[site];
+        if(!(total>1e-200) || !std::isfinite(center)) return false;
+        result[0]+=edge.pattern_weights[site]*(std::log(total)+center);
+        if constexpr(Derivatives) {
+            const auto first_derivative=d1/total;
+            result[1]+=edge.pattern_weights[site]*first_derivative;
+            result[2]+=edge.pattern_weights[site]*(d2/total-first_derivative*first_derivative);
+        }
+    }
+    return true;
+}
+}
+#endif
 double EdgeLikelihood::evaluate(double length) const {
     MemoryBudget::poll();
     TimingScope timing(TimingPhase::edge_evaluate);
@@ -3069,6 +3151,12 @@ double EdgeLikelihood::evaluate(double length) const {
 #if AIOI_APPLE_ARM64_CLANG21_RELEASE || AIOI_NATIVE_AVX20_ENABLED
     std::array<double,3> packet{};
     if(edge_pattern_packets<false>(*this,length,packet)) return packet[0];
+#endif
+#if defined(AIOI_NATIVE_AVX20_ENABLED) && AIOI_NATIVE_AVX20_ENABLED
+    if(lg_branch_category_packets && lg_edge_category_packet_shape(*this)) {
+        std::array<double,3> category_packet{};
+        if(lg_edge_category_packets<false>(*this,length,category_packet)) return category_packet[0];
+    }
 #endif
     const auto& s=substitution;const auto n=s.states;const auto categories=s.rates.size();std::vector<double> decay(categories*n);
     for(std::size_t cat=0;cat<categories;++cat) for(unsigned k=0;k<n;++k) decay[cat*n+k]=edge_decay(s.eigenvalues[k],length,s.rates[cat]);
@@ -3127,6 +3215,12 @@ std::array<double,3> EdgeLikelihood::derivatives(double length) const {
 #if AIOI_APPLE_ARM64_CLANG21_RELEASE || AIOI_NATIVE_AVX20_ENABLED
     std::array<double,3> packet{};
     if(edge_pattern_packets<true>(*this,length,packet)) return packet;
+#endif
+#if defined(AIOI_NATIVE_AVX20_ENABLED) && AIOI_NATIVE_AVX20_ENABLED
+    if(lg_branch_category_packets && lg_edge_category_packet_shape(*this)) {
+        std::array<double,3> category_packet{};
+        if(lg_edge_category_packets<true>(*this,length,category_packet)) return category_packet;
+    }
 #endif
     const auto& s=substitution;const auto n=s.states;const auto cats=s.rates.size();std::vector<double> decay(cats*n);
     for(std::size_t cat=0;cat<cats;++cat) for(unsigned k=0;k<n;++k) decay[cat*n+k]=edge_decay(s.eigenvalues[k],length,s.rates[cat]);

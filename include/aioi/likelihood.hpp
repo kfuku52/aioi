@@ -44,6 +44,7 @@ struct EdgeLikelihood {
     // scales, these belong to the last call to prepare_mixture().
     std::vector<std::size_t> zero_rate_slots{};
     std::vector<double> zero_rate_probabilities{};
+    bool lg_branch_category_packets = false;
     void prepare_mixture();
     double evaluate(double length) const;
     std::array<double,3> derivatives(double length) const;

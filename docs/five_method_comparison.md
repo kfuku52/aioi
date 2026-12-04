@@ -1,3 +1,17 @@
+## December 5 — Ordered AVX categories in LG branch trials
+
+The integrated Release executable completed 560 fresh JC fits on the 112-input, 20-family suite. Scientific records matched the preceding verified panel. Each method used one worker and a common 60-second wall ceiling. Consumed times and evaluation counts varied. The independent audit checked 560 inventories, commands and peak-RSS measurements, 336 native search contracts and 1,120 RF values. Missing, unavailable, failed, partial, timed-out and reused counts were zero. Separate x86 builds exercised the ordered LG branch trial path.
+
+| Method | Version | Successful / planned | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.1713 | 11.24 |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.1777 | 11.29 |
+| Aioi DL | 0.1.47-dev | 112/112 | 0.1336 | 0.2504 | 7.04 |
+| Aioi DTL | 0.1.47-dev | 112/112 | 0.1046 | 0.2318 | 7.08 |
+| Aioi DTLX | 0.1.47-dev | 112/112 | 0.0866 | 0.5808 | 8.89 |
+
+[Native LG branch trial validation](validation/lg-branch-category-packets-20261205.md)
+
 ## December 5 — Parallel verification on long DNA branch paths
 
 The integrated Release binary completed 560 fresh JC fits on the 112-input, 20-family suite. Scientific records matched the preceding verified panel. Each method used one worker and a common 60-second wall ceiling. Consumed times and evaluation counts varied. The independent audit checked 560 inventories, commands and peak-RSS measurements, 336 native search contracts and 1,120 RF values. Missing, unavailable, failed, partial, timed-out and reused counts were zero. Native x86 checks exercised the long DNA branch path separately.
