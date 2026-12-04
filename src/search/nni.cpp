@@ -15,6 +15,8 @@
 #include "spr_dtl_scores.hpp"
 #include <algorithm>
 #include <array>
+#include <future>
+#include <system_error>
 #include <cmath>
 #include <set>
 #include <sstream>
@@ -55,17 +57,109 @@ std::vector<NniMove> disjoint_nnis(const Tree& tree,std::vector<std::pair<double
     }
     return moves;
 }
+// The fixed positive starts recur at adjacent roots and can share a
+// reconciliation cache within each worker. Mutable solvers belong to one
+// worker. The optimizer still consumes every result in the original order.
+class EtaSeedWorkers {
+public:
+    EtaSeedWorkers(const ReconciliationBackend* backend,const Tree& tree,const SearchOptions& options) :
+        root_limits_(options.root_cache), inside_limits_(options.inside_cache) {
+        if(options.spr_scoring_workers<4 || options.mad_rooting || MemoryBudget::current() ||
+           tree.nodes.size()<999 || tree.nodes.size()>1997 || inside_limits_.entries<4096 ||
+           inside_limits_.bytes<64*1024*1024) return;
+        const auto* dtl=dynamic_cast<const UndatedDtl*>(backend);
+        if(!dtl || root_limits_.entries<RootCacheLimits{}.entries ||
+           root_limits_.bytes<RootCacheLimits{}.bytes) return;
+        try {
+            for(auto& worker:workers_) {
+                worker=dtl->root_eta_worker();
+                if(!worker) return;
+                worker->enter_root_scan(tree);
+            }
+        } catch(const std::bad_alloc&) {
+            workers_={};
+        } catch(const Error& error) {
+            if(error.code()!=ExitCode::resource) throw;
+            workers_={};
+        }
+    }
+
+    template<class Input>
+    void start(const Input& tree,double current,std::size_t remaining) {
+        if(!workers_.back() || remaining<6) return;
+        unsigned active=1;
+        try {
+            for(std::size_t i=0;i<workers_.size();++i) {
+                const double value=starts_[i];
+                if(value==current) continue;
+                pending_[i]=std::async(std::launch::async,[this,i,&tree,value] {
+                    RootCacheBudget root_budget(workers_[i].get(),{root_limits_.bytes/4,root_limits_.entries/4});
+                    InsideCacheBudget inside_budget({inside_limits_.bytes/4,inside_limits_.entries/4});
+                    return workers_[i]->evaluate(tree,value);
+                });
+                ++active;
+            }
+        } catch(const std::system_error&) {
+            disable();
+        } catch(const std::bad_alloc&) {
+            disable();
+        }
+        workers_used_=std::max(workers_used_,active);
+        if(auto* timing=TimingSession::current()) timing->note_concurrency(active);
+    }
+
+    unsigned workers_used() const {return workers_used_;}
+
+    std::optional<ReconciliationScore> take(double eta) {
+        for(std::size_t i=0;i<starts_.size();++i) {
+            if(eta!=starts_[i] || !pending_[i].valid()) continue;
+            try {
+                return pending_[i].get();
+            } catch(const std::bad_alloc&) {
+                disable();
+            } catch(const Error& error) {
+                if(error.code()!=ExitCode::resource) throw;
+                disable();
+            }
+        }
+        return std::nullopt;
+    }
+
+    // Futures must finish before the root cursor is edited or destroyed.
+    void finish() noexcept {
+        for(auto& future:pending_) if(future.valid()) future.wait();
+        for(auto& future:pending_) future={};
+    }
+
+private:
+    void disable() noexcept {
+        finish();
+        workers_={};
+    }
+
+    static constexpr std::array<double,3> starts_{.2,.5,1.};
+    RootCacheLimits root_limits_;
+    InsideCacheLimits inside_limits_;
+    std::array<std::unique_ptr<UndatedDtl>,3> workers_;
+    std::array<std::future<ReconciliationScore>,3> pending_;
+    unsigned workers_used_=1;
+};
+
 template<class Input>
 RootEtaProfile profile_root_eta_impl(const Input& tree,const ReconciliationBackend& dtl,const JointScore& baseline,
     double eta,double penalty,std::size_t& evaluations,std::size_t budget,
-    double precision,double center,std::optional<double> hint) {
+    double precision,double center,std::optional<double> hint,EtaSeedWorkers* workers=nullptr) {
     TimingScope timing(TimingPhase::root_eta_profile);
+    struct Join {EtaSeedWorkers* workers; ~Join() {if(workers) workers->finish();}} join{workers};
+    if(workers && evaluations<budget && !detail::CpuBudget::expired())
+        workers->start(tree,eta,budget-evaluations);
     RootEtaProfile best;best.eta=eta;best.score=baseline;
     best.score.reconciliation=best.score.objective=-std::numeric_limits<double>::infinity();
     auto trial=[&](double value,double& objective) {
         if(evaluations>=budget || detail::CpuBudget::expired()) {best.complete=false;return false;}
         ++evaluations;++best.evaluations;progress_poll();
-        const auto r=dtl.evaluate(tree,value);auto s=baseline;
+        const auto seed=workers?workers->take(value):std::nullopt;
+        const auto r=seed?*seed:dtl.evaluate(tree,value);auto s=baseline;
         s.reconciliation=r.log_likelihood;s.ascertainment_correction=r.log_ascertainment_correction;
         s.parameter_prior=eta_regularization(value,penalty,precision,center);s.update_objective();
         objective=s.objective;
@@ -463,12 +557,14 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         return weights;
     };
     auto root_score=[&](const Tree& t,JointScore& score,double& eta,bool profile,
-                        const std::optional<detail::MadRootWeights>& weights,const CandidateTreeView* view=nullptr) {
+                        const std::optional<detail::MadRootWeights>& weights,const CandidateTreeView* view=nullptr,
+                        EtaSeedWorkers* workers=nullptr) {
         TimingScope timing(TimingPhase::root_scoring);
         if(weights) score.log_mad_root_weight=weights->log_weight(t);
         if(model.reconciliation&&profile&&model.profile_root_eta) {
-            const auto fitted=view?profile_root_eta(*view,*model.reconciliation,score,eta,model.eta_penalty,result.evaluations,options.max_evaluations,model.eta_precision,model.eta_center,model.eta_hint):profile_root_eta(t,*model.reconciliation,score,eta,model.eta_penalty,result.evaluations,options.max_evaluations,model.eta_precision,model.eta_center,model.eta_hint);
+            const auto fitted=view?profile_root_eta_impl(*view,*model.reconciliation,score,eta,model.eta_penalty,result.evaluations,options.max_evaluations,model.eta_precision,model.eta_center,model.eta_hint,workers):profile_root_eta_impl(t,*model.reconciliation,score,eta,model.eta_penalty,result.evaluations,options.max_evaluations,model.eta_precision,model.eta_center,model.eta_hint,workers);
             score=fitted.score;eta=fitted.eta;result.root_eta_evaluations+=fitted.evaluations;
+            if(workers) result.root_eta_workers_used=std::max(result.root_eta_workers_used,workers->workers_used());
             if(!fitted.complete) {result.budget_exhausted=true;result.stop_reason=evaluation_limit_reason();return false;}
         } else {
             if(result.evaluations>=options.max_evaluations || detail::CpuBudget::expired()) {result.budget_exhausted=true;result.stop_reason=evaluation_limit_reason();return false;}
@@ -480,6 +576,8 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         }
         return true;
     };
+    const bool parallel_root_eta=model.profile_root_eta && fit_free_rate &&
+        seq.current_substitution().states==4 && seq.current_substitution().rates.size()==4;
     auto root_table=[&](const RootCandidates& roots) -> std::optional<std::vector<double>> {
         if(!model.reconciliation || model.eta!=0 || model.profile_root_eta || options.mad_rooting ||
            !fit_free_rate || seq.current_substitution().states!=4 ||
@@ -598,6 +696,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             RootInsideReuse reuse(model.reconciliation,current);
             const auto weights=root_weights(current);
             RootCandidates roots(current);
+            EtaSeedWorkers seeds(parallel_root_eta && parameters_active?model.reconciliation:nullptr,current,options);
             const auto table=root_table(roots);
             if(stop_cpu()) return result;
             std::size_t root_index=0;
@@ -606,7 +705,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 const auto view=roots.view();const auto& t=view.tree();
                 JointScore s=result.score;double eta=model.eta;++result.root_candidates;
                 const bool complete=table_root_score(table,root_index,best.score.objective,s) ||
-                    root_score(t,s,eta,parameters_active,weights,&view);
+                    root_score(t,s,eta,parameters_active,weights,&view,&seeds);
                 retain_root(t,s,eta);
                 if(!complete) {commit();return result;}
                 work.advance();
@@ -1136,10 +1235,11 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 const auto weights=root_weights(result.tree);
                 ProgressPhase progress_phase("incumbent_root_scan");
                 RootCandidates roots(result.tree);
+                EtaSeedWorkers seeds(parallel_root_eta?model.reconciliation:nullptr,result.tree,options);
                 ProgressWork work("root_edge",ProgressWork::enabled()?roots.size():std::nullopt);
                 while(roots.next()) {
                     auto score=result.score;double eta=model.eta;++result.root_candidates;
-                    const bool complete=root_score(roots.tree(),score,eta,true,weights);retain_root(roots.tree(),score,eta);
+                    const bool complete=root_score(roots.tree(),score,eta,true,weights,nullptr,&seeds);retain_root(roots.tree(),score,eta);
                     if(!complete) {commit();return result;}
                     work.advance();
                 }

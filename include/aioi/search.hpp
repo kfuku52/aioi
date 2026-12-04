@@ -50,7 +50,7 @@ struct SearchResult {
     std::vector<std::string> trace;
     std::size_t completed_neighborhoods=0,completed_rounds=0,evaluation_allowance=0;
     double starting_objective=-std::numeric_limits<double>::infinity();
-    unsigned spr_scoring_workers_used=1;
+    unsigned spr_scoring_workers_used=1,root_eta_workers_used=1;
 };
 struct SearchModel {
     SequenceLikelihood& sequence;

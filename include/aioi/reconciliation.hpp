@@ -98,6 +98,7 @@ public:
     // Fixed-rate eta-zero search scores in native root-candidate order.
     // An empty result leaves the ordinary cursor available to the search.
     std::optional<std::vector<double>> search_root_likelihoods(const RootCandidates&) const;
+    std::unique_ptr<UndatedDtl> root_eta_worker() const;
     double log_probability(const Inside&) const;
     ReconciliationScore evaluate(const Tree&, double eta=0) const override;
     ReconciliationScore evaluate(const CandidateTreeView&,double eta=0) const override;
