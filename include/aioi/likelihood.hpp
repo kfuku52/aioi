@@ -95,20 +95,25 @@ private:
         FixedModelFit(SequenceLikelihood&, const Tree&, const Model&);
         ~FixedModelFit();
         double evaluate();
+        void install(Substitution);
     private:
+        struct BeagleBands;
         struct PatternBand;
         struct Workspace;
         SequenceLikelihood& owner_;
         const Tree& tree_;
         bool use_classes_;
         bool beagle_matrix_fit_;
+        bool try_beagle_bands_ = false;
+        std::unique_ptr<BeagleBands> beagle_bands_;
         std::unique_ptr<Workspace> workspace_;
     };
+    void set_substitution_impl(Substitution, bool update_backend);
     void update_site_categories(const Model&,const SubstitutionParameters&);
     bool uses_free_rate() const;
     const Substitution& current_substitution() const noexcept;
     double evaluate_impl(const Tree&,const CandidateTreeView*,double* ordered_accumulator=nullptr,
-                         bool beagle_matrix_fit=false);
+                         bool beagle_matrix_fit=false, bool release_on_failure=true);
     explicit SequenceLikelihood(std::unique_ptr<Impl>);
     friend SearchResult search_joint(Tree,SearchModel&,SearchOptions);
     class BranchScope {

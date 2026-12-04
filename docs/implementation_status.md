@@ -1,3 +1,7 @@
+## December 5 — Independent BEAGLE site bands in fixed-branch LG fits
+
+Eligible x86 LG+R4 fits with 256 patterns can score two contiguous site bands in private BEAGLE workspaces and preserve the original ordered weighted root sum. Both eight-core run orders on 10,000 Sim A protein copies returned identical models and verified results at 100 evaluations. Whole elapsed fell 47.82–48.80%, process CPU rose 2.01–2.62%, and peak RSS rose about 6 MiB. The Linux owner-side cleanup controls, 111 Release/reference CTests and 560 fresh standing fits passed. [Measurements and reproduction](validation/lg-fixed-fit-site-bands-20261205.md)
+
 ## December 5 — Cumulative performance on Simulation B
 
 Two eight-core comparisons of `aff12cd5` and `0898823f` on the independent 10,000-copy, 1,000-species Simulation B family matched all fitted models, scores and search outputs within each alphabet. At 500,000 GTR+R4/DTL evaluations, wall was 169.06 → 142.77 seconds and peak RSS 1,582.82 → 1,481.25 MiB. At 481,325 LG+R4/DTL evaluations, wall was 162.83 → 122.81 seconds and peak RSS 2,134.18 → 1,703.77 MiB. Each result accepted one SPR and improved unrooted RF to truth from 120 to 66. Both are fixed-work pairs and both checkpoint windows had higher other-core activity. [Measurements and reproduction](validation/cumulative-sim-b-20261205.md)

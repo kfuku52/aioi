@@ -366,9 +366,11 @@ bool ParameterEstimator::fit_sequence(const Tree& tree,JointScore& score,std::si
         const auto key=std::pair{p.kappa,p.omega};
         if(installed_codon && *installed_codon==key) {
             model_.sequence.update_site_categories(report_.model,p);
-        } else {
+        } else if(report_.alignment.datatype==Datatype::codon) {
             model_.sequence.set_substitution(make_substitution(report_.model,report_.alignment.datatype,p));
-            if(report_.alignment.datatype==Datatype::codon) installed_codon=key;
+            installed_codon=key;
+        } else {
+            fixed.install(make_substitution(report_.model,report_.alignment.datatype,p));
         }
     };
     if(screen_r4_starts) {

@@ -9,6 +9,7 @@
 #include <libhmsbeagle/beagle.h>
 #include <algorithm>
 #include <bit>
+#include <cassert>
 #include <cmath>
 #include <cfenv>
 #include <cstring>
@@ -952,8 +953,9 @@ void sequence_postorder(const Tree& tree,std::vector<NodeId>& order) {
 struct SequenceLikelihood::Impl {
     struct FailureGuard {
         Impl& owner;
+        bool release_on_failure=true;
         int exceptions=std::uncaught_exceptions();
-        ~FailureGuard() {if(std::uncaught_exceptions()>exceptions) owner.release_workspace();}
+        ~FailureGuard() {if(release_on_failure&&std::uncaught_exceptions()>exceptions) owner.release_workspace();}
     };
     Patterns patterns;Substitution substitution;int handle=-1;std::string backend;
     bool incremental;
@@ -2850,6 +2852,103 @@ struct SequenceLikelihood::FixedModelFit::Workspace {
 
 };
 
+namespace {
+bool recoverable_beagle_band_failure(std::exception_ptr failure) {
+    try {
+        std::rethrow_exception(failure);
+    } catch (const std::bad_alloc&) {
+        return true;
+    } catch (const std::system_error& error) {
+        return error.code() == std::errc::resource_unavailable_try_again ||
+               error.code() == std::errc::not_enough_memory;
+    } catch (const Error& error) {
+        return error.code() == ExitCode::resource;
+    } catch (...) {
+        return false;
+    }
+}
+}
+
+struct SequenceLikelihood::FixedModelFit::BeagleBands {
+    static constexpr std::size_t width = 128;
+    std::array<std::unique_ptr<SequenceLikelihood>, 2> lanes;
+    std::array<std::array<double, width>, 2> sites;
+
+    static bool worth_splitting(const Impl& kernel) {
+        const auto& masks = kernel.patterns.masks;
+        std::size_t compact_gain = 0;
+        for (std::size_t tip = 0; tip < kernel.patterns.taxa.size(); ++tip) {
+            const auto one_hot = [tip](const auto& column) {
+                return std::has_single_bit(column[tip]) && column[tip] < (std::uint64_t{1} << 20);
+            };
+            const bool left = std::all_of(masks.begin(), masks.begin() + width, one_hot);
+            const bool right = std::all_of(masks.begin() + width, masks.end(), one_hot);
+            compact_gain += left != right;
+        }
+        // Charge the second transition-matrix allocation against the saving
+        // in tip partials. These layouts have 2 matrix rows per tip.
+        const auto bytes_saved = compact_gain * width * 20 * 4 * sizeof(double);
+        const auto extra_matrix_bytes = kernel.patterns.taxa.size() * 2 * 4 * 20 * 20 * sizeof(double);
+        return bytes_saved >= 2 * extra_matrix_bytes;
+    }
+
+    explicit BeagleBands(SequenceLikelihood& owner) {
+        const auto& kernel = *owner.impl_;
+        owner.release_workspace();
+        for (std::size_t lane = 0; lane < lanes.size(); ++lane) {
+            const auto begin = static_cast<std::ptrdiff_t>(lane * width);
+            const auto& full = kernel.patterns;
+            Patterns part{full.taxa,
+                          {full.masks.begin() + begin, full.masks.begin() + begin + width},
+                          {full.weights.begin() + begin, full.weights.begin() + begin + width}};
+            lanes[lane].reset(new SequenceLikelihood(
+                std::make_unique<Impl>(std::move(part), kernel.substitution, kernel.incremental, false, 0)));
+            lanes[lane]->set_model_fit_workers(4);
+        }
+    }
+
+    double evaluate(const Tree& tree, Impl& kernel) {
+        std::array<std::exception_ptr, 2> errors;
+        const auto run = [&](std::size_t lane) {
+            try {
+                auto& sequence = *lanes[lane];
+                // The owner finalizes both handles after joining, even if one
+                // lane throws while the other is in BEAGLE.
+                sequence.evaluate_impl(tree, nullptr, nullptr, true, false);
+                checked(beagleGetSiteLogLikelihoods(sequence.impl_->handle, sites[lane].data()), "fit band site likelihoods");
+            } catch (...) {
+                errors[lane] = std::current_exception();
+            }
+        };
+        auto* session = TimingSession::current();
+        TimingSession::WorkerMetrics metrics;
+        {
+            std::jthread worker([&] {
+                TimingSession local(session != nullptr);
+                run(1);
+                if (session) metrics = local.worker_metrics();
+            });
+            run(0);
+        }
+        if (session) session->merge_worker(metrics, 8);
+        // A recoverable failure may be retried; an independent scientific
+        // error from either lane must still propagate.
+        for (const auto& error : errors)
+            if (error && !recoverable_beagle_band_failure(error)) std::rethrow_exception(error);
+        for (const auto& error : errors)
+            if (error) std::rethrow_exception(error);
+        kernel.model_fit_workers_used = std::max(kernel.model_fit_workers_used,
+            std::max(1u, lanes[0]->model_fit_workers_used()) + std::max(1u, lanes[1]->model_fit_workers_used()));
+        double total = 0;
+        for (std::size_t lane = 0; lane < lanes.size(); ++lane)
+            for (std::size_t site = 0; site < width; ++site)
+                total += sites[lane][site] * kernel.patterns.weights[lane * width + site];
+        if (std::isnan(total) || total == std::numeric_limits<double>::infinity())
+            throw Error(ExitCode::numerical, "Invalid sequence log likelihood");
+        return total;
+    }
+};
+
 SequenceLikelihood::FixedModelFit::FixedModelFit(SequenceLikelihood& owner, const Tree& tree, const Model& model)
     : owner_(owner), tree_(tree), use_classes_(false), beagle_matrix_fit_(false) {
     const auto& kernel = *owner.impl_;
@@ -2858,6 +2957,11 @@ SequenceLikelihood::FixedModelFit::FixedModelFit(SequenceLikelihood& owner, cons
         model.base=="LG" && model.asrv=="free-rate" && model.categories==4 && !model.invariant &&
         kernel.substitution.states==20 && kernel.substitution.rates.size()==4 && kernel.substitution.free_rate &&
         kernel.model_fit_workers>1 && tree.nodes.size()>=2047 && !tree.unrooted;
+#if AIOI_ENABLE_COMPACT_TIPS && defined(AIOI_NATIVE_AVX20_ENABLED) && AIOI_NATIVE_AVX20_ENABLED
+    try_beagle_bands_ = beagle_matrix_fit_ && !kernel.share_requested && kernel.model_fit_workers == 8 &&
+        kernel.taxa.size() >= 8192 && kernel.patterns.masks.size() == 2 * BeagleBands::width &&
+        native_avx20_available() && parallel_matrix_environment();
+#endif
     use_classes_ = compact_model_fit_supported && eligible_backend && !kernel.block_patterns && !MemoryBudget::current() && !tree.unrooted &&
                    model.asrv == "free-rate" && model.categories == 4 && !model.invariant &&
                    ((model.base == "GTR" && kernel.substitution.states == 4) ||
@@ -2869,7 +2973,37 @@ SequenceLikelihood::FixedModelFit::FixedModelFit(SequenceLikelihood& owner, cons
                    kernel.patterns.weights.size() <= std::numeric_limits<std::uint32_t>::max();
 }
 SequenceLikelihood::FixedModelFit::~FixedModelFit() = default;
+
+void SequenceLikelihood::FixedModelFit::install(Substitution model) {
+    if (!beagle_bands_) {
+        owner_.set_substitution(std::move(model));
+        return;
+    }
+    owner_.set_substitution_impl(std::move(model), false);
+    try {
+        for (auto& lane : beagle_bands_->lanes)
+            lane->set_substitution(owner_.impl_->substitution);
+    } catch (...) {
+        beagle_bands_.reset();
+        try_beagle_bands_ = false;
+        if (!recoverable_beagle_band_failure(std::current_exception())) throw;
+    }
+}
+
 double SequenceLikelihood::FixedModelFit::evaluate() {
+    if (try_beagle_bands_) {
+        try {
+            if (!beagle_bands_) {
+                try_beagle_bands_ = BeagleBands::worth_splitting(*owner_.impl_);
+                if (try_beagle_bands_) beagle_bands_ = std::make_unique<BeagleBands>(owner_);
+            }
+            if (beagle_bands_) return beagle_bands_->evaluate(tree_, *owner_.impl_);
+        } catch (...) {
+            beagle_bands_.reset();
+            try_beagle_bands_ = false;
+            if (!recoverable_beagle_band_failure(std::current_exception())) throw;
+        }
+    }
     if (!use_classes_) return owner_.evaluate_impl(tree_,nullptr,nullptr,beagle_matrix_fit_);
     TimingScope timing(TimingPhase::sequence_evaluate);
     auto& kernel = *owner_.impl_;
@@ -2900,6 +3034,11 @@ void SequenceLikelihood::update_site_categories(const Model& model,const Substit
     set_substitution(std::move(next));
 }
 void SequenceLikelihood::set_substitution(Substitution s) {
+    set_substitution_impl(std::move(s), true);
+}
+
+void SequenceLikelihood::set_substitution_impl(Substitution s, bool update_backend) {
+    assert(update_backend || impl_->handle < 0);
     if(s.states!=impl_->substitution.states||s.rates.size()!=impl_->substitution.rates.size())
         unsupported("Updating a substitution model cannot change its state/category count");
     Impl::FailureGuard recovery{*impl_};
@@ -2928,7 +3067,7 @@ void SequenceLikelihood::set_substitution(Substitution s) {
     }
     impl_->candidate_owner.reset();
     impl_->end_branch();
-    if(!impl_->shared_root) {
+    if(update_backend && !impl_->shared_root) {
         impl_->initialize_backend();
         checked(beagleSetStateFrequencies(impl_->handle,0,s.frequencies.data()),"state frequencies");
         checked(beagleSetCategoryWeights(impl_->handle,0,s.weights.data()),"category weights");
@@ -3439,11 +3578,12 @@ double SequenceLikelihood::evaluate(const Tree& tree) {
 double SequenceLikelihood::evaluate(const CandidateTreeView& view) {
     return evaluate_impl(view.tree(),&view);
 }
-double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeView* view,double* ordered_accumulator,bool beagle_matrix_fit) {
+double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeView* view,double* ordered_accumulator,
+                                         bool beagle_matrix_fit, bool release_on_failure) {
     MemoryBudget::poll();
     TimingScope timing(TimingPhase::sequence_evaluate);
     if(tree.unrooted) unsupported("Baseline likelihood needs a rooted binary gene tree; unrooted root search is pending");
-    Impl::FailureGuard recovery{*impl_};
+    Impl::FailureGuard recovery{*impl_,release_on_failure};
     if(impl_->block_patterns) {
         double result=ordered_accumulator?*ordered_accumulator:0;
         for(std::size_t begin=0;begin<impl_->patterns.masks.size();begin+=impl_->block_patterns) {
