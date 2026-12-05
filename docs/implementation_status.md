@@ -18,6 +18,10 @@ The original DTLX root cursor reuses recipient projections within fixed positive
 
 Four repeated endpoint calls used 6.16 seconds in a measured 66.43-second active GTR+R4/DTLX prefix with 10,000 gene copies. A score-reuse prototype matched all 112 ordered trials through eight roots in each of two warm histories. The change skips cache mutations that can affect the rounding of later roots, so it remains on hold. [Measurements and exactness controls](validation/dtlx-root-eta-endpoints-20261205.md)
 
+## December 5 — Eta-zero incumbent root scoring during DTLX warmup
+
+On Simulation A GTR+R4, an eta-zero table prototype reproduced all 19,997 root scores during the inactive main-stage profile. Replays of the actual incumbent took 8.48 → 1.29 and 8.61 → 1.31 seconds in the root phase and added about 178 MiB peak RSS. Both exceeded the memory gate, and no whole-CLI timing pair qualified. The prototype remains on hold. [Measurements and reproduction](validation/dtlx-incumbent-eta-zero-warmup-20261205.md)
+
 ## December 5 — Latest cumulative GTR+R4/DTLX comparison at 10,000 copies
 
 Two sealed Aioi 0.1.47-dev executables from `aff12cd5` and `9db9dc53` ran the same 40-evaluation workload at fixed eta 0.5, root and branches on eight physical cores. 1 of 2 planned orders qualified. The first qualified order ran in 114.69 → 71.15 seconds. Completed runs returned the same tree, model, trace and independently verified likelihood. Both builds passed 78 native CTests. Two separate 128-evaluation jobs remain unpaired and are reported with their activity and omissions. [Measurements and reproduction](validation/cumulative-latest-dtlx-10k-20261205.md)
