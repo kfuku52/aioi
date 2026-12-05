@@ -431,10 +431,9 @@ bool ParameterEstimator::fit_sequence(const Tree& tree,JointScore& score,std::si
 std::string ParameterEstimator::diagnostics(const Tree& tree) { return diagnostics(tree,1); }
 std::string ParameterEstimator::diagnostics(const Tree& tree,unsigned requested_workers) {
     if(!requested_workers) invalid("A positive diagnostic worker count is required");
-    const bool parallel=requested_workers>1 && !MemoryBudget::current() && report_.reconciliation=="DTL" &&
-                        report_.dtl_mode=="undated" && report_.undated_branch_model=="constant" &&
-                        report_.alignment.masks.size()>=1000;
-    const unsigned workers=parallel?std::min(requested_workers,detail::max_postsearch_workers):1;
+    const auto workers=detail::postsearch_diagnostic_workers(requested_workers,
+        MemoryBudget::current()!=nullptr,report_.dtl_mode=="undated" && report_.undated_branch_model=="constant",
+        report_.reconciliation,model_.eta,report_.alignment.masks.size(),report_.species_tree.nodes.size());
     const double rate_upper=report_.dtl_mode=="dated"?100/report_.time->scale:20;
     TimingScope timing(TimingPhase::parameter_diagnostics);
     std::ostringstream out;out<<std::setprecision(17);

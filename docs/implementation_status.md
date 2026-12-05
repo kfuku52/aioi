@@ -1,3 +1,7 @@
+## December 6 — Parallel changed-rate diagnostics for large eta-zero DTLX fits
+
+Eligible constant-undated DTLX runs with fitted eta zero use four workers on independent changed-rate diagnostic points. Two quiet isolated orders saved about 5.53 seconds, and the matched 10,000-copy GTR+R4 CLI pair took 17.48 → 11.87 seconds in the diagnostic interval. GNU whole wall was 299.49 → 298.99 seconds, and peak RSS rose by 644 KiB. The complete diagnostics, 83,388-evaluation search, tree, fitted model and independent verification matched. Focused native guards and error controls passed. The integrated Release/reference build passed 111 CTests and 560 fresh standing fits. [Measurements and reproduction](validation/dtlx-parallel-final-diagnostics-20261206.md)
+
 ## December 6 — Full-width NNI rechecks with exact missing DNA
 
 The eligible GNU x86 GTR+R4/DTLX ordinary NNI recheck can retain compact fully missing tips in one private 768-pattern BEAGLE owner. The 73 signed contender replays matched all scores and per-site scales. Two quiet timing orders saved 25.42–26.52% of the recheck scope and 289.50 MiB of its GNU peak RSS. The clean native CLI matched the previous 83,388-evaluation endpoint and independently verified tree and scores with 2,796,272 KiB of absolute peak RSS. The native product passed 78 CTests and its added row-padding control passed with the same runtime. The integrated Release/reference build passed 111 CTests and 560 fresh standing fits. [Measurements and reproduction](validation/nni-missing-row-padding-20261206.md)

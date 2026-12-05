@@ -804,7 +804,9 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
     const bool allow_workers=infer && !MemoryBudget::current() && constant_undated &&
                              report.alignment.masks.size()>=1000;
     const bool ordinary_dtl=report.reconciliation=="DTL";
-    const unsigned diagnostic_workers=allow_workers && ordinary_dtl && estimator?limit:1;
+    const unsigned diagnostic_workers=infer && estimator ? detail::postsearch_diagnostic_workers(options.threads,
+        MemoryBudget::current()!=nullptr,constant_undated,report.reconciliation,eta,
+        report.alignment.masks.size(),report.species_tree.nodes.size()) : 1;
     unsigned verification_workers=1;
     if(allow_workers && dtl && report.species_tree.nodes.size()>=256) {
         const bool dtlx=report.reconciliation=="DTLX";
