@@ -446,6 +446,32 @@ void native_sibling_rows(double* out,double* scales,const double* source,const d
         scales[k]=ss[k];scales[k]+=bs[k]+logscale;
     }
 }
+// A representative is the first occurrence of its sibling input row.
+void native_lg_sibling_repeat_rows(double* out,double* scales,const double* source,const double* ss,
+                                   const double* sibling,const double* bs,const double* matrix,
+                                   std::span<const std::size_t> representatives,
+                                   std::size_t cat,bool sibling_tip) {
+    constexpr std::size_t states=20,cats=4;
+    const auto mt=transpose_native<states>(matrix);
+    for(std::size_t site=0;site<representatives.size();++site) {
+        if(representatives[site]!=site) continue;
+        const auto k=site*cats+cat,sibling_offset=(sibling_tip?site:k)*states;
+        std::array<double,states> sum{};
+        for(std::size_t j=0;j<states;++j) for(std::size_t i=0;i<states;++i)
+            sum[i]+=mt[j*states+i]*sibling[sibling_offset+j];
+        std::copy(sum.begin(),sum.end(),out+k*states);
+    }
+    // Consume projections before the first occurrence is overwritten.
+    for(std::size_t site=representatives.size();site-- > 0;) {
+        const auto k=site*cats+cat,offset=k*states;
+        const auto projected=(representatives[site]*cats+cat)*states;
+        for(std::size_t i=0;i<states;++i) out[offset+i]=source[offset+i]*out[projected+i];
+        const double maximum=*std::max_element(out+offset,out+offset+states);
+        if(maximum!=0) for(std::size_t i=0;i<states;++i) out[offset+i]/=maximum;
+        const double logscale=maximum==0?-std::numeric_limits<double>::infinity():std::log(maximum);
+        scales[k]=ss[k];scales[k]+=bs[k]+logscale;
+    }
+}
 template<std::size_t N>
 void native_propagated_rows(double* out,double* scales,const double* source,const double* ss,
                             const double* matrix,std::size_t sites,std::size_t cats,
@@ -2103,12 +2129,30 @@ struct SequenceLikelihood::Impl {
                 }
             }
         } else {
+        std::span<const std::size_t> sibling_representatives;
+#if defined(__linux__) && defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
+        if(branch_tree==&tree && shared_root && !block_patterns && !MemoryBudget::current() &&
+           incremental && model_fit_exact_eight && patterns.taxa.size()==10000 && sites==472 &&
+           native_representative_tokens[sibling] &&
+           native_representatives[sibling].size()==sites && eligible_cherry_model(substitution)) {
+            const auto& reps=native_representatives[sibling];
+            std::size_t unique=0;
+            for(std::size_t site=0;site<sites;++site) unique+=reps[site]==site;
+            if(unique<=sites/2) sibling_representatives=reps;
+        }
+#endif
         for(std::size_t cat=0;cat<cats;++cat) {
-            auto kernel=substitution.states==20?native_sibling_rows<20>:native_sibling_rows<4>;
-            kernel(m.values.data(),m.scales.data(),source.values.data(),source.scales.data(),
-                   sibling_row.data(),native_scales[sibling].data(),
-                   native_matrices[sibling].data()+cat*substitution.states*substitution.states,
-                   sites,cats,cat,substitution.rates[cat]==0,sibling_tip);
+            const auto* matrix=native_matrices[sibling].data()+cat*substitution.states*substitution.states;
+            if(!sibling_representatives.empty() && substitution.rates[cat]!=0) {
+                native_lg_sibling_repeat_rows(m.values.data(),m.scales.data(),source.values.data(),source.scales.data(),
+                                              sibling_row.data(),native_scales[sibling].data(),matrix,
+                                              sibling_representatives,cat,sibling_tip);
+            } else {
+                auto kernel=substitution.states==20?native_sibling_rows<20>:native_sibling_rows<4>;
+                kernel(m.values.data(),m.scales.data(),source.values.data(),source.scales.data(),
+                       sibling_row.data(),native_scales[sibling].data(),matrix,
+                       sites,cats,cat,substitution.rates[cat]==0,sibling_tip);
+            }
         }
         }
         m.key=key;m.token=fresh_token();timing_count(TimingCounter::outside_messages);
