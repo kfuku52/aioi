@@ -2975,8 +2975,8 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
     static constexpr std::size_t minimum_patterns = 256, maximum_patterns = 512;
     static constexpr std::size_t minimum_gtr_patterns = 768, maximum_gtr_patterns = 1536;
     const std::size_t count;
-    const std::size_t width;
     const bool matrix_fit;
+    std::array<std::size_t, 5> offsets{};
     const unsigned lane_workers;
     std::array<std::unique_ptr<SequenceLikelihood>, 4> lanes;
     std::array<double, maximum_gtr_patterns> sites;
@@ -3011,19 +3011,23 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
 
     BeagleBands(SequenceLikelihood& owner,const Tree& tree,bool beagle_matrix_fit)
         : count(!beagle_matrix_fit && owner.impl_->substitution.states == 4 &&
-                owner.impl_->patterns.masks.size() == minimum_gtr_patterns &&
+                (owner.impl_->patterns.masks.size() == minimum_gtr_patterns ||
+                 owner.impl_->patterns.masks.size() == 1414) &&
                 owner.impl_->model_fit_exact_eight && owner.impl_->synchronous_scalar_dna ? 4 : 2),
-          width(owner.impl_->patterns.masks.size() / count), matrix_fit(beagle_matrix_fit),
+          matrix_fit(beagle_matrix_fit),
           lane_workers(matrix_fit ? owner.impl_->model_fit_workers / 2 : 1) {
         auto& kernel = *owner.impl_;
         if(kernel.fixed_root && !kernel.fixed_root->matches(tree)) kernel.promote_fixed_root();
         owner.release_workspace();
+        const auto& full = kernel.patterns;
+        for (std::size_t lane = 0; lane <= count; ++lane)
+            offsets[lane] = lane * full.masks.size() / count;
         for (std::size_t lane = 0; lane < count; ++lane) {
-            const auto begin = static_cast<std::ptrdiff_t>(lane * width);
-            const auto& full = kernel.patterns;
+            const auto begin = static_cast<std::ptrdiff_t>(offsets[lane]);
+            const auto end = static_cast<std::ptrdiff_t>(offsets[lane + 1]);
             Patterns part{full.taxa,
-                          {full.masks.begin() + begin, full.masks.begin() + begin + width},
-                          {full.weights.begin() + begin, full.weights.begin() + begin + width}};
+                          {full.masks.begin() + begin, full.masks.begin() + end},
+                          {full.weights.begin() + begin, full.weights.begin() + end}};
             lanes[lane].reset(new SequenceLikelihood(
                 std::make_unique<Impl>(std::move(part), kernel.substitution, kernel.incremental, false, 0,
                                        kernel.fixed_root,true)));
@@ -3041,7 +3045,7 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
                 auto& sequence = *lanes[lane];
                 // Each lane owns its BEAGLE handle through the worker join.
                 sequence.evaluate_impl(tree, nullptr, nullptr, matrix_fit, false);
-                checked(beagleGetSiteLogLikelihoods(sequence.impl_->handle, sites.data() + lane * width), "fit band site likelihoods");
+                checked(beagleGetSiteLogLikelihoods(sequence.impl_->handle, sites.data() + offsets[lane]), "fit band site likelihoods");
             } catch (...) {
                 errors[lane] = std::current_exception();
             }
