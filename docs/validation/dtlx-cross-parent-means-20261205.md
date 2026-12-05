@@ -23,7 +23,20 @@ Both releases used the same one pinned physical Intel Xeon 6966P-C core on node-
 | Baseline first | 237.86 → 213.80 | 229.10 → 205.66 | 2167.328 → 2171.074 | 3.686% → 3.812% |
 | Cache first | 238.53 → 213.78 | 229.49 → 205.63 | 2167.328 → 2171.078 | 3.794% → 3.816% |
 
-Whole wall fell by 10.12% and 10.38% across the two qualifying orders. Peak RSS rose by 3.75 MiB. The 512-evaluation numbers above count reuse opportunities. This whole-process effect is measured at 128 evaluations with one worker.
+Whole wall fell by 10.12% and 10.38% across the two qualifying orders. Peak RSS rose by 3.75 MiB.
+
+### GTR+R4 through 512 evaluations
+
+Native job 134444438 ran the same two Aioi 0.1.47-dev executables and CPU-4State-Double BEAGLE runtime on physical Xeon 6966P-C core 2 on node-a17f2. This baseline-first pair used the 768-column, 768-pattern Simulation A alignment, one thread and the same fixed model, root, branches and eta as the 128-evaluation pairs. Each arm reached 512 search evaluations and performed one fresh final verification.
+
+| Metric | Baseline | Cross-parent cache |
+| --- | ---: | ---: |
+| GNU wall s | 833.51 | 738.85 |
+| Process CPU s | 815.06 | 721.94 |
+| GNU peak RSS MiB | 2167.32 | 2171.08 |
+| Other core activity | 2.213% | 2.291% |
+
+The pair passed the registered activity, wall and memory limits. Whole wall fell by 94.66 seconds (11.36%), and peak RSS rose by 3.75 MiB. The returned tree, all likelihood components, search trace, model, Q, cache fields and independently verified joint objective of −2,787,683.5912901093 matched. Both arms used 11,480,763 current-generation joins, accepted one NNI and exited at the evaluation limit. In the first scheduling attempt, 134443751, the assigned CPU failed all three launch previews. Both arms were omitted. The recovery used an explicit scheduler binding and verified its physical CPU before running. This is one qualifying order at fixed search work. [Machine-readable evidence](dtlx-cross-parent-means-20261205.json.gz)
 
 ## Matched LG+R4 process timings
 
