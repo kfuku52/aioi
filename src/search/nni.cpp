@@ -705,20 +705,24 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             ProgressPhase progress_phase("incumbent_root_scan");
             // adaptive currently performs the full edge scan, too. It never
             // silently drops roots or calls a sampled scan exhaustive.
-            RootCacheBudget cache_budget(model.reconciliation,options.root_cache);
+            RootCandidates roots(current);
+            const auto count=(options.prefer_full_dtlx_root_cache||ProgressWork::enabled())?
+                roots.size():std::nullopt;
+            const bool partial=options.prefer_full_dtlx_root_cache &&
+                (!count || *count>options.max_evaluations-result.evaluations);
+            RootCacheBudget cache_budget(model.reconciliation,partial?RootCacheLimits{}:options.root_cache);
             const double fixed_root_eta=parameters_active && model.profile_root_eta?0.:model.eta;
             const auto profile=parameters_active && model.profile_root_eta?
                 RootInsideReuse::EtaProfile::active_incumbent:RootInsideReuse::EtaProfile::inactive;
             RootInsideReuse reuse(model.reconciliation,current,fixed_root_eta,profile);
             const auto weights=root_weights(current);
-            RootCandidates roots(current);
             EtaSeedWorkers seeds(parallel_root_eta && parameters_active?model.reconciliation:nullptr,current,options);
             const bool inactive_eta_profile=model.batch_inactive_root_eta &&
                 profile==RootInsideReuse::EtaProfile::inactive && !MemoryBudget::current();
             const auto table=root_table(roots,false,inactive_eta_profile);
             if(stop_cpu()) return result;
             std::size_t root_index=0;
-            ProgressWork work("root_edge",ProgressWork::enabled()?roots.size():std::nullopt);
+            ProgressWork work("root_edge",count);
             while(roots.next()) {
                 const auto view=roots.view();const auto& t=view.tree();
                 JointScore s=result.score;double eta=model.eta;++result.root_candidates;

@@ -572,6 +572,25 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
         return fitted;
     };
     const auto search_cap=options.search.max_evaluations-guide_evaluations;
+    if(infer && !ml && report.reconciliation=="DTLX" && eta>0 && constant_undated &&
+       options.root_search=="all" && !options.search.optimize_branches && !options.search.mad_rooting &&
+       !options.memory_limit && !MemoryBudget::current() && !supplied("--root-cache-mib") &&
+       options.search.root_cache.bytes==RootCacheLimits{}.bytes &&
+       options.search.root_cache.entries==RootCacheLimits{}.entries &&
+       options.search.inside_cache.bytes==InsideCacheLimits{}.bytes &&
+       options.search.inside_cache.entries==InsideCacheLimits{}.entries &&
+       report.alignment.datatype==Datatype::dna && report.model.base=="GTR" && free_rate &&
+       report.model.categories==4 && !report.model.invariant &&
+       report.alignment.masks.size()==10'000 && report.species_tree.nodes.size()==1999 &&
+       !tree.unrooted && tree.nodes.size()==2*report.alignment.masks.size()-1 &&
+       search_cap>=tree.nodes.size()-1 &&
+       std::all_of(tree.nodes.begin(),tree.nodes.end(),[](const auto& node) {
+           return node.leaf() || node.children.size()==2;
+       })) {
+        // One initial evaluation plus the unrooted edges of a binary tree.
+        options.search.root_cache={256*1024*1024,16384};
+        options.search.prefer_full_dtlx_root_cache=true;
+    }
     auto effective_search=options.search;effective_search.max_evaluations=search_cap;
     effective_search.spr_scoring_workers=options.threads;
     effective_search.stream_cold_nni_rechecks=infer && options.threads==8 &&

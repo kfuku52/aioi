@@ -1,3 +1,17 @@
+## December 6 — Directional cache capacity for booked fixed-eta DTLX root sweeps
+
+The integrated Release executable completed 560 fresh JC fits on the standing 112-input, 20-family suite. Each method used one worker and a common 60-second wall ceiling. Consumed times and evaluation counts varied. All scientific records matched the preceding panel. The audit verified 560 inventories, commands and peak RSS measurements, 336 native search contracts and 1,120 RF values. Missing, unavailable, failed, partial, timed-out and reused counts were zero. The standing panel checks the general inference contracts. The large fixed-parameter DTLX cache selection is covered by separate native complete root scans, a following NNI prefix and a memory-plan control.
+
+| Method | Version | Successful / planned | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.1749 | 11.25 |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.1806 | 11.29 |
+| Aioi DL | 0.1.47-dev | 112/112 | 0.1336 | 0.2563 | 7.07 |
+| Aioi DTL | 0.1.47-dev | 112/112 | 0.1046 | 0.2377 | 7.09 |
+| Aioi DTLX | 0.1.47-dev | 112/112 | 0.0866 | 0.5935 | 9.04 |
+
+[Native fit validation](validation/dtlx-booked-root-cache-default-20261206.md)
+
 ## December 6 — Parallel changed-rate diagnostics for large eta-zero DTLX fits
 
 The integrated Release executable completed 560 fresh JC fits on the standing 112-input, 20-family suite. Each method used one worker and a common 60-second wall ceiling. Consumed times and evaluation counts varied. All scientific records matched the preceding panel. The audit verified 560 inventories, commands and peak RSS measurements, 336 native search contracts and 1,120 RF values. Missing, unavailable, failed, partial, timed-out and reused counts were zero. The standing panel checks existing inference contracts. The large eta-zero DTLX postsearch dispatch was separately verified on the signed 10,000-copy native Simulation A reconstruction and complete CLI.

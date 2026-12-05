@@ -10,6 +10,14 @@ aioi infer ... --memory-limit 64GiB
 正の整数と`B` / `KiB` / `MiB` / `GiB` / `TiB`を受け付ける。単位なしはbytes。
 指定しなければ従来の実行経路と既定キャッシュを使う。
 
+## メモリ予算を指定しない場合
+
+探索時の方向付きルートキャッシュは通常128 MiB。10,000配列・1,000種の定率・非時刻付き
+DTLXを固定パラメータ、正の固定eta、GTR+R4、固定枝長、`--root-search all`で実行する場合は、
+全候補を採点する評価枠がある走査で256 MiB（16,384エントリ）を使う。途中までの走査は128 MiB。
+`--root-cache-mib`を指定するとその値を使い、`--memory-limit`を指定すると実行時のメモリ計画を使う。
+[実行時間と最大RSSの検証](validation/dtlx-root-cache-capacity-20261205.md)
+
 ## 自動選択
 
 入力検証後に実際のunique site-pattern数を数え、状態数・rate-category数・

@@ -41,6 +41,7 @@ struct SearchOptions {
     double spr_stop_gain=0.;
     bool batch_capped_dtl_root_prefix=false;
     bool stream_cold_nni_rechecks=false;
+    bool prefer_full_dtlx_root_cache=false;
 };
 struct SearchResult {
     Tree tree;JointScore score;std::size_t evaluations=0,accepted_moves=0,branch_updates=0,rounds=0;
