@@ -1,3 +1,7 @@
+## December 5 — Directional DTLX root-cache capacity on two 10,000-copy families
+
+Using the existing 256 MiB root-cache option reduced the fixed-eta root phase by 90.77% on Simulation A and 78.58% on Simulation C, with exact scores and rankings at all 19,997 root placements. GNU peak RSS grew by 76.34–91.50 MiB in the matched one-core trials. A normal GTR+R4/DTLX CLI pair on Simulation A took 264.81 → 54.41 seconds and produced the identical independently verified final state, with 90.00 MiB additional peak RSS. The 192 MiB comparisons showed a family-dependent tradeoff. [Measurements and reproduction](validation/dtlx-root-cache-capacity-20261205.md)
+
 ## December 5 — Reuse recipient means across parents of a DTLX candidate
 
 The large positive-eta DTLX candidate scorer reuses recipient means across parents within the same evaluation. Two quiet, exact 128-evaluation GTR+R4 trials on one physical core took 237.86 → 213.80 and 238.53 → 213.78 seconds. GNU peak RSS rose by 3.75 MiB. All candidate scores, tree, Q, trace, LRU and independent verification matched. Separate 512 work censuses and native value, collision, allocation-failure and fallback checks passed. The native product candidate passed 78 CTests. The integrated Release/reference executable passed 111 CTests and all 560 fresh standing fits. [Measurements and reproduction](validation/dtlx-cross-parent-means-20261205.md)

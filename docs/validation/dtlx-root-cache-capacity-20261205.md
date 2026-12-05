@@ -1,0 +1,31 @@
+# Directional root cache capacity on 10,000-copy DTLX families
+
+The existing `--root-cache-mib` option controls directional root storage. These December 5 measurements used Aioi 0.1.47-dev at `51fe869e`, GCC 13.2 Release and individual Xeon 6966P-C physical cores. Each Simulation A and Simulation C fixture had 10,000 gene copies and 1,000 species from a distinct simulated family. The comparison used fixed eta 0.5, D/T/L rates 0.12/0.04/0.20 and a 64 MiB inside cache. Each direct arm scored all 19,997 roots of the supplied topology. The machine-readable receipt records input hashes, compiler and CPU details, pinning, cache limits and all measured rows.
+
+## Matched direct root-phase comparisons
+
+| Family | Execution order | Root phase 128 → 256 MiB, s | GNU whole 128 → 256 MiB, s | GNU peak RSS increase, MiB |
+| --- | --- | ---: | ---: | ---: |
+| Simulation A | 128 first | 239.17 → 22.07 | 241.72 → 24.64 | 91.50 |
+| Simulation A | 256 first | 239.78 → 22.14 | 242.34 → 24.72 | 91.50 |
+| Simulation C | 128 first | 105.14 → 22.53 | 107.70 → 25.09 | 76.34 |
+| Simulation C | 256 first | 104.97 → 22.48 | 107.53 → 25.05 | 77.67 |
+
+Both timed orders qualified for both families. Each entire ordered score array and stable rank matched bitwise, including after reversed child-order warmup. The absolute differences from independent DenseLU samples at root indices 0, 9,998 and 19,996 were at most 7.28 × 10⁻¹¹. Directional evictions fell from 2,162,349 to 83,302 on A, and from 911,697 to 81,795 on C. The larger cap lets more directions survive until they are used again. The number of evaluated roots stays at 19,997.
+
+## Intermediate allowance
+
+Simulation A's two independently matched 256→192 MiB orders took 22.01→31.84 and 22.03→31.75 seconds in the root phase. Peak RSS decreased by 58.50 MiB in both. Every score and rank matched the same-history reference. These orders retained about 95.5% of the earlier 128→256 root-phase saving. Simulation C's separate 192 MiB screen ran in 146.37 seconds in the ordinary warm history with a 190.39 MiB process peak. It exceeded the registered 39.05-second gate, so paired 192 MiB timings were omitted. All score bits and both warm-history rankings matched. This screen demonstrates nonmonotonic cache work across the tested capacities, with 2,423,569 joins at 192 MiB versus 1,739,762 in the previous 128 MiB comparison and 313,852 at 256 MiB.
+
+## Normal Aioi command-line comparison
+
+Job 134442485 compared the existing `--root-cache-mib 128` and `--root-cache-mib 256` options on Simulation A with the same native executable, BEAGLE runtime, pinned core, `--threads 1`, supplied GTR+R4 coefficients and fixed branch lengths. Both arms completed the original scoring and 19,997 root placements at the evaluation ceiling of 19,998, then verified the returned tree independently. Their model, final tree, search trace, quality output and fresh joint objective of −2,795,958.3831707723 matched. Both returned exit 6 at the registered evaluation ceiling.
+
+| Root cache, MiB | GNU wall, s | Process CPU, s | GNU peak RSS, MiB | Competing activity |
+| ---: | ---: | ---: | ---: | ---: |
+| 128 | 264.81 | 262.70 | 2246.82 | 0.797% |
+| 256 | 54.41 | 53.94 | 2336.83 | 0.864% |
+
+The 256 MiB run saved 79.45% of whole elapsed time in this qualified baseline-first pair and increased peak RSS by 90.00 MiB. The reporting helper used an obsolete score key, causing the allocation wrapper to exit after both processes and their raw output had been sealed. The comparison was recovered and verified directly from those outputs. [Machine-readable evidence](dtlx-root-cache-capacity-20261205.json.gz)
+
+These measurements support 256 MiB for the tested full fixed-eta root scans when the extra memory fits the run. The 192 MiB setting saved memory on Simulation A and exceeded the timing screen on Simulation C. The default comparison protocol retains 128 MiB.
