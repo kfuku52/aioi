@@ -61,3 +61,16 @@ In native job 134462500, the ordinary whole-width scorer retained control of the
 The measured 38.15-second phase debit exceeded the 6.2-second allowance. The single-resident approach remains on hold. The two owners overlapped in the diagnostic process, so these are scoped durations. In the planned separate-process pair, one whole-width arm completed with competing activity of 31.10% against a 30% ceiling and the single-resident arm exhausted quiet admission. A preceding configure-only attempt ended before either arm launched. [Machine-readable evidence](cumulative-dtlx-auto-cli-20261205.json.gz)
 
 The alignment contains 109,621 missing observations, with at least one in every sequence. The stock BEAGLE API assigns one missing-state padding value per transition matrix. For a tip to use this layout without changing the captured likelihood, all 16 category and parent-state projections of its missing-state vector would have to match that value exactly. In two local linked censuses, on macOS arm64 and a Linux x86-64 container, zero of 10,000 tips qualified in either captured tree and model. The 256 MiB capacity target required 2,819 qualifying tips. [Machine-readable evidence](cumulative-dtlx-auto-cli-20261205.json.gz)
+
+### Warm replay with four resident blocks
+
+Native job 134462926 re-enumerated the actual candidate views from each captured incumbent. It checked candidate ordinals and revisions, exact ordered nodes and lengths at the first contender, the fitted substitution model, and all 73 ordinary score bits from the shadow run. Four resident 192-pattern owners retained their ordinary dependency caches and reproduced all of those scores in both run orders.
+
+| Stage and order | Whole-width scope, s | Four-resident scope, s | Whole-width GNU peak RSS, MiB | Four-resident GNU peak RSS, MiB |
+| --- | ---: | ---: | ---: | ---: |
+| Main, whole-width first | 1.9149 | 1.6913 | 2,087.78 | 1,519.28 |
+| Main, four-resident first | 1.9235 | 1.7186 | 2,087.78 | 1,519.28 |
+| Boundary, whole-width first | 1.8892 | 1.7083 | 2,087.78 | 1,519.28 |
+| Boundary, four-resident first | 1.8684 | 1.7037 | 2,087.78 | 1,519.28 |
+
+Both orders ran on the same physical core with 1.42–1.78% competing activity. The scope includes construction, candidate traversal, ordinary rechecks and teardown. Within that scope, the calls after construction took about 0.08–0.12 seconds longer per stage in the four-resident version. A preceding manifest check ended before running an arm. These results qualify the candidate for a separate whole-search test. [Machine-readable evidence](cumulative-dtlx-auto-cli-20261205.json.gz)

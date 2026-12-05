@@ -29,3 +29,9 @@ Native job 134462097 reran the registered DNA round with an observer on `edd254a
 | Dispatch time outside all worker kernel intervals | 0.82 |
 
 Each estimate scales the observer's measured share to the archived coordinate verification time. The owner's wait overlapped pruning and includes worker preemption. Subtracting the slowest lane's measured thread CPU leaves an optimistic 15.50 seconds, which cannot be attributed to scheduling alone. The directly isolated dispatch intervals correspond to 0.82 seconds. The observer reports where the program spends time during this workload. [Machine-readable receipt](cumulative-kew-integrated-20261205.json.gz)
+
+### Root accumulation replay
+
+Native jobs 134462702 and 134462931 captured and separately replayed all 890 sampled root inputs. One variant omitted a redundant exponential at a finite log-likelihood combine. A second also skipped sufficiently small terms under round-to-nearest, with a bounded normal exponential range and the inexact flag already raised. Both matched all 1,258,460 site contributions, every ordered root sum, floating-point flags and `errno`. The small-term shortcut was eligible for 81.23% of finite combines.
+
+In both qualified one-core run orders, the first variant saved 16.38–16.67 µs per root and the second saved 67.54–68.09 µs. The latter projects to 3.85–3.88 seconds over the observed coordinate verifications, below the 3.98-second screen. Both variants remain on hold. The combined capture job missed quiet admission for timing, so the replay-only allocation supplied both measured orders using the same sealed input. [Machine-readable receipt](cumulative-kew-integrated-20261205.json.gz)
