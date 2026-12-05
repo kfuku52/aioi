@@ -49,4 +49,15 @@ Native job 134461626 captured the first ordinary sequence recheck in each 19,996
 
 Elapsed time includes parsing, handle setup and teardown. Competing core activity ranged from 1.46% to 3.01%, with at most 1.35 percentage points between partners. The measured memory and time apply to a fresh workspace for one contender. Later rechecks in the real search can reuse the ordinary whole-width workspace.
 
+### All ordinary rechecks with one resident block
+
+In native job 134462500, the ordinary whole-width scorer retained control of the same 120,000-evaluation-ceiling search. A separate owner rescored each contender from the identical tree view, before the ordinary DTL calculation. All 73 sequence likelihood values matched bit for bit. The full search reproduced the 83,388-evaluation endpoint and independently verified joint score. The four pattern blocks had different compact-tip sets, so the single-resident owner rebuilt four BEAGLE handles at each recheck.
+
+| Stage | Rechecks | Ordinary phase, s | Single-resident block phase, s |
+| --- | ---: | ---: | ---: |
+| Boundary | 38 | 1.364 | 20.816 |
+| Main | 35 | 1.674 | 20.377 |
+
+The measured 38.15-second phase debit exceeded the 6.2-second allowance. The single-resident approach remains on hold. The two owners overlapped in the diagnostic process, so these are scoped durations. In the planned separate-process pair, one whole-width arm completed with competing activity of 31.10% against a 30% ceiling and the single-resident arm exhausted quiet admission. A preceding configure-only attempt ended before either arm launched. [Machine-readable evidence](cumulative-dtlx-auto-cli-20261205.json.gz)
+
 The alignment contains 109,621 missing observations, with at least one in every sequence. The stock BEAGLE API assigns one missing-state padding value per transition matrix. For a tip to use this layout without changing the captured likelihood, all 16 category and parent-state projections of its missing-state vector would have to match that value exactly. In two local linked censuses, on macOS arm64 and a Linux x86-64 container, zero of 10,000 tips qualified in either captured tree and model. The 256 MiB capacity target required 2,819 qualifying tips. [Machine-readable evidence](cumulative-dtlx-auto-cli-20261205.json.gz)
