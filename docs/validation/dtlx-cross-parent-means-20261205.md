@@ -54,3 +54,9 @@ Whole wall fell by 8.96% and 10.14%, and peak RSS increased by 4.50 MiB. The exa
 ## Integrated build
 
 The integrated macOS Release/reference executable passed all 111 CTests and 560 fresh standing five-method fits. The independent audit verified every inventory, process peak and command, 336 native search contracts and 1,120 RF values. All scientific records matched the preceding panel. [Standing panel](../five_method_comparison.md) · [Machine-readable evidence](dtlx-cross-parent-means-20261205.json.gz)
+
+## Independent candidate owners at positive eta
+
+Native jobs 134465736 and 134466021 used a clean reference path and separately warmed reconciliation owners on the registered 10,000-copy Simulation A DNA tree. They kept the original fixed GTR+R4 parameters, DTL rates of 0.4, 0.001 and 0.2, positive eta of 0.5, and fixed root and branches. The independent owners had their own NNI cursors and mutable caches and shared the immutable species context. The original sequence scorer and candidate selection kept their serial order.
+
+All 31 and all 127 proposal scores, reconciliation components, joint objectives and threshold decisions matched bit for bit in the respective shadows. In the 127-proposal run, candidate 81 passed both thresholds. Candidate 82 passed the original-snapshot threshold and fell below the best-seen comparison. The original CLI accepted one NNI, stopped at 128 evaluations, and verified the same fresh objective of −2,787,683.5912901093 as the archived reference. Candidate-only bilinear work was 2,900,402 joins in both routes. Splitting the candidates over two warmed owners adds 30,212 warm joins on this fixture. The three-owner diagnostic process peaked at 2,373,532 KiB. The replay establishes numerical agreement for the registered partitions. Runtime and memory of a two-owner implementation require a separate comparison. [Machine-readable evidence](dtlx-cross-parent-means-20261205.json.gz)
