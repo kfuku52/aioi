@@ -27,3 +27,11 @@ The first five search trace rows matched. At the completed initial sequence fit 
 | Accepted boundary NNI | 41,980 | −2,760,236.3292013258 | 567.637 | 166.748 |
 
 The registered candidate and baseline both completed their independent sequence and reconciliation checks. The receipt preserves the raw output and exact model and work comparisons. [Machine-readable evidence](cumulative-dtlx-auto-cli-20261205.json.gz)
+
+## Memory during the main NNI scan
+
+In the cumulative run, the current process high-water RSS reached 2,689.4 MiB at the end of the common boundary stage. At the main NNI scan it reached 4,067.8 MiB by candidate 81. The cycle-start process stopped during the main fit, before this scan. Final verification accounted for about 10.5 MiB of the current process's high-water increase after that scan.
+
+A separate native diagnostic, 134460897, sampled memory at individual operations in the same current-source workflow. At the first ordinary sequence recheck in the main NNI scan, RSS increased from 2,702.64 to 4,081.54 MiB. The lazy BEAGLE instance contributed 18.36 MiB at creation, followed by 938.42 MiB during tip upload and 422.12 MiB through the first likelihood evaluation after upload. The handle contained zero compact tips. The fast sequence precompute and DTL neighborhood showed unchanged main-stage RSS at the sampled checkpoints. The ordinary reconciliation recheck added 1.07 MiB.
+
+The instrumented run matched the current reference's final tree, Q, model, scores, search record, 83,388 evaluation count and independent verification. Its structured solve counter differed. The reported payload capacities describe allocated buffer sizes. The RSS and PSS changes describe pages resident at the sampled checkpoints. These readings localize the high-water increase and carry no performance comparison. [Machine-readable evidence](cumulative-dtlx-auto-cli-20261205.json.gz)
