@@ -119,6 +119,11 @@ private:
     void update_site_categories(const Model&,const SubstitutionParameters&);
     bool uses_free_rate() const;
     const Substitution& current_substitution() const noexcept;
+    bool can_stream_cold_nni_recheck() const noexcept;
+    using NniRecheckBlocks=std::array<std::unique_ptr<SequenceLikelihood>,4>;
+    std::optional<NniRecheckBlocks> make_nni_recheck_blocks() const;
+    static double score_nni_recheck_blocks(NniRecheckBlocks&,const CandidateTreeView&);
+    std::optional<double> try_nni_recheck_blocks(std::optional<NniRecheckBlocks>&,const CandidateTreeView&) const;
     double evaluate_impl(const Tree&,const CandidateTreeView*,double* ordered_accumulator=nullptr,
                          bool beagle_matrix_fit=false, bool release_on_failure=true);
     explicit SequenceLikelihood(std::unique_ptr<Impl>);

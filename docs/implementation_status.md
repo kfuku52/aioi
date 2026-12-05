@@ -1,3 +1,7 @@
+## December 5 — Four resident site blocks for ordinary NNI rechecks
+
+The eligible GTR+R4/DTLX fixed-branch scan can reuse four 192-pattern CPU-4State-Double owners. Across both native replay orders the 73 scores were bitwise exact and peak RSS was 568.50 MiB lower. The complete candidate verified the same final state at 83,388 evaluations and peaked at 2,796,460 KiB. Both whole timing orders missed quiet admission for one arm. The native build passed 78 CTests, the actual integrated-library contender replay, and resource and numerical recovery controls. The integrated Release/reference build passed 111 CTests and 560 fresh standing fits. [Measurements and reproduction](validation/nni-resident-recheck-site-bands-20261205.md)
+
 ## December 5 — LG sibling projection reuse across site classes
 
 The eligible GNU x86 LG+R4 branch optimizer reuses a sibling projection for sites in the same exact class at 10,000 taxa, 472 patterns and eight requested workers. Two quiet 4,096-coordinate replays reduced edge-outside time by about 13.2% with exact values, scales and branch scores. In three complete first rounds, the new path reproduced the fitted model, tree and independent likelihood. Load prevented a qualified full-round timing pair. Both native Release builds passed 78 CTests. The integrated Release/reference build passed 111 CTests and all 560 fresh standing fits. [Measurements and reproduction](validation/lg-sibling-site-representatives-20261205.md)

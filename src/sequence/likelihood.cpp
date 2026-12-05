@@ -4252,6 +4252,57 @@ std::array<double,3> EdgeLikelihood::derivatives(double length) const {
     }
     return result;
 }
+bool SequenceLikelihood::can_stream_cold_nni_recheck() const noexcept {
+#if defined(__x86_64__) || defined(_M_X64)
+    return impl_->handle<0 && !impl_->shared_root && !impl_->share_requested &&
+        !impl_->fixed_root && !impl_->block_patterns && impl_->substitution.states==4 &&
+        impl_->substitution.free_rate && impl_->substitution.rates.size()==4 && !MemoryBudget::current();
+#else
+    return false;
+#endif
+}
+std::optional<SequenceLikelihood::NniRecheckBlocks> SequenceLikelihood::make_nni_recheck_blocks() const {
+    constexpr std::size_t block_patterns=192;
+    if(!can_stream_cold_nni_recheck() || !impl_->synchronous_scalar_dna ||
+       impl_->patterns.masks.size()!=block_patterns*NniRecheckBlocks{}.size()) return std::nullopt;
+    NniRecheckBlocks blocks;
+    const auto& patterns=impl_->patterns;
+    try {
+        for(std::size_t block=0;block<blocks.size();++block) {
+            const auto begin=block*block_patterns,end=begin+block_patterns;
+            Patterns part{patterns.taxa,{patterns.masks.begin()+begin,patterns.masks.begin()+end},
+                                       {patterns.weights.begin()+begin,patterns.weights.begin()+end}};
+            auto owner=std::unique_ptr<SequenceLikelihood>(new SequenceLikelihood(std::make_unique<Impl>(
+                std::move(part),impl_->substitution,impl_->incremental,false,0)));
+            if(!owner->impl_->synchronous_scalar_dna) return std::nullopt;
+            owner->impl_->bank_allowed=false;
+            blocks[block]=std::move(owner);
+        }
+    } catch(const Error& error) {
+        if(error.code()!=ExitCode::resource) throw;
+        return std::nullopt;
+    }
+    return blocks;
+}
+double SequenceLikelihood::score_nni_recheck_blocks(NniRecheckBlocks& blocks,const CandidateTreeView& view) {
+    const auto& tree=view.tree();
+    double result=0;
+    for(auto& block:blocks) block->evaluate_impl(tree,&view,&result);
+    return result;
+}
+std::optional<double> SequenceLikelihood::try_nni_recheck_blocks(
+    std::optional<NniRecheckBlocks>& blocks,const CandidateTreeView& view) const {
+    if(can_stream_cold_nni_recheck()) {
+        try {
+            if(!blocks) blocks=make_nni_recheck_blocks();
+            if(blocks) return score_nni_recheck_blocks(*blocks,view);
+        } catch(const Error& error) {
+            if(error.code()!=ExitCode::resource) throw;
+        } catch(const std::bad_alloc&) {}
+    }
+    blocks.reset();
+    return std::nullopt;
+}
 double SequenceLikelihood::evaluate(const Tree& tree) {
     return evaluate_impl(tree,nullptr);
 }

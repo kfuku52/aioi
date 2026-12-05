@@ -570,6 +570,12 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
     const auto search_cap=options.search.max_evaluations-guide_evaluations;
     auto effective_search=options.search;effective_search.max_evaluations=search_cap;
     effective_search.spr_scoring_workers=options.threads;
+    effective_search.stream_cold_nni_rechecks=infer && options.threads==8 &&
+        !options.max_cpu_seconds && !options.memory_limit && !options.search.optimize_branches &&
+        report.reconciliation=="DTLX" && constant_undated && options.input.x_rate=="auto" &&
+        options.search.topology_moves=="nni" && options.root_search=="all" && !options.search.mad_rooting &&
+        report.alignment.datatype==Datatype::dna && report.model.base=="GTR" && free_rate &&
+        report.model.categories==4 && !report.model.invariant;
     effective_search.batch_capped_dtl_root_prefix=report.reconciliation=="DTL" &&
         !options.automatic_evaluations && !options.max_cpu_seconds && !options.max_wall_seconds;
     effective_search.mad_branch_newton=mad_branch_search&&constant_undated&&!options.mad_branch_brent;

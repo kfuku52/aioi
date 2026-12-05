@@ -1,3 +1,17 @@
+## December 5 — Four resident site blocks for ordinary NNI rechecks
+
+The integrated Release executable completed 560 fresh JC fits on the standing 112-input, 20-family suite. Each method used one worker and a common 60-second wall ceiling. Consumed times and evaluation counts varied. All scientific records matched the preceding panel. The audit verified 560 inventories, commands and peak RSS measurements, 336 native search contracts and 1,120 RF values. Missing, unavailable, failed, partial, timed-out and reused counts were zero. The standing suite covers the existing small-model paths. Separate native replays and a whole candidate verify the eligible large GTR case.
+
+| Method | Version | Successful / planned | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.1730 | 11.24 |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.1776 | 11.28 |
+| Aioi DL | 0.1.47-dev | 112/112 | 0.1336 | 0.2452 | 6.98 |
+| Aioi DTL | 0.1.47-dev | 112/112 | 0.1046 | 0.2294 | 7.00 |
+| Aioi DTLX | 0.1.47-dev | 112/112 | 0.0866 | 0.5742 | 9.08 |
+
+[Native fit validation](validation/nni-resident-recheck-site-bands-20261205.md)
+
 ## December 5 — LG sibling projection reuse across site classes
 
 The integrated Release executable completed 560 fresh JC fits on the standing 112-input, 20-family suite. Each method used one worker and a common 60-second wall ceiling. Consumed times and evaluation counts varied. All scientific records matched the preceding panel. The audit verified 560 inventories, commands and peak RSS measurements, 336 native search contracts and 1,120 RF values. Missing, unavailable, failed, partial, timed-out and reused counts were zero. The standing fixtures exercise the unchanged general path. The eligible 10,000-taxon LG+R4 branch phase is verified separately.
