@@ -1,3 +1,17 @@
+## December 5 — Four-worker independent DTLX verification
+
+The integrated Release executable completed 560 fresh JC fits on the standing 112-input, 20-family suite. Each method used one worker and a common 60-second wall ceiling. Consumed times and evaluation counts varied. Scientific records matched the preceding panel. The audit verified 560 inventories, commands and peak-RSS measurements, 336 native search contracts and 1,120 RF values. Missing, unavailable, failed, partial, timed-out and reused counts were zero. A separate native GTR+R4 comparison exercised positive-eta DTLX's four-worker final verifier.
+
+| Method | Version | Successful / planned | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.1762 | 11.24 |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.1808 | 11.29 |
+| Aioi DL | 0.1.47-dev | 112/112 | 0.1336 | 0.2485 | 6.96 |
+| Aioi DTL | 0.1.47-dev | 112/112 | 0.1046 | 0.2297 | 7.02 |
+| Aioi DTLX | 0.1.47-dev | 112/112 | 0.0866 | 0.5766 | 9.04 |
+
+[Four-worker DTLX verification validation](validation/dtlx-four-worker-final-verification-20261205.md)
+
 ## December 5 — Live internal partial slots in fixed-branch LG fits
 
 The integrated Release executable completed all 560 fresh JC fits on the standing 112-input, 20-family suite. Each method used one worker and shared a 60-second wall ceiling. Consumed times and evaluation counts varied. Scientific results matched the preceding panel. Independent verification covered 560 inventories, commands and peak-RSS measurements, 336 native search contracts and 1,120 RF values. Missing, unavailable, failed, partial, timed-out and reused counts were zero. The separate native Kew LG+R4 comparison exercised the new partial layout.

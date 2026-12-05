@@ -20,6 +20,13 @@ bool reference_lu_prefers_paired_backward() {
     return false;
 #endif
 }
+bool reference_lu_supports_four_workers() {
+#if AIOI_NATIVE_AVX20_ENABLED
+    return dense_avx::available_512() && __builtin_cpu_is("intel");
+#else
+    return false;
+#endif
+}
 DenseLu::DenseLu(std::vector<double> matrix,bool reference):n_(static_cast<std::size_t>(std::sqrt(matrix.size()))),original_(matrix),a_(std::move(matrix)),pivots_(n_),reference_(reference) {
     TimingScope timing(reference_?TimingPhase::reference_lu_factorization:TimingPhase::dtl_lu_factorization);
     if(!n_||n_*n_!=a_.size()) throw Error(ExitCode::numerical,"Dense LU requires a nonempty square matrix");
