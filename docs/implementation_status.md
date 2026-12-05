@@ -1,3 +1,7 @@
+## December 5 — Four site bands in fixed-branch GTR fits
+
+The nonshared x86 GTR+R4 fitter can score four independent 192-pattern BEAGLE bands at 768 patterns with eight requested workers. On 10,000 DNA copies in Simulation A, two qualified orders matched model, Q, tree and independent likelihood at 100 evaluations. Whole elapsed fell from 17.19 to 10.54 seconds and 17.15 to 10.78 seconds. CPU rose 6.38–7.17%, and maximum RSS rose about 12 MiB. Exact Sim A/B direct controls verified bitwise scores and joined owner recovery. Both 78-test native builds, 111 integrated Release/reference tests and all 560 fresh standing fits passed. [Measurements and reproduction](validation/gtr-four-bands-fixed-fit-20261205.md)
+
 ## December 5 — Four-worker independent DTLX verification
 
 Eligible Intel AVX-512 positive-eta DTLX analyses with eight requested workers use four final-verification workers at large family and species-tree sizes. Simulation A GTR+R4 with 10,000 copies and eta 0.5 matched all scientific outputs at 40 evaluations in both qualified orders. The whole process fell from 84.77 to 79.27 seconds and 84.39 to 78.84 seconds. Final verification saved 4.65–5.02 seconds, and peak RSS stayed within 4 KiB. Both native builds, 111 integrated Release/reference tests and 560 fresh standing fits passed. [Measurements and reproduction](validation/dtlx-four-worker-final-verification-20261205.md)

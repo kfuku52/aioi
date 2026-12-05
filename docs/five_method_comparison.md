@@ -1,3 +1,17 @@
+## December 5 — Four site bands in fixed-branch GTR fits
+
+The integrated Release executable completed 560 fresh JC fits in the 112-input, 20-family standing suite. Scientific results matched the preceding panel. Each method used one worker and a common 60-second wall ceiling. Consumed times and evaluation counts varied. Independent verification checked 560 inventories, commands and peak memories, 336 native search contracts and 1,120 RF values. Missing, unavailable, failed, partial, timed-out and reused counts were zero. A separate native GTR+R4 comparison exercised four simultaneous BEAGLE site bands with eight requested workers.
+
+| Method | Version | Successful / planned | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.1719 | 11.24 |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.1789 | 11.28 |
+| Aioi DL | 0.1.47-dev | 112/112 | 0.1336 | 0.2460 | 6.99 |
+| Aioi DTL | 0.1.47-dev | 112/112 | 0.1046 | 0.2279 | 7.06 |
+| Aioi DTLX | 0.1.47-dev | 112/112 | 0.0866 | 0.5707 | 8.90 |
+
+[Four-band GTR fitting validation](validation/gtr-four-bands-fixed-fit-20261205.md)
+
 ## December 5 — Four-worker independent DTLX verification
 
 The integrated Release executable completed 560 fresh JC fits on the standing 112-input, 20-family suite. Each method used one worker and a common 60-second wall ceiling. Consumed times and evaluation counts varied. Scientific records matched the preceding panel. The audit verified 560 inventories, commands and peak-RSS measurements, 336 native search contracts and 1,120 RF values. Missing, unavailable, failed, partial, timed-out and reused counts were zero. A separate native GTR+R4 comparison exercised positive-eta DTLX's four-worker final verifier.

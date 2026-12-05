@@ -1020,6 +1020,7 @@ struct SequenceLikelihood::Impl {
     Patterns patterns;Substitution substitution;int handle=-1;std::string backend;
     std::shared_ptr<const FixedRootPartials> fixed_root;
     const bool private_fit_band;
+    bool synchronous_scalar_dna = false;
     bool incremental;
     bool shared_root; // Conservative measured large-family path; cache policy remains independent.
     bool share_requested=false;
@@ -1047,6 +1048,7 @@ struct SequenceLikelihood::Impl {
     std::vector<BeagleOperation> operations;
     std::vector<double> transition_buffer;
     unsigned model_fit_workers = 1;
+    bool model_fit_exact_eight = false;
     unsigned model_fit_workers_used = 1;
     unsigned branch_rescore_workers_used = 1;
     bool adaptive_model_fit_classes=false,model_fit_classes_used=false;
@@ -2141,6 +2143,10 @@ struct SequenceLikelihood::Impl {
         try {
             if(!(info.flags&BEAGLE_FLAG_PROCESSOR_CPU)||!(info.flags&BEAGLE_FLAG_PRECISION_DOUBLE)) throw Error(ExitCode::numerical,"BEAGLE did not provide required CPU/double resource");
             backend=std::string(beagleGetVersion())+":"+info.resourceName+":"+info.implName;
+            const auto synchronous_flags = flags | BEAGLE_FLAG_COMPUTATION_SYNCH;
+            synchronous_scalar_dna = (info.flags & synchronous_flags) == synchronous_flags &&
+                !(info.flags & BEAGLE_FLAG_COMPUTATION_ASYNCH) &&
+                std::string_view(info.implName) == "CPU-4State-Double";
             set_pattern_data(compact);compact_tips=std::move(compact);
             checked(beagleSetStateFrequencies(handle,0,substitution.frequencies.data()),"state frequencies");
             checked(beagleSetCategoryWeights(handle,0,substitution.weights.data()),"category weights");
@@ -2968,11 +2974,12 @@ bool recoverable_beagle_band_failure(std::exception_ptr failure) {
 struct SequenceLikelihood::FixedModelFit::BeagleBands {
     static constexpr std::size_t minimum_patterns = 256, maximum_patterns = 512;
     static constexpr std::size_t minimum_gtr_patterns = 768, maximum_gtr_patterns = 1536;
+    const std::size_t count;
     const std::size_t width;
     const bool matrix_fit;
     const unsigned lane_workers;
-    std::array<std::unique_ptr<SequenceLikelihood>, 2> lanes;
-    std::array<std::array<double, maximum_gtr_patterns / 2>, 2> sites;
+    std::array<std::unique_ptr<SequenceLikelihood>, 4> lanes;
+    std::array<double, maximum_gtr_patterns> sites;
 
     static bool supports_pattern_count(std::size_t states, std::size_t count) {
         if (states == 4) return count >= minimum_gtr_patterns && count <= maximum_gtr_patterns && count % 2 == 0;
@@ -3003,12 +3010,15 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
     }
 
     BeagleBands(SequenceLikelihood& owner,const Tree& tree,bool beagle_matrix_fit)
-        : width(owner.impl_->patterns.masks.size() / 2), matrix_fit(beagle_matrix_fit),
+        : count(!beagle_matrix_fit && owner.impl_->substitution.states == 4 &&
+                owner.impl_->patterns.masks.size() == minimum_gtr_patterns &&
+                owner.impl_->model_fit_exact_eight && owner.impl_->synchronous_scalar_dna ? 4 : 2),
+          width(owner.impl_->patterns.masks.size() / count), matrix_fit(beagle_matrix_fit),
           lane_workers(matrix_fit ? owner.impl_->model_fit_workers / 2 : 1) {
         auto& kernel = *owner.impl_;
         if(kernel.fixed_root && !kernel.fixed_root->matches(tree)) kernel.promote_fixed_root();
         owner.release_workspace();
-        for (std::size_t lane = 0; lane < lanes.size(); ++lane) {
+        for (std::size_t lane = 0; lane < count; ++lane) {
             const auto begin = static_cast<std::ptrdiff_t>(lane * width);
             const auto& full = kernel.patterns;
             Patterns part{full.taxa,
@@ -3018,45 +3028,58 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
                 std::make_unique<Impl>(std::move(part), kernel.substitution, kernel.incremental, false, 0,
                                        kernel.fixed_root,true)));
             lanes[lane]->set_model_fit_workers(lane_workers);
+            if (count == 4 && !lanes[lane]->impl_->synchronous_scalar_dna)
+                throw Error(ExitCode::resource, "Four fit bands require synchronous scalar CPU resources");
         }
     }
 
     double evaluate(const Tree& tree, Impl& kernel) {
-        std::array<std::exception_ptr, 2> errors;
+        std::array<std::exception_ptr, 4> errors;
+        std::exception_ptr launch_error;
         const auto run = [&](std::size_t lane) {
             try {
                 auto& sequence = *lanes[lane];
-                // The owner finalizes both handles after joining, even if one
-                // lane throws while the other is in BEAGLE.
+                // Each lane owns its BEAGLE handle through the worker join.
                 sequence.evaluate_impl(tree, nullptr, nullptr, matrix_fit, false);
-                checked(beagleGetSiteLogLikelihoods(sequence.impl_->handle, sites[lane].data()), "fit band site likelihoods");
+                checked(beagleGetSiteLogLikelihoods(sequence.impl_->handle, sites.data() + lane * width), "fit band site likelihoods");
             } catch (...) {
                 errors[lane] = std::current_exception();
             }
         };
         auto* session = TimingSession::current();
-        TimingSession::WorkerMetrics metrics;
+        std::array<TimingSession::WorkerMetrics, 3> metrics;
         {
-            std::jthread worker([&] {
-                TimingSession local(session != nullptr);
-                run(1);
-                if (session) metrics = local.worker_metrics();
-            });
-            run(0);
+            std::array<std::jthread, 3> workers;
+            try {
+                for (std::size_t lane = 1; lane < count; ++lane) {
+                    workers[lane - 1] = std::jthread([&, lane] {
+                        TimingSession local(session != nullptr);
+                        run(lane);
+                        if (session) metrics[lane - 1] = local.worker_metrics();
+                    });
+                }
+            } catch (...) {
+                launch_error = std::current_exception();
+            }
+            if (!launch_error) run(0);
         }
-        if (session) session->merge_worker(metrics, 2 * lane_workers);
+        if (session && !launch_error)
+            for (std::size_t lane = 1; lane < count; ++lane)
+                session->merge_worker(metrics[lane - 1], count * lane_workers);
         // A recoverable failure may be retried; an independent scientific
         // error from either lane must still propagate.
         for (const auto& error : errors)
             if (error && !recoverable_beagle_band_failure(error)) std::rethrow_exception(error);
+        if (launch_error) std::rethrow_exception(launch_error);
         for (const auto& error : errors)
             if (error) std::rethrow_exception(error);
-        kernel.model_fit_workers_used = std::max(kernel.model_fit_workers_used,
-            std::max(1u, lanes[0]->model_fit_workers_used()) + std::max(1u, lanes[1]->model_fit_workers_used()));
+        unsigned workers_used = 0;
+        for (std::size_t lane = 0; lane < count; ++lane)
+            workers_used += std::max(1u, lanes[lane]->model_fit_workers_used());
+        kernel.model_fit_workers_used = std::max(kernel.model_fit_workers_used, workers_used);
         double total = 0;
-        for (std::size_t lane = 0; lane < lanes.size(); ++lane)
-            for (std::size_t site = 0; site < width; ++site)
-                total += sites[lane][site] * kernel.patterns.weights[lane * width + site];
+        for (std::size_t site = 0; site < kernel.patterns.weights.size(); ++site)
+            total += sites[site] * kernel.patterns.weights[site];
         if (std::isnan(total) || total == std::numeric_limits<double>::infinity())
             throw Error(ExitCode::numerical, "Invalid sequence log likelihood");
         return total;
@@ -3103,8 +3126,8 @@ void SequenceLikelihood::FixedModelFit::install(Substitution model) {
     }
     owner_.set_substitution_impl(std::move(model), false);
     try {
-        for (auto& lane : beagle_bands_->lanes)
-            lane->set_substitution(owner_.impl_->substitution);
+        for (std::size_t lane = 0; lane < beagle_bands_->count; ++lane)
+            beagle_bands_->lanes[lane]->set_substitution(owner_.impl_->substitution);
     } catch (...) {
         beagle_bands_.reset();
         try_beagle_bands_ = false;
@@ -3146,6 +3169,7 @@ void SequenceLikelihood::enable_model_fit_pattern_classes() {impl_->adaptive_mod
 bool SequenceLikelihood::model_fit_pattern_classes_used() const {return impl_->model_fit_classes_used;}
 void SequenceLikelihood::set_model_fit_workers(unsigned workers) {
     impl_->model_fit_workers = std::clamp(workers, 1u, 8u);
+    impl_->model_fit_exact_eight = workers == 8;
 }
 unsigned SequenceLikelihood::model_fit_workers_used() const { return impl_->model_fit_workers_used; }
 unsigned SequenceLikelihood::branch_rescore_workers_used() const { return impl_->branch_rescore_workers_used; }
