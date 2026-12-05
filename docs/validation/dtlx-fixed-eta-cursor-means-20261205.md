@@ -32,3 +32,7 @@ A separate macOS command-line check used the registered 100-copy and 500-species
 ## Integrated build
 
 The integrated macOS Release/reference executable passed all 111 CTests and 560 fresh standing five-method fits. The independent audit verified every inventory, process peak and command, 336 native search contracts and 1,120 RF values. All scientific records matched the preceding panel. [Standing panel](../five_method_comparison.md) · [Machine-readable evidence](dtlx-fixed-eta-cursor-means-20261205.json.gz)
+
+## Scaled eight-core CLI confirmation attempts
+
+A later command-line comparison used the committed sources `05c7174f` and `51fe869e` with the registered GTR+R4 sequence parameters and fixed D/T/L rates 0.4/0.001/0.2 on the same 10,000-copy simulation. The final baseline completed all 19,997 root placements and a fresh independent verification after 19,998 search evaluations. Its GNU elapsed was 342.57 seconds and peak RSS was 2,294,612 KiB. Measured activity from other processes reached 47.64% across its selected cores, above the 40% limit. The candidate failed every launch preview. The completed baseline and all setup or preview omissions are recorded individually. Zero paired CLI timings qualified. [Machine-readable evidence](dtlx-fixed-eta-cursor-means-20261205.json.gz)
