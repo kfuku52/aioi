@@ -1,5 +1,6 @@
 #include "aioi/likelihood.hpp"
 #include "fixed_model_pattern_classes.hpp"
+#include "beagle_private_row_pad.hpp"
 #include "aioi/detail/codon.hpp"
 #include "aioi/tree_update.hpp"
 #include "aioi/timing.hpp"
@@ -1091,6 +1092,8 @@ struct SequenceLikelihood::Impl {
     std::shared_ptr<const FixedRootPartials> fixed_root;
     std::shared_ptr<const FixedRootMatrixIds> fixed_matrices;
     const bool private_fit_band;
+    const bool private_nni_row_pad;
+    aioi_beagle::RowPadUpload* row_pad_upload=nullptr;
     bool synchronous_scalar_dna = false;
     bool incremental;
     bool shared_root; // Conservative measured large-family path; cache policy remains independent.
@@ -2193,8 +2196,8 @@ struct SequenceLikelihood::Impl {
     }
     Impl(Patterns p,Substitution s,bool cache,bool share,std::size_t maximum_block,
          std::shared_ptr<const FixedRootPartials> plan={},bool private_band=false,
-         std::shared_ptr<const FixedRootMatrixIds> matrix_plan={}):patterns(std::move(p)),substitution(std::move(s)),
-        fixed_root(std::move(plan)),fixed_matrices(std::move(matrix_plan)),private_fit_band(private_band),incremental(cache),shared_root(cache && share && patterns.taxa.size()>=1000),share_requested(share),
+         std::shared_ptr<const FixedRootMatrixIds> matrix_plan={},bool row_pad=false):patterns(std::move(p)),substitution(std::move(s)),
+        fixed_root(std::move(plan)),fixed_matrices(std::move(matrix_plan)),private_fit_band(private_band),private_nni_row_pad(row_pad),incremental(cache),shared_root(cache && share && patterns.taxa.size()>=1000),share_requested(share),
         beagle_subtree_scales(cache&&share&&!shared_root&&!maximum_block&&!MemoryBudget::current()&&
                             patterns.taxa.size()>=500&&substitution.free_rate&&substitution.rates.size()==4&&
                             (substitution.states==4||substitution.states==20)),
@@ -2246,6 +2249,19 @@ struct SequenceLikelihood::Impl {
     std::vector<unsigned char> compact_policy() const {
         std::vector<unsigned char> compact(patterns.taxa.size(),0);
 #if AIOI_ENABLE_COMPACT_TIPS
+        if(private_nni_row_pad) {
+            for(std::size_t tip=0;tip<compact.size();++tip) {
+                unsigned char kind=1;
+                for(const auto& column:patterns.masks) {
+                    const auto mask=column[tip];
+                    if(mask==15) kind=2;
+                    else if(mask>=16 || !std::has_single_bit(mask))
+                        throw Error(ExitCode::resource,"Private NNI row padding requires singleton or missing tips");
+                }
+                compact[tip]=kind;
+            }
+            return compact;
+        }
         for(std::size_t tip=0;tip<compact.size();++tip) {
             compact[tip]=std::all_of(patterns.masks.begin(),patterns.masks.end(),[&](const auto& column) {
                 const auto mask=column[tip];
@@ -2259,8 +2275,10 @@ struct SequenceLikelihood::Impl {
         for(std::size_t tip=0;tip<compact.size();++tip) {
             if(compact[tip]) {
                 std::vector<int> states(patterns.masks.size());
-                for(std::size_t site=0;site<states.size();++site)
-                    states[site]=std::countr_zero(patterns.masks[site][tip]);
+                for(std::size_t site=0;site<states.size();++site) {
+                    const auto mask=patterns.masks[site][tip];
+                    states[site]=compact[tip]==2 && mask==15 ? 4 : std::countr_zero(mask);
+                }
                 checked(beagleSetTipStates(handle,static_cast<int>(tip),states.data()),"compact tip states");
             } else {
                 std::vector<double> partial(patterns.masks.size()*substitution.states);
@@ -2276,7 +2294,7 @@ struct SequenceLikelihood::Impl {
         if(handle>=0) return;
         const int tips=static_cast<int>(patterns.taxa.size());
         auto compact=compact_policy();
-        const int compact_count=static_cast<int>(std::count(compact.begin(),compact.end(),1));
+        const int compact_count=static_cast<int>(std::count_if(compact.begin(),compact.end(),[](auto kind) {return kind!=0;}));
         BeagleInstanceDetails info{};
         const long flags=BEAGLE_FLAG_PROCESSOR_CPU|BEAGLE_FLAG_PRECISION_DOUBLE|BEAGLE_FLAG_THREADING_NONE|BEAGLE_FLAG_SCALING_MANUAL|BEAGLE_FLAG_SCALERS_LOG;
         // Ordinary owners retain full virtual capacity for stable partial IDs
@@ -2304,6 +2322,11 @@ struct SequenceLikelihood::Impl {
         try {
             if(!(info.flags&BEAGLE_FLAG_PROCESSOR_CPU)||!(info.flags&BEAGLE_FLAG_PRECISION_DOUBLE)) throw Error(ExitCode::numerical,"BEAGLE did not provide required CPU/double resource");
             backend=std::string(beagleGetVersion())+":"+info.resourceName+":"+info.implName;
+            if(private_nni_row_pad) {
+                row_pad_upload=synchronous_scalar_dna?aioi_beagle::find_row_pad(handle):nullptr;
+                if(!row_pad_upload)
+                    throw Error(ExitCode::resource,"Private NNI row padding requires the bundled scalar CPU backend");
+            }
             set_pattern_data(compact);compact_tips=std::move(compact);
             checked(beagleSetStateFrequencies(handle,0,substitution.frequencies.data()),"state frequencies");
             checked(beagleSetCategoryWeights(handle,0,substitution.weights.data()),"category weights");
@@ -2327,6 +2350,7 @@ struct SequenceLikelihood::Impl {
         end_branch();
         native_layout_valid=false;
         if(handle>=0) {beagleFinalizeInstance(handle);handle=-1;}
+        row_pad_upload=nullptr;
         auto drop=[](auto& values) noexcept {std::decay_t<decltype(values)> empty;values.swap(empty);};
         drop(matrix_lengths);drop(native_lengths);drop(dependencies);drop(node_tokens);
         drop(compact_root_pending);drop(compact_tips);
@@ -4305,6 +4329,19 @@ bool SequenceLikelihood::can_stream_cold_nni_recheck() const noexcept {
     return false;
 #endif
 }
+std::unique_ptr<SequenceLikelihood> SequenceLikelihood::make_nni_recheck_full_width() const {
+#if AIOI_GNU_X86_ROW_PAD && AIOI_ENABLE_COMPACT_TIPS && AIOI_NATIVE_AVX20_ENABLED
+    if(!impl_->synchronous_scalar_dna || impl_->patterns.taxa.size()!=10'000 ||
+       impl_->patterns.masks.size()!=768 || !aioi_beagle::row_pad_environment())
+        return {};
+    auto owner=std::unique_ptr<SequenceLikelihood>(new SequenceLikelihood(std::make_unique<Impl>(
+        impl_->patterns,impl_->substitution,impl_->incremental,false,0,nullptr,false,nullptr,true)));
+    owner->impl_->bank_allowed=false;
+    return owner;
+#else
+    return {};
+#endif
+}
 std::optional<SequenceLikelihood::NniRecheckBlocks> SequenceLikelihood::make_nni_recheck_blocks() const {
     constexpr std::size_t block_patterns=192;
     if(!can_stream_cold_nni_recheck() || !impl_->synchronous_scalar_dna ||
@@ -4331,19 +4368,38 @@ std::optional<SequenceLikelihood::NniRecheckBlocks> SequenceLikelihood::make_nni
 double SequenceLikelihood::score_nni_recheck_blocks(NniRecheckBlocks& blocks,const CandidateTreeView& view) {
     const auto& tree=view.tree();
     double result=0;
+    if(blocks.front()->impl_->private_nni_row_pad)
+        return blocks.front()->evaluate_impl(tree,&view,&result);
     for(auto& block:blocks) block->evaluate_impl(tree,&view,&result);
     return result;
 }
 std::optional<double> SequenceLikelihood::try_nni_recheck_blocks(
     std::optional<NniRecheckBlocks>& blocks,const CandidateTreeView& view) const {
-    if(can_stream_cold_nni_recheck()) {
+    if(!can_stream_cold_nni_recheck()) {
+        blocks.reset();
+        return std::nullopt;
+    }
+    if(!blocks || blocks->front()->impl_->private_nni_row_pad) {
         try {
-            if(!blocks) blocks=make_nni_recheck_blocks();
+            if(!blocks) {
+                if(auto owner=make_nni_recheck_full_width()) {
+                    blocks.emplace();
+                    blocks->front()=std::move(owner);
+                }
+            }
             if(blocks) return score_nni_recheck_blocks(*blocks,view);
         } catch(const Error& error) {
             if(error.code()!=ExitCode::resource) throw;
         } catch(const std::bad_alloc&) {}
+        // Drop the full-width owner's allocations before reserving the bands.
+        blocks.reset();
     }
+    try {
+        if(!blocks) blocks=make_nni_recheck_blocks();
+        if(blocks) return score_nni_recheck_blocks(*blocks,view);
+    } catch(const Error& error) {
+        if(error.code()!=ExitCode::resource) throw;
+    } catch(const std::bad_alloc&) {}
     blocks.reset();
     return std::nullopt;
 }
@@ -4361,6 +4417,8 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
     if(impl_->fixed_root && (view || MemoryBudget::current() || !impl_->fixed_root->matches(tree)))
         impl_->promote_fixed_root();
     Impl::FailureGuard recovery{*impl_,release_on_failure};
+    if(impl_->private_nni_row_pad && !aioi_beagle::row_pad_environment())
+        throw Error(ExitCode::resource,"Private NNI row padding requires normal floating-point controls");
     if(impl_->block_patterns) {
         double result=ordered_accumulator?*ordered_accumulator:0;
         for(std::size_t begin=0;begin<impl_->patterns.masks.size();begin+=impl_->block_patterns) {
@@ -4481,7 +4539,15 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
                 for(double rate:s.rates) {auto matrix=s.transition(node.length.value_or(.1)*rate);matrices.insert(matrices.end(),matrix.begin(),matrix.end());}
             }
             timing_count(TimingCounter::sequence_matrices);
-            checked(beagleSetTransitionMatrix(impl_->handle,impl_->transition_id(id),matrices.data(),1),"transition matrix");
+            const int matrix_id=impl_->transition_id(id);
+            if(impl_->row_pad_upload && node.leaf() && impl_->compact_tips[buffer[id]]==2) {
+                const int status=impl_->row_pad_upload->upload_row_pad(matrix_id,matrices.data());
+                if(status==BEAGLE_ERROR_OUT_OF_RANGE)
+                    throw Error(ExitCode::resource,"Private NNI row padding rejected the terminal matrix");
+                checked(status,"private NNI transition matrix");
+            } else {
+                checked(beagleSetTransitionMatrix(impl_->handle,matrix_id,matrices.data(),1),"transition matrix");
+            }
             impl_->matrix_lengths[id]=node.length.value_or(.1);
         }
     };

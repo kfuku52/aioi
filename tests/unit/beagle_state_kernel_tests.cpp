@@ -1,4 +1,6 @@
+#include "beagle_private_row_pad.hpp"
 #include <libhmsbeagle/beagle.h>
+#include <array>
 #include <algorithm>
 #include <bit>
 #include <cmath>
@@ -24,6 +26,73 @@ void reference(double* out,const int* states,const double* m1,const double* p2,c
         }
     }
 }
+#if AIOI_GNU_X86_ROW_PAD && AIOI_TEST_AVX20_ENABLED
+void private_row_pad() {
+    if(!__builtin_cpu_supports("avx")) return;
+    constexpr int patterns=768,cats=4,states=4;
+    constexpr long flags=BEAGLE_FLAG_PROCESSOR_CPU|BEAGLE_FLAG_PRECISION_DOUBLE|
+        BEAGLE_FLAG_THREADING_NONE|BEAGLE_FLAG_SCALING_MANUAL|BEAGLE_FLAG_SCALERS_LOG;
+    std::array<int,2> handles{-1,-1};
+    for(bool compact:{false,true}) {
+        BeagleInstanceDetails info{};
+        handles[compact]=beagleCreateInstance(2,compact?1:3,compact?2:0,states,patterns,
+                                              1,2,cats,1,nullptr,0,flags,flags,&info);
+        if(handles[compact]<0) {
+            if(handles[0]>=0) beagleFinalizeInstance(handles[0]);
+            checked(handles[compact]);
+        }
+    }
+
+    const struct RestoreMxcsr {
+        unsigned state=_mm_getcsr();
+        ~RestoreMxcsr() { _mm_setcsr(state); }
+    } restore;
+    _mm_setcsr(restore.state|0x20u);
+    try {
+        auto* upload=aioi_beagle::find_row_pad(handles[1]);
+        if(!upload) throw std::runtime_error("Missing private CPU4 row padding capability");
+        std::array<double,cats*states*states> matrix{};
+        for(int tip=0;tip<2;++tip) {
+            std::vector<int> observed(patterns);
+            std::vector<double> partials(patterns*states);
+            for(int site=0;site<patterns;++site) {
+                observed[site]=(site+tip*(site/5%2))%5;
+                for(int state=0;state<states;++state)
+                    partials[site*states+state]=observed[site]==states || observed[site]==state ? 1. : 0.;
+            }
+            checked(beagleSetTipPartials(handles[0],tip,partials.data()));
+            checked(beagleSetTipStates(handles[1],tip,observed.data()));
+            for(std::size_t i=0;i<matrix.size();++i) matrix[i]=static_cast<double>(1+(i+tip)%16)*0x1p-6;
+            matrix[0]=1.;matrix[1]=matrix[2]=matrix[3]=0x1p-54;
+            checked(beagleSetTransitionMatrix(handles[0],tip,matrix.data(),1.));
+            checked(upload->upload_row_pad(tip,matrix.data()));
+        }
+        const auto prune=[](int handle) {
+            const BeagleOperation op{2,BEAGLE_OP_NONE,BEAGLE_OP_NONE,0,0,1,1};
+            checked(beagleUpdatePartials(handle,&op,1,BEAGLE_OP_NONE));
+            std::vector<double> partials(patterns*states*cats);
+            checked(beagleGetPartials(handle,2,BEAGLE_OP_NONE,partials.data()));
+            return partials;
+        };
+        const auto reference=prune(handles[0]),actual=prune(handles[1]);
+        for(std::size_t i=0;i<actual.size();++i) {
+            ++checks;
+            if(std::bit_cast<std::uint64_t>(actual[i])!=std::bit_cast<std::uint64_t>(reference[i]))
+                throw std::runtime_error("Private row pad partial bit mismatch");
+        }
+        checked(beagleSetTransitionMatrix(handles[1],0,matrix.data(),.5));
+        checked(beagleSetTransitionMatrix(handles[1],1,matrix.data(),.75));
+        const auto stock=prune(handles[1]);
+        // Both compact tips are missing at site 4.
+        if(stock[4*states]!=.375 || stock[4*states]==actual[4*states])
+            throw std::runtime_error("Ordinary BEAGLE upload did not retain its scalar pad");
+    } catch(...) {
+        for(int handle:handles) beagleFinalizeInstance(handle);
+        throw;
+    }
+    for(int handle:handles) checked(beagleFinalizeInstance(handle));
+}
+#endif
 }
 int main() {try {
     bool require_vector=false,seen_vector=false;
@@ -65,5 +134,8 @@ int main() {try {
         checked(beagleFinalizeInstance(handle));
     }
     if(require_vector&&!seen_vector)throw std::runtime_error("Required AVX state/partial resource absent");
+#if AIOI_GNU_X86_ROW_PAD && AIOI_TEST_AVX20_ENABLED
+    private_row_pad();
+#endif
     std::cout<<checks<<" exact state/partial values passed, including missing states, aliases and partitions\n";
 } catch(const std::exception& e) {std::cerr<<e.what()<<'\n';return 1;}}

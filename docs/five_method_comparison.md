@@ -1,3 +1,17 @@
+## December 6 — Full-width NNI rechecks with exact missing DNA
+
+The integrated Release executable completed 560 fresh JC fits on the standing 112-input, 20-family suite. Each method used one worker and a common 60-second wall ceiling. Consumed times and evaluation counts varied. All scientific records matched the preceding panel. The audit verified 560 inventories, commands and peak RSS measurements, 336 native search contracts and 1,120 RF values. Missing, unavailable, failed, partial, timed-out and reused counts were zero. The standing suite verifies the general analysis path. The large GNU x86 GTR+R4/DTLX recheck dispatch is covered by separate native site/scale replays and a clean 10,000-copy CLI run.
+
+| Method | Version | Successful / planned | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.1833 | 11.25 |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.1907 | 11.29 |
+| Aioi DL | 0.1.47-dev | 112/112 | 0.1336 | 0.2635 | 7.08 |
+| Aioi DTL | 0.1.47-dev | 112/112 | 0.1046 | 0.2420 | 7.11 |
+| Aioi DTLX | 0.1.47-dev | 112/112 | 0.0866 | 0.6077 | 9.19 |
+
+[Native fit validation](validation/nni-missing-row-padding-20261206.md)
+
 ## December 5 — Four-state GTR root fold for native branch verification
 
 The integrated Release executable completed 560 fresh JC fits on the standing 112-input, 20-family suite. Each method used one worker and a common 60-second wall ceiling. Consumed times and evaluation counts varied. All scientific records matched the preceding panel. The audit verified 560 inventories, commands and peak RSS measurements, 336 native search contracts and 1,120 RF values. Missing, unavailable, failed, partial, timed-out and reused counts were zero. The standing suite covers the existing general scorer. The eligible Kew GTR+R4 native branch path is verified by separate exact phase replays and a first-round pair.

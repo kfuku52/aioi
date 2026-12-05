@@ -78,6 +78,16 @@ string(REPLACE "delete possibleResourceImplementations;" "// Ranked implementati
 # implementation has not yet acquired a public handle and still needs an owner.
 string(REPLACE "            int instance = instances->size();\n            instances->push_back(bestBeagle);"
     "            std::unique_ptr<beagle::BeagleImpl> pendingInstance(bestBeagle);\n            int instance = instances->size();\n            instances->push_back(bestBeagle);\n            pendingInstance.release();" core_suffix "${core_suffix}")
+string(PREPEND core_prefix "#include \"beagle_private_row_pad.hpp\"\n")
+string(APPEND core_suffix [=[
+
+aioi_beagle::RowPadUpload* aioi_beagle::find_row_pad(int instance) noexcept {
+    if (!instances || instance < 0 || static_cast<std::size_t>(instance) >= instances->size())
+        return nullptr;
+    auto* upload = dynamic_cast<RowPadUpload*>((*instances)[instance]);
+    return upload && upload->supports_row_pad() ? upload : nullptr;
+}
+]=])
 file(CONFIGURE OUTPUT "${CMAKE_BINARY_DIR}/beagle-overlay/beagle.cpp" CONTENT "${core_prefix}\n// Resource benchmarking API excluded in the aioi CPU subset.\n${core_suffix}" @ONLY)
 # findPlugin allocates PluginInfo before dlopen. Optional absent plugins throw,
 # so retain ownership until successful map insertion rather than leaking each
@@ -322,6 +332,24 @@ foreach(method IN ITEMS calcPartialsPartials calcStatesPartials)
 ${suffix}")
 endforeach()
 
+# Use a separate concrete subtype for the private CPU4 capability. Neither
+# standard BEAGLE class declarations nor transition setter bodies change.
+string(PREPEND cpu4_source "#include \"beagle_cpu4_row_pad.hpp\"\n")
+set(aioi_cpu4_factory "    BeagleImpl* impl = new BeagleCPU4StateImpl<REALTYPE, T_PAD_DEFAULT, P_PAD_DEFAULT>();")
+string(FIND "${cpu4_source}" "${aioi_cpu4_factory}" aioi_cpu4_factory_pos)
+if(aioi_cpu4_factory_pos LESS 0)
+    message(FATAL_ERROR "Audited BEAGLE four-state factory changed")
+endif()
+string(REPLACE "${aioi_cpu4_factory}" [=[
+    using Cpu4 = BeagleCPU4StateImpl<REALTYPE, T_PAD_DEFAULT, P_PAD_DEFAULT>;
+#if AIOI_GNU_X86_ROW_PAD && defined(AIOI_BEAGLE_X86_PARTIALS)
+    BeagleImpl* impl = std::is_same<REALTYPE, double>::value && patternCount == 768 && categoryCount == 4
+        ? static_cast<BeagleImpl*>(new aioi_beagle::Cpu4RowPad<BeagleCPU4StateImpl<double, 1, 0>>())
+        : new Cpu4();
+#else
+    BeagleImpl* impl = new Cpu4();
+#endif
+]=] cpu4_source "${cpu4_source}")
 file(CONFIGURE OUTPUT "${CMAKE_BINARY_DIR}/beagle-overlay/libhmsbeagle/CPU/BeagleCPU4StateImpl.hpp" CONTENT "${cpu4_source}" @ONLY)
 file(CONFIGURE OUTPUT "${CMAKE_BINARY_DIR}/beagle-overlay/libhmsbeagle/CPU/BeagleCPUImpl.hpp" CONTENT "${cpu_source}" @ONLY)
 add_library(aioi_beagle SHARED
@@ -396,7 +424,8 @@ foreach(target IN ITEMS aioi_beagle aioi_beagle_cpu)
         target_compile_definitions(${target} PRIVATE DLS_MACOS)
     endif()
 endforeach()
-target_include_directories(aioi_beagle INTERFACE "${AIOI_BEAGLE_SOURCE_DIR}")
+target_include_directories(aioi_beagle PRIVATE "${CMAKE_CURRENT_LIST_DIR}" INTERFACE "${AIOI_BEAGLE_SOURCE_DIR}")
+target_include_directories(aioi_beagle_cpu PRIVATE "${CMAKE_CURRENT_LIST_DIR}")
 target_link_libraries(aioi_beagle PRIVATE ${CMAKE_DL_LIBS})
 target_link_libraries(aioi_beagle_cpu PRIVATE aioi_beagle Threads::Threads)
 # Keep separate multiply/add operations without disabling the FMA ISA feature.

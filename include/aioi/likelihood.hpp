@@ -124,6 +124,7 @@ private:
     const Substitution& current_substitution() const noexcept;
     bool can_stream_cold_nni_recheck() const noexcept;
     using NniRecheckBlocks=std::array<std::unique_ptr<SequenceLikelihood>,4>;
+    std::unique_ptr<SequenceLikelihood> make_nni_recheck_full_width() const;
     std::optional<NniRecheckBlocks> make_nni_recheck_blocks() const;
     static double score_nni_recheck_blocks(NniRecheckBlocks&,const CandidateTreeView&);
     std::optional<double> try_nni_recheck_blocks(std::optional<NniRecheckBlocks>&,const CandidateTreeView&) const;

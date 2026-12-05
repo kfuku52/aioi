@@ -78,7 +78,7 @@ if(CMAKE_CXX_COMPILER_ID STREQUAL "AppleClang" AND CMAKE_CXX_FLAGS STREQUAL "" A
 endif()
 target_compile_definitions(aioi_core PRIVATE AIOI_ENABLE_COMPACT_TIPS=$<BOOL:${AIOI_ENABLE_COMPACT_TIPS}>)
 set_target_properties(aioi_core PROPERTIES CXX_EXTENSIONS OFF)
-target_include_directories(aioi_core PUBLIC include)
+target_include_directories(aioi_core PUBLIC include PRIVATE cmake)
 target_compile_options(aioi_core PRIVATE
     $<$<CXX_COMPILER_ID:GNU,Clang,AppleClang>:-Wall;-Wextra;-Wpedantic;-Wconversion;-Wshadow>
 )
@@ -535,6 +535,7 @@ if(BUILD_TESTING)
     add_test(NAME beagle_kernel_exact_regression COMMAND aioi_beagle_kernel_tests)
     add_executable(aioi_beagle_state_kernel_tests tests/unit/beagle_state_kernel_tests.cpp)
     target_compile_features(aioi_beagle_state_kernel_tests PRIVATE cxx_std_20)
+    target_include_directories(aioi_beagle_state_kernel_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
     target_link_libraries(aioi_beagle_state_kernel_tests PRIVATE aioi_beagle)
     add_dependencies(aioi_beagle_state_kernel_tests aioi_beagle_cpu)
     target_compile_definitions(aioi_beagle_state_kernel_tests PRIVATE AIOI_TEST_AVX20_ENABLED=$<BOOL:${aioi_beagle_avx20}>)
