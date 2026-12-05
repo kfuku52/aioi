@@ -1,3 +1,7 @@
+## December 5 — Cumulative checkpoint on two additional empirical loci
+
+An eight-physical-core native comparison of `aff12cd5` and `ce36dc15` used two further registered 10,000-species Kew alignments. On locus 4757 GTR+R4 with 585 DNA columns, equal first-round work took 229.36 → 118.90 seconds and peak RSS fell 75.69 MiB. On locus 4691 TL17 LG+R4 with 184 amino acid columns, the matched round took 300.23 → 256.47 seconds and peak RSS fell 516.54 MiB. Both pairs passed activity gates and matched their models, tree, trace, and independent likelihood. All four measurements use the registered round ceiling. Each native Release source passed 78 CTests. [Measurements and reproduction](validation/cumulative-kew-heldout-loci-20261205.md)
+
 ## December 5 — Cumulative empirical Kew search checkpoint
 
 An eight-physical-core comparison of goal-start `aff12cd5` and checkpoint `0864e696` repeated the first topology round on the 10,000-species Kew 4471 sequences. GTR+R4 elapsed was 307.59 → 198.91 seconds at 1,318,709 evaluations with peak RSS 2855.73 → 2668.07 MiB. LG+R4 elapsed was 497.89 → 359.94 seconds at 1,181,013 evaluations with peak RSS 4329.70 → 3315.89 MiB. Both pairs passed activity gates and matched the fitted model, tree, trace and independently verified likelihood. Each source passed 78 native CTests. The original LG baseline missed its quiet preview, and both arms of the fresh retry supplied the reported pair. [Measurements and reproduction](validation/cumulative-kew-integrated-20261205.md)
