@@ -1,3 +1,7 @@
+## December 5 — Kew 4471 at a shared 450-second search ceiling
+
+On the registered 10,000-species empirical locus, checkpoint `122bf74c` reached higher independently verified sequence likelihoods than goal-start `aff12cd5` at the same 450-second search ceiling. GTR+R4 reached 1,936,591 → 2,948,967 evaluations with a +230.8247 log-likelihood difference and GNU peak RSS 2870.43 → 2680.84 MiB. LG+R4 reached 895,671 → 1,251,617 with a +792.3410 difference and peak RSS 4335.53 → 3316.38 MiB. Both pairs used matched eight-core native allocations and passed the measured activity gates. The original GTR checkpoint missed preview. Its replacement used two fresh arms. [Measurements and reproduction](validation/cumulative-kew-current-matched-wall-20261205.md)
+
 ## December 5 — Simulation A DTLX through 512 NNI evaluations
 
 The goal-start `aff12cd5` and checkpoint `d314adb9` builds matched at 512 GTR+R4 positive-eta DTLX evaluations on the registered 10,000-copy, 1,000-species Simulation A family. Whole elapsed took 1249.17 → 908.93 seconds, process CPU 1241.05 → 916.71 and GNU peak RSS 2294.83 → 2167.33 MiB. Both fixed-root runs accepted the same single NNI and returned identical scientific output with fresh verification. The 11,861,143 structured solves took 645.66 → 477.40 seconds. Both eight-core native builds passed 78 CTests. [Measurements and reproduction](validation/cumulative-sim-a-dtlx-512-20261205.md)
