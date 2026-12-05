@@ -1,3 +1,7 @@
+## December 6 — Compact fully missing observations in the two independent TL17 LG bands
+
+Eligible GNU x86 10,000-tip, 184-pattern LG+R4 fits can use private missing-state row padding in the two independent 92-pattern AVX20 banks. On empirical TL17, paired fixed-branch 100-evaluation runs saved 24.04–24.55% elapsed, with 3.00–3.01 MiB higher GNU RSS. Model, Q, branch tree, trace, work and independently verified likelihood matched. Native 78 CTests and the width-92 regression passed. The actual integrated executable passed 111 CTests and 560 fresh standing fits. [Measurements and reproduction](validation/lg-tl17-two-fit-row-padding-20261206.md)
+
 ## December 6 — Compact fully missing observations in two interned 195-pattern LG fitting banks
 
 Eligible 10,000-tip, 195-pattern native x86 LG+R4 fixed-branch fits use private missing-state rows in the 97/98-pattern interned AVX20 banks. On real Kew4757, matching 100-evaluation orders reduced whole wall 27.70–27.84% and GNU peak RSS by 127.50 MiB, with exact fitted state, tree, trace, work and independently verified likelihood. Native 78 CTests, the 97/98 width checks, local 111 CTests and 560 fresh standing fits passed. [Measurements and reproduction](validation/lg-kew4757-two-fit-row-padding-20261206.md)

@@ -3522,6 +3522,8 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
               ((count==4 && matrix_plan) ||
                (count==2 && matrix_plan && owner.impl_->patterns.masks.size()==lg_interned_two_patterns &&
                 owner.impl_->taxa.size()==10000) ||
+               (count==2 && !matrix_plan && owner.impl_->patterns.masks.size()==184 &&
+                owner.impl_->taxa.size()==10000) ||
                (count==3 && !matrix_plan && owner.impl_->patterns.masks.size()==256 &&
                 owner.impl_->taxa.size()==10000))),
           lane_workers(matrix_fit ? owner.impl_->model_fit_workers / static_cast<unsigned>(count) : 1) {
