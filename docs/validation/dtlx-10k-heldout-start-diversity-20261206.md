@@ -29,6 +29,19 @@ Each arm targeted 1,800 seconds of whole elapsed. A full run used one start with
 
 All 16 full-versus-half comparisons met the 1,836-second arm maximum and 36-second consumed-time-pair gate. Actual estimated competing activity ranged from 23.13% to 49.30% against the registered 10% maximum, so zero of 16 comparisons qualified. Against the higher-objective full start, splitting reduced the objective by 747.67–16,830.75 and increased RF by 16–82 across the eight observed contrasts. In E DNA both split orders improved the observed objective and RF relative to the weaker full-B start. The recorded fit searches stopped at their wall ceilings, with zero convergence endpoints.
 
+## Model fitting in the four higher-objective full runs
+
+All four runs requested eight threads. Their runtime records reported one fitting worker, compact pattern classes and the shared native likelihood backend. The current branch-on path uses the serial fitting workspace. The timings below attribute time within each run. The sequence fit column includes its pruning work.
+
+| Panel | Start | Sequence fitting, s | All native preparation, exclusive s | Serial fitting pruning, lower bound s |
+| --- | --- | ---: | ---: | ---: |
+| D DNA | B | 994.0 | 1,241.5 | 945.3 |
+| D protein | B | 986.8 | 1,182.4 | 967.7 |
+| E DNA | A | 1,040.1 | 1,260.3 | 992.1 |
+| E protein | A | 1,006.6 | 1,193.0 | 987.0 |
+
+The lower bound subtracts the exclusive fitting time and all exclusive sequence-evaluation time from the inclusive fit interval. This charges sequence evaluation outside fitting against the bound as well. The fit uses a compact pruning workspace, so the bound accounts for 76–83% of native preparation and at least 53% of whole elapsed across the four runs. The recorded attribution motivates a comparison of the existing four-category worker path on the same ordinary branch-on searches.
+
 Jobs 134481081 and 134481113 collected the D panels. Initial E jobs 134481114 and 134481115 omitted all arms during NUMA placement setup. Their single registered replacements, 134481189 and 134481190, used the same inputs, runtime, commands and fit order, and ran all eight planned E arms. The initial omission receipts are retained. All four terminal archives and their 544 inventoried members passed SHA-256 verification. The first local aggregation used a Python version that lacks strict zip support. The same collector reran under Python 3.12, verified all 16 arm inventories and then sealed the full objective and resource ledger. Only after that seal was the independent truth archive opened for RF scoring.
 
 [Machine-readable evidence](dtlx-10k-heldout-start-diversity-20261206.json.gz)
