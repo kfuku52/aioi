@@ -221,6 +221,7 @@ struct UndatedDtl::Impl {
     mutable std::vector<std::size_t> root_species;
     mutable std::size_t direction_bytes=0;
     mutable bool root_reuse=false;
+    mutable bool active_root_eta_profile=false;
     void clear_root_means() const noexcept {
         if(!root_means_active) return;
         std::vector<MeanSlot>().swap(recent_means);
@@ -241,6 +242,7 @@ struct UndatedDtl::Impl {
     void clear_directions() const {
         directions.clear();direction_fifo.clear();direction_bytes=0;
         clear_root_means();fixed_root_eta=0;
+        active_root_eta_profile=false;
     }
     bool root_graph(const Tree& tree,std::vector<std::vector<NodeId>>& graph,std::vector<std::size_t>& tips) const {
         graph.assign(tree.nodes.size(),{});tips.assign(tree.nodes.size(),leaf_index.size());
@@ -928,8 +930,14 @@ void UndatedDtl::set_fixed_root_eta(double eta) const noexcept {
         impl_->fixed_root_eta=std::bit_cast<std::uint64_t>(eta);
 }
 RootInsideReuse::RootInsideReuse(const ReconciliationBackend* model,const Tree& tree,double fixed_eta):
+    RootInsideReuse(model,tree,fixed_eta,EtaProfile::inactive) {}
+RootInsideReuse::RootInsideReuse(const ReconciliationBackend* model,const Tree& tree,double fixed_eta,EtaProfile profile):
     RootInsideReuse(model,tree) {
-    if(const auto* native=dynamic_cast<const UndatedDtl*>(model)) native->set_fixed_root_eta(fixed_eta);
+    if(const auto* native=dynamic_cast<const UndatedDtl*>(model)) {
+        native->set_fixed_root_eta(fixed_eta);
+        native->impl_->active_root_eta_profile=native->impl_->root_reuse && fixed_eta==0. &&
+            profile==EtaProfile::active_incumbent;
+    }
 }
 void UndatedDtl::end_root_reuse() const {impl_->prepared_owner.reset();impl_->clear_directions();impl_->root_layout.clear();impl_->root_species.clear();impl_->root_reuse=false;}
 std::unique_ptr<detail::DtlGraftLikelihood> detail::DtlGraftLikelihood::make(const UndatedDtl& backend,const Tree& tree,unsigned workers,std::size_t radius) {
@@ -2135,18 +2143,35 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
     const auto eta_text_bytes=std::to_string(bits).size()+1;
     const bool cache_constant_cherries=eta>0&&requested_limits.bytes>64*1024*1024;
     const InsideCacheLimits default_inside_limits;
-    const bool reuse_parent_projections=release_grandchildren && owner && !owner->roots &&
-        !impl_->root_reuse && impl_->optimized && !impl_->triangular && impl_->reference_ready &&
+    const bool parent_projections_eligible=release_grandchildren && owner &&
+        impl_->optimized && !impl_->triangular && impl_->reference_ready &&
         impl_->optimized_recipients==OptimizedRecipients::positive_exceptions &&
         !MemoryBudget::current() && requested_limits.entries==default_inside_limits.entries &&
         requested_limits.bytes==default_inside_limits.bytes;
+    const bool reuse_parent_projections=parent_projections_eligible && !owner->roots && !impl_->root_reuse;
     constexpr std::size_t candidate_means_budget=4*1024*1024;
-    const bool reuse_candidate_means=reuse_parent_projections &&
+    const bool candidate_table_fits=
         impl_->n<=(candidate_means_budget-sizeof(Impl::CandidateMeans))/(Impl::mean_slots*sizeof(double));
+    const bool reuse_candidate_means=reuse_parent_projections && candidate_table_fits;
     if(!reuse_candidate_means) impl_->candidate_means.reset();
+    std::array<std::vector<double>,6> parent_projections;
+    std::unique_ptr<Impl::CandidateMeans> profile_table;
+    const RootCacheLimits default_root_limits;
+    if(parent_projections_eligible && owner->roots && impl_->root_reuse && impl_->active_root_eta_profile &&
+        !impl_->fixed_root_eta && !use_token_means && candidate_table_fits &&
+        root_limits.entries==default_root_limits.entries && root_limits.bytes==default_root_limits.bytes) {
+        // Profile trials can change eta or owner. Both the table and its zeroed
+        // tags belong to this one evaluation. Admit all scratch before use.
+        try {
+            profile_table=std::make_unique<Impl::CandidateMeans>(impl_->n);
+            for(auto& column:parent_projections) column.reserve(impl_->n);
+        } catch(const std::bad_alloc&) {
+            profile_table.reset();
+            decltype(parent_projections){}.swap(parent_projections);
+        }
+    }
     auto score_inside=[&]<bool UseProjections>() {
-        std::array<std::vector<double>,6> parent_projections;
-        Impl::CandidateMeans* table=nullptr;
+        auto* table=profile_table.get();
         if constexpr (UseProjections) {
             if(reuse_candidate_means) {
                 try {
@@ -2295,7 +2320,7 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
         };
         if(lazy) value(value,tree.root);else for(auto id:impl_->plan_order) value(value,id);
     };
-    if(reuse_parent_projections) score_inside.template operator()<true>();
+    if(reuse_parent_projections || profile_table) score_inside.template operator()<true>();
     else score_inside.template operator()<false>();
     // Replacing more than the entire clade cache on one proposal is a
     // measured loss of locality. Other cursors retain their normal admission.

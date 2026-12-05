@@ -166,6 +166,8 @@ public:
     RootInsideReuse(const ReconciliationBackend* model,const Tree& tree):model_(model) {if(model_) model_->enter_root_scan(tree);}
     // Opt in only when every eligible root in the scan uses this eta.
     RootInsideReuse(const ReconciliationBackend* model,const Tree& tree,double fixed_eta);
+    enum class EtaProfile { inactive, active_incumbent };
+    RootInsideReuse(const ReconciliationBackend* model,const Tree& tree,double fixed_eta,EtaProfile profile);
     ~RootInsideReuse() {if(model_) model_->leave_root_scan();}
     RootInsideReuse(const RootInsideReuse&)=delete;
     RootInsideReuse& operator=(const RootInsideReuse&)=delete;

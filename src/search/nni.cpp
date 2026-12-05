@@ -704,7 +704,9 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             // silently drops roots or calls a sampled scan exhaustive.
             RootCacheBudget cache_budget(model.reconciliation,options.root_cache);
             const double fixed_root_eta=parameters_active && model.profile_root_eta?0.:model.eta;
-            RootInsideReuse reuse(model.reconciliation,current,fixed_root_eta);
+            const auto profile=parameters_active && model.profile_root_eta?
+                RootInsideReuse::EtaProfile::active_incumbent:RootInsideReuse::EtaProfile::inactive;
+            RootInsideReuse reuse(model.reconciliation,current,fixed_root_eta,profile);
             const auto weights=root_weights(current);
             RootCandidates roots(current);
             EtaSeedWorkers seeds(parallel_root_eta && parameters_active?model.reconciliation:nullptr,current,options);
