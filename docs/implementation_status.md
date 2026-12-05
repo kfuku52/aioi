@@ -1,3 +1,7 @@
+## December 6 — Compact fully missing observations in two interned 195-pattern LG fitting banks
+
+Eligible 10,000-tip, 195-pattern native x86 LG+R4 fixed-branch fits use private missing-state rows in the 97/98-pattern interned AVX20 banks. On real Kew4757, matching 100-evaluation orders reduced whole wall 27.70–27.84% and GNU peak RSS by 127.50 MiB, with exact fitted state, tree, trace, work and independently verified likelihood. Native 78 CTests, the 97/98 width checks, local 111 CTests and 560 fresh standing fits passed. [Measurements and reproduction](validation/lg-kew4757-two-fit-row-padding-20261206.md)
+
 ## December 6 — Compact fully missing observations in shared three-band LG+R4 fitting
 
 Eligible 10,000-tip, 256-pattern GNU x86 LG+R4 fixed-branch fitting uses private missing-state pads in its existing 85/85/86-pattern shared AVX20 bands. Four quiet native 100-evaluation orders on independent Simulations A and B saved 12.56–13.66% whole wall. GNU peak RSS changed by 0–4 KiB in those comparisons. Fitted model, Q, tree, trace, all ordered captured site and scaling values, work counts and independent score matched. Composed native checks and the integrated Release/reference build passed, including 111 CTests and 560 fresh standing fits. [Measurements and reproduction](validation/lg-shared-fit-row-padding-20261206.md)

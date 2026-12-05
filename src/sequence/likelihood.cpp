@@ -3519,8 +3519,11 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
                 ? 4 : supports_three_lg_bands(*owner.impl_, tree, beagle_matrix_fit) ? 3 : 2),
           matrix_fit(beagle_matrix_fit),
           lg_row_pad(row_pad && matrix_fit && aioi_beagle::row_pad_environment() &&
-              ((count==4 && matrix_plan) || (count==3 && !matrix_plan &&
-                owner.impl_->patterns.masks.size()==256 && owner.impl_->taxa.size()==10000))),
+              ((count==4 && matrix_plan) ||
+               (count==2 && matrix_plan && owner.impl_->patterns.masks.size()==lg_interned_two_patterns &&
+                owner.impl_->taxa.size()==10000) ||
+               (count==3 && !matrix_plan && owner.impl_->patterns.masks.size()==256 &&
+                owner.impl_->taxa.size()==10000))),
           lane_workers(matrix_fit ? owner.impl_->model_fit_workers / static_cast<unsigned>(count) : 1) {
         auto& kernel = *owner.impl_;
         if(kernel.fixed_root && !kernel.fixed_root->matches(tree)) kernel.promote_fixed_root();
