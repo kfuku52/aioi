@@ -703,7 +703,8 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             // adaptive currently performs the full edge scan, too. It never
             // silently drops roots or calls a sampled scan exhaustive.
             RootCacheBudget cache_budget(model.reconciliation,options.root_cache);
-            RootInsideReuse reuse(model.reconciliation,current);
+            const double fixed_root_eta=parameters_active && model.profile_root_eta?0.:model.eta;
+            RootInsideReuse reuse(model.reconciliation,current,fixed_root_eta);
             const auto weights=root_weights(current);
             RootCandidates roots(current);
             EtaSeedWorkers seeds(parallel_root_eta && parameters_active?model.reconciliation:nullptr,current,options);
@@ -1163,7 +1164,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 if(model.reconciliation&&options.root_search!="fixed") {
                     ProgressPhase progress_phase("candidate_root_refinement");
                     RootCacheBudget cache_budget(model.reconciliation,options.root_cache);
-                    RootInsideReuse reuse(model.reconciliation,refined_tree);
+                    RootInsideReuse reuse(model.reconciliation,refined_tree,candidate.eta);
                     const auto weights=root_weights(refined_tree);
                     RootCandidates roots(refined_tree);
                     const auto table=root_table(roots,true);

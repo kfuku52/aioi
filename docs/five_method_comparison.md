@@ -1,3 +1,17 @@
+## December 5 — Fixed-eta recipient projection reuse during DTLX root scoring
+
+The integrated Release executable completed 560 fresh JC fits on the standing 112-input, 20-family suite. Each method used one worker and a common 60-second wall ceiling. Consumed times and evaluation counts varied. All scientific records matched the preceding panel. The audit verified 560 inventories, commands and peak RSS measurements, 336 native search contracts and 1,120 RF values. Missing, unavailable, failed, partial, timed-out and reused counts were zero. Separate native fixed-eta DTLX cursor trials on one physical core verified all 19,997 ordered root scores for the 10,000-copy family.
+
+| Method | Version | Successful / planned | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.1731 | 11.24 |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.1791 | 11.29 |
+| Aioi DL | 0.1.47-dev | 112/112 | 0.1336 | 0.2507 | 7.06 |
+| Aioi DTL | 0.1.47-dev | 112/112 | 0.1046 | 0.2327 | 7.08 |
+| Aioi DTLX | 0.1.47-dev | 112/112 | 0.0866 | 0.5805 | 8.96 |
+
+[Native fit validation](validation/dtlx-fixed-eta-cursor-means-20261205.md)
+
 ## December 5 — Packed three-tip rows at shorter LG+R4 widths
 
 The integrated Release executable reproduced the report for 560 exact-key JC fits on the standing 112-input, 20-family suite. Each method used one worker and a common 60-second wall ceiling. Consumed times and evaluation counts varied. All scientific records matched the preceding panel. The audit verified 560 inventories, commands and peak RSS measurements, 336 native search contracts and 1,120 RF values. All 560 complete inventories were reused from the preceding December 5 panel on the same host and timing epoch. The rebuilt executable and linked libraries had identical hashes. A fresh rerun had stopped for local disk capacity. Missing, unavailable, failed, partial and timed-out rows in the verified panel were zero. Separate native LG+R4 branch-search trials used eight physical cores, two 10,000-tip empirical plant loci and their prespecified first-sweep evaluation caps.

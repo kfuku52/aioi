@@ -1,5 +1,7 @@
 #include "aioi/detail/spr_dtl_neighborhood.hpp"
 #include "aioi/detail/cpu_budget.hpp"
+#include <exception>
+#include <new>
 #include <atomic>
 #include <future>
 #include "aioi/detail/verification_workers.hpp"
@@ -219,7 +221,27 @@ struct UndatedDtl::Impl {
     mutable std::vector<std::size_t> root_species;
     mutable std::size_t direction_bytes=0;
     mutable bool root_reuse=false;
-    void clear_directions() const {directions.clear();direction_fifo.clear();direction_bytes=0;}
+    void clear_root_means() const noexcept {
+        if(!root_means_active) return;
+        std::vector<MeanSlot>().swap(recent_means);
+        root_means_active=false;
+    }
+    struct RootMeansScope {
+        explicit RootMeansScope(const Impl& model) noexcept:owner(model),active(model.fixed_root_eta!=0),
+            exceptions(active?std::uncaught_exceptions():0) {
+            if(active && MemoryBudget::current()) owner.clear_root_means();
+        }
+        ~RootMeansScope() {
+            if(active && std::uncaught_exceptions()>exceptions) owner.clear_root_means();
+        }
+        const Impl& owner;
+        const bool active;
+        const int exceptions;
+    };
+    void clear_directions() const {
+        directions.clear();direction_fifo.clear();direction_bytes=0;
+        clear_root_means();fixed_root_eta=0;
+    }
     bool root_graph(const Tree& tree,std::vector<std::vector<NodeId>>& graph,std::vector<std::size_t>& tips) const {
         graph.assign(tree.nodes.size(),{});tips.assign(tree.nodes.size(),leaf_index.size());
         for(auto id:postorder(tree)) {
@@ -450,6 +472,14 @@ struct UndatedDtl::Impl {
     };
     static constexpr std::size_t mean_slots=256;
     mutable std::vector<MeanSlot> recent_means;
+    mutable std::uint64_t fixed_root_eta=0;
+    mutable bool root_means_active=false;
+    static constexpr std::size_t root_mean_limit=4*1024*1024;
+    // This table is additive to the original LRU limits and owns only means.
+    bool root_means_fit() const noexcept {
+        constexpr auto overhead=sizeof(MeanSlot)+64;
+        return n<=(root_mean_limit/mean_slots-overhead)/sizeof(double);
+    }
 
     const std::vector<double>& projected_means(const std::vector<double>& values,std::uint64_t token) const {
         if(recent_means.empty()) recent_means.resize(mean_slots);
@@ -460,6 +490,26 @@ struct UndatedDtl::Impl {
             slot.token=token;
         }
         return slot.means;
+    }
+    bool prepare_root_means() const {
+        if(root_means_active) return true;
+        try {
+            std::vector<MeanSlot> slots(mean_slots);
+            for(auto& slot:slots) slot.means.reserve(n);
+            // These backend scratch vectors are also used by the scalar
+            // recipient path. Reserve them before selecting token lookup so
+            // a later slot miss or collision needs no optional allocation.
+            subtree.reserve(n);ancestors.reserve(n);incomparable.reserve(n);
+            exception_rows.reserve(n);join_means_right.reserve(n);
+            recent_means.swap(slots);
+        } catch(const std::bad_alloc&) {
+            // No slot has been published. Preserve the ordinary cursor and
+            // decline further projection attempts in this root scope.
+            fixed_root_eta=0;
+            return false;
+        }
+        root_means_active=true;
+        return true;
     }
     RecipientAggregation reference_aggregation;
     ReferenceSolve reference_solve;
@@ -830,6 +880,14 @@ void UndatedDtl::begin_root_reuse(const Tree& tree) const {
     auto& p=*impl_;p.prepared_owner.reset();if(!p.optimized||!p.reuse_inside||tree.unrooted) return;
     if(p.root_reuse) invalid("Nested directional inside root scans are unsupported");
     p.clear_directions();p.root_reuse=p.root_graph(tree,p.root_layout,p.root_species);
+}
+void UndatedDtl::set_fixed_root_eta(double eta) const noexcept {
+    if(impl_->root_reuse && eta>0 && eta<=1)
+        impl_->fixed_root_eta=std::bit_cast<std::uint64_t>(eta);
+}
+RootInsideReuse::RootInsideReuse(const ReconciliationBackend* model,const Tree& tree,double fixed_eta):
+    RootInsideReuse(model,tree) {
+    if(const auto* native=dynamic_cast<const UndatedDtl*>(model)) native->set_fixed_root_eta(fixed_eta);
 }
 void UndatedDtl::end_root_reuse() const {impl_->prepared_owner.reset();impl_->clear_directions();impl_->root_layout.clear();impl_->root_species.clear();impl_->root_reuse=false;}
 std::unique_ptr<detail::DtlGraftLikelihood> detail::DtlGraftLikelihood::make(const UndatedDtl& backend,const Tree& tree,unsigned workers,std::size_t radius) {
@@ -1954,10 +2012,12 @@ ReconciliationScore UndatedDtl::evaluate_batched(const Tree& tree,double eta) co
     return score;
 }
 ReconciliationScore UndatedDtl::evaluate(const Tree& tree,double eta) const {
+    const Impl::RootMeansScope root_means{*impl_};
     MemoryBudget::poll();
     return evaluate_optimized(tree,eta,nullptr);
 }
 ReconciliationScore UndatedDtl::evaluate(const CandidateTreeView& view,double eta) const {
+    const Impl::RootMeansScope root_means{*impl_};
     MemoryBudget::poll();
     return evaluate_optimized(view.tree(),eta,&view);
 }
@@ -1984,7 +2044,7 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
         // Reserve the whole projection table before admitting clade/raw entries.
         inside_limits.entries-=Impl::mean_slots;
         inside_limits.bytes-=Impl::mean_slots*(sizeof(Impl::MeanSlot)+impl_->n*sizeof(double));
-    } else if(!impl_->recent_means.empty()) {
+    } else if(!impl_->root_means_active&&!impl_->recent_means.empty()) {
         std::vector<Impl::MeanSlot>().swap(impl_->recent_means);
     }
     impl_->constrain_cache(inside_limits);
@@ -2018,6 +2078,13 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
     } reset{impl_.get(),lazy};
     const auto root_limits=RootCacheBudget::current_for(this);
     const auto bits=std::bit_cast<std::uint64_t>(eta);
+    const bool root_means=impl_->fixed_root_eta && bits==impl_->fixed_root_eta &&
+        impl_->root_reuse && owner && owner->roots && lazy && impl_->optimized && !impl_->triangular &&
+        impl_->n>=511 && impl_->reference_ready &&
+        impl_->optimized_recipients==OptimizedRecipients::positive_exceptions &&
+        !MemoryBudget::current() && impl_->root_means_fit();
+    if(!root_means || !same_producer) impl_->clear_root_means();
+    const bool use_token_means=cache_means||(root_means&&impl_->prepare_root_means());
     const auto eta_text_bytes=std::to_string(bits).size()+1;
     const bool cache_constant_cherries=eta>0&&requested_limits.bytes>64*1024*1024;
     const InsideCacheLimits default_inside_limits;
@@ -2049,7 +2116,7 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
                 projected|=left_bit|right_bit;
             } else {
                 joined=join_impl(u->inside,v->inside,impl_->triangular,
-                                 cache_means?u->token:0,cache_means?v->token:0);
+                                 use_token_means?u->token:0,use_token_means?v->token:0);
             }
             auto value=std::make_shared<Impl::CachedInside>(Impl::CachedInside{std::move(joined),impl_->next_token++});
             if(eta>0) {

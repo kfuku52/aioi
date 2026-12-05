@@ -137,6 +137,7 @@ private:
     std::unique_ptr<UndatedDtl> clone_for_parallel_spr() const;
     friend class RootInsideReuse;
     void begin_root_reuse(const Tree&) const;
+    void set_fixed_root_eta(double) const noexcept;
     void end_root_reuse() const;
     struct Impl;
     ReconciliationScore evaluate_legacy(const Tree&,double) const;
@@ -163,6 +164,8 @@ private:
 class RootInsideReuse {
 public:
     RootInsideReuse(const ReconciliationBackend* model,const Tree& tree):model_(model) {if(model_) model_->enter_root_scan(tree);}
+    // Opt in only when every eligible root in the scan uses this eta.
+    RootInsideReuse(const ReconciliationBackend* model,const Tree& tree,double fixed_eta);
     ~RootInsideReuse() {if(model_) model_->leave_root_scan();}
     RootInsideReuse(const RootInsideReuse&)=delete;
     RootInsideReuse& operator=(const RootInsideReuse&)=delete;
