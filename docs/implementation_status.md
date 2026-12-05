@@ -1,3 +1,7 @@
+## December 5 — Two GTR fit bands at odd compressed widths
+
+The exact eight-request x86 GTR+R4 fixed-branch fitter can use two BEAGLE bands at odd 513–767 compressed patterns under the actual width-weighted compact-tip gate. At 100 evaluations on the registered Sim A and Kew 4757 slices, four qualified native pairs saved 8.62–9.62 seconds of wall with identical model, Q, tree, trace and fresh likelihood. True GNU peak RSS rose about 6 MiB. A fresh composed Kew pair saved 9.37 seconds. Both composed native builds passed 78 CTests and 14 linked controls. The integrated executable passed 111 Release/reference CTests and 560 fresh standing fits. [Measurements and reproduction](validation/gtr-odd-two-band-fixed-fit-20261205.md)
+
 ## December 5 — Native sequence frontiers across skipped SPR proposals
 
 The shared-root sequence scorer can reuse dependency state when the same SPR cursor skips scored revisions. Two qualified eight-core TL17 LG+R4 first-round pairs matched all scientific results at 1,025,241 evaluations and reduced whole wall from 238.17 → 228.91 and 236.46 → 225.56 seconds. GNU peak RSS fell 1.05–1.31 MiB. The scorer replaced 377,301,134 full-scan rows with 786,929 frontier rows and preserved numeric matrix and partial counts. Direct LG and GTR checks matched bitwise. Both native builds passed 78 CTests; the integrated Release/reference executable passed 111 CTests and 560 fresh audited standing fits. [Measurements and reproduction](validation/spr-skipped-view-frontier-20261205.md)

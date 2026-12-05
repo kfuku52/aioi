@@ -3033,7 +3033,9 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
     static bool supports_pattern_count(std::size_t states, std::size_t count, bool exactly_eight_workers) {
         if (states == 4) {
             const auto minimum = exactly_eight_workers ? minimum_two_band_gtr_patterns_at_eight : minimum_gtr_patterns;
-            return count >= minimum && count <= maximum_gtr_patterns && count % 2 == 0;
+            const bool short_exact_eight = exactly_eight_workers && count < minimum_gtr_patterns;
+            return count >= minimum && count <= maximum_gtr_patterns &&
+                   (short_exact_eight || count % 2 == 0);
         }
         return count >= minimum_patterns && count <= maximum_patterns && count % 2 == 0;
     }
@@ -3043,18 +3045,18 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
         const auto width = masks.size() / 2;
         const auto states = kernel.substitution.states;
         const auto state_limit = std::uint64_t{1} << states;
-        std::size_t compact_gain = 0;
+        std::size_t compact_site_gain = 0;
         for (std::size_t tip = 0; tip < kernel.patterns.taxa.size(); ++tip) {
             const auto one_hot = [tip, state_limit](const auto& column) {
                 return std::has_single_bit(column[tip]) && column[tip] < state_limit;
             };
             const bool left = std::all_of(masks.begin(), masks.begin() + width, one_hot);
             const bool right = std::all_of(masks.begin() + width, masks.end(), one_hot);
-            compact_gain += left != right;
+            if (left != right) compact_site_gain += left ? width : masks.size() - width;
         }
         // Charge the second transition-matrix allocation against the saving
         // in tip partials. These layouts have 2 matrix rows per tip.
-        const auto bytes_saved = compact_gain * width * states * 4 * sizeof(double);
+        const auto bytes_saved = compact_site_gain * states * 4 * sizeof(double);
         // The four-state BEAGLE resource allocates an extra column.
         const auto matrix_columns = states == 4 ? 5 : states;
         const auto extra_matrix_bytes = kernel.patterns.taxa.size() * 2 * 4 * states * matrix_columns * sizeof(double);
