@@ -70,3 +70,15 @@ All three pairs qualified on activity, memory and exact science. Each ordered sc
 Job 134467621 observed the stock 128 MiB FIFO over Simulation A's 19,997 actual root candidates. A direction can be requested only when the root lies in its excluded component or on the cut between components. The observer computed the latest possible root ordinal from the actual candidate order and checked that every directional lookup obeyed that bound. All scores, ranks and work counters matched the signed stock run.
 
 The stock cache held an average 13.19 MiB of expired directions at root boundaries, with a sampled 95th percentile of 44.24 MiB and a pre-final maximum of 57.42 MiB. There were 285,544 evictions of still-eligible directions while expired directions remained resident. These measurements identify stored values that a later root cannot use. A separate scoring comparison is needed to measure what retaining the other directions would save. [Machine-readable evidence](dtlx-root-cache-capacity-20261205.json.gz)
+
+### Purging expired directions
+
+Jobs 134468399 and 134469655 tested removing resident directions after their last possible root while preserving FIFO order among surviving entries. All timed arms scored 19,997 roots at the same 128 MiB directional and 64 MiB inside limits, DTL rates 0.12/0.04/0.20, and fixed eta 0.5 on a quiet physical core. Every ordered score and rank matched, and fresh DenseLU samples agreed within 7.28 × 10⁻¹¹. The phase includes geometry, setup and teardown.
+
+| Simulation and order | Stock → expiry root phase, s | Stock → expiry GNU peak RSS, KiB | Stock → expiry joins |
+| --- | ---: | ---: | ---: |
+| A, stock first | 235.064 → 194.647 | 165,780 → 131,984 | 3,865,955 → 3,206,416 |
+| A, expiry first | 234.695 → 194.043 | 165,776 → 131,988 | 3,865,955 → 3,206,416 |
+| B, stock first | 101.921 → 211.952 | 167,860 → 135,060 | 1,685,828 → 3,540,225 |
+
+Simulation A improved 17.19% and 17.32% in the two orders. The held-out Simulation B regressed 107.96% despite using 32.03 MiB less peak RSS. Its directional hits fell from 65,909 to 61,805 while joins more than doubled. The result failed the 2% noninferiority gate, so the conditional reversed B warmup and Simulation C were omitted. The policy remains experimental. [Machine-readable evidence](dtlx-root-cache-capacity-20261205.json.gz)
