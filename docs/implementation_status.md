@@ -1,3 +1,7 @@
+## December 6 — Reuse recipient projections for explicit 256 MiB active DTLX root profiles
+
+Eligible active root-eta profiles can use the existing per-evaluation recipient table with the explicit 256 MiB, 16,384-entry directional cache. Signed 10,000-copy GTR+R4 prefixes fell from 253.36 to 191.80 seconds on Simulation A and from 68.98 to 52.57 seconds on B, with exact trial scores, work and winners. GNU peak RSS rose by 5,472 and 4,172 KiB. The 128 MiB active default and explicit memory policy remained in force. The composed native guard and the integrated Release/reference build verified admission, 111 CTests and 560 fresh standing fits. [Measurements and reproduction](validation/dtlx-explicit-256-active-root-projections-20261206.md)
+
 ## December 6 — Compact fully missing observations in four LG+R4 fitting banks
 
 The eligible eight-worker GNU x86 LG+R4 fixed-root and fixed-branch fitter stores fully missing observations as compact tips in its four interned AVX20 banks. On Kew4471 (10,000 tips, 472 patterns), two native 100-evaluation whole-process orders fell from 52.90 to 39.84 seconds and from 53.52 to 40.57 seconds. GNU peak RSS changed by −4 and +3,072 KiB. The model, Q, tree, ordered trace, work counts and independent score matched. The composed native build reproduced those scientific outputs and passed the focused test. The integrated Release/reference executable passed 111 CTests and 560 fresh standing fits. [Measurements and reproduction](validation/lg-fixed-fit-row-padding-20261206.md)

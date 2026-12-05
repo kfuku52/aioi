@@ -2203,9 +2203,11 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
     std::array<std::vector<double>,6> parent_projections;
     std::unique_ptr<Impl::CandidateMeans> profile_table;
     const RootCacheLimits default_root_limits;
+    constexpr RootCacheLimits explicit_root_limits{256 * 1024 * 1024, 16'384};
     if(parent_projections_eligible && owner->roots && impl_->root_reuse && impl_->active_root_eta_profile &&
         !impl_->fixed_root_eta && !use_token_means && candidate_table_fits &&
-        root_limits.entries==default_root_limits.entries && root_limits.bytes==default_root_limits.bytes) {
+        ((root_limits.entries==default_root_limits.entries && root_limits.bytes==default_root_limits.bytes) ||
+         (root_limits.entries==explicit_root_limits.entries && root_limits.bytes==explicit_root_limits.bytes))) {
         // Profile trials can change eta or owner. Both the table and its zeroed
         // tags belong to this one evaluation. Admit all scratch before use.
         try {
