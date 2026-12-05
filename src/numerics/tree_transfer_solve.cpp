@@ -73,7 +73,15 @@ TreeTransferSolve::TreeTransferSolve(const Tree& tree,std::vector<double> diagon
         if(left_child_[id]==size_) leaves_.push_back(id);
         else {
             const auto l=left_child_[id],r=right_child_[id];
-            forks_.push_back({id,l,r,left_child_[l]==size_,left_child_[r]==size_});
+            const bool left_leaf=left_child_[l]==size_,right_leaf=left_child_[r]==size_;
+            bool symmetric_cherry=false;
+#if AIOI_X86_NOMINAL_RESIDUAL
+            static_assert(sizeof(Fork)==4*sizeof(NodeId));
+            symmetric_cherry=left_leaf && right_leaf &&
+                std::bit_cast<std::uint64_t>(diagonal_[l])==std::bit_cast<std::uint64_t>(diagonal_[r]) &&
+                std::bit_cast<std::uint64_t>(recipient_[l])==std::bit_cast<std::uint64_t>(recipient_[r]);
+#endif
+            forks_.push_back({id,l,r,left_leaf,right_leaf,symmetric_cherry});
             // These immutable multipliers are only used in the incoming pass
             // after factorization. Perform the same rounded addition once.
             left_gain_[id]=1+left_gain_[id];right_gain_[id]=1+right_gain_[id];
@@ -296,21 +304,53 @@ void TreeTransferSolve::solve_inplace(std::vector<double>& result,double toleran
     left_source_.resize(size_);right_source_.resize(size_);
     auto& total_source=incoming_;
     double norm=0;bool valid=true;
-    for(auto id:leaves_) {
+    const auto replay_leaf=[&](NodeId id) {
         valid&=std::isfinite(source[id]);norm=std::max(norm,std::abs(source[id]));
         node_source_[id]=total_source[id]=source[id]/static_cast<long double>(diagonal_[id]);
         valid&=std::isfinite(total_source[id]);
-    }
-    for(const auto& fork:forks_) {
-        const auto id=fork.id,l=fork.left,r=fork.right;
-        valid&=std::isfinite(source[id]);norm=std::max(norm,std::abs(source[id]));
-        left_source_[id]=(total_source[l]+total_gain_[l]*total_source[r])/denominator_[id];
-        right_source_[id]=(total_source[r]+total_gain_[r]*total_source[l])/denominator_[id];
-        node_source_[id]=(source[id]+left_[id]*(node_gain_[l]*right_source_[id]+node_source_[l])+
-            right_[id]*(node_gain_[r]*left_source_[id]+node_source_[r]))/diagonal_[id];
-        total_source[id]=node_source_[id]+left_source_[id]+right_source_[id];
-        valid&=std::isfinite(total_source[id]);
-    }
+    };
+    const auto replay_upward=[&]<bool paired_leaves>() {
+        if constexpr(!paired_leaves)
+            for(auto id:leaves_) replay_leaf(id);
+        for(const auto& fork:forks_) {
+            const auto id=fork.id,l=fork.left,r=fork.right;
+            bool reuse=false;
+#if AIOI_X86_NOMINAL_RESIDUAL
+            if constexpr(paired_leaves) {
+                // Every leaf has one parent and is needed first by that parent.
+                if(fork.symmetric_cherry) {
+                    const auto bits=std::bit_cast<std::uint64_t>(source[l]);
+                    constexpr auto exponent=std::uint64_t{0x7ff0000000000000ULL};
+                    reuse=(bits&exponent)!=exponent && bits==std::bit_cast<std::uint64_t>(source[r]);
+                }
+                if(reuse) {
+                    // The finite leaf RHS and both coefficients have identical bits,
+                    // including zero signs. Each repeated operation rounds the same way.
+                    norm=std::max(norm,std::abs(source[l]));
+                    const auto quotient=source[l]/static_cast<long double>(diagonal_[l]);
+                    node_source_[l]=total_source[l]=node_source_[r]=total_source[r]=quotient;
+                } else {
+                    if(fork.left_leaf) replay_leaf(l);
+                    if(fork.right_leaf) replay_leaf(r);
+                }
+            }
+#endif
+            valid&=std::isfinite(source[id]);norm=std::max(norm,std::abs(source[id]));
+            left_source_[id]=(total_source[l]+total_gain_[l]*total_source[r])/denominator_[id];
+            right_source_[id]=reuse?left_source_[id]:
+                (total_source[r]+total_gain_[r]*total_source[l])/denominator_[id];
+            node_source_[id]=(source[id]+left_[id]*(node_gain_[l]*right_source_[id]+node_source_[l])+
+                right_[id]*(node_gain_[r]*left_source_[id]+node_source_[r]))/diagonal_[id];
+            total_source[id]=node_source_[id]+left_source_[id]+right_source_[id];
+            valid&=std::isfinite(total_source[id]);
+        }
+    };
+#if AIOI_X86_NOMINAL_RESIDUAL
+    const bool normal_fp=size_>=1023 && normal_residual_fp_environment();
+    if(normal_fp) replay_upward.template operator()<true>();
+    else
+#endif
+        replay_upward.template operator()<false>();
     if(!valid) throw Error(ExitCode::numerical,"Nonfinite tree-transfer RHS elimination value");
     original_rhs_.resize(size_);
     const auto rhs_bytes=size_*sizeof(double);
@@ -351,8 +391,7 @@ void TreeTransferSolve::solve_inplace(std::vector<double>& result,double toleran
     }
 #endif
 #if AIOI_X86_NOMINAL_RESIDUAL
-    if(size_>=1023 && normal_residual_fp_environment() &&
-       nominal_residual_certified(result,maximum,norm,tolerance*std::max(norm,1e-100))) {
+    if(normal_fp && nominal_residual_certified(result,maximum,norm,tolerance*std::max(norm,1e-100))) {
         restore.committed=true;
         return;
     }
