@@ -16,3 +16,16 @@ Within each pair the fitted model and Q, returned tree and branch lengths, likel
 The original LG comparison, job 134413831, finished the checkpoint arm at 389.19 seconds wall, 829.66 seconds CPU and 3323.10 MiB peak RSS. Its goal-start arm exhausted the quiet preview. The paired LG result comes entirely from the fresh retry. Initial registrations 134413767 and 134413768 stopped during Python 3.6 chooser setup before timing. The corrected registrations reused the verified runtime archive.
 
 The receipt records exact executable and input digests, the CPU affinities, the commands, the output inventories and the original skipped arms. The comparison concerns one fixed-work round of Aioi sequence search. [Machine-readable receipt](cumulative-kew-integrated-20261205.json.gz)
+
+## GTR+R4 coordinate verification breakdown
+
+Native job 134462097 reran the registered DNA round with an observer on `edd254a3`. It sampled 890 of 56,938 branch-coordinate verifications. All sampled calls used eight workers and updated a median of 36 partial rows, with a range from 6 to 80. The observer reproduced the registered fitted model and Q, the tree, search trace, score and verification result at 1,318,709 logical evaluations. Internal sequence candidate and checked row counts differed between the two source checkpoints.
+
+| Component | Share of archived 60.377 s verification phase, s |
+| --- | ---: |
+| Union of intervals when a pruning worker was in its kernel | 43.93 |
+| Weighted root likelihood accumulation | 13.32 |
+| Preparation outside worker dispatch | 2.21 |
+| Dispatch time outside all worker kernel intervals | 0.82 |
+
+Each estimate scales the observer's measured share to the archived coordinate verification time. The owner's wait overlapped pruning and includes worker preemption. Subtracting the slowest lane's measured thread CPU leaves an optimistic 15.50 seconds, which cannot be attributed to scheduling alone. The directly isolated dispatch intervals correspond to 0.82 seconds. The observer reports where the program spends time during this workload. [Machine-readable receipt](cumulative-kew-integrated-20261205.json.gz)

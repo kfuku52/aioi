@@ -35,3 +35,18 @@ In the cumulative run, the current process high-water RSS reached 2,689.4 MiB at
 A separate native diagnostic, 134460897, sampled memory at individual operations in the same current-source workflow. At the first ordinary sequence recheck in the main NNI scan, RSS increased from 2,702.64 to 4,081.54 MiB. The lazy BEAGLE instance contributed 18.36 MiB at creation, followed by 938.42 MiB during tip upload and 422.12 MiB through the first likelihood evaluation after upload. The handle contained zero compact tips. The fast sequence precompute and DTL neighborhood showed unchanged main-stage RSS at the sampled checkpoints. The ordinary reconciliation recheck added 1.07 MiB.
 
 The instrumented run matched the current reference's final tree, Q, model, scores, search record, 83,388 evaluation count and independent verification. Its structured solve counter differed. The reported payload capacities describe allocated buffer sizes. The RSS and PSS changes describe pages resident at the sampled checkpoints. These readings localize the high-water increase and carry no performance comparison. [Machine-readable evidence](cumulative-dtlx-auto-cli-20261205.json.gz)
+
+### Cold ordinary likelihood replay
+
+Native job 134461626 captured the first ordinary sequence recheck in each 19,996-candidate NNI scan. The boundary scan made 38 ordinary rechecks and the main scan made 35. The frozen capture retained the tree in original node and child order and the exact fitted substitution model. Fresh replays on one physical core used the same CPU-4State-Double BEAGLE library. Scoring in successive 192-pattern blocks reproduced the whole-width total and all 768 site log likelihoods bit for bit in both stages and both run orders. Child-order reversal, a duplicated column, and model and tree restoration also matched.
+
+| Captured stage and order | Whole-width wall, s | Blocked wall, s | Whole-width GNU peak RSS, MiB | Blocked GNU peak RSS, MiB |
+| --- | ---: | ---: | ---: | ---: |
+| Main, whole-width first | 1.424 | 0.804 | 2,084.8 | 484.3 |
+| Main, blocked first | 1.408 | 0.811 | 2,084.8 | 484.3 |
+| Boundary, whole-width first | 1.390 | 0.793 | 2,084.8 | 484.3 |
+| Boundary, blocked first | 1.385 | 0.789 | 2,084.8 | 484.3 |
+
+Elapsed time includes parsing, handle setup and teardown. Competing core activity ranged from 1.46% to 3.01%, with at most 1.35 percentage points between partners. The measured memory and time apply to a fresh workspace for one contender. Later rechecks in the real search can reuse the ordinary whole-width workspace.
+
+The alignment contains 109,621 missing observations, with at least one in every sequence. The stock BEAGLE API assigns one missing-state padding value per transition matrix. For a tip to use this layout without changing the captured likelihood, all 16 category and parent-state projections of its missing-state vector would have to match that value exactly. In two local linked censuses, on macOS arm64 and a Linux x86-64 container, zero of 10,000 tips qualified in either captured tree and model. The 256 MiB capacity target required 2,819 qualifying tips. [Machine-readable evidence](cumulative-dtlx-auto-cli-20261205.json.gz)
