@@ -1,3 +1,7 @@
+## December 5 — Nominal x86 structured DTL residual certificate
+
+Eligible GNU x86-64 Release solves can certify their original x87 residual with a bounded binary64 replay. In the eight-core GTR+R4 positive-eta Sim A DTLX 512-evaluation comparison, whole elapsed fell from 934.96 to 822.36 seconds and peak RSS rose 1.49 MiB. Both runs accepted the same NNI and matched all scientific outputs and the independent objective. The composed 40-evaluation pair repeated the gain at 81.01 → 72.98 seconds with equal peak RSS. Native direct tests, native 78-test builds and the exact final product passed. The integrated Release/reference binary passed 111 CTests and the 560 fresh standing fits. The LG two single-arm receipts supply exactness evidence. [Measurements and reproduction](validation/x86-nominal-tree-residual-20261205.md)
+
 ## December 5 — Two GTR fit bands at odd compressed widths
 
 The exact eight-request x86 GTR+R4 fixed-branch fitter can use two BEAGLE bands at odd 513–767 compressed patterns under the actual width-weighted compact-tip gate. At 100 evaluations on the registered Sim A and Kew 4757 slices, four qualified native pairs saved 8.62–9.62 seconds of wall with identical model, Q, tree, trace and fresh likelihood. True GNU peak RSS rose about 6 MiB. A fresh composed Kew pair saved 9.37 seconds. Both composed native builds passed 78 CTests and 14 linked controls. The integrated executable passed 111 Release/reference CTests and 560 fresh standing fits. [Measurements and reproduction](validation/gtr-odd-two-band-fixed-fit-20261205.md)

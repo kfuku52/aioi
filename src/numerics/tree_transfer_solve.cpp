@@ -5,8 +5,18 @@
 #include <cstring>
 #include <algorithm>
 #include <array>
+#include <bit>
+#include <span>
 #include <cmath>
 #include <limits>
+
+#if defined(__linux__) && defined(__GNUC__) && !defined(__clang__) && defined(__x86_64__) && \
+    defined(__SSE2_MATH__) && FLT_EVAL_METHOD == 0 && FLT_RADIX == 2 && \
+    DBL_MANT_DIG == 53 && DBL_MAX_EXP == 1024 && LDBL_MANT_DIG == 64 && \
+    LDBL_MAX_EXP == 16384 && __SIZEOF_LONG_DOUBLE__ == 16 && \
+    defined(NDEBUG) && defined(__OPTIMIZE__) && !defined(__FAST_MATH__)
+#define AIOI_X86_NOMINAL_RESIDUAL 1
+#endif
 
 namespace aioi::detail {
 namespace {
@@ -69,6 +79,17 @@ TreeTransferSolve::TreeTransferSolve(const Tree& tree,std::vector<double> diagon
             left_gain_[id]=1+left_gain_[id];right_gain_[id]=1+right_gain_[id];
         }
     }
+#if AIOI_X86_NOMINAL_RESIDUAL
+    const std::array columns{&diagonal_,&left_,&right_,&recipient_};
+    for(std::size_t col=0;col<columns.size();++col) {
+        // Use magnitude bits so factor setup under a different FP policy
+        // cannot omit a coefficient from a later nearest-mode proof.
+        std::uint64_t maximum=0;
+        for(const auto value:*columns[col])
+            maximum=std::max(maximum,std::bit_cast<std::uint64_t>(value)&std::uint64_t{0x7fffffffffffffffULL});
+        residual_coefficients_[col]=std::bit_cast<double>(maximum);
+    }
+#endif
 }
 bool TreeTransferSolve::provably_non_m_matrix(const std::vector<NodeId>& order_,const std::vector<NodeId>& left_child_,const std::vector<NodeId>& right_child_) const {
     // Outward-rounded positive interval elimination. A certified nonpositive
@@ -186,6 +207,85 @@ bool TreeTransferSolve::residual_enclosed(const std::vector<double>& x,const std
     return true;
 }
 #endif
+#if AIOI_X86_NOMINAL_RESIDUAL
+namespace {
+bool normal_residual_fp_environment() noexcept {
+    std::uint16_t control = 0;
+    std::uint32_t mxcsr = 0;
+    __asm__ volatile("fnstcw %0" : "=m"(control));
+    __asm__ volatile("stmxcsr %0" : "=m"(mxcsr));
+    return (control & 0x0f3fU) == 0x033fU && (mxcsr & 0xffc0U) == 0x1f80U;
+}
+double residual_up(double value) noexcept {
+    return std::nextafter(value,std::numeric_limits<double>::infinity());
+}
+double upper_add(double a,double b) noexcept { return residual_up(a+b); }
+double upper_mul(double a,double b) noexcept { return residual_up(a*b); }
+}
+bool TreeTransferSolve::nominal_residual_certified(const std::vector<double>& x,double maximum,
+                                                   double rhs_max,double threshold) const {
+    if(!(threshold>0. && std::isfinite(threshold)) || size_>(std::uint64_t{1}<<48)-8)
+        return false;
+    const auto [diagonal,left,right,recipient]=residual_coefficients_;
+    const double n=static_cast<double>(size_);
+    const double additions=2*n+16.;
+    const double incoming=upper_mul(n,maximum);
+    const double remote=upper_mul(recipient,incoming);
+    const double local=upper_mul(upper_add(upper_add(diagonal,left),right),maximum);
+    // Limit every nominal intermediate well below binary64 overflow.
+    if(!(upper_add(upper_add(local,remote),rhs_max)<std::numeric_limits<double>::max()/4.) ||
+       !(incoming<std::numeric_limits<double>::max()/4.))
+        return false;
+
+    // Each incomparable species contributes once. Its addition path has
+    // at most 2N terms, and only the recipient product inherits that error.
+    // The short row terms, including subtracting b, have at most 16 steps.
+    // With k*u<=1/16, products of rounding factors deviate by <=2*k*u.
+    // Charge both binary64 and binary80 replays and both subnormal errors.
+    const double local_with_rhs=upper_add(local,rhs_max);
+    const double relative=upper_mul(0x1p-50,upper_add(upper_mul(16.,local_with_rhs),
+                                                        upper_mul(additions,remote)));
+    const double subnormal=upper_mul(upper_mul(32.*std::numeric_limits<double>::min(),additions),
+                                     upper_add(1.,recipient));
+    const double allowance=upper_add(relative,subnormal);
+    if(!(allowance<=threshold)) return false;
+
+    // The x87 fallback and the next solve overwrite these slots before any
+    // extended-precision read. Pack the nominal sums via byte copies.
+    auto storage=std::as_writable_bytes(std::span(node_source_));
+    const auto load=[&](NodeId id) {
+        double value;
+        std::memcpy(&value,storage.data()+id*sizeof(value),sizeof(value));
+        return value;
+    };
+    const auto store=[&](NodeId id,double value) {
+        std::memcpy(storage.data()+id*sizeof(value),&value,sizeof(value));
+    };
+    const auto subtotal=[&](NodeId id,bool leaf) {return leaf?x[id]:load(id);};
+    for(const auto& fork:forks_)
+        store(fork.id,x[fork.id]+subtotal(fork.left,fork.left_leaf)+subtotal(fork.right,fork.right_leaf));
+    store(root_,0.);
+    double residual=0.;
+    const auto check_leaf=[&](NodeId id,double in) {
+        const double value=diagonal_[id]*x[id]-recipient_[id]*in;
+        residual=std::max(residual,std::abs(value-original_rhs_[id]));
+    };
+    for(auto it=forks_.rbegin();it!=forks_.rend();++it) {
+        const auto id=it->id,l=it->left,r=it->right;
+        const double in=load(id);
+        const double left_in=in+subtotal(r,it->right_leaf);
+        const double right_in=in+subtotal(l,it->left_leaf);
+        double value=diagonal_[id]*x[id]-recipient_[id]*in;
+        value-=left_[id]*x[l];value-=right_[id]*x[r];
+        residual=std::max(residual,std::abs(value-original_rhs_[id]));
+        if(it->left_leaf) check_leaf(l,left_in);
+        else store(l,left_in);
+        if(it->right_leaf) check_leaf(r,right_in);
+        else store(r,right_in);
+    }
+    return upper_add(residual,allowance)<=threshold;
+}
+#endif
 void TreeTransferSolve::solve_inplace(std::vector<double>& result,double tolerance) const {
     const auto& source=result;
     if(source.size()!=size_||!(tolerance>0&&std::isfinite(tolerance)))
@@ -220,9 +320,15 @@ void TreeTransferSolve::solve_inplace(std::vector<double>& result,double toleran
         ~Restore() {if(!committed) std::memcpy(rhs,originals,bytes);}
     } restore{result.data(),original_rhs_.data(),rhs_bytes};
     incoming_[root_]=0;
+#if AIOI_X86_NOMINAL_RESIDUAL
+    double maximum=0.;
+#endif
     auto materialize=[&](NodeId id,long double incoming) {
         result[id]=static_cast<double>(node_gain_[id]*incoming+node_source_[id]);
         valid&=std::isfinite(result[id]);
+#if AIOI_X86_NOMINAL_RESIDUAL
+        maximum=std::max(maximum,std::abs(result[id]));
+#endif
     };
     for(auto it=forks_.rbegin();it!=forks_.rend();++it) {
         const auto id=it->id;
@@ -240,6 +346,13 @@ void TreeTransferSolve::solve_inplace(std::vector<double>& result,double toleran
 #if defined(__linux__) && defined(__aarch64__) && defined(__GNUC__) && FLT_RADIX == 2 && LDBL_MANT_DIG == 113 && DBL_MANT_DIG == 53 && defined(NDEBUG) && defined(__OPTIMIZE__) && !defined(__FAST_MATH__)
     if(size_>=1023 && normal_arm_fp_environment() &&
        residual_enclosed(result,original_rhs_,tolerance*std::max(norm,1e-100))) {
+        restore.committed=true;
+        return;
+    }
+#endif
+#if AIOI_X86_NOMINAL_RESIDUAL
+    if(size_>=1023 && normal_residual_fp_environment() &&
+       nominal_residual_certified(result,maximum,norm,tolerance*std::max(norm,1e-100))) {
         restore.committed=true;
         return;
     }

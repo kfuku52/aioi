@@ -1,5 +1,6 @@
 #pragma once
 #include "aioi/tree.hpp"
+#include <array>
 
 namespace aioi::detail {
 // Exact hierarchical elimination for a binary tree with uniform transfer to
@@ -28,6 +29,8 @@ private:
     std::vector<long double> total_gain_,node_gain_,left_gain_,right_gain_,denominator_;
     mutable std::vector<long double> node_source_,left_source_,right_source_,incoming_;
     mutable std::vector<double> original_rhs_;
+    std::array<double,4> residual_coefficients_{};
+    bool nominal_residual_certified(const std::vector<double>&,double,double,double) const;
     bool residual_enclosed(const std::vector<double>&,const std::vector<double>&,double) const;
     bool provably_non_m_matrix(const std::vector<NodeId>& order,
                               const std::vector<NodeId>& left,

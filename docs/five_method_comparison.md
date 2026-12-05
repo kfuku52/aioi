@@ -1,3 +1,17 @@
+## December 5 — Nominal x86 structured DTL residual certificate
+
+The integrated Release executable completed 560 fresh JC fits on the standing 112-input, 20-family suite. Each method used one worker and a common 60-second wall ceiling. Consumed times and evaluation counts varied. All scientific records matched the preceding panel. The audit verified 560 inventories, commands and peak RSS measurements, 336 native search contracts and 1,120 RF values. Missing, unavailable, failed, partial, timed-out and reused counts were zero. Separate native eight-core positive-eta DTLX comparisons exercised the GNU x86-64 path on a 10,000-copy GTR+R4 family.
+
+| Method | Version | Successful / planned | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.1742 | 11.24 |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.1815 | 11.29 |
+| Aioi DL | 0.1.47-dev | 112/112 | 0.1336 | 0.2466 | 7.01 |
+| Aioi DTL | 0.1.47-dev | 112/112 | 0.1046 | 0.2287 | 7.06 |
+| Aioi DTLX | 0.1.47-dev | 112/112 | 0.0866 | 0.5713 | 9.16 |
+
+[Nominal residual validation](validation/x86-nominal-tree-residual-20261205.md)
+
 ## December 5 — Two GTR fit bands at odd compressed widths
 
 The integrated Release executable completed 560 fresh JC fits on the standing 112-input, 20-family suite. Each method used one worker and a common 60-second wall ceiling. Consumed times and evaluation counts varied. All scientific records matched the preceding panel. The audit verified 560 inventories, commands and peak RSS measurements, 336 native search contracts and 1,120 RF values. Missing, unavailable, failed, partial, timed-out and reused counts were zero. Separate eight-core native tests exercised the odd-width GTR+R4 path on two registered 10,000-tip column slices.
