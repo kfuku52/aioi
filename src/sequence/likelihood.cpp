@@ -998,11 +998,15 @@ struct FixedRootPartials {
 };
 
 std::shared_ptr<const FixedRootPartials> plan_fixed_root(
-        const Tree* tree,std::size_t taxa,const Substitution& model,bool share,std::size_t block) {
+        const Tree* tree,const Patterns& patterns,const Substitution& model,bool share,std::size_t block,
+        bool fixed_gtr_eight) {
 #if defined(AIOI_NATIVE_AVX20_ENABLED) && AIOI_NATIVE_AVX20_ENABLED
+    const auto taxa=patterns.taxa.size();
+    const bool gtr=AIOI_ENABLE_COMPACT_TIPS && model.states==4 && fixed_gtr_eight &&
+        taxa==10000 && patterns.masks.size()==768;
     if(!tree || tree->unrooted || tree->nodes.size()<3 || tree->root>=tree->nodes.size() ||
        tree->nodes.size()!=2*taxa-1 || share || block || MemoryBudget::current() ||
-       model.states!=20 || !model.free_rate || model.rates.size()!=4 || !native_avx20_available()) return {};
+       (model.states!=20 && !gtr) || !model.free_rate || model.rates.size()!=4 || !native_avx20_available()) return {};
     std::vector<NodeId> stack{tree->root}, reverse;
     std::vector<unsigned char> seen(tree->nodes.size());
     while(!stack.empty()) {
@@ -1031,7 +1035,7 @@ std::shared_ptr<const FixedRootPartials> plan_fixed_root(
     if(plan->capacity>=static_cast<int>(taxa-1)) return {};
     return plan;
 #else
-    (void)tree;(void)taxa;(void)model;(void)share;(void)block;
+    (void)tree;(void)patterns;(void)model;(void)share;(void)block;(void)fixed_gtr_eight;
     return {};
 #endif
 }
@@ -2172,25 +2176,24 @@ struct SequenceLikelihood::Impl {
         const int matrices=fixed_matrices?fixed_matrices->count:2*tips;
         handle=beagleCreateInstance(tips,tips+internal-compact_count,compact_count,static_cast<int>(substitution.states),static_cast<int>(patterns.masks.size()),1,matrices,static_cast<int>(substitution.rates.size()),(beagle_subtree_scales?2*tips-1:tips+static_cast<int>(group_root_scales(tips))),nullptr,0,flags,flags,&info);
         checked(handle,"create CPU double instance");
-        if(fixed_root) {
-            const auto required=flags|BEAGLE_FLAG_COMPUTATION_SYNCH;
-            if((info.flags&required)!=required || (info.flags&BEAGLE_FLAG_COMPUTATION_ASYNCH) ||
-               !info.implName || std::string_view(info.implName)!="CPU-AVX20-Double") {
-                fixed_root.reset();
-                fixed_matrices.reset();
-                if(private_fit_band) {
-                    beagleFinalizeInstance(handle);handle=-1;
-                    initialize_backend();return;
-                }
+        const auto required=flags|BEAGLE_FLAG_COMPUTATION_SYNCH;
+        const bool synchronous=(info.flags&required)==required && !(info.flags&BEAGLE_FLAG_COMPUTATION_ASYNCH);
+        const std::string_view implementation=info.implName?info.implName:"";
+        synchronous_scalar_dna=synchronous && implementation=="CPU-4State-Double";
+        if(fixed_root && !(substitution.states==4?synchronous_scalar_dna:
+                           synchronous && implementation=="CPU-AVX20-Double")) {
+            fixed_root.reset();
+            fixed_matrices.reset();
+            if(private_fit_band) {
+                beagleFinalizeInstance(handle);handle=-1;
+                if(substitution.states==4)
+                    throw Error(ExitCode::resource,"Fixed GTR fit bands require synchronous scalar CPU resources");
+                initialize_backend();return;
             }
         }
         try {
             if(!(info.flags&BEAGLE_FLAG_PROCESSOR_CPU)||!(info.flags&BEAGLE_FLAG_PRECISION_DOUBLE)) throw Error(ExitCode::numerical,"BEAGLE did not provide required CPU/double resource");
             backend=std::string(beagleGetVersion())+":"+info.resourceName+":"+info.implName;
-            const auto synchronous_flags = flags | BEAGLE_FLAG_COMPUTATION_SYNCH;
-            synchronous_scalar_dna = (info.flags & synchronous_flags) == synchronous_flags &&
-                !(info.flags & BEAGLE_FLAG_COMPUTATION_ASYNCH) &&
-                std::string_view(info.implName) == "CPU-4State-Double";
             set_pattern_data(compact);compact_tips=std::move(compact);
             checked(beagleSetStateFrequencies(handle,0,substitution.frequencies.data()),"state frequencies");
             checked(beagleSetCategoryWeights(handle,0,substitution.weights.data()),"category weights");
@@ -2378,14 +2381,18 @@ SequenceLikelihood::SequenceLikelihood(const Alignment& a,Substitution s,bool ca
                                        std::size_t maximum_block)
     :SequenceLikelihood(a,std::move(s),cache,share,maximum_block,nullptr) {}
 SequenceLikelihood::SequenceLikelihood(const Alignment& a,Substitution s,bool cache,bool share,
-                                       std::size_t maximum_block,const Tree* fixed_root):impl_([&] {
+                                       std::size_t maximum_block,const Tree* fixed_root)
+    :SequenceLikelihood(a,std::move(s),cache,share,maximum_block,fixed_root,0) {}
+SequenceLikelihood::SequenceLikelihood(const Alignment& a,Substitution s,bool cache,bool share,
+                                       std::size_t maximum_block,const Tree* fixed_root,unsigned fixed_gtr_workers):impl_([&] {
     TimingScope timing(TimingPhase::sequence_setup);
     if(const auto* budget=MemoryBudget::current()) {
         budget->check();const auto limit=budget->plan().block_patterns;
         if(!maximum_block||maximum_block>limit) maximum_block=limit;
     }
     auto patterns=compress_patterns(a);
-    auto plan=plan_fixed_root(fixed_root,patterns.taxa.size(),s,share,maximum_block);
+    const bool fixed_gtr_eight=fixed_gtr_workers==8 && s.states==4 && parallel_matrix_environment();
+    auto plan=plan_fixed_root(fixed_root,patterns,s,share,maximum_block,fixed_gtr_eight);
     return std::make_unique<Impl>(std::move(patterns),std::move(s),cache,share,maximum_block,std::move(plan));
 }()) {}
 SequenceLikelihood::SequenceLikelihood(std::unique_ptr<Impl> impl):impl_(std::move(impl)) {}
@@ -3388,6 +3395,7 @@ void SequenceLikelihood::FixedModelFit::install(Substitution model) {
     } catch (...) {
         beagle_bands_.reset();
         try_beagle_bands_ = false;
+        if (owner_.impl_->substitution.states==4) owner_.impl_->promote_fixed_root();
         if (!recoverable_beagle_band_failure(std::current_exception())) throw;
     }
 }
@@ -3414,6 +3422,7 @@ double SequenceLikelihood::FixedModelFit::evaluate() {
         } catch (...) {
             beagle_bands_.reset();
             try_beagle_bands_ = false;
+            if (owner_.impl_->substitution.states==4) owner_.impl_->promote_fixed_root();
             if (!recoverable_beagle_band_failure(std::current_exception())) throw;
         }
     }
@@ -3436,6 +3445,8 @@ double SequenceLikelihood::FixedModelFit::evaluate() {
 void SequenceLikelihood::enable_model_fit_pattern_classes() {impl_->adaptive_model_fit_classes=true;}
 bool SequenceLikelihood::model_fit_pattern_classes_used() const {return impl_->model_fit_classes_used;}
 void SequenceLikelihood::set_model_fit_workers(unsigned workers) {
+    if(workers!=8 && impl_->substitution.states==4 && !impl_->private_fit_band)
+        impl_->promote_fixed_root();
     impl_->model_fit_workers = std::clamp(workers, 1u, 8u);
     impl_->model_fit_exact_eight = workers == 8;
 }

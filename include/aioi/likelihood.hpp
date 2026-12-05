@@ -64,6 +64,9 @@ public:
     // candidate/edge request transitions to the normal owned workspace.
     SequenceLikelihood(const Alignment&, Substitution, bool incremental, bool share_root_partials,
                        std::size_t block_patterns,const Tree* fixed_root);
+    // Raw worker request for the fixed GTR+R4 CLI fit.
+    SequenceLikelihood(const Alignment&, Substitution, bool incremental, bool share_root_partials,
+                       std::size_t block_patterns,const Tree* fixed_root,unsigned fixed_gtr_workers);
     ~SequenceLikelihood();
     SequenceLikelihood(const SequenceLikelihood&) = delete;
     SequenceLikelihood& operator=(const SequenceLikelihood&) = delete;
