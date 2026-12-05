@@ -951,6 +951,33 @@ void sequence_postorder(const Tree& tree,std::vector<NodeId>& order) {
 }
 }
 namespace {
+struct FixedRootMatrixIds {
+    std::vector<int> id;
+    std::vector<unsigned char> publisher;
+    int count=0;
+};
+
+std::shared_ptr<const FixedRootMatrixIds> plan_fixed_root_matrices(const Tree& tree) {
+    std::vector<NodeId> order;
+    sequence_postorder(tree,order);
+    auto plan=std::make_shared<FixedRootMatrixIds>();
+    plan->id.assign(tree.nodes.size(),-1);
+    plan->publisher.assign(tree.nodes.size(),0);
+    std::unordered_map<std::uint64_t,int> ids;
+    ids.reserve(order.size()-1);
+    for(auto id:order) {
+        if(id==tree.root) continue;
+        const auto length=tree.nodes[id].length.value_or(.1);
+        const auto [entry,first]=ids.try_emplace(std::bit_cast<std::uint64_t>(length),plan->count);
+        plan->id[id]=entry->second;
+        plan->publisher[id]=first;
+        plan->count+=first;
+    }
+    // Leave near-unique trees on their existing matrix layout.
+    if(static_cast<std::size_t>(plan->count)>(order.size()-1)-(order.size()-1)/8) return {};
+    return plan;
+}
+
 struct FixedRootPartials {
     Tree tree;
     std::vector<int> slot;
@@ -1019,6 +1046,7 @@ struct SequenceLikelihood::Impl {
     };
     Patterns patterns;Substitution substitution;int handle=-1;std::string backend;
     std::shared_ptr<const FixedRootPartials> fixed_root;
+    std::shared_ptr<const FixedRootMatrixIds> fixed_matrices;
     const bool private_fit_band;
     bool synchronous_scalar_dna = false;
     bool incremental;
@@ -1111,6 +1139,13 @@ struct SequenceLikelihood::Impl {
         return incremental && (model.free_rate || model.states==20 || model.states==61) && !MemoryBudget::current();
     }
     struct MatrixBatch;
+    int transition_id(NodeId id) const {
+        return fixed_matrices ? fixed_matrices->id[id] : static_cast<int>(id);
+    }
+    bool needs_matrix(const Tree& tree,NodeId id) const {
+        return id!=tree.root && (!fixed_matrices || fixed_matrices->publisher[id]) &&
+            matrix_lengths[id]!=tree.nodes[id].length.value_or(.1);
+    }
     static std::pair<std::uint64_t,std::size_t> transition_slot(double length) {
         // Negative zero is the same identity transition as positive zero.
         const auto key=std::bit_cast<std::uint64_t>(length==0?0.:length);
@@ -2037,8 +2072,9 @@ struct SequenceLikelihood::Impl {
         m.key=key;m.token=fresh_token();timing_count(TimingCounter::outside_messages);
     }
     Impl(Patterns p,Substitution s,bool cache,bool share,std::size_t maximum_block,
-         std::shared_ptr<const FixedRootPartials> plan={},bool private_band=false):patterns(std::move(p)),substitution(std::move(s)),
-        fixed_root(std::move(plan)),private_fit_band(private_band),incremental(cache),shared_root(cache && share && patterns.taxa.size()>=1000),share_requested(share),
+         std::shared_ptr<const FixedRootPartials> plan={},bool private_band=false,
+         std::shared_ptr<const FixedRootMatrixIds> matrix_plan={}):patterns(std::move(p)),substitution(std::move(s)),
+        fixed_root(std::move(plan)),fixed_matrices(std::move(matrix_plan)),private_fit_band(private_band),incremental(cache),shared_root(cache && share && patterns.taxa.size()>=1000),share_requested(share),
         beagle_subtree_scales(cache&&share&&!shared_root&&!maximum_block&&!MemoryBudget::current()&&
                             patterns.taxa.size()>=500&&substitution.free_rate&&substitution.rates.size()==4&&
                             (substitution.states==4||substitution.states==20)),
@@ -2125,15 +2161,17 @@ struct SequenceLikelihood::Impl {
         const long flags=BEAGLE_FLAG_PROCESSOR_CPU|BEAGLE_FLAG_PRECISION_DOUBLE|BEAGLE_FLAG_THREADING_NONE|BEAGLE_FLAG_SCALING_MANUAL|BEAGLE_FLAG_SCALERS_LOG;
         // Ordinary owners retain full virtual capacity for stable partial IDs
         // on promotion. Only private bands with an immutable tree can allocate
-        // less. Scale, tip and transition IDs keep their existing layout.
+        // less. Scale and tip IDs keep their existing layout.
         const int internal=fixed_root && private_fit_band ? fixed_root->capacity : std::max(1,tips-1);
-        handle=beagleCreateInstance(tips,tips+internal-compact_count,compact_count,static_cast<int>(substitution.states),static_cast<int>(patterns.masks.size()),1,2*tips,static_cast<int>(substitution.rates.size()),(beagle_subtree_scales?2*tips-1:tips+static_cast<int>(group_root_scales(tips))),nullptr,0,flags,flags,&info);
+        const int matrices=fixed_matrices?fixed_matrices->count:2*tips;
+        handle=beagleCreateInstance(tips,tips+internal-compact_count,compact_count,static_cast<int>(substitution.states),static_cast<int>(patterns.masks.size()),1,matrices,static_cast<int>(substitution.rates.size()),(beagle_subtree_scales?2*tips-1:tips+static_cast<int>(group_root_scales(tips))),nullptr,0,flags,flags,&info);
         checked(handle,"create CPU double instance");
         if(fixed_root) {
             const auto required=flags|BEAGLE_FLAG_COMPUTATION_SYNCH;
             if((info.flags&required)!=required || (info.flags&BEAGLE_FLAG_COMPUTATION_ASYNCH) ||
                !info.implName || std::string_view(info.implName)!="CPU-AVX20-Double") {
                 fixed_root.reset();
+                fixed_matrices.reset();
                 if(private_fit_band) {
                     beagleFinalizeInstance(handle);handle=-1;
                     initialize_backend();return;
@@ -2215,7 +2253,7 @@ struct SequenceLikelihood::Impl::MatrixBatch {
         requests=0;misses=0;current=0;
         for(auto id:order) {
             const auto length=tree.nodes[id].length.value_or(.1);
-            if(id==tree.root || owner.matrix_lengths[id]==length) continue;
+            if(!owner.needs_matrix(tree,id)) continue;
             for(double rate:owner.substitution.rates) {
                 const double effective=length*rate;
                 if(!(effective>=0 && std::isfinite(effective))) return false;
@@ -2974,6 +3012,7 @@ bool recoverable_beagle_band_failure(std::exception_ptr failure) {
 struct SequenceLikelihood::FixedModelFit::BeagleBands {
     static constexpr std::size_t minimum_patterns = 256, maximum_patterns = 512;
     static constexpr std::size_t minimum_gtr_patterns = 768, maximum_gtr_patterns = 1536;
+    const std::shared_ptr<const FixedRootMatrixIds> matrix_plan;
     const std::size_t count;
     const bool matrix_fit;
     std::array<std::size_t, 5> offsets{};
@@ -3009,13 +3048,56 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
         return bytes_saved >= 2 * extra_matrix_bytes;
     }
 
+    static constexpr std::size_t lg_four_patterns = 472;
+    static constexpr std::size_t lg_four_taxa = 10000;
+
+    static std::size_t lg_tip_matrix_bytes(std::size_t bands,std::size_t compact_tips,std::size_t matrix_count) {
+        // CPU-AVX20-Double has 20 partial states, 21 matrix columns,
+        // four categories and no pattern padding. Compact states use ints.
+        constexpr std::size_t dense_bytes=20*4*sizeof(double);
+        constexpr std::size_t matrix_bytes=20*21*4*sizeof(double);
+        const auto width=lg_four_patterns/bands;
+        return width*((bands*lg_four_taxa-compact_tips)*dense_bytes + compact_tips*sizeof(int))
+            + bands*matrix_count*matrix_bytes;
+    }
+
+    static std::shared_ptr<const FixedRootMatrixIds> lg_matrix_plan(
+            const Impl& kernel,const Tree& tree,bool matrix_fit) {
+        if(!matrix_fit || !kernel.model_fit_exact_eight || kernel.taxa.size()!=lg_four_taxa ||
+           kernel.patterns.masks.size()!=lg_four_patterns || !kernel.fixed_root || !kernel.fixed_root->matches(tree))
+            return {};
+        auto matrices=plan_fixed_root_matrices(tree);
+        if(!matrices) return {};
+        const auto& masks=kernel.patterns.masks;
+        constexpr std::size_t width=lg_four_patterns/4;
+        constexpr std::uint64_t state_limit=std::uint64_t{1}<<20;
+        std::size_t compact_two=0,compact_four=0;
+        for(std::size_t tip=0;tip<lg_four_taxa;++tip) {
+            const auto one_hot=[tip](const auto& column) {
+                return std::has_single_bit(column[tip]) && column[tip]<state_limit;
+            };
+            std::array<bool,4> compact{};
+            for(std::size_t lane=0;lane<compact.size();++lane) {
+                const auto begin=masks.begin()+static_cast<std::ptrdiff_t>(lane*width);
+                compact[lane]=std::all_of(begin,begin+width,one_hot);
+                compact_four+=compact[lane];
+            }
+            compact_two+=(compact[0] && compact[1])+(compact[2] && compact[3]);
+        }
+        if(lg_tip_matrix_bytes(4,compact_four,static_cast<std::size_t>(matrices->count))>
+           lg_tip_matrix_bytes(2,compact_two,2*lg_four_taxa)) return {};
+        return matrices;
+    }
+
     BeagleBands(SequenceLikelihood& owner,const Tree& tree,bool beagle_matrix_fit)
-        : count(!beagle_matrix_fit && owner.impl_->substitution.states == 4 &&
-                (owner.impl_->patterns.masks.size() == minimum_gtr_patterns ||
-                 owner.impl_->patterns.masks.size() == 1414) &&
-                owner.impl_->model_fit_exact_eight && owner.impl_->synchronous_scalar_dna ? 4 : 2),
+        : matrix_plan(lg_matrix_plan(*owner.impl_,tree,beagle_matrix_fit)),
+          count((!beagle_matrix_fit && owner.impl_->substitution.states == 4 &&
+                 (owner.impl_->patterns.masks.size() == minimum_gtr_patterns ||
+                  owner.impl_->patterns.masks.size() == 1414) &&
+                 owner.impl_->model_fit_exact_eight && owner.impl_->synchronous_scalar_dna) ||
+                matrix_plan ? 4 : 2),
           matrix_fit(beagle_matrix_fit),
-          lane_workers(matrix_fit ? owner.impl_->model_fit_workers / 2 : 1) {
+          lane_workers(matrix_fit ? owner.impl_->model_fit_workers / static_cast<unsigned>(count) : 1) {
         auto& kernel = *owner.impl_;
         if(kernel.fixed_root && !kernel.fixed_root->matches(tree)) kernel.promote_fixed_root();
         owner.release_workspace();
@@ -3030,10 +3112,15 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
                           {full.weights.begin() + begin, full.weights.begin() + end}};
             lanes[lane].reset(new SequenceLikelihood(
                 std::make_unique<Impl>(std::move(part), kernel.substitution, kernel.incremental, false, 0,
-                                       kernel.fixed_root,true)));
+                                       kernel.fixed_root,true,matrix_plan)));
             lanes[lane]->set_model_fit_workers(lane_workers);
-            if (count == 4 && !lanes[lane]->impl_->synchronous_scalar_dna)
-                throw Error(ExitCode::resource, "Four fit bands require synchronous scalar CPU resources");
+            if (count == 4) {
+                const auto& private_kernel=*lanes[lane]->impl_;
+                if (matrix_fit && (!private_kernel.fixed_root || !private_kernel.fixed_matrices))
+                    throw Error(ExitCode::resource, "Four LG fit bands require synchronous fixed-root CPU resources");
+                if (!matrix_fit && !private_kernel.synchronous_scalar_dna)
+                    throw Error(ExitCode::resource, "Four fit bands require synchronous scalar CPU resources");
+            }
         }
     }
 
@@ -3802,10 +3889,10 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
             const int scale=(impl_->fixed_root?impl_->buffer_layout[id]:buffer[id])-tips;
             if(!frontier&&!subtree_scales) scale_indices.push_back(scale);
             if(!impl_->incremental||impl_->beagle_keys[id]!=impl_->node_tokens[id])
-                operations.push_back({buffer[id],scale,BEAGLE_OP_NONE,buffer[node.children[0]],static_cast<int>(node.children[0]),buffer[node.children[1]],static_cast<int>(node.children[1])});
+                operations.push_back({buffer[id],scale,BEAGLE_OP_NONE,buffer[node.children[0]],impl_->transition_id(node.children[0]),buffer[node.children[1]],impl_->transition_id(node.children[1])});
             impl_->beagle_keys[id]=impl_->node_tokens[id];
         }
-        if(id!=tree.root&&impl_->matrix_lengths[id]!=node.length.value_or(.1)) {
+        if(impl_->needs_matrix(tree,id)) {
             auto& matrices=impl_->transition_buffer;
             if(impl_->cache_transitions(s)) {
                 const auto width=s.states*s.states;
@@ -3821,13 +3908,13 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
                 for(double rate:s.rates) {auto matrix=s.transition(node.length.value_or(.1)*rate);matrices.insert(matrices.end(),matrix.begin(),matrix.end());}
             }
             timing_count(TimingCounter::sequence_matrices);
-            checked(beagleSetTransitionMatrix(impl_->handle,static_cast<int>(id),matrices.data(),1),"transition matrix");
+            checked(beagleSetTransitionMatrix(impl_->handle,impl_->transition_id(id),matrices.data(),1),"transition matrix");
             impl_->matrix_lengths[id]=node.length.value_or(.1);
         }
     };
     const bool parallel_fit=beagle_matrix_fit && !frontier && impl_->cache_transitions(s) &&
         parallel_matrix_environment() && std::any_of(order.begin(),order.end(),[&](NodeId id) {
-            return id!=tree.root && impl_->matrix_lengths[id]!=tree.nodes[id].length.value_or(.1);
+            return impl_->needs_matrix(tree,id);
         });
     if(!parallel_fit) {
         for(auto id:order) visit.template operator()<false>(id,nullptr);
