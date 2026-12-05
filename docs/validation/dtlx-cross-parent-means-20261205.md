@@ -38,6 +38,8 @@ Native job 134444438 ran the same two Aioi 0.1.47-dev executables and CPU-4State
 
 The pair passed the registered activity, wall and memory limits. Whole wall fell by 94.66 seconds (11.36%), and peak RSS rose by 3.75 MiB. The returned tree, all likelihood components, search trace, model, Q, cache fields and independently verified joint objective of −2,787,683.5912901093 matched. Both arms used 11,480,763 current-generation joins, accepted one NNI and exited at the evaluation limit. In the first scheduling attempt, 134443751, the assigned CPU failed all three launch previews. Both arms were omitted. The recovery used an explicit scheduler binding and verified its physical CPU before running. This is one qualifying order at fixed search work. [Machine-readable evidence](dtlx-cross-parent-means-20261205.json.gz)
 
+The separate eight-core job 134448456 verified the exact input, binaries and requested physical placement. Its three launch attempts observed 3.18–4.26 busy cores over the six preview windows, above the 2.40-core admission limit. Both planned arms were omitted, leaving no matched eight-core 512-evaluation measurement. [Machine-readable evidence](dtlx-cross-parent-means-20261205.json.gz)
+
 ## Matched LG+R4 process timings
 
 The Simulation A protein alignment has 10,000 gene copies from 1,000 species, 256 amino-acid columns and 256 distinct patterns. Job 134444036 compared the same two Aioi 0.1.47-dev executables with the registered LG+R4 model and a common CPU-AVX20-Double BEAGLE runtime. Both orders used one thread on physical Xeon 6966P-C core 13 on node-324bc. Each arm fixed eta at 0.5, the reconciliation rates, root and branches. Every run stopped at 128 evaluations and completed independent final verification.

@@ -10,6 +10,10 @@ The large positive-eta DTLX candidate scorer reuses recipient means across paren
 
 The original DTLX root cursor reuses recipient projections within fixed positive-eta scopes. On the registered 10,000-copy, 1,000-species fixture, scoring all 19,997 roots took 318.96 → 236.58 and 318.45 → 237.65 seconds in two quiet native orders. GNU peak RSS rose by 4.50 MiB. Both complete ordered score sets, warm-cache provenance and independent checks matched. Exact native incumbent CLI, allocation refusal and macOS candidate-refinement reachability passed. Both native builds passed 78 CTests. The integrated Release/reference executable passed 111 CTests and all 560 fresh standing fits. [Measurements and reproduction](validation/dtlx-fixed-eta-cursor-means-20261205.md)
 
+## December 5 — Repeated eta endpoint scoring in large DTLX root profiles
+
+Four repeated endpoint calls used 6.16 seconds in a measured 66.43-second active GTR+R4/DTLX prefix with 10,000 gene copies. A score-reuse prototype matched all 112 ordered trials through eight roots in each of two warm histories. The change skips cache mutations that can affect the rounding of later roots, so it remains on hold. [Measurements and exactness controls](validation/dtlx-root-eta-endpoints-20261205.md)
+
 ## December 5 — Latest cumulative GTR+R4/DTLX comparison at 10,000 copies
 
 Two sealed Aioi 0.1.47-dev executables from `aff12cd5` and `9db9dc53` ran the same 40-evaluation workload at fixed eta 0.5, root and branches on eight physical cores. 1 of 2 planned orders qualified. The first qualified order ran in 114.69 → 71.15 seconds. Completed runs returned the same tree, model, trace and independently verified likelihood. Both builds passed 78 native CTests. Two separate 128-evaluation jobs remain unpaired and are reported with their activity and omissions. [Measurements and reproduction](validation/cumulative-latest-dtlx-10k-20261205.md)
