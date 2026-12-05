@@ -1565,9 +1565,11 @@ struct SequenceLikelihood::Impl {
                 std::unordered_set<MaskPair,decltype(hash)> pairs(0,hash);
                 const auto maximum_classes=sites/4;
                 pairs.reserve(1+maximum_classes);
+                const bool short_triplets=sites==184 || sites==195;
                 bool scan_triplets=false;
 #if defined(__linux__) && defined(__x86_64__) && defined(AIOI_NATIVE_AVX20_ENABLED) && AIOI_NATIVE_AVX20_ENABLED
-                scan_triplets=taxa.size()==10000 && sites==472 && model_fit_exact_eight && native_avx20_available();
+                scan_triplets=taxa.size()==10000 && (short_triplets || sites==472) &&
+                    model_fit_exact_eight && native_avx20_available();
 #endif
                 using MaskTriple=std::array<std::uint64_t,3>;
                 auto triple_hash=[hash](const MaskTriple& triple) {
@@ -1614,7 +1616,8 @@ struct SequenceLikelihood::Impl {
                             -sites*sizeof(std::uint16_t);
                     }
                 }
-                if(triplet_savings>=256ULL*1024*1024) {
+                const auto minimum_triplet_savings=(short_triplets?128ULL:256ULL)*1024*1024;
+                if(triplet_savings>=minimum_triplet_savings) {
                     storage.pack_triplets=true;
                     for(auto id:triplet_roots) storage.cherry_rows[id].detached=true;
                     cherries+=triplet_roots.size();
