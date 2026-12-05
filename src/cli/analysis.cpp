@@ -695,7 +695,11 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
                 const double incumbent_objective=incumbent.score.objective;
                 search.max_evaluations-=incumbent.evaluations;
                 estimator=std::make_unique<ParameterEstimator>(report,report.mapping,options.input.origin,options.input.ascertainment=="at-least-one",true,substitution_parameters,parameters,dtl,search_model,true,options.rate_optimizer=="analytic");
+                search_model.batch_inactive_root_eta=report.reconciliation=="DTLX" && constant_undated &&
+                    options.threads==8 && !options.max_cpu_seconds &&
+                    report.model.base=="GTR" && free_rate && report.model.categories==4 && !report.model.invariant;
                 result=tracked_search(incumbent.tree,search_model,search,"dtlx_main");
+                search_model.batch_inactive_root_eta=false;
                 if(result.score.objective<incumbent_objective-1e-8) throw Error(ExitCode::numerical,"DTLX search lost its eta=0 incumbent");
                 for(auto& entry:result.trace) {
                     const auto begin=entry.find("\"evaluation\":")+13,end=entry.find(',',begin);

@@ -66,6 +66,7 @@ struct SearchModel {
     double eta_precision=0,eta_center=0;
     bool probe_distant_tips=false;
     std::function<bool(const Tree&,JointScore&,std::size_t&,std::size_t)> fit_initial_substitution={};
+    bool batch_inactive_root_eta=false;
 };
 double eta_regularization(double eta,double linear,double precision=0,double center=0);
 JointScore score_tree(const Tree&,SequenceLikelihood&,const ReconciliationBackend*,double eta,double eta_penalty=0,double precision=0,double center=0);

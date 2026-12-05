@@ -1,3 +1,17 @@
+## December 5 — Windowed eta-zero DTLX incumbent root scoring
+
+The integrated Release executable completed 560 fresh JC fits on the standing 112-input, 20-family suite. Each method used one worker and a common 60-second wall ceiling. Consumed times and evaluation counts varied. All scientific records matched the preceding panel. The audit verified 560 inventories, commands and peak RSS measurements, 336 native search contracts and 1,120 RF values. Missing, unavailable, failed, partial, timed-out and reused counts were zero. The native evidence measures a reconstructed root phase, with independent exactness and verified deadline, prefix and resource controls.
+
+| Method | Version | Successful / planned | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.1700 | 11.24 |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.1771 | 11.28 |
+| Aioi DL | 0.1.47-dev | 112/112 | 0.1336 | 0.2482 | 6.99 |
+| Aioi DTL | 0.1.47-dev | 112/112 | 0.1046 | 0.2311 | 7.04 |
+| Aioi DTLX | 0.1.47-dev | 112/112 | 0.0866 | 0.5785 | 9.01 |
+
+[Native fit validation](validation/dtlx-incumbent-eta-zero-windows-20261205.md)
+
 ## December 5 — Recipient projection reuse during active DTLX root-eta profiling
 
 The integrated Release executable completed 560 fresh JC fits on the standing 112-input, 20-family suite. Each method used one worker and a common 60-second wall ceiling. Consumed times and evaluation counts varied. All scientific records matched the preceding panel. The audit verified 560 inventories, commands and peak RSS measurements, 336 native search contracts and 1,120 RF values. Missing, unavailable, failed, partial, timed-out and reused counts were zero. The large native comparison covers a fixed prefix of active eta profiling, with exact scores and cache provenance in both warm-history controls.

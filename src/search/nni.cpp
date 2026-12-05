@@ -578,8 +578,9 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
     };
     const bool parallel_root_eta=model.profile_root_eta && fit_free_rate &&
         seq.current_substitution().states==4 && seq.current_substitution().rates.size()==4;
-    auto root_table=[&](const RootCandidates& roots,bool capped_refinement=false) -> std::optional<std::vector<double>> {
-        if(!model.reconciliation || model.eta!=0 || model.profile_root_eta || options.mad_rooting ||
+    auto root_table=[&](const RootCandidates& roots,bool capped_refinement=false,
+                       bool inactive_eta_profile=false) -> std::optional<std::vector<double>> {
+        if(!model.reconciliation || model.eta!=0 || (model.profile_root_eta&&!inactive_eta_profile) || options.mad_rooting ||
            !fit_free_rate || seq.current_substitution().states!=4 ||
            seq.compressed_patterns().taxa.size()<4096 ||
            options.root_cache.bytes!=RootCacheLimits{}.bytes ||
@@ -599,6 +600,8 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         if(!dtl) return std::nullopt;
         TimingScope timing(TimingPhase::root_scoring);
         if(prefix) return dtl->search_root_likelihoods(roots,options.spr_scoring_workers,prefix);
+        if(model.profile_root_eta&&inactive_eta_profile)
+            return dtl->search_root_likelihoods_windowed(roots,options.spr_scoring_workers);
         return dtl->search_root_likelihoods(roots,options.spr_scoring_workers);
     };
     auto table_root_score=[&](const std::optional<std::vector<double>>& table,std::size_t& index,
@@ -710,7 +713,9 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             const auto weights=root_weights(current);
             RootCandidates roots(current);
             EtaSeedWorkers seeds(parallel_root_eta && parameters_active?model.reconciliation:nullptr,current,options);
-            const auto table=root_table(roots);
+            const bool inactive_eta_profile=model.batch_inactive_root_eta &&
+                profile==RootInsideReuse::EtaProfile::inactive && !MemoryBudget::current();
+            const auto table=root_table(roots,false,inactive_eta_profile);
             if(stop_cpu()) return result;
             std::size_t root_index=0;
             ProgressWork work("root_edge",ProgressWork::enabled()?roots.size():std::nullopt);

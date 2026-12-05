@@ -104,6 +104,7 @@ public:
     std::optional<std::vector<double>> search_root_likelihoods(const RootCandidates&,unsigned workers) const;
     std::optional<std::vector<double>> search_root_likelihoods(
         const RootCandidates&,unsigned workers,std::optional<std::size_t> prefix) const;
+    std::optional<std::vector<double>> search_root_likelihoods_windowed(const RootCandidates&,unsigned workers) const;
     std::unique_ptr<UndatedDtl> root_eta_worker() const;
     double log_probability(const Inside&) const;
     ReconciliationScore evaluate(const Tree&, double eta=0) const override;
@@ -143,9 +144,10 @@ private:
     ReconciliationScore evaluate_legacy(const Tree&,double) const;
     ReconciliationScore evaluate_optimized(const Tree&,double,const CandidateTreeView*) const;
     ReconciliationScore evaluate_batched(const Tree&,double) const;
+    struct RootWindow;
     std::optional<std::vector<double>> directional_root_likelihoods(
         const RootCandidates&,std::size_t max_workspace_bytes,bool search,unsigned workers=1,double eta=0.,
-        std::optional<std::size_t> prefix={}) const;
+        std::optional<std::size_t> prefix={},RootWindow* window=nullptr) const;
     struct RecipientProjection {
         std::vector<double>* output;
         bool held;
