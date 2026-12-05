@@ -157,6 +157,8 @@ int main() {try {
 #if AIOI_GNU_X86_ROW_PAD && AIOI_TEST_AVX20_ENABLED
     private_row_pad<4,768>();
     private_row_pad<20,118>();
+    private_row_pad<20,85>();
+    private_row_pad<20,86>();
 #endif
     std::cout<<checks<<" exact state/partial values passed, including missing states, aliases and partitions\n";
 } catch(const std::exception& e) {std::cerr<<e.what()<<'\n';return 1;}}

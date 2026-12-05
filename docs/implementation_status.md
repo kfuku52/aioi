@@ -1,3 +1,7 @@
+## December 6 — Compact fully missing observations in shared three-band LG+R4 fitting
+
+Eligible 10,000-tip, 256-pattern GNU x86 LG+R4 fixed-branch fitting uses private missing-state pads in its existing 85/85/86-pattern shared AVX20 bands. Four quiet native 100-evaluation orders on independent Simulations A and B saved 12.56–13.66% whole wall. GNU peak RSS changed by 0–4 KiB in those comparisons. Fitted model, Q, tree, trace, all ordered captured site and scaling values, work counts and independent score matched. Composed native checks and the integrated Release/reference build passed, including 111 CTests and 560 fresh standing fits. [Measurements and reproduction](validation/lg-shared-fit-row-padding-20261206.md)
+
 ## December 6 — Reuse recipient projections for explicit 256 MiB active DTLX root profiles
 
 Eligible active root-eta profiles can use the existing per-evaluation recipient table with the explicit 256 MiB, 16,384-entry directional cache. Signed 10,000-copy GTR+R4 prefixes fell from 253.36 to 191.80 seconds on Simulation A and from 68.98 to 52.57 seconds on B, with exact trial scores, work and winners. GNU peak RSS rose by 5,472 and 4,172 KiB. The 128 MiB active default and explicit memory policy remained in force. The composed native guard and the integrated Release/reference build verified admission, 111 CTests and 560 fresh standing fits. [Measurements and reproduction](validation/dtlx-explicit-256-active-root-projections-20261206.md)

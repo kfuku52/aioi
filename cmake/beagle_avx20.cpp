@@ -20,7 +20,7 @@ public:
     const long getFlags() override {return (Base::getFlags()&~BEAGLE_FLAG_VECTOR_NONE)|BEAGLE_FLAG_VECTOR_AVX;}
 #if AIOI_GNU_X86_ROW_PAD
     bool supports_row_pad() const noexcept override {
-        return kStateCount==20 && kPatternCount==118 && kCategoryCount==4 &&
+        return kStateCount==20 && (kPatternCount==118 || kPatternCount==85 || kPatternCount==86) && kCategoryCount==4 &&
                kMatrixSize==420 && __builtin_cpu_supports("avx");
     }
     int upload_row_pad(int index,const double* matrix) noexcept override {
