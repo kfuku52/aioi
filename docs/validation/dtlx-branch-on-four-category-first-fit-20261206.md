@@ -22,3 +22,16 @@ The native observer reached actual four-worker execution with one full pattern b
 The candidate-only GNU build passed 78 native CTests. Both result archives supplied 21 independently verified members with the expected eight-core process affinity. Complete-fit equivalence and whole elapsed remain separate questions.
 
 [Native first-score receipt](dtlx-branch-on-four-category-first-fit-20261206-admission.json.gz)
+
+## Complete first-fit equivalence with the corrected entry
+
+Two candidate-only native jobs completed the original first fit with four category workers. Every installed model and scored proposal matched the independently sealed one-worker reference for the same panel. The compute path retained one whole pattern band, and both jobs returned through the ordinary independent likelihood and reconciliation verifier.
+
+| Panel | Four-worker job | Serial science reference | Charged evaluations | Ordered installs | Scored proposals |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| D DNA | 134495633 | 134492533 | 681,929 | 2,004 | 1,988 |
+| D protein | 134495634 | 134492534 | 626,053 | 643 | 635 |
+
+The model, Q, verified score components, rooted tree with branch lengths, trace, and fitted work counts all matched. The default sequence-seed option remained enabled, and the one-shot scope was cleared before the checkpoint return. The two later search calls remained outside the checkpoint. The actual GNU build passed 78 native CTests. This comparison covers scientific equivalence against stored outputs. The candidate and reference were timed in separate registrations, so matched elapsed and peak RSS remain pending.
+
+[Complete native first-fit science](dtlx-branch-on-four-category-first-fit-20261206-science.json.gz)
