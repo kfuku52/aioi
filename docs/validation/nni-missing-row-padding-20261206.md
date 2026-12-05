@@ -30,3 +30,9 @@ The native product passed all 78 CTests. Job 134473003 exercised the additional 
 ## Integrated build
 
 The integrated macOS Release/reference executable passed all 111 CTests and 560 fresh standing five-method fits. The independent audit verified every inventory, process peak and command, 336 native search contracts and 1,120 RF values. All scientific records matched the preceding panel. [Standing panel](../five_method_comparison.md) · [Machine-readable evidence](nni-missing-row-padding-20261206.json.gz)
+
+## Applying the same padding to the four fixed-fit banks
+
+Job 134473693 captured 42 actual model proposals from the normal fixed-root and fixed-branch GTR+R4 optimizer on the signed Simulation A input. An experimental four-bank scorer used the same missing-tip padding for all four 192-pattern bands. Its first replay compared 16 proposals and matched every score, site likelihood and matrix upload. Both timing orders exceeded the five-percentage-point activity-gap limit. The scoped memory peaks agreed within 0.01 MiB.
+
+Job 134474027 compared all 42 proposals in one quiet stock-first pair. Every aggregate and all 32,256 ordered site values matched bit for bit, with 3,359,664 matrix uploads in each arm. Fit setup through teardown took 4.021800 → 3.953263 seconds, a 1.70% saving. Scoped peak RSS was 1,238,200 KiB in both arms. A forced pad refusal joined every lane, rebuilt the original four bands once and reproduced the current and next proposals exactly. The observed saving fell short of the 3% wall and 160 MiB memory thresholds. The reverse and 100-evaluation follow-up were omitted. The fixed-fit padding remains experimental. [Machine-readable evidence](nni-missing-row-padding-20261206.json.gz)
