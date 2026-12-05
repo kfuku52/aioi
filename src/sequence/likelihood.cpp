@@ -950,6 +950,66 @@ void sequence_postorder(const Tree& tree,std::vector<NodeId>& order) {
     visit(visit,tree.root);
 }
 }
+namespace {
+struct FixedRootPartials {
+    Tree tree;
+    std::vector<int> slot;
+    int capacity=0;
+
+    bool matches(const Tree& other) const {
+        if(other.unrooted || tree.root!=other.root || tree.nodes.size()!=other.nodes.size()) return false;
+        for(NodeId id=0;id<tree.nodes.size();++id) {
+            const auto& node=tree.nodes[id];
+            const auto& check=other.nodes[id];
+            if(node.children!=check.children || node.parent!=check.parent ||
+               (node.leaf() && node.label!=check.label) ||
+               (id!=tree.root && std::bit_cast<std::uint64_t>(node.length.value_or(.1))!=
+                                 std::bit_cast<std::uint64_t>(check.length.value_or(.1)))) return false;
+        }
+        return true;
+    }
+};
+
+std::shared_ptr<const FixedRootPartials> plan_fixed_root(
+        const Tree* tree,std::size_t taxa,const Substitution& model,bool share,std::size_t block) {
+#if defined(AIOI_NATIVE_AVX20_ENABLED) && AIOI_NATIVE_AVX20_ENABLED
+    if(!tree || tree->unrooted || tree->nodes.size()<3 || tree->root>=tree->nodes.size() ||
+       tree->nodes.size()!=2*taxa-1 || share || block || MemoryBudget::current() ||
+       model.states!=20 || !model.free_rate || model.rates.size()!=4 || !native_avx20_available()) return {};
+    std::vector<NodeId> stack{tree->root}, reverse;
+    std::vector<unsigned char> seen(tree->nodes.size());
+    while(!stack.empty()) {
+        const auto id=stack.back();stack.pop_back();
+        if(id>=tree->nodes.size() || seen[id]) return {};
+        seen[id]=1;reverse.push_back(id);
+        const auto& children=tree->nodes[id].children;
+        if(children.empty()) continue;
+        if(children.size()!=2) return {};
+        stack.insert(stack.end(),children.begin(),children.end());
+    }
+    if(reverse.size()!=tree->nodes.size()) return {};
+    auto plan=std::make_shared<FixedRootPartials>();
+    plan->tree=*tree;
+    plan->slot.assign(reverse.size(),-1);
+    std::vector<int> available;
+    for(auto it=reverse.rbegin();it!=reverse.rend();++it) {
+        const auto& node=tree->nodes[*it];
+        if(node.leaf()) continue;
+        if(available.empty()) plan->slot[*it]=plan->capacity++;
+        else {plan->slot[*it]=available.back();available.pop_back();}
+        // Acquire the destination before either child becomes available.
+        for(auto child:node.children)
+            if(!tree->nodes[child].leaf()) available.push_back(plan->slot[child]);
+    }
+    if(plan->capacity>=static_cast<int>(taxa-1)) return {};
+    return plan;
+#else
+    (void)tree;(void)taxa;(void)model;(void)share;(void)block;
+    return {};
+#endif
+}
+
+}
 struct SequenceLikelihood::Impl {
     struct FailureGuard {
         Impl& owner;
@@ -958,6 +1018,8 @@ struct SequenceLikelihood::Impl {
         ~FailureGuard() {if(release_on_failure&&std::uncaught_exceptions()>exceptions) owner.release_workspace();}
     };
     Patterns patterns;Substitution substitution;int handle=-1;std::string backend;
+    std::shared_ptr<const FixedRootPartials> fixed_root;
+    const bool private_fit_band;
     bool incremental;
     bool shared_root; // Conservative measured large-family path; cache policy remains independent.
     bool share_requested=false;
@@ -1283,6 +1345,7 @@ struct SequenceLikelihood::Impl {
         return branch_tree!=nullptr;
     }
     void begin_branch(const Tree& tree) {
+        promote_fixed_root();
         end_branch();if(!incremental) return;
         branch_tree=&tree;branch_root=tree.root;branch_size=tree.nodes.size();
         native_marked.assign(branch_size,0);beagle_marked.assign(branch_size,0);
@@ -1971,7 +2034,9 @@ struct SequenceLikelihood::Impl {
         }
         m.key=key;m.token=fresh_token();timing_count(TimingCounter::outside_messages);
     }
-    Impl(Patterns p,Substitution s,bool cache,bool share,std::size_t maximum_block):patterns(std::move(p)),substitution(std::move(s)),incremental(cache),shared_root(cache && share && patterns.taxa.size()>=1000),share_requested(share),
+    Impl(Patterns p,Substitution s,bool cache,bool share,std::size_t maximum_block,
+         std::shared_ptr<const FixedRootPartials> plan={},bool private_band=false):patterns(std::move(p)),substitution(std::move(s)),
+        fixed_root(std::move(plan)),private_fit_band(private_band),incremental(cache),shared_root(cache && share && patterns.taxa.size()>=1000),share_requested(share),
         beagle_subtree_scales(cache&&share&&!shared_root&&!maximum_block&&!MemoryBudget::current()&&
                             patterns.taxa.size()>=500&&substitution.free_rate&&substitution.rates.size()==4&&
                             (substitution.states==4||substitution.states==20)),
@@ -2056,10 +2121,23 @@ struct SequenceLikelihood::Impl {
         const int compact_count=static_cast<int>(std::count(compact.begin(),compact.end(),1));
         BeagleInstanceDetails info{};
         const long flags=BEAGLE_FLAG_PROCESSOR_CPU|BEAGLE_FLAG_PRECISION_DOUBLE|BEAGLE_FLAG_THREADING_NONE|BEAGLE_FLAG_SCALING_MANUAL|BEAGLE_FLAG_SCALERS_LOG;
-        // All existing partial and scale buffer IDs are stable. Only tip
-        // storage and the exact state/state or state/partial kernel differ.
-        handle=beagleCreateInstance(tips,std::max(tips+1,2*tips-1)-compact_count,compact_count,static_cast<int>(substitution.states),static_cast<int>(patterns.masks.size()),1,2*tips,static_cast<int>(substitution.rates.size()),(beagle_subtree_scales?2*tips-1:tips+static_cast<int>(group_root_scales(tips))),nullptr,0,flags,flags,&info);
+        // Ordinary owners retain full virtual capacity for stable partial IDs
+        // on promotion. Only private bands with an immutable tree can allocate
+        // less. Scale, tip and transition IDs keep their existing layout.
+        const int internal=fixed_root && private_fit_band ? fixed_root->capacity : std::max(1,tips-1);
+        handle=beagleCreateInstance(tips,tips+internal-compact_count,compact_count,static_cast<int>(substitution.states),static_cast<int>(patterns.masks.size()),1,2*tips,static_cast<int>(substitution.rates.size()),(beagle_subtree_scales?2*tips-1:tips+static_cast<int>(group_root_scales(tips))),nullptr,0,flags,flags,&info);
         checked(handle,"create CPU double instance");
+        if(fixed_root) {
+            const auto required=flags|BEAGLE_FLAG_COMPUTATION_SYNCH;
+            if((info.flags&required)!=required || (info.flags&BEAGLE_FLAG_COMPUTATION_ASYNCH) ||
+               !info.implName || std::string_view(info.implName)!="CPU-AVX20-Double") {
+                fixed_root.reset();
+                if(private_fit_band) {
+                    beagleFinalizeInstance(handle);handle=-1;
+                    initialize_backend();return;
+                }
+            }
+        }
         try {
             if(!(info.flags&BEAGLE_FLAG_PROCESSOR_CPU)||!(info.flags&BEAGLE_FLAG_PRECISION_DOUBLE)) throw Error(ExitCode::numerical,"BEAGLE did not provide required CPU/double resource");
             backend=std::string(beagleGetVersion())+":"+info.resourceName+":"+info.implName;
@@ -2067,6 +2145,18 @@ struct SequenceLikelihood::Impl {
             checked(beagleSetStateFrequencies(handle,0,substitution.frequencies.data()),"state frequencies");
             checked(beagleSetCategoryWeights(handle,0,substitution.weights.data()),"category weights");
         } catch(...) {beagleFinalizeInstance(handle);handle=-1;throw;}
+    }
+    void promote_fixed_root() {
+        if(!fixed_root) return;
+        // A private band cannot use stable IDs at this capacity. Let the
+        // scoped caller join both workers and restore the ordinary owner.
+        if(private_fit_band) throw Error(ExitCode::resource,"Fixed model-fit band tree changed");
+        fixed_root.reset();
+        // Dependency keys certified recycled locations. Rebuild every
+        // stable partial while keeping the original tip and matrix data.
+        beagle_keys.clear();
+        buffer_layout.clear();
+        evaluation_buffer.clear();
     }
     void release_workspace() noexcept {
         block.reset();block_begin=std::numeric_limits<std::size_t>::max();
@@ -2232,13 +2322,19 @@ bool parallel_matrix_environment() {
 }
 SequenceLikelihood::SequenceLikelihood(const Alignment& a,Substitution s,bool cache):SequenceLikelihood(a,std::move(s),cache,false) {}
 SequenceLikelihood::SequenceLikelihood(const Alignment& a,Substitution s,bool cache,bool share):SequenceLikelihood(a,std::move(s),cache,share,0) {}
-SequenceLikelihood::SequenceLikelihood(const Alignment& a,Substitution s,bool cache,bool share,std::size_t maximum_block):impl_([&] {
+SequenceLikelihood::SequenceLikelihood(const Alignment& a,Substitution s,bool cache,bool share,
+                                       std::size_t maximum_block)
+    :SequenceLikelihood(a,std::move(s),cache,share,maximum_block,nullptr) {}
+SequenceLikelihood::SequenceLikelihood(const Alignment& a,Substitution s,bool cache,bool share,
+                                       std::size_t maximum_block,const Tree* fixed_root):impl_([&] {
     TimingScope timing(TimingPhase::sequence_setup);
     if(const auto* budget=MemoryBudget::current()) {
         budget->check();const auto limit=budget->plan().block_patterns;
         if(!maximum_block||maximum_block>limit) maximum_block=limit;
     }
-    return std::make_unique<Impl>(compress_patterns(a),std::move(s),cache,share,maximum_block);
+    auto patterns=compress_patterns(a);
+    auto plan=plan_fixed_root(fixed_root,patterns.taxa.size(),s,share,maximum_block);
+    return std::make_unique<Impl>(std::move(patterns),std::move(s),cache,share,maximum_block,std::move(plan));
 }()) {}
 SequenceLikelihood::SequenceLikelihood(std::unique_ptr<Impl> impl):impl_(std::move(impl)) {}
 SequenceLikelihood::~SequenceLikelihood()=default;
@@ -2906,10 +3002,11 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
         return bytes_saved >= 2 * extra_matrix_bytes;
     }
 
-    BeagleBands(SequenceLikelihood& owner, bool beagle_matrix_fit)
+    BeagleBands(SequenceLikelihood& owner,const Tree& tree,bool beagle_matrix_fit)
         : width(owner.impl_->patterns.masks.size() / 2), matrix_fit(beagle_matrix_fit),
           lane_workers(matrix_fit ? owner.impl_->model_fit_workers / 2 : 1) {
-        const auto& kernel = *owner.impl_;
+        auto& kernel = *owner.impl_;
+        if(kernel.fixed_root && !kernel.fixed_root->matches(tree)) kernel.promote_fixed_root();
         owner.release_workspace();
         for (std::size_t lane = 0; lane < lanes.size(); ++lane) {
             const auto begin = static_cast<std::ptrdiff_t>(lane * width);
@@ -2918,7 +3015,8 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
                           {full.masks.begin() + begin, full.masks.begin() + begin + width},
                           {full.weights.begin() + begin, full.weights.begin() + begin + width}};
             lanes[lane].reset(new SequenceLikelihood(
-                std::make_unique<Impl>(std::move(part), kernel.substitution, kernel.incremental, false, 0)));
+                std::make_unique<Impl>(std::move(part), kernel.substitution, kernel.incremental, false, 0,
+                                       kernel.fixed_root,true)));
             lanes[lane]->set_model_fit_workers(lane_workers);
         }
     }
@@ -3019,7 +3117,7 @@ double SequenceLikelihood::FixedModelFit::evaluate() {
         try {
             if (!beagle_bands_) {
                 try_beagle_bands_ = BeagleBands::worth_splitting(*owner_.impl_);
-                if (try_beagle_bands_) beagle_bands_ = std::make_unique<BeagleBands>(owner_, beagle_matrix_fit_);
+                if (try_beagle_bands_) beagle_bands_ = std::make_unique<BeagleBands>(owner_, tree_, beagle_matrix_fit_);
             }
             if (beagle_bands_) return beagle_bands_->evaluate(tree_, *owner_.impl_);
         } catch (...) {
@@ -3116,6 +3214,7 @@ void SequenceLikelihood::prepare_edge_likelihood(const Tree& tree,NodeId edge,Ed
     profile.lg_branch_category_packets=false;
     TimingScope timing(TimingPhase::edge_prepare);
     if(edge==tree.root||tree.unrooted) invalid("An edge likelihood requires a non-root edge of a rooted tree");
+    impl_->promote_fixed_root();
     Impl::FailureGuard recovery{*impl_};
     const auto& s=impl_->substitution;const auto& patterns=impl_->patterns;
 #if defined(AIOI_NATIVE_AVX20_ENABLED) && AIOI_NATIVE_AVX20_ENABLED
@@ -3607,6 +3706,8 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
     MemoryBudget::poll();
     TimingScope timing(TimingPhase::sequence_evaluate);
     if(tree.unrooted) unsupported("Baseline likelihood needs a rooted binary gene tree; unrooted root search is pending");
+    if(impl_->fixed_root && (view || MemoryBudget::current() || !impl_->fixed_root->matches(tree)))
+        impl_->promote_fixed_root();
     Impl::FailureGuard recovery{*impl_,release_on_failure};
     if(impl_->block_patterns) {
         double result=ordered_accumulator?*ordered_accumulator:0;
@@ -3653,6 +3754,12 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
         int internal=0;for(NodeId id=0;id<tree.nodes.size();++id) buffer[id]=tree.nodes[id].leaf()?static_cast<int>(impl_->dependencies[id][1]):tips+internal++;
         if(buffer!=impl_->buffer_layout) impl_->beagle_keys.assign(tree.nodes.size(),0);
         impl_->buffer_layout=buffer;
+        // A fixed tree can only reuse its entire completed root or recompute
+        // every operation after a parameter change. Dependency keys still
+        // follow the original logic, while stable IDs own all local scales.
+        if(impl_->fixed_root)
+            for(NodeId id=0;id<tree.nodes.size();++id)
+                if(!tree.nodes[id].leaf()) buffer[id]=tips+impl_->fixed_root->slot[id];
     }
     // The flat scale sum uses every subtree's local factors. The cached
     // subtree totals can use the same frontier as the partial updates.
@@ -3664,7 +3771,8 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
         if(node.leaf()) buffer[id]=static_cast<int>(impl_->dependencies[id][1]);
         else {
             if(node.children.size()!=2) unsupported("Baseline sequence backend requires binary gene tree");
-            const int scale=buffer[id]-tips;if(!frontier&&!subtree_scales) scale_indices.push_back(scale);
+            const int scale=(impl_->fixed_root?impl_->buffer_layout[id]:buffer[id])-tips;
+            if(!frontier&&!subtree_scales) scale_indices.push_back(scale);
             if(!impl_->incremental||impl_->beagle_keys[id]!=impl_->node_tokens[id])
                 operations.push_back({buffer[id],scale,BEAGLE_OP_NONE,buffer[node.children[0]],static_cast<int>(node.children[0]),buffer[node.children[1]],static_cast<int>(node.children[1])});
             impl_->beagle_keys[id]=impl_->node_tokens[id];

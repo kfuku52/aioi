@@ -60,6 +60,10 @@ public:
     // Exact global pattern order and weights are retained across bounded site
     // blocks. Zero selects the current analysis policy (or the legacy path).
     SequenceLikelihood(const Alignment&, Substitution, bool incremental, bool share_root_partials,std::size_t block_patterns);
+    // Optional hint for independent root scoring. A differing tree or a
+    // candidate/edge request transitions to the normal owned workspace.
+    SequenceLikelihood(const Alignment&, Substitution, bool incremental, bool share_root_partials,
+                       std::size_t block_patterns,const Tree* fixed_root);
     ~SequenceLikelihood();
     SequenceLikelihood(const SequenceLikelihood&) = delete;
     SequenceLikelihood& operator=(const SequenceLikelihood&) = delete;

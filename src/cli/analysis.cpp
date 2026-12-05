@@ -494,7 +494,14 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
     if(report.reconciliation!="none")
         dtl=make_reconciliation(report,report.mapping,parameters,options.input.origin,options.input.ascertainment=="at-least-one");
     if(detail::CpuBudget::expired()) return no_scored_state();
-    SequenceLikelihood sequence(report.alignment,substitution,true,infer&&options.search.optimize_branches);SearchResult result;std::string seed_diagnostics="null",dtlx_initialization="null";
+    const bool fixed_root_partials=infer && ml &&
+        report.reconciliation=="none" && options.root_search=="fixed" && !options.search.optimize_branches &&
+        !options.memory_limit && report.model.base=="LG" &&
+        report.model.asrv=="free-rate" && report.model.categories==4 && !report.model.invariant &&
+        report.alignment.masks.size()>=8192;
+    SequenceLikelihood sequence(report.alignment,substitution,true,infer&&options.search.optimize_branches,
+                                0,fixed_root_partials?&tree:nullptr);
+    SearchResult result;std::string seed_diagnostics="null",dtlx_initialization="null";
     if (infer) sequence.set_model_fit_workers(options.threads);
     if (options.search.spr_adaptive_fitting) sequence.enable_model_fit_pattern_classes();
     SearchModel search_model{sequence,dtl.get(),eta,{},{}};

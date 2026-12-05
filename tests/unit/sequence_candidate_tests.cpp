@@ -33,6 +33,32 @@ aioi::Alignment alignment(unsigned tips,bool aa) {
     }
     return aioi::parse_fasta(fasta,aa?"aa":"dna");
 }
+void check_fixed_root_workspace() {
+    const auto tree=aioi::parse_newick(balanced(0,8)+";",false);
+    const auto data=alignment(8,true);
+    const auto model=aioi::parse_model("LG+R4",aioi::Datatype::aa);
+    const auto initial=aioi::make_substitution(model,aioi::Datatype::aa);
+    aioi::SequenceLikelihood stable(data,initial,true);
+    aioi::SequenceLikelihood fixed(data,initial,true,false,0,&tree);
+    exact(stable.evaluate(tree),fixed.evaluate(tree));
+    exact(stable.evaluate(tree),fixed.evaluate(tree));
+
+    aioi::SubstitutionParameters parameters;
+    parameters.free_rate_rates={0.,.25,.25,2.};
+    parameters.free_rate_weights={.1,.3,.4,.2};
+    const auto changed=aioi::make_substitution(model,aioi::Datatype::aa,parameters);
+    stable.set_substitution(changed);
+    fixed.set_substitution(changed);
+    exact(stable.evaluate(tree),fixed.evaluate(tree));
+    exact(stable.evaluate(tree),fixed.evaluate(tree));
+
+    aioi::NniCandidates candidates(tree);
+    for(unsigned i=0;i<2;++i) {
+        expect(candidates.next(),"Missing fixed-root promotion candidate");
+        exact(stable.evaluate(candidates.view()),fixed.evaluate(candidates.view()));
+    }
+    exact(stable.evaluate(tree),fixed.evaluate(tree));
+}
 template<class Producer>
 void scan(Producer& producer,aioi::SequenceLikelihood& full,aioi::SequenceLikelihood& fresh,
           const aioi::Substitution& substitution,std::size_t limit=100000,
@@ -198,6 +224,7 @@ void check_large_local_spr(bool protein) {
 
 }
 int main() {try {
+    check_fixed_root_workspace();
     check_midpoint_scores(false);check_midpoint_scores(true);
     check_medium_workers(false);check_medium_workers(true);
     check_large_local_spr(false);
