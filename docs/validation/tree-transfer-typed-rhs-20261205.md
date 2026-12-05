@@ -30,3 +30,9 @@ Build the immutable source snapshots with the recorded numeric libraries and Rel
 ## Contiguous input and output norm scans
 
 Job 134470866 moved two binary64 norm reductions out of the tree traversal in a scratch GNU x86 prototype. The original binary80 elimination, materialization order and residual calculation stayed in place. All 110 captured results and independent residuals matched bit for bit. Special-value controls also matched the floating-point status, errors and RHS bytes after rejection. Native disassembly confirmed AVX-512 unsigned integer reductions. Across six quiet pairs on the same physical core, median savings were 0.284 µs baseline-first and 0.148 µs candidate-first per complete solve, including the two new scans. Both fell short of the 1.30 µs requirement. The CLI follow-up was omitted and the solver remains unchanged. [Machine-readable receipt](tree-transfer-typed-rhs-20261205.json.gz)
+
+## Two lanes in the upward elimination pass
+
+Job 134474396 measured about 20 µs of serial upward work and about 3 µs of bounded empty dispatch and join per right-hand side. The scratch candidate split four independent species subtrees over two physical cores. It kept the ordered binary80 equations and serial skeleton, downward pass and residual checks. Job 134474708 exhausted quiet admission before science or timing. The HC016 recovery, job 134474786, matched all 110 signed solutions and independent residuals, including rollback, retry and floating-point status controls.
+
+Three of six timing pairs qualified on activity. The complete solver took 0.237 µs longer in the only qualifying baseline-first pair and 1.156 and 6.658 µs longer in the two qualifying candidate-first pairs. The prototype missed the 3 µs saving screen, and the optimizer follow-up was omitted. [Machine-readable receipt](tree-transfer-typed-rhs-20261205.json.gz)
