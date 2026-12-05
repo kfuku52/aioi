@@ -1,3 +1,7 @@
+## December 5 — Native sequence frontiers across skipped SPR proposals
+
+The shared-root sequence scorer can reuse dependency state when the same SPR cursor skips scored revisions. Two qualified eight-core TL17 LG+R4 first-round pairs matched all scientific results at 1,025,241 evaluations and reduced whole wall from 238.17 → 228.91 and 236.46 → 225.56 seconds. GNU peak RSS fell 1.05–1.31 MiB. The scorer replaced 377,301,134 full-scan rows with 786,929 frontier rows and preserved numeric matrix and partial counts. Direct LG and GTR checks matched bitwise. Both native builds passed 78 CTests; the integrated Release/reference executable passed 111 CTests and 560 fresh audited standing fits. [Measurements and reproduction](validation/spr-skipped-view-frontier-20261205.md)
+
 ## December 5 — Kew 4471 at a shared 450-second search ceiling
 
 On the registered 10,000-species empirical locus, checkpoint `122bf74c` reached higher independently verified sequence likelihoods than goal-start `aff12cd5` at the same 450-second search ceiling. GTR+R4 reached 1,936,591 → 2,948,967 evaluations with a +230.8247 log-likelihood difference and GNU peak RSS 2870.43 → 2680.84 MiB. LG+R4 reached 895,671 → 1,251,617 with a +792.3410 difference and peak RSS 4335.53 → 3316.38 MiB. Both pairs used matched eight-core native allocations and passed the measured activity gates. The original GTR checkpoint missed preview. Its replacement used two fresh arms. [Measurements and reproduction](validation/cumulative-kew-current-matched-wall-20261205.md)

@@ -1,0 +1,16 @@
+# Reuse native dependency state across skipped SPR proposals
+
+Successive scored proposals from one SPR cursor share an immutable source tree. Each proposal differs from that source at up to six edited node records. The shared-root sequence scorer retains the last successful edit set. After a skipped revision, it visits the union of the two endpoint edit sets and their current ancestors in ordinary postorder. The frontier carries edited nodes whose incoming branch matrices can change. A valid owner, model and cached layout are required. Ordinary traversal handles other owners, invalidated state and workspace allocation failure.
+
+The TL17 debit found 18,866 same-owner SPR gaps, corresponding to 377,301,134 of the 431,218,438 full checked rows in the registered 10,000-species LG+R4 round. Native direct replay followed 1,109 observed gap lengths. TL17 LG and Kew 4757 GTR produced identical binary64 scores and matrix and partial counts. The two qualified TL17 direct orders projected 10.16 and 9.92 seconds of score-call savings in the full round. This estimate led to native CLI comparisons. [Registered TL17 input](../../benchmarks/cpu_budget_r4/kew_4691_suite.json) · [Registered GTR control](../../benchmarks/cpu_budget_r4/kew_4757_suite.json)
+
+| Qualified native order | Process wall s | Process CPU s | GNU peak RSS MiB | Other selected-core activity |
+| --- | ---: | ---: | ---: | ---: |
+| Candidate first, 134418702 | 238.17 → 228.91 | 410.14 → 403.93 | 1842.50 → 1841.45 | 20.17% → 12.42% |
+| Baseline first, 134419536 | 236.46 → 225.56 | 411.37 → 402.28 | 1840.06 → 1838.75 | 21.78% → 29.02% |
+
+Arrows read from baseline to frontier. Each pair used one sealed GCC 13.2 Release runtime and eight pinned physical cores on its own Intel host. Both native builds passed 78 CTests. Every qualified run completed one topology round with branches enabled, used exactly 1,025,241 evaluations and returned application exit 6 at the round limit. The model, Q, tree, branch lengths, search trace and independently verified likelihood of −201,242.08524295109 were identical. The changed path removed 377,301,134 full-scan rows and added 786,929 frontier rows in each pair. Numeric matrix and partial counts stayed identical.
+
+The two initial attempts measured exact baselines and omitted their candidates after quiet previews. A separate complete forward pair, job 134419066, had exact output and observed wall of 241.52 → 234.31 seconds. Its competing activity of 16.30% → 39.68% exceeded the 10-point gap gate. The qualified pairs use fresh, same-host arms with those same measured limits and prospectively registered 2.5-busy-core launch previews. All attempted arms remain in the receipt.
+
+The integrated source matched the timed native source digests. An added regression assertion checks that a same-cursor skip uses frontier rows while preserving the existing numerical comparisons. The integrated Release/reference build passed 111 CTests and completed 560 fresh standing fits with zero scientific differences. Independent checks covered all 560 output inventories, commands and GNU peak measurements, 336 native search contracts and 1,120 RF values. [Machine-readable receipt](spr-skipped-view-frontier-20261205.json.gz)

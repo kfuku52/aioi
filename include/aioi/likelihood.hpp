@@ -68,8 +68,8 @@ public:
     SequenceLikelihood(const SequenceLikelihood&) = delete;
     SequenceLikelihood& operator=(const SequenceLikelihood&) = delete;
     double evaluate(const Tree&);
-    // Producer-certified consecutive edits reuse unchanged dependency rows.
-    // Expired views are rejected; skipped/interleaved views take a full pass.
+    // Producer-certified consecutive edits and same-source native SPR
+    // endpoints reuse unchanged dependency rows. Expired views are rejected.
     double evaluate(const CandidateTreeView&);
     void set_substitution(Substitution);
     // Drop numeric caches and the BEAGLE instance while retaining input/model

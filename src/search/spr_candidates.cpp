@@ -364,6 +364,6 @@ std::size_t SprCandidates::prune_scan_size() const {return impl_?impl_->order_.s
 std::size_t SprCandidates::completed_prune_entries() const {return impl_?impl_->cut_:0;}
 const Tree& SprCandidates::tree() const {if(!impl_) invalid("Moved-from SPR iterator");return impl_->candidate_;}
 SprMove SprCandidates::move() const {if(!impl_) invalid("Moved-from SPR iterator");return impl_->move_;}
-CandidateTreeView SprCandidates::view() const {if(!impl_) invalid("Moved-from SPR iterator");return impl_->traversal_.view(impl_->candidate_);}
+CandidateTreeView SprCandidates::view() const {if(!impl_) invalid("Moved-from SPR iterator");return impl_->traversal_.view(impl_->candidate_,std::span(impl_->undo_).first(impl_->undo_size_));}
 
 }

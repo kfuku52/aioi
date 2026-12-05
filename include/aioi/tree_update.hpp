@@ -9,6 +9,8 @@ class NniCandidates;class SprCandidates;class RootCandidates;class UndatedDtl;cl
 namespace detail {
 struct CandidateEpoch {std::uint64_t revision=0;bool ready=false,roots=false;};
 class CandidateTraversal;
+void candidate_postorder(const Tree&,std::span<const NodeId>,std::vector<NodeId>& order,
+                         std::vector<NodeId>& pending,std::vector<std::uint64_t>& marks,std::uint64_t& generation);
 }
 // A borrowed, immutable producer-owned tree and a certified edit frontier.
 // next() and producer destruction invalidate the view. Arbitrary public Tree
@@ -18,11 +20,13 @@ public:
     const Tree& tree() const;
 private:
     friend class detail::CandidateTraversal;friend class UndatedDtl;friend class SequenceLikelihood;
-    CandidateTreeView(const Tree*,std::weak_ptr<const detail::CandidateEpoch>,std::uint64_t,std::span<const NodeId>);
+    CandidateTreeView(const Tree*,std::weak_ptr<const detail::CandidateEpoch>,std::uint64_t,std::span<const NodeId>,std::span<const NodeId>);
     const Tree* tree_;
     std::weak_ptr<const detail::CandidateEpoch> owner_;
     std::uint64_t revision_;
     std::span<const NodeId> changed_;
+    // SPR moves differ from one fixed source at these endpoint records.
+    std::span<const NodeId> spr_edits_;
 };
 namespace detail {
 // Only native candidate producers may publish a frontier. They record every
@@ -39,7 +43,7 @@ class CandidateTraversal {
     void touch(NodeId);
     void prepare(const Tree&);
     void invalidate() noexcept;
-    CandidateTreeView view(const Tree&) const;
+    CandidateTreeView view(const Tree&,std::span<const NodeId> spr_edits={}) const;
     std::shared_ptr<CandidateEpoch> epoch_;
     std::vector<NodeId> seeds_,changed_,pending_;
     std::vector<std::uint64_t> marked_,seed_marked_;

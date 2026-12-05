@@ -1372,6 +1372,12 @@ struct SequenceLikelihood::Impl {
     std::vector<unsigned char> native_marked,beagle_marked;
     std::weak_ptr<const detail::CandidateEpoch> candidate_owner;
     std::uint64_t candidate_revision=0;
+    std::array<NodeId,6> previous_spr_edits{};
+    std::size_t previous_spr_edit_count=0;
+    std::uint64_t previous_spr_model=0;
+    std::vector<NodeId> spr_gap_order,spr_gap_pending;
+    std::vector<std::uint64_t> spr_gap_marks;
+    std::uint64_t spr_gap_generation=0;
     void end_branch() noexcept {
         branch_projections.clear();
         branch_tree=nullptr;native_branch_ready=beagle_branch_ready=false;
@@ -2213,6 +2219,8 @@ struct SequenceLikelihood::Impl {
         drop(compact_root_pending);drop(compact_tips);
         drop(beagle_keys);drop(native_keys);drop(leaf_labels);drop(buffer_layout);
         drop(evaluation_order);drop(native_order);drop(edge_path);drop(evaluation_buffer);
+        drop(spr_gap_order);drop(spr_gap_pending);drop(spr_gap_marks);
+        previous_spr_edit_count=0;
         drop(edge_inside_projection);
         drop(scale_indices);drop(operations);drop(transition_buffer);drop(transition_cache);drop(transition_factors);
         protein_workspace.reset();
@@ -3994,7 +4002,8 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
         return result;
     }
     const auto owner=view?view->owner_.lock():std::shared_ptr<const detail::CandidateEpoch>{};
-    const bool consecutive=impl_->incremental&&owner&&owner==impl_->candidate_owner.lock()&&
+    const bool same_owner=impl_->incremental&&owner&&owner==impl_->candidate_owner.lock();
+    const bool consecutive=same_owner&&
         (view->revision_==impl_->candidate_revision||view->revision_-impl_->candidate_revision==1);
     const std::span<const NodeId> changed=consecutive&&view->revision_!=impl_->candidate_revision?view->changed_:std::span<const NodeId>{};
     impl_->candidate_owner.reset();
@@ -4004,11 +4013,36 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
         // The search and edge profiles own one scaled pruning workspace.
         // Nonincremental final verification below uses fresh full BEAGLE
         // partials and scaling independently of this native arithmetic.
-        impl_->prepare_native(tree,consecutive?&changed:nullptr);
+        std::span<const NodeId> gap_order;
+        if(same_owner && !consecutive && !view->spr_edits_.empty() &&
+           impl_->previous_spr_edit_count && impl_->previous_spr_model==impl_->model_token &&
+           impl_->native_layout_valid && impl_->native_keys.size()==tree.nodes.size() &&
+           !MemoryBudget::current()) {
+            // The two endpoints differ from the same immutable SPR source.
+            // Both sets include moved matrix nodes and old/new attachment
+            // parents. Read only the current parent links for their closure.
+            std::array<NodeId,12> edits;
+            const auto previous=std::span(impl_->previous_spr_edits).first(impl_->previous_spr_edit_count);
+            const auto next=std::copy(previous.begin(),previous.end(),edits.begin());
+            const auto end=std::copy(view->spr_edits_.begin(),view->spr_edits_.end(),next);
+            try {
+                detail::candidate_postorder(tree,std::span(edits.begin(),end),impl_->spr_gap_order,
+                    impl_->spr_gap_pending,impl_->spr_gap_marks,impl_->spr_gap_generation);
+                gap_order=impl_->spr_gap_order;
+            } catch(const std::bad_alloc&) {
+                // No native row was touched. Use the existing full scan.
+            }
+        }
+        impl_->prepare_native(tree,consecutive?&changed:gap_order.empty()?nullptr:&gap_order);
         const double result=weighted_root_log_likelihood(impl_->substitution,impl_->patterns.weights,
             impl_->partial_row(tree.root),impl_->native_scales[tree.root],impl_->compact_tip(tree.root),
             {},ordered_accumulator?*ordered_accumulator:0);
         if(ordered_accumulator) *ordered_accumulator=result;
+        impl_->previous_spr_edit_count=view?view->spr_edits_.size():0;
+        if(impl_->previous_spr_edit_count) {
+            std::copy(view->spr_edits_.begin(),view->spr_edits_.end(),impl_->previous_spr_edits.begin());
+            impl_->previous_spr_model=impl_->model_token;
+        }
         remember();return result;
     }
     impl_->initialize_backend();

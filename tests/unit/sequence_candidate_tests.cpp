@@ -66,7 +66,7 @@ void scan(Producer& producer,aioi::SequenceLikelihood& full,aioi::SequenceLikeli
     std::size_t i=0;
     while(i<limit&&producer.next()) {
         const auto view=producer.view();const auto& tree=view.tree();
-        if(i%13==3) {++i;continue;} // A missed revision must force a full pass.
+        if(i%13==3) {++i;continue;} // Leave a gap in the producer revisions.
         if(i%17==5) {full.set_substitution(substitution);fresh.set_substitution(substitution);}
         if(i%19==6) {full.release_workspace();fresh.release_workspace();}
         compare(full.evaluate(tree),fresh.evaluate(view));
@@ -305,6 +305,19 @@ int main() {try {
         const auto rows=counts[static_cast<std::size_t>(aioi::TimingCounter::sequence_candidate_rows)];
         expect(rows>0&&rows<64*tree.nodes.size()/10,"Candidate frontier did not reduce visited dependency rows");
         expect(counts[static_cast<std::size_t>(aioi::TimingCounter::sequence_branch_rows)]==0,"Candidate rows were mislabeled as branch rows");
+
+        aioi::SprCandidates spr(tree,5);
+        expect(spr.next(),"Missing initial SPR proposal");
+        sequence.evaluate(spr.view());
+        const auto full_before=counts[static_cast<std::size_t>(aioi::TimingCounter::sequence_checked_rows)];
+        const auto candidate_before=counts[static_cast<std::size_t>(aioi::TimingCounter::sequence_candidate_rows)];
+        for(unsigned skipped=0;skipped<16;++skipped) expect(spr.next(),"Missing skipped SPR proposal");
+        expect(spr.next(),"Missing SPR proposal after skipped revisions");
+        sequence.evaluate(spr.view());
+        const auto candidate_rows=counts[static_cast<std::size_t>(aioi::TimingCounter::sequence_candidate_rows)]-candidate_before;
+        expect(counts[static_cast<std::size_t>(aioi::TimingCounter::sequence_checked_rows)]==full_before,
+               "Same-source SPR gap performed a full dependency scan");
+        expect(candidate_rows>0&&candidate_rows<tree.nodes.size(),"Same-source SPR gap did not restrict dependency rows");
     }
     std::cout<<"Candidate sequence checks="<<checks<<"; full traversal bits, model/workspace resets, skipped/interleaved/expired views verified\n";
 }catch(const std::exception& error) {std::cerr<<error.what()<<'\n';return 1;}}
