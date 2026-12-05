@@ -1,3 +1,17 @@
+## December 5 — Shared transition preparation in three-band LG+R4 fits
+
+The integrated Release executable completed 560 fresh JC fits on the standing 112-input, 20-family suite. Each method used one worker and a common 60-second wall ceiling. Consumed times and evaluation counts varied. All scientific records matched the preceding panel. The audit verified 560 inventories, commands and peak RSS measurements, 336 native search contracts and 1,120 RF values. Missing, unavailable, failed, partial, timed-out and reused counts were zero. Separate native LG+R4 fixed-branch trials used eight physical cores, two 10,000-copy fixtures and exactly 100 evaluations.
+
+| Method | Version | Successful / planned | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.1768 | 11.24 |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.1813 | 11.29 |
+| Aioi DL | 0.1.47-dev | 112/112 | 0.1336 | 0.2542 | 7.07 |
+| Aioi DTL | 0.1.47-dev | 112/112 | 0.1046 | 0.2371 | 7.12 |
+| Aioi DTLX | 0.1.47-dev | 112/112 | 0.0866 | 0.5905 | 9.11 |
+
+[Native fit validation](validation/lg-shared-three-band-fit-matrices-20261205.md)
+
 ## December 5 — Exact sister-leaf reuse in native x86 structured DTL solves
 
 The integrated Release executable completed 560 fresh JC fits on the standing 112-input, 20-family suite. Each method used one worker and a common 60-second wall ceiling. Consumed times and evaluation counts varied. All scientific records matched the preceding panel. The audit verified 560 inventories, commands and peak RSS measurements, 336 native search contracts and 1,120 RF values. Missing, unavailable, failed, partial, timed-out and reused counts were zero. Separate native direct and eight-core GTR+R4/DTLX runs exercised the GNU x86-64 structured solver path.

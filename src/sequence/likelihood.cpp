@@ -2308,6 +2308,7 @@ struct SequenceLikelihood::Impl::MatrixBatch {
         double length;
         std::uint64_t key;
         std::size_t slot;
+        std::size_t position;
         std::exception_ptr failure;
     };
 
@@ -2320,9 +2321,10 @@ struct SequenceLikelihood::Impl::MatrixBatch {
 
     // Only plan key ownership. Existing rows and published keys stay untouched
     // until the ordinary owner reaches each matrix request.
-    bool plan(const Tree& tree,std::span<const NodeId> order) {
+    bool plan(const Tree& tree,std::span<const NodeId> order,bool shared=false) {
         if(owner.transition_cache.empty() || owner.transition_factors.size()!=width) return false;
         auto keys=owner.transition_keys;
+        if(shared) last_writer.fill(capacity);
         requests=0;misses=0;current=0;
         for(auto id:order) {
             const auto length=tree.nodes[id].length.value_or(.1);
@@ -2332,35 +2334,72 @@ struct SequenceLikelihood::Impl::MatrixBatch {
                 if(!(effective>=0 && std::isfinite(effective))) return false;
                 const auto [key,slot]=Impl::transition_slot(effective);
                 if(keys[slot]==key) {
+                    if(shared) {
+                        const auto writer=last_writer[slot];
+                        shared_copy[requests]=writer==capacity?capacity+slot:writer;
+                    }
                     request[requests++]=capacity;
                 } else {
+                    if(shared) {
+                        last_writer[slot]=requests;
+                        shared_copy[requests]=capacity+Impl::transition_slots;
+                    }
                     keys[slot]=key;
-                    request[requests++]=misses;
-                    jobs[misses++]={effective,key,slot,{}};
+                    jobs[misses]={effective,key,slot,requests,{}};
+                    request[requests++]=misses++;
                 }
             }
         }
         return misses>=64;
     }
 
-    void start(unsigned workers) {
+    void start(unsigned workers,bool private_storage=true) {
         if(!threads.empty()) return;
-        matrices=std::make_unique_for_overwrite<double[]>(capacity*width);
+        if(private_storage) matrices=std::make_unique_for_overwrite<double[]>(capacity*width);
         threads.reserve(workers-1);
         for(unsigned number=1;number<workers;++number)
             threads.emplace_back([this,number]{work(number);});
     }
 
-    void fill() {
+    void fill(double* shared_rows=nullptr) {
+        auto calculate=[this,shared_rows](std::size_t worker) {run(worker,shared_rows);};
+        dispatch(calculate,threads.size()+1);
+    }
+
+    template<class Task>
+    void dispatch(Task& job, std::size_t concurrency) {
         {
             const std::lock_guard lock(mutex);
-            pending=threads.size();
+            context=&job;
+            execute=[](void* task,std::size_t worker) {(*static_cast<Task*>(task))(worker);};
+            active=concurrency;
+            pending=concurrency-1;
             ++generation;
         }
         ready.notify_all();
-        run(0);
+        job(0);
         std::unique_lock lock(mutex);
         done.wait(lock,[&] {return !pending;});
+    }
+
+    void finish_shared(double* tile) {
+        // Workers filled every miss in its final position. Resolve hits from
+        // the last ordered writer or the pre-tile cache before replacing it.
+        for(std::size_t i=0;i<misses;++i)
+            if(jobs[i].failure) std::rethrow_exception(jobs[i].failure);
+        for(std::size_t i=0;i<requests;++i) {
+            const auto from=shared_copy[i];
+            if(from>=capacity+Impl::transition_slots) continue;
+            const auto* row=from<capacity?tile+from*width:
+                owner.transition_cache.data()+(from-capacity)*width;
+            std::copy_n(row,width,tile+i*width);
+        }
+        for(std::size_t slot=0;slot<Impl::transition_slots;++slot) {
+            const auto position=last_writer[slot];
+            if(position==capacity) continue;
+            std::copy_n(tile+position*width,width,owner.transition_cache.data()+slot*width);
+            owner.transition_keys[slot]=jobs[request[position]].key;
+        }
     }
 
     void copy(double length,std::span<double> destination) {
@@ -2381,7 +2420,7 @@ struct SequenceLikelihood::Impl::MatrixBatch {
     }
 
 private:
-    void run(std::size_t worker) {
+    void run(std::size_t worker,double* shared_rows) {
         const auto count=threads.size()+1;
         const auto first=worker*misses/count,last=(worker+1)*misses/count;
         const auto& kernel=owner.substitution;
@@ -2391,8 +2430,8 @@ private:
         for(auto i=first;i<last;++i) {
             auto& job=jobs[i];
             try {
-                fill_cached_transition(kernel,job.length,owner.transition_factors,columns,
-                                       {matrices.get()+i*width,width});
+                auto* destination=shared_rows?shared_rows+job.position*width:matrices.get()+i*width;
+                fill_cached_transition(kernel,job.length,owner.transition_factors,columns,{destination,width});
             } catch(...) {job.failure=std::current_exception();}
         }
     }
@@ -2403,8 +2442,11 @@ private:
             ready.wait(lock,[&] {return stopping||generation!=seen;});
             if(stopping) return;
             seen=generation;
+            if(number>=active) continue;
+            auto* task=context;
+            const auto work=execute;
             lock.unlock();
-            run(number);
+            work(task,number);
             lock.lock();
             if(!--pending) done.notify_one();
         }
@@ -2413,11 +2455,14 @@ private:
     Impl& owner;
     std::unique_ptr<double[]> matrices;
     std::array<Miss,capacity> jobs;
-    std::array<std::size_t,capacity> request;
+    std::array<std::size_t,capacity> request,shared_copy;
+    std::array<std::size_t,Impl::transition_slots> last_writer;
     std::size_t requests=0,misses=0,current=0;
     std::mutex mutex;
     std::condition_variable ready,done;
-    std::size_t generation=0,pending=0;
+    std::size_t generation=0,pending=0,active=0;
+    void* context=nullptr;
+    void (*execute)(void*,std::size_t)=nullptr;
     bool stopping=false;
     std::vector<std::jthread> threads;
 };
@@ -3356,7 +3401,108 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
         }
     }
 
+    bool share_matrices(const Tree& tree) {
+        if (count != 3 || matrix_plan || !parallel_matrix_environment() || MemoryBudget::current())
+            return false;
+        std::array<Impl*,3> bands{lanes[0]->impl_.get(),lanes[1]->impl_.get(),lanes[2]->impl_.get()};
+        auto& source=*bands.front();
+        using Batch=Impl::MatrixBatch;
+        constexpr auto values=Batch::categories*Batch::width;
+        const auto nodes=tree.nodes.size();
+        if (!source.fixed_root || !source.fixed_root->matches(tree) ||
+            source.evaluation_order.size()!=nodes || source.transition_cache.empty() ||
+            !source.cache_transitions(source.substitution) || source.substitution.states!=20 ||
+            source.substitution.rates.size()!=Batch::categories)
+            return false;
+        for (const auto* band:bands)
+            if (band->fixed_root!=source.fixed_root || band->fixed_matrices || band->handle<0 ||
+                band->backend!=source.backend || band->model_token!=source.model_token ||
+                !band->matrix_lengths.empty() || band->matrix_lengths.capacity()<nodes ||
+                band->transition_cache.size()!=source.transition_cache.size() ||
+                band->transition_keys!=source.transition_keys || !band->protein_workspace)
+                return false;
+        if (!source.backend.ends_with(":CPU-AVX20-Double"))
+            return false;
+        double max_rate=0;
+        for (auto rate:source.substitution.rates) {
+            if (!(rate>=0 && std::isfinite(rate))) return false;
+            max_rate=std::max(max_rate,rate);
+        }
+        for (auto id:source.evaluation_order) {
+            if (id==tree.root) continue;
+            const auto length=tree.nodes[id].length.value_or(.1);
+            if (!(length>=0 && std::isfinite(length) && std::isfinite(length*max_rate))) return false;
+        }
+
+        std::unique_ptr<double[]> tile;
+        Batch batch(source);
+        const unsigned workers=count*lane_workers;
+        try {
+            tile=std::make_unique_for_overwrite<double[]>(Batch::edges*values);
+            batch.start(workers,false);
+        } catch (const std::bad_alloc&) {
+            return false;
+        } catch (const std::system_error&) {
+            return false;
+        }
+        if (auto* timing=TimingSession::current()) timing->note_concurrency(workers);
+        for (auto* band:bands)
+            band->matrix_lengths.resize(nodes,std::numeric_limits<double>::quiet_NaN());
+        const std::span<const NodeId> order=source.evaluation_order;
+        std::array<NodeId,Batch::edges> edges;
+        for (std::size_t begin=0;begin<order.size();begin+=Batch::edges) {
+            const auto chunk=order.subspan(begin,std::min(Batch::edges,order.size()-begin));
+            const bool computed=batch.plan(tree,chunk,true);
+            if (computed) {
+                batch.fill(tile.get());
+                batch.finish_shared(tile.get());
+            }
+            std::size_t rows=0;
+            for (auto id:chunk) {
+                if (!source.needs_matrix(tree,id)) continue;
+                if (!computed) {
+                    const auto length=tree.nodes[id].length.value_or(.1);
+                    for (std::size_t cat=0;cat<Batch::categories;++cat) {
+                        const double effective=length*source.substitution.rates[cat];
+                        source.copy_transition(effective,{tile.get()+rows*values+cat*Batch::width,Batch::width});
+                    }
+                }
+                edges[rows++]=id;
+            }
+            std::array<std::exception_ptr,3> errors;
+            auto publish=[&](std::size_t lane) noexcept {
+                auto& band=*bands[lane];
+                try {
+                    for (std::size_t row=0;row<rows;++row) {
+                        const auto id=edges[row];
+                        checked(beagleSetTransitionMatrix(band.handle,band.transition_id(id),tile.get()+row*values,1),
+                                "shared fit transition matrix");
+                        band.matrix_lengths[id]=tree.nodes[id].length.value_or(.1);
+                    }
+                } catch (...) {
+                    errors[lane]=std::current_exception();
+                }
+            };
+            batch.dispatch(publish,bands.size());
+            for (const auto& error:errors)
+                if (error && !recoverable_beagle_band_failure(error)) std::rethrow_exception(error);
+            for (const auto& error:errors)
+                if (error) std::rethrow_exception(error);
+            timing_count(TimingCounter::sequence_matrices,bands.size()*rows);
+        }
+        for (std::size_t lane=1;lane<bands.size();++lane) {
+            auto& band=*bands[lane];
+            std::copy(source.transition_cache.begin(),source.transition_cache.end(),band.transition_cache.begin());
+            band.transition_keys=source.transition_keys;
+            band.transition_factors=source.transition_factors;
+            band.protein_workspace->columns=source.protein_workspace->columns;
+        }
+        for (auto* band:bands) band->model_fit_workers_used=lane_workers;
+        return true;
+    }
+
     double evaluate(const Tree& tree, Impl& kernel) {
+        share_matrices(tree);
         std::array<std::exception_ptr, 4> errors;
         std::exception_ptr launch_error;
         const auto run = [&](std::size_t lane) {
