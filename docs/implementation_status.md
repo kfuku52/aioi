@@ -1,3 +1,7 @@
+## December 5 — Packed three-tip partial rows in the Kew LG branch sweep
+
+Eligible GNU x86 shared-root LG+R4 branch scoring can pack three-tip clades using the existing expansion bank at 10,000 taxa and 472 patterns. On the empirical Kew4471 sweep, both activity-qualified orders reproduced 19,986 branch records at 411,251 evaluations. Peak RSS fell by 366.99–370.00 MiB, and whole elapsed took 46.52 → 45.63 and 47.86 → 48.99 seconds. Both native builds passed 78 CTests and all 15 linked controls passed. The uninstrumented production executable passed 78 tests and independently confirmed the registered work and scientific output. The integrated Release/reference executable passed 111 CTests and 560 fresh standing fits. [Measurements and reproduction](validation/lg-kew-three-tip-packed-clv-20261205.md)
+
 ## December 5 — Capacity-gated live partial slots for shorter GTR fits
 
 Eligible fixed-root scalar GTR+R4 fits reuse live internal partial slots at 512–767 compressed patterns when the actual tree saves at least 512 MiB of partial storage. Both native orders at 100 evaluations matched all scientific outputs and the independent likelihood on the registered 10,000-species TL17 and Kew4757 inputs. GNU peak RSS fell by 594.00 and 664.52–666.00 MiB, and elapsed fell by 0.96–1.13 and 1.75–2.20 seconds. Both native builds passed 78 CTests and all 59 linked controls passed. The integrated Release/reference build passed 111 CTests and 560 fresh standing fits. [Measurements and reproduction](validation/gtr-narrow-fixed-root-partial-slots-20261205.md)

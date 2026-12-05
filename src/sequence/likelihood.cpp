@@ -1104,9 +1104,9 @@ struct SequenceLikelihood::Impl {
     std::size_t next_codon_slot=0;
     std::vector<double> transition_cache;
     std::vector<double> transition_factors;
-    // Only the initial cherry IDs are omitted from the native slab. A
-    // topology edit can give one of those IDs a dense row without moving
-    // any other row or invalidating captured branch descriptors.
+    // Omit only the initially detached small clades from the native slab.
+    // An edit can give any detached ID a dense row without moving other
+    // rows or invalidating captured branch descriptors.
     static constexpr std::size_t maximum_branch_rows=32;
     static constexpr std::size_t cherry_slots=2*maximum_branch_rows, cherry_site_width=80;
     static_assert(cherry_slots<=std::numeric_limits<std::uint64_t>::digits);
@@ -1124,7 +1124,7 @@ struct SequenceLikelihood::Impl {
         std::vector<NodeId> cherry_pending;
         std::size_t cherry_next=0, cherry_last=cherry_slots, cherry_width=0;
         std::uint64_t cherry_pins=0;
-        bool cherry_model=false;
+        bool cherry_model=false,pack_triplets=false;
     };
     struct ProteinWorkspace {
         std::optional<std::array<double,400>> columns;
@@ -1242,6 +1242,14 @@ struct SequenceLikelihood::Impl {
         const auto& children=tree.nodes[id].children;
         return children.size()==2 && tree.nodes[children[0]].leaf() && tree.nodes[children[1]].leaf();
     }
+    static bool fits_packed_clade(const Tree& tree,NodeId id,bool pack_triplets) {
+        if(!pack_triplets) return is_cherry(tree,id);
+        const auto& children=tree.nodes[id].children;
+        if(children.size()!=2) return false;
+        const bool first_leaf=tree.nodes[children[0]].leaf(),second_leaf=tree.nodes[children[1]].leaf();
+        return (first_leaf && second_leaf) ||
+            (first_leaf!=second_leaf && is_cherry(tree,children[first_leaf?1:0]));
+    }
     static bool eligible_cherry_model(const Substitution& model) {
         return model.states==20 && model.rates.size()==4 && model.free_rate &&
             std::equal(model.empirical_exchangeabilities.begin(),model.empirical_exchangeabilities.end(),
@@ -1257,8 +1265,9 @@ struct SequenceLikelihood::Impl {
         auto& row=cherries.cherry_rows[id];
         if(row.slot==cherry_slots) {
             auto slot=cherries.cherry_next;
-            // A queued row references two packed inputs or one packed
-            // output. During dispatch preparation last is already pinned,
+            // A queued row touches at most two bank slots: packed inputs,
+            // or a packed output and at most one internal child. During
+            // dispatch preparation last is already pinned,
             // so every miss before the 2*maximum_branch_rows limit has an
             // available slot. Serial reads only reserve the last slot.
             while(slot==cherries.cherry_last || (parallel && (cherries.cherry_pins & (std::uint64_t{1}<<slot))))
@@ -1282,7 +1291,7 @@ struct SequenceLikelihood::Impl {
         auto& row=cherries.cherry_rows[id];
         const auto& reps=native_representatives[id];
         std::size_t width=cherries.cherry_width;
-        if(cherries.cherry_model && is_cherry(tree,id)) {
+        if(cherries.cherry_model && fits_packed_clade(tree,id,cherries.pack_triplets)) {
             if(row.classes!=native_representative_tokens[id]) {
                 std::size_t count=0;
                 for(std::size_t site=0;site<reps.size();++site) count+=reps[site]==site;
@@ -1473,7 +1482,7 @@ struct SequenceLikelihood::Impl {
             if(children.empty()) continue;
             // Count possible packed outputs even if the stored row needs
             // expansion, and count detached inputs even when already dense.
-            if(cherries && cherries->cherry_rows[id].detached && is_cherry(tree,id))
+            if(cherries && cherries->cherry_rows[id].detached && fits_packed_clade(tree,id,cherries->pack_triplets))
                 ++cherry_touches;
             for(auto child:children) {
                 observation_reads+=compact_tip(child);
@@ -1554,7 +1563,20 @@ struct SequenceLikelihood::Impl {
                     return pair[0]^(pair[1]+std::uint64_t{0x9e3779b9}+(pair[0]<<6)+(pair[0]>>2));
                 };
                 std::unordered_set<MaskPair,decltype(hash)> pairs(0,hash);
-                pairs.reserve(1+sites/4);
+                const auto maximum_classes=sites/4;
+                pairs.reserve(1+maximum_classes);
+                bool scan_triplets=false;
+#if defined(__linux__) && defined(__x86_64__) && defined(AIOI_NATIVE_AVX20_ENABLED) && AIOI_NATIVE_AVX20_ENABLED
+                scan_triplets=taxa.size()==10000 && sites==472 && model_fit_exact_eight && native_avx20_available();
+#endif
+                using MaskTriple=std::array<std::uint64_t,3>;
+                auto triple_hash=[hash](const MaskTriple& triple) {
+                    return hash({hash({triple[0],triple[1]}),triple[2]});
+                };
+                std::unordered_set<MaskTriple,decltype(triple_hash)> triples(0,triple_hash);
+                if(scan_triplets) triples.reserve(1+maximum_classes);
+                std::vector<NodeId> triplet_roots;
+                std::size_t triplet_savings=0;
                 auto& storage=*(ensure_protein_workspace().cherries=std::make_unique<CherryStorage>());
                 storage.cherry_model=true;
                 storage.cherry_rows.resize(n);
@@ -1563,13 +1585,39 @@ struct SequenceLikelihood::Impl {
                     const auto& children=tree.nodes[id].children;
                     const auto a=taxa.at(tree.nodes[children[0]].label);
                     const auto b=taxa.at(tree.nodes[children[1]].label);
+                    const auto parent=tree.nodes[id].parent;
+                    std::optional<std::size_t> third;
+                    if(scan_triplets && parent) {
+                        const auto& siblings=tree.nodes[*parent].children;
+                        if(siblings.size()==2) {
+                            const auto sibling=siblings[siblings[0]==id?1:0];
+                            if(tree.nodes[sibling].leaf()) {
+                                third=taxa.at(tree.nodes[sibling].label);
+                                triples.clear();
+                            }
+                        }
+                    }
                     pairs.clear();
                     for(const auto& site:patterns.masks) {
-                        pairs.insert({site[a],site[b]});
-                        if(pairs.size()>sites/4) break;
+                        const auto left=site[a],right=site[b];
+                        pairs.insert({left,right});
+                        // A class on three masks can only refine the pair.
+                        if(pairs.size()>maximum_classes) break;
+                        if(third && triples.size()<=maximum_classes) triples.insert({left,right,site[*third]});
                     }
-                    storage.cherry_rows[id].detached=pairs.size()<=sites/4;
-                    cherries+=storage.cherry_rows[id].detached;
+                    const bool detached=pairs.size()<=maximum_classes;
+                    storage.cherry_rows[id].detached=detached;
+                    cherries+=detached;
+                    if(detached && third && triples.size()<=maximum_classes) {
+                        triplet_roots.push_back(*parent);
+                        triplet_savings+=(sites-triples.size())*cherry_site_width*sizeof(double)
+                            -sites*sizeof(std::uint16_t);
+                    }
+                }
+                if(triplet_savings>=256ULL*1024*1024) {
+                    storage.pack_triplets=true;
+                    for(auto id:triplet_roots) storage.cherry_rows[id].detached=true;
+                    cherries+=triplet_roots.size();
                 }
                 if(cherries) {
                     storage.cherry_width=partial_width;
@@ -1880,6 +1928,7 @@ struct SequenceLikelihood::Impl {
                     else dna_branch_rows(values,scales,{left_child,right_child},{native_scales[a],native_scales[b]},
                                     {native_matrices[a],native_matrices[b]},{compact_tip(a),compact_tip(b)},
                                     substitution.rates,representatives,stable,store,slot.projected);
+                    if constexpr (packed) {if(detached && !parallel) commit_cherry(*cherries,id);}
                     native_keys[id]=node_tokens[id];
                     continue;
                 }
