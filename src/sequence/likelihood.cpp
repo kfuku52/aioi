@@ -1095,6 +1095,7 @@ struct SequenceLikelihood::Impl {
     bool incremental;
     bool shared_root; // Conservative measured large-family path; cache policy remains independent.
     bool share_requested=false;
+    bool gtr_branch_root_fold=false;
     const bool beagle_subtree_scales;
     const bool compact_native_tips;
     std::size_t block_patterns=0,block_begin=std::numeric_limits<std::size_t>::max();
@@ -2551,6 +2552,9 @@ SequenceLikelihood::SequenceLikelihood(const Alignment& a,Substitution s,bool ca
 }()) {}
 SequenceLikelihood::SequenceLikelihood(std::unique_ptr<Impl> impl):impl_(std::move(impl)) {}
 SequenceLikelihood::~SequenceLikelihood()=default;
+void detail::enable_gtr_branch_root_fold(SequenceLikelihood& sequence) noexcept {
+    sequence.impl_->gtr_branch_root_fold=true;
+}
 SequenceLikelihood::BranchScope::BranchScope(SequenceLikelihood& owner,const Tree& tree):owner_(owner) {owner_.impl_->begin_branch(tree);}
 SequenceLikelihood::BranchScope::~BranchScope() {owner_.impl_->end_branch();}
 void SequenceLikelihood::set_branch_length(Tree& tree,NodeId id,std::optional<double> value) {
@@ -2563,34 +2567,74 @@ std::size_t SequenceLikelihood::site_block_patterns() const {return impl_->block
 std::string SequenceLikelihood::backend() const {return impl_->backend;}
 bool SequenceLikelihood::uses_free_rate() const {return impl_->substitution.free_rate;}
 namespace {
+bool finite_root_term(double value) noexcept {
+    constexpr auto exponent=0x7ff0000000000000ULL;
+    return (std::bit_cast<std::uint64_t>(value)&exponent)!=exponent;
+}
+
+// The caller checks normal x86 controls and sticky inexact before the fold.
+double logadd_branch_root(double a,double b) {
+    const double negative=-std::numeric_limits<double>::infinity();
+    if(a==negative) return b;
+    if(b==negative) return a;
+    if(!finite_root_term(a)||!finite_root_term(b)) return logadd(a,b);
+    const double m=std::max(a,b);
+    const double d=(a<b?a:b)-m;
+    // The exponential is normal here, and 1+exp(d) rounds to 1.
+    if(d < -38.0 && d >= -700.0) return m+0.0;
+    return m+std::log(1.0+std::exp(d));
+}
+
+bool branch_root_environment() {
+#if defined(__linux__) && defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
+    return parallel_matrix_environment() && std::fetestexcept(FE_INEXACT)!=0;
+#else
+    return false;
+#endif
+}
+
 // Expand the root classes in global site order. Preserve the order of every
 // floating-point sum, including when several global sites share a root row.
-double weighted_root_log_likelihood(const Substitution& model, std::span<const double> weights,
+template<bool BranchRoot>
+double weighted_root_fold(const Substitution& model, std::span<const double> weights,
                                     std::span<const double> partials, std::span<const double> scales,
                                     bool tip, std::span<const std::uint32_t> classes, double initial) {
-    const auto categories = model.rates.size();
-    std::vector<double> log_weights(categories);
+    const auto categories = BranchRoot ? 4 : model.rates.size();
+    const auto states = BranchRoot ? 4 : model.states;
+    auto log_weights = [&] {
+        if constexpr (BranchRoot) return std::array<double,4>{};
+        else return std::vector<double>(categories);
+    }();
     for (std::size_t cat = 0; cat < categories; ++cat)
         if (model.weights[cat] > 0) log_weights[cat] = std::log(model.weights[cat]);
     double result = initial;
     for (std::size_t site = 0; site < weights.size(); ++site) {
-        const std::size_t row = classes.empty() ? site : classes[site];
+        const std::size_t row = BranchRoot || classes.empty() ? site : classes[site];
         double mixture = -std::numeric_limits<double>::infinity();
         for (std::size_t cat = 0; cat < categories; ++cat) {
             if (model.weights[cat] <= 0) continue;
             const auto k = row * categories + cat;
-            const auto offset = (tip ? row : k) * model.states;
+            const auto offset = (!BranchRoot && tip ? row : k) * states;
             double probability = 0;
-            for (std::size_t i = 0; i < model.states; ++i)
+            for (std::size_t i = 0; i < states; ++i)
                 probability += model.frequencies[i] * partials[offset + i];
-            if (probability > 0)
-                mixture = logadd(mixture, log_weights[cat] + std::log(probability) + scales[k]);
+            if (probability > 0) {
+                const double term = log_weights[cat] + std::log(probability) + scales[k];
+                if constexpr (BranchRoot) mixture = logadd_branch_root(mixture,term);
+                else mixture = logadd(mixture,term);
+            }
         }
         result += weights[site] * mixture;
     }
     if (std::isnan(result) || result == std::numeric_limits<double>::infinity())
         throw Error(ExitCode::numerical, "Invalid sequence log likelihood");
     return result;
+}
+
+double weighted_root_log_likelihood(const Substitution& model,std::span<const double> weights,
+                                    std::span<const double> partials,std::span<const double> scales,
+                                    bool tip,std::span<const std::uint32_t> classes,double initial) {
+    return weighted_root_fold<false>(model,weights,partials,scales,tip,classes,initial);
 }
 }
 
@@ -4358,10 +4402,20 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
                 // No native row was touched. Use the existing full scan.
             }
         }
+        const auto& model=impl_->substitution;
+        // Preparing the certified frontier consumes its dirty rows.
+        const bool dirty_branch_root=impl_->gtr_branch_root_fold && !view && model.free_rate &&
+            model.states==4 && model.rates.size()==4 && !tree.nodes[tree.root].leaf() &&
+            !MemoryBudget::current() && impl_->native_layout_valid && impl_->native_keys.size()==tree.nodes.size() &&
+            impl_->native_branch_ready && !impl_->native_dirty.empty() && impl_->branch_matches(tree);
         impl_->prepare_native(tree,consecutive?&changed:gap_order.empty()?nullptr:&gap_order);
-        const double result=weighted_root_log_likelihood(impl_->substitution,impl_->patterns.weights,
-            impl_->partial_row(tree.root),impl_->native_scales[tree.root],impl_->compact_tip(tree.root),
-            {},ordered_accumulator?*ordered_accumulator:0);
+        const auto partials=impl_->partial_row(tree.root);
+        const auto& scales=impl_->native_scales[tree.root];
+        const bool tip=impl_->compact_tip(tree.root);
+        const double initial=ordered_accumulator?*ordered_accumulator:0;
+        const double result=dirty_branch_root && !tip && branch_root_environment() ?
+            weighted_root_fold<true>(model,impl_->patterns.weights,partials,scales,false,{},initial) :
+            weighted_root_log_likelihood(model,impl_->patterns.weights,partials,scales,tip,{},initial);
         if(ordered_accumulator) *ordered_accumulator=result;
         impl_->previous_spr_edit_count=view?view->spr_edits_.size():0;
         if(impl_->previous_spr_edit_count) {

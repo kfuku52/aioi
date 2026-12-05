@@ -502,6 +502,10 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
         report.alignment.masks.size()>=8192;
     SequenceLikelihood sequence(report.alignment,substitution,true,infer&&options.search.optimize_branches,
                                 0,fixed_root_partials?&tree:nullptr,options.threads);
+    if(infer && options.search.optimize_branches && !options.memory_limit &&
+       report.alignment.datatype==Datatype::dna && report.model.base=="GTR" &&
+       report.model.asrv=="free-rate" && report.model.categories==4 && !report.model.invariant)
+        detail::enable_gtr_branch_root_fold(sequence);
     SearchResult result;std::string seed_diagnostics="null",dtlx_initialization="null";
     if (infer) sequence.set_model_fit_workers(options.threads);
     if (options.search.spr_adaptive_fitting) sequence.enable_model_fit_pattern_classes();

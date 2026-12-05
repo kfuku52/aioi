@@ -4,6 +4,8 @@
 #include <array>
 
 namespace aioi {
+class SequenceLikelihood;
+namespace detail {void enable_gtr_branch_root_fold(SequenceLikelihood&) noexcept;}
 struct SearchModel;struct SearchOptions;struct SearchResult;class CandidateTreeView;
 struct SubstitutionParameters {
     std::vector<double> frequencies{.25,.25,.25,.25};
@@ -96,6 +98,7 @@ public:
     bool model_fit_pattern_classes_used() const;
 private:
     friend class ParameterEstimator;
+    friend void detail::enable_gtr_branch_root_fold(SequenceLikelihood&) noexcept;
     // Scoped to a sequence parameter fit with constant topology and lengths.
     class FixedModelFit {
     public:

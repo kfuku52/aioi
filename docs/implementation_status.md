@@ -1,3 +1,7 @@
+## December 5 — Four-state GTR root fold for native branch verification
+
+The eligible GNU x86 GTR+R4 dirty branch verifier uses a four-state ordered root fold and skips negligible terms under verified floating-point conditions. Both exact direct orders saved 75.53–76.54 microseconds per root. On the actual Kew4471 first-round A/B, GNU whole wall fell from 211.99 to 207.49 seconds and coordinate verification from 67.71 to 63.14 seconds. The candidate matched model, Q, tree, trace and a fresh independent likelihood. The inverse whole direction was omitted after placement previews. The native build passed 78 CTests. The integrated Release/reference build passed 111 CTests and 560 fresh standing fits. [Measurements and reproduction](validation/gtr-branch-root-arithmetic-20261205.md)
+
 ## December 5 — Four resident site blocks for ordinary NNI rechecks
 
 The eligible GTR+R4/DTLX fixed-branch scan can reuse four 192-pattern CPU-4State-Double owners. Across both native replay orders the 73 scores were bitwise exact and peak RSS was 568.50 MiB lower. The complete candidate verified the same final state at 83,388 evaluations and peaked at 2,796,460 KiB. Both whole timing orders missed quiet admission for one arm. The native build passed 78 CTests, the actual integrated-library contender replay, and resource and numerical recovery controls. The integrated Release/reference build passed 111 CTests and 560 fresh standing fits. [Measurements and reproduction](validation/nni-resident-recheck-site-bands-20261205.md)
