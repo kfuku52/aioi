@@ -1,3 +1,7 @@
+## December 5 — Simulation A DTLX through 512 NNI evaluations
+
+The goal-start `aff12cd5` and checkpoint `d314adb9` builds matched at 512 GTR+R4 positive-eta DTLX evaluations on the registered 10,000-copy, 1,000-species Simulation A family. Whole elapsed took 1249.17 → 908.93 seconds, process CPU 1241.05 → 916.71 and GNU peak RSS 2294.83 → 2167.33 MiB. Both fixed-root runs accepted the same single NNI and returned identical scientific output with fresh verification. The 11,861,143 structured solves took 645.66 → 477.40 seconds. Both eight-core native builds passed 78 CTests. [Measurements and reproduction](validation/cumulative-sim-a-dtlx-512-20261205.md)
+
 ## December 5 — Two interned site bands in the 195-pattern LG fit
 
 Eligible eight-request x86 LG+R4 fixed-branch fits at 10,000 taxa and 195 patterns can use two site bands with a shared exact branch-length index. Two qualified Kew 4757 orders took 77.47 → 45.77 and 70.35 → 40.56 seconds at 100 evaluations. Process CPU rose 8.70–9.70 seconds and GNU peak RSS rose 11.71–11.92 MiB. The model, likelihood, tree, trace and fresh verification matched across all four fits. Both native builds passed 78 CTests, seven composed layout and recovery controls passed, and the integrated executable passed 111 Release/reference CTests and 560 fresh standing fits. [Measurements and reproduction](validation/lg-kew4757-195-interned-fit-site-bands-20261205.md)
