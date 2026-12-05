@@ -1,3 +1,7 @@
+## December 5 — Data-gated four-band GTR fits at shorter widths
+
+The exact eight-request x86 GTR+R4 fixed-branch fit can use four BEAGLE bands at even 512–766 pattern counts when the actual compact-tip layout meets the payload gate. Two qualified orders on each 10,000-species Kew DNA locus matched the fitted model, tree, trace and fresh likelihood at 100 evaluations. Whole wall saved 4.19–4.46 seconds over the two-band path, CPU rose 1.85–2.53 seconds and peak RSS rose 12.00–13.50 MiB. A fresh TL17 reverse pair replaced the original incomplete enrollment. The integrated source matches the four qualified native timings and passed 111 Release/reference CTests and all 560 fresh standing fits. [Measurements and reproduction](validation/gtr-shorter-four-bands-fixed-fit-20261205.md)
+
 ## December 5 — Two site bands for shorter fixed-branch GTR fits
 
 The exact eight-request x86 GTR+R4 fixed-branch fit can use two BEAGLE bands at even 512–766 pattern counts under the existing compact-tip gate. Two qualified orders on each of the 10,000-species Kew 4757 and TL17 DNA alignments matched the fitted model, tree, trace and fresh likelihood at 100 evaluations. Whole wall saved 8.41–9.59 seconds, CPU rose 0.22–0.63 seconds, and peak RSS rose about 6 MiB. A quiet-preview skip in the original 4757 reverse enrollment led to a fresh matched pair using the same runtime. Both native 78-test builds, 111 integrated Release/reference tests, and all 560 fresh standing fits passed. [Measurements and reproduction](validation/gtr-shorter-fixed-fit-site-bands-20261205.md)

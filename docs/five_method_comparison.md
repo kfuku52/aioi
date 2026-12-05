@@ -1,3 +1,17 @@
+## December 5 — Data-gated four-band GTR fits at shorter widths
+
+The integrated Release executable completed 560 fresh JC fits on the standing 112-input, 20-family suite. Each method used one worker and a common 60-second wall ceiling. Consumed times and evaluation counts varied. All scientific records matched the preceding panel. The audit verified 560 inventories, commands and peak RSS measurements, 336 native search contracts and 1,120 RF values. Missing, unavailable, failed, partial, timed-out and reused counts were zero. Separate native GTR+R4 tests exercised the four-band payload gate on two 10,000-species alignments.
+
+| Method | Version | Successful / planned | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.1757 | 11.24 |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.1762 | 11.29 |
+| Aioi DL | 0.1.47-dev | 112/112 | 0.1336 | 0.2509 | 6.95 |
+| Aioi DTL | 0.1.47-dev | 112/112 | 0.1046 | 0.2314 | 6.96 |
+| Aioi DTLX | 0.1.47-dev | 112/112 | 0.0866 | 0.5801 | 8.90 |
+
+[Shorter four-band GTR fitting validation](validation/gtr-shorter-four-bands-fixed-fit-20261205.md)
+
 ## December 5 — Two site bands for shorter fixed-branch GTR fits
 
 The integrated Release executable completed 560 fresh JC fits on the standing 112-input, 20-family suite. Each method used one worker and a common 60-second wall ceiling. Consumed times and evaluation counts varied. All scientific records matched the preceding panel. The audit verified 560 inventories, commands and peak RSS measurements, 336 native search contracts and 1,120 RF values. Missing, unavailable, failed, partial, timed-out and reused counts were zero. Separate x86 GTR+R4 runs exercised the two-band path on two 10,000-species DNA alignments.

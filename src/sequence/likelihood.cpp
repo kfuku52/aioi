@@ -3053,6 +3053,56 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
         return bytes_saved >= 2 * extra_matrix_bytes;
     }
 
+    static bool supports_four_gtr_bands(const Impl& kernel) {
+        if (kernel.substitution.states != 4 || !kernel.model_fit_exact_eight || !kernel.synchronous_scalar_dna)
+            return false;
+        const auto sites = kernel.patterns.masks.size();
+        if (sites == standard_four_band_gtr_patterns || sites == 1414) return true;
+        if (sites < minimum_two_band_gtr_patterns_at_eight || sites >= minimum_gtr_patterns || sites % 2)
+            return false;
+        const auto& masks = kernel.patterns.masks;
+        const auto tips = kernel.taxa.size();
+        std::array<std::size_t, 5> offsets{};
+        for (std::size_t lane = 0; lane < offsets.size(); ++lane)
+            offsets[lane] = sites * lane / 4;
+        std::array<std::size_t, 4> quarter_compact{};
+        std::array<std::size_t, 2> half_compact{};
+        for (std::size_t tip = 0; tip < tips; ++tip) {
+            const auto one_hot = [tip](const auto& column) {
+                const auto mask = column[tip];
+                return std::has_single_bit(mask) && mask < 16;
+            };
+            std::array<bool, 4> compact{};
+            for (std::size_t lane = 0; lane < compact.size(); ++lane) {
+                compact[lane] = std::all_of(masks.begin() + offsets[lane], masks.begin() + offsets[lane + 1], one_hot);
+                quarter_compact[lane] += compact[lane];
+            }
+            half_compact[0] += compact[0] && compact[1];
+            half_compact[1] += compact[2] && compact[3];
+        }
+
+        // Scalar four-state BEAGLE has no site/partial padding and one extra
+        // transition matrix column. Count packed tip states as integer rows.
+        constexpr std::size_t dense_tip_site_bytes = 4 * 4 * sizeof(double);
+        constexpr std::size_t matrix_bytes = 4 * 5 * 4 * sizeof(double);
+        const auto payload = [tips](std::size_t width, std::size_t compact) {
+            return (tips - compact) * width * dense_tip_site_bytes + compact * width * sizeof(int) +
+                   2 * tips * matrix_bytes;
+        };
+        std::size_t quarter_total = 0, quarter_peak = 0, half_total = 0, half_peak = 0;
+        for (std::size_t lane = 0; lane < quarter_compact.size(); ++lane) {
+            const auto bytes = payload(offsets[lane + 1] - offsets[lane], quarter_compact[lane]);
+            quarter_total += bytes;
+            quarter_peak = std::max(quarter_peak, bytes);
+        }
+        for (const auto compact : half_compact) {
+            const auto bytes = payload(sites / 2, compact);
+            half_total += bytes;
+            half_peak = std::max(half_peak, bytes);
+        }
+        return half_total >= quarter_total + 128ULL * 1024 * 1024 && 5 * quarter_peak <= 3 * half_peak;
+    }
+
     static constexpr std::size_t lg_four_patterns = 472;
     static constexpr std::size_t lg_four_taxa = 10000;
 
@@ -3127,10 +3177,7 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
 
     BeagleBands(SequenceLikelihood& owner,const Tree& tree,bool beagle_matrix_fit)
         : matrix_plan(lg_matrix_plan(*owner.impl_,tree,beagle_matrix_fit)),
-          count((!beagle_matrix_fit && owner.impl_->substitution.states == 4 &&
-                 (owner.impl_->patterns.masks.size() == standard_four_band_gtr_patterns ||
-                  owner.impl_->patterns.masks.size() == 1414) &&
-                 owner.impl_->model_fit_exact_eight && owner.impl_->synchronous_scalar_dna) ||
+          count((!beagle_matrix_fit && supports_four_gtr_bands(*owner.impl_)) ||
                 matrix_plan ? 4 : supports_three_lg_bands(*owner.impl_, tree, beagle_matrix_fit) ? 3 : 2),
           matrix_fit(beagle_matrix_fit),
           lane_workers(matrix_fit ? owner.impl_->model_fit_workers / static_cast<unsigned>(count) : 1) {
