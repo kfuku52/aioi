@@ -1,3 +1,17 @@
+## December 6 — Compact fully missing observations in the Kew4471 176-pattern LG fit
+
+The integrated Release executable completed 560 fresh JC fits on the standing 112-input, 20-family suite. Each method used one worker and a common 60-second wall ceiling. Consumed times and evaluation counts varied. All scientific records matched the preceding panel. The audit verified 560 inventories, commands and peak RSS measurements, 336 native search contracts and 1,120 RF values. Missing, unavailable, failed, partial, timed-out and reused counts were zero. The native scope is the signed 176-column Kew4471 LG+R4 fixed-root and fixed-branch fit. The smaller common JC cohort verifies the ordinary inference route.
+
+| Method | Version | Successful / planned | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.1883 | 11.24 |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.1965 | 11.30 |
+| Aioi DL | 0.1.47-dev | 112/112 | 0.1336 | 0.2618 | 7.06 |
+| Aioi DTL | 0.1.47-dev | 112/112 | 0.1046 | 0.2418 | 7.12 |
+| Aioi DTLX | 0.1.47-dev | 112/112 | 0.0866 | 0.6064 | 9.20 |
+
+[Native fit validation](validation/lg-kew176-two-fit-row-padding-20261206.md)
+
 ## December 6 — Compact fully missing observations in the two independent TL17 LG bands
 
 The integrated Release executable completed 560 fresh JC fits on the standing 112-input, 20-family suite. Each method used one worker and a common 60-second wall ceiling. Consumed times and evaluation counts varied. All scientific records matched the preceding panel. The audit verified 560 inventories, commands and peak RSS measurements, 336 native search contracts and 1,120 RF values. Missing, unavailable, failed, partial, timed-out and reused counts were zero. Native timing covers an empirical fixed-root and fixed-branch 184-pattern LG+R4 fit at 100 evaluations. The smaller JC cohort verifies the ordinary inference path.

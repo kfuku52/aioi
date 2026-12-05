@@ -162,6 +162,7 @@ int main() {try {
     private_row_pad<20,97>();
     private_row_pad<20,98>();
     private_row_pad<20,92>();
+    private_row_pad<20,88>();
 #endif
     std::cout<<checks<<" exact state/partial values passed, including missing states, aliases and partitions\n";
 } catch(const std::exception& e) {std::cerr<<e.what()<<'\n';return 1;}}

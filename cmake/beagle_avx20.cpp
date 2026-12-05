@@ -21,7 +21,7 @@ public:
 #if AIOI_GNU_X86_ROW_PAD
     bool supports_row_pad() const noexcept override {
         return kStateCount==20 && (kPatternCount==118 || kPatternCount==85 || kPatternCount==86 ||
-                                   kPatternCount==97 || kPatternCount==98 || kPatternCount==92) && kCategoryCount==4 &&
+                                   kPatternCount==97 || kPatternCount==98 || kPatternCount==92 || kPatternCount==88) && kCategoryCount==4 &&
                kMatrixSize==420 && __builtin_cpu_supports("avx");
     }
     int upload_row_pad(int index,const double* matrix) noexcept override {
