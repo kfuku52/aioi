@@ -1,3 +1,7 @@
+## December 5 — Two site bands for shorter fixed-branch GTR fits
+
+The exact eight-request x86 GTR+R4 fixed-branch fit can use two BEAGLE bands at even 512–766 pattern counts under the existing compact-tip gate. Two qualified orders on each of the 10,000-species Kew 4757 and TL17 DNA alignments matched the fitted model, tree, trace and fresh likelihood at 100 evaluations. Whole wall saved 8.41–9.59 seconds, CPU rose 0.22–0.63 seconds, and peak RSS rose about 6 MiB. A quiet-preview skip in the original 4757 reverse enrollment led to a fresh matched pair using the same runtime. Both native 78-test builds, 111 integrated Release/reference tests, and all 560 fresh standing fits passed. [Measurements and reproduction](validation/gtr-shorter-fixed-fit-site-bands-20261205.md)
+
 ## December 5 — Cumulative checkpoint on two additional empirical loci
 
 An eight-physical-core native comparison of `aff12cd5` and `ce36dc15` used two further registered 10,000-species Kew alignments. On locus 4757 GTR+R4 with 585 DNA columns, equal first-round work took 229.36 → 118.90 seconds and peak RSS fell 75.69 MiB. On locus 4691 TL17 LG+R4 with 184 amino acid columns, the matched round took 300.23 → 256.47 seconds and peak RSS fell 516.54 MiB. Both pairs passed activity gates and matched their models, tree, trace, and independent likelihood. All four measurements use the registered round ceiling. Each native Release source passed 78 CTests. [Measurements and reproduction](validation/cumulative-kew-heldout-loci-20261205.md)

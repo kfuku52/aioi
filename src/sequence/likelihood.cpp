@@ -3012,6 +3012,8 @@ bool recoverable_beagle_band_failure(std::exception_ptr failure) {
 struct SequenceLikelihood::FixedModelFit::BeagleBands {
     static constexpr std::size_t minimum_patterns = 256, maximum_patterns = 512;
     static constexpr std::size_t minimum_gtr_patterns = 768, maximum_gtr_patterns = 1536;
+    static constexpr std::size_t minimum_two_band_gtr_patterns_at_eight = 512;
+    static constexpr std::size_t standard_four_band_gtr_patterns = 768;
     const std::shared_ptr<const FixedRootMatrixIds> matrix_plan;
     const std::size_t count;
     const bool matrix_fit;
@@ -3020,8 +3022,11 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
     std::array<std::unique_ptr<SequenceLikelihood>, 4> lanes;
     std::array<double, maximum_gtr_patterns> sites;
 
-    static bool supports_pattern_count(std::size_t states, std::size_t count) {
-        if (states == 4) return count >= minimum_gtr_patterns && count <= maximum_gtr_patterns && count % 2 == 0;
+    static bool supports_pattern_count(std::size_t states, std::size_t count, bool exactly_eight_workers) {
+        if (states == 4) {
+            const auto minimum = exactly_eight_workers ? minimum_two_band_gtr_patterns_at_eight : minimum_gtr_patterns;
+            return count >= minimum && count <= maximum_gtr_patterns && count % 2 == 0;
+        }
         return count >= minimum_patterns && count <= maximum_patterns && count % 2 == 0;
     }
 
@@ -3123,7 +3128,7 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
     BeagleBands(SequenceLikelihood& owner,const Tree& tree,bool beagle_matrix_fit)
         : matrix_plan(lg_matrix_plan(*owner.impl_,tree,beagle_matrix_fit)),
           count((!beagle_matrix_fit && owner.impl_->substitution.states == 4 &&
-                 (owner.impl_->patterns.masks.size() == minimum_gtr_patterns ||
+                 (owner.impl_->patterns.masks.size() == standard_four_band_gtr_patterns ||
                   owner.impl_->patterns.masks.size() == 1414) &&
                  owner.impl_->model_fit_exact_eight && owner.impl_->synchronous_scalar_dna) ||
                 matrix_plan ? 4 : supports_three_lg_bands(*owner.impl_, tree, beagle_matrix_fit) ? 3 : 2),
@@ -3228,7 +3233,7 @@ SequenceLikelihood::FixedModelFit::FixedModelFit(SequenceLikelihood& owner, cons
         (beagle_matrix_fit_ && kernel.model_fit_workers == 4);
     try_beagle_bands_ = (beagle_matrix_fit_ || gtr_bands) && !kernel.share_requested && supported_workers &&
         kernel.taxa.size() >= 8192 &&
-        BeagleBands::supports_pattern_count(kernel.substitution.states, pattern_count) &&
+        BeagleBands::supports_pattern_count(kernel.substitution.states, pattern_count,kernel.model_fit_exact_eight) &&
         native_avx20_available() && parallel_matrix_environment();
 #endif
     use_classes_ = compact_model_fit_supported && eligible_backend && !kernel.block_patterns && !MemoryBudget::current() && !tree.unrooted &&
