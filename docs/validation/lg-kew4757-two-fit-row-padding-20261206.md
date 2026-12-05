@@ -24,3 +24,5 @@ The tested product and plugin passed 78 GNU native CTests. The supplemental test
 ## Integrated build
 
 The integrated macOS Release/reference executable passed all 111 CTests and 560 fresh standing five-method fits. The independent audit verified every inventory, process peak and command, 336 native search contracts and 1,120 RF values. All scientific records matched the preceding panel. [Standing panel](../five_method_comparison.md) · [Machine-readable evidence](lg-kew4757-two-fit-row-padding-20261206.json.gz)
+
+[Scalar row validation cost screen](lg-row-pad-validation-cost-20261206.md)
