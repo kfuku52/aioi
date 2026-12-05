@@ -30,3 +30,5 @@ The actual integrated macOS Release/reference build passed 111/111 CTests and al
 ## Reproduction
 
 Build the recorded source snapshots with the same numerical libraries and compiler settings. The receipt preserves the captured tree and model identities, registered commands, source and executable digests, nine-role component audit, fixed-work comparisons, cleaned replay, and standing verification. [Machine-readable receipt](lg-spr-identity-projections-20261205.json.gz)
+
+[Separate dense two-site projection experiment](lg-spr-two-site-projection-20261206.md)
