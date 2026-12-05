@@ -3089,13 +3089,44 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
         return matrices;
     }
 
+    static bool supports_three_lg_bands(const Impl& kernel, const Tree& tree, bool matrix_fit) {
+        if (!matrix_fit || !kernel.model_fit_exact_eight || kernel.taxa.size() != lg_four_taxa ||
+            kernel.patterns.masks.size() != 256 || !kernel.fixed_root || !kernel.fixed_root->matches(tree))
+            return false;
+
+        // These intervals refine both the two- and three-band partitions.
+        constexpr std::array<std::ptrdiff_t, 5> offsets{0, 85, 128, 170, 256};
+        constexpr std::uint64_t state_limit = std::uint64_t{1} << 20;
+        const auto& masks = kernel.patterns.masks;
+        std::size_t compact_two_sites = 0, compact_three_sites = 0;
+        for (std::size_t tip = 0; tip < kernel.taxa.size(); ++tip) {
+            const auto one_hot = [tip](const auto& column) {
+                return std::has_single_bit(column[tip]) && column[tip] < state_limit;
+            };
+            std::array<bool, 4> compact{};
+            for (std::size_t i = 0; i < compact.size(); ++i)
+                compact[i] = std::all_of(masks.begin() + offsets[i], masks.begin() + offsets[i + 1], one_hot);
+            compact_two_sites += 128 * ((compact[0] && compact[1]) + (compact[2] && compact[3]));
+            compact_three_sites += 85 * (compact[0] + (compact[1] && compact[2])) + 86 * compact[3];
+        }
+
+        // Both partitions have 256 columns in total. Compare savings from
+        // compact tips with the cost of one additional AVX20 matrix bank.
+        constexpr auto bytes_saved_per_site = 20 * 4 * sizeof(double) - sizeof(int);
+        constexpr auto bytes_per_matrix = 20 * 21 * 4 * sizeof(double);
+        constexpr auto allowed_extra_bytes = 1024 * 1024;
+        const auto extra_matrix_bytes = 2 * kernel.taxa.size() * bytes_per_matrix;
+        return compact_three_sites * bytes_saved_per_site + allowed_extra_bytes >=
+               compact_two_sites * bytes_saved_per_site + extra_matrix_bytes;
+    }
+
     BeagleBands(SequenceLikelihood& owner,const Tree& tree,bool beagle_matrix_fit)
         : matrix_plan(lg_matrix_plan(*owner.impl_,tree,beagle_matrix_fit)),
           count((!beagle_matrix_fit && owner.impl_->substitution.states == 4 &&
                  (owner.impl_->patterns.masks.size() == minimum_gtr_patterns ||
                   owner.impl_->patterns.masks.size() == 1414) &&
                  owner.impl_->model_fit_exact_eight && owner.impl_->synchronous_scalar_dna) ||
-                matrix_plan ? 4 : 2),
+                matrix_plan ? 4 : supports_three_lg_bands(*owner.impl_, tree, beagle_matrix_fit) ? 3 : 2),
           matrix_fit(beagle_matrix_fit),
           lane_workers(matrix_fit ? owner.impl_->model_fit_workers / static_cast<unsigned>(count) : 1) {
         auto& kernel = *owner.impl_;
@@ -3114,6 +3145,8 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
                 std::make_unique<Impl>(std::move(part), kernel.substitution, kernel.incremental, false, 0,
                                        kernel.fixed_root,true,matrix_plan)));
             lanes[lane]->set_model_fit_workers(lane_workers);
+            if (count == 3 && !lanes[lane]->impl_->fixed_root)
+                throw Error(ExitCode::resource, "Three LG fit bands require synchronous fixed-root CPU resources");
             if (count == 4) {
                 const auto& private_kernel=*lanes[lane]->impl_;
                 if (matrix_fit && (!private_kernel.fixed_root || !private_kernel.fixed_matrices))
