@@ -16,3 +16,11 @@ Whole candidate and reference executables were archived before observer instrume
 The product observer reproduced the early allocator handoff and retained the exact search. Whole-process measurement against a matching clean control remains pending.
 
 [Machine-readable evidence](lg-dtlx-main-fit-allocator-crossover-20261206.json.gz) · [Earlier scratch observer](lg-dtlx-main-fit-allocator-release-20261206.md)
+
+## Separate option controls and clean timing
+
+Job 134491783 reused the sealed observer. Its real main-entry predicate reported disabled at 168.300 s with explicit 12 GiB application memory and at 70.873 s with explicit 900 s application CPU. Each run logged zero trim calls. The controller stopped the isolated test process after reading its flushed decision. This resolved the setup omission in the earlier option control.
+
+Job 134491785 reused the exact previously sealed A/B executables and BEAGLE libraries on one fixed eight-core HC011i tuple. The clean stock arm reached the same independently verified 81,089-evaluation endpoint, with 537.33 s GNU wall, 1,260.05 s process CPU and 6,312,716 KiB GNU peak RSS. Estimated competing activity was 8.00%. The candidate's preregistered preview observed 2.559–6.700 busy core equivalents across six attempts against a 1.2 ceiling. That arm and both reverse arms were omitted. The clean study has one measured arm and zero qualifying pairs, so the candidate's whole-process elapsed and maximum RSS remain unmeasured.
+
+[Reuse and explicit-option evidence](lg-dtlx-main-fit-allocator-crossover-20261206-reuse.json.gz)
