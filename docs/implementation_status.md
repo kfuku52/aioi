@@ -1,3 +1,7 @@
+## December 5 — Simulation A joint inference checkpoint
+
+An eight-physical-core checkpoint comparison of `aff12cd5` and `c3ce6d8d` used the registered 10,000-copy, 1,000-species Simulation A GTR+R4 alignment. DTL at 1,050,000 evaluations took 119.25 → 112.28 seconds with GNU peak RSS 1992.45 → 1871.60 MiB. Fixed-eta DTLX at 40 evaluations took 113.72 → 77.53 seconds with peak RSS 2291.82 → 2165.83 MiB. Each same-host pair matched the fitted model, likelihood components, reconciliation state, tree, search trace and independently verified scores. Both builds passed 78 native CTests in each allocation. [Measurements and reproduction](validation/cumulative-sim-a-joint-20261205.md)
+
 ## December 5 — Two site bands in the 184-pattern LG fit
 
 Eligible x86 LG+R4 fixed-branch fits at 10,000 taxa and 184 patterns use two site bands when the actual compact-tip payload meets the gate. Qualified TL17 fits with 100 evaluations matched all scientific records and fresh likelihood. The two orders reduced elapsed from 66.14 → 40.59 seconds and 66.18 → 40.72 seconds. The composed source repeated the result at 65.41 → 40.78 seconds. Across all three comparisons, process CPU rose 11.92–12.54 seconds and GNU peak RSS fell 29.98–52.24 MiB. Native Release CTests and joined recovery controls passed, along with 111 integrated Release/reference tests and 560 fresh standing fits. [Measurements and reproduction](validation/lg-tl17-184-fixed-fit-site-bands-20261205.md)
