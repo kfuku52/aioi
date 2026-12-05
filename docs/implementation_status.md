@@ -1,3 +1,7 @@
+## December 5 — Latest cumulative GTR+R4/DTLX comparison at 10,000 copies
+
+Two sealed Aioi 0.1.47-dev executables from `aff12cd5` and `9db9dc53` ran the same 40-evaluation workload at fixed eta 0.5, root and branches on eight physical cores. 1 of 2 planned orders qualified. The first qualified order ran in 114.69 → 71.15 seconds. Completed runs returned the same tree, model, trace and independently verified likelihood. Both builds passed 78 native CTests. Two separate 128-evaluation jobs remain unpaired and are reported with their activity and omissions. [Measurements and reproduction](validation/cumulative-latest-dtlx-10k-20261205.md)
+
 ## December 5 — Packed three-tip rows at shorter LG+R4 widths
 
 GNU x86 LG+R4 branch scoring uses three-tip partial packing at 184 or 195 compressed patterns when the estimated net reduction reaches 128 MiB. Qualified runs on two independent 10,000-tip empirical plant loci used eight physical cores and saved 113.88–131.64 MiB with whole wall within 1.41% of baseline. All 17 completed measured arms preserved exact branch records. Both native builds passed 78 CTests, and an uninstrumented 1,025,241-evaluation topology round reproduced the verified scientific output. The integrated Release/reference executable passed 111 CTests. All 560 standing fits were reverified from exact keys on the same macOS host using the identical executable and runtime from the preceding December 5 panel. [Measurements and reproduction](validation/lg-short-three-tip-packed-clv-20261205.md)
