@@ -1,6 +1,6 @@
 ## December 5 — Recipient projection reuse during active DTLX root-eta profiling
 
-Aioi reuses recipient means within one large positive-eta root trial while keeping numerical cache operations in their original order. On native Simulation A GTR+R4/DTLX, two matched two-root prefixes took 67.06 → 52.07 and 66.99 → 52.04 seconds, and an eight-root prefix took 255.62 → 194.91 seconds. Peak RSS rose by about 3.85 MiB. Every trial value in the independent two-root audit and the measured prefix results matched. Focused fallback, allocation and memory-limit controls passed. The integrated Release/reference build passed 111 CTests and 560 fresh standing fits. [Measurements and reproduction](validation/dtlx-profiled-root-projections-20261205.md)
+Aioi reuses recipient means within one large positive-eta root trial while keeping numerical cache operations in their original order. On native Simulation A GTR+R4/DTLX, two matched two-root prefixes took 67.06 → 52.07 and 66.99 → 52.04 seconds, and an eight-root prefix took 255.62 → 194.91 seconds. Peak RSS rose by about 3.85 MiB. The LG+R4 two-root prefix took 68.13 → 52.83 seconds, with 3.32 MiB additional peak RSS and exact trial scores. The separate independent LG verifier confirmed the returned state. The clean native product passed 78 CTests. The integrated Release/reference build passed 111 CTests and 560 fresh standing fits. [Measurements and reproduction](validation/dtlx-profiled-root-projections-20261205.md)
 
 ## December 5 — Directional DTLX root-cache capacity on two 10,000-copy families
 
