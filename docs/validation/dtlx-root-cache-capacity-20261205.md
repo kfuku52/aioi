@@ -41,6 +41,17 @@ The placement retry, job 134471550, ran the same byte-identical executable on on
 
 The root-phase savings were 78.63% and 78.55%. This direct phase comparison holds the tree, rates, eta and inside-cache allowance fixed. [Machine-readable evidence](dtlx-root-cache-capacity-20261205.json.gz)
 
+### Simulation B through the CLI
+
+Job 134473092 then compared the same options through ordinary `aioi infer` on that physical core. The runs used the signed 768-column GTR+R4 alignment and coefficients, fixed branches, DTL rates 0.12/0.04/0.20 and eta 0.5. Each stopped at 19,998 charges with 19,997 root placements and completed independent final verification. Competing activity was 0.720–0.929%.
+
+| Execution order | GNU whole 128 → 256 MiB, s | GNU CPU 128 → 256 MiB, s | GNU peak RSS 128 → 256 MiB, KiB |
+| --- | ---: | ---: | ---: |
+| 128 first | 132.46 → 55.50 | 131.24 → 55.09 | 2,300,752 → 2,388,304 |
+| 256 first | 133.41 → 55.33 | 132.47 → 54.95 | 2,300,752 → 2,388,300 |
+
+Elapsed fell 58.10% and 58.53% while peak RSS rose about 85.50 MiB (3.81%). The model, Q, tree, search trace and final objective of −2,844,296.2355803153 matched exactly. The independent reconciliation difference was 4.37 × 10⁻¹¹. Inside-cache settings stayed at 64 MiB and 4,096 entries. Two setup attempts ended at zero charged evaluations. Fixed parameter mode rejected the extra seed flag in job 134472559, and job 134472748 encountered the scheduler memory limit in initialization. The completed job used the same sealed executable under a verified 5 GiB scheduler allocation. [Machine-readable evidence](dtlx-root-cache-capacity-20261205.json.gz)
+
 ## Inside cache during active eta profiling
 
 Job 134450144 tested a different option on Simulation A GTR+R4 using source `43322251`. It kept the directional cache at 128 MiB and compared 64 and 128 MiB inside caches, with 4,096 and 8,192 entry limits. Both arms completed two active root profiles, with 28 profile trials and one initial evaluation. They used one physical Xeon 6966P-C core and the same frozen coefficients. Ordered trial scores, the optimum, the returned tree and fresh DenseLU checks matched under both warm histories.
