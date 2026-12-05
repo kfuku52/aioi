@@ -30,3 +30,5 @@ The pair passed the activity gate. Whole wall fell 24.69%, CPU rose 22.45%, and 
 The linked-native controls compared 11 model-score states and 8,448 ordered site values in each arm for Simulations A and B. Both scopes passed tied or zero rates, the three split boundaries with IUPAC ambiguity, restored models and six allocation, worker-start and combined-failure scenarios. Requests of one, two, four and sixteen used one, two, two and two bands, respectively, in the regression controls.
 
 Both native Release builds passed 78/78 CTests. The integrated Release/reference executable passed 111/111 tests. All 560 fresh standing fits matched the preceding scientific panel with independent inventory, peak-RSS, RF and native search-contract verification. [Machine-readable receipt](gtr-four-bands-fixed-fit-20261205.json.gz)
+
+[Four-producer matrix preparation replay](gtr-four-producer-matrix-replay-20261206.md)
