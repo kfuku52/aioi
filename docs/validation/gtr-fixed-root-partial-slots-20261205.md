@@ -24,3 +24,9 @@ The final linked native job, 134424055, passed 27 controls. These checked all 9,
 ## Integrated build
 
 The integrated macOS Release/reference executable passed all 111 CTests and 560 fresh standing five-method fits. The independent audit verified every output inventory, peak RSS and command, 336 native search contracts and 1,120 RF values. All scientific records matched the preceding panel. [Standing panel](../five_method_comparison.md) · [Machine-readable evidence](gtr-fixed-root-partial-slots-20261205.json.gz)
+
+## Eight-way fit alternatives
+
+Job 134466024 compared four 192-pattern bands with eight 96-pattern bands on the same eight physical cores and 16 fitted GTR+R4 model states. In the load-qualified order, warm evaluation time was 91.773 → 129.900 ms and physical transition uploads rose from 79,992 to 159,984 per changed model. Peak RSS grew 1.19%. Per-site values, the aggregate, the restored ordinary score and all 11 controls matched. The reverse order exceeded the load-gap limit. The 100-evaluation follow-up was omitted after the direct speed gate failed.
+
+Job 134466936 tested another way to use eight cores. It scored independent model pairs on either one reusable four-band scorer or two simultaneous four-band scorers. In two quiet orders, setup-through-teardown elapsed was 3.335 → 3.149 and 3.354 → 3.243 seconds, while peak RSS grew by 910.50 and 908.09 MiB. Both alternatives performed the same 1,199,880 transition uploads and matched all 16 complete scores and their ordered site values against the independent full-width owner. The two-scorer method missed the 10% throughput and 136 MiB peak-memory screens. These are direct fitting measurements. Both alternatives remain on hold. [Machine-readable evidence](gtr-fixed-root-partial-slots-20261205.json.gz)
