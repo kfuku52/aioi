@@ -15,6 +15,16 @@ Values read from two to four bands. The two pairs reduced whole wall by 37.14–
 
 All four processes ended with exit 6 at 100 evaluations. Initial likelihood was −2,902,159.8905324787. Fitted model, Q, tree and trace matched exactly, and fresh independent verification reproduced the incumbent objective of −2,787,115.1688268357 in every arm.
 
+## AMD EPYC 9654 control
+
+Job 134413055 used the same Simulation A inputs, fixed-branch settings and 100 evaluations on eight pinned physical cores of pc043i. The two builds used GNU 13.2 with identical compiler flags and BEAGLE libraries and both selected CPU-4State-Double. Effective fit workers increased from two to four. This pair used baseline `25a0601d` and candidate `6e47e3a8`.
+
+| Order | Whole wall s | Fit wall s | Process CPU s | GNU peak RSS MiB | Other selected-core activity |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Two bands first | 22.40 → 16.87 | 19.560 → 14.396 | 38.27 → 46.86 | 2,099.84 → 2,111.81 | 5.73% → 3.92% |
+
+The pair passed the activity gate. Whole wall fell 24.69%, CPU rose 22.45%, and GNU peak RSS rose 11.97 MiB. Both processes returned exit 6 at 100 evaluations and reproduced the same model, Q, tree, trace and independent score of −2,787,115.1688268357. The first setup attempt 134413044 ended before building or scoring. The measured recovery used Shirokane's verified local `/work` device on this host.
+
 ## Native and integration controls
 
 The linked-native controls compared 11 model-score states and 8,448 ordered site values in each arm for Simulations A and B. Both scopes passed tied or zero rates, the three split boundaries with IUPAC ambiguity, restored models and six allocation, worker-start and combined-failure scenarios. Requests of one, two, four and sixteen used one, two, two and two bands, respectively, in the regression controls.
