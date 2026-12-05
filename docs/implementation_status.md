@@ -4,7 +4,7 @@ Using the existing 256 MiB root-cache option reduced the fixed-eta root phase by
 
 ## December 5 — Reuse recipient means across parents of a DTLX candidate
 
-The large positive-eta DTLX candidate scorer reuses recipient means across parents within the same evaluation. Two quiet, exact 128-evaluation GTR+R4 trials on one physical core took 237.86 → 213.80 and 238.53 → 213.78 seconds. GNU peak RSS rose by 3.75 MiB. All candidate scores, tree, Q, trace, LRU and independent verification matched. Separate 512 work censuses and native value, collision, allocation-failure and fallback checks passed. The native product candidate passed 78 CTests. The integrated Release/reference executable passed 111 CTests and all 560 fresh standing fits. [Measurements and reproduction](validation/dtlx-cross-parent-means-20261205.md)
+The large positive-eta DTLX candidate scorer reuses recipient means across parents within the same evaluation. Two quiet, exact 128-evaluation GTR+R4 trials on one physical core took 237.86 → 213.80 and 238.53 → 213.78 seconds, with 3.75 MiB additional peak RSS. Two matched LG+R4 trials took 245.00 → 223.04 and 244.97 → 220.13 seconds, with 4.50 MiB additional peak RSS. All candidate scores, tree, Q, trace, LRU and independent verification matched within each model. Separate 512 work censuses and native value, collision, allocation-failure and fallback checks passed. The native product candidate passed 78 CTests. The integrated Release/reference executable passed 111 CTests and all 560 fresh standing fits. [Measurements and reproduction](validation/dtlx-cross-parent-means-20261205.md)
 
 ## December 5 — Fixed-eta recipient projection reuse during DTLX root scoring
 

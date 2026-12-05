@@ -25,6 +25,17 @@ Both releases used the same one pinned physical Intel Xeon 6966P-C core on node-
 
 Whole wall fell by 10.12% and 10.38% across the two qualifying orders. Peak RSS rose by 3.75 MiB. The 512-evaluation numbers above count reuse opportunities. This whole-process effect is measured at 128 evaluations with one worker.
 
+## Matched LG+R4 process timings
+
+The Simulation A protein alignment has 10,000 gene copies from 1,000 species, 256 amino-acid columns and 256 distinct patterns. Job 134444036 compared the same two Aioi 0.1.47-dev executables with the registered LG+R4 model and a common CPU-AVX20-Double BEAGLE runtime. Both orders used one thread on physical Xeon 6966P-C core 13 on node-324bc. Each arm fixed eta at 0.5, the reconciliation rates, root and branches. Every run stopped at 128 evaluations and completed independent final verification.
+
+| Order | GNU wall s | Process CPU s | GNU peak RSS MiB | Other activity |
+| --- | ---: | ---: | ---: | ---: |
+| Baseline first | 245.00 → 223.04 | 233.35 → 211.47 | 3543.00 → 3547.50 | 4.759% → 5.191% |
+| Cache first | 244.97 → 220.13 | 233.19 → 210.01 | 3543.00 → 3547.50 | 4.812% → 4.601% |
+
+Whole wall fell by 8.96% and 10.14%, and peak RSS increased by 4.50 MiB. The exact returned tree, search trace, model, Q, likelihood components, cache and solver state matched. All four arms independently verified objective −1,336,329.8689236005, with the same reconciliation difference of 2.292 × 10⁻¹⁰. The earlier job 134443603 verified its inputs and binaries. Its sole assigned CPU did not meet the launch preview, so all four planned arms were omitted. The explicit-core recovery verified scheduler binding and physical topology before admission. [Machine-readable evidence](dtlx-cross-parent-means-20261205.json.gz)
+
 ## Integrated build
 
 The integrated macOS Release/reference executable passed all 111 CTests and 560 fresh standing five-method fits. The independent audit verified every inventory, process peak and command, 336 native search contracts and 1,120 RF values. All scientific records matched the preceding panel. [Standing panel](../five_method_comparison.md) · [Machine-readable evidence](dtlx-cross-parent-means-20261205.json.gz)
