@@ -978,6 +978,10 @@ void sequence_postorder(const Tree& tree,std::vector<NodeId>& order) {
 }
 }
 namespace {
+struct LgFitRowPadRefusal final: Error {
+    explicit LgFitRowPadRefusal(const char* reason):Error(ExitCode::resource,reason) {}
+};
+
 struct FixedRootMatrixIds {
     std::vector<int> id;
     std::vector<unsigned char> publisher;
@@ -1093,6 +1097,8 @@ struct SequenceLikelihood::Impl {
     std::shared_ptr<const FixedRootMatrixIds> fixed_matrices;
     const bool private_fit_band;
     const bool private_nni_row_pad;
+    const bool private_lg_row_pad;
+    std::vector<unsigned char> lg_padded_matrices;
     aioi_beagle::RowPadUpload* row_pad_upload=nullptr;
     bool synchronous_scalar_dna = false;
     bool incremental;
@@ -2196,8 +2202,9 @@ struct SequenceLikelihood::Impl {
     }
     Impl(Patterns p,Substitution s,bool cache,bool share,std::size_t maximum_block,
          std::shared_ptr<const FixedRootPartials> plan={},bool private_band=false,
-         std::shared_ptr<const FixedRootMatrixIds> matrix_plan={},bool row_pad=false):patterns(std::move(p)),substitution(std::move(s)),
-        fixed_root(std::move(plan)),fixed_matrices(std::move(matrix_plan)),private_fit_band(private_band),private_nni_row_pad(row_pad),incremental(cache),shared_root(cache && share && patterns.taxa.size()>=1000),share_requested(share),
+         std::shared_ptr<const FixedRootMatrixIds> matrix_plan={},bool row_pad=false,
+         bool lg_row_pad=false):patterns(std::move(p)),substitution(std::move(s)),
+        fixed_root(std::move(plan)),fixed_matrices(std::move(matrix_plan)),private_fit_band(private_band),private_nni_row_pad(row_pad),private_lg_row_pad(lg_row_pad),incremental(cache),shared_root(cache && share && patterns.taxa.size()>=1000),share_requested(share),
         beagle_subtree_scales(cache&&share&&!shared_root&&!maximum_block&&!MemoryBudget::current()&&
                             patterns.taxa.size()>=500&&substitution.free_rate&&substitution.rates.size()==4&&
                             (substitution.states==4||substitution.states==20)),
@@ -2249,14 +2256,18 @@ struct SequenceLikelihood::Impl {
     std::vector<unsigned char> compact_policy() const {
         std::vector<unsigned char> compact(patterns.taxa.size(),0);
 #if AIOI_ENABLE_COMPACT_TIPS
-        if(private_nni_row_pad) {
+        if(private_nni_row_pad || private_lg_row_pad) {
+            const auto full=(std::uint64_t{1}<<substitution.states)-1;
             for(std::size_t tip=0;tip<compact.size();++tip) {
                 unsigned char kind=1;
                 for(const auto& column:patterns.masks) {
                     const auto mask=column[tip];
-                    if(mask==15) kind=2;
-                    else if(mask>=16 || !std::has_single_bit(mask))
+                    if(mask==full) kind=2;
+                    else if(mask>full || !std::has_single_bit(mask)) {
+                        if(private_lg_row_pad)
+                            throw LgFitRowPadRefusal("Private LG row padding requires singleton or missing tips");
                         throw Error(ExitCode::resource,"Private NNI row padding requires singleton or missing tips");
+                    }
                 }
                 compact[tip]=kind;
             }
@@ -2277,7 +2288,8 @@ struct SequenceLikelihood::Impl {
                 std::vector<int> states(patterns.masks.size());
                 for(std::size_t site=0;site<states.size();++site) {
                     const auto mask=patterns.masks[site][tip];
-                    states[site]=compact[tip]==2 && mask==15 ? 4 : std::countr_zero(mask);
+                    states[site]=compact[tip]==2 && mask==((std::uint64_t{1}<<substitution.states)-1) ?
+                    static_cast<int>(substitution.states) : std::countr_zero(mask);
                 }
                 checked(beagleSetTipStates(handle,static_cast<int>(tip),states.data()),"compact tip states");
             } else {
@@ -2314,6 +2326,8 @@ struct SequenceLikelihood::Impl {
             fixed_matrices.reset();
             if(private_fit_band) {
                 beagleFinalizeInstance(handle);handle=-1;
+                if(private_lg_row_pad)
+                    throw LgFitRowPadRefusal("Private LG row padding requires synchronous AVX20");
                 if(substitution.states==4)
                     throw Error(ExitCode::resource,"Fixed GTR fit bands require synchronous scalar CPU resources");
                 initialize_backend();return;
@@ -2326,6 +2340,18 @@ struct SequenceLikelihood::Impl {
                 row_pad_upload=synchronous_scalar_dna?aioi_beagle::find_row_pad(handle):nullptr;
                 if(!row_pad_upload)
                     throw Error(ExitCode::resource,"Private NNI row padding requires the bundled scalar CPU backend");
+            }
+            if(private_lg_row_pad) {
+                row_pad_upload=synchronous && implementation=="CPU-AVX20-Double" && fixed_matrices
+                    ?aioi_beagle::find_row_pad(handle):nullptr;
+                if(!row_pad_upload || !aioi_beagle::row_pad_environment())
+                    throw LgFitRowPadRefusal("Private LG row padding requires the bundled AVX20 backend");
+                lg_padded_matrices.assign(static_cast<std::size_t>(fixed_matrices->count),0);
+                for(NodeId id=0;id<fixed_root->tree.nodes.size();++id) {
+                    const auto& node=fixed_root->tree.nodes[id];
+                    if(id!=fixed_root->tree.root && node.leaf() && compact[taxa.at(node.label)]==2)
+                        lg_padded_matrices[static_cast<std::size_t>(transition_id(id))]=1;
+                }
             }
             set_pattern_data(compact);compact_tips=std::move(compact);
             checked(beagleSetStateFrequencies(handle,0,substitution.frequencies.data()),"state frequencies");
@@ -3253,6 +3279,7 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
     const std::shared_ptr<const FixedRootMatrixIds> matrix_plan;
     const std::size_t count;
     const bool matrix_fit;
+    const bool lg_row_pad;
     std::array<std::size_t, 5> offsets{};
     const unsigned lane_workers;
     std::array<std::unique_ptr<SequenceLikelihood>, 4> lanes;
@@ -3476,12 +3503,13 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
     }
 
     BeagleBands(SequenceLikelihood& owner,const Tree& tree,bool beagle_matrix_fit,
-                std::shared_ptr<const FixedRootMatrixIds> short_plan = {})
+                std::shared_ptr<const FixedRootMatrixIds> short_plan = {},bool row_pad=false)
         : matrix_plan(short_plan ? std::move(short_plan) : lg_matrix_plan(*owner.impl_,tree,beagle_matrix_fit)),
           count((!beagle_matrix_fit && supports_four_gtr_bands(*owner.impl_)) ||
                 (matrix_plan && owner.impl_->patterns.masks.size() == lg_four_patterns)
                 ? 4 : supports_three_lg_bands(*owner.impl_, tree, beagle_matrix_fit) ? 3 : 2),
           matrix_fit(beagle_matrix_fit),
+          lg_row_pad(row_pad && matrix_fit && count==4 && matrix_plan && aioi_beagle::row_pad_environment()),
           lane_workers(matrix_fit ? owner.impl_->model_fit_workers / static_cast<unsigned>(count) : 1) {
         auto& kernel = *owner.impl_;
         if(kernel.fixed_root && !kernel.fixed_root->matches(tree)) kernel.promote_fixed_root();
@@ -3497,7 +3525,7 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
                           {full.weights.begin() + begin, full.weights.begin() + end}};
             lanes[lane].reset(new SequenceLikelihood(
                 std::make_unique<Impl>(std::move(part), kernel.substitution, kernel.incremental, false, 0,
-                                       kernel.fixed_root,true,matrix_plan)));
+                                       kernel.fixed_root,true,matrix_plan,false,lg_row_pad)));
             lanes[lane]->set_model_fit_workers(lane_workers);
             if (full.masks.size() == lg_interned_two_patterns &&
                 (!lanes[lane]->impl_->fixed_root || lanes[lane]->impl_->fixed_matrices != matrix_plan))
@@ -3723,7 +3751,7 @@ void SequenceLikelihood::FixedModelFit::install(Substitution model) {
 }
 
 double SequenceLikelihood::FixedModelFit::evaluate() {
-    if (try_beagle_bands_) {
+    while (try_beagle_bands_) {
         try {
             if (!beagle_bands_) {
                 auto& kernel = *owner_.impl_;
@@ -3738,9 +3766,14 @@ double SequenceLikelihood::FixedModelFit::evaluate() {
                         : BeagleBands::worth_splitting(kernel);
                 }
                 if (try_beagle_bands_)
-                    beagle_bands_ = std::make_unique<BeagleBands>(owner_, tree_, beagle_matrix_fit_, std::move(short_plan));
+                    beagle_bands_ = std::make_unique<BeagleBands>(owner_, tree_, beagle_matrix_fit_,
+                                                                 std::move(short_plan),try_lg_row_pad_);
             }
             if (beagle_bands_) return beagle_bands_->evaluate(tree_, *owner_.impl_);
+            break;
+        } catch (const LgFitRowPadRefusal&) {
+            beagle_bands_.reset();
+            try_lg_row_pad_ = false;
         } catch (...) {
             beagle_bands_.reset();
             try_beagle_bands_ = false;
@@ -4419,6 +4452,8 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
     Impl::FailureGuard recovery{*impl_,release_on_failure};
     if(impl_->private_nni_row_pad && !aioi_beagle::row_pad_environment())
         throw Error(ExitCode::resource,"Private NNI row padding requires normal floating-point controls");
+    if(impl_->private_lg_row_pad && !aioi_beagle::row_pad_environment())
+        throw LgFitRowPadRefusal("Private LG row padding requires normal floating-point controls");
     if(impl_->block_patterns) {
         double result=ordered_accumulator?*ordered_accumulator:0;
         for(std::size_t begin=0;begin<impl_->patterns.masks.size();begin+=impl_->block_patterns) {
@@ -4540,10 +4575,15 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
             }
             timing_count(TimingCounter::sequence_matrices);
             const int matrix_id=impl_->transition_id(id);
-            if(impl_->row_pad_upload && node.leaf() && impl_->compact_tips[buffer[id]]==2) {
+            const bool pad_lg=impl_->private_lg_row_pad &&
+                impl_->lg_padded_matrices[static_cast<std::size_t>(matrix_id)];
+            const bool pad_dna=impl_->private_nni_row_pad && node.leaf() && impl_->compact_tips[buffer[id]]==2;
+            if(impl_->row_pad_upload && (pad_lg || pad_dna)) {
                 const int status=impl_->row_pad_upload->upload_row_pad(matrix_id,matrices.data());
-                if(status==BEAGLE_ERROR_OUT_OF_RANGE)
+                if(status==BEAGLE_ERROR_OUT_OF_RANGE) {
+                    if(pad_lg) throw LgFitRowPadRefusal("Private LG row padding rejected a matrix");
                     throw Error(ExitCode::resource,"Private NNI row padding rejected the terminal matrix");
+                }
                 checked(status,"private NNI transition matrix");
             } else {
                 checked(beagleSetTransitionMatrix(impl_->handle,matrix_id,matrices.data(),1),"transition matrix");

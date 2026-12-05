@@ -6,12 +6,48 @@
 #include <memory>
 #include <array>
 #include <cstdint>
+#include <cstring>
+#include "beagle_private_row_pad.hpp"
 namespace {
 using Base=beagle::cpu::BeagleCPUImpl<double,1,0>;
-class Avx20 final:public Base {
+class Avx20 final:public Base
+#if AIOI_GNU_X86_ROW_PAD
+    ,public aioi_beagle::RowPadUpload
+#endif
+{
 public:
     const char* getName() override {return "CPU-AVX20-Double";}
     const long getFlags() override {return (Base::getFlags()&~BEAGLE_FLAG_VECTOR_NONE)|BEAGLE_FLAG_VECTOR_AVX;}
+#if AIOI_GNU_X86_ROW_PAD
+    bool supports_row_pad() const noexcept override {
+        return kStateCount==20 && kPatternCount==118 && kCategoryCount==4 &&
+               kMatrixSize==420 && __builtin_cpu_supports("avx");
+    }
+    int upload_row_pad(int index,const double* matrix) noexcept override {
+        if(!matrix || index<0 || static_cast<unsigned>(index)>=kMatrixCount ||
+           !supports_row_pad() || !aioi_beagle::row_pad_environment())
+            return BEAGLE_ERROR_OUT_OF_RANGE;
+        for(int i=0;i<1600;++i) {
+            std::uint64_t bits;
+            std::memcpy(&bits,matrix+i,sizeof bits);
+            if(bits && (bits<0x0010000000000000ULL || bits>0x3ff0000000000000ULL))
+                return BEAGLE_ERROR_OUT_OF_RANGE;
+        }
+        auto* destination=gTransitionMatrices[index];
+        for(int row=0;row<80;++row) {
+            const auto* source=matrix+row*20;
+            double even=0.,odd=0.;
+            for(int j=0;j<20;j+=2) {
+                even+=source[j];
+                odd+=source[j+1];
+            }
+            std::memcpy(destination,source,20*sizeof(double));
+            destination[20]=even+odd;
+            destination+=21;
+        }
+        return BEAGLE_SUCCESS;
+    }
+#endif
 protected:
     __attribute__((target("avx")))
     void calcStatesPartials(double* dest,const int* states,const double* m1,

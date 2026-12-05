@@ -7,6 +7,7 @@
 #include <cstdint>
 #include <iostream>
 #include <stdexcept>
+#include <string_view>
 #include <vector>
 
 namespace {
@@ -27,11 +28,14 @@ void reference(double* out,const int* states,const double* m1,const double* p2,c
     }
 }
 #if AIOI_GNU_X86_ROW_PAD && AIOI_TEST_AVX20_ENABLED
+template<int states,int patterns>
 void private_row_pad() {
     if(!__builtin_cpu_supports("avx")) return;
-    constexpr int patterns=768,cats=4,states=4;
+    constexpr int cats=4,missing_site=states;
     constexpr long flags=BEAGLE_FLAG_PROCESSOR_CPU|BEAGLE_FLAG_PRECISION_DOUBLE|
-        BEAGLE_FLAG_THREADING_NONE|BEAGLE_FLAG_SCALING_MANUAL|BEAGLE_FLAG_SCALERS_LOG;
+        BEAGLE_FLAG_THREADING_NONE|BEAGLE_FLAG_SCALING_MANUAL|BEAGLE_FLAG_SCALERS_LOG|
+        (states==20?BEAGLE_FLAG_VECTOR_AVX:0);
+    constexpr std::string_view implementation=states==20?"CPU-AVX20-Double":"CPU-4State-Double";
     std::array<int,2> handles{-1,-1};
     for(bool compact:{false,true}) {
         BeagleInstanceDetails info{};
@@ -40,6 +44,10 @@ void private_row_pad() {
         if(handles[compact]<0) {
             if(handles[0]>=0) beagleFinalizeInstance(handles[0]);
             checked(handles[compact]);
+        }
+        if(!info.implName || info.implName!=implementation) {
+            for(int handle:handles) if(handle>=0) beagleFinalizeInstance(handle);
+            throw std::runtime_error("Unexpected private row padding backend");
         }
     }
 
@@ -50,20 +58,28 @@ void private_row_pad() {
     _mm_setcsr(restore.state|0x20u);
     try {
         auto* upload=aioi_beagle::find_row_pad(handles[1]);
-        if(!upload) throw std::runtime_error("Missing private CPU4 row padding capability");
+        if(!upload) throw std::runtime_error("Missing private row padding capability");
         std::array<double,cats*states*states> matrix{};
         for(int tip=0;tip<2;++tip) {
             std::vector<int> observed(patterns);
             std::vector<double> partials(patterns*states);
             for(int site=0;site<patterns;++site) {
-                observed[site]=(site+tip*(site/5%2))%5;
+                observed[site]=(site+tip*(site/(states+1)%2))%(states+1);
                 for(int state=0;state<states;++state)
                     partials[site*states+state]=observed[site]==states || observed[site]==state ? 1. : 0.;
             }
             checked(beagleSetTipPartials(handles[0],tip,partials.data()));
             checked(beagleSetTipStates(handles[1],tip,observed.data()));
             for(std::size_t i=0;i<matrix.size();++i) matrix[i]=static_cast<double>(1+(i+tip)%16)*0x1p-6;
-            matrix[0]=1.;matrix[1]=matrix[2]=matrix[3]=0x1p-54;
+            if constexpr(states==20) {
+                // Three odd columns survive the AVX20 two-stream sum.
+                // A left fold starting at one would discard all three.
+                std::fill_n(matrix.begin(),states,0.);
+                matrix[0]=1.;
+                matrix[1]=matrix[3]=matrix[5]=0x1p-54;
+            } else {
+                matrix[0]=1.;matrix[1]=matrix[2]=matrix[3]=0x1p-54;
+            }
             checked(beagleSetTransitionMatrix(handles[0],tip,matrix.data(),1.));
             checked(upload->upload_row_pad(tip,matrix.data()));
         }
@@ -75,6 +91,11 @@ void private_row_pad() {
             return partials;
         };
         const auto reference=prune(handles[0]),actual=prune(handles[1]);
+        const auto missing_offset=missing_site*states;
+        if constexpr(states==20) {
+            if(reference[missing_offset]!=0x1.0000000000002p0)
+                throw std::runtime_error("LG dense row did not distinguish the two accumulation orders");
+        }
         for(std::size_t i=0;i<actual.size();++i) {
             ++checks;
             if(std::bit_cast<std::uint64_t>(actual[i])!=std::bit_cast<std::uint64_t>(reference[i]))
@@ -83,8 +104,7 @@ void private_row_pad() {
         checked(beagleSetTransitionMatrix(handles[1],0,matrix.data(),.5));
         checked(beagleSetTransitionMatrix(handles[1],1,matrix.data(),.75));
         const auto stock=prune(handles[1]);
-        // Both compact tips are missing at site 4.
-        if(stock[4*states]!=.375 || stock[4*states]==actual[4*states])
+        if(stock[missing_offset]!=.375 || stock[missing_offset]==actual[missing_offset])
             throw std::runtime_error("Ordinary BEAGLE upload did not retain its scalar pad");
     } catch(...) {
         for(int handle:handles) beagleFinalizeInstance(handle);
@@ -135,7 +155,8 @@ int main() {try {
     }
     if(require_vector&&!seen_vector)throw std::runtime_error("Required AVX state/partial resource absent");
 #if AIOI_GNU_X86_ROW_PAD && AIOI_TEST_AVX20_ENABLED
-    private_row_pad();
+    private_row_pad<4,768>();
+    private_row_pad<20,118>();
 #endif
     std::cout<<checks<<" exact state/partial values passed, including missing states, aliases and partitions\n";
 } catch(const std::exception& e) {std::cerr<<e.what()<<'\n';return 1;}}

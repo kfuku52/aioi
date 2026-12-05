@@ -115,6 +115,7 @@ private:
         bool use_classes_;
         bool beagle_matrix_fit_;
         bool try_beagle_bands_ = false;
+        bool try_lg_row_pad_ = true;
         std::unique_ptr<BeagleBands> beagle_bands_;
         std::unique_ptr<Workspace> workspace_;
     };

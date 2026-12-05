@@ -1,3 +1,17 @@
+## December 6 — Compact fully missing observations in four LG+R4 fitting banks
+
+The integrated Release executable completed 560 fresh JC fits on the standing 112-input, 20-family suite. Each method used one worker and a common 60-second wall ceiling. Consumed times and evaluation counts varied. All scientific records matched the preceding panel. The audit verified 560 inventories, commands and peak RSS measurements, 336 native search contracts and 1,120 RF values. Missing, unavailable, failed, partial, timed-out and reused counts were zero. The native LG+R4 evaluation uses the empirical Kew4471 fixed-root and fixed-branch run, capped at 100 evaluations. The smaller standing JC panel exercises the unchanged ordinary path and provides regression coverage.
+
+| Method | Version | Successful / planned | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.1727 | 11.25 |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.1786 | 11.29 |
+| Aioi DL | 0.1.47-dev | 112/112 | 0.1336 | 0.2565 | 7.10 |
+| Aioi DTL | 0.1.47-dev | 112/112 | 0.1046 | 0.2377 | 7.13 |
+| Aioi DTLX | 0.1.47-dev | 112/112 | 0.0866 | 0.5930 | 9.14 |
+
+[Native fit validation](validation/lg-fixed-fit-row-padding-20261206.md)
+
 ## December 6 — Directional cache capacity for booked fixed-eta DTLX root sweeps
 
 The integrated Release executable completed 560 fresh JC fits on the standing 112-input, 20-family suite. Each method used one worker and a common 60-second wall ceiling. Consumed times and evaluation counts varied. All scientific records matched the preceding panel. The audit verified 560 inventories, commands and peak RSS measurements, 336 native search contracts and 1,120 RF values. Missing, unavailable, failed, partial, timed-out and reused counts were zero. The standing panel checks the general inference contracts. The large fixed-parameter DTLX cache selection is covered by separate native complete root scans, a following NNI prefix and a memory-plan control.
