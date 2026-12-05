@@ -3188,26 +3188,32 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
         return matrices;
     }
 
+    static bool uninterned_narrow_lg_width(std::size_t width) {
+        return width >= 176 && width <= 255 && width != lg_interned_two_patterns;
+    }
+
     static bool supports_narrow_lg_bands(const Impl& kernel, const Tree& tree) {
-        constexpr std::ptrdiff_t half=92;
-        if(!kernel.model_fit_exact_eight || kernel.taxa.size()!=10000 ||
-           kernel.patterns.masks.size()!=2*half || !kernel.fixed_root || !kernel.fixed_root->matches(tree))
-            return false;
         const auto& masks=kernel.patterns.masks;
-        std::size_t compact_gain=0;
+        if(!kernel.model_fit_exact_eight || kernel.taxa.size()!=lg_four_taxa ||
+           !uninterned_narrow_lg_width(masks.size()) || !kernel.fixed_root || !kernel.fixed_root->matches(tree))
+            return false;
+        const auto left_width=masks.size()/2;
+        const auto right_width=masks.size()-left_width;
+        const auto split=masks.begin()+static_cast<std::ptrdiff_t>(left_width);
+        std::size_t compact_site_gain=0;
         for(std::size_t tip=0;tip<kernel.taxa.size();++tip) {
             const auto compact=[tip](const auto& column) {
                 return std::has_single_bit(column[tip]) && column[tip]<(std::uint64_t{1}<<20);
             };
-            const bool left=std::all_of(masks.begin(),masks.begin()+half,compact);
-            const bool right=std::all_of(masks.begin()+half,masks.end(),compact);
-            compact_gain+=left!=right;
+            const bool left=std::all_of(masks.begin(),split,compact);
+            const bool right=std::all_of(split,masks.end(),compact);
+            if(left!=right) compact_site_gain+=left?left_width:right_width;
         }
         constexpr std::size_t bytes_saved_per_site=20*4*sizeof(double)-sizeof(int);
         constexpr std::size_t bytes_per_matrix=20*21*4*sizeof(double);
         constexpr std::size_t required_saving=128*1024*1024;
         const auto extra_matrix_bytes=2*kernel.taxa.size()*bytes_per_matrix;
-        return compact_gain*half*bytes_saved_per_site>=extra_matrix_bytes+required_saving;
+        return compact_site_gain*bytes_saved_per_site>=extra_matrix_bytes+required_saving;
     }
 
     static bool supports_three_lg_bands(const Impl& kernel, const Tree& tree, bool matrix_fit) {
@@ -3268,7 +3274,7 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
             if (full.masks.size() == lg_interned_two_patterns &&
                 (!lanes[lane]->impl_->fixed_root || lanes[lane]->impl_->fixed_matrices != matrix_plan))
                 throw Error(ExitCode::resource, "Short interned LG fit bands require synchronous fixed-root CPU resources");
-            if (full.masks.size()==184 && !lanes[lane]->impl_->fixed_root)
+            if (matrix_fit && uninterned_narrow_lg_width(full.masks.size()) && !lanes[lane]->impl_->fixed_root)
                 throw Error(ExitCode::resource, "Narrow LG fit bands require synchronous fixed-root CPU resources");
             if (count == 3 && !lanes[lane]->impl_->fixed_root)
                 throw Error(ExitCode::resource, "Three LG fit bands require synchronous fixed-root CPU resources");
@@ -3355,7 +3361,7 @@ SequenceLikelihood::FixedModelFit::FixedModelFit(SequenceLikelihood& owner, cons
         kernel.taxa.size() >= 8192 &&
         (BeagleBands::supports_pattern_count(kernel.substitution.states, pattern_count,kernel.model_fit_exact_eight) ||
          (beagle_matrix_fit_ && kernel.model_fit_exact_eight &&
-          (pattern_count == 184 || pattern_count == BeagleBands::lg_interned_two_patterns))) &&
+          (BeagleBands::uninterned_narrow_lg_width(pattern_count) || pattern_count == BeagleBands::lg_interned_two_patterns))) &&
         native_avx20_available() && parallel_matrix_environment();
 #endif
     use_classes_ = compact_model_fit_supported && eligible_backend && !kernel.block_patterns && !MemoryBudget::current() && !tree.unrooted &&
@@ -3397,7 +3403,8 @@ double SequenceLikelihood::FixedModelFit::evaluate() {
                     short_plan = BeagleBands::short_lg_matrix_plan(kernel, tree_);
                     try_beagle_bands_ = bool(short_plan);
                 } else {
-                    try_beagle_bands_ = width == 184 ? BeagleBands::supports_narrow_lg_bands(kernel,tree_)
+                    try_beagle_bands_ = beagle_matrix_fit_ && BeagleBands::uninterned_narrow_lg_width(width)
+                        ? BeagleBands::supports_narrow_lg_bands(kernel,tree_)
                         : BeagleBands::worth_splitting(kernel);
                 }
                 if (try_beagle_bands_)

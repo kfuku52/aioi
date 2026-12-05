@@ -1,3 +1,17 @@
+## December 5 — Uninterned LG fit bands at shorter widths
+
+The integrated Release executable completed 560 fresh JC fits on the standing 112-input, 20-family suite. Each method used one worker and a common 60-second wall ceiling. Consumed times and evaluation counts varied. All scientific records matched the preceding panel. The audit verified 560 inventories, commands and peak RSS measurements, 336 native search contracts and 1,120 RF values. Missing, unavailable, failed, partial, timed-out and reused counts were zero. Separate native eight-core runs exercised the short-width LG+R4 fitter on 10,000 species.
+
+| Method | Version | Successful / planned | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.1752 | 11.24 |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.1823 | 11.29 |
+| Aioi DL | 0.1.47-dev | 112/112 | 0.1336 | 0.2536 | 7.05 |
+| Aioi DTL | 0.1.47-dev | 112/112 | 0.1046 | 0.2359 | 7.10 |
+| Aioi DTLX | 0.1.47-dev | 112/112 | 0.0866 | 0.5856 | 9.06 |
+
+[Uninterned short LG fit validation](validation/lg-narrow-uninterned-fit-site-bands-20261205.md)
+
 ## December 5 — Nominal x86 structured DTL residual certificate
 
 The integrated Release executable completed 560 fresh JC fits on the standing 112-input, 20-family suite. Each method used one worker and a common 60-second wall ceiling. Consumed times and evaluation counts varied. All scientific records matched the preceding panel. The audit verified 560 inventories, commands and peak RSS measurements, 336 native search contracts and 1,120 RF values. Missing, unavailable, failed, partial, timed-out and reused counts were zero. Separate native eight-core positive-eta DTLX comparisons exercised the GNU x86-64 path on a 10,000-copy GTR+R4 family.
