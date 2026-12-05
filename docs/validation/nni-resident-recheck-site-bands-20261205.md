@@ -28,6 +28,10 @@ These are observations from different allocations. The candidate's high-water ma
 
 The native build passed 78 CTests. A separate integrated-library replay matched all 73 raw contender scores. Injected resource refusals during the second owner's setup and the second block's score released the private owners before the exact ordinary fallback. A numerical failure propagated while the original owner could still reproduce its score after cleanup.
 
+## Clean composed Linux build
+
+Job 134465247 reproduced the exact tracked source from `e60ec459` in an observer-free GCC 13.2 native build. The registered CLI completed 83,388 evaluations, 39,994 root candidates and 39,992 NNI candidates in 304.55 seconds GNU wall and peaked at 2,795,032 KiB. Eight physical cores were pinned and eight threads requested. The output reported four effective threads. The tree, search trace, fitted model and Q, scores, charge counts and final DenseLU8 verification matched the reference. The current-generation structured solve count was 107,037 versus 106,949 in the reference. Native CTests passed 78/78. The two preceding launches ended before CLI execution. These memory and elapsed measurements describe the clean candidate. [Machine-readable evidence](nni-resident-recheck-site-bands-20261205.json.gz)
+
 ## Integrated build
 
 The integrated macOS Release/reference executable passed all 111 CTests and 560 fresh standing five-method fits. The independent audit verified every inventory, process peak and command, 336 native search contracts and 1,120 RF values. All scientific records matched the preceding panel. [Standing panel](../five_method_comparison.md) · [Machine-readable evidence](nni-resident-recheck-site-bands-20261205.json.gz)
