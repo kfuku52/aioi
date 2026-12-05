@@ -32,6 +32,15 @@ These measurements support 256 MiB for the tested full fixed-eta root scans when
 
 On held-out Simulation B, job 134470761 reproduced the signed 128 MiB baseline in 104.573 seconds of root-phase elapsed and 169,072 KiB GNU peak RSS on one pinned core. All 19,997 scores and ranks matched and three fresh DenseLU checks agreed within 4.37 × 10⁻¹¹. The 256 MiB arm was omitted after six same-core previews exceeded the load gate. Both conditional reverse arms were also omitted. This allocation supplies one exact baseline and no capacity comparison on B. [Machine-readable evidence](dtlx-root-cache-capacity-20261205.json.gz)
 
+The placement retry, job 134471550, ran the same byte-identical executable on one quiet pinned HC018 physical core and completed both orders. Simulation B had 19,997 ordered scores and ranks identical across stock and expanded FIFO, and three fresh DenseLU values exactly matched the archived independent witness. Directional evictions fell from 884,929 to 75,350, and joins from 1,685,828 to 300,994. The external activity range was 0.740–0.781%.
+
+| Execution order | Root phase 128 → 256 MiB, s | GNU whole 128 → 256 MiB, s | GNU peak RSS increase, MiB |
+| --- | ---: | ---: | ---: |
+| 128 first | 102.221 → 21.8458 | 104.72 → 24.33 | 84.49 |
+| 256 first | 101.746 → 21.8238 | 104.24 → 24.31 | 84.93 |
+
+The root-phase savings were 78.63% and 78.55%. This direct phase comparison holds the tree, rates, eta and inside-cache allowance fixed. [Machine-readable evidence](dtlx-root-cache-capacity-20261205.json.gz)
+
 ## Inside cache during active eta profiling
 
 Job 134450144 tested a different option on Simulation A GTR+R4 using source `43322251`. It kept the directional cache at 128 MiB and compared 64 and 128 MiB inside caches, with 4,096 and 8,192 entry limits. Both arms completed two active root profiles, with 28 profile trials and one initial evaluation. They used one physical Xeon 6966P-C core and the same frozen coefficients. Ordered trial scores, the optimum, the returned tree and fresh DenseLU checks matched under both warm histories.
