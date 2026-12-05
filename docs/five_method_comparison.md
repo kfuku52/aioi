@@ -1,3 +1,17 @@
+## December 5 — Capacity-gated live partial slots for shorter GTR fits
+
+The integrated Release executable completed 560 fresh JC fits on the standing 112-input, 20-family suite. Each method used one worker and a common 60-second wall ceiling. Consumed times and evaluation counts varied. All scientific records matched the preceding panel. The audit verified 560 inventories, commands and peak RSS measurements, 336 native search contracts and 1,120 RF values. Missing, unavailable, failed, partial, timed-out and reused counts were zero. Separate native eight-core comparisons covered the two independent 10,000-taxon DNA loci and preserved their existing two- and four-band fit layouts.
+
+| Method | Version | Successful / planned | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.1803 | 11.24 |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.1843 | 11.29 |
+| Aioi DL | 0.1.47-dev | 112/112 | 0.1336 | 0.2506 | 7.05 |
+| Aioi DTL | 0.1.47-dev | 112/112 | 0.1046 | 0.2348 | 7.09 |
+| Aioi DTLX | 0.1.47-dev | 112/112 | 0.0866 | 0.5800 | 9.07 |
+
+[Native fit validation](validation/gtr-narrow-fixed-root-partial-slots-20261205.md)
+
 ## December 5 — Live internal partial slots in the 1,414-pattern Kew GTR fit
 
 The integrated Release executable completed 560 fresh JC fits on the standing 112-input, 20-family suite. Each method used one worker and a common 60-second wall ceiling. Consumed times and evaluation counts varied. All scientific records matched the preceding panel. The audit verified 560 inventories, commands and peak RSS measurements, 336 native search contracts and 1,120 RF values. Missing, unavailable, failed, partial, timed-out and reused counts were zero. Separate native eight-core runs exercised the 10,000-taxon empirical GTR+R4 memory path.

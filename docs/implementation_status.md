@@ -1,3 +1,7 @@
+## December 5 — Capacity-gated live partial slots for shorter GTR fits
+
+Eligible fixed-root scalar GTR+R4 fits reuse live internal partial slots at 512–767 compressed patterns when the actual tree saves at least 512 MiB of partial storage. Both native orders at 100 evaluations matched all scientific outputs and the independent likelihood on the registered 10,000-species TL17 and Kew4757 inputs. GNU peak RSS fell by 594.00 and 664.52–666.00 MiB, and elapsed fell by 0.96–1.13 and 1.75–2.20 seconds. Both native builds passed 78 CTests and all 59 linked controls passed. The integrated Release/reference build passed 111 CTests and 560 fresh standing fits. [Measurements and reproduction](validation/gtr-narrow-fixed-root-partial-slots-20261205.md)
+
 ## December 5 — Live internal partial slots in the 1,414-pattern Kew GTR fit
 
 The x86 fixed-branch scalar GTR+R4 fitter now uses the live internal partial plan on both standard four-band widths. Two qualified orders on empirical Kew4471 at 10,000 sequences and 100 fixed-branch evaluations matched the model, tree, trace, work and independent likelihood. Elapsed took 17.83 → 15.47 and 17.43 → 15.04 seconds. Process peak RSS fell by 1677.02–1680.00 MiB. Both 78-test native builds and all 34 linked controls passed, including the all-dense ordinary owner, 768-pattern retention and stable-slot promotion. The integrated Release/reference binary passed 111 CTests and 560 fresh standing fits. [Measurements and reproduction](validation/gtr-kew1414-fixed-root-partial-slots-20261205.md)

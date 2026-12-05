@@ -1005,9 +1005,10 @@ std::shared_ptr<const FixedRootPartials> plan_fixed_root(
         const Tree* tree,const Patterns& patterns,const Substitution& model,bool share,std::size_t block,
         bool fixed_gtr_eight) {
 #if defined(AIOI_NATIVE_AVX20_ENABLED) && AIOI_NATIVE_AVX20_ENABLED
-    const auto taxa=patterns.taxa.size();
+    const auto taxa=patterns.taxa.size(),sites=patterns.masks.size();
+    const bool narrow_gtr_width=sites>=512 && sites<768;
     const bool gtr=AIOI_ENABLE_COMPACT_TIPS && model.states==4 && fixed_gtr_eight &&
-        taxa==10000 && standard_four_band_gtr_width(patterns.masks.size());
+        taxa==10000 && (narrow_gtr_width || standard_four_band_gtr_width(sites));
     if(!tree || tree->unrooted || tree->nodes.size()<3 || tree->root>=tree->nodes.size() ||
        tree->nodes.size()!=2*taxa-1 || share || block || MemoryBudget::current() ||
        (model.states!=20 && !gtr) || !model.free_rate || model.rates.size()!=4 || !native_avx20_available()) return {};
@@ -1037,6 +1038,14 @@ std::shared_ptr<const FixedRootPartials> plan_fixed_root(
             if(!tree->nodes[child].leaf()) available.push_back(plan->slot[child]);
     }
     if(plan->capacity>=static_cast<int>(taxa-1)) return {};
+    if(gtr && narrow_gtr_width) {
+        // Only retired partial rows count. Scales and matrices keep their
+        // stable layout, regardless of how many internal rows are live.
+        constexpr std::size_t bytes_per_pattern=4*4*sizeof(double);
+        constexpr std::size_t minimum_saving=512*1024*1024;
+        const auto retired=taxa-1-static_cast<std::size_t>(plan->capacity);
+        if(retired*sites*bytes_per_pattern<minimum_saving) return {};
+    }
     return plan;
 #else
     (void)tree;(void)patterns;(void)model;(void)share;(void)block;(void)fixed_gtr_eight;
