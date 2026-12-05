@@ -64,3 +64,9 @@ A separate registration tested noninferiority with the same 128 MiB charge, fixe
 | B original warm history, LRU first | 103.053 → 228.621 | +121.85% |
 
 All three pairs qualified on activity, memory and exact science. Each ordered score and rank matched, and fresh DenseLU samples agreed within 4.37 × 10⁻¹¹. On B, LRU caused 1,862,114 additional joins and 1,079,594 additional directional stores and evictions in each order. The equal-family geometric mean root-phase time rose 19.88%. The default proposal remains on hold. A setup-only launch ended before any scored arm. [Machine-readable evidence](dtlx-root-cache-capacity-20261205.json.gz)
+
+### Resident directions after their last possible root
+
+Job 134467621 observed the stock 128 MiB FIFO over Simulation A's 19,997 actual root candidates. A direction can be requested only when the root lies in its excluded component or on the cut between components. The observer computed the latest possible root ordinal from the actual candidate order and checked that every directional lookup obeyed that bound. All scores, ranks and work counters matched the signed stock run.
+
+The stock cache held an average 13.19 MiB of expired directions at root boundaries, with a sampled 95th percentile of 44.24 MiB and a pre-final maximum of 57.42 MiB. There were 285,544 evictions of still-eligible directions while expired directions remained resident. These measurements identify stored values that a later root cannot use. A separate scoring comparison is needed to measure what retaining the other directions would save. [Machine-readable evidence](dtlx-root-cache-capacity-20261205.json.gz)
