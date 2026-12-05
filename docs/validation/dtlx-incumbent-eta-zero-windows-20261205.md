@@ -17,6 +17,12 @@ The matched phase was 52.83–53.45% faster. Every run scored the same 19,997 ro
 
 An eight-window check reproduced the numerical results. It saved 0.955 seconds and about 3.37 CPU seconds against 12 windows in one qualifying order. The reverse order missed the co-load difference limit, and neither ordinary comparison in that allocation qualified. The integrated choice uses the two qualifying ordinary-to-12-window orders. A structural replay on the registered Simulation B and C trees found similar counts of live direction rows. The measured elapsed time and RSS figures apply to Simulation A. The earlier whole-CLI allocation has zero qualified timing pairs.
 
+## Partially booked incumbent scan
+
+An actual CLI run with an explicit 60,000-evaluation cap entered the inactive eta-zero main stage with room for 16,605 of 19,997 roots. It completed those roots in the original order, refused the next root at the same evaluation count and independently verified the returned incumbent. All scored roots matched the archived ordinary witness. The clean native GCC Release build passed all 78 tests.
+
+On the frozen prefix, the scratch windowed scorer reproduced those 16,605 scores, the near-incumbent fallback, the refused next edge and the independent result. Its baseline-first candidate missed launch admission. The other order took 7.018 → 3.262 seconds and added 58.97 MiB peak RSS, with a 9.00-percentage-point activity gap above the registered 5-point limit. Neither order qualified. The production path requires the entire root scan to fit the evaluation allowance. [Machine-readable evidence](dtlx-incumbent-eta-zero-windows-20261205.json.gz)
+
 ## Integrated build
 
 The integrated macOS Release/reference executable passed all 111 CTests and 560 fresh standing five-method fits. The independent audit verified every inventory, process peak and command, 336 native search contracts and 1,120 RF values. All scientific records matched the preceding panel. [Standing panel](../five_method_comparison.md) · [Machine-readable evidence](dtlx-incumbent-eta-zero-windows-20261205.json.gz)
