@@ -30,3 +30,5 @@ The same Release source completed 560 fresh JC fits in the standing comparison. 
 ## Reproduction
 
 Build Release from `c672b9ee` and from the pool source with the same BEAGLE dependency. Use a Shirokane AVX-capable allocation, verify eight physical CPU IDs and alternate the arm order. Restore the alignment, rooted starting tree, species tree and mapping from the per-file hashes in the receipt and rerun the recorded argument arrays with those paths. Jobs 134389482 and 134389485 measured the no-op probes. Jobs 134389855 and 134389856 ran the exploratory pool crossovers. Job 134390000 ran the final Linux pool. The receipt includes both executable digests, archive digests, work limits, comparisons and the local standing-panel audit. [Machine-readable receipt](lg-spr-half-matrices-20261205.json.gz)
+
+[Address-stable site-row memory experiment](lg-spr-address-stable-rows-20261206.md)
