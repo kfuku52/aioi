@@ -1,0 +1,18 @@
+# Two interned site bands in the 195-pattern LG fit
+
+For eligible x86 fixed-branch LG+R4 fits with exactly eight requested workers, 10,000 taxa and 195 patterns, two private synchronous CPU-AVX20 double BEAGLE resources can share one certified exact branch-length index. Kew locus 4757 uses 97 and 98 patterns per band, with four matrix workers each. It uses 13,772 binary64 length IDs for 19,998 nonroot edges. The first edge with a given length in the original postorder publishes the matrix. The scorer combines per-site likelihood values in the original global order. [Empirical input registration](../../benchmarks/cpu_budget_r4/kew_4757_suite.json)
+
+The ordinary resource compacts one tip. The private bands compact 14 and 4,386 tips. The gate charges the two interned matrix banks against the width-weighted compact-tip gain. This produces an estimated 164.72 MiB payload saving over the ordinary resource, clearing the 128 MiB admission threshold. Two full-sized matrix banks estimate only 5.06 MiB of payload saving. Measured RSS and PSS below describe the live process and include other allocations.
+
+| Qualified order and job | Process wall s | Fit wall s | Process CPU s | GNU peak RSS MiB | Peak fit PSS MiB | Other selected-core activity |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Baseline first, 134416502 | 77.47 → 45.77 | 73.720 → 41.859 | 88.79 → 98.49 | 1691.60 → 1703.52 | 1571.75 → 1704.16 | 7.56% → 5.37% |
+| Candidate first, 134416503 | 70.35 → 40.56 | 67.042 → 37.154 | 80.69 → 89.39 | 1691.80 → 1703.52 | 1571.69 → 1704.11 | 11.17% → 3.32% |
+
+Arrows read from ordinary to interned bands. Both orders used the same sealed GCC 13.2 Release runtime throughout, with eight physical cores pinned within each pair. Both builds passed 78 native CTests. The fixed-root, fixed-branch fits reached 100 evaluations and returned application exit 6 at the evaluation cap. The 360-second application wall limit was nonbinding. There were zero topology candidates and branch updates.
+
+All four fits returned the same fitted model, Q, tree with branch lengths, search trace and independently verified log likelihood of −226,636.50145085077. Physical transition uploads rose by 747,054, exactly 99 times the additional matrix work in the two interned banks. The two orders saved 29.79–31.70 seconds of process wall and used 8.70–9.70 more CPU seconds. GNU peak RSS rose 11.71–11.92 MiB. The sampled fit peak PSS rose 132.41–132.42 MiB and the sampled whole-process peak PSS rose 13.41–13.42 MiB.
+
+On direct replays, all 195 ordered likelihood values were identical across five fitted states. Weighted ambiguity at the cut, changed Q and rates, NNI restoration and independent ordinary scoring also matched. The capacity cutoff, unique lengths, invalid certificate, private-resource allocation failure, unsupported resource and joined worker failure all restored the ordinary path. Two qualified orders saved 293–294 ms per changed score. Including ordinary-owner restoration, the five-score lifecycle still took 0.62–0.66 seconds longer. The original forward direct run exceeded the measured activity gap and was replaced with a fresh matching pair. Two setup attempts stopped before timing.
+
+The exact integrated source passed seven native controls for LG184, LG256, LG472 and GTR584, including ordered sites, NNI restoration and the two joined fallback paths. The integrated Release/reference build passed 111 CTests. Its actual executable completed 560 fresh standing fits with zero scientific differences from the preceding panel. The independent audit checked every output inventory, command and peak RSS, 336 native search contracts and 1,120 RF values. [Machine-readable receipt](lg-kew4757-195-interned-fit-site-bands-20261205.json.gz)

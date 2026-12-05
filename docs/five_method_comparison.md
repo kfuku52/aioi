@@ -1,3 +1,17 @@
+## December 5 — Two interned site bands in the 195-pattern LG fit
+
+The integrated Release executable completed 560 fresh JC fits on the standing 112-input, 20-family suite. Each method used one worker and a common 60-second wall ceiling. Consumed times and evaluation counts varied. All scientific records matched the preceding panel. The audit verified 560 inventories, commands and peak RSS measurements, 336 native search contracts and 1,120 RF values. Missing, unavailable, failed, partial, timed-out and reused counts were zero. Separate eight-core native LG+R4 runs exercised the interned two-band fit on the 10,000-taxon Kew 4757 alignment.
+
+| Method | Version | Successful / planned | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.1705 | 11.24 |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.1785 | 11.28 |
+| Aioi DL | 0.1.47-dev | 112/112 | 0.1336 | 0.2496 | 7.02 |
+| Aioi DTL | 0.1.47-dev | 112/112 | 0.1046 | 0.2268 | 7.07 |
+| Aioi DTLX | 0.1.47-dev | 112/112 | 0.0866 | 0.5657 | 9.10 |
+
+[Interned 195-pattern LG validation](validation/lg-kew4757-195-interned-fit-site-bands-20261205.md)
+
 ## December 5 — Two site bands in the 184-pattern LG fit
 
 The integrated Release executable completed 560 fresh JC fits on the standing 112-input, 20-family suite. Each method used one worker and a common 60-second wall ceiling. Consumed times and evaluation counts varied. All scientific records matched the preceding panel. The audit verified 560 inventories, commands and peak RSS measurements, 336 native search contracts and 1,120 RF values. Missing, unavailable, failed, partial, timed-out and reused counts were zero. Separate native LG+R4 tests exercised the two-band path on the 10,000-species TL17 alignment.
