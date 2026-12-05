@@ -29,3 +29,14 @@ Job 134442485 compared the existing `--root-cache-mib 128` and `--root-cache-mib
 The 256 MiB run saved 79.45% of whole elapsed time in this qualified baseline-first pair and increased peak RSS by 90.00 MiB. The reporting helper used an obsolete score key, causing the allocation wrapper to exit after both processes and their raw output had been sealed. The comparison was recovered and verified directly from those outputs. [Machine-readable evidence](dtlx-root-cache-capacity-20261205.json.gz)
 
 These measurements support 256 MiB for the tested full fixed-eta root scans when the extra memory fits the run. The 192 MiB setting saved memory on Simulation A and exceeded the timing screen on Simulation C. The default comparison protocol retains 128 MiB.
+
+## Inside cache during active eta profiling
+
+Job 134450144 tested a different option on Simulation A GTR+R4 using source `43322251`. It kept the directional cache at 128 MiB and compared 64 and 128 MiB inside caches, with 4,096 and 8,192 entry limits. Both arms completed two active root profiles, with 28 profile trials and one initial evaluation. They used one physical Xeon 6966P-C core and the same frozen coefficients. Ordered trial scores, the optimum, the returned tree and fresh DenseLU checks matched under both warm histories.
+
+| Order | Profile wall 64 → 128 MiB, s | GNU process wall, s | GNU peak RSS increase, MiB |
+| --- | ---: | ---: | ---: |
+| 64 MiB first | 62.846 → 62.888 | 67.00 → 67.06 | 46.50 |
+| 128 MiB first | 62.591 → 62.921 | 66.68 → 67.05 | 46.50 |
+
+The higher inside allowance missed the performance gate. It changes both capacities and enables eta-independent cherry keys, so the measurements quantify the option as a whole. The tested prefix used frozen coefficients and excludes the earlier CLI fitting stages. [Machine-readable evidence](dtlx-root-cache-capacity-20261205.json.gz)
