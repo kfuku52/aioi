@@ -40,3 +40,15 @@ Job 134450144 tested a different option on Simulation A GTR+R4 using source `433
 | 128 MiB first | 62.591 → 62.921 | 66.68 → 67.05 | 46.50 |
 
 The higher inside allowance missed the performance gate. It changes both capacities and enables eta-independent cherry keys, so the measurements quantify the option as a whole. The tested prefix used frozen coefficients and excludes the earlier CLI fitting stages. [Machine-readable evidence](dtlx-root-cache-capacity-20261205.json.gz)
+
+## Directional hit promotion at the 128 MiB limit
+
+Jobs 134464291 and 134465015 compared established FIFO ordering with a scratch LRU policy at the same 128 MiB directional and 64 MiB inside allowances. The new ordering promotes a direction after the canonical inside cache misses and the current shape matches the value actually returned. All arms scored 19,997 roots under fixed eta 0.5 on one quiet physical core. Each pair agreed bit for bit on ordered log likelihoods, ranks and the returned best root. Fresh DenseLU samples agreed within 7.28 × 10⁻¹¹.
+
+| Simulation and order | Root phase FIFO → LRU, s | GNU peak RSS FIFO → LRU, KiB | Root-phase reduction |
+| --- | ---: | ---: | ---: |
+| A, FIFO first | 229.092 → 184.818 | 167,316 → 159,480 | 19.33% |
+| A, LRU first | 230.403 → 185.664 | 167,312 → 158,896 | 19.42% |
+| C, FIFO first | 103.726 → 103.433 | 165,796 → 158,208 | 0.28% |
+
+The phase pairs met the activity and memory gates. Both policies reached 134,201,384 bytes of accounted directional storage. The scratch policy avoided 763,363 joins on A and 6,208 on C. C fell short of the per-family 10% time screen, so its registered reversed-history arm was omitted. The generalized candidate is held at this screen. [Machine-readable evidence](dtlx-root-cache-capacity-20261205.json.gz)
