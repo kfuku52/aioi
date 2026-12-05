@@ -1,3 +1,7 @@
+## December 5 — Two site bands in the 184-pattern LG fit
+
+Eligible x86 LG+R4 fixed-branch fits at 10,000 taxa and 184 patterns use two site bands when the actual compact-tip payload meets the gate. Qualified TL17 fits with 100 evaluations matched all scientific records and fresh likelihood. The two orders reduced elapsed from 66.14 → 40.59 seconds and 66.18 → 40.72 seconds. The composed source repeated the result at 65.41 → 40.78 seconds. Across all three comparisons, process CPU rose 11.92–12.54 seconds and GNU peak RSS fell 29.98–52.24 MiB. Native Release CTests and joined recovery controls passed, along with 111 integrated Release/reference tests and 560 fresh standing fits. [Measurements and reproduction](validation/lg-tl17-184-fixed-fit-site-bands-20261205.md)
+
 ## December 5 — Data-gated four-band GTR fits at shorter widths
 
 The exact eight-request x86 GTR+R4 fixed-branch fit can use four BEAGLE bands at even 512–766 pattern counts when the actual compact-tip layout meets the payload gate. Two qualified orders on each 10,000-species Kew DNA locus matched the fitted model, tree, trace and fresh likelihood at 100 evaluations. Whole wall saved 4.19–4.46 seconds over the two-band path, CPU rose 1.85–2.53 seconds and peak RSS rose 12.00–13.50 MiB. A fresh TL17 reverse pair replaced the original incomplete enrollment. The integrated source matches the four qualified native timings and passed 111 Release/reference CTests and all 560 fresh standing fits. [Measurements and reproduction](validation/gtr-shorter-four-bands-fixed-fit-20261205.md)
