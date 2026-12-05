@@ -26,3 +26,7 @@ The integrated macOS Release/reference build passed 111/111 CTests and all 560 f
 ## Reproduction
 
 Build the immutable source snapshots with the recorded numeric libraries and Release compiler settings. Use the frozen inputs, CLI options, selected physical CPUs and row inventory from the receipt. The receipt also records the typed solver boundary checks, byte-accounting probe and fresh standing comparison. [Machine-readable receipt](tree-transfer-typed-rhs-20261205.json.gz)
+
+## Contiguous input and output norm scans
+
+Job 134470866 moved two binary64 norm reductions out of the tree traversal in a scratch GNU x86 prototype. The original binary80 elimination, materialization order and residual calculation stayed in place. All 110 captured results and independent residuals matched bit for bit. Special-value controls also matched the floating-point status, errors and RHS bytes after rejection. Native disassembly confirmed AVX-512 unsigned integer reductions. Across six quiet pairs on the same physical core, median savings were 0.284 µs baseline-first and 0.148 µs candidate-first per complete solve, including the two new scans. Both fell short of the 1.30 µs requirement. The CLI follow-up was omitted and the solver remains unchanged. [Machine-readable receipt](tree-transfer-typed-rhs-20261205.json.gz)

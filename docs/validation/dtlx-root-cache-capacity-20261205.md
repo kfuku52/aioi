@@ -30,6 +30,8 @@ The 256 MiB run saved 79.45% of whole elapsed time in this qualified baseline-fi
 
 These measurements support 256 MiB for the tested full fixed-eta root scans when the extra memory fits the run. The 192 MiB setting saved memory on Simulation A and exceeded the timing screen on Simulation C. The default comparison protocol retains 128 MiB.
 
+On held-out Simulation B, job 134470761 reproduced the signed 128 MiB baseline in 104.573 seconds of root-phase elapsed and 169,072 KiB GNU peak RSS on one pinned core. All 19,997 scores and ranks matched and three fresh DenseLU checks agreed within 4.37 × 10⁻¹¹. The 256 MiB arm was omitted after six same-core previews exceeded the load gate. Both conditional reverse arms were also omitted. This allocation supplies one exact baseline and no capacity comparison on B. [Machine-readable evidence](dtlx-root-cache-capacity-20261205.json.gz)
+
 ## Inside cache during active eta profiling
 
 Job 134450144 tested a different option on Simulation A GTR+R4 using source `43322251`. It kept the directional cache at 128 MiB and compared 64 and 128 MiB inside caches, with 4,096 and 8,192 entry limits. Both arms completed two active root profiles, with 28 profile trials and one initial evaluation. They used one physical Xeon 6966P-C core and the same frozen coefficients. Ordered trial scores, the optimum, the returned tree and fresh DenseLU checks matched under both warm histories.
