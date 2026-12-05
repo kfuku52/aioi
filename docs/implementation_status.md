@@ -1,3 +1,7 @@
+## December 5 — Live internal partial slots in the 1,414-pattern Kew GTR fit
+
+The x86 fixed-branch scalar GTR+R4 fitter now uses the live internal partial plan on both standard four-band widths. Two qualified orders on empirical Kew4471 at 10,000 sequences and 100 fixed-branch evaluations matched the model, tree, trace, work and independent likelihood. Elapsed took 17.83 → 15.47 and 17.43 → 15.04 seconds. Process peak RSS fell by 1677.02–1680.00 MiB. Both 78-test native builds and all 34 linked controls passed, including the all-dense ordinary owner, 768-pattern retention and stable-slot promotion. The integrated Release/reference binary passed 111 CTests and 560 fresh standing fits. [Measurements and reproduction](validation/gtr-kew1414-fixed-root-partial-slots-20261205.md)
+
 ## December 5 — Live internal partial slots in the 768-pattern GTR fit
 
 The eligible x86 scalar fixed-branch GTR+R4 fit can reuse internal BEAGLE partial slots at 10,000 tips, 768 compressed patterns and eight requested workers. Across qualified Simulation A orders at 100 evaluations, elapsed took 11.38 → 8.88 and 11.47 → 8.84 seconds, with peak RSS lower by 897.00 and 894.00 MiB and exact scientific output and independent sequence likelihood. The native builds passed 78 CTests per arm and the linked suite passed all 27 controls, including promotion to stable IDs for NNI, SPR and branch edits. The integrated Release/reference build passed 111 CTests and 560 fresh standing fits. [Measurements and reproduction](validation/gtr-fixed-root-partial-slots-20261205.md)

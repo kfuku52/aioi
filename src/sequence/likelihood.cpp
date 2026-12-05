@@ -997,13 +997,17 @@ struct FixedRootPartials {
     }
 };
 
+constexpr bool standard_four_band_gtr_width(std::size_t patterns) {
+    return patterns==768 || patterns==1414;
+}
+
 std::shared_ptr<const FixedRootPartials> plan_fixed_root(
         const Tree* tree,const Patterns& patterns,const Substitution& model,bool share,std::size_t block,
         bool fixed_gtr_eight) {
 #if defined(AIOI_NATIVE_AVX20_ENABLED) && AIOI_NATIVE_AVX20_ENABLED
     const auto taxa=patterns.taxa.size();
     const bool gtr=AIOI_ENABLE_COMPACT_TIPS && model.states==4 && fixed_gtr_eight &&
-        taxa==10000 && patterns.masks.size()==768;
+        taxa==10000 && standard_four_band_gtr_width(patterns.masks.size());
     if(!tree || tree->unrooted || tree->nodes.size()<3 || tree->root>=tree->nodes.size() ||
        tree->nodes.size()!=2*taxa-1 || share || block || MemoryBudget::current() ||
        (model.states!=20 && !gtr) || !model.free_rate || model.rates.size()!=4 || !native_avx20_available()) return {};
@@ -3028,7 +3032,6 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
     static constexpr std::size_t minimum_patterns = 256, maximum_patterns = 512;
     static constexpr std::size_t minimum_gtr_patterns = 768, maximum_gtr_patterns = 1536;
     static constexpr std::size_t minimum_two_band_gtr_patterns_at_eight = 512;
-    static constexpr std::size_t standard_four_band_gtr_patterns = 768;
     const std::shared_ptr<const FixedRootMatrixIds> matrix_plan;
     const std::size_t count;
     const bool matrix_fit;
@@ -3074,7 +3077,7 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
         if (kernel.substitution.states != 4 || !kernel.model_fit_exact_eight || !kernel.synchronous_scalar_dna)
             return false;
         const auto sites = kernel.patterns.masks.size();
-        if (sites == standard_four_band_gtr_patterns || sites == 1414) return true;
+        if (standard_four_band_gtr_width(sites)) return true;
         if (sites < minimum_two_band_gtr_patterns_at_eight || sites >= minimum_gtr_patterns || sites % 2)
             return false;
         const auto& masks = kernel.patterns.masks;
