@@ -52,3 +52,15 @@ Jobs 134464291 and 134465015 compared established FIFO ordering with a scratch L
 | C, FIFO first | 103.726 → 103.433 | 165,796 → 158,208 | 0.28% |
 
 The phase pairs met the activity and memory gates. Both policies reached 134,201,384 bytes of accounted directional storage. The scratch policy avoided 763,363 joins on A and 6,208 on C. C fell short of the per-family 10% time screen, so its registered reversed-history arm was omitted. The generalized candidate is held at this screen. [Machine-readable evidence](dtlx-root-cache-capacity-20261205.json.gz)
+
+### Reversed C and prospective Sim B
+
+A separate registration tested noninferiority with the same 128 MiB charge, fixed eta and DTL coefficients. At most 2% root-phase regression was allowed in each new pair. The equal-family geometric mean of the matched phase ratios had to improve by at least 5%. The two discovery orders on A and the discovery order on C were carried forward. C used its reserved reversed warm history in the new run. Sim B was enrolled from the signed 10,000-copy suite as a prospective holdout.
+
+| Simulation and order | Root phase FIFO → LRU, s | LRU phase change |
+| --- | ---: | ---: |
+| C reversed warm history, LRU first | 106.114 → 105.161 | −0.90% |
+| B original warm history, FIFO first | 103.202 → 214.893 | +108.23% |
+| B original warm history, LRU first | 103.053 → 228.621 | +121.85% |
+
+All three pairs qualified on activity, memory and exact science. Each ordered score and rank matched, and fresh DenseLU samples agreed within 4.37 × 10⁻¹¹. On B, LRU caused 1,862,114 additional joins and 1,079,594 additional directional stores and evictions in each order. The equal-family geometric mean root-phase time rose 19.88%. The default proposal remains on hold. A setup-only launch ended before any scored arm. [Machine-readable evidence](dtlx-root-cache-capacity-20261205.json.gz)
