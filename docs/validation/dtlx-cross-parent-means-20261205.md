@@ -1,0 +1,30 @@
+# Reuse recipient means across parents of a DTLX candidate
+
+Large positive-eta undated DTLX candidate scoring can reuse the recipient calculation for an immutable inside token after advancing to a different parent in the same evaluation. The direct-mapped table has 256 slots under a 4 MiB storage limit. Its tags reset for every candidate, while repeated candidates from the same owner reuse the storage. The pipeline copies projected values into the current parent's own vectors. This keeps all values live for their original uses and permits the original fused calculation when two projections are missing. Distinct simultaneous slot collisions use the ordinary scratch for the second operand. Reconciliation inside and raw cache limits, access order, entry insertion and eviction rules remain unchanged.
+
+The table releases its ownership before root scans, a new candidate producer, a noneligible rate or model, an explicit memory-budget path, or an exception. Allocation refusal leaves the ordinary parent-local calculation available. Cache storage participates in the backend working-memory accounting.
+
+## Work census and exact controls
+
+The nonnumerical shadow counters on the 10,000-copy, 1,000-species GTR+R4 Simulation A fixture observed 1,297,218 reusable physical operands at 128 evaluations, and 5,121,374 at 512 evaluations. Every hit came from an earlier parent in the same evaluation. The 512 scan also counted 64,433 same-token alias lanes and one distinct simultaneous slot collision. Both runs preserved the archived scores, tree, trace and independent verification. The projection-cost model screened the candidate for testing. Whole-process timings below use the instrument-free production executables.
+
+Native diagnostic job 134439534 compared 112,498 newly emitted raw and inside values, including 224,883,502 binary64 species rows and their corresponding counts and scales. It independently recomputed all 41,050 reused projections bit for bit. Each backend retained its exact cache order and result. Separate checks exercised real allocation refusal, changed models and candidate owners, explicit memory limits, root scans, positive-eta and eta-zero transitions, and exception cleanup. Job 134440450 verified both ownership directions for a distinct slot collision and the same-token fused-miss and reuse cases. The native product candidate passed 78 CTests.
+
+## Eight-core attempts
+
+The baseline-first eight-core job 134440488 on node-0205f completed its baseline. The candidate missed the launch preview. Job 134440489 completed both arms in the other order. Its full wall times were 221.64 and 196.09 seconds from baseline to candidate, and actual activity on the selected cores rose above the preregistered ceiling in the baseline window. These are unqualified measurements. Three completed arms returned the exact same scientific results under their recorded work cap.
+
+## Matched single-core process timings
+
+Both releases used the same one pinned physical Intel Xeon 6966P-C core on node-e6c8e, `--threads 1`, and hash-identical BEAGLE libraries. Job 134441392 ran the registered Simulation A GTR+R4/DTLX work with fixed parameters, eta 0.5, root and branches. Each arm stopped at exactly 128 evaluations, exited with a verified partial result, and reproduced the same model, Q, tree, trace, cache state and independently verified objective of −2,787,683.5912901093. Process times include independent final verification.
+
+| Order | GNU wall s | Process CPU s | GNU peak RSS MiB | Other activity |
+| --- | ---: | ---: | ---: | ---: |
+| Baseline first | 237.86 → 213.80 | 229.10 → 205.66 | 2167.328 → 2171.074 | 3.686% → 3.812% |
+| Cache first | 238.53 → 213.78 | 229.49 → 205.63 | 2167.328 → 2171.078 | 3.794% → 3.816% |
+
+Whole wall fell by 10.12% and 10.38% across the two qualifying orders. Peak RSS rose by 3.75 MiB. The 512-evaluation numbers above count reuse opportunities. This whole-process effect is measured at 128 evaluations with one worker.
+
+## Integrated build
+
+The integrated macOS Release/reference executable passed all 111 CTests and 560 fresh standing five-method fits. The independent audit verified every inventory, process peak and command, 336 native search contracts and 1,120 RF values. All scientific records matched the preceding panel. [Standing panel](../five_method_comparison.md) · [Machine-readable evidence](dtlx-cross-parent-means-20261205.json.gz)

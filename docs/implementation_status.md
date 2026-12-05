@@ -1,3 +1,7 @@
+## December 5 — Reuse recipient means across parents of a DTLX candidate
+
+The large positive-eta DTLX candidate scorer reuses recipient means across parents within the same evaluation. Two quiet, exact 128-evaluation GTR+R4 trials on one physical core took 237.86 → 213.80 and 238.53 → 213.78 seconds. GNU peak RSS rose by 3.75 MiB. All candidate scores, tree, Q, trace, LRU and independent verification matched. Separate 512 work censuses and native value, collision, allocation-failure and fallback checks passed. The native product candidate passed 78 CTests. The integrated Release/reference executable passed 111 CTests and all 560 fresh standing fits. [Measurements and reproduction](validation/dtlx-cross-parent-means-20261205.md)
+
 ## December 5 — Fixed-eta recipient projection reuse during DTLX root scoring
 
 The original DTLX root cursor reuses recipient projections within fixed positive-eta scopes. On the registered 10,000-copy, 1,000-species fixture, scoring all 19,997 roots took 318.96 → 236.58 and 318.45 → 237.65 seconds in two quiet native orders. GNU peak RSS rose by 4.50 MiB. Both complete ordered score sets, warm-cache provenance and independent checks matched. Exact native incumbent CLI, allocation refusal and macOS candidate-refinement reachability passed. Both native builds passed 78 CTests. The integrated Release/reference executable passed 111 CTests and all 560 fresh standing fits. [Measurements and reproduction](validation/dtlx-fixed-eta-cursor-means-20261205.md)

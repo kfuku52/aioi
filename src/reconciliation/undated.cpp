@@ -472,6 +472,46 @@ struct UndatedDtl::Impl {
     };
     static constexpr std::size_t mean_slots=256;
     mutable std::vector<MeanSlot> recent_means;
+    struct CandidateMeans {
+        explicit CandidateMeans(std::size_t states)
+            : rows(std::make_unique_for_overwrite<double[]>(mean_slots*states)) {}
+        std::array<std::uint64_t,mean_slots> tokens{};
+        std::unique_ptr<double[]> rows;
+        struct Slot {
+            double* data=nullptr;
+            std::uint64_t* tag=nullptr;
+        };
+        Slot lookup(std::uint64_t token,RecipientProjection& projection,std::size_t states) {
+            if(!projection.output || projection.held) return {};
+            const auto index=token%mean_slots;
+            auto* data=rows.get()+index*states;
+            auto& tag=tokens[index];
+            if(tag!=token) return {data,&tag};
+            projection.output->resize(states);
+            std::copy_n(data,states,projection.output->data());
+            projection.held=true;
+            return {};
+        }
+        static bool collides(std::uint64_t u,std::uint64_t v,RecipientProjection left,RecipientProjection right) {
+            return left.output && right.output && !left.held && !right.held && u%mean_slots==v%mean_slots;
+        }
+        static void publish(Slot slot,std::uint64_t token,const RecipientProjection& projection,std::size_t states) {
+            if(!slot.tag) return;
+            std::copy_n(projection.output->data(),states,slot.data);
+            *slot.tag=token;
+        }
+        static std::size_t bytes(std::size_t states) noexcept {
+            return sizeof(CandidateMeans)+states*mean_slots*sizeof(double);
+        }
+    };
+    mutable std::unique_ptr<CandidateMeans> candidate_means;
+    struct CandidateMeansUnwind {
+        const Impl& model;
+        int exceptions=std::uncaught_exceptions();
+        ~CandidateMeansUnwind() {
+            if(std::uncaught_exceptions()>exceptions) model.candidate_means.reset();
+        }
+    };
     mutable std::uint64_t fixed_root_eta=0;
     mutable bool root_means_active=false;
     static constexpr std::size_t root_mean_limit=4*1024*1024;
@@ -877,7 +917,9 @@ DlDerivation UndatedDtl::traceback_dl(const Tree& tree,std::size_t max_cells) co
 UndatedDtl::UndatedDtl(std::unique_ptr<Impl> impl):impl_(std::move(impl)) {}
 UndatedDtl::~UndatedDtl()=default;
 void UndatedDtl::begin_root_reuse(const Tree& tree) const {
-    auto& p=*impl_;p.prepared_owner.reset();if(!p.optimized||!p.reuse_inside||tree.unrooted) return;
+    auto& p=*impl_;
+    p.candidate_means.reset();
+    p.prepared_owner.reset();if(!p.optimized||!p.reuse_inside||tree.unrooted) return;
     if(p.root_reuse) invalid("Nested directional inside root scans are unsupported");
     p.clear_directions();p.root_reuse=p.root_graph(tree,p.root_layout,p.root_species);
 }
@@ -1446,6 +1488,7 @@ std::size_t UndatedDtl::working_memory_bytes() const {
     if(p.positive_recipients) bytes+=p.positive_recipients->working_memory_bytes();
     bytes+=p.recent_means.capacity()*sizeof(Impl::MeanSlot);
     for(const auto& slot:p.recent_means) bytes+=slot.means.capacity()*sizeof(double);
+    if(p.candidate_means) bytes+=Impl::CandidateMeans::bytes(p.n);
     if(p.paired_recipients) bytes+=p.paired_recipients->working_memory_bytes();
     if(p.solver) bytes+=p.solver->working_memory_bytes();
     if(p.tree_solver) bytes+=p.tree_solver->working_memory_bytes();
@@ -2012,11 +2055,14 @@ ReconciliationScore UndatedDtl::evaluate_batched(const Tree& tree,double eta) co
     return score;
 }
 ReconciliationScore UndatedDtl::evaluate(const Tree& tree,double eta) const {
+    impl_->candidate_means.reset();
     const Impl::RootMeansScope root_means{*impl_};
     MemoryBudget::poll();
     return evaluate_optimized(tree,eta,nullptr);
 }
 ReconciliationScore UndatedDtl::evaluate(const CandidateTreeView& view,double eta) const {
+    if(impl_->candidate_means && (!(eta>0) || MemoryBudget::current())) impl_->candidate_means.reset();
+    const Impl::CandidateMeansUnwind candidate_means_scope{*impl_};
     const Impl::RootMeansScope root_means{*impl_};
     MemoryBudget::poll();
     return evaluate_optimized(view.tree(),eta,&view);
@@ -2050,6 +2096,7 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
     impl_->constrain_cache(inside_limits);
     const auto owner=view?view->owner_.lock():std::shared_ptr<const detail::CandidateEpoch>{};
     const bool same_producer=owner&&impl_->prepared_owner.lock()==owner;
+    if(!same_producer) impl_->candidate_means.reset();
     const bool large_proposal=release_children && owner && !owner->roots && !impl_->root_reuse;
     if(!large_proposal || !same_producer) impl_->retain_large_clades=false;
     const auto previous_evictions=impl_->cache_stats.lru_evictions;
@@ -2093,8 +2140,26 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
         impl_->optimized_recipients==OptimizedRecipients::positive_exceptions &&
         !MemoryBudget::current() && requested_limits.entries==default_inside_limits.entries &&
         requested_limits.bytes==default_inside_limits.bytes;
+    constexpr std::size_t candidate_means_budget=4*1024*1024;
+    const bool reuse_candidate_means=reuse_parent_projections &&
+        impl_->n<=(candidate_means_budget-sizeof(Impl::CandidateMeans))/(Impl::mean_slots*sizeof(double));
+    if(!reuse_candidate_means) impl_->candidate_means.reset();
     auto score_inside=[&]<bool UseProjections>() {
         std::array<std::vector<double>,6> parent_projections;
+        Impl::CandidateMeans* table=nullptr;
+        if constexpr (UseProjections) {
+            if(reuse_candidate_means) {
+                try {
+                    if(!impl_->candidate_means)
+                        impl_->candidate_means=std::make_unique<Impl::CandidateMeans>(impl_->n);
+                    for(auto& column:parent_projections) column.reserve(impl_->n);
+                    table=impl_->candidate_means.get();
+                    table->tokens.fill(0);
+                } catch(const std::bad_alloc&) {
+                    impl_->candidate_means.reset();
+                }
+            }
+        }
         std::array<std::uint64_t,6> operands{};
         unsigned operand_count=0,projected=0;
         auto b=[&](const Impl::Value& u,const Impl::Value& v)->Impl::Value {
@@ -2110,9 +2175,20 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
                     }
                     return std::pair{RecipientProjection{},0U};
                 };
-                const auto [left,left_bit]=select(u->token);
-                const auto [right,right_bit]=select(v->token);
-                joined=join_impl<true>(u->inside,v->inside,false,0,0,left,right);
+                auto [left,left_bit]=select(u->token);
+                auto [right,right_bit]=select(v->token);
+                if(table) {
+                    const bool collision=table->collides(u->token,v->token,left,right);
+                    const auto u_destination=table->lookup(u->token,left,impl_->n);
+                    const auto v_destination=collision ? Impl::CandidateMeans::Slot{} :
+                        table->lookup(v->token,right,impl_->n);
+                    // A same-token hit filled the common parent projection.
+                    // A same-token miss keeps the original two fused outputs.
+                    if(collision && u->token==v->token) right.held=left.held;
+                    joined=join_impl<true>(u->inside,v->inside,false,0,0,left,right);
+                    table->publish(u_destination,u->token,left,impl_->n);
+                    table->publish(v_destination,v->token,right,impl_->n);
+                } else joined=join_impl<true>(u->inside,v->inside,false,0,0,left,right);
                 projected|=left_bit|right_bit;
             } else {
                 joined=join_impl(u->inside,v->inside,impl_->triangular,
