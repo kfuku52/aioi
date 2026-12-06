@@ -725,9 +725,17 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
             search_model.eta=0;search_model.profile_root_eta=false;
             estimator=std::make_unique<ParameterEstimator>(report,report.mapping,options.input.origin,options.input.ascertainment=="at-least-one",false,substitution_parameters,parameters,dtl,search_model,true,options.rate_optimizer=="analytic");
             auto boundary_options=search;boundary_options.max_evaluations=search.max_evaluations*3/4;
+            const bool lg_prefit_profiles = report.reconciliation == "DTLX" && constant_undated &&
+                report.model.base == "LG" && free_rate && report.model.categories == 4 && !report.model.invariant &&
+                !free_rates_supplied && options.threads == 8 && !options.max_cpu_seconds && !options.memory_limit &&
+                search.optimize_branches && search.root_search == "all" && search.topology_moves == "spr" &&
+                !search.spr_staging && !search.spr_expand_on_stall && !search.spr_batching &&
+                search.spr_radius == 0 && !search.mad_rooting && !tree.unrooted;
+            if (lg_prefit_profiles) detail::set_prefit_lg_branch_profile_avx(sequence, true);
             ordinary_eta_zero_boundary = true;
             auto incumbent=tracked_search(std::move(tree),search_model,boundary_options,"dtlx_eta0_boundary");
             ordinary_eta_zero_boundary = false;
+            if (lg_prefit_profiles) detail::set_prefit_lg_branch_profile_avx(sequence, false);
             run_sequence_seed(incumbent,boundary_options,0,false);
             if(detail::CpuBudget::expired()) {
                 result=std::move(incumbent);

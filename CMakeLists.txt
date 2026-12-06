@@ -63,6 +63,12 @@ target_compile_features(aioi_core PUBLIC cxx_std_20)
 if(aioi_x86_ordered_fp)
     target_compile_options(aioi_core PUBLIC -ffp-contract=off)
 endif()
+# The ordered LG branch profile kernel was verified in the default GNU Release build.
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND
+   CMAKE_CXX_FLAGS STREQUAL "" AND CMAKE_CXX_FLAGS_RELEASE STREQUAL "-O3 -DNDEBUG" AND NOT AIOI_ENABLE_SANITIZERS)
+    set_property(SOURCE src/sequence/likelihood.cpp APPEND PROPERTY COMPILE_DEFINITIONS
+        "$<$<CONFIG:Release>:AIOI_LG_BRANCH_PROFILE_RELEASE=1>")
+endif()
 # AppleClang's scalar 20-state spectral dot product contracts a different
 # suffix under -O1, UBSan, or a custom FP mode. Match its two verified
 # configurations when interchanging the state loops in likelihood.cpp.

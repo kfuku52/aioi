@@ -1,3 +1,17 @@
+## December 6 — Initial DTLX category lanes and prefit LG branch profiles
+
+The integrated macOS Release executable completed 560 fresh JC fits on the standing 112-input, 20-family suite. Each method used one worker and a common 60-second wall ceiling. Consumed time and evaluation counts varied. Scientific records matched the preceding panel across all 560 runs. The independent audit verified 560 inventories, process peaks and commands, 336 native search contracts, and 1,120 RF values. Missing, unavailable, failed, partial, timed-out and reused counts were zero. This JC panel exercises general inference. The large Linux x86-64 R4 paths are covered by separate native checks.
+
+| Method | Version | Successful / planned | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.1804 | 11.25 |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.1858 | 11.30 |
+| Aioi DL | 0.1.47-dev | 112/112 | 0.1336 | 0.2586 | 7.04 |
+| Aioi DTL | 0.1.47-dev | 112/112 | 0.1046 | 0.2396 | 7.10 |
+| Aioi DTLX | 0.1.47-dev | 112/112 | 0.0866 | 0.5975 | 9.05 |
+
+[Native R4 validation](validation/dtlx-r4-initial-lanes-and-lg-avx-20261206.md)
+
 ## December 6 — Compact fully missing observations in the Kew4471 176-pattern LG fit
 
 The integrated Release executable completed 560 fresh JC fits on the standing 112-input, 20-family suite. Each method used one worker and a common 60-second wall ceiling. Consumed times and evaluation counts varied. All scientific records matched the preceding panel. The audit verified 560 inventories, commands and peak RSS measurements, 336 native search contracts and 1,120 RF values. Missing, unavailable, failed, partial, timed-out and reused counts were zero. The native scope is the signed 176-column Kew4471 LG+R4 fixed-root and fixed-branch fit. The smaller common JC cohort verifies the ordinary inference route.

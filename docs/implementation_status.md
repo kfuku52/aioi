@@ -1,3 +1,7 @@
+## December 6 — Initial DTLX category lanes and prefit LG branch profiles
+
+The eligible Linux x86-64 10,000-copy DTLX initial model fit uses four FreeRate category workers. Observed first-fit wall fell from about 313 to 84 seconds for GTR+R4 and from 377 to 95 seconds for LG+R4, with exact science and no competing-load matches in eight pairs. The GNU Release LG+R4 AVX branch profile saved 3.33–3.55 seconds on the second initial sweep in three load-matched pairs, with about 10% less phase CPU and peak RSS within 4 KiB. The combined native CLI reproduced both ordinary first-fit checkpoints with the LG AVX dispatch confirmed. The product passed 78 GNU and 111 macOS CTests and 560 fresh standing fits. [Measurements and validation](validation/dtlx-r4-initial-lanes-and-lg-avx-20261206.md)
+
 ## December 6 — Compact fully missing observations in the Kew4471 176-pattern LG fit
 
 Eligible x86 10,000-tip 176-pattern LG+R4 fixed-branch fits use private missing rows in two independent 88-pattern AVX20 bands. The signed Kew4471 176-column slice took 23.85–25.52% less whole wall over 100 evaluations and used 45.00 MiB less GNU peak RSS in both orders. The fitted model, score, branch tree, trace and independent verification matched. The exact source and width regression passed 78 native and 111 local CTests and 560 fresh standing fits. [Measurements and reproduction](validation/lg-kew176-two-fit-row-padding-20261206.md)

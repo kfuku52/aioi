@@ -43,6 +43,14 @@
 #define AIOI_APPLE_ARM64_CLANG21_RELEASE 0
 #endif
 
+#if defined(AIOI_LG_BRANCH_PROFILE_RELEASE) && defined(__linux__) && defined(__x86_64__) && \
+    defined(__GNUC__) && !defined(__clang__) && __GNUC__ == 13 && defined(NDEBUG) && \
+    defined(__OPTIMIZE__) && !defined(__FAST_MATH__) && defined(AIOI_NATIVE_AVX20_ENABLED) && AIOI_NATIVE_AVX20_ENABLED
+#define AIOI_X86_LG_BRANCH_PROFILE_AVX 1
+#else
+#define AIOI_X86_LG_BRANCH_PROFILE_AVX 0
+#endif
+
 namespace aioi {
 namespace {
 // A second scale buffer keeps long sums of BEAGLE's per-node log factors
@@ -217,6 +225,27 @@ bool native_avx20_available() {
     static const bool available=[] {__builtin_cpu_init();return __builtin_cpu_supports("avx")!=0;}();
     return available;
 }
+#if AIOI_X86_LG_BRANCH_PROFILE_AVX
+// Independent output states permit contiguous AVX lanes; each lane still
+// accumulates the same 20 inputs in increasing state order.
+template<bool observed>
+__attribute__((target("avx")))
+void lg_left_coefficients20(double* output,const double* outside,const double* left,const double* right) {
+    const auto zero=_mm256_setzero_pd();
+    __m256d sums[5]{zero,zero,zero,zero,zero};
+    for(std::size_t input=0;input<20;++input) {
+        const auto value=_mm256_set1_pd(outside[input]);
+        const auto* basis=left+20*input;
+        for(std::size_t lane=0;lane<5;++lane)
+            sums[lane]=_mm256_add_pd(sums[lane],_mm256_mul_pd(value,_mm256_loadu_pd(basis+4*lane)));
+    }
+    for(std::size_t lane=0;lane<5;++lane) {
+        auto inside=_mm256_loadu_pd(right+4*lane);
+        if constexpr(observed) inside=_mm256_add_pd(inside,zero);
+        _mm256_storeu_pd(output+4*lane,_mm256_mul_pd(sums[lane],inside));
+    }
+}
+#endif
 // AVX floating-point operations suffice; do not require AVX2 or fuse products.
 template<bool Project>
 __attribute__((target("avx")))
@@ -1440,6 +1469,10 @@ struct SequenceLikelihood::Impl {
     // edits. Public/interleaved trees and model/workspace changes invalidate it.
     const Tree* branch_tree=nullptr;NodeId branch_root=0;std::size_t branch_size=0;
     bool native_branch_ready=false,beagle_branch_ready=false;
+#if AIOI_X86_LG_BRANCH_PROFILE_AVX
+    bool prefit_lg_avx_requested = false;
+    bool lg_branch_avx = false;
+#endif
     std::vector<NodeId> branch_rank,native_dirty,beagle_dirty;
     std::vector<unsigned char> native_marked,beagle_marked;
     std::weak_ptr<const detail::CandidateEpoch> candidate_owner;
@@ -1451,6 +1484,9 @@ struct SequenceLikelihood::Impl {
     std::vector<std::uint64_t> spr_gap_marks;
     std::uint64_t spr_gap_generation=0;
     void end_branch() noexcept {
+#if AIOI_X86_LG_BRANCH_PROFILE_AVX
+        lg_branch_avx = false;
+#endif
         branch_projections.clear();
         branch_tree=nullptr;native_branch_ready=beagle_branch_ready=false;
         branch_rank.clear();native_dirty.clear();beagle_dirty.clear();
@@ -1460,10 +1496,16 @@ struct SequenceLikelihood::Impl {
         return branch_tree!=nullptr;
     }
     void begin_branch(const Tree& tree) {
+#if AIOI_X86_LG_BRANCH_PROFILE_AVX
+        const bool prefit = std::exchange(prefit_lg_avx_requested, false);
+#endif
         promote_fixed_root();
         end_branch();if(!incremental) return;
         branch_tree=&tree;branch_root=tree.root;branch_size=tree.nodes.size();
         native_marked.assign(branch_size,0);beagle_marked.assign(branch_size,0);
+#if AIOI_X86_LG_BRANCH_PROFILE_AVX
+        lg_branch_avx = prefit && !tree.unrooted;
+#endif
         timing_count(TimingCounter::sequence_branch_scopes);
     }
     void rank_branch(const Tree& tree,const std::vector<NodeId>& order) {
@@ -2615,6 +2657,19 @@ SequenceLikelihood::SequenceLikelihood(std::unique_ptr<Impl> impl):impl_(std::mo
 SequenceLikelihood::~SequenceLikelihood()=default;
 void detail::enable_gtr_branch_root_fold(SequenceLikelihood& sequence) noexcept {
     sequence.impl_->gtr_branch_root_fold=true;
+}
+void detail::set_prefit_lg_branch_profile_avx(SequenceLikelihood& sequence, bool enabled) noexcept {
+#if AIOI_X86_LG_BRANCH_PROFILE_AVX
+    auto& kernel = *sequence.impl_;
+    // The CLI supplies the validated default LG+R4 model before its first branch scope.
+    kernel.prefit_lg_avx_requested = enabled && kernel.shared_root && !kernel.block_patterns &&
+        !MemoryBudget::current() && kernel.model_fit_exact_eight && kernel.taxa.size() == 10000 &&
+        kernel.patterns.masks.size() == 256 && SequenceLikelihood::Impl::eligible_cherry_model(kernel.substitution) &&
+        native_avx20_available() && parallel_matrix_environment();
+#else
+    (void)sequence;
+    (void)enabled;
+#endif
 }
 SequenceLikelihood::BranchScope::BranchScope(SequenceLikelihood& owner,const Tree& tree):owner_(owner) {owner_.impl_->begin_branch(tree);}
 SequenceLikelihood::BranchScope::~BranchScope() {owner_.impl_->end_branch();}
@@ -4030,6 +4085,10 @@ void SequenceLikelihood::prepare_edge_likelihood(const Tree& tree,NodeId edge,Ed
         std::ranges::equal(s.empirical_exchangeabilities,detail::lg_exchangeabilities);
     auto& projected=impl_->edge_inside_projection;
     if(reuse_projection) projected.resize(count*categories*n);
+#if AIOI_X86_LG_BRANCH_PROFILE_AVX
+    const bool avx_left = impl_->lg_branch_avx && by_depth &&
+        (reuse_projection || observed_leaf) && parallel_matrix_environment();
+#endif
     auto assemble_profile=[&]<bool Reuse>() {
     std::span<const std::size_t> representatives;
     if constexpr(Reuse) representatives=impl_->native_representatives[edge];
@@ -4079,6 +4138,13 @@ void SequenceLikelihood::prepare_edge_likelihood(const Tree& tree,NodeId edge,Ed
                     // Only the inside vector is shared. Keep the outside dot
                     // product ordered and independent for every site.
                     const auto source=(representative*categories+cat)*n;
+#if AIOI_X86_LG_BRANCH_PROFILE_AVX
+                    if (avx_left) {
+                        lg_left_coefficients20<false>(profile.coefficients.data()+offset,outside,
+                            left_basis.data(),projected.data()+source);
+                        continue;
+                    }
+#endif
                     for(unsigned k=0;k<n;++k) {
                         double left=0;
                         for(unsigned i=0;i<n;++i) left+=outside[i]*left_basis[i*n+k];
@@ -4088,6 +4154,13 @@ void SequenceLikelihood::prepare_edge_likelihood(const Tree& tree,NodeId edge,Ed
             } else if(observed<n) {
                 // The native leaf vector is exactly one-hot. Adding positive
                 // zero preserves the old dot product's signed-zero result.
+#if AIOI_X86_LG_BRANCH_PROFILE_AVX
+                if (avx_left) {
+                    lg_left_coefficients20<true>(profile.coefficients.data()+offset,outside,
+                        left_basis.data(),right_basis.data()+observed*n);
+                    continue;
+                }
+#endif
                 for(unsigned k=0;k<n;++k) {
                     double left=0;for(unsigned i=0;i<n;++i) left+=outside[i]*left_basis[i*n+k];
                     profile.coefficients[offset+k]=left*(right_basis[observed*n+k]+0.0);
