@@ -1,3 +1,7 @@
+## December 6 — 0.1.50-dev delivery
+
+The release integrates the compact LG+R4 NNI recheck, on-demand radius-four LG+R4 SPR storage, and parallel evaluation of positive-eta DTLX diagnostic points after an eta-zero fit. The native large-tree comparisons retain their original 0.1.49-dev timing version. The 0.1.50-dev executable passed 87 macOS native CTests, 111 macOS reference-enabled CTests, installed version verification, and 83 Linux arm64 ASan, UBSan and leak-detection CTests. All 21 preserved specification hashes matched. The 560 fresh standing fits reproduced the published 0.1.49-dev scientific results. [Delivery evidence](validation/large-lg-defaults-delivery-050-20261206.json) · [Large-tree measurements](validation/large-lg-defaults-20261206.md)
+
 ## December 6 — Large LG search memory and DTLX diagnostics
 
 Eligible GNU x86-64 LG+R4/DTLX NNI rechecks use one compact missing-state BEAGLE owner per scan. On the 10,000-copy Simulation A run, peak RSS fell from 6,178.55 to 4,277.93 MiB, with the same tree, fitted state, scores, trace and 81,089 evaluations. The Linux radius-four LG+R4 SPR workspace can map its site rows on demand for the 10,000-taxon, 472-pattern layout. The 239,110 ordered Kew4471 scores matched and peak RSS fell by 125.90–128.96 MiB in the replay.
