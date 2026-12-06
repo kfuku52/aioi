@@ -1,3 +1,7 @@
+## December 6 — 0.1.49-dev delivery
+
+The delivery integrates the candidate-count and memory-budget checks for DTL SPR graft scoring and the factored scorer for larger species trees. The Shirokane implementation patch matches the code in this delivery. Its 500- and 1,000-species checks retain the original 0.1.48-dev measurement version and conditions. The 0.1.49-dev build passed 87 macOS native tests, 111 macOS reference-enabled tests, the installed version contract, and all 83 Linux arm64 sanitizer tests. All 21 original specification hashes matched, and the 560 fresh standing fits reproduced the prior trees, RF and quartet metrics, objectives and eta estimates. [Delivery checks](validation/dtl-graft-delivery-049-20261206.json) · [Shirokane measurements](validation/dtl-graft-budget-20261206.md)
+
 ## December 6 — Memory-budgeted DTL SPR graft scoring
 
 The graft scorer uses the existing forward and transposed tree-transfer factors beyond the 511-node dense kernel. Admission uses the estimated optional workspace, the process plan and RSS reserve when active, and the number of SPR placements that fit the current search allowance. The default optional workspace ceiling is 128 MiB. The factored path requires at least twice the gene-tree node count in placements, with a floor of 2,048.

@@ -1,0 +1,75 @@
+{
+  "version": "0.1.49-dev",
+  "remote": "origin/main",
+  "pre_push_main": "2329becbc05962273e3a67d43e6be82e34b89d2c",
+  "tested_source": "0b2cbb358f5723877ac96083c63238a60a011068",
+  "release": {
+    "environment": "macOS arm64 AppleClang",
+    "checks": {
+      "configure": 0,
+      "build": 0,
+      "native-tests": 0,
+      "install": 0,
+      "installed-version-contract": 0,
+      "reference-configure": 0,
+      "reference-build": 0,
+      "reference-tests": 0
+    },
+    "tests": {
+      "native-tests": 87,
+      "reference-tests": 111
+    },
+    "binary_sha256": "e880d2ed45e4be24fe9cc922425e2140a19e5a7feb29f3f72101f4843c3cc191",
+    "driver_sha256": "5f392661744403a07883038bcb6a9f337c9d4e42886f33b80cd88239ccebb78c"
+  },
+  "safety": {
+    "environment": "Linux arm64 Clang ASan, UBSan and LSan",
+    "checks": {
+      "configure": 0,
+      "build": 0,
+      "native-tests": 0
+    },
+    "tests": {
+      "native-tests": 83
+    },
+    "binary_sha256": "81ce30a7552d20503fb898e4e3f99db49e1d1cd75a07537e7409dc33d9bd7092",
+    "driver_sha256": "5f392661744403a07883038bcb6a9f337c9d4e42886f33b80cd88239ccebb78c"
+  },
+  "specification_bundle": {
+    "verified_files": 21,
+    "manifest_sha256": "08cfe1fd80278e79652e7382d6fa82f73a723119967c8521fc0ab654725c00fa"
+  },
+  "standing": {
+    "coverage": {
+      "status": "verified",
+      "checks": {
+        "complete_cache_inventories": 560,
+        "exact_process_peak_rss": 560,
+        "command_contracts": 560,
+        "generax_model_rate_contract": 224,
+        "independent_RF": 1120,
+        "native_schema_budget_trace": 336,
+        "independent_family_means": 5
+      },
+      "rows": 560,
+      "datasets": 112,
+      "statuses": {
+        "success": 560
+      },
+      "reused": 0,
+      "protocol_sha256": "57484bc40b0fbd485a38484df181574684bc0305dcd0ec9953456605bb0a0e70"
+    },
+    "compared_scientific_fields": [
+      "status",
+      "tree_sha256",
+      "metrics",
+      "objective",
+      "eta",
+      "eta_absolute_error",
+      "exit_code"
+    ],
+    "result_differences": [],
+    "results_sha256": "2eab37ac7e39a2c150526ab662e1f41b382a94e3800a22bf113cbf6a5f05a29d"
+  },
+  "graft_measurements": "dtl-graft-budget-20261206.md"
+}

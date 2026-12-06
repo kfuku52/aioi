@@ -1,3 +1,17 @@
+## December 6 — 0.1.49-dev delivery
+
+The final executable completed 560 fresh JC fits on the standing 112-input, 20-family suite. Each method used one worker and a 60-second elapsed ceiling. Consumed time and evaluation counts varied by method. Trees, RF and quartet metrics, objectives and eta values matched the preceding memory-budget admission panel. The audit verified 560 output inventories, commands and process peaks, 336 native search contracts and 1,120 RF values. Missing, unavailable, failed, partial, timed-out and reused counts were zero.
+
+| Method | Version | Successful / planned | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.1725 | 11.24 |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.1796 | 11.29 |
+| Aioi DL | 0.1.49-dev | 112/112 | 0.1336 | 0.2573 | 7.15 |
+| Aioi DTL | 0.1.49-dev | 112/112 | 0.1046 | 0.2378 | 7.19 |
+| Aioi DTLX | 0.1.49-dev | 112/112 | 0.0866 | 0.5947 | 9.25 |
+
+[Delivery evidence and binary hashes](validation/dtl-graft-delivery-049-20261206.json)
+
 ## December 6 — Memory-budgeted DTL SPR graft scoring
 
 The final macOS Release executable completed 560 fresh JC fits on the standing 112-input, 20-family suite. Each fit used one worker and a 60-second elapsed ceiling. Consumed times and evaluation counts varied by method. Gene trees, RF and quartet metrics, fitted objectives and eta estimates matched the preceding admission panel on all 560 records. The independent audit checked 560 inventories, commands and peak RSS values, 336 native search contracts, and 1,120 RF values. Missing, unavailable, failed, partial, timed-out and reused counts were zero. The Shirokane R4 trials cover the factored scorer and memory admission.
