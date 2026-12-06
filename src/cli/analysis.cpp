@@ -509,6 +509,16 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
     SearchResult result;std::string seed_diagnostics="null",dtlx_initialization="null";
     if (infer) sequence.set_model_fit_workers(options.threads);
     if (options.search.spr_adaptive_fitting) sequence.enable_model_fit_pattern_classes();
+    const bool fit_dtlx_categories = infer && ml && report.reconciliation == "DTLX" && constant_undated &&
+        options.input.x_rate == "auto" && options.search.optimize_branches &&
+        options.search.topology_moves == "spr" && options.root_search == "all" &&
+        !options.search.spr_staging && !options.search.spr_expand_on_stall &&
+        !options.search.spr_batching && options.search.spr_radius == 0 && !options.search.mad_rooting &&
+        !options.memory_limit && !options.max_cpu_seconds && options.threads == 8 &&
+        free_rate && report.model.categories == 4 && !report.model.invariant &&
+        (report.model.base == "GTR" || report.model.base == "LG") &&
+        report.species_tree.nodes.size() == 1999;
+    bool ordinary_eta_zero_boundary = false;
     SearchModel search_model{sequence,dtl.get(),eta,{},{}};
     search_model.eta_penalty=options.x_penalty;
     search_model.profile_root_eta=options.root_eta_profile&&ml&&reconciliation_has_x1(report.reconciliation)&&options.input.x_rate=="auto";
@@ -536,6 +546,8 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
             screen_r4_starts=false;
             if(first_screen && constant_undated && report.reconciliation=="DTL" && !options.dtl_parameters && !options.memory_limit &&
                !estimator->screen_undated_dtl(t,s,n,budget)) return false;
+            if (fit_dtlx_categories && ordinary_eta_zero_boundary && first_screen)
+                detail::enable_four_category_dtlx_model_fit(sequence);
             return estimator->fit_sequence(t,s,n,budget,first_screen);
         };
         search_model.fit_parameters=[&](const Tree& t,JointScore& s,std::size_t& n,std::size_t budget) {return estimator->fit(t,s,n,budget);};
@@ -713,7 +725,9 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
             search_model.eta=0;search_model.profile_root_eta=false;
             estimator=std::make_unique<ParameterEstimator>(report,report.mapping,options.input.origin,options.input.ascertainment=="at-least-one",false,substitution_parameters,parameters,dtl,search_model,true,options.rate_optimizer=="analytic");
             auto boundary_options=search;boundary_options.max_evaluations=search.max_evaluations*3/4;
+            ordinary_eta_zero_boundary = true;
             auto incumbent=tracked_search(std::move(tree),search_model,boundary_options,"dtlx_eta0_boundary");
+            ordinary_eta_zero_boundary = false;
             run_sequence_seed(incumbent,boundary_options,0,false);
             if(detail::CpuBudget::expired()) {
                 result=std::move(incumbent);

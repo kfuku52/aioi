@@ -32,6 +32,7 @@
 #include <type_traits>
 #include <unordered_map>
 #include <unordered_set>
+#include <utility>
 #if defined(AIOI_NATIVE_AVX20_ENABLED) && AIOI_NATIVE_AVX20_ENABLED
 #include <immintrin.h>
 #endif
@@ -1133,6 +1134,7 @@ struct SequenceLikelihood::Impl {
     unsigned model_fit_workers_used = 1;
     unsigned branch_rescore_workers_used = 1;
     bool adaptive_model_fit_classes=false,model_fit_classes_used=false;
+    bool four_category_dtlx_model_fit = false;
     // Both pruning workspaces request the same matrix at the same effective
     // length. The cache also survives category changes under the same Q.
     static constexpr std::size_t transition_slots=64;
@@ -3069,8 +3071,14 @@ struct SequenceLikelihood::FixedModelFit::PatternBand {
     }
 };
 
+namespace {
+struct ModelFitLaneResourceRefusal {};
+bool recoverable_fit_resource_failure(std::exception_ptr failure);
+}
+
 struct SequenceLikelihood::FixedModelFit::Workspace {
     const unsigned workers;
+    const bool recover_lane_resources;
     std::vector<double> edge_log_length;
     std::vector<std::array<double,4>> state_width;
     std::size_t max_span = 0;
@@ -3101,8 +3109,9 @@ struct SequenceLikelihood::FixedModelFit::Workspace {
 #endif
     }
 
-    Workspace(const Tree& tree, const Impl& kernel, unsigned worker_count)
-        : workers(worker_count),edge_log_length(tree.nodes.size()),log_categories(tree.nodes.size()) {
+    Workspace(const Tree& tree, const Impl& kernel, unsigned worker_count, bool recover_resources = false)
+        : workers(worker_count), recover_lane_resources(recover_resources),
+          edge_log_length(tree.nodes.size()),log_categories(tree.nodes.size()) {
         const auto masks = std::span(kernel.patterns.masks);
         const bool try_frontier = consider_frontier(tree, kernel, workers);
         if (workers == 8) {
@@ -3213,9 +3222,9 @@ struct SequenceLikelihood::FixedModelFit::Workspace {
         };
         auto* session = TimingSession::current();
         std::array<TimingSession::WorkerMetrics, 7> metrics{};
+        std::exception_ptr launch_error;
         {
             std::vector<std::jthread> threads;
-            threads.reserve(workers - 1);
             auto launch = [&](unsigned worker) {
                 threads.emplace_back([&, worker] {
                     TimingSession local(session != nullptr);
@@ -3226,16 +3235,28 @@ struct SequenceLikelihood::FixedModelFit::Workspace {
                     if (session) metrics[worker - 1] = local.worker_metrics();
                 });
             };
-            // Start every producer before consumers can block on their latch.
-            if (frontier)
-                for (unsigned worker = 4; worker < 8; ++worker) launch(worker);
-            for (unsigned worker = 1; worker < (frontier ? 4 : workers); ++worker) launch(worker);
-            run(0);
+            try {
+                threads.reserve(workers - 1);
+                // Start every producer before consumers can block on their latch.
+                if (frontier)
+                    for (unsigned worker = 4; worker < 8; ++worker) launch(worker);
+                for (unsigned worker = 1; worker < (frontier ? 4 : workers); ++worker) launch(worker);
+            } catch (...) {
+                if (!recover_lane_resources) throw;
+                // The four-category layout has no inter-worker dependencies.
+                // Join launched workers before deciding whether to retry.
+                launch_error = std::current_exception();
+            }
+            if (!launch_error) run(0);
         }
-        if (session)
+        if (session && !launch_error)
             for (unsigned w = 1; w < workers; ++w) session->merge_worker(metrics[w - 1], workers);
         for (const auto& error : errors)
             if (error) std::rethrow_exception(error);
+        if (launch_error) {
+            if (recoverable_fit_resource_failure(launch_error)) throw ModelFitLaneResourceRefusal{};
+            std::rethrow_exception(launch_error);
+        }
     }
 
     template<std::size_t States>
@@ -3265,7 +3286,7 @@ struct SequenceLikelihood::FixedModelFit::Workspace {
 };
 
 namespace {
-bool recoverable_beagle_band_failure(std::exception_ptr failure) {
+bool recoverable_fit_resource_failure(std::exception_ptr failure) {
     try {
         std::rethrow_exception(failure);
     } catch (const std::bad_alloc&) {
@@ -3645,7 +3666,7 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
             };
             batch.dispatch(publish,bands.size());
             for (const auto& error:errors)
-                if (error && !recoverable_beagle_band_failure(error)) std::rethrow_exception(error);
+                if (error && !recoverable_fit_resource_failure(error)) std::rethrow_exception(error);
             for (const auto& error:errors)
                 if (error) std::rethrow_exception(error);
             timing_count(TimingCounter::sequence_matrices,bands.size()*rows);
@@ -3698,7 +3719,7 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
         // A recoverable failure may be retried; an independent scientific
         // error from either lane must still propagate.
         for (const auto& error : errors)
-            if (error && !recoverable_beagle_band_failure(error)) std::rethrow_exception(error);
+            if (error && !recoverable_fit_resource_failure(error)) std::rethrow_exception(error);
         if (launch_error) std::rethrow_exception(launch_error);
         for (const auto& error : errors)
             if (error) std::rethrow_exception(error);
@@ -3716,7 +3737,8 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
 };
 
 SequenceLikelihood::FixedModelFit::FixedModelFit(SequenceLikelihood& owner, const Tree& tree, const Model& model)
-    : owner_(owner), tree_(tree), use_classes_(false), beagle_matrix_fit_(false) {
+    : owner_(owner), tree_(tree), use_classes_(false), beagle_matrix_fit_(false),
+      four_category_dtlx_model_fit_(std::exchange(owner.impl_->four_category_dtlx_model_fit, false)) {
     const auto& kernel = *owner.impl_;
     const bool eligible_backend=kernel.shared_root||(kernel.adaptive_model_fit_classes&&kernel.beagle_subtree_scales);
     beagle_matrix_fit_=!kernel.shared_root && !kernel.block_patterns && !MemoryBudget::current() &&
@@ -3763,7 +3785,7 @@ void SequenceLikelihood::FixedModelFit::install(Substitution model) {
         beagle_bands_.reset();
         try_beagle_bands_ = false;
         if (owner_.impl_->substitution.states==4) owner_.impl_->promote_fixed_root();
-        if (!recoverable_beagle_band_failure(std::current_exception())) throw;
+        if (!recoverable_fit_resource_failure(std::current_exception())) throw;
     }
 }
 
@@ -3795,7 +3817,7 @@ double SequenceLikelihood::FixedModelFit::evaluate() {
             beagle_bands_.reset();
             try_beagle_bands_ = false;
             if (owner_.impl_->substitution.states==4) owner_.impl_->promote_fixed_root();
-            if (!recoverable_beagle_band_failure(std::current_exception())) throw;
+            if (!recoverable_fit_resource_failure(std::current_exception())) throw;
         }
     }
     if (!use_classes_) return owner_.evaluate_impl(tree_,nullptr,nullptr,beagle_matrix_fit_);
@@ -3809,10 +3831,42 @@ double SequenceLikelihood::FixedModelFit::evaluate() {
         const unsigned requested = parallel && !tree_.nodes[tree_.root].leaf() ? kernel.model_fit_workers : 1;
         const bool split_patterns = kernel.taxa.size() >= 8192 && kernel.patterns.masks.size() >= 128;
         const unsigned workers = split_patterns && requested == 8 ? 8 : std::min(requested, 4u);
-        workspace_ = std::make_unique<Workspace>(tree_, kernel, workers);
+        const bool category_lanes = four_category_dtlx_model_fit_ && workers == 1 &&
+            parallel_matrix_environment();
+        if (category_lanes) {
+            try {
+                workspace_ = std::make_unique<Workspace>(tree_, kernel, 4, true);
+            } catch (const std::bad_alloc&) {
+                four_category_dtlx_model_fit_ = false;
+            }
+        }
+        if (!workspace_) workspace_ = std::make_unique<Workspace>(tree_, kernel, workers);
     }
     kernel.model_fit_classes_used=true;
-    return kernel.substitution.states == 4 ? workspace_->score<4>(tree_, kernel) : workspace_->score<20>(tree_, kernel);
+    auto score = [&] {
+        return kernel.substitution.states == 4 ? workspace_->score<4>(tree_, kernel)
+                                               : workspace_->score<20>(tree_, kernel);
+    };
+    try {
+        return score();
+    } catch (const ModelFitLaneResourceRefusal&) {
+        workspace_.reset();
+        four_category_dtlx_model_fit_ = false;
+        workspace_ = std::make_unique<Workspace>(tree_, kernel, 1);
+        return score();
+    }
+}
+void detail::enable_four_category_dtlx_model_fit(SequenceLikelihood& sequence) noexcept {
+#if defined(__linux__) && defined(__x86_64__) && AIOI_NATIVE_AVX20_ENABLED && !defined(__FAST_MATH__)
+    auto& kernel = *sequence.impl_;
+    const auto patterns = kernel.patterns.masks.size();
+    const auto states = kernel.substitution.states;
+    kernel.four_category_dtlx_model_fit = compact_model_fit_supported && native_avx20_available() && kernel.shared_root &&
+        kernel.model_fit_exact_eight && kernel.taxa.size() == 10000 &&
+        ((states == 4 && patterns == 768) || (states == 20 && patterns == 256));
+#else
+    (void)sequence;
+#endif
 }
 void SequenceLikelihood::enable_model_fit_pattern_classes() {impl_->adaptive_model_fit_classes=true;}
 bool SequenceLikelihood::model_fit_pattern_classes_used() const {return impl_->model_fit_classes_used;}

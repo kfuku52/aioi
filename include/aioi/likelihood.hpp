@@ -5,7 +5,10 @@
 
 namespace aioi {
 class SequenceLikelihood;
-namespace detail {void enable_gtr_branch_root_fold(SequenceLikelihood&) noexcept;}
+namespace detail {
+void enable_gtr_branch_root_fold(SequenceLikelihood&) noexcept;
+void enable_four_category_dtlx_model_fit(SequenceLikelihood&) noexcept;
+}
 struct SearchModel;struct SearchOptions;struct SearchResult;class CandidateTreeView;
 struct SubstitutionParameters {
     std::vector<double> frequencies{.25,.25,.25,.25};
@@ -99,6 +102,7 @@ public:
 private:
     friend class ParameterEstimator;
     friend void detail::enable_gtr_branch_root_fold(SequenceLikelihood&) noexcept;
+    friend void detail::enable_four_category_dtlx_model_fit(SequenceLikelihood&) noexcept;
     // Scoped to a sequence parameter fit with constant topology and lengths.
     class FixedModelFit {
     public:
@@ -114,6 +118,7 @@ private:
         const Tree& tree_;
         bool use_classes_;
         bool beagle_matrix_fit_;
+        bool four_category_dtlx_model_fit_;
         bool try_beagle_bands_ = false;
         bool try_lg_row_pad_ = true;
         std::unique_ptr<BeagleBands> beagle_bands_;
