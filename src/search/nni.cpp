@@ -747,9 +747,13 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         };
         const auto& substitution=seq.current_substitution();
         const auto taxa=seq.compressed_patterns().taxa.size();
-        const bool nni_scoring_eligible=fit_free_rate && (substitution.states==4||substitution.states==20) && substitution.rates.size()==4 &&
-            taxa>=500 && taxa<=10'000 && !MemoryBudget::current() && seq.site_block_patterns()==seq.pattern_count() &&
+        const bool r4_spr_eligible=fit_free_rate && (substitution.states==4||substitution.states==20) && substitution.rates.size()==4 &&
+            taxa>=500 && taxa<=10'000 && seq.site_block_patterns()==seq.pattern_count() &&
             std::all_of(current.nodes.begin(),current.nodes.end(),[](const auto& node){return node.leaf()||node.children.size()==2;});
+        const bool nni_scoring_eligible=r4_spr_eligible && !MemoryBudget::current();
+        // An explicit memory plan can admit DTL-only batching independently
+        // of the larger sequence workspace.
+        const bool budgeted_dtl_spr=r4_spr_eligible && MemoryBudget::current() && taxa<1000;
         // Large protein cut workspaces pay off on alignments with many distinct patterns.
         const bool broad_spr_scoring=nni_scoring_eligible && taxa<=2000 &&
             (taxa<1000 || substitution.states==4 || seq.pattern_count()>=taxa);
@@ -868,14 +872,19 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             return ((unrestricted_size&&broad_spr_scoring)||(radius>0&&radius<=4&&local_spr_scoring)||large_local) &&
                    options.max_evaluations-result.evaluations>=current.nodes.size();
         };
-        auto prepare_dtl_grafts=[&](bool eligible,std::size_t radius) -> std::unique_ptr<detail::DtlGraftLikelihood> {
+        auto prepare_dtl_grafts=[&](bool eligible,std::size_t radius,auto&& has_placements) -> std::unique_ptr<detail::DtlGraftLikelihood> {
             // Single-move protein shortlists can differ at tied attachment scores.
             // The grouped path rechecks additions with the ordinary objective.
             if(!eligible || (substitution.states==20 && !options.spr_batching) || taxa>=1000 ||
                options.inside_cache.bytes<InsideCacheLimits{}.bytes || options.inside_cache.entries<InsideCacheLimits{}.entries ||
                !options.spr_adaptive_fitting || model.eta!=0 || options.mad_rooting) return {};
             const auto* undated=dynamic_cast<const UndatedDtl*>(model.reconciliation);
-            return undated?detail::DtlGraftLikelihood::make(*undated,current,options.spr_scoring_workers,radius):nullptr;
+            if(!undated || radius>4) return {};
+            const auto minimum=detail::DtlGraftLikelihood::minimum_placements(*undated,current.nodes.size());
+            if(!minimum || (*minimum && (options.max_evaluations-result.evaluations<*minimum ||
+                                         !has_placements(*minimum)))) return {};
+            if(detail::CpuBudget::expired()) return {};
+            return detail::DtlGraftLikelihood::make(*undated,current,options.spr_scoring_workers,radius);
         };
         auto scan_spr=[&](std::size_t radius, bool learn, bool filter) {
             ProgressPhase progress_phase(learn?"spr_radius2":filter?"spr_radius4_screened":"spr_scan");
@@ -906,7 +915,8 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 if(dtl && dtl->extinction().size()>=511 && detail::SprDtlNeighborhood::supports(*dtl))
                     large.emplace(current,*dtl,candidates,options.spr_scoring_workers);
             }
-            auto grafts=prepare_dtl_grafts(batch && (size || radius==2 || radius==4) && !filter,radius);
+            auto grafts=prepare_dtl_grafts((batch || budgeted_dtl_spr) && (size || radius==2 || radius==4) && !filter,radius,
+                [&](std::size_t minimum) {return size ? *size>=minimum : candidates.has_remaining(minimum);});
             ProgressWork work(size?"candidate":"prune_entry",
                 track_work?std::optional{size.value_or(candidates.prune_scan_size())}:std::nullopt);
             while(candidates.next()) {
@@ -1242,7 +1252,11 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                             replay.emplace(current,*ranked_spr_radius);
                             if(can_batch_spr(*ranked_spr_radius,replay->unrestricted_size()))
                                 batch.emplace(current,seq.compressed_patterns(),seq.current_substitution(),*ranked_spr_radius,options.spr_scoring_workers);
-                            grafts=prepare_dtl_grafts(bool(batch),*ranked_spr_radius);
+                            grafts=prepare_dtl_grafts(bool(batch),*ranked_spr_radius,[&](std::size_t minimum) {
+                                for(const auto& entry:ranked)
+                                    if(std::holds_alternative<SprMove>(entry.source) && !--minimum) return true;
+                                return false;
+                            });
                         }
                         // Materialized candidates carry their own fitted branches or
                         // roots. Seek past those and any moves skipped by screening.

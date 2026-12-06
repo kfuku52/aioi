@@ -124,6 +124,8 @@ public:
     // Exact move count on an unrestricted, uniquely labelled binary source tree.
     // The count is independent of the cursor. Other layouts return no estimate.
     std::optional<std::size_t> unrestricted_size() const;
+    // Check a bounded prefix without advancing this cursor.
+    bool has_remaining(std::size_t minimum) const;
     // Traversal progress when the number of distinct proposals is unknown.
     std::size_t prune_scan_size() const;
     std::size_t completed_prune_entries() const;

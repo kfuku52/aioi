@@ -54,6 +54,8 @@ void stream(const aioi::Tree& tree,std::size_t radius,bool collisions=false) {
     aioi::SprCandidates next(tree,radius,collisions?0:~std::uint64_t{0});std::size_t i=0;
     const auto size=next.unrestricted_size();
     if(size) expect(*size==old.size(),"Computed SPR size disagreed with the exact neighborhood");
+    expect(next.has_remaining(old.size())&&!next.has_remaining(old.size()+1),"SPR prefix count differs");
+    identical(next.tree(),tree);
     while(next.next()) {
         expect(i<old.size(),"Extra SPR proposal");identical(next.tree(),old[i++]);++proposals;
         auto replay=tree;aioi::apply_spr(replay,next.move());identical(replay,next.tree());
@@ -64,6 +66,8 @@ void stream(const aioi::Tree& tree,std::size_t radius,bool collisions=false) {
     if(owned.next()) {
         auto copied=owned;aioi::SprCandidates assigned(tree);assigned=owned;
         auto moved=std::move(copied);expect(!copied.next(),"Moved-from iterator restarted");
+        identical(owned.tree(),old.front());
+        expect(owned.has_remaining(old.size()-1)&&!owned.has_remaining(old.size()),"SPR prefix ignored cursor");
         identical(owned.tree(),old.front());
         for(i=1;owned.next();++i) {expect(moved.next()&&assigned.next(),"Copied SPR iterator ended early");identical(owned.tree(),old[i]);identical(moved.tree(),old[i]);identical(assigned.tree(),old[i]);}
         expect(i==old.size()&&!moved.next()&&!assigned.next(),"Copied iterator has extra proposals");

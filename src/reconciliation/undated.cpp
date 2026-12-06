@@ -940,9 +940,26 @@ RootInsideReuse::RootInsideReuse(const ReconciliationBackend* model,const Tree& 
     }
 }
 void UndatedDtl::end_root_reuse() const {impl_->prepared_owner.reset();impl_->clear_directions();impl_->root_layout.clear();impl_->root_species.clear();impl_->root_reuse=false;}
-std::unique_ptr<detail::DtlGraftLikelihood> detail::DtlGraftLikelihood::make(const UndatedDtl& backend,const Tree& tree,unsigned workers,std::size_t radius) {
+std::optional<std::size_t> detail::DtlGraftLikelihood::minimum_placements(const UndatedDtl& backend,
+                                                                       std::size_t gene_nodes) {
     const auto& p=*backend.impl_;
-    if(!p.optimized || !p.reuse_inside || p.n>max_states || radius>4 || !p.n || MemoryBudget::current()) return {};
+    if(!p.optimized || !p.reuse_inside || !p.n) return {};
+    if(p.n<=small_max_states) return 0;
+    if(p.triangular) return {};
+    if(p.n<=dense_max_states) return 2048;
+    if(!p.tree_solver || gene_nodes>std::numeric_limits<std::size_t>::max()/2) return {};
+    // The linear factored workspace prepares two passes over the gene tree.
+    // Require enough comparisons to amortize that setup as the tree grows.
+    return std::max<std::size_t>(2048,2*gene_nodes);
+}
+std::unique_ptr<detail::DtlGraftLikelihood> detail::DtlGraftLikelihood::make(
+        const UndatedDtl& backend,const Tree& tree,unsigned workers,std::size_t radius,std::size_t workspace_bytes) {
+    if(radius>4 || !minimum_placements(backend,tree.nodes.size())) return {};
+    const auto& p=*backend.impl_;
+    const auto* factor=p.n>dense_max_states ? p.tree_solver.get() : nullptr;
+    if(const auto* budget=MemoryBudget::current())
+        workspace_bytes=budget->optional_workspace_bytes(workspace_bytes);
+    if(!workspace_fits(tree,p.n,workers,radius,factor,workspace_bytes)) return {};
     detail::DtlGraftModel model;
     model.speciation=p.ps;model.duplication=p.pd;model.transfer=p.pt;model.origin=p.q;
     model.detection=p.rho;model.species_root=p.species.root;model.species_order=p.order;
@@ -959,6 +976,14 @@ std::unique_ptr<detail::DtlGraftLikelihood> detail::DtlGraftLikelihood::make(con
     for(std::size_t i=0;i<tree.nodes.size();++i)
         if(tree.nodes[i].leaf()) model.gene_species[i]=tips.at(p.mapping.at(tree.nodes[i].label));
     model.ascertainment=p.ascertainment?-std::log(p.z):0;
+    if(factor) {
+        model.factor=factor;
+        try {return build(tree,std::move(model),workers,radius);}
+        catch(const Error& error) {
+            if(error.code()!=ExitCode::numerical) throw;
+            return {};
+        }
+    }
     // A nonnegative inverse keeps both inside and transposed products additive.
     // Use the ordinary scorer when the inverse has large absolute column sums.
     constexpr double max_inverse_column_sum=1e3;
@@ -979,7 +1004,7 @@ std::unique_ptr<detail::DtlGraftLikelihood> detail::DtlGraftLikelihood::make(con
         if(column_sum>max_inverse_column_sum) return {};
         model.inverse.insert(model.inverse.end(),column.begin(),column.end());
     }
-    return std::unique_ptr<DtlGraftLikelihood>(new DtlGraftLikelihood(tree,std::move(model),workers,radius));
+    return build(tree,std::move(model),workers,radius);
 }
 std::unique_ptr<UndatedDtl> UndatedDtl::clone_for_parallel_spr() const {
     if(!impl_->optimized || !impl_->reuse_inside || impl_->n<31 || impl_->n>=63 ||
@@ -1713,15 +1738,7 @@ std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
     // charge the optional messages against remaining space outside the complete
     // plan and retain its safety reserve above the observed working set.
     const auto* budget = MemoryBudget::current();
-    if (budget) {
-        const auto& plan = budget->plan();
-        const auto resident = process_resident_bytes();
-        if (!resident || plan.planned_peak >= plan.limit || plan.safety >= plan.limit ||
-            *resident >= plan.limit - plan.safety)
-            return std::nullopt;
-        max_workspace_bytes = std::min({max_workspace_bytes, plan.limit - plan.planned_peak,
-                                        plan.limit - plan.safety - *resident});
-    }
+    if (budget) max_workspace_bytes = budget->optional_workspace_bytes(max_workspace_bytes);
     constexpr std::size_t block=4*detail::DenseLu::tile_width;
     constexpr std::size_t metadata=sizeof(Direction)+12*sizeof(std::size_t)+64;
     if(p.n>max_workspace_bytes/(sizeof(double)+sizeof(unsigned))) return std::nullopt;

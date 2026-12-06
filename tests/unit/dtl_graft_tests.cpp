@@ -38,11 +38,49 @@ std::size_t check_neighborhood(const aioi::Tree& genes, const aioi::UndatedDtl& 
     }
     return checked + replay.size();
 }
+void check_workspace_widths(const aioi::Tree& genes) {
+    auto species_subtree = [](auto&& self, unsigned first, unsigned last) -> std::string {
+        if (last-first == 1) return "s" + std::to_string(first);
+        const auto middle = first+(last-first)/2;
+        return "(" + self(self,first,middle) + "," + self(self,middle,last) + ")";
+    };
+    using Graft = aioi::detail::DtlGraftLikelihood;
+    for (unsigned tips : {32, 33, 128, 129, 256, 257, 500, 1000}) {
+        const auto species = aioi::parse_newick(species_subtree(species_subtree,0,tips)+";",true);
+        aioi::QualityResult quality;
+        for (const auto& label : species.leaf_labels()) quality.species[label].detection = .9;
+        std::map<std::string,std::string> mapping;
+        const auto leaves = genes.leaf_labels();
+        for (unsigned i = 0; i < leaves.size(); ++i) {
+            mapping.emplace(leaves[i],"s"+std::to_string(i*tips/leaves.size()));
+        }
+        aioi::UndatedDtl model(species,quality,mapping,{.1,.1,.2});
+        const auto minimum = Graft::minimum_placements(model,genes.nodes.size());
+        auto scorer = Graft::make(model,genes,1,4);
+        if (Graft::make(model,genes,1,4,1024))
+            throw std::runtime_error("Graft workspace exceeded its memory allowance");
+        if (minimum != (tips == 32 ? 0 : 2048) || !scorer)
+            throw std::runtime_error("Eligible graft workspace or threshold missing");
+        aioi::SprCandidates proposals(genes,4);
+        while (proposals.next()) {
+            const auto move = proposals.move();
+            check_score(scorer->score(move.pruned,move.target,1),model.evaluate(proposals.view(),0));
+        }
+        if (tips > 256 && Graft::minimum_placements(model,1893)!=3786)
+            throw std::runtime_error("Factored graft threshold did not account for gene tree size");
+        if (tips == 33) {
+            aioi::UndatedDtl dl(species,quality,mapping,{.1,0,.2});
+            if (Graft::minimum_placements(dl,genes.nodes.size()) || Graft::make(dl,genes,1,4))
+                throw std::runtime_error("Large triangular DL workspace admitted");
+        }
+    }
+}
 }
 
 int main() try {
     const auto species = aioi::parse_newick("((A,B),(C,(D,E)));", true);
     const auto genes = aioi::parse_newick("((((a,b),c),(d,(e,f))),((g,h),(i,j)));", false);
+    check_workspace_widths(genes);
     const std::map<std::string, std::string> mapping{{"a", "A"}, {"b", "B"}, {"c", "C"}, {"d", "C"},
                                                      {"e", "D"}, {"f", "E"}, {"g", "B"}, {"h", "D"},
                                                      {"i", "E"}, {"j", "B"}};

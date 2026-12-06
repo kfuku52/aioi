@@ -1,3 +1,23 @@
+## December 6 — Memory-budgeted DTL SPR graft scoring
+
+The graft scorer uses the existing forward and transposed tree-transfer factors beyond the 511-node dense kernel. Admission uses the estimated optional workspace, the process plan and RSS reserve when active, and the number of SPR placements that fit the current search allowance. The default optional workspace ceiling is 128 MiB. The factored path requires at least twice the gene-tree node count in placements, with a floor of 2,048.
+
+At 240,000 evaluations on eight Shirokane cores, the final four 500- and 1,000-species DNA and protein comparisons ran 2.43–3.16× faster with identical ordered traces, work, fitted models, trees, likelihoods and final reconciliation checks. Peak RSS rose by 40.20–73.34 MiB. Placement scores agreed within 2.73e-12 over 108,864 checks across both study builds. In 1,000-species DNA inference, fully reserved 1792 MiB and 2 GiB plans used ordinary scoring. With about 180 MiB of spare planned space at 2304 MiB, the scorer handled 47,368 placements and reduced elapsed from 107.01 to 48.85 seconds. The 768 MiB stress runs were stopped during the baseline arm.
+
+The final build passed 83 native Linux tests, all 111 macOS Release/reference tests, the focused graft ASan/UBSan test and 560 fresh audited standing fits. [Measurements and reproduction](validation/dtl-graft-budget-20261206.md)
+
+## December 6 — Work-based DTL SPR graft admission
+
+Eligible positive-transfer SPR scans and retained-move replays on 64–511 species-tree nodes use graft scoring when the current budget and candidate inventory cover at least 2,048 placements. The cursor check stops at that threshold. The original 63-node workspace and admission policy still serve small species trees. CLI profiles on 125- and 250-species DNA inputs confirmed ordinary scoring at 2,047 and graft scoring at 2,048 with identical verified endpoints at each cap.
+
+At 500,000 evaluations on eight Shirokane cores, observed elapsed ratios ranged from 1.77× to 2.29× across four target-size DNA and protein cells, with identical final trees, fitted model and likelihood. Three cells had small differences in search work accounting. Peak RSS increased 0.64–10.60 MiB. The 24-species control reproduced exact search work and used 0.03 MiB more peak RSS. Same-candidate checks agreed within 2.27e-12, and each of the three families saved elapsed time at 2,048 placements in all four one-worker pairs. Native Linux Release passed 83/83, macOS Release/reference passed 111/111 after 11 dependency retries, focused ASan/UBSan passed 2/2, and all 560 fresh standing fits passed independent audit. [Measurements and reproduction](validation/dtl-graft-admission-20261206.md)
+
+## December 6 — Experimental DTL SPR graft species limit
+
+Shirokane Release trials widened the 63-node ceiling to 255 and 511 nodes for 125- and 250-species trees. On eight physical cores, fixed-work radius-four DTL placement scoring was 8.33–9.35× faster at 125 species and 5.74–6.39× at 250 species. The 179,960 checked placements agreed within 2.27e-12 log-likelihood units. At the common 500,000-evaluation inference stop, elapsed fell by factors of 1.74–2.40× with identical fitted trees and objectives. Three cells had small differences in the search work breakdown. Peak process RSS increased 1.56–14.88 MiB in the four target-size cells.
+
+Both 250-species families were slower on 256 placements in all four pairs and faster on 1,024. The trial leaves the default at 63 nodes. All three Linux builds passed 83 native CTests each, and the macOS trial completed all 560 independently audited standing fits. [Measurements and reproduction](validation/dtl-graft-species-limit-20261206.md)
+
 ## December 6 — 0.1.48-dev delivery
 
 The delivery integrates the large-input inference and memory changes since 0.1.47-dev, including the initial DTLX four-worker fit and LG AVX branch profiles. The CLI and reports read the development version from the CMake project version. The updated README figures reproduced all four checked PDF and PNG outputs. The complex example regenerated its scientific document and static figures exactly, and its HTML viewer exported successfully. The release checks passed 87 macOS native tests, 111 reference-enabled tests, the installed version contract, and 83 Linux arm64 sanitizer tests with leak detection. All 21 original specification hashes matched. The delivery binary reproduced the previous scientific results in 560 fresh standing fits. [Delivery evidence](validation/performance-delivery-048-20261206.json)

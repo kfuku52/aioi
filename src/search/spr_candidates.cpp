@@ -281,7 +281,6 @@ void SprCandidates::Impl::rollback() {
     undo_size_=0;
 }
 bool SprCandidates::Impl::next() {
-    TimingScope timing(TimingPhase::spr_generation);
     traversal_.begin();
     while(cut_<order_.size()) {
         rollback();const auto u=order_[cut_];
@@ -322,7 +321,7 @@ bool SprCandidates::Impl::next() {
             move_={u,w};regraft(candidate_,u,p,g,v,w);
             if(unique_binary_) traversal_.prepare(candidate_);
             else if(!visited_.insert(shape()).second) continue;
-            timing_count(TimingCounter::spr_candidates);return true;
+            return true;
         }
         ++cut_;ready_=false;
     }
@@ -334,7 +333,21 @@ SprCandidates::SprCandidates(const SprCandidates& other):impl_(other.impl_?std::
 SprCandidates& SprCandidates::operator=(const SprCandidates& other) {if(this!=&other) {SprCandidates copy(other);impl_.swap(copy.impl_);}return *this;}
 SprCandidates::SprCandidates(SprCandidates&&) noexcept=default;
 SprCandidates& SprCandidates::operator=(SprCandidates&&) noexcept=default;
-bool SprCandidates::next() {return impl_&&impl_->next();}
+bool SprCandidates::next() {
+    if(!impl_) return false;
+    TimingScope timing(TimingPhase::spr_generation);
+    if(!impl_->next()) return false;
+    timing_count(TimingCounter::spr_candidates);
+    return true;
+}
+bool SprCandidates::has_remaining(std::size_t minimum) const {
+    if(!minimum) return true;
+    if(!impl_) return false;
+    TimingScope timing(TimingPhase::spr_generation);
+    Impl probe(*impl_);
+    for(;minimum;--minimum) if(!probe.next()) return false;
+    return true;
+}
 std::optional<std::size_t> SprCandidates::unrestricted_size() const {
     if(!impl_||!impl_->unique_binary_||impl_->radius_) return std::nullopt;
     const auto& tree=impl_->source_;

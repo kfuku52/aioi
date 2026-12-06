@@ -33,6 +33,8 @@ public:
     MemoryBudget& operator=(const MemoryBudget&)=delete;
     const MemoryPlan& plan() const {return plan_;}
     void check() const;
+    // Bytes available for optional storage beyond the plan and its RSS reserve.
+    std::size_t optional_workspace_bytes(std::size_t ceiling) const;
     static const MemoryBudget* current() noexcept;
     static void poll();
     static void preflight_input(std::size_t limit,const ValidationOptions&);

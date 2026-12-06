@@ -169,6 +169,13 @@ void MemoryBudget::check() const {
     if(const auto rss=process_resident_bytes();rss&&*rss>plan_.limit)
         throw Error(ExitCode::resource,"Process RSS exceeds memory-limit; no OS hard limit is installed by aioi");
 }
+std::size_t MemoryBudget::optional_workspace_bytes(std::size_t ceiling) const {
+    if (plan_.planned_peak >= plan_.limit || plan_.safety >= plan_.limit) return 0;
+    const auto resident = process_resident_bytes();
+    const auto usable = plan_.limit - plan_.safety;
+    if (!resident || *resident >= usable) return 0;
+    return std::min({ceiling, plan_.limit - plan_.planned_peak, usable - *resident});
+}
 void MemoryBudget::poll() {if(active_&&((active_->polls_++&4095)==0)) active_->check();}
 void MemoryBudget::preflight_input(std::size_t limit,const ValidationOptions& options) {
     std::size_t bytes=0;

@@ -1,3 +1,45 @@
+## December 6 — Memory-budgeted DTL SPR graft scoring
+
+The final macOS Release executable completed 560 fresh JC fits on the standing 112-input, 20-family suite. Each fit used one worker and a 60-second elapsed ceiling. Consumed times and evaluation counts varied by method. Gene trees, RF and quartet metrics, fitted objectives and eta estimates matched the preceding admission panel on all 560 records. The independent audit checked 560 inventories, commands and peak RSS values, 336 native search contracts, and 1,120 RF values. Missing, unavailable, failed, partial, timed-out and reused counts were zero. The Shirokane R4 trials cover the factored scorer and memory admission.
+
+| Method | Version | Successful / planned | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.1756 | 11.25 |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.1816 | 11.30 |
+| Aioi DL | 0.1.48-dev | 112/112 | 0.1336 | 0.2645 | 7.11 |
+| Aioi DTL | 0.1.48-dev | 112/112 | 0.1046 | 0.2401 | 7.16 |
+| Aioi DTLX | 0.1.48-dev | 112/112 | 0.0866 | 0.5983 | 9.23 |
+
+Aioi executable SHA-256 `b2dddb33a920376426387cb4711c44f8d55583536847fb18ac86f85a18cb218a`. Verified protocol SHA-256 `593e844c4abdb5889c6871079e1abe39c7c235913d9e8f8b522ade236e62a2b5`. [Shirokane validation and reproduction](validation/dtl-graft-budget-20261206.md)
+
+## December 6 — Work-based DTL SPR graft admission
+
+The new macOS Release executable completed 560 fresh JC fits on the standing 112-input, 20-family suite. Every fit used one worker and a 60-second elapsed ceiling. Consumed times and evaluation counts varied by method. Gene trees, normalized RF and quartet metrics, objectives, and eta estimates matched the preceding experimental-limits panel across all 560 records. The independent audit checked 560 inventories, commands and process peaks, 336 native schema and search contracts, and 1,120 RF values. Missing, unavailable, failed, partial, timed-out and reused counts were zero. The JC panel covers general inference. Shirokane R4 tests exercise the work-based admission rule.
+
+| Method | Version | Successful / planned | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.1971 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.2053 | 11.30 |
+| Aioi DL | 0.1.48-dev | 112/112 | 0.1336 | 0.2755 | 7.12 |
+| Aioi DTL | 0.1.48-dev | 112/112 | 0.1046 | 0.2520 | 7.14 |
+| Aioi DTLX | 0.1.48-dev | 112/112 | 0.0866 | 0.6230 | 9.25 |
+
+Aioi executable SHA-256 `d14affaede08355192f6e2c4723eec4806a309f83fcc036fa902ff1414b43b0b`. Verified protocol SHA-256 `4b2d59f5a39657f2afd2659dd9e8e2c8b1d759bce6878adff7d808e4abe8c702`. [Native measurements and reproduction](validation/dtl-graft-admission-20261206.md)
+
+## December 6 — Experimental DTL SPR graft species limit
+
+The macOS Release trial executable with a 511-node limit completed 560 fresh JC fits on the standing 112-input, 20-family suite. Each method used one worker and a 60-second elapsed ceiling. Consumed times and evaluation counts varied by method. The independent audit verified 560 output inventories, commands and process peaks, 336 native search and budget contracts, and 1,120 RF values. Missing, unavailable, failed, partial, timed-out and reused counts were zero. The JC suite covers general inference. The DTL SPR path and its wider species limit are exercised by the separate Shirokane R4 tests.
+
+| Method | Version | Successful / planned | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.1712 | 11.25 |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.1750 | 11.29 |
+| Aioi DL | 0.1.48-dev, experimental | 112/112 | 0.1336 | 0.2583 | 7.04 |
+| Aioi DTL | 0.1.48-dev, experimental | 112/112 | 0.1046 | 0.2368 | 7.09 |
+| Aioi DTLX | 0.1.48-dev, experimental | 112/112 | 0.0866 | 0.5914 | 9.19 |
+
+Aioi executable SHA-256 `cf088175bd97d5a24a1c7416582827c03de0e0a8afb437e1d2acbd905f2fe64e`. Independently verified protocol SHA-256 `f72349286772692639b542f82318cb92f715a5218ddb65bc4c7141aa1aaa60c5`. [Native measurements and reproduction](validation/dtl-graft-species-limit-20261206.md)
+
 ## December 6 — 0.1.48-dev delivery
 
 The delivery executable completed 560 fresh JC fits on the standing 112-input, 20-family suite. The five methods used one worker per fit and a common 60-second elapsed ceiling. Actual elapsed time and evaluation counts varied. Scientific records matched the preceding panel across all 560 runs. The independent audit verified 560 inventories, process peaks and commands, 336 native search contracts, and 1,120 RF values. Missing, unavailable, failed, partial, timed-out and reused counts were zero.
