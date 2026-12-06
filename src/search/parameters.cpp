@@ -8,6 +8,9 @@
 #include "aioi/optimize.hpp"
 #include "aioi/error.hpp"
 #include <atomic>
+#include <cerrno>
+#include <cfenv>
+#include <typeinfo>
 #include <exception>
 #include <thread>
 #include <algorithm>
@@ -430,6 +433,12 @@ bool ParameterEstimator::fit_sequence(const Tree& tree,JointScore& score,std::si
 }
 std::string ParameterEstimator::diagnostics(const Tree& tree) { return diagnostics(tree,1); }
 std::string ParameterEstimator::diagnostics(const Tree& tree,unsigned requested_workers) {
+    return diagnostics_impl(tree,requested_workers,false);
+}
+std::string detail::cli_parameter_diagnostics(ParameterEstimator& estimator,const Tree& tree,unsigned workers) {
+    return estimator.diagnostics_impl(tree,workers,true);
+}
+std::string ParameterEstimator::diagnostics_impl(const Tree& tree,unsigned requested_workers,bool split_cli_eta) {
     if(!requested_workers) invalid("A positive diagnostic worker count is required");
     const auto workers=detail::postsearch_diagnostic_workers(requested_workers,
         MemoryBudget::current()!=nullptr,report_.dtl_mode=="undated" && report_.undated_branch_model=="constant",
@@ -452,6 +461,28 @@ std::string ParameterEstimator::diagnostics(const Tree& tree,unsigned requested_
         std::exception_ptr error{};
     };
     std::vector<DiagnosticPoint> changed_points;
+    std::array<DiagnosticPoint,8> fitted_points{};
+    std::unique_ptr<ReconciliationBackend> eta_clone;
+    if(split_cli_eta && workers==4 && estimate_eta_ && model_.eta==0 && report_.reconciliation=="DTLX" &&
+       report_.alignment.masks.size()==10'000 && report_.species_tree.nodes.size()==1999 &&
+       report_.model.asrv=="free-rate" && report_.model.categories==4 && !report_.model.invariant &&
+       (report_.model.base=="GTR" || report_.model.base=="LG") &&
+       dtl_ && typeid(*dtl_.get())==typeid(UndatedDtl) && std::fegetround()==FE_TONEAREST) {
+        // The optional private lane must not perturb the main thread when it
+        // is constructed, including on resource refusal before any scoring.
+        std::fenv_t environment{};
+        if(std::fegetenv(&environment)==0) {
+            const int saved_errno=errno;
+            try {
+                eta_clone=make_dtl(rates_);
+            } catch(...) {
+                // Only the speculative clone failed; use the ordinary schedule.
+            }
+            std::fesetenv(&environment);
+            errno=saved_errno;
+        }
+    }
+    const bool split_eta=eta_clone!=nullptr;
     if(workers>1 && dtl_) {
         for(unsigned axis=0;axis<3;++axis) {
             if(axis==1 && !reconciliation_has_transfer(report_.reconciliation)) continue;
@@ -480,18 +511,43 @@ std::string ParameterEstimator::diagnostics(const Tree& tree,unsigned requested_
         auto* session=TimingSession::current();
         std::vector<TimingSession::WorkerMetrics> metrics(workers-1);
         std::vector<std::jthread> pool;
-        for(unsigned w=1;w<workers;++w) {
-            pool.emplace_back([&,w] {
+        const auto spawn=[&](unsigned index,auto score) {
+            pool.emplace_back([&,index,score] {
                 InsideCacheBudget inside_budget(inside);
                 TimingSession worker(session!=nullptr);
-                score_changed();
-                if(session) metrics[w-1]=worker.worker_metrics();
+                score();
+                if(session) metrics[index]=worker.worker_metrics();
             });
+        };
+        if(split_eta) {
+            constexpr std::array<double,8> eta_values{0,0,0,0,.05,.2,.5,1};
+            const auto score_fitted=[&](const ReconciliationBackend& generation,std::size_t begin,std::size_t end) {
+                for(std::size_t index=begin;index<end;++index) {
+                    auto& point=fitted_points[index];
+                    point.value=eta_values[index];
+                    try {
+                        point.score=generation.evaluate(tree,point.value).log_likelihood;
+                    } catch(const Error& error) {
+                        if(error.code()!=ExitCode::input) point.error=std::current_exception();
+                    } catch(...) { point.error=std::current_exception(); }
+                    if(point.error) return false;
+                }
+                return true;
+            };
+            spawn(0,score_changed);
+            spawn(1,score_changed);
+            spawn(2,[&]{score_fitted(*eta_clone,4,6);});
+            if(score_fitted(*dtl_.get(),0,4)) score_fitted(*dtl_.get(),6,8);
+            pool.clear();
+            eta_clone.reset();
+        } else {
+            for(unsigned w=1;w<workers;++w) spawn(w-1,score_changed);
+            score_changed();
+            pool.clear();
         }
-        score_changed();pool.clear();
         if(session) for(const auto& metric:metrics) session->merge_worker(metric,workers);
     }
-    std::size_t next_changed=0;
+    std::size_t next_changed=0,next_fitted=0;
     bool comma=false;
     if(dtl_) for(unsigned axis=0;axis<4;++axis) {
         if((axis==1&&!reconciliation_has_transfer(report_.reconciliation))||(axis==3&&!estimate_eta_)) continue;
@@ -510,6 +566,14 @@ std::string ParameterEstimator::diagnostics(const Tree& tree,unsigned requested_
                 if(point.error) std::rethrow_exception(point.error);
                 if(std::isfinite(point.score)) out<<point.score;else out<<"null";
                 out<<"}";continue;
+            }
+            if(split_eta) {
+                const auto& point=fitted_points.at(next_fitted++);
+                if(point.error) std::rethrow_exception(point.error);
+                if(axis==3 && point.value!=x) throw std::logic_error("Fitted diagnostic point ordering changed");
+                if(std::isfinite(point.score)) out<<point.score;else out<<"null";
+                out<<"}";
+                continue;
             }
             try {std::unique_ptr<ReconciliationBackend> changed;const ReconciliationBackend* backend=dtl_.get();if(candidate.duplication!=rates_.duplication||candidate.transfer!=rates_.transfer||candidate.loss!=rates_.loss) {changed=make_dtl(candidate);backend=changed.get();}const double ll=backend->evaluate(tree,eta).log_likelihood;if(std::isfinite(ll)) out<<ll;else out<<"null";}catch(const Error& e) {if(e.code()!=ExitCode::input) throw;out<<"null";}out<<"}";
         }

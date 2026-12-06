@@ -131,6 +131,9 @@ private:
     bool uses_free_rate() const;
     const Substitution& current_substitution() const noexcept;
     bool can_stream_cold_nni_recheck() const noexcept;
+    bool can_pad_cold_lg_nni_recheck() const noexcept;
+    std::optional<double> try_lg_nni_recheck(std::unique_ptr<SequenceLikelihood>&,
+                                              const CandidateTreeView&) const;
     using NniRecheckBlocks=std::array<std::unique_ptr<SequenceLikelihood>,4>;
     std::unique_ptr<SequenceLikelihood> make_nni_recheck_full_width() const;
     std::optional<NniRecheckBlocks> make_nni_recheck_blocks() const;

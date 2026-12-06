@@ -1,3 +1,11 @@
+## December 6 — Large LG search memory and DTLX diagnostics
+
+Eligible GNU x86-64 LG+R4/DTLX NNI rechecks use one compact missing-state BEAGLE owner per scan. On the 10,000-copy Simulation A run, peak RSS fell from 6,178.55 to 4,277.93 MiB, with the same tree, fitted state, scores, trace and 81,089 evaluations. The Linux radius-four LG+R4 SPR workspace can map its site rows on demand for the 10,000-taxon, 472-pattern layout. The 239,110 ordered Kew4471 scores matched and peak RSS fell by 125.90–128.96 MiB in the replay.
+
+Eligible CLI DTLX diagnostics use the existing four workers to overlap two positive-eta points with the original owner's work after an eta-zero fit. The 10,000-copy GTR+R4 and LG+R4 pairs reproduced all diagnostics and their independently verified inference. The measured diagnostic intervals took 12.30 → 4.91 and 12.19 → 5.05 seconds, with whole-process peak RSS flat or lower. The positive-eta NNI FIFO remains experimental because numerical equivalence through a full scan is unresolved.
+
+Linux Release passed 78 CTests for the memory changes. The composed macOS Release/reference build passed 111, and all 560 fresh standing fits matched the preceding scientific results. The GNU x86-64 translated AVX20 regression matched 676,288 state and partial values. [Measurements and scope](validation/large-lg-defaults-20261206.md)
+
 ## December 6 — 0.1.49-dev delivery
 
 The delivery integrates the candidate-count and memory-budget checks for DTL SPR graft scoring and the factored scorer for larger species trees. The Shirokane implementation patch matches the code in this delivery. Its 500- and 1,000-species checks retain the original 0.1.48-dev measurement version and conditions. The 0.1.49-dev build passed 87 macOS native tests, 111 macOS reference-enabled tests, the installed version contract, and all 83 Linux arm64 sanitizer tests. All 21 original specification hashes matched, and the 560 fresh standing fits reproduced the prior trees, RF and quartet metrics, objectives and eta estimates. [Delivery checks](validation/dtl-graft-delivery-049-20261206.json) · [Shirokane measurements](validation/dtl-graft-budget-20261206.md)

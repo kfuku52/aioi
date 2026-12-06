@@ -1,3 +1,17 @@
+## December 6 — Large LG search memory and DTLX diagnostics
+
+The macOS arm64 Release executable completed all 560 fresh JC fits on the standing 112-input, 20-family suite. Each method used one worker and a common 60-second wall ceiling. Consumed time and evaluation counts varied. Trees, objectives, eta, RF and quartet metrics matched all 560 records from the published 0.1.49-dev panel. The independent audit verified 560 output inventories, commands and process peaks, 336 native search contracts and 1,120 RF values. Missing, unavailable, failed, partial, timed-out and reused counts were zero. The separate native R4 experiments exercise the large-input paths.
+
+| Method | Version | Successful / planned | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.1708 | 11.24 |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.1774 | 11.30 |
+| aioi DL | 0.1.49-dev | 112/112 | 0.1336 | 0.2565 | 7.11 |
+| aioi DTL | 0.1.49-dev | 112/112 | 0.1046 | 0.2371 | 7.14 |
+| aioi DTLX | 0.1.49-dev | 112/112 | 0.0866 | 0.5931 | 9.08 |
+
+Aioi executable SHA-256 `be508cedec652361c5d837240ea2c372809a3d861ba047d6f60035d895654a6e`. Audited protocol SHA-256 `e7d323b77592df09395a9756e9000821b272b4fe6105517f3bcd9b42caff45a5`. [Native measurement and reproduction](validation/large-lg-defaults-20261206.md)
+
 ## December 6 — 0.1.49-dev delivery
 
 The final executable completed 560 fresh JC fits on the standing 112-input, 20-family suite. Each method used one worker and a 60-second elapsed ceiling. Consumed time and evaluation counts varied by method. Trees, RF and quartet metrics, objectives and eta values matched the preceding memory-budget admission panel. The audit verified 560 output inventories, commands and process peaks, 336 native search contracts and 1,120 RF values. Missing, unavailable, failed, partial, timed-out and reused counts were zero.

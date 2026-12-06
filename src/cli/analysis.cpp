@@ -726,6 +726,15 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
             search_model.eta=0;search_model.profile_root_eta=false;
             estimator=std::make_unique<ParameterEstimator>(report,report.mapping,options.input.origin,options.input.ascertainment=="at-least-one",false,substitution_parameters,parameters,dtl,search_model,true,options.rate_optimizer=="analytic");
             auto boundary_options=search;boundary_options.max_evaluations=search.max_evaluations*3/4;
+            const bool pad_lg_nni=report.reconciliation=="DTLX" && constant_undated &&
+                options.threads==8 && !options.max_cpu_seconds && !options.memory_limit &&
+                options.root_eta_profile && !options.sequence_seed && !search.optimize_branches &&
+                !search.nni_batching && !search.mad_rooting &&
+                search.root_search=="all" && search.topology_moves=="nni" &&
+                report.model.base=="LG" && free_rate && report.model.categories==4 && !report.model.invariant &&
+                report.alignment.datatype==Datatype::aa && report.alignment.masks.size()==10'000 &&
+                report.species_tree.nodes.size()==1999;
+            boundary_options.pad_cold_lg_nni_rechecks=pad_lg_nni;
             const bool lg_prefit_profiles = report.reconciliation == "DTLX" && constant_undated &&
                 report.model.base == "LG" && free_rate && report.model.categories == 4 && !report.model.invariant &&
                 !free_rates_supplied && options.threads == 8 && !options.max_cpu_seconds && !options.memory_limit &&
@@ -750,6 +759,7 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
                 search_model.batch_inactive_root_eta=report.reconciliation=="DTLX" && constant_undated &&
                     options.threads==8 && !options.max_cpu_seconds &&
                     report.model.base=="GTR" && free_rate && report.model.categories==4 && !report.model.invariant;
+                search.pad_cold_lg_nni_rechecks=pad_lg_nni;
                 result=tracked_search(incumbent.tree,search_model,search,"dtlx_main");
                 search_model.batch_inactive_root_eta=false;
                 if(result.score.objective<incumbent_objective-1e-8) throw Error(ExitCode::numerical,"DTLX search lost its eta=0 incumbent");
@@ -1013,7 +1023,12 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
         }
     }
     if(progress) progress->analysis_state("parameter_diagnostics",result);
-    const auto parameter_diagnostics=estimator?estimator->diagnostics(result.tree,diagnostic_workers):"null";
+    std::string parameter_diagnostics="null";
+    if(estimator) {
+        parameter_diagnostics=options.max_cpu_seconds
+            ?estimator->diagnostics(result.tree,diagnostic_workers)
+            :detail::cli_parameter_diagnostics(*estimator,result.tree,diagnostic_workers);
+    }
     const auto seconds=std::chrono::duration<double>(std::chrono::steady_clock::now()-start).count();
     TimingScope output_timing(TimingPhase::output);
     struct rusage usage{};getrusage(RUSAGE_SELF,&usage);

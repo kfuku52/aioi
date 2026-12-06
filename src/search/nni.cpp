@@ -759,17 +759,25 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             (taxa<1000 || substitution.states==4 || seq.pattern_count()>=taxa);
         const bool local_spr_scoring=nni_scoring_eligible && taxa<1000;
         auto evaluate_placement=[&](const CandidateTreeView& candidate,JointScore& score,const double* sequence_score,const ReconciliationScore* reconciled=nullptr,
-                                   std::optional<SequenceLikelihood::NniRecheckBlocks>* cold_stream=nullptr) {
+                                   std::optional<SequenceLikelihood::NniRecheckBlocks>* cold_stream=nullptr,
+                                   std::unique_ptr<SequenceLikelihood>* cold_lg=nullptr) {
             if(sequence_score&&!std::isfinite(*sequence_score)) sequence_score=nullptr;
-            if(cold_stream && !sequence_score) cold_stream->reset();
+            if(!sequence_score) {
+                if(cold_stream) cold_stream->reset();
+                if(cold_lg) cold_lg->reset();
+            }
             if(!evaluate(candidate.tree(),score,nullptr,&candidate,sequence_score,reconciled)) return false;
             // Recheck contenders using the usual summation order. Scoring a
             // proposal twice still consumes one joint comparison.
             if((sequence_score||reconciled)&&score.objective>=original_score-1e-6) {
-                std::optional<double> streamed_score;
-                if(cold_stream && sequence_score)
-                    streamed_score=seq.try_nni_recheck_blocks(*cold_stream,candidate);
-                score.sequence=streamed_score?*streamed_score:seq.evaluate(candidate);
+                std::optional<double> recheck_score;
+                if(sequence_score) {
+                    if(cold_stream)
+                        recheck_score=seq.try_nni_recheck_blocks(*cold_stream,candidate);
+                    else if(cold_lg)
+                        recheck_score=seq.try_lg_nni_recheck(*cold_lg,candidate);
+                }
+                score.sequence=recheck_score?*recheck_score:seq.evaluate(candidate);
                 if(reconciled) {
                     const auto exact=model.reconciliation->evaluate(candidate,model.eta);
                     score.reconciliation=exact.log_likelihood;
@@ -806,6 +814,9 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             std::optional<SequenceLikelihood::NniRecheckBlocks> cold_stream;
             const bool allow_cold_stream=options.stream_cold_nni_rechecks && scores &&
                 taxa==10'000 && seq.pattern_count()==768;
+            std::unique_ptr<SequenceLikelihood> cold_lg;
+            const bool allow_cold_lg=options.pad_cold_lg_nni_rechecks && scores && model.eta==0 &&
+                taxa==10'000 && seq.pattern_count()==256 && seq.can_pad_cold_lg_nni_recheck();
             while(candidates.next()) {
                 JointScore s;++result.topology_candidates;
                 const auto view=candidates.view();
@@ -818,7 +829,8 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                         value-dtl_scores.ascertainment,dtl_scores.ascertainment,value,0};
                 }
                 if(!evaluate_placement(view,s,proposed,reconciliation?&*reconciliation:nullptr,
-                                       allow_cold_stream?&cold_stream:nullptr)) return false;
+                                       allow_cold_stream?&cold_stream:nullptr,
+                                       allow_cold_lg?&cold_lg:nullptr)) return false;
                 Candidate c{s,model.eta,"nni",move};retain(c,&candidates.tree());
                 if(can_refit) ranked.push_back(std::move(c));
                 work.advance();

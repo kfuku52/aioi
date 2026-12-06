@@ -14,6 +14,13 @@
 #include <cmath>
 #include <cstdint>
 #include <numbers>
+#if defined(__linux__)
+#include <cerrno>
+#include <limits>
+#include <new>
+#include <sys/mman.h>
+#include <type_traits>
+#endif
 #if AIOI_NATIVE_AVX20_ENABLED
 #include <immintrin.h>
 #endif
@@ -23,8 +30,68 @@ namespace {
 template<unsigned States> using Matrix=std::array<std::array<double,States*States>,4>;
 template<unsigned States> struct Site {
     double values[4][States];
-    int exponent=0;
+    int exponent;
 };
+// Keep direct node offsets and pointer lifetimes while the optional Linux
+// backing lets the kernel commit only the pages touched by the site passes.
+template<class Row>
+class SprSiteBuffer {
+public:
+    SprSiteBuffer()=default;
+    SprSiteBuffer(std::size_t rows,bool lazy) {allocate(rows,lazy);}
+    SprSiteBuffer(const SprSiteBuffer&)=delete;
+    SprSiteBuffer& operator=(const SprSiteBuffer&)=delete;
+    ~SprSiteBuffer() {
+#if defined(__linux__)
+        if(mapped_) munmap(mapped_,bytes_);
+#endif
+    }
+
+    void allocate(std::size_t rows,[[maybe_unused]] bool lazy) {
+#if defined(__linux__)
+        static_assert(std::is_trivial_v<Row>);
+        if(lazy && rows && rows<=std::numeric_limits<std::size_t>::max()/sizeof(Row)) {
+            const auto bytes=rows*sizeof(Row);
+            const int saved_errno=errno;
+            void* memory=mmap(nullptr,bytes,PROT_READ|PROT_WRITE,MAP_PRIVATE|MAP_ANONYMOUS,-1,0);
+            if(memory!=MAP_FAILED) {
+                if(memory && madvise(memory,bytes,MADV_NOHUGEPAGE)==0) {
+                    // Nonallocating placement array-new starts every Row's
+                    // lifetime without initializing its trivial members.
+                    mapped_=::new(memory) Row[rows];
+                    bytes_=bytes;
+                } else {
+                    munmap(memory,bytes);
+                }
+            }
+            errno=saved_errno;
+            if(mapped_) return;
+        }
+#endif
+        ordinary_.resize(rows);
+    }
+
+    Row* data() noexcept {return mapped_?mapped_:ordinary_.data();}
+    Row& operator[](std::size_t row) noexcept {return data()[row];}
+    void discard_pages() noexcept {
+#if defined(__linux__)
+        if(mapped_) {
+            const int saved_errno=errno;
+            // A refusal leaves old pages resident. Preparation overwrites
+            // every row used in the next fill regardless.
+            madvise(mapped_,bytes_,MADV_DONTNEED);
+            errno=saved_errno;
+        }
+#endif
+    }
+private:
+    std::vector<Row> ordinary_;
+    Row* mapped_=nullptr;
+#if defined(__linux__)
+    std::size_t bytes_=0;
+#endif
+};
+
 template<unsigned States> struct EdgeMatrices {Matrix<States> full,half;};
 
 bool zero_length_bits(double value) noexcept {
@@ -63,6 +130,7 @@ std::size_t tip_index(const Patterns& patterns,const std::string& label) {
 template<unsigned States>
 Site<States> tip_likelihood(std::uint64_t mask) {
     Site<States> site;
+    site.exponent=0;
     for(auto& category:site.values) for(unsigned state=0;state<States;++state)
         category[state]=static_cast<double>((mask>>state)&1U);
     return site;
@@ -282,7 +350,7 @@ struct SprSequenceLikelihood::Impl {
 
 template<unsigned States>
 struct SprSequenceLikelihood::Workspace final:Impl {
-    const bool large_local,pooled_half,default_matrix_policy;
+    const bool large_local,pooled_half,default_matrix_policy,lazy_site_storage;
     bool identity_projection=false;
     const std::size_t block;
     struct Step {
@@ -314,7 +382,8 @@ struct SprSequenceLikelihood::Workspace final:Impl {
     std::vector<NodeId> live_half;
     std::vector<bool> required_half;
     // Site blocking bounds memory independently of the alignment length.
-    std::vector<Site<States>> inside,full,half,source_outside;
+    std::vector<Site<States>> inside,full;
+    SprSiteBuffer<Site<States>> half,source_outside;
     struct Scratch {
         std::vector<Site<States>> outside,changed_full,changed_half;
         std::vector<Site<States>*> toward_parent,toward_midpoint;
@@ -341,12 +410,13 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         pooled_half(States==20 && large_local && s.free_rate &&
                     std::ranges::equal(s.empirical_exchangeabilities,lg_exchangeabilities)),
         default_matrix_policy(pooled_half && !MemoryBudget::current() && default_projection_policy()),
+        lazy_site_storage(default_matrix_policy && threads==8 && p.taxa.size()==10'000 && p.masks.size()==472),
         block(States==4 ? (large_local ? 16 : 64) : (large_local ? 8 : 16)),
         radius(maximum_radius),cuts_per_batch(States==4 || (threads>=8 && p.taxa.size()>=500 && p.taxa.size()<1000)?128:16),
         tree(t),patterns(p),model(s),order(postorder(t)),position(t.nodes.size()),taxon(t.nodes.size()),outside_offset(t.nodes.size()),
         edge(pooled_half?0:t.nodes.size()),original_full(pooled_half?t.nodes.size():0),
         original_half(original_full.size()),inside(large_local?0:t.nodes.size()*block),full(t.nodes.size()*block),
-        half(full.size()),
+        half(full.size(),lazy_site_storage),
         requested_workers(std::clamp(threads,1u,!maximum_radius && p.taxa.size()>=500 && p.taxa.size()<1000?8u:4u)),activity(shared_activity) {
         if(s.states!=States||s.rates.size()!=4||s.weights.size()!=4)
             invalid("SPR midpoint scoring requires four rate categories");
@@ -370,7 +440,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             if(pooled_half) original_full[id]=transition_matrix<States>(s,length);
             else edge[id]=edge_matrices<States>(s,length);
         }
-        if(radius) source_outside.resize(internal_nodes*block);
+        if(radius) source_outside.allocate(internal_nodes*block,lazy_site_storage);
     }
 
     const Matrix<States>& full_matrix(NodeId id) const {
@@ -454,10 +524,10 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             }
         }
         if(!radius) for(auto& worker:workers)
-            set_outside_root(worker.outside,outside_offset[tree.root],first,last);
+            set_outside_root(worker.outside.data(),outside_offset[tree.root],first,last);
     }
 
-    void set_outside_root(std::vector<Site<States>>& rows,std::size_t offset,std::size_t first,std::size_t last) {
+    void set_outside_root(Site<States>* rows,std::size_t offset,std::size_t first,std::size_t last) {
         for(std::size_t i=first;i<last;++i) {
             auto& root=rows[offset+i];
             for(auto& category:root.values) std::fill_n(category,States,1.);
@@ -466,7 +536,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
     }
 
     void prepare_original_outside(std::size_t first,std::size_t last) {
-        set_outside_root(source_outside,outside_offset[tree.root],first,last);
+        set_outside_root(source_outside.data(),outside_offset[tree.root],first,last);
         for(auto it=order.rbegin();it!=order.rend();++it) {
             const auto parent=*it;
             const auto& c=tree.nodes[parent].children;
@@ -617,6 +687,9 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         TimingScope timing(TimingPhase::spr_midpoint_scoring);
         identity_projection=default_matrix_policy && !MemoryBudget::current() && default_projection_policy();
         cuts.clear();
+        // Every prior prepare/scoring worker has joined. Their address
+        // tables stay valid; the next site pass rewrites any row read.
+        half.discard_pages();
         // A full radius-r ball on a binary tree contains at most
         // 1 + 3*(2^r - 1) nodes. A short evaluation tail needs fewer cuts.
         std::size_t targets_per_cut=order.size();

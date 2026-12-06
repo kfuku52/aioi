@@ -3,6 +3,10 @@
 #include <map>
 
 namespace aioi {
+class ParameterEstimator;
+namespace detail {
+std::string cli_parameter_diagnostics(ParameterEstimator&,const Tree&,unsigned requested_workers);
+}
 // Per-family ML; observation probabilities and origin prior stay fixed.
 class ParameterEstimator {
 public:
@@ -21,6 +25,8 @@ public:
     std::string diagnostics(const Tree&);
     std::string diagnostics(const Tree&,unsigned requested_workers);
 private:
+    friend std::string detail::cli_parameter_diagnostics(ParameterEstimator&,const Tree&,unsigned);
+    std::string diagnostics_impl(const Tree&,unsigned requested_workers,bool split_cli_eta);
     bool fit_impl(const Tree&,JointScore&,std::size_t& evaluations,std::size_t budget,bool screen_only);
     class BackendOwner {
     public:
