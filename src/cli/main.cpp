@@ -1,3 +1,4 @@
+#include "aioi/version.hpp"
 #include "aioi/input.hpp"
 #include "aioi/error.hpp"
 #include "aioi/analysis.hpp"
@@ -13,7 +14,7 @@
 
 namespace {
 void help() {
-    std::cout << R"(aioi 0.1.47-dev — native scientific baseline
+    std::cout << "aioi " << aioi::software_version << R"( — native scientific baseline
 
 Usage:
   aioi validate --species-tree S.nwk --gene-tree G.nwk
@@ -325,7 +326,7 @@ int run(int argc, char** argv) {
     if (argc == 3 && std::string_view(argv[2]) == "--help" && (command == "validate"||command=="evaluate"||command=="infer"||command=="reconcile")) { help(); return 0; }
     if (command == "--version") {
         if (argc != 2) aioi::invalid("--version takes no arguments");
-        std::cout << "aioi " << AIOI_SOFTWARE_VERSION << " commit=unversioned backend=adaptive-CPU-double verifier=BEAGLE-4.1.0-CPU-double schema=0.1.0 spec=0.3.0 milestone=DNA-AA-undated-baseline\n";
+        std::cout << "aioi " << aioi::software_version << " commit=unversioned backend=adaptive-CPU-double verifier=BEAGLE-4.1.0-CPU-double schema=0.1.0 spec=0.3.0 milestone=DNA-AA-undated-baseline\n";
     } else if (command == "validate") {
         std::cout << aioi::validation_json(aioi::validate_inputs(arguments(argc,argv)));
     } else if(command=="evaluate"||command=="infer") {
@@ -340,7 +341,7 @@ int run(int argc, char** argv) {
     } else if (command == "reconcile") {return aioi::restore_history(argc,argv);
     } else if (command == "models") {
         if (argc != 2) aioi::unsupported("models takes no options in M0");
-        std::cout << R"({"software_name":"aioi","software_version":"0.1.47-dev","schema_version":"0.1.0","model_id":"catalogue","validation_only":false,"likelihood_models":["JC","HKY","GTR","LG","WAG","GY94","MG94"],"root_sequence_models":["circulation","unrest","nq.pfam","synonymous-cycle"],"likelihood_asrv":["+Gk","+Rk","+I"],"reconciliation_models":["undated_DL","undated_DLX_X1","undated_DTL","undated_DTLX_X1","dated_DL","dated_DLX_X1","dated_DTL","dated_DTLX_X1","experimental_scaled_undated"],"parameter_modes":["fixed","ml"],"validated_syntax":{"dna":["JC","HKY","GTR"],"aa":["LG","WAG","JTT"],"codon":["GY94+F1X4","GY94+F3X4","GY94+F61","MG94+F1X4","MG94+F3X4"],"asrv":["+Gk","+Rk","+I"],"aa_frequencies":["+F","+FO"]}})" << '\n';
+        std::cout << R"({"software_name":"aioi","software_version":)" << aioi::json_string(aioi::software_version) << R"(,"schema_version":"0.1.0","model_id":"catalogue","validation_only":false,"likelihood_models":["JC","HKY","GTR","LG","WAG","GY94","MG94"],"root_sequence_models":["circulation","unrest","nq.pfam","synonymous-cycle"],"likelihood_asrv":["+Gk","+Rk","+I"],"reconciliation_models":["undated_DL","undated_DLX_X1","undated_DTL","undated_DTLX_X1","dated_DL","dated_DLX_X1","dated_DTL","dated_DTLX_X1","experimental_scaled_undated"],"parameter_modes":["fixed","ml"],"validated_syntax":{"dna":["JC","HKY","GTR"],"aa":["LG","WAG","JTT"],"codon":["GY94+F1X4","GY94+F3X4","GY94+F61","MG94+F1X4","MG94+F3X4"],"asrv":["+Gk","+Rk","+I"],"aa_frequencies":["+F","+FO"]}})" << '\n';
     } else if (command == "resources") {
         if (argc != 2) aioi::unsupported("resources takes no options in M0");
         std::cout << aioi::beagle_resources_json();

@@ -1,3 +1,4 @@
+#include "aioi/version.hpp"
 #include "aioi/derivation.hpp"
 #include "aioi/error.hpp"
 #include "aioi/input.hpp"
@@ -190,7 +191,7 @@ std::string tree_json(const Tree& t,const std::vector<std::string>& ids,const st
 }
 std::string dl_derivation_json(const DlDerivation& r,const Tree& species) {
     const auto s=detail::derivation_node_ids(species,"S"),g=detail::derivation_node_ids(r.latent_tree,"H");
-    std::string out="{\"kind\":\"dl_representative_derivation\",\"schema_version\":\"0.1.0\",\"software_version\":\"0.1.47-dev\",\"model_id\":\"undated_DL\",\"history_kind\":\"representative\",\"selection\":{\"method\":\"viterbi_derivation\",\"measurement\":\"partially_marginalized_ordered_derivation_v1\",\"tie_rule\":\"strict_double_max_then_stable_clade_source_order_v1\",\"nonobserved_side_trees\":\"integrated_in_E\",\"is_full_R_MAP\":false,\"is_marginal_H_MAP\":false},\"origin\":"+json_string(s.at(r.origin))+",\"log_unconditional\":"+finite_number(r.log_unconditional)+",\"log_ascertainment_correction\":"+finite_number(r.log_ascertainment_correction)+",\"log_weight\":"+finite_number(r.log_weight)+",\"hidden_contraction_bound\":"+finite_number(r.hidden_contraction_bound)+",\"cells\":"+std::to_string(r.cells)+",\"trees\":["+tree_json(species,s,"S")+","+tree_json(r.latent_tree,g,"H")+"],\"events\":[";
+    std::string out="{\"kind\":\"dl_representative_derivation\",\"schema_version\":\"0.1.0\",\"software_version\":" + json_string(software_version) + ",\"model_id\":\"undated_DL\",\"history_kind\":\"representative\",\"selection\":{\"method\":\"viterbi_derivation\",\"measurement\":\"partially_marginalized_ordered_derivation_v1\",\"tie_rule\":\"strict_double_max_then_stable_clade_source_order_v1\",\"nonobserved_side_trees\":\"integrated_in_E\",\"is_full_R_MAP\":false,\"is_marginal_H_MAP\":false},\"origin\":"+json_string(s.at(r.origin))+",\"log_unconditional\":"+finite_number(r.log_unconditional)+",\"log_ascertainment_correction\":"+finite_number(r.log_ascertainment_correction)+",\"log_weight\":"+finite_number(r.log_weight)+",\"hidden_contraction_bound\":"+finite_number(r.hidden_contraction_bound)+",\"cells\":"+std::to_string(r.cells)+",\"trees\":["+tree_json(species,s,"S")+","+tree_json(r.latent_tree,g,"H")+"],\"events\":[";
     for(std::size_t i=0;i<r.events.size();++i) {
         const auto& e=r.events[i];if(i) out+=",";
         const std::string type=e.kind==DlEventKind::leaf?"leaf":e.kind==DlEventKind::duplication?"duplication":"speciation";

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(aioi VERSION 0.1.47 LANGUAGES CXX)
+project(aioi VERSION 0.1.48 LANGUAGES CXX)
 
 include(CTest)
 include(GNUInstallDirs)
@@ -11,6 +11,7 @@ find_package(Threads REQUIRED)
 include(cmake/Beagle.cmake)
 
 add_library(aioi_core
+    src/version.cpp
     src/tree/newick.cpp
     src/io/input.cpp
     src/observation/quality.cpp
@@ -60,6 +61,8 @@ add_dependencies(aioi_core aioi_beagle_cpu)
 # Respect the portable SIMD option for both the plugin and native AA rows.
 target_compile_definitions(aioi_core PRIVATE AIOI_NATIVE_AVX20_ENABLED=$<BOOL:${aioi_beagle_avx20}>)
 target_compile_features(aioi_core PUBLIC cxx_std_20)
+set_property(SOURCE src/version.cpp APPEND PROPERTY COMPILE_DEFINITIONS
+    "AIOI_SOFTWARE_VERSION=\"${PROJECT_VERSION}-dev\"")
 if(aioi_x86_ordered_fp)
     target_compile_options(aioi_core PUBLIC -ffp-contract=off)
 endif()
@@ -91,7 +94,6 @@ target_compile_options(aioi_core PRIVATE
 
 add_executable(aioi src/cli/main.cpp)
 target_link_libraries(aioi PRIVATE aioi_core)
-target_compile_definitions(aioi PRIVATE AIOI_SOFTWARE_VERSION="${PROJECT_VERSION}-dev")
 if(BUILD_TESTING)
     add_executable(aioi_cpu_budget_tests tests/unit/cpu_budget_tests.cpp)
     target_link_libraries(aioi_cpu_budget_tests PRIVATE aioi_core)
