@@ -1,3 +1,17 @@
+## December 6 — 0.1.48-dev delivery
+
+The delivery executable completed 560 fresh JC fits on the standing 112-input, 20-family suite. The five methods used one worker per fit and a common 60-second elapsed ceiling. Actual elapsed time and evaluation counts varied. Scientific records matched the preceding panel across all 560 runs. The independent audit verified 560 inventories, process peaks and commands, 336 native search contracts, and 1,120 RF values. Missing, unavailable, failed, partial, timed-out and reused counts were zero.
+
+| Method | Version | Successful / planned | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.1672 | 11.25 |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.1743 | 11.30 |
+| Aioi DL | 0.1.48-dev | 112/112 | 0.1336 | 0.2573 | 7.11 |
+| Aioi DTL | 0.1.48-dev | 112/112 | 0.1046 | 0.2380 | 7.14 |
+| Aioi DTLX | 0.1.48-dev | 112/112 | 0.0866 | 0.5901 | 8.98 |
+
+[Delivery evidence](validation/performance-delivery-048-20261206.json)
+
 ## December 6 — Initial DTLX category lanes and prefit LG branch profiles
 
 The integrated macOS Release executable completed 560 fresh JC fits on the standing 112-input, 20-family suite. Each method used one worker and a common 60-second wall ceiling. Consumed time and evaluation counts varied. Scientific records matched the preceding panel across all 560 runs. The independent audit verified 560 inventories, process peaks and commands, 336 native search contracts, and 1,120 RF values. Missing, unavailable, failed, partial, timed-out and reused counts were zero. This JC panel exercises general inference. The large Linux x86-64 R4 paths are covered by separate native checks.

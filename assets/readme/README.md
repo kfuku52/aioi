@@ -37,6 +37,11 @@ The bounded orientation search is not a global crossing-minimum certificate;
 the nwkit layout scores before panel fitting and the final panel scales are
 recorded in `figure-manifest.json`.
 
+The [complex DTLX example](../../examples/reconciliation/complex-dtlx/README.md)
+uses the same single-G display, including ancestral events and a verified
+loss-pruning projection before X1. It reports recorded totals and visible
+source markers separately.
+
 To regenerate the one-page vector PDFs and PNG previews, use the updated nwkit
 checkout with ReportLab and pypdfium2:
 
