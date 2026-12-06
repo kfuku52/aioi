@@ -1,0 +1,227 @@
+{
+  "schema_version": "0.1.0",
+  "kind": "reconciliation_document",
+  "provenance": {
+    "description": "Fixed illustrative history transcribed from the original README diagrams; no inference or probability estimation.",
+    "source": "README reconciliation illustrations (2026-10-16)",
+    "figure_case": "transfer"
+  },
+  "trees": [
+    {
+      "id": "S",
+      "role": "standalone",
+      "root": "n:792844b9533b49ba86cb6c7fb86e4a095fff84a6035d27d868c957e8550ed0b0",
+      "branch_length_unit": "unspecified",
+      "nodes": [
+        {
+          "id": "n:792844b9533b49ba86cb6c7fb86e4a095fff84a6035d27d868c957e8550ed0b0",
+          "label": "",
+          "children": [
+            "n:299c6cb4fd0ea26e6e1ab673349a66684c015cf93ce704bc1f246db12d9927b7",
+            "n:a6216430ffa88030bf89d355f253d77c4a9ac21b2dbd970201757536b322892e"
+          ],
+          "branch_length": null,
+          "annotations": {}
+        },
+        {
+          "id": "n:299c6cb4fd0ea26e6e1ab673349a66684c015cf93ce704bc1f246db12d9927b7",
+          "label": "",
+          "children": [
+            "n:5e65fe89c7f34f27742e606509dfe4819e0549eb45e02e0eef8246ee683c3703",
+            "n:c146deafb8df1da8ef47853470102968f4820a52c02bf2867e62e276f4c93f5d"
+          ],
+          "branch_length": null,
+          "annotations": {}
+        },
+        {
+          "id": "n:5e65fe89c7f34f27742e606509dfe4819e0549eb45e02e0eef8246ee683c3703",
+          "label": "B",
+          "children": [],
+          "branch_length": null,
+          "annotations": {
+            "name": "B"
+          }
+        },
+        {
+          "id": "n:c146deafb8df1da8ef47853470102968f4820a52c02bf2867e62e276f4c93f5d",
+          "label": "A",
+          "children": [],
+          "branch_length": null,
+          "annotations": {
+            "name": "A"
+          }
+        },
+        {
+          "id": "n:a6216430ffa88030bf89d355f253d77c4a9ac21b2dbd970201757536b322892e",
+          "label": "C",
+          "children": [],
+          "branch_length": null,
+          "annotations": {
+            "name": "C"
+          }
+        }
+      ]
+    },
+    {
+      "id": "H",
+      "role": "standalone",
+      "root": "n:3f8b7c44ad27234a1658b23ede7dffcb240d9c5008e717bbbcaa51418b86e926",
+      "branch_length_unit": "unspecified",
+      "nodes": [
+        {
+          "id": "n:3f8b7c44ad27234a1658b23ede7dffcb240d9c5008e717bbbcaa51418b86e926",
+          "label": "",
+          "children": [
+            "n:889de91585dd73b8c9d60b7f3ee9292cb64a6b0ab8179e9caee216afff676625",
+            "n:8b1e4e096e06c05e8ac8181bf800587478a95536b08e4b239661d847cf291d0d"
+          ],
+          "branch_length": null,
+          "annotations": {}
+        },
+        {
+          "id": "n:889de91585dd73b8c9d60b7f3ee9292cb64a6b0ab8179e9caee216afff676625",
+          "label": "",
+          "children": [
+            "n:5fde231be89afb5652d9186b43299ae1e2e8595bb85d1f818584f47be9d29075",
+            "n:658870d2576ff3f2279fdef94b9d4d0054120e60b7b6945dfc4348db657e380e"
+          ],
+          "branch_length": null,
+          "annotations": {}
+        },
+        {
+          "id": "n:5fde231be89afb5652d9186b43299ae1e2e8595bb85d1f818584f47be9d29075",
+          "label": "",
+          "children": [
+            "n:2de447e1a0183ba60fd5992ced5e565cdc02ba9368012df2e94ae8bd5211f5c9",
+            "n:c1ffd490272cf241f6e64a549ac8bf5e5ede8ff94e9eea3c59354d1451510b70"
+          ],
+          "branch_length": null,
+          "annotations": {}
+        },
+        {
+          "id": "n:2de447e1a0183ba60fd5992ced5e565cdc02ba9368012df2e94ae8bd5211f5c9",
+          "label": "c_HGT",
+          "children": [],
+          "branch_length": null,
+          "annotations": {
+            "name": "c_HGT"
+          }
+        },
+        {
+          "id": "n:c1ffd490272cf241f6e64a549ac8bf5e5ede8ff94e9eea3c59354d1451510b70",
+          "label": "a",
+          "children": [],
+          "branch_length": null,
+          "annotations": {
+            "name": "a"
+          }
+        },
+        {
+          "id": "n:658870d2576ff3f2279fdef94b9d4d0054120e60b7b6945dfc4348db657e380e",
+          "label": "b",
+          "children": [],
+          "branch_length": null,
+          "annotations": {
+            "name": "b"
+          }
+        },
+        {
+          "id": "n:8b1e4e096e06c05e8ac8181bf800587478a95536b08e4b239661d847cf291d0d",
+          "label": "c_native",
+          "children": [],
+          "branch_length": null,
+          "annotations": {
+            "name": "c_native"
+          }
+        }
+      ]
+    }
+  ],
+  "reconciliations": [
+    {
+      "id": "R",
+      "upper_tree": "S",
+      "lower_tree": "H",
+      "history_kind": "representative",
+      "selection": {
+        "method": "fixed_illustrative_derivation",
+        "measurement": "partially_marginalized_ordered_derivation_v1"
+      },
+      "model": {
+        "id": "undated_DTL",
+        "conditions": {
+          "duplication": 0.05,
+          "transfer": 0.08,
+          "loss": 0.1,
+          "eta": 0,
+          "detection": {
+            "A": 1,
+            "B": 1,
+            "C": 1
+          },
+          "mapping": {
+            "c_HGT": "C",
+            "a": "A",
+            "b": "B",
+            "c_native": "C"
+          },
+          "origin": "crown"
+        }
+      },
+      "events": [
+        {
+          "id": "e0",
+          "type": "origin",
+          "lower_node": "n:3f8b7c44ad27234a1658b23ede7dffcb240d9c5008e717bbbcaa51418b86e926",
+          "upper_node": "n:792844b9533b49ba86cb6c7fb86e4a095fff84a6035d27d868c957e8550ed0b0"
+        },
+        {
+          "id": "e1",
+          "type": "speciation",
+          "lower_node": "n:3f8b7c44ad27234a1658b23ede7dffcb240d9c5008e717bbbcaa51418b86e926",
+          "upper_node": "n:792844b9533b49ba86cb6c7fb86e4a095fff84a6035d27d868c957e8550ed0b0"
+        },
+        {
+          "id": "e2",
+          "type": "speciation",
+          "lower_node": "n:889de91585dd73b8c9d60b7f3ee9292cb64a6b0ab8179e9caee216afff676625",
+          "upper_node": "n:299c6cb4fd0ea26e6e1ab673349a66684c015cf93ce704bc1f246db12d9927b7"
+        },
+        {
+          "id": "e3",
+          "type": "transfer",
+          "lower_node": "n:5fde231be89afb5652d9186b43299ae1e2e8595bb85d1f818584f47be9d29075",
+          "upper_node": "n:c146deafb8df1da8ef47853470102968f4820a52c02bf2867e62e276f4c93f5d",
+          "donor_node": "n:c146deafb8df1da8ef47853470102968f4820a52c02bf2867e62e276f4c93f5d",
+          "recipient_node": "n:a6216430ffa88030bf89d355f253d77c4a9ac21b2dbd970201757536b322892e",
+          "recipient_lower_node": "n:2de447e1a0183ba60fd5992ced5e565cdc02ba9368012df2e94ae8bd5211f5c9"
+        },
+        {
+          "id": "e4",
+          "type": "leaf",
+          "lower_node": "n:c1ffd490272cf241f6e64a549ac8bf5e5ede8ff94e9eea3c59354d1451510b70",
+          "upper_node": "n:c146deafb8df1da8ef47853470102968f4820a52c02bf2867e62e276f4c93f5d"
+        },
+        {
+          "id": "e5",
+          "type": "leaf",
+          "lower_node": "n:658870d2576ff3f2279fdef94b9d4d0054120e60b7b6945dfc4348db657e380e",
+          "upper_node": "n:5e65fe89c7f34f27742e606509dfe4819e0549eb45e02e0eef8246ee683c3703"
+        },
+        {
+          "id": "e6",
+          "type": "leaf",
+          "lower_node": "n:2de447e1a0183ba60fd5992ced5e565cdc02ba9368012df2e94ae8bd5211f5c9",
+          "upper_node": "n:a6216430ffa88030bf89d355f253d77c4a9ac21b2dbd970201757536b322892e"
+        },
+        {
+          "id": "e7",
+          "type": "leaf",
+          "lower_node": "n:8b1e4e096e06c05e8ac8181bf800587478a95536b08e4b239661d847cf291d0d",
+          "upper_node": "n:a6216430ffa88030bf89d355f253d77c4a9ac21b2dbd970201757536b322892e"
+        }
+      ]
+    }
+  ],
+  "transformations": []
+}
