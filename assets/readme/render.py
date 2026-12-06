@@ -10,10 +10,14 @@ import copy
 import hashlib
 import json
 import math
+from bisect import bisect_right
+from collections import Counter
+from dataclasses import replace
 from pathlib import Path
 
 import pypdfium2 as pdfium
 from nwkit.reconciliation_colors import GENE_COLORS, X1_COLOR, x1_internal_children
+from nwkit.reconciliation_corridors import corridor_centers
 from nwkit.reconciliation_document import read_document, validate_document
 from nwkit.reconciliation_observed import (
     _context,
@@ -23,7 +27,12 @@ from nwkit.reconciliation_observed import (
 )
 from nwkit.reconciliation_overlay import history_layout
 from nwkit.reconciliation_projection import observed_context
-from nwkit.reconciliation_scene import _standalone_scene, build_scene
+from nwkit.reconciliation_scene import (
+    EVENT_STYLE,
+    Scene,
+    _standalone_scene,
+    build_scene,
+)
 from reportlab.lib.colors import HexColor
 from reportlab.pdfbase.pdfmetrics import stringWidth
 from reportlab.pdfgen.canvas import Canvas
@@ -32,27 +41,27 @@ ROOT = Path(__file__).resolve().parent
 INK = "#203b50"
 FONT = 8
 LAYOUT_FONT = 16  # Extra scene clearance keeps fitted panel labels at 8 pt readable.
+MARKER_SCALE = 0.85
+SCENARIO_ARC_BEND = -0.20  # Bow to the tip side, away from the A/B speciation.
 
 
-def text(canvas, x, y, value, width=None, color=INK):
+def text(canvas, x, y, value, width=None, color=INK, *, font="Helvetica", size=FONT):
     canvas.setFillColor(HexColor(color))
-    canvas.setFont("Helvetica", FONT)
+    canvas.setFont(font, size)
     lines = []
     for paragraph in value.split("\n"):
         line = ""
         for word in paragraph.split():
-            if (
-                width
-                and line
-                and stringWidth(line + " " + word, "Helvetica", FONT) > width
-            ):
+            if width and line and stringWidth(line + " " + word, font, size) > width:
                 lines.append(line)
                 line = word
             else:
                 line = (line + " " + word).strip()
         lines.append(line)
     for index, line in enumerate(lines):
-        canvas.drawString(x, canvas._pagesize[1] - y - index * 11, line)
+        canvas.drawString(
+            x, canvas._pagesize[1] - y - index * max(11, size * 1.25), line
+        )
 
 
 def scene_bounds(source):
@@ -80,9 +89,10 @@ def scene_bounds(source):
     return xlow, xhigh, ylow, yhigh
 
 
-def panel_layout(sources, width, height):
+def panel_layout(sources, width, height, *, left=None):
     bounds = [scene_bounds(source) for source in sources]
-    left = min(box[0] for box in bounds)
+    if left is None:
+        left = min(box[0] for box in bounds)
     right = max(box[1] for box in bounds)
     scale = min(width / (right - left), *(height / (box[3] - box[2]) for box in bounds))
     for source in sources:
@@ -98,13 +108,25 @@ def panel_layout(sources, width, height):
     return left, scale
 
 
-def scene(canvas, source, x, y, width, height, layout=None):
+def scene(
+    canvas,
+    source,
+    x,
+    y,
+    width,
+    height,
+    layout=None,
+    *,
+    marker_scale=None,
+    arc_bend=0.25,
+):
     primitives = source.primitives
     xlow, xhigh, ylow, yhigh = scene_bounds(source)
     if layout is None:
         scale = min(width / (xhigh - xlow), height / (yhigh - ylow))
     else:
         xlow, scale = layout
+    symbol = scale if marker_scale is None else marker_scale
     top = y + (height - scale * (yhigh - ylow)) / 2
 
     def point(p):
@@ -143,8 +165,8 @@ def scene(canvas, source, x, y, width, height, layout=None):
         elif p.kind == "transfer":
             a, b = p.points[0], p.points[-1]
             q = (
-                (a[0] + b[0]) / 2 - (b[1] - a[1]) * 0.25,
-                (a[1] + b[1]) / 2 + (b[0] - a[0]) * 0.25,
+                (a[0] + b[0]) / 2 - (b[1] - a[1]) * arc_bend,
+                (a[1] + b[1]) / 2 + (b[0] - a[0]) * arc_bend,
             )
             aa, bb = point(a), point(b)
             control = point(q)
@@ -173,14 +195,16 @@ def scene(canvas, source, x, y, width, height, layout=None):
             canvas.drawPath(arrow, fill=1, stroke=0)
         elif p.kind == "event":
             xx, yy = point(p.points[0])
-            radius = max(1.2, 2 * scale)
+            radius = max(1.2, 2 * symbol)
             canvas.setStrokeColor(HexColor(p.color))
-            canvas.setFillColor(HexColor("#ffffff" if p.marker == "O" else p.color))
-            canvas.setLineWidth(max(0.5, scale))
+            canvas.setFillColor(
+                HexColor("#ffffff" if p.marker in {"O", "D"} else p.color)
+            )
+            canvas.setLineWidth(max(0.5, symbol))
             if p.marker == "s":
                 canvas.rect(xx - radius, yy - radius, 2 * radius, 2 * radius, fill=1)
             elif p.marker == "x":
-                cross = 3 * scale
+                cross = 3 * symbol
                 canvas.line(xx - cross, yy - cross, xx + cross, yy + cross)
                 canvas.line(xx - cross, yy + cross, xx + cross, yy - cross)
             elif p.marker in {"D", "*"}:
@@ -197,7 +221,7 @@ def scene(canvas, source, x, y, width, height, layout=None):
                     else:
                         path.lineTo(*v)
                 path.close()
-                canvas.drawPath(path, fill=p.marker == "*", stroke=1)
+                canvas.drawPath(path, fill=1, stroke=1)
             else:
                 canvas.circle(xx, yy, radius, fill=1)
         elif p.kind == "text":
@@ -231,12 +255,38 @@ def recorded(doc):
     return result
 
 
-def single(doc, tid):
+def reference_tree(doc, tid, branch, label, tip=None):
     record = copy.deepcopy(doc.record)
     record["trees"] = [t for t in record["trees"] if t["id"] == tid]
     record["reconciliations"] = []
     record["transformations"] = []
-    return _standalone_scene(validate_document(record), 380, 16)
+    source = _standalone_scene(validate_document(record), 380, 16)
+    tip_x = max(p.points[-1][0] for p in source.primitives if p.kind == "line")
+    # All observed tips belong in the same column, irrespective of node depth.
+    leaves = {nid for nid, node in doc.trees[tid].nodes.items() if not node["children"]}
+    styled = []
+    for p in source.primitives:
+        y = p.points[-1][1]
+        if p.kind == "text":
+            styled.append(replace(p, color=label.color, points=[(tip_x + 10, y)]))
+            continue
+        if p.owner[1] in leaves:
+            p.points[-1] = (tip_x, y)
+            if tip is not None:
+                styled.append(
+                    replace(tip, tree=tid, owner=p.owner, points=[p.points[-1]])
+                )
+        styled.append(
+            replace(
+                p,
+                kind=branch.kind,
+                width=branch.width,
+                color=branch.color,
+                outline_color=branch.outline_color,
+            )
+        )
+    source.primitives = sorted(styled, key=lambda p: p.kind in {"event", "text"})
+    return source
 
 
 def finalize(canvas, path):
@@ -247,154 +297,252 @@ def finalize(canvas, path):
     document.close()
 
 
-def four_scenarios(docs, out):
-    path = out / "four-scenarios-compact.pdf"
-    canvas = Canvas(str(path), pagesize=(640, 342), invariant=1)
-    canvas.setTitle("Duplication, transfer, loss and X1 discordance")
-    text(
-        canvas, 16, 20, "aioi: duplication, transfer, loss and topological discordance"
-    )
-    text(
-        canvas,
-        16,
-        36,
-        "Fixed illustrative histories. X1 preserves the observed G topology; its biological cause is unspecified.",
-    )
-    names = ["duplication", "transfer", "loss", "discordance"]
-    descriptions = [
-        "A copy becomes a1 and a2.",
-        "A transfers a copy to C; its donor copy remains.",
-        "A and C retain copies; B loses its copy.",
-        "Observed G=((a,c),b).",
-    ]
-    captions = [
-        "One duplication.",
-        "One transfer A -> C.",
-        "D=T=0; detection=1.\nLoss endpoint is schematic.",
-        "D=T=L=0; one X1 block.\nObserved G; cause unspecified.",
-    ]
-    main_scenes = [
+def rescale_y(y, old, new):
+    k = max(0, min(bisect_right(old, y) - 1, len(old) - 2))
+    fraction = (y - old[k]) / (old[k + 1] - old[k])
+    return new[k] + fraction * (new[k + 1] - new[k])
+
+
+def scenario_scenes(docs, names):
+    # Use one species-tree scaffold so differences between panels belong to the genes.
+    upper = docs[names[0]].trees["S"]
+    scenes = [
         observed_topology_scene(docs[name], width=380, font_size=LAYOUT_FONT)
         if name == "discordance"
         else recorded(docs[name])
         for name in names
     ]
-    main_layout = panel_layout(main_scenes, 142, 120)
-    for index, name in enumerate(names):
-        x = 16 + index * 154
-        text(
-            canvas,
-            x,
-            66,
-            f"{'ABCD'[index]}  {name.capitalize()}" + (" (X1)" if index == 3 else ""),
+    corridors = [
+        {p.owner[1]: p for p in source.primitives if p.kind == "upper"}
+        for source in scenes
+    ]
+    widths = {nid: max(group[nid].width for group in corridors) for nid in upper.order}
+    leaves = sorted(
+        (nid for nid in upper.order if not upper.nodes[nid]["children"]),
+        key=lambda nid: corridors[0][nid].points[-1][1],
+    )
+    centers, _ = corridor_centers(upper, leaves, widths, spacing=LAYOUT_FONT * 1.5)
+
+    for name, source, group in zip(names, scenes, corridors, strict=True):
+        # Map each original corridor center onto the shared scaffold. Interpolating
+        # between centers preserves gene track order and gaps at crossings.
+        anchors = sorted((p.points[-1][1], centers[nid]) for nid, p in group.items())
+        old, new = zip(*anchors)
+
+        source.primitives = [
+            p
+            for p in source.primitives
+            if p.id != "observed-ancestor-label:0"
+            and not (p.kind == "event" and p.text == "origin")
+        ]
+        gene = docs[name].trees["G" if name == "discordance" else "H"]
+        stem = next(
+            p for p in source.primitives if p.kind == "line" and p.owner[1] == gene.root
         )
-        text(canvas, x, 84, descriptions[index], 142)
-        text(
+        stem.points[0] = group[upper.root].points[0]
+        for arrow in (p for p in source.primitives if p.kind == "transfer"):
+            (recipient,) = (
+                p
+                for p in source.primitives
+                if p.kind == "line"
+                and p.owner == arrow.owner
+                and p.points[0] == arrow.points[-1]
+            )
+            # Place the transfer across species branches at one horizontal position.
+            entry = (arrow.points[0][0], arrow.points[-1][1])
+            arrow.points[-1] = recipient.points[0] = entry
+        for p in source.primitives:
+            p.points = [(x, rescale_y(y, old, new)) for x, y in p.points]
+            if p.kind == "upper":
+                p.width = widths[p.owner[1]]
+            elif p.kind == "text" and p.tree == upper.id:
+                nid = p.owner[1]
+                p.points = [(p.points[0][0], centers[nid] - widths[nid] / 2 - 8)]
+            elif p.kind == "text":
+                x, y = p.points[0]
+                p.points = [(x + 5, y)]
+                p.color = GENE_COLORS[0]
+            elif p.kind in {"line", "transfer"}:
+                p.width = 2.8 if p.color == X1_COLOR else 2.0
+        source.event_points = {
+            key: (x, rescale_y(y, old, new))
+            for key, (x, y) in source.event_points.items()
+        }
+        # Draw event symbols over every adjoining branch, including the donor arc.
+        source.primitives.sort(key=lambda p: p.kind in {"event", "text"})
+    return scenes
+
+
+def scenario_legend(canvas, scenes, y, scale):
+    # Build swatches from the actual panel primitives and use the same PDF renderer.
+    primitives = [p for source in scenes for p in source.primitives]
+    events = {p.text: p for p in primitives if p.kind == "event"}
+    species = next(p for p in primitives if p.kind == "upper")
+    lineage = next(
+        p for p in primitives if p.kind == "line" and p.color == GENE_COLORS[0]
+    )
+    arc = next(p for p in primitives if p.kind == "transfer")
+    block = next(p for p in primitives if p.kind == "line" and p.color == X1_COLOR)
+    node = next(p for p in primitives if p.kind == "event" and p.color == X1_COLOR)
+    center = [(14, 0)]
+    span = [(1, 0), (27, 0)]
+    transfer_span = [(14, -12), (14, 12)]
+    keys = [
+        ("Species branch", [replace(species, points=span, width=11)]),
+        ("Gene lineage", [replace(lineage, points=span)]),
+        ("Observed copy", [replace(events["leaf"], points=center)]),
+        ("Speciation", [replace(events["speciation"], points=center)]),
+        ("Duplication", [replace(events["duplication"], points=center)]),
+        (
+            "Transfer",
+            [
+                replace(arc, points=transfer_span),
+                replace(events["transfer"], points=transfer_span[:1]),
+            ],
+        ),
+        ("Loss", [replace(events["loss"], points=center)]),
+        (
+            "X1 block",
+            [replace(block, points=span), *(replace(node, points=[pt]) for pt in span)],
+        ),
+    ]
+    margin, icon_width, size = 16, 20, 8.5
+    widths = [icon_width + stringWidth(label, "Helvetica", size) for label, _ in keys]
+    gap = (canvas._pagesize[0] - 2 * margin - sum(widths)) / (len(keys) - 1)
+    x = margin
+    for (label, samples), width in zip(keys, widths, strict=True):
+        scene(
             canvas,
+            Scene(0, 0, samples),
             x,
-            116,
-            "Gene tree inside S",
+            y - 6,
+            icon_width,
+            12,
+            (0, scale),
+            marker_scale=MARKER_SCALE,
+            arc_bend=SCENARIO_ARC_BEND,
         )
-        scene(canvas, main_scenes[index], x, 125, 142, 120, main_layout)
-        text(canvas, x, 263, captions[index], 142)
-    text(
-        canvas,
-        16,
-        302,
-        "Red square: D. Blue circle: recorded speciation. Orange circle/arrow: T. Red cross: extinction (L). Green star: recorded origin.",
-    )
-    text(
-        canvas,
-        16,
-        313,
-        "Teal: gene branches. Purple: X1. X1 preserves G; other panels show recorded histories. Transfers start fresh recipient lineages.",
-    )
-    text(
-        canvas,
-        16,
-        324,
-        "All placements are schematic, including the ancestral extension; X1 does not infer ILS, coalescence times, or a G origin.",
-    )
-    text(
-        canvas,
-        16,
-        335,
-        "Fixed display fixtures; no fitting or event probabilities. Helvetica 8 pt. Geometry: nwkit draw reconciliation viewer.",
+        text(canvas, x + icon_width, y + 3, label, size=size)
+        x += width + gap
+
+
+def history_panels(canvas, scenes, titles, *, first_column=0, tallies=None):
+    panel_width, height = 153, 140
+    stem_left = min(p.points[0][0] for p in scenes[0].primitives if p.kind == "upper")
+    layout = panel_layout(scenes, panel_width, height, left=stem_left - 1)
+    for index, (source, title) in enumerate(
+        zip(scenes, titles, strict=True), start=first_column
+    ):
+        x = 16 + index * 166
+        text(canvas, x, 19, title, font="Helvetica-Bold", size=12)
+        if tallies is not None:
+            offset = stringWidth(title, "Helvetica-Bold", 12) + 4
+            text(canvas, x + offset, 19, tallies[title], size=10)
+        scene(
+            canvas,
+            source,
+            x,
+            28,
+            panel_width,
+            height,
+            layout,
+            marker_scale=MARKER_SCALE,
+            arc_bend=SCENARIO_ARC_BEND,
+        )
+    canvas.setStrokeColor(HexColor("#c4cfd6"))
+    canvas.setLineWidth(0.5)
+    canvas.line(16, 25, 668, 25)
+    scenario_legend(canvas, scenes, 187, layout[1])
+    return {"main_scale": layout[1], "main_left_scene_units": layout[0]}
+
+
+def four_scenarios(docs, out):
+    path = out / "four-scenarios-compact.pdf"
+    canvas = Canvas(str(path), pagesize=(684, 200), invariant=1)
+    canvas.setTitle("Four gene histories on the same species tree")
+    panels = {
+        "duplication": "Duplication (D)",
+        "transfer": "Transfer (T)",
+        "loss": "Loss (L)",
+        "discordance": "Discordance (X)",
+    }
+    layout = history_panels(
+        canvas, scenario_scenes(docs, list(panels)), panels.values()
     )
     finalize(canvas, path)
-    return {"main_scale": main_layout[1], "main_left_scene_units": main_layout[0]}
+    return layout
+
+
+def mark_minimum_losses(source, doc):
+    """Draw one loss per extinct side in the illustrated minimum-event history."""
+    sides = [
+        p
+        for p in source.primitives
+        if p.kind == "event" and p.text == "empty_observation"
+    ]
+    if not sides:
+        return
+    detection = doc.record["reconciliations"][0]["model"]["conditions"]["detection"]
+    if any(value != 1 for value in detection.values()):
+        raise ValueError(
+            "Counting extinct sides as required losses needs complete detection."
+        )
+    lines = {p.id: p for p in source.primitives if p.kind == "line"}
+    for end in sides:
+        end.text = "loss"
+        end.color, end.marker = EVENT_STYLE["loss"]
+        lines[f"{end.id}:stub"].color = GENE_COLORS[0]
+
+
+def event_tally(source, doc):
+    events = Counter(p.text for p in source.primitives if p.kind == "event")
+    counts = {
+        "D": events["duplication"],
+        "T": events["transfer"],
+        "L": events["loss"],
+        "X": sum(len(t["blocks"]) for t in doc.record["transformations"]),
+    }
+    terms = " + ".join(f"{n}{code}" for code, n in counts.items() if n)
+    total = sum(counts.values())
+    unit = "event" if total == 1 else "events"
+    return f"({terms} = {total} {unit})"
 
 
 def comparison(docs, out):
     path = out / "discordance-dl-dtl-dtlx-compact.pdf"
-    canvas = Canvas(str(path), pagesize=(640, 460), invariant=1)
+    canvas = Canvas(str(path), pagesize=(684, 200), invariant=1)
     canvas.setTitle("The same discordance under DL, DTL and DTLX")
-    text(
-        canvas,
-        16,
-        20,
-        "The same observed species and gene trees under DL, DTL and DTLX",
-    )
-    text(
-        canvas,
-        16,
-        36,
-        "Fixed illustrative histories: d=0.05, l=0.1; detection=1; crown origin. No refitting or model-selection claim.",
-    )
-    text(
-        canvas,
-        16,
-        52,
-        "DL: t=0, eta=0. DTL: t=0.08, eta=0. DTLX: t=0.08, eta=0.6. The X1 panel shows G with its exact topology.",
-    )
-    text(canvas, 125, 80, "Observed species tree S")
-    text(canvas, 335, 80, "Observed gene tree G")
-    scene(canvas, single(docs["discordance"], "S"), 125, 90, 160, 75)
-    scene(canvas, single(docs["discordance"], "G"), 335, 90, 160, 75)
-    captions = [
-        "One duplication.\nThree extinct sides (E): A, B, C.\nHistories are integrated in E; no exact loss count or time is reported.",
-        "One transfer A -> C.\nOne extinct side, integrated in E.\nNo exact loss count or time is reported.",
-        "D=T=L=0; one X1 block.\nG=((a,c),b) inside S.\nX1 leaves the cause unspecified.",
+    panels = {"DL": "comparison-dl", "DTL": "comparison-dtl", "DTLX": "discordance"}
+    scenes = scenario_scenes(docs, list(panels.values()))
+    tallies = {}
+    for (title, name), source in zip(panels.items(), scenes, strict=True):
+        mark_minimum_losses(source, docs[name])
+        tallies[title] = event_tally(source, docs[name])
+    layout = history_panels(canvas, scenes, panels, first_column=1, tallies=tallies)
+
+    # The two model-independent inputs use the same branch and tip styles as the histories.
+    primitives = scenes[0].primitives
+    species = next(p for p in primitives if p.kind == "upper")
+    gene = next(p for p in primitives if p.kind == "line" and p.color == GENE_COLORS[0])
+    tip = next(p for p in primitives if p.kind == "event" and p.text == "leaf")
+    species_label = next(p for p in primitives if p.kind == "text" and p.tree == "S")
+    gene_label = next(p for p in primitives if p.kind == "text" and p.tree == gene.tree)
+    doc = docs["discordance"]
+    inputs = [
+        (
+            "Observed species tree (S)",
+            reference_tree(doc, "S", replace(species, width=11), species_label),
+        ),
+        ("Observed gene tree (G)", reference_tree(doc, "G", gene, gene_label, tip)),
     ]
-    names = ["comparison-dl", "comparison-dtl", "discordance"]
-    main_scenes = [
-        observed_topology_scene(docs[name], width=380, font_size=LAYOUT_FONT)
-        if name == "discordance"
-        else recorded(docs[name])
-        for name in names
-    ]
-    main_layout = panel_layout(main_scenes, 190, 145)
-    for index, name in enumerate(names):
-        x = 16 + index * 208
-        text(canvas, x, 180, ["DL", "DTL", "DTLX"][index])
-        text(
-            canvas,
-            x,
-            196,
-            "Gene tree inside S",
-        )
-        scene(canvas, main_scenes[index], x, 210, 190, 145, main_layout)
-        text(canvas, x, 371, captions[index], 190)
-    text(
-        canvas,
-        16,
-        426,
-        "Red square: D. Blue circle: recorded speciation. Orange donor/arrow: T. Gray diamond: integrated E. Green star: recorded origin.",
+    ref_layout = panel_layout(
+        [tree for _, tree in inputs], 145, 54, left=layout["main_left_scene_units"]
     )
-    text(
-        canvas,
-        16,
-        439,
-        "One gene tree per model panel. Purple: X1. X-replaced source events remain in the JSON/HTML details.",
-    )
-    text(
-        canvas,
-        16,
-        452,
-        "Fixed display fixtures; no posterior support or full-history MAP claim. Helvetica 8 pt. Geometry: nwkit draw.",
-    )
+    for (title, tree), top in zip(inputs, (19, 101), strict=True):
+        text(canvas, 16, top, title, font="Helvetica-Bold", size=10)
+        scene(canvas, tree, 16, top + 6, 145, 54, ref_layout, marker_scale=MARKER_SCALE)
     finalize(canvas, path)
-    return {"main_scale": main_layout[1], "main_left_scene_units": main_layout[0]}
+    return layout
 
 
 def main():

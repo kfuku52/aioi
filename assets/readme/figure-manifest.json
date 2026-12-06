@@ -10,10 +10,10 @@
     "transfer.json": "599d2df9d9bd88fc238368adfe7f33f5d04c39c91e060c683f13d92c23318a1e"
   },
   "outputs": {
-    "discordance-dl-dtl-dtlx-compact.pdf": "c2f3489f86092805e2f38e3b4232de1826a6499842a0ce48ed69ac1a82577bea",
-    "discordance-dl-dtl-dtlx-compact.png": "e3f58caba9867eef25b58917fd6ae56f708c7468a38abfbc6cae2024f9a7f2f0",
-    "four-scenarios-compact.pdf": "b665f482596465e8de8cc4e0ab0b65875e84a1221f1a0ec64fa0ecf3b964cd68",
-    "four-scenarios-compact.png": "43292aa7c495524bca015f4e08667e6cbeaeb7522dfc59cb1f8b2ce16400eeaf"
+    "discordance-dl-dtl-dtlx-compact.pdf": "9b97bbdad1144aab388da4e49416e1a0b0df94d815fb7f7e97bebf0473e453d5",
+    "discordance-dl-dtl-dtlx-compact.png": "cb00457b4d3b9eee813db0820c665dd1621884f2e4f21a51ac0adc37c41bb19b",
+    "four-scenarios-compact.pdf": "f401f03604e8e5203f484205d9b2d782d3a5c43ef90bd9ddb809742217803cab",
+    "four-scenarios-compact.png": "9ffd99418f68258bdf334090b00cfb5121b83ae8a659fd61ff95ab2b10e6f1b3"
   },
   "scientific_documents_unchanged": true,
   "gene_colors": {
@@ -48,12 +48,12 @@
   },
   "main_panel_layouts": {
     "four-scenarios": {
-      "main_scale": 0.4218345864661654,
-      "main_left_scene_units": -11.0
+      "main_scale": 0.498220640569395,
+      "main_left_scene_units": 29.0
     },
     "dl-dtl-dtlx": {
-      "main_scale": 0.5215827338129496,
-      "main_left_scene_units": -11.0
+      "main_scale": 0.498220640569395,
+      "main_left_scene_units": 29.0
     }
   }
 }

@@ -57,12 +57,12 @@ schematic ancestral spacing. [Sources and regeneration](assets/readme/README.md)
 Duplication, transfer, loss and topological discordance
 ([PDF](assets/readme/four-scenarios-compact.pdf)):
 
-![Duplication, transfer, loss and observed X1 gene-tree topology inside the species tree](assets/readme/four-scenarios-compact.png)
+![Four histories on the same species tree. A duplication produces a1 and a2 in A. A transfers a copy to C. B loses its copy. In X1, genes a and c are sisters while species A and B are sisters.](assets/readme/four-scenarios-compact.png)
 
-The same observed species and gene trees explained by DL, DTL and DTLX
+Minimum event counts for the same observed species and gene trees under DL, DTL and DTLX
 ([PDF](assets/readme/discordance-dl-dtl-dtlx-compact.pdf)):
 
-![The same observed S and G under DL, DTL and DTLX, with G embedded schematically for X1](assets/readme/discordance-dl-dtl-dtlx-compact.png)
+![Species A and B are sisters, while genes a and c are sisters. DL shows one duplication and three losses (four events). DTL shows a transfer from A to C and one loss (two events). DTLX shows one X1 block (one event).](assets/readme/discordance-dl-dtl-dtlx-compact.png)
 
 Build with a C++20 compiler and CMake >=3.20:
 

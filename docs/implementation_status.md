@@ -3833,6 +3833,17 @@ untracked assets remain untouched. Linux/remote CI is separate from local checks
 [manifest](validation/main-delivery-20261017.json),
 [all five methods](five_method_comparison.md).
 
+## READMEの4シナリオ図とモデル比較図（2026-12-05）
+
+4パネルで種系統樹の形と枝幅が一致し、遺伝子系統が幹の左端から始まることを座標で検証した。
+元データのイベント・末端の数、AからCへの転移、X1でaとcが姉妹になることも確認した。
+PDF上で転移の曲線矢印の両端のx座標が一致し、Cの新しいコピーが矢印の先から続くことを確認した。
+DL・DTL・DTLXの比較図では、消滅側枝（E）に必要な損失を4シナリオ図と同じ赤い×で示した。
+PDFで×はDLのA・B・Cに各1個、DTLのCに1個、DTLXに0個。両図の凡例およびXパネルの樹形は画素単位で一致した。
+見出しのD/T/L/X合計を元の履歴と照合した。完全検出の条件でDLは最低4回、DTLは最低2回を要し、DTLXの例はX1ブロック1回である。
+両図とも独立に2回生成したPNG・PDFのSHA-256は一致した。各1ページのPDFを幅900 pxで目視確認した。
+図版のみの変更のため、ネイティブ試験と五手法ベンチマークは対象外。[図版と生成手順](../assets/readme/README.md)。
+
 ## README reconciliation illustrations (2026-10-16)
 
 Documentation only: README now displays the four event scenarios and the
