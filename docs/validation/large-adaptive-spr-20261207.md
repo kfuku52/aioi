@@ -38,6 +38,26 @@ first window ranged from 8.52 to 13.55 seconds on the shared host. The speed
 ratios apply to these sequence-only windows. Peak process RSS was
 1,337–1,339 MiB for DNA and 1,558–1,560 MiB for protein across the listed arms.
 
+## Fixed-evaluation CLI checks
+
+The CLI pairs used the same Simulation B inputs, fixed R4 model parameters,
+a fixed root and unrestricted SPR with branch optimization. They returned at
+the same evaluation cap, with identical search counts, trace, rooted output
+tree with branches, model and scores. The independent final reconciliation
+likelihood difference reported by each command was zero.
+
+| Model | Evaluation cap | Topology candidates | Base wall s | Parallel wall s | Base peak MiB | Parallel peak MiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GTR+R4 | 550,000 | 61,198 | 176.91 | 153.56 | 1,427.58 | 1,428.39 |
+| LG+R4 | 550,000 | 47,849 | 186.49 | 135.35 | 1,651.30 | 1,651.21 |
+| LG+R4 | 800,000 | 297,849 | 623.18 | 387.62 | 1,651.04 | 1,651.20 |
+
+Job 134649229 supplied the 550,000-evaluation pairs and job 134648983 task 2
+the 800,000-evaluation LG pair. Each row is one sequential pair on the same
+eight physical cores. The 360,000-evaluation control reached the cap during
+initial branch optimization and scored zero topology candidates.
+It is excluded from the speed comparisons.
+
 ## Adaptive search and auto-X trials
 
 At 930 seconds from progress initialization, the latest sampled committed
@@ -60,6 +80,16 @@ fitting in the latter appeared after the 50% trial had already left the
 boundary. These runs used different nodes. They motivate preserving the
 boundary fitting phase while testing time reservations. The new wall split
 and early NNI acceptance are experimental.
+
+The follow-up prototype profiles eta on the boundary tree immediately after a
+75% wall handoff. In a Mac test of Simulation A protein DTLX with a 100-second
+search ceiling, the prototype performed 13 profile evaluations and returned
+eta 0.05417 with the same RF of 66 as the control. The final native objective
+rose by 630.32 log units. Whole-process wall times were 106.66 s and 140.27 s
+for the control and prototype, including finalization. The prototype passed
+independent final verification. Shirokane job 134649734 tests this separately
+on B DNA and C protein. The earlier attempt stopped at build setup because its
+source archive excluded the unit-test file.
 
 The registered six-hour comparison (134649359) pairs `7be4818f` and
 `c218012` within each of four allocations. The prespecified panels are B DNA
