@@ -620,7 +620,9 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
     };
     bool unrestricted_round=false,scanned_unrestricted=false;
     unsigned small_full_rounds=0;
-    // Open the full neighborhood after warmup or two small local gains.
+    // A large unrestricted neighborhood can cost hundreds of local rounds.
+    // Let improving local rounds finish before expanding on small gains.
+    const bool large_adaptive_spr=adaptive && seq.compressed_patterns().taxa.size()>=4096;
     unsigned small_local_rounds=0,rounds_since_fit=0;
     auto refit_after_move=[&]() {
         if(!adaptive) return (!parameters_active||fit())&&all_branches(4);
@@ -645,7 +647,8 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         if(adaptive&&parameters_active&&!unrestricted_round) {
             const double gain=result.score.objective-starting_score;
             small_local_rounds=gain<1.?small_local_rounds+1:0;
-            unrestricted_round=result.completed_rounds==6||small_local_rounds>=2;
+            unrestricted_round=small_local_rounds>=2 ||
+                               (!large_adaptive_spr && result.completed_rounds==6);
             if(unrestricted_round) {small_local_rounds=0;trace("spr-broaden");}
         } else {unrestricted_round=false;small_local_rounds=0;}
         if(options.automatic_round_allowance) {
