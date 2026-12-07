@@ -1,3 +1,26 @@
+## December 7 — Adaptive SPR and ordered pruning
+
+The adopted macOS arm64 Release binary completed 560 fresh JC fits on the
+standing 112-input, 20-family suite. Each fit used one worker and a common
+60-second ceiling. Consumed time and evaluation counts varied. Reused,
+partial, timed-out, failed and missing counts were zero. Tree hashes,
+objectives, eta, RF and quartet metrics matched all 560 published
+0.1.50-dev records.
+
+| Method | Version | Successful / planned | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.1796 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.1871 | 11.31 |
+| aioi DL | 0.1.50-dev | 112/112 | 0.1336 | 0.2588 | 7.22 |
+| aioi DTL | 0.1.50-dev | 112/112 | 0.1046 | 0.2423 | 7.48 |
+| aioi DTLX | 0.1.50-dev | 112/112 | 0.0866 | 0.6039 | 9.33 |
+
+The aioi executable SHA-256 is `5ea51e1befa3b58adb00b3a183ac12d0da2d9386fef836913bb69f11d3f71190`.
+The standing suite exercises general inference. [Large R4 search and
+sequence measurements](validation/large-adaptive-spr-20261207.md) and
+[zero-transfer measurements](validation/zero-transfer-spr-20261207.md)
+come from separate Shirokane jobs.
+
 ## December 7 — Zero-transfer SPR validation
 
 The 0.1.50-dev trial executable completed 560 fresh JC fits on 112 inputs from

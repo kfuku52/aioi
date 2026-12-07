@@ -65,3 +65,21 @@ and wall-budget trials. Its macOS Release build passed 101 CTests with
 reference tests enabled. The standing comparison recorded 560 fresh JC
 fits, with identical trees, RF and quartet metrics, objectives and eta
 relative to the published 0.1.50-dev runs.
+
+## Separate zero-transfer join pass
+
+The normalized zero-transfer join computes the duplication product at each
+species node and adds speciation at the existing binary forks. It skips the
+transfer term and retains the same residual check. On Shirokane job 134648930,
+three new pairs at cursor offset 100,000 and radius zero matched all ordered
+scores and reduced median wall from 2.82 s to 2.59 s on top of the earlier
+change. Median peak RSS was 84.81 MiB and 84.61 MiB, respectively. The valid
+positive-transfer control used D = 0.19, T = 0.01 and L = 0.23. Its three
+pairs matched all scores, with median wall 18.77 s and 18.73 s.
+
+In job 134648543 task 3 the experimental parallel scorer used ordinary
+evaluation for 474 of 8,192 zero-transfer placements at offset 100,000.
+Every likelihood was finite when the ordinary value was finite. The
+largest absolute difference was 1.10e-11. Median wall was 3.84 s in the
+ordinary comparison and 0.82 s with four workers, with median peak RSS
+84.79 MiB and 219.09 MiB. A complete CLI search is a separate check.

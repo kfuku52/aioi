@@ -1,3 +1,19 @@
+## December 7 — Large adaptive SPR and parallel candidate pruning
+
+Adaptive radius-four SPR on trees with at least 4,096 gene tips expands on
+small gains or a stall. The B DNA DTL interim comparison found a 252.11-log-unit
+advantage for the new schedule by 930 seconds. The reciprocal short trials
+and six-hour trials are registered on Shirokane. The separate early NNI and X
+wall allocation trials are experimental.
+
+Eligible x86-64 GTR+R4 and LG+R4 SPR frontiers use up to four site workers.
+All candidate score streams matched in the six repeated 10,000-tip tests.
+The additional zero-transfer join loop matched the ordered likelihoods with
+both zero and positive transfer in paired Shirokane runs. The adopted
+macOS Release build passed 101 CTests and reproduced the scientific outputs
+of all 560 fresh standing fits. [Search and sequence evidence](validation/large-adaptive-spr-20261207.md)
+· [Reconciliation evidence](validation/zero-transfer-spr-20261207.md)
+
 ## December 7 — Zero-transfer reconciliation in SPR
 
 The triangular solve now checks its residual during species postorder.
