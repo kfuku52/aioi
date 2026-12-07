@@ -50,10 +50,11 @@ likelihood difference reported by each command was zero.
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | GTR+R4 | 550,000 | 61,198 | 176.91 | 153.56 | 1,427.58 | 1,428.39 |
 | LG+R4 | 550,000 | 47,849 | 186.49 | 135.35 | 1,651.30 | 1,651.21 |
+| GTR+R4 | 800,000 | 311,198 | 774.29 | 595.59 | 1,428.40 | 1,427.76 |
 | LG+R4 | 800,000 | 297,849 | 623.18 | 387.62 | 1,651.04 | 1,651.20 |
 
-Job 134649229 supplied the 550,000-evaluation pairs and job 134648983 task 2
-the 800,000-evaluation LG pair. Each row is one sequential pair on the same
+Job 134649229 supplied the 550,000-evaluation pairs and job 134648983
+the 800,000-evaluation pairs. Each row is one sequential pair on the same
 eight physical cores. The 360,000-evaluation control reached the cap during
 initial branch optimization and scored zero topology candidates.
 It is excluded from the speed comparisons.
@@ -66,10 +67,23 @@ adaptive prototype. The version with mandatory expansion was at
 −2,815,033.128224 in round seven. These interim samples came from separate
 EPYC 9654 nodes in jobs 134648001 and 134648039. The latter returned a
 verified tree at the 1,260-second cap with objective −2,815,001.113964.
-The reciprocal-arm comparison in job 134648039 also uses the same
-allocation for each pair. These clocks measure search time and the short
-runs use a cap. Common IQ-TREE sequence refits, DTL rescoring and RF for the
-short trials follow in collector 134648766.
+Job 134648039 completed all four reciprocal pairs. Each pair shared one
+eight-core allocation and both arms reached the 1,260-second search cap
+with a verified tree. The baseline entered unrestricted SPR in round seven
+in each case. The adaptive trial remained in the local neighborhood and
+completed more rounds in every case.
+
+| Simulation | Model | Objective gain | Unrooted RF to truth, base → trial | Rounds, base → trial | Peak process MiB, base → trial |
+| --- | --- | ---: | ---: | ---: | ---: |
+| B DNA | DTL | 446.96 | 20 → 2 | 7 → 10 | 2,021.42 → 2,029.35 |
+| A protein | DTLX | 5.12 | 32 → 36 | 7 → 9 | 2,550.53 → 2,553.41 |
+| C DNA | DTL | 545.62 | 34 → 12 | 7 → 10 | 2,054.48 → 2,044.04 |
+| C protein | DTLX | 164.87 | 34 → 28 | 7 → 8 | 2,727.72 → 2,553.84 |
+
+The reported round count includes the round in progress at the cap. Both
+DTLX panels remained in the eta-zero stage in both arms. RF uses the
+generating tree and all checked tips. Common IQ-TREE sequence refits and
+fixed DTL scoring are queued in collector 134648766.
 
 Experimental early NNI acceptance (134648001) and 50% and 75% wall shares
 for the eta-zero boundary (134648000) are separate trial builds. In C LG+R4
