@@ -679,14 +679,26 @@ struct UndatedDtl::Impl {
             if(!solver) {prepare_dense_system();TimingScope factorization_timing(TimingPhase::dtl_hidden_factorization);solver=std::make_unique<Lu>(std::move(dense_system),!optimized);}
             ++statistics.dense;timing_count(TimingCounter::dtl_dense_solves);return solver->solve(std::move(source));
         }
-        ++statistics.triangular;timing_count(TimingCounter::dtl_triangular_solves);auto result=source;
-        for(auto i:order) {
-            const auto& children=species.nodes[i].children;
-            if(!children.empty()) result[i]+=left[i]*result[children[0]]+right[i]*result[children[1]];
-            result[i]/=diagonal[i];
-        }
+        ++statistics.triangular;
+        timing_count(TimingCounter::dtl_triangular_solves);
+        std::vector<double> result(n);
         double solve_residual=0,norm=0;
-        for(auto i:order) {double value=diagonal[i]*result[i];const auto& c=species.nodes[i].children;if(!c.empty()) value-=left[i]*result[c[0]]+right[i]*result[c[1]];solve_residual=std::max(solve_residual,std::abs(value-source[i]));norm=std::max(norm,std::abs(source[i]));}
+        for(auto i:order) {
+            // Both children already have their final values in postorder,
+            // so the solve and its residual can share the same traversal.
+            double children=0;
+            const bool fork=context->left_child[i]!=n;
+            if(fork)
+                children=left[i]*result[context->left_child[i]]+
+                         right[i]*result[context->right_child[i]];
+            double numerator=source[i];
+            if(fork) numerator+=children;
+            result[i]=numerator/diagonal[i];
+            double residual=diagonal[i]*result[i];
+            if(fork) residual-=children;
+            solve_residual=std::max(solve_residual,std::abs(residual-source[i]));
+            norm=std::max(norm,std::abs(source[i]));
+        }
         if(solve_residual>1e-10*std::max(norm,1e-100)) throw Error(ExitCode::numerical,"Triangular reconciliation solve residual exceeds tolerance");
         return result;
     }
@@ -2343,24 +2355,31 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
                             operands[operand_count++]=f[grandchild]->token;
                     }
                 }
-                const unsigned internal=static_cast<unsigned>(!tree.nodes[l].leaf())+static_cast<unsigned>(!tree.nodes[r].leaf());
-                // A binary node has the base term and at most two terms per
-                // internal child. Retain all five owners across cache eviction.
-                std::array<Impl::Value,5> owners;
-                std::array<std::pair<double,const Inside*>,5> terms;
-                std::size_t term_count=0;
-                auto term=[&](double weight,Impl::Value value) {
-                    terms[term_count]={weight,&value->inside};owners[term_count++]=std::move(value);
-                };
-                term(internal?1-eta:1,b(f[l],f[r]));
-                if(eta>0) for(unsigned side=0;side<2;++side) {
-                    const auto child=node.children[side],c=node.children[1-side];
-                    if(tree.nodes[child].leaf()) continue;
-                    const auto a=tree.nodes[child].children[0],d=tree.nodes[child].children[1];
-                    term(eta/(2*(1+static_cast<unsigned>(!tree.nodes[d].leaf()))),b(b(f[a],f[c]),f[d]));
-                    term(eta/(2*(1+static_cast<unsigned>(!tree.nodes[a].leaf()))),b(b(f[d],f[c]),f[a]));
+                if(eta==0 && impl_->triangular) {
+                    // The normalized ordinary join is the sole term with
+                    // weight one. Reuse it without a second dense row copy
+                    // and normalization. Zero-mass rows are already zeroed.
+                    f[id]=b(f[l],f[r]);
+                } else {
+                    const unsigned internal=static_cast<unsigned>(!tree.nodes[l].leaf())+static_cast<unsigned>(!tree.nodes[r].leaf());
+                    // A binary node has the base term and at most two terms per
+                    // internal child. Retain all five owners across cache eviction.
+                    std::array<Impl::Value,5> owners;
+                    std::array<std::pair<double,const Inside*>,5> terms;
+                    std::size_t term_count=0;
+                    auto term=[&](double weight,Impl::Value value) {
+                        terms[term_count]={weight,&value->inside};owners[term_count++]=std::move(value);
+                    };
+                    term(internal?1-eta:1,b(f[l],f[r]));
+                    if(eta>0) for(unsigned side=0;side<2;++side) {
+                        const auto child=node.children[side],c=node.children[1-side];
+                        if(tree.nodes[child].leaf()) continue;
+                        const auto a=tree.nodes[child].children[0],d=tree.nodes[child].children[1];
+                        term(eta/(2*(1+static_cast<unsigned>(!tree.nodes[d].leaf()))),b(b(f[a],f[c]),f[d]));
+                        term(eta/(2*(1+static_cast<unsigned>(!tree.nodes[a].leaf()))),b(b(f[d],f[c]),f[a]));
+                    }
+                    f[id]=std::make_shared<Impl::CachedInside>(Impl::CachedInside{add_term_views(std::span(terms).first(term_count)),impl_->next_token++});
                 }
-                f[id]=std::make_shared<Impl::CachedInside>(Impl::CachedInside{add_term_views(std::span(terms).first(term_count)),impl_->next_token++});
                 // With no virtual joins, this parent was the final consumer of
                 // both memo slots. The LRU keeps its own owners under its budget.
                 if(release_children) {f[l].reset();f[r].reset();}
