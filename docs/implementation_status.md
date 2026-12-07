@@ -1,3 +1,13 @@
+## December 7 — Zero-transfer reconciliation in SPR
+
+The triangular solve now checks its residual during species postorder.
+The optimized eta-zero, transfer-zero inside recurrence retains the same
+normalized join row directly. Nine paired 8,192-placement unrestricted SPR
+replays on Shirokane and a radius-four pair had identical ordered scores.
+Median paired wall time fell by 25.75% in the unrestricted replays. The
+combined macOS Release build passed 101 CTests and reproduced the science
+in all 560 fresh standing fits. [Timing and numerical scope](validation/zero-transfer-spr-20261207.md)
+
 ## December 6 — 0.1.50-dev delivery
 
 The release integrates the compact LG+R4 NNI recheck, on-demand radius-four LG+R4 SPR storage, and parallel evaluation of positive-eta DTLX diagnostic points after an eta-zero fit. The native large-tree comparisons retain their original 0.1.49-dev timing version. The 0.1.50-dev executable passed 87 macOS native CTests, 111 macOS reference-enabled CTests, installed version verification, and 83 Linux arm64 ASan, UBSan and leak-detection CTests. All 21 preserved specification hashes matched. The 560 fresh standing fits reproduced the published 0.1.49-dev scientific results. [Delivery evidence](validation/large-lg-defaults-delivery-050-20261206.json) · [Large-tree measurements](validation/large-lg-defaults-20261206.md)

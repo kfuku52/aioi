@@ -1,3 +1,24 @@
+## December 7 — Zero-transfer SPR validation
+
+The 0.1.50-dev trial executable completed 560 fresh JC fits on 112 inputs from
+20 families. The combined build includes the separate large-tree search
+trials. One worker, a 60-second common wall ceiling and the standing trial
+limits applied. Reused, partial, timed-out, failed and missing counts were
+zero. Tree hashes, RF and quartet metrics, objectives and eta matched all
+560 published 0.1.50-dev records.
+
+| Method | Version | Successful / planned | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.1829 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.1868 | 11.31 |
+| aioi DL | 0.1.50-dev | 112/112 | 0.1336 | 0.2619 | 7.18 |
+| aioi DTL | 0.1.50-dev | 112/112 | 0.1046 | 0.2444 | 7.39 |
+| aioi DTLX | 0.1.50-dev | 112/112 | 0.0866 | 0.6097 | 9.37 |
+
+The December 7 macOS timing window included other local verification work.
+The earlier December 6 timings are preserved with their own conditions.
+[Matched Shirokane SPR measurements](validation/zero-transfer-spr-20261207.md)
+
 ## December 6 — 0.1.50-dev delivery
 
 The final macOS arm64 Release executable completed all 560 fresh JC fits on the standing 112-input, 20-family suite. Each fit had one worker and a common 60-second wall ceiling. Consumed time and evaluation counts varied. Trees, RF and quartet metrics, objectives and eta estimates matched the published 0.1.49-dev panel. The independent audit verified 560 output inventories, commands and process peaks, 336 native search contracts and 1,120 RF values. Missing, unavailable, failed, partial, timed-out and reused counts were zero.

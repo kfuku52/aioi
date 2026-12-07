@@ -1,0 +1,67 @@
+# Zero-transfer reconciliation during SPR
+
+The triangular solve overwrites each output row in species postorder. The
+residual check uses the saved right-hand side and the same two child terms as
+the solve. This removes the second traversal while retaining the residual
+tolerance. The cached inside recurrence at transfer zero and eta zero now
+uses the normalized join row directly. The unit-weight X1 mixture has
+exactly that row. Positive eta retains the mixture traversal.
+
+## Fixed work
+
+The input is the registered synthetic Simulation B from the December
+10,000-copy suite. It has 1,000 species. The signed starting tree and mapping
+were used with the fitted rates from the frozen GTR+R4/DTL search
+(D = 0.8372800868004222, T = 0, L = 0.022207158338049683).
+The benchmark evaluates reconciliation alone over ordered SPR placements.
+It includes startup, cursor advancement and writing the score stream. It
+does not time substitution likelihood or a complete tree search.
+
+Shirokane job 134648180 used GCC 13.2 Release on one allocation of eight
+distinct physical EPYC 9654 cores on node-e0a17. Ordinary evaluation uses one
+worker for this replay. Each arm scored 8,192 placements at each offset,
+with three repetitions and alternating arm order. All nine ordered streams
+matched byte for byte between builds. Both runs at radius four also matched.
+
+| SPR radius | Cursor offset | Pairs | Baseline median s | New median s | Baseline median peak RSS MiB | New median peak RSS MiB |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 0 | 3 | 3.76 | 2.81 | 85.05 | 84.45 |
+| 0 | 100,000 | 3 | 3.70 | 2.74 | 84.84 | 85.68 |
+| 0 | 1,000,000 | 3 | 4.01 | 3.05 | 84.75 | 84.62 |
+| 4 | 0 | 1 | 2.18 | 1.63 | 85.53 | 85.13 |
+
+The median paired elapsed reduction across the nine radius-zero runs was
+25.75%. The peak RSS change varied by run. The planned positive-transfer
+control used a non-subcritical rate combination and was rejected before
+scoring in all three arms.
+
+On Apple M2 Max, the same comparison at cursor offset 10,000,000 returned
+identical scores in three pairs. Median wall time was 7.27 s and 6.14 s,
+respectively. The median peak RSS values were 87.73 and 83.02 MiB. The
+machines and offsets differ between the two experiments.
+
+## Parallel prototype
+
+A separate zero-transfer prototype used shared inside rows and propagated
+the transpose of the triangular solver to the regraft. On Shirokane, the
+1/4/8-worker arms matched their ordered outputs at each offset. The raw
+prototype missed 472, 474 and 642 finite placements in the three unrestricted
+windows. Its dot-product guard identifies very small or unrepresentable
+mass. On Mac, rescoring those placements with the ordinary evaluator
+restored all finite values in the first window. The largest absolute error
+among its 8,192 values was 1.10e-11 log units. Full search ranking and
+endpoints still require validation for the prototype.
+
+## Reproduction and regression scope
+
+The signed input manifest, runner, executable hashes, score streams and
+timings are in the local study `aioi-adaptive-10k-20261207.Wl8Wlo7D`.
+`score-node.sh` builds the comparison from `7be4818f` and
+`014477b1`'s reconciliation delta. `score-node.py` records the complete
+commands. The independent Mac probe is `score.cpp`.
+
+The combined 0.1.50-dev validation build includes the separate adaptive SPR
+and wall-budget trials. Its macOS Release build passed 101 CTests with
+reference tests enabled. The standing comparison recorded 560 fresh JC
+fits, with identical trees, RF and quartet metrics, objectives and eta
+relative to the published 0.1.50-dev runs.
