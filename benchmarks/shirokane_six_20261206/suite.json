@@ -1,0 +1,779 @@
+{
+  "schema": 1,
+  "title": "SHIROKANE two-to-three-hour six-model comparison",
+  "date_jst": "2026-12-06",
+  "panels": [
+    {
+      "id": "dtl-ils-500-aa",
+      "datatype": "aa",
+      "tips": 562,
+      "species": 250,
+      "observed_species": 196,
+      "sites": 256,
+      "initial_rf": 210,
+      "truth": true,
+      "files": {
+        "alignment.fa": "16a992d784737cc7e4a1f63c2bd699c4b9df047fd7634a82a1c7492af7a66a5e",
+        "locus.nwk": "982fe5c6a0fd4db67ee5980420fb393e2d60e84cde29390ba5f8ba4892d0df4d",
+        "mapping.tsv": "91a9501fca94d3b21db064c6c58f89f912ebf93af60dd9e77db7a2603e0ed524",
+        "species.nwk": "31ebc6bb82b416602d71b65342e4162112ee58df006ca22efbad83a252a7df2b",
+        "start.nwk": "c731938407e0887e8483487a7a464d37acc4023b0c4f03936b8e990b1c24e439",
+        "truth.nwk": "fd5bba055640502f4a6caa49814732e767326ccd869484e78de9453830d13380"
+      },
+      "provenance": {
+        "kind": "synthetic",
+        "regime": "dtl-ils",
+        "target": 500,
+        "seed": 2026150607,
+        "attempt": 1,
+        "rejected_sizes": [
+          {
+            "tips": 961,
+            "represented_species": 237
+          }
+        ],
+        "rates": {
+          "dupl_rate": 1.1,
+          "loss_rate": 0.28,
+          "hgt_rate": 0.36
+        },
+        "locus_coalescent": "Kingman on the extant DTL locus tree, population size 0.035",
+        "scaled_mean_root_to_tip": 0.4
+      }
+    },
+    {
+      "id": "dtl-250-dna",
+      "datatype": "dna",
+      "tips": 253,
+      "species": 125,
+      "observed_species": 78,
+      "sites": 768,
+      "initial_rf": 58,
+      "truth": true,
+      "files": {
+        "alignment.fa": "adda7ff59d084d30825f85e69bc121266bf3f9b0fab09000f20ea30b9d5aec16",
+        "locus.nwk": "91dc512ff87010daa39bc1ac03dbe4f7329b601af137c87e8b551b37c3df1ee3",
+        "mapping.tsv": "fb9763693347480f01e3161d93093bb2450d0a6b3fe73120e42dc9ab985f24aa",
+        "species.nwk": "df754646615f4b7138103f0eb24eca282fcdf6b75fdce39cf4ca378562ff8f2f",
+        "start.nwk": "5251c65829d9f853ee1383490eaf0b4ca353bcbea4fca2a812d5a2939fea8d16",
+        "truth.nwk": "a3de7cadb2ebc62d71e11e5cf02e2f4cf68f785df3c3c418638fd335e7043e4e"
+      },
+      "provenance": {
+        "kind": "synthetic",
+        "regime": "dtl",
+        "target": 250,
+        "seed": 2026120607,
+        "attempt": 3,
+        "rejected_sizes": [
+          {
+            "tips": 392,
+            "represented_species": 117
+          },
+          {
+            "tips": 404,
+            "represented_species": 119
+          },
+          {
+            "tips": 444,
+            "represented_species": 118
+          }
+        ],
+        "rates": {
+          "dupl_rate": 1.1,
+          "loss_rate": 0.28,
+          "hgt_rate": 0.36
+        },
+        "locus_coalescent": null,
+        "scaled_mean_root_to_tip": 0.4
+      }
+    },
+    {
+      "id": "dtl-500-dna",
+      "datatype": "dna",
+      "tips": 541,
+      "species": 250,
+      "observed_species": 227,
+      "sites": 768,
+      "initial_rf": 122,
+      "truth": true,
+      "files": {
+        "alignment.fa": "208537d945a6f569f5464c36f6cc23db3a63218f001176dd498c9239671ed251",
+        "locus.nwk": "714dac9dae7047a26d8fa7c13e400fbb4b4820fafdcc1ee6281fd5be3e636e7f",
+        "mapping.tsv": "015ab914cbefdceb57c2d4b95e5811c795edbb263130b68df57ffab2f76fc753",
+        "species.nwk": "60cc63a2a9e91d43184b77978b03665522f145cce0e5e767e3343e900f6ff79c",
+        "start.nwk": "164ab9ab175fd76043cd65b016f40fa605795dbecc900a9a87cb8d3b1d904a46",
+        "truth.nwk": "69a2b804441d6d7d154b6f760f22f20f3053dc2ed8f60c0778772d10391a587b"
+      },
+      "provenance": {
+        "kind": "synthetic",
+        "regime": "dtl",
+        "target": 500,
+        "seed": 2026140607,
+        "attempt": 6,
+        "rejected_sizes": [
+          {
+            "tips": 616,
+            "represented_species": 212
+          },
+          {
+            "tips": 0,
+            "represented_species": 0
+          },
+          {
+            "tips": 582,
+            "represented_species": 221
+          },
+          {
+            "tips": 818,
+            "represented_species": 230
+          },
+          {
+            "tips": 1026,
+            "represented_species": 233
+          },
+          {
+            "tips": 908,
+            "represented_species": 230
+          }
+        ],
+        "rates": {
+          "dupl_rate": 1.1,
+          "loss_rate": 0.28,
+          "hgt_rate": 0.36
+        },
+        "locus_coalescent": null,
+        "scaled_mean_root_to_tip": 0.4
+      }
+    },
+    {
+      "id": "og0000041-aa",
+      "datatype": "aa",
+      "tips": 505,
+      "species": 24,
+      "observed_species": 2,
+      "sites": 502,
+      "initial_rf": null,
+      "truth": false,
+      "files": {
+        "alignment.fa": "15ad4834db7f3d24582edd31153f736da9d43f8988e143c3f6578ae5c9f9fdd8",
+        "mapping.tsv": "bdf95cb6e306e34a6ffaf5330875d41fda3d1dc555ea70f4d9ebddc1331466a4",
+        "species.nwk": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18",
+        "start.nwk": "4b4291de693c5686ff2da1453c8e3e963570660f82817ac9681a00bd59d04c40"
+      },
+      "provenance": {
+        "kind": "empirical"
+      }
+    },
+    {
+      "id": "dtl-ils-250-aa",
+      "datatype": "aa",
+      "tips": 247,
+      "species": 125,
+      "observed_species": 80,
+      "sites": 256,
+      "initial_rf": 52,
+      "truth": true,
+      "files": {
+        "alignment.fa": "1b0294519ebd2e21ea78eb68242663de5902d6596f0ce037cb4ad01a853ae976",
+        "locus.nwk": "c05fb9996d7a9c3d2c81a47bc021828a141afee9df989d5bdf1c058f5e9b885d",
+        "mapping.tsv": "36b5e723a790abaa26df0da793ccb3e0ac543445179f8cd28cbdf4ca2af4cae9",
+        "species.nwk": "752fc1c69ebc6656b5ef5a04ab72f091de330f3449bfbb9e31ea08c6e9f39b4b",
+        "start.nwk": "ddeedce4f0644db29826664851223e5e3d67d68e7e439b2974b906657baad74d",
+        "truth.nwk": "691ca809c1ed57d8de6c31d3ef623247fcd197e16b1ac0e7badd784f9f84038d"
+      },
+      "provenance": {
+        "kind": "synthetic",
+        "regime": "dtl-ils",
+        "target": 250,
+        "seed": 2026130607,
+        "attempt": 10,
+        "rejected_sizes": [
+          {
+            "tips": 431,
+            "represented_species": 120
+          },
+          {
+            "tips": 479,
+            "represented_species": 125
+          },
+          {
+            "tips": 416,
+            "represented_species": 120
+          },
+          {
+            "tips": 368,
+            "represented_species": 117
+          },
+          {
+            "tips": 533,
+            "represented_species": 122
+          },
+          {
+            "tips": 428,
+            "represented_species": 124
+          },
+          {
+            "tips": 448,
+            "represented_species": 122
+          },
+          {
+            "tips": 272,
+            "represented_species": 75
+          },
+          {
+            "tips": 398,
+            "represented_species": 110
+          },
+          {
+            "tips": 440,
+            "represented_species": 120
+          }
+        ],
+        "rates": {
+          "dupl_rate": 1.1,
+          "loss_rate": 0.28,
+          "hgt_rate": 0.36
+        },
+        "locus_coalescent": "Kingman on the extant DTL locus tree, population size 0.035",
+        "scaled_mean_root_to_tip": 0.4
+      }
+    },
+    {
+      "id": "dtl-250-aa",
+      "datatype": "aa",
+      "tips": 253,
+      "species": 125,
+      "observed_species": 78,
+      "sites": 256,
+      "initial_rf": 92,
+      "truth": true,
+      "files": {
+        "alignment.fa": "8a6d94a71c3ee5d06c2b860bc7f997c94585a3c1a1d931ce9bf889cdaa086d45",
+        "locus.nwk": "91dc512ff87010daa39bc1ac03dbe4f7329b601af137c87e8b551b37c3df1ee3",
+        "mapping.tsv": "fb9763693347480f01e3161d93093bb2450d0a6b3fe73120e42dc9ab985f24aa",
+        "species.nwk": "df754646615f4b7138103f0eb24eca282fcdf6b75fdce39cf4ca378562ff8f2f",
+        "start.nwk": "b26d8750499ca68b1ffe5a164265dfa4c4a873c90f3a69bdeaf4761bf2f9de81",
+        "truth.nwk": "a3de7cadb2ebc62d71e11e5cf02e2f4cf68f785df3c3c418638fd335e7043e4e"
+      },
+      "provenance": {
+        "kind": "synthetic",
+        "regime": "dtl",
+        "target": 250,
+        "seed": 2026120607,
+        "attempt": 3,
+        "rejected_sizes": [
+          {
+            "tips": 392,
+            "represented_species": 117
+          },
+          {
+            "tips": 404,
+            "represented_species": 119
+          },
+          {
+            "tips": 444,
+            "represented_species": 118
+          }
+        ],
+        "rates": {
+          "dupl_rate": 1.1,
+          "loss_rate": 0.28,
+          "hgt_rate": 0.36
+        },
+        "locus_coalescent": null,
+        "scaled_mean_root_to_tip": 0.4
+      }
+    },
+    {
+      "id": "dtl-500-aa",
+      "datatype": "aa",
+      "tips": 541,
+      "species": 250,
+      "observed_species": 227,
+      "sites": 256,
+      "initial_rf": 214,
+      "truth": true,
+      "files": {
+        "alignment.fa": "2032609dc277b1f9e21927cfa114388ce7a971447f4edd0c0342c79ed5dfe072",
+        "locus.nwk": "714dac9dae7047a26d8fa7c13e400fbb4b4820fafdcc1ee6281fd5be3e636e7f",
+        "mapping.tsv": "015ab914cbefdceb57c2d4b95e5811c795edbb263130b68df57ffab2f76fc753",
+        "species.nwk": "60cc63a2a9e91d43184b77978b03665522f145cce0e5e767e3343e900f6ff79c",
+        "start.nwk": "1c62db7044bc24151c7d85e56b9dfda673b6d38da9c3c4bdccd12790e4c03eed",
+        "truth.nwk": "69a2b804441d6d7d154b6f760f22f20f3053dc2ed8f60c0778772d10391a587b"
+      },
+      "provenance": {
+        "kind": "synthetic",
+        "regime": "dtl",
+        "target": 500,
+        "seed": 2026140607,
+        "attempt": 6,
+        "rejected_sizes": [
+          {
+            "tips": 616,
+            "represented_species": 212
+          },
+          {
+            "tips": 0,
+            "represented_species": 0
+          },
+          {
+            "tips": 582,
+            "represented_species": 221
+          },
+          {
+            "tips": 818,
+            "represented_species": 230
+          },
+          {
+            "tips": 1026,
+            "represented_species": 233
+          },
+          {
+            "tips": 908,
+            "represented_species": 230
+          }
+        ],
+        "rates": {
+          "dupl_rate": 1.1,
+          "loss_rate": 0.28,
+          "hgt_rate": 0.36
+        },
+        "locus_coalescent": null,
+        "scaled_mean_root_to_tip": 0.4
+      }
+    },
+    {
+      "id": "dtl-ils-250-dna",
+      "datatype": "dna",
+      "tips": 247,
+      "species": 125,
+      "observed_species": 80,
+      "sites": 768,
+      "initial_rf": 50,
+      "truth": true,
+      "files": {
+        "alignment.fa": "8edcf0c4fdad50b7872abb59fa3d655cdd28581aba56968dcc03e730d68d39b6",
+        "locus.nwk": "c05fb9996d7a9c3d2c81a47bc021828a141afee9df989d5bdf1c058f5e9b885d",
+        "mapping.tsv": "36b5e723a790abaa26df0da793ccb3e0ac543445179f8cd28cbdf4ca2af4cae9",
+        "species.nwk": "752fc1c69ebc6656b5ef5a04ab72f091de330f3449bfbb9e31ea08c6e9f39b4b",
+        "start.nwk": "9f3697d5b48ed0c9f148e43e8877123571c11334fd775fb2bd328fa44246517f",
+        "truth.nwk": "691ca809c1ed57d8de6c31d3ef623247fcd197e16b1ac0e7badd784f9f84038d"
+      },
+      "provenance": {
+        "kind": "synthetic",
+        "regime": "dtl-ils",
+        "target": 250,
+        "seed": 2026130607,
+        "attempt": 10,
+        "rejected_sizes": [
+          {
+            "tips": 431,
+            "represented_species": 120
+          },
+          {
+            "tips": 479,
+            "represented_species": 125
+          },
+          {
+            "tips": 416,
+            "represented_species": 120
+          },
+          {
+            "tips": 368,
+            "represented_species": 117
+          },
+          {
+            "tips": 533,
+            "represented_species": 122
+          },
+          {
+            "tips": 428,
+            "represented_species": 124
+          },
+          {
+            "tips": 448,
+            "represented_species": 122
+          },
+          {
+            "tips": 272,
+            "represented_species": 75
+          },
+          {
+            "tips": 398,
+            "represented_species": 110
+          },
+          {
+            "tips": 440,
+            "represented_species": 120
+          }
+        ],
+        "rates": {
+          "dupl_rate": 1.1,
+          "loss_rate": 0.28,
+          "hgt_rate": 0.36
+        },
+        "locus_coalescent": "Kingman on the extant DTL locus tree, population size 0.035",
+        "scaled_mean_root_to_tip": 0.4
+      }
+    },
+    {
+      "id": "og0000042-aa",
+      "datatype": "aa",
+      "tips": 502,
+      "species": 24,
+      "observed_species": 24,
+      "sites": 501,
+      "initial_rf": null,
+      "truth": false,
+      "files": {
+        "alignment.fa": "98269ff1557d73b732abd1f5db3204ceeb872ed6043104632b145bc8629106d6",
+        "mapping.tsv": "0b4e85bd05a7cc7e1ccdc6e7f91ceeaa213e92799f39ed705befd10cddc3c6cd",
+        "species.nwk": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18",
+        "start.nwk": "e6d1d68595c48a4079a4c46460d3ad47d93da22d63371985e908596f036a0584"
+      },
+      "provenance": {
+        "kind": "empirical"
+      }
+    },
+    {
+      "id": "og0000042-dna",
+      "datatype": "dna",
+      "tips": 502,
+      "species": 24,
+      "observed_species": 24,
+      "sites": 1503,
+      "initial_rf": null,
+      "truth": false,
+      "files": {
+        "alignment.fa": "457e0c225ba41af359130a31dbbab568a627540789b71a6652ef02b6b2493a34",
+        "mapping.tsv": "0b4e85bd05a7cc7e1ccdc6e7f91ceeaa213e92799f39ed705befd10cddc3c6cd",
+        "species.nwk": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18",
+        "start.nwk": "59afef41568c437e5d160eb84d77259118c588e67d0cc0d3148d94e881a59180"
+      },
+      "provenance": {
+        "kind": "empirical"
+      }
+    },
+    {
+      "id": "dtl-ils-500-dna",
+      "datatype": "dna",
+      "tips": 562,
+      "species": 250,
+      "observed_species": 196,
+      "sites": 768,
+      "initial_rf": 104,
+      "truth": true,
+      "files": {
+        "alignment.fa": "d40e7044c6eb489039e7a6bf219f0c05cf32b8d8eb014d033f0a6ed6751e3edf",
+        "locus.nwk": "982fe5c6a0fd4db67ee5980420fb393e2d60e84cde29390ba5f8ba4892d0df4d",
+        "mapping.tsv": "91a9501fca94d3b21db064c6c58f89f912ebf93af60dd9e77db7a2603e0ed524",
+        "species.nwk": "31ebc6bb82b416602d71b65342e4162112ee58df006ca22efbad83a252a7df2b",
+        "start.nwk": "26fc4d64b2d1ef72d69b136d3d759df01d5c83fe5fe06f8c4d61918ae4e622d2",
+        "truth.nwk": "fd5bba055640502f4a6caa49814732e767326ccd869484e78de9453830d13380"
+      },
+      "provenance": {
+        "kind": "synthetic",
+        "regime": "dtl-ils",
+        "target": 500,
+        "seed": 2026150607,
+        "attempt": 1,
+        "rejected_sizes": [
+          {
+            "tips": 961,
+            "represented_species": 237
+          }
+        ],
+        "rates": {
+          "dupl_rate": 1.1,
+          "loss_rate": 0.28,
+          "hgt_rate": 0.36
+        },
+        "locus_coalescent": "Kingman on the extant DTL locus tree, population size 0.035",
+        "scaled_mean_root_to_tip": 0.4
+      }
+    },
+    {
+      "id": "og0000040-aa",
+      "datatype": "aa",
+      "tips": 508,
+      "species": 24,
+      "observed_species": 24,
+      "sites": 790,
+      "initial_rf": null,
+      "truth": false,
+      "files": {
+        "alignment.fa": "14abe2946d80107e8ead1ddbafdae7c9f71b2ee3a14d95a2a44579c968538258",
+        "mapping.tsv": "64c715eefe5d748e00296ae4d4b75ebe34329c23ce782ed436632a29a2aaa9c8",
+        "species.nwk": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18",
+        "start.nwk": "82dd969746a5bc8f9aa6512899c58e461fe06ce9c5f6317624a70a03fe103184"
+      },
+      "provenance": {
+        "kind": "empirical"
+      }
+    }
+  ],
+  "jobs": [
+    {
+      "task": 1,
+      "panel": "dtl-ils-500-aa",
+      "group": "DL",
+      "methods": [
+        "GeneRax_DL",
+        "aioi_DL",
+        "aioi_DLX"
+      ]
+    },
+    {
+      "task": 2,
+      "panel": "dtl-ils-500-aa",
+      "group": "DTL",
+      "methods": [
+        "aioi_DTL",
+        "aioi_DTLX",
+        "GeneRax_DTL"
+      ]
+    },
+    {
+      "task": 3,
+      "panel": "dtl-250-dna",
+      "group": "DL",
+      "methods": [
+        "aioi_DL",
+        "aioi_DLX",
+        "GeneRax_DL"
+      ]
+    },
+    {
+      "task": 4,
+      "panel": "dtl-250-dna",
+      "group": "DTL",
+      "methods": [
+        "aioi_DTLX",
+        "GeneRax_DTL",
+        "aioi_DTL"
+      ]
+    },
+    {
+      "task": 5,
+      "panel": "dtl-500-dna",
+      "group": "DL",
+      "methods": [
+        "aioi_DLX",
+        "GeneRax_DL",
+        "aioi_DL"
+      ]
+    },
+    {
+      "task": 6,
+      "panel": "dtl-500-dna",
+      "group": "DTL",
+      "methods": [
+        "aioi_DTLX",
+        "aioi_DTL",
+        "GeneRax_DTL"
+      ]
+    },
+    {
+      "task": 7,
+      "panel": "og0000041-aa",
+      "group": "DL",
+      "methods": [
+        "aioi_DLX",
+        "aioi_DL",
+        "GeneRax_DL"
+      ]
+    },
+    {
+      "task": 8,
+      "panel": "og0000041-aa",
+      "group": "DTL",
+      "methods": [
+        "GeneRax_DTL",
+        "aioi_DTLX",
+        "aioi_DTL"
+      ]
+    },
+    {
+      "task": 9,
+      "panel": "dtl-ils-250-aa",
+      "group": "DL",
+      "methods": [
+        "GeneRax_DL",
+        "aioi_DLX",
+        "aioi_DL"
+      ]
+    },
+    {
+      "task": 10,
+      "panel": "dtl-ils-250-aa",
+      "group": "DTL",
+      "methods": [
+        "aioi_DTL",
+        "GeneRax_DTL",
+        "aioi_DTLX"
+      ]
+    },
+    {
+      "task": 11,
+      "panel": "dtl-250-aa",
+      "group": "DL",
+      "methods": [
+        "aioi_DL",
+        "GeneRax_DL",
+        "aioi_DLX"
+      ]
+    },
+    {
+      "task": 12,
+      "panel": "dtl-250-aa",
+      "group": "DTL",
+      "methods": [
+        "GeneRax_DTL",
+        "aioi_DTL",
+        "aioi_DTLX"
+      ]
+    },
+    {
+      "task": 13,
+      "panel": "dtl-500-aa",
+      "group": "DL",
+      "methods": [
+        "GeneRax_DL",
+        "aioi_DL",
+        "aioi_DLX"
+      ]
+    },
+    {
+      "task": 14,
+      "panel": "dtl-500-aa",
+      "group": "DTL",
+      "methods": [
+        "aioi_DTL",
+        "aioi_DTLX",
+        "GeneRax_DTL"
+      ]
+    },
+    {
+      "task": 15,
+      "panel": "dtl-ils-250-dna",
+      "group": "DL",
+      "methods": [
+        "aioi_DL",
+        "aioi_DLX",
+        "GeneRax_DL"
+      ]
+    },
+    {
+      "task": 16,
+      "panel": "dtl-ils-250-dna",
+      "group": "DTL",
+      "methods": [
+        "aioi_DTLX",
+        "GeneRax_DTL",
+        "aioi_DTL"
+      ]
+    },
+    {
+      "task": 17,
+      "panel": "og0000042-aa",
+      "group": "DL",
+      "methods": [
+        "aioi_DLX",
+        "GeneRax_DL",
+        "aioi_DL"
+      ]
+    },
+    {
+      "task": 18,
+      "panel": "og0000042-aa",
+      "group": "DTL",
+      "methods": [
+        "aioi_DTLX",
+        "aioi_DTL",
+        "GeneRax_DTL"
+      ]
+    },
+    {
+      "task": 19,
+      "panel": "og0000042-dna",
+      "group": "DL",
+      "methods": [
+        "aioi_DLX",
+        "aioi_DL",
+        "GeneRax_DL"
+      ]
+    },
+    {
+      "task": 20,
+      "panel": "og0000042-dna",
+      "group": "DTL",
+      "methods": [
+        "GeneRax_DTL",
+        "aioi_DTLX",
+        "aioi_DTL"
+      ]
+    },
+    {
+      "task": 21,
+      "panel": "dtl-ils-500-dna",
+      "group": "DL",
+      "methods": [
+        "GeneRax_DL",
+        "aioi_DLX",
+        "aioi_DL"
+      ]
+    },
+    {
+      "task": 22,
+      "panel": "dtl-ils-500-dna",
+      "group": "DTL",
+      "methods": [
+        "aioi_DTL",
+        "GeneRax_DTL",
+        "aioi_DTLX"
+      ]
+    },
+    {
+      "task": 23,
+      "panel": "og0000040-aa",
+      "group": "DL",
+      "methods": [
+        "aioi_DL",
+        "GeneRax_DL",
+        "aioi_DLX"
+      ]
+    },
+    {
+      "task": 24,
+      "panel": "og0000040-aa",
+      "group": "DTL",
+      "methods": [
+        "GeneRax_DTL",
+        "aioi_DTL",
+        "aioi_DTLX"
+      ]
+    }
+  ],
+  "process_wall_seconds": 2400,
+  "aioi_search_wall_seconds": 2250,
+  "per_endpoint_common_score_seconds": 420,
+  "allocation_wall_seconds": 9600,
+  "threads": 8,
+  "seed": 0,
+  "aioi_commit": "aff12cd58870291140a35bea2df79a0f32aae382",
+  "admission": "first seeded DTL locus history with 86–114% of target tip count and at least 62% species represented",
+  "planned_statuses": [
+    "normal",
+    "verified_partial",
+    "timeout_no_tree",
+    "failed",
+    "missing"
+  ],
+  "software": {
+    "asymmetree": "2.4.0",
+    "dendropy": "5.1.3",
+    "scikit-bio": "0.7.4",
+    "numpy": "2.5.5",
+    "tralda": "2.1.0"
+  }
+}

@@ -10,3 +10,6 @@ benchmarks/loss_validation_20261119/probe.cpp whitespace=-blank-at-eof
 docs/validation/loss-validation-20261119/methods.csv -text whitespace=cr-at-eol
 docs/validation/generax-matched-cds-20261121/*.csv -text whitespace=cr-at-eol
 docs/validation/site-rates-matched-cds-20261121/*.csv -text whitespace=cr-at-eol
+
+# Preserve the exact per-run data hashed in the SHIROKANE figure.
+benchmarks/shirokane_six_20261206/report/*.tsv -text whitespace=cr-at-eol,-blank-at-eol

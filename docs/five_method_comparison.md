@@ -1,3 +1,12 @@
+## SHIROKANE six-model benchmark
+
+The [December 6 SHIROKANE run](../benchmarks/shirokane_six_20261206/README.md)
+compared GeneRax DL and DTL with aioi DL, DLX, DTL and DTLX on 12 inputs. It
+used eight physical cores and a 40-minute command ceiling per inference. All
+72 fits yielded verified trees, with 53 normal stops and 19 budget-limited
+endpoints. The report includes the per-run results, peak RAM, reconstructed
+event counts and synthetic-tree accuracy for the 0.1.47-dev benchmark binary.
+
 ## December 6 — 0.1.50-dev delivery
 
 The final macOS arm64 Release executable completed all 560 fresh JC fits on the standing 112-input, 20-family suite. Each fit had one worker and a common 60-second wall ceiling. Consumed time and evaluation counts varied. Trees, RF and quartet metrics, objectives and eta estimates matched the published 0.1.49-dev panel. The independent audit verified 560 output inventories, commands and process peaks, 336 native search contracts and 1,120 RF values. Missing, unavailable, failed, partial, timed-out and reused counts were zero.

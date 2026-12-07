@@ -1,0 +1,16 @@
+{
+  "cpu_models": {
+    "AMD EPYC 9654 96-Core Processor": 24
+  },
+  "hosts": {
+    "node-15268": 48,
+    "node-e0a17": 32,
+    "node-7dff8": 32,
+    "node-351b4": 32,
+    "node-c67be": 32,
+    "node-ff307": 16
+  },
+  "allocation_count": 24,
+  "eight_unique_physical_cores_each": true,
+  "no_overlapping_cores_on_same_host": true
+}
