@@ -949,7 +949,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 retain(candidate,&candidates.tree());
                 // Ranking is consumed only after a complete neighborhood.
                 if(keep_ranked) ranked.push_back(std::move(candidate));
-                if(track_work&&size) work.advance();
+                if(track_work&&size) work.advance_candidate(score);
             }
             return true;
         };

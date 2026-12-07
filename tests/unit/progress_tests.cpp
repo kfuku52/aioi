@@ -160,6 +160,9 @@ int main() {try {
                 work.observe(8+100*i);
             }
             progress_mark("new_pace");
+            work.advance_candidate({-6.,-2.,0.,-8.});
+            work.advance_candidate({-7.,-2.,0.,-9.});
+            progress_mark("candidate_score");
             const auto deadline=std::chrono::steady_clock::now()+3s;
             bool stale=false;
             while(std::chrono::steady_clock::now()<deadline&&!stale) {
@@ -188,6 +191,13 @@ int main() {try {
                 expect(work.at("completed").number()==508,"Completed work was lost");
                 updated=work.at("estimated_remaining_seconds").number()/492.;
                 expect(row.at("search_wall_budget_remaining_seconds").number()<remaining,"Wall allowance did not decrease");
+            }
+            if(action=="candidate_score") {
+                const auto& candidate=work.at("best_evaluated_candidate");
+                expect(candidate.at("position").number()==509 && candidate.at("objective").number()==-8. &&
+                       candidate.at("log_sequence").number()==-6. && candidate.at("log_reconciliation").number()==-2.,
+                       "Best candidate did not preserve the score and cursor position");
+                expect(row.at("objective").null(),"Candidate score was reported as the committed tree");
             }
             if(action=="after_pass") expect(work.null(),"A finished pass leaked its ETA into the next work");
         }

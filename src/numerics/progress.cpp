@@ -34,6 +34,8 @@ struct WorkSnapshot {
     std::size_t completed,total;
     std::optional<double> seconds_per_unit,ordered_remaining;
     Clock::time_point last_completion;
+    std::optional<JointScore> best_candidate;
+    std::size_t best_candidate_position;
 };
 struct Snapshot {
     std::string scope="analysis",stage="initialization",phase="initialization",action="analysis_start",kind="unknown",stop_reason;
@@ -151,7 +153,15 @@ struct ProgressSession::Impl {
                 const auto& work=*value.work;
                 const auto remaining=remaining_time(work,now);
                 out<<"{\"unit\":"<<json_string(work.unit)<<",\"completed\":"<<work.completed
-                   <<",\"total\":"<<work.total<<",\"estimated_remaining_seconds\":"<<(remaining?num(*remaining):"null")<<'}';
+                   <<",\"total\":"<<work.total<<",\"estimated_remaining_seconds\":"<<(remaining?num(*remaining):"null");
+                if(work.best_candidate) {
+                    const auto& score=*work.best_candidate;
+                    out<<",\"best_evaluated_candidate\":{\"position\":"<<work.best_candidate_position
+                       <<",\"objective\":"<<num(score.objective)
+                       <<",\"log_sequence\":"<<num(score.sequence)
+                       <<",\"log_reconciliation\":"<<num(score.reconciliation)<<'}';
+                }
+                out<<'}';
             } else out<<"null";
             const auto rss=resident_bytes(),peak=peak_bytes();
             out<<",\"rss_bytes\":"<<(rss?std::to_string(*rss):"null")<<",\"peak_rss_bytes\":"<<(peak?std::to_string(*peak):"null")<<"}\n";
@@ -188,7 +198,8 @@ void ProgressSession::publish(std::string_view action,bool force,bool refresh) n
                 impl_->nni_timing.observe(work_->completed_,std::chrono::duration<double>(now-work_->pass_start_).count());
                 ordered_remaining=impl_->nni_timing.remaining();
             }
-            value.work=WorkSnapshot{std::string(work_->unit_),work_->completed_,work_->total_,pace,ordered_remaining,work_->last_completion_};
+            value.work=WorkSnapshot{std::string(work_->unit_),work_->completed_,work_->total_,pace,ordered_remaining,
+                                    work_->last_completion_,work_->best_candidate_,work_->best_candidate_position_};
         }
         impl_->store(std::move(value),force);
     } catch(...) {impl_->disable();}
@@ -247,6 +258,14 @@ void ProgressWork::observe(std::size_t completed) noexcept {
     if(!session_||completed<=completed_) return;
     completed_=std::min(completed,total_);
     session_->publish("checkpoint",false);
+}
+void ProgressWork::advance_candidate(const JointScore& score) noexcept {
+    if(!session_ || completed_==total_) return;
+    if(std::isfinite(score.objective) && (!best_candidate_ || score.objective>best_candidate_->objective)) {
+        best_candidate_=score;
+        best_candidate_position_=completed_+1;
+    }
+    advance();
 }
 std::optional<double> ProgressWork::seconds_per_unit(Clock::time_point now) noexcept {
     const auto n=samples_.size();

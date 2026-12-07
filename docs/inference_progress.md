@@ -49,6 +49,9 @@ fsync、checkpoint、resumeの機能はない。通常のstdout、run JSON、樹
 `phase_work`の`completed`と`total`は現在のパスの件数を示す。`unit`は
 `candidate`（NNI・SPR候補）、`root_edge`（根候補）、`branch`（枝長の座標）、
 または`prune_entry`（正確な候補総数が得られないSPRで、切断候補として調べるノード）となる。
+全域SPRで候補総数が既知の場合、`best_evaluated_candidate`にその走査で最も高い有限の
+目的関数、尤度の内訳、1始まりの候補位置を記録する。この値は走査時の評価値であり、
+採用済みの状態は行の`objective`で確認できる。
 `estimated_remaining_seconds`は現在のパスの残り実秒を示す。通常は直近の実測速度から計算する。
 同じ探索内で同じ候補数のNNI走査を繰り返し、配列尤度を一括で計算する場合は、直前に完了した走査の候補位置ごとの所要時間も利用する。
 現在までに通過した区間でこの履歴が直近速度からの予測を上回った場合に、現在の速度で補正した残り時間を表示する。

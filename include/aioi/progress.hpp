@@ -76,6 +76,7 @@ public:
     ProgressWork& operator=(const ProgressWork&)=delete;
     static bool enabled() noexcept;
     void advance() noexcept {if(session_) observe(completed_+1);}
+    void advance_candidate(const JointScore&) noexcept;
     void observe(std::size_t completed) noexcept;
 private:
     friend class ProgressSession;
@@ -85,6 +86,8 @@ private:
     ProgressWork* previous_=nullptr;
     std::string_view unit_;
     std::size_t total_=0,completed_=0,observed_completed_=0;
+    std::optional<JointScore> best_candidate_;
+    std::size_t best_candidate_position_=0;
     Clock::time_point last_completion_,pass_start_;
     bool ordered_nni_=false;
     std::array<Sample,5> samples_{};
