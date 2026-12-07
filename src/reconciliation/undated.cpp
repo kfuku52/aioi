@@ -1606,11 +1606,18 @@ Inside UndatedDtl::join_impl(const Inside& u,const Inside& v,bool skip_recipient
             right_means=vm;
         }
     }
-    for(std::size_t i=0;i<p.n;++i) {
-        const double wu=skip_recipient_means?0:left_means[i],wv=skip_recipient_means?0:right_means[i];
-        source[i]=2*p.pd[i]*u.values[i]*v.values[i]+p.pt[i]*(u.values[i]*wv+v.values[i]*wu);
-        const auto& c=p.species.nodes[i].children;
-        if(!c.empty()) source[i]+=p.ps[i]*(u.values[c[0]]*v.values[c[1]]+v.values[c[0]]*u.values[c[1]]);
+    if(skip_recipient_means) {
+        // Zero transfer leaves only the duplication product and the direct
+        // speciation term at binary species nodes.
+        for(std::size_t i=0;i<p.n;++i) source[i]=2*p.pd[i]*u.values[i]*v.values[i];
+        for(const auto& f:p.context->forks)
+            source[f.id]+=p.ps[f.id]*(u.values[f.left]*v.values[f.right]+v.values[f.left]*u.values[f.right]);
+    } else {
+        for(std::size_t i=0;i<p.n;++i) {
+            source[i]=2*p.pd[i]*u.values[i]*v.values[i]+p.pt[i]*(u.values[i]*right_means[i]+v.values[i]*left_means[i]);
+            const auto& c=p.species.nodes[i].children;
+            if(!c.empty()) source[i]+=p.ps[i]*(u.values[c[0]]*v.values[c[1]]+v.values[c[0]]*u.values[c[1]]);
+        }
     }
     result.values=p.solve(std::move(source));normalize(result);return result;
 }
