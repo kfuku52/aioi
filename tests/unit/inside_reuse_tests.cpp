@@ -69,11 +69,13 @@ void check_zero_transfer_ancestor_join() {
     const aioi::UndatedDtl ordinary(species,q,mapping,rates,"uniform",true,true,false);
     expect(std::isfinite(compact.evaluate(gene).log_likelihood),"Compatible tree lost likelihood");
     compare(compact,ordinary,gene,0.);
+    compare(compact,ordinary,gene,.02);
     aioi::SprCandidates moves(gene,4);
     for(unsigned i=0;i<16;++i) {
         expect(moves.next(),"SPR stream ended before the ancestor join checks");
         const auto expected=ordinary.evaluate(moves.tree()).log_likelihood;
         expect(compact.evaluate(moves.view()).log_likelihood==expected,"Ancestor join changed an SPR score");
+        if(i<2) compare(compact,ordinary,moves.tree(),i==0?.02:1.);
     }
 }
 }

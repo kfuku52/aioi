@@ -2249,7 +2249,9 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
         impl_->compact_cache.clear();impl_->compact_raw.clear();impl_->cache_stats.bytes=0;impl_->use_lru=true;
     }
     const bool lazy=impl_->optimized_solve==OptimizedSolve::tree_elimination&&large_family;
-    const bool release_children=lazy && eta==0 && impl_->n>=511 && tree.nodes.size()>=8191;
+    const bool large_inside=lazy && impl_->n>=511 && tree.nodes.size()>=8191;
+    const bool release_children=large_inside && eta==0;
+    const bool ancestor_joins=large_inside && impl_->triangular;
     const bool release_grandchildren=lazy && eta>0 && impl_->n>=511 && tree.nodes.size()>=8191;
     const auto requested_limits=InsideCacheBudget::current();
     auto inside_limits=requested_limits;
@@ -2441,11 +2443,12 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
                             operands[operand_count++]=f[grandchild]->token;
                     }
                 }
+                const auto lca=ancestor_joins ? std::optional{shape->species_lca} : std::nullopt;
                 if(eta==0 && impl_->triangular) {
                     // The normalized ordinary join is the sole term with
                     // weight one. Reuse it without a second dense row copy
                     // and normalization. Zero-mass rows are already zeroed.
-                    f[id]=b(f[l],f[r],release_children ? std::optional{shape->species_lca} : std::nullopt);
+                    f[id]=b(f[l],f[r],lca);
                 } else {
                     const unsigned internal=static_cast<unsigned>(!tree.nodes[l].leaf())+static_cast<unsigned>(!tree.nodes[r].leaf());
                     // A binary node has the base term and at most two terms per
@@ -2456,13 +2459,20 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
                     auto term=[&](double weight,Impl::Value value) {
                         terms[term_count]={weight,&value->inside};owners[term_count++]=std::move(value);
                     };
-                    term(internal?1-eta:1,b(f[l],f[r]));
+                    term(internal?1-eta:1,b(f[l],f[r],lca));
                     if(eta>0) for(unsigned side=0;side<2;++side) {
                         const auto child=node.children[side],c=node.children[1-side];
                         if(tree.nodes[child].leaf()) continue;
                         const auto a=tree.nodes[child].children[0],d=tree.nodes[child].children[1];
-                        term(eta/(2*(1+static_cast<unsigned>(!tree.nodes[d].leaf()))),b(b(f[a],f[c]),f[d]));
-                        term(eta/(2*(1+static_cast<unsigned>(!tree.nodes[a].leaf()))),b(b(f[d],f[c]),f[a]));
+                        // The intermediate pair may span a smaller species
+                        // subtree. Each completed rotation covers the full clade.
+                        auto inside_join=[&](NodeId first,NodeId second) {
+                            const auto pair_lca=ancestor_joins ? std::optional{impl_->context->lca(
+                                impl_->plan[first]->species_lca,impl_->plan[second]->species_lca)} : std::nullopt;
+                            return b(f[first],f[second],pair_lca);
+                        };
+                        term(eta/(2*(1+static_cast<unsigned>(!tree.nodes[d].leaf()))),b(inside_join(a,c),f[d],lca));
+                        term(eta/(2*(1+static_cast<unsigned>(!tree.nodes[a].leaf()))),b(inside_join(d,c),f[a],lca));
                     }
                     f[id]=std::make_shared<Impl::CachedInside>(Impl::CachedInside{add_term_views(std::span(terms).first(term_count)),impl_->next_token++});
                 }
@@ -2497,7 +2507,7 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
     if(large_proposal && impl_->cache_stats.lru_evictions-previous_evictions>impl_->compact_cache.size())
         impl_->retain_large_clades=true;
     const auto& root_inside=f[tree.root]->inside;
-    if(release_children && impl_->triangular && impl_->plan[tree.root]->species_lca==impl_->species.root) {
+    if(ancestor_joins && impl_->plan[tree.root]->species_lca==impl_->species.root) {
         // The species root is the only supported origin in this clade.
         const double mass=impl_->q[impl_->species.root]*root_inside.values[impl_->species.root];
         score.log_unconditional=mass>0 ? std::log(mass)+root_inside.log_scale : negative_infinity;
