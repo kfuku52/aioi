@@ -1,3 +1,22 @@
+## December 9 — Parallel native NNI and SPR worker wake-ups
+
+Retaining four active workers for screened SPR work now avoids waking
+the four extra workers left by eight-worker branch rescores. Voluntary
+context switches fell by 24.8–26.9% in six 10,000-tip GTR+R4 DTL pairs,
+with identical fixed-work scientific results. Separate warmed SPR
+replays showed shorter elapsed times on EPYC and Xeon.
+
+Eligible large-tree NNI frontiers also use the ordered site workers.
+The complete 19,996-candidate replays matched every likelihood. At
+550,000 fixed DTL evaluations, the four CLI crossovers reproduced
+the fitted trees, scores, traces and verification. Median process wall
+fell to 91.65 s from 106.65 on GTR+R4 EPYC and to 69.23 s from
+81.80 on Xeon. LG+R4 fell to 63.10 s from 77.61 on EPYC and to
+54.27 s from 70.16 on Xeon. Median peak RSS changes were within 2 MiB. The macOS Release/reference suite passed 111 tests, the
+new x86 NNI path passed its focused regression and the standing
+560 fits reproduced all scientific fields. Longer ML checks are in
+progress. [Evidence and pending runs](validation/native-candidate-workers-20261209.md)
+
 ## December 8 — 0.1.52-dev delivery
 
 This delivery preserves the published six-model SHIROKANE report from

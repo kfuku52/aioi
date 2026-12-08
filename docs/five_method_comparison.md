@@ -1,3 +1,24 @@
+## December 9 — Parallel candidate workers
+
+Five methods completed all 560 fresh fits on the standing 112-input,
+20-family JC DNA suite. Each used one worker and a common 60-second
+wall ceiling. Missing, failed, partial, timed-out and reused counts
+were zero. Trees, objectives, eta, RF and quartets agreed with the
+preceding delivery. The audit verified 13,440 output hashes.
+
+| Method | Version | Success / planned | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.1713 | 11.2357 |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.1776 | 11.2832 |
+| aioi DL | 0.1.52-dev | 112/112 | 0.1336 | 0.2442 | 7.0136 |
+| aioi DTL | 0.1.52-dev | 112/112 | 0.1046 | 0.2294 | 7.2287 |
+| aioi DTLX | 0.1.52-dev | 112/112 | 0.0866 | 0.5709 | 9.1400 |
+
+The macOS arm64 Release executable SHA-256 is
+`469d9ee689e974e05ec38f8b89e4338e0aeb71639523a02cfc9d3a75fc459833`.
+The large-tree R4 timings use a separate paired experiment.
+[Benchmark evidence](validation/native-candidate-workers-20261209.md)
+
 ## December 8 — 0.1.52-dev delivery
 
 All 560 fresh runs completed on macOS arm64 in the standing
