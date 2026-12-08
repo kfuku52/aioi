@@ -731,7 +731,7 @@ struct UndatedDtl::Impl {
         ++statistics.triangular;
         timing_count(TimingCounter::dtl_triangular_solves);
         result.values.resize(n);
-        double solve_residual=0,norm=0;
+        double solve_residual=0,norm=0,maximum=0;
         // At zero transfer an ancestor of all mapped tips is necessary for
         // positive support. Other species have zero source and zero solution.
         for(auto i=lca;;i=*species.nodes[i].parent) {
@@ -754,6 +754,24 @@ struct UndatedDtl::Impl {
         }
         if(solve_residual>1e-10*std::max(norm,1e-100))
             throw Error(ExitCode::numerical,"Triangular reconciliation solve residual exceeds tolerance");
+        timing.finish();
+        // Entries outside the ancestor path remain zero after normalization.
+        for(auto i=lca;;i=*species.nodes[i].parent) {
+            auto& value=result.values[i];
+            if(value < -1e-11) throw Error(ExitCode::numerical,"Negative reconciliation inside value");
+            value=std::max(0.,value);
+            maximum=std::max(maximum,value);
+            if(i==species.root) break;
+        }
+        if(maximum==0) {
+            result.log_scale=negative_infinity;
+            return;
+        }
+        for(auto i=lca;;i=*species.nodes[i].parent) {
+            result.values[i]/=maximum;
+            if(i==species.root) break;
+        }
+        result.log_scale+=std::log(maximum);
     }
     Impl(std::shared_ptr<const Context> shared,DtlParameters p,bool condition,bool optimize,bool reuse,RecipientAggregation aggregation,ReferenceSolve solve_policy,OptimizedRecipients recipient_policy,OptimizedSolve linear_policy):parameters(p),context(std::move(shared)),species(context->species),mapping(context->mapping),leaf_index(context->leaf_index),rho(context->rho),q(context->q),recipients(context->recipients),ascertainment(condition),optimized_solve(linear_policy),n(species.nodes.size()),optimized(optimize),triangular(optimize&&p.transfer==0),order(context->order),reuse_inside(reuse&&optimize),reference_aggregation(aggregation),reference_solve(solve_policy),optimized_recipients(recipient_policy) {
         if(solve_policy==ReferenceSolve::batched&&optimize) unsupported("Batched LU is an independent dense reference path");
@@ -1634,7 +1652,6 @@ Inside UndatedDtl::join_impl(const Inside& u,const Inside& v,bool skip_recipient
     result.log_scale=u.log_scale+v.log_scale+label_scale;
     if(species_lca) {
         p.solve_ancestor_join(result,u,v,*species_lca);
-        normalize(result);
         return result;
     }
     std::vector<double> source(p.n,0),um_storage,vm_storage;
@@ -2479,7 +2496,12 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
     // measured loss of locality. Other cursors retain their normal admission.
     if(large_proposal && impl_->cache_stats.lru_evictions-previous_evictions>impl_->compact_cache.size())
         impl_->retain_large_clades=true;
-    score.log_unconditional=log_probability(f[tree.root]->inside);
+    const auto& root_inside=f[tree.root]->inside;
+    if(release_children && impl_->triangular && impl_->plan[tree.root]->species_lca==impl_->species.root) {
+        // The species root is the only supported origin in this clade.
+        const double mass=impl_->q[impl_->species.root]*root_inside.values[impl_->species.root];
+        score.log_unconditional=mass>0 ? std::log(mass)+root_inside.log_scale : negative_infinity;
+    } else score.log_unconditional=log_probability(root_inside);
     score.log_ascertainment_correction=impl_->ascertainment?-std::log(impl_->z):0;
     score.log_likelihood=score.log_unconditional+score.log_ascertainment_correction;
     return score;
