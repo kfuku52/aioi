@@ -272,3 +272,32 @@ agree, and the sequence log likelihood accounts for the +0.967067
 change. Both C arms finish in the eta-zero boundary stage. The C
 result motivated a two-hour paired comparison. The prototype is
 outside the default search.
+
+### Two-hour follow-up on C LG+R4 DTLX
+
+Job 134820175 ran two repetitions of each arm with a 7,200-second
+search ceiling and eight bound physical cores on Xeon 6966P-C hosts.
+The four independent allocations allowed concurrent runs. The attempt
+to schedule a same-node 16-core allocation, job 134819976, remained
+pending and was canceled after the separate runs started. Other core
+activity ranged from 39.37 to 47.34%. The result compares objective
+and RF at a shared wall ceiling on the same processor model.
+
+| Task | Arm | Native joint log likelihood | RF | Evaluations | Wall s | Peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | Cache | −1,269,463.952836 | 44 | 21,207,612 | 7,204.43 | 3,446.04 |
+| 2 | Priority | −1,269,462.985770 | 44 | 21,177,259 | 7,204.41 | 3,445.68 |
+| 3 | Priority | −1,269,462.985770 | 44 | 19,885,946 | 7,204.28 | 3,643.84 |
+| 4 | Cache | −1,269,463.952836 | 44 | 20,944,556 | 7,204.33 | 3,692.32 |
+
+All four fits reached the ceiling and independently reproduced the
+returned reconciliation score. Each arm's two-hour endpoint had the
+same joint score and RF as its own forty-minute endpoint. The +0.967067
+gain therefore replicated on Simulation C and RF stayed at 44.
+The baseline's last progress ticks covered 9.90–10.16 million
+unrestricted placements and the priority arm covered 8.84–10.13
+million. The scan has 399,540,726 distinct placements. Both arms
+ended in the eta-zero boundary stage. The result is limited to one
+protein family with a small objective gain and equal RF. The priority
+prototype remains outside the default, and the six-hour and
+normal-stop 10,000-tip follow-ups were deferred.
