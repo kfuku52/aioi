@@ -90,6 +90,25 @@ void check_zero_transfer_ancestor_join() {
         if(i<2) compare(compact,ordinary,moves.tree(),i==0?.02:1.);
     }
 
+    // A smaller entry allowance keeps the original admission policy on
+    // the same dense equations. Include consecutive edited views.
+    const aioi::DtlParameters transfer_rates{.4,.001,.2};
+    const aioi::UndatedDtl deep(species,q,mapping,transfer_rates);
+    const aioi::UndatedDtl all_rows(species,q,mapping,transfer_rates);
+    aioi::SprCandidates dense_moves(gene,4);
+    for (unsigned i=0;i<3;++i) {
+        expect(dense_moves.next(),"SPR stream ended before dense X1 cache checks");
+        const auto score = deep.evaluate(dense_moves.view(),.02);
+        const aioi::InsideCacheBudget limit({defaults.bytes,defaults.entries-1});
+        const auto expected = all_rows.evaluate(dense_moves.view(),.02);
+        expect(score.log_unconditional == expected.log_unconditional &&
+               score.log_likelihood == expected.log_likelihood,
+               "Dense X1 cache admission changed a consecutive SPR score");
+    }
+    expect(deep.cache_statistics().raw_join_hits == 0 &&
+           deep.cache_statistics().bytes <= defaults.bytes,
+           "Dense X1 admission retained transient joins or exceeded its byte limit");
+
     // A family confined to a proper species subtree has multiple eligible
     // origins. Changing the family size also changes the cache representation.
     for(unsigned i=0;i<tips;++i)

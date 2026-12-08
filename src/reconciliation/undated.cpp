@@ -2378,6 +2378,9 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
     } else if(!impl_->root_means_active&&!impl_->recent_means.empty()) {
         std::vector<Impl::MeanSlot>().swap(impl_->recent_means);
     }
+    // A dense row occupies far more of the cache. Keep completed clades
+    // that save a substantial traversal before admitting transient joins.
+    const bool retain_deep_clades = default_large_x1 && !impl_->triangular && !impl_->root_reuse;
     impl_->cache_stats.effective_entry_limit = inside_limits.entries;
     impl_->constrain_cache(inside_limits);
     const auto owner=view?view->owner_.lock():std::shared_ptr<const detail::CandidateEpoch>{};
@@ -2468,7 +2471,7 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
         unsigned operand_count=0,projected=0;
         auto b=[&](const Impl::Value& u,const Impl::Value& v,std::optional<NodeId> species_lca={})->Impl::Value {
             const auto key=std::make_pair(u->token,v->token);
-            if(eta>0) {const auto found=impl_->compact_raw.find(key);if(found!=impl_->compact_raw.end()) {impl_->touch_cache(found->second.position);++impl_->cache_stats.raw_join_hits;timing_count(TimingCounter::dtl_raw_hits);return found->second.value;}}
+            if(eta>0 && !retain_deep_clades) {const auto found=impl_->compact_raw.find(key);if(found!=impl_->compact_raw.end()) {impl_->touch_cache(found->second.position);++impl_->cache_stats.raw_join_hits;timing_count(TimingCounter::dtl_raw_hits);return found->second.value;}}
             ++score.bilinear_operations;++impl_->cache_stats.joins;timing_count(TimingCounter::dtl_joins);
             Inside joined;
             if constexpr (UseProjections) {
@@ -2501,7 +2504,7 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
                                  use_token_means?u->token:0,use_token_means?v->token:0);
             }
             auto value=std::make_shared<Impl::CachedInside>(Impl::CachedInside{std::move(joined),impl_->next_token++,species_lca.value_or(0)});
-            if(eta>0) {
+            if(eta>0 && !retain_deep_clades) {
                 const auto bytes=Impl::inside_bytes(value->inside)+sizeof(key)+(impl_->use_lru?128:0);impl_->reserve_cache(bytes,inside_limits);
                 if(inside_limits.entries&&bytes<=inside_limits.bytes) {auto entry=impl_->compact_raw.emplace(key,Impl::RawEntry{value,{}}).first;impl_->cache_stats.bytes+=bytes;impl_->remember_cache(true,key,bytes,entry->second.position);}
             }
@@ -2609,6 +2612,9 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
                     for(auto child:node.children)
                         for(auto grandchild:tree.nodes[child].children) f[grandchild].reset();
             }
+            constexpr unsigned minimum_dense_height = 4;
+            if (retain_deep_clades && Impl::bounded_height(*shape, minimum_dense_height) < minimum_dense_height)
+                return;
             if(impl_->retain_large_clades) {
                 // Preserve checkpoints at alternate shallow heights and retain
                 // all deep clades whose descendants would be costly to rebuild.
