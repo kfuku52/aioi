@@ -25,6 +25,7 @@ struct ReconciliationCacheStatistics {
     std::size_t topology_builds=0,topology_reuses=0,metadata_entries=0;
     std::size_t directional_hits=0,directional_stores=0,directional_evictions=0,directional_peak_bytes=0;
     std::size_t lru_evictions=0;
+    std::size_t effective_entry_limit=0;
 };
 struct RootCacheLimits {
     std::size_t bytes=128*1024*1024,entries=8192;

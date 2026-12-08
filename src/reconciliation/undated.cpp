@@ -2358,6 +2358,17 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
     const bool release_grandchildren=lazy && eta>0 && impl_->n>=511 && tree.nodes.size()>=8191;
     const auto requested_limits=InsideCacheBudget::current();
     auto inside_limits=requested_limits;
+    const InsideCacheLimits default_inside_limits;
+    const bool default_large_x1 = release_grandchildren && impl_->optimized &&
+        !MemoryBudget::current() && requested_limits.bytes == default_inside_limits.bytes &&
+        requested_limits.entries == default_inside_limits.entries;
+    if (default_large_x1 && impl_->triangular) {
+        // Store compact rows for the clades and the raw joins of their X1
+        // rotations. The byte limit still bounds both kinds of entry.
+        constexpr std::size_t max_compact_entries = 65536;
+        inside_limits.entries = std::max(inside_limits.entries,
+            2 * std::min(tree.nodes.size(), max_compact_entries / 2));
+    }
     const bool cache_means=lazy && impl_->optimized && !impl_->triangular && eta>0 && impl_->n<63 &&
         !MemoryBudget::current() && inside_limits.entries>=1024 && inside_limits.bytes>=1024*1024;
     if(cache_means) {
@@ -2367,6 +2378,7 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
     } else if(!impl_->root_means_active&&!impl_->recent_means.empty()) {
         std::vector<Impl::MeanSlot>().swap(impl_->recent_means);
     }
+    impl_->cache_stats.effective_entry_limit = inside_limits.entries;
     impl_->constrain_cache(inside_limits);
     const auto owner=view?view->owner_.lock():std::shared_ptr<const detail::CandidateEpoch>{};
     const bool same_producer=owner&&impl_->prepared_owner.lock()==owner;
@@ -2408,7 +2420,6 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
     const bool use_token_means=cache_means||(root_means&&impl_->prepare_root_means());
     const auto eta_text_bytes=std::to_string(bits).size()+1;
     const bool cache_constant_cherries=eta>0&&requested_limits.bytes>64*1024*1024;
-    const InsideCacheLimits default_inside_limits;
     const bool parent_projections_eligible=release_grandchildren && owner &&
         impl_->optimized && !impl_->triangular && impl_->reference_ready &&
         impl_->optimized_recipients==OptimizedRecipients::positive_exceptions &&
@@ -2646,6 +2657,7 @@ ReconciliationScore UndatedDtl::evaluate_legacy(const Tree& tree,double eta) con
     if(!(eta>=0&&eta<=1&&std::isfinite(eta))) invalid("X1 eta must be in [0,1]");
     if(tree.unrooted) unsupported("Undated reconciliation currently requires an explicitly rooted binary gene tree");
     const auto inside_limits=InsideCacheBudget::current();impl_->constrain_cache(inside_limits);
+    impl_->cache_stats.effective_entry_limit = inside_limits.entries;
     ReconciliationScore score;std::vector<Impl::CachedInside> f(tree.nodes.size());std::vector<std::string> keys(tree.nodes.size());
     const auto eta_key=std::to_string(std::bit_cast<std::uint64_t>(eta))+":";
     const bool cache_constant_cherries=eta>0&&inside_limits.bytes>64*1024*1024;

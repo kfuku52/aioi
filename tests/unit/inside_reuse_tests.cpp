@@ -19,7 +19,7 @@ void compare(const aioi::UndatedDtl& a,const aioi::UndatedDtl& b,const aioi::Tre
     auto x=a.evaluate(t,eta),y=b.evaluate(t,eta);
     expect(x.log_unconditional==y.log_unconditional&&x.log_likelihood==y.log_likelihood&&x.log_ascertainment_correction==y.log_ascertainment_correction,"Compact inside changed exact likelihood");
     const auto p=a.cache_statistics();
-    expect(p.entries<=4096&&p.bytes<=64*1024*1024,"Inside cache charge limit exceeded");
+    expect(p.entries<=p.effective_entry_limit && p.bytes<=64*1024*1024,"Inside cache charge limit exceeded");
 }
 double advance_clock() {static double seconds=0;return seconds++;}
 void check_search_root_table() {
@@ -70,6 +70,18 @@ void check_zero_transfer_ancestor_join() {
     expect(std::isfinite(compact.evaluate(gene).log_likelihood),"Compatible tree lost likelihood");
     compare(compact,ordinary,gene,0.);
     compare(compact,ordinary,gene,.02);
+    const aioi::InsideCacheLimits defaults;
+    const auto enlarged = compact.cache_statistics();
+    expect(enlarged.effective_entry_limit > defaults.entries &&
+           enlarged.entries <= enlarged.effective_entry_limit && enlarged.bytes <= defaults.bytes,
+           "Large compact X1 cache exceeded its bounds");
+    {
+        const aioi::InsideCacheBudget tiny({8192, 8});
+        compare(compact,ordinary,gene,.02);
+        const auto limited = compact.cache_statistics();
+        expect(limited.effective_entry_limit == 8 && limited.entries <= 8 && limited.bytes <= 8192,
+               "Large compact X1 cache ignored a smaller cache budget");
+    }
     aioi::SprCandidates moves(gene,4);
     for(unsigned i=0;i<16;++i) {
         expect(moves.next(),"SPR stream ended before the ancestor join checks");
