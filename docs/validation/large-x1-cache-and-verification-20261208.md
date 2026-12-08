@@ -1,0 +1,108 @@
+# Inside cache and independent verification for large X1 fits
+
+The paired Shirokane tests used the existing signed simulations B and C.
+Each gene tree has 10,000 tips mapped to 1,000 species. B has 768 DNA
+columns and uses GTR+R4. C has 256 protein columns and uses LG+R4. Each
+pair uses the same eight bound physical cores and GCC 13.2 Release.
+Timings include final verification and publication. Memory is GNU time
+peak RSS. Host CPU and exact executables are recorded per run.
+
+## Cache admission
+
+The zero-transfer positive-X1 evaluator can use up to two entries per
+gene node, capped at 65,536 for large trees under the standard limits.
+The shared cache still charges every clade and raw join against 64 MiB.
+The CLI reports both the requested and effective entry ceilings.
+At positive transfer, dense inside rows cost about 20 KiB each. The
+ordinary large X1 passes retain completed rows for clades of subtree
+height four or greater. Raw rotation results live through the current
+mixture calculation. Directed root reuse retains its existing policy.
+Explicit memory plans and nondefault inside cache limits retain their
+existing policies.
+
+Job 134813341 and its recovery 134813801 compared three policies. The
+GTR+R4 positive-transfer EPYC pair at 64 evaluations took 171.25 s with
+the stock cache, 213.71 s when storing all completed rows and skipping
+raw results, and 40.50 s when storing only deep completed rows. The
+test reproduced the full scientific and search outputs in both modified
+arms. The dense policy reduced current-generation joins from 1,358,527
+to 55,172. The same qualitative ordering appeared in the two LG+R4 Xeon
+pairs (94.41 / 111.27 / 24.50 and 97.59 / 115.31 / 24.22 s) and the
+reverse-order GTR+R4 Xeon pair (101.65 / 120.17 / 22.59 s).
+Three original tasks exited before inference because
+the original runner allowed AMD CPUs only. The recovery records CPU
+models and compares paired arms on the same allocation.
+
+The local GTR+R4 size sweep illustrates the entry limit at T=0. The
+8,192 and 16,384-entry caps each still required more than 3.59 million
+joins at 160 evaluations. At 32,768 and 40,000 entries the same work
+required 45,789 and 38,332 joins. The dense height and byte probes used
+24 evaluations at T=.01. Under 64 MiB, height three through five gave
+similar short-run wall, and height six was slower, and height two
+took more than twice as long. Raising the byte cap to 128 MiB provided
+no consistent wall gain.
+
+## Matched inference after cache changes
+
+Job 134814054 completed eight reciprocal pairs at 160 evaluations and
+fixed eta .02, rate mixture, rooted start, branches and DTL rates.
+T=0 used D=.8372800868004222 and L=.022207158338049683. T=.01 used
+D=.19 and L=.23. Every process reached the evaluation limit. For each
+pair, the model, separate and joint likelihoods, exact Newick tree
+with branches, trace, search counters and independent verifier matched.
+RF uses the generating gene tree with all 10,000 verified tip labels.
+
+| Tasks | Panel | Transfer | CPU | Median wall s before → after | Median peak RSS MiB before → after | Joint log likelihood | RF |
+| --- | --- | ---: | --- | ---: | ---: | ---: | ---: |
+| 1–2 | GTR+R4 | 0 | EPYC 9654 | 12.77 → 10.21 | 2,104.21 → 2,155.64 | −3,016,942.490 | 120 |
+| 3–4 | GTR+R4 | .01 | Xeon 6966P-C | 239.01 → 23.96 | 2,169.51 → 2,163.37 | −3,023,500.976 | 120 |
+| 5–6 | LG+R4 | 0 | Xeon 6966P-C | 12.93 → 10.59 | 3,479.96 → 3,563.23 | −1,305,853.774 | 114 |
+| 7–8 | LG+R4 | .01 | EPYC 9654 | 372.42 → 44.48 | 3,547.89 → 3,541.18 | −1,312,269.611 | 114 |
+
+The evaluation cap in this panel falls within the NNI scan. Separate
+SPR replays exercise placements after initialization.
+
+## Dense final verification on Genoa
+
+Job 134814057 compared the two-worker verifier with the serial paired
+tile kernel after the cache changes. Its four pairs use 64 evaluations
+with T=.01, eta=.02, on eight bound EPYC 9654 cores. They preserve all
+scores, their independent differences, search traces, branches and
+parameters. The additional workers accelerate dense tiles in the same
+order, with the existing residual checks.
+
+| Model | Paired wall s before → after | Final verification s before → after | Peak RSS change MiB |
+| --- | ---: | ---: | ---: |
+| GTR+R4 | 42.71 → 35.22 | 31.16 → 23.80 | +0.59 |
+| GTR+R4 | 44.71 → 35.83 | 33.04 → 24.07 | +0.85 |
+| LG+R4 | 46.43 → 39.93 | 33.40 → 25.96 | +1.23 |
+| LG+R4 | 45.75 → 39.71 | 32.21 → 25.86 | +0.98 |
+
+## Parallel and batched prototypes
+
+The scratch structured solver processed two right-hand sides in the
+same species-tree traversal. On 108 captured RHS vectors and 400
+repetitions per arm, all six alternate-order AMD pairs reproduced the
+individual outputs, the recorded vector bits and independent residual
+checks. The replay also compared individual and paired results in the
+four supported rounding modes. Median serial and pair times were
+approximately 2.60 and 2.48 seconds. The initial scratch harness
+exited with a segmentation fault because the residual reader still
+referenced the scalar solver's RHS buffer. Giving the verifier the
+current RHS and its own scratch fixed the fault. Jobs 134813522 and
+134813580 retain both results. The paired solver remains a prototype.
+
+A local 192-placement unrestricted SPR probe compared one reconciliation
+worker with four and eight independent workers. Under a shared 64 MiB
+budget, duplicating the backends and partitioning the cache made the
+positive-transfer case take 34–60 seconds against 3.29–3.58 seconds
+with one worker. Giving each worker 64 MiB produced only small
+positive-transfer wall savings, used more CPU and increased the
+reconciliation-only peak substantially. All ordered scores matched.
+Independent workers remain experimental at this size.
+
+Keeping the recipient-mean table populated between candidate evaluations
+matched all four 256-evaluation positive-transfer pairs in job 134814347.
+The measured aggregation phase saved 0.10–0.14 s, while whole-process
+effects ranged from a 0.91 s reduction to a 2.02 s increase. Candidate
+crossing reuse remains experimental.
