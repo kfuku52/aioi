@@ -863,8 +863,10 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
     if(allow_workers && dtl && report.species_tree.nodes.size()>=256) {
         const bool dtlx=report.reconciliation=="DTLX";
         if(ordinary_dtl || (dtlx && eta==0)) verification_workers=limit;
-        // Genoa already shares coefficient reads across adjacent tiles.
-        else if(dtlx && eta>0 && !detail::reference_lu_prefers_paired_backward())
+        // At positive transfer, parallel dense tiles also shorten the
+        // verification on Genoa. Keep its established zero-transfer path.
+        else if(dtlx && eta>0 &&
+                (parameters.transfer>0 || !detail::reference_lu_prefers_paired_backward()))
             verification_workers=detail::positive_dtlx_verification_workers(options.threads,
                 report.alignment.masks.size(),report.species_tree.nodes.size(),detail::reference_lu_supports_four_workers());
     }
