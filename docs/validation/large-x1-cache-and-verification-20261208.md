@@ -215,3 +215,30 @@ pair. RF between each pair of unrooted fitted trees is zero on all
 502 tip labels. The exact cache changes target larger sizes than this
 family. The single timing pair per model shows different wall
 variation in the two directions. The biological gene tree is unknown.
+
+## Ordinary DTL controls
+
+The 800,000-evaluation zero-transfer DTL controls exercise branch and
+topology search with eta zero. Job 134814055 reproduced all scientific
+fields in two pairs. Elapsed time was 235.96 → 316.34 s on GTR+R4 Xeon
+and 335.00 → 325.56 s on LG+R4 EPYC. The GTR+R4 CPU times were
+517.42 → 526.23 s, and most of the elapsed difference was in the
+sequence preparation phase.
+
+Job 134815407 repeated the 800,000-evaluation controls in alternating
+orders on EPYC. GTR+R4 took 351.30 → 375.14 and 397.76 → 403.26 s.
+LG+R4 took 353.71 → 368.96 and 333.05 → 361.06 s. The scientific
+fields, candidate order, branch lengths and independent checks agree.
+The estimate of other activity on the selected cores ranged from
+58.50 to 66.53%, calculated by subtracting GNU time process CPU from
+the nonidle core ticks. Paired activity was 1.53 to 3.14 percentage
+points higher in the slower arms. CPU varied by +0.06–1.37% for
+GTR+R4 and +2.16–2.31% for LG+R4.
+
+Job 134817796 ran alternating 400,000-evaluation controls on two
+separate Xeon allocations. The matched GTR+R4 wall times were
+28.45 → 29.03 and 29.29 → 30.76 s. The LG+R4 times were
+34.51 → 34.34 and 34.86 → 35.35 s. All scientific fields agree
+and process CPU varies by at most 0.49% per pair. Other core activity
+ranged from 35.83 to 57.56%. These results document the elapsed
+variation and the limits of attributing it to either binary.
