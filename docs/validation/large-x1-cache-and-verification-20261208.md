@@ -242,3 +242,33 @@ separate Xeon allocations. The matched GTR+R4 wall times were
 and process CPU varies by at most 0.49% per pair. Other core activity
 ranged from 35.83 to 57.56%. These results document the elapsed
 variation and the limits of attributing it to either binary.
+
+## Prioritize cuts after the radius-four search
+
+The prototype records the best radius-four objective gain for each
+pruned edge in the preceding round. During the next unrestricted
+round it scans the 128 highest-ranked cuts first, then resumes the
+ordinary order for the remaining cuts. Targets within each cut keep
+their ordinary order. It can change which representation of an
+NNI-equivalent move is visited first. An enumeration test retained the
+same 666 distinct rooted topologies with changed order.
+
+Job 134814270 compared the cache build and this prototype on two
+eight-core Xeon 6966P-C allocations with the original ML stopping
+settings. The search caps were 2,400 s per arm. These elapsed times
+include final verification and output. All four runs stopped at the
+wall ceiling. RF uses all tips and the generating tree.
+
+| Model | Native joint log likelihood before → trial | RF | Evaluations before → trial | Wall s before → trial | Peak RSS MiB before → trial |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| B GTR+R4 DTL | −2,814,511.408030 → −2,814,511.408030 | 16 → 16 | 15,631,151 → 15,364,399 | 2,402.86 → 2,402.98 | 2,212.32 → 2,036.46 |
+| C LG+R4 DTLX | −1,269,463.952836 → −1,269,462.985770 | 44 → 44 | 12,825,810 → 12,627,391 | 2,404.13 → 2,404.22 | 2,728.18 → 2,729.78 |
+
+The B endpoints have identical tree files, likelihood components and
+fitted parameters. In C, the two traces agree through the decision to
+broaden. The final move is an NNI in the cache arm and an SPR in the
+priority arm. The fitted parameters and reconciliation likelihood
+agree, and the sequence log likelihood accounts for the +0.967067
+change. Both C arms finish in the eta-zero boundary stage. The C
+result motivated a two-hour paired comparison. The prototype is
+outside the default search.
