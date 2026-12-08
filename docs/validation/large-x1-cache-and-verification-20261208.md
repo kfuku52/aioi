@@ -106,3 +106,53 @@ matched all four 256-evaluation positive-transfer pairs in job 134814347.
 The measured aggregation phase saved 0.10–0.14 s, while whole-process
 effects ranged from a 0.91 s reduction to a 2.02 s increase. Candidate
 crossing reuse remains experimental.
+
+## Ordered SPR work
+
+Job 134814276 replayed the first 64 radius-four placements and 64
+unrestricted placements starting at offset 100,000 for B and 1,000,000
+for C. All 24 paired streams reproduced the move identities and the
+three likelihood components byte for byte. The indexed cache changes
+how many raw joins need computing, so the replay keeps those separate
+work counters outside the score comparison. The first run, 134814158,
+ended its comparison after treating the join count as a score field.
+Its saved first-window likelihoods agree.
+
+| Simulation | Radius | Transfer | Median reconciliation replay wall s before → after |
+| --- | ---: | ---: | ---: |
+| B | 4 | 0 | 0.83 → 0.06 |
+| B | 0 | 0 | 0.97 → 0.11 |
+| B | 4 | .01 | 89.06 → 3.48 |
+| B | 0 | .01 | 100.50 → 3.85 |
+| C | 4 | 0 | 0.93 → 0.07 |
+| C | 0 | 0 | 1.31 → 0.40 |
+| C | 4 | .01 | 95.68 → 3.43 |
+| C | 0 | .01 | 101.06 → 4.08 |
+
+These are three pairs per row on one bound physical Xeon core.
+The replay includes opening the signed files, iterator advancement and
+score publication. It measures reconciliation alone.
+
+## Sequence repeat-class screen
+
+A parent of a child whose site classes are all singletons has the
+identity representative map. One prototype skips the hash construction
+for those rows. The other also shares the representative token to
+avoid propagating an unchanged identity map along the frontier.
+
+Jobs 134813375 and 134813874 exposed an invalid empty-table read in
+the DNA projected branch kernel. The DNA candidate runs exited 139.
+They supplied no timing endpoints. The repaired kernels support an
+implicit identity map, including branch-length updates. Job 134814200
+completed all twelve repaired and baseline fits at 800,000 evaluations.
+Six scientific fields agreed in all four allocations, including the
+exact published tree, trace and independent final difference.
+
+| Model | Baseline wall s | Identity map s | Shared identity token s |
+| --- | ---: | ---: | ---: |
+| GTR+R4 | 235.47 | 224.19 | 257.80 |
+| GTR+R4 | 235.57 | 241.78 | 236.33 |
+| LG+R4 | 198.28 | 199.19 | 205.16 |
+| LG+R4 | 201.49 | 213.06 | 233.63 |
+
+The two prototypes showed no consistent end-to-end improvement.
