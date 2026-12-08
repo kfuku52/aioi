@@ -156,3 +156,37 @@ exact published tree, trace and independent final difference.
 | LG+R4 | 201.49 | 213.06 | 233.63 |
 
 The two prototypes showed no consistent end-to-end improvement.
+
+Enabling stable-child projection reuse on the shared-token prototype
+preserved the same outputs in all four further pairs (134814494).
+The GTR+R4 pairs took 253.10 → 302.64 s and 350.69 → 351.97 s.
+The LG+R4 pairs took 238.13 → 259.56 s and 240.45 → 274.41 s.
+This projection mode remains experimental.
+
+## Reproduction
+
+Use the signed A–C simulation suite from the [earlier large-tree tests](shirokane-six-hour-x-20261208.md).
+The cache baseline is `58fefe9a`. The cache commits are `4860d447` and
+`1511a9f6`. Genoa's dense final verifier change is `099fdf36`.
+Build Release with GCC 13.2 and the same registered BEAGLE source.
+The fixed-work CLI uses the following settings with the corresponding
+species tree, gene tree, alignment, mapping, datatype and rates file.
+
+```sh
+/usr/bin/time -v aioi infer \
+  --species-tree "$species" --gene-tree "$gene" --alignment "$alignment" \
+  --mapping "$mapping" --datatype "$datatype" --model "$model" \
+  --reconciliation DTLX --parameter-mode fixed --dtl-parameters "$rates" \
+  --x-rate fixed:0.02 --free-rate-rates 0.25,0.75,1.25,1.75 \
+  --free-rate-weights 0.25,0.25,0.25,0.25 --threads 8 --seed 0 \
+  --root-search fixed --root-support off --traceback-mode off \
+  --branch-optimization off --topology-moves spr --spr-radius 0 \
+  --spr-staging off --spr-batching off --nni-batching off \
+  --max-evaluations 160 --max-rounds 100000 --max-wall-seconds 420 \
+  --prefix "$prefix" --profile-timing "$profile"
+```
+
+The verification study uses 64 evaluations and a 360-second ceiling.
+For the 800,000-evaluation DTL controls, branch optimization is enabled,
+the X-rate flag is omitted and a 900-second ceiling protects each arm.
+The archived commands also emit progress logs.
