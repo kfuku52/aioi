@@ -1,3 +1,27 @@
+## December 8 — Large X1 cache admission and dense final verification
+
+The combined cache and verifier executable completed all 560 new
+fits on the standing 112-input, 20-family JC DNA suite. Each input
+used one worker and a common 60-second ceiling. Missing, failed,
+partial, timed-out and reused counts were zero. All tree hashes,
+objectives, eta estimates, RF and quartet results matched the
+preceding December 8 run. The audit verified 13,440 output hashes.
+
+| Method | Version | Successful / planned | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.1709 | 11.24 |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.1768 | 11.28 |
+| aioi DL | 0.1.50-dev | 112/112 | 0.1336 | 0.2411 | 7.01 |
+| aioi DTL | 0.1.50-dev | 112/112 | 0.1046 | 0.2239 | 7.28 |
+| aioi DTLX | 0.1.50-dev | 112/112 | 0.0866 | 0.5592 | 9.25 |
+
+The macOS arm64 Release executable SHA-256 is
+`e2d4a596d43d4b7d96d797c028cf9ca6dfe5f5c4a11891939c0ade1e8c0039cf`.
+The DTLX cache change targets large R4 workloads. This standing JC
+comparison shares a deadline and the methods consume different
+wall times and evaluation counts.
+[Matched large R4 comparisons](validation/large-x1-cache-and-verification-20261208.md)
+
 ## December 8 — Compact reconciliation and batched reference LU
 
 All 560 fresh fits completed on the standing 112-input, 20-family suite.

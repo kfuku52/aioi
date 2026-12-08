@@ -1,3 +1,19 @@
+## December 8 — Large X1 cache admission and dense final verification
+
+At zero transfer and positive eta, the large X1 inside cache can
+retain more entries within the existing 64 MiB byte ceiling. At
+positive transfer, normal large X1 scoring prioritizes completed deep
+clades. Dense independent final verification can use two ordered
+tiles on Genoa for positive transfer. At 160 fixed evaluations with
+T=.01 and eta=.02, the matched cache comparisons took 239.01 → 23.96 s
+on GTR+R4 Xeon and 372.42 → 44.48 s on LG+R4 EPYC. Joint likelihoods,
+branches, traces, independent checks and RF agreed. At T=0 the time
+reductions were 18–20% and maximum RSS grew by 51–83 MiB. The separate
+positive-transfer two-worker verifier shortened complete EPYC
+64-evaluation runs by 6–9 s. Both optimizations are covered by the
+101 native/reference macOS tests, 78 GCC cache-build CTests and the
+fresh 560-fit standing panel. [Validation and measured limits](validation/large-x1-cache-and-verification-20261208.md)
+
 ## December 8 — Compact inside rows and batched reference LU
 
 Large zero-transfer inside rows now allocate only their mapped species
