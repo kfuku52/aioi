@@ -190,3 +190,28 @@ The verification study uses 64 evaluations and a 360-second ceiling.
 For the 800,000-evaluation DTL controls, branch optimization is enabled,
 the X-rate flag is omitted and a 900-second ceiling protects each arm.
 The archived commands also emit progress logs.
+
+## Normal stopping on the 502-tip plant family
+
+Job 134814076 tested the baseline and both cache changes on
+Triphyophyllum OG0000042, with 502 copies across 24 species. The
+alignments have 1,503 nucleotide columns and 501 protein columns.
+Both programs in each pair start from the same stored IQ-TREE 3.1.4
+tree. The fits use ML DTLX with auto eta, adaptive radius-four and
+unrestricted SPR, all-root search and the one-log-unit stopping
+threshold. Search starts from the observed tree without sequence
+seeding. Each arm has eight bound Xeon cores and a 3,600-second
+safeguard.
+
+| Model | Evaluations | Joint log likelihood | Fitted eta | Wall s before → after | Peak RSS MiB before → after |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| GTR+R4 | 13,924,328 | −154,189.899263 | 0 | 1,026.18 → 1,074.19 | 599.98 → 601.58 |
+| LG+R4 | 7,082,865 | −80,195.315157 | .128016555 | 1,075.98 → 1,045.50 | 799.75 → 799.41 |
+
+All four fits exited successfully after two small unrestricted SPR
+rounds. Tree hashes including branches, likelihood components, fitted
+parameters, trace and independent verification agree within each
+pair. RF between each pair of unrooted fitted trees is zero on all
+502 tip labels. The exact cache changes target larger sizes than this
+family. The single timing pair per model shows different wall
+variation in the two directions. The biological gene tree is unknown.
