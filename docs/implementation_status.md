@@ -11,8 +11,8 @@ branches, traces, independent checks and RF agreed. At T=0 the time
 reductions were 18–20% and maximum RSS grew by 51–83 MiB. The separate
 positive-transfer two-worker verifier shortened complete EPYC
 64-evaluation runs by 6–9 s. Both optimizations are covered by the
-101 native/reference macOS tests, 78 GCC cache-build CTests and the
-fresh 560-fit standing panel. [Validation and measured limits](validation/large-x1-cache-and-verification-20261208.md)
+101 macOS Release/reference tests, 78 Shirokane GCC Release tests
+(job 134816004) and the fresh 560-fit standing panel. [Validation and measured limits](validation/large-x1-cache-and-verification-20261208.md)
 
 ## December 8 — Compact inside rows and batched reference LU
 
