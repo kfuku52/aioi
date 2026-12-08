@@ -1,3 +1,25 @@
+## December 8 — Exact large-tree SPR scoring
+
+On the standing 112-input, 20-family JC suite, all 560 fresh macOS arm64
+Release fits completed with one worker and a common 60-second wall
+ceiling. Reused, partial, timeout, failed and missing counts were zero.
+Tree hashes, objectives, eta, RF and quartet metrics matched the
+December 7 records. The audit checked 13,440 output file hashes.
+Consumed times and evaluation counts varied by method.
+
+| Method | Version | Successful / planned | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.1762 | 11.25 |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.1819 | 11.30 |
+| aioi DL | 0.1.50-dev | 112/112 | 0.1336 | 0.2496 | 7.15 |
+| aioi DTL | 0.1.50-dev | 112/112 | 0.1046 | 0.2316 | 7.42 |
+| aioi DTLX | 0.1.50-dev | 112/112 | 0.0866 | 0.5926 | 9.36 |
+
+The aioi executable SHA-256 is
+`b09cbffef7b674d8b103d156ac9ef340f9019241e5bdb8d6c57dd452f6f5433a`.
+The separate Shirokane R4 jobs exercise the large-tree kernels.
+[Measurements and scope](validation/exact-large-spr-20261208.md)
+
 ## December 7 — Adaptive SPR and ordered pruning
 
 The adopted macOS arm64 Release binary completed 560 fresh JC fits on the

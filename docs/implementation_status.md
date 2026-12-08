@@ -1,3 +1,23 @@
+## December 8 — Exact large-tree SPR scoring
+
+The eta-zero and transfer-zero inside recurrence solves only the species
+ancestors of each clade's mapped tips in the existing large-tree evaluator.
+The ordered zero-transfer Shirokane replays took 2.55 → 1.44 and 2.96 → 1.78 s,
+with exact scores across both families and the positive-transfer controls.
+In the 800,000-evaluation DTL CLI pairs, wall fell from 562.79 to
+535.03 s for GTR+R4 and from 320.52 to 286.64 s for LG+R4. Likelihoods,
+search traces, trees and independent verification matched.
+
+Native x86-64 pruning on large DNA and protein trees uses a reusable
+bounded table for ordered child site-pattern pairs. Median wall fell by
+18.9–44.6% in the six matched sequence windows, with exact scores and
+peak RSS within 1 MiB per pair. Whole CLI wall fell by 32.4% and 17.6%
+in the 800,000-evaluation GTR+R4 and LG+R4 pairs with identical outcomes.
+macOS Release/reference passed 101 CTests,
+and Shirokane Release passed 78 native CTests. All 560 fresh standing
+fits reproduced the previous science. [Matched measurements, conditions
+and limits](validation/exact-large-spr-20261208.md)
+
 ## December 7 — Large adaptive SPR and parallel candidate pruning
 
 Adaptive radius-four SPR on trees with at least 4,096 gene tips expands on
