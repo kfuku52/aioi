@@ -69,14 +69,50 @@ with branches, likelihoods and independent reconciliation verification.
 | 134757490.2 | C LG+R4 | Ancestor-path solve | 320.52 | 286.64 | 1,649.93 | 1,648.85 |
 | 134757791.1 | B GTR+R4 | Site-pattern table after ancestor solve | 531.77 | 359.44 | 1,429.45 | 1,428.21 |
 | 134757791.2 | C LG+R4 | Site-pattern table after ancestor solve | 301.58 | 248.38 | 1,647.95 | 1,647.83 |
+| 134760651.1 | B GTR+R4 | Ancestor-path normalization and root mass | 350.60 | 323.59 | 1,428.00 | 1,428.17 |
+| 134760651.2 | C LG+R4 | Ancestor-path normalization and root mass | 273.10 | 261.19 | 1,647.90 | 1,647.87 |
+| 134760758.1 | B GTR+R4 | All three changes versus `aac0c253` | 516.60 | 307.23 | 1,428.47 | 1,430.85 |
+| 134760758.2 | C LG+R4 | All three changes versus `aac0c253` | 340.12 | 284.80 | 1,649.61 | 1,647.88 |
 
 The ancestor-path solve reduced whole-process wall by 4.9% for GTR+R4
 and 10.6% for LG+R4. The subsequent site-pattern table reduced wall
 by 32.4% and 17.6% in separate matched pairs.
 
+The normalization follow-up works over the same path as the solve.
+If the mapped clade's LCA is the species root, the root probability
+uses the sole supported origin directly. The follow-up reduced wall
+by another 7.7% and 4.4% in the matched CLI pairs.
+
+## Positive-eta X1 with zero transfer
+
+Every complete X1 rotation covers the same mapped leaves as the original
+clade. The intermediate pair uses its own species LCA, then the final
+join uses the LCA of the full clade. The existing normalized solver
+and the ordinary accumulation over X1 terms give the same scores.
+
+The fixed-work CLI pairs used the same fixed rates, `--x-rate fixed:0.02`,
+fixed rooting, branch optimization off and 160 evaluations per arm. Every
+pair matched the tree and branch lengths, model, trace, likelihoods and
+independent reconciliation verification.
+
+| Job | Panel | Change | Base wall s | Trial wall s | Base peak MiB | Trial peak MiB |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| 134761765.1 | B GTR+R4 DTLX | Ancestor rotations | 82.96 | 42.99 | 2,168.95 | 2,166.89 |
+| 134761765.2 | C LG+R4 DTLX | Ancestor rotations | 79.33 | 45.75 | 3,545.95 | 3,543.63 |
+| 134763767.1 | B GTR+R4 DTLX | Ancestor mixture accumulation | 46.52 | 43.19 | 2,166.59 | 2,167.30 |
+| 134763767.2 | C LG+R4 DTLX | Ancestor mixture accumulation | 50.43 | 47.13 | 3,543.70 | 3,543.61 |
+| 134764252.1 | B GTR+R4 DTLX | Combined source versus `aac0c253` | 88.97 | 42.40 | 2,168.82 | 2,166.66 |
+| 134764252.2 | C LG+R4 DTLX | Combined source versus `aac0c253` | 108.02 | 68.11 | 3,545.75 | 3,544.23 |
+
+The mixture follow-up sums and normalizes over the shared ancestor path.
+In job 134762760, the ordered scores matched in all 12 paired
+64-placement windows at eta 0.02 or 0.08. Against ancestor rotations
+alone, median wall fell from 8.05 to 6.35 and from 8.21 to 6.23 s
+on B. The C medians were 8.02 to 6.33 and 8.21 to 6.50 s.
+
 The combined macOS arm64 Release/reference source passed 101 CTests.
 The Shirokane GNU x86-64 Release source passed 78 native CTests.
-The macOS `b09cbffef7b674d8b103d156ac9ef340f9019241e5bdb8d6c57dd452f6f5433a`
+The macOS `0c1c237db118c7082d9a31de5f75769db63640fe9e30250cdc024d369aeb1929`
 binary completed all 560 fresh standing fits. All measured tree hashes,
 objective values, eta and RF/quartet metrics matched the December 7
 records. The output inventory audit checked 13,440 file hashes.

@@ -18,6 +18,18 @@ and Shirokane Release passed 78 native CTests. All 560 fresh standing
 fits reproduced the previous science. [Matched measurements, conditions
 and limits](validation/exact-large-spr-20261208.md)
 
+Normalization and the root probability now use the same zero-transfer
+support. Large X1 rotations and mixtures at positive eta also use their
+mapped species ancestors. Relative to `aac0c253`, same-allocation DTL
+fits at 800,000 evaluations took 516.60 → 307.23 s for GTR+R4 and
+340.12 → 284.80 s for LG+R4. The DTLX pairs at fixed eta 0.02,
+fixed branches and 160 evaluations took 88.97 → 42.40 s and
+108.02 → 68.11 s. Each pair reproduced the final tree with branches,
+likelihoods and trace. Peak RSS differed by less than 2.4 MiB in these
+four pairs. The final build passed 101 macOS Release/reference CTests,
+78 Linux x86-64 Release CTests and all 560 standing fits.
+[Matched endpoints and scope](validation/exact-large-spr-20261208.md)
+
 ## December 7 — Large adaptive SPR and parallel candidate pruning
 
 Adaptive radius-four SPR on trees with at least 4,096 gene tips expands on

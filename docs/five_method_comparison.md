@@ -9,14 +9,14 @@ Consumed times and evaluation counts varied by method.
 
 | Method | Version | Successful / planned | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
 | --- | --- | ---: | ---: | ---: | ---: |
-| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.1762 | 11.25 |
-| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.1819 | 11.30 |
-| aioi DL | 0.1.50-dev | 112/112 | 0.1336 | 0.2496 | 7.15 |
-| aioi DTL | 0.1.50-dev | 112/112 | 0.1046 | 0.2316 | 7.42 |
-| aioi DTLX | 0.1.50-dev | 112/112 | 0.0866 | 0.5926 | 9.36 |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.1777 | 11.25 |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.1836 | 11.29 |
+| aioi DL | 0.1.50-dev | 112/112 | 0.1336 | 0.2527 | 7.16 |
+| aioi DTL | 0.1.50-dev | 112/112 | 0.1046 | 0.2358 | 7.27 |
+| aioi DTLX | 0.1.50-dev | 112/112 | 0.0866 | 0.5870 | 9.31 |
 
 The aioi executable SHA-256 is
-`b09cbffef7b674d8b103d156ac9ef340f9019241e5bdb8d6c57dd452f6f5433a`.
+`0c1c237db118c7082d9a31de5f75769db63640fe9e30250cdc024d369aeb1929`.
 The separate Shirokane R4 jobs exercise the large-tree kernels.
 [Measurements and scope](validation/exact-large-spr-20261208.md)
 
