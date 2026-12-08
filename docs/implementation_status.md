@@ -1,3 +1,18 @@
+## December 8 — Compact inside rows and batched reference LU
+
+Large zero-transfer inside rows now allocate only their mapped species
+ancestor path. Dense pivoted LU still constructs the independent final
+reference and uses the original matrix for residuals. Batches with sparse
+factors skip exact zero coefficients during substitution.
+
+In two reciprocal Shirokane pairs per model at 160 fixed DTLX evaluations,
+combined wall fell by 56.8% on B GTR+R4 and 51.4% on C LG+R4. The four
+pairs gave identical trees, scores, traces and independent verification,
+with approximately 47 MiB less peak RSS. These are fixed-work
+measurements using T=0 and eta=0.02. The compiled macOS arm64
+Release/reference build passed 101 CTests and reproduced the scientific
+outputs of all 560 standing fits. [Validation and limits](validation/sparse-reconciliation-and-lu-20261208.md)
+
 ## December 8 — Exact large-tree SPR scoring
 
 The eta-zero and transfer-zero inside recurrence solves only the species

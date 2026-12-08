@@ -1,3 +1,25 @@
+## December 8 — Compact inside rows and batched reference LU
+
+All 560 fresh fits completed on the standing 112-input, 20-family suite.
+Each input used one worker, JC and a common 60-second wall ceiling.
+Missing, failed, partial, timed-out and reused counts were zero.
+Tree hashes, objectives, eta, RF and quartets matched the previous
+December 8 run. The audit verified 13,440 output files.
+
+| Method | Version | Successful / planned | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.1926 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.2074 | 11.31 |
+| aioi DL | 0.1.50-dev | 112/112 | 0.1336 | 0.2678 | 7.22 |
+| aioi DTL | 0.1.50-dev | 112/112 | 0.1046 | 0.2496 | 7.34 |
+| aioi DTLX | 0.1.50-dev | 112/112 | 0.0866 | 0.6242 | 9.24 |
+
+The macOS arm64 Release executable SHA-256 is
+`1931edd93b47da2015d6490ec4186e6ffe1090d1ea0baac027db5b79b02090e8`.
+The ceiling is shared, and the methods consumed different wall times and
+evaluation counts. The timings describe this standing run.
+[Matched Shirokane R4 measurements](validation/sparse-reconciliation-and-lu-20261208.md)
+
 ## December 8 — Exact large-tree SPR scoring
 
 On the standing 112-input, 20-family JC suite, all 560 fresh macOS arm64

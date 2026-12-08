@@ -1,0 +1,87 @@
+# Compact reconciliation rows and batched reference LU
+
+The Shirokane inputs are the existing B GTR+R4 and C LG+R4 simulations,
+each with 10,000 gene tips across 1,000 species. B has 768 DNA columns
+and C has 256 amino acid columns. Each pair used the same eight bound
+physical cores on AMD EPYC 9654 with GCC 13.2 Release. The baseline was
+`c2f22ade`, which reports aioi 0.1.50-dev. Wall time includes final
+verification and output. Peak RSS is the high-water mark from GNU time.
+
+The optimized scorer stores the exact zero-transfer inside support by depth
+along each clade's species root-to-LCA path. Dense operands and the public
+inside representation retain their ordinary layout. The independent final
+verifier still builds and pivots its dense matrix. Its batched substitution
+indexes the nonzero factors when there is little fill and visits them in
+the original column order. The per-column residual still uses the original
+matrix. Sparse factor indexing is disabled under an explicit memory plan.
+
+## Matched DTLX work
+
+The DTLX CLI pairs use all 10,000 tips with fixed R4, root, branch lengths,
+D/L rates, T=0, eta=0.02, unrestricted SPR and 160 evaluations. Every row
+reached its evaluation limit with the same tree and branch lengths, fitted
+model, log-likelihoods, trace and independent final reconciliation check.
+RF is the unrooted split distance to the generating tree on all tips.
+The two repetitions in the LU and integrated panels alternate launch order.
+
+| Shirokane job and task | Trial | Panel | Wall s base → trial | Peak RSS MiB base → trial | Native joint log-likelihood | RF |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| 134786226.1 | Compact inside rows | B GTR+R4 | 43.81 → 38.26 | 2,166.76 → 2,119.22 | −3,016,942.490 | 120 |
+| 134786226.2 | Compact inside rows | C LG+R4 | 45.15 → 41.31 | 3,544.76 → 3,496.38 | −1,305,853.774 | 114 |
+| 134786600.1 | Sparse LU substitution | B GTR+R4 | 41.81 → 23.69 | 2,166.79 → 2,166.80 | −3,016,942.490 | 120 |
+| 134786600.2 | Sparse LU substitution | C LG+R4 | 47.64 → 28.12 | 3,544.11 → 3,543.63 | −1,305,853.774 | 114 |
+| 134786600.3 | Sparse LU substitution | B GTR+R4 | 41.51 → 23.53 | 2,166.64 → 2,166.72 | −3,016,942.490 | 120 |
+| 134786600.4 | Sparse LU substitution | C LG+R4 | 47.94 → 28.19 | 3,543.64 → 3,544.27 | −1,305,853.774 | 114 |
+| 134787881.1 | Both changes | B GTR+R4 | 49.61 → 21.61 | 2,166.81 → 2,119.16 | −3,016,942.490 | 120 |
+| 134787881.2 | Both changes | C LG+R4 | 44.25 → 21.72 | 3,543.60 → 3,497.02 | −1,305,853.774 | 114 |
+| 134787881.3 | Both changes | B GTR+R4 | 50.14 → 21.48 | 2,166.57 → 2,119.09 | −3,016,942.490 | 120 |
+| 134787881.4 | Both changes | C LG+R4 | 44.91 → 21.63 | 3,543.57 → 3,496.80 | −1,305,853.774 | 114 |
+
+The median paired reductions with both changes were 56.8% for B and
+51.4% for C. Peak RSS fell by approximately 47 MiB on both panels.
+The sampled timed phases in the LU-only pairs put ordered forward
+and backward substitution at 18–20 s before and 0.23–0.28 s after.
+The two separately submitted T=0.01 controls in each of 134786600 and
+134787881, tasks 5 and 6, rejected the high-duplication parameter
+combination as non-subcritical in both arms. Those four pairs have no
+fitted endpoint and are excluded from timing summaries. Job 134787851
+repeats the positive-transfer control with lower duplication.
+
+## Regression coverage
+
+The macOS arm64 Release/reference build passed 101 CTests. A new LU test
+exercises the compact factor index with a pivot, multiple full RHS tiles,
+a single-column tail, and captured leaf products. The large inside test
+covers eta 0, 0.02 and 1, plus a family confined within a proper species
+subtree and interleaved large and small trees on one backend. The fresh
+standing comparison used 560 fits and checked 13,440 output hashes.
+See the [standing comparison](../five_method_comparison.md) for scope.
+
+## DTL work and the cache follow-up
+
+The first zero-transfer DTL pairs used 800,000 evaluations with branch
+optimization enabled. Compact values reduced peak RSS by 47–48 MiB.
+Wall rose from 310.79 to 345.03 s on B GTR+R4 and from 245.05 to 264.78 s
+on C LG+R4, with identical scientific outputs. The profile attributed
+most of the increase to inside preparation. The same 64 MiB cache kept
+more clades, crossing the weak shape registry's sweep threshold more
+frequently.
+
+The follow-up batches expired weak-entry collection and merges short
+species copy-count rows in ascending species order. Larger count rows
+keep a dense representation. The leaf uses its own exact ancestor
+path. Three reciprocal-order macOS arm64 Release replays per panel
+scored 8,192 unrestricted placements from offsets 100,000 (B) and
+1,000,000 (C). The ordered likelihood streams matched exactly.
+Median reconciliation replay time dropped from 0.870 to 0.171 s on B
+and 1.168 to 0.475 s on C. Before batching and compact counts, the compact
+value layout alone took 1.037 and 1.394 s in those replays. Shirokane
+jobs 134789850 and 134790270 isolate the sweep change and its combination
+with compact counts on full DTL CLI fits.
+
+As a real-data regression check, the existing Triphyophyllum project
+OG0000042 alignments, with 502 tips, were scored in 1,024-evaluation
+fixed-rate DTLX runs beginning at the stored IQ-TREE trees. The baseline
+and integrated intermediate binary reproduced the same model, scores,
+search history, final trees, and independent verification residual for
+GTR+R4 and LG+R4. Both pairs reached their evaluation cap.
