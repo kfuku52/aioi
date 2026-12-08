@@ -8,6 +8,31 @@ The wall column includes finalization. Peak RSS is the GNU time process
 high-water mark. RF is the unrooted split distance to the generating
 gene tree on all verified tips.
 
+## Six-hour comparison
+
+Job 134649359 compared `7be4818f` and `c2180124` within each allocation,
+with reciprocal arm order across panels. Both sources identify as aioi
+0.1.50-dev. All eight arms reached the 21,600-second application search
+ceiling and returned independently verified native likelihoods.
+The DTLX arms finished in the eta-zero boundary stage.
+
+| Panel | Native joint base → adopted | Joint gain | RF base → adopted | Wall s base → adopted | Peak RSS MiB base → adopted |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| B GTR+R4 DTL | −2,815,001.114 → −2,814,511.408 | +489.706 | 20 → 16 | 21,608.47 → 21,608.56 | 2,779.37 → 2,916.93 |
+| A LG+R4 DTLX | −1,308,070.241 → −1,308,056.885 | +13.356 | 32 → 50 | 21,611.14 → 21,607.30 | 3,182.32 → 4,851.28 |
+| C GTR+R4 DTL | −2,908,691.029 → −2,907,751.022 | +940.007 | 34 → 20 | 21,606.01 → 21,609.91 | 2,581.47 → 2,881.87 |
+| C LG+R4 DTLX | −1,269,648.678 → −1,269,463.953 | +184.725 | 34 → 44 | 21,607.49 → 21,608.06 | 3,694.99 → 3,595.62 |
+
+Every panel scored more unrestricted candidates by the last progress tick.
+The baseline and adopted counts, in table order, were 8.39 and 10.65 million,
+10.10 and 20.04 million, 8.18 and 10.95 million, and 10.42 and 16.66 million.
+Each unrestricted scan allowed approximately 400 million candidates.
+Native sequence preparation, inside recurrences and linear solves led
+the measured work in the adopted arms. The same-tree and same-score
+speedups on those paths are in the [fixed-evaluation report](exact-large-spr-20261208.md).
+The auxiliary IQ-TREE/common DTL collector 134649382 began after the
+six-hour pairs published their endpoints.
+
 ## Early X1 handoff
 
 Job 134649734 compares auto-X with an immediate eta profile after the
@@ -28,6 +53,11 @@ The faster replay estimated positive eta in both panels and improved
 both RF values. Its native objective decreased by 5.12 and 13.26 log
 units. Early handoff remains experimental.
 
+The auxiliary common-score collector 134756624 independently reproduced
+all four RF values. All four first fixed-topology IQ-TREE refits reached
+the 3,600-second refit ceiling. Common refitted joint scores are missing
+for those four arms.
+
 ## Forty-minute matched ML checks
 
 Job 134758296 used automatic ML fitting and the same 2,400-second
@@ -44,3 +74,17 @@ The accelerated processes entered unrestricted SPR earlier. The progress
 counts describe the work reached under the common wall ceiling. The
 [matched evaluation comparisons](exact-large-spr-20261208.md) measure
 speed at a fixed amount of work.
+
+## Ranked-move storage trial
+
+Job 134758706 tested deque storage for ranked candidates on A LG+R4 DTLX.
+The 3,200-second search ceilings returned the same native likelihood
+and RF of 50. Process wall was 3,207.28 s with the vector and 3,206.24 s
+with the deque. Peak RSS decreased from 2,551.16 to 2,519.46 MiB.
+The deque arm entered unrestricted SPR earlier and scored 2,200,184
+placements by its last progress tick, compared with 1,727,796.
+
+At matched evaluation counts on job 134758705, the deque took
+301.10 vs 288.64 s for B GTR+R4 and 201.60 vs 191.41 s for
+A LG+R4. Both pairs reproduced the exact tree, likelihood and trace.
+Peak RSS fell by 4.06 and 3.71 MiB. The storage change is experimental.

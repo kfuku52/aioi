@@ -111,6 +111,9 @@ DTL, A protein DTLX, C DNA DTL and C protein DTLX. Each process has a six-hour
 application search ceiling and eight workers. The independent scoring
 collector is 134649382.
 
+The [completed six-hour and early-handoff comparisons](shirokane-six-hour-x-20261208.md)
+report the native endpoints, truth RF, whole elapsed time and peak RSS.
+
 ## Verification and reuse
 
 The combined macOS Release binary passed 101 CTests with the mathematical

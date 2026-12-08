@@ -37,6 +37,13 @@ zero-transfer rotations improved RF on two simulated panels and
 lowered native objectives by 5.12 and 13.26 log units. The handoff
 is experimental. [Time-limited ML and X1 measurements](validation/shirokane-six-hour-x-20261208.md)
 
+All four 10,000-tip six-hour pairs returned verified endpoints. The
+adaptive SPR and parallel-pruning build improved the native objective
+in every panel. RF fell in both DNA/DTL panels and rose in both
+protein/DTLX panels. The protein/DTLX runs reached the ceiling in the
+eta-zero phase. Peak RSS and elapsed values for each arm are in the
+[six-hour comparison](validation/shirokane-six-hour-x-20261208.md#six-hour-comparison).
+
 ## December 7 — Large adaptive SPR and parallel candidate pruning
 
 Adaptive radius-four SPR on trees with at least 4,096 gene tips expands on
