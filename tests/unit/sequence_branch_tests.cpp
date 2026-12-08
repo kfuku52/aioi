@@ -68,7 +68,7 @@ void check_parallel_branch_sweep() {
         const bool dna=datatype==aioi::Datatype::dna;
         const unsigned alphabet=dna?4:20;
         aioi::Alignment alignment;
-        alignment.sites=alignment.columns=193;
+        alignment.sites=alignment.columns=dna?513:193;
         std::mt19937_64 random(54);
         for(const auto& label:tree.leaf_labels()) {
             auto& row=alignment.masks[label];
@@ -85,20 +85,34 @@ void check_parallel_branch_sweep() {
         const auto model=aioi::make_substitution(aioi::parse_model(dna?"GTR+R4":"LG+R4",datatype),
                                                  datatype,parameters);
         aioi::SequenceLikelihood serial(alignment,model,true,true), parallel(alignment,model,true,true);
-        parallel.set_model_fit_workers(4);
         aioi::SearchModel serial_search{serial}, parallel_search{parallel};
         aioi::SearchOptions options;
         options.max_evaluations=2200;
         options.max_rounds=1;
         const auto a=aioi::search_joint(tree,serial_search,options);
-        const auto b=aioi::search_joint(tree,parallel_search,options);
+        // Reuse the likelihood owner when the configured worker count shrinks
+        // and grows. The extra workers must resume without replaying old jobs.
+        const auto check=[&](unsigned workers) {
+            parallel.set_model_fit_workers(workers);
+            const auto b=aioi::search_joint(tree,parallel_search,options);
+            expect(a.evaluations==b.evaluations && a.branch_updates==b.branch_updates &&
+                   a.trace==b.trace && bits({a.score.sequence},{b.score.sequence}) &&
+                   aioi::canonical_newick(a.tree)==aioi::canonical_newick(b.tree),
+                   "Parallel branch verification changed the search path");
+        };
+        if(dna) {
+            check(8);
 #if defined(__x86_64__) && (defined(__GNUC__) || defined(__clang__))
-        expect(parallel.branch_rescore_workers_used()==3,"Eligible branch path did not use three site bands");
+            expect(parallel.branch_rescore_workers_used()==8,"Eligible branch path did not use eight site bands");
 #endif
-        expect(a.evaluations==b.evaluations && a.branch_updates==b.branch_updates &&
-               a.trace==b.trace && bits({a.score.sequence},{b.score.sequence}) &&
-               aioi::canonical_newick(a.tree)==aioi::canonical_newick(b.tree),
-               "Parallel branch verification changed the search path");
+            check(4);
+            check(8);
+        } else {
+            check(4);
+#if defined(__x86_64__) && (defined(__GNUC__) || defined(__clang__))
+            expect(parallel.branch_rescore_workers_used()==3,"Eligible branch path did not use three site bands");
+#endif
+        }
     }
 }
 

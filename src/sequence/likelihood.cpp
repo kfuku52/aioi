@@ -360,6 +360,8 @@ void protein_branch_rows(std::span<double> output,std::span<double> scales,
 // by another worker is computed locally using the same child values.
 class BranchRescoreWorkers {
 public:
+    static constexpr unsigned primary_workers=4; // Includes the calling thread.
+
     struct Row {
         std::span<double> output, scales;
         std::array<std::span<const double>,2> children;
@@ -376,7 +378,8 @@ public:
             const std::lock_guard lock(mutex_);
             stopping_=true;
         }
-        ready_.notify_all();
+        primary_ready_.notify_all();
+        extra_ready_.notify_all();
     }
 
     void prepare(unsigned workers) {
@@ -399,7 +402,10 @@ public:
             pending_=workers-1;
             ++generation_;
         }
-        ready_.notify_all();
+        primary_ready_.notify_all();
+        // Branch optimization can leave eight workers resident. SPR uses
+        // at most four, so keep the extra workers asleep on those dispatches.
+        if(workers>primary_workers) extra_ready_.notify_all();
         run(0);
         std::unique_lock lock(mutex_);
         done_.wait(lock,[this] {return pending_==0;});
@@ -445,12 +451,12 @@ private:
     }
 
     void work(std::size_t number,std::size_t seen) {
+        auto& ready=number<primary_workers?primary_ready_:extra_ready_;
         std::unique_lock lock(mutex_);
         while(true) {
-            ready_.wait(lock,[&] {return stopping_ || generation_!=seen;});
+            ready.wait(lock,[&] {return stopping_ || (generation_!=seen && number<active_);});
             if(stopping_) return;
             seen=generation_;
-            if(number>=active_) continue;
             lock.unlock();
             run(number);
             lock.lock();
@@ -459,7 +465,7 @@ private:
     }
 
     std::mutex mutex_;
-    std::condition_variable ready_,done_;
+    std::condition_variable primary_ready_,extra_ready_,done_;
     bool stopping_=false;
     unsigned active_=0, pending_=0, states_=0;
     std::size_t generation_=0,sites_=0;
@@ -1836,7 +1842,7 @@ struct SequenceLikelihood::Impl {
              (substitution.states==20 && !profile_edge && !block_patterns && bounded_observations && model_fit_workers>1 &&
               taxa.size()>=4096 && sites<=512 && eligible_cherry_model(substitution) &&
               long_branch_rows_fit(tree,order))) ?
-            std::min({model_fit_workers,static_cast<unsigned>(sites/64),parallel_spr?4u:8u}) : 1;
+            std::min({model_fit_workers,static_cast<unsigned>(sites/64),parallel_spr?BranchRescoreWorkers::primary_workers:8u}) : 1;
         bool parallel=workers>1;
         std::span<std::size_t> overflow_representatives;
         std::uint64_t pinned=0;
