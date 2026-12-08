@@ -20,6 +20,15 @@ median wall fell from 324.57 to 271.33 s on B GTR+R4 and from 263.63
 to 226.16 s on C LG+R4, with identical endpoints and traces and
 58–60 MiB less peak RSS. [Validation and limits](validation/sparse-reconciliation-and-lu-20261208.md)
 
+## December 8 — Experimental SPR restart and X1 handoff
+
+No early restart was accepted in four paired 40-minute ML comparisons.
+Both adaptive eta probe comparisons stayed at eta zero. Re-evaluating
+their final trees at fixed rates over a finer eta grid gave gains of
+at most 0.267 on B GTR+R4 and 0.100 on C LG+R4, below the 1.0 handoff
+threshold. The experiments remain outside the default search.
+[Endpoints, resources and conditions](validation/large-spr-restart-and-eta-probe-20261208.md)
+
 ## December 8 — Exact large-tree SPR scoring
 
 The eta-zero and transfer-zero inside recurrence solves only the species
