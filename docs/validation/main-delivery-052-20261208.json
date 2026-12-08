@@ -1,0 +1,177 @@
+{
+  "version": "0.1.52-dev",
+  "pre_push_main": "9af6fc0b64b53a77ca0626f57215ca99c258fb46",
+  "tested_source": "8599c6445a6358f6147bff5c7c45ffa9b6db78e2",
+  "macos_release": {
+    "native_tests": 87,
+    "reference_tests": 111,
+    "installed_version_contract": "pass",
+    "executable_sha256": "c328fe066f8a7d8d197b19bc0801cc1d50a9d01744ff0b55498610b532b06ab4"
+  },
+  "shirokane_release": {
+    "job": "134827850",
+    "tests": 78,
+    "executable_sha256": "3b1fba9e7315d7c4a48b2d8917f240df49aeb4a420554055e31c15e9af6e7da5"
+  },
+  "linux_sanitizers": {
+    "environment": "Ubuntu 24.04 arm64 container, Clang 18",
+    "tests": 83,
+    "sanitizers": [
+      "ASan",
+      "UBSan",
+      "LSan"
+    ],
+    "binary_sha256": "4ec7a42069f058f842e2b30c4d9fba22f29b6d07cffebad918fdaa2d6cf3b5bf",
+    "container_image": "sha256:10e4e5c703ae64f9436e671f066cbd14bafc78b668f2ccc74d7ca2a24a2aa9f4",
+    "first_attempt": {
+      "job": "134827862",
+      "outcome": "ASan could not reserve shadow address space under the scheduler virtual-memory limit"
+    }
+  },
+  "specification_manifest": {
+    "verified_files": 21,
+    "manifest_sha256": "08cfe1fd80278e79652e7382d6fa82f73a723119967c8521fc0ab654725c00fa"
+  },
+  "standing": {
+    "rows": 560,
+    "fresh": 560,
+    "statuses": {
+      "success": 560
+    },
+    "changed": {
+      "status": 0,
+      "tree_sha256": 0,
+      "metrics": 0,
+      "eta": 0,
+      "objective": 0
+    },
+    "checked_files": 13440,
+    "datasets": 112,
+    "independent_families": 20,
+    "workers": 1,
+    "common_wall_ceiling_seconds": 60,
+    "protocol_sha256": "c85c0de3343e6365bde0c35217edf1518cadfc0ee0e04d90a8f1b31bddb2185b",
+    "results_sha256": "8afc586ead7a89e85ff14e6adbd6a15d329e8dca1f843bbdfcb2336803995544"
+  },
+  "registered_profiling": {
+    "cohort": "Signed 10k Simulation B and C from the documented SHIROKANE scaling suite",
+    "fixed_job": "134827852.1-6:1",
+    "profile_job": "134827853.1-4:1",
+    "fixed_cells": [
+      [
+        "B",
+        "dna",
+        "DTL",
+        [
+          "4_A",
+          "8_A",
+          "8_B",
+          "4_B"
+        ],
+        0,
+        800000
+      ],
+      [
+        "B",
+        "dna",
+        "DTLX",
+        [
+          "4_A",
+          "8_A",
+          "8_B",
+          "4_B"
+        ],
+        0,
+        512
+      ],
+      [
+        "B",
+        "dna",
+        "DTLX",
+        [
+          "4_A",
+          "8_A",
+          "8_B",
+          "4_B"
+        ],
+        0.01,
+        512
+      ],
+      [
+        "C",
+        "aa",
+        "DTL",
+        [
+          "4_A",
+          "8_A",
+          "8_B",
+          "4_B"
+        ],
+        0,
+        800000
+      ],
+      [
+        "C",
+        "aa",
+        "DTLX",
+        [
+          "4_A",
+          "8_A",
+          "8_B",
+          "4_B"
+        ],
+        0,
+        512
+      ],
+      [
+        "C",
+        "aa",
+        "DTLX",
+        [
+          "4_A",
+          "8_A",
+          "8_B",
+          "4_B"
+        ],
+        0.01,
+        512
+      ]
+    ],
+    "ml_cells": [
+      [
+        "B",
+        "dna",
+        "DTL",
+        [
+          "8_ML"
+        ]
+      ],
+      [
+        "B",
+        "dna",
+        "DTLX",
+        [
+          "8_ML"
+        ]
+      ],
+      [
+        "C",
+        "aa",
+        "DTL",
+        [
+          "8_ML"
+        ]
+      ],
+      [
+        "C",
+        "aa",
+        "DTLX",
+        [
+          "8_ML"
+        ]
+      ]
+    ],
+    "fixed_wall_safeguard_seconds": 1800,
+    "ml_search_wall_ceiling_seconds": 2700
+  }
+}

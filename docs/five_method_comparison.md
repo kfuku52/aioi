@@ -1,3 +1,22 @@
+## December 8 — 0.1.52-dev delivery
+
+All 560 fresh runs completed on macOS arm64 in the standing
+112-input, 20-family JC DNA suite. Each input used one worker
+and a 60-second shared wall ceiling. Missing, failed, partial,
+timed-out and reused counts were zero. Tree hashes, objectives,
+eta, RF and quartets agreed with the preceding December 8 build.
+The audit verified 13,440 output hashes.
+
+| Method | Version | Success / planned | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.1716 | 11.2380 |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.1787 | 11.2805 |
+| aioi DL | 0.1.52-dev | 112/112 | 0.1336 | 0.2414 | 6.9876 |
+| aioi DTL | 0.1.52-dev | 112/112 | 0.1046 | 0.2262 | 7.1448 |
+| aioi DTLX | 0.1.52-dev | 112/112 | 0.0866 | 0.5626 | 9.0987 |
+
+[Delivery receipt and executable hash](validation/main-delivery-052-20261208.json)
+
 ## December 8 — Large X1 cache admission and dense final verification
 
 The combined cache and verifier executable completed all 560 new

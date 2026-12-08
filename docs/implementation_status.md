@@ -1,3 +1,20 @@
+## December 8 — 0.1.52-dev delivery
+
+This delivery preserves the published six-model SHIROKANE report from
+`0.1.51-dev` and integrates the subsequent large-tree pruning,
+reconciliation cache, verifier and progress changes. The macOS Release
+build passed 87 native tests, 111 reference-enabled tests
+and the installed version contract. Shirokane GCC Release passed
+78 tests and Linux arm64 Clang ASan, UBSan and LSan passed 83. The
+first Shirokane sanitizer run could not reserve shadow address space
+under its virtual-memory limit. The container verification kept
+all sanitizers enabled.
+All 21 original specification hashes matched. The 560 fresh standing
+fits reproduced the prior scientific endpoints. The large-tree
+timing records retain their original build versions. Separate queued
+profiling jobs use the 0.1.52-dev source and binary hashes.
+[Delivery receipt](validation/main-delivery-052-20261208.json)
+
 ## December 8 — Large X1 cache admission and dense final verification
 
 At zero transfer and positive eta, the large X1 inside cache can
