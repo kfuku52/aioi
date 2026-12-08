@@ -77,6 +77,18 @@ void check_zero_transfer_ancestor_join() {
         expect(compact.evaluate(moves.view()).log_likelihood==expected,"Ancestor join changed an SPR score");
         if(i<2) compare(compact,ordinary,moves.tree(),i==0?.02:1.);
     }
+
+    // A family confined to a proper species subtree has multiple eligible
+    // origins. Changing the family size also changes the cache representation.
+    for(unsigned i=0;i<tips;++i)
+        mapping["g"+std::to_string(i)]="g"+std::to_string(i/(tips/128));
+    const aioi::UndatedDtl path(species,q,mapping,rates,"uniform",true,true,true);
+    const aioi::UndatedDtl dense(species,q,mapping,rates,"uniform",true,true,false);
+    const auto small=aioi::parse_newick(balanced(0,64)+";",false);
+    for(const auto* tree:{&gene,&small,&gene}) {
+        compare(path,dense,*tree,0.);
+        compare(path,dense,*tree,.02);
+    }
 }
 }
 int main() {try {

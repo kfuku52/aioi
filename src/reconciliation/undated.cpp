@@ -84,7 +84,7 @@ struct UndatedDtl::Impl {
         using Fork=detail::RecipientFork;
         std::vector<Fork> forks;
         std::vector<NodeId> left_child,right_child,leaf_nodes;
-        std::vector<std::size_t> depth;
+        std::vector<std::size_t> depth, subtree_begin, subtree_end;
         std::vector<std::size_t> recipient_count;
         std::vector<double> branch_weights;
         bool complete_detection=true;
@@ -113,6 +113,14 @@ struct UndatedDtl::Impl {
             }
             if(s.nodes.size()>=511) {
                 depth.resize(s.nodes.size());
+                subtree_begin.resize(s.nodes.size());
+                subtree_end.resize(s.nodes.size());
+                for(std::size_t i=0;i<order.size();++i) {
+                    const auto id=order[i];
+                    subtree_end[id]=i;
+                    subtree_begin[id]=left_child[id]==s.nodes.size() ? i :
+                        std::min(subtree_begin[left_child[id]],subtree_begin[right_child[id]]);
+                }
                 for(auto it=order.rbegin();it!=order.rend();++it)
                     if(*it!=s.root) depth[*it]=depth[*s.nodes[*it].parent]+1;
             }
@@ -159,7 +167,13 @@ struct UndatedDtl::Impl {
     // Unique tokens distinguish channel-applied F from raw B, even if the
     // associated values or observed clades happen to be equal. No X is applied
     // by a raw-cache lookup. Tokens never restart after eviction.
-    struct CachedInside {Inside inside;std::uint64_t token=0;};
+    struct CachedInside {
+        Inside inside;
+        std::uint64_t token=0;
+        // In the compact ancestor cache, values are indexed by depth
+        // along the path from the species root to this node.
+        NodeId support=0;
+    };
     mutable std::map<std::string,CachedInside> cache;
     mutable std::map<std::pair<std::uint64_t,std::uint64_t>,CachedInside> raw_cache;
     using Value=std::shared_ptr<const CachedInside>;
@@ -205,6 +219,7 @@ struct UndatedDtl::Impl {
     mutable std::unordered_map<Pair,RawEntry,TokenHash> compact_raw;
     mutable std::list<Age> cache_lru;
     mutable bool use_lru=false;
+    mutable bool compact_ancestors=false;
     mutable bool retain_large_clades=false;
     void touch_cache(Position position) const {
         if(use_lru) cache_lru.splice(cache_lru.end(),cache_lru,position);
@@ -726,67 +741,81 @@ struct UndatedDtl::Impl {
         if(solve_residual>1e-10*std::max(norm,1e-100)) throw Error(ExitCode::numerical,"Triangular reconciliation solve residual exceeds tolerance");
         return result;
     }
-    void normalize_ancestors(Inside& result,NodeId lca) const {
-        double maximum=0;
-        // Entries outside the ancestor path remain zero after normalization.
-        for(auto i=lca;;i=*species.nodes[i].parent) {
-            auto& value=result.values[i];
-            if(value < -1e-11) throw Error(ExitCode::numerical,"Negative reconciliation inside value");
-            value=std::max(0.,value);
-            maximum=std::max(maximum,value);
-            if(i==species.root) break;
+    double combine_counts(Inside& result,const Inside& u,const Inside& v) const {
+        result.counts.resize(u.counts.size());
+        double label_scale=0;
+        for(std::size_t i=0;i<u.counts.size();++i) {
+            result.counts[i]=u.counts[i]+v.counts[i];
+            if(optimized) {
+                // For disjoint species counts this coefficient is exactly log(1).
+                // Store libm's same values, rather than an approximate log-factorial
+                // recurrence. Public join() may exceed the observed mapping count.
+                if(u.counts[i]&&v.counts[i]) {
+                    auto lg=[&](unsigned count) {return count<context->log_factorial.size()?context->log_factorial[count]:std::lgamma(count+1.0);};
+                    label_scale+=lg(u.counts[i])+lg(v.counts[i])-lg(result.counts[i]);
+                }
+            } else label_scale+=std::lgamma(u.counts[i]+1.0)+std::lgamma(v.counts[i]+1.0)-std::lgamma(result.counts[i]+1.0);
         }
-        if(maximum==0) {
-            result.log_scale=negative_infinity;
-            return;
-        }
-        for(auto i=lca;;i=*species.nodes[i].parent) {
-            result.values[i]/=maximum;
-            if(i==species.root) break;
-        }
-        result.log_scale+=std::log(maximum);
+        return u.log_scale+v.log_scale+label_scale;
     }
-    Inside add_ancestor_terms(std::span<const std::pair<double,const Inside*>> terms,NodeId lca) const {
+    double ancestor_value(const CachedInside& row,NodeId id) const {
+        const auto end=context->subtree_end[row.support];
+        if(end<context->subtree_begin[id] || end>context->subtree_end[id]) return 0.;
+        return row.inside.values[context->depth[id]];
+    }
+    Inside compact_leaf(Inside row,NodeId tip) const {
+        std::vector<double> path(context->depth[tip]+1);
+        for(auto id=tip;;id=*species.nodes[id].parent) {
+            path[context->depth[id]]=row.values[id];
+            if(id==species.root) break;
+        }
+        row.values=std::move(path);
+        return row;
+    }
+    Inside add_ancestor_terms(std::span<const std::pair<double,const Inside*>> terms) const {
         Inside sum;
-        sum.counts=terms.front().second->counts;
-        sum.values.resize(n);
+        const auto& first=*terms.front().second;
+        sum.counts=first.counts;
+        sum.values.resize(first.values.size());
         sum.log_scale=negative_infinity;
         for(const auto& [weight,term]:terms)
             if(weight>0) sum.log_scale=std::max(sum.log_scale,std::log(weight)+term->log_scale);
         if(sum.log_scale==negative_infinity) return sum;
-        // Every X1 term has the same mapped leaves, so its support lies
-        // on the same path. Each species still sums terms in their input order.
         for(const auto& [weight,term]:terms) if(weight>0 && term->log_scale!=negative_infinity) {
             const double scale=std::exp(std::log(weight)+term->log_scale-sum.log_scale);
-            for(auto i=lca;;i=*species.nodes[i].parent) {
-                sum.values[i]+=scale*term->values[i];
-                if(i==species.root) break;
-            }
+            for(std::size_t i=0;i<sum.values.size();++i) sum.values[i]+=scale*term->values[i];
         }
-        normalize_ancestors(sum,lca);
+        normalize(sum);
         return sum;
     }
-    void solve_ancestor_join(Inside& result,const Inside& u,const Inside& v,NodeId lca) const {
+    Inside join_ancestors(const CachedInside& u,const CachedInside& v,NodeId lca) const {
+        Inside result;
+        result.log_scale=combine_counts(result,u.inside,v.inside);
         TimingScope timing(TimingPhase::dtl_linear_solve);
         ++statistics.triangular;
         timing_count(TimingCounter::dtl_triangular_solves);
-        result.values.resize(n);
-        double solve_residual=0,norm=0;
-        // At zero transfer an ancestor of all mapped tips is necessary for
-        // positive support. Other species have zero source and zero solution.
+        result.values.resize(context->depth[lca]+1);
+        double solve_residual=0,norm=0,previous_value=0;
+        NodeId previous=n;
+        // The compact row is indexed by species depth from root to LCA.
+        // Each fork uses the same operands and operations as the dense solve.
         for(auto i=lca;;i=*species.nodes[i].parent) {
-            double source=2*pd[i]*u.values[i]*v.values[i];
+            double source=2*pd[i]*ancestor_value(u,i)*ancestor_value(v,i);
             double children=0;
             const auto lc=context->left_child[i],rc=context->right_child[i];
             const bool fork=lc!=n;
             if(fork) {
-                source+=ps[i]*(u.values[lc]*v.values[rc]+v.values[lc]*u.values[rc]);
-                children=left[i]*result.values[lc]+right[i]*result.values[rc];
+                source+=ps[i]*(ancestor_value(u,lc)*ancestor_value(v,rc)+
+                               ancestor_value(v,lc)*ancestor_value(u,rc));
+                children=left[i]*(previous==lc?previous_value:0.)+
+                         right[i]*(previous==rc?previous_value:0.);
             }
             double numerator=source;
             if(fork) numerator+=children;
-            result.values[i]=numerator/diagonal[i];
-            double residual=diagonal[i]*result.values[i];
+            previous_value=numerator/diagonal[i];
+            result.values[context->depth[i]]=previous_value;
+            previous=i;
+            double residual=diagonal[i]*previous_value;
             if(fork) residual-=children;
             solve_residual=std::max(solve_residual,std::abs(residual-source));
             norm=std::max(norm,std::abs(source));
@@ -795,7 +824,8 @@ struct UndatedDtl::Impl {
         if(solve_residual>1e-10*std::max(norm,1e-100))
             throw Error(ExitCode::numerical,"Triangular reconciliation solve residual exceeds tolerance");
         timing.finish();
-        normalize_ancestors(result,lca);
+        normalize(result);
+        return result;
     }
     Impl(std::shared_ptr<const Context> shared,DtlParameters p,bool condition,bool optimize,bool reuse,RecipientAggregation aggregation,ReferenceSolve solve_policy,OptimizedRecipients recipient_policy,OptimizedSolve linear_policy):parameters(p),context(std::move(shared)),species(context->species),mapping(context->mapping),leaf_index(context->leaf_index),rho(context->rho),q(context->q),recipients(context->recipients),ascertainment(condition),optimized_solve(linear_policy),n(species.nodes.size()),optimized(optimize),triangular(optimize&&p.transfer==0),order(context->order),reuse_inside(reuse&&optimize),reference_aggregation(aggregation),reference_solve(solve_policy),optimized_recipients(recipient_policy) {
         if(solve_policy==ReferenceSolve::batched&&optimize) unsupported("Batched LU is an independent dense reference path");
@@ -1658,26 +1688,10 @@ Inside UndatedDtl::join(const Inside& u,const Inside& v) const {
 template<bool UseProjections>
 Inside UndatedDtl::join_impl(const Inside& u,const Inside& v,bool skip_recipient_means,
                              std::uint64_t left_token,std::uint64_t right_token,
-                             RecipientProjection left,RecipientProjection right,
-                             std::optional<NodeId> species_lca) const {
-    const auto& p=*impl_;Inside result;result.counts.resize(u.counts.size());double label_scale=0;
-    for(std::size_t i=0;i<u.counts.size();++i) {
-        result.counts[i]=u.counts[i]+v.counts[i];
-        if(p.optimized) {
-            // For disjoint species counts this coefficient is exactly log(1).
-            // Store libm's same values, rather than an approximate log-factorial
-            // recurrence. Public join() may exceed the observed mapping count.
-            if(u.counts[i]&&v.counts[i]) {
-                auto lg=[&](unsigned count) {return count<p.context->log_factorial.size()?p.context->log_factorial[count]:std::lgamma(count+1.0);};
-                label_scale+=lg(u.counts[i])+lg(v.counts[i])-lg(result.counts[i]);
-            }
-        } else label_scale+=std::lgamma(u.counts[i]+1.0)+std::lgamma(v.counts[i]+1.0)-std::lgamma(result.counts[i]+1.0);
-    }
-    result.log_scale=u.log_scale+v.log_scale+label_scale;
-    if(species_lca) {
-        p.solve_ancestor_join(result,u,v,*species_lca);
-        return result;
-    }
+                             RecipientProjection left,RecipientProjection right) const {
+    const auto& p=*impl_;
+    Inside result;
+    result.log_scale=p.combine_counts(result,u,v);
     std::vector<double> source(p.n,0),um_storage,vm_storage;
     auto& um=p.optimized?p.join_means_left:um_storage;auto& vm=p.optimized?p.join_means_right:vm_storage;
     // Only normalized internal operands take the zero-transfer shortcut.
@@ -2276,6 +2290,14 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
     const bool large_inside=lazy && impl_->n>=511 && tree.nodes.size()>=8191;
     const bool release_children=large_inside && eta==0;
     const bool ancestor_joins=large_inside && impl_->triangular;
+    if(ancestor_joins!=impl_->compact_ancestors) {
+        impl_->compact_cache.clear();
+        impl_->compact_raw.clear();
+        impl_->cache_lru.clear();
+        impl_->clear_directions();
+        impl_->cache_stats.bytes=0;
+        impl_->compact_ancestors=ancestor_joins;
+    }
     const bool release_grandchildren=lazy && eta>0 && impl_->n>=511 && tree.nodes.size()>=8191;
     const auto requested_limits=InsideCacheBudget::current();
     auto inside_limits=requested_limits;
@@ -2404,11 +2426,13 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
                     table->publish(v_destination,v->token,right,impl_->n);
                 } else joined=join_impl<true>(u->inside,v->inside,false,0,0,left,right);
                 projected|=left_bit|right_bit;
+            } else if(species_lca) {
+                joined=impl_->join_ancestors(*u,*v,*species_lca);
             } else {
                 joined=join_impl(u->inside,v->inside,impl_->triangular,
-                                 use_token_means?u->token:0,use_token_means?v->token:0,{},{},species_lca);
+                                 use_token_means?u->token:0,use_token_means?v->token:0);
             }
-            auto value=std::make_shared<Impl::CachedInside>(Impl::CachedInside{std::move(joined),impl_->next_token++});
+            auto value=std::make_shared<Impl::CachedInside>(Impl::CachedInside{std::move(joined),impl_->next_token++,species_lca.value_or(0)});
             if(eta>0) {
                 const auto bytes=Impl::inside_bytes(value->inside)+sizeof(key)+(impl_->use_lru?128:0);impl_->reserve_cache(bytes,inside_limits);
                 if(inside_limits.entries&&bytes<=inside_limits.bytes) {auto entry=impl_->compact_raw.emplace(key,Impl::RawEntry{value,{}}).first;impl_->cache_stats.bytes+=bytes;impl_->remember_cache(true,key,bytes,entry->second.position);}
@@ -2448,7 +2472,12 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
             if(direction!=impl_->directions.end()&&direction->second.shape==shape) {
                 f[id]=direction->second.value;++impl_->cache_stats.directional_hits;timing_count(TimingCounter::dtl_directional_hits);return;
             }
-            if(node.leaf()) f[id]=std::make_shared<Impl::CachedInside>(Impl::CachedInside{leaf(node.label),impl_->next_token++});
+            if(node.leaf()) {
+                auto row=leaf(node.label);
+                if(ancestor_joins) row=impl_->compact_leaf(std::move(row),shape->species_lca);
+                f[id]=std::make_shared<Impl::CachedInside>(Impl::CachedInside{
+                    std::move(row),impl_->next_token++,shape->species_lca});
+            }
             else {
                 const auto l=node.children[0],r=node.children[1];
                 if(lazy) {
@@ -2499,8 +2528,8 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
                         term(eta/(2*(1+static_cast<unsigned>(!tree.nodes[a].leaf()))),b(inside_join(d,c),f[a],lca));
                     }
                     const auto active_terms=std::span(terms).first(term_count);
-                    auto mixture=lca ? impl_->add_ancestor_terms(active_terms,*lca) : add_term_views(active_terms);
-                    f[id]=std::make_shared<Impl::CachedInside>(Impl::CachedInside{std::move(mixture),impl_->next_token++});
+                    auto mixture=lca ? impl_->add_ancestor_terms(active_terms) : add_term_views(active_terms);
+                    f[id]=std::make_shared<Impl::CachedInside>(Impl::CachedInside{std::move(mixture),impl_->next_token++,lca.value_or(0)});
                 }
                 // With no virtual joins, this parent was the final consumer of
                 // both memo slots. The LRU keeps its own owners under its budget.
@@ -2517,8 +2546,8 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
                 const auto height=Impl::bounded_height(*shape,8);
                 if(height<2 || height%2) return;
             }
-            // Charge the legacy canonical key's byte length to keep numerical
-            // eviction cadence and cached operand provenance exactly comparable.
+            // Retain the canonical key charge; the row charge follows its
+            // actual dense or compact storage.
             const auto bytes=Impl::inside_bytes(f[id]->inside)+shape->text_bytes+(node.leaf()?0:constant_cherry?2:eta_text_bytes)+(impl_->use_lru?128:0);
             impl_->reserve_cache(bytes,inside_limits);
             if(inside_limits.entries&&bytes<=inside_limits.bytes) {auto entry=impl_->compact_cache.emplace(key,Impl::CompactEntry{shape,f[id],{}}).first;impl_->cache_stats.bytes+=bytes;impl_->remember_cache(false,key,bytes,entry->second.position);}
@@ -2533,9 +2562,21 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
     if(large_proposal && impl_->cache_stats.lru_evictions-previous_evictions>impl_->compact_cache.size())
         impl_->retain_large_clades=true;
     const auto& root_inside=f[tree.root]->inside;
-    if(ancestor_joins && impl_->plan[tree.root]->species_lca==impl_->species.root) {
-        // The species root is the only supported origin in this clade.
-        const double mass=impl_->q[impl_->species.root]*root_inside.values[impl_->species.root];
+    if(ancestor_joins) {
+        const auto lca=f[tree.root]->support;
+        double mass=0;
+        if(lca==impl_->species.root) mass=impl_->q[lca]*root_inside.values.front();
+        else {
+            // Preserve dense accumulation order, including when the entire
+            // family maps within a proper species subtree.
+            std::vector<NodeId> path;
+            for(auto i=lca;;i=*impl_->species.nodes[i].parent) {
+                path.push_back(i);
+                if(i==impl_->species.root) break;
+            }
+            std::sort(path.begin(),path.end());
+            for(auto i:path) mass+=impl_->q[i]*root_inside.values[impl_->context->depth[i]];
+        }
         score.log_unconditional=mass>0 ? std::log(mass)+root_inside.log_scale : negative_infinity;
     } else score.log_unconditional=log_probability(root_inside);
     score.log_ascertainment_correction=impl_->ascertainment?-std::log(impl_->z):0;
