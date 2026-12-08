@@ -56,6 +56,13 @@ Peak RSS stayed within 1 MiB per pair. The separate branch-projection
 reuse trial 134756681 also matched the ordered scores. Its timings
 varied around the baseline.
 
+After the scoring changes, jobs 134766687 and 134767084 repeated
+the sequence windows with two, four or eight site workers inside
+the eight-core allocation. Four workers were fastest in each matched
+window. The two-worker median wall was 24–51% higher across GTR+R4 and
+LG+R4. The eight-worker median was 16–19% higher in the GTR+R4 comparisons.
+All 27 ordered score pairs matched.
+
 ## CLI and regression checks
 
 Each fixed-work CLI pair used DTL with fixed zero transfer and R4
@@ -89,6 +96,13 @@ Every complete X1 rotation covers the same mapped leaves as the original
 clade. The intermediate pair uses its own species LCA, then the final
 join uses the LCA of the full clade. The existing normalized solver
 and the ordinary accumulation over X1 terms give the same scores.
+
+Job 134761761 repeated 64 placements three times per panel and rate
+setting with reciprocal run order. All 24 paired streams matched
+byte for byte. At transfer zero and eta 0.02, 0.08 and 1, the before
+medians spanned 24.53–26.69 s and the ancestor medians 11.31–12.73 s.
+At transfer 0.01 and eta 0.02, the medians were 145.25 → 142.60 s on B
+and 148.33 → 147.49 s on C.
 
 The fixed-work CLI pairs used the same fixed rates, `--x-rate fixed:0.02`,
 fixed rooting, branch optimization off and 160 evaluations per arm. Every
