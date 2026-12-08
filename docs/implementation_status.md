@@ -6,9 +6,10 @@ reference and uses the original matrix for residuals. Batches with sparse
 factors skip exact zero coefficients during substitution.
 
 In two reciprocal Shirokane pairs per model at 160 fixed DTLX evaluations,
-combined wall fell by 56.8% on B GTR+R4 and 51.4% on C LG+R4. The four
-pairs gave identical trees, scores, traces and independent verification,
-with approximately 47 MiB less peak RSS. These are fixed-work
+the final median wall was 40.99 → 11.58 s on B GTR+R4 and
+44.67 → 14.71 s on C LG+R4. The four pairs gave identical trees,
+scores, traces and independent verification, with approximately 63 MiB
+less peak RSS. These are fixed-work
 measurements using T=0 and eta=0.02. The compiled macOS arm64
 Release/reference build passed 101 CTests, Shirokane x86-64 Release
 passed 78 CTests, and the composed binary reproduced the scientific

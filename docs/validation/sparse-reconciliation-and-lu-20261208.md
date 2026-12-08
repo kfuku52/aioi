@@ -50,6 +50,25 @@ completed both pairs with identical endpoints and traces. Whole wall
 was 424.32 → 418.98 s for B and 343.73 → 358.31 s for C.
 This control uses D=0.19, T=0.01 and L=0.23.
 
+## Final combined build
+
+Job 134790774 added the copy-count and shape collection changes to both
+previously adopted optimizations. The same fixed inputs and 160-evaluation
+settings reproduced every endpoint, including the independent check
+and all 10,000 tip labels. The reciprocal repetitions stayed within
+one allocation for each model.
+
+| Task | Panel | Wall s base → trial | Peak RSS MiB base → trial | Native joint log-likelihood | RF |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 1 | B GTR+R4 | 41.27 → 11.31 | 2,166.67 → 2,104.16 | −3,016,942.490 | 120 |
+| 2 | C LG+R4 | 44.02 → 14.49 | 3,543.62 → 3,480.95 | −1,305,853.774 | 114 |
+| 3 | B GTR+R4 | 40.71 → 11.86 | 2,166.67 → 2,104.16 | −3,016,942.490 | 120 |
+| 4 | C LG+R4 | 45.32 → 14.94 | 3,544.22 → 3,481.86 | −1,305,853.774 | 114 |
+
+Median wall was 40.99 → 11.58 s on B and 44.67 → 14.71 s on C.
+Peak RSS fell by about 63 MiB on both panels. The recorded limits are
+for fixed work and measure startup through verification and publication.
+
 ## Regression coverage
 
 The final macOS arm64 Release/reference build passed 101 CTests.
@@ -106,4 +125,6 @@ Both changes remain experimental.
 Job 134787669 streamed reconciliation blocks concurrently with sequence
 scoring using a single additional worker. Its first two matched CLI pairs
 reproduced all numerical outputs and traces. Wall increased from 308.46
-to 339.57 s on B and from 237.79 to 271.42 s on C.
+to 339.57 s on B and from 237.79 to 271.42 s on C. The reciprocal
+repetitions took 294.38 → 329.28 s on B and 239.04 → 265.76 s on C,
+with matching scientific output. This pipeline remains experimental.
