@@ -46,6 +46,41 @@ std::string balanced(const char* prefix,unsigned a,unsigned b) {
     return "("+balanced(prefix,a,m)+","+balanced(prefix,m,b)+")";
 }
 std::string ladder(unsigned n) {std::string value="g0";for(unsigned i=1;i<n;++i) value="("+value+",g"+std::to_string(i)+")";return value;}
+void check_sparse_factor_substitution() {
+    using Lu = aioi::detail::DenseLu;
+    constexpr std::size_t n=511;
+    std::vector<double> matrix(n*n,0.);
+    for(std::size_t i=0;i<n;++i) {
+        matrix[i*n+i]=1.+std::ldexp(static_cast<double>(i%7),-6);
+        if(i>0) matrix[i*n+i-1]=-.125;
+        if(i+1<n) matrix[i*n+i+1]=-.0625;
+    }
+    // Force a pivot while keeping the final factors sparse.
+    std::swap_ranges(matrix.begin(),matrix.begin()+n,matrix.begin()+n);
+    const Lu indexed(matrix,true);
+    Lu::Columns rhs(17,std::vector<double>(n));
+    for(std::size_t k=0;k<rhs.size();++k)
+        for(std::size_t i=0;i<n;++i)
+            rhs[k][i]=std::ldexp(static_cast<double>((i+2*k)%19)-9.,-9);
+    const auto batch=indexed.solve_many(rhs);
+    {
+        // An explicit memory plan uses the dense factors without the index.
+        aioi::MemoryPlan plan;
+        plan.limit=1024ULL*1024*1024;
+        const aioi::MemoryBudget budget(plan);
+        const Lu unindexed(matrix,true);
+        const auto expected=unindexed.solve_many(rhs);
+        for(std::size_t k=0;k<batch.size();++k)
+            for(std::size_t i=0;i<n;++i) close(batch[k][i],expected[k][i],2e-16);
+    }
+    rhs.pop_back();
+    Lu::Columns products;
+    const auto captured=indexed.solve_leaf_columns(rhs,products);
+    for(std::size_t k=0;k<captured.size();++k) {
+        expect(captured[k]==batch[k],"Sparse LU leaf capture changed an ordered RHS");
+        Lu::check_leaf_residual(rhs[k],products[k]);
+    }
+}
 void check_repeated_coefficient_residuals() {
     using Lu = aioi::detail::DenseLu;
     constexpr std::size_t n = 257;
@@ -223,6 +258,7 @@ int main() {try {
     check_parallel_tiles();
     check_dense_root_directions();
     check_repeated_coefficient_residuals();
+    check_sparse_factor_substitution();
     check_leaf_verification_columns();
     std::uint64_t matrix_digest=14695981039346656037ULL;
     std::mt19937 rng(2026101601);aioi::TimingSession session(true);aioi::TimingScope run(aioi::TimingPhase::run);

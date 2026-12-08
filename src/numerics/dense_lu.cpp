@@ -45,6 +45,52 @@ DenseLu::DenseLu(std::vector<double> matrix,bool reference):n_(static_cast<std::
             for(std::size_t j=k+1;j<n_;++j) row[j]-=multiplier*pivot_row[j];
         }
     }
+    index_sparse_factors();
+}
+
+void DenseLu::index_sparse_factors() {
+    if(!reference_ || n_<511 || MemoryBudget::current()) return;
+    // Dense pivoting still builds the reference factors. Use a bounded index
+    // only when little fill occurred. The ordered residual check uses A.
+    const auto max_entries=16*n_;
+    std::vector<Factor> factors;
+    std::vector<FactorRow> rows;
+    rows.reserve(n_+1);
+    for(std::size_t i=0;i<n_;++i) {
+        FactorRow row{factors.size(),0};
+        for(std::size_t j=0;j<n_;++j) {
+            const double coefficient=a_[i*n_+j];
+            if(!std::isfinite(coefficient)) return;
+            if(i==j) row.diagonal=factors.size();
+            else if(coefficient!=0.) {
+                if(factors.size()==max_entries) return;
+                factors.push_back({j,coefficient});
+            }
+        }
+        rows.push_back(row);
+    }
+    rows.push_back({factors.size(),factors.size()});
+    nonzero_factors_=std::move(factors);
+    factor_rows_=std::move(rows);
+}
+
+void DenseLu::substitute_sparse(std::vector<double>& tile,bool backward) const {
+    for(std::size_t offset=0;offset<n_;++offset) {
+        const auto i=backward?n_-1-offset:offset;
+        const auto& row=factor_rows_[i];
+        const auto first=backward?row.diagonal:row.begin;
+        const auto last=backward?factor_rows_[i+1].begin:row.diagonal;
+        auto* rhs=tile.data()+i*tile_width;
+        for(std::size_t k=first;k<last;++k) {
+            const auto [j,coefficient]=nonzero_factors_[k];
+            const auto* solved=tile.data()+j*tile_width;
+            for(std::size_t r=0;r<tile_width;++r) rhs[r]-=coefficient*solved[r];
+        }
+        if(backward) for(std::size_t r=0;r<tile_width;++r) rhs[r]/=a_[i*n_+i];
+    }
+    // Omitting products by zero assumes finite operands.
+    if(!std::all_of(tile.begin(),tile.end(),[](double value) {return std::isfinite(value);}))
+        throw Error(ExitCode::numerical,"Nonfinite independent batched LU substitution");
 }
 
 void DenseLu::prepare_residual_patterns() {
@@ -263,6 +309,10 @@ DenseLu::Columns DenseLu::solve_columns(const Columns& rhs,Columns* products) co
         {TimingScope phase(TimingPhase::reference_lu_pivots);
         for(std::size_t k=0;k<n_;++k) if(pivots_[k]!=k) for(std::size_t r=0;r<tile_width;++r) std::swap(tile[k*tile_width+r],tile[pivots_[k]*tile_width+r]);}
         {TimingScope phase(TimingPhase::reference_lu_forward);
+        if(!factor_rows_.empty()) {
+            substitute_sparse(tile,false);
+            return;
+        }
         // Independent rows share completed RHS loads over their common prefix.
         // Within each row j still increases exactly as in scalar substitution.
         // Finish the intra-block dependencies before publishing each row.
@@ -295,6 +345,10 @@ DenseLu::Columns DenseLu::solve_columns(const Columns& rhs,Columns* products) co
     };
     auto backward = [&](std::vector<double>& tile) {
         {TimingScope phase(TimingPhase::reference_lu_backward);
+        if(!factor_rows_.empty()) {
+            substitute_sparse(tile,true);
+            return;
+        }
 #if AIOI_NATIVE_AVX20_ENABLED
         if(dense_avx::available()) dense_avx::backward(a_.data(),n_,tile.data());
         else
@@ -377,7 +431,7 @@ DenseLu::Columns DenseLu::solve_columns(const Columns& rhs,Columns* products) co
     if(lanes<=1) {
         std::size_t i=0;
 #if AIOI_NATIVE_AVX20_ENABLED
-        if (n_ >= 1024 && rhs.size() >= 2*tile_width && !MemoryBudget::current() && dense_avx::use_paired_backward()) {
+        if (factor_rows_.empty() && n_ >= 1024 && rhs.size() >= 2*tile_width && !MemoryBudget::current() && dense_avx::use_paired_backward()) {
             std::vector<double> peer,peer_source;
             for (;(i+2)*tile_width <= rhs.size();i+=2) {
                 TimingScope solve_timing(TimingPhase::dtl_dense_solve);
@@ -423,7 +477,8 @@ DenseLu::Columns DenseLu::solve_columns(const Columns& rhs,Columns* products) co
     return results;
 }
 std::size_t DenseLu::working_memory_bytes() const {
-    return sizeof(*this) + residual_patterns_.capacity() * sizeof(RowPattern) +
+    return sizeof(*this) + factor_rows_.capacity() * sizeof(FactorRow) +
+           nonzero_factors_.capacity() * sizeof(Factor) + residual_patterns_.capacity() * sizeof(RowPattern) +
            residual_differences_.capacity() * sizeof(Difference) + pivots_.capacity() * sizeof(std::size_t) +
            (original_.capacity() + a_.capacity() + tile_.capacity() + source_.capacity()) * sizeof(double);
 }

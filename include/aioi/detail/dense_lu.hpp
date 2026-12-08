@@ -24,6 +24,12 @@ public:
 private:
     template<bool capture> Columns solve_columns(const Columns&,Columns*) const;
     std::vector<double> substitute(std::vector<double>) const;
+    struct Factor { std::size_t column; double coefficient; };
+    struct FactorRow { std::size_t begin, diagonal; };
+    std::vector<Factor> nonzero_factors_;
+    std::vector<FactorRow> factor_rows_;
+    void index_sparse_factors();
+    void substitute_sparse(std::vector<double>&, bool backward) const;
     struct RowPattern {
         double common = 0;
         std::size_t first = 0, count = 0;
