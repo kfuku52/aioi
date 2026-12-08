@@ -426,7 +426,10 @@ struct UndatedDtl::Impl {
     }
     void finish_inside_build() const {
         ++cache_stats.topology_builds;timing_count(TimingCounter::dtl_inside_plan_builds);
-        const bool collect=!expanded_inside_budget()||cache_stats.topology_builds%64==0;
+        // Compact rows retain more live clades for the same byte limit.
+        // Batch removal of expired weak entries as in the expanded cache.
+        const bool periodic=expanded_inside_budget()||(compact_ancestors&&!MemoryBudget::current());
+        const bool collect=!periodic||cache_stats.topology_builds%64==0;
         if(shapes.size()>8192&&collect) for(auto it=shapes.begin();it!=shapes.end();) {if(it->second.expired()) it=shapes.erase(it);else ++it;}
     }
     bool prepare_frontier(const Tree& tree,std::span<const NodeId> changed) const {
@@ -763,15 +766,6 @@ struct UndatedDtl::Impl {
         if(end<context->subtree_begin[id] || end>context->subtree_end[id]) return 0.;
         return row.inside.values[context->depth[id]];
     }
-    Inside compact_leaf(Inside row,NodeId tip) const {
-        std::vector<double> path(context->depth[tip]+1);
-        for(auto id=tip;;id=*species.nodes[id].parent) {
-            path[context->depth[id]]=row.values[id];
-            if(id==species.root) break;
-        }
-        row.values=std::move(path);
-        return row;
-    }
     Inside add_ancestor_terms(std::span<const std::pair<double,const Inside*>> terms) const {
         Inside sum;
         const auto& first=*terms.front().second;
@@ -788,9 +782,75 @@ struct UndatedDtl::Impl {
         normalize(sum);
         return sum;
     }
+    double combine_ancestor_counts(Inside& result, const Inside& u, const Inside& v) const {
+        const auto species_count=leaf_index.size();
+        const bool dense_u=u.counts.size()==species_count;
+        const bool dense_v=v.counts.size()==species_count;
+        if(dense_u && dense_v) return combine_counts(result,u,v);
+        const auto& factorial=context->log_factorial;
+        double scale=0;
+        auto lg=[&](unsigned count) {
+            return count<factorial.size()?factorial[count]:std::lgamma(count+1.);
+        };
+        auto add=[&](unsigned a,unsigned b) {
+            const auto total=a+b;
+            if(a && b) scale+=lg(a)+lg(b)-lg(total);
+            return total;
+        };
+        // Short rows store pairs of species ordinal and nonzero copy count.
+        // Merge in ordinal order so the factorial correction is unchanged.
+        if(!dense_u && !dense_v && u.counts.size()+v.counts.size()<species_count) {
+            result.counts.reserve(u.counts.size()+v.counts.size());
+            std::size_t a=0,b=0;
+            while(a<u.counts.size() || b<v.counts.size()) {
+                if(b==v.counts.size() || (a<u.counts.size() && u.counts[a]<v.counts[b])) {
+                    result.counts.insert(result.counts.end(),{u.counts[a],u.counts[a+1]});
+                    a+=2;
+                } else if(a==u.counts.size() || v.counts[b]<u.counts[a]) {
+                    result.counts.insert(result.counts.end(),{v.counts[b],v.counts[b+1]});
+                    b+=2;
+                } else {
+                    result.counts.insert(result.counts.end(),{u.counts[a],add(u.counts[a+1],v.counts[b+1])});
+                    a+=2;
+                    b+=2;
+                }
+            }
+        } else {
+            const auto& first=dense_v?v.counts:u.counts;
+            const auto& second=dense_v?u.counts:v.counts;
+            if(dense_u || dense_v) result.counts=first;
+            else {
+                result.counts.resize(species_count);
+                for(std::size_t i=0;i<first.size();i+=2)
+                    result.counts[first[i]]=first[i+1];
+            }
+            for(std::size_t i=0;i<second.size();i+=2) {
+                auto& count=result.counts[second[i]];
+                count=dense_v?add(second[i+1],count):add(count,second[i+1]);
+            }
+        }
+        return u.log_scale+v.log_scale+scale;
+    }
+    Inside ancestor_leaf(NodeId tip,unsigned species_index) const {
+        Inside row;
+        row.counts={species_index,1};
+        solve_ancestors(row,tip,[&](NodeId id) {return id==tip?ps[id]*rho[id]:0.;});
+        return row;
+    }
     Inside join_ancestors(const CachedInside& u,const CachedInside& v,NodeId lca) const {
         Inside result;
-        result.log_scale=combine_counts(result,u.inside,v.inside);
+        result.log_scale=combine_ancestor_counts(result,u.inside,v.inside);
+        solve_ancestors(result,lca,[&](NodeId id) {
+            double source=2*pd[id]*ancestor_value(u,id)*ancestor_value(v,id);
+            const auto lc=context->left_child[id],rc=context->right_child[id];
+            if(lc!=n) source+=ps[id]*(ancestor_value(u,lc)*ancestor_value(v,rc)+
+                                    ancestor_value(v,lc)*ancestor_value(u,rc));
+            return source;
+        });
+        return result;
+    }
+    template<class Source>
+    void solve_ancestors(Inside& result,NodeId lca,Source source_at) const {
         TimingScope timing(TimingPhase::dtl_linear_solve);
         ++statistics.triangular;
         timing_count(TimingCounter::dtl_triangular_solves);
@@ -800,13 +860,11 @@ struct UndatedDtl::Impl {
         // The compact row is indexed by species depth from root to LCA.
         // Each fork uses the same operands and operations as the dense solve.
         for(auto i=lca;;i=*species.nodes[i].parent) {
-            double source=2*pd[i]*ancestor_value(u,i)*ancestor_value(v,i);
+            const double source=source_at(i);
             double children=0;
             const auto lc=context->left_child[i],rc=context->right_child[i];
             const bool fork=lc!=n;
             if(fork) {
-                source+=ps[i]*(ancestor_value(u,lc)*ancestor_value(v,rc)+
-                               ancestor_value(v,lc)*ancestor_value(u,rc));
                 children=left[i]*(previous==lc?previous_value:0.)+
                          right[i]*(previous==rc?previous_value:0.);
             }
@@ -825,7 +883,6 @@ struct UndatedDtl::Impl {
             throw Error(ExitCode::numerical,"Triangular reconciliation solve residual exceeds tolerance");
         timing.finish();
         normalize(result);
-        return result;
     }
     Impl(std::shared_ptr<const Context> shared,DtlParameters p,bool condition,bool optimize,bool reuse,RecipientAggregation aggregation,ReferenceSolve solve_policy,OptimizedRecipients recipient_policy,OptimizedSolve linear_policy):parameters(p),context(std::move(shared)),species(context->species),mapping(context->mapping),leaf_index(context->leaf_index),rho(context->rho),q(context->q),recipients(context->recipients),ascertainment(condition),optimized_solve(linear_policy),n(species.nodes.size()),optimized(optimize),triangular(optimize&&p.transfer==0),order(context->order),reuse_inside(reuse&&optimize),reference_aggregation(aggregation),reference_solve(solve_policy),optimized_recipients(recipient_policy) {
         if(solve_policy==ReferenceSolve::batched&&optimize) unsupported("Batched LU is an independent dense reference path");
@@ -2473,8 +2530,9 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
                 f[id]=direction->second.value;++impl_->cache_stats.directional_hits;timing_count(TimingCounter::dtl_directional_hits);return;
             }
             if(node.leaf()) {
-                auto row=leaf(node.label);
-                if(ancestor_joins) row=impl_->compact_leaf(std::move(row),shape->species_lca);
+                auto row=ancestor_joins
+                    ? impl_->ancestor_leaf(shape->species_lca,static_cast<unsigned>(impl_->dependencies[id].species))
+                    : leaf(node.label);
                 f[id]=std::make_shared<Impl::CachedInside>(Impl::CachedInside{
                     std::move(row),impl_->next_token++,shape->species_lca});
             }
