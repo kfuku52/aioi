@@ -30,6 +30,13 @@ four pairs. The final build passed 101 macOS Release/reference CTests,
 78 Linux x86-64 Release CTests and all 560 standing fits.
 [Matched endpoints and scope](validation/exact-large-spr-20261208.md)
 
+The 40-minute ML replay reproduced both final trees and likelihoods
+while scoring 3.44× and 2.72× as many unrestricted candidates at the
+last progress tick. Repeating the early X1 handoff with faster
+zero-transfer rotations improved RF on two simulated panels and
+lowered native objectives by 5.12 and 13.26 log units. The handoff
+is experimental. [Time-limited ML and X1 measurements](validation/shirokane-six-hour-x-20261208.md)
+
 ## December 7 — Large adaptive SPR and parallel candidate pruning
 
 Adaptive radius-four SPR on trees with at least 4,096 gene tips expands on
