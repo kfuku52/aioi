@@ -10,8 +10,13 @@ combined wall fell by 56.8% on B GTR+R4 and 51.4% on C LG+R4. The four
 pairs gave identical trees, scores, traces and independent verification,
 with approximately 47 MiB less peak RSS. These are fixed-work
 measurements using T=0 and eta=0.02. The compiled macOS arm64
-Release/reference build passed 101 CTests and reproduced the scientific
-outputs of all 560 standing fits. [Validation and limits](validation/sparse-reconciliation-and-lu-20261208.md)
+Release/reference build passed 101 CTests, Shirokane x86-64 Release
+passed 78 CTests, and the composed binary reproduced the scientific
+outputs of all 560 standing fits. Weak-entry collection is batched in
+the compact cache, and short copy-count rows are merged in ascending
+species order. On two macOS reconciliation replays, these changes
+reduced median wall from 0.870 to 0.171 s and from 1.168 to 0.475 s
+with exact ordered scores. [Validation and limits](validation/sparse-reconciliation-and-lu-20261208.md)
 
 ## December 8 — Exact large-tree SPR scoring
 

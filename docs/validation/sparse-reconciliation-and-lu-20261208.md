@@ -45,11 +45,17 @@ The two separately submitted T=0.01 controls in each of 134786600 and
 134787881, tasks 5 and 6, rejected the high-duplication parameter
 combination as non-subcritical in both arms. Those four pairs have no
 fitted endpoint and are excluded from timing summaries. Job 134787851
-repeats the positive-transfer control with lower duplication.
+repeated the positive-transfer control with lower duplication and
+completed both pairs with identical endpoints and traces. Whole wall
+was 424.32 → 418.98 s for B and 343.73 → 358.31 s for C.
+This control uses D=0.19, T=0.01 and L=0.23.
 
 ## Regression coverage
 
-The macOS arm64 Release/reference build passed 101 CTests. A new LU test
+The final macOS arm64 Release/reference build passed 101 CTests.
+The complete Shirokane GNU x86-64 Release build passed 78 CTests.
+An initial GNU test bundle omitted the example inputs, which caused six
+fixture failures. The full-source rerun supplied those inputs. A new LU test
 exercises the compact factor index with a pivot, multiple full RHS tiles,
 a single-column tail, and captured leaf products. The large inside test
 covers eta 0, 0.02 and 1, plus a family confined within a proper species
@@ -65,7 +71,8 @@ Wall rose from 310.79 to 345.03 s on B GTR+R4 and from 245.05 to 264.78 s
 on C LG+R4, with identical scientific outputs. The profile attributed
 most of the increase to inside preparation. The same 64 MiB cache kept
 more clades, crossing the weak shape registry's sweep threshold more
-frequently.
+frequently. The reciprocal pairs reproduced the slowdown
+(315.43 → 343.87 s on B and 243.53 → 278.19 s on C).
 
 The follow-up batches expired weak-entry collection and merges short
 species copy-count rows in ascending species order. Larger count rows
@@ -85,3 +92,18 @@ fixed-rate DTLX runs beginning at the stored IQ-TREE trees. The baseline
 and integrated intermediate binary reproduced the same model, scores,
 search history, final trees, and independent verification residual for
 GTR+R4 and LG+R4. Both pairs reached their evaluation cap.
+
+
+## Sequence and pipeline trials
+
+Job 134786660 tested denser integer packing in the site-pattern pair table.
+All four fixed-work CLI pairs were exact, with wall changes from about
+0.7% faster to 1.8% slower. Job 134788943 tested a bounded cache of
+previous child partition pairs. All 18 ordered score stream comparisons
+matched, and the six median times differed by approximately 1% or less.
+Both changes remain experimental.
+
+Job 134787669 streamed reconciliation blocks concurrently with sequence
+scoring using a single additional worker. Its first two matched CLI pairs
+reproduced all numerical outputs and traces. Wall increased from 308.46
+to 339.57 s on B and from 237.79 to 271.42 s on C.
