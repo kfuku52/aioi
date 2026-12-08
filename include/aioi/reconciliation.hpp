@@ -155,7 +155,8 @@ private:
     template<bool UseProjections=false>
     Inside join_impl(const Inside&,const Inside&,bool skip_recipient_means,
                      std::uint64_t left_token=0,std::uint64_t right_token=0,
-                     RecipientProjection left={},RecipientProjection right={}) const;
+                     RecipientProjection left={},RecipientProjection right={},
+                     std::optional<NodeId> species_lca={}) const;
     std::vector<Inside> join_batched(const std::vector<std::pair<const Inside*,const Inside*>>&) const;
     explicit UndatedDtl(std::unique_ptr<Impl>);
     std::unique_ptr<Impl> impl_;

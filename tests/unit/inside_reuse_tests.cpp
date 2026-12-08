@@ -56,10 +56,31 @@ void check_batched_search_root_table() {
     const auto parallel=backend.search_root_likelihoods(roots,4);
     expect(parallel==serial,"Batched search root table changed scores or their order");
 }
+void check_zero_transfer_ancestor_join() {
+    constexpr unsigned tips=4096,species_tips=256;
+    const auto species=aioi::parse_newick(balanced(0,species_tips)+";",true);
+    const auto gene=aioi::parse_newick(balanced(0,tips)+";",false);
+    std::map<std::string,std::string> mapping;
+    for(unsigned i=0;i<tips;++i)
+        mapping["g"+std::to_string(i)]="g"+std::to_string(i/(tips/species_tips));
+    const auto q=quality(species,.9);
+    const aioi::DtlParameters rates{.4,0.,.2};
+    const aioi::UndatedDtl compact(species,q,mapping,rates,"uniform",true,true,true);
+    const aioi::UndatedDtl ordinary(species,q,mapping,rates,"uniform",true,true,false);
+    expect(std::isfinite(compact.evaluate(gene).log_likelihood),"Compatible tree lost likelihood");
+    compare(compact,ordinary,gene,0.);
+    aioi::SprCandidates moves(gene,4);
+    for(unsigned i=0;i<16;++i) {
+        expect(moves.next(),"SPR stream ended before the ancestor join checks");
+        const auto expected=ordinary.evaluate(moves.tree()).log_likelihood;
+        expect(compact.evaluate(moves.view()).log_likelihood==expected,"Ancestor join changed an SPR score");
+    }
+}
 }
 int main() {try {
     check_search_root_table();
     check_batched_search_root_table();
+    check_zero_transfer_ancestor_join();
     auto species=aioi::parse_newick("((A,B),(C,D));",true);
     const std::map<std::string,std::string> mapping{{"a","A"},{"b","B"},{"c","C"},{"d","D"},{"e","A"},{"f","B"},{"alias","A"}};
     const auto initial=aioi::parse_newick("(((a,b),c),(d,(e,f)));",false);

@@ -83,10 +83,20 @@ struct UndatedDtl::Impl {
         // are reordered. Native inference accepts binary species trees.
         using Fork=detail::RecipientFork;
         std::vector<Fork> forks;
-        std::vector<NodeId> left_child,right_child;
+        std::vector<NodeId> left_child,right_child,leaf_nodes;
+        std::vector<std::size_t> depth;
         std::vector<std::size_t> recipient_count;
         std::vector<double> branch_weights;
         bool complete_detection=true;
+        NodeId lca(NodeId a,NodeId b) const {
+            while(depth[a]>depth[b]) a=*species.nodes[a].parent;
+            while(depth[b]>depth[a]) b=*species.nodes[b].parent;
+            while(a!=b) {
+                a=*species.nodes[a].parent;
+                b=*species.nodes[b].parent;
+            }
+            return a;
+        }
         Context(const Tree& s,const QualityResult& quality,const std::map<std::string,std::string>& m,const std::string& origin,std::vector<double> weights={}):
             species(s),mapping(m),rho(s.nodes.size(),0),q(s.nodes.size(),origin=="uniform"?1.0/static_cast<double>(s.nodes.size()):0),recipients(s),order(postorder(s)) {
             branch_weights=std::move(weights);
@@ -100,6 +110,11 @@ struct UndatedDtl::Impl {
                 if(s.nodes[id].children.size()!=2) unsupported("Undated DTL requires binary species tree");
                 left_child[id]=s.nodes[id].children[0];right_child[id]=s.nodes[id].children[1];
                 forks.push_back({id,left_child[id],right_child[id]});
+            }
+            if(s.nodes.size()>=511) {
+                depth.resize(s.nodes.size());
+                for(auto it=order.rbegin();it!=order.rend();++it)
+                    if(*it!=s.root) depth[*it]=depth[*s.nodes[*it].parent]+1;
             }
             if(origin=="crown") q[s.root]=1;else if(origin!="uniform") unsupported("Undefined origin prior");
             log_factorial.resize(m.size()+1);
@@ -120,6 +135,7 @@ struct UndatedDtl::Impl {
             for(std::size_t i=0;i<s.nodes.size();++i) {
                 if(s.nodes[i].leaf()) {
                     leaf_index[s.nodes[i].label]=leaf_index.size();
+                    if(!depth.empty()) leaf_nodes.push_back(i);
                     rho[i]=quality.species.at(s.nodes[i].label).detection;
                     if(rho[i]!=1.0) complete_detection=false;
                 }
@@ -154,6 +170,7 @@ struct UndatedDtl::Impl {
     struct Shape {
         std::uint64_t token;std::size_t text_bytes;
         std::shared_ptr<const Shape> left,right;
+        NodeId species_lca;
     };
     // Height is needed only after a large proposal has evicted its complete
     // inside cache. Stop at eight and leave ordinary clade records untouched.
@@ -164,6 +181,13 @@ struct UndatedDtl::Impl {
         return std::max(left,1+bounded_height(*shape.right,limit-1));
     }
     using ShapePtr=std::shared_ptr<const Shape>;
+    ShapePtr make_shape(const ShapePtr& a,const ShapePtr& b) const {
+        if(next_shape==std::numeric_limits<std::uint64_t>::max())
+            throw Error(ExitCode::numerical,"Inside shape token space exhausted");
+        const auto lca=triangular && !context->depth.empty() ?
+            context->lca(a->species_lca,b->species_lca) : n;
+        return std::make_shared<Shape>(Shape{next_shape++,a->text_bytes+b->text_bytes+3,a,b,lca});
+    }
     struct TokenHash {
         using Key=std::pair<std::uint64_t,std::uint64_t>;
         std::size_t operator()(const Key& key) const noexcept {
@@ -363,7 +387,7 @@ struct UndatedDtl::Impl {
                     if(plan[id]->left==*a&&plan[id]->right==*b) replacement=&plan[id];
                     else {
                         const auto key=std::make_pair((*a)->token,(*b)->token);auto& weak=shapes[key];created=weak.lock();
-                        if(!created) {if(next_shape==std::numeric_limits<std::uint64_t>::max()) throw Error(ExitCode::numerical,"Inside shape token space exhausted");created=std::make_shared<Shape>(Shape{next_shape++,(*a)->text_bytes+(*b)->text_bytes+3,*a,*b});weak=created;}
+                        if(!created) {created=make_shape(*a,*b);weak=created;}
                         replacement=&created;
                     }
                 }
@@ -446,7 +470,7 @@ struct UndatedDtl::Impl {
                 // token creation order and weak interning lifetimes stay intact.
                 if(id<plan.size()&&plan[id]&&plan[id]->left==a&&plan[id]->right==b) {next_plan[id]=plan[id];continue;}
                 const auto key=std::make_pair(a->token,b->token);auto& weak=shapes[key];auto shape=weak.lock();
-                if(!shape) {if(next_shape==std::numeric_limits<std::uint64_t>::max()) throw Error(ExitCode::numerical,"Inside shape token space exhausted");shape=std::make_shared<Shape>(Shape{next_shape++,a->text_bytes+b->text_bytes+3,a,b});weak=shape;}
+                if(!shape) {shape=make_shape(a,b);weak=shape;}
                 next_plan[id]=std::move(shape);
             }
             dependencies=std::move(next_dependencies);plan=std::move(next_plan);
@@ -702,6 +726,35 @@ struct UndatedDtl::Impl {
         if(solve_residual>1e-10*std::max(norm,1e-100)) throw Error(ExitCode::numerical,"Triangular reconciliation solve residual exceeds tolerance");
         return result;
     }
+    void solve_ancestor_join(Inside& result,const Inside& u,const Inside& v,NodeId lca) const {
+        TimingScope timing(TimingPhase::dtl_linear_solve);
+        ++statistics.triangular;
+        timing_count(TimingCounter::dtl_triangular_solves);
+        result.values.resize(n);
+        double solve_residual=0,norm=0;
+        // At zero transfer an ancestor of all mapped tips is necessary for
+        // positive support. Other species have zero source and zero solution.
+        for(auto i=lca;;i=*species.nodes[i].parent) {
+            double source=2*pd[i]*u.values[i]*v.values[i];
+            double children=0;
+            const auto lc=context->left_child[i],rc=context->right_child[i];
+            const bool fork=lc!=n;
+            if(fork) {
+                source+=ps[i]*(u.values[lc]*v.values[rc]+v.values[lc]*u.values[rc]);
+                children=left[i]*result.values[lc]+right[i]*result.values[rc];
+            }
+            double numerator=source;
+            if(fork) numerator+=children;
+            result.values[i]=numerator/diagonal[i];
+            double residual=diagonal[i]*result.values[i];
+            if(fork) residual-=children;
+            solve_residual=std::max(solve_residual,std::abs(residual-source));
+            norm=std::max(norm,std::abs(source));
+            if(i==species.root) break;
+        }
+        if(solve_residual>1e-10*std::max(norm,1e-100))
+            throw Error(ExitCode::numerical,"Triangular reconciliation solve residual exceeds tolerance");
+    }
     Impl(std::shared_ptr<const Context> shared,DtlParameters p,bool condition,bool optimize,bool reuse,RecipientAggregation aggregation,ReferenceSolve solve_policy,OptimizedRecipients recipient_policy,OptimizedSolve linear_policy):parameters(p),context(std::move(shared)),species(context->species),mapping(context->mapping),leaf_index(context->leaf_index),rho(context->rho),q(context->q),recipients(context->recipients),ascertainment(condition),optimized_solve(linear_policy),n(species.nodes.size()),optimized(optimize),triangular(optimize&&p.transfer==0),order(context->order),reuse_inside(reuse&&optimize),reference_aggregation(aggregation),reference_solve(solve_policy),optimized_recipients(recipient_policy) {
         if(solve_policy==ReferenceSolve::batched&&optimize) unsupported("Batched LU is an independent dense reference path");
         TimingScope timing(TimingPhase::dtl_backend);
@@ -829,7 +882,10 @@ struct UndatedDtl::Impl {
         e_ext=optimized && context->complete_detection ? e : solve_extinction(true);
         if(reuse_inside) {
             leaf_shapes.resize(leaf_index.size());
-            for(const auto& [label,index]:leaf_index) leaf_shapes[index]=std::make_shared<Shape>(Shape{next_shape++,json_string(label).size(),{}, {}});
+            for(const auto& [label,index]:leaf_index) {
+                const auto node=triangular && !context->leaf_nodes.empty() ? context->leaf_nodes[index] : n;
+                leaf_shapes[index]=std::make_shared<Shape>(Shape{next_shape++,json_string(label).size(),{},{},node});
+            }
         }
         TimingScope hidden_timing(TimingPhase::dtl_hidden_setup);
         diagonal.resize(n);left.assign(n,0);right.assign(n,0);const auto means=triangular?std::vector<double>(n,0):recipient_means(e);
@@ -1560,7 +1616,8 @@ Inside UndatedDtl::join(const Inside& u,const Inside& v) const {
 template<bool UseProjections>
 Inside UndatedDtl::join_impl(const Inside& u,const Inside& v,bool skip_recipient_means,
                              std::uint64_t left_token,std::uint64_t right_token,
-                             RecipientProjection left,RecipientProjection right) const {
+                             RecipientProjection left,RecipientProjection right,
+                             std::optional<NodeId> species_lca) const {
     const auto& p=*impl_;Inside result;result.counts.resize(u.counts.size());double label_scale=0;
     for(std::size_t i=0;i<u.counts.size();++i) {
         result.counts[i]=u.counts[i]+v.counts[i];
@@ -1575,6 +1632,11 @@ Inside UndatedDtl::join_impl(const Inside& u,const Inside& v,bool skip_recipient
         } else label_scale+=std::lgamma(u.counts[i]+1.0)+std::lgamma(v.counts[i]+1.0)-std::lgamma(result.counts[i]+1.0);
     }
     result.log_scale=u.log_scale+v.log_scale+label_scale;
+    if(species_lca) {
+        p.solve_ancestor_join(result,u,v,*species_lca);
+        normalize(result);
+        return result;
+    }
     std::vector<double> source(p.n,0),um_storage,vm_storage;
     auto& um=p.optimized?p.join_means_left:um_storage;auto& vm=p.optimized?p.join_means_right:vm_storage;
     // Only normalized internal operands take the zero-transfer shortcut.
@@ -2271,7 +2333,7 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
         }
         std::array<std::uint64_t,6> operands{};
         unsigned operand_count=0,projected=0;
-        auto b=[&](const Impl::Value& u,const Impl::Value& v)->Impl::Value {
+        auto b=[&](const Impl::Value& u,const Impl::Value& v,std::optional<NodeId> species_lca={})->Impl::Value {
             const auto key=std::make_pair(u->token,v->token);
             if(eta>0) {const auto found=impl_->compact_raw.find(key);if(found!=impl_->compact_raw.end()) {impl_->touch_cache(found->second.position);++impl_->cache_stats.raw_join_hits;timing_count(TimingCounter::dtl_raw_hits);return found->second.value;}}
             ++score.bilinear_operations;++impl_->cache_stats.joins;timing_count(TimingCounter::dtl_joins);
@@ -2301,7 +2363,7 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
                 projected|=left_bit|right_bit;
             } else {
                 joined=join_impl(u->inside,v->inside,impl_->triangular,
-                                 use_token_means?u->token:0,use_token_means?v->token:0);
+                                 use_token_means?u->token:0,use_token_means?v->token:0,{},{},species_lca);
             }
             auto value=std::make_shared<Impl::CachedInside>(Impl::CachedInside{std::move(joined),impl_->next_token++});
             if(eta>0) {
@@ -2366,7 +2428,7 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
                     // The normalized ordinary join is the sole term with
                     // weight one. Reuse it without a second dense row copy
                     // and normalization. Zero-mass rows are already zeroed.
-                    f[id]=b(f[l],f[r]);
+                    f[id]=b(f[l],f[r],release_children ? std::optional{shape->species_lca} : std::nullopt);
                 } else {
                     const unsigned internal=static_cast<unsigned>(!tree.nodes[l].leaf())+static_cast<unsigned>(!tree.nodes[r].leaf());
                     // A binary node has the base term and at most two terms per
