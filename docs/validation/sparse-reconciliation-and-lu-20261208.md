@@ -66,8 +66,12 @@ one allocation for each model.
 | 4 | C LG+R4 | 45.32 → 14.94 | 3,544.22 → 3,481.86 | −1,305,853.774 | 114 |
 
 Median wall was 40.99 → 11.58 s on B and 44.67 → 14.71 s on C.
-Peak RSS fell by about 63 MiB on both panels. The recorded limits are
-for fixed work and measure startup through verification and publication.
+Peak RSS fell by about 63 MiB on both panels. Tasks 5 and 6 repeated
+the D=0.19, T=0.01, L=0.23 control on the final binary, with exact
+scientific outputs, matching verification residuals and wall of
+372.80 → 373.44 s (B) and 355.92 → 354.00 s (C).
+The recorded limits are for fixed work and measure startup through
+verification and publication.
 
 ## Regression coverage
 
@@ -102,8 +106,23 @@ scored 8,192 unrestricted placements from offsets 100,000 (B) and
 Median reconciliation replay time dropped from 0.870 to 0.171 s on B
 and 1.168 to 0.475 s on C. Before batching and compact counts, the compact
 value layout alone took 1.037 and 1.394 s in those replays. Shirokane
-jobs 134789850 and 134790270 isolate the sweep change and its combination
-with compact counts on full DTL CLI fits.
+jobs 134789850 and 134790270 isolated the sweep change and its combination
+with compact counts on full DTL CLI fits. All eight pairs reproduced
+the same tree with branches, joint likelihood, fitted state, evaluation
+count, trace and independent reconciliation check. The four pairs with
+the final reconciliation changes are listed below.
+
+| Task 134790270 | Panel | Wall s base → trial | Peak RSS MiB base → trial | Native joint log-likelihood | RF |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 1 | B GTR+R4 | 308.42 → 282.72 | 1,429.70 → 1,369.65 | −3,002,355.648 | 118 |
+| 2 | C LG+R4 | 258.75 → 233.59 | 1,647.96 → 1,589.64 | −1,294,516.580 | 112 |
+| 3 | B GTR+R4 | 340.73 → 259.93 | 1,428.96 → 1,369.37 | −3,002,355.648 | 118 |
+| 4 | C LG+R4 | 268.50 → 218.74 | 1,648.45 → 1,590.69 | −1,294,516.580 | 112 |
+
+Median wall was 324.57 → 271.33 s on B and 263.63 → 226.16 s on C,
+and peak RSS fell by 58–60 MiB. In the recorded B profile on task 1,
+inside preparation took 16.7 → 4.8 s and the inside recurrence
+22.1 → 5.4 s. Phase accounting can include work on overlapping threads.
 
 As a real-data regression check, the existing Triphyophyllum project
 OG0000042 alignments, with 502 tips, were scored in 1,024-evaluation
@@ -128,3 +147,40 @@ reproduced all numerical outputs and traces. Wall increased from 308.46
 to 339.57 s on B and from 237.79 to 271.42 s on C. The reciprocal
 repetitions took 294.38 → 329.28 s on B and 239.04 → 265.76 s on C,
 with matching scientific output. This pipeline remains experimental.
+
+The packed ranked-move experiment in job 134792262 forced retention in
+both arms of the 800,000-evaluation replay. It narrowed the recorded
+node indices from native size to 32 bits in the trial. Both arms kept
+identical output and trace on both datasets. B's peak RSS was
+1,478.59 → 1,473.43 MiB and C's was 1,690.31 → 1,689.55 MiB.
+Wall differed by at most 1.24 s in these two pairs. The packed move
+layout remains experimental.
+
+## Reproduction settings
+
+The fixed-work commands use the corresponding signed B DNA or C amino
+acid inputs, the supplied gene tree, and the rates file
+`{"duplication":0.8372800868004222,"transfer":0,"loss":0.022207158338049683}`.
+Each archive contains the exact executable hashes, arguments, allocation
+and process measurements. The fixed DTLX command has the following form.
+
+```sh
+/usr/bin/time -v aioi infer \
+  --species-tree "$species" --gene-tree "$gene" \
+  --alignment "$alignment" --mapping "$mapping" --datatype "$datatype" \
+  --model "$model" --reconciliation DTLX --parameter-mode fixed \
+  --dtl-parameters rates.json --x-rate fixed:0.02 \
+  --free-rate-rates 0.25,0.75,1.25,1.75 \
+  --free-rate-weights 0.25,0.25,0.25,0.25 \
+  --threads 8 --seed 0 --root-search fixed --root-support off \
+  --traceback-mode off --branch-optimization off --topology-moves spr \
+  --spr-radius 0 --spr-staging off --spr-batching off --nni-batching off \
+  --max-evaluations 160 --max-rounds 100000 --max-wall-seconds 420 \
+  --prefix "$prefix" --profile-timing "$profile" \
+  --progress-log "$progress" --progress-interval 15
+```
+
+The DTL runs selected DTL, omitted `--x-rate`, enabled branch
+optimization and used 800,000 evaluations and a 900-second ceiling.
+The wall ceilings are safeguards. The reported fixed-work comparisons
+require both processes to reach the same evaluation count.

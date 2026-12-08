@@ -15,9 +15,10 @@ Release/reference build passed 101 CTests, Shirokane x86-64 Release
 passed 78 CTests, and the composed binary reproduced the scientific
 outputs of all 560 standing fits. Weak-entry collection is batched in
 the compact cache, and short copy-count rows are merged in ascending
-species order. On two macOS reconciliation replays, these changes
-reduced median wall from 0.870 to 0.171 s and from 1.168 to 0.475 s
-with exact ordered scores. [Validation and limits](validation/sparse-reconciliation-and-lu-20261208.md)
+species order. In the 800,000-evaluation DTL CLI pairs on Shirokane,
+median wall fell from 324.57 to 271.33 s on B GTR+R4 and from 263.63
+to 226.16 s on C LG+R4, with identical endpoints and traces and
+58–60 MiB less peak RSS. [Validation and limits](validation/sparse-reconciliation-and-lu-20261208.md)
 
 ## December 8 — Exact large-tree SPR scoring
 
