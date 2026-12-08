@@ -117,6 +117,21 @@ Median paired wall time fell by 25.75% in the unrestricted replays. The
 combined macOS Release build passed 101 CTests and reproduced the science
 in all 560 fresh standing fits. [Timing and numerical scope](validation/zero-transfer-spr-20261207.md)
 
+## December 7 — 0.1.51-dev benchmark publication
+
+This delivery publishes the [SHIROKANE six-model run](../benchmarks/shirokane_six_20261206/README.md)
+from December 6 with the 0.1.47-dev benchmark binary. It contains 72 verified
+trees from 12 inputs, including 53 normal stops and 19 budget-limited
+endpoints. The figure includes maximum sampled process-tree RSS and event
+totals from fixed saved histories. The package version advances to 0.1.51-dev.
+
+Against delivery base `7be4818faf667c353f42328074e0347f9c061be7`, the macOS
+Release/reference build passed 111 CTests and the installed version contract.
+All 21 preserved specification hashes matched. Publication checks reconciled
+the 72 outcomes, memory measurements, RF values and event totals with the
+recorded suite and reproduced the PNG and PDF byte for byte. The timing data
+are the original SHIROKANE measurements.
+
 ## December 6 — 0.1.50-dev delivery
 
 The release integrates the compact LG+R4 NNI recheck, on-demand radius-four LG+R4 SPR storage, and parallel evaluation of positive-eta DTLX diagnostic points after an eta-zero fit. The native large-tree comparisons retain their original 0.1.49-dev timing version. The 0.1.50-dev executable passed 87 macOS native CTests, 111 macOS reference-enabled CTests, installed version verification, and 83 Linux arm64 ASan, UBSan and leak-detection CTests. All 21 preserved specification hashes matched. The 560 fresh standing fits reproduced the published 0.1.49-dev scientific results. [Delivery evidence](validation/large-lg-defaults-delivery-050-20261206.json) · [Large-tree measurements](validation/large-lg-defaults-20261206.md)

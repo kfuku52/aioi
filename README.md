@@ -3,7 +3,7 @@
 # aioi
 
 C++20 software for single-family gene-tree reconstruction with a fixed species
-tree. The contract is [AIOI_SPEC.md](AIOI_SPEC.md) v0.3.0. Software 0.1.50-dev
+tree. The contract is [AIOI_SPEC.md](AIOI_SPEC.md) v0.3.0. Software 0.1.51-dev
 provides a **DNA, AA and standard-code codon scientific baseline in ordinary undated mode**, with summed DTL+X1 likelihoods
 and heuristic NNI/SPR/root search with native ML parameter estimation.
 Dated inference and species-branch exposure are implemented experimental features.
@@ -49,6 +49,9 @@ remain the baseline. The experimental implementations, tests and historical
 results are retained. Their stable additional accuracy benefit has not been
 established; [conclusions and restart conditions](docs/dated_and_exposure_models.md#closeout-decision-and-restart-conditions-2026-10-14)
 record the decision and the work required before another broad comparison.
+
+The [SHIROKANE six-model benchmark](benchmarks/shirokane_six_20261206/README.md)
+reports eight-core runtime, memory, event counts, and simulated-tree accuracy.
 
 The figures below use fixed illustrative histories. X1 leaves the biological
 cause unspecified; its embedded G preserves the gene-tree topology, with

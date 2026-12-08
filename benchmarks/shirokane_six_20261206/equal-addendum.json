@@ -1,0 +1,6 @@
+{
+  "reason": "DendroPy emitted quoted tip labels in equal-length Newick; the fixed-topology IQ-TREE parser maps those quotes into underscores, causing a taxon check failure.",
+  "scope": "Redo only the equal-length IQ-TREE fixed-topology refit of a verified output tree whose originally requested equal refit failed. The original recorded tree, elapsed inference time, emitted-start sequence profile and all-root DTL score are retained.",
+  "validation": "Check unrooted topology and the full label set before and after refitting. Emit plain, validated labels and the same 0.1 lengths, with 0.05 + 0.05 for the unrooted edge represented in two pieces. Same IQ-TREE artifact, model, seed, CPU count and 140 second ceiling.",
+  "scheduler": "One task per original allocation, dependent on completion of the corresponding production task; each repair is in node-local scratch with separate provenance."
+}

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(aioi VERSION 0.1.50 LANGUAGES CXX)
+project(aioi VERSION 0.1.51 LANGUAGES CXX)
 
 include(CTest)
 include(GNUInstallDirs)

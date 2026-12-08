@@ -1,0 +1,48 @@
+[
+  {
+    "method": "aioi_DL",
+    "counts": {
+      "D": 503,
+      "T": 0,
+      "Lobs": 8,
+      "X": 0
+    },
+    "state_sha256": "52b35f1bddbf64d0f824c1c936c2766c7f30397495c657a0427db027bee061e6",
+    "archive": "task-07",
+    "verification": {
+      "history_status": "available",
+      "inference_status": "success",
+      "kind": "reconciliation_restoration",
+      "log_reconciliation": -3005.388631867054,
+      "max_absolute_replay_difference": 4.547473508864641e-12,
+      "refitted": false,
+      "replayed_log_weight": -4493.7733849816495,
+      "saved_run_sha256": "ffeabc6acaa9c43f52acee20a6878df261be768706a3b5dea6d84a94b766e9c4",
+      "schema_version": "0.1.0",
+      "state_sha256": "52b35f1bddbf64d0f824c1c936c2766c7f30397495c657a0427db027bee061e6"
+    }
+  },
+  {
+    "method": "aioi_DLX",
+    "counts": {
+      "D": 503,
+      "T": 0,
+      "Lobs": 8,
+      "X": 190
+    },
+    "state_sha256": "3c8884feec003512c51e2e05ebe6252a60cc116778ce292812a33982d8648356",
+    "archive": "task-07",
+    "verification": {
+      "history_status": "available",
+      "inference_status": "budget_exhausted",
+      "kind": "reconciliation_restoration",
+      "log_reconciliation": -2988.0991575289663,
+      "max_absolute_replay_difference": 2.1827872842550278e-11,
+      "refitted": false,
+      "replayed_log_weight": -4660.993186764234,
+      "saved_run_sha256": "5b0675ee92e1a46d44c40e6a5205cee445f35240b5bbdf33716970a0827468bd",
+      "schema_version": "0.1.0",
+      "state_sha256": "3c8884feec003512c51e2e05ebe6252a60cc116778ce292812a33982d8648356"
+    }
+  }
+]
