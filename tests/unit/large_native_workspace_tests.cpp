@@ -291,10 +291,35 @@ void large_root_scale_accuracy() {
                 throw std::runtime_error("Large-tree BEAGLE root scales failed independent scalar verification");
     }
 }
+void large_dna_spr_pattern_pairs() {
+    constexpr unsigned tips=4096,sites=67;
+    auto tree=aioi::parse_newick(subtree(0,tips)+";",false);
+    for(auto& node:tree.nodes) if(node.parent) node.length=.08;
+    aioi::Alignment alignment;
+    alignment.datatype=aioi::Datatype::dna;
+    alignment.sites=alignment.columns=sites;
+    std::mt19937 rng(2052);
+    for(unsigned tip=0;tip<tips;++tip) {
+        auto& masks=alignment.masks["t"+std::to_string(tip)];
+        masks.resize(sites);
+        for(auto& mask:masks) mask=1u<<(rng()%4);
+        masks[0]=1u;
+    }
+    const auto model=aioi::make_substitution(aioi::parse_model("GTR+R4",alignment.datatype),alignment.datatype);
+    aioi::SequenceLikelihood cached(alignment,model,true,true),full(alignment,model,false);
+    if(cached.pattern_count()!=sites)
+        throw std::runtime_error("SPR fixture must preserve its global patterns");
+    aioi::SprCandidates moves(tree,4);
+    for(unsigned i=0;i<12;++i) {
+        if(!moves.next()) throw std::runtime_error("Missing large-tree SPR candidate");
+        near(cached.evaluate(moves.view()),full.evaluate(moves.tree()));
+    }
+}
 }
 int main() {try {
     tiny_fixed_r4_probabilities();
     large_root_scale_accuracy();
+    large_dna_spr_pattern_pairs();
     fixed_r4_parameter_trials();
     parallel_fixed_r4_trials(8192,16,false);
     parallel_fixed_r4_trials(502,67,true);

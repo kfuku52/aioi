@@ -66,6 +66,40 @@ constexpr bool native_fixed_rows=true;
 #else
 constexpr bool native_fixed_rows=false;
 #endif
+
+// SPR changes several internal pattern classes at a time. Reuse a small
+// open-addressed table across rows instead of allocating a node for each
+// distinct pair. The first occurrence still represents every pair.
+class NativePatternPairs {
+    struct Slot {
+        std::uint64_t key=0;
+        std::uint32_t first=0,generation=0;
+    };
+    std::vector<Slot> slots_;
+    std::uint32_t generation_=0;
+public:
+    void begin(std::size_t sites) {
+        const auto capacity=2*std::bit_ceil(sites);
+        if(slots_.size()<capacity) slots_.resize(capacity);
+        if(++generation_==0) {
+            std::fill(slots_.begin(),slots_.end(),Slot{});
+            ++generation_;
+        }
+    }
+    std::size_t first(std::size_t left,std::size_t right,std::size_t site) {
+        const auto key=(std::uint64_t{left}<<32)|std::uint64_t{right};
+        auto hash=key^(key>>23);
+        hash=(hash^(hash>>31))*0x9e3779b97f4a7c15ULL;
+        const auto mask=slots_.size()-1;
+        auto index=static_cast<std::size_t>(hash^(hash>>32))&mask;
+        while(slots_[index].generation==generation_ && slots_[index].key!=key)
+            index=(index+1)&mask;
+        auto& slot=slots_[index];
+        if(slot.generation!=generation_)
+            slot={key,static_cast<std::uint32_t>(site),generation_};
+        return slot.first;
+    }
+};
 // Vectorize independent output states. Every state retains the original
 // ascending input-state sum, normalization and log-scale addition order.
 #if AIOI_APPLE_ARM64_CLANG21_RELEASE
@@ -1298,6 +1332,7 @@ struct SequenceLikelihood::Impl {
     // completes. A scalar row is consumed before preparing the next one.
     std::array<std::vector<std::size_t>,maximum_branch_rows> branch_representative_scratch;
     std::vector<std::size_t> scalar_representative_scratch;
+    NativePatternPairs native_pattern_pairs;
     std::vector<Key> native_representative_keys;
     std::vector<std::uint64_t> native_representative_tokens;
     std::vector<unsigned char> native_tip_rows;
@@ -1856,6 +1891,8 @@ struct SequenceLikelihood::Impl {
         auto compact_representative_row=[&](NodeId id) {
             return std::span(compact_representative_storage).subspan(compact_representative_offsets[id],sites);
         };
+        const bool flat_classes=native_fixed_rows && taxa.size()>=4096 && sites<=2048 &&
+            (substitution.states==4 || substitution.states==20) && !MemoryBudget::current();
         std::size_t ancestors=order.size();
         for(auto id:order) {
             --ancestors;
@@ -1906,7 +1943,12 @@ struct SequenceLikelihood::Impl {
                     }
                 };
                 std::unordered_map<Pair,std::size_t,Hash> first;
-                first.reserve(sites);
+                if(flat_classes) native_pattern_pairs.begin(sites);
+                else first.reserve(sites);
+                const auto representative=[&](std::size_t left,std::size_t right,std::size_t site) {
+                    if(flat_classes) return native_pattern_pairs.first(left,right,site);
+                    return first.try_emplace(Pair{left,right},site).first->second;
+                };
                 const bool masks_a=dna_tip_masks && compact_tip(a);
                 const bool masks_b=dna_tip_masks && compact_tip(b);
                 auto build_classes=[&](auto representatives,auto reps_a,auto reps_b) {
@@ -1918,13 +1960,11 @@ struct SequenceLikelihood::Impl {
                         for(std::size_t site=0;site<sites;++site) {
                             const std::size_t ra=masks_a?static_cast<std::size_t>(patterns.masks[site][taxon_a]):reps_a[site];
                             const std::size_t rb=masks_b?static_cast<std::size_t>(patterns.masks[site][taxon_b]):reps_b[site];
-                            auto [it,added]=first.emplace(Pair{ra,rb},site);
-                            representatives[site]=static_cast<Site>(it->second);
+                            representatives[site]=static_cast<Site>(representative(ra,rb,site));
                         }
                     } else {
                         for(std::size_t site=0;site<sites;++site) {
-                            auto [it,added]=first.emplace(Pair{reps_a[site],reps_b[site]},site);
-                            representatives[site]=static_cast<Site>(it->second);
+                            representatives[site]=static_cast<Site>(representative(reps_a[site],reps_b[site],site));
                         }
                     }
                 };
@@ -2449,6 +2489,7 @@ struct SequenceLikelihood::Impl {
         drop(native_representatives);drop(compact_representative_storage);drop(compact_representative_offsets);
         drop(native_representative_keys);drop(native_representative_tokens);
         drop(scalar_representative_scratch);
+        native_pattern_pairs={};
         for(auto& scratch:branch_representative_scratch) drop(scratch);
         drop(native_partials);drop(native_scales);drop(native_matrices);drop(native_tip_rows);drop(compact_row_taxon);
         drop(native_partial_storage);drop(native_scale_storage);drop(native_matrix_storage);
