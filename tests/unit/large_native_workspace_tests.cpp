@@ -291,8 +291,8 @@ void large_root_scale_accuracy() {
                 throw std::runtime_error("Large-tree BEAGLE root scales failed independent scalar verification");
     }
 }
-void large_dna_spr_pattern_pairs() {
-    constexpr unsigned tips=4096,sites=67;
+void large_dna_topology_pattern_pairs() {
+    constexpr unsigned tips=4096,sites=256;
     auto tree=aioi::parse_newick(subtree(0,tips)+";",false);
     for(auto& node:tree.nodes) if(node.parent) node.length=.08;
     aioi::Alignment alignment;
@@ -306,9 +306,22 @@ void large_dna_spr_pattern_pairs() {
         masks[0]=1u;
     }
     const auto model=aioi::make_substitution(aioi::parse_model("GTR+R4",alignment.datatype),alignment.datatype);
-    aioi::SequenceLikelihood cached(alignment,model,true,true),full(alignment,model,false);
+    aioi::SequenceLikelihood cached(alignment,model,true,true),serial(alignment,model,true,true),full(alignment,model,false);
+    cached.set_model_fit_workers(4);
     if(cached.pattern_count()!=sites)
-        throw std::runtime_error("SPR fixture must preserve its global patterns");
+        throw std::runtime_error("Topology fixture must preserve its global patterns");
+    aioi::NniCandidates nni(tree);
+    for(unsigned i=0;i<12;++i) {
+        if(!nni.next()) throw std::runtime_error("Missing large-tree NNI candidate");
+        const auto value=cached.evaluate(nni.view());
+        if(value!=serial.evaluate(nni.view()))
+            throw std::runtime_error("Parallel NNI changed the ordered sequence likelihood");
+        near(value,full.evaluate(nni.tree()));
+    }
+#if defined(__x86_64__) && (defined(__GNUC__) || defined(__clang__))
+    if(cached.branch_rescore_workers_used()!=4)
+        throw std::runtime_error("Eligible large-tree NNI did not use four site bands");
+#endif
     aioi::SprCandidates moves(tree,4);
     for(unsigned i=0;i<12;++i) {
         if(!moves.next()) throw std::runtime_error("Missing large-tree SPR candidate");
@@ -319,7 +332,7 @@ void large_dna_spr_pattern_pairs() {
 int main() {try {
     tiny_fixed_r4_probabilities();
     large_root_scale_accuracy();
-    large_dna_spr_pattern_pairs();
+    large_dna_topology_pattern_pairs();
     fixed_r4_parameter_trials();
     parallel_fixed_r4_trials(8192,16,false);
     parallel_fixed_r4_trials(502,67,true);

@@ -403,8 +403,8 @@ public:
             ++generation_;
         }
         primary_ready_.notify_all();
-        // Branch optimization can leave eight workers resident. SPR uses
-        // at most four, so keep the extra workers asleep on those dispatches.
+        // Branch optimization can leave eight workers resident. Topology
+        // candidates use at most four, so keep the extra workers asleep.
         if(workers>primary_workers) extra_ready_.notify_all();
         run(0);
         std::unique_lock lock(mutex_);
@@ -1639,7 +1639,7 @@ struct SequenceLikelihood::Impl {
     // Zero-rate categories have identity transitions, with unchanged positive
     // state products, normalization and log-scale addition order.
     void prepare_native(const Tree& tree,const std::span<const NodeId>* candidate_order=nullptr,
-                        std::optional<NodeId> profile_edge=std::nullopt,bool spr_candidate=false) {
+                        std::optional<NodeId> profile_edge=std::nullopt,bool topology_candidate=false) {
         TimingScope timing(TimingPhase::native_prepare);
         if(const auto* budget=MemoryBudget::current()) budget->check();
         const auto n=tree.nodes.size(),cats=substitution.rates.size(),sites=patterns.masks.size();
@@ -1826,10 +1826,10 @@ struct SequenceLikelihood::Impl {
             constexpr std::size_t doubles_budget=12*1024*1024/sizeof(double);
             branch_projections.resize(std::min<std::size_t>(32,doubles_budget/sites/(cats*substitution.states)));
         }
-        // The persistent workers can also prune an ordered SPR frontier.
+        // SPR and NNI supply the same postorder guarantee for changed rows.
         // Limit the long paths by their scratch rows and held tip inputs.
-        const bool parallel_spr=spr_candidate && candidate_order && taxa.size()>=4096;
-        const bool parallel_frontier=frontier && (!candidate_order || parallel_spr);
+        const bool parallel_candidate=topology_candidate && candidate_order && taxa.size()>=4096;
+        const bool parallel_frontier=frontier && (!candidate_order || parallel_candidate);
         const bool dna_long=order.size()>maximum_branch_rows && substitution.states==4 &&
             !profile_edge && parallel_frontier && native_fixed_rows && shared_root &&
             substitution.free_rate && cats==4 && sites>=128 && !block_patterns && !MemoryBudget::current() &&
@@ -1842,7 +1842,7 @@ struct SequenceLikelihood::Impl {
              (substitution.states==20 && !profile_edge && !block_patterns && bounded_observations && model_fit_workers>1 &&
               taxa.size()>=4096 && sites<=512 && eligible_cherry_model(substitution) &&
               long_branch_rows_fit(tree,order))) ?
-            std::min({model_fit_workers,static_cast<unsigned>(sites/64),parallel_spr?BranchRescoreWorkers::primary_workers:8u}) : 1;
+            std::min({model_fit_workers,static_cast<unsigned>(sites/64),parallel_candidate?BranchRescoreWorkers::primary_workers:8u}) : 1;
         bool parallel=workers>1;
         std::span<std::size_t> overflow_representatives;
         std::uint64_t pinned=0;
@@ -4735,7 +4735,7 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
             !MemoryBudget::current() && impl_->native_layout_valid && impl_->native_keys.size()==tree.nodes.size() &&
             impl_->native_branch_ready && !impl_->native_dirty.empty() && impl_->branch_matches(tree);
         impl_->prepare_native(tree,consecutive?&changed:gap_order.empty()?nullptr:&gap_order,
-                              std::nullopt,view && !view->spr_edits_.empty());
+                              std::nullopt,owner && !owner->roots);
         const auto partials=impl_->partial_row(tree.root);
         const auto& scales=impl_->native_scales[tree.root];
         const bool tip=impl_->compact_tip(tree.root);
