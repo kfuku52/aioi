@@ -726,12 +726,52 @@ struct UndatedDtl::Impl {
         if(solve_residual>1e-10*std::max(norm,1e-100)) throw Error(ExitCode::numerical,"Triangular reconciliation solve residual exceeds tolerance");
         return result;
     }
+    void normalize_ancestors(Inside& result,NodeId lca) const {
+        double maximum=0;
+        // Entries outside the ancestor path remain zero after normalization.
+        for(auto i=lca;;i=*species.nodes[i].parent) {
+            auto& value=result.values[i];
+            if(value < -1e-11) throw Error(ExitCode::numerical,"Negative reconciliation inside value");
+            value=std::max(0.,value);
+            maximum=std::max(maximum,value);
+            if(i==species.root) break;
+        }
+        if(maximum==0) {
+            result.log_scale=negative_infinity;
+            return;
+        }
+        for(auto i=lca;;i=*species.nodes[i].parent) {
+            result.values[i]/=maximum;
+            if(i==species.root) break;
+        }
+        result.log_scale+=std::log(maximum);
+    }
+    Inside add_ancestor_terms(std::span<const std::pair<double,const Inside*>> terms,NodeId lca) const {
+        Inside sum;
+        sum.counts=terms.front().second->counts;
+        sum.values.resize(n);
+        sum.log_scale=negative_infinity;
+        for(const auto& [weight,term]:terms)
+            if(weight>0) sum.log_scale=std::max(sum.log_scale,std::log(weight)+term->log_scale);
+        if(sum.log_scale==negative_infinity) return sum;
+        // Every X1 term has the same mapped leaves, so its support lies
+        // on the same path. Each species still sums terms in their input order.
+        for(const auto& [weight,term]:terms) if(weight>0 && term->log_scale!=negative_infinity) {
+            const double scale=std::exp(std::log(weight)+term->log_scale-sum.log_scale);
+            for(auto i=lca;;i=*species.nodes[i].parent) {
+                sum.values[i]+=scale*term->values[i];
+                if(i==species.root) break;
+            }
+        }
+        normalize_ancestors(sum,lca);
+        return sum;
+    }
     void solve_ancestor_join(Inside& result,const Inside& u,const Inside& v,NodeId lca) const {
         TimingScope timing(TimingPhase::dtl_linear_solve);
         ++statistics.triangular;
         timing_count(TimingCounter::dtl_triangular_solves);
         result.values.resize(n);
-        double solve_residual=0,norm=0,maximum=0;
+        double solve_residual=0,norm=0;
         // At zero transfer an ancestor of all mapped tips is necessary for
         // positive support. Other species have zero source and zero solution.
         for(auto i=lca;;i=*species.nodes[i].parent) {
@@ -755,23 +795,7 @@ struct UndatedDtl::Impl {
         if(solve_residual>1e-10*std::max(norm,1e-100))
             throw Error(ExitCode::numerical,"Triangular reconciliation solve residual exceeds tolerance");
         timing.finish();
-        // Entries outside the ancestor path remain zero after normalization.
-        for(auto i=lca;;i=*species.nodes[i].parent) {
-            auto& value=result.values[i];
-            if(value < -1e-11) throw Error(ExitCode::numerical,"Negative reconciliation inside value");
-            value=std::max(0.,value);
-            maximum=std::max(maximum,value);
-            if(i==species.root) break;
-        }
-        if(maximum==0) {
-            result.log_scale=negative_infinity;
-            return;
-        }
-        for(auto i=lca;;i=*species.nodes[i].parent) {
-            result.values[i]/=maximum;
-            if(i==species.root) break;
-        }
-        result.log_scale+=std::log(maximum);
+        normalize_ancestors(result,lca);
     }
     Impl(std::shared_ptr<const Context> shared,DtlParameters p,bool condition,bool optimize,bool reuse,RecipientAggregation aggregation,ReferenceSolve solve_policy,OptimizedRecipients recipient_policy,OptimizedSolve linear_policy):parameters(p),context(std::move(shared)),species(context->species),mapping(context->mapping),leaf_index(context->leaf_index),rho(context->rho),q(context->q),recipients(context->recipients),ascertainment(condition),optimized_solve(linear_policy),n(species.nodes.size()),optimized(optimize),triangular(optimize&&p.transfer==0),order(context->order),reuse_inside(reuse&&optimize),reference_aggregation(aggregation),reference_solve(solve_policy),optimized_recipients(recipient_policy) {
         if(solve_policy==ReferenceSolve::batched&&optimize) unsupported("Batched LU is an independent dense reference path");
@@ -2474,7 +2498,9 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
                         term(eta/(2*(1+static_cast<unsigned>(!tree.nodes[d].leaf()))),b(inside_join(a,c),f[d],lca));
                         term(eta/(2*(1+static_cast<unsigned>(!tree.nodes[a].leaf()))),b(inside_join(d,c),f[a],lca));
                     }
-                    f[id]=std::make_shared<Impl::CachedInside>(Impl::CachedInside{add_term_views(std::span(terms).first(term_count)),impl_->next_token++});
+                    const auto active_terms=std::span(terms).first(term_count);
+                    auto mixture=lca ? impl_->add_ancestor_terms(active_terms,*lca) : add_term_views(active_terms);
+                    f[id]=std::make_shared<Impl::CachedInside>(Impl::CachedInside{std::move(mixture),impl_->next_token++});
                 }
                 // With no virtual joins, this parent was the final consumer of
                 // both memo slots. The LRU keeps its own owners under its budget.
