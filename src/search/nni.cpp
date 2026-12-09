@@ -1085,17 +1085,26 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             };
             const bool small_spr_batch=!filter && small_spr_has_work(radius,has_placements);
             if(keep_ranked) recheck_small_spr_ranks=small_spr_batch;
-            if(can_batch_spr(radius,size) || small_spr_batch) {
-                const bool parallel_dtlx=!radius && size && !filter && model.eta>0 && taxa<1000 &&
-                    options.spr_adaptive_fitting && !options.mad_rooting && options.spr_scoring_workers>=8 &&
-                    options.inside_cache.bytes==InsideCacheLimits{}.bytes && options.inside_cache.entries==InsideCacheLimits{}.entries;
-                if(parallel_dtlx) {
-                    if(const auto* dtl=dynamic_cast<const UndatedDtl*>(model.reconciliation))
-                        parallel=detail::SprDtlScores::make(candidates,*dtl,6,options.inside_cache,model.eta);
-                }
+            const bool batch_sequence=can_batch_spr(radius,size) || small_spr_batch;
+            const bool medium_positive_spr=taxa>=253 && taxa<500 && fit_free_rate &&
+                (substitution.states==4 || substitution.states==20) && substitution.rates.size()==4 &&
+                seq.site_block_patterns()==seq.pattern_count() && !MemoryBudget::current() &&
+                size && *size>=8192 && options.max_evaluations-result.evaluations>=8192 &&
+                std::all_of(current.nodes.begin(),current.nodes.end(),[](const auto& node) {
+                    return node.leaf() || node.children.size()==2;
+                });
+            const bool parallel_dtlx=!radius && size && !filter && model.eta>0 && taxa<1000 &&
+                (batch_sequence || medium_positive_spr) && options.spr_adaptive_fitting && !options.mad_rooting &&
+                options.spr_scoring_workers>=8 && options.inside_cache.bytes==InsideCacheLimits{}.bytes &&
+                options.inside_cache.entries==InsideCacheLimits{}.entries;
+            if(parallel_dtlx) {
+                if(const auto* dtl=dynamic_cast<const UndatedDtl*>(model.reconciliation);
+                   dtl && (dtl->extinction().size()<63 || medium_positive_spr))
+                    parallel=detail::SprDtlScores::make(candidates,*dtl,6,options.inside_cache,model.eta);
+            }
+            if(batch_sequence || parallel)
                 batch.emplace(current,seq.compressed_patterns(),seq.current_substitution(),radius,
                               parallel?2u:options.spr_scoring_workers,parallel?&parallel->activity():nullptr);
-            }
             std::optional<detail::SprNeighborhoodStream> large;
             if(!filter && nni_scoring_eligible && taxa>=4096 && model.eta==0 && !options.mad_rooting &&
                options.inside_cache.bytes==InsideCacheLimits{}.bytes && options.inside_cache.entries==InsideCacheLimits{}.entries &&
@@ -1104,7 +1113,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 if(dtl && dtl->extinction().size()>=511 && detail::SprDtlNeighborhood::supports(*dtl))
                     large.emplace(current,*dtl,candidates,options.spr_scoring_workers);
             }
-            auto grafts=prepare_dtl_grafts(((batch && !small_dna_spr) || budgeted_dtl_spr || small_spr_batch) &&
+            auto grafts=prepare_dtl_grafts((batch || budgeted_dtl_spr) &&
                 (size || radius==2 || radius==4) && !filter,radius,has_placements);
             ProgressWork work(size?"candidate":"prune_entry",
                 track_work?std::optional{size.value_or(candidates.prune_scan_size())}:std::nullopt);
@@ -1495,7 +1504,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                             recheck_small_spr_ranks=small_spr_batch;
                             if(can_batch_spr(*ranked_spr_radius,replay->unrestricted_size()) || small_spr_batch)
                                 batch.emplace(current,seq.compressed_patterns(),seq.current_substitution(),*ranked_spr_radius,options.spr_scoring_workers);
-                            grafts=prepare_dtl_grafts((batch && !small_dna_spr) || small_spr_batch,
+                            grafts=prepare_dtl_grafts(bool(batch),
                                 *ranked_spr_radius,has_placements);
                         }
                         // Materialized candidates carry their own fitted branches or

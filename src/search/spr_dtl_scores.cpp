@@ -14,7 +14,9 @@ std::unique_ptr<SprDtlScores> SprDtlScores::make(const SprCandidates& source,con
     if(workers<2 || eta<=0) return {};
     auto first=model.clone_for_parallel_spr();
     if(!first) return {};
-    limits.bytes/=workers;
+    // A 249-state inside row takes about four times the space of a small row.
+    // Keep a full cache per medium worker under the implicit memory policy.
+    if(model.extinction().size()<63) limits.bytes/=workers;
     auto scores=std::unique_ptr<SprDtlScores>(new SprDtlScores(source,limits,eta));
     scores->models_.push_back(std::move(first));
     for(unsigned i=1;i<workers;++i) scores->models_.push_back(model.clone_for_parallel_spr());

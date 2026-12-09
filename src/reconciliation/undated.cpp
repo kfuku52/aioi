@@ -1220,11 +1220,13 @@ std::unique_ptr<detail::DtlGraftLikelihood> detail::DtlGraftLikelihood::make(
     return build(tree,std::move(model),workers,radius);
 }
 std::unique_ptr<UndatedDtl> UndatedDtl::clone_for_parallel_spr() const {
-    if(!impl_->optimized || !impl_->reuse_inside || impl_->n<31 || impl_->n>=63 ||
+    if(impl_->n>=63) return root_profile_worker();
+    if(!impl_->optimized || !impl_->reuse_inside || impl_->n<31 ||
        impl_->optimized_solve!=OptimizedSolve::tree_elimination) return {};
     return with_parameters(impl_->parameters);
 }
 std::unique_ptr<UndatedDtl> UndatedDtl::root_eta_worker() const {
+    if(impl_->n>=63) return {};
     return clone_for_parallel_spr();
 }
 std::unique_ptr<UndatedDtl> UndatedDtl::root_profile_worker() const {

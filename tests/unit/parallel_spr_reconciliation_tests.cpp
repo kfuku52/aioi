@@ -106,6 +106,33 @@ void check_retry(const aioi::Tree& genes,const aioi::UndatedDtl& dtl,bool owner_
     }
 }
 
+void check_medium_cache() {
+    using namespace aioi;
+    constexpr unsigned species_count=125, gene_count=253;
+    const auto species=parse_newick(tree_text(0,species_count)+";",true);
+    const auto genes=parse_newick(tree_text(0,gene_count)+";",false);
+    QualityResult quality;
+    std::map<std::string,std::string> mapping;
+    for(const auto& name:species.leaf_labels()) quality.species[name].detection=.97;
+    for(unsigned i=0;i<gene_count;++i)
+        mapping["g"+std::to_string(i)]="g"+std::to_string((7*i)%species_count);
+    UndatedDtl dtl(species,quality,mapping,{.19,.11,.23});
+    require(!dtl.root_eta_worker(),"Medium SPR workers changed the small root-seed gate");
+    SprCandidates cursor(genes,0);
+    auto parallel=detail::SprDtlScores::make(cursor,dtl,2,{},.2);
+    require(bool(parallel),"Eligible medium DTLX model did not start a parallel scan");
+    constexpr std::size_t placements=1100;
+    for(std::size_t i=0;i<placements;++i) {
+        require(cursor.next(),"Missing medium SPR placement");
+        const auto score=parallel->next(cursor.move(),placements-i);
+        const auto expected=dtl.evaluate(cursor.view(),.2);
+        require(score && same_log_value(score->log_likelihood,expected.log_likelihood) &&
+                same_log_value(score->log_unconditional,expected.log_unconditional) &&
+                score->log_ascertainment_correction==expected.log_ascertainment_correction,
+                "Medium parallel SPR score differs from ordinary DTLX");
+    }
+}
+
 double fake_time=0.;
 double tick() {return fake_time++;}
 }
@@ -120,6 +147,7 @@ int main() try {
     allocation::owner=true;
     check_retry(genes,dtl,false);
     check_retry(genes,dtl,true);
+    check_medium_cache();
     SprCandidates cursor(genes,0);
     require(!detail::SprDtlScores::make(cursor,dtl,2,{},0.),"Zero eta must take the existing path");
     require(!detail::SprDtlScores::make(cursor,dtl,1,{},.2),"Single worker must take the ordinary path");
