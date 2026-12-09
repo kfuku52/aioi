@@ -1,3 +1,22 @@
+## December 9 — 0.1.53-dev delivery
+
+All 560 fresh fits completed in the 112-input, 20-family standing
+JC DNA comparison. Each used one worker and a shared 60-second
+wall ceiling. Missing, failed, partial, timed-out and reused counts
+were zero. Tree hashes, objectives, eta, RF and quartets reproduced
+the preceding candidate-worker comparison. The audit verified
+13,440 output hashes.
+
+| Method | Version | Success / planned | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.1877 | 11.2610 |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.1937 | 11.3021 |
+| aioi DL | 0.1.53-dev | 112/112 | 0.1336 | 0.2648 | 7.0985 |
+| aioi DTL | 0.1.53-dev | 112/112 | 0.1046 | 0.2492 | 7.3589 |
+| aioi DTLX | 0.1.53-dev | 112/112 | 0.0866 | 0.6177 | 9.2480 |
+
+[Installed executable hash and delivery receipt](validation/main-delivery-053-20261209.json)
+
 ## December 9 — Parallel candidate workers
 
 Five methods completed all 560 fresh fits on the standing 112-input,

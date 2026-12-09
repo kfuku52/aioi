@@ -1,3 +1,20 @@
+## December 9 — 0.1.53-dev delivery
+
+Release checks passed 87 macOS native tests, 101
+macOS reference-enabled tests, 83 Shirokane native tests, the
+installed version contract, and 83 Linux arm64 sanitizer tests
+with ASan, UBSan and LSan enabled. All 21 specification hashes matched.
+All 560 fresh standing runs reproduced the prior scientific records.
+
+The completed 800,000-evaluation 10,000-tip GTR+R4 DTL crossover
+returned identical trees, scores and traces. Median wall time at
+eight requested workers was 289.47 → 272.85 seconds for the selective
+wake-up change. Median peak RSS was 1,369.99 → 1,368.79 MiB. In the
+four wake-up-only 45-minute ML comparisons, the paired trees and
+native likelihoods matched. All eight arms hit their search ceilings.
+The combined 45-minute and six-hour comparisons remain in progress.
+[Delivery receipt](validation/main-delivery-053-20261209.json)
+
 ## December 9 — Parallel native NNI and SPR worker wake-ups
 
 Retaining four active workers for screened SPR work now avoids waking

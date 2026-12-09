@@ -1,0 +1,70 @@
+{
+  "version": "0.1.53-dev",
+  "pre_push_main": "75ad708bca1e2eaef09a699b9b1968bc33263b9f",
+  "tested_source": "027bad2d6892a3c18cdd3fe65a248c08768374f3",
+  "specification_manifest": {
+    "verified_files": 21,
+    "manifest_sha256": "08cfe1fd80278e79652e7382d6fa82f73a723119967c8521fc0ab654725c00fa"
+  },
+  "macos_release": {
+    "native_tests": 87,
+    "reference_enabled_tests": 101,
+    "installed_version_contract": "pass",
+    "executable_sha256": "4da4d512375cf6e22b6b66edca1e5629ef5c7ff6076627127d9ee02900c776a0"
+  },
+  "shirokane_release": {
+    "job": "134890416",
+    "native_tests": 83,
+    "executable_sha256": "c56215bd8807cdbd420096914188be504f88a0d571fb3e592e4044f0245f1a75",
+    "evidence_sha256": "29d5abbd0c8a3a063e8d11aa587a8421fc10843cca323aceb8a52ea401e0b377"
+  },
+  "linux_sanitizers": {
+    "environment": "Ubuntu 24.04 arm64, Clang 18, ASan, UBSan, LSan",
+    "tests": 83,
+    "executable_sha256": "e9b46c05b224642cd48a76a7874e97c80343339175d912482ac552a3dc3d71ff"
+  },
+  "standing": {
+    "runs": 560,
+    "fresh": 560,
+    "statuses": {
+      "success": 560
+    },
+    "checked_files": 13440,
+    "common_wall_ceiling_seconds": 60,
+    "datasets": 112,
+    "independent_families": 20,
+    "workers": 1,
+    "unchanged_fields": [
+      "status",
+      "tree_sha256",
+      "metrics",
+      "eta",
+      "objective"
+    ],
+    "protocol_sha256": "089ba2fef17bb375f8e8bf0ecfae5f67911edb1fca0d1fb2bbca05605173d381",
+    "results_sha256": "da6427273151d4126423cb65d2683d741e28367de488dfae48be091aa761dd08"
+  },
+  "large_tree_followup": {
+    "fixed_work": [
+      "134884722.5",
+      "134884940.2"
+    ],
+    "completed_45_minute_wakeup_only": "134884916",
+    "combined_45_minute": "134885418",
+    "combined_six_hour": "134885422",
+    "comparison_snapshot": {
+      "job": "134381293.3",
+      "panel": "C LG+R4 DTL",
+      "generax_version": "2.1.3",
+      "generax_archive_sha256": "c37969e6cc64d1d4ed4c683dda85f3137eea50bfb5a0345984eba59b00bfb0e2",
+      "generax_wall_seconds": 123747.7796294163,
+      "generax_truth_RF": 230,
+      "aioi_base_version": "0.1.52-dev",
+      "aioi_worker_change_job": "134884916.3",
+      "aioi_wall_seconds": 2703.947647333145,
+      "aioi_truth_RF": 44,
+      "aioi_terminal_reason": "max-wall-seconds",
+      "scope": "same validated data and starting tree, eight requested workers, separate EPYC and Xeon allocations and different stopping conditions; not a time-to-convergence pair"
+    }
+  }
+}
