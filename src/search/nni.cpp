@@ -19,7 +19,10 @@
 #include <array>
 #include <atomic>
 #include <chrono>
+#include <condition_variable>
+#include <exception>
 #include <future>
+#include <mutex>
 #include <system_error>
 #include <cmath>
 #include <set>
@@ -188,16 +191,22 @@ RootEtaProfile profile_root_eta_impl(const Input& tree,const ReconciliationBacke
 // Publish results through the original single cursor and keep its ordering,
 // tie policy and evaluation limit. Each mutable backend belongs to one lane.
 class RootProfileWorkers {
+    // Five seeds, one hint, two endpoints and at most 24 Brent steps.
+    static constexpr std::size_t max_trials=8+root_eta_brent_steps;
+    static constexpr std::size_t lookahead_batches=2;
+
     struct Completed {
         RootEtaProfile profile;
         std::unique_ptr<TimingSession::WorkerMetrics> timing;
+        std::exception_ptr error;
     };
     struct Lane {
         std::unique_ptr<UndatedDtl> backend;
         RootCandidates cursor;
         RootInsideReuse reuse;
         std::size_t next=0;
-        std::future<Completed> pending;
+        std::array<std::optional<Completed>,lookahead_batches> ready;
+        std::future<void> worker;
         Lane(std::unique_ptr<UndatedDtl> source,const Tree& tree) :
             backend(std::move(source)),cursor(tree),
             reuse(backend.get(),tree,0.,RootInsideReuse::EtaProfile::active_incumbent) {}
@@ -236,33 +245,33 @@ public:
         if(lanes_.empty() || ordinal_>=count_) return std::nullopt;
         if(detail::CpuBudget::expired()) {cancel();return std::nullopt;}
         auto* timing=TimingSession::current();
-        const auto lane_index=ordinal_%lanes_.size();
-        if(lane_index==0) {
-            const auto batch=std::min(lanes_.size(),count_-ordinal_);
-            // At most five seeds, one hint, two endpoints and 24 Brent
-            // steps per root. A short evaluation tail uses the serial scorer.
-            constexpr std::size_t max_trials=8+root_eta_brent_steps;
-            if(remaining<batch*max_trials || detail::CpuBudget::expired()) return std::nullopt;
+        const auto width=lanes_.size();
+        const auto batch=ordinal_/width;
+        auto& lane=*lanes_[ordinal_%width];
+        auto& ready=lane.ready[batch%lookahead_batches];
+
+        {
+            std::lock_guard lock(mutex_);
+            const auto batch_end=std::min(count_,(batch+1)*width);
+            const auto lookahead_end=std::min(count_,(batch+lookahead_batches)*width);
+            const auto funded=remaining/max_trials;
+            if(lookahead_end-ordinal_<=funded) {
+                admitted_=std::max(admitted_,lookahead_end);
+            } else if(batch_end-ordinal_<=funded) {
+                admitted_=std::max(admitted_,batch_end);
+            } else if(ordinal_==admitted_) {
+                // A short tail uses the ordinary scorer at the original batch boundary.
+                return std::nullopt;
+            }
+        }
+        if(workers_used_==1) {
             try {
-                for(std::size_t i=0;i<batch;++i) {
-                    auto& lane=*lanes_[i];
-                    lane.pending=std::async(std::launch::async,[this,&lane,baseline,target=ordinal_+i,
+                for(std::size_t i=0;i<width;++i) {
+                    auto& owned_lane=*lanes_[i];
+                    owned_lane.worker=std::async(std::launch::async,[this,&owned_lane,baseline,i,width,
                             eta=model_.eta,penalty=model_.eta_penalty,precision=model_.eta_precision,
                             center=model_.eta_center,hint=model_.eta_hint,profile_timing=timing!=nullptr] {
-                        TimingSession local_timing(profile_timing);
-                        RootCacheBudget root_budget(lane.backend.get(),root_limits_);
-                        InsideCacheBudget inside_budget(inside_limits_);
-                        while(lane.next<=target) {
-                            if(cancelled_.load(std::memory_order_relaxed)) return Completed{RootEtaProfile{{},0.,false,0},{}};
-                            if(!lane.cursor.next()) throw std::logic_error("Root profile cursor exhausted");
-                            ++lane.next;
-                        }
-                        std::size_t evaluations=0;
-                        auto profile=profile_root_eta_impl(lane.cursor.view(),*lane.backend,baseline,eta,
-                            penalty,evaluations,max_trials,precision,center,hint,nullptr,&cancelled_);
-                        auto worker_timing=profile_timing ?
-                            std::make_unique<TimingSession::WorkerMetrics>(local_timing.worker_metrics()) : nullptr;
-                        return Completed{profile,std::move(worker_timing)};
+                        run_lane(owned_lane,i,width,baseline,eta,penalty,precision,center,hint,profile_timing);
                     });
                 }
             } catch(const std::bad_alloc&) {
@@ -270,19 +279,29 @@ public:
             } catch(const std::system_error&) {
                 reset();return std::nullopt;
             }
-            workers_used_=std::max(workers_used_,static_cast<unsigned>(batch));
+            workers_used_=static_cast<unsigned>(std::min(width,count_));
             if(timing) timing->note_concurrency(workers_used_);
         }
-        auto& future=lanes_[lane_index]->pending;
-        while(future.wait_for(std::chrono::milliseconds(5))!=std::future_status::ready) {
+        changed_.notify_all();
+
+        std::unique_lock lock(mutex_);
+        while(!ready) {
+            if(changed_.wait_for(lock,std::chrono::milliseconds(5),[&] {return ready.has_value();})) break;
+            lock.unlock();
             if(detail::CpuBudget::expired()) {cancel();return std::nullopt;}
             progress_poll();
+            lock.lock();
         }
+        auto completed=std::move(*ready);
+        ready.reset();
+        lock.unlock();
+        changed_.notify_all();
+
         // Even a ready result is speculative until the ordered consumer
         // reaches it. A deadline never publishes a later root.
         if(detail::CpuBudget::expired()) {cancel();return std::nullopt;}
         try {
-            auto completed=future.get();
+            if(completed.error) std::rethrow_exception(completed.error);
             ++ordinal_;
             if(timing && completed.timing) timing->merge_worker(*completed.timing,workers_used_);
             return completed.profile;
@@ -299,9 +318,57 @@ public:
     unsigned workers_used() const {return workers_used_;}
 
 private:
-    void cancel() noexcept {cancelled_.store(true,std::memory_order_relaxed);}
+    void run_lane(Lane& lane,std::size_t first,std::size_t width,const JointScore& baseline,
+                  double eta,double penalty,double precision,double center,
+                  std::optional<double> hint,bool profile_timing) {
+        for(std::size_t target=first;target<count_;target+=width) {
+            auto& ready=lane.ready[(target/width)%lookahead_batches];
+            {
+                std::unique_lock lock(mutex_);
+                changed_.wait(lock,[&] {
+                    return cancelled_.load(std::memory_order_relaxed) || (target<admitted_ && !ready);
+                });
+                if(cancelled_.load(std::memory_order_relaxed)) return;
+            }
+
+            Completed completed;
+            try {
+                TimingSession local_timing(profile_timing);
+                RootCacheBudget root_budget(lane.backend.get(),root_limits_);
+                InsideCacheBudget inside_budget(inside_limits_);
+                while(lane.next<=target) {
+                    if(cancelled_.load(std::memory_order_relaxed)) return;
+                    if(!lane.cursor.next()) throw std::logic_error("Root profile cursor exhausted");
+                    ++lane.next;
+                }
+                std::size_t evaluations=0;
+                completed.profile=profile_root_eta_impl(lane.cursor.view(),*lane.backend,baseline,eta,
+                    penalty,evaluations,max_trials,precision,center,hint,nullptr,&cancelled_);
+                if(profile_timing)
+                    completed.timing=std::make_unique<TimingSession::WorkerMetrics>(local_timing.worker_metrics());
+            } catch(...) {
+                completed.error=std::current_exception();
+            }
+            const bool failed=static_cast<bool>(completed.error);
+            {
+                std::lock_guard lock(mutex_);
+                ready.emplace(std::move(completed));
+            }
+            changed_.notify_all();
+            if(failed) return;
+        }
+    }
+
+    void cancel() noexcept {
+        {
+            std::lock_guard lock(mutex_);
+            cancelled_.store(true,std::memory_order_relaxed);
+        }
+        changed_.notify_all();
+    }
     void reset() noexcept {
         cancel();
+        for(auto& lane:lanes_) if(lane->worker.valid()) lane->worker.wait();
         lanes_.clear();
     }
     const SearchModel& model_;
@@ -309,7 +376,10 @@ private:
     InsideCacheLimits inside_limits_;
     std::size_t count_;
     std::size_t ordinal_=0;
+    std::size_t admitted_=0;
     unsigned workers_used_=1;
+    std::mutex mutex_;
+    std::condition_variable changed_;
     std::atomic_bool cancelled_=false;
     std::vector<std::unique_ptr<Lane>> lanes_;
 };
