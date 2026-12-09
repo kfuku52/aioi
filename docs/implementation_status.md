@@ -1,3 +1,18 @@
+## December 9 — SPR batches for smaller FreeRate families
+
+Eligible 250–499-copy GTR+R4 scans at eta zero batch sequence and
+reconciliation scores when at least 2,048 placements fit. An ordinary
+rescore near each candidate ranking cutoff restores the original
+shortlist on the 253-copy validation case. Eligible positive-eta
+scans at 253–499 copies use ordered reconciliation lanes and sequence
+batching. The combined variant finished the Shirokane 253-copy DNA
+case in 979.27 seconds with the exact reference score, fitted model,
+rooted tree, trace and evaluation count. The audited run found 22.22%
+of reconciliation source rows and 0% of sequence source rows could be
+reused across the nine unrestricted passes. The Release/reference
+build passed 101 CTests. The standing suite completed all 560 fresh
+fits. [Validation](validation/medium-spr-scoring-20261209.md)
+
 ## December 9 — All-edge root tables for large LG+R4 trees
 
 Eligible LG+R4 searches at eta zero use directional reconciliation

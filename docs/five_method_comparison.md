@@ -1,3 +1,24 @@
+## December 9 — SPR scoring for medium FreeRate families
+
+The combined binary completed 560 fresh fits on the unchanged
+112-input, 20-family standing JC DNA suite with one requested worker
+and a 60-second per-fit wall ceiling. All 560 tree hashes, scores,
+eta, RF and quartets agree with the preceding standing cohort.
+The audit checked 13,440 files. There were zero partial fits,
+timeouts, failures, missing rows or reused timings for each method.
+These timings were measured on macOS. The Shirokane FreeRate series
+uses eight cores and its own normal stopping rules.
+
+| Method | Version | Success / planned | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.2089 | 11.2619 |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.2181 | 11.2982 |
+| aioi DL | 0.1.53-dev | 112/112 | 0.1336 | 0.2867 | 7.1583 |
+| aioi DTL | 0.1.53-dev | 112/112 | 0.1046 | 0.2515 | 7.4008 |
+| aioi DTLX | 0.1.53-dev | 112/112 | 0.0866 | 0.6764 | 9.3770 |
+
+[Medium FreeRate validation](validation/medium-spr-scoring-20261209.md)
+
 ## December 9 — Large LG+R4 directional root tables
 
 The combined root-profile and LG table binary completed all 560
