@@ -901,9 +901,14 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         };
         const auto& substitution=seq.current_substitution();
         const auto taxa=seq.compressed_patterns().taxa.size();
-        const bool r4_spr_eligible=fit_free_rate && (substitution.states==4||substitution.states==20) && substitution.rates.size()==4 &&
-            taxa>=500 && taxa<=10'000 && seq.site_block_patterns()==seq.pattern_count() &&
+        const bool small_dna_spr=taxa>=250 && taxa<500 && substitution.states==4 &&
+            options.spr_adaptive_fitting && options.spr_scoring_workers>=4 &&
+            !options.mad_rooting && !model.local_msc && !MemoryBudget::current();
+        const bool full_pattern_r4_spr=fit_free_rate && (substitution.states==4||substitution.states==20) &&
+            substitution.rates.size()==4 && (small_dna_spr || (taxa>=500 && taxa<=10'000)) &&
+            seq.site_block_patterns()==seq.pattern_count() &&
             std::all_of(current.nodes.begin(),current.nodes.end(),[](const auto& node){return node.leaf()||node.children.size()==2;});
+        const bool r4_spr_eligible=full_pattern_r4_spr && taxa>=500;
         const bool nni_scoring_eligible=r4_spr_eligible && !MemoryBudget::current();
         // An explicit memory plan can admit DTL-only batching independently
         // of the larger sequence workspace.
@@ -1058,6 +1063,13 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             if(detail::CpuBudget::expired()) return {};
             return detail::DtlGraftLikelihood::make(*undated,current,options.spr_scoring_workers,radius);
         };
+        bool recheck_small_spr_ranks=false;
+        constexpr std::size_t small_spr_minimum=2048;
+        auto small_spr_has_work=[&](std::size_t radius, auto&& has_placements) {
+            return small_dna_spr && full_pattern_r4_spr && model.eta==0 && radius<=4 &&
+                options.max_evaluations-result.evaluations>=small_spr_minimum &&
+                has_placements(small_spr_minimum);
+        };
         auto scan_spr=[&](std::size_t radius, bool learn, bool filter) {
             ProgressPhase progress_phase(learn?"spr_radius2":filter?"spr_radius4_screened":"spr_scan");
             if(!options.stream_spr) return scan(spr_neighbors(current,radius),"spr");
@@ -1068,7 +1080,12 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             if(keep_ranked&&!MemoryBudget::current()) ranked_spr_radius=radius;
             std::unique_ptr<detail::SprDtlScores> parallel;
             std::optional<detail::SprSequenceLikelihood> batch;
-            if(can_batch_spr(radius,size)) {
+            auto has_placements=[&](std::size_t minimum) {
+                return size ? *size>=minimum : candidates.has_remaining(minimum);
+            };
+            const bool small_spr_batch=!filter && small_spr_has_work(radius,has_placements);
+            if(keep_ranked) recheck_small_spr_ranks=small_spr_batch;
+            if(can_batch_spr(radius,size) || small_spr_batch) {
                 const bool parallel_dtlx=!radius && size && !filter && model.eta>0 && taxa<1000 &&
                     options.spr_adaptive_fitting && !options.mad_rooting && options.spr_scoring_workers>=8 &&
                     options.inside_cache.bytes==InsideCacheLimits{}.bytes && options.inside_cache.entries==InsideCacheLimits{}.entries;
@@ -1087,8 +1104,8 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 if(dtl && dtl->extinction().size()>=511 && detail::SprDtlNeighborhood::supports(*dtl))
                     large.emplace(current,*dtl,candidates,options.spr_scoring_workers);
             }
-            auto grafts=prepare_dtl_grafts((batch || budgeted_dtl_spr) && (size || radius==2 || radius==4) && !filter,radius,
-                [&](std::size_t minimum) {return size ? *size>=minimum : candidates.has_remaining(minimum);});
+            auto grafts=prepare_dtl_grafts(((batch && !small_dna_spr) || budgeted_dtl_spr || small_spr_batch) &&
+                (size || radius==2 || radius==4) && !filter,radius,has_placements);
             ProgressWork work(size?"candidate":"prune_entry",
                 track_work?std::optional{size.value_or(candidates.prune_scan_size())}:std::nullopt);
             while(candidates.next()) {
@@ -1110,6 +1127,50 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 // Ranking is consumed only after a complete neighborhood.
                 if(keep_ranked) ranked.push_back(std::move(candidate));
                 if(track_work&&size) work.advance_candidate(score);
+            }
+            return true;
+        };
+        auto recheck_spr_shortlist=[&](std::size_t joint_count,std::size_t component_count,bool exploratory) {
+            if(!recheck_small_spr_ranks || !ranked_spr_radius || ranked.empty()) return true;
+            // Such scores are close enough to nominate a proposal, but an
+            // attachment tie must be resolved with the ordinary arithmetic
+            // before it can change the sequence of local branch refinements.
+            constexpr double tolerance=1e-6;
+            std::vector<std::size_t> indices(ranked.size());
+            std::vector<bool> selected(ranked.size());
+            auto component=[](const JointScore& score,unsigned criterion) {
+                if(criterion==1) return score.sequence;
+                if(criterion==2) return score.reconciliation;
+                return score.objective;
+            };
+            for(unsigned criterion=0;criterion<3;++criterion) {
+                const auto count=std::min(ranked.size(),criterion==0 ? joint_count : component_count);
+                if(!count) continue;
+                detail::candidate_score_prefix(indices,ranked,criterion,count);
+                const double threshold=component(ranked[indices[count-1]].score,criterion)-tolerance;
+                for(std::size_t i=0;i<ranked.size();++i)
+                    selected[i]=selected[i] || component(ranked[i].score,criterion)>=threshold;
+            }
+            if(exploratory)
+                for(std::size_t i=0;i<4 && i<ranked.size();++i) selected[i*ranked.size()/4]=true;
+            SprCandidates replay(current,*ranked_spr_radius);
+            for(std::size_t i=0;i<ranked.size();++i) {
+                if(!selected[i]) continue;
+                auto& candidate=ranked[i];
+                const auto* move=std::get_if<SprMove>(&candidate.source);
+                if(!move) continue;
+                do {
+                    if(stop_cpu()) return false;
+                    if(!replay.next()) throw Error(ExitCode::numerical,"SPR shortlist move missing from its source scan");
+                } while(replay.move().pruned!=move->pruned || replay.move().target!=move->target);
+                const auto placement=replay.view();
+                candidate.score.sequence=seq.evaluate(placement);
+                if(model.reconciliation) {
+                    const auto exact=model.reconciliation->evaluate(placement,candidate.eta);
+                    candidate.score.reconciliation=exact.log_likelihood;
+                    candidate.score.ascertainment_correction=exact.log_ascertainment_correction;
+                }
+                candidate.score.update_objective();
             }
             return true;
         };
@@ -1338,6 +1399,8 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         }
 
         if(options.optimize_branches) {
+            if(!recheck_spr_shortlist(options.candidate_refinements,std::min<std::size_t>(4,options.candidate_refinements),
+                                      options.candidate_refinements!=0)) {commit();return result;}
             // Union of joint, sequence, reconciliation and evenly spaced
             // exploratory candidates; no single score discards every candidate.
             std::vector<std::size_t> selected,indices(ranked.size());
@@ -1418,17 +1481,22 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 std::optional<SprCandidates> replay;
                 std::optional<detail::SprSequenceLikelihood> batch;
                 std::unique_ptr<detail::DtlGraftLikelihood> grafts;
+                recheck_small_spr_ranks=false;
                 for(auto& c:ranked) {
                     if(const auto* move=std::get_if<SprMove>(&c.source);move&&ranked_spr_radius) {
                         if(!replay) {
                             replay.emplace(current,*ranked_spr_radius);
-                            if(can_batch_spr(*ranked_spr_radius,replay->unrestricted_size()))
-                                batch.emplace(current,seq.compressed_patterns(),seq.current_substitution(),*ranked_spr_radius,options.spr_scoring_workers);
-                            grafts=prepare_dtl_grafts(bool(batch),*ranked_spr_radius,[&](std::size_t minimum) {
+                            auto has_placements=[&](std::size_t minimum) {
                                 for(const auto& entry:ranked)
                                     if(std::holds_alternative<SprMove>(entry.source) && !--minimum) return true;
                                 return false;
-                            });
+                            };
+                            const bool small_spr_batch=small_spr_has_work(*ranked_spr_radius,has_placements);
+                            recheck_small_spr_ranks=small_spr_batch;
+                            if(can_batch_spr(*ranked_spr_radius,replay->unrestricted_size()) || small_spr_batch)
+                                batch.emplace(current,seq.compressed_patterns(),seq.current_substitution(),*ranked_spr_radius,options.spr_scoring_workers);
+                            grafts=prepare_dtl_grafts((batch && !small_dna_spr) || small_spr_batch,
+                                *ranked_spr_radius,has_placements);
                         }
                         // Materialized candidates carry their own fitted branches or
                         // roots. Seek past those and any moves skipped by screening.
@@ -1470,6 +1538,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             // Inherited branch lengths can hide a favorable SPR. Before a
             // stall, fully refine a broader deterministic score union. This
             // is still a bounded neighborhood check, not a global certificate.
+            if(!recheck_spr_shortlist(adaptive?8:32,adaptive?3:8,false)) {commit();return result;}
             std::vector<std::size_t> ids(ranked.size()),rescue;std::iota(ids.begin(),ids.end(),0);
             for(unsigned criterion=0;criterion<3;++criterion) {
                 const std::size_t count=criterion==0?(adaptive?8:32):(adaptive?3:8);
