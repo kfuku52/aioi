@@ -1,3 +1,23 @@
+## Ordered root profiles and medium LG+R4 SPR
+
+The integrated build completed 560 fresh fits on the unchanged 112-input,
+20-family JC DNA suite. Every software result matched its preceding
+tree hash, objective where emitted, eta, RF and quartet metrics. The
+audit checked 13,440 file digests. Each method has zero partial, timeout,
+failed, missing and reused runs. These descriptive macOS timings use
+one requested worker and a 60-second ceiling per fit. The FreeRate
+crossover uses eight cores and usual stops in its registered suite.
+
+| Method | Version | Success / planned | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.1988 | 11.2568 |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.2077 | 11.2998 |
+| aioi DL | 0.1.53-dev | 112/112 | 0.1336 | 0.2902 | 7.1513 |
+| aioi DTL | 0.1.53-dev | 112/112 | 0.1046 | 0.2812 | 7.3750 |
+| aioi DTLX | 0.1.53-dev | 112/112 | 0.0866 | 0.6976 | 9.1537 |
+
+[FreeRate validation](validation/medium-root-pipeline-lg-spr.md)
+
 ## December 9 — SPR scoring for medium FreeRate families
 
 The combined binary completed 560 fresh fits on the unchanged

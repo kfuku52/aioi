@@ -1,3 +1,21 @@
+## Ordered root profiles and medium LG+R4 SPR
+
+Medium DTLX root-profile lanes can advance to the next reserved root
+while the main search publishes results in order. The 253-copy DNA
+crossover reduced normal-stop wall time from 972.08 to 881.66 seconds
+and from 996.05 to 927.66 seconds on the same respective eight-core
+allocations. The exact native objective, fitted model, RF, rooted tree,
+trace and evaluation counts matched in both repetitions.
+
+For 250–499-copy adaptive LG+R4, eta-zero SPR can batch sequence scores
+and can use the existing graft scorer with grouped SPR. Both ordered
+550,000-evaluation comparisons reproduced the exact baseline endpoints
+at 3.60–3.67 times the original pace with both batches enabled. The first
+integrated normal stop took 1,210.09 seconds. The remaining LG paired
+and control timings are pending. The macOS Release build passed 101
+CTests, including the extended ordered-tail case, and 560 fresh fits
+in the standing suite. [Validation](validation/medium-root-pipeline-lg-spr.md)
+
 ## December 9 — SPR batches for smaller FreeRate families
 
 Eligible 250–499-copy GTR+R4 scans at eta zero batch sequence and
