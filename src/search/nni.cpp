@@ -901,11 +901,13 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         };
         const auto& substitution=seq.current_substitution();
         const auto taxa=seq.compressed_patterns().taxa.size();
-        const bool small_dna_spr=taxa>=250 && taxa<500 && substitution.states==4 &&
+        const bool small_lg_spr=substitution.states==20 &&
+            std::ranges::equal(substitution.empirical_exchangeabilities,detail::lg_exchangeabilities);
+        const bool small_spr=taxa>=250 && taxa<500 && (substitution.states==4 || small_lg_spr) &&
             options.spr_adaptive_fitting && options.spr_scoring_workers>=4 &&
             !options.mad_rooting && !model.local_msc && !MemoryBudget::current();
         const bool full_pattern_r4_spr=fit_free_rate && (substitution.states==4||substitution.states==20) &&
-            substitution.rates.size()==4 && (small_dna_spr || (taxa>=500 && taxa<=10'000)) &&
+            substitution.rates.size()==4 && (small_spr || (taxa>=500 && taxa<=10'000)) &&
             seq.site_block_patterns()==seq.pattern_count() &&
             std::all_of(current.nodes.begin(),current.nodes.end(),[](const auto& node){return node.leaf()||node.children.size()==2;});
         const bool r4_spr_eligible=full_pattern_r4_spr && taxa>=500;
@@ -1066,7 +1068,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         bool recheck_small_spr_ranks=false;
         constexpr std::size_t small_spr_minimum=2048;
         auto small_spr_has_work=[&](std::size_t radius, auto&& has_placements) {
-            return small_dna_spr && full_pattern_r4_spr && model.eta==0 && radius<=4 &&
+            return small_spr && full_pattern_r4_spr && model.eta==0 && radius<=4 &&
                 options.max_evaluations-result.evaluations>=small_spr_minimum &&
                 has_placements(small_spr_minimum);
         };
