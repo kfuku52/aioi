@@ -65,7 +65,8 @@ The integrated Mac Release/reference build passed all 101 CTests.
 SHIROKANE array 135008513 compares candidate-only, incumbent-only
 and combined root table admission on A/C. Its matched caps are
 4.6 million evaluations and 1,200 search seconds per arm. The D/E
-holdout is 135009005. Each holdout pair uses the original signed
+holdout is 135010029. The first holdout submission 135009005 was
+withdrawn while queued to support the cluster Python 3.6 runner. Each holdout pair uses the original signed
 start A with the same 4.6-million-evaluation ceiling and a
 1,800-second search ceiling. These longer runs were pending at
 adoption. Earlier attempts whose build could not configure the

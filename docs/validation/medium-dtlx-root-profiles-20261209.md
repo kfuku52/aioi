@@ -50,18 +50,20 @@ baseline and variant executables with checked hashes. The focused
 ThreadSanitizer run passed on macOS, including the serial-tail
 regression.
 
-The first three verified Xeon 6966P-C pairs used 3,200 evaluations.
-The 541-copy GTR+R4 repeats took 124.81 → 25.05 and 126.92 →
-23.02 seconds for ordered parallel scores. Their peak RSS was
-127.50 → 605.24 and 127.50 → 591.23 MiB. The LG+R4 pair took
-82.91 → 23.76 seconds at 168.00 → 697.50 MiB. All scientific
-outputs matched byte for byte. The cache-only LG+R4 arm took
-91.53 seconds. The cache-only GTR+R4 arms took 99.01 and 100.70
-seconds. On the 253-copy GTR+R4 control, the ordered parallel
-path took 17.37 → 6.11 and 16.82 → 5.98 seconds with matching
-outputs. Peaks were 63 → 315 MiB. The cache-only runs on that
-input took 22.48 and 21.90 seconds. Cache admission remains
-experimental.
+All eight Xeon 6966P-C triples reached 3,200 evaluations. The two
+orders per input produced byte-identical scientific outputs across
+all 24 arms. The paired trials requested eight physical workers
+on the same allocation, one process per arm. RF to the signed
+generating tree agreed across each triple.
+
+| Input | Baseline median wall s | Cache-only median wall s | Parallel median wall s | Peak RSS MiB baseline → parallel |
+| --- | ---: | ---: | ---: | ---: |
+| 541 tips GTR+R4 | 125.87 | 99.86 | 24.04 | 127.50 → 598.24 |
+| 541 tips LG+R4 | 83.34 | 92.06 | 25.67 | 168.00 → 696.75 |
+| 253 tips GTR+R4 | 17.10 | 22.19 | 6.05 | 63.00 → 315.00 |
+| 562 tips LG+R4, ILS simulation | 78.93 | 93.63 | 23.01 | 171.00 → 697.70 |
+
+The selective fixed-eta cache remains experimental. The warm-start ML controls use their own wall ceilings and fitted starts.
 
 The 12-input normal-stop comparison is 135008631. It uses fresh
 paired baseline and parallel DTLX, parallel-build DTL and GeneRax DTL.

@@ -13,6 +13,19 @@ scientific outputs at 1,566,298 evaluations and took 211.50 →
 scientific outputs. Adaptive and held-out timings are in progress.
 [Measurements and scope](validation/large-lg-dtl-root-tables-20261209.md)
 
+## December 9 — Unrestricted SPR source-row cache trial
+
+Shirokane job 135008424 compared 512 MiB and 2 GiB reuse of original
+sequence rows across cut batches with the ordinary midpoint scorer.
+Four signed 10,000-copy GTR+R4 or LG+R4 cases reached the same
+1,050,000-evaluation ceiling in all 12 arms and reproduced the
+scientific results, RF and search accounting. The 2 GiB variant
+changed complete wall by −8.0%, −0.2%, +0.1% and +5.2% across
+the four inputs. The 512 MiB variant also had changes in both
+directions. Both remain experimental. The signed receipts and
+phase times are under
+`/opt/benchmark/user/local-benchmarks/aioi-root-tables-spr-reuse-20261209.jU8L3tH5`.
+
 ## December 9 — Parallel root and eta profiles in medium DTLX
 
 Eligible 253–999-copy constant undated DTLX +R4 fits run independent
