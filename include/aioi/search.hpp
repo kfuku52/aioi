@@ -42,6 +42,7 @@ struct SearchOptions {
     bool batch_capped_dtl_root_prefix=false;
     bool stream_cold_nni_rechecks=false;
     bool prefer_full_dtlx_root_cache=false;
+    bool parallel_root_profiles=false;
     bool pad_cold_lg_nni_rechecks=false;
 };
 struct SearchResult {

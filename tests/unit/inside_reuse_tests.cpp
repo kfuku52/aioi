@@ -56,6 +56,49 @@ void check_batched_search_root_table() {
     const auto parallel=backend.search_root_likelihoods(roots,4);
     expect(parallel==serial,"Batched search root table changed scores or their order");
 }
+void check_parallel_root_profiles() {
+    constexpr unsigned tips=253,species_tips=32;
+    const auto species=aioi::parse_newick(balanced(0,species_tips)+";",true);
+    const auto gene=aioi::parse_newick(balanced(0,tips)+";",false);
+    aioi::Alignment alignment;
+    alignment.datatype=aioi::Datatype::dna;
+    alignment.columns=alignment.sites=12;
+    std::map<std::string,std::string> mapping;
+    for(unsigned i=0;i<tips;++i) {
+        const auto label="g"+std::to_string(i);
+        mapping[label]="g"+std::to_string(i%species_tips);
+        auto& masks=alignment.masks[label];
+        for(unsigned site=0;site<alignment.sites;++site)
+            masks.push_back(1U<<((i+site+i/(site+1))%4));
+    }
+    const auto substitution=aioi::make_substitution(aioi::parse_model("GTR+R4",alignment.datatype),alignment.datatype);
+    auto run=[&](bool parallel) {
+        aioi::SequenceLikelihood sequence(alignment,substitution);
+        aioi::UndatedDtl backend(species,quality(species,.9),mapping,{.4,.05,.2});
+        aioi::SearchModel model{sequence,&backend,.13,{},{}};
+        model.profile_root_eta=true;
+        aioi::SearchOptions options;
+        options.root_search="all";
+        options.optimize_branches=false;
+        options.spr_scoring_workers=4;
+        options.max_rounds=1;
+        options.max_evaluations=181;
+        options.parallel_root_profiles=parallel;
+        auto result=aioi::search_joint(gene,model,options);
+        return std::pair{std::move(result),model.eta};
+    };
+    const auto [serial,serial_eta]=run(false);
+    const auto [parallel,parallel_eta]=run(true);
+    expect(parallel.root_eta_workers_used==4 && parallel.root_eta_evaluations==180 &&
+           parallel.root_candidates>4 && parallel.stop_reason=="max-evaluations",
+           "The ordered root-profile batch and serial tail were not both exercised");
+    expect(parallel.trace==serial.trace && parallel.score.objective==serial.score.objective &&
+           parallel.score.reconciliation==serial.score.reconciliation && parallel_eta==serial_eta &&
+           parallel.root_candidates==serial.root_candidates && parallel.evaluations==serial.evaluations &&
+           aioi::canonical_newick(parallel.tree,true)==aioi::canonical_newick(serial.tree,true),
+           "Parallel root profiles changed the score, selected root, or charged evaluation order");
+}
+
 void check_zero_transfer_ancestor_join() {
     constexpr unsigned tips=4096,species_tips=256;
     const auto species=aioi::parse_newick(balanced(0,species_tips)+";",true);
@@ -125,6 +168,7 @@ void check_zero_transfer_ancestor_join() {
 int main() {try {
     check_search_root_table();
     check_batched_search_root_table();
+    check_parallel_root_profiles();
     check_zero_transfer_ancestor_join();
     auto species=aioi::parse_newick("((A,B),(C,D));",true);
     const std::map<std::string,std::string> mapping{{"a","A"},{"b","B"},{"c","C"},{"d","D"},{"e","A"},{"f","B"},{"alias","A"}};

@@ -107,6 +107,7 @@ public:
         const RootCandidates&,unsigned workers,std::optional<std::size_t> prefix) const;
     std::optional<std::vector<double>> search_root_likelihoods_windowed(const RootCandidates&,unsigned workers) const;
     std::unique_ptr<UndatedDtl> root_eta_worker() const;
+    std::unique_ptr<UndatedDtl> root_profile_worker() const;
     double log_probability(const Inside&) const;
     ReconciliationScore evaluate(const Tree&, double eta=0) const override;
     ReconciliationScore evaluate(const CandidateTreeView&,double eta=0) const override;

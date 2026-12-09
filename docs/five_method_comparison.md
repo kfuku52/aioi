@@ -1,3 +1,24 @@
+## December 9 — Parallel DTLX root and eta profiles
+
+All 560 new fits on the 112-input, 20-family standing JC DNA suite
+completed with one requested worker and a 60-second wall ceiling.
+There were zero missing, failed, partial, timed-out or reused rows.
+Tree hashes, objectives, eta, RF and quartet results matched the
+previous comparison. The audit verified all 13,440 output hashes and
+executable SHA-256
+`4ff2f1e22635612808f5309043ada2eefde245a23e8b848b5f0e36cf4f7d33d0`.
+The medium parallel profile has its own matched R4 measurements.
+
+| Method | Version | Success / planned | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.2222 | 11.2583 |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.2251 | 11.3021 |
+| aioi DL | 0.1.53-dev | 112/112 | 0.1336 | 0.2790 | 7.1396 |
+| aioi DTL | 0.1.53-dev | 112/112 | 0.1046 | 0.2658 | 7.3965 |
+| aioi DTLX | 0.1.53-dev | 112/112 | 0.0866 | 0.6485 | 9.3265 |
+
+[Medium DTLX validation](validation/medium-dtlx-root-profiles-20261209.md)
+
 ## December 9 — Large unrestricted R4 SPR scoring
 
 All 560 fresh fits on 112 JC DNA alignments from 20 families

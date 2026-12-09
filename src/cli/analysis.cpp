@@ -606,6 +606,10 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
     }
     auto effective_search=options.search;effective_search.max_evaluations=search_cap;
     effective_search.spr_scoring_workers=options.threads;
+    effective_search.parallel_root_profiles=report.reconciliation=="DTLX" && constant_undated &&
+        free_rate && report.model.categories==4 && !report.model.invariant &&
+        !options.max_cpu_seconds && !options.memory_limit &&
+        !supplied("--root-cache-mib") && !supplied("--inside-cache-mib");
     effective_search.stream_cold_nni_rechecks=infer && options.threads==8 &&
         !options.max_cpu_seconds && !options.memory_limit && !options.search.optimize_branches &&
         report.reconciliation=="DTLX" && constant_undated && options.input.x_rate=="auto" &&

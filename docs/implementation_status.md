@@ -1,3 +1,16 @@
+## December 9 — Parallel root and eta profiles in medium DTLX
+
+Eligible 253–999-copy constant undated DTLX +R4 fits run independent
+root profiles with up to eight workers and admit results in ordinary
+cursor order. In fixed-work replays on 541-copy simulations, wall
+fell by 72–74% on GTR+R4 and 65% on LG+R4. Peak RSS rose by 511–574 MiB.
+Likelihoods, eta, search traces and trees including branch lengths
+matched. Independent scores agreed within 2.28e-13 log units.
+The Mac Release/reference build passed 101 CTests and all 560 fresh
+standing fits reproduced the previous scientific outputs. Adaptive
+ML and normal-stop timings are still in measurement.
+[Measured scope and jobs](validation/medium-dtlx-root-profiles-20261209.md)
+
 ## December 9 — Bounded batches in large unrestricted R4 SPR
 
 Eligible four-state R4 and LG+R4 unrestricted searches with 4,096
