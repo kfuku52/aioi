@@ -33,6 +33,9 @@ The patched rows used the code in `c003e8df` and `472617a4`.
 | GeneRax DTL, 135008631.2 | Normal | 35.06 | 824.63 | 30 | — |
 | Aioi DTLX, 135008631.2 | Normal | 2,361.65 | 578.61 | 18 | −118486.93821461417 |
 | GeneRax DTL, 135015202.1 | Normal | 33.49 | 820.91 | 30 | — |
+| Aioi DTLX with eta-zero sequence batching, 135015005.3 | Normal | 1,581.78 | 599.47 | 18 | −118486.93821461417 |
+| Aioi DTLX with positive-eta batching, 135015006.8 | Normal | 1,875.49 | 575.86 | 18 | −118486.93821461417 |
+| Aioi DTLX with rechecked eta-zero sequence and graft batches, 135015203.3 | Normal | 1,248.26 | 591.57 | 18 | −118486.93821461417 |
 | Aioi DTLX with both patches, 135015202.2 | Normal | 979.27 | 593.32 | 18 | −118486.93821461417 |
 | Aioi DTLX with both patches and profiling, 135015203.4 | Normal | 952.86 | 602.31 | 18 | −118486.93821461417 |
 
@@ -49,9 +52,13 @@ normal stops distinguishable from capped results. The raw registered
 protocols, binary hashes, per-member hashes and execution receipts are
 under `/opt/benchmark/user/local-benchmarks/aioi-medium-spr-20261209.IETrtoPq`.
 
-The earlier unguarded integrated prototype completed in 963.80
-seconds with the same endpoint and 4,123,799 evaluations. The
-fixed-work rank divergence motivated the adopted ordinary recheck.
+The trials with only the positive-eta change or only the rechecked
+eta-zero change also match the original search counters. Standalone
+sequence batching without the shortlist recheck took 4,123,800
+evaluations to the same endpoint. The earlier unguarded integrated
+prototype completed in 963.80 seconds with the same endpoint and
+4,123,799 evaluations. The fixed-work rank divergence motivated the
+adopted ordinary recheck.
 
 ## Completed reuse census on the rechecked integration
 
