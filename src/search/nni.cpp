@@ -13,6 +13,7 @@
 #include "aioi/detail/tip_spr.hpp"
 #include "aioi/detail/spr_likelihood.hpp"
 #include "aioi/detail/dtl_graft.hpp"
+#include "aioi/detail/empirical_aa.hpp"
 #include "spr_dtl_scores.hpp"
 #include <algorithm>
 #include <array>
@@ -760,6 +761,11 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         // Large protein cut workspaces pay off on alignments with many distinct patterns.
         const bool broad_spr_scoring=nni_scoring_eligible && taxa<=2000 &&
             (taxa<1000 || substitution.states==4 || seq.pattern_count()>=taxa);
+        const bool large_broad_spr=nni_scoring_eligible && taxa>=4096 &&
+            options.spr_scoring_workers>=4 &&
+            (substitution.states==4 ||
+             (substitution.states==20 && seq.pattern_count()>=128 &&
+              std::ranges::equal(substitution.empirical_exchangeabilities,detail::lg_exchangeabilities)));
         const bool local_spr_scoring=nni_scoring_eligible && taxa<1000;
         auto evaluate_placement=[&](const CandidateTreeView& candidate,JointScore& score,const double* sequence_score,const ReconciliationScore* reconciled=nullptr,
                                    std::optional<SequenceLikelihood::NniRecheckBlocks>* cold_stream=nullptr,
@@ -884,7 +890,8 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         auto can_batch_spr=[&](std::size_t radius,std::optional<std::size_t> unrestricted_size) {
             const bool large_local=radius==4 && !options.spr_staging && nni_scoring_eligible && taxa>=4096 &&
                 options.spr_scoring_workers>=4 && detail::SprSequenceLikelihood::supports_large_local(substitution.states);
-            return ((unrestricted_size&&broad_spr_scoring)||(radius>0&&radius<=4&&local_spr_scoring)||large_local) &&
+            const bool broad=unrestricted_size && (broad_spr_scoring || (large_broad_spr && model.eta==0));
+            return (broad || (radius>0 && radius<=4 && local_spr_scoring) || large_local) &&
                    options.max_evaluations-result.evaluations>=current.nodes.size();
         };
         auto prepare_dtl_grafts=[&](bool eligible,std::size_t radius,auto&& has_placements) -> std::unique_ptr<detail::DtlGraftLikelihood> {

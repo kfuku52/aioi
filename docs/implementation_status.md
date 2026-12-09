@@ -1,3 +1,18 @@
+## December 9 — Bounded batches in large unrestricted R4 SPR
+
+Eligible four-state R4 and LG+R4 unrestricted searches with 4,096
+to 10,000 tips use the midpoint sequence scorer at eta zero.
+Matched Shirokane replays produced identical output trees, branches,
+models and likelihoods. At 160,000 evaluations, the
+baseline took 1.53–2.95 times the batch elapsed time.
+Peak RSS rose by about 1–698 MiB. The ordinary sequence workspace
+is retained. The integrated Mac Release build passed 101
+reference-enabled CTests and matched the ordinary fixed-work
+search on both signed DNA and protein cases. All 560 fresh standing
+runs reproduced the previous scientific outputs. Adaptive and
+empirical full-process effects remain in measurement.
+[Measured pairs and scope](validation/large-unrestricted-r4-spr-20261209.md)
+
 ## December 9 — 0.1.53-dev delivery
 
 Release checks passed 87 macOS native tests, 101

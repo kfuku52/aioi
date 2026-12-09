@@ -350,7 +350,7 @@ struct SprSequenceLikelihood::Impl {
 
 template<unsigned States>
 struct SprSequenceLikelihood::Workspace final:Impl {
-    const bool large_local,pooled_half,default_matrix_policy,lazy_site_storage;
+    const bool large_local, large_broad_protein, pooled_half, default_matrix_policy, lazy_site_storage;
     bool identity_projection=false;
     const std::size_t block;
     struct Step {
@@ -407,15 +407,19 @@ struct SprSequenceLikelihood::Workspace final:Impl {
 
     Workspace(const Tree& t,const Patterns& p,const Substitution& s,std::size_t maximum_radius,unsigned threads,SprScoringActivity* shared_activity):
         large_local(maximum_radius==4 && p.taxa.size()>=4096 && supports_large_local(States)),
+        large_broad_protein(States==20 && maximum_radius==0 && p.taxa.size()>=4096),
         pooled_half(States==20 && large_local && s.free_rate &&
                     std::ranges::equal(s.empirical_exchangeabilities,lg_exchangeabilities)),
         default_matrix_policy(pooled_half && !MemoryBudget::current() && default_projection_policy()),
         lazy_site_storage(default_matrix_policy && threads==8 && p.taxa.size()==10'000 && p.masks.size()==472),
-        block(States==4 ? (large_local ? 16 : 64) : (large_local ? 8 : 16)),
-        radius(maximum_radius),cuts_per_batch(States==4 || (threads>=8 && p.taxa.size()>=500 && p.taxa.size()<1000)?128:16),
+        block(States==4 ? ((large_local || (!maximum_radius && p.taxa.size()>=4096)) ? 16 : 64)
+                        : (large_local || large_broad_protein ? 8 : 16)),
+        radius(maximum_radius),
+        cuts_per_batch(!maximum_radius && States==4 && p.taxa.size()>=4096 ? 8 :
+            (States==4 || (threads>=8 && p.taxa.size()>=500 && p.taxa.size()<1000) ? 128 : 16)),
         tree(t),patterns(p),model(s),order(postorder(t)),position(t.nodes.size()),taxon(t.nodes.size()),outside_offset(t.nodes.size()),
         edge(pooled_half?0:t.nodes.size()),original_full(pooled_half?t.nodes.size():0),
-        original_half(original_full.size()),inside(large_local?0:t.nodes.size()*block),full(t.nodes.size()*block),
+        original_half(original_full.size()),inside(large_local||large_broad_protein ? 0 : t.nodes.size()*block),full(t.nodes.size()*block),
         half(full.size(),lazy_site_storage),
         requested_workers(std::clamp(threads,1u,!maximum_radius && p.taxa.size()>=500 && p.taxa.size()<1000?8u:4u)),activity(shared_activity) {
         if(s.states!=States||s.rates.size()!=4||s.weights.size()!=4)
@@ -517,7 +521,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             const auto identity=original_identity(id);
             for(std::size_t i=first;i<last;++i) {
                 const auto row=source_inside(id,begin,i);
-                if(!large_local) inside[id*block+i]=row;
+                if(!large_local && !large_broad_protein) inside[id*block+i]=row;
                 full[id*block+i]=graft_project(full_matrix(id),row,identity);
                 if(half_needed.empty()||half_needed[id])
                     half[id*block+i]=graft_project(half_matrix(id),row,identity);
@@ -611,7 +615,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         toward_parent[sibling]=changed_full.data();
         toward_midpoint[sibling]=changed_half.data();
         for(std::size_t i=0;i<width;++i) {
-            const auto row=large_local ? source_inside(sibling,begin,i) : inside[sibling*block+i];
+            const auto row=large_local || large_broad_protein ? source_inside(sibling,begin,i) : inside[sibling*block+i];
             toward_parent[sibling][i]=graft_project(cut.sibling_edge.full,row,cut.sibling_identity);
             toward_midpoint[sibling][i]=graft_project(cut.sibling_edge.half,row,cut.sibling_identity);
         }

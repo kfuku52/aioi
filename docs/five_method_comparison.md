@@ -1,3 +1,25 @@
+## December 9 — Large unrestricted R4 SPR scoring
+
+All 560 fresh fits on 112 JC DNA alignments from 20 families
+completed under the one-thread, 60-second ceiling. Failed,
+partial, timed-out, missing and reused counts were zero.
+Tree hashes, objective values, eta, RF and quartet results
+matched the preceding published comparison. The audit checked
+13,440 output hashes. The measured executable SHA-256 is
+`3fc760f91c613b9fcd583073968b2e07380849bd41790a4c4428a0cfe6eaf8e5`. This panel checks regression behavior
+outside the new large-R4 path. The wall measurements are
+descriptive because the desktop had other activity.
+
+| Method | Version | Success / planned | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.1769 | 11.2504 |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.1843 | 11.2999 |
+| aioi DL | 0.1.53-dev | 112/112 | 0.1336 | 0.2497 | 7.0550 |
+| aioi DTL | 0.1.53-dev | 112/112 | 0.1046 | 0.2325 | 7.3074 |
+| aioi DTLX | 0.1.53-dev | 112/112 | 0.0866 | 0.5800 | 9.1982 |
+
+[Fixed-work R4 verification](validation/large-unrestricted-r4-spr-20261209.md)
+
 ## December 9 — 0.1.53-dev delivery
 
 All 560 fresh fits completed in the 112-input, 20-family standing
