@@ -10,10 +10,12 @@ trace and evaluation counts matched in both repetitions.
 For 250–499-copy adaptive LG+R4, eta-zero SPR can batch sequence scores
 and can use the existing graft scorer with grouped SPR. Both ordered
 550,000-evaluation comparisons reproduced the exact baseline endpoints
-at 3.60–3.67 times the original pace with both batches enabled. The first
-integrated normal stop took 1,210.09 seconds. The remaining LG paired
-and control timings are pending. The macOS Release build passed 101
-CTests, including the extended ordered-tail case, and 560 fresh fits
+at 3.60–3.67 times the original pace with both batches enabled. The two
+same-core LG+R4 crossovers reached normal stops in 1,210.09–1,253.76
+seconds, 2.69–2.70 times as fast as their baselines.
+The 247-copy positive-eta and 502-copy protein controls returned exact
+reference outputs. The macOS Release build passed 101 CTests, including
+the extended ordered-tail case, and 560 fresh fits
 in the standing suite. [Validation](validation/medium-root-pipeline-lg-spr.md)
 
 ## December 9 — SPR batches for smaller FreeRate families

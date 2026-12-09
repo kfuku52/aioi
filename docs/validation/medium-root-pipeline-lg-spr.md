@@ -78,20 +78,33 @@ RF values are independently computed on the unrooted endpoints.
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | GTR+R4 | 135073692.1 | 972.08 | 881.66 | 34.91 | 18 / 30 | 602.58 / 501.18 |
 | GTR+R4 | 135073692.2 | 996.05 | 927.66 | 36.60 | 18 / 30 | 595.43 / 501.58 |
+| LG+R4 | 135073692.3 | 3,260.58 | 1,210.09 | 181.18 | 18 / 26 | 681.88 / 611.23 |
+| LG+R4 | 135073692.4 | 3,386.38 | 1,253.76 | 187.71 | 18 / 26 | 684.93 / 611.09 |
 
 The pipeline removes 68.39–90.41 seconds from the DNA runs and reduces peak
 RSS by 93.85–101.39 MiB. The stage starting with positive eta changes from
 694.88 to 616.65 seconds on node-09ae2 and from 709.34 to 649.18 seconds on node-b4530.
 
-The integrated 253-tip LG+R4 arm in task 3 finished at 1,210.09 seconds,
-with objective −77830.2756472904, RF 18 and 4,317,117 evaluations. The
-sequence-only arm in task 5 finished at 1,682.95 seconds and has the same
-endpoint and evaluation count. At this checkpoint, the paired baselines
-and companion runs for the LG and control jobs are in progress. The
-502-copy real-data integrated arm has stopped in 1,191.44 seconds, with
-objective −80195.31515666666 and 7,110,870 evaluations. The registered
-256-site 562-copy positive-eta simulation is an additional control with
-a 7,080-second search ceiling per arm.
+Both LG+R4 pairs reproduce the full native trace, branch lengths,
+fitted model, objective −77830.2756472904 and 4,317,117 evaluations.
+The isolated LG comparison (task 5) finished in 1,682.95 seconds
+with only sequence batching and 1,332.45 seconds with both
+sequence and graft batches. Peak RSS was 703.80 and 708.33
+MiB. Both arms returned the exact reference endpoint and trace.
+
+The normally stopped controls reproduce the original score, rooted
+tree, parameters, counters and trace. The 247-copy simulation is below
+the two new size gates. The 502-copy protein family is above the new
+SPR size band and has 24 species, below the root-worker species band.
+
+| Control | Job task | Base wall s | Integrated wall s | Native joint log-likelihood | Fitted eta | RF to truth |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 247 tips, GTR+R4 ILS simulation | 135073692.6 | 1,876.16 | 1,871.43 | -80068.17492782176 | 0.03558846 | 38 |
+| 502 tips, LG+R4 Triphyophyllum OG0000042 | 135073692.7 | 1,201.70 | 1,191.44 | -80195.31515666666 | 0.12801656 | — |
+
+Additional task 135073692.8 covers a 256-site, 562-copy LG+R4 ILS
+simulation with a 7,080-second search ceiling in each arm. Its
+comparison is in progress.
 
 GCC Release binaries and all normal-run records are sealed. The
 integrated Linux executable SHA-256 is
