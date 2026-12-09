@@ -725,10 +725,13 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
     };
     const bool parallel_root_eta=model.profile_root_eta && fit_free_rate &&
         seq.current_substitution().states==4 && seq.current_substitution().rates.size()==4;
+    const bool batch_lg_roots=options.spr_scoring_workers>=4 &&
+        seq.current_substitution().states==20 && seq.current_substitution().rates.size()==4 &&
+        std::ranges::equal(seq.current_substitution().empirical_exchangeabilities,detail::lg_exchangeabilities);
     auto root_table=[&](const RootCandidates& roots,bool capped_refinement=false,
                        bool inactive_eta_profile=false) -> std::optional<std::vector<double>> {
         if(!model.reconciliation || model.eta!=0 || (model.profile_root_eta&&!inactive_eta_profile) || options.mad_rooting ||
-           !fit_free_rate || seq.current_substitution().states!=4 ||
+           !fit_free_rate || (seq.current_substitution().states!=4 && !batch_lg_roots) ||
            seq.compressed_patterns().taxa.size()<4096 ||
            options.root_cache.bytes!=RootCacheLimits{}.bytes ||
            options.root_cache.entries!=RootCacheLimits{}.entries) return std::nullopt;
@@ -746,10 +749,10 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         const auto* dtl=dynamic_cast<const UndatedDtl*>(model.reconciliation);
         if(!dtl) return std::nullopt;
         TimingScope timing(TimingPhase::root_scoring);
-        if(prefix) return dtl->search_root_likelihoods(roots,options.spr_scoring_workers,prefix);
+        if(prefix) return dtl->search_root_likelihoods(roots,options.spr_scoring_workers,prefix,batch_lg_roots);
         if(model.profile_root_eta&&inactive_eta_profile)
             return dtl->search_root_likelihoods_windowed(roots,options.spr_scoring_workers);
-        return dtl->search_root_likelihoods(roots,options.spr_scoring_workers);
+        return dtl->search_root_likelihoods(roots,options.spr_scoring_workers,std::nullopt,batch_lg_roots);
     };
     auto table_root_score=[&](const std::optional<std::vector<double>>& table,std::size_t& index,
                               double cutoff,JointScore& score) {

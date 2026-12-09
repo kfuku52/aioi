@@ -80,5 +80,33 @@ int main() {try {
             expect(aioi::RootCacheBudget::current_for(&reused).bytes==128*1024*1024,"Budget scope was not restored");
         }
     }
+    {
+        const auto large_species=aioi::parse_newick(balanced(0,256)+";",true);
+        const auto large_gene=aioi::parse_newick(balanced(0,4096)+";",false);
+        aioi::QualityResult quality;
+        for(const auto& leaf:large_species.leaf_labels()) quality.species[leaf].detection=.8;
+        for(const unsigned copies:{16,32}) {
+            std::map<std::string,std::string> duplicated;
+            for(unsigned i=0;i<4096;++i) duplicated["g"+std::to_string(i)]="g"+std::to_string(i/copies);
+            const aioi::UndatedDtl dtl(large_species,quality,duplicated,{.2,0,.3});
+            const aioi::UndatedDtl ordinary(large_species,quality,duplicated,{.2,0,.3});
+            aioi::RootCandidates cursor(large_gene);
+            expect(!dtl.search_root_likelihoods(cursor,4),"Zero-transfer search must opt in");
+            const auto full=dtl.search_root_likelihoods(cursor,4,std::nullopt,true);
+            const auto prefix=dtl.search_root_likelihoods(cursor,4,6000,true);
+            expect(full&&full->size()==8189&&prefix&&prefix->size()==6000,"Incomplete sparse directional scores");
+            aioi::RootInsideReuse reuse(&ordinary,large_gene);
+            std::size_t index=0;
+            bool feasible=false;
+            while(cursor.next()) {
+                const auto score=ordinary.evaluate(cursor.view(),0.).log_likelihood;
+                if(std::isfinite(score)) feasible=true;
+                expect((*full)[index]==score,"Sparse directional root changed likelihood");
+                if(index<prefix->size()) expect((*prefix)[index]==score,"Sparse directional prefix changed likelihood");
+                ++index;
+            }
+            expect(feasible&&index==full->size(),"No finite full-length directional comparison");
+        }
+    }
     std::cout<<"Directional root checks="<<checks<<", retained hits="<<hits<<"; scalar dense replay, repeated mappings, eta boundaries, rates/topology/tips/branches and scope release verified\n";
 }catch(const std::exception& e) {std::cerr<<e.what()<<'\n';return 1;}}

@@ -1,3 +1,24 @@
+## December 9 — Large LG+R4 directional root tables
+
+The combined root-profile and LG table binary completed all 560
+fresh fits on the standing 112-input, 20-family JC DNA suite.
+Missing, failed, partial, timed-out and reused counts were zero.
+The one-worker, 60-second check recovered the previous trees,
+objectives, eta, RF and quartets. The audit verified 13,440 output
+hashes and executable SHA-256
+`802f263f6a8cba7a99ef5891ff237ad5847a525e707c5348104f205a292a6426`.
+The separately measured 10,000-copy scope uses LG+R4.
+
+| Method | Version | Success / planned | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.1786 | 11.2400 |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.1870 | 11.2896 |
+| aioi DL | 0.1.53-dev | 112/112 | 0.1336 | 0.2532 | 7.0811 |
+| aioi DTL | 0.1.53-dev | 112/112 | 0.1046 | 0.2373 | 7.2718 |
+| aioi DTLX | 0.1.53-dev | 112/112 | 0.0866 | 0.5875 | 9.1876 |
+
+[Large LG+R4 validation](validation/large-lg-dtl-root-tables-20261209.md)
+
 ## December 9 — Parallel DTLX root and eta profiles
 
 All 560 new fits on the 112-input, 20-family standing JC DNA suite

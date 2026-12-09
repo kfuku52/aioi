@@ -1,7 +1,7 @@
 # Parallel root and eta profiles for medium DTLX searches
 
 The ordered root scan can run independent eta profiles on up to eight
-workers for eligible undated, constant-rate DTLX +R4 runs with 253–999
+workers for eligible constant undated DTLX +R4 runs with 253–999
 gene copies and 32–256 species. Each worker has its own root cursor,
 DTL back end and default caches. The main cursor admits results in
 its original edge order. The serial scorer handles short evaluation
@@ -46,7 +46,22 @@ separately from parallelization.
 The matched fixed-work crossover is 135008365 and the warm-start
 adaptive ML array is 135008367. Build 135008129 failed to link the
 development replay. The corrected build 135008363 published the
-baseline and variant executables with checked hashes.
+baseline and variant executables with checked hashes. The focused
+ThreadSanitizer run passed on macOS, including the serial-tail
+regression.
+
+The first three verified Xeon 6966P-C pairs used 3,200 evaluations.
+The 541-copy GTR+R4 repeats took 124.81 → 25.05 and 126.92 →
+23.02 seconds for ordered parallel scores. Their peak RSS was
+127.50 → 605.24 and 127.50 → 591.23 MiB. The LG+R4 pair took
+82.91 → 23.76 seconds at 168.00 → 697.50 MiB. All scientific
+outputs matched byte for byte. The cache-only LG+R4 arm took
+91.53 seconds. The cache-only GTR+R4 arms took 99.01 and 100.70
+seconds. On the 253-copy GTR+R4 control, the ordered parallel
+path took 17.37 → 6.11 and 16.82 → 5.98 seconds with matching
+outputs. Peaks were 63 → 315 MiB. The cache-only runs on that
+input took 22.48 and 21.90 seconds. Cache admission remains
+experimental.
 
 The 12-input normal-stop comparison is 135008631. It uses fresh
 paired baseline and parallel DTLX, parallel-build DTL and GeneRax DTL.

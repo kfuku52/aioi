@@ -1,3 +1,18 @@
+## December 9 — All-edge root tables for large LG+R4 trees
+
+Eligible LG+R4 searches at eta zero use directional reconciliation
+tables in full-root scans. The transfer-zero tables use compact
+ancestor paths. The positive-transfer native replays on two
+10,000-copy alignments returned identical rooted trees with lengths,
+likelihoods, RF and work. Median wall fell by 31–33% for their
+19,998-evaluation replays, with peak RSS increases of 178–182 MiB.
+A branch-enabled candidate-refinement comparison returned exact
+scientific outputs at 1,566,298 evaluations and took 211.50 →
+176.87 seconds. The integrated Mac Release/reference build passed
+101 CTests and its fresh 560-fit standing check matched all prior
+scientific outputs. Adaptive and held-out timings are in progress.
+[Measurements and scope](validation/large-lg-dtl-root-tables-20261209.md)
+
 ## December 9 — Parallel root and eta profiles in medium DTLX
 
 Eligible 253–999-copy constant undated DTLX +R4 fits run independent

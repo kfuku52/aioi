@@ -761,10 +761,26 @@ struct UndatedDtl::Impl {
         }
         return u.log_scale+v.log_scale+label_scale;
     }
-    double ancestor_value(const CachedInside& row,NodeId id) const {
+    struct AncestorRow {const Inside& inside;NodeId support;};
+    double ancestor_value(AncestorRow row,NodeId id) const {
         const auto end=context->subtree_end[row.support];
         if(end<context->subtree_begin[id] || end>context->subtree_end[id]) return 0.;
         return row.inside.values[context->depth[id]];
+    }
+    double ancestor_log_probability(AncestorRow row) const {
+        double mass=0;
+        if(row.support==species.root) mass=q[species.root]*row.inside.values.front();
+        else {
+            // Match dense accumulation when all copies lie in a proper subtree.
+            std::vector<NodeId> path;
+            for(auto id=row.support;;id=*species.nodes[id].parent) {
+                path.push_back(id);
+                if(id==species.root) break;
+            }
+            std::sort(path.begin(),path.end());
+            for(auto id:path) mass+=q[id]*row.inside.values[context->depth[id]];
+        }
+        return mass>0 ? std::log(mass)+row.inside.log_scale : negative_infinity;
     }
     Inside add_ancestor_terms(std::span<const std::pair<double,const Inside*>> terms) const {
         Inside sum;
@@ -837,7 +853,7 @@ struct UndatedDtl::Impl {
         solve_ancestors(row,tip,[&](NodeId id) {return id==tip?ps[id]*rho[id]:0.;});
         return row;
     }
-    Inside join_ancestors(const CachedInside& u,const CachedInside& v,NodeId lca) const {
+    Inside join_ancestors(AncestorRow u,AncestorRow v,NodeId lca) const {
         Inside result;
         result.log_scale=combine_ancestor_counts(result,u.inside,v.inside);
         solve_ancestors(result,lca,[&](NodeId id) {
@@ -1861,8 +1877,13 @@ std::optional<std::vector<double>> UndatedDtl::search_root_likelihoods(const Roo
 }
 std::optional<std::vector<double>> UndatedDtl::search_root_likelihoods(
         const RootCandidates& roots,unsigned workers,std::optional<std::size_t> prefix) const {
+    return search_root_likelihoods(roots,workers,prefix,false);
+}
+std::optional<std::vector<double>> UndatedDtl::search_root_likelihoods(
+        const RootCandidates& roots,unsigned workers,std::optional<std::size_t> prefix,
+        bool allow_zero_transfer) const {
     const auto& p=*impl_;
-    if(!p.optimized || !p.reuse_inside || p.n<511 || p.triangular ||
+    if(!p.optimized || !p.reuse_inside || p.n<511 || (p.triangular && !allow_zero_transfer) ||
        p.optimized_solve!=OptimizedSolve::tree_elimination || MemoryBudget::current()) return std::nullopt;
     try {
         return directional_root_likelihoods(roots,1024ULL*1024*1024,true,workers,0.,prefix);
@@ -1921,6 +1942,7 @@ std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
     const auto output_end=window?window->end:prefix.value_or(*count);
     const bool restricted=prefix.has_value()||window;
     const auto& tree=roots.tree();
+    const bool ancestors=search && p.triangular;
     const auto& adjacent=roots.adjacency();
     if(adjacent.empty()) return std::vector<double>{evaluate(tree,eta).log_likelihood};
     if(tree.nodes[tree.root].children.size()!=2) return std::nullopt;
@@ -1929,6 +1951,7 @@ std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
         std::array<std::size_t,2> inputs{},consumers{};
         unsigned pending=0,consumer_count=0,remaining=0;
         bool terminal=false,published=false;
+        NodeId support=0;
         Inside owned;
         const Inside* value=nullptr;
     };
@@ -1978,13 +2001,18 @@ std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
                 target.terminal=true;
                 const auto& label=tree.nodes[from].label;
                 const auto species=p.leaf_index.at(p.mapping.at(label));
+                if(ancestors) target.support=p.context->leaf_nodes[species];
                 if(window) {
                     auto& saved=window->observations[species];
                     if(saved.values.empty()) saved=leaf(label);
                     target.value=&saved;
                 } else {
                     auto& saved=observations[species];
-                    if(!saved) {target.owned=leaf(label);saved=&target.owned;}
+                    if(!saved) {
+                        target.owned=ancestors ? p.ancestor_leaf(target.support,static_cast<unsigned>(species))
+                                               : leaf(label);
+                        saved=&target.owned;
+                    }
                     target.value=saved;
                 }
                 ready.push_back(output);
@@ -2034,7 +2062,7 @@ std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
     if(search) {
         likelihoods.resize(output_end-output_begin);
         if(!restricted) for(auto& message:messages) message.remaining=message.consumer_count+1;
-        if(edge_count>=8191 && lanes.empty()) {
+        if(!ancestors && edge_count>=8191 && lanes.empty()) {
             for(unsigned lane=1;lane<std::min(workers,4u);++lane) {
                 if(detail::CpuBudget::expired()) return std::nullopt;
                 lanes.push_back(with_parameters(p.parameters));
@@ -2064,10 +2092,13 @@ std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
     std::vector<std::pair<const Inside*,const Inside*>> operands;
     operands.reserve(block);
     std::vector<std::array<std::size_t,2>> pairs;
-    if(eta>0) pairs.reserve(block);
+    if(eta>0 || ancestors) pairs.reserve(block);
+    std::vector<NodeId> supports;
+    if(ancestors) supports.reserve(block);
     auto append_operands=[&](std::size_t a,std::size_t b) {
         operands.emplace_back(messages[a].value,messages[b].value);
-        if(eta>0) pairs.push_back({a,b});
+        if(eta>0 || ancestors) pairs.push_back({a,b});
+        if(ancestors) supports.push_back(p.context->lca(messages[a].support,messages[b].support));
     };
     auto mixed_values=[&] {
         struct Reverse {std::size_t inner,outer,other;double weight;};
@@ -2122,7 +2153,15 @@ std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
         if (budget) budget->check();
         if(eta>0) return mixed_values();
         std::vector<Inside> values;
-        if(search) {
+        if(ancestors) {
+            values.reserve(operands.size());
+            for(std::size_t i=0;i<operands.size();++i) {
+                const auto& [left,right]=operands[i];
+                const auto& [a,b]=pairs[i];
+                values.push_back(p.join_ancestors({*left,messages[a].support},
+                                                  {*right,messages[b].support},supports[i]));
+            }
+        } else if(search) {
             values.resize(operands.size());
             const unsigned active=operands.size()<8?1:static_cast<unsigned>(lanes.size()+1);
             auto run=[&](unsigned lane) {
@@ -2155,6 +2194,7 @@ std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
         const auto end=std::min(first+block-root_count,ready.size());
         operands.clear();
         pairs.clear();
+        supports.clear();
         for(std::size_t i=0;i<root_count;++i) {
             const auto edge=ready_roots[i];
             append_operands(2*edge,2*edge+1);
@@ -2169,7 +2209,9 @@ std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
             const auto edge=ready_roots[i];
             if(joined[i].log_scale==negative_infinity)
                 std::fill(joined[i].values.begin(),joined[i].values.end(),0.);
-            likelihoods[edge-output_begin]=log_probability(joined[i])+correction;
+            const auto unconditional=ancestors ? p.ancestor_log_probability({joined[i],supports[i]})
+                                               : log_probability(joined[i]);
+            likelihoods[edge-output_begin]=unconditional+correction;
             release(2*edge);
             release(2*edge+1);
         }
@@ -2178,7 +2220,9 @@ std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
             const auto id=ready[i];
             auto& message=messages[id];
             if(search) for(auto input:message.inputs) release(input);
-            message.owned=std::move(joined[root_count+i-first]);
+            const auto joined_index=root_count+i-first;
+            message.owned=std::move(joined[joined_index]);
+            if(ancestors) message.support=supports[joined_index];
             // At eta zero, the independent mixture preserves a finite unit
             // conditional and zeros the inside vector for an impossible clade.
             if(message.owned.log_scale==negative_infinity)
@@ -2199,6 +2243,7 @@ std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
     for(std::size_t first=0;first<edge_count;first+=block) {
         operands.clear();
         pairs.clear();
+        supports.clear();
         for(std::size_t i=first;i<std::min(first+block,edge_count);++i)
             append_operands(2*i,2*i+1);
         for(const auto& root:join_operands())
@@ -2504,7 +2549,7 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
                 } else joined=join_impl<true>(u->inside,v->inside,false,0,0,left,right);
                 projected|=left_bit|right_bit;
             } else if(species_lca) {
-                joined=impl_->join_ancestors(*u,*v,*species_lca);
+                joined=impl_->join_ancestors({u->inside,u->support},{v->inside,v->support},*species_lca);
             } else {
                 joined=join_impl(u->inside,v->inside,impl_->triangular,
                                  use_token_means?u->token:0,use_token_means?v->token:0);
@@ -2643,23 +2688,9 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
     if(large_proposal && impl_->cache_stats.lru_evictions-previous_evictions>impl_->compact_cache.size())
         impl_->retain_large_clades=true;
     const auto& root_inside=f[tree.root]->inside;
-    if(ancestor_joins) {
-        const auto lca=f[tree.root]->support;
-        double mass=0;
-        if(lca==impl_->species.root) mass=impl_->q[lca]*root_inside.values.front();
-        else {
-            // Preserve dense accumulation order, including when the entire
-            // family maps within a proper species subtree.
-            std::vector<NodeId> path;
-            for(auto i=lca;;i=*impl_->species.nodes[i].parent) {
-                path.push_back(i);
-                if(i==impl_->species.root) break;
-            }
-            std::sort(path.begin(),path.end());
-            for(auto i:path) mass+=impl_->q[i]*root_inside.values[impl_->context->depth[i]];
-        }
-        score.log_unconditional=mass>0 ? std::log(mass)+root_inside.log_scale : negative_infinity;
-    } else score.log_unconditional=log_probability(root_inside);
+    score.log_unconditional=ancestor_joins
+        ? impl_->ancestor_log_probability({root_inside,f[tree.root]->support})
+        : log_probability(root_inside);
     score.log_ascertainment_correction=impl_->ascertainment?-std::log(impl_->z):0;
     score.log_likelihood=score.log_unconditional+score.log_ascertainment_correction;
     return score;
