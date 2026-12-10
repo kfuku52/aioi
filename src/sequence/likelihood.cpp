@@ -2831,7 +2831,9 @@ struct SequenceLikelihood::FixedModelFit::PatternBand {
         std::vector<double> partials;
         std::vector<double> scales;
     };
-    detail::FixedModelPatternClasses classes;
+    using Layout = detail::FixedModelPatternClasses;
+    const std::shared_ptr<const Layout> layout;
+    const Layout& classes;
     struct PruningBuffers {
         std::vector<Buffer> slots;
         std::vector<double> projected_classes;
@@ -2859,7 +2861,7 @@ struct SequenceLikelihood::FixedModelFit::PatternBand {
         }
     }
 
-    bool prepare_frontier(const Tree& tree) {
+    bool prepare_frontier(const Tree& tree, Layout& mutable_classes) {
         constexpr std::size_t states = 20;
         std::vector<double> own(tree.nodes.size()), subtree(tree.nodes.size()), ancestors(tree.nodes.size());
         auto rows = [&](NodeId id) {
@@ -2918,12 +2920,12 @@ struct SequenceLikelihood::FixedModelFit::PatternBand {
         frontier_join = order.size();
         for (const auto id : classes.order)
             if (regions[id] == Region::ancestors) order.push_back(id);
-        classes.order.swap(order);
+        mutable_classes.order.swap(order);
 
         auto slots_for = [&](std::span<const NodeId> schedule, bool uses_external_child) {
             std::vector<std::size_t> sizes, reusable;
             for (const auto id : schedule) {
-                auto& entry = classes.nodes[id];
+                auto& entry = mutable_classes.nodes[id];
                 if (reusable.empty()) {
                     entry.slot = sizes.size();
                     sizes.push_back(rows(id));
@@ -2969,8 +2971,9 @@ struct SequenceLikelihood::FixedModelFit::PatternBand {
 #endif
 
     PatternBand(const Tree& tree, const Impl& kernel, std::span<const std::vector<std::uint64_t>> masks,
-                bool serial_fit)
-        : classes(tree, masks, kernel.taxa) {
+                bool serial_fit, std::shared_ptr<const Layout> shared = {})
+        : layout(shared ? std::move(shared) : std::make_shared<Layout>(tree, masks, kernel.taxa)),
+          classes(*layout) {
         const auto states = kernel.substitution.states;
         if (serial_fit) {
             allocate(serial, classes.slot_sizes, states, 4);
@@ -3290,7 +3293,8 @@ struct SequenceLikelihood::FixedModelFit::Workspace {
     }
 
     Workspace(const Tree& tree, const Impl& kernel, unsigned worker_count,
-              bool recover_resources = false, bool persistent_categories = false)
+              bool recover_resources = false, bool persistent_categories = false,
+              std::shared_ptr<const PatternBand::Layout> layout = {})
         : workers(worker_count), recover_lane_resources(recover_resources),
           persistent_category_workers(persistent_categories),
           edge_log_length(tree.nodes.size()),log_categories(tree.nodes.size()) {
@@ -3298,14 +3302,15 @@ struct SequenceLikelihood::FixedModelFit::Workspace {
         const bool try_frontier = consider_frontier(tree, kernel, workers);
         if (workers == 8) {
             if (try_frontier) {
-                first.emplace(tree, kernel, masks, false);
-                if (!first->prepare_frontier(tree)) first.reset();
+                auto frontier_layout=std::make_shared<PatternBand::Layout>(tree,masks,kernel.taxa);
+                first.emplace(tree,kernel,masks,false,frontier_layout);
+                if (!first->prepare_frontier(tree,*frontier_layout)) first.reset();
             }
             if (!first) {
                 first.emplace(tree, kernel, masks.first(masks.size() / 2), false);
                 second = std::make_unique<PatternBand>(tree, kernel, masks.subspan(masks.size() / 2), false);
             }
-        } else first.emplace(tree, kernel, masks, workers == 1);
+        } else first.emplace(tree, kernel, masks, workers == 1, std::move(layout));
         std::vector<std::size_t> span_counts(tree.nodes.size());
         for (NodeId id : first->classes.order) {
             for (NodeId child : tree.nodes[id].children) {
@@ -4076,6 +4081,12 @@ std::size_t SequenceLikelihood::FixedModelFit::trial_width(unsigned requested) {
                 replica.fit->use_classes_=use_classes_;
                 replica.fit->four_category_dtlx_model_fit_=four_category_dtlx_model_fit_;
                 state.adaptive_model_fit_classes=kernel.adaptive_model_fit_classes;
+                if(workspace_ && (workspace_->workers==1 || category_trials)) {
+                    // A stencil shares observations and tree shape. Matrices,
+                    // scaling and pruning buffers belong to each trial.
+                    replica.fit->workspace_=std::make_unique<Workspace>(tree_,state,workspace_->workers,
+                        workspace_->recover_lane_resources,category_trials,workspace_->first->layout);
+                }
             }
         }
         trial_lanes_=std::move(group);

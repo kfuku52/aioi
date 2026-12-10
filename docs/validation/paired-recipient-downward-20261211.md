@@ -33,6 +33,13 @@ cancellation decisions, including identical operands, zero rows and
 tiny inputs. The 560-row standing comparison agreed with the preceding
 scientific outputs. [Standing verification](../five_method_comparison.md)
 
+The integrated 10,000-copy LG+R4/DTL control (135202834) reached
+479,001 evaluations in both arms with exact results, RF 120 to the
+generating tree and 87,794 paired recipient calls. Whole wall was
+129.38 → 113.96 seconds, recipient time was 5.83 → 4.52 seconds and
+peak RSS was 1725.30 → 1705.57 MiB. Other pinned-core activity was
+1.90 → 1.51 cores.
+
 The registered commands, signed inputs, cores, timings, sealed output
 archives and audit records are under
 `/opt/benchmark/user/local-benchmarks/aioi-20261211-cycle.ubvP0UuG`.

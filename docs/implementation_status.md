@@ -1,3 +1,12 @@
+## December 11 — Shared pattern classes across concurrent model trials
+
+Eligible fixed-tree model trials now share the immutable site classes.
+Peak RSS fell by 28–30 MiB in matched 10,000-copy GTR+R4 and LG+R4 pairs.
+Both retained eight model-fit workers and identical fitted models,
+tree lengths, likelihoods, RF and search work. The integrated GNU
+focused checks, 111 macOS Release/reference tests and all 560 standing
+fits passed. [Measurements](validation/free-rate-category-trials-20261211.md)
+
 ## December 11 — Paired recipient aggregation during the downward traversal
 
 The DTLX transfer-recipient workspace now completes each row while

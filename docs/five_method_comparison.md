@@ -1,3 +1,23 @@
+## December 11 — Shared native pattern-class layout build
+
+The actual Mac candidate ran 336 fresh aioi fits from 06:02 to 06:05
+JST on the 112-input, one-worker JC suite. The 224 exact-key GeneRax
+records retain the October 13, 17:18–17:20 JST measurements. Each fit
+had a 60-second wall ceiling and aioi had a 500,000-evaluation ceiling.
+The audit verified 560 output inventories and 1,120 independent RF
+values. All 560 scientific results matched the preceding Mac suite.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 0.2469 | 7.09 |
+| aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 0.2303 | 7.29 |
+| aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 0.5761 | 9.03 |
+
+Partial, failed, timeout and missing counts are zero for every method.
+[Eight-core pattern-class measurements](validation/free-rate-category-trials-20261211.md)
+
 ## December 11 — Paired transfer-recipient traversal build
 
 The actual Mac candidate ran 336 fresh aioi fits from 05:57 to 05:59

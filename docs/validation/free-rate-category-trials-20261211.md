@@ -49,6 +49,11 @@ returned verified partial endpoints at the specified evaluation ceiling.
 The explicit 1,000-second CPU-limit control (135193255) reached its
 562,001-evaluation ceiling in both arms and retained one model-fit
 worker. The complete scientific outputs and RF 120 matched.
+The 8 GiB application-memory control (135204031) used fixed branches
+and reached 127 evaluations in both arms. Each used one model-fit
+worker and returned joint log-likelihood −2,900,484.5856034867 and
+RF 120. Whole wall was 47.64 → 46.95 seconds and peak RSS was
+3028.74 → 3029.86 MiB.
 
 ## Additional fixed-work experiments
 
@@ -68,6 +73,41 @@ and 4.50 → 3.91 equivalent cores, respectively. The two Simulation B
 runs stop at one topology round. The Kew run stops at the evaluation
 ceiling and retains the starting topology. The whole-search benefit
 depends on the fraction of time used by model fitting.
+
+## Search results under the same wall ceiling
+
+Both arms of each pair used the actual automatic build comparison
+and the same requested search wall ceiling. Branch and topology
+optimization were enabled. The total process includes independent
+verification after each ceiling.
+
+| Workload | Job | Search ceiling s | Process wall s | Completed evaluations | Joint log-likelihood change | Unrooted RF to truth | Peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| B GTR+R4/DTL | 135199665 | 340 | 347.21 → 346.93 | 5,216,704 → 5,216,821 | +519.6801 | 90 → 90 | 2040.19 → 2036.14 |
+| B LG+R4/DTL | 135199666 | 450 | 465.34 → 465.37 | 1,740,515 → 2,445,832 | +48.1027 | 114 → 104 | 2539.97 → 2561.62 |
+
+The GTR jobs had 1.68 → 1.66 equivalent pinned cores of other activity.
+The LG jobs had 3.20 → 3.33. Both results are partial endpoints from
+one pair per model. The GTR and LG pairs ran in opposite orders.
+
+## Sharing site classes across model trials
+
+Concurrent trials on a fixed tree now share the immutable pattern-class
+layout when they traverse the same site band. Each trial allocates its
+own pruning buffers, matrices and mutable model. The separate
+eight-worker frontier schedule prepares its own layout before pruning.
+
+| Workload | Job | Evaluations | Whole wall s | Process CPU s | Peak RSS MiB | RF |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| B long GTR+R4/DTL, EPYC 9654 | 135200420 | 1,100,000 | 253.18 → 251.90 | 719.75 → 708.14 | 2826.48 → 2798.11 | 120 to truth |
+| Kew LG+R4 sequence only, Xeon 6966P-C | 135200422 | 1,100,000 | 225.47 → 217.43 | 739.31 → 723.95 | 2380.48 → 2350.82 | 0 to start |
+
+Both pairs retained eight model-fit workers and the same scientific
+outputs, including the full trace and fitted lengths. Other pinned-core
+activity averaged 2.02 → 2.18 on the simulated DNA pair and 1.22 → 1.13
+on Kew. The consistent result in these two pairs is the 28–30 MiB peak
+memory reduction. The integrated build passed both focused GNU tests,
+111 macOS Release/reference tests and the 560-fit standing audit.
 
 ## Verification
 
