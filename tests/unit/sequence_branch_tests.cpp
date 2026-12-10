@@ -102,14 +102,16 @@ void check_medium_branch_sweep() {
                "Deferred ancestors survived the end of a branch sweep");
     }
 }
-void check_parallel_branch_sweep() {
-    auto tree=aioi::parse_newick(shape(0,1000,false)+";",false);
+void check_parallel_branch_sweep(std::size_t tips) {
+    auto tree=aioi::parse_newick(shape(0,tips,false)+";",false);
     for(auto id:aioi::postorder(tree)) if(id!=tree.root) tree.nodes[id].length=.07;
+    const bool medium=tips<500;
     for(const auto datatype:{aioi::Datatype::dna,aioi::Datatype::aa}) {
         const bool dna=datatype==aioi::Datatype::dna;
         const unsigned alphabet=dna?4:20;
         aioi::Alignment alignment;
-        alignment.sites=alignment.columns=dna?513:193;
+        const auto sites=dna?513u:(medium?321u:193u);
+        alignment.sites=alignment.columns=sites;
         std::mt19937_64 random(54);
         for(const auto& label:tree.leaf_labels()) {
             auto& row=alignment.masks[label];
@@ -144,14 +146,14 @@ void check_parallel_branch_sweep() {
         if(dna) {
             check(8);
 #if defined(__x86_64__) && (defined(__GNUC__) || defined(__clang__))
-            expect(parallel.branch_rescore_workers_used()==8,"Eligible branch path did not use eight site bands");
+            expect(parallel.branch_rescore_workers_used()==(medium?4:8),"Wrong worker count for DNA branch profiles");
 #endif
             check(4);
             check(8);
         } else {
             check(4);
 #if defined(__x86_64__) && (defined(__GNUC__) || defined(__clang__))
-            expect(parallel.branch_rescore_workers_used()==3,"Eligible branch path did not use three site bands");
+            expect(parallel.branch_rescore_workers_used()==(medium?4:3),"Wrong worker count for protein branch profiles");
 #endif
         }
     }
@@ -162,7 +164,8 @@ int main() {try {
     check_ordered_parallel_model_trials(false);
     check_ordered_parallel_model_trials(true);
     check_medium_branch_sweep();
-    check_parallel_branch_sweep();
+    check_parallel_branch_sweep(401);
+    check_parallel_branch_sweep(1000);
     aioi::TimingSession session(true);aioi::TimingScope all(aioi::TimingPhase::run);
     std::mt19937_64 rng(2026101612);
     for(const auto* name:{"JC","HKY","GTR+G4+I","GTR+R4+I"}) {

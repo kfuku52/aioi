@@ -1,3 +1,15 @@
+## December 11 — Parallel medium-tree FreeRate branch profiles
+
+Eligible 400–499-copy flat-scale BEAGLE branch scans use the existing
+parallel native row pool with at most four site workers. Across the
+seven eligible families, the paired 8-core median wall reduction was
+11.2% for GTR+R4 and 4.8% for LG+R4 at the registered
+45,000-evaluation ceiling. Trees, likelihoods, RF, parameters and
+ordered search traces matched. The 111-test macOS reference-enabled
+suite passed. The exact-matching standing executable verified all
+560 successful outcomes from its cache.
+[Validation](validation/medium-branch-profiles-20261211.md)
+
 ## December 11 — Positive-eta local SPR on medium gene trees
 
 The ordered DTLX radius-four SPR batch now serves eligible 500–999-copy

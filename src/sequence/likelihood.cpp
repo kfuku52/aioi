@@ -1837,14 +1837,20 @@ struct SequenceLikelihood::Impl {
             substitution.free_rate && cats==4 && sites>=128 && !block_patterns && !MemoryBudget::current() &&
             bounded_observations && !compact_representative_offsets.empty() && model_fit_workers>1 &&
             long_dna_branch_rows_fit(tree,order,sites);
-        const unsigned workers=native_fixed_rows && parallel_frontier && shared_root &&
+        // For medium trees with flat BEAGLE scaling, the edge profile
+        // still needs its native changed rows. Give those sites the same
+        // ordered pruning as a shared-root branch sweep, with a smaller team.
+        const bool medium_profile=profile_edge && !candidate_order && frontier && share_requested &&
+            !shared_root && !beagle_subtree_scales && taxa.size()>=400 && sites>=256;
+        const unsigned workers=native_fixed_rows && parallel_frontier && (shared_root || medium_profile) &&
             substitution.free_rate && cats==4 && (substitution.states==4||substitution.states==20) &&
             sites>=128 && !MemoryBudget::current() && order.size()>=5 &&
             (order.size()<=maximum_branch_rows || dna_long ||
              (substitution.states==20 && !profile_edge && !block_patterns && bounded_observations && model_fit_workers>1 &&
               taxa.size()>=4096 && sites<=512 && eligible_cherry_model(substitution) &&
               long_branch_rows_fit(tree,order))) ?
-            std::min({model_fit_workers,static_cast<unsigned>(sites/64),parallel_candidate?BranchRescoreWorkers::primary_workers:8u}) : 1;
+            std::min({model_fit_workers,static_cast<unsigned>(sites/64),
+                parallel_candidate||medium_profile?BranchRescoreWorkers::primary_workers:8u}) : 1;
         bool parallel=workers>1;
         std::span<std::size_t> overflow_representatives;
         std::uint64_t pinned=0;

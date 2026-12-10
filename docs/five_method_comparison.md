@@ -1,3 +1,13 @@
+## December 11 — Medium-tree branch-profile verification
+
+The macOS Release executable and BEAGLE library hashes match the
+positive-eta SPR candidate below. All 560 planned outcomes succeeded and
+were reused by verified exact keys, covering all five methods and all
+112 inputs. The 336 aioi timings are from the December 11 SPR check.
+The 224 GeneRax timings are from December 10, 19:38–19:41 JST.
+The independent audit checked 1,120 RF values.
+[Branch-profile measurements](validation/medium-branch-profiles-20261211.md)
+
 ## December 11 — Medium positive-eta radius-four SPR
 
 The 112-input standing JC suite uses one worker, a 60-second per-process
