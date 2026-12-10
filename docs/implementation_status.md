@@ -1,3 +1,16 @@
+## December 10 — Positive-eta radius-four SPR
+
+Commit `b8b0e708` batches sequence and reconciliation scores in eligible
+medium FreeRate radius-four scans at positive eta. All 111 Release/reference
+tests passed, including the extended ordered radius-four cursor case with a
+partial worker block. The macOS Release candidate completed all 560 fresh
+standing comparisons with exact scientific outputs. On 253-tip simulations,
+the matched eight-core normal-stop runs took 11.7–12.5% less wall time for
+GTR+R4 and 13.5–15.0% less for LG+R4. The paired scores, rooted trees with
+branch lengths, traces, and RF reproduced the baseline. Both positive-eta
+controls also verified. The shared root seed and retained SPR cache prototypes
+remain experimental. [Registered study and results](validation/positive-eta-local-spr-20261210.md)
+
 ## Ordered root profiles and medium LG+R4 SPR
 
 Medium DTLX root-profile lanes can advance to the next reserved root

@@ -1,3 +1,24 @@
+## Positive-eta radius-four SPR
+
+The December 10 macOS Release candidate completed all 560 fresh fits on the
+112-input, 20-family JC DNA suite. The audit verified all 560 output
+inventories, 336 native command and budget traces, and 1,120 RF calculations.
+All paired tree hashes, objectives, fitted η, and accuracy fields match the
+preceding Release binary. Each method has zero partial, failed, timed-out,
+missing, and reused results. The suite uses one worker, a 60-second wall ceiling,
+and an aioi ceiling of 500,000 evaluations. The measurements below describe
+this cohort. The eight-core +R4 experiment exercises the changed path.
+
+| Method | Version | Success / planned | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.1802 | 11.25 |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.1863 | 11.30 |
+| aioi DL | 0.1.53-dev | 112/112 | 0.1336 | 0.2521 | 7.12 |
+| aioi DTL | 0.1.53-dev | 112/112 | 0.1046 | 0.2356 | 7.30 |
+| aioi DTLX | 0.1.53-dev | 112/112 | 0.0866 | 0.5935 | 9.04 |
+
+[Performance experiments and archived evidence](validation/positive-eta-local-spr-20261210.md)
+
 ## Ordered root profiles and medium LG+R4 SPR
 
 The integrated build completed 560 fresh fits on the unchanged 112-input,
