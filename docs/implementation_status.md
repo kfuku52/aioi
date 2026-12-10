@@ -1,3 +1,14 @@
+## December 10 — aioi 0.1.56-dev delivery
+
+The tested source is `a686e341` and pre-push GitHub main is
+`e0ffe1e0`. macOS Release passed 111 reference-enabled tests
+and the installed version contract. Shirokane GCC Release passed
+83 native tests. All 21 preserved specification files match
+the original manifest. The standing comparison verified all 560
+successful outcomes and passed 1,120 independent RF checks. The fresh aioi
+runs reproduced the candidate's scientific outputs and evaluation counts.
+[Delivery evidence](validation/main-delivery-056-20261210.json) · [Five-method comparison](five_method_comparison.md)
+
 ## December 10 — FreeRate inference on empirical orthogroups
 
 DNA inference can initialize conflicting zero-length components before
