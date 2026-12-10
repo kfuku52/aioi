@@ -43,6 +43,16 @@ The scientific outputs matched exactly and RF to the input
 topology was zero for both arms. Other pinned-core activity
 was 2.23 → 1.87 equivalent cores.
 
+Job 135232341 compared the two builds at a 340-second search
+ceiling on the 1,536-column Simulation B alignment. Both arms
+returned verified partial GTR+R4/DTL outputs. The candidate
+completed 1,912,233 evaluations against 1,722,042 for the baseline.
+Joint log-likelihood increased by 0.40619119 and RF to truth was
+112 for both arms. Whole time was 349.54 → 349.09 seconds, peak
+RSS was 3199.21 → 3199.09 MiB, and other pinned-core activity
+was 1.99 → 2.19 equivalent cores. This pair compares quality
+under a common wall ceiling.
+
 The Mac build passed 111 Release/reference CTests and the GNU build
 passed 78 CTests. All 560 Mac standing rows reused exact execution
 keys and passed output verification. Fresh GNU and exact-key runs

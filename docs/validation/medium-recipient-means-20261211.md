@@ -43,6 +43,27 @@ the candidate arms (1.50 → 2.27 and 1.99 → 2.45, respectively).
 | GTR+R4 | 135230860 | 125.17 → 116.88 | 392.73 → 332.80 | 447.21 → 453.96 | 113.75 → 53.37 |
 | LG+R4 | 135230865 | 147.75 → 133.74 | 416.97 → 353.86 | 549.71 → 556.79 | 115.59 → 50.18 |
 
+The same integrated implementation also reached ordinary stopping
+on both simulations on eight pinned EPYC 9654 cores. Both arms
+matched exactly on fitted models, rooted trees with lengths, all
+ordered search steps, evaluation counts and RF to truth. The DNA
+pair ran baseline first and the protein pair ran candidate first.
+Other pinned activity was 1.24 → 1.53 and 1.42 → 1.34 equivalent
+cores, respectively.
+
+| Model | Job | Evaluations | Wall s | Process CPU s | Peak RSS MiB | Joint log-likelihood | RF to truth |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| GTR+R4 | 135229272 | 4,115,932 | 725.19 → 682.34 | 2649.80 → 2373.38 | 470.34 → 476.27 | −118486.93821461417 | 18 |
+| LG+R4 | 135229277 | 4,317,117 | 995.37 → 970.73 | 3534.10 → 3301.61 | 573.96 → 579.50 | −77830.2756472904 | 18 |
+
+Matched search ceilings of 340 seconds for GTR+R4 and 450 seconds
+for LG+R4 returned verified partial results in jobs 135232265 and
+135232267. The two arms returned identical scores, models and
+trees in each pair. Work increased from 2,766,915 to 2,828,635
+evaluations for GTR+R4 and from 2,706,716 to 2,823,452 for LG+R4.
+RF to truth was 18 and 30, respectively. Whole time, including
+verification, was 341.76 → 341.74 and 452.43 → 452.41 seconds.
+
 The integrated build passed 111 Mac Release/reference tests, 78
 GNU tests and both focused Mac sanitizer tests. Verified Mac and
 GNU standing runs matched all scientific outputs, including

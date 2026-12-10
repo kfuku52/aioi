@@ -6,8 +6,10 @@ and LG+R4 seven-round pairs retained exact scientific outputs and
 used about 64% fewer recipient-vector computations. With the
 integrated binary on eight Xeon cores, wall time changed from 125.17
 to 116.88 and 147.75 to 133.74 seconds, respectively. Peak RSS rose
-by about 7 MiB. The 111 Mac and 78 GNU CTests, focused sanitizers and
-both standing comparisons passed.
+by about 7 MiB. Ordinary-stop pairs on eight EPYC cores took
+725.19 → 682.34 and 995.37 → 970.73 seconds, respectively, with
+identical trees, likelihoods and RF. The 111 Mac and 78 GNU CTests,
+focused sanitizers and both standing comparisons passed.
 [Measurements and coverage](validation/medium-recipient-means-20261211.md)
 
 ## December 11 — AVX DNA branch-update rows
