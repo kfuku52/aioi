@@ -1,5 +1,12 @@
 ## December 11 — Independent dense check of near-critical DTL witnesses
 
+The full 10,000-copy Simulation B LG+R4/DTL reproduction now emitted a
+verified endpoint at 282,727 evaluations, with joint log-likelihood
+−1,316,072.885954731 and unrooted RF 114 to truth. The earlier and
+balanced-sum-only verifiers both stopped before emitting endpoints.
+Replaying their exact fitted rates on a small gene tree independently
+confirmed the fix.
+
 A balanced outward sum tightens the dense mean-progeny certificate.
 If the dense solve is inconclusive, the reference backend verifies a
 tree-derived witness against the independent dense matrix at the same

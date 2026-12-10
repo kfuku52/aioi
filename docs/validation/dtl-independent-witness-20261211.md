@@ -45,3 +45,28 @@ packaged GCC runtime libraries with embedded loader paths and recorded
 the actual plugin digest. Two setup jobs stopped before launching a
 case because the collector could not resolve the standalone plugin.
 The completed run used an explicit install RPATH for that plugin.
+
+## Full Simulation B reproduction
+
+The fixed-work reproduction used 10,000 gene copies, 256 amino-acid
+columns, the signed 1,000-species tree, LG+R4/DTL and eight physical
+Shirokane cores. Branch optimization was off. All three arms reached
+282,727 evaluations.
+
+| Job | Certificate | Exit | Wall s | Peak RSS MiB | Verified joint log-likelihood | Unrooted RF to truth |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 135182456 | Earlier search witness and dense verifier | 2 | 2,190.93 | 4,308.03 | — | — |
+| 135182950 | Balanced dense sum | 2 | 1,715.23 | 4,282.81 | — | — |
+| 135184801 | Balanced dense sum and independently checked tree witness | 6 | 1,753.87 | 4,282.07 | −1,316,072.885954731 | 114 |
+
+The first two jobs reached the same rates and stopped during final
+verification without writing endpoints. The complete fix reached the
+evaluation ceiling and emitted a verified endpoint. It selected slightly
+different rates during search. The reported final reconciliation check
+agreed with the search score. The baseline ran on a different host.
+
+Job 135195416 applied the original duplication `0.72903299860272031`,
+transfer `3.7920188014736353e-08` and loss `0.0019145475104774038` to the
+same eight-copy fixed input above. The baseline exited 2 and the complete
+fix exited 0. The verified joint log-likelihood was −2379.747842660115 and
+the independent reconciliation difference was 2.84 × 10⁻¹⁴.
