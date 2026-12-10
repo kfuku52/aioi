@@ -1,3 +1,27 @@
+## December 11 — GNU DNA branch-update SIMD
+
+Shirokane job 135223474 compared installed GNU 13.2 builds on one
+pinned EPYC 9654 core. The baseline ran 560 fresh fits from 07:27
+to 07:32 JST. The candidate ran 336 fresh aioi fits from 07:32 to
+07:37 and reused 224 exact-key GeneRax fits from the same job. The
+112-input, one-worker JC suite used a 60-second wall ceiling and
+aioi used a 500,000-evaluation ceiling. The audit verified 1,120
+inventories and 2,240 independent RF values across the paired
+builds. Every scientific row and all 336 fitted aioi states
+matched. The Mac executable reused all 560 exact-key rows from
+the preceding Mac comparison and verified 1,120 RF values.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.2387 | 13.92 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0939 | 0.2460 | 13.97 |
+| aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 0.4938 | 9.93 |
+| aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 0.4734 | 10.07 |
+| aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 1.2942 | 11.25 |
+
+Partial, failed, timeout and missing counts are zero for every method.
+[Eight-core branch-update measurements](validation/dna-avx-branch-rows-20261211.md)
+
 ## December 11 — Smaller native FreeRate worker allocations
 
 The Mac candidate ran 336 fresh aioi fits from 07:16 to 07:18 JST on

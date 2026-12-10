@@ -13,6 +13,7 @@
 #include <algorithm>
 #include <bit>
 #include <cassert>
+#include <cfloat>
 #include <cmath>
 #include <cfenv>
 #include <cstring>
@@ -51,6 +52,15 @@
 #define AIOI_X86_LG_BRANCH_PROFILE_AVX 1
 #else
 #define AIOI_X86_LG_BRANCH_PROFILE_AVX 0
+#endif
+
+#if defined(AIOI_NATIVE_AVX20_ENABLED) && AIOI_NATIVE_AVX20_ENABLED && \
+    defined(__linux__) && defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__) && \
+    defined(NDEBUG) && defined(__OPTIMIZE__) && defined(__SSE2_MATH__) && FLT_EVAL_METHOD == 0 && \
+    !defined(__FMA__) && !defined(__FAST_MATH__)
+#define AIOI_X86_DNA_BRANCH_ROWS_AVX 1
+#else
+#define AIOI_X86_DNA_BRANCH_ROWS_AVX 0
 #endif
 
 namespace aioi {
@@ -201,6 +211,64 @@ struct BranchProjection {
     std::vector<double> projected;
 };
 
+#if AIOI_X86_DNA_BRANCH_ROWS_AVX
+bool native_avx20_available();
+// Keep the original source-state accumulation order in each output lane.
+__attribute__((target("avx,no-fma")))
+__m256d project_dna_branch(const double* transposed,const double* value) {
+    auto sum=_mm256_setzero_pd();
+    for(unsigned i=0;i<4;++i)
+        sum=_mm256_add_pd(sum,_mm256_mul_pd(_mm256_loadu_pd(transposed+4*i),_mm256_set1_pd(value[i])));
+    return sum;
+}
+__attribute__((target("avx,no-fma")))
+void dna_branch_rows_avx(std::span<double> output,std::span<double> scales,
+                         const std::array<std::span<const double>,2>& partials,
+                         const std::array<std::span<double>,2>& child_scales,
+                         const std::array<std::span<double>,2>& matrices,const std::array<bool,2>& tips,
+                         std::span<const double> rates,std::span<const std::size_t> representatives,
+                         unsigned stable,bool store,std::span<double> projected,
+                         std::size_t first,std::size_t last) {
+    const auto other=1-stable;
+    std::array<std::array<double,16>,4> fixed_matrix,varying_matrix;
+    for(unsigned cat=0;cat<4;++cat) if(rates[cat]!=0) {
+        if(store) fixed_matrix[cat]=transpose_native<4>(matrices[stable].data()+cat*16);
+        varying_matrix[cat]=transpose_native<4>(matrices[other].data()+cat*16);
+    }
+    for(std::size_t site=first;site<last;++site) {
+        const auto rep=representatives[site];
+        if(rep!=site && rep>=first) {
+            std::copy_n(output.data()+rep*16,16,output.data()+site*16);
+            std::copy_n(scales.data()+rep*4,4,scales.data()+site*4);
+            continue;
+        }
+        for(unsigned cat=0;cat<4;++cat) {
+            const auto k=site*4+cat;
+            const auto* fixed=partials[stable].data()+(tips[stable]?site:k)*4;
+            const auto* varying=partials[other].data()+(tips[other]?site:k)*4;
+            auto* held=projected.data()+(store?k:(rep*4+cat))*4;
+            const bool identity=rates[cat]==0;
+            __m256d x;
+            if(store) {
+                x=identity?_mm256_loadu_pd(fixed):project_dna_branch(fixed_matrix[cat].data(),fixed);
+                _mm256_storeu_pd(held,x);
+            } else x=_mm256_loadu_pd(held);
+            const auto y=identity?_mm256_loadu_pd(varying):project_dna_branch(varying_matrix[cat].data(),varying);
+            const auto product=stable==0?_mm256_mul_pd(x,y):_mm256_mul_pd(y,x);
+            auto* row=output.data()+k*4;
+            _mm256_storeu_pd(row,product);
+            double maximum=0.;
+            for(unsigned state=0;state<4;++state) maximum=std::max(maximum,row[state]);
+            scales[k]=child_scales[0][k]+child_scales[1][k];
+            if(maximum>0) {
+                _mm256_storeu_pd(row,_mm256_div_pd(product,_mm256_set1_pd(maximum)));
+                scales[k]+=std::log(maximum);
+            } else scales[k]=-std::numeric_limits<double>::infinity();
+        }
+    }
+}
+#endif
+
 void dna_branch_rows(std::span<double> output,std::span<double> scales,
                      const std::array<std::span<const double>,2>& partials,
                      const std::array<std::span<double>,2>& child_scales,
@@ -209,6 +277,13 @@ void dna_branch_rows(std::span<double> output,std::span<double> scales,
                      unsigned stable,bool store,std::span<double> projected,
                      std::size_t first=0,std::size_t last=0) {
     if(!last) last=representatives.size();
+#if AIOI_X86_DNA_BRANCH_ROWS_AVX
+    if(last-first>=32 && native_avx20_available()) {
+        dna_branch_rows_avx(output,scales,partials,child_scales,matrices,tips,rates,representatives,
+                            stable,store,projected,first,last);
+        return;
+    }
+#endif
     const auto other=1-stable;
     for(std::size_t site=first;site<last;++site) {
         const auto rep=representatives[site];

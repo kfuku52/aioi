@@ -1,3 +1,15 @@
+## December 11 — AVX DNA branch-update rows
+
+Eligible GNU/Linux x86-64 branch updates compute the four DNA states
+in AVX lanes with their original accumulation order. On eight
+physical EPYC cores, the 1,536-column, 10,000-copy Simulation B
+GTR+R4/DTL fit reached the same 1.1-million-evaluation endpoint in
+247.21 → 228.21 seconds. The branch phase took 162.20 → 142.92
+seconds, peak RSS changed by less than 1 MiB and RF stayed at 120.
+The fixed-model repeat, 111 Mac and 78 GNU CTests and both standing
+comparisons verified the outputs.
+[Measurements and coverage](validation/dna-avx-branch-rows-20261211.md)
+
 ## December 11 — Native FreeRate fits with smaller worker allocations
 
 Large eligible shared native FreeRate fits use up to four category
