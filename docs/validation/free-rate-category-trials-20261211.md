@@ -19,7 +19,10 @@ DNA alignment, and Kew 4.0 protein locus 4471 with 472 sites.
 
 | Workload | Job | Evaluations | Whole wall s | Model fitting wall s | Process CPU s | Peak RSS MiB | RF |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| B GTR+R4/DTL, one topology round | 135196397 | 1,994,125 | 359.47 → 292.31 | 115.70 → 63.22 | 656.91 → 698.43 | 1932.07 → 1892.70 | 112 to truth |
+| B LG+R4/DTL, one topology round | 135196398 | 1,720,519 | 485.89 → 430.88 | 170.01 → 76.86 | 824.02 → 840.84 | 2538.34 → 2547.20 | 112 to truth |
 | B long GTR+R4/DTL | 135191973 | 1,100,000 | 383.58 → 314.08 | 158.39 → 84.52 | 685.58 → 731.19 | 2886.21 → 2827.24 | 120 to truth |
+| B long LG+R4/DTL | 135194227 | 1,100,000 | 896.62 → 549.77 | 560.32 → 204.54 | 1752.33 → 1704.69 | 5691.43 → 5597.05 | 118 to truth |
 | Kew LG+R4 sequence only | 135191977 | 1,100,000 | 633.19 → 383.25 | 259.92 → 85.24 | 1041.58 → 1012.37 | 2447.16 → 2386.49 | 0 to start |
 
 Both DNA arms returned identical fitted coefficients, joint
@@ -27,6 +30,14 @@ log-likelihood −6,196,280.068449685, branch-labelled tree, full trace and
 RF. Calculated other-core activity was equivalent to 3.68 → 3.20 pinned
 cores. The new fit used eight workers in place of four. This is a
 fixed-work latency result and the process used more total CPU.
+
+The branch-inclusive first-round jobs reproduced the complete scientific
+endpoints, with joint log-likelihoods −2,818,408.0020239474 and
+−1,307,804.776714849. Other pinned-core activity was 2.72 → 2.41 cores
+for DNA and 4.48 → 4.43 for protein. The long LG alignment has 768
+distinct amino-acid patterns. Both long LG arms returned joint
+log-likelihood −4,232,970.250000906 with identical tree, parameters and
+trace. Other activity was 2.66 → 1.45 pinned cores in that pair.
 
 The Kew pair ran in the opposite order. Both arms returned sequence
 log-likelihood −580,815.3190695668 and the same fitted model, tree with

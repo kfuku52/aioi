@@ -37,7 +37,16 @@ were identical within each pair. All structured solves completed. The
 selected cores had other activity, equivalent to 2.56 → 2.51, 4.26 → 4.79,
 and 2.80 → 2.51 cores across the processes. These comparisons establish the
 shorter solve phase on the two empirical inputs. Whole-analysis wall gains
-vary by case. The paired ordinary-stop benchmark is 135178352.2.
+vary by case.
+
+Both arms of the 502-tip LG+R4 ordinary-stop comparison (135178352.2)
+used 10,829,318 evaluations and 255,735,209 structured solves. The
+joint log-likelihood was −80,258.4464814963 and paired tree RF was zero.
+The solve phase took 602.86 → 574.79 seconds. Whole elapsed was
+2,093.10 → 2,090.47 seconds and peak RSS was 799.73 → 800.43 MiB.
+Other pinned-core activity averaged 3.19 → 3.02 cores. This ordinary
+pair corroborates the phase improvement and shows a 0.13% elapsed
+difference for the complete run.
 
 The GNU dense-oracle and workspace CTests and all 111 macOS
 Release/reference tests passed. Captures, runtimes, commands, hashes and

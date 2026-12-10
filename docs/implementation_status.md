@@ -10,6 +10,8 @@ LG+R4, the same work took 633.19 → 383.25 seconds with identical
 results and lower competing core activity in the candidate. The
 CPU-limit guard, 111 Release/reference tests, focused GNU checks and
 560 standing inferences passed.
+The paired 768-column Simulation B LG+R4 checkpoint reached 1.1 million
+evaluations at 896.62 → 549.77 seconds with exact likelihoods and RF 118.
 [Fixed-work measurements and limits](validation/free-rate-category-trials-20261211.md)
 
 ## December 11 — Independent dense check of near-critical DTL witnesses
@@ -39,6 +41,9 @@ across two processors were bit-identical and saved 6–22% per solve. The
 two empirical 160,000-evaluation DTLX pairs had shorter solver phases and
 identical scientific results and work. Three matched fixed-work pairs,
 the GNU focused checks and 111 macOS reference tests passed.
+The 502-copy LG+R4 ordinary-stop pair matched after 10,829,318 evaluations.
+It used 4.66% less time in the structured solve phase and 0.13% less
+whole elapsed time.
 [Numerical and whole-process evidence](validation/medium-tree-transfer-residual-20261211.md)
 
 ## December 11 — Parallel trials on serial FreeRate workspaces
