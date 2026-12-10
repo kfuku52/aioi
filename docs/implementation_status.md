@@ -6,9 +6,11 @@ concurrent initial stencil trials still require enough workers for
 both groups. At four cores on 10,000-copy Simulation B, initial
 GTR+R4 and LG+R4 model fitting took 246.49 → 81.24 and
 325.04 → 81.18 seconds. The 1.1-million-evaluation likelihoods,
-branch-labelled trees, fitted models and RF matched. The CPU-limit
-and eight-core controls, 111 Mac Release/reference CTests, focused
-GNU checks and the standing five-method comparison passed.
+branch-labelled trees, fitted models and RF matched. Two-core
+GTR+R4 Simulation B and LG+R4 Kew runs and both three-core controls
+also matched exactly. The CPU-limit and eight-core controls,
+111 Mac Release/reference CTests, 78 GNU CTests and the standing
+five-method comparisons on both platforms passed.
 [Measurements and conditions](validation/free-rate-small-allocations-20261211.md)
 
 ## December 11 — Compact copy counts for medium transfer trees
