@@ -1,3 +1,15 @@
+## December 11 — Positive-eta local SPR on medium gene trees
+
+The ordered DTLX radius-four SPR batch now serves eligible 500–999-copy
+FreeRate trees. The first five matched 160,000-evaluation Shirokane cases
+reproduced their likelihoods, model, tree, RF and ordered trace. At eight
+cores the two-sequence/six-reconciliation split shortened elapsed time
+by 1.6–22.7%. macOS Release passed 111 reference-enabled tests. The
+standing comparison verified 560 successful outcomes with unchanged
+scientific outputs and 1,120 independent RF checks. The empirical
+auto-eta comparisons use a separate ordinary-stop protocol.
+[Validation](validation/medium-positive-local-spr-20261211.md)
+
 ## December 10 — aioi 0.1.56-dev delivery
 
 The tested source is `a686e341` and pre-push GitHub main is

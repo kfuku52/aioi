@@ -1,3 +1,23 @@
+## December 11 — Medium positive-eta radius-four SPR
+
+The 112-input standing JC suite uses one worker, a 60-second per-process
+ceiling and 500,000 counted evaluations for aioi. All 336 aioi runs were
+fresh. The 224 GeneRax runs reused exact-key, inventory-verified timings
+from December 10, 19:38–19:41 JST. All 560 outcomes succeeded and
+matched the published 0.1.56-dev trees, objectives and accuracy metrics.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.1788 | 11.25 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0981 | 0.1858 | 11.29 |
+| aioi DL | 0.1.56-dev candidate | 112 / 112 | 0 | 0.1336 | 0.2365 | 7.05 |
+| aioi DTL | 0.1.56-dev candidate | 112 / 112 | 0 | 0.1046 | 0.2217 | 7.19 |
+| aioi DTLX | 0.1.56-dev candidate | 112 / 112 | 0 | 0.0866 | 0.5531 | 8.83 |
+
+Partial, failed, timeout and missing counts are zero for all five methods.
+The multithreaded FreeRate experiment uses a separate protocol.
+[Validation](validation/medium-positive-local-spr-20261211.md)
+
 ## aioi 0.1.56-dev delivery
 
 The standing JC DNA suite used 112 inputs from 20 independent families,

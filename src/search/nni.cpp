@@ -1222,9 +1222,12 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 std::all_of(current.nodes.begin(),current.nodes.end(),[](const auto& node) {
                     return node.leaf() || node.children.size()==2;
                 });
-            const bool small_positive_local=radius==4 && small_spr_batch && model.eta>0;
+            const bool positive_local=!filter && radius==4 && model.eta>0 &&
+                (small_spr_batch || (local_spr_scoring && batch_sequence &&
+                 options.max_evaluations-result.evaluations>=small_spr_minimum &&
+                 has_placements(small_spr_minimum)));
             const bool parallel_dtlx=!filter && model.eta>0 && taxa<1000 &&
-                (small_positive_local || (!radius && size && (batch_sequence || medium_positive_spr))) &&
+                (positive_local || (!radius && size && (batch_sequence || medium_positive_spr))) &&
                 options.spr_adaptive_fitting && !options.mad_rooting &&
                 options.spr_scoring_workers>=8 && options.inside_cache.bytes==InsideCacheLimits{}.bytes &&
                 options.inside_cache.entries==InsideCacheLimits{}.entries;
@@ -1232,7 +1235,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             const unsigned sequence_lanes=available/4;
             if(parallel_dtlx) {
                 if(const auto* dtl=dynamic_cast<const UndatedDtl*>(model.reconciliation);
-                   dtl && (dtl->extinction().size()<63 || medium_positive_spr || small_positive_local))
+                   dtl && (dtl->extinction().size()<63 || medium_positive_spr || positive_local))
                     parallel=detail::SprDtlScores::make(candidates,*dtl,available-sequence_lanes,options.inside_cache,model.eta);
             }
             if(batch_sequence || parallel)
