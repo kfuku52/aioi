@@ -118,6 +118,14 @@ collector reused 224 GeneRax records by exact key, audited all output
 inventories and recomputed 1,120 RF values. Scientific results matched
 for all 560 rows. [Standing five-method comparison](../five_method_comparison.md)
 
+The original native build-tree test job 135199170 loaded Shirokane's
+system `libstdc++`, which lacks the GCC 13 C++ symbols. Package job
+135200808 set the GCC runtime library path for the build-tree tests and
+passed all 78 GNU CTests. Its installed executables and BEAGLE plugins
+were checked with the portable loader configuration. Standing job
+135202322 matched every scientific endpoint and all 336 fitted native
+models, with 1,120 audited output inventories across both arms.
+
 Commands, input and binary hashes, physical CPU masks, load readings,
 and sealed output archives are in
 `/opt/benchmark/user/local-benchmarks/aioi-20261211-cycle.ubvP0UuG`.

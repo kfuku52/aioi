@@ -38,6 +38,29 @@ verified 560 output inventories and 1,120 independent RF values.
 Partial, failed, timeout and missing counts are zero for every method.
 [Eight-core ordinary-stop comparison](validation/paired-recipient-downward-20261211.md)
 
+## December 11 — Concurrent FreeRate category groups on native GNU
+
+Shirokane job 135202322 compared installed GCC 13.2 builds on one
+physical EPYC 9654 core. The baseline ran all 560 fits from 05:55 to
+06:01 JST. The candidate ran 336 fresh aioi fits from 06:01 to 06:06
+and reused 224 exact-key GeneRax records from the same job. The wall
+ceiling was 60 seconds and aioi had a 500,000-evaluation ceiling.
+Both inventories and all 2,240 independent RF values were verified.
+The native report comparison matched the fitted models, scores,
+stopping reasons, trees and reconciliation state hashes for all 336
+aioi fits.
+
+| Method | Version | Success / planned per arm | Candidate reused | Normalized unrooted RF | Family-mean wall s, baseline → candidate | Family-mean peak RSS MiB, baseline → candidate |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.2353 → 0.2353 | 13.91 → 13.91 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0939 | 0.2411 → 0.2411 | 13.96 → 13.96 |
+| aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 0.4928 → 0.4867 | 9.99 → 10.00 |
+| aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 0.4692 → 0.4658 | 10.11 → 10.11 |
+| aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 1.2672 → 1.2636 | 11.29 → 11.31 |
+
+Partial, failed, timeout and missing counts are zero in both arms.
+[Eight-core FreeRate measurements](validation/free-rate-category-trials-20261211.md)
+
 ## December 11 — Concurrent FreeRate category-group build
 
 The actual Mac candidate ran 336 fresh aioi fits from 05:19 to 05:21
