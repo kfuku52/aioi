@@ -3991,10 +3991,25 @@ struct SequenceLikelihood::FixedModelFit::TrialLanes {
 
 SequenceLikelihood::FixedModelFit::~FixedModelFit() = default;
 
+bool SequenceLikelihood::FixedModelFit::use_parallel_serial_trials() const {
+    const auto& kernel=*owner_.impl_;
+    if(use_classes_ || beagle_matrix_fit_ || try_beagle_bands_ || kernel.shared_root ||
+       kernel.beagle_subtree_scales || kernel.block_patterns || tree_.unrooted ||
+       kernel.fit_threads_requested<4 || model_.asrv!="free-rate" || model_.categories!=4 ||
+       model_.invariant || (model_.base!="GTR" && model_.base!="LG")) return false;
+    // A serial trial visits the node, pattern and state rows. Small fits
+    // seldom repay a second workspace and a worker handoff.
+    constexpr std::size_t minimum_work=1'000'000;
+    const auto rows=tree_.nodes.size()*kernel.substitution.states;
+    return rows && kernel.patterns.weights.size()>=(minimum_work-1)/rows+1;
+}
+
 std::size_t SequenceLikelihood::FixedModelFit::trial_width(unsigned requested) {
     const auto& kernel=*owner_.impl_;
-    if(trial_lanes_refused_ || (!beagle_bands_ && !workspace_) || kernel.fit_threads_requested<16) return 0;
-    const auto lane_width=beagle_bands_ ? kernel.model_fit_workers : workspace_->workers;
+    const bool serial_trials=use_parallel_serial_trials();
+    if(trial_lanes_refused_ || (!serial_trials &&
+       ((!beagle_bands_ && !workspace_) || kernel.fit_threads_requested<16))) return 0;
+    const auto lane_width=beagle_bands_ ? kernel.model_fit_workers : workspace_ ? workspace_->workers : 1;
     const auto width=std::min(requested,kernel.fit_threads_requested/lane_width);
     if(width<2) return 0;
     if(!trial_lanes_) try {
@@ -4011,7 +4026,7 @@ std::size_t SequenceLikelihood::FixedModelFit::trial_width(unsigned requested) {
                 state.model_fit_supports_eight=kernel.model_fit_supports_eight;
                 replica.fit=std::make_unique<FixedModelFit>(*replica.sequence,tree_,model_);
                 replica.fit->try_beagle_bands_=false;
-                replica.fit->use_classes_=true;
+                replica.fit->use_classes_=use_classes_;
                 replica.fit->four_category_dtlx_model_fit_=four_category_dtlx_model_fit_;
                 state.adaptive_model_fit_classes=kernel.adaptive_model_fit_classes;
             }
@@ -4055,7 +4070,7 @@ bool SequenceLikelihood::FixedModelFit::evaluate_trials(std::span<Substitution> 
         trial_lanes_refused_=true;
         return false;
     }
-    unsigned workers=beagle_bands_ ? beagle_bands_->workers_used() : workspace_->workers;
+    unsigned workers=beagle_bands_ ? beagle_bands_->workers_used() : workspace_ ? workspace_->workers : 1;
     for(std::size_t lane=1;lane<width;++lane) {
         const auto& replica=trial_lanes_->replicas[lane-1];
         workers+=replica.bands ? replica.bands->workers_used() : replica.sequence->model_fit_workers_used();

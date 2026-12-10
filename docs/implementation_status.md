@@ -1,3 +1,23 @@
+## December 10 — FreeRate inference on empirical orthogroups
+
+DNA inference can initialize conflicting zero-length components before
+the first likelihood evaluation when it is estimating branch lengths.
+All ten registered Triphyophyllum starts reproduce the explicitly repaired
+reference. Four starts require initialization. The two-worker FreeRate
+fit evaluates finite-difference trials with separate sequence workspaces
+and retains their original reduction and acceptance order. The
+work-based check applies to otherwise serial fits and retains the
+serial path for explicit CPU or memory limits.
+
+The Release and reference build passed 111 tests. The three focused
+ASan/UBSan tests and the ThreadSanitizer model and branch test passed.
+All 560 outcomes in the standing comparison completed successfully
+with unchanged scientific fields. There were 336 new aioi runs and
+224 exact-key GeneRax timing reuses. The SPR frontier prototype reduced
+dependency checks. Its wall-time reductions varied by workload and host,
+so it remains outside the product build.
+[Orthogroup validation and timing](validation/empirical-og-freerate-20261210.md)
+
 ## December 10 — aioi 0.1.55-dev delivery
 
 The tested source is `33c755d1` with `23e8f7db` as

@@ -37,6 +37,46 @@ namespace aioi {
 namespace {
 std::string number(double x) {if(!std::isfinite(x)) return "null";std::ostringstream out;out<<std::setprecision(17)<<x;return out.str();}
 std::string array(const std::vector<double>& a) {std::string out="[";for(std::size_t i=0;i<a.size();++i) {if(i) out+=",";out+=number(a[i]);}return out+"]";}
+
+std::size_t repair_conflicting_zero_branches(Tree& tree, const Alignment& alignment,
+                                             const std::vector<NodeId>& order) {
+    // A zero-length transition is the identity. At every site, all leaves in
+    // a component of zero-length edges must admit at least one common state.
+    using Masks = std::vector<std::uint64_t>;
+    std::vector<NodeId> component(tree.nodes.size());
+    std::vector<std::vector<const Masks*>> leaves(tree.nodes.size());
+    for (auto it=order.rbegin(); it!=order.rend(); ++it) {
+        const auto id=*it;
+        const auto& node=tree.nodes[id];
+        component[id]=node.parent && node.length==0.0 ? component[*node.parent] : id;
+        if (node.leaf()) leaves[component[id]].push_back(&alignment.masks.at(node.label));
+    }
+    std::vector<bool> conflicting(tree.nodes.size());
+    for (NodeId id=0; id<leaves.size(); ++id) {
+        const auto& group=leaves[id];
+        if (group.size()<2) continue;
+        for (std::size_t site=0; site<alignment.sites; ++site) {
+            auto states=(*group.front())[site];
+            for (std::size_t leaf=1; leaf<group.size() && states; ++leaf)
+                states&=(*group[leaf])[site];
+            if (!states) {
+                conflicting[id]=true;
+                break;
+            }
+        }
+    }
+    constexpr double initial_positive_length=1e-5;
+    std::size_t repaired=0;
+    for (auto id:order) {
+        auto& node=tree.nodes[id];
+        if (node.parent && node.length==0.0 && conflicting[component[id]]) {
+            node.length=initial_positive_length;
+            ++repaired;
+        }
+    }
+    return repaired;
+}
+
 struct RootSupportReport {
     struct Row {
         std::pair<NodeId, NodeId> edge;
@@ -450,10 +490,20 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
         }
     } else if(options.dtl_parameters) invalid("DTL parameters supplied with reconciliation none");
     Tree tree=report.gene_tree;std::size_t initialized=0;
-    for(auto id:postorder(tree)) if(id!=tree.root&&!tree.nodes[id].length) {
-        if(!infer) invalid("evaluate requires explicit substitution length on every non-root gene branch");
-        tree.nodes[id].length=.1;++initialized;
+    const auto initial_order=postorder(tree);
+    bool has_zero_branch=false;
+    for(auto id:initial_order) {
+        if(id==tree.root) continue;
+        auto& length=tree.nodes[id].length;
+        if(!length) {
+            if(!infer) invalid("evaluate requires explicit substitution length on every non-root gene branch");
+            length=.1;++initialized;
+        }
+        has_zero_branch=has_zero_branch || length==0.0;
     }
+    std::size_t repaired_zero_branches=0;
+    if(infer && options.search.optimize_branches && report.alignment.datatype==Datatype::dna && has_zero_branch)
+        repaired_zero_branches=repair_conflicting_zero_branches(tree,report.alignment,initial_order);
     if(supplied("--sequence-seed")&&!ml) unsupported("sequence-seed applies to ML inference only");
     const Tree initial_tree=tree;const auto initial_rates=parameters;const double initial_eta=eta;
     std::unique_ptr<ProgressSession> progress;
@@ -1079,6 +1129,9 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
     out.str({});
     out<<",\"local_msc\":"<<local_diagnostics<<",\"msc_eta\":"<<eta_diagnostics<<",\"local_msc_profile_seconds\":"<<local_profile_seconds<<",\"warnings\":[\"Bounded local ML/branch optimization and heuristic NNI/SPR/root search; a global optimum is not certified.\",\"Undated DL/DLX/DTL/DTLX representative traceback is opt-in; histories marginalize nonobserved sides and are not posterior support. Checkpoint/resume and the full inference output contract remain pending.\",\"Candidate refinement uses joint/sequence/reconciliation/exploratory shortlists. Conditional parameter slices hold other values fixed and are not confidence intervals.\"";
     if(eta_guided) out<<","<<json_string("Local MSC eta anchor is a single-edge surrogate, not an exact X1 projection or ILS rate. Regularization is an explicit data-dependent empirical penalty, not a posterior or independent likelihood.");
+    if(repaired_zero_branches)
+        out<<","<<json_string("Initialized "+std::to_string(repaired_zero_branches)+
+                              " zero-length gene branches to 1e-5 because their connected tips had incompatible DNA states.");
     for(const auto& warning:report.warnings) if(warning.find("M0")==std::string::npos) out<<","<<json_string(warning);
     out<<"],\"substitution_Q\":"<<array(substitution.q)<<",\"outputs\":{\"gene_tree_newick\":"<<json_string(canonical_newick(result.tree))<<",\"latent_tree\":"<<latent<<",\"representative_reconciliation\":"<<representative<<",\"reconciliation_document\":"<<document;
     if (!event_support.null()) out<<",\"observable_event_support\":"<<event_support.dump();

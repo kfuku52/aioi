@@ -1,5 +1,6 @@
 #include "aioi/search.hpp"
 #include "aioi/error.hpp"
+#include "aioi/parameters.hpp"
 #include "aioi/timing.hpp"
 #include <algorithm>
 #include <bit>
@@ -30,6 +31,46 @@ std::vector<double> legacy_transition(const aioi::Substitution& s,double length)
     return result;
 }
 std::string shape(unsigned a,unsigned b,bool ladder) {if(b-a==1) return "g"+std::to_string(a);const auto m=ladder?b-1:(a+b)/2;return "("+shape(a,m,ladder)+","+shape(m,b,ladder)+")";}
+
+void check_ordered_parallel_model_trials(bool protein) {
+    auto tree=aioi::parse_newick(shape(0,160,false)+";",false);
+    aioi::Alignment data;
+    data.datatype=protein?aioi::Datatype::aa:aioi::Datatype::dna;
+    data.sites=data.columns=protein?180:900;
+    std::mt19937_64 random(91);
+    for(const auto& label:tree.leaf_labels()) {
+        auto& row=data.masks[label];
+        for(std::size_t site=0;site<data.sites;++site)
+            row.push_back(std::uint64_t{1}<<(random()%(protein?20:4)));
+    }
+    aioi::ValidationReport report;
+    report.alignment=data;
+    report.model=aioi::parse_model(protein?"LG+R4":"GTR+R4",data.datatype);
+    report.reconciliation="none";
+    const auto starting=aioi::make_substitution(report.model,data.datatype);
+    aioi::SequenceLikelihood serial(data,starting,true,true),parallel(data,starting,true,true);
+    parallel.set_model_fit_workers(8);
+    auto run=[&](aioi::SequenceLikelihood& sequence,aioi::SubstitutionParameters& parameters) {
+        aioi::SearchModel search{sequence};
+        aioi::DtlParameters rates;
+        std::unique_ptr<aioi::ReconciliationBackend> no_reconciliation;
+        aioi::ParameterEstimator fitter(report,{},"uniform",true,false,parameters,rates,no_reconciliation,search);
+        auto score=aioi::score_tree(tree,sequence,nullptr,0);
+        std::size_t evaluations=0;
+        fitter.fit_sequence(tree,score,evaluations,23);
+        expect(evaluations==23,"Model fitting must preserve the odd evaluation limit");
+        return score.sequence;
+    };
+    aioi::SubstitutionParameters a,b;
+    const auto reference=run(serial,a);
+    const auto actual=run(parallel,b);
+    expect(serial.model_fit_workers_used()==1 && parallel.model_fit_workers_used()==2,
+           "Expensive serial FreeRate fit did not admit two ordered trial workspaces");
+    expect(reference==actual && bits(a.frequencies,b.frequencies) &&
+           bits(a.exchangeabilities,b.exchangeabilities) && bits(a.free_rate_rates,b.free_rate_rates) &&
+           bits(a.free_rate_weights,b.free_rate_weights),"Parallel model trials changed the serial fit");
+}
+
 void check_medium_branch_sweep() {
     auto tree=aioi::parse_newick(shape(0,500,false)+";",false);
     for(auto id:aioi::postorder(tree)) if(id!=tree.root) tree.nodes[id].length=.07;
@@ -118,6 +159,8 @@ void check_parallel_branch_sweep() {
 
 }
 int main() {try {
+    check_ordered_parallel_model_trials(false);
+    check_ordered_parallel_model_trials(true);
     check_medium_branch_sweep();
     check_parallel_branch_sweep();
     aioi::TimingSession session(true);aioi::TimingScope all(aioi::TimingPhase::run);

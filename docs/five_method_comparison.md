@@ -1,3 +1,27 @@
+## December 10 — Empirical orthogroup inference changes
+
+The final candidate executable was measured on the standing JC DNA
+suite of 112 inputs and 20 independent families. Each run used one
+worker, a common 60-second wall ceiling and the registered search
+configuration. Aioi had a ceiling of 500,000 counted evaluations.
+The runner verified exact execution keys and output inventories for
+224 GeneRax runs measured on the same host on December 10, 22:08–22:11
+JST. The 336 aioi timings were measured afresh. All planned runs
+completed successfully. The trees, objectives, fitted eta and reported
+accuracy match the published 0.1.55-dev result on every row.
+
+| Method | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.1755 | 11.24 |
+| GeneRax DTL 2.1.3 | 112 / 112 | 112 | 0.0981 | 0.1817 | 11.29 |
+| aioi DL 0.1.55-dev candidate | 112 / 112 | 0 | 0.1336 | 0.2457 | 7.07 |
+| aioi DTL 0.1.55-dev candidate | 112 / 112 | 0 | 0.1046 | 0.2303 | 7.33 |
+| aioi DTLX 0.1.55-dev candidate | 112 / 112 | 0 | 0.0866 | 0.5752 | 9.08 |
+
+Partial, timeout, failure and missing counts are zero for every method.
+The empirical FreeRate tests use a separate eight-core fixed-work
+protocol. [Validation and benchmark details](validation/empirical-og-freerate-20261210.md)
+
 ## aioi 0.1.55-dev delivery
 
 The release binary completed 560 fresh runs on 112 inputs from 20
