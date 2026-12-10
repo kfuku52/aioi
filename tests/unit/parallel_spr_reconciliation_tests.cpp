@@ -118,18 +118,20 @@ void check_medium_cache() {
         mapping["g"+std::to_string(i)]="g"+std::to_string((7*i)%species_count);
     UndatedDtl dtl(species,quality,mapping,{.19,.11,.23});
     require(!dtl.root_eta_worker(),"Medium SPR workers changed the small root-seed gate");
-    SprCandidates cursor(genes,0);
-    auto parallel=detail::SprDtlScores::make(cursor,dtl,2,{},.2);
-    require(bool(parallel),"Eligible medium DTLX model did not start a parallel scan");
     constexpr std::size_t placements=1100;
-    for(std::size_t i=0;i<placements;++i) {
-        require(cursor.next(),"Missing medium SPR placement");
-        const auto score=parallel->next(cursor.move(),placements-i);
-        const auto expected=dtl.evaluate(cursor.view(),.2);
-        require(score && same_log_value(score->log_likelihood,expected.log_likelihood) &&
-                same_log_value(score->log_unconditional,expected.log_unconditional) &&
-                score->log_ascertainment_correction==expected.log_ascertainment_correction,
-                "Medium parallel SPR score differs from ordinary DTLX");
+    for(const std::size_t radius:{0,4}) {
+        SprCandidates cursor(genes,radius);
+        auto parallel=detail::SprDtlScores::make(cursor,dtl,2,{},.2);
+        require(bool(parallel),"Eligible medium DTLX model did not start a parallel scan");
+        for(std::size_t i=0;i<placements;++i) {
+            require(cursor.next(),"Missing medium SPR placement");
+            const auto score=parallel->next(cursor.move(),placements-i);
+            const auto expected=dtl.evaluate(cursor.view(),.2);
+            require(score && same_log_value(score->log_likelihood,expected.log_likelihood) &&
+                    same_log_value(score->log_unconditional,expected.log_unconditional) &&
+                    score->log_ascertainment_correction==expected.log_ascertainment_correction,
+                    "Medium parallel SPR score differs from ordinary DTLX");
+        }
     }
 }
 

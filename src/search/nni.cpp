@@ -1138,7 +1138,8 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         bool recheck_small_spr_ranks=false;
         constexpr std::size_t small_spr_minimum=2048;
         auto small_spr_has_work=[&](std::size_t radius, auto&& has_placements) {
-            return small_spr && full_pattern_r4_spr && model.eta==0 && radius<=4 &&
+            const bool supported_radius=model.eta==0 ? radius<=4 : radius==4;
+            return small_spr && full_pattern_r4_spr && supported_radius &&
                 options.max_evaluations-result.evaluations>=small_spr_minimum &&
                 has_placements(small_spr_minimum);
         };
@@ -1165,13 +1166,15 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 std::all_of(current.nodes.begin(),current.nodes.end(),[](const auto& node) {
                     return node.leaf() || node.children.size()==2;
                 });
-            const bool parallel_dtlx=!radius && size && !filter && model.eta>0 && taxa<1000 &&
-                (batch_sequence || medium_positive_spr) && options.spr_adaptive_fitting && !options.mad_rooting &&
+            const bool small_positive_local=radius==4 && small_spr_batch && model.eta>0;
+            const bool parallel_dtlx=!filter && model.eta>0 && taxa<1000 &&
+                (small_positive_local || (!radius && size && (batch_sequence || medium_positive_spr))) &&
+                options.spr_adaptive_fitting && !options.mad_rooting &&
                 options.spr_scoring_workers>=8 && options.inside_cache.bytes==InsideCacheLimits{}.bytes &&
                 options.inside_cache.entries==InsideCacheLimits{}.entries;
             if(parallel_dtlx) {
                 if(const auto* dtl=dynamic_cast<const UndatedDtl*>(model.reconciliation);
-                   dtl && (dtl->extinction().size()<63 || medium_positive_spr))
+                   dtl && (dtl->extinction().size()<63 || medium_positive_spr || small_positive_local))
                     parallel=detail::SprDtlScores::make(candidates,*dtl,6,options.inside_cache,model.eta);
             }
             if(batch_sequence || parallel)
