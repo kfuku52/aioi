@@ -32,8 +32,13 @@ trace and unrooted RF 18 to truth. Wall was 823.40 → 789.92 seconds,
 process CPU was 3035.98 → 2804.58 seconds and the recipient phase was
 1033.39 → 731.65 aggregate seconds. Peak RSS was 499.49 → 499.57 MiB
 and other pinned-core activity was 1.77 → 1.59. This pair ran candidate
-first. The matched LG+R4 fitted-η pair (135202424) was still running
-when this DNA result was recorded.
+first. The matched LG+R4 fitted-η pair (135202424) ran baseline first
+and stopped normally after 4,317,117 evaluations per arm. Both arms
+returned objective −77,830.2756472904 and RF 18, with the same model,
+branch-labelled tree and trace. Wall was 1147.95 → 1078.29 seconds,
+CPU was 4166.91 → 3803.48 seconds and the recipient phase was
+1361.83 → 978.70 aggregate seconds. Peak RSS was 602.67 → 604.74 MiB
+and other pinned-core activity was 2.13 → 2.20.
 
 The integrated path passed the GNU paired-recipient and tree-transfer
 tests, both focused sanitizer tests, and 111 macOS Release/reference

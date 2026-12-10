@@ -18,8 +18,9 @@ eight-core elapsed times were 413.89 → 373.30 seconds for GTR+R4 and
 580.98 → 564.13 seconds for LG+R4. The recipient phases used 29% and
 25% less aggregate time. The paired numerical oracle, native and
 sanitizer checks, 111 Release/reference CTests and standing comparison
-passed. A second GTR+R4 simulation pair fitted η and returned identical
-normal endpoints at 823.40 → 789.92 seconds with RF 18.
+passed. With η fitted, the GTR+R4 and LG+R4 simulation pairs also
+returned identical normal endpoints with RF 18. Their wall times were
+823.40 → 789.92 and 1147.95 → 1078.29 seconds, respectively.
 [Measurements and limits](validation/paired-recipient-downward-20261211.md)
 
 ## December 11 — Concurrent category groups on large FreeRate fits
