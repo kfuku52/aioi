@@ -3,6 +3,7 @@
 #include <cmath>
 #include <iostream>
 #include <random>
+#include <span>
 #include <stdexcept>
 
 namespace {
@@ -10,6 +11,38 @@ void expect(bool pass,const char* message) {if(!pass) throw std::runtime_error(m
 void close(double a,double b) {expect(a==b||(std::isfinite(a)&&std::isfinite(b)&&std::abs(a-b)<1e-9),"Reused reconciliation differs from independent dense rebuild");}
 aioi::QualityResult quality(const aioi::Tree& s,double rho) {
     aioi::QualityResult q;for(const auto& label:s.leaf_labels()) q.species[label].detection=rho;return q;
+}
+std::string balanced(std::span<const std::string> labels) {
+    if(labels.size()==1) return labels.front();
+    const auto split=labels.size()/2;
+    return "("+balanced(labels.first(split))+","+balanced(labels.subspan(split))+")";
+}
+void check_medium_copy_counts() {
+    std::vector<std::string> species,genes;
+    std::map<std::string,std::string> mapping;
+    for(unsigned i=0;i<32;++i) species.push_back("s"+std::to_string(i));
+    for(unsigned i=0;i<29;++i) {
+        genes.push_back("g"+std::to_string(i));
+        mapping.emplace(genes.back(),species[i%20]);
+    }
+    const auto s=aioi::parse_newick(balanced(species)+";",true);
+    const auto g=aioi::parse_newick(balanced(genes)+";",false);
+    const aioi::DtlParameters rates{.1,.04,.2};
+    const auto detection=quality(s,.7);
+    aioi::UndatedDtl cached(s,detection,mapping,rates);
+    aioi::UndatedDtl independent(s,detection,mapping,rates,"uniform",true,false,false);
+    const auto tip=cached.leaf(genes.front());
+    expect(tip.counts.size()==species.size()&&tip.counts==independent.leaf(genes.front()).counts,
+           "Public leaf copy counts must retain the dense species layout");
+    const auto roots=aioi::root_candidates(g);
+    for(double eta:{0.,.2,1.,.2}) {
+        aioi::RootInsideReuse reuse(&cached,g);
+        for(const auto i:{std::size_t{0},roots.size()/2,roots.size()-1}) {
+            const auto& root=roots[i];
+            close(cached.evaluate(root,eta).log_likelihood,independent.evaluate(root,eta).log_likelihood);
+        }
+        close(cached.evaluate(g,eta).log_likelihood,independent.evaluate(g,eta).log_likelihood);
+    }
 }
 }
 int main() {try {
@@ -39,6 +72,7 @@ int main() {try {
         }
     }
     expect(hits>0,"Raw virtual joins were never reused");expect(clears>0,"Cache eviction was not exercised");
+    check_medium_copy_counts();
     const auto single=aioi::parse_newick("A;",true);
     for(double detection:{1.0,std::nextafter(1.0,0.0),.8}) {
         const aioi::DtlParameters no_events{0,0,0};

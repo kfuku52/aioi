@@ -422,7 +422,7 @@ struct UndatedDtl::Impl {
         return true;
     }
     static std::size_t inside_bytes(const Inside& value) {
-        return sizeof(CachedInside)+value.values.size()*sizeof(double)+value.counts.size()*sizeof(unsigned)+64;
+        return sizeof(CachedInside)+value.values.size()*sizeof(double)+value.counts.capacity()*sizeof(unsigned)+64;
     }
     void finish_inside_build() const {
         ++cache_stats.topology_builds;timing_count(TimingCounter::dtl_inside_plan_builds);
@@ -798,7 +798,7 @@ struct UndatedDtl::Impl {
         normalize(sum);
         return sum;
     }
-    double combine_ancestor_counts(Inside& result, const Inside& u, const Inside& v) const {
+    double combine_compact_counts(Inside& result, const Inside& u, const Inside& v) const {
         const auto species_count=leaf_index.size();
         const bool dense_u=u.counts.size()==species_count;
         const bool dense_v=v.counts.size()==species_count;
@@ -855,7 +855,7 @@ struct UndatedDtl::Impl {
     }
     Inside join_ancestors(AncestorRow u,AncestorRow v,NodeId lca) const {
         Inside result;
-        result.log_scale=combine_ancestor_counts(result,u.inside,v.inside);
+        result.log_scale=combine_compact_counts(result,u.inside,v.inside);
         solve_ancestors(result,lca,[&](NodeId id) {
             double source=2*pd[id]*ancestor_value(u,id)*ancestor_value(v,id);
             const auto lc=context->left_child[id],rc=context->right_child[id];
@@ -1780,8 +1780,18 @@ double UndatedDtl::extinction_residual() const {return impl_->residual;}
 double UndatedDtl::finite_process_bound() const {return impl_->finite_bound;}
 LinearSolverStatistics UndatedDtl::linear_solver_statistics() const {auto s=impl_->statistics;s.contraction_bound=impl_->hidden_bound;return s;}
 Inside UndatedDtl::leaf(const std::string& gene) const {
-    const auto& p=*impl_;Inside result;result.counts.assign(p.leaf_index.size(),0);
-    const auto& species=p.mapping.at(gene);result.counts[p.leaf_index.at(species)]=1;
+    return leaf_impl(gene,CopyCountStorage::dense);
+}
+Inside UndatedDtl::leaf_impl(const std::string& gene,CopyCountStorage counts) const {
+    const auto& p=*impl_;
+    Inside result;
+    const auto& species=p.mapping.at(gene);
+    const auto index=p.leaf_index.at(species);
+    if(counts==CopyCountStorage::compact) result.counts={static_cast<unsigned>(index),1};
+    else {
+        result.counts.assign(p.leaf_index.size(),0);
+        result.counts[index]=1;
+    }
     std::vector<double> source(p.n,0);for(std::size_t i=0;i<p.n;++i) if(p.species.nodes[i].leaf()&&p.species.nodes[i].label==species) source[i]=p.ps[i]*p.rho[i];
     result.values=p.solve(std::move(source));normalize(result);return result;
 }
@@ -1789,12 +1799,13 @@ Inside UndatedDtl::join(const Inside& u,const Inside& v) const {
     return join_impl(u,v,false);
 }
 template<bool UseProjections>
-Inside UndatedDtl::join_impl(const Inside& u,const Inside& v,bool skip_recipient_means,
+Inside UndatedDtl::join_impl(const Inside& u,const Inside& v,bool skip_recipient_means,CopyCountStorage counts,
                              std::uint64_t left_token,std::uint64_t right_token,
                              RecipientProjection left,RecipientProjection right) const {
     const auto& p=*impl_;
     Inside result;
-    result.log_scale=p.combine_counts(result,u,v);
+    result.log_scale=counts==CopyCountStorage::compact
+        ? p.combine_compact_counts(result,u,v) : p.combine_counts(result,u,v);
     std::vector<double> source(p.n,0),um_storage,vm_storage;
     auto& um=p.optimized?p.join_means_left:um_storage;auto& vm=p.optimized?p.join_means_right:vm_storage;
     // Only normalized internal operands take the zero-transfer shortcut.
@@ -2422,6 +2433,11 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
     const bool large_inside=lazy && impl_->n>=511 && tree.nodes.size()>=8191;
     const bool release_children=large_inside && eta==0;
     const bool ancestor_joins=large_inside && impl_->triangular;
+    // Medium transfer problems can share the ordered copy-count representation
+    // of ancestor rows. This choice depends only on the backend's species tree
+    // and remains unchanged for the lifetime of its cached rows.
+    const auto count_storage=impl_->optimized && !impl_->triangular && impl_->n>=63 && impl_->n<=511
+        ? CopyCountStorage::compact : CopyCountStorage::dense;
     if(ancestor_joins!=impl_->compact_ancestors) {
         impl_->compact_cache.clear();
         impl_->compact_raw.clear();
@@ -2567,15 +2583,15 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
                     // A same-token hit filled the common parent projection.
                     // A same-token miss keeps the original two fused outputs.
                     if(collision && u->token==v->token) right.held=left.held;
-                    joined=join_impl<true>(u->inside,v->inside,false,0,0,left,right);
+                    joined=join_impl<true>(u->inside,v->inside,false,count_storage,0,0,left,right);
                     table->publish(u_destination,u->token,left,impl_->n);
                     table->publish(v_destination,v->token,right,impl_->n);
-                } else joined=join_impl<true>(u->inside,v->inside,false,0,0,left,right);
+                } else joined=join_impl<true>(u->inside,v->inside,false,count_storage,0,0,left,right);
                 projected|=left_bit|right_bit;
             } else if(species_lca) {
                 joined=impl_->join_ancestors({u->inside,u->support},{v->inside,v->support},*species_lca);
             } else {
-                joined=join_impl(u->inside,v->inside,impl_->triangular,
+                joined=join_impl(u->inside,v->inside,impl_->triangular,count_storage,
                                  use_token_means?u->token:0,use_token_means?v->token:0);
             }
             auto value=std::make_shared<Impl::CachedInside>(Impl::CachedInside{std::move(joined),impl_->next_token++,species_lca.value_or(0)});
@@ -2621,7 +2637,7 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
             if(node.leaf()) {
                 auto row=ancestor_joins
                     ? impl_->ancestor_leaf(shape->species_lca,static_cast<unsigned>(impl_->dependencies[id].species))
-                    : leaf(node.label);
+                    : leaf_impl(node.label,count_storage);
                 f[id]=std::make_shared<Impl::CachedInside>(Impl::CachedInside{
                     std::move(row),impl_->next_token++,shape->species_lca});
             }

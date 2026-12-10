@@ -1,3 +1,15 @@
+## December 11 — Compact copy counts for medium transfer trees
+
+The ordinary scorer stores short copy-multiplicity rows as sparse
+species/count pairs on medium undated transfer trees, preserving the
+ordered likelihood correction. The 253-copy GTR+R4 and LG+R4 prototype
+pairs reached the same normal endpoints, with about 29 MiB less peak
+RSS and wall differences under 2%. The medium-tree regression,
+Release/reference, focused sanitizer and GNU checks and 560 standing
+fits passed. Integrated seven-round comparisons retained the same
+scientific outputs and reduced peak RSS by 33–35 MiB.
+[Measurements and scope](validation/sparse-transfer-copy-counts-20261211.md)
+
 ## December 11 — Shared pattern classes across concurrent model trials
 
 Eligible fixed-tree model trials now share the immutable site classes.

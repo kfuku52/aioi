@@ -157,8 +157,11 @@ private:
         std::vector<double>* output;
         bool held;
     };
+    enum class CopyCountStorage { dense, compact };
+    Inside leaf_impl(const std::string&,CopyCountStorage) const;
     template<bool UseProjections=false>
     Inside join_impl(const Inside&,const Inside&,bool skip_recipient_means,
+                     CopyCountStorage=CopyCountStorage::dense,
                      std::uint64_t left_token=0,std::uint64_t right_token=0,
                      RecipientProjection left={},RecipientProjection right={}) const;
     std::vector<Inside> join_batched(const std::vector<std::pair<const Inside*,const Inside*>>&) const;
