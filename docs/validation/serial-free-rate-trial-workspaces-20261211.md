@@ -30,8 +30,37 @@ benefits depend on the fraction of time spent in the initial fit.
 The shorter same-allocation GTR+R4 check (135175029) stopped at 562,001
 evaluations and reproduced RF 120 with one, two and four model trials.
 Model fitting took 53.36, 31.32 and 20.60 seconds. Peak RSS was 1483.75,
-1486.20 and 1546.09 MiB. The separate Kew 4471 first-round job 135175026
-compares the same variants on the 472-column empirical alignment.
+1486.20 and 1546.09 MiB.
+
+## Empirical and longer alignments
+
+Kew release 4.0 locus 4471 has 10,000 tips and 472 aligned amino-acid
+columns. In the eight-core sequence-only comparison 135175026, both
+builds reached 1,999,999 evaluations. They returned the same fitted
+model, branch-labelled tree and trace, with sequence log-likelihood
+−580650.4284152122 and RF 6 to the submitted tree. Whole time was
+882.17 → 816.95 s and model fitting took 377.93 → 247.19 s. Peak RSS
+was 2824.36 → 2825.96 MiB. The selected cores had other activity
+equivalent to 3.00 → 2.27 cores.
+
+Two further Simulation B inputs preserve the signed 10,000-copy truth,
+1,000-species tree, mapping and perturbed starting topology. Independent
+simulation with seeds 2026121101 and 2026121102 yielded 1,536 distinct
+GTR+R4 DNA columns and 768 distinct LG+R4 protein columns. Site classes
+use the raw rates `[0.025, 0.2, 0.7, 1]` and weights
+`[0.18, 0.24, 0.35, 0.23]`. The data inventory and generator hashes are
+recorded in `long-sim-suite.json` and the sealed archive
+`long-sim-inputs.tar.gz` under the December 11 benchmark directory.
+
+| Long simulation | Job | 1,100,000-evaluation endpoints | Whole process s | Sequence model fit s | Peak RSS MiB | RF to truth |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| GTR+R4, 1,536 patterns | 135179071 | Both, exact match | 435.22 → 249.52 | 318.35 → 135.54 | 2793.14 → 2880.14 | 120 |
+| LG+R4, 768 patterns | 135179073 | Candidate, baseline running | — → 1117.79 | — → 622.89 | — → 5711.20 | 118 candidate |
+
+The DNA pair returned joint log-likelihood −6196280.068449685.
+The long-alignment experiment has a 1,250-second search safety ceiling.
+These are fixed-work checkpoints. The empirical and simulated RF columns
+use different references.
 
 The GNU build passed both focused sequence and parallel-search tests.
 The integrated Apple Clang Release/reference build passed 111 CTests.
