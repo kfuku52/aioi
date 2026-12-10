@@ -5,6 +5,7 @@
 #include <cmath>
 #include <cstdint>
 #include <iostream>
+#include <limits>
 #include <vector>
 #include <stdexcept>
 #include <string>
@@ -63,6 +64,8 @@ void check_log_scaling() {
             if(site==0) value=0;
             if(site==1) value=1;
             if(site==2) value=state%2?0.:-0.;
+            if(site==3) value=state%2 ? 0. : std::ldexp(1.+state/64.,-1030);
+            if(site==4) value=std::ldexp(1.+state/64.,-1023);
             input[category*stride+site*States+state]=value;
         }
     }
@@ -74,9 +77,11 @@ void check_log_scaling() {
             for(int category=0;category<4;++category) for(int state=0;state<States;++state)
                 maximum=std::max(maximum,input[category*stride+site*States+state]);
             if(maximum==0) maximum=1;
-            const double inverse=1./maximum;
+            const bool divide=maximum<=1./std::numeric_limits<double>::max();
+            const double inverse=divide ? 0. : 1./maximum;
             for(int category=0;category<4;++category) for(int state=0;state<States;++state)
-                expected[category*stride+site*States+state]*=inverse;
+                if(auto& value=expected[category*stride+site*States+state]; divide) value/=maximum;
+                else value*=inverse;
             want_scales[site]=std::log(maximum);
             if(cumulative) want_sums[site]+=want_scales[site];
         }
@@ -88,12 +93,45 @@ void check_log_scaling() {
     }
 }
 #endif
+void check_subnormal_root_likelihood() {
+    for(int states:{4,20}) for(int cats:{1,4}) {
+        const long flags=BEAGLE_FLAG_PROCESSOR_CPU|BEAGLE_FLAG_PRECISION_DOUBLE|
+            BEAGLE_FLAG_THREADING_NONE|BEAGLE_FLAG_SCALING_MANUAL|BEAGLE_FLAG_SCALERS_LOG|
+            BEAGLE_FLAG_VECTOR_NONE;
+        BeagleInstanceDetails details{};
+        const int instance=beagleCreateInstance(2,3,0,states,1,1,2,cats,1,nullptr,0,flags,flags,&details);
+        check(instance);
+        std::vector<double> tip(states,0.);
+        tip.front()=std::ldexp(1.,-530);
+        std::vector<double> matrix(cats*states*states,0.),frequency(states,1./states),weights(cats,1./cats);
+        for(int cat=0;cat<cats;++cat) for(int i=0;i<states;++i) matrix[(cat*states+i)*states+i]=1.;
+        check(beagleSetTipPartials(instance,0,tip.data()));
+        check(beagleSetTipPartials(instance,1,tip.data()));
+        check(beagleSetTransitionMatrix(instance,0,matrix.data(),1.));
+        check(beagleSetTransitionMatrix(instance,1,matrix.data(),1.));
+        check(beagleSetStateFrequencies(instance,0,frequency.data()));
+        check(beagleSetCategoryWeights(instance,0,weights.data()));
+        const double pattern_weight=1.;
+        check(beagleSetPatternWeights(instance,&pattern_weight));
+        const BeagleOperation op{2,0,BEAGLE_OP_NONE,0,0,1,1};
+        check(beagleUpdatePartials(instance,&op,1,BEAGLE_OP_NONE));
+        const int root=2,zero=0;
+        double actual=0.;
+        const int result=beagleCalculateRootLogLikelihoods(instance,&root,&zero,&zero,&zero,1,&actual);
+        check(beagleFinalizeInstance(instance));
+        check(result);
+        const double expected=2*std::log(tip.front())+std::log(frequency.front());
+        if(!(std::abs(actual-expected)<1e-12))
+            throw std::runtime_error("BEAGLE root likelihood changed after scaling subnormal partials");
+    }
+}
 int main(int argc,char** argv){
  std::uint64_t checks=0,mismatches=0;bool vector_seen=false;bool require_vector=argc>1&&std::string(argv[1])=="--require-vector";
 #if AIOI_TEST_AVX20_ENABLED && (defined(__x86_64__) || defined(_M_X64)) && (defined(__GNUC__) || defined(__clang__))
  __builtin_cpu_init();require_vector|=__builtin_cpu_supports("avx");
 #endif
  try{
+    check_subnormal_root_likelihood();
 #if AIOI_TEST_AVX20_ENABLED && defined(__x86_64__)
     if(__builtin_cpu_supports("avx")) {check_log_scaling<4>();check_log_scaling<20>();check_dna_avx();}
 #elif defined(__aarch64__) && defined(__ARM_NEON)

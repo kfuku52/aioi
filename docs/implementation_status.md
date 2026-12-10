@@ -1,3 +1,13 @@
+## December 11 — Subnormal BEAGLE partials
+
+Normalize positive subnormal maxima without an overflowing reciprocal
+in the generic, AVX and NEON CPU scalers. The 600-tip Triphyophyllum
+LG+R4/DTLX case reached its 250,000-evaluation ceiling after the prior
+build failed with a BEAGLE root error. The analytic regression, 111
+Release/reference tests, both focused sanitizer and GNU kernel checks,
+and all 560 verified standing runs passed.
+[Numerical and empirical evidence](validation/beagle-subnormal-scaling-20261211.md)
+
 ## December 11 — Ordered dense LU panels
 
 The optimized dense fallback applies pivot updates in 32-column

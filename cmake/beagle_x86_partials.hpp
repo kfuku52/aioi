@@ -4,6 +4,7 @@
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
+#include "beagle_scale_policy.hpp"
 
 namespace aioi_beagle {
 #define AIOI_AVX __attribute__((target("avx")))
@@ -20,11 +21,13 @@ AIOI_AVX inline bool scale_four_categories(double* partials,double* scales,doubl
         const auto maximum=_mm_cvtsd_f64(_mm_max_sd(halves,_mm_unpackhi_pd(halves,halves)));
         double factor=0.;
         if(maximum!=0. && maximum!=1.) {
-            const auto inverse=_mm256_set1_pd(1./maximum);
+            const bool divide=scale_requires_division(maximum);
+            const auto scale=_mm256_set1_pd(divide?maximum:1./maximum);
             for(int cat=0;cat<4;++cat)
                 for(int state=0;state<States;state+=4) {
                     double* row=first+cat*stride+state;
-                    _mm256_storeu_pd(row,_mm256_mul_pd(_mm256_loadu_pd(row),inverse));
+                    const auto values=_mm256_loadu_pd(row);
+                    _mm256_storeu_pd(row,divide?_mm256_div_pd(values,scale):_mm256_mul_pd(values,scale));
                 }
             factor=std::log(maximum);
         }

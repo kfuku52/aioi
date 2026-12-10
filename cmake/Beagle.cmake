@@ -278,6 +278,8 @@ string(REPLACE "gAutoScaleBuffers = (signed short**) malloc(sizeof(signed short*
 set(cpu_source "${aioi_creation_prefix}${aioi_creation_body}${aioi_creation_suffix}")
 
 file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/beagle-overlay/libhmsbeagle/CPU")
+configure_file("${CMAKE_CURRENT_LIST_DIR}/beagle_scale_policy.hpp"
+               "${CMAKE_BINARY_DIR}/beagle-overlay/libhmsbeagle/CPU/beagle_scale_policy.hpp" COPYONLY)
 function(aioi_add_log_scaling source_name class_name states)
     set(body "${${source_name}}")
     string(FIND "${body}" "void ${class_name}<BEAGLE_CPU_GENERIC>::rescalePartials(" start)
@@ -301,7 +303,28 @@ function(aioi_add_log_scaling source_name class_name states)
 #endif
 ${suffix}" PARENT_SCOPE)
 endfunction()
+function(aioi_guard_scaling_reciprocal source_name)
+    set(body "${${source_name}}")
+    set(reciprocal "REALTYPE oneOverMax = REALTYPE(1.0) / max;")
+    set(apply "destP[offset++] *= oneOverMax;")
+    string(FIND "${body}" "${reciprocal}" reciprocal_pos)
+    string(FIND "${body}" "${apply}" apply_pos)
+    if(reciprocal_pos LESS 0 OR apply_pos LESS 0)
+        message(FATAL_ERROR "Audited BEAGLE scaling operations changed")
+    endif()
+    string(REPLACE "${reciprocal}"
+        "const bool divide = aioi_beagle::scale_requires_division(max);
+        const REALTYPE oneOverMax = divide ? REALTYPE(0) : REALTYPE(1) / max;" body "${body}")
+    string(REPLACE "${apply}"
+        "{
+                    destP[offset] = divide ? destP[offset] / max : destP[offset] * oneOverMax;
+                    ++offset;
+                }" body "${body}")
+    string(PREPEND body "#include \"beagle_scale_policy.hpp\"\n")
+    set(${source_name} "${body}" PARENT_SCOPE)
+endfunction()
 aioi_add_log_scaling(cpu_source BeagleCPUImpl 20)
+aioi_guard_scaling_reciprocal(cpu_source)
 string(PREPEND cpu_source "#if defined(AIOI_BEAGLE_X86_PARTIALS)\n#include \"beagle_x86_partials.hpp\"\n#endif\n")
 file(SHA256 "${beagle_src}/CPU/BeagleCPU4StateImpl.hpp" aioi_cpu4_hash)
 if(NOT aioi_cpu4_hash STREQUAL "85f67b8ef6c136d43b78f021e5f11e417a19fc5bb5df38efbcd03d8f5ed074fb")
@@ -309,6 +332,7 @@ if(NOT aioi_cpu4_hash STREQUAL "85f67b8ef6c136d43b78f021e5f11e417a19fc5bb5df38ef
 endif()
 file(READ "${beagle_src}/CPU/BeagleCPU4StateImpl.hpp" cpu4_source)
 aioi_add_log_scaling(cpu4_source BeagleCPU4StateImpl 4)
+aioi_guard_scaling_reciprocal(cpu4_source)
 foreach(method IN ITEMS calcPartialsPartials calcStatesPartials)
     string(FIND "${cpu4_source}" "void BeagleCPU4StateImpl<BEAGLE_CPU_GENERIC>::${method}(" start)
     if(start LESS 0)

@@ -1,5 +1,6 @@
 // Copyright (c) 2026 aioi contributors. MIT license.
 #pragma once
+#include "beagle_scale_policy.hpp"
 #include <arm_neon.h>
 #include <cstddef>
 #include <cmath>
@@ -92,11 +93,14 @@ inline bool scale_four_categories(double* partials, double* scales, double* cumu
         if (maximum == 0) maximum = 1;
         double log_maximum = 0;
         if (maximum != 1) {
-            const auto reciprocal = vdupq_n_f64(1.0 / maximum);
+            const bool divide=scale_requires_division(maximum);
+            const auto scale=vdupq_n_f64(divide?maximum:1./maximum);
             for (int category = 0; category < 4; ++category) {
                 double* row = first + category * stride;
-                for (int state = 0; state < States; state += 2)
-                    vst1q_f64(row + state, vmulq_f64(vld1q_f64(row + state), reciprocal));
+                for (int state = 0; state < States; state += 2) {
+                    const auto values=vld1q_f64(row+state);
+                    vst1q_f64(row+state,divide?vdivq_f64(values,scale):vmulq_f64(values,scale));
+                }
             }
             log_maximum = std::log(maximum);
         }
