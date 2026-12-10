@@ -48,8 +48,22 @@ physical EPYC 9654 cores.
 
 Other pinned-core activity averaged 1.28 → 1.38 and 2.07 → 2.23
 cores. The integrated pairs reduced peak RSS by 34.84 and 32.77 MiB.
-The integrated ordinary-stop pairs 135216011 and 135216012 were
-still running at this checkpoint.
+
+Two further pairs ran to the ordinary stop with fitted η. They
+returned identical likelihoods, fitted models, rooted trees with
+branch lengths, traces, evaluation counts and unrooted RF. Each
+pair used the same eight pinned EPYC 9654 cores and CPU plugin.
+
+| Model | Job | Evaluations | Whole wall s | Process CPU s | Peak RSS MiB | Unrooted RF to truth |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GTR+R4 | 135216011 | 4,115,932 | 960.23 → 900.32 | 3232.70 → 3096.64 | 500.62 → 471.75 | 18 |
+| LG+R4 | 135216012 | 4,317,117 | 1260.55 → 1339.11 | 4051.48 → 4034.82 | 604.36 → 574.53 | 18 |
+
+The DNA pair ran baseline first and the protein pair ran candidate
+first. Other pinned-core activity was 2.40 → 2.32 for DNA and
+2.79 → 3.03 for protein. Both peak RSS reductions were about
+29–30 MiB. Whole wall time fell 6.24% on DNA and rose 6.23% on
+protein in these single integrated pairs.
 
 The integration adds an independent numerical regression with a
 32-species tree, repeated copies, multiple roots, η at zero and

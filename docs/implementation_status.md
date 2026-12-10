@@ -20,7 +20,10 @@ pairs reached the same normal endpoints, with about 29 MiB less peak
 RSS and wall differences under 2%. The medium-tree regression,
 Release/reference, focused sanitizer and GNU checks and 560 standing
 fits passed. Integrated seven-round comparisons retained the same
-scientific outputs and reduced peak RSS by 33–35 MiB.
+scientific outputs and reduced peak RSS by 33–35 MiB. At the
+integrated ordinary stop, the GTR+R4 and LG+R4 pairs retained the
+same scientific outputs and used 29–30 MiB less peak RSS. Whole
+wall time was 960.23 → 900.32 and 1260.55 → 1339.11 seconds.
 [Measurements and scope](validation/sparse-transfer-copy-counts-20261211.md)
 
 ## December 11 — Shared pattern classes across concurrent model trials
