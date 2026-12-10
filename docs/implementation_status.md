@@ -5,7 +5,9 @@ Peak RSS fell by 28–30 MiB in matched 10,000-copy GTR+R4 and LG+R4 pairs.
 Both retained eight model-fit workers and identical fitted models,
 tree lengths, likelihoods, RF and search work. The integrated GNU
 focused checks, 111 macOS Release/reference tests and all 560 standing
-fits passed. [Measurements](validation/free-rate-category-trials-20261211.md)
+fits passed. Integrated repeats reduced peak RSS by 29.82 MiB on
+the 472-column Kew locus and 16.87 MiB on the 768-column Simulation B
+protein alignment. [Measurements](validation/free-rate-category-trials-20261211.md)
 
 ## December 11 — Paired recipient aggregation during the downward traversal
 
@@ -16,7 +18,9 @@ eight-core elapsed times were 413.89 → 373.30 seconds for GTR+R4 and
 580.98 → 564.13 seconds for LG+R4. The recipient phases used 29% and
 25% less aggregate time. The paired numerical oracle, native and
 sanitizer checks, 111 Release/reference CTests and standing comparison
-passed. [Measurements and limits](validation/paired-recipient-downward-20261211.md)
+passed. A second GTR+R4 simulation pair fitted η and returned identical
+normal endpoints at 823.40 → 789.92 seconds with RF 18.
+[Measurements and limits](validation/paired-recipient-downward-20261211.md)
 
 ## December 11 — Concurrent category groups on large FreeRate fits
 

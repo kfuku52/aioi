@@ -109,6 +109,18 @@ on Kew. The consistent result in these two pairs is the 28–30 MiB peak
 memory reduction. The integrated build passed both focused GNU tests,
 111 macOS Release/reference tests and the 560-fit standing audit.
 
+Two further comparisons with the actual integrated executable also
+reached their 1,100,000-evaluation limits with exact scientific
+endpoints. Both used eight physical EPYC 9654 cores.
+
+| Workload | Job | Whole wall s | Process CPU s | Peak RSS MiB | RF |
+| --- | --- | ---: | ---: | ---: | --- |
+| Kew LG+R4 sequence only, 472 columns | 135204501 | 351.99 → 318.78 | 887.37 → 896.58 | 2384.54 → 2354.71 | 0 to start |
+| B LG+R4/DTL, 768 columns | 135204505 | 490.80 → 464.93 | 1551.97 → 1560.75 | 5614.69 → 5597.82 | 118 to truth |
+
+Other pinned-core activity was 1.95 → 2.23 on Kew and 1.47 → 0.85 on
+Simulation B. Peak memory fell by 29.82 and 16.87 MiB, respectively.
+
 ## Verification
 
 The Release/reference build passed 111 CTests on macOS. The GNU package

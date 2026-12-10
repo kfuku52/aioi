@@ -23,8 +23,17 @@ The joint log-likelihoods were −118,513.84082530596 and
 −77,872.41923485193. The recipient phase includes timings from several
 workers. Other activity averaged 1.88 → 1.72 and 2.92 → 3.03 equivalent
 pinned cores. The DNA pair ran baseline first and the LG pair ran
-candidate first. Measurements with fitted η are in jobs 135202419 and
-135202424.
+candidate first.
+
+With η fitted automatically, the 253-copy DNA pair (135202419)
+stopped normally after 4,115,932 evaluations in both arms. It returned
+the same objective −118,486.93821461417, model, branch-labelled tree,
+trace and unrooted RF 18 to truth. Wall was 823.40 → 789.92 seconds,
+process CPU was 3035.98 → 2804.58 seconds and the recipient phase was
+1033.39 → 731.65 aggregate seconds. Peak RSS was 499.49 → 499.57 MiB
+and other pinned-core activity was 1.77 → 1.59. This pair ran candidate
+first. The matched LG+R4 fitted-η pair (135202424) was still running
+when this DNA result was recorded.
 
 The integrated path passed the GNU paired-recipient and tree-transfer
 tests, both focused sanitizer tests, and 111 macOS Release/reference
