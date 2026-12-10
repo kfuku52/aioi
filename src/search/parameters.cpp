@@ -455,9 +455,9 @@ bool ParameterEstimator::fit_sequence(const Tree& tree,JointScore& score,std::si
         DifferenceBatch differences;
         const auto* batch_setting=std::getenv("AIOI_FIT_TRIALS");
         const bool explicit_batch=screen_r4_starts && batch_setting;
-        if((explicit_batch || fixed.use_parallel_trials(screen_r4_starts)) &&
-           !MemoryBudget::current() && !detail::CpuBudget::cpu_limited()) {
-            const unsigned requested=explicit_batch && std::string_view(batch_setting)=="4" ? 4u : 2u;
+        const unsigned requested=explicit_batch ? (std::string_view(batch_setting)=="4" ? 4u : 2u)
+                                                : fixed.default_trial_width(screen_r4_starts);
+        if(requested && !MemoryBudget::current() && !detail::CpuBudget::cpu_limited()) {
             differences=[&,requested](const auto& points,std::size_t first) {
                 std::vector<double> scores;
                 if(detail::CpuBudget::expired() || budget-evaluations<2) return scores;

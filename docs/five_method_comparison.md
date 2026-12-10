@@ -1,3 +1,23 @@
+## December 11 — Four-trial fixed-branch GTR+R4 verification
+
+On the common 112-input JC suite, the new macOS executable completed 336
+fresh aioi executions at one worker. The common wall ceiling was 60
+seconds and aioi had 500,000 counted evaluations. The 224 GeneRax
+records reused exact-key timings from December 10, 19:38–19:41 JST.
+All 560 outcomes had matching scientific outputs and passed the
+inventory and RF audit.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.1788 | 11.25 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0981 | 0.1858 | 11.29 |
+| aioi DL | 0.1.56-dev candidate | 112 / 112 | 0 | 0.1336 | 0.2437 | 7.08 |
+| aioi DTL | 0.1.56-dev candidate | 112 / 112 | 0 | 0.1046 | 0.2283 | 7.26 |
+| aioi DTLX | 0.1.56-dev candidate | 112 / 112 | 0 | 0.0866 | 0.5688 | 9.09 |
+
+Partial, failed, timeout and missing counts are zero for every method.
+[Separate 32-core FreeRate comparison](validation/large-freerate-trial-pairs-20261211.md)
+
 ## December 11 — Paired FreeRate model trials
 
 The common one-worker JC DNA run used 112 inputs from 20 families,

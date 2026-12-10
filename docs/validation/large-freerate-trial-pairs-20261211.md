@@ -3,7 +3,9 @@
 Initial GTR+R4 fits on eligible trees with at least 8,192 copies and
 16 requested workers use two independent finite-difference trials.
 LG+R4 uses the same policy on the large native shared-root branch
-workspace. Each trial keeps its own mutable likelihood state. Fit
+workspace. The GTR fixed-branch BEAGLE band route can use four
+trials when at least 32 workers are requested. Each trial keeps its own
+mutable likelihood state. Fit
 replicas share unchanged site observations. The existing admission
 checks reserve enough workers for each lane, preserve coordinate
 order and continue to honor evaluation, CPU and memory limits.
@@ -34,6 +36,39 @@ The first large-task submissions hit the scheduler's non-array
 `SGE_TASK_ID=undefined` before launching aioi. Their logs are
 preserved. The replacement runner accepts non-array jobs and
 retains their zero task ID in the receipts.
+
+The first Kew submission selected DTL and timed out on the reference
+arm (135142978.0). Its receipt was preserved and the extra arm was
+cancelled. Job 135145323 uses the registered sequence-only comparison.
+
+## 32-core fixed-branch GTR+R4
+
+Job 135142099.0 used signed Simulation A and 800,000 evaluations on
+one 32-core Shirokane allocation. All four arms matched the complete
+scientific output at RF 82. The shared-observation four-trial version
+reduced wall time by 16.2% from the two-trial version in this order.
+Peak RSS rose from 3,084 to 5,639 MiB. The two-trial version remains
+the policy for branch-on fits and the eligible LG+R4 workspace.
+
+| Arm | Wall s | Fit workers used | Peak RSS MiB |
+| --- | ---: | ---: | ---: |
+| Published baseline | 233.52 | 4 | 2,904 |
+| Published baseline, experimental four trials | 156.17 | 16 | 5,819 |
+| Shared observations, four trials | 149.59 | 16 | 5,639 |
+| Shared observations, two trials | 178.50 | 8 | 3,084 |
+
+The focused Linux build of the narrowed default passed branch and
+parallel SPR tests (135147810). The reverse-order default check is
+registered as 135147811.
+
+## Integrated default check
+
+The Shirokane GCC build of the integrated default passed both targeted
+native tests. In job 135145122.0, the actual default LG+R4 build
+reproduced the branch-on 479,001-evaluation endpoint with 150
+dispatched fit batches. Wall time was 284.11 → 191.01 seconds
+and peak RSS was 1707 → 1706 MiB.
+The focused macOS ThreadSanitizer branch and model-trial test passed.
 
 ## Standing five-method check
 

@@ -27,12 +27,13 @@ trace, and charged evaluations exactly.
 | OG0000038 | 524 | GTR+R4 | 54.01 | 46.64 | 43.56 | 13.6% | 583 → 612 |
 | OG0000038 | 524 | LG+R4 | 116.77 | 105.94 | 106.56 | 9.3% | 904 → 932 |
 | OG0000035 | 600 | GTR+R4 | 90.44 | 88.98 | 86.58 | 1.6% | 391 → 412 |
+| OG0000035 | 600 | LG+R4 | 399.00 | 393.59 | 390.21 | 1.4% | 803 → 820 |
 
 The first array (135142098) used invalid fixed-eta syntax and produced
 18 argument failures. The replacement array uses `--x-rate fixed:0.2`.
-The OG0000035 LG+R4 comparison is subject to the 400-second per-arm
-ceiling and is tracked separately from the five complete fixed-work
-sets. Auto-eta comparisons at ordinary stopping are scheduled for both
+All six triplets reached the same counted work within each case.
+The 600-copy LG+R4 case also matched in the shorter reverse-order
+80,000-evaluation check (135143951.6), taking 202.45 and 188.20 seconds. Auto-eta comparisons at ordinary stopping are scheduled for both
 alphabets on OG0000042 in array 135142937.
 
 ## Standing comparison

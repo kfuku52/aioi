@@ -4011,11 +4011,12 @@ struct SequenceLikelihood::FixedModelFit::TrialLanes {
 
 SequenceLikelihood::FixedModelFit::~FixedModelFit() = default;
 
-bool SequenceLikelihood::FixedModelFit::use_parallel_trials(bool initial_fit) const {
+unsigned SequenceLikelihood::FixedModelFit::default_trial_width(bool initial_fit) const {
     const auto& kernel=*owner_.impl_;
     const bool large_fit=model_.base=="GTR" || (model_.base=="LG" && kernel.shared_root);
-    return use_parallel_serial_trials() ||
-        (initial_fit && large_fit && kernel.taxa.size()>=8192 && kernel.fit_threads_requested>=16);
+    if(initial_fit && large_fit && kernel.taxa.size()>=8192 && kernel.fit_threads_requested>=16)
+        return model_.base=="GTR" && beagle_bands_ && kernel.fit_threads_requested>=32 ? 4u : 2u;
+    return use_parallel_serial_trials() ? 2u : 0u;
 }
 
 bool SequenceLikelihood::FixedModelFit::use_parallel_serial_trials() const {

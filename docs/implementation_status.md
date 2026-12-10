@@ -1,3 +1,14 @@
+## December 11 — Four trials on wide fixed-branch GTR+R4 fits
+
+Eligible fixed-branch GTR+R4 BEAGLE bands use four concurrent trials
+with at least 32 requested workers. The 800,000-evaluation Shirokane
+pair reproduced the scientific endpoint at RF 82, with elapsed time
+178.50 → 149.59 seconds and maximum RSS 3,084 → 5,639 MiB relative to
+two trials. The reference-enabled macOS build passed 111 tests and the
+focused Shirokane build passed both checks. The common standing suite
+verified all 560 successful records and 1,120 RF calculations.
+[Validation](validation/large-freerate-trial-pairs-20261211.md)
+
 ## December 11 — Paired initial FreeRate model trials on large trees
 
 The two-workspace fit shares immutable observations and preserves the

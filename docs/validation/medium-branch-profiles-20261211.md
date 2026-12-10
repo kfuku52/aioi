@@ -53,8 +53,10 @@ The ordered scale-prefix prototype also reproduced all 14 eligible
 OG0000057 run from 64.17 to 57.15 seconds. A reverse-order
 120,000-evaluation repeat took 92.74 and 93.09 seconds.
 The retained implementation uses the site-parallel profiles.
-Ordinary-stop checks for the profile and scale-prefix experiments
-use arrays 135143170 and 135142825.
+The scale-prefix arms also both stopped normally in job 135142825.10
+with 5,673,127 evaluations and identical scientific outputs. The
+reference took 1,351.05 seconds and the prefix arm took 1,388.72 seconds.
+The site-parallel ordinary-stop check uses array 135143170.
 
 ## Validation
 
@@ -62,7 +64,8 @@ The macOS Release/reference suite passed 111 tests, and the 401/1,000-copy
 branch correctness cases passed following the test update. The focused Shirokane GCC build in job 135144145 passed both branch
 and parallel SPR tests. On OG0000067 GTR+R4 the actual combined default
 reproduced the 45,000-evaluation endpoint at 55.33 → 50.40 seconds in
-job 135144161.7. The exact macOS binary and library hashes matched the previously measured
+job 135144161.7. The LG+R4 counterpart took 87.60 → 78.13 seconds
+with the same full endpoint (135144161.8). The exact macOS binary and library hashes matched the previously measured
 SPR candidate. The standing runner verified and reused all 560 exact
 output inventories, including 1,120 independent RF checks. Executable
 path and build source are recorded in the logs.

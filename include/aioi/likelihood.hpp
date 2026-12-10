@@ -113,7 +113,7 @@ private:
         ~FixedModelFit();
         double evaluate();
         void install(Substitution);
-        bool use_parallel_trials(bool initial_fit) const;
+        unsigned default_trial_width(bool initial_fit) const;
         std::size_t trial_width(unsigned requested);
         bool evaluate_trials(std::span<Substitution>,std::span<double>);
     private:
