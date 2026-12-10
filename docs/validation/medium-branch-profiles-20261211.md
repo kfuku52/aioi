@@ -62,6 +62,11 @@ cores, an 18.5% reduction. Both arms stopped after 26,543,737
 evaluations with identical likelihood, fitted model and tree including
 branch lengths. The independently calculated paired unrooted RF was 0.
 Peak RSS was 1,478 → 1,468 MiB.
+The reciprocal-order repeat (135165187.15) used the same measured
+work and returned the same scientific outputs, with paired RF zero.
+Whole wall time was 6934.95 → 6682.79 seconds, branch optimization
+was 2082.42 → 1716.14 seconds and peak RSS was 1478.20 → 1469.90 MiB.
+Other activity averaged 5.10 → 5.07 equivalent pinned cores.
 [Ordinary-stop comparisons](freerate-ordinary-stop-20261211.md)
 
 ## Validation

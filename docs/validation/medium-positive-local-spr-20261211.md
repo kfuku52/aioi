@@ -39,7 +39,12 @@ In the 502-copy auto-eta LG+R4 comparison, both arms reached ordinary
 stopping at 10,829,318 evaluations (135142937.2). The complete scientific
 outputs matched, including joint log-likelihood −80,258.4464814963 and
 paired unrooted RF 0. Elapsed time was 2,032.55 → 1,937.54 seconds and
-peak RSS was 800 → 799 MiB. The GTR+R4 reference reached its short
+peak RSS was 800 → 799 MiB. The reciprocal-order repeat on eight
+EPYC 9654 cores (135165190.22) also reached identical normal
+endpoints at 10,829,318 evaluations. Its wall time was
+1846.65 → 1781.15 seconds, CPU was 3890.80 → 3834.14 seconds,
+and peak RSS was 799.70 → 798.98 MiB. Other pinned-core activity
+was 2.32 → 2.03 core equivalents. The GTR+R4 reference reached its short
 wall ceiling, and the extended comparison runs in 135150088.1.
 [Ordinary-stop comparisons](freerate-ordinary-stop-20261211.md)
 

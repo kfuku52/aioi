@@ -44,9 +44,13 @@ control matched at the same ceiling in 135175544.2.
 The first GNU repeat ran on Xeon 6966P-C and the second on EPYC 9654.
 Both used the registered input hashes and a 900-second search ceiling.
 Both independent final checks completed in the revised arms. The old
-arms stopped early with the same root error. Job 135176273.6 continues
-the corrected eight-refinement analysis with the ordinary stopping rule
-and a six-hour search safety ceiling.
+arms stopped early with the same root error. The corrected
+eight-refinement analysis (135176273.6) reached the ordinary stop
+at 13,988,397 evaluations within its six-hour safety ceiling, after
+11,786.30 seconds of wall time on eight EPYC 9654 cores. Peak RSS
+was 1044.70 MiB. The final DTLX joint log-likelihood was
+−14711.692317043338, with RF 972 to the starting topology and fitted
+η equal to 1. The final verifier completed and the process exited 0.
 
 The source, launcher and benchmark receipts are in
 `/opt/benchmark/user/local-benchmarks/aioi-20261211-cycle.ubvP0UuG`. The macOS
