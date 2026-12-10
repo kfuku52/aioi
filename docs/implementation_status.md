@@ -1,3 +1,15 @@
+## December 11 — Independent dense check of near-critical DTL witnesses
+
+A balanced outward sum tightens the dense mean-progeny certificate.
+If the dense solve is inconclusive, the reference backend verifies a
+tree-derived witness against the independent dense matrix at the same
+spectral limit. A formerly rejected fixed DTLX fit on the 1,000-species
+Simulation B tree completes on Mac and GNU, with a reconciliation
+agreement of 3.13 × 10⁻¹³. The analytic rejection and admission controls,
+111 Release/reference tests, focused GNU and sanitizer tests and the
+560-outcome standing comparison passed.
+[Failure and reproduction](validation/dtl-independent-witness-20261211.md)
+
 ## December 11 — Ordered medium species-tree solves
 
 GNU x86-64 uses its certified residual check and equal sibling reuse at

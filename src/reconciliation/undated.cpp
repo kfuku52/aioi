@@ -948,17 +948,20 @@ struct UndatedDtl::Impl {
                 finite_bound=std::max(finite_bound,upper(mh/certificate[i]));
             }
         } else {
+            const auto tree_factor=[&] {
+                std::vector<double> a(n),l(n,0),r(n,0),c(n,0);
+                for(std::size_t i=0;i<n;++i) {
+                    a[i]=1-(2*pd[i]+pt[i]);
+                    if(context->recipient_count[i]) c[i]=pt[i]/static_cast<double>(context->recipient_count[i]);
+                    if(!s.nodes[i].leaf()) l[i]=r[i]=ps[i];
+                }
+                return detail::TreeTransferSolve(s,std::move(a),std::move(l),std::move(r),std::move(c),true);
+            };
             bool solved=false;
             if(optimized&&n>=63&&optimized_solve==OptimizedSolve::tree_elimination) {
                 try {
                     TimingScope phase(TimingPhase::dtl_tree_factorization);
-                    std::vector<double> a(n),l(n,0),r(n,0),c(n,0);
-                    for(std::size_t i=0;i<n;++i) {
-                        a[i]=1-(2*pd[i]+pt[i]);
-                        if(context->recipient_count[i]) c[i]=pt[i]/static_cast<double>(context->recipient_count[i]);
-                        if(!s.nodes[i].leaf()) l[i]=r[i]=ps[i];
-                    }
-                    detail::TreeTransferSolve factor(s,std::move(a),std::move(l),std::move(r),std::move(c),true);
+                    const auto factor=tree_factor();
                     try {
                         certificate=factor.solve(std::vector<double>(n,1));
                     } catch(const Error& error) {
@@ -975,17 +978,28 @@ struct UndatedDtl::Impl {
                 }
             }
             if(!solved) {
-            std::vector<double> mean(n*n,0);
-            for(std::size_t i=0;i<n;++i) {
-                mean[i*n+i]=2*pd[i]+pt[i];
-                context->for_recipients(i,[&](auto j) {mean[i*n+j]+=pt[i]/static_cast<double>(recipients[i].size());});
-                for(auto j:s.nodes[i].children) mean[i*n+j]+=ps[i];
-            }
-            try {certificate=Lu(identity_minus(std::move(mean),n),!optimized).positive_witness(1e-12);}
-            catch(const Error& error) {
-                if(error.code()!=ExitCode::numerical) throw;
-                invalid(std::string("Undated DTL process is not certified subcritical: ")+error.what());
-            }
+                std::vector<double> mean(n*n,0);
+                for(std::size_t i=0;i<n;++i) {
+                    mean[i*n+i]=2*pd[i]+pt[i];
+                    context->for_recipients(i,[&](auto j) {mean[i*n+j]+=pt[i]/static_cast<double>(recipients[i].size());});
+                    for(auto j:s.nodes[i].children) mean[i*n+j]+=ps[i];
+                }
+                try {
+                    const Lu dense(identity_minus(std::move(mean),n),!optimized);
+                    try {
+                        certificate=dense.positive_witness(1e-12);
+                    } catch(const Error& error) {
+                        if(optimized||n<63||error.code()!=ExitCode::numerical) throw;
+                        // Certify a different candidate against the independent
+                        // dense matrix when the dense solve is inconclusive.
+                        auto witness=tree_factor().positive_witness(1e-12);
+                        dense.certify_positive_witness(witness,1e-12);
+                        certificate=std::move(witness);
+                    }
+                } catch(const Error& error) {
+                    if(error.code()!=ExitCode::numerical) throw;
+                    invalid(std::string("Undated DTL process is not certified subcritical: ")+error.what());
+                }
             }
             const auto recipient_certificate=recipient_means(certificate);
             for(std::size_t i=0;i<n;++i) {

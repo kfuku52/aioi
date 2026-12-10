@@ -1,3 +1,23 @@
+## December 11 — Independent dense DTL witness verification
+
+The revised Mac executable ran 336 fresh aioi fits from 04:56 to 04:59
+JST on the 112-input, one-worker JC suite. The exact-key GeneRax runs
+retain the October 13, 17:18–17:20 JST timing. The common wall ceiling
+was 60 seconds and the additional aioi ceiling was 500,000 evaluations.
+All scientific outputs matched the preceding comparison. The audit
+verified all 560 inventories and checked 1,120 RF values.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.56-dev candidate | 112 / 112 | 0 | 0.1336 | 0.2561 | 7.13 |
+| aioi DTL | 0.1.56-dev candidate | 112 / 112 | 0 | 0.1046 | 0.2400 | 7.37 |
+| aioi DTLX | 0.1.56-dev candidate | 112 / 112 | 0 | 0.0866 | 0.5944 | 9.26 |
+
+Partial, failed, timeout and missing counts are zero for every method.
+[Separate 1,000-species numerical regression](validation/dtl-independent-witness-20261211.md)
+
 ## December 11 — Ordered medium species-tree solve verification
 
 The macOS rebuild has the same executable and library hashes as the serial

@@ -254,6 +254,12 @@ std::vector<double> DenseLu::positive_witness(double margin) const {
     if(!(margin>0&&margin<1&&std::isfinite(margin)))
         throw Error(ExitCode::numerical,"Invalid mean-progeny certificate margin");
     auto h=substitute(std::vector<double>(n_,1));
+    certify_positive_witness(h,margin);
+    return h;
+}
+void DenseLu::certify_positive_witness(const std::vector<double>& h,double margin) const {
+    if(h.size()!=n_||!(margin>0&&margin<1&&std::isfinite(margin)))
+        throw Error(ExitCode::numerical,"Invalid mean-progeny witness size or margin");
     for(double value:h) if(!(value>0&&std::isfinite(value)))
         throw Error(ExitCode::numerical,"Mean-progeny solve has no finite positive witness");
     TimingScope residual(reference_?TimingPhase::reference_lu_residual:TimingPhase::dtl_lu_residual);
@@ -278,23 +284,28 @@ std::vector<double> DenseLu::positive_witness(double margin) const {
         // A large valid h need not satisfy a unit-RHS absolute residual:
         // cancellation there was falsely rejecting subcritical final fits.
         if(upper(mh/h[i])<limit) continue;
-        // Enclose groups separately to limit accumulated upward rounding on
-        // long rows. Each product, subtotal and total is still an upper bound.
-        constexpr std::size_t group_size=32;
-        mh=diagonal_term;
-        for(std::size_t first=0;first<n_;first+=group_size) {
-            const auto last=std::min(first+group_size,n_);
-            double subtotal=0;
-            for(std::size_t j=first;j<last;++j) if(j!=i) {
-                const double coefficient=-original_[i*n_+j];
-                if(coefficient>0) subtotal=upper(subtotal+upper(coefficient*h[j]));
+        // Near the margin, use extended precision when available and bound
+        // short blocks. A balanced sum has logarithmic rounding depth.
+        const auto wide_upper=[](long double value) {
+            return std::nextafter(value,std::numeric_limits<long double>::infinity());
+        };
+        const auto enclosed_sum=[&](const auto& sum,std::size_t first,std::size_t last)->long double {
+            if(last-first>8) {
+                const auto middle=first+(last-first)/2;
+                return wide_upper(sum(sum,first,middle)+sum(sum,middle,last));
             }
-            if(subtotal>0) mh=upper(mh+subtotal);
-        }
-        if(!(upper(mh/h[i])<limit))
+            long double subtotal=0;
+            for(std::size_t j=first;j<last;++j) if(j!=i) {
+                const long double coefficient=-original_[i*n_+j];
+                if(coefficient>0) subtotal=wide_upper(subtotal+wide_upper(coefficient*h[j]));
+            }
+            return subtotal;
+        };
+        const auto self=wide_upper(wide_upper(1.L-diagonal)+std::numeric_limits<double>::epsilon());
+        const auto tight=wide_upper(wide_upper(self*h[i])+enclosed_sum(enclosed_sum,0,n_));
+        if(!(wide_upper(tight/h[i])<limit))
             throw Error(ExitCode::numerical,"Mean-progeny positive witness cannot certify the subcritical margin");
     }
-    return h;
 }
 DenseLu::Columns DenseLu::solve_many(const Columns& rhs) const {
     return solve_columns<false>(rhs,nullptr);

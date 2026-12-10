@@ -15,6 +15,7 @@ public:
     // This is a positive witness, not an accurate solution of A*h=1.
     // Ordinary likelihood solves retain their per-RHS residual checks.
     std::vector<double> positive_witness(double margin) const;
+    void certify_positive_witness(const std::vector<double>&,double margin) const;
     std::vector<std::vector<double>> solve_many(const std::vector<std::vector<double>>&) const;
     using Columns=std::vector<std::vector<double>>;
     Columns solve_leaf_columns(const Columns&,Columns& products) const;

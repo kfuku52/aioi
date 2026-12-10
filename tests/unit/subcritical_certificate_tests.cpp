@@ -18,21 +18,30 @@ bool ancestor(const aioi::Tree& tree,aioi::NodeId a,aioi::NodeId b) {
 void check_dense_margin() {
     constexpr std::size_t n=1025;
     constexpr double margin=1e-12,diagonal=.5;
-    for(double gap:{1.1e-12,.9e-12}) {
+    for(double gap:{1.1e-12,1.012e-12,.9e-12}) {
         const double coupling=std::ldexp(diagonal-gap,-10);
         // With exactly 1024 equal off-diagonal entries, every row sum of
         // the nonnegative mean matrix is the known spectral radius.
         const double represented_gap=diagonal-std::ldexp(coupling,10);
         std::vector<double> matrix(n*n,-coupling);
         for(std::size_t i=0;i<n;++i) matrix[i*n+i]=diagonal;
+        const aioi::detail::DenseLu dense(std::move(matrix),true);
         bool certified=false;
         try {
-            const auto witness=aioi::detail::DenseLu(std::move(matrix),true).positive_witness(margin);
+            const auto witness=dense.positive_witness(margin);
             certified=std::all_of(witness.begin(),witness.end(),[](double v) {return v>0&&std::isfinite(v);});
         } catch(const aioi::Error& error) {
             if(error.code()!=aioi::ExitCode::numerical) throw;
         }
         expect(certified==(represented_gap>margin),"Dense row certification disagrees with the known spectral margin");
+        bool uniform_certified=false;
+        try {
+            dense.certify_positive_witness(std::vector<double>(n,1.),margin);
+            uniform_certified=true;
+        } catch(const aioi::Error& error) {
+            if(error.code()!=aioi::ExitCode::numerical) throw;
+        }
+        expect(uniform_certified==(represented_gap>margin),"Supplied witness disagrees with the known spectral margin");
     }
 }
 void check_tree_witness_margin() {
