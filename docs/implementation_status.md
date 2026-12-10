@@ -7,7 +7,9 @@ GTR+R4/DTL fit reached the same 1.1-million-evaluation endpoint in
 247.21 → 228.21 seconds. The branch phase took 162.20 → 142.92
 seconds, peak RSS changed by less than 1 MiB and RF stayed at 120.
 The fixed-model repeat, 111 Mac and 78 GNU CTests and both standing
-comparisons verified the outputs.
+comparisons verified the outputs. The empirical Kew locus 4471
+GTR+R4 run reached 1.1 million evaluations in 260.31 → 236.01
+seconds with identical outputs and RF zero to the input tree.
 [Measurements and coverage](validation/dna-avx-branch-rows-20261211.md)
 
 ## December 11 — Native FreeRate fits with smaller worker allocations

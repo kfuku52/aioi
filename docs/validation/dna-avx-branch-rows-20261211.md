@@ -32,6 +32,17 @@ order in a fixed-model pair of pairs on a Xeon 6966P-C
 (135221332). Mean wall time fell from 25.49 to 23.65 seconds and
 mean CPU from 39.26 to 36.94 seconds, with exact scientific results.
 
+The installed product also ran the registered Kew Tree of Life
+release 4.0 locus 4471 DNA alignment with 10,000 tips, 1,416
+columns and 1,414 patterns. The eight-core EPYC 9654 pair
+(135226161) used sequence-only GTR+R4 and reached 1,100,000
+evaluations in both arms. Wall time was 260.31 → 236.01 seconds,
+branch optimization was 183.05 → 162.96 seconds, CPU was
+726.73 → 646.05 seconds and peak RSS was 2490.55 → 2491.67 MiB.
+The scientific outputs matched exactly and RF to the input
+topology was zero for both arms. Other pinned-core activity
+was 2.23 → 1.87 equivalent cores.
+
 The Mac build passed 111 Release/reference CTests and the GNU build
 passed 78 CTests. All 560 Mac standing rows reused exact execution
 keys and passed output verification. Fresh GNU and exact-key runs
