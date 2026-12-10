@@ -1,3 +1,14 @@
+## December 11 — Four trials on wide fixed-branch LG+R4 fits
+
+The four-trial BEAGLE-band admission also applies to eligible LG+R4
+fits at 32 or more requested workers. The matched 800,000-evaluation
+Shirokane quartet reproduced all scientific results at RF 82. The
+shared-observation pair took 300.26 → 272.09 seconds at
+5,924 → 11,757 MiB for two and four trials. macOS Release passed
+111 reference-enabled tests. The five-method benchmark verified
+560 successful outcomes and 1,120 independent RF checks.
+[Validation](validation/large-freerate-trial-pairs-20261211.md)
+
 ## December 11 — Four trials on wide fixed-branch GTR+R4 fits
 
 Eligible fixed-branch GTR+R4 BEAGLE bands use four concurrent trials

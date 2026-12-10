@@ -1,3 +1,23 @@
+## December 11 — Four-trial fixed-branch LG+R4 verification
+
+The new macOS executable ran 336 fresh aioi fits on the 112-input,
+one-worker JC suite. All methods used a common 60-second wall ceiling
+and aioi had a ceiling of 500,000 counted evaluations. GeneRax reused
+224 exact-key, inventory-checked records from December 10, 19:38–19:41
+JST. All 560 outcomes matched the previous scientific records and
+passed the independent RF and output inventory audit.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.1788 | 11.25 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0981 | 0.1858 | 11.29 |
+| aioi DL | 0.1.56-dev candidate | 112 / 112 | 0 | 0.1336 | 0.2465 | 7.08 |
+| aioi DTL | 0.1.56-dev candidate | 112 / 112 | 0 | 0.1046 | 0.2300 | 7.33 |
+| aioi DTLX | 0.1.56-dev candidate | 112 / 112 | 0 | 0.0866 | 0.5737 | 9.15 |
+
+Partial, failed, timeout and missing counts are zero for every method.
+[Separate FreeRate comparison](validation/large-freerate-trial-pairs-20261211.md)
+
 ## December 11 — Four-trial fixed-branch GTR+R4 verification
 
 On the common 112-input JC suite, the new macOS executable completed 336

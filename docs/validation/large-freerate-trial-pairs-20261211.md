@@ -3,8 +3,8 @@
 Initial GTR+R4 fits on eligible trees with at least 8,192 copies and
 16 requested workers use two independent finite-difference trials.
 LG+R4 uses the same policy on the large native shared-root branch
-workspace. The GTR fixed-branch BEAGLE band route can use four
-trials when at least 32 workers are requested. Each trial keeps its own
+workspace. The GTR+R4 and LG+R4 fixed-branch BEAGLE band routes use
+four trials when at least 32 workers are requested. Each trial keeps its own
 mutable likelihood state. Fit
 replicas share unchanged site observations. The existing admission
 checks reserve enough workers for each lane, preserve coordinate
@@ -48,7 +48,7 @@ one 32-core Shirokane allocation. All four arms matched the complete
 scientific output at RF 82. The shared-observation four-trial version
 reduced wall time by 16.2% from the two-trial version in this order.
 Peak RSS rose from 3,084 to 5,639 MiB. The two-trial version remains
-the policy for branch-on fits and the eligible LG+R4 workspace.
+the policy for the eligible branch-on fits.
 
 | Arm | Wall s | Fit workers used | Peak RSS MiB |
 | --- | ---: | ---: | ---: |
@@ -61,6 +61,26 @@ The focused Linux build of the narrowed default passed branch and
 parallel SPR tests (135147810). The reverse-order default check is
 registered as 135147811.
 
+## 32-core fixed-branch LG+R4
+
+Job 135142100.0 used signed Simulation A and an 800,000-evaluation ceiling
+on one 32-core Shirokane allocation. All four arms reproduced the
+scientific endpoint, including RF 82. The four-trial shared-observation
+version took 272.09 seconds compared with 300.26 seconds for two
+trials, a 9.4% reduction. Peak RSS was 11,757 and 5,924 MiB.
+
+| Arm | Wall s | Fit workers used | Peak RSS MiB |
+| --- | ---: | ---: | ---: |
+| Published baseline | 369.31 | 8 | 4,866 |
+| Published baseline, experimental four trials | 263.03 | 32 | 11,816 |
+| Shared observations, four trials | 272.09 | 32 | 11,757 |
+| Shared observations, two trials | 300.26 | 16 | 5,924 |
+
+The archived order-reversed pairs on the preceding source (135119523)
+returned RF 82 and the same scientific output in all six arms.
+Four trials took 304.48 and 313.85 seconds against 346.99 and 343.47
+seconds for two trials. The actual default prefix check is 135148624.
+
 ## Integrated default check
 
 The Shirokane GCC build of the integrated default passed both targeted
@@ -68,7 +88,9 @@ native tests. In job 135145122.0, the actual default LG+R4 build
 reproduced the branch-on 479,001-evaluation endpoint with 150
 dispatched fit batches. Wall time was 284.11 → 191.01 seconds
 and peak RSS was 1707 → 1706 MiB.
-The focused macOS ThreadSanitizer branch and model-trial test passed.
+The GTR+R4 default check reproduced the 562,001-evaluation branch-on
+endpoint at 106.77 → 82.49 seconds (135145808.0). The focused macOS
+ThreadSanitizer branch and model-trial test passed.
 
 ## Standing five-method check
 

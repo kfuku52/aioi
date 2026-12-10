@@ -4013,9 +4013,10 @@ SequenceLikelihood::FixedModelFit::~FixedModelFit() = default;
 
 unsigned SequenceLikelihood::FixedModelFit::default_trial_width(bool initial_fit) const {
     const auto& kernel=*owner_.impl_;
-    const bool large_fit=model_.base=="GTR" || (model_.base=="LG" && kernel.shared_root);
-    if(initial_fit && large_fit && kernel.taxa.size()>=8192 && kernel.fit_threads_requested>=16)
-        return model_.base=="GTR" && beagle_bands_ && kernel.fit_threads_requested>=32 ? 4u : 2u;
+    if(initial_fit && kernel.taxa.size()>=8192 && kernel.fit_threads_requested>=16) {
+        if(beagle_bands_ && kernel.fit_threads_requested>=32) return 4;
+        if(model_.base=="GTR" || (model_.base=="LG" && kernel.shared_root)) return 2;
+    }
     return use_parallel_serial_trials() ? 2u : 0u;
 }
 
