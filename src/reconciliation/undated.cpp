@@ -959,7 +959,15 @@ struct UndatedDtl::Impl {
                         if(!s.nodes[i].leaf()) l[i]=r[i]=ps[i];
                     }
                     detail::TreeTransferSolve factor(s,std::move(a),std::move(l),std::move(r),std::move(c),true);
-                    certificate=factor.solve(std::vector<double>(n,1));solved=true;
+                    try {
+                        certificate=factor.solve(std::vector<double>(n,1));
+                    } catch(const Error& error) {
+                        if(error.code()!=ExitCode::numerical) throw;
+                        // A unit-RHS residual can be large for a near-critical
+                        // system even when the vector certifies the margin.
+                        certificate=factor.positive_witness(1e-12);
+                    }
+                    solved=true;
                     timing_count(TimingCounter::dtl_tree_certificates);
                 } catch(const Error& error) {
                     if(error.code()!=ExitCode::numerical) throw;

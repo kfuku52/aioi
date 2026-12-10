@@ -1,3 +1,14 @@
+## December 11 — Direct tree-transfer certificates for DTL rates
+
+When a structured unit-RHS residual exceeds tolerance, certify
+subcriticality with a positive vector and outward-rounded sibling
+subtree sums before attempting dense LU. The original numerical margin
+and the likelihood and final verification checks remain in force. In
+the reciprocal 1,000-species Simulation B replays, 90 rate proposals
+took 13.33 → 1.70 s on Genoa and 13.47 → 1.85 s on Xeon. Admissions and
+the likelihoods at eta 0 and 0.2 matched on all three replay inputs.
+[Measurements and verification](validation/dtl-positive-witness-20261211.md)
+
 ## December 11 — Integrated FreeRate comparison
 
 The actual integrated executable reproduced all 20 matched

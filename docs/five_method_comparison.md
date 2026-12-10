@@ -1,3 +1,24 @@
+## December 11 — Direct tree-transfer certificate verification
+
+The actual macOS witness build ran 336 fresh aioi fits on the 112-input,
+single-worker JC suite. All fits used the common 60-second per-process
+ceiling and aioi used a 500,000-evaluation ceiling. The 224 GeneRax
+executions were reused by exact key with verified inventories. Their
+timings are from October 13, 17:18–17:20 JST. All 560 scientific
+outcomes matched the preceding readout. The independent audit verified
+1,120 RF calculations.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.56-dev candidate | 112 / 112 | 0 | 0.1336 | 0.2491 | 7.05 |
+| aioi DTL | 0.1.56-dev candidate | 112 / 112 | 0 | 0.1046 | 0.2326 | 7.35 |
+| aioi DTLX | 0.1.56-dev candidate | 112 / 112 | 0 | 0.0866 | 0.5793 | 9.15 |
+
+Partial, failed, timeout and missing counts are zero for every method.
+[Separate certificate replay](validation/dtl-positive-witness-20261211.md)
+
 ## December 11 — Four-trial fixed-branch LG+R4 verification
 
 The new macOS executable ran 336 fresh aioi fits on the 112-input,

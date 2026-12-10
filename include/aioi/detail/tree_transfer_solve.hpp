@@ -16,6 +16,9 @@ public:
     // Reuse an owned RHS as the result. On failure its original bytes are
     // restored so the caller can retry the same equation with another solver.
     void solve_inplace(std::vector<double>&, double tolerance=1e-10) const;
+    // Certify a positive vector for A=I-M directly, without requiring the
+    // approximate solve to attain a small absolute unit-RHS residual.
+    std::vector<double> positive_witness(double margin) const;
     std::vector<double> solve_transposed(const std::vector<double>& rhs,double tolerance=1e-12) const;
     std::size_t working_memory_bytes() const;
 private:
@@ -30,6 +33,7 @@ private:
     mutable std::vector<long double> node_source_,left_source_,right_source_,incoming_;
     mutable std::vector<double> original_rhs_;
     std::array<double,4> residual_coefficients_{};
+    void solve_impl(std::vector<double>&,double,bool verify_residual) const;
     bool nominal_residual_certified(const std::vector<double>&,double,double,double) const;
     bool residual_enclosed(const std::vector<double>&,const std::vector<double>&,double) const;
     bool provably_non_m_matrix(const std::vector<NodeId>& order,

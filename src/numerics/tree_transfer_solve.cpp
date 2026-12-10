@@ -295,6 +295,9 @@ bool TreeTransferSolve::nominal_residual_certified(const std::vector<double>& x,
 }
 #endif
 void TreeTransferSolve::solve_inplace(std::vector<double>& result,double tolerance) const {
+    solve_impl(result,tolerance,true);
+}
+void TreeTransferSolve::solve_impl(std::vector<double>& result,double tolerance,bool verify_residual) const {
     const auto& source=result;
     if(source.size()!=size_||!(tolerance>0&&std::isfinite(tolerance)))
         throw Error(ExitCode::numerical,"Tree-transfer RHS size or tolerance mismatch");
@@ -383,6 +386,10 @@ void TreeTransferSolve::solve_inplace(std::vector<double>& result,double toleran
     }
     if(forks_.empty()) materialize(root_,incoming_[root_]);
     if(!valid) throw Error(ExitCode::numerical,"Nonfinite tree-transfer solution value");
+    if(!verify_residual) {
+        restore.committed=true;
+        return;
+    }
 #if defined(__linux__) && defined(__aarch64__) && defined(__GNUC__) && FLT_RADIX == 2 && LDBL_MANT_DIG == 113 && DBL_MANT_DIG == 53 && defined(NDEBUG) && defined(__OPTIMIZE__) && !defined(__FAST_MATH__)
     if(size_>=1023 && normal_arm_fp_environment() &&
        residual_enclosed(result,original_rhs_,tolerance*std::max(norm,1e-100))) {
@@ -432,6 +439,41 @@ void TreeTransferSolve::solve_inplace(std::vector<double>& result,double toleran
     if(!valid) throw Error(ExitCode::numerical,"Nonfinite tree-transfer residual value");
     if(residual>tolerance*std::max(norm,1e-100)) throw Error(ExitCode::numerical,"Tree-transfer linear solve residual exceeds tolerance");
     restore.committed=true;
+}
+std::vector<double> TreeTransferSolve::positive_witness(double margin) const {
+    if(!(margin>0 && margin<1)) throw Error(ExitCode::numerical,"Invalid tree-transfer certificate margin");
+    std::vector<double> h(size_,1.);
+    solve_impl(h,1e-10,false);
+    if(!std::all_of(h.begin(),h.end(),[](double x){return x>0 && std::isfinite(x);}))
+        throw Error(ExitCode::numerical,"Tree-transfer solve has no finite positive witness");
+    const auto upper=[](long double x) {return std::nextafter(x,std::numeric_limits<long double>::infinity());};
+    const auto limit=std::nextafter(1.-margin,-std::numeric_limits<double>::infinity());
+    auto& sums=node_source_;
+    for(auto id:leaves_) sums[id]=h[id];
+    for(const auto& f:forks_) sums[f.id]=upper(upper(h[f.id]+sums[f.left])+sums[f.right]);
+    sums[root_]=0.;
+    const auto check=[&](NodeId id,long double children) {
+        if(!(diagonal_[id]<=1.)) throw Error(ExitCode::numerical,"Tree-transfer certificate requires A=I-M");
+        // Enclose the diagonal recovered from its stored subtraction and
+        // the per-recipient coefficient before the rounded division.
+        const auto self=upper(upper(1.L-diagonal_[id])+std::numeric_limits<double>::epsilon());
+        const auto scale=std::nextafter(recipient_[id],std::numeric_limits<double>::infinity());
+        const auto remote=upper(static_cast<long double>(scale)*sums[id]);
+        const auto mh=upper(upper(upper(self*h[id])+remote)+children);
+        if(!(upper(mh/h[id])<limit))
+            throw Error(ExitCode::numerical,"Tree-transfer positive witness cannot certify the subcritical margin");
+    };
+    for(auto it=forks_.rbegin();it!=forks_.rend();++it) {
+        const auto& f=*it;
+        const auto for_left=upper(sums[f.id]+sums[f.right]);
+        const auto for_right=upper(sums[f.id]+sums[f.left]);
+        check(f.id,upper(upper(static_cast<long double>(left_[f.id])*h[f.left])+
+                         upper(static_cast<long double>(right_[f.id])*h[f.right])));
+        sums[f.left]=for_left;
+        sums[f.right]=for_right;
+    }
+    for(auto id:leaves_) check(id,0.);
+    return h;
 }
 // Reverse accumulation through the linear factored solve. For y=A^-T b,
 // the returned doubles must also satisfy the original transposed equations.

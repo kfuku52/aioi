@@ -1,4 +1,5 @@
 #include "aioi/detail/dense_lu.hpp"
+#include "aioi/detail/tree_transfer_solve.hpp"
 #include "aioi/reconciliation.hpp"
 #include "aioi/error.hpp"
 #include <algorithm>
@@ -32,6 +33,23 @@ void check_dense_margin() {
             if(error.code()!=aioi::ExitCode::numerical) throw;
         }
         expect(certified==(represented_gap>margin),"Dense row certification disagrees with the known spectral margin");
+    }
+}
+void check_tree_witness_margin() {
+    const auto species=aioi::parse_newick("(s0,s1);",true);
+    constexpr double margin=1e-12;
+    for(double gap:{1.1e-12,.9e-12}) {
+        std::vector<double> diagonal(3,.5),zero(3,0.),recipient(3,.5-gap);
+        recipient[species.root]=0.;
+        const aioi::detail::TreeTransferSolve factor(species,diagonal,zero,zero,recipient,true);
+        bool certified=false;
+        try {
+            const auto h=factor.positive_witness(margin);
+            certified=std::all_of(h.begin(),h.end(),[](double v) {return v>0 && std::isfinite(v);});
+        } catch(const aioi::Error& error) {
+            if(error.code()!=aioi::ExitCode::numerical) throw;
+        }
+        expect(certified==(gap>margin),"Tree witness disagrees with the known spectral margin");
     }
 }
 void check_zero_transfer_deep_species_tree() {
@@ -76,14 +94,17 @@ int main() {try {
     unsigned strict_unit_rhs_rejections=0;
     for(auto rates:{aioi::DtlParameters{0,.23027626472498691,0},
                     aioi::DtlParameters{4.3438615818252658e-9,.2994137494212098,.087581334804353733}}) {
-        std::vector<double> mean(n*n,0),matrix(n*n,0);
+        std::vector<double> mean(n*n,0),matrix(n*n,0),diagonal(n),left(n),right(n),coefficient(n);
         for(std::size_t i=0;i<n;++i) {
             std::vector<std::size_t> recipients;
             for(std::size_t j=0;j<n;++j) if(i!=j&&!ancestor(species,i,j)&&!ancestor(species,j,i)) recipients.push_back(j);
             const auto transfer=recipients.empty()?0:rates.transfer;
             const auto denominator=1+rates.duplication+transfer+rates.loss;
             mean[i*n+i]=(2*rates.duplication+transfer)/denominator;
-            for(auto j:recipients) mean[i*n+j]+=transfer/denominator/static_cast<double>(recipients.size());
+            diagonal[i]=1-mean[i*n+i];
+            if(!recipients.empty()) coefficient[i]=transfer/denominator/static_cast<double>(recipients.size());
+            for(auto j:recipients) mean[i*n+j]+=coefficient[i];
+            if(!species.nodes[i].leaf()) left[i]=right[i]=1/denominator;
             for(auto j:species.nodes[i].children) mean[i*n+j]+=1/denominator;
         }
         for(std::size_t i=0;i<n;++i) for(std::size_t j=0;j<n;++j) matrix[i*n+j]=(i==j?1.:0)-mean[i*n+j];
@@ -91,11 +112,16 @@ int main() {try {
         try {factor.solve(std::vector<double>(n,1));}
         catch(const aioi::Error& error) {if(error.code()!=aioi::ExitCode::numerical) throw;++strict_unit_rhs_rejections;}
         const auto h=factor.positive_witness(1e-12);
+        const aioi::detail::TreeTransferSolve tree_factor(species,diagonal,left,right,coefficient,true);
+        const auto tree_h=tree_factor.positive_witness(1e-12);
         for(std::size_t i=0;i<n;++i) {
             expect(h[i]>0&&std::isfinite(h[i]),"Certificate has a nonpositive/nonfinite component");
             long double mh=0;
             for(std::size_t j=0;j<n;++j) mh+=static_cast<long double>(mean[i*n+j])*h[j];
             expect(mh/h[i]<1-1e-12L,"Independent positive-witness inequality fails");
+            long double tree_mh=0;
+            for(std::size_t j=0;j<n;++j) tree_mh+=static_cast<long double>(mean[i*n+j])*tree_h[j];
+            expect(tree_mh/tree_h[i]<1-1e-12L,"Structured witness disagrees with the dense inequality");
             largest_witness=std::max(largest_witness,h[i]);
         }
         // Both independent dense policies must now construct and agree with
@@ -133,6 +159,7 @@ int main() {try {
         expect(rejected,"Invalid certificate margin accepted");
     }
     check_dense_margin();
+    check_tree_witness_margin();
     check_zero_transfer_deep_species_tree();
     std::cout<<"Subcritical certificate checks="<<checks<<"; largest witness="<<largest_witness
         <<"; strict unit-RHS rejections="<<strict_unit_rhs_rejections<<"; maximum score difference="<<largest_score_difference<<'\n';
