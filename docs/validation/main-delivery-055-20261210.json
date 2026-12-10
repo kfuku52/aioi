@@ -1,0 +1,54 @@
+{
+  "version": "0.1.55-dev",
+  "pre_push_main": "23e8f7db21e26f5b71c11f500feb22afb82fa4c1",
+  "tested_source": "33c755d16788db10fc2022d74a65efa0967624dd",
+  "specification_manifest": {
+    "verified_files": 21,
+    "manifest_sha256": "08cfe1fd80278e79652e7382d6fa82f73a723119967c8521fc0ab654725c00fa"
+  },
+  "macos_release": {
+    "native_tests": 87,
+    "reference_tests": 111,
+    "installed_version_contract": "pass",
+    "executable_sha256": "60c4c278cc04de2bd605743eef06d02132ba0d3c48c7ce7350abdb24ddb2caff"
+  },
+  "shirokane_release": {
+    "job": "135124849",
+    "native_tests": 83,
+    "executable_sha256": "b37de4ceec70cac922dcfd2d14b095865140aaa1baf066697362fe7f1551af64",
+    "evidence_sha256": "554c3fb33515c8a32e6b657cd97085564485062ac3ca7b3cff329df6904e0fe4"
+  },
+  "linux_sanitizers": {
+    "environment": "Ubuntu 24.04 arm64, Clang 18, ASan, UBSan, LSan",
+    "tests": 83,
+    "executable_sha256": "44d9e08f0560a89bf8b8908f4abba88809c1b1e00b6d7793c327b72f616e8ec6"
+  },
+  "standing": {
+    "status": "verified",
+    "checks": {
+      "complete_cache_inventories": 560,
+      "exact_process_peak_rss": 560,
+      "command_contracts": 560,
+      "generax_model_rate_contract": 224,
+      "independent_RF": 1120,
+      "native_schema_budget_trace": 336,
+      "independent_family_means": 5
+    },
+    "rows": 560,
+    "datasets": 112,
+    "statuses": {
+      "success": 560
+    },
+    "reused": 0,
+    "protocol_sha256": "6af0fb3977b3846db5682f814a73a022265e2778b79eb228ec177c4080946c35",
+    "results_sha256": "e2315231a7ad3c571c92ca65935949b0d41d7c47e24d50a8d25154d224bd46d4",
+    "identical_fields": [
+      "status",
+      "tree_sha256",
+      "metrics",
+      "eta",
+      "eta_absolute_error",
+      "objective"
+    ]
+  }
+}

@@ -1,3 +1,25 @@
+## aioi 0.1.55-dev delivery
+
+The release binary completed 560 fresh runs on 112 inputs from 20
+independent families. All methods used one worker and a common
+60-second end-to-end ceiling. Aioi had a ceiling of 500,000 likelihood
+evaluations. All five methods completed every input. Partial, failed,
+timed-out, missing and reused counts were zero. The audit verified
+560 output inventories and 1,120 RF calculations. The trees, objectives,
+fitted eta and accuracy fields match the preceding benchmark.
+
+| Method | Version | Success / planned | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.1788 | 11.25 |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.1858 | 11.29 |
+| aioi DL | 0.1.55-dev | 112/112 | 0.1336 | 0.2526 | 7.11 |
+| aioi DTL | 0.1.55-dev | 112/112 | 0.1046 | 0.2337 | 7.39 |
+| aioi DTLX | 0.1.55-dev | 112/112 | 0.0866 | 0.5834 | 9.23 |
+
+The time column describes this JC DNA panel. The GTR+R4 and LG+R4
+scaling experiments use the separate FreeRate protocol.
+[Delivery evidence](validation/main-delivery-055-20261210.json)
+
 ## Parallel FreeRate fit experiments
 
 The December 10 macOS Release binary completed 560 fresh fits on the

@@ -1,3 +1,15 @@
+## December 10 — aioi 0.1.55-dev delivery
+
+The tested source is `33c755d1` with `23e8f7db` as
+the pre-push GitHub main. macOS Release passed 87 native tests and
+111 tests with reference checks enabled. The installed CLI and its
+JSON outputs passed the version contract. Shirokane GCC Release and
+Linux arm64 ASan, UBSan and leak detection passed 83 tests each. The
+21 preserved specification files match the original manifest. The
+current release binary reproduced all 560 standing scientific results
+and passed 1,120 independent RF checks.
+[Delivery evidence](validation/main-delivery-055-20261210.json) · [New FreeRate measurements](validation/sequence-model-fit-parallel-20261210.md)
+
 ## December 10 — Parallel first-fit experiments
 
 The Release build adds timings for optimizer stages, model installation,

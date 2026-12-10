@@ -153,6 +153,59 @@ archive audit. The Linux LG worker reuse, 32-core SPR prefetch, and
 two CPU-placement and branch-on jobs were running. Nine additional
 jobs, including both 64-core comparisons, were queued.
 
+## Results collected at 19:36 JST
+
+Ten of the 16 Shirokane jobs had finished. All completed pairs returned
+identical scores, fitted models, branch-labelled trees, ordered traces
+and evaluation counts within the pair. The two 64-core experiments and
+four model-fit or CPU-placement jobs were queued.
+
+| Job | Comparison | Baseline → trial wall s | Work at endpoint | RF to truth |
+| --- | --- | ---: | ---: | ---: |
+| 135119526 | Simulation A LG+R4, persistent workers, 16 cores | 492.93 → 490.36 and 481.43 → 485.84 | 800,000 evaluations | 82 |
+| 135119529 | 253-tip LG+R4 DTLX SPR prefetch, 32 cores | 785.23 → 764.24 | Normal stop, 4,317,117 evaluations | 18 |
+| 135119703 | Simulation A GTR+R4, compact first-fit placement, 32 cores | 209.08 → 215.56 and 204.52 → 209.38 | 800,000 evaluations | 82 |
+| 135119707 | Kew 4471 LG+R4, compact placement and worker reuse, 16 cores | 711.91 → 703.41 | 1,999,999 evaluations | — |
+| 135120083 | Simulation B GTR+R4 DTL with branch fitting, two trials and worker reuse, 16 cores | 371.96 → 277.40 | One round, 1,994,125 evaluations | 112 |
+| 135120085 | Simulation B LG+R4 DTL with branch fitting, two trials and worker reuse, 16 cores | 445.08 → 349.66 | One round, 1,720,519 evaluations | 112 |
+| 135120086 | Kew 4471 LG+R4 sequence-only with branch fitting, two trials and worker reuse, 16 cores | 849.11 → 736.36 | 1,999,999 evaluations | — |
+
+The Simulation B and Kew trial comparisons are single pairs with
+private native workspaces. In these three pairs the baseline model fit
+uses one worker, and the concurrent fit uses two. The GTR+R4 pair spends
+234.41 and 141.22 seconds over two sequence-model fits. The LG+R4
+simulation and Kew pairs spend 267.72 and 176.51, and 395.47 and 295.16
+seconds, respectively, in one fit. The whole-process results apply to
+the listed endpoints.
+
+## GeneRax DTL context
+
+On the 253-tip simulation, the integrated aioi DTLX eight-core runs take
+807.97 seconds for GTR+R4 and 1,047.57 seconds for LG+R4. The earlier
+GeneRax DTL eight-core normal stops on the same inputs take 34.88–35.45
+and 180.23–193.23 seconds, respectively. The elapsed ratios are 22.8–23.2
+for DNA and 5.4–5.8 for protein. With 64 cores aioi DTLX takes 503.51 and
+651.35 seconds. This latter comparison uses 64 aioi cores and eight
+GeneRax cores. Unrooted RF is 18 in all these aioi arms and 30 or 26 in
+the DNA or protein GeneRax arms. The programs use different reconciliation
+models and native stopping rules.
+[aioi scaling](free-rate-core-scaling-20261210.md) · [GeneRax timings and RF](positive-eta-local-spr-20261210.md)
+
+For the 502-tip Triphyophyllum protein orthogroup, aioi DTLX takes
+1,125.14 seconds on eight cores and 1,061.25 seconds on 16. Earlier
+eight-core GeneRax DTL runs on the same family and sequence model report
+916.09 and 1,041.73 seconds under their documented conditions.
+[aioi DTLX](free-rate-core-scaling-20261210.md) · [Reference GeneRax arm](free-rate-empirical-search-20261202.md) · [Paired GeneRax study](medium-protein-spr-workers-20261202.md)
+
+The historical 10,000-tip six-method array uses aioi 0.1.47-dev and
+GeneRax 2.1.3. At the December 10 snapshot, five verified aioi DTLX
+archives recorded the 159,000-second outer ceiling with no endpoint.
+GeneRax DTL stopped normally on simulation C DNA in 7.26 hours, C
+protein in 34.37 hours and B protein in 43.59 hours. The newer aioi
+trials with fixed work or shorter time ceilings establish speed at those
+endpoints. A matched pair of normal stops for the current aioi DTLX
+build at this size remains outstanding.
+
 The source archives, experimental patches, benchmark commands and
 receipts are under `/opt/benchmark/user/local-benchmarks/aioi-fit-batches.xdGyEh9N`
 and the placement and native directories identified there.
