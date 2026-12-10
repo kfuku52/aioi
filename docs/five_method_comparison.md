@@ -1,3 +1,26 @@
+## December 11 — Native GNU independent dense DTL witness verification
+
+Shirokane job 135187108 ran the 112-input JC standing suite on one
+physical EPYC 9654 core. The installed GNU 13.2 executables and resolved
+BEAGLE plugin were hashed independently for each arm. The baseline ran
+336 aioi and 224 GeneRax fits afresh from 05:04 to 05:10 JST. The
+candidate ran 336 fresh aioi fits from 05:10 to 05:15 JST and reused
+the same-job GeneRax records after exact key and inventory checks.
+The 60-second wall and 500,000 aioi evaluation ceilings match the Mac
+protocol. Trees, objectives, fitted parameters, RF and stop reasons
+matched within Linux. Both audits independently checked 1,120 RF values.
+
+| Method | Version | Success / planned per arm | Candidate reused | Normalized unrooted RF | Family-mean wall s, baseline → candidate | Family-mean peak RSS MiB, baseline → candidate |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.2357 → 0.2357 | 13.93 → 13.93 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0939 | 0.2421 → 0.2421 | 13.97 → 13.97 |
+| aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 0.4904 → 0.4927 | 10.06 → 9.98 |
+| aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 0.4668 → 0.4695 | 10.13 → 10.10 |
+| aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 1.2748 → 1.2824 | 11.35 → 11.31 |
+
+Partial, failed, timeout and missing counts are zero in both arms.
+[Numerical regression and provenance](validation/dtl-independent-witness-20261211.md)
+
 ## December 11 — Independent dense DTL witness verification
 
 The revised Mac executable ran 336 fresh aioi fits from 04:56 to 04:59

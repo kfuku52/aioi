@@ -38,3 +38,10 @@ executions and all 1,120 independent RF checks. The fixed inputs, build
 archives and job receipts are in
 `/opt/benchmark/user/local-benchmarks/aioi-20261211-cycle.ubvP0UuG`.
 [Standing five-method results](../five_method_comparison.md)
+
+The paired GNU standing run (135187108) verified all 1,120 output
+inventories and 2,240 independent RF values across both arms. It used
+packaged GCC runtime libraries with embedded loader paths and recorded
+the actual plugin digest. Two setup jobs stopped before launching a
+case because the collector could not resolve the standalone plugin.
+The completed run used an explicit install RPATH for that plugin.
