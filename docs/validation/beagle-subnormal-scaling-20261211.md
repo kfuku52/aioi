@@ -33,9 +33,20 @@ and 990 MiB peak RSS.
 The original GNU benchmark also returned root error −8 for both the
 four- and eight-candidate settings in job 135166658.6. A separate
 502-tip GTR+R4/DTLX control (135174985.1) matched every score, fitted
-parameter, tree, trace and 45,000 evaluations. GNU follow-up runs for
-the 600-tip case are 135174980.6 and 135174982.6. They use the registered
-input hashes and the matched 250,000-evaluation ceiling.
+parameter, tree, trace and 45,000 evaluations. The corresponding LG+R4
+control matched at the same ceiling in 135175544.2.
+
+| GNU eight-core job | Candidate refinements | Old exit | Revised exit | Revised joint log-likelihood | Revised RF to start |
+| --- | ---: | --- | --- | ---: | ---: |
+| 135174980.6 | 8 | Root error −8 | 250,000 evaluations | −14881.972308087334 | 408 |
+| 135174982.6 | 4 | Root error −8 | 250,000 evaluations | −14882.001877636476 | 406 |
+
+The first GNU repeat ran on Xeon 6966P-C and the second on EPYC 9654.
+Both used the registered input hashes and a 900-second search ceiling.
+Both independent final checks completed in the revised arms. The old
+arms stopped early with the same root error. Job 135176273.6 continues
+the corrected eight-refinement analysis with the ordinary stopping rule
+and a six-hour search safety ceiling.
 
 The source, launcher and benchmark receipts are in
 `/opt/benchmark/user/local-benchmarks/aioi-20261211-cycle.ubvP0UuG`. The macOS
