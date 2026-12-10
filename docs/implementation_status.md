@@ -1,3 +1,17 @@
+## December 11 — Concurrent category groups on large FreeRate fits
+
+Eligible GTR+R4 and LG+R4 fits can use four persistent category workers
+and evaluate two initial model trials concurrently. In the eight-core
+Simulation B GTR+R4 run with 1,536 DNA columns and 10,000 gene copies,
+the fit took 158.39 → 84.52 seconds and the complete 1,100,000-evaluation
+process took 383.58 → 314.08 seconds. The model, branch-labelled tree,
+joint log-likelihood and RF 120 to truth matched. On Kew locus 4471
+LG+R4, the same work took 633.19 → 383.25 seconds with identical
+results and lower competing core activity in the candidate. The
+CPU-limit guard, 111 Release/reference tests, focused GNU checks and
+560 standing inferences passed.
+[Fixed-work measurements and limits](validation/free-rate-category-trials-20261211.md)
+
 ## December 11 — Independent dense check of near-critical DTL witnesses
 
 The full 10,000-copy Simulation B LG+R4/DTL reproduction now emitted a

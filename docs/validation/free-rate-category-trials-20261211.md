@@ -1,0 +1,72 @@
+# Concurrent category groups for large FreeRate fits
+
+The shared native GTR+R4 and LG+R4 pattern-class fitter now uses four
+persistent category workers when it has at least 8,192 tips and would
+otherwise use one worker with 8–15 requested. The first fit can evaluate
+two finite-difference points in parallel. Each trial owns its partials,
+transition caches and substitution state. The optimizer consumes points
+and folds the site likelihoods in the existing order. Explicit CPU
+budgets retain the previous scheduling. Explicit memory limits already
+disable the pattern-class workspace.
+
+The Shirokane runs use GNU 13.2 Release and eight pinned physical EPYC
+9654 cores. Within each pair both arms use the same pinned cores and
+BEAGLE library. The actual automatic candidate was compiled in job
+135191878 from source `00caa51d` plus the recorded patch. No experimental
+environment switches were set. The pairing uses the signed 1,000-species
+Simulation B data, including an independently simulated 1,536-column
+DNA alignment, and Kew 4.0 protein locus 4471 with 472 sites.
+
+| Workload | Job | Evaluations | Whole wall s | Model fitting wall s | Process CPU s | Peak RSS MiB | RF |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| B long GTR+R4/DTL | 135191973 | 1,100,000 | 383.58 → 314.08 | 158.39 → 84.52 | 685.58 → 731.19 | 2886.21 → 2827.24 | 120 to truth |
+| Kew LG+R4 sequence only | 135191977 | 1,100,000 | 633.19 → 383.25 | 259.92 → 85.24 | 1041.58 → 1012.37 | 2447.16 → 2386.49 | 0 to start |
+
+Both DNA arms returned identical fitted coefficients, joint
+log-likelihood −6,196,280.068449685, branch-labelled tree, full trace and
+RF. Calculated other-core activity was equivalent to 3.68 → 3.20 pinned
+cores. The new fit used eight workers in place of four. This is a
+fixed-work latency result and the process used more total CPU.
+
+The Kew pair ran in the opposite order. Both arms returned sequence
+log-likelihood −580,815.3190695668 and the same fitted model, tree with
+branch lengths, ordered trace and RF. Other pinned-core activity was
+equivalent to 3.78 → 2.54 cores across the processes. The Kew wall
+reduction includes a difference in competing activity. Both pairs
+returned verified partial endpoints at the specified evaluation ceiling.
+
+The explicit 1,000-second CPU-limit control (135193255) reached its
+562,001-evaluation ceiling in both arms and retained one model-fit
+worker. The complete scientific outputs and RF 120 matched.
+
+## Additional fixed-work experiments
+
+An earlier build selected the same four-category, two-stencil layout
+with explicit benchmark switches. Its branch-inclusive first-round
+checkpoints and longer empirical sequence fit all reproduced objectives,
+trees, branch lengths, model coefficients, trace and work exactly.
+
+| Workload | Job | Evaluations | Whole wall s | Model fitting wall s | Peak RSS MiB | RF |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| B GTR+R4/DTL | 135189826 | 1,994,125 | 362.92 → 296.17 | 112.56 → 56.95 | 1932.52 → 1892.08 | 112 to truth |
+| B LG+R4/DTL | 135189828 | 1,720,519 | 487.78 → 399.62 | 163.74 → 71.75 | 2540.17 → 2547.00 | 112 to truth |
+| Kew LG+R4 sequence only | 135189831 | 1,100,000 | 630.77 → 474.48 | 266.75 → 97.67 | 2447.70 → 2384.55 | 0 to start |
+
+Other work on the pinned cores averaged 2.50 → 2.85, 4.41 → 3.96
+and 4.50 → 3.91 equivalent cores, respectively. The two Simulation B
+runs stop at one topology round. The Kew run stops at the evaluation
+ceiling and retains the starting topology. The whole-search benefit
+depends on the fraction of time used by model fitting.
+
+## Verification
+
+The Release/reference build passed 111 CTests on macOS. The GNU package
+passed the focused sequence-branch and parallel reconciliation tests.
+The actual Mac candidate also completed the 336 aioi standing fits. The
+collector reused 224 GeneRax records by exact key, audited all output
+inventories and recomputed 1,120 RF values. Scientific results matched
+for all 560 rows. [Standing five-method comparison](../five_method_comparison.md)
+
+Commands, input and binary hashes, physical CPU masks, load readings,
+and sealed output archives are in
+`/opt/benchmark/user/local-benchmarks/aioi-20261211-cycle.ubvP0UuG`.

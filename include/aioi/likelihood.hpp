@@ -109,7 +109,7 @@ private:
     // Scoped to a sequence parameter fit with constant topology and lengths.
     class FixedModelFit {
     public:
-        FixedModelFit(SequenceLikelihood&, const Tree&, const Model&);
+        FixedModelFit(SequenceLikelihood&, const Tree&, const Model&, bool allow_category_trials);
         ~FixedModelFit();
         double evaluate();
         void install(Substitution);
@@ -125,6 +125,7 @@ private:
         SequenceLikelihood& owner_;
         const Tree& tree_;
         const Model& model_;
+        const bool allow_category_trials_;
         bool use_classes_;
         bool beagle_matrix_fit_;
         bool four_category_dtlx_model_fit_;

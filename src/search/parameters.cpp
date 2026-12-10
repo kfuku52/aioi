@@ -362,7 +362,7 @@ bool ParameterEstimator::fit_sequence(const Tree& tree,JointScore& score,std::si
 #if defined(__linux__)
     CompactFitAffinity affinity(screen_r4_starts && std::getenv("AIOI_FIT_COMPACT"));
 #endif
-    SequenceLikelihood::FixedModelFit fixed(model_.sequence, tree, report_.model);
+    SequenceLikelihood::FixedModelFit fixed(model_.sequence, tree, report_.model, !detail::CpuBudget::cpu_limited());
     auto consume=[&]() {if(evaluations>=budget || detail::CpuBudget::expired()) return false;++evaluations;++trials_;progress_poll();return true;};
     // Sequence likelihood is independent of reconciliation parameters. Updating
     // Q/ASRV invalidates every transition matrix before the next pruning pass.

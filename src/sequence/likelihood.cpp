@@ -3257,6 +3257,7 @@ private:
 struct SequenceLikelihood::FixedModelFit::Workspace {
     const unsigned workers;
     const bool recover_lane_resources;
+    const bool persistent_category_workers;
     std::vector<double> edge_log_length;
     std::vector<std::array<double,4>> state_width;
     std::size_t max_span = 0;
@@ -3288,8 +3289,10 @@ struct SequenceLikelihood::FixedModelFit::Workspace {
 #endif
     }
 
-    Workspace(const Tree& tree, const Impl& kernel, unsigned worker_count, bool recover_resources = false)
+    Workspace(const Tree& tree, const Impl& kernel, unsigned worker_count,
+              bool recover_resources = false, bool persistent_categories = false)
         : workers(worker_count), recover_lane_resources(recover_resources),
+          persistent_category_workers(persistent_categories),
           edge_log_length(tree.nodes.size()),log_categories(tree.nodes.size()) {
         const auto masks = std::span(kernel.patterns.masks);
         const bool try_frontier = consider_frontier(tree, kernel, workers);
@@ -3402,7 +3405,7 @@ struct SequenceLikelihood::FixedModelFit::Workspace {
         auto* session = TimingSession::current();
         std::array<TimingSession::WorkerMetrics, 7> metrics{};
         std::exception_ptr launch_error;
-        if(std::getenv("AIOI_FIT_REUSE")) {
+        if(persistent_category_workers || std::getenv("AIOI_FIT_REUSE")) {
             try {
                 if(!pruning_workers) pruning_workers=std::make_unique<FitTasks>(workers);
             } catch(...) {
@@ -3964,8 +3967,10 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
     }
 };
 
-SequenceLikelihood::FixedModelFit::FixedModelFit(SequenceLikelihood& owner, const Tree& tree, const Model& model)
-    : owner_(owner), tree_(tree), model_(model), use_classes_(false), beagle_matrix_fit_(false),
+SequenceLikelihood::FixedModelFit::FixedModelFit(SequenceLikelihood& owner, const Tree& tree, const Model& model,
+                                               bool allow_category_trials)
+    : owner_(owner), tree_(tree), model_(model), allow_category_trials_(allow_category_trials),
+      use_classes_(false), beagle_matrix_fit_(false),
       four_category_dtlx_model_fit_(std::exchange(owner.impl_->four_category_dtlx_model_fit, false)) {
     const auto& kernel = *owner.impl_;
     const bool eligible_backend=kernel.shared_root||(kernel.adaptive_model_fit_classes&&kernel.beagle_subtree_scales);
@@ -4013,6 +4018,7 @@ SequenceLikelihood::FixedModelFit::~FixedModelFit() = default;
 
 unsigned SequenceLikelihood::FixedModelFit::default_trial_width(bool initial_fit) const {
     const auto& kernel=*owner_.impl_;
+    if(initial_fit && workspace_ && workspace_->persistent_category_workers) return 2;
     if(initial_fit && kernel.taxa.size()>=8192 && kernel.fit_threads_requested>=16) {
         if(beagle_bands_ && kernel.fit_threads_requested>=32) return 4;
         if(model_.base=="GTR" || (model_.base=="LG" && kernel.shared_root)) return 2;
@@ -4045,9 +4051,10 @@ bool SequenceLikelihood::FixedModelFit::use_parallel_serial_trials() const {
 std::size_t SequenceLikelihood::FixedModelFit::trial_width(unsigned requested) {
     const auto& kernel=*owner_.impl_;
     const bool serial_trials=use_parallel_serial_trials();
+    const bool category_trials=workspace_ && workspace_->persistent_category_workers;
     if(trial_lanes_refused_ || (!serial_trials &&
        ((!beagle_bands_ && !workspace_) ||
-        (kernel.fit_threads_requested<16 && !use_parallel_serial_classes())))) return 0;
+        (kernel.fit_threads_requested<16 && !use_parallel_serial_classes() && !category_trials)))) return 0;
     const auto lane_width=beagle_bands_ ? kernel.model_fit_workers : workspace_ ? workspace_->workers : 1;
     const auto width=std::min(requested,kernel.fit_threads_requested/lane_width);
     if(width<2) return 0;
@@ -4063,7 +4070,8 @@ std::size_t SequenceLikelihood::FixedModelFit::trial_width(unsigned requested) {
                 auto& state=*replica.sequence->impl_;
                 state.model_fit_workers=kernel.model_fit_workers;
                 state.model_fit_supports_eight=kernel.model_fit_supports_eight;
-                replica.fit=std::make_unique<FixedModelFit>(*replica.sequence,tree_,model_);
+                state.fit_threads_requested=kernel.fit_threads_requested;
+                replica.fit=std::make_unique<FixedModelFit>(*replica.sequence,tree_,model_,allow_category_trials_);
                 replica.fit->try_beagle_bands_=false;
                 replica.fit->use_classes_=use_classes_;
                 replica.fit->four_category_dtlx_model_fit_=four_category_dtlx_model_fit_;
@@ -4182,11 +4190,15 @@ double SequenceLikelihood::FixedModelFit::evaluate() {
         const unsigned requested = parallel && !tree_.nodes[tree_.root].leaf() ? kernel.model_fit_workers : 1;
         const bool split_patterns = kernel.taxa.size() >= 8192 && kernel.patterns.masks.size() >= 128;
         const unsigned workers = split_patterns && requested == 8 ? 8 : std::min(requested, 4u);
-        const bool category_lanes = four_category_dtlx_model_fit_ && workers == 1 &&
-            parallel_matrix_environment();
+        // Give an otherwise serial large native fit four category workers.
+        // Two independent stencil points fit in an eight-worker allocation.
+        const bool category_trials=allow_category_trials_ && kernel.shared_root &&
+            kernel.taxa.size()>=8192 && kernel.fit_threads_requested>=8 && kernel.fit_threads_requested<16;
+        const bool category_lanes = (four_category_dtlx_model_fit_ || category_trials) &&
+            workers == 1 && parallel_matrix_environment();
         if (category_lanes) {
             try {
-                workspace_ = std::make_unique<Workspace>(tree_, kernel, 4, true);
+                workspace_ = std::make_unique<Workspace>(tree_, kernel, 4, true, category_trials);
             } catch (const std::bad_alloc&) {
                 four_category_dtlx_model_fit_ = false;
             }

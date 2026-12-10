@@ -55,12 +55,13 @@ recorded in `long-sim-suite.json` and the sealed archive
 | Long simulation | Job | 1,100,000-evaluation endpoints | Whole process s | Sequence model fit s | Peak RSS MiB | RF to truth |
 | --- | --- | --- | ---: | ---: | ---: | ---: |
 | GTR+R4, 1,536 patterns | 135179071 | Both, exact match | 435.22 → 249.52 | 318.35 → 135.54 | 2793.14 → 2880.14 | 120 |
-| LG+R4, 768 patterns | 135179073 | Candidate, baseline running | — → 1117.79 | — → 622.89 | — → 5711.20 | 118 candidate |
+| LG+R4, 768 patterns | 135179073 | Candidate only | 1265.21 → 1117.79 | — → 622.89 | 5597.81 → 5711.20 | 120 → 118 |
 
 The DNA pair returned joint log-likelihood −6196280.068449685.
 The long-alignment experiment has a 1,250-second search safety ceiling.
-These are fixed-work checkpoints. The empirical and simulated RF columns
-use different references.
+The LG baseline stopped at 578,823 evaluations. The LG measurements
+therefore describe different completed work. The empirical and simulated
+RF columns use different references.
 
 The GNU build passed both focused sequence and parallel-search tests.
 The integrated Apple Clang Release/reference build passed 111 CTests.
