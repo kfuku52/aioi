@@ -67,7 +67,9 @@ spectral limit. A formerly rejected fixed DTLX fit on the 1,000-species
 Simulation B tree completes on Mac and GNU, with a reconciliation
 agreement of 3.13 × 10⁻¹³. The analytic rejection and admission controls,
 111 Release/reference tests, focused GNU and sanitizer tests and the
-560-outcome standing comparison passed.
+560-outcome standing comparison passed. The 10,000-copy GTR+R4
+reproduction also returned a verified endpoint at its eight-round
+limit, with RF 116 and zero independent reconciliation difference.
 [Failure and reproduction](validation/dtl-independent-witness-20261211.md)
 
 ## December 11 — Ordered medium species-tree solves

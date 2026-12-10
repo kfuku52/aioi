@@ -70,3 +70,30 @@ transfer `3.7920188014736353e-08` and loss `0.0019145475104774038` to the
 same eight-copy fixed input above. The baseline exited 2 and the complete
 fix exited 0. The verified joint log-likelihood was −2379.747842660115 and
 the independent reconciliation difference was 2.84 × 10⁻¹⁴.
+
+## DNA reproduction at 10,000 copies
+
+The GTR+R4/DTL reproduction used the signed 1,000-species Simulation B
+tree, 768 DNA columns, eight physical EPYC cores, fixed branch lengths,
+an eight-round limit and a 326,402-evaluation ceiling. The two
+executables ran on separate hosts and fitted slightly different rates.
+
+| Job | Verifier | Exit | Evaluations | Whole wall s | Peak RSS MiB | Verified joint log-likelihood | Unrooted RF to truth |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 135207397 | Earlier independent verifier | 2 | 326,402 | 2531.20 | 2630.53 | — | — |
+| 135207400 | Corrected independent verifier | 6 | 326,400 | 2923.15 | 2772.26 | −2,866,523.1751089026 | 116 |
+
+The earlier process had a finite search objective of
+−2,866,523.175173255 and aborted during independent final verification.
+The corrected process reached the round limit and returned a verified
+partial endpoint with zero difference between the reported and
+independently recomputed reconciliation likelihoods. The wall times
+describe these reproductions on separate hosts.
+
+Job 135218356 used the earlier fitted rates as exact fixed inputs:
+duplication `0.72903296054146838`, transfer `3.7920197403133345e-08`
+and loss `0.0019145093231606098`. It retained the signed species tree
+and used the first 64 DNA columns of one registered copy for each of
+eight selected species. The earlier verifier exited 2. The corrected
+verifier exited 0 and returned joint log-likelihood −747.1726597741967,
+with an independent reconciliation difference of zero.
