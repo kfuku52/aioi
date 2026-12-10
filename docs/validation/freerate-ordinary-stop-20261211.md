@@ -1,6 +1,6 @@
 # FreeRate changes through ordinary stopping
 
-December 11, 02:20 JST checkpoint.
+December 11, 03:29 JST checkpoint.
 
 The jobs use the published aioi `486674fe` (0.1.56-dev) as reference
 and sealed experiment binaries from the same source and GCC/BEAGLE
@@ -8,7 +8,9 @@ configuration. Each pair shares its data, options and pinned cores.
 The OG stage uses eight cores and auto-eta DTLX with adaptive radius-four
 SPR and a practical stop gain of 1. Simulation B uses 16 cores,
 GTR+R4 or LG+R4 with DTL, a fixed root, radius-four SPR and branch
-optimization.
+optimization. Its simulated alignments have 768 DNA or 256 protein
+columns. The separate 10,000-copy empirical Kew input has 472 protein
+columns.
 Elapsed time is the whole process as recorded by GNU time. RSS is
 peak process resident memory. The runs use usual search stopping
 with a 6,800-second search ceiling per arm.
@@ -18,17 +20,20 @@ with a 6,800-second search ceiling per arm.
 | Two model trials | Simulation B, 10000 | LG+R4 | time ceiling / retired | 6810.38 → — | 2580 → — | — | 135142445.0 |
 | Two model trials | Simulation B, 10000 | GTR+R4 | time ceiling / retired | 6811.46 → — | 2045 → — | — | 135143027.0 |
 | Scale-prefix experiment | OG0000057, 431 | LG+R4 | normal / normal | 1351.05 → 1388.72 | 1435 → 1433 | Exact, paired RF 0 | 135142825.10 |
-| Parallel branch profiles | OG0000056, 434 | GTR+R4 | running / normal | — → 5128.35 | — → 1468 | — | 135143170.15 |
+| Parallel branch profiles | OG0000056, 434 | GTR+R4 | normal / normal | 6289.49 → 5128.35 | 1478 → 1468 | Exact, paired RF 0 | 135143170.15 |
 | Positive-eta SPR | OG0000042, 502 | GTR+R4 | time ceiling / retired | 6803.26 → — | 572 → — | — | 135142937.1 |
 | Positive-eta SPR | OG0000042, 502 | LG+R4 | normal / normal | 2032.55 → 1937.54 | 800 → 799 | Exact, paired RF 0 | 135142937.2 |
 
-2/6 pairs completed at ordinary stops with exact
+3/6 pairs completed at ordinary stops with exact
 scientific outputs. The ordinary-stop equality check covers the
 model, rooted tree with branch lengths, RF, component and joint
 likelihoods, search trace and counted evaluations. RF is relative to
 the simulated true tree when available. Empirical paired RF compares
-the two returned tree topologies. On the 502-copy LG+R4 family the joint
-log-likelihood was −80,258.4464814963 with 10,829,318 charged evaluations.
+the two returned tree topologies. The 434-copy branch-profile pair
+matched joint log-likelihood −203,663.4488815119 with 26,543,737
+evaluations. Its trial took 18.5% less wall time. The 502-copy LG+R4
+family matched joint log-likelihood −80,258.4464814963 with 10,829,318
+evaluations.
 
 The long-budget jobs run when the earlier pair lacks two ordinary
 endpoints. The 10,000-copy jobs allow 12 hours of search time per arm
@@ -40,15 +45,19 @@ The Simulation B reference arms reached the short ceiling after
 (RF 56). The 502-copy GTR+R4 reference reached the same ceiling after
 33,893,025 evaluations. The output trees, traces and receipts were
 checked and archived before retiring the remaining short-budget arms.
-Job 135151486 is held until the extended jobs and the ordinary-stop
-medium-tree runs exit. It verifies the output inventories, joint and
-component likelihood differences, paired RF and timings.
+The extended Simulation B and 502-copy GTR+R4 jobs are running. The
+434-copy extension checks the completed receipt and skips the rerun.
+Job 135151486 verifies the output inventories, likelihood differences,
+paired RF and timings after the jobs exit. It writes
+`ordinary-stop-audit.json` and `ordinary-stop-table.md` to the Shirokane
+study directory.
 
 ## Integrated fixed-work control
 
 The integrated executable was compared with `486674fe` using all ten
-Triphyophyllum OGs and both substitution models at the 45,000-evaluation
-ceiling (135146521). The experiment alternated execution order relative
+Triphyophyllum OGs (400–600 copies, 1,389–2,889 DNA or 463–963 protein
+columns) and both substitution models at the 45,000-evaluation ceiling
+(135146521). The experiment alternated execution order relative
 to the initial comparison. 20/20 pairs reproduced the scientific
 endpoint. Among the eligible 400–499-copy exact pairs, the median
 wall reduction was 9.1% for DNA (7/7)

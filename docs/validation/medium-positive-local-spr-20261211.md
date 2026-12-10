@@ -33,8 +33,15 @@ The first array (135142098) used invalid fixed-eta syntax and produced
 18 argument failures. The replacement array uses `--x-rate fixed:0.2`.
 All six triplets reached the same counted work within each case.
 The 600-copy LG+R4 case also matched in the shorter reverse-order
-80,000-evaluation check (135143951.6), taking 202.45 and 188.20 seconds. Auto-eta comparisons at ordinary stopping are scheduled for both
-alphabets on OG0000042 in array 135142937.
+80,000-evaluation check (135143951.6), taking 202.45 and 188.20 seconds.
+
+In the 502-copy auto-eta LG+R4 comparison, both arms reached ordinary
+stopping at 10,829,318 evaluations (135142937.2). The complete scientific
+outputs matched, including joint log-likelihood −80,258.4464814963 and
+paired unrooted RF 0. Elapsed time was 2,032.55 → 1,937.54 seconds and
+peak RSS was 800 → 799 MiB. The GTR+R4 reference reached its short
+wall ceiling, and the extended comparison runs in 135150088.1.
+[Ordinary-stop comparisons](freerate-ordinary-stop-20261211.md)
 
 ## Standing comparison
 

@@ -4,9 +4,10 @@ The actual integrated executable reproduced all 20 matched
 45,000-evaluation DTLX endpoints on ten empirical OGs with both
 sequence models. At eight cores the median wall reductions on the
 seven eligible 400–499-copy OGs were 9.1% for GTR+R4 and 7.1% for
-LG+R4. The 502-copy auto-eta LG+R4 pair stopped normally at identical
-scientific outputs in 2,032.55 → 1,937.54 seconds. The checkpoint
-records the status of the remaining ordinary-stop jobs.
+LG+R4. Normal endpoints were identical for the 434-copy GTR+R4
+branch-profile pair (6,289.49 → 5,128.35 seconds) and the 502-copy
+LG+R4 positive-eta SPR pair (2,032.55 → 1,937.54 seconds).
+Three longer ordinary-stop comparisons are running on Shirokane.
 [Fixed-work and ordinary-stop evidence](validation/freerate-ordinary-stop-20261211.md)
 
 ## December 11 — Four trials on wide fixed-branch LG+R4 fits

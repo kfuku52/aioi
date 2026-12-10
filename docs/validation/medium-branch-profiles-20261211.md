@@ -56,7 +56,13 @@ The retained implementation uses the site-parallel profiles.
 The scale-prefix arms also both stopped normally in job 135142825.10
 with 5,673,127 evaluations and identical scientific outputs. The
 reference took 1,351.05 seconds and the prefix arm took 1,388.72 seconds.
-The site-parallel ordinary-stop check uses array 135143170.
+In the separate site-parallel ordinary-stop check (135143170.15),
+OG0000056 GTR+R4 took 6,289.49 → 5,128.35 seconds on the same eight
+cores, an 18.5% reduction. Both arms stopped after 26,543,737
+evaluations with identical likelihood, fitted model and tree including
+branch lengths. The independently calculated paired unrooted RF was 0.
+Peak RSS was 1,478 → 1,468 MiB.
+[Ordinary-stop comparisons](freerate-ordinary-stop-20261211.md)
 
 ## Validation
 
