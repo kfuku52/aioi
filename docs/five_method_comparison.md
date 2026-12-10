@@ -19,6 +19,24 @@ audit verified 560 inventories and 1,120 independent RF values.
 Partial, failed, timeout and missing counts are zero for every method.
 [Large fixed-η measurements](validation/large-positive-root-scans-20261211.md)
 
+Shirokane job 135239425 compared the installed GNU 13.2 builds on
+one pinned core on node-ff307. The baseline ran all 560 fits from
+08:33 to 08:39 JST. The candidate ran 336 fresh aioi fits from
+08:39 to 08:44 JST and reused 224 exact-key GeneRax fits from
+the same job. Both arms matched every scientific row and all
+336 fitted aioi states. The audit verified 1,120 inventories and
+2,240 independent RF values.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.2429 | 13.92 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0939 | 0.2460 | 13.95 |
+| aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 0.5020 | 9.95 |
+| aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 0.4748 | 10.07 |
+| aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 1.3111 | 11.26 |
+
+Partial, failed, timeout and missing counts are zero for every method.
+
 ## December 11 — Medium positive-η recipient means
 
 The Mac candidate ran 336 fresh aioi fits between 07:49 and 07:52

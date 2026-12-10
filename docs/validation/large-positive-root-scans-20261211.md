@@ -59,7 +59,9 @@ The Mac Release/reference build passed 111 tests. The targeted Mac
 ASan/UBSan run passed all ordered eta-positive root checks. The
 installed GNU build passed all 78 tests. The regression compares all
 637 root scores against the ordinary cursor at η = 0.2 and η = 1
-and checks interruption before a table can be published.
+and checks interruption before a table can be published. Both
+platforms matched all 560 scientific rows and 336 native fitted
+states in their standing comparisons.
 [Standing comparison](../five_method_comparison.md)
 
 The signed commands, input and binary digests, CPU placement,
