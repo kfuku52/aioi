@@ -46,6 +46,21 @@ std::string balanced(const char* prefix,unsigned a,unsigned b) {
     return "("+balanced(prefix,a,m)+","+balanced(prefix,m,b)+")";
 }
 std::string ladder(unsigned n) {std::string value="g0";for(unsigned i=1;i<n;++i) value="("+value+",g"+std::to_string(i)+")";return value;}
+void check_dense_pivot_panels() {
+    constexpr std::size_t n=541;
+    std::mt19937 rng(589);
+    std::vector<double> matrix(n*n),rhs(n);
+    for(std::size_t i=0;i<n;++i) {
+        rhs[i]=static_cast<double>(rng()%101)/101.;
+        for(std::size_t j=0;j<n;++j)
+            matrix[i*n+j]=i==j ? 1. : static_cast<double>(rng()%11)/8192.;
+    }
+    // Pivot both across panel boundaries and within the final short panel.
+    for(const auto [a,b]:{std::pair{0u,508u},std::pair{31u,32u},std::pair{33u,510u},std::pair{520u,540u}})
+        std::swap_ranges(matrix.begin()+a*n,matrix.begin()+(a+1)*n,matrix.begin()+b*n);
+    expect(aioi::detail::DenseLu(matrix).solve(rhs)==legacy_solve(matrix,rhs),
+           "Panel factorization changed the ordered dense solution");
+}
 void check_sparse_factor_substitution() {
     using Lu = aioi::detail::DenseLu;
     constexpr std::size_t n=511;
@@ -257,6 +272,7 @@ void check_parallel_tiles() {
 int main() {try {
     check_parallel_tiles();
     check_dense_root_directions();
+    check_dense_pivot_panels();
     check_repeated_coefficient_residuals();
     check_sparse_factor_substitution();
     check_leaf_verification_columns();

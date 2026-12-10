@@ -31,18 +31,43 @@ DenseLu::DenseLu(std::vector<double> matrix,bool reference):n_(static_cast<std::
     TimingScope timing(reference_?TimingPhase::reference_lu_factorization:TimingPhase::dtl_lu_factorization);
     if(!n_||n_*n_!=a_.size()) throw Error(ExitCode::numerical,"Dense LU requires a nonempty square matrix");
     prepare_residual_patterns();
-    for(std::size_t k=0;k<n_;++k) {
-        std::size_t pivot=k;for(std::size_t i=k+1;i<n_;++i) if(std::abs(a_[i*n_+k])>std::abs(a_[pivot*n_+k])) pivot=i;
-        if(std::abs(a_[pivot*n_+k])<1e-14) throw Error(ExitCode::numerical,"Singular branching-process linear system");
-        pivots_[k]=pivot;if(pivot!=k) for(std::size_t j=0;j<n_;++j) std::swap(a_[k*n_+j],a_[pivot*n_+j]);
-        // Each trailing element keeps its original k order. Explicitly keep
-        // the fixed multiplier outside the contiguous update to avoid alias
-        // reloads without changing pivot selection or floating-point rules.
-        const auto* pivot_row=a_.data()+k*n_;
-        for(std::size_t i=k+1;i<n_;++i) {
+    const std::size_t panel_width=!reference_ && n_>=511 ? 32 : n_;
+#if AIOI_NATIVE_AVX20_ENABLED
+    const bool vector_panels=panel_width<n_ && dense_avx::available_512();
+#endif
+    const auto update=[](double* row,const double* pivot,double multiplier,std::size_t first,std::size_t last) {
+        for(std::size_t j=first;j<last;++j) row[j]-=multiplier*pivot[j];
+    };
+    for(std::size_t begin=0;begin<n_;begin+=panel_width) {
+        const auto end=std::min(begin+panel_width,n_);
+        for(std::size_t k=begin;k<end;++k) {
+            std::size_t pivot=k;
+            for(std::size_t i=k+1;i<n_;++i) if(std::abs(a_[i*n_+k])>std::abs(a_[pivot*n_+k])) pivot=i;
+            if(std::abs(a_[pivot*n_+k])<1e-14) throw Error(ExitCode::numerical,"Singular branching-process linear system");
+            pivots_[k]=pivot;
+            auto* pivot_row=a_.data()+k*n_;
+            if(pivot!=k) std::swap_ranges(pivot_row,pivot_row+n_,a_.data()+pivot*n_);
+            // The pivot search sees the updated panel. Replay its deferred
+            // columns on the selected row in the original elimination order.
+            if(end<n_) for(std::size_t p=begin;p<k;++p)
+                update(pivot_row,a_.data()+p*n_,pivot_row[p],end,n_);
+            for(std::size_t i=k+1;i<n_;++i) {
+                auto* row=a_.data()+i*n_;
+                const double multiplier=row[k]/=pivot_row[k];
+                update(row,pivot_row,multiplier,k+1,end);
+            }
+        }
+        // Finalize the trailing rows while each row is resident in cache.
+        // Their multipliers follow any row swaps within the panel.
+        if(end<n_) for(std::size_t i=end;i<n_;++i) {
             auto* row=a_.data()+i*n_;
-            const double multiplier=row[k]/=pivot_row[k];
-            for(std::size_t j=k+1;j<n_;++j) row[j]-=multiplier*pivot_row[j];
+#if AIOI_NATIVE_AVX20_ENABLED
+            if(vector_panels) {
+                dense_avx::update_lu_panel(row,a_.data(),n_,begin,end);
+                continue;
+            }
+#endif
+            for(std::size_t p=begin;p<end;++p) update(row,a_.data()+p*n_,row[p],end,n_);
         }
     }
     index_sparse_factors();

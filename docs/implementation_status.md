@@ -1,3 +1,15 @@
+## December 11 — Ordered dense LU panels
+
+The optimized dense fallback applies pivot updates in 32-column
+panels and uses AVX512 for independent trailing columns when supported.
+At 1,999 rows, the six-observation medians fell from 1.499 to 0.290
+seconds on Genoa and from 0.952 to 0.330 seconds on Xeon with
+bit-identical solutions. With the direct witness already active, the
+Simulation B rate replay took 2.34 → 0.79 s and 2.05 → 0.82 s on those
+hosts with identical admissions and likelihoods. Release/reference
+passed 111/111 and all 560 exact standing inventories were verified.
+[Measurements](validation/dtl-lu-panels-20261211.md)
+
 ## December 11 — Direct tree-transfer certificates for DTL rates
 
 When a structured unit-RHS residual exceeds tolerance, certify

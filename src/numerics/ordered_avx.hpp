@@ -84,6 +84,32 @@ inline bool available_512() {
     return supported;
 }
 
+__attribute__((target("avx512f")))
+inline void update_lu_panel(double* row,const double* matrix,std::size_t size,
+                            std::size_t begin,std::size_t end) {
+    std::size_t j=end;
+    for(;size-j>=32;j+=32) {
+        auto a=_mm512_loadu_pd(row+j);
+        auto b=_mm512_loadu_pd(row+j+8);
+        auto c=_mm512_loadu_pd(row+j+16);
+        auto d=_mm512_loadu_pd(row+j+24);
+        for(std::size_t p=begin;p<end;++p) {
+            const auto multiplier=_mm512_set1_pd(row[p]);
+            const auto* pivot=matrix+p*size+j;
+            a=_mm512_sub_pd(a,_mm512_mul_pd(multiplier,_mm512_loadu_pd(pivot)));
+            b=_mm512_sub_pd(b,_mm512_mul_pd(multiplier,_mm512_loadu_pd(pivot+8)));
+            c=_mm512_sub_pd(c,_mm512_mul_pd(multiplier,_mm512_loadu_pd(pivot+16)));
+            d=_mm512_sub_pd(d,_mm512_mul_pd(multiplier,_mm512_loadu_pd(pivot+24)));
+        }
+        _mm512_storeu_pd(row+j,a);
+        _mm512_storeu_pd(row+j+8,b);
+        _mm512_storeu_pd(row+j+16,c);
+        _mm512_storeu_pd(row+j+24,d);
+    }
+    for(std::size_t p=begin;p<end;++p)
+        for(std::size_t tail=j;tail<size;++tail) row[tail]-=row[p]*matrix[p*size+tail];
+}
+
 __attribute__((target("avx512f"))) inline void forward_512(const double* matrix, std::size_t n, double* x) {
     constexpr std::size_t rows_per_group = 8;
     for (std::size_t i = 0; i < n; i += rows_per_group) {
