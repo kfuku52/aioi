@@ -4023,7 +4023,8 @@ SequenceLikelihood::FixedModelFit::~FixedModelFit() = default;
 
 unsigned SequenceLikelihood::FixedModelFit::default_trial_width(bool initial_fit) const {
     const auto& kernel=*owner_.impl_;
-    if(initial_fit && workspace_ && workspace_->persistent_category_workers) return 2;
+    if(initial_fit && workspace_ && workspace_->persistent_category_workers &&
+       kernel.fit_threads_requested/workspace_->workers>=2) return 2;
     if(initial_fit && kernel.taxa.size()>=8192 && kernel.fit_threads_requested>=16) {
         if(beagle_bands_ && kernel.fit_threads_requested>=32) return 4;
         if(model_.base=="GTR" || (model_.base=="LG" && kernel.shared_root)) return 2;
@@ -4201,15 +4202,16 @@ double SequenceLikelihood::FixedModelFit::evaluate() {
         const unsigned requested = parallel && !tree_.nodes[tree_.root].leaf() ? kernel.model_fit_workers : 1;
         const bool split_patterns = kernel.taxa.size() >= 8192 && kernel.patterns.masks.size() >= 128;
         const unsigned workers = split_patterns && requested == 8 ? 8 : std::min(requested, 4u);
-        // Give an otherwise serial large native fit four category workers.
-        // Two independent stencil points fit in an eight-worker allocation.
-        const bool category_trials=allow_category_trials_ && kernel.shared_root &&
-            kernel.taxa.size()>=8192 && kernel.fit_threads_requested>=8 && kernel.fit_threads_requested<16;
-        const bool category_lanes = (four_category_dtlx_model_fit_ || category_trials) &&
+        // Give an otherwise serial large native fit up to four category
+        // workers. Two independent stencils still require eight workers.
+        const bool persistent_categories=allow_category_trials_ && kernel.shared_root &&
+            kernel.taxa.size()>=8192 && kernel.fit_threads_requested>=2 && kernel.fit_threads_requested<16;
+        const bool category_lanes = (four_category_dtlx_model_fit_ || persistent_categories) &&
             workers == 1 && parallel_matrix_environment();
         if (category_lanes) {
+            const auto category_workers=std::min(kernel.fit_threads_requested,4u);
             try {
-                workspace_ = std::make_unique<Workspace>(tree_, kernel, 4, true, category_trials);
+                workspace_ = std::make_unique<Workspace>(tree_, kernel, category_workers, true, persistent_categories);
             } catch (const std::bad_alloc&) {
                 four_category_dtlx_model_fit_ = false;
             }

@@ -1,3 +1,16 @@
+## December 11 — Native FreeRate fits with smaller worker allocations
+
+Large eligible shared native FreeRate fits use up to four category
+workers when their class workspace would otherwise be serial. Two
+concurrent initial stencil trials still require enough workers for
+both groups. At four cores on 10,000-copy Simulation B, initial
+GTR+R4 and LG+R4 model fitting took 246.49 → 81.24 and
+325.04 → 81.18 seconds. The 1.1-million-evaluation likelihoods,
+branch-labelled trees, fitted models and RF matched. The CPU-limit
+and eight-core controls, 111 Mac Release/reference CTests, focused
+GNU checks and the standing five-method comparison passed.
+[Measurements and conditions](validation/free-rate-small-allocations-20261211.md)
+
 ## December 11 — Compact copy counts for medium transfer trees
 
 The ordinary scorer stores short copy-multiplicity rows as sparse
