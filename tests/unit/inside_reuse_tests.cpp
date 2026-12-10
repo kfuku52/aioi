@@ -35,13 +35,36 @@ void check_search_root_table() {
     }
     const auto table=backend.search_root_likelihoods(roots);
     expect(table && table->size()==637,"Search root table has the wrong number of scores");
-    aioi::RootInsideReuse reuse(&backend,gene);
-    std::size_t index=0;
-    while(roots.next()) {
-        const auto score=backend.evaluate(roots.view()).log_likelihood;
-        expect(table->at(index++)==score,"Search root table changed a score or the candidate order");
+    {
+        aioi::RootInsideReuse reuse(&backend,gene);
+        std::size_t index=0;
+        while(roots.next()) {
+            const auto score=backend.evaluate(roots.view()).log_likelihood;
+            expect(table->at(index++)==score,"Search root table changed a score or the candidate order");
+        }
+        expect(index==table->size(),"Search root table did not cover the traversal");
     }
-    expect(index==table->size(),"Search root table did not cover the traversal");
+
+    for(double eta:{.2,1.}) {
+        aioi::RootCandidates positive_roots(gene);
+        unsigned workers_used=1;
+        const auto positive=backend.search_positive_root_likelihoods(positive_roots,eta,1,&workers_used);
+        expect(positive && positive->size()==table->size() && workers_used==1,
+               "Positive-eta directional table is incomplete");
+        aioi::RootInsideReuse positive_reuse(&backend,gene,eta);
+        std::size_t index=0;
+        while(positive_roots.next()) {
+            const auto score=backend.evaluate(positive_roots.view(),eta).log_likelihood;
+            expect(positive->at(index++)==score,"Positive-eta directional release changed an ordered score");
+        }
+        expect(index==positive->size(),"Positive-eta table did not cover the traversal");
+    }
+    {
+        aioi::RootCandidates positive_roots(gene);
+        aioi::detail::CpuBudget budget({},advance_clock,.5,advance_clock);
+        expect(!backend.search_positive_root_likelihoods(positive_roots,.2,1),
+               "Interrupted positive-eta root scan returned incomplete scores");
+    }
 }
 void check_batched_search_root_table() {
     constexpr unsigned tips=4097;

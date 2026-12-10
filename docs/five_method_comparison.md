@@ -1,3 +1,24 @@
+## December 11 — Fixed positive-η directional root scores
+
+The Mac candidate ran 336 fresh aioi fits from 08:33 to 08:35
+JST on the 112-input, one-worker JC suite. The 224 exact-key
+GeneRax records retain the October 13, 17:18–17:20 JST
+measurements. The common wall ceiling was 60 seconds and aioi
+used a 500,000-evaluation ceiling. All 560 scientific rows and
+336 fitted aioi states matched the preceding Mac build. The
+audit verified 560 inventories and 1,120 independent RF values.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 0.2507 | 7.04 |
+| aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 0.2344 | 7.20 |
+| aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 0.5821 | 9.15 |
+
+Partial, failed, timeout and missing counts are zero for every method.
+[Large fixed-η measurements](validation/large-positive-root-scans-20261211.md)
+
 ## December 11 — Medium positive-η recipient means
 
 The Mac candidate ran 336 fresh aioi fits between 07:49 and 07:52

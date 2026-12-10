@@ -993,7 +993,18 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             EtaSeedWorkers seeds(parallel_root_eta && parameters_active && !profiles.enabled()?model.reconciliation:nullptr,current,options);
             const bool inactive_eta_profile=model.batch_inactive_root_eta &&
                 profile==RootInsideReuse::EtaProfile::inactive && !MemoryBudget::current();
-            const auto table=root_table(roots,false,inactive_eta_profile);
+            auto table=root_table(roots,false,inactive_eta_profile);
+            if(!table && options.batch_fixed_positive_roots && model.eta>0 && !model.profile_root_eta &&
+               !weights && detail::CpuBudget::wall_remaining().value_or(300.)>120.) {
+                if(const auto* dtl=dynamic_cast<const UndatedDtl*>(model.reconciliation)) {
+                    const auto available=count?count:roots.size();
+                    if(available && *available<=options.max_evaluations-result.evaluations) {
+                        TimingScope profile_table(TimingPhase::root_scoring);
+                        table=dtl->search_positive_root_likelihoods(
+                            roots,model.eta,options.spr_scoring_workers,&result.root_eta_workers_used);
+                    }
+                }
+            }
             if(stop_cpu()) return result;
             std::size_t root_index=0;
             ProgressWork work("root_edge",count);

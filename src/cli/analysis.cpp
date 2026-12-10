@@ -660,6 +660,13 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
         free_rate && report.model.categories==4 && !report.model.invariant &&
         !options.max_cpu_seconds && !options.memory_limit &&
         !supplied("--root-cache-mib") && !supplied("--inside-cache-mib");
+    effective_search.batch_fixed_positive_roots=infer && report.reconciliation=="DTLX" &&
+        constant_undated && eta>0 && options.input.x_rate!="auto" && options.root_search!="fixed" &&
+        !options.search.mad_rooting && !options.max_cpu_seconds && !options.memory_limit &&
+        !supplied("--root-cache-mib") && !supplied("--inside-cache-mib") &&
+        (report.model.base=="GTR" || report.model.base=="LG") &&
+        free_rate && report.model.categories==4 && !report.model.invariant &&
+        report.alignment.masks.size()>=8192;
     effective_search.stream_cold_nni_rechecks=infer && options.threads>=8 &&
         !options.max_cpu_seconds && !options.memory_limit && !options.search.optimize_branches &&
         report.reconciliation=="DTLX" && constant_undated && options.input.x_rate=="auto" &&

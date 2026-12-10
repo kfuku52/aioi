@@ -1,3 +1,16 @@
+## December 11 — Fixed positive-η directional root scores
+
+Eligible large GTR+R4 and LG+R4 DTLX scans reuse directed inside
+vectors for all roots at fixed positive η. The ordered search
+cursor verifies competitive placements. On 10,000-copy
+Simulation B with eight pinned cores, repeated whole-process
+times for 19,998 evaluations fell from 42.72 to 26.34 seconds
+for DNA and from 143.73 to 45.75 seconds for protein. Peak RSS
+rose by 62 and 139 MiB, respectively. Both exact pairs returned
+verified partial results with RF 120 to truth. A four-core
+protein holdout at η = 0.8 matched the result at RF 106.
+[Measurements and coverage](validation/large-positive-root-scans-20261211.md)
+
 ## December 11 — Recipient-mean reuse in medium positive-η searches
 
 Eligible medium species trees reuse immutable recipient projections

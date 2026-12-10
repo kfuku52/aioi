@@ -109,6 +109,10 @@ public:
         const RootCandidates&,unsigned workers,std::optional<std::size_t> prefix,
         bool allow_zero_transfer) const;
     std::optional<std::vector<double>> search_root_likelihoods_windowed(const RootCandidates&,unsigned workers) const;
+    // Conditional positive-eta scores in the same edge order. The search
+    // cursor verifies any placement that can improve the incumbent.
+    std::optional<std::vector<double>> search_positive_root_likelihoods(
+        const RootCandidates&,double eta,unsigned workers,unsigned* workers_used=nullptr) const;
     std::unique_ptr<UndatedDtl> root_eta_worker() const;
     std::unique_ptr<UndatedDtl> root_profile_worker() const;
     double log_probability(const Inside&) const;
@@ -152,7 +156,7 @@ private:
     struct RootWindow;
     std::optional<std::vector<double>> directional_root_likelihoods(
         const RootCandidates&,std::size_t max_workspace_bytes,bool search,unsigned workers=1,double eta=0.,
-        std::optional<std::size_t> prefix={},RootWindow* window=nullptr) const;
+        std::optional<std::size_t> prefix={},RootWindow* window=nullptr,unsigned* workers_used=nullptr) const;
     struct RecipientProjection {
         std::vector<double>* output;
         bool held;

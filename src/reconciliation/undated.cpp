@@ -1956,6 +1956,27 @@ std::optional<std::vector<double>> UndatedDtl::independent_x1_root_likelihoods(
        p.reference_aggregation!=RecipientAggregation::positive_subtrees) return std::nullopt;
     return directional_root_likelihoods(roots,max_workspace_bytes,false,1,eta);
 }
+std::optional<std::vector<double>> UndatedDtl::search_positive_root_likelihoods(
+        const RootCandidates& roots,double eta,unsigned workers,unsigned* workers_used) const {
+    const auto& p=*impl_;
+    if(!p.optimized || !p.reuse_inside || p.n<511 || p.n>2047 ||
+       !(eta>0 && eta<=1.) || p.hidden_bound>=.95 || p.triangular ||
+       p.optimized_solve!=OptimizedSolve::tree_elimination || MemoryBudget::current() ||
+       detail::CpuBudget::expired()) return std::nullopt;
+    try {
+        const auto work=with_parameters(p.parameters);
+        return work->directional_root_likelihoods(
+            roots,1536ULL*1024*1024,true,workers,eta,{},nullptr,workers_used);
+    } catch(const std::bad_alloc&) {
+        return std::nullopt;
+    } catch(const std::system_error&) {
+        return std::nullopt;
+    } catch(const Error& error) {
+        if(error.code()!=ExitCode::numerical && error.code()!=ExitCode::resource) throw;
+        return std::nullopt;
+    }
+}
+
 std::optional<std::vector<double>> UndatedDtl::search_root_likelihoods(const RootCandidates& roots) const {
     return search_root_likelihoods(roots,1);
 }
@@ -2020,7 +2041,7 @@ std::optional<std::vector<double>> UndatedDtl::search_root_likelihoods_windowed(
 }
 std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
         const RootCandidates& roots,std::size_t max_workspace_bytes,bool search,unsigned workers,double eta,
-        std::optional<std::size_t> prefix,RootWindow* window) const {
+        std::optional<std::size_t> prefix,RootWindow* window,unsigned* workers_used) const {
     const auto& p=*impl_;
     const auto count=roots.size();
     if(!count || (prefix && *prefix>*count)) return std::nullopt;
@@ -2029,7 +2050,7 @@ std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
     const auto output_end=window?window->end:prefix.value_or(*count);
     const bool restricted=prefix.has_value()||window;
     const auto& tree=roots.tree();
-    const bool ancestors=search && p.triangular;
+    const bool ancestors=search && eta==0 && p.triangular;
     const auto& adjacent=roots.adjacency();
     if(adjacent.empty()) return std::vector<double>{evaluate(tree,eta).log_likelihood};
     if(tree.nodes[tree.root].children.size()!=2) return std::nullopt;
@@ -2149,6 +2170,14 @@ std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
     if(search) {
         likelihoods.resize(output_end-output_begin);
         if(!restricted) for(auto& message:messages) message.remaining=message.consumer_count+1;
+        if(eta>0) {
+            // An X1 mixed join also reads each nonterminal operand's
+            // children, including at the final root of every edge.
+            for(const auto& message:messages) if(!message.terminal) {
+                const auto uses=message.consumer_count+1;
+                for(auto child:message.inputs) messages[child].remaining+=uses;
+            }
+        }
         if(!ancestors && edge_count>=8191 && lanes.empty()) {
             for(unsigned lane=1;lane<std::min(workers,4u);++lane) {
                 if(detail::CpuBudget::expired()) return std::nullopt;
@@ -2161,6 +2190,11 @@ std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
         if(--input.remaining || input.terminal) return;
         input.owned={};
         input.value=nullptr;
+    };
+    auto release_operand=[&](std::size_t id) {
+        if(eta>0 && !messages[id].terminal)
+            for(auto child:messages[id].inputs) release(child);
+        release(id);
     };
     auto publish=[&](std::size_t id) {
         auto& source=messages[id];
@@ -2187,6 +2221,31 @@ std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
         if(eta>0 || ancestors) pairs.push_back({a,b});
         if(ancestors) supports.push_back(p.context->lca(messages[a].support,messages[b].support));
     };
+    const auto join_terms=[&](const auto& terms,std::size_t parallel_minimum) {
+        if(!search) return join_batched(terms);
+        std::vector<Inside> out(terms.size());
+        const auto active=terms.size()<parallel_minimum ? 1u : static_cast<unsigned>(lanes.size()+1);
+        auto run=[&](unsigned lane) {
+            const auto& model=lane?*lanes[lane-1]:*this;
+            for(std::size_t i=lane;i<terms.size();i+=active)
+                out[i]=model.join_impl(*terms[i].first,*terms[i].second,false);
+        };
+        auto* session=TimingSession::current();
+        std::array<std::future<TimingSession::WorkerMetrics>,3> pending;
+        for(unsigned lane=1;lane<active;++lane)
+            pending[lane-1]=std::async(std::launch::async,[&,lane] {
+                TimingSession local(session!=nullptr);
+                run(lane);
+                return local.worker_metrics();
+            });
+        run(0);
+        for(unsigned lane=1;lane<active;++lane) {
+            const auto metrics=pending[lane-1].get();
+            if(session) session->merge_worker(metrics,active);
+        }
+        if(workers_used) *workers_used=std::max(*workers_used,active);
+        return out;
+    };
     auto mixed_values=[&] {
         struct Reverse {std::size_t inner,outer,other;double weight;};
         struct Work {std::size_t base;double weight;std::array<Reverse,4> reverse;unsigned count;};
@@ -2211,7 +2270,7 @@ std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
             }
             work.push_back(current);
         }
-        auto raw=join_batched(first);
+        auto raw=join_terms(first,16);
         std::vector<std::pair<const Inside*,const Inside*>> second;
         second.reserve(4*pairs.size());
         for(auto& current:work) for(unsigned k=0;k<current.count;++k) {
@@ -2219,7 +2278,7 @@ std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
             reverse.outer=second.size();
             second.emplace_back(&raw[reverse.inner],messages[reverse.other].value);
         }
-        const auto outer=join_batched(second);
+        const auto outer=join_terms(second,16);
         std::vector<Inside> values;
         values.reserve(work.size());
         for(const auto& current:work) {
@@ -2248,28 +2307,7 @@ std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
                 values.push_back(p.join_ancestors({*left,messages[a].support},
                                                   {*right,messages[b].support},supports[i]));
             }
-        } else if(search) {
-            values.resize(operands.size());
-            const unsigned active=operands.size()<8?1:static_cast<unsigned>(lanes.size()+1);
-            auto run=[&](unsigned lane) {
-                const auto& model=lane?*lanes[lane-1]:*this;
-                for(std::size_t i=lane;i<operands.size();i+=active)
-                    values[i]=model.join_impl(*operands[i].first,*operands[i].second,false);
-            };
-            auto* session=TimingSession::current();
-            std::array<std::future<TimingSession::WorkerMetrics>,3> pending;
-            for(unsigned lane=1;lane<active;++lane)
-                pending[lane-1]=std::async(std::launch::async,[&,lane] {
-                    TimingSession local(session!=nullptr);
-                    run(lane);
-                    return local.worker_metrics();
-                });
-            run(0);
-            for(unsigned lane=1;lane<active;++lane) {
-                const auto metrics=pending[lane-1].get();
-                if(session) session->merge_worker(metrics,active);
-            }
-        } else values=join_batched(operands);
+        } else values=join_terms(operands,8);
         p.cache_stats.joins+=values.size();
         timing_count(TimingCounter::dtl_joins,values.size());
         return values;
@@ -2299,14 +2337,14 @@ std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
             const auto unconditional=ancestors ? p.ancestor_log_probability({joined[i],supports[i]})
                                                : log_probability(joined[i]);
             likelihoods[edge-output_begin]=unconditional+correction;
-            release(2*edge);
-            release(2*edge+1);
+            release_operand(2*edge);
+            release_operand(2*edge+1);
         }
         ready_roots.erase(ready_roots.begin(),ready_roots.begin()+static_cast<std::ptrdiff_t>(root_count));
         for(std::size_t i=first;i<end;++i) {
             const auto id=ready[i];
             auto& message=messages[id];
-            if(search) for(auto input:message.inputs) release(input);
+            if(search) for(auto input:message.inputs) release_operand(input);
             const auto joined_index=root_count+i-first;
             message.owned=std::move(joined[joined_index]);
             if(ancestors) message.support=supports[joined_index];
