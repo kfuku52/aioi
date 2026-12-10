@@ -1,3 +1,14 @@
+## December 11 — Parallel trials on serial FreeRate workspaces
+
+The first large shared native pattern-class fit can run four ordered
+finite-difference trials when there are eight requested workers and
+one active scorer per trial. Eight-core Simulation B first-round DTL
+wall times fell 325.96 → 209.30 s for GTR+R4 and 599.21 → 423.68 s for
+LG+R4. Both pairs matched the exact scientific outputs, work and RF.
+The Mac Release/reference suite, both focused GNU checks and all 560
+standing fits passed.
+[Workloads and measurements](validation/serial-free-rate-trial-workspaces-20261211.md)
+
 ## December 11 — Subnormal BEAGLE partials
 
 Normalize positive subnormal maxima without an overflowing reciprocal

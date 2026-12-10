@@ -4017,7 +4017,16 @@ unsigned SequenceLikelihood::FixedModelFit::default_trial_width(bool initial_fit
         if(beagle_bands_ && kernel.fit_threads_requested>=32) return 4;
         if(model_.base=="GTR" || (model_.base=="LG" && kernel.shared_root)) return 2;
     }
+    if(initial_fit && use_parallel_serial_classes()) return 4;
     return use_parallel_serial_trials() ? 2u : 0u;
+}
+
+bool SequenceLikelihood::FixedModelFit::use_parallel_serial_classes() const {
+    // The compact scorer already knows the actual workers it can use on
+    // this immutable tree. Fill idle cores with independent stencil trials.
+    const auto& kernel=*owner_.impl_;
+    return workspace_ && workspace_->workers==1 && kernel.shared_root &&
+           kernel.taxa.size()>=8192 && kernel.fit_threads_requested>=8;
 }
 
 bool SequenceLikelihood::FixedModelFit::use_parallel_serial_trials() const {
@@ -4037,7 +4046,8 @@ std::size_t SequenceLikelihood::FixedModelFit::trial_width(unsigned requested) {
     const auto& kernel=*owner_.impl_;
     const bool serial_trials=use_parallel_serial_trials();
     if(trial_lanes_refused_ || (!serial_trials &&
-       ((!beagle_bands_ && !workspace_) || kernel.fit_threads_requested<16))) return 0;
+       ((!beagle_bands_ && !workspace_) ||
+        (kernel.fit_threads_requested<16 && !use_parallel_serial_classes())))) return 0;
     const auto lane_width=beagle_bands_ ? kernel.model_fit_workers : workspace_ ? workspace_->workers : 1;
     const auto width=std::min(requested,kernel.fit_threads_requested/lane_width);
     if(width<2) return 0;

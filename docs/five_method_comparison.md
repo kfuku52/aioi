@@ -1,3 +1,23 @@
+## December 11 — Serial FreeRate workspace trial verification
+
+The new Mac executable ran 336 fresh aioi fits from 04:35 to 04:37 JST on
+the 112-input, one-worker JC suite. The 224 exact-key GeneRax records
+retain the October 13, 17:18–17:20 JST measurements. The common wall
+ceiling was 60 seconds, and aioi also had a 500,000-evaluation ceiling.
+All 560 outcomes matched the preceding scientific fields and inventories.
+The independent audit checked 1,120 RF values.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.56-dev candidate | 112 / 112 | 0 | 0.1336 | 0.2401 | 7.09 |
+| aioi DTL | 0.1.56-dev candidate | 112 / 112 | 0 | 0.1046 | 0.2238 | 7.35 |
+| aioi DTLX | 0.1.56-dev candidate | 112 / 112 | 0 | 0.0866 | 0.5578 | 9.03 |
+
+Partial, failed, timeout and missing counts are zero for every method.
+[Separate 10,000-tip FreeRate comparisons](validation/serial-free-rate-trial-workspaces-20261211.md)
+
 ## December 11 — Subnormal BEAGLE partial verification
 
 The macOS build with the revised CPU plugin ran all 336 aioi fits afresh
