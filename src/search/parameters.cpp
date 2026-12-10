@@ -8,6 +8,11 @@
 #include "aioi/optimize.hpp"
 #include "aioi/error.hpp"
 #include <atomic>
+#include <cstdlib>
+#include <string_view>
+#if defined(__linux__)
+#include <sched.h>
+#endif
 #include <cerrno>
 #include <cfenv>
 #include <typeinfo>
@@ -28,6 +33,27 @@ namespace {
 constexpr double free_rate_weight_log_bound=16;
 constexpr double free_rate_ratio_bound=10000;
 constexpr double negative_infinity=-std::numeric_limits<double>::infinity();
+#if defined(__linux__)
+class CompactFitAffinity {
+public:
+    explicit CompactFitAffinity(bool enabled) {
+        if(!enabled || sched_getaffinity(0,sizeof(original_),&original_)!=0 ||
+           CPU_COUNT(&original_)<=8) return;
+        cpu_set_t selected;
+        CPU_ZERO(&selected);
+        for(int cpu=0;cpu<CPU_SETSIZE && CPU_COUNT(&selected)<8;++cpu)
+            if(CPU_ISSET(cpu,&original_)) CPU_SET(cpu,&selected);
+        changed_=sched_setaffinity(0,sizeof(selected),&selected)==0;
+    }
+    ~CompactFitAffinity() {
+        if(changed_) sched_setaffinity(0,sizeof(original_),&original_);
+    }
+private:
+    cpu_set_t original_;
+    bool changed_=false;
+};
+#endif
+
 // For a short reversible path, unordered substitutions are proportional to
 // pi[i]*pi[j]*R[i,j]. Every disjoint sister pair contributes at most once per site.
 bool estimate_sister_gtr(const Tree& tree,const Alignment& alignment,SubstitutionParameters& candidate) {
@@ -333,6 +359,9 @@ bool ParameterEstimator::fit_sequence(const Tree& tree,JointScore& score,std::si
 }
 bool ParameterEstimator::fit_sequence(const Tree& tree,JointScore& score,std::size_t& evaluations,std::size_t budget,bool screen_r4_starts) {
     TimingScope timing(TimingPhase::sequence_parameter_fit);
+#if defined(__linux__)
+    CompactFitAffinity affinity(screen_r4_starts && std::getenv("AIOI_FIT_COMPACT"));
+#endif
     SequenceLikelihood::FixedModelFit fixed(model_.sequence, tree, report_.model);
     auto consume=[&]() {if(evaluations>=budget || detail::CpuBudget::expired()) return false;++evaluations;++trials_;progress_poll();return true;};
     // Sequence likelihood is independent of reconciliation parameters. Updating
@@ -366,6 +395,7 @@ bool ParameterEstimator::fit_sequence(const Tree& tree,JointScore& score,std::si
     // even a fit on a reconstructed estimator first installs its own model.
     std::optional<std::pair<double,double>> installed_codon;
     auto install=[&](const SubstitutionParameters& p) {
+        TimingScope timing(TimingPhase::fit_install);
         const auto key=std::pair{p.kappa,p.omega};
         if(installed_codon && *installed_codon==key) {
             model_.sequence.update_site_categories(report_.model,p);
@@ -400,18 +430,65 @@ bool ParameterEstimator::fit_sequence(const Tree& tree,JointScore& score,std::si
     if(axes.size()>1) {
         const auto original=substitution_;auto best_parameters=original;auto best_score=score;
         std::vector<double> x,low,high;for(const auto& axis:axes) {x.push_back(axis.get(original));low.push_back(axis.low);high.push_back(axis.high);}
-        auto trial=[&](const auto& values,double& f) {
-            if(!consume()) return false;auto candidate=original;
+        auto parameters_at=[&](const auto& values) {
+            auto candidate=original;
             for(std::size_t i=0;i<axes.size();++i) axes[i].set(candidate,values[i]);
-            install(candidate);
-            auto s=score;s.sequence=fixed.evaluate();s.update_objective();f=s.objective;
-            if(f>best_score.objective) {best_parameters=candidate;best_score=s;}return true;
+            return candidate;
         };
-        const auto best=maximize_quasi_newton(x,score.objective,low,high,trial);
+        auto accept=[&](const SubstitutionParameters& candidate,double sequence) {
+            auto tested=score;
+            tested.sequence=sequence;
+            tested.update_objective();
+            if(tested.objective>best_score.objective) {
+                best_parameters=candidate;
+                best_score=tested;
+            }
+            return tested.objective;
+        };
+        auto trial=[&](const auto& values,double& f) {
+            if(!consume()) return false;
+            const auto candidate=parameters_at(values);
+            install(candidate);
+            f=accept(candidate,fixed.evaluate());
+            return true;
+        };
+        DifferenceBatch differences;
+        const auto* batch_setting=std::getenv("AIOI_FIT_TRIALS");
+        if(screen_r4_starts && batch_setting && !MemoryBudget::current() && !detail::CpuBudget::cpu_limited()) {
+            const unsigned requested=std::string_view(batch_setting)=="4" ? 4u : 2u;
+            differences=[&,requested](const auto& points,std::size_t first) {
+                std::vector<double> scores;
+                if(detail::CpuBudget::expired() || budget-evaluations<2) return scores;
+                const auto width=fixed.trial_width(requested);
+                const auto count=2*(std::min({width,points.size()-first,budget-evaluations})/2);
+                if(count==0) return scores;
+                std::vector<SubstitutionParameters> candidates;
+                std::vector<Substitution> models;
+                candidates.reserve(count);
+                models.reserve(count);
+                for(std::size_t i=0;i<count;++i) {
+                    candidates.push_back(parameters_at(points[first+i]));
+                    models.push_back(make_substitution(report_.model,report_.alignment.datatype,candidates.back()));
+                }
+                scores.resize(count);
+                if(!fixed.evaluate_trials(models,scores)) return std::vector<double>{};
+                for(std::size_t i=0;i<count;++i) {
+                    if(!consume()) { scores.resize(i-i%2); break; }
+                    scores[i]=accept(candidates[i],scores[i]);
+                    if(i%2 && !(std::isfinite(scores[i-1]) && std::isfinite(scores[i]))) {
+                        scores.resize(i+1);
+                        break;
+                    }
+                }
+                return scores;
+            };
+        }
+        const auto best=maximize_quasi_newton(x,score.objective,low,high,trial,60,{},differences);
         if(best_score.objective>score.objective+1e-8) ++updates_;
         substitution_=best_parameters;score=best_score;install(substitution_);
         if(!best.complete) return false;
     }
+    TimingScope scalar_timing(TimingPhase::fit_scalar);
     for(unsigned pass=0;pass<1;++pass) {
         const double before=score.objective;
         for(const auto& axis:axes) {

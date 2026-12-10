@@ -87,18 +87,20 @@ trace, stopping reason and work counts match.
 | GTR+R4 | 135105919 / node-2fdb1 | 8 → 8 | 813.48 → 807.97 | 3,016.03 → 2,996.83 | 499.54 → 499.56 | 18 |
 | GTR+R4 | 135105920 / node-e1ac5 | 8 → 16 | 779.48 → 622.48 | 2,916.28 → 2,836.19 | 499.84 → 716.22 | 18 |
 | GTR+R4 | 135105921 / node-0e153 | 8 → 32 | 804.12 → 574.70 | 2,968.45 → 3,025.07 | 499.51 → 1,153.52 | 18 |
+| GTR+R4 | 135105922 / node-2b0e5 | 8 → 64 | 740.12 → 503.51 | 2,777.11 → 3,232.18 | 500.03 → 1,545.11 | 18 |
 | LG+R4 | 135105923 / node-2fdb1 | 8 → 8 | 1,051.78 → 1,047.57 | 3,931.76 → 3,952.54 | 603.89 → 602.87 | 18 |
 | LG+R4 | 135105924 / node-b85d3 | 8 → 16 | 1,065.30 → 829.45 | 3,987.75 → 3,684.72 | 603.14 → 820.48 | 18 |
 | LG+R4 | 135105925 / node-08c0c | 8 → 32 | 1,045.80 → 748.70 | 3,904.12 → 3,850.16 | 603.20 → 1,255.84 | 18 |
+| LG+R4 | 135105926 / node-595db | 8 → 64 | 959.04 → 651.35 | 3,622.43 → 4,002.79 | 607.56 → 1,652.30 | 18 |
 | Triphyophyllum LG+R4 | 135105992 / node-e1ac5 | 8 → 16 | 1,125.14 → 1,061.25 | 2,743.99 → 3,041.63 | 802.65 → 840.93 | — |
 
-All six DNA fits used 4,115,932 evaluations and returned joint
+All eight DNA fits used 4,115,932 evaluations and returned joint
 log-likelihood −118486.93821461417. The mean active-core counts,
 computed as process CPU seconds divided by wall seconds, are
-4.56 at 16 allocated cores and 5.26 at 32 allocated cores.
-All six LG+R4 fits used 4,317,117 evaluations and returned joint
+4.56 at 16 allocated cores, 5.26 at 32 and 6.42 at 64.
+All eight LG+R4 fits used 4,317,117 evaluations and returned joint
 log-likelihood −77830.2756472904. The mean active-core counts are
-4.44 at 16 allocated cores and 5.14 at 32 allocated cores.
+4.44 at 16 allocated cores, 5.14 at 32 and 6.15 at 64.
 The empirical pair used 7,110,870 evaluations and returned joint
 log-likelihood −80195.31515666666. Both rooted trees and branch lengths
 match exactly.
@@ -276,9 +278,57 @@ concurrent candidate scoring workers. The GTR+R4 pair took 27.36 and
 Both pairs matched scientifically. These single local comparisons
 keep the prefetch experimental.
 
-## Outstanding measurements
+## Whole-process scaling and the next optimization
 
-At 14:41 JST the 64-core ordinary-stop pairs and 10k ML ladders were
-waiting in Grid Engine for single-node allocations. The dependent
-readout job is 135106225. It preserves successful, partial, failed
-and missing results.
+The 253-tip DTLX fits use the normal unrestricted-SPR stopping rule. The 10,000-tip DTL fits optimize the sequence model with the input root, branch lengths and reconciliation rates held fixed (transfer propensity zero). They search NNI and radius-four SPR neighborhoods. They stop at 800,000 evaluations and verify the returned score. The runner independently measures RF. Both cohorts are simulations, with 125 and 1,000 species in the respective species trees. The DNA and protein alignments have 768 and 256 columns, respectively. All runs use aioi 0.1.53-dev on AMD EPYC 9654 physical cores.
+
+| Tips / reconciliation | Sequence model | Cores | Elapsed s | Peak RSS MiB | Joint log-likelihood | RF to truth | Paired 8-core s | Job / node |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| 253 / DTLX | GTR+R4 | 8 | 807.97 | 499.56 | -118,486.938215 | 18 | 813.48 | 135105919 / node-2fdb1 |
+| 253 / DTLX | GTR+R4 | 16 | 622.48 | 716.22 | -118,486.938215 | 18 | 779.48 | 135105920 / node-e1ac5 |
+| 253 / DTLX | GTR+R4 | 32 | 574.70 | 1,153.52 | -118,486.938215 | 18 | 804.12 | 135105921 / node-0e153 |
+| 253 / DTLX | GTR+R4 | 64 | 503.51 | 1,545.11 | -118,486.938215 | 18 | 740.12 | 135105922 / node-2b0e5 |
+| 253 / DTLX | LG+R4 | 8 | 1,047.57 | 602.87 | -77,830.275647 | 18 | 1,051.78 | 135105923 / node-2fdb1 |
+| 253 / DTLX | LG+R4 | 16 | 829.45 | 820.48 | -77,830.275647 | 18 | 1,065.30 | 135105924 / node-b85d3 |
+| 253 / DTLX | LG+R4 | 32 | 748.70 | 1,255.84 | -77,830.275647 | 18 | 1,045.80 | 135105925 / node-08c0c |
+| 253 / DTLX | LG+R4 | 64 | 651.35 | 1,652.30 | -77,830.275647 | 18 | 959.04 | 135105926 / node-595db |
+| 10,000 / DTL | GTR+R4 | 8 | 201.54 | 2,810.67 | -2,757,955.876146 | 82 | 201.54 | 135106298 / node-e3000 |
+| 10,000 / DTL | GTR+R4 | 16 | 189.91 | 2,823.73 | -2,757,955.876146 | 82 | 201.54 | 135106298 / node-e3000 |
+| 10,000 / DTL | GTR+R4 | 32 | 191.37 | 2,873.89 | -2,757,955.876146 | 82 | 201.54 | 135106298 / node-e3000 |
+| 10,000 / DTL | GTR+R4 | 64 | 189.34 | 2,888.62 | -2,757,955.876146 | 82 | 201.54 | 135106298 / node-e3000 |
+| 10,000 / DTL | LG+R4 | 8 | 383.41 | 4,836.89 | -1,320,340.075793 | 82 | 383.41 | 135106300 / node-2b0e5 |
+| 10,000 / DTL | LG+R4 | 16 | 393.67 | 4,839.57 | -1,320,340.075793 | 82 | 383.41 | 135106300 / node-2b0e5 |
+| 10,000 / DTL | LG+R4 | 32 | 394.07 | 4,871.89 | -1,320,340.075793 | 82 | 383.41 | 135106300 / node-2b0e5 |
+| 10,000 / DTL | LG+R4 | 64 | 403.77 | 5,312.39 | -1,320,340.075793 | 82 | 383.41 | 135106300 / node-2b0e5 |
+
+Each medium-tree row is a paired run on one node. The 8-core control uses the compatibility executable and its paired candidate uses the reported width. Each large-tree model uses one allocation and one experimental scan executable for all four widths. DNA runs from 8 to 64 and protein runs from 64 to 8. Each cell has one timing observation. The four 64-core jobs finished on the Shirokane7 shared queue on node-e3000, node-2b0e5 and node-595db. Queue eligibility was widened to reach these nodes. Each archive records its node, CPU model and actual physical-core mask. RF is the unrooted Robinson–Foulds distance to the simulated true gene tree. Peak RSS is the measured maximum resident memory of the process.
+
+The completion audit covers 28 executions in 12 allocations, including four production-binary controls. It compares archive and member digests, raw returned scores, models, tree and branch lengths, search traces, stopping reasons and evaluations across widths. It also recomputes RF from each distinct inferred tree and the registered truth. For the 10k panel the production 8/16-core controls are jobs 135106775 and 135106776. Their scientific endpoints are included in the same equality check. The medium-tree compatibility and wide builds also precede the final source commit. The scan executable includes an experimental widening of short changed-row rechecks. These ML runs record zero native preparation calls, so the changed path is idle.
+
+| 10,000 tips | Cores | Initial fit s | Share of elapsed | Fit workers used | NNI sequence s | SPR sequence s | Mean active cores over entire run |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| GTR+R4 | 8 | 148.17 | 73.5% | 4 | 3.81 | 29.35 | 3.52 |
+| GTR+R4 | 16 | 146.09 | 76.9% | 4 | 1.12 | 22.18 | 3.85 |
+| GTR+R4 | 32 | 148.84 | 77.8% | 4 | 0.95 | 19.95 | 3.89 |
+| GTR+R4 | 64 | 148.90 | 78.6% | 4 | 0.69 | 18.72 | 3.98 |
+| LG+R4 | 8 | 275.05 | 71.7% | 8 | 8.76 | 72.90 | 2.59 |
+| LG+R4 | 16 | 296.31 | 75.3% | 8 | 3.59 | 65.44 | 2.76 |
+| LG+R4 | 32 | 301.73 | 76.6% | 8 | 3.91 | 61.16 | 2.78 |
+| LG+R4 | 64 | 307.03 | 76.0% | 8 | 2.81 | 64.53 | 3.06 |
+
+The initial-fit timer has exactly one call in every large-tree run. The phase timers are inclusive. Mean active cores equals user plus system CPU time divided by whole-process elapsed time.
+
+On the 253-tip DTLX runs, the matched 8-to-64-core elapsed reductions were 32.0% for DNA and 32.1% for protein. The DNA search used 4,115,932 evaluations at every width and the protein search used 4,317,117. The 64-core runs averaged 6.42 and 6.15 active cores, respectively.
+
+On the 10k panel, DNA took 6.1% less time at 64 cores than at eight. Sixteen cores came within 0.57 seconds of the 64-core result. Protein took 5.3% longer at 64 than at eight. Its initial fit cost an additional 32.0 seconds while the NNI and SPR sequence timers together fell by 14.3 seconds. The separate delivery-binary comparisons on other nodes also showed variation in initial fit time. Repeat both orders on the same allocation before choosing a default width.
+
+At 64 cores the first fit accounts for 78.6% of DNA wall and 76.0% of protein wall. Halving this fit while holding every other phase constant would reduce whole-run times from 189.3 to 114.9 seconds for DNA and from 403.8 to 250.3 seconds for protein. These are projections from the measured phase shares.
+
+### Next experiments
+
+1. Instrument the first fit on the existing 10k starts. Record wall time in model installation, matrix generation and publication, pruning, ordered site reduction, worker launch and wait, and the finite-difference, line-search and scalar optimizer stages. Capture trials, active worker counts and peak memory separately. The ordered traces charge 1,986 evaluations between initialization and the end of this fit for DNA, and 680 for protein. Measure how many are eligible for independent evaluation. [Sequence parameter fitter](../../src/search/parameters.cpp)
+2. Evaluate the independent finite-difference perturbations of one quasi-Newton gradient concurrently. Try two and four independent model workspaces first, with the current site bands inside each workspace and a single cap on all workers. The interior stencil has up to 28 scores for GTR+R4 and 12 for LG+R4. Publish scores in the current coordinate order and reserve only the evaluations available. Preserve state-dependent line searches and scalar refinements. Share immutable tree data, keep each mutable BEAGLE handle private and measure incremental RSS before widening. Test a budget that ends midway through a batch, ties and a wall deadline during a batch. [Finite-difference implementation](../../src/search/optimize.cpp)
+3. Compare persistent fit workers in compact physical-core groups against the current per-evaluation worker creation, using the same number of lanes. First-touch each mutable workspace on its assigned NUMA node. Test worker persistence and CPU placement separately before combining them with trial-level concurrency. Use a wider placement team only in the phases where it reduces whole-run elapsed time. [Fixed-tree scoring workers](../../src/sequence/likelihood.cpp)
+4. On 253-tip DTLX, profile the root/eta and SPR worker waits at ordinary stop. Test dynamically distributing funded two-root groups or overlapping the next funded reconciliation chunk with sequence scoring, one change at a time. Compare 32 and 64 cores directly on the same allocation in opposite run orders.
+
+Validate candidates first on the same two fixed-work 10k fits, then on the independent 10k simulation B and a Kew empirical locus with branch optimization enabled, plus the 253-tip DTLX ordinary stops. Run baseline and candidate in both orders on the same allocation. Use whole-process wall as the selection metric, report peak RSS and retain the existing precision, ordered scores, evaluation counts, tree and RF checks. Use normal-stop runs with branch optimization to establish effects on converged inference.

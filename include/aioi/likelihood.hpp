@@ -2,6 +2,7 @@
 #include "aioi/input.hpp"
 #include <memory>
 #include <array>
+#include <span>
 
 namespace aioi {
 class SequenceLikelihood;
@@ -112,18 +113,24 @@ private:
         ~FixedModelFit();
         double evaluate();
         void install(Substitution);
+        std::size_t trial_width(unsigned requested);
+        bool evaluate_trials(std::span<Substitution>,std::span<double>);
     private:
         struct BeagleBands;
         struct PatternBand;
         struct Workspace;
         SequenceLikelihood& owner_;
         const Tree& tree_;
+        const Model& model_;
         bool use_classes_;
         bool beagle_matrix_fit_;
         bool four_category_dtlx_model_fit_;
         bool try_beagle_bands_ = false;
         bool try_lg_row_pad_ = true;
         std::unique_ptr<BeagleBands> beagle_bands_;
+        struct TrialLanes;
+        std::unique_ptr<TrialLanes> trial_lanes_;
+        bool trial_lanes_refused_ = false;
         std::unique_ptr<Workspace> workspace_;
     };
     void set_substitution_impl(Substitution, bool update_backend);

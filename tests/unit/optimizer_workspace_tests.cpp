@@ -1,4 +1,5 @@
 #include "aioi/optimize.hpp"
+#include <algorithm>
 #include <cmath>
 #include <iostream>
 #include <stdexcept>
@@ -25,6 +26,34 @@ aioi::VectorMaximum fit(Point initial,std::size_t iterations,Calls& calls,bool n
     };
     return aioi::maximize_quasi_newton(std::move(initial),initial_value,lower,upper,evaluate,iterations,gradient);
 }
+
+void check_difference_batches() {
+    const Point start{.7,-.6,.8,-.5}, lower(4,-1), upper(4,1);
+    for(std::size_t budget:{1,2,3,5,9,17,1000}) {
+        std::vector<Point> serial,parallel;
+        const auto maximize=[&](auto& order,bool batched) {
+            auto evaluate=[&](const Point& point,double& value) {
+                if(order.size()==budget) return false;
+                order.push_back(point);
+                value=objective(point);
+                return true;
+            };
+            aioi::DifferenceBatch differences;
+            if(batched) differences=[&](const auto& stencil,std::size_t first) {
+                const auto count=2*(std::min({std::size_t{4},stencil.size()-first,budget-order.size()})/2);
+                std::vector<double> values(count);
+                for(std::size_t i=0;i<count;++i)
+                    expect(evaluate(stencil[first+i],values[i]),"Batch exceeded the evaluation budget");
+                return values;
+            };
+            return aioi::maximize_quasi_newton(start,objective(start),lower,upper,evaluate,60,{},differences);
+        };
+        const auto a=maximize(serial,false);
+        const auto b=maximize(parallel,true);
+        expect(serial==parallel && a.x==b.x && a.value==b.value && a.complete==b.complete,
+               "Batch order or optimum changed at the budget tail");
+    }
+}
 }
 int main() {try {
     Calls normal;const auto optimum=fit({.7,-.6,.8,-.5},60,normal);
@@ -38,5 +67,6 @@ int main() {try {
     expect(independent.x==optimum.x&&independent.value==optimum.value&&nested.gradient==normal.gradient&&nested.objective==normal.objective,"Nested optimization changed the outer fit");
     std::size_t calls=0;const auto empty=aioi::maximize_quasi_newton({},17,{}, {},[&](const Point&,double&){++calls;return false;});
     expect(empty.x.empty()&&empty.value==17&&empty.complete&&calls==0,"Empty optimization must not invoke callbacks");
+    check_difference_batches();
     std::cout<<"Optimizer workspace: append-only analytic callbacks, zero iterations, stationary state, nested fits and empty input passed\n";
 }catch(const std::exception& e) {std::cerr<<e.what()<<'\n';return 1;}}

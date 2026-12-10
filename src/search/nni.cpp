@@ -1,3 +1,4 @@
+#include <cstdlib>
 #include "aioi/version.hpp"
 #include "aioi/detail/spr_dtl_neighborhood.hpp"
 #include "aioi/detail/cpu_budget.hpp"
@@ -229,6 +230,8 @@ public:
         try {
             const auto width=std::min<std::size_t>({options.spr_scoring_workers,64,count_});
             group_=width>8?roots_per_group:1;
+            if(width>8 && std::getenv("AIOI_DYNAMIC_ROOTS"))
+                ordered_.resize(width*group_*lookahead_batches);
             if(width>8) {
                 // Keep the total cache allowance within that of eight existing lanes.
                 root_limits_.bytes=root_limits_.bytes*8/width;
@@ -257,7 +260,7 @@ public:
         const auto batch_width=width*group_;
         const auto batch=ordinal_/batch_width;
         auto& lane=*lanes_[(ordinal_/group_)%width];
-        auto& ready=lane.ready[slot(ordinal_,batch_width)];
+        auto& ready=result_slot(lane,ordinal_,batch_width);
 
         {
             std::lock_guard lock(mutex_);
@@ -296,6 +299,8 @@ public:
         changed_.notify_all();
 
         std::unique_lock lock(mutex_);
+        std::optional<TimingScope> wait;
+        if(!ready) wait.emplace(TimingPhase::root_profile_wait);
         while(!ready) {
             if(changed_.wait_for(lock,std::chrono::milliseconds(5),[&] {return ready.has_value();})) break;
             lock.unlock();
@@ -303,6 +308,7 @@ public:
             progress_poll();
             lock.lock();
         }
+        wait.reset();
         auto completed=std::move(*ready);
         ready.reset();
         lock.unlock();
@@ -333,21 +339,43 @@ private:
         return (ordinal/batch_width)%lookahead_batches*group_+ordinal%group_;
     }
 
+    std::optional<Completed>& result_slot(Lane& lane,std::size_t ordinal,std::size_t batch_width) {
+        return ordered_.empty() ? lane.ready[slot(ordinal,batch_width)] : ordered_[ordinal%ordered_.size()];
+    }
+
     void run_lane(Lane& lane,std::size_t first,std::size_t width,const JointScore& baseline,
                   double eta,double penalty,double precision,double center,
                   std::optional<double> hint,bool profile_timing) {
         const auto batch_width=width*group_;
+        std::size_t dynamic_end=0;
+        std::size_t dynamic_next=0;
         for(std::size_t i=0;;++i) {
-            const auto target=(i/group_)*batch_width+first*group_+i%group_;
-            if(target>=count_) break;
-            auto& ready=lane.ready[slot(target,batch_width)];
+            std::size_t target;
             {
                 std::unique_lock lock(mutex_);
-                changed_.wait(lock,[&] {
-                    return cancelled_.load(std::memory_order_relaxed) || (target<admitted_ && !ready);
-                });
+                if(ordered_.empty()) {
+                    target=(i/group_)*batch_width+first*group_+i%group_;
+                    if(target>=count_) break;
+                    changed_.wait(lock,[&] {
+                        return cancelled_.load(std::memory_order_relaxed) ||
+                            (target<admitted_ && !result_slot(lane,target,batch_width));
+                    });
+                } else {
+                    if(dynamic_next==dynamic_end) {
+                        changed_.wait(lock,[&] {
+                            return cancelled_.load(std::memory_order_relaxed) || next_group_==count_ ||
+                                next_group_<admitted_;
+                        });
+                        if(cancelled_.load(std::memory_order_relaxed) || next_group_==count_) return;
+                        dynamic_next=next_group_;
+                        dynamic_end=std::min(admitted_,next_group_+group_);
+                        next_group_=dynamic_end;
+                    }
+                    target=dynamic_next++;
+                }
                 if(cancelled_.load(std::memory_order_relaxed)) return;
             }
+            auto& ready=result_slot(lane,target,batch_width);
 
             Completed completed;
             try {
@@ -401,6 +429,8 @@ private:
     std::condition_variable changed_;
     std::atomic_bool cancelled_=false;
     std::vector<std::unique_ptr<Lane>> lanes_;
+    std::vector<std::optional<Completed>> ordered_;
+    std::size_t next_group_=0;
 };
  }
 RootEtaProfile profile_root_eta(const Tree& tree,const ReconciliationBackend& dtl,const JointScore& score,double eta,double penalty,std::size_t& evaluations,std::size_t budget,double precision,double center,std::optional<double> hint) {
@@ -1110,10 +1140,13 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         };
         // Ranked SPR moves form an ordered subsequence of the retained scan.
         std::optional<std::size_t> ranked_spr_radius;
+        const bool prefetch_spr=std::getenv("AIOI_PREFETCH_SPR")!=nullptr;
         auto evaluate_spr=[&](const CandidateTreeView& candidate,SprMove move,JointScore& score,
                               std::optional<detail::SprSequenceLikelihood>& batch,detail::DtlGraftLikelihood* grafts=nullptr,
                               detail::SprDtlScores* parallel=nullptr, detail::SprNeighborhoodStream* large=nullptr) {
             std::optional<double> likelihood;
+            if(parallel && prefetch_spr)
+                parallel->prefetch(options.max_evaluations-result.evaluations);
             if(batch&&result.evaluations<options.max_evaluations) {
                 likelihood=batch->score(move.pruned,move.target,options.max_evaluations-result.evaluations);
                 result.spr_scoring_workers_used=std::max(result.spr_scoring_workers_used,batch->workers_used());

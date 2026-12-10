@@ -27,6 +27,7 @@ public:
     }
     // Valid after a successful deadline poll during the search.
     static const char* stop_reason() { return active_->reason_; }
+    static bool cpu_limited() { return active_ && active_->limit_.has_value(); }
     static std::optional<double> snapshot() {
         return active_ ? std::optional<double>(active_->elapsed()) : std::nullopt;
     }

@@ -10,6 +10,9 @@ struct ScalarMaximum { double x, value; bool complete=true; std::size_t trials=0
 ScalarMaximum maximize_bounded(double lower,double upper,double initial,double value,
     const std::function<bool(double,double&)>& evaluate,double tolerance=1e-6,
     std::size_t iterations=48);
+// Score complete lower/upper pairs from the supplied offset in stencil order.
+// An empty result delegates the next pair to the ordinary trial callback.
+using DifferenceBatch = std::function<std::vector<double>(const std::vector<std::vector<double>>&, std::size_t)>;
 struct VectorMaximum {std::vector<double> x;double value;bool complete=true;};
 VectorMaximum maximize_simplex(std::vector<double> initial,double value,double lower,double upper,
     const std::function<bool(const std::vector<double>&,double&)>& evaluate,std::size_t iterations=160);
@@ -18,5 +21,6 @@ VectorMaximum maximize_simplex(std::vector<double> initial,double value,double l
 VectorMaximum maximize_quasi_newton(std::vector<double> initial,double value,
     const std::vector<double>& lower,const std::vector<double>& upper,
     const std::function<bool(const std::vector<double>&,double&)>& evaluate,std::size_t iterations=60,
-    const std::function<bool(const std::vector<double>&,double&,std::vector<double>&)>& analytic_gradient={});
+    const std::function<bool(const std::vector<double>&,double&,std::vector<double>&)>& analytic_gradient={},
+    const DifferenceBatch& differences={});
 }

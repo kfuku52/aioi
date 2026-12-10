@@ -98,6 +98,18 @@ bool SprDtlScores::restore_producer() {
     return true;
 }
 
+void SprDtlScores::prefetch(std::size_t remaining) {
+    if(!remaining || restore_required_ || current_.error || next_row_!=current_.rows.size() ||
+       next_worker_!=pending_.size() || CpuBudget::expired()) return;
+    try {
+        refill(remaining);
+    } catch(...) {
+        discard_blocks();
+        restore_required_=true;
+        throw;
+    }
+}
+
 std::optional<ReconciliationScore> SprDtlScores::next(SprMove move,std::size_t remaining) {
     if(!remaining || CpuBudget::expired()) return {};
     if(next_row_==current_.rows.size()) {
@@ -108,8 +120,11 @@ std::optional<ReconciliationScore> SprDtlScores::next(SprMove move,std::size_t r
             if(CpuBudget::expired()) return {};
             if(next_worker_==pending_.size()) throw std::logic_error("Missing requested parallel SPR placement");
             auto& task=pending_[next_worker_];
-            while(task.wait_for(std::chrono::milliseconds(2))!=std::future_status::ready) {
-                if(CpuBudget::expired()) return {};
+            if(task.wait_for(std::chrono::milliseconds(0))!=std::future_status::ready) {
+                TimingScope wait(TimingPhase::spr_profile_wait);
+                while(task.wait_for(std::chrono::milliseconds(2))!=std::future_status::ready) {
+                    if(CpuBudget::expired()) return {};
+                }
             }
             current_=collect(next_worker_++);
             next_row_=0;

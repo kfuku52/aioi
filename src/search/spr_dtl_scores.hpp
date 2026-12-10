@@ -18,6 +18,7 @@ public:
     static std::unique_ptr<SprDtlScores> make(const SprCandidates&,const UndatedDtl&,unsigned workers,
                                               InsideCacheLimits,double eta);
     ~SprDtlScores();
+    void prefetch(std::size_t remaining);
     std::optional<ReconciliationScore> next(SprMove,std::size_t remaining);
     unsigned workers_used() const noexcept {return activity_.peak();}
     SprScoringActivity& activity() noexcept {return activity_;}

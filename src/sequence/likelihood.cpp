@@ -1,3 +1,4 @@
+#include <cstdlib>
 #include "aioi/version.hpp"
 #include "aioi/likelihood.hpp"
 #include "fixed_model_pattern_classes.hpp"
@@ -1201,6 +1202,7 @@ struct SequenceLikelihood::Impl {
     std::vector<BeagleOperation> operations;
     std::vector<double> transition_buffer;
     unsigned model_fit_workers = 1;
+    unsigned fit_threads_requested = 1;
     bool model_fit_supports_eight = false;
     unsigned model_fit_workers_used = 1;
     unsigned branch_rescore_workers_used = 1;
@@ -3184,6 +3186,57 @@ struct ModelFitLaneResourceRefusal {};
 bool recoverable_fit_resource_failure(std::exception_ptr failure);
 }
 
+namespace {
+class FitTasks {
+public:
+    explicit FitTasks(std::size_t width) {
+        threads_.reserve(width-1);
+        for(std::size_t lane=1; lane<width; ++lane)
+            threads_.emplace_back([this,lane](std::stop_token stop) { worker(stop,lane); });
+    }
+
+    template<class Task>
+    void run(Task& task,std::size_t width) {
+        {
+            std::lock_guard lock(mutex_);
+            context_=&task;
+            invoke_=[](const void* context,std::size_t lane) { (*static_cast<const Task*>(context))(lane); };
+            width_=width;
+            pending_=width-1;
+            ++generation_;
+        }
+        ready_.notify_all();
+        task(0);
+        std::unique_lock lock(mutex_);
+        done_.wait(lock,[this] { return pending_==0; });
+    }
+
+private:
+    void worker(std::stop_token stop,std::size_t lane) {
+        std::size_t seen=0;
+        std::unique_lock lock(mutex_);
+        while(ready_.wait(lock,stop,[&] { return seen!=generation_; })) {
+            seen=generation_;
+            if(lane>=width_) continue;
+            auto* context=context_;
+            const auto invoke=invoke_;
+            lock.unlock();
+            invoke(context,lane);
+            lock.lock();
+            if(--pending_==0) done_.notify_one();
+        }
+    }
+
+    std::mutex mutex_;
+    std::condition_variable_any ready_;
+    std::condition_variable done_;
+    std::size_t generation_=0,width_=0,pending_=0;
+    const void* context_=nullptr;
+    void (*invoke_)(const void*,std::size_t)=nullptr;
+    std::vector<std::jthread> threads_;
+};
+}
+
 struct SequenceLikelihood::FixedModelFit::Workspace {
     const unsigned workers;
     const bool recover_lane_resources;
@@ -3195,6 +3248,7 @@ struct SequenceLikelihood::FixedModelFit::Workspace {
     double shortest_log_length=std::numeric_limits<double>::infinity();
     std::optional<PatternBand> first;
     std::unique_ptr<PatternBand> second;
+    std::unique_ptr<FitTasks> pruning_workers;
 
     static bool consider_frontier(const Tree& tree, const Impl& kernel, unsigned count) {
 #if AIOI_NATIVE_AVX20_ENABLED
@@ -3331,7 +3385,24 @@ struct SequenceLikelihood::FixedModelFit::Workspace {
         auto* session = TimingSession::current();
         std::array<TimingSession::WorkerMetrics, 7> metrics{};
         std::exception_ptr launch_error;
-        {
+        if(std::getenv("AIOI_FIT_REUSE")) {
+            try {
+                if(!pruning_workers) pruning_workers=std::make_unique<FitTasks>(workers);
+            } catch(...) {
+                if(!recover_lane_resources) throw;
+                launch_error=std::current_exception();
+            }
+            if(!launch_error) {
+                const auto prune=[&](std::size_t worker) noexcept {
+                    if(worker==0) { run(0); return; }
+                    TimingSession local(session!=nullptr);
+                    { TimingScope pruning(TimingPhase::native_prepare); run(static_cast<unsigned>(worker)); }
+                    if(session) metrics[worker-1]=local.worker_metrics();
+                };
+                TimingScope dispatch(TimingPhase::fit_band_dispatch);
+                pruning_workers->run(prune,workers);
+            }
+        } else {
             std::vector<std::jthread> threads;
             auto launch = [&](unsigned worker) {
                 threads.emplace_back([&, worker] {
@@ -3422,6 +3493,9 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
     const unsigned lane_workers;
     std::array<std::unique_ptr<SequenceLikelihood>, 4> lanes;
     std::array<double, maximum_gtr_patterns> sites;
+    std::unique_ptr<FitTasks> pruning_workers;
+    std::unique_ptr<Impl::MatrixBatch> shared_matrix_workers;
+    std::unique_ptr<double[]> shared_matrix_tile;
 
     static bool supports_pattern_count(std::size_t states, std::size_t count, bool exactly_eight_workers) {
         if (states == 4) {
@@ -3724,16 +3798,27 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
         }
 
         std::unique_ptr<double[]> tile;
-        Batch batch(source);
+        std::unique_ptr<Batch> temporary;
+        auto* packet=shared_matrix_workers.get();
         const unsigned workers=count*lane_workers;
         try {
-            tile=std::make_unique_for_overwrite<double[]>(Batch::edges*values);
-            batch.start(workers,false);
-        } catch (const std::bad_alloc&) {
+            if(!packet) {
+                tile=std::make_unique_for_overwrite<double[]>(Batch::edges*values);
+                temporary=std::make_unique<Batch>(source);
+                temporary->start(workers,false);
+                packet=temporary.get();
+                if(std::getenv("AIOI_FIT_MATRIX_REUSE")) {
+                    shared_matrix_tile=std::move(tile);
+                    shared_matrix_workers=std::move(temporary);
+                }
+            }
+        } catch(const std::bad_alloc&) {
             return false;
-        } catch (const std::system_error&) {
+        } catch(const std::system_error&) {
             return false;
         }
+        auto& batch=*packet;
+        double* const matrix_tile=shared_matrix_tile ? shared_matrix_tile.get() : tile.get();
         if (auto* timing=TimingSession::current()) timing->note_concurrency(workers);
         for (auto* band:bands)
             band->matrix_lengths.resize(nodes,std::numeric_limits<double>::quiet_NaN());
@@ -3743,8 +3828,8 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
             const auto chunk=order.subspan(begin,std::min(Batch::edges,order.size()-begin));
             const bool computed=batch.plan(tree,chunk,true);
             if (computed) {
-                batch.fill(tile.get());
-                batch.finish_shared(tile.get());
+                batch.fill(matrix_tile);
+                batch.finish_shared(matrix_tile);
             }
             std::size_t rows=0;
             for (auto id:chunk) {
@@ -3753,7 +3838,7 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
                     const auto length=tree.nodes[id].length.value_or(.1);
                     for (std::size_t cat=0;cat<Batch::categories;++cat) {
                         const double effective=length*source.substitution.rates[cat];
-                        source.copy_transition(effective,{tile.get()+rows*values+cat*Batch::width,Batch::width});
+                        source.copy_transition(effective,{matrix_tile+rows*values+cat*Batch::width,Batch::width});
                     }
                 }
                 edges[rows++]=id;
@@ -3764,7 +3849,7 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
                 try {
                     for (std::size_t row=0;row<rows;++row) {
                         const auto id=edges[row];
-                        band.publish_lg_matrix(band.transition_id(id),tile.get()+row*values,
+                        band.publish_lg_matrix(band.transition_id(id),matrix_tile+row*values,
                                                "shared fit transition matrix");
                         band.matrix_lengths[id]=tree.nodes[id].length.value_or(.1);
                     }
@@ -3790,8 +3875,19 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
         return true;
     }
 
-    double evaluate(const Tree& tree, Impl& kernel) {
-        share_matrices(tree);
+    void install(const Substitution& model) {
+        for(std::size_t lane=0;lane<count;++lane) lanes[lane]->set_substitution(model);
+    }
+
+    unsigned workers_used() const {
+        unsigned total=0;
+        for(std::size_t lane=0;lane<count;++lane)
+            total+=std::max(1u,lanes[lane]->model_fit_workers_used());
+        return total;
+    }
+
+    double evaluate(const Tree& tree, const Patterns& patterns) {
+        { TimingScope matrices(TimingPhase::fit_matrices); share_matrices(tree); }
         std::array<std::exception_ptr, 4> errors;
         std::exception_ptr launch_error;
         const auto run = [&](std::size_t lane) {
@@ -3806,20 +3902,27 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
         };
         auto* session = TimingSession::current();
         std::array<TimingSession::WorkerMetrics, 3> metrics;
-        {
-            std::array<std::jthread, 3> workers;
+        const auto prune=[&](std::size_t lane) noexcept {
+            if(lane==0) {run(lane); return;}
             try {
-                for (std::size_t lane = 1; lane < count; ++lane) {
-                    workers[lane - 1] = std::jthread([&, lane] {
-                        TimingSession local(session != nullptr);
-                        run(lane);
-                        if (session) metrics[lane - 1] = local.worker_metrics();
-                    });
-                }
-            } catch (...) {
-                launch_error = std::current_exception();
+                TimingSession local(session!=nullptr);
+                run(lane);
+                if(session) metrics[lane-1]=local.worker_metrics();
+            } catch(...) { errors[lane]=std::current_exception(); }
+        };
+        {
+            TimingScope dispatch(TimingPhase::fit_band_dispatch);
+            if(std::getenv("AIOI_FIT_REUSE")) {
+                if(!pruning_workers) pruning_workers=std::make_unique<FitTasks>(count);
+                pruning_workers->run(prune,count);
+            } else {
+                std::array<std::jthread, 3> workers;
+                try {
+                    for(std::size_t lane=1;lane<count;++lane)
+                        workers[lane-1]=std::jthread(prune,lane);
+                } catch(...) { launch_error=std::current_exception(); }
+                if(!launch_error) prune(0);
             }
-            if (!launch_error) run(0);
         }
         if (session && !launch_error)
             for (std::size_t lane = 1; lane < count; ++lane)
@@ -3831,13 +3934,10 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
         if (launch_error) std::rethrow_exception(launch_error);
         for (const auto& error : errors)
             if (error) std::rethrow_exception(error);
-        unsigned workers_used = 0;
-        for (std::size_t lane = 0; lane < count; ++lane)
-            workers_used += std::max(1u, lanes[lane]->model_fit_workers_used());
-        kernel.model_fit_workers_used = std::max(kernel.model_fit_workers_used, workers_used);
-        double total = 0;
-        for (std::size_t site = 0; site < kernel.patterns.weights.size(); ++site)
-            total += sites[site] * kernel.patterns.weights[site];
+        TimingScope reduce(TimingPhase::fit_ordered_sum);
+        double total=0;
+        for(std::size_t site=0;site<patterns.weights.size();++site)
+            total+=sites[site]*patterns.weights[site];
         if (std::isnan(total) || total == std::numeric_limits<double>::infinity())
             throw Error(ExitCode::numerical, "Invalid sequence log likelihood");
         return total;
@@ -3845,7 +3945,7 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
 };
 
 SequenceLikelihood::FixedModelFit::FixedModelFit(SequenceLikelihood& owner, const Tree& tree, const Model& model)
-    : owner_(owner), tree_(tree), use_classes_(false), beagle_matrix_fit_(false),
+    : owner_(owner), tree_(tree), model_(model), use_classes_(false), beagle_matrix_fit_(false),
       four_category_dtlx_model_fit_(std::exchange(owner.impl_->four_category_dtlx_model_fit, false)) {
     const auto& kernel = *owner.impl_;
     const bool eligible_backend=kernel.shared_root||(kernel.adaptive_model_fit_classes&&kernel.beagle_subtree_scales);
@@ -3878,7 +3978,92 @@ SequenceLikelihood::FixedModelFit::FixedModelFit(SequenceLikelihood& owner, cons
                      kernel.patterns.weights.size() >= 16)) &&
                    kernel.patterns.weights.size() <= std::numeric_limits<std::uint32_t>::max();
 }
+struct SequenceLikelihood::FixedModelFit::TrialLanes {
+    struct Replica {
+        std::unique_ptr<SequenceLikelihood> sequence;
+        std::unique_ptr<FixedModelFit> fit;
+        std::unique_ptr<BeagleBands> bands;
+    };
+    explicit TrialLanes(std::size_t width): replicas(width-1), workers(width) {}
+    std::vector<Replica> replicas;
+    FitTasks workers;
+};
+
 SequenceLikelihood::FixedModelFit::~FixedModelFit() = default;
+
+std::size_t SequenceLikelihood::FixedModelFit::trial_width(unsigned requested) {
+    const auto& kernel=*owner_.impl_;
+    if(trial_lanes_refused_ || (!beagle_bands_ && !workspace_) || kernel.fit_threads_requested<16) return 0;
+    const auto lane_width=beagle_bands_ ? kernel.model_fit_workers : workspace_->workers;
+    const auto width=std::min(requested,kernel.fit_threads_requested/lane_width);
+    if(width<2) return 0;
+    if(!trial_lanes_) try {
+        auto group=std::make_unique<TrialLanes>(width);
+        for(auto& replica:group->replicas) {
+            if(beagle_bands_) {
+                replica.bands=std::make_unique<BeagleBands>(owner_,tree_,beagle_matrix_fit_,
+                    beagle_bands_->matrix_plan,beagle_bands_->lg_row_pad);
+            } else {
+                replica.sequence.reset(new SequenceLikelihood(std::make_unique<Impl>(
+                    kernel.patterns,kernel.substitution,kernel.incremental,kernel.share_requested,0)));
+                auto& state=*replica.sequence->impl_;
+                state.model_fit_workers=kernel.model_fit_workers;
+                state.model_fit_supports_eight=kernel.model_fit_supports_eight;
+                replica.fit=std::make_unique<FixedModelFit>(*replica.sequence,tree_,model_);
+                replica.fit->try_beagle_bands_=false;
+                replica.fit->use_classes_=true;
+                replica.fit->four_category_dtlx_model_fit_=four_category_dtlx_model_fit_;
+                state.adaptive_model_fit_classes=kernel.adaptive_model_fit_classes;
+            }
+        }
+        trial_lanes_=std::move(group);
+    } catch(...) {
+        if(!recoverable_fit_resource_failure(std::current_exception())) throw;
+        trial_lanes_refused_=true;
+        return 0;
+    }
+    return width;
+}
+
+bool SequenceLikelihood::FixedModelFit::evaluate_trials(std::span<Substitution> models,std::span<double> scores) {
+    TimingScope dispatch(TimingPhase::fit_trial_dispatch);
+    const auto width=models.size();
+    auto* timing=TimingSession::current();
+    std::array<std::exception_ptr,4> errors;
+    std::array<TimingSession::WorkerMetrics,3> metrics;
+    auto& kernel=*owner_.impl_;
+    const auto run=[&](std::size_t lane) noexcept {
+        try {
+            TimingSession local(timing && lane!=0);
+            if(beagle_bands_) {
+                auto& scorer=lane==0 ? *beagle_bands_ : *trial_lanes_->replicas[lane-1].bands;
+                { TimingScope install(TimingPhase::fit_install); scorer.install(models[lane]); }
+                scores[lane]=scorer.evaluate(tree_,kernel.patterns);
+            } else {
+                auto& fit=lane==0 ? *this : *trial_lanes_->replicas[lane-1].fit;
+                { TimingScope install(TimingPhase::fit_install); fit.install(std::move(models[lane])); }
+                scores[lane]=fit.evaluate();
+            }
+            if(timing && lane!=0) metrics[lane-1]=local.worker_metrics();
+        } catch(...) { errors[lane]=std::current_exception(); }
+    };
+    trial_lanes_->workers.run(run,width);
+    for(const auto& error:errors)
+        if(error && !recoverable_fit_resource_failure(error)) std::rethrow_exception(error);
+    if(std::any_of(errors.begin(),errors.end(),[](const auto& error) { return bool(error); })) {
+        trial_lanes_.reset();
+        trial_lanes_refused_=true;
+        return false;
+    }
+    unsigned workers=beagle_bands_ ? beagle_bands_->workers_used() : workspace_->workers;
+    for(std::size_t lane=1;lane<width;++lane) {
+        const auto& replica=trial_lanes_->replicas[lane-1];
+        workers+=replica.bands ? replica.bands->workers_used() : replica.sequence->model_fit_workers_used();
+    }
+    kernel.model_fit_workers_used=std::max(kernel.model_fit_workers_used,workers);
+    if(timing) for(std::size_t lane=1;lane<width;++lane) timing->merge_worker(metrics[lane-1],workers);
+    return true;
+}
 
 void SequenceLikelihood::FixedModelFit::install(Substitution model) {
     if (!beagle_bands_) {
@@ -3887,8 +4072,7 @@ void SequenceLikelihood::FixedModelFit::install(Substitution model) {
     }
     owner_.set_substitution_impl(std::move(model), false);
     try {
-        for (std::size_t lane = 0; lane < beagle_bands_->count; ++lane)
-            beagle_bands_->lanes[lane]->set_substitution(owner_.impl_->substitution);
+        beagle_bands_->install(owner_.impl_->substitution);
     } catch (...) {
         beagle_bands_.reset();
         try_beagle_bands_ = false;
@@ -3916,7 +4100,12 @@ double SequenceLikelihood::FixedModelFit::evaluate() {
                     beagle_bands_ = std::make_unique<BeagleBands>(owner_, tree_, beagle_matrix_fit_,
                                                                  std::move(short_plan),try_lg_row_pad_);
             }
-            if (beagle_bands_) return beagle_bands_->evaluate(tree_, *owner_.impl_);
+            if(beagle_bands_) {
+                auto& kernel=*owner_.impl_;
+                const double score=beagle_bands_->evaluate(tree_,kernel.patterns);
+                kernel.model_fit_workers_used=std::max(kernel.model_fit_workers_used,beagle_bands_->workers_used());
+                return score;
+            }
             break;
         } catch (const LgFitRowPadRefusal&) {
             beagle_bands_.reset();
@@ -3982,6 +4171,7 @@ void SequenceLikelihood::set_model_fit_workers(unsigned workers) {
     if(workers<8 && impl_->substitution.states==4 && !impl_->private_fit_band)
         impl_->promote_fixed_root();
     impl_->model_fit_workers = std::clamp(workers, 1u, 8u);
+    impl_->fit_threads_requested = workers;
     impl_->model_fit_supports_eight = workers >= 8;
 }
 unsigned SequenceLikelihood::model_fit_workers_used() const { return impl_->model_fit_workers_used; }
@@ -4829,6 +5019,9 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
         parallel_matrix_environment() && std::any_of(order.begin(),order.end(),[&](NodeId id) {
             return impl_->needs_matrix(tree,id);
         });
+    auto fit_timing=beagle_matrix_fit || impl_->private_fit_band ? TimingPhase::fit_matrices : TimingPhase::count;
+    std::optional<TimingScope> matrices_timing;
+    if(fit_timing!=TimingPhase::count) matrices_timing.emplace(fit_timing);
     if(!parallel_fit) {
         for(auto id:order) visit.template operator()<false>(id,nullptr);
     } else {
@@ -4860,6 +5053,9 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
             } else for(auto id:chunk) visit.template operator()<false>(id,nullptr);
         }
     }
+    matrices_timing.reset();
+    std::optional<TimingScope> pruning_timing;
+    if(fit_timing!=TimingPhase::count) pruning_timing.emplace(TimingPhase::fit_prune);
     timing_count(TimingCounter::sequence_partials,operations.size());
     const int root=buffer[tree.root];
     int cumulative=tips-1;

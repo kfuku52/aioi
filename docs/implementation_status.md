@@ -1,3 +1,25 @@
+## December 10 — Parallel first-fit experiments
+
+The Release build adds timings for optimizer stages, model installation,
+transition preparation, pruning, site sums and ordered root/SPR waits.
+The experimental FreeRate switches enable independent finite-difference
+scoring, persistent fit workers, compact CPU placement and earlier
+root/SPR work. All 111 Release/reference CTests and three focused
+optimizer and search tests passed. The standing comparison reproduced
+all 560 scientific rows. On 10,000 tips the two-trial native prototype
+shortened simulated DNA fits by 9.5–16.8% over a fixed 127-evaluation
+interval. Protein and empirical fits were within a few percent.
+With branch optimization enabled at 1,000,000 evaluations, the DNA
+pair took 86.27 and 83.17 seconds. The corresponding protein pair took
+244.63 and 246.07 seconds. Both returned identical models, scores,
+trees, traces and RF. At 32 Shirokane cores the fixed-branch GTR+R4
+trial improved whole-process elapsed time by 29.9–32.6% using four
+model workspaces. Both ordered crossovers reproduced the scientific
+endpoints and RF. The 253-tip DTLX dynamic root crossover completed
+ordinary-stop inference in 555.65 seconds against 571.72 seconds at
+32 physical cores, with identical scientific results.
+[Measurement protocol and evidence](validation/sequence-model-fit-parallel-20261210.md)
+
 ## December 10 — Wider FreeRate search workers
 
 The scaling candidate retains eligible eight-worker FreeRate kernels when
@@ -7,9 +29,13 @@ rescoring, and reuses workers across site blocks in large radius-four
 SPR. The macOS Release/reference suite passed 111 CTests and the standing
 one-worker suite reproduced all 560 scientific endpoints. Shirokane
 ordinary-stop comparisons on 253 tips reduce wall time by 20.1–22.1%
-at 16 cores and by 28.4–28.5% at 32 cores with exact paired scientific
-outputs. The 10,000-tip sequence replays reproduce every NNI and SPR
-score and shorten both scoring stages. [Protocol and evidence](validation/free-rate-core-scaling-20261210.md)
+at 16 cores, 28.4–28.5% at 32 and 32.0–32.1% at 64, with exact paired
+scientific outputs. On the 10,000-tip DTL ML panel at 800,000 evaluations
+and fixed branch lengths, 8 to 64 cores reduced whole-process elapsed time
+from 201.54 to 189.34 seconds for GTR+R4. LG+R4 increased from 383.41 to
+403.77 seconds. The initial fit used four and eight workers, respectively,
+and accounted for 76.0–78.6% of elapsed time at 64 cores. All widths
+reproduced the tree, scores, ordered trace and RF 82. [Protocol and evidence](validation/free-rate-core-scaling-20261210.md#whole-process-scaling-and-the-next-optimization)
 
 ## December 10 — Positive-eta radius-four SPR
 

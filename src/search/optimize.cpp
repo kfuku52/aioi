@@ -1,4 +1,6 @@
 #include "aioi/optimize.hpp"
+#include "aioi/timing.hpp"
+#include <stdexcept>
 #include <algorithm>
 #include <cmath>
 #include <limits>
@@ -71,22 +73,55 @@ ScalarMaximum maximize_bounded(double a,double b,double initial,double value,
 VectorMaximum maximize_quasi_newton(std::vector<double> x,double value,
     const std::vector<double>& lower,const std::vector<double>& upper,
     const std::function<bool(const std::vector<double>&,double&)>& evaluate,std::size_t iterations,
-    const std::function<bool(const std::vector<double>&,double&,std::vector<double>&)>& analytic_gradient) {
+    const std::function<bool(const std::vector<double>&,double&,std::vector<double>&)>& analytic_gradient,const DifferenceBatch& differences) {
     VectorMaximum best{x,value};const auto n=x.size();if(!n) return best;
     auto dot=[](const auto& a,const auto& b) {double sum=0;for(std::size_t i=0;i<a.size();++i) sum+=a[i]*b[i];return sum;};
-    auto trial=[&](const auto& point,double& f) {if(!evaluate(point,f)) {best.complete=false;return false;}if(std::isfinite(f)&&f>best.value) {best.x=point;best.value=f;}return true;};
+    auto record=[&](const auto& point,double f) {
+        if(std::isfinite(f)&&f>best.value) {best.x=point;best.value=f;}
+    };
+    auto trial=[&](const auto& point,double& f) {
+        if(!evaluate(point,f)) {best.complete=false;return false;}
+        record(point,f);
+        return true;
+    };
     auto gradient=[&](const auto& point,std::vector<double>& g) {
         if(analytic_gradient) {
             double f=0;if(!analytic_gradient(point,f,g)) {best.complete=false;return false;}
             if(std::isfinite(f)&&f>best.value) {best.x=point;best.value=f;}
             return g.size()==n&&std::isfinite(f)&&std::all_of(g.begin(),g.end(),[](double v) {return std::isfinite(v);});
         }
+        TimingScope timing(TimingPhase::fit_gradient);
         g.resize(n);
+        std::vector<std::vector<double>> stencil;
+        if(differences) {
+            stencil.reserve(2*n);
+            for(std::size_t i=0;i<n;++i) {
+                const double step=1e-4*(1+std::abs(point[i]));
+                stencil.push_back(point);
+                stencil.back()[i]=std::max(lower[i],point[i]-step);
+                stencil.push_back(point);
+                stencil.back()[i]=std::min(upper[i],point[i]+step);
+            }
+        }
+        std::vector<double> batch;
         auto a=point,b=point;
         for(std::size_t i=0;i<n;++i) {
             const double step=1e-4*(1+std::abs(point[i]));
             a[i]=std::max(lower[i],point[i]-step);b[i]=std::min(upper[i],point[i]+step);
-            double fa=0,fb=0;if(!trial(a,fa)||!trial(b,fb)) return false;
+            double fa=0,fb=0;
+            if(differences && 2*i>=batch.size()) {
+                auto scores=differences(stencil,2*i);
+                if(!scores.empty()) {
+                    if(scores.size()%2 || scores.size()>stencil.size()-2*i)
+                        throw std::logic_error("Invalid finite-difference batch");
+                    batch.resize(2*i);
+                    batch.insert(batch.end(),scores.begin(),scores.end());
+                }
+            }
+            if(2*i<batch.size()) {
+                fa=batch[2*i]; fb=batch[2*i+1];
+                record(a,fa); record(b,fb);
+            } else if(!trial(a,fa)||!trial(b,fb)) return false;
             if(!std::isfinite(fa)||!std::isfinite(fb)) return false;
             g[i]=(fb-fa)/(b[i]-a[i]);
             a[i]=point[i];b[i]=point[i];
@@ -103,6 +138,7 @@ VectorMaximum maximize_quasi_newton(std::vector<double> x,double value,
         if(dot(direction,projected)<=0) {direction=projected;reset();}
         double magnitude=0;for(double v:direction) magnitude=std::max(magnitude,std::abs(v));if(magnitude>1) for(double& v:direction) v/=magnitude;
         next.resize(n);step.resize(n);double f=0;bool accepted=false;
+        TimingScope line_timing(TimingPhase::fit_line_search);
         for(unsigned line=0;line<24;++line) {
             const double t=std::ldexp(1.,-static_cast<int>(line));
             for(std::size_t i=0;i<n;++i) {next[i]=std::clamp(x[i]+t*direction[i],lower[i],upper[i]);step[i]=next[i]-x[i];}
@@ -110,6 +146,7 @@ VectorMaximum maximize_quasi_newton(std::vector<double> x,double value,
             if(!trial(next,f)) return best;
             if(std::isfinite(f)&&f>=value+1e-4*slope) {accepted=true;break;}
         }
+        line_timing.finish();
         if(!accepted) break;
         next_g.clear();if(!gradient(next,next_g)) return best;
         y.resize(n);hy.assign(n,0);for(std::size_t i=0;i<n;++i) y[i]=g[i]-next_g[i];

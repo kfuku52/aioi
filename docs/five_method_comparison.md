@@ -1,3 +1,26 @@
+## Parallel FreeRate fit experiments
+
+The December 10 macOS Release binary completed 560 fresh fits on the
+112-input, 20-family JC DNA suite with the experimental switches unset.
+The suite uses one worker, a 60-second wall ceiling and a native ceiling
+of 500,000 evaluations. There were zero partial, failed, timed-out,
+missing or reused runs. Tree hashes, reported objectives, fitted eta
+and accuracy fields match all 560 rows from the preceding binary.
+Independent validation checked 560 output inventories and 1,120 RF
+calculations.
+
+| Method | Version | Success / planned | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.1709 | 11.24 |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.1769 | 11.28 |
+| aioi DL | 0.1.53-dev | 112/112 | 0.1336 | 0.2374 | 7.06 |
+| aioi DTL | 0.1.53-dev | 112/112 | 0.1046 | 0.2221 | 7.29 |
+| aioi DTLX | 0.1.53-dev | 112/112 | 0.0866 | 0.5532 | 9.30 |
+
+The one-worker JC timing is descriptive. The FreeRate model-fit
+measurements use their own simulation and empirical protocol.
+[FreeRate benchmark](validation/sequence-model-fit-parallel-20261210.md)
+
 ## Wider FreeRate search workers
 
 The macOS Release candidate completed all 560 fresh fits on the standing
