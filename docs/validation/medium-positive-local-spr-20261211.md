@@ -44,8 +44,11 @@ EPYC 9654 cores (135165190.22) also reached identical normal
 endpoints at 10,829,318 evaluations. Its wall time was
 1846.65 → 1781.15 seconds, CPU was 3890.80 → 3834.14 seconds,
 and peak RSS was 799.70 → 798.98 MiB. Other pinned-core activity
-was 2.32 → 2.03 core equivalents. The GTR+R4 reference reached its short
-wall ceiling, and the extended comparison runs in 135150088.1.
+was 2.32 → 2.03 core equivalents. The extended GTR+R4 comparison
+135150088.1 also completed normally and matched the full state at
+61,245,977 evaluations. Wall time was 11557.61 → 10978.27 seconds,
+CPU was 16413.29 → 16177.09 seconds and peak RSS was 598.89 →
+601.20 MiB. Paired RF was zero.
 [Ordinary-stop comparisons](freerate-ordinary-stop-20261211.md)
 
 ## Standing comparison

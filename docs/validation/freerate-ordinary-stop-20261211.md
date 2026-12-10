@@ -45,12 +45,22 @@ The Simulation B reference arms reached the short ceiling after
 (RF 56). The 502-copy GTR+R4 reference reached the same ceiling after
 33,893,025 evaluations. The output trees, traces and receipts were
 checked and archived before retiring the remaining short-budget arms.
-The extended Simulation B and 502-copy GTR+R4 jobs are running. The
-434-copy extension checks the completed receipt and skips the rerun.
+The extended Simulation B jobs were still searching at 08:54 JST.
+The 434-copy extension checks the completed receipt and skips the rerun.
 Job 135151486 verifies the output inventories, likelihood differences,
 paired RF and timings after the jobs exit. It writes
 `ordinary-stop-audit.json` and `ordinary-stop-table.md` to the Shirokane
 study directory.
+
+The extended 502-copy GTR+R4/DTLX pair (135150088.1) reached
+ordinary stopping in both arms on eight pinned EPYC 9654 cores.
+The 1,503-column Triphyophyllum alignment had 1,500 site patterns.
+Both arms completed 61,245,977 evaluations and matched the full fitted
+state, rooted tree with lengths, trace and RF. Joint log-likelihood was
+−154285.66222691786 and paired RF was zero. The positive-η SPR trial
+took 10,978.27 seconds against 11,557.61 seconds for the reference.
+Process CPU time was 16,413.29 → 16,177.09 seconds and peak RSS
+was 598.89 → 601.20 MiB.
 
 ## Integrated fixed-work control
 
