@@ -1,3 +1,14 @@
+## December 11 — Paired recipient aggregation during the downward traversal
+
+The DTLX transfer-recipient workspace now completes each row while
+propagating the ancestor sum. Two 253-copy simulations with fixed η
+reached their ordinary stops with identical likelihoods and RF. The
+eight-core elapsed times were 413.89 → 373.30 seconds for GTR+R4 and
+580.98 → 564.13 seconds for LG+R4. The recipient phases used 29% and
+25% less aggregate time. The paired numerical oracle, native and
+sanitizer checks, 111 Release/reference CTests and standing comparison
+passed. [Measurements and limits](validation/paired-recipient-downward-20261211.md)
+
 ## December 11 — Concurrent category groups on large FreeRate fits
 
 Eligible GTR+R4 and LG+R4 fits can use four persistent category workers

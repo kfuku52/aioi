@@ -5,10 +5,11 @@
 namespace aioi::detail {
 PairedRecipients::PairedRecipients(const std::vector<RecipientFork>& forks,const std::vector<std::size_t>& counts,NodeId root):forks_(forks),counts_(counts),root_(root) {
     if(counts.empty()||root>=counts.size()) invalid("Paired recipient layout shape mismatch");
-    const auto n=counts.size();std::vector<unsigned> parents(n,0);std::vector<bool> internal(n,false),ready(n,true);
+    const auto n=counts.size();std::vector<unsigned> parents(n,0);std::vector<bool> ready(n,true);
+    internal_.resize(n);
     for(const auto& f:forks) {
-        if(f.id>=n||f.left>=n||f.right>=n||internal[f.id]||f.id==f.left||f.id==f.right||f.left==f.right) invalid("Paired recipient fork outside binary layout");
-        internal[f.id]=true;ready[f.id]=false;++parents[f.left];++parents[f.right];
+        if(f.id>=n||f.left>=n||f.right>=n||internal_[f.id]||f.id==f.left||f.id==f.right||f.left==f.right) invalid("Paired recipient fork outside binary layout");
+        internal_[f.id]=true;ready[f.id]=false;++parents[f.left];++parents[f.right];
     }
     std::vector<std::size_t> subtree(n,1),incomparable(n,0);
     for(const auto& f:forks) {
@@ -28,17 +29,23 @@ PairedRecipientStatistics PairedRecipients::means(const std::vector<double>& u,c
     for(const auto& f:forks_) for(unsigned lane=0;lane<2;++lane) {
         subtree_[f.id][lane]+=subtree_[f.left][lane];subtree_[f.id][lane]+=subtree_[f.right][lane];
     }
-    for(auto it=forks_.rbegin();it!=forks_.rend();++it) {
-        const Pair value{ancestors_[it->id][0]+u[it->id],ancestors_[it->id][1]+v[it->id]};
-        ancestors_[it->left]=value;ancestors_[it->right]=value;
-    }
+    um[root_]=vm[root_]=0;
+    if(forks_.empty()) return {};
     const auto total=subtree_[root_];for(auto& rows:exceptions_) rows.clear();
-    for(std::size_t i=0;i<n;++i) for(unsigned lane=0;lane<2;++lane) {
-        auto& mean=lane?vm[i]:um[i];
-        if(!counts_[i]) {mean=0;continue;}
-        const auto sum=total[lane]-subtree_[i][lane]-ancestors_[i][lane];
-        if(sum<1e-10L*total[lane]) exceptions_[lane].push_back(i);
-        else mean=static_cast<double>(sum/static_cast<long double>(counts_[i]));
+    const Pair small{1e-10L*total[0],1e-10L*total[1]};
+    // Only internal children need their ancestor sum again. Complete each
+    // recipient row as soon as its parent publishes the sum.
+    for(auto it=forks_.rbegin();it!=forks_.rend();++it) {
+        const Pair above{ancestors_[it->id][0]+u[it->id],ancestors_[it->id][1]+v[it->id]};
+        for(auto child:{it->left,it->right}) {
+            if(internal_[child]) ancestors_[child]=above;
+            const auto count=static_cast<long double>(counts_[child]);
+            for(unsigned lane=0;lane<2;++lane) {
+                const auto sum=total[lane]-subtree_[child][lane]-above[lane];
+                if(sum<small[lane]) exceptions_[lane].push_back(child);
+                else (lane?vm[child]:um[child])=static_cast<double>(sum/count);
+            }
+        }
     }
     PairedRecipientStatistics statistics;
     if(!exceptions_[0].empty()||!exceptions_[1].empty()) {
@@ -56,7 +63,7 @@ PairedRecipientStatistics PairedRecipients::means(const std::vector<double>& u,c
     return statistics;
 }
 std::size_t PairedRecipients::working_memory_bytes() const {
-    return sizeof(*this)+(subtree_.capacity()+ancestors_.capacity()+incomparable_.capacity())*sizeof(Pair)
+    return sizeof(*this)+(internal_.capacity()+7)/8+(subtree_.capacity()+ancestors_.capacity()+incomparable_.capacity())*sizeof(Pair)
         +(exceptions_[0].capacity()+exceptions_[1].capacity())*sizeof(NodeId);
 }
 }

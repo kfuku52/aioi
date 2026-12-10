@@ -19,6 +19,7 @@ private:
     const std::vector<RecipientFork>& forks_;
     const std::vector<std::size_t>& counts_;
     NodeId root_;
+    std::vector<bool> internal_;
     mutable std::vector<Pair> subtree_,ancestors_,incomparable_;
     mutable std::array<std::vector<NodeId>,2> exceptions_;
 };
