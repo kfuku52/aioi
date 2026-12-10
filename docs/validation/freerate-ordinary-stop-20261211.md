@@ -1,0 +1,67 @@
+# FreeRate changes through ordinary stopping
+
+December 11, 01:35 JST checkpoint.
+
+The jobs use the published aioi `486674fe` (0.1.56-dev) as reference
+and sealed experiment binaries from the same source and GCC/BEAGLE
+configuration. Each pair shares its data, options and pinned cores.
+The OG stage uses eight cores and auto-eta DTLX. Simulation B uses 16
+cores, GTR+R4 or LG+R4 with DTL and branch optimization.
+Elapsed time is the whole process as recorded by GNU time. RSS is
+peak process resident memory. The runs use usual search stopping
+with a 6,800-second search ceiling per arm.
+
+| Change | Data, copies | Model | Stop, reference / trial | Process wall s | Peak RSS MiB | Scientific comparison | Job.task |
+| --- | --- | --- | --- | ---: | ---: | --- | --- |
+| Two model trials | Simulation B, 10000 | LG+R4 | running / queued | — → — | — → — | — | 135142445.0 |
+| Two model trials | Simulation B, 10000 | GTR+R4 | running / queued | — → — | — → — | — | 135143027.0 |
+| Scale-prefix experiment | OG0000057, 431 | LG+R4 | normal / normal | 1351.05 → 1388.72 | 1435 → 1433 | Exact, paired RF 0 | 135142825.10 |
+| Parallel branch profiles | OG0000056, 434 | GTR+R4 | queued / running | — → — | — → — | — | 135143170.15 |
+| Positive-eta SPR | OG0000042, 502 | GTR+R4 | running / queued | — → — | — → — | — | 135142937.1 |
+| Positive-eta SPR | OG0000042, 502 | LG+R4 | normal / normal | 2032.55 → 1937.54 | 800 → 799 | Exact, paired RF 0 | 135142937.2 |
+
+2/6 pairs completed at ordinary stops with exact
+scientific outputs. The ordinary-stop equality check covers the
+model, rooted tree with branch lengths, RF, component and joint
+likelihoods, search trace and counted evaluations. RF is relative to
+the simulated true tree when available. Empirical paired RF compares
+the two returned tree topologies.
+
+The long-budget jobs run when the earlier pair lacks two ordinary
+endpoints. The 10,000-copy jobs allow 12 hours of search time per arm
+(135150085 for LG+R4 and 135150086 for GTR+R4). The medium-tree jobs
+allow six hours per arm (135150088.1 and 135150089.15). These jobs
+retain the original input digests, parameters, and comparison order.
+
+## Integrated fixed-work control
+
+The integrated executable was compared with `486674fe` using all ten
+Triphyophyllum OGs and both substitution models at the 45,000-evaluation
+ceiling (135146521). The experiment alternated execution order relative
+to the initial comparison. 20/20 pairs reproduced the scientific
+endpoint. Among the eligible 400–499-copy exact pairs, the median
+wall reduction was 9.1% for DNA (7/7)
+and 7.1% for protein (7/7).
+
+## Additional fixed-work checks
+
+- Branch-on default GTR+R4 (135145808.0, `fit-default`) took 106.77 → 82.49 seconds, 1483 → 1486 MiB with 122 trial dispatches and an exact endpoint.
+- Branch-on default LG+R4 (135145122.0, `fit-default`) took 284.11 → 191.01 seconds, 1707 → 1706 MiB with 150 trial dispatches and an exact endpoint.
+- 32-core fixed-branch GTR+R4 (135142099.0, `base:t4`) took 233.52 → 156.17 seconds, 2904 → 5819 MiB with 406 trial dispatches and an exact endpoint.
+- 32-core fixed-branch GTR+R4 (135142099.0, `fit:t4`) took 233.52 → 149.59 seconds, 2904 → 5639 MiB with 406 trial dispatches and an exact endpoint.
+- 32-core fixed-branch GTR+R4 (135142099.0, `fit:t2`) took 233.52 → 178.50 seconds, 2904 → 3084 MiB with 812 trial dispatches and an exact endpoint.
+- 32-core fixed-branch LG+R4 (135142100.0, `base:t4`) took 369.31 → 263.03 seconds, 4866 → 11816 MiB with 123 trial dispatches and an exact endpoint.
+- 32-core fixed-branch LG+R4 (135142100.0, `fit:t4`) took 369.31 → 272.09 seconds, 4866 → 11757 MiB with 123 trial dispatches and an exact endpoint.
+- 32-core fixed-branch LG+R4 (135142100.0, `fit:t2`) took 369.31 → 300.26 seconds, 4866 → 5924 MiB with 246 trial dispatches and an exact endpoint.
+- Kew sequence-only LG+R4 (135145323.0, `fit:t2`) took 778.05 → 670.51 seconds, 2841 → 2842 MiB with 156 trial dispatches and an exact endpoint.
+
+The actual four-lane GTR+R4 default reproduced the reverse-order
+800,000-evaluation endpoint at 184.28 → 117.55 seconds (135147811.0).
+The LG+R4 default reproduced the odd 127-evaluation endpoint at
+64.66 → 41.48 seconds (135148624.0).
+
+Full per-task receipts and output archive inventories are under
+`/opt/benchmark/user/local-benchmarks/aioi-next-performance.84rToAEE`.
+[Branch profiles](medium-branch-profiles-20261211.md) ·
+[Initial model fitting](large-freerate-trial-pairs-20261211.md) ·
+[Positive-eta SPR](medium-positive-local-spr-20261211.md)

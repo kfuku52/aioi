@@ -58,8 +58,10 @@ the policy for the eligible branch-on fits.
 | Shared observations, two trials | 178.50 | 8 | 3,084 |
 
 The focused Linux build of the narrowed default passed branch and
-parallel SPR tests (135147810). The reverse-order default check is
-registered as 135147811.
+parallel SPR tests (135147810). In the reverse-order default check
+(135147811.0), the actual default reproduced the 800,000-evaluation
+endpoint with 406 trial dispatches. Wall time was 184.28 → 117.55
+seconds and peak RSS was 2,904 → 5,640 MiB.
 
 ## 32-core fixed-branch LG+R4
 
@@ -79,7 +81,10 @@ trials, a 9.4% reduction. Peak RSS was 11,757 and 5,924 MiB.
 The archived order-reversed pairs on the preceding source (135119523)
 returned RF 82 and the same scientific output in all six arms.
 Four trials took 304.48 and 313.85 seconds against 346.99 and 343.47
-seconds for two trials. The actual default prefix check is 135148624.
+seconds for two trials. The actual default prefix check (135148624.0)
+reproduced the 127-evaluation endpoint with 23 trial dispatches.
+Wall time was 64.66 → 41.48 seconds and peak RSS was 3,500 →
+11,753 MiB.
 
 ## Integrated default check
 
