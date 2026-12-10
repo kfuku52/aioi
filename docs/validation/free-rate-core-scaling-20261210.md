@@ -166,6 +166,22 @@ wall seconds.
 | GTR+R4 | SPR | 0.833 | 0.577 | 0.577 |
 | LG+R4 | SPR | 2.312 | 1.973 | 1.936 |
 
+The 64-core replays then ran on node-08c0c with 24, 24 and 16 cores across
+three NUMA nodes. Each width used a nested subset of the same allocation.
+Every move and score matched across the two execution orders and all
+four widths. The table gives median kernel wall seconds.
+
+| Model | Scorer | 8 cores | 16 cores | 32 cores | 64 cores |
+| --- | --- | ---: | ---: | ---: | ---: |
+| GTR+R4 | NNI | 1.335 | 0.489 | 0.432 | 0.383 |
+| LG+R4 | NNI | 3.540 | 1.727 | 1.436 | 1.509 |
+| GTR+R4 | SPR | 0.815 | 0.606 | 0.564 | 0.564 |
+| LG+R4 | SPR | 2.673 | 2.299 | 2.259 | 2.232 |
+
+Median peak RSS on the 64-core NNI runs was 322 MiB for DNA and
+1,104 MiB for LG. The larger LG site block accounts for the memory
+increase at the widest setting.
+
 The integrated GTR+R4 ML pair (135106297) held branch lengths fixed and
 returned identical verified trees, parameters, scores, trace and RF 82
 at 800,000 evaluations. On the same 16-core allocation the full NNI
@@ -173,6 +189,20 @@ sequence timer for three scans fell from 4.052 to 1.381 seconds. Whole
 process times were 209.10 and 210.33 seconds. Initial sequence model
 fitting took 157.69 and 160.12 seconds in the respective runs. The
 full command shows no elapsed reduction in this pair.
+
+The delivery GTR+R4 pair (135106775) used the same work and reproduced
+its tree, trace and score. At 8 and 16 workers the whole-command elapsed
+times were 215.46 and 215.95 seconds. The NNI table timer fell from
+4.179 to 1.359 seconds and SPR sequence scoring fell from 31.722 to
+27.154 seconds. Initial sequence model fitting took 158.149 and
+165.352 seconds, respectively. Peak RSS was 2,809.64 and 2,822.20 MiB.
+
+The matching LG+R4 delivery pair (135106776) returned identical
+parameters, trace, likelihood and RF 82 at 800,000 evaluations. Wall
+times at 8 and 16 workers were 431.82 and 442.58 seconds at peak RSS
+4,838.34 and 4,838.15 MiB. NNI table scoring took 10.138 and 4.455
+seconds and SPR sequence scoring took 83.031 and 75.669 seconds. The
+initial model fit took 309.514 and 332.133 seconds.
 
 The fixed-parameter GTR+R4 and LG+R4 controls (135106301 and 135106302)
 exercise the short changed-row candidate path. At 800,000 evaluations the
@@ -186,6 +216,23 @@ effective parallel width is identical between the allocations for each
 model. GTR+R4 took 222.37 and 242.68 seconds at 8 and 16 requested
 workers, and LG+R4 took 185.09 and 222.69 seconds. The crossed-affinity
 experiment tests thread requests and allowed cores independently.
+
+At 600,000 evaluations on the delivery binary, allowing 16 cores
+increased elapsed time for both thread requests in both models.
+Effective worker counts stayed at eight for DNA and four for protein.
+All four scores, branch-labelled trees, traces and RF values per model
+match exactly. Each cell has one observation.
+
+| Model | Requested workers | 8 allowed cores, s | 16 allowed cores, s |
+| --- | ---: | ---: | ---: |
+| GTR+R4 | 8 | 106.59 | 110.45 |
+| GTR+R4 | 16 | 107.74 | 118.01 |
+| LG+R4 | 8 | 76.30 | 87.44 |
+| LG+R4 | 16 | 78.35 | 89.05 |
+
+The native preparation timer follows the same direction in all four
+crosses. This isolates the wider affinity mask as a contributor to the
+fixed-parameter slowdown under the measured conditions.
 
 The first LG+R4 ML pair stopped before publishing an endpoint
 (135106299, scheduler exit 152). Accounting records peak virtual memory
@@ -231,8 +278,7 @@ keep the prefetch experimental.
 
 ## Outstanding measurements
 
-At 14:28 JST the 64-core ordinary-stop pairs, kernel replays and 10k
-ML ladders were waiting in Grid Engine for a single-node allocation.
-The 10k ML delivery runs and the crossed-affinity experiments have
-separate jobs in the register above. The dependent readout job is
-135106225. It preserves successful, partial, failed and missing results.
+At 14:41 JST the 64-core ordinary-stop pairs and 10k ML ladders were
+waiting in Grid Engine for single-node allocations. The dependent
+readout job is 135106225. It preserves successful, partial, failed
+and missing results.
