@@ -1164,7 +1164,11 @@ struct SequenceLikelihood::Impl {
         int exceptions=std::uncaught_exceptions();
         ~FailureGuard() {if(release_on_failure&&std::uncaught_exceptions()>exceptions) owner.release_workspace();}
     };
-    Patterns patterns;Substitution substitution;int handle=-1;std::string backend;
+    // Trial workspaces share these observations. Only a private site block
+    // replaces the contents, while it owns the storage exclusively.
+    std::shared_ptr<Patterns> pattern_storage;
+    const Patterns& patterns;
+    Substitution substitution;int handle=-1;std::string backend;
     std::shared_ptr<const FixedRootPartials> fixed_root;
     std::shared_ptr<const FixedRootMatrixIds> fixed_matrices;
     const bool private_fit_band;
@@ -2313,7 +2317,13 @@ struct SequenceLikelihood::Impl {
     Impl(Patterns p,Substitution s,bool cache,bool share,std::size_t maximum_block,
          std::shared_ptr<const FixedRootPartials> plan={},bool private_band=false,
          std::shared_ptr<const FixedRootMatrixIds> matrix_plan={},bool row_pad=false,
-         bool lg_row_pad=false,bool lg_nni_row_pad=false):patterns(std::move(p)),substitution(std::move(s)),
+         bool lg_row_pad=false,bool lg_nni_row_pad=false)
+        :Impl(std::make_shared<Patterns>(std::move(p)),std::move(s),cache,share,maximum_block,
+              std::move(plan),private_band,std::move(matrix_plan),row_pad,lg_row_pad,lg_nni_row_pad) {}
+    Impl(std::shared_ptr<Patterns> p,Substitution s,bool cache,bool share,std::size_t maximum_block,
+         std::shared_ptr<const FixedRootPartials> plan={},bool private_band=false,
+         std::shared_ptr<const FixedRootMatrixIds> matrix_plan={},bool row_pad=false,
+         bool lg_row_pad=false,bool lg_nni_row_pad=false):pattern_storage(std::move(p)),patterns(*pattern_storage),substitution(std::move(s)),
         fixed_root(std::move(plan)),fixed_matrices(std::move(matrix_plan)),private_fit_band(private_band),private_nni_row_pad(row_pad),private_lg_row_pad(lg_row_pad),private_lg_nni_row_pad(lg_nni_row_pad),incremental(cache),shared_root(cache && share && patterns.taxa.size()>=1000),share_requested(share),
         beagle_subtree_scales(cache&&share&&!shared_root&&!maximum_block&&!MemoryBudget::current()&&
                             patterns.taxa.size()>=500&&substitution.free_rate&&substitution.rates.size()==4&&
@@ -2329,11 +2339,12 @@ struct SequenceLikelihood::Impl {
         if(block&&block_begin==begin) return *block;
         if(const auto* budget=MemoryBudget::current()) budget->check();
         const auto end=begin+std::min(block_patterns,patterns.masks.size()-begin);
-        if(block&&block->impl_->patterns.masks.size()==end-begin) {
+        if(block&&block->impl_->pattern_storage.use_count()==1&&block->impl_->patterns.masks.size()==end-begin) {
             auto& worker=*block->impl_;
+            auto& selected=*worker.pattern_storage;
             for(std::size_t i=begin;i<end;++i)
-                std::copy(patterns.masks[i].begin(),patterns.masks[i].end(),worker.patterns.masks[i-begin].begin());
-            std::copy(patterns.weights.begin()+static_cast<std::ptrdiff_t>(begin),patterns.weights.begin()+static_cast<std::ptrdiff_t>(end),worker.patterns.weights.begin());
+                std::copy(patterns.masks[i].begin(),patterns.masks[i].end(),selected.masks[i-begin].begin());
+            std::copy(patterns.weights.begin()+static_cast<std::ptrdiff_t>(begin),patterns.weights.begin()+static_cast<std::ptrdiff_t>(end),selected.weights.begin());
             const auto compact=worker.compact_policy();
             // BEAGLE's compact-tip storage layout is fixed at construction.
             // Rebuild when ambiguity changes that layout, keeping its exact
@@ -3721,7 +3732,8 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
     }
 
     BeagleBands(SequenceLikelihood& owner,const Tree& tree,bool beagle_matrix_fit,
-                std::shared_ptr<const FixedRootMatrixIds> short_plan = {},bool row_pad=false)
+                std::shared_ptr<const FixedRootMatrixIds> short_plan = {},bool row_pad=false,
+                const BeagleBands* matching_bands=nullptr)
         : matrix_plan(short_plan ? std::move(short_plan) : lg_matrix_plan(*owner.impl_,tree,beagle_matrix_fit)),
           count((!beagle_matrix_fit && supports_four_gtr_bands(*owner.impl_)) ||
                 (matrix_plan && owner.impl_->patterns.masks.size() == lg_four_patterns)
@@ -3746,9 +3758,11 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
         for (std::size_t lane = 0; lane < count; ++lane) {
             const auto begin = static_cast<std::ptrdiff_t>(offsets[lane]);
             const auto end = static_cast<std::ptrdiff_t>(offsets[lane + 1]);
-            Patterns part{full.taxa,
-                          {full.masks.begin() + begin, full.masks.begin() + end},
-                          {full.weights.begin() + begin, full.weights.begin() + end}};
+            auto part=matching_bands && matching_bands->count==count
+                ? matching_bands->lanes[lane]->impl_->pattern_storage
+                : std::make_shared<Patterns>(Patterns{full.taxa,
+                    {full.masks.begin() + begin, full.masks.begin() + end},
+                    {full.weights.begin() + begin, full.weights.begin() + end}});
             lanes[lane].reset(new SequenceLikelihood(
                 std::make_unique<Impl>(std::move(part), kernel.substitution, kernel.incremental, false, 0,
                                        kernel.fixed_root,true,matrix_plan,false,lg_row_pad)));
@@ -3997,6 +4011,13 @@ struct SequenceLikelihood::FixedModelFit::TrialLanes {
 
 SequenceLikelihood::FixedModelFit::~FixedModelFit() = default;
 
+bool SequenceLikelihood::FixedModelFit::use_parallel_trials(bool initial_fit) const {
+    const auto& kernel=*owner_.impl_;
+    const bool large_fit=model_.base=="GTR" || (model_.base=="LG" && kernel.shared_root);
+    return use_parallel_serial_trials() ||
+        (initial_fit && large_fit && kernel.taxa.size()>=8192 && kernel.fit_threads_requested>=16);
+}
+
 bool SequenceLikelihood::FixedModelFit::use_parallel_serial_trials() const {
     const auto& kernel=*owner_.impl_;
     if(use_classes_ || beagle_matrix_fit_ || try_beagle_bands_ || kernel.shared_root ||
@@ -4023,10 +4044,10 @@ std::size_t SequenceLikelihood::FixedModelFit::trial_width(unsigned requested) {
         for(auto& replica:group->replicas) {
             if(beagle_bands_) {
                 replica.bands=std::make_unique<BeagleBands>(owner_,tree_,beagle_matrix_fit_,
-                    beagle_bands_->matrix_plan,beagle_bands_->lg_row_pad);
+                    beagle_bands_->matrix_plan,beagle_bands_->lg_row_pad,beagle_bands_.get());
             } else {
                 replica.sequence.reset(new SequenceLikelihood(std::make_unique<Impl>(
-                    kernel.patterns,kernel.substitution,kernel.incremental,kernel.share_requested,0)));
+                    kernel.pattern_storage,kernel.substitution,kernel.incremental,kernel.share_requested,0)));
                 auto& state=*replica.sequence->impl_;
                 state.model_fit_workers=kernel.model_fit_workers;
                 state.model_fit_supports_eight=kernel.model_fit_supports_eight;

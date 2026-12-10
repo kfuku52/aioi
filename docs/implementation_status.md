@@ -1,3 +1,15 @@
+## December 11 — Paired initial FreeRate model trials on large trees
+
+The two-workspace fit shares immutable observations and preserves the
+existing finite-difference evaluation and acceptance order. On the
+16-core Shirokane Simulation B branch-on trials with 10,000 tips,
+whole time fell by 26.3% for GTR+R4 and 20.8% for LG+R4 at the
+one-round ceiling. The scores, tree, fitted coefficients, trace,
+evaluation counts and RF are identical within each pair.
+macOS passed 111 reference-enabled Release tests. All 560 standing
+outcomes passed verification with unchanged scientific outputs.
+[Validation](validation/large-freerate-trial-pairs-20261211.md)
+
 ## December 11 — Parallel medium-tree FreeRate branch profiles
 
 Eligible 400–499-copy flat-scale BEAGLE branch scans use the existing

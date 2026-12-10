@@ -1,3 +1,24 @@
+## December 11 — Paired FreeRate model trials
+
+The common one-worker JC DNA run used 112 inputs from 20 families,
+a 60-second common wall ceiling and 500,000 counted evaluations
+for aioi. All 336 aioi rows were measured afresh. The 224 GeneRax
+rows reused exact-key, inventory-checked times from December 10,
+19:38–19:41 JST. All 560 outcomes succeeded with unchanged
+scientific outputs.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.1788 | 11.25 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0981 | 0.1858 | 11.29 |
+| aioi DL | 0.1.56-dev candidate | 112 / 112 | 0 | 0.1336 | 0.2475 | 7.11 |
+| aioi DTL | 0.1.56-dev candidate | 112 / 112 | 0 | 0.1046 | 0.2313 | 7.32 |
+| aioi DTLX | 0.1.56-dev candidate | 112 / 112 | 0 | 0.0866 | 0.5764 | 9.18 |
+
+Partial, failed, timeout and missing counts are zero for every method.
+The 10,000-copy FreeRate runs use a separate protocol.
+[Validation](validation/large-freerate-trial-pairs-20261211.md)
+
 ## December 11 — Medium-tree branch-profile verification
 
 The macOS Release executable and BEAGLE library hashes match the

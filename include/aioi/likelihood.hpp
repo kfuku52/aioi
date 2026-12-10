@@ -113,13 +113,14 @@ private:
         ~FixedModelFit();
         double evaluate();
         void install(Substitution);
-        bool use_parallel_serial_trials() const;
+        bool use_parallel_trials(bool initial_fit) const;
         std::size_t trial_width(unsigned requested);
         bool evaluate_trials(std::span<Substitution>,std::span<double>);
     private:
         struct BeagleBands;
         struct PatternBand;
         struct Workspace;
+        bool use_parallel_serial_trials() const;
         SequenceLikelihood& owner_;
         const Tree& tree_;
         const Model& model_;
