@@ -1,3 +1,24 @@
+## December 11 — Ordered medium species-tree solve verification
+
+The macOS rebuild has the same executable and library hashes as the serial
+FreeRate workspace build. All 560 exact execution keys and output inventories
+matched. The 336 one-worker JC aioi timings remain from 04:35–04:37 JST.
+The 224 GeneRax timings remain from October 13, 17:18–17:20 JST. The common
+wall ceiling was 60 seconds and aioi had a 500,000-evaluation ceiling.
+The independent audit checked 1,120 RF values. The changed GNU path was
+exercised in the separate Linux comparisons.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.56-dev candidate | 112 / 112 | 112 | 0.1336 | 0.2401 | 7.09 |
+| aioi DTL | 0.1.56-dev candidate | 112 / 112 | 112 | 0.1046 | 0.2238 | 7.35 |
+| aioi DTLX | 0.1.56-dev candidate | 112 / 112 | 112 | 0.0866 | 0.5578 | 9.03 |
+
+Partial, failed, timeout and missing counts are zero for every method.
+[GNU fixed-work evidence](validation/medium-tree-transfer-residual-20261211.md)
+
 ## December 11 — Serial FreeRate workspace trial verification
 
 The new Mac executable ran 336 fresh aioi fits from 04:35 to 04:37 JST on

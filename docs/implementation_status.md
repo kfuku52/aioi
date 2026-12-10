@@ -1,3 +1,13 @@
+## December 11 — Ordered medium species-tree solves
+
+GNU x86-64 uses its certified residual check and equal sibling reuse at
+47 species-tree nodes and above. Replays of 576 actual right-hand sides
+across two processors were bit-identical and saved 6–22% per solve. The
+two empirical 160,000-evaluation DTLX pairs had shorter solver phases and
+identical scientific results and work. Three matched fixed-work pairs,
+the GNU focused checks and 111 macOS reference tests passed.
+[Numerical and whole-process evidence](validation/medium-tree-transfer-residual-20261211.md)
+
 ## December 11 — Parallel trials on serial FreeRate workspaces
 
 The first large shared native pattern-class fit can run four ordered

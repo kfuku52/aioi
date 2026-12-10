@@ -349,7 +349,7 @@ void TreeTransferSolve::solve_impl(std::vector<double>& result,double tolerance,
         }
     };
 #if AIOI_X86_NOMINAL_RESIDUAL
-    const bool normal_fp=size_>=1023 && normal_residual_fp_environment();
+    const bool normal_fp=size_>=47 && normal_residual_fp_environment();
     if(normal_fp) replay_upward.template operator()<true>();
     else
 #endif
