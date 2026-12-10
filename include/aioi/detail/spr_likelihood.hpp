@@ -7,7 +7,7 @@ namespace aioi::detail {
 // Indexed by the internal child and the index of its exchanged grandchild.
 // Requires a fixed binary tree and a four-category reversible substitution.
 std::optional<std::vector<std::array<double,2>>> nni_sequence_likelihoods(
-    const Tree&,const Patterns&,const Substitution&);
+    const Tree&,const Patterns&,const Substitution&,unsigned workers=1);
 
 // Concurrent searches can overlap sequence workers with reconciliation workers.
 // Count the threads actually scoring placements, including the main thread.

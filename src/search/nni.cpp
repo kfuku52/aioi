@@ -194,6 +194,7 @@ class RootProfileWorkers {
     // Five seeds, one hint, two endpoints and at most 24 Brent steps.
     static constexpr std::size_t max_trials=8+root_eta_brent_steps;
     static constexpr std::size_t lookahead_batches=2;
+    static constexpr std::size_t roots_per_group=2;
 
     struct Completed {
         RootEtaProfile profile;
@@ -205,7 +206,7 @@ class RootProfileWorkers {
         RootCandidates cursor;
         RootInsideReuse reuse;
         std::size_t next=0;
-        std::array<std::optional<Completed>,lookahead_batches> ready;
+        std::array<std::optional<Completed>,lookahead_batches*roots_per_group> ready;
         std::future<void> worker;
         Lane(std::unique_ptr<UndatedDtl> source,const Tree& tree) :
             backend(std::move(source)),cursor(tree),
@@ -226,7 +227,14 @@ public:
         const auto* backend=dynamic_cast<const UndatedDtl*>(model.reconciliation);
         if(!backend || backend->extinction().size()<63 || backend->extinction().size()>511) return;
         try {
-            for(unsigned i=0;i<std::min(8u,options.spr_scoring_workers);++i) {
+            const auto width=std::min<std::size_t>({options.spr_scoring_workers,64,count_});
+            group_=width>8?roots_per_group:1;
+            if(width>8) {
+                // Keep the total cache allowance within that of eight existing lanes.
+                root_limits_.bytes=root_limits_.bytes*8/width;
+                inside_limits_.bytes=inside_limits_.bytes*8/width;
+            }
+            for(std::size_t i=0;i<width;++i) {
                 if(detail::CpuBudget::expired()) {lanes_.clear();return;}
                 auto clone=backend->root_profile_worker();
                 if(!clone) {lanes_.clear();return;}
@@ -246,16 +254,19 @@ public:
         if(detail::CpuBudget::expired()) {cancel();return std::nullopt;}
         auto* timing=TimingSession::current();
         const auto width=lanes_.size();
-        const auto batch=ordinal_/width;
-        auto& lane=*lanes_[ordinal_%width];
-        auto& ready=lane.ready[batch%lookahead_batches];
+        const auto batch_width=width*group_;
+        const auto batch=ordinal_/batch_width;
+        auto& lane=*lanes_[(ordinal_/group_)%width];
+        auto& ready=lane.ready[slot(ordinal_,batch_width)];
 
         {
             std::lock_guard lock(mutex_);
-            const auto batch_end=std::min(count_,(batch+1)*width);
-            const auto lookahead_end=std::min(count_,(batch+lookahead_batches)*width);
+            const auto batch_end=std::min(count_,(batch+1)*batch_width);
+            const auto lookahead_end=std::min(count_,(batch+lookahead_batches)*batch_width);
             const auto funded=remaining/max_trials;
-            if(lookahead_end-ordinal_<=funded) {
+            if(group_>1 && funded>0) {
+                admitted_=std::max(admitted_,ordinal_+std::min(funded,lookahead_end-ordinal_));
+            } else if(lookahead_end-ordinal_<=funded) {
                 admitted_=std::max(admitted_,lookahead_end);
             } else if(batch_end-ordinal_<=funded) {
                 admitted_=std::max(admitted_,batch_end);
@@ -318,11 +329,18 @@ public:
     unsigned workers_used() const {return workers_used_;}
 
 private:
+    std::size_t slot(std::size_t ordinal,std::size_t batch_width) const noexcept {
+        return (ordinal/batch_width)%lookahead_batches*group_+ordinal%group_;
+    }
+
     void run_lane(Lane& lane,std::size_t first,std::size_t width,const JointScore& baseline,
                   double eta,double penalty,double precision,double center,
                   std::optional<double> hint,bool profile_timing) {
-        for(std::size_t target=first;target<count_;target+=width) {
-            auto& ready=lane.ready[(target/width)%lookahead_batches];
+        const auto batch_width=width*group_;
+        for(std::size_t i=0;;++i) {
+            const auto target=(i/group_)*batch_width+first*group_+i%group_;
+            if(target>=count_) break;
+            auto& ready=lane.ready[slot(target,batch_width)];
             {
                 std::unique_lock lock(mutex_);
                 changed_.wait(lock,[&] {
@@ -375,6 +393,7 @@ private:
     RootCacheLimits root_limits_;
     InsideCacheLimits inside_limits_;
     std::size_t count_;
+    std::size_t group_=1;
     std::size_t ordinal_=0;
     std::size_t admitted_=0;
     unsigned workers_used_=1;
@@ -1032,7 +1051,11 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             ProgressWork work("candidate",count,cached?ProgressOrder::cached_nni:ProgressOrder::unspecified);
             std::optional<std::vector<std::array<double,2>>> scores;
             if(cached) {
-                scores=detail::nni_sequence_likelihoods(current,seq.compressed_patterns(),substitution);
+                const unsigned workers=taxa>=4096 && options.spr_scoring_workers>8 ?
+                    options.spr_scoring_workers : 1u;
+                scores=detail::nni_sequence_likelihoods(current,seq.compressed_patterns(),substitution,workers);
+                result.spr_scoring_workers_used=std::max(result.spr_scoring_workers_used,
+                    std::min({workers,64u,static_cast<unsigned>(seq.pattern_count())}));
                 if(!scores) {stop_cpu();return false;}
             }
             detail::SprDtlNeighborhood::NniScores dtl_scores;
@@ -1172,14 +1195,16 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 options.spr_adaptive_fitting && !options.mad_rooting &&
                 options.spr_scoring_workers>=8 && options.inside_cache.bytes==InsideCacheLimits{}.bytes &&
                 options.inside_cache.entries==InsideCacheLimits{}.entries;
+            const unsigned available=std::min(options.spr_scoring_workers,64u);
+            const unsigned sequence_lanes=available/4;
             if(parallel_dtlx) {
                 if(const auto* dtl=dynamic_cast<const UndatedDtl*>(model.reconciliation);
                    dtl && (dtl->extinction().size()<63 || medium_positive_spr || small_positive_local))
-                    parallel=detail::SprDtlScores::make(candidates,*dtl,6,options.inside_cache,model.eta);
+                    parallel=detail::SprDtlScores::make(candidates,*dtl,available-sequence_lanes,options.inside_cache,model.eta);
             }
             if(batch_sequence || parallel)
                 batch.emplace(current,seq.compressed_patterns(),seq.current_substitution(),radius,
-                              parallel?2u:options.spr_scoring_workers,parallel?&parallel->activity():nullptr);
+                              parallel?sequence_lanes:options.spr_scoring_workers,parallel?&parallel->activity():nullptr);
             std::optional<detail::SprNeighborhoodStream> large;
             if(!filter && nni_scoring_eligible && taxa>=4096 && model.eta==0 && !options.mad_rooting &&
                options.inside_cache.bytes==InsideCacheLimits{}.bytes && options.inside_cache.entries==InsideCacheLimits{}.entries &&

@@ -121,7 +121,8 @@ void check_medium_cache() {
     constexpr std::size_t placements=1100;
     for(const std::size_t radius:{0,4}) {
         SprCandidates cursor(genes,radius);
-        auto parallel=detail::SprDtlScores::make(cursor,dtl,2,{},.2);
+        const auto workers=radius==4?16u:2u;
+        auto parallel=detail::SprDtlScores::make(cursor,dtl,workers,{},.2);
         require(bool(parallel),"Eligible medium DTLX model did not start a parallel scan");
         for(std::size_t i=0;i<placements;++i) {
             require(cursor.next(),"Missing medium SPR placement");

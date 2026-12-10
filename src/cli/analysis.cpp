@@ -498,7 +498,7 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
     const bool fixed_root_partials=infer && ml &&
         report.reconciliation=="none" && options.root_search=="fixed" && !options.search.optimize_branches &&
         !options.memory_limit && (report.model.base=="LG" ||
-                                  (report.model.base=="GTR" && options.threads==8)) &&
+                                  (report.model.base=="GTR" && options.threads>=8)) &&
         report.model.asrv=="free-rate" && report.model.categories==4 && !report.model.invariant &&
         report.alignment.masks.size()>=8192;
     SequenceLikelihood sequence(report.alignment,substitution,true,infer&&options.search.optimize_branches,
@@ -515,7 +515,7 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
         options.search.topology_moves == "spr" && options.root_search == "all" &&
         !options.search.spr_staging && !options.search.spr_expand_on_stall &&
         !options.search.spr_batching && options.search.spr_radius == 0 && !options.search.mad_rooting &&
-        !options.memory_limit && !options.max_cpu_seconds && options.threads == 8 &&
+        !options.memory_limit && !options.max_cpu_seconds && options.threads >= 8 &&
         free_rate && report.model.categories == 4 && !report.model.invariant &&
         (report.model.base == "GTR" || report.model.base == "LG") &&
         report.species_tree.nodes.size() == 1999;
@@ -610,7 +610,7 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
         free_rate && report.model.categories==4 && !report.model.invariant &&
         !options.max_cpu_seconds && !options.memory_limit &&
         !supplied("--root-cache-mib") && !supplied("--inside-cache-mib");
-    effective_search.stream_cold_nni_rechecks=infer && options.threads==8 &&
+    effective_search.stream_cold_nni_rechecks=infer && options.threads>=8 &&
         !options.max_cpu_seconds && !options.memory_limit && !options.search.optimize_branches &&
         report.reconciliation=="DTLX" && constant_undated && options.input.x_rate=="auto" &&
         options.search.topology_moves=="nni" && options.root_search=="all" && !options.search.mad_rooting &&
@@ -731,7 +731,7 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
             estimator=std::make_unique<ParameterEstimator>(report,report.mapping,options.input.origin,options.input.ascertainment=="at-least-one",false,substitution_parameters,parameters,dtl,search_model,true,options.rate_optimizer=="analytic");
             auto boundary_options=search;boundary_options.max_evaluations=search.max_evaluations*3/4;
             const bool pad_lg_nni=report.reconciliation=="DTLX" && constant_undated &&
-                options.threads==8 && !options.max_cpu_seconds && !options.memory_limit &&
+                options.threads>=8 && !options.max_cpu_seconds && !options.memory_limit &&
                 options.root_eta_profile && !options.sequence_seed && !search.optimize_branches &&
                 !search.nni_batching && !search.mad_rooting &&
                 search.root_search=="all" && search.topology_moves=="nni" &&
@@ -741,7 +741,7 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
             boundary_options.pad_cold_lg_nni_rechecks=pad_lg_nni;
             const bool lg_prefit_profiles = report.reconciliation == "DTLX" && constant_undated &&
                 report.model.base == "LG" && free_rate && report.model.categories == 4 && !report.model.invariant &&
-                !free_rates_supplied && options.threads == 8 && !options.max_cpu_seconds && !options.memory_limit &&
+                !free_rates_supplied && options.threads >= 8 && !options.max_cpu_seconds && !options.memory_limit &&
                 search.optimize_branches && search.root_search == "all" && search.topology_moves == "spr" &&
                 !search.spr_staging && !search.spr_expand_on_stall && !search.spr_batching &&
                 search.spr_radius == 0 && !search.mad_rooting && !tree.unrooted;
@@ -761,7 +761,7 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
                 search.max_evaluations-=incumbent.evaluations;
                 estimator=std::make_unique<ParameterEstimator>(report,report.mapping,options.input.origin,options.input.ascertainment=="at-least-one",true,substitution_parameters,parameters,dtl,search_model,true,options.rate_optimizer=="analytic");
                 search_model.batch_inactive_root_eta=report.reconciliation=="DTLX" && constant_undated &&
-                    options.threads==8 && !options.max_cpu_seconds &&
+                    options.threads>=8 && !options.max_cpu_seconds &&
                     report.model.base=="GTR" && free_rate && report.model.categories==4 && !report.model.invariant;
                 search.pad_cold_lg_nni_rechecks=pad_lg_nni;
                 result=tracked_search(incumbent.tree,search_model,search,"dtlx_main");

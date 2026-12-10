@@ -1,3 +1,16 @@
+## December 10 — Wider FreeRate search workers
+
+The scaling candidate retains eligible eight-worker FreeRate kernels when
+more workers are requested. It widens ordered root and positive-eta SPR
+scoring on eligible medium trees, uses more site bands for large NNI
+rescoring, and reuses workers across site blocks in large radius-four
+SPR. The macOS Release/reference suite passed 111 CTests and the standing
+one-worker suite reproduced all 560 scientific endpoints. Shirokane
+ordinary-stop comparisons on 253 tips reduce wall time by 20.1–22.1%
+at 16 cores and by 28.4–28.5% at 32 cores with exact paired scientific
+outputs. The 10,000-tip sequence replays reproduce every NNI and SPR
+score and shorten both scoring stages. [Protocol and evidence](validation/free-rate-core-scaling-20261210.md)
+
 ## December 10 — Positive-eta radius-four SPR
 
 Commit `b8b0e708` batches sequence and reconciliation scores in eligible

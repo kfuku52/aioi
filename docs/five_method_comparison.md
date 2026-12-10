@@ -1,3 +1,25 @@
+## Wider FreeRate search workers
+
+The macOS Release candidate completed all 560 fresh fits on the standing
+112-input, 20-family JC DNA suite. Each method completed all 112 runs.
+There were zero partial, failed, timed-out, missing or reused runs. The
+initial trees, 60-second wall ceiling, one worker and 500,000 native
+evaluation ceiling follow the standing protocol. All output tree hashes,
+objective values, fitted eta and accuracy fields match the preceding build.
+The audit independently verified 560 inventories and 1,120 RF calculations.
+
+| Method | Version | Success / planned | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.1721 | 11.24 |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.1790 | 11.28 |
+| aioi DL | 0.1.53-dev | 112/112 | 0.1336 | 0.2477 | 7.07 |
+| aioi DTL | 0.1.53-dev | 112/112 | 0.1046 | 0.2315 | 7.32 |
+| aioi DTLX | 0.1.53-dev | 112/112 | 0.0866 | 0.5767 | 9.20 |
+
+The JC timings are descriptive. The worker-width comparison uses a
+separate GTR+R4 and LG+R4 protocol.
+[Registered measurements](validation/free-rate-core-scaling-20261210.md)
+
 ## Positive-eta radius-four SPR
 
 The December 10 macOS Release candidate completed all 560 fresh fits on the

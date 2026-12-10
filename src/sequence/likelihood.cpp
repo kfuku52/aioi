@@ -1201,7 +1201,7 @@ struct SequenceLikelihood::Impl {
     std::vector<BeagleOperation> operations;
     std::vector<double> transition_buffer;
     unsigned model_fit_workers = 1;
-    bool model_fit_exact_eight = false;
+    bool model_fit_supports_eight = false;
     unsigned model_fit_workers_used = 1;
     unsigned branch_rescore_workers_used = 1;
     bool adaptive_model_fit_classes=false,model_fit_classes_used=false;
@@ -1700,7 +1700,7 @@ struct SequenceLikelihood::Impl {
                 bool scan_triplets=false;
 #if defined(__linux__) && defined(__x86_64__) && defined(AIOI_NATIVE_AVX20_ENABLED) && AIOI_NATIVE_AVX20_ENABLED
                 scan_triplets=taxa.size()==10000 && (short_triplets || sites==472) &&
-                    model_fit_exact_eight && native_avx20_available();
+                    model_fit_supports_eight && native_avx20_available();
 #endif
                 using MaskTriple=std::array<std::uint64_t,3>;
                 auto triple_hash=[hash](const MaskTriple& triple) {
@@ -2244,7 +2244,7 @@ struct SequenceLikelihood::Impl {
         std::span<const std::size_t> sibling_representatives;
 #if defined(__linux__) && defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
         if(branch_tree==&tree && shared_root && !block_patterns && !MemoryBudget::current() &&
-           incremental && model_fit_exact_eight && patterns.taxa.size()==10000 && sites==472 &&
+           incremental && model_fit_supports_eight && patterns.taxa.size()==10000 && sites==472 &&
            native_representative_tokens[sibling] &&
            native_representatives[sibling].size()==sites && eligible_cherry_model(substitution)) {
             const auto& reps=native_representatives[sibling];
@@ -2702,7 +2702,7 @@ SequenceLikelihood::SequenceLikelihood(const Alignment& a,Substitution s,bool ca
         if(!maximum_block||maximum_block>limit) maximum_block=limit;
     }
     auto patterns=compress_patterns(a);
-    const bool fixed_gtr_eight=fixed_gtr_workers==8 && s.states==4 && parallel_matrix_environment();
+    const bool fixed_gtr_eight=fixed_gtr_workers>=8 && s.states==4 && parallel_matrix_environment();
     auto plan=plan_fixed_root(fixed_root,patterns,s,share,maximum_block,fixed_gtr_eight);
     return std::make_unique<Impl>(std::move(patterns),std::move(s),cache,share,maximum_block,std::move(plan));
 }()) {}
@@ -2716,7 +2716,7 @@ void detail::set_prefit_lg_branch_profile_avx(SequenceLikelihood& sequence, bool
     auto& kernel = *sequence.impl_;
     // The CLI supplies the validated default LG+R4 model before its first branch scope.
     kernel.prefit_lg_avx_requested = enabled && kernel.shared_root && !kernel.block_patterns &&
-        !MemoryBudget::current() && kernel.model_fit_exact_eight && kernel.taxa.size() == 10000 &&
+        !MemoryBudget::current() && kernel.model_fit_supports_eight && kernel.taxa.size() == 10000 &&
         kernel.patterns.masks.size() == 256 && SequenceLikelihood::Impl::eligible_cherry_model(kernel.substitution) &&
         native_avx20_available() && parallel_matrix_environment();
 #else
@@ -3457,7 +3457,7 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
     }
 
     static bool supports_four_gtr_bands(const Impl& kernel) {
-        if (kernel.substitution.states != 4 || !kernel.model_fit_exact_eight || !kernel.synchronous_scalar_dna)
+        if (kernel.substitution.states != 4 || !kernel.model_fit_supports_eight || !kernel.synchronous_scalar_dna)
             return false;
         const auto sites = kernel.patterns.masks.size();
         if (standard_four_band_gtr_width(sites)) return true;
@@ -3521,7 +3521,7 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
 
     static std::shared_ptr<const FixedRootMatrixIds> lg_matrix_plan(
             const Impl& kernel,const Tree& tree,bool matrix_fit) {
-        if(!matrix_fit || !kernel.model_fit_exact_eight || kernel.taxa.size()!=lg_four_taxa ||
+        if(!matrix_fit || !kernel.model_fit_supports_eight || kernel.taxa.size()!=lg_four_taxa ||
            kernel.patterns.masks.size()!=lg_four_patterns || !kernel.fixed_root || !kernel.fixed_root->matches(tree))
             return {};
         auto matrices=plan_fixed_root_matrices(tree);
@@ -3550,7 +3550,7 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
     static constexpr std::size_t lg_interned_two_patterns = 195;
 
     static std::shared_ptr<const FixedRootMatrixIds> short_lg_matrix_plan(const Impl& kernel, const Tree& tree) {
-        if (!kernel.model_fit_exact_eight || kernel.taxa.size() != lg_four_taxa ||
+        if (!kernel.model_fit_supports_eight || kernel.taxa.size() != lg_four_taxa ||
             kernel.patterns.masks.size() != lg_interned_two_patterns || !kernel.fixed_root ||
             !kernel.fixed_root->matches(tree)) return {};
 
@@ -3587,7 +3587,7 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
 
     static bool supports_narrow_lg_bands(const Impl& kernel, const Tree& tree) {
         const auto& masks=kernel.patterns.masks;
-        if(!kernel.model_fit_exact_eight || kernel.taxa.size()!=lg_four_taxa ||
+        if(!kernel.model_fit_supports_eight || kernel.taxa.size()!=lg_four_taxa ||
            !uninterned_narrow_lg_width(masks.size()) || !kernel.fixed_root || !kernel.fixed_root->matches(tree))
             return false;
         const auto left_width=masks.size()/2;
@@ -3610,7 +3610,7 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
     }
 
     static bool supports_three_lg_bands(const Impl& kernel, const Tree& tree, bool matrix_fit) {
-        if (!matrix_fit || !kernel.model_fit_exact_eight || kernel.taxa.size() != lg_four_taxa ||
+        if (!matrix_fit || !kernel.model_fit_supports_eight || kernel.taxa.size() != lg_four_taxa ||
             kernel.patterns.masks.size() != 256 || !kernel.fixed_root || !kernel.fixed_root->matches(tree))
             return false;
 
@@ -3863,8 +3863,8 @@ SequenceLikelihood::FixedModelFit::FixedModelFit(SequenceLikelihood& owner, cons
         (beagle_matrix_fit_ && kernel.model_fit_workers == 4);
     try_beagle_bands_ = (beagle_matrix_fit_ || gtr_bands) && !kernel.share_requested && supported_workers &&
         kernel.taxa.size() >= 8192 &&
-        (BeagleBands::supports_pattern_count(kernel.substitution.states, pattern_count,kernel.model_fit_exact_eight) ||
-         (beagle_matrix_fit_ && kernel.model_fit_exact_eight &&
+        (BeagleBands::supports_pattern_count(kernel.substitution.states, pattern_count,kernel.model_fit_supports_eight) ||
+         (beagle_matrix_fit_ && kernel.model_fit_supports_eight &&
           (BeagleBands::uninterned_narrow_lg_width(pattern_count) || pattern_count == BeagleBands::lg_interned_two_patterns))) &&
         native_avx20_available() && parallel_matrix_environment();
 #endif
@@ -3970,7 +3970,7 @@ void detail::enable_four_category_dtlx_model_fit(SequenceLikelihood& sequence) n
     const auto patterns = kernel.patterns.masks.size();
     const auto states = kernel.substitution.states;
     kernel.four_category_dtlx_model_fit = compact_model_fit_supported && native_avx20_available() && kernel.shared_root &&
-        kernel.model_fit_exact_eight && kernel.taxa.size() == 10000 &&
+        kernel.model_fit_supports_eight && kernel.taxa.size() == 10000 &&
         ((states == 4 && patterns == 768) || (states == 20 && patterns == 256));
 #else
     (void)sequence;
@@ -3979,10 +3979,10 @@ void detail::enable_four_category_dtlx_model_fit(SequenceLikelihood& sequence) n
 void SequenceLikelihood::enable_model_fit_pattern_classes() {impl_->adaptive_model_fit_classes=true;}
 bool SequenceLikelihood::model_fit_pattern_classes_used() const {return impl_->model_fit_classes_used;}
 void SequenceLikelihood::set_model_fit_workers(unsigned workers) {
-    if(workers!=8 && impl_->substitution.states==4 && !impl_->private_fit_band)
+    if(workers<8 && impl_->substitution.states==4 && !impl_->private_fit_band)
         impl_->promote_fixed_root();
     impl_->model_fit_workers = std::clamp(workers, 1u, 8u);
-    impl_->model_fit_exact_eight = workers == 8;
+    impl_->model_fit_supports_eight = workers >= 8;
 }
 unsigned SequenceLikelihood::model_fit_workers_used() const { return impl_->model_fit_workers_used; }
 unsigned SequenceLikelihood::branch_rescore_workers_used() const { return impl_->branch_rescore_workers_used; }

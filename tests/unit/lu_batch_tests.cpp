@@ -18,7 +18,7 @@ static_assert(aioi::detail::positive_dtlx_verification_workers(8,8192,1999,true)
 static_assert(aioi::detail::positive_dtlx_verification_workers(4,8192,1999,true)==2);
 static_assert(aioi::detail::positive_dtlx_verification_workers(1,8192,1999,true)==1);
 static_assert(aioi::detail::positive_dtlx_verification_workers(7,8192,1999,true)==2);
-static_assert(aioi::detail::positive_dtlx_verification_workers(9,8192,1999,true)==2);
+static_assert(aioi::detail::positive_dtlx_verification_workers(16,8192,1999,true)==4);
 static_assert(aioi::detail::positive_dtlx_verification_workers(8,8191,1999,true)==2);
 static_assert(aioi::detail::positive_dtlx_verification_workers(8,8192,1998,true)==2);
 static_assert(aioi::detail::positive_dtlx_verification_workers(8,8192,1999,false)==2);

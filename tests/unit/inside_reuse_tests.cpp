@@ -72,7 +72,7 @@ void check_parallel_root_profiles() {
             masks.push_back(1U<<((i+site+i/(site+1))%4));
     }
     const auto substitution=aioi::make_substitution(aioi::parse_model("GTR+R4",alignment.datatype),alignment.datatype);
-    auto run=[&](bool parallel,std::size_t cap) {
+    auto run=[&](unsigned workers,std::size_t cap) {
         aioi::SequenceLikelihood sequence(alignment,substitution);
         aioi::UndatedDtl backend(species,quality(species,.9),mapping,{.4,.05,.2});
         aioi::SearchModel model{sequence,&backend,.13,{},{}};
@@ -80,26 +80,28 @@ void check_parallel_root_profiles() {
         aioi::SearchOptions options;
         options.root_search="all";
         options.optimize_branches=false;
-        options.spr_scoring_workers=4;
+        options.spr_scoring_workers=std::max(1u,workers);
         options.max_rounds=1;
         options.max_evaluations=cap;
-        options.parallel_root_profiles=parallel;
+        options.parallel_root_profiles=workers>1;
         auto result=aioi::search_joint(gene,model,options);
         return std::pair{std::move(result),model.eta};
     };
     // Exercise both the short initial allowance and the reuse of ready slots
     // across batches before an incomplete root is handled by the serial path.
-    for(const std::size_t cap:{181,421}) {
-        const auto [serial,serial_eta]=run(false,cap);
-        const auto [parallel,parallel_eta]=run(true,cap);
-        expect(parallel.root_eta_workers_used==4 && parallel.root_eta_evaluations==cap-1 &&
-               parallel.root_candidates>(cap==181?4:12) && parallel.stop_reason=="max-evaluations",
-               "The ordered root-profile batches and serial tail were not both exercised");
-        expect(parallel.trace==serial.trace && parallel.score.objective==serial.score.objective &&
-               parallel.score.reconciliation==serial.score.reconciliation && parallel_eta==serial_eta &&
-               parallel.root_candidates==serial.root_candidates && parallel.evaluations==serial.evaluations &&
-               aioi::canonical_newick(parallel.tree,true)==aioi::canonical_newick(serial.tree,true),
-               "Parallel root profiles changed the score, selected root, or charged evaluation order");
+    for(const std::size_t cap:{181,421,5200}) {
+        const auto [serial,serial_eta]=run(1,cap);
+        for(const auto workers:{4u,16u,64u}) {
+            const auto [parallel,parallel_eta]=run(workers,cap);
+            expect(parallel.root_eta_workers_used==workers && parallel.root_eta_evaluations==cap-1 &&
+                   parallel.root_candidates>(cap==181?4:cap==421?12:128) && parallel.stop_reason=="max-evaluations",
+                   "The ordered root-profile batches and serial tail were not both exercised");
+            expect(parallel.trace==serial.trace && parallel.score.objective==serial.score.objective &&
+                   parallel.score.reconciliation==serial.score.reconciliation && parallel_eta==serial_eta &&
+                   parallel.root_candidates==serial.root_candidates && parallel.evaluations==serial.evaluations &&
+                   aioi::canonical_newick(parallel.tree,true)==aioi::canonical_newick(serial.tree,true),
+                   "Parallel root profiles changed the score, selected root, or charged evaluation order");
+        }
     }
 }
 

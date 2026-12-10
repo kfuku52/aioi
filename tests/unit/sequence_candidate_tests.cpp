@@ -124,6 +124,10 @@ void check_midpoint_scores(bool protein) {
     }
     const auto scores=aioi::detail::nni_sequence_likelihoods(tree,patterns,substitution);
     expect(scores.has_value(),"Completed NNI pass returned no scores");
+    for(const unsigned workers:{16,64}) {
+        const auto wide=aioi::detail::nni_sequence_likelihoods(tree,patterns,substitution,workers);
+        expect(wide==scores,"Parallel NNI changed a rounded per-candidate score");
+    }
     for(aioi::NniCandidates moves(tree);moves.next();) {
         const auto move=moves.move();
         const double value=(*scores)[move.child][move.which],full=reference.evaluate(moves.tree());
@@ -184,7 +188,7 @@ void check_medium_workers(bool aa) {
     }
 }
 
-void check_large_local_spr(bool protein) {
+void check_large_local_spr(bool protein,unsigned workers) {
     constexpr unsigned tips=4096;
     constexpr unsigned sites=37;
     const auto tree=aioi::parse_newick(balanced(0,tips)+";",false);
@@ -206,7 +210,7 @@ void check_large_local_spr(bool protein) {
     aioi::SequenceLikelihood reference(aioi::parse_fasta(fasta,protein?"aa":"dna"),substitution,false);
     const auto& patterns=reference.compressed_patterns();
     expect(patterns.weights.size()==sites,"Large-tree fixture must span multiple site blocks");
-    aioi::detail::SprSequenceLikelihood batch(tree,patterns,substitution,4,8);
+    aioi::detail::SprSequenceLikelihood batch(tree,patterns,substitution,4,workers);
     aioi::SprCandidates candidates(tree,4);
     // Include both ends of the traversal to exercise different bounded cut
     // batches, with missing projections at each end of the tree.
@@ -219,7 +223,8 @@ void check_large_local_spr(bool protein) {
         close(*score,reference.evaluate(candidates.tree()));
     }
     expect(checks>checks_before+8,"Missing later batches in the large-tree fixture");
-    expect(batch.workers_used()==4,"Large-tree midpoint batch did not exercise parallel placement");
+    expect(batch.workers_used()==(workers>8?workers:4u),
+           "Large-tree midpoint batch did not exercise parallel placement");
 }
 
 }
@@ -227,8 +232,9 @@ int main() {try {
     check_fixed_root_workspace();
     check_midpoint_scores(false);check_midpoint_scores(true);
     check_medium_workers(false);check_medium_workers(true);
-    check_large_local_spr(false);
-    if(aioi::detail::SprSequenceLikelihood::supports_large_local(20)) check_large_local_spr(true);
+    check_large_local_spr(false,8);
+    check_large_local_spr(false,32);
+    if(aioi::detail::SprSequenceLikelihood::supports_large_local(20)) check_large_local_spr(true,16);
     std::mt19937 rng(2026102501);
     for(const std::string model:{"JC","GTR+G4+I","LG+G4+I"}) {
         const bool aa=model[0]=='L';const auto type=aa?aioi::Datatype::aa:aioi::Datatype::dna;

@@ -17,6 +17,7 @@ std::unique_ptr<SprDtlScores> SprDtlScores::make(const SprCandidates& source,con
     // A 249-state inside row takes about four times the space of a small row.
     // Keep a full cache per medium worker under the implicit memory policy.
     if(model.extinction().size()<63) limits.bytes/=workers;
+    else if(workers>6) limits.bytes=limits.bytes*6/workers;
     auto scores=std::unique_ptr<SprDtlScores>(new SprDtlScores(source,limits,eta));
     scores->models_.push_back(std::move(first));
     for(unsigned i=1;i<workers;++i) scores->models_.push_back(model.clone_for_parallel_spr());
@@ -44,7 +45,8 @@ SprDtlScores::Block SprDtlScores::score(SprCandidates& cursor,std::size_t count,
 }
 
 void SprDtlScores::refill(std::size_t remaining) {
-    constexpr std::size_t chunk_size=1024;
+    // Keep ordered lookahead within the original six-lane window.
+    const auto chunk_size=std::min<std::size_t>(1024,6144/models_.size());
     pending_.clear();
     next_worker_=0;
     for(std::size_t worker=0;worker<models_.size() && remaining;++worker) {

@@ -103,9 +103,13 @@ The ordinary scorer verifies contenders near the incumbent, and the search
 still evaluates the reconciliation for each tested rearrangement. Site-blocked
 and explicitly memory-limited analyses retain the streaming scorer.
 With `--threads N`, unrestricted DNA SPR scans on 500–999 tips can score up to
-eight cuts concurrently. Other eligible SPR scans can score up to four.
-`runtime.spr_scoring_workers` records the largest number actually used.
-The evaluation budget counts each candidate once across all workers.
+eight cuts concurrently. With requests above eight workers, eligible large
+FreeRate searches can divide the NNI score table by site pattern and radius-four
+SPR by cut across up to 64 workers. Eligible medium DTLX searches also use
+additional workers for positive-eta SPR and root profiles. Effective widths
+depend on the stage, available candidate work, and cache and memory limits.
+`runtime.spr_scoring_workers` records the largest candidate scoring width
+used. The evaluation budget counts each candidate once across all workers.
 
 For adaptive FreeRate SPR with 500–999 gene tips, up to 32 leaves in the
 species tree and at least eight requested threads, aioi can share undated DTL

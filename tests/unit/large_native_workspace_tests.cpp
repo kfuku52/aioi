@@ -307,21 +307,23 @@ void large_dna_topology_pattern_pairs() {
     }
     const auto model=aioi::make_substitution(aioi::parse_model("GTR+R4",alignment.datatype),alignment.datatype);
     aioi::SequenceLikelihood cached(alignment,model,true,true),serial(alignment,model,true,true),full(alignment,model,false);
-    cached.set_model_fit_workers(4);
     if(cached.pattern_count()!=sites)
         throw std::runtime_error("Topology fixture must preserve its global patterns");
-    aioi::NniCandidates nni(tree);
-    for(unsigned i=0;i<12;++i) {
-        if(!nni.next()) throw std::runtime_error("Missing large-tree NNI candidate");
-        const auto value=cached.evaluate(nni.view());
-        if(value!=serial.evaluate(nni.view()))
-            throw std::runtime_error("Parallel NNI changed the ordered sequence likelihood");
-        near(value,full.evaluate(nni.tree()));
-    }
+    for(const unsigned workers:{4,16}) {
+        cached.set_model_fit_workers(workers);
+        aioi::NniCandidates nni(tree);
+        for(unsigned i=0;i<12;++i) {
+            if(!nni.next()) throw std::runtime_error("Missing large-tree NNI candidate");
+            const auto value=cached.evaluate(nni.view());
+            if(value!=serial.evaluate(nni.view()))
+                throw std::runtime_error("Parallel NNI changed the ordered sequence likelihood");
+            near(value,full.evaluate(nni.tree()));
+        }
 #if defined(__x86_64__) && (defined(__GNUC__) || defined(__clang__))
-    if(cached.branch_rescore_workers_used()!=4)
-        throw std::runtime_error("Eligible large-tree NNI did not use four site bands");
+        if(cached.branch_rescore_workers_used()!=4)
+            throw std::runtime_error("Eligible large-tree NNI did not use four site bands");
 #endif
+    }
     aioi::SprCandidates moves(tree,4);
     for(unsigned i=0;i<12;++i) {
         if(!moves.next()) throw std::runtime_error("Missing large-tree SPR candidate");

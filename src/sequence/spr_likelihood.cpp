@@ -8,7 +8,10 @@
 #include "aioi/timing.hpp"
 #include <algorithm>
 #include <atomic>
+#include <condition_variable>
 #include <exception>
+#include <functional>
+#include <mutex>
 #include <thread>
 #include <array>
 #include <cmath>
@@ -27,6 +30,72 @@
 
 namespace aioi::detail {
 namespace {
+// One team per wide scan batch. Reuse it across the preparation and scoring
+// of each site block so a wide pass does not spawn threads for every block.
+class SiteBlockWorkers {
+public:
+    ~SiteBlockWorkers() {
+        {
+            std::lock_guard lock(mutex_);
+            stopping_=true;
+        }
+        ready_.notify_all();
+    }
+
+    void start(std::size_t width) {
+        for(std::size_t worker=1;worker<width;++worker)
+            threads_.emplace_back([this,worker] {work(worker);});
+    }
+
+    void dispatch(std::size_t width,std::function<void(std::size_t)> task) {
+        {
+            std::lock_guard lock(mutex_);
+            task_=std::move(task);
+            error_=nullptr;
+            pending_=width-1;
+            width_=width;
+            ++generation_;
+        }
+        ready_.notify_all();
+        execute(0);
+        std::unique_lock lock(mutex_);
+        done_.wait(lock,[&] {return pending_==0;});
+        task_=nullptr;
+        if(error_) std::rethrow_exception(error_);
+    }
+
+private:
+    void execute(std::size_t worker) noexcept {
+        try {
+            task_(worker);
+        } catch(...) {
+            std::lock_guard lock(mutex_);
+            if(!error_) error_=std::current_exception();
+        }
+    }
+    void work(std::size_t worker) {
+        std::size_t seen=0;
+        std::unique_lock lock(mutex_);
+        while(true) {
+            ready_.wait(lock,[&] {return stopping_ || (seen!=generation_ && worker<width_);});
+            if(stopping_) return;
+            seen=generation_;
+            lock.unlock();
+            execute(worker);
+            lock.lock();
+            if(--pending_==0) done_.notify_one();
+        }
+    }
+
+    std::mutex mutex_;
+    std::condition_variable ready_,done_;
+    bool stopping_=false;
+    std::size_t width_=0,pending_=0,generation_=0;
+    std::function<void(std::size_t)> task_;
+    std::exception_ptr error_;
+    std::vector<std::jthread> threads_;
+};
+
 template<unsigned States> using Matrix=std::array<std::array<double,States*States>,4>;
 template<unsigned States> struct Site {
     double values[4][States];
@@ -266,10 +335,18 @@ double dna_edge_sites(const Substitution& model,const EdgeMatrices<4>& edge,cons
 }
 #endif
 template<unsigned States>
-std::optional<std::vector<std::array<double,2>>> nni_scores(const Tree& tree,const Patterns& patterns,const Substitution& model) {
+std::optional<std::vector<std::array<double,2>>> nni_scores(const Tree& tree,const Patterns& patterns,
+                                                          const Substitution& model,unsigned requested) {
     TimingScope timing(TimingPhase::nni_sequence_scoring);
-    constexpr std::size_t block=States==4?64:16;
+    const auto block=std::max<std::size_t>(States==4?64:16,std::min(64u,requested));
+    const auto workers=std::clamp<std::size_t>(requested,1,std::max<std::size_t>(1,std::min(block,patterns.masks.size())));
     const auto order=postorder(tree);
+    std::optional<SiteBlockWorkers> pool;
+    if(workers>1) {
+        pool.emplace();
+        pool->start(workers);
+        if(auto* session=TimingSession::current()) session->note_concurrency(static_cast<unsigned>(workers));
+    }
     std::vector<Matrix<States>> edge(tree.nodes.size());
     std::vector<std::size_t> taxon(tree.nodes.size());
     std::vector<NodeId> outside_row(tree.nodes.size());
@@ -282,9 +359,17 @@ std::optional<std::vector<std::array<double,2>>> nni_scores(const Tree& tree,con
             outside_row[node.children[0]]=node.children[1];
             outside_row[node.children[1]]=node.children[0];
         }
-        if(id!=tree.root) edge[id]=transition_matrix<States>(model,node.length.value_or(.1));
     }
+    auto prepare_edges=[&](std::size_t lane) {
+        for(std::size_t i=lane;i<order.size();i+=workers) {
+            const auto id=order[i];
+            if(id!=tree.root) edge[id]=transition_matrix<States>(model,tree.nodes[id].length.value_or(.1));
+        }
+    };
+    if(pool) pool->dispatch(workers,prepare_edges);
+    else prepare_edges(0);
     std::vector<std::array<double,2>> scores(tree.nodes.size());
+    std::vector<std::array<double,2>> contributions(pool?tree.nodes.size()*block:0);
     std::vector<Site<States>> full(tree.nodes.size()*block);
     for(std::size_t i=0;i<block;++i) {
         auto& root=full[tree.root*block+i];
@@ -292,41 +377,70 @@ std::optional<std::vector<std::array<double,2>>> nni_scores(const Tree& tree,con
     }
     for(std::size_t begin=0;begin<patterns.masks.size();begin+=block) {
         const auto width=std::min(block,patterns.masks.size()-begin);
-        for(auto id:order) {
-            if(CpuBudget::expired()) return std::nullopt;
-            if(id==tree.root) continue;
-            const auto& node=tree.nodes[id];
-            for(std::size_t i=0;i<width;++i) {
-                Site<States> row;
-                if(node.leaf()) row=tip_likelihood<States>(patterns.masks[begin+i][taxon[id]]);
-                else row=product(full[node.children[0]*block+i],full[node.children[1]*block+i]);
-                full[id*block+i]=project(edge[id],row);
-            }
-        }
-        for(auto it=order.rbegin();it!=order.rend();++it) {
-            if(CpuBudget::expired()) return std::nullopt;
-            const auto parent=*it;
-            const auto& kids=tree.nodes[parent].children;
-            const auto* outside_parent=full.data()+outside_row[parent]*block;
-            for(std::size_t side=0;side<kids.size();++side) {
-                const auto id=kids[side],sibling=kids[1-side];
-                const auto& children=tree.nodes[id].children;
-                if(children.empty()) continue;
-                for(std::size_t i=0;i<width;++i) {
-                    const auto& up=outside_parent[i];
-                    auto& other=full[sibling*block+i];
-                    for(unsigned which=0;which<2;++which) {
-                        // apply_nni swaps these subtrees with their stem lengths intact.
-                        const auto retained=children[1-which],exchanged=children[which];
-                        const auto pair=project(edge[id],product(full[retained*block+i],other));
-                        scores[id][which]+=patterns.weights[begin+i]*join_log_likelihood(
-                            model,up,full[exchanged*block+i],pair);
-                    }
-                    // The sibling's inside row has had its last reader. Reuse
-                    // its slot for this child's outside row on the next level.
-                    other=project(edge[id],product(up,other));
+        const auto bands=std::min(width,workers);
+        std::atomic_bool cancelled=false;
+        auto prune=[&](std::size_t lane) {
+            const auto first=lane*width/bands,last=(lane+1)*width/bands;
+            auto expired=[&] {
+                if(lane==0 && CpuBudget::expired()) cancelled.store(true,std::memory_order_relaxed);
+                return cancelled.load(std::memory_order_relaxed);
+            };
+            for(auto id:order) {
+                if(expired()) return;
+                if(id==tree.root) continue;
+                const auto& node=tree.nodes[id];
+                for(std::size_t i=first;i<last;++i) {
+                    Site<States> row;
+                    if(node.leaf()) row=tip_likelihood<States>(patterns.masks[begin+i][taxon[id]]);
+                    else row=product(full[node.children[0]*block+i],full[node.children[1]*block+i]);
+                    full[id*block+i]=project(edge[id],row);
                 }
             }
+            for(auto it=order.rbegin();it!=order.rend();++it) {
+                if(expired()) return;
+                const auto parent=*it;
+                const auto& kids=tree.nodes[parent].children;
+                const auto* outside_parent=full.data()+outside_row[parent]*block;
+                for(std::size_t side=0;side<kids.size();++side) {
+                    const auto id=kids[side],sibling=kids[1-side];
+                    const auto& children=tree.nodes[id].children;
+                    if(children.empty()) continue;
+                    for(std::size_t i=first;i<last;++i) {
+                        const auto& up=outside_parent[i];
+                        auto& other=full[sibling*block+i];
+                        for(unsigned which=0;which<2;++which) {
+                            // apply_nni swaps these subtrees with their stem lengths intact.
+                            const auto retained=children[1-which],exchanged=children[which];
+                            const auto pair=project(edge[id],product(full[retained*block+i],other));
+                            const double weighted=patterns.weights[begin+i]*join_log_likelihood(
+                                model,up,full[exchanged*block+i],pair);
+                            if(pool) contributions[id*block+i][which]=weighted;
+                            else scores[id][which]+=weighted;
+                        }
+                        // The sibling's inside row has had its last reader. Reuse
+                        // its slot for this child's outside row on the next level.
+                        other=project(edge[id],product(up,other));
+                    }
+                }
+            }
+        };
+        if(pool) {
+            pool->dispatch(bands,prune);
+            if(cancelled.load(std::memory_order_relaxed) || CpuBudget::expired()) return std::nullopt;
+            // Sum each candidate in input pattern order regardless of the
+            // site bands that computed its contributions.
+            pool->dispatch(workers,[&](std::size_t lane) {
+                for(std::size_t j=lane;j<order.size();j+=workers) {
+                    const auto id=order[j];
+                    if(id==tree.root || tree.nodes[id].leaf()) continue;
+                    for(std::size_t i=0;i<width;++i)
+                        for(unsigned which=0;which<2;++which)
+                            scores[id][which]+=contributions[id*block+i][which];
+                }
+            });
+        } else {
+            prune(0);
+            if(cancelled.load(std::memory_order_relaxed)) return std::nullopt;
         }
     }
     return scores;
@@ -335,10 +449,10 @@ std::optional<std::vector<std::array<double,2>>> nni_scores(const Tree& tree,con
 }
 
 std::optional<std::vector<std::array<double,2>>> nni_sequence_likelihoods(
-    const Tree& tree,const Patterns& patterns,const Substitution& model) {
+    const Tree& tree,const Patterns& patterns,const Substitution& model,unsigned workers) {
     if(model.rates.size()!=4||model.weights.size()!=4) invalid("NNI scoring requires four rate categories");
-    if(model.states==4) return nni_scores<4>(tree,patterns,model);
-    if(model.states==20) return nni_scores<20>(tree,patterns,model);
+    if(model.states==4) return nni_scores<4>(tree,patterns,model,workers);
+    if(model.states==20) return nni_scores<20>(tree,patterns,model,workers);
     invalid("NNI scoring requires DNA or protein states");
 }
 
@@ -411,7 +525,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         pooled_half(States==20 && large_local && s.free_rate &&
                     std::ranges::equal(s.empirical_exchangeabilities,lg_exchangeabilities)),
         default_matrix_policy(pooled_half && !MemoryBudget::current() && default_projection_policy()),
-        lazy_site_storage(default_matrix_policy && threads==8 && p.taxa.size()==10'000 && p.masks.size()==472),
+        lazy_site_storage(default_matrix_policy && threads>=8 && p.taxa.size()==10'000 && p.masks.size()==472),
         block(States==4 ? ((large_local || (!maximum_radius && p.taxa.size()>=4096)) ? 16 : 64)
                         : (large_local || large_broad_protein ? 8 : 16)),
         radius(maximum_radius),
@@ -421,7 +535,10 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         edge(pooled_half?0:t.nodes.size()),original_full(pooled_half?t.nodes.size():0),
         original_half(original_full.size()),inside(large_local||large_broad_protein ? 0 : t.nodes.size()*block),full(t.nodes.size()*block),
         half(full.size(),lazy_site_storage),
-        requested_workers(std::clamp(threads,1u,!maximum_radius && p.taxa.size()>=500 && p.taxa.size()<1000?8u:4u)),activity(shared_activity) {
+        requested_workers(std::clamp(threads,1u,
+            large_local && threads>8 && !MemoryBudget::current() ? 64u :
+            shared_activity && maximum_radius==4 && threads>4 ? 16u :
+            !maximum_radius && p.taxa.size()>=500 && p.taxa.size()<1000 ? 8u : 4u)),activity(shared_activity) {
         if(s.states!=States||s.rates.size()!=4||s.weights.size()!=4)
             invalid("SPR midpoint scoring requires four rate categories");
         std::vector<std::size_t> depth(t.nodes.size());
@@ -723,22 +840,31 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         const auto scratch_rows=radius?std::min(internal_nodes,1+targets_per_cut):internal_nodes;
         while(workers.size()<count)
             workers.emplace_back(tree.nodes.size(),scratch_rows,maximum_depth,block,full.data(),half.data());
+        std::optional<SiteBlockWorkers> wide_team;
+        if(count>8) {
+            wide_team.emplace();
+            wide_team->start(count);
+        }
         for(std::size_t begin=0;begin<patterns.masks.size();begin+=block) {
             if(CpuBudget::expired()) return false;
             const auto width=std::min(block,patterns.masks.size()-begin);
-            if(large_local && count>1 && width>=2*count) {
+            const auto prep_workers=count>8?std::max<std::size_t>(1,std::min(count,width/2)):count;
+            if(large_local && prep_workers>1 && width>=2*prep_workers) {
                 // Each worker fills its site range in both passes. Graft
                 // scoring starts after the preparation workers have joined.
                 auto prepare=[&](std::size_t worker) {
-                    const auto first=worker*width/count;
-                    const auto last=(worker+1)*width/count;
+                    const auto first=worker*width/prep_workers;
+                    const auto last=(worker+1)*width/prep_workers;
                     prepare_inside(begin,first,last);
                     prepare_original_outside(first,last);
                 };
-                std::vector<std::jthread> pool;
-                pool.reserve(count-1);
-                for(std::size_t worker=1;worker<count;++worker) pool.emplace_back(prepare,worker);
-                prepare(0);
+                if(wide_team) wide_team->dispatch(prep_workers,prepare);
+                else {
+                    std::vector<std::jthread> pool;
+                    pool.reserve(prep_workers-1);
+                    for(std::size_t worker=1;worker<prep_workers;++worker) pool.emplace_back(prepare,worker);
+                    prepare(0);
+                }
             } else {
                 prepare_inside(begin,0,width);
                 if(radius) prepare_original_outside(0,width);
@@ -751,7 +877,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             }
             // A worker exclusively owns its cuts and scratch. Each candidate's
             // sites are accumulated in the same order for every worker count.
-            std::array<std::exception_ptr,8> errors{};
+            std::array<std::exception_ptr,64> errors{};
             std::atomic_size_t next_cut=count;
             auto run=[&](std::size_t worker) {
                 SprScoringActivity::Scope scoring(activity);
@@ -768,11 +894,12 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                     cancelled.store(true,std::memory_order_relaxed);
                 }
             };
-            {
+            workers_used=std::max(workers_used,static_cast<unsigned>(count));
+            if(auto* session=TimingSession::current()) session->note_concurrency(workers_used);
+            if(wide_team) wide_team->dispatch(count,run);
+            else {
                 std::vector<std::jthread> pool;
                 for(std::size_t i=1;i<count;++i) pool.emplace_back(run,i);
-                workers_used=std::max(workers_used,static_cast<unsigned>(count));
-                if(auto* session=TimingSession::current()) session->note_concurrency(workers_used);
                 run(0);
             }
             for(const auto& error:errors) if(error) std::rethrow_exception(error);
