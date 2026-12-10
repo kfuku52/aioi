@@ -1,3 +1,43 @@
+## December 11 — Medium positive-η recipient means
+
+The Mac candidate ran 336 fresh aioi fits between 07:49 and 07:52
+JST on the 112-input, one-worker JC suite. The 224 exact-key
+GeneRax records retain the October 13, 17:18–17:20 JST
+measurements. The common wall ceiling was 60 seconds and aioi
+used a 500,000-evaluation ceiling. All 560 scientific rows and
+all 336 fitted aioi states matched the preceding Mac build.
+The audit verified 560 output inventories and 1,120 independent
+RF values.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 0.2438 | 7.05 |
+| aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 0.2294 | 7.30 |
+| aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 0.5677 | 9.16 |
+
+Partial, failed, timeout and missing counts are zero for every method.
+[Positive-η measurements](validation/medium-recipient-means-20261211.md)
+
+Shirokane job 135229281 compared both installed GNU 13.2 builds on
+one pinned core on node-0df84. The baseline ran 560 fresh fits from
+07:52 to 07:57 JST. The candidate ran 336 fresh aioi fits from
+07:57 to 08:01 and reused 224 exact-key GeneRax fits from the
+same job. The audit verified 1,120 inventories and 2,240 independent
+RF values. All 560 scientific rows and 336 fitted aioi states
+matched within the GNU pair.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.1963 | 12.29 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0939 | 0.2010 | 12.34 |
+| aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 0.4231 | 7.75 |
+| aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 0.3905 | 9.26 |
+| aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 1.0005 | 10.17 |
+
+Partial, failed, timeout and missing counts are zero for every method.
+
 ## December 11 — GNU DNA branch-update SIMD
 
 Shirokane job 135223474 compared installed GNU 13.2 builds on one

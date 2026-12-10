@@ -1,5 +1,6 @@
 #include "aioi/reconciliation.hpp"
 #include "aioi/search.hpp"
+#include "aioi/timing.hpp"
 #include <cmath>
 #include <iostream>
 #include <random>
@@ -21,7 +22,7 @@ void check_medium_copy_counts() {
     std::vector<std::string> species,genes;
     std::map<std::string,std::string> mapping;
     for(unsigned i=0;i<32;++i) species.push_back("s"+std::to_string(i));
-    for(unsigned i=0;i<29;++i) {
+    for(unsigned i=0;i<65;++i) {
         genes.push_back("g"+std::to_string(i));
         mapping.emplace(genes.back(),species[i%20]);
     }
@@ -35,14 +36,27 @@ void check_medium_copy_counts() {
     expect(tip.counts.size()==species.size()&&tip.counts==independent.leaf(genes.front()).counts,
            "Public leaf copy counts must retain the dense species layout");
     const auto roots=aioi::root_candidates(g);
-    for(double eta:{0.,.2,1.,.2}) {
-        aioi::RootInsideReuse reuse(&cached,g);
-        for(const auto i:{std::size_t{0},roots.size()/2,roots.size()-1}) {
-            const auto& root=roots[i];
-            close(cached.evaluate(root,eta).log_likelihood,independent.evaluate(root,eta).log_likelihood);
+    const auto score_roots=[&](aioi::InsideCacheLimits limits) {
+        const auto backend=cached.with_parameters(rates);
+        const aioi::InsideCacheBudget budget(limits);
+        aioi::TimingSession timing(true);
+        std::vector<double> scores;
+        for(double eta:{0.,.2,1.,.2}) {
+            aioi::RootInsideReuse reuse(backend.get(),g);
+            for(const auto i:{std::size_t{0},roots.size()/2,roots.size()-1}) {
+                const auto& root=roots[i];
+                scores.push_back(backend->evaluate(root,eta).log_likelihood);
+                close(scores.back(),independent.evaluate(root,eta).log_likelihood);
+            }
+            scores.push_back(backend->evaluate(g,eta).log_likelihood);
+            close(scores.back(),independent.evaluate(g,eta).log_likelihood);
         }
-        close(cached.evaluate(g,eta).log_likelihood,independent.evaluate(g,eta).log_likelihood);
-    }
+        return std::pair{std::move(scores),timing.counters()[static_cast<std::size_t>(aioi::TimingCounter::dtl_recipient_calls)]};
+    };
+    const auto unrestricted=score_roots({});
+    const auto limited=score_roots({2*1024*1024,4096});
+    expect(unrestricted.first==limited.first,"Paired recipient cache changed a likelihood");
+    expect(unrestricted.second<limited.second,"Paired recipient cache did not reuse any recipient scores");
 }
 }
 int main() {try {

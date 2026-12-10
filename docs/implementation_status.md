@@ -1,3 +1,15 @@
+## December 11 — Recipient-mean reuse in medium positive-η searches
+
+Eligible medium species trees reuse immutable recipient projections
+within the configured inside-cache allowance. Both 253-copy GTR+R4
+and LG+R4 seven-round pairs retained exact scientific outputs and
+used about 64% fewer recipient-vector computations. With the
+integrated binary on eight Xeon cores, wall time changed from 125.17
+to 116.88 and 147.75 to 133.74 seconds, respectively. Peak RSS rose
+by about 7 MiB. The 111 Mac and 78 GNU CTests, focused sanitizers and
+both standing comparisons passed.
+[Measurements and coverage](validation/medium-recipient-means-20261211.md)
+
 ## December 11 — AVX DNA branch-update rows
 
 Eligible GNU/Linux x86-64 branch updates compute the four DNA states

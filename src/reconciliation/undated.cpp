@@ -575,6 +575,56 @@ struct UndatedDtl::Impl {
         }
         return slot.means;
     }
+    bool prepare_paired_means_cache() const {
+        if(!recent_means.empty()) return true;
+        try {
+            std::vector<MeanSlot> slots(mean_slots);
+            for(auto& slot:slots) slot.means.reserve(n);
+            // A hit on just one operand uses the ordinary single-row
+            // recipient pass. Admit its scratch before enabling the table.
+            subtree.reserve(n);ancestors.reserve(n);incomparable.reserve(n);
+            exception_rows.reserve(n);join_means_left.reserve(n);join_means_right.reserve(n);
+            recent_means.swap(slots);
+            return true;
+        } catch(const std::bad_alloc&) {
+            return false;
+        }
+    }
+
+    auto projected_pair_means(const std::vector<double>& u,const std::vector<double>& v,
+                              std::uint64_t left_token,std::uint64_t right_token) const
+        -> std::pair<std::span<const double>,std::span<const double>> {
+        if(left_token==right_token) {
+            const auto& means=projected_means(u,left_token);
+            return {means,means};
+        }
+        auto& a=recent_means[left_token%mean_slots];
+        auto& b=recent_means[right_token%mean_slots];
+        const bool left_hit=a.token==left_token, right_hit=b.token==right_token;
+        if(&a==&b) {
+            // Keep the existing hit when both operands select one slot.
+            if(right_hit) {
+                recipient_means(u,join_means_left);
+                return {join_means_left,b.means};
+            }
+            if(left_hit) {
+                recipient_means(v,join_means_right);
+                return {a.means,join_means_right};
+            }
+            a.token=0;
+            recipient_pair_means(u,v,a.means,join_means_right);
+            a.token=left_token;
+            return {a.means,join_means_right};
+        }
+        if(!left_hit) a.token=0;
+        if(!right_hit) b.token=0;
+        if(!left_hit && !right_hit) recipient_pair_means(u,v,a.means,b.means);
+        else if(!left_hit) recipient_means(u,a.means);
+        else if(!right_hit) recipient_means(v,b.means);
+        a.token=left_token;
+        b.token=right_token;
+        return {a.means,b.means};
+    }
     bool prepare_root_means() const {
         if(root_means_active) return true;
         try {
@@ -1812,7 +1862,9 @@ Inside UndatedDtl::join_impl(const Inside& u,const Inside& v,bool skip_recipient
     // The independent reference, public join and transfer derivative keep the full operator.
     std::span<const double> left_means,right_means;
     if(!skip_recipient_means) {
-        if(left_token && right_token) {
+        if(left_token && right_token && p.n>=63 && p.n<511) {
+            std::tie(left_means,right_means)=p.projected_pair_means(u.values,v.values,left_token,right_token);
+        } else if(left_token && right_token) {
             left_means=p.projected_means(u.values,left_token);
             if(left_token!=right_token && left_token%Impl::mean_slots==right_token%Impl::mean_slots) {
                 // Preserve the left operand when the two tokens select one slot.
@@ -2460,11 +2512,17 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
         inside_limits.entries = std::max(inside_limits.entries,
             2 * std::min(tree.nodes.size(), max_compact_entries / 2));
     }
-    const bool cache_means=lazy && impl_->optimized && !impl_->triangular && eta>0 && impl_->n<63 &&
-        !MemoryBudget::current() && inside_limits.entries>=1024 && inside_limits.bytes>=1024*1024;
+    const bool means_allowed=lazy && impl_->optimized && !impl_->triangular && eta>0 &&
+        impl_->n<511 && !MemoryBudget::current() && inside_limits.entries>=1024;
+    const bool small_cache=means_allowed && impl_->n<63 && inside_limits.bytes>=1024*1024;
+    const bool medium_cache=means_allowed && impl_->n>=63 && inside_limits.bytes>=4*1024*1024 &&
+        impl_->reference_ready &&
+        impl_->optimized_recipients==OptimizedRecipients::positive_exceptions &&
+        impl_->prepare_paired_means_cache();
+    const bool cache_means=small_cache || medium_cache;
     if(cache_means) {
-        // Reserve the whole projection table before admitting clade/raw entries.
-        inside_limits.entries-=Impl::mean_slots;
+        // Reserve the recent projection table before admitting inside rows.
+        if(small_cache) inside_limits.entries-=Impl::mean_slots;
         inside_limits.bytes-=Impl::mean_slots*(sizeof(Impl::MeanSlot)+impl_->n*sizeof(double));
     } else if(!impl_->root_means_active&&!impl_->recent_means.empty()) {
         std::vector<Impl::MeanSlot>().swap(impl_->recent_means);
