@@ -31,6 +31,15 @@ from October 13 at 17:18:28–17:19:23 JST. The exact-key method
 measurements appear in the following table. The separate Shirokane
 tests exercised the newly admitted AArch64 solves.
 
+Native job 135271346 verified all 560 scientific records on one
+pinned physical core on pca17. The 336 fresh aioi runs from 17:47:32
+to 17:56:50 JST on December 11 preserved their fitted states and
+ordered traces. Cache accounting increased in 91 fits as the
+additional certified solver scratch entered use. The 224 GeneRax
+results reused exact keys from 17:32:26–17:47:05 JST. All five
+methods completed 112/112 inputs. Family-mean aioi DTL wall fell
+from 1.0810 to 0.8649 seconds and aioi DTLX from 4.5318 to 2.9450.
+
 [AArch64 empirical and simulation controls](validation/arm-certified-transfer-replay-20261211.md#certified-replay-on-smaller-species-trees)
 
 ## December 11 — Ordered root profiles on smaller species trees

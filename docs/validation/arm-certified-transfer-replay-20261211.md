@@ -118,6 +118,8 @@ The installed GNU AArch64 build 135271950 passed all 78 native CTests
 and a separate binary128 audit of the strengthened 16-, 24- and
 512-species balanced and ladder tests. The integrated macOS build
 passed 111 CTests and verified the 560 exact standing execution
-keys. Native job 135271346 refreshes the standing comparison and
-jobs 135271342 and 135271344 check the full search on simulated
-GTR+R4 and LG+R4 inputs.
+keys. Native job 135271346 verified 560 scientific results, the
+336 fitted states and their ordered traces. The memory accounting
+field increased in 91 fits by 1,632 to 2,696 bytes. Remaining
+diagnostic fields matched. Jobs 135271342 and 135271344 check the
+full search on simulated GTR+R4 and LG+R4 inputs.
