@@ -431,3 +431,48 @@ build 135311808 passed 78 CTests. Shirokane job 135314009 checked
 the standing five-method comparison with the installed candidate
 executable. Archive hashes, archive members and fitted outputs
 were independently verified.
+
+## Reuse the BEAGLE NNI frontier after skipped candidates
+
+Two NNI proposals from the same source tree differ only at their
+exchanged child lists. When the rechecker skips proposals, it joins
+the two recorded sets of changed parents and follows their current
+paths to the root. The resulting pruning operations preserve
+postorder. The ordered scale accumulation also retains the full
+current postorder. The reuse is scoped to the existing large
+FreeRate CPU path on Apple silicon and GCC 13 x86-64.
+
+The Apple M2 Max pairs requested eight workers and held the model,
+root and branches fixed. They returned verified partial results
+after the same three rounds, 59,989 evaluations and 59,988
+NNI comparisons. The Simulation B DTLX runs fixed eta and transfer
+at zero and loss at 0.005. RF is to the input tree for Kew and the
+generating tree for Simulation B.
+
+| Panel | Model | Columns | Wall s | Fully checked sequence rows | Peak RSS MiB | RF |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Kew 4757 | LG+R4 | 195 | 68.40 → 65.79 | 178,471,076 → 159,992 | 3331.88 → 3620.23 | 6 |
+| Kew 4691 | GTR+R4 | 552 | 5.85 → 5.19 | 75,516,224 → 139,993 | 2489.95 → 2443.17 | 6 |
+| Simulation B | LG+R4 DTLX | 256 | 8.33 → 8.11 | 8,859,557 → 159,992 | 4497.00 → 3985.05 | 48 |
+| Simulation B | GTR+R4 DTLX | 768 | 4.03 → 3.73 | 2,179,891 → 139,993 | 2989.16 → 3014.61 | 28 |
+
+The paired scores, fitted model, trees with branch lengths and
+ordered traces matched in all four Apple comparisons. The native
+eight-core pairs repeated each order with the same fitted states
+and diagnostics. The table gives the ranges across two repeats
+per binary. Both inputs had RF 6 to the starting tree.
+
+| Job | Model | Host | Wall s | Peak RSS MiB |
+| --- | --- | --- | ---: | ---: |
+| 135317867.0 | GTR+R4 | node-257f5 | 14.54–14.65 → 12.70–12.70 | 1706.17–1706.17 → 1706.47–1706.48 |
+| 135317865.0 | LG+R4 | node-257f5 | 142.32–143.29 → 138.40–138.78 | 3163.14–3163.14 → 3163.54–3163.54 |
+
+The Apple Release/reference build passed 111 CTests. The native
+build passed 78 CTests. The standing comparisons each verified 560
+rows and 336 paired fitted states and ordered traces. Shirokane
+job 135318963 ran the five methods on one bound core on node-f21d6.
+Its 336 fresh aioi rows ran from 07:23:35 to 07:27:18 JST on
+December 12. Its 224 GeneRax rows reuse verified executions from
+the baseline in the same job, recorded from 07:18:43 to 07:23:15.
+All rows succeeded and both audits checked 1,120 RF distances.
+[Standing comparison](../five_method_comparison.md)

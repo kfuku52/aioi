@@ -1659,12 +1659,13 @@ struct SequenceLikelihood::Impl {
     std::vector<unsigned char> native_marked,beagle_marked;
     std::weak_ptr<const detail::CandidateEpoch> candidate_owner;
     std::uint64_t candidate_revision=0;
+    std::optional<std::array<NodeId,2>> previous_beagle_nni_endpoints;
     std::array<NodeId,6> previous_spr_edits{};
     std::size_t previous_spr_edit_count=0;
     std::uint64_t previous_spr_model=0;
-    std::vector<NodeId> spr_gap_order,spr_gap_pending;
-    std::vector<std::uint64_t> spr_gap_marks;
-    std::uint64_t spr_gap_generation=0;
+    std::vector<NodeId> candidate_gap_order,candidate_gap_pending;
+    std::vector<std::uint64_t> candidate_gap_marks;
+    std::uint64_t candidate_gap_generation=0;
     void end_branch() noexcept {
 #if AIOI_X86_LG_BRANCH_PROFILE_AVX
         lg_branch_avx = false;
@@ -2726,8 +2727,9 @@ struct SequenceLikelihood::Impl {
         drop(compact_root_pending);drop(compact_tips);
         drop(beagle_keys);drop(native_keys);drop(leaf_labels);drop(buffer_layout);
         drop(evaluation_order);drop(native_order);drop(edge_path);drop(evaluation_buffer);
-        drop(spr_gap_order);drop(spr_gap_pending);drop(spr_gap_marks);
+        drop(candidate_gap_order);drop(candidate_gap_pending);drop(candidate_gap_marks);
         previous_spr_edit_count=0;
+        previous_beagle_nni_endpoints.reset();
         drop(edge_inside_projection);
         root_scale_groups_ready=false;
         drop(previous_root_scale_indices);drop(written_local_scales);
@@ -5368,9 +5370,9 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
             const auto next=std::copy(previous.begin(),previous.end(),edits.begin());
             const auto end=std::copy(view->spr_edits_.begin(),view->spr_edits_.end(),next);
             try {
-                detail::candidate_postorder(tree,std::span(edits.begin(),end),impl_->spr_gap_order,
-                    impl_->spr_gap_pending,impl_->spr_gap_marks,impl_->spr_gap_generation);
-                gap_order=impl_->spr_gap_order;
+                detail::candidate_postorder(tree,std::span(edits.begin(),end),impl_->candidate_gap_order,
+                    impl_->candidate_gap_pending,impl_->candidate_gap_marks,impl_->candidate_gap_generation);
+                gap_order=impl_->candidate_gap_order;
             } catch(const std::bad_alloc&) {
                 // No native row was touched. Use the existing full scan.
             }
@@ -5406,11 +5408,30 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
     impl_->initialize_backend();
     const auto& s=impl_->substitution;const auto& patterns=impl_->patterns;
     const bool branch_frontier=impl_->branch_matches(tree)&&impl_->beagle_branch_ready;
-    const bool frontier=consecutive||branch_frontier;
+    const auto nni_endpoints=cache_scale_groups ? owner->nni_endpoints : std::nullopt;
+    bool nni_gap=false;
+    if(nni_endpoints && same_owner && !consecutive && impl_->previous_beagle_nni_endpoints) {
+        // A cached contender may follow many unscored NNI moves. The last
+        // scored view and this view both differ from the same source at
+        // only the two exchanged child lists.
+        const auto& previous=*impl_->previous_beagle_nni_endpoints;
+        const std::array edits{previous[0],previous[1],(*nni_endpoints)[0],(*nni_endpoints)[1]};
+        try {
+            detail::candidate_postorder(tree,edits,impl_->candidate_gap_order,impl_->candidate_gap_pending,
+                                        impl_->candidate_gap_marks,impl_->candidate_gap_generation);
+            nni_gap=!impl_->candidate_gap_order.empty();
+        } catch(const std::bad_alloc&) {
+            // No BEAGLE dependencies were touched. Use a regular full scan.
+        }
+    }
+    impl_->previous_beagle_nni_endpoints.reset();
+    const bool candidate_frontier=consecutive||nni_gap;
+    const bool frontier=candidate_frontier||branch_frontier;
     if(branch_frontier) impl_->sort_branch(impl_->beagle_dirty);
     else {sequence_postorder(tree,impl_->evaluation_order);impl_->rank_branch(tree,impl_->evaluation_order);}
-    const std::span<const NodeId> order=consecutive?changed:branch_frontier?std::span<const NodeId>(impl_->beagle_dirty):std::span<const NodeId>(impl_->evaluation_order);
-    timing_count(consecutive?TimingCounter::sequence_candidate_rows:frontier?TimingCounter::sequence_branch_rows:TimingCounter::sequence_checked_rows,order.size());
+    const std::span<const NodeId> order=consecutive?changed:nni_gap?std::span<const NodeId>(impl_->candidate_gap_order):
+        branch_frontier?std::span<const NodeId>(impl_->beagle_dirty):std::span<const NodeId>(impl_->evaluation_order);
+    timing_count(candidate_frontier?TimingCounter::sequence_candidate_rows:frontier?TimingCounter::sequence_branch_rows:TimingCounter::sequence_checked_rows,order.size());
     const int tips=static_cast<int>(patterns.taxa.size());
     if(impl_->matrix_lengths.size()!=tree.nodes.size()) impl_->matrix_lengths.assign(tree.nodes.size(),std::numeric_limits<double>::quiet_NaN());
     auto& buffer=impl_->evaluation_buffer;if(!frontier) buffer.assign(tree.nodes.size(),-1);
@@ -5431,7 +5452,7 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
     // The flat scale sum uses every subtree's local factors. The cached
     // subtree totals can use the same frontier as the partial updates.
     const bool subtree_scales=impl_->beagle_subtree_scales;
-    if(consecutive&&!subtree_scales) for(auto id:impl_->evaluation_order) if(!tree.nodes[id].leaf()) scale_indices.push_back(buffer[id]-tips);
+    if(candidate_frontier&&!subtree_scales) for(auto id:impl_->evaluation_order) if(!tree.nodes[id].leaf()) scale_indices.push_back(buffer[id]-tips);
 
     auto visit=[&]<bool Batch>(NodeId id,Impl::MatrixBatch* packet) {
         const auto& node=tree.nodes[id];
@@ -5585,6 +5606,7 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
     if(std::isnan(result)||result==std::numeric_limits<double>::infinity()) throw Error(ExitCode::numerical,"Invalid sequence log likelihood");
     if(impl_->branch_matches(tree)) {impl_->beagle_branch_ready=true;Impl::clean_branch(impl_->beagle_dirty,impl_->beagle_marked);}
     impl_->root_scale_groups_ready=cache_scale_groups;
+    impl_->previous_beagle_nni_endpoints=nni_endpoints;
     remember();return result;
 }
 std::string beagle_resources_json() {

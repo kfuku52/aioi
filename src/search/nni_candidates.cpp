@@ -37,7 +37,7 @@ bool NniCandidates::next() {
         move_={id,which_++};if(which_==2) {++index_;which_=0;}
         edit();active_=true;
         if(deduplicate_&&!keys_.insert(canonical_newick(candidate_,false)).second) continue;
-        traversal_.prepare(candidate_);
+        traversal_.prepare_nni(candidate_,{move_.child,*candidate_.nodes[move_.child].parent});
         timing_count(TimingCounter::nni_candidates);return true;
     }
     if(active_) {edit();active_=false;}

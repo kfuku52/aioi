@@ -1,3 +1,23 @@
+## December 12 — Reuse the BEAGLE NNI frontier after skipped candidates
+
+The common 60-second wall protocol verified 560 single-worker JC
+runs. The 336 fresh aioi timings span 07:08:06–07:10:20 JST on December 12. The 224
+GeneRax timings use exact verified keys and inventories from
+17:18:28–17:19:23 JST on October 13. Missing, unavailable, failed, partial and timed-out
+counts were zero. The audit checked 1,120 RF values and 336
+native schema, budget and trace contracts. Fitted states and
+ordered traces matched the preceding build.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112/112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.56-dev | 112/112 | 0 | 0.1336 | 0.2505 | 7.14 |
+| aioi DTL | 0.1.56-dev | 112/112 | 0 | 0.1046 | 0.2354 | 7.37 |
+| aioi DTLX | 0.1.56-dev | 112/112 | 0 | 0.0866 | 0.5821 | 9.20 |
+
+[Matched large NNI timings](validation/free-rate-core-scaling-20261210.md#reuse-the-beagle-nni-frontier-after-skipped-candidates)
+
 ## December 12 — Enable ordered BEAGLE scale reuse on GCC x86-64
 
 Shirokane job 135314009 verified all 560 rows under the common

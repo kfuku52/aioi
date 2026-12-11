@@ -1,3 +1,13 @@
+## December 12 — Reuse the BEAGLE NNI frontier after skipped candidates
+
+The slow path for a gap between exact NNI rechecks uses the
+parents changed by the last and current proposals. In the matched
+10,000-tip Kew NNI runs, GTR+R4 took 5.85 → 5.19 seconds
+and LG+R4 took 68.40 → 65.79 seconds. Likelihoods, RF,
+trees and ordered traces matched on Apple and Shirokane.
+The common five-method audit verified 560 rows.
+[Matched NNI timings and checked rows](validation/free-rate-core-scaling-20261210.md#reuse-the-beagle-nni-frontier-after-skipped-candidates)
+
 ## December 12 — Enable ordered BEAGLE scale reuse on GCC x86-64
 
 On Shirokane, the same 10,000-tip, three-round empirical runs had

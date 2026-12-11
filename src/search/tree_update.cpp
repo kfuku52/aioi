@@ -62,6 +62,10 @@ void CandidateTraversal::prepare(const Tree& tree) {
     candidate_postorder(tree,seeds_,changed_,pending_,marked_,generation_);
     epoch_->ready=true;
 }
+void CandidateTraversal::prepare_nni(const Tree& tree,std::array<NodeId,2> endpoints) {
+    epoch_->nni_endpoints=endpoints;
+    prepare(tree);
+}
 CandidateTreeView CandidateTraversal::view(const Tree& tree,std::span<const NodeId> spr_edits) const {
     if(!epoch_->ready) invalid("Candidate view requires a successful next()");
     return CandidateTreeView(&tree,epoch_,epoch_->revision,changed_,spr_edits);
