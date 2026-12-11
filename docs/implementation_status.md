@@ -1,3 +1,18 @@
+## December 11 — Ordered positive DTLX NNI scoring
+
+Eligible large fixed-model, fixed-branch searches can score
+reconciliation placements across up to eight independent owners
+while keeping candidate selection and contender checks in the
+existing order. A measured serial prefix determines whether
+workers can finish useful work under an explicit wall ceiling.
+The matched 10,000-tip replays preserve trees, likelihoods,
+RF and traces. On the Mac at 59,989 evaluations, whole wall
+fell from 278.83 to 80.74 seconds for GTR+R4 and from 305.97
+to 105.96 seconds for LG+R4. Peak RSS and process CPU increased.
+GNU AArch64 passed 78 CTests and the Mac passed 111 CTests
+and verified all 560 standing fits.
+[Fixed-work runs and wall-limit controls](validation/dtlx-cross-parent-means-20261205.md#ordered-cli-replays-and-wall-limits)
+
 ## December 11 — Share LG transition construction across site bands
 
 On the eligible AArch64 LG+R4 fit, up to 512 distinct site patterns

@@ -1382,6 +1382,16 @@ std::unique_ptr<UndatedDtl> UndatedDtl::clone_for_parallel_spr() const {
        impl_->optimized_solve!=OptimizedSolve::tree_elimination) return {};
     return with_parameters(impl_->parameters);
 }
+bool UndatedDtl::supports_positive_nni_workers() const {
+    const auto& p=*impl_;
+    return p.optimized && p.reuse_inside && p.n>=511 && p.n<=2047 &&
+           p.hidden_bound<.95 && !p.triangular &&
+           p.optimized_solve==OptimizedSolve::tree_elimination &&
+           !MemoryBudget::current();
+}
+std::unique_ptr<UndatedDtl> UndatedDtl::positive_nni_worker() const {
+    return with_parameters(impl_->parameters);
+}
 std::unique_ptr<UndatedDtl> UndatedDtl::root_eta_worker() const {
     if(impl_->n>=63) return {};
     return clone_for_parallel_spr();

@@ -138,6 +138,58 @@ evaluation cap before NNI scoring. Both arms returned RF 128
 and the same verified fitted endpoint. Its wall measurement
 does not include work from the experimental NNI scorer.
 
+An independent macOS comparison used the same registered inputs
+and fixed model, root and branch settings. The candidate build
+enabled the scorer without an environment option. Both arms ran
+three ordered NNI rounds and returned the same 59,989 evaluations,
+tree with branch lengths, scores, parameter diagnostics and search
+trace. RF to simulation truth matched within each pair.
+
+| Model | Wall s | Process CPU s | Peak RSS GiB | Joint log likelihood | RF to truth |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| GTR+R4 | 279.90 → 76.78 | 289.02 → 397.81 | 3.24 → 3.81 | −7,095,116.321997 | 122 |
+| LG+R4 | 313.49 → 100.25 | 323.15 → 432.60 | 6.05 → 6.51 | −4,386,403.133247 | 116 |
+
+These are round-limited comparisons on a shared Apple arm64
+host with eight requested threads. The GTR control ran first and
+the LG candidate ran first. The independent reconciliation
+verification stayed enabled.
+
+Two native installed fixed-work replays before wall admission used
+the same 19,997 evaluations and preserved the scientific results.
+GTR+R4 took 1604.86 → 344.48 seconds, with 3.36 → 3.42 equivalent
+competing cores (135276363). LG+R4 took 938.16 → 242.77 seconds,
+with 1.56 → 0.34 equivalent competing cores (135276364). GNU
+peak RSS rose 557.43 and 299.88 MiB, respectively. CPU rose
+924.86 → 1072.92 seconds and 966.24 → 1140.40 seconds.
+
+Keeping the first partition in the existing reconciliation owner
+improved charged work in the 16-second Mac GTR+R4 control. The
+same LG+R4 control returned a lower likelihood at fewer evaluations.
+At three full rounds, moving that partition to the main owner
+also increased elapsed time in both models and peak RSS in each
+pair. The adopted scheduler measures the first 32 serial placements
+when a wall budget is active. It starts parallel scoring only when
+the measured rate leaves enough time for the assigned work, with
+an allowance for warming and uneven partitions. In both 16-second
+controls the adopted scheduler stayed serial. It reproduced the
+baseline tree, objective and RF at the shared search wall ceiling.
+
+The installed scheduler also repeated all three Mac rounds.
+GTR+R4 took 278.83 → 80.74 seconds, with process CPU
+288.16 → 398.53 seconds and peak RSS 3.24 → 3.86 GiB.
+LG+R4 took 305.97 → 105.96 seconds, with process CPU
+315.26 → 436.54 seconds and peak RSS 5.65 → 6.38 GiB.
+Each pair reproduced its 59,989 evaluations, scientific
+output, RF and ordered trace. The integrated Mac build passed
+111 CTests and the native AArch64 build 135277059 passed 78.
+
+Separate Shirokane ABBA comparisons at eight cores removed the
+per-worker warmup and still matched all 19,996 binary64 scores
+(135276079–80). Mean LG kernel wall was 134.32 → 135.08 seconds.
+GTR wall was 390.27 → 400.65 seconds with about five competing
+cores in both variants. Process CPU increased in both replays.
+
 ### Bounds on compact species-count storage
 
 Native job 134468666 sampled 94 live-cache states in the registered 40-evaluation Simulation A prefix. At the largest observed sample, 3,327 handles referred to 3,308 distinct count rows with 12.62 MiB of payload. A bound covering the cache and its transient owners put complete removal at 13.01 MiB and byte-wide packing at 9.76 MiB before metadata. The largest species multiplicity was 16. All sampled base and outer-rotation counts matched their corresponding mixed parent; the inner rotations had their own counts. Scores, scientific output and same-source work remained exact in the observer. The measured savings bound fell below the 16 MiB screen, so the count changes are held. [Machine-readable evidence](dtlx-cross-parent-means-20261205.json.gz)

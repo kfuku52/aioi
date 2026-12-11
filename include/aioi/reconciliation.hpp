@@ -116,6 +116,8 @@ public:
         const RootCandidates&,double eta,unsigned workers,unsigned* workers_used=nullptr) const;
     std::optional<std::vector<double>> root_eta_bound_samples(
         const RootCandidates&,double eta) const;
+    bool supports_positive_nni_workers() const;
+    std::unique_ptr<UndatedDtl> positive_nni_worker() const;
     std::unique_ptr<UndatedDtl> root_eta_worker() const;
     std::unique_ptr<UndatedDtl> root_profile_worker() const;
     double log_probability(const Inside&) const;

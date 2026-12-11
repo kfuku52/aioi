@@ -26,6 +26,7 @@
 #include <future>
 #include <mutex>
 #include <system_error>
+#include <thread>
 #include <cmath>
 #include <set>
 #include <sstream>
@@ -67,9 +68,99 @@ std::vector<NniMove> disjoint_nnis(const Tree& tree,std::vector<std::pair<double
     }
     return moves;
 }
-// The fixed positive starts recur at adjacent roots and can share a
-// reconciliation cache within each worker. Mutable solvers belong to one
-// worker. The optimizer still consumes every result in the original order.
+// Each lane owns its cursor and mutable reconciliation cache. The
+// consumer retains the original candidate order and rechecks contenders.
+class PositiveNniScores {
+    struct Lane {
+        std::size_t end=0,ready=0;
+        bool finished=false;
+        std::exception_ptr error;
+        std::optional<TimingSession::WorkerMetrics> metrics;
+    };
+public:
+    PositiveNniScores(const Tree& tree,const NniCandidates& source,const UndatedDtl& model,
+                      double eta,std::size_t count,unsigned workers) :
+        timing_(TimingSession::current()),scores_(count),lanes_(workers) {
+        const auto remaining=detail::CpuBudget::wall_remaining();
+        const auto deadline=remaining?std::optional(detail::monotonic_seconds()+*remaining):std::nullopt;
+        threads_.reserve(workers);
+        auto producer=source;
+        for(unsigned index=0;index<workers;++index) {
+            const auto begin=index*count/workers,end=(index+1)*count/workers;
+            auto cursor=producer;
+            for(auto i=begin;i<end;++i)
+                if(!producer.next()) throw std::logic_error("Incomplete ordered NNI range");
+            auto& lane=lanes_[index];
+            lane.end=end;
+            lane.ready=begin;
+            threads_.emplace_back([this,&tree,&model,&lane,begin,eta,deadline,cursor=std::move(cursor)]
+                                  (std::stop_token stop) mutable {
+                std::size_t next=begin;
+                TimingSession timing(timing_!=nullptr);
+                std::exception_ptr error;
+                try {
+                    const auto remaining=deadline?std::optional(*deadline-detail::monotonic_seconds()):std::nullopt;
+                    if((!remaining || *remaining>0.) && !stop.stop_requested()) {
+                        const detail::CpuBudget timer(std::nullopt,detail::process_cpu_seconds,remaining);
+                        InsideCacheBudget cache(InsideCacheLimits{});
+                        TimingScope phase(TimingPhase::dtl_nni_scoring);
+                        auto backend=model.positive_nni_worker();
+                        if(!stop.stop_requested() && !detail::CpuBudget::expired())
+                            (void)backend->evaluate(tree,eta);
+                        while(next<lane.end && !stop.stop_requested() && !detail::CpuBudget::expired()) {
+                            if(!cursor.next()) throw std::logic_error("Incomplete parallel NNI range");
+                            scores_[next++]=backend->evaluate(cursor.view(),eta);
+                            if(next==begin+1 || (next-begin)%8==0) {
+                                {std::lock_guard lock(mutex_);lane.ready=next;}
+                                ready_.notify_one();
+                            }
+                        }
+                    }
+                } catch(...) {error=std::current_exception();}
+                {
+                    std::lock_guard lock(mutex_);
+                    lane.ready=next;
+                    lane.error=std::move(error);
+                    lane.finished=true;
+                    if(timing_) lane.metrics=timing.worker_metrics();
+                }
+                ready_.notify_one();
+            });
+        }
+    }
+    ~PositiveNniScores() {
+        for(auto& worker:threads_) worker.request_stop();
+        threads_.clear();
+        if(timing_) for(const auto& lane:lanes_)
+            if(lane.metrics) timing_->merge_worker(*lane.metrics,static_cast<unsigned>(lanes_.size()));
+    }
+    std::optional<ReconciliationScore> take(std::size_t ordinal) {
+        while(ordinal>=lanes_.at(current_).end) ++current_;
+        auto& lane=lanes_[current_];
+        std::unique_lock lock(mutex_);
+        while(ordinal>=lane.ready && !lane.finished) {
+            if(detail::CpuBudget::expired()) return {};
+            ready_.wait_for(lock,std::chrono::milliseconds(15));
+            lock.unlock();
+            progress_poll();
+            lock.lock();
+        }
+        if(ordinal<lane.ready) return scores_[ordinal];
+        if(lane.error) std::rethrow_exception(lane.error);
+        return {};
+    }
+private:
+    TimingSession* timing_;
+    std::vector<ReconciliationScore> scores_;
+    std::vector<Lane> lanes_;
+    std::size_t current_=0;
+    std::mutex mutex_;
+    std::condition_variable ready_;
+    std::vector<std::jthread> threads_;
+};
+
+// Fixed starts recur at adjacent roots and can reuse each worker's
+// reconciliation cache. The optimizer consumes them in the original order.
 class EtaSeedWorkers {
 public:
     EtaSeedWorkers(const ReconciliationBackend* backend,const Tree& tree,const SearchOptions& options) :
@@ -1228,6 +1319,35 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 if(!scores) {stop_cpu();return false;}
             }
             detail::SprDtlNeighborhood::NniScores dtl_scores;
+            std::unique_ptr<PositiveNniScores> positive_nni;
+            const UndatedDtl* positive_dtl=nullptr;
+            if(cached && taxa>=4096 && model.eta>0 && !options.mad_rooting &&
+               !options.optimize_branches && !model.fit_parameters && !model.fit_sequence_parameters &&
+               options.spr_scoring_workers>=4 && !detail::CpuBudget::cpu_limited() &&
+               options.inside_cache.bytes==InsideCacheLimits{}.bytes &&
+               options.inside_cache.entries==InsideCacheLimits{}.entries) {
+                const auto* dtl=dynamic_cast<const UndatedDtl*>(model.reconciliation);
+                if(dtl && dtl->supports_positive_nni_workers()) positive_dtl=dtl;
+            }
+            const auto positive_workers=std::min(options.spr_scoring_workers,8u);
+            std::size_t positive_begin=0;
+            auto start_positive_scores=[&](std::size_t begin) {
+                try {
+                    positive_nni=std::make_unique<PositiveNniScores>(current,candidates,*positive_dtl,
+                        model.eta,*count-begin,positive_workers);
+                    positive_begin=begin;
+                    result.spr_scoring_workers_used=std::max(result.spr_scoring_workers_used,positive_workers);
+                } catch(const std::bad_alloc&) {
+                } catch(const std::system_error&) {
+                }
+            };
+            // Work beyond the first lane only helps after the consumer
+            // reaches it. Under a deadline, measure the current serial
+            // prefix and leave room for lane warmup and uneven work.
+            constexpr std::size_t pilot_placements=32;
+            const bool positive_pilot=positive_dtl && detail::CpuBudget::wall_remaining().has_value();
+            const double pilot_started=positive_pilot?detail::monotonic_seconds():0.;
+            if(positive_dtl && !positive_pilot) start_positive_scores(0);
             if(cached && taxa>=4096 && model.eta==0 && !options.mad_rooting && options.spr_scoring_workers>=4 &&
                options.inside_cache.bytes==InsideCacheLimits{}.bytes && options.inside_cache.entries==InsideCacheLimits{}.entries) {
                 if(const auto* dtl=dynamic_cast<const UndatedDtl*>(model.reconciliation); dtl && dtl->extinction().size()>=511) {
@@ -1245,12 +1365,22 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             std::unique_ptr<SequenceLikelihood> cold_lg;
             const bool allow_cold_lg=options.pad_cold_lg_nni_rechecks && scores && model.eta==0 &&
                 taxa==10'000 && seq.pattern_count()==256 && seq.can_pad_cold_lg_nni_recheck();
+            std::size_t position=0;
             while(candidates.next()) {
                 JointScore s;++result.topology_candidates;
                 const auto view=candidates.view();
                 const auto move=candidates.move();
                 const double* proposed=scores?&(*scores)[move.child][move.which]:nullptr;
                 std::optional<ReconciliationScore> reconciliation;
+                if(positive_nni) {
+                    try {
+                        reconciliation=positive_nni->take(position-positive_begin);
+                    } catch(const std::bad_alloc&) {
+                        positive_nni.reset();
+                    } catch(const std::system_error&) {
+                        positive_nni.reset();
+                    }
+                }
                 if(!dtl_scores.values.empty()) {
                     const double value=dtl_scores.values[move.child][move.which];
                     if(std::isfinite(value)) reconciliation=ReconciliationScore{
@@ -1262,6 +1392,14 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 Candidate c{s,model.eta,"nni",move};retain(c,&candidates.tree());
                 if(can_refit) ranked.push_back(std::move(c));
                 work.advance();
+                ++position;
+                if(positive_pilot && position==pilot_placements) {
+                    const auto remaining=*count-position;
+                    const double estimate=2.*(detail::monotonic_seconds()-pilot_started)*
+                        double(remaining)/double(pilot_placements*positive_workers);
+                    if(const auto wall=detail::CpuBudget::wall_remaining();wall && *wall>=estimate)
+                        start_positive_scores(position);
+                }
             }
             cold_stream.reset();
             return true;
