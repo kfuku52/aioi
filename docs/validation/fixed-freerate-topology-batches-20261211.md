@@ -45,9 +45,12 @@ stop after 284 rounds. The table reports both verified endpoints.
 | Batched scorer | Ordinary stop | 2325393 | −277323.79131865845 | 604 | 1560.17 | 396.88 |
 
 The batch-scoring arm returned a higher likelihood and a greater RF after
-substantially more search work. Job 135269950 allows the baseline to
-continue toward ordinary stop. Job 135269951 replays the baseline's
-628,316 evaluations with the installed batch scorer.
+substantially more search work. At the baseline's 628,316 evaluations,
+the installed batch scorer (135269951) reproduced the tree, ordered trace,
+full likelihood and RF 236 exactly in 598.72 seconds, with 398.06 MiB peak
+RSS. It ran on a separate Shirokane allocation with about 0.91 competing
+core equivalents, versus 0.09 in the original baseline. Job 135269950
+allows the baseline to continue to its ordinary stopping point.
 
 The installed GNU AArch64 executable passed 78 native CTests and all 560
 standing rows in job 135267732. The integrated macOS executable passed

@@ -109,6 +109,32 @@ The LG+R4 default reproduced the odd 127-evaluation endpoint at
 
 Full per-task receipts and output archive inventories are under
 `/opt/benchmark/user/local-benchmarks/aioi-next-performance.84rToAEE`.
+
+## Fixed-topology polishing after the ordinary stop
+
+Two 253-tip simulated DTLX analyses reached the existing two-small-SPR
+stopping rule. The polishing variants used the same topology and
+reconciliation fit, with optional updates to the branch lengths. All
+eight runs kept RF 18 to the simulated tree. Each comparison used the
+same eight pinned Shirokane cores and a matched starting tree.
+
+| Job and model | Terminal fit | Joint log-likelihood gain | Total evaluations | Wall s | Process CPU s | Peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 135258901, GTR+R4 | Baseline | 0 | 3999221 | 439.79 | 864.22 | 457.54 |
+| Same | One model pass | 0.02115533 | 4000110 | 436.56 | 882.49 | 457.26 |
+| Same | Up to three model passes | 0.02115533 | 4000325 | 456.87 | 898.99 | 458.14 |
+| Same | One model and branch pass | 0.03983454 | 4005921 | 446.20 | 894.79 | 455.87 |
+| 135258906, LG+R4 | Baseline | 0 | 4164375 | 678.24 | 1129.01 | 607.45 |
+| Same | One model pass | 0.06943411 | 4164640 | 699.05 | 1146.65 | 610.25 |
+| Same | Up to three model passes | 0.06943411 | 4164728 | 679.41 | 1133.37 | 598.89 |
+| Same | One model and branch pass | 0.13237140 | 4167875 | 719.94 | 1180.34 | 609.69 |
+
+The model-only runs retained the branch-labelled tree byte for byte.
+One pass achieved the entire model-only likelihood gain in both
+simulations. Process CPU rose by 18.27 and 17.64 seconds for one pass.
+Different competing activity explains part of the variation in whole
+wall time. The polishing experiment remains outside the default path
+while the empirical and shorter-budget controls run.
 [Branch profiles](medium-branch-profiles-20261211.md) ·
 [Initial model fitting](large-freerate-trial-pairs-20261211.md) ·
 [Positive-eta SPR](medium-positive-local-spr-20261211.md)
