@@ -365,3 +365,44 @@ whole-fit records are under `apple-nni-observed-tips-dec12-mac`,
 `apple-nni-site-workers-dec12-integrated-mac` in the December 11–12
 benchmark workspace.
 [Standing five-method comparison](../five_method_comparison.md)
+
+## Preserve and reuse BEAGLE scale groups on Apple silicon
+
+The incremental CPU backend retains the log-scale totals of its
+existing 64-row groups during eligible large FreeRate topology scans.
+A group reuses its previous total when its scale IDs have the same
+order and none of their local scale factors was rewritten. The final
+root total adds the groups in the existing order. This path requires
+the AppleClang 21 arm64 Release build with ordinary floating-point
+controls, at least 4,096 tips and 128 patterns, and a full workspace
+under the default memory policy.
+
+Paired CLI runs used eight requested workers on Apple M2 Max. Each
+returned a verified partial result after three NNI rounds, 59,989
+evaluations and 59,988 topology comparisons. Rooting, branch
+lengths and model parameters were fixed. Kew rows used the empirical
+alignments without reconciliation. Simulation B used DTLX with
+fixed eta zero, zero transfer and loss 0.005. RF is unrooted and
+compares Kew with its starting tree and Simulation B with its
+generating tree.
+
+| Panel | Model | Columns | Wall s | Sequence evaluation s | CPU s | Peak RSS MiB | RF |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Kew 4757 | LG+R4 | 195 | 78.32 → 70.69 | 77.50 → 69.90 | 89.00 → 80.97 | 3328.62 → 3893.27 | 6 |
+| Kew 4691 | GTR+R4 | 552 | 16.97 → 5.99 | 16.13 → 5.21 | 19.55 → 8.59 | 2506.17 → 2494.66 | 6 |
+| Simulation B | LG+R4 DTLX | 256 | 8.84 → 8.56 | 5.69 → 5.28 | 23.01 → 22.77 | 4529.91 → 3984.00 | 48 |
+| Simulation B | GTR+R4 DTLX | 768 | 4.25 → 3.84 | 1.27 → 0.85 | 8.31 → 7.86 | 2991.11 → 2992.53 | 28 |
+
+Each pair had equal fitted parameters, likelihood components,
+trees with branch lengths and ordered search traces. In the
+alternating-order Kew prototype, the LG+R4 medians were 80.43 → 68.25
+seconds and the GTR+R4 medians were 17.59 → 6.10 seconds. The
+prototype reused 92.7% and 94.8% of ordered groups, respectively.
+The Release/reference build passed 111 CTests including fresh
+likelihood comparisons after repeated, skipped and interleaved
+NNI views. The standing audit verified all 560 rows. Commands and
+records are under `beagle-scale-groups-dec12-mac`,
+`ordered-beagle-scale-groups-dec12-product-mac` and
+`ordered-beagle-scale-groups-simulation-b-dec12-product-mac` in
+the December 11–12 benchmark workspace.
+[Standing comparison](../five_method_comparison.md)

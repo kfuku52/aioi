@@ -1,3 +1,14 @@
+## December 12 — Preserve and reuse BEAGLE scale groups on Apple silicon
+
+Eligible large topology scans retain unmodified groups of BEAGLE
+log-scale factors in their existing summation order. The paired
+10,000-tip empirical three-round runs took 16.97 → 5.99 seconds
+for GTR+R4 and 78.32 → 70.69 seconds for LG+R4. The Simulation B
+DTLX runs took 4.25 → 3.84 and 8.84 → 8.56
+seconds. All likelihoods, trees, RF and traces matched. The
+Release/reference build passed 111 CTests and verified 560 standing fits.
+[Matched timings and resource use](validation/free-rate-core-scaling-20261210.md#preserve-and-reuse-beagle-scale-groups-on-apple-silicon)
+
 ## December 12 — Use eight site workers for large NNI scans on Apple silicon
 
 Eligible cached NNI scores at 4,096 tips and above now use eight

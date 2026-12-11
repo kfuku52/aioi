@@ -74,6 +74,17 @@ namespace {
 // A second scale buffer keeps long sums of BEAGLE's per-node log factors
 // accurate on large trees in both cached and fresh evaluations.
 bool group_root_scales(int tips) {return tips>=1000;}
+constexpr std::size_t root_scale_group_size=64;
+
+bool ordered_scale_group_environment() {
+#if AIOI_APPLE_ARM64_CLANG21_RELEASE && defined(AIOI_ORDERED_APPLE_TRANSITION) && !defined(__FAST_MATH__)
+    std::uint64_t control;
+    __asm__ volatile("mrs %0, fpcr" : "=r"(control));
+    return control==0;
+#else
+    return false;
+#endif
+}
 
 // The x86 baseline preserves the same arithmetic after loop interchange.
 // Other targets retain the scalar outside messages. Large FreeRate protein
@@ -1314,6 +1325,10 @@ struct SequenceLikelihood::Impl {
     std::vector<NodeId> evaluation_order,native_order,edge_path;
     std::vector<double> edge_inside_projection;
     std::vector<int> evaluation_buffer,scale_indices;
+    const bool cache_root_scale_groups;
+    bool root_scale_groups_ready=false;
+    std::vector<int> previous_root_scale_indices;
+    std::vector<unsigned char> written_local_scales;
     std::vector<BeagleOperation> operations;
     std::vector<double> transition_buffer;
     unsigned model_fit_workers = 1;
@@ -2512,7 +2527,12 @@ struct SequenceLikelihood::Impl {
         beagle_subtree_scales(cache&&share&&!shared_root&&!maximum_block&&!MemoryBudget::current()&&
                             patterns.taxa.size()>=500&&substitution.free_rate&&substitution.rates.size()==4&&
                             (substitution.states==4||substitution.states==20)),
-        compact_native_tips((shared_root || beagle_subtree_scales) && substitution.rates.size()>1 && !MemoryBudget::current()) {
+        compact_native_tips((shared_root || beagle_subtree_scales) && substitution.rates.size()>1 && !MemoryBudget::current()),
+        cache_root_scale_groups(cache && !share && !fixed_root && !maximum_block && !MemoryBudget::current() &&
+                                patterns.taxa.size()>=4096 && patterns.weights.size()>=128 &&
+                                substitution.free_rate && substitution.rates.size()==4 &&
+                                (substitution.states==4 || eligible_cherry_model(substitution)) &&
+                                ordered_scale_group_environment()) {
         model_token=fresh_token();
         for(std::size_t i=0;i<patterns.taxa.size();++i) taxa[patterns.taxa[i]]=i;
         if(maximum_block&&maximum_block<patterns.masks.size()) {block_patterns=maximum_block;backend="site-blocked-CPU-double";}
@@ -2619,7 +2639,11 @@ struct SequenceLikelihood::Impl {
         // less. Scale and tip IDs keep their existing layout.
         const int internal=fixed_root && private_fit_band ? fixed_root->capacity : std::max(1,tips-1);
         const int matrices=fixed_matrices?fixed_matrices->count:2*tips;
-        handle=beagleCreateInstance(tips,tips+internal-compact_count,compact_count,static_cast<int>(substitution.states),static_cast<int>(patterns.masks.size()),1,matrices,static_cast<int>(substitution.rates.size()),(beagle_subtree_scales?2*tips-1:tips+static_cast<int>(group_root_scales(tips))),nullptr,0,flags,flags,&info);
+        const int groups=cache_root_scale_groups ?
+            static_cast<int>((patterns.taxa.size()-1+root_scale_group_size-1)/root_scale_group_size) :
+            static_cast<int>(group_root_scales(tips));
+        const int scale_buffers=beagle_subtree_scales ? 2*tips-1 : tips+groups;
+        handle=beagleCreateInstance(tips,tips+internal-compact_count,compact_count,static_cast<int>(substitution.states),static_cast<int>(patterns.masks.size()),1,matrices,static_cast<int>(substitution.rates.size()),scale_buffers,nullptr,0,flags,flags,&info);
         checked(handle,"create CPU double instance");
         const auto required=flags|BEAGLE_FLAG_COMPUTATION_SYNCH;
         const bool synchronous=(info.flags&required)==required && !(info.flags&BEAGLE_FLAG_COMPUTATION_ASYNCH);
@@ -2698,6 +2722,8 @@ struct SequenceLikelihood::Impl {
         drop(spr_gap_order);drop(spr_gap_pending);drop(spr_gap_marks);
         previous_spr_edit_count=0;
         drop(edge_inside_projection);
+        root_scale_groups_ready=false;
+        drop(previous_root_scale_indices);drop(written_local_scales);
         drop(scale_indices);drop(operations);drop(transition_buffer);drop(transition_cache);drop(transition_factors);
         protein_workspace.reset();
         drop(native_representatives);drop(compact_representative_storage);drop(compact_representative_offsets);
@@ -5365,6 +5391,11 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
         }
         remember();return result;
     }
+    // A failed or intervening ordinary evaluation can rewrite local scales
+    // or reuse the first scratch group. Certify the cache only after scoring.
+    const bool reusable_scale_groups=std::exchange(impl_->root_scale_groups_ready,false);
+    const bool cache_scale_groups=impl_->cache_root_scale_groups && owner && !owner->roots && !MemoryBudget::current() &&
+        ordered_scale_group_environment();
     impl_->initialize_backend();
     const auto& s=impl_->substitution;const auto& patterns=impl_->patterns;
     const bool branch_frontier=impl_->branch_matches(tree)&&impl_->beagle_branch_ready;
@@ -5503,14 +5534,29 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
         // The independent CPU backend stores per-node log scale factors. Sum
         // short groups first so 10,000 consecutive additions do not lose the
         // low bits that the native, tree-ordered scale sum preserves.
-        const int group_buffer=tips;
-        constexpr std::size_t group_size=64;
-        for(std::size_t first=0;first<scale_indices.size();first+=group_size) {
-            const auto count=std::min(group_size,scale_indices.size()-first);
-            checked(beagleResetScaleFactors(impl_->handle,group_buffer),"reset group scale");
-            checked(beagleAccumulateScaleFactors(impl_->handle,scale_indices.data()+first,static_cast<int>(count),group_buffer),"accumulate group scales");
+        auto& previous=impl_->previous_root_scale_indices;
+        auto& written=impl_->written_local_scales;
+        const bool reuse=cache_scale_groups && reusable_scale_groups && previous.size()==scale_indices.size();
+        if(reuse) {
+            written.assign(static_cast<std::size_t>(tips),0);
+            for(const auto& operation:operations) written[operation.destinationScaleWrite]=1;
+        }
+        for(std::size_t first=0;first<scale_indices.size();first+=root_scale_group_size) {
+            const auto count=std::min(root_scale_group_size,scale_indices.size()-first);
+            const auto* ids=scale_indices.data()+first;
+            const int group_buffer=cache_scale_groups ? tips+static_cast<int>(first/root_scale_group_size) : tips;
+            // Reusing a group requires identical scale IDs in identical order
+            // and no local scale write into that group on this evaluation.
+            const bool unchanged=reuse && std::equal(ids,ids+count,previous.data()+first,[&](int id,int saved) {
+                return id==saved && !written[id];
+            });
+            if(!unchanged) {
+                checked(beagleResetScaleFactors(impl_->handle,group_buffer),"reset group scale");
+                checked(beagleAccumulateScaleFactors(impl_->handle,ids,static_cast<int>(count),group_buffer),"accumulate group scales");
+            }
             checked(beagleAccumulateScaleFactors(impl_->handle,&group_buffer,1,cumulative),"accumulate group totals");
         }
+        if(cache_scale_groups) previous.assign(scale_indices.begin(),scale_indices.end());
     } else if(!scale_indices.empty()) checked(beagleAccumulateScaleFactors(impl_->handle,scale_indices.data(),static_cast<int>(scale_indices.size()),cumulative),"accumulate cached scales");
     const int zero=0;double result=0;
     // A leaf may itself be the root, including a public-API subtree query.
@@ -5531,6 +5577,7 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
     }
     if(std::isnan(result)||result==std::numeric_limits<double>::infinity()) throw Error(ExitCode::numerical,"Invalid sequence log likelihood");
     if(impl_->branch_matches(tree)) {impl_->beagle_branch_ready=true;Impl::clean_branch(impl_->beagle_dirty,impl_->beagle_marked);}
+    impl_->root_scale_groups_ready=cache_scale_groups;
     remember();return result;
 }
 std::string beagle_resources_json() {

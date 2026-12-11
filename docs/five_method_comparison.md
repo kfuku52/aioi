@@ -1,3 +1,26 @@
+## December 12 — Preserve and reuse BEAGLE scale groups on Apple silicon
+
+All 560 single-worker JC runs succeeded under the common 60-second
+wall ceiling. The 336 aioi rows were measured from 06:30:09 to
+06:32:23 JST on December 12. The 224 GeneRax rows use exact verified
+keys and inventories from October 13 at 17:18:28–17:19:23 JST.
+The independent audit verified 560 output inventories and peak RAM
+records, 1,120 RF values and 336 native schema, budget and trace
+contracts. All 336 fitted states and ordered traces matched the
+preceding build. Missing, unavailable, failed, partial and timed-out
+counts were zero. A common wall ceiling permits different elapsed
+times and evaluation counts.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 0.2522 | 7.12 |
+| aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 0.2353 | 7.27 |
+| aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 0.5847 | 9.24 |
+
+[Matched large topology runs](validation/free-rate-core-scaling-20261210.md#preserve-and-reuse-beagle-scale-groups-on-apple-silicon)
+
 ## December 12 — Use eight site workers for large NNI scans on Apple silicon
 
 All 560 one-worker JC runs succeeded under the common 60-second wall

@@ -329,6 +329,18 @@ void large_dna_topology_pattern_pairs() {
         if(!moves.next()) throw std::runtime_error("Missing large-tree SPR candidate");
         near(cached.evaluate(moves.view()),full.evaluate(moves.tree()));
     }
+    aioi::SequenceLikelihood cpu_cached(alignment,model,true,false);
+    aioi::NniCandidates nni(tree);
+    for(unsigned i=0;i<9;++i) {
+        if(!nni.next()) throw std::runtime_error("Missing grouped-scale NNI candidate");
+        if(i==2 || i==5) continue; // Leave a gap in the cached revisions.
+        if(i==4 && cpu_cached.evaluate(tree)!=full.evaluate(tree))
+            throw std::runtime_error("Ordinary scoring changed grouped scales");
+        const auto view=nni.view();
+        const double expected=full.evaluate(view.tree());
+        if(cpu_cached.evaluate(view)!=expected || (i==1 && cpu_cached.evaluate(view)!=expected))
+            throw std::runtime_error("Cached groups changed the ordered BEAGLE likelihood");
+    }
 }
 }
 int main() {try {
