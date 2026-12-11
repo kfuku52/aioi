@@ -131,3 +131,29 @@ for LG+R4.
 
 The macOS Release/reference build passed 111 CTests, including the
 expanded reconciliation regression. It verified [560 standing fits](../five_method_comparison.md).
+
+### Retain mapped tip states between placements
+
+A native SPR cursor changes edges and keeps tip labels fixed. The
+no-loss screen resolves each tip to its species state when it first
+sees a cursor. Consecutive placements now reuse those tip states and
+update the changed internal nodes in postorder. New cursors and
+gaps in the cursor sequence initialize all states again.
+
+On macOS, an isolated comparison evaluated 1.3 million placements
+from each of the two frozen 10,000-copy Simulation B trees. All
+1,298,760 zero scores and every finite or zero likelihood component
+matched, including a separate sample with gaps in the cursor. The
+raw reconciliation phase took 0.424–0.438 → 0.157–0.158 seconds
+for the GTR+R4 tree and 0.425–0.435 → 0.163–0.164 seconds for the
+LG+R4 tree. The raw comparison used two observations per arm.
+
+The 1.2-million-evaluation CLI pairs fixed the branches, substitution
+model and DTL rates. Eta, transfer and loss were zero. Fit records, likelihoods,
+diagnostics, trees and traces were identical. Each pair evaluated
+1,180,003 screened placements and identified 1,178,875 zeros.
+
+| Model | Reconciliation evaluation s | Whole wall s | Peak RSS MiB | RF to truth |
+| --- | ---: | ---: | ---: | ---: |
+| GTR+R4 | 1.048 → 0.808 | 14.95 → 15.11 | 2993.83 → 2969.39 | 24 |
+| LG+R4 | 1.067 → 0.823 | 34.20 → 34.26 | 5063.98 → 5063.91 | 44 |

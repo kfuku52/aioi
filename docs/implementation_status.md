@@ -1,3 +1,14 @@
+## December 12 — Retain mapped tip states in the no-loss SPR screen
+
+Consecutive SPR placements reuse the cursor's mapped tip states.
+On macOS, 10,000-copy DTLX comparisons at 1.2 million evaluations
+matched fitted models, likelihoods, trees, RF and traces for both
+GTR+R4 and LG+R4. Reconciliation evaluation fell from 1.048 to
+0.808 seconds and from 1.067 to 0.823 seconds, respectively. Whole
+elapsed time varied by less than 0.2 seconds. The Release/reference
+build passed 111 CTests and verified 560 standing fits.
+[Exact-score audit and CLI pairs](validation/zero-transfer-spr-20261207.md#retain-mapped-tip-states-between-placements)
+
 ## December 12 — Share AArch64 LG attachment coefficients across two sites
 
 The large unrestricted LG+R4 SPR kernel shares matrix loads across

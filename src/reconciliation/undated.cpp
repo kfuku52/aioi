@@ -293,7 +293,9 @@ struct UndatedDtl::Impl {
             for(auto id:postorder(tree)) set(id);
             quick_spr_owner=owner;
         } else if(revision!=quick_spr_revision) {
-            for(auto id:changed) set(id);
+            // The same SPR producer only edits edges. Its tips retain
+            // their labels and their complete-detection species states.
+            for(auto id:changed) if(!tree.nodes[id].leaf()) set(id);
         }
         quick_spr_revision=revision;
         const auto root=quick_spr_states[tree.root];
