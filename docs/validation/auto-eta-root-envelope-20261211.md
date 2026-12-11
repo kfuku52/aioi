@@ -165,5 +165,11 @@ The integrated macOS executable passed 111 CTests and reproduced
 all 560 standing scientific records. Shirokane AArch64 build
 135271123 passed 78 native CTests. Job 135271124 verified all 560
 standing rows and all 336 matched fitted states and ordered traces.
-Jobs 135271125, 135271127 and 135271128 exercise the ordinary-stop
-replays.
+The 431-tip LG+R4 AArch64 replication (135271127.10) reached
+the ordinary stop at 5,672,723 evaluations in both arms.
+Joint likelihood was −49,854.506579450855. The fitted parameters,
+tree, diagnostics and ordered trace matched, with paired RF zero.
+Whole wall was 3992.62 → 4046.63 seconds, peak RSS was
+2090.31 → 2090.25 MiB and competing activity was 1.51 → 2.69
+equivalent cores. Jobs 135271125 and 135271128 continue the
+separate ordinary-stop replays.

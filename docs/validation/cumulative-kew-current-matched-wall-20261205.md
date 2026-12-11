@@ -16,3 +16,20 @@ At the shared wall ceiling, GTR+R4 completed 52.3% more evaluations and returned
 The original GTR registration, job 134417405, measured its goal-start arm at 451.67 seconds wall, 676.10 seconds CPU, 2876.38 MiB peak RSS and 1,880,964 evaluations. Its checkpoint missed the launch preview. The complete GTR result uses two entirely fresh arms with the same runtime and arguments. The retry preregistered up to 60 seconds of inter-arm preview with a 2.5-busy-core launch threshold. Both reported pairs passed the measured 40% per-arm and 10 percentage-point gap limits. Across the three paired enrollments, five of six arms produced verified budget-limited outputs, one missed preview and zero failed or timed out.
 
 The receipt preserves the frozen commands, input and executable hashes, terminal scheduler records, placement and preview decisions, phase counts, output inventories and independent checks. [Machine-readable receipt](cumulative-kew-current-matched-wall-20261205.json.gz)
+
+## December 11 — Empirical LG+R4 at a 6,800-second search ceiling
+
+Shirokane job 135268200 used the same 10,000-species alignment
+and 472 distinct protein patterns for both AArch64 builds. The
+published build and afternoon checkpoint fitted branches and
+model parameters with a fixed root, radius-four SPR and sequence
+likelihood. Both hit the 6,800-second search limit and returned
+the same verified sequence log likelihood of −580,775.7582367451
+and branch-labelled tree, with RF eight to the starting tree.
+
+The checkpoint completed 1,369,832 evaluations in 6807.94
+whole seconds. The published build completed 1,326,550 in
+6808.09 seconds. Peak RSS was 3950.88 → 3954.19 MiB.
+Competing activity was 1.24 → 0.04 equivalent cores. These
+are equal-wall measurements with different completed work
+and host activity.
