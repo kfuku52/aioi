@@ -406,3 +406,28 @@ records are under `beagle-scale-groups-dec12-mac`,
 `ordered-beagle-scale-groups-simulation-b-dec12-product-mac` in
 the December 11–12 benchmark workspace.
 [Standing comparison](../five_method_comparison.md)
+
+### GCC 13 x86-64 replication
+
+The same reuse is enabled on GNU 13 Release builds for Linux
+x86-64 with default floating-point controls. The two Shirokane jobs
+ran baseline and candidate twice in alternating order in one
+eight-physical-core allocation per dataset. Both used the same
+fixed-parameter empirical NNI protocol and completed the same
+three search rounds. All eight results matched the corresponding
+baseline in likelihood, fitted model, diagnostics, tree and
+ordered trace. RF was 6 to the input tree in each case.
+
+| Job | Model | Dataset and host | Baseline wall s | Candidate wall s | Baseline peak RSS MiB | Candidate peak RSS MiB |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| 135311813.0 | GTR+R4 | Kew 4691, AMD EPYC 9654 node-f3eaa | 49.26, 37.82 | 18.52, 12.91 | 1705.08–1705.91 | 1705.62–1706.39 |
+| 135311811.0 | LG+R4 | Kew 4757, Intel Xeon 6966P-C node-324bc | 158.55, 157.00 | 142.37, 142.54 | 3162.00–3162.00 | 3162.00–3162.00 |
+
+Median wall was 43.54 → 15.72 seconds for GTR+R4 and
+157.78 → 142.46 seconds for LG+R4. Average competing activity on
+the selected cores ranged from 4.00 to 6.18 core equivalents on
+the GTR job and from 5.39 to 5.72 on the LG job. The signed native
+build 135311808 passed 78 CTests. Shirokane job 135314009 checked
+the standing five-method comparison with the installed candidate
+executable. Archive hashes, archive members and fitted outputs
+were independently verified.

@@ -1,3 +1,26 @@
+## December 12 — Enable ordered BEAGLE scale reuse on GCC x86-64
+
+Shirokane job 135314009 verified all 560 rows under the common
+60-second wall ceiling. It ran 336 fresh aioi fits with
+the candidate binary at 06:46:09–06:49:51 (+0900) on December 12. It reused 224 exact
+GeneRax timings measured at 06:41:15–06:45:48 (+0900) on December 12 in the baseline arm. All fitted
+states and ordered traces reproduced the baseline. The
+audit independently checked 1,120 RF values as well as
+output inventories, peak RSS and the model, budget and
+trace contracts. Missing, unavailable, failed, partial and
+timed-out counts were zero. The common wall ceiling allows
+different consumed times and counts of evaluations.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.1999 | 12.36 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0939 | 0.2051 | 12.36 |
+| aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 0.4254 | 7.80 |
+| aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 0.3924 | 9.26 |
+| aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 1.0053 | 10.13 |
+
+[Matched Linux topology measurements](validation/free-rate-core-scaling-20261210.md#gcc-13-x86-64-replication)
+
 ## December 12 — Preserve and reuse BEAGLE scale groups on Apple silicon
 
 All 560 single-worker JC runs succeeded under the common 60-second

@@ -1,3 +1,12 @@
+## December 12 — Enable ordered BEAGLE scale reuse on GCC x86-64
+
+On Shirokane, the same 10,000-tip, three-round empirical runs had
+median wall times of 43.54 → 15.72 seconds with GTR+R4 and
+157.78 → 142.46 with LG+R4. The paired models, trees, likelihoods,
+RF and traces matched. The native build passed 78 CTests and the
+installed binary passed the standing five-method verification.
+[Matched Linux measurements](validation/free-rate-core-scaling-20261210.md#gcc-13-x86-64-replication)
+
 ## December 12 — Preserve and reuse BEAGLE scale groups on Apple silicon
 
 Eligible large topology scans retain unmodified groups of BEAGLE

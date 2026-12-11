@@ -81,6 +81,13 @@ bool ordered_scale_group_environment() {
     std::uint64_t control;
     __asm__ volatile("mrs %0, fpcr" : "=r"(control));
     return control==0;
+#elif defined(__linux__) && defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__) && \
+      __GNUC__==13 && defined(NDEBUG) && !defined(__FAST_MATH__)
+    unsigned csr;
+    unsigned short control;
+    __asm__ volatile("stmxcsr %0" : "=m"(csr));
+    __asm__ volatile("fnstcw %0" : "=m"(control));
+    return (csr&0xffc0u)==0x1f80u && control==0x037fu;
 #else
     return false;
 #endif
