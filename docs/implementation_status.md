@@ -5,8 +5,9 @@ proved zero reconciliation scores. Possible placements retain the
 original midpoint calculation and all visited proposals still consume
 search evaluations. On 10,000-copy Simulation B, a Shirokane LG+R4
 fixed-work pair took 76.57 → 40.47 seconds at 1.2 million evaluations.
-The macOS GTR+R4 ML pair took 59.89 → 53.03 seconds at 1.8 million.
-Both pairs matched fitted trees, likelihoods, diagnostics and traces.
+The GTR+R4 ML pairs took 259.58 → 230.19 seconds on Shirokane and
+59.89 → 53.03 seconds on macOS at 1.8 million evaluations. These
+pairs matched fitted trees, likelihoods, diagnostics and traces.
 GNU AArch64 passed 78 CTests. macOS passed 111 CTests and verified
 560 standing fits.
 [Exact-score audit and clock comparisons](validation/zero-transfer-spr-20261207.md#score-possible-placements-when-the-spr-pass-uses-only-the-joint-objective)

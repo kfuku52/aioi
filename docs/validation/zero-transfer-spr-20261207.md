@@ -184,7 +184,17 @@ tree with branch lengths, diagnostics and ordered trace in each pair.
 | macOS GTR+R4, fixed | 1,200,000 | 1,178,875 | 14.20 → 5.87 | 10.14 → 1.29 | 3053.42 → 3068.31 |
 | macOS LG+R4, fixed | 1,200,000 | 1,178,875 | 33.30 → 14.03 | 24.43 → 4.49 | 5069.64 → 5066.91 |
 | macOS GTR+R4, ML | 1,800,000 | 910,495 | 59.89 → 53.03 | 7.89 → 0.97 | 2430.42 → 2442.78 |
+| Shirokane GTR+R4, ML | 1,800,000 | 908,615 | 259.58 → 230.19 | 30.81 → 4.58 | 1687.75 → 1692.19 |
 | Shirokane LG+R4, fixed | 1,200,000 | 1,178,875 | 76.57 → 40.47 | 47.48 → 10.87 | 4578.94 → 4582.44 |
+
+The Shirokane GTR+R4 pair also ran on eight pinned Neoverse-N1
+cores (135288728). Both outputs were partial at the evaluation cap,
+with RF 24 to truth and the same jointly fitted objective of
+−2,814,524.706457925. Each arm made 29,209 branch updates and tested
+931,282 topology candidates. Process CPU was 495.29 → 408.67 seconds.
+Other activity used 3.69 → 3.66 equivalent pinned cores. The baseline
+ran first. Branch optimization and model fitting still took 133.05
+and 78.63 seconds in the candidate, respectively.
 
 The Shirokane LG+R4 pair ran on eight pinned Neoverse-N1 cores
 (135288729). Both arms retained RF 44 to the simulated truth and
