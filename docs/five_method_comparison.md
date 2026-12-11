@@ -1,3 +1,44 @@
+## December 11 — Four concurrent serial FreeRate fitting trials
+
+The Mac candidate ran 336 fresh aioi fits from 10:17:23 to
+10:19:33 JST on the common 112-input, one-worker JC suite. The
+224 GeneRax fits used exact execution keys measured October 13
+from 17:18:28 to 17:19:23 JST. The 560 scientific rows and 336
+fitted aioi states exactly matched the preceding Mac build. The
+audit checked 560 output inventories and 1,120 independent RF
+values.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 0.2440 | 7.06 |
+| aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 0.2293 | 7.31 |
+| aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 0.5688 | 9.24 |
+
+The installed GNU 13.2 comparison ran on one pinned core on
+Shirokane node-0205f (135253963). The baseline ran 560 fresh fits
+from 10:19:37 to 10:24:09 JST. The candidate ran 336 fresh aioi
+fits from 10:24:30 to 10:28:12 JST and used 224 exact-key
+GeneRax records from the baseline. All 560 scientific rows and
+336 fitted aioi states matched. The audit checked 1,120 output
+inventories and 2,240 independent RF values.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.1957 | 12.36 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0939 | 0.2008 | 12.36 |
+| aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 0.4247 | 7.80 |
+| aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 0.3916 | 9.26 |
+| aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 1.0024 | 10.16 |
+
+Every method returned 112 successes with zero partial, failed,
+timeout or missing rows in both standing comparisons. The common
+wall ceiling was 60 seconds and the aioi evaluation ceiling was
+500,000. The four-trial tests used separate eight-core GTR+R4 and
+LG+R4 datasets.
+[FreeRate fitting measurements](validation/serial-freerate-trial-width-20261211.md)
+
 ## December 11 — Grouped independent dense verification
 
 The Mac candidate ran 336 fresh aioi fits from 09:46:08 to

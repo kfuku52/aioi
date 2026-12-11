@@ -64,8 +64,8 @@ void check_ordered_parallel_model_trials(bool protein) {
     aioi::SubstitutionParameters a,b;
     const auto reference=run(serial,a);
     const auto actual=run(parallel,b);
-    expect(serial.model_fit_workers_used()==1 && parallel.model_fit_workers_used()==2,
-           "Expensive serial FreeRate fit did not admit two ordered trial workspaces");
+    expect(serial.model_fit_workers_used()==1 && parallel.model_fit_workers_used()==4,
+           "Expensive serial FreeRate fit did not admit four ordered trial workspaces");
     expect(reference==actual && bits(a.frequencies,b.frequencies) &&
            bits(a.exchangeabilities,b.exchangeabilities) && bits(a.free_rate_rates,b.free_rate_rates) &&
            bits(a.free_rate_weights,b.free_rate_weights),"Parallel model trials changed the serial fit");

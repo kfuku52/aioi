@@ -1,3 +1,14 @@
+## December 11 — Four concurrent serial FreeRate fitting trials
+
+Eligible GTR+R4 and LG+R4 fits now use four concurrent serial
+finite-difference trials. On eight pinned Shirokane cores, the
+integrated 253-copy DTLX fits reached their ordinary stops in
+522.61 → 492.56 and 525.71 → 500.59 seconds. Both pairs had
+identical fitted states, traces and RF 18 to truth. Peak RSS rose
+by 30 and 70 MiB respectively. The 111 Mac and 78 GNU CTests,
+focused sanitizer test and both standing audits passed.
+[Measurements and scope](validation/serial-freerate-trial-width-20261211.md)
+
 ## December 11 — Grouped independent dense verification
 
 Eligible large positive-η DTLX searches distribute the existing

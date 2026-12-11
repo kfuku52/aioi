@@ -4113,7 +4113,7 @@ unsigned SequenceLikelihood::FixedModelFit::default_trial_width(bool initial_fit
         if(model_.base=="GTR" || (model_.base=="LG" && kernel.shared_root)) return 2;
     }
     if(initial_fit && use_parallel_serial_classes()) return 4;
-    return use_parallel_serial_trials() ? 2u : 0u;
+    return use_parallel_serial_trials() ? std::min(4u,kernel.fit_threads_requested) : 0u;
 }
 
 bool SequenceLikelihood::FixedModelFit::use_parallel_serial_classes() const {
