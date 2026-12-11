@@ -1,3 +1,16 @@
+## December 11 — Certified outside recipient sums on AArch64
+
+GCC 13 Linux AArch64 now certifies eligible recipient vectors in
+the unrestricted DTL SPR outside pass against binary128. Two
+10,000-copy simulations reproduced all 524,288 placement likelihoods
+bit for bit. Using eight pinned cores, mean wall time fell from
+253.26 to 188.66 seconds on Simulation B and from 253.69 to 191.31
+seconds on X1 A. Mean process CPU time fell by about 26% in both
+assays. The isolated measurements exclude sequence fitting. The
+installed build passed 78 native CTests and Mac passed 111 reference
+CTests and the standing benchmark.
+[Measurements, controls and scope](validation/arm-outside-recipient-sums-20261211.md)
+
 ## December 11 — Parallel protein branch updates on AArch64
 
 On eight Shirokane cores, the installed GCC 13 AArch64 build

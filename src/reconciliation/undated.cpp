@@ -29,11 +29,90 @@
 #include <limits>
 #include <numeric>
 #include <span>
+#include <cfloat>
+#include <cstdlib>
+#include <cstring>
+#include <string_view>
+
+#if defined(__linux__) && defined(__aarch64__) && defined(__GNUC__) && !defined(__clang__) && \
+    __GNUC__ == 13 && FLT_EVAL_METHOD == 0 && FLT_RADIX == 2 && LDBL_MANT_DIG == 113 && DBL_MANT_DIG == 53 && \
+    __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__ && defined(NDEBUG) && defined(__OPTIMIZE__) && !defined(__FAST_MATH__)
+#define AIOI_ARM_OUTSIDE_SOURCE 1
+#endif
 
 namespace aioi {
 namespace {
 constexpr double negative_infinity=-std::numeric_limits<double>::infinity();
 using Lu=detail::DenseLu;
+#if AIOI_ARM_OUTSIDE_SOURCE
+using OutsideWide=std::array<double,2>;
+OutsideWide outside_normalize(double high,double low) {
+    const double sum=high+low;
+    return {sum,low+(high-sum)};
+}
+OutsideWide outside_sum(OutsideWide u,OutsideWide v) {
+    const double high=u[0]+v[0];
+    const double part=high-u[0];
+    const double error=(u[0]-(high-part))+(v[0]-part);
+    return outside_normalize(high,error+(u[1]+v[1]));
+}
+OutsideWide outside_weight(double a,double b,double c,double count) {
+    const double ab=a*b;
+    const double ab_error=std::fma(a,b,-ab);
+    const double numerator=ab*c;
+    const auto precise=outside_normalize(numerator,std::fma(ab,c,-numerator)+ab_error*c);
+    const double quotient=precise[0]/count;
+    const double remaining=std::fma(-quotient,count,precise[0])+precise[1];
+    return outside_normalize(quotient,remaining/count);
+}
+bool normal_outside_fp() {
+    std::uint64_t control=0;
+    __asm__ volatile("mrs %0, fpcr" : "=r"(control));
+    constexpr std::uint64_t special=(3ULL<<22)|(1ULL<<24)|(0x1fULL<<8)|(1ULL<<15)|3ULL;
+    return (control&special)==0;
+}
+bool certified_outside_recipients(std::vector<double>& rhs,const std::vector<double>& parent,
+        const std::vector<double>& transfer,const std::vector<double>& sibling,
+        const std::vector<std::size_t>& counts,const std::vector<detail::RecipientFork>& forks,NodeId root) {
+    const auto size=rhs.size();
+    std::vector<OutsideWide> sums(size);
+    // With these exponents, all nonzero products and their compensation
+    // terms are within the binary64 normal range for the supported trees.
+    const auto bounded=[](double value) {
+        return value==0. ? !std::signbit(value) : value>=0x1p-200 && value<=0x1p200;
+    };
+    for(std::size_t i=0;i<size;++i) if(counts[i]) {
+        if(!bounded(parent[i]) || !bounded(transfer[i]) || !bounded(sibling[i])) return false;
+        sums[i]=outside_weight(parent[i],transfer[i],sibling[i],static_cast<double>(counts[i]));
+    }
+    for(const auto& f:forks)
+        sums[f.id]=outside_sum(sums[f.id],outside_sum(sums[f.left],sums[f.right]));
+    sums[root]={};
+    for(auto it=forks.rbegin();it!=forks.rend();++it) {
+        const auto incoming=sums[it->id];
+        const auto left=outside_sum(incoming,sums[it->right]);
+        sums[it->right]=outside_sum(incoming,sums[it->left]);
+        sums[it->left]=left;
+    }
+    // The two passes sum disjoint nonnegative terms. Charge the product,
+    // division and all visited forks in both the two-word and binary128
+    // replays before testing the final binary64 rounding interval.
+    const auto relative=0x1p-88*(16.*static_cast<double>(size)+64.);
+    for(std::size_t i=0;i<size;++i) {
+        const auto [high,low]=sums[i];
+        if(high==0.) {rhs[i]=0.;continue;}
+        if(!(high>=0x1p-620 && high<=0x1p620) || !std::isfinite(low)) return false;
+        const auto bits=std::bit_cast<std::uint64_t>(high);
+        const auto exponent=bits>>52;
+        const auto up=std::bit_cast<double>((exponent-53)<<52);
+        const auto down=(bits&0x000fffffffffffffULL)==0?.5*up:up;
+        const auto error=high*relative;
+        if(!(up-low>error && down+low>error)) return false;
+        rhs[i]=high;
+    }
+    return true;
+}
+#endif
 std::vector<double> identity_minus(std::vector<double> matrix,std::size_t n) {
     for(double& x:matrix) x=-x;for(std::size_t i=0;i<n;++i) matrix[i*n+i]+=1;return matrix;
 }
@@ -1371,6 +1450,24 @@ struct detail::SprDtlNeighborhood::Workspace {
     }
     Inside outside_child(const Inside &parent, const Row &sibling, const TreeTransferSolve &factor) const {
         std::vector<double> rhs(states, 0.);
+#if AIOI_ARM_OUTSIDE_SOURCE
+        static const auto mode=[] {
+            const auto* value=std::getenv("AIOI_TEST_ARM_OUTSIDE_SOURCE");
+            return value?std::string_view(value):std::string_view{};
+        }();
+        bool certified=false;
+        std::vector<double> audited;
+        if(states>=1023 && states<=8191 && mode!="off" && !MemoryBudget::current() && normal_outside_fp()) {
+            timing_count(TimingCounter::arm_outside_source_checks);
+            certified=certified_outside_recipients(rhs,parent.values,config.pt,sibling.inside.values,
+                                                  config.context->recipient_count,config.context->forks,config.species.root);
+            if(certified) {
+                timing_count(TimingCounter::arm_outside_source_certified);
+                if(mode=="audit") {audited=rhs;certified=false;}
+            }
+        }
+        if(!certified)
+#endif
         {
             std::vector<long double> sums(states);
             for (std::size_t i = 0; i < states; ++i)
@@ -1388,6 +1485,10 @@ struct detail::SprDtlNeighborhood::Workspace {
             for (std::size_t i = 0; i < states; ++i)
                 rhs[i] = static_cast<double>(sums[i]);
         }
+#if AIOI_ARM_OUTSIDE_SOURCE
+        if(!audited.empty() && std::memcmp(audited.data(),rhs.data(),states*sizeof(double)))
+            throw Error(ExitCode::numerical,"Certified outside recipients differ from binary128");
+#endif
         for (std::size_t i = 0; i < states; ++i) {
             const auto part = 2 * config.pd[i] * sibling.inside.values[i] + config.pt[i] * sibling.means[i];
             rhs[i] += parent.values[i] * part;

@@ -1,3 +1,26 @@
+## December 11 — Certified outside recipient sums on AArch64
+
+Mac ran 336 fresh candidate aioi fits from 14:27:54 to 14:30:06 JST.
+The 224 GeneRax fits reused verified exact October 13 execution
+keys measured from 17:18:28 to 17:19:23 JST. The one-worker JC
+suite used a common 60-second wall ceiling and a 500,000-evaluation
+aioi ceiling. All 560 scientific rows and 336 paired fitted aioi
+states and ordered traces matched. Failed, partial, timed-out and
+missing counts were zero.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 0.2489 | 7.09 |
+| aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 0.2335 | 7.33 |
+| aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 0.5793 | 9.08 |
+
+Shirokane job 135266300 is refreshing the registered AArch64 suite.
+The 10,000-copy tests compare isolated DTL placement scoring at
+the same work and output.
+[Reconciliation measurements](validation/arm-outside-recipient-sums-20261211.md)
+
 ## December 11 — Parallel protein branch updates on AArch64
 
 Mac measured 336 fresh candidate aioi fits from 14:12:41 to

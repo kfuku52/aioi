@@ -36,7 +36,7 @@ enum class TimingCounter : std::size_t {
     dtl_directional_hits,dtl_directional_evictions,dtl_recipient_positive_calls,dtl_recipient_positive_rows,dtl_tree_solves,dtl_tree_fallbacks,dtl_tree_certificates,dtl_recipient_paired_calls,
     sequence_checked_rows,sequence_branch_rows,sequence_branch_scopes,sequence_candidate_rows,
     mad_brent_interior_trials,mad_newton_iterations,mad_newton_coordinates,dtl_graft_cuts,dtl_graft_scores,
-    dtl_capped_root_scores,dtl_capped_root_directions,root_eta_bound_scores,root_eta_bound_pruned,arm_dd_attempts,arm_dd_certified,arm_transpose_checks,arm_transpose_certified,arm_recipient_pair_checks,arm_recipient_pair_certified,count
+    dtl_capped_root_scores,dtl_capped_root_directions,root_eta_bound_scores,root_eta_bound_pruned,arm_dd_attempts,arm_dd_certified,arm_transpose_checks,arm_transpose_certified,arm_recipient_pair_checks,arm_recipient_pair_certified,arm_outside_source_checks,arm_outside_source_certified,count
 };
 struct TimingMetric {
     std::uint64_t calls=0,inclusive_ns=0,exclusive_ns=0,max_ns=0,unwound_calls=0;
