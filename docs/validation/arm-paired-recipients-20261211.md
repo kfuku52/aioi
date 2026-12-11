@@ -41,7 +41,9 @@ phase agree with the direction of the elapsed-time result.
 
 These are verified partial fits at equal evaluation ceilings.
 Both fitted runs stopped during initialization with zero completed
-topology rounds. The common AArch64 five-method suite is job 135264553.
+topology rounds. The AArch64 five-method suite (135264553) matched all
+558 completed rows and 334 fitted aioi results and traces. The same
+two DTLX cases timed out in both arms at the common 60-second ceiling.
 
 ## Numerical and regression checks
 

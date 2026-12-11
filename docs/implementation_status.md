@@ -72,6 +72,9 @@ and 160.83 → 132.15 seconds at 1,200 evaluations, with identical
 outputs. Two dual-replay audits checked more than 109,000 paired
 outputs against the original kernel. The native build passed 78
 CTests and Mac passed 111 CTests and a focused sanitizer test.
+The Shirokane standing suite matched all 558 successful rows and
+334 fitted aioi outputs and traces, with the same two DTLX runs
+timing out in both builds.
 [Measurements and numerical checks](validation/arm-paired-recipients-20261211.md)
 
 ## December 11 — Certified transposed residuals on AArch64

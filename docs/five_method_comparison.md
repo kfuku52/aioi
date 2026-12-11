@@ -105,8 +105,24 @@ of failed, partial, missing and timed-out rows were zero.
 | aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 0.2263 | 7.26 |
 | aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 0.5583 | 9.14 |
 
-Shirokane AArch64 job 135264553 is refreshing the same registered
-suite. The separate 10,000-copy DTLX benchmarks compare the paired
+Shirokane AArch64 job 135264553 matched all 558 completed scientific
+rows and 334 paired aioi fits and ordered traces. The same two aioi
+DTLX inputs exceeded 60 seconds in both arms, `dtlx-07-eta0.3-n100`
+and `msc-03-etaNone-n500`. The candidate was measured from 14:02:02
+to 14:35:43 JST and reused the 224 GeneRax fits measured in the base
+arm from 13:25:29 to 14:00:45 JST. The table uses the 110 inputs with
+verified outputs for all methods. Failed, partial and missing counts
+were zero.
+
+| Method | Version | Success / planned | Timeouts | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 0 | 112 | 0.1362 | 1.1162 | 11.85 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 0 | 112 | 0.1019 | 1.1309 | 12.36 |
+| aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0 | 0.1402 | 2.0020 | 10.07 |
+| aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0 | 0.1098 | 2.8212 | 10.14 |
+| aioi DTLX | 0.1.56-dev | 110 / 112 | 2 | 0 | 0.0922 | 11.6300 | 11.30 |
+
+The separate 10,000-copy DTLX benchmarks compare the paired
 recipient calculation at matched evaluation counts.
 [Shirokane 10,000-copy results](validation/arm-paired-recipients-20261211.md)
 
