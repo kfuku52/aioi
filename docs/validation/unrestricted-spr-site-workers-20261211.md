@@ -218,3 +218,46 @@ manifests, raw commands, profiles and endpoint records are under
 `apple-lg-broad-spr-projection-dec12-integrated-mac` in the December
 11–12 benchmark workspace.
 [Standing five-method comparison](../five_method_comparison.md)
+
+## Cache original GTR+R4 rows across large SPR batches
+
+Eligible unrestricted DNA searches reuse the original full-edge and
+midpoint rows across cut batches. The scorer caches at most 2 GiB of
+complete site blocks and uses its standard block workspace for the
+remaining sites. The candidate score order and changed-row values
+are preserved. Cache admission requires an optimized ARM build,
+at least eight requested workers, 8,192 tips and 128 patterns, and
+at least 1,000,000 available evaluations. The ordinary explicit
+memory policy retains the standard workspace.
+
+The installed GTR+R4 comparisons ran on an M2 Max with eight
+requested workers. Simulation B has 10,000 copies and 768 DNA
+columns and used DTLX with fixed zero eta, fixed transfer zero
+and positive loss. Kew 4471 has 10,000 taxa, 1,416 DNA columns
+and 1,414 patterns and used sequence-only scoring. Both pairs
+fixed their branches and substitution parameters and reached
+1,500,000 evaluations with 1,500,000 charged topology candidates.
+The two arms matched their tree including branch lengths, model,
+likelihood components and ordered trace. The paired RF was zero.
+The final column gives RF to the generating tree for Simulation B
+and RF to the input tree for Kew 4471.
+
+| Dataset | Wall s | SPR midpoint s | Process CPU s | Peak RSS MiB | RF |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Simulation B DTLX | 35.61 → 35.21 | 12.91 → 11.48 | 87.55 → 85.11 | 2976.86 → 4627.50 | 118 |
+| Kew 4471 sequence only | 36.39 → 33.94 | 23.60 → 21.39 | 131.79 → 121.92 | 5341.23 → 6678.88 | 2 |
+
+A separate matched 1,500,000-evaluation prototype on the same Mac
+measured 36.43, 34.68 and 33.76 seconds for Simulation B with the
+original workspace, 2 GiB and 4 GiB, respectively. Kew measured
+36.79, 34.41 and 34.35 seconds. The installed cap uses 2 GiB.
+Earlier 4 GiB probes on Shirokane AArch64 at the same evaluation
+count took 317.27 → 288.24 seconds on Simulation B and
+143.40 → 127.73 seconds on Kew 4471 with matching likelihood,
+model and trees (135287843 and 135287846). Those probes used older
+builds and Simulation B DTL. The installed macOS Release/reference
+build passed 111 CTests. The benchmark records are under
+`apple-gtr-broad-spr-site-cache-dec12-mac` and
+`apple-gtr-broad-spr-site-cache-dec12-integrated-mac` in the
+December 11–12 benchmark workspace.
+[Standing five-method comparison](../five_method_comparison.md)

@@ -614,18 +614,19 @@ struct SprSequenceLikelihood::Workspace final:Impl {
     // Site blocking bounds memory independently of the alignment length.
     std::vector<Site<States>> inside,full;
     SprSiteBuffer<Site<States>> half,source_outside;
+    Site<States>* active_full=full.data();
+    Site<States>* active_half=half.data();
+    std::unique_ptr<Site<States>[]> cached_sites;
+    std::vector<bool> sites_ready;
+    bool try_cache_sites=false;
     struct Scratch {
         std::vector<Site<States>> outside,changed_full,changed_half;
-        std::vector<Site<States>*> toward_parent,toward_midpoint;
+        std::vector<std::size_t> changed_slot;
         std::vector<NodeId> pending;
-        Scratch(std::size_t nodes,std::size_t internal_nodes,std::size_t depth,std::size_t block,Site<States>* full,Site<States>* half):
+        static constexpr std::size_t original_slot=std::numeric_limits<std::size_t>::max();
+        Scratch(std::size_t nodes,std::size_t internal_nodes,std::size_t depth,std::size_t block):
             outside(internal_nodes*block),changed_full((depth+1)*block),changed_half(changed_full.size()),
-            toward_parent(nodes),toward_midpoint(nodes) {
-            for(std::size_t id=0;id<nodes;++id) {
-                toward_parent[id]=full+id*block;
-                toward_midpoint[id]=half+id*block;
-            }
-        }
+            changed_slot(nodes,original_slot) {}
     };
     unsigned requested_workers;
     SprScoringActivity* activity;
@@ -678,6 +679,10 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             else edge[id]=edge_matrices<States>(s,length);
         }
         if(parallel_broad) {
+#if defined(AIOI_ARM_ORDERED_RELEASE) || defined(AIOI_ORDERED_APPLE_TRANSITION)
+            if constexpr(States==4)
+                try_cache_sites=threads>=8 && p.taxa.size()>=8192 && p.masks.size()>=128;
+#endif
             // Each cut worker holds an outside pass and two changed inside
             // paths. Size the team from these rows before reserving workers.
             const auto scratch=(internal_nodes+2*(maximum_depth+1))*block*sizeof(Site<States>)
@@ -756,7 +761,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
     Site<States> source_inside(NodeId id,std::size_t begin,std::size_t i) const {
         const auto& node=tree.nodes[id];
         if(node.leaf()) return tip_likelihood<States>(patterns.masks[begin+i][taxon[id]]);
-        return product(full[node.children[0]*block+i],full[node.children[1]*block+i]);
+        return product(active_full[node.children[0]*block+i],active_full[node.children[1]*block+i]);
     }
 
     void prepare_inside(std::size_t begin,std::size_t first,std::size_t last) {
@@ -771,8 +776,8 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                     for(std::size_t i=first;i<last;++i) {
                         const auto mask=patterns.masks[begin+i][taxon[id]];
                         const auto state=static_cast<unsigned>(std::countr_zero(mask));
-                        auto& full_row=full[id*block+i];
-                        auto& half_row=half[id*block+i];
+                        auto& full_row=active_full[id*block+i];
+                        auto& half_row=active_half[id*block+i];
                         if(state<States && std::has_single_bit(mask)) {
                             full_row=project_observed_protein_tip(full_edge,state);
                             half_row=project_observed_protein_tip(half_edge,state);
@@ -793,10 +798,10 @@ struct SprSequenceLikelihood::Workspace final:Impl {
 #endif
             for(std::size_t i=first;i<last;++i) {
                 const auto row=source_inside(id,begin,i);
-                if(!large_local && !large_broad_protein) inside[id*block+i]=row;
-                full[id*block+i]=graft_project(full_matrix(id),row,identity);
+                if(!large_local && !large_broad_protein && !cached_sites) inside[id*block+i]=row;
+                active_full[id*block+i]=graft_project(full_matrix(id),row,identity);
                 if(half_needed.empty()||half_needed[id])
-                    half[id*block+i]=graft_project(half_matrix(id),row,identity);
+                    active_half[id*block+i]=graft_project(half_matrix(id),row,identity);
             }
         }
         if(!radius) for(auto& worker:workers)
@@ -900,7 +905,15 @@ struct SprSequenceLikelihood::Workspace final:Impl {
 
     bool place(Cut& cut,std::size_t begin,std::size_t width,Scratch& scratch,
                std::atomic_bool& cancelled,bool owns_clock) {
-        auto& [outside,changed_full,changed_half,toward_parent,toward_midpoint,pending]=scratch;
+        auto& [outside,changed_full,changed_half,changed_slot,pending]=scratch;
+        const auto toward_parent=[&](NodeId id) {
+            const auto slot=changed_slot[id];
+            return slot==Scratch::original_slot ? active_full+id*block : changed_full.data()+slot*block;
+        };
+        const auto toward_midpoint=[&](NodeId id) {
+            const auto slot=changed_slot[id];
+            return slot==Scratch::original_slot ? active_half+id*block : changed_half.data()+slot*block;
+        };
         auto stopped=[&]() {
             if(owns_clock&&CpuBudget::expired()) cancelled.store(true,std::memory_order_relaxed);
             return cancelled.load(std::memory_order_relaxed);
@@ -914,36 +927,41 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         };
         // Suppress the cut parent. Only the surviving sibling edge and the
         // path from its new parent to the root have different inside messages.
-        toward_parent[sibling]=changed_full.data();
-        toward_midpoint[sibling]=changed_half.data();
+        changed_slot[sibling]=0;
         for(std::size_t i=0;i<width;++i) {
-            const auto row=large_local || large_broad_protein ? source_inside(sibling,begin,i) : inside[sibling*block+i];
-            toward_parent[sibling][i]=graft_project(cut.sibling_edge.full,row,cut.sibling_identity);
-            toward_midpoint[sibling][i]=graft_project(cut.sibling_edge.half,row,cut.sibling_identity);
+            const auto row=large_local || large_broad_protein || cached_sites ? source_inside(sibling,begin,i) : inside[sibling*block+i];
+            changed_full[i]=graft_project(cut.sibling_edge.full,row,cut.sibling_identity);
+            changed_half[i]=graft_project(cut.sibling_edge.half,row,cut.sibling_identity);
         }
         std::size_t path_slot=0;
         for(auto id=g;id!=cut.anchor;id=*tree.nodes[id].parent) {
             ++path_slot;
             const auto c=remaining_children(id);
-            toward_parent[id]=changed_full.data()+path_slot*block;
-            toward_midpoint[id]=changed_half.data()+path_slot*block;
+            changed_slot[id]=path_slot;
+            const auto* left=toward_parent(c[0]);
+            const auto* right=toward_parent(c[1]);
+            auto* above=toward_parent(id);
+            auto* midpoint=toward_midpoint(id);
             const auto identity=original_identity(id);
             for(std::size_t i=0;i<width;++i) {
-                const auto row=product(toward_parent[c[0]][i],toward_parent[c[1]][i]);
-                toward_parent[id][i]=graft_project(full_matrix(id),row,identity);
-                toward_midpoint[id][i]=graft_project(half_matrix(id),row,identity);
+                const auto row=product(left[i],right[i]);
+                above[i]=graft_project(full_matrix(id),row,identity);
+                midpoint[i]=graft_project(half_matrix(id),row,identity);
             }
         }
         // By reversibility the tree can be scored at the graft midpoint.
         // A downward pass supplies the opposite side of every target edge.
         auto score_edge=[&](NodeId w,NodeId other,std::size_t parent_row,std::size_t node_row,double& score) {
             const bool internal=!tree.nodes[w].leaf();
+            const auto* sister_rows=toward_parent(other);
+            const auto* midpoint_rows=toward_midpoint(w);
+            const auto* cut_rows=active_full+u*block;
 #if AIOI_NATIVE_AVX20_ENABLED
             if constexpr(States==4) {
                 if(avx_grafts_available()) {
                     const auto& matrix=w==sibling?cut.sibling_edge:edge[w];
-                    score+=dna_edge_sites(model,matrix,outside.data()+parent_row,toward_parent[other],
-                        toward_midpoint[w],full.data()+u*block,internal?outside.data()+node_row:nullptr,
+                    score+=dna_edge_sites(model,matrix,outside.data()+parent_row,sister_rows,
+                        midpoint_rows,cut_rows,internal?outside.data()+node_row:nullptr,
                         patterns.weights.data()+begin,width);
                     return;
                 }
@@ -958,8 +976,8 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             if constexpr(States==20) {
                 if(!identity && arm_projection!=ArmProteinSpr::off) {
                     for(;i+1<width;i+=2) {
-                        const auto first=product(outside[parent_row+i],toward_parent[other][i]);
-                        const auto second=product(outside[parent_row+i+1],toward_parent[other][i+1]);
+                        const auto first=product(outside[parent_row+i],sister_rows[i]);
+                        const auto second=product(outside[parent_row+i+1],sister_rows[i+1]);
                         Site<20> opposite_first,opposite_second;
                         if(internal) project_protein_arm_site_pair(full_edge,first,second,outside[node_row+i],outside[node_row+i+1]);
                         project_protein_arm_site_pair(half_edge,first,second,opposite_first,opposite_second);
@@ -971,14 +989,14 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                                 audit_arm_projection(outside[node_row+i+1],graft_project(full_edge,second,identity));
                             }
                         }
-                        sum+=patterns.weights[begin+i]*join_log_likelihood(model,toward_midpoint[w][i],opposite_first,full[u*block+i]);
-                        sum+=patterns.weights[begin+i+1]*join_log_likelihood(model,toward_midpoint[w][i+1],opposite_second,full[u*block+i+1]);
+                        sum+=patterns.weights[begin+i]*join_log_likelihood(model,midpoint_rows[i],opposite_first,cut_rows[i]);
+                        sum+=patterns.weights[begin+i+1]*join_log_likelihood(model,midpoint_rows[i+1],opposite_second,cut_rows[i+1]);
                     }
                 }
             }
 #endif
             for(;i<width;++i) {
-                const auto adjacent=product(outside[parent_row+i],toward_parent[other][i]);
+                const auto adjacent=product(outside[parent_row+i],sister_rows[i]);
                 Site<States> opposite;
 #if AIOI_ARM_PROTEIN_SPR
                 if constexpr(States==20) {
@@ -999,7 +1017,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                     if(internal) outside[node_row+i]=graft_project(full_edge,adjacent,identity);
                     opposite=graft_project(half_edge,adjacent,identity);
                 }
-                sum+=patterns.weights[begin+i]*join_log_likelihood(model,toward_midpoint[w][i],opposite,full[u*block+i]);
+                sum+=patterns.weights[begin+i]*join_log_likelihood(model,midpoint_rows[i],opposite,cut_rows[i]);
             }
             score+=sum;
         };
@@ -1025,14 +1043,34 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             }
         }
         for(auto id=sibling;id!=cut.anchor;id=(id==sibling?g:*tree.nodes[id].parent)) {
-            toward_parent[id]=full.data()+id*block;
-            toward_midpoint[id]=half.data()+id*block;
+            changed_slot[id]=Scratch::original_slot;
         }
         return complete;
     }
 
+    void allocate_site_cache() {
+        constexpr std::size_t budget=2ull*1024*1024*1024;
+        const auto rows=2*full.size();
+        const auto spans=std::min((patterns.masks.size()+block-1)/block,budget/(rows*sizeof(Site<States>)));
+        if(!spans) return;
+        try {
+            std::vector<bool> ready(spans);
+            cached_sites=std::make_unique_for_overwrite<Site<States>[]>(spans*rows);
+            sites_ready=std::move(ready);
+        } catch(const std::bad_alloc&) {
+            // Keep the original block storage if the optional cache cannot be allocated.
+        }
+    }
+
     bool fill(NodeId first,std::size_t remaining,std::span<const SprMove> selected={}) {
         TimingScope timing(TimingPhase::spr_midpoint_scoring);
+        // Short tails have little time to amortize filling the immutable
+        // site rows. Keep the existing block workspace on those passes.
+        if(try_cache_sites && selected.empty() && remaining>=1'000'000 &&
+           remaining/order.size()>=3*cuts_per_batch) {
+            try_cache_sites=false;
+            allocate_site_cache();
+        }
         identity_projection=default_matrix_policy && !MemoryBudget::current() && default_projection_policy();
 #if AIOI_ARM_PROTEIN_SPR
         if constexpr(States==20) if(large_broad_protein && !MemoryBudget::current() &&
@@ -1081,7 +1119,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         const auto count=std::min<std::size_t>(requested_workers,cuts.size());
         const auto scratch_rows=radius?std::min(internal_nodes,1+targets_per_cut):internal_nodes;
         while(workers.size()<count)
-            workers.emplace_back(tree.nodes.size(),scratch_rows,maximum_depth,block,full.data(),half.data());
+            workers.emplace_back(tree.nodes.size(),scratch_rows,maximum_depth,block);
         std::optional<SiteBlockWorkers> wide_team;
         if(count>8 || (parallel_broad && count>1)) {
             wide_team.emplace();
@@ -1090,9 +1128,16 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         for(std::size_t begin=0;begin<patterns.masks.size();begin+=block) {
             if(CpuBudget::expired()) return false;
             const auto width=std::min(block,patterns.masks.size()-begin);
+            const auto slab=begin/block;
+            const bool cached=slab<sites_ready.size();
+            const bool ready=cached && sites_ready[slab];
+            if(cached_sites) {
+                active_full=cached?cached_sites.get()+2*slab*full.size():full.data();
+                active_half=cached?active_full+full.size():half.data();
+            }
             const auto prep_workers=count>8 || parallel_broad
                 ? std::max<std::size_t>(1,std::min(count,width/2)) : count;
-            if((large_local || parallel_broad) && prep_workers>1 && width>=2*prep_workers) {
+            if(!ready && (large_local || parallel_broad) && prep_workers>1 && width>=2*prep_workers) {
                 // Each worker fills its site range in both passes. Graft
                 // scoring starts after the preparation workers have joined.
                 auto prepare=[&](std::size_t worker) {
@@ -1108,10 +1153,12 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                     for(std::size_t worker=1;worker<prep_workers;++worker) pool.emplace_back(prepare,worker);
                     prepare(0);
                 }
-            } else {
+            } else if(!ready) {
                 prepare_inside(begin,0,width);
                 if(radius) prepare_original_outside(0,width);
             }
+            if(ready) for(auto& worker:workers) set_outside_root(worker.outside.data(),outside_offset[tree.root],0,width);
+            if(cached) sites_ready[slab]=true;
             std::atomic_bool cancelled=false;
             if(count==1) {
                 SprScoringActivity::Scope scoring(activity);

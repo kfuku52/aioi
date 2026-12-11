@@ -1,3 +1,13 @@
+## December 12 — Cache original GTR+R4 rows across SPR batches
+
+Eligible unrestricted DNA searches retain up to 2 GiB of immutable
+full-edge and midpoint rows. The paired 10,000-tip Kew 4471 run took
+36.39 → 33.94 seconds at 1,500,000 evaluations. Simulation B took
+35.61 → 35.21 seconds, and its midpoint phase took 12.91 → 11.48.
+Likelihoods, trees, RF and traces matched. The Release/reference
+build passed 111 CTests and verified 560 standing fits.
+[Measurements and memory use](validation/unrestricted-spr-site-workers-20261211.md#cache-original-gtrr4-rows-across-large-spr-batches)
+
 ## December 12 — Audit the 502-tip nucleotide positive restart
 
 Both Shirokane GTR+R4 DTLX runs returned the same model, tree and
