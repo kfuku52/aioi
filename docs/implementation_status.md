@@ -1,3 +1,14 @@
+## December 11 — Native AVX protein branch normalization
+
+The native AVX protein branch update keeps the 20 state products
+in registers through normalization. At the same 200,000-evaluation
+endpoints the integrated LG+R4 executable used 99.00 → 79.93 CPU
+seconds on the 10,000-copy empirical Kew alignment and 104.85 →
+92.89 on Simulation B. Wall time was 44.02 → 44.08 seconds and
+54.45 → 50.42 seconds, respectively. Peak RSS changed by less than
+1 MiB. The returned trees, likelihoods and RF values matched exactly.
+[Measurements and coverage](validation/lg-avx-branch-normalization-20261211.md)
+
 ## December 11 — Fixed positive-η directional root scores
 
 Eligible large GTR+R4 and LG+R4 DTLX scans reuse directed inside

@@ -400,13 +400,21 @@ void native_inside_avx20_impl(double* out,double* scales,const double* a,const d
                 else fixed[v]=_mm256_loadu_pd(row+4*v);
             }
         }
-        for(unsigned v=0;v<5;++v) _mm256_storeu_pd(out+offset+v*4,_mm256_mul_pd(x[v],y[v]));
-        double maximum=0;
-        for(std::size_t i=0;i<20;++i) maximum=std::max(maximum,out[offset+i]);
+        // A maximum in the second operand preserves the scalar selection
+        // for equal values and unordered products.
+        auto maxima=_mm256_setzero_pd();
+        for(unsigned v=0;v<5;++v) {
+            x[v]=_mm256_mul_pd(x[v],y[v]);
+            maxima=_mm256_max_pd(x[v],maxima);
+        }
+        const auto half=_mm_max_pd(_mm256_castpd256_pd128(maxima),_mm256_extractf128_pd(maxima,1));
+        const auto maximum=std::max(_mm_cvtsd_f64(half),_mm_cvtsd_f64(_mm_unpackhi_pd(half,half)));
         if(maximum>0) {
-            for(std::size_t i=0;i<20;++i) out[offset+i]/=maximum;
+            const auto divisor=_mm256_set1_pd(maximum);
+            for(unsigned v=0;v<5;++v) x[v]=_mm256_div_pd(x[v],divisor);
             scales[k]+=std::log(maximum);
         } else scales[k]=-std::numeric_limits<double>::infinity();
+        for(unsigned v=0;v<5;++v) _mm256_storeu_pd(out+offset+v*4,x[v]);
     }
 }
 void native_inside_avx20(double* out,double* scales,const double* a,const double* as,

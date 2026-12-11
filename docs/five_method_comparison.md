@@ -1,3 +1,14 @@
+## December 11 — Native AVX protein branch normalization
+
+All 560 Mac runs used exact execution keys from the fixed positive-η
+directional root score comparison below. The candidate compiles to
+the same Mac executable. The timings retain the 336 aioi measurements
+from December 11, 08:33–08:35 JST and the 224 GeneRax measurements
+from October 13, 17:18–17:20 JST. All five methods have 112 of 112
+successes, with zero partial, failed, timeout or missing rows. The
+audit verified all 560 inventories and 1,120 independent RF values.
+[Protein branch measurements](validation/lg-avx-branch-normalization-20261211.md)
+
 ## December 11 — Fixed positive-η directional root scores
 
 The Mac candidate ran 336 fresh aioi fits from 08:33 to 08:35
