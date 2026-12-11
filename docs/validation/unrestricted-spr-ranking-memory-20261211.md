@@ -89,10 +89,15 @@ verification, and RF is the unrooted split distance to the simulated tree.
 | 135257013 | GTR+R4, 768 nt | 842,808,455 | 43,202.94 | 81,182.32 | 2166.75 | −2814525.11769215 | 22 |
 | 135257014 | LG+R4, 256 aa | 717,475,316 | 43,205.02 | 107,855.62 | 2881.51 | −1304428.7207536744 | 42 |
 
-Both fitted eta and transfer were zero. GTR+R4 completed two broad
-passes on the primary search and reached an alternate start, spending
-25,522,776 evaluations on it without replacing the incumbent. LG+R4
-completed its first unrestricted pass and had seen 303,167,973 of
+Both fitted eta, transfer and loss were zero. The GTR+R4 primary
+boundary stage reached its ordinary stop after two small unrestricted
+rounds and 817,235,685 evaluations. The optional sequence seed began
+at about 41,300 seconds of the 43,200-second search ceiling. Its
+39,994-evaluation probe reached no finite joint score under the
+fitted boundary rates. The alternate then used 25,522,776 evaluations
+without replacing the incumbent, and the positive-eta stage never
+started. LG+R4 was still in the primary boundary stage at the ceiling.
+It had completed one unrestricted pass and had seen 303,167,973 of
 399,538,986 placements in the second pass at the last progress sample.
 The recorded SPR midpoint scoring phase used 25,891.90 and 29,681.95
 seconds, respectively. These are the largest measured search phases.
