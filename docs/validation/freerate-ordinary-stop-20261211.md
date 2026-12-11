@@ -157,6 +157,14 @@ passes recovered the same 0.02115533 units as the earlier full
 sequence refit and left all reconciliation parameters unchanged.
 These are fixed-tree fit results.
 
+The matching 253-tip LG+R4 probe gained 0.007728, 0.012704 and
+0.063053 units at the same budgets. The 128-evaluation run took
+13.82 seconds on one AArch64 core (135271144). On the empirical
+502-tip LG+R4 endpoint, 128 evaluations gained 0.00006453 units
+with 21.92 seconds of process CPU time (135271145). Its full joint
+refit gained 0.00007903 units and left the reconciliation rates and
+eta unchanged. The extra fit remains experimental.
+
 [Branch profiles](medium-branch-profiles-20261211.md) ·
 [Initial model fitting](large-freerate-trial-pairs-20261211.md) ·
 [Positive-eta SPR](medium-positive-local-spr-20261211.md)

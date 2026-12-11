@@ -78,3 +78,28 @@ The LG pair ran candidate-first. Frozen-tree checks 135267568 and
 eta checks 135268725, 135268727 and 135269252 returned eta zero and
 reproduced the corresponding diagnostics. The native executable
 passed 78 CTests and all 560 standing runs.
+
+## Smaller positive-rate diagnostic workloads
+
+A separate admission experiment enabled up to four changed-rate
+workers from 500 gene tips and 999 species-tree nodes. On macOS,
+two order-reversed runs per arm preserved the full 3,431-evaluation
+GTR+R4 and 2,562-evaluation LG+R4 outputs. At 500 tips, mean diagnostic
+wall was 0.88 → 0.36 seconds for DNA and 0.40 → 0.15 for protein.
+Whole elapsed was 40.02 → 39.25 seconds and 28.25 → 28.67,
+respectively. Arm-maximum RSS was 857.88 → 918.73 MiB for DNA and
+1412.28 → 1456.20 MiB for protein.
+
+On Shirokane, the GTR+R4 pair 135270375 preserved 3,397 evaluations
+and all 19 diagnostics. The diagnostic phase took 7.07 → 2.62
+seconds and whole elapsed 166.24 → 162.09. Peak RSS rose from
+499.94 to 684.50 MiB. The LG+R4 pair 135270376 matched 2,572
+evaluations and all 19 diagnostics. Diagnostics took
+48.79 → 16.33 seconds, while competing load increased from 4.25
+to 5.43 core equivalents and whole wall increased.
+
+At 2,048 LG+R4 tips, the four macOS runs hit the 720-second search
+ceiling and returned the same incumbent likelihood at different
+evaluation counts. Their diagnostic means were 1.22 → 0.37 seconds.
+The smaller-workload dispatch remains experimental because its
+whole-run savings were inconsistent and peak memory could rise.

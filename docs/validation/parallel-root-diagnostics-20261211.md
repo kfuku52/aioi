@@ -80,3 +80,11 @@ took 192.44 → 134.98 seconds, whole elapsed 421.72 → 350.36 seconds
 and process CPU 1023.41 → 954.79 seconds. Peak RSS was 5531.31 MiB
 in both arms. Job 135271030 checked the archive and streamed all
 root values and fitted diagnostics.
+
+The corresponding installed GTR+R4 replay 135269578 matched all
+240,000 evaluations, RF 128 and the root report digest. Root
+diagnostics took 352.78 → 236.91 seconds, whole elapsed
+630.53 → 501.36 seconds and process CPU 736.24 → 666.69 seconds.
+Peak RSS was 2730.69 MiB in both arms. Competing activity was
+3.77 → 3.83 core equivalents. Job 135271029 independently checked
+the archived member digests, fitted fields and ordered root report.
