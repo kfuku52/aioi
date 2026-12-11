@@ -1600,10 +1600,15 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             // Preserve the ordinary midpoint calculation for every possible
             // placement and charge proven zeros in the same order.
             const UndatedDtl* lossless=nullptr;
-            if(!keep_ranked && !radius && batch_sequence && !parallel && !filter && !learn &&
-               !options.mad_rooting && !model.local_msc && !model.profile_root_eta && std::isfinite(original_score)) {
+            const UndatedDtl* direct_lossless=nullptr;
+            if(!keep_ranked && ((!radius && batch_sequence) || (radius && !batch_sequence)) &&
+               !parallel && !filter && !learn && !options.mad_rooting && !model.local_msc && !model.profile_root_eta &&
+               std::isfinite(original_score)) {
                 if(const auto* dtl=dynamic_cast<const UndatedDtl*>(model.reconciliation);
-                   dtl && dtl->can_screen_lossless_spr(current,model.eta)) lossless=dtl;
+                   dtl && dtl->can_screen_lossless_spr(current,model.eta)) {
+                    if(radius) direct_lossless=dtl;
+                    else lossless=dtl;
+                }
             }
             if(!lossless) make_batch();
             std::optional<detail::SprNeighborhoodStream> large;
@@ -1615,6 +1620,22 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                     large.emplace(current,*dtl,candidates,options.spr_scoring_workers);
             }
             if(lossless && large) {lossless=nullptr;make_batch();}
+            if(large) direct_lossless=nullptr;
+            const auto charge_impossible=[&](JointScore& score) {
+                if(result.evaluations>=options.max_evaluations || detail::CpuBudget::expired()) {
+                    result.budget_exhausted=true;
+                    result.stop_reason=evaluation_limit_reason();
+                    return false;
+                }
+                // The pass consumes only the joint score for impossible moves.
+                score.objective=-std::numeric_limits<double>::infinity();
+                ++result.evaluations;
+                timing_count(TimingCounter::dtl_lossless_spr_checks);
+                timing_count(TimingCounter::dtl_lossless_spr_zero);
+                timing_count(TimingCounter::spr_zero_skipped_sequence);
+                progress_poll();
+                return true;
+            };
             std::optional<SprCandidates> probe;
             if(lossless) probe.emplace(candidates);
             std::vector<SprMove> possible;
@@ -1677,17 +1698,10 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                     if(next_possible<possible.size() && possible[next_possible].pruned==move.pruned &&
                        possible[next_possible].target==move.target) {
                         if(!evaluate_placement(view,score,&sparse_scores[next_possible++])) return false;
-                    } else {
-                        if(stop_cpu()) return false;
-                        // No component score is published for a structurally
-                        // impossible placement in this fixed-parameter pass.
-                        score.objective=-std::numeric_limits<double>::infinity();
-                        ++result.evaluations;
-                        timing_count(TimingCounter::dtl_lossless_spr_checks);
-                        timing_count(TimingCounter::dtl_lossless_spr_zero);
-                        timing_count(TimingCounter::spr_zero_skipped_sequence);
-                        progress_poll();
-                    }
+                    } else if(!charge_impossible(score)) return false;
+                } else if(direct_lossless && result.evaluations<options.max_evaluations &&
+                          !detail::CpuBudget::expired() && direct_lossless->zero_lossless_spr(view)) {
+                    if(!charge_impossible(score)) return false;
                 } else if(!evaluate_spr(view,move,score,batch,grafts.get(),parallel.get(),large?&*large:nullptr)) return false;
                 if(learn) {
                     auto& seen=nearby_scores[move.pruned][direction(move)];

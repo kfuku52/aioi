@@ -181,3 +181,43 @@ Kew retained RF 4 to the starting tree and sequence log-likelihood
 
 [Registered Kew 4691 inputs](../../benchmarks/cpu_budget_r4/kew_4691_suite.json)
 · [Standing comparison](../five_method_comparison.md)
+
+## Finite-radius SPR with exact zero reconciliation
+
+Direct finite-radius SPR passes can use the existing structural zero
+check before sequence scoring. The check requires zero loss, zero
+transfer and fixed eta zero in the optimized undated model. The
+pass must consume only joint scores and have a finite incumbent.
+An impossible move still consumes one comparison at its original
+position in the scan. Feasible moves keep the existing scoring path.
+The eligibility check excludes component ranking, local MSC, MAD
+rooting, eta profiling and the sequence and reconciliation batch
+scorers for this finite-radius path.
+
+The matched Simulation B inputs have 10,000 copies across 1,000
+species and 768 nucleotide or 256 protein columns. The pairs ran
+sequentially on the same Apple M2 Max with eight requested workers.
+The protocol fixed the initial root, substitution, reconciliation
+parameters and branch lengths, disabled batching and staging,
+and searched a single radius-two SPR round. Each run scored
+59,976 topology placements and made 59,977 evaluations. The two
+installed binaries reversed the corresponding prototype orders.
+
+| Pair | Model | Wall s | Process CPU s | Peak RSS MiB | Sequence scores skipped |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Prototype | GTR+R4 | 113.09 → 82.41 | 113.29 → 82.84 | 2983.44 → 2984.47 | 11,786 |
+| Prototype | LG+R4 | 72.22 → 55.81 | 72.62 → 56.24 | 4553.08 → 4506.88 | 11,778 |
+| Installed | GTR+R4 | 122.18 → 86.28 | 122.39 → 86.69 | 2942.58 → 2946.23 | 11,786 |
+| Installed | LG+R4 | 73.47 → 57.17 | 73.88 → 57.55 | 4478.75 → 4507.00 | 11,778 |
+
+Each pair returned the same tree with branch lengths, ordered search
+trace, fitted parameters and likelihood components. The final joint
+log-likelihood was −2,972,925.9348543673 with RF 24 for GTR+R4
+and −1,314,007.6742306491 with RF 44 for LG+R4. RF is the unrooted
+Robinson–Foulds distance to the generating tree. These timings cover
+a fixed-work round of joint topology search. The Release/reference
+build passed 111 CTests and the standing audit covered 560 runs.
+The raw streams, input digests, commands and timing records are under
+`direct-lossless-spr-dec12-mac` and `direct-lossless-spr-integrated-dec12-mac`
+in the December 11–12 benchmark workspace.
+[Standing comparison](../five_method_comparison.md)

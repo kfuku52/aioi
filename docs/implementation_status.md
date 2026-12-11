@@ -1,3 +1,14 @@
+## December 12 — Screen direct SPR placements with zero reconciliation likelihood
+
+Eligible finite-radius SPR scans charge the original comparisons while
+omitting sequence scores for proven zero-joint-likelihood placements.
+A matched 10,000-tip Simulation B radius-two round took
+122.18 → 86.28 seconds with GTR+R4 and 73.47 → 57.17 seconds
+with LG+R4. Both used DTLX at zero loss, transfer and eta. Likelihood,
+branches, RF and ordered search traces matched. The Release/reference
+build passed 111 CTests and verified 560 standing fits.
+[Measurements and eligibility](validation/exact-large-spr-20261208.md#finite-radius-spr-with-exact-zero-reconciliation)
+
 ## December 12 — Assemble GTR+R4 edge profiles on Apple silicon
 
 Eligible large DNA branch profiles reuse the four-state ordered
