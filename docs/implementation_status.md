@@ -73,7 +73,7 @@ number of sites in each block. With LG+R4 on eight Shirokane cores,
 isolated scoring of the same 600,000 placements took 74.27 → 59.88
 seconds on Simulation B and 137.76 → 111.16 seconds on Kew. Every
 score matched, and peak RSS changed by less than 1 MiB. The installed
-build passed 78 native CTests.
+build passed 78 native CTests and the 560-run standing comparison.
 [Measurements and scope](validation/unrestricted-spr-site-workers-20261211.md#site-preparation-for-short-blocks)
 
 ## December 11 — Sixteen workers for AArch64 protein branch updates
@@ -85,7 +85,8 @@ the same 120,000-evaluation endpoint on Kew was reached in
 X1 A DTLX pair reached the same 239,999 evaluations and RF 122 with
 mean wall time of 306.95 → 287.74 seconds. Both preserve the fitted
 state, likelihoods, tree and trace. Total process CPU time increased.
-The installed AArch64 build passed all 78 native CTests.
+The installed AArch64 build passed all 78 native CTests and reproduced
+all 560 scientific rows of the standing comparison.
 [Measurements and scope](validation/arm-protein-branch-slices-20261211.md#sixteen-worker-branch-updates)
 
 ## December 11 — Site preparation and cut scoring in unrestricted SPR

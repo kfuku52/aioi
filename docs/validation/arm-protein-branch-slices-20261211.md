@@ -78,6 +78,7 @@ components, rooted tree bytes and search trace. X1 A retained RF 122
 to its generating tree. The Kew tree comparison had paired RF zero.
 The reported wall improvements came with higher total process CPU time.
 The installed AArch64 build passed 78 CTests. The native standing
-regression is job 135267408.
+regression in job 135267408 matched all 560 scientific rows, including
+336 exact paired fits, diagnostic records and search traces.
 
 [Standing five-method comparison](../five_method_comparison.md)

@@ -121,18 +121,40 @@ arm at 15:39:12–15:53:15 JST.
 
 ## December 11 — Preparation workers for short SPR site blocks
 
-Shirokane job 135267498 is refreshing the registered standing suite
-on the installed executable, with 112 inputs per method. The
-large simulated and empirical tests reproduced all 600,000 placement
-scores in each pair.
+Shirokane job 135267498 completed all 560 one-worker JC runs at the
+common 60-second wall ceiling, with no missing, unavailable, failed,
+partial or timed-out rows. The 336 fresh aioi fits on pca06 from
+15:53:06 to 16:16:10 JST on December 11 matched the preceding fitted
+states, diagnostics and search traces. GeneRax DL and DTL each reused
+112 exact-key measurements from 15:26:50–15:52:21 JST on the same host.
+
+| Method | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.7307 | 11.92 |
+| GeneRax DTL 2.1.3 | 112 / 112 | 112 | 0.0939 | 0.7572 | 12.43 |
+| aioi DL 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 1.4464 | 10.10 |
+| aioi DTL 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 2.0005 | 10.09 |
+| aioi DTLX 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 8.5263 | 11.26 |
+
 [Fixed-work sequence scoring](validation/unrestricted-spr-site-workers-20261211.md#site-preparation-for-short-blocks)
 
 ## December 11 — Sixteen workers for AArch64 protein branch updates
 
-Shirokane job 135267408 is refreshing the registered five methods
-on the installed AArch64 Release binary, with 112 inputs per
-method. The paired Kew and X1 A assays exercised the new
-16-worker branch path at matched evaluation counts.
+Shirokane job 135267408 completed all 560 one-worker JC runs at the
+common 60-second wall ceiling. Every fitted state, diagnostic and
+search trace matched its corresponding base run. The 336 fresh aioi
+fits ran on pca06 from 15:51:02 to 16:13:57 JST on December 11. The
+224 exact-key GeneRax runs were timed at 15:24:51–15:50:13 JST. Missing,
+unavailable, failed, partial and timed-out rows were zero.
+
+| Method | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.7267 | 11.91 |
+| GeneRax DTL 2.1.3 | 112 / 112 | 112 | 0.0939 | 0.7517 | 12.43 |
+| aioi DL 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 1.4272 | 10.10 |
+| aioi DTL 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 1.9849 | 10.09 |
+| aioi DTLX 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 8.4902 | 11.25 |
+
 [Large protein measurements](validation/arm-protein-branch-slices-20261211.md#sixteen-worker-branch-updates)
 
 ## December 11 — Site preparation and cut scoring in unrestricted SPR

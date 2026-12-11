@@ -83,8 +83,12 @@ reference CTests on Mac. The installed Shirokane GTR+R4 DTL pair
 Scoring took 95.72 → 50.31 seconds. Whole wall time was
 1065.08 → 1426.06 seconds, and sequence model fitting took
 558.68 → 913.62 seconds. Other activity on the pinned
-cores was 4.13 → 5.19 equivalent cores. Job 135266959 measures the
-installed CLI on Simulation B protein. The Kew LG+R4 pair in job
+cores was 4.13 → 5.19 equivalent cores. The Simulation B LG+R4 pair
+in job 135266959 reached the same one million evaluations, joint
+log-likelihood −1329212.6925066884 and RF 118 in 2424.18 → 2375.72
+seconds. SPR midpoint scoring fell from 150.89 to 100.12 seconds.
+CPU time was 3527.70 → 3527.96 seconds and peak RSS 4692.75 → 4892.81
+MiB. The Kew LG+R4 pair in job
 135266960 completed the same one million evaluations in 1787.50 →
 1704.41 seconds and reduced SPR scoring time from 311.93 to 220.95
 seconds. Process CPU was 2339.10 → 2352.63 seconds and peak RSS was
@@ -110,6 +114,7 @@ times are means of two repeats. RSS is the maximum per arm.
 | 135267097 | Kew LG+R4 | 137.76 → 111.16 | 539.09 → 543.63 | 1185.75 → 1185.81 |
 
 The installed build passed 78 native CTests. Job 135267497 measures
-the Kew CLI path, and job 135267498 runs the native standing suite.
+the Kew CLI path. The native standing suite in job 135267498 verified
+all 560 scientific rows and all 336 paired fits, diagnostics and traces.
 
 [Standing five-method comparison](../five_method_comparison.md)
