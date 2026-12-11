@@ -1,3 +1,15 @@
+## December 11 — Batched FreeRate topology scoring with fixed branches
+
+The existing large-tree batch scorer also supports four FreeRate categories
+when the substitution parameters and branch lengths are fixed. The same
+40,000 evaluations returned identical trees, scores, RF and ordered traces
+on the two 10,000-tip Simulation B inputs. Shirokane wall time fell from
+554.74 to 45.78 seconds for GTR+R4 and from 1498.09 to 292.82 seconds for
+LG+R4 under competing load. Peak RSS rose by 426 and 976 MiB, respectively.
+The installed executable passed 78 native tests and 560 standing rows,
+and the macOS build passed 111 reference tests and 560 standing rows.
+[Fixed-work comparisons and scope](validation/fixed-freerate-topology-batches-20261211.md)
+
 ## December 11 — Concurrent AArch64 LG+R4 fit trials on 16 cores
 
 Eligible banded initial fits use two separate gradient trials. With 16

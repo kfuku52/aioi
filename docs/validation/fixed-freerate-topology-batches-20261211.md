@@ -1,0 +1,37 @@
+# Batched topology scoring with fixed FreeRate parameters and branches
+
+Large tree searches with branch optimization disabled can use the existing
+four-category batched topology scorer when the FreeRate parameters are
+already fixed. The scorer uses the original candidate order and existing
+checks of promising placements. The existing binary-tree, full-pattern,
+memory and reconciliation requirements still govern eligibility. The
+change enables batched scoring for the fixed-parameter mode.
+
+## Shirokane fixed-work CLI comparison
+
+Both arms pinned the same eight physical cores and used the same starting
+tree, FreeRate model and fixed branches. Each returned a verified endpoint
+at 40,000 evaluations. The X1 channel was inactive. Both Simulation B
+trees retained RF 118 to the simulated reference. The Kew results had
+paired RF zero. The trees, traces, full likelihood components and fixed
+state matched within each pair.
+
+| Job | 10,000-tip input | Wall s | Process CPU s | Peak RSS MiB |
+| ---: | --- | ---: | ---: | ---: |
+| 135267730 | Simulation B GTR+R4, 768 nt, installed change | 554.74 → 45.78 | 561.06 → 78.09 | 2181.00 → 2606.69 |
+| 135267363 | Simulation B LG+R4, 256 aa, prototype | 483.08 → 97.89 | 492.07 → 133.28 | 3558.38 → 4534.62 |
+| 135267731 | Simulation B LG+R4, 256 aa, installed change | 1498.09 → 292.82 | 508.20 → 130.91 | 3558.19 → 4534.56 |
+| 135267364 | Kew 4.0 locus 4471 LG+R4, 472 aa, prototype | 657.47 → 179.82 | 656.28 → 179.18 | 6169.94 → 6906.56 |
+
+Competing activity on the pinned cores was approximately 5.2 core
+equivalents in both arms of 135267731 and below 0.2 in the other pairs.
+The table covers fixed branches and parameters at matched work. The
+4,096-tip, 128-nt NNI-only comparison is job 135267389. The installed
+Kew SPR repeat is job 135269010.
+
+The installed GNU AArch64 executable passed 78 native CTests and all 560
+standing rows in job 135267732. The integrated macOS executable passed
+111 Release/reference CTests and all 560 standing rows. Independent
+audits matched 336 paired fitted states, diagnostics and search traces
+on each platform.
+[Standing five-method comparison](../five_method_comparison.md)

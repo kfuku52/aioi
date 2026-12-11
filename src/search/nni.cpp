@@ -1161,7 +1161,9 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         const bool small_spr=taxa>=250 && taxa<500 && (substitution.states==4 || small_lg_spr) &&
             options.spr_adaptive_fitting && options.spr_scoring_workers>=4 &&
             !options.mad_rooting && !model.local_msc && !MemoryBudget::current();
-        const bool full_pattern_r4_spr=fit_free_rate && (substitution.states==4||substitution.states==20) &&
+        const bool fixed_r4_batch=!options.optimize_branches && taxa>=4096 && seq.uses_free_rate();
+        const bool full_pattern_r4_spr=(fit_free_rate || fixed_r4_batch) &&
+            (substitution.states==4||substitution.states==20) &&
             substitution.rates.size()==4 && (small_spr || (taxa>=500 && taxa<=10'000)) &&
             seq.site_block_patterns()==seq.pattern_count() &&
             std::all_of(current.nodes.begin(),current.nodes.end(),[](const auto& node){return node.leaf()||node.children.size()==2;});

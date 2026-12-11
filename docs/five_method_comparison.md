@@ -1,3 +1,25 @@
+## December 11 — Batched FreeRate topology scoring with fixed branches
+
+The integrated macOS build completed all 560 registered one-worker JC jobs
+at a common 60-second wall ceiling. Missing, unavailable, failed, partial
+and timed-out counts were zero. The 336 fresh aioi runs from December 11
+at 16:10:03–16:12:15 JST reproduced the preceding fitted states, diagnostics
+and ordered search traces. The 224 exact-key GeneRax measurements were made
+on October 13 at 17:18:28–17:19:23 JST. The installed AArch64 build also
+completed all 560 jobs on pca17 in 135267732, with 336 fresh aioi runs
+from 15:50:17 to 16:02:33 JST on December 11 and verified GeneRax reuse
+from the preceding arm at 15:35:48–15:49:50 JST.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 0.2492 | 7.13 |
+| aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 0.2329 | 7.34 |
+| aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 0.5805 | 9.29 |
+
+[Large fixed-parameter FreeRate runs](validation/fixed-freerate-topology-batches-20261211.md)
+
 ## December 11 — Concurrent AArch64 LG+R4 fit trials on 16 cores
 
 The integrated macOS executable completed the registered one-worker JC
