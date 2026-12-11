@@ -27,6 +27,7 @@
 #include <limits>
 #include <numeric>
 #include <sstream>
+#include <span>
 
 namespace aioi {
 namespace {
@@ -542,7 +543,7 @@ std::string ParameterEstimator::diagnostics_impl(const Tree& tree,unsigned reque
     std::vector<DiagnosticPoint> changed_points;
     std::array<DiagnosticPoint,8> fitted_points{};
     std::unique_ptr<ReconciliationBackend> eta_clone;
-    if(split_cli_eta && workers==4 && estimate_eta_ && model_.eta==0 && report_.reconciliation=="DTLX" &&
+    if(split_cli_eta && workers==4 && estimate_eta_ && report_.reconciliation=="DTLX" &&
        report_.alignment.masks.size()==10'000 && report_.species_tree.nodes.size()==1999 &&
        report_.model.asrv=="free-rate" && report_.model.categories==4 && !report_.model.invariant &&
        (report_.model.base=="GTR" || report_.model.base=="LG") &&
@@ -561,7 +562,10 @@ std::string ParameterEstimator::diagnostics_impl(const Tree& tree,unsigned reque
             errno=saved_errno;
         }
     }
-    const bool split_eta=eta_clone!=nullptr;
+    const bool split_zero_eta=eta_clone && model_.eta==0;
+    std::vector<DiagnosticPoint> eta_points;
+    if(eta_clone && model_.eta>0)
+        for(double eta:points_for(3,model_.eta)) eta_points.push_back({3,eta,rates_});
     if(workers>1 && dtl_) {
         for(unsigned axis=0;axis<3;++axis) {
             if(axis==1 && !reconciliation_has_transfer(report_.reconciliation)) continue;
@@ -598,25 +602,33 @@ std::string ParameterEstimator::diagnostics_impl(const Tree& tree,unsigned reque
                 if(session) metrics[index]=worker.worker_metrics();
             });
         };
-        if(split_eta) {
+        const auto score_fitted=[&](const ReconciliationBackend& generation,std::span<DiagnosticPoint> points) {
+            for(auto& point:points) {
+                try {
+                    point.score=generation.evaluate(tree,point.value).log_likelihood;
+                } catch(const Error& error) {
+                    if(error.code()!=ExitCode::input) point.error=std::current_exception();
+                } catch(...) { point.error=std::current_exception(); }
+                if(point.error) return false;
+            }
+            return true;
+        };
+        if(split_zero_eta) {
             constexpr std::array<double,8> eta_values{0,0,0,0,.05,.2,.5,1};
-            const auto score_fitted=[&](const ReconciliationBackend& generation,std::size_t begin,std::size_t end) {
-                for(std::size_t index=begin;index<end;++index) {
-                    auto& point=fitted_points[index];
-                    point.value=eta_values[index];
-                    try {
-                        point.score=generation.evaluate(tree,point.value).log_likelihood;
-                    } catch(const Error& error) {
-                        if(error.code()!=ExitCode::input) point.error=std::current_exception();
-                    } catch(...) { point.error=std::current_exception(); }
-                    if(point.error) return false;
-                }
-                return true;
-            };
+            for(std::size_t i=0;i<fitted_points.size();++i) fitted_points[i].value=eta_values[i];
+            const std::span points(fitted_points);
             spawn(0,score_changed);
             spawn(1,score_changed);
-            spawn(2,[&]{score_fitted(*eta_clone,4,6);});
-            if(score_fitted(*dtl_.get(),0,4)) score_fitted(*dtl_.get(),6,8);
+            spawn(2,[&,points]{score_fitted(*eta_clone,points.subspan(4,2));});
+            if(score_fitted(*dtl_.get(),points.first(4))) score_fitted(*dtl_.get(),points.last(2));
+            pool.clear();
+            eta_clone.reset();
+        } else if(!eta_points.empty()) {
+            // The positive-eta slice has its own backend and can run while
+            // the remaining lanes construct and score changed-rate backends.
+            for(unsigned w=1;w+1<workers;++w) spawn(w-1,score_changed);
+            spawn(workers-2,[&]{score_fitted(*eta_clone,eta_points);});
+            score_changed();
             pool.clear();
             eta_clone.reset();
         } else {
@@ -646,8 +658,8 @@ std::string ParameterEstimator::diagnostics_impl(const Tree& tree,unsigned reque
                 if(std::isfinite(point.score)) out<<point.score;else out<<"null";
                 out<<"}";continue;
             }
-            if(split_eta) {
-                const auto& point=fitted_points.at(next_fitted++);
+            if(split_zero_eta || (axis==3 && !eta_points.empty())) {
+                const auto& point=split_zero_eta ? fitted_points.at(next_fitted++) : eta_points.at(next_fitted++);
                 if(point.error) std::rethrow_exception(point.error);
                 if(axis==3 && point.value!=x) throw std::logic_error("Fitted diagnostic point ordering changed");
                 if(std::isfinite(point.score)) out<<point.score;else out<<"null";

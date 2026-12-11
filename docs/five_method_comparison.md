@@ -1,3 +1,23 @@
+## December 11 — Overlap the positive DTLX eta slice
+
+Native Shirokane job 135268729 completed all 560 registered one-worker
+JC runs with a 60-second common wall ceiling. Missing, unavailable,
+failed, partial and timed-out counts were zero. On pca18, all 336
+fresh aioi fits from 16:27:27 to 16:39:47 JST on December 11 reproduced
+the reference fitted states, diagnostics and traces. The 224 reused
+GeneRax results were measured under the verified exact keys in the
+preceding arm at 16:12:55–16:27:00 JST.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.4302 | 11.92 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0939 | 0.4474 | 12.43 |
+| aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 0.7686 | 10.10 |
+| aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 1.0804 | 10.08 |
+| aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 4.5266 | 11.25 |
+
+[Matched positive-eta diagnostics](validation/positive-dtlx-parallel-rate-diagnostics-20261211.md#overlap-the-positive-fitted-eta-slice)
+
 ## December 11 — Concurrent AArch64 LG+R4 fit trials on eight cores
 
 The integrated macOS executable completed all 560 registered one-worker

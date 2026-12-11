@@ -52,3 +52,29 @@ standing comparison independently verified 560 commands and inventories,
 336 search contracts and 1,120 RF values. All 336 paired fitted results and
 search traces matched the preceding standing run.
 [Standing regression](../five_method_comparison.md)
+
+## Overlap the positive fitted-eta slice
+
+At a positive estimated eta, the eligible conditional eta slice uses a
+private backend while three other lanes score the changed DTL rates.
+The path applies to 10,000-copy constant undated GTR+R4 or LG+R4 DTLX
+with 1,999 species-tree nodes, four available diagnostic workers, the
+default memory policy and default rounding. Parameter trial order and
+the first reported diagnostic error follow the existing report order.
+
+The Shirokane CLI comparisons use automatic eta, eight pinned cores
+and a 120-evaluation limit. Both arms return a verified endpoint with
+eta 0.05 and identical model, likelihood, tree, trace and RF. All 24
+reported diagnostic values and feasibility markers match. These short
+runs exercise the positive diagnostic branch at a controlled endpoint.
+
+| Job | Input | Diagnostic wall s | Total wall s | CPU s | Peak RSS MiB | RF to truth |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 135270302 | X1 B GTR+R4, 1,536 nt | 117.53 → 80.41 | 203.05 → 165.75 | 387.68 → 390.38 | 8810.19 → 8808.00 | 128 |
+| 135270304 | X1 A LG+R4, 768 aa | 118.16 → 79.60 | 365.88 → 320.52 | 662.86 → 658.16 | 6458.81 → 6458.75 | 122 |
+
+The LG pair ran candidate-first. Frozen-tree checks 135267568 and
+135267569 agreed at all 25 diagnostics with eta 0.57. Native automatic
+eta checks 135268725, 135268727 and 135269252 returned eta zero and
+reproduced the corresponding diagnostics. The native executable
+passed 78 CTests and all 560 standing runs.

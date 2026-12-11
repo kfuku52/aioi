@@ -1,3 +1,13 @@
+## December 11 — Overlap the positive DTLX eta slice
+
+Eligible large automatic-eta DTLX reports can score the eta slice while
+the other workers score changed DTL rates. In 120-evaluation native
+checks, all 24 diagnostics matched at eta 0.05, and the diagnostic stage
+took 117.53 → 80.41 seconds on GTR+R4 and 118.16 → 79.60 on LG+R4. Final
+trees, scores, traces and RF matched. Native testing passed 78 CTests
+and reproduced all 560 scientific rows of the standing comparison.
+[Positive and boundary checks](validation/positive-dtlx-parallel-rate-diagnostics-20261211.md#overlap-the-positive-fitted-eta-slice)
+
 ## December 11 — Concurrent AArch64 LG+R4 fit trials on eight cores
 
 The eligible two-band initial fit now admits two independent trials on
