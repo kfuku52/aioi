@@ -745,6 +745,29 @@ struct UndatedDtl::Impl {
             TimingScope phase(TimingPhase::reference_recipient_explicit);
             for(std::size_t i=0;i<n;++i) {context->for_recipients(i,[&](auto j) {means[i]+=values[j];});if(!recipients[i].empty()) means[i]/=static_cast<double>(recipients[i].size());}return;
         }
+#if AIOI_ARM_OUTSIDE_SOURCE
+        static const std::string_view single_mode=[] {
+            const auto* value=std::getenv("AIOI_TEST_ARM_SINGLE_RECIPIENTS");
+            return value?std::string_view(value):std::string_view{};
+        }();
+        std::vector<double> audit;
+        detail::PairedRecipientStatistics audit_statistics;
+        if(n>=1023 && n<=8191 && single_mode!="off" && reference_ready &&
+           optimized_recipients==OptimizedRecipients::positive_exceptions && !MemoryBudget::current()) {
+            if(!paired_recipients)
+                paired_recipients=std::make_unique<detail::PairedRecipients>(context->forks,context->recipient_count,species.root);
+            detail::PairedRecipientStatistics certified;
+            if(paired_recipients->try_certified_single_projection(values,means,certified)) {
+                if(single_mode!="audit") {
+                    timing_count(TimingCounter::dtl_recipient_positive_calls,certified.positive_calls);
+                    timing_count(TimingCounter::dtl_recipient_positive_rows,certified.positive_rows);
+                    return;
+                }
+                audit=means;
+                audit_statistics=certified;
+            }
+        }
+#endif
         means.resize(n);
         subtree.assign(values.begin(),values.end());ancestors.resize(n);ancestors[species.root]=0;
         for(const auto& fork:context->forks) {subtree[fork.id]+=subtree[fork.left];subtree[fork.id]+=subtree[fork.right];}
@@ -780,6 +803,12 @@ struct UndatedDtl::Impl {
         }
         timing_count(TimingCounter::dtl_recipient_explicit_rows,explicit_rows);
         timing_count(TimingCounter::dtl_recipient_explicit_terms,explicit_terms);
+#if AIOI_ARM_OUTSIDE_SOURCE
+        if(!audit.empty() && (std::memcmp(audit.data(),means.data(),n*sizeof(double)) ||
+           audit_statistics.positive_calls!=static_cast<std::size_t>(!exception_rows.empty()) ||
+           audit_statistics.positive_rows!=exception_rows.size()))
+            throw Error(ExitCode::numerical,"Certified single recipient projection differs from binary128");
+#endif
     }
     std::vector<double> recipient_means(const std::vector<double>& values) const {std::vector<double> means;recipient_means(values,means);return means;}
     void recipient_pair_means(const std::vector<double>& u,const std::vector<double>& v,std::vector<double>& um,std::vector<double>& vm) const {

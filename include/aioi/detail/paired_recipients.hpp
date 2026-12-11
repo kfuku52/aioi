@@ -13,11 +13,13 @@ public:
     PairedRecipients(const std::vector<RecipientFork>&,const std::vector<std::size_t>&,NodeId);
     PairedRecipientStatistics means(const std::vector<double>&,const std::vector<double>&,
                                     std::vector<double>&,std::vector<double>&) const;
+    bool try_certified_single_projection(const std::vector<double>&,std::vector<double>&,PairedRecipientStatistics&) const;
     std::size_t working_memory_bytes() const;
 private:
     using Pair=std::array<long double,2>;
-    bool certified_means(const std::vector<double>&,const std::vector<double>&,std::vector<double>&,
-                         std::vector<double>&,PairedRecipientStatistics&) const;
+    template<std::size_t Lanes>
+    bool certified_means(const std::array<const std::vector<double>*,Lanes>&,
+                         const std::array<std::vector<double>*,Lanes>&,PairedRecipientStatistics&) const;
     const std::vector<RecipientFork>& forks_;
     const std::vector<std::size_t>& counts_;
     NodeId root_;

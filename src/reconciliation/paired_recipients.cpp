@@ -40,7 +40,6 @@ PairedRecipients::PairedRecipients(const std::vector<RecipientFork>& forks,const
 #if AIOI_ARM_PAIRED_CERTIFICATE
 namespace {
 using DoubleDouble=std::array<double,2>;
-using DoubleDoublePair=std::array<DoubleDouble,2>;
 constexpr double minimum_magnitude=0x1p-500;
 constexpr double maximum_input=0x1p500;
 DoubleDouble normalized(double high,double correction) {
@@ -76,18 +75,21 @@ bool normal_fp() {
     return (control&special)==0;
 }
 }
-bool PairedRecipients::certified_means(const std::vector<double>& u,const std::vector<double>& v,
-        std::vector<double>& um,std::vector<double>& vm,PairedRecipientStatistics& statistics) const {
-    static_assert(sizeof(DoubleDoublePair)==sizeof(Pair));
+template<std::size_t Lanes>
+bool PairedRecipients::certified_means(const std::array<const std::vector<double>*,Lanes>& inputs,
+        const std::array<std::vector<double>*,Lanes>& outputs,PairedRecipientStatistics& statistics) const {
+    using Row=std::array<DoubleDouble,Lanes>;
+    static_assert(sizeof(Row)<=sizeof(Pair));
     const auto n=counts_.size();
-    subtree_.resize(n);ancestors_.resize(n);um.resize(n);vm.resize(n);
+    subtree_.resize(n);ancestors_.resize(n);
+    for(auto* output:outputs) output->resize(n);
     // Reuse the byte storage of the two binary128 scratch rows. The legacy
     // pass initializes every row it reads if this certificate is inconclusive.
-    const auto save=[](std::vector<Pair>& rows,NodeId id,const DoubleDoublePair& value) {
+    const auto save=[](std::vector<Pair>& rows,NodeId id,const Row& value) {
         std::memcpy(rows.data()+id,&value,sizeof(value));
     };
     const auto load=[](const std::vector<Pair>& rows,NodeId id) {
-        DoubleDoublePair value;
+        Row value;
         std::memcpy(&value,rows.data()+id,sizeof(value));
         return value;
     };
@@ -95,16 +97,21 @@ bool PairedRecipients::certified_means(const std::vector<double>& u,const std::v
         return x==0. ? !std::signbit(x) : x>=minimum_magnitude && x<=maximum_input;
     };
     for(std::size_t i=0;i<n;++i) {
-        if(!valid(u[i]) || !valid(v[i])) return false;
-        save(subtree_,i,DoubleDoublePair{{{u[i],0.},{v[i],0.}}});
+        Row row{};
+        for(std::size_t lane=0;lane<Lanes;++lane) {
+            const auto value=(*inputs[lane])[i];
+            if(!valid(value)) return false;
+            row[lane]={value,0.};
+        }
+        save(subtree_,i,row);
     }
     for(const auto& f:forks_) {
         auto sum=load(subtree_,f.id);
         const auto left=load(subtree_,f.left),right=load(subtree_,f.right);
-        for(unsigned lane=0;lane<2;++lane) sum[lane]=add(add(sum[lane],left[lane]),right[lane]);
+        for(std::size_t lane=0;lane<Lanes;++lane) sum[lane]=add(add(sum[lane],left[lane]),right[lane]);
         save(subtree_,f.id,sum);
     }
-    um[root_]=vm[root_]=0.;
+    for(auto* output:outputs) (*output)[root_]=0.;
     save(ancestors_,root_,{});
     const auto total=load(subtree_,root_);
     const auto size=static_cast<double>(n);
@@ -114,7 +121,7 @@ bool PairedRecipients::certified_means(const std::vector<double>& u,const std::v
     // binary128 error proportional to the full mass, even for a small row.
     const double relative=0x1p-88*(16.*size+64.);
     const double subtracted_error=0x1p-107*(16.*size+64.);
-    std::array<std::size_t,2> exceptional{};
+    std::array<std::size_t,Lanes> exceptional{};
     for(auto it=forks_.rbegin();it!=forks_.rend();++it) {
         const auto incoming=load(ancestors_,it->id);
         const std::array child{it->left,it->right};
@@ -122,9 +129,9 @@ bool PairedRecipients::certified_means(const std::vector<double>& u,const std::v
         for(unsigned side=0;side<2;++side) {
             const auto id=child[side];
             const double divisor=static_cast<double>(counts_[id]);
-            DoubleDoublePair sums{};
-            for(unsigned lane=0;lane<2;++lane) {
-                auto& output=lane?vm[id]:um[id];
+            Row sums{};
+            for(std::size_t lane=0;lane<Lanes;++lane) {
+                auto& output=(*outputs[lane])[id];
                 sums[lane]=add(incoming[lane],other[side][lane]);
                 if(total[lane][0]==0.) {output=0.;continue;}
                 const auto entire=total[lane][0];
@@ -144,11 +151,26 @@ bool PairedRecipients::certified_means(const std::vector<double>& u,const std::v
             if(internal_[id]) save(ancestors_,id,sums);
         }
     }
-    statistics.positive_calls=static_cast<std::size_t>(exceptional[0]!=0)+static_cast<std::size_t>(exceptional[1]!=0);
-    statistics.positive_rows=exceptional[0]+exceptional[1];
+    for(const auto count:exceptional) {
+        statistics.positive_calls+=count!=0;
+        statistics.positive_rows+=count;
+    }
     return true;
 }
 #endif
+bool PairedRecipients::try_certified_single_projection(const std::vector<double>& input,std::vector<double>& output,
+                                          PairedRecipientStatistics& statistics) const {
+#if AIOI_ARM_PAIRED_CERTIFICATE
+    if(input.size()!=counts_.size() || &input==&output || !normal_fp()) return false;
+    timing_count(TimingCounter::arm_recipient_single_checks);
+    if(!certified_means<1>({&input},{&output},statistics)) return false;
+    timing_count(TimingCounter::arm_recipient_single_certified);
+    return true;
+#else
+    (void)input;(void)output;(void)statistics;
+    return false;
+#endif
+}
 PairedRecipientStatistics PairedRecipients::means(const std::vector<double>& u,const std::vector<double>& v,std::vector<double>& um,std::vector<double>& vm) const {
     const auto n=counts_.size();
     if(u.size()!=n||v.size()!=n||&um==&vm||&u==&um||&u==&vm||&v==&um||&v==&vm) throw Error(ExitCode::numerical,"Paired recipient input/output shape or alias mismatch");
@@ -161,7 +183,7 @@ PairedRecipientStatistics PairedRecipients::means(const std::vector<double>& u,c
     std::vector<double> audit_u,audit_v;
     if(n>=1023 && n<=8191 && mode!="off" && !MemoryBudget::current() && normal_fp()) {
         timing_count(TimingCounter::arm_recipient_pair_checks);
-        if(certified_means(u,v,um,vm,candidate)) {
+        if(certified_means<2>({&u,&v},{&um,&vm},candidate)) {
             timing_count(TimingCounter::arm_recipient_pair_certified);
             if(mode!="audit") return candidate;
             audit_u=um;audit_v=vm;

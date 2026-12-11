@@ -190,6 +190,42 @@ per-worker warmup and still matched all 19,996 binary64 scores
 GTR wall was 390.27 → 400.65 seconds with about five competing
 cores in both variants. Process CPU increased in both replays.
 
+### Certified single-operand recipient projections
+
+The AArch64 scorer can certify one recipient projection with the
+same error bounds used for the existing paired computation. When
+the rounded result cannot be certified, the usual binary128
+aggregation computes the entire projection. This covers a common
+case where the other operand's projection is already cached.
+
+The two 10,000-tip Shirokane comparisons used eight pinned cores,
+fixed rates and branches, and a 1,200-evaluation ceiling. The
+ordered traces, likelihoods, rooted trees with lengths, diagnostics
+and RF matched. The fit archives and all members passed independent
+digest verification.
+
+| Job | Model | Recipient aggregation seconds | Whole wall s | Process CPU s | Peak RSS MiB | RF to truth |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| 135276839 | GTR+R4 | 22.54 → 12.12 | 108.47 → 102.65 | 142.62 → 136.32 | 2431.06 → 2432.50 | 126 |
+| 135276840 | LG+R4 | 26.28 → 13.28 | 126.36 → 111.56 | 158.50 → 142.50 | 5285.38 → 5285.69 | 120 |
+
+Measured competing activity was 0.36 → 0.83 and 0.94 → 1.31
+core equivalents, respectively. The timing phases report the
+exclusive time accumulated in the scorer. The separate GTR+R4
+audit 135276841 compared every certified single projection
+against the original binary128 result during a 120-evaluation
+replay. Its final fitted state, trace and RF also matched.
+
+The installed AArch64 build passed 78 CTests (135277452).
+Its GTR+R4 replay (135277453) made 44,190 single-projection
+checks and certified 43,962. At the same 1,200 evaluations and
+exact scientific endpoint, recipient aggregation took
+22.39 → 12.01 seconds and whole wall fell from 106.08 to
+96.76 seconds. Process CPU fell from 134.93 to 125.27 seconds.
+Peak RSS increased from 2433.12 to 2433.62 MiB. Competing
+activity was 1.84 → 1.92 equivalent cores. The integrated Mac
+build passed 111 CTests and verified all 560 standing results.
+
 ### Bounds on compact species-count storage
 
 Native job 134468666 sampled 94 live-cache states in the registered 40-evaluation Simulation A prefix. At the largest observed sample, 3,327 handles referred to 3,308 distinct count rows with 12.62 MiB of payload. A bound covering the cache and its transient owners put complete removal at 13.01 MiB and byte-wide packing at 9.76 MiB before metadata. The largest species multiplicity was 16. All sampled base and outer-rotation counts matched their corresponding mixed parent; the inner rotations had their own counts. Scores, scientific output and same-source work remained exact in the observer. The measured savings bound fell below the 16 MiB screen, so the count changes are held. [Machine-readable evidence](dtlx-cross-parent-means-20261205.json.gz)
