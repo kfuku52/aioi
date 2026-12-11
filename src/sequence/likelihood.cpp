@@ -4159,6 +4159,7 @@ unsigned SequenceLikelihood::FixedModelFit::default_trial_width(bool initial_fit
        kernel.fit_threads_requested/workspace_->workers>=2) return 2;
     if(initial_fit && kernel.taxa.size()>=8192 && kernel.fit_threads_requested>=16) {
         if(beagle_bands_ && kernel.fit_threads_requested>=32) return 4;
+        if(beagle_bands_ && BeagleBands::supports_arm_two_bands(kernel,beagle_matrix_fit_)) return 2;
         if(model_.base=="GTR" || (model_.base=="LG" && kernel.shared_root)) return 2;
     }
     if(initial_fit && use_parallel_serial_classes()) return 4;

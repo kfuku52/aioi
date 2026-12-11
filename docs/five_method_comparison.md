@@ -1,3 +1,24 @@
+## December 11 — Concurrent AArch64 LG+R4 fit trials on 16 cores
+
+The integrated macOS executable completed the registered one-worker JC
+suite with the common 60-second wall ceiling. All 560 jobs succeeded,
+with zero missing, unavailable, failed, partial or timed-out results.
+All 336 fresh aioi runs at 16:06:00–16:08:10 JST on December 11 matched
+the preceding fitted states, diagnostic records and search traces. The
+224 GeneRax runs reused verified exact keys from October 13 at
+17:18:28–17:19:23 JST. The new parallel path was exercised separately
+on 16 pinned Shirokane cores with LG+R4.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 0.2423 | 7.11 |
+| aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 0.2263 | 7.35 |
+| aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 0.5655 | 9.19 |
+
+[Large LG+R4 model fits](validation/arm-protein-model-fit-bands-20261211.md#concurrent-initial-fit-trials-on-16-cores)
+
 ## December 11 — Parallel positive-eta DTLX rate diagnostics
 
 The integrated macOS Release executable submitted the registered 112 inputs

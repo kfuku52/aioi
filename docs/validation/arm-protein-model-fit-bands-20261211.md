@@ -38,3 +38,31 @@ paired Simulation B run and standing refresh are jobs 135267989
 and 135267990.
 
 [Standing five-method comparison](../five_method_comparison.md)
+
+## Concurrent initial fit trials on 16 cores
+
+For the same eligible AArch64 banded workspace, an initial fit with 16
+requested threads can evaluate two independent gradient perturbations at
+once. Each trial owns private mutable BEAGLE buffers. The optimizer still
+accepts scores in its original order. This change reuses the existing
+thread budget and trial workspace controls.
+
+Both quiet Shirokane comparisons used 16 pinned physical cores, the same
+350-evaluation ceiling, and fixed branch lengths. The fitted model, all
+likelihood components, tree and ordered trace matched. Simulation B had
+RF 120 to truth and Kew had paired RF zero. The fits returned verified
+endpoints at the evaluation ceiling.
+
+| Job | Input | Reported model-fit workers | Initial sequence fit s | Total wall s | Process CPU s | GNU peak RSS MiB |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| 135267910 | Simulation B, 256 aa | 2 → 4 | 409.57 → 241.09 | 444.84 → 276.20 | 875.41 → 887.67 | 3786.19 → 5906.31 |
+| 135267911 | Kew locus 4471, 472 aa | 2 → 4 | 679.37 → 479.51 | 693.16 → 493.14 | 1286.01 → 1284.01 | 6169.25 → 11482.31 |
+
+Gradient evaluation wall time fell from 347.53 to 178.46 seconds on
+Simulation B and from 401.34 to 203.33 on Kew. Line-search times stayed
+similar. These results measure the initial fit and capped CLI elapsed
+time. The measured memory cost includes the independent trial buffers.
+The Shirokane archive digests and output inventories were independently
+verified. The integrated macOS reference suite passed 111 CTests.
+Jobs 135268780 and 135268782 exercise the current native build on X1 A
+and refresh the one-worker standing suite, respectively.

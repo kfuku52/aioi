@@ -1,3 +1,13 @@
+## December 11 — Concurrent AArch64 LG+R4 fit trials on 16 cores
+
+Eligible banded initial fits use two separate gradient trials. With 16
+pinned Shirokane cores, 350 evaluations took 444.84 → 276.20 seconds on
+Simulation B and 693.16 → 493.14 on Kew. Likelihoods, parameters, tree,
+trace and RF matched. Peak RSS rose by 2.07 GiB and 5.19 GiB respectively.
+The integrated macOS Release/reference build passed all 111 CTests and
+reproduced the 560 verified standing scientific records.
+[Paired results and memory costs](validation/arm-protein-model-fit-bands-20261211.md#concurrent-initial-fit-trials-on-16-cores)
+
 ## December 11 — Parallel positive-eta DTLX rate diagnostics
 
 Eligible 10,000-copy DTLX final diagnostics use up to four workers for the
