@@ -37,6 +37,14 @@ measures the Kew CLI path. Job 135267807 completed all 560 standing
 rows. The 336 paired fitted states, diagnostics and ordered search
 traces matched exactly.
 
+Job 135267217 reached the same 1,000,000 evaluations on Kew with
+identical sequence likelihood, fitted parameters, tree and trace.
+The unrestricted SPR midpoint scorer took 463.66 → 301.97 seconds.
+Whole wall time was 2493.31 → 2405.19 seconds, process CPU was
+2399.69 → 1971.31 seconds and peak RSS was 7267.12 MiB in both
+arms. The competing load on pca20 was 4.05 → 4.44 core equivalents
+and the final result was evaluation-limited.
+
 [Standing five-method comparison](../five_method_comparison.md)
 
 ## Direct projections of observed tips
@@ -63,5 +71,15 @@ runs in opposite orders. Peak RSS is the maximum for each arm.
 The archive and output member digests were independently verified.
 The macOS build passed 111 CTests and the standing suite verified all
 560 execution keys and inventories. The installed AArch64 build
-passed all 78 native CTests in job 135269052. Jobs 135269054 and
-135269056 measure its CLI on Simulation B and Kew.
+passed all 78 native CTests in job 135269052. Native job 135269059
+verified all 560 standing rows, including the 336 matched fitted
+states, diagnostics and ordered search traces.
+
+The installed Kew CLI comparison, 135269056, reached the same
+1,000,000 evaluations with identical sequence likelihood, model,
+output tree and trace. On pca22, SPR midpoint scoring took
+115.04 → 103.26 seconds, whole wall 1033.74 → 1028.97 seconds and
+process CPU 2080.03 → 2085.46 seconds. Peak RSS was 7274.69 MiB
+in both arms and competing activity was 0.58 → 0.40 core equivalents.
+Initial model fitting took about 805 seconds in both arms. The
+endpoint was evaluation-limited. Job 135269054 replays Simulation B.

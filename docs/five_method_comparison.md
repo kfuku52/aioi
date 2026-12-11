@@ -45,6 +45,10 @@ timed-out rows. The integrated macOS executable measured all 336 aioi
 rows afresh on December 11 at 16:37:48–16:40:03 JST. The 224 GeneRax
 runs reused verified exact keys from October 13 at 17:18:28–17:19:23 JST.
 The compared fitted states, diagnostic records and search traces matched.
+Native job 135269580 also verified all 560 rows and 336 matched scientific
+records on pca17. The 336 new aioi runs were measured on December 11 at
+17:02:47–17:15:08 JST and the 224 GeneRax runs reused the exact keys from
+the preceding arm at 16:48:08–17:02:19 JST.
 
 | Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
@@ -65,6 +69,10 @@ December 11, 16:31:47–16:34:00 JST, matched the preceding fitted states,
 diagnostics and traces. The 224 GeneRax runs reused exact verified
 measurements from October 13 at 17:18:28–17:19:23 JST. The separate
 Shirokane checks exercised conditional root support on large trees.
+Native job 135269500 verified all 560 rows and 336 matched scientific
+records on pca06. The new aioi timings were measured on December 11 at
+17:02:53–17:15:09 JST and the 224 GeneRax measurements reused exact keys
+from the preceding arm at 16:48:20–17:02:26 JST.
 
 | Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
@@ -87,6 +95,20 @@ were measured on October 13 at 17:18:28–17:19:23 JST. GeneRax DL and DTL
 and aioi DL, DTL and DTLX each reused their full 112 inputs. The
 fixed-branch comparison below gives their method-level measurements.
 The AArch64 path was exercised in separate matched LG+R4 scoring checks.
+
+Native job 135269059 also completed all 560 runs, with zero missing,
+unavailable, partial, failed or timed-out rows. On pca17, the 336 fresh
+aioi fits from December 11 at 16:46:58–16:59:19 JST preserved the fitted
+states, diagnostics and ordered traces. The 224 GeneRax runs reused exact
+keys from the preceding arm at 16:31:59–16:46:31 JST.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.4952 | 11.93 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0939 | 0.5121 | 12.44 |
+| aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 0.7687 | 10.10 |
+| aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 1.0812 | 10.10 |
+| aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 4.5345 | 11.26 |
 
 [AArch64 ordered score checks](validation/arm-protein-spr-projection-20261211.md#direct-projections-of-observed-tips)
 

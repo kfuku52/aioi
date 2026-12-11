@@ -32,8 +32,10 @@ for LG. The same check compared the parameter diagnostics and fitted
 state fields. The streaming check logs are jobs 135269653 and 135269654.
 
 The local Release/reference build passed 111 CTests and all 560 standing
-rows. Jobs 135269499, 135269502 and 135269503 compare the current build
-on Shirokane AArch64 and x86-64.
+rows. Native job 135269500 independently verified all 560 standing rows
+and all 336 fitted states, diagnostics and ordered search traces. Job
+135269499 replays the large Shirokane AArch64 inputs. Jobs 135270572 and
+135270573 replay them on x86-64 using streamed report digests.
 [Standing five-method comparison](../five_method_comparison.md)
 
 ## Reuse recipient means inside the independent join batch
@@ -60,4 +62,6 @@ installed memory cap admit the same batch sizes on these inputs.
 
 Competing activity on the pinned cores was 2.29 → 1.95 equivalents in
 GTR+R4 and 0.93 → 1.73 in LG+R4. The LG pair ran candidate-first. Native
-jobs 135269578–135269580 evaluate the bounded product and standing panel.
+job 135269580 verified all 560 standing rows and all 336 fitted states,
+diagnostics and ordered search traces. Jobs 135269578 and 135269579
+replay the large inputs with the installed memory cap.

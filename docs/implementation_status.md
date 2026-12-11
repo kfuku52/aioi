@@ -26,7 +26,8 @@ On fixed-work Shirokane comparisons, parallel root diagnostics fell from
 218.31 to 144.67 seconds on X1 B GTR+R4 and from 196.87 to 153.66 on X1 A
 LG+R4. All root weights, result trees, likelihoods, RF and traces matched.
 The integrated macOS build passed all 111 CTests and reproduced 560
-verified standing runs.
+verified standing runs. Shirokane AArch64 job 135269580 also verified
+all 560 rows.
 [Paired root joins](validation/parallel-root-diagnostics-20261211.md#reuse-recipient-means-inside-the-independent-join-batch)
 
 ## December 11 — Parallel independent root diagnostics
@@ -37,7 +38,8 @@ Shirokane root diagnostics fell from 430.54 to 199.39 seconds on X1 B
 GTR+R4 and from 417.68 to 218.10 seconds on X1 A LG+R4. All root
 reports, final likelihoods, RF and fitted parameters matched. The peak
 RSS change was less than 0.1 MiB. macOS passed 111 reference tests
-and reproduced the 560 standing scientific records.
+and reproduced the 560 standing scientific records. Shirokane AArch64
+job 135269500 independently verified the same standing panel.
 [Root diagnostics measurements](validation/parallel-root-diagnostics-20261211.md)
 
 ## December 11 — Direct observed-tip projections in AArch64 LG SPR
@@ -46,8 +48,11 @@ Eligible unrestricted LG projections use the transition columns of single
 observed tip states. Two 300,000-placement replays matched every binary64
 score and audited projection. Mean elapsed time fell from 51.67 to 41.74
 seconds on Simulation B and from 48.66 to 41.80 seconds on Kew. CPU time
-fell in both pairs and peak memory changed by less than 0.1 MiB. macOS
-passed 111 reference tests and verified all 560 standing execution keys.
+fell in both pairs and peak memory changed by less than 0.1 MiB. At the
+same 1,000,000-evaluation Kew CLI endpoint, midpoint scoring was
+115.04 → 103.26 seconds and total elapsed was 1033.74 → 1028.97 seconds.
+macOS passed 111 reference tests. The installed AArch64 build passed
+78 CTests. Both platforms verified all 560 standing execution keys.
 [Paired scoring and arithmetic audit](validation/arm-protein-spr-projection-20261211.md#direct-projections-of-observed-tips)
 
 ## December 11 — Batched FreeRate topology scoring with fixed branches
