@@ -220,6 +220,8 @@ The 4,096-tip, fixed-branch NNI comparison reached the same ordinary stop
 and identical fitted state after 2,325,393 evaluations in both arms.
 Whole wall was 13456.16 → 1560.17 seconds on the same eight cores
 in different run windows, with peak RSS 330.00 → 396.88 MiB.
+A repeat with the installed scorer on eight other cores of the same node
+returned the same result in 1941.22 seconds at 397.81 MiB peak RSS.
 The installed executable passed 78 native tests and 560 standing rows,
 and the macOS build passed 111 reference tests and 560 standing rows.
 [Fixed-work comparisons and scope](validation/fixed-freerate-topology-batches-20261211.md)

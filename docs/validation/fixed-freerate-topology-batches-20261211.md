@@ -60,18 +60,24 @@ This includes RF 604 to simulation truth and RF zero between the
 two trees. The longer search from the shared starting point reached
 a higher likelihood with more splits differing from simulation truth.
 
-| Metric at ordinary stop | Prior scorer | Batched scorer |
-| --- | ---: | ---: |
-| Process wall s | 13456.16 | 1560.17 |
-| Process CPU s | 13460.25 | 2845.32 |
-| GNU peak RSS MiB | 330.00 | 396.88 |
-| Other busy core equivalents | 1.98 | 0.16 |
+| Metric at ordinary stop | Prior scorer (135269950) | Batched scorer (135267389) | Installed repeat (135278973) |
+| --- | ---: | ---: | ---: |
+| Process wall s | 13456.16 | 1560.17 | 1941.22 |
+| Process CPU s | 13460.25 | 2845.32 | 2198.75 |
+| GNU peak RSS MiB | 330.00 | 396.88 | 397.81 |
+| Other busy core equivalents | 1.98 | 0.16 | 2.35 |
 
 The earlier batched arm had a 3,500-second safety ceiling and the
 extended baseline had 16,000 seconds. Neither reached its safety
 ceiling. These are separate run windows, with less competing
 activity in the batched arm. Independent verification checked each
 archive and compared the complete fitted states and traces.
+
+The repeat used the installed GNU AArch64 build `135278578` with a
+16,000-second ceiling. It reproduced ordinary stop, evaluation and round
+counts, all likelihood components, the rooted tree with branch lengths,
+RF and the ordered trace. The repeat ran on pca18 with cores 56–63.
+The first two runs used cores 184–191 on the same node.
 
 The installed GNU AArch64 executable passed 78 native CTests and all 560
 standing rows in job 135267732. The integrated macOS executable passed
