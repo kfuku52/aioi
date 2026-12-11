@@ -1,3 +1,25 @@
+## December 11 — Site preparation and cut scoring in unrestricted SPR
+
+Mac measured all 336 aioi fits from 15:00:30 to 15:02:41 JST and
+reused 224 verified exact GeneRax keys measured October 13,
+17:18:28–17:19:23 JST. All 560 rows matched and all 336 paired aioi
+fits and ordered traces reproduced the preceding results. The
+registered one-worker JC suite used a 60-second wall ceiling and
+500,000 aioi evaluations. Failed, partial, timed-out and missing
+counts were zero.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 0.2436 | 7.10 |
+| aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 0.2284 | 7.32 |
+| aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 0.5666 | 9.08 |
+
+The installed AArch64 binary is refreshing this suite in Shirokane
+job 135266962.
+[Fixed-work sequence scoring](validation/unrestricted-spr-site-workers-20261211.md)
+
 ## December 11 — AArch64 standing reruns
 
 The installed GCC 13 Release builds for protein branch updates

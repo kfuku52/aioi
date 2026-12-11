@@ -465,6 +465,7 @@ struct SprSequenceLikelihood::Impl {
 template<unsigned States>
 struct SprSequenceLikelihood::Workspace final:Impl {
     const bool large_local, large_broad_protein, pooled_half, default_matrix_policy, lazy_site_storage;
+    const bool parallel_broad;
     bool identity_projection=false;
     const std::size_t block;
     struct Step {
@@ -479,7 +480,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         bool sibling_identity;
     };
     const std::size_t radius;
-    const std::size_t cuts_per_batch;
+    std::size_t cuts_per_batch;
     const Tree& tree;
     const Patterns& patterns;
     const Substitution& model;
@@ -526,6 +527,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                     std::ranges::equal(s.empirical_exchangeabilities,lg_exchangeabilities)),
         default_matrix_policy(pooled_half && !MemoryBudget::current() && default_projection_policy()),
         lazy_site_storage(default_matrix_policy && threads>=8 && p.taxa.size()==10'000 && p.masks.size()==472),
+        parallel_broad(!maximum_radius && p.taxa.size()>=4096 && threads>1 && !MemoryBudget::current()),
         block(States==4 ? ((large_local || (!maximum_radius && p.taxa.size()>=4096)) ? 16 : 64)
                         : (large_local || large_broad_protein ? 8 : 16)),
         radius(maximum_radius),
@@ -546,7 +548,6 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             for(auto child:t.nodes[*it].children) depth[child]=depth[*it]+1;
             maximum_depth=std::max(maximum_depth,depth[*it]);
         }
-        workers.reserve(requested_workers);
         for(std::size_t i=0;i<order.size();++i) {
             const auto id=order[i];
             const auto& node=t.nodes[id];
@@ -561,6 +562,17 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             if(pooled_half) original_full[id]=transition_matrix<States>(s,length);
             else edge[id]=edge_matrices<States>(s,length);
         }
+        if(parallel_broad) {
+            // Each cut worker holds an outside pass and two changed inside
+            // paths. Size the team from these rows before reserving workers.
+            const auto scratch=(internal_nodes+2*(maximum_depth+1))*block*sizeof(Site<States>)
+                +2*t.nodes.size()*sizeof(Site<States>*);
+            constexpr std::size_t scratch_budget=4ull*1024*1024*1024;
+            const auto width=std::min<std::size_t>({threads,64,scratch_budget/scratch});
+            requested_workers=std::max(requested_workers,static_cast<unsigned>(width));
+            cuts_per_batch=std::max<std::size_t>(cuts_per_batch,requested_workers);
+        }
+        workers.reserve(requested_workers);
         if(radius) source_outside.allocate(internal_nodes*block,lazy_site_storage);
     }
 
@@ -841,7 +853,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         while(workers.size()<count)
             workers.emplace_back(tree.nodes.size(),scratch_rows,maximum_depth,block,full.data(),half.data());
         std::optional<SiteBlockWorkers> wide_team;
-        if(count>8) {
+        if(count>8 || (parallel_broad && count>1)) {
             wide_team.emplace();
             wide_team->start(count);
         }
@@ -849,14 +861,14 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             if(CpuBudget::expired()) return false;
             const auto width=std::min(block,patterns.masks.size()-begin);
             const auto prep_workers=count>8?std::max<std::size_t>(1,std::min(count,width/2)):count;
-            if(large_local && prep_workers>1 && width>=2*prep_workers) {
+            if((large_local || parallel_broad) && prep_workers>1 && width>=2*prep_workers) {
                 // Each worker fills its site range in both passes. Graft
                 // scoring starts after the preparation workers have joined.
                 auto prepare=[&](std::size_t worker) {
                     const auto first=worker*width/prep_workers;
                     const auto last=(worker+1)*width/prep_workers;
                     prepare_inside(begin,first,last);
-                    prepare_original_outside(first,last);
+                    if(radius) prepare_original_outside(first,last);
                 };
                 if(wide_team) wide_team->dispatch(prep_workers,prepare);
                 else {

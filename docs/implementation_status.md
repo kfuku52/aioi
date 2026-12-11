@@ -1,3 +1,16 @@
+## December 11 — Site preparation and cut scoring in unrestricted SPR
+
+With the default memory policy, unrestricted SPR on trees with at
+least 4,096 tips can use wider cut scoring teams and prepare independent
+site ranges concurrently. On Mac, two million GTR+R4 evaluations
+on 10,000-copy Simulation B preserved the tree, fit, trace and RF 118
+while mean wall time fell from 118.51 to 111.56 seconds. The SPR
+scoring phase fell from 22.58 to 16.54 seconds. Shirokane isolated
+GTR+R4 and LG+R4 tests matched all 200,000 scores in each comparison.
+Mac passed 111 reference CTests and all 560 standing rows, and the
+installed GNU build passed 78 native CTests.
+[Benchmarks and scope](validation/unrestricted-spr-site-workers-20261211.md)
+
 ## December 11 — Parallel GTR+R4 branch updates on AArch64
 
 On eight Shirokane cores, the installed GCC 13 AArch64 build

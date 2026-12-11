@@ -1,0 +1,75 @@
+# Parallel site preparation and cut scoring in unrestricted SPR
+
+With at least 4,096 tips and the default memory policy, unrestricted
+SPR can use more than four workers to score independent prune cuts.
+The worker limit uses the size of the outside rows, changed paths and
+node pointers. Additional workers are admitted within a 4 GiB scratch
+allowance, up to the requested thread count and 64 workers. The same
+team prepares independent site ranges when a block is large enough.
+The scoring order within each candidate remains the original site
+order. An explicit memory plan uses the existing worker limits.
+
+## Isolated placement scores on Shirokane
+
+Simulation B has 10,000 copies, with 768 nucleotide or 256 amino-acid
+columns. Each assay used the same tree, FreeRate model and ordered
+sequence of 200,000 unrestricted SPR placements. Results matched all
+raw double-precision scores. Wall times are means of two repeats
+and RSS is the maximum of the two. The last column compares two
+allocation widths. The placement ceiling admitted ten workers on
+the 16-core allocation.
+
+| Job | Model | Default, 4 workers s / MiB | 8 workers s / MiB | 10 workers s / MiB |
+| ---: | --- | ---: | ---: | ---: |
+| 135265349 | GTR+R4 | 12.27 / 361.31 | 8.49 / 449.44 | 6.07 / 492.31 |
+| 135265350 | LG+R4 | 55.38 / 943.81 | 47.17 / 1144.44 | 31.65 / 1244.69 |
+
+The preparation-only and width-only assays on the same cores took
+10.15 and 12.20 seconds for GTR+R4, and 48.40 and 46.94 seconds
+for LG+R4. Scoring workers allocate their scratch as the active
+batch grows. These measurements isolate sequence scoring, and the
+different allocations show placement throughput at the same work.
+
+## Isolated placement scores on Mac
+
+The Apple M2 Max with eight performance and four efficiency cores
+ran the same scoring comparison on three 10,000-tip cases. The
+simulated alignments have 768 nucleotide or 256 amino-acid columns.
+The empirical Kew 4.0 locus 4471 alignment has 472 amino-acid columns.
+Each case reproduced all scores for every worker setting. Wall times
+are means of two runs for four and eight workers, with one run for
+12 workers. RSS is the maximum for each setting.
+
+| Input | Placements | 4 workers s / MiB | 8 workers s / MiB | 12 workers s / MiB |
+| --- | ---: | ---: | ---: | ---: |
+| Simulated GTR+R4 | 600,000 | 8.77 / 388.83 | 6.00 / 472.75 | 5.56 / 558.89 |
+| Simulated LG+R4 | 400,000 | 17.33 / 951.78 | 13.88 / 1152.36 | 12.60 / 1352.67 |
+| Empirical Kew LG+R4 | 300,000 | 24.75 / 995.27 | 19.09 / 1197.53 | 17.52 / 1400.00 |
+
+The isolated driver uses the same native SPR sequence workspace as
+inference. It writes one binary64 score per placement so the ordered
+score array can be checked byte for byte between runs. The input
+inventory and per-arm commands are in the Shirokane job receipts.
+
+## Matched CLI comparison
+
+Two runs per build on the Mac used Simulation B GTR+R4, eight
+requested threads, sequence likelihood alone, model fitting and
+no branch optimization. Unrestricted SPR had a two-million-evaluation
+ceiling. The program stopped at that ceiling with the same fitted
+model, tree, trace, sequence log-likelihood −2843323.148550896 and
+unrooted RF 118 to the latent tree in all four runs.
+
+| Stage or resource | Baseline | Candidate |
+| --- | ---: | ---: |
+| Mean process wall, s | 118.51 | 111.56 |
+| Mean SPR midpoint scoring, s | 22.58 | 16.54 |
+| Mean process CPU, s | 317.04 | 333.27 |
+| Maximum process RSS, MiB | 8457.02 | 8538.73 |
+
+The exact build passed 78 native CTests on Shirokane and 111
+reference CTests on Mac. Shirokane jobs 135266958–135266960 compare
+the installed CLI on two simulated inputs and empirical Kew.
+The native standing suite is job 135266962.
+
+[Standing five-method comparison](../five_method_comparison.md)
