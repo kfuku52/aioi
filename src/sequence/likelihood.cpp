@@ -66,7 +66,7 @@
 
 #if defined(__linux__) && defined(__aarch64__) && defined(__GNUC__) && !defined(__clang__) && __GNUC__ == 13 && \
     defined(AIOI_ARM_ORDERED_RELEASE) && defined(NDEBUG) && defined(__OPTIMIZE__) && !defined(__FAST_MATH__)
-#define AIOI_ARM_NATIVE_LG_SLICES 1
+#define AIOI_ARM_NATIVE_BRANCH_SLICES 1
 #endif
 
 namespace aioi {
@@ -1925,8 +1925,25 @@ struct SequenceLikelihood::Impl {
         // Limit the long paths by their scratch rows and held tip inputs.
         const bool parallel_candidate=topology_candidate && candidate_order && taxa.size()>=4096;
         const bool parallel_frontier=frontier && (!candidate_order || parallel_candidate);
+        bool arm_dna_slices=false,arm_lg_slices=false;
+#if AIOI_ARM_NATIVE_BRANCH_SLICES
+        static const std::string_view arm_dna_mode=[] {
+            const auto* value=std::getenv("AIOI_TEST_ARM_DNA_NATIVE_SLICES");
+            return value?std::string_view(value):std::string_view{};
+        }();
+        static const std::string_view arm_lg_mode=[] {
+            const auto* value=std::getenv("AIOI_TEST_ARM_LG_NATIVE_SLICES");
+            return value?std::string_view(value):std::string_view{};
+        }();
+        const bool arm_slices=model_fit_workers>1 && frontier && !candidate_order && shared_root &&
+            !block_patterns && !MemoryBudget::current() && substitution.free_rate &&
+            cats==4 && sites>=128 && taxa.size()>=4096;
+        arm_dna_slices=arm_slices && arm_dna_mode!="off" && substitution.states==4;
+        arm_lg_slices=arm_slices && arm_lg_mode!="off" && substitution.states==20 && order.size()>=5 &&
+            (order.size()<=maximum_branch_rows || (order.size()<=96 && long_branch_rows_fit(tree,order)));
+#endif
         const bool dna_long=order.size()>maximum_branch_rows && substitution.states==4 &&
-            !profile_edge && parallel_frontier && native_fixed_rows && shared_root &&
+            (!profile_edge || arm_dna_slices) && parallel_frontier && (native_fixed_rows || arm_dna_slices) && shared_root &&
             substitution.free_rate && cats==4 && sites>=128 && !block_patterns && !MemoryBudget::current() &&
             bounded_observations && !compact_representative_offsets.empty() && model_fit_workers>1 &&
             long_dna_branch_rows_fit(tree,order,sites);
@@ -1935,25 +1952,16 @@ struct SequenceLikelihood::Impl {
         // ordered pruning as a shared-root branch sweep, with a smaller team.
         const bool medium_profile=profile_edge && !candidate_order && frontier && share_requested &&
             !shared_root && !beagle_subtree_scales && taxa.size()>=400 && sites>=256;
-        bool arm_lg_slices=false;
-#if AIOI_ARM_NATIVE_LG_SLICES
-        static const std::string_view arm_mode=[] {
-            const auto* value=std::getenv("AIOI_TEST_ARM_LG_NATIVE_SLICES");
-            return value?std::string_view(value):std::string_view{};
-        }();
-        arm_lg_slices=arm_mode!="off" && model_fit_workers>1 && frontier && !candidate_order &&
-            shared_root && !block_patterns && !MemoryBudget::current() && substitution.states==20 &&
-            substitution.free_rate && cats==4 && sites>=128 && taxa.size()>=4096 && order.size()>=5 &&
-            (order.size()<=maximum_branch_rows || (order.size()<=96 && long_branch_rows_fit(tree,order)));
-#endif
-        const unsigned workers=(native_fixed_rows || arm_lg_slices) && parallel_frontier && (shared_root || medium_profile) &&
+        const auto sites_per_worker=arm_lg_slices?24u:arm_dna_slices?32u:64u;
+        const unsigned workers=(native_fixed_rows || arm_dna_slices || arm_lg_slices) &&
+            parallel_frontier && (shared_root || medium_profile) &&
             substitution.free_rate && cats==4 && (substitution.states==4||substitution.states==20) &&
             sites>=128 && !MemoryBudget::current() && order.size()>=5 &&
             (order.size()<=maximum_branch_rows || dna_long || arm_lg_slices ||
              (substitution.states==20 && !profile_edge && !block_patterns && bounded_observations && model_fit_workers>1 &&
               taxa.size()>=4096 && sites<=512 && eligible_cherry_model(substitution) &&
               long_branch_rows_fit(tree,order))) ?
-            std::min({model_fit_workers,static_cast<unsigned>(sites/(arm_lg_slices?24:64)),
+            std::min({model_fit_workers,static_cast<unsigned>(sites/sites_per_worker),
                 parallel_candidate||medium_profile?BranchRescoreWorkers::primary_workers:8u}) : 1;
         bool parallel=workers>1;
         std::span<std::size_t> overflow_representatives;

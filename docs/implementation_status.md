@@ -1,3 +1,16 @@
+## December 11 — Parallel GTR+R4 branch updates on AArch64
+
+On eight Shirokane cores, the installed GCC 13 AArch64 build
+reached the initial 120,000-evaluation ceiling in 48.97 → 27.55
+seconds on the empirical 10,000-tip Kew DNA alignment and in
+41.06 → 35.17 seconds on the 10,000-copy Simulation B alignment.
+Both pairs preserved likelihoods, fitted state, tree and trace.
+Simulation B kept unrooted RF 120 and used about 1418 MiB peak
+RSS. The longer X1 B prototype reached the same 240,000-evaluation
+endpoint and RF 128 in 277.92 → 252.27 seconds. The installed
+build passed 78 native CTests and Mac passed 111 reference CTests.
+[Measurements and scope](validation/arm-dna-branch-slices-20261211.md)
+
 ## December 11 — Ordered dense verification on AArch64
 
 Eligible GCC 13 Linux AArch64 builds use vector registers for the

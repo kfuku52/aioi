@@ -1,3 +1,25 @@
+## December 11 — Parallel GTR+R4 branch updates on AArch64
+
+The Mac Release executable was byte-identical to the preceding
+build. It reused all 560 verified exact keys, including 336 aioi
+fits originally measured December 11, 14:27:54–14:30:06 JST and
+224 GeneRax fits measured October 13, 17:18:28–17:19:23 JST.
+The one-worker JC suite used a common 60-second wall ceiling and
+a 500,000-evaluation aioi ceiling. Failed, partial, timed-out and
+missing counts were zero.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.56-dev | 112 / 112 | 112 | 0.1336 | 0.2489 | 7.09 |
+| aioi DTL | 0.1.56-dev | 112 / 112 | 112 | 0.1046 | 0.2335 | 7.33 |
+| aioi DTLX | 0.1.56-dev | 112 / 112 | 112 | 0.0866 | 0.5793 | 9.08 |
+
+The installed AArch64 executable is refreshing the same suite in
+Shirokane job 135266792.
+[Large DNA measurements](validation/arm-dna-branch-slices-20261211.md)
+
 ## December 11 — Ordered dense verification on AArch64
 
 The Mac Release executable was byte-identical to the outside
