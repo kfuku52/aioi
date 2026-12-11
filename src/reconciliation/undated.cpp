@@ -1977,6 +1977,16 @@ std::optional<std::vector<double>> UndatedDtl::search_positive_root_likelihoods(
     }
 }
 
+std::optional<std::vector<double>> UndatedDtl::root_eta_bound_samples(
+        const RootCandidates& roots,double eta) const {
+    const auto& p=*impl_;
+    if(!p.optimized || !p.reuse_inside || p.n<63 || p.n>511 ||
+       !(eta>0 && eta<1.) || p.hidden_bound>=.8 ||
+       p.optimized_solve!=OptimizedSolve::tree_elimination || MemoryBudget::current() ||
+       detail::CpuBudget::expired()) return std::nullopt;
+    return directional_root_likelihoods(roots,128ULL*1024*1024,true,1,eta);
+}
+
 std::optional<std::vector<double>> UndatedDtl::search_root_likelihoods(const RootCandidates& roots) const {
     return search_root_likelihoods(roots,1);
 }
@@ -2118,7 +2128,7 @@ std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
                     auto& saved=observations[species];
                     if(!saved) {
                         target.owned=ancestors ? p.ancestor_leaf(target.support,static_cast<unsigned>(species))
-                                               : leaf(label);
+                            : search && eta>0 && p.n<511 ? leaf_impl(label,CopyCountStorage::compact) : leaf(label);
                         saved=&target.owned;
                     }
                     target.value=saved;
@@ -2227,8 +2237,9 @@ std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
         const auto active=terms.size()<parallel_minimum ? 1u : static_cast<unsigned>(lanes.size()+1);
         auto run=[&](unsigned lane) {
             const auto& model=lane?*lanes[lane-1]:*this;
+            const auto counts=eta>0 && p.n<511 ? CopyCountStorage::compact : CopyCountStorage::dense;
             for(std::size_t i=lane;i<terms.size();i+=active)
-                out[i]=model.join_impl(*terms[i].first,*terms[i].second,false);
+                out[i]=model.join_impl(*terms[i].first,*terms[i].second,eta>0 && p.triangular,counts);
         };
         auto* session=TimingSession::current();
         std::array<std::future<TimingSession::WorkerMetrics>,3> pending;

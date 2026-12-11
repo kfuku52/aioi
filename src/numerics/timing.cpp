@@ -26,7 +26,7 @@ constexpr std::array phase_names{
     "mad_root_weights","mad_branch_trial","branch_newton","branch_endpoint_checks",
     "branch_brent","branch_brent_endpoint","branch_coordinate_verify","mad_branch_derivatives","spr_midpoint_scoring","nni_sequence_scoring","dtl_graft_scoring","dtl_nni_scoring",
     "fit_gradient","fit_line_search","fit_scalar","fit_install","fit_matrices","fit_prune","fit_ordered_sum",
-    "fit_band_dispatch","fit_trial_dispatch","root_profile_wait","spr_profile_wait"};
+    "fit_band_dispatch","fit_trial_dispatch","root_profile_wait","spr_profile_wait","root_eta_bound"};
 constexpr std::array counter_names{
     "dtl_backends_completed","dtl_iterative_solves","dtl_dense_solves","dtl_triangular_solves",
     "dtl_max_iterations","dtl_subtree_hits","dtl_raw_hits","dtl_joins","dtl_cache_clears",
@@ -38,7 +38,7 @@ constexpr std::array counter_names{
     "dtl_directional_hits","dtl_directional_evictions","dtl_recipient_positive_calls","dtl_recipient_positive_rows","dtl_tree_solves","dtl_tree_fallbacks","dtl_tree_certificates","dtl_recipient_paired_calls",
     "sequence_checked_rows","sequence_branch_rows","sequence_branch_scopes","sequence_candidate_rows",
     "mad_brent_interior_trials","mad_newton_iterations","mad_newton_coordinates","dtl_graft_cuts","dtl_graft_scores",
-    "dtl_capped_root_scores","dtl_capped_root_directions"};
+    "dtl_capped_root_scores","dtl_capped_root_directions","root_eta_bound_scores","root_eta_bound_pruned"};
 static_assert(phase_names.size()==static_cast<std::size_t>(TimingPhase::count));
 static_assert(counter_names.size()==static_cast<std::size_t>(TimingCounter::count));
 }

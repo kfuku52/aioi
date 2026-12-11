@@ -1,3 +1,43 @@
+## December 11 — Bounded auto-η root profiles
+
+The Mac candidate ran 336 fresh aioi fits from 09:10 to 09:13
+JST on the common 112-input, one-worker JC suite. The 224
+exact-key GeneRax fits retain the October 13, 17:18–17:20 JST
+measurements. The wall ceiling was 60 seconds, and aioi used a
+500,000-evaluation ceiling. The candidate matched the preceding
+Mac build in all 560 scientific rows and 336 fitted aioi states.
+The audit verified 560 inventories and 1,120 independent RF
+values.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 0.2442 | 7.09 |
+| aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 0.2280 | 7.26 |
+| aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 0.5671 | 9.16 |
+
+Shirokane job 135246834 compared both installed GNU 13.2 builds on
+one pinned core on node-f3eaa. The baseline ran 560 fresh fits from
+09:14:59 to 09:20:22 JST. The candidate ran 336 fresh aioi fits
+from 09:20:42 to 09:25:12 JST and reused the 224 exact-key
+GeneRax fits from the same job. The two arms matched all
+560 scientific rows and 336 fitted aioi states. The audit
+verified 1,120 inventories and 2,240 independent RF values.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.2329 | 13.91 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0939 | 0.2392 | 13.97 |
+| aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 0.4873 | 10.02 |
+| aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 0.4666 | 10.09 |
+| aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 1.2692 | 11.26 |
+
+Both comparisons had zero partial, failed, timeout and missing rows
+for each method. The synthetic 253-tip cases exercised the bound
+with parallel GTR+R4 and LG+R4 under ordinary stopping.
+[Root profile measurements](validation/auto-eta-root-envelope-20261211.md)
+
 ## December 11 — Native AVX protein branch normalization
 
 All 560 Mac runs used exact execution keys from the fixed positive-η

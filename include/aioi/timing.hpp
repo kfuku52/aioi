@@ -23,7 +23,7 @@ enum class TimingPhase : std::size_t {
     mad_root_weights,mad_branch_trial,branch_newton,branch_endpoint_checks,
     branch_brent,branch_brent_endpoint,branch_coordinate_verify,mad_branch_derivatives,spr_midpoint_scoring,nni_sequence_scoring,dtl_graft_scoring,dtl_nni_scoring,
     fit_gradient,fit_line_search,fit_scalar,fit_install,fit_matrices,fit_prune,fit_ordered_sum,
-    fit_band_dispatch,fit_trial_dispatch,root_profile_wait,spr_profile_wait,count
+    fit_band_dispatch,fit_trial_dispatch,root_profile_wait,spr_profile_wait,root_eta_bound,count
 };
 enum class TimingCounter : std::size_t {
     dtl_backends_completed,dtl_iterative_solves,dtl_dense_solves,dtl_triangular_solves,
@@ -36,7 +36,7 @@ enum class TimingCounter : std::size_t {
     dtl_directional_hits,dtl_directional_evictions,dtl_recipient_positive_calls,dtl_recipient_positive_rows,dtl_tree_solves,dtl_tree_fallbacks,dtl_tree_certificates,dtl_recipient_paired_calls,
     sequence_checked_rows,sequence_branch_rows,sequence_branch_scopes,sequence_candidate_rows,
     mad_brent_interior_trials,mad_newton_iterations,mad_newton_coordinates,dtl_graft_cuts,dtl_graft_scores,
-    dtl_capped_root_scores,dtl_capped_root_directions,count
+    dtl_capped_root_scores,dtl_capped_root_directions,root_eta_bound_scores,root_eta_bound_pruned,count
 };
 struct TimingMetric {
     std::uint64_t calls=0,inclusive_ns=0,exclusive_ns=0,max_ns=0,unwound_calls=0;

@@ -1,3 +1,17 @@
+## December 11 — Bounded auto-η root profiles
+
+Eligible medium constant-undated DTLX scans sample nine η values
+for each root and bound the joint objective between samples.
+Competitive roots receive the ordinary η profile, and all
+sampled evaluations are charged to the search budget. On eight
+pinned Shirokane cores, the installed build reached the same
+ordinary stops on both 253-copy simulations. GTR+R4 took
+717.27 → 477.40 seconds and LG+R4 took 685.27 → 517.37 seconds.
+Both pairs retained the fitted tree, joint likelihood and RF 18
+to truth. Peak RSS fell by 41 MiB in each pair. The 111 Mac and 78
+GNU CTests, focused sanitizers and both standing audits passed.
+[Measurements and coverage](validation/auto-eta-root-envelope-20261211.md)
+
 ## December 11 — Native AVX protein branch normalization
 
 The native AVX protein branch update keeps the 20 state products

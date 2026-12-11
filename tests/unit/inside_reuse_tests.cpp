@@ -126,6 +126,20 @@ void check_parallel_root_profiles() {
                    "Parallel root profiles changed the score, selected root, or charged evaluation order");
         }
     }
+
+    constexpr std::size_t full_cap=24000;
+    const auto [serial,serial_eta]=run(1,full_cap);
+    aioi::TimingSession timing(true);
+    const auto [screened,screened_eta]=run(4,full_cap);
+    const auto roots=2*tips-3;
+    const auto bound_scores=timing.counters()[static_cast<std::size_t>(aioi::TimingCounter::root_eta_bound_scores)];
+    expect(serial.root_candidates==roots && screened.root_candidates==roots,
+           "Large allowance did not complete all ordered root candidates");
+    expect(bound_scores==9*roots && screened.root_eta_evaluations>=bound_scores && screened.evaluations<=full_cap,
+           "Root envelope sampling exceeded the allowance or was left uncharged");
+    expect(screened.score.objective==serial.score.objective && screened_eta==serial_eta &&
+           aioi::canonical_newick(screened.tree,true)==aioi::canonical_newick(serial.tree,true),
+           "Root envelope changed the selected fitted tree");
 }
 
 void check_zero_transfer_ancestor_join() {

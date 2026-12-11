@@ -30,6 +30,7 @@
 #include <sstream>
 #include <iomanip>
 #include <queue>
+#include <cfenv>
 #include <numeric>
 #include <variant>
 
@@ -196,6 +197,7 @@ class RootProfileWorkers {
     static constexpr std::size_t max_trials=8+root_eta_brent_steps;
     static constexpr std::size_t lookahead_batches=2;
     static constexpr std::size_t roots_per_group=2;
+    static constexpr std::array eta_knots{.01,.05,.2,.35,.5,.75,.90,.97,.99};
 
     struct Completed {
         RootEtaProfile profile;
@@ -262,11 +264,16 @@ public:
         auto& lane=*lanes_[(ordinal_/group_)%width];
         auto& ready=result_slot(lane,ordinal_,batch_width);
 
+        if(workers_used_==1 && ordinal_==0 && remaining/(max_trials+eta_knots.size())>=count_ &&
+           !detail::CpuBudget::cpu_limited() && detail::CpuBudget::wall_remaining().value_or(60.)>=15.) {
+            prepare_screen(baseline);
+            if(detail::CpuBudget::expired()) return std::nullopt;
+        }
         {
             std::lock_guard lock(mutex_);
             const auto batch_end=std::min(count_,(batch+1)*batch_width);
             const auto lookahead_end=std::min(count_,(batch+lookahead_batches)*batch_width);
-            const auto funded=remaining/max_trials;
+            const auto funded=remaining/(max_trials+screen_charge());
             if(group_>1 && funded>0) {
                 admitted_=std::max(admitted_,ordinal_+std::min(funded,lookahead_end-ordinal_));
             } else if(lookahead_end-ordinal_<=funded) {
@@ -335,6 +342,115 @@ public:
     unsigned workers_used() const {return workers_used_;}
 
 private:
+    std::size_t screen_charge() const noexcept {return screened_.empty()?0:eta_knots.size();}
+
+    void prepare_screen(const JointScore& feasible) {
+        const auto* dtl=dynamic_cast<const UndatedDtl*>(model_.reconciliation);
+        if(!dtl || dtl->linear_solver_statistics().contraction_bound>=.8 ||
+           !std::isfinite(feasible.objective) || std::fegetround()!=FE_TONEAREST) return;
+        TimingScope timing(TimingPhase::root_eta_bound);
+        const auto& tree=lanes_.front()->cursor.tree();
+        try {
+            const RootCandidates directions(tree);
+            const auto& graph=directions.adjacency();
+            std::size_t cherries=0;
+            for(const auto& adjacent:graph) if(adjacent.size()==3) {
+                const auto leaves=std::count_if(adjacent.begin(),adjacent.end(),
+                    [&](const auto& a) {return graph[a.first].size()==1;});
+                if(leaves==2) ++cherries;
+            }
+            // A canonical history can use one mixture at every noncherry
+            // interior vertex. A rotation drops the mixture of its child,
+            // and placing the root on a pendant edge can break one cherry.
+            const auto degree=static_cast<long double>(tree.nodes.size()-tree.leaf_labels().size()-
+                (cherries?cherries-1:0));
+            if(degree<=0) return;
+            using Samples=std::optional<std::vector<double>>;
+            std::array<Samples,eta_knots.size()> scores;
+            const auto wall=detail::CpuBudget::wall_remaining();
+            const auto deadline=wall?std::optional(detail::monotonic_seconds()+*wall):std::nullopt;
+            const auto sample=[&](std::size_t lane,std::size_t knot) {
+                const auto remaining=deadline?std::optional(*deadline-detail::monotonic_seconds()):std::nullopt;
+                detail::CpuBudget timer(std::nullopt,detail::process_cpu_seconds,remaining);
+                return lanes_[lane]->backend->root_eta_bound_samples(directions,eta_knots[knot]);
+            };
+            std::array<std::future<Samples>,4> pending;
+            for(std::size_t first=0;first<eta_knots.size();first+=pending.size()) {
+                const auto count=std::min(pending.size(),eta_knots.size()-first);
+                for(std::size_t lane=1;lane<count;++lane)
+                    pending[lane]=std::async(std::launch::async,sample,lane,first+lane);
+                scores[first]=sample(0,first);
+                for(std::size_t lane=1;lane<count;++lane)
+                    scores[first+lane]=pending[lane].get();
+                for(std::size_t knot=first;knot<first+count;++knot)
+                    if(!scores[knot] || scores[knot]->size()!=count_) return;
+            }
+            const auto prior=[&](double eta) {
+                return eta_regularization(eta,model_.eta_penalty,model_.eta_precision,model_.eta_center);
+            };
+            const auto prior_upper=[&](double left,double right) {
+                auto upper=std::max(prior(left),prior(right));
+                if(model_.eta_precision>0) {
+                    const auto peak=model_.eta_center-model_.eta_penalty/(2*model_.eta_precision);
+                    upper=std::max(upper,prior(std::clamp(peak,left,right)));
+                }
+                return static_cast<long double>(upper);
+            };
+            const auto logit=[](long double eta){return std::log(eta)-std::log1p(-eta);};
+            std::array<long double,eta_knots.size()> logits,tails;
+            for(std::size_t i=0;i<eta_knots.size();++i) {
+                logits[i]=logit(eta_knots[i]);
+                tails[i]=degree*std::log1p(-static_cast<long double>(eta_knots[i]));
+            }
+            const auto left_prior=prior_upper(0.,eta_knots.front());
+            const auto right_prior=prior_upper(eta_knots.back(),1.);
+            const auto right_factor=degree*std::log(static_cast<long double>(eta_knots.back()));
+            const auto lower=static_cast<long double>(feasible.reconciliation)+feasible.parameter_prior;
+            // Leave a log-likelihood unit between the computed envelope and
+            // the incumbent to account for the floating-point scoring path.
+            constexpr long double numeric_margin=1;
+            screened_.assign(count_,1);
+            for(std::size_t root=0;root<count_;++root) {
+                const auto left=(*scores.front())[root],right=(*scores.back())[root];
+                // A nonnegative history sum is bounded on each exterior
+                // interval by its endpoint score times the largest factor ratio.
+                if(!std::isfinite(left) || !std::isfinite(right) ||
+                   !(std::max(left-tails.front()+left_prior,right-right_factor+right_prior)+numeric_margin<lower))
+                    screened_[root]=0;
+            }
+            for(std::size_t i=1;i<eta_knots.size();++i) {
+                const long double left=eta_knots[i-1],right=eta_knots[i];
+                const auto largest_prior=prior_upper(eta_knots[i-1],eta_knots[i]);
+                const auto span=logits[i]-logits[i-1];
+                for(std::size_t root=0;root<count_;++root) {
+                    if(!screened_[root]) continue;
+                    const auto a=(*scores[i-1])[root],b=(*scores[i])[root];
+                    if(!std::isfinite(a) || !std::isfinite(b)) {screened_[root]=0;continue;}
+                    // After degree elevation log L - N log(1-eta) is a
+                    // log-sum-exp of affine functions of logit(eta). Its
+                    // secant upper bounds the lifted score between the knots.
+                    const auto lifted=static_cast<long double>(a)-tails[i-1];
+                    const auto slope=(static_cast<long double>(b)-tails[i]-lifted)/span;
+                    const auto peak=std::clamp(slope/degree,left,right);
+                    const auto upper=lifted+slope*(logit(peak)-logits[i-1])+degree*std::log1p(-peak);
+                    if(!std::isfinite(upper) ||
+                       !(std::max({static_cast<long double>(a),static_cast<long double>(b),upper})+
+                         largest_prior+numeric_margin<lower)) screened_[root]=0;
+                }
+            }
+            const auto pruned=std::count(screened_.begin(),screened_.end(),1);
+            timing_count(TimingCounter::root_eta_bound_scores,eta_knots.size()*count_);
+            timing_count(TimingCounter::root_eta_bound_pruned,static_cast<std::uint64_t>(pruned));
+        } catch(const std::bad_alloc&) {
+            screened_.clear();
+        } catch(const std::system_error&) {
+            screened_.clear();
+        } catch(const Error& error) {
+            if(error.code()!=ExitCode::resource && error.code()!=ExitCode::numerical) throw;
+            screened_.clear();
+        }
+    }
+
     std::size_t slot(std::size_t ordinal,std::size_t batch_width) const noexcept {
         return (ordinal/batch_width)%lookahead_batches*group_+ordinal%group_;
     }
@@ -387,9 +503,15 @@ private:
                     if(!lane.cursor.next()) throw std::logic_error("Root profile cursor exhausted");
                     ++lane.next;
                 }
-                std::size_t evaluations=0;
-                completed.profile=profile_root_eta_impl(lane.cursor.view(),*lane.backend,baseline,eta,
-                    penalty,evaluations,max_trials,precision,center,hint,nullptr,&cancelled_);
+                if(!screened_.empty() && screened_[target]) {
+                    completed.profile={baseline,eta,true,screen_charge()};
+                    completed.profile.score.objective=-std::numeric_limits<double>::infinity();
+                } else {
+                    std::size_t evaluations=0;
+                    completed.profile=profile_root_eta_impl(lane.cursor.view(),*lane.backend,baseline,eta,
+                        penalty,evaluations,max_trials,precision,center,hint,nullptr,&cancelled_);
+                    completed.profile.evaluations+=screen_charge();
+                }
                 if(profile_timing)
                     completed.timing=std::make_unique<TimingSession::WorkerMetrics>(local_timing.worker_metrics());
             } catch(...) {
@@ -418,6 +540,7 @@ private:
         lanes_.clear();
     }
     const SearchModel& model_;
+    std::vector<unsigned char> screened_;
     RootCacheLimits root_limits_;
     InsideCacheLimits inside_limits_;
     std::size_t count_;
