@@ -1,3 +1,14 @@
+## December 12 — Parallelize large LG+R4 branch updates on Apple silicon
+
+With eight requested threads, eligible branch updates use contiguous
+site intervals and the existing ordered protein kernel. The installed
+10,000-tip pairs took 138.34 → 97.31 seconds on Simulation B DTLX
+at 619,999 evaluations and 341.45 → 295.16 seconds on Kew 4471 ML
+at 810,000 evaluations. The initialization endpoints matched likelihoods,
+models, trees, RF and ordered traces. The Release/reference build passed
+111 CTests and verified 560 standing fits.
+[Branch-update measurements and scope](validation/apple-branch-site-slices-20261212.md)
+
 ## December 12 — Fit two initial GTR+R4 trials on Apple silicon
 
 Eight eligible workers share the initial finite-difference gradient

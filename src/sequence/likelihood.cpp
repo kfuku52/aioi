@@ -514,6 +514,9 @@ private:
     void run(std::size_t number) const {
         const auto first=number*sites_/active_, last=(number+1)*sites_/active_;
         auto prune=states_==4?native_inside_rows<4>:native_inside_rows<20>;
+#if AIOI_APPLE_ARM64_CLANG21_RELEASE && defined(AIOI_ORDERED_APPLE_TRANSITION)
+        if(states_==20) prune=native_inside_rows<20,true>;
+#endif
 #if defined(AIOI_NATIVE_AVX20_ENABLED) && AIOI_NATIVE_AVX20_ENABLED
         if(states_==20 && native_avx20_available()) prune=native_inside_avx20;
 #endif
@@ -1948,6 +1951,15 @@ struct SequenceLikelihood::Impl {
         arm_dna_slices=arm_slices && arm_dna_mode!="off" && substitution.states==4;
         arm_lg_slices=arm_slices && arm_lg_mode!="off" && substitution.states==20 && order.size()>=5 &&
             (order.size()<=maximum_branch_rows || (order.size()<=96 && long_branch_rows_fit(tree,order)));
+#elif AIOI_APPLE_ARM64_CLANG21_RELEASE && defined(AIOI_ORDERED_APPLE_TRANSITION)
+        if(fit_threads_requested==8 && frontier && !candidate_order && shared_root &&
+           !block_patterns && !MemoryBudget::current() && eligible_cherry_model(substitution) &&
+           sites>=128 && taxa.size()>=4096 &&
+           order.size()>=5 && order.size()<=maximum_branch_rows && !cherry_storage()) {
+            std::uint64_t fp_control;
+            __asm__("mrs %0, fpcr" : "=r"(fp_control));
+            arm_lg_slices=fp_control==0;
+        }
 #endif
         const bool dna_long=order.size()>maximum_branch_rows && substitution.states==4 &&
             (!profile_edge || arm_dna_slices) && parallel_frontier && (native_fixed_rows || arm_dna_slices) && shared_root &&
