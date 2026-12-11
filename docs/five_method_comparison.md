@@ -1,3 +1,11 @@
+## December 11 — Sixteen workers for AArch64 protein branch updates
+
+Shirokane job 135267408 is refreshing the registered five methods
+on the installed AArch64 Release binary, with 112 inputs per
+method. The paired Kew and X1 A assays exercised the new
+16-worker branch path at matched evaluation counts.
+[Large protein measurements](validation/arm-protein-branch-slices-20261211.md#sixteen-worker-branch-updates)
+
 ## December 11 — Site preparation and cut scoring in unrestricted SPR
 
 Mac measured all 336 aioi fits from 15:00:30 to 15:02:41 JST and

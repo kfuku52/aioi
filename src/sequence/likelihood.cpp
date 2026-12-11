@@ -1953,6 +1953,9 @@ struct SequenceLikelihood::Impl {
         const bool medium_profile=profile_edge && !candidate_order && frontier && share_requested &&
             !shared_root && !beagle_subtree_scales && taxa.size()>=400 && sites>=256;
         const auto sites_per_worker=arm_lg_slices?24u:arm_dna_slices?32u:64u;
+        const auto requested_branch_workers=arm_lg_slices?fit_threads_requested:model_fit_workers;
+        const auto branch_worker_limit=parallel_candidate||medium_profile
+            ? BranchRescoreWorkers::primary_workers : arm_lg_slices?16u:8u;
         const unsigned workers=(native_fixed_rows || arm_dna_slices || arm_lg_slices) &&
             parallel_frontier && (shared_root || medium_profile) &&
             substitution.free_rate && cats==4 && (substitution.states==4||substitution.states==20) &&
@@ -1961,8 +1964,7 @@ struct SequenceLikelihood::Impl {
              (substitution.states==20 && !profile_edge && !block_patterns && bounded_observations && model_fit_workers>1 &&
               taxa.size()>=4096 && sites<=512 && eligible_cherry_model(substitution) &&
               long_branch_rows_fit(tree,order))) ?
-            std::min({model_fit_workers,static_cast<unsigned>(sites/sites_per_worker),
-                parallel_candidate||medium_profile?BranchRescoreWorkers::primary_workers:8u}) : 1;
+            std::min({requested_branch_workers,static_cast<unsigned>(sites/sites_per_worker),branch_worker_limit}) : 1;
         bool parallel=workers>1;
         std::span<std::size_t> overflow_representatives;
         std::uint64_t pinned=0;

@@ -8,8 +8,7 @@ kernel and persistent branch workers. A worker computes a repeated
 pattern locally when its representative is in another interval.
 Two-tip rows keep the original one-hot shortcut. The wider
 frontier is accepted only when the existing bounded observation
-workspace can hold the needed rows. The tested path uses at most
-eight workers and excludes explicit memory plans.
+workspace can hold the needed rows. It excludes explicit memory plans.
 
 ## Measurements on Shirokane
 
@@ -59,5 +58,26 @@ Release floating-point options. The original measurements are
 kept as control records. The corrected installed build passed
 78 native CTests and the targeted tree-transfer replay. Mac had
 111 reference CTests and completed the standing comparison.
+
+## Sixteen-worker branch updates
+
+The eligible protein branch path can use up to 16 workers. It
+still uses a minimum of 24 site patterns per worker. Both arms
+in each comparison ran on the same 16 physical cores. The first
+two rows average two repeats, with maximum RSS per arm. The
+installed check is one independent pair.
+
+| Job | Input | Evaluations | Wall s | Native row preparation s | Process CPU s | Peak RSS MiB |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| 135266886 | Kew 4.0 locus 4471 | 120,000 | 49.53 → 41.74 | 25.75 → 17.77 | 186.71 → 213.13 | 3496.12 → 3496.69 |
+| 135266887 | Simulation X1 A, DTLX | 239,999 | 306.95 → 287.74 | 56.89 → 39.53 | 648.58 → 698.77 | 5531.31 → 5531.81 |
+| 135267407 | Kew 4.0 locus 4471, installed check | 120,000 | 49.71 → 40.66 | 25.90 → 17.21 | 187.99 → 212.68 | 3496.19 → 3496.69 |
+
+The wider workspace preserved the same fitted parameters, likelihood
+components, rooted tree bytes and search trace. X1 A retained RF 122
+to its generating tree. The Kew tree comparison had paired RF zero.
+The reported wall improvements came with higher total process CPU time.
+The installed AArch64 build passed 78 CTests. The native standing
+regression is job 135267408.
 
 [Standing five-method comparison](../five_method_comparison.md)

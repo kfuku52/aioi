@@ -1,3 +1,15 @@
+## December 11 — Sixteen workers for AArch64 protein branch updates
+
+The eligible LG+R4 sequence branch path can use 16 workers when the
+alignment has enough site patterns. On 16 pinned Shirokane cores,
+the same 120,000-evaluation endpoint on Kew was reached in
+49.71 → 40.66 seconds, with a peak RSS increase of 0.50 MiB. The
+X1 A DTLX pair reached the same 239,999 evaluations and RF 122 with
+mean wall time of 306.95 → 287.74 seconds. Both preserve the fitted
+state, likelihoods, tree and trace. Total process CPU time increased.
+The installed AArch64 build passed all 78 native CTests.
+[Measurements and scope](validation/arm-protein-branch-slices-20261211.md#sixteen-worker-branch-updates)
+
 ## December 11 — Site preparation and cut scoring in unrestricted SPR
 
 With the default memory policy, unrestricted SPR on trees with at
