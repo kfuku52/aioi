@@ -1321,8 +1321,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             detail::SprDtlNeighborhood::NniScores dtl_scores;
             std::unique_ptr<PositiveNniScores> positive_nni;
             const UndatedDtl* positive_dtl=nullptr;
-            if(cached && taxa>=4096 && model.eta>0 && !options.mad_rooting &&
-               !options.optimize_branches && !model.fit_parameters && !model.fit_sequence_parameters &&
+            if(cached && taxa>=4096 && model.eta>0 && !options.mad_rooting && !model.profile_root_eta &&
                options.spr_scoring_workers>=4 && !detail::CpuBudget::cpu_limited() &&
                options.inside_cache.bytes==InsideCacheLimits{}.bytes &&
                options.inside_cache.entries==InsideCacheLimits{}.entries) {

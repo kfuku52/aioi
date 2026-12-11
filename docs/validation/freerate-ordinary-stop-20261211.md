@@ -224,6 +224,25 @@ and improved its objective by 33.81 units with lower competing
 activity. That gain occurred during topology and branch search.
 Both reservation policies remain experimental.
 
+The conditional prototype also completed both positive profiles
+after a zero-transfer start. The matched search ceilings were
+450 seconds. The fixed-tree gain compares the terminal profile
+with the incumbent that entered it. Whole wall includes final
+verification and parameter diagnostics.
+
+| Job | Model | Eta after profile | Fixed-tree objective gain | Trials | Whole wall s | RF to truth |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| 135278651 | X1 B GTR+R4 | 0.472348 | 865.63 | 12 | 461.86 → 492.50 | 126 → 124 |
+| 135278652 | X1 A LG+R4 | 0.534661 | 988.83 | 13 | 502.23 → 623.47 | 122 → 122 |
+
+The GTR+R4 comparison completed 1,226,370 → 1,695,286
+evaluations. The LG+R4 comparison completed 207,265 → 218,364
+while 5.93 → 5.61 equivalent cores were busy with other work.
+The changes in the whole-run likelihood also include different
+topology and branch search progress. The larger whole-process
+cost of verifying and diagnosing positive eta remains relevant
+to choosing the deadline policy.
+
 [Branch profiles](medium-branch-profiles-20261211.md) ·
 [Initial model fitting](large-freerate-trial-pairs-20261211.md) ·
 [Positive-eta SPR](medium-positive-local-spr-20261211.md)

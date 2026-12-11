@@ -273,10 +273,12 @@ pairs. Fresh aioi timings were recorded at 20:08:54–20:18:09
 JST on December 11 on pca10. The 224 GeneRax records
 reuse exact timings from 19:57:28–20:08:28 on the same allocation.
 
-### Experimental positive NNI scoring with fitted branches and models
+### Positive NNI scoring with fitted branches and models
 
-The prototype permits ordered parallel NNI scoring after branch
-and model fitting when positive η is fixed. Native job 135276855
+The worker dispatch permits ordered parallel NNI scoring after
+branch and model fitting when root eta profiling is inactive.
+The comparisons held positive η fixed while fitting branches and
+model parameters. Native job 135276855
 used eight pinned AArch64 cores on X1 B GTR+R4 and η 0.35.
 It retained the same fitted tree, ordered trace, joint log
 likelihood (−6,666,431.127415624) and RF 126 at 1,599,999
@@ -295,6 +297,14 @@ Both GTR+R4 arms returned joint log likelihood
 parameters, diagnostics and traces. The candidate recorded eight
 reconciliation workers. The native and Mac comparisons used
 distinct evaluation limits and separate binaries.
+
+The macOS LG+R4 control ran the candidate first on X1 A with
+positive η 0.45. Both arms stopped after their first round and
+1,573,005 evaluations. They matched the fitted tree, model,
+diagnostics, ordered trace and joint log likelihood
+−4,225,917.6161254635, with RF 120 to simulation truth. Whole
+elapsed was 749.09 → 675.58 seconds and process CPU was
+1845.91 → 1882.75 seconds. Peak RSS was 5.95 → 6.63 GiB.
 
 ### Bounds on compact species-count storage
 

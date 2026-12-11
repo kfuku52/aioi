@@ -1,3 +1,16 @@
+## December 11 — Allow ordered positive DTLX NNI after model fitting
+
+The large positive-η NNI scorer also runs after branch and
+model fitting when root eta profiling is inactive. The Mac
+10,000-tip replays matched likelihoods, fitted models, trees
+with branch lengths, RF and ordered traces. GTR+R4 took
+327.03 → 254.01 seconds at 1,649,999 evaluations and LG+R4
+took 749.09 → 675.58 seconds at 1,573,005 evaluations.
+Both candidates used eight reconciliation workers and more peak RSS.
+The installed AArch64 build passed 78 CTests and macOS
+passed 111 CTests and verified all 560 standing fits.
+[Native and Mac fitted-search controls](validation/dtlx-cross-parent-means-20261205.md#positive-nni-scoring-with-fitted-branches-and-models)
+
 ## December 11 — Certify AArch64 recipient means on smaller species trees
 
 Paired and single-operand certificates now cover species trees
