@@ -27,6 +27,13 @@
 #if AIOI_NATIVE_AVX20_ENABLED
 #include <immintrin.h>
 #endif
+#if defined(__linux__) && defined(__aarch64__) && defined(__GNUC__) && !defined(__clang__) && __GNUC__ == 13 && \
+    defined(AIOI_ARM_ORDERED_RELEASE) && defined(NDEBUG) && defined(__OPTIMIZE__) && !defined(__FAST_MATH__)
+#include <arm_neon.h>
+#include <cstdlib>
+#include <string_view>
+#define AIOI_ARM_PROTEIN_SPR 1
+#endif
 
 namespace aioi::detail {
 namespace {
@@ -290,6 +297,61 @@ Site<States> project(const Matrix<States>& matrix,const Site<States>& inside) {
     return out;
 }
 
+#if AIOI_ARM_PROTEIN_SPR
+enum class ArmProteinSpr { off, on, audit };
+ArmProteinSpr arm_protein_spr_mode() {
+    std::uint64_t control=0;
+    __asm__ volatile("mrs %0, fpcr" : "=r"(control));
+    constexpr std::uint64_t special=(3ULL<<22)|(1ULL<<24)|(0x1fULL<<8)|(1ULL<<15)|3ULL;
+    if(control&special) return ArmProteinSpr::off;
+    static const auto mode=[] {
+        const auto* value=std::getenv("AIOI_TEST_ARM_PROTEIN_SPR");
+        const auto option=value?std::string_view(value):std::string_view{};
+        return option=="off"?ArmProteinSpr::off:option=="audit"?ArmProteinSpr::audit:ArmProteinSpr::on;
+    }();
+    return mode;
+}
+
+// Each vector owns two output states. Retain the original coefficient
+// order and keep the full and half projections together on internal edges.
+template<bool Pair>
+__attribute__((noinline))
+void project_protein_arm(const Matrix<20>& a,const Matrix<20>& b,const Site<20>& inside,
+                         Site<20>& first,Site<20>& second) {
+    first.exponent=inside.exponent;
+    if constexpr(Pair) second.exponent=inside.exponent;
+    constexpr unsigned states=20,lanes=states/2;
+    for(unsigned k=0;k<4;++k) {
+        float64x2_t left[lanes],right[lanes];
+        #pragma GCC unroll 10
+        for(unsigned i=0;i<lanes;++i) {
+            left[i]=vmulq_n_f64(vld1q_f64(a[k].data()+2*i),inside.values[k][0]);
+            if constexpr(Pair) right[i]=vmulq_n_f64(vld1q_f64(b[k].data()+2*i),inside.values[k][0]);
+        }
+        for(unsigned j=1;j<states;++j) {
+            const double partial=inside.values[k][j];
+            #pragma GCC unroll 10
+            for(unsigned i=0;i<lanes;++i) {
+                left[i]=vfmaq_n_f64(left[i],vld1q_f64(a[k].data()+j*states+2*i),partial);
+                if constexpr(Pair) right[i]=vfmaq_n_f64(right[i],vld1q_f64(b[k].data()+j*states+2*i),partial);
+            }
+        }
+        #pragma GCC unroll 10
+        for(unsigned i=0;i<lanes;++i) {
+            vst1q_f64(first.values[k]+2*i,left[i]);
+            if constexpr(Pair) vst1q_f64(second.values[k]+2*i,right[i]);
+        }
+    }
+}
+
+void audit_arm_projection(const Site<20>& actual,const Site<20>& expected) {
+    if(actual.exponent!=expected.exponent) throw Error(ExitCode::numerical,"Arm protein SPR projection scale mismatch");
+    for(unsigned category=0;category<4;++category) for(unsigned i=0;i<20;++i)
+        if(std::bit_cast<std::uint64_t>(actual.values[category][i])!=std::bit_cast<std::uint64_t>(expected.values[category][i]))
+            throw Error(ExitCode::numerical,"Arm protein SPR projection arithmetic mismatch");
+}
+#endif
+
 template<unsigned States>
 double join_log_likelihood(const Substitution& model,const Site<States>& a,const Site<States>& b,const Site<States>& c) {
     double probability=0.;
@@ -467,6 +529,9 @@ struct SprSequenceLikelihood::Workspace final:Impl {
     const bool large_local, large_broad_protein, pooled_half, default_matrix_policy, lazy_site_storage;
     const bool parallel_broad;
     bool identity_projection=false;
+#if AIOI_ARM_PROTEIN_SPR
+    ArmProteinSpr arm_projection=ArmProteinSpr::off;
+#endif
     const std::size_t block;
     struct Step {
         NodeId node, other;
@@ -782,8 +847,26 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             double sum=0.;
             for(std::size_t i=0;i<width;++i) {
                 const auto adjacent=product(outside[parent_row+i],toward_parent[other][i]);
-                if(internal) outside[node_row+i]=graft_project(full_edge,adjacent,identity);
-                const auto opposite=graft_project(half_edge,adjacent,identity);
+                Site<States> opposite;
+#if AIOI_ARM_PROTEIN_SPR
+                if constexpr(States==20) {
+                    if(!identity && arm_projection!=ArmProteinSpr::off) {
+                        if(internal) project_protein_arm<true>(full_edge,half_edge,adjacent,outside[node_row+i],opposite);
+                        else project_protein_arm<false>(half_edge,half_edge,adjacent,opposite,opposite);
+                        if(arm_projection==ArmProteinSpr::audit) {
+                            if(internal) audit_arm_projection(outside[node_row+i],graft_project(full_edge,adjacent,identity));
+                            audit_arm_projection(opposite,graft_project(half_edge,adjacent,identity));
+                        }
+                    } else {
+                        if(internal) outside[node_row+i]=graft_project(full_edge,adjacent,identity);
+                        opposite=graft_project(half_edge,adjacent,identity);
+                    }
+                } else
+#endif
+                {
+                    if(internal) outside[node_row+i]=graft_project(full_edge,adjacent,identity);
+                    opposite=graft_project(half_edge,adjacent,identity);
+                }
                 sum+=patterns.weights[begin+i]*join_log_likelihood(model,toward_midpoint[w][i],opposite,full[u*block+i]);
             }
             score+=sum;
@@ -819,6 +902,11 @@ struct SprSequenceLikelihood::Workspace final:Impl {
     bool fill(NodeId first,std::size_t remaining) {
         TimingScope timing(TimingPhase::spr_midpoint_scoring);
         identity_projection=default_matrix_policy && !MemoryBudget::current() && default_projection_policy();
+#if AIOI_ARM_PROTEIN_SPR
+        if constexpr(States==20) if(large_broad_protein && !MemoryBudget::current() &&
+             std::ranges::equal(model.empirical_exchangeabilities,lg_exchangeabilities))
+            arm_projection=arm_protein_spr_mode();
+#endif
         cuts.clear();
         // Every prior prepare/scoring worker has joined. Their address
         // tables stay valid; the next site pass rewrites any row read.

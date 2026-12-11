@@ -1,3 +1,15 @@
+## December 11 — AArch64 protein SPR projections
+
+Eligible GNU 13 Release builds project full and half LG attachment
+edges together in unrestricted SPR. On eight pinned cores, the
+installed sequence scorer visited the same 400,000 placements in
+60.18 → 41.50 seconds on Simulation B and 95.89 → 61.29 seconds
+on Kew with parallel site preparation. Process CPU time and peak
+RSS were measured in the same runs. Each score and every audited
+projection reproduced the original arithmetic bit for bit. The
+installed build passed 78 native CTests.
+[Measurements and numerical audit](validation/arm-protein-spr-projection-20261211.md)
+
 ## December 11 — Short SPR site blocks use several preparation workers
 
 Large unrestricted SPR passes now select the preparation width from the

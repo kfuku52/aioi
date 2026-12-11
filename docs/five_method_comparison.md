@@ -1,3 +1,11 @@
+## December 11 — AArch64 protein SPR projections
+
+Shirokane job 135267807 is refreshing the registered standing suite
+on the installed executable, with 112 inputs per method. Separate
+10,000-tip LG+R4 comparisons matched the ordered sequence scores
+for the same 400,000 unrestricted SPR placements.
+[Fixed-work sequence scoring](validation/arm-protein-spr-projection-20261211.md)
+
 ## December 11 — Preparation workers for short SPR site blocks
 
 Shirokane job 135267498 is refreshing the registered standing suite

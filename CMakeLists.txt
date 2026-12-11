@@ -79,7 +79,8 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(aarc
     separate_arguments(aioi_arm_release_flags NATIVE_COMMAND "${CMAKE_CXX_FLAGS}")
     list(FILTER aioi_arm_release_flags EXCLUDE REGEX "^-I.+$")
     if(NOT aioi_arm_release_flags)
-        set_property(SOURCE src/sequence/likelihood.cpp src/numerics/dense_lu.cpp APPEND PROPERTY COMPILE_DEFINITIONS
+        set_property(SOURCE src/sequence/likelihood.cpp src/sequence/spr_likelihood.cpp src/numerics/dense_lu.cpp
+            APPEND PROPERTY COMPILE_DEFINITIONS
             "$<$<CONFIG:Release>:AIOI_ARM_ORDERED_RELEASE=1>")
     endif()
 endif()
