@@ -1,3 +1,26 @@
+## December 11 — Omit zero-transfer work from independent verification
+
+The integrated Mac executable verified all 560 one-worker JC fits on 112
+inputs under the common 60-second wall ceiling. Fresh aioi measurements
+span December 11 at 21:17:34–21:20:00 JST. The 224 GeneRax fits reuse exact
+keys and inventories from October 13 at 17:18:28–17:19:23 JST. All 336
+paired fitted states, diagnostics and ordered traces matched. Missing,
+unavailable, failed, partial and timed-out counts were zero.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 0.2701 | 7.20 |
+| aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 0.2511 | 7.41 |
+| aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 0.6255 | 9.14 |
+
+The Mac measurement window overlapped the separate conditional eta trial.
+The common wall ceiling permits different consumed time and evaluation
+counts. These standing timings and the matched 10,000-copy X1 verification
+tests reflect different workloads.
+[Shirokane verification measurements](validation/zero-transfer-dense-verification-20261211.md)
+
 ## December 11 — Ordered AArch64 branch likelihood and derivative trials
 
 The actual integrated Mac executable verified all 560 successful

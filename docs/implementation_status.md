@@ -1,3 +1,14 @@
+## December 11 — Omit zero-transfer work from independent verification
+
+The dense verifier skips unused zero-transfer recipient projections and
+eligible AArch64 factorization updates whose products are positive zero.
+At 120 evaluations on 10,000-copy X1 simulations, GTR+R4 verification
+fell from 23.26 to 4.59 seconds and LG+R4 from 26.65 to 7.55 seconds.
+Likelihoods, tree, RF and trace matched, with peak RSS within 1 MiB.
+GNU AArch64 passed 78 CTests. macOS passed 111 CTests and verified
+all 560 standing runs.
+[Matched verification runs and conditions](validation/zero-transfer-dense-verification-20261211.md)
+
 ## December 11 — Ordered AArch64 branch likelihood and derivative trials
 
 The Linux AArch64 edge scorer can process two four-category

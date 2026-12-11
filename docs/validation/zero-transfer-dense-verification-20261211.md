@@ -1,0 +1,43 @@
+# Zero-transfer work in independent reconciliation verification
+
+The independent batched verifier skips recipient means when the transfer
+coefficient is positive zero. Its normalized operands are finite and
+nonnegative, so the transfer source is zero with the original arithmetic.
+It still assembles the full dense system, factors it with the same pivoting,
+and checks each right-hand-side residual.
+
+In the qualified GNU AArch64 build, the dense factorization can omit an
+update of an originally sparse reference system when the multiplier is
+negative zero and every participating pivot entry has a finite negative
+sign. Each skipped product is positive zero. Subtracting it preserves the
+old value, including the sign of zero under the guarded rounding mode.
+
+## Shirokane fixed-work comparisons
+
+Both arms used the same eight pinned physical cores within each job, fixed
+branches and rates, positive X1 eta, and a 120-evaluation safety ceiling.
+The GTR+R4 input was Simulation X1 B with 10,000 copies and 768 nucleotide
+columns. The LG+R4 input was Simulation X1 A with 10,000 copies and 768
+amino-acid columns. The zero-transfer comparisons reproduced the exact
+likelihood components, fitted state, rooted tree with lengths, RF to truth
+and ordered trace. Every archive and listed output file passed its digest
+check. All the FreeRate comparisons below ended at the evaluation ceiling.
+
+| Job | Input | RF to truth | Final verification s | Whole wall s | Process CPU s | Peak RSS MiB | Other busy core equivalents |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 135280246 | GTR+R4, transfer 0 | 128 | 23.26 → 4.59 | 27.20 → 8.43 | 28.08 → 9.10 | 2356.62 → 2356.56 | 0.74 → 0.66 |
+| 135280247 | LG+R4, transfer 0 | 124 | 26.65 → 7.55 | 32.43 → 13.38 | 32.80 → 13.93 | 5212.75 → 5212.00 | 3.89 → 1.66 |
+
+The GTR+R4 job ran baseline first on pca12. The LG+R4 job ran candidate
+first on pca10. Competing load differed across the LG+R4 arms. In the
+separate join-only controls, process CPU fell from 29.40 to 13.38 seconds
+on GTR+R4 and from 33.67 to 16.65 seconds on LG+R4. The factorization-only
+controls reduced reference factorization from 2.310 to 0.036 seconds on
+GTR+R4 and from 2.232 to 0.037 seconds on LG+R4. These controls used the
+same fixed-work inputs and also matched their complete outputs.
+
+The installed AArch64 build passed 78 CTests in job 135280245. The
+integrated macOS executable passed 111 Release/reference CTests. Its
+standing run verified 560 execution keys, output inventories and 336
+exact fitted states, diagnostics and ordered traces.
+[Standing five-method comparison](../five_method_comparison.md)

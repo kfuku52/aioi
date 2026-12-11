@@ -2069,12 +2069,19 @@ std::vector<Inside> UndatedDtl::join_batched(const std::vector<std::pair<const I
     const auto& p=*impl_;std::vector<Inside> results(operands.size());std::vector<std::vector<double>> sources;
     sources.reserve(operands.size());
     constexpr std::size_t max_recipient_cache_bytes=16*1024*1024;
+    const bool zero_transfer=p.parameters.transfer==0. && !std::signbit(p.parameters.transfer);
     const bool reuse_means=p.parameters.transfer>0 && operands.size()>=32 && p.n>=1024 &&
         !MemoryBudget::current() &&
         operands.size()<=max_recipient_cache_bytes/(2*sizeof(double))/p.n;
     // Operands are immutable for the lifetime of this batch.
     std::unordered_map<const Inside*,std::vector<double>> means;
     if(reuse_means) means.reserve(2*operands.size());
+    // The transfer coefficient is positive zero and the normalized states
+    // are finite and nonnegative. Keep the original source and dense solve.
+    if(zero_transfer) {
+        p.join_means_left.assign(p.n,0.);
+        p.join_means_right.assign(p.n,0.);
+    }
     const auto cached_means=[&](const Inside* observation) -> const std::vector<double>& {
         const auto [entry,added]=means.try_emplace(observation);
         if(added) p.recipient_means(observation->values,entry->second);
@@ -2092,7 +2099,7 @@ std::vector<Inside> UndatedDtl::join_batched(const std::vector<std::pair<const I
         result.log_scale=u.log_scale+v.log_scale+label_scale;
         // Owned by this independent reference backend. Reuse its recipient
         // scratch; no optimized numerical state or term ordering is shared.
-        if(!reuse_means) {
+        if(!zero_transfer && !reuse_means) {
             p.recipient_means(u.values,p.join_means_left);
             p.recipient_means(v.values,p.join_means_right);
         }

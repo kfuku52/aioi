@@ -123,6 +123,12 @@ DenseLu::DenseLu(std::vector<double> matrix,bool reference):n_(static_cast<std::
     TimingScope timing(reference_?TimingPhase::reference_lu_factorization:TimingPhase::dtl_lu_factorization);
     if(!n_||n_*n_!=a_.size()) throw Error(ExitCode::numerical,"Dense LU requires a nonempty square matrix");
     prepare_residual_patterns();
+#if AIOI_ARM_LU_INTRINSICS
+    const bool sparse_reference=reference_ && arm_lu_mode(n_)!=ArmLuMode::off &&
+        residual_patterns_.size()==n_ && residual_differences_.size()<=16*n_ &&
+        std::all_of(residual_patterns_.begin(),residual_patterns_.end(),
+            [](const RowPattern& row) {return row.usable && row.common==0.;});
+#endif
     const std::size_t panel_width=!reference_ && n_>=511 ? 32 : n_;
 #if AIOI_NATIVE_AVX20_ENABLED
     const bool vector_panels=panel_width<n_ && dense_avx::available_512();
@@ -143,9 +149,20 @@ DenseLu::DenseLu(std::vector<double> matrix,bool reference):n_(static_cast<std::
             // columns on the selected row in the original elimination order.
             if(end<n_) for(std::size_t p=begin;p<k;++p)
                 update(pivot_row,a_.data()+p*n_,pivot_row[p],end,n_);
+#if AIOI_ARM_LU_INTRINSICS
+            // A negative zero multiplied by any of these coefficients
+            // is positive zero. Subtracting it leaves even signed zeros unchanged.
+            const bool negative_zero_is_identity=sparse_reference &&
+                std::all_of(pivot_row+k+1,pivot_row+end,[](double value) {
+                    return std::isfinite(value) && std::signbit(value);
+                });
+#endif
             for(std::size_t i=k+1;i<n_;++i) {
                 auto* row=a_.data()+i*n_;
                 const double multiplier=row[k]/=pivot_row[k];
+#if AIOI_ARM_LU_INTRINSICS
+                if(negative_zero_is_identity && multiplier==0. && std::signbit(multiplier)) continue;
+#endif
                 update(row,pivot_row,multiplier,k+1,end);
             }
         }
