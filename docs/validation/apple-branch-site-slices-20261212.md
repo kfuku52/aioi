@@ -92,3 +92,19 @@ ordered traces.
 The raw timing records are under `apple-gtr-branch-slices-dec12-mac`
 and `apple-dna-branch-slices-product-mac` in the December 11–12
 benchmark workspace. [Standing five-method comparison](../five_method_comparison.md)
+
+### Held-out GTR+R4 locus
+
+Kew 4.0 locus 4691 (TL17) has 10,000 taxa and 552 nucleotide
+columns, all distinct site patterns. The median depth was 33
+and 10,566 of 19,998 edges were deeper than 32. The installed
+build ran first on the same Apple M2 Max with eight requested
+threads and the registered starting tree. It reached 549,999
+evaluations in 14.92 seconds, compared with 27.91 seconds for the
+preceding build. Branch optimization took 27.07 → 14.08 seconds.
+Process CPU was 27.89 → 36.79 seconds and peak RSS was
+1724.78 → 1726.78 MiB. Both retained 33,781 branch updates,
+sequence log-likelihood −690,863.0679301488 and RF 0 to the
+starting tree. The fitted model, branch lengths, diagnostics and
+trace matched. Both reached the evaluation ceiling in
+initialization. [Registered TL17 inputs](../../benchmarks/cpu_budget_r4/kew_4691_suite.json)
