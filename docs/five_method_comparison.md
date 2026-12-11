@@ -91,6 +91,22 @@ zero. The common ceiling allows different elapsed times and counts.
 
 [16-core Shirokane initial-fit comparisons](validation/arm-protein-model-fit-bands-20261211.md#eight-concurrent-trials-on-16-aarch64-cores)
 
+The native Shirokane AArch64 suite in job 135281148 also verified all
+560 rows. It used one pinned core on pca12. The 336 fresh candidate
+fits ran at 22:50:49–23:26:13 JST on December 11. The 224 GeneRax
+rows reuse the verified exact keys from this job's baseline at
+22:05:34–22:49:03 JST. All 336 fitted outputs and traces matched
+the native baseline. Missing, unavailable, failed, partial and
+timed-out counts were zero. Each fit had a 60-second wall ceiling.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 2.1311 | 11.92 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0939 | 2.1665 | 12.44 |
+| aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 3.0505 | 10.21 |
+| aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 3.3829 | 10.27 |
+| aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 11.3247 | 11.44 |
+
 ## December 11 — Reduce exact sparse residual products on AArch64
 
 The integrated Mac executable verified all 560 one-worker JC runs

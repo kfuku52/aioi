@@ -86,6 +86,14 @@ seconds and peak RSS 3175.94 → 3151.00 MiB. The run completed the
 configured single NNI round. This workload uses a different initial
 fit path from the private fixed-branch bands.
 
+The fitted-branch, sequence-only Kew control (135281865) also used
+the shared native sequence backend with 16 fit workers in both
+arms. It matched the 1,599,999-evaluation endpoint and the paired
+tree RF was zero. Whole time was 1022.55 → 1018.06 seconds and peak
+RSS was 4001.38 → 4002.00 MiB on pca07. The native one-worker
+standing suite (135281148) verified all 560 rows and all 336 paired
+fitted models, diagnostics and ordered traces.
+
 ## Concurrent initial fit trials on 16 cores
 
 For the same eligible AArch64 banded workspace, an initial fit with 16
