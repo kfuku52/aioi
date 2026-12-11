@@ -4,7 +4,7 @@ Large transfer models can certify a projection when its paired
 operand is already cached. The native 10,000-tip GTR+R4 replay
 certified 43,962 projections, took 106.08 → 96.76 seconds at
 1,200 evaluations and added 0.50 MiB of peak RSS. In the
-paired LG+R4 prototype, elapsed fell from 126.36 to 111.56
+installed LG+R4 replay, elapsed fell from 122.52 to 108.50
 seconds. Both replays preserved likelihoods, branches, topology,
 RF and search traces. GNU AArch64 passed 78 CTests. macOS
 passed 111 CTests and verified all 560 standing results.

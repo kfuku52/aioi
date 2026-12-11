@@ -184,6 +184,19 @@ Each pair reproduced its 59,989 evaluations, scientific
 output, RF and ordered trace. The integrated Mac build passed
 111 CTests and the native AArch64 build 135277059 passed 78.
 
+The installed scheduler was then replayed on Shirokane. GTR+R4
+took 883.96 → 207.39 seconds with peak RSS 2592.19 → 3148.94
+MiB (135277060). LG+R4 took 941.93 → 256.29 seconds with peak
+RSS 5711.06 → 6007.75 MiB (135277061). Each pair matched
+19,997 evaluations, likelihoods, branch-labelled trees, ordered
+traces and RF. Competing activity was 0.88 → 0.13 and
+1.90 → 1.18 equivalent cores, respectively.
+
+At 135 search seconds on Shirokane (135277062), the scheduler
+kept the ordinary serial scan. The two runs charged 2,790
+and 2,784 evaluations and matched the final tree, likelihood
+and RF 126. Both peaked at 2592.25 MiB.
+
 Separate Shirokane ABBA comparisons at eight cores removed the
 per-worker warmup and still matched all 19,996 binary64 scores
 (135276079–80). Mean LG kernel wall was 134.32 → 135.08 seconds.
@@ -225,6 +238,14 @@ exact scientific endpoint, recipient aggregation took
 Peak RSS increased from 2433.12 to 2433.62 MiB. Competing
 activity was 1.84 → 1.92 equivalent cores. The integrated Mac
 build passed 111 CTests and verified all 560 standing results.
+
+The installed LG+R4 replay (135277455) certified 53,751 of
+53,865 projections. At the same 1,200 evaluations and exact
+scientific endpoint, recipient aggregation took 26.20 → 13.27
+seconds and whole wall fell from 122.52 to 108.50 seconds.
+Process CPU fell from 157.01 to 143.41 seconds. Peak RSS
+was 5284.06 → 5283.12 MiB and competing activity averaged
+0.77 → 1.16 equivalent cores.
 
 ### Bounds on compact species-count storage
 
