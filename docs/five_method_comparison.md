@@ -1,3 +1,34 @@
+## December 11 — Unrestricted SPR with an explicit memory limit
+
+The registered JC comparison used one worker, a 60-second wall
+ceiling and up to 500,000 aioi evaluations per fit. The Mac run
+measured 336 candidate fits from 12:08:19 to 12:10:31 JST. The
+224 GeneRax fits reused verified exact keys from October 13,
+17:18:28–17:19:23 JST, on the same host. Shirokane job 135261529
+ran the installed GCC 13.2 builds on one pinned core on node-5dc31.
+The 560 baseline fits ran from 12:14:59 to 12:19:30 JST, and the
+336 fresh candidate fits ran from 12:19:51 to 12:23:33 JST. The
+candidate reused the 224 GeneRax results from the same job.
+
+| Platform | Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Mac | GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| Mac | GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| Mac | aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 0.2542 | 7.11 |
+| Mac | aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 0.2320 | 7.31 |
+| Mac | aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 0.5639 | 9.23 |
+| Shirokane | GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.1966 | 12.36 |
+| Shirokane | GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0939 | 0.2011 | 12.36 |
+| Shirokane | aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 0.4255 | 9.25 |
+| Shirokane | aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 0.3919 | 9.26 |
+| Shirokane | aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 1.0037 | 10.17 |
+
+All 560 scientific rows and 336 paired aioi fitted states matched
+on each platform. Failed, partial, timeout and missing counts were
+zero. The 256 MiB GTR+R4 and LG+R4 tests exercise unrestricted SPR
+separately from this registered JC suite.
+[Unrestricted SPR measurements](validation/unrestricted-spr-ranking-memory-20261211.md)
+
 ## December 11 — Unrestricted SPR ranking memory
 
 The Mac candidate ran 336 fresh aioi fits from 11:46:18 to

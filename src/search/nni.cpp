@@ -1391,7 +1391,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             // candidates eligible for greedy batching need to survive the scan.
             const bool compact_ranked=keep_ranked && size && *size>=4 && options.optimize_branches &&
                 !radius && !filter && !learn && !model.local_msc && !options.mad_rooting &&
-                !MemoryBudget::current() && !small_spr &&
+                !small_spr &&
                 (taxa>=4096 || std::getenv("AIOI_TEST_SPR_RANK_STREAM")) &&
                 std::ranges::none_of(ranked,[](const auto& entry){return std::holds_alternative<SprMove>(entry.source);});
             std::array<std::size_t,4> exploratory_ordinals{};
@@ -1884,7 +1884,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                         rank_streamed({ordinal,move,candidate.score});
                         ++next_materialized;
                     } else {
-                        if(!prepared) {
+                        if(!prepared && ranked_spr_radius) {
                             if(can_batch_spr(0,replay.unrestricted_size()))
                                 batch.emplace(current,seq.compressed_patterns(),seq.current_substitution(),0,options.spr_scoring_workers);
                             grafts=prepare_dtl_grafts(bool(batch),0,[raw](std::size_t required){return raw>=required;});
@@ -1892,7 +1892,10 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                         }
                         Candidate candidate{{},model.eta,"spr",move};
                         const auto placement=replay.view();
-                        if(!evaluate_spr(placement,move,candidate.score,batch,grafts.get())) {commit();return result;}
+                        const bool complete=ranked_spr_radius?
+                            evaluate_spr(placement,move,candidate.score,batch,grafts.get()):
+                            evaluate(placement.tree(),candidate.score);
+                        if(!complete) {commit();return result;}
                         retain(candidate,&placement.tree());
                         rank_streamed({ordinal,move,candidate.score});
                     }

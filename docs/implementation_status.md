@@ -2,7 +2,11 @@
 
 Eligible full SPR scans retain score prefixes and exploration
 positions, and rescore the original placement order after a
-parameter update. In a ten-round diagnostic on the 502-copy
+parameter update. The stream also supports explicit memory limits
+and uses the ordinary memory-planned scorer when replaying candidates.
+All 24 paired GTR+R4 and LG+R4 fixtures at 256 MiB reproduced the
+fitted state, tree, trace and search counts, including 12 fixed-η
+DTLX fits. In a ten-round diagnostic on the 502-copy
 Triphyophyllum GTR+R4 alignment, peak RSS fell 559.60 → 429.48
 MiB. The fitted state, tree, trace and all 10,337,498 evaluations
 matched. The 502-copy LG+R4 run reached the same ordinary stop

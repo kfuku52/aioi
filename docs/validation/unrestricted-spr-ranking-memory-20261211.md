@@ -86,6 +86,17 @@ The standalone ranking check also streamed 399,539,006 generated
 scores and reproduced the expected score prefixes and exploration
 positions.
 
+With a 256 MiB memory limit the same path retained the rank prefixes
+and replayed candidates through the memory-planned scorer. A second
+diagnostic used both substitution models, three refinement counts
+and two staging settings with sequence likelihood alone and with
+DTLX at fixed η = 0.2. All 24 pairs reached their ordinary stops
+with identical fitted parameters, scores, trees, traces and search
+counts. The logs recorded candidate rescoring in all 12 DTLX pairs.
+The installed GNU build passed 78 CTests. Mac passed 111 reference
+CTests and three focused sanitizer CTests. The explicit 2 GiB
+fitted-tree replays on Shirokane are queued as job 135260435.
+
 [Standing five-method comparison](../five_method_comparison.md)
 
 The signed command lines, binary and input digests, observations,
