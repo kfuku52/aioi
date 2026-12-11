@@ -1,3 +1,25 @@
+## December 12 — Screen zero-likelihood SPR placements at zero loss
+
+All 560 one-worker JC fits passed under the common 60-second wall
+ceiling. The 336 fresh aioi fits at 00:07:58–00:10:06 JST on December
+12 reproduced the fitted results, diagnostic likelihoods and ordered
+search traces. The added backend bookkeeping raised the reported peak
+DTL rate-cache accounting by 168 bytes in those rows. The 224 GeneRax
+timings reuse exact keys and verified inventories from October 13 at
+17:18:28–17:19:23 JST. Missing, unavailable, failed, partial and
+timed-out counts were zero. The ceiling permits different elapsed
+times and evaluation counts.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 0.2411 | 7.08 |
+| aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 0.2278 | 7.36 |
+| aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 0.5662 | 9.21 |
+
+[Large-tree audit and comparisons](validation/zero-transfer-spr-20261207.md#exact-zero-likelihood-spr-placements-with-complete-detection-and-no-loss)
+
 ## December 11 — Batch fixed-model unrestricted SPR with either progress setting
 
 The integrated macOS executable verified 560 one-worker JC runs under

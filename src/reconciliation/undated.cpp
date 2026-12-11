@@ -260,6 +260,45 @@ struct UndatedDtl::Impl {
     using Value=std::shared_ptr<const CachedInside>;
     mutable std::weak_ptr<const detail::CandidateEpoch> prepared_owner;
     mutable std::uint64_t prepared_revision=0;
+    bool lossless_spr=false;
+    mutable std::weak_ptr<const detail::CandidateEpoch> quick_spr_owner;
+    mutable std::uint64_t quick_spr_revision=0;
+    mutable std::vector<NodeId> quick_spr_states;
+
+    bool incompatible_without_loss(const Tree& tree,const std::weak_ptr<const detail::CandidateEpoch>& owner,
+                                   std::uint64_t revision,std::span<const NodeId> changed) const {
+        const auto set=[&](NodeId id) {
+            const auto& children=tree.nodes[id].children;
+            if(children.empty()) {
+                const auto mapped=leaf_index.at(mapping.at(tree.nodes[id].label));
+                quick_spr_states[id]=context->leaf_nodes[mapped];
+                return;
+            }
+            const auto a=quick_spr_states[children[0]],b=quick_spr_states[children[1]];
+            auto target=n;
+            if(a!=n && b!=n) {
+                if(a==b) {
+                    if(pd[a]>0.) target=a;
+                } else if(const auto parent=species.nodes[a].parent;parent && parent==species.nodes[b].parent) {
+                    target=*parent;
+                }
+            }
+            quick_spr_states[id]=target;
+        };
+        const bool same_producer=!quick_spr_owner.owner_before(owner) && !owner.owner_before(quick_spr_owner);
+        const bool consecutive=same_producer && (revision==quick_spr_revision || revision==quick_spr_revision+1);
+        if(!consecutive) {
+            quick_spr_owner.reset();
+            quick_spr_states.resize(tree.nodes.size());
+            for(auto id:postorder(tree)) set(id);
+            quick_spr_owner=owner;
+        } else if(revision!=quick_spr_revision) {
+            for(auto id:changed) set(id);
+        }
+        quick_spr_revision=revision;
+        const auto root=quick_spr_states[tree.root];
+        return root==n || q[root]==0.;
+    }
     mutable std::vector<Value> evaluation_values;
     mutable std::vector<NodeId> evaluation_touched;
     struct Shape {
@@ -1212,6 +1251,11 @@ struct UndatedDtl::Impl {
             return current;
         };
         e=solve_extinction(false);
+        // With zero observed extinction, the triangular solve introduces no
+        // new support. The two children can meet in one species by duplication
+        // or at their common immediate parent by speciation.
+        lossless_spr=triangular && reuse_inside && n>=511 && parameters.loss==0. &&
+            context->complete_detection && std::ranges::all_of(e,[](double value) {return value==0.;});
         // At full tip detection the biological and observed fixed points have
         // identical boundary terms, iterates and residuals.
         e_ext=optimized && context->complete_detection ? e : solve_extinction(true);
@@ -1960,6 +2004,7 @@ std::optional<ReconciliationScore> detail::SprNeighborhoodStream::next(SprMove m
 
 std::size_t UndatedDtl::working_memory_bytes() const {
     const auto& p=*impl_;std::size_t bytes=sizeof(Impl)+p.cache_stats.bytes+p.direction_bytes;
+    bytes+=p.quick_spr_states.capacity()*sizeof(NodeId);
     bytes+=p.root_species.capacity()*sizeof(std::size_t)+p.root_layout.capacity()*sizeof(std::vector<NodeId>);
     for(const auto& edges:p.root_layout) bytes+=edges.capacity()*sizeof(NodeId);
     for(const auto* v:std::array<const std::vector<double>*,15>{&p.ps,&p.pd,&p.pt,&p.pl,&p.e,&p.e_ext,&p.certificate,&p.dense_system,&p.diagonal,&p.left,&p.right,&p.solve_next,&p.solve_means,&p.join_means_left,&p.join_means_right}) bytes+=v->capacity()*sizeof(double);
@@ -2715,7 +2760,19 @@ ReconciliationScore UndatedDtl::evaluate(const CandidateTreeView& view,double et
     const Impl::RootMeansScope root_means{*impl_};
     impl_->discard_leaf_observations_if_limited();
     MemoryBudget::poll();
-    return evaluate_optimized(view.tree(),eta,&view);
+    const auto& tree=view.tree();
+    if(eta==0. && impl_->lossless_spr && tree.nodes.size()>=8191 &&
+       !view.spr_edits_.empty() && !MemoryBudget::current()) {
+        auto& p=*impl_;
+        TimingScope screen(TimingPhase::reconciliation_evaluate);
+        timing_count(TimingCounter::dtl_lossless_spr_checks);
+        if(p.incompatible_without_loss(tree,view.owner_,view.revision_,view.changed_)) {
+            timing_count(TimingCounter::dtl_lossless_spr_zero);
+            const double correction=p.ascertainment?-std::log(p.z):0.;
+            return {negative_infinity,correction,negative_infinity,0};
+        }
+    }
+    return evaluate_optimized(tree,eta,&view);
 }
 ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,const CandidateTreeView* view) const {
     if(impl_->reference_solve==ReferenceSolve::batched) return evaluate_batched(tree,eta);

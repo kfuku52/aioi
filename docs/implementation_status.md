@@ -1,3 +1,14 @@
+## December 12 — Screen zero-likelihood SPR placements at zero loss
+
+Large SPR searches with complete detection and zero transfer, loss and
+eta use exact species compatibility to identify zero reconciliation
+likelihoods. On Shirokane, 10,000-copy Simulation B replays at 1.2
+million evaluations took 138.59 → 55.84 seconds for GTR+R4 and
+120.93 → 80.25 seconds for LG+R4. Likelihoods, tree, RF and trace
+matched, with peak RSS within 1 MiB. GNU AArch64 passed 78 CTests.
+macOS passed 111 CTests and verified all 560 standing fits.
+[Matched runs and structural-zero audit](validation/zero-transfer-spr-20261207.md#exact-zero-likelihood-spr-placements-with-complete-detection-and-no-loss)
+
 ## December 11 — Batch fixed-model unrestricted SPR with either progress setting
 
 Large fixed-model FreeRate searches with fixed branches now admit

@@ -83,3 +83,51 @@ Every likelihood was finite when the ordinary value was finite. The
 largest absolute difference was 1.10e-11. Median wall was 3.84 s in the
 ordinary comparison and 0.82 s with four workers, with median peak RSS
 84.79 MiB and 219.09 MiB. A complete CLI search is a separate check.
+
+## Exact zero-likelihood SPR placements with complete detection and no loss
+
+When transfer, loss and eta are zero and detection is complete, the
+observed extinction vector is zero. The inside row for any gene clade
+can then have nonzero mass in at most one species. A duplication
+requires both child rows in the same species. A speciation requires
+the two child rows in sibling species branches. An incompatible root
+or a root outside the origin prior has zero likelihood. The screen
+uses these rules to identify zero likelihoods and sends potentially
+compatible placements through the ordinary reconciliation score.
+
+The screen uses the native SPR cursor's changed nodes. It initializes
+all states when a cursor changes or an evaluation skips revisions.
+Admission requires the default memory policy, at least 511 species-tree
+nodes and at least 8,191 gene-tree nodes. The added regression compares
+against the ordinary rooted-tree scorer, exercises both outcomes and
+skipped cursor revisions, and checks the positive-eta and positive-loss
+controls.
+
+The paired Shirokane experiments used eight pinned physical cores and
+the verified Simulation B endpoints from the 12-hour study. GTR+R4
+had 768 nucleotide columns and LG+R4 had 256 amino-acid columns.
+Both fitted models used 10,000 copies across 1,000 species. The
+1.2-million-evaluation prototypes matched the final tree, fitted model,
+component and joint likelihoods, RF and ordered trace. GTR+R4 took
+138.69 → 57.06 seconds and LG+R4 took 122.41 → 79.76 seconds.
+
+The separate GTR+R4 audit (135284361) recomputed every screened
+zero with the ordinary scorer. All 254,889 zeros agreed across 255,003
+checked placements. The positive-loss LG+R4 control (135284362)
+reproduced its 350,000-evaluation result with the screen unused.
+
+The installed GNU AArch64 build (135285190) passed 78 native CTests.
+Its paired CLI runs used the same fixed-work protocol and reproduced
+the scores, fitted models, trees, RF and ordered traces. Both models
+screened 1,178,875 zeros among 1,180,003 checked placements. Whole
+process CPU and GNU peak RSS are in the table. Other activity averaged
+3.11 → 3.27 equivalent pinned cores for GTR+R4 and 1.02 → 0.96
+for LG+R4.
+
+| Job | Model | Whole wall s | Reconciliation evaluation s | CPU s | Peak RSS MiB | RF to truth |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 135285191 | GTR+R4 | 138.59 → 55.84 | 87.16 → 4.35 | 192.79 → 142.00 | 2426.69 → 2427.50 | 24 |
+| 135285192 | LG+R4 | 120.93 → 80.25 | 41.82 → 2.50 | 344.82 → 304.55 | 4577.94 → 4578.75 | 44 |
+
+The macOS Release/reference build passed 111 CTests, including the
+expanded reconciliation regression. It verified [560 standing fits](../five_method_comparison.md).

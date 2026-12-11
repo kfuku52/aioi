@@ -18,6 +18,48 @@ std::string balanced(std::span<const std::string> labels) {
     const auto split=labels.size()/2;
     return "("+balanced(labels.first(split))+","+balanced(labels.subspan(split))+")";
 }
+void check_lossless_spr_screen() {
+    std::vector<std::string> species,genes;
+    std::map<std::string,std::string> mapping;
+    for(unsigned i=0;i<256;++i) species.push_back("s"+std::to_string(i));
+    for(unsigned i=0;i<4096;++i) {
+        genes.push_back("g"+std::to_string(i));
+        mapping.emplace(genes.back(),species[i/16]);
+    }
+    const auto s=aioi::parse_newick(balanced(species)+";",true);
+    const auto g=aioi::parse_newick(balanced(genes)+";",false);
+    const auto observations=quality(s,1.);
+    const aioi::DtlParameters rates{.2,0.,0.};
+    aioi::UndatedDtl screened(s,observations,mapping,rates,"crown");
+    aioi::UndatedDtl ordinary(s,observations,mapping,rates,"crown");
+    aioi::TimingSession timing(true);
+    std::size_t impossible=0,feasible=0;
+    for(auto radius:{std::size_t{0},std::size_t{4}}) {
+        aioi::SprCandidates candidates(g,radius);
+        for(unsigned i=0;i<64 && candidates.next();++i) {
+            if(i%11==5) continue; // Resume after a gap in the producer revision.
+            const auto view=candidates.view();
+            const auto fast=screened.evaluate(view,0.);
+            const auto full=ordinary.evaluate(view.tree(),0.);
+            expect(fast.log_likelihood==full.log_likelihood && fast.log_unconditional==full.log_unconditional &&
+                   fast.log_ascertainment_correction==full.log_ascertainment_correction,
+                   "The zero-loss SPR screen changed a candidate likelihood");
+            if(std::isfinite(full.log_likelihood)) ++feasible;
+            else ++impossible;
+        }
+    }
+    const auto checks=static_cast<std::size_t>(aioi::TimingCounter::dtl_lossless_spr_checks);
+    const auto zeros=static_cast<std::size_t>(aioi::TimingCounter::dtl_lossless_spr_zero);
+    expect(impossible && feasible && timing.counters()[checks]==impossible+feasible && timing.counters()[zeros]==impossible,
+           "The zero-loss SPR fixture did not exercise both outcomes");
+
+    aioi::SprCandidates candidates(g,0);
+    expect(candidates.next(),"Missing SPR control placement");
+    const auto view=candidates.view();
+    screened.evaluate(view,.2);
+    screened.with_parameters({.2,0.,.005})->evaluate(view,0.);
+    expect(timing.counters()[checks]==impossible+feasible,"The zero-loss SPR screen changed another model");
+}
 void check_medium_copy_counts() {
     std::vector<std::string> species,genes;
     std::map<std::string,std::string> mapping;
@@ -87,6 +129,7 @@ int main() {try {
     }
     expect(hits>0,"Raw virtual joins were never reused");expect(clears>0,"Cache eviction was not exercised");
     check_medium_copy_counts();
+    check_lossless_spr_screen();
     const auto single=aioi::parse_newick("A;",true);
     for(double detection:{1.0,std::nextafter(1.0,0.0),.8}) {
         const aioi::DtlParameters no_events{0,0,0};
