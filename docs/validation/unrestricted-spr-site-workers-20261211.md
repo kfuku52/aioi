@@ -72,4 +72,21 @@ reference CTests on Mac. Shirokane jobs 135266958–135266960 compare
 the installed CLI on two simulated inputs and empirical Kew.
 The native standing suite is job 135266962.
 
+## Site preparation for short blocks
+
+A large unrestricted SPR scan now sizes its preparation team from
+the sites in each block. On eight-core LG+R4 runs, a block of eight
+sites can use four preparation workers while scoring still uses
+eight workers. Both Shirokane comparisons visited the same 600,000
+placements and reproduced all scores bit for bit. Wall and CPU
+times are means of two repeats. RSS is the maximum per arm.
+
+| Job | 10,000-tip input | Wall s | Process CPU s | Peak RSS MiB |
+| ---: | --- | ---: | ---: | ---: |
+| 135267096 | Simulation B LG+R4 | 74.27 → 59.88 | 289.80 → 292.53 | 1148.62 → 1148.62 |
+| 135267097 | Kew LG+R4 | 137.76 → 111.16 | 539.09 → 543.63 | 1185.75 → 1185.81 |
+
+The installed build passed 78 native CTests. Job 135267497 measures
+the Kew CLI path, and job 135267498 runs the native standing suite.
+
 [Standing five-method comparison](../five_method_comparison.md)

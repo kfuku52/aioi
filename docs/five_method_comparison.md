@@ -1,3 +1,11 @@
+## December 11 — Preparation workers for short SPR site blocks
+
+Shirokane job 135267498 is refreshing the registered standing suite
+on the installed executable, with 112 inputs per method. The
+large simulated and empirical tests reproduced all 600,000 placement
+scores in each pair.
+[Fixed-work sequence scoring](validation/unrestricted-spr-site-workers-20261211.md#site-preparation-for-short-blocks)
+
 ## December 11 — Sixteen workers for AArch64 protein branch updates
 
 Shirokane job 135267408 is refreshing the registered five methods

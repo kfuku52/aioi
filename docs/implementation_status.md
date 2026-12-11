@@ -1,3 +1,13 @@
+## December 11 — Short SPR site blocks use several preparation workers
+
+Large unrestricted SPR passes now select the preparation width from the
+number of sites in each block. With LG+R4 on eight Shirokane cores,
+isolated scoring of the same 600,000 placements took 74.27 → 59.88
+seconds on Simulation B and 137.76 → 111.16 seconds on Kew. Every
+score matched, and peak RSS changed by less than 1 MiB. The installed
+build passed 78 native CTests.
+[Measurements and scope](validation/unrestricted-spr-site-workers-20261211.md#site-preparation-for-short-blocks)
+
 ## December 11 — Sixteen workers for AArch64 protein branch updates
 
 The eligible LG+R4 sequence branch path can use 16 workers when the

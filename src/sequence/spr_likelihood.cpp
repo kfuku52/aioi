@@ -860,7 +860,8 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         for(std::size_t begin=0;begin<patterns.masks.size();begin+=block) {
             if(CpuBudget::expired()) return false;
             const auto width=std::min(block,patterns.masks.size()-begin);
-            const auto prep_workers=count>8?std::max<std::size_t>(1,std::min(count,width/2)):count;
+            const auto prep_workers=count>8 || parallel_broad
+                ? std::max<std::size_t>(1,std::min(count,width/2)) : count;
             if((large_local || parallel_broad) && prep_workers>1 && width>=2*prep_workers) {
                 // Each worker fills its site range in both passes. Graft
                 // scoring starts after the preparation workers have joined.
