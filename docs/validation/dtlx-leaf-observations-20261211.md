@@ -47,4 +47,6 @@ The integrated macOS build passed all 111 CTests. The standing
 comparison verified all 560 scientific rows and all 336 fitted
 states and ordered traces. The one diagnostic field that changed
 reports 72 additional accounted bytes for three backend cache
-headers. Native job 135271442 refreshes the standing suite.
+headers. Native job 135271442 verified those same 560 results,
+336 fitted states and ordered traces and the corresponding
+72-byte accounting change.

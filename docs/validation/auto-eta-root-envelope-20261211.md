@@ -136,22 +136,34 @@ zero. The joint log-likelihood was −80,258.4464814963 at eta
 | ---: | ---: | ---: | ---: |
 | 171.45 → 63.33 | 1552.10 → 1453.88 | 3732.87 → 3793.27 | 799.93 → 800.36 |
 
-The trial ran first. Competing activity was 0.97 → 1.28 core
-equivalents. The GTR+R4 ordinary-stop replay is job 135257640.1.
+The LG trial ran first. Competing activity was 0.97 → 1.28 core
+equivalents.
 
-The separate seven-round-per-stage replay uses ten Triphyophyllum
-orthogroups and both GTR+R4 and LG+R4 (135257638). As of December 11
-at 17:27 JST, 18 of 20 pairs had receipts. All 17 matched-work pairs
-verified scores, trees, fitted parameters and diagnostics. Six of
-nine exact DNA pairs and six of eight exact protein pairs had lower
-wall time. The median reductions were 4.1% and 3.1%. In some
-families few root profiles qualified, and whole wall time could vary
-with the competing load. The OG0000035 protein pair hit the 2,900-second
-search ceiling in both arms at different evaluation counts
-(1,139,898 → 1,150,750). The two OG0000050 rows were queued.
+The 1,503-nucleotide GTR+R4 replay of the same orthogroup
+(135257640.1) also reached ordinary stopping in both arms, on
+eight pinned EPYC cores. Both completed 61,245,977 evaluations
+and 4,784,438 root-eta evaluations. The joint log-likelihood was
+−154,285.66222691786, the fitted model and ordered traces matched
+and paired RF was zero. Root scoring fell from 6280.32 to 2161.36
+seconds. Whole elapsed fell from 10704.99 to 6588.01 seconds,
+process CPU rose from 15,619.73 to 16,913.28 seconds and peak RSS
+was 602.41 → 625.96 MiB. Competing activity was 2.34 → 1.70 core
+equivalents. Branch optimization took 1386.71 and 1386.80 seconds.
+
+The separate seven-round-per-stage replay used ten Triphyophyllum
+orthogroups and both GTR+R4 and LG+R4 (135257638). All 20 pairs
+returned results. The 19 matched-work pairs verified scores,
+trees, fitted parameters and diagnostics. Seven of ten exact
+DNA pairs and seven of nine exact protein pairs had lower wall
+time. The median reductions were 3.7% and 4.0%. In some families
+few root profiles qualified, and whole wall time could vary
+with the competing load. The OG0000035 protein pair hit the
+2,900-second search ceiling in both arms at different evaluation
+counts (1,139,898 → 1,150,750).
 
 The integrated macOS executable passed 111 CTests and reproduced
 all 560 standing scientific records. Shirokane AArch64 build
-135271123 passed 78 native CTests. Jobs 135271124, 135271125,
-135271127 and 135271128 exercise the native standing suite and
-ordinary-stop replays.
+135271123 passed 78 native CTests. Job 135271124 verified all 560
+standing rows and all 336 matched fitted states and ordered traces.
+Jobs 135271125, 135271127 and 135271128 exercise the ordinary-stop
+replays.

@@ -7,6 +7,11 @@ on December 11 preserved all likelihoods, fitted parameters, trees
 and ordered traces. Their cache-accounting records increased by
 72 bytes per fit. The 224 GeneRax fits reused verified exact keys
 from October 13 at 17:18:28–17:19:23 JST.
+Native job 135271442 reproduced the 560 scientific records and
+336 fitted states and traces on pca17. Its fresh aioi fits were
+measured at 17:56:18–18:09:01 JST on December 11. The 224 GeneRax
+fits reused exact keys from 17:41:02–17:55:51 JST. Native cache
+accounting also increased by 72 bytes per fitted record.
 
 | Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
@@ -59,6 +64,11 @@ October 13 at 17:18:28–17:19:23 JST.
 | aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 0.2423 | 7.08 |
 | aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 0.2267 | 7.24 |
 | aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 0.5618 | 9.14 |
+
+Native job 135271124 also verified all 560 rows and 336 matched
+fitted states, diagnostics and ordered traces. The new aioi jobs
+ran on pca21 on December 11 at 17:52:57–18:05:19 JST and the 224
+GeneRax timings reused exact keys from 17:37:50–17:52:31 JST.
 
 [Empirical LG+R4 ordinary stop](validation/auto-eta-root-envelope-20261211.md#ordered-root-profile-workers-for-smaller-species-trees)
 
