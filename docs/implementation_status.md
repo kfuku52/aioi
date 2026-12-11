@@ -1,3 +1,17 @@
+## December 11 — Ordered dense verification on AArch64
+
+Eligible GCC 13 Linux AArch64 builds use vector registers for the
+existing eight-right-hand-side forward and backward substitutions.
+The installed GTR+R4 DTLX run reached its 1,200-evaluation ceiling
+in 117.40 → 113.91 seconds and used 167.23 → 146.89 process CPU
+seconds. The X1 GTR+R4 and LG+R4 fitted replays preserved joint
+likelihood, tree, fitted state and RF at the same evaluation ceilings.
+Mac passed 111 reference CTests and a focused sanitizer check,
+and verified all 560 standing records using an identical
+executable. The AArch64 build passed 78 native CTests and an
+extra dual-replay LU check.
+[Measurements and numerical checks](validation/arm-dense-reference-lu-20261211.md)
+
 ## December 11 — Certified outside recipient sums on AArch64
 
 GCC 13 Linux AArch64 now certifies eligible recipient vectors in

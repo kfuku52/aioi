@@ -12,7 +12,90 @@
 #include <cfenv>
 #include "aioi/memory.hpp"
 
+#if defined(__linux__) && defined(__aarch64__) && defined(__GNUC__) && !defined(__clang__) && \
+    __GNUC__ == 13 && defined(AIOI_ARM_ORDERED_RELEASE) && defined(__OPTIMIZE__) && defined(NDEBUG) && !defined(__FAST_MATH__)
+#include <arm_neon.h>
+#include <cstdint>
+#include <cstdlib>
+#include <cstring>
+#include <string_view>
+#define AIOI_ARM_LU_INTRINSICS 1
+#endif
+
 namespace aioi::detail {
+#if AIOI_ARM_LU_INTRINSICS
+namespace {
+struct EightLanes {
+    float64x2_t a,b,c,d;
+    explicit EightLanes(const double* x)
+        :a(vld1q_f64(x)),b(vld1q_f64(x+2)),c(vld1q_f64(x+4)),d(vld1q_f64(x+6)) {}
+    void subtract(double multiplier,const EightLanes& rhs) {
+        a=vfmsq_n_f64(a,rhs.a,multiplier);
+        b=vfmsq_n_f64(b,rhs.b,multiplier);
+        c=vfmsq_n_f64(c,rhs.c,multiplier);
+        d=vfmsq_n_f64(d,rhs.d,multiplier);
+    }
+    void store(double* x) const {
+        vst1q_f64(x,a);vst1q_f64(x+2,b);vst1q_f64(x+4,c);vst1q_f64(x+6,d);
+    }
+    void divide(double diagonal) {
+        const auto denominator=vdupq_n_f64(diagonal);
+        a=vdivq_f64(a,denominator);b=vdivq_f64(b,denominator);
+        c=vdivq_f64(c,denominator);d=vdivq_f64(d,denominator);
+    }
+};
+void forward_arm(const double* matrix,std::size_t size,double* tile) {
+    std::size_t i=0;
+    for(;size-i>=4;i+=4) {
+        const auto* a=matrix+i*size;
+        const auto* b=a+size;
+        const auto* c=b+size;
+        const auto* d=c+size;
+        EightLanes x(tile+8*i),y(tile+8*(i+1)),z(tile+8*(i+2)),w(tile+8*(i+3));
+        for(std::size_t j=0;j<i;++j) {
+            const EightLanes rhs(tile+8*j);
+            x.subtract(a[j],rhs);y.subtract(b[j],rhs);
+            z.subtract(c[j],rhs);w.subtract(d[j],rhs);
+        }
+        y.subtract(b[i],x);
+        z.subtract(c[i],x);z.subtract(c[i+1],y);
+        w.subtract(d[i],x);w.subtract(d[i+1],y);w.subtract(d[i+2],z);
+        x.store(tile+8*i);y.store(tile+8*(i+1));z.store(tile+8*(i+2));w.store(tile+8*(i+3));
+    }
+    for(;i<size;++i) {
+        const auto* a=matrix+i*size;
+        EightLanes x(tile+8*i);
+        for(std::size_t j=0;j<i;++j) x.subtract(a[j],EightLanes(tile+8*j));
+        x.store(tile+8*i);
+    }
+}
+void backward_arm(const double* matrix,std::size_t size,double* tile) {
+    for(std::size_t i=size;i-->0;) {
+        const auto* row=matrix+i*size;
+        EightLanes result(tile+8*i);
+        for(std::size_t j=i+1;j<size;++j) result.subtract(row[j],EightLanes(tile+8*j));
+        result.divide(row[i]);
+        result.store(tile+8*i);
+    }
+}
+enum class ArmLuMode { off, on, audit };
+ArmLuMode arm_lu_mode(std::size_t size) {
+    if(size<1024 || MemoryBudget::current()) return ArmLuMode::off;
+    // The compiler's ordered fused reductions were verified under the
+    // default AArch64 rounding, subnormal and exception modes.
+    std::uint64_t control=0;
+    __asm__ volatile("mrs %0, fpcr" : "=r"(control));
+    constexpr std::uint64_t special=(3ULL<<22)|(1ULL<<24)|(0x1fULL<<8)|(1ULL<<15)|3ULL;
+    if(control&special) return ArmLuMode::off;
+    static const auto mode=[] {
+        const auto* value=std::getenv("AIOI_TEST_ARM_DENSE_LU");
+        const auto option=value?std::string_view(value):std::string_view{};
+        return option=="off"?ArmLuMode::off:option=="audit"?ArmLuMode::audit:ArmLuMode::on;
+    }();
+    return mode;
+}
+}
+#endif
 bool reference_lu_prefers_paired_backward() {
 #if AIOI_NATIVE_AVX20_ENABLED
     return dense_avx::use_paired_backward();
@@ -343,6 +426,9 @@ DenseLu::Columns DenseLu::solve_columns(const Columns& rhs,Columns* products,
     std::vector<std::vector<double>> results(rhs.size());
     for(const auto& row:rhs) if(row.size()!=n_) throw Error(ExitCode::numerical,"Dense LU right-hand-side size mismatch");
     using Norm = std::array<double, tile_width>;
+#if AIOI_ARM_LU_INTRINSICS
+    const auto arm=arm_lu_mode(n_);
+#endif
     auto prepare = [&](std::size_t start,std::size_t width,std::vector<double>& tile,
                        std::vector<double>& source,Norm& norm) {
         timing_count(TimingCounter::reference_lu_batches);timing_count(TimingCounter::reference_lu_batched_rhs,width);
@@ -363,6 +449,18 @@ DenseLu::Columns DenseLu::solve_columns(const Columns& rhs,Columns* products,
         // Within each row j still increases exactly as in scalar substitution.
         // Finish the intra-block dependencies before publishing each row.
         constexpr std::size_t forward_rows=4;
+#if AIOI_ARM_LU_INTRINSICS
+        static_assert(tile_width==8);
+        std::vector<double> certified;
+        if(arm!=ArmLuMode::off) {
+            if(arm==ArmLuMode::on) {
+                forward_arm(a_.data(),n_,tile.data());
+                return;
+            }
+            certified=tile;
+            forward_arm(a_.data(),n_,certified.data());
+        }
+#endif
 #if AIOI_NATIVE_AVX20_ENABLED
         // Eight independent RHS lanes fill one AVX-512 vector on larger species matrices.
         if (n_ >= 1024 && dense_avx::available_512())
@@ -387,7 +485,12 @@ DenseLu::Columns DenseLu::solve_columns(const Columns& rhs,Columns* products,
                 }
                 std::copy(rows[row].begin(),rows[row].end(),tile.data()+i*tile_width);
             }
-        }}
+        }
+#if AIOI_ARM_LU_INTRINSICS
+        if(!certified.empty() && std::memcmp(certified.data(),tile.data(),tile.size()*sizeof(double)))
+            throw Error(ExitCode::numerical,"Arm dense LU forward differs from scalar arithmetic");
+#endif
+        }
     };
     auto backward = [&](std::vector<double>& tile) {
         {TimingScope phase(TimingPhase::reference_lu_backward);
@@ -395,6 +498,17 @@ DenseLu::Columns DenseLu::solve_columns(const Columns& rhs,Columns* products,
             substitute_sparse(tile,true);
             return;
         }
+#if AIOI_ARM_LU_INTRINSICS
+        std::vector<double> certified;
+        if(arm!=ArmLuMode::off) {
+            if(arm==ArmLuMode::on) {
+                backward_arm(a_.data(),n_,tile.data());
+                return;
+            }
+            certified=tile;
+            backward_arm(a_.data(),n_,certified.data());
+        }
+#endif
 #if AIOI_NATIVE_AVX20_ENABLED
         if(dense_avx::available()) dense_avx::backward(a_.data(),n_,tile.data());
         else
@@ -408,7 +522,12 @@ DenseLu::Columns DenseLu::solve_columns(const Columns& rhs,Columns* products,
             }
             for(std::size_t r=0;r<tile_width;++r) row[r]/=a_[i*n_+i];
             std::copy(row.begin(),row.end(),tile.data()+i*tile_width);
-        }}
+        }
+#if AIOI_ARM_LU_INTRINSICS
+        if(!certified.empty() && std::memcmp(certified.data(),tile.data(),tile.size()*sizeof(double)))
+            throw Error(ExitCode::numerical,"Arm dense LU backward differs from scalar arithmetic");
+#endif
+        }
     };
     auto finish = [&](std::size_t start,std::size_t width,std::vector<double>& tile,
                       std::vector<double>& source,const Norm& norm) {

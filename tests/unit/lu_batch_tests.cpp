@@ -96,6 +96,29 @@ void check_sparse_factor_substitution() {
         Lu::check_leaf_residual(rhs[k],products[k]);
     }
 }
+void check_large_signed_rhs() {
+    using Lu=aioi::detail::DenseLu;
+    constexpr std::size_t size=1027;
+    std::vector<double> matrix(size*size);
+    for(std::size_t i=0;i<size;++i) {
+        for(std::size_t j=0;j<size;++j)
+            matrix[i*size+j]=std::ldexp(static_cast<double>(static_cast<int>((13*i+7*j)%31)-15),-18);
+        matrix[i*size+i]+=1.;
+    }
+    std::swap_ranges(matrix.begin(),matrix.begin()+size,matrix.end()-size);
+    const Lu lu(matrix,true);
+    Lu::Columns rhs(18,std::vector<double>(size)),products;
+    for(std::size_t col=0;col<rhs.size();++col)
+        for(std::size_t i=0;i<size;++i)
+            rhs[col][i]=std::ldexp(static_cast<double>(static_cast<int>((i+3*col)%19)-9),
+                                   col%3==0?-450:static_cast<int>(col)-9);
+    const auto captured=lu.solve_leaf_columns(rhs,products);
+    for(std::size_t col=0;col<rhs.size();++col) lu.check_leaf_residual(rhs[col],products[col]);
+    for(unsigned workers:{1u,4u}) {
+        const aioi::detail::VerificationWorkers scope(workers);
+        expect(lu.solve_many(rhs)==captured,"Signed dense RHS changed with worker count");
+    }
+}
 void check_repeated_coefficient_residuals() {
     using Lu = aioi::detail::DenseLu;
     constexpr std::size_t n = 257;
@@ -295,6 +318,7 @@ int main() {try {
     check_dense_root_directions();
     check_dense_pivot_panels();
     check_repeated_coefficient_residuals();
+    check_large_signed_rhs();
     check_sparse_factor_substitution();
     check_leaf_verification_columns();
     std::uint64_t matrix_digest=14695981039346656037ULL;
