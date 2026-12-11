@@ -372,6 +372,7 @@ private:
             const auto deadline=wall?std::optional(detail::monotonic_seconds()+*wall):std::nullopt;
             const auto sample=[&](std::size_t lane,std::size_t knot) {
                 const auto remaining=deadline?std::optional(*deadline-detail::monotonic_seconds()):std::nullopt;
+                if(remaining && *remaining<=0.) return Samples{};
                 detail::CpuBudget timer(std::nullopt,detail::process_cpu_seconds,remaining);
                 return lanes_[lane]->backend->root_eta_bound_samples(directions,eta_knots[knot]);
             };

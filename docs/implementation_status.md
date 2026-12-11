@@ -1,3 +1,14 @@
+## December 11 — DTLX root sampling at the wall ceiling
+
+When the wall deadline passes before an η sample can start, the
+root sampler leaves the partial table unused and the search takes
+its normal wall-limit exit. In a controlled 253-copy GTR+R4 DTLX
+test, the previous path returned input-error exit 2. The guarded
+run returned a verified partial tree at its 180-second ceiling
+after 2,761,831 evaluations. Mac passed 111 reference CTests and
+the standing comparison verified all 560 results.
+[Standing five-method comparison](five_method_comparison.md)
+
 ## December 11 — Certified positive tree-transfer replay on AArch64
 
 Eligible GCC 13 Linux AArch64 structured solves use two binary64

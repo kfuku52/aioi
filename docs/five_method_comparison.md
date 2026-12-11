@@ -1,3 +1,25 @@
+## December 11 — DTLX root sampling at the wall ceiling
+
+Mac ran all 336 fresh candidate aioi fits from 13:01:31 to
+13:03:44 JST. The 224 GeneRax fits reused verified exact keys from
+October 13, 17:18:28–17:19:23 JST. The JC suite used one worker,
+a 60-second wall ceiling and a 500,000-evaluation aioi cap. All
+560 scientific rows and 336 paired aioi fitted states matched the
+preceding Mac build. No rows failed, timed out or were missing or partial.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 0.2479 | 7.13 |
+| aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 0.2325 | 7.22 |
+| aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 0.5817 | 9.16 |
+
+The separate 253-copy GTR+R4 DTLX diagnostic forced the η work
+deadline to expire immediately before dispatch. The candidate
+returned a verified partial fit at the normal 180-second wall ceiling.
+[Implementation and wall-limit behavior](implementation_status.md)
+
 ## December 11 — Certified positive tree-transfer replay on AArch64
 
 The registered one-worker JC suite kept its 60-second wall ceiling
