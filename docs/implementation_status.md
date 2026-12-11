@@ -1,3 +1,17 @@
+## December 11 — Unrestricted SPR ranking memory
+
+Eligible full SPR scans retain score prefixes and exploration
+positions, and rescore the original placement order after a
+parameter update. In a ten-round diagnostic on the 502-copy
+Triphyophyllum GTR+R4 alignment, peak RSS fell 559.60 → 429.48
+MiB. The fitted state, tree, trace and all 10,337,498 evaluations
+matched. Earlier 10,000-copy runs failed during unrestricted
+scanning. The new runs reached that stage with live peak RSS
+around 2.0 GiB for GTR+R4 and 2.8 GiB for LG+R4. Both remained
+in progress. Mac reference tests, the focused sanitizer tests and
+the installed GNU x86 tests passed.
+[Inputs, limits and measurements](validation/unrestricted-spr-ranking-memory-20261211.md)
+
 ## December 11 — Grouped final verification on Linux AArch64
 
 GCC 13 Linux AArch64 now runs eligible independent DTLX verification

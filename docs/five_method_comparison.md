@@ -1,3 +1,43 @@
+## December 11 — Unrestricted SPR ranking memory
+
+The Mac candidate ran 336 fresh aioi fits from 11:46:18 to
+11:48:33 JST. The 224 GeneRax fits used exact execution keys
+measured October 13 from 17:18:28 to 17:19:23 JST. The
+registered one-worker JC suite used a common 60-second wall
+ceiling and an aioi evaluation ceiling of 500,000. All 560
+scientific rows and 336 fitted aioi states matched the preceding
+Mac build. All 560 inventories and 1,120 independent RF checks
+passed.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 0.2599 | 7.08 |
+| aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 0.2379 | 7.19 |
+| aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 0.5775 | 9.13 |
+
+Shirokane job 135259325 ran the installed GNU 13.2 builds on one
+pinned core on node-09ae2. The baseline executed all 560 fits from
+11:46:37 to 11:51:51 JST. The candidate ran 336 fresh aioi fits
+from 11:52:11 to 11:56:33 JST and used the 224 exact-key
+GeneRax results from the same job. All 560 scientific rows and
+336 paired fitted states matched. The audit verified 1,120
+output inventories and 2,240 RF values across the two builds.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.2219 | 13.93 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0939 | 0.2277 | 13.94 |
+| aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 0.4735 | 10.13 |
+| aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 0.4525 | 10.20 |
+| aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 1.2228 | 11.43 |
+
+There were zero failed, partial, missing or timeout rows on both
+platforms. The large-memory experiments used separate GTR+R4 and
+LG+R4 inputs, with their own round or wall ceilings.
+[Unrestricted SPR measurements](validation/unrestricted-spr-ranking-memory-20261211.md)
+
 ## December 11 — Grouped final verification on Linux AArch64
 
 The Mac executable reproduced all 560 results from verified exact

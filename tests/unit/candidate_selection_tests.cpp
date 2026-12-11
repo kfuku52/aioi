@@ -59,8 +59,29 @@ Selection proposed_selection(const Candidates& candidates,Counts counts) {
     return result;
 }
 
+Selection streamed_selection(const Candidates& candidates,Counts counts) {
+    struct Placement {std::size_t ordinal;Score score;};
+    Selection result;
+    for(unsigned criterion=0;criterion<3;++criterion) {
+        std::vector<Placement> heap;
+        for(std::size_t i=0;i<candidates.size();++i)
+            aioi::detail::keep_candidate_score_prefix(heap,Placement{i,candidates[i].score},criterion,counts[criterion]);
+        if(heap.size()!=std::min(counts[criterion],candidates.size()))
+            throw std::runtime_error("Streamed selection stored an unexpected number of candidates");
+        std::sort_heap(heap.begin(),heap.end(),[criterion](const auto& a,const auto& b) {
+            return aioi::detail::candidate_score_precedes(a.score,a.ordinal,b.score,b.ordinal,criterion);
+        });
+        for(const auto& candidate:heap) {
+            result.prefixes[criterion].push_back(candidate.ordinal);
+            append_unique(result.ordered_union,candidate.ordinal);
+        }
+    }
+    return result;
+}
+
 void compare(const Candidates& candidates,Counts counts) {
-    if(original_selection(candidates,counts)!=proposed_selection(candidates,counts))
+    const auto original=original_selection(candidates,counts);
+    if(original!=proposed_selection(candidates,counts)||original!=streamed_selection(candidates,counts))
         throw std::runtime_error("Candidate selection changed an ordered prefix or union");
     ++equivalence_checks;
 }
