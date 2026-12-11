@@ -4,12 +4,14 @@
 #include "fixed_model_pattern_classes.hpp"
 #include "beagle_private_row_pad.hpp"
 #include "aioi/detail/codon.hpp"
+#include "aioi/detail/cpu_budget.hpp"
 #include "aioi/tree_update.hpp"
 #include "aioi/timing.hpp"
 #include "aioi/error.hpp"
 #include "aioi/memory.hpp"
 #include "aioi/detail/empirical_aa.hpp"
 #include <libhmsbeagle/beagle.h>
+#include <libhmsbeagle/BeagleImpl.h>
 #include <algorithm>
 #include <bit>
 #include <cassert>
@@ -69,8 +71,10 @@
 #define AIOI_ARM_NATIVE_BRANCH_SLICES 1
 #endif
 
+namespace beagle { BeagleImpl* getBeagleInstance(int instance); }
 namespace aioi {
 namespace {
+struct BeagleNniPruning;
 // A second scale buffer keeps long sums of BEAGLE's per-node log factors
 // accurate on large trees in both cached and fresh evaluations.
 bool group_root_scales(int tips) {return tips>=1000;}
@@ -1336,6 +1340,8 @@ struct SequenceLikelihood::Impl {
     bool root_scale_groups_ready=false;
     std::vector<int> previous_root_scale_indices;
     std::vector<unsigned char> written_local_scales;
+    bool use_partitioned_nni_pruning=false;
+    std::shared_ptr<BeagleNniPruning> nni_pruning;
     std::vector<BeagleOperation> operations;
     std::vector<double> transition_buffer;
     unsigned model_fit_workers = 1;
@@ -2657,6 +2663,13 @@ struct SequenceLikelihood::Impl {
         const bool synchronous=(info.flags&required)==required && !(info.flags&BEAGLE_FLAG_COMPUTATION_ASYNCH);
         const std::string_view implementation=info.implName?info.implName:"";
         synchronous_scalar_dna=synchronous && implementation=="CPU-4State-Double";
+#if AIOI_APPLE_ARM64_CLANG21_RELEASE && defined(AIOI_ORDERED_APPLE_TRANSITION) && !defined(__FAST_MATH__)
+        use_partitioned_nni_pruning=cache_root_scale_groups && synchronous &&
+            substitution.states==20 && substitution.free_rate &&
+            implementation=="CPU-Double" && std::string_view(info.resourceName?info.resourceName:"")=="CPU (arm64)" &&
+            patterns.taxa.size()>=8192 && patterns.weights.size()>=128 &&
+            patterns.weights.size()<=(10'000*512)/patterns.taxa.size();
+#endif
         bool recycled_protein=synchronous && implementation=="CPU-AVX20-Double";
 #if AIOI_ENABLE_COMPACT_TIPS && AIOI_ARM_NATIVE_BRANCH_SLICES
         recycled_protein=recycled_protein || (private_fit_band && synchronous &&
@@ -2720,6 +2733,7 @@ struct SequenceLikelihood::Impl {
         candidate_owner.reset();
         end_branch();
         native_layout_valid=false;
+        nni_pruning.reset();
         if(handle>=0) {beagleFinalizeInstance(handle);handle=-1;}
         row_pad_upload=nullptr;
         auto drop=[](auto& values) noexcept {std::decay_t<decltype(values)> empty;values.swap(empty);};
@@ -2747,7 +2761,10 @@ struct SequenceLikelihood::Impl {
         branch_workers.reset();drop(branch_rows);
         drop(branch_rank);drop(native_dirty);drop(beagle_dirty);drop(native_marked);drop(beagle_marked);
     }
-    ~Impl() {if(handle>=0) beagleFinalizeInstance(handle);}
+    ~Impl() {
+        nni_pruning.reset();
+        if(handle>=0) beagleFinalizeInstance(handle);
+    }
 };
 struct SequenceLikelihood::Impl::MatrixBatch {
     static constexpr std::size_t edges=128, categories=4, width=400, capacity=edges*categories;
@@ -3479,6 +3496,50 @@ private:
     const void* context_=nullptr;
     void (*invoke_)(const void*,std::size_t)=nullptr;
     std::vector<std::jthread> threads_;
+};
+
+struct BeagleNniPruning {
+    static constexpr unsigned width=8;
+    BeagleNniPruning(int handle,std::size_t patterns)
+        : instance(beagle::getBeagleInstance(handle)),workers(width) {
+        if(!instance) throw Error(ExitCode::resource,"Missing synchronous BEAGLE instance");
+        std::vector<int> partitions(patterns);
+        for(std::size_t site=0;site<patterns;++site)
+            partitions[site]=static_cast<int>(site*width/patterns);
+        checked(beagleSetPatternPartitions(handle,width,partitions.data()),"NNI pruning partitions");
+    }
+
+    void prepare(std::size_t operations) {
+        for(auto& batch:batches) batch.resize(operations*BEAGLE_PARTITION_OP_COUNT);
+    }
+
+    void update(std::span<const BeagleOperation> operations) {
+        std::array<std::exception_ptr,width> errors;
+        auto run=[&](std::size_t lane) noexcept {
+            auto& batch=batches[lane];
+            for(std::size_t i=0;i<operations.size();++i) {
+                const auto& op=operations[i];
+                const std::array<int,BEAGLE_PARTITION_OP_COUNT> fields{
+                    op.destinationPartials,op.destinationScaleWrite,op.destinationScaleRead,
+                    op.child1Partials,op.child1TransitionMatrix,op.child2Partials,op.child2TransitionMatrix,
+                    static_cast<int>(lane),BEAGLE_OP_NONE};
+                std::copy(fields.begin(),fields.end(),batch.data()+i*fields.size());
+            }
+            try {
+                // The pinned synchronous CPU implementation writes only the
+                // partition's site range in each partial and local scaler.
+                // Matrices and the instance registry are outside this dispatch.
+                checked(instance->updatePartialsByPartition(batch.data(),static_cast<int>(operations.size())),
+                        "partitioned NNI pruning");
+            } catch(...) {errors[lane]=std::current_exception();}
+        };
+        workers.run(run,width);
+        for(const auto& error:errors) if(error) std::rethrow_exception(error);
+    }
+
+    beagle::BeagleImpl* const instance;
+    std::array<std::vector<int>,width> batches;
+    FitTasks workers;
 };
 }
 
@@ -5543,7 +5604,25 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
     const int root=buffer[tree.root];
     int cumulative=tips-1;
     if(!subtree_scales||root<tips) checked(beagleResetScaleFactors(impl_->handle,cumulative),"reset scale");
-    if(!operations.empty()) checked(beagleUpdatePartials(impl_->handle,operations.data(),static_cast<int>(operations.size()),BEAGLE_OP_NONE),"scaled pruning");
+    if(!operations.empty()) {
+        auto& workers=impl_->nni_pruning;
+        const bool partitioned=nni_endpoints && impl_->use_partitioned_nni_pruning &&
+            impl_->fit_threads_requested>=BeagleNniPruning::width && !detail::CpuBudget::cpu_limited();
+        if(partitioned) {
+            try {
+                if(!workers) workers=std::make_shared<BeagleNniPruning>(impl_->handle,patterns.weights.size());
+                workers->prepare(operations.size());
+            } catch(...) {
+                if(!recoverable_fit_resource_failure(std::current_exception())) throw;
+                impl_->use_partitioned_nni_pruning=false;
+                workers.reset();
+            }
+        }
+        if(partitioned && workers) {
+            if(auto* timing=TimingSession::current()) timing->note_concurrency(BeagleNniPruning::width);
+            workers->update(operations);
+        } else checked(beagleUpdatePartials(impl_->handle,operations.data(),static_cast<int>(operations.size()),BEAGLE_OP_NONE),"scaled pruning");
+    }
     if(subtree_scales) {
         // The postorder partial operations visit each changed subtree after its
         // children. Cache the sum of all scales owned by that subtree beside

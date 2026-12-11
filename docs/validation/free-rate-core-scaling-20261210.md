@@ -476,3 +476,41 @@ December 12. Its 224 GeneRax rows reuse verified executions from
 the baseline in the same job, recorded from 07:18:43 to 07:23:15.
 All rows succeeded and both audits checked 1,120 RF distances.
 [Standing comparison](../five_method_comparison.md)
+
+## Eight workers in one BEAGLE instance for LG+R4 NNI rechecks
+
+Fixed-model NNI rechecks for large LG+R4 alignments on Apple
+silicon can reuse one synchronous CPU BEAGLE instance across
+eight worker-owned site ranges. The joins finish before scale
+accumulation and the root uses its original pattern order.
+Admission requires the ordered Apple Release build, at least
+8,192 tips and eight requested workers, the default FP and
+memory settings, no CPU deadline, and at most 5,120,000 tip-pattern pairs.
+The Wall-time comparison uses matching evaluations and fixed
+branches and model parameters. The Simulation B DTLX pairs
+fixed eta and transfer at zero and loss at 0.005. RF is to the
+input topology for Kew and to the generating tree for Simulation B.
+
+| Input | Model | Columns | Evaluations | Wall s | Peak RSS MiB | RF |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Kew 4757 | LG+R4 | 195 | 59,989 | 66.69–67.14 → 26.51–26.95 | 3892.28–3894.59 → 3782.72–3897.19 | 6 |
+| Kew 4471 | LG+R4 | 472 | 19,997 | 26.39–27.14 → 13.32–13.48 | 7636.41–7636.66 → 6853.16–7389.05 | 2 |
+| Kew 4691 | GTR+R4 | 552 | 59,989 | 5.11 → 5.02 | 2444.58 → 2557.86 | 6 |
+| Simulation B DTLX | LG+R4 | 256 | 59,989 | 8.15 → 7.55 | 4403.78 → 4533.95 | 48 |
+| Simulation B DTLX | GTR+R4 | 768 | 59,989 | 3.79 → 3.73 | 3007.88 → 3007.81 | 28 |
+
+Both LG loci used reciprocal repetitions on the same M2 Max. The
+GTR control and each Simulation B pair ran once per binary. All
+five comparisons preserved likelihoods, model parameters, tree
+branch lengths and ordered traces. These are bounded NNI runs.
+
+The single-instance prototype also recorded every exact candidate
+score for Kew 4757. The 19,635 values and their candidate revisions
+matched bit for bit between the serial and 4- and 8-worker runs.
+The upstream worker and aioi worker prototypes reproduced that
+same score stream. The installed change uses aioi workers with
+the audited synchronous CPU backend.
+
+The Apple Release/reference build passed 111 CTests.
+
+[Standing five-method comparison](../five_method_comparison.md)

@@ -1,3 +1,9 @@
+## December 12 — Eight workers in one BEAGLE instance for LG+R4 NNI rechecks
+
+On M2 Max, fixed work on 10,000-tip Kew 4757 LG+R4 took 66.69–67.14 → 26.51–26.95 seconds, with the same likelihood, tree and RF. The comparison also includes Kew 4471, a GTR+R4 control and two DTLX replays.
+
+The common five-method audit verified 560 rows. [Matched timings and checks](validation/free-rate-core-scaling-20261210.md#eight-workers-in-one-beagle-instance-for-lgr4-nni-rechecks)
+
 ## December 12 — Reuse the BEAGLE NNI frontier after skipped candidates
 
 The slow path for a gap between exact NNI rechecks uses the
