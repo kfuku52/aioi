@@ -163,3 +163,27 @@ Native job 135275407 verified all 560 standing records and matched
 all 336 fitted diagnostics and ordered traces. The integrated Mac
 build passed 111 CTests and independently verified all 560
 standing runs.
+
+Keeping the two matrix-band workers and tile alive across trials
+gave similar elapsed times on the installed build. At 350 evaluations,
+Simulation B took 674.63 → 678.91 seconds with 731.73 → 730.71
+process CPU seconds (135276468). Kew took 447.31 → 451.25
+seconds with 1142.65 → 1156.34 process CPU seconds (135276469).
+Each pair returned the same fitted state, reported likelihood,
+ordered trace and tree. Both used the existing two concurrent
+gradient trials. The pool experiment remains outside the default.
+
+Four concurrent gradient trials on eight cores were tested with
+the installed matrix-sharing build. The two- and four-trial arms
+matched all 350 evaluations and fitted results.
+
+| Job | Input | Patterns | Initial fit wall s | Whole wall s | CPU s | Peak RSS GiB | RF to truth |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 135276418 | Simulation B | 256 | 374.83 → 227.72 | 440.59 → 286.46 | 734.34 → 779.60 | 5.77 → 11.60 | 120 |
+| 135276424 | Simulation X1 A | 768 | 303.12 → 203.35 | 339.14 → 239.68 | 1106.99 → 1210.02 | 10.74 → 21.09 | 122 |
+
+Competing activity was 3.82 → 2.98 equivalent cores on
+Simulation B and 0.08 → 0.18 on X1 A. The eight-core
+memory cost increases with the number of replicas. The
+installed-default candidate limits the larger fit width by
+workspace size, with separate empirical and exclusion controls.
