@@ -38,6 +38,14 @@ and all 336 fitted states, diagnostics and ordered search traces. Job
 135270573 replay them on x86-64 using streamed report digests.
 [Standing five-method comparison](../five_method_comparison.md)
 
+In the installed AArch64 GTR+R4 replay 135269499, the original
+240,000-evaluation endpoint and RF 128 matched. Root diagnostics
+took 398.47 → 198.54 seconds, whole elapsed 551.20 → 350.67 seconds,
+and process CPU 746.10 → 733.73 seconds. Peak RSS was 2730.69 →
+2730.62 MiB. Job 135271027 independently streamed the archived
+report and verified the same ordered root digest and fitted
+diagnostics.
+
 ## Reuse recipient means inside the independent join batch
 
 The reference backend can reuse the recipient mean of an immutable join
@@ -65,3 +73,10 @@ GTR+R4 and 0.93 → 1.73 in LG+R4. The LG pair ran candidate-first. Native
 job 135269580 verified all 560 standing rows and all 336 fitted states,
 diagnostics and ordered search traces. Jobs 135269578 and 135269579
 replay the large inputs with the installed memory cap.
+
+The installed AArch64 LG+R4 replay 135269579 matched all 239,999
+evaluations, RF 122 and the root report digest. Root diagnostics
+took 192.44 → 134.98 seconds, whole elapsed 421.72 → 350.36 seconds
+and process CPU 1023.41 → 954.79 seconds. Peak RSS was 5531.31 MiB
+in both arms. Job 135271030 checked the archive and streamed all
+root values and fitted diagnostics.

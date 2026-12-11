@@ -103,6 +103,11 @@ experiment saved 43–57% and reached 22.3 GiB on Kew. The archive and each
 member digest were verified for both comparisons.
 
 The installed macOS executable passed all 111 CTests and reproduced the
-560 verified standing scientific records. Jobs 135269919 and 135269920
-repeat the native comparisons with the two-trial default, and
-135269921 refreshes the native standing suite.
+560 verified standing scientific records. The installed two-trial
+default matched the original Simulation B endpoint with RF 120 at
+350 evaluations in job 135269919. Whole wall fell from 1326.43 to
+800.19 seconds, process CPU was 891.90 → 902.50 seconds and peak
+RSS was 3783.50 → 5906.38 MiB. Mean competing activity was 5.15 →
+5.07 core equivalents. Job 135269920 repeats Kew. Native job
+135269921 verified 560 standing rows and 336 exact fitted states,
+diagnostics and search traces.

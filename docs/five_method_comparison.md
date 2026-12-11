@@ -26,6 +26,10 @@ partial and timed-out counts were zero. All 336 fresh aioi runs from
 16:43:04 to 16:45:14 JST on December 11 reproduced the preceding fitted
 states, diagnostics and traces. The 224 GeneRax measurements reused
 verified exact keys from October 13 at 17:18:28–17:19:23 JST.
+Native job 135269921 also verified all 560 rows on pca06. The 336
+fresh aioi fits on December 11 at 17:09:42–17:21:57 JST matched the
+preceding fitted states, diagnostics and ordered traces. The 224
+GeneRax fits reused exact keys measured at 16:55:12–17:09:15 JST.
 
 | Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |

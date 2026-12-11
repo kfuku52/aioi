@@ -135,6 +135,28 @@ simulations. Process CPU rose by 18.27 and 17.64 seconds for one pass.
 Different competing activity explains part of the variation in whole
 wall time. The polishing experiment remains outside the default path
 while the empirical and shorter-budget controls run.
+
+In the separate 500-tip simulated holdouts, both GTR+R4 arms stopped
+normally after 19,012,157 evaluations and returned identical fitted
+outputs at RF 42 (135254894.1). Both LG+R4 arms also stopped normally
+and kept RF 50 (135254894.2). One extra branch and model pass increased
+the LG joint log-likelihood by 0.04107383 with 12,518 additional
+evaluations, 226.93 seconds of additional process CPU time and wall
+3635.28 → 3819.51 seconds. Peak RSS was 968.00 → 967.79 MiB.
+The two 545-tip holdouts hit the 6,800-second search ceiling at
+different counts. Each pair returned the same fitted objective
+and tree, with RF 38 and 32 respectively (135254894.3–4).
+
+A separate sequence-only refit on the saved 253-tip GTR+R4 ordinary
+endpoint gained 0.000514, 0.001468 and 0.011671 log-likelihood units
+at budgets of 32, 64 and 128 evaluations, respectively (135271143).
+The probe kept the archived topology, branch lengths and reconciliation
+fit and independently rescored each endpoint. The 128-evaluation
+probe took 1.36 seconds on one AArch64 core. Up to three joint model
+passes recovered the same 0.02115533 units as the earlier full
+sequence refit and left all reconciliation parameters unchanged.
+These are fixed-tree fit results.
+
 [Branch profiles](medium-branch-profiles-20261211.md) ·
 [Initial model fitting](large-freerate-trial-pairs-20261211.md) ·
 [Positive-eta SPR](medium-positive-local-spr-20261211.md)
