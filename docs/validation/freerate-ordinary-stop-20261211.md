@@ -298,6 +298,26 @@ search-time reserve covered the protein finalization cost in this
 allocation. DNA still took 13 seconds longer, with 27 seconds more
 spent on rate diagnostics. The experimental reservation remains held.
 
+## Repeat with a common 450-second search ceiling
+
+The December 12 prototype reserved the final 22 seconds for a
+conditional eta profile after fitting transfer to zero. Both arms
+used the faster post-search diagnostics, eight pinned AArch64 cores
+and one search ceiling. Each pair had zero unrooted RF between its
+returned trees. All six endpoints were wall-limited.
+
+| Job | Input | Evaluations | RF to truth | Fixed-tree objective gain | Whole-run objective change | Whole wall s |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| 135284192 | X1 B GTR+R4 | 518,359 → 479,614 | 128 | 872.06 | +141.46 | 460.31 → 454.39 |
+| 135284193 | X1 A LG+R4 | 297,279 → 297,278 | 122 | 988.83 | +936.13 | 477.24 → 479.00 |
+| 135284194 | Simulation B GTR+R4 | 592,772 → 526,369 | 66 | 136.84 | −2436.19 | 464.78 → 467.04 |
+
+Competing activity averaged 3.44 → 3.40, 5.38 → 5.44 and 5.02 →
+4.99 equivalent pinned cores. On Simulation B the reserved time cut
+short branch and topology work, and the resulting sequence log-likelihood
+was 2573.03 lower. Its improvement from positive eta could cover only
+part of that loss. The reservation stays experimental.
+
 [Branch profiles](medium-branch-profiles-20261211.md) ·
 [Initial model fitting](large-freerate-trial-pairs-20261211.md) ·
 [Positive-eta SPR](medium-positive-local-spr-20261211.md)
