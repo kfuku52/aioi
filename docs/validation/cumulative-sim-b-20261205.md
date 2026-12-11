@@ -38,6 +38,25 @@ Both returned RF 58 to simulation truth.
 The original fit ran first. Both jobs returned the eta-zero
 boundary state under the shared evaluation cap. The independent
 audit checked every output inventory entry and reproduced the
-reported likelihood components. The LG+R4 counterpart
-135275477 and the 10,000-tip regular-stop runs use separate
-execution limits.
+reported likelihood components.
+
+The LG+R4 counterpart (135275477) used the same revisions and
+the 256-column amino-acid input on eight pinned cores on
+pca18. The checkpoint ran first. The two arms stopped after
+1,499,999 of the allowed 1,500,000 evaluations. They preserved
+the fitted model, rooted tree with branch lengths, diagnostics,
+ordered search trace and joint log likelihood
+−1,317,887.1604155975. Both returned RF 70 to simulation truth.
+
+| Metric | Published version | Checkpoint |
+| --- | ---: | ---: |
+| Whole wall s | 4093.86 | 3298.96 |
+| Process CPU s | 7134.73 | 6403.37 |
+| GNU peak RSS MiB | 2792.31 | 2793.38 |
+| Final parameter diagnostics s | 156.06 | 35.60 |
+| Other busy core equivalents | 1.96 | 2.25 |
+
+The checkpoint took 19.42% less wall time. The independent
+audit verified the archive contents and matched the scores,
+model, Q matrix, root and rate diagnostics and ordered trace.
+The 10,000-tip regular-stop runs have separate execution limits.

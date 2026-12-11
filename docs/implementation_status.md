@@ -20,7 +20,8 @@ certified 43,962 projections, took 106.08 → 96.76 seconds at
 installed LG+R4 replay, elapsed fell from 122.52 to 108.50
 seconds. Both replays preserved likelihoods, branches, topology,
 RF and search traces. GNU AArch64 passed 78 CTests. macOS
-passed 111 CTests and verified all 560 standing results.
+passed 111 CTests. Native and Mac builds each verified all
+560 standing results.
 [Paired timings and binary128 audit](validation/dtlx-cross-parent-means-20261205.md#certified-single-operand-recipient-projections)
 
 ## December 11 — Ordered positive DTLX NNI scoring

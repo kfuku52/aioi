@@ -35,6 +35,12 @@ JST on December 11 matched the preceding fitted states,
 diagnostics and ordered traces. The 224 GeneRax fits reused
 exact execution keys from October 13 at 17:18:28–17:19:23 JST.
 
+Native job 135277457 on pca14 also verified all 560 rows and
+336 matching fitted diagnostics and search traces. Its fresh
+aioi timings span December 11 at 19:57:04–20:06:12 JST, and
+its 224 exact GeneRax keys reuse measurements from
+19:45:02–19:56:38 JST on the same allocation.
+
 | Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.1847 | 11.26 |
