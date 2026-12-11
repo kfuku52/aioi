@@ -30,12 +30,15 @@ void batched_spr_timing() {
            "SPR pace excluded work between batches");
     expect(paced.stale_after_seconds==20. && paced.last_completion==start+31s,
            "SPR freshness did not account for the observed batch cadence");
-    const auto paused=rate.observe(800'000,start+56s);
-    expect(paused.last_completion==paced.last_completion && paused.stale_after_seconds==paced.stale_after_seconds,
+    const auto updated=rate.observe(1'000'000,start+36s);
+    expect(updated.seconds_per_unit && std::abs(*updated.seconds_per_unit-36./1'000'000)<1e-12,
+           "SPR pace did not refresh within the measurement window");
+    const auto paused=rate.observe(1'000'000,start+61s);
+    expect(paused.last_completion==updated.last_completion && paused.stale_after_seconds==updated.stale_after_seconds,
            "SPR samples refreshed the stale window during a stall");
     auto estimate=paused;
     for(std::size_t batch=1;batch<=30;++batch) {
-        estimate=rate.observe(800'000+batch*200'000,start+56s+std::chrono::seconds(batch*5));
+        estimate=rate.observe(1'000'000+batch*200'000,start+61s+std::chrono::seconds(batch*5));
     }
     expect(estimate.seconds_per_unit && std::abs(*estimate.seconds_per_unit-5./200'000)<1e-12,
            "SPR rolling pace did not adapt to a faster batch rate");

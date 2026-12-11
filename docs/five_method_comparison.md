@@ -1,6 +1,6 @@
 ## December 11 — Batched unrestricted SPR progress estimates
 
-Mac ran 336 fresh candidate aioi fits from 13:47:06 to 13:49:17 JST.
+Mac ran 336 fresh candidate aioi fits from 14:03:55 to 14:06:12 JST.
 The 224 GeneRax fits reused verified exact execution keys from
 October 13, 17:18:28–17:19:23 JST. The registered one-worker JC
 suite used a common 60-second wall ceiling and a 500,000-evaluation
@@ -12,9 +12,9 @@ partial, timed-out and missing counts were zero.
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.1847 | 11.26 |
 | GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0981 | 0.1917 | 11.31 |
-| aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 0.2456 | 7.11 |
-| aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 0.2306 | 7.27 |
-| aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 0.5696 | 9.11 |
+| aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 0.2569 | 7.16 |
+| aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 0.2402 | 7.43 |
+| aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 0.5944 | 9.19 |
 
 [Progress estimate and wall-budget definitions](inference_progress.md)
 

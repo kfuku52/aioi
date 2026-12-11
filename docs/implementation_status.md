@@ -2,12 +2,19 @@
 
 The progress log measures large batched SPR scans over intervals
 of at least 30 seconds and uses the recent observed batch cadence
-to determine when an estimate has become stale. The previous
+to determine when an estimate has become stale. New observations
+can update the rolling window every five seconds. The previous
 short window produced intermittent and widely varying estimates
 during the 10,000-copy Simulation B scans. The deterministic
 timing test covers batch pauses and a later sustained speed change.
 Mac passed 111 CTests, both focused sanitizer checks and the
-560-run standing audit. Matched large live replays are in progress.
+560-run standing audit. An eight-worker Mac replay of 10,000-copy
+Simulation B GTR+R4 returned the same sequence likelihood, tree,
+model, trace and search counts at a 4,000,000-evaluation ceiling.
+The old estimator gave 4,386–906,124 seconds over 12 reported
+points. The updated estimator gave 5,675–6,698 seconds over seven
+points after its initial sampling period. The scan ended at the
+evaluation ceiling, so the full-pass completion time is unmeasured.
 [Output semantics](inference_progress.md)
 
 ## December 11 — Certified paired recipient means on AArch64
