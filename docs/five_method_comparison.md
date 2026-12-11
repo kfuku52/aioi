@@ -1,3 +1,25 @@
+## December 12 — Share AArch64 LG attachment coefficients across two sites
+
+The rebuilt macOS binary was byte-identical because the change is
+specific to the GNU AArch64 SPR kernel. The standing suite verified
+and reused all 560 exact execution keys and output inventories under
+the one-worker JC 60-second wall ceiling. The 336 aioi timings are
+from December 12 at 00:07:58–00:10:06 JST. The 224 GeneRax timings are
+from October 13 at 17:18:28–17:19:23 JST. All scientific results,
+fitted diagnostics and ordered traces matched the preceding readout.
+Missing, unavailable, failed, partial and timed-out counts were zero.
+The ceiling permits different elapsed times and evaluation counts.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.56-dev | 112 / 112 | 112 | 0.1336 | 0.2411 | 7.08 |
+| aioi DTL | 0.1.56-dev | 112 / 112 | 112 | 0.1046 | 0.2278 | 7.36 |
+| aioi DTLX | 0.1.56-dev | 112 / 112 | 112 | 0.0866 | 0.5662 | 9.21 |
+
+[GNU AArch64 LG+R4 measurements](validation/unrestricted-spr-site-workers-20261211.md#share-aarch64-lg-attachment-matrices-across-two-sites)
+
 ## December 12 — Screen zero-likelihood SPR placements at zero loss
 
 All 560 one-worker JC fits passed under the common 60-second wall

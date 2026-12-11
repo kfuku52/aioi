@@ -344,6 +344,38 @@ void project_protein_arm(const Matrix<20>& a,const Matrix<20>& b,const Site<20>&
     }
 }
 
+// Share the matrix loads while keeping the original state and site sums.
+__attribute__((noinline))
+void project_protein_arm_site_pair(const Matrix<20>& matrix,
+        const Site<20>& first,const Site<20>& second,Site<20>& output_first,Site<20>& output_second) {
+    output_first.exponent=first.exponent;
+    output_second.exponent=second.exponent;
+    constexpr unsigned states=20,lanes=states/2;
+    for(unsigned k=0;k<4;++k) {
+        float64x2_t left[lanes],right[lanes];
+        #pragma GCC unroll 10
+        for(unsigned i=0;i<lanes;++i) {
+            const auto coefficient=vld1q_f64(matrix[k].data()+2*i);
+            left[i]=vmulq_n_f64(coefficient,first.values[k][0]);
+            right[i]=vmulq_n_f64(coefficient,second.values[k][0]);
+        }
+        for(unsigned j=1;j<states;++j) {
+            const double a=first.values[k][j],b=second.values[k][j];
+            #pragma GCC unroll 10
+            for(unsigned i=0;i<lanes;++i) {
+                const auto coefficient=vld1q_f64(matrix[k].data()+j*states+2*i);
+                left[i]=vfmaq_n_f64(left[i],coefficient,a);
+                right[i]=vfmaq_n_f64(right[i],coefficient,b);
+            }
+        }
+        #pragma GCC unroll 10
+        for(unsigned i=0;i<lanes;++i) {
+            vst1q_f64(output_first.values[k]+2*i,left[i]);
+            vst1q_f64(output_second.values[k]+2*i,right[i]);
+        }
+    }
+}
+
 Site<20> project_observed_protein_tip(const Matrix<20>& matrix,unsigned state) {
     Site<20> result;
     result.exponent=0;
@@ -882,7 +914,31 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             const auto& half_edge=w==sibling?cut.sibling_edge.half:half_matrix(w);
             const auto identity=w==sibling?cut.sibling_identity:original_identity(w);
             double sum=0.;
-            for(std::size_t i=0;i<width;++i) {
+            std::size_t i=0;
+#if AIOI_ARM_PROTEIN_SPR
+            if constexpr(States==20) {
+                if(!identity && arm_projection!=ArmProteinSpr::off) {
+                    for(;i+1<width;i+=2) {
+                        const auto first=product(outside[parent_row+i],toward_parent[other][i]);
+                        const auto second=product(outside[parent_row+i+1],toward_parent[other][i+1]);
+                        Site<20> opposite_first,opposite_second;
+                        if(internal) project_protein_arm_site_pair(full_edge,first,second,outside[node_row+i],outside[node_row+i+1]);
+                        project_protein_arm_site_pair(half_edge,first,second,opposite_first,opposite_second);
+                        if(arm_projection==ArmProteinSpr::audit) {
+                            audit_arm_projection(opposite_first,graft_project(half_edge,first,identity));
+                            audit_arm_projection(opposite_second,graft_project(half_edge,second,identity));
+                            if(internal) {
+                                audit_arm_projection(outside[node_row+i],graft_project(full_edge,first,identity));
+                                audit_arm_projection(outside[node_row+i+1],graft_project(full_edge,second,identity));
+                            }
+                        }
+                        sum+=patterns.weights[begin+i]*join_log_likelihood(model,toward_midpoint[w][i],opposite_first,full[u*block+i]);
+                        sum+=patterns.weights[begin+i+1]*join_log_likelihood(model,toward_midpoint[w][i+1],opposite_second,full[u*block+i+1]);
+                    }
+                }
+            }
+#endif
+            for(;i<width;++i) {
                 const auto adjacent=product(outside[parent_row+i],toward_parent[other][i]);
                 Site<States> opposite;
 #if AIOI_ARM_PROTEIN_SPR

@@ -166,3 +166,16 @@ branch-optimized ML paths already computed the unrestricted candidate
 count and used their existing batching policy.
 
 [Standing five-method comparison](../five_method_comparison.md)
+
+## Share AArch64 LG attachment matrices across two sites
+
+The large unrestricted LG+R4 scorer on GNU AArch64 now loads each coefficient once for two independent site rows. Each row uses the original multiply and fused multiply-add order. Site scores enter the running sum in their original order. An odd last site uses the single-site projection. The existing eligibility checks for the large AArch64 LG workspace also govern the paired path.
+
+Eight-core Shirokane process pairs reached the same 1,500,000-evaluation checkpoint. Each pair had one accepted move and matched the fitted model, native and independently verified scores, diagnostics, tree with branch lengths and ordered search trace. Simulation B retained RF 118 to truth. Kew has no registered truth tree and its paired RF was zero. Both arms in each pair returned partial results at the evaluation limit.
+
+| Data and order | SGE job and host | Process wall s | Process CPU s | SPR midpoint phase s | Peak RSS MiB | Other activity on pinned cores |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Simulation B, 10,000 tips and 256 sites, candidate first | 135285431, pca14 | 304.52 → 295.63 | 473.47 → 454.74 | 120.74 → 115.17 | 4578.19 → 4578.25 | 3.49 → 3.33 |
+| Kew locus 4471, 10,000 tips and 472 sites, baseline first | 135285430, pca17 | 436.92 → 430.45 | 799.62 → 779.41 | 224.03 → 218.15 | 7264.19 → 7264.12 | 3.49 → 3.53 |
+
+Values run from baseline to candidate. Other activity is average CPU time from other processes divided by elapsed time across all eight pinned cores. The isolated scorer matched every binary64 score in 240,000 placements per alignment. On Kew, total elapsed was 44.21 and 46.10 seconds for the two baseline observations and 41.01 seconds with paired sites. On Simulation B it was 41.70 and 39.05 seconds for the two baselines and 38.69 with paired sites. The separate Simulation B arithmetic audit compared every projected site row and all 40,000 placement scores. The signed Shirokane receipts are 135284219–135284221. Release build 135285428 passed all 78 GNU AArch64 CTests.

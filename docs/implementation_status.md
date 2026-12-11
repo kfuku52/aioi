@@ -1,3 +1,15 @@
+## December 12 — Share AArch64 LG attachment coefficients across two sites
+
+The large unrestricted LG+R4 SPR kernel shares matrix loads across
+independent sites and retains the original summation order. On eight
+pinned Shirokane cores, 10,000-tip Simulation B and empirical Kew
+checkpoints matched likelihoods, fitted trees, RF and traces at
+1.5 million evaluations. Wall time fell from 304.52 to 295.63 seconds
+and from 436.92 to 430.45 seconds. Peak RSS changed by less than 0.1
+MiB. The GNU AArch64 candidate passed all 78 CTests. The byte-identical
+macOS rebuild passed 111 CTests and verified 560 exact standing fits.
+[Matched runs and arithmetic audit](validation/unrestricted-spr-site-workers-20261211.md#share-aarch64-lg-attachment-matrices-across-two-sites)
+
 ## December 12 — Screen zero-likelihood SPR placements at zero loss
 
 Large SPR searches with complete detection and zero transfer, loss and
