@@ -1,3 +1,15 @@
+## December 11 — Batch fixed-model unrestricted SPR with either progress setting
+
+Large fixed-model FreeRate searches with fixed branches now admit
+unrestricted SPR sequence batching independently of progress logging.
+At 53,000 evaluations on 10,000-tip Simulation B, macOS wall time was
+101.99 → 6.01 seconds for GTR+R4 and 59.63 → 16.08 for LG+R4. The
+likelihoods, trees and traces matched. LG+R4 peak RSS rose by 733.34 MiB.
+The pinned AArch64 pairs reproduced the results in 421.75 → 26.29
+and 225.77 → 49.31 seconds, respectively. AArch64 passed 78 CTests.
+macOS passed 111 CTests and verified 560 standing fits.
+[Fixed-model timings and regression](validation/unrestricted-spr-site-workers-20261211.md#fixed-model-unrestricted-spr-with-optional-progress-logging)
+
 ## December 11 — Share exact branch lengths in private AArch64 LG fits
 
 Eligible private LG+R4 model-fit workspaces reuse one transition matrix

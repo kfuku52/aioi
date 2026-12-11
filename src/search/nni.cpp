@@ -1534,7 +1534,10 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             if(!options.stream_spr) return scan(spr_neighbors(current,radius),"spr");
             SprCandidates candidates(current,radius);
             const bool track_work=ProgressWork::enabled();
-            const auto size=(can_refit||track_work)?candidates.unrestricted_size():std::nullopt;
+            // Large fixed-model runs also need the count to admit batch scoring.
+            const bool fixed_broad_batch=!can_refit && !radius && large_broad_spr && model.eta==0 &&
+                options.max_evaluations-result.evaluations>=current.nodes.size();
+            const auto size=(can_refit||track_work||fixed_broad_batch)?candidates.unrestricted_size():std::nullopt;
             const bool keep_ranked=can_refit&&(!size||*size<=options.max_evaluations-result.evaluations);
             // Full SPR scans can visit hundreds of millions of placements.
             // Only the rank prefixes, the original exploratory positions and

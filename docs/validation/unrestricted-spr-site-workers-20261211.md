@@ -117,4 +117,52 @@ The installed build passed 78 native CTests. Job 135267497 measures
 the Kew CLI path. The native standing suite in job 135267498 verified
 all 560 scientific rows and all 336 paired fits, diagnostics and traces.
 
+## Fixed-model unrestricted SPR with optional progress logging
+
+Eligible large four-category FreeRate searches with fixed model and
+branch parameters batch sequence likelihoods for unrestricted SPR
+with either progress setting. Batch admission uses the same candidate
+count and memory and worker limits for both settings. The regression
+test verifies the batching phase and compares likelihoods, trees and
+ordered search traces for a 4,096-tip GTR+R4 fixture.
+
+The macOS comparisons used eight requested workers, fixed fitted
+substitution and reconciliation parameters, the branch-labelled
+Simulation B trees from the 12-hour searches, and a limit of 53,000
+evaluations. Both timed arms disabled progress logging. Each pair
+returned the same likelihoods, fitted parameters, tree and ordered
+trace. Both also matched the pre-change executable with progress
+logging. The alignments have 10,000 tips.
+
+| Model and columns | Whole wall s | Peak RSS MiB | Paired unrooted RF |
+| --- | ---: | ---: | ---: |
+| GTR+R4, 768 nt | 101.99 → 6.01 | 2917.78 → 2956.89 | 0 |
+| LG+R4, 256 aa | 59.63 → 16.08 | 3975.22 → 4708.56 | 0 |
+
+The corresponding fixed sequence-only Kew locus 4471 check has
+10,000 tips and 472 amino-acid columns. It reproduced all 53,000
+evaluations, the score, tree and trace at 249.86 → 53.94 seconds.
+Peak RSS was 7909.86 → 7586.52 MiB. The pre-change executable with
+progress logging took 53.55 seconds and matched the same endpoint.
+
+Shirokane ran the Simulation B protocol on eight pinned AArch64 cores
+with the same 53,000-evaluation ceiling. The remaining evaluation
+budget admitted a single SPR cut per batch, so the main scoring worker
+count stayed at one. The fitted outputs and ordered traces matched
+within each pair. The native build (135284938) passed all 78 CTests,
+including the progress regression.
+
+| Job | Model | Whole wall s | CPU s | Peak RSS MiB | RF to truth |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 135284939 | GTR+R4 | 421.75 → 26.29 | 246.74 → 15.26 | 2276.06 → 2276.06 | 24 |
+| 135284940 | LG+R4 | 225.77 → 49.31 | 224.95 → 49.40 | 3918.12 → 4222.56 | 44 |
+
+The DNA candidate ran first on pca32 and the protein candidate ran
+second on pca27. Other activity averaged 3.06 → 3.12 and 1.30 → 2.62
+equivalent pinned cores, respectively.
+
+These are fixed-work results from the same analysis settings. The
+branch-optimized ML paths already computed the unrestricted candidate
+count and used their existing batching policy.
+
 [Standing five-method comparison](../five_method_comparison.md)
