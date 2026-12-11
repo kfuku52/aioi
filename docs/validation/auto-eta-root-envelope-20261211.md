@@ -218,3 +218,41 @@ parallel arm evaluated more restart states and improved the restart's
 joint score. The process comparison remains an equal-wall-budget
 comparison with variable competing load. Archive and 20 member
 hashes, fitted states, and independent paired RF were verified.
+
+### Restart from the fitted 502-tip GTR+R4 tree
+
+An isolated restart experiment on an Apple M2 Max used the primary
+tree and fitted substitution model from job 135271128.1. The probe
+ran the same branch, substitution, reconciliation and topology
+optimizers as the existing positive restart. It skipped the primary
+fit and supplied its saved tree. Both restart rates were tested at
+initial eta zero and 0.2. The original duplication, transfer and
+loss rates were 0.1, 0.1 and 0.2. The four short searches used eight
+requested workers and the same 1,700,000-evaluation ceiling.
+
+| Initial DTL rates | Initial eta | Wall s | Peak RSS MiB | Final joint log-likelihood | RF to primary |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Fitted | 0 | 35.49 | 857.75 | −154284.24868307626 | 8 |
+| Fitted | 0.2 | 44.59 | 801.02 | −154284.26654907240 | 10 |
+| Original | 0 | 43.77 | 787.66 | −154278.38040035695 | 22 |
+| Original | 0.2 | 50.24 | 826.25 | −154277.90210406476 | 18 |
+
+With the original DTL rates, both restarts also reached
+`free-rate-small-continuous-gain` under separate 900-second and
+20,000,000-evaluation safety ceilings.
+
+| Initial eta | Evaluations | Wall s | CPU s | Peak RSS MiB | Final joint log-likelihood | RF to primary |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 3,702,769 | 77.54 | 254.86 | 739.95 | −154278.37696406848 | 22 |
+| 0.2 | 4,704,068 | 96.73 | 346.78 | 727.13 | −154277.89113273023 | 20 |
+
+Both finished with eta zero. Their joint scores improved on the
+primary by 7.27003 and 7.75586. At the equal short budget, resetting
+the DTL rates improved the result for either initial eta. RF measures
+topology change relative to the primary tree in this empirical family.
+The reported time covers only the isolated restart. An end-to-end
+comparison with the supplied-tree restart still needs a common host
+and starting budget. The probe does not change the released search
+schedule. Commands, reports, ordered traces and original input digests
+are archived in `trip502-positive-eta-start-control-dec12-mac` in the
+December 11–12 benchmark workspace.

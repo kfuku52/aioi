@@ -27,6 +27,12 @@ minutes. The remaining 82% of each budget went to a positive-eta
 restart, which returned a lower joint score than the primary fit.
 [Stage timings and numerical checks](validation/auto-eta-root-envelope-20261211.md#six-hour-gtrr4-replay-on-triphyophyllum-og0000042)
 
+Isolated restarts from the fitted tree with original DTL rates
+reached the ordinary optimizer stop in 77.54–96.73 seconds on
+Apple M2 Max. The joint log-likelihood improved by 7.27003–7.75586
+relative to the primary, and both fits ended at eta zero.
+[Matched evaluation caps and ordinary stops](validation/auto-eta-root-envelope-20261211.md#restart-from-the-fitted-502-tip-gtrr4-tree)
+
 ## December 12 — Share LG+R4 SPR matrix projections on Apple silicon
 
 Eligible large unrestricted LG+R4 placement scores use the ordered
