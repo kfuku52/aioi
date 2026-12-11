@@ -221,3 +221,27 @@ The raw streams, input digests, commands and timing records are under
 `direct-lossless-spr-dec12-mac` and `direct-lossless-spr-integrated-dec12-mac`
 in the December 11–12 benchmark workspace.
 [Standing comparison](../five_method_comparison.md)
+
+Shirokane build 135305829 compiled the same change with GCC 13.2
+Release and passed 78 native CTests. Each job ran four arms on the
+same eight pinned physical cores. GTR ran baseline, candidate,
+candidate, baseline. LG used the reverse order. All arms completed
+the same radius-two round, 59,977 evaluations and 59,976 topology
+comparisons. Each job reproduced the fitted state and diagnostic
+outputs, ordered trace, tree with branch lengths and RF.
+
+| Job | Model and host | Baseline wall s | Candidate wall s | Baseline peak RSS MiB | Candidate peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 135305830.0 | GTR+R4, AMD EPYC 9654 node-c67be | 292.09, 292.98 | 196.36, 193.63 | 2278.87–2278.93 | 2278.46–2278.81 |
+| 135305831.0 | LG+R4, Intel Xeon 6966P-C node-0205f | 151.14, 148.20 | 123.78, 117.36 | 3921.29–3921.30 | 3921.29–3921.30 |
+
+Median wall fell 33.3% for GTR and 19.4% for LG. The candidate
+skipped 11,786 and 11,778 sequence scores, respectively. The initial
+positive-loss GTR control on node-0205f (135305832.0) measured
+45.35 → 83.60 seconds with the same endpoint and zero structural
+checks in both arms. The four-arm repeat with loss 0.002 on node-7dff8
+(135310060.0) measured 85.10 and 83.87 seconds on the baseline and
+86.81 and 85.23 seconds on the candidate. All four control arms
+completed 12,000 evaluations with RF 24 and zero structural checks
+or skips. Archive hashes, member hashes and fitted and diagnostic
+states were verified for all four jobs.

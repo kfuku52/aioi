@@ -53,6 +53,10 @@ A matched 10,000-tip Simulation B radius-two round took
 with LG+R4. Both used DTLX at zero loss, transfer and eta. Likelihood,
 branches, RF and ordered search traces matched. The Release/reference
 build passed 111 CTests and verified 560 standing fits.
+Two repeated Shirokane pairs per model found median wall reductions
+of 33.3% for GTR+R4 and 19.4% for LG+R4 at the same endpoints. The
+native build passed 78 CTests. Positive-loss controls exercised the
+ordinary scoring path.
 [Measurements and eligibility](validation/exact-large-spr-20261208.md#finite-radius-spr-with-exact-zero-reconciliation)
 
 ## December 12 — Assemble GTR+R4 edge profiles on Apple silicon
