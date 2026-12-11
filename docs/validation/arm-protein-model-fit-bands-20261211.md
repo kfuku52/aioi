@@ -251,6 +251,12 @@ Peak RSS fell from 10996.00 to 5477.06 MiB, with other activity of
 0.06 → 0.00 equivalent cores. The complete outputs passed the
 same digest and fitted-state checks.
 
+The installed Kew comparison (135280583) used eight pinned pca32
+cores and matched the 350-evaluation endpoint at paired RF zero.
+Whole wall was 411.35 → 403.73 seconds, process CPU was 1241.33 →
+1187.51 seconds and peak RSS was 22838.25 → 11357.88 MiB. Other
+activity was 2.13 → 1.95 equivalent cores. The candidate ran first.
+
 The older two-trial prototype used the same 350-evaluation workload
 on three inputs. It reproduced their scientific endpoints. Kew used
 less memory during the candidate-first fit and had slightly more
@@ -263,7 +269,7 @@ competing activity.
 | 135280479 | Simulation X1 A, 768 patterns | 350.80 → 327.33 | 1094.82 → 1057.20 | 11003.44 → 5483.12 | 2.37 → 1.85 |
 
 The prototype jobs used source `8b2986d2`. An earlier Kew attempt
-(135280292) supplied DTL rates to a sequence-only command. Both methods
+(135280292) supplied DTL rates to a sequence-only command. Both arms
 rejected that configuration before fitting. The table uses the valid
 rerun. The installed GNU AArch64 executable passed 78 CTests in
 job 135280581. The integrated Mac build passed 111 Release/reference

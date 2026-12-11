@@ -263,8 +263,23 @@ GTR+R4 returned different branch lengths and its boundary score was
 13.32 units below baseline before profiling eta. Final verification
 took 1.59 → 2.41 seconds on GTR+R4 and 2.57 → 3.81 seconds on LG+R4.
 These runs share the configured ceiling and include separate windows
-with concurrent validation on the host. The reservation remains
-experimental while paired Shirokane runs use the installed verifier.
+with concurrent validation on the host. The reservation remains experimental.
+
+The eight-core Shirokane repeats on pca18 used the installed faster
+verifier. The 450-second search ceiling stayed the same in each pair.
+Their rooted trees with branch lengths matched byte for byte. X1 A
+LG+R4 reached a slightly different FreeRate fit under the wall limit.
+
+| Job | Model and input | Evaluations | RF to truth | Fixed-tree objective gain | Whole-run objective gain | Whole wall s | Rate diagnostics s |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 135280529 | Simulation B GTR+R4 | 4,054,843 → 4,040,714 | 28 | 13.41 | 13.41 | 455.21 → 469.73 | 2.54 → 18.15 |
+| 135280530 | X1 A LG+R4 | 297,628 → 297,626 | 122 | 988.83 | 987.04 | 459.37 → 473.21 | 2.60 → 18.04 |
+
+Independent verification took 2.12 → 4.76 seconds on GTR+R4 and
+5.68 → 7.99 on LG+R4. Competing activity was 1.02 → 1.30 and
+0.61 → 0.72 equivalent cores, respectively. The terminal eta profiles
+themselves took 0.92 and 0.68 seconds. Most of the additional
+post-search time went to reporting the conditional DTL rate slices.
 
 [Branch profiles](medium-branch-profiles-20261211.md) ·
 [Initial model fitting](large-freerate-trial-pairs-20261211.md) ·

@@ -16,6 +16,8 @@ Simulation B comparison at 350 evaluations used 11885.94 → 5514.12 MiB
 peak RSS and took 376.82 → 360.21 seconds. Its likelihood, fitted model,
 tree, RF and trace matched. The 768-pattern X1 A comparison also matched
 and used 10996.00 → 5477.06 MiB, with wall 332.56 → 314.59 seconds.
+The installed Kew fit used 22838.25 → 11357.88 MiB and took
+411.35 → 403.73 seconds with identical fitted outputs.
 The AArch64 build passed 78 CTests and macOS
 passed 111 CTests and verified all 560 standing fits.
 [Memory and whole-run measurements](validation/arm-protein-model-fit-bands-20261211.md#reuse-retired-partial-slots-in-private-aarch64-site-bands)
