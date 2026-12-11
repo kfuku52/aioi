@@ -195,6 +195,35 @@ replay's independent reconciliation check. Time-reserved whole
 analyses are being measured separately, including their existing
 final verification and parameter diagnostics.
 
+### Reserve time only at zero transfer
+
+The macOS X1 B GTR+R4 prototype reserved five seconds of
+the 450-second wall budget for a final fixed-tree eta profile.
+The profile used 12 trials and 0.17 seconds on the selected
+incumbent. It moved eta from zero to 0.467914 and increased the
+incumbent's joint objective by 348.39 units at zero transfer.
+Both arms returned RF 120 to truth and paired unrooted RF zero.
+The runs took 452.32 and 449.25 seconds, including verification.
+They scored 5,044,558 and 5,029,057 evaluations.
+
+In Shirokane job 135276580, reserving time unconditionally
+left less time for topology search even though fitted transfer
+remained 0.1 and the terminal profile did not run. Compared with
+the baseline, X1 B GTR+R4 used 40,960 fewer evaluations, gave
+up 129.84 objective units and changed four splits by paired RF.
+X1 A LG+R4 (135276581) kept the same tree and objective at
+positive transfer, with 53 fewer evaluations. Both native pairs
+used a 1,050-second search ceiling.
+
+A second prototype reserves time only while fitted transfer
+is zero. Its GTR+R4 and LG+R4 native controls (135278116 and
+135278118) retained transfer 0.1 and did not profile eta under
+the 450-second ceiling. LG returned the same tree and objective.
+GTR returned a different tree after 80,631 more evaluations
+and improved its objective by 33.81 units with lower competing
+activity. That gain occurred during topology and branch search.
+Both reservation policies remain experimental.
+
 [Branch profiles](medium-branch-profiles-20261211.md) ·
 [Initial model fitting](large-freerate-trial-pairs-20261211.md) ·
 [Positive-eta SPR](medium-positive-local-spr-20261211.md)

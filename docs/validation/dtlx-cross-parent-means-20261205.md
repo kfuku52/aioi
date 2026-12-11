@@ -247,6 +247,55 @@ Process CPU fell from 157.01 to 143.41 seconds. Peak RSS
 was 5284.06 → 5283.12 MiB and competing activity averaged
 0.77 → 1.16 equivalent cores.
 
+### Single-operand projections with ordered parallel NNI scoring
+
+Shirokane job 135277984 compared the installed NNI scorer
+before and after enabling single-operand certificates. The
+X1 B GTR+R4 run used eight pinned cores, fixed branches and
+model parameters, and fixed η 0.35. Both arms completed
+three rounds and 59,989 evaluations. They returned identical
+trees with branch lengths, likelihoods, trace and RF 122.
+
+| Metric | Paired certificates | Paired and single certificates |
+| --- | ---: | ---: |
+| Whole wall s | 525.42 | 424.61 |
+| Process CPU s | 3112.62 | 2475.18 |
+| GNU peak RSS MiB | 3149.00 | 3148.94 |
+| Accumulated recipient aggregation s | 1186.78 | 526.40 |
+| Other busy core equivalents | 0.57 | 0.59 |
+
+The candidate certified 2,790,662 of 2,806,127 single
+projections. The number of paired projections and tree solves
+matched. Independent audit verified every archived output and
+the fitted state. Native suite 135277986 verified all 560
+one-worker standing runs and 336 fitted diagnostic and trace
+pairs. Fresh aioi timings were recorded at 20:08:54–20:18:09
+JST on December 11 on pca10. The 224 GeneRax records
+reuse exact timings from 19:57:28–20:08:28 on the same allocation.
+
+### Experimental positive NNI scoring with fitted branches and models
+
+The prototype permits ordered parallel NNI scoring after branch
+and model fitting when positive η is fixed. Native job 135276855
+used eight pinned AArch64 cores on X1 B GTR+R4 and η 0.35.
+It retained the same fitted tree, ordered trace, joint log
+likelihood (−6,666,431.127415624) and RF 126 at 1,599,999
+evaluations. Whole wall was 1758.20 → 1240.59 seconds and
+process CPU was 2697.24 → 2810.52 seconds. Peak RSS rose
+from 2946.50 to 3487.31 MiB. Other activity was 2.23 → 2.33
+equivalent cores. The run used the precursor without the wall
+admission check.
+
+The macOS comparison used the scheduler with wall admission.
+At 1,649,999 evaluations and a 1,200-second wall allowance,
+whole wall was 327.03 → 254.01 seconds, process CPU was
+626.47 → 653.10 seconds and peak RSS was 3.69 → 4.49 GiB.
+Both GTR+R4 arms returned joint log likelihood
+−6,666,429.719609, RF 126 and identical fitted trees,
+parameters, diagnostics and traces. The candidate recorded eight
+reconciliation workers. The native and Mac comparisons used
+distinct evaluation limits and separate binaries.
+
 ### Bounds on compact species-count storage
 
 Native job 134468666 sampled 94 live-cache states in the registered 40-evaluation Simulation A prefix. At the largest observed sample, 3,327 handles referred to 3,308 distinct count rows with 12.62 MiB of payload. A bound covering the cache and its transient owners put complete removal at 13.01 MiB and byte-wide packing at 9.76 MiB before metadata. The largest species multiplicity was 16. All sampled base and outer-rotation counts matched their corresponding mixed parent; the inner rotations had their own counts. Scores, scientific output and same-source work remained exact in the observer. The measured savings bound fell below the 16 MiB screen, so the count changes are held. [Machine-readable evidence](dtlx-cross-parent-means-20261205.json.gz)
