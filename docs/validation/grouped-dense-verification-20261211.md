@@ -40,6 +40,30 @@ The improved interval excludes the search. The capped experiment
 preserves the ordinary independent final score and charges one
 verification outside the search evaluation ceiling.
 
+## Longer alignments generated with X1
+
+Two held-out 10,000-copy datasets reuse the latent gene and species
+histories of simulations A and B. The X1 generator draws observed
+genealogies at η = 0.35 and 0.45 for DNA and protein, respectively.
+An independent FreeRate sequence simulation uses the observed
+genealogies. A second X1 draw at η = 0.01 gives the start trees.
+Starting RF distances to the observed truth are 128 and 122.
+The design, generator versions, seeds and file digests were recorded
+before inference in `positive-x1-large-{design,suite}.json` in the
+archive below.
+
+Both AMD EPYC 9654 comparisons use eight pinned physical cores and
+the same 1,200-evaluation fixed-model, fixed-root protocol. They
+use the generating η and alternate run order across two repetitions
+per build. Every arm returned a verified partial result. The
+tree, likelihood components, fitted state and trace match exactly
+within both job sets. RF here refers to the observed X1 genealogy.
+
+| Model and alignment columns | Job | Wall s | Reconciliation verification s | CPU s | Peak RSS MiB | Joint log-likelihood | RF |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| B GTR+R4, 1,536 | 135253504 | 62.51 → 58.09 | 21.79 → 14.29 | 71.80 → 76.72 | 2405.13 → 2414.82 | −7095943.667928964 | 126 |
+| A LG+R4, 768 | 135253510 | 63.45 → 60.95 | 22.94 → 18.19 | 73.45 → 78.22 | 5256.73 → 5267.69 | −4387246.157616166 | 120 |
+
 The Mac Release/reference and GNU installed builds passed 111
 and 78 CTests, respectively. The two focused Mac sanitizer tests
 passed. The new grouped-tile test compares uneven groups against
