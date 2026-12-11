@@ -1,3 +1,13 @@
+## December 11 — Reduce exact sparse residual products on AArch64
+
+The independent dense verifier reuses the original matrix's nonzero
+column order for eligible sparse residuals. At 120 evaluations on
+the 10,000-copy X1 fixtures, verification took 4.62 → 3.61 seconds
+for GTR+R4 and 7.54 → 6.40 for LG+R4, with matching likelihoods,
+trees, RF and traces. GNU AArch64 passed 78 CTests and the arithmetic
+audit. macOS passed 111 CTests and verified all 560 standing fits.
+[Verified residual timings](validation/zero-transfer-dense-verification-20261211.md#exact-sparse-residual-products-on-aarch64)
+
 ## December 11 — Reuse AArch64 LG+R4 fit partial buffers
 
 Private synchronous LG+R4 site bands can recycle retired internal

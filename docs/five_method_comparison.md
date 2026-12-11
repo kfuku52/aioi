@@ -1,3 +1,23 @@
+## December 11 — Reduce exact sparse residual products on AArch64
+
+The integrated Mac executable verified all 560 one-worker JC runs
+under the common 60-second wall ceiling. The 336 fresh aioi fits at
+21:59:11–22:01:23 JST on December 11 matched their preceding fitted
+states, diagnostics and search traces. The 224 GeneRax measurements
+reuse exact keys and inventories from October 13 at 17:18:28–17:19:23
+JST. Missing, unavailable, failed, partial and timed-out counts were
+zero. The common ceiling allows different consumed times and counts.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 0.2476 | 7.13 |
+| aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 0.2311 | 7.33 |
+| aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 0.5702 | 9.02 |
+
+[Native fixed-work verification comparisons](validation/zero-transfer-dense-verification-20261211.md#exact-sparse-residual-products-on-aarch64)
+
 ## December 11 — Reuse AArch64 LG+R4 fit partial buffers
 
 The integrated Mac executable verified 560 one-worker JC runs under

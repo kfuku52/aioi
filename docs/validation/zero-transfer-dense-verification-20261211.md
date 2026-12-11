@@ -46,3 +46,27 @@ integrated macOS executable passed 111 Release/reference CTests. Its
 standing run verified 560 execution keys, output inventories and 336
 exact fitted states, diagnostics and ordered traces.
 [Standing five-method comparison](../five_method_comparison.md)
+
+## Exact sparse residual products on AArch64
+
+When the original matrix has a bounded nonzero index for every row and
+sparse substitution has verified finite solution values, the independent
+verifier can accumulate the nonzero products in column order. Each
+right-hand side retains its own residual check. A separate
+audit (135280666) matched the dense products under the qualified
+floating-point mode, allowing equivalent signs of zero.
+
+The installed GNU AArch64 comparisons used the same two registered X1
+fixtures, eight pinned cores and 120-evaluation ceiling. Both matched
+all fitted states, likelihoods, rooted trees, RF and traces exactly.
+
+| Job | Model | Final verification s | Whole wall s | Process CPU s | Peak RSS MiB |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 135281075 | GTR+R4 | 4.62 → 3.61 | 8.49 → 7.51 | 9.17 → 8.01 | 2356.62 → 2356.62 |
+| 135281076 | LG+R4 | 7.54 → 6.40 | 13.27 → 12.11 | 13.96 → 12.60 | 5212.00 → 5211.94 |
+
+The two arms ran in opposite orders across models. Other activity was
+0.00 equivalent cores in both GTR+R4 arms and 0.04 → 0.12 for LG+R4.
+Native build 135281074 passed 78 CTests. The installed Mac executable
+passed 111 CTests and verified all 560 standing fits, including exact
+fitted diagnostics and traces for the 336 aioi runs.

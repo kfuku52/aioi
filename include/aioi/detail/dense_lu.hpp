@@ -49,7 +49,7 @@ private:
     std::size_t n_;
     std::vector<double> original_,a_;
     std::vector<std::size_t> pivots_;
-    bool reference_;
+    bool reference_,exact_sparse_residual_=false;
     mutable std::vector<double> tile_,source_;
 };
 }

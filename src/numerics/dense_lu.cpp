@@ -282,6 +282,9 @@ void DenseLu::prepare_residual_patterns() {
                                         std::abs(coefficient) + std::abs(pattern.common)});
         }
     }
+    exact_sparse_residual_=std::all_of(patterns.begin(),patterns.end(),[](const RowPattern& row) {
+        return row.usable && row.common==0.;
+    });
     residual_patterns_ = std::move(patterns);
     residual_differences_ = std::move(differences);
 }
@@ -550,6 +553,36 @@ DenseLu::Columns DenseLu::solve_columns(const Columns& rhs,Columns* products,
                       std::vector<double>& source,const Norm& norm) {
         Norm residual{};
         {TimingScope phase(TimingPhase::reference_lu_residual);
+#if AIOI_ARM_LU_INTRINSICS
+        if(exact_sparse_residual_ && !factor_rows_.empty() && arm!=ArmLuMode::off) {
+            // The sparse substitution has checked that all solved values are
+            // finite. Reduce the nonzero original coefficients in column order.
+            // An omitted zero product affects at most the sign of a zero sum.
+            for(std::size_t i=0;i<n_;++i) {
+                const auto& row=residual_patterns_[i];
+                Norm value{};
+                for(std::size_t k=row.first;k<row.first+row.count;++k) {
+                    const auto& entry=residual_differences_[k];
+                    for(std::size_t r=0;r<tile_width;++r)
+                        value[r]+=entry.delta*tile[entry.column*tile_width+r];
+                }
+                if(arm==ArmLuMode::audit) {
+                    Norm dense{};
+                    for(std::size_t j=0;j<n_;++j) for(std::size_t r=0;r<tile_width;++r)
+                        dense[r]+=original_[i*n_+j]*tile[j*tile_width+r];
+                    if(dense!=value) throw Error(ExitCode::numerical,"Sparse original residual product differs from dense order");
+                }
+                for(std::size_t r=0;r<width;++r) {
+                    const auto observed=source[i*tile_width+r];
+                    if(!std::isfinite(value[r]) || !std::isfinite(observed))
+                        throw Error(ExitCode::numerical,"Nonfinite independent sparse residual");
+                    if constexpr(capture) (*products)[start+r][i]=value[r];
+                    residual[r]=std::max(residual[r],std::abs(value[r]-observed));
+                }
+            }
+        } else
+#endif
+        {
         // Retain the j order of each dot product; adjacent rows share RHS
         // loads, while their independent accumulators remain in local storage.
         bool screened=false;
@@ -594,6 +627,7 @@ DenseLu::Columns DenseLu::solve_columns(const Columns& rhs,Columns* products,
                 }
                 residual[r]=std::max(residual[r],std::abs(value[row][r]-observed));
             }
+        }
         }
         // Never replace per-column relative residuals with a pooled/global norm.
         for(std::size_t r=0;r<width;++r) if(residual[r]>1e-10*std::max(norm[r],1e-100)) throw Error(ExitCode::numerical,"Branching-process linear solve residual exceeds tolerance");}
