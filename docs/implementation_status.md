@@ -1,3 +1,12 @@
+## December 12 — Audit the 502-tip nucleotide positive restart
+
+Both Shirokane GTR+R4 DTLX runs returned the same model, tree and
+joint log-likelihood at the six-hour search ceiling. The primary
+search reached the same 30,165,923-evaluation stop in about 64
+minutes. The remaining 82% of each budget went to a positive-eta
+restart, which returned a lower joint score than the primary fit.
+[Stage timings and numerical checks](validation/auto-eta-root-envelope-20261211.md#six-hour-gtrr4-replay-on-triphyophyllum-og0000042)
+
 ## December 12 — Share LG+R4 SPR matrix projections on Apple silicon
 
 Eligible large unrestricted LG+R4 placement scores use the ordered

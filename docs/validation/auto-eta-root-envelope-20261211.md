@@ -185,5 +185,36 @@ lengths and ordered traces matched. The paired RF was zero.
 | 1942.81 → 645.16 | 8278.38 → 6952.56 | 21101.16 → 21417.91 | 799.75 → 808.44 | 2.91 → 2.58 |
 
 Times run from baseline to candidate. The candidate ran first on
-the same eight pinned pca22 cores. Job 135271128 continues the
-separate nucleotide ordinary-stop replay.
+the same eight pinned pca22 cores.
+
+## Six-hour GTR+R4 replay on Triphyophyllum OG0000042
+
+Job 135271128.1 used 502 tips, 1,503 nucleotide columns and eight
+pinned Neoverse-N1 cores on pca21. Both searches hit the 21,600-second
+search deadline. The independent verification reproduced the same tree
+with branch lengths, fitted model, diagnostics, eta zero and joint
+log-likelihood −154,285.6469945629 in both arms. The paired RF was
+zero. RF to the input tree was 636 in both arms.
+
+| Measurement | Baseline | Parallel root profiles |
+| --- | ---: | ---: |
+| Wall time through reporting, s | 21,609.36 | 21,609.05 |
+| CPU time, s | 29,514.37 | 71,612.96 |
+| Peak RSS, MiB | 571.50 | 603.19 |
+| Average other activity on pinned cores | 2.76 | 0.90 |
+| Evaluations through primary stop | 30,165,923 | 30,165,923 |
+| Wall through primary stop, s | 3,797.10 | 3,879.46 |
+| Additional positive-start wall, s | 17,802.83 | 17,720.46 |
+| Additional positive-start evaluations | 3,228,753 | 7,117,010 |
+| Additional positive-start final joint log-likelihood | −156,660.60135277844 | −155,639.61434945418 |
+| Total search evaluations | 33,394,676 | 37,282,933 |
+
+The positive start used 82% of the allotted search time in each arm.
+The primary fit supplied the returned tree and reached its own
+`free-rate-small-continuous-gain` stop at the same evaluation in both
+arms. Every search trace row through that point matched. The final
+summary row recorded the different amount of restart work. The
+parallel arm evaluated more restart states and improved the restart's
+joint score. The process comparison remains an equal-wall-budget
+comparison with variable competing load. Archive and 20 member
+hashes, fitted states, and independent paired RF were verified.
