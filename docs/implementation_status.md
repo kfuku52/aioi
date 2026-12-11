@@ -1,3 +1,14 @@
+## December 12 — Fit two initial LG+R4 trials on Apple silicon
+
+Two independent four-category workspaces evaluate the initial
+perturbations for eligible LG+R4 fits. At matching 10,000-tip
+initialization work, installed elapsed time was 85.85 → 75.03
+seconds on Simulation B DTLX and 142.96 → 134.03 seconds on Kew
+4471 sequence-only ML. Models, likelihoods, trees, RF, diagnostics
+and traces matched. The Release/reference build passed 111 CTests
+and verified 560 standing fits.
+[Model-fit measurements and scope](validation/large-freerate-trial-pairs-20261211.md#two-initial-lgr4-trials-on-apple-silicon)
+
 ## December 12 — Reuse native site-pattern tables on Apple silicon
 
 Large native sequence likelihood workspaces reuse the bounded

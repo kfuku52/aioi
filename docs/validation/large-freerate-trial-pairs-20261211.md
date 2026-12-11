@@ -185,3 +185,44 @@ The installed macOS Release/reference build passed all 111 CTests.
 The current collector verified all 560 standing executions and 336
 exact fitted models, diagnostics and ordered traces.
 [Standing comparison](../five_method_comparison.md)
+
+
+## Two initial LG+R4 trials on Apple silicon
+
+Eligible LG+R4 fits reuse the ordered independent gradient
+workspaces. Each trial uses four category workers with its own
+pruning and transition data. An immutable full-alignment layout
+is shared. The original site bands remain in use for scalar and
+line-search evaluations. At eight requested threads, the LG
+limit is 5,120,000 tip-pattern pairs with at least 8,192 tips
+under the default memory and floating-point controls.
+
+Both 10,000-tip workloads optimize branches and the substitution
+model. Simulation B has 256 amino-acid positions and runs DTLX
+at fixed eta zero. Kew locus 4471 uses sequence-only LG+R4 with
+472 amino-acid positions. Every arm reached its evaluation cap
+after the first model fit with zero topology candidates. The
+installed pairs reversed the prototype's timing order.
+
+| Pair | Dataset | Evaluations | Parallel trial batches | Initial gradient s | Model fit s | Whole wall s | Process CPU s | Peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Prototype | Simulation B LG+R4 DTLX | 452,000 | 180 | 36.16 → 25.79 | 53.72 → 43.49 | 85.61 → 75.36 | 478.14 → 401.04 | 3286.06 → 2996.81 |
+| Prototype | Kew 4471 sequence-only LG+R4 | 693,349 | 150 | 31.16 → 22.96 | 57.22 → 48.87 | 144.02 → 135.06 | 707.52 → 645.99 | 4495.78 → 5980.08 |
+| Installed | Simulation B LG+R4 DTLX | 452,000 | 180 | 36.32 → 25.72 | 53.92 → 43.43 | 85.85 → 75.03 | 478.66 → 402.29 | 3810.42 → 2998.75 |
+| Installed | Kew 4471 sequence-only LG+R4 | 693,349 | 150 | 31.71 → 22.70 | 57.54 → 48.60 | 142.96 → 134.03 | 710.45 → 646.46 | 4488.31 → 5725.16 |
+
+Results matched for branch lengths, model coefficients, likelihood
+components, diagnostic records, RF and ordered search traces.
+Simulation B retained RF 42 to the generating tree and joint
+log-likelihood −1,304,465.4290918673. Kew retained RF 0 to the
+starting tree and sequence log-likelihood −580,843.2044694569.
+
+The public estimator reproduced fitted values and scores on
+8,192-tip, 137-pattern LG+R4 and GTR+R4 controls at evaluation
+ceilings 3, 4, 5, 7, 31 and 43. The installed LG path dispatched
+0, 1, 1, 2, 13 and 19 batches, respectively. DNA retained the
+same dispatch counts and results. The reference-enabled Release
+build passed 111 CTests and the standing comparison verified
+all 560 results and 336 fitted states and traces.
+
+[Standing comparison](../five_method_comparison.md)

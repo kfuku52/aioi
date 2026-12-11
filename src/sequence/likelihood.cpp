@@ -4217,13 +4217,14 @@ struct SequenceLikelihood::FixedModelFit::TrialLanes {
 
 SequenceLikelihood::FixedModelFit::~FixedModelFit() = default;
 
-bool SequenceLikelihood::FixedModelFit::use_independent_dna_gradient() const {
+bool SequenceLikelihood::FixedModelFit::use_independent_gradient_trials() const {
 #if AIOI_APPLE_ARM64_CLANG21_RELEASE && defined(AIOI_ORDERED_APPLE_TRANSITION)
     const auto& kernel=*owner_.impl_;
-    constexpr std::size_t maximum_cells=10'000*1536;
+    const bool dna=kernel.substitution.states==4;
+    const std::size_t maximum_cells=10'000*(dna?1536:512);
     if(!workspace_ || !workspace_->second || workspace_->workers!=8 || !kernel.shared_root ||
-       kernel.substitution.states!=4 || kernel.taxa.size()<8192 || kernel.fit_threads_requested!=8 ||
-       kernel.patterns.masks.size()>maximum_cells/kernel.taxa.size()) return false;
+       (!dna && !Impl::eligible_cherry_model(kernel.substitution)) || kernel.taxa.size()<8192 ||
+       kernel.fit_threads_requested!=8 || kernel.patterns.masks.size()>maximum_cells/kernel.taxa.size()) return false;
     std::uint64_t control;
     __asm__("mrs %0, fpcr" : "=r"(control));
     return control==0;
@@ -4249,7 +4250,7 @@ unsigned SequenceLikelihood::FixedModelFit::default_trial_width(bool initial_fit
         const bool short_eight_core_fit=kernel.fit_threads_requested==8 && short_fit;
         return kernel.fit_threads_requested>=32 || short_eight_core_fit ? 4u : 2u;
     }
-    if(initial_fit && use_independent_dna_gradient()) return 2;
+    if(initial_fit && use_independent_gradient_trials()) return 2;
     if(initial_fit && kernel.taxa.size()>=8192 && kernel.fit_threads_requested>=16) {
         if(beagle_bands_ && kernel.fit_threads_requested>=32) return 4;
         if(beagle_bands_ && BeagleBands::supports_arm_two_bands(kernel,beagle_matrix_fit_)) return 2;
@@ -4305,7 +4306,7 @@ std::size_t SequenceLikelihood::FixedModelFit::trial_width(unsigned requested) {
     const bool serial_trials=use_parallel_serial_trials();
     const bool category_trials=workspace_ && workspace_->persistent_category_workers;
     const bool arm_trials=use_parallel_arm_fit_trials();
-    const bool independent_primary=use_independent_dna_gradient();
+    const bool independent_primary=use_independent_gradient_trials();
     if(trial_lanes_refused_ || (!serial_trials && !arm_trials && !independent_primary &&
        ((!beagle_bands_ && !workspace_) ||
         (kernel.fit_threads_requested<16 && !use_parallel_serial_classes() && !category_trials)))) return 0;

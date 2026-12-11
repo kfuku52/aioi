@@ -123,7 +123,7 @@ private:
         bool use_parallel_serial_trials() const;
         bool use_parallel_serial_classes() const;
         bool use_parallel_arm_fit_trials() const;
-        bool use_independent_dna_gradient() const;
+        bool use_independent_gradient_trials() const;
         SequenceLikelihood& owner_;
         const Tree& tree_;
         const Model& model_;
