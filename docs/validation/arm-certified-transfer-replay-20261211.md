@@ -141,4 +141,14 @@ to simulation truth. The diagnostic likelihood slices matched. Reported
 peak rate-cache accounting increased by 6,048 bytes for the
 new scratch space. Averaged competing activity was 0.89 → 0.74
 core equivalents. The native archive and every member passed
-digest checks. Job 135271342 measures the GTR+R4 counterpart.
+digest checks.
+
+The GTR+R4 counterpart (135271342) also reached the ordinary stop
+at 4,003,831 evaluations per arm. Whole wall was 5383.29 →
+1992.54 seconds, process CPU was 6571.20 → 2552.99 seconds and
+peak RSS was 459.44 → 455.25 MiB. Both returned RF 18 and exactly
+the same rooted tree, branch lengths, ordered trace and joint
+log likelihood of −118,486.93821305798. The only difference in
+parameter diagnostics was 6,048 bytes of reported peak rate-cache
+accounting. Competing activity was 4.03 → 3.46 core equivalents.
+All output inventory digests were checked independently.
