@@ -14,3 +14,30 @@ Values read from goal start to checkpoint. Observed wall fell 15.55% for GTR+R4 
 The model and Q matrix, score terms, tree, trace, search work and phase call counts matched within each alphabet. The two new DTL counters were zero in the checkpoint runs. Each arm accepted one SPR and reached unrooted RF distance 66 to truth, from 120 at the start. The returned tree recovered 27 true splits and removed 27 incorrect splits. The matched post-SPR fit checkpoint was at 299,303 evaluations for DNA and 269,913 for protein. Inclusive model-fitting time went from 121.868 to 99.400 seconds on DNA and from 108.398 to 73.735 seconds on protein.
 
 The receipt records frozen input hashes, build and command identities, per-arm occupancy, the matched phase boundaries, peak RSS, independent verifier receipts and the RF calculation. [Machine-readable receipt](cumulative-sim-b-20261205.json.gz)
+
+## December 11 — ML DTLX at 1.5 million evaluations
+
+Shirokane job 135275475 compared the published December 10
+revision `486674fe` with checkpoint `10713545` on eight
+pinned AArch64 cores. The GTR+R4 analysis used the registered
+768-column DNA input, fitted branches and model parameters,
+and adaptive radius-four SPR staging. Each arm exhausted
+the 1,500,000-evaluation allowance while matching the model,
+tree with branch lengths, joint log likelihood
+−2,828,313.561307115, diagnostics and ordered search trace.
+Both returned RF 58 to simulation truth.
+
+| Metric | Published version | Checkpoint |
+| --- | ---: | ---: |
+| Whole wall s | 3143.25 | 1741.53 |
+| Process CPU s | 2219.02 | 1634.62 |
+| GNU peak RSS MiB | 1870.81 | 1873.12 |
+| Final parameter diagnostics s | 642.23 | 145.70 |
+| Other busy core equivalents | 6.02 | 5.99 |
+
+The original fit ran first. Both jobs returned the eta-zero
+boundary state under the shared evaluation cap. The independent
+audit checked every output inventory entry and reproduced the
+reported likelihood components. The LG+R4 counterpart
+135275477 and the 10,000-tip regular-stop runs use separate
+execution limits.
