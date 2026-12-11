@@ -67,9 +67,24 @@ unrooted RF 118 to the latent tree in all four runs.
 | Mean process CPU, s | 317.04 | 333.27 |
 | Maximum process RSS, MiB | 8457.02 | 8538.73 |
 
+Two additional Mac pairs used the same sequence-only settings and
+two-million-evaluation ceiling with LG+R4. Within each pair, the
+fitted model, score, tree and ordered trace matched. Simulation B
+kept RF 118 to truth and the paired Kew trees had RF zero.
+
+| Input | Process wall s | SPR midpoint scoring s | Process CPU s | Peak RSS MiB |
+| --- | ---: | ---: | ---: | ---: |
+| Simulation B LG+R4 | 578.63 → 550.25 | 62.76 → 45.22 | 715.86 → 730.11 | 4851.17 → 5051.33 |
+| Kew LG+R4 | 568.58 → 541.24 | 115.29 → 82.73 | 820.14 → 871.21 | 7741.17 → 7946.59 |
+
 The exact build passed 78 native CTests on Shirokane and 111
-reference CTests on Mac. Shirokane jobs 135266958–135266960 compare
-the installed CLI on two simulated inputs and empirical Kew.
+reference CTests on Mac. The installed Shirokane GTR+R4 DTL pair
+(135266958) reproduced the fitted output at one million evaluations.
+Scoring took 95.72 → 50.31 seconds. Whole wall time was
+1065.08 → 1426.06 seconds, and sequence model fitting took
+558.68 → 913.62 seconds. Other activity on the pinned
+cores was 4.13 → 5.19 equivalent cores. Jobs 135266959 and 135266960
+measure the installed CLI on Simulation B protein and empirical Kew.
 The native standing suite (135266962) matched all 560 scientific
 rows and 336 paired fitted results and ordered traces.
 

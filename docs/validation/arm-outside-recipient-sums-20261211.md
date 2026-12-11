@@ -35,12 +35,26 @@ captured 66,335 of 66,447 vectors on the owner in Simulation B
 and 66,386 of 66,483 in X1 A. Both returned the same 524,288
 placement likelihoods as the controls.
 
-The full inference comparisons also fit substitution parameters.
-The signed installed build and the two same-work CLI jobs are
-135266102, 135266103 and 135266104. The installed build passed
-78 native CTests. Mac passed 111 reference CTests and the 560-run
-standing audit. The native standing regression (135266300) matched
-all 560 scientific rows and all 336 paired fitted aioi results and
-traces.
+## Installed inference comparisons
+
+Both Simulation B DTL pairs used eight pinned cores, ML substitution
+fitting, fixed branches, unrestricted SPR and a 2,400-second search
+ceiling. The GTR+R4 pair also reached the same two-million-evaluation
+ceiling. Its joint log-likelihood of −2840099.785167059, model, tree,
+ordered trace and RF 118 matched. The LG+R4 pair reached the common
+time ceiling with 881,167 and 980,541 evaluations. Both returned the
+same model, tree, RF 118 and joint log-likelihood −1329212.6925066884.
+
+| Job | Model and work limit | Process wall s | Process CPU s | Peak RSS MiB |
+| ---: | --- | ---: | ---: | ---: |
+| 135266103 | GTR+R4, 2,000,000 evaluations | 2116.98 → 1924.00 | 3618.73 → 2988.07 | 8033.81 → 8033.81 |
+| 135266104 | LG+R4, 2,400 seconds search time | 2421.97 → 2421.87 | 3658.96 → 3534.59 | 4692.88 → 4692.56 |
+
+Other activity on the pinned cores was 5.03 → 5.13 equivalent cores
+for GTR+R4 and 0.36 → 0.62 for LG+R4. The installed build (135266102)
+passed 78 native CTests. Mac passed 111 reference CTests and the
+560-run standing audit. The native standing regression (135266300)
+matched all 560 scientific rows and all 336 paired fitted aioi results
+and traces.
 
 [Standing five-method comparison](../five_method_comparison.md)
