@@ -72,8 +72,43 @@ void certified_positive_rounding() {
         "Arm rounding test must exercise both certification and replay");
 }
 
+void transposed_known_solution() {
+    aioi::TimingSession timing(true);
+    const auto tree=aioi::parse_newick(species(0,512,false)+";",true);
+    const auto n=tree.nodes.size();
+    std::vector<std::size_t> starts(n),ends(n);
+    std::size_t next=0;
+    auto index=[&](auto&& self,aioi::NodeId id)->void {
+        starts[id]=next++;
+        for(auto child:tree.nodes[id].children) self(self,child);
+        ends[id]=next;
+    };
+    index(index,tree.root);
+    const auto ancestor=[&](auto a,auto b) {return starts[a]<=starts[b] && starts[b]<ends[a];};
+    std::vector<double> diagonal(n,1.),left(n,0.125),right(n,0.0625),recipient(n,0x1p-13);
+    const aioi::detail::TreeTransferSolve system(tree,diagonal,left,right,recipient);
+    for(bool signed_values:{false,true}) {
+        std::vector<double> expected(n,1.);
+        if(signed_values)
+            for(std::size_t i=0;i<n;i+=2) expected[i]=-0.5;
+        auto rhs=expected;
+        for(std::size_t i=0;i<n;++i) {
+            if(auto parent=tree.nodes[i].parent)
+                rhs[i]-=(tree.nodes[*parent].children.front()==i?left[*parent]:right[*parent])*expected[*parent];
+            for(std::size_t j=0;j<n;++j)
+                if(!ancestor(i,j) && !ancestor(j,i)) rhs[i]-=recipient[j]*expected[j];
+        }
+        compare(system.solve_transposed(rhs),expected,1e-12);
+        compare(system.solve_transposed(rhs,1e-18),expected,1e-12);
+    }
+    const auto counts=timing.counters();
+    const auto attempted=counts[static_cast<std::size_t>(aioi::TimingCounter::arm_transpose_checks)];
+    const auto accepted=counts[static_cast<std::size_t>(aioi::TimingCounter::arm_transpose_certified)];
+    if(attempted) expect(attempted==4 && accepted==2,"Transposed residual test must exercise both numerical checks");
+}
 }
 int main() {try {
+    transposed_known_solution();
     certified_positive_rounding();
     std::mt19937_64 rng(2026122201);std::uniform_real_distribution<double> uniform(0,1);
     for(unsigned leaves:{1U,2U,4U,8U,16U,32U,64U}) for(bool ladder:{false,true}) for(unsigned trial=0;trial<3;++trial) {

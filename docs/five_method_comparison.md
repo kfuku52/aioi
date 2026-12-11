@@ -1,3 +1,26 @@
+## December 11 — Certified transposed residuals on AArch64
+
+Mac ran 336 fresh candidate aioi fits from 13:16:36 to 13:18:51 JST.
+The 224 GeneRax fits used verified exact execution keys from October 13,
+17:18:28–17:19:23 JST. This was the registered one-worker JC suite
+with a 60-second wall ceiling and a 500,000-evaluation aioi ceiling.
+All 560 scientific rows and 336 paired aioi fitted states matched
+the preceding build. Failed, partial, timeout and missing counts were zero.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 0.2540 | 7.10 |
+| aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 0.2392 | 7.23 |
+| aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 0.5890 | 9.17 |
+
+Shirokane job 135263986 is refreshing the same five methods on
+AArch64 using the verified GeneRax 2.1.3 build with assertions.
+The separate regression used fixed search work on the 10,000-copy
+GTR+R4 alignment and two 10,000-copy isolated DTL placement inputs.
+[SPR scoring and full inference measurements](validation/arm-transpose-residual-20261211.md)
+
 ## December 11 — DTLX root sampling at the wall ceiling
 
 Mac ran all 336 fresh candidate aioi fits from 13:01:31 to

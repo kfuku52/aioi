@@ -225,6 +225,49 @@ bool TreeTransferSolve::residual_enclosed(const std::vector<double>& x,const std
     }
     return true;
 }
+bool TreeTransferSolve::transposed_residual_enclosed(const std::vector<double>& x,
+        const std::vector<double>& rhs,double threshold) const {
+    if(!(threshold>0 && std::isfinite(threshold))) return false;
+    // A^T weights each incomparable donor before summing. Elimination is
+    // finished, so the same work arrays can hold the interval endpoints.
+    const auto store=[](std::vector<long double>& values,NodeId id,ResidualRange value) {
+        std::memcpy(&values[id],&value,sizeof(value));
+    };
+    const auto load=[](const std::vector<long double>& values,NodeId id) {
+        ResidualRange value;
+        std::memcpy(&value,&values[id],sizeof(value));
+        return value;
+    };
+    auto& sums=node_source_;
+    auto& parent_term=left_source_;
+    const auto weighted=[&](NodeId id) {return ResidualBound::product(recipient_[id],{x[id],x[id]});};
+    for(auto id:leaves_) store(sums,id,weighted(id));
+    for(const auto& f:forks_) {
+        const auto subtotal=ResidualBound::add(weighted(f.id),load(sums,f.left));
+        store(sums,f.id,ResidualBound::add(subtotal,load(sums,f.right)));
+    }
+    store(sums,root_,{0.,0.});
+    store(parent_term,root_,{0.,0.});
+    const auto inside=[&](NodeId id) {
+        auto row=ResidualBound::product(diagonal_[id],{x[id],x[id]});
+        row=ResidualBound::sub(row,load(parent_term,id));
+        row=ResidualBound::sub(row,load(sums,id));
+        row=ResidualBound::sub(row,{rhs[id],rhs[id]});
+        return row.lo>=-threshold && row.hi<=threshold && row.lo<=row.hi;
+    };
+    for(auto it=forks_.rbegin();it!=forks_.rend();++it) {
+        const auto id=it->id,l=it->left,r=it->right;
+        if(!inside(id)) return false;
+        const auto incoming=load(sums,id);
+        const auto for_left=ResidualBound::add(incoming,load(sums,r));
+        const auto for_right=ResidualBound::add(incoming,load(sums,l));
+        store(sums,l,for_left);
+        store(sums,r,for_right);
+        store(parent_term,l,ResidualBound::product(left_[id],{x[id],x[id]}));
+        store(parent_term,r,ResidualBound::product(right_[id],{x[id],x[id]}));
+    }
+    return std::ranges::all_of(leaves_,inside);
+}
 #endif
 #if AIOI_X86_NOMINAL_RESIDUAL
 namespace {
@@ -688,6 +731,19 @@ std::vector<double> TreeTransferSolve::solve_transposed(const std::vector<double
     }
     for(auto id:leaves_)
         result[id]=static_cast<double>((rhs[id]+node_adjoint[id]+total_adjoint[id])/diagonal_[id]);
+#if defined(__linux__) && defined(__aarch64__) && defined(__GNUC__) && FLT_RADIX == 2 && LDBL_MANT_DIG == 113 && DBL_MANT_DIG == 53 && defined(NDEBUG) && defined(__OPTIMIZE__) && !defined(__FAST_MATH__)
+    static const std::string_view trial=[] {
+        const auto* v=std::getenv("AIOI_TEST_ARM_TRANSPOSE_RESIDUAL");
+        return v?std::string_view(v):std::string_view();
+    }();
+    if(size_>=1023 && trial!="off" && normal_arm_fp_environment()) {
+        timing_count(TimingCounter::arm_transpose_checks);
+        if(transposed_residual_enclosed(result,rhs,tolerance*std::max(norm,1e-100))) {
+            timing_count(TimingCounter::arm_transpose_certified);
+            if(trial!="audit") return result;
+        }
+    }
+#endif
     // A^T applies the donor-specific transfer coefficient before summing
     // across incomparable species. The directed child couplings originate
     // at the parent, including when the two sisters have different weights.

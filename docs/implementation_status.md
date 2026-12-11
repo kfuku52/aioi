@@ -1,3 +1,17 @@
+## December 11 — Certified transposed residuals on AArch64
+
+Eligible DTL transposed solves verify their binary128 solution with
+binary64 residual bounds. Two isolated 10,000-copy SPR assays
+produced all 524,288 raw scores bit for bit and cut DTL scoring
+from about 104 to 81 seconds. On 10,000-copy Simulation B GTR+R4
+with unrestricted SPR, two repeats per build reduced mean wall time
+from 853.70 to 758.23 seconds at the same 2,000,000-evaluation
+ceiling. Joint likelihood, tree, model and RF 118 matched. Mac
+passed 111 reference and two focused sanitizer CTests and the
+560-run standing audit. The installed GNU build passed 78 native
+CTests and the targeted replay oracle.
+[Measurements and scope](validation/arm-transpose-residual-20261211.md)
+
 ## December 11 — DTLX root sampling at the wall ceiling
 
 When the wall deadline passes before an η sample can start, the

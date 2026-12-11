@@ -44,6 +44,7 @@ private:
     std::array<double,4> residual_coefficients_{};
     void solve_impl(std::vector<double>&,double,bool verify_residual) const;
     bool nominal_residual_certified(const std::vector<double>&,double,double,double) const;
+    bool transposed_residual_enclosed(const std::vector<double>&,const std::vector<double>&,double) const;
     bool residual_enclosed(const std::vector<double>&,const std::vector<double>&,double) const;
     bool provably_non_m_matrix(const std::vector<NodeId>& order,
                               const std::vector<NodeId>& left,
