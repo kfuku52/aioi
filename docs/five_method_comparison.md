@@ -64,6 +64,22 @@ preceding Mac build. No rows failed, timed out or were missing or partial.
 The separate 253-copy GTR+R4 DTLX diagnostic forced the η work
 deadline to expire immediately before dispatch. The candidate
 returned a verified partial fit at the normal 180-second wall ceiling.
+
+The installed Linux AArch64 pair ran on one pinned core on pca14
+(Shirokane 135263461). The baseline ran 560 fresh fits from
+13:14:56 to 13:29:03 JST. The candidate ran 336 fresh aioi fits
+from 13:29:29 to 13:41:45 JST and reused the 224 verified same-job
+GeneRax measurements. All 560 scientific rows and 336 fitted states
+matched. No rows failed, were partial, timed out or went missing.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.4347 | 11.92 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0939 | 0.4454 | 12.44 |
+| aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 0.7640 | 10.10 |
+| aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 1.0764 | 10.15 |
+| aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 4.4927 | 11.32 |
+
 [Implementation and wall-limit behavior](implementation_status.md)
 
 ## December 11 — Certified positive tree-transfer replay on AArch64

@@ -5,6 +5,8 @@ means against the binary128 result. On eight pinned Shirokane
 cores, the fitted 10,000-copy GTR+R4 run took 413.06 → 276.68
 seconds at the same 240,000-evaluation ceiling. The fitted state,
 tree and RF 128 matched, and peak RSS remained about 2730 MiB.
+LG+R4 took 794.66 → 660.39 seconds at 239,999 evaluations with the
+same fitted state, tree, RF 122 and about 5531 MiB peak RSS.
 The fixed-parameter GTR+R4 and LG+R4 runs took 147.66 → 120.76
 and 160.83 → 132.15 seconds at 1,200 evaluations, with identical
 outputs. Two dual-replay audits checked more than 109,000 paired
@@ -34,7 +36,9 @@ its normal wall-limit exit. In a controlled 253-copy GTR+R4 DTLX
 test, the previous path returned input-error exit 2. The guarded
 run returned a verified partial tree at its 180-second ceiling
 after 2,761,831 evaluations. Mac passed 111 reference CTests and
-the standing comparison verified all 560 results.
+the standing comparison verified all 560 results. The installed
+Shirokane AArch64 builds matched all 560 scientific records and
+336 paired aioi states in job 135263461.
 [Standing five-method comparison](five_method_comparison.md)
 
 ## December 11 — Certified positive tree-transfer replay on AArch64

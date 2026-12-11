@@ -24,6 +24,7 @@ the certified positive tree-transfer solves and grouped verification.
 | 135263428 | GTR+R4, fixed, two repeats | 1,200 | 147.66 → 120.76 | 195.08 → 167.90 | 2412.31 → 2412.16 | −7095943.667928963 | 126 |
 | 135263431 | LG+R4, fixed, two repeats | 1,200 | 160.83 → 132.15 | 210.22 → 181.66 | 5264.09 → 5263.84 | −4387246.157616169 | 120 |
 | 135264319 | GTR+R4, fitted branches and model | 240,000 | 413.06 → 276.68 | 458.72 → 323.62 | 2730.19 → 2730.25 | −6908240.667817233 | 128 |
+| 135264320 | LG+R4, fitted branches and model | 239,999 | 794.66 → 660.39 | 839.94 → 702.85 | 5530.94 → 5530.88 | −4269888.597625514 | 122 |
 
 The short GTR+R4 repetitions were 148.59 and 146.72 seconds for the
 baseline and 120.61 and 120.90 seconds for the candidate. The LG+R4
@@ -32,12 +33,15 @@ Mean recipient-aggregation time went from 66.81 to 40.62 seconds
 and from 72.24 to 44.26 seconds, respectively. In the fitted DNA run,
 aggregation went from 202.49 to 67.41 seconds with 394,955 of 401,460
 paired calls certified. Other activity on the pinned cores accounted
-for 0.13 and 0.28 equivalent cores in the fitted DNA pair.
+for 0.13 and 0.28 equivalent cores in the fitted DNA pair. In the
+fitted protein pair, recipient time fell from 203.18 to 67.31 seconds
+with 396,030 certified pairs. Other CPU activity was 2.73 versus 1.95
+equivalent cores. The lower process CPU time and shorter recipient
+phase agree with the direction of the elapsed-time result.
 
 These are verified partial fits at equal evaluation ceilings.
-The fitted 240,000-evaluation run completed initialization without
-completing a topology round. The fitted LG+R4 comparison is job
-135264320, and the common AArch64 five-method suite is job 135264553.
+Both fitted runs stopped during initialization with zero completed
+topology rounds. The common AArch64 five-method suite is job 135264553.
 
 ## Numerical and regression checks
 
