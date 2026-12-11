@@ -1,3 +1,23 @@
+## December 11 — Ordered root profiles on smaller species trees
+
+The integrated macOS build completed all 560 registered one-worker
+JC runs under the common 60-second wall ceiling. Missing,
+unavailable, failed, partial and timed-out counts were zero.
+All 336 fresh aioi fits from 17:42:50 to 17:44:58 JST on December 11
+reproduced the preceding fitted states, diagnostics and ordered
+traces. The 224 GeneRax fits reused verified exact keys measured on
+October 13 at 17:18:28–17:19:23 JST.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 0.2423 | 7.08 |
+| aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 0.2267 | 7.24 |
+| aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 0.5618 | 9.14 |
+
+[Empirical LG+R4 ordinary stop](validation/auto-eta-root-envelope-20261211.md#ordered-root-profile-workers-for-smaller-species-trees)
+
 ## December 11 — Overlap the positive DTLX eta slice
 
 Native Shirokane job 135268729 completed all 560 registered one-worker

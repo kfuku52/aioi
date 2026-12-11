@@ -1381,8 +1381,8 @@ std::unique_ptr<UndatedDtl> UndatedDtl::root_eta_worker() const {
     return clone_for_parallel_spr();
 }
 std::unique_ptr<UndatedDtl> UndatedDtl::root_profile_worker() const {
-    if(!impl_->optimized || !impl_->reuse_inside || impl_->n<63 || impl_->n>511 ||
-       impl_->reference_solve!=ReferenceSolve::scalar ||
+    if(!impl_->optimized || !impl_->reuse_inside || impl_->n<31 || impl_->n>511 ||
+       (impl_->n<63 && impl_->triangular) || impl_->reference_solve!=ReferenceSolve::scalar ||
        impl_->optimized_solve!=OptimizedSolve::tree_elimination) return {};
     return with_parameters(impl_->parameters);
 }

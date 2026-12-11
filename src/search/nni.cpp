@@ -229,9 +229,10 @@ public:
            inside_limits_.bytes!=InsideCacheLimits{}.bytes || inside_limits_.entries!=InsideCacheLimits{}.entries ||
            MemoryBudget::current()) return;
         const auto* backend=dynamic_cast<const UndatedDtl*>(model.reconciliation);
-        if(!backend || backend->extinction().size()<63 || backend->extinction().size()>511) return;
+        if(!backend || backend->extinction().size()<31 || backend->extinction().size()>511) return;
         try {
-            const auto width=std::min<std::size_t>({options.spr_scoring_workers,64,count_});
+            const std::size_t cap=backend->extinction().size()<63 ? 4 : 64;
+            const auto width=std::min<std::size_t>({options.spr_scoring_workers,cap,count_});
             group_=width>8?roots_per_group:1;
             if(width>8 && std::getenv("AIOI_DYNAMIC_ROOTS"))
                 ordered_.resize(width*group_*lookahead_batches);
@@ -347,7 +348,7 @@ private:
 
     void prepare_screen(const JointScore& feasible) {
         const auto* dtl=dynamic_cast<const UndatedDtl*>(model_.reconciliation);
-        if(!dtl || dtl->linear_solver_statistics().contraction_bound>=.8 ||
+        if(!dtl || dtl->extinction().size()<63 || dtl->linear_solver_statistics().contraction_bound>=.8 ||
            !std::isfinite(feasible.objective) || std::fegetround()!=FE_TONEAREST) return;
         TimingScope timing(TimingPhase::root_eta_bound);
         const auto& tree=lanes_.front()->cursor.tree();

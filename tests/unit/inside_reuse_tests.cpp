@@ -79,8 +79,8 @@ void check_batched_search_root_table() {
     const auto parallel=backend.search_root_likelihoods(roots,4);
     expect(parallel==serial,"Batched search root table changed scores or their order");
 }
-void check_parallel_root_profiles() {
-    constexpr unsigned tips=253,species_tips=32;
+void check_parallel_root_profiles(unsigned species_tips=32) {
+    constexpr unsigned tips=253;
     const auto species=aioi::parse_newick(balanced(0,species_tips)+";",true);
     const auto gene=aioi::parse_newick(balanced(0,tips)+";",false);
     aioi::Alignment alignment;
@@ -95,9 +95,9 @@ void check_parallel_root_profiles() {
             masks.push_back(1U<<((i+site+i/(site+1))%4));
     }
     const auto substitution=aioi::make_substitution(aioi::parse_model("GTR+R4",alignment.datatype),alignment.datatype);
-    auto run=[&](unsigned workers,std::size_t cap) {
+    auto run=[&](unsigned workers,std::size_t cap,double transfer=.05) {
         aioi::SequenceLikelihood sequence(alignment,substitution);
-        aioi::UndatedDtl backend(species,quality(species,.9),mapping,{.4,.05,.2});
+        aioi::UndatedDtl backend(species,quality(species,.9),mapping,{.4,transfer,.2});
         aioi::SearchModel model{sequence,&backend,.13,{},{}};
         model.profile_root_eta=true;
         aioi::SearchOptions options;
@@ -110,6 +110,21 @@ void check_parallel_root_profiles() {
         auto result=aioi::search_joint(gene,model,options);
         return std::pair{std::move(result),model.eta};
     };
+    if(species_tips<32) {
+        constexpr std::size_t cap=421;
+        for(double transfer:{0.,.05}) {
+            const auto [serial,serial_eta]=run(1,cap,transfer);
+            const auto [parallel,parallel_eta]=run(8,cap,transfer);
+            expect(parallel.root_eta_workers_used==(transfer>0?4u:1u) &&
+                   parallel.evaluations==cap && parallel.root_candidates==serial.root_candidates,
+                   "Small species-tree root profiles selected an unexpected worker count");
+            expect(parallel.trace==serial.trace && parallel.score.objective==serial.score.objective &&
+                   parallel.score.reconciliation==serial.score.reconciliation && parallel_eta==serial_eta &&
+                   aioi::canonical_newick(parallel.tree,true)==aioi::canonical_newick(serial.tree,true),
+                   "Small species-tree root profiles changed the ordered result");
+        }
+        return;
+    }
     // Exercise both the short initial allowance and the reuse of ready slots
     // across batches before an incomplete root is handled by the serial path.
     for(const std::size_t cap:{181,421,5200}) {
@@ -212,6 +227,7 @@ int main() {try {
     check_search_root_table();
     check_batched_search_root_table();
     check_parallel_root_profiles();
+    check_parallel_root_profiles(24);
     check_zero_transfer_ancestor_join();
     auto species=aioi::parse_newick("((A,B),(C,D));",true);
     const std::map<std::string,std::string> mapping{{"a","A"},{"b","B"},{"c","C"},{"d","D"},{"e","A"},{"f","B"},{"alias","A"}};

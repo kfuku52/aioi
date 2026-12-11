@@ -1,3 +1,16 @@
+## December 11 — Ordered root profiles on smaller species trees
+
+Eligible constant-undated DTLX searches with 31–62 species-tree
+nodes can use four independent positive-transfer root profiles.
+The 502-tip Triphyophyllum LG+R4 comparison reached the usual
+stop with unchanged likelihoods, paired RF zero and the same
+10,829,318 evaluations. Root scoring took 171.45 → 63.33 seconds
+and whole elapsed fell from 1552.10 to 1453.88 seconds. Peak RSS
+was 799.93 → 800.36 MiB. Native AArch64 passed 78 CTests and the
+integrated macOS build passed 111 CTests and verified all 560
+standing scientific rows.
+[Ordinary-stop data and cohort coverage](validation/auto-eta-root-envelope-20261211.md#ordered-root-profile-workers-for-smaller-species-trees)
+
 ## December 11 — Overlap the positive DTLX eta slice
 
 Eligible large automatic-eta DTLX reports can score the eta slice while

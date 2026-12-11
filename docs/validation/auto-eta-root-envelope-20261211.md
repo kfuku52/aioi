@@ -113,3 +113,45 @@ standing five-method audits matched 560 scientific rows and
 The signed inputs, commands, binaries, timing records and
 inventory-checked output archives are recorded in
 `/opt/benchmark/user/local-benchmarks/aioi-20261211-cycle.ubvP0UuG`.
+
+## Ordered root-profile workers for smaller species trees
+
+The positive-transfer root optimizer can use up to four workers
+when the species tree has 31–62 nodes. These workers run the original
+root profiles and consume the results in cursor order. The envelope
+screen retains its existing eligibility. Zero transfer, explicit
+memory ceilings and nondefault inside cache limits retain their
+existing behavior.
+
+In Shirokane job 135257639.2, both LG+R4/DTLX arms completed the
+ordinary stop on the 502-copy Triphyophyllum family OG0000042 and
+501 amino-acid columns. They used the same eight pinned AMD EPYC
+9654 cores, input tree and 10,829,318 evaluations. The 72,248
+root-eta evaluations, fitted likelihoods, parameters, diagnostics,
+branch-labelled trees and ordered traces matched. Paired RF was
+zero. The joint log-likelihood was −80,258.4464814963 at eta
+0.34316560952037173.
+
+| Root scoring s | Whole wall s | Process CPU s | Peak RSS MiB |
+| ---: | ---: | ---: | ---: |
+| 171.45 → 63.33 | 1552.10 → 1453.88 | 3732.87 → 3793.27 | 799.93 → 800.36 |
+
+The trial ran first. Competing activity was 0.97 → 1.28 core
+equivalents. The GTR+R4 ordinary-stop replay is job 135257640.1.
+
+The separate seven-round-per-stage replay uses ten Triphyophyllum
+orthogroups and both GTR+R4 and LG+R4 (135257638). As of December 11
+at 17:27 JST, 18 of 20 pairs had receipts. All 17 matched-work pairs
+verified scores, trees, fitted parameters and diagnostics. Six of
+nine exact DNA pairs and six of eight exact protein pairs had lower
+wall time. The median reductions were 4.1% and 3.1%. In some
+families few root profiles qualified, and whole wall time could vary
+with the competing load. The OG0000035 protein pair hit the 2,900-second
+search ceiling in both arms at different evaluation counts
+(1,139,898 → 1,150,750). The two OG0000050 rows were queued.
+
+The integrated macOS executable passed 111 CTests and reproduced
+all 560 standing scientific records. Shirokane AArch64 build
+135271123 passed 78 native CTests. Jobs 135271124, 135271125,
+135271127 and 135271128 exercise the native standing suite and
+ordinary-stop replays.
