@@ -107,6 +107,29 @@ The two historical runs establish that this prototype can return trees
 within these memory limits. Ordinary-stop times and comparison to
 GeneRax remain open for these runs.
 
+### Short replay of the GTR+R4 boundary handoff
+
+A macOS experiment restored the verified GTR+R4 boundary tree and
+fitted parameters from 135257013, recomputed the initial objective, and
+gave each arm a 180-second search ceiling and eight requested threads.
+All three probes tested the same 39,994 placements and found no finite
+score under the fitted boundary rates. The first arm then entered the
+alternate seed search. The two experimental arms entered the main DTLX
+search first, with the third arm profiling eta on the incumbent before
+starting that search. All three returned verified partial outputs.
+
+| Search after the probe | Wall s | Joint log-likelihood | Fitted eta | RF to truth |
+| --- | ---: | ---: | ---: | ---: |
+| Alternate seed first | 181.67 | −2814525.11769215 | 0 | 22 |
+| Main DTLX first | 183.67 | −2814523.5302791754 | 0.0146944721 | 32 |
+| Profile eta, then main DTLX | 182.86 | −2814522.4824705236 | 0.0146924197 | 32 |
+
+The two experiments gained 1.59 and 2.64 joint log-likelihood units
+and each returned a tree 10 unrooted splits from the ordinary result.
+The RF regression in this replay leaves the default search order in
+place. The replay isolates the handoff on one saved state and supplies
+no new estimate of full inference time.
+
 ## Verification
 
 The installed GNU x86 build passed all 78 native CTests. Mac
