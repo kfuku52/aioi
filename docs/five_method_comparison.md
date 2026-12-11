@@ -1,3 +1,26 @@
+## December 11 — Two BEAGLE site bands for AArch64 LG+R4 fits
+
+Shirokane job 135267055 reproduced all 560 scientific rows and
+336 paired fitted aioi results and ordered traces in the registered
+one-worker JC suite. All five methods completed 112 inputs, with
+zero failed, partial, timed-out or missing results. The candidate
+aioi executions ran on pca17 from 15:26:17 to 15:38:33 JST. The
+224 GeneRax executions reused verified exact keys measured in the
+base arm from 15:11:48 to 15:25:51 JST. The suite used a 60-second
+wall ceiling and a 500,000-evaluation aioi ceiling.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.4229 | 11.93 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0939 | 0.4280 | 12.43 |
+| aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 0.7639 | 10.09 |
+| aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 1.0764 | 10.09 |
+| aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 4.5078 | 11.26 |
+
+Job 135267990 refreshes the standing suite on the latest installed
+fit variant.
+[Large LG+R4 fits](validation/arm-protein-model-fit-bands-20261211.md)
+
 ## December 11 — AArch64 protein SPR projections
 
 Shirokane job 135267807 is refreshing the registered standing suite

@@ -1,3 +1,15 @@
+## December 11 — Two BEAGLE site bands for AArch64 LG+R4 fits
+
+The eligible fixed-tree fit uses two contiguous site bands and sums
+the returned site log-likelihoods in their original order. At 350
+evaluations, the installed build took 1173.14 → 701.27 seconds on
+Kew and 757.25 → 446.89 seconds on Simulation B. Fitted parameters,
+likelihoods, trees and traces matched. Simulation B kept RF 120.
+Process CPU time increased, and Kew peak RSS increased by 6.94 MiB.
+The native build passed 78 CTests and the registered regression
+reproduced all 560 scientific rows.
+[Measurements and scope](validation/arm-protein-model-fit-bands-20261211.md)
+
 ## December 11 — AArch64 protein SPR projections
 
 Eligible GNU 13 Release builds project full and half LG attachment

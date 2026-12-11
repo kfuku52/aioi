@@ -3852,11 +3852,29 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
                compact_two_sites * bytes_saved_per_site + extra_matrix_bytes;
     }
 
+    static bool supports_arm_two_bands(const Impl& kernel,bool matrix_fit) {
+#if AIOI_ENABLE_COMPACT_TIPS && AIOI_ARM_NATIVE_BRANCH_SLICES
+        if(!matrix_fit || kernel.share_requested || kernel.taxa.size()<8192 ||
+           kernel.patterns.masks.size()<256 || kernel.model_fit_workers<4) return false;
+        // The ordered site scores must use the same default FP modes in
+        // every band and in the ordinary fixed-tree evaluator.
+        std::uint64_t control=0;
+        __asm__ volatile("mrs %0, fpcr" : "=r"(control));
+        constexpr std::uint64_t special=(3ULL<<22)|(1ULL<<24)|(0x1fULL<<8)|(1ULL<<15)|3ULL;
+        return !(control&special);
+#else
+        (void)kernel;
+        (void)matrix_fit;
+        return false;
+#endif
+    }
+
     BeagleBands(SequenceLikelihood& owner,const Tree& tree,bool beagle_matrix_fit,
                 std::shared_ptr<const FixedRootMatrixIds> short_plan = {},bool row_pad=false,
                 const BeagleBands* matching_bands=nullptr)
         : matrix_plan(short_plan ? std::move(short_plan) : lg_matrix_plan(*owner.impl_,tree,beagle_matrix_fit)),
-          count((!beagle_matrix_fit && supports_four_gtr_bands(*owner.impl_)) ||
+          count(supports_arm_two_bands(*owner.impl_,beagle_matrix_fit) ? 2 :
+                (!beagle_matrix_fit && supports_four_gtr_bands(*owner.impl_)) ||
                 (matrix_plan && owner.impl_->patterns.masks.size() == lg_four_patterns)
                 ? 4 : supports_three_lg_bands(*owner.impl_, tree, beagle_matrix_fit) ? 3 : 2),
           matrix_fit(beagle_matrix_fit),
@@ -4096,6 +4114,7 @@ SequenceLikelihood::FixedModelFit::FixedModelFit(SequenceLikelihood& owner, cons
         model.base=="LG" && model.asrv=="free-rate" && model.categories==4 && !model.invariant &&
         kernel.substitution.states==20 && kernel.substitution.rates.size()==4 && kernel.substitution.free_rate &&
         kernel.model_fit_workers>1 && tree.nodes.size()>=2047 && !tree.unrooted;
+    try_beagle_bands_=BeagleBands::supports_arm_two_bands(kernel,beagle_matrix_fit_);
 #if AIOI_ENABLE_COMPACT_TIPS && defined(AIOI_NATIVE_AVX20_ENABLED) && AIOI_NATIVE_AVX20_ENABLED
     const bool gtr_bands = !kernel.shared_root && !kernel.block_patterns && !MemoryBudget::current() &&
         !tree.unrooted && model.base=="GTR" && model.asrv=="free-rate" && model.categories==4 && !model.invariant &&
@@ -4275,7 +4294,9 @@ double SequenceLikelihood::FixedModelFit::evaluate() {
                 auto& kernel = *owner_.impl_;
                 const auto width = kernel.patterns.masks.size();
                 std::shared_ptr<const FixedRootMatrixIds> short_plan;
-                if (width == BeagleBands::lg_interned_two_patterns) {
+                if (BeagleBands::supports_arm_two_bands(kernel,beagle_matrix_fit_)) {
+                    try_beagle_bands_=true;
+                } else if (width == BeagleBands::lg_interned_two_patterns) {
                     short_plan = BeagleBands::short_lg_matrix_plan(kernel, tree_);
                     try_beagle_bands_ = bool(short_plan);
                 } else {
