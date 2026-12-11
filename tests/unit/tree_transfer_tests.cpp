@@ -3,6 +3,7 @@
 #include "aioi/reconciliation.hpp"
 #include "aioi/search.hpp"
 #include "aioi/error.hpp"
+#include "aioi/timing.hpp"
 #include <algorithm>
 #include <cmath>
 #include <iostream>
@@ -29,8 +30,51 @@ void compare(const std::vector<double>& a,const std::vector<double>& b,double to
         expect(error<tolerance,"Structured solve differs from explicit dense oracle");
     }
 }
+void certified_positive_rounding() {
+    aioi::TimingSession timing(true);
+    for(bool ladder:{false,true}) {
+        const auto tree=aioi::parse_newick(species(0,512,ladder)+";",true);
+        const auto n=tree.nodes.size();
+        std::vector<std::size_t> sizes(n,1),depths(n);
+        const auto order=aioi::postorder(tree);
+        for(auto id:order) for(auto child:tree.nodes[id].children) sizes[id]+=sizes[child];
+        for(auto it=order.rbegin();it!=order.rend();++it)
+            if(const auto parent=tree.nodes[*it].parent) depths[*it]=1+depths[*parent];
+        for(double row_mass:{.25,.875,.999}) {
+            std::vector<double> diag(n,1.),left(n),right(n),remote(n),rhs(n,1.);
+            for(std::size_t id=0;id<n;++id) {
+                const auto incomparable=n-sizes[id]-depths[id];
+                if(incomparable) remote[id]=(tree.nodes[id].leaf()?row_mass:.25*row_mass)/incomparable;
+                if(!tree.nodes[id].leaf()) left[id]=right[id]=.5*(row_mass-remote[id]*incomparable);
+                rhs[id]=static_cast<double>(1.L-left[id]-right[id]-static_cast<long double>(remote[id])*incomparable);
+            }
+            aioi::detail::TreeTransferSolve system(tree,diag,left,right,remote);
+            const auto fitted=system.solve(rhs,1e-7);
+            compare(fitted,std::vector<double>(n,1.),1e-9);
+            // A row can contain a positive signed RHS below the certified
+            // exponent interval. Its solution still follows the ordinary solve.
+            auto probe=rhs;
+            probe[order.front()]=0x1p-520;
+            const auto small=system.solve(probe,1e-7);
+            expect(std::all_of(small.begin(),small.end(),[](double x){return x>=0. && std::isfinite(x);}),
+                   "Small positive RHS was not solved");
+        }
+        std::vector<double> diag(n,1.),left(n),zero(n),rhs(n,1.);
+        left[tree.root]=0x1p-53;
+        aioi::detail::TreeTransferSolve halfway(tree,diag,left,zero,zero);
+        const auto result=halfway.solve(rhs);
+        expect(result[tree.root]==1.,"Halfway value failed round-to-nearest even");
+    }
+    const auto count=timing.counters();
+    const auto attempted=count[static_cast<std::size_t>(aioi::TimingCounter::arm_dd_attempts)];
+    const auto certified=count[static_cast<std::size_t>(aioi::TimingCounter::arm_dd_certified)];
+    if(attempted) expect(certified>0 && certified<attempted,
+        "Arm rounding test must exercise both certification and replay");
+}
+
 }
 int main() {try {
+    certified_positive_rounding();
     std::mt19937_64 rng(2026122201);std::uniform_real_distribution<double> uniform(0,1);
     for(unsigned leaves:{1U,2U,4U,8U,16U,32U,64U}) for(bool ladder:{false,true}) for(unsigned trial=0;trial<3;++trial) {
         const auto tree=aioi::parse_newick(species(0,leaves,ladder)+";",true);const auto n=tree.nodes.size();

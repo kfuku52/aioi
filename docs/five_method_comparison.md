@@ -1,3 +1,36 @@
+## December 11 — Certified positive tree-transfer replay on AArch64
+
+The registered one-worker JC suite kept its 60-second wall ceiling
+and 500,000-evaluation aioi ceiling. Mac measured 336 candidate fits
+from 12:23:26 to 12:25:40 JST and reused verified exact GeneRax keys
+from October 13, 17:18:28–17:19:23 JST. Shirokane job 135261200
+used one pinned core on pca17. Its baseline ran 560 fits from
+12:14:23 to 12:28:26 JST. The candidate ran 336 fresh aioi fits from
+12:28:54 to 12:41:11 JST and reused 224 verified same-job GeneRax fits.
+
+| Platform | Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Mac | GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| Mac | GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| Mac | aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 0.2495 | 7.10 |
+| Mac | aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 0.2312 | 7.36 |
+| Mac | aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 0.5804 | 9.34 |
+| Shirokane AArch64 | GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.4159 | 11.92 |
+| Shirokane AArch64 | GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0939 | 0.4264 | 12.43 |
+| Shirokane AArch64 | aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 0.7666 | 10.09 |
+| Shirokane AArch64 | aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 1.0781 | 10.15 |
+| Shirokane AArch64 | aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 4.5099 | 11.32 |
+
+On each platform all 560 scientific rows and 336 paired aioi fitted
+states matched. Failed, partial, missing and timeout counts were zero.
+The ARM GeneRax binary used unmodified 2.1.3 source, with assertions
+enabled and `-O3 -g` (build 135261118). That build restored the calls to
+apply and roll back SPRs that are inside `assert` expressions in the
+upstream source. The earlier failure records, including the Bioconda
+pilot, remain below. The separate 10,000-copy assay measured fixed search
+work on the GTR+R4 and LG+R4 models.
+[10,000-copy results and checks](validation/arm-certified-transfer-replay-20261211.md)
+
 ## December 11 — Unrestricted SPR with an explicit memory limit
 
 The registered JC comparison used one worker, a 60-second wall

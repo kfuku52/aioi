@@ -3,6 +3,10 @@
 #include <cfloat>
 #include <cstdint>
 #include <cstring>
+#include <cstdlib>
+#include <string_view>
+#include "aioi/timing.hpp"
+#include "aioi/memory.hpp"
 #include <algorithm>
 #include <array>
 #include <bit>
@@ -16,6 +20,13 @@
     LDBL_MAX_EXP == 16384 && __SIZEOF_LONG_DOUBLE__ == 16 && \
     defined(NDEBUG) && defined(__OPTIMIZE__) && !defined(__FAST_MATH__)
 #define AIOI_X86_NOMINAL_RESIDUAL 1
+#endif
+
+#if defined(__linux__) && defined(__aarch64__) && defined(__GNUC__) && !defined(__clang__) && __GNUC__ == 13 && \
+    FLT_EVAL_METHOD == 0 && FLT_RADIX == 2 && LDBL_MANT_DIG == 113 && DBL_MANT_DIG == 53 && \
+    __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__ && \
+    defined(NDEBUG) && defined(__OPTIMIZE__) && !defined(__FAST_MATH__)
+#define AIOI_ARM_DD_TRANSFER 1
 #endif
 
 namespace aioi::detail {
@@ -294,7 +305,173 @@ bool TreeTransferSolve::nominal_residual_certified(const std::vector<double>& x,
     return upper_add(residual,allowance)<=threshold;
 }
 #endif
+#if AIOI_ARM_DD_TRANSFER
+namespace {
+// Two binary64 numbers store the high part and its correction. Propagate
+// only nonnegative quantities, as in the ordinary upward/downward replay.
+using DoubleDouble = std::array<double,2>;
+constexpr double minimum_dd_magnitude=0x1p-500;
+constexpr double maximum_dd_magnitude=0x1p500;
+
+DoubleDouble dd_normalize(double high,double correction) {
+    const double sum=high+correction;
+    return {sum,correction+(high-sum)};
+}
+DoubleDouble dd_sum(DoubleDouble a,DoubleDouble b) {
+    const double sum=a[0]+b[0];
+    const double part=sum-a[0];
+    const double error=(a[0]-(sum-part))+(b[0]-part);
+    return dd_normalize(sum,error+(a[1]+b[1]));
+}
+DoubleDouble dd_multiply(DoubleDouble a,DoubleDouble b,bool& eligible) {
+    if(a[0]==0. || b[0]==0.) return {};
+    const double product=a[0]*b[0];
+    if(!(product>=minimum_dd_magnitude && product<=maximum_dd_magnitude)) {
+        eligible=false;
+        return {};
+    }
+    const double error=std::fma(a[0],b[0],-product);
+    return dd_normalize(product,error+(a[0]*b[1]+a[1]*b[0]));
+}
+DoubleDouble dd_coefficient(long double value,bool& eligible) {
+    // Split the IEEE binary128 significand at its binary64 rounding point.
+    // For the supported exponents the correction is always representable as
+    // an ordinary binary64 product, including the lowest possible nonzero bit.
+    const auto [low,high]=std::bit_cast<std::array<std::uint64_t,2>>(value);
+    constexpr auto fraction_mask=(std::uint64_t{1}<<48)-1;
+    constexpr auto remainder_mask=(std::uint64_t{1}<<60)-1;
+    constexpr auto halfway=std::uint64_t{1}<<59;
+    const auto fraction=high&fraction_mask;
+    const auto exponent=static_cast<int>((high>>48)&0x7fff)-16383;
+    if(exponent==-16383 && fraction==0 && low==0) return {};
+    if((high>>63) || exponent < -500 || exponent > 500) {
+        eligible=false;
+        return {};
+    }
+    const auto sig=(fraction<<4)|(low>>60);
+    const auto rem=low&remainder_mask;
+    const bool round_up=rem>halfway || (rem==halfway && (sig&1));
+    const auto nominal=(std::uint64_t(exponent+1023)<<52)+sig;
+    const auto correction=static_cast<std::int64_t>(rem)-
+        (static_cast<std::int64_t>(round_up)<<60);
+    const auto scale=std::bit_cast<double>(std::uint64_t(exponent+1023-112)<<52);
+    return {std::bit_cast<double>(nominal+round_up),static_cast<double>(correction)*scale};
+}
+struct DoubleDoubleScratch {
+    std::vector<long double>& storage;
+    void put(NodeId id,DoubleDouble value) const {
+        std::memcpy(storage.data()+id,&value,sizeof(value));
+    }
+    DoubleDouble get(NodeId id) const {
+        DoubleDouble value;
+        std::memcpy(&value,storage.data()+id,sizeof(value));
+        return value;
+    }
+};
+static_assert(sizeof(DoubleDouble)==sizeof(long double));
+bool dd_rounding_bin(DoubleDouble value,double relative_error) {
+    const auto [high,low]=value;
+    if(high==0.) return low==0.;
+    if(!(high>=minimum_dd_magnitude && high<=maximum_dd_magnitude) || !std::isfinite(low)) return false;
+    const auto bits=std::bit_cast<std::uint64_t>(high);
+    const auto exponent=bits>>52;
+    const bool smaller_gap=low<0. && (bits&0x000fffffffffffffULL)==0;
+    // Half the distance to the next representable double in low's direction.
+    const double midpoint_distance=std::bit_cast<double>((exponent-53-smaller_gap)<<52);
+    return midpoint_distance-std::abs(low)>high*relative_error;
+}
+}
+bool TreeTransferSolve::arm_round_certified(std::vector<double>& result,double tolerance,bool audit) const {
+    timing_count(TimingCounter::arm_dd_attempts);
+    if(!arm_precision_ || !arm_precision_.unique()) {
+        ArmPrecisionTrial work;
+        work.inverse_diagonal.reserve(size_);
+        for(double diagonal:diagonal_)
+            work.inverse_diagonal.push_back(dd_coefficient(1.L/diagonal,work.eligible));
+        work.inverse_fork_pivot.reserve(forks_.size());
+        for(const auto& fork:forks_)
+            work.inverse_fork_pivot.push_back(dd_coefficient(1.L/denominator_[fork.id],work.eligible));
+        if(work.eligible) work.solution.resize(size_);
+        arm_precision_=std::make_shared<ArmPrecisionTrial>(std::move(work));
+    }
+    auto& work=*arm_precision_;
+    if(!work.eligible) return false;
+    bool eligible=true;
+    double norm=0.;
+    for(const double value:result) {
+        if(!(value>=0. && value<=maximum_dd_magnitude) || (value==0. ? std::signbit(value) : value<minimum_dd_magnitude)) return false;
+        norm=std::max(norm,value);
+    }
+    // Reuse the existing extended workspace without accessing alternate
+    // representations through a typed pointer.
+    node_source_.resize(size_);left_source_.resize(size_);right_source_.resize(size_);incoming_.resize(size_);
+    const DoubleDoubleScratch node{node_source_},left{left_source_},right{right_source_},total{incoming_};
+    const auto mul=[&](DoubleDouble a,DoubleDouble b) {return dd_multiply(a,b,eligible);};
+    const auto coefficient=[&](long double value) {return dd_coefficient(value,eligible);};
+    for(auto id:leaves_) {
+        const auto value=mul({result[id],0.},work.inverse_diagonal[id]);
+        node.put(id,value);total.put(id,value);
+    }
+    for(std::size_t k=0;k<forks_.size();++k) {
+        const auto& fork=forks_[k];
+        const auto id=fork.id,l=fork.left,r=fork.right;
+        const auto ul=mul(dd_sum(total.get(l),mul(coefficient(total_gain_[l]),total.get(r))),work.inverse_fork_pivot[k]);
+        const auto ur=mul(dd_sum(total.get(r),mul(coefficient(total_gain_[r]),total.get(l))),work.inverse_fork_pivot[k]);
+        const auto pl=mul({left_[id],0.},dd_sum(mul(coefficient(node_gain_[l]),ur),node.get(l)));
+        const auto pr=mul({right_[id],0.},dd_sum(mul(coefficient(node_gain_[r]),ul),node.get(r)));
+        const auto here=mul(dd_sum(dd_sum({result[id],0.},pl),pr),work.inverse_diagonal[id]);
+        left.put(id,ul);right.put(id,ur);node.put(id,here);
+        total.put(id,dd_sum(dd_sum(here,ul),ur));
+    }
+    if(!eligible) return false;
+    total.put(root_,{});
+    // In the eligible magnitude interval, the error-free leading sum and
+    // FMA product leave only second-order rounding terms in the corrections.
+    // The coefficient split and binary128 reciprocal contribute at most one
+    // such error each. Budget 2^-90 per local operation for both replays.
+    // Nonnegative sums inherit the largest input relative error. Products
+    // have one varying argument and one stored coefficient, so the error
+    // grows at most with the longest path (< 16N+64 local operations).
+    // The remaining factor covers accumulation and the bin comparison.
+    const double relative_error=0x1p-89*(32.*static_cast<double>(size_)+128.);
+    const auto materialize=[&](NodeId id,DoubleDouble incoming) {
+        const auto value=dd_sum(mul(coefficient(node_gain_[id]),incoming),node.get(id));
+        eligible&=dd_rounding_bin(value,relative_error);
+        work.solution[id]=value[0];
+    };
+    for(auto it=forks_.rbegin();it!=forks_.rend();++it) {
+        const auto id=it->id;
+        const auto incoming=total.get(id);
+        materialize(id,incoming);
+        const auto to_left=dd_sum(mul(coefficient(right_gain_[id]),incoming),right.get(id));
+        const auto to_right=dd_sum(mul(coefficient(left_gain_[id]),incoming),left.get(id));
+        if(it->left_leaf) materialize(it->left,to_left);
+        else total.put(it->left,to_left);
+        if(it->right_leaf) materialize(it->right,to_right);
+        else total.put(it->right,to_right);
+    }
+    if(forks_.empty()) materialize(root_,total.get(root_));
+    if(!eligible) return false;
+    if(!residual_enclosed(work.solution,result,tolerance*std::max(norm,1e-100))) return false;
+    if(audit) {
+        solve_impl(result,tolerance,true);
+        if(std::memcmp(result.data(),work.solution.data(),size_*sizeof(double)))
+            throw Error(ExitCode::numerical,"Certified Arm tree-transfer solve disagrees with binary128");
+    } else std::copy(work.solution.begin(),work.solution.end(),result.begin());
+    timing_count(TimingCounter::arm_dd_certified);
+    return true;
+}
+#endif
 void TreeTransferSolve::solve_inplace(std::vector<double>& result,double tolerance) const {
+#if AIOI_ARM_DD_TRANSFER
+    static const std::string_view trial=[] {
+        const auto* v=std::getenv("AIOI_TEST_ARM_DD_SOLVE");
+        return v?std::string_view(v):std::string_view();
+    }();
+    if(size_>=1023 && result.size()==size_ && tolerance>0 && std::isfinite(tolerance) &&
+       trial!="off" && !MemoryBudget::current() && normal_arm_fp_environment() &&
+       arm_round_certified(result,tolerance,trial=="audit")) return;
+#endif
     solve_impl(result,tolerance,true);
 }
 void TreeTransferSolve::solve_impl(std::vector<double>& result,double tolerance,bool verify_residual) const {
@@ -545,6 +722,11 @@ std::size_t TreeTransferSolve::working_memory_bytes() const {
     std::size_t bytes=sizeof(*this)+leaves_.capacity()*sizeof(NodeId)+forks_.capacity()*sizeof(Fork);
     for(const auto* vector:std::array<const std::vector<double>*,5>{&diagonal_,&left_,&right_,&recipient_,&original_rhs_}) bytes+=vector->capacity()*sizeof(double);
     for(const auto* vector:std::array<const std::vector<long double>*,9>{&total_gain_,&node_gain_,&left_gain_,&right_gain_,&denominator_,&node_source_,&left_source_,&right_source_,&incoming_}) bytes+=vector->capacity()*sizeof(long double);
+    if(arm_precision_) {
+        const auto& work=*arm_precision_;
+        bytes+=sizeof(ArmPrecisionTrial)+work.solution.capacity()*sizeof(double);
+        bytes+=(work.inverse_diagonal.capacity()+work.inverse_fork_pivot.capacity())*sizeof(ArmPrecisionTrial::DD);
+    }
     return bytes;
 }
 }

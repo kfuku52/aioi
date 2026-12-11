@@ -1,3 +1,18 @@
+## December 11 — Certified positive tree-transfer replay on AArch64
+
+Eligible GCC 13 Linux AArch64 structured solves use two binary64
+components and verify each output's rounding interval and residual.
+On eight pinned cores, the installed 10,000-copy GTR+R4 DTLX fit
+with branch optimization reached the same 240,000-evaluation
+endpoint in 693.17 → 408.58 seconds, with the same likelihood, tree
+and RF 128. The 1,200-evaluation GTR+R4 and LG+R4 prototypes with
+two repeats per arm improved 510.19 → 314.25 and 314.33 → 188.60
+seconds, respectively. Both had identical fitted states and RF.
+The Linux build passed 78 native CTests and an additional replay
+oracle. Mac passed 111 reference and two focused sanitizer CTests.
+The five-method benchmark passed on both platforms.
+[Measurements and numerical checks](validation/arm-certified-transfer-replay-20261211.md)
+
 ## December 11 — Unrestricted SPR ranking memory
 
 Eligible full SPR scans retain score prefixes and exploration

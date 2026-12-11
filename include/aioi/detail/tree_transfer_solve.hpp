@@ -1,6 +1,7 @@
 #pragma once
 #include "aioi/tree.hpp"
 #include <array>
+#include <memory>
 
 namespace aioi::detail {
 // Exact hierarchical elimination for a binary tree with uniform transfer to
@@ -32,6 +33,14 @@ private:
     std::vector<long double> total_gain_,node_gain_,left_gain_,right_gain_,denominator_;
     mutable std::vector<long double> node_source_,left_source_,right_source_,incoming_;
     mutable std::vector<double> original_rhs_;
+    struct ArmPrecisionTrial {
+        using DD=std::array<double,2>;
+        std::vector<DD> inverse_diagonal,inverse_fork_pivot;
+        std::vector<double> solution;
+        bool eligible=true;
+    };
+    mutable std::shared_ptr<ArmPrecisionTrial> arm_precision_;
+    bool arm_round_certified(std::vector<double>&,double,bool) const;
     std::array<double,4> residual_coefficients_{};
     void solve_impl(std::vector<double>&,double,bool verify_residual) const;
     bool nominal_residual_certified(const std::vector<double>&,double,double,double) const;
