@@ -31,6 +31,24 @@ cores in the candidate and baseline. Other pairs stayed below 0.2.
 The table covers fixed branches and parameters at matched work. The
 4,096-tip, 128-nt NNI-only comparison is job 135267389.
 
+## Ordinary stop on a smaller NNI-only input
+
+The registered Simulation B subset has 4,096 tips and 128 nucleotide
+columns. Both arms used the same fixed GTR+R4 and DTL parameters and a
+3,500-second search ceiling. The baseline reached the wall ceiling.
+The batch-scoring arm reached its ordinary `no-improving-tested-move`
+stop after 284 rounds. The table reports both verified endpoints.
+
+| Arm | Stop | Evaluations | Joint log-likelihood | RF to truth | Process wall s | Peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Prior scorer | Wall ceiling | 628316 | −277515.7780155256 | 236 | 3508.35 | 328.19 |
+| Batched scorer | Ordinary stop | 2325393 | −277323.79131865845 | 604 | 1560.17 | 396.88 |
+
+The batch-scoring arm returned a higher likelihood and a greater RF after
+substantially more search work. Job 135269950 allows the baseline to
+continue toward ordinary stop. Job 135269951 replays the baseline's
+628,316 evaluations with the installed batch scorer.
+
 The installed GNU AArch64 executable passed 78 native CTests and all 560
 standing rows in job 135267732. The integrated macOS executable passed
 111 Release/reference CTests and all 560 standing rows. Independent
