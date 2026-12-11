@@ -16,6 +16,12 @@ keys from October 13 at 17:18:28–17:19:23 JST.
 | aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 0.2416 | 7.38 |
 | aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 0.5996 | 9.28 |
 
+Native job 135275407 also verified all 560 rows and 336
+matched fitted states, diagnostics and ordered traces. The fresh
+aioi runs were measured on pca21 on December 11 at 18:12:24–18:21:27
+JST. The 224 GeneRax runs reused verified exact keys from
+18:00:56–18:11:57 JST on the same allocation.
+
 [AArch64 LG+R4 fit controls](validation/arm-protein-model-fit-bands-20261211.md#shared-transition-construction-in-aarch64-lg-bands)
 
 ## December 11 — Reuse mapped-leaf rows in large positive DTLX

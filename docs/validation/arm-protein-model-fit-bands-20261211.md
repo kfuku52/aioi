@@ -147,6 +147,19 @@ Whole wall was 278.49 → 236.25 seconds, process CPU was
 The candidate ran first. Competing activity was 0.46 → 0.17 core
 equivalents. The 768-pattern control 135275406 confirmed zero
 shared matrix trials and identical scientific results.
-Native job 135275405 replays Kew, and 135275407 refreshes the
-standing comparison. The integrated Mac build passed 111 CTests
-and independently verified all 560 standing runs.
+
+The installed Kew pair (135275405) matched all 350 evaluations,
+the fitted model, verified likelihoods and ordered trace, with
+zero paired RF. On eight pinned cores, model fit wall fell from
+894.38 to 798.54 seconds and whole wall from 920.04 to 824.33
+seconds. Process CPU fell from 1293.48 to 1130.40 seconds.
+Peak RSS was 11482.75 → 11485.56 MiB. The candidate shared 347
+matrix trials. Competing activity was 3.59 → 3.70 core equivalents.
+The compact experiment archive SHA-256 is
+`5097bb1ded08f4b4ec0fb659855392757da6c33ecb42399f5c4d303f5318fd9d`.
+
+The installed GNU AArch64 build (135275403) passed 78 CTests.
+Native job 135275407 verified all 560 standing records and matched
+all 336 fitted diagnostics and ordered traces. The integrated Mac
+build passed 111 CTests and independently verified all 560
+standing runs.
