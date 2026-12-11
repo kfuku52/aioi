@@ -251,7 +251,8 @@ struct UndatedDtl::Impl {
         Inside inside;
         std::uint64_t token=0;
         // In the compact ancestor cache, values are indexed by depth
-        // along the path from the species root to this node.
+        // along the path from the species root to this node. In a dense
+        // observed-tip row it can hold the mapped species index plus one.
         NodeId support=0;
     };
     mutable std::map<std::string,CachedInside> cache;
@@ -2800,6 +2801,10 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
         impl_->leaf_observations.resize(species_count);
     impl_->cache_stats.effective_entry_limit = inside_limits.entries;
     impl_->constrain_cache(inside_limits);
+    // A fixed-tree evaluation can revisit the same mapped pair at several
+    // cherries and X1 rotations. Reuse only two identical observed rows
+    // from this numerical generation, independent of eta and copy labels.
+    std::vector<Impl::Value> observed_pairs(reuse_observations && !view ? species_count : 0);
     const auto owner=view?view->owner_.lock():std::shared_ptr<const detail::CandidateEpoch>{};
     const bool same_producer=owner&&impl_->prepared_owner.lock()==owner;
     if(!same_producer) impl_->candidate_means.reset();
@@ -2889,6 +2894,13 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
         auto b=[&](const Impl::Value& u,const Impl::Value& v,std::optional<NodeId> species_lca={})->Impl::Value {
             const auto key=std::make_pair(u->token,v->token);
             if(eta>0 && !retain_deep_clades) {const auto found=impl_->compact_raw.find(key);if(found!=impl_->compact_raw.end()) {impl_->touch_cache(found->second.position);++impl_->cache_stats.raw_join_hits;timing_count(TimingCounter::dtl_raw_hits);return found->second.value;}}
+            auto* observed_pair=u->support && u->support<=observed_pairs.size() && u->support==v->support
+                ? &observed_pairs[u->support-1] : nullptr;
+            if(observed_pair && *observed_pair) {
+                ++impl_->cache_stats.raw_join_hits;
+                timing_count(TimingCounter::dtl_raw_hits);
+                return *observed_pair;
+            }
             ++score.bilinear_operations;++impl_->cache_stats.joins;timing_count(TimingCounter::dtl_joins);
             Inside joined;
             if constexpr (UseProjections) {
@@ -2925,6 +2937,7 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
                 const auto bytes=Impl::inside_bytes(value->inside)+sizeof(key)+(impl_->use_lru?128:0);impl_->reserve_cache(bytes,inside_limits);
                 if(inside_limits.entries&&bytes<=inside_limits.bytes) {auto entry=impl_->compact_raw.emplace(key,Impl::RawEntry{value,{}}).first;impl_->cache_stats.bytes+=bytes;impl_->remember_cache(true,key,bytes,entry->second.position);}
             }
+            if(observed_pair) *observed_pair=value;
             return value;
         };
         // Large-species elimination can reuse a complete cached F without visiting
@@ -2970,7 +2983,7 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
                     row=observation;
                 } else row=leaf_impl(node.label,count_storage);
                 f[id]=std::make_shared<Impl::CachedInside>(Impl::CachedInside{
-                    std::move(row),impl_->next_token++,shape->species_lca});
+                    std::move(row),impl_->next_token++,reuse_observations?mapped+1:shape->species_lca});
             }
             else {
                 const auto l=node.children[0],r=node.children[1];

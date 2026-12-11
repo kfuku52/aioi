@@ -96,6 +96,36 @@ jobs 135281232 and 135281233 reproduced all fitted outputs but
 left diagnostic wall at 17.64 → 17.79 seconds for GTR+R4 and
 17.62 → 17.49 for LG+R4. This schedule remains experimental.
 
+## Reuse joins of two observations from the same species
+
+The fixed-tree evaluator can reuse an ordered raw join whose two
+operands are the same mapped tip observation. The per-evaluation
+table holds at most one row per observed species. X1 mixture weights,
+species-copy corrections and rate-dependent solves use the existing
+arithmetic. The independent final verifier remains unchanged.
+
+Each comparison pinned eight physical cores on Shirokane pca20,
+kept fitted transfer at zero and ended at 120 evaluations. All
+19 rate diagnostics, fitted models, likelihoods, trees and ordered
+traces matched. The transfer slices still evaluated their nonzero
+rates. The DNA candidate ran second and the protein candidate first.
+
+| Job | Input | Diagnostic wall s | Whole wall s | CPU s | GNU peak RSS MiB | RF |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 135282065 | X1 B GTR+R4 | 31.19 → 26.14 | 104.21 → 95.76 | 136.78 → 129.91 | 8668.19 → 8687.25 | 128 |
+| 135282067 | X1 A LG+R4 | 31.52 → 28.53 | 256.75 → 253.01 | 396.65 → 388.91 | 5319.12 → 5345.31 | 122 |
+
+Competing activity was 3.50 → 3.47 and 3.43 → 3.46 equivalent
+cores. The GTR+R4 run reused 13,930 raw joins and spent 37.34 →
+31.62 seconds in timed linear solves across all diagnostic and
+inference activity. A matched M2 Max GTR+R4 pair took 2.17 → 1.93
+seconds for diagnostics and 16.82 → 16.38 seconds overall.
+
+All listed Shirokane output digests passed independent checks. The
+native build passed 78 CTests (135282064). The macOS build passed
+111 CTests and the five-method comparison verified all 560 rows.
+[Standing comparison](../five_method_comparison.md)
+
 ## Smaller positive-rate diagnostic workloads
 
 A separate admission experiment enabled up to four changed-rate

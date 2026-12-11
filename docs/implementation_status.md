@@ -1,3 +1,14 @@
+## December 11 — Reuse fixed-tree joins of identical species observations
+
+Eligible large constant undated X1 fixed-tree evaluations can reuse
+the raw join of two copies of a mapped species observation. The
+10,000-copy GTR+R4 and LG+R4 diagnostic phases took 31.19 → 26.14
+and 31.52 → 28.53 seconds, respectively, with exact fitted states,
+19 rate slices, likelihoods, RF and traces at 120 evaluations.
+AArch64 passed 78 CTests. macOS passed 111 CTests and verified
+560 standing fits.
+[Verified diagnostics and resource use](validation/positive-dtlx-parallel-rate-diagnostics-20261211.md#reuse-joins-of-two-observations-from-the-same-species)
+
 ## December 11 — Sixteen AArch64 GTR+R4 reconciliation workers for NNI
 
 The eligible 10,000-copy GTR+R4 DTLX pair on 16 cores took

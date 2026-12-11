@@ -1,3 +1,24 @@
+## December 11 — Reuse fixed-tree joins of identical species observations
+
+The integrated Mac executable verified 560 one-worker JC runs under
+the common 60-second wall ceiling. The 336 fresh aioi runs at
+22:43:53–22:46:05 JST on December 11 matched their fitted states,
+diagnostics and ordered traces. The 224 GeneRax rows reuse exact
+keys and verified inventories from October 13 at 17:18:28–17:19:23
+JST. Missing, unavailable, failed, partial and timed-out counts
+were zero. The common ceiling permits different elapsed times and
+evaluation counts.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 0.2478 | 7.08 |
+| aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 0.2324 | 7.26 |
+| aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 0.5783 | 9.19 |
+
+[Fixed-tree X1 diagnostics](validation/positive-dtlx-parallel-rate-diagnostics-20261211.md#reuse-joins-of-two-observations-from-the-same-species)
+
 ## December 11 — Sixteen AArch64 GTR+R4 reconciliation workers for NNI
 
 The current integrated macOS executable verified 560 exact execution
