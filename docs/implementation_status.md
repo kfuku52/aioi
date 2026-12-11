@@ -1,3 +1,16 @@
+## December 11 — Reuse mapped-leaf rows in large positive DTLX
+
+Eligible searches reuse the numeric leaf observation for the same
+mapped species and rate generation while keeping the original
+leaf tokens and cache order. Eight-core 10,000-tip fixed-work
+replays matched trees, likelihoods, traces and RF in GTR+R4 and
+LG+R4. Whole wall was 200.09 → 194.69 and 123.97 → 119.99 seconds,
+with approximately 20 MiB more peak RSS. AArch64 passed 78 CTests.
+macOS passed 111 CTests and verified the 560 standing scientific
+results, with the additional cache header reflected in reported
+memory accounting.
+[Matched scoring and heap costs](validation/dtlx-leaf-observations-20261211.md)
+
 ## December 11 — Certified AArch64 solves on smaller species trees
 
 The binary64-pair replay now admits species trees with at least

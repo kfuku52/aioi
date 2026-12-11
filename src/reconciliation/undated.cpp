@@ -30,6 +30,7 @@
 #include <numeric>
 #include <span>
 #include <cfloat>
+#include <cfenv>
 #include <cstdlib>
 #include <cstring>
 #include <string_view>
@@ -300,6 +301,11 @@ struct UndatedDtl::Impl {
     mutable bool use_lru=false;
     mutable bool compact_ancestors=false;
     mutable bool retain_large_clades=false;
+    mutable std::vector<Inside> leaf_observations;
+    void discard_leaf_observations_if_limited() const noexcept {
+        if(!leaf_observations.empty() && MemoryBudget::current())
+            std::vector<Inside>().swap(leaf_observations);
+    }
     void touch_cache(Position position) const {
         if(use_lru) cache_lru.splice(cache_lru.end(),cache_lru,position);
     }
@@ -1916,6 +1922,9 @@ std::size_t UndatedDtl::working_memory_bytes() const {
     bytes+=p.recent_means.capacity()*sizeof(Impl::MeanSlot);
     for(const auto& slot:p.recent_means) bytes+=slot.means.capacity()*sizeof(double);
     if(p.candidate_means) bytes+=Impl::CandidateMeans::bytes(p.n);
+    bytes+=p.leaf_observations.capacity()*sizeof(Inside);
+    for(const auto& row:p.leaf_observations)
+        bytes+=row.values.capacity()*sizeof(double)+row.counts.capacity()*sizeof(unsigned);
     if(p.paired_recipients) bytes+=p.paired_recipients->working_memory_bytes();
     if(p.solver) bytes+=p.solver->working_memory_bytes();
     if(p.tree_solver) bytes+=p.tree_solver->working_memory_bytes();
@@ -2642,6 +2651,7 @@ ReconciliationScore UndatedDtl::evaluate_batched(const Tree& tree,double eta) co
 ReconciliationScore UndatedDtl::evaluate(const Tree& tree,double eta) const {
     impl_->candidate_means.reset();
     const Impl::RootMeansScope root_means{*impl_};
+    impl_->discard_leaf_observations_if_limited();
     MemoryBudget::poll();
     return evaluate_optimized(tree,eta,nullptr);
 }
@@ -2649,6 +2659,7 @@ ReconciliationScore UndatedDtl::evaluate(const CandidateTreeView& view,double et
     if(impl_->candidate_means && (!(eta>0) || MemoryBudget::current())) impl_->candidate_means.reset();
     const Impl::CandidateMeansUnwind candidate_means_scope{*impl_};
     const Impl::RootMeansScope root_means{*impl_};
+    impl_->discard_leaf_observations_if_limited();
     MemoryBudget::poll();
     return evaluate_optimized(view.tree(),eta,&view);
 }
@@ -2713,6 +2724,17 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
     // A dense row occupies far more of the cache. Keep completed clades
     // that save a substantial traversal before admitting transient joins.
     const bool retain_deep_clades = default_large_x1 && !impl_->triangular && !impl_->root_reuse;
+    // The deep-clade cache omits leaves. Preserve each observed species'
+    // exact row within this immutable rate generation. Fresh leaf tokens
+    // keep the clade and rotation caches in their ordinary order.
+    constexpr std::size_t leaf_storage_limit=32*1024*1024;
+    const auto species_count=impl_->leaf_index.size();
+    const auto leaf_row_bytes=sizeof(Inside)+impl_->n*sizeof(double)+
+        (count_storage==CopyCountStorage::compact?2:species_count)*sizeof(unsigned);
+    const bool reuse_observations=retain_deep_clades &&
+        species_count<=leaf_storage_limit/leaf_row_bytes && std::fegetround()==FE_TONEAREST;
+    if(reuse_observations && impl_->leaf_observations.empty())
+        impl_->leaf_observations.resize(species_count);
     impl_->cache_stats.effective_entry_limit = inside_limits.entries;
     impl_->constrain_cache(inside_limits);
     const auto owner=view?view->owner_.lock():std::shared_ptr<const detail::CandidateEpoch>{};
@@ -2876,9 +2898,14 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
                 f[id]=direction->second.value;++impl_->cache_stats.directional_hits;timing_count(TimingCounter::dtl_directional_hits);return;
             }
             if(node.leaf()) {
-                auto row=ancestor_joins
-                    ? impl_->ancestor_leaf(shape->species_lca,static_cast<unsigned>(impl_->dependencies[id].species))
-                    : leaf_impl(node.label,count_storage);
+                Inside row;
+                const auto mapped=impl_->dependencies[id].species;
+                if(ancestor_joins) row=impl_->ancestor_leaf(shape->species_lca,static_cast<unsigned>(mapped));
+                else if(reuse_observations) {
+                    auto& observation=impl_->leaf_observations[mapped];
+                    if(observation.values.empty()) observation=leaf_impl(node.label,count_storage);
+                    row=observation;
+                } else row=leaf_impl(node.label,count_storage);
                 f[id]=std::make_shared<Impl::CachedInside>(Impl::CachedInside{
                     std::move(row),impl_->next_token++,shape->species_lca});
             }
