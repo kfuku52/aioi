@@ -32,6 +32,9 @@ The binary64-pair replay now admits species trees with at least
 matched 1,200-evaluation LG+R4 runs for the 502- and 431-tip
 Triphyophyllum families, whole elapsed fell by 6.1% and 12.5%.
 All fitted results, rooted trees, diagnostics and traces matched.
+On the 253-tip simulated LG+R4 input, both builds stopped at
+4,163,725 evaluations with the same likelihood, trace and RF 18.
+Whole elapsed was 3654.62 → 2051.82 seconds on eight AArch64 cores.
 The certified replay passed a bitwise binary128 audit on the
 2,048-tip simulation and the native boundary tests. GNU AArch64
 passed 78 CTests and macOS passed 111 CTests and verified all

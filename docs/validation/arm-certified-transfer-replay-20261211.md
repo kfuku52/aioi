@@ -121,8 +121,7 @@ passed 111 CTests and verified the 560 exact standing execution
 keys. Native job 135271346 verified 560 scientific results, the
 336 fitted states and their ordered traces. The memory accounting
 field increased in 91 fits by 1,632 to 2,696 bytes. Remaining
-diagnostic fields matched. Jobs 135271342 and 135271344 check the
-full search on simulated GTR+R4 and LG+R4 inputs.
+diagnostic fields matched.
 
 The corresponding GTR+R4 holdouts reached 1,200 evaluations in
 23.94 → 22.12 seconds for OG0000042 (135275750.1) and
@@ -130,3 +129,16 @@ The corresponding GTR+R4 holdouts reached 1,200 evaluations in
 two observations per arm. Peak RSS changed by at most 0.06 MiB.
 Fitted scores, trees, traces and all 19 diagnostics matched.
 Competing activity was about 0.05 core equivalents or less.
+
+The 253-tip LG+R4 pair (135271344) reached the ordinary stop
+after two low-gain unrestricted SPR rounds on eight pinned
+AArch64 cores. Whole wall fell from 3654.62 to 2051.82 seconds
+and process CPU from 8688.65 to 4373.57 seconds. Peak RSS was
+616.94 → 615.50 MiB. Both runs charged 4,163,725 evaluations
+and returned the same rooted tree with branch lengths, ordered
+trace, joint log likelihood of −77,830.27646983821 and RF 18
+to simulation truth. The diagnostic likelihood slices matched. Reported
+peak rate-cache accounting increased by 6,048 bytes for the
+new scratch space. Averaged competing activity was 0.89 → 0.74
+core equivalents. The native archive and every member passed
+digest checks. Job 135271342 measures the GTR+R4 counterpart.
