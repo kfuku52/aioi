@@ -122,4 +122,22 @@ stopped during setup when it loaded an x86 Python wheel on
 AArch64. The reported comparison uses the AArch64 wheels and
 includes the five methods over the complete registered cohort.
 
+### LG+R4 ordinary stop
+
+Shirokane job 135278865 repeated the comparison on the 253-copy
+protein simulation on eight pinned pca32 cores. Both arms stopped
+after 82 rounds and 4,163,725 evaluations. They returned joint log
+likelihood −77,830.27646983821, RF 18 and identical branch-labelled
+trees and ordered search traces. The verified fitted states and
+diagnostics matched apart from a 6,232-byte reduction in the
+rate-cache peak accounting field.
+
+| Metric | Baseline | Certificate from 63 nodes |
+| --- | ---: | ---: |
+| Whole wall s | 2066.45 | 1806.81 |
+| Process CPU s | 4390.78 | 3704.95 |
+| Accumulated recipient aggregation s | 836.95 | 200.35 |
+| GNU peak RSS MiB | 616.81 | 616.75 |
+| Other busy core equivalents | 1.08 | 1.58 |
+
 [Standing five-method comparison](../five_method_comparison.md)

@@ -60,7 +60,10 @@ their fitted likelihoods, branch-labelled trees, RF and
 ordered traces. A separate 253-tip GTR+R4/DTLX pair reached
 its ordinary stop at 4,003,831 evaluations in 1104.23 →
 864.73 seconds, with identical likelihood, RF 18 and trace.
-Peak RSS changed from 459.88 to 457.62 MiB. The AArch64
+Peak RSS changed from 459.88 to 457.62 MiB. The LG+R4/DTLX
+ordinary-stop pair preserved the same outputs at 4,163,725
+evaluations and reduced wall from 2066.45 to 1806.81 seconds.
+Peak RSS was 616.81 → 616.75 MiB. The AArch64
 build passed 78 native CTests and the small-tree binary128
 shadow audit. The Mac build passed 111 CTests. Each
 executable verified all 560 standing fits.
