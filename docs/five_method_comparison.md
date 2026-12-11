@@ -1,3 +1,23 @@
+## December 12 — Reuse ordered BEAGLE scale groups for four-category Gamma
+
+The standard 60-second wall protocol verified all 560 single-worker
+JC runs. The 336 fresh aioi rows ran from 07:40:30–07:42:46 JST on December 12.
+The 224 GeneRax rows used exact matching execution keys and
+verified output inventories recorded from 17:18:28–17:19:23 JST on October 13.
+The audit checked 1,120 RF distances. The 336 aioi fitted states
+and ordered traces matched the preceding build. The missing,
+failed, timed-out and partial counts were zero.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112/112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.56-dev | 112/112 | 0 | 0.1336 | 0.2550 | 7.10 |
+| aioi DTL | 0.1.56-dev | 112/112 | 0 | 0.1046 | 0.2422 | 7.35 |
+| aioi DTLX | 0.1.56-dev | 112/112 | 0 | 0.0866 | 0.6006 | 9.14 |
+
+[Matched performance evidence](validation/free-rate-core-scaling-20261210.md#reuse-ordered-beagle-scale-groups-for-four-category-gamma)
+
 ## December 12 — Eight workers in one BEAGLE instance for LG+R4 NNI rechecks
 
 The standard 60-second wall protocol verified all 560 single-worker

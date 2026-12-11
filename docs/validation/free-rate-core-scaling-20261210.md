@@ -514,3 +514,34 @@ the audited synchronous CPU backend.
 The Apple Release/reference build passed 111 CTests.
 
 [Standing five-method comparison](../five_method_comparison.md)
+
+## Reuse ordered BEAGLE scale groups for four-category Gamma
+
+The ordered CPU scale cache covers four-category Gamma as well
+as FreeRate. Both paths retain their ordered rate weighting.
+The comparisons hold model parameters and branches fixed and
+stop at the same 12,000 evaluations on 10,000-tip Kew 4691
+(GTR+G4) and Kew 4757 (LG+G4). Both platforms used eight
+requested threads. Shirokane jobs ran on eight bound physical
+cores. RF is to the starting tree.
+
+| Host | Model | Columns | Wall s | Peak RSS MiB | RF |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Apple M2 Max | GTR+G4 | 552 | 28.93–30.87 → 7.68–7.86 | 1810.08–3238.69 → 1866.39–2197.52 | 2 |
+| Apple M2 Max | LG+G4 | 195 | 47.22–49.36 → 39.18–40.27 | 5182.81–5413.73 → 2894.16–4059.34 | 2 |
+| Shirokane node-257f5, 135318893 | GTR+G4 | 552 | 40.77–41.71 → 17.07–17.09 | 1569.88–1569.88 → 1569.89–1569.89 | 2 |
+| Shirokane node-e0a17, 135318892 | LG+G4 | 195 | 81.09–84.06 → 62.82–65.41 | 2844.29–2844.63 → 2843.95–2844.46 | 2 |
+
+All pairs matched the likelihood components, tree, branch
+lengths, model and ordered trace. The Apple Release/reference
+build passed 111 CTests and the paired GCC 13 Shirokane build
+passed 78. These measurements use fixed work.
+
+Shirokane standing job 135321610 verified all 560 results and
+1,120 independent RF distances with the paired GCC build. Its
+336 fresh aioi runs span 07:42:33–07:46:15 JST on December 12.
+The 224 GeneRax results reuse exact verified executions from
+the baseline of the same job, recorded from 07:37:40 to 07:42:12.
+The fitted states, diagnostics and ordered traces matched.
+
+[Standing five-method comparison](../five_method_comparison.md)

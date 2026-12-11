@@ -2544,8 +2544,9 @@ struct SequenceLikelihood::Impl {
         compact_native_tips((shared_root || beagle_subtree_scales) && substitution.rates.size()>1 && !MemoryBudget::current()),
         cache_root_scale_groups(cache && !share && !fixed_root && !maximum_block && !MemoryBudget::current() &&
                                 patterns.taxa.size()>=4096 && patterns.weights.size()>=128 &&
-                                substitution.free_rate && substitution.rates.size()==4 &&
-                                (substitution.states==4 || eligible_cherry_model(substitution)) &&
+                                substitution.rates.size()==4 &&
+                                (substitution.states==4 || (substitution.states==20 &&
+                                 std::ranges::equal(substitution.empirical_exchangeabilities,detail::lg_exchangeabilities))) &&
                                 ordered_scale_group_environment()) {
         model_token=fresh_token();
         for(std::size_t i=0;i<patterns.taxa.size();++i) taxa[patterns.taxa[i]]=i;
