@@ -171,5 +171,19 @@ Joint likelihood was −49,854.506579450855. The fitted parameters,
 tree, diagnostics and ordered trace matched, with paired RF zero.
 Whole wall was 3992.62 → 4046.63 seconds, peak RSS was
 2090.31 → 2090.25 MiB and competing activity was 1.51 → 2.69
-equivalent cores. Jobs 135271125 and 135271128 continue the
-separate ordinary-stop replays.
+equivalent cores.
+
+The 502-tip, 501-column Triphyophyllum LG+R4 replication on
+Neoverse-N1 (135271125.2) also completed the ordinary stop in both
+arms. Both used 10,833,891 evaluations, including 73,730 root-eta
+trials, and returned joint log-likelihood −80,258.70218569241 at
+eta 0.3270894200652973. Fitted model and rate diagnostics, branch
+lengths and ordered traces matched. The paired RF was zero.
+
+| Root scoring s | Whole wall s | Process CPU s | Peak RSS MiB | Other activity on pinned cores |
+| ---: | ---: | ---: | ---: | ---: |
+| 1942.81 → 645.16 | 8278.38 → 6952.56 | 21101.16 → 21417.91 | 799.75 → 808.44 | 2.91 → 2.58 |
+
+Times run from baseline to candidate. The candidate ran first on
+the same eight pinned pca22 cores. Job 135271128 continues the
+separate nucleotide ordinary-stop replay.
