@@ -74,6 +74,34 @@ evaluations at −4209390.709358937 (135253512, peak 9.36 GiB). Jobs
 135261661 and 135261662 use the installed streaming implementation,
 the same input digests and search settings, and a 12-hour wall safeguard.
 
+### Verified Simulation B endpoints at 12 hours
+
+Both streamed runs returned verified partial trees at the 43,200-second
+search ceiling. They used the same 10,000-copy, 1,000-species Simulation B
+tree and mapping on eight pinned EPYC 9654 cores. The comparison uses
+the `0.1.56-dev` prototype from build 135257010. Both runs fitted DTLX
+with automatic eta and all-root search. The GTR+R4 run disabled SPR
+batching and the LG+R4 run enabled it. The reported times include final
+verification, and RF is the unrooted split distance to the simulated tree.
+
+| Job | Model and alignment | Evaluations | Wall s | CPU s | Peak RSS MiB | Joint log-likelihood | RF to truth |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 135257013 | GTR+R4, 768 nt | 842,808,455 | 43,202.94 | 81,182.32 | 2166.75 | −2814525.11769215 | 22 |
+| 135257014 | LG+R4, 256 aa | 717,475,316 | 43,205.02 | 107,855.62 | 2881.51 | −1304428.7207536744 | 42 |
+
+Both fitted eta and transfer were zero. GTR+R4 completed two broad
+passes on the primary search and reached an alternate start, spending
+25,522,776 evaluations on it without replacing the incumbent. LG+R4
+completed its first unrestricted pass and had seen 303,167,973 of
+399,538,986 placements in the second pass at the last progress sample.
+The recorded SPR midpoint scoring phase used 25,891.90 and 29,681.95
+seconds, respectively. These are the largest measured search phases.
+
+Input and output digests and RF distances were independently checked.
+The two historical runs establish that this prototype can return trees
+within these memory limits. Ordinary-stop times and comparison to
+GeneRax remain open for these runs.
+
 ## Verification
 
 The installed GNU x86 build passed all 78 native CTests. Mac
