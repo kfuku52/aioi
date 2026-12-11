@@ -3332,6 +3332,7 @@ bool recoverable_fit_resource_failure(std::exception_ptr failure);
 }
 
 namespace {
+constexpr unsigned maximum_fit_trials=8;
 class FitTasks {
 public:
     explicit FitTasks(std::size_t width) {
@@ -4198,8 +4199,13 @@ unsigned SequenceLikelihood::FixedModelFit::default_trial_width(bool initial_fit
         // Keep the extra pruning replicas within the tested short-band
         // workspace size. The larger-input eight-core route uses two trials.
         constexpr std::size_t max_eight_core_cells=10'000*512;
-        const bool short_eight_core_fit=kernel.fit_threads_requested==8 &&
-            kernel.patterns.masks.size()<=max_eight_core_cells/kernel.taxa.size();
+        const bool short_fit=kernel.patterns.masks.size()<=max_eight_core_cells/kernel.taxa.size();
+        // The reduced partial layout amortizes the additional private
+        // pruning state. Each complete trial still uses two site bands.
+        if(short_fit && kernel.fit_threads_requested>=2*maximum_fit_trials &&
+           beagle_bands_->lanes.front()->impl_->fixed_root)
+            return maximum_fit_trials;
+        const bool short_eight_core_fit=kernel.fit_threads_requested==8 && short_fit;
         return kernel.fit_threads_requested>=32 || short_eight_core_fit ? 4u : 2u;
     }
     if(initial_fit && kernel.taxa.size()>=8192 && kernel.fit_threads_requested>=16) {
@@ -4248,9 +4254,10 @@ std::size_t SequenceLikelihood::FixedModelFit::trial_width(unsigned requested) {
        ((!beagle_bands_ && !workspace_) ||
         (kernel.fit_threads_requested<16 && !use_parallel_serial_classes() && !category_trials)))) return 0;
     const auto lane_width=arm_trials ? 2u : beagle_bands_ ? kernel.model_fit_workers : workspace_ ? workspace_->workers : 1;
-    const auto width=std::min(requested,kernel.fit_threads_requested/lane_width);
+    const auto width=std::min({requested,kernel.fit_threads_requested/lane_width,maximum_fit_trials});
     if(width<2) return 0;
-    if(!trial_lanes_) try {
+    if(trial_lanes_) return std::min<std::size_t>(width,trial_lanes_->replicas.size()+1);
+    try {
         auto group=std::make_unique<TrialLanes>(width);
         for(auto& replica:group->replicas) {
             if(beagle_bands_) {
@@ -4289,8 +4296,8 @@ bool SequenceLikelihood::FixedModelFit::evaluate_trials(std::span<Substitution> 
     TimingScope dispatch(TimingPhase::fit_trial_dispatch);
     const auto width=models.size();
     auto* timing=TimingSession::current();
-    std::array<std::exception_ptr,4> errors;
-    std::array<TimingSession::WorkerMetrics,3> metrics;
+    std::array<std::exception_ptr,maximum_fit_trials> errors;
+    std::array<TimingSession::WorkerMetrics,maximum_fit_trials-1> metrics;
     auto& kernel=*owner_.impl_;
     const auto run=[&](std::size_t lane) noexcept {
         try {

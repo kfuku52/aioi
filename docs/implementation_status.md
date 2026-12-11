@@ -1,3 +1,15 @@
+## December 11 — Eight concurrent LG+R4 fit trials on AArch64
+
+Eligible initial fits with recycled site bands and at least 16
+requested cores use up to eight independent gradient trials. At
+350 evaluations with fixed branches, the installed 10,000-copy
+Simulation B and Kew locus 4471 runs took 231.24 → 153.59 and
+455.76 → 343.17 seconds. Likelihoods, fitted coefficients, trees,
+RF and traces matched. Peak RSS rose from 3803.19 to 10903.81 MiB
+and from 6186.38 to 22581.00 MiB. AArch64 passed 78 CTests, and
+macOS passed 111 CTests and verified all 560 standing runs.
+[Exact output and resource comparisons](validation/arm-protein-model-fit-bands-20261211.md#eight-concurrent-trials-on-16-aarch64-cores)
+
 ## December 11 — Reduce exact sparse residual products on AArch64
 
 The independent dense verifier reuses the original matrix's nonzero

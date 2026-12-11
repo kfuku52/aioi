@@ -41,6 +41,42 @@ standing rows and all 336 matched diagnostic and trace records.
 
 [Standing five-method comparison](../five_method_comparison.md)
 
+## Eight concurrent trials on 16 AArch64 cores
+
+On eligible GNU AArch64 initial LG+R4 fits with recycled site bands,
+16 or more requested cores allow eight simultaneous finite-difference
+trials. Each trial still uses two site bands. Admission requires at
+most 5,120,000 tip-pattern pairs. The trials keep independent mutable
+partial and transition buffers and consume scores in optimizer order.
+
+The Shirokane jobs each ran both installed builds on the same 16 pinned
+physical cores. They kept branches fixed and ended with verified
+outputs at 350 evaluations. Simulation B used DTL with 256 amino-acid
+patterns and retained RF 120 to truth. Kew 4.0 locus 4471 used sequence
+likelihood with 472 patterns and had zero paired RF. Both reproduced
+the fitted coefficients, likelihoods, branch-labelled trees and ordered
+traces. The candidate reported 16 active fit workers, up from four.
+
+| Job | Input | Initial sequence fit s | Whole wall s | Process CPU s | GNU peak RSS MiB | Other busy core equivalents |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 135281146 | Simulation B | 196.43 → 119.17 | 231.24 → 153.59 | 713.31 → 756.53 | 3803.19 → 10903.81 | 3.88 → 1.30 |
+| 135281147 | Kew locus 4471 | 441.84 → 329.45 | 455.76 → 343.17 | 1136.03 → 1133.94 | 6186.38 → 22581.00 | 4.41 → 2.50 |
+
+Simulation B ran candidate first on pca31. Kew ran baseline first on
+pca07. The gradient phase took 146.24 → 68.74 seconds on Simulation B
+and 191.48 → 83.94 seconds on Kew. Line-search times were similar. The
+prototype pairs with closer competing activity (135280591 and
+135280592) also matched their fitted outputs and improved whole wall
+from 229.20 to 154.33 and from 435.16 to 331.01 seconds. The timing
+benefit comes with more private buffers and higher peak memory.
+
+All measured installed output inventories passed independent digest
+checks. The GNU AArch64 installed build passed 78 CTests (135281145).
+The integrated Mac executable passed 111 Release/reference CTests and
+matched all 560 five-method scientific records, including 336 fresh
+fitted aioi states, diagnostics and traces.
+[Standing five-method comparison](../five_method_comparison.md)
+
 ## Concurrent initial fit trials on 16 cores
 
 For the same eligible AArch64 banded workspace, an initial fit with 16
