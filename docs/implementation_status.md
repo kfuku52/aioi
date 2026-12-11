@@ -1,3 +1,15 @@
+## December 11 — Wall-time estimates for batched unrestricted SPR
+
+The progress log measures large batched SPR scans over intervals
+of at least 30 seconds and uses the recent observed batch cadence
+to determine when an estimate has become stale. The previous
+short window produced intermittent and widely varying estimates
+during the 10,000-copy Simulation B scans. The deterministic
+timing test covers batch pauses and a later sustained speed change.
+Mac passed 111 CTests, both focused sanitizer checks and the
+560-run standing audit. Matched large live replays are in progress.
+[Output semantics](inference_progress.md)
+
 ## December 11 — Certified paired recipient means on AArch64
 
 GCC 13 Linux AArch64 now certifies eligible DTLX paired recipient

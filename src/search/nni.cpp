@@ -1452,8 +1452,10 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             }
             auto grafts=prepare_dtl_grafts((batch || budgeted_dtl_spr) &&
                 (size || radius==2 || radius==4) && !filter,radius,has_placements);
+            const auto progress_order=size && taxa>=4096 && (batch || large)
+                ? ProgressOrder::batched_spr : ProgressOrder::unspecified;
             ProgressWork work(size?"candidate":"prune_entry",
-                track_work?std::optional{size.value_or(candidates.prune_scan_size())}:std::nullopt);
+                track_work?std::optional{size.value_or(candidates.prune_scan_size())}:std::nullopt,progress_order);
             std::size_t ordinal=0;
             const bool greedy_batch=compact_ranked && adaptive && options.spr_batching && fit_free_rate;
             while(candidates.next()) {

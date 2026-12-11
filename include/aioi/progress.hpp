@@ -1,6 +1,6 @@
 #pragma once
+#include "aioi/detail/progress_rate.hpp"
 #include "aioi/search.hpp"
-#include <array>
 #include <chrono>
 #include <filesystem>
 #include <memory>
@@ -65,7 +65,7 @@ private:
     ProgressSession* session_=nullptr;
     std::string_view previous_;
 };
-enum class ProgressOrder { unspecified, cached_nni };
+enum class ProgressOrder { unspecified, cached_nni, batched_spr };
 // One pass with a known denominator. Report units after their work returns.
 class ProgressWork {
 public:
@@ -81,18 +81,15 @@ public:
 private:
     friend class ProgressSession;
     using Clock=std::chrono::steady_clock;
-    struct Sample {Clock::time_point time;std::size_t completed=0;};
     ProgressSession* session_=nullptr;
     ProgressWork* previous_=nullptr;
     std::string_view unit_;
-    std::size_t total_=0,completed_=0,observed_completed_=0;
+    std::size_t total_=0,completed_=0;
     std::optional<JointScore> best_candidate_;
     std::size_t best_candidate_position_=0;
-    Clock::time_point last_completion_,pass_start_;
+    Clock::time_point pass_start_;
     bool ordered_nni_=false;
-    std::array<Sample,5> samples_{};
-    std::size_t oldest_=0,sample_count_=1;
-    std::optional<double> seconds_per_unit(Clock::time_point now) noexcept;
+    detail::ProgressRate rate_;
 };
 class ProgressStage {
 public:

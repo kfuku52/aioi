@@ -27,13 +27,13 @@
 namespace aioi {
 namespace {
 using Clock=std::chrono::steady_clock;
-constexpr auto checkpoint_interval=std::chrono::milliseconds(100);
 thread_local ProgressSession* active=nullptr;
 struct WorkSnapshot {
     std::string unit;
     std::size_t completed,total;
     std::optional<double> seconds_per_unit,ordered_remaining;
     Clock::time_point last_completion;
+    double stale_after_seconds;
     std::optional<JointScore> best_candidate;
     std::size_t best_candidate_position;
 };
@@ -56,7 +56,7 @@ std::optional<double> remaining_time(const WorkSnapshot& work,Clock::time_point 
     const auto pace=*work.seconds_per_unit;
     const double age=std::chrono::duration<double>(now-work.last_completion).count();
     const double remaining=work.ordered_remaining.value_or(pace*static_cast<double>(work.total-work.completed))-age;
-    if(age>std::max(1.,3*pace)||remaining<=0) return std::nullopt;
+    if(age>std::max(work.stale_after_seconds,3*pace)||remaining<=0) return std::nullopt;
     return remaining;
 }
 std::optional<std::uint64_t> resident_bytes() {
@@ -182,7 +182,8 @@ ProgressSession::ProgressSession(const std::filesystem::path& path,double interv
 ProgressSession::~ProgressSession() {active=previous_;}
 void ProgressSession::publish(std::string_view action,bool force,bool refresh) noexcept {
     try {
-        const auto now=Clock::now();if(!force&&!refresh&&now<impl_->next_poll) return;impl_->next_poll=now+checkpoint_interval;
+        const auto now=Clock::now();if(!force&&!refresh&&now<impl_->next_poll) return;
+        impl_->next_poll=now+detail::ProgressRate::checkpoint_interval;
         Snapshot value;value.stage=stage_;value.phase=phase_;value.action=action;value.observed=now;value.total=completed_evaluations_+auxiliary_;
         if(search_) {
             const auto& result=search_->result_;value.scope="search";value.search_id=search_->id_;value.round=result.rounds;
@@ -192,14 +193,15 @@ void ProgressSession::publish(std::string_view action,bool force,bool refresh) n
             value.has_round_delta=search_->round_started_;value.round_delta=result.score.objective-search_->round_start_;
         }
         if(work_) {
-            const auto pace=work_->seconds_per_unit(now);
+            const auto rate=work_->rate_.observe(work_->completed_,now);
             std::optional<double> ordered_remaining;
             if(work_->ordered_nni_) {
                 impl_->nni_timing.observe(work_->completed_,std::chrono::duration<double>(now-work_->pass_start_).count());
                 ordered_remaining=impl_->nni_timing.remaining();
             }
-            value.work=WorkSnapshot{std::string(work_->unit_),work_->completed_,work_->total_,pace,ordered_remaining,
-                                    work_->last_completion_,work_->best_candidate_,work_->best_candidate_position_};
+            value.work=WorkSnapshot{std::string(work_->unit_),work_->completed_,work_->total_,rate.seconds_per_unit,
+                                    ordered_remaining,rate.last_completion,rate.stale_after_seconds,
+                                    work_->best_candidate_,work_->best_candidate_position_};
         }
         impl_->store(std::move(value),force);
     } catch(...) {impl_->disable();}
@@ -239,7 +241,8 @@ ProgressWork::ProgressWork(std::string_view unit,std::optional<std::size_t> tota
     total_=*total;
     previous_=session_->work_;
     session_->work_=this;
-    pass_start_=last_completion_=samples_[0].time=Clock::now();
+    pass_start_=Clock::now();
+    rate_.begin(pass_start_,order==ProgressOrder::batched_spr);
     ordered_nni_=order==ProgressOrder::cached_nni && session_->search_ && !previous_;
     if(ordered_nni_) session_->impl_->nni_timing.begin(session_->search_->id_,total_);
     session_->publish("checkpoint",/*force=*/false,/*refresh=*/true);
@@ -266,25 +269,6 @@ void ProgressWork::advance_candidate(const JointScore& score) noexcept {
         best_candidate_position_=completed_+1;
     }
     advance();
-}
-std::optional<double> ProgressWork::seconds_per_unit(Clock::time_point now) noexcept {
-    const auto n=samples_.size();
-    const auto latest=(oldest_+sample_count_-1)%n;
-    const auto& previous=samples_[latest];
-    if(completed_>observed_completed_) {
-        observed_completed_=completed_;
-        last_completion_=now;
-    }
-    if(completed_>previous.completed&&now-previous.time>=checkpoint_interval) {
-        samples_[(latest+1)%n]={now,completed_};
-        if(sample_count_==n) oldest_=(oldest_+1)%n;
-        else ++sample_count_;
-    }
-    const auto& first=samples_[oldest_];
-    const auto& last=samples_[(oldest_+sample_count_-1)%n];
-    const auto units=last.completed-first.completed;
-    if(units<4) return std::nullopt;
-    return std::chrono::duration<double>(last.time-first.time).count()/static_cast<double>(units);
 }
 ProgressStage::ProgressStage(std::string_view stage) noexcept:session_(active) {if(session_) {previous_=session_->stage_;session_->stage_=stage;}}
 ProgressStage::~ProgressStage() {if(session_) session_->stage_=previous_;}

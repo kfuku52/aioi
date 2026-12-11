@@ -15,6 +15,32 @@
 
 namespace {
 void expect(bool ok,const char* message) {if(!ok) throw std::runtime_error(message);}
+void batched_spr_timing() {
+    using namespace std::chrono_literals;
+    aioi::detail::ProgressRate rate;
+    const auto start=aioi::detail::ProgressRate::Clock::time_point{};
+    rate.begin(start,true);
+    expect(!rate.observe(200'000,start+1s).seconds_per_unit,"SPR burst created a cold ETA");
+    expect(!rate.observe(400'000,start+11s).seconds_per_unit,"SPR ETA observed too little of the batch cadence");
+    expect(!rate.observe(600'000,start+21s).seconds_per_unit,"SPR ETA used a sub-window pace");
+    const auto initial=rate.observe(600'000,start+29s);
+    expect(!initial.seconds_per_unit,"A quiet period created an SPR sample");
+    const auto paced=rate.observe(800'000,start+31s);
+    expect(paced.seconds_per_unit && std::abs(*paced.seconds_per_unit-31./800'000)<1e-12,
+           "SPR pace excluded work between batches");
+    expect(paced.stale_after_seconds==20. && paced.last_completion==start+31s,
+           "SPR freshness did not account for the observed batch cadence");
+    const auto paused=rate.observe(800'000,start+56s);
+    expect(paused.last_completion==paced.last_completion && paused.stale_after_seconds==paced.stale_after_seconds,
+           "SPR samples refreshed the stale window during a stall");
+    auto estimate=paused;
+    for(std::size_t batch=1;batch<=30;++batch) {
+        estimate=rate.observe(800'000+batch*200'000,start+56s+std::chrono::seconds(batch*5));
+    }
+    expect(estimate.seconds_per_unit && std::abs(*estimate.seconds_per_unit-5./200'000)<1e-12,
+           "SPR rolling pace did not adapt to a faster batch rate");
+    expect(estimate.stale_after_seconds==10.,"SPR freshness retained an obsolete pause");
+}
 void ordered_nni_timing() {
     aioi::detail::NniProgressTiming timing;
     constexpr std::size_t total=2048;
@@ -72,6 +98,7 @@ std::vector<aioi::Json> records(const std::filesystem::path& path) {
 }
 int main() {try {
     using namespace aioi;using namespace std::chrono_literals;
+    batched_spr_timing();
     ordered_nni_timing();
     const auto directory=std::filesystem::temp_directory_path()/("aioi-progress-"+std::to_string(getpid()));
     std::filesystem::create_directory(directory);const auto path=directory/"live.jsonl";
