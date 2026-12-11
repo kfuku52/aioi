@@ -4708,14 +4708,24 @@ void SequenceLikelihood::prepare_edge_likelihood(const Tree& tree,NodeId edge,Ed
         impl_->sibling_message(tree,edge,slot,edge_slot);
     }
     const auto edge_row=impl_->partial_row(edge);
-    if(native_fixed_rows && by_depth && n==4 && impl_->shared_root && count>=128) {
-        const auto& message=impl_->outgoing[edge_slot];
-        const auto kernel=edge_tip?native_dna_edge_profile<true>:native_dna_edge_profile<false>;
-        kernel(profile,edge_row.data(),message.values.data(),impl_->native_scales[edge].data(),message.scales.data(),
-               left_basis.data(),right_basis.data(),count);
-        outside_timing.finish();
-        profile.prepare_mixture();
-        return;
+    if(by_depth && n==4 && impl_->shared_root && count>=128) {
+        bool use_dna_profile=native_fixed_rows;
+#if AIOI_APPLE_ARM64_CLANG21_RELEASE && defined(AIOI_ORDERED_APPLE_TRANSITION)
+        if(impl_->fit_threads_requested==8 && impl_->taxa.size()>=4096) {
+            std::uint64_t fp_control;
+            __asm__("mrs %0, fpcr" : "=r"(fp_control));
+            use_dna_profile=fp_control==0;
+        }
+#endif
+        if(use_dna_profile) {
+            const auto& message=impl_->outgoing[edge_slot];
+            const auto kernel=edge_tip?native_dna_edge_profile<true>:native_dna_edge_profile<false>;
+            kernel(profile,edge_row.data(),message.values.data(),impl_->native_scales[edge].data(),message.scales.data(),
+                   left_basis.data(),right_basis.data(),count);
+            outside_timing.finish();
+            profile.prepare_mixture();
+            return;
+        }
     }
     // Bound retained scratch to one profile. The native representative row is
     // valid after prepare_native, and the projection is overwritten on each call.

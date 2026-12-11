@@ -176,3 +176,39 @@ all 560 standing scientific results, including the 336 fitted
 models and ordered search traces.
 
 [Standing five-method comparison](../five_method_comparison.md)
+
+
+## GTR+R4 edge-profile assembly
+
+Eligible Apple arm64 branch profiles use the existing specialized
+four-state assembly. It reads the certified inside and outside
+rows and accumulates spectral projections in the original input
+state order. The default requires eight requested threads,
+4,096 or more tips, 128 or more patterns and the ordered native
+branch workspace under the default floating-point controls.
+
+Both 10,000-tip workloads reach initialization evaluation limits.
+Simulation B is 768 nt GTR+R4 DTLX at fixed eta zero. Kew 4471
+has 1,416 nt and uses sequence-only GTR+R4. Both fit branch
+lengths and substitution parameters. The installed arm order
+reverses the single-executable prototype comparisons.
+
+| Pair | Dataset | Evaluations | Whole wall s | Outside and profile assembly s | Branch sweep s | Process CPU s | Peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Prototype | Kew 4471 sequence-only | 810,000 | 67.59 → 64.62 | 11.61 → 8.60 | 48.38 → 45.76 | 228.71 → 223.92 | 3178.19 → 3190.20 |
+| Prototype | Simulation B DTLX | 650,000 | 42.01 → 40.28 | 6.04 → 4.41 | 20.22 → 18.58 | 162.56 → 162.93 | 2025.28 → 2010.84 |
+| Installed | Kew 4471 sequence-only | 810,000 | 67.35 → 65.04 | 11.23 → 8.74 | 48.17 → 46.10 | 227.02 → 225.67 | 3160.50 → 3165.38 |
+| Installed | Simulation B DTLX | 650,000 | 41.51 → 40.39 | 5.79 → 4.41 | 19.95 → 18.45 | 162.05 → 164.53 | 2006.00 → 2009.11 |
+
+All pairs reproduced the same fitted models, branch-length trees,
+RF, likelihoods, diagnostics and ordered traces. Simulation B
+retained RF 22 to truth and joint log-likelihood −2,815,276.137518843.
+Kew retained RF 0 to its starting tree and sequence log-likelihood
+−1,523,806.1386974766. In 16 synthetic controls the AppleClang
+`-O2` and `-O3` specialization reproduced the coefficients bit for
+bit, including compact observations and ambiguous rows. The
+installed reference-enabled Release build passed 111 CTests
+and the independent audit verified 560 standing runs and
+336 fitted states and ordered traces.
+
+[Standing five-method comparison](../five_method_comparison.md)

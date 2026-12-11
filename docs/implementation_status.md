@@ -1,3 +1,14 @@
+## December 12 — Assemble GTR+R4 edge profiles on Apple silicon
+
+Eligible large DNA branch profiles reuse the four-state ordered
+assembly kernel. The installed 10,000-tip comparisons took
+67.35 → 65.04 seconds on Kew 4471 sequence-only ML and
+41.51 → 40.39 seconds on Simulation B DTLX. The initialization
+budgets, likelihoods, models, trees, RF and traces matched.
+The Release/reference build passed 111 CTests and verified
+560 standing fits.
+[Measurements and numerical checks](validation/apple-branch-site-slices-20261212.md#gtrr4-edge-profile-assembly)
+
 ## December 12 — Reuse LG+R4 outside projections on Apple silicon
 
 Eligible branch profiles reuse internal sibling products at
