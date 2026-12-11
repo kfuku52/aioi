@@ -39,6 +39,8 @@ The full inference comparisons also fit substitution parameters.
 The signed installed build and the two same-work CLI jobs are
 135266102, 135266103 and 135266104. The installed build passed
 78 native CTests. Mac passed 111 reference CTests and the 560-run
-standing audit. The native standing regression is job 135266300.
+standing audit. The native standing regression (135266300) matched
+all 560 scientific rows and all 336 paired fitted aioi results and
+traces.
 
 [Standing five-method comparison](../five_method_comparison.md)

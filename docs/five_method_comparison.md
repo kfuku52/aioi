@@ -1,3 +1,30 @@
+## December 11 — AArch64 standing reruns
+
+The installed GCC 13 Release builds for protein branch updates
+(135266067), dense verification (135266076) and outside recipient
+sums (135266300) each reproduced all 560 scientific rows and all
+336 paired fitted aioi results and ordered traces. All three builds
+ran the registered one-worker JC suite with a 60-second wall
+ceiling and a 500,000-evaluation aioi ceiling. Each method completed
+112 of 112 inputs in each run. Failed, partial, timed-out and missing
+counts were zero.
+
+Protein and dense candidate aioi timing windows were 14:39:05–14:51:21
+and 14:39:04–14:51:21 JST on separate cores of pca20. The outside
+candidate was measured on pca17 from 14:42:24 to 14:54:38 JST.
+Each run reused 224 exact GeneRax keys measured in its base arm.
+Those base-arm windows were 14:24:33–14:38:38 JST for the pca20
+runs and 14:27:57–14:41:57 JST for pca17. Table cells show family-mean
+wall seconds and peak RSS in MiB.
+
+| Method | Version | Normalized unrooted RF | Protein update wall s / RSS MiB | Dense verification wall s / RSS MiB | Outside recipients wall s / RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 0.1300 | 0.4274 / 11.92 | 0.4278 / 11.93 | 0.4180 / 11.92 |
+| GeneRax DTL | 2.1.3 | 0.0939 | 0.4406 / 12.43 | 0.4388 / 12.43 | 0.4279 / 12.43 |
+| aioi DL | 0.1.56-dev | 0.1336 | 0.7662 / 10.10 | 0.7654 / 10.10 | 0.7626 / 10.10 |
+| aioi DTL | 0.1.56-dev | 0.1046 | 1.0778 / 10.15 | 1.0781 / 10.15 | 1.0756 / 10.15 |
+| aioi DTLX | 0.1.56-dev | 0.0866 | 4.5039 / 11.32 | 4.5098 / 11.32 | 4.4996 / 11.31 |
+
 ## December 11 — Parallel GTR+R4 branch updates on AArch64
 
 The Mac Release executable was byte-identical to the preceding
@@ -38,7 +65,7 @@ and a 500,000-evaluation aioi ceiling. Each method completed all
 | aioi DTL | 0.1.56-dev | 112 / 112 | 112 | 0.1046 | 0.2335 | 7.33 |
 | aioi DTLX | 0.1.56-dev | 112 / 112 | 112 | 0.0866 | 0.5793 | 9.08 |
 
-Shirokane job 135266076 is refreshing the registered suite on
+Shirokane job 135266076 reproduced all 560 scientific rows on
 the accelerated AArch64 executable.
 [Fixed-work reconciliation tests](validation/arm-dense-reference-lu-20261211.md)
 
@@ -60,7 +87,8 @@ missing counts were zero.
 | aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 0.2335 | 7.33 |
 | aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 0.5793 | 9.08 |
 
-Shirokane job 135266300 is refreshing the registered AArch64 suite.
+Shirokane job 135266300 reproduced all 560 scientific rows in the
+registered AArch64 suite.
 The 10,000-copy tests compare isolated DTL placement scoring at
 the same work and output.
 [Reconciliation measurements](validation/arm-outside-recipient-sums-20261211.md)
@@ -84,8 +112,8 @@ flags produced a byte-identical Mac executable.
 | aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 0.2332 | 7.30 |
 | aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 0.5779 | 9.10 |
 
-Shirokane job 135266067 is refreshing the same suite on the installed
-AArch64 Release build. Separate fixed-work measurements exercised
+Shirokane job 135266067 reproduced all 560 scientific rows on the
+installed AArch64 Release build. Separate fixed-work measurements exercised
 the new LG+R4 path on the empirical Kew and simulated alignments.
 [Large protein measurements](validation/arm-protein-branch-slices-20261211.md)
 

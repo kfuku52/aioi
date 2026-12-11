@@ -22,7 +22,8 @@ likelihood, tree, fitted state and RF at the same evaluation ceilings.
 Mac passed 111 reference CTests and a focused sanitizer check,
 and verified all 560 standing records using an identical
 executable. The AArch64 build passed 78 native CTests and an
-extra dual-replay LU check.
+extra dual-replay LU check, and reproduced all 560 rows of the
+native standing benchmark.
 [Measurements and numerical checks](validation/arm-dense-reference-lu-20261211.md)
 
 ## December 11 — Certified outside recipient sums on AArch64
@@ -34,22 +35,23 @@ bit for bit. Using eight pinned cores, mean wall time fell from
 253.26 to 188.66 seconds on Simulation B and from 253.69 to 191.31
 seconds on X1 A. Mean process CPU time fell by about 26% in both
 assays. The isolated measurements exclude sequence fitting. The
-installed build passed 78 native CTests and Mac passed 111 reference
-CTests and the standing benchmark.
+installed build passed 78 native CTests and matched all 560 native
+standing rows. Mac passed 111 reference CTests and the standing benchmark.
 [Measurements, controls and scope](validation/arm-outside-recipient-sums-20261211.md)
 
 ## December 11 — Parallel protein branch updates on AArch64
 
 On eight Shirokane cores, the installed GCC 13 AArch64 build
-fit the first 120,000 LG+R4 evaluations in 203.31 → 54.62 seconds
+fit the first 120,000 LG+R4 evaluations in 203.26 → 56.63 seconds
 on the empirical 10,000-tip Kew alignment and 106.26 → 54.20
 seconds on the 10,000-copy Simulation B alignment. Both pairs
 preserved likelihoods, fitted state, tree and trace. Simulation B
 kept unrooted RF 120 to its generating tree. The Kew pair used
 about 3496 MiB peak RSS and Simulation B about 2070 MiB. The
-older narrow prototype also preserved X1 A DTLX likelihood and RF
-at 239,999 evaluations. The installed build passed 78 native
-CTests and Mac passed 111 reference CTests.
+installed X1 A DTLX trials reached the same 239,999-evaluation
+endpoint and RF 122 in 655.70 → 323.93 seconds. The build passed 78 native
+CTests and matched all 560 native standing rows. Mac passed 111
+reference CTests.
 [Measurements and scope](validation/arm-protein-branch-slices-20261211.md)
 
 ## December 11 — Wall-time estimates for batched unrestricted SPR

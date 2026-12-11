@@ -29,7 +29,8 @@ final trees.
 | 135265260 | Kew, narrow → wide prototype, eight assigned cores | 120,000 | 147.13 → 52.80 | 122.92 → 28.57 | 3496.00 → 3496.22 |
 | 135265261 | Kew, narrow → wide prototype, 16 assigned cores | 120,000 | 146.33 → 51.42 | 122.27 → 27.45 | 3496.00 → 3496.19 |
 | 135263433 | X1 A, inline serial → narrow sliced prototype | 239,999 | 786.51 → 453.27 | 396.57 → 61.18 | 5530.91 → 5531.38 |
-| 135266064 | Kew, serial → installed kernel, first pair | 120,000 | 203.31 → 54.62 | 179.54 → 30.74 | 3495.50 → 3496.19 |
+| 135266064 | Kew, serial → installed kernel, two repeats per arm | 120,000 | 203.26 → 56.63 | 179.48 → 32.66 | 3495.50 → 3496.19 |
+| 135266065 | X1 A, serial → installed kernel, two repeats per arm | 239,999 | 655.70 → 323.93 | 395.82 → 63.19 | 5530.94 → 5531.31 |
 | 135266066 | Simulation B protein, serial row prep → installed kernel | 120,000 | 106.26 → 54.20 | 71.23 → 19.03 | 2069.25 → 2069.69 |
 
 The prototype remained limited to eight branch workers on the
@@ -44,10 +45,12 @@ ceilings during initialization.
 The installed eight-core trials retained Kew sequence log-likelihood
 −588317.1123596103 and Simulation B joint log-likelihood
 −1345416.1931307493. Simulation B kept RF 120 to its generating
-tree. The Kew first pair used 203.03 → 186.40 process CPU seconds.
-Simulation B used 128.25 → 129.03 process CPU seconds. The final
-Kew repeats, the integrated X1 A fit (135266065), and the native
-standing comparison (135266067) are in progress.
+tree. Mean process CPU times were 203.11 → 186.30 seconds for
+Kew and 701.58 → 668.01 seconds for X1 A. Simulation B used
+128.25 → 129.03 process CPU seconds. The X1 A installed fit kept
+joint log-likelihood −4269888.597625514 and RF 122. The native
+standing comparison (135266067) matched all 560 scientific rows
+and all 336 paired fitted aioi results and traces.
 
 An initial integration build left the fast path disabled because
 Shirokane adds an include directory to the compiler flags. The

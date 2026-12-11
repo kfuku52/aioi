@@ -43,6 +43,7 @@ and 135265279). The installed binary passed 78 native CTests.
 A targeted dual-replay CTest also covered a pivoted 1,027-row
 system with signed right-hand sides, short tiles and multiple
 verification workers. The corresponding Shirokane standing
-comparison is job 135266076.
+comparison (135266076) matched all 560 scientific rows and all
+336 paired fitted aioi results and traces.
 
 [Standing five-method comparison](../five_method_comparison.md)
