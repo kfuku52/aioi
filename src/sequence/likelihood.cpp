@@ -1953,12 +1953,16 @@ struct SequenceLikelihood::Impl {
             (order.size()<=maximum_branch_rows || (order.size()<=96 && long_branch_rows_fit(tree,order)));
 #elif AIOI_APPLE_ARM64_CLANG21_RELEASE && defined(AIOI_ORDERED_APPLE_TRANSITION)
         if(fit_threads_requested==8 && frontier && !candidate_order && shared_root &&
-           !block_patterns && !MemoryBudget::current() && eligible_cherry_model(substitution) &&
-           sites>=128 && taxa.size()>=4096 &&
-           order.size()>=5 && order.size()<=maximum_branch_rows && !cherry_storage()) {
-            std::uint64_t fp_control;
-            __asm__("mrs %0, fpcr" : "=r"(fp_control));
-            arm_lg_slices=fp_control==0;
+           !block_patterns && !MemoryBudget::current() && substitution.free_rate &&
+           cats==4 && sites>=128 && taxa.size()>=4096 && order.size()>=5) {
+            const bool dna=substitution.states==4;
+            const bool lg=order.size()<=maximum_branch_rows && eligible_cherry_model(substitution) && !cherry_storage();
+            if(dna || lg) {
+                std::uint64_t fp_control;
+                __asm__("mrs %0, fpcr" : "=r"(fp_control));
+                arm_dna_slices=dna && fp_control==0;
+                arm_lg_slices=lg && fp_control==0;
+            }
         }
 #endif
         const bool dna_long=order.size()>maximum_branch_rows && substitution.states==4 &&

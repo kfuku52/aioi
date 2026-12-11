@@ -48,3 +48,47 @@ The timing and verification records are in `apple-lg-branch-slices-dec12-mac`
 and `apple-lg-branch-slices-product-mac` in the December 11–12 benchmark
 workspace. [Kew inputs](../../benchmarks/cpu_budget_r4/kew_4471_suite.json)
 · [Standing five-method comparison](../five_method_comparison.md)
+
+## GTR+R4 branch updates
+
+Eligible four-state FreeRate branches use the existing ordered DNA
+pruning and sibling-projection kernels. Large changed frontiers
+use the existing bounded representative scratch and tip-observation
+slots. At the tested eight-thread setting, both 10,000-tip pairs
+reached their evaluation ceilings during initialization. Simulation
+B used 768 nucleotide columns and fixed eta zero with DTLX. Kew 4471
+used sequence-only ML with 1,416 nucleotide columns and 1,414
+patterns. The prototype used one executable and changed the maximum
+frontier eligible for slicing. The installed pairs reversed the
+prototype order and used distinct Release binaries.
+
+| Pair | Dataset | Evaluations | Whole wall s | Branch sweep s | Coordinate verification s | Process CPU s | Peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Prototype, up to 32 rows | Kew 4471 sequence-only | 810,000 | 122.61 → 109.42 | 103.67 → 90.49 | 81.07 → 67.83 | 206.37 → 212.67 | 3167.30 → 3164.05 |
+| Prototype, up to 32 rows | Simulation B DTLX | 650,000 | 50.79 → 41.22 | 29.04 → 19.61 | 17.84 → 8.33 | 156.69 → 164.69 | 2010.16 → 2021.08 |
+| Prototype, deeper rows | Kew 4471 sequence-only | 810,000 | 122.61 → 67.94 | 103.67 → 48.39 | 81.07 → 25.48 | 206.37 → 228.84 | 3167.30 → 3183.11 |
+| Installed, baseline first | Kew 4471 sequence-only | 810,000 | 124.38 → 67.60 | 104.97 → 48.52 | 82.10 → 25.32 | 208.66 → 227.08 | 3174.84 → 3186.92 |
+| Installed, candidate first | Simulation B DTLX | 650,000 | 51.62 → 41.70 | 29.28 → 19.80 | 18.02 → 8.14 | 155.25 → 164.02 | 2026.52 → 2019.86 |
+
+The full fitted substitution models, evaluation counts, diagnostics,
+branch-length trees and search traces matched by dataset. Simulation
+B retained 43,623 branch updates, RF 22 to the generating tree, and
+joint log-likelihood −2,815,276.137518843. Kew retained 45,634 branch
+updates, RF 0 between the final trees and to the starting tree, and
+sequence log-likelihood −1,523,806.1386974766. In the starting tree,
+12,160 of 19,998 edges were deeper than 32 nodes and the deepest
+leaf was at depth 81. Simulation B had maximum leaf depth 24.
+
+The ordered four-state kernels matched state and scale bits over
+304,800 synthetic site-category rows with singleton, ambiguous and
+zero-rate observations. On a 4,096-tip, 137-pattern synthetic tree
+with a deep spine, the installed branch workers used four workers
+and matched all 2,600 evaluations, 82 branch updates, score bits,
+branch lengths and trace. The LG+R4 control also matched the serial
+fit. The Release/reference build passed 111 CTests and the standing
+audit verified all 560 fits with 336 exact paired fitted states and
+ordered traces.
+
+The raw timing records are under `apple-gtr-branch-slices-dec12-mac`
+and `apple-dna-branch-slices-product-mac` in the December 11–12
+benchmark workspace. [Standing five-method comparison](../five_method_comparison.md)

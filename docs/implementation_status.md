@@ -1,3 +1,14 @@
+## December 12 — Parallelize deep GTR+R4 branch updates on Apple silicon
+
+Eligible native DNA branch scoring splits changed postorder rows
+across sites while bounding scratch and pinned observations. At the
+same initialization work on 10,000 tips, Simulation B DTLX took
+51.62 → 41.70 seconds and Kew 4471 sequence-only ML took
+124.38 → 67.60 seconds. Fitted likelihoods, models, diagnostics,
+trees, RF and ordered traces matched. The Release/reference build
+passed 111 CTests and 560 standing fits.
+[Measurements and numerical checks](validation/apple-branch-site-slices-20261212.md#gtrr4-branch-updates)
+
 ## December 12 — Parallelize large LG+R4 branch updates on Apple silicon
 
 With eight requested threads, eligible branch updates use contiguous
