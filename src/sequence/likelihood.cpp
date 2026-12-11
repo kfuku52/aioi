@@ -2043,7 +2043,7 @@ struct SequenceLikelihood::Impl {
         auto compact_representative_row=[&](NodeId id) {
             return std::span(compact_representative_storage).subspan(compact_representative_offsets[id],sites);
         };
-        const bool flat_classes=native_fixed_rows && taxa.size()>=4096 && sites<=2048 &&
+        const bool flat_classes=(native_fixed_rows || ordered_arm_protein) && taxa.size()>=4096 && sites<=2048 &&
             (substitution.states==4 || substitution.states==20) && !MemoryBudget::current();
         std::size_t ancestors=order.size();
         for(auto id:order) {

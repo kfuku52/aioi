@@ -1,3 +1,15 @@
+## December 12 — Reuse native site-pattern tables on Apple silicon
+
+Large native sequence likelihood workspaces reuse the bounded
+child-pair table and retain first-occurrence site representatives.
+The installed 10,000-tip comparisons with 59,976 topology candidates
+per arm took 97.23 → 81.92 seconds on Simulation B GTR+R4 DTLX
+and 180.00 → 172.44 seconds on Kew 4691 LG+R4 ML branch and
+topology optimization. Likelihoods, trees, RF and traces were exact.
+The Release/reference build passed 111 CTests and verified 560
+standing fits.
+[Measurements and exact-score checks](validation/exact-large-spr-20261208.md#reusing-site-pattern-pairs-on-apple-silicon)
+
 ## December 12 — Extend Apple LG+R4 branch workers to deeper paths
 
 Eligible LG+R4 branch updates cover up to 96 changed rows, subject

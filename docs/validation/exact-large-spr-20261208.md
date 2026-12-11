@@ -130,3 +130,54 @@ The macOS `0c1c237db118c7082d9a31de5f75769db63640fe9e30250cdc024d369aeb1929`
 binary completed all 560 fresh standing fits. All measured tree hashes,
 objective values, eta and RF/quartet metrics matched the December 7
 records. The output inventory audit checked 13,440 file hashes.
+
+
+## Reusing site-pattern pairs on Apple silicon
+
+Eligible AppleClang 21 arm64 native likelihood workspaces reuse
+one bounded table of ordered child pattern pairs. The first
+occurrence of each pair defines its representative in the same
+postorder and site order as the previous map. The table applies
+with at least 4,096 tips, at most 2,048 distinct site patterns
+and the default memory policy. The reused table holds at most
+4,096 slots. State and scaling arrays use the existing likelihood
+code.
+
+Each same-executable control scores 4,096 SPR placements on signed
+Simulation B plus the starting likelihood. The model includes one
+zero-rate category. All four pairs had byte-identical score streams.
+The times exclude initial allocation and scoring of the starting
+tree. The peak RSS covers the entire process.
+
+| Model | SPR radius | Placement offset | Placements | Placement wall s | Peak RSS MiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GTR+R4 | 0 | 100,000 | 4,096 | 3.35 → 2.16 | 1362.19 → 1362.06 |
+| GTR+R4 | 4 | 0 | 4,096 | 2.66 → 1.81 | 1362.19 → 1362.25 |
+| LG+R4 | 0 | 100,000 | 4,096 | 4.45 → 4.11 | 1992.34 → 1992.41 |
+| LG+R4 | 4 | 0 | 4,096 | 3.61 → 3.39 | 1992.64 → 1992.66 |
+
+The whole-command comparisons used eight requested threads on one
+Apple M2 Max, radius-two SPR, fixed substitution coefficients and
+optimized branch lengths. The 768-nt Simulation B run used DTLX
+at fixed eta zero. Kew 4.0 locus 4691 has 184 amino-acid columns
+and uses sequence-only ML branch and topology optimization. Each
+pair stopped after one search round and visited 59,976 topology
+candidates. The installed binaries reversed the prototype order.
+
+| Pair | Input | Evaluations | Topology candidates | Whole wall s | Native row preparation s | Process CPU s | Peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Prototype | Simulation B GTR+R4 DTLX | 1,268,001 | 59,976 | 99.10 → 84.61 | 59.02 → 43.78 | 134.08 → 119.97 | 2013.50 → 1999.69 |
+| Prototype | Kew 4691 sequence-only LG+R4 | 1,195,375 | 59,976 | 182.68 → 171.87 | 137.96 → 127.79 | 284.78 → 273.91 | 2788.39 → 2795.64 |
+| Installed | Simulation B GTR+R4 DTLX | 1,268,001 | 59,976 | 97.23 → 81.92 | 57.67 → 42.58 | 132.65 → 117.28 | 2011.48 → 2023.62 |
+| Installed | Kew 4691 sequence-only LG+R4 | 1,195,375 | 59,976 | 180.00 → 172.44 | 136.16 → 127.86 | 282.02 → 274.40 | 2799.11 → 2763.61 |
+
+Fitted branch lengths, likelihoods, diagnostics and ordered search
+traces matched by dataset. Simulation B retained RF 24 to truth
+and joint log-likelihood −2,957,057.8724143226.
+Kew retained RF 4 to the starting tree and sequence log-likelihood
+−202,199.4309065863. The reference-enabled Release build passed
+111 CTests. The verified five-method comparison reproduced all
+560 scientific outputs and all 336 fitted and trace records.
+
+[Registered Kew 4691 inputs](../../benchmarks/cpu_budget_r4/kew_4691_suite.json)
+· [Standing comparison](../five_method_comparison.md)
