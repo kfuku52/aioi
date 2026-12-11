@@ -9,6 +9,24 @@ successes, with zero partial, failed, timeout or missing rows. The
 audit verified all 560 inventories and 1,120 independent RF values.
 [Protein branch measurements](validation/lg-avx-branch-normalization-20261211.md)
 
+Shirokane job 135244886 compared both installed GNU 13.2 builds on
+one pinned core on node-a17f2. The baseline ran 560 fresh fits from
+09:00 to 09:04 JST. The candidate ran 336 fresh aioi fits from
+09:05 to 09:09 JST and reused 224 exact-key GeneRax fits from the
+same job. All 560 scientific rows and 336 native fitted states
+matched. The audit checked 1,120 inventories and 2,240 independent
+RF values across both arms.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.1987 | 12.36 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0939 | 0.2049 | 12.36 |
+| aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 0.4278 | 7.75 |
+| aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 0.3958 | 7.81 |
+| aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 1.0232 | 10.13 |
+
+Partial, failed, timeout and missing counts are zero for every method.
+
 ## December 11 — Fixed positive-η directional root scores
 
 The Mac candidate ran 336 fresh aioi fits from 08:33 to 08:35

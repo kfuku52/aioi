@@ -47,7 +47,9 @@ and 135245438.4).
 The Mac Release/reference build passed 111 tests and its executable
 matched all 560 previous standing execution keys. The independent
 audit checked 560 complete output inventories and 1,120 RF values.
-The installed GNU candidate passed all 78 tests.
+The installed GNU candidate passed all 78 tests. Its paired
+standing comparison matched all 560 scientific rows and 336 fitted
+aioi states.
 [Standing comparison](../five_method_comparison.md)
 
 The signed commands, input and binary digests, CPU placement,
