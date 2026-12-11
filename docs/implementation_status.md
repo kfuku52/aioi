@@ -5,10 +5,12 @@ positions, and rescore the original placement order after a
 parameter update. In a ten-round diagnostic on the 502-copy
 Triphyophyllum GTR+R4 alignment, peak RSS fell 559.60 → 429.48
 MiB. The fitted state, tree, trace and all 10,337,498 evaluations
-matched. Earlier 10,000-copy runs failed during unrestricted
-scanning. The new runs reached that stage with live peak RSS
-around 2.0 GiB for GTR+R4 and 2.8 GiB for LG+R4. Both remained
-in progress. Mac reference tests, the focused sanitizer tests and
+matched. The 502-copy LG+R4 run reached the same ordinary stop
+at 10,829,318 evaluations with 800.54 → 694.36 MiB peak RSS.
+Both 10,000-copy Simulation B restarts exceeded the last evaluation
+counts of the earlier allocation failures, with peak RSS of 2.04
+and 2.81 GiB. Both remained in progress at the first unrestricted
+pass. Mac reference tests, the focused sanitizer tests and
 the installed GNU x86 tests passed.
 [Inputs, limits and measurements](validation/unrestricted-spr-ranking-memory-20261211.md)
 
@@ -19,9 +21,9 @@ tiles with eight workers. The installed Neoverse-N1 10,000-copy GTR+R4
 comparison ran twice per build and reproduced the fitted model,
 tree, likelihood and RF 126 after 1,200 evaluations. Mean whole time
 fell from 281.50 to 256.69 seconds and peak RSS rose by 6.57 MiB.
-The first installed LG+R4 pair took 989.63 → 899.68 seconds with
-the same likelihood and RF 120, and the remaining repetitions are
-running. The 78 native and 111 Mac reference tests passed. Both
+The two installed LG+R4 repeats per build took 992.77 → 905.53
+seconds on average with the same likelihood and RF 120. The 78
+native and 111 Mac reference tests passed. Both
 AArch64 aioi builds completed the 336 standing fits, with two
 GeneRax methods failing in the AArch64 suite.
 [Measurements and failure counts](validation/grouped-dense-verification-20261211.md)

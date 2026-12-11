@@ -30,8 +30,20 @@ likelihood components and ordered trace matched.
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 135257011.1 | 10,337,498 | −157553.67092021383 | 959.34 → 951.40 | 559.60 → 429.48 | 2.26 → 1.99 |
 
-The reduced peak RSS is the measured gain. The two timing
-observations had different background CPU use.
+The LG+R4 alignment has 502 sequences and 501 amino-acid columns.
+The same setting reduced memory both in a ten-round run and in a
+run with automatic η selection that stopped after two unrestricted
+rounds with small improvement. Each pair reproduced the fitted
+tree, model, trace and all likelihood components. Unrooted RF
+between the two final trees was zero in each pair.
+
+| Shirokane job | Stop | Search evaluations | Joint log-likelihood | Wall s | Peak RSS MiB | Other equivalent pinned cores |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 135257011.2 | Ten-round cap | 10,238,455 | −80974.0720489859 | 1798.61 → 2016.35 | 796.05 → 664.45 | 2.81 → 2.46 |
+| 135257012.2 | Ordinary | 10,829,318 | −80258.4464814963 | 1681.43 → 1713.80 | 800.54 → 694.36 | 1.81 → 2.60 |
+
+The repeatable gain was reduced peak RSS. The pairs had different
+background CPU use and the recorded wall times varied.
 
 ## 10,000-copy searches
 
@@ -47,12 +59,20 @@ checkpoint for each model.
 | --- | ---: | --- | ---: | ---: | ---: | ---: |
 | GTR+R4 previous | 135250328 | Insufficient memory | 3486.71 | 47,989,327 at last checkpoint | — | 4.62 |
 | LG+R4 previous | 135250330 | Insufficient memory | 3100.06 | 43,564,138 at last checkpoint | — | 5.55 |
-| GTR+R4 stream | 135257013 | Running at 11:50 JST | 2040.00 | 31,287,821 | 16,832,930 / 399,539,006 | 2.04 |
-| LG+R4 stream | 135257014 | Running at 11:50 JST | 1800.00 | 15,465,689 | 5,435,987 / 399,538,988 | 2.81 |
+| GTR+R4 stream | 135257013 | Running | 3720.01 | 65,929,562 | 51,474,671 / 399,539,006 | 2.04 |
+| LG+R4 stream | 135257014 | Running | 3720.01 | 44,880,168 | 34,850,466 / 399,538,988 | 2.81 |
 
-The live rows have different evaluation counts from the previous
-runs. They show the current memory footprint and cannot establish
-ordinary-stop results.
+By 12:22 JST both live runs had exceeded the last recorded evaluation
+counts of their previous runs. Neither had completed the current pass.
+
+Two additional 10,000-copy X1 simulations, with 1,536 DNA or 768
+protein columns, failed on the old ranking implementation under a
+7,200-second safeguard. The last GTR+R4 checkpoint was 85,008,202
+evaluations at an incumbent joint log-likelihood of −6648076.625637864
+(135253508, peak 5.85 GiB). The last LG+R4 checkpoint was 39,414,490
+evaluations at −4209390.709358937 (135253512, peak 9.36 GiB). Jobs
+135261661 and 135261662 use the installed streaming implementation,
+the same input digests and search settings, and a 12-hour wall safeguard.
 
 ## Verification
 
