@@ -49,8 +49,29 @@ substantially more search work. At the baseline's 628,316 evaluations,
 the installed batch scorer (135269951) reproduced the tree, ordered trace,
 full likelihood and RF 236 exactly in 598.72 seconds, with 398.06 MiB peak
 RSS. It ran on a separate Shirokane allocation with about 0.91 competing
-core equivalents, versus 0.09 in the original baseline. Job 135269950
-allows the baseline to continue to its ordinary stopping point.
+core equivalents, versus 0.09 in the original baseline.
+
+The extended baseline in job 135269950 used the same binary and the
+same eight pinned physical cores on pca18. It reached the ordinary
+stop after 284 rounds and 2,325,393 evaluations. The extended baseline
+and the batched arm in 135267389 had identical verified scores,
+models, rooted trees with branch lengths and ordered traces.
+This includes RF 604 to simulation truth and RF zero between the
+two trees. The longer search from the shared starting point reached
+a higher likelihood with more splits differing from simulation truth.
+
+| Metric at ordinary stop | Prior scorer | Batched scorer |
+| --- | ---: | ---: |
+| Process wall s | 13456.16 | 1560.17 |
+| Process CPU s | 13460.25 | 2845.32 |
+| GNU peak RSS MiB | 330.00 | 396.88 |
+| Other busy core equivalents | 1.98 | 0.16 |
+
+The earlier batched arm had a 3,500-second safety ceiling and the
+extended baseline had 16,000 seconds. Neither reached its safety
+ceiling. These are separate run windows, with less competing
+activity in the batched arm. Independent verification checked each
+archive and compared the complete fitted states and traces.
 
 The installed GNU AArch64 executable passed 78 native CTests and all 560
 standing rows in job 135267732. The integrated macOS executable passed
