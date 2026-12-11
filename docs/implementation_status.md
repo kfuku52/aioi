@@ -1,3 +1,15 @@
+## December 11 — Reuse AArch64 LG+R4 fit partial buffers
+
+Private synchronous LG+R4 site bands can recycle retired internal
+partial rows during fixed-tree fitting. The installed 10,000-copy
+Simulation B comparison at 350 evaluations used 11885.94 → 5514.12 MiB
+peak RSS and took 376.82 → 360.21 seconds. Its likelihood, fitted model,
+tree, RF and trace matched. The 768-pattern X1 A comparison also matched
+and used 10996.00 → 5477.06 MiB, with wall 332.56 → 314.59 seconds.
+The AArch64 build passed 78 CTests and macOS
+passed 111 CTests and verified all 560 standing fits.
+[Memory and whole-run measurements](validation/arm-protein-model-fit-bands-20261211.md#reuse-retired-partial-slots-in-private-aarch64-site-bands)
+
 ## December 11 — Omit zero-transfer work from independent verification
 
 The dense verifier skips unused zero-transfer recipient projections and

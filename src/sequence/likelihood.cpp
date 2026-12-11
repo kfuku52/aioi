@@ -1193,6 +1193,37 @@ constexpr bool standard_four_band_gtr_width(std::size_t patterns) {
     return patterns==768 || patterns==1414;
 }
 
+std::shared_ptr<const FixedRootPartials> make_fixed_root_partials(const Tree& tree) {
+    if(tree.unrooted || tree.nodes.size()<3) return {};
+    std::vector<NodeId> stack{tree.root}, reverse;
+    std::vector<unsigned char> seen(tree.nodes.size());
+    while(!stack.empty()) {
+        const auto id=stack.back();stack.pop_back();
+        if(id>=tree.nodes.size() || seen[id]) return {};
+        seen[id]=1;reverse.push_back(id);
+        const auto& children=tree.nodes[id].children;
+        if(children.empty()) continue;
+        if(children.size()!=2) return {};
+        stack.insert(stack.end(),children.begin(),children.end());
+    }
+    if(reverse.size()!=tree.nodes.size()) return {};
+    auto plan=std::make_shared<FixedRootPartials>();
+    plan->tree=tree;
+    plan->slot.assign(reverse.size(),-1);
+    std::vector<int> available;
+    for(auto it=reverse.rbegin();it!=reverse.rend();++it) {
+        const auto& node=tree.nodes[*it];
+        if(node.leaf()) continue;
+        if(available.empty()) plan->slot[*it]=plan->capacity++;
+        else {plan->slot[*it]=available.back();available.pop_back();}
+        // Acquire the destination before either child becomes available.
+        for(auto child:node.children)
+            if(!tree.nodes[child].leaf()) available.push_back(plan->slot[child]);
+    }
+    if(plan->capacity>=static_cast<int>((tree.nodes.size()-1)/2)) return {};
+    return plan;
+}
+
 std::shared_ptr<const FixedRootPartials> plan_fixed_root(
         const Tree* tree,const Patterns& patterns,const Substitution& model,bool share,std::size_t block,
         bool fixed_gtr_eight) {
@@ -1204,32 +1235,8 @@ std::shared_ptr<const FixedRootPartials> plan_fixed_root(
     if(!tree || tree->unrooted || tree->nodes.size()<3 || tree->root>=tree->nodes.size() ||
        tree->nodes.size()!=2*taxa-1 || share || block || MemoryBudget::current() ||
        (model.states!=20 && !gtr) || !model.free_rate || model.rates.size()!=4 || !native_avx20_available()) return {};
-    std::vector<NodeId> stack{tree->root}, reverse;
-    std::vector<unsigned char> seen(tree->nodes.size());
-    while(!stack.empty()) {
-        const auto id=stack.back();stack.pop_back();
-        if(id>=tree->nodes.size() || seen[id]) return {};
-        seen[id]=1;reverse.push_back(id);
-        const auto& children=tree->nodes[id].children;
-        if(children.empty()) continue;
-        if(children.size()!=2) return {};
-        stack.insert(stack.end(),children.begin(),children.end());
-    }
-    if(reverse.size()!=tree->nodes.size()) return {};
-    auto plan=std::make_shared<FixedRootPartials>();
-    plan->tree=*tree;
-    plan->slot.assign(reverse.size(),-1);
-    std::vector<int> available;
-    for(auto it=reverse.rbegin();it!=reverse.rend();++it) {
-        const auto& node=tree->nodes[*it];
-        if(node.leaf()) continue;
-        if(available.empty()) plan->slot[*it]=plan->capacity++;
-        else {plan->slot[*it]=available.back();available.pop_back();}
-        // Acquire the destination before either child becomes available.
-        for(auto child:node.children)
-            if(!tree->nodes[child].leaf()) available.push_back(plan->slot[child]);
-    }
-    if(plan->capacity>=static_cast<int>(taxa-1)) return {};
+    auto plan=make_fixed_root_partials(*tree);
+    if(!plan) return {};
     if(gtr && narrow_gtr_width) {
         // Only retired partial rows count. Scales and matrices keep their
         // stable layout, regardless of how many internal rows are live.
@@ -2554,8 +2561,13 @@ struct SequenceLikelihood::Impl {
         const bool synchronous=(info.flags&required)==required && !(info.flags&BEAGLE_FLAG_COMPUTATION_ASYNCH);
         const std::string_view implementation=info.implName?info.implName:"";
         synchronous_scalar_dna=synchronous && implementation=="CPU-4State-Double";
-        if(fixed_root && !(substitution.states==4?synchronous_scalar_dna:
-                           synchronous && implementation=="CPU-AVX20-Double")) {
+        bool recycled_protein=synchronous && implementation=="CPU-AVX20-Double";
+#if AIOI_ENABLE_COMPACT_TIPS && AIOI_ARM_NATIVE_BRANCH_SLICES
+        recycled_protein=recycled_protein || (private_fit_band && synchronous &&
+            substitution.states==20 && implementation=="CPU-Double" &&
+            std::string_view(info.resourceName?info.resourceName:"")=="CPU (arm64)");
+#endif
+        if(fixed_root && !(substitution.states==4?synchronous_scalar_dna:recycled_protein)) {
             fixed_root.reset();
             fixed_matrices.reset();
             if(private_fit_band) {
@@ -3890,6 +3902,14 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
           lane_workers(matrix_fit ? owner.impl_->model_fit_workers / static_cast<unsigned>(count) : 1) {
         auto& kernel = *owner.impl_;
         if(kernel.fixed_root && !kernel.fixed_root->matches(tree)) kernel.promote_fixed_root();
+        auto fixed_partials=kernel.fixed_root;
+        if(!fixed_partials && supports_arm_two_bands(kernel,matrix_fit) &&
+           tree.nodes.size()==2*kernel.taxa.size()-1) {
+            // These private bands keep the same tree throughout the fit.
+            // Trial replicas can use the same immutable slot layout.
+            fixed_partials=matching_bands ? matching_bands->lanes.front()->impl_->fixed_root
+                                        : make_fixed_root_partials(tree);
+        }
         owner.release_workspace();
         const auto& full = kernel.patterns;
         for (std::size_t lane = 0; lane <= count; ++lane)
@@ -3904,7 +3924,7 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
                     {full.weights.begin() + begin, full.weights.begin() + end}});
             lanes[lane].reset(new SequenceLikelihood(
                 std::make_unique<Impl>(std::move(part), kernel.substitution, kernel.incremental, false, 0,
-                                       kernel.fixed_root,true,matrix_plan,false,lg_row_pad)));
+                                       fixed_partials,true,matrix_plan,false,lg_row_pad)));
             lanes[lane]->set_model_fit_workers(lane_workers);
             if (full.masks.size() == lg_interned_two_patterns &&
                 (!lanes[lane]->impl_->fixed_root || lanes[lane]->impl_->fixed_matrices != matrix_plan))
@@ -3926,7 +3946,7 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
     bool share_matrices(const Tree& tree) {
         bool arm_share=false;
 #if defined(__linux__) && AIOI_ENABLE_COMPACT_TIPS && AIOI_ARM_NATIVE_BRANCH_SLICES
-        if(count==2 && matrix_fit && !lanes.front()->impl_->fixed_root &&
+        if(count==2 && matrix_fit &&
            lanes[0]->impl_->patterns.masks.size()+lanes[1]->impl_->patterns.masks.size()<=512) {
             std::uint64_t control=0;
             __asm__ volatile("mrs %0, fpcr" : "=r"(control));
@@ -3944,7 +3964,8 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
         using Batch=Impl::MatrixBatch;
         constexpr auto values=Batch::categories*Batch::width;
         const auto nodes=tree.nodes.size();
-        if ((!arm_share && (!source.fixed_root || !source.fixed_root->matches(tree))) ||
+        if ((!arm_share && !source.fixed_root) ||
+            (source.fixed_root && !source.fixed_root->matches(tree)) ||
             source.evaluation_order.size()!=nodes || source.transition_cache.empty() ||
             !source.cache_transitions(source.substitution) || source.substitution.states!=20 ||
             source.substitution.rates.size()!=Batch::categories)

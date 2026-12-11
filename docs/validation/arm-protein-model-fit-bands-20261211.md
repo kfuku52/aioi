@@ -216,3 +216,56 @@ verified all 560 one-worker standing records and all 336
 paired fitted diagnostics and ordered search traces.
 The integrated Mac build passed 111 CTests and independently
 verified the 560 reused exact standing keys and inventories.
+
+## Reuse retired partial slots in private AArch64 site bands
+
+An eligible private LG+R4 band can recycle internal partial slots as
+soon as its immutable tree schedule has consumed them. Each trial keeps
+its own mutable pruning state, scaling rows and transition matrices.
+The two bands and their trial replicas share the immutable slot layout.
+The layout requires a synchronous AArch64 CPU-double resource, the
+existing band admission conditions and a fixed rooted binary tree.
+
+Shirokane job 135280582 compared the installed executable on eight
+pinned physical cores on pca20. Simulation B has 10,000 copies and
+256 amino-acid patterns. Both arms kept branches fixed, used eight
+model-fit workers and returned the exact fitted model, likelihood,
+rooted tree, diagnostics and ordered trace at 350 evaluations, with
+RF 120 to truth. Every archive and listed member passed its digest
+check. This comparison ended at the evaluation ceiling.
+
+| Metric | Baseline | Recycled slots |
+| --- | ---: | ---: |
+| Whole wall s | 376.82 | 360.21 |
+| Initial sequence fit s | 319.44 | 300.46 |
+| Process CPU s | 793.37 | 745.46 |
+| GNU peak RSS MiB | 11885.94 | 5514.12 |
+| Other busy core equivalents | 3.72 | 3.67 |
+
+The installed X1 A pair (135280584) used the same 350-evaluation
+protocol, 768 amino-acid patterns and eight pinned pca12 cores.
+Both arms used four active fit workers and matched likelihoods, fitted
+parameters, trees, traces and RF 122. Whole wall fell from 332.56 to
+314.59 seconds and process CPU from 1089.05 to 1027.49 seconds.
+Peak RSS fell from 10996.00 to 5477.06 MiB, with other activity of
+0.06 → 0.00 equivalent cores. The complete outputs passed the
+same digest and fitted-state checks.
+
+The older two-trial prototype used the same 350-evaluation workload
+on three inputs. It reproduced their scientific endpoints. Kew used
+less memory during the candidate-first fit and had slightly more
+competing activity.
+
+| Job | Input | Whole wall s | Process CPU s | Peak RSS MiB | Other busy core equivalents |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 135280477 | Simulation B, 256 patterns | 249.21 → 229.15 | 782.32 → 715.09 | 5909.62 → 3801.50 | 0.33 → 0.32 |
+| 135280478 | Kew locus 4471, 472 patterns | 756.90 → 767.24 | 1137.13 → 1117.16 | 11485.94 → 6186.44 | 2.66 → 3.03 |
+| 135280479 | Simulation X1 A, 768 patterns | 350.80 → 327.33 | 1094.82 → 1057.20 | 11003.44 → 5483.12 | 2.37 → 1.85 |
+
+The prototype jobs used source `8b2986d2`. An earlier Kew attempt
+(135280292) supplied DTL rates to a sequence-only command. Both methods
+rejected that configuration before fitting. The table uses the valid
+rerun. The installed GNU AArch64 executable passed 78 CTests in
+job 135280581. The integrated Mac build passed 111 Release/reference
+CTests and reproduced all 560 verified standing results.
+[Standing five-method comparison](../five_method_comparison.md)
