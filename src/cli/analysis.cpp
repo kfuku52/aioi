@@ -927,9 +927,14 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
         // At positive transfer, parallel dense tiles also shorten the
         // verification on Genoa. Keep its established zero-transfer path.
         else if(dtlx && eta>0 &&
-                (parameters.transfer>0 || !detail::reference_lu_prefers_paired_backward()))
+                (parameters.transfer>0 || !detail::reference_lu_prefers_paired_backward())) {
             verification_workers=detail::positive_dtlx_verification_workers(options.threads,
                 report.alignment.masks.size(),report.species_tree.nodes.size(),detail::reference_lu_supports_four_workers());
+            if(options.threads>=detail::max_dense_verification_workers && report.alignment.masks.size()>=8192 &&
+               report.species_tree.nodes.size()>=1999 && parameters.transfer>0 &&
+               detail::reference_lu_supports_eight_workers())
+                verification_workers=detail::max_dense_verification_workers;
+        }
     }
     if(progress) progress->analysis_state("final_verification",result);
     TimingScope verification_timing(TimingPhase::final_verification);

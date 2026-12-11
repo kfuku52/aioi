@@ -27,6 +27,13 @@ bool reference_lu_supports_four_workers() {
     return false;
 #endif
 }
+bool reference_lu_supports_eight_workers() {
+#if AIOI_NATIVE_AVX20_ENABLED
+    return dense_avx::available_512();
+#else
+    return false;
+#endif
+}
 DenseLu::DenseLu(std::vector<double> matrix,bool reference):n_(static_cast<std::size_t>(std::sqrt(matrix.size()))),original_(matrix),a_(std::move(matrix)),pivots_(n_),reference_(reference) {
     TimingScope timing(reference_?TimingPhase::reference_lu_factorization:TimingPhase::dtl_lu_factorization);
     if(!n_||n_*n_!=a_.size()) throw Error(ExitCode::numerical,"Dense LU requires a nonempty square matrix");
@@ -307,8 +314,8 @@ void DenseLu::certify_positive_witness(const std::vector<double>& h,double margi
             throw Error(ExitCode::numerical,"Mean-progeny positive witness cannot certify the subcritical margin");
     }
 }
-DenseLu::Columns DenseLu::solve_many(const Columns& rhs) const {
-    return solve_columns<false>(rhs,nullptr);
+DenseLu::Columns DenseLu::solve_many(const Columns& rhs,std::span<const std::size_t> segment_ends) const {
+    return solve_columns<false>(rhs,nullptr,segment_ends);
 }
 DenseLu::Columns DenseLu::solve_leaf_columns(const Columns& rhs,Columns& products) const {
     if(rhs.size()<2 || rhs.size()%tile_width==1) throw Error(ExitCode::numerical,"Expected only batched leaf columns");
@@ -328,13 +335,14 @@ void DenseLu::check_leaf_residual(const std::vector<double>& source,const std::v
     if(residual>1e-10*std::max(norm,1e-100)) throw Error(ExitCode::numerical,"Branching-process linear solve residual exceeds tolerance");
 }
 template<bool capture>
-DenseLu::Columns DenseLu::solve_columns(const Columns& rhs,Columns* products) const {
+DenseLu::Columns DenseLu::solve_columns(const Columns& rhs,Columns* products,
+                                       std::span<const std::size_t> segment_ends) const {
     if(!reference_) unsupported("Batched LU is an independent reference-only policy");
     std::vector<std::vector<double>> results(rhs.size());
     for(const auto& row:rhs) if(row.size()!=n_) throw Error(ExitCode::numerical,"Dense LU right-hand-side size mismatch");
     using Norm = std::array<double, tile_width>;
-    auto prepare = [&](std::size_t start, std::vector<double>& tile, std::vector<double>& source, Norm& norm) {
-        const auto width=std::min(tile_width,rhs.size()-start);
+    auto prepare = [&](std::size_t start,std::size_t width,std::vector<double>& tile,
+                       std::vector<double>& source,Norm& norm) {
         timing_count(TimingCounter::reference_lu_batches);timing_count(TimingCounter::reference_lu_batched_rhs,width);
         timing_max(TimingCounter::reference_lu_max_batch_width,width);
         {TimingScope phase(TimingPhase::reference_lu_batch_pack);
@@ -400,8 +408,8 @@ DenseLu::Columns DenseLu::solve_columns(const Columns& rhs,Columns* products) co
             std::copy(row.begin(),row.end(),tile.data()+i*tile_width);
         }}
     };
-    auto finish = [&](std::size_t start, std::vector<double>& tile, std::vector<double>& source, const Norm& norm) {
-        const auto width=std::min(tile_width,rhs.size()-start);
+    auto finish = [&](std::size_t start,std::size_t width,std::vector<double>& tile,
+                      std::vector<double>& source,const Norm& norm) {
         Norm residual{};
         {TimingScope phase(TimingPhase::reference_lu_residual);
         // Retain the j order of each dot product; adjacent rows share RHS
@@ -454,36 +462,54 @@ DenseLu::Columns DenseLu::solve_columns(const Columns& rhs,Columns* products) co
         {TimingScope phase(TimingPhase::reference_lu_batch_pack);
         for(std::size_t r=0;r<width;++r) {std::vector<double> column(n_);for(std::size_t i=0;i<n_;++i) column[i]=tile[i*tile_width+r];results[start+r]=std::move(column);}}
     };
-    auto tile_solve = [&](std::size_t start, std::vector<double>& tile, std::vector<double>& source) {
-        if (rhs.size()-start == 1) {results[start]=solve(rhs[start]);return;}
+    struct Tile {std::size_t start,width;};
+    std::vector<Tile> grouped;
+    if(!segment_ends.empty()) {
+        std::size_t start=0;
+        for(auto end:segment_ends) {
+            if(end<=start || end>rhs.size())
+                throw Error(ExitCode::numerical,"Invalid grouped dense solve boundaries");
+            for(;start<end;) {
+                const auto width=std::min(tile_width,end-start);
+                grouped.push_back({start,width});
+                start+=width;
+            }
+        }
+        if(start!=rhs.size()) throw Error(ExitCode::numerical,"Incomplete grouped dense solve boundaries");
+    }
+    auto tile_solve = [&](std::size_t index,std::vector<double>& tile,std::vector<double>& source) {
+        const auto [start,width]=grouped.empty()?
+            Tile{index*tile_width,std::min(tile_width,rhs.size()-index*tile_width)}:grouped[index];
+        if(width==1) {results[start]=solve(rhs[start]);return;}
         TimingScope solve_timing(TimingPhase::dtl_dense_solve);
         Norm norm{};
-        prepare(start,tile,source,norm);
+        prepare(start,width,tile,source,norm);
         backward(tile);
-        finish(start,tile,source,norm);
+        finish(start,width,tile,source,norm);
     };
-    const auto count=(rhs.size()+tile_width-1)/tile_width;
+    const auto count=grouped.empty()?(rhs.size()+tile_width-1)/tile_width:grouped.size();
     const auto lanes=std::min<std::size_t>(count,verification_workers);
     if(lanes<=1) {
         std::size_t i=0;
 #if AIOI_NATIVE_AVX20_ENABLED
-        if (factor_rows_.empty() && n_ >= 1024 && rhs.size() >= 2*tile_width && !MemoryBudget::current() && dense_avx::use_paired_backward()) {
+        if (grouped.empty() && factor_rows_.empty() && n_ >= 1024 && rhs.size() >= 2*tile_width &&
+            !MemoryBudget::current() && dense_avx::use_paired_backward()) {
             std::vector<double> peer,peer_source;
             for (;(i+2)*tile_width <= rhs.size();i+=2) {
                 TimingScope solve_timing(TimingPhase::dtl_dense_solve);
                 Norm first{}, second{};
-                prepare(i*tile_width,tile_,source_,first);
-                prepare((i+1)*tile_width,peer,peer_source,second);
+                prepare(i*tile_width,tile_width,tile_,source_,first);
+                prepare((i+1)*tile_width,tile_width,peer,peer_source,second);
                 {
                     TimingScope phase(TimingPhase::reference_lu_backward);
                     dense_avx::backward_pair(a_.data(),n_,tile_.data(),peer.data());
                 }
-                finish(i*tile_width,tile_,source_,first);
-                finish((i+1)*tile_width,peer,peer_source,second);
+                finish(i*tile_width,tile_width,tile_,source_,first);
+                finish((i+1)*tile_width,tile_width,peer,peer_source,second);
             }
         }
 #endif
-        for(;i<count;++i) tile_solve(i*tile_width,tile_,source_);
+        for(;i<count;++i) tile_solve(i,tile_,source_);
         return results;
     }
     // Final verification alone enables this scope. Each matrix is immutable.
@@ -493,7 +519,7 @@ DenseLu::Columns DenseLu::solve_columns(const Columns& rhs,Columns* products) co
     std::vector<std::exception_ptr> failures(count);
     auto run=[&](std::size_t lane,std::vector<double>& tile,std::vector<double>& source) {
         for(std::size_t i=lane;i<count;i+=lanes) {
-            try { tile_solve(i*tile_width,tile,source); }
+            try { tile_solve(i,tile,source); }
             catch(...) { failures[i]=std::current_exception(); }
         }
     };

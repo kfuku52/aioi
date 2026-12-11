@@ -1,3 +1,41 @@
+## December 11 — Grouped independent dense verification
+
+The Mac candidate ran 336 fresh aioi fits from 09:46:08 to
+09:48:23 JST on the common one-worker JC suite. The 224
+GeneRax fits used exact execution keys from October 13,
+17:18–17:20 JST. All 560 scientific rows and 336 fitted states
+matched the preceding Mac build. The audit checked
+560 inventories and 1,120 independently computed RF values.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 0.2473 | 7.05 |
+| aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 0.2337 | 7.35 |
+| aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 0.5838 | 9.26 |
+
+Shirokane job 135249650 ran both installed GNU 13.2 builds on
+one pinned core on node-0df84. The baseline ran 560 fresh fits from
+09:46:42 to 09:51:16 JST. The candidate ran 336 fresh aioi fits
+from 09:51:37 to 09:55:20 JST and used 224 exact-key GeneRax
+records from the same job. All 560 scientific rows and
+336 separately checked fitted states matched. The audit checked
+1,120 inventories and 2,240 independently computed RF values.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.1999 | 12.31 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0939 | 0.2051 | 12.33 |
+| aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 0.4270 | 7.80 |
+| aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 0.3937 | 9.26 |
+| aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 1.0072 | 10.17 |
+
+Each method had zero partial, failed, timeout and missing rows
+in both standing comparisons. The large positive-η verification
+tests used separate 10,000-copy GTR+R4 and LG+R4 simulations.
+[Grouped verification performance](validation/grouped-dense-verification-20261211.md)
+
 ## December 11 — Bounded auto-η root profiles
 
 The Mac candidate ran 336 fresh aioi fits from 09:10 to 09:13

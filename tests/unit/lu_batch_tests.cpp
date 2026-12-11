@@ -268,9 +268,30 @@ void check_parallel_tiles() {
            "Parallel timing must report overlapping worker scopes");
 }
 
+void check_grouped_tiles() {
+    using Lu = aioi::detail::DenseLu;
+    const Lu lu({4.,1.,-.25,1.,3.,.5,-.25,.5,2.},true);
+    Lu::Columns rhs;
+    for(unsigned c=0;c<35;++c) rhs.push_back({double(c),double(c%5)-1.,-double(c+1)});
+    // Three uneven segments, each with a final scalar column.
+    constexpr std::array<std::size_t,3> ends{9,26,35};
+    Lu::Columns separate;
+    for(std::size_t start=0;auto end:ends) {
+        auto solved=lu.solve_many(Lu::Columns(rhs.begin()+static_cast<std::ptrdiff_t>(start),
+                                             rhs.begin()+static_cast<std::ptrdiff_t>(end)));
+        separate.insert(separate.end(),solved.begin(),solved.end());
+        start=end;
+    }
+    for(unsigned width:{1u,8u}) {
+        const aioi::detail::VerificationWorkers workers(width);
+        expect(lu.solve_many(rhs,ends)==separate,"Grouped dense tiles changed a segment's arithmetic or order");
+    }
+}
+
 }
 int main() {try {
     check_parallel_tiles();
+    check_grouped_tiles();
     check_dense_root_directions();
     check_dense_pivot_panels();
     check_repeated_coefficient_residuals();

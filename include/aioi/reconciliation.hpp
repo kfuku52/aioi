@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <array>
 #include <memory>
+#include <span>
 
 namespace aioi {
 namespace detail {class DtlGraftLikelihood;class SprDtlScores;class SprDtlNeighborhood;}
@@ -170,7 +171,8 @@ private:
                      CopyCountStorage=CopyCountStorage::dense,
                      std::uint64_t left_token=0,std::uint64_t right_token=0,
                      RecipientProjection left={},RecipientProjection right={}) const;
-    std::vector<Inside> join_batched(const std::vector<std::pair<const Inside*,const Inside*>>&) const;
+    std::vector<Inside> join_batched(const std::vector<std::pair<const Inside*,const Inside*>>&,
+                                    std::span<const std::size_t> segment_ends={}) const;
     explicit UndatedDtl(std::unique_ptr<Impl>);
     std::unique_ptr<Impl> impl_;
 };

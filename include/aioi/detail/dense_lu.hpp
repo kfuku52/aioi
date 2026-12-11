@@ -1,6 +1,7 @@
 #pragma once
 #include <array>
 #include <cstddef>
+#include <span>
 #include <vector>
 
 namespace aioi::detail {
@@ -16,14 +17,16 @@ public:
     // Ordinary likelihood solves retain their per-RHS residual checks.
     std::vector<double> positive_witness(double margin) const;
     void certify_positive_witness(const std::vector<double>&,double margin) const;
-    std::vector<std::vector<double>> solve_many(const std::vector<std::vector<double>>&) const;
     using Columns=std::vector<std::vector<double>>;
+    // Segment boundaries preserve the tile sizes of separately evaluated
+    // logical batches, including the scalar path for a singleton tail.
+    Columns solve_many(const Columns&,std::span<const std::size_t> segment_ends={}) const;
     Columns solve_leaf_columns(const Columns&,Columns& products) const;
     static void check_leaf_residual(const std::vector<double>& source,const std::vector<double>& product);
     std::size_t working_memory_bytes() const;
     static constexpr std::size_t tile_width=8;
 private:
-    template<bool capture> Columns solve_columns(const Columns&,Columns*) const;
+    template<bool capture> Columns solve_columns(const Columns&,Columns*,std::span<const std::size_t> segment_ends={}) const;
     std::vector<double> substitute(std::vector<double>) const;
     struct Factor { std::size_t column; double coefficient; };
     struct FactorRow { std::size_t begin, diagonal; };

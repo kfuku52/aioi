@@ -1908,7 +1908,8 @@ double UndatedDtl::log_probability(const Inside& inside) const {
     double result=0;for(std::size_t i=0;i<inside.values.size();++i) result+=impl_->q[i]*inside.values[i];
     return result>0?std::log(result)+inside.log_scale:negative_infinity;
 }
-std::vector<Inside> UndatedDtl::join_batched(const std::vector<std::pair<const Inside*,const Inside*>>& operands) const {
+std::vector<Inside> UndatedDtl::join_batched(const std::vector<std::pair<const Inside*,const Inside*>>& operands,
+                                           std::span<const std::size_t> segment_ends) const {
     const auto& p=*impl_;std::vector<Inside> results(operands.size());std::vector<std::vector<double>> sources;
     sources.reserve(operands.size());
     for(std::size_t k=0;k<operands.size();++k) {
@@ -1935,7 +1936,8 @@ std::vector<Inside> UndatedDtl::join_batched(const std::vector<std::pair<const I
         sources.push_back(std::move(source));
     }
     TimingScope timing(TimingPhase::dtl_linear_solve);
-    auto solved=p.solver->solve_many(sources);p.statistics.dense+=sources.size();timing_count(TimingCounter::dtl_dense_solves,sources.size());
+    auto solved=p.solver->solve_many(sources,segment_ends);
+    p.statistics.dense+=sources.size();timing_count(TimingCounter::dtl_dense_solves,sources.size());
     timing.finish();
     for(std::size_t k=0;k<results.size();++k) {results[k].values=std::move(solved[k]);normalize(results[k]);}
     return results;
@@ -2406,8 +2408,8 @@ ReconciliationScore UndatedDtl::evaluate_batched(const Tree& tree,double eta) co
         levels[heights[id]].push_back(id);
     }
     std::vector<Inside> f(tree.nodes.size());ReconciliationScore score;
-    // Positive eta expands a node into several B operations. Preserve the
-    // original eight-node batches and parallelize only their existing RHS tiles.
+    // Positive eta expands a node into several B operations. Keep the
+    // original eight-node segment boundaries within each group of RHS tiles.
     const std::size_t nodes_per_chunk=detail::DenseLu::tile_width*(eta>0?1:detail::verification_workers);
     const auto& leaves=levels.front();
     const bool share=!MemoryBudget::current() && leaves.size()>=1000 && p.n>=256 && p.leaf_index.size()<=leaves.size()/2;
@@ -2475,9 +2477,15 @@ ReconciliationScore UndatedDtl::evaluate_batched(const Tree& tree,double eta) co
     auto value=[&](NodeId id)->const Inside& {return f[share?representative_of[id]:id];};
     struct Reverse {std::size_t inner,outer;NodeId other;double weight;};
     struct Work {NodeId id;std::size_t base;double weight;std::vector<Reverse> reverse;};
-    for(std::size_t level=1;level<levels.size();++level) for(std::size_t start=0;start<levels[level].size();start+=nodes_per_chunk) {
-        const auto end=std::min(start+nodes_per_chunk,levels[level].size());std::vector<Work> work;
+    const bool group=eta>0 && detail::verification_workers==detail::max_dense_verification_workers;
+    constexpr std::size_t segments_per_group=4;
+    const auto nodes_per_group=group?segments_per_group*nodes_per_chunk:nodes_per_chunk;
+    for(std::size_t level=1;level<levels.size();++level) for(std::size_t start=0;start<levels[level].size();start+=nodes_per_group) {
+        const auto end=std::min(start+nodes_per_group,levels[level].size());std::vector<Work> work;
         std::vector<std::pair<const Inside*,const Inside*>> first;
+        std::array<std::size_t,segments_per_group> first_ends{},second_ends{};
+        std::size_t first_segments=0,second_segments=0;
+        const bool segmented=group && end-start>nodes_per_chunk;
         for(std::size_t k=start;k<end;++k) {
             const auto id=levels[level][k];const auto& node=tree.nodes[id];const auto l=node.children[0],r=node.children[1];
             const unsigned internal=static_cast<unsigned>(!tree.nodes[l].leaf())+static_cast<unsigned>(!tree.nodes[r].leaf());
@@ -2489,11 +2497,20 @@ ReconciliationScore UndatedDtl::evaluate_batched(const Tree& tree,double eta) co
                 current.reverse.push_back({first.size(),0,a,eta/(2*(1+static_cast<unsigned>(!tree.nodes[a].leaf())))});first.emplace_back(&value(d),&value(c));
             }
             work.push_back(std::move(current));
+            if(segmented && ((k+1-start)%nodes_per_chunk==0 || k+1==end))
+                first_ends[first_segments++]=first.size();
         }
-        auto raw=join_batched(first);score.bilinear_operations+=first.size();p.cache_stats.joins+=first.size();timing_count(TimingCounter::dtl_joins,first.size());
+        auto raw=join_batched(first,std::span(first_ends).first(first_segments));
+        score.bilinear_operations+=first.size();p.cache_stats.joins+=first.size();timing_count(TimingCounter::dtl_joins,first.size());
         std::vector<std::pair<const Inside*,const Inside*>> second;
-        for(auto& current:work) for(auto& rev:current.reverse) {rev.outer=second.size();second.emplace_back(&raw[rev.inner],&value(rev.other));}
-        auto outer=join_batched(second);score.bilinear_operations+=second.size();p.cache_stats.joins+=second.size();timing_count(TimingCounter::dtl_joins,second.size());
+        for(std::size_t k=0;k<work.size();++k) {
+            for(auto& rev:work[k].reverse) {rev.outer=second.size();second.emplace_back(&raw[rev.inner],&value(rev.other));}
+            if(segmented && ((k+1)%nodes_per_chunk==0 || k+1==work.size()) &&
+               !second.empty() && (!second_segments || second_ends[second_segments-1]!=second.size()))
+                second_ends[second_segments++]=second.size();
+        }
+        auto outer=join_batched(second,std::span(second_ends).first(second_segments));
+        score.bilinear_operations+=second.size();p.cache_stats.joins+=second.size();timing_count(TimingCounter::dtl_joins,second.size());
         for(const auto& current:work) {
             std::vector<std::pair<double,const Inside*>> terms{{current.weight,&raw[current.base]}};
             for(const auto& rev:current.reverse) terms.emplace_back(rev.weight,&outer[rev.outer]);

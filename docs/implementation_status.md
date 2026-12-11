@@ -1,3 +1,16 @@
+## December 11 — Grouped independent dense verification
+
+Eligible large positive-η DTLX searches distribute the existing
+independent dense LU tiles across eight verification workers.
+The 10,000-copy Simulation B integrated GTR+R4 and LG+R4 runs
+reproduced all scientific outputs and RF 118 at the same
+1,200-evaluation ceiling. Whole wall times were
+37.50 → 35.00 and 52.25 → 49.99 seconds. Final
+verification took 15.28 → 12.23 and 26.09 → 22.08
+seconds. The 111 Mac and 78 GNU tests, focused sanitizers and
+both standing audits passed.
+[Measurements and conditions](validation/grouped-dense-verification-20261211.md)
+
 ## December 11 — Bounded auto-η root profiles
 
 Eligible medium constant-undated DTLX scans sample nine η values
