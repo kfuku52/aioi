@@ -64,5 +64,42 @@ similar. These results measure the initial fit and capped CLI elapsed
 time. The measured memory cost includes the independent trial buffers.
 The Shirokane archive digests and output inventories were independently
 verified. The integrated macOS reference suite passed 111 CTests.
-Jobs 135268780 and 135268782 exercise the current native build on X1 A
-and refresh the one-worker standing suite, respectively.
+The installed X1 A LG+R4/DTL control (job 135268780) reproduced all 350
+evaluations, RF 122 and the same fitted output. Sequence model fitting
+took 515.89 → 301.43 seconds and whole wall 552.74 → 338.29 seconds.
+Process CPU was 1083.36 → 1103.07 seconds and peak RSS was 5696.56 →
+10996.81 MiB. Competing activity was 4.41 → 2.09 equivalent cores.
+Job 135268782 refreshes the one-worker standing suite.
+
+## Concurrent initial fit trials on eight cores
+
+When eligible AArch64 site bands report two active workers, the initial
+fit budgets each trial from that measured width. Eight requested cores
+admit two independent trials by default, for four active fit workers
+in these measurements. The lower-memory policy leaves the established
+32-core width unchanged.
+
+The three arms in each Shirokane comparison used the same eight pinned
+cores, fixed branches and 350 evaluations. The trees, fitted parameters,
+likelihoods and traces matched. Simulation B retained RF 120. The paired
+Kew trees had RF zero.
+
+| Job | Input | Trials | Active fit workers | Initial sequence fit s | Whole wall s | CPU s | Peak RSS MiB |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 135268099 | Simulation B, 256 aa | 1 | 2 | 1220.92 | 1331.92 | 895.65 | 3753.31 |
+| Same | Same | 2 | 4 | 690.31 | 800.96 | 905.29 | 5906.31 |
+| Same | Same | 4 | 8 | 460.73 | 572.52 | 960.71 | 11883.81 |
+| 135268100 | Kew locus 4471, 472 aa | 1 | 2 | 1217.34 | 1243.59 | 1299.35 | 6169.19 |
+| Same | Same | 2 | 4 | 856.20 | 881.36 | 1305.52 | 11482.25 |
+| Same | Same | 4 | 8 | 686.26 | 711.37 | 1343.42 | 22832.00 |
+
+Competing activity was 5.06–5.19 equivalent cores on Simulation B and
+3.12–3.21 on Kew. The two-trial configuration saved 29–40% of elapsed
+time and used 5.8 GiB on Simulation B and 11.2 GiB on Kew. The four-trial
+experiment saved 43–57% and reached 22.3 GiB on Kew. The archive and each
+member digest were verified for both comparisons.
+
+The installed macOS executable passed all 111 CTests and reproduced the
+560 verified standing scientific records. Jobs 135269919 and 135269920
+repeat the native comparisons with the two-trial default, and
+135269921 refreshes the native standing suite.

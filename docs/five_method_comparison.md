@@ -1,3 +1,22 @@
+## December 11 — Concurrent AArch64 LG+R4 fit trials on eight cores
+
+The integrated macOS executable completed all 560 registered one-worker
+JC runs under the 60-second wall ceiling. Missing, unavailable, failed,
+partial and timed-out counts were zero. All 336 fresh aioi runs from
+16:43:04 to 16:45:14 JST on December 11 reproduced the preceding fitted
+states, diagnostics and traces. The 224 GeneRax measurements reused
+verified exact keys from October 13 at 17:18:28–17:19:23 JST.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 0.2438 | 7.14 |
+| aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 0.2279 | 7.34 |
+| aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 0.5621 | 9.29 |
+
+[Eight-core Shirokane fit benchmarks](validation/arm-protein-model-fit-bands-20261211.md#concurrent-initial-fit-trials-on-eight-cores)
+
 ## December 11 — Reuse recipient means in independent root joins
 
 All 560 registered one-worker JC runs succeeded at the common 60-second

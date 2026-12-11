@@ -1,3 +1,13 @@
+## December 11 — Concurrent AArch64 LG+R4 fit trials on eight cores
+
+The eligible two-band initial fit now admits two independent trials on
+eight requested cores. Fixed-work Shirokane wall time fell from 1331.92
+to 800.96 seconds on Simulation B and from 1243.59 to 881.36 on Kew.
+Models, trees, RF and traces matched. Kew peak RSS rose from 6.0 to
+11.2 GiB. The integrated macOS build passed 111 CTests and the 560-fit
+standing comparison.
+[Paired timings and memory](validation/arm-protein-model-fit-bands-20261211.md#concurrent-initial-fit-trials-on-eight-cores)
+
 ## December 11 — Reuse recipient means in independent root joins
 
 Large batches of independent joins can reuse the reference recipient mean
