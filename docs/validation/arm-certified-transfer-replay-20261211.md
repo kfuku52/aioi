@@ -69,3 +69,23 @@ passed 78 native CTests and the targeted replay oracle. Mac Release passed
 The signed input digests, process command lines, timings, raw outputs and
 verification inventories are stored under
 `/opt/benchmark/user/local-benchmarks/aioi-20261211-cycle.ubvP0UuG`.
+## Equal search time on Simulation X1 B
+
+The eight-core GTR+R4 DTLX recheck (135265830) gave each arm
+1,800 seconds of search time and allowed 900 additional seconds
+for verification and reporting. Both returned the same verified
+tree, joint log-likelihood −6666558.332374763 and unrooted RF 126.
+The candidate evaluated 1,158,561 states against 1,145,201 for the
+reference at the same search ceiling. The traces reflect the
+different stopping points.
+
+| Resource or stage | Reference | Candidate |
+| --- | ---: | ---: |
+| Process wall, s | 2360.21 | 2158.40 |
+| Process CPU, s | 3108.26 | 2870.32 |
+| Parameter diagnostics, s | 505.71 | 307.79 |
+| Peak RSS, MiB | 2924.19 | 2926.50 |
+
+Other processes used about 2.79 and 2.60 equivalent pinned cores,
+respectively. The earlier 300-second postsearch safeguard killed the
+reference while its diagnostics were still running (135263586).

@@ -40,7 +40,8 @@ used GTR+R4 DTL, and each arm retained joint log-likelihood
 arm means and RSS is the maximum across repetitions. The installed
 build passed 78 native CTests and a targeted reconciliation replay.
 The Mac build passed 111 reference CTests and reproduced the
-preceding executable byte for byte. The native standing suite is
-job 135266792.
+preceding executable byte for byte. The native standing suite
+(135266792) matched all 560 scientific rows and all 336 paired
+fitted aioi results and ordered traces.
 
 [Standing five-method comparison](../five_method_comparison.md)

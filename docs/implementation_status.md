@@ -21,7 +21,8 @@ Both pairs preserved likelihoods, fitted state, tree and trace.
 Simulation B kept unrooted RF 120 and used about 1418 MiB peak
 RSS. The longer X1 B prototype reached the same 240,000-evaluation
 endpoint and RF 128 in 277.92 → 252.27 seconds. The installed
-build passed 78 native CTests and Mac passed 111 reference CTests.
+build passed 78 native CTests and matched all 560 standing rows.
+Mac passed 111 reference CTests.
 [Measurements and scope](validation/arm-dna-branch-slices-20261211.md)
 
 ## December 11 — Ordered dense verification on AArch64
