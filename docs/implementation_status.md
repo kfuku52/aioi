@@ -1,3 +1,13 @@
+## December 12 — Use eight site workers for large NNI scans on Apple silicon
+
+Eligible cached NNI scores at 4,096 tips and above now use eight
+site workers when requested. At the same three-round, 59,989-evaluation
+stopping point on 10,000-tip Simulation B, GTR+R4 DTLX took
+5.88 → 4.12 seconds and LG+R4 DTLX took 14.75 → 8.49 seconds.
+Likelihoods, models, trees, RF and ordered traces matched. The
+Release/reference build passed 111 CTests and verified 560 standing fits.
+[Matched timings and resource use](validation/free-rate-core-scaling-20261210.md#eight-site-workers-for-large-nni-scans-on-apple-silicon)
+
 ## December 12 — Cache original GTR+R4 rows across SPR batches
 
 Eligible unrestricted DNA searches retain up to 2 GiB of immutable

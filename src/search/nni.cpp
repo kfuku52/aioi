@@ -1311,7 +1311,13 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             ProgressWork work("candidate",count,cached?ProgressOrder::cached_nni:ProgressOrder::unspecified);
             std::optional<std::vector<std::array<double,2>>> scores;
             if(cached) {
-                const unsigned workers=taxa>=4096 && options.spr_scoring_workers>8 ?
+#if defined(__APPLE__) && defined(__aarch64__) && defined(__apple_build_version__) && \
+    __clang_major__ == 21 && defined(AIOI_ORDERED_APPLE_TRANSITION) && !defined(__FAST_MATH__)
+                constexpr unsigned parallel_threshold=8;
+#else
+                constexpr unsigned parallel_threshold=9;
+#endif
+                const unsigned workers=taxa>=4096 && options.spr_scoring_workers>=parallel_threshold ?
                     options.spr_scoring_workers : 1u;
                 scores=detail::nni_sequence_likelihoods(current,seq.compressed_patterns(),substitution,workers);
                 result.spr_scoring_workers_used=std::max(result.spr_scoring_workers_used,

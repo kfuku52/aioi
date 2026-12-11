@@ -332,3 +332,36 @@ At 64 cores the first fit accounts for 78.6% of DNA wall and 76.0% of protein wa
 4. On 253-tip DTLX, profile the root/eta and SPR worker waits at ordinary stop. Test dynamically distributing funded two-root groups or overlapping the next funded reconciliation chunk with sequence scoring, one change at a time. Compare 32 and 64 cores directly on the same allocation in opposite run orders.
 
 Validate candidates first on the same two fixed-work 10k fits, then on the independent 10k simulation B and a Kew empirical locus with branch optimization enabled, plus the 253-tip DTLX ordinary stops. Run baseline and candidate in both orders on the same allocation. Use whole-process wall as the selection metric, report peak RSS and retain the existing precision, ordered scores, evaluation counts, tree and RF checks. Use normal-stop runs with branch optimization to establish effects on converged inference.
+
+## Eight site workers for large NNI scans on Apple silicon
+
+The normal AppleClang 21 arm64 Release build uses the existing
+site partitioning for eligible cached NNI scans from 4,096 tips
+when eight workers are requested. Per-pattern contributions are
+summed in their original order.
+
+The installed builds ran three NNI rounds on the 10,000-copy
+Simulation B alignments with fixed DTLX rates, eta zero, fixed
+substitution and branch lengths, and positive loss. The DNA
+and amino-acid alignments have 768 and 256 columns, respectively.
+Each arm scored 59,988 topology moves in 59,989 evaluations and
+returned a verified partial result at the round limit. Models,
+likelihoods, rooted tree bytes and ordered traces matched. The
+last column gives unrooted RF to the generating tree.
+
+| Model | Whole wall s | NNI sequence scoring s | CPU s | Peak RSS MiB | RF |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| GTR+R4 | 5.88 → 4.12 | 2.25 → 0.70 | 6.06 → 7.96 | 2969.20 → 3034.14 | 28 |
+| LG+R4 | 14.75 → 8.49 | 8.66 → 2.24 | 15.19 → 22.60 | 4531.17 → 4516.45 | 48 |
+
+The standalone scores matched byte for byte across one, four
+and eight workers. In the isolated same-executable whole fits,
+one-to-eight sequence workers took 5.91 → 4.50 seconds for DNA
+and 15.38 → 8.78 seconds for protein. The installed CLI pairs
+reversed the corresponding prototype orders. The macOS Release/reference
+build passed 111 CTests. The raw per-candidate score streams and
+whole-fit records are under `apple-nni-observed-tips-dec12-mac`,
+`apple-nni-site-workers-dec12-mac` and
+`apple-nni-site-workers-dec12-integrated-mac` in the December 11–12
+benchmark workspace.
+[Standing five-method comparison](../five_method_comparison.md)

@@ -89,7 +89,7 @@ endif()
 # configurations for the ordered likelihood and SPR projections.
 if(CMAKE_CXX_COMPILER_ID STREQUAL "AppleClang" AND CMAKE_CXX_FLAGS STREQUAL "" AND NOT AIOI_ENABLE_SANITIZERS)
     if(CMAKE_CXX_FLAGS_RELEASE STREQUAL "-O3 -DNDEBUG")
-        set_property(SOURCE src/sequence/likelihood.cpp src/sequence/spr_likelihood.cpp
+        set_property(SOURCE src/sequence/likelihood.cpp src/sequence/spr_likelihood.cpp src/search/nni.cpp
             APPEND PROPERTY COMPILE_DEFINITIONS "$<$<CONFIG:Release>:AIOI_ORDERED_APPLE_TRANSITION=1>")
     endif()
     if(CMAKE_CXX_FLAGS_RELWITHDEBINFO STREQUAL "-O2 -g -DNDEBUG")
