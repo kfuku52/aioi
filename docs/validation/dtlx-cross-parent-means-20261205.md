@@ -298,6 +298,14 @@ parameters, diagnostics and traces. The candidate recorded eight
 reconciliation workers. The native and Mac comparisons used
 distinct evaluation limits and separate binaries.
 
+The installed Shirokane GTR+R4 pair (135278612) reproduced
+the fitted model, tree, scores, diagnostics and trace at
+1,599,999 evaluations. Both kept RF 126. The candidate ran on
+the same eight pinned cores before the baseline. Wall was
+1226.41 → 748.43 seconds and process CPU was 2544.05 →
+2689.36 seconds. Peak RSS was 2942.88 → 3486.75 MiB, and
+other activity was 1.00 → 0.59 equivalent cores.
+
 The macOS LG+R4 control ran the candidate first on X1 A with
 positive η 0.45. Both arms stopped after their first round and
 1,573,005 evaluations. They matched the fitted tree, model,

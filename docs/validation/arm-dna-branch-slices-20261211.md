@@ -66,3 +66,40 @@ within each pair.
 
 The pairs measure the cumulative changes through `cfad80ce`.
 Both reached their evaluation ceilings during initialization.
+
+## Ordered likelihood and derivative trials on AArch64
+
+Eligible FreeRate edge profiles can evaluate two site patterns
+at a time with the original per-site state, category and weight
+ordering. The ordinary branch path handles exceptional
+probabilities and the short-transition cases.
+
+Two opposite-order pairs per model used the empirical 10,000-tip
+Kew 4.0 locus 4471 alignment on Shirokane. The eight pinned
+cores were unchanged between arms of each benchmark. Each arm
+stopped at 120,000 evaluations during initialization. The branch
+updates, fitted models, likelihoods, rooted trees with lengths,
+ordered traces and paired RF zero matched.
+
+| Job and model | Mean whole wall s | Mean process CPU s | Mean likelihood trials s | Mean derivative trials s | Peak RSS MiB |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 135279244 GTR+R4 | 30.74 → 27.25 | 63.27 → 59.55 | 5.32 → 2.95 | 1.68 → 1.05 | 2483.88 → 2483.75 |
+| 135279247 LG+R4 | 55.01 → 52.88 | 189.00 → 186.40 | 3.53 → 2.01 | 2.34 → 1.76 | 3496.31 → 3496.31 |
+
+Other activity in the two GTR orders was 0.46 → 0.54 and
+2.39 → 1.52 equivalent cores. In LG it was 0.16 → 0.26
+and 0.59 → 0.36. Individual comparison windows varied.
+In 135278988, Kew GTR wall rose from 29.07 to 30.97 seconds
+as other activity rose from 0.79 to 2.11 cores, while process
+CPU fell from 66.01 to 59.59 seconds. One additional quiet LG
+pair (135279014) took 50.43 → 52.31 seconds with less CPU
+and shorter trial phases. On the independent Simulation B
+GTR+R4 workload (135279015), matched elapsed was
+38.84 → 35.89 seconds and RF 120 was unchanged.
+
+Native build 135278673 passed 78 CTests. The integrated Mac
+build passed 111 CTests and independently verified all 560
+exact standing records. The first DNA submission referenced a
+registry without the Kew DNA entry and stopped before scoring.
+The reported DNA measurements use the signed 1,416-column
+Kew DNA input or the signed Simulation B cohort.

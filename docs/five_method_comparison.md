@@ -1,3 +1,17 @@
+## December 11 — Ordered AArch64 branch likelihood and derivative trials
+
+The actual integrated Mac executable verified all 560 successful
+one-worker JC fits under the common 60-second wall ceiling.
+All results reused exact keys. The 336 aioi measurements come
+from December 11 at 20:49:20–20:51:28 JST and the 224 GeneRax
+measurements from October 13 at 17:18:28–17:19:23 JST.
+Independent checks matched the fitted diagnostics and ordered
+traces. Missing, unavailable, failed, partial and timed-out
+counts were zero. The five methods each retain 112 successful
+measurements with the values in the following comparison.
+
+[AArch64 branch trial measurements](validation/arm-dna-branch-slices-20261211.md#ordered-likelihood-and-derivative-trials-on-aarch64)
+
 ## December 11 — Retain more clades within AArch64 NNI workers
 
 The actual integrated Mac executable verified all 560 one-worker

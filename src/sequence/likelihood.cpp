@@ -3064,7 +3064,7 @@ struct SequenceLikelihood::FixedModelFit::PatternBand {
         return true;
     }
 
-#if AIOI_APPLE_ARM64_CLANG21_RELEASE || AIOI_NATIVE_AVX20_ENABLED
+#if AIOI_APPLE_ARM64_CLANG21_RELEASE || AIOI_NATIVE_AVX20_ENABLED || AIOI_ARM_NATIVE_BRANCH_SLICES
     template<std::size_t States, std::size_t Categories>
 #if AIOI_NATIVE_AVX20_ENABLED
     __attribute__((target("avx")))
@@ -3187,7 +3187,7 @@ struct SequenceLikelihood::FixedModelFit::PatternBand {
                unsigned first_category, std::span<const std::uint8_t> log_categories, CopyTransition copy_transition,
                std::span<const NodeId> order, const Buffer* external = nullptr) {
         auto& buffers = storage.slots;
-#if AIOI_APPLE_ARM64_CLANG21_RELEASE || AIOI_NATIVE_AVX20_ENABLED
+#if AIOI_APPLE_ARM64_CLANG21_RELEASE || AIOI_NATIVE_AVX20_ENABLED || AIOI_ARM_NATIVE_BRANCH_SLICES
         auto& projected_classes = storage.projected_classes;
 #if AIOI_NATIVE_AVX20_ENABLED
         const bool share_projections = native_avx20_available();
@@ -3224,7 +3224,7 @@ struct SequenceLikelihood::FixedModelFit::PatternBand {
                         tree.nodes[left].length.value_or(.1), tree.nodes[right].length.value_or(.1), rate);
                     continue;
                 }
-#if AIOI_APPLE_ARM64_CLANG21_RELEASE || AIOI_NATIVE_AVX20_ENABLED
+#if AIOI_APPLE_ARM64_CLANG21_RELEASE || AIOI_NATIVE_AVX20_ENABLED || AIOI_ARM_NATIVE_BRANCH_SLICES
                 if (share_projections) {
                     const auto& left_classes = classes.nodes[left];
                     const auto& right_classes = classes.nodes[right];
@@ -4729,13 +4729,12 @@ double edge_decay(double eigenvalue,double length,double rate) {
     return std::exp(exponent_per_rate*rate);
 }
 }
-#if AIOI_APPLE_ARM64_CLANG21_RELEASE || AIOI_NATIVE_AVX20_ENABLED
+#if AIOI_APPLE_ARM64_CLANG21_RELEASE || AIOI_NATIVE_AVX20_ENABLED || AIOI_ARM_NATIVE_BRANCH_SLICES
 namespace {
 // Maintain independent ordered state and category sums for each lane.
-template<bool Derivatives>
+template<bool Derivatives,unsigned States>
 bool edge_pattern_packets(const EdgeLikelihood& edge, double length,
                           std::array<double,3>& result) {
-    constexpr unsigned States=4;
     const auto& model=edge.substitution;
     if(model.states!=States || model.rates.size()!=4 || model.weights.size()!=4 ||
        edge.pattern_weights.size()<32 ||
@@ -4877,9 +4876,17 @@ double EdgeLikelihood::evaluate(double length) const {
     MemoryBudget::poll();
     TimingScope timing(TimingPhase::edge_evaluate);
     if(!(length>=0&&std::isfinite(length))) invalid("Edge length must be finite and nonnegative");
-#if AIOI_APPLE_ARM64_CLANG21_RELEASE || AIOI_NATIVE_AVX20_ENABLED
+#if AIOI_APPLE_ARM64_CLANG21_RELEASE || AIOI_NATIVE_AVX20_ENABLED || AIOI_ARM_NATIVE_BRANCH_SLICES
     std::array<double,3> packet{};
-    if(edge_pattern_packets<false>(*this,length,packet)) return packet[0];
+#if AIOI_ARM_NATIVE_BRANCH_SLICES
+    if(substitution.free_rate && pattern_weights.size()>=128 && substitution.states==20 &&
+       edge_pattern_packets<false,20>(*this,length,packet)) return packet[0];
+    packet={};
+    if(substitution.free_rate && pattern_weights.size()>=128 &&
+       edge_pattern_packets<false,4>(*this,length,packet)) return packet[0];
+#else
+    if(edge_pattern_packets<false,4>(*this,length,packet)) return packet[0];
+#endif
 #endif
 #if defined(AIOI_NATIVE_AVX20_ENABLED) && AIOI_NATIVE_AVX20_ENABLED
     if(lg_branch_category_packets && lg_edge_category_packet_shape(*this)) {
@@ -4941,9 +4948,17 @@ std::array<double,3> EdgeLikelihood::derivatives(double length) const {
     MemoryBudget::poll();
     TimingScope timing(TimingPhase::edge_derivatives);
     if(!(length>=0&&std::isfinite(length))) invalid("Edge length must be finite and nonnegative");
-#if AIOI_APPLE_ARM64_CLANG21_RELEASE || AIOI_NATIVE_AVX20_ENABLED
+#if AIOI_APPLE_ARM64_CLANG21_RELEASE || AIOI_NATIVE_AVX20_ENABLED || AIOI_ARM_NATIVE_BRANCH_SLICES
     std::array<double,3> packet{};
-    if(edge_pattern_packets<true>(*this,length,packet)) return packet;
+#if AIOI_ARM_NATIVE_BRANCH_SLICES
+    if(substitution.free_rate && pattern_weights.size()>=128 && substitution.states==20 &&
+       edge_pattern_packets<true,20>(*this,length,packet)) return packet;
+    packet={};
+    if(substitution.free_rate && pattern_weights.size()>=128 &&
+       edge_pattern_packets<true,4>(*this,length,packet)) return packet;
+#else
+    if(edge_pattern_packets<true,4>(*this,length,packet)) return packet;
+#endif
 #endif
 #if defined(AIOI_NATIVE_AVX20_ENABLED) && AIOI_NATIVE_AVX20_ENABLED
     if(lg_branch_category_packets && lg_edge_category_packet_shape(*this)) {

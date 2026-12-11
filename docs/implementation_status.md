@@ -1,3 +1,16 @@
+## December 11 — Ordered AArch64 branch likelihood and derivative trials
+
+The Linux AArch64 edge scorer can process two four-category
+FreeRate sites at once in the original summation order.
+At 120,000 evaluations on 10,000-tip Kew, the two opposite-order
+repeats per model averaged 30.74 → 27.25 seconds for GTR+R4
+and 55.01 → 52.88 for LG+R4. Both retained the fitted model,
+tree, likelihood and trace. The trial phases became shorter
+across the controls and whole elapsed varied with run order.
+Peak RSS stayed within 1 MiB. AArch64 passed 78 CTests and
+macOS passed 111 CTests and verified all 560 standing fits.
+[Kew and Simulation B branch controls](validation/arm-dna-branch-slices-20261211.md#ordered-likelihood-and-derivative-trials-on-aarch64)
+
 ## December 11 — Retain more clades within AArch64 NNI workers
 
 Large positive-η NNI workers retain additional clade rows within
