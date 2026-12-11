@@ -165,6 +165,13 @@ with 21.92 seconds of process CPU time (135271145). Its full joint
 refit gained 0.00007903 units and left the reconciliation rates and
 eta unchanged. The extra fit remains experimental.
 
+The 253-tip LG+R4 comparison also attained two ordinary stops on
+Shirokane AArch64 (135268063). A model-only pass increased joint
+log-likelihood by 0.06947228 with 265 more evaluations. The rooted
+tree with branch lengths and RF 18 matched. Whole wall was
+3614.63 → 3630.18 seconds and process CPU was 8630.81 → 8658.19.
+Peak RSS was 613.62 → 616.75 MiB.
+
 [Branch profiles](medium-branch-profiles-20261211.md) ·
 [Initial model fitting](large-freerate-trial-pairs-20261211.md) ·
 [Positive-eta SPR](medium-positive-local-spr-20261211.md)

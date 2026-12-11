@@ -73,6 +73,33 @@ The canonical inside cache can use one key for subtrees whose child order differ
 
 Job 134470832 repeated the 24 MiB FIFO comparison on HC010 physical cores 11 and 15 with the latest tracked scoring code. The 127 ordered scores, decisions and fresh verified output again matched. GNU peak RSS was 2,223,176 KiB serial and 2,325,844 KiB with the FIFO (+4.62%). The FIFO-first run observed 204.87 and 153.77 seconds in serial and FIFO, respectively. Actual competing activity was 15.38% and 8.64% after four initial quiet previews. The serial activity and the 6.75-point gap exceeded the registered limits. The timing remains unqualified and the reverse was omitted. [Machine-readable evidence](dtlx-cross-parent-means-20261205.json.gz)
 
+### Complete 10,000-tip NNI replays on December 11
+
+Two AArch64 Shirokane studies scored every one of the 19,996 ordered
+NNI placements of the signed Simulation X1 input trees. Each owner
+warmed its own inside cache on the starting tree and then scored
+its contiguous share of the cursor at fixed rates and eta 0.35.
+The allocation was eight pinned physical cores. Both input families
+have 1,000 species. X1 B has 1,536 nucleotide columns and X1 A has
+768 amino-acid columns. Within each dataset, all recorded ordered
+binary64 score arrays matched bit for bit at 1, 4 and 8 workers.
+
+| Job | Model | Workers | Wall s | Process CPU s | Peak RSS MiB |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 135270950 | GTR+R4 | 1 | 898.05 | 897.67 | 202.31 |
+| Same | Same | 4 | 278.43 | 997.06 | 421.56 |
+| Same | Same | 8 | 144.52 | 1028.52 | 702.38 |
+| 135270951 | LG+R4 | 1 | 895.56 | 895.49 | 144.13 |
+| Same | Same | 4 | 264.89 | 966.65 | 361.44 |
+| Same | Same | 8 | 141.98 | 1037.61 | 650.13 |
+
+The GTR+R4 serial reference is the mean of two runs that bracketed
+the parallel arms. The LG+R4 order was 8, 4 and 1. Competing activity
+varied from 0.01 to 1.14 core equivalents in GTR+R4 and from 0.01 to
+0.71 in LG+R4. The measured work is reconciliation candidate scoring.
+The inference comparisons separately exercise ordered candidate
+selection, branch scoring, the fitted output and the search deadline.
+
 ### Bounds on compact species-count storage
 
 Native job 134468666 sampled 94 live-cache states in the registered 40-evaluation Simulation A prefix. At the largest observed sample, 3,327 handles referred to 3,308 distinct count rows with 12.62 MiB of payload. A bound covering the cache and its transient owners put complete removal at 13.01 MiB and byte-wide packing at 9.76 MiB before metadata. The largest species multiplicity was 16. All sampled base and outer-rotation counts matched their corresponding mixed parent; the inner rotations had their own counts. Scores, scientific output and same-source work remained exact in the observer. The measured savings bound fell below the 16 MiB screen, so the count changes are held. [Machine-readable evidence](dtlx-cross-parent-means-20261205.json.gz)
