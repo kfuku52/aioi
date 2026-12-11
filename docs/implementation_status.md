@@ -4,6 +4,8 @@ The eligible 10,000-copy GTR+R4 DTLX pair on 16 cores took
 167.92 → 134.21 seconds at 19,997 evaluations, with matching
 likelihoods, tree, RF 126 and trace. Peak RSS was 3492.31 →
 4553.75 MiB. The fixed-model comparison ended after one round.
+The pair including branch and model fitting reproduced the full
+1,599,999-evaluation endpoint in 594.53 → 561.42 seconds.
 GNU AArch64 passed 78 CTests. macOS passed 111 CTests and
 verified all 560 exact standing execution keys and inventories.
 [Installed and prototype NNI timings](validation/dtlx-cross-parent-means-20261205.md#sixteen-positive-eta-nni-workers-for-large-aarch64-dna-fits)
@@ -40,8 +42,8 @@ tree, RF and trace matched. The 768-pattern X1 A comparison also matched
 and used 10996.00 → 5477.06 MiB, with wall 332.56 → 314.59 seconds.
 The installed Kew fit used 22838.25 → 11357.88 MiB and took
 411.35 → 403.73 seconds with identical fitted outputs.
-The AArch64 build passed 78 CTests and macOS
-passed 111 CTests and verified all 560 standing fits.
+The AArch64 build passed 78 CTests and macOS passed 111 CTests.
+Both platforms verified 560 standing fits.
 [Memory and whole-run measurements](validation/arm-protein-model-fit-bands-20261211.md#reuse-retired-partial-slots-in-private-aarch64-site-bands)
 
 ## December 11 — Omit zero-transfer work from independent verification

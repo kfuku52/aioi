@@ -79,6 +79,23 @@ eta checks 135268725, 135268727 and 135269252 returned eta zero and
 reproduced the corresponding diagnostics. The native executable
 passed 78 CTests and all 560 standing runs.
 
+## Transfer slices from a zero-transfer fit
+
+In jobs 135281612 and 135281613, the 10,000-copy X1 B GTR+R4 and
+X1 A LG+R4 runs kept fitted transfer at zero and eta fixed at 0.35
+and 0.45. Both matched the preceding 120-evaluation endpoints,
+including 19 reported rate slices. Evaluating transfer 0.01 and 0.1
+on the fitted trees took 17.6–17.7 seconds each and overlapped in
+the current schedule. Constructing either private backend took about
+0.01 seconds. Each of the other changed-rate evaluations took less
+than 0.09 seconds. The experiments verified their archive and member
+digests and retained RF 128 and 122.
+
+Widening the changed-rate worker ceiling from four to eight in
+jobs 135281232 and 135281233 reproduced all fitted outputs but
+left diagnostic wall at 17.64 → 17.79 seconds for GTR+R4 and
+17.62 → 17.49 for LG+R4. This schedule remains experimental.
+
 ## Smaller positive-rate diagnostic workloads
 
 A separate admission experiment enabled up to four changed-rate

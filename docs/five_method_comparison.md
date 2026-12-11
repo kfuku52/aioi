@@ -72,6 +72,21 @@ common wall ceiling permits different elapsed times and evaluation
 counts. Shirokane measured the eligible AArch64 work separately.
 [LG+R4 memory and performance](validation/arm-protein-model-fit-bands-20261211.md#reuse-retired-partial-slots-in-private-aarch64-site-bands)
 
+Shirokane AArch64 job 135280585 returned 112/112 successes per method
+with the same one-worker JC protocol. The 336 fresh aioi fits on
+December 11 at 22:07:29–22:24:30 JST matched the baseline objectives,
+trees, RF, fitted diagnostics and traces. The 224 reused GeneRax fits
+were measured on the same node at 21:46:21–22:06:39 JST. Missing,
+unavailable, failed, partial and timed-out counts were zero.
+
+| Method | Version | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: |
+| GeneRax DL | 2.1.3 | 1.0861 | 11.92 |
+| GeneRax DTL | 2.1.3 | 1.1225 | 12.43 |
+| aioi DL | 0.1.56-dev | 1.4553 | 10.22 |
+| aioi DTL | 0.1.56-dev | 1.6174 | 10.27 |
+| aioi DTLX | 0.1.56-dev | 5.4831 | 11.44 |
+
 ## December 11 — Omit zero-transfer work from independent verification
 
 The integrated Mac executable verified all 560 one-worker JC fits on 112

@@ -385,6 +385,16 @@ macOS build passed 111 CTests and verified the unchanged executable's
 560 cached execution keys and 336 exact fitted states and traces.
 [Standing five-method comparison](../five_method_comparison.md)
 
+The installed pair 135281410 also included initial GTR+R4 model
+fitting, branch optimization and one NNI round at fixed root and eta
+0.35. Both 16-core runs on pca16 returned the same 1,599,999
+evaluations, branch-labelled tree, model, diagnostics and trace, with
+RF 126 and joint log likelihood −6,666,431.127415624. Whole wall was
+594.53 → 561.42 seconds, CPU 2617.92 → 2741.63 seconds and GNU peak
+RSS 3833.00 → 4889.50 MiB. Competing activity was 1.37 → 1.08
+equivalent cores in the candidate-first comparison. The search
+reached its evaluation ceiling.
+
 ### Bounds on compact species-count storage
 
 Native job 134468666 sampled 94 live-cache states in the registered 40-evaluation Simulation A prefix. At the largest observed sample, 3,327 handles referred to 3,308 distinct count rows with 12.62 MiB of payload. A bound covering the cache and its transient owners put complete removal at 13.01 MiB and byte-wide packing at 9.76 MiB before metadata. The largest species multiplicity was 16. All sampled base and outer-rotation counts matched their corresponding mixed parent; the inner rotations had their own counts. Scores, scientific output and same-source work remained exact in the observer. The measured savings bound fell below the 16 MiB screen, so the count changes are held. [Machine-readable evidence](dtlx-cross-parent-means-20261205.json.gz)
