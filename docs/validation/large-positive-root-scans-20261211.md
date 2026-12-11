@@ -55,6 +55,29 @@ Job 135239648 used the 1,200-evaluation ceiling and performed
 1,200 ordinary root-score calls in both arms, with matching scientific
 outputs and peak RSS of 2199.72 → 2199.92 MiB.
 
+## Matched search wall ceiling
+
+Job 135239645 exercised the next part of the first SPR round on
+Simulation B GTR+R4, with 768 DNA columns, fixed η = 0.2, fixed
+substitution and reconciliation parameters, and branch optimization
+off. The comparison used eight pinned physical Xeon 6966P-C cores.
+Both arms hit the 1,900-second search wall ceiling before completing
+the round or reaching the 400,000-evaluation ceiling.
+
+| Arm | Verified status | Evaluations | Whole wall s | Process CPU s | Peak RSS MiB | Joint log-likelihood | RF to truth |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Baseline | Partial | 216,088 | 1913.58 | 1910.89 | 2321.76 | −3043953.7680752287 | 112 |
+| Directional table | Partial | 219,322 | 1916.71 | 1926.93 | 2380.98 | −3043953.7680752287 | 112 |
+
+The candidate completed 3,234 additional evaluations. Both arms
+returned the same rooted tree with lengths, likelihood components
+and ordered trace apart from evaluation indices. Other pinned
+activity was 3.57 → 3.38 equivalent cores. The fixed-budget root
+scan and the matched-wall first-round comparison measure different
+amounts of search work.
+
+## Checks
+
 The Mac Release/reference build passed 111 tests. The targeted Mac
 ASan/UBSan run passed all ordered eta-positive root checks. The
 installed GNU build passed all 78 tests. The regression compares all
