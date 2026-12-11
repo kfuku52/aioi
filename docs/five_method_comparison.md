@@ -1,3 +1,17 @@
+## December 11 — Direct observed-tip projections in AArch64 LG SPR
+
+The actual macOS Release executable submitted all 560 standing jobs with
+one worker and a common 60-second wall ceiling. All were successful with
+zero missing, unavailable, partial, failed or timed-out results. Exact
+execution keys and full inventories matched for all rows. aioi timings
+were measured on December 11 at 16:10:03–16:12:15 JST. The GeneRax timings
+were measured on October 13 at 17:18:28–17:19:23 JST. GeneRax DL and DTL
+and aioi DL, DTL and DTLX each reused their full 112 inputs. The
+fixed-branch comparison below gives their method-level measurements.
+The AArch64 path was exercised in separate matched LG+R4 scoring checks.
+
+[AArch64 ordered score checks](validation/arm-protein-spr-projection-20261211.md#direct-projections-of-observed-tips)
+
 ## December 11 — Batched FreeRate topology scoring with fixed branches
 
 The integrated macOS build completed all 560 registered one-worker JC jobs

@@ -344,6 +344,15 @@ void project_protein_arm(const Matrix<20>& a,const Matrix<20>& b,const Site<20>&
     }
 }
 
+Site<20> project_observed_protein_tip(const Matrix<20>& matrix,unsigned state) {
+    Site<20> result;
+    result.exponent=0;
+    for(unsigned category=0;category<4;++category) for(unsigned parent=0;parent<20;++parent)
+        // Addition to zero reproduces the sign of zeros in the dot product.
+        result.values[category][parent]=matrix[category][state*20+parent]+0.;
+    return result;
+}
+
 void audit_arm_projection(const Site<20>& actual,const Site<20>& expected) {
     if(actual.exponent!=expected.exponent) throw Error(ExitCode::numerical,"Arm protein SPR projection scale mismatch");
     for(unsigned category=0;category<4;++category) for(unsigned i=0;i<20;++i)
@@ -713,6 +722,34 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         for(auto id:order) {
             if(id==tree.root) continue;
             const auto identity=original_identity(id);
+#if AIOI_ARM_PROTEIN_SPR
+            if constexpr(States==20) {
+                if(arm_projection!=ArmProteinSpr::off && tree.nodes[id].leaf()) {
+                    const auto& full_edge=full_matrix(id);
+                    const auto& half_edge=half_matrix(id);
+                    for(std::size_t i=first;i<last;++i) {
+                        const auto mask=patterns.masks[begin+i][taxon[id]];
+                        const auto state=static_cast<unsigned>(std::countr_zero(mask));
+                        auto& full_row=full[id*block+i];
+                        auto& half_row=half[id*block+i];
+                        if(state<States && std::has_single_bit(mask)) {
+                            full_row=project_observed_protein_tip(full_edge,state);
+                            half_row=project_observed_protein_tip(half_edge,state);
+                            if(arm_projection==ArmProteinSpr::audit) {
+                                const auto row=tip_likelihood<States>(mask);
+                                audit_arm_projection(full_row,graft_project(full_edge,row,identity));
+                                audit_arm_projection(half_row,graft_project(half_edge,row,identity));
+                            }
+                        } else {
+                            const auto row=tip_likelihood<States>(mask);
+                            full_row=graft_project(full_edge,row,identity);
+                            half_row=graft_project(half_edge,row,identity);
+                        }
+                    }
+                    continue;
+                }
+            }
+#endif
             for(std::size_t i=first;i<last;++i) {
                 const auto row=source_inside(id,begin,i);
                 if(!large_local && !large_broad_protein) inside[id*block+i]=row;

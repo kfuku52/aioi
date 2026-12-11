@@ -1,3 +1,13 @@
+## December 11 — Direct observed-tip projections in AArch64 LG SPR
+
+Eligible unrestricted LG projections use the transition columns of single
+observed tip states. Two 300,000-placement replays matched every binary64
+score and audited projection. Mean elapsed time fell from 51.67 to 41.74
+seconds on Simulation B and from 48.66 to 41.80 seconds on Kew. CPU time
+fell in both pairs and peak memory changed by less than 0.1 MiB. macOS
+passed 111 reference tests and verified all 560 standing execution keys.
+[Paired scoring and arithmetic audit](validation/arm-protein-spr-projection-20261211.md#direct-projections-of-observed-tips)
+
 ## December 11 — Batched FreeRate topology scoring with fixed branches
 
 The existing large-tree batch scorer also supports four FreeRate categories

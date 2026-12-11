@@ -38,3 +38,29 @@ rows. The 336 paired fitted states, diagnostics and ordered search
 traces matched exactly.
 
 [Standing five-method comparison](../five_method_comparison.md)
+
+## Direct projections of observed tips
+
+The eligible AArch64 unrestricted LG scorer uses the relevant full and
+half transition columns for a tip site with one observed state. The
+one-hot dot product reduces to that column. The path writes the same
+positive zero as the ordered dot product. Ambiguous and missing tip
+states use the existing general projection. This workspace needs no
+separate unprojected tip rows.
+
+Both Shirokane comparisons pinned eight physical cores on pca30. Each
+pair used the same LG+R4 input and scored the same 300,000 placements.
+All ordered binary64 scores matched. An extra audit compared each
+eligible projection against the original arithmetic, including zero
+sign and scale exponent. Wall and CPU times are means of two matched
+runs in opposite orders. Peak RSS is the maximum for each arm.
+
+| Job | Input | Wall s | Process CPU s | Peak RSS MiB | Competing core equivalents |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 135268709 | 10,000-tip Simulation B, 256 aa | 51.67 → 41.74 | 95.35 → 84.75 | 1146.38 → 1146.31 | 2.91 → 3.10 |
+| 135268710 | 10,000-tip Kew locus 4471, 472 aa | 48.66 → 41.80 | 157.57 → 146.74 | 1183.44 → 1183.50 | 0.82 → 1.22 |
+
+The archive and output member digests were independently verified.
+The macOS build passed 111 CTests and the standing suite verified all
+560 execution keys and inventories. Jobs 135269054 and 135269056
+measure the installed AArch64 CLI on Simulation B and Kew.
