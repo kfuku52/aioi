@@ -16,7 +16,7 @@ old value, including the sign of zero under the guarded rounding mode.
 
 Both arms used the same eight pinned physical cores within each job, fixed
 branches and rates, positive X1 eta, and a 120-evaluation safety ceiling.
-The GTR+R4 input was Simulation X1 B with 10,000 copies and 768 nucleotide
+The GTR+R4 input was Simulation X1 B with 10,000 copies and 1,536 nucleotide
 columns. The LG+R4 input was Simulation X1 A with 10,000 copies and 768
 amino-acid columns. The zero-transfer comparisons reproduced the exact
 likelihood components, fitted state, rooted tree with lengths, RF to truth

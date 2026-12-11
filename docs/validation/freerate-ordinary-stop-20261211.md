@@ -243,6 +243,29 @@ topology and branch search progress. The larger whole-process
 cost of verifying and diagnosing positive eta remains relevant
 to choosing the deadline policy.
 
+### Repeat with faster independent verification
+
+On the M2 Max, both arms used the same experimental verifier that
+omits zero-transfer recipient projections. They used eight requested
+threads and a 450-second search ceiling, including a five-second
+reservation in the terminal-profile arm. The input X1 B had 1,536
+nucleotide columns and X1 A had 768 amino-acid columns. Both inputs
+had 10,000 gene copies.
+
+| Model | Evaluations | Eta in candidate | Fixed-tree objective gain | Whole-run objective gain | Whole wall s | Peak RSS GiB | RF to truth |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| X1 B GTR+R4 | 6,140,154 → 5,904,680 | 0.467709 | 348.21 | 334.89 | 451.94 → 448.13 | 3.80 → 3.55 | 118 |
+| X1 A LG+R4 | 626,238 → 628,761 | 0.534456 | 988.44 | 988.44 | 453.20 → 451.81 | 5.86 → 5.88 | 122 |
+
+Paired unrooted RF was zero. The LG+R4 pair also had identical
+branch-labelled rooted trees, sequence likelihoods and DTL rates.
+GTR+R4 returned different branch lengths and its boundary score was
+13.32 units below baseline before profiling eta. Final verification
+took 1.59 → 2.41 seconds on GTR+R4 and 2.57 → 3.81 seconds on LG+R4.
+These runs share the configured ceiling and include separate windows
+with concurrent validation on the host. The reservation remains
+experimental while paired Shirokane runs use the installed verifier.
+
 [Branch profiles](medium-branch-profiles-20261211.md) ·
 [Initial model fitting](large-freerate-trial-pairs-20261211.md) ·
 [Positive-eta SPR](medium-positive-local-spr-20261211.md)
