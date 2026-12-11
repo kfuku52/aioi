@@ -187,3 +187,32 @@ Simulation B and 0.08 → 0.18 on X1 A. The eight-core
 memory cost increases with the number of replicas. The
 installed-default candidate limits the larger fit width by
 workspace size, with separate empirical and exclusion controls.
+
+### Four trials on eligible eight-core fits
+
+The installed default can use four gradient trials on eight
+AArch64 cores when two site bands are available and the product
+of tip count and distinct pattern count fits the tested working
+range of 10,000 × 512. The cap covers the measured
+10,000-tip Kew input at 472 patterns. The existing memory-budget
+path keeps its own limits.
+
+| Job | Input | Initial fit wall s | Whole wall s | Process CPU s | Peak RSS GiB | Trial workers |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| 135277379 | Simulation B, 256 patterns | 209.26 → 156.15 | 247.33 → 191.39 | 726.34 → 744.30 | 5.77 → 11.60 | 4 → 8 |
+| 135277380 | Kew locus 4471, 472 patterns | 444.44 → 370.20 | 458.60 → 384.24 | 1160.63 → 1202.11 | 11.22 → 22.30 | 4 → 8 |
+| 135277381 | Simulation X1 A, 768 patterns | — | 329.65 → 332.75 | — | 10.74 → 10.74 | 4 → 4 |
+
+Each pair matched 350 evaluations, fitted parameters, likelihoods,
+tree with branch lengths and ordered trace. Competing activity
+was 2.02 → 1.12 equivalent cores on Simulation B, 1.23 → 0.92 on
+Kew and 0.01 → 0.02 on the 768-pattern control. The separate Kew
+trial-width replay (135276423) used the same registered input and
+matched its fitted state at 1336.50 → 1095.80 seconds, with
+5.29 → 5.31 equivalent competing cores and the same memory cost.
+
+Native build 135277378 passed 78 CTests. Native job 135277382
+verified all 560 one-worker standing records and all 336
+paired fitted diagnostics and ordered search traces.
+The integrated Mac build passed 111 CTests and independently
+verified the 560 reused exact standing keys and inventories.

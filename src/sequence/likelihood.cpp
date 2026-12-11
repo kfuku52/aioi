@@ -4173,8 +4173,14 @@ unsigned SequenceLikelihood::FixedModelFit::default_trial_width(bool initial_fit
     const auto& kernel=*owner_.impl_;
     if(initial_fit && workspace_ && workspace_->persistent_category_workers &&
        kernel.fit_threads_requested/workspace_->workers>=2) return 2;
-    if(initial_fit && use_parallel_arm_fit_trials())
-        return kernel.fit_threads_requested>=32 ? 4u : 2u;
+    if(initial_fit && use_parallel_arm_fit_trials()) {
+        // Keep the extra pruning replicas within the tested short-band
+        // workspace size. The larger-input eight-core route uses two trials.
+        constexpr std::size_t max_eight_core_cells=10'000*512;
+        const bool short_eight_core_fit=kernel.fit_threads_requested==8 &&
+            kernel.patterns.masks.size()<=max_eight_core_cells/kernel.taxa.size();
+        return kernel.fit_threads_requested>=32 || short_eight_core_fit ? 4u : 2u;
+    }
     if(initial_fit && kernel.taxa.size()>=8192 && kernel.fit_threads_requested>=16) {
         if(beagle_bands_ && kernel.fit_threads_requested>=32) return 4;
         if(beagle_bands_ && BeagleBands::supports_arm_two_bands(kernel,beagle_matrix_fit_)) return 2;

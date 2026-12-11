@@ -1,3 +1,16 @@
+## December 11 — Fill eligible eight-core LG model fits
+
+The AArch64 two-band fitter can use four concurrent gradient
+trials on eight cores within the measured workspace range.
+The capped 10,000-tip fits took 247.33 → 191.39 seconds on
+Simulation B and 458.60 → 384.24 seconds on Kew, preserving
+the fitted output. Kew peak RSS increased from 11.22 to
+22.30 GiB. The 768-pattern control kept the existing width.
+The native build passed 78 CTests and verified 560 standing
+results. The integrated Mac build passed 111 CTests and
+verified all 560 exact standing execution keys.
+[Initial fit comparison and memory costs](validation/arm-protein-model-fit-bands-20261211.md#four-trials-on-eligible-eight-core-fits)
+
 ## December 11 — Certify single AArch64 recipient projections
 
 Large transfer models can certify a projection when its paired

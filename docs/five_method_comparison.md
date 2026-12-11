@@ -1,3 +1,30 @@
+## December 11 — Fill eligible eight-core LG model fits
+
+Native job 135277382 verified all 560 registered one-worker JC
+runs under the common 60-second wall ceiling. Missing, unavailable,
+failed, partial and timed-out counts were zero. On pca10,
+the 336 fresh aioi fits from 19:51:57 to 20:01:16 JST on December
+11 matched the fitted states, diagnostics and ordered traces.
+The 224 GeneRax fits reused exact execution keys measured on the
+same allocation at 19:40:12–19:51:31 JST.
+
+The integrated Mac build verified all 560 exact execution keys
+and inventories with the same stop ceiling. It reused the 336
+aioi fits measured on December 11 at 19:32:57–19:35:09 JST and
+the 224 GeneRax runs measured on October 13 at 17:18:28–17:19:23
+JST. All 336 fitted states, diagnostics and ordered traces
+matched.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.5559 | 11.92 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0939 | 0.6092 | 12.44 |
+| aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 0.7691 | 10.28 |
+| aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 0.8624 | 10.27 |
+| aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 2.9226 | 11.38 |
+
+[Eight-core initial-fit controls](validation/arm-protein-model-fit-bands-20261211.md#four-trials-on-eligible-eight-core-fits)
+
 ## December 11 — Certify single AArch64 recipient projections
 
 The integrated macOS executable completed all 560 registered
