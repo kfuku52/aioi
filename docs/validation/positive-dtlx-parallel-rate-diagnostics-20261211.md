@@ -129,6 +129,35 @@ native build passed 78 CTests (135282064). The macOS build passed
 111 CTests and the five-method comparison verified all 560 rows.
 [Standing comparison](../five_method_comparison.md)
 
+## Two workers for each nonzero transfer diagnostic
+
+On eligible GNU 13 AArch64 Release runs, each nonzero transfer
+point of a zero-transfer fit can split its rooted X1 recurrence
+between two workers. The two points overlap with the other changed
+rates. The recurrence combines terms in their original order and
+releases intermediate rows after their last consumer. This applies to
+ordinary CLI diagnostics for 10,000-copy, 1,000-species GTR+R4 or
+LG+R4 analyses at positive eta, with the default memory and rounding
+policies and at least eight requested threads. The fitted result and
+independent verifier use the same evaluation paths as before.
+
+These fixed-root, fixed-branch pairs used eight pinned Shirokane cores
+and 120 search evaluations. Every rate slice, the fitted model, the
+tree with branch lengths, likelihoods, RF and the ordered trace matched.
+The GTR+R4 baseline ran first on pca32 and the LG+R4 candidate ran first
+on pca27. Other CPU activity averaged 1.05 → 0.91 and 1.63 → 2.17
+equivalent pinned cores, respectively.
+
+| Job | Input | Diagnostic wall s | Whole wall s | CPU s | Peak RSS MiB | RF to truth |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| 135283546 | X1 B GTR+R4, 1,536 nt, eta 0.35 | 15.74 → 8.22 | 43.01 → 35.75 | 123.85 → 123.49 | 3962.06 → 4027.00 | 128 |
+| 135283548 | X1 A LG+R4, 768 aa, eta 0.45 | 15.58 → 8.26 | 130.63 → 124.87 | 375.24 → 378.20 | 5338.19 → 5488.25 | 122 |
+
+Both pairs returned the same 19 diagnostic points and verified partial
+trees after reaching the evaluation limit. The candidate native build
+135283545 passed 78 CTests. The integrated macOS Release/reference build
+passed 111 CTests and verified the [560 standing fits](../five_method_comparison.md).
+
 ## Smaller positive-rate diagnostic workloads
 
 A separate admission experiment enabled up to four changed-rate

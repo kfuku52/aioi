@@ -3078,6 +3078,110 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
     score.log_likelihood=score.log_unconditional+score.log_ascertainment_correction;
     return score;
 }
+double UndatedDtl::positive_diagnostic_likelihood(const Tree& tree,double eta) const {
+    const auto& model=*impl_;
+    const auto raw_join=[](const UndatedDtl& lane,const Inside& first,const Inside& second) {
+        timing_count(TimingCounter::dtl_joins);
+        return lane.join(first,second);
+    };
+    TimingScope timing(TimingPhase::reconciliation_evaluate);
+    std::vector<Inside> rows(tree.nodes.size());
+    std::vector<const Inside*> inputs(tree.nodes.size());
+    std::vector<Inside> observations(model.leaf_index.size());
+    std::vector<std::size_t> height(tree.nodes.size());
+    std::vector<std::vector<NodeId>> levels;
+    for(auto id:postorder(tree)) {
+        const auto& node=tree.nodes[id];
+        if(node.leaf()) {
+            const auto species=model.leaf_index.at(model.mapping.at(node.label));
+            auto& row=observations[species];
+            if(row.values.empty()) row=leaf(node.label);
+            inputs[id]=&row;
+            continue;
+        }
+        const auto l=node.children[0],r=node.children[1];
+        const auto slot=std::max(height[l],height[r]);
+        height[id]=slot+1;
+        if(levels.size()<=slot) levels.resize(slot+1);
+        levels[slot].push_back(id);
+        inputs[id]=&rows[id];
+    }
+    // Keep only the repeated ordered pair of identical leaf observations.
+    // Populate this bank before any worker reads it.
+    std::vector<Inside> same_species_pairs(observations.size());
+    std::vector<unsigned char> seen(observations.size(),0);
+    const auto note_pair=[&](NodeId a,NodeId b) {
+        if(!tree.nodes[a].leaf() || !tree.nodes[b].leaf() || inputs[a]!=inputs[b]) return;
+        const auto index=static_cast<std::size_t>(inputs[a]-observations.data());
+        if(seen[index]==2) return;
+        if(++seen[index]==2) same_species_pairs[index]=raw_join(*this,*inputs[a],*inputs[b]);
+    };
+    for(const auto& level:levels) for(auto id:level) {
+        const auto& children=tree.nodes[id].children;
+        note_pair(children[0],children[1]);
+        for(unsigned side=0;side<2;++side) {
+            const auto& child=tree.nodes[children[side]];
+            for(auto grandchild:child.children) note_pair(grandchild,children[1-side]);
+        }
+    }
+    const auto score=[&](const UndatedDtl& lane,NodeId id) {
+        const auto& children=tree.nodes[id].children;
+        const bool internal=!tree.nodes[children[0]].leaf() || !tree.nodes[children[1]].leaf();
+        std::array<Inside,5> raw;
+        std::array<std::pair<double,const Inside*>,5> terms;
+        std::size_t size=0;
+        const auto append=[&](double weight,Inside inside_row) {
+            raw[size]=std::move(inside_row);
+            terms[size]={weight,&raw[size]};
+            ++size;
+        };
+        const auto b=[&](NodeId a,NodeId b) {
+            if(tree.nodes[a].leaf() && tree.nodes[b].leaf() && inputs[a]==inputs[b]) {
+                const auto& row=same_species_pairs[static_cast<std::size_t>(inputs[a]-observations.data())];
+                if(!row.values.empty()) {
+                    timing_count(TimingCounter::dtl_raw_hits);
+                    return row;
+                }
+            }
+            return raw_join(lane,*inputs[a],*inputs[b]);
+        };
+        append(internal?1-eta:1,b(children[0],children[1]));
+        for(unsigned direction=0;direction<2;++direction) {
+            const auto child=children[direction],c=children[1-direction];
+            if(tree.nodes[child].leaf()) continue;
+            const auto a=tree.nodes[child].children[0],d=tree.nodes[child].children[1];
+            append(eta/(2*(1+static_cast<unsigned>(!tree.nodes[d].leaf()))),raw_join(lane,b(a,c),*inputs[d]));
+            append(eta/(2*(1+static_cast<unsigned>(!tree.nodes[a].leaf()))),raw_join(lane,b(d,c),*inputs[a]));
+        }
+        rows[id]=add_term_views(std::span(terms).first(size));
+        // A node's grandparent is its last consumer under the X1 rule.
+        // Leaf inputs borrow the observed-species bank and are never freed here.
+        for(auto child:children)
+            for(auto grandchild:tree.nodes[child].children)
+                if(!tree.nodes[grandchild].leaf()) rows[grandchild]={};
+    };
+    const auto worker=with_parameters(model.parameters);
+    auto* session=TimingSession::current();
+    for(const auto& level:levels) {
+        if(level.size()>=16) {
+            const auto middle=level.size()/2;
+            auto pending=std::async(std::launch::async,[&] {
+                TimingSession local(session!=nullptr);
+                for(std::size_t i=middle;i<level.size();++i) score(*worker,level[i]);
+                return local.worker_metrics();
+            });
+            for(std::size_t i=0;i<middle;++i) score(*this,level[i]);
+            const auto metrics=pending.get();
+            if(session) session->merge_worker(metrics,2);
+        } else {
+            for(auto id:level) score(*this,id);
+        }
+    }
+    const double correction=model.ascertainment?-std::log(model.z):0;
+    return log_probability(*inputs[tree.root])+correction;
+}
+
+
 ReconciliationScore UndatedDtl::evaluate_legacy(const Tree& tree,double eta) const {
     TimingScope timing(TimingPhase::reconciliation_evaluate);
     if(!(eta>=0&&eta<=1&&std::isfinite(eta))) invalid("X1 eta must be in [0,1]");

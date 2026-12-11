@@ -1,3 +1,23 @@
+## December 11 — Two AArch64 workers per nonzero transfer diagnostic
+
+All 560 one-worker JC fits passed with a common 60-second wall ceiling.
+The 336 fresh aioi fits at 23:11:59–23:14:13 JST on December 11 matched
+the preceding fitted states, diagnostics and search traces. The 224
+GeneRax fits reuse exact keys and verified output inventories from
+October 13 at 17:18:28–17:19:23 JST. Missing, unavailable, failed,
+partial and timed-out counts were zero. The common ceiling permits
+different elapsed times and evaluation counts.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 0.2542 | 7.11 |
+| aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 0.2370 | 7.32 |
+| aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 0.5885 | 9.23 |
+
+[Native large-tree diagnostic pairs](validation/positive-dtlx-parallel-rate-diagnostics-20261211.md#two-workers-for-each-nonzero-transfer-diagnostic)
+
 ## December 11 — Eight AArch64 GTR+R4 fit trials with recycled slots
 
 All 560 one-worker JC runs were verified under the common 60-second

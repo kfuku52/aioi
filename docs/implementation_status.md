@@ -1,3 +1,15 @@
+## December 11 — Two AArch64 workers per nonzero transfer diagnostic
+
+Eligible positive-eta DTLX fits at zero transfer now use two workers
+for each nonzero transfer point in the post-search rate diagnostics.
+On 10,000-copy Shirokane pairs at 120 evaluations, diagnostic wall was
+15.74 → 8.22 seconds for GTR+R4 and 15.58 → 8.26 for LG+R4.
+Whole time was 43.01 → 35.75 and 130.63 → 124.87 seconds. All 19
+diagnostics, fitted models, likelihoods, trees, RF and traces matched.
+Peak RSS rose by 64.94 and 150.06 MiB. GNU AArch64 passed 78 CTests.
+macOS passed 111 CTests and verified all 560 standing fits.
+[Native measurements and scope](validation/positive-dtlx-parallel-rate-diagnostics-20261211.md#two-workers-for-each-nonzero-transfer-diagnostic)
+
 ## December 11 — Eight AArch64 GTR+R4 fit trials with recycled slots
 
 Eligible GTR+R4 initial fits reuse partial slots in private

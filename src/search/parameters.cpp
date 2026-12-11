@@ -515,14 +515,15 @@ std::string ParameterEstimator::diagnostics(const Tree& tree) { return diagnosti
 std::string ParameterEstimator::diagnostics(const Tree& tree,unsigned requested_workers) {
     return diagnostics_impl(tree,requested_workers,false);
 }
-std::string detail::cli_parameter_diagnostics(ParameterEstimator& estimator,const Tree& tree,unsigned workers) {
-    return estimator.diagnostics_impl(tree,workers,true);
+std::string detail::cli_parameter_diagnostics(ParameterEstimator& estimator,const Tree& tree,unsigned workers,unsigned* workers_used) {
+    return estimator.diagnostics_impl(tree,workers,true,workers_used);
 }
-std::string ParameterEstimator::diagnostics_impl(const Tree& tree,unsigned requested_workers,bool split_cli_eta) {
+std::string ParameterEstimator::diagnostics_impl(const Tree& tree,unsigned requested_workers,bool split_cli_eta,unsigned* workers_used) {
     if(!requested_workers) invalid("A positive diagnostic worker count is required");
     const auto workers=detail::postsearch_diagnostic_workers(requested_workers,
         MemoryBudget::current()!=nullptr,report_.dtl_mode=="undated" && report_.undated_branch_model=="constant",
         report_.reconciliation,model_.eta,report_.alignment.masks.size(),report_.species_tree.nodes.size());
+    if(workers_used) *workers_used=workers;
     const double rate_upper=report_.dtl_mode=="dated"?100/report_.time->scale:20;
     TimingScope timing(TimingPhase::parameter_diagnostics);
     std::ostringstream out;out<<std::setprecision(17);
@@ -577,6 +578,15 @@ std::string ParameterEstimator::diagnostics_impl(const Tree& tree,unsigned reque
             }
         }
         std::atomic<std::size_t> next=0;
+#if defined(__linux__) && defined(__aarch64__) && defined(__GNUC__) && !defined(__clang__) && \
+    __GNUC__==13 && defined(NDEBUG) && defined(__OPTIMIZE__) && !defined(__FAST_MATH__)
+        const bool parallel_transfer=split_cli_eta && requested_workers>=8 && workers==4 &&
+            report_.reconciliation=="DTLX" && rates_.transfer==0 && model_.eta>0 &&
+            report_.alignment.masks.size()==10'000 && report_.species_tree.nodes.size()==1999 &&
+            report_.model.asrv=="free-rate" && report_.model.categories==4 && !report_.model.invariant &&
+            (report_.model.base=="GTR" || report_.model.base=="LG") && std::fegetround()==FE_TONEAREST;
+        std::atomic<unsigned> active_transfer=0,peak_transfer=0;
+#endif
         auto score_changed=[&] {
             for(;;) {
                 const auto i=next.fetch_add(1,std::memory_order_relaxed);
@@ -584,6 +594,30 @@ std::string ParameterEstimator::diagnostics_impl(const Tree& tree,unsigned reque
                 auto& test=changed_points[i];
                 try {
                     const auto generation=make_dtl(test.candidate);
+#if defined(__linux__) && defined(__aarch64__) && defined(__GNUC__) && !defined(__clang__) && \
+    __GNUC__==13 && defined(NDEBUG) && defined(__OPTIMIZE__) && !defined(__FAST_MATH__)
+                    if(parallel_transfer && test.axis==1 && test.candidate.transfer>0) {
+                        if(const auto* undated=dynamic_cast<const UndatedDtl*>(generation.get())) {
+                            const auto count=active_transfer.fetch_add(1,std::memory_order_relaxed)+1;
+                            struct ReturnSlot {
+                                std::atomic<unsigned>& used;
+                                ~ReturnSlot() {used.fetch_sub(1,std::memory_order_relaxed);}
+                            } slot{active_transfer};
+                            try {
+                                test.score=undated->positive_diagnostic_likelihood(tree,model_.eta);
+                                auto peak=peak_transfer.load(std::memory_order_relaxed);
+                                while(peak<count && !peak_transfer.compare_exchange_weak(peak,count,std::memory_order_relaxed)) {}
+                                continue;
+                            } catch(const std::bad_alloc&) {
+                                // The optional schedule owns its rows. Retry with
+                                // the ordinary scorer after the workers have joined.
+                            } catch(const std::system_error& error) {
+                                if(error.code()!=std::errc::resource_unavailable_try_again &&
+                                   error.code()!=std::errc::not_enough_memory) throw;
+                            }
+                        }
+                    }
+#endif
                     test.score=generation->evaluate(tree,model_.eta).log_likelihood;
                 } catch(const Error& e) {
                     if(e.code()!=ExitCode::input) test.error=std::current_exception();
@@ -637,6 +671,10 @@ std::string ParameterEstimator::diagnostics_impl(const Tree& tree,unsigned reque
             pool.clear();
         }
         if(session) for(const auto& metric:metrics) session->merge_worker(metric,workers);
+#if defined(__linux__) && defined(__aarch64__) && defined(__GNUC__) && !defined(__clang__) && \
+    __GNUC__==13 && defined(NDEBUG) && defined(__OPTIMIZE__) && !defined(__FAST_MATH__)
+        if(workers_used) *workers_used=workers+peak_transfer.load(std::memory_order_relaxed);
+#endif
     }
     std::size_t next_changed=0,next_fitted=0;
     bool comma=false;

@@ -5,7 +5,7 @@
 namespace aioi {
 class ParameterEstimator;
 namespace detail {
-std::string cli_parameter_diagnostics(ParameterEstimator&,const Tree&,unsigned requested_workers);
+std::string cli_parameter_diagnostics(ParameterEstimator&,const Tree&,unsigned requested_workers,unsigned* workers_used=nullptr);
 }
 // Per-family ML; observation probabilities and origin prior stay fixed.
 class ParameterEstimator {
@@ -25,8 +25,8 @@ public:
     std::string diagnostics(const Tree&);
     std::string diagnostics(const Tree&,unsigned requested_workers);
 private:
-    friend std::string detail::cli_parameter_diagnostics(ParameterEstimator&,const Tree&,unsigned);
-    std::string diagnostics_impl(const Tree&,unsigned requested_workers,bool split_cli_eta);
+    friend std::string detail::cli_parameter_diagnostics(ParameterEstimator&,const Tree&,unsigned,unsigned*);
+    std::string diagnostics_impl(const Tree&,unsigned requested_workers,bool split_cli_eta,unsigned* workers_used=nullptr);
     bool fit_impl(const Tree&,JointScore&,std::size_t& evaluations,std::size_t budget,bool screen_only);
     class BackendOwner {
     public:

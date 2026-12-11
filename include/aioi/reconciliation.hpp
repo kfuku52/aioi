@@ -149,6 +149,8 @@ private:
     friend class detail::DtlGraftLikelihood;
     friend class detail::SprDtlScores;
     friend class detail::SprDtlNeighborhood;
+    friend class ParameterEstimator;
+    double positive_diagnostic_likelihood(const Tree&,double eta) const;
     std::unique_ptr<UndatedDtl> clone_for_parallel_spr() const;
     friend class RootInsideReuse;
     void begin_root_reuse(const Tree&) const;

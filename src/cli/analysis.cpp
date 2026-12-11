@@ -919,7 +919,7 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
     const bool allow_workers=infer && !MemoryBudget::current() && constant_undated &&
                              report.alignment.masks.size()>=1000;
     const bool ordinary_dtl=report.reconciliation=="DTL";
-    const unsigned diagnostic_workers=infer && estimator ? detail::postsearch_diagnostic_workers(options.threads,
+    unsigned diagnostic_workers=infer && estimator ? detail::postsearch_diagnostic_workers(options.threads,
         MemoryBudget::current()!=nullptr,constant_undated,report.reconciliation,eta,
         report.alignment.masks.size(),report.species_tree.nodes.size()) : 1;
     unsigned verification_workers=1;
@@ -1098,7 +1098,7 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
     if(estimator) {
         parameter_diagnostics=options.max_cpu_seconds
             ?estimator->diagnostics(result.tree,diagnostic_workers)
-            :detail::cli_parameter_diagnostics(*estimator,result.tree,diagnostic_workers);
+            :detail::cli_parameter_diagnostics(*estimator,result.tree,options.threads,&diagnostic_workers);
     }
     const auto seconds=std::chrono::duration<double>(std::chrono::steady_clock::now()-start).count();
     TimingScope output_timing(TimingPhase::output);
