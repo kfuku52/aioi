@@ -103,7 +103,8 @@ struct RootSupportReport {
 RootSupportReport conditional_roots(const Tree& tree,const ReconciliationBackend& dtl,double eta,bool mad_rooting,
                               bool emit_diagnostics,LossRootWeights* loss_weights,
                               const std::string& evidence,const detail::EdgeLogLikelihoods* seq,unsigned root_cycles,
-                              const std::string& root_model,const detail::DirectionalFits& fits,bool dense_constant) {
+                              const std::string& root_model,const detail::DirectionalFits& fits,bool dense_constant,
+                              unsigned reference_workers) {
     TimingScope timing(TimingPhase::root_diagnostics);
     RootInsideReuse reuse(&dtl,tree);
     std::optional<detail::MadRootWeights> mad_weights;
@@ -113,6 +114,7 @@ RootSupportReport conditional_roots(const Tree& tree,const ReconciliationBackend
     const auto independent = [&]() -> std::optional<std::vector<double>> {
         if (!dense) return std::nullopt;
         const auto dense_scores=[&] {
+            detail::VerificationWorkers reference_scope(reference_workers);
             if(eta==0) return dense->independent_root_likelihoods(roots);
             return dense->independent_x1_root_likelihoods(roots,eta);
         };
@@ -1014,7 +1016,8 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
         ?conditional_roots(result.tree,*final_dtl,eta,options.search.mad_rooting,options.root_support,
                            need_weights ? &loss_weights : nullptr,options.root_evidence,
                            circulation && sequence_root_scores ? &*sequence_root_scores : nullptr,options.root_cycles,options.root_model,directional_fits,
-                           constant_undated && (report.reconciliation=="DL" || report.reconciliation=="DTL" || report.reconciliation=="DTLX")):RootSupportReport{};
+                           constant_undated && (report.reconciliation=="DL" || report.reconciliation=="DTL" || report.reconciliation=="DTLX"),
+                           verification_workers):RootSupportReport{};
     const int code=!feasible?4:result.budget_exhausted?6:0;
     if(options.local_msc=="diagnostic"&&!local_guide) prepare_guide();
     const auto local_diagnostics=local_guide?local_guide->diagnostics(result.tree,options.local_msc=="off"?"eta-"+options.msc_eta:options.local_msc):"null";

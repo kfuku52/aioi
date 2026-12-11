@@ -1,3 +1,23 @@
+## December 11 — Parallel independent root diagnostics
+
+The integrated macOS executable completed all 560 one-worker JC runs
+under the common 60-second wall ceiling. Missing, unavailable, failed,
+partial and timed-out counts were zero. All 336 fresh aioi runs on
+December 11, 16:31:47–16:34:00 JST, matched the preceding fitted states,
+diagnostics and traces. The 224 GeneRax runs reused exact verified
+measurements from October 13 at 17:18:28–17:19:23 JST. The separate
+Shirokane checks exercised conditional root support on large trees.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 0.2490 | 7.09 |
+| aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 0.2331 | 7.32 |
+| aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 0.5797 | 9.23 |
+
+[Shirokane root reports](validation/parallel-root-diagnostics-20261211.md)
+
 ## December 11 — Direct observed-tip projections in AArch64 LG SPR
 
 The actual macOS Release executable submitted all 560 standing jobs with

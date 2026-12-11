@@ -1,3 +1,14 @@
+## December 11 — Parallel independent root diagnostics
+
+The conditional root likelihood table now uses the established final
+verification worker limit. At the same evaluation counts, eight-core
+Shirokane root diagnostics fell from 430.54 to 199.39 seconds on X1 B
+GTR+R4 and from 417.68 to 218.10 seconds on X1 A LG+R4. All root
+reports, final likelihoods, RF and fitted parameters matched. The peak
+RSS change was less than 0.1 MiB. macOS passed 111 reference tests
+and reproduced the 560 standing scientific records.
+[Root diagnostics measurements](validation/parallel-root-diagnostics-20261211.md)
+
 ## December 11 — Direct observed-tip projections in AArch64 LG SPR
 
 Eligible unrestricted LG projections use the transition columns of single
