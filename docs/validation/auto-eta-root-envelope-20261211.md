@@ -256,3 +256,44 @@ and starting budget. The probe does not change the released search
 schedule. Commands, reports, ordered traces and original input digests
 are archived in `trip502-positive-eta-start-control-dec12-mac` in the
 December 11–12 benchmark workspace.
+
+### Restart controls on protein and simulated trees
+
+The same isolated restart was run on the simulated 253-tip
+GTR+R4 and LG+R4 panels and the 502-tip empirical LG+R4
+Triphyophyllum orthogroup. The 253-tip saved trees and fitted
+models came from the ordinary stops in jobs 135258901.0 and
+135216012.0. The empirical primary fit came from job 135257639.2.
+Each arm used eight workers, at most 12 rounds, 1,000,000
+evaluations and 150 search seconds. The warm arms used each
+saved tree. The supplied-tree control used its original topology.
+All four arms for an input shared the fitted substitution model.
+
+| Input | Start | Initial DTL rates | Initial eta | Stop | Wall s | Final eta | Joint log-likelihood | RF to primary | RF to truth |
+| --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| 253-tip GTR+R4 | Supplied | Original | 0.2 | Round limit | 61.56 | 0.01829 | −118512.87786 | 30 | 28 |
+| 253-tip GTR+R4 | Warm | Original | 0.2 | Ordinary | 33.89 | 0 | −118486.81281 | 2 | 16 |
+| 253-tip GTR+R4 | Warm | Original | 0 | Ordinary | 28.15 | 0 | −118486.81307 | 2 | 18 |
+| 253-tip GTR+R4 | Warm | Fitted | 0.2 | Ordinary | 32.84 | 0 | −118486.81281 | 2 | 16 |
+| 253-tip LG+R4 | Supplied | Original | 0.2 | Round limit | 97.62 | 0.11393 | −77919.54383 | 52 | 58 |
+| 253-tip LG+R4 | Warm | Original | 0.2 | Ordinary | 90.28 | 0 | −77829.70260 | 2 | 20 |
+| 253-tip LG+R4 | Warm | Original | 0 | Ordinary | 85.07 | 0 | −77829.70260 | 2 | 20 |
+| 253-tip LG+R4 | Warm | Fitted | 0.2 | Ordinary | 91.15 | 0 | −77829.70260 | 2 | 20 |
+| 502-tip LG+R4 | Supplied | Original | 0.2 | Wall ceiling | 151.36 | 0.05085 | −81253.61464 | 530 | — |
+| 502-tip LG+R4 | Warm | Original | 0.2 | Wall ceiling | 152.27 | 0.30669 | −80254.87086 | 18 | — |
+| 502-tip LG+R4 | Warm | Original | 0 | Wall ceiling | 152.33 | 0.24878 | −80256.54377 | 14 | — |
+| 502-tip LG+R4 | Warm | Fitted | 0.2 | Wall ceiling | 152.39 | 0.40780 | −80254.71786 | 16 | — |
+
+Both simulated primary fits had RF 18 to the generating tree.
+Warm starts improved their joint log-likelihood by about 0.125
+for DNA and 0.573 for protein. The DNA outcomes had RF 16 or 18
+to the generating tree. The protein outcomes all had RF 20.
+The empirical primary score of −80258.44648 at eta 0.34317
+improved by 1.90–3.73 units across the warm controls. All four
+empirical arms reached the same search-time ceiling and
+completed different numbers of evaluations. End-to-end
+comparisons with the existing restart are queued in Shirokane
+jobs 135308099 and 135308100.
+Commands, input checks and complete records are under
+`dtlx-restart-heldouts-dec12-mac` in the December 11–12
+benchmark workspace.

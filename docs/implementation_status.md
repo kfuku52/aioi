@@ -53,6 +53,14 @@ Apple M2 Max. The joint log-likelihood improved by 7.27003–7.75586
 relative to the primary, and both fits ended at eta zero.
 [Matched evaluation caps and ordinary stops](validation/auto-eta-root-envelope-20261211.md#restart-from-the-fitted-502-tip-gtrr4-tree)
 
+The matching 253-tip simulation controls also improved the joint
+scores of the saved fits. GTR+R4 warm starts returned RF 16–18
+to the generating tree, and LG+R4 warm starts returned RF 20.
+Both saved trees had RF 18. Warm restarts on the 502-tip
+empirical LG+R4 panel improved the primary by 1.90–3.73 joint
+log-likelihood units at the 150-second search ceiling.
+[Protein and simulated controls](validation/auto-eta-root-envelope-20261211.md#restart-controls-on-protein-and-simulated-trees)
+
 ## December 12 — Share LG+R4 SPR matrix projections on Apple silicon
 
 Eligible large unrestricted LG+R4 placement scores use the ordered
