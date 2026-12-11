@@ -70,7 +70,8 @@ unrooted RF 118 to the latent tree in all four runs.
 The exact build passed 78 native CTests on Shirokane and 111
 reference CTests on Mac. Shirokane jobs 135266958–135266960 compare
 the installed CLI on two simulated inputs and empirical Kew.
-The native standing suite is job 135266962.
+The native standing suite (135266962) matched all 560 scientific
+rows and 336 paired fitted results and ordered traces.
 
 ## Site preparation for short blocks
 

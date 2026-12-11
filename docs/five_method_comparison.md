@@ -32,8 +32,21 @@ counts were zero.
 | aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 0.2284 | 7.32 |
 | aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 0.5666 | 9.08 |
 
-The installed AArch64 binary is refreshing this suite in Shirokane
-job 135266962.
+The installed AArch64 binary also matched all 560 rows and 336 paired
+fitted results and traces in Shirokane job 135266962. All five methods
+completed 112 of 112 inputs, with zero failures, partial results,
+timeouts or missing rows. The candidate aioi executions ran on pca17
+from 15:17:38 to 15:29:53 JST. The 224 GeneRax results reused exact
+keys measured in the base arm from 15:03:11 to 15:17:11 JST.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.4145 | 11.92 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0939 | 0.4285 | 12.43 |
+| aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 0.7636 | 10.10 |
+| aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 1.0762 | 10.09 |
+| aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 4.5045 | 11.26 |
+
 [Fixed-work sequence scoring](validation/unrestricted-spr-site-workers-20261211.md)
 
 ## December 11 — AArch64 standing reruns

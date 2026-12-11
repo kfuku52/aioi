@@ -45,3 +45,24 @@ preceding executable byte for byte. The native standing suite
 fitted aioi results and ordered traces.
 
 [Standing five-method comparison](../five_method_comparison.md)
+
+## Check against the December 10 published executable
+
+Shirokane jobs 135267091 and 135267092 compared `486674fe` and
+`cfad80ce` on the X1 simulations. Each pair shared its inputs,
+options, fixed positive η and eight pinned physical cores. The
+GTR+R4 runs kept RF 128 and joint log-likelihood −6908240.667817233
+at 240,000 evaluations. The LG+R4 runs kept RF 122 and joint
+log-likelihood −4269888.597625514 at 239,999 evaluations. Fitted
+parameters, rooted tree bytes and ordered search traces matched
+within each pair.
+
+| Resource or stage | X1 B GTR+R4, published → December 11 | X1 A LG+R4, published → December 11 |
+| --- | ---: | ---: |
+| Process wall, s | 770.58 → 241.10 | 1147.68 → 309.47 |
+| Process CPU, s | 796.15 → 349.51 | 1173.57 → 648.59 |
+| Parameter diagnostics, s | 541.80 → 134.77 | 543.19 → 134.50 |
+| Peak RSS, MiB | 2730.06 → 2730.62 | 5530.75 → 5531.25 |
+
+The pairs measure the cumulative changes through `cfad80ce`.
+Both reached their evaluation ceilings during initialization.
