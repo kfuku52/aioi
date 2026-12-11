@@ -33,7 +33,8 @@ cores on Simulation B and 0.89 on Kew. These tests measure the
 sequence scoring operation within SPR.
 
 The current installed build passed 78 native CTests. Job 135267217
-measures the Kew CLI path, and job 135267807 runs the final native
-standing comparison.
+measures the Kew CLI path. Job 135267807 completed all 560 standing
+rows. The 336 paired fitted states, diagnostics and ordered search
+traces matched exactly.
 
 [Standing five-method comparison](../five_method_comparison.md)

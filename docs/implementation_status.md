@@ -40,7 +40,8 @@ installed sequence scorer visited the same 400,000 placements in
 on Kew with parallel site preparation. Process CPU time and peak
 RSS were measured in the same runs. Each score and every audited
 projection reproduced the original arithmetic bit for bit. The
-installed build passed 78 native CTests.
+installed build passed 78 native CTests and reproduced all 560
+scientific rows in the native standing comparison.
 [Measurements and numerical audit](validation/arm-protein-spr-projection-20261211.md)
 
 ## December 11 — Short SPR site blocks use several preparation workers

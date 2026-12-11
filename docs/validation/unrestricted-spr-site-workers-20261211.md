@@ -83,8 +83,15 @@ reference CTests on Mac. The installed Shirokane GTR+R4 DTL pair
 Scoring took 95.72 → 50.31 seconds. Whole wall time was
 1065.08 → 1426.06 seconds, and sequence model fitting took
 558.68 → 913.62 seconds. Other activity on the pinned
-cores was 4.13 → 5.19 equivalent cores. Jobs 135266959 and 135266960
-measure the installed CLI on Simulation B protein and empirical Kew.
+cores was 4.13 → 5.19 equivalent cores. Job 135266959 measures the
+installed CLI on Simulation B protein. The Kew LG+R4 pair in job
+135266960 completed the same one million evaluations in 1787.50 →
+1704.41 seconds and reduced SPR scoring time from 311.93 to 220.95
+seconds. Process CPU was 2339.10 → 2352.63 seconds and peak RSS was
+7064.44 → 7267.12 MiB. Competing activity rose from 0.26 to 1.03
+equivalent cores. Both Kew arms returned exactly the same tree,
+trace, fitted parameters and sequence log-likelihood −590752.6658528958.
+
 The native standing suite (135266962) matched all 560 scientific
 rows and 336 paired fitted results and ordered traces.
 

@@ -65,10 +65,22 @@ fit variant.
 
 ## December 11 — AArch64 protein SPR projections
 
-Shirokane job 135267807 is refreshing the registered standing suite
-on the installed executable, with 112 inputs per method. Separate
-10,000-tip LG+R4 comparisons matched the ordered sequence scores
-for the same 400,000 unrestricted SPR placements.
+Shirokane job 135267807 verified all 560 rows, with 112 inputs per
+method, a single worker and a common 60-second wall ceiling. Missing,
+failed, partial, unavailable and timed-out counts were zero. The 336
+fresh aioi fits ran on pca17 at 15:53:42–16:05:58 JST on December 11
+and matched the baseline fitted states, diagnostics and traces. The
+224 GeneRax measurements reused verified exact keys from the preceding
+arm at 15:39:12–15:53:15 JST.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.4199 | 11.92 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0939 | 0.4365 | 12.43 |
+| aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 0.7651 | 10.10 |
+| aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 1.0772 | 10.10 |
+| aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 4.5058 | 11.26 |
+
 [Fixed-work sequence scoring](validation/arm-protein-spr-projection-20261211.md)
 
 ## December 11 — Preparation workers for short SPR site blocks
