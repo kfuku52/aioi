@@ -139,3 +139,40 @@ standing audit verified 560 fits.
 
 [Registered 4757 data](../../benchmarks/cpu_budget_r4/kew_4757_suite.json)
 · [Standing five-method comparison](../five_method_comparison.md)
+
+
+## LG+R4 outside messages on Apple silicon
+
+The branch-profile workspace uses the existing ordered propagation
+kernel for eligible large LG+R4 fits. The kernel writes complete
+rows without clearing the old vector first. When an internal
+sibling has at least two sites per distinct pattern on average,
+its transition product is computed once per representative.
+The parent-side likelihood and scale still use the individual
+site values. The Arm reduction preserves the verified AppleClang
+operation order.
+
+Both Kew loci have 10,000 taxa, with 472 and 195 amino-acid
+positions respectively. The sequence-only ML jobs used eight
+requested threads, fitted branch lengths and reached evaluation
+ceilings during initialization. Times show reference followed by
+the combined path. The first and third rows toggle the path in
+one binary. The second row uses separate Release binaries.
+
+| Pair | Evaluations | Whole wall s | Outside preparation s | Branch sweep s | Process CPU s | Peak RSS MiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Kew 4471, candidate first | 810,000 | 156.69 → 151.42 | 20.52 → 14.11 | 103.74 → 97.18 | 719.22 → 715.51 | 5723.20 → 5689.09 |
+| Kew 4471, installed baseline first | 810,000 | 153.74 → 150.21 | 19.80 → 14.09 | 101.03 → 96.96 | 714.30 → 710.85 | 5724.78 → 5976.16 |
+| Kew 4757, held-out baseline first | 550,000 | 40.62 → 38.74 | 5.20 → 3.53 | 38.59 → 36.96 | 152.45 → 151.24 | 2858.12 → 2849.02 |
+
+Every pair matched the likelihood, model, fitted branch lengths,
+ordered trace and evaluation counts, with paired RF zero. Direct
+state and scale comparisons reproduced the original AppleClang
+arithmetic at `-O2` and `-O3`, across nine repeated-pattern sibling
+fixtures and eight 20-state propagation fixtures at each setting.
+The fixtures include zero-rate and mixed observation cases. The
+installed Release/reference build passed 111 CTests and reproduced
+all 560 standing scientific results, including the 336 fitted
+models and ordered search traces.
+
+[Standing five-method comparison](../five_method_comparison.md)

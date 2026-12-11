@@ -612,6 +612,7 @@ void native_sibling_rows(double* out,double* scales,const double* source,const d
     }
 }
 // A representative is the first occurrence of its sibling input row.
+template<bool apple_reduction=false>
 void native_lg_sibling_repeat_rows(double* out,double* scales,const double* source,const double* ss,
                                    const double* sibling,const double* bs,const double* matrix,
                                    std::span<const std::size_t> representatives,
@@ -622,8 +623,19 @@ void native_lg_sibling_repeat_rows(double* out,double* scales,const double* sour
         if(representatives[site]!=site) continue;
         const auto k=site*cats+cat,sibling_offset=(sibling_tip?site:k)*states;
         std::array<double,states> sum{};
-        for(std::size_t j=0;j<states;++j) for(std::size_t i=0;i<states;++i)
-            sum[i]+=mt[j*states+i]*sibling[sibling_offset+j];
+        if constexpr(apple_reduction) {
+#ifdef __clang__
+#pragma clang fp contract(off)
+#endif
+            // Match the ordered AppleClang LG reduction.
+            for(std::size_t j=0;j<16;++j) for(std::size_t i=0;i<states;++i)
+                sum[i]+=mt[j*states+i]*sibling[sibling_offset+j];
+            for(std::size_t j=16;j<states;++j) for(std::size_t i=0;i<states;++i)
+                sum[i]=std::fma(mt[j*states+i],sibling[sibling_offset+j],sum[i]);
+        } else {
+            for(std::size_t j=0;j<states;++j) for(std::size_t i=0;i<states;++i)
+                sum[i]+=mt[j*states+i]*sibling[sibling_offset+j];
+        }
         std::copy(sum.begin(),sum.end(),out+k*states);
     }
     // Consume projections before the first occurrence is overwritten.
@@ -2350,6 +2362,19 @@ struct SequenceLikelihood::Impl {
         for(std::size_t k=0;k<size;++k) std::copy_n(substitution.frequencies.data(),substitution.states,m.values.data()+k*substitution.states);
         m.key=key;m.token=fresh_token();
     }
+    bool use_apple_lg_outside(const Tree& tree,std::size_t sites) const {
+#if AIOI_APPLE_ARM64_CLANG21_RELEASE && defined(AIOI_ORDERED_APPLE_TRANSITION)
+        if(branch_tree!=&tree || !shared_root || fit_threads_requested!=8 || sites<128 || taxa.size()<4096 ||
+           block_patterns || MemoryBudget::current() || !eligible_cherry_model(substitution)) return false;
+        std::uint64_t fp_control;
+        __asm__("mrs %0, fpcr" : "=r"(fp_control));
+        return fp_control==0;
+#else
+        (void)tree;
+        (void)sites;
+        return false;
+#endif
+    }
     void sibling_message(const Tree& tree,NodeId child,NodeId parent_slot,NodeId child_slot) {
         const auto parent=*tree.nodes[child].parent;
         const auto sibling=tree.nodes[parent].children[tree.nodes[parent].children[0]==child?1:0];
@@ -2360,7 +2385,26 @@ struct SequenceLikelihood::Impl {
         m.values.resize(sites*cats*substitution.states);m.scales.resize(sites*cats);
         const auto sibling_row=partial_row(sibling);
         const bool sibling_tip=compact_tip(sibling);
-        if(!native_fixed_rows || (substitution.states!=4 && substitution.states!=20)) {
+        std::span<const std::size_t> apple_representatives;
+        if(!tree.nodes[sibling].leaf() && use_apple_lg_outside(tree,sites) && native_representative_tokens[sibling]) {
+            const auto& reps=native_representatives[sibling];
+            if(reps.size()==sites) {
+                std::size_t unique=0;
+                for(std::size_t site=0;site<sites;++site) unique+=reps[site]==site;
+                if(unique<=sites/2) apple_representatives=reps;
+            }
+        }
+        if(!apple_representatives.empty()) {
+            for(std::size_t cat=0;cat<cats;++cat) {
+                const auto* matrix=native_matrices[sibling].data()+cat*400;
+                if(substitution.rates[cat]==0)
+                    native_sibling_rows<20>(m.values.data(),m.scales.data(),source.values.data(),source.scales.data(),
+                        sibling_row.data(),native_scales[sibling].data(),matrix,sites,cats,cat,true,false);
+                else
+                    native_lg_sibling_repeat_rows<true>(m.values.data(),m.scales.data(),source.values.data(),source.scales.data(),
+                        sibling_row.data(),native_scales[sibling].data(),matrix,apple_representatives,cat,false);
+            }
+        } else if(!native_fixed_rows || (substitution.states!=4 && substitution.states!=20)) {
             const auto states=substitution.states;
             const bool observed_sibling=(states==20||states==61)&&tree.nodes[sibling].leaf();
             for(std::size_t site=0;site<sites;++site) {
@@ -2423,8 +2467,11 @@ struct SequenceLikelihood::Impl {
         const Key key{source.token,std::bit_cast<std::uint64_t>(tree.nodes[child].length.value_or(.1)),0,0,3};
         if(m.token&&m.key==key) {timing_count(TimingCounter::outside_reused);return;}
         const auto cats=substitution.rates.size(),sites=patterns.masks.size();
-        m.values.assign(sites*cats*substitution.states,0);m.scales.resize(sites*cats);
-        if(!native_fixed_rows || (substitution.states!=4 && substitution.states!=20)) {
+        const bool apple_propagation=use_apple_lg_outside(tree,sites);
+        if(apple_propagation) m.values.resize(sites*cats*substitution.states);
+        else m.values.assign(sites*cats*substitution.states,0);
+        m.scales.resize(sites*cats);
+        if(!apple_propagation && (!native_fixed_rows || (substitution.states!=4 && substitution.states!=20))) {
         if(substitution.states==20) {
             for(std::size_t site=0;site<sites;++site) for(std::size_t cat=0;cat<cats;++cat) {
                 const auto k=site*cats+cat,offset=k*20;

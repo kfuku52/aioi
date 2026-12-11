@@ -1,3 +1,14 @@
+## December 12 — Reuse LG+R4 outside projections on Apple silicon
+
+Eligible branch profiles reuse internal sibling products at
+repeated patterns. In a paired 10,000-tip Kew 4471 run at 810,000
+initialization evaluations, the installed build took
+153.74 → 150.21 seconds. The shorter Kew 4757 paired control
+at 550,000 evaluations took 40.62 → 38.74 seconds. Likelihood,
+model, tree, RF and trace matched. The build passed 111 CTests
+and verified 560 standing fits.
+[Measurements and numerical checks](validation/apple-branch-site-slices-20261212.md#lgr4-outside-messages-on-apple-silicon)
+
 ## December 12 — Fit two initial LG+R4 trials on Apple silicon
 
 Two independent four-category workspaces evaluate the initial
