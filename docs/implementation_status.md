@@ -1,3 +1,14 @@
+## December 11 — Reuse recipient means in independent root joins
+
+Large batches of independent joins can reuse the reference recipient mean
+of an immutable operand. The new numeric arrays are limited to 16 MiB.
+On fixed-work Shirokane comparisons, parallel root diagnostics fell from
+218.31 to 144.67 seconds on X1 B GTR+R4 and from 196.87 to 153.66 on X1 A
+LG+R4. All root weights, result trees, likelihoods, RF and traces matched.
+The integrated macOS build passed all 111 CTests and reproduced 560
+verified standing runs.
+[Paired root joins](validation/parallel-root-diagnostics-20261211.md#reuse-recipient-means-inside-the-independent-join-batch)
+
 ## December 11 — Parallel independent root diagnostics
 
 The conditional root likelihood table now uses the established final

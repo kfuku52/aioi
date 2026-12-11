@@ -35,3 +35,29 @@ The local Release/reference build passed 111 CTests and all 560 standing
 rows. Jobs 135269499, 135269502 and 135269503 compare the current build
 on Shirokane AArch64 and x86-64.
 [Standing five-method comparison](../five_method_comparison.md)
+
+## Reuse recipient means inside the independent join batch
+
+The reference backend can reuse the recipient mean of an immutable join
+operand when another join in the same batch uses it. Admission requires
+positive transfer, at least 32 joins and at least 1,024 species-tree
+nodes. The new numeric arrays are capped at 16 MiB. Explicit-memory runs
+retain the existing allocation policy. Every mean uses the reference
+backend's original calculation, with the same ordered source terms and
+dense solver.
+
+The separate Shirokane comparisons use the parallel root table in both
+arms. They use the same X1 inputs and evaluation ceilings as above.
+The fitted state, likelihood, tree, RF, search trace and all root weights
+match. The complete root report has the same digest as in the preceding
+comparison for each input. The original experimental cache and the
+installed memory cap admit the same batch sizes on these inputs.
+
+| Job | Input | Root diagnostics s | Total wall s | Process CPU s | Peak RSS MiB | RF to truth |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 135268539 | X1 B GTR+R4 | 218.31 → 144.67 | 472.59 → 392.52 | 736.92 → 660.35 | 2730.56 → 2730.62 | 128 |
+| 135268540 | X1 A LG+R4 | 196.87 → 153.66 | 536.39 → 492.28 | 1042.12 → 997.88 | 5531.25 → 5531.31 | 122 |
+
+Competing activity on the pinned cores was 2.29 → 1.95 equivalents in
+GTR+R4 and 0.93 → 1.73 in LG+R4. The LG pair ran candidate-first. Native
+jobs 135269578–135269580 evaluate the bounded product and standing panel.

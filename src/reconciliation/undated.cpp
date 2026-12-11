@@ -2013,6 +2013,18 @@ std::vector<Inside> UndatedDtl::join_batched(const std::vector<std::pair<const I
                                            std::span<const std::size_t> segment_ends) const {
     const auto& p=*impl_;std::vector<Inside> results(operands.size());std::vector<std::vector<double>> sources;
     sources.reserve(operands.size());
+    constexpr std::size_t max_recipient_cache_bytes=16*1024*1024;
+    const bool reuse_means=p.parameters.transfer>0 && operands.size()>=32 && p.n>=1024 &&
+        !MemoryBudget::current() &&
+        operands.size()<=max_recipient_cache_bytes/(2*sizeof(double))/p.n;
+    // Operands are immutable for the lifetime of this batch.
+    std::unordered_map<const Inside*,std::vector<double>> means;
+    if(reuse_means) means.reserve(2*operands.size());
+    const auto cached_means=[&](const Inside* observation) -> const std::vector<double>& {
+        const auto [entry,added]=means.try_emplace(observation);
+        if(added) p.recipient_means(observation->values,entry->second);
+        return entry->second;
+    };
     for(std::size_t k=0;k<operands.size();++k) {
         const auto& [up,vp]=operands[k];const auto& u=*up;const auto& v=*vp;auto& result=results[k];
         result.counts.resize(u.counts.size());double label_scale=0;
@@ -2025,8 +2037,12 @@ std::vector<Inside> UndatedDtl::join_batched(const std::vector<std::pair<const I
         result.log_scale=u.log_scale+v.log_scale+label_scale;
         // Owned by this independent reference backend. Reuse its recipient
         // scratch; no optimized numerical state or term ordering is shared.
-        auto& um=p.join_means_left;auto& vm=p.join_means_right;
-        p.recipient_means(u.values,um);p.recipient_means(v.values,vm);
+        if(!reuse_means) {
+            p.recipient_means(u.values,p.join_means_left);
+            p.recipient_means(v.values,p.join_means_right);
+        }
+        const auto& um=reuse_means?cached_means(up):p.join_means_left;
+        const auto& vm=reuse_means?cached_means(vp):p.join_means_right;
         std::vector<double> source(p.n,0);
         for(std::size_t i=0;i<p.n;++i) {
             const double wu=um[i],wv=vm[i];
