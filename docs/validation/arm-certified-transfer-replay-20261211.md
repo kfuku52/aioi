@@ -12,7 +12,7 @@ range and takes the same tree path in the same order. It accepts a result only
 when its error bound fits inside one binary64 rounding interval for every
 output and the independent residual check passes. Uncertain values use the
 ordinary binary128 replay. The eligible path requires nearest rounding with
-gradual underflow, at least 1,023 species-tree nodes and no explicit memory
+gradual underflow, at least 31 species-tree nodes and no explicit memory
 plan. The two-word values reuse dead storage from the ordinary solve. Final
 independent dense verification continues to run.
 
@@ -89,3 +89,35 @@ different stopping points.
 Other processes used about 2.79 and 2.60 equivalent pinned cores,
 respectively. The earlier 300-second postsearch safeguard killed the
 reference while its diagnostics were still running (135263586).
+
+## Certified replay on smaller species trees
+
+The fast solver also covers 31–1,022 species-tree nodes. Its rounding
+interval, independent residual check and binary128 replay are unchanged.
+Two eight-core AArch64 LG+R4/DTLX comparisons used the same
+Triphyophyllum species tree, fixed eta 0.35 and 1,200 evaluations,
+with two runs per arm in opposite orders. All fitted parameters,
+sequence and reconciliation scores, diagnostics, branch-labelled trees
+and traces matched.
+
+| Job | Empirical orthogroup | Gene tips | Tree solve s | Whole elapsed s | Process CPU s | Peak RSS MiB |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| 135270958.2 | OG0000042 | 502 | 4.36 → 0.70 | 47.35 → 44.45 | 86.14 → 84.10 | 1331.56 → 1331.56 |
+| 135270959.10 | OG0000057 | 431 | 5.93 → 0.95 | 40.97 → 35.86 | 68.16 → 62.86 | 1361.12 → 1361.12 |
+
+Means are over both observations per arm. Peak RSS is the arm
+maximum. Each candidate run certified all 151,618 or 212,563
+structured solves in its respective pair. The 2,048-tip simulation
+audit 135270957 compared every accepted solve with the binary128
+replay. All 69,742 certified results matched bit for bit out of
+69,775 attempts. In the 500-tip GTR+R4 negative control both builds
+already qualified on 1,000 species and produced the same certified
+solve counts. Its elapsed times differed by roughly one second.
+
+The installed GNU AArch64 build 135271950 passed all 78 native CTests
+and a separate binary128 audit of the strengthened 16-, 24- and
+512-species balanced and ladder tests. The integrated macOS build
+passed 111 CTests and verified the 560 exact standing execution
+keys. Native job 135271346 refreshes the standing comparison and
+jobs 135271342 and 135271344 check the full search on simulated
+GTR+R4 and LG+R4 inputs.

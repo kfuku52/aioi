@@ -511,7 +511,7 @@ void TreeTransferSolve::solve_inplace(std::vector<double>& result,double toleran
         const auto* v=std::getenv("AIOI_TEST_ARM_DD_SOLVE");
         return v?std::string_view(v):std::string_view();
     }();
-    if(size_>=1023 && result.size()==size_ && tolerance>0 && std::isfinite(tolerance) &&
+    if(size_>=31 && result.size()==size_ && tolerance>0 && std::isfinite(tolerance) &&
        trial!="off" && !MemoryBudget::current() && normal_arm_fp_environment() &&
        arm_round_certified(result,tolerance,trial=="audit")) return;
 #endif

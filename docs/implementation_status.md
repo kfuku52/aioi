@@ -1,3 +1,16 @@
+## December 11 — Certified AArch64 solves on smaller species trees
+
+The binary64-pair replay now admits species trees with at least
+31 nodes, with its existing rounding and residual checks. In
+matched 1,200-evaluation LG+R4 runs for the 502- and 431-tip
+Triphyophyllum families, whole elapsed fell by 6.1% and 12.5%.
+All fitted results, rooted trees, diagnostics and traces matched.
+The certified replay passed a bitwise binary128 audit on the
+2,048-tip simulation and the native boundary tests. GNU AArch64
+passed 78 CTests and macOS passed 111 CTests and verified all
+560 standing execution keys.
+[Matched timings and numerical controls](validation/arm-certified-transfer-replay-20261211.md#certified-replay-on-smaller-species-trees)
+
 ## December 11 — Ordered root profiles on smaller species trees
 
 Eligible constant-undated DTLX searches with 31–62 species-tree

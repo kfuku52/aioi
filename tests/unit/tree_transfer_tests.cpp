@@ -32,8 +32,8 @@ void compare(const std::vector<double>& a,const std::vector<double>& b,double to
 }
 void certified_positive_rounding() {
     aioi::TimingSession timing(true);
-    for(bool ladder:{false,true}) {
-        const auto tree=aioi::parse_newick(species(0,512,ladder)+";",true);
+    for(unsigned tips:{16u,24u,512u}) for(bool ladder:{false,true}) {
+        const auto tree=aioi::parse_newick(species(0,tips,ladder)+";",true);
         const auto n=tree.nodes.size();
         std::vector<std::size_t> sizes(n,1),depths(n);
         const auto order=aioi::postorder(tree);

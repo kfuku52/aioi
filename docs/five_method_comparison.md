@@ -1,3 +1,18 @@
+## December 11 — Certified AArch64 solves on smaller species trees
+
+The integrated macOS binary verified all 560 exact execution keys
+and inventories under the registered one-worker JC protocol and
+common 60-second wall ceiling. Each of GeneRax DL, GeneRax DTL,
+aioi DL, aioi DTL and aioi DTLX reused 112 successful measurements,
+with zero missing, unavailable, failed, partial or timed-out rows.
+The matched aioi states, diagnostics and ordered traces were measured
+on December 11 at 17:42:50–17:44:58 JST. GeneRax measurements were
+from October 13 at 17:18:28–17:19:23 JST. The exact-key method
+measurements appear in the following table. The separate Shirokane
+tests exercised the newly admitted AArch64 solves.
+
+[AArch64 empirical and simulation controls](validation/arm-certified-transfer-replay-20261211.md#certified-replay-on-smaller-species-trees)
+
 ## December 11 — Ordered root profiles on smaller species trees
 
 The integrated macOS build completed all 560 registered one-worker
