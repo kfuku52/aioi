@@ -106,3 +106,38 @@ verified exact keys. All 560 standing rows match the scientific
 outputs of the preceding SPR build. The independent audit verified
 1,120 RF calculations.
 [Common comparison](../five_method_comparison.md)
+
+## Eight GTR+R4 trials with recycled AArch64 partial rows
+
+Eligible GNU 13 AArch64 initial GTR+R4 fits can run eight independent
+stencil evaluations. A private synchronous CPU-4State-Double replica
+reuses partial slots after their last consumer on the fixed tree.
+The model and branch layout stay fixed within each pruning pass.
+Scale indices and the score and optimizer order retain their existing
+arithmetic. The path requires at least 8,192 tips, at least eight
+requested workers, at most 15,360,000 tip-pattern pairs, and the
+default memory and floating-point policy.
+
+The installed Shirokane pairs each used eight pinned pca20 cores and
+fixed branches. Each arm returned a verified endpoint at 350
+evaluations. Simulation B has 768 nucleotide columns and used DTL.
+Kew locus 4471 has 1,416 nucleotide columns and 1,414 patterns and
+used sequence-only ML. Both reproduced the fitted coefficients,
+likelihood, tree and trace. Simulation B retained RF 120 to truth and
+Kew had zero paired RF. Active fit workers increased from four to eight.
+
+| Job | Input | Sequence fit s | Whole wall s | CPU s | GNU peak RSS MiB | Other busy core equivalents |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| 135282866 | Simulation B | 94.18 → 64.58 | 142.55 → 112.90 | 206.61 → 199.12 | 7968.44 → 9422.12 | 3.45 → 3.47 |
+| 135282867 | Kew locus 4471 | 90.96 → 66.98 | 94.49 → 70.62 | 281.77 → 288.89 | 14576.31 → 16877.19 | 0.55 → 0.18 |
+
+In independent eight-trial controls, enabling only the recycled
+partial slots matched every fitted result. Peak RSS dropped from
+15980.56 to 9242.38 MiB on Simulation B (135282321) and from
+28913.19 to 16877.19 MiB on Kew (135282322). Whole wall fell
+from 70.32 to 63.69 and 76.83 to 71.01 seconds, respectively.
+
+The installed Linux build passed 78 CTests (135282865). The macOS
+build passed 111 CTests and verified 560 standing results, including
+336 exact fitted states, diagnostics and ordered traces.
+[Standing comparison](../five_method_comparison.md)

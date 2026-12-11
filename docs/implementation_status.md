@@ -1,3 +1,15 @@
+## December 11 — Eight AArch64 GTR+R4 fit trials with recycled slots
+
+Eligible GTR+R4 initial fits reuse partial slots in private
+CPU-4State-Double replicas and can execute eight stencil evaluations
+concurrently. In 10,000-tip fixed-branch comparisons at 350
+evaluations, Simulation B took 142.55 → 112.90 seconds and Kew
+locus 4471 took 94.49 → 70.62 seconds. The fitted results and RF
+matched. Peak RSS rose from 7968.44 to 9422.12 MiB and from
+14576.31 to 16877.19 MiB. AArch64 passed 78 CTests. macOS passed
+111 CTests and verified 560 standing fits.
+[AArch64 model-fit comparisons](validation/large-freerate-trial-pairs-20261211.md#eight-gtrr4-trials-with-recycled-aarch64-partial-rows)
+
 ## December 11 — Reuse fixed-tree joins of identical species observations
 
 Eligible large constant undated X1 fixed-tree evaluations can reuse

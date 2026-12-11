@@ -4214,7 +4214,20 @@ unsigned SequenceLikelihood::FixedModelFit::default_trial_width(bool initial_fit
         if(model_.base=="GTR" || (model_.base=="LG" && kernel.shared_root)) return 2;
     }
     if(initial_fit && use_parallel_serial_classes()) return 4;
-    return use_parallel_serial_trials() ? std::min(4u,kernel.fit_threads_requested) : 0u;
+    if(!use_parallel_serial_trials()) return 0;
+#if AIOI_ARM_NATIVE_BRANCH_SLICES
+    constexpr std::size_t max_dna_fit_cells=10'000*1536;
+    if(initial_fit && !MemoryBudget::current() && kernel.substitution.states==4 &&
+       kernel.synchronous_scalar_dna && kernel.taxa.size()>=8192 &&
+       kernel.fit_threads_requested>=maximum_fit_trials &&
+       kernel.patterns.masks.size()<=max_dna_fit_cells/kernel.taxa.size()) {
+        std::uint64_t control=0;
+        __asm__ volatile("mrs %0, fpcr" : "=r"(control));
+        constexpr std::uint64_t special=(3ULL<<22)|(1ULL<<24)|(0x1fULL<<8)|(1ULL<<15)|3ULL;
+        if(!(control&special)) return std::min(maximum_fit_trials,kernel.fit_threads_requested);
+    }
+#endif
+    return std::min(4u,kernel.fit_threads_requested);
 }
 
 bool SequenceLikelihood::FixedModelFit::use_parallel_serial_classes() const {
@@ -4259,13 +4272,24 @@ std::size_t SequenceLikelihood::FixedModelFit::trial_width(unsigned requested) {
     if(trial_lanes_) return std::min<std::size_t>(width,trial_lanes_->replicas.size()+1);
     try {
         auto group=std::make_unique<TrialLanes>(width);
+        std::shared_ptr<const FixedRootPartials> trial_partials;
+#if AIOI_ARM_NATIVE_BRANCH_SLICES
+        if(width==maximum_fit_trials && serial_trials && kernel.substitution.states==4 &&
+           kernel.synchronous_scalar_dna && !MemoryBudget::current() &&
+           tree_.nodes.size()==2*kernel.taxa.size()-1) {
+            // Each replica evaluates only this immutable tree. Partial slots
+            // can retire on schedule while the scales keep their stable IDs.
+            trial_partials=make_fixed_root_partials(tree_);
+        }
+#endif
         for(auto& replica:group->replicas) {
             if(beagle_bands_) {
                 replica.bands=std::make_unique<BeagleBands>(owner_,tree_,beagle_matrix_fit_,
                     beagle_bands_->matrix_plan,beagle_bands_->lg_row_pad,beagle_bands_.get());
             } else {
                 replica.sequence.reset(new SequenceLikelihood(std::make_unique<Impl>(
-                    kernel.pattern_storage,kernel.substitution,kernel.incremental,kernel.share_requested,0)));
+                    kernel.pattern_storage,kernel.substitution,kernel.incremental,
+                    kernel.share_requested,0,trial_partials,bool(trial_partials))));
                 auto& state=*replica.sequence->impl_;
                 state.model_fit_workers=kernel.model_fit_workers;
                 state.model_fit_supports_eight=kernel.model_fit_supports_eight;
