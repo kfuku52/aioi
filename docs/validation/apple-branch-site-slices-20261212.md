@@ -8,7 +8,7 @@ for a site interval calculates an earlier representative locally
 when it is outside that interval. Two-tip rows keep the existing
 observed-state shortcut. The implementation uses the ordinary
 floating-point controls, eight requested threads, at least 4,096
-tips and 128 patterns, and 5–32 changed postorder rows. It requires
+tips and 128 patterns. The original implementation admitted 5–32 changed postorder rows. It requires
 the shared native root workspace and default memory policy.
 
 Simulation B has 10,000 gene copies and 256 amino-acid columns.
@@ -108,3 +108,34 @@ sequence log-likelihood −690,863.0679301488 and RF 0 to the
 starting tree. The fitted model, branch lengths, diagnostics and
 trace matched. Both reached the evaluation ceiling in
 initialization. [Registered TL17 inputs](../../benchmarks/cpu_budget_r4/kew_4691_suite.json)
+
+## Deeper LG+R4 branch frontiers
+
+The Apple branch workers now cover up to 96 changed rows when
+those rows fit the bounded observation workspace. The preflight
+counts the observations the pending rows can hold before dispatch.
+Both Kew 4.0 alignments have 10,000 taxa and use sequence-only
+LG+R4 with eight requested threads. Loci 4471 and 4757 have 472
+and 195 amino-acid columns and maximum starting depths of 81
+and 98. Both use the same registered tree and alignment within
+each pair. All rows compare the original 32-row limit to the
+wider frontier.
+
+| Pair | Evaluations | Whole wall s | Branch sweep s | Process CPU s | Peak RSS MiB | RF to start |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Kew 4471, prototype wide first | 810,000 | 296.68 → 166.51 | 234.72 → 104.67 | 726.21 → 780.92 | 4503.19 → 4515.06 | 0 |
+| Kew 4471, installed narrow first | 810,000 | 302.22 → 162.60 | 240.12 → 101.93 | 730.27 → 776.41 | 4507.62 → 4495.95 | 0 |
+| Kew 4757, held-out prototype narrow first | 550,000 | 113.57 → 39.44 | 111.75 → 37.72 | 117.15 → 151.16 | 2849.14 → 2841.62 | 0 |
+
+Each pair matched fitted parameters, likelihoods, branch-length
+trees, diagnostics, RF and ordered search traces. Kew 4471
+returned sequence log-likelihood −580,829.4408670099 and Kew
+4757 returned −216,833.54474543265. Every run reached its
+initialization evaluation ceiling with zero topology candidates.
+A 4,096-tip deep-tree LG control
+reproduced every scored branch update and exercised the parallel
+path. The Release/reference build passed 111 CTests and the
+standing audit verified 560 fits.
+
+[Registered 4757 data](../../benchmarks/cpu_budget_r4/kew_4757_suite.json)
+· [Standing five-method comparison](../five_method_comparison.md)

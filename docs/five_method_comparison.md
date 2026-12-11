@@ -1,3 +1,26 @@
+## December 12 — Extend Apple LG+R4 branch workers to deeper paths
+
+All 560 one-worker JC runs succeeded under the common 60-second wall
+ceiling. The 336 aioi timings were measured from 03:29:06 to 03:31:18
+JST on December 12. The 224 GeneRax timings come from October 13 at
+17:18:28–17:19:23 JST and use verified exact keys and inventories.
+The independent audit verified all 560 inventories and peak RSS
+records, 1,120 RF values and 336 schema, budget and search-trace
+contracts. Fitted states and ordered search traces matched the
+preceding build. Missing, unavailable, failed, partial and timed-out
+counts were zero. The ceiling permits different elapsed times and
+numbers of evaluations.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 0.2492 | 7.20 |
+| aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 0.2323 | 7.34 |
+| aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 0.5760 | 9.29 |
+
+[Large LG+R4 deeper-branch measurements](validation/apple-branch-site-slices-20261212.md#deeper-lgr4-branch-frontiers)
+
 ## December 12 — Parallelize deep GTR+R4 branch updates on Apple silicon
 
 All 560 one-worker JC runs succeeded under the common 60-second wall

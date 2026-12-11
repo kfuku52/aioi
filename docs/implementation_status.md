@@ -1,3 +1,14 @@
+## December 12 — Extend Apple LG+R4 branch workers to deeper paths
+
+Eligible LG+R4 branch updates cover up to 96 changed rows, subject
+to the existing observation workspace limit. The installed
+10,000-tip Kew 4471 run took 302.22 → 162.60 seconds at 810,000
+initialization evaluations. The 195-column Kew 4757 control took
+113.57 → 39.44 seconds at 550,000 evaluations. Likelihoods,
+models, trees, RF and traces matched by pair. The build passed 111
+CTests and verified 560 standing fits.
+[Measurements and numerical checks](validation/apple-branch-site-slices-20261212.md#deeper-lgr4-branch-frontiers)
+
 ## December 12 — Parallelize deep GTR+R4 branch updates on Apple silicon
 
 Eligible native DNA branch scoring splits changed postorder rows

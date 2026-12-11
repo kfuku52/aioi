@@ -1956,7 +1956,8 @@ struct SequenceLikelihood::Impl {
            !block_patterns && !MemoryBudget::current() && substitution.free_rate &&
            cats==4 && sites>=128 && taxa.size()>=4096 && order.size()>=5) {
             const bool dna=substitution.states==4;
-            const bool lg=order.size()<=maximum_branch_rows && eligible_cherry_model(substitution) && !cherry_storage();
+            const bool lg=eligible_cherry_model(substitution) && !cherry_storage() &&
+                (order.size()<=maximum_branch_rows || (order.size()<=96 && long_branch_rows_fit(tree,order)));
             if(dna || lg) {
                 std::uint64_t fp_control;
                 __asm__("mrs %0, fpcr" : "=r"(fp_control));
