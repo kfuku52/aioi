@@ -1,3 +1,20 @@
+## December 11 — Certify AArch64 recipient means on smaller species trees
+
+Paired and single-operand certificates now cover species trees
+of 63–8,191 nodes using the existing exact fallback. At
+250,000 evaluations on Shirokane, 253-tip GTR+R4/DTLX was
+13.9–15.5% faster in two opposite-order pairs. LG+R4/DTLX
+was 6.3–10.2% faster in opposite orders. Both models kept
+their fitted likelihoods, branch-labelled trees, RF and
+ordered traces. A separate 253-tip GTR+R4/DTLX pair reached
+its ordinary stop at 4,003,831 evaluations in 1104.23 →
+864.73 seconds, with identical likelihood, RF 18 and trace.
+Peak RSS changed from 459.88 to 457.62 MiB. The AArch64
+build passed 78 native CTests and the small-tree binary128
+shadow audit. The Mac build passed 111 CTests. Each
+executable verified all 560 standing fits.
+[Matched timings and numerical audit](validation/arm-paired-recipients-20261211.md#species-trees-with-32-or-more-tips)
+
 ## December 11 — Fill eligible eight-core LG model fits
 
 The AArch64 two-band fitter can use four concurrent gradient
@@ -162,6 +179,10 @@ when the substitution parameters and branch lengths are fixed. The same
 on the two 10,000-tip Simulation B inputs. Shirokane wall time fell from
 554.74 to 45.78 seconds for GTR+R4 and from 1498.09 to 292.82 seconds for
 LG+R4 under competing load. Peak RSS rose by 426 and 976 MiB, respectively.
+The 4,096-tip, fixed-branch NNI comparison reached the same ordinary stop
+and identical fitted state after 2,325,393 evaluations in both arms.
+Whole wall was 13456.16 → 1560.17 seconds on the same eight cores
+in different run windows, with peak RSS 330.00 → 396.88 MiB.
 The installed executable passed 78 native tests and 560 standing rows,
 and the macOS build passed 111 reference tests and 560 standing rows.
 [Fixed-work comparisons and scope](validation/fixed-freerate-topology-batches-20261211.md)

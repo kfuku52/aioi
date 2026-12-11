@@ -181,7 +181,7 @@ PairedRecipientStatistics PairedRecipients::means(const std::vector<double>& u,c
     }();
     PairedRecipientStatistics candidate;
     std::vector<double> audit_u,audit_v;
-    if(n>=1023 && n<=8191 && mode!="off" && !MemoryBudget::current() && normal_fp()) {
+    if(n>=63 && n<=8191 && mode!="off" && !MemoryBudget::current() && normal_fp()) {
         timing_count(TimingCounter::arm_recipient_pair_checks);
         if(certified_means<2>({&u,&v},{&um,&vm},candidate)) {
             timing_count(TimingCounter::arm_recipient_pair_certified);

@@ -1,3 +1,30 @@
+## December 11 — Certify AArch64 recipient means on smaller species trees
+
+Native job 135278704 verified all 560 registered one-worker JC
+fits under the common 60-second wall ceiling. The 336 fresh aioi
+fits on pca10 from 20:32:35 to 20:42:02 JST on December 11
+matched their preceding fitted states, diagnostics and ordered
+traces. The 224 GeneRax records reused exact keys measured on the
+same allocation at 20:20:52–20:32:08 JST. Missing, unavailable,
+failed, partial and timed-out counts were zero. The shared wall
+ceiling allows different consumed CPU and evaluation totals.
+
+The actual integrated Mac executable also verified 560 exact
+keys and inventories and 336 paired fitted output and traces.
+Its 336 aioi measurements came from December 11 at
+19:32:57–19:35:09 JST and its 224 GeneRax measurements from
+October 13 at 17:18:28–17:19:23 JST. All 560 were exact-key reuses.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.6611 | 11.92 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0939 | 0.5326 | 12.44 |
+| aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 0.7667 | 10.28 |
+| aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 0.8622 | 10.27 |
+| aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 2.9195 | 11.38 |
+
+[Smaller species-tree measurements](validation/arm-paired-recipients-20261211.md#species-trees-with-32-or-more-tips)
+
 ## December 11 — Fill eligible eight-core LG model fits
 
 Native job 135277382 verified all 560 registered one-worker JC

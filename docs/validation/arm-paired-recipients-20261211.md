@@ -7,7 +7,7 @@ subtrees and checks the result against conservative bounds for the
 original binary128 computation. The bounds cover both the exception
 cutoff and the final rounding interval. Any inconclusive lane repeats
 the original calculation for the pair. The path uses the existing
-scratch arrays and applies to 1,023–8,191 species-tree nodes under the
+scratch arrays and applies to 63–8,191 species-tree nodes under the
 default floating-point environment and outside explicit RAM plans.
 
 ## Shirokane fixed-work comparison
@@ -56,5 +56,70 @@ The installed native build passed 78 CTests and a focused dual-replay
 oracle test. The Mac build passed 111 CTests and the focused paired
 recipient sanitizer test. Signed benchmark receipts preserve the
 inputs, executables, CPU placement and per-run output inventories.
+
+## Species trees with 32 or more tips
+
+The same certificates can cover the smaller species trees that
+already use the disjoint-subtree fallback for small recipient
+sums. Both the paired and the single-operand paths now start
+at 63 species-tree nodes. The certificate keeps the original
+cutoff, checks the final rounding interval and repeats the
+original binary128 path when a result is inconclusive.
+
+The GTR+R4 and LG+R4 DTLX simulations each ran in opposite
+arm orders on two Shirokane nodes.
+Both builds in every pair used identical pinned eight-core
+allocations and stopped after 250,000 evaluations. Fitted
+parameters, scores, trees with branch lengths, ordered traces
+and paired RF zero matched. The archived outputs passed an
+independent inventory and scientific-state check.
+
+| Job | Model and arm order | Whole wall s | Process CPU s | Recipient aggregation s | GNU peak RSS MiB | RF to truth |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| 135278158 | GTR+R4, baseline first | 156.74 → 132.49 | 113.80 → 102.09 | 30.47 → 9.21 | 277.19 → 277.75 | 32 |
+| 135278587 | GTR+R4, candidate first | 82.56 → 71.12 | 115.25 → 104.26 | 16.61 → 5.12 | 277.19 → 277.88 | 32 |
+| 135278588 | LG+R4, baseline first | 280.62 → 262.85 | 238.02 → 228.96 | 24.02 → 7.62 | 433.12 → 433.12 | 44 |
+| 135278159 | LG+R4, candidate first | 685.46 → 615.91 | 240.10 → 230.85 | 58.27 → 18.05 | 433.00 → 432.94 | 44 |
+
+Other activity in table order was 3.88 → 3.88, 1.02 → 1.80,
+3.54 → 3.43 and 6.15 → 6.05 core equivalents. Joint objectives
+were −118,533.82252246197 and −77,913.20646055616. The
+installed GTR and LG candidates certified 269,963 of 279,751
+and 213,402 of 221,728 paired projections, and 1,721 of
+1,744 and 1,798 of 1,838 single projections.
+
+In job 135278160, a separate 32,768-evaluation GTR+R4 audit
+recomputed all 12,576 certified pairs and 1,757 certified
+single projections in binary128. Both mean vectors and the
+exception counts matched in every audit. The integrated
+AArch64 build (135278578) passed all 78 native tests.
+
+### GTR+R4 ordinary stop
+
+Shirokane job 135278161 ran the 253-copy GTR+R4 simulation
+to its usual stopping criterion on eight pinned cores on pca22.
+The candidate ran first. Both arms stopped after 67 rounds and
+4,003,831 evaluations and returned joint log likelihood
+−118,486.93821305798, RF 18, identical trees with branch
+lengths and byte-identical search traces.
+
+| Metric | Baseline | Certificate from 63 nodes |
+| --- | ---: | ---: |
+| Whole wall s | 1104.23 | 864.73 |
+| Process CPU s | 2526.20 | 1921.34 |
+| Accumulated recipient aggregation s | 752.39 | 179.07 |
+| GNU peak RSS MiB | 459.88 | 457.62 |
+| Other busy core equivalents | 0.33 | 0.30 |
+
+An independent audit checked both archives and verified the
+scores, fitted rates, substitution matrix and diagnostics.
+The rate-cache peak accounting field fell by 3,946 bytes.
+
+The same native executable verified all 560 standing
+five-method fits and 336 exact paired aioi results and
+ordered traces in job 135278704. An earlier attempt (135278586)
+stopped during setup when it loaded an x86 Python wheel on
+AArch64. The reported comparison uses the AArch64 wheels and
+includes the five methods over the complete registered cohort.
 
 [Standing five-method comparison](../five_method_comparison.md)

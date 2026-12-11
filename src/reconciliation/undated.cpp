@@ -752,7 +752,7 @@ struct UndatedDtl::Impl {
         }();
         std::vector<double> audit;
         detail::PairedRecipientStatistics audit_statistics;
-        if(n>=1023 && n<=8191 && single_mode!="off" && reference_ready &&
+        if(n>=63 && n<=8191 && single_mode!="off" && reference_ready &&
            optimized_recipients==OptimizedRecipients::positive_exceptions && !MemoryBudget::current()) {
             if(!paired_recipients)
                 paired_recipients=std::make_unique<detail::PairedRecipients>(context->forks,context->recipient_count,species.root);
