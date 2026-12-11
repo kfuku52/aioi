@@ -149,6 +149,8 @@ void check_midpoint_scores(bool protein) {
             expect(parallel.workers_used()==4,"Interruption was not exercised inside a parallel placement batch");
         }
         std::size_t tested=0;
+        std::vector<aioi::SprMove> selected;
+        std::vector<double> selected_scores;
         do {
             const auto move=moves.move();
             const auto remaining=tested++<50?std::size_t{1}:std::numeric_limits<std::size_t>::max();
@@ -157,9 +159,26 @@ void check_midpoint_scores(bool protein) {
             const auto threaded=parallel.score(move.pruned,move.target,remaining);
             expect(threaded.has_value(),"Parallel midpoint batch did not recover from cancellation");
             exact(*threaded,*value);
+            if(!radius && tested%3==0) {
+                selected.push_back(move);
+                selected_scores.push_back(*value);
+            }
             const auto full=reference.evaluate(moves.tree());
             expect(*value==full||std::abs(*value-full)<1e-8,"SPR midpoint likelihood differs from whole-tree pruning");
         } while(moves.next());
+        if(!radius) {
+            {
+                aioi::detail::CpuBudget expired(.5,ticking);
+                expect(!parallel.score_selected(selected),"Interrupted selected midpoint batch returned partial scores");
+            }
+            const auto actual=parallel.score_selected(selected);
+            expect(actual && actual->size()==selected_scores.size(),"Selected midpoint scores are missing");
+            for(std::size_t i=0;i<selected.size();++i) exact((*actual)[i],selected_scores[i]);
+            const auto ordinary=parallel.score(first.pruned,first.target);
+            const auto expected=batch.score(first.pruned,first.target);
+            expect(ordinary && expected,"Ordinary midpoint scoring did not resume after a selected batch");
+            exact(*ordinary,*expected);
+        }
     }
 }
 void check_medium_workers(bool aa) {

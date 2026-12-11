@@ -3,6 +3,7 @@
 #include "aioi/detail/empirical_aa.hpp"
 #include "aioi/error.hpp"
 #include "aioi/memory.hpp"
+#include "aioi/search.hpp"
 #include <bit>
 #include <cfenv>
 #include "aioi/timing.hpp"
@@ -563,6 +564,7 @@ struct SprSequenceLikelihood::Impl {
     unsigned workers_used=1;
     virtual ~Impl()=default;
     virtual std::optional<double> score(NodeId cut,NodeId target,std::size_t remaining)=0;
+    virtual std::optional<std::vector<double>> score_selected(std::span<const SprMove>)=0;
 };
 
 template<unsigned States>
@@ -859,6 +861,36 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         return cut;
     }
 
+    Cut prepare_selected_cut(std::span<const SprMove> moves) const {
+        auto cut=prepare_cut(moves.front().pruned);
+        const auto parent=*tree.nodes[cut.node].parent;
+        const auto grandparent=*tree.nodes[parent].parent;
+        const auto& children=tree.nodes[parent].children;
+        const auto sibling=children[children[0]==cut.node?1:0];
+        std::vector<bool> needed(tree.nodes.size());
+        for(const auto move:moves) {
+            auto node=move.target;
+            while(node!=tree.root && !needed[node]) {
+                needed[node]=true;
+                node=*tree.nodes[node].parent;
+                if(node==parent) node=grandparent;
+            }
+        }
+        std::vector<NodeId> pending{tree.root};
+        while(!pending.empty()) {
+            const auto node=pending.back();pending.pop_back();
+            const auto& kids=tree.nodes[node].children;
+            const std::array<NodeId,2> c{kids[0]==parent?sibling:kids[0],kids[1]==parent?sibling:kids[1]};
+            for(unsigned side=0;side<2;++side) {
+                const auto child=c[side];
+                if(!needed[child]) continue;
+                cut.neighborhood.push_back({child,c[1-side],outside_offset[node],outside_offset[child]});
+                if(!tree.nodes[child].leaf()) pending.push_back(child);
+            }
+        }
+        return cut;
+    }
+
     bool place(Cut& cut,std::size_t begin,std::size_t width,Scratch& scratch,
                std::atomic_bool& cancelled,bool owns_clock) {
         auto& [outside,changed_full,changed_half,toward_parent,toward_midpoint,pending]=scratch;
@@ -965,11 +997,11 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             score+=sum;
         };
         bool complete=true;
-        if(radius) {
-            std::copy_n(source_outside.data()+outside_offset[cut.anchor],width,outside.data());
+        if(radius || !cut.neighborhood.empty()) {
+            if(radius) std::copy_n(source_outside.data()+outside_offset[cut.anchor],width,outside.data());
             for(std::size_t i=0;i<cut.neighborhood.size();++i) {
                 const auto& step=cut.neighborhood[i];
-                score_edge(step.node,step.other,step.parent_row,step.node_row,cut.scores[i]);
+                score_edge(step.node,step.other,step.parent_row,step.node_row,cut.scores[radius?i:step.node]);
             }
             complete=!stopped();
         } else {
@@ -992,7 +1024,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         return complete;
     }
 
-    bool fill(NodeId first,std::size_t remaining) {
+    bool fill(NodeId first,std::size_t remaining,std::span<const SprMove> selected={}) {
         TimingScope timing(TimingPhase::spr_midpoint_scoring);
         identity_projection=default_matrix_policy && !MemoryBudget::current() && default_projection_policy();
 #if AIOI_ARM_PROTEIN_SPR
@@ -1011,11 +1043,21 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         const std::size_t local_capacity=large_local?2048:256;
         const auto capacity=std::min(radius?local_capacity:cuts_per_batch,
             std::max<std::size_t>(1,remaining/targets_per_cut));
-        cuts.reserve(capacity);
-        for(auto i=position[first];i<order.size()&&cuts.size()<capacity;++i) {
-            const auto id=order[i];
-            if(id!=tree.root&&tree.nodes[id].parent!=tree.root)
-                cuts.push_back(prepare_cut(id));
+        if(selected.empty()) {
+            cuts.reserve(capacity);
+            for(auto i=position[first];i<order.size()&&cuts.size()<capacity;++i) {
+                const auto id=order[i];
+                if(id!=tree.root&&tree.nodes[id].parent!=tree.root)
+                    cuts.push_back(prepare_cut(id));
+            }
+        } else {
+            while(!selected.empty()) {
+                const auto cut=selected.front().pruned;
+                const auto end=std::find_if(selected.begin(),selected.end(),[cut](SprMove move){return move.pruned!=cut;});
+                const auto count=static_cast<std::size_t>(end-selected.begin());
+                cuts.push_back(prepare_selected_cut(selected.first(count)));
+                selected=selected.subspan(count);
+            }
         }
         if(large_local) {
             // Only named attachment edges use the original half-edge
@@ -1101,6 +1143,26 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         }
         return true;
     }
+    std::optional<std::vector<double>> score_selected(std::span<const SprMove> selected) override {
+        if(selected.empty()) return std::vector<double>{};
+        try {
+            if(!fill(selected.front().pruned,0,selected)) {cuts.clear();return std::nullopt;}
+        } catch(...) {
+            cuts.clear();
+            workers.clear();
+            throw;
+        }
+        std::vector<double> scores;
+        scores.reserve(selected.size());
+        std::size_t cut=0;
+        for(const auto move:selected) {
+            if(cuts[cut].node!=move.pruned) ++cut;
+            scores.push_back(cuts[cut].scores[move.target]);
+        }
+        cuts.clear();
+        return scores;
+    }
+
     double score_at(const Cut& cut,NodeId target) const {
         if(!radius) return cut.scores[target];
         const auto at=std::find_if(cut.neighborhood.begin(),cut.neighborhood.end(),
@@ -1149,4 +1211,7 @@ bool SprSequenceLikelihood::supports_large_local(std::size_t states) noexcept {
 }
 unsigned SprSequenceLikelihood::workers_used() const noexcept {return impl_->workers_used;}
 std::optional<double> SprSequenceLikelihood::score(NodeId cut,NodeId target,std::size_t remaining) {return impl_->score(cut,target,remaining);}
+std::optional<std::vector<double>> SprSequenceLikelihood::score_selected(std::span<const SprMove> moves) {
+    return impl_->score_selected(moves);
+}
 }

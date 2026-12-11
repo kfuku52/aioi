@@ -1591,9 +1591,21 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                    dtl && (dtl->extinction().size()<63 || medium_positive_spr || positive_local))
                     parallel=detail::SprDtlScores::make(candidates,*dtl,available-sequence_lanes,options.inside_cache,model.eta);
             }
-            if(batch_sequence || parallel)
-                batch.emplace(current,seq.compressed_patterns(),seq.current_substitution(),radius,
-                              parallel?sequence_lanes:options.spr_scoring_workers,parallel?&parallel->activity():nullptr);
+            const auto make_batch=[&] {
+                if(batch_sequence || parallel)
+                    batch.emplace(current,seq.compressed_patterns(),seq.current_substitution(),radius,
+                                  parallel?sequence_lanes:options.spr_scoring_workers,parallel?&parallel->activity():nullptr);
+            };
+            // A pass without component rankings only uses the joint score.
+            // Preserve the ordinary midpoint calculation for every possible
+            // placement and charge proven zeros in the same order.
+            const UndatedDtl* lossless=nullptr;
+            if(!keep_ranked && !radius && batch_sequence && !parallel && !filter && !learn &&
+               !options.mad_rooting && !model.local_msc && !model.profile_root_eta && std::isfinite(original_score)) {
+                if(const auto* dtl=dynamic_cast<const UndatedDtl*>(model.reconciliation);
+                   dtl && dtl->can_screen_lossless_spr(current,model.eta)) lossless=dtl;
+            }
+            if(!lossless) make_batch();
             std::optional<detail::SprNeighborhoodStream> large;
             if(!filter && nni_scoring_eligible && taxa>=4096 && model.eta==0 && !options.mad_rooting &&
                options.inside_cache.bytes==InsideCacheLimits{}.bytes && options.inside_cache.entries==InsideCacheLimits{}.entries &&
@@ -1602,9 +1614,42 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 if(dtl && dtl->extinction().size()>=511 && detail::SprDtlNeighborhood::supports(*dtl))
                     large.emplace(current,*dtl,candidates,options.spr_scoring_workers);
             }
+            if(lossless && large) {lossless=nullptr;make_batch();}
+            std::optional<SprCandidates> probe;
+            if(lossless) probe.emplace(candidates);
+            std::vector<SprMove> possible;
+            std::vector<double> sparse_scores;
+            std::size_t sparse_left=0,next_possible=0;
+            auto prepare_sparse=[&] {
+                constexpr std::size_t capacity=262'144, check_interval=1024, max_cuts=32;
+                const auto limit=std::min(capacity,options.max_evaluations-result.evaluations);
+                possible.clear();next_possible=0;
+                std::size_t cuts=0;
+                while(sparse_left<limit && probe->next()) {
+                    if(stop_cpu()) return false;
+                    ++sparse_left;
+                    if(!lossless->zero_lossless_spr(probe->view())) {
+                        const auto move=probe->move();
+                        if(possible.empty() || possible.back().pruned!=move.pruned) ++cuts;
+                        possible.push_back(move);
+                    }
+                    if(sparse_left%check_interval==0 && possible.size()>=sparse_left/32) {
+                        lossless=nullptr;probe.reset();batch.reset();make_batch();
+                        return true;
+                    }
+                    if(cuts==max_cuts) break;
+                }
+                if(possible.empty()) return true;
+                if(!batch) make_batch();
+                auto scores=batch->score_selected(possible);
+                result.spr_scoring_workers_used=std::max(result.spr_scoring_workers_used,batch->workers_used());
+                if(!scores) {stop_cpu();return false;}
+                sparse_scores=std::move(*scores);
+                return true;
+            };
             auto grafts=prepare_dtl_grafts((batch || budgeted_dtl_spr) &&
                 (size || radius==2 || radius==4) && !filter,radius,has_placements);
-            const auto progress_order=size && taxa>=4096 && (batch || large)
+            const auto progress_order=size && taxa>=4096 && (batch_sequence || large)
                 ? ProgressOrder::batched_spr : ProgressOrder::unspecified;
             ProgressWork work(size?"candidate":"prune_entry",
                 track_work?std::optional{size.value_or(candidates.prune_scan_size())}:std::nullopt,progress_order);
@@ -1619,7 +1664,31 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                     continue;
                 }
                 JointScore score;++result.topology_candidates;
-                const auto view=candidates.view();if(!evaluate_spr(view,move,score,batch,grafts.get(),parallel.get(),large?&*large:nullptr)) return false;
+                const auto view=candidates.view();
+                if(lossless && !sparse_left) {
+                    if(next_possible!=possible.size())
+                        throw Error(ExitCode::numerical,"Unrestricted SPR feasibility cursor lost a placement");
+                    if(!prepare_sparse()) return false;
+                    if(lossless && !sparse_left && result.evaluations<options.max_evaluations)
+                        throw Error(ExitCode::numerical,"Unrestricted SPR feasibility cursor ended early");
+                }
+                if(lossless && sparse_left) {
+                    --sparse_left;
+                    if(next_possible<possible.size() && possible[next_possible].pruned==move.pruned &&
+                       possible[next_possible].target==move.target) {
+                        if(!evaluate_placement(view,score,&sparse_scores[next_possible++])) return false;
+                    } else {
+                        if(stop_cpu()) return false;
+                        // No component score is published for a structurally
+                        // impossible placement in this fixed-parameter pass.
+                        score.objective=-std::numeric_limits<double>::infinity();
+                        ++result.evaluations;
+                        timing_count(TimingCounter::dtl_lossless_spr_checks);
+                        timing_count(TimingCounter::dtl_lossless_spr_zero);
+                        timing_count(TimingCounter::spr_zero_skipped_sequence);
+                        progress_poll();
+                    }
+                } else if(!evaluate_spr(view,move,score,batch,grafts.get(),parallel.get(),large?&*large:nullptr)) return false;
                 if(learn) {
                     auto& seen=nearby_scores[move.pruned][direction(move)];
                     if(score.objective>seen) seen=score.objective;

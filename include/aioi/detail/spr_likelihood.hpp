@@ -3,6 +3,8 @@
 #include <limits>
 #include <atomic>
 
+namespace aioi {struct SprMove;}
+
 namespace aioi::detail {
 // Indexed by the internal child and the index of its exchanged grandchild.
 // Requires a fixed binary tree and a four-category reversible substitution.
@@ -48,6 +50,9 @@ public:
     // Empty if the search clock expires while preparing a block of placements.
     std::optional<double> score(NodeId cut,NodeId target,
         std::size_t remaining=std::numeric_limits<std::size_t>::max());
+    // Score an ordered list of legal unrestricted placements. Every site
+    // and edge uses the same arithmetic as the ordinary broad scorer.
+    std::optional<std::vector<double>> score_selected(std::span<const SprMove> moves);
 private:
     struct Impl;
     template<unsigned States> struct Workspace;

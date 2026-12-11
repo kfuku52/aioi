@@ -2756,6 +2756,12 @@ ReconciliationScore UndatedDtl::evaluate(const Tree& tree,double eta) const {
     MemoryBudget::poll();
     return evaluate_optimized(tree,eta,nullptr);
 }
+bool UndatedDtl::can_screen_lossless_spr(const Tree& tree,double eta) const noexcept {
+    return eta==0. && impl_->lossless_spr && tree.nodes.size()>=8191 && !MemoryBudget::current();
+}
+bool UndatedDtl::zero_lossless_spr(const CandidateTreeView& view) const {
+    return impl_->incompatible_without_loss(view.tree(),view.owner_,view.revision_,view.changed_);
+}
 ReconciliationScore UndatedDtl::evaluate(const CandidateTreeView& view,double eta) const {
     if(impl_->candidate_means && (!(eta>0) || MemoryBudget::current())) impl_->candidate_means.reset();
     const Impl::CandidateMeansUnwind candidate_means_scope{*impl_};
@@ -2763,8 +2769,7 @@ ReconciliationScore UndatedDtl::evaluate(const CandidateTreeView& view,double et
     impl_->discard_leaf_observations_if_limited();
     MemoryBudget::poll();
     const auto& tree=view.tree();
-    if(eta==0. && impl_->lossless_spr && tree.nodes.size()>=8191 &&
-       !view.spr_edits_.empty() && !MemoryBudget::current()) {
+    if(can_screen_lossless_spr(tree,eta) && !view.spr_edits_.empty()) {
         auto& p=*impl_;
         TimingScope screen(TimingPhase::reconciliation_evaluate);
         timing_count(TimingCounter::dtl_lossless_spr_checks);

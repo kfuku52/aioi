@@ -1,3 +1,23 @@
+## December 12 — Score possible placements in the no-loss joint SPR pass
+
+All 560 one-worker JC runs succeeded under the common 60-second wall
+ceiling. The 336 fresh aioi runs from 01:24:15 to 01:26:24 JST on
+December 12 matched the fitted models, diagnostics and ordered search
+traces. The 224 GeneRax timings reuse exact execution keys and
+verified output inventories from October 13 at 17:18:28–17:19:23 JST.
+Missing, unavailable, failed, partial and timed-out counts were zero.
+The ceiling permits different elapsed times and evaluation counts.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 0.2396 | 7.15 |
+| aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 0.2246 | 7.40 |
+| aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 0.5605 | 9.20 |
+
+[Large-tree fixed-work and clock comparisons](validation/zero-transfer-spr-20261207.md#score-possible-placements-when-the-spr-pass-uses-only-the-joint-objective)
+
 ## December 12 — Retain mapped tip states in the no-loss SPR screen
 
 All 560 one-worker JC runs succeeded under the 60-second wall ceiling.

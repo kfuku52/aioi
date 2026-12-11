@@ -10,6 +10,7 @@ namespace aioi {
 namespace detail {class DtlGraftLikelihood;class SprDtlScores;class SprDtlNeighborhood;}
 class CandidateTreeView;
 class RootCandidates;
+struct SearchModel;struct SearchOptions;struct SearchResult;
 struct DtlParameters { double duplication=.1, transfer=.1, loss=.1; };
 enum class RecipientAggregation {explicit_sum,positive_subtrees};
 enum class ReferenceSolve {scalar,batched};
@@ -150,6 +151,9 @@ private:
     friend class detail::SprDtlScores;
     friend class detail::SprDtlNeighborhood;
     friend class ParameterEstimator;
+    friend SearchResult search_joint(Tree,SearchModel&,SearchOptions);
+    bool can_screen_lossless_spr(const Tree&,double) const noexcept;
+    bool zero_lossless_spr(const CandidateTreeView&) const;
     double positive_diagnostic_likelihood(const Tree&,double eta) const;
     std::unique_ptr<UndatedDtl> clone_for_parallel_spr() const;
     friend class RootInsideReuse;

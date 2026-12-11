@@ -157,3 +157,52 @@ diagnostics, trees and traces were identical. Each pair evaluated
 | --- | ---: | ---: | ---: | ---: |
 | GTR+R4 | 1.048 → 0.808 | 14.95 → 15.11 | 2993.83 → 2969.39 | 24 |
 | LG+R4 | 1.067 → 0.823 | 34.20 → 34.26 | 5063.98 → 5063.91 | 44 |
+
+## Score possible placements when the SPR pass uses only the joint objective
+
+An unrestricted pass without component rankings can omit the sequence
+calculation for placements whose reconciliation probability is exactly
+zero. A second cursor checks bounded windows in proposal order. The
+ordinary midpoint kernel scores the remaining placements using the
+union of their ancestor paths. It preserves the original site
+summation and verifies promising joint scores through the ordinary
+placement path. Dense windows return to the full batch calculation.
+Every visited placement consumes one evaluation, including a certified
+zero. The screen retains its complete-detection, zero-transfer,
+zero-loss and zero-eta eligibility.
+
+The fixed-model and fixed-branch pairs reused the signed 10,000-copy
+Simulation B endpoints. The GTR+R4 ML pair fit branch lengths and
+FreeRate coefficients before the unrestricted scan. Its initial DTL
+rates were taken from the same zero-loss boundary. The two ML runs
+made 29,209 branch updates and tested 931,282 topology candidates.
+The matched-work results reproduced the fitted model, likelihoods,
+tree with branch lengths, diagnostics and ordered trace in each pair.
+
+| Host and model | Evaluation cap | Sequence scores omitted | Wall s | SPR midpoint s | Peak RSS MiB |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| macOS GTR+R4, fixed | 1,200,000 | 1,178,875 | 14.20 → 5.87 | 10.14 → 1.29 | 3053.42 → 3068.31 |
+| macOS LG+R4, fixed | 1,200,000 | 1,178,875 | 33.30 → 14.03 | 24.43 → 4.49 | 5069.64 → 5066.91 |
+| macOS GTR+R4, ML | 1,800,000 | 910,495 | 59.89 → 53.03 | 7.89 → 0.97 | 2430.42 → 2442.78 |
+| Shirokane LG+R4, fixed | 1,200,000 | 1,178,875 | 76.57 → 40.47 | 47.48 → 10.87 | 4578.94 → 4582.44 |
+
+The Shirokane LG+R4 pair ran on eight pinned Neoverse-N1 cores
+(135288729). Both arms retained RF 44 to the simulated truth and
+returned partial outputs at the evaluation cap. Process CPU was
+279.68 → 71.68 seconds, with 1.50 → 1.14 equivalent pinned cores
+occupied by other work. The candidate ran first.
+
+Separate macOS controls returned the same likelihood in both arms at
+each ceiling. At a seven-second search wall ceiling GTR+R4 processed
+659,739 → 1,200,000 evaluations. At 15 seconds LG+R4 processed
+339,871 → 1,200,000. At a 12-second search CPU ceiling GTR+R4 processed
+179,933 → 1,200,000. Each candidate reached the common evaluation
+cap. Verification ran after search in all three comparisons.
+
+The selected midpoint audit matched all score bits at 2,716 sampled
+placements per alphabet. A separate 470,000-placement fixture moved
+from sparse to dense within the same scan and reproduced the fitted
+state and ordered trace. Regression tests cover cancelled selected
+scoring and subsequent ordinary scoring. The native GNU build
+135288726 passed all 78 CTests. macOS passed all 111 CTests and
+verified [560 standing fits](../five_method_comparison.md).
