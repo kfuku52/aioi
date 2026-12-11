@@ -63,6 +63,23 @@ counts. These standing timings and the matched 10,000-copy X1 verification
 tests reflect different workloads.
 [Shirokane verification measurements](validation/zero-transfer-dense-verification-20261211.md)
 
+Shirokane AArch64 job 135280249 also returned 112/112 successes per
+method with the same one-worker JC protocol. The 336 fresh aioi runs
+spanned 21:57:11–22:21:26 JST on December 11. The 224 reused GeneRax
+fits were measured on the same node at 21:21:18–21:55:55 JST before
+the candidate arm. Objective values, eta, trees and RF matched the
+baseline across all 560 rows. All 336 fitted diagnostics and traces
+matched. Missing, unavailable, failed, partial and timed-out counts
+were zero.
+
+| Method | Version | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: |
+| GeneRax DL | 2.1.3 | 1.8704 | 11.92 |
+| GeneRax DTL | 2.1.3 | 1.7806 | 12.44 |
+| aioi DL | 0.1.56-dev | 2.0536 | 10.21 |
+| aioi DTL | 0.1.56-dev | 2.3002 | 10.27 |
+| aioi DTLX | 0.1.56-dev | 7.8368 | 11.38 |
+
 ## December 11 — Ordered AArch64 branch likelihood and derivative trials
 
 The actual integrated Mac executable verified all 560 successful
@@ -76,6 +93,22 @@ counts were zero. The five methods each retain 112 successful
 measurements with the values in the following comparison.
 
 [AArch64 branch trial measurements](validation/arm-dna-branch-slices-20261211.md#ordered-likelihood-and-derivative-trials-on-aarch64)
+
+Shirokane AArch64 job 135280129 returned 112/112 successes per method
+with the same one-worker JC protocol. The 336 fresh aioi runs spanned
+21:51:16–22:17:23 JST on December 11. The 224 reused GeneRax fits
+were measured on the same node at 21:18:21–21:49:58 JST before the
+candidate arm. All 560 scientific records and 336 fitted diagnostics
+and traces matched. Missing, unavailable, failed, partial and timed-out
+counts were zero.
+
+| Method | Version | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: |
+| GeneRax DL | 2.1.3 | 1.6798 | 11.92 |
+| GeneRax DTL | 2.1.3 | 1.7502 | 12.44 |
+| aioi DL | 0.1.56-dev | 2.2355 | 10.21 |
+| aioi DTL | 0.1.56-dev | 2.5299 | 10.28 |
+| aioi DTLX | 0.1.56-dev | 8.4356 | 11.38 |
 
 ## December 11 — Retain more clades within AArch64 NNI workers
 

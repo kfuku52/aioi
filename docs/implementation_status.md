@@ -29,8 +29,8 @@ eligible AArch64 factorization updates whose products are positive zero.
 At 120 evaluations on 10,000-copy X1 simulations, GTR+R4 verification
 fell from 23.26 to 4.59 seconds and LG+R4 from 26.65 to 7.55 seconds.
 Likelihoods, tree, RF and trace matched, with peak RSS within 1 MiB.
-GNU AArch64 passed 78 CTests. macOS passed 111 CTests and verified
-all 560 standing runs.
+GNU AArch64 passed 78 CTests. Linux AArch64 and macOS each verified
+560 standing runs. macOS passed 111 CTests.
 [Matched verification runs and conditions](validation/zero-transfer-dense-verification-20261211.md)
 
 ## December 11 — Ordered AArch64 branch likelihood and derivative trials
@@ -43,7 +43,7 @@ and 55.01 → 52.88 for LG+R4. Both retained the fitted model,
 tree, likelihood and trace. The trial phases became shorter
 across the controls and whole elapsed varied with run order.
 Peak RSS stayed within 1 MiB. AArch64 passed 78 CTests and
-macOS passed 111 CTests and verified all 560 standing fits.
+macOS passed 111 CTests. Each platform verified 560 standing fits.
 [Kew and Simulation B branch controls](validation/arm-dna-branch-slices-20261211.md#ordered-likelihood-and-derivative-trials-on-aarch64)
 
 ## December 11 — Retain more clades within AArch64 NNI workers
