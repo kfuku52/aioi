@@ -1,3 +1,17 @@
+## December 11 — Parallel protein branch updates on AArch64
+
+On eight Shirokane cores, the installed GCC 13 AArch64 build
+fit the first 120,000 LG+R4 evaluations in 203.31 → 54.62 seconds
+on the empirical 10,000-tip Kew alignment and 106.26 → 54.20
+seconds on the 10,000-copy Simulation B alignment. Both pairs
+preserved likelihoods, fitted state, tree and trace. Simulation B
+kept unrooted RF 120 to its generating tree. The Kew pair used
+about 3496 MiB peak RSS and Simulation B about 2070 MiB. The
+older narrow prototype also preserved X1 A DTLX likelihood and RF
+at 239,999 evaluations. The installed build passed 78 native
+CTests and Mac passed 111 reference CTests.
+[Measurements and scope](validation/arm-protein-branch-slices-20261211.md)
+
 ## December 11 — Wall-time estimates for batched unrestricted SPR
 
 The progress log measures large batched SPR scans over intervals

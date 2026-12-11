@@ -1,0 +1,60 @@
+# Parallel protein branch updates on Linux AArch64
+
+When a fitted branch changes, Aioi rebuilds the affected inside
+rows from the bottom of the tree toward the root. Eligible GCC 13
+Linux AArch64 Release builds split each non-cherry row across
+contiguous site intervals using the existing ordered pruning
+kernel and persistent branch workers. A worker computes a repeated
+pattern locally when its representative is in another interval.
+Two-tip rows keep the original one-hot shortcut. The wider
+frontier is accepted only when the existing bounded observation
+workspace can hold the needed rows. The tested path uses at most
+eight workers and excludes explicit memory plans.
+
+## Measurements on Shirokane
+
+Kew 4.0 locus 4471 is a real 10,000-tip alignment with 472 amino-acid
+columns. Simulation X1 A has 10,000 gene copies and 768 amino-acid
+columns. The Kew runs used sequence-only LG+R4. X1 A used LG+R4
+DTLX, fixed positive η and ML fitting of the sequence model and
+branch lengths. Each pair shared physical cores, inputs, seed and
+evaluation ceiling. The fitted parameters, score components, tree
+bytes and ordered search traces matched. The true Kew topology is
+unknown. All arms in each Kew comparison had RF 0 between their
+final trees.
+
+| Job | Input and comparison | Evaluations | Wall s | Native row preparation s | Peak RSS MiB |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 135263434 | Kew, inline serial → narrow sliced prototype | 120,000 | 203.98 → 146.57 | 179.86 → 122.54 | 3495.44 → 3496.00 |
+| 135265260 | Kew, narrow → wide prototype, eight assigned cores | 120,000 | 147.13 → 52.80 | 122.92 → 28.57 | 3496.00 → 3496.22 |
+| 135265261 | Kew, narrow → wide prototype, 16 assigned cores | 120,000 | 146.33 → 51.42 | 122.27 → 27.45 | 3496.00 → 3496.19 |
+| 135263433 | X1 A, inline serial → narrow sliced prototype | 239,999 | 786.51 → 453.27 | 396.57 → 61.18 | 5530.91 → 5531.38 |
+| 135266064 | Kew, serial → installed kernel, first pair | 120,000 | 203.31 → 54.62 | 179.54 → 30.74 | 3495.50 → 3496.19 |
+| 135266066 | Simulation B protein, serial row prep → installed kernel | 120,000 | 106.26 → 54.20 | 71.23 → 19.03 | 2069.25 → 2069.69 |
+
+The prototype remained limited to eight branch workers on the
+16-core allocation. The minimum of two rows by itself showed
+no repeatable speedup on Kew. Reusing the existing ordered
+pruning kernel reproduced the narrow prototype on Kew and on X1 A
+(135265262 and 135265097). The X1 A comparisons retained joint
+log-likelihood −4269888.597625514 and unrooted RF 122 to the
+latent gene tree. All runs stopped at the stated evaluation
+ceilings during initialization.
+
+The installed eight-core trials retained Kew sequence log-likelihood
+−588317.1123596103 and Simulation B joint log-likelihood
+−1345416.1931307493. Simulation B kept RF 120 to its generating
+tree. The Kew first pair used 203.03 → 186.40 process CPU seconds.
+Simulation B used 128.25 → 129.03 process CPU seconds. The final
+Kew repeats, the integrated X1 A fit (135266065), and the native
+standing comparison (135266067) are in progress.
+
+An initial integration build left the fast path disabled because
+Shirokane adds an include directory to the compiler flags. The
+build now accepts include paths while retaining the tested standard
+Release floating-point options. The original measurements are
+kept as control records. The corrected installed build passed
+78 native CTests and the targeted tree-transfer replay. Mac had
+111 reference CTests and completed the standing comparison.
+
+[Standing five-method comparison](../five_method_comparison.md)

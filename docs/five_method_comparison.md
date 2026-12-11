@@ -1,3 +1,27 @@
+## December 11 — Parallel protein branch updates on AArch64
+
+Mac measured 336 fresh candidate aioi fits from 14:12:41 to
+14:14:54 JST. The 224 GeneRax fits reused verified exact keys
+measured October 13, 17:18:28–17:19:23 JST. The registered suite
+used one worker, JC, a 60-second wall ceiling and a 500,000-evaluation
+aioi ceiling. All 560 scientific rows and 336 fitted aioi states
+and ordered traces matched. Failed, partial, timed-out and missing
+counts were zero. The later correction for Shirokane include
+flags produced a byte-identical Mac executable.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 0.2491 | 7.06 |
+| aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 0.2332 | 7.30 |
+| aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 0.5779 | 9.10 |
+
+Shirokane job 135266067 is refreshing the same suite on the installed
+AArch64 Release build. Separate fixed-work measurements exercised
+the new LG+R4 path on the empirical Kew and simulated alignments.
+[Large protein measurements](validation/arm-protein-branch-slices-20261211.md)
+
 ## December 11 — Batched unrestricted SPR progress estimates
 
 Mac ran 336 fresh candidate aioi fits from 14:03:55 to 14:06:12 JST.

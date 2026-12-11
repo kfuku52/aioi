@@ -72,6 +72,17 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_CXX_COMPILER_ID STREQUAL "GNU" A
     set_property(SOURCE src/sequence/likelihood.cpp APPEND PROPERTY COMPILE_DEFINITIONS
         "$<$<CONFIG:Release>:AIOI_LG_BRANCH_PROFILE_RELEASE=1>")
 endif()
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(aarch64|arm64)$" AND
+   CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND CMAKE_CXX_COMPILER_VERSION MATCHES "^13\\." AND
+   CMAKE_CXX_FLAGS_RELEASE STREQUAL "-O3 -DNDEBUG" AND NOT AIOI_ENABLE_SANITIZERS)
+    # Include-path options supplied by the cluster do not change FP contraction.
+    separate_arguments(aioi_arm_release_flags NATIVE_COMMAND "${CMAKE_CXX_FLAGS}")
+    list(FILTER aioi_arm_release_flags EXCLUDE REGEX "^-I.+$")
+    if(NOT aioi_arm_release_flags)
+        set_property(SOURCE src/sequence/likelihood.cpp APPEND PROPERTY COMPILE_DEFINITIONS
+            "$<$<CONFIG:Release>:AIOI_ARM_ORDERED_RELEASE=1>")
+    endif()
+endif()
 # AppleClang's scalar 20-state spectral dot product contracts a different
 # suffix under -O1, UBSan, or a custom FP mode. Match its two verified
 # configurations when interchanging the state loops in likelihood.cpp.

@@ -29,6 +29,7 @@
 #include <sstream>
 #include <span>
 #include <stdexcept>
+#include <string_view>
 #include <thread>
 #include <condition_variable>
 #include <mutex>
@@ -61,6 +62,11 @@
 #define AIOI_X86_DNA_BRANCH_ROWS_AVX 1
 #else
 #define AIOI_X86_DNA_BRANCH_ROWS_AVX 0
+#endif
+
+#if defined(__linux__) && defined(__aarch64__) && defined(__GNUC__) && !defined(__clang__) && __GNUC__ == 13 && \
+    defined(AIOI_ARM_ORDERED_RELEASE) && defined(NDEBUG) && defined(__OPTIMIZE__) && !defined(__FAST_MATH__)
+#define AIOI_ARM_NATIVE_LG_SLICES 1
 #endif
 
 namespace aioi {
@@ -1929,14 +1935,25 @@ struct SequenceLikelihood::Impl {
         // ordered pruning as a shared-root branch sweep, with a smaller team.
         const bool medium_profile=profile_edge && !candidate_order && frontier && share_requested &&
             !shared_root && !beagle_subtree_scales && taxa.size()>=400 && sites>=256;
-        const unsigned workers=native_fixed_rows && parallel_frontier && (shared_root || medium_profile) &&
+        bool arm_lg_slices=false;
+#if AIOI_ARM_NATIVE_LG_SLICES
+        static const std::string_view arm_mode=[] {
+            const auto* value=std::getenv("AIOI_TEST_ARM_LG_NATIVE_SLICES");
+            return value?std::string_view(value):std::string_view{};
+        }();
+        arm_lg_slices=arm_mode!="off" && model_fit_workers>1 && frontier && !candidate_order &&
+            shared_root && !block_patterns && !MemoryBudget::current() && substitution.states==20 &&
+            substitution.free_rate && cats==4 && sites>=128 && taxa.size()>=4096 && order.size()>=5 &&
+            (order.size()<=maximum_branch_rows || (order.size()<=96 && long_branch_rows_fit(tree,order)));
+#endif
+        const unsigned workers=(native_fixed_rows || arm_lg_slices) && parallel_frontier && (shared_root || medium_profile) &&
             substitution.free_rate && cats==4 && (substitution.states==4||substitution.states==20) &&
             sites>=128 && !MemoryBudget::current() && order.size()>=5 &&
-            (order.size()<=maximum_branch_rows || dna_long ||
+            (order.size()<=maximum_branch_rows || dna_long || arm_lg_slices ||
              (substitution.states==20 && !profile_edge && !block_patterns && bounded_observations && model_fit_workers>1 &&
               taxa.size()>=4096 && sites<=512 && eligible_cherry_model(substitution) &&
               long_branch_rows_fit(tree,order))) ?
-            std::min({model_fit_workers,static_cast<unsigned>(sites/64),
+            std::min({model_fit_workers,static_cast<unsigned>(sites/(arm_lg_slices?24:64)),
                 parallel_candidate||medium_profile?BranchRescoreWorkers::primary_workers:8u}) : 1;
         bool parallel=workers>1;
         std::span<std::size_t> overflow_representatives;
@@ -1961,7 +1978,7 @@ struct SequenceLikelihood::Impl {
         if(auto* cherries=cherry_storage())
             prepare_native_rows<true>(tree,order,cats,sites,project,protein_projection,workers,parallel,pinned,dna_tip_masks,ancestor,cherries);
         else
-            prepare_native_rows<false>(tree,order,cats,sites,project,protein_projection,workers,parallel,pinned,dna_tip_masks,ancestor,nullptr,overflow_representatives);
+            prepare_native_rows<false>(tree,order,cats,sites,project,protein_projection,workers,parallel,pinned,dna_tip_masks,ancestor,nullptr,overflow_representatives,arm_lg_slices);
         if(branch_matches(tree)) {
             native_branch_ready=true;
             if(defer) {
@@ -1977,7 +1994,7 @@ struct SequenceLikelihood::Impl {
     void prepare_native_rows(const Tree& tree,std::span<const NodeId> order,std::size_t cats,std::size_t sites,
                              bool project,[[maybe_unused]] bool protein_projection,unsigned workers,bool parallel,
                              std::uint64_t pinned,bool dna_tip_masks,std::optional<NodeId> ancestor,CherryStorage* cherries,
-                             std::span<std::size_t> overflow_representatives={}) {
+                             std::span<std::size_t> overflow_representatives={},[[maybe_unused]] bool preserve_observed_cherries=false) {
         if constexpr (packed) {
             cherries->cherry_pending.clear();
             cherries->cherry_pins=0;
@@ -2169,7 +2186,10 @@ struct SequenceLikelihood::Impl {
                     continue;
                 }
             }
-            if(parallel && node.children.size()==2) {
+            // Keep observed cherries on the original one-hot shortcut. Work
+            // on a non-cherry row is independent across contiguous site slices.
+            if(parallel && node.children.size()==2 &&
+               (!preserve_observed_cherries || !(tree.nodes[node.children[0]].leaf() && tree.nodes[node.children[1]].leaf()))) {
                 append_branch_row(2,false,{});
                 native_keys[id]=node_tokens[id];
                 continue;
