@@ -16,6 +16,8 @@ public:
     std::size_t working_memory_bytes() const;
 private:
     using Pair=std::array<long double,2>;
+    bool certified_means(const std::vector<double>&,const std::vector<double>&,std::vector<double>&,
+                         std::vector<double>&,PairedRecipientStatistics&) const;
     const std::vector<RecipientFork>& forks_;
     const std::vector<std::size_t>& counts_;
     NodeId root_;

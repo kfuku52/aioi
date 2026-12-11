@@ -1,3 +1,17 @@
+## December 11 — Certified paired recipient means on AArch64
+
+GCC 13 Linux AArch64 now certifies eligible DTLX paired recipient
+means against the binary128 result. On eight pinned Shirokane
+cores, the fitted 10,000-copy GTR+R4 run took 413.06 → 276.68
+seconds at the same 240,000-evaluation ceiling. The fitted state,
+tree and RF 128 matched, and peak RSS remained about 2730 MiB.
+The fixed-parameter GTR+R4 and LG+R4 runs took 147.66 → 120.76
+and 160.83 → 132.15 seconds at 1,200 evaluations, with identical
+outputs. Two dual-replay audits checked more than 109,000 paired
+outputs against the original kernel. The native build passed 78
+CTests and Mac passed 111 CTests and a focused sanitizer test.
+[Measurements and numerical checks](validation/arm-paired-recipients-20261211.md)
+
 ## December 11 — Certified transposed residuals on AArch64
 
 Eligible DTL transposed solves verify their binary128 solution with

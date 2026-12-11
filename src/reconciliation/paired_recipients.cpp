@@ -1,6 +1,22 @@
 #include "aioi/detail/paired_recipients.hpp"
 #include "aioi/error.hpp"
 #include "aioi/timing.hpp"
+#include "aioi/memory.hpp"
+#include <bit>
+#include <cfloat>
+#include <cmath>
+#include <cstdint>
+#include <cstdlib>
+#include <cstring>
+#include <stdexcept>
+#include <string_view>
+
+#if defined(__linux__) && defined(__aarch64__) && defined(__GNUC__) && !defined(__clang__) && __GNUC__ == 13 && \
+    FLT_EVAL_METHOD == 0 && FLT_RADIX == 2 && LDBL_MANT_DIG == 113 && DBL_MANT_DIG == 53 && \
+    __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__ && \
+    defined(NDEBUG) && defined(__OPTIMIZE__) && !defined(__FAST_MATH__)
+#define AIOI_ARM_PAIRED_CERTIFICATE 1
+#endif
 
 namespace aioi::detail {
 PairedRecipients::PairedRecipients(const std::vector<RecipientFork>& forks,const std::vector<std::size_t>& counts,NodeId root):forks_(forks),counts_(counts),root_(root) {
@@ -21,9 +37,137 @@ PairedRecipients::PairedRecipients(const std::vector<RecipientFork>& forks,const
     }
     for(std::size_t i=0;i<n;++i) if(parents[i]!=(i==root?0U:1U)||counts[i]!=incomparable[i]) invalid("Paired recipient counts or connectivity differ from layout");
 }
+#if AIOI_ARM_PAIRED_CERTIFICATE
+namespace {
+using DoubleDouble=std::array<double,2>;
+using DoubleDoublePair=std::array<DoubleDouble,2>;
+constexpr double minimum_magnitude=0x1p-500;
+constexpr double maximum_input=0x1p500;
+DoubleDouble normalized(double high,double correction) {
+    const double sum=high+correction;
+    return {sum,correction+(high-sum)};
+}
+DoubleDouble add(DoubleDouble lhs,DoubleDouble rhs) {
+    const double high=lhs[0]+rhs[0];
+    const double part=high-lhs[0];
+    const double error=(lhs[0]-(high-part))+(rhs[0]-part);
+    return normalized(high,error+(lhs[1]+rhs[1]));
+}
+DoubleDouble quotient(DoubleDouble numerator,double denominator) {
+    const double high=numerator[0]/denominator;
+    const double remaining=std::fma(-high,denominator,numerator[0])+numerator[1];
+    return normalized(high,remaining/denominator);
+}
+bool rounds_to_high(DoubleDouble value,double error) {
+    const auto [high,correction]=value;
+    if(!(high>=0x1p-515 && high<=0x1p515) || !std::isfinite(correction)) return false;
+    const auto bits=std::bit_cast<std::uint64_t>(high);
+    const auto exponent=bits>>52;
+    // At a power of two the lower rounding margin is half the upper one.
+    // The error bound is narrower than either margin in the accepted range.
+    const bool below_power=correction<0 && (bits&0x000fffffffffffffULL)==0;
+    const double half_gap=std::bit_cast<double>((exponent-53-below_power)<<52);
+    return half_gap-std::abs(correction)>error;
+}
+bool normal_fp() {
+    std::uint64_t control=0;
+    __asm__ volatile("mrs %0, fpcr" : "=r"(control));
+    constexpr std::uint64_t special=(3ULL<<22)|(1ULL<<24)|(0x1fULL<<8)|(1ULL<<15)|3ULL;
+    return (control&special)==0;
+}
+}
+bool PairedRecipients::certified_means(const std::vector<double>& u,const std::vector<double>& v,
+        std::vector<double>& um,std::vector<double>& vm,PairedRecipientStatistics& statistics) const {
+    static_assert(sizeof(DoubleDoublePair)==sizeof(Pair));
+    const auto n=counts_.size();
+    subtree_.resize(n);ancestors_.resize(n);um.resize(n);vm.resize(n);
+    // Reuse the byte storage of the two binary128 scratch rows. The legacy
+    // pass initializes every row it reads if this certificate is inconclusive.
+    const auto save=[](std::vector<Pair>& rows,NodeId id,const DoubleDoublePair& value) {
+        std::memcpy(rows.data()+id,&value,sizeof(value));
+    };
+    const auto load=[](const std::vector<Pair>& rows,NodeId id) {
+        DoubleDoublePair value;
+        std::memcpy(&value,rows.data()+id,sizeof(value));
+        return value;
+    };
+    const auto valid=[](double x) {
+        return x==0. ? !std::signbit(x) : x>=minimum_magnitude && x<=maximum_input;
+    };
+    for(std::size_t i=0;i<n;++i) {
+        if(!valid(u[i]) || !valid(v[i])) return false;
+        save(subtree_,i,DoubleDoublePair{{{u[i],0.},{v[i],0.}}});
+    }
+    for(const auto& f:forks_) {
+        auto sum=load(subtree_,f.id);
+        const auto left=load(subtree_,f.left),right=load(subtree_,f.right);
+        for(unsigned lane=0;lane<2;++lane) sum[lane]=add(add(sum[lane],left[lane]),right[lane]);
+        save(subtree_,f.id,sum);
+    }
+    um[root_]=vm[root_]=0.;
+    save(ancestors_,root_,{});
+    const auto total=load(subtree_,root_);
+    const auto size=static_cast<double>(n);
+    // The direct sum in the incoming pass adds nonnegative disjoint subtrees.
+    // The relative bound charges both replays, including the final quotient.
+    // Legacy total-minus-subtree-minus-ancestors incurs an extra absolute
+    // binary128 error proportional to the full mass, even for a small row.
+    const double relative=0x1p-88*(16.*size+64.);
+    const double subtracted_error=0x1p-107*(16.*size+64.);
+    std::array<std::size_t,2> exceptional{};
+    for(auto it=forks_.rbegin();it!=forks_.rend();++it) {
+        const auto incoming=load(ancestors_,it->id);
+        const std::array child{it->left,it->right};
+        const std::array other{load(subtree_,it->right),load(subtree_,it->left)};
+        for(unsigned side=0;side<2;++side) {
+            const auto id=child[side];
+            const double divisor=static_cast<double>(counts_[id]);
+            DoubleDoublePair sums{};
+            for(unsigned lane=0;lane<2;++lane) {
+                auto& output=lane?vm[id]:um[id];
+                sums[lane]=add(incoming[lane],other[side][lane]);
+                if(total[lane][0]==0.) {output=0.;continue;}
+                const auto entire=total[lane][0];
+                const auto mass=sums[lane][0];
+                const auto threshold=1e-10*entire;
+                // At the cutoff, rounding the binary64 mass and threshold
+                // costs less than the margin scaled by the entire lane mass.
+                if(std::abs(mass-threshold)<=entire*relative) return false;
+                const bool positive=mass<threshold;
+                exceptional[lane]+=positive;
+                if(mass==0.) {output=0.;continue;}
+                const auto divided=quotient(sums[lane],divisor);
+                const double error=std::abs(divided[0])*relative+(positive?0.:entire*subtracted_error/divisor);
+                if(!rounds_to_high(divided,error)) return false;
+                output=divided[0];
+            }
+            if(internal_[id]) save(ancestors_,id,sums);
+        }
+    }
+    statistics.positive_calls=static_cast<std::size_t>(exceptional[0]!=0)+static_cast<std::size_t>(exceptional[1]!=0);
+    statistics.positive_rows=exceptional[0]+exceptional[1];
+    return true;
+}
+#endif
 PairedRecipientStatistics PairedRecipients::means(const std::vector<double>& u,const std::vector<double>& v,std::vector<double>& um,std::vector<double>& vm) const {
     const auto n=counts_.size();
     if(u.size()!=n||v.size()!=n||&um==&vm||&u==&um||&u==&vm||&v==&um||&v==&vm) throw Error(ExitCode::numerical,"Paired recipient input/output shape or alias mismatch");
+#if AIOI_ARM_PAIRED_CERTIFICATE
+    static const std::string_view mode=[] {
+        const auto* value=std::getenv("AIOI_TEST_ARM_PAIRED_RECIPIENTS");
+        return value?std::string_view(value):std::string_view{};
+    }();
+    PairedRecipientStatistics candidate;
+    std::vector<double> audit_u,audit_v;
+    if(n>=1023 && n<=8191 && mode!="off" && !MemoryBudget::current() && normal_fp()) {
+        timing_count(TimingCounter::arm_recipient_pair_checks);
+        if(certified_means(u,v,um,vm,candidate)) {
+            timing_count(TimingCounter::arm_recipient_pair_certified);
+            if(mode!="audit") return candidate;
+            audit_u=um;audit_v=vm;
+        }
+    }
+#endif
     subtree_.resize(n);ancestors_.resize(n);um.resize(n);vm.resize(n);ancestors_[root_]={0,0};
     for(std::size_t i=0;i<n;++i) subtree_[i]={u[i],v[i]};
     for(const auto& f:forks_) for(unsigned lane=0;lane<2;++lane) {
@@ -60,6 +204,12 @@ PairedRecipientStatistics PairedRecipients::means(const std::vector<double>& u,c
             for(auto i:exceptions_[lane]) (lane?vm[i]:um[i])=static_cast<double>(incomparable_[i][lane]/static_cast<long double>(counts_[i]));
         }
     }
+#if AIOI_ARM_PAIRED_CERTIFICATE
+    if(!audit_u.empty() && (std::memcmp(audit_u.data(),um.data(),n*sizeof(double)) ||
+       std::memcmp(audit_v.data(),vm.data(),n*sizeof(double)) || candidate.positive_calls!=statistics.positive_calls ||
+       candidate.positive_rows!=statistics.positive_rows))
+        throw std::logic_error("Certified paired recipient projection differs from binary128");
+#endif
     return statistics;
 }
 std::size_t PairedRecipients::working_memory_bytes() const {

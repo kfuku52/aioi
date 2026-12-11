@@ -1,3 +1,26 @@
+## December 11 — Certified paired recipient means on AArch64
+
+Mac ran 336 fresh candidate aioi fits from 13:32:11 to 13:34:21 JST.
+The 224 GeneRax fits reused verified exact execution keys from
+October 13, 17:18:28–17:19:23 JST. The registered one-worker JC
+suite used a common 60-second wall ceiling and a 500,000-evaluation
+aioi ceiling. All 560 scientific rows and 336 paired aioi fitted
+states and ordered traces matched the preceding build. The counts
+of failed, partial, missing and timed-out rows were zero.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 0.2450 | 7.04 |
+| aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 0.2263 | 7.26 |
+| aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 0.5583 | 9.14 |
+
+Shirokane AArch64 job 135264553 is refreshing the same registered
+suite. The separate 10,000-copy DTLX benchmarks compare the paired
+recipient calculation at matched evaluation counts.
+[Shirokane 10,000-copy results](validation/arm-paired-recipients-20261211.md)
+
 ## December 11 — Certified transposed residuals on AArch64
 
 Mac ran 336 fresh candidate aioi fits from 13:16:36 to 13:18:51 JST.

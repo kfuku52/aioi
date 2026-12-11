@@ -1,6 +1,7 @@
 #include "aioi/detail/paired_recipients.hpp"
 #include "aioi/detail/positive_recipients.hpp"
 #include "aioi/likelihood.hpp"
+#include "aioi/timing.hpp"
 #include <algorithm>
 #include <bit>
 #include <cmath>
@@ -31,6 +32,7 @@ std::vector<double> scalar(const std::vector<double>& values,const std::vector<a
 }
 }
 int main() {try {
+    aioi::TimingSession timing(true);
     std::mt19937_64 rng(2026101608);std::uniform_real_distribution<double> uniform(0,1);
     for(unsigned leaves:{1U,2U,4U,32U,64U,128U,1000U}) for(bool ladder:{false,true}) {
         if(ladder&&leaves>128) continue;
@@ -57,5 +59,9 @@ int main() {try {
         constexpr auto bytes_per_node = 6*sizeof(long double)+4*sizeof(aioi::NodeId);
         expect(pair.working_memory_bytes()<n*bytes_per_node+4096,"Paired workspace is not linear");
     }
+    const auto counters=timing.counters();
+    const auto attempts=counters[static_cast<std::size_t>(aioi::TimingCounter::arm_recipient_pair_checks)];
+    const auto certified=counters[static_cast<std::size_t>(aioi::TimingCounter::arm_recipient_pair_certified)];
+    if(attempts) expect(certified>0 && certified<attempts,"Paired recipient regression must exercise certification and fallback");
     std::cout<<"Paired recipient checks="<<checks<<"; archived scalar bits/counters, independent positive oracle, cancellation, identical input lanes and repeated scratch verified\n";
 }catch(const std::exception& error) {std::cerr<<error.what()<<'\n';return 1;}}
