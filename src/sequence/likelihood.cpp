@@ -4191,12 +4191,29 @@ struct SequenceLikelihood::FixedModelFit::TrialLanes {
         std::unique_ptr<FixedModelFit> fit;
         std::unique_ptr<BeagleBands> bands;
     };
-    explicit TrialLanes(std::size_t width): replicas(width-1), workers(width) {}
+    explicit TrialLanes(std::size_t width,bool separate_primary)
+        : independent_primary(separate_primary),replicas(width-(separate_primary?0:1)),workers(width) {}
+    const bool independent_primary;
     std::vector<Replica> replicas;
     FitTasks workers;
 };
 
 SequenceLikelihood::FixedModelFit::~FixedModelFit() = default;
+
+bool SequenceLikelihood::FixedModelFit::use_independent_dna_gradient() const {
+#if AIOI_APPLE_ARM64_CLANG21_RELEASE && defined(AIOI_ORDERED_APPLE_TRANSITION)
+    const auto& kernel=*owner_.impl_;
+    constexpr std::size_t maximum_cells=10'000*1536;
+    if(!workspace_ || !workspace_->second || workspace_->workers!=8 || !kernel.shared_root ||
+       kernel.substitution.states!=4 || kernel.taxa.size()<8192 || kernel.fit_threads_requested!=8 ||
+       kernel.patterns.masks.size()>maximum_cells/kernel.taxa.size()) return false;
+    std::uint64_t control;
+    __asm__("mrs %0, fpcr" : "=r"(control));
+    return control==0;
+#else
+    return false;
+#endif
+}
 
 unsigned SequenceLikelihood::FixedModelFit::default_trial_width(bool initial_fit) const {
     const auto& kernel=*owner_.impl_;
@@ -4215,6 +4232,7 @@ unsigned SequenceLikelihood::FixedModelFit::default_trial_width(bool initial_fit
         const bool short_eight_core_fit=kernel.fit_threads_requested==8 && short_fit;
         return kernel.fit_threads_requested>=32 || short_eight_core_fit ? 4u : 2u;
     }
+    if(initial_fit && use_independent_dna_gradient()) return 2;
     if(initial_fit && kernel.taxa.size()>=8192 && kernel.fit_threads_requested>=16) {
         if(beagle_bands_ && kernel.fit_threads_requested>=32) return 4;
         if(beagle_bands_ && BeagleBands::supports_arm_two_bands(kernel,beagle_matrix_fit_)) return 2;
@@ -4270,15 +4288,19 @@ std::size_t SequenceLikelihood::FixedModelFit::trial_width(unsigned requested) {
     const bool serial_trials=use_parallel_serial_trials();
     const bool category_trials=workspace_ && workspace_->persistent_category_workers;
     const bool arm_trials=use_parallel_arm_fit_trials();
-    if(trial_lanes_refused_ || (!serial_trials && !arm_trials &&
+    const bool independent_primary=use_independent_dna_gradient();
+    if(trial_lanes_refused_ || (!serial_trials && !arm_trials && !independent_primary &&
        ((!beagle_bands_ && !workspace_) ||
         (kernel.fit_threads_requested<16 && !use_parallel_serial_classes() && !category_trials)))) return 0;
-    const auto lane_width=arm_trials ? 2u : beagle_bands_ ? kernel.model_fit_workers : workspace_ ? workspace_->workers : 1;
+    const auto lane_width=independent_primary ? 4u : arm_trials ? 2u : beagle_bands_ ? kernel.model_fit_workers :
+                          workspace_ ? workspace_->workers : 1u;
     const auto width=std::min({requested,kernel.fit_threads_requested/lane_width,maximum_fit_trials});
     if(width<2) return 0;
-    if(trial_lanes_) return std::min<std::size_t>(width,trial_lanes_->replicas.size()+1);
+    if(trial_lanes_) return std::min<std::size_t>(width,
+        trial_lanes_->replicas.size()+(trial_lanes_->independent_primary?0:1));
     try {
-        auto group=std::make_unique<TrialLanes>(width);
+        auto group=std::make_unique<TrialLanes>(width,independent_primary);
+        std::shared_ptr<const PatternBand::Layout> gradient_layout;
         std::shared_ptr<const FixedRootPartials> trial_partials;
 #if AIOI_ARM_NATIVE_BRANCH_SLICES
         if(width==maximum_fit_trials && serial_trials && kernel.substitution.states==4 &&
@@ -4306,7 +4328,12 @@ std::size_t SequenceLikelihood::FixedModelFit::trial_width(unsigned requested) {
                 replica.fit->use_classes_=use_classes_;
                 replica.fit->four_category_dtlx_model_fit_=four_category_dtlx_model_fit_;
                 state.adaptive_model_fit_classes=kernel.adaptive_model_fit_classes;
-                if(workspace_ && (workspace_->workers==1 || category_trials)) {
+                if(independent_primary) {
+                    // Gradient replicas share one immutable full-site layout.
+                    // Scalar and line-search trials keep their site bands.
+                    replica.fit->workspace_=std::make_unique<Workspace>(tree_,state,4,true,true,gradient_layout);
+                    gradient_layout=replica.fit->workspace_->first->layout;
+                } else if(workspace_ && (workspace_->workers==1 || category_trials)) {
                     // A stencil shares observations and tree shape. Matrices,
                     // scaling and pruning buffers belong to each trial.
                     replica.fit->workspace_=std::make_unique<Workspace>(tree_,state,workspace_->workers,
@@ -4338,7 +4365,8 @@ bool SequenceLikelihood::FixedModelFit::evaluate_trials(std::span<Substitution> 
                 { TimingScope install(TimingPhase::fit_install); scorer.install(models[lane]); }
                 scores[lane]=scorer.evaluate(tree_,kernel.patterns);
             } else {
-                auto& fit=lane==0 ? *this : *trial_lanes_->replicas[lane-1].fit;
+                auto& fit=trial_lanes_->independent_primary ? *trial_lanes_->replicas[lane].fit
+                         : lane==0 ? *this : *trial_lanes_->replicas[lane-1].fit;
                 { TimingScope install(TimingPhase::fit_install); fit.install(std::move(models[lane])); }
                 scores[lane]=fit.evaluate();
             }
@@ -4353,9 +4381,10 @@ bool SequenceLikelihood::FixedModelFit::evaluate_trials(std::span<Substitution> 
         trial_lanes_refused_=true;
         return false;
     }
-    unsigned workers=beagle_bands_ ? beagle_bands_->workers_used() : workspace_ ? workspace_->workers : 1;
-    for(std::size_t lane=1;lane<width;++lane) {
-        const auto& replica=trial_lanes_->replicas[lane-1];
+    const auto independent=trial_lanes_->independent_primary;
+    unsigned workers=independent ? 0 : beagle_bands_ ? beagle_bands_->workers_used() : workspace_ ? workspace_->workers : 1;
+    for(std::size_t lane=0;lane<width-(independent?0:1);++lane) {
+        const auto& replica=trial_lanes_->replicas[lane];
         workers+=replica.bands ? replica.bands->workers_used() : replica.sequence->model_fit_workers_used();
     }
     kernel.model_fit_workers_used=std::max(kernel.model_fit_workers_used,workers);

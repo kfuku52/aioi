@@ -1,3 +1,14 @@
+## December 12 — Fit two initial GTR+R4 trials on Apple silicon
+
+Eight eligible workers share the initial finite-difference gradient
+between two independent four-category workspaces. On 10,000-tip
+Simulation B, the installed build took 56.24 → 51.19 seconds at
+650,000 evaluations. Kew locus 4471 took 131.95 → 123.12 seconds
+at 810,000 evaluations. Both pairs matched fitted models, likelihoods,
+trees, RF and traces. The Release/reference build passed 111 CTests
+and verified 560 standing fits.
+[Model-fit measurements and scope](validation/large-freerate-trial-pairs-20261211.md#two-initial-gtrr4-trials-on-apple-silicon)
+
 ## December 12 — Score possible placements in the no-loss joint SPR pass
 
 An eligible unrestricted joint SPR pass omits sequence work for

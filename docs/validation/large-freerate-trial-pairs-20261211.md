@@ -141,3 +141,47 @@ The installed Linux build passed 78 CTests (135282865). The macOS
 build passed 111 CTests and verified 560 standing results, including
 336 exact fitted states, diagnostics and ordered traces.
 [Standing comparison](../five_method_comparison.md)
+
+## Two initial GTR+R4 trials on Apple silicon
+
+The initial finite-difference gradient can evaluate two perturbations
+concurrently. Each trial uses four category workers and owns its
+pruning and substitution workspaces. The trial workspaces share the
+immutable site-class layout. Line searches and scalar refinements
+use the original eight-worker site bands. The optimizer consumes one
+ordered score per trial and preserves the evaluation budget.
+
+The default applies to the ordered AppleClang arm64 build with eight
+requested threads, at least 8,192 tips and at most 15,360,000
+tip-pattern pairs under the default memory and floating-point controls.
+The branch lengths and substitution coefficients were fitted in both
+10,000-tip controls. Simulation B used 768 nucleotide columns and
+fixed eta zero with DTLX. Kew 4.0 locus 4471 used sequence-only ML with
+1,416 columns and 1,414 distinct patterns. The pairs matched the
+fitted model, likelihoods, trees with branch lengths and ordered trace
+at the evaluation caps. Simulation B had RF 22 to truth. Kew's paired
+RF and RF to the registered starting tree were zero.
+
+| Input | Evaluation cap | Gradient wall s | Whole wall s | Process CPU s | Peak RSS MiB |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Simulation B | 650,000 | 19.80 → 14.86 | 56.24 → 51.19 | 184.44 → 155.66 | 2011.28 → 2016.61 |
+| Kew locus 4471 | 810,000 | 15.69 → 11.98 | 131.95 → 123.12 | 233.18 → 206.01 | 3133.47 → 3168.47 |
+
+Both pairs used the installed Release executables on the same Apple
+M2 Max and requested eight workers. Simulation B ran baseline first
+and Kew ran the candidate first. All four runs returned independently
+verified partial outputs at the evaluation limit. The candidate
+dispatched 574 trial pairs on Simulation B and 504 on Kew.
+
+The same-binary prototypes also tested the existing worker reuse
+option separately. On Simulation B the gradient took 20.58 → 15.11
+seconds and the full process 56.63 → 50.67 seconds. On Kew the
+gradient took 15.92 → 11.90 seconds and the full process 126.42 →
+121.85 seconds. The six interrupted model fits at caps of 3, 4, 5, 7,
+31 and 43 evaluations reproduced the fitted states bit for bit.
+[Kew input registration](../../benchmarks/cpu_budget_r4/kew_4471_suite.json)
+
+The installed macOS Release/reference build passed all 111 CTests.
+The current collector verified all 560 standing executions and 336
+exact fitted models, diagnostics and ordered traces.
+[Standing comparison](../five_method_comparison.md)
