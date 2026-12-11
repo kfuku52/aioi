@@ -101,6 +101,7 @@ different elapsed times and evaluation counts.
 | aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 0.5885 | 9.23 |
 
 [Native large-tree diagnostic pairs](validation/positive-dtlx-parallel-rate-diagnostics-20261211.md#two-workers-for-each-nonzero-transfer-diagnostic)
+[Native standing comparison and measurement dates](validation/positive-dtlx-parallel-rate-diagnostics-20261211.md#gnu-aarch64-standing-comparison)
 
 ## December 11 — Eight AArch64 GTR+R4 fit trials with recycled slots
 

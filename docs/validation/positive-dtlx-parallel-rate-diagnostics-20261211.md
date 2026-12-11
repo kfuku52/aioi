@@ -158,6 +158,28 @@ trees after reaching the evaluation limit. The candidate native build
 135283545 passed 78 CTests. The integrated macOS Release/reference build
 passed 111 CTests and verified the [560 standing fits](../five_method_comparison.md).
 
+### GNU AArch64 standing comparison
+
+Shirokane job 135283820 verified the one-worker, 60-second JC suite
+on Neoverse-N1 core 65 at pca12. The baseline completed 560 fresh
+runs from December 11 at 23:22:08 JST to December 12 at 00:05:39.
+The candidate completed 336 fresh aioi runs from 00:07:26 to 00:43:08
+and reused the 224 exact GeneRax keys and inventories from its paired
+baseline. Each arm completed 560 of 560 planned runs. Missing,
+unavailable, failed, partial and timed-out counts were zero. The
+independent audit verified all 1,120 RF values per arm. All 560
+scientific rows and 336 paired aioi fits, diagnostics and ordered
+traces matched between builds. The wall ceiling permits different
+elapsed times and evaluation counts.
+
+| Method | Version | Candidate success / planned | Reused | Normalized unrooted RF | Candidate family-mean wall s | Candidate family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 2.1158 | 11.92 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0939 | 2.1482 | 12.43 |
+| aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 3.0928 | 10.15 |
+| aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 3.4211 | 10.22 |
+| aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 11.7840 | 11.38 |
+
 ## Smaller positive-rate diagnostic workloads
 
 A separate admission experiment enabled up to four changed-rate
