@@ -77,6 +77,15 @@ matched all 560 five-method scientific records, including 336 fresh
 fitted aioi states, diagnostics and traces.
 [Standing five-method comparison](../five_method_comparison.md)
 
+A Simulation B control with DTLX, branch and parameter optimization
+and fixed eta 0.35 used the shared native sequence backend in both arms
+(135281864). Both runs reported 16 model-fit workers and reproduced
+1,460,428 evaluations, RF 122 and the fitted tree, likelihoods and
+trace. Whole elapsed on 16 pinned pca23 cores was 598.28 → 600.82
+seconds and peak RSS 3175.94 → 3151.00 MiB. The run completed the
+configured single NNI round. This workload uses a different initial
+fit path from the private fixed-branch bands.
+
 ## Concurrent initial fit trials on 16 cores
 
 For the same eligible AArch64 banded workspace, an initial fit with 16

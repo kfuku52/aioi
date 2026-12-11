@@ -120,6 +120,9 @@ cores. The GTR+R4 run reused 13,930 raw joins and spent 37.34 →
 31.62 seconds in timed linear solves across all diagnostic and
 inference activity. A matched M2 Max GTR+R4 pair took 2.17 → 1.93
 seconds for diagnostics and 16.82 → 16.38 seconds overall.
+The matched M2 Max LG+R4 pair took 2.28 → 1.99 seconds for
+diagnostics and 141.08 → 138.90 seconds overall. Fitted models,
+rate slices, trees and traces matched for both Mac pairs.
 
 All listed Shirokane output digests passed independent checks. The
 native build passed 78 CTests (135282064). The macOS build passed

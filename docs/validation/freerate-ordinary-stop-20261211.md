@@ -281,6 +281,23 @@ Independent verification took 2.12 → 4.76 seconds on GTR+R4 and
 themselves took 0.92 and 0.68 seconds. Most of the additional
 post-search time went to reporting the conditional DTL rate slices.
 
+The next Shirokane pairs reserved an additional 15 seconds for candidate
+finalization. The configured search ceilings were 450 seconds for the
+baseline and 435 for the candidate, with observed whole times below.
+Both pairs used eight pinned cores on pca10, matched their unrooted
+topologies and returned verified wall-limited endpoints.
+
+| Job | Input | Evaluations | RF to truth | Fixed-tree objective gain | Whole-run objective gain | Whole wall s | Diagnostic wall s |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 135282392 | Simulation B GTR+R4 | 2,283,821 → 2,104,658 | 50 | 88.11 | 84.60 | 459.93 → 472.93 | 4.31 → 31.32 |
+| 135282393 | X1 A LG+R4 | 297,605 → 297,685 | 122 | 988.83 | 1,004.47 | 458.98 → 457.44 | 2.63 → 18.15 |
+
+The DNA candidate ran first. Competing activity was 3.77 → 3.83
+and 0.53 → 0.45 equivalent cores for DNA and protein. The additional
+search-time reserve covered the protein finalization cost in this
+allocation. DNA still took 13 seconds longer, with 27 seconds more
+spent on rate diagnostics. The experimental reservation remains held.
+
 [Branch profiles](medium-branch-profiles-20261211.md) ·
 [Initial model fitting](large-freerate-trial-pairs-20261211.md) ·
 [Positive-eta SPR](medium-positive-local-spr-20261211.md)
