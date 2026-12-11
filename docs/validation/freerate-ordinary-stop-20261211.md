@@ -172,6 +172,29 @@ tree with branch lengths and RF 18 matched. Whole wall was
 3614.63 → 3630.18 seconds and process CPU was 8630.81 → 8658.19.
 Peak RSS was 613.62 → 616.75 MiB.
 
+## Fixed-tree eta checks after a search deadline
+
+The reconciliation backend replayed the final rooted trees and
+fitted DTL rates from four capped 10,000-copy simulations and one
+ordinary empirical fit. Branch lengths and the sequence score stayed
+fixed. The 16-evaluation cap allowed every shown profile to finish.
+A fresh dense reference evaluation agreed with the chosen reconciliation
+score within 7.3 × 10⁻¹² log units.
+
+| Job | Input | Fitted transfer | Eta before → after | Joint log-likelihood gain | Profile wall s | Additional reference check s |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| 135276270 | X1 B GTR+R4, 10,000 tips | 0 | 0 → 0.470726 | 358.443134 | 0.46 | 21.37 |
+| 135276271 | X1 A LG+R4, 10,000 tips | 0 | 0 → 0.529483 | 332.714214 | 0.55 | 21.66 |
+| 135276272 | Simulation B GTR+R4, 10,000 tips | 0 | 0 → 0.015062 | 0.298627 | 1.49 | 66.29 |
+| 135276336 | Simulation B LG+R4, 10,000 tips | 0.1 | 0 → 0.042397 | 2.234583 | 194.33 | 26.70 |
+| 135276337 | Triphyophyllum OG0000042 LG+R4, 502 tips | Positive | 0.343166 → 0.343192 | 0.0000000056 | 0.17 | 0.03 |
+
+The same topology gives paired RF zero in all five profiles.
+The additional verification column reports the cost of the frozen
+replay's independent reconciliation check. Time-reserved whole
+analyses are being measured separately, including their existing
+final verification and parameter diagnostics.
+
 [Branch profiles](medium-branch-profiles-20261211.md) ·
 [Initial model fitting](large-freerate-trial-pairs-20261211.md) ·
 [Positive-eta SPR](medium-positive-local-spr-20261211.md)
