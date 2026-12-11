@@ -111,3 +111,42 @@ RSS was 3783.50 → 5906.38 MiB. Mean competing activity was 5.15 →
 5.07 core equivalents. Job 135269920 repeats Kew. Native job
 135269921 verified 560 standing rows and 336 exact fitted states,
 diagnostics and search traces.
+
+## Shared transition construction in AArch64 LG bands
+
+Two eligible LG+R4 site bands use the same transition matrices for
+each fixed-tree model trial. They can construct one ordered sequence
+of rows and upload it to their separate BEAGLE instances. The
+independent pruning and ordered site-likelihood sum are unchanged.
+Admission is limited to the tested short-to-medium regime of 256
+through 512 distinct site patterns on the ordinary AArch64
+CPU-double backend and default floating-point and memory settings.
+
+The prototype comparisons used eight pinned physical cores and
+the same 350-evaluation ceiling with fixed branches. All fitted
+parameters, likelihoods, trees, RF and ordered traces matched.
+Matrix timings sum the measured intervals across workers and may
+exceed whole wall time.
+
+| Job | Input | Patterns | Model fit wall s | Whole wall s | Process CPU s | Peak RSS MiB | RF to truth |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 135270972 | Simulation B | 256 | 254.98 → 223.16 | 290.97 → 259.36 | 934.69 → 801.22 | 5906.31 → 5909.69 | 120 |
+| 135270973 | Kew locus 4471 | 472 | 486.33 → 443.59 | 500.08 → 457.57 | 1300.28 → 1176.35 | 11482.38 → 11485.56 | — |
+| 135270974 | Simulation X1 A | 768 | 299.19 → 302.21 | 334.38 → 337.59 | 1093.12 → 1095.63 | 10981.06 → 11000.50 | 122 |
+
+Shared construction was used in 344, 347 and 344 trials,
+respectively. Competing activity was 0.38 → 0.84, 0.05 → 0.31 and
+0.69 → 0.85 core equivalents. Matrix work fell substantially on
+the shortest two inputs. The X1 A prototype finished close to its
+reference wall time, so the default excludes its pattern width.
+
+The installed 256-pattern comparison (135275404) matched the
+same 350-evaluation endpoint and exercised 344 shared trials.
+Whole wall was 278.49 → 236.25 seconds, process CPU was
+896.59 → 740.13 seconds and peak RSS was 5906.38 → 5909.62 MiB.
+The candidate ran first. Competing activity was 0.46 → 0.17 core
+equivalents. The 768-pattern control 135275406 confirmed zero
+shared matrix trials and identical scientific results.
+Native job 135275405 replays Kew, and 135275407 refreshes the
+standing comparison. The integrated Mac build passed 111 CTests
+and independently verified all 560 standing runs.

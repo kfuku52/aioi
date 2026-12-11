@@ -1,3 +1,16 @@
+## December 11 — Share LG transition construction across site bands
+
+On the eligible AArch64 LG+R4 fit, up to 512 distinct site patterns
+can share matrix construction between two BEAGLE bands. At 350
+evaluations the installed Simulation B build took 278.49 → 236.25
+seconds and preserved the fitted state, likelihoods, trace and
+RF 120. The Kew prototype reduced wall from 500.08 to 457.57
+seconds with identical output. Peak RSS rose by approximately
+3 MiB in both comparisons. The 768-pattern control kept its
+original calculation. The integrated Mac build passed 111 CTests
+and independently verified all 560 standing results.
+[Paired fit results and scope](validation/arm-protein-model-fit-bands-20261211.md#shared-transition-construction-in-aarch64-lg-bands)
+
 ## December 11 — Reuse mapped-leaf rows in large positive DTLX
 
 Eligible searches reuse the numeric leaf observation for the same

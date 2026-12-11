@@ -3924,14 +3924,27 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
     }
 
     bool share_matrices(const Tree& tree) {
-        if (count != 3 || matrix_plan || !parallel_matrix_environment() || MemoryBudget::current())
+        bool arm_share=false;
+#if defined(__linux__) && AIOI_ENABLE_COMPACT_TIPS && AIOI_ARM_NATIVE_BRANCH_SLICES
+        if(count==2 && matrix_fit && !lanes.front()->impl_->fixed_root &&
+           lanes[0]->impl_->patterns.masks.size()+lanes[1]->impl_->patterns.masks.size()<=512) {
+            std::uint64_t control=0;
+            __asm__ volatile("mrs %0, fpcr" : "=r"(control));
+            constexpr std::uint64_t special=(3ULL<<22)|(1ULL<<24)|(0x1fULL<<8)|(1ULL<<15)|3ULL;
+            arm_share=!(control&special);
+        }
+#endif
+        if (matrix_plan || MemoryBudget::current() ||
+            (!arm_share && (count!=3 || !parallel_matrix_environment())))
             return false;
-        std::array<Impl*,3> bands{lanes[0]->impl_.get(),lanes[1]->impl_.get(),lanes[2]->impl_.get()};
+        std::array<Impl*,3> working{lanes[0]->impl_.get(),lanes[1]->impl_.get(),
+                                   count==3?lanes[2]->impl_.get():nullptr};
+        auto bands=std::span(working).first(count);
         auto& source=*bands.front();
         using Batch=Impl::MatrixBatch;
         constexpr auto values=Batch::categories*Batch::width;
         const auto nodes=tree.nodes.size();
-        if (!source.fixed_root || !source.fixed_root->matches(tree) ||
+        if ((!arm_share && (!source.fixed_root || !source.fixed_root->matches(tree))) ||
             source.evaluation_order.size()!=nodes || source.transition_cache.empty() ||
             !source.cache_transitions(source.substitution) || source.substitution.states!=20 ||
             source.substitution.rates.size()!=Batch::categories)
@@ -3941,9 +3954,11 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
                 band->backend!=source.backend || band->model_token!=source.model_token ||
                 !band->matrix_lengths.empty() || band->matrix_lengths.capacity()<nodes ||
                 band->transition_cache.size()!=source.transition_cache.size() ||
-                band->transition_keys!=source.transition_keys || !band->protein_workspace)
+                band->transition_keys!=source.transition_keys ||
+                (arm_share ? band->evaluation_order!=source.evaluation_order : !band->protein_workspace))
                 return false;
-        if (!source.backend.ends_with(":CPU-AVX20-Double"))
+        if (!(arm_share ? source.backend.ends_with(":CPU (arm64):CPU-Double") :
+                          source.backend.ends_with(":CPU-AVX20-Double")))
             return false;
         double max_rate=0;
         for (auto rate:source.substitution.rates) {
@@ -3959,7 +3974,7 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
         std::unique_ptr<double[]> tile;
         std::unique_ptr<Batch> temporary;
         auto* packet=shared_matrix_workers.get();
-        const unsigned workers=count*lane_workers;
+        const unsigned workers=arm_share?2:count*lane_workers;
         try {
             if(!packet) {
                 tile=std::make_unique_for_overwrite<double[]>(Batch::edges*values);
@@ -4028,9 +4043,10 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
             std::copy(source.transition_cache.begin(),source.transition_cache.end(),band.transition_cache.begin());
             band.transition_keys=source.transition_keys;
             band.transition_factors=source.transition_factors;
-            band.protein_workspace->columns=source.protein_workspace->columns;
+            if(!arm_share) band.protein_workspace->columns=source.protein_workspace->columns;
         }
-        for (auto* band:bands) band->model_fit_workers_used=lane_workers;
+        for (auto* band:bands) band->model_fit_workers_used=arm_share?1:lane_workers;
+        if(arm_share) timing_count(TimingCounter::arm_shared_matrix_fits);
         return true;
     }
 
