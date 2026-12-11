@@ -38,13 +38,16 @@ execution receipts preserve both observations per arm.
 
 ## Branch-length and substitution fitting
 
-The installed candidate also ran a longer matched pair on the same X1 DNA
-alignment. At 240,000 evaluations with branch optimization enabled, whole
-wall fell from 693.17 to 408.58 seconds and process CPU fell from 742.68 to
-458.30 seconds. Peak RSS was 2730.12 → 2730.25 MiB, with 0.37 → 0.35 other
-equivalent cores. The joint log-likelihood was −6908240.667817233 and RF
-was 128 for both fits. All model fields, tree bytes and the ordered search
-trace matched. Both runs stopped at the evaluation ceiling (135261016).
+The installed candidate ran both X1 alignments with branch optimization
+and substitution fitting enabled. Both pairs stopped at the evaluation
+ceiling during initialization, with zero completed topology rounds. The
+same fitted parameters, branch lengths, rooted tree bytes and ordered
+trace were returned by both builds in each pair.
+
+| Shirokane job | Model | Evaluations | Wall s | Process CPU s | Peak RSS MiB | Other equivalent pinned cores | Joint log-likelihood | RF |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 135261016 | GTR+R4 | 240,000 | 693.17 → 408.58 | 742.68 → 458.30 | 2730.12 → 2730.25 | 0.37 → 0.35 | −6908240.667817233 | 128 |
+| 135261017 | LG+R4 | 239,999 | 1069.95 → 798.28 | 1116.73 → 844.49 | 5530.88 → 5530.88 | 0.36 → 0.13 | −4269888.597625514 | 122 |
 
 ## Numerical checks
 

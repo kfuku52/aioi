@@ -5,7 +5,10 @@ components and verify each output's rounding interval and residual.
 On eight pinned cores, the installed 10,000-copy GTR+R4 DTLX fit
 with branch optimization reached the same 240,000-evaluation
 endpoint in 693.17 → 408.58 seconds, with the same likelihood, tree
-and RF 128. The 1,200-evaluation GTR+R4 and LG+R4 prototypes with
+and RF 128. The installed LG+R4 fit reached the same 239,999-evaluation
+endpoint in 1069.95 → 798.28 seconds, with identical outputs and
+RF 122. Both pairs reached their ceiling during initialization.
+The 1,200-evaluation GTR+R4 and LG+R4 prototypes with
 two repeats per arm improved 510.19 → 314.25 and 314.33 → 188.60
 seconds, respectively. Both had identical fitted states and RF.
 The Linux build passed 78 native CTests and an additional replay
