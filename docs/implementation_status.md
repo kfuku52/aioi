@@ -1,3 +1,14 @@
+## December 11 — Retain more clades within AArch64 NNI workers
+
+Large positive-η NNI workers retain additional clade rows within
+128 MiB per worker. On Shirokane, 10,000-tip fixed-model GTR+R4
+and LG+R4 runs took 298.73 → 286.72 and 209.10 → 195.66 seconds
+at the same 19,997 evaluations, with identical likelihoods,
+trees, RF and ordered traces. Peak RSS rose by about 340 MiB
+in both cases. AArch64 passed 78 CTests and macOS passed 111
+CTests and verified 560 standing fits.
+[Same-work controls and memory costs](validation/dtlx-cross-parent-means-20261205.md#retaining-more-clades-within-aarch64-nni-workers)
+
 ## December 11 — Allow ordered positive DTLX NNI after model fitting
 
 The large positive-η NNI scorer also runs after branch and

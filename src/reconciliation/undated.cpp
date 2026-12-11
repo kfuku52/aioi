@@ -301,6 +301,9 @@ struct UndatedDtl::Impl {
     mutable bool use_lru=false;
     mutable bool compact_ancestors=false;
     mutable bool retain_large_clades=false;
+#if AIOI_ARM_OUTSIDE_SOURCE
+    bool large_positive_nni_worker=false;
+#endif
     mutable std::vector<Inside> leaf_observations;
     void discard_leaf_observations_if_limited() const noexcept {
         if(!leaf_observations.empty() && MemoryBudget::current())
@@ -1419,7 +1422,11 @@ bool UndatedDtl::supports_positive_nni_workers() const {
            !MemoryBudget::current();
 }
 std::unique_ptr<UndatedDtl> UndatedDtl::positive_nni_worker() const {
-    return with_parameters(impl_->parameters);
+    auto worker=with_parameters(impl_->parameters);
+#if AIOI_ARM_OUTSIDE_SOURCE
+    worker->impl_->large_positive_nni_worker=impl_->n>=1023;
+#endif
+    return worker;
 }
 std::unique_ptr<UndatedDtl> UndatedDtl::root_eta_worker() const {
     if(impl_->n>=63) return {};
@@ -2763,6 +2770,16 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
     // A dense row occupies far more of the cache. Keep completed clades
     // that save a substantial traversal before admitting transient joins.
     const bool retain_deep_clades = default_large_x1 && !impl_->triangular && !impl_->root_reuse;
+    unsigned minimum_dense_height=4;
+#if AIOI_ARM_OUTSIDE_SOURCE
+    if (retain_deep_clades && impl_->large_positive_nni_worker) {
+        // A worker revisits adjacent placements. Keep the extra height-three
+        // clades only with enough room for their dense species rows.
+        inside_limits.bytes=128ULL*1024*1024;
+        inside_limits.entries=8192;
+        minimum_dense_height=3;
+    }
+#endif
     // The deep-clade cache omits leaves. Preserve each observed species'
     // exact row within this immutable rate generation. Fresh leaf tokens
     // keep the clade and rotation caches in their ordinary order.
@@ -3010,7 +3027,6 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
                     for(auto child:node.children)
                         for(auto grandchild:tree.nodes[child].children) f[grandchild].reset();
             }
-            constexpr unsigned minimum_dense_height = 4;
             if (retain_deep_clades && Impl::bounded_height(*shape, minimum_dense_height) < minimum_dense_height)
                 return;
             if(impl_->retain_large_clades) {

@@ -1,3 +1,23 @@
+## December 11 — Retain more clades within AArch64 NNI workers
+
+The actual integrated Mac executable verified all 560 one-worker
+JC fits under the common 60-second wall ceiling. Missing,
+unavailable, failed, partial and timed-out counts were zero.
+The 336 fresh aioi fits from December 11 at 20:49:20–20:51:28
+JST matched the preceding fitted states, diagnostics and search
+traces. The 224 GeneRax measurements reused exact keys from
+October 13 at 17:18:28–17:19:23 JST.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 0.2424 | 7.10 |
+| aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 0.2271 | 7.41 |
+| aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 0.5619 | 9.18 |
+
+[Matched 10,000-tip NNI runs](validation/dtlx-cross-parent-means-20261205.md#retaining-more-clades-within-aarch64-nni-workers)
+
 ## December 11 — Allow ordered positive DTLX NNI after model fitting
 
 The integrated Mac executable completed all 560 one-worker JC

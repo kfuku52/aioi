@@ -306,6 +306,35 @@ diagnostics, ordered trace and joint log likelihood
 elapsed was 749.09 → 675.58 seconds and process CPU was
 1845.91 → 1882.75 seconds. Peak RSS was 5.95 → 6.63 GiB.
 
+### Retaining more clades within AArch64 NNI workers
+
+Each eligible Linux AArch64 worker can retain clades of height
+three with a private limit of 128 MiB and 8,192 entries. The
+scope covers 1,023–2,047 species-tree nodes with the default
+memory policy. Only the independent positive-η NNI workers
+use the larger allowance. The ordinary receiving evaluator
+still verifies close placements in cursor order.
+
+Both Shirokane pairs scored all 19,996 placements after the
+initial tree. The candidate ran first for GTR+R4 and second
+for LG+R4. At the same 19,997 evaluations, likelihoods, fitted
+trees, ordered traces and independently computed RF matched.
+
+| Job and model | Whole wall s | Process CPU s | Peak RSS MiB | Reconciliation joins | RF |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 135278849 GTR+R4 | 298.73 → 286.72 | 868.52 → 781.08 | 3148.94 → 3491.31 | 2733688 → 2382186 | 126 |
+| 135278850 LG+R4 | 209.10 → 195.66 | 897.69 → 802.17 | 6007.94 → 6347.38 | 2738525 → 2362225 | 120 |
+
+Competing activity was 3.33 → 3.47 and 0.02 → 0.05
+equivalent cores. Earlier independent tests with the larger
+cache on both the receiver and workers gave 175.72 → 155.65
+seconds for GTR+R4 (135278645) and 217.83 → 192.23 seconds for
+LG+R4 (135278646), with exact scientific outputs. The
+deeper cache at 64 MiB exhibited a long stall in the earlier
+protein benchmark. The installed build passed 78 AArch64
+CTests and 111 macOS CTests. The Mac executable independently
+verified all 560 standing fits.
+
 ### Bounds on compact species-count storage
 
 Native job 134468666 sampled 94 live-cache states in the registered 40-evaluation Simulation A prefix. At the largest observed sample, 3,327 handles referred to 3,308 distinct count rows with 12.62 MiB of payload. A bound covering the cache and its transient owners put complete removal at 13.01 MiB and byte-wide packing at 9.76 MiB before metadata. The largest species multiplicity was 16. All sampled base and outer-rotation counts matched their corresponding mixed parent; the inner rotations had their own counts. Scores, scientific output and same-source work remained exact in the observer. The measured savings bound fell below the 16 MiB screen, so the count changes are held. [Machine-readable evidence](dtlx-cross-parent-means-20261205.json.gz)
