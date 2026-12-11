@@ -158,3 +158,33 @@ fitted-tree replays on Shirokane are queued as job 135260435.
 The signed command lines, binary and input digests, observations,
 and output inventories are stored in the Shirokane study archive
 `/opt/benchmark/user/local-benchmarks/aioi-20261211-cycle.ubvP0UuG`.
+
+## Common scoring of the historical Simulation B endpoints
+
+Shirokane job 135288373 rescored the two 12-hour aioi DTLX trees
+and the two ordinary-stop GeneRax DTL trees on the same signed
+Simulation B inputs. Each alignment contains 10,000 gene copies.
+IQ-TREE 3.1.4 refitted the branch lengths and substitution model
+on each fixed topology from the emitted and equal-length starts.
+The common joint score adds the better of those two sequence
+likelihoods to the best of all 19,997 root scores under the
+registered fixed-rate DTL model. RF is unrooted distance to the
+simulated tree. The common scores use this same procedure on
+all four trees.
+
+| Alignment and model | Inference program | Version | Original stop | Original wall s | RF | Common sequence log-likelihood | Common DTL log-likelihood | Common joint log-likelihood |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 768 nt GTR+R4 | GeneRax DTL | 2.1.3 | Ordinary | 49724.39 | 44 | −2791141.7372 | −36392.92525 | −2827534.66245 |
+| 768 nt GTR+R4 | aioi DTLX | 0.1.56-dev | 12-hour search ceiling | 43202.94 | 22 | −2791147.3737 | −36392.92522 | −2827540.29892 |
+| 256 aa LG+R4 | GeneRax DTL | 2.1.3 | Ordinary | 156933.51 | 156 | −1281023.7668 | −36392.92569 | −1317416.69249 |
+| 256 aa LG+R4 | aioi DTLX | 0.1.56-dev | 12-hour search ceiling | 43205.02 | 42 | −1281063.1297 | −36392.92536 | −1317456.05506 |
+
+The final trees differed by RF 26 for DNA and 114 for protein.
+GeneRax trees scored 5.63647 and 39.36257 log-likelihood units higher
+under the common objective. The two fixed-rate DTL contributions
+within each alphabet differed by less than 0.00034 log units.
+The original runtime values reflect the stopping rules shown in
+the table. The separate rescoring job verified the original tree
+identities and input hashes. Its archive inventory has 68 verified
+members, including both sequence refits and the all-root DTL output
+for each endpoint. [Common scoring protocol](../../benchmarks/shirokane_six_20261206/README.md)
