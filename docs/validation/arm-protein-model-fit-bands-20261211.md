@@ -94,6 +94,36 @@ RSS was 4001.38 → 4002.00 MiB on pca07. The native one-worker
 standing suite (135281148) verified all 560 rows and all 336 paired
 fitted models, diagnostics and ordered traces.
 
+## Share exact branch lengths in private AArch64 site bands
+
+Each eligible private fixed-tree LG+R4 site band uses one transition
+matrix per distinct binary64 branch length. The first edge in the
+original postorder publishes the matrix. Fit replicas share the
+matrix index layout and keep private mutable matrices. The existing
+admission rule requires at least about one eighth of the edges to
+share an exact length. It preserves the ordinary allocation for
+near-unique trees.
+
+These comparisons fixed branch lengths and ended at the common
+350-evaluation ceiling. The fitted coefficients, likelihoods, output
+trees with branch lengths, and ordered traces matched in every pair.
+Kew 4.0 locus 4471 had 10,000 tips and 472 amino-acid columns. The
+paired Kew trees had RF zero. The 10,000-copy near-unique Simulation B
+control had 256 amino-acid columns and retained RF 120 to truth.
+
+| Job | Input and pinned cores | Wall s | CPU s | Peak RSS MiB | Other busy core equivalents |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 135284034 | Kew, 8 | 361.56 → 356.76 | 1115.42 → 1092.13 | 11357.75 → 10679.56 | 0.67 → 1.59 |
+| 135284035 | Kew, 16 | 332.51 → 311.74 | 1161.10 → 1071.83 | 22580.88 → 21221.38 | 0.00 → 0.19 |
+| 135284036 | Simulation B, 16 | 147.55 → 146.38 | 752.67 → 748.33 | 10903.62 → 10903.69 | 1.86 → 0.89 |
+
+Earlier native repeats 135283340 and 135283341 also matched their
+outputs. Eight-core Kew time was 1019.18 → 970.88 seconds with about
+5.2 other busy cores in each arm. Sixteen-core Kew time was
+341.18 → 322.36 seconds. The installed GNU build 135284033 passed
+78 native CTests. macOS passed 111 CTests and matched the [560
+standing results](../five_method_comparison.md).
+
 ## Concurrent initial fit trials on 16 cores
 
 For the same eligible AArch64 banded workspace, an initial fit with 16

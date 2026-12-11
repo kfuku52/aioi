@@ -3911,8 +3911,15 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
             fixed_partials=matching_bands ? matching_bands->lanes.front()->impl_->fixed_root
                                         : make_fixed_root_partials(tree);
         }
-        owner.release_workspace();
         const auto& full = kernel.patterns;
+        auto matrix_layout=matrix_plan;
+        if(!matrix_layout && fixed_partials && full.masks.size()<=512 &&
+           supports_arm_two_bands(kernel,matrix_fit)) {
+            // Each exact branch length needs one matrix per private handle.
+            matrix_layout=matching_bands ? matching_bands->lanes.front()->impl_->fixed_matrices
+                                         : plan_fixed_root_matrices(tree);
+        }
+        owner.release_workspace();
         for (std::size_t lane = 0; lane <= count; ++lane)
             offsets[lane] = lane * full.masks.size() / count;
         for (std::size_t lane = 0; lane < count; ++lane) {
@@ -3925,7 +3932,7 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
                     {full.weights.begin() + begin, full.weights.begin() + end}});
             lanes[lane].reset(new SequenceLikelihood(
                 std::make_unique<Impl>(std::move(part), kernel.substitution, kernel.incremental, false, 0,
-                                       fixed_partials,true,matrix_plan,false,lg_row_pad)));
+                                       fixed_partials,true,matrix_layout,false,lg_row_pad)));
             lanes[lane]->set_model_fit_workers(lane_workers);
             if (full.masks.size() == lg_interned_two_patterns &&
                 (!lanes[lane]->impl_->fixed_root || lanes[lane]->impl_->fixed_matrices != matrix_plan))
@@ -3972,7 +3979,7 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
             source.substitution.rates.size()!=Batch::categories)
             return false;
         for (const auto* band:bands)
-            if (band->fixed_root!=source.fixed_root || band->fixed_matrices || band->handle<0 ||
+            if (band->fixed_root!=source.fixed_root || band->fixed_matrices!=source.fixed_matrices || band->handle<0 ||
                 band->backend!=source.backend || band->model_token!=source.model_token ||
                 !band->matrix_lengths.empty() || band->matrix_lengths.capacity()<nodes ||
                 band->transition_cache.size()!=source.transition_cache.size() ||

@@ -1,3 +1,23 @@
+## December 11 — Share exact branch lengths in private AArch64 LG fits
+
+All 560 one-worker JC fits passed with a common 60-second wall ceiling.
+The 336 fresh aioi fits at 23:28:09–23:30:24 JST on December 11 matched
+the preceding fitted outputs, diagnostics and ordered search traces.
+The 224 GeneRax timings reuse exact keys and verified inventories
+from October 13 at 17:18:28–17:19:23 JST. Missing, unavailable, failed,
+partial and timed-out counts were zero. The ceiling permits different
+consumed wall times and evaluation counts.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 0.2543 | 7.09 |
+| aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 0.2363 | 7.34 |
+| aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 0.5875 | 9.27 |
+
+[Native fixed-tree LG+R4 measurements](validation/arm-protein-model-fit-bands-20261211.md#share-exact-branch-lengths-in-private-aarch64-site-bands)
+
 ## December 11 — Two AArch64 workers per nonzero transfer diagnostic
 
 All 560 one-worker JC fits passed with a common 60-second wall ceiling.

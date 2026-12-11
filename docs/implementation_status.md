@@ -1,3 +1,15 @@
+## December 11 — Share exact branch lengths in private AArch64 LG fits
+
+Eligible private LG+R4 model-fit workspaces reuse one transition matrix
+per exact branch length. The 10,000-tip Kew locus 4471 comparison at
+350 evaluations took 332.51 → 311.74 seconds on 16 pinned cores,
+with peak RSS 22580.88 → 21221.38 MiB. The eight-core run used
+11357.75 → 10679.56 MiB. The fitted models, likelihoods, trees,
+RF and ordered traces matched. The near-unique Simulation B control
+retained its previous matrix layout. Native AArch64 passed 78 CTests.
+macOS passed 111 and verified all 560 standing fits.
+[Fixed-tree measurements](validation/arm-protein-model-fit-bands-20261211.md#share-exact-branch-lengths-in-private-aarch64-site-bands)
+
 ## December 11 — Two AArch64 workers per nonzero transfer diagnostic
 
 Eligible positive-eta DTLX fits at zero transfer now use two workers
