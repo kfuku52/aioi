@@ -1,3 +1,24 @@
+## December 11 — Parallel positive-eta DTLX rate diagnostics
+
+The integrated macOS Release executable submitted the registered 112 inputs
+with a single worker and a 60-second wall ceiling. All 560 jobs succeeded,
+with zero missing, partial, unavailable, failed or timed-out rows. All 336
+fresh aioi fits ran on December 11 at 15:49:52–15:52:03 JST and matched
+the preceding fitted results and ordered traces. The 224 GeneRax results
+used verified exact keys from October 13 at 17:18:28–17:19:23 JST.
+Measured times reflect those execution windows. The separate Shirokane
+benchmarks exercised the new large multiworker path.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0.1336 | 0.2423 | 7.11 |
+| aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 0.2262 | 7.27 |
+| aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 0.5616 | 9.20 |
+
+[Large Shirokane X1 runs](validation/positive-dtlx-parallel-rate-diagnostics-20261211.md)
+
 ## December 11 — Two BEAGLE site bands for AArch64 LG+R4 fits
 
 Shirokane job 135267055 reproduced all 560 scientific rows and

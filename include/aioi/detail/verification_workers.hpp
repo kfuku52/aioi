@@ -11,8 +11,10 @@ constexpr unsigned postsearch_diagnostic_workers(unsigned requested,bool memory_
         std::size_t tips,std::size_t species_nodes) noexcept {
     if(requested<=1 || memory_limited || !constant_undated || tips<1000) return 1;
     if(reconciliation=="DTL") return std::min(requested,max_postsearch_workers);
-    if(reconciliation=="DTLX" && eta==0 && requested>=max_postsearch_workers &&
-       tips>=8192 && species_nodes>=1999) return max_postsearch_workers;
+    if(reconciliation=="DTLX" && tips>=8192 && species_nodes>=1999) {
+        if(eta>0) return std::min(requested,max_postsearch_workers);
+        if(eta==0 && requested>=max_postsearch_workers) return max_postsearch_workers;
+    }
     return 1;
 }
 inline thread_local unsigned verification_workers=1;

@@ -1,3 +1,14 @@
+## December 11 — Parallel positive-eta DTLX rate diagnostics
+
+Eligible 10,000-copy DTLX final diagnostics use up to four workers for the
+changed DTL rates. At the same evaluation ceiling on eight Shirokane cores,
+the diagnostic stage took 398.17 → 103.66 seconds on X1 B GTR+R4 and
+134.08 → 39.03 seconds on X1 A LG+R4. All diagnostics, likelihoods, fitted
+parameters, output trees, RF and traces matched. GNU peak RSS changed by less
+than 0.1 MiB in both pairs. The integrated macOS build passed 111 CTests,
+two focused sanitizer tests, and the verified 560-fit standing comparison.
+[Measurements and scope](validation/positive-dtlx-parallel-rate-diagnostics-20261211.md)
+
 ## December 11 — Two BEAGLE site bands for AArch64 LG+R4 fits
 
 The eligible fixed-tree fit uses two contiguous site bands and sums
