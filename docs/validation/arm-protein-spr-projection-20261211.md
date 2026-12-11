@@ -90,3 +90,19 @@ the midpoint scorer took 59.14 → 44.98 seconds and the whole run
 1484.74 → 1443.80 seconds. Process CPU was 3604.07 → 3583.69 seconds
 and peak RSS was 5354.56 → 5354.94 MiB. Competing activity was
 0.45 → 0.09 core equivalents. Model fitting dominated both arms.
+
+## Missing-tip projection reuse experiment
+
+A separate prototype sampled the alignment's missing calls and reused
+the all-state tip projection within each site block on gap-heavy inputs.
+The signed 300,000-placement Kew replay, 135270366, matched every
+binary64 score and took 42.84 → 40.11 seconds. Its low-gap Simulation
+B control, 135270367, matched every score at 70.95 → 71.21 seconds.
+
+In the installed Kew comparison 135270833, the same 1,000,000-work
+endpoint reproduced the fitted model, scores, tree and trace.
+Midpoint scoring took 178.72 → 178.17 seconds, whole wall was
+1696.36 → 1720.38 seconds and peak RSS was 7274.75 → 7274.69 MiB.
+Other activity was 2.46 → 2.63 core equivalents. The installed
+midpoint result did not establish a useful speedup and the prototype
+remains outside the default scorer.

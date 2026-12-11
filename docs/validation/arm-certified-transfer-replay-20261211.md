@@ -123,3 +123,10 @@ keys. Native job 135271346 verified 560 scientific results, the
 field increased in 91 fits by 1,632 to 2,696 bytes. Remaining
 diagnostic fields matched. Jobs 135271342 and 135271344 check the
 full search on simulated GTR+R4 and LG+R4 inputs.
+
+The corresponding GTR+R4 holdouts reached 1,200 evaluations in
+23.94 → 22.12 seconds for OG0000042 (135275750.1) and
+20.64 → 16.72 seconds for OG0000057 (135275751.9), averaging
+two observations per arm. Peak RSS changed by at most 0.06 MiB.
+Fitted scores, trees, traces and all 19 diagnostics matched.
+Competing activity was about 0.05 core equivalents or less.

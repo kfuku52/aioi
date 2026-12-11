@@ -50,3 +50,10 @@ reports 72 additional accounted bytes for three backend cache
 headers. Native job 135271442 verified those same 560 results,
 336 fitted states and ordered traces and the corresponding
 72-byte accounting change.
+
+The installed GTR+R4 replay 135271440 also completed one full
+NNI round at 19,997 evaluations with RF 126. Both arms accepted
+the same move and reproduced the same fitted score, trace and tree.
+Wall was 942.96 → 887.28 seconds, process CPU 971.50 → 916.32
+seconds and peak RSS 2572.94 → 2592.12 MiB. Other activity was
+0.73 → 0.49 core equivalents.
