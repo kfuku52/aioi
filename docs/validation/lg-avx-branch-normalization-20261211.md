@@ -37,12 +37,15 @@ wall time was 523.61 → 538.57 seconds, CPU was 1623.15 →
 1602.65 seconds, and other activity was 1.29 → 2.20 equivalent
 cores. Both arms returned identical outputs and RF 118 to truth.
 
-Two integrated fixed positive-η empirical pairs also matched all
-scientific outputs at 160,000 evaluations. The 502-copy LG+R4/DTLX
-OG0000042 pair took 91.08 → 93.32 seconds, and the 524-copy
-OG0000038 pair took 115.62 → 109.89 seconds. Other pinned activity
-was 2.17 → 2.50 and 2.80 → 2.47 cores, respectively (135245438.2
-and 135245438.4).
+Three integrated fixed positive-η empirical pairs also matched all
+scientific outputs at the same counted work in each pair. The
+502-copy LG+R4/DTLX OG0000042 pair took 91.08 → 93.32 seconds,
+and the 524-copy OG0000038 pair took 115.62 → 109.89 seconds.
+Both ran to 160,000 evaluations (135245438.2 and 135245438.4).
+The 600-copy OG0000035 pair stopped at 159,999 evaluations in
+386.07 → 377.19 seconds (135245438.6), with peak RSS 820.23 →
+819.71 MiB. Other pinned activity across the three pairs was
+2.17 → 2.50, 2.80 → 2.47 and 2.19 → 2.36 equivalent cores.
 
 The Mac Release/reference build passed 111 tests and its executable
 matched all 560 previous standing execution keys. The independent
