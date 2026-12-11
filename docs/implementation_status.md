@@ -1,3 +1,14 @@
+## December 12 — Share LG+R4 SPR matrix projections on Apple silicon
+
+Eligible large unrestricted LG+R4 placement scores use the ordered
+paired-site kernel. On 10,000-tip Simulation B, the installed DTLX
+comparison took 57.14 → 52.28 seconds at 1,500,000
+evaluations. In the 10,000-tip Kew 4471 sequence ML fit, the midpoint
+phase took 26.39 → 22.54 seconds. The fitted models, likelihoods,
+trees, RF and ordered traces matched. The Release/reference build
+passed 111 CTests and verified 560 standing fits.
+[Benchmarks and numerical checks](validation/unrestricted-spr-site-workers-20261211.md#share-lg-attachment-projections-on-apple-silicon)
+
 ## December 12 — Screen direct SPR placements with zero reconciliation likelihood
 
 Eligible finite-radius SPR scans charge the original comparisons while

@@ -86,11 +86,11 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(aarc
 endif()
 # AppleClang's scalar 20-state spectral dot product contracts a different
 # suffix under -O1, UBSan, or a custom FP mode. Match its two verified
-# configurations when interchanging the state loops in likelihood.cpp.
+# configurations for the ordered likelihood and SPR projections.
 if(CMAKE_CXX_COMPILER_ID STREQUAL "AppleClang" AND CMAKE_CXX_FLAGS STREQUAL "" AND NOT AIOI_ENABLE_SANITIZERS)
     if(CMAKE_CXX_FLAGS_RELEASE STREQUAL "-O3 -DNDEBUG")
-        set_property(SOURCE src/sequence/likelihood.cpp APPEND PROPERTY COMPILE_DEFINITIONS
-            "$<$<CONFIG:Release>:AIOI_ORDERED_APPLE_TRANSITION=1>")
+        set_property(SOURCE src/sequence/likelihood.cpp src/sequence/spr_likelihood.cpp
+            APPEND PROPERTY COMPILE_DEFINITIONS "$<$<CONFIG:Release>:AIOI_ORDERED_APPLE_TRANSITION=1>")
     endif()
     if(CMAKE_CXX_FLAGS_RELWITHDEBINFO STREQUAL "-O2 -g -DNDEBUG")
         set_property(SOURCE src/sequence/likelihood.cpp APPEND PROPERTY COMPILE_DEFINITIONS

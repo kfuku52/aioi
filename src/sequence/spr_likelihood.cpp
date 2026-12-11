@@ -28,12 +28,19 @@
 #if AIOI_NATIVE_AVX20_ENABLED
 #include <immintrin.h>
 #endif
-#if defined(__linux__) && defined(__aarch64__) && defined(__GNUC__) && !defined(__clang__) && __GNUC__ == 13 && \
-    defined(AIOI_ARM_ORDERED_RELEASE) && defined(NDEBUG) && defined(__OPTIMIZE__) && !defined(__FAST_MATH__)
+#if ((defined(__linux__) && defined(__aarch64__) && defined(__GNUC__) && !defined(__clang__) && __GNUC__ == 13 && \
+    defined(AIOI_ARM_ORDERED_RELEASE)) || \
+    (defined(__APPLE__) && defined(__aarch64__) && defined(__apple_build_version__) && __clang_major__ == 21 && \
+    defined(AIOI_ORDERED_APPLE_TRANSITION))) && defined(NDEBUG) && defined(__OPTIMIZE__) && !defined(__FAST_MATH__)
 #include <arm_neon.h>
 #include <cstdlib>
 #include <string_view>
 #define AIOI_ARM_PROTEIN_SPR 1
+#if defined(__APPLE__)
+#define AIOI_SPR_UNROLL_PROJECTIONS _Pragma("unroll 10")
+#else
+#define AIOI_SPR_UNROLL_PROJECTIONS _Pragma("GCC unroll 10")
+#endif
 #endif
 
 namespace aioi::detail {
@@ -324,20 +331,20 @@ void project_protein_arm(const Matrix<20>& a,const Matrix<20>& b,const Site<20>&
     constexpr unsigned states=20,lanes=states/2;
     for(unsigned k=0;k<4;++k) {
         float64x2_t left[lanes],right[lanes];
-        #pragma GCC unroll 10
+        AIOI_SPR_UNROLL_PROJECTIONS
         for(unsigned i=0;i<lanes;++i) {
             left[i]=vmulq_n_f64(vld1q_f64(a[k].data()+2*i),inside.values[k][0]);
             if constexpr(Pair) right[i]=vmulq_n_f64(vld1q_f64(b[k].data()+2*i),inside.values[k][0]);
         }
         for(unsigned j=1;j<states;++j) {
             const double partial=inside.values[k][j];
-            #pragma GCC unroll 10
+            AIOI_SPR_UNROLL_PROJECTIONS
             for(unsigned i=0;i<lanes;++i) {
                 left[i]=vfmaq_n_f64(left[i],vld1q_f64(a[k].data()+j*states+2*i),partial);
                 if constexpr(Pair) right[i]=vfmaq_n_f64(right[i],vld1q_f64(b[k].data()+j*states+2*i),partial);
             }
         }
-        #pragma GCC unroll 10
+        AIOI_SPR_UNROLL_PROJECTIONS
         for(unsigned i=0;i<lanes;++i) {
             vst1q_f64(first.values[k]+2*i,left[i]);
             if constexpr(Pair) vst1q_f64(second.values[k]+2*i,right[i]);
@@ -354,7 +361,7 @@ void project_protein_arm_site_pair(const Matrix<20>& matrix,
     constexpr unsigned states=20,lanes=states/2;
     for(unsigned k=0;k<4;++k) {
         float64x2_t left[lanes],right[lanes];
-        #pragma GCC unroll 10
+        AIOI_SPR_UNROLL_PROJECTIONS
         for(unsigned i=0;i<lanes;++i) {
             const auto coefficient=vld1q_f64(matrix[k].data()+2*i);
             left[i]=vmulq_n_f64(coefficient,first.values[k][0]);
@@ -362,14 +369,14 @@ void project_protein_arm_site_pair(const Matrix<20>& matrix,
         }
         for(unsigned j=1;j<states;++j) {
             const double a=first.values[k][j],b=second.values[k][j];
-            #pragma GCC unroll 10
+            AIOI_SPR_UNROLL_PROJECTIONS
             for(unsigned i=0;i<lanes;++i) {
                 const auto coefficient=vld1q_f64(matrix[k].data()+j*states+2*i);
                 left[i]=vfmaq_n_f64(left[i],coefficient,a);
                 right[i]=vfmaq_n_f64(right[i],coefficient,b);
             }
         }
-        #pragma GCC unroll 10
+        AIOI_SPR_UNROLL_PROJECTIONS
         for(unsigned i=0;i<lanes;++i) {
             vst1q_f64(output_first.values[k]+2*i,left[i]);
             vst1q_f64(output_second.values[k]+2*i,right[i]);

@@ -179,3 +179,42 @@ Eight-core Shirokane process pairs reached the same 1,500,000-evaluation checkpo
 | Kew locus 4471, 10,000 tips and 472 sites, baseline first | 135285430, pca17 | 436.92 → 430.45 | 799.62 → 779.41 | 224.03 → 218.15 | 7264.19 → 7264.12 | 3.49 → 3.53 |
 
 Values run from baseline to candidate. Other activity is average CPU time from other processes divided by elapsed time across all eight pinned cores. The isolated scorer matched every binary64 score in 240,000 placements per alignment. On Kew, total elapsed was 44.21 and 46.10 seconds for the two baseline observations and 41.01 seconds with paired sites. On Simulation B it was 41.70 and 39.05 seconds for the two baselines and 38.69 with paired sites. The separate Simulation B arithmetic audit compared every projected site row and all 40,000 placement scores. The signed Shirokane receipts are 135284219–135284221. Release build 135285428 passed all 78 GNU AArch64 CTests.
+
+## Share LG attachment projections on Apple silicon
+
+AppleClang 21 arm64 Release builds use the existing ordered two-site
+kernel in the eligible large unrestricted LG+R4 scorer. At normal
+floating-point settings, it reuses matrix coefficients between sites
+and keeps the state and site accumulation order. Singly observed tips
+use the same one-hot projection as the GNU AArch64 scorer.
+
+The isolated trials compared all 240,000 ordered placement scores
+byte for byte for each dataset with eight requested workers on an
+M2 Max. The score phase took 8.69 → 7.24 seconds for 10,000-copy
+Simulation B with 256 protein columns and 15.95 → 13.24 seconds for
+the 10,000-taxon Kew 4471 alignment with 472 columns. An additional
+Simulation B audit matched the original projection bits and scale
+for every row scored in its 10,000-placement window.
+
+The installed binaries used fixed DTLX parameters with positive loss
+and fixed branches on Simulation B. The Kew run used sequence-only
+ML and fitted branches and FreeRate parameters. Both pairs reached
+their evaluation ceilings, with the candidate run first for Simulation
+B and second for Kew. Each pair matched all returned likelihood
+components, fitted parameters, tree bytes and ordered trace. RF is
+relative to the generating tree for Simulation B and the input tree
+for Kew. Paired RF is zero for each dataset.
+
+| Dataset | Columns | Evaluations | Topology candidates | Wall s | SPR midpoint s | CPU s | Peak RSS MiB | Objective | RF |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Simulation B | 256 | 1,500,000 | 1,500,000 | 57.14 → 52.28 | 29.67 → 24.98 | 203.58 → 175.16 | 5065.78 → 5065.25 | -1346706.37189566484 | 118 |
+| Kew 4471 | 472 | 1,850,000 | 668,233 | 294.98 → 286.86 | 26.39 → 22.54 | 974.20 → 944.85 | 5726.89 → 5690.69 | -580526.85706465400 | 132 |
+
+A smaller Kew checkpoint at 1,060,000 evaluations stayed in
+initialization and did not reach unrestricted midpoint scoring.
+The Release/reference build passed all 111 CTests. The signed input
+manifests, raw commands, profiles and endpoint records are under
+`apple-lg-broad-spr-projection-dec12-mac` and
+`apple-lg-broad-spr-projection-dec12-integrated-mac` in the December
+11–12 benchmark workspace.
+[Standing five-method comparison](../five_method_comparison.md)
