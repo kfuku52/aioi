@@ -1,3 +1,13 @@
+## December 11 — Sixteen AArch64 GTR+R4 reconciliation workers for NNI
+
+The eligible 10,000-copy GTR+R4 DTLX pair on 16 cores took
+167.92 → 134.21 seconds at 19,997 evaluations, with matching
+likelihoods, tree, RF 126 and trace. Peak RSS was 3492.31 →
+4553.75 MiB. The fixed-model comparison ended after one round.
+GNU AArch64 passed 78 CTests. macOS passed 111 CTests and
+verified all 560 exact standing execution keys and inventories.
+[Installed and prototype NNI timings](validation/dtlx-cross-parent-means-20261205.md#sixteen-positive-eta-nni-workers-for-large-aarch64-dna-fits)
+
 ## December 11 — Eight concurrent LG+R4 fit trials on AArch64
 
 Eligible initial fits with recycled site bands and at least 16

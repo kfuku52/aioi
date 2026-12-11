@@ -353,6 +353,38 @@ protein benchmark. The installed build passed 78 AArch64
 CTests and 111 macOS CTests. The Mac executable independently
 verified all 560 standing fits.
 
+### Sixteen positive-eta NNI workers for large AArch64 DNA fits
+
+Eligible GNU 13 AArch64 Release DNA runs can use 16 private
+reconciliation scorers when requested. The existing positive-eta
+admission checks apply, with at least 8,192 gene copies and
+1,023 species-tree nodes for this width. The ordered receiver
+retains ordinary likelihood verification for close placements.
+
+All three Shirokane comparisons used 16 pinned physical cores and
+scored 19,996 NNI placements from the same starting tree with
+GTR+R4, fixed root, fixed model and eta 0.35. All returned RF 126,
+identical scores, branch-labelled trees and ordered traces at 19,997
+evaluations. Both arms in the installed comparison returned joint
+log likelihood −7,095,943.667928963. The benchmark used one round.
+
+| Job | Build | Whole wall s | Process CPU s | GNU peak RSS MiB | Other busy core equivalents |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| 135281150 | Prototype | 151.55 → 119.72 | 782.49 → 924.43 | 3492.25 → 4553.88 | 0.92 → 1.42 |
+| 135281409 | Installed | 167.92 → 134.21 | 804.45 → 949.68 | 3492.31 → 4553.75 | 5.37 → 4.16 |
+
+An earlier candidate-first prototype (135280135) also matched the
+19,997-evaluation endpoint at 171.31 → 137.22 seconds. Its competing
+activity was 3.22 → 1.46 core equivalents. The installed pair ran
+baseline first on pca32. Its independent archive and member digests
+were verified. The wider search reduced elapsed time with roughly
+one additional GiB of peak RAM and higher process CPU time.
+
+The installed AArch64 build passed 78 CTests (135281407). The integrated
+macOS build passed 111 CTests and verified the unchanged executable's
+560 cached execution keys and 336 exact fitted states and traces.
+[Standing five-method comparison](../five_method_comparison.md)
+
 ### Bounds on compact species-count storage
 
 Native job 134468666 sampled 94 live-cache states in the registered 40-evaluation Simulation A prefix. At the largest observed sample, 3,327 handles referred to 3,308 distinct count rows with 12.62 MiB of payload. A bound covering the cache and its transient owners put complete removal at 13.01 MiB and byte-wide packing at 9.76 MiB before metadata. The largest species multiplicity was 16. All sampled base and outer-rotation counts matched their corresponding mixed parent; the inner rotations had their own counts. Scores, scientific output and same-source work remained exact in the observer. The measured savings bound fell below the 16 MiB screen, so the count changes are held. [Machine-readable evidence](dtlx-cross-parent-means-20261205.json.gz)

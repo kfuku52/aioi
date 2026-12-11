@@ -1,3 +1,15 @@
+## December 11 — Sixteen AArch64 GTR+R4 reconciliation workers for NNI
+
+The current integrated macOS executable verified 560 exact execution
+keys and output inventories under the common 60-second one-worker JC
+protocol. Every method completed 112/112 inputs. Missing, unavailable,
+failed, partial and timed-out counts were zero. The timing and RF values
+are in the following comparison. All 336 aioi measurements on
+December 11 at 22:04:57–22:07:10 JST and 224 GeneRax measurements on
+October 13 at 17:18:28–17:19:23 JST were reused. All 336 fitted
+diagnostics and ordered trace pairs matched.
+[Installed AArch64 NNI measurements](validation/dtlx-cross-parent-means-20261205.md#sixteen-positive-eta-nni-workers-for-large-aarch64-dna-fits)
+
 ## December 11 — Eight concurrent LG+R4 fit trials on AArch64
 
 The integrated Mac executable verified all 560 one-worker JC runs

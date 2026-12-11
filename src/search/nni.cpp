@@ -1328,7 +1328,16 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 const auto* dtl=dynamic_cast<const UndatedDtl*>(model.reconciliation);
                 if(dtl && dtl->supports_positive_nni_workers()) positive_dtl=dtl;
             }
-            const auto positive_workers=std::min(options.spr_scoring_workers,8u);
+            unsigned positive_worker_limit=8;
+#if defined(__linux__) && defined(__aarch64__) && defined(__GNUC__) && !defined(__clang__) && \
+    __GNUC__ == 13 && defined(AIOI_ARM_ORDERED_RELEASE) && defined(__OPTIMIZE__) && defined(NDEBUG) && !defined(__FAST_MATH__)
+            // On the larger DNA workspace, sixteen private scorers shorten
+            // the ordered reconciliation phase with a bounded extra cache.
+            if(positive_dtl && substitution.states==4 && taxa>=8192 && options.spr_scoring_workers>=16 &&
+               positive_dtl->extinction().size()>=1023)
+                positive_worker_limit=16;
+#endif
+            const auto positive_workers=std::min(options.spr_scoring_workers,positive_worker_limit);
             std::size_t positive_begin=0;
             auto start_positive_scores=[&](std::size_t begin) {
                 try {
