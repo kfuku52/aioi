@@ -100,6 +100,44 @@ varied from 0.01 to 1.14 core equivalents in GTR+R4 and from 0.01 to
 The inference comparisons separately exercise ordered candidate
 selection, branch scoring, the fitted output and the search deadline.
 
+### Ordered CLI replays and wall limits
+
+Shirokane jobs 135275620 and 135275621 exercised the installed
+experimental scorer on the same X1 trees with eight pinned cores,
+fixed branches and fixed DTL and FreeRate parameters. The DNA fit
+used eta 0.35 and the protein fit eta 0.45. Each arm examined all
+19,996 proposals and one initial tree, accepted one NNI and stopped
+at the one-round limit. Tree, fitted state, ordered search trace
+and final independently verified likelihoods matched exactly.
+
+| Job | Model | Wall s | Process CPU s | Peak RSS MiB | Joint log likelihood | RF to truth |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| 135275620 | GTR+R4 | 890.55 → 197.55 | 919.96 → 1065.33 | 2592.12 → 3149.56 | −7,095,943.667929 | 126 |
+| 135275621 | LG+R4 | 932.35 → 274.61 | 961.47 → 1110.04 | 5711.00 → 6010.94 | −4,387,005.822484 | 120 |
+
+The GTR baseline ran first. Competing activity was 1.38 → 0.41
+equivalent cores. The LG candidate ran first. Competing activity
+was 0.74 → 0.46 in baseline-to-candidate order. The experiment archives
+and member inventories passed independent digest verification.
+
+The DNA wall tests measured how much of the ordered scan each arm
+completed. At a 90-second search ceiling (135275622)
+both arms spent their allowance before scoring any NNI. At 135
+seconds (135276269), both arms hit the ceiling during the scan
+and returned the same verified tree, likelihood and RF 126. The
+ordinary cursor charged 2,824 evaluations and the independent
+lanes published an ordered prefix of 2,337 evaluations. At 180 seconds
+(135275973), the ordinary cursor hit the wall ceiling with 3,851
+evaluations. Parallel scoring finished the full 19,997-evaluation
+round and returned the same endpoint. Competing activity differed
+in the 180-second case. These runs have different completed work.
+
+The separate 650,000-evaluation GTR fit control (135275978)
+kept branch and parameter fitting enabled. It reached the
+evaluation cap before NNI scoring. Both arms returned RF 128
+and the same verified fitted endpoint. Its wall measurement
+does not include work from the experimental NNI scorer.
+
 ### Bounds on compact species-count storage
 
 Native job 134468666 sampled 94 live-cache states in the registered 40-evaluation Simulation A prefix. At the largest observed sample, 3,327 handles referred to 3,308 distinct count rows with 12.62 MiB of payload. A bound covering the cache and its transient owners put complete removal at 13.01 MiB and byte-wide packing at 9.76 MiB before metadata. The largest species multiplicity was 16. All sampled base and outer-rotation counts matched their corresponding mixed parent; the inner rotations had their own counts. Scores, scientific output and same-source work remained exact in the observer. The measured savings bound fell below the 16 MiB screen, so the count changes are held. [Machine-readable evidence](dtlx-cross-parent-means-20261205.json.gz)
