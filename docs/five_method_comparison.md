@@ -1,3 +1,43 @@
+## December 11 — Grouped final verification on Linux AArch64
+
+The Mac executable reproduced all 560 results from verified exact
+execution keys. The 336 aioi entries were measured December 11,
+10:17:23–10:19:33 JST. The 224 GeneRax entries were measured October 13,
+17:18:28–17:19:23 JST. The registered one-worker JC comparison used
+a 60-second wall ceiling and a 500,000-evaluation ceiling for aioi.
+All 560 output inventories and 1,120 RF checks passed.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112 / 112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112 / 112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.56-dev | 112 / 112 | 112 | 0.1336 | 0.2440 | 7.06 |
+| aioi DTL | 0.1.56-dev | 112 / 112 | 112 | 0.1046 | 0.2293 | 7.31 |
+| aioi DTLX | 0.1.56-dev | 112 / 112 | 112 | 0.0866 | 0.5688 | 9.24 |
+
+Shirokane job 135257039 used one Neoverse-N1 core on pca21.
+The baseline executed 560 runs from 11:08:08 to 11:20:27 JST.
+The candidate executed 336 aioi fits from 11:20:52 to
+11:33:03 JST and reused the 224 same-job GeneRax failure records.
+The audit independently verified 1,120 output inventories and
+1,344 RF values across the two builds. Model, scores, tree and
+search fields matched for all 336 paired aioi fits.
+
+| Method | Version | Success / planned | Partial | Failed | Timeout | Missing | Candidate reused |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 0 / 112 | 0 | 112 | 0 | 0 | 112 |
+| GeneRax DTL | 2.1.3 | 0 / 112 | 0 | 112 | 0 | 0 | 112 |
+| aioi DL | 0.1.56-dev | 112 / 112 | 0 | 0 | 0 | 0 | 0 |
+| aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0 | 0 | 0 | 0 |
+| aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0 | 0 | 0 | 0 |
+
+Both GeneRax methods aborted after a child topology optimizer crashed.
+The Bioconda AArch64 pilot 135259079 reproduced the failure on its
+one registered input for both GeneRax methods. Zero inputs yielded
+outputs from all five methods on Shirokane AArch64. The separate
+eight-core verification benchmark used GTR+R4 and LG+R4.
+[Verification speed and experimental conditions](validation/grouped-dense-verification-20261211.md)
+
 ## December 11 — Four concurrent serial FreeRate fitting trials
 
 The Mac candidate ran 336 fresh aioi fits from 10:17:23 to

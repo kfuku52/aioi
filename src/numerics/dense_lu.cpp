@@ -30,6 +30,8 @@ bool reference_lu_supports_four_workers() {
 bool reference_lu_supports_eight_workers() {
 #if AIOI_NATIVE_AVX20_ENABLED
     return dense_avx::available_512();
+#elif defined(__linux__) && defined(__aarch64__) && defined(__GNUC__) && !defined(__clang__) && __GNUC__ == 13
+    return true;
 #else
     return false;
 #endif

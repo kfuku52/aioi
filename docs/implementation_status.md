@@ -1,3 +1,17 @@
+## December 11 — Grouped final verification on Linux AArch64
+
+GCC 13 Linux AArch64 now runs eligible independent DTLX verification
+tiles with eight workers. The installed Neoverse-N1 10,000-copy GTR+R4
+comparison ran twice per build and reproduced the fitted model,
+tree, likelihood and RF 126 after 1,200 evaluations. Mean whole time
+fell from 281.50 to 256.69 seconds and peak RSS rose by 6.57 MiB.
+The first installed LG+R4 pair took 989.63 → 899.68 seconds with
+the same likelihood and RF 120, and the remaining repetitions are
+running. The 78 native and 111 Mac reference tests passed. Both
+AArch64 aioi builds completed the 336 standing fits, with two
+GeneRax methods failing in the AArch64 suite.
+[Measurements and failure counts](validation/grouped-dense-verification-20261211.md)
+
 ## December 11 — Four concurrent serial FreeRate fitting trials
 
 Eligible GTR+R4 and LG+R4 fits now use four concurrent serial

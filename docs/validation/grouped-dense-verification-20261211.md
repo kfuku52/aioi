@@ -10,8 +10,9 @@ dependencies and the returned tree receives independent scoring.
 
 The CLI enables this at positive η and transfer for eligible
 constant-undated DTLX inference with at least 8,192 gene copies,
-1,999 species nodes, eight requested workers, AVX-512 support
-and no explicit memory limit.
+1,999 species nodes, eight requested workers, and no explicit
+memory limit. The eight-worker path is available on AVX-512
+systems and on Linux AArch64 with GCC 13.
 
 ## Matched evaluation runs
 
@@ -71,6 +72,32 @@ separately solved segments and checks the singleton tails.
 The standing audits reproduced 560 scientific rows and 336
 fitted aioi states on both platforms.
 [Standing comparison](../five_method_comparison.md)
+
+## Shirokane Neoverse-N1
+
+These installed GCC 13.2 AArch64 builds used the same 1,200-evaluation
+fixed-model protocol and longer X1 alignments as the preceding comparison.
+Eight pinned physical cores processed each fit. The GTR+R4 candidate
+and baseline each ran twice. The LG+R4 product row gives the first
+observation per build while the remaining observations are running.
+The completed prototype sets each included two runs per build.
+
+| Build and model | Job | Wall s | Final verification s | CPU s | Peak RSS MiB | Other equivalent pinned cores | Joint log-likelihood | RF |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Installed B GTR+R4 | 135256349 | 281.50 → 256.69 | 63.21 → 38.43 | 305.86 → 305.36 | 2404.62 → 2411.19 | 0.69 → 1.00 | −7095943.667928963 | 126 |
+| Installed A LG+R4, first pair | 135256350 | 989.63 → 899.68 | 206.41 → 127.22 | 346.90 → 345.16 | 5257.31 → 5264.31 | 5.47 → 5.42 | −4387246.157616169 | 120 |
+| Prototype B GTR+R4 | 135255358 | 512.65 → 461.75 | 115.72 → 69.56 | 310.52 → 308.21 | 2404.66 → 2411.38 | 3.25 → 3.14 | −7095943.667928963 | 126 |
+| Prototype A LG+R4 | 135255359 | 315.99 → 294.37 | 67.02 → 46.30 | 340.42 → 338.55 | 5257.25 → 5266.13 | 1.35 → 1.54 | −4387246.157616169 | 120 |
+
+All listed observations reached the same evaluation ceiling and
+returned a verified partial result. The completed job sets reproduced
+the fitted model, likelihood components, rooted tree and ordered trace.
+The installed native build passed 78 CTests and its 336 standing
+fits matched the previous AArch64 build exactly. The registered
+GeneRax methods failed in the AArch64 standing run. The Mac build
+passed all 111 reference CTests, and all five Mac methods passed
+the standing audit.
+[Standing results and failure counts](../five_method_comparison.md)
 
 The signed commands, input and binary digests, core placement,
 individual observations and output archives are recorded in
