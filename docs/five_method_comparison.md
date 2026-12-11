@@ -195,8 +195,11 @@ wall ceiling and a 500,000-evaluation aioi ceiling.
 | aioi DTL | 0.1.56-dev | 112 / 112 | 0 | 0.1046 | 1.0764 | 10.09 |
 | aioi DTLX | 0.1.56-dev | 112 / 112 | 0 | 0.0866 | 4.5078 | 11.26 |
 
-Job 135267990 refreshes the standing suite on the latest installed
-fit variant.
+Job 135267990 verified all 560 rows and all 336 matched fitted
+diagnostics and search traces for the latest installed fit variant.
+The 336 fresh aioi runs on pca30 were measured on December 11 from
+16:17:31 to 16:40:32 JST. The 224 exact-key GeneRax measurements
+came from the preceding arm from 15:49:37 to 16:16:43 JST.
 [Large LG+R4 fits](validation/arm-protein-model-fit-bands-20261211.md)
 
 ## December 11 — AArch64 protein SPR projections

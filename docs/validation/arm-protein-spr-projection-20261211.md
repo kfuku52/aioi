@@ -82,4 +82,11 @@ output tree and trace. On pca22, SPR midpoint scoring took
 process CPU 2080.03 → 2085.46 seconds. Peak RSS was 7274.69 MiB
 in both arms and competing activity was 0.58 → 0.40 core equivalents.
 Initial model fitting took about 805 seconds in both arms. The
-endpoint was evaluation-limited. Job 135269054 replays Simulation B.
+endpoint was evaluation-limited.
+
+Simulation B job 135269054 likewise returned the same tree, fit,
+trace, joint likelihood and RF 118 at 1,000,000 evaluations. On pca06
+the midpoint scorer took 59.14 → 44.98 seconds and the whole run
+1484.74 → 1443.80 seconds. Process CPU was 3604.07 → 3583.69 seconds
+and peak RSS was 5354.56 → 5354.94 MiB. Competing activity was
+0.45 → 0.09 core equivalents. Model fitting dominated both arms.

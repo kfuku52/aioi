@@ -34,8 +34,10 @@ similar elapsed time to its reference.
 The native standing comparison (135267055) reproduced 560 scientific
 rows and 336 paired fitted aioi states and ordered traces. The latest
 installed variant passed 78 native CTests in job 135267988. The
-paired Simulation B run and standing refresh are jobs 135267989
-and 135267990.
+paired Simulation B run 135267989 took 768.70 → 456.64 seconds and
+matched the fitted state, likelihood, tree, RF 120 and ordered
+trace at the same 350 evaluations. Job 135267990 verified all 560
+standing rows and all 336 matched diagnostic and trace records.
 
 [Standing five-method comparison](../five_method_comparison.md)
 
@@ -69,7 +71,8 @@ evaluations, RF 122 and the same fitted output. Sequence model fitting
 took 515.89 → 301.43 seconds and whole wall 552.74 → 338.29 seconds.
 Process CPU was 1083.36 → 1103.07 seconds and peak RSS was 5696.56 →
 10996.81 MiB. Competing activity was 4.41 → 2.09 equivalent cores.
-Job 135268782 refreshes the one-worker standing suite.
+Job 135268782 verified all 560 one-worker standing rows and all
+336 matched fitted diagnostics and ordered traces.
 
 ## Concurrent initial fit trials on eight cores
 
