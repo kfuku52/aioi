@@ -1353,6 +1353,7 @@ struct SequenceLikelihood::Impl {
     bool model_fit_supports_eight = false;
     unsigned model_fit_workers_used = 1;
     unsigned branch_rescore_workers_used = 1;
+    unsigned nni_rescore_workers_used = 1;
     bool adaptive_model_fit_classes=false,model_fit_classes_used=false;
     bool four_category_dtlx_model_fit = false;
     // Both pruning workspaces request the same matrix at the same effective
@@ -2669,12 +2670,18 @@ struct SequenceLikelihood::Impl {
         const std::string_view implementation=info.implName?info.implName:"";
         synchronous_scalar_dna=synchronous && implementation=="CPU-4State-Double";
 #if AIOI_APPLE_ARM64_CLANG21_RELEASE && defined(AIOI_ORDERED_APPLE_TRANSITION) && !defined(__FAST_MATH__)
-        use_partitioned_nni_pruning=cache_root_scale_groups && synchronous &&
+        const bool partitioned_backend=implementation=="CPU-Double" &&
+            std::string_view(info.resourceName?info.resourceName:"")=="CPU (arm64)";
+#elif defined(__linux__) && defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__) && \
+      __GNUC__==13 && AIOI_NATIVE_AVX20_ENABLED && defined(NDEBUG) && !defined(__FAST_MATH__)
+        const bool partitioned_backend=implementation=="CPU-AVX20-Double";
+#else
+        constexpr bool partitioned_backend=false;
+#endif
+        use_partitioned_nni_pruning=partitioned_backend && cache_root_scale_groups && synchronous &&
             substitution.states==20 && substitution.free_rate &&
-            implementation=="CPU-Double" && std::string_view(info.resourceName?info.resourceName:"")=="CPU (arm64)" &&
             patterns.taxa.size()>=8192 && patterns.weights.size()>=128 &&
             patterns.weights.size()<=(10'000*512)/patterns.taxa.size();
-#endif
         bool recycled_protein=synchronous && implementation=="CPU-AVX20-Double";
 #if AIOI_ENABLE_COMPACT_TIPS && AIOI_ARM_NATIVE_BRANCH_SLICES
         recycled_protein=recycled_protein || (private_fit_band && synchronous &&
@@ -4678,6 +4685,7 @@ void SequenceLikelihood::set_model_fit_workers(unsigned workers) {
 }
 unsigned SequenceLikelihood::model_fit_workers_used() const { return impl_->model_fit_workers_used; }
 unsigned SequenceLikelihood::branch_rescore_workers_used() const { return impl_->branch_rescore_workers_used; }
+unsigned SequenceLikelihood::nni_rescore_workers_used() const { return impl_->nni_rescore_workers_used; }
 void SequenceLikelihood::release_workspace() noexcept {impl_->release_workspace();}
 void SequenceLikelihood::update_site_categories(const Model& model,const SubstitutionParameters& parameters) {
     auto next=impl_->substitution;
@@ -5676,6 +5684,7 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
         if(partitioned && workers) {
             if(auto* timing=TimingSession::current()) timing->note_concurrency(BeagleNniPruning::width);
             workers->update(operations);
+            impl_->nni_rescore_workers_used=BeagleNniPruning::width;
         } else checked(beagleUpdatePartials(impl_->handle,operations.data(),static_cast<int>(operations.size()),BEAGLE_OP_NONE),"scaled pruning");
     }
     if(subtree_scales) {

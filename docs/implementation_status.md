@@ -1,3 +1,7 @@
+## December 12 — Eight workers in one BEAGLE instance on GCC x86-64
+
+Both 10,000-tip Kew LG+R4 benchmark inputs ran faster in matched eight-core NNI tests, with identical likelihoods, RF and traces. Runtime reporting counts the eight site workers in the ordinary command. [Native and Mac validation](validation/free-rate-core-scaling-20261210.md#eight-workers-in-one-beagle-instance-on-gcc-x86-64)
+
 ## December 12 — Reuse ordered BEAGLE scale ranges across NNI candidates
 
 Across 10,000-tip Kew inputs, fixed-work NNI runs sped up in LG+R4 and GTR+R4, with exact likelihood, topology and trace matches.

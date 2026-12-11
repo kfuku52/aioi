@@ -1110,6 +1110,7 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
         ;
     struct utsname machine{};uname(&machine);
     std::ostringstream out;out<<std::setprecision(17);
+    spr_scoring_workers=std::max(spr_scoring_workers,sequence.nni_rescore_workers_used());
     const bool mad=options.search.mad_rooting;
     const std::string model_id="baseline:"+std::string(report.alignment.datatype==Datatype::dna?"DNA":codon?"CODON":"AA")+":"+report.model.text+":"+report.reconciliation+":"+report.dtl_mode+":"+report.undated_branch_model+":X1"+(mad?":mad":"");
     out<<"{\"schema_version\":\"0.1.0\",\"software_version\":" << json_string(software_version) << ",\"software_name\":\"aioi\",\"git_commit\":null,\"model_id\":"<<json_string(model_id)<<",\"status\":"<<json_string(code==0?"success":code==6?"budget_exhausted":"failed")<<",\"exit_code\":"<<code<<",\"output_contract\":\"baseline-partial\",\"inputs\":"<<input_records_json(report.input_files);

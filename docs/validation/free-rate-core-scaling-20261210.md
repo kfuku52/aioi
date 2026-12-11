@@ -584,3 +584,32 @@ Both jobs used eight bound physical cores on node-0205f.
 | 135323861 | LG+R4 | 144.08–144.25 → 123.31–125.15 | 3163.54–3163.54 → 3163.69–3164.00 |
 
 [Standing five-method comparison](../five_method_comparison.md)
+
+## Eight workers in one BEAGLE instance on GCC x86-64
+
+The native AVX20 synchronous backend can share one ordered LG+R4
+workspace across eight site ranges. Both CPU backends report the
+workers used for these NNI rechecks in the ordinary runtime
+output, including invocations without a timing profile. The
+native tests use eight physical cores and hold parameters,
+branches and root fixed during the NNI comparisons.
+
+| Shirokane job | Input | Columns | Host | Evaluations | Wall s | Peak RSS MiB | RF to input |
+| ---: | --- | ---: | --- | ---: | ---: | ---: | ---: |
+| 135320400 | Kew 4757 | 195 | node-732cd | 59,989 | 137.76–138.36 → 81.00–83.98 | 3163.28–3163.54 → 3163.70–3166.48 | 6 |
+| 135322491 | Kew 4471 | 472 | node-abe13 | 19,997 | 43.68–45.21 → 27.92–28.94 | 6607.13–6607.13 → 6607.13–6607.14 | 2 |
+| 135324896 | Kew 4757 | 195 | node-7dff8 | 59,989 | 104.62–106.39 → 58.76–66.34 | 3163.32–3163.49 → 3163.57–3164.33 | 6 |
+| 135328970 | Kew 4757 | 195 | node-0df84 | 59,989 | 125.03–125.11 → 54.18–54.21 | 3163.68–3164.00 → 3163.45–3163.78 | 6 |
+
+Each timing range contains two matched runs in reciprocal order.
+All scores, fitted states, rooted trees with branch lengths
+and traces reproduced their respective baseline. The Kew 4691
+GTR+R4 negative control (135324897) used 13.32 seconds in each
+arm at 59,989 evaluations and about 1,706.48 MiB peak RSS.
+
+The refreshed native standing suite (job 135329460) verified
+560 results and 1,120 RF distances. The 336 newly fitted states,
+parameter diagnostics and ordered traces matched. The Release
+build passed 78 native CTests. The Mac Release/reference build
+passed all 111 tests and verified all 560 standing results.
+[Standing five-method comparison](../five_method_comparison.md)

@@ -1,3 +1,23 @@
+## December 12 — Eight workers in one BEAGLE instance on GCC x86-64
+
+The 60-second, one-worker JC protocol verified 560 Shirokane runs,
+1,120 independent RF distances and 336 fitted states and ordered traces.
+All 336 aioi executions were newly measured from 08:37:29–08:41:13 JST on December 12.
+The 224 GeneRax results reuse exact execution keys and verified output
+inventories from the baseline of the same job, measured from 08:32:36–08:37:08 JST on December 12.
+All methods succeeded in 112 of 112 runs. Missing, failed, time-limited
+and partial counts were zero.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 112 | 0.1300 | 0.1977 | 12.36 |
+| GeneRax DTL | 2.1.3 | 112/112 | 112 | 0.0939 | 0.2029 | 12.36 |
+| aioi DL | 0.1.56-dev | 112/112 | 0 | 0.1336 | 0.4278 | 7.80 |
+| aioi DTL | 0.1.56-dev | 112/112 | 0 | 0.1046 | 0.3943 | 9.26 |
+| aioi DTLX | 0.1.56-dev | 112/112 | 0 | 0.0866 | 1.0102 | 10.13 |
+
+[Matched NNI speed measurements](validation/free-rate-core-scaling-20261210.md#eight-workers-in-one-beagle-instance-on-gcc-x86-64)
+
 ## December 12 — Reuse ordered BEAGLE scale ranges across NNI candidates
 
 The standard 60-second wall protocol verified all 560 single-worker
