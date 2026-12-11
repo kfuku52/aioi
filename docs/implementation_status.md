@@ -42,6 +42,9 @@ with branch lengths, RF and ordered traces. GTR+R4 took
 327.03 → 254.01 seconds at 1,649,999 evaluations and LG+R4
 took 749.09 → 675.58 seconds at 1,573,005 evaluations.
 Both candidates used eight reconciliation workers and more peak RSS.
+The installed native LG+R4 pair reproduced its fitted result at
+1,570,960 evaluations in 2226.95 → 1803.18 seconds, with peak
+RSS 6009.81 → 6294.44 MiB. Both arms reached their round ceiling.
 The installed AArch64 build passed 78 CTests and macOS
 passed 111 CTests and verified all 560 standing fits.
 [Native and Mac fitted-search controls](validation/dtlx-cross-parent-means-20261205.md#positive-nni-scoring-with-fitted-branches-and-models)

@@ -314,6 +314,16 @@ diagnostics, ordered trace and joint log likelihood
 elapsed was 749.09 → 675.58 seconds and process CPU was
 1845.91 → 1882.75 seconds. Peak RSS was 5.95 → 6.63 GiB.
 
+The installed Shirokane LG+R4 pair (135278614) ran on the same
+eight pinned pca31 cores and stopped after one round. Both arms
+matched at 1,570,960 evaluations with RF 120 and joint log
+likelihood −4,225,915.588047387. The complete tree, model,
+parameter diagnostics and ordered trace also matched. Whole wall
+fell from 2226.95 to 1803.18 seconds. Process CPU was 7841.22 →
+7980.65 seconds and peak RSS was 6009.81 → 6294.44 MiB. Other
+activity fell from 0.59 to 0.17 equivalent cores in the later
+candidate run. This benchmark ended at its round ceiling.
+
 ### Retaining more clades within AArch64 NNI workers
 
 Each eligible Linux AArch64 worker can retain clades of height

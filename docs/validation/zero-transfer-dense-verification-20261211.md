@@ -36,6 +36,11 @@ controls reduced reference factorization from 2.310 to 0.036 seconds on
 GTR+R4 and from 2.232 to 0.037 seconds on LG+R4. These controls used the
 same fixed-work inputs and also matched their complete outputs.
 
+The positive-transfer LG+R4 control (135280248) also matched all its
+outputs. Whole wall was 179.55 → 179.04 seconds under 5.51 → 5.42
+equivalent cores of other activity. Process CPU was 90.61 → 90.86
+seconds and peak RSS was 5284.69 → 5284.38 MiB.
+
 The installed AArch64 build passed 78 CTests in job 135280245. The
 integrated macOS executable passed 111 Release/reference CTests. Its
 standing run verified 560 execution keys, output inventories and 336
