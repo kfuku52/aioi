@@ -1,3 +1,9 @@
+## December 12 — Reuse ordered BEAGLE scale ranges across NNI candidates
+
+Across 10,000-tip Kew inputs, fixed-work NNI runs sped up in LG+R4 and GTR+R4, with exact likelihood, topology and trace matches.
+
+The common five-method audit verified 560 rows. [Matched timings and checks](validation/free-rate-core-scaling-20261210.md#reuse-ordered-beagle-scale-ranges-across-nni-candidates)
+
 ## December 12 — Reuse ordered BEAGLE scale groups for four-category Gamma
 
 Kew 4691 GTR+G4 and Kew 4757 LG+G4 both ran faster at matched 12,000-evaluation endpoints on Apple silicon and Shirokane, with paired likelihoods, RF and traces preserved.

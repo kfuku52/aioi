@@ -545,3 +545,42 @@ the baseline of the same job, recorded from 07:37:40 to 07:42:12.
 The fitted states, diagnostics and ordered traces matched.
 
 [Standing five-method comparison](../five_method_comparison.md)
+
+## Reuse ordered BEAGLE scale ranges across NNI candidates
+
+The cached NNI rechecker records each source subtree's range in
+the original BEAGLE scale list. Each proposal then assembles its
+postorder from the unchanged subtree ranges and two changed
+parent slots. This preserves the arithmetic order for every
+site. The optimization applies to the existing ordered scale
+path with memory available for the source ranges.
+Kew RF is to the input topology. Simulation B DTLX RF is to
+the generating tree. The simulations used fixed zero eta and
+zero transfer with loss 0.005.
+
+| Input | Model | Columns | Evaluations | Wall s | Peak RSS MiB | RF |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Kew 4757 | LG+R4 | 195 | 59,989 | 26.55–26.73 → 22.20–22.38 | 3890.28–3895.22 → 3332.53–3334.23 | 6 |
+| Kew 4471 | LG+R4 | 472 | 19,997 | 13.49–13.84 → 12.55–12.66 | 7407.02–7481.44 → 7391.33–7606.05 | 2 |
+| Kew 4691 | GTR+R4 | 552 | 59,989 | 4.93 → 3.92 | 2557.91 → 2495.69 | 6 |
+| Simulation B DTLX | LG+R4 | 256 | 59,989 | 7.60 → 7.53 | 4485.12 → 4297.67 | 48 |
+| Simulation B DTLX | GTR+R4 | 768 | 59,989 | 3.88 → 3.81 | 3018.86 → 2939.61 | 28 |
+
+The bounded Mac comparisons matched evaluations, likelihoods,
+fitted states, trees with branch lengths, RF and ordered traces.
+The implementation passed all 111 Release/reference CTests.
+The earlier same-binary audit checked each assembled scale ID
+against ordinary postorder, including rechecks after skipped NNI
+candidates.
+
+The native GCC 13 build passed 78 CTests. All four runs per
+Shirokane pair matched fitted state, rooted trees with lengths,
+ordered search trace and RF 6 to input at 59,989 evaluations.
+Both jobs used eight bound physical cores on node-0205f.
+
+| Shirokane job | Model | Wall s | Peak RSS MiB |
+| --- | --- | ---: | ---: |
+| 135323860 | GTR+R4 | 13.25–13.34 → 9.40–10.12 | 1706.47–1706.47 → 1706.80–1706.80 |
+| 135323861 | LG+R4 | 144.08–144.25 → 123.31–125.15 | 3163.54–3163.54 → 3163.69–3164.00 |
+
+[Standing five-method comparison](../five_method_comparison.md)

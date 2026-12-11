@@ -1340,6 +1340,10 @@ struct SequenceLikelihood::Impl {
     bool root_scale_groups_ready=false;
     std::vector<int> previous_root_scale_indices;
     std::vector<unsigned char> written_local_scales;
+    std::weak_ptr<const detail::CandidateEpoch> source_scale_owner;
+    std::vector<std::array<std::size_t,2>> source_scale_ranges;
+    std::vector<int> source_scales;
+    std::vector<int> source_scale_for_node;
     bool use_partitioned_nni_pruning=false;
     std::shared_ptr<BeagleNniPruning> nni_pruning;
     std::vector<BeagleOperation> operations;
@@ -2748,6 +2752,8 @@ struct SequenceLikelihood::Impl {
         drop(edge_inside_projection);
         root_scale_groups_ready=false;
         drop(previous_root_scale_indices);drop(written_local_scales);
+        source_scale_owner.reset();
+        drop(source_scale_ranges);drop(source_scales);drop(source_scale_for_node);
         drop(scale_indices);drop(operations);drop(transition_buffer);drop(transition_cache);drop(transition_factors);
         protein_workspace.reset();
         drop(native_representatives);drop(compact_representative_storage);drop(compact_representative_offsets);
@@ -5380,6 +5386,33 @@ std::optional<double> SequenceLikelihood::try_nni_recheck_blocks(
     blocks.reset();
     return std::nullopt;
 }
+void SequenceLikelihood::prepare_nni_scale_order(const Tree& source,const CandidateTreeView& candidate) {
+    if(!impl_->cache_root_scale_groups || MemoryBudget::current()) return;
+    impl_->source_scale_owner.reset();
+    try {
+        auto& ranges=impl_->source_scale_ranges;
+        auto& ordered=impl_->source_scales;
+        auto& slots=impl_->source_scale_for_node;
+        ranges.resize(source.nodes.size());
+        slots.resize(source.nodes.size());
+        int next_scale=0;
+        for(NodeId id=0;id<source.nodes.size();++id)
+            slots[id]=source.nodes[id].leaf() ? -1 : next_scale++;
+        sequence_postorder(source,impl_->evaluation_order);
+        ordered.clear();
+        ordered.reserve(static_cast<std::size_t>(next_scale));
+        for(const auto id:impl_->evaluation_order) {
+            const auto& node=source.nodes[id];
+            const auto first=node.leaf() ? ordered.size() : ranges[node.children[0]][0];
+            if(!node.leaf()) ordered.push_back(slots[id]);
+            ranges[id]={first,ordered.size()};
+        }
+        impl_->source_scale_owner=candidate.owner_;
+    } catch(const std::bad_alloc&) {
+        // The ordinary traversal still supplies the exact ordered scale list.
+    }
+}
+
 double SequenceLikelihood::evaluate(const Tree& tree) {
     return evaluate_impl(tree,nullptr);
 }
@@ -5489,8 +5522,12 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
     impl_->previous_beagle_nni_endpoints.reset();
     const bool candidate_frontier=consecutive||nni_gap;
     const bool frontier=candidate_frontier||branch_frontier;
+    const bool splice_scale_order=candidate_frontier && nni_endpoints && owner==impl_->source_scale_owner.lock();
     if(branch_frontier) impl_->sort_branch(impl_->beagle_dirty);
-    else {sequence_postorder(tree,impl_->evaluation_order);impl_->rank_branch(tree,impl_->evaluation_order);}
+    else if(!splice_scale_order) {
+        sequence_postorder(tree,impl_->evaluation_order);
+        impl_->rank_branch(tree,impl_->evaluation_order);
+    }
     const std::span<const NodeId> order=consecutive?changed:nni_gap?std::span<const NodeId>(impl_->candidate_gap_order):
         branch_frontier?std::span<const NodeId>(impl_->beagle_dirty):std::span<const NodeId>(impl_->evaluation_order);
     timing_count(candidate_frontier?TimingCounter::sequence_candidate_rows:frontier?TimingCounter::sequence_branch_rows:TimingCounter::sequence_checked_rows,order.size());
@@ -5514,7 +5551,24 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
     // The flat scale sum uses every subtree's local factors. The cached
     // subtree totals can use the same frontier as the partial updates.
     const bool subtree_scales=impl_->beagle_subtree_scales;
-    if(candidate_frontier&&!subtree_scales) for(auto id:impl_->evaluation_order) if(!tree.nodes[id].leaf()) scale_indices.push_back(buffer[id]-tips);
+    if(splice_scale_order) {
+        const auto child=(*nni_endpoints)[0],parent=(*nni_endpoints)[1];
+        const auto& ranges=impl_->source_scale_ranges;
+        const auto& source=impl_->source_scales;
+        auto insert=[&](std::size_t first,std::size_t last) {
+            scale_indices.insert(scale_indices.end(),source.begin()+first,source.begin()+last);
+        };
+        insert(0,ranges[parent][0]);
+        for(const auto id:tree.nodes[parent].children) {
+            if(id==child) {
+                for(const auto grandchild:tree.nodes[id].children)
+                    insert(ranges[grandchild][0],ranges[grandchild][1]);
+                scale_indices.push_back(impl_->source_scale_for_node[child]);
+            } else insert(ranges[id][0],ranges[id][1]);
+        }
+        insert(ranges[parent][1]-1,source.size()); // Includes the parent scale.
+    } else if(candidate_frontier&&!subtree_scales)
+        for(auto id:impl_->evaluation_order) if(!tree.nodes[id].leaf()) scale_indices.push_back(buffer[id]-tips);
 
     auto visit=[&]<bool Batch>(NodeId id,Impl::MatrixBatch* packet) {
         const auto& node=tree.nodes[id];

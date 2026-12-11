@@ -1383,6 +1383,8 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             while(candidates.next()) {
                 JointScore s;++result.topology_candidates;
                 const auto view=candidates.view();
+                if(position==0 && cached)
+                    seq.prepare_nni_scale_order(current,view);
                 const auto move=candidates.move();
                 const double* proposed=scores?&(*scores)[move.child][move.which]:nullptr;
                 std::optional<ReconciliationScore> reconciliation;

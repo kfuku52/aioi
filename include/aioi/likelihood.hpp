@@ -156,6 +156,7 @@ private:
                          bool beagle_matrix_fit=false, bool release_on_failure=true);
     explicit SequenceLikelihood(std::unique_ptr<Impl>);
     friend SearchResult search_joint(Tree,SearchModel&,SearchOptions);
+    void prepare_nni_scale_order(const Tree&,const CandidateTreeView&);
     class BranchScope {
         friend class SequenceLikelihood;
         explicit BranchScope(SequenceLikelihood& owner,const Tree&);
