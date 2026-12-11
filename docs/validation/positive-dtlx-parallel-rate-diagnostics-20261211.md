@@ -34,8 +34,15 @@ Mean competing core activity within each pair was approximately 5.2–5.3
 cores for GTR+R4 and 0.0–0.2 for LG+R4. The comparable wall reductions
 describe these capped analyses. GNU peak RSS measures the complete process.
 The job receipts and independently matched archive member digests are under
-`aioi-20261211-cycle.5AsO8jEE/results` on Shirokane. Jobs 135268215 and
-135268216 replay the same comparisons with the installed header-only change.
+`aioi-20261211-cycle.5AsO8jEE/results` on Shirokane. Native job 135268214
+passed all 78 CTests with the installed header-only change. The installed
+GTR+R4 repeat (135268215) reproduced all 19 points, RF 128 and the
+240,000-evaluation endpoint. Diagnostic time was 432.01 → 112.39 seconds
+and whole wall was 758.77 → 437.40 seconds with identical 2730.62 MiB
+peak RSS in both arms. The candidate-first LG+R4 repeat (135268216)
+reproduced all 19 points, RF 122 and the 239,999-evaluation endpoint.
+Diagnostic time was 135.10 → 38.96 seconds and whole wall was 308.50 →
+211.73 seconds with 5531.31 → 5531.25 MiB peak RSS.
 
 ## Regression verification
 

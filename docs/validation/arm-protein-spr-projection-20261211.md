@@ -62,5 +62,6 @@ runs in opposite orders. Peak RSS is the maximum for each arm.
 
 The archive and output member digests were independently verified.
 The macOS build passed 111 CTests and the standing suite verified all
-560 execution keys and inventories. Jobs 135269054 and 135269056
-measure the installed AArch64 CLI on Simulation B and Kew.
+560 execution keys and inventories. The installed AArch64 build
+passed all 78 native CTests in job 135269052. Jobs 135269054 and
+135269056 measure its CLI on Simulation B and Kew.

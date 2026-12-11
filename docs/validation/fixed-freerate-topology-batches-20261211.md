@@ -22,12 +22,14 @@ state matched within each pair.
 | 135267363 | Simulation B LG+R4, 256 aa, prototype | 483.08 → 97.89 | 492.07 → 133.28 | 3558.38 → 4534.62 |
 | 135267731 | Simulation B LG+R4, 256 aa, installed change | 1498.09 → 292.82 | 508.20 → 130.91 | 3558.19 → 4534.56 |
 | 135267364 | Kew 4.0 locus 4471 LG+R4, 472 aa, prototype | 657.47 → 179.82 | 656.28 → 179.18 | 6169.94 → 6906.56 |
+| 135269010 | Kew 4.0 locus 4471 LG+R4, 472 aa, installed change | 740.66 → 180.75 | 740.10 → 180.06 | 6170.06 → 6906.50 |
 
 Competing activity on the pinned cores was approximately 5.2 core
-equivalents in both arms of 135267731 and below 0.2 in the other pairs.
+equivalents in both arms of 135267731. The installed Kew repeat ran
+candidate-first, with competing activity of 0.21 and 1.27 equivalent
+cores in the candidate and baseline. Other pairs stayed below 0.2.
 The table covers fixed branches and parameters at matched work. The
-4,096-tip, 128-nt NNI-only comparison is job 135267389. The installed
-Kew SPR repeat is job 135269010.
+4,096-tip, 128-nt NNI-only comparison is job 135267389.
 
 The installed GNU AArch64 executable passed 78 native CTests and all 560
 standing rows in job 135267732. The integrated macOS executable passed
