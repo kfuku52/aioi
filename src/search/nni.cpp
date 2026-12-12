@@ -1311,8 +1311,11 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             ProgressWork work("candidate",count,cached?ProgressOrder::cached_nni:ProgressOrder::unspecified);
             std::optional<std::vector<std::array<double,2>>> scores;
             if(cached) {
-#if defined(__APPLE__) && defined(__aarch64__) && defined(__apple_build_version__) && \
-    __clang_major__ == 21 && defined(AIOI_ORDERED_APPLE_TRANSITION) && !defined(__FAST_MATH__)
+#if (defined(__APPLE__) && defined(__aarch64__) && defined(__apple_build_version__) && \
+     __clang_major__ == 21 && defined(AIOI_ORDERED_APPLE_TRANSITION) && !defined(__FAST_MATH__)) || \
+    (defined(__linux__) && defined(__GNUC__) && !defined(__clang__) && __GNUC__ == 13 && !defined(__FAST_MATH__) && \
+     ((defined(__aarch64__) && defined(AIOI_ARM_ORDERED_RELEASE)) || \
+      (defined(__x86_64__) && defined(__OPTIMIZE__) && defined(NDEBUG))))
                 constexpr unsigned parallel_threshold=8;
 #else
                 constexpr unsigned parallel_threshold=9;

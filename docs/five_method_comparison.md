@@ -1,3 +1,27 @@
+## December 12 — Eight site workers for large NNI scans on Linux
+
+Each Shirokane 60-second, single-worker JC comparison verified 560
+outcomes, 1,120 RF distances and 336 exact paired aioi fitted states
+and traces. The 336 freshly measured aioi runs on AArch64 span
+11:42:54–11:52:50 JST. The 224 GeneRax outcomes reused exact keys
+and verified inventories from the same AArch64 baseline at
+11:30:20–11:42:21 JST. On x86-64, fresh aioi timings span
+11:34:26–11:38:08 JST and the corresponding GeneRax base ran from
+11:29:31–11:34:05 JST. Dates are December 12. Each method succeeded
+in 112/112 runs on each architecture. Missing, failed, partial and
+timed-out counts were zero.
+
+| Method | Version | Success / planned per host | Reused per host | Normalized unrooted RF | AArch64 wall s / peak RSS MiB | x86-64 wall s / peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 112 | 0.1300 | 0.5850 / 11.93 | 0.2080 / 11.87 |
+| GeneRax DTL | 2.1.3 | 112/112 | 112 | 0.0939 | 0.5855 / 12.43 | 0.2124 / 11.87 |
+| aioi DL | 0.1.56-dev | 112/112 | 0 | 0.1336 | 0.8332 / 10.27 | 0.4251 / 7.81 |
+| aioi DTL | 0.1.56-dev | 112/112 | 0 | 0.1046 | 0.9300 / 10.28 | 0.3921 / 9.26 |
+| aioi DTLX | 0.1.56-dev | 112/112 | 0 | 0.0866 | 3.1665 / 11.45 | 1.0065 / 10.13 |
+
+Wall and peak RSS are family means within each run.
+[Matched NNI measurements](validation/free-rate-core-scaling-20261210.md#eight-site-workers-for-large-nni-scans-on-shirokane)
+
 ## December 12 — Ordered BEAGLE scale reuse on Linux AArch64
 
 The 60-second, single-worker JC protocol on Shirokane verified 560

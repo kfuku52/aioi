@@ -366,6 +366,51 @@ whole-fit records are under `apple-nni-observed-tips-dec12-mac`,
 benchmark workspace.
 [Standing five-method comparison](../five_method_comparison.md)
 
+## Eight site workers for large NNI scans on Shirokane
+
+The GCC 13 Linux Release build uses the existing ordered site
+partitioning when eight workers are requested for eligible cached
+NNI scans from 4,096 tips. Workers compute independent pattern
+bands and sum their contributions in the original pattern order.
+
+The comparisons used eight pinned physical cores, 10,000 tips and
+three NNI rounds. Simulation B used fixed DTLX parameters with zero
+eta and transfer, positive loss, and 768 DNA or 256 amino-acid
+columns. Kew used fixed sequence models without reconciliation,
+with 552 DNA columns at locus 4691 and 195 amino-acid columns at
+locus 4757. Every arm returned a verified partial at 59,989
+evaluations. Scores, models, rooted trees with branch lengths,
+RF and ordered search traces matched within each job. RF is to
+truth for Simulation B and to the supplied tree for Kew.
+
+| Job | Input and host | Whole wall s | NNI sequence s | CPU s | Peak RSS MiB | RF |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 135346822 | Simulation B GTR+R4, pca31 | 12.92–14.59 → 8.81–9.42 | 6.62–6.74 → 1.50–2.11 | 12.90–14.78 → 18.04–18.10 | 2286.00–2286.06 → 2306.50–2306.50 | 28 |
+| 135346823 | Simulation B LG+R4, pca13 | 108.90–111.57 → 44.35–44.46 | 78.95–80.14 → 12.40–12.41 | 60.15–60.33 → 67.32–67.36 | 3929.19–3929.31 → 3935.12–3935.19 | 48 |
+| 135347642 | Simulation B GTR+R4, node-2fdb1 | 9.69–9.81 → 7.89–8.56 | 4.17–4.20 → 2.14–2.33 | 9.85–9.99 → 14.67–16.30 | 2287.00–2288.03 → 2306.29–2306.50 | 28 |
+| 135347643 | Simulation B LG+R4, node-08c0c | 20.71–21.96 → 16.11–16.33 | 10.00–11.52 → 5.47–5.97 | 21.80–23.37 → 36.59–39.28 | 3929.96–3930.04 → 3935.23–3935.36 | 48 |
+| 135349275 | Kew 4691 GTR+R4, node-257f5 | 9.16–9.40 → 7.19–7.24 | 3.27–3.28 → 1.19–1.24 | 9.08–9.31 → 11.23–11.30 | 1706.80–1706.80 → 1726.41–1726.41 | 6 |
+| 135349276 | Kew 4757 LG+R4, node-78718 | 41.34–46.62 → 33.22–37.36 | 10.47–11.31 → 4.10–4.48 | 162.87–164.35 → 175.06–179.60 | 3163.02–3163.89 → 3166.50–3168.37 | 6 |
+
+Ranges give both observations per executable. The comparisons
+establish lower wall time for fixed work and show the corresponding
+CPU and peak memory costs. They do not estimate the number of rounds
+needed by a complete inference run.
+
+The AArch64 integration check also enabled ordered BEAGLE scale
+reuse. Both Kew inputs reproduced the same 59,989-evaluation
+endpoint and RF 6. Wall time was 90.48–92.28 → 20.15–20.23 seconds
+for GTR+R4 in job 135349953 and 285.29–290.56 → 169.97–172.11
+seconds for LG+R4 in job 135349955. Peak RSS rose by about 22–24 MiB
+for DNA and 6 MiB for protein. The integrated native build passed
+78 CTests.
+Standing jobs 135346824 on AArch64 and 135349274 on x86-64 each
+verified 560 outcomes, 1,120 RF distances and 336 matching fitted
+states and ordered traces.
+The macOS Release/reference build passed 111 CTests. Its unchanged
+executable reused 560 exact-key standing outcomes.
+[Standing five-method comparison](../five_method_comparison.md)
+
 ## Preserve and reuse BEAGLE scale groups on Apple silicon
 
 The incremental CPU backend retains the log-scale totals of its

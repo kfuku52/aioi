@@ -1,3 +1,13 @@
+## December 12 — Eight site workers for large NNI scans on Linux
+
+The optimized GCC 13 builds use the ordered parallel NNI prefilter
+when eight workers are requested. Two simulated and two empirical
+10,000-tip alignments ran faster at the same 59,989 evaluations on
+the tested Linux configurations. Likelihoods, branch lengths, RF
+and traces matched. The standing suite verified 560 outcomes on
+each Shirokane architecture.
+[Fixed-work timings and CPU costs](validation/free-rate-core-scaling-20261210.md#eight-site-workers-for-large-nni-scans-on-shirokane)
+
 ## December 12 — Ordered BEAGLE scale reuse on Linux AArch64
 
 The same ordered cache now applies to optimized AArch64 builds with
