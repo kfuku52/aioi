@@ -1361,6 +1361,7 @@ struct SequenceLikelihood::Impl {
 #endif
     bool use_partitioned_candidate_pruning=false;
     bool use_partitioned_medium_pruning=false;
+    bool use_partitioned_medium_branches=false;
     std::shared_ptr<BeagleCandidatePruning> candidate_pruning;
     std::vector<BeagleOperation> operations;
     std::vector<double> transition_buffer;
@@ -2707,14 +2708,20 @@ struct SequenceLikelihood::Impl {
             substitution.states==20 && substitution.free_rate &&
             patterns.taxa.size()>=8192 && patterns.weights.size()>=128 &&
             patterns.weights.size()<=(10'000*512)/patterns.taxa.size();
-#if AIOI_APPLE_ARM64_CLANG21_RELEASE && defined(AIOI_ORDERED_APPLE_TRANSITION) && !defined(__FAST_MATH__)
-        // Smaller fits do too little pruning per handoff to keep eight
-        // partitions busy. Count tip-pattern states before the four rates.
+#if AIOI_ARM_NATIVE_BRANCH_SLICES || (AIOI_APPLE_ARM64_CLANG21_RELEASE && defined(AIOI_ORDERED_APPLE_TRANSITION) && !defined(__FAST_MATH__))
+        // Single-model evaluations traverse the whole tree. Short branch
+        // checks need more tip-pattern work to amortize eight site ranges.
+        const bool medium_cpu=share_requested && synchronous &&
+            (synchronous_scalar_dna || partitioned_backend) && patterns.taxa.size()>=250 &&
+            patterns.taxa.size()<500 && patterns.weights.size()>=256;
         constexpr std::size_t minimum_states=2'000'000;
-        use_partitioned_medium_pruning=share_requested && synchronous &&
-            (synchronous_scalar_dna || partitioned_backend) && patterns.taxa.size()>=400 &&
-            patterns.taxa.size()<500 && patterns.weights.size()>=256 &&
+        use_partitioned_medium_branches=medium_cpu && patterns.taxa.size()>=400 &&
             patterns.weights.size()>(minimum_states-1)/(patterns.taxa.size()*substitution.states);
+#if AIOI_ARM_NATIVE_BRANCH_SLICES
+        use_partitioned_medium_pruning=medium_cpu;
+#else
+        use_partitioned_medium_pruning=use_partitioned_medium_branches;
+#endif
 #endif
         bool recycled_protein=synchronous && implementation=="CPU-AVX20-Double";
 #if AIOI_ENABLE_COMPACT_TIPS && (AIOI_ARM_NATIVE_BRANCH_SLICES || AIOI_APPLE_ARM64_CLANG21_RELEASE)
@@ -5906,7 +5913,8 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
         const bool partitioned_fit=medium && work==FitWork::sites;
         // Each lane verifies the same dirty path for its own sites. Local
         // scale accumulation and the root reduction stay in the original order.
-        const bool partitioned_branch=medium && branch_frontier && !view && !impl_->block_patterns &&
+        const bool partitioned_branch=medium && impl_->use_partitioned_medium_branches &&
+            branch_frontier && !view && !impl_->block_patterns &&
             operations.size()>=5 && s.free_rate && s.rates.size()==4 && (s.states==4 || s.states==20);
         const bool partitioned=(partitioned_fit || partitioned_branch ||
             (partitioned_candidate && impl_->use_partitioned_candidate_pruning)) &&

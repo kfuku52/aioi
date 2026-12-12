@@ -1,3 +1,42 @@
+## December 13 — Installed medium ARM site workers
+
+The installed Release binaries with the site-worker patch over
+`1f14109e` ran through `benchmarks/generax/fair_compare.py --aioi`
+and the independent verifier. Each platform covered the registered
+112 JC inputs from 20 equally weighted families, one worker, 60 s per
+method, 500,000 evaluations for aioi and native GeneRax stopping.
+Only the wall ceilings match. Time and evaluations consumed differ.
+The [eight-core DTLX trials](validation/arm-medium-site-workers-20261213.md)
+exercise the new path separately.
+
+| Host | Method | Version | Success / planned | Reused | Normalized RF | Quartet error | Wall s | Peak MiB | η MAE |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Linux ARM | GeneRax DL | 2.1.3 | 112/112 | 112 | 0.1300 | 0.0628 | 0.4800 | 11.92 | — |
+| Linux ARM | GeneRax DTL | 2.1.3 | 112/112 | 112 | 0.0939 | 0.0441 | 0.4590 | 12.43 | — |
+| Linux ARM | aioi DL | 0.1.57-dev | 112/112 | 0 | 0.1336 | 0.0667 | 0.7691 | 10.22 | — |
+| Linux ARM | aioi DTL | 0.1.57-dev | 112/112 | 0 | 0.1046 | 0.0510 | 0.8550 | 10.27 | — |
+| Linux ARM | aioi DTLX | 0.1.57-dev | 112/112 | 0 | 0.0866 | 0.0426 | 2.8801 | 11.43 | 0.1716 |
+| Mac | GeneRax DL | 2.1.3 | 112/112 | 0 | 0.1300 | 0.0628 | 0.1735 | 11.24 | — |
+| Mac | GeneRax DTL | 2.1.3 | 112/112 | 0 | 0.0981 | 0.0466 | 0.1801 | 11.29 | — |
+| Mac | aioi DL | 0.1.57-dev | 112/112 | 0 | 0.1336 | 0.0667 | 0.2576 | 7.18 | — |
+| Mac | aioi DTL | 0.1.57-dev | 112/112 | 0 | 0.1046 | 0.0510 | 0.2372 | 7.42 | — |
+| Mac | aioi DTLX | 0.1.57-dev | 112/112 | 0 | 0.0866 | 0.0426 | 0.5858 | 9.17 | 0.1716 |
+
+Each platform had 560/560 successes with zero missing, failed, partial
+or timed-out rows. All 560 scientific results and 336 aioi fitted
+diagnostics and ordered search traces matched the respective reference.
+The timings and RSS are family means. Host and GeneRax builds differ.
+
+* Shirokane job 135448585 on pca11 ran the candidate on December 13,
+  2026, 05:25:48–05:34:46 JST. The 224 exact GeneRax keys and verified
+  inventories came from the same job at 05:14:26–05:25:21 JST with
+  the assertions-enabled ARM build 135261118.
+* Apple M2 Max ran all 560 measurements afresh at 08:28:49–08:31:47 JST
+  on December 13, 2026, using timing epoch
+  `shiro-20261213-0828-arm-integration`. The verifier rejected an earlier
+  cache attempt because the recorded executable path differed. That
+  attempt contributes no rows here.
+
 ## December 13 — Linux medium-tree integration check
 
 The Mac Release build of the AArch64 integration candidate based on

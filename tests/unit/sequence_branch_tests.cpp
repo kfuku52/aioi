@@ -36,7 +36,7 @@ void check_ordered_parallel_model_trials(bool protein, unsigned tips=160) {
     auto tree=aioi::parse_newick(shape(0,tips,false)+";",false);
     aioi::Alignment data;
     data.datatype=protein?aioi::Datatype::aa:aioi::Datatype::dna;
-    data.sites=data.columns=tips==400?(protein?257:1251):(protein?180:900);
+    data.sites=data.columns=protein?(tips>=250?257:180):(tips==400?1251:900);
     std::mt19937_64 random(91);
     for(const auto& label:tree.leaf_labels()) {
         auto& row=data.masks[label];
@@ -66,9 +66,9 @@ void check_ordered_parallel_model_trials(bool protein, unsigned tips=160) {
     const auto reference=run(serial,a);
     const auto actual=run(parallel,b);
     const auto used=parallel.model_fit_workers_used();
-    expect(serial.model_fit_workers_used()==1 && (used==4 || (tips==400 && (used==6 || used==8))),
+    expect(serial.model_fit_workers_used()==1 && (used==4 || (tips==400 && used==6) || (tips>=250 && used==8)),
            "Unexpected worker count for ordered model trials");
-    if(tips==400)
+    if(tips>=250)
         expect(bits({serial.evaluate(tree)},{parallel.evaluate(tree)}),
                "Private model trials changed the likelihood owner's partials");
     expect(reference==actual && bits(a.frequencies,b.frequencies) &&
@@ -192,6 +192,7 @@ int main() {try {
     check_ordered_parallel_model_trials(false);
     check_ordered_parallel_model_trials(true);
     check_ordered_parallel_model_trials(false,253);
+    check_ordered_parallel_model_trials(true,253);
     check_ordered_parallel_model_trials(false,400);
     check_ordered_parallel_model_trials(true,400);
     check_medium_branch_sweep(250,aioi::Datatype::dna);

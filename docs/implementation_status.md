@@ -1,3 +1,21 @@
+## December 13 — Eight-worker medium FreeRate fits on Linux ARM
+
+The GCC 13 ordered Release build now uses site workers for eligible
+individual model trials at 250–499 tips and larger branch checks at
+400–499 tips. The extended branch test compares serial and parallel
+model parameters and owner reuse, including a 253-tip protein fit.
+Shirokane AArch64 build 135447605 passed 78/78 native CTests in 194.26 s.
+The Mac Release build passed 111/111 reference-enabled CTests in 25.42 s.
+Both installed candidates passed the [five-method audit](five_method_comparison.md).
+
+At 45,000 evaluations on an empirical 400-tip family, mean DTLX wall
+time fell 25.3% for DNA and 33.2% for protein. CPU time rose 20.8% and
+9.6%. All four paired outputs matched, including fitted parameters,
+tree lengths and ordered traces. Ordinary ARM stops remain pending.
+A separate 493-tip x86-64 GTR+R4 ordinary stop confirmed a 31.4% wall
+reduction for the earlier deferred-branch change.
+[Measurements and limits](validation/arm-medium-site-workers-20261213.md)
+
 ## December 13 — Shirokane verification of medium-tree optimizations
 
 The deferred branch partials in `04d431c6` reduced observed wall time
