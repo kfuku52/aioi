@@ -384,7 +384,7 @@ and to the generating tree for Simulation X1.
 
 | Job | Input | Columns | Whole wall s | SPR midpoint s | CPU s | Peak RSS MiB | RF |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 135346038 | Kew 4471, fixed ML state | 472 | 148.24–160.36 → 136.36–158.60 | 106.87–117.74 → 96.91–117.22 | 599.51–633.84 → 530.27–569.86 | 7262.48–7263.07 → 7262.97–7263.15 | 2 |
+| 135346038 | Kew 4471, fixed state | 472 | 148.24–160.36 → 136.36–158.60 | 106.87–117.74 → 96.91–117.22 | 599.51–633.84 → 530.27–569.86 | 7262.48–7263.07 → 7262.97–7263.15 | 2 |
 | 135346040 | Simulation X1 A DTLX, fixed state | 768 | 185.56–186.48 → 176.74–181.61 | 121.70–122.35 → 112.97–117.57 | 763.67–769.71 → 716.34–720.50 | 6283.18–6284.67 → 6283.17–6284.70 | 120 |
 | 135348577 | Kew 4471, fitted model and branches | 472 | 276.25 → 274.20 | 46.22 → 40.08 | 911.42 → 890.61 | 3444.45 → 3444.51 | 132 |
 
@@ -399,3 +399,22 @@ and ordered traces. The macOS Release/reference build passed 111
 CTests. Its executable matched the preceding SHA-256 and the
 standing audit verified all 560 reused inventories.
 [Standing five-method comparison](../five_method_comparison.md)
+
+## Radius-four LG scratch pages across cut batches
+
+The experiment used lazy Linux scratch pages on the supported large
+LG+R4 radius-four workspaces and retained touched pages between cut
+batches. It compared the same executable settings with the existing
+scratch policy. Two runs per arm used fixed substitution and branches,
+no reconciliation, and eight pinned cores. Each input has 10,000 tips.
+Every likelihood, branch length, unrooted RF and ordered trace matched
+its baseline at the three-round stopping limit.
+
+| Job | Input | Evaluations | Whole wall s | SPR midpoint s | Peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 135347465 | Kew 4471, 472 aa | 777303 | 522.80–538.96 → 533.72–536.95 | 118.75–119.65 → 120.63–131.06 | 6646.44–6650.30 → 6714.13–6714.22 |
+| 135347467 | Simulation B, 256 aa | 837009 | 103.57–116.25 → 105.27–129.29 | 83.77–94.98 → 85.38–109.09 | 4054.62–4054.84 → 4013.51–4014.09 |
+
+All runs had zero major faults. Minor faults had overlapping ranges
+in both comparisons. The SPR midpoint window did not show a
+repeatable time improvement, so the scratch policy remains experimental.
