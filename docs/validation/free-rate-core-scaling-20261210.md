@@ -687,3 +687,22 @@ arm. Peak RSS was 2833.80 → 3299.05 MiB. Both installed builds
 passed 111 CTests and verified 560 standing runs, including
 1,120 independent RF measurements. The mixed whole-process
 measurements leave the six-worker option experimental.
+
+## Installed GNU fitted NNI rechecks
+
+The composed GNU 13.2 Release binary and its reference used the
+same registered Kew trees and alignments, eight pinned physical
+cores, and fitted branches and substitution parameters. Each
+pair returned the same likelihoods, branch-labelled tree, RF,
+fitted diagnostics and ordered search trace at the same work.
+The GTR+R4 candidate ran first. The LG+R4 reference ran first.
+
+| Shirokane job | Input | Model | Columns | Evaluations | Whole wall s | Process CPU s | Peak RSS MiB | Other pinned cores | RF to start |
+| ---: | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 135331013 | Kew 4691 | GTR+R4 | 552 | 1,999,999 | 163.43 → 160.34 | 389.23 → 404.62 | 1175.83 → 1175.98 | 2.21 → 1.92 | 2 |
+| 135331015 | Kew 4757 | LG+R4 | 195 | 1,333,442 | 299.15 → 263.99 | 559.78 → 560.72 | 1639.38 → 1639.58 | 1.55 → 1.72 | 2 |
+
+Both alignments have 10,000 tips. The runs used sequence
+likelihood and stopped at an evaluation or round ceiling.
+Archive digests, fitted outputs and independent RF calculations
+were verified using the registered inputs.
