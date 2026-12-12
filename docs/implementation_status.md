@@ -1,3 +1,11 @@
+## December 12 — Fitted LG NNI worker-width trial
+
+Six site workers and four produced identical likelihoods, fitted
+parameters, branch lengths and traces on three 10,000-tip LG+R4
+alignments. Wall-time effects varied across runs and host activity.
+The six-worker option remains experimental.
+[Matched comparisons](validation/free-rate-core-scaling-20261210.md#fitted-lg-nni-worker-width-measurements-on-apple-silicon)
+
 ## December 12 — Transition columns for observed LG tips on GCC x86-64
 
 The x86 AVX LG+R4 unrestricted SPR site pass uses the matching

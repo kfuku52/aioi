@@ -662,3 +662,28 @@ the preceding fitted states, diagnostics and ordered traces. Its
 (08:52:06–08:56:42 JST).
 
 [Standing five-method comparison](../five_method_comparison.md)
+
+## Fitted LG NNI worker-width measurements on Apple silicon
+
+These M2 Max runs fit sequence parameters and branch lengths on
+registered 10,000-tip Kew alignments with eight requested threads.
+Each pair used the same completed work at one round or the
+evaluation ceiling. Likelihoods, fitted parameters, branch
+lengths and traces matched. RF to the starting tree was two.
+
+| Input | Columns | Evaluations | Run | Wall s, four → six | Process CPU s, four → six |
+| --- | ---: | ---: | --- | ---: | ---: |
+| Kew 4757, LG+R4 | 195 | 1,333,612 | Same binary, opposite orders | 164.81 → 155.47 / 163.16 → 157.44 | 665.06 → 654.68 / 667.49 → 660.99 |
+| Kew 4471, LG+R4 | 472 | 1,739,615 | Same binary | 360.42 → 279.25 | 1216.10 → 1083.24 |
+| Kew 4757, LG+R4 | 195 | 1,333,612 | Installed, up to 512 patterns | 193.06 → 178.48 | 734.42 → 704.07 |
+| Kew 4471, LG+R4 | 472 | 1,739,615 | Installed, up to 512 patterns | 283.23 → 313.14 | 1071.79 → 1138.15 |
+| Kew 4757, LG+R4 | 195 | 1,333,612 | Installed, up to 256 patterns | 235.45 → 258.91 | 838.55 → 893.23 |
+| Kew 4691, LG+R4 | 184 | 1,418,587 | Installed, up to 256 patterns | 144.91 → 129.08 | 469.12 → 467.21 |
+| Kew 4691, GTR+R4 | 552 | 1,999,999 | Same binary, opposite orders | 62.35 → 61.54 / 64.58 → 65.18 | 196.16 → 192.44 / 193.44 → 206.28 |
+
+For the 184-column pair, other host CPU activity averaged about
+5.8 cores in the four-worker arm and 4.8 cores in the six-worker
+arm. Peak RSS was 2833.80 → 3299.05 MiB. Both installed builds
+passed 111 CTests and verified 560 standing runs, including
+1,120 independent RF measurements. The mixed whole-process
+measurements leave the six-worker option experimental.
