@@ -1,0 +1,52 @@
+{
+  "version": "0.1.57-dev",
+  "pre_push_main": "486674fe71def898a292d2329520cb5f5fe0fc61",
+  "tested_source": "13634798249346c765e9dd7dcef028ebccb48097",
+  "specification_manifest": {
+    "verified_files": 21,
+    "manifest_sha256": "08cfe1fd80278e79652e7382d6fa82f73a723119967c8521fc0ab654725c00fa"
+  },
+  "macos_release": {
+    "reference_enabled_tests": 111,
+    "installed_version_contract": "pass",
+    "benchmark_executable_sha256": "4bfa968350d35c53eee3b4e337123152296692477b1165af1f221f5b1af0fea5"
+  },
+  "shirokane_release": {
+    "job": "135373075",
+    "native_tests": 83,
+    "installed_version_contract": "pass",
+    "executable_sha256": "785b3f664c343910c87e61aff1329d4b2a1c44494de977592b5fd894cddebba4",
+    "evidence_sha256": "d691e6180db9fcd27961cebbc9e7556e42dedf7255c1d655147b577742bed9fb"
+  },
+  "standing": {
+    "status": "verified",
+    "checks": {
+      "complete_cache_inventories": 560,
+      "exact_process_peak_rss": 560,
+      "command_contracts": 560,
+      "generax_model_rate_contract": 224,
+      "independent_RF": 1120,
+      "native_schema_budget_trace": 336,
+      "independent_family_means": 5
+    },
+    "rows": 560,
+    "datasets": 112,
+    "statuses": {
+      "success": 560
+    },
+    "reused": 224,
+    "protocol_sha256": "83aaf5a27fb0a2cf543dc68dcca874da24717d9934e4e8524d9e0c5e7b4b3971",
+    "results_sha256": "5c6e8c6583c73c0755892598a479cccf75928bdf52877837167f4dc0df12a632",
+    "fresh": 336,
+    "fresh_timing_window": [
+      "2026-12-12T13:55:12+09:00",
+      "2026-12-12T13:57:27+09:00"
+    ],
+    "reused_timing_window": [
+      "2026-10-13T17:18:28+09:00",
+      "2026-10-13T17:19:23+09:00"
+    ],
+    "identical_aioi_fitted_states_and_ordered_traces": 336,
+    "trace_metadata_change": "software_version 0.1.56-dev to 0.1.57-dev"
+  }
+}

@@ -171,4 +171,6 @@ The separate binary128 audits reproduced all 93,308 certified DNA
 vectors and all 184,876 certified protein vectors, including exceptional
 row and term counts (135369321.1 and .2). The native build passed 78
 tests (135369318). Mac Release passed 111 reference-enabled tests and
-verified all 560 standing outcomes.
+verified all 560 standing outcomes. The native standing comparison
+(135370764) also verified all 560 outcomes and reproduced 336 fitted
+states and ordered traces.

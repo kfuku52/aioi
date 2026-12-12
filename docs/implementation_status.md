@@ -1,3 +1,14 @@
+## aioi 0.1.57-dev delivery
+
+The tested source was `13634798` and pre-push GitHub main was
+`486674fe`. Mac Release passed 111 reference-enabled
+tests and Shirokane GCC Release passed 83 native tests.
+Both installed builds passed the version contract. All 21 original
+specification files matched the preserved manifest. The standing
+comparison verified 560 outcomes, 1,120 independent RF distances
+and 336 fitted-state and ordered-trace pairs.
+[Delivery verification](validation/main-delivery-057-20261212.json) · [Five-method comparison](five_method_comparison.md)
+
 ## December 12 — AArch64 recipient sums on 24-species trees
 
 The single-operand recipient certificate covers the existing small-tree
