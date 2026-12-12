@@ -432,6 +432,34 @@ the standing five-method comparison with the installed candidate
 executable. Archive hashes, archive members and fitted outputs
 were independently verified.
 
+### GCC 13 Linux AArch64 replication
+
+The optimized AArch64 build enables the same ordered BEAGLE cache
+when FPCR has its default value. Shirokane comparisons used eight
+pinned Neoverse-N1 cores and two executions per arm. Kew 4691 and
+4757 respectively have 10,000 tips and 552 nucleotide or 195
+amino-acid columns. The root, branches and substitution parameters
+were fixed. The R4 tests ran for three rounds and 59,989 evaluations.
+The G4 tests capped work at 12,000 evaluations. All paired trees,
+likelihoods, substitution states and ordered search traces matched.
+RF is unrooted RF to the input tree.
+
+| Job | Input and model | Whole wall s | CPU s | Peak RSS MiB | RF |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 135346930 | Kew 4691 GTR+R4 | 51.85–57.13 → 15.02–15.25 | 51.80–56.26 → 15.00–15.23 | 1702.75–1702.81 → 1705.88–1705.88 | 6 |
+| 135346932 | Kew 4757 LG+R4 | 267.03–291.90 → 194.60–195.56 | 266.55–289.09 → 194.07–195.37 | 3161.75–3161.81 → 3162.81–3162.81 | 6 |
+| 135349368 | Kew 4691 GTR+G4 | 93.95–98.72 → 37.45–38.57 | 93.90–98.13 → 37.34–38.49 | 1566.56–1566.75 → 1566.56–1569.31 | 2 |
+| 135349370 | Kew 4757 LG+G4 | 243.74–244.45 → 202.66–205.76 | 134.91–135.23 → 115.19–115.52 | 2843.62–2843.62 → 2843.81–2843.88 | 2 |
+
+Mean competing activity on the assigned cores was 0.13–1.61
+versus 2.01–2.03 for GTR+R4, and 2.54–3.31 versus 3.35–3.36
+for LG+R4. The native build in job 135346929 passed 78 CTests.
+Native standing job 135346933 verified all 560 outcomes and
+1,120 RF distances with 336 exact fitted states and traces.
+The macOS Release/reference build passed 111 CTests, returned an
+identical executable and verified all 560 exact-key reused results.
+[Standing five-method comparison](../five_method_comparison.md)
+
 ## Reuse the BEAGLE NNI frontier after skipped candidates
 
 Two NNI proposals from the same source tree differ only at their

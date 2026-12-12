@@ -1,3 +1,12 @@
+## December 12 — Ordered BEAGLE scale reuse on Linux AArch64
+
+The same ordered cache now applies to optimized AArch64 builds with
+default floating-point controls. The fixed-work 10,000-tip Kew
+comparisons ran faster in GTR+R4, LG+R4, GTR+G4 and LG+G4.
+Each pair matched likelihoods, branch lengths, RF and search traces.
+Native and Mac standing audits verified all 560 outcomes.
+[Matched timings and accuracy checks](validation/free-rate-core-scaling-20261210.md#gcc-13-linux-aarch64-replication)
+
 ## December 12 — Ordered AVX midpoint scoring for longer LG alignments
 
 In the fitted 10,000-tip Kew LG+R4 replay, midpoint scoring took

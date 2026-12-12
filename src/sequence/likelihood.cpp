@@ -84,7 +84,8 @@ bool group_root_scales(int tips) {return tips>=1000;}
 constexpr std::size_t root_scale_group_size=64;
 
 bool ordered_scale_group_environment() {
-#if AIOI_APPLE_ARM64_CLANG21_RELEASE && defined(AIOI_ORDERED_APPLE_TRANSITION) && !defined(__FAST_MATH__)
+#if (AIOI_APPLE_ARM64_CLANG21_RELEASE && defined(AIOI_ORDERED_APPLE_TRANSITION) && !defined(__FAST_MATH__)) || \
+    defined(AIOI_ARM_NATIVE_BRANCH_SLICES)
     std::uint64_t control;
     __asm__ volatile("mrs %0, fpcr" : "=r"(control));
     return control==0;

@@ -1,3 +1,23 @@
+## December 12 — Ordered BEAGLE scale reuse on Linux AArch64
+
+The 60-second, single-worker JC protocol on Shirokane verified 560
+executions, including 1,120 independent RF distances. The 336 fresh
+aioi runs span 11:36:04–11:45:40 JST on December 12. The 224 GeneRax
+results reuse exact keys and verified inventories from the baseline
+of the same job at 11:23:31–11:35:32 JST. All 336 aioi fitted states
+and traces matched. Each method succeeded in 112/112 runs. Missing,
+failed, partial and timed-out counts were zero.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 112 | 0.1300 | 0.6473 | 11.92 |
+| GeneRax DTL | 2.1.3 | 112/112 | 112 | 0.0939 | 0.6615 | 12.44 |
+| aioi DL | 0.1.56-dev | 112/112 | 0 | 0.1336 | 0.7999 | 10.26 |
+| aioi DTL | 0.1.56-dev | 112/112 | 0 | 0.1046 | 0.9000 | 10.28 |
+| aioi DTLX | 0.1.56-dev | 112/112 | 0 | 0.0866 | 3.0607 | 11.45 |
+
+[Matched FreeRate and Gamma measurements](validation/free-rate-core-scaling-20261210.md#gcc-13-linux-aarch64-replication)
+
 ## December 12 — Ordered AVX midpoint scoring for longer LG alignments
 
 The common Shirokane 60-second, single-worker JC protocol verified
