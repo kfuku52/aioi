@@ -418,3 +418,59 @@ its baseline at the three-round stopping limit.
 All runs had zero major faults. Minor faults had overlapping ranges
 in both comparisons. The SPR midpoint window did not show a
 repeatable time improvement, so the scratch policy remains experimental.
+
+## Exact SPR rechecks on Linux AArch64
+
+Large LG+R4 candidate rechecks use the synchronous CPU-Double BEAGLE
+instance with eight site workers when at least eight workers are
+requested. Each worker updates disjoint sites. Root scale accumulation
+and the final likelihood reduction keep the original order. CPU-time
+budgets retain serial pruning. The fast path uses the GCC 13 Release
+build, default floating-point controls, the existing memory policy,
+at least 8,192 tips and 128 or more patterns within the measured
+tip-by-pattern size ceiling.
+
+An SPR view can also reuse the preceding view's partials when candidates
+were skipped. The update visits the ancestors of changed parents in
+both placements on the same immutable source. On Kew 4757, the full-scan
+row counter drops from 277,446,127 to 139,993 while the number of
+recomputed BEAGLE partials stays at 2,681,982. Kew 4691 drops from
+4,499,775 to 119,994 with 445,621 partials in both builds.
+
+The paired timed arms used eight physical Shirokane cores. Both repeats
+on each input stopped at 160,000 counted evaluations. The three
+empirical Kew 4.0 alignments have 10,000 tips and use fixed LG+R4
+parameters, fitted input trees and disabled branch fitting. RF below is
+the unrooted distance to the supplied tree. Likelihoods, returned trees,
+branch lengths, ordered traces and evaluation counts match within each
+comparison.
+
+| Input and change | Job | Columns | RF | Baseline wall s | Candidate wall s | Baseline CPU s | Candidate CPU s | Max RSS baseline → candidate MiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Kew 4757, both changes | 135363872 | 195 | 2 | 340.59–354.55 | 196.87–203.12 | 372.56–388.36 | 507.50–508.97 | 3768.19 → 3768.31 |
+| Kew 4691, both changes | 135365079 | 184 | 40 | 61.49–64.12 | 59.04–62.73 | 93.89–98.39 | 90.75–97.70 | 3630.75 → 3631.00 |
+| Kew 4471, both changes | 135363875 | 472 | 2 | 387.91–388.55 | 388.20–391.33 | 215.24–217.07 | 216.58–217.14 | 7212.75 → 7212.62 |
+| Kew 4757, site workers only | 135359691 | 195 | 2 | 341.26–344.65 | 204.21–205.47 | 377.01–378.25 | 506.66–515.78 | 3768.19 → 3768.31 |
+| Kew 4757, changed parents only | 135359795 | 195 | 2 | 411.65–422.92 | 377.70–382.53 | 447.94–456.95 | 412.29–416.85 | 3768.56 → 3768.25 |
+
+The simulated 256-column DTLX boundary control reached the same
+evaluation count in 35.58–37.15 versus 36.38–37.18 seconds and made
+181 sequence calls (job 135359692). Kew 4757 made 42,768 calls,
+including substantial work on SPR. The change prioritizes elapsed
+time and can consume more summed CPU time. At the same evaluation
+limit Kew 4471 had 6,855 sequence calls and one BEAGLE SPR check in
+the raw audit. Other work on the pinned cores occupied about five
+core equivalents on this Kew 4471 node. On 16 allocated cores,
+increasing the recheck team from eight to sixteen workers took
+209.99–213.10 → 219.25–227.90 seconds on Kew 4757 (135364531).
+The eight-worker team remains the default. These runs measure
+search throughput at the evaluation limit.
+
+Raw binary64 likelihoods matched in all 31,142 SPR checks from the
+separate Kew 4757 transcript (135365286), and in the one SPR check on
+Kew 4471 (135365288). The ordered transcript SHA-256 values are
+`3425c032bced8b03a635daa03a0c558e4971b3a4c4e39517aa6c37416d9fc927`
+and `e2f81932d6a6cce4e2c95b422851a9c3e35065ae7a3b8b86f9f5d1216d67e075`,
+respectively. Native build 135363870 passed 78 tests. Mac Release
+passed 111 reference-enabled tests and the 560-outcome standing audit.
+The Mac ASan/UBSan build passed all 87 tests with LeakSanitizer disabled.

@@ -77,7 +77,7 @@
 namespace beagle { BeagleImpl* getBeagleInstance(int instance); }
 namespace aioi {
 namespace {
-struct BeagleNniPruning;
+struct BeagleCandidatePruning;
 // A second scale buffer keeps long sums of BEAGLE's per-node log factors
 // accurate on large trees in both cached and fresh evaluations.
 bool group_root_scales(int tips) {return tips>=1000;}
@@ -1348,8 +1348,8 @@ struct SequenceLikelihood::Impl {
     std::vector<std::array<std::size_t,2>> source_scale_ranges;
     std::vector<int> source_scales;
     std::vector<int> source_scale_for_node;
-    bool use_partitioned_nni_pruning=false;
-    std::shared_ptr<BeagleNniPruning> nni_pruning;
+    bool use_partitioned_candidate_pruning=false;
+    std::shared_ptr<BeagleCandidatePruning> candidate_pruning;
     std::vector<BeagleOperation> operations;
     std::vector<double> transition_buffer;
     unsigned model_fit_workers = 1;
@@ -2680,10 +2680,13 @@ struct SequenceLikelihood::Impl {
 #elif defined(__linux__) && defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__) && \
       __GNUC__==13 && AIOI_NATIVE_AVX20_ENABLED && defined(NDEBUG) && !defined(__FAST_MATH__)
         const bool partitioned_backend=implementation=="CPU-AVX20-Double";
+#elif AIOI_ARM_NATIVE_BRANCH_SLICES
+        const bool partitioned_backend=implementation=="CPU-Double" &&
+            std::string_view(info.resourceName?info.resourceName:"")=="CPU (arm64)";
 #else
         constexpr bool partitioned_backend=false;
 #endif
-        use_partitioned_nni_pruning=partitioned_backend && cache_root_scale_groups && synchronous &&
+        use_partitioned_candidate_pruning=partitioned_backend && cache_root_scale_groups && synchronous &&
             substitution.states==20 && substitution.free_rate &&
             patterns.taxa.size()>=8192 && patterns.weights.size()>=128 &&
             patterns.weights.size()<=(10'000*512)/patterns.taxa.size();
@@ -2750,7 +2753,7 @@ struct SequenceLikelihood::Impl {
         candidate_owner.reset();
         end_branch();
         native_layout_valid=false;
-        nni_pruning.reset();
+        candidate_pruning.reset();
         if(handle>=0) {beagleFinalizeInstance(handle);handle=-1;}
         row_pad_upload=nullptr;
         auto drop=[](auto& values) noexcept {std::decay_t<decltype(values)> empty;values.swap(empty);};
@@ -2782,7 +2785,7 @@ struct SequenceLikelihood::Impl {
         drop(branch_rank);drop(native_dirty);drop(beagle_dirty);drop(native_marked);drop(beagle_marked);
     }
     ~Impl() {
-        nni_pruning.reset();
+        candidate_pruning.reset();
         if(handle>=0) beagleFinalizeInstance(handle);
     }
 };
@@ -3518,15 +3521,15 @@ private:
     std::vector<std::jthread> threads_;
 };
 
-struct BeagleNniPruning {
+struct BeagleCandidatePruning {
     static constexpr unsigned width=8;
-    BeagleNniPruning(int handle,std::size_t patterns)
+    BeagleCandidatePruning(int handle,std::size_t patterns)
         : instance(beagle::getBeagleInstance(handle)),workers(width) {
         if(!instance) throw Error(ExitCode::resource,"Missing synchronous BEAGLE instance");
         std::vector<int> partitions(patterns);
         for(std::size_t site=0;site<patterns;++site)
             partitions[site]=static_cast<int>(site*width/patterns);
-        checked(beagleSetPatternPartitions(handle,width,partitions.data()),"NNI pruning partitions");
+        checked(beagleSetPatternPartitions(handle,width,partitions.data()),"candidate pruning partitions");
     }
 
     void prepare(std::size_t operations) {
@@ -3550,7 +3553,7 @@ struct BeagleNniPruning {
                 // partition's site range in each partial and local scaler.
                 // Matrices and the instance registry are outside this dispatch.
                 checked(instance->updatePartialsByPartition(batch.data(),static_cast<int>(operations.size())),
-                        "partitioned NNI pruning");
+                        "partitioned candidate pruning");
             } catch(...) {errors[lane]=std::current_exception();}
         };
         workers.run(run,width);
@@ -5624,23 +5627,36 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
     const auto& s=impl_->substitution;const auto& patterns=impl_->patterns;
     const bool branch_frontier=impl_->branch_matches(tree)&&impl_->beagle_branch_ready;
     const auto nni_endpoints=cache_scale_groups ? owner->nni_endpoints : std::nullopt;
-    bool nni_gap=false;
-    if(nni_endpoints && same_owner && !consecutive && impl_->previous_beagle_nni_endpoints) {
-        // A cached contender may follow many unscored NNI moves. The last
-        // scored view and this view both differ from the same source at
-        // only the two exchanged child lists.
-        const auto& previous=*impl_->previous_beagle_nni_endpoints;
-        const std::array edits{previous[0],previous[1],(*nni_endpoints)[0],(*nni_endpoints)[1]};
-        try {
-            detail::candidate_postorder(tree,edits,impl_->candidate_gap_order,impl_->candidate_gap_pending,
-                                        impl_->candidate_gap_marks,impl_->candidate_gap_generation);
-            nni_gap=!impl_->candidate_gap_order.empty();
-        } catch(const std::bad_alloc&) {
-            // No BEAGLE dependencies were touched. Use a regular full scan.
+    bool candidate_gap=false;
+    if(cache_scale_groups && same_owner && !consecutive) {
+        auto use_gap=[&](std::span<const NodeId> edits) {
+            try {
+                detail::candidate_postorder(tree,edits,impl_->candidate_gap_order,impl_->candidate_gap_pending,
+                                            impl_->candidate_gap_marks,impl_->candidate_gap_generation);
+                candidate_gap=!impl_->candidate_gap_order.empty();
+            } catch(const std::bad_alloc&) {
+                // No BEAGLE dependencies were touched. Use a regular full scan.
+            }
+        };
+        if(nni_endpoints && impl_->previous_beagle_nni_endpoints) {
+            const auto& previous=*impl_->previous_beagle_nni_endpoints;
+            const std::array edits{previous[0],previous[1],(*nni_endpoints)[0],(*nni_endpoints)[1]};
+            use_gap(edits);
         }
+#if AIOI_ARM_NATIVE_BRANCH_SLICES
+        else if(!view->spr_edits_.empty() && impl_->previous_spr_edit_count) {
+            // Both placements are edits of the same immutable source tree.
+            // Follow the current paths from both sets of changed parents.
+            std::array<NodeId,12> edits;
+            const auto previous=std::span(impl_->previous_spr_edits).first(impl_->previous_spr_edit_count);
+            const auto next=std::copy(previous.begin(),previous.end(),edits.begin());
+            const auto end=std::copy(view->spr_edits_.begin(),view->spr_edits_.end(),next);
+            use_gap(std::span(edits.begin(),end));
+        }
+#endif
     }
     impl_->previous_beagle_nni_endpoints.reset();
-    const bool candidate_frontier=consecutive||nni_gap;
+    const bool candidate_frontier=consecutive||candidate_gap;
     const bool frontier=candidate_frontier||branch_frontier;
     const bool splice_scale_order=candidate_frontier && nni_endpoints && owner==impl_->source_scale_owner.lock();
     if(branch_frontier) impl_->sort_branch(impl_->beagle_dirty);
@@ -5648,7 +5664,7 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
         sequence_postorder(tree,impl_->evaluation_order);
         impl_->rank_branch(tree,impl_->evaluation_order);
     }
-    const std::span<const NodeId> order=consecutive?changed:nni_gap?std::span<const NodeId>(impl_->candidate_gap_order):
+    const std::span<const NodeId> order=consecutive?changed:candidate_gap?std::span<const NodeId>(impl_->candidate_gap_order):
         branch_frontier?std::span<const NodeId>(impl_->beagle_dirty):std::span<const NodeId>(impl_->evaluation_order);
     timing_count(candidate_frontier?TimingCounter::sequence_candidate_rows:frontier?TimingCounter::sequence_branch_rows:TimingCounter::sequence_checked_rows,order.size());
     const int tips=static_cast<int>(patterns.taxa.size());
@@ -5780,23 +5796,28 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
     int cumulative=tips-1;
     if(!subtree_scales||root<tips) checked(beagleResetScaleFactors(impl_->handle,cumulative),"reset scale");
     if(!operations.empty()) {
-        auto& workers=impl_->nni_pruning;
-        const bool partitioned=nni_endpoints && impl_->use_partitioned_nni_pruning &&
-            impl_->fit_threads_requested>=BeagleNniPruning::width && !detail::CpuBudget::cpu_limited();
+        auto& workers=impl_->candidate_pruning;
+#if AIOI_ARM_NATIVE_BRANCH_SLICES
+        const bool partitioned_candidate=cache_scale_groups && view && !view->spr_edits_.empty();
+#else
+        const bool partitioned_candidate=nni_endpoints.has_value();
+#endif
+        const bool partitioned=partitioned_candidate && impl_->use_partitioned_candidate_pruning &&
+            impl_->fit_threads_requested>=BeagleCandidatePruning::width && !detail::CpuBudget::cpu_limited();
         if(partitioned) {
             try {
-                if(!workers) workers=std::make_shared<BeagleNniPruning>(impl_->handle,patterns.weights.size());
+                if(!workers) workers=std::make_shared<BeagleCandidatePruning>(impl_->handle,patterns.weights.size());
                 workers->prepare(operations.size());
             } catch(...) {
                 if(!recoverable_fit_resource_failure(std::current_exception())) throw;
-                impl_->use_partitioned_nni_pruning=false;
+                impl_->use_partitioned_candidate_pruning=false;
                 workers.reset();
             }
         }
         if(partitioned && workers) {
-            if(auto* timing=TimingSession::current()) timing->note_concurrency(BeagleNniPruning::width);
+            if(auto* timing=TimingSession::current()) timing->note_concurrency(BeagleCandidatePruning::width);
             workers->update(operations);
-            impl_->nni_rescore_workers_used=BeagleNniPruning::width;
+            if(nni_endpoints) impl_->nni_rescore_workers_used=BeagleCandidatePruning::width;
         } else checked(beagleUpdatePartials(impl_->handle,operations.data(),static_cast<int>(operations.size()),BEAGLE_OP_NONE),"scaled pruning");
     }
     if(subtree_scales) {
@@ -5862,6 +5883,11 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
     if(impl_->branch_matches(tree)) {impl_->beagle_branch_ready=true;Impl::clean_branch(impl_->beagle_dirty,impl_->beagle_marked);}
     impl_->root_scale_groups_ready=cache_scale_groups;
     impl_->previous_beagle_nni_endpoints=nni_endpoints;
+#if AIOI_ARM_NATIVE_BRANCH_SLICES
+    impl_->previous_spr_edit_count=view?view->spr_edits_.size():0;
+    if(impl_->previous_spr_edit_count)
+        std::copy(view->spr_edits_.begin(),view->spr_edits_.end(),impl_->previous_spr_edits.begin());
+#endif
     remember();return result;
 }
 std::string beagle_resources_json() {

@@ -1,3 +1,28 @@
+## December 12 — Exact SPR rechecks on Linux AArch64
+
+Shirokane job 135363876 verified all 560 outcomes on 112 JC inputs
+from 20 independent families. Each job used one worker and a
+60-second wall ceiling. The 336 fresh aioi outcomes from 13:13:57 to
+13:23:04 JST matched their trees, fitted states and ordered traces.
+The 224 GeneRax outcomes reused exact execution keys with verified
+inventories from the same job's baseline at 13:01:19–13:13:30 JST.
+The audit passed 1,120 independent RF checks. Missing, failed,
+partial and timed-out counts were zero.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 112 | 0.1300 | 0.9600 | 11.93 |
+| GeneRax DTL | 2.1.3 | 112/112 | 112 | 0.0939 | 1.0643 | 12.43 |
+| aioi DL | 0.1.56-dev | 112/112 | 0 | 0.1336 | 0.7831 | 10.20 |
+| aioi DTL | 0.1.56-dev | 112/112 | 0 | 0.1046 | 0.8666 | 10.22 |
+| aioi DTLX | 0.1.56-dev | 112/112 | 0 | 0.0866 | 2.9122 | 11.38 |
+
+The Mac Release/reference executable also verified 560 outcomes.
+The 336 fresh aioi runs took place at 13:06:46–13:09:04 JST on
+December 12. The 224 GeneRax timings reused exact keys with verified
+inventories from October 13 at 17:18:28–17:19:23 JST.
+[Eight-core fixed-work measurements](validation/unrestricted-spr-site-workers-20261211.md#exact-spr-rechecks-on-linux-aarch64)
+
 ## December 12 — Nominal residual checks for certified AArch64 solves
 
 The Shirokane 60-second, single-worker JC suite verified 560 outcomes

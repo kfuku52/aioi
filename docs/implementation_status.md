@@ -1,3 +1,14 @@
+## December 12 — Exact SPR rechecks on Linux AArch64
+
+Eight site workers handle eligible LG+R4 BEAGLE SPR rechecks, and
+skipped candidates reuse partials outside the changed parent paths.
+On the 10,000-tip Kew 4757 replay at 160,000 evaluations, elapsed
+time fell from 340.59–354.55 seconds to 196.87–203.12 seconds.
+Likelihoods, RF, ordered traces and 31,142 raw binary64 scores
+matched. Native Release passed 78 tests. The Shirokane and Mac
+standing suites verified all 560 outcomes each.
+[Matched timings and numerical audit](validation/unrestricted-spr-site-workers-20261211.md#exact-spr-rechecks-on-linux-aarch64)
+
 ## December 12 — Nominal residual checks for certified AArch64 solves
 
 The certified AArch64 tree-transfer solver can validate its rounded
