@@ -511,3 +511,39 @@ time (135365892). Separate audits verified all 31,142 Kew 4757
 and one Kew 4471 SPR binary64 likelihoods (135368453 and 135368455).
 The native build passed 78 tests (135368441). Mac Release passed
 111 reference-enabled tests and verified 560 standing outcomes.
+
+## Exact SPR rechecks on Linux x86-64
+
+The GCC 13 Release build extends the original eight-worker LG+R4
+BEAGLE NNI path to SPR rechecks with CPU-AVX20-Double. Between
+skipped SPR views, the same changed-parent update retains partials
+outside the edited paths. The likelihood reduction keeps its original
+order. The recheck throughput benefit varies with the number of scored
+SPR placements. Scoring under an explicit CPU-time budget uses serial
+pruning.
+
+The empirical Kew 4.0 tests used eight pinned Shirokane cores, 10,000
+tips, fixed LG+R4 parameters and 160,000 evaluations. Branch fitting
+was disabled. Both arm orders returned equal sequence likelihoods,
+branch-labelled trees and byte-identical ordered traces. Both loci
+returned RF 2 to their starting trees.
+
+| Locus | Job | Columns | Baseline wall s | Candidate wall s | Baseline CPU s | Candidate CPU s | Max RSS baseline → candidate MiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 4757 | 135370019 | 195 | 158.84–160.72 | 75.90–77.92 | 235.77–236.25 | 291.50–291.74 | 3766.28 → 3764.61 |
+| 4471 | 135370020 | 472 | 45.33–45.43 | 45.34–46.73 | 128.88–130.97 | 130.15–131.46 | 7211.52 → 7211.66 |
+
+The Kew 4757 node's other pinned-core activity averaged 2.32–2.75
+core equivalents in the baseline and 0.77–0.79 in the candidate.
+An independent Kew 4757 run measured 163.01–163.08 → 75.47–94.55
+seconds (135367723), including pairs with comparable other activity.
+The simulated 10,000-tip DTLX boundary replay reproduced the joint
+score, RF 118 to truth and all 160,000 evaluations in 22.62–23.75
+versus 23.21–24.04 seconds (135367727).
+
+The raw x86-64 audits reproduced all 31,142 Kew 4757 scores and the
+single Kew 4471 score (135370022 and 135370025). The first transcript
+SHA-256 is `9a40680721e016bed6bc57fede710a655921f3ec92764ee566b09b48389766a5`.
+The x86-64 Release build (135370016) passed 78 tests. The native
+five-method audit (135370017) verified all 560 outcomes, including
+336 matching fitted states and ordered search traces.

@@ -1,3 +1,27 @@
+## December 12 — Exact SPR rechecks on Linux x86-64
+
+Shirokane job 135370017 verified 560 outcomes and 1,120 independent RF
+distances on the standing one-worker JC suite. The 336 fresh aioi
+outcomes at 13:40:36–13:44:18 JST matched the fitted states and ordered
+search traces. The 224 GeneRax outcomes reused exact keys and verified
+inventories from the baseline at 13:35:42–13:40:15 JST on December 12.
+The common wall ceiling was 60 seconds. Missing, failed, partial and
+timed-out counts were zero.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 112 | 0.1300 | 0.1970 | 12.36 |
+| GeneRax DTL | 2.1.3 | 112/112 | 112 | 0.0939 | 0.2025 | 12.36 |
+| aioi DL | 0.1.56-dev | 112/112 | 0 | 0.1336 | 0.4254 | 7.80 |
+| aioi DTL | 0.1.56-dev | 112/112 | 0 | 0.1046 | 0.3927 | 9.26 |
+| aioi DTLX | 0.1.56-dev | 112/112 | 0 | 0.0866 | 1.0072 | 10.17 |
+
+The Mac build passed 111 reference-enabled tests. Its standing suite
+reused all 560 exact execution keys, including the 336 aioi measurements
+from 13:39:31–13:41:43 JST on December 12.
+
+[Matched timing and numerical evidence](validation/unrestricted-spr-site-workers-20261211.md#exact-spr-rechecks-on-linux-x86-64)
+
 ## December 12 — Reuse immutable subtree scale order during SPR rechecks
 
 The Mac Release build verified 560 results and 1,120 independent RF

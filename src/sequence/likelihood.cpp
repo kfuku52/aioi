@@ -74,6 +74,13 @@
 #define AIOI_ARM_NATIVE_BRANCH_SLICES 1
 #endif
 
+#if defined(__linux__) && defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__) && \
+    __GNUC__==13 && AIOI_NATIVE_AVX20_ENABLED && defined(NDEBUG) && defined(__OPTIMIZE__) && !defined(__FAST_MATH__)
+#define AIOI_X86_BEAGLE_SPR_RECHECKS 1
+#else
+#define AIOI_X86_BEAGLE_SPR_RECHECKS 0
+#endif
+
 namespace beagle { BeagleImpl* getBeagleInstance(int instance); }
 namespace aioi {
 namespace {
@@ -5657,7 +5664,7 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
             const std::array edits{previous[0],previous[1],(*nni_endpoints)[0],(*nni_endpoints)[1]};
             use_gap(edits);
         }
-#if AIOI_ARM_NATIVE_BRANCH_SLICES
+#if AIOI_ARM_NATIVE_BRANCH_SLICES || AIOI_X86_BEAGLE_SPR_RECHECKS
         else if(!view->spr_edits_.empty() && impl_->previous_spr_edit_count) {
             // Both placements are edits of the same immutable source tree.
             // Follow the current paths from both sets of changed parents.
@@ -5852,6 +5859,9 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
         auto& workers=impl_->candidate_pruning;
 #if AIOI_ARM_NATIVE_BRANCH_SLICES
         const bool partitioned_candidate=cache_scale_groups && view && !view->spr_edits_.empty();
+#elif AIOI_X86_BEAGLE_SPR_RECHECKS
+        const bool partitioned_candidate=nni_endpoints.has_value() ||
+            (cache_scale_groups && view && !view->spr_edits_.empty());
 #else
         const bool partitioned_candidate=nni_endpoints.has_value();
 #endif
@@ -5936,7 +5946,7 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
     if(impl_->branch_matches(tree)) {impl_->beagle_branch_ready=true;Impl::clean_branch(impl_->beagle_dirty,impl_->beagle_marked);}
     impl_->root_scale_groups_ready=cache_scale_groups;
     impl_->previous_beagle_nni_endpoints=nni_endpoints;
-#if AIOI_ARM_NATIVE_BRANCH_SLICES
+#if AIOI_ARM_NATIVE_BRANCH_SLICES || AIOI_X86_BEAGLE_SPR_RECHECKS
     impl_->previous_spr_edit_count=view?view->spr_edits_.size():0;
     if(impl_->previous_spr_edit_count)
         std::copy(view->spr_edits_.begin(),view->spr_edits_.end(),impl_->previous_spr_edits.begin());

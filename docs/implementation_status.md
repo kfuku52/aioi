@@ -1,3 +1,12 @@
+## December 12 — Exact SPR rechecks on Linux x86-64
+
+GNU 13 AVX20 Release builds use site workers for large LG+R4 SPR
+rechecks and update changed parent paths across skipped candidates.
+The 10,000-tip Kew 4757 comparison fell from 158.84–160.72 to
+75.90–77.92 seconds at the same evaluation limit. Likelihoods,
+RF, traces and all 31,142 recheck scores matched. Shirokane verified all 560 standing outcomes.
+[Matched timing and numerical evidence](validation/unrestricted-spr-site-workers-20261211.md#exact-spr-rechecks-on-linux-x86-64)
+
 ## December 12 — Linux AArch64 scale order during SPR rechecks
 
 The scaler reuses ordered ranges from the immutable source tree.
