@@ -1,3 +1,12 @@
+## December 12 — Two concurrent GTR trials with four pruning bands
+
+At eight requested workers, the initial GTR+R4 model fit uses two
+independent trials in the existing four-band workspace. The fixed-branch
+Kew and Simulation B comparisons ran faster and preserved the fitted
+models, likelihoods and traces. The separate branch-optimization
+controls used the native eight-worker fit in both arms.
+[Measured fit and whole-process timings](validation/free-rate-core-scaling-20261210.md#two-concurrent-gtr-trials-with-four-pruning-bands)
+
 ## December 12 — Observed LG tip columns in the x86-64 NNI prefilter
 
 An observed tip uses the corresponding transition column in the

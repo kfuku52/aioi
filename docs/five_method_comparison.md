@@ -1,3 +1,28 @@
+## December 12 — Two concurrent GTR trials with four pruning bands
+
+The 60-second, single-worker JC audit of the actual Mac build
+verified 560 outputs and 1,120 independent RF distances. The 336
+fresh aioi executions at 12:07:02–12:09:26 JST on December 12
+matched the preceding fitted states, diagnostics and traces.
+The 224 GeneRax outputs reused exact keys with verified inventories
+from October 13, 17:18:28–17:19:23 JST. Each method succeeded in
+112/112 runs. Missing, failed, partial and timed-out counts were zero.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112/112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.56-dev | 112/112 | 0 | 0.1336 | 0.2774 | 7.25 |
+| aioi DTL | 0.1.56-dev | 112/112 | 0 | 0.1046 | 0.2577 | 7.48 |
+| aioi DTLX | 0.1.56-dev | 112/112 | 0 | 0.0866 | 0.6378 | 9.19 |
+
+Shirokane x86-64 job 135355161 also verified 560 outcomes, 1,120 RF
+distances and all 336 exact fitted states and traces. Candidate timings
+span 12:08:48–12:13:10 JST. All 224 same-job GeneRax outcomes used
+verified baseline inventories from 12:03:08–12:08:28 JST on December 12.
+
+[Matched GTR model-fit checks](validation/free-rate-core-scaling-20261210.md#two-concurrent-gtr-trials-with-four-pruning-bands)
+
 ## December 12 — Observed LG tip columns in the x86-64 NNI prefilter
 
 The Shirokane 60-second, one-worker JC comparison verified 560

@@ -4398,6 +4398,7 @@ bool SequenceLikelihood::FixedModelFit::use_independent_gradient_trials() const 
 
 unsigned SequenceLikelihood::FixedModelFit::default_trial_width(bool initial_fit) const {
     const auto& kernel=*owner_.impl_;
+    if(initial_fit && use_parallel_gtr_band_trials()) return 2;
     if(initial_fit && workspace_ && workspace_->persistent_category_workers &&
        kernel.fit_threads_requested/workspace_->workers>=2) return 2;
     if(initial_fit && use_parallel_arm_fit_trials()) {
@@ -4464,16 +4465,24 @@ bool SequenceLikelihood::FixedModelFit::use_parallel_arm_fit_trials() const {
            beagle_bands_->workers_used()==2;
 }
 
+bool SequenceLikelihood::FixedModelFit::use_parallel_gtr_band_trials() const {
+    const auto& kernel=*owner_.impl_;
+    return kernel.fit_threads_requested==8 && beagle_bands_ && beagle_bands_->count==4 &&
+        !beagle_matrix_fit_ && model_.base=="GTR" && !MemoryBudget::current();
+}
+
 std::size_t SequenceLikelihood::FixedModelFit::trial_width(unsigned requested) {
     const auto& kernel=*owner_.impl_;
     const bool serial_trials=use_parallel_serial_trials();
     const bool category_trials=workspace_ && workspace_->persistent_category_workers;
     const bool arm_trials=use_parallel_arm_fit_trials();
     const bool independent_primary=use_independent_gradient_trials();
-    if(trial_lanes_refused_ || (!serial_trials && !arm_trials && !independent_primary &&
+    const bool gtr_band_trials=use_parallel_gtr_band_trials();
+    if(trial_lanes_refused_ || (!serial_trials && !arm_trials && !independent_primary && !gtr_band_trials &&
        ((!beagle_bands_ && !workspace_) ||
         (kernel.fit_threads_requested<16 && !use_parallel_serial_classes() && !category_trials)))) return 0;
-    const auto lane_width=independent_primary ? 4u : arm_trials ? 2u : beagle_bands_ ? kernel.model_fit_workers :
+    const auto lane_width=independent_primary || gtr_band_trials ? 4u : arm_trials ? 2u :
+                          beagle_bands_ ? kernel.model_fit_workers :
                           workspace_ ? workspace_->workers : 1u;
     const auto width=std::min({requested,kernel.fit_threads_requested/lane_width,maximum_fit_trials});
     if(width<2) return 0;

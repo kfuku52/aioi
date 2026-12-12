@@ -439,6 +439,42 @@ and traces. The macOS Release/reference build passed 111 CTests and
 verified all 560 reused inventories with its unchanged executable.
 [Standing five-method comparison](../five_method_comparison.md)
 
+## Two concurrent GTR trials with four pruning bands
+
+Each private BEAGLE GTR+R4 band uses one worker in the existing four-band
+workspace. With eight workers requested, the initial fit can evaluate
+two independent stencil trials simultaneously and publish their scores
+in the original coordinate order. The new width applies to the existing
+four-band GTR workspace that passed its normal resource checks.
+
+The Shirokane runs used eight pinned physical cores and 10,000 tips.
+Kew 4471 used 1,416 nucleotide columns and sequence-only scoring.
+Simulation B used 768 columns with DTLX and eta fixed at zero. The
+first two jobs hold branches fixed and repeat the first 350 evaluations
+twice per arm. The two branch-optimization controls ran a fitted NNI
+round. All comparisons preserved model parameters, likelihoods, tree
+bytes, RF and ordered search traces. The fixed-branch fits used four
+model-fit workers before the change and eight after it.
+
+| Job | Input and branch policy | Evaluations | Fit s | Whole wall s | Peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 135353515 | Kew 4471, fixed | 350 | 39.23–39.57 → 24.85–26.68 | 41.94–42.29 → 27.64–29.44 | 2162.88–2163.96 → 3222.96–3222.96 |
+| 135353518 | Simulation B, fixed | 350 | 28.87–32.81 → 23.52–25.94 | 39.05–43.07 → 34.36–36.42 | 2362.54–2363.21 → 3153.19–3159.27 |
+| 135353516 | Kew 4471, optimized | 1999999 | 54.25 → 49.23 | 235.78 → 213.74 | 2663.79 → 2666.58 |
+| 135353519 | Simulation B, optimized | 1734699 | 34.93 → 42.40 | 131.21 → 139.69 | 1671.68 → 1670.61 |
+
+Both branch-optimization controls already exercised eight-worker native
+model fitting in both arms. The BEAGLE fit pruning timer had zero calls
+in those runs, so their wall variation does not measure a speedup from
+this change. Mean competing activity was 0.92 → 0.37 core equivalents
+on fitted Kew and 0.81 → 1.40 on the fitted simulation.
+
+Native build job 135353514 passed 78 CTests and standing job 135355161
+verified 560 outcomes, 1,120 RF distances and 336 exact fitted states
+and traces. The Mac Release/reference build passed 111 CTests and
+verified another 560 standing outcomes.
+[Standing five-method comparison](../five_method_comparison.md)
+
 ## Preserve and reuse BEAGLE scale groups on Apple silicon
 
 The incremental CPU backend retains the log-scale totals of its
