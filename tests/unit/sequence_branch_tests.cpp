@@ -72,24 +72,40 @@ void check_ordered_parallel_model_trials(bool protein, unsigned tips=160) {
            bits(a.free_rate_weights,b.free_rate_weights),"Parallel model trials changed the serial fit");
 }
 
-void check_medium_branch_sweep() {
-    auto tree=aioi::parse_newick(shape(0,500,false)+";",false);
+void check_medium_branch_sweep(unsigned tips,aioi::Datatype datatype) {
+    auto tree=aioi::parse_newick(shape(0,tips,false)+";",false);
     for(auto id:aioi::postorder(tree)) if(id!=tree.root) tree.nodes[id].length=.07;
     aioi::Alignment alignment;
+    alignment.datatype=datatype;
+    const bool dna=datatype==aioi::Datatype::dna;
     alignment.sites=alignment.columns=17;
     std::mt19937_64 random(41);
     for(const auto& label:tree.leaf_labels()) {
         auto& row=alignment.masks[label];
-        for(unsigned site=0;site<alignment.sites;++site) row.push_back(std::uint64_t{1}<<(random()%4));
+        for(unsigned site=0;site<alignment.sites;++site) row.push_back(std::uint64_t{1}<<(random()%(dna?4:20)));
     }
-    const auto model=aioi::make_substitution(aioi::parse_model("GTR+R4",aioi::Datatype::dna),aioi::Datatype::dna);
+    const auto model=aioi::make_substitution(aioi::parse_model(dna?"GTR+R4":"LG+R4",datatype),datatype);
     aioi::SequenceLikelihood sequence(alignment,model,true,true);
     aioi::SearchModel search{sequence};
     aioi::SearchOptions options;
     options.max_evaluations=2000;
     options.max_rounds=1;
+    aioi::TimingSession session(true);
+    const auto partials=static_cast<std::size_t>(aioi::TimingCounter::native_partials);
     const auto result=aioi::search_joint(tree,search,options);
     expect(result.branch_updates>10,"Medium-tree fixture did not change enough branches");
+    if(tips<500) {
+        const auto deferred=session.counters()[partials];
+        aioi::SequenceLikelihood eager(alignment,model,true,false);
+        aioi::SearchModel control{eager};
+        const auto baseline=aioi::search_joint(tree,control,options);
+        expect(deferred>0 && deferred<session.counters()[partials]-deferred,
+               "Deferred flat-scale sweep must prune fewer native rows");
+        expect(result.evaluations==baseline.evaluations && result.branch_updates==baseline.branch_updates &&
+               result.trace==baseline.trace && bits({result.score.sequence},{baseline.score.sequence}) &&
+               aioi::canonical_newick(result.tree)==aioi::canonical_newick(baseline.tree),
+               "Deferring flat-scale ancestors changed the branch sweep");
+    }
     const auto patterns=aioi::compress_patterns(alignment);
     const auto full=aioi::reference_sequence_log_likelihood(result.tree,patterns,model);
     expect(std::abs(full-result.score.sequence)<1e-7,"Deferred branch rows changed the fitted likelihood");
@@ -167,7 +183,9 @@ int main() {try {
     check_ordered_parallel_model_trials(false,253);
     check_ordered_parallel_model_trials(false,400);
     check_ordered_parallel_model_trials(true,400);
-    check_medium_branch_sweep();
+    check_medium_branch_sweep(250,aioi::Datatype::dna);
+    check_medium_branch_sweep(499,aioi::Datatype::aa);
+    check_medium_branch_sweep(500,aioi::Datatype::dna);
     check_parallel_branch_sweep(401);
     check_parallel_branch_sweep(1000);
     aioi::TimingSession session(true);aioi::TimingScope all(aioi::TimingPhase::run);

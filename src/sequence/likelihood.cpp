@@ -1979,7 +1979,12 @@ struct SequenceLikelihood::Impl {
         // An edge profile reads its own inside row and the siblings on its
         // path to the root. BEAGLE separately verifies the new branch length.
         // Keep stale strict ancestors for the first profile that needs them.
-        const bool defer=profile_edge && beagle_subtree_scales && frontier && !candidate_order;
+        // This also holds with flat BEAGLE scaling. Keep the full path
+        // when the verifier consumes the shared native root.
+        const bool flat_profile=share_requested && !shared_root && !beagle_subtree_scales &&
+            taxa.size()>=250 && taxa.size()<500 && (substitution.states==4 || substitution.states==20) &&
+            substitution.free_rate && cats==4 && !block_patterns && !MemoryBudget::current();
+        const bool defer=profile_edge && (beagle_subtree_scales || flat_profile) && frontier && !candidate_order;
         auto ancestor=defer?tree.nodes[*profile_edge].parent:std::nullopt;
         timing_count(candidate_order?TimingCounter::sequence_candidate_rows:frontier?TimingCounter::sequence_branch_rows:TimingCounter::sequence_checked_rows,order.size());
         bool protein_projection=false;

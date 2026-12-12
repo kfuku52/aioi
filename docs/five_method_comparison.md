@@ -1,3 +1,27 @@
+## December 12 — Deferred branch partials for 250–499 tips
+
+The installed 0.1.57-dev Release build ran 336 fresh fits on December 12,
+2026, 16:16:36–16:18:50 JST. The 224 GeneRax rows came from verified
+execution keys and complete inventories dated October 13, 2026,
+17:18:28–17:19:23 JST. All 560 scientific results matched the previous
+build (`830cf5c0`). All 336 aioi fitted diagnostics and ordered traces
+matched. The verifier checked 1,120 RF distances. There were no missing,
+failed, partial or timed-out results.
+
+The JC comparison covers 112 inputs across 20 equally weighted families.
+The methods used one worker and a 60-second wall ceiling each. Their
+evaluation counts and actual runtimes can differ. The new FreeRate
+branch logic is exercised in the separate
+[DTLX comparison](validation/flat-branch-defer-20261212.md).
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112/112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.57-dev | 112/112 | 0 | 0.1336 | 0.2529 | 7.16 |
+| aioi DTL | 0.1.57-dev | 112/112 | 0 | 0.1046 | 0.2327 | 7.43 |
+| aioi DTLX | 0.1.57-dev | 112/112 | 0 | 0.0866 | 0.5791 | 9.29 |
+
 ## December 12 — Single-model FreeRate site parallelism on Apple silicon
 
 The installed Release executable ran all 336 aioi fits on December 12,

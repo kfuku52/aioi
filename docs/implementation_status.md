@@ -1,3 +1,23 @@
+## December 12 — Deferred native partials during branch fitting
+
+Flat-scale BEAGLE searches on 250–499 tips can defer updates to strict
+ancestors of a profiled branch. The verifier uses independent partials.
+The new path covers four-category FreeRate DNA and protein fits with
+incremental branch sharing, no pattern blocking and no explicit memory
+budget. The shared native root path remains unchanged.
+
+Against `830cf5c0` on an Apple M2 Max with eight threads, mean wall time
+fell 9.4–31.2% on GTR+R4 and 25.1–41.3% on LG+R4 across three input
+sizes. All 12 reversed-order pairs matched scores, fitted parameters,
+branch-labelled trees and ordered traces. CPU time fell on average for
+each condition. Four of six peak memory comparisons rose. These runs
+stopped at the 45,000-evaluation ceiling. Ordinary-stop performance
+remains under test on Shirokane.
+
+All 111 macOS reference-enabled tests and all 78 native tests on each
+of Linux x86_64 and AArch64 passed. All 560 standing results matched.
+[DTLX measurements](validation/flat-branch-defer-20261212.md) · [Five-method comparison](five_method_comparison.md)
+
 ## December 12 — FreeRate single-model pruning on Apple silicon
 
 Eligible eight-thread GTR+R4 and LG+R4 fits now split ordered BEAGLE
