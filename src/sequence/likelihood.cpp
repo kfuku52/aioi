@@ -1360,7 +1360,7 @@ struct SequenceLikelihood::Impl {
     std::vector<std::pair<NodeId,bool>> spr_scale_pending;
 #endif
     bool use_partitioned_candidate_pruning=false;
-    bool use_partitioned_fit_pruning=false;
+    bool use_partitioned_medium_pruning=false;
     std::shared_ptr<BeagleCandidatePruning> candidate_pruning;
     std::vector<BeagleOperation> operations;
     std::vector<double> transition_buffer;
@@ -2711,7 +2711,7 @@ struct SequenceLikelihood::Impl {
         // Smaller fits do too little pruning per handoff to keep eight
         // partitions busy. Count tip-pattern states before the four rates.
         constexpr std::size_t minimum_states=2'000'000;
-        use_partitioned_fit_pruning=share_requested && synchronous &&
+        use_partitioned_medium_pruning=share_requested && synchronous &&
             (synchronous_scalar_dna || partitioned_backend) && patterns.taxa.size()>=400 &&
             patterns.taxa.size()<500 && patterns.weights.size()>=256 &&
             patterns.weights.size()>(minimum_states-1)/(patterns.taxa.size()*substitution.states);
@@ -5888,9 +5888,16 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
 #else
         const bool partitioned_candidate=nni_endpoints.has_value();
 #endif
-        const bool partitioned_fit=work==FitWork::sites && impl_->use_partitioned_fit_pruning &&
+        const bool medium=impl_->use_partitioned_medium_pruning &&
+            impl_->fit_threads_requested==BeagleCandidatePruning::width &&
             !MemoryBudget::current() && ordered_scale_group_environment();
-        const bool partitioned=(partitioned_fit || (partitioned_candidate && impl_->use_partitioned_candidate_pruning)) &&
+        const bool partitioned_fit=medium && work==FitWork::sites;
+        // Each lane verifies the same dirty path for its own sites. Local
+        // scale accumulation and the root reduction stay in the original order.
+        const bool partitioned_branch=medium && branch_frontier && !view && !impl_->block_patterns &&
+            operations.size()>=5 && s.free_rate && s.rates.size()==4 && (s.states==4 || s.states==20);
+        const bool partitioned=(partitioned_fit || partitioned_branch ||
+            (partitioned_candidate && impl_->use_partitioned_candidate_pruning)) &&
             impl_->fit_threads_requested>=BeagleCandidatePruning::width && !detail::CpuBudget::cpu_limited();
         if(partitioned) {
             try {
@@ -5899,13 +5906,14 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
             } catch(...) {
                 if(!recoverable_fit_resource_failure(std::current_exception())) throw;
                 impl_->use_partitioned_candidate_pruning=false;
-                impl_->use_partitioned_fit_pruning=false;
+                impl_->use_partitioned_medium_pruning=false;
                 workers.reset();
             }
         }
         if(partitioned && workers) {
             if(auto* timing=TimingSession::current()) timing->note_concurrency(BeagleCandidatePruning::width);
             workers->update(operations);
+            if(partitioned_branch) impl_->branch_rescore_workers_used=BeagleCandidatePruning::width;
             if(nni_endpoints) impl_->nni_rescore_workers_used=BeagleCandidatePruning::width;
             if(partitioned_fit) impl_->model_fit_workers_used=std::max(impl_->model_fit_workers_used,
                                                                       BeagleCandidatePruning::width);

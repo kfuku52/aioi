@@ -127,7 +127,9 @@ void check_parallel_branch_sweep(std::size_t tips) {
         const bool dna=datatype==aioi::Datatype::dna;
         const unsigned alphabet=dna?4:20;
         aioi::Alignment alignment;
-        const auto sites=dna?513u:(medium?321u:193u);
+        // Both medium fixtures exceed two million tip-pattern-state entries
+        // and leave a remainder when patterns are split across eight lanes.
+        const auto sites=dna?(medium?1281u:513u):(medium?321u:193u);
         alignment.sites=alignment.columns=sites;
         std::mt19937_64 random(54);
         for(const auto& label:tree.leaf_labels()) {
@@ -172,6 +174,11 @@ void check_parallel_branch_sweep(std::size_t tips) {
 #if defined(__x86_64__) && (defined(__GNUC__) || defined(__clang__))
             expect(parallel.branch_rescore_workers_used()==(medium?4:3),"Wrong worker count for protein branch profiles");
 #endif
+            if(medium) {
+                check(8);
+                check(4);
+                check(8);
+            }
         }
     }
 }

@@ -1,3 +1,16 @@
+## December 12 — Eight-way branch verification on Apple silicon
+
+On eligible 400–499-tip FreeRate trees, the existing BEAGLE site workers
+now also handle branch verification. The reduction order is unchanged.
+Against `04d431c6`, 45,000-evaluation DTLX runs on two empirical OGs
+took 3.0–9.4% less wall time on GTR+R4 and 14.2–17.4% less on LG+R4.
+Mean process CPU time rose 2.6–7.1%. All eight pairs agreed on scientific
+outputs, labelled trees and traces. The Mac Release build passed all
+111 reference-enabled tests and 560 standing comparisons. The separate
+Linux standing pair for `04d431c6` also matched on all 560 outcomes.
+Linux timings and ordinary stopping remain open.
+[Measurements](validation/medium-branch-verification-20261212.md) · [Five-method comparison](five_method_comparison.md)
+
 ## December 12 — Deferred native partials during branch fitting
 
 Flat-scale BEAGLE searches on 250–499 tips can defer updates to strict

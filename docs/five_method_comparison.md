@@ -1,3 +1,45 @@
+## December 12 — Site-parallel branch verification on Apple silicon
+
+The installed Release build ran 336 fresh aioi fits on December 12,
+2026, 16:31:32–16:33:43 JST. Verified execution keys and complete
+inventories allowed reuse of 224 GeneRax results from October 13,
+2026, 17:18:28–17:19:23 JST. All 560 scientific results matched
+`04d431c6`. All 336 fitted states and ordered traces matched, and
+independent checks covered 1,120 RF distances. No results were missing,
+failed, partial or timed out.
+
+The comparison uses 112 JC inputs and 20 equally weighted families.
+Each method has one worker and a 60-second wall ceiling. Stopping rules
+and evaluation counts differ. The [eight-thread FreeRate tests](validation/medium-branch-verification-20261212.md)
+exercise the new path directly.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112/112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.57-dev | 112/112 | 0 | 0.1336 | 0.2485 | 7.16 |
+| aioi DTL | 0.1.57-dev | 112/112 | 0 | 0.1046 | 0.2283 | 7.35 |
+| aioi DTLX | 0.1.57-dev | 112/112 | 0 | 0.0866 | 0.5638 | 9.36 |
+
+### Shirokane follow-up on deferred partials
+
+The preceding change (`04d431c6`) also passed the same JC protocol on
+Linux x86_64. Job 135386301 on node-08c0c ran all 560 parent rows on
+December 12, 2026, 16:25:38–16:30:55 JST. It reused the 224 GeneRax
+rows from that pass and ran all 336 candidate fits at 16:31:15–16:35:35
+JST. Both inventories verified. There were no missing, failed, partial
+or timed-out rows. All 560 scientific comparisons, 336 fitted states
+and 336 ordered traces matched within the Linux pair. The following
+values are for that Linux candidate only.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 112 | 0.1300 | 0.2256 | 13.92 |
+| GeneRax DTL | 2.1.3 | 112/112 | 112 | 0.0939 | 0.2318 | 13.96 |
+| aioi DL | 0.1.57-dev | 112/112 | 0 | 0.1336 | 0.4699 | 10.10 |
+| aioi DTL | 0.1.57-dev | 112/112 | 0 | 0.1046 | 0.4496 | 10.15 |
+| aioi DTLX | 0.1.57-dev | 112/112 | 0 | 0.0866 | 1.2157 | 11.35 |
+
 ## December 12 — Deferred branch partials for 250–499 tips
 
 The installed 0.1.57-dev Release build ran 336 fresh fits on December 12,
