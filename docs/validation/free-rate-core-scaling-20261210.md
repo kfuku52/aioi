@@ -392,10 +392,9 @@ truth for Simulation B and to the supplied tree for Kew.
 | 135349275 | Kew 4691 GTR+R4, node-257f5 | 9.16–9.40 → 7.19–7.24 | 3.27–3.28 → 1.19–1.24 | 9.08–9.31 → 11.23–11.30 | 1706.80–1706.80 → 1726.41–1726.41 | 6 |
 | 135349276 | Kew 4757 LG+R4, node-78718 | 41.34–46.62 → 33.22–37.36 | 10.47–11.31 → 4.10–4.48 | 162.87–164.35 → 175.06–179.60 | 3163.02–3163.89 → 3166.50–3168.37 | 6 |
 
-Ranges give both observations per executable. The comparisons
-establish lower wall time for fixed work and show the corresponding
-CPU and peak memory costs. They do not estimate the number of rounds
-needed by a complete inference run.
+Ranges give both observations per executable. The fixed-work comparisons
+show lower wall time and the corresponding CPU and memory costs. A
+separate study runs the registered inputs toward ordinary stopping.
 
 The AArch64 integration check also enabled ordered BEAGLE scale
 reuse. Both Kew inputs reproduced the same 59,989-evaluation
@@ -463,11 +462,10 @@ model-fit workers before the change and eight after it.
 | 135353516 | Kew 4471, optimized | 1999999 | 54.25 → 49.23 | 235.78 → 213.74 | 2663.79 → 2666.58 |
 | 135353519 | Simulation B, optimized | 1734699 | 34.93 → 42.40 | 131.21 → 139.69 | 1671.68 → 1670.61 |
 
-Both branch-optimization controls already exercised eight-worker native
-model fitting in both arms. The BEAGLE fit pruning timer had zero calls
-in those runs, so their wall variation does not measure a speedup from
-this change. Mean competing activity was 0.92 → 0.37 core equivalents
-on fitted Kew and 0.81 → 1.40 on the fitted simulation.
+Both branch-optimization controls exercised the same eight-worker native
+model fit. The BEAGLE fit pruning timer recorded zero calls in those runs.
+Mean competing activity was 0.92 → 0.37 core equivalents on fitted Kew
+and 0.81 → 1.40 on the fitted simulation.
 
 Native build job 135353514 passed 78 CTests and standing job 135355161
 verified 560 outcomes, 1,120 RF distances and 336 exact fitted states
@@ -912,3 +910,22 @@ verified 560 results, 1,120 RF distances and 336 exact fitted states
 and traces. The Mac Release/reference build passed 111 CTests and
 verified all 560 reused inventories with its unchanged executable.
 [Standing five-method comparison](../five_method_comparison.md)
+
+## First-touch initialization for approximate NNI arrays
+
+The experimental scorer filled transition and site arrays directly
+in the tasks that produce their values. Root exponents and aggregate
+score rows were still explicitly initialized. Every paired run used
+eight pinned cores and reached 59,989 evaluations in three rounds.
+All 16 runs matched their baseline likelihoods, RF 6 to input, trees
+and ordered traces. Both Kew inputs had 10,000 tips.
+
+| Job | Dataset, system | Whole wall s | NNI sequence scoring s |
+| --- | --- | ---: | ---: |
+| 135358477 | Kew 4691 GTR+R4, x86-64 | 6.59–7.95 → 6.44–6.56 | 1.37–1.48 → 1.43–1.49 |
+| 135358479 | Kew 4757 LG+R4, x86-64 | 36.84–42.92 → 41.60–41.77 | 3.04–4.33 → 3.71–4.36 |
+| 135358481 | Kew 4691 GTR+R4, AArch64 | 11.62–11.69 → 11.33–11.46 | 1.31–1.59 → 1.22–1.25 |
+| 135358482 | Kew 4757 LG+R4, AArch64 | 284.11–295.06 → 282.71–287.54 | 9.61–9.96 → 9.08–9.60 |
+
+The effect was small on AArch64 and varied in the x86-64 comparisons.
+This initialization variant remains experimental.
