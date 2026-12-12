@@ -1,3 +1,27 @@
+## December 12 — Nominal residual checks for certified AArch64 solves
+
+The Shirokane 60-second, single-worker JC suite verified 560 outcomes
+and 1,120 RF distances. The 336 fresh aioi outcomes at 12:30:39–12:47:49
+JST on December 12 matched paired fitted states and traces. The 224
+GeneRax outcomes reused exact keys and verified inventories from the
+same job's baseline at 12:09:37–12:29:49 JST. Each method succeeded in
+112/112 outcomes. Missing, failed, partial and timed-out counts were zero.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 112 | 0.1300 | 1.1226 | 11.92 |
+| GeneRax DTL | 2.1.3 | 112/112 | 112 | 0.0939 | 0.9602 | 12.44 |
+| aioi DL | 0.1.56-dev | 112/112 | 0 | 0.1336 | 1.4573 | 10.27 |
+| aioi DTL | 0.1.56-dev | 112/112 | 0 | 0.1046 | 1.6055 | 10.28 |
+| aioi DTLX | 0.1.56-dev | 112/112 | 0 | 0.0866 | 5.2940 | 11.45 |
+
+The Mac Release/reference executable verified another 560 outcomes.
+The 336 fresh aioi runs took place at 12:16:31–12:18:47 JST on December
+12. The 224 GeneRax timings reused verified inventories from October 13
+at 17:18:28–17:19:23 JST.
+
+[Positive DTLX timings and accuracy checks](validation/medium-tree-transfer-residual-20261211.md#nominal-residual-checks-for-certified-aarch64-solves)
+
 ## December 12 — Parallel fitted NNI rechecks on Linux AArch64
 
 The Shirokane 60-second, single-worker JC suite verified 560 outcomes

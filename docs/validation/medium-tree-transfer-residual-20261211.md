@@ -52,3 +52,41 @@ The GNU dense-oracle and workspace CTests and all 111 macOS
 Release/reference tests passed. Captures, runtimes, commands, hashes and
 receipts are in `/opt/benchmark/user/local-benchmarks/aioi-20261211-cycle.ubvP0UuG`.
 [Standing five-method verification](../five_method_comparison.md)
+
+## Nominal residual checks for certified AArch64 solves
+
+GNU 13 AArch64 Release uses the nominal binary64 residual and an outward
+error bound after the existing two-component solver has certified the
+rounded solution. Inconclusive residual bounds use the prior enclosure.
+The rounded vector, tolerance and independent final verifier retain the
+same arithmetic. The nominal sweep reuses the previous source workspace.
+
+The Shirokane jobs used eight pinned Neoverse-N1 cores. The X1 simulations
+have 10,000 tips with 1,536 nucleotide or 768 amino-acid columns. Eta,
+model parameters, root and branches were fixed. The empirical
+Triphyophyllum OG0000042 run uses
+502 copies, 1,503 nucleotide columns, fixed eta 0.2 and fitted model and
+branches. Its two runs per arm stopped after eight rounds. Each comparison
+preserved the likelihoods, model parameters, branch-labelled tree, RF,
+evaluation counts and ordered traces.
+
+| Job | Input | Evaluations | Whole wall s | Summed structured solve s | CPU s | Peak RSS MiB | RF |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 135353856 | X1 B GTR+R4 DTLX | 1200 | 247.60 → 233.09 | 94.31 → 81.48 | 113.82 → 109.81 | 2452.75 → 2452.56 | 126 to truth |
+| 135353859 | X1 A LG+R4 DTLX | 1200 | 180.64 → 172.00 | 64.36 → 56.19 | 131.54 → 125.84 | 5304.44 → 5304.25 | 120 to truth |
+| 135305665.1 | OG0000042 GTR+R4 DTLX | 1366525 | 1071.17–1250.49 → 1037.41–1040.86 | 1123.96–1274.89 → 939.46–945.99 | 1563.79–1577.13 → 1495.86–1507.48 | 522.81–523.75 → 522.75–523.69 | 70 to input |
+| 135353855.1 | OG0000042 GTR+R4 DTLX, current build | 1366525 | 757.85 → 715.46 | 832.05 → 697.32 | 1529.77 → 1451.60 | 522.56 → 526.69 | 70 to input |
+
+Summed structured solve times include overlapping worker calls. The
+nominal residual certified 152,992 of 152,994 rounded GTR solutions and
+176,756 of 176,758 LG solutions in the large runs. Two separate OG audits,
+135305666.1 and 135305666.2, independently reran all 78,665 optimized
+solutions per model against binary128 and reproduced every returned bit.
+The GCC Release build 135353853 passed 78 CTests and the additional
+tree-transfer test in binary128 audit mode.
+
+The native standing job 135356329 verified 560 outcomes and 1,120 RF
+distances. All 336 fitted states and traces matched its baseline.
+The Mac Release/reference build passed 111 CTests and verified 560
+standing outcomes with 336 fresh aioi executions.
+[Standing five-method comparison](../five_method_comparison.md)

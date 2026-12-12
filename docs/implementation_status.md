@@ -1,3 +1,13 @@
+## December 12 — Nominal residual checks for certified AArch64 solves
+
+The certified AArch64 tree-transfer solver can validate its rounded
+solution with an outward bound around a binary64 residual. The two
+positive-eta 10,000-tip DTLX replays took 5–6% less wall time. The fitted
+502-tip DNA replay took 757.85 → 715.46 seconds. Matched runs preserved
+likelihoods, RF and search traces. Two independent binary128 audits
+and the 560-outcome native standing comparison passed.
+[Matched timings and numerical audits](validation/medium-tree-transfer-residual-20261211.md#nominal-residual-checks-for-certified-aarch64-solves)
+
 ## December 12 — Parallel fitted NNI rechecks on Linux AArch64
 
 Eligible fitted NNI candidates use the existing ordered site workers.
