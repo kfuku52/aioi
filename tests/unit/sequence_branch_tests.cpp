@@ -57,16 +57,20 @@ void check_ordered_parallel_model_trials(bool protein, unsigned tips=160) {
         aioi::ParameterEstimator fitter(report,{},"uniform",true,false,parameters,rates,no_reconciliation,search);
         auto score=aioi::score_tree(tree,sequence,nullptr,0);
         std::size_t evaluations=0;
-        fitter.fit_sequence(tree,score,evaluations,23);
-        expect(evaluations==23,"Model fitting must preserve the odd evaluation limit");
+        const std::size_t budget=tips==400?71:23;
+        fitter.fit_sequence(tree,score,evaluations,budget);
+        expect(evaluations==budget,"Model fitting must preserve the odd evaluation limit");
         return score.sequence;
     };
     aioi::SubstitutionParameters a,b;
     const auto reference=run(serial,a);
     const auto actual=run(parallel,b);
     const auto used=parallel.model_fit_workers_used();
-    expect(serial.model_fit_workers_used()==1 && (used==4 || (tips==400 && used==8)),
-           "Expected four trial workers or the medium fit's eight site workers");
+    expect(serial.model_fit_workers_used()==1 && (used==4 || (tips==400 && (used==6 || used==8))),
+           "Unexpected worker count for ordered model trials");
+    if(tips==400)
+        expect(bits({serial.evaluate(tree)},{parallel.evaluate(tree)}),
+               "Private model trials changed the likelihood owner's partials");
     expect(reference==actual && bits(a.frequencies,b.frequencies) &&
            bits(a.exchangeabilities,b.exchangeabilities) && bits(a.free_rate_rates,b.free_rate_rates) &&
            bits(a.free_rate_weights,b.free_rate_weights),"Parallel model trials changed the serial fit");

@@ -1,3 +1,27 @@
+## December 12 — Medium FreeRate gradient workspaces on Apple silicon
+
+The installed Release binary ran all 336 aioi cases on December 12,
+2026, 20:35:44–20:38:00 JST. All 224 GeneRax results reused matching
+execution keys and verified inventories from October 13, 2026,
+17:18:28–17:19:23 JST. All 560 scientific results matched `7cc994df`,
+including the 336 fitted diagnostic records and ordered search traces.
+Independent checks verified 1,120 RF distances. There were zero missing,
+failed, partial or timed-out cases.
+
+This JC suite uses 112 inputs from 20 equally weighted families. Each
+process has one worker and a 60-second wall ceiling. Evaluation counts
+and actual wall times differ by method. The separate
+[FreeRate comparison](validation/medium-gradient-workspaces-20261212.md)
+exercises fitting with eight threads.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112/112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.57-dev | 112/112 | 0 | 0.1336 | 0.2562 | 7.24 |
+| aioi DTL | 0.1.57-dev | 112/112 | 0 | 0.1046 | 0.2388 | 7.44 |
+| aioi DTLX | 0.1.57-dev | 112/112 | 0 | 0.0866 | 0.5877 | 9.39 |
+
 ## December 12 — Site-parallel branch verification on Apple silicon
 
 The installed Release build ran 336 fresh aioi fits on December 12,

@@ -2717,7 +2717,7 @@ struct SequenceLikelihood::Impl {
             patterns.weights.size()>(minimum_states-1)/(patterns.taxa.size()*substitution.states);
 #endif
         bool recycled_protein=synchronous && implementation=="CPU-AVX20-Double";
-#if AIOI_ENABLE_COMPACT_TIPS && AIOI_ARM_NATIVE_BRANCH_SLICES
+#if AIOI_ENABLE_COMPACT_TIPS && (AIOI_ARM_NATIVE_BRANCH_SLICES || AIOI_APPLE_ARM64_CLANG21_RELEASE)
         recycled_protein=recycled_protein || (private_fit_band && synchronous &&
             substitution.states==20 && implementation=="CPU-Double" &&
             std::string_view(info.resourceName?info.resourceName:"")=="CPU (arm64)");
@@ -4454,6 +4454,12 @@ unsigned SequenceLikelihood::FixedModelFit::default_trial_width(bool initial_fit
     }
     if(initial_fit && use_parallel_serial_classes()) return 4;
     if(!use_parallel_serial_trials()) return 0;
+#if AIOI_ENABLE_COMPACT_TIPS && AIOI_APPLE_ARM64_CLANG21_RELEASE
+    // Six trials finish a twelve-point LG gradient in two equal batches.
+    // Scalar and line-search trials still divide sites among eight workers.
+    if(kernel.use_partitioned_medium_pruning && kernel.fit_threads_requested==8 &&
+       !MemoryBudget::current() && ordered_scale_group_environment()) return 6;
+#endif
 #if AIOI_ARM_NATIVE_BRANCH_SLICES
     constexpr std::size_t max_dna_fit_cells=10'000*1536;
     if(initial_fit && !MemoryBudget::current() && kernel.substitution.states==4 &&
@@ -4524,7 +4530,13 @@ std::size_t SequenceLikelihood::FixedModelFit::trial_width(unsigned requested) {
         auto group=std::make_unique<TrialLanes>(width,independent_primary);
         std::shared_ptr<const PatternBand::Layout> gradient_layout;
         std::shared_ptr<const FixedRootPartials> trial_partials;
-#if AIOI_ARM_NATIVE_BRANCH_SLICES
+#if AIOI_ENABLE_COMPACT_TIPS && AIOI_APPLE_ARM64_CLANG21_RELEASE
+        // The owner keeps its full tree. Private gradient replicas can
+        // recycle a child slot after its parent has read both partials.
+        if(width==6 && serial_trials && kernel.use_partitioned_medium_pruning &&
+           !MemoryBudget::current() && tree_.nodes.size()==2*kernel.taxa.size()-1)
+            trial_partials=make_fixed_root_partials(tree_);
+#elif AIOI_ARM_NATIVE_BRANCH_SLICES
         if(width==maximum_fit_trials && serial_trials && kernel.substitution.states==4 &&
            kernel.synchronous_scalar_dna && !MemoryBudget::current() &&
            tree_.nodes.size()==2*kernel.taxa.size()-1) {

@@ -1,3 +1,19 @@
+## December 12 — Six concurrent FreeRate gradient trials on Apple silicon
+
+Eligible 400–499-tip GTR+R4 and LG+R4 fits with eight requested threads
+now evaluate up to six finite-difference points per batch. Private
+fixed-tree evaluators reuse partial buffers. Across three empirical
+OGs, mean DTLX wall time fell 5.8–13.1% against `7cc994df` and mean
+CPU time changed by −2.0% to +0.9%. The highest observed peak RSS fell
+in each condition, with variation between repeats. All 12 pairs matched
+on likelihoods, fitted parameters, labelled trees and ordered traces.
+These Mac runs stopped at the 45,000-evaluation ceiling. Ordinary stops
+and Linux performance require separate tests.
+
+The Mac Release build passed 111 reference-enabled tests. All 560
+standing outcomes matched the parent.
+[Measurements](validation/medium-gradient-workspaces-20261212.md) · [Five-method comparison](five_method_comparison.md)
+
 ## December 12 — Eight-way branch verification on Apple silicon
 
 On eligible 400–499-tip FreeRate trees, the existing BEAGLE site workers
