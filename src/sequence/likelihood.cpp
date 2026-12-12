@@ -1348,6 +1348,10 @@ struct SequenceLikelihood::Impl {
     std::vector<std::array<std::size_t,2>> source_scale_ranges;
     std::vector<int> source_scales;
     std::vector<int> source_scale_for_node;
+#if AIOI_ARM_NATIVE_BRANCH_SLICES
+    std::vector<unsigned char> spr_scale_changed;
+    std::vector<std::pair<NodeId,bool>> spr_scale_pending;
+#endif
     bool use_partitioned_candidate_pruning=false;
     std::shared_ptr<BeagleCandidatePruning> candidate_pruning;
     std::vector<BeagleOperation> operations;
@@ -2770,6 +2774,9 @@ struct SequenceLikelihood::Impl {
         drop(previous_root_scale_indices);drop(written_local_scales);
         source_scale_owner.reset();
         drop(source_scale_ranges);drop(source_scales);drop(source_scale_for_node);
+#if AIOI_ARM_NATIVE_BRANCH_SLICES
+        drop(spr_scale_changed);drop(spr_scale_pending);
+#endif
         drop(scale_indices);drop(operations);drop(transition_buffer);drop(transition_cache);drop(transition_factors);
         protein_workspace.reset();
         drop(native_representatives);drop(compact_representative_storage);drop(compact_representative_offsets);
@@ -5522,6 +5529,13 @@ void SequenceLikelihood::prepare_nni_scale_order(const Tree& source,const Candid
             if(!node.leaf()) ordered.push_back(slots[id]);
             ranges[id]={first,ordered.size()};
         }
+#if AIOI_ARM_NATIVE_BRANCH_SLICES
+        if(!candidate.spr_edits_.empty()) {
+            impl_->spr_scale_changed.resize(source.nodes.size());
+            impl_->spr_scale_pending.reserve(source.nodes.size());
+            impl_->scale_indices.reserve(ordered.size());
+        }
+#endif
         impl_->source_scale_owner=candidate.owner_;
     } catch(const std::bad_alloc&) {
         // The ordinary traversal still supplies the exact ordered scale list.
@@ -5658,9 +5672,15 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
     impl_->previous_beagle_nni_endpoints.reset();
     const bool candidate_frontier=consecutive||candidate_gap;
     const bool frontier=candidate_frontier||branch_frontier;
-    const bool splice_scale_order=candidate_frontier && nni_endpoints && owner==impl_->source_scale_owner.lock();
+    const bool same_scale_source=candidate_frontier && owner==impl_->source_scale_owner.lock();
+    const bool splice_nni_scales=same_scale_source && nni_endpoints;
+#if AIOI_ARM_NATIVE_BRANCH_SLICES
+    const bool splice_spr_scales=same_scale_source && cache_scale_groups && !view->spr_edits_.empty();
+#else
+    constexpr bool splice_spr_scales=false;
+#endif
     if(branch_frontier) impl_->sort_branch(impl_->beagle_dirty);
-    else if(!splice_scale_order) {
+    else if(!splice_nni_scales && !splice_spr_scales) {
         sequence_postorder(tree,impl_->evaluation_order);
         impl_->rank_branch(tree,impl_->evaluation_order);
     }
@@ -5687,7 +5707,7 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
     // The flat scale sum uses every subtree's local factors. The cached
     // subtree totals can use the same frontier as the partial updates.
     const bool subtree_scales=impl_->beagle_subtree_scales;
-    if(splice_scale_order) {
+    if(splice_nni_scales) {
         const auto child=(*nni_endpoints)[0],parent=(*nni_endpoints)[1];
         const auto& ranges=impl_->source_scale_ranges;
         const auto& source=impl_->source_scales;
@@ -5703,6 +5723,39 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
             } else insert(ranges[id][0],ranges[id][1]);
         }
         insert(ranges[parent][1]-1,source.size()); // Includes the parent scale.
+#if AIOI_ARM_NATIVE_BRANCH_SLICES
+    } else if(splice_spr_scales) {
+        // Only the ancestors of edited parents need a traversal. Copy each
+        // unchanged subtree's internal scale IDs in source postorder.
+        auto& marked=impl_->spr_scale_changed;
+        std::fill(marked.begin(),marked.end(),0);
+        for(auto id:view->spr_edits_) {
+            for(;; id=*tree.nodes[id].parent) {
+                if(marked[id]) break;
+                marked[id]=1;
+                if(id==tree.root) break;
+            }
+        }
+        auto& pending=impl_->spr_scale_pending;
+        pending.clear();
+        pending.emplace_back(tree.root,false);
+        const auto& source=impl_->source_scales;
+        while(!pending.empty()) {
+            const auto [id,emit]=pending.back();
+            pending.pop_back();
+            const auto& node=tree.nodes[id];
+            if(!marked[id]) {
+                const auto [first,last]=impl_->source_scale_ranges[id];
+                scale_indices.insert(scale_indices.end(),source.begin()+first,source.begin()+last);
+            } else if(emit) {
+                scale_indices.push_back(impl_->source_scale_for_node[id]);
+            } else if(!node.leaf()) {
+                pending.emplace_back(id,true);
+                for(auto it=node.children.rbegin();it!=node.children.rend();++it)
+                    pending.emplace_back(*it,false);
+            }
+        }
+#endif
     } else if(candidate_frontier&&!subtree_scales)
         for(auto id:impl_->evaluation_order) if(!tree.nodes[id].leaf()) scale_indices.push_back(buffer[id]-tips);
 

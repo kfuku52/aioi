@@ -1687,6 +1687,10 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 track_work?std::optional{size.value_or(candidates.prune_scan_size())}:std::nullopt,progress_order);
             std::size_t ordinal=0;
             const bool greedy_batch=compact_ranked && adaptive && options.spr_batching && fit_free_rate;
+#if defined(__linux__) && defined(__aarch64__) && defined(__GNUC__) && !defined(__clang__) && \
+    __GNUC__ == 13 && defined(AIOI_ARM_ORDERED_RELEASE) && !defined(__FAST_MATH__)
+            bool spr_scale_source_prepared=false;
+#endif
             while(candidates.next()) {
                 if(track_work&&!size) work.observe(candidates.completed_prune_entries());
                 const auto move=candidates.move();
@@ -1697,6 +1701,14 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 }
                 JointScore score;++result.topology_candidates;
                 const auto view=candidates.view();
+#if defined(__linux__) && defined(__aarch64__) && defined(__GNUC__) && !defined(__clang__) && \
+    __GNUC__ == 13 && defined(AIOI_ARM_ORDERED_RELEASE) && !defined(__FAST_MATH__)
+                if(!spr_scale_source_prepared) {
+                    // SPR and NNI use the same immutable source scale layout.
+                    seq.prepare_nni_scale_order(current,view);
+                    spr_scale_source_prepared=true;
+                }
+#endif
                 if(lossless && !sparse_left) {
                     if(next_possible!=possible.size())
                         throw Error(ExitCode::numerical,"Unrestricted SPR feasibility cursor lost a placement");

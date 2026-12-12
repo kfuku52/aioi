@@ -1,3 +1,12 @@
+## December 12 — Linux AArch64 scale order during SPR rechecks
+
+The scaler reuses ordered ranges from the immutable source tree.
+At the same 160,000 evaluations, 10,000-tip Kew 4757 LG+R4 elapsed
+time fell from 230.83–237.73 to 159.95–166.40 seconds. Likelihoods,
+RF, ordered traces and the raw SPR scores matched. Native Release
+passed 78 tests. Mac verified all 560 standing outcomes.
+[Matched timing and numerical evidence](validation/unrestricted-spr-site-workers-20261211.md#reuse-immutable-subtree-scale-order-during-spr-rechecks)
+
 ## December 12 — Exact SPR rechecks on Linux AArch64
 
 Eight site workers handle eligible LG+R4 BEAGLE SPR rechecks, and

@@ -484,3 +484,30 @@ time and at most 1826.12 MiB in either build (135369845). The separate
 audit matched all ten raw likelihoods (135369849). A preliminary
 run had reused the protein-fitted zero-length branches and returned
 no finite DNA likelihood with either build (135367968).
+
+## Reuse immutable subtree scale order during SPR rechecks
+
+The Linux AArch64 build stores the source tree's ordered local BEAGLE
+scale IDs and each subtree's contiguous range. After a cut and graft,
+the scale list follows the current paths from the edited parents. Each
+unchanged subtree contributes its original range in the current
+postorder. The input to BEAGLE's scale accumulation has the original
+ordering, so the same floating-point additions run in the same order.
+
+Both matched 10,000-tip LG+R4 cases used eight Shirokane cores and
+stopped at 160,000 evaluations. The baseline already included the
+eight-worker SPR rechecks and changed-parent partials. All fitted
+states, likelihoods, trees, RF values and ordered traces matched.
+
+| Kew 4.0 locus | Job | Columns | RF to start | Baseline wall s | Candidate wall s | Baseline CPU s | Candidate CPU s | Max RSS baseline → candidate MiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 4757 | 135368445 | 195 | 2 | 230.83–237.73 | 159.95–166.40 | 509.60–522.74 | 410.79–424.10 | 3768.31 → 3768.38 |
+| 4471 | 135368449 | 472 | 2 | 129.27–138.79 | 128.68–131.29 | 208.59–231.06 | 206.99–213.01 | 7212.62 → 7212.75 |
+
+An independent build on Kew 4757 measured 203.60–208.32 →
+151.11–157.30 seconds and identical scientific outputs (135365891).
+The corresponding Kew 4471 repeat varied around the same elapsed
+time (135365892). Separate audits verified all 31,142 Kew 4757
+and one Kew 4471 SPR binary64 likelihoods (135368453 and 135368455).
+The native build passed 78 tests (135368441). Mac Release passed
+111 reference-enabled tests and verified 560 standing outcomes.
