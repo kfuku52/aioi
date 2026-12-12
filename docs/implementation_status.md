@@ -1,3 +1,11 @@
+## December 12 — Parallel native NNI rechecks during fitted FreeRate search
+
+Native NNI scoring reuses the changed parents after skipped candidates.
+The Apple site workers shorten matched 10,000-tip GTR+R4 and LG+R4
+runs that fit branches and model parameters, while preserving likelihoods,
+RF and ordered traces. The Mac build passed 111 CTests and the
+standing audit verified 560 results. [Matched timings and checks](validation/free-rate-core-scaling-20261210.md#parallel-native-nni-rechecks-during-fitted-freerate-search)
+
 ## December 12 — Eight workers in one BEAGLE instance on GCC x86-64
 
 Both 10,000-tip Kew LG+R4 benchmark inputs ran faster in matched eight-core NNI tests, with identical likelihoods, RF and traces. Runtime reporting counts the eight site workers in the ordinary command. [Native and Mac validation](validation/free-rate-core-scaling-20261210.md#eight-workers-in-one-beagle-instance-on-gcc-x86-64)

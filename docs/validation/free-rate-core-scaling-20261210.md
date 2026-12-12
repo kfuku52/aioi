@@ -613,3 +613,52 @@ parameter diagnostics and ordered traces matched. The Release
 build passed 78 native CTests. The Mac Release/reference build
 passed all 111 tests and verified all 560 standing results.
 [Standing five-method comparison](../five_method_comparison.md)
+
+## Parallel native NNI rechecks during fitted FreeRate search
+
+The shared native likelihood reuses the union of the previous and
+current NNI parents after skipped revisions. It follows their current
+paths to the root and retains ordinary pruning order. The affected
+rows can also use the existing ordered site workers on Apple silicon.
+The search links both optimizations to the candidate epoch and fitted
+substitution model.
+
+The installed M2 Max comparison starts from the registered 10,000-tip
+Kew input trees, fits the substitution model and branches and stops
+at a common evaluation or round ceiling in each pair. RF is to the
+starting tree. The fitted likelihoods, model, tree with branch lengths
+and ordered trace matched per pair.
+
+| Input | Model | Columns | Evaluations | Wall s | Peak RSS MiB | Fully checked rows | RF |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Kew 4691 | GTR+R4 | 552 | 1,999,999 | 65.59 → 62.13 | 1962.58 → 1966.56 | 59,217,039 → 29,298,535 | 2 |
+| Kew 4757 | LG+R4 | 195 | 1,333,612 | 191.66 → 161.00 | 3596.56 → 2940.47 | 53,397,330 → 9,539,523 | 2 |
+
+The following same-binary prototype ran both orders on the same
+inputs. All three modes matched each other's numerical output.
+
+| Model | Original wall s | Frontier reuse wall s | Frontier reuse and site workers wall s |
+| --- | ---: | ---: | ---: |
+| GTR+R4 | 65.05–65.29 | 63.70–64.06 | 62.28–62.88 |
+| LG+R4 | 188.61–192.80 | 189.22–190.15 | 157.75–158.17 |
+
+Native GCC replays at eight physical cores used the same fit and search
+settings. Fitted diagnostics, likelihood components, branch-labelled
+trees and ordered traces matched.
+
+| Shirokane job | Model | Host | Evaluations | Wall s | Peak RSS MiB | RF |
+| ---: | --- | --- | ---: | ---: | ---: | ---: |
+| 135328977 | GTR+R4 | node-abe13 | 1,999,999 | 102.72–103.91 → 94.97–98.47 | 1169.17–1169.47 → 1172.48–1172.49 | 2 |
+| 135328978 | LG+R4 | node-2565d | 1,333,442 | 228.35–229.50 → 220.95–221.04 | 1635.30–1636.50 → 1633.50–1633.54 | 2 |
+
+The Mac Release/reference build passed 111 CTests, including the new
+native NNI work-bound check. The standing suite verified 560 results
+and 1,120 RF distances.
+The installed GNU build passed 78 CTests, including the native NNI
+work-bound check. Shirokane standing job 135331480 verified 560 rows
+and 1,120 RF values. Its 336 fresh aioi runs (08:57:03–09:00:46 JST) match
+the preceding fitted states, diagnostics and ordered traces. Its
+224 GeneRax results reuse verified executions from the job baseline
+(08:52:06–08:56:42 JST).
+
+[Standing five-method comparison](../five_method_comparison.md)

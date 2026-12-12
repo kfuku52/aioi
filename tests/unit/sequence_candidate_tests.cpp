@@ -331,6 +331,16 @@ int main() {try {
         expect(rows>0&&rows<64*tree.nodes.size()/10,"Candidate frontier did not reduce visited dependency rows");
         expect(counts[static_cast<std::size_t>(aioi::TimingCounter::sequence_branch_rows)]==0,"Candidate rows were mislabeled as branch rows");
 
+        const auto nni_full_before=counts[static_cast<std::size_t>(aioi::TimingCounter::sequence_checked_rows)];
+        const auto nni_candidate_before=counts[static_cast<std::size_t>(aioi::TimingCounter::sequence_candidate_rows)];
+        for(unsigned skipped=0;skipped<16;++skipped) expect(candidates.next(),"Missing skipped NNI proposal");
+        expect(candidates.next(),"Missing NNI proposal after skipped revisions");
+        sequence.evaluate(candidates.view());
+        const auto nni_rows=counts[static_cast<std::size_t>(aioi::TimingCounter::sequence_candidate_rows)]-nni_candidate_before;
+        expect(counts[static_cast<std::size_t>(aioi::TimingCounter::sequence_checked_rows)]==nni_full_before,
+               "Same-source NNI gap performed a full native dependency scan");
+        expect(nni_rows>0&&nni_rows<tree.nodes.size(),"Same-source NNI gap did not restrict native dependency rows");
+
         aioi::SprCandidates spr(tree,5);
         expect(spr.next(),"Missing initial SPR proposal");
         sequence.evaluate(spr.view());

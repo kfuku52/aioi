@@ -1670,10 +1670,10 @@ struct SequenceLikelihood::Impl {
     std::vector<unsigned char> native_marked,beagle_marked;
     std::weak_ptr<const detail::CandidateEpoch> candidate_owner;
     std::uint64_t candidate_revision=0;
-    std::optional<std::array<NodeId,2>> previous_beagle_nni_endpoints;
+    std::optional<std::array<NodeId,2>> previous_beagle_nni_endpoints,previous_native_nni_endpoints;
     std::array<NodeId,6> previous_spr_edits{};
     std::size_t previous_spr_edit_count=0;
-    std::uint64_t previous_spr_model=0;
+    std::uint64_t previous_native_model=0;
     std::vector<NodeId> candidate_gap_order,candidate_gap_pending;
     std::vector<std::uint64_t> candidate_gap_marks;
     std::uint64_t candidate_gap_generation=0;
@@ -1790,7 +1790,8 @@ struct SequenceLikelihood::Impl {
     // Zero-rate categories have identity transitions, with unchanged positive
     // state products, normalization and log-scale addition order.
     void prepare_native(const Tree& tree,const std::span<const NodeId>* candidate_order=nullptr,
-                        std::optional<NodeId> profile_edge=std::nullopt,bool topology_candidate=false) {
+                        std::optional<NodeId> profile_edge=std::nullopt,bool topology_candidate=false,
+                        [[maybe_unused]] bool nni_candidate=false) {
         TimingScope timing(TimingPhase::native_prepare);
         if(const auto* budget=MemoryBudget::current()) budget->check();
         const auto n=tree.nodes.size(),cats=substitution.rates.size(),sites=patterns.masks.size();
@@ -1998,7 +1999,7 @@ struct SequenceLikelihood::Impl {
         arm_lg_slices=arm_slices && arm_lg_mode!="off" && substitution.states==20 && order.size()>=5 &&
             (order.size()<=maximum_branch_rows || (order.size()<=96 && long_branch_rows_fit(tree,order)));
 #elif AIOI_APPLE_ARM64_CLANG21_RELEASE && defined(AIOI_ORDERED_APPLE_TRANSITION)
-        if(fit_threads_requested==8 && frontier && !candidate_order && shared_root &&
+        if(fit_threads_requested==8 && frontier && (!candidate_order || nni_candidate) && shared_root &&
            !block_patterns && !MemoryBudget::current() && substitution.free_rate &&
            cats==4 && sites>=128 && taxa.size()>=4096 && order.size()>=5) {
             const bool dna=substitution.states==4;
@@ -2756,6 +2757,7 @@ struct SequenceLikelihood::Impl {
         drop(candidate_gap_order);drop(candidate_gap_pending);drop(candidate_gap_marks);
         previous_spr_edit_count=0;
         previous_beagle_nni_endpoints.reset();
+        previous_native_nni_endpoints.reset();
         drop(edge_inside_projection);
         root_scale_groups_ready=false;
         drop(previous_root_scale_indices);drop(written_local_scales);
@@ -5461,23 +5463,30 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
         // Nonincremental final verification below uses fresh full BEAGLE
         // partials and scaling independently of this native arithmetic.
         std::span<const NodeId> gap_order;
-        if(same_owner && !consecutive && !view->spr_edits_.empty() &&
-           impl_->previous_spr_edit_count && impl_->previous_spr_model==impl_->model_token &&
-           impl_->native_layout_valid && impl_->native_keys.size()==tree.nodes.size() &&
-           !MemoryBudget::current()) {
-            // The two endpoints differ from the same immutable SPR source.
-            // Both sets include moved matrix nodes and old/new attachment
-            // parents. Read only the current parent links for their closure.
-            std::array<NodeId,12> edits;
-            const auto previous=std::span(impl_->previous_spr_edits).first(impl_->previous_spr_edit_count);
-            const auto next=std::copy(previous.begin(),previous.end(),edits.begin());
-            const auto end=std::copy(view->spr_edits_.begin(),view->spr_edits_.end(),next);
-            try {
-                detail::candidate_postorder(tree,std::span(edits.begin(),end),impl_->candidate_gap_order,
-                    impl_->candidate_gap_pending,impl_->candidate_gap_marks,impl_->candidate_gap_generation);
-                gap_order=impl_->candidate_gap_order;
-            } catch(const std::bad_alloc&) {
-                // No native row was touched. Use the existing full scan.
+        const auto nni_endpoints=owner ? owner->nni_endpoints : std::nullopt;
+        if(same_owner && !consecutive && impl_->previous_native_model==impl_->model_token &&
+           impl_->native_layout_valid && impl_->native_keys.size()==tree.nodes.size() && !MemoryBudget::current()) {
+            auto use_gap=[&](std::span<const NodeId> edits) {
+                try {
+                    detail::candidate_postorder(tree,edits,impl_->candidate_gap_order,impl_->candidate_gap_pending,
+                                                impl_->candidate_gap_marks,impl_->candidate_gap_generation);
+                    gap_order=impl_->candidate_gap_order;
+                } catch(const std::bad_alloc&) {
+                    // The cached native rows still support the ordinary full scan.
+                }
+            };
+            if(nni_endpoints && impl_->previous_native_nni_endpoints) {
+                const auto& previous=*impl_->previous_native_nni_endpoints;
+                // These two NNI views differ from the immutable source at two
+                // parents each. Follow the current paths from all four.
+                const std::array edits{previous[0],previous[1],(*nni_endpoints)[0],(*nni_endpoints)[1]};
+                use_gap(edits);
+            } else if(!view->spr_edits_.empty() && impl_->previous_spr_edit_count) {
+                std::array<NodeId,12> edits;
+                const auto previous=std::span(impl_->previous_spr_edits).first(impl_->previous_spr_edit_count);
+                const auto next=std::copy(previous.begin(),previous.end(),edits.begin());
+                const auto end=std::copy(view->spr_edits_.begin(),view->spr_edits_.end(),next);
+                use_gap(std::span(edits.begin(),end));
             }
         }
         const auto& model=impl_->substitution;
@@ -5487,7 +5496,7 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
             !MemoryBudget::current() && impl_->native_layout_valid && impl_->native_keys.size()==tree.nodes.size() &&
             impl_->native_branch_ready && !impl_->native_dirty.empty() && impl_->branch_matches(tree);
         impl_->prepare_native(tree,consecutive?&changed:gap_order.empty()?nullptr:&gap_order,
-                              std::nullopt,owner && !owner->roots);
+                              std::nullopt,owner && !owner->roots,nni_endpoints.has_value());
         const auto partials=impl_->partial_row(tree.root);
         const auto& scales=impl_->native_scales[tree.root];
         const bool tip=impl_->compact_tip(tree.root);
@@ -5496,10 +5505,11 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
             weighted_root_fold<true>(model,impl_->patterns.weights,partials,scales,false,{},initial) :
             weighted_root_log_likelihood(model,impl_->patterns.weights,partials,scales,tip,{},initial);
         if(ordered_accumulator) *ordered_accumulator=result;
+        impl_->previous_native_nni_endpoints=nni_endpoints;
+        impl_->previous_native_model=impl_->model_token;
         impl_->previous_spr_edit_count=view?view->spr_edits_.size():0;
         if(impl_->previous_spr_edit_count) {
             std::copy(view->spr_edits_.begin(),view->spr_edits_.end(),impl_->previous_spr_edits.begin());
-            impl_->previous_spr_model=impl_->model_token;
         }
         remember();return result;
     }

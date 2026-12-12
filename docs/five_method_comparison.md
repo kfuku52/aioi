@@ -1,3 +1,23 @@
+## December 12 — Parallel native NNI rechecks during fitted FreeRate search
+
+The common 60-second, single-worker JC protocol verified all 560
+results and 1,120 independent RF distances. The 336 fresh aioi timings
+span 08:46:45–08:48:55 JST on December 12. The 224 GeneRax timings use exact execution keys
+and verified output inventories from 17:18:28–17:19:23 JST on October 13. Fitted diagnostics
+and ordered traces matched the preceding build. All five methods
+completed 112/112 runs, with zero missing, failed, partial or timed-out
+results.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112/112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.56-dev | 112/112 | 0 | 0.1336 | 0.2462 | 7.14 |
+| aioi DTL | 0.1.56-dev | 112/112 | 0 | 0.1046 | 0.2304 | 7.39 |
+| aioi DTLX | 0.1.56-dev | 112/112 | 0 | 0.0866 | 0.5744 | 9.33 |
+
+[Matched FreeRate ML measurements](validation/free-rate-core-scaling-20261210.md#parallel-native-nni-rechecks-during-fitted-freerate-search)
+
 ## December 12 — Eight workers in one BEAGLE instance on GCC x86-64
 
 The 60-second, one-worker JC protocol verified 560 Shirokane runs,
