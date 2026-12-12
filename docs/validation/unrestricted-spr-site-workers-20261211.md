@@ -262,6 +262,26 @@ build passed 111 CTests. The benchmark records are under
 December 11–12 benchmark workspace.
 [Standing five-method comparison](../five_method_comparison.md)
 
+### Shirokane AArch64 verification at the installed 2 GiB cap
+
+The GNU 13.2 Release build from job 135308715 used the committed cache
+implementation and passed 78/78 native CTests. Each comparison used
+eight pinned Neoverse-N1 cores. Simulation B used fixed DTL rates
+with zero transfer and positive loss. Kew used sequence-only scoring.
+Branch lengths, substitution parameters, root and the work ceiling
+were fixed. Both pairs reached 1,500,000 evaluations and matched in
+likelihood components, model, tree bytes, unrooted RF and ordered trace.
+
+| Job | Dataset | Wall s | SPR midpoint s | CPU s | Peak RSS MiB | RF |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 135308717.0 | Simulation B DTL | 458.18 → 419.99 | 114.22 → 87.54 | 248.84 → 213.71 | 2427.12 → 4417.88 | 118 to truth |
+| 135308718.0 | Kew 4471 sequence only | 108.76 → 96.89 | 77.02 → 65.15 | 346.19 → 288.84 | 4150.25 → 6142.44 | 2 to input |
+
+The candidate ran second on Simulation B and first on Kew. Mean
+competing activity on the pinned cores was 6.05 → 5.89 on Simulation B
+and 1.94 in both Kew arms. The measured wall reductions are 8.3% and
+10.9% for these fixed-work replays.
+
 ## Transition columns for observed LG tips on GCC x86-64
 
 The large unrestricted LG scorer shares the transition-column

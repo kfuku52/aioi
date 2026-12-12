@@ -1,3 +1,12 @@
+## December 12 — Shirokane verification of the ARM GTR SPR row cache
+
+The installed 2 GiB cache shortened matched 10,000-tip GTR+R4 runs
+on eight Neoverse-N1 cores from 458.18 to 419.99 seconds with DTL
+and from 108.76 to 96.89 seconds for sequence-only SPR. Both
+pairs matched at 1,500,000 evaluations, with about 1,991 MiB of
+additional peak RSS. The native build passed 78 CTests.
+[Fixed-work measurements](validation/unrestricted-spr-site-workers-20261211.md#shirokane-aarch64-verification-at-the-installed-2-gib-cap)
+
 ## December 12 — GCC x86-64 GTR SPR row-cache trials
 
 The 552-pattern empirical run used less time with cached rows.
