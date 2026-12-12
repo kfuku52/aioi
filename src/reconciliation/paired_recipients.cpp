@@ -122,6 +122,7 @@ bool PairedRecipients::certified_means(const std::array<const std::vector<double
     const double relative=0x1p-88*(16.*size+64.);
     const double subtracted_error=0x1p-107*(16.*size+64.);
     std::array<std::size_t,Lanes> exceptional{};
+    std::size_t explicit_terms=0;
     for(auto it=forks_.rbegin();it!=forks_.rend();++it) {
         const auto incoming=load(ancestors_,it->id);
         const std::array child{it->left,it->right};
@@ -142,6 +143,12 @@ bool PairedRecipients::certified_means(const std::array<const std::vector<double
                 if(std::abs(mass-threshold)<=entire*relative) return false;
                 const bool positive=mass<threshold;
                 exceptional[lane]+=positive;
+                if constexpr(Lanes==1) {
+                    // On smaller trees the legacy exception sums its
+                    // individual nonnegative recipient terms. The same
+                    // outward bound covers that binary128 order as well.
+                    if(n<63 && positive) explicit_terms+=counts_[id];
+                }
                 if(mass==0.) {output=0.;continue;}
                 const auto divided=quotient(sums[lane],divisor);
                 const double error=std::abs(divided[0])*relative+(positive?0.:entire*subtracted_error/divisor);
@@ -151,6 +158,7 @@ bool PairedRecipients::certified_means(const std::array<const std::vector<double
             if(internal_[id]) save(ancestors_,id,sums);
         }
     }
+    statistics.explicit_terms+=explicit_terms;
     for(const auto count:exceptional) {
         statistics.positive_calls+=count!=0;
         statistics.positive_rows+=count;

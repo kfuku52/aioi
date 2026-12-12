@@ -1,3 +1,22 @@
+## December 12 — AArch64 recipient sums on 24-species trees
+
+The Mac Release build verified all 560 outcomes and 1,120 independent
+RF distances on the 60-second, one-worker JC suite. The 336 fresh aioi
+runs at 13:50:58–13:53:13 JST reproduced fitted states and ordered
+traces. The 224 GeneRax outcomes reused exact execution keys and
+verified inventories from October 13 at 17:18:28–17:19:23 JST.
+Missing, failed, partial and timed-out counts were zero.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112/112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.56-dev | 112/112 | 0 | 0.1336 | 0.2553 | 7.17 |
+| aioi DTL | 0.1.56-dev | 112/112 | 0 | 0.1046 | 0.2384 | 7.38 |
+| aioi DTLX | 0.1.56-dev | 112/112 | 0 | 0.0866 | 0.5915 | 9.17 |
+
+[Matched timing and numerical evidence](validation/arm-paired-recipients-20261211.md#single-operand-projection-on-24-species-trees)
+
 ## December 12 — Exact SPR rechecks on Linux x86-64
 
 Shirokane job 135370017 verified 560 outcomes and 1,120 independent RF

@@ -1,3 +1,12 @@
+## December 12 — AArch64 recipient sums on 24-species trees
+
+The single-operand recipient certificate covers the existing small-tree
+exception sums. On Triphyophyllum OG0000042, the 502-tip DTLX replays
+used about 5% less elapsed time in GTR+R4 and 2–4% less in LG+R4.
+Likelihoods, RF and ordered traces matched at 160,000 evaluations.
+The independent binary128 audits reproduced 278,184 certified vectors.
+[Matched timing and numerical evidence](validation/arm-paired-recipients-20261211.md#single-operand-projection-on-24-species-trees)
+
 ## December 12 — Exact SPR rechecks on Linux x86-64
 
 GNU 13 AVX20 Release builds use site workers for large LG+R4 SPR

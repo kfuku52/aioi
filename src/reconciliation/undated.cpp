@@ -797,15 +797,20 @@ struct UndatedDtl::Impl {
         }();
         std::vector<double> audit;
         detail::PairedRecipientStatistics audit_statistics;
-        if(n>=63 && n<=8191 && single_mode!="off" && reference_ready &&
+        if(n>=47 && n<=8191 && single_mode!="off" && reference_ready &&
            optimized_recipients==OptimizedRecipients::positive_exceptions && !MemoryBudget::current()) {
             if(!paired_recipients)
                 paired_recipients=std::make_unique<detail::PairedRecipients>(context->forks,context->recipient_count,species.root);
             detail::PairedRecipientStatistics certified;
             if(paired_recipients->try_certified_single_projection(values,means,certified)) {
                 if(single_mode!="audit") {
-                    timing_count(TimingCounter::dtl_recipient_positive_calls,certified.positive_calls);
-                    timing_count(TimingCounter::dtl_recipient_positive_rows,certified.positive_rows);
+                    if(n<63) {
+                        timing_count(TimingCounter::dtl_recipient_explicit_rows,certified.positive_rows);
+                        timing_count(TimingCounter::dtl_recipient_explicit_terms,certified.explicit_terms);
+                    } else {
+                        timing_count(TimingCounter::dtl_recipient_positive_calls,certified.positive_calls);
+                        timing_count(TimingCounter::dtl_recipient_positive_rows,certified.positive_rows);
+                    }
                     return;
                 }
                 audit=means;
@@ -849,10 +854,14 @@ struct UndatedDtl::Impl {
         timing_count(TimingCounter::dtl_recipient_explicit_rows,explicit_rows);
         timing_count(TimingCounter::dtl_recipient_explicit_terms,explicit_terms);
 #if AIOI_ARM_OUTSIDE_SOURCE
-        if(!audit.empty() && (std::memcmp(audit.data(),means.data(),n*sizeof(double)) ||
-           audit_statistics.positive_calls!=static_cast<std::size_t>(!exception_rows.empty()) ||
-           audit_statistics.positive_rows!=exception_rows.size()))
-            throw Error(ExitCode::numerical,"Certified single recipient projection differs from binary128");
+        if(!audit.empty()) {
+            const bool same_counts=n<63
+                ? audit_statistics.positive_rows==explicit_rows && audit_statistics.explicit_terms==explicit_terms
+                : audit_statistics.positive_calls==static_cast<std::size_t>(!exception_rows.empty()) &&
+                  audit_statistics.positive_rows==exception_rows.size();
+            if(!same_counts || std::memcmp(audit.data(),means.data(),n*sizeof(double)))
+                throw Error(ExitCode::numerical,"Certified single recipient projection differs from binary128");
+        }
 #endif
     }
     std::vector<double> recipient_means(const std::vector<double>& values) const {std::vector<double> means;recipient_means(values,means);return means;}

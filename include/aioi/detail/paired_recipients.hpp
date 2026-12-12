@@ -4,7 +4,7 @@
 
 namespace aioi::detail {
 struct RecipientFork {NodeId id,left,right;};
-struct PairedRecipientStatistics {std::size_t positive_calls=0,positive_rows=0;};
+struct PairedRecipientStatistics {std::size_t positive_calls=0,positive_rows=0,explicit_terms=0;};
 // Borrow an immutable, connected binary species layout. The backend retains
 // its Context for longer than this workspace. Each lane follows the original
 // scalar operation order; adjacent lanes allow SIMD without a cross-lane sum.

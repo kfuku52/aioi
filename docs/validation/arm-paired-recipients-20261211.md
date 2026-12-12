@@ -141,3 +141,34 @@ rate-cache peak accounting field.
 | Other busy core equivalents | 1.08 | 1.58 |
 
 [Standing five-method comparison](../five_method_comparison.md)
+
+## Single-operand projection on 24-species trees
+
+The AArch64 binary64 certificate now covers single-operand recipient
+means from 47 species-tree nodes. For 47–62 nodes, the independent
+binary128 path sums exceptional recipient terms individually. The
+certificate bounds rounding for that nonnegative sum and retains its
+row and term counts. It uses the original binary128 calculation when
+the certificate is inconclusive.
+
+Triphyophyllum OG0000042 has 502 gene copies from the 24-species
+analysis and alignments of 1,503 nucleotide or 501 amino-acid columns.
+Both repeats per build used eight pinned Shirokane cores, fixed eta
+0.2, fitted substitution parameters and branches, and stopped at
+160,000 counted evaluations. The joint and sequence likelihoods,
+fitted parameters, branch-labelled trees, RF to the start and ordered
+traces matched.
+
+| Model | Job | RF | Baseline wall s | Candidate wall s | Recipient aggregation s | Max RSS baseline → candidate MiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GTR+R4 | 135369320.1 | 16 | 55.51–55.74 | 52.76–52.77 | 18.32–18.52 → 11.38–11.42 | 424.12 → 428.12 |
+| LG+R4 | 135369320.2 | 312 | 247.27–250.38 | 241.23–241.65 | 45.55–45.68 → 29.69–29.98 | 661.06 → 661.25 |
+
+Process CPU fell from 96.15–96.33 to 89.48–89.64 seconds in DNA and
+from 411.66–415.84 to 396.61–398.26 seconds in protein. The protein
+rate-cache accounting peak increased from 4,155,922 to 4,162,322 bytes.
+The separate binary128 audits reproduced all 93,308 certified DNA
+vectors and all 184,876 certified protein vectors, including exceptional
+row and term counts (135369321.1 and .2). The native build passed 78
+tests (135369318). Mac Release passed 111 reference-enabled tests and
+verified all 560 standing outcomes.
