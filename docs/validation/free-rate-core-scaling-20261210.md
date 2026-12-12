@@ -879,3 +879,36 @@ five-method suite independently verified 560 executions and
 traces matched the preceding build.
 
 [Standing five-method comparison](../five_method_comparison.md)
+
+## Parallel fitted NNI rechecks on Linux AArch64
+
+The existing ordered native site workers can prune the changed rows of
+eligible NNI candidates during fitted FreeRate search. On Shirokane,
+isolated GTR+R4 and LG+R4 probes each rescored the same 3,000 candidates
+with one and four workers and returned identical scores. The fitted CLI
+comparisons used eight pinned Neoverse-N1 cores, optimized model and
+branch lengths, and evaluated one NNI round subject to the work ceiling.
+The 10,000-tip Kew inputs used sequence-only scoring. Each matched pair
+returned the same likelihoods, model, rooted tree, RF 2 to its input and
+ordered search trace.
+
+| Job | Model and columns | Evaluations | Whole wall s | CPU s | Peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 135345082 | Kew 4691 GTR+R4, 552 nt | 1999999 | 360.32–368.03 → 346.53–347.68 | 594.16–595.06 → 590.90–593.45 | 1174.31–1177.12 → 1174.75–1175.94 |
+| 135345083 | Kew 4757 LG+R4, 195 aa | 1333221 | 887.45–926.56 → 687.90–704.61 | 2598.09–2598.21 → 2542.37–2543.39 | 2064.56–2067.75 → 2066.06–2067.06 |
+| 135356070 | Kew 4691 GTR+R4, 552 nt, current integration | 1999999 | 232.73 → 228.45 | 606.73 → 622.73 | 1193.94 → 1192.75 |
+| 135356074 | Kew 4757 LG+R4, 195 aa, current integration | 1333221 | 858.43 → 611.44 | 2711.25 → 2619.79 | 2070.81 → 2073.00 |
+
+The first two jobs repeated each executable twice. On LG+R4, measured
+competing activity was 1.91–1.97 versus 1.07–1.14 equivalent cores.
+The integrated LG pair measured 0.68 versus 0.43 competing cores and
+summed native preparation of 1455.46 versus 1192.17 seconds.
+The isolated measurements reduced the 3,000-candidate GTR phase from
+10.02–10.17 to 5.98–6.07 seconds and the LG phase from 60.98–61.15 to
+15.39–15.72 seconds. These phase measurements isolate the changed scorer.
+
+Native build 135356068 passed 78 CTests. Standing job 135356075
+verified 560 results, 1,120 RF distances and 336 exact fitted states
+and traces. The Mac Release/reference build passed 111 CTests and
+verified all 560 reused inventories with its unchanged executable.
+[Standing five-method comparison](../five_method_comparison.md)

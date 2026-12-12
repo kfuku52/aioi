@@ -1996,7 +1996,7 @@ struct SequenceLikelihood::Impl {
             const auto* value=std::getenv("AIOI_TEST_ARM_LG_NATIVE_SLICES");
             return value?std::string_view(value):std::string_view{};
         }();
-        const bool arm_slices=model_fit_workers>1 && frontier && !candidate_order && shared_root &&
+        const bool arm_slices=model_fit_workers>1 && frontier && (!candidate_order || nni_candidate) && shared_root &&
             !block_patterns && !MemoryBudget::current() && substitution.free_rate &&
             cats==4 && sites>=128 && taxa.size()>=4096;
         arm_dna_slices=arm_slices && arm_dna_mode!="off" && substitution.states==4;

@@ -1,3 +1,23 @@
+## December 12 — Parallel fitted NNI rechecks on Linux AArch64
+
+The Shirokane 60-second, single-worker JC suite verified 560 outcomes
+and 1,120 RF distances. All 336 fresh aioi outcomes at 12:25:29–12:34:43
+JST on December 12 matched their previous fitted states and traces.
+The 224 GeneRax outcomes reused verified exact keys and inventories
+from the same job baseline at 12:13:59–12:25:02 JST. Each method
+succeeded in 112/112 runs. Missing, failed, partial and timed-out
+counts were zero.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 112 | 0.1300 | 0.4304 | 11.93 |
+| GeneRax DTL | 2.1.3 | 112/112 | 112 | 0.0939 | 0.4646 | 12.44 |
+| aioi DL | 0.1.56-dev | 112/112 | 0 | 0.1336 | 0.7878 | 10.27 |
+| aioi DTL | 0.1.56-dev | 112/112 | 0 | 0.1046 | 0.8878 | 10.27 |
+| aioi DTLX | 0.1.56-dev | 112/112 | 0 | 0.0866 | 2.9981 | 11.45 |
+
+[Matched fitted NNI measurements](validation/free-rate-core-scaling-20261210.md#parallel-fitted-nni-rechecks-on-linux-aarch64)
+
 ## December 12 — Two concurrent GTR trials with four pruning bands
 
 The 60-second, single-worker JC audit of the actual Mac build

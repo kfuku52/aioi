@@ -1,3 +1,12 @@
+## December 12 — Parallel fitted NNI rechecks on Linux AArch64
+
+Eligible fitted NNI candidates use the existing ordered site workers.
+With eight cores, 10,000-tip GTR+R4 and LG+R4 runs that also fitted
+branches and model parameters preserved likelihoods, RF and traces.
+The changed-row phase ran faster in both 3,000-candidate replays.
+The latest native five-method audit verified all 560 outcomes.
+[Fitted run measurements](validation/free-rate-core-scaling-20261210.md#parallel-fitted-nni-rechecks-on-linux-aarch64)
+
 ## December 12 — Two concurrent GTR trials with four pruning bands
 
 At eight requested workers, the initial GTR+R4 model fit uses two
