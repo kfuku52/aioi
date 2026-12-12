@@ -293,3 +293,29 @@ with 336 fresh fitted states matching the baseline and 224
 verified GeneRax results reused from the same job. Mac Release/
 reference passed all 111 tests and the 560-result common audit.
 [Standing five-method comparison](../five_method_comparison.md)
+
+## GCC x86-64 GTR row-cache trials at several pattern counts
+
+The installed GCC Release experiment reused full- and half-edge
+site rows in a two-GiB cache for eligible unrestricted GTR+R4
+scans through 768 patterns. Each eight-core Shirokane run stopped
+at 1,500,000 evaluations with the same branch lengths,
+substitution parameters, score, tree and ordered trace as its
+paired control. Kew RF is relative to the starting tree.
+Simulation B RF is relative to truth. Its DTLX run fixed eta
+and transfer at zero and used a loss rate of 0.005.
+
+| Job | Input | Patterns | Whole wall s | Process CPU s | Peak RSS MiB | RF |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 135341945 | Kew 4691, sequence only | 552 | 17.99–18.10 → 15.55–15.87 | 76.78–77.36 → 66.90–67.50 | 1844.45–1844.54 → 3835.81–3835.89 | 2 |
+| 135341944 | Simulation B, DTLX | 768 | 71.29–72.84 → 74.49–74.73 | 159.76–165.07 → 175.97–181.36 | 2425.87–2426.79 → 4418.65–4418.78 | 118 |
+| 135341946 | Kew 4471, sequence only | 1414 | 42.88–59.62 → 45.62–57.38 | 204.11–205.30 → 200.55–203.79 | 4149.83–4149.83 → 4149.83–4149.84 | 2 |
+
+Ranges show both observations from the alternating orders.
+The empirical 552-pattern run benefited in both orders.
+Simulation B's CPU and elapsed times increased in both orders.
+The 1,414-pattern control exercised the upper admission limit.
+The GNU candidate passed 78 CTests. The Mac build was
+byte-identical to the preceding executable, passed 111 CTests
+and verified all 560 standing execution inventories.
+The cache variant remains experimental on GCC x86-64.

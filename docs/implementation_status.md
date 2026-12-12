@@ -1,3 +1,10 @@
+## December 12 — GCC x86-64 GTR SPR row-cache trials
+
+The 552-pattern empirical run used less time with cached rows.
+The 768-pattern simulation took longer in both orders.
+All paired likelihoods, trees and traces matched.
+[Matched results and peak memory](validation/unrestricted-spr-site-workers-20261211.md#gcc-x86-64-gtr-row-cache-trials-at-several-pattern-counts)
+
 ## December 12 — Ordered Apple LG FreeRate edge derivatives
 
 The LG+R4 branch derivative kernel on Apple silicon evaluates
