@@ -112,7 +112,7 @@ private:
     public:
         FixedModelFit(SequenceLikelihood&, const Tree&, const Model&, bool allow_category_trials);
         ~FixedModelFit();
-        double evaluate();
+        double evaluate(bool batched=false);
         void install(Substitution);
         unsigned default_trial_width(bool initial_fit) const;
         std::size_t trial_width(unsigned requested);
@@ -154,8 +154,9 @@ private:
     std::optional<NniRecheckBlocks> make_nni_recheck_blocks() const;
     static double score_nni_recheck_blocks(NniRecheckBlocks&,const CandidateTreeView&);
     std::optional<double> try_nni_recheck_blocks(std::optional<NniRecheckBlocks>&,const CandidateTreeView&) const;
+    enum class FitWork { none, matrices, sites };
     double evaluate_impl(const Tree&,const CandidateTreeView*,double* ordered_accumulator=nullptr,
-                         bool beagle_matrix_fit=false, bool release_on_failure=true);
+                         FitWork work=FitWork::none, bool release_on_failure=true);
     explicit SequenceLikelihood(std::unique_ptr<Impl>);
     friend SearchResult search_joint(Tree,SearchModel&,SearchOptions);
     void prepare_nni_scale_order(const Tree&,const CandidateTreeView&);

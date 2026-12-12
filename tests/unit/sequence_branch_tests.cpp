@@ -32,11 +32,11 @@ std::vector<double> legacy_transition(const aioi::Substitution& s,double length)
 }
 std::string shape(unsigned a,unsigned b,bool ladder) {if(b-a==1) return "g"+std::to_string(a);const auto m=ladder?b-1:(a+b)/2;return "("+shape(a,m,ladder)+","+shape(m,b,ladder)+")";}
 
-void check_ordered_parallel_model_trials(bool protein) {
-    auto tree=aioi::parse_newick(shape(0,160,false)+";",false);
+void check_ordered_parallel_model_trials(bool protein, unsigned tips=160) {
+    auto tree=aioi::parse_newick(shape(0,tips,false)+";",false);
     aioi::Alignment data;
     data.datatype=protein?aioi::Datatype::aa:aioi::Datatype::dna;
-    data.sites=data.columns=protein?180:900;
+    data.sites=data.columns=tips==400?(protein?257:1251):(protein?180:900);
     std::mt19937_64 random(91);
     for(const auto& label:tree.leaf_labels()) {
         auto& row=data.masks[label];
@@ -64,8 +64,9 @@ void check_ordered_parallel_model_trials(bool protein) {
     aioi::SubstitutionParameters a,b;
     const auto reference=run(serial,a);
     const auto actual=run(parallel,b);
-    expect(serial.model_fit_workers_used()==1 && parallel.model_fit_workers_used()==4,
-           "Expensive serial FreeRate fit did not admit four ordered trial workspaces");
+    const auto used=parallel.model_fit_workers_used();
+    expect(serial.model_fit_workers_used()==1 && (used==4 || (tips==400 && used==8)),
+           "Expected four trial workers or the medium fit's eight site workers");
     expect(reference==actual && bits(a.frequencies,b.frequencies) &&
            bits(a.exchangeabilities,b.exchangeabilities) && bits(a.free_rate_rates,b.free_rate_rates) &&
            bits(a.free_rate_weights,b.free_rate_weights),"Parallel model trials changed the serial fit");
@@ -163,6 +164,9 @@ void check_parallel_branch_sweep(std::size_t tips) {
 int main() {try {
     check_ordered_parallel_model_trials(false);
     check_ordered_parallel_model_trials(true);
+    check_ordered_parallel_model_trials(false,253);
+    check_ordered_parallel_model_trials(false,400);
+    check_ordered_parallel_model_trials(true,400);
     check_medium_branch_sweep();
     check_parallel_branch_sweep(401);
     check_parallel_branch_sweep(1000);

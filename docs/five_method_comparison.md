@@ -1,3 +1,26 @@
+## December 12 — Single-model FreeRate site parallelism on Apple silicon
+
+The installed Release executable ran all 336 aioi fits on December 12,
+2026, 15:47:58–15:50:18 JST. All 224 GeneRax rows reused verified
+execution keys and inventories from October 13, 2026, 17:18:28–17:19:23
+JST. All 560 rows matched the published 0.1.57-dev comparison on
+scientific outputs. The fitted diagnostics and ordered traces matched
+for every aioi row. Independent verification checked 1,120 RF distances.
+Missing, failed, partial and timed-out counts were all zero.
+
+The 112 JC inputs represent 20 equally weighted families. Each run used
+one worker and a 60-second wall ceiling. The two programs use different
+stopping rules. These results check for regressions outside the new
+eight-worker path. [FreeRate measurements](validation/medium-beagle-site-fits-20261212.md)
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112/112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.57-dev | 112/112 | 0 | 0.1336 | 0.2719 | 7.23 |
+| aioi DTL | 0.1.57-dev | 112/112 | 0 | 0.1046 | 0.2483 | 7.47 |
+| aioi DTLX | 0.1.57-dev | 112/112 | 0 | 0.0866 | 0.6081 | 9.43 |
+
 ## aioi 0.1.57-dev delivery
 
 The installed Mac Release build verified 560 results on 112 JC

@@ -1360,6 +1360,7 @@ struct SequenceLikelihood::Impl {
     std::vector<std::pair<NodeId,bool>> spr_scale_pending;
 #endif
     bool use_partitioned_candidate_pruning=false;
+    bool use_partitioned_fit_pruning=false;
     std::shared_ptr<BeagleCandidatePruning> candidate_pruning;
     std::vector<BeagleOperation> operations;
     std::vector<double> transition_buffer;
@@ -2701,6 +2702,15 @@ struct SequenceLikelihood::Impl {
             substitution.states==20 && substitution.free_rate &&
             patterns.taxa.size()>=8192 && patterns.weights.size()>=128 &&
             patterns.weights.size()<=(10'000*512)/patterns.taxa.size();
+#if AIOI_APPLE_ARM64_CLANG21_RELEASE && defined(AIOI_ORDERED_APPLE_TRANSITION) && !defined(__FAST_MATH__)
+        // Smaller fits do too little pruning per handoff to keep eight
+        // partitions busy. Count tip-pattern states before the four rates.
+        constexpr std::size_t minimum_states=2'000'000;
+        use_partitioned_fit_pruning=share_requested && synchronous &&
+            (synchronous_scalar_dna || partitioned_backend) && patterns.taxa.size()>=400 &&
+            patterns.taxa.size()<500 && patterns.weights.size()>=256 &&
+            patterns.weights.size()>(minimum_states-1)/(patterns.taxa.size()*substitution.states);
+#endif
         bool recycled_protein=synchronous && implementation=="CPU-AVX20-Double";
 #if AIOI_ENABLE_COMPACT_TIPS && AIOI_ARM_NATIVE_BRANCH_SLICES
         recycled_protein=recycled_protein || (private_fit_band && synchronous &&
@@ -4295,7 +4305,7 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
             try {
                 auto& sequence = *lanes[lane];
                 // Each lane owns its BEAGLE handle through the worker join.
-                sequence.evaluate_impl(tree, nullptr, nullptr, matrix_fit, false);
+                sequence.evaluate_impl(tree, nullptr, nullptr, matrix_fit ? FitWork::matrices : FitWork::none, false);
                 checked(beagleGetSiteLogLikelihoods(sequence.impl_->handle, sites.data() + offsets[lane]), "fit band site likelihoods");
             } catch (...) {
                 errors[lane] = std::current_exception();
@@ -4575,7 +4585,7 @@ bool SequenceLikelihood::FixedModelFit::evaluate_trials(std::span<Substitution> 
                 auto& fit=trial_lanes_->independent_primary ? *trial_lanes_->replicas[lane].fit
                          : lane==0 ? *this : *trial_lanes_->replicas[lane-1].fit;
                 { TimingScope install(TimingPhase::fit_install); fit.install(std::move(models[lane])); }
-                scores[lane]=fit.evaluate();
+                scores[lane]=fit.evaluate(true);
             }
             if(timing && lane!=0) metrics[lane-1]=local.worker_metrics();
         } catch(...) { errors[lane]=std::current_exception(); }
@@ -4615,7 +4625,7 @@ void SequenceLikelihood::FixedModelFit::install(Substitution model) {
     }
 }
 
-double SequenceLikelihood::FixedModelFit::evaluate() {
+double SequenceLikelihood::FixedModelFit::evaluate(bool batched) {
     while (try_beagle_bands_) {
         try {
             if (!beagle_bands_) {
@@ -4653,7 +4663,14 @@ double SequenceLikelihood::FixedModelFit::evaluate() {
             if (!recoverable_fit_resource_failure(std::current_exception())) throw;
         }
     }
-    if (!use_classes_) return owner_.evaluate_impl(tree_,nullptr,nullptr,beagle_matrix_fit_);
+    if (!use_classes_) {
+        // A gradient batch already fills its trial workspaces. Only a
+        // single-model evaluation may use the team to divide sites.
+        auto work=beagle_matrix_fit_ ? FitWork::matrices : FitWork::none;
+        if(!batched && owner_.impl_->fit_threads_requested==BeagleCandidatePruning::width &&
+           use_parallel_serial_trials()) work=FitWork::sites;
+        return owner_.evaluate_impl(tree_,nullptr,nullptr,work);
+    }
     TimingScope timing(TimingPhase::sequence_evaluate);
     auto& kernel = *owner_.impl_;
     Impl::FailureGuard recovery{kernel};
@@ -5556,7 +5573,7 @@ double SequenceLikelihood::evaluate(const CandidateTreeView& view) {
     return evaluate_impl(view.tree(),&view);
 }
 double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeView* view,double* ordered_accumulator,
-                                         bool beagle_matrix_fit, bool release_on_failure) {
+                                         FitWork work, bool release_on_failure) {
     MemoryBudget::poll();
     TimingScope timing(TimingPhase::sequence_evaluate);
     if(tree.unrooted) unsupported("Baseline likelihood needs a rooted binary gene tree; unrooted root search is pending");
@@ -5810,6 +5827,7 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
             impl_->matrix_lengths[id]=node.length.value_or(.1);
         }
     };
+    const bool beagle_matrix_fit=work==FitWork::matrices;
     const bool parallel_fit=beagle_matrix_fit && !frontier && impl_->cache_transitions(s) &&
         parallel_matrix_environment() && std::any_of(order.begin(),order.end(),[&](NodeId id) {
             return impl_->needs_matrix(tree,id);
@@ -5865,7 +5883,9 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
 #else
         const bool partitioned_candidate=nni_endpoints.has_value();
 #endif
-        const bool partitioned=partitioned_candidate && impl_->use_partitioned_candidate_pruning &&
+        const bool partitioned_fit=work==FitWork::sites && impl_->use_partitioned_fit_pruning &&
+            !MemoryBudget::current() && ordered_scale_group_environment();
+        const bool partitioned=(partitioned_fit || (partitioned_candidate && impl_->use_partitioned_candidate_pruning)) &&
             impl_->fit_threads_requested>=BeagleCandidatePruning::width && !detail::CpuBudget::cpu_limited();
         if(partitioned) {
             try {
@@ -5874,6 +5894,7 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
             } catch(...) {
                 if(!recoverable_fit_resource_failure(std::current_exception())) throw;
                 impl_->use_partitioned_candidate_pruning=false;
+                impl_->use_partitioned_fit_pruning=false;
                 workers.reset();
             }
         }
@@ -5881,6 +5902,8 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
             if(auto* timing=TimingSession::current()) timing->note_concurrency(BeagleCandidatePruning::width);
             workers->update(operations);
             if(nni_endpoints) impl_->nni_rescore_workers_used=BeagleCandidatePruning::width;
+            if(partitioned_fit) impl_->model_fit_workers_used=std::max(impl_->model_fit_workers_used,
+                                                                      BeagleCandidatePruning::width);
         } else checked(beagleUpdatePartials(impl_->handle,operations.data(),static_cast<int>(operations.size()),BEAGLE_OP_NONE),"scaled pruning");
     }
     if(subtree_scales) {

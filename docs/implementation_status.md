@@ -1,3 +1,22 @@
+## December 12 — FreeRate single-model pruning on Apple silicon
+
+Eligible eight-thread GTR+R4 and LG+R4 fits now split ordered BEAGLE
+pruning across site ranges for single-model evaluations. The selected
+path covers 400–499 tips with at least 256 patterns and two million
+tip-pattern-state entries on the verified AppleClang 21 configuration.
+The smaller 253-tip DNA prototype had inconsistent elapsed times and
+keeps the original implementation.
+
+Wall time fell by 14.6% and 19.4% on 400-tip OG0000068 at the 45,000
+evaluation ceiling. On the held-out 493-tip OG0000043, one pair per
+model took 9.5% and 13.3% less wall time. Trees, objectives, fitted
+parameters and ordered traces matched. CPU use rose in all four
+conditions and DNA peak RSS rose. The Mac Release build passed 111
+reference-enabled CTests and the installed build verified all 560
+standing outcomes. Linux trials remain separate. These measurements
+do not establish speedups at convergence or on 10,000 tips.
+[Measurements and scope](validation/medium-beagle-site-fits-20261212.md) · [Five-method comparison](five_method_comparison.md)
+
 ## aioi 0.1.57-dev delivery
 
 The tested source was `13634798` and pre-push GitHub main was
