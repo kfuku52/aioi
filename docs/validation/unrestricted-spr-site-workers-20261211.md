@@ -319,3 +319,27 @@ The GNU candidate passed 78 CTests. The Mac build was
 byte-identical to the preceding executable, passed 111 CTests
 and verified all 560 standing execution inventories.
 The cache variant remains experimental on GCC x86-64.
+
+### Test of the minimum row-cache coverage
+
+The follow-up admitted the same two-GiB cache when it covered
+at least three fifths of the original site blocks. It used eight
+physical cores per Shirokane run. Every pair again matched
+likelihoods, fitted states, branch-labelled trees, and traces at
+1,500,000 evaluations. The 512-column simulation uses the first
+512 columns from the registered Simulation B alignment.
+
+| Job | Input | Whole wall s | Process CPU s | Peak RSS MiB | RF |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 135343583 | Kew 4757, 585 columns | 21.89–27.61 → 20.14–24.96 | 90.33–93.12 → 80.64–85.44 | 1930.95–1930.95 → 3922.44–3922.44 | 2 |
+| 135343581 | Simulation B, first 512 columns, DTLX | 60.86–66.51 → 61.39–65.24 | 108.49–111.19 → 110.08–114.44 | 1543.02–1543.73 → 3531.37–3533.87 | 118 |
+| 135344911 | Simulation B, first 512 columns, sequence only | 24.31–26.23 → 20.48–24.88 | 88.17–89.13 → 85.88–120.47 | 1535.45–1535.45 → 3527.53–3528.18 | 118 |
+| 135344565 | Simulation B, 768 columns, DTLX control | 63.11 → 62.20 | 134.11 → 132.56 | 2423.29 → 2421.79 | 118 |
+
+The 585-column empirical alignment improved in both run orders.
+The 512-column DTLX simulation was similar in wall time, and
+CPU time varied in the sequence-only simulation. The guard
+kept the 768-column control's peak RSS near 2,423 MiB. The GNU
+candidate passed 78 CTests and native standing job 135344564
+verified 560 results and 1,120 independent RF distances with
+336 identical fitted states and traces.
