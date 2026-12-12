@@ -363,3 +363,39 @@ kept the 768-column control's peak RSS near 2,423 MiB. The GNU
 candidate passed 78 CTests and native standing job 135344564
 verified 560 results and 1,120 independent RF distances with
 336 identical fitted states and traces.
+
+## Ordered AVX midpoint scoring for longer LG alignments
+
+The GCC 13 Release x86-64 scorer keeps the adjacent partial in the
+AVX kernel through outside propagation and the midpoint join. It
+adds the 20 state terms, then the rate categories and sites, in the
+same order as the preceding scorer. The change applies to unrestricted
+multithreaded LG+R4 with at least 8,192 tips and 384 patterns, under
+default floating-point controls and memory policy.
+
+Each Shirokane comparison used eight pinned physical cores and
+10,000 tips. The first two rows used 1,500,000 evaluations with
+branches and parameters fixed. The Simulation X1 replay used DTLX with
+fixed zero eta. The fitted Kew run optimized the model and branches,
+then stopped at its 2,000,000-evaluation ceiling. All three comparisons
+preserved the likelihood components, parameters, branch lengths,
+rooted tree, RF and ordered trace. RF is to the input tree for Kew
+and to the generating tree for Simulation X1.
+
+| Job | Input | Columns | Whole wall s | SPR midpoint s | CPU s | Peak RSS MiB | RF |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 135346038 | Kew 4471, fixed ML state | 472 | 148.24–160.36 → 136.36–158.60 | 106.87–117.74 → 96.91–117.22 | 599.51–633.84 → 530.27–569.86 | 7262.48–7263.07 → 7262.97–7263.15 | 2 |
+| 135346040 | Simulation X1 A DTLX, fixed state | 768 | 185.56–186.48 → 176.74–181.61 | 121.70–122.35 → 112.97–117.57 | 763.67–769.71 → 716.34–720.50 | 6283.18–6284.67 → 6283.17–6284.70 | 120 |
+| 135348577 | Kew 4471, fitted model and branches | 472 | 276.25 → 274.20 | 46.22 → 40.08 | 911.42 → 890.61 | 3444.45 → 3444.51 | 132 |
+
+The fixed-state results include two runs per executable. The fitted
+pair measured 1.43 and 1.28 competing core equivalents. Standalone
+replays returned identical score bytes after 600,000 placements on
+each long input. The 256-column Simulation B standalone replay had
+mixed wall times and is outside the installed pattern range. The
+GNU Release build passed 78 CTests. Native standing job 135348575
+verified 560 results, 1,120 RF distances and 336 exact fitted states
+and ordered traces. The macOS Release/reference build passed 111
+CTests. Its executable matched the preceding SHA-256 and the
+standing audit verified all 560 reused inventories.
+[Standing five-method comparison](../five_method_comparison.md)

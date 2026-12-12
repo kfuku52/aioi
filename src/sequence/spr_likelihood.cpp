@@ -29,7 +29,7 @@
 #include <immintrin.h>
 #if defined(__linux__) && defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__) && \
     __GNUC__==13 && defined(NDEBUG) && defined(__OPTIMIZE__) && !defined(__FAST_MATH__)
-#define AIOI_X86_PROTEIN_SPR_TIPS 1
+#define AIOI_GNU_X86_ORDERED_PROTEIN_SPR 1
 #endif
 #endif
 #if ((defined(__linux__) && defined(__aarch64__) && defined(__GNUC__) && !defined(__clang__) && __GNUC__ == 13 && \
@@ -396,7 +396,7 @@ void audit_arm_projection(const Site<20>& actual,const Site<20>& expected) {
 }
 #endif
 
-#if AIOI_ARM_PROTEIN_SPR || AIOI_X86_PROTEIN_SPR_TIPS
+#if AIOI_ARM_PROTEIN_SPR || AIOI_GNU_X86_ORDERED_PROTEIN_SPR
 Site<20> project_observed_protein_tip(const Matrix<20>& matrix,unsigned state) {
     Site<20> result;
     result.exponent=0;
@@ -450,6 +450,44 @@ double dna_edge_sites(const Substitution& model,const EdgeMatrices<4>& edge,cons
     }
     return sum;
 }
+
+#if AIOI_GNU_X86_ORDERED_PROTEIN_SPR
+// Keep the adjacent partial in AVX until it has been propagated and scored.
+// The 20 state products are independent, and the sum is left-to-right.
+__attribute__((target("avx")))
+double lg_edge_sites(const Substitution& model,const Matrix<20>& full,const Matrix<20>& half,
+                     const Site<20>* above,const Site<20>* sister,const Site<20>* midpoint,
+                     const Site<20>* cut,Site<20>* below,const double* weights,std::size_t width) {
+    __m256d frequencies[5];
+    for(unsigned block=0;block<5;++block) frequencies[block]=_mm256_loadu_pd(model.frequencies.data()+4*block);
+    double sum=0.;
+    for(std::size_t site=0;site<width;++site) {
+        Site<20> adjacent;
+        adjacent.exponent=above[site].exponent+sister[site].exponent;
+        const auto maximum=product_avx(above[site],sister[site],adjacent);
+        rescale_product(adjacent,maximum);
+        if(below) below[site]=project_avx(full,adjacent);
+        const auto opposite=project_avx(half,adjacent);
+        double probability=0.;
+        for(unsigned cat=0;cat<4;++cat) {
+            double ordered=0.;
+            for(unsigned packet=0;packet<5;++packet) {
+                const auto first=packet*4;
+                auto terms=_mm256_mul_pd(frequencies[packet],_mm256_loadu_pd(midpoint[site].values[cat]+first));
+                terms=_mm256_mul_pd(terms,_mm256_loadu_pd(opposite.values[cat]+first));
+                terms=_mm256_mul_pd(terms,_mm256_loadu_pd(cut[site].values[cat]+first));
+                double values[4];
+                _mm256_storeu_pd(values,terms);
+                for(double value:values) ordered+=value;
+            }
+            probability+=model.weights[cat]*ordered;
+        }
+        const auto scale=midpoint[site].exponent+opposite.exponent+cut[site].exponent;
+        sum+=weights[site]*(std::log(probability)+std::numbers::ln2*scale);
+    }
+    return sum;
+}
+#endif
 #endif
 template<unsigned States>
 std::optional<std::vector<std::array<double,2>>> nni_scores(const Tree& tree,const Patterns& patterns,
@@ -585,6 +623,9 @@ struct SprSequenceLikelihood::Workspace final:Impl {
     const bool large_local, large_broad_protein, pooled_half, default_matrix_policy, lazy_site_storage;
     const bool parallel_broad;
     bool identity_projection=false;
+#if AIOI_GNU_X86_ORDERED_PROTEIN_SPR
+    bool fused_protein_projection=false;
+#endif
 #if AIOI_ARM_PROTEIN_SPR
     ArmProteinSpr arm_projection=ArmProteinSpr::off;
 #endif
@@ -773,14 +814,14 @@ struct SprSequenceLikelihood::Workspace final:Impl {
     void prepare_inside(std::size_t begin,std::size_t first,std::size_t last) {
 #if AIOI_ARM_PROTEIN_SPR
         const bool observed_tips=arm_projection!=ArmProteinSpr::off;
-#elif AIOI_X86_PROTEIN_SPR_TIPS
+#elif AIOI_GNU_X86_ORDERED_PROTEIN_SPR
         const bool observed_tips=large_broad_protein && parallel_broad && avx_grafts_available() &&
             default_projection_policy() && std::ranges::equal(model.empirical_exchangeabilities,lg_exchangeabilities);
 #endif
         for(auto id:order) {
             if(id==tree.root) continue;
             const auto identity=original_identity(id);
-#if AIOI_ARM_PROTEIN_SPR || AIOI_X86_PROTEIN_SPR_TIPS
+#if AIOI_ARM_PROTEIN_SPR || AIOI_GNU_X86_ORDERED_PROTEIN_SPR
             if constexpr(States==20) {
                 if(observed_tips && tree.nodes[id].leaf()) {
                     const auto& full_edge=full_matrix(id);
@@ -984,6 +1025,16 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             const auto& full_edge=w==sibling?cut.sibling_edge.full:full_matrix(w);
             const auto& half_edge=w==sibling?cut.sibling_edge.half:half_matrix(w);
             const auto identity=w==sibling?cut.sibling_identity:original_identity(w);
+#if AIOI_GNU_X86_ORDERED_PROTEIN_SPR
+            if constexpr(States==20) {
+                if(fused_protein_projection && !identity) {
+                    score+=lg_edge_sites(model,full_edge,half_edge,outside.data()+parent_row,sister_rows,
+                        midpoint_rows,cut_rows,internal?outside.data()+node_row:nullptr,
+                        patterns.weights.data()+begin,width);
+                    return;
+                }
+            }
+#endif
             double sum=0.;
             std::size_t i=0;
 #if AIOI_ARM_PROTEIN_SPR
@@ -1086,6 +1137,13 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             allocate_site_cache();
         }
         identity_projection=default_matrix_policy && !MemoryBudget::current() && default_projection_policy();
+#if AIOI_GNU_X86_ORDERED_PROTEIN_SPR
+        if constexpr(States==20)
+            fused_protein_projection=large_broad_protein && parallel_broad && patterns.taxa.size()>=8192 &&
+                patterns.masks.size()>=384 && model.free_rate && !MemoryBudget::current() &&
+                avx_grafts_available() && default_projection_policy() &&
+                std::ranges::equal(model.empirical_exchangeabilities,lg_exchangeabilities);
+#endif
 #if AIOI_ARM_PROTEIN_SPR
         if constexpr(States==20) if(large_broad_protein && !MemoryBudget::current() &&
              std::ranges::equal(model.empirical_exchangeabilities,lg_exchangeabilities))

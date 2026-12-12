@@ -1,3 +1,23 @@
+## December 12 — Ordered AVX midpoint scoring for longer LG alignments
+
+The common Shirokane 60-second, single-worker JC protocol verified
+560 executions and 1,120 RF distances. The 336 fresh aioi executions
+ran from 11:29:36–11:33:19 JST on December 12. The 224 GeneRax results
+reused exact execution keys and verified inventories from the same
+job's baseline at 11:24:43–11:29:15 JST. All 336 paired aioi fitted
+states and ordered traces matched. Every method succeeded in 112/112
+runs. Missing, failed, partial and timed-out counts were zero.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 112 | 0.1300 | 0.1993 | 12.34 |
+| GeneRax DTL | 2.1.3 | 112/112 | 112 | 0.0939 | 0.2047 | 12.34 |
+| aioi DL | 0.1.56-dev | 112/112 | 0 | 0.1336 | 0.4259 | 7.81 |
+| aioi DTL | 0.1.56-dev | 112/112 | 0 | 0.1046 | 0.3931 | 9.26 |
+| aioi DTLX | 0.1.56-dev | 112/112 | 0 | 0.0866 | 1.0081 | 10.17 |
+
+[Matched LG performance checks](validation/unrestricted-spr-site-workers-20261211.md#ordered-avx-midpoint-scoring-for-longer-lg-alignments)
+
 ## December 12 — Ordered Apple LG FreeRate edge derivatives
 
 The common 60-second single-worker JC comparison verified 560

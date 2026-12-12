@@ -1,3 +1,12 @@
+## December 12 — Ordered AVX midpoint scoring for longer LG alignments
+
+In the fitted 10,000-tip Kew LG+R4 replay, midpoint scoring took
+46.22 → 40.08 seconds and whole wall time took 276.25 → 274.20 seconds
+at the same two million evaluations. Likelihood, branch lengths,
+RF and ordered trace matched. Two fixed-state replays also used
+less CPU time with the optimized kernel.
+[Measurements and accuracy checks](validation/unrestricted-spr-site-workers-20261211.md#ordered-avx-midpoint-scoring-for-longer-lg-alignments)
+
 ## December 12 — Shirokane verification of the ARM GTR SPR row cache
 
 The installed 2 GiB cache shortened matched 10,000-tip GTR+R4 runs
