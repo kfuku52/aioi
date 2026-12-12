@@ -1,3 +1,23 @@
+## December 12 — Observed LG tip columns in the x86-64 NNI prefilter
+
+The Shirokane 60-second, one-worker JC comparison verified 560
+outcomes and 1,120 RF distances. The 336 fresh aioi runs at
+11:52:49–11:56:33 JST on December 12 matched the paired fitted states
+and ordered traces. The 224 GeneRax outcomes reused exact keys and
+verified inventories from the same job baseline at
+11:47:53–11:52:28 JST. All five methods completed 112/112 runs.
+Missing, failed, partial and timed-out counts were zero.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 112 | 0.1300 | 0.2049 | 12.36 |
+| GeneRax DTL | 2.1.3 | 112/112 | 112 | 0.0939 | 0.2108 | 12.36 |
+| aioi DL | 0.1.56-dev | 112/112 | 0 | 0.1336 | 0.4273 | 7.81 |
+| aioi DTL | 0.1.56-dev | 112/112 | 0 | 0.1046 | 0.3943 | 9.26 |
+| aioi DTLX | 0.1.56-dev | 112/112 | 0 | 0.0866 | 1.0109 | 10.13 |
+
+[Matched 10,000-tip timings](validation/free-rate-core-scaling-20261210.md#observed-lg-tip-columns-in-the-x86-64-nni-prefilter)
+
 ## December 12 — Eight site workers for large NNI scans on Linux
 
 Each Shirokane 60-second, single-worker JC comparison verified 560

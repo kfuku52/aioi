@@ -493,6 +493,11 @@ template<unsigned States>
 std::optional<std::vector<std::array<double,2>>> nni_scores(const Tree& tree,const Patterns& patterns,
                                                           const Substitution& model,unsigned requested) {
     TimingScope timing(TimingPhase::nni_sequence_scoring);
+#if AIOI_GNU_X86_ORDERED_PROTEIN_SPR
+    const bool observed_tips=States==20 && model.free_rate && patterns.taxa.size()>=4096 &&
+        patterns.masks.size()>=128 && avx_grafts_available() && default_projection_policy() &&
+        std::ranges::equal(model.empirical_exchangeabilities,lg_exchangeabilities);
+#endif
     const auto block=std::max<std::size_t>(States==4?64:16,std::min(64u,requested));
     const auto workers=std::clamp<std::size_t>(requested,1,std::max<std::size_t>(1,std::min(block,patterns.masks.size())));
     const auto order=postorder(tree);
@@ -546,8 +551,19 @@ std::optional<std::vector<std::array<double,2>>> nni_scores(const Tree& tree,con
                 const auto& node=tree.nodes[id];
                 for(std::size_t i=first;i<last;++i) {
                     Site<States> row;
-                    if(node.leaf()) row=tip_likelihood<States>(patterns.masks[begin+i][taxon[id]]);
-                    else row=product(full[node.children[0]*block+i],full[node.children[1]*block+i]);
+                    if(node.leaf()) {
+                        const auto mask=patterns.masks[begin+i][taxon[id]];
+#if AIOI_GNU_X86_ORDERED_PROTEIN_SPR
+                        if constexpr(States==20) if(observed_tips && std::has_single_bit(mask)) {
+                            const auto state=static_cast<unsigned>(std::countr_zero(mask));
+                            if(state<States) {
+                                full[id*block+i]=project_observed_protein_tip(edge[id],state);
+                                continue;
+                            }
+                        }
+#endif
+                        row=tip_likelihood<States>(mask);
+                    } else row=product(full[node.children[0]*block+i],full[node.children[1]*block+i]);
                     full[id*block+i]=project(edge[id],row);
                 }
             }

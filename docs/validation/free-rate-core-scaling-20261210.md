@@ -411,6 +411,34 @@ The macOS Release/reference build passed 111 CTests. Its unchanged
 executable reused 560 exact-key standing outcomes.
 [Standing five-method comparison](../five_method_comparison.md)
 
+### Observed LG tip columns in the x86-64 NNI prefilter
+
+The GCC 13 AVX build uses the existing transition-column projection
+for one-hot observed tips during large LG+R4 NNI scans. It still runs
+the ordered matrix projection for ambiguous and missing states. The
+path requires ordinary floating-point controls, at least 4,096 tips
+and at least 128 patterns.
+
+The paired installed comparisons used the eight-site-worker prefilter
+in both executables. Both 10,000-tip inputs reached 59,989 evaluations
+at three fixed-parameter NNI rounds. Kew used sequence-only scoring.
+Simulation B used fixed DTLX with zero eta and positive loss. All
+eight outputs matched their paired models, likelihoods, RF and ordered
+traces. RF is to the input for Kew and to truth for Simulation B.
+
+| Job | Input | Whole wall s | NNI sequence s | CPU s | Peak RSS MiB | RF |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 135351158 | Kew 4757, 195 aa | 30.65–32.76 → 30.41–30.56 | 3.14–3.18 → 2.76–2.78 | 170.09–170.17 → 167.35–167.36 | 3168.45–3169.28 → 3168.46–3168.80 | 6 |
+| 135351159 | Simulation B, 256 aa | 11.56–11.97 → 11.16–11.20 | 2.82–3.04 → 2.28–2.30 | 31.29–31.55 → 27.08–27.51 | 3935.07–3935.15 → 3934.60–3935.07 | 48 |
+
+The separate Kew audit, job 135348434, recomputed each optimized
+projection using the standard projection and found identical bits.
+The installed native build passed 78 CTests. Standing job 135352286
+verified 560 outcomes, 1,120 RF distances and 336 exact fitted states
+and traces. The macOS Release/reference build passed 111 CTests and
+verified all 560 reused inventories with its unchanged executable.
+[Standing five-method comparison](../five_method_comparison.md)
+
 ## Preserve and reuse BEAGLE scale groups on Apple silicon
 
 The incremental CPU backend retains the log-scale totals of its

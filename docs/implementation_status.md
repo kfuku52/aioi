@@ -1,3 +1,13 @@
+## December 12 — Observed LG tip columns in the x86-64 NNI prefilter
+
+An observed tip uses the corresponding transition column in the
+large LG+R4 NNI prefilter. On the 10,000-tip Kew and Simulation B
+inputs, eight-worker NNI scoring took 3.14–3.18 → 2.76–2.78 and
+2.82–3.04 → 2.28–2.30 seconds, respectively. Likelihoods, RF and
+ordered traces matched. The native five-method audit verified
+all 560 outcomes.
+[Measured wall time and bit audit](validation/free-rate-core-scaling-20261210.md#observed-lg-tip-columns-in-the-x86-64-nni-prefilter)
+
 ## December 12 — Eight site workers for large NNI scans on Linux
 
 The optimized GCC 13 builds use the ordered parallel NNI prefilter
