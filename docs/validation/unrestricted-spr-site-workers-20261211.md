@@ -474,3 +474,13 @@ and `e2f81932d6a6cce4e2c95b422851a9c3e35065ae7a3b8b86f9f5d1216d67e075`,
 respectively. Native build 135363870 passed 78 tests. Mac Release
 passed 111 reference-enabled tests and the 560-outcome standing audit.
 The Mac ASan/UBSan build passed all 87 tests with LeakSanitizer disabled.
+
+The GTR+R4 check used 552 nucleotide columns from the same 10,000 Kew
+4691 tips, with lengths fitted under GTR+R4. All four arms matched at
+160,000 evaluations, sequence log likelihood −719312.5050624146 and
+RF 2 to the start. The full-scan counter fell from 239,988 to 119,994.
+Wall time was 12.05–12.72 versus 13.16–13.52 seconds at similar CPU
+time and at most 1826.12 MiB in either build (135369845). The separate
+audit matched all ten raw likelihoods (135369849). A preliminary
+run had reused the protein-fitted zero-length branches and returned
+no finite DNA likelihood with either build (135367968).
