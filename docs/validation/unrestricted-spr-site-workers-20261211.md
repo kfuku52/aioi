@@ -466,6 +466,15 @@ increasing the recheck team from eight to sixteen workers took
 The eight-worker team remains the default. These runs measure
 search throughput at the evaluation limit.
 
+At the longer 1,500,000-evaluation limit, Kew 4471 exercised the
+site workers substantially more. All four runs made 26,208 sequence
+calls and reproduced sequence log likelihood −581236.7213380348,
+RF 2 and the ordered trace. Elapsed time was 871.18–881.83 versus
+547.89–560.78 seconds. Summed CPU was 1019.93–1026.96 versus
+1120.31–1125.64 seconds and maximum RSS was 7264.62 → 7265.19 MiB
+(135365082). Other pinned-core activity averaged 3.49–3.61 core
+equivalents across the four runs.
+
 Raw binary64 likelihoods matched in all 31,142 SPR checks from the
 separate Kew 4757 transcript (135365286), and in the one SPR check on
 Kew 4471 (135365288). The ordered transcript SHA-256 values are
