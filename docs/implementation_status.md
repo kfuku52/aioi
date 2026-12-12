@@ -1,3 +1,13 @@
+## December 12 — Ordered Apple LG FreeRate edge derivatives
+
+The LG+R4 branch derivative kernel on Apple silicon evaluates
+two categories together and retains the ordered reference
+arithmetic. On the two fitted 10,000-tip sequence comparisons,
+derivative times were 32.15 → 28.33 and
+34.96 → 29.88 seconds. The verified
+scores, trees and search traces matched.
+[Measurements and accuracy checks](validation/free-rate-core-scaling-20261210.md#ordered-apple-lg-freerate-edge-derivatives)
+
 ## December 12 — Fitted LG NNI worker-width trial
 
 Six site workers and four produced identical likelihoods, fitted

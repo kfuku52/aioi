@@ -18,6 +18,9 @@
 #include <cfloat>
 #include <cmath>
 #include <cfenv>
+#if defined(__aarch64__) && defined(__APPLE__)
+#include <arm_neon.h>
+#endif
 #include <cstring>
 #include <functional>
 #include <exception>
@@ -5220,6 +5223,90 @@ double EdgeLikelihood::evaluate(double length) const {
     return result;
 }
 
+
+#if AIOI_APPLE_ARM64_CLANG21_RELEASE && defined(AIOI_ORDERED_APPLE_TRANSITION)
+namespace {
+
+bool apple_lg_derivative_pairs(const EdgeLikelihood& edge,double length,std::array<double,3>& result) {
+    // Match the 16 vectorized terms and 4 contracted tail terms of the
+    // reference 20-state branch derivative, then reduce in category order.
+    #pragma clang fp contract(off)
+    const auto& model=edge.substitution;
+    const auto sites=edge.pattern_weights.size();
+    if(model.states!=20 || !model.free_rate || model.rates.size()!=4 || model.weights.size()!=4 ||
+       model.eigenvalues.size()!=20 || sites<128 || sites>edge.coefficients.size()/80 ||
+       !std::ranges::equal(model.empirical_exchangeabilities,detail::lg_exchangeabilities) ||
+       edge.mixture_centers.size()!=sites || edge.category_scales.size()!=4*sites ||
+       !ordered_scale_group_environment()) return false;
+    for(unsigned cat=0;cat<4;++cat)
+        if(!(length*model.rates[cat]>short_transition_distance) || !(model.weights[cat]>0)) return false;
+    float64x2_t decays[2][20],slopes[2][20];
+    for(unsigned pair=0;pair<2;++pair) {
+        const double left=model.rates[2*pair],right=model.rates[2*pair+1];
+        for(unsigned state=0;state<20;++state) {
+            const double eigenvalue=model.eigenvalues[state];
+            const double decay[2]{edge_decay(eigenvalue,length,left),edge_decay(eigenvalue,length,right)};
+            const double slope[2]{eigenvalue*left,eigenvalue*right};
+            decays[pair][state]=vld1q_f64(decay);
+            slopes[pair][state]=vld1q_f64(slope);
+        }
+    }
+    for(std::size_t site=0;site<sites;++site) {
+        double p[4],a[4],b[4];
+        for(unsigned pair=0;pair<2;++pair) {
+            auto probability=vdupq_n_f64(0),first=probability,second=probability;
+            const double* left=edge.coefficients.data()+site*80+pair*40;
+            const double* right=left+20;
+            const auto add=[&]<bool fused>(unsigned state,float64x2_t coeff) {
+                #pragma clang fp contract(off)
+                const auto value=vmulq_f64(coeff,decays[pair][state]);
+                const auto slope=slopes[pair][state];
+                const auto weighted=vmulq_f64(value,slope);
+                probability=vaddq_f64(probability,value);
+                if constexpr(fused) {
+                    first=vfmaq_f64(first,value,slope);
+                    second=vfmaq_f64(second,weighted,slope);
+                } else {
+                    first=vaddq_f64(first,weighted);
+                    second=vaddq_f64(second,vmulq_f64(weighted,slope));
+                }
+            };
+            for(unsigned state=0;state<16;state+=2) {
+                const auto l=vld1q_f64(left+state), r=vld1q_f64(right+state);
+                add.template operator()<false>(state,vzip1q_f64(l,r));
+                add.template operator()<false>(state+1,vzip2q_f64(l,r));
+            }
+            for(unsigned state=16;state<20;state+=2) {
+                const auto l=vld1q_f64(left+state), r=vld1q_f64(right+state);
+                add.template operator()<true>(state,vzip1q_f64(l,r));
+                add.template operator()<true>(state+1,vzip2q_f64(l,r));
+            }
+            vst1q_f64(p+2*pair,probability);
+            vst1q_f64(a+2*pair,first);
+            vst1q_f64(b+2*pair,second);
+        }
+        double total=0,d1=0,d2=0;
+        for(unsigned cat=0;cat<4;++cat) {
+            if(!(p[cat]>=1e-9)) return false;
+            const auto weight=edge.category_scales[site*4+cat];
+            total=std::fma(weight,p[cat],total);
+            d1=std::fma(weight,a[cat],d1);
+            d2=std::fma(weight,b[cat],d2);
+        }
+        const auto center=edge.mixture_centers[site];
+        if(!(total>1e-200) || !std::isfinite(center)) return false;
+        const auto weight=edge.pattern_weights[site];
+        const auto slope=d1/total;
+        result[0]=std::fma(weight,std::log(total)+center,result[0]);
+        result[1]=std::fma(weight,slope,result[1]);
+        result[2]=std::fma(weight,std::fma(-slope,slope,d2/total),result[2]);
+    }
+    return true;
+}
+
+}
+#endif
+
 std::array<double,3> EdgeLikelihood::derivatives(double length) const {
     MemoryBudget::poll();
     TimingScope timing(TimingPhase::edge_derivatives);
@@ -5241,6 +5328,11 @@ std::array<double,3> EdgeLikelihood::derivatives(double length) const {
         std::array<double,3> category_packet{};
         if(lg_edge_category_packets<true>(*this,length,category_packet)) return category_packet;
     }
+#endif
+
+#if AIOI_APPLE_ARM64_CLANG21_RELEASE && defined(AIOI_ORDERED_APPLE_TRANSITION)
+    std::array<double,3> apple_trial{};
+    if(apple_lg_derivative_pairs(*this,length,apple_trial)) return apple_trial;
 #endif
     const auto& s=substitution;const auto n=s.states;const auto cats=s.rates.size();std::vector<double> decay(cats*n);
     for(std::size_t cat=0;cat<cats;++cat) for(unsigned k=0;k<n;++k) decay[cat*n+k]=edge_decay(s.eigenvalues[k],length,s.rates[cat]);

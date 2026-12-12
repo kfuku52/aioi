@@ -706,3 +706,39 @@ Both alignments have 10,000 tips. The runs used sequence
 likelihood and stopped at an evaluation or round ceiling.
 Archive digests, fitted outputs and independent RF calculations
 were verified using the registered inputs.
+
+## Ordered Apple LG FreeRate edge derivatives
+
+The AppleClang 21 LG+R4 kernel evaluates each pair of categories
+in NEON lanes at the ordinary floating-point settings. Each
+category retains the reference 20-state addition order and its
+fused final four derivative terms. Category and site reductions
+retain scalar order. The existing evaluator handles short effective
+distances, zero-weight categories and probabilities that require
+positive transition products.
+
+The prototype verified 103,392 real Kew 4757 derivative calls
+bit for bit. The separate synthetic audit ran 84 calls at each
+optimization level, O2 and O3, including zero-rate and short
+branches. The installed library's 126 direct LG, WAG and GTR
+calls matched the reference raw results.
+
+The M2 Max runs used eight requested threads. Roots and starting
+trees match within each pair. Fits include branch optimization
+and reached the same round or evaluation ceiling. Final
+likelihoods, models, branch-labelled trees and traces matched.
+RF is relative to the starting tree. Other host cores are the
+mean delivered CPU time outside the benchmark during each run.
+
+| Input | Tips | Columns | Evaluations | Derivative phase s | Whole wall s | Process CPU s | Peak RSS MiB | Other host cores | RF |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Kew 4757, sequence only | 10,000 | 195 | 1,333,612 | 32.15 → 28.33 | 416.45 → 328.42 | 1212.59 → 1082.45 | 2897.41 → 3331.33 | 8.58 → 7.73 | 2 |
+| Kew 4691, sequence only | 10,000 | 184 | 1,418,587 | 34.96 → 29.88 | 314.31 → 282.06 | 778.66 → 717.19 | 3057.75 → 2794.72 | 9.18 → 8.97 | 2 |
+| Triphyophyllum OG0000042, DTLX | 502 | 501 | 550,000 | 3.83 → 3.16 | 131.33 → 116.31 | 210.83 → 192.56 | 752.28 → 991.38 | 9.03 → 6.84 | 20 |
+
+The Mac Release/reference build passed all 111 CTests. The
+five-method suite independently verified 560 executions and
+1,120 RF distances. All 336 aioi diagnostics and search
+traces matched the preceding build.
+
+[Standing five-method comparison](../five_method_comparison.md)

@@ -1,3 +1,23 @@
+## December 12 — Ordered Apple LG FreeRate edge derivatives
+
+The common 60-second single-worker JC comparison verified 560
+executions and 1,120 RF distances. The 336 fresh aioi runs ran
+from 10:13:02–10:15:48 JST on December 12. All 336 fitted states, diagnostics and traces
+matched the preceding build. The 224 GeneRax results reused
+verified exact inventories from 17:18:28–17:19:23 JST on October 13.
+Every method succeeded in 112/112 executions. Missing, failed,
+partial and timed-out counts were zero.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112/112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.56-dev | 112/112 | 0 | 0.1336 | 0.3021 | 7.25 |
+| aioi DTL | 0.1.56-dev | 112/112 | 0 | 0.1046 | 0.2854 | 7.39 |
+| aioi DTLX | 0.1.56-dev | 112/112 | 0 | 0.0866 | 0.7023 | 9.37 |
+
+[LG branch derivative measurements](validation/free-rate-core-scaling-20261210.md#ordered-apple-lg-freerate-edge-derivatives)
+
 ## December 12 — Transition columns for observed LG tips on GCC x86-64
 
 The common 60-second, single-worker JC protocol verified 560
