@@ -1,3 +1,11 @@
+## December 12 — Transition columns for observed LG tips on GCC x86-64
+
+The x86 AVX LG+R4 unrestricted SPR site pass uses the matching
+transition column for observed states. Both 10,000-tip replays
+preserved likelihoods, RF, branch lengths and traces at the
+same 1.5 million evaluations, with small wall-time gains.
+[Matched replays and raw projection audits](validation/unrestricted-spr-site-workers-20261211.md#transition-columns-for-observed-lg-tips-on-gcc-x86-64)
+
 ## December 12 — Parallel native NNI rechecks during fitted FreeRate search
 
 Native NNI scoring reuses the changed parents after skipped candidates.

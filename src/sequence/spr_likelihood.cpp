@@ -27,6 +27,10 @@
 #endif
 #if AIOI_NATIVE_AVX20_ENABLED
 #include <immintrin.h>
+#if defined(__linux__) && defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__) && \
+    __GNUC__==13 && defined(NDEBUG) && defined(__OPTIMIZE__) && !defined(__FAST_MATH__)
+#define AIOI_X86_PROTEIN_SPR_TIPS 1
+#endif
 #endif
 #if ((defined(__linux__) && defined(__aarch64__) && defined(__GNUC__) && !defined(__clang__) && __GNUC__ == 13 && \
     defined(AIOI_ARM_ORDERED_RELEASE)) || \
@@ -384,6 +388,15 @@ void project_protein_arm_site_pair(const Matrix<20>& matrix,
     }
 }
 
+void audit_arm_projection(const Site<20>& actual,const Site<20>& expected) {
+    if(actual.exponent!=expected.exponent) throw Error(ExitCode::numerical,"Arm protein SPR projection scale mismatch");
+    for(unsigned category=0;category<4;++category) for(unsigned i=0;i<20;++i)
+        if(std::bit_cast<std::uint64_t>(actual.values[category][i])!=std::bit_cast<std::uint64_t>(expected.values[category][i]))
+            throw Error(ExitCode::numerical,"Arm protein SPR projection arithmetic mismatch");
+}
+#endif
+
+#if AIOI_ARM_PROTEIN_SPR || AIOI_X86_PROTEIN_SPR_TIPS
 Site<20> project_observed_protein_tip(const Matrix<20>& matrix,unsigned state) {
     Site<20> result;
     result.exponent=0;
@@ -391,13 +404,6 @@ Site<20> project_observed_protein_tip(const Matrix<20>& matrix,unsigned state) {
         // Addition to zero reproduces the sign of zeros in the dot product.
         result.values[category][parent]=matrix[category][state*20+parent]+0.;
     return result;
-}
-
-void audit_arm_projection(const Site<20>& actual,const Site<20>& expected) {
-    if(actual.exponent!=expected.exponent) throw Error(ExitCode::numerical,"Arm protein SPR projection scale mismatch");
-    for(unsigned category=0;category<4;++category) for(unsigned i=0;i<20;++i)
-        if(std::bit_cast<std::uint64_t>(actual.values[category][i])!=std::bit_cast<std::uint64_t>(expected.values[category][i]))
-            throw Error(ExitCode::numerical,"Arm protein SPR projection arithmetic mismatch");
 }
 #endif
 
@@ -765,12 +771,18 @@ struct SprSequenceLikelihood::Workspace final:Impl {
     }
 
     void prepare_inside(std::size_t begin,std::size_t first,std::size_t last) {
+#if AIOI_ARM_PROTEIN_SPR
+        const bool observed_tips=arm_projection!=ArmProteinSpr::off;
+#elif AIOI_X86_PROTEIN_SPR_TIPS
+        const bool observed_tips=large_broad_protein && parallel_broad && avx_grafts_available() &&
+            default_projection_policy() && std::ranges::equal(model.empirical_exchangeabilities,lg_exchangeabilities);
+#endif
         for(auto id:order) {
             if(id==tree.root) continue;
             const auto identity=original_identity(id);
-#if AIOI_ARM_PROTEIN_SPR
+#if AIOI_ARM_PROTEIN_SPR || AIOI_X86_PROTEIN_SPR_TIPS
             if constexpr(States==20) {
-                if(arm_projection!=ArmProteinSpr::off && tree.nodes[id].leaf()) {
+                if(observed_tips && tree.nodes[id].leaf()) {
                     const auto& full_edge=full_matrix(id);
                     const auto& half_edge=half_matrix(id);
                     for(std::size_t i=first;i<last;++i) {
@@ -781,11 +793,13 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                         if(state<States && std::has_single_bit(mask)) {
                             full_row=project_observed_protein_tip(full_edge,state);
                             half_row=project_observed_protein_tip(half_edge,state);
+#if AIOI_ARM_PROTEIN_SPR
                             if(arm_projection==ArmProteinSpr::audit) {
                                 const auto row=tip_likelihood<States>(mask);
                                 audit_arm_projection(full_row,graft_project(full_edge,row,identity));
                                 audit_arm_projection(half_row,graft_project(half_edge,row,identity));
                             }
+#endif
                         } else {
                             const auto row=tip_likelihood<States>(mask);
                             full_row=graft_project(full_edge,row,identity);

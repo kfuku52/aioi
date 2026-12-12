@@ -261,3 +261,35 @@ build passed 111 CTests. The benchmark records are under
 `apple-gtr-broad-spr-site-cache-dec12-integrated-mac` in the
 December 11–12 benchmark workspace.
 [Standing five-method comparison](../five_method_comparison.md)
+
+## Transition columns for observed LG tips on GCC x86-64
+
+The large unrestricted LG scorer shares the transition-column
+projection for one-hot tip observations with the AArch64 code.
+The observed state selects a column for each of the full and half
+transition matrices. Ambiguous or missing states use the ordered
+projection. The GNU x86-64 path checks the AVX backend and the
+floating-point environment.
+
+The eight-core Shirokane standalone comparisons scored the same
+600,000 placements on both datasets. Each LG candidate score and
+the audited projection values matched bit for bit. The installed
+CLI replays used 1,500,000 evaluations with the fitted-model
+parameters and branches held fixed. Simulation B DTLX fixed eta
+and transfer at zero and loss at 0.005. Its RF is to the generating
+tree. Kew RF is to the starting tree.
+
+| Shirokane job | Input | Columns | Wall s | Process CPU s | Peak RSS MiB | RF |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| 135325179 | Simulation B DTLX | 256 | 106.62–107.30 → 105.77–106.31 | 323.64–327.37 → 313.27–328.35 | 4572.62–4573.66 → 4572.70–4574.70 | 118 |
+| 135325180 | Kew 4471 sequence only | 472 | 134.14–139.16 → 131.69–136.48 | 529.25–559.57 → 514.21–553.00 | 7259.27–7260.23 → 7260.30–7260.84 | 2 |
+
+Ranges show both observations per arm. The wall-time differences
+were modest on these installed runs. Both outputs preserved
+likelihoods, RF, tree branch lengths, fitted state and ordered
+trace. The GCC Release build passed all 78 CTests. The native
+standing job 135330819 verified 560 results and 1,120 RF values
+with 336 fresh fitted states matching the baseline and 224
+verified GeneRax results reused from the same job. Mac Release/
+reference passed all 111 tests and the 560-result common audit.
+[Standing five-method comparison](../five_method_comparison.md)
