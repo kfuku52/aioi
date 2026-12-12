@@ -1,3 +1,27 @@
+## December 13 — Linux medium-tree integration check
+
+The Mac Release build of the AArch64 integration candidate based on
+`1f14109e` ran all 336 aioi cases on December 13, 2026,
+02:30:11–02:32:29 JST. All 224 GeneRax results reused verified
+execution keys and inventories from October 13, 2026, 17:18:28–17:19:23
+JST. All 560 scientific outcomes and 336 ordered traces and fitted
+diagnostics matched the preceding Mac build. The verifier checked
+1,120 RF distances. Failed, missing, partial and timed-out counts were
+all zero.
+
+The 112 JC inputs represent 20 equally weighted families. Each
+process had one worker and a 60 s wall ceiling. Consumed time and
+evaluation counts differ. The eight-thread Linux path requires
+[separate DTLX tests](validation/linux-medium-freerate-20261213.md).
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112/112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.57-dev | 112/112 | 0 | 0.1336 | 0.2626 | 7.19 |
+| aioi DTL | 0.1.57-dev | 112/112 | 0 | 0.1046 | 0.2415 | 7.42 |
+| aioi DTLX | 0.1.57-dev | 112/112 | 0 | 0.0866 | 0.5980 | 9.15 |
+
 ## December 12 — Medium FreeRate gradient workspaces on Apple silicon
 
 The installed Release binary ran all 336 aioi cases on December 12,

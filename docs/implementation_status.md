@@ -1,3 +1,22 @@
+## December 13 — Shirokane verification of medium-tree optimizations
+
+The deferred branch partials in `04d431c6` reduced observed wall time
+at ordinary DTLX stopping on two 253-tip simulations by 11.1% each
+on eight Xeon cores. Both had RF 18 to truth before and after. All
+14 fixed-budget empirical pairs also took less wall and CPU time.
+All 16 pairs matched fitted parameters, likelihoods, branch-labelled
+trees and ordered traces. Each condition had only one x86-64 pair.
+
+An AArch64 prototype based on `7cc994df` partitioned scalar model
+fits and eligible branch checks across sites. It passed 78 native
+tests and reduced mean wall time by 11.3–36.0% over eight fixed-budget
+conditions. Mean CPU time rose 3.4–25.7%. All 16 pairs matched on
+scientific outputs. The integration candidate based on `1f14109e`
+passed 111 Mac reference-enabled tests and the installed binary
+matched all 560 standing outcomes. Native Linux integration runs and
+ARM ordinary-stop checks are pending.
+[Measurements](validation/linux-medium-freerate-20261213.md) · [Five-method comparison](five_method_comparison.md)
+
 ## December 12 — Six concurrent FreeRate gradient trials on Apple silicon
 
 Eligible 400–499-tip GTR+R4 and LG+R4 fits with eight requested threads
