@@ -1,3 +1,17 @@
+## December 14 — Follow-up on branch verification at ordinary stops
+
+On eight physical cores, `7a34f08e` completed LG+R4 DTLX in 1,118 s
+versus 1,208 s at 502 tips and 5,919 s versus 6,182 s at 524 tips.
+Both pairs had identical scores, trees, fitted diagnostics and
+ordered traces. CPU time increased. The 600-tip ordinary-stop pair
+is pending. The earlier `f449cb68` integration took 2.2% longer on
+493-tip DNA with heavier competing activity and identical outputs.
+
+[Timings, memory and search limits](validation/subtree-protein-20261213.md)
+and [the installed five-method checks](five_method_comparison.md)
+cover the same two implementations. This follow-up adds measurements
+only and reuses the original verified test reports.
+
 ## December 13 — Cached protein branch verification
 
 Eligible Linux x86-64 GCC 13 Release builds now use eight site

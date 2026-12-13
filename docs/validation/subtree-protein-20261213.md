@@ -51,10 +51,18 @@ first, to two small unrestricted SPR rounds. Both used 15,644,109
 evaluations with joint objective −62241.57886692813, below the limits
 of 21,600 s and 10¹² evaluations per run. Competing activity fell by
 more than two cores while CPU time rose. The 23.9% elapsed reduction
-is a single observation. The matching DNA job was still running.
+is a single observation.
+
+The matching DNA pair finished on December 14, control first. Both
+used 95,769,735 evaluations with joint objective −102057.761635871.
+The candidate took 2.2% longer overall. Sequence evaluation fell
+from 8,432 to 7,978 s but reconciliation rose from 3,893 to 4,419 s.
+The candidate saw one more competing core on average. These phases
+overlap with other work and cannot be added to recover wall time.
 
 | Job | Tips | Model | Wall s | Saved | Branch s | CPU s | Peak MiB | Other busy cores | RF to start |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 135531257.17 | 493 | GTR+R4 | 11,733.04 → 11,986.62 | -2.2% | 2,812.70 → 2,722.77 | 21,228.6 → 24,694.0 | 1,517.9 → 1,521.4 | 2.7 → 3.7 | 824 |
 | 135531257.18 | 493 | LG+R4 | 4,312.97 → 3,283.80 | 23.9% | 655.59 → 386.28 | 7,098.6 → 7,305.1 | 2,302.3 → 2,303.2 | 4.3 → 2.0 | 740 |
 
 ## Screening the larger trees
@@ -86,15 +94,38 @@ activity fell. The change remains outside the implementation.
 ## Protein-only implementation
 
 Build 135579321 compared the actual change against `f449cb68` with
-the same 120,000-evaluation and 1,200 s ceilings. Two of three short
-cases were available for this report. The 600-tip run and all three
-ordinary-stop pairs (135579324, 21,600 s per run) remain outstanding.
-There were no failures or timeouts among the reported cases.
+the same 120,000-evaluation and 1,200 s ceilings. All three short
+cases finished at the evaluation limit. At 600 tips, branch time
+fell by 6.8 s but wall time fell by only 1.7% over two repeats.
 
 | Job | Tips | Model | Wall s | Saved | Branch s | CPU s | Peak MiB | Other busy cores | RF to start |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 135579322.2 | 502 | LG+R4 | 63.53 → 50.97 | 19.8% | 26.73 → 16.42 | 89.1 → 94.8 | 632.0 → 628.1 | 2.6 → 2.9 | 192 |
 | 135579322.4 | 524 | LG+R4 | 92.91 → 84.36 | 9.2% | 38.93 → 26.59 | 130.9 → 141.1 | 900.9 → 901.3 | 4.0 → 3.7 | 166 |
+| 135579322.6 | 600 | LG+R4 | 286.15 → 281.36 | 1.7% | 27.94 → 21.14 | 301.6 → 310.9 | 805.6 → 805.8 | 2.8 → 2.9 | 146 |
+
+### Ordinary stops checked on December 14
+
+Two of three paired trials of `7a34f08e` against `f449cb68` were
+complete, both candidate first. Each stopped after two small
+unrestricted SPR rounds below 21,600 s, 10¹² evaluations and 100,000
+rounds per arm. The 600-tip control was still running. No failures
+or timeouts had been recorded in these trials.
+
+| Job | Tips | Model | Wall s | Saved | Branch s | CPU s | Peak MiB | Other busy cores | RF to start |
+| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 135579324.2 | 502 | LG+R4 | 1,207.58 → 1,117.58 | 7.5% | 285.54 → 193.97 | 2,944.5 → 3,006.7 | 798.6 → 797.6 | 2.5 → 2.6 | 544 |
+| 135579324.4 | 524 | LG+R4 | 6,181.59 → 5,919.01 | 4.2% | 1,579.79 → 1,092.15 | 16,484.0 → 17,789.6 | 1,164.8 → 1,164.8 | 2.2 → 1.9 | 920 |
+
+OG0000042 used 10,829,318 evaluations with joint objective
+−80258.4464814963. OG0000038 used 36,838,657 with −119824.72544563004.
+Both pairs matched on scores, labelled tree, fitted diagnostics and
+ordered trace with RF zero. Branch optimization time fell by 32.1%
+and 30.9% respectively. CPU time increased by 2.1% and 7.9%.
+Competing activity was slightly higher for the 502-tip candidate
+and lower for the 524-tip candidate. Each had one ordinary-stop pair.
+
+### Regression test
 
 The 500-tip regression uses uneven site ranges, a zero rate and
 repeated worker changes. It checks the serial and parallel score bits,
