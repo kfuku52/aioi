@@ -1,3 +1,23 @@
+## December 14 — Reuse workers for medium SPR midpoint scoring
+
+FreeRate scans on 250–999 tips can reuse cut workers to prepare sites
+and score successive pattern blocks. This requires multiple workers
+and blocks. Explicit CPU and memory limits keep their previous behavior.
+A serial comparison tests both alphabets and a short final block.
+
+At 502 tips on eight physical Shirokane cores, mean elapsed time
+through 120,000 evaluations fell by 6.8% for GTR+R4 and 11.8% for
+LG+R4. Total CPU time rose slightly. On the M2 Max, all six paired
+cases at 400, 493 and 502 tips were faster on average, with variable
+peak RSS. Likelihoods, fitted diagnostics, labelled trees and ordered
+traces matched, with unrooted RF zero. Both ordinary-stop pairs
+remain outstanding. See the [measurements](validation/medium-spr-workers-20261214.md).
+
+Release CTest passed 111/111 with reference tests on the Mac (25.51 s)
+and 78/78 native tests on Shirokane (69.43 s). The Mac
+[five-method comparison](five_method_comparison.md) verified 560/560
+fresh results. The supplementary Linux comparison is queued.
+
 ## December 14 — Ordinary stops with parallel SPR rechecks
 
 Four of six eight-core DTLX comparisons of `089867ec` against

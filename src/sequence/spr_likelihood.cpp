@@ -49,7 +49,7 @@
 
 namespace aioi::detail {
 namespace {
-// One team per wide scan batch. Reuse it across the preparation and scoring
+// One team per scan batch. Reuse it across the preparation and scoring
 // of each site block so a wide pass does not spawn threads for every block.
 class SiteBlockWorkers {
 public:
@@ -1208,8 +1208,13 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         const auto scratch_rows=radius?std::min(internal_nodes,1+targets_per_cut):internal_nodes;
         while(workers.size()<count)
             workers.emplace_back(tree.nodes.size(),scratch_rows,maximum_depth,block);
+        // A medium FreeRate scan can visit dozens of blocks per batch.
+        // Keep the existing cut lanes and divide preparation by site.
+        const bool medium_team=count>1 && model.free_rate && patterns.taxa.size()>=250 &&
+            patterns.taxa.size()<1000 && patterns.masks.size()>block &&
+            !MemoryBudget::current() && !CpuBudget::cpu_limited();
         std::optional<SiteBlockWorkers> wide_team;
-        if(count>8 || (parallel_broad && count>1)) {
+        if(count>8 || (parallel_broad && count>1) || medium_team) {
             wide_team.emplace();
             wide_team->start(count);
         }
@@ -1223,9 +1228,9 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                 active_full=cached?cached_sites.get()+2*slab*full.size():full.data();
                 active_half=cached?active_full+full.size():half.data();
             }
-            const auto prep_workers=count>8 || parallel_broad
+            const auto prep_workers=count>8 || parallel_broad || medium_team
                 ? std::max<std::size_t>(1,std::min(count,width/2)) : count;
-            if(!ready && (large_local || parallel_broad) && prep_workers>1 && width>=2*prep_workers) {
+            if(!ready && (large_local || parallel_broad || medium_team) && prep_workers>1 && width>=2*prep_workers) {
                 // Each worker fills its site range in both passes. Graft
                 // scoring starts after the preparation workers have joined.
                 auto prepare=[&](std::size_t worker) {

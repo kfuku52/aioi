@@ -186,9 +186,16 @@ void check_medium_workers(bool aa) {
     const auto tree=aioi::parse_newick(balanced(0,tips)+";",false);
     const auto type=aa?aioi::Datatype::aa:aioi::Datatype::dna;
     const auto model=aioi::make_substitution(aioi::parse_model(aa?"LG+R4":"GTR+R4",type),type);
-    const auto data=alignment(tips,aa);
+    // Two full site blocks and a five-site tail. The tail prepares with
+    // fewer lanes, then all cut workers must resume for the last dispatch.
+    auto data=alignment(tips,aa);
+    data.sites=data.columns=aa?37u:133u;
+    std::mt19937 rng(314);
+    for(auto& [name,row]:data.masks)
+        while(row.size()<data.sites) row.push_back(std::uint64_t{1}<<(rng()%(aa?20:4)));
     aioi::SequenceLikelihood reference(data,model,false);
     const auto& patterns=reference.compressed_patterns();
+    expect(patterns.masks.size()==data.sites,"Medium SPR fixture lost its short last block");
     for(std::size_t radius:{0,2}) {
         aioi::detail::SprSequenceLikelihood serial(tree,patterns,model,radius,1);
         aioi::detail::SprSequenceLikelihood parallel(tree,patterns,model,radius,8);
