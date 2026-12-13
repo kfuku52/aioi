@@ -2708,7 +2708,7 @@ struct SequenceLikelihood::Impl {
             substitution.states==20 && substitution.free_rate &&
             patterns.taxa.size()>=8192 && patterns.weights.size()>=128 &&
             patterns.weights.size()<=(10'000*512)/patterns.taxa.size();
-#if AIOI_ARM_NATIVE_BRANCH_SLICES || (AIOI_APPLE_ARM64_CLANG21_RELEASE && defined(AIOI_ORDERED_APPLE_TRANSITION) && !defined(__FAST_MATH__))
+#if AIOI_X86_BEAGLE_SPR_RECHECKS || AIOI_ARM_NATIVE_BRANCH_SLICES || (AIOI_APPLE_ARM64_CLANG21_RELEASE && defined(AIOI_ORDERED_APPLE_TRANSITION) && !defined(__FAST_MATH__))
         // Single-model evaluations traverse the whole tree. Short branch
         // checks need more tip-pattern work to amortize eight site ranges.
         const bool medium_cpu=share_requested && synchronous &&
@@ -2717,7 +2717,7 @@ struct SequenceLikelihood::Impl {
         constexpr std::size_t minimum_states=2'000'000;
         use_partitioned_medium_branches=medium_cpu && patterns.taxa.size()>=400 &&
             patterns.weights.size()>(minimum_states-1)/(patterns.taxa.size()*substitution.states);
-#if AIOI_ARM_NATIVE_BRANCH_SLICES
+#if AIOI_ARM_NATIVE_BRANCH_SLICES || AIOI_X86_BEAGLE_SPR_RECHECKS
         use_partitioned_medium_pruning=medium_cpu;
 #else
         use_partitioned_medium_pruning=use_partitioned_medium_branches;

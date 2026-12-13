@@ -127,6 +127,12 @@ void check_parallel_branch_sweep(std::size_t tips) {
     auto tree=aioi::parse_newick(shape(0,tips,false)+";",false);
     for(auto id:aioi::postorder(tree)) if(id!=tree.root) tree.nodes[id].length=.07;
     const bool medium=tips<500;
+#if defined(__linux__) && defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__) && \
+    __GNUC__==13 && AIOI_NATIVE_AVX20_ENABLED && defined(NDEBUG) && defined(__OPTIMIZE__) && !defined(__FAST_MATH__)
+    constexpr bool x86_site_workers=true;
+#else
+    constexpr bool x86_site_workers=false;
+#endif
     for(const auto datatype:{aioi::Datatype::dna,aioi::Datatype::aa}) {
         const bool dna=datatype==aioi::Datatype::dna;
         const unsigned alphabet=dna?4:20;
@@ -169,7 +175,8 @@ void check_parallel_branch_sweep(std::size_t tips) {
         if(dna) {
             check(8);
 #if defined(__x86_64__) && (defined(__GNUC__) || defined(__clang__))
-            expect(parallel.branch_rescore_workers_used()==(medium?4:8),"Wrong worker count for DNA branch profiles");
+            expect(parallel.branch_rescore_workers_used()==(medium && !x86_site_workers?4:8),
+                   "Wrong worker count for DNA branch profiles");
 #endif
             check(4);
             check(8);
@@ -180,6 +187,8 @@ void check_parallel_branch_sweep(std::size_t tips) {
 #endif
             if(medium) {
                 check(8);
+                if(x86_site_workers)
+                    expect(parallel.branch_rescore_workers_used()==8,"Expected eight protein verification workers");
                 check(4);
                 check(8);
             }

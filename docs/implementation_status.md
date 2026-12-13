@@ -1,3 +1,27 @@
+## December 13 — Medium FreeRate site workers on Linux x86-64
+
+The ordered GCC 13 Release path now uses eight workers for eligible
+individual GTR+R4 and LG+R4 model trials at 250–499 tips and for
+large enough branch checks at 400–499 tips. Model trials shortened
+two 253-tip DTLX ordinary stops by 12.7% and 5.6%, with lighter
+competing load on the candidate. Branch checks reduced mean elapsed
+time by a further 4.3–16.2% in separate fixed-budget comparisons.
+CPU time increased. All 22 matched pairs had identical scores,
+fitted diagnostics, labelled trees and ordered histories. The
+integrated empirical ordinary stops are pending.
+
+Shirokane builds 135447635 and 135488350 each passed 78/78 native
+CTests. The second used the integrated likelihood source and
+x86-specific worker assertions. The portable test now gates those
+assertions on the build configuration. Its Apple M2 Max Release build
+passed 111/111 reference-enabled CTests in 25.06 s. The portable Linux
+test rebuild was submitted as 135531249. Both installed candidates
+passed their respective [five-method checks](five_method_comparison.md).
+
+The previous ARM change also finished both 253-tip ordinary stops,
+saving 12.7% and 6.2% with RF 18 to truth in all four runs.
+[Measurements, limits and earlier follow-ups](validation/x86-medium-site-workers-20261213.md)
+
 ## December 13 — Eight-worker medium FreeRate fits on Linux ARM
 
 The GCC 13 ordered Release build now uses site workers for eligible

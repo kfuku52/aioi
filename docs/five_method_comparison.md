@@ -1,3 +1,45 @@
+## December 13 — Eight site workers on Linux x86-64
+
+The installed Release candidate with medium model-fit and branch
+verification workers ran through `benchmarks/generax/fair_compare.py`
+with `--aioi` pointing at each installed binary. The independent verifier
+checked every output inventory and 1,120 RF distances per platform.
+Both platforms matched all 560 scientific records and all 336 aioi
+fitted diagnostics and ordered traces against their respective controls.
+The Linux control already had site workers for model fits. The separate
+fit-only check in job 135448474 also matched all 560 results and
+336 aioi histories against the earlier build.
+
+The standing suite covers 112 JC inputs in 20 equally weighted families,
+one worker and a 60 s wall ceiling per method. Aioi allows 500,000
+evaluations and GeneRax uses its native stopping rules. Actual time
+and evaluation counts differ. All rows succeeded with zero failures,
+missing results, partial searches or timeouts. Wall time and peak RSS
+are family means. For eight-core results see the
+[DTLX trials](validation/x86-medium-site-workers-20261213.md).
+
+| Host | Method | Version | Success / planned | Reused | Normalized RF | Quartet error | Wall s | Peak MiB | η MAE |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Linux x86-64 | GeneRax DL | 2.1.3 | 112/112 | 112 | 0.1300 | 0.0628 | 0.2315 | 13.93 | — |
+| Linux x86-64 | GeneRax DTL | 2.1.3 | 112/112 | 112 | 0.0939 | 0.0441 | 0.2320 | 13.96 | — |
+| Linux x86-64 | aioi DL | 0.1.57-dev | 112/112 | 0 | 0.1336 | 0.0667 | 0.4704 | 10.09 | — |
+| Linux x86-64 | aioi DTL | 0.1.57-dev | 112/112 | 0 | 0.1046 | 0.0510 | 0.4492 | 10.16 | — |
+| Linux x86-64 | aioi DTLX | 0.1.57-dev | 112/112 | 0 | 0.0866 | 0.0426 | 1.2198 | 11.36 | 0.1716 |
+| Mac | GeneRax DL | 2.1.3 | 112/112 | 0 | 0.1300 | 0.0628 | 0.1713 | 11.23 | — |
+| Mac | GeneRax DTL | 2.1.3 | 112/112 | 0 | 0.0981 | 0.0466 | 0.1776 | 11.28 | — |
+| Mac | aioi DL | 0.1.57-dev | 112/112 | 0 | 0.1336 | 0.0667 | 0.2474 | 7.15 | — |
+| Mac | aioi DTL | 0.1.57-dev | 112/112 | 0 | 0.1046 | 0.0510 | 0.2280 | 7.38 | — |
+| Mac | aioi DTLX | 0.1.57-dev | 112/112 | 0 | 0.0866 | 0.0426 | 0.5643 | 9.14 | 0.1716 |
+
+* Shirokane job 135530531 on node-2fdb1 ran the integrated candidate
+  on December 13, 2026, 14:35:10–14:39:30 JST. The 224
+  verified GeneRax execution keys and inventories came from the same
+  allocation at 14:29:30–14:34:51 JST.
+* The Apple M2 Max run measured all 560 rows afresh on December 13,
+  2026, 14:29:55–14:32:48 JST with timing epoch
+  `shiro-20261213-1430-x86-site-workers`. The hosts and GeneRax builds
+  differ, so use the within-host comparisons.
+
 ## December 13 — Installed medium ARM site workers
 
 The installed Release binaries with the site-worker patch over
