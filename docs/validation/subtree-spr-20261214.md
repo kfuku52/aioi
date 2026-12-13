@@ -85,18 +85,55 @@ uniform improvement or predict the time to normal termination.
 | 135623164.5 | 600 | GTR+R4 | 43.48 → 34.37 | 21.0% | 9.12 → 9.09 | 54.9 → 67.7 | 387.8 → 387.0 | 3.3 → 2.9 | 10 |
 | 135623164.6 | 600 | LG+R4 | 226.57 → 128.05 | 43.5% | 17.94 → 17.99 | 262.7 → 374.4 | 800.5 → 802.2 | 3.3 → 1.9 | 146 |
 
-In the longer screen, 3/6 pairs reached 562,001 DNA or 479,001
-protein evaluations below 2,400 s per run. Three pairs are pending.
+In the longer screen, 6/6 pairs reached 562,001 DNA or 479,001
+protein evaluations below 2,400 s per run.
 
 | Job | Tips | Model | Wall s | Saved | Branch s | CPU s | Peak MiB | Other busy cores | RF to start |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 135623167.1 | 502 | GTR+R4 | 69.73 → 64.89 | 6.9% | 29.62 → 29.51 | 111.2 → 113.3 | 421.7 → 423.6 | 3.9 → 3.5 | 52 |
 | 135623167.2 | 502 | LG+R4 | 137.15 → 124.69 | 9.1% | 44.97 → 44.33 | 262.3 → 271.0 | 666.7 → 666.4 | 2.9 → 2.4 | 410 |
 | 135623167.3 | 524 | GTR+R4 | 104.28 → 99.44 | 4.6% | 49.14 → 49.17 | 166.2 → 169.2 | 614.9 → 615.6 | 4.0 → 3.6 | 66 |
+| 135623167.4 | 524 | LG+R4 | 212.09 → 214.99 | -1.4% | 79.24 → 84.40 | 391.0 → 386.5 | 938.1 → 937.2 | 2.8 → 3.2 | 430 |
+| 135623167.5 | 600 | GTR+R4 | 170.56 → 114.73 | 32.7% | 21.56 → 21.42 | 192.0 → 262.2 | 431.1 → 432.5 | 4.1 → 2.6 | 372 |
+| 135623167.6 | 600 | LG+R4 | 802.30 → 462.49 | 42.4% | 39.26 → 39.20 | 876.6 → 1,364.0 | 801.5 → 800.8 | 4.6 → 2.8 | 478 |
+
+At 524 tips the protein candidate took 1.4% longer with higher competing
+activity, although process CPU time fell. At 600 tips the two longer
+comparisons reproduced the direction of the short trials, with lighter
+load and higher CPU use on both candidates.
 
 ### Ordinary stops
 
-As of 02:59 JST on December 14, none of the six pairs had finished
-both arms. The ceilings are 21,600 s per arm at 502 and 524 tips
-and 50,400 s at 600 tips, with 10¹² evaluations per run.
-Outstanding trials are excluded from ratios.
+At 08:32 JST on December 14, four of six paired trials of `089867ec`
+against `7a34f08e` had finished. The two DNA pairs at 524 and 600 tips
+were still running. No failures or timeouts were recorded. Limits per
+arm were 21,600 s at 502 and 524 tips and 50,400 s at 600 tips, with
+10¹² evaluations and 100,000 rounds. Each pair ran once on the same
+eight physical cores. The control ran first on DNA and second on protein.
+
+| Job | Tips | Model | Wall s | Saved | Branch s | CPU s | Peak MiB | Other busy cores | RF to start |
+| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 135623169.1 | 502 | GTR+R4 | 5,102.33 → 4,789.51 | 6.1% | 1,357.85 → 1,348.15 | 12,661.3 → 12,573.0 | 623.4 → 623.0 | 3.3 → 3.0 | 636 |
+| 135623169.2 | 502 | LG+R4 | 1,146.97 → 1,022.01 | 10.9% | 197.11 → 195.83 | 2,985.0 → 3,190.5 | 797.2 → 794.9 | 3.2 → 2.7 | 544 |
+| 135623169.4 | 524 | LG+R4 | 4,128.27 → 3,863.63 | 6.4% | 860.16 → 854.68 | 13,421.6 → 12,731.2 | 1,162.4 → 1,163.1 | 1.9 → 2.0 | 920 |
+| 135623174.6 | 600 | LG+R4 | 11,478.49 → 5,193.18 | 54.8% | 115.75 → 113.14 | 13,637.1 → 21,109.0 | 1,012.3 → 1,046.6 | 3.8 → 1.6 | 972 |
+
+The 502-tip DNA pair stopped at a FreeRate parameter plateau. Both
+processes returned zero with `free-rate-small-continuous-gain`. The
+three protein pairs ended after two small unrestricted SPR rounds.
+For every completed pair the search trace, labelled tree, scores
+and fitted diagnostics matched, with RF zero.
+
+| Dataset | Model | Evaluations per arm | Joint log likelihood in both arms | Inclusive sequence evaluation s |
+| --- | --- | ---: | ---: | ---: |
+| OG0000042 | GTR+R4 | 61,245,977 | -154285.662226918 | 1,617.35 → 1,433.00 |
+| OG0000042 | LG+R4 | 10,829,318 | -80258.446481496 | 373.80 → 257.03 |
+| OG0000038 | LG+R4 | 36,838,657 | -119824.725445630 | 952.06 → 789.53 |
+| OG0000035 | LG+R4 | 13,988,397 | -14711.692317043 | 10,029.00 → 3,803.30 |
+
+At 600 tips the observed protein speedup was 2.21×. The sequence
+evaluation phase accounted for most of the reduction. CPU time rose
+54.8% and competing activity fell from 3.8 to 1.6 cores. One pair
+cannot isolate the effect of the code from that change in load.
+At 524 tips the candidate still spent 2,217 s in SPR midpoint scoring
+out of 3,864 s total. This motivated separate tests of worker reuse.

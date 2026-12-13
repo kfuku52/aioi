@@ -106,16 +106,16 @@ fell by 6.8 s but wall time fell by only 1.7% over two repeats.
 
 ### Ordinary stops checked on December 14
 
-Two of three paired trials of `7a34f08e` against `f449cb68` were
-complete, both candidate first. Each stopped after two small
+All three paired trials of `7a34f08e` against `f449cb68` finished,
+each with the candidate first. Each stopped after two small
 unrestricted SPR rounds below 21,600 s, 10¹² evaluations and 100,000
-rounds per arm. The 600-tip control was still running. No failures
-or timeouts had been recorded in these trials.
+rounds per arm. No trials failed or reached a time limit.
 
 | Job | Tips | Model | Wall s | Saved | Branch s | CPU s | Peak MiB | Other busy cores | RF to start |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 135579324.2 | 502 | LG+R4 | 1,207.58 → 1,117.58 | 7.5% | 285.54 → 193.97 | 2,944.5 → 3,006.7 | 798.6 → 797.6 | 2.5 → 2.6 | 544 |
 | 135579324.4 | 524 | LG+R4 | 6,181.59 → 5,919.01 | 4.2% | 1,579.79 → 1,092.15 | 16,484.0 → 17,789.6 | 1,164.8 → 1,164.8 | 2.2 → 1.9 | 920 |
+| 135579324.6 | 600 | LG+R4 | 13,907.32 → 13,437.50 | 3.4% | 152.25 → 138.33 | 16,748.1 → 16,446.1 | 1,045.8 → 1,045.2 | 4.2 → 3.6 | 972 |
 
 OG0000042 used 10,829,318 evaluations with joint objective
 −80258.4464814963. OG0000038 used 36,838,657 with −119824.72544563004.
@@ -124,6 +124,13 @@ ordered trace with RF zero. Branch optimization time fell by 32.1%
 and 30.9% respectively. CPU time increased by 2.1% and 7.9%.
 Competing activity was slightly higher for the 502-tip candidate
 and lower for the 524-tip candidate. Each had one ordinary-stop pair.
+
+OG0000035 finished with 13,988,397 evaluations, joint objective
+−14711.692317043338 and identical labelled tree, scores, fitted
+diagnostics and trace. Its paired RF was zero. The candidate used
+3.4% less elapsed time and 1.8% less CPU time under lighter load.
+The separate [SPR follow-up](subtree-spr-20261214.md) uses this
+candidate as its control in a new allocation.
 
 ### Regression test
 

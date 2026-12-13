@@ -1,3 +1,19 @@
+## December 14 — Ordinary stops with parallel SPR rechecks
+
+Four of six eight-core DTLX comparisons of `089867ec` against
+`7a34f08e` finished. At 502 tips the observed reductions were
+6.1% on DNA and 10.9% on protein. Protein took 6.4% less time at
+524 tips and 54.8% less at 600 tips. The 600-tip candidate had
+substantially lighter competing load and used 54.8% more CPU time.
+All four pairs matched on scores, labelled trees, fitted diagnostics
+and ordered search traces. Two DNA pairs remain in progress.
+
+The separate 600-tip protein branch trial also finished with RF zero
+and a 3.4% reduction in elapsed time. These are new measurements of
+the binaries already covered by the [five-method comparison](five_method_comparison.md).
+See the [SPR timings](validation/subtree-spr-20261214.md) and
+[branch timings](validation/subtree-protein-20261213.md).
+
 ## December 14 — Parallel SPR likelihood checks on cached subtrees
 
 Eligible Linux x86-64 builds now split exact SPR sequence checks
