@@ -1,3 +1,42 @@
+## December 13 — Cached protein branch verification
+
+Both installed Release candidates ran through
+`benchmarks/generax/fair_compare.py --aioi` with the actual candidate
+path. The independent verifier checked all inventories and 1,120 RF
+distances per host. Both comparisons matched all 560 scientific
+records and all 336 aioi fitted states, diagnostics and ordered
+traces against the respective previous implementation.
+
+The common suite has 112 JC inputs in 20 equally weighted families.
+Each method had one worker and a 60 s wall limit. Aioi had a 500,000
+evaluation limit and GeneRax used native stopping. Time consumed and
+evaluation counts differ. Each host had zero failures, missing rows,
+partial searches or timeouts. Wall and peak process RSS are family
+means. See the [eight-core protein trials](validation/subtree-protein-20261213.md)
+for performance of the new path.
+
+| Host | Method | Version | Success / planned | Reused | Normalized RF | Quartet error | Wall s | Peak MiB | η MAE |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Linux x86-64 | GeneRax DL | 2.1.3 | 112/112 | 112 | 0.1300 | 0.0628 | 0.2219 | 13.92 | — |
+| Linux x86-64 | GeneRax DTL | 2.1.3 | 112/112 | 112 | 0.0939 | 0.0441 | 0.2285 | 13.96 | — |
+| Linux x86-64 | aioi DL | 0.1.57-dev | 112/112 | 0 | 0.1336 | 0.0667 | 0.4709 | 10.10 | — |
+| Linux x86-64 | aioi DTL | 0.1.57-dev | 112/112 | 0 | 0.1046 | 0.0510 | 0.4491 | 10.17 | — |
+| Linux x86-64 | aioi DTLX | 0.1.57-dev | 112/112 | 0 | 0.0866 | 0.0426 | 1.2127 | 11.35 | 0.1716 |
+| Mac | GeneRax DL | 2.1.3 | 112/112 | 0 | 0.1300 | 0.0628 | 0.1730 | 11.23 | — |
+| Mac | GeneRax DTL | 2.1.3 | 112/112 | 0 | 0.0981 | 0.0466 | 0.1791 | 11.28 | — |
+| Mac | aioi DL | 0.1.57-dev | 112/112 | 0 | 0.1336 | 0.0667 | 0.2544 | 7.18 | — |
+| Mac | aioi DTL | 0.1.57-dev | 112/112 | 0 | 0.1046 | 0.0510 | 0.2330 | 7.37 | — |
+| Mac | aioi DTLX | 0.1.57-dev | 112/112 | 0 | 0.0866 | 0.0426 | 0.5768 | 9.11 | 0.1716 |
+
+* Shirokane job 135579325 on node-e1ac5 measured the candidate on
+  December 13, 2026, 20:45:31–20:49:49 JST. The 224 GeneRax
+  results were reused from verified exact execution keys and
+  inventories in the same allocation at 20:39:54–20:45:11 JST.
+* Apple M2 Max measured all 560 rows afresh on December 13, 2026,
+  20:33:17–20:36:15 JST with timing epoch
+  `shiro-20261213-2032-subtree-protein`. GeneRax builds and CPUs
+  differ across hosts. Compare results within each host.
+
 ## December 13 — Eight site workers on Linux x86-64
 
 The installed Release candidate with medium model-fit and branch

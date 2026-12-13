@@ -1,3 +1,22 @@
+## December 13 — Cached protein branch verification
+
+Eligible Linux x86-64 GCC 13 Release builds now use eight site
+workers to verify protein branch changes on 500–999 tips with cached
+subtree scales. The actual build reduced mean elapsed time by
+19.8% at 502 tips and 9.2% at 524 tips on LG+R4 at 120,000
+evaluations, with increased CPU time. Fitted states, scores, trees
+and ordered traces were identical. These are partial searches.
+Three ordinary-stop comparisons remain pending. The earlier
+`f449cb68` integration reached an ordinary stop on 493-tip LG+R4
+in 3,284 s versus 4,313 s with lighter competing activity.
+
+Shirokane build 135579321 passed 78/78 native CTests in 73.90 s.
+The Apple M2 Max Release build passed 111/111 reference-enabled
+CTests in 26.40 s. The 500-tip test checks repeated thread-count
+changes against a serial search. Both installed binaries passed
+the [five-method comparison](five_method_comparison.md).
+[Paired measurements, controls and limits](validation/subtree-protein-20261213.md)
+
 ## December 13 — Medium FreeRate site workers on Linux x86-64
 
 The ordered GCC 13 Release path now uses eight workers for eligible

@@ -2711,9 +2711,13 @@ struct SequenceLikelihood::Impl {
 #if AIOI_X86_BEAGLE_SPR_RECHECKS || AIOI_ARM_NATIVE_BRANCH_SLICES || (AIOI_APPLE_ARM64_CLANG21_RELEASE && defined(AIOI_ORDERED_APPLE_TRANSITION) && !defined(__FAST_MATH__))
         // Single-model evaluations traverse the whole tree. Short branch
         // checks need more tip-pattern work to amortize eight site ranges.
+        // With cached subtree scales only protein branch checks use these
+        // workers. Model trials on that backend have their own workspaces.
+        const bool subtree_protein=AIOI_X86_BEAGLE_SPR_RECHECKS && beagle_subtree_scales &&
+            substitution.states==20 && partitioned_backend;
         const bool medium_cpu=share_requested && synchronous &&
             (synchronous_scalar_dna || partitioned_backend) && patterns.taxa.size()>=250 &&
-            patterns.taxa.size()<500 && patterns.weights.size()>=256;
+            (patterns.taxa.size()<500 || subtree_protein) && patterns.weights.size()>=256;
         constexpr std::size_t minimum_states=2'000'000;
         use_partitioned_medium_branches=medium_cpu && patterns.taxa.size()>=400 &&
             patterns.weights.size()>(minimum_states-1)/(patterns.taxa.size()*substitution.states);

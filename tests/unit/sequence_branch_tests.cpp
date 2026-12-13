@@ -126,7 +126,8 @@ void check_medium_branch_sweep(unsigned tips,aioi::Datatype datatype) {
 void check_parallel_branch_sweep(std::size_t tips) {
     auto tree=aioi::parse_newick(shape(0,tips,false)+";",false);
     for(auto id:aioi::postorder(tree)) if(id!=tree.root) tree.nodes[id].length=.07;
-    const bool medium=tips<500;
+    const bool medium=tips<1000;
+    const bool subtree=medium && tips>=500;
 #if defined(__linux__) && defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__) && \
     __GNUC__==13 && AIOI_NATIVE_AVX20_ENABLED && defined(NDEBUG) && defined(__OPTIMIZE__) && !defined(__FAST_MATH__)
     constexpr bool x86_site_workers=true;
@@ -135,9 +136,10 @@ void check_parallel_branch_sweep(std::size_t tips) {
 #endif
     for(const auto datatype:{aioi::Datatype::dna,aioi::Datatype::aa}) {
         const bool dna=datatype==aioi::Datatype::dna;
+        if(subtree && dna) continue;
         const unsigned alphabet=dna?4:20;
         aioi::Alignment alignment;
-        // Both medium fixtures exceed two million tip-pattern-state entries
+        // The medium fixtures exceed two million tip-pattern-state entries
         // and leave a remainder when patterns are split across eight lanes.
         const auto sites=dna?(medium?1281u:513u):(medium?321u:193u);
         alignment.sites=alignment.columns=sites;
@@ -183,7 +185,8 @@ void check_parallel_branch_sweep(std::size_t tips) {
         } else {
             check(4);
 #if defined(__x86_64__) && (defined(__GNUC__) || defined(__clang__))
-            expect(parallel.branch_rescore_workers_used()==(medium?4:3),"Wrong worker count for protein branch profiles");
+            const unsigned expected=subtree?1u:(medium?4u:3u);
+            expect(parallel.branch_rescore_workers_used()==expected,"Wrong worker count for protein branch profiles");
 #endif
             if(medium) {
                 check(8);
@@ -208,6 +211,7 @@ int main() {try {
     check_medium_branch_sweep(499,aioi::Datatype::aa);
     check_medium_branch_sweep(500,aioi::Datatype::dna);
     check_parallel_branch_sweep(401);
+    check_parallel_branch_sweep(500);
     check_parallel_branch_sweep(1000);
     aioi::TimingSession session(true);aioi::TimingScope all(aioi::TimingPhase::run);
     std::mt19937_64 rng(2026101612);
