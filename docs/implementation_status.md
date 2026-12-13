@@ -1,3 +1,21 @@
+## December 14 — Parallel SPR likelihood checks on cached subtrees
+
+Eligible Linux x86-64 builds now split exact SPR sequence checks
+across eight site ranges at 500–999 tips. At 600 tips and 120,000
+evaluations, mean elapsed time fell by 21.0% on GTR+R4 and 43.5%
+on LG+R4. Both orders favored the candidate with more CPU time and
+lower mean competing load. At 502 and 524 tips short-run differences
+were smaller. All 36 runs in nine completed comparisons agreed within
+each case on score, fitted state, labelled tree and ordered trace.
+These were partial searches. Six ordinary-stop pairs are pending.
+
+Shirokane build 135623162 passed 78/78 native CTests in 54.42 s.
+The Apple M2 Max Release build passed 111/111 reference-enabled
+CTests in 25.70 s. Both installed binaries passed the
+[five-method comparison](five_method_comparison.md). The Linux
+regression also checks that the worker count changes as requested.
+[Probe results, timing pairs and limitations](validation/subtree-spr-20261214.md)
+
 ## December 14 — Follow-up on branch verification at ordinary stops
 
 On eight physical cores, `7a34f08e` completed LG+R4 DTLX in 1,118 s

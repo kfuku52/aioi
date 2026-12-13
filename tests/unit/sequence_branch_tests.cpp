@@ -136,7 +136,6 @@ void check_parallel_branch_sweep(std::size_t tips) {
 #endif
     for(const auto datatype:{aioi::Datatype::dna,aioi::Datatype::aa}) {
         const bool dna=datatype==aioi::Datatype::dna;
-        if(subtree && dna) continue;
         const unsigned alphabet=dna?4:20;
         aioi::Alignment alignment;
         // The medium fixtures exceed two million tip-pattern-state entries
@@ -159,6 +158,26 @@ void check_parallel_branch_sweep(std::size_t tips) {
         const auto model=aioi::make_substitution(aioi::parse_model(dna?"GTR+R4":"LG+R4",datatype),
                                                  datatype,parameters);
         aioi::SequenceLikelihood serial(alignment,model,true,true), parallel(alignment,model,true,true);
+        if(subtree) {
+            // Rechecks can skip many placements rejected by the batch scorer.
+            // Keep both caches alive across gaps and changes in worker count.
+            aioi::SprCandidates moves(tree,4);
+            for(unsigned workers:{8u,4u,8u}) {
+                parallel.set_model_fit_workers(workers);
+                aioi::TimingSession timing(true);
+                for(unsigned i=0;i<20;++i) {
+                    expect(moves.next(),"Missing cached SPR candidate");
+                    if(i>2 && i<16) continue;
+                    const auto view=moves.view();
+                    expect(bits({serial.evaluate(view)},{parallel.evaluate(view)}),
+                           "Site workers changed a cached SPR likelihood");
+                }
+                if(x86_site_workers)
+                    expect((timing.json().find("\"threads\":8,")!=std::string::npos)==(workers==8),
+                           "Wrong concurrency for cached SPR checks");
+            }
+            if(dna) continue;
+        }
         aioi::SearchModel serial_search{serial}, parallel_search{parallel};
         aioi::SearchOptions options;
         options.max_evaluations=2200;

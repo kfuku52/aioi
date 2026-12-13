@@ -2711,15 +2711,15 @@ struct SequenceLikelihood::Impl {
 #if AIOI_X86_BEAGLE_SPR_RECHECKS || AIOI_ARM_NATIVE_BRANCH_SLICES || (AIOI_APPLE_ARM64_CLANG21_RELEASE && defined(AIOI_ORDERED_APPLE_TRANSITION) && !defined(__FAST_MATH__))
         // Single-model evaluations traverse the whole tree. Short branch
         // checks need more tip-pattern work to amortize eight site ranges.
-        // With cached subtree scales only protein branch checks use these
-        // workers. Model trials on that backend have their own workspaces.
-        const bool subtree_protein=AIOI_X86_BEAGLE_SPR_RECHECKS && beagle_subtree_scales &&
-            substitution.states==20 && partitioned_backend;
+        // With cached subtree scales both alphabets can split SPR checks.
+        // Only protein also splits branch checks on that backend.
         const bool medium_cpu=share_requested && synchronous &&
             (synchronous_scalar_dna || partitioned_backend) && patterns.taxa.size()>=250 &&
-            (patterns.taxa.size()<500 || subtree_protein) && patterns.weights.size()>=256;
+            (patterns.taxa.size()<500 || (AIOI_X86_BEAGLE_SPR_RECHECKS && beagle_subtree_scales)) &&
+            patterns.weights.size()>=256;
         constexpr std::size_t minimum_states=2'000'000;
         use_partitioned_medium_branches=medium_cpu && patterns.taxa.size()>=400 &&
+            (!beagle_subtree_scales || substitution.states==20) &&
             patterns.weights.size()>(minimum_states-1)/(patterns.taxa.size()*substitution.states);
 #if AIOI_ARM_NATIVE_BRANCH_SLICES || AIOI_X86_BEAGLE_SPR_RECHECKS
         use_partitioned_medium_pruning=medium_cpu;
@@ -5920,7 +5920,9 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
         const bool partitioned_branch=medium && impl_->use_partitioned_medium_branches &&
             branch_frontier && !view && !impl_->block_patterns &&
             operations.size()>=5 && s.free_rate && s.rates.size()==4 && (s.states==4 || s.states==20);
-        const bool partitioned=(partitioned_fit || partitioned_branch ||
+        const bool partitioned_spr=medium && subtree_scales && view && !view->spr_edits_.empty() &&
+            operations.size()>=5 && s.free_rate && s.rates.size()==4;
+        const bool partitioned=(partitioned_fit || partitioned_branch || partitioned_spr ||
             (partitioned_candidate && impl_->use_partitioned_candidate_pruning)) &&
             impl_->fit_threads_requested>=BeagleCandidatePruning::width && !detail::CpuBudget::cpu_limited();
         if(partitioned) {

@@ -1,3 +1,41 @@
+## December 14 — Rechecking SPR candidates by site
+
+Both installed Release builds were passed to
+`benchmarks/generax/fair_compare.py --aioi` on the standing
+112 JC inputs in 20 equally weighted families. Each host matched
+its own previous build on 560 scientific rows and all 336 aioi
+fitted states, diagnostics and ordered search traces. The independent
+verifier checked 560 inventories and 1,120 RF distances per host.
+
+One worker and a 60 s wall ceiling applied to each method. Aioi
+allowed up to 500,000 evaluations. GeneRax used native stopping.
+Time consumed and evaluation counts differ. There were zero failures,
+missing rows, partial searches or timeouts. Wall time and process peak
+RSS are family means. The [eight-core comparisons](validation/subtree-spr-20261214.md)
+exercise the parallel path.
+
+| Host | Method | Version | Success / planned | Reused | Normalized RF | Quartet error | Wall s | Peak MiB | η MAE |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Linux x86-64 | GeneRax DL | 2.1.3 | 112/112 | 112 | 0.1300 | 0.0628 | 0.2053 | 12.06 | — |
+| Linux x86-64 | GeneRax DTL | 2.1.3 | 112/112 | 112 | 0.0939 | 0.0441 | 0.2195 | 12.08 | — |
+| Linux x86-64 | aioi DL | 0.1.57-dev | 112/112 | 0 | 0.1336 | 0.0667 | 0.4278 | 7.80 | — |
+| Linux x86-64 | aioi DTL | 0.1.57-dev | 112/112 | 0 | 0.1046 | 0.0510 | 0.3944 | 9.26 | — |
+| Linux x86-64 | aioi DTLX | 0.1.57-dev | 112/112 | 0 | 0.0866 | 0.0426 | 1.0113 | 10.13 | 0.1716 |
+| Mac | GeneRax DL | 2.1.3 | 112/112 | 0 | 0.1300 | 0.0628 | 0.1742 | 11.24 | — |
+| Mac | GeneRax DTL | 2.1.3 | 112/112 | 0 | 0.0981 | 0.0466 | 0.1816 | 11.28 | — |
+| Mac | aioi DL | 0.1.57-dev | 112/112 | 0 | 0.1336 | 0.0667 | 0.2593 | 7.17 | — |
+| Mac | aioi DTL | 0.1.57-dev | 112/112 | 0 | 0.1046 | 0.0510 | 0.2391 | 7.44 | — |
+| Mac | aioi DTLX | 0.1.57-dev | 112/112 | 0 | 0.0866 | 0.0426 | 0.5919 | 9.30 | 0.1716 |
+
+* Shirokane job 135623178 on node-aaa52 measured the Linux candidate
+  on December 14, 2026, 02:47:31–02:51:14 JST. All 224 GeneRax
+  results came from verified exact execution keys and inventories
+  in the same allocation at 02:42:34–02:47:10 JST.
+* Apple M2 Max measured all 560 rows afresh on December 14, 2026,
+  02:36:06–02:39:05 JST under epoch
+  `shiro-20261214-0236-subtree-spr`. Hardware and GeneRax builds
+  differ between the two hosts.
+
 ## December 13 — Cached protein branch verification
 
 Both installed Release candidates ran through
