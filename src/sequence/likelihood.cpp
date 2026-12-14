@@ -181,7 +181,7 @@ void native_inside_class_rows(double* out,double* scales,const double* a,const d
                         const double* c,const double* cs,const double* am,const double* cm,
                         std::size_t sites,std::size_t cats,std::size_t cat,bool identity,const std::size_t* representatives,
                         bool a_tip,bool c_tip,const detail::FixedModelPatternClasses::ChildClasses* children,
-                        std::size_t first=0) {
+                        std::size_t first=0,bool defer_scaling=false) {
     std::array<double,N*N> at{},ct{};
     if(!identity) {at=transpose_native<N>(am);ct=transpose_native<N>(cm);}
     for(std::size_t site=first;site<sites;++site) {
@@ -232,6 +232,11 @@ void native_inside_class_rows(double* out,double* scales,const double* a,const d
                 }
             }
             for(std::size_t i=0;i<N;++i) {out[offset+i]=x[i]*y[i];maximum=std::max(maximum,out[offset+i]);}
+        }
+        // Two unscaled children can cost at most 128 exponent bits.
+        // Workspace::prepare_scaling bounds the remaining range at 800.
+        if constexpr(indexed && N==4) {
+            if(defer_scaling && maximum>=0x1p-64) continue;
         }
         if(maximum>0) {
             for(std::size_t i=0;i<N;++i) out[offset+i]/=maximum;
@@ -3138,6 +3143,7 @@ struct SequenceLikelihood::FixedModelFit::PatternBand {
     using Layout = detail::FixedModelPatternClasses;
     const std::shared_ptr<const Layout> layout;
     const Layout& classes;
+    bool defer_scaling = false;
     struct PruningBuffers {
         std::vector<Buffer> slots;
         std::vector<double> projected_classes;
@@ -3436,7 +3442,7 @@ struct SequenceLikelihood::FixedModelFit::PatternBand {
                         native_inside_class_rows<States, false, true>(
                             dst.partials.data(), dst.scales.data(), left_projected, a.scales.data(),
                             right_projected, b.scales.data(), left_matrix.data(), right_matrix.data(),
-                            parent_rows, Categories, cat, true, nullptr, true, true, entry.children.data());
+                            parent_rows, Categories, cat, true, nullptr, true, true, entry.children.data(), 0, defer_scaling);
                         continue;
                     }
                 }
@@ -3445,7 +3451,7 @@ struct SequenceLikelihood::FixedModelFit::PatternBand {
                     dst.partials.data(), dst.scales.data(), a.partials.data(), a.scales.data(),
                     b.partials.data(), b.scales.data(), left_matrix.data(), right_matrix.data(),
                     entry.children.size(), Categories, cat, rate == 0, nullptr,
-                    tree.nodes[left].leaf(), tree.nodes[right].leaf(), entry.children.data());
+                    tree.nodes[left].leaf(), tree.nodes[right].leaf(), entry.children.data(), 0, defer_scaling);
             }
         }
     }
@@ -3813,8 +3819,12 @@ struct SequenceLikelihood::FixedModelFit::Workspace {
     }
 
     template<std::size_t States>
-    double score(const Tree& tree, Impl& kernel) {
+    double score(const Tree& tree, Impl& kernel, bool defer_gtr_scaling = false) {
         prepare_scaling(tree,kernel.substitution);
+        if constexpr (States == 4) {
+            first->defer_scaling = defer_gtr_scaling && !has_log_categories;
+            if (second) second->defer_scaling = first->defer_scaling;
+        }
         {
             TimingScope timing(TimingPhase::native_prepare);
             timing_count(TimingCounter::sequence_checked_rows, first->classes.order.size());
@@ -4372,9 +4382,9 @@ struct SequenceLikelihood::FixedModelFit::BeagleBands {
 };
 
 SequenceLikelihood::FixedModelFit::FixedModelFit(SequenceLikelihood& owner, const Tree& tree, const Model& model,
-                                               bool allow_category_trials)
+                                               bool allow_category_trials, bool initial_fit)
     : owner_(owner), tree_(tree), model_(model), allow_category_trials_(allow_category_trials),
-      use_classes_(false), beagle_matrix_fit_(false),
+      use_classes_(false), defer_gtr_scaling_(initial_fit && model.base == "GTR"), beagle_matrix_fit_(false),
       four_category_dtlx_model_fit_(std::exchange(owner.impl_->four_category_dtlx_model_fit, false)) {
     const auto& kernel = *owner.impl_;
     const bool eligible_backend=kernel.shared_root||(kernel.adaptive_model_fit_classes&&kernel.beagle_subtree_scales);
@@ -4568,7 +4578,7 @@ std::size_t SequenceLikelihood::FixedModelFit::trial_width(unsigned requested) {
                 state.model_fit_workers=kernel.model_fit_workers;
                 state.model_fit_supports_eight=kernel.model_fit_supports_eight;
                 state.fit_threads_requested=kernel.fit_threads_requested;
-                replica.fit=std::make_unique<FixedModelFit>(*replica.sequence,tree_,model_,allow_category_trials_);
+                replica.fit=std::make_unique<FixedModelFit>(*replica.sequence,tree_,model_,allow_category_trials_,defer_gtr_scaling_);
                 replica.fit->try_beagle_bands_=false;
                 replica.fit->use_classes_=use_classes_;
                 replica.fit->four_category_dtlx_model_fit_=four_category_dtlx_model_fit_;
@@ -4653,6 +4663,11 @@ void SequenceLikelihood::FixedModelFit::install(Substitution model) {
     }
 }
 
+bool SequenceLikelihood::FixedModelFit::begin_scalar_refinement() {
+    // Only compact GTR trials need the normalized incumbent and weight fit.
+    return std::exchange(defer_gtr_scaling_, false) && workspace_;
+}
+
 double SequenceLikelihood::FixedModelFit::evaluate(bool batched) {
     while (try_beagle_bands_) {
         try {
@@ -4727,7 +4742,7 @@ double SequenceLikelihood::FixedModelFit::evaluate(bool batched) {
     }
     kernel.model_fit_classes_used=true;
     auto score = [&] {
-        return kernel.substitution.states == 4 ? workspace_->score<4>(tree_, kernel)
+        return kernel.substitution.states == 4 ? workspace_->score<4>(tree_, kernel, defer_gtr_scaling_)
                                                : workspace_->score<20>(tree_, kernel);
     };
     try {

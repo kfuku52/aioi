@@ -363,7 +363,7 @@ bool ParameterEstimator::fit_sequence(const Tree& tree,JointScore& score,std::si
 #if defined(__linux__)
     CompactFitAffinity affinity(screen_r4_starts && std::getenv("AIOI_FIT_COMPACT"));
 #endif
-    SequenceLikelihood::FixedModelFit fixed(model_.sequence, tree, report_.model, !detail::CpuBudget::cpu_limited());
+    SequenceLikelihood::FixedModelFit fixed(model_.sequence, tree, report_.model, !detail::CpuBudget::cpu_limited(), screen_r4_starts);
     auto consume=[&]() {if(evaluations>=budget || detail::CpuBudget::expired()) return false;++evaluations;++trials_;progress_poll();return true;};
     // Sequence likelihood is independent of reconciliation parameters. Updating
     // Q/ASRV invalidates every transition matrix before the next pruning pass.
@@ -491,6 +491,14 @@ bool ParameterEstimator::fit_sequence(const Tree& tree,JointScore& score,std::si
         substitution_=best_parameters;score=best_score;install(substitution_);
         if(!best.complete) return false;
     }
+    // Compare scalar GTR trials with an incumbent scored under the
+    // same per-node normalization. Charge this evaluation to the fit.
+    const bool refine_weights=fixed.begin_scalar_refinement();
+    if(refine_weights) {
+        if(!consume()) return false;
+        score.sequence=fixed.evaluate();
+        score.update_objective();
+    }
     TimingScope scalar_timing(TimingPhase::fit_scalar);
     for(unsigned pass=0;pass<1;++pass) {
         const double before=score.objective;
@@ -508,6 +516,35 @@ bool ParameterEstimator::fit_sequence(const Tree& tree,JointScore& score,std::si
             if(!best.complete) return false;
         }
         if(!(score.objective>before+1e-5)) break;
+    }
+    if(refine_weights) {
+        // All four rates share a normalization factor. Coordinate steps
+        // can stall even when a joint change of the weights improves it.
+        const auto original=substitution_;
+        auto best_parameters=original;
+        auto best_score=score;
+        std::vector<double> x,low,high;
+        for(std::size_t i=0;i+1<original.free_rate_weights.size();++i) {
+            x.push_back(std::log(original.free_rate_weights[i]));
+            low.push_back(-free_rate_weight_log_bound);
+            high.push_back(free_rate_weight_log_bound);
+        }
+        auto trial=[&](const auto& values,double& f) {
+            if(!consume()) return false;
+            auto candidate=original;
+            for(std::size_t i=0;i<values.size();++i) candidate.free_rate_weights[i]=std::exp(values[i]);
+            install(candidate);
+            auto tested=score;
+            tested.sequence=fixed.evaluate();
+            tested.update_objective();
+            f=tested.objective;
+            if(f>best_score.objective) {best_parameters=candidate;best_score=tested;}
+            return true;
+        };
+        const auto best=maximize_quasi_newton(x,score.objective,low,high,trial,16);
+        if(best_score.objective>score.objective+1e-8) ++updates_;
+        substitution_=best_parameters;score=best_score;install(substitution_);
+        if(!best.complete) return false;
     }
     return true;
 }

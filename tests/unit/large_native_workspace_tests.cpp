@@ -178,6 +178,43 @@ void fixed_r4_parameter_trials() {
         }
     }
 }
+// Within a single fit, sparse patterns can reach the root without
+// rescaling while dense patterns require many normalizations. Check the
+// mixed root reduction against a fresh, independently scaled traversal.
+void mixed_gtr_fit_scales() {
+    constexpr unsigned tips=128;
+    const auto tree=aioi::parse_newick(subtree(0,tips)+";",false);
+    aioi::ValidationReport report;
+    report.reconciliation="none";
+    auto& al=report.alignment;
+    al.datatype=aioi::Datatype::dna;
+    report.model=aioi::parse_model("GTR+R4",al.datatype);
+    al.columns=al.sites=96;
+    std::mt19937 gen(351);
+    for(unsigned tip=0;tip<tips;++tip) {
+        auto& row=al.masks["t"+std::to_string(tip)];
+        for(unsigned site=0;site<al.sites;++site) {
+            const unsigned observed=site%3==0?2:site%3==1?16:tips;
+            row.push_back((tip+site)%tips<observed ? std::uint64_t{1}<<(gen()%4) : 15u);
+        }
+    }
+    aioi::SubstitutionParameters p;
+    p.free_rate_rates={.01,.2,1.,3.};
+    p.free_rate_weights={.1,.2,.3,.4};
+    aioi::SequenceLikelihood seq(al,aioi::make_substitution(report.model,al.datatype,p),true,true);
+    seq.set_model_fit_workers(4);
+    seq.enable_model_fit_pattern_classes();
+    aioi::SearchModel search{seq};
+    aioi::DtlParameters dtl;
+    std::unique_ptr<aioi::ReconciliationBackend> recon;
+    aioi::ParameterEstimator estimator(report,{},"uniform",true,false,p,dtl,recon,search);
+    auto score=aioi::score_tree(tree,seq,nullptr,0);
+    std::size_t used=0;
+    if(!estimator.fit_sequence(tree,score,used,4096,true))
+        throw std::runtime_error("Incomplete mixed FreeRate model fit");
+    aioi::SequenceLikelihood fresh(al,aioi::make_substitution(report.model,al.datatype,p),false);
+    near(score.sequence,fresh.evaluate(tree));
+}
 // An uneven division of four categories exercises the two-category worker.
 // Zero and repeated rates, ambiguity and zero-length edges must preserve the serial fit.
 void parallel_fixed_r4_trials(unsigned tips,unsigned sites,bool adaptive_classes) {
@@ -345,6 +382,7 @@ void large_dna_topology_pattern_pairs() {
 }
 int main() {try {
     tiny_fixed_r4_probabilities();
+    mixed_gtr_fit_scales();
     large_root_scale_accuracy();
     large_dna_topology_pattern_pairs();
     fixed_r4_parameter_trials();

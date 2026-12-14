@@ -21,7 +21,8 @@ void print_array(const std::vector<double>& values) {
 
 int main(int argc, char** argv) {
     try {
-        if (argc < 5 || argc > 6) throw std::invalid_argument("Expected alignment.fa gene.nwk dna|aa positive_evaluation_limit [workers]");
+        if (argc < 5 || argc > 7 || (argc == 7 && std::string_view(argv[6]) != "classes"))
+            throw std::invalid_argument("Expected alignment.fa gene.nwk dna|aa positive_evaluation_limit [workers [classes]]");
         const std::string datatype = argv[3];
         if (datatype != "dna" && datatype != "aa") throw std::invalid_argument("Choose dna or aa");
         const std::string_view limit = argv[4];
@@ -44,7 +45,7 @@ int main(int argc, char** argv) {
         aioi::SubstitutionParameters parameters;
         auto substitution = aioi::make_substitution(report.model, report.alignment.datatype, parameters);
         aioi::SequenceLikelihood engine(report.alignment, substitution, true, true);
-        if (argc == 6) {
+        if (argc >= 6) {
             unsigned workers = 0;
             const std::string_view input = argv[5];
             const auto converted = std::from_chars(input.data(), input.data() + input.size(), workers);
@@ -52,6 +53,7 @@ int main(int argc, char** argv) {
                 throw std::invalid_argument("Expected a positive worker count");
             engine.set_model_fit_workers(workers);
         }
+        if (argc == 7) engine.enable_model_fit_pattern_classes();
         aioi::SearchModel search{engine};
         aioi::DtlParameters rates;
         std::unique_ptr<aioi::ReconciliationBackend> no_reconciliation;
@@ -81,6 +83,7 @@ int main(int argc, char** argv) {
                   << "\",\"evaluation_limit\":" << budget << ",\"evaluations\":" << evaluations
                   << ",\"complete\":" << (complete ? "true" : "false") << ",\"cpu_seconds\":" << cpu
                   << ",\"model_fit_workers_used\":" << engine.model_fit_workers_used()
+                  << ",\"model_fit_pattern_classes_used\":" << (engine.model_fit_pattern_classes_used() ? "true" : "false")
                   << ",\"wall_seconds\":" << wall << ",\"start_score\":" << start
                   << ",\"score\":" << score.sequence << ",\"independent_score\":" << independent
                   << ",\"frequencies\":";

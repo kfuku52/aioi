@@ -186,7 +186,13 @@ cmake --build build --config Release --target aioi_r4_model_fit_probe
 build/aioi_r4_model_fit_probe /tmp/kew4-4471/dna/alignment.fa /tmp/kew4-4471/dna/gene.nwk dna 12 4
 ```
 
-The optional final argument requests model-fitting workers (default 1). On qualified arm64 builds with at least 8,192 tips the compact GTR+R4 and LG+R4 fitter can distribute its four categories across up to four workers. The JSON reports the number used, wall time inside the optimizer and aggregate CPU time.
+The optional worker count defaults to one. Append `classes` after the worker
+count to allow compact pattern classes on eligible inputs, including smaller
+trees. For example, use `aa 4096 8 classes` for a longer LG+R4 fit.
+The JSON reports the number of workers used, whether the fit actually used
+pattern classes (`model_fit_pattern_classes_used`), wall time inside the
+optimizer and aggregate CPU time. Check this field when comparing kernels.
+The inference command selects its own path for each workload.
 
 Use the same alignment, tree
 and evaluation cap for each binary. A cap of 12 exercises the start and early

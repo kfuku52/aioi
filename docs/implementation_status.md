@@ -1,3 +1,27 @@
+## December 14 — Faster initial compact GTR+R4 fits
+
+The first compact GTR+R4 fit can defer row normalization while exploring
+coefficients. It restores the original scaling for coordinate refinement
+and then optimizes three FreeRate weight ratios together within the
+existing budget. Later fits and LG+R4 retain the previous policy.
+
+In the [10,000-tip study](validation/r4-fit-scaling-20261214.md),
+the Kew 4471 fixed-tree probe averaged 68.44 → 44.75 s across two
+runs per build on eight Shirokane cores. Replayed log L improved by
+21.572 and peak RSS stayed at 3,916 MiB. One Simulation B DTL round
+took 150.54 → 143.89 s. The two estimated topologies had RF zero
+and truth RF 112. Replayed joint log L differed by +0.000291.
+Evaluation counts and branch updates differed. Ordinary stopping
+and DTLX performance remain unmeasured for this change.
+
+Release CTest passed 78/78 native tests on Shirokane (54.35 s) and
+111/111 including reference tests on Apple M2 Max (50.73 s). The
+[standing five-method comparison](five_method_comparison.md)
+verified 560/560 results per host, including 336 matching fitted
+states, diagnostics and ordered aioi traces. The
+[fixed-tree probe](../benchmarks/cpu_budget_r4/README.md#fast-fixed-tree-model-fit)
+now accepts an optional `classes` flag and reports actual class use.
+
 ## December 14 — Eight workers for large radius-four SPR scans
 
 A request for eight workers can now use eight independent cuts per

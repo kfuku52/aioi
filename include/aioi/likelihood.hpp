@@ -110,9 +110,10 @@ private:
     // Scoped to a sequence parameter fit with constant topology and lengths.
     class FixedModelFit {
     public:
-        FixedModelFit(SequenceLikelihood&, const Tree&, const Model&, bool allow_category_trials);
+        FixedModelFit(SequenceLikelihood&, const Tree&, const Model&, bool allow_category_trials, bool initial_fit);
         ~FixedModelFit();
         double evaluate(bool batched=false);
+        bool begin_scalar_refinement();
         void install(Substitution);
         unsigned default_trial_width(bool initial_fit) const;
         std::size_t trial_width(unsigned requested);
@@ -131,6 +132,7 @@ private:
         const Model& model_;
         const bool allow_category_trials_;
         bool use_classes_;
+        bool defer_gtr_scaling_;
         bool beagle_matrix_fit_;
         bool four_category_dtlx_model_fit_;
         bool try_beagle_bands_ = false;
