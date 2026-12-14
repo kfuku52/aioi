@@ -38,7 +38,7 @@ Usage:
              [--rate-optimizer legacy|analytic] [--traceback-mode off|viterbi_derivation]
              [--max-evaluations N] [--max-rounds N] [--max-cpu-seconds SECONDS] [--max-wall-seconds SECONDS]
              (explicit evaluation cap up to 1000000000000 on 64-bit builds)
-             [--branch-optimization on|off] [--topology-moves nni|spr] [--nni-batching on|off]
+             [--branch-optimization on|off] [--topology-moves nni|spr] [--nni-batching on|off|positive-start]
              [--nni-prefit on|off]
              (NNI batching defaults on for FreeRate ML SPR with branch optimization,
               ordinary root scoring and no local MSC selection)
@@ -183,8 +183,10 @@ aioi::ValidationOptions arguments(int argc, char** argv,aioi::AnalysisOptions* a
             else if(name=="--root-search") analysis->root_search=value;
             else if(name=="--topology-moves") analysis->search.topology_moves=value;
             else if(name=="--nni-batching") {
-                if(value!="on"&&value!="off") aioi::invalid("--nni-batching must be on or off");
-                analysis->search.nni_batching=value=="on";
+                if(value!="on"&&value!="off"&&value!="positive-start")
+                    aioi::invalid("--nni-batching must be on, off or positive-start");
+                analysis->batch_nni_positive_start_only=value=="positive-start";
+                analysis->search.nni_batching=value!="off";
             }
             else if(name=="--spr-staging") {
                 if(value!="on"&&value!="off"&&value!="radius4-then-full"&&value!="radius4-adaptive")

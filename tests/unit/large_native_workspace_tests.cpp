@@ -387,6 +387,7 @@ int main() {try {
     large_dna_topology_pattern_pairs();
     fixed_r4_parameter_trials();
     parallel_fixed_r4_trials(8192,16,false);
+    parallel_fixed_r4_trials(253,67,true);
     parallel_fixed_r4_trials(502,67,true);
     parallel_fixed_r4_trials(1024,67,true);
     deep_edge_profiles();

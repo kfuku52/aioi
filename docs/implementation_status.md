@@ -1,3 +1,27 @@
+## December 14 — Medium GTR+R4 model fitting and optional NNI batching on restart
+
+Adaptive GTR+R4 can reuse fixed-tree pattern classes at 250–499 tips.
+The new `--nni-batching positive-start` mode keeps single NNI proposals
+in the primary DLX or DTLX search and tries groups in the optional
+positive-η restart. It leaves the default and explicit on/off settings
+intact. Neither change removes an unrestricted scan or alters the
+stopping thresholds.
+
+In the [DNA study](validation/dna-search-20261214.md), the same-settings
+253-copy comparison on eight physical Shirokane cores took 269.11 s
+before and 254.13 s after compact fitting, with identical splits and
+an absolute joint difference below 0.000002. On Mac, combining compact
+fitting with grouped SPR and restart-only NNI reduced the mean of two
+runs from 222.09 to 93.48 s, with RF to truth 18 → 14 and joint
+log likelihood +4.125. Search settings differed. Two short empirical
+pairs per OG retained the same unrooted topologies but did not reach
+ordinary stopping.
+
+All 111 Mac Release CTests passed, as did 78 native Linux tests on the
+compact-fit build. The installed Mac candidate passed the
+[five-method audit](five_method_comparison.md) on all 560 records.
+The JC panel does not establish GTR+R4 speed or search accuracy.
+
 ## December 14 — Faster initial compact GTR+R4 fits
 
 The first compact GTR+R4 fit can defer row normalization while exploring

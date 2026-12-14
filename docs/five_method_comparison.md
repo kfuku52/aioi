@@ -1,3 +1,31 @@
+## December 14 — DNA model trials and independent positive-η starts
+
+The installed Release candidate was compared to `26e6209a` with
+`benchmarks/generax/fair_compare.py --aioi` on the standing JC panel.
+All 560 records matched the reference on scientific fields, including
+336 matching aioi fitted states, diagnostics and ordered search traces.
+The independent audit checked all output inventories and 1,120 RF
+distances. JC does not exercise the GTR+R4 optimizations. See the
+[DNA experiments](validation/dna-search-20261214.md) for that comparison.
+
+Each method received the same 112 inputs from 20 families, one worker
+and a 60 s wall ceiling per input. GeneRax used its native stopping
+rule and aioi allowed up to 500,000 evaluations. Consumed work differed.
+All 560 results were fresh, with zero missing, failed, partial or timed
+out. The Apple M2 Max allowed concurrent work. Family means below give
+each family equal weight. Timings are for regression tracking only.
+
+| Method | Version | Completed | Normalized RF | Quartet error | Wall s | Process peak MiB | η MAE |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.0628 | 0.1816 | 11.25 | — |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.0466 | 0.1887 | 11.30 | — |
+| aioi DL | 0.1.57-dev | 112/112 | 0.1336 | 0.0667 | 0.2625 | 7.24 | — |
+| aioi DTL | 0.1.57-dev | 112/112 | 0.1046 | 0.0510 | 0.2439 | 7.40 | — |
+| aioi DTLX | 0.1.57-dev | 112/112 | 0.0866 | 0.0426 | 0.5996 | 9.34 | 0.1716 |
+
+The run used epoch `dna-20261214-2238-combined` from 22:40:00 to
+22:43:05 JST on December 14, 2026.
+
 ## December 14 — Initial compact GTR+R4 model fits
 
 Both installed Release builds ran the standing JC suite through

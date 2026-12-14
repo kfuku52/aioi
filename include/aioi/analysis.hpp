@@ -41,6 +41,7 @@ struct AnalysisOptions {
     unsigned threads=1;
     std::optional<double> max_wall_seconds;
     bool screen_sequence_seed=false;
+    bool batch_nni_positive_start_only=false;
 };
 int run_analysis(const AnalysisOptions&,bool infer);
 }

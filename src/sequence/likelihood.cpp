@@ -4387,7 +4387,12 @@ SequenceLikelihood::FixedModelFit::FixedModelFit(SequenceLikelihood& owner, cons
       use_classes_(false), defer_gtr_scaling_(initial_fit && model.base == "GTR"), beagle_matrix_fit_(false),
       four_category_dtlx_model_fit_(std::exchange(owner.impl_->four_category_dtlx_model_fit, false)) {
     const auto& kernel = *owner.impl_;
-    const bool eligible_backend=kernel.shared_root||(kernel.adaptive_model_fit_classes&&kernel.beagle_subtree_scales);
+    // Model trials use a fixed tree. The compact workspace can also group
+    // identical DNA subpatterns when branch verification uses flat scales.
+    const bool flat_dna=kernel.incremental && kernel.share_requested &&
+        kernel.taxa.size()>=250 && kernel.taxa.size()<500 && model.base=="GTR";
+    const bool eligible_backend=kernel.shared_root ||
+        (kernel.adaptive_model_fit_classes && (kernel.beagle_subtree_scales || flat_dna));
     beagle_matrix_fit_=!kernel.shared_root && !kernel.block_patterns && !MemoryBudget::current() &&
         model.base=="LG" && model.asrv=="free-rate" && model.categories==4 && !model.invariant &&
         kernel.substitution.states==20 && kernel.substitution.rates.size()==4 && kernel.substitution.free_rate &&
@@ -4718,8 +4723,7 @@ double SequenceLikelihood::FixedModelFit::evaluate(bool batched) {
     auto& kernel = *owner_.impl_;
     Impl::FailureGuard recovery{kernel};
     if (!workspace_) {
-        const bool parallel = kernel.beagle_subtree_scales ||
-            (kernel.adaptive_model_fit_classes && kernel.shared_root && kernel.taxa.size() >= 1000) ||
+        const bool parallel = kernel.adaptive_model_fit_classes ||
             (short_pattern_classes_supported && kernel.taxa.size() >= 8192);
         const unsigned requested = parallel && !tree_.nodes[tree_.root].leaf() ? kernel.model_fit_workers : 1;
         const bool split_patterns = kernel.taxa.size() >= 8192 && kernel.patterns.masks.size() >= 128;
