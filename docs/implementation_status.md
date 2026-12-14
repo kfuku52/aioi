@@ -1,3 +1,30 @@
+## December 14 — Work-based DNA SPR below 250 tips
+
+Adaptive four-category DNA searches can now share sequence partials
+below 250 copies. The existing thresholds require 2,048 available
+placements and evaluations, or 8,192 for the parallel unrestricted
+positive-η DTLX scan. Protein thresholds and explicit memory plans
+are unchanged. SPR and NNI grouping defaults are unchanged.
+
+On the [247-copy GTR+R4 DTLX holdout](validation/dna-search-20261214.md#work-based-dna-spr),
+the installed Mac Release build took 331.80 s versus 814.13 s for
+the control with eight requested threads. CPU usage fell from 844.90
+to 605.66 s. Peak RSS increased from 537.5 to 976.4 MiB. All
+2,728,575 evaluations, ordered traces, fitted trees, scores and RF
+to truth (38) agreed at ordinary stopping. The two pruned families
+had matching endpoint scores and trees under a round cap, with
+different evaluation counts. Timings are single runs under variable load.
+
+All 111 Mac Release tests, 78 Linux native tests and 560
+[five-method records](five_method_comparison.md) passed verification.
+The independent [431-tip empirical comparison](validation/dna-search-20261214.md#compact-fitting-at-ordinary-stopping-on-empirical-dna)
+also reached normal stopping. Compact fitting reduced total wall
+time from 674.97 to 591.13 s, with between-run RF zero and absolute
+joint difference below 3 × 10⁻⁸.
+The direct eight-core GeneRax comparison (135802960) still had
+both tasks queued. No inference about relative performance versus
+GeneRax follows from the Mac holdout.
+
 ## December 14 — Sharing sequence scores during unrestricted SPR rescoring
 
 At positive η, eligible adaptive DNA searches on 250–499 tips now

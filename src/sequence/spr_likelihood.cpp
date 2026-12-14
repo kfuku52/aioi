@@ -1211,7 +1211,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             workers.emplace_back(tree.nodes.size(),scratch_rows,maximum_depth,block);
         // A medium FreeRate scan can visit dozens of blocks per batch.
         // Keep the existing cut lanes and divide preparation by site.
-        const bool medium_team=count>1 && model.free_rate && patterns.taxa.size()>=250 &&
+        const bool medium_team=count>1 && model.free_rate && (States==4 || patterns.taxa.size()>=250) &&
             patterns.taxa.size()<1000 && patterns.masks.size()>block &&
             !MemoryBudget::current() && !CpuBudget::cpu_limited();
         std::optional<SiteBlockWorkers> wide_team;

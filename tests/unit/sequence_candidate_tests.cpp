@@ -181,8 +181,7 @@ void check_midpoint_scores(bool protein) {
         }
     }
 }
-void check_medium_workers(bool aa) {
-    constexpr std::size_t tips=500;
+void check_medium_workers(bool aa, std::size_t tips) {
     const auto tree=aioi::parse_newick(balanced(0,tips)+";",false);
     const auto type=aa?aioi::Datatype::aa:aioi::Datatype::dna;
     const auto model=aioi::make_substitution(aioi::parse_model(aa?"LG+R4":"GTR+R4",type),type);
@@ -214,7 +213,8 @@ void check_medium_workers(bool aa) {
             exact(*one,*many);
             close(*many,reference.evaluate(candidates.tree()));
         }
-        expect(parallel.workers_used()==(radius?4u:8u),"Unexpected medium-tree SPR worker limit");
+        const unsigned expected_workers=!radius && tips>=500 ? 8u : 4u;
+        expect(parallel.workers_used()==expected_workers,"Unexpected medium-tree SPR worker limit");
     }
 }
 
@@ -261,7 +261,10 @@ void check_large_local_spr(bool protein,unsigned workers) {
 int main() {try {
     check_fixed_root_workspace();
     check_midpoint_scores(false);check_midpoint_scores(true);
-    check_medium_workers(false);check_medium_workers(true);
+    check_medium_workers(false,127);
+    check_medium_workers(false,247);
+    check_medium_workers(false,500);
+    check_medium_workers(true,500);
     check_large_local_spr(false,8);
     check_large_local_spr(false,32);
     if(aioi::detail::SprSequenceLikelihood::supports_large_local(20)) {

@@ -1,3 +1,52 @@
+## December 14 — Work-based DNA SPR below 250 tips
+
+The installed Release binary ran the standing JC suite with
+`benchmarks/generax/fair_compare.py --aioi` on Apple M2 Max under
+epoch `dna-20261214-2238-workload`. All rows ran from scratch
+on December 14, 2026, between 23:02:47 and 23:06:18 JST. Each of
+20 families has equal weight in the means. Each input had a 60 s
+ceiling and one worker. GeneRax used its native stop and aioi
+allowed 500,000 evaluations. Consumed time and work differed.
+Concurrent host activity varied.
+
+| Method | Version | Completed | Normalized RF | Quartet error | Wall s | Process peak MiB | η MAE |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.0628 | 0.2246 | 11.27 | — |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.0466 | 0.2278 | 11.32 | — |
+| aioi DL | 0.1.57-dev | 112/112 | 0.1336 | 0.0667 | 0.2881 | 7.30 | — |
+| aioi DTL | 0.1.57-dev | 112/112 | 0.1046 | 0.0510 | 0.2672 | 7.47 | — |
+| aioi DTLX | 0.1.57-dev | 112/112 | 0.0866 | 0.0426 | 0.6554 | 9.50 | 0.1716 |
+
+No rows were missing, failed, partial or timed out. Independent
+verification covered all 560 inventories and 1,120 RF distances.
+All 560 scientific results and all 336 aioi fitted states,
+diagnostics and ordered traces matched `26e6209a`. The JC check
+does not exercise multi-worker GTR+R4. See the separate
+[DNA throughput and memory results](validation/dna-search-20261214.md#work-based-dna-spr).
+
+### Supplementary Linux checks on the earlier search variants
+
+Shirokane jobs 135798538 and 135799034 ran on node-2fdb1 on December 14,
+2026, with the same single-worker limits. These tests cover the
+restart-only prototype and the combined restart and model-fit code
+respectively, before the smaller-tree changes. In each job, all 560
+reference records were fresh from 22:55:08 to 23:01:19 JST. The
+candidate reused the 224 GeneRax records from its own control with
+verified execution keys and inventories. All 336 aioi records were
+fresh from 23:01:40 to 23:06:49 and 23:06:48 respectively. Each
+comparison matched all 560 scientific rows and 336 fitted states,
+diagnostics and ordered traces. Both had zero missing, failed,
+partial or timed-out records. The timings below are candidate family
+means with overlapping work on the same host.
+
+| Method | Version | Completed per job | Normalized RF | Quartet error | Wall s, restart / combined | Peak MiB, restart / combined |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.0628 | 0.4799 / 0.4878 | 13.94 / 13.92 |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0939 | 0.0441 | 0.4382 / 0.4308 | 13.98 / 13.95 |
+| aioi DL | 0.1.57-dev | 112/112 | 0.1336 | 0.0667 | 0.5000 / 0.4953 | 10.10 / 10.15 |
+| aioi DTL | 0.1.57-dev | 112/112 | 0.1046 | 0.0510 | 0.4747 / 0.4733 | 10.16 / 10.25 |
+| aioi DTLX | 0.1.57-dev | 112/112 | 0.0866 | 0.0426 | 1.2825 / 1.2819 | 11.37 / 11.47 |
+
 ## December 14 — Positive-η SPR rescoring
 
 The installed Release executable passed the common JC suite on all 112

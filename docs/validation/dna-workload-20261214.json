@@ -1,0 +1,946 @@
+{
+  "platform": "Apple M2 Max, AppleClang 21 Release, 8 threads, variable co-load",
+  "program": "aioi 0.1.57-dev",
+  "replay_control": "26e6209a",
+  "input_inventory": "dna-search-20261214.json",
+  "subset_inputs": {
+    "pruned-64": {
+      "alignment.fa": "30443c1375dd044ff948cb297874b8c1018f08db255f2ea700b3142beb3157b1",
+      "mapping.tsv": "e1926ef85842ff8018e5af4d6aaee8590c07bb3f6ccd3e16134b289b40fa8f35",
+      "species.nwk": "752fc1c69ebc6656b5ef5a04ab72f091de330f3449bfbb9e31ea08c6e9f39b4b",
+      "start.nwk": "211c85f87a47b99b306ba776686935258b54aad68275d9f5db9f6d67c2d34030",
+      "truth.nwk": "a7393e186198c14b51f9fcfe9a520ac3333a612d033c366d23822057768f53a8"
+    },
+    "pruned-127": {
+      "alignment.fa": "3a322a5c81100d71d30872f6bbb57ffdbd0ee32d315dc9ea1698e686bae1a12f",
+      "mapping.tsv": "150a1b8bfb702b1099ca627aa84714c487387f8f7ebc982b3ddbd33cc4827b37",
+      "species.nwk": "752fc1c69ebc6656b5ef5a04ab72f091de330f3449bfbb9e31ea08c6e9f39b4b",
+      "start.nwk": "c7b1723ea951477634a788abb873ec1cb88979718af4c0c307498333a6f7f3fb",
+      "truth.nwk": "e0cd06264a2239b6c449e05772c28a96738347f8cf3265137286b8795c44fd79"
+    }
+  },
+  "Mac": {
+    "dtl-250-dna": [
+      {
+        "case": "dtl-250-dna",
+        "arm": "dtl-250-dna-spr-rep",
+        "code": 0,
+        "elapsed": 141.309948167,
+        "maxrss_mib": 524.453125,
+        "eta": 0,
+        "objective": -118482.81311837163,
+        "seq": -117762.31191266066,
+        "rec": -720.5012057109724,
+        "sweeps": 61,
+        "eval": 3759497,
+        "stop": "two-small-unrestricted-spr-rounds",
+        "rf0": 0,
+        "rf_start": 60,
+        "rf_truth": 14,
+        "deltas": {
+          "log_sequence": 0.0,
+          "log_reconciliation": 0.0,
+          "objective_value": 0.0
+        },
+        "compact": true,
+        "model_workers": 4,
+        "phases": {
+          "branch_optimization": 23.9021,
+          "sequence_parameter_fit": 16.8102,
+          "root_eta_profile": 1.6842,
+          "spr_midpoint_scoring": 21.2554
+        },
+        "wall": 141.32,
+        "rss_mib": 524.453125,
+        "user_cpu": 375.31,
+        "system_cpu": 2.64,
+        "binary": "ccf5d5495e12fde4fbe3ddd2240780a54106099dde732c06e2c512da40727423",
+        "variant": "combined",
+        "nni": "off",
+        "spr": "on",
+        "round_limit": 100000,
+        "spr_scoring_workers": 6,
+        "tree": "e6a363b7c944daeb9a93db69d18250db11d931c0df60e9839a0b594a013d1af4",
+        "trace": "084ae74fac1f0bdaf44f091aae56864eb98706957fb9898782b6e4c1820cdd83",
+        "fitted_state_matches_first": true,
+        "eta0_end": [
+          {
+            "elapsed_seconds": 34.611503334,
+            "total_evaluations": 1313892,
+            "objective": -118484.94930403322,
+            "round": 24,
+            "stop_reason": "two-small-unrestricted-spr-rounds"
+          }
+        ]
+      },
+      {
+        "case": "dtl-250-dna",
+        "arm": "dtl-250-dna-combined-rep",
+        "code": 0,
+        "elapsed": 94.717664458,
+        "maxrss_mib": 450.890625,
+        "eta": 0,
+        "objective": -118482.81311837163,
+        "seq": -117762.31191266066,
+        "rec": -720.5012057109724,
+        "sweeps": 50,
+        "eval": 3174670,
+        "stop": "two-small-unrestricted-spr-rounds",
+        "rf0": 0,
+        "rf_start": 60,
+        "rf_truth": 14,
+        "deltas": {
+          "log_sequence": 0.0,
+          "log_reconciliation": 0.0,
+          "objective_value": 0.0
+        },
+        "compact": true,
+        "model_workers": 4,
+        "phases": {
+          "branch_optimization": 20.7889,
+          "sequence_parameter_fit": 16.212,
+          "root_eta_profile": 0.9252,
+          "spr_midpoint_scoring": 16.891
+        },
+        "wall": 94.73,
+        "rss_mib": 451.53125,
+        "user_cpu": 206.68,
+        "system_cpu": 1.97,
+        "binary": "ccf5d5495e12fde4fbe3ddd2240780a54106099dde732c06e2c512da40727423",
+        "variant": "combined",
+        "nni": "positive-start",
+        "spr": "on",
+        "round_limit": 100000,
+        "spr_scoring_workers": 6,
+        "tree": "e6a363b7c944daeb9a93db69d18250db11d931c0df60e9839a0b594a013d1af4",
+        "trace": "61278d0e7bf5a336a38163f5e67b1c870d6abd90433a63900e86ae31a9536e08",
+        "fitted_state_matches_first": true,
+        "eta0_end": [
+          {
+            "elapsed_seconds": 37.280067125,
+            "total_evaluations": 1313892,
+            "objective": -118484.94930403322,
+            "round": 24,
+            "stop_reason": "two-small-unrestricted-spr-rounds"
+          }
+        ]
+      },
+      {
+        "case": "dtl-250-dna",
+        "arm": "dtl-250-dna-product",
+        "code": 0,
+        "elapsed": 138.365273542,
+        "maxrss_mib": 437.53125,
+        "eta": 0,
+        "objective": -118482.81311837163,
+        "seq": -117762.31191266066,
+        "rec": -720.5012057109724,
+        "sweeps": 50,
+        "eval": 3174670,
+        "stop": "two-small-unrestricted-spr-rounds",
+        "rf0": 0,
+        "rf_start": 60,
+        "rf_truth": 14,
+        "deltas": {
+          "log_sequence": 0.0,
+          "log_reconciliation": 0.0,
+          "objective_value": 0.0
+        },
+        "compact": true,
+        "model_workers": 4,
+        "phases": {
+          "branch_optimization": 22.8454,
+          "sequence_parameter_fit": 37.1478,
+          "root_eta_profile": 1.0166,
+          "spr_midpoint_scoring": 26.5071
+        },
+        "wall": 138.39,
+        "rss_mib": 437.53125,
+        "user_cpu": 261.86,
+        "system_cpu": 4.28,
+        "binary": "e4553d214920455265af9e79f635e9a18bff96c47c5eb2028c21b3e3832241f3",
+        "variant": "workload",
+        "nni": "positive-start",
+        "spr": "on",
+        "round_limit": 100000,
+        "spr_scoring_workers": 6,
+        "tree": "e6a363b7c944daeb9a93db69d18250db11d931c0df60e9839a0b594a013d1af4",
+        "trace": "61278d0e7bf5a336a38163f5e67b1c870d6abd90433a63900e86ae31a9536e08",
+        "fitted_state_matches_first": true,
+        "eta0_end": [
+          {
+            "elapsed_seconds": 55.277813125,
+            "total_evaluations": 1313892,
+            "objective": -118484.94930403322,
+            "round": 24,
+            "stop_reason": "two-small-unrestricted-spr-rounds"
+          }
+        ]
+      }
+    ],
+    "dtl-ils-250-dna": [
+      {
+        "case": "dtl-ils-250-dna",
+        "arm": "dtl-ils-250-dna-ils-spr",
+        "code": 0,
+        "elapsed": 814.1169665,
+        "maxrss_mib": 536.78125,
+        "eta": 0.03558845894951432,
+        "objective": -80068.16874029362,
+        "seq": -79404.64159932203,
+        "rec": -663.5271409715963,
+        "sweeps": 46,
+        "eval": 2728575,
+        "stop": "two-small-unrestricted-spr-rounds",
+        "rf0": 0,
+        "rf_start": 64,
+        "rf_truth": 38,
+        "deltas": {
+          "log_sequence": -1.4551915228366852e-11,
+          "log_reconciliation": 0.0,
+          "objective_value": -1.4551915228366852e-11
+        },
+        "compact": false,
+        "model_workers": 4,
+        "phases": {
+          "branch_optimization": 37.6874,
+          "sequence_parameter_fit": 49.6163,
+          "root_eta_profile": 127.4,
+          "spr_midpoint_scoring": 0
+        },
+        "wall": 814.13,
+        "rss_mib": 537.453125,
+        "user_cpu": 843.32,
+        "system_cpu": 1.58,
+        "binary": "ccf5d5495e12fde4fbe3ddd2240780a54106099dde732c06e2c512da40727423",
+        "variant": "combined",
+        "nni": "off",
+        "spr": "on",
+        "round_limit": 100000,
+        "spr_scoring_workers": 1,
+        "tree": "550b932202ece5cb17871cc1f0dfa785efd3943d593e0a5d1fb49dcc9a48926c",
+        "trace": "4571f35319d8504e549b74d9f99acf4c7fd5625209905bf95fb7181f1374171e",
+        "fitted_state_matches_first": true,
+        "eta0_end": [
+          {
+            "elapsed_seconds": 356.268694209,
+            "total_evaluations": 1950362,
+            "objective": -80080.7775396053,
+            "round": 35,
+            "stop_reason": "two-small-unrestricted-spr-rounds"
+          }
+        ]
+      },
+      {
+        "case": "dtl-ils-250-dna",
+        "arm": "dtl-ils-250-dna-small-spr",
+        "code": 0,
+        "elapsed": 316.145471083,
+        "maxrss_mib": 1115.171875,
+        "eta": 0.03558845894951432,
+        "objective": -80068.16874029362,
+        "seq": -79404.64159932203,
+        "rec": -663.5271409715963,
+        "sweeps": 46,
+        "eval": 2728575,
+        "stop": "two-small-unrestricted-spr-rounds",
+        "rf0": 0,
+        "rf_start": 64,
+        "rf_truth": 38,
+        "deltas": {
+          "log_sequence": -1.4551915228366852e-11,
+          "log_reconciliation": 0.0,
+          "objective_value": -1.4551915228366852e-11
+        },
+        "compact": false,
+        "model_workers": 4,
+        "phases": {
+          "branch_optimization": 37.2748,
+          "sequence_parameter_fit": 54.505,
+          "root_eta_profile": 125.179,
+          "spr_midpoint_scoring": 20.6569
+        },
+        "wall": 316.18,
+        "rss_mib": 1115.171875,
+        "user_cpu": 587.02,
+        "system_cpu": 2.86,
+        "binary": "1e46268618cef1abc4fc3d944e52dab9ed9f9f18211b1b09a9196e963aa1c573",
+        "variant": "small",
+        "nni": "off",
+        "spr": "on",
+        "round_limit": 100000,
+        "spr_scoring_workers": 7,
+        "tree": "550b932202ece5cb17871cc1f0dfa785efd3943d593e0a5d1fb49dcc9a48926c",
+        "trace": "4571f35319d8504e549b74d9f99acf4c7fd5625209905bf95fb7181f1374171e",
+        "fitted_state_matches_first": true,
+        "eta0_end": [
+          {
+            "elapsed_seconds": 101.216951416,
+            "total_evaluations": 1950362,
+            "objective": -80080.7775396053,
+            "round": 35,
+            "stop_reason": "two-small-unrestricted-spr-rounds"
+          }
+        ]
+      },
+      {
+        "case": "dtl-ils-250-dna",
+        "arm": "dtl-ils-250-dna-product",
+        "code": 0,
+        "elapsed": 331.727159292,
+        "maxrss_mib": 976.03125,
+        "eta": 0.03558845894951432,
+        "objective": -80068.16874029362,
+        "seq": -79404.64159932203,
+        "rec": -663.5271409715963,
+        "sweeps": 46,
+        "eval": 2728575,
+        "stop": "two-small-unrestricted-spr-rounds",
+        "rf0": 0,
+        "rf_start": 64,
+        "rf_truth": 38,
+        "deltas": {
+          "log_sequence": -1.4551915228366852e-11,
+          "log_reconciliation": 0.0,
+          "objective_value": -1.4551915228366852e-11
+        },
+        "compact": false,
+        "model_workers": 4,
+        "phases": {
+          "branch_optimization": 39.1403,
+          "sequence_parameter_fit": 61.1618,
+          "root_eta_profile": 127.9625,
+          "spr_midpoint_scoring": 23.3354
+        },
+        "wall": 331.8,
+        "rss_mib": 976.359375,
+        "user_cpu": 602.08,
+        "system_cpu": 3.58,
+        "binary": "e4553d214920455265af9e79f635e9a18bff96c47c5eb2028c21b3e3832241f3",
+        "variant": "workload",
+        "nni": "off",
+        "spr": "on",
+        "round_limit": 100000,
+        "spr_scoring_workers": 7,
+        "tree": "550b932202ece5cb17871cc1f0dfa785efd3943d593e0a5d1fb49dcc9a48926c",
+        "trace": "4571f35319d8504e549b74d9f99acf4c7fd5625209905bf95fb7181f1374171e",
+        "fitted_state_matches_first": true,
+        "eta0_end": [
+          {
+            "elapsed_seconds": 117.307786875,
+            "total_evaluations": 1950362,
+            "objective": -80080.7775396053,
+            "round": 35,
+            "stop_reason": "two-small-unrestricted-spr-rounds"
+          }
+        ]
+      }
+    ],
+    "pruned-64": [
+      {
+        "case": "pruned-64",
+        "arm": "pruned-64-replay",
+        "code": 6,
+        "elapsed": 32.773493209,
+        "maxrss_mib": 118.453125,
+        "eta": 0.09545601961945659,
+        "objective": -31809.351703820754,
+        "seq": -31528.719699527213,
+        "rec": -280.63200429353975,
+        "sweeps": 14,
+        "eval": 164253,
+        "stop": "max-rounds",
+        "rf0": 0,
+        "rf_start": 26,
+        "rf_truth": 14,
+        "deltas": {
+          "log_sequence": 0.0,
+          "log_reconciliation": 0.0,
+          "objective_value": 0.0
+        },
+        "compact": false,
+        "model_workers": 1,
+        "phases": {
+          "branch_optimization": 3.0677,
+          "sequence_parameter_fit": 8.1682,
+          "root_eta_profile": 6.8221,
+          "spr_midpoint_scoring": 0
+        },
+        "wall": 32.78,
+        "rss_mib": 118.921875,
+        "user_cpu": 32.52,
+        "system_cpu": 0.06,
+        "binary": "e0395783c20be5dc7e661a436d736efb361a9c06695d72ad36edc229199bab73",
+        "variant": "replay",
+        "nni": "off",
+        "spr": "on",
+        "round_limit": 7,
+        "spr_scoring_workers": 1,
+        "tree": "fe11b245e78c3fa34a0c9b5fdeea75b41d121bc00bf022d87e5df16873ea8238",
+        "trace": "94027442f156caa92815e18a5723c792369e7be33493b16d5a369e5c6fe0ceab",
+        "fitted_state_matches_first": true,
+        "eta0_end": [
+          {
+            "elapsed_seconds": 9.164266625,
+            "total_evaluations": 71057,
+            "objective": -31821.446965265877,
+            "round": 7,
+            "stop_reason": "max-rounds"
+          }
+        ]
+      },
+      {
+        "case": "pruned-64",
+        "arm": "pruned-64-workload",
+        "code": 6,
+        "elapsed": 28.099746208,
+        "maxrss_mib": 191.796875,
+        "eta": 0.09545601961945659,
+        "objective": -31809.351703820754,
+        "seq": -31528.719699527213,
+        "rec": -280.63200429353975,
+        "sweeps": 14,
+        "eval": 164128,
+        "stop": "max-rounds",
+        "rf0": 0,
+        "rf_start": 26,
+        "rf_truth": 14,
+        "deltas": {
+          "log_sequence": 0.0,
+          "log_reconciliation": 0.0,
+          "objective_value": 0.0
+        },
+        "compact": false,
+        "model_workers": 1,
+        "phases": {
+          "branch_optimization": 3.2719,
+          "sequence_parameter_fit": 8.3356,
+          "root_eta_profile": 7.3768,
+          "spr_midpoint_scoring": 0.4156
+        },
+        "wall": 28.5,
+        "rss_mib": 192.203125,
+        "user_cpu": 31.12,
+        "system_cpu": 0.15,
+        "binary": "e4553d214920455265af9e79f635e9a18bff96c47c5eb2028c21b3e3832241f3",
+        "variant": "workload",
+        "nni": "off",
+        "spr": "on",
+        "round_limit": 7,
+        "spr_scoring_workers": 6,
+        "tree": "fe11b245e78c3fa34a0c9b5fdeea75b41d121bc00bf022d87e5df16873ea8238",
+        "trace": "0928e80bf91cd0afee7063e1c20f60f755cd1a8288c1a47e566e217a8232115e",
+        "fitted_state_matches_first": true,
+        "eta0_end": [
+          {
+            "elapsed_seconds": 7.559254917,
+            "total_evaluations": 71057,
+            "objective": -31821.446965265877,
+            "round": 7,
+            "stop_reason": "max-rounds"
+          }
+        ]
+      }
+    ],
+    "pruned-127": [
+      {
+        "case": "pruned-127",
+        "arm": "pruned-127-replay",
+        "code": 6,
+        "elapsed": 88.912351833,
+        "maxrss_mib": 170.8125,
+        "eta": 0.06137184553323529,
+        "objective": -53337.62163912054,
+        "seq": -52890.37736413621,
+        "rec": -447.2442749843253,
+        "sweeps": 14,
+        "eval": 331449,
+        "stop": "max-rounds",
+        "rf0": 0,
+        "rf_start": 40,
+        "rf_truth": 22,
+        "deltas": {
+          "log_sequence": -7.275957614183426e-12,
+          "log_reconciliation": 0.0,
+          "objective_value": -7.275957614183426e-12
+        },
+        "compact": false,
+        "model_workers": 1,
+        "phases": {
+          "branch_optimization": 5.1902,
+          "sequence_parameter_fit": 14.073,
+          "root_eta_profile": 11.2824,
+          "spr_midpoint_scoring": 0
+        },
+        "wall": 88.93,
+        "rss_mib": 171.375,
+        "user_cpu": 85.24,
+        "system_cpu": 0.1,
+        "binary": "e0395783c20be5dc7e661a436d736efb361a9c06695d72ad36edc229199bab73",
+        "variant": "replay",
+        "nni": "off",
+        "spr": "on",
+        "round_limit": 7,
+        "spr_scoring_workers": 1,
+        "tree": "370257838c0f034f6d3a4ea5e5feb8b11fc742f4a45a67d6bb92754947daede2",
+        "trace": "09e8afd08beaaed26d5c77335c96ae96b8814663bb3f78264c82b9b360cf8d65",
+        "fitted_state_matches_first": true,
+        "eta0_end": [
+          {
+            "elapsed_seconds": 27.413113459,
+            "total_evaluations": 152741,
+            "objective": -53365.961608317266,
+            "round": 7,
+            "stop_reason": "max-rounds"
+          }
+        ]
+      },
+      {
+        "case": "pruned-127",
+        "arm": "pruned-127-workload",
+        "code": 6,
+        "elapsed": 41.301306917,
+        "maxrss_mib": 352.6875,
+        "eta": 0.06137184553323529,
+        "objective": -53337.62163912054,
+        "seq": -52890.37736413621,
+        "rec": -447.2442749843253,
+        "sweeps": 14,
+        "eval": 331752,
+        "stop": "max-rounds",
+        "rf0": 0,
+        "rf_start": 40,
+        "rf_truth": 22,
+        "deltas": {
+          "log_sequence": -7.275957614183426e-12,
+          "log_reconciliation": 0.0,
+          "objective_value": -7.275957614183426e-12
+        },
+        "compact": false,
+        "model_workers": 1,
+        "phases": {
+          "branch_optimization": 4.8775,
+          "sequence_parameter_fit": 13.4588,
+          "root_eta_profile": 10.4294,
+          "spr_midpoint_scoring": 1.5764
+        },
+        "wall": 41.31,
+        "rss_mib": 352.6875,
+        "user_cpu": 66.09,
+        "system_cpu": 0.21,
+        "binary": "e4553d214920455265af9e79f635e9a18bff96c47c5eb2028c21b3e3832241f3",
+        "variant": "workload",
+        "nni": "off",
+        "spr": "on",
+        "round_limit": 7,
+        "spr_scoring_workers": 6,
+        "tree": "370257838c0f034f6d3a4ea5e5feb8b11fc742f4a45a67d6bb92754947daede2",
+        "trace": "bd4c7a5a7b5c4c4e6bda7bf67fb40be6092687a6b70efeb24e46cbbe1edb7bd5",
+        "fitted_state_matches_first": true,
+        "eta0_end": [
+          {
+            "elapsed_seconds": 11.32478775,
+            "total_evaluations": 152741,
+            "objective": -53365.961608317266,
+            "round": 7,
+            "stop_reason": "max-rounds"
+          }
+        ]
+      }
+    ]
+  },
+  "Shirokane": {
+    "135796515.11": [
+      {
+        "case": "OG0000068",
+        "arm": "skip-spr-nni",
+        "code": 0,
+        "elapsed": 892.79191042,
+        "maxrss_mib": 1070.6640625,
+        "eta": 0.08530022531576398,
+        "objective": -75576.51550974701,
+        "seq": -74076.47847348433,
+        "rec": -1500.0370362626804,
+        "sweeps": 46,
+        "eval": 6229471,
+        "stop": "free-rate-small-continuous-gain",
+        "rf0": 0,
+        "rf_start": 352,
+        "rf_truth": null,
+        "deltas": {
+          "log_sequence": 2.9103830456733704e-11,
+          "log_reconciliation": 0.0,
+          "objective_value": 2.9103830456733704e-11
+        },
+        "compact": false,
+        "model_workers": 8,
+        "phases": {
+          "branch_optimization": 75.3251,
+          "sequence_parameter_fit": 81.6402,
+          "root_eta_profile": 168.1706,
+          "spr_midpoint_scoring": 80.8709
+        },
+        "wall": 892.84,
+        "rss_kib": 1096360,
+        "other": 3.946048564129761,
+        "binary": "3bd95338173c10274a2978ada1366844cc77f82f489d6fe7d4ec8a07163d8159",
+        "tree": "32bc211202e2b5299d7b9d3bb94b89e681216e7472a5b208b7511ba2969920f0",
+        "trace": "1f22c3dcd89b45c529dc473c4fd2f8bf1b08e87b4a1204a868d93bc24bfc05b4"
+      },
+      {
+        "case": "OG0000068",
+        "arm": "skip-spr",
+        "code": 0,
+        "elapsed": 395.535626346,
+        "maxrss_mib": 1038.640625,
+        "eta": 0.12826635117727092,
+        "objective": -75570.14673856826,
+        "seq": -74073.23427055482,
+        "rec": -1496.9124680134394,
+        "sweeps": 50,
+        "eval": 5965590,
+        "stop": "two-small-unrestricted-spr-rounds",
+        "rf0": 106,
+        "rf_start": 344,
+        "rf_truth": null,
+        "deltas": {
+          "log_sequence": 2.9103830456733704e-11,
+          "log_reconciliation": 0.0,
+          "objective_value": 2.9103830456733704e-11
+        },
+        "compact": false,
+        "model_workers": 8,
+        "phases": {
+          "branch_optimization": 66.2872,
+          "sequence_parameter_fit": 87.208,
+          "root_eta_profile": 150.4588,
+          "spr_midpoint_scoring": 97.7451
+        },
+        "wall": 395.6,
+        "rss_kib": 1063568,
+        "other": 2.900581395351097,
+        "binary": "3bd95338173c10274a2978ada1366844cc77f82f489d6fe7d4ec8a07163d8159",
+        "tree": "0b5e08e86e11ff2d3f5f84f60e71250528d003303d121b88967d7fa1cae8d28d",
+        "trace": "a5344c4084fde67d9976a98ad24ca70c891fb861c12b7a05d746cc13b253c198"
+      },
+      {
+        "case": "OG0000068",
+        "arm": "skip",
+        "code": 0,
+        "elapsed": 789.114432853,
+        "maxrss_mib": 1040.01953125,
+        "eta": 0.13364318139202241,
+        "objective": -75567.91111397628,
+        "seq": -74067.36061304036,
+        "rec": -1500.5505009359215,
+        "sweeps": 144,
+        "eval": 11380933,
+        "stop": "two-small-unrestricted-spr-rounds",
+        "rf0": 70,
+        "rf_start": 346,
+        "rf_truth": null,
+        "deltas": {
+          "log_sequence": -2.9103830456733704e-11,
+          "log_reconciliation": -2.2737367544323206e-13,
+          "objective_value": -2.9103830456733704e-11
+        },
+        "compact": false,
+        "model_workers": 8,
+        "phases": {
+          "branch_optimization": 183.5701,
+          "sequence_parameter_fit": 228.9298,
+          "root_eta_profile": 152.2743,
+          "spr_midpoint_scoring": 145.0898
+        },
+        "wall": 789.16,
+        "rss_kib": 1064980,
+        "other": 2.8834583607909527,
+        "binary": "3bd95338173c10274a2978ada1366844cc77f82f489d6fe7d4ec8a07163d8159",
+        "tree": "3b84a181b4e3dedb60596116aa12c8b4e63d81078c1bb82d670dd01a85d6dce9",
+        "trace": "19eb318784666eba343a930cf22df77f9d84505bfaae2240d4f13a37b2b87060"
+      }
+    ],
+    "135796515.9": [
+      {
+        "case": "OG0000057",
+        "arm": "skip-spr-nni",
+        "code": 0,
+        "elapsed": 887.348615041,
+        "maxrss_mib": 1054.8671875,
+        "eta": 0.24112538975987893,
+        "objective": -97652.3894900878,
+        "seq": -96214.86127402357,
+        "rec": -1437.5282160642205,
+        "sweeps": 45,
+        "eval": 6541606,
+        "stop": "free-rate-small-continuous-gain",
+        "rf0": 0,
+        "rf_start": 264,
+        "rf_truth": null,
+        "deltas": {
+          "log_sequence": -1.0186340659856796e-10,
+          "log_reconciliation": 0.0,
+          "objective_value": -1.0186340659856796e-10
+        },
+        "compact": false,
+        "model_workers": 8,
+        "phases": {
+          "branch_optimization": 63.367,
+          "sequence_parameter_fit": 71.2112,
+          "root_eta_profile": 47.6532,
+          "spr_midpoint_scoring": 76.3769
+        },
+        "wall": 887.4,
+        "rss_kib": 1080184,
+        "other": 3.6013973405439024,
+        "binary": "3bd95338173c10274a2978ada1366844cc77f82f489d6fe7d4ec8a07163d8159",
+        "tree": "01edf4b2b14baed82e5a0d6875bede5ab0a07dbd80929f2291b91032e7d2426f",
+        "trace": "b653ef00ee9d7dbadc545463a598f702f7cf9ba08b8a945af92cfac44b62b1fe"
+      },
+      {
+        "case": "OG0000057",
+        "arm": "skip-spr",
+        "code": 0,
+        "elapsed": 973.716988549,
+        "maxrss_mib": 1050.69921875,
+        "eta": 0.3377510512267385,
+        "objective": -97633.30633340178,
+        "seq": -96205.31585148064,
+        "rec": -1427.9904819211336,
+        "sweeps": 55,
+        "eval": 7959649,
+        "stop": "free-rate-small-continuous-gain",
+        "rf0": 82,
+        "rf_start": 274,
+        "rf_truth": null,
+        "deltas": {
+          "log_sequence": 0.0,
+          "log_reconciliation": 4.547473508864641e-13,
+          "objective_value": 0.0
+        },
+        "compact": false,
+        "model_workers": 8,
+        "phases": {
+          "branch_optimization": 76.6153,
+          "sequence_parameter_fit": 75.5312,
+          "root_eta_profile": 75.7045,
+          "spr_midpoint_scoring": 103.3129
+        },
+        "wall": 973.77,
+        "rss_kib": 1075916,
+        "other": 3.2180494367259174,
+        "binary": "3bd95338173c10274a2978ada1366844cc77f82f489d6fe7d4ec8a07163d8159",
+        "tree": "5a181cf6a878cfb220bf6aa06eca46e94a51c74c6c71ccb2a8289eda53d39f8e",
+        "trace": "41b191db5b23ad19740a93a4731d53017211470943d81e541a6b0ebe21e64826"
+      },
+      {
+        "case": "OG0000057",
+        "arm": "skip",
+        "code": 0,
+        "elapsed": 585.864169534,
+        "maxrss_mib": 1016.51171875,
+        "eta": 0.19938427835742026,
+        "objective": -97660.64881596997,
+        "seq": -96225.85368318006,
+        "rec": -1434.795132789901,
+        "sweeps": 109,
+        "eval": 9347718,
+        "stop": "two-small-unrestricted-spr-rounds",
+        "rf0": 50,
+        "rf_start": 242,
+        "rf_truth": null,
+        "deltas": {
+          "log_sequence": -4.94765117764473e-10,
+          "log_reconciliation": 0.0,
+          "objective_value": -4.94765117764473e-10
+        },
+        "compact": false,
+        "model_workers": 8,
+        "phases": {
+          "branch_optimization": 133.3091,
+          "sequence_parameter_fit": 154.6644,
+          "root_eta_profile": 32.2199,
+          "spr_midpoint_scoring": 106.0798
+        },
+        "wall": 585.92,
+        "rss_kib": 1040908,
+        "other": 2.7165824685946154,
+        "binary": "3bd95338173c10274a2978ada1366844cc77f82f489d6fe7d4ec8a07163d8159",
+        "tree": "dcd0875cc79a5bd072c4336dffb15fb1abef10a6580117e657568a39cd3dd1fc",
+        "trace": "cdc38f798fbb35596be3995222553c83220e16766be10803ba534f2f32265ae5"
+      }
+    ],
+    "135797511.9": [
+      {
+        "case": "OG0000057",
+        "arm": "base",
+        "code": 0,
+        "elapsed": 674.899268745,
+        "maxrss_mib": 1020.734375,
+        "eta": 0.19938427835742026,
+        "objective": -97660.64881596997,
+        "seq": -96225.85368318006,
+        "rec": -1434.795132789901,
+        "sweeps": 109,
+        "eval": 9347718,
+        "stop": "two-small-unrestricted-spr-rounds",
+        "rf0": 0,
+        "rf_start": 242,
+        "rf_truth": null,
+        "deltas": {
+          "log_sequence": -4.94765117764473e-10,
+          "log_reconciliation": 0.0,
+          "objective_value": -4.94765117764473e-10
+        },
+        "compact": false,
+        "model_workers": 8,
+        "phases": {
+          "branch_optimization": 148.17,
+          "sequence_parameter_fit": 183.6866,
+          "root_eta_profile": 32.7293,
+          "spr_midpoint_scoring": 154.6133
+        },
+        "wall": 674.97,
+        "rss_kib": 1045232,
+        "other": 1.6966087381664718,
+        "binary": "3bd95338173c10274a2978ada1366844cc77f82f489d6fe7d4ec8a07163d8159",
+        "tree": "dcd0875cc79a5bd072c4336dffb15fb1abef10a6580117e657568a39cd3dd1fc",
+        "trace": "cdc38f798fbb35596be3995222553c83220e16766be10803ba534f2f32265ae5"
+      },
+      {
+        "case": "OG0000057",
+        "arm": "skip",
+        "code": 0,
+        "elapsed": 591.079454752,
+        "maxrss_mib": 743.80078125,
+        "eta": 0.19938427835742026,
+        "objective": -97660.6488159969,
+        "seq": -96225.853683207,
+        "rec": -1434.795132789901,
+        "sweeps": 109,
+        "eval": 9347736,
+        "stop": "two-small-unrestricted-spr-rounds",
+        "rf0": 0,
+        "rf_start": 242,
+        "rf_truth": null,
+        "deltas": {
+          "log_sequence": -1.4551915228366852e-11,
+          "log_reconciliation": 0.0,
+          "objective_value": -1.4551915228366852e-11
+        },
+        "compact": true,
+        "model_workers": 4,
+        "phases": {
+          "branch_optimization": 144.6681,
+          "sequence_parameter_fit": 101.6699,
+          "root_eta_profile": 33.6974,
+          "spr_midpoint_scoring": 155.1796
+        },
+        "wall": 591.13,
+        "rss_kib": 761652,
+        "other": 1.9577419518554262,
+        "binary": "4b7f9ac89eb82d45e220773808742651249fe34d3703d5e856c9a25e8166883b",
+        "tree": "9fb3057200f75a285d1db4250e1a0023f73f98a834969032dbd7f4eaba0e6339",
+        "trace": "f7e9724e95393a788c2ea81998f38931cc3d2091966bb7cf65ee12ff93a6ecf5"
+      }
+    ]
+  },
+  "standing": {
+    "status": "verified",
+    "checks": {
+      "complete_cache_inventories": 560,
+      "exact_process_peak_rss": 560,
+      "command_contracts": 560,
+      "generax_model_rate_contract": 224,
+      "independent_RF": 1120,
+      "native_schema_budget_trace": 336,
+      "independent_family_means": 5
+    },
+    "rows": 560,
+    "datasets": 112,
+    "statuses": {
+      "success": 560
+    },
+    "reused": 0,
+    "protocol_sha256": "3cafe1014ff6a15a265aed7edd6a3ad2a2f120f0ffbcab7dc906edcf21a369cd"
+  },
+  "paired_study": {
+    "job": "135802960",
+    "status_at_submission": "pending",
+    "protocol_sha256": "6cc7f2b05656e550e906e5895417f398ff36f271003b09248eed658c4dc645a9",
+    "plan": {
+      "cases": [
+        {
+          "id": 1,
+          "name": "dtl-250-dna",
+          "dt": "dna",
+          "model": "GTR+R4",
+          "tips": 253,
+          "sites": 768,
+          "files": {
+            "alignment.fa": "adda7ff59d084d30825f85e69bc121266bf3f9b0fab09000f20ea30b9d5aec16",
+            "locus.nwk": "91dc512ff87010daa39bc1ac03dbe4f7329b601af137c87e8b551b37c3df1ee3",
+            "mapping.tsv": "fb9763693347480f01e3161d93093bb2450d0a6b3fe73120e42dc9ab985f24aa",
+            "species.nwk": "df754646615f4b7138103f0eb24eca282fcdf6b75fdce39cf4ca378562ff8f2f",
+            "start.nwk": "5251c65829d9f853ee1383490eaf0b4ca353bcbea4fca2a812d5a2939fea8d16",
+            "truth.nwk": "a3de7cadb2ebc62d71e11e5cf02e2f4cf68f785df3c3c418638fd335e7043e4e"
+          },
+          "folder": "data/dtl-250-dna",
+          "source": "DTL simulation",
+          "ml": false,
+          "aln": "alignment.fa",
+          "initial": "start.nwk",
+          "order": [
+            "gx",
+            "v57"
+          ],
+          "seconds": 6800
+        },
+        {
+          "id": 2,
+          "name": "dtl-ils-250-dna",
+          "dt": "dna",
+          "model": "GTR+R4",
+          "tips": 247,
+          "sites": 768,
+          "files": {
+            "start.nwk": "9f3697d5b48ed0c9f148e43e8877123571c11334fd775fb2bd328fa44246517f",
+            "species.nwk": "752fc1c69ebc6656b5ef5a04ab72f091de330f3449bfbb9e31ea08c6e9f39b4b",
+            "mapping.tsv": "36b5e723a790abaa26df0da793ccb3e0ac543445179f8cd28cbdf4ca2af4cae9",
+            "locus.nwk": "c05fb9996d7a9c3d2c81a47bc021828a141afee9df989d5bdf1c058f5e9b885d",
+            "truth.nwk": "691ca809c1ed57d8de6c31d3ef623247fcd197e16b1ac0e7badd784f9f84038d",
+            "alignment.fa": "8edcf0c4fdad50b7872abb59fa3d655cdd28581aba56968dcc03e730d68d39b6"
+          },
+          "folder": "data/dtl-ils-250-dna",
+          "source": "DTL + ILS simulation",
+          "ml": false,
+          "aln": "alignment.fa",
+          "initial": "start.nwk",
+          "order": [
+            "v57",
+            "gx"
+          ],
+          "seconds": 6800
+        }
+      ],
+      "design": "DNA ordinary stops with grouped SPR and positive-start-only NNI on aioi. GeneRax DTL SPR at its own default radius. Same 8 cores in a job, opposite orders across the two inputs. Measure output quality separately by unrooted RF to truth and fixed-rate DTL plus IQ-TREE refit.",
+      "version": {
+        "v57": "0.1.57-dev",
+        "gx": "2.1.3"
+      },
+      "binaries": {
+        "gx": "964ad7dcbd21ac69326dba42ca341cc0820663bd58ae9769d4b7e49a44c0e524"
+      },
+      "build_jobs": {
+        "x86_64": "135802476"
+      },
+      "source": {
+        "v57": "1f14109ef093652273b18f8be93bf0922a97da99"
+      },
+      "source_patches_in_order": {
+        "before.patch": "2eb766c8c91dad97f1ba75cd579ea453209bf49dd19879682db86c191496a9a8",
+        "skip.patch": "efed853528a2c10cd11304c0d29a9b4d901a21135f961faee5b61986380be053"
+      }
+    }
+  }
+}

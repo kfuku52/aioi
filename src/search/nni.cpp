@@ -1250,7 +1250,9 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         const auto taxa=seq.compressed_patterns().taxa.size();
         const bool small_lg_spr=substitution.states==20 &&
             std::ranges::equal(substitution.empirical_exchangeabilities,detail::lg_exchangeabilities);
-        const bool small_spr=taxa>=250 && taxa<500 && (substitution.states==4 || small_lg_spr) &&
+        // A small DNA tree can still have a large unrestricted neighborhood.
+        // Admit batches by the number of placements left in the pass below.
+        const bool small_spr=taxa<500 && (substitution.states==4 || (taxa>=250 && small_lg_spr)) &&
             options.spr_adaptive_fitting && options.spr_scoring_workers>=4 &&
             !options.mad_rooting && !model.local_msc && !MemoryBudget::current();
         const bool fixed_r4_batch=!options.optimize_branches && taxa>=4096 && seq.uses_free_rate();
@@ -1583,8 +1585,8 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             const bool small_spr_batch=!filter && small_spr_has_work(radius,has_placements);
             if(keep_ranked) recheck_small_spr_ranks=small_spr_batch;
             const bool batch_sequence=can_batch_spr(radius,size) || small_spr_batch;
-            const bool medium_positive_spr=taxa>=253 && taxa<500 && fit_free_rate &&
-                (substitution.states==4 || substitution.states==20) && substitution.rates.size()==4 &&
+            const bool medium_positive_spr=taxa<500 && fit_free_rate &&
+                (substitution.states==4 || (taxa>=253 && substitution.states==20)) && substitution.rates.size()==4 &&
                 seq.site_block_patterns()==seq.pattern_count() && !MemoryBudget::current() &&
                 size && *size>=8192 && options.max_evaluations-result.evaluations>=8192 &&
                 std::all_of(current.nodes.begin(),current.nodes.end(),[](const auto& node) {

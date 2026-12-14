@@ -250,6 +250,129 @@ adopted. The NNI score-sharing probe gave means of 68.33 and 80.39 s
 respectively. Variation in the controls, especially on the second OG,
 precludes a general speed claim.
 
+## Compact fitting at ordinary stopping on empirical DNA
+
+The OG0000057 pair in 135797511.9 ran on the same eight physical
+cores of node-08c0c, with both groupings disabled. The control and
+compact-only builds completed 109 rounds each, with 9,347,718 and
+9,347,736 evaluations. The returned trees had the same unrooted
+splits and RF 242 to the input. The joint scores were
+−97660.648815970 and −97660.648815997, a difference of −2.69 × 10⁻⁸.
+Reconciliation scores matched, and both fixed-tree replays agreed
+with the respective inference within 5 × 10⁻¹⁰.
+
+| Build | Wall s | Peak MiB | Sequence fit s | Fit workers | Competing cores |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Control | 674.97 | 1021 | 183.69 | 8 | 1.70 |
+| Compact | 591.13 | 744 | 101.67 | 4 | 1.96 |
+
+The reduced fitting time explains most of the 12.4% reduction in
+total wall time in this pair. The OG0000068 pair in 135797511.11
+was still in progress. This comparison covers the full inference,
+separately from the fixed-η warm-start experiment.
+
+## Grouping on empirical DNA
+
+The empirical pilot ran all six settings of `26e6209a` to ordinary
+stops on node-abe13 (135796515.11, OG0000068, 400 tips) and node-78718
+(135796515.9, OG0000057, 431 tips). Every tree was rescored
+successfully. Competing load averaged 3.95, 2.90 and 2.88 of eight
+cores on node-abe13 and 3.60, 3.22 and 2.72 on node-78718 in run order.
+There was one run per setting and no known truth.
+
+| Tips | SPR groups | NNI groups | Wall s | Peak MiB | Joint ln L | RF to start |
+| ---: | --- | --- | ---: | ---: | ---: | ---: |
+| 400 | on | on | 892.84 | 1071 | −75576.515510 | 352 |
+| 400 | on | off | 395.60 | 1039 | −75570.146739 | 344 |
+| 400 | off | off | 789.16 | 1040 | −75567.911114 | 346 |
+| 431 | on | on | 887.40 | 1055 | −97652.389490 | 264 |
+| 431 | on | off | 973.77 | 1051 | −97633.306333 | 274 |
+| 431 | off | off | 585.92 | 1017 | −97660.648816 | 242 |
+
+At 400 tips SPR grouping alone reduced time but lost 2.236 log units
+relative to disabling both. At 431 tips the same change increased
+time and gained 27.342 log units. These controls do not test the new restart-only option.
+They argue against universally enabling grouped moves in primary searches.
+
+On the 253-copy simulation, a Mac control with compact fitting and SPR
+groups but single NNIs took 141.32 s and 524 MiB. The 94.73 s repeat
+with restart-only NNI groups on the same executable reduced evaluations
+from 3,759,497 to 3,174,670 and returned an identical fitted tree.
+The final integrated executable took 138.39 s with 438 MiB and reproduced
+the 94.73 s run's score, fitted state, tree and ordered trace. Model
+fitting alone took 37.15 s compared with 16.21 s in that repeat.
+The integrated run overlapped both a five-method suite and other
+inferences. The variation limits any inference about small speed differences.
+
+## Work-based DNA SPR
+
+The 247-copy DTL + ILS holdout exposed a discontinuity. The earlier
+dispatcher disabled shared SPR evaluation below 250 copies even with
+over 200,000 placements in an unrestricted pass. For DNA the decision
+now uses the existing work thresholds below 500 copies. An eligible
+scan requires at least 2,048 placements and evaluations, or 8,192 for
+joint unrestricted positive-η scoring. Protein cutoffs are unchanged.
+An explicit memory limit disables this additional work sharing.
+
+These Mac runs use the command above with SPR groups enabled and NNI
+groups **off**. The full control is `45fa1ad1`. The intervening change
+`a5ac1151` had a minimum of 250 tips and could not affect this input.
+The prototype and installed candidate implement the same dispatch.
+All three runs reached the ordinary stop, with two small unrestricted
+rounds, 46 total rounds, 2,728,575 evaluations, η = 0.03558846 and
+joint ln L = −80068.168740. The fitted state, ordered search trace
+and tree with lengths matched byte for byte where serialized. RF to
+truth was 38. Standalone evaluation agreed within 2 × 10⁻¹¹.
+
+| Build | Wall s | User + system s | Peak MiB | End of η = 0 stage, s | Peak SPR scoring workers |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Control | 814.13 | 844.90 | 537.5 | 356.27 | 1 |
+| Prototype | 316.18 | 589.88 | 1115.2 | 101.22 | 7 |
+| Installed | 331.80 | 605.66 | 976.4 | 117.31 | 7 |
+
+The installed candidate used 59.2% less wall time and 81.7% more
+peak RSS than the control. There was one run per build with variable
+overlapping work. The η = 0 stage used 1,950,362 evaluations. The end score
+was −80080.777540 each time. The root and η profile still took
+127.96 s in the installed run.
+
+Two shorter controls used `a5ac1151` and the installed candidate,
+in candidate-first order. From the same 247-copy family, retain
+the labels `g%04d` at zero-based indices `floor(247*i/n)` for
+`0 <= i < n`. Prune the rooted starting and truth trees, retain
+the associated alignment rows and mappings, and keep the complete
+species tree. Both sizes used 768 sites and `--max-rounds 7`.
+All four runs were partial with exit 6. Fitted states, scores and
+trees with lengths matched at the cap, though traces and evaluation
+counts differed. These runs test dispatch and do not establish
+normal-stop accuracy.
+
+| Tips | Wall s | Peak MiB | Evaluations | Joint ln L | RF to truth |
+| ---: | --- | --- | --- | ---: | ---: |
+| 64 | 32.78 → 28.50 | 119 → 192 | 164,253 → 164,128 | −31809.351704 | 14 |
+| 127 | 88.93 → 41.31 | 171 → 353 | 331,449 → 331,752 | −53337.621639 | 22 |
+
+The original worker test assumed eight cut workers for unrestricted
+scans at all sizes. The smaller workspaces use four. The new 127-
+and 247-tip tests check four workers and retain the eight-worker
+500-tip tests. They compare scores with a serial pass and full-tree
+evaluation, including skips during replay. Linux build 135801942
+failed this initial assertion, so the queued measurement 135801944
+was withdrawn before execution. Corrected build 135802476 passed
+78/78 native tests and the Mac build passed 111/111 tests. The
+replacement 247-copy pair 135802478 awaited eight cores.
+
+The [checked records and paired-study plan](dna-workload-20261214.json)
+include a separate Shirokane comparison, 135802960, with the final
+binary and GeneRax 2.1.3. Both tasks were queued at this decision.
+Each input uses the same eight physical cores sequentially, reversing
+method order between 253 and 247 tips. GeneRax uses eight MPI ranks
+and its own SPR default with GTR+FO+R4. Aioi uses the command above
+including restart-only NNI grouping. Each inference has a 6,800 s
+ceiling. The plan scores both returned trees under the same fixed-rate
+DTL criterion after IQ-TREE refits and also measures RF to truth.
+Native DTLX and DTL likelihoods are not directly ranked.
+
 ## Reproducibility
 
 The [checked run records](dna-search-20261214.json) include the input
