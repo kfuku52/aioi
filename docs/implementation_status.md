@@ -1,3 +1,19 @@
+## December 14 — Sharing sequence scores during unrestricted SPR rescoring
+
+At positive η, eligible adaptive DNA searches on 250–499 tips now
+share sequence partials when rescoring unrestricted SPR proposals.
+Materialized trees retain their fitted lengths and roots. Cached
+sequence scoring does not change the reconciliation cursor.
+
+A [431-copy warm-start pair](validation/dna-search-20261214.md#positive-η-unrestricted-rescoring)
+on Mac took 358.11 → 98.28 s and 2528 → 1285 MiB. Trees, fitted
+parameters, scores and ordered traces matched after 1,672,618
+evaluations. The comparison covers the end of a search with fixed η under variable
+host load. Shirokane job 135799920 has two separate full-run tasks
+pending. All 111 Mac Release CTests and 78 Linux native tests for
+the isolated patch passed. The [standing JC audit](five_method_comparison.md)
+verified 560/560 results.
+
 ## December 14 — Medium GTR+R4 model fitting and optional NNI batching on restart
 
 Adaptive GTR+R4 can reuse fixed-tree pattern classes at 250–499 tips.

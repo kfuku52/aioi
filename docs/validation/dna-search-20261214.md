@@ -166,6 +166,58 @@ more evidence. Compact model trials with a single worker were slower
 than the existing parallel trials. The retained implementation permits
 four category workers.
 
+## Positive-η unrestricted rescoring
+
+In the original two-group OG0000057 run (135796515.9, first arm),
+the process spent 887 s overall. The inclusive sequence evaluator
+recorded 725 s and visited 17.9 million candidate rows. Phase counters
+can overlap. At a continuous-parameter plateau the optimizer rescored
+SPR candidates under the new model. On 250–499 copies the initial
+unrestricted scan could share sequence scores when paired with DTLX
+workers, but the replay fell back to one traversal per placement at
+positive η.
+
+The change allows the existing sequence midpoint workspace on that
+replay for DNA only. It requires adaptive FreeRate scoring on a binary
+tree, four categories, at least four requested workers, all patterns
+in memory, no explicit memory budget and at least 2,048 remaining
+comparisons and eligible raw SPR candidates. It does not change which
+placements are visited. The replay skips already fitted trees and
+evaluates them individually with their fitted lengths and roots.
+Reconciliation is recomputed in ordinary order. Contender and shortlist
+checks use the original arithmetic.
+
+### Restart from a late empirical tree
+
+We initialized OG0000057 from the December 12 fitted tree and model
+(135380548.11, aioi 0.1.57-dev). We held η at 0.19938427835742026,
+supplied the fitted GTR, FreeRate and D/T/L parameters as starts,
+turned sequence seeding off, enabled both kinds of move groups and
+refit through practical stopping with gain one. This setup took
+82.85 s and did not exercise the replay. We used its fitted tree,
+lengths and parameters for **both** timed commands, now with
+`--spr-stop-gain 0 --max-evaluations 2500000 --max-rounds 30 --max-wall-seconds 2400`.
+Other settings followed the DNA command above. This measures
+convergence from a warm start with fixed η. It does not measure a
+complete search from the original input with automatic η.
+
+| Apple M2 Max | Wall s | Peak MiB | Sequence candidate rows | Joint ln L | RF to control |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 45fa1ad1 | 358.11 | 2528 | 17,142,625 | −97656.139115 | 0 |
+| Shared replay | 98.28 | 1285 | 207,603 | −97656.139115 | 0 |
+
+Both runs reached `free-rate-small-continuous-gain` after three
+rounds and 1,672,618 evaluations. The output trees including branch
+lengths and the ordered traces matched byte for byte. The model,
+scores, parameter diagnostics and search counters matched. A fresh
+fixed-parameter evaluation returned the same sequence and
+reconciliation scores. The [timing records](dna-replay-20261214.json)
+include the progress windows in which the jobs reported rescoring.
+Those windows cover only sampled checkpoints. This was one pair
+under variable load. The processes briefly overlapped and other
+tests ran concurrently. The reduction in row visits is independent
+of the wall-time noise.
+
 ## Coverage at the first decision
 
 All nine ordinary Mac search runs and eight short Mac controls in
@@ -184,6 +236,19 @@ complete pair at the first decision. Independent-start jobs
 DTL time of 40.39 s with RF 30 on the 253-copy input came from a
 different allocation on December 12. It is not a matched comparison
 against the new code. No claim about beating GeneRax follows here.
+
+## Follow-up on the probes
+
+Cache expansion in 135797055.7 doubled the main cache byte limit and
+quadrupled the entry limit. Both 253-copy arms reached normal stopping
+with identical traces and trees. Wall time fell from 278.01 to 267.88 s,
+while peak RSS rose from 451 to 491 MiB. Both six-round empirical
+screens are also complete (135797056.9 and .11). All 16 fits ended
+at the round cap. The larger cache increased mean elapsed time on
+both OGs, from 73.82 to 76.43 s and 83.11 to 85.72 s. It was not
+adopted. The NNI score-sharing probe gave means of 68.33 and 80.39 s
+respectively. Variation in the controls, especially on the second OG,
+precludes a general speed claim.
 
 ## Reproducibility
 

@@ -1,0 +1,116 @@
+{
+  "reference": "45fa1ad1",
+  "comparison": [
+    {
+      "case": "OG0000057",
+      "arm": "OG0000057-stall-control",
+      "code": 0,
+      "elapsed": 358.078805333,
+      "maxrss_mib": 2527.984375,
+      "eta": 0.19938427835742026,
+      "objective": -97656.13911485183,
+      "seq": -96221.51441506902,
+      "rec": -1434.6246997828202,
+      "sweeps": 3,
+      "eval": 1672618,
+      "stop": "free-rate-small-continuous-gain",
+      "rf0": 0,
+      "rf_start": 256,
+      "rf_truth": null,
+      "deltas": {
+        "log_sequence": 0.0,
+        "log_reconciliation": 0.0,
+        "objective_value": 0.0
+      },
+      "compact": true,
+      "model_workers": 4,
+      "phases": {
+        "branch_optimization": 10.6913,
+        "sequence_parameter_fit": 2.4643,
+        "root_eta_profile": 0,
+        "spr_midpoint_scoring": 15.7107
+      },
+      "wall": 358.11,
+      "rss_mib": 2527.984375,
+      "binary": "ccf5d5495e12fde4fbe3ddd2240780a54106099dde732c06e2c512da40727423",
+      "tree": "267ef407b94557bd43dc06578db758b07f2e9790c21e9e429bd50811dbee7ab8",
+      "trace": "4f6c4cb6c90b39a7d657eed7905a88ac49dd0f1919c3ae976ccc09ce3fdbfc7d",
+      "rescore_covered": {
+        "elapsed_seconds": [
+          50.036745375,
+          350.291020334
+        ],
+        "evaluations": [
+          870969,
+          1575511
+        ]
+      },
+      "candidate_rows": 17142625
+    },
+    {
+      "case": "OG0000057",
+      "arm": "OG0000057-stall-new",
+      "code": 0,
+      "elapsed": 98.263475833,
+      "maxrss_mib": 1284.453125,
+      "eta": 0.19938427835742026,
+      "objective": -97656.13911485183,
+      "seq": -96221.51441506902,
+      "rec": -1434.6246997828202,
+      "sweeps": 3,
+      "eval": 1672618,
+      "stop": "free-rate-small-continuous-gain",
+      "rf0": 0,
+      "rf_start": 256,
+      "rf_truth": null,
+      "deltas": {
+        "log_sequence": 0.0,
+        "log_reconciliation": 0.0,
+        "objective_value": 0.0
+      },
+      "compact": true,
+      "model_workers": 4,
+      "phases": {
+        "branch_optimization": 12.5973,
+        "sequence_parameter_fit": 2.6118,
+        "root_eta_profile": 0,
+        "spr_midpoint_scoring": 24.9516
+      },
+      "wall": 98.28,
+      "rss_mib": 1284.9375,
+      "binary": "e0395783c20be5dc7e661a436d736efb361a9c06695d72ad36edc229199bab73",
+      "tree": "267ef407b94557bd43dc06578db758b07f2e9790c21e9e429bd50811dbee7ab8",
+      "trace": "4f6c4cb6c90b39a7d657eed7905a88ac49dd0f1919c3ae976ccc09ce3fdbfc7d",
+      "rescore_covered": {
+        "elapsed_seconds": [
+          50.038024292,
+          80.068113959
+        ],
+        "evaluations": [
+          963522,
+          1425171
+        ]
+      },
+      "candidate_rows": 207603
+    }
+  ],
+  "mac_standing": {
+    "status": "verified",
+    "checks": {
+      "complete_cache_inventories": 560,
+      "exact_process_peak_rss": 560,
+      "command_contracts": 560,
+      "generax_model_rate_contract": 224,
+      "independent_RF": 1120,
+      "native_schema_budget_trace": 336,
+      "independent_family_means": 5
+    },
+    "rows": 560,
+    "datasets": 112,
+    "statuses": {
+      "success": 560
+    },
+    "reused": 0,
+    "protocol_sha256": "f2d3badf6f3172e2342a00e3e7cf7e5ea5df8d536466257acaaf7a0b81ba0922"
+  }
+}

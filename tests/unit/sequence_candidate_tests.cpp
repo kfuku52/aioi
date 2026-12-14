@@ -200,11 +200,15 @@ void check_medium_workers(bool aa) {
         aioi::detail::SprSequenceLikelihood serial(tree,patterns,model,radius,1);
         aioi::detail::SprSequenceLikelihood parallel(tree,patterns,model,radius,8);
         aioi::SprCandidates candidates(tree,radius);
-        for(unsigned sample=0;sample<24;++sample) {
+        const bool replay=!radius && !aa;
+        for(unsigned sample=0;sample<(replay?32u:24u);++sample) {
             expect(candidates.next(),"Missing medium-tree SPR placement");
             const auto move=candidates.move();
             const auto remaining=8*tree.nodes.size();
             const auto one=serial.score(move.pruned,move.target,remaining);
+            // Rescoring a shortlist skips placements that already have
+            // materialized trees with fitted branches or a different root.
+            if(replay && sample>=24 && sample%2==0) continue;
             const auto many=parallel.score(move.pruned,move.target,remaining);
             expect(one.has_value() && many.has_value(),"Medium-tree SPR score missing");
             exact(*one,*many);

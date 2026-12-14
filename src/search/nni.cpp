@@ -1534,8 +1534,12 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         };
         bool recheck_small_spr_ranks=false;
         constexpr std::size_t small_spr_minimum=2048;
-        auto small_spr_has_work=[&](std::size_t radius, auto&& has_placements) {
-            const bool supported_radius=model.eta==0 ? radius<=4 : radius==4;
+        auto small_spr_has_work=[&](std::size_t radius, auto&& has_placements, bool rescoring=false) {
+            // The initial positive-eta scan can pair sequence and DTLX workers.
+            // Replay skips fitted trees, so share only the sequence calculation
+            // and keep the ordinary reconciliation cursor and shortlist checks.
+            const bool supported_radius=model.eta==0 ? radius<=4 :
+                radius==4 || (rescoring && !radius && substitution.states==4);
             return small_spr && full_pattern_r4_spr && supported_radius &&
                 options.max_evaluations-result.evaluations>=small_spr_minimum &&
                 has_placements(small_spr_minimum);
@@ -2181,7 +2185,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                                     if(std::holds_alternative<SprMove>(entry.source) && !--minimum) return true;
                                 return false;
                             };
-                            const bool small_spr_batch=small_spr_has_work(*ranked_spr_radius,has_placements);
+                            const bool small_spr_batch=small_spr_has_work(*ranked_spr_radius,has_placements,true);
                             recheck_small_spr_ranks=small_spr_batch;
                             if(can_batch_spr(*ranked_spr_radius,replay->unrestricted_size()) || small_spr_batch)
                                 batch.emplace(current,seq.compressed_patterns(),seq.current_substitution(),*ranked_spr_radius,options.spr_scoring_workers);

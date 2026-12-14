@@ -1,3 +1,26 @@
+## December 14 — Positive-η SPR rescoring
+
+The installed Release executable passed the common JC suite on all 112
+inputs across 20 families. All five methods ran afresh on the Apple M2
+Max from 22:52:35 to 22:55:36 JST on December 14, 2026, under epoch
+`dna-20261214-2238-replay`. All 560 scientific records and all 336
+aioi fitted states, diagnostics and traces matched the `26e6209a`
+control. The audit verified 560 output inventories and 1,120 RF
+distances. No rows were missing, failed, partial or timed out. Each
+input had a 60 s ceiling and one worker. Aioi allowed 500,000
+evaluations and GeneRax used its native stop. The times and work
+consumed differed. The table gives equally weighted family means
+with concurrent host load. The [empirical replay](validation/dna-search-20261214.md#positive-η-unrestricted-rescoring)
+exercises the new code.
+
+| Method | Version | Completed | Normalized RF | Quartet error | Wall s | Process peak MiB | η MAE |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.0628 | 0.1755 | 11.25 | — |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.0466 | 0.1824 | 11.29 | — |
+| aioi DL | 0.1.57-dev | 112/112 | 0.1336 | 0.0667 | 0.2577 | 7.21 | — |
+| aioi DTL | 0.1.57-dev | 112/112 | 0.1046 | 0.0510 | 0.2404 | 7.36 | — |
+| aioi DTLX | 0.1.57-dev | 112/112 | 0.0866 | 0.0426 | 0.5966 | 9.25 | 0.1716 |
+
 ## December 14 — DNA model trials and independent positive-η starts
 
 The installed Release candidate was compared to `26e6209a` with

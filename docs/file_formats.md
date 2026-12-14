@@ -115,6 +115,10 @@ the ordinary scorer. Likelihoods use the current branch lengths and rate model.
 The ordinary scorer verifies contenders near the incumbent, and the search
 still evaluates the reconciliation for each tested rearrangement. Site-blocked
 and explicitly memory-limited analyses retain the streaming scorer.
+On 250–499 tips, adaptive DNA searches with at least four workers can
+share sequence partials during unrestricted SPR rescoring at positive η.
+The replay needs at least 2,048 remaining evaluations and 2,048 raw
+placements. Proposals with fitted branches or roots are scored individually.
 With `--threads N`, unrestricted DNA SPR scans on 500–999 tips can score up to
 eight cuts concurrently. With requests above eight workers, eligible large
 FreeRate searches can divide the NNI score table by site pattern and radius-four
