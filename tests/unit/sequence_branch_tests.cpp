@@ -226,6 +226,7 @@ int main() {try {
     check_ordered_parallel_model_trials(true,253);
     check_ordered_parallel_model_trials(false,400);
     check_ordered_parallel_model_trials(true,400);
+    check_medium_branch_sweep(127,aioi::Datatype::dna);
     check_medium_branch_sweep(250,aioi::Datatype::dna);
     check_medium_branch_sweep(499,aioi::Datatype::aa);
     check_medium_branch_sweep(500,aioi::Datatype::dna);

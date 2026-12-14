@@ -1,3 +1,29 @@
+## December 15 — GTR+R4 model trials and branch sweeps
+
+On December 15, 2026, 07:51:58–07:55:07 JST, the installed AppleClang 21
+Release executable ran the JC panel on Apple M2 Max using
+`benchmarks/generax/fair_compare.py --aioi` and timing epoch
+`branch-20261215-0751-all15`. All 560 timings were fresh. Each input
+had one worker and a 60 s ceiling. GeneRax stopped natively and aioi
+had a 500,000-evaluation limit. Work consumed differed. The values
+below are means giving each of 20 families equal weight. Other tests
+and a DNA benchmark overlapped.
+
+| Method | Version | Completed | Normalized RF | Quartet error | Wall s | Process peak MiB | η MAE |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.0628 | 0.1840 | 11.24 | — |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.0466 | 0.1915 | 11.29 | — |
+| aioi DL | 0.1.57-dev | 112/112 | 0.1336 | 0.0667 | 0.2679 | 7.18 | — |
+| aioi DTL | 0.1.57-dev | 112/112 | 0.1046 | 0.0510 | 0.2515 | 7.44 | — |
+| aioi DTLX | 0.1.57-dev | 112/112 | 0.0866 | 0.0426 | 0.6180 | 9.33 | 0.1716 |
+
+The audit verified all inventories, peak RSS records and 1,120 RF
+distances. No results were missing, partial, failed or timed out.
+All 560 scientific results and 336 fitted aioi diagnostic and ordered
+trace pairs matched the December 14 reference. The JC panel checks
+regression coverage. The [eight-thread FreeRate tests](validation/sequence-fits-20261215.md)
+exercise the changed paths directly.
+
 ## December 15 — Root profiles below 253 gene copies
 
 The installed AppleClang Release build completed the standing JC panel

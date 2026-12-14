@@ -173,13 +173,16 @@ sweeps, and tests the union of the best eight joint, three sequence and
 three reconciliation candidates before an ordinary unrestricted stop. The
 continuous-gain tolerance is 0.03 log units. As in other modes, reaching a
 time or evaluation limit returns a partial result with its stop reason.
-For eligible GTR+R4 fits on at least 250 tips and LG+R4 fits on at least
-500 tips, this mode groups identical subtree patterns while trying model
-parameters on fixed branches. At 250–499 tips the DNA path requires
+This mode groups identical subtree patterns during eligible fixed-branch
+model trials. LG+R4 requires at least 500 tips. Below 500 tips GTR+R4 requires
 at least 64 compressed patterns, shared incremental pruning and no
-pattern blocking or explicit memory budget. It retains BEAGLE branch
-verification. Rounding can change fitted parameters and subsequent moves.
-It divides four rate categories across up to four requested workers on
+pattern blocking or explicit memory budget. Branch sweeps can defer
+ancestor updates while profiling an edge and retain BEAGLE verification.
+Eligible AVX protein sweeps with a shared native root, at least 4,096 tips
+and 192 compressed patterns can reuse projected rows within the existing
+12 MiB data limit. Rounding during model fitting can change fitted
+parameters and subsequent moves.
+The model fit divides four rate categories across up to four requested workers on
 supported native builds. With at least 8,192 tips and 128 compressed patterns,
 eight requested workers can divide the patterns into two contiguous groups and
 process all four rate categories in each group. With 1,000 or more tips, the large-tree workspace

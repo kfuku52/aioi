@@ -1988,7 +1988,7 @@ struct SequenceLikelihood::Impl {
         // This also holds with flat BEAGLE scaling. Keep the full path
         // when the verifier consumes the shared native root.
         const bool flat_profile=share_requested && !shared_root && !beagle_subtree_scales &&
-            taxa.size()>=250 && taxa.size()<500 && (substitution.states==4 || substitution.states==20) &&
+            taxa.size()<500 && (substitution.states==4 || (taxa.size()>=250 && substitution.states==20)) &&
             substitution.free_rate && cats==4 && !block_patterns && !MemoryBudget::current();
         const bool defer=profile_edge && (beagle_subtree_scales || flat_profile) && frontier && !candidate_order;
         auto ancestor=defer?tree.nodes[*profile_edge].parent:std::nullopt;
@@ -1997,7 +1997,7 @@ struct SequenceLikelihood::Impl {
 #if defined(AIOI_NATIVE_AVX20_ENABLED) && AIOI_NATIVE_AVX20_ENABLED
         // Reusing the projected row paid off on longer alignments. Short
         // protein alignments can spend more time maintaining the cache.
-        protein_projection=substitution.states==20 && taxa.size()>=4096 && sites>=384 && native_avx20_available();
+        protein_projection=substitution.states==20 && taxa.size()>=4096 && sites>=192 && native_avx20_available();
 #endif
         const bool project=frontier && !candidate_order && shared_root && (substitution.states==4 || protein_projection) &&
             cats==4 && substitution.free_rate && sites>=64 && !block_patterns && !MemoryBudget::current();
@@ -4390,7 +4390,7 @@ SequenceLikelihood::FixedModelFit::FixedModelFit(SequenceLikelihood& owner, cons
     // Model trials use a fixed tree. The compact workspace can also group
     // identical DNA subpatterns when branch verification uses flat scales.
     const bool flat_dna=kernel.incremental && kernel.share_requested &&
-        kernel.taxa.size()>=250 && kernel.taxa.size()<500 && model.base=="GTR";
+        kernel.taxa.size()<500 && model.base=="GTR";
     const bool eligible_backend=kernel.shared_root ||
         (kernel.adaptive_model_fit_classes && (kernel.beagle_subtree_scales || flat_dna));
     beagle_matrix_fit_=!kernel.shared_root && !kernel.block_patterns && !MemoryBudget::current() &&

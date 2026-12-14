@@ -1,3 +1,24 @@
+## December 15 — FreeRate model fitting and branch sweeps
+
+Eligible adaptive GTR+R4 fits below 250 tips can group fixed-tree
+subpatterns and defer ancestor recomputation during branch profiling.
+On the [247-copy DNA simulation](validation/sequence-fits-20261215.md),
+eight-thread Shirokane tests isolated 12.9% and 10.0% reductions in
+mean elapsed time respectively on different hosts. The combined
+sequential M2 Max pair took 158.84 → 115.86 s with 614 → 459 MiB
+peak RSS. The trees had RF zero between builds and 38 to truth.
+Model fitting changed scores and traces slightly. Deferred updates
+alone preserved both.
+
+AVX protein branch sweeps now admit the bounded projection cache
+from 192 patterns on eligible trees with at least 4,096 tips.
+Two 10,000-tip LG+R4 tests reduced mean elapsed by 3.8% and 3.1%
+at the evaluation ceiling, with identical fitted states and raw traces
+and up to 4 MiB more peak RSS. One individual simulation pair was
+slower by 0.06 s. Ordinary stopping remains untested in those runs.
+Release passed 111/111 Apple and 78/78 Linux tests plus the
+[560-run five-method audit](five_method_comparison.md).
+
 ## December 15 — Root and η scoring on smaller gene trees
 
 Eligible constant-undated DTLX searches with at least four threads
