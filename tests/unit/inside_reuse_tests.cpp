@@ -79,8 +79,7 @@ void check_batched_search_root_table() {
     const auto parallel=backend.search_root_likelihoods(roots,4);
     expect(parallel==serial,"Batched search root table changed scores or their order");
 }
-void check_parallel_root_profiles(unsigned species_tips=32) {
-    constexpr unsigned tips=253;
+void check_parallel_root_profiles(unsigned species_tips=32,unsigned tips=253) {
     const auto species=aioi::parse_newick(balanced(0,species_tips)+";",true);
     const auto gene=aioi::parse_newick(balanced(0,tips)+";",false);
     aioi::Alignment alignment;
@@ -127,7 +126,8 @@ void check_parallel_root_profiles(unsigned species_tips=32) {
     }
     // Exercise both the short initial allowance and the reuse of ready slots
     // across batches before an incomplete root is handled by the serial path.
-    for(const std::size_t cap:{181,421,5200}) {
+    // The smaller fixture completes all 251 roots before 5,200 trials.
+    for(const std::size_t cap:{181,421,tips<200 ? 2600 : 5200}) {
         const auto [serial,serial_eta]=run(1,cap);
         for(const auto workers:{4u,16u,64u}) {
             const auto [parallel,parallel_eta]=run(workers,cap);
@@ -227,6 +227,8 @@ int main() {try {
     check_search_root_table();
     check_batched_search_root_table();
     check_parallel_root_profiles();
+    check_parallel_root_profiles(32,127);
+    check_parallel_root_profiles(32,247);
     check_parallel_root_profiles(24);
     check_zero_transfer_ancestor_join();
     auto species=aioi::parse_newick("((A,B),(C,D));",true);

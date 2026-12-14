@@ -313,9 +313,11 @@ public:
                        const Tree& tree,std::optional<std::size_t> count) :
         model_(model),root_limits_(options.root_cache),inside_limits_(options.inside_cache),
         count_(count.value_or(0)) {
+        // Even below 250 tips, profiling every root can dominate an ML run.
+        // Require a full group per lane at the maximum supported width.
         if(!options.parallel_root_profiles || options.spr_scoring_workers<4 ||
            !model.profile_root_eta || options.mad_rooting || tree.unrooted ||
-           tree.nodes.size()<505 || tree.nodes.size()>1997 || count_<=1 ||
+           tree.nodes.size()>1997 || count_<64*roots_per_group ||
            root_limits_.bytes!=RootCacheLimits{}.bytes || root_limits_.entries!=RootCacheLimits{}.entries ||
            inside_limits_.bytes!=InsideCacheLimits{}.bytes || inside_limits_.entries!=InsideCacheLimits{}.entries ||
            MemoryBudget::current()) return;

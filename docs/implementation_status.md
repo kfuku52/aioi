@@ -1,3 +1,28 @@
+## December 15 — Root and η scoring on smaller gene trees
+
+Eligible constant-undated DTLX searches with at least four threads
+now admit ordered parallel root profiles from 128 known candidate
+roots. The previous minimum of 505 tree nodes excluded 247-copy
+families. The existing upper size, model, cache, memory, CPU and
+numerical safeguards remain. The η screen charges all sampled
+likelihoods, so evaluation numbers can change.
+
+On the [247-copy DNA holdout](validation/dna-root-20261215.md),
+eight-thread Mac Release runs took 331.80 → 170.59 s under mixed
+load and 269.08 → 156.83 s in a separate sequential pair. The
+latter reduced CPU usage from 519.69 to 409.43 s and peak RSS from
+588 to 572 MiB. Peak RSS increased in the first pair. Both retained
+the same fitted parameters, tree with lengths, joint score and RF
+38 to the generating tree. Ordered decisions and scores matched,
+with different evaluation indices. Mac Release passed 111/111 tests,
+Linux GCC 13.2 passed 78/78, and the installed Mac binary passed
+the [standing audit](five_method_comparison.md) on 560/560 results.
+
+The separate [GeneRax and prior aioi comparisons](validation/dna-shirokane-20261215.md)
+cover four direct simulation runs and 27 ordinary stops on earlier
+variants. The [large-tree follow-up](validation/large-r4-spr-workers-20261214.md#december-15-follow-up-at-10000-tips)
+reports 32 capped runs. The published comparison remains separate.
+
 ## December 14 — Work-based DNA SPR below 250 tips
 
 Adaptive four-category DNA searches can now share sequence partials

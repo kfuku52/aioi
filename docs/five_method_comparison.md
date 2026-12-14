@@ -1,3 +1,28 @@
+## December 15 — Root profiles below 253 gene copies
+
+The installed AppleClang Release build completed the standing JC panel
+under `profiles-20261215-0239-root15` on Apple M2 Max. The
+`benchmarks/generax/fair_compare.py --aioi` run used fresh timings for
+all 560 records, December 15, 2026, 02:40:34–02:43:41 JST. The
+20 families have equal weight. Each input had one worker and a
+60 s ceiling, with 500,000 evaluations allowed for aioi and native
+stopping for GeneRax. Work consumed differed. Other workloads overlapped.
+
+| Method | Version | Completed | Normalized RF | Quartet error | Wall s | Process peak MiB | η MAE |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.0628 | 0.1837 | 11.24 | — |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.0466 | 0.1908 | 11.29 | — |
+| aioi DL | 0.1.57-dev | 112/112 | 0.1336 | 0.0667 | 0.2629 | 7.20 | — |
+| aioi DTL | 0.1.57-dev | 112/112 | 0.1046 | 0.0510 | 0.2465 | 7.44 | — |
+| aioi DTLX | 0.1.57-dev | 112/112 | 0.0866 | 0.0426 | 0.6058 | 9.37 | 0.1716 |
+
+There were no missing, failed, partial or timed-out rows. The audit
+verified 560 output inventories and 1,120 RF distances. All 560
+scientific rows and 336 fitted aioi diagnostic and ordered trace
+pairs matched the earlier `26e6209a` control. This single-worker
+check does not exercise parallel roots. The [eight-thread checks](validation/dna-root-20261215.md)
+cover the new path.
+
 ## December 14 — Work-based DNA SPR below 250 tips
 
 The installed Release binary ran the standing JC suite with

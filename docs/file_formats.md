@@ -130,7 +130,14 @@ With `--threads N`, unrestricted DNA SPR scans on 500–999 tips can score up to
 eight cuts concurrently. With requests above eight workers, eligible large
 FreeRate searches can divide the NNI score table by site pattern and radius-four
 SPR by cut across up to 64 workers. Eligible medium DTLX searches also use
-additional workers for positive-eta SPR and root profiles. Effective widths
+additional workers for positive-eta SPR and root profiles. With at least
+four threads and 128 root candidates, eligible automatic-η DTLX searches
+can also parallelize root profiles below 253 gene tips. This requires the
+default cache settings and no explicit memory or CPU-time limit. Where
+the [η bounds](validation/auto-eta-root-envelope-20261211.md) apply,
+the search charges the sampled scores and fully profiles competitive
+roots. This can change evaluation counts and the result at a fixed cap.
+Effective widths
 depend on the stage, available candidate work, and cache and memory limits.
 `runtime.spr_scoring_workers` records the largest candidate scoring width
 used. The evaluation budget counts each candidate once across all workers.
