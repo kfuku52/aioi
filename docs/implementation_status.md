@@ -5,28 +5,32 @@ and score successive pattern blocks. This requires multiple workers
 and blocks. Explicit CPU and memory limits keep their previous behavior.
 A serial comparison tests both alphabets and a short final block.
 
-At 502 tips on eight physical Shirokane cores, mean elapsed time
-through 120,000 evaluations fell by 6.8% for GTR+R4 and 11.8% for
-LG+R4. Total CPU time rose slightly. On the M2 Max, all six paired
-cases at 400, 493 and 502 tips were faster on average, with variable
-peak RSS. Likelihoods, fitted diagnostics, labelled trees and ordered
-traces matched, with unrooted RF zero. Both ordinary-stop pairs
-remain outstanding. See the [measurements](validation/medium-spr-workers-20261214.md).
+On eight physical Shirokane cores, LG+R4 took 4.8% less elapsed
+time to reach ordinary stopping at 502 tips and 15.7% less at 524
+tips. CPU time increased and competing activity fell in both pairs.
+Nine of ten short trials and all four longer capped trials also
+showed lower mean elapsed time. All six M2 Max cases were faster
+on average, with variable peak RSS. Likelihoods, fitted diagnostics,
+labelled trees and ordered traces matched with unrooted RF zero.
+See the [measurements](validation/medium-spr-workers-20261214.md).
 
 Release CTest passed 111/111 with reference tests on the Mac (25.51 s)
 and 78/78 native tests on Shirokane (69.43 s). The Mac
 [five-method comparison](five_method_comparison.md) verified 560/560
-fresh results. The supplementary Linux comparison is queued.
+fresh results. Linux job 135674541 verified 560/560, including 224
+GeneRax results reused within the same allocation.
 
 ## December 14 — Ordinary stops with parallel SPR rechecks
 
-Four of six eight-core DTLX comparisons of `089867ec` against
+Five of six eight-core DTLX comparisons of `089867ec` against
 `7a34f08e` finished. At 502 tips the observed reductions were
 6.1% on DNA and 10.9% on protein. Protein took 6.4% less time at
 524 tips and 54.8% less at 600 tips. The 600-tip candidate had
 substantially lighter competing load and used 54.8% more CPU time.
-All four pairs matched on scores, labelled trees, fitted diagnostics
-and ordered search traces. Two DNA pairs remain in progress.
+The 524-tip DNA pair used 287,208,600 evaluations per arm, with
+9.1% lower elapsed time and 1.1% more CPU time. All five pairs
+matched on scores, labelled trees, fitted diagnostics and ordered
+search traces. The 600-tip DNA comparison is still running.
 
 The separate 600-tip protein branch trial also finished with RF zero
 and a 3.4% reduction in elapsed time. These are new measurements of

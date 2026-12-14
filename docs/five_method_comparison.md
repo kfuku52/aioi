@@ -1,33 +1,40 @@
-## December 14 — Worker reuse for SPR midpoint scoring
+## December 14 — Reusing workers for SPR midpoint scoring
 
-The installed Apple M2 Max Release candidate ran through
-`benchmarks/generax/fair_compare.py --aioi` with the actual binary,
-followed by the independent inventory and RF verifier. All 560
-scientific rows and all 336 aioi fitted states, diagnostics and ordered
-traces matched the previous installed build on the same Mac. The
-verifier independently checked 1,120 RF distances.
+Both installed Release builds were passed to
+`benchmarks/generax/fair_compare.py --aioi` on the standing
+112 JC inputs in 20 equally weighted families. Each host matched
+its own previous build on 560 scientific rows and all 336 aioi
+fitted states, diagnostics and ordered search traces. The independent
+verifier checked 560 inventories and 1,120 RF distances per host.
 
-The standing suite covers 112 JC inputs in 20 equally weighted
-families. Each method used one worker and a 60 s wall ceiling.
-Aioi allowed 500,000 evaluations and GeneRax used native stopping.
-Consumed time and evaluation counts differ. Wall time and maximum
-process RSS below are family means. All Mac runs were fresh on
-December 14, 2026, 08:35:25–08:38:25 JST with timing epoch
-`shiro-20261214-0835-midpoint-team`. There were zero missing, failed,
-partial or timed-out Mac cases.
+One worker and a 60 s wall ceiling applied to each method. Aioi
+allowed up to 500,000 evaluations. GeneRax used native stopping.
+Time consumed and evaluation counts differ. There were zero failures,
+missing rows, partial searches or timeouts. Wall time and process peak
+RSS are family means. The [eight-core comparisons](validation/medium-spr-workers-20261214.md)
+exercise the parallel path.
 
 | Host | Method | Version | Success / planned | Reused | Normalized RF | Quartet error | Wall s | Peak MiB | η MAE |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Linux x86-64 | GeneRax DL | 2.1.3 | 112/112 | 112 | 0.1300 | 0.0628 | 0.2602 | 13.86 | — |
+| Linux x86-64 | GeneRax DTL | 2.1.3 | 112/112 | 112 | 0.0939 | 0.0441 | 0.2532 | 13.90 | — |
+| Linux x86-64 | aioi DL | 0.1.57-dev | 112/112 | 0 | 0.1336 | 0.0667 | 0.5015 | 10.10 | — |
+| Linux x86-64 | aioi DTL | 0.1.57-dev | 112/112 | 0 | 0.1046 | 0.0510 | 0.4802 | 10.16 | — |
+| Linux x86-64 | aioi DTLX | 0.1.57-dev | 112/112 | 0 | 0.0866 | 0.0426 | 1.2976 | 11.36 | 0.1716 |
 | Mac | GeneRax DL | 2.1.3 | 112/112 | 0 | 0.1300 | 0.0628 | 0.1756 | 11.24 | — |
 | Mac | GeneRax DTL | 2.1.3 | 112/112 | 0 | 0.0981 | 0.0466 | 0.1828 | 11.28 | — |
 | Mac | aioi DL | 0.1.57-dev | 112/112 | 0 | 0.1336 | 0.0667 | 0.2571 | 7.14 | — |
 | Mac | aioi DTL | 0.1.57-dev | 112/112 | 0 | 0.1046 | 0.0510 | 0.2372 | 7.42 | — |
 | Mac | aioi DTLX | 0.1.57-dev | 112/112 | 0 | 0.0866 | 0.0426 | 0.5845 | 9.36 | 0.1716 |
 
-Supplementary Linux x86-64 job 135674541 was pending at this check.
-No completed Linux standing results were available yet for any of
-the five methods (0/112 each, 560 pending). The [eight-thread trials](validation/medium-spr-workers-20261214.md)
-measure the new parallel path separately.
+* Shirokane job 135674541 on node-08c0c measured the Linux candidate
+  on December 14, 2026, 09:07:28–09:12:05 JST. All 224 GeneRax
+  results came from verified exact execution keys and inventories
+  in the same allocation at 09:01:25–09:07:07 JST.
+* Apple M2 Max measured all 560 rows afresh on December 14, 2026,
+  08:35:25–08:38:25 JST under epoch
+  `shiro-20261214-0835-midpoint-team`. Hardware and GeneRax builds
+  differ between the two hosts.
 
 ## December 14 — Rechecking SPR candidates by site
 

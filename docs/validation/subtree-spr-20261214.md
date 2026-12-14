@@ -104,9 +104,9 @@ load and higher CPU use on both candidates.
 
 ### Ordinary stops
 
-At 08:32 JST on December 14, four of six paired trials of `089867ec`
-against `7a34f08e` had finished. The two DNA pairs at 524 and 600 tips
-were still running. No failures or timeouts were recorded. Limits per
+At 14:33 JST on December 14, five of six paired trials of `089867ec`
+against `7a34f08e` had finished. The 600-tip DNA pair
+was still running. No failures or timeouts were recorded. Limits per
 arm were 21,600 s at 502 and 524 tips and 50,400 s at 600 tips, with
 10¹² evaluations and 100,000 rounds. Each pair ran once on the same
 eight physical cores. The control ran first on DNA and second on protein.
@@ -115,12 +115,13 @@ eight physical cores. The control ran first on DNA and second on protein.
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 135623169.1 | 502 | GTR+R4 | 5,102.33 → 4,789.51 | 6.1% | 1,357.85 → 1,348.15 | 12,661.3 → 12,573.0 | 623.4 → 623.0 | 3.3 → 3.0 | 636 |
 | 135623169.2 | 502 | LG+R4 | 1,146.97 → 1,022.01 | 10.9% | 197.11 → 195.83 | 2,985.0 → 3,190.5 | 797.2 → 794.9 | 3.2 → 2.7 | 544 |
+| 135623169.3 | 524 | GTR+R4 | 14,937.17 → 13,581.10 | 9.1% | 4,839.08 → 4,810.47 | 39,197.2 → 39,642.6 | 861.2 → 860.7 | 2.7 → 2.6 | 932 |
 | 135623169.4 | 524 | LG+R4 | 4,128.27 → 3,863.63 | 6.4% | 860.16 → 854.68 | 13,421.6 → 12,731.2 | 1,162.4 → 1,163.1 | 1.9 → 2.0 | 920 |
 | 135623174.6 | 600 | LG+R4 | 11,478.49 → 5,193.18 | 54.8% | 115.75 → 113.14 | 13,637.1 → 21,109.0 | 1,012.3 → 1,046.6 | 3.8 → 1.6 | 972 |
 
 The 502-tip DNA pair stopped at a FreeRate parameter plateau. Both
 processes returned zero with `free-rate-small-continuous-gain`. The
-three protein pairs ended after two small unrestricted SPR rounds.
+other four pairs ended after two small unrestricted SPR rounds.
 For every completed pair the search trace, labelled tree, scores
 and fitted diagnostics matched, with RF zero.
 
@@ -128,6 +129,7 @@ and fitted diagnostics matched, with RF zero.
 | --- | --- | ---: | ---: | ---: |
 | OG0000042 | GTR+R4 | 61,245,977 | -154285.662226918 | 1,617.35 → 1,433.00 |
 | OG0000042 | LG+R4 | 10,829,318 | -80258.446481496 | 373.80 → 257.03 |
+| OG0000038 | GTR+R4 | 287,208,600 | -159754.560898227 | 6,283.54 → 5,198.31 |
 | OG0000038 | LG+R4 | 36,838,657 | -119824.725445630 | 952.06 → 789.53 |
 | OG0000035 | LG+R4 | 13,988,397 | -14711.692317043 | 10,029.00 → 3,803.30 |
 
