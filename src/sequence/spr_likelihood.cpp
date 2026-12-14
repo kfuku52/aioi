@@ -717,7 +717,8 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         original_half(original_full.size()),inside(large_local||large_broad_protein ? 0 : t.nodes.size()*block),full(t.nodes.size()*block),
         half(full.size(),lazy_site_storage),
         requested_workers(std::clamp(threads,1u,
-            large_local && threads>8 && !MemoryBudget::current() ? 64u :
+            large_local && !MemoryBudget::current() &&
+                (threads>8 || (threads==8 && s.free_rate && !CpuBudget::cpu_limited())) ? 64u :
             shared_activity && maximum_radius==4 && threads>4 ? 16u :
             !maximum_radius && p.taxa.size()>=500 && p.taxa.size()<1000 ? 8u : 4u)),activity(shared_activity) {
         if(s.states!=States||s.rates.size()!=4||s.weights.size()!=4)
@@ -1214,7 +1215,8 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             patterns.taxa.size()<1000 && patterns.masks.size()>block &&
             !MemoryBudget::current() && !CpuBudget::cpu_limited();
         std::optional<SiteBlockWorkers> wide_team;
-        if(count>8 || (parallel_broad && count>1) || medium_team) {
+        const bool wide_local=large_local && count==8 && requested_workers==8;
+        if(count>8 || wide_local || (parallel_broad && count>1) || medium_team) {
             wide_team.emplace();
             wide_team->start(count);
         }
@@ -1228,7 +1230,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                 active_full=cached?cached_sites.get()+2*slab*full.size():full.data();
                 active_half=cached?active_full+full.size():half.data();
             }
-            const auto prep_workers=count>8 || parallel_broad || medium_team
+            const auto prep_workers=count>8 || wide_local || parallel_broad || medium_team
                 ? std::max<std::size_t>(1,std::min(count,width/2)) : count;
             if(!ready && (large_local || parallel_broad || medium_team) && prep_workers>1 && width>=2*prep_workers) {
                 // Each worker fills its site range in both passes. Graft

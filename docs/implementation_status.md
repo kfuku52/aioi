@@ -1,3 +1,26 @@
+## December 14 — Eight workers for large radius-four SPR scans
+
+A request for eight workers can now use eight independent cuts per
+batch on large FreeRate scans. The team persists across pattern blocks.
+This applies from 4,096 tips without explicit memory or CPU limits.
+
+In [10,000-tip Kew tests](validation/large-r4-spr-workers-20261214.md)
+on eight physical Shirokane cores, mean SPR midpoint time fell
+22.7–35.4% for three ML inputs. Overall ML time rose 2.4% on DNA
+and fell 5.7% and 25.5% on protein. The last result varied sharply
+with run order. All six Shirokane comparisons and one Mac comparison
+reached evaluation limits with identical likelihoods, labelled trees,
+diagnostics and ordered traces within each comparison. All paired RF
+distances were zero. Ordinary stopping at this size remains untested
+for this change.
+
+Release CTest passed 78/78 native tests on Shirokane (55.93 s) and
+111/111 including reference tests on Apple M2 Max (26.22 s).
+The [five-method comparison](five_method_comparison.md) verified
+560/560 on each host. The Mac ran 560 fresh analyses. Shirokane
+job 135780461 ran 336 fresh aioi analyses and reused 224 exact
+GeneRax matches from the same allocation.
+
 ## December 14 — Reuse workers for medium SPR midpoint scoring
 
 FreeRate scans on 250–999 tips can reuse cut workers to prepare sites

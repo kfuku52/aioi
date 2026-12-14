@@ -249,7 +249,7 @@ void check_large_local_spr(bool protein,unsigned workers) {
         close(*score,reference.evaluate(candidates.tree()));
     }
     expect(checks>checks_before+8,"Missing later batches in the large-tree fixture");
-    expect(batch.workers_used()==(workers>8?workers:4u),
+    expect(batch.workers_used()==workers,
            "Large-tree midpoint batch did not exercise parallel placement");
 }
 
@@ -260,7 +260,10 @@ int main() {try {
     check_medium_workers(false);check_medium_workers(true);
     check_large_local_spr(false,8);
     check_large_local_spr(false,32);
-    if(aioi::detail::SprSequenceLikelihood::supports_large_local(20)) check_large_local_spr(true,16);
+    if(aioi::detail::SprSequenceLikelihood::supports_large_local(20)) {
+        check_large_local_spr(true,8);
+        check_large_local_spr(true,16);
+    }
     std::mt19937 rng(2026102501);
     for(const std::string model:{"JC","GTR+G4+I","LG+G4+I"}) {
         const bool aa=model[0]=='L';const auto type=aa?aioi::Datatype::aa:aioi::Datatype::dna;
