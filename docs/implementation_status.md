@@ -22,15 +22,13 @@ GeneRax results reused within the same allocation.
 
 ## December 14 — Ordinary stops with parallel SPR rechecks
 
-Five of six eight-core DTLX comparisons of `089867ec` against
-`7a34f08e` finished. At 502 tips the observed reductions were
-6.1% on DNA and 10.9% on protein. Protein took 6.4% less time at
-524 tips and 54.8% less at 600 tips. The 600-tip candidate had
-substantially lighter competing load and used 54.8% more CPU time.
-The 524-tip DNA pair used 287,208,600 evaluations per arm, with
-9.1% lower elapsed time and 1.1% more CPU time. All five pairs
-matched on scores, labelled trees, fitted diagnostics and ordered
-search traces. The 600-tip DNA comparison is still running.
+All six eight-core DTLX comparisons of `089867ec` against `7a34f08e`
+reached normal stopping with identical scores, labelled trees, fitted
+diagnostics and ordered search traces. At 502 tips the observed time
+reductions were 6.1% on DNA and 10.9% on protein. At 524 tips they
+were 9.1% and 6.4%. At 600 tips elapsed time fell by 50.6% and 54.8%,
+while CPU time rose 51.1% and 54.8%. Both 600-tip pairs had much
+lighter competing load for the candidate.
 
 The separate 600-tip protein branch trial also finished with RF zero
 and a 3.4% reduction in elapsed time. These are new measurements of
@@ -45,9 +43,9 @@ across eight site ranges at 500–999 tips. At 600 tips and 120,000
 evaluations, mean elapsed time fell by 21.0% on GTR+R4 and 43.5%
 on LG+R4. Both orders favored the candidate with more CPU time and
 lower mean competing load. At 502 and 524 tips short-run differences
-were smaller. All 36 runs in nine completed comparisons agreed within
+were smaller. All 48 runs in 12 capped comparisons agreed within
 each case on score, fitted state, labelled tree and ordered trace.
-These were partial searches. Six ordinary-stop pairs are pending.
+These were partial searches. The six ordinary stops are covered above.
 
 Shirokane build 135623162 passed 78/78 native CTests in 54.42 s.
 The Apple M2 Max Release build passed 111/111 reference-enabled
