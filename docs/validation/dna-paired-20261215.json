@@ -1,0 +1,170 @@
+[
+  {
+    "case": "dtl-250-dna",
+    "tips": 253,
+    "method": "gx",
+    "job": "135802960",
+    "task": 1,
+    "host": "node-9ee04",
+    "retry": 135849414,
+    "fits": {
+      "emitted": -117771.8585,
+      "equal": -117771.8643
+    },
+    "dtl": {
+      "tips": 253,
+      "roots": 503,
+      "score": -761.5009116371393,
+      "fresh": -761.5009116371393,
+      "ascertainment": 0.16825250808073072
+    },
+    "common": -118533.35941163714,
+    "method_rf": 20,
+    "wall": 32.89,
+    "cpu": 254.48,
+    "competing_cores": 0.1118881118926428,
+    "max_process_rss_kib": 168872,
+    "aggregate_rss_kib": 1390008,
+    "tree_sha256": "f69e5d27aacf527ef21f8e169d2555226008b3b1b2c58ad7754dc8cde5325d57",
+    "executable": "964ad7dcbd21ac69326dba42ca341cc0820663bd58ae9769d4b7e49a44c0e524",
+    "rf_truth": 30
+  },
+  {
+    "case": "dtl-250-dna",
+    "tips": 253,
+    "method": "v57",
+    "job": "135802960",
+    "task": 1,
+    "host": "node-9ee04",
+    "retry": 135849414,
+    "fits": {
+      "emitted": -117761.8729,
+      "equal": -117761.8718
+    },
+    "dtl": {
+      "tips": 253,
+      "roots": 503,
+      "score": -755.0237667685481,
+      "fresh": -755.0237667685481,
+      "ascertainment": 0.16825250808073072
+    },
+    "common": -118516.89556676854,
+    "method_rf": 20,
+    "wall": 153.38,
+    "cpu": 326.77000000000004,
+    "competing_cores": 2.521971573879995,
+    "max_process_rss_kib": 410320,
+    "aggregate_rss_kib": 419812,
+    "tree_sha256": "e4424d9afdf176d9c14cbda22e53c74dd5c5b26eac184dc57d7f78464daf7a3e",
+    "executable": "3fd55d3e2ff20867a7fd3ce3a12379c9048e4030211a8321ab92028c03600dfe",
+    "rf_truth": 14,
+    "eta": 0,
+    "scores": {
+      "feasible": true,
+      "log_sequence": -117762.3119185284,
+      "log_reconciliation": -720.5012057109724,
+      "log_ascertainment_correction": 0.06426788732516904,
+      "log_parameter_prior": 0,
+      "objective_value": -118482.81312423937,
+      "objective_kind": "joint_tree_ml"
+    },
+    "eval": 3174163,
+    "stop": "two-small-unrestricted-spr-rounds",
+    "trace": "2783873092ad556c6c68b7e0b2339d79057ee099dbe2dab2fa9dfdabe3f92590",
+    "replay_delta": {
+      "log_sequence": 2.9103830456733704e-11,
+      "log_reconciliation": 0.0,
+      "objective_value": 2.9103830456733704e-11
+    },
+    "phases": {
+      "branch_optimization": 37.5063,
+      "sequence_parameter_fit": 32.9443,
+      "root_eta_profile": 1.3645,
+      "spr_midpoint_scoring": 20.5479
+    }
+  },
+  {
+    "case": "dtl-ils-250-dna",
+    "tips": 247,
+    "method": "v57",
+    "job": "135802960",
+    "task": 2,
+    "host": "node-c67be",
+    "retry": 135849418,
+    "fits": {
+      "emitted": -79420.563,
+      "equal": -79404.5047
+    },
+    "dtl": {
+      "tips": 247,
+      "roots": 491,
+      "score": -698.3001047821465,
+      "fresh": -698.3001047821465,
+      "ascertainment": 0.16824839291921767
+    },
+    "common": -80102.80480478215,
+    "method_rf": 8,
+    "wall": 684.66,
+    "cpu": 1170.75,
+    "competing_cores": 4.122732451140804,
+    "max_process_rss_kib": 414036,
+    "aggregate_rss_kib": 416084,
+    "tree_sha256": "d7d860ed77ff7d78926c14b8e3893e66e9e81d7804772691fb5c54c927297717",
+    "executable": "3fd55d3e2ff20867a7fd3ce3a12379c9048e4030211a8321ab92028c03600dfe",
+    "rf_truth": 38,
+    "eta": 0.03558845894951432,
+    "scores": {
+      "feasible": true,
+      "log_sequence": -79404.64028157931,
+      "log_reconciliation": -663.5271409715963,
+      "log_ascertainment_correction": 0.0608120979449697,
+      "log_parameter_prior": 0,
+      "objective_value": -80068.1674225509,
+      "objective_kind": "joint_tree_ml"
+    },
+    "eval": 2727263,
+    "stop": "two-small-unrestricted-spr-rounds",
+    "trace": "166364384dc5ad649dd369a03aba92d80495c7ca9d1ab23bddeca46293037a59",
+    "replay_delta": {
+      "log_sequence": -1.4551915228366852e-11,
+      "log_reconciliation": 0.0,
+      "objective_value": -1.4551915228366852e-11
+    },
+    "phases": {
+      "branch_optimization": 84.1325,
+      "sequence_parameter_fit": 90.4488,
+      "root_eta_profile": 302.664,
+      "spr_midpoint_scoring": 38.3855
+    }
+  },
+  {
+    "case": "dtl-ils-250-dna",
+    "tips": 247,
+    "method": "gx",
+    "job": "135802960",
+    "task": 2,
+    "host": "node-c67be",
+    "retry": 135849418,
+    "fits": {
+      "emitted": -79431.0851,
+      "equal": -79415.0773
+    },
+    "dtl": {
+      "tips": 247,
+      "roots": 491,
+      "score": -685.4222873213605,
+      "fresh": -685.4222873213605,
+      "ascertainment": 0.16824839291921767
+    },
+    "common": -80100.49958732136,
+    "method_rf": 8,
+    "wall": 33.73,
+    "cpu": 257.96,
+    "competing_cores": 0.22176104362114218,
+    "max_process_rss_kib": 106124,
+    "aggregate_rss_kib": 834360,
+    "tree_sha256": "f441b5811651442030d7fddbba669d33532dd1f2ab85e90951a3bfe6b5cebfa6",
+    "executable": "964ad7dcbd21ac69326dba42ca341cc0820663bd58ae9769d4b7e49a44c0e524",
+    "rf_truth": 42
+  }
+]

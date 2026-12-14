@@ -90,3 +90,46 @@ These trials establish a phase improvement under bounded search.
 The effect on elapsed time through ordinary stopping at 10,000 tips
 remains open. The [five-method comparison](../five_method_comparison.md)
 checks downstream results on the standing single-worker suite.
+
+## December 15 follow-up at 10,000 tips
+
+Eight additional comparisons on Shirokane returned all 32 scheduled
+processes. Each ran in control, candidate, candidate, control order on
+the same eight physical cores per task. All 32 were partial, with exit
+6 at the evaluation cap. No timeouts, failures or missing records.
+Each arm allowed 1,500,000 evaluations, 100,000 rounds and 2,400 s.
+The DNA fits charged the full evaluation allowance. Protein fits
+stopped one evaluation short. All four runs per task matched in
+scores, fitted diagnostic fields, ordered traces and trees including
+lengths. All paired RF distances were zero. The [checked table](large-r4-followup-20261215.tsv)
+lists mean CPU and wall seconds, competing core equivalents and
+the larger process RSS of two runs per arm. The columns headed
+`base` and `skip` are control and candidate respectively.
+
+Simulation B used joint DTL ML at a fixed root with radius-four SPR,
+768 nucleotides or 256 amino acids. The Kew inputs used sequence-only
+ML with 472 or 195 protein patterns. The 10,000-tip generating tree
+is known only for Simulation B. Neither group estimates the time to
+a normal stop.
+
+| Study | Input | Change | Wall s | Peak MiB | Other cores |
+| --- | --- | --- | --- | --- | --- |
+| sim12 | Simulation B GTR+R4 | Eight cut workers | 141.82 → 130.06 | 1880 → 1880 | 2.62 → 2.00 |
+| sim12 | Simulation B LG+R4 | Eight cut workers | 267.21 → 252.46 | 2540 → 2542 | 2.13 → 2.03 |
+| bands12 | Kew4471 | Wider branch teams | 320.92 → 334.58 | 2825 → 2823 | 2.05 → 2.15 |
+| bands12 | Kew4757 | Wider branch teams | 271.54 → 264.07 | 1796 → 1794 | 1.75 → 1.75 |
+| lgcache12 | Kew4757 | Reuse unchanged-child projections | 270.50 → 266.25 | 1795 → 1797 | 2.19 → 2.38 |
+| combo12 | Kew4471 | Both branch changes | 333.89 → 341.55 | 2829 → 2831 | 0.86 → 0.83 |
+| combo12 | Kew4757 | Both branch changes | 293.97 → 283.96 | 1794 → 1794 | 3.68 → 3.33 |
+| combo12 | Simulation B LG+R4 | Both branch changes | 208.63 → 200.65 | 2536 → 2535 | 3.26 → 3.12 |
+
+The simulation comparison of `4429a289` and `811b8114` reduced SPR
+midpoint time from 5.50 to 3.42 s on DNA and 35.80 to 22.35 s on
+protein. Both had RF 112 to truth. On DNA the concurrent load fell
+by 0.62 cores and CPU seconds rose slightly. The whole-process
+difference cannot be attributed entirely to this change.
+The other three studies were experimental variants of `811b8114`.
+Wider branch teams slowed Kew4471 in both tests. With projection reuse
+alone, Kew4757 branch work fell from 153.39 to 143.92 s and total CPU
+fell from 701.31 to 672.35 s. The small wall change warrants a repeat
+on more than one input. These additional branch changes remain experimental.
