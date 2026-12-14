@@ -17,6 +17,10 @@ the same fitted parameters, tree with lengths, joint score and RF
 with different evaluation indices. Mac Release passed 111/111 tests,
 Linux GCC 13.2 passed 78/78, and the installed Mac binary passed
 the [standing audit](five_method_comparison.md) on 560/560 results.
+The [247-tip Shirokane retest](validation/dna-root-20261215.md#direct-comparison-after-the-change)
+reached ordinary stops in 257.39 s for aioi DTLX and 60.63 s for
+GeneRax DTL. Truth RF was 38 and 42 respectively. The common DTL
+score favored GeneRax by 2.307 log units.
 
 The separate [GeneRax and prior aioi comparisons](validation/dna-shirokane-20261215.md)
 cover four direct simulation runs and 27 ordinary stops on earlier

@@ -1,0 +1,98 @@
+{
+  "build": "135850587",
+  "inference": "135852580.1",
+  "source": "9f6fb956",
+  "previous_inference": "135802960.2",
+  "previous_source": "29983d97",
+  "identical_tree": true,
+  "identical_fitted_parameters": true,
+  "identical_scores": true,
+  "identical_raw_trace": false,
+  "identical_trace_excluding_evaluation": true,
+  "replay_deltas": {
+    "log_sequence": -1.4551915228366852e-11,
+    "log_reconciliation": 0.0,
+    "objective_value": -1.4551915228366852e-11
+  },
+  "control": {
+    "branch_optimization": 84.1325,
+    "sequence_parameter_fit": 90.4488,
+    "root_scoring": 324.5548,
+    "root_profile_wait": 0,
+    "root_eta_bound": 0
+  },
+  "candidate": {
+    "branch_optimization": 68.2301,
+    "sequence_parameter_fit": 68.9365,
+    "root_scoring": 16.0751,
+    "root_profile_wait": 0.6151,
+    "root_eta_bound": 1.5659
+  },
+  "measurements": [
+    {
+      "wall": 257.39,
+      "cpu": 597.43,
+      "competing_cores": 3.0781693150425737,
+      "max_process_rss_kib": 429756,
+      "aggregate_rss_kib": 438100,
+      "rf_truth": 38,
+      "executable": "9312280690af70abb6eaf6abc00387ca17054c6633f3574ec6251fc1677326ae",
+      "tree_sha256": "d7d860ed77ff7d78926c14b8e3893e66e9e81d7804772691fb5c54c927297717",
+      "job": "135852580",
+      "method": "v57",
+      "host": "node-abe13",
+      "rf_between": 8,
+      "common": -80102.80550478214,
+      "fits": {
+        "emitted": -79420.563,
+        "equal": -79404.5054
+      },
+      "dtl": {
+        "tips": 247,
+        "roots": 491,
+        "score": -698.3001047821465,
+        "fresh": -698.3001047821465,
+        "ascertainment": 0.16824839291921767
+      },
+      "native": {
+        "feasible": true,
+        "log_sequence": -79404.64028157931,
+        "log_reconciliation": -663.5271409715963,
+        "log_ascertainment_correction": 0.0608120979449697,
+        "log_parameter_prior": 0,
+        "objective_value": -80068.1674225509,
+        "objective_kind": "joint_tree_ml"
+      },
+      "eta": 0.03558845894951432,
+      "root_evaluations": 26610,
+      "trace": "cc4df5e27cb4466dfecedf37c772b740020cec691395b2a1dbe85f60d79a9eaf"
+    },
+    {
+      "wall": 60.63,
+      "cpu": 443.28999999999996,
+      "competing_cores": 0.3270658090226475,
+      "max_process_rss_kib": 167732,
+      "aggregate_rss_kib": 1380732,
+      "rf_truth": 42,
+      "executable": "964ad7dcbd21ac69326dba42ca341cc0820663bd58ae9769d4b7e49a44c0e524",
+      "tree_sha256": "f441b5811651442030d7fddbba669d33532dd1f2ab85e90951a3bfe6b5cebfa6",
+      "job": "135852580",
+      "method": "gx",
+      "host": "node-abe13",
+      "rf_between": 8,
+      "common": -80100.49808732136,
+      "fits": {
+        "emitted": -79431.0851,
+        "equal": -79415.0758
+      },
+      "dtl": {
+        "tips": 247,
+        "roots": 491,
+        "score": -685.4222873213605,
+        "fresh": -685.4222873213605,
+        "ascertainment": 0.16824839291921767
+      }
+    }
+  ],
+  "protocol_sha256": "f09f349b2d9cc441027707823ec0c3fe19f52a279c0ca10f40948112e87ef566"
+}
