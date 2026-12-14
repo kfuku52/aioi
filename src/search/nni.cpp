@@ -324,7 +324,12 @@ public:
         const auto* backend=dynamic_cast<const UndatedDtl*>(model.reconciliation);
         if(!backend || backend->extinction().size()<31 || backend->extinction().size()>511) return;
         try {
-            const std::size_t cap=backend->extinction().size()<63 ? 4 : 64;
+            std::size_t cap=64;
+            if(backend->extinction().size()<63) {
+                // When the contraction guard precludes screening, every full
+                // scan still has to profile all roots in the original order.
+                cap=count_>=512 && backend->linear_solver_statistics().contraction_bound>=.8 ? 8 : 4;
+            }
             const auto width=std::min<std::size_t>({options.spr_scoring_workers,cap,count_});
             group_=width>8?roots_per_group:1;
             if(width>8 && std::getenv("AIOI_DYNAMIC_ROOTS"))

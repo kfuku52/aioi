@@ -1,3 +1,20 @@
+## December 15 — Wider DTLX root scans when η screening is unavailable
+
+Eligible positive-transfer scans on 31–62 species-tree nodes can
+use up to eight workers at 512 or more root positions when the
+contraction bound rules out screening. In two [502-copy Shirokane
+pairs](validation/wide-roots-20261215.md) all four searches reached
+ordinary stopping. GTR+R4 root scoring took 341.31 → 197.04 s and
+whole time was 1027.57 → 873.24 s. LG+R4 root scoring took
+39.50 → 24.84 s and whole time was 905.54 → 865.56 s. Both
+candidates saw less competing activity, used slightly more CPU
+and added 7–12 MiB to peak RSS. Fitted scores, branch-labelled
+trees and ordered traces matched within each pair. The shorter
+Mac restart showed no overall gain. Apple Release passed 111/111
+tests, GCC 13.2 passed 78/78, and the [standing JC audit](five_method_comparison.md)
+verified all 560 rows on each platform. The published-version study
+is unchanged.
+
 ## December 15 — Automatic η bounds on 31–62 species-tree nodes
 
 The nine-point upper bound now applies to eligible positive-transfer

@@ -114,8 +114,9 @@ RF was zero and RF to the panel start was 274. The separate replay
 agreed within 2 × 10⁻¹¹.
 
 All 4/4 full searches in these two pairs completed without a failure
-or timeout. Separate 502-copy DNA and protein full searches were
-still running when this report was written and are excluded here.
+or timeout. The separate 502-copy DNA and protein full searches
+finished later and are reported in the
+[follow-up](wide-roots-20261215.md#previous-screen-on-the-same-family).
 
 All 111 Apple Release tests and 78 Linux Release tests passed.
 The installed Mac build passed the [standing audit](../five_method_comparison.md)

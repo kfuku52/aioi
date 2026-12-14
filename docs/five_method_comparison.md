@@ -1,3 +1,46 @@
+## December 15 — Eight workers for unscreened DTLX root profiles
+
+The installed AppleClang 21 Release binary ran the standing JC panel
+with `benchmarks/generax/fair_compare.py --aioi` on Apple M2 Max.
+All 560 rows ran fresh on December 15, 2026, 08:43:48–08:46:47 JST,
+under epoch `profile-20261215-0843-wide15`. The means give each of
+20 families equal weight. Each input had one worker and a 60 s ceiling.
+GeneRax stopped natively, and aioi had a limit of 500,000 evaluations.
+Work consumed differed.
+
+| Method | Version | Completed | Normalized RF | Quartet error | Wall s | Process peak MiB | η MAE |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.0628 | 0.1767 | 11.25 | — |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.0466 | 0.1832 | 11.29 | — |
+| aioi DL | 0.1.57-dev | 112/112 | 0.1336 | 0.0667 | 0.2582 | 7.17 | — |
+| aioi DTL | 0.1.57-dev | 112/112 | 0.1046 | 0.0510 | 0.2383 | 7.45 | — |
+| aioi DTLX | 0.1.57-dev | 112/112 | 0.0866 | 0.0426 | 0.5885 | 9.12 | 0.1716 |
+
+No missing, partial, timed-out or failed runs. The audit verified
+560 complete inventories, 560 process peaks and 1,120 RF distances.
+All 560 scientific rows and 336 fitted aioi diagnostic and ordered
+trace pairs matched the December 14 reference. The one-worker panel
+does not activate the new path. The [eight-core measurements](validation/wide-roots-20261215.md)
+cover both sequence models.
+
+Shirokane job 135896660 ran the same panel with the same limits and
+averaging on core 0 of node-08c0c using build 135896654. The control ran
+all 560 records fresh on December 15, 2026, 08:47:48–08:52:53 JST.
+The candidate reused the 224 GeneRax records from that run after
+checking execution keys and output inventories. All 336 candidate
+aioi records ran fresh at 08:53:12–08:57:22 JST. All 560 scientific
+results matched within this Linux pair, including 336 fitted states
+and ordered traces. No missing, partial, failed or timed-out rows.
+The following means are for the Linux candidate run.
+
+| Method | Version | Completed | Normalized RF | Quartet error | Wall s | Process peak MiB | η MAE |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.0628 | 0.2180 | 13.88 | — |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0939 | 0.0441 | 0.2244 | 13.95 | — |
+| aioi DL | 0.1.57-dev | 112/112 | 0.1336 | 0.0667 | 0.4515 | 10.17 | — |
+| aioi DTL | 0.1.57-dev | 112/112 | 0.1046 | 0.0510 | 0.4322 | 10.23 | — |
+| aioi DTLX | 0.1.57-dev | 112/112 | 0.0866 | 0.0426 | 1.1686 | 11.45 | 0.1716 |
+
 ## December 15 — Automatic η bounds on smaller species trees
 
 The installed AppleClang 21 Release build ran the standing JC panel with

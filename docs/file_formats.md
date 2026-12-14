@@ -136,10 +136,14 @@ can also parallelize root profiles below 253 gene tips. This requires the
 default cache settings and no explicit memory or CPU-time limit. Where
 the [η bounds](validation/auto-eta-root-envelope-20261211.md) apply,
 the search charges nine samples per root and fully profiles competitive
-roots. This includes eligible positive-transfer scans on
+roots. The sampling charge can change evaluation counts and the
+result at a fixed cap. Eligible positive-transfer scans on
 [31–62 species-tree nodes](validation/small-species-eta-20261215.md)
-with up to four workers. This can change evaluation counts and the
-result at a fixed cap.
+use up to four workers when screening is possible. If the contraction
+bound is at least 0.8, screening is disabled. With at least 512 root
+positions, these scans can use [up to eight workers](validation/wide-roots-20261215.md)
+to evaluate full profiles in parallel. Root selection still follows
+the original candidate order.
 Effective widths
 depend on the stage, available candidate work, and cache and memory limits.
 `runtime.spr_scoring_workers` records the largest candidate scoring width
