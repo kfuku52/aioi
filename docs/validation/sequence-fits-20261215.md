@@ -61,6 +61,26 @@ parameters with `26e6209a` reproduced both likelihood terms and the
 joint score within 3 × 10⁻¹¹. These checks establish agreement on this
 input. No global optimality guarantee follows.
 
+### Combined change on Shirokane
+
+Job 135888653.1 on node-700f1 (Xeon 6966P-C) used the same command
+and limits, with the candidate first and last. All 4/4 runs reached
+the same ordinary stop at 46 rounds. The 247-copy mean wall time
+fell by 25.3% (1.34×). Both orders favored the new build. The
+candidate saw slightly less competing activity.
+
+| Build | Wall s in execution order | Mean wall s | Mean CPU s | Peak MiB | Other cores | Fit s | Branch s |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Control | 251.73, 250.62 | 251.18 | 577.78 | 428 | 3.12 | 65.55 | 68.09 |
+| Integrated | 188.42, 186.73 | 187.58 | 518.29 | 400 | 2.86 | 32.16 | 39.65 |
+
+The two control runs reproduced the isolated control. Both integrated
+runs reproduced the isolated compact-fit tree with lengths, fitted
+joint score, evaluation count and raw trace. Unrooted RF was zero
+between builds and 38 to truth. Separate likelihood replay errors
+were below 3 × 10⁻¹¹. The installed Linux build also passed the
+[paired JC audit](../five_method_comparison.md) on job 135888657.
+
 ## 10,000-tip protein searches on Shirokane
 
 Use the same eight-thread seed-0 ML interface with `--model LG+R4`,
@@ -117,3 +137,38 @@ exercise model trials and compare deferred branch sweeps against
 eager pruning. The [standing five-method audit](../five_method_comparison.md)
 verified 560/560 results. These are development runs kept separate
 from the frozen public-version benchmark.
+
+## Direct comparison after integration
+
+Shirokane job 135889550.1 ran the [same direct comparison](dna-shirokane-20261215.md#direct-comparison-with-generax)
+on the 247-copy holdout using build 135888652, commit `00554354`.
+It used the same eight physical EPYC 9654 cores on node-15268, aioi first,
+with 6,800 s per program. Aioi used `--nni-batching positive-start`
+here. Both programs reached their ordinary stops. A stale build ID
+in the first submission (135889281.1) triggered the executable check
+before inference. The corrected study used a fresh directory,
+updated build and patch hashes, and retained the check.
+
+| Program | Version | Wall s | CPU s | Peak MiB | Other cores | Truth RF | Common DTL log likelihood |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| aioi DTLX | 0.1.57-dev | 340.99 | 919.09 | 404 | 1.81 | 38 | −80102.8051 |
+| GeneRax DTL | 2.1.3 | 44.68 | 343.22 | 812 | 0.21 | 42 | −80100.4969 |
+
+Aioi took 7.63 times the elapsed time of GeneRax in this allocation.
+The aioi executable, fitted tree, native score and raw trace matched
+the integrated runs above.
+The pair had different competing loads. In particular, the [earlier
+direct pair](dna-root-20261215.md#direct-comparison-after-the-change)
+used another CPU model. Comparing those ratios would confound
+hardware and code changes. The peak is maximum process RSS for aioi
+and sampled aggregate MPI RSS for GeneRax. Aggregate RSS can count
+shared pages more than once.
+
+The two trees differed by RF 8. Aioi recovered four more RF units
+relative to the generating tree. GeneRax scored 2.308 log units
+higher on the common criterion. For each returned topology we
+checked the two fixed-topology IQ-TREE 3.1.4 GTR+FO+R4 refits,
+using the better of the reported and uniform starting lengths.
+We added the best fixed-rate DTL score over all 491 roots and
+verified a fresh evaluation. The original aioi DTLX objective was
+−80068.16437777. The common criterion uses a different model.

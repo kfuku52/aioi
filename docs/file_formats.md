@@ -135,8 +135,11 @@ four threads and 128 root candidates, eligible automatic-η DTLX searches
 can also parallelize root profiles below 253 gene tips. This requires the
 default cache settings and no explicit memory or CPU-time limit. Where
 the [η bounds](validation/auto-eta-root-envelope-20261211.md) apply,
-the search charges the sampled scores and fully profiles competitive
-roots. This can change evaluation counts and the result at a fixed cap.
+the search charges nine samples per root and fully profiles competitive
+roots. This includes eligible positive-transfer scans on
+[31–62 species-tree nodes](validation/small-species-eta-20261215.md)
+with up to four workers. This can change evaluation counts and the
+result at a fixed cap.
 Effective widths
 depend on the stage, available candidate work, and cache and memory limits.
 `runtime.spr_scoring_workers` records the largest candidate scoring width
@@ -174,10 +177,11 @@ three reconciliation candidates before an ordinary unrestricted stop. The
 continuous-gain tolerance is 0.03 log units. As in other modes, reaching a
 time or evaluation limit returns a partial result with its stop reason.
 This mode groups identical subtree patterns during eligible fixed-branch
-model trials. LG+R4 requires at least 500 tips. Below 500 tips GTR+R4 requires
-at least 64 compressed patterns, shared incremental pruning and no
-pattern blocking or explicit memory budget. Branch sweeps can defer
-ancestor updates while profiling an edge and retain BEAGLE verification.
+model trials. LG+R4 can use these groups from 500 tips. Below 500 tips
+GTR+R4 requires at least 64 compressed patterns, shared incremental
+pruning and no pattern blocking or explicit memory budget. Branch sweeps
+can defer ancestor updates while profiling an edge and retain BEAGLE
+verification.
 Eligible AVX protein sweeps with a shared native root, at least 4,096 tips
 and 192 compressed patterns can reuse projected rows within the existing
 12 MiB data limit. Rounding during model fitting can change fitted

@@ -122,7 +122,6 @@ void check_parallel_root_profiles(unsigned species_tips=32,unsigned tips=253) {
                    aioi::canonical_newick(parallel.tree,true)==aioi::canonical_newick(serial.tree,true),
                    "Small species-tree root profiles changed the ordered result");
         }
-        return;
     }
     // Exercise both the short initial allowance and the reuse of ready slots
     // across batches before an incomplete root is handled by the serial path.
@@ -130,6 +129,7 @@ void check_parallel_root_profiles(unsigned species_tips=32,unsigned tips=253) {
     for(const std::size_t cap:{181,421,tips<200 ? 2600 : 5200}) {
         const auto [serial,serial_eta]=run(1,cap);
         for(const auto workers:{4u,16u,64u}) {
+            if(species_tips<32 && workers>4) break;
             const auto [parallel,parallel_eta]=run(workers,cap);
             expect(parallel.root_eta_workers_used==workers && parallel.root_eta_evaluations==cap-1 &&
                    parallel.root_candidates>(cap==181?4:cap==421?12:128) && parallel.stop_reason=="max-evaluations",

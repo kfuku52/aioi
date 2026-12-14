@@ -1,11 +1,29 @@
+## December 15 — Automatic η bounds on 31–62 species-tree nodes
+
+The nine-point upper bound now applies to eligible positive-transfer
+scans on smaller species trees, retaining the four-worker ceiling
+and numerical checks. The [400-copy empirical search](validation/small-species-eta-20261215.md)
+with automatic η and SPR reached ordinary stopping on eight Shirokane
+cores in 319.75 → 285.15 s. Peak RSS was 761 → 759 MiB. In separate
+NNI restarts, mean wall time fell by 38.2% over two execution orders.
+Fitted parameters, trees with lengths and scores matched exactly.
+The ordered traces agreed after excluding evaluation indices.
+The 431-copy full search and 502-copy capped restart did not use the
+screen. The 431-copy pair took 468.32 → 469.98 s with identical raw
+traces. Release passed 111/111 tests on Apple Silicon, 78/78 on Linux
+(build 135889098) and the [560-run JC audit](five_method_comparison.md).
+
 ## December 15 — FreeRate model fitting and branch sweeps
 
 Eligible adaptive GTR+R4 fits below 250 tips can group fixed-tree
 subpatterns and defer ancestor recomputation during branch profiling.
 On the [247-copy DNA simulation](validation/sequence-fits-20261215.md),
 eight-thread Shirokane tests isolated 12.9% and 10.0% reductions in
-mean elapsed time respectively on different hosts. The combined
-sequential M2 Max pair took 158.84 → 115.86 s with 614 → 459 MiB
+mean elapsed time respectively on different hosts. The integrated
+Shirokane comparison on one host averaged 251.18 → 187.58 s
+and peaked at 428 → 400 MiB. A [separate direct test](validation/sequence-fits-20261215.md#direct-comparison-after-integration)
+took 340.99 s for aioi DTLX and 44.68 s for GeneRax DTL on EPYC.
+The sequential M2 Max pair took 158.84 → 115.86 s with 614 → 459 MiB
 peak RSS. The trees had RF zero between builds and 38 to truth.
 Model fitting changed scores and traces slightly. Deferred updates
 alone preserved both.

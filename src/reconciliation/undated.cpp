@@ -2218,7 +2218,7 @@ std::optional<std::vector<double>> UndatedDtl::search_positive_root_likelihoods(
 std::optional<std::vector<double>> UndatedDtl::root_eta_bound_samples(
         const RootCandidates& roots,double eta) const {
     const auto& p=*impl_;
-    if(!p.optimized || !p.reuse_inside || p.n<63 || p.n>511 ||
+    if(!p.optimized || !p.reuse_inside || p.n<31 || p.n>511 ||
        !(eta>0 && eta<1.) || p.hidden_bound>=.8 ||
        p.optimized_solve!=OptimizedSolve::tree_elimination || MemoryBudget::current() ||
        detail::CpuBudget::expired()) return std::nullopt;

@@ -1,3 +1,28 @@
+## December 15 — Automatic η bounds on smaller species trees
+
+The installed AppleClang 21 Release build ran the standing JC panel with
+`benchmarks/generax/fair_compare.py --aioi` on Apple M2 Max. All 560
+records ran fresh on December 15, 2026, 08:05:18–08:08:12 JST,
+under epoch `branch-20261215-0751-bound15`. Each input had one worker and
+60 seconds. Aioi allowed 500,000 evaluations and GeneRax used native
+stopping. Consumed work differed. Each of 20 families contributes
+equally to each mean.
+
+| Method | Version | Completed | Normalized RF | Quartet error | Wall s | Process peak MiB | η MAE |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.0628 | 0.1729 | 11.24 | — |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.0466 | 0.1789 | 11.28 | — |
+| aioi DL | 0.1.57-dev | 112/112 | 0.1336 | 0.0667 | 0.2460 | 7.14 | — |
+| aioi DTL | 0.1.57-dev | 112/112 | 0.1046 | 0.0510 | 0.2307 | 7.41 | — |
+| aioi DTLX | 0.1.57-dev | 112/112 | 0.0866 | 0.0426 | 0.5747 | 9.40 | 0.1716 |
+
+No records were missing, failed, partial or timed out. The audit
+verified all inventories, process peak measurements and 1,120 RF
+distances. All 560 scientific rows and 336 fitted aioi diagnostics
+and ordered traces matched the December 14 control. One worker cannot
+activate the new screen. See the [eight-thread tests](validation/small-species-eta-20261215.md)
+for measurements of that change.
+
 ## December 15 — GTR+R4 model trials and branch sweeps
 
 On December 15, 2026, 07:51:58–07:55:07 JST, the installed AppleClang 21
@@ -23,6 +48,23 @@ All 560 scientific results and 336 fitted aioi diagnostic and ordered
 trace pairs matched the December 14 reference. The JC panel checks
 regression coverage. The [eight-thread FreeRate tests](validation/sequence-fits-20261215.md)
 exercise the changed paths directly.
+
+Shirokane job 135888657 repeated this audit with build 135888652
+on one pinned core of node-0e153 using the same limits, panel and averaging.
+The control ran all 560 rows fresh on December 15, 07:55:56–08:00:51
+JST. The candidate reused its 224 verified GeneRax records and ran
+336 fresh aioi rows at 08:01:09–08:05:10 JST. All 560 scientific
+records and all 336 fitted states and ordered traces agreed within
+the Linux comparison. No rows were missing, partial, failed or
+timed out. These are the candidate results for this host.
+
+| Method | Version | Completed | Normalized RF | Quartet error | Wall s | Process peak MiB | η MAE |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.0628 | 0.2069 | 13.91 | — |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0939 | 0.0441 | 0.2129 | 13.96 | — |
+| aioi DL | 0.1.57-dev | 112/112 | 0.1336 | 0.0667 | 0.4353 | 10.17 | — |
+| aioi DTL | 0.1.57-dev | 112/112 | 0.1046 | 0.0510 | 0.4159 | 10.24 | — |
+| aioi DTLX | 0.1.57-dev | 112/112 | 0.0866 | 0.0426 | 1.1250 | 11.46 | 0.1716 |
 
 ## December 15 — Root profiles below 253 gene copies
 

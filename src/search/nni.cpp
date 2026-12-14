@@ -441,7 +441,7 @@ private:
 
     void prepare_screen(const JointScore& feasible) {
         const auto* dtl=dynamic_cast<const UndatedDtl*>(model_.reconciliation);
-        if(!dtl || dtl->extinction().size()<63 || dtl->linear_solver_statistics().contraction_bound>=.8 ||
+        if(!dtl || dtl->extinction().size()<31 || dtl->linear_solver_statistics().contraction_bound>=.8 ||
            !std::isfinite(feasible.objective) || std::fegetround()!=FE_TONEAREST) return;
         TimingScope timing(TimingPhase::root_eta_bound);
         const auto& tree=lanes_.front()->cursor.tree();
