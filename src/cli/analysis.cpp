@@ -900,6 +900,7 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
                 // supplied tree, charging all trials to the same overall cap.
                 const auto remaining=search_cap-result.evaluations;
                 std::size_t positive_evaluations=0;bool positive_improved=false;
+                std::string positive_stop;
                 if(!detail::CpuBudget::expired()&&!result.budget_exhausted&&remaining>=result.evaluations&&search_model.eta<=1e-5) {
                     const auto kept_substitution=substitution_parameters;const auto kept_rates=parameters;const double kept_eta=search_model.eta;
                     auto kept_estimator=std::move(estimator);
@@ -909,9 +910,14 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
                     auto positive_options=effective_search;positive_options.root_search=options.root_search;positive_options.max_evaluations=remaining;
                     if(options.batch_nni_positive_start_only) {
                         positive_options.nni_batching=true;
+                        if(report.reconciliation=="DTLX" && search.spr_adaptive_fitting &&
+                           search.spr_stop_gain>0 && search.spr_radius==0 && options.threads>=4 &&
+                           !options.max_cpu_seconds && !options.memory_limit && !search.mad_rooting)
+                            positive_options.restart_incumbent=result.score.objective;
                         positive_options.nni_prefit=options.search.nni_prefit;
                     }
                     const auto positive=tracked_search(initial_tree,search_model,positive_options,"dtlx_positive_start");positive_evaluations=positive.evaluations;
+                    if(positive_options.restart_incumbent) positive_stop=positive.stop_reason;
                     result.evaluations+=positive.evaluations;result.accepted_moves+=positive.accepted_moves;result.branch_updates+=positive.branch_updates;result.rounds+=positive.rounds;
                     result.rescue_candidates+=positive.rescue_candidates;result.root_moves+=positive.root_moves;result.spr_moves+=positive.spr_moves;result.root_candidates+=positive.root_candidates;result.topology_candidates+=positive.topology_candidates;result.root_eta_evaluations+=positive.root_eta_evaluations;result.local_msc_selected+=positive.local_msc_selected;result.local_msc_selection_rounds+=positive.local_msc_selection_rounds;
                     positive_improved=positive.score.objective>result.score.objective+1e-8;
@@ -924,7 +930,7 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
                     if(positive.budget_exhausted) {result.budget_exhausted=true;result.stop_reason="positive-eta-start-"+positive.stop_reason;}
                     result.trace.push_back("{\"schema_version\":\"0.1.0\",\"software_version\":" + json_string(software_version) + ",\"model_id\":\"search-cached-verified\",\"action\":\"positive-eta-start-best\",\"evaluation\":"+std::to_string(result.evaluations)+",\"objective\":"+number(result.score.objective)+"}");
                 }
-                dtlx_initialization="{\"policy\":"+json_string(report.reconciliation=="DLX"?"adaptive_full_DL_with_sequence_seed_then_root_eta_profiled_DLX":"adaptive_full_DTL_with_sequence_seed_then_root_eta_profiled_DTLX")+",\"boundary_evaluations\":"+std::to_string(incumbent.evaluations)+",\"boundary_evaluation_cap\":"+std::to_string(boundary_options.max_evaluations)+",\"boundary_sequence_seed\":"+boundary_seed_diagnostics+",\"boundary_stop_reason\":"+json_string(incumbent.stop_reason)+",\"boundary_objective\":"+number(incumbent_objective)+",\"positive_start_eta\":0.2,\"positive_start_evaluations\":"+std::to_string(positive_evaluations)+",\"positive_start_improved\":"+(positive_improved?"true":"false")+",\"positive_start_skip_policy\":\"skip_if_eta_positive_or_remaining_less_than_completed_boundary_and_X_cost\",\"shared_evaluation_cap\":"+std::to_string(options.search.max_evaluations)+",\"accuracy_guaranteed\":false}";
+                dtlx_initialization="{\"policy\":"+json_string(report.reconciliation=="DLX"?"adaptive_full_DL_with_sequence_seed_then_root_eta_profiled_DLX":"adaptive_full_DTL_with_sequence_seed_then_root_eta_profiled_DTLX")+",\"boundary_evaluations\":"+std::to_string(incumbent.evaluations)+",\"boundary_evaluation_cap\":"+std::to_string(boundary_options.max_evaluations)+",\"boundary_sequence_seed\":"+boundary_seed_diagnostics+",\"boundary_stop_reason\":"+json_string(incumbent.stop_reason)+",\"boundary_objective\":"+number(incumbent_objective)+",\"positive_start_eta\":0.2,\"positive_start_evaluations\":"+std::to_string(positive_evaluations)+(positive_stop.empty()?"":",\"positive_start_stop_reason\":"+json_string(positive_stop))+",\"positive_start_improved\":"+(positive_improved?"true":"false")+",\"positive_start_skip_policy\":\"skip_if_eta_positive_or_remaining_less_than_completed_boundary_and_X_cost\",\"shared_evaluation_cap\":"+std::to_string(options.search.max_evaluations)+",\"accuracy_guaranteed\":false}";
             }
         } else result=tracked_search(std::move(tree),search_model,search,"primary_search");
     }

@@ -1,6 +1,7 @@
 #include <cstdlib>
 #include <map>
 #include "aioi/version.hpp"
+#include "aioi/detail/restart.hpp"
 #include "aioi/detail/spr_dtl_neighborhood.hpp"
 #include "aioi/detail/cpu_budget.hpp"
 #include "aioi/search.hpp"
@@ -1128,11 +1129,16 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
     // Initialization and the first neighborhood may cost more than the size
     // estimate. Let that calibration round use the stage's hard ceiling.
     std::size_t peak_round_work=0;
+    detail::PositiveRestart restart;
+    bool release_restart=false;
     auto finish_improving_round=[&](std::size_t start,double starting_score) {
         ++result.completed_rounds;
         // A material local gain resets progress towards the practical stop.
         if(adaptive&&parameters_active&&options.spr_stop_gain>0.) {
             const double gain=result.score.objective-starting_score;
+            if(options.restart_incumbent)
+                release_restart=restart.release(*options.restart_incumbent-result.score.objective,
+                                                gain,options.spr_stop_gain,scanned_unrestricted);
             if(gain>=options.spr_stop_gain) small_full_rounds=0;
             else if(scanned_unrestricted) ++small_full_rounds;
         }
@@ -1154,6 +1160,11 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
     };
     for(std::size_t round=0;round<options.max_rounds;++round) {
         if(stop_cpu()) return result;
+        if(release_restart) {
+            result.stop_reason="uncompetitive-positive-restart";
+            trace("stop");
+            return result;
+        }
         if(small_full_rounds>=2) {
             const double before=result.score.objective;
             if(!fit()||!all_branches(3)) return result;

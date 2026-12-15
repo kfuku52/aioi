@@ -1,3 +1,28 @@
+## December 16 — Optional DTLX restart
+
+The installed Release candidate built from `15067bfd` plus the restart
+change ran the full JC suite on Apple M2 Max with
+`benchmarks/generax/fair_compare.py --aioi`. Epoch
+`profile-20261215-0843-restart2-1215-2046` covered December 15,
+20:46:30–20:49:27 JST. All 560 runs were fresh. There were no partial,
+missing, failed or timed-out results. All 560 scientific records and
+336 Aioi fitted states and traces matched the regression reference.
+
+| Method | Version | Completed | Normalized RF | Quartet error | Wall s | Process peak MiB | η MAE |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.0628 | 0.1739 | 11.24 | — |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.0466 | 0.1800 | 11.29 | — |
+| aioi DL | 0.1.57-dev | 112/112 | 0.1336 | 0.0667 | 0.2531 | 7.25 | — |
+| aioi DTL | 0.1.57-dev | 112/112 | 0.1046 | 0.0510 | 0.2361 | 7.54 | — |
+| aioi DTLX | 0.1.57-dev | 112/112 | 0.0866 | 0.0426 | 0.5850 | 9.46 | 0.1716 |
+
+Means weight the 20 families equally. Each process used one worker
+with a 60 s wall ceiling. GeneRax stopped natively and Aioi allowed up
+to 500,000 evaluations. Actual time and work varied. Another analysis
+used about one CPU on this Mac. This single-worker panel checks regression
+behavior. The [eight-core study](validation/positive-restart-20261216.md)
+exercises the restart change.
+
 ## December 15 — External substitution starting values
 
 The installed AppleClang Release build from `96b6443d` ran the standing JC

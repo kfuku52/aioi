@@ -1,5 +1,6 @@
 #include "aioi/detail/cpu_budget.hpp"
 #include "aioi/search.hpp"
+#include "aioi/detail/restart.hpp"
 #include <cmath>
 #include <iostream>
 #include <stdexcept>
@@ -15,6 +16,19 @@ void require(bool condition,const char* message) {
 }
 }
 int main() {try {
+    {
+        aioi::detail::PositiveRestart restart;
+        require(!restart.release(100,.1,1,true),"released after one round");
+        require(!restart.release(100,.1,1,true),"released after two rounds");
+        require(!restart.release(100,.1,1,false),"released on a local round");
+        require(!restart.release(100,1.,1,true),"material improvement must reset progress");
+        require(!restart.release(100,.1,1,true),"failed to reset after material gain");
+        require(!restart.release(100,.1,1,false),"two rounds since reset");
+        require(!restart.release(4,.1,1,true),"threshold tie must continue");
+        require(!restart.release(-1,.1,1,true),"winner must continue");
+        require(restart.release(4.1,.1,1,true),"uncompetitive restart failed to stop");
+        require(!restart.release(10,.1,0,true),"disabled stop gain");
+    }
     using aioi::detail::CpuBudget;
     {
         CpuBudget outer(10,cpu_clock,5,wall_clock);

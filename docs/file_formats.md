@@ -89,6 +89,18 @@ requires an eligible search and a budget of at least 200 evaluations.
 `search_budget.stages[].nni_batching_enabled` records the setting for
 each stage. The same restriction applies to `--nni-prefit on`.
 
+With DTLX, `--nni-batching positive-start` can end a losing extra start
+early. This requires unrestricted adaptive SPR, a positive
+`--spr-stop-gain`, at least four requested threads, no CPU or memory
+limit and no MAD weighting. Three consecutive improving rounds must
+each gain less than the threshold. The last round must scan unrestricted
+SPR and the start must still trail the incumbent by more than four
+times that threshold. A larger gain resets the count. This heuristic can
+miss a later recovery. The extra start records its stop reason in
+`dtlx_initialization.positive_start_stop_reason` when this rule is enabled.
+An early release reports `uncompetitive-positive-restart` and retains the
+incumbent. It does not exhaust the search budget.
+
 `--nni-prefit on` refines the center branch of up to eight top-ranked single
 NNI candidates before forming a batch. It also refines the incident branches
 when that first fit leaves the candidate within one log unit of the incumbent

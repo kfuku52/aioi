@@ -1,3 +1,19 @@
+## December 16 — Optional positive-start stopping
+
+DTLX with `--nni-batching positive-start` and a positive adaptive SPR
+threshold can release a trailing restart after three small gains.
+The last round must be unrestricted. The [eligibility rules](file_formats.md)
+leave the primary search and default stop threshold unchanged.
+
+The [Shirokane comparison](validation/positive-restart-20261216.md)
+completed 11/11 pairs on eight physical cores. Both orders of the
+253-tip DNA simulation saved 9.2–10.3% wall time. No other input
+triggered the heuristic. All six winning restarts were retained and
+all fits and trees agreed. The sample cannot rule out a missed late
+recovery on other inputs. AppleClang Release passed 113/113 CTests,
+GCC 13.2.0 passed 79/79 native tests and the
+[five-method regression](five_method_comparison.md) passed 560/560.
+
 ## December 15 — GeneGalleon substitution model handoff
 
 Commits `8f78121f` and `96b6443d` implement [one-line GTR and LG

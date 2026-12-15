@@ -45,6 +45,8 @@ struct SearchOptions {
     bool parallel_root_profiles=false;
     bool pad_cold_lg_nni_rechecks=false;
     bool batch_fixed_positive_roots=false;
+    // Only the optional, losing restart can release its remaining budget.
+    std::optional<double> restart_incumbent;
 };
 struct SearchResult {
     Tree tree;JointScore score;std::size_t evaluations=0,accepted_moves=0,branch_updates=0,rounds=0;
