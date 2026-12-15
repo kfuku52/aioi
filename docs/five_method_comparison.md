@@ -1,3 +1,27 @@
+## December 16 — Medium-tree SPR bounds
+
+The installed Release build of `6e349434` plus the SPR bound ran
+`benchmarks/generax/fair_compare.py --aioi` on Apple M2 Max from
+08:41:18 to 08:44:17 JST. Epoch `profile-20261216-bound6-1216-0837`
+used the full JC suite. All 560 runs were fresh and verified with no
+partial, missing, failed or timed-out results. All 560 scientific records
+and 336 Aioi fitted states and ordered traces matched the reference.
+
+| Method | Version | Completed | Normalized RF | Quartet error | Wall s | Process peak MiB | η MAE |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.0628 | 0.1759 | 11.24 | — |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.0466 | 0.1850 | 11.29 | — |
+| aioi DL | 0.1.57-dev | 112/112 | 0.1336 | 0.0667 | 0.2560 | 7.23 | — |
+| aioi DTL | 0.1.57-dev | 112/112 | 0.1046 | 0.0510 | 0.2370 | 7.53 | — |
+| aioi DTLX | 0.1.57-dev | 112/112 | 0.0866 | 0.0426 | 0.5975 | 9.53 | 0.1716 |
+
+These means give the 20 families equal weight. Each method had one
+worker and a 60 s ceiling. GeneRax used native stopping and Aioi allowed
+500,000 evaluations. Consumed time and work differed. Another analysis
+used about one CPU on the Mac. The JC regression does not exercise
+FreeRate screening. The [paired Shirokane validation](validation/spr-bounds-20261216.md)
+measures its effect on GTR+R4 and LG+R4.
+
 ## December 16 — Optional DTLX restart
 
 The installed Release candidate built from `15067bfd` plus the restart

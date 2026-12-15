@@ -631,7 +631,8 @@ struct SprSequenceLikelihood::Impl {
     unsigned workers_used=1;
     virtual ~Impl()=default;
     virtual std::optional<double> score(NodeId cut,NodeId target,std::size_t remaining)=0;
-    virtual std::optional<std::vector<double>> score_selected(std::span<const SprMove>)=0;
+    virtual std::optional<std::vector<double>> score_selected(
+        std::span<const SprMove>,std::span<const double> floors={},std::span<unsigned char> dropped={})=0;
 };
 
 template<unsigned States>
@@ -656,6 +657,8 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         std::vector<double> scores;
         std::vector<Step> neighborhood;
         bool sibling_identity;
+        std::vector<double> upper{},minimum{};
+        bool measuring=false;
     };
     const std::size_t radius;
     std::size_t cuts_per_batch;
@@ -945,6 +948,67 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         return cut;
     }
 
+    struct MatrixSlack { double reversal,split; };
+    std::vector<std::optional<MatrixSlack>> matrix_slack;
+    double site_mass=0.;
+    // For the stored matrices, bound the cost of reversing each path edge
+    // and replacing the last edge by a join at its midpoint. Nonnegative
+    // sums preserve a componentwise bound, including the mixture sum.
+    MatrixSlack edge_slack(const EdgeMatrices<States>& pair) const {
+        double rev=1.,mid=1.;
+        const auto& pi=model.frequencies;
+        for(unsigned k=0;k<4;++k) {
+            const auto& p=pair.full[k];
+            const auto& h=pair.half[k];
+            for(unsigned i=0;i<States;++i) for(unsigned j=i;j<States;++j) {
+                const double forward=pi[i]*p[j*States+i],reverse=pi[j]*p[i*States+j];
+                const double low=std::min(forward,reverse);
+                // A rounded zero is not a certificate for a short branch.
+                if(!(low>1.e-200)) {
+                    if(forward==0. && reverse==0. && model.rates[k]==0.) continue;
+                    if(forward==0. && reverse==0. && i!=j) {
+                        bool overlap=false;
+                        for(unsigned t=0;t<States;++t)
+                            overlap|=h[i*States+t]>0. && h[j*States+t]>0.;
+                        if(!overlap) continue;
+                    }
+                    return {INFINITY,INFINITY};
+                }
+                rev=std::max(rev,std::max(forward,reverse)/low);
+                double split=0;
+                for(unsigned t=0;t<States;++t)
+                    split+=pi[t]*h[i*States+t]*h[j*States+t];
+                mid=std::max(mid,split/low);
+            }
+        }
+        // Pad the rounded matrix dot products, including conversion to log.
+        constexpr double pad=256*States*std::numeric_limits<double>::epsilon();
+        return {std::log(rev)+pad,std::log(mid)+pad};
+    }
+    void protect_floors(Cut& cut) {
+        if(matrix_slack.empty()) {
+            matrix_slack.resize(tree.nodes.size());
+            for(double w:patterns.weights) site_mass+=w;
+        }
+        const auto p=*tree.nodes[cut.node].parent;
+        std::vector<double> path(tree.nodes.size());
+        // The traversal is parent-first. The suppressed parent contributes
+        // a new sibling edge, which must not use its original matrix.
+        const double sum_pad=512.*std::numeric_limits<double>::epsilon()*
+            static_cast<double>(States*tree.nodes.size()+patterns.masks.size());
+        for(const auto& step:cut.neighborhood) {
+            const auto id=step.node;
+            const auto parent=*tree.nodes[id].parent;
+            const bool fused=parent==p;
+            if(!fused && !matrix_slack[id]) matrix_slack[id]=edge_slack(edge[id]);
+            const auto error=fused?edge_slack(cut.sibling_edge):*matrix_slack[id];
+            const double above=path[fused?*tree.nodes[p].parent:parent];
+            path[id]=above+error.reversal;
+            auto& floor=cut.minimum[id];
+            if(std::isfinite(floor)) floor-=site_mass*(above+error.split+sum_pad);
+        }
+    }
+
     Cut prepare_selected_cut(std::span<const SprMove> moves) const {
         auto cut=prepare_cut(moves.front().pruned);
         const auto parent=*tree.nodes[cut.node].parent;
@@ -1003,7 +1067,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         for(std::size_t i=0;i<width;++i) {
             const auto row=large_local || large_broad_protein || cached_sites ? source_inside(sibling,begin,i) : inside[sibling*block+i];
             changed_full[i]=graft_project(cut.sibling_edge.full,row,cut.sibling_identity);
-            changed_half[i]=graft_project(cut.sibling_edge.half,row,cut.sibling_identity);
+            if(!cut.measuring) changed_half[i]=graft_project(cut.sibling_edge.half,row,cut.sibling_identity);
         }
         std::size_t path_slot=0;
         for(auto id=g;id!=cut.anchor;id=*tree.nodes[id].parent) {
@@ -1018,8 +1082,31 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             for(std::size_t i=0;i<width;++i) {
                 const auto row=product(left[i],right[i]);
                 above[i]=graft_project(full_matrix(id),row,identity);
-                midpoint[i]=graft_project(half_matrix(id),row,identity);
+                if(!cut.measuring) midpoint[i]=graft_project(half_matrix(id),row,identity);
             }
+        }
+        // A target's per-category contribution is bounded by the likelihood
+        // of the residual tree times the largest stem conditional. Both
+        // are independent of the target by stationarity and reversibility.
+        if (cut.measuring) {
+            const auto root_children=remaining_children(tree.root);
+            const auto left=toward_parent(root_children[0]),right=toward_parent(root_children[1]);
+            const auto stem=active_full+u*block;
+            double bound=0;
+            for(std::size_t i=0;i<width;++i) {
+                auto peak=stem[i];
+                for(unsigned k=0;k<4;++k) {
+                    const auto max=*std::max_element(peak.values[k],peak.values[k]+States);
+                    std::fill_n(peak.values[k],States,max);
+                }
+                const auto site=join_log_likelihood(model,left[i],right[i],peak);
+                if(!std::isfinite(site) || site < -1.e7) bound=INFINITY;
+                else bound+=patterns.weights[begin+i]*site;
+            }
+            cut.upper.push_back(bound);
+            for(auto id=sibling;id!=cut.anchor;id=(id==sibling?g:*tree.nodes[id].parent))
+                changed_slot[id]=Scratch::original_slot;
+            return true;
         }
         // By reversibility the tree can be scored at the graft midpoint.
         // A downward pass supplies the opposite side of every target edge.
@@ -1106,8 +1193,31 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         bool complete=true;
         if(radius || !cut.neighborhood.empty()) {
             if(radius) std::copy_n(source_outside.data()+outside_offset[cut.anchor],width,outside.data());
+            std::vector<unsigned char> needed;
+            if (!cut.minimum.empty()) {
+                needed.resize(tree.nodes.size());
+                const double tail=cut.upper[begin/block];
+                for(auto it=cut.neighborhood.rbegin();it!=cut.neighborhood.rend();++it) {
+                    const auto id=it->node;
+                    const double value=cut.scores[id];
+                    auto& floor=cut.minimum[id];
+                    // +infinity marks a removed target, including edges
+                    // needed only to reach descendants. A nonfinite score
+                    // itself must reach the ordinary full-score recheck.
+                    if(std::isfinite(floor) && std::isfinite(value) && std::isfinite(tail)) {
+                        const double pad=1.e-4+1.e-9*(std::abs(value)+std::abs(tail)+std::abs(floor));
+                        if(value+tail+pad<floor) floor=INFINITY;
+                    }
+                    if(floor!=INFINITY) needed[id]=1;
+                    if(needed[id]) {
+                        const auto parent=*tree.nodes[id].parent;
+                        needed[parent==p?g:parent]=1;
+                    }
+                }
+            }
             for(std::size_t i=0;i<cut.neighborhood.size();++i) {
                 const auto& step=cut.neighborhood[i];
+                if(!needed.empty() && !needed[step.node]) continue;
                 score_edge(step.node,step.other,step.parent_row,step.node_row,cut.scores[radius?i:step.node]);
             }
             complete=!stopped();
@@ -1130,8 +1240,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         return complete;
     }
 
-    void allocate_site_cache() {
-        constexpr std::size_t budget=2ull*1024*1024*1024;
+    void allocate_site_cache(std::size_t budget=2ull*1024*1024*1024) {
         const auto rows=2*full.size();
         const auto spans=std::min((patterns.masks.size()+block-1)/block,budget/(rows*sizeof(Site<States>)));
         if(!spans) return;
@@ -1144,10 +1253,16 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         }
     }
 
-    bool fill(NodeId first,std::size_t remaining,std::span<const SprMove> selected={}) {
+    bool fill(NodeId first,std::size_t remaining,std::span<const SprMove> selected={},
+              std::span<const double> floors={}) {
         TimingScope timing(TimingPhase::spr_midpoint_scoring);
         // Short tails have little time to amortize filling the immutable
         // site rows. Keep the existing block workspace on those passes.
+        // A filtered panel needs two site passes. Retain ordinary projections
+        // for later cuts on the same tree, but only for complete slabs.
+        if(!cached_sites && !floors.empty() && selected.size()>=4096 &&
+           patterns.taxa.size()<1000 && !MemoryBudget::current() && !radius)
+            allocate_site_cache(1024ull*1024*1024);
         if(try_cache_sites && selected.empty() && remaining>=1'000'000 &&
            remaining/order.size()>=3*cuts_per_batch) {
             try_cache_sites=false;
@@ -1177,6 +1292,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         const std::size_t local_capacity=large_local?2048:256;
         const auto capacity=std::min(radius?local_capacity:cuts_per_batch,
             std::max<std::size_t>(1,remaining/targets_per_cut));
+        const auto requested=selected;
         if(selected.empty()) {
             cuts.reserve(capacity);
             for(auto i=position[first];i<order.size()&&cuts.size()<capacity;++i) {
@@ -1191,6 +1307,19 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                 const auto count=static_cast<std::size_t>(end-selected.begin());
                 cuts.push_back(prepare_selected_cut(selected.first(count)));
                 selected=selected.subspan(count);
+            }
+        }
+        if(!floors.empty()) {
+            std::size_t next=0;
+            for(auto& cut:cuts) {
+                cut.minimum.assign(tree.nodes.size(),INFINITY);
+                while(next<requested.size() && requested[next].pruned==cut.node) {
+                    const auto id=requested[next].target;
+                    const double floor=floors[next];
+                    cut.minimum[id]=std::isfinite(floor)?std::min(cut.minimum[id],floor):-INFINITY;
+                    ++next;
+                }
+                protect_floors(cut);
             }
         }
         if(large_local) {
@@ -1220,82 +1349,96 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             wide_team.emplace();
             wide_team->start(count);
         }
-        for(std::size_t begin=0;begin<patterns.masks.size();begin+=block) {
-            if(CpuBudget::expired()) return false;
-            const auto width=std::min(block,patterns.masks.size()-begin);
-            const auto slab=begin/block;
-            const bool cached=slab<sites_ready.size();
-            const bool ready=cached && sites_ready[slab];
-            if(cached_sites) {
-                active_full=cached?cached_sites.get()+2*slab*full.size():full.data();
-                active_half=cached?active_full+full.size():half.data();
-            }
-            const auto prep_workers=count>8 || wide_local || parallel_broad || medium_team
-                ? std::max<std::size_t>(1,std::min(count,width/2)) : count;
-            if(!ready && (large_local || parallel_broad || medium_team) && prep_workers>1 && width>=2*prep_workers) {
-                // Each worker fills its site range in both passes. Graft
-                // scoring starts after the preparation workers have joined.
-                auto prepare=[&](std::size_t worker) {
-                    const auto first=worker*width/prep_workers;
-                    const auto last=(worker+1)*width/prep_workers;
-                    prepare_inside(begin,first,last);
-                    if(radius) prepare_original_outside(first,last);
+        auto score_pass=[&]() {
+            for(std::size_t begin=0;begin<patterns.masks.size();begin+=block) {
+                if(CpuBudget::expired()) return false;
+                const auto width=std::min(block,patterns.masks.size()-begin);
+                const auto slab=begin/block;
+                const bool cached=slab<sites_ready.size();
+                const bool ready=cached && sites_ready[slab];
+                if(cached_sites) {
+                    active_full=cached?cached_sites.get()+2*slab*full.size():full.data();
+                    active_half=cached?active_full+full.size():half.data();
+                }
+                const auto prep_workers=count>8 || wide_local || parallel_broad || medium_team
+                    ? std::max<std::size_t>(1,std::min(count,width/2)) : count;
+                if(!ready && (large_local || parallel_broad || medium_team) && prep_workers>1 && width>=2*prep_workers) {
+                    // Each worker fills its site range in both passes. Graft
+                    // scoring starts after the preparation workers have joined.
+                    auto prepare=[&](std::size_t worker) {
+                        const auto first=worker*width/prep_workers;
+                        const auto last=(worker+1)*width/prep_workers;
+                        prepare_inside(begin,first,last);
+                        if(radius) prepare_original_outside(first,last);
+                    };
+                    if(wide_team) wide_team->dispatch(prep_workers,prepare);
+                    else {
+                        std::vector<std::jthread> pool;
+                        pool.reserve(prep_workers-1);
+                        for(std::size_t worker=1;worker<prep_workers;++worker) pool.emplace_back(prepare,worker);
+                        prepare(0);
+                    }
+                } else if(!ready) {
+                    prepare_inside(begin,0,width);
+                    if(radius) prepare_original_outside(0,width);
+                }
+                if(ready) for(auto& worker:workers) set_outside_root(worker.outside.data(),outside_offset[tree.root],0,width);
+                if(cached) sites_ready[slab]=true;
+                std::atomic_bool cancelled=false;
+                if(count==1) {
+                    SprScoringActivity::Scope scoring(activity);
+                    for(auto& cut:cuts) if(!place(cut,begin,width,workers.front(),cancelled,true)) return false;
+                    continue;
+                }
+                // A worker exclusively owns its cuts and scratch. Each candidate's
+                // sites are accumulated in the same order for every worker count.
+                std::array<std::exception_ptr,64> errors{};
+                std::atomic_size_t next_cut=count;
+                auto run=[&](std::size_t worker) {
+                    SprScoringActivity::Scope scoring(activity);
+                    try {
+                        std::size_t i=worker;
+                        while(i<cuts.size()) {
+                            if(!place(cuts[i],begin,width,workers[worker],cancelled,worker==0)) break;
+                            // Broad scans have uneven cut costs. Give each worker its first
+                            // cut, then let the next available worker take another.
+                            i=count>4?next_cut.fetch_add(1,std::memory_order_relaxed):i+count;
+                        }
+                    } catch(...) {
+                        errors[worker]=std::current_exception();
+                        cancelled.store(true,std::memory_order_relaxed);
+                    }
                 };
-                if(wide_team) wide_team->dispatch(prep_workers,prepare);
+                workers_used=std::max(workers_used,static_cast<unsigned>(count));
+                if(auto* session=TimingSession::current()) session->note_concurrency(workers_used);
+                if(wide_team) wide_team->dispatch(count,run);
                 else {
                     std::vector<std::jthread> pool;
-                    pool.reserve(prep_workers-1);
-                    for(std::size_t worker=1;worker<prep_workers;++worker) pool.emplace_back(prepare,worker);
-                    prepare(0);
+                    for(std::size_t i=1;i<count;++i) pool.emplace_back(run,i);
+                    run(0);
                 }
-            } else if(!ready) {
-                prepare_inside(begin,0,width);
-                if(radius) prepare_original_outside(0,width);
+                for(const auto& error:errors) if(error) std::rethrow_exception(error);
+                if(cancelled.load(std::memory_order_relaxed)||CpuBudget::expired()) return false;
             }
-            if(ready) for(auto& worker:workers) set_outside_root(worker.outside.data(),outside_offset[tree.root],0,width);
-            if(cached) sites_ready[slab]=true;
-            std::atomic_bool cancelled=false;
-            if(count==1) {
-                SprScoringActivity::Scope scoring(activity);
-                for(auto& cut:cuts) if(!place(cut,begin,width,workers.front(),cancelled,true)) return false;
-                continue;
+            return true;
+        };
+        if(!floors.empty()) {
+            for(auto& cut:cuts) cut.measuring=true;
+            if(!score_pass()) return false;
+            for(auto& cut:cuts) {
+                cut.measuring=false;
+                double sum=0.;
+                for(auto it=cut.upper.rbegin();it!=cut.upper.rend();++it) *it=sum+=*it;
             }
-            // A worker exclusively owns its cuts and scratch. Each candidate's
-            // sites are accumulated in the same order for every worker count.
-            std::array<std::exception_ptr,64> errors{};
-            std::atomic_size_t next_cut=count;
-            auto run=[&](std::size_t worker) {
-                SprScoringActivity::Scope scoring(activity);
-                try {
-                    std::size_t i=worker;
-                    while(i<cuts.size()) {
-                        if(!place(cuts[i],begin,width,workers[worker],cancelled,worker==0)) break;
-                        // Broad scans have uneven cut costs. Give each worker its first
-                        // cut, then let the next available worker take another.
-                        i=count>4?next_cut.fetch_add(1,std::memory_order_relaxed):i+count;
-                    }
-                } catch(...) {
-                    errors[worker]=std::current_exception();
-                    cancelled.store(true,std::memory_order_relaxed);
-                }
-            };
-            workers_used=std::max(workers_used,static_cast<unsigned>(count));
-            if(auto* session=TimingSession::current()) session->note_concurrency(workers_used);
-            if(wide_team) wide_team->dispatch(count,run);
-            else {
-                std::vector<std::jthread> pool;
-                for(std::size_t i=1;i<count;++i) pool.emplace_back(run,i);
-                run(0);
-            }
-            for(const auto& error:errors) if(error) std::rethrow_exception(error);
-            if(cancelled.load(std::memory_order_relaxed)||CpuBudget::expired()) return false;
         }
-        return true;
+        return score_pass();
     }
-    std::optional<std::vector<double>> score_selected(std::span<const SprMove> selected) override {
+    std::optional<std::vector<double>> score_selected(std::span<const SprMove> selected,
+            std::span<const double> floors,std::span<unsigned char> dropped) override {
+        if(radius) invalid("Selected SPR scoring requires unrestricted placements");
         if(selected.empty()) return std::vector<double>{};
         try {
-            if(!fill(selected.front().pruned,0,selected)) {cuts.clear();return std::nullopt;}
+            if(!fill(selected.front().pruned,0,selected,floors)) {cuts.clear();return std::nullopt;}
         } catch(...) {
             cuts.clear();
             workers.clear();
@@ -1306,6 +1449,8 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         std::size_t cut=0;
         for(const auto move:selected) {
             if(cuts[cut].node!=move.pruned) ++cut;
+            if(!floors.empty())
+                dropped[scores.size()]=cuts[cut].minimum[move.target]==INFINITY;
             scores.push_back(cuts[cut].scores[move.target]);
         }
         cuts.clear();
@@ -1352,6 +1497,19 @@ SprSequenceLikelihood::SprSequenceLikelihood(const Tree& t,const Patterns& p,con
     else invalid("SPR midpoint scoring requires DNA or protein states");
 }
 SprSequenceLikelihood::~SprSequenceLikelihood()=default;
+std::optional<SprSequenceLikelihood::Filtered> SprSequenceLikelihood::filter(
+        std::span<const SprMove> moves,std::span<const double> floors) {
+    if(moves.size()!=floors.size()) invalid("Missing SPR comparison threshold");
+    if(std::fegetround()!=FE_TONEAREST || std::ranges::none_of(floors,[](double v){return std::isfinite(v);}))
+        floors={};
+    std::vector<unsigned char> dropped(moves.size());
+    const auto values=impl_->score_selected(moves,floors,dropped);
+    if(!values) return {};
+    Filtered result(moves.size());
+    for(std::size_t i=0;i<moves.size();++i)
+        if(!dropped[i]) result[i]=(*values)[i];
+    return result;
+}
 bool SprSequenceLikelihood::supports_large_local(std::size_t states) noexcept {
 #if AIOI_NATIVE_AVX20_ENABLED
     if(states==20) return avx_grafts_available();

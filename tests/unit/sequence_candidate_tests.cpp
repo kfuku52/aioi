@@ -174,6 +174,37 @@ void check_midpoint_scores(bool protein) {
             const auto actual=parallel.score_selected(selected);
             expect(actual && actual->size()==selected_scores.size(),"Selected midpoint scores are missing");
             for(std::size_t i=0;i<selected.size();++i) exact((*actual)[i],selected_scores[i]);
+            for(int trial=0;trial<3;++trial) {
+                auto floors=selected_scores;
+                for(std::size_t i=0;i<floors.size();++i)
+                    floors[i]=i%9==0?-INFINITY:trial==0?floors[i]:trial==1?0.:selected_scores.front();
+                auto survivors=parallel.filter(selected,floors);
+                expect(survivors && survivors->size()==selected.size(),"Missing SPR bounds");
+                std::size_t skipped=0;
+                for(std::size_t i=0;i<selected.size();++i) {
+                    if((*survivors)[i]) exact(*(*survivors)[i],selected_scores[i]);
+                    else {++skipped;expect(selected_scores[i]<floors[i],"Incorrect upper bound");}
+                }
+                if(trial==1) expect(skipped>0,"No placements screened");
+            }
+            // An impossible placement has a real -infinity score. Search
+            // must distinguish this from a proven skip and recheck it.
+            auto zero=tree;
+            for(auto id:aioi::postorder(zero)) if(id!=zero.root) zero.nodes[id].length=0.;
+            aioi::detail::SprSequenceLikelihood singular(zero,patterns,substitution,0,4);
+            std::vector<double> low(selected.size(),-1.e100);
+            const auto raw=singular.score_selected(selected);
+            const auto guarded=singular.filter(selected,low);
+            expect(raw && guarded,"Missing singular SPR scores");
+            std::size_t impossible=0;
+            for(std::size_t i=0;i<selected.size();++i) {
+                expect((*guarded)[i].has_value(),"Nonfinite placement was silently omitted");
+                if((*raw)[i]==-INFINITY) {
+                    ++impossible;
+                    expect(*(*guarded)[i]==-INFINITY,"Impossible placement changed");
+                }
+            }
+            expect(impossible>0,"Singular fixture never exercised a zero site probability");
             const auto ordinary=parallel.score(first.pruned,first.target);
             const auto expected=batch.score(first.pruned,first.target);
             expect(ordinary && expected,"Ordinary midpoint scoring did not resume after a selected batch");

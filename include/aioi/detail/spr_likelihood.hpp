@@ -53,6 +53,10 @@ public:
     // Score an ordered list of legal unrestricted placements. Every site
     // and edge uses the same arithmetic as the ordinary broad scorer.
     std::optional<std::vector<double>> score_selected(std::span<const SprMove> moves);
+    // An empty entry was screened out by a site-block upper bound.
+    // Set a floor of -infinity for an obligatory or exploratory placement.
+    using Filtered=std::vector<std::optional<double>>;
+    std::optional<Filtered> filter(std::span<const SprMove>,std::span<const double>);
 private:
     struct Impl;
     template<unsigned States> struct Workspace;

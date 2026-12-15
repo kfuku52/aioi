@@ -1,3 +1,19 @@
+## December 16 — Sequence bounds for unrestricted SPR
+
+Adaptive FreeRate searches with SPR batching can screen placements on
+500–999 tips during the η = 0 stage. The [eligibility rules](file_formats.md)
+keep the ordinary scan for explicit memory budgets. The timing counter
+`spr_dominated_bounds` counts placements that stopped early.
+
+The [eight-core Shirokane study](validation/spr-bounds-20261216.md) on
+502–610 tips finished 15/15 pairs normally. Wall time fell in 14 pairs
+with median savings of 5.38% overall. Peak RSS rose by a median 270.5 MiB.
+All fitted scores, models, trees and search traces agreed. Independent
+all-site DTLX evaluation agreed within 3.50 × 10⁻¹⁰. Larger trees were
+outside this change. GCC 13.2.0 passed 79/79 native tests and AppleClang
+Release passed 113/113 CTests. The [five-method regression](five_method_comparison.md)
+verified all 560 fresh runs.
+
 ## December 16 — Optional positive-start stopping
 
 DTLX with `--nni-batching positive-start` and a positive adaptive SPR
