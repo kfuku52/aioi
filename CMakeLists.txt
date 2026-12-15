@@ -14,6 +14,7 @@ add_library(aioi_core
     src/version.cpp
     src/tree/newick.cpp
     src/io/input.cpp
+    src/io/model_start.cpp
     src/observation/quality.cpp
     src/io/validation.cpp
     src/search/terminal_nni.cpp
@@ -107,6 +108,9 @@ target_compile_options(aioi_core PRIVATE
 add_executable(aioi src/cli/main.cpp)
 target_link_libraries(aioi PRIVATE aioi_core)
 if(BUILD_TESTING)
+    add_executable(aioi_model_start_tests tests/unit/model_start_tests.cpp)
+    target_link_libraries(aioi_model_start_tests PRIVATE aioi_core)
+    add_test(NAME model_start_correctness COMMAND aioi_model_start_tests)
     add_executable(aioi_cpu_budget_tests tests/unit/cpu_budget_tests.cpp)
     target_link_libraries(aioi_cpu_budget_tests PRIVATE aioi_core)
     add_test(NAME cpu_budget_correctness COMMAND aioi_cpu_budget_tests)
