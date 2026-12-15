@@ -89,6 +89,11 @@ rates.json: {"duplication":0.1,"transfer":0.1,"loss":0.1}.
 Codon options: --kappa, --omega, --codon-frequencies (4, 12 or 61 entries).
 Fixed DNA options: --frequencies A,C,G,T; --exchangeabilities AC,AG,AT,CG,CT,GT;
 --kappa 2; --gamma-shape 1; --invariant-fraction 0.1. Values are recorded.
+ML model transfer for GTR/LG with +Rk or +Gk (k >= 2):
+  --initial-model STRING or --initial-model-file FILE (one GeneGalleon model)
+  --initial-model-mode direct|screen (default direct), --write-model FILE
+  GTR{AC,AG,AT,CG,CT[,GT]}+F+R4{w1,r1,...,w4,r4} or LG+G4{alpha}.
+  DNA frequencies start from the current alignment. All ML parameters refit.
 FreeRate options: --free-rate-rates r1,...,rk and --free-rate-weights w1,...,wk.
 infer performs NNI/SPR, bounded continuous branch optimization and root search.
 Root adaptive/all currently scans all edges. SPR radius 0 means all distances.
@@ -147,7 +152,7 @@ aioi::ValidationOptions arguments(int argc, char** argv,aioi::AnalysisOptions* a
             name.erase(2,5); // Canonicalise legacy aliases before duplicate checking.
         if (!seen.insert(name).second) aioi::invalid("Duplicate option: " + name);
         const std::set<std::string> supported{"--species-tree","--gene-tree","--alignment","--mapping","--datatype","--model","--species-quality","--species-metadata","--species-units","--dtl-mode","--reconciliation","--discordance-model","--x-rate","--origin","--ascertainment","--default-detection","--fragmented-weight","--stem-length","--time-unit","--undated-branch-model","--dated-max-step"};
-        const std::set<std::string> analysis_options{"--omega","--codon-frequencies","--root-model","--root-cycles","--terminal-nni","--root-evidence","--event-support","--support-roots","--support-seed","--support-draws","--mad-rooting","--mad-branch-newton","--mad-branch-brent","--event-stability","--event-decoder","--event-candidates","--event-x-beta","--event-inference","--event-draws","--event-refit-rounds","--event-seed","--parameter-mode","--rate-optimizer","--traceback-mode","--dtl-parameters","--root-search","--max-evaluations","--max-rounds","--max-cpu-seconds","--max-wall-seconds","--branch-optimization","--prefix","--force","--threads","--seed","--frequencies","--exchangeabilities","--kappa","--gamma-shape","--free-rate-rates","--free-rate-weights","--invariant-fraction","--topology-moves","--nni-batching","--nni-prefit","--spr-staging","--spr-stop-gain","--spr-batching","--spr-radius","--candidate-refinements","--sequence-seed","--root-eta-profile","--root-support","--root-cache-mib","--inside-cache-mib","--x-penalty","--local-msc","--local-msc-mean","--local-msc-windows","--msc-eta","--msc-eta-strength","--memory-limit","--profile-timing","--progress-log","--progress-interval"};
+        const std::set<std::string> analysis_options{"--initial-model","--initial-model-file","--initial-model-mode","--write-model","--omega","--codon-frequencies","--root-model","--root-cycles","--terminal-nni","--root-evidence","--event-support","--support-roots","--support-seed","--support-draws","--mad-rooting","--mad-branch-newton","--mad-branch-brent","--event-stability","--event-decoder","--event-candidates","--event-x-beta","--event-inference","--event-draws","--event-refit-rounds","--event-seed","--parameter-mode","--rate-optimizer","--traceback-mode","--dtl-parameters","--root-search","--max-evaluations","--max-rounds","--max-cpu-seconds","--max-wall-seconds","--branch-optimization","--prefix","--force","--threads","--seed","--frequencies","--exchangeabilities","--kappa","--gamma-shape","--free-rate-rates","--free-rate-weights","--invariant-fraction","--topology-moves","--nni-batching","--nni-prefit","--spr-staging","--spr-stop-gain","--spr-batching","--spr-radius","--candidate-refinements","--sequence-seed","--root-eta-profile","--root-support","--root-cache-mib","--inside-cache-mib","--x-penalty","--local-msc","--local-msc-mean","--local-msc-windows","--msc-eta","--msc-eta-strength","--memory-limit","--profile-timing","--progress-log","--progress-interval"};
         if (!supported.contains(name)&&(!analysis||!analysis_options.contains(name))) aioi::unsupported("Unsupported option: " + name);
         if(analysis&&name=="--force") {analysis->force=true;continue;}
         if(analysis&&name=="--mad-rooting") {analysis->search.mad_rooting=true;continue;}
@@ -211,6 +216,10 @@ aioi::ValidationOptions arguments(int argc, char** argv,aioi::AnalysisOptions* a
                 const double n=aioi::parse_number(value,name);if(n<0||n>1000000||std::floor(n)!=n) aioi::invalid("Search control must be an integer in [0,1000000]");
                 if(name=="--spr-radius") analysis->search.spr_radius=static_cast<std::size_t>(n);else analysis->search.candidate_refinements=static_cast<std::size_t>(n);
             }
+            else if(name=="--initial-model") analysis->initial_model=value;
+            else if(name=="--initial-model-file") analysis->initial_model_file=value;
+            else if(name=="--initial-model-mode") analysis->initial_model_mode=value;
+            else if(name=="--write-model") analysis->write_model=value;
             else if(name=="--prefix") analysis->prefix=value;
             else if(name=="--terminal-nni") {
                 if(value!="auto" && value!="on" && value!="off") aioi::invalid("--terminal-nni must be auto, on or off");

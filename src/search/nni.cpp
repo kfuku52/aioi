@@ -954,7 +954,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         if(!model.fit_initial_substitution(result.tree,result.score,result.evaluations,options.max_evaluations)) {
             result.budget_exhausted=true;result.stop_reason=evaluation_limit_reason();return result;
         }
-        if(result.score.objective>previous) trace("initial-GTR-parameters");
+        if(result.score.objective>previous) trace(model.compare_model_starts?"initial-model-screen":"initial-GTR-parameters");
     }
     const bool fit_free_rate=model.fit_sequence_parameters&&seq.uses_free_rate();
     const bool expand_on_stall=options.spr_expand_on_stall&&options.stream_spr&&fit_free_rate&&

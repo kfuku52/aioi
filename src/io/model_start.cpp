@@ -41,6 +41,9 @@ std::vector<double> fields(std::string_view& input,std::size_t count,bool option
 
 SubstitutionParameters parse_model_start(std::string_view text,const Model& model,const Alignment& alignment) {
     check_transfer_model(model);
+    if((model.base=="GTR" && alignment.datatype!=Datatype::dna) ||
+       (model.base=="LG" && alignment.datatype!=Datatype::aa))
+        invalid("Initial model does not match the alignment datatype");
     std::string upper(text);
     for(char& c:upper) if(c>='a' && c<='z') c=static_cast<char>(c-'a'+'A');
     std::string_view input(upper);

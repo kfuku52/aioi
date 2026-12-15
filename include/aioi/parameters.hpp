@@ -18,10 +18,17 @@ public:
         std::string,bool,bool,SubstitutionParameters&,DtlParameters&,
         std::unique_ptr<UndatedDtl>&,SearchModel&,bool reuse_rate_trials=true,bool analytic_rates=false);
     bool fit(const Tree&,JointScore&,std::size_t& evaluations,std::size_t budget);
+    struct StartScreen {
+        std::optional<double> ordinary,external;
+        std::size_t trials=0;
+        bool used_external=true,complete=false;
+    };
+    bool screen_model_start(const Tree&,JointScore&,std::size_t& evaluations,std::size_t budget,StartScreen&);
     bool screen_gtr_start(const Tree&,JointScore&,std::size_t& evaluations,std::size_t budget);
     bool screen_undated_dtl(const Tree&,JointScore&,std::size_t& evaluations,std::size_t budget);
     bool fit_sequence(const Tree&,JointScore&,std::size_t& evaluations,std::size_t budget);
     bool fit_sequence(const Tree&,JointScore&,std::size_t& evaluations,std::size_t budget,bool screen_r4_starts);
+    bool fit_sequence(const Tree&,JointScore&,std::size_t& evaluations,std::size_t budget,bool initial_r4_fit,bool screen_r4_starts);
     std::string diagnostics(const Tree&);
     std::string diagnostics(const Tree&,unsigned requested_workers);
 private:

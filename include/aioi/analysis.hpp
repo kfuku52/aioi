@@ -42,6 +42,8 @@ struct AnalysisOptions {
     std::optional<double> max_wall_seconds;
     bool screen_sequence_seed=false;
     bool batch_nni_positive_start_only=false;
+    std::optional<std::string> initial_model,initial_model_mode;
+    std::optional<std::filesystem::path> initial_model_file,write_model;
 };
 int run_analysis(const AnalysisOptions&,bool infer);
 }

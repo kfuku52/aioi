@@ -332,6 +332,58 @@ bool ParameterEstimator::fit_impl(const Tree& tree,JointScore& score,std::size_t
     if(screen_only) return true;
     const bool complete=fit_sequence(tree,score,evaluations,budget);first_=false;return complete;
 }
+bool ParameterEstimator::screen_model_start(const Tree& tree,JointScore& best,std::size_t& evaluations,
+                                            std::size_t budget,StartScreen& screen) {
+    TimingScope timing(TimingPhase::sequence_parameter_fit);
+    // The imported state has already been scored on this tree. Reconciliation
+    // and every branch are shared, so only the sequence likelihood changes.
+    const auto imported=substitution_;
+    SubstitutionParameters ordinary;
+    const auto& model=report_.model;
+    initialize_free_rate(model,ordinary);
+    if(model.asrv=="free-rate") {
+        const double anchor=ordinary.free_rate_rates.back();
+        for(double& r:ordinary.free_rate_rates) r/=anchor;
+        for(double& w:ordinary.free_rate_weights) w=1.;
+    }
+    screen.external=best.sequence;
+    auto install=[&](const SubstitutionParameters& p) {
+        model_.sequence.set_substitution(make_substitution(model,report_.alignment.datatype,p));
+    };
+    auto trial=[&](SubstitutionParameters candidate,bool external) {
+        if(evaluations>=budget || detail::CpuBudget::expired()) return false;
+        ++evaluations;++trials_;++screen.trials;progress_poll();
+        install(candidate);
+        const double value=model_.sequence.evaluate(tree);
+        auto& peak=external?screen.external:screen.ordinary;
+        if(!peak || value>*peak) peak=value;
+        if(value>best.sequence) {
+            best.sequence=value;
+            best.update_objective();
+            substitution_=std::move(candidate);
+            screen.used_external=external;
+            ++updates_;
+        }
+        return true;
+    };
+    auto compare=[&]() {
+        if(!trial(ordinary,false)) return false;
+        // Compare two nearby spreads per start, preserving weight/rate
+        // identities and the optimizer's final unit-rate anchor.
+        for(double power:{.75,1.25}) for(bool external:{true,false}) {
+            auto candidate=external?imported:ordinary;
+            if(model.asrv=="gamma")
+                candidate.gamma_shape=std::clamp(candidate.gamma_shape/(power*power),.01,100.);
+            else for(double& r:candidate.free_rate_rates) r=std::pow(r,power);
+            if(!trial(std::move(candidate),external)) return false;
+        }
+        return true;
+    };
+    screen.complete=compare();
+    install(substitution_);
+    return screen.complete;
+}
+
 bool ParameterEstimator::screen_gtr_start(const Tree& tree,JointScore& best,std::size_t& evaluations,std::size_t budget) {
     if(report_.alignment.datatype!=Datatype::dna || report_.model.base!="GTR") return true;
     if(evaluations>=budget || detail::CpuBudget::expired()) return false;
@@ -358,12 +410,16 @@ bool ParameterEstimator::screen_gtr_start(const Tree& tree,JointScore& best,std:
 bool ParameterEstimator::fit_sequence(const Tree& tree,JointScore& score,std::size_t& evaluations,std::size_t budget) {
     return fit_sequence(tree,score,evaluations,budget,false);
 }
-bool ParameterEstimator::fit_sequence(const Tree& tree,JointScore& score,std::size_t& evaluations,std::size_t budget,bool screen_r4_starts) {
+bool ParameterEstimator::fit_sequence(const Tree& tree,JointScore& score,std::size_t& evaluations,std::size_t budget,bool initial_r4_fit) {
+    return fit_sequence(tree,score,evaluations,budget,initial_r4_fit,initial_r4_fit);
+}
+bool ParameterEstimator::fit_sequence(const Tree& tree,JointScore& score,std::size_t& evaluations,std::size_t budget,
+                                      bool initial_r4_fit,bool screen_r4_starts) {
     TimingScope timing(TimingPhase::sequence_parameter_fit);
 #if defined(__linux__)
-    CompactFitAffinity affinity(screen_r4_starts && std::getenv("AIOI_FIT_COMPACT"));
+    CompactFitAffinity affinity(initial_r4_fit && std::getenv("AIOI_FIT_COMPACT"));
 #endif
-    SequenceLikelihood::FixedModelFit fixed(model_.sequence, tree, report_.model, !detail::CpuBudget::cpu_limited(), screen_r4_starts);
+    SequenceLikelihood::FixedModelFit fixed(model_.sequence, tree, report_.model, !detail::CpuBudget::cpu_limited(), initial_r4_fit);
     auto consume=[&]() {if(evaluations>=budget || detail::CpuBudget::expired()) return false;++evaluations;++trials_;progress_poll();return true;};
     // Sequence likelihood is independent of reconciliation parameters. Updating
     // Q/ASRV invalidates every transition matrix before the next pruning pass.

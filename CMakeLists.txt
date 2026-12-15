@@ -434,6 +434,8 @@ if(AIOI_ENABLE_REFERENCE_TESTS)
         message(FATAL_ERROR "AIOI_ENABLE_REFERENCE_TESTS requires BUILD_TESTING=ON")
     endif()
     find_package(Python3 3.10 REQUIRED COMPONENTS Interpreter)
+    add_test(NAME model_transfer_reference COMMAND "${Python3_EXECUTABLE}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/reference/verify_model_transfer.py" "$<TARGET_FILE:aioi>")
     add_test(NAME native_directional_codon_reference COMMAND "${Python3_EXECUTABLE}"
         "${CMAKE_CURRENT_SOURCE_DIR}/reference/verify_native_models.py" "$<TARGET_FILE:aioi>")
     add_test(NAME mixture_root_reference COMMAND "${Python3_EXECUTABLE}"
