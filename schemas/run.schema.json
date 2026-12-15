@@ -147,9 +147,41 @@
         "gene_tree": {"$ref": "#/$defs/inputFile"},
         "alignment": {"$ref": "#/$defs/inputFile"},
         "mapping": {"$ref": "#/$defs/inputFile"},
+        "initial_model": {"$ref": "#/$defs/inputFile"},
         "species_quality": {"anyOf": [{"$ref": "#/$defs/inputFile"}, {"type": "null"}]}
       },
       "additionalProperties": true
+    },
+    "initial_model": {
+      "type": "object",
+      "required": ["source", "text", "mode", "frequency_source", "selected"],
+      "properties": {
+        "source": {"enum": ["inline", "file"]},
+        "text": {"type": "string", "minLength": 1},
+        "mode": {"enum": ["direct", "screen"]},
+        "frequency_source": {"enum": ["alignment_unambiguous", "LG"]},
+        "selected": {"enum": ["external", "ordinary"]},
+        "exchangeabilities": {"type": "array", "minItems": 6, "maxItems": 6, "items": {"type": "number", "exclusiveMinimum": 0}},
+        "frequencies": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number", "exclusiveMinimum": 0}},
+        "screen": {
+          "type": "object",
+          "required": ["evaluations", "complete", "ordinary_log_sequence", "external_log_sequence"],
+          "properties": {
+            "evaluations": {"type": "integer", "minimum": 0, "maximum": 5},
+            "complete": {"type": "boolean"},
+            "ordinary_log_sequence": {"type": ["number", "null"]},
+            "external_log_sequence": {"type": ["number", "null"]}
+          }
+        }
+      }
+    },
+    "model_export": {
+      "type": "object",
+      "required": ["path", "status"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "status": {"enum": ["written", "zero_category_rate", "infeasible"]}
+      }
     },
     "model": {
       "type": "object",

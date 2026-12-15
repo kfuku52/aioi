@@ -105,6 +105,8 @@ the DTL file is optional and supplies starting values if present.
 All gene branches need explicit lengths for `evaluate`; `infer` initializes
 missing lengths to 0.1 and records the count. Fixed substitution defaults and
 explicit overrides are documented by `aioi --help`. No model fallback occurs.
+For GTR or LG with gamma or FreeRate, use [GeneGalleon starting models](docs/substitution_models.md#starting-models-from-genegalleon)
+with `--initial-model-file` and export fitted starts with `--write-model`.
 The default `infer` budget uses gene tip count and observed round cost. Set
 `--max-evaluations` or `--max-rounds` to fix either limit. Reaching a limit
 returns exit 6 if a feasible fit is available. `--max-cpu-seconds 60` shares

@@ -1,0 +1,590 @@
+{
+  "commit": "96b6443d94b946875ff7c4ad013d6cb248275520",
+  "threads": 8,
+  "seed": 0,
+  "donor_seed": 12345,
+  "model": {
+    "dna": "GTR+R4",
+    "aa": "LG+R4"
+  },
+  "cases": [
+    {
+      "task": 1,
+      "dataset": "dtl-ils-250-dna",
+      "datatype": "dna",
+      "source": "simulation",
+      "alignment": "alignment.fa",
+      "tips": 247,
+      "sites": 768,
+      "inputs": {
+        "alignment.fa": "8edcf0c4fdad50b7872abb59fa3d655cdd28581aba56968dcc03e730d68d39b6",
+        "mapping.tsv": "36b5e723a790abaa26df0da793ccb3e0ac543445179f8cd28cbdf4ca2af4cae9",
+        "start.nwk": "9f3697d5b48ed0c9f148e43e8877123571c11334fd775fb2bd328fa44246517f",
+        "species.nwk": "752fc1c69ebc6656b5ef5a04ab72f091de330f3449bfbb9e31ea08c6e9f39b4b",
+        "truth.nwk": "691ca809c1ed57d8de6c31d3ef623247fcd197e16b1ac0e7badd784f9f84038d"
+      },
+      "search_wall_seconds": 6800,
+      "root_search": "all",
+      "arms": [
+        "ordinary",
+        "direct",
+        "screen"
+      ]
+    },
+    {
+      "task": 2,
+      "dataset": "dtl-ils-250-aa",
+      "datatype": "aa",
+      "source": "simulation",
+      "alignment": "alignment.fa",
+      "tips": 247,
+      "sites": 256,
+      "inputs": {
+        "alignment.fa": "1b0294519ebd2e21ea78eb68242663de5902d6596f0ce037cb4ad01a853ae976",
+        "mapping.tsv": "36b5e723a790abaa26df0da793ccb3e0ac543445179f8cd28cbdf4ca2af4cae9",
+        "start.nwk": "ddeedce4f0644db29826664851223e5e3d67d68e7e439b2974b906657baad74d",
+        "species.nwk": "752fc1c69ebc6656b5ef5a04ab72f091de330f3449bfbb9e31ea08c6e9f39b4b",
+        "truth.nwk": "691ca809c1ed57d8de6c31d3ef623247fcd197e16b1ac0e7badd784f9f84038d"
+      },
+      "search_wall_seconds": 6800,
+      "root_search": "all",
+      "arms": [
+        "direct",
+        "screen",
+        "ordinary"
+      ]
+    },
+    {
+      "task": 3,
+      "dataset": "dtl-250-dna",
+      "datatype": "dna",
+      "source": "simulation",
+      "alignment": "alignment.fa",
+      "tips": 253,
+      "sites": 768,
+      "inputs": {
+        "alignment.fa": "adda7ff59d084d30825f85e69bc121266bf3f9b0fab09000f20ea30b9d5aec16",
+        "mapping.tsv": "fb9763693347480f01e3161d93093bb2450d0a6b3fe73120e42dc9ab985f24aa",
+        "start.nwk": "5251c65829d9f853ee1383490eaf0b4ca353bcbea4fca2a812d5a2939fea8d16",
+        "species.nwk": "df754646615f4b7138103f0eb24eca282fcdf6b75fdce39cf4ca378562ff8f2f",
+        "truth.nwk": "a3de7cadb2ebc62d71e11e5cf02e2f4cf68f785df3c3c418638fd335e7043e4e"
+      },
+      "search_wall_seconds": 6800,
+      "root_search": "all",
+      "arms": [
+        "ordinary",
+        "screen",
+        "direct"
+      ]
+    },
+    {
+      "task": 4,
+      "dataset": "dtl-250-aa",
+      "datatype": "aa",
+      "source": "simulation",
+      "alignment": "alignment.fa",
+      "tips": 253,
+      "sites": 256,
+      "inputs": {
+        "alignment.fa": "8a6d94a71c3ee5d06c2b860bc7f997c94585a3c1a1d931ce9bf889cdaa086d45",
+        "mapping.tsv": "fb9763693347480f01e3161d93093bb2450d0a6b3fe73120e42dc9ab985f24aa",
+        "start.nwk": "b26d8750499ca68b1ffe5a164265dfa4c4a873c90f3a69bdeaf4761bf2f9de81",
+        "species.nwk": "df754646615f4b7138103f0eb24eca282fcdf6b75fdce39cf4ca378562ff8f2f",
+        "truth.nwk": "a3de7cadb2ebc62d71e11e5cf02e2f4cf68f785df3c3c418638fd335e7043e4e"
+      },
+      "search_wall_seconds": 6800,
+      "root_search": "all",
+      "arms": [
+        "screen",
+        "ordinary",
+        "direct"
+      ]
+    },
+    {
+      "task": 5,
+      "dataset": "OG0000042",
+      "datatype": "dna",
+      "source": "Triphyophyllum/Ancistrocladus",
+      "alignment": "dna.fa",
+      "tips": 502,
+      "sites": 1503,
+      "inputs": {
+        "dna.fa": "457e0c225ba41af359130a31dbbab568a627540789b71a6652ef02b6b2493a34",
+        "mapping.tsv": "0b4e85bd05a7cc7e1ccdc6e7f91ceeaa213e92799f39ed705befd10cddc3c6cd",
+        "start.nwk": "a86c1ac6070569b8e4045407694f4c59c5c5266a93984b2493b31267d81e7c1b",
+        "species.nwk": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18"
+      },
+      "search_wall_seconds": 21600,
+      "root_search": "all",
+      "arms": [
+        "direct",
+        "ordinary",
+        "screen"
+      ]
+    },
+    {
+      "task": 6,
+      "dataset": "OG0000042",
+      "datatype": "aa",
+      "source": "Triphyophyllum/Ancistrocladus",
+      "alignment": "aa.fa",
+      "tips": 502,
+      "sites": 501,
+      "inputs": {
+        "aa.fa": "98269ff1557d73b732abd1f5db3204ceeb872ed6043104632b145bc8629106d6",
+        "mapping.tsv": "0b4e85bd05a7cc7e1ccdc6e7f91ceeaa213e92799f39ed705befd10cddc3c6cd",
+        "start.nwk": "a86c1ac6070569b8e4045407694f4c59c5c5266a93984b2493b31267d81e7c1b",
+        "species.nwk": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18"
+      },
+      "search_wall_seconds": 21600,
+      "root_search": "all",
+      "arms": [
+        "screen",
+        "direct",
+        "ordinary"
+      ]
+    },
+    {
+      "task": 7,
+      "dataset": "OG0000038",
+      "datatype": "dna",
+      "source": "Triphyophyllum/Ancistrocladus",
+      "alignment": "dna.fa",
+      "tips": 524,
+      "sites": 2241,
+      "inputs": {
+        "dna.fa": "8d3fc41b7c987739496479d7c3fc6bba4f142126ea9377d8d9a43fe874640c0d",
+        "mapping.tsv": "fb2ae7d5d7aa5593f6332cb458a5dd5220d4b8b095ffa28de4aeb662760512d8",
+        "start.nwk": "6123b792fc79a591ae6976bcf91e9c8f19636e72b2dec97d56763d9219e8e5c9",
+        "species.nwk": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18"
+      },
+      "search_wall_seconds": 21600,
+      "root_search": "all",
+      "arms": [
+        "direct",
+        "screen",
+        "ordinary"
+      ]
+    },
+    {
+      "task": 8,
+      "dataset": "OG0000038",
+      "datatype": "aa",
+      "source": "Triphyophyllum/Ancistrocladus",
+      "alignment": "aa.fa",
+      "tips": 524,
+      "sites": 747,
+      "inputs": {
+        "aa.fa": "aed842b62c7def4b0f6e1a314849986ce9f4e4658903e76ee0a94a87a966cb5c",
+        "mapping.tsv": "fb2ae7d5d7aa5593f6332cb458a5dd5220d4b8b095ffa28de4aeb662760512d8",
+        "start.nwk": "6123b792fc79a591ae6976bcf91e9c8f19636e72b2dec97d56763d9219e8e5c9",
+        "species.nwk": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18"
+      },
+      "search_wall_seconds": 21600,
+      "root_search": "all",
+      "arms": [
+        "ordinary",
+        "direct",
+        "screen"
+      ]
+    },
+    {
+      "task": 9,
+      "dataset": "OG0000035",
+      "datatype": "dna",
+      "source": "Triphyophyllum/Ancistrocladus",
+      "alignment": "dna.fa",
+      "tips": 600,
+      "sites": 1752,
+      "inputs": {
+        "dna.fa": "f639cee3140160a613add3756db0daa2293e053643601fb47d590f2e0bc97589",
+        "mapping.tsv": "6137d17cd7e8986f60a8c2430fe6257549af5eca991552c4d2f75420b647d12f",
+        "start.nwk": "54b4c14e4a2a06609083fca7d569439e4f6f7548161ed35a7153c15c3eed7e6e",
+        "species.nwk": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18"
+      },
+      "search_wall_seconds": 21600,
+      "root_search": "all",
+      "arms": [
+        "screen",
+        "ordinary",
+        "direct"
+      ]
+    },
+    {
+      "task": 10,
+      "dataset": "OG0000035",
+      "datatype": "aa",
+      "source": "Triphyophyllum/Ancistrocladus",
+      "alignment": "aa.fa",
+      "tips": 600,
+      "sites": 584,
+      "inputs": {
+        "aa.fa": "95e5e33a415b9029c9f77df452caefdb8af7f026823be5f138635290f0affe00",
+        "mapping.tsv": "6137d17cd7e8986f60a8c2430fe6257549af5eca991552c4d2f75420b647d12f",
+        "start.nwk": "54b4c14e4a2a06609083fca7d569439e4f6f7548161ed35a7153c15c3eed7e6e",
+        "species.nwk": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18"
+      },
+      "search_wall_seconds": 21600,
+      "root_search": "all",
+      "arms": [
+        "ordinary",
+        "screen",
+        "direct"
+      ]
+    },
+    {
+      "task": 11,
+      "dataset": "OG0000067",
+      "datatype": "dna",
+      "source": "Triphyophyllum/Ancistrocladus",
+      "alignment": "dna.fa",
+      "tips": 401,
+      "sites": 1500,
+      "inputs": {
+        "dna.fa": "5084cfb00d66ae0699c95a24eeeb7dbd0bc2d52fb267529023daf29fcfa3133b",
+        "mapping.tsv": "78b66f069a2d5f8573e07a7bf53a0ad4779a75b3292c80373975c4dff3df1616",
+        "start.nwk": "9492eff5ec1aed76a5a975b2187dc5a8540d77a819d2346d3aaeda21d9decca0",
+        "species.nwk": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18"
+      },
+      "search_wall_seconds": 21600,
+      "root_search": "all",
+      "arms": [
+        "screen",
+        "direct",
+        "ordinary"
+      ]
+    },
+    {
+      "task": 12,
+      "dataset": "OG0000067",
+      "datatype": "aa",
+      "source": "Triphyophyllum/Ancistrocladus",
+      "alignment": "aa.fa",
+      "tips": 401,
+      "sites": 500,
+      "inputs": {
+        "aa.fa": "82ef495d8cc766cbc30bccd57773c9012fb40aac030ef78ebe56fce1fcf298a3",
+        "mapping.tsv": "78b66f069a2d5f8573e07a7bf53a0ad4779a75b3292c80373975c4dff3df1616",
+        "start.nwk": "9492eff5ec1aed76a5a975b2187dc5a8540d77a819d2346d3aaeda21d9decca0",
+        "species.nwk": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18"
+      },
+      "search_wall_seconds": 21600,
+      "root_search": "all",
+      "arms": [
+        "direct",
+        "ordinary",
+        "screen"
+      ]
+    },
+    {
+      "task": 13,
+      "dataset": "OG0000057",
+      "datatype": "dna",
+      "source": "Triphyophyllum/Ancistrocladus",
+      "alignment": "dna.fa",
+      "tips": 431,
+      "sites": 2094,
+      "inputs": {
+        "dna.fa": "0511b2ace28e5b032f60b287b9016456df9b5dac0dc7d842a773dc4661a23b5c",
+        "mapping.tsv": "3cfb35dcabb492653c55ee4218d7069264aa9950e1d91dc6bb5b385656f93460",
+        "start.nwk": "04724b8ac0c842163b8f41febac2bca67f0a9f1828b8b72b1146f4249175ae61",
+        "species.nwk": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18"
+      },
+      "search_wall_seconds": 21600,
+      "root_search": "all",
+      "arms": [
+        "ordinary",
+        "direct",
+        "screen"
+      ]
+    },
+    {
+      "task": 14,
+      "dataset": "OG0000057",
+      "datatype": "aa",
+      "source": "Triphyophyllum/Ancistrocladus",
+      "alignment": "aa.fa",
+      "tips": 431,
+      "sites": 698,
+      "inputs": {
+        "aa.fa": "a6ebd236f8be0760bc95bc2ade1a980a6a43a6f8c08ff41a2b814faaa7c08680",
+        "mapping.tsv": "3cfb35dcabb492653c55ee4218d7069264aa9950e1d91dc6bb5b385656f93460",
+        "start.nwk": "04724b8ac0c842163b8f41febac2bca67f0a9f1828b8b72b1146f4249175ae61",
+        "species.nwk": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18"
+      },
+      "search_wall_seconds": 21600,
+      "root_search": "all",
+      "arms": [
+        "direct",
+        "screen",
+        "ordinary"
+      ]
+    },
+    {
+      "task": 15,
+      "dataset": "OG0000068",
+      "datatype": "dna",
+      "source": "Triphyophyllum/Ancistrocladus",
+      "alignment": "dna.fa",
+      "tips": 400,
+      "sites": 1389,
+      "inputs": {
+        "dna.fa": "196d69f7bd9c5c1d1245245ccf3c3748d42b7effab4e7fbd07ed780d7bfdadcf",
+        "mapping.tsv": "4aa0f5295b72798314312baac2588a329a3deebb822dd5f5e9af953645fa164e",
+        "start.nwk": "6faac446c0453ba686460950aef72879b08ea416f3a63e870a2917a8559592d2",
+        "species.nwk": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18"
+      },
+      "search_wall_seconds": 21600,
+      "root_search": "all",
+      "arms": [
+        "ordinary",
+        "screen",
+        "direct"
+      ]
+    },
+    {
+      "task": 16,
+      "dataset": "OG0000068",
+      "datatype": "aa",
+      "source": "Triphyophyllum/Ancistrocladus",
+      "alignment": "aa.fa",
+      "tips": 400,
+      "sites": 463,
+      "inputs": {
+        "aa.fa": "0cc38cea6d2ab894b3f7bbe27402bfb0eebb23ef21cb08b53c4167bd68c63b96",
+        "mapping.tsv": "4aa0f5295b72798314312baac2588a329a3deebb822dd5f5e9af953645fa164e",
+        "start.nwk": "6faac446c0453ba686460950aef72879b08ea416f3a63e870a2917a8559592d2",
+        "species.nwk": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18"
+      },
+      "search_wall_seconds": 21600,
+      "root_search": "all",
+      "arms": [
+        "screen",
+        "ordinary",
+        "direct"
+      ]
+    },
+    {
+      "task": 17,
+      "dataset": "OG0000065",
+      "datatype": "dna",
+      "source": "Triphyophyllum/Ancistrocladus",
+      "alignment": "dna.fa",
+      "tips": 407,
+      "sites": 1803,
+      "inputs": {
+        "dna.fa": "b588b9544474c6e620865193ecfdd62ea07b44abbe7b3e62dff122f331936d56",
+        "mapping.tsv": "43bc08c562a9902676b3b6ca1c9eae7c6f44a29bee5543c457f4606db7355699",
+        "start.nwk": "01c2dd2d2d1272b7530b868590ae35834fbabdce786bf9c5c07b880e9fc8b6ee",
+        "species.nwk": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18"
+      },
+      "search_wall_seconds": 21600,
+      "root_search": "all",
+      "arms": [
+        "direct",
+        "ordinary",
+        "screen"
+      ]
+    },
+    {
+      "task": 18,
+      "dataset": "OG0000065",
+      "datatype": "aa",
+      "source": "Triphyophyllum/Ancistrocladus",
+      "alignment": "aa.fa",
+      "tips": 407,
+      "sites": 601,
+      "inputs": {
+        "aa.fa": "5f17f01c4bcb47b08384bcd6fd343e8557a381d8189af9922f8e2d4b31ee37bc",
+        "mapping.tsv": "43bc08c562a9902676b3b6ca1c9eae7c6f44a29bee5543c457f4606db7355699",
+        "start.nwk": "01c2dd2d2d1272b7530b868590ae35834fbabdce786bf9c5c07b880e9fc8b6ee",
+        "species.nwk": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18"
+      },
+      "search_wall_seconds": 21600,
+      "root_search": "all",
+      "arms": [
+        "screen",
+        "direct",
+        "ordinary"
+      ]
+    },
+    {
+      "task": 19,
+      "dataset": "OG0000056",
+      "datatype": "dna",
+      "source": "Triphyophyllum/Ancistrocladus",
+      "alignment": "dna.fa",
+      "tips": 434,
+      "sites": 2502,
+      "inputs": {
+        "dna.fa": "3687b4eb4d1f007b46e619e436ac3fccdfe104e99cc326b2e3c950384f0e7456",
+        "mapping.tsv": "854f92e50ef891a2d9c2680b6f146f1d8864d9a7a164a7e773e6605f20463114",
+        "start.nwk": "47a829138caa959b68808e2c30ff85c7dfc789ff423ec6686b4cd1342ce2bdd9",
+        "species.nwk": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18"
+      },
+      "search_wall_seconds": 21600,
+      "root_search": "all",
+      "arms": [
+        "direct",
+        "screen",
+        "ordinary"
+      ]
+    },
+    {
+      "task": 20,
+      "dataset": "OG0000056",
+      "datatype": "aa",
+      "source": "Triphyophyllum/Ancistrocladus",
+      "alignment": "aa.fa",
+      "tips": 434,
+      "sites": 834,
+      "inputs": {
+        "aa.fa": "47891af983e313da8957961102fc661ebbf6c09f4b36667708e00c5a230ed6bb",
+        "mapping.tsv": "854f92e50ef891a2d9c2680b6f146f1d8864d9a7a164a7e773e6605f20463114",
+        "start.nwk": "47a829138caa959b68808e2c30ff85c7dfc789ff423ec6686b4cd1342ce2bdd9",
+        "species.nwk": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18"
+      },
+      "search_wall_seconds": 21600,
+      "root_search": "all",
+      "arms": [
+        "ordinary",
+        "direct",
+        "screen"
+      ]
+    },
+    {
+      "task": 21,
+      "dataset": "OG0000043",
+      "datatype": "dna",
+      "source": "Triphyophyllum/Ancistrocladus",
+      "alignment": "dna.fa",
+      "tips": 493,
+      "sites": 1569,
+      "inputs": {
+        "dna.fa": "12c69418fbca47df78ca4da1184bb2a6e2244e87e637af173b317621fd6af826",
+        "mapping.tsv": "aff683088ce29c36d039ec5d009b6d7350b3daa8399d164911da4df6ff09ed5f",
+        "start.nwk": "2a678d0faa92f06c7b78d78f925cf6cf719a72db161676375fc4a38fc9de77b3",
+        "species.nwk": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18"
+      },
+      "search_wall_seconds": 21600,
+      "root_search": "all",
+      "arms": [
+        "screen",
+        "ordinary",
+        "direct"
+      ]
+    },
+    {
+      "task": 22,
+      "dataset": "OG0000043",
+      "datatype": "aa",
+      "source": "Triphyophyllum/Ancistrocladus",
+      "alignment": "aa.fa",
+      "tips": 493,
+      "sites": 523,
+      "inputs": {
+        "aa.fa": "b6a6bdb51f1a0eca977017b929f64430ca85f726d4bda5879a6709df7e7f2350",
+        "mapping.tsv": "aff683088ce29c36d039ec5d009b6d7350b3daa8399d164911da4df6ff09ed5f",
+        "start.nwk": "2a678d0faa92f06c7b78d78f925cf6cf719a72db161676375fc4a38fc9de77b3",
+        "species.nwk": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18"
+      },
+      "search_wall_seconds": 21600,
+      "root_search": "all",
+      "arms": [
+        "ordinary",
+        "screen",
+        "direct"
+      ]
+    },
+    {
+      "task": 23,
+      "dataset": "OG0000050",
+      "datatype": "dna",
+      "source": "Triphyophyllum/Ancistrocladus",
+      "alignment": "dna.fa",
+      "tips": 457,
+      "sites": 2889,
+      "inputs": {
+        "dna.fa": "92474219a40583d3c3fecf194d1ec79f8415fd25c60d90fd8d56f30b7cf103c8",
+        "mapping.tsv": "4083d6820349995893bbd6560921cc3c107d998aa3ef122b8cb4c1147b5fb7e1",
+        "start.nwk": "be1e60056fa092cb237f33b33a56101460fa53a5566d06e38cd060ea3d8e9124",
+        "species.nwk": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18"
+      },
+      "search_wall_seconds": 21600,
+      "root_search": "all",
+      "arms": [
+        "screen",
+        "direct",
+        "ordinary"
+      ]
+    },
+    {
+      "task": 24,
+      "dataset": "OG0000050",
+      "datatype": "aa",
+      "source": "Triphyophyllum/Ancistrocladus",
+      "alignment": "aa.fa",
+      "tips": 457,
+      "sites": 963,
+      "inputs": {
+        "aa.fa": "be793efbb7083dd7bee9239caae14cdd1f78879b271a0c3151fefc8012bcbaa7",
+        "mapping.tsv": "4083d6820349995893bbd6560921cc3c107d998aa3ef122b8cb4c1147b5fb7e1",
+        "start.nwk": "be1e60056fa092cb237f33b33a56101460fa53a5566d06e38cd060ea3d8e9124",
+        "species.nwk": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18"
+      },
+      "search_wall_seconds": 21600,
+      "root_search": "all",
+      "arms": [
+        "direct",
+        "ordinary",
+        "screen"
+      ]
+    },
+    {
+      "task": 25,
+      "dataset": "large-b-dna",
+      "datatype": "dna",
+      "source": "Simulation B",
+      "alignment": "alignment.fa",
+      "tips": 10000,
+      "sites": 768,
+      "inputs": {
+        "alignment.fa": "022976176e36f7637ad5cb8357117d3b44782818be522e8f9cc65a1e77a08f15",
+        "mapping.tsv": "9131c8c4d71b2683be8ad2b806fcb489c6d5655687c1fcdf1644857b3c02a6aa",
+        "start.nwk": "2802349fd35966f2b955f793a76decbe4290a309d7015b1da2c86c6beee07d37",
+        "species.nwk": "493b1615d010c33db62c3cc21713ed7bf4eea57562b75ab15a2e1b89d00e7f53",
+        "truth.nwk": "f9bb70ac6606164b5c8eb20c9cbed1d591726b48aa6665a8fb71b0e7868d16cb"
+      },
+      "search_wall_seconds": 86400,
+      "root_search": "fixed",
+      "arms": [
+        "ordinary",
+        "direct",
+        "screen"
+      ]
+    },
+    {
+      "task": 26,
+      "dataset": "large-b-aa",
+      "datatype": "aa",
+      "source": "Simulation B",
+      "alignment": "alignment.fa",
+      "tips": 10000,
+      "sites": 256,
+      "inputs": {
+        "alignment.fa": "fa4a2715f20c4c29b523509f0948c7c4edc859ecfcfb75b1bee8a324cb602904",
+        "mapping.tsv": "9131c8c4d71b2683be8ad2b806fcb489c6d5655687c1fcdf1644857b3c02a6aa",
+        "start.nwk": "2802349fd35966f2b955f793a76decbe4290a309d7015b1da2c86c6beee07d37",
+        "species.nwk": "493b1615d010c33db62c3cc21713ed7bf4eea57562b75ab15a2e1b89d00e7f53",
+        "truth.nwk": "f9bb70ac6606164b5c8eb20c9cbed1d591726b48aa6665a8fb71b0e7868d16cb"
+      },
+      "search_wall_seconds": 86400,
+      "root_search": "fixed",
+      "arms": [
+        "direct",
+        "screen",
+        "ordinary"
+      ]
+    }
+  ]
+}

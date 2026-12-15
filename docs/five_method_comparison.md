@@ -1,3 +1,29 @@
+## December 15 — External substitution starting values
+
+The installed AppleClang Release build from `96b6443d` ran the standing JC
+panel on Apple M2 Max with `benchmarks/generax/fair_compare.py --aioi`.
+All 560 runs were fresh on December 15, 2026, 13:45:41–13:48:45 JST,
+under epoch `profile-20261215-0843-model-transfer15`. Each of 20 families
+has equal weight. Each job used one worker and a 60 s wall ceiling.
+GeneRax used native stopping. Aioi allowed 500,000 evaluations. Consumed
+time and evaluation counts varied.
+
+| Method | Version | Completed | Normalized RF | Quartet error | Wall s | Process peak MiB | η MAE |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.0628 | 0.1797 | 11.24 | — |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.0466 | 0.1842 | 11.29 | — |
+| aioi DL | 0.1.57-dev | 112/112 | 0.1336 | 0.0667 | 0.2581 | 7.34 | — |
+| aioi DTL | 0.1.57-dev | 112/112 | 0.1046 | 0.0510 | 0.2450 | 7.47 | — |
+| aioi DTLX | 0.1.57-dev | 112/112 | 0.0866 | 0.0426 | 0.5876 | 9.40 | 0.1716 |
+
+Zero missing, failed, partial or timed-out rows. The independent audit
+verified 560 output inventories, process peaks and command contracts,
+1,120 RF values and 336 native schema, budget and trace checks.
+All 560 scientific records and 336 paired diagnostics and ordered traces
+matched the December 14 reference. This shared-host regression test uses
+ordinary JC starts. See the [GTR/LG suite](../benchmarks/model_transfer/README.md)
+for the separate handoff experiment.
+
 ## December 15 — Positive-η SPR reuse
 
 An installed AppleClang Release build of aioi 0.1.57-dev with

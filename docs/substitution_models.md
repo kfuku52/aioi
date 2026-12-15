@@ -51,6 +51,65 @@ Numerical tables come from BSD-2-Clause Pyvolve commit
 `include/aioi/detail/empirical_aa.hpp` and its license is installed with aioi.
 JTT and AA +F/+FO remain unsupported (exit 3).
 
+## Starting models from GeneGalleon
+
+Use `--initial-model-file` with the one-line output of GeneGalleon's
+`workflow/support/sequence_model_start.py`. The helper extracts the fitted
+IQ-TREE AliSim model or translates the last numeric GeneRax family checkpoint.
+The native executable reads the line without invoking either program, Python
+or NWKIT. An inline string can also be supplied with `--initial-model`.
+
+```sh
+build/aioi infer --species-tree examples/species.nwk \
+  --gene-tree examples/initial_gene.nwk --alignment examples/family.dna.fasta \
+  --mapping examples/gene_to_species.tsv --datatype dna --model GTR+R4 \
+  --initial-model 'GTR{1,2,1,1,2}+F+R4{.2,.1,.3,.6,.3,1.2,.2,2.2}' \
+  --initial-model-mode screen --reconciliation DTLX --threads 8 \
+  --prefix result/family --write-model result/family.model
+```
+
+Both `evaluate` and `infer` require ML mode for transfer. Keep the inference
+model in `--model`. Its base, rate family and category count must match.
+The supported forms use GTR or LG with 2–1024 gamma or FreeRate categories.
+Use one input method, without separate substitution-parameter overrides.
+The program rejects incompatible models, invalid values and multiple lines.
+It leaves the ordinary start unchanged when no start is supplied.
+
+* In `GTR{AC,AG,AT,CG,CT,GT}`, GT defaults to 1 when omitted. All six
+  values are divided by GT. Ratios must be in [0.0001, 10000].
+  Optional `+F` and `+F{A,C,G,T}` are accepted in the input line.
+  A supplied vector is checked for four positive values. As in the
+  GeneGalleon handoff, the new alignment supplies starting frequencies.
+  Aioi counts unambiguous bases, adds a half count to each absent base
+  and re-estimates frequencies during ML. LG keeps its empirical matrix.
+* `+Rk` takes k interleaved weight, rate pairs. Normalize the weights to
+  sum to one and the weighted rate to mean one. `+Gk` takes one shape in
+  [0.01, 100], e.g. `LG+G4{0.8}`. All transferred numbers must be finite
+  and positive. Native ML bounds still apply.
+* `direct` (default) starts ML at the supplied estimates. `screen` scores
+  both starts with the same tree, branches and reconciliation parameters.
+  For each start it also tests two spreads, raising relative rates to
+  powers 0.75 and 1.25, or dividing gamma shape by the squared power
+  within its bounds. This costs up to five additional sequence evaluations,
+  charged once to the search budget. The best scored state continues.
+  A tie retains the earlier state. This short comparison gives no guarantee
+  about the final tree or objective.
+* `initial_model` records the received text, frequency policy, selected
+  start and any screening scores. File input adds a SHA-256 entry to
+  `inputs`. The fitted values remain in `model`. For exact rescoring use
+  those values, the final tree and the recorded reconciliation parameters.
+* `--write-model FILE` exports a new starting model. It uses GT-normalized
+  GTR with five entries and `+F`, and the fitted normalized mixture or
+  gamma shape. It omits the fitted DNA frequency vector. With `--prefix`,
+  choose the same directory. Check both the run exit code and
+  `model_export.status` before reuse. A feasible budget-limited run
+  (exit 6) can still export its best state. A native FreeRate estimate
+  with a zero rate cannot be passed to NWKIT. With a prefix, the native
+  result is preserved, the status is `zero_category_rate` and no model
+  is published. Standalone export of that estimate exits 3.
+  GeneRax checkpoints are supported as a source. Its fixed numeric
+  parameter syntax has different semantics from an ML starting value.
+
 ## Codon likelihood
 
 The standard genetic code supplies the 61 sense codons in lexicographic A,C,G,T

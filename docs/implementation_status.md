@@ -1,3 +1,23 @@
+## December 15 — GeneGalleon substitution model handoff
+
+Commits `8f78121f` and `96b6443d` implement [one-line GTR and LG
+starts](substitution_models.md#starting-models-from-genegalleon) for ML
+evaluation and inference. The optional screen compares six states on one
+tree using at most five extra sequence evaluations. Existing commands
+keep their original starts. The transfer file carries no tree, fitted
+DNA frequencies, DTL rates or η. A zero FreeRate category prevents
+a strictly positive export. With a prefix, the native record remains
+available and reports the reason.
+
+AppleClang Release passed 113/113 CTests with reference tests and
+benchmarks enabled. GCC 13.2.0 on SHIROKANE passed 79/79 native CTests
+in build 135938176. The [standing regression](five_method_comparison.md)
+verified 560/560 fresh runs and exact agreement of all 336 aioi fitted
+diagnostics and ordered traces. The [transfer study](../benchmarks/model_transfer/README.md)
+records the 23 real program handoffs, seven zero-category export limits,
+one unavailable upstream checkpoint and 18 short DTLX rescores. The
+eight-core speed and tree comparisons require completed, verified arms.
+
 ## December 15 — Reuse positive-η DTLX scores across SPR attachments
 
 Grouped, unrestricted adaptive SPR can reuse inside and outside
