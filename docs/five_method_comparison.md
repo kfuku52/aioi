@@ -1,3 +1,30 @@
+## December 15 — Positive-η SPR reuse
+
+An installed AppleClang Release build of aioi 0.1.57-dev with
+positive-η graft scoring ran the standing JC comparison on Apple
+M2 Max. The run used `benchmarks/generax/fair_compare.py --aioi`
+and epoch `profile-20261215-0843-x1-outside3-1215`. All 560 runs
+were fresh, December 15, 2026, 09:52:45–09:56:39 JST. Each used one
+worker and a 60 s wall ceiling. GeneRax used its native stopping
+rule and aioi had a 500,000-evaluation ceiling. Elapsed time and
+work consumed varied. Each of 20 families has equal weight.
+
+| Method | Version | Completed | Normalized RF | Quartet error | Wall s | Process peak MiB | η MAE |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.0628 | 0.2341 | 11.26 | — |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.0466 | 0.2339 | 11.30 | — |
+| aioi DL | 0.1.57-dev | 112/112 | 0.1336 | 0.0667 | 0.3068 | 7.25 | — |
+| aioi DTL | 0.1.57-dev | 112/112 | 0.1046 | 0.0510 | 0.2864 | 7.54 | — |
+| aioi DTLX | 0.1.57-dev | 112/112 | 0.0866 | 0.0426 | 0.7150 | 9.30 | 0.1716 |
+
+There were no missing, partial, timed-out or failed runs. The audit
+verified all 560 inventories, 560 process peaks and 1,120 independent
+RF values. All 560 scientific records and 336 aioi fitted diagnostic
+and ordered trace pairs matched the December 14 reference. The JC
+panel exercises regression coverage. Other concurrent work affects
+local timings. The [eight-core measurements](validation/x1-spr-20261215.md)
+exercise the new FreeRate path.
+
 ## December 15 — Eight workers for unscreened DTLX root profiles
 
 The installed AppleClang 21 Release binary ran the standing JC panel

@@ -1,3 +1,18 @@
+## December 15 — Reuse positive-η DTLX scores across SPR attachments
+
+Grouped, unrestricted adaptive SPR can reuse inside and outside
+messages through X1 rotations on eligible trees under 1,000 copies.
+The [eight-core GTR+R4 comparison](validation/x1-spr-20261215.md)
+on 247 simulated copies reached normal stopping in 189.73 → 162.95 s
+with peak RSS 394.2 → 364.1 MiB. The objective, branch-labelled tree
+and ordered trace matched. RF to truth remained 38. A pilot also
+shortened two empirical DNA searches. The final 400-copy DNA and
+502-copy protein measurements were pending at review. This path
+does not cover 10,000 copies. Apple Release passed 111/111 tests
+across the native, reference and benchmark checks, including one
+fixture retry. GCC 13.2 passed 78/78. The [standing JC panel](five_method_comparison.md)
+verified 560 fresh runs with no missing or partial results.
+
 ## December 15 — Wider DTLX root scans when η screening is unavailable
 
 Eligible positive-transfer scans on 31–62 species-tree nodes can

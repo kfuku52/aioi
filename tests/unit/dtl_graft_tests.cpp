@@ -17,8 +17,8 @@ void check_score(const std::optional<aioi::ReconciliationScore>& fast,
 }
 
 std::size_t check_neighborhood(const aioi::Tree& genes, const aioi::UndatedDtl& model,
-                               const aioi::UndatedDtl& reference, std::size_t radius) {
-    auto scorer = aioi::detail::DtlGraftLikelihood::make(model, genes, 8, radius);
+                               const aioi::UndatedDtl& reference, std::size_t radius,double eta=0) {
+    auto scorer = aioi::detail::DtlGraftLikelihood::make(model, genes, 8, radius, aioi::detail::DtlGraftLikelihood::default_workspace_bytes,eta);
     if (!scorer)
         throw std::runtime_error("Expected a compact graft workspace");
     aioi::SprCandidates proposals(genes, radius);
@@ -26,7 +26,7 @@ std::size_t check_neighborhood(const aioi::Tree& genes, const aioi::UndatedDtl& 
     std::size_t checked = 0;
     while (proposals.next()) {
         const auto move = proposals.move();
-        const auto full = reference.evaluate(proposals.tree(), 0);
+        const auto full = reference.evaluate(proposals.tree(), eta);
         check_score(scorer->score(move.pruned, move.target, 100000), full);
         if (checked++ % 7 == 0)
             replay.emplace_back(move, full);
@@ -66,6 +66,13 @@ void check_workspace_widths(const aioi::Tree& genes) {
             const auto move = proposals.move();
             check_score(scorer->score(move.pruned,move.target,1),model.evaluate(proposals.view(),0));
         }
+        if (tips<=256) {
+            if (Graft::make(model,genes,4,0,1024,.25) || Graft::make(model,genes,4,4,Graft::default_workspace_bytes,.25))
+                throw std::runtime_error("X1 graft workspace bypassed its limits");
+            // Compare dense widths against the ordinary tree solver.
+            check_neighborhood(genes,model,model,0,.25);
+        } else if(Graft::make(model,genes,4,0,Graft::default_workspace_bytes,.25))
+            throw std::runtime_error("Unsupported X1 width accepted");
         if (tips > 256 && Graft::minimum_placements(model,1893)!=3786)
             throw std::runtime_error("Factored graft threshold did not account for gene tree size");
         if (tips == 33) {
@@ -99,6 +106,8 @@ int main() try {
                 aioi::UndatedDtl reference(species, quality, mapping, rates, origin, condition, false, false);
                 for (std::size_t radius : {0, 2, 4}) {
                     checked += check_neighborhood(genes, model, reference, radius);
+                    if (!radius) for(double eta:{.01,.2,.5,.99,1.})
+                        checked+=check_neighborhood(genes,model,reference,radius,eta);
                 }
             }
         }

@@ -12,7 +12,7 @@ struct DtlGraftModel {
     std::vector<NodeId> species_order, species_left, species_right, gene_species;
     std::vector<std::size_t> recipients;
     NodeId species_root = 0;
-    double ascertainment = 0;
+    double ascertainment = 0, eta = 0;
     const TreeTransferSolve* factor = nullptr;
 };
 class DtlGraftLikelihood {
@@ -22,7 +22,7 @@ class DtlGraftLikelihood {
     // conditioned species operator leaves the ordinary DTL scorer in charge.
     static std::unique_ptr<DtlGraftLikelihood> make(const UndatedDtl&, const Tree&, unsigned workers,
                                                     std::size_t radius = 0,
-                                                    std::size_t workspace_bytes = default_workspace_bytes);
+                                                    std::size_t workspace_bytes = default_workspace_bytes, double eta=0);
     // Minimum scan size for amortizing setup, or no value when ineligible.
     static std::optional<std::size_t> minimum_placements(const UndatedDtl&, std::size_t gene_nodes);
     static constexpr std::size_t default_workspace_bytes = 128 * 1024 * 1024;
@@ -34,7 +34,7 @@ private:
     static constexpr std::size_t small_max_states = 63;
     static constexpr std::size_t dense_max_states = 511;
     static bool workspace_fits(const Tree&, std::size_t species_nodes, unsigned workers, std::size_t radius,
-                               const TreeTransferSolve*, std::size_t budget);
+                               const TreeTransferSolve*, std::size_t budget, bool x1);
     static std::unique_ptr<DtlGraftLikelihood> build(const Tree&, DtlGraftModel, unsigned workers, std::size_t radius);
 };
 }

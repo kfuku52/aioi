@@ -1532,14 +1532,14 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             // The grouped path rechecks additions with the ordinary objective.
             if(!eligible || (substitution.states==20 && !options.spr_batching) || taxa>=1000 ||
                options.inside_cache.bytes<InsideCacheLimits{}.bytes || options.inside_cache.entries<InsideCacheLimits{}.entries ||
-               !options.spr_adaptive_fitting || model.eta!=0 || options.mad_rooting) return {};
+               !options.spr_adaptive_fitting || options.mad_rooting || (model.eta!=0 && (radius || !options.spr_batching))) return {};
             const auto* undated=dynamic_cast<const UndatedDtl*>(model.reconciliation);
             if(!undated || radius>4) return {};
             const auto minimum=detail::DtlGraftLikelihood::minimum_placements(*undated,current.nodes.size());
             if(!minimum || (*minimum && (options.max_evaluations-result.evaluations<*minimum ||
                                          !has_placements(*minimum)))) return {};
             if(detail::CpuBudget::expired()) return {};
-            return detail::DtlGraftLikelihood::make(*undated,current,options.spr_scoring_workers,radius);
+            return detail::DtlGraftLikelihood::make(*undated,current,options.spr_scoring_workers,radius,detail::DtlGraftLikelihood::default_workspace_bytes,model.eta);
         };
         bool recheck_small_spr_ranks=false;
         constexpr std::size_t small_spr_minimum=2048;
@@ -1610,13 +1610,15 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 options.inside_cache.entries==InsideCacheLimits{}.entries;
             const unsigned available=std::min(options.spr_scoring_workers,64u);
             const unsigned sequence_lanes=available/4;
-            if(parallel_dtlx) {
+            auto x1_grafts=model.eta>0 && !radius && (batch_sequence || medium_positive_spr) && !filter && size?
+                prepare_dtl_grafts(true,0,has_placements):nullptr;
+            if(parallel_dtlx && !x1_grafts) {
                 if(const auto* dtl=dynamic_cast<const UndatedDtl*>(model.reconciliation);
                    dtl && (dtl->extinction().size()<63 || medium_positive_spr || positive_local))
                     parallel=detail::SprDtlScores::make(candidates,*dtl,available-sequence_lanes,options.inside_cache,model.eta);
             }
             const auto make_batch=[&] {
-                if(batch_sequence || parallel)
+                if(batch_sequence || parallel || x1_grafts)
                     batch.emplace(current,seq.compressed_patterns(),seq.current_substitution(),radius,
                                   parallel?sequence_lanes:options.spr_scoring_workers,parallel?&parallel->activity():nullptr);
             };
@@ -1692,7 +1694,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 sparse_scores=std::move(*scores);
                 return true;
             };
-            auto grafts=prepare_dtl_grafts((batch || budgeted_dtl_spr) &&
+            auto grafts=model.eta>0 ? std::move(x1_grafts) : prepare_dtl_grafts((batch || budgeted_dtl_spr) &&
                 (size || radius==2 || radius==4) && !filter,radius,has_placements);
             const auto progress_order=size && taxa>=4096 && (batch_sequence || large)
                 ? ProgressOrder::batched_spr : ProgressOrder::unspecified;
