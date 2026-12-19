@@ -1,5 +1,6 @@
 #include "aioi/search.hpp"
 #include "aioi/timing.hpp"
+#include "aioi/error.hpp"
 #include <iostream>
 #include <random>
 #include <stdexcept>
@@ -25,6 +26,33 @@ void stream(const aioi::Tree& tree,std::size_t radius) {
     }
     expect(count==old.size()&&!candidates.next(),"Missing SPR candidate or restarted exhausted stream");
     expect(candidates.completed_prune_entries()==scan_size,"Exhausted SPR scan did not complete its cut traversal");
+    aioi::SprCandidates deferred(tree,radius,0);
+    count=0;
+    std::optional<aioi::CandidateTreeView> previous;
+    auto expired=[&] {
+        if(!previous) return;
+        try { (void) previous->tree(); }
+        catch(const aioi::Error& error) {expect(error.code()==aioi::ExitCode::input,"Expired SPR view wrong error");return;}
+        expect(false,"Stale deferred SPR view still usable");
+    };
+    while(deferred.next_deferred()) {
+        expired();
+        expect(count<old.size(),"Extra deferred candidate");
+        if(count%11==1) {
+            auto copy=deferred;
+            identical(copy.tree(),old[count]);
+            expect(copy.has_remaining(1)==(count+1<old.size()),"Deferred lookahead failed");
+            if(copy.next()) identical(copy.view().tree(),old.at(count+1));
+        }
+        if(count%5==0) {
+            auto current=deferred.view();
+            identical(current.tree(),old[count]);expired();previous=current;
+        }
+        if(count%7==0) identical(deferred.tree(),old[count]);
+        ++count;
+    }
+    expired();
+    expect(count==old.size()&&!deferred.next_deferred(),"Deferred SPR stream length changed");
     auto source=tree;aioi::SprCandidates owned(source,radius);source=aioi::parse_newick("single;",false);count=0;
     while(owned.next()) identical(owned.tree(),old[count++]);
 }
@@ -32,8 +60,50 @@ std::string balanced(unsigned a,unsigned b) {
     if(b-a==1) return "g"+std::to_string(a);const auto mid=(a+b)/2;
     return "("+balanced(a,mid)+","+balanced(mid,b)+")";
 }
+void sparse_lossless_scan() {
+    // The first 128 species have one copy each. The other 128 have 31
+    // copies each, so most placements of the early cuts are impossible.
+    const auto species=aioi::parse_newick(balanced(0,256)+";",true);
+    auto genes=aioi::parse_newick("("+balanced(0,128)+","+balanced(128,4096)+");",false);
+    for(auto& n:genes.nodes) if(n.parent) n.length=.1;
+    aioi::QualityResult quality;
+    for(const auto& label:species.leaf_labels()) quality.species[label].detection=1.;
+    std::map<std::string,std::string> mapping;
+    std::string fasta;
+    for(unsigned i=0;i<4096;++i) {
+        const auto label="g"+std::to_string(i);
+        mapping.emplace(label,"g"+std::to_string(i<128?i:128+(i-128)/31));
+        fasta+=">"+label+"\n"+"ACGT"[(i/32)%4]+"A\n";
+    }
+    const auto alignment=aioi::parse_fasta(fasta,"dna");
+    const auto model=aioi::parse_model("GTR+R4",aioi::Datatype::dna);
+    const auto run=[&](unsigned workers) {
+        aioi::SequenceLikelihood seq(alignment,aioi::make_substitution(model,aioi::Datatype::dna));
+        aioi::UndatedDtl dtl(species,quality,mapping,{.2,0.,0.},"crown");
+        aioi::SearchModel fixed{seq,&dtl,.1,{},{}};
+        aioi::SearchOptions options;
+        options.optimize_branches=false;
+        options.topology_moves="spr";
+        options.spr_scoring_workers=workers;
+        options.max_evaluations=18432;
+        options.max_rounds=1;
+        aioi::TimingSession timer(true);
+        auto result=aioi::search_joint(genes,fixed,options);
+        const auto skipped=timer.counters()[static_cast<std::size_t>(aioi::TimingCounter::spr_zero_skipped_sequence)];
+        expect(workers==1?skipped==0:skipped>10000,"Sparse SPR path was not exercised");
+        return result;
+    };
+    const auto ordinary=run(1),sparse=run(8);
+    expect(ordinary.evaluations==18432 && sparse.evaluations==ordinary.evaluations &&
+           sparse.topology_candidates==ordinary.topology_candidates && sparse.stop_reason==ordinary.stop_reason,
+           "Sparse SPR changed a partially evaluated cut");
+    expect(ordinary.score.sequence==sparse.score.sequence && ordinary.score.reconciliation==sparse.score.reconciliation,
+           "Sparse SPR changed the endpoint");
+    identical(ordinary.tree,sparse.tree);
+}
 }
 int main() {try {
+    sparse_lossless_scan();
     std::mt19937 random(2026122202);auto tree=aioi::parse_newick("(((a,b),c),(d,(e,f)));",false);
     for(unsigned iteration=0;iteration<300;++iteration) {
         for(std::size_t radius:{0U,1U,2U,5U}) stream(tree,radius);

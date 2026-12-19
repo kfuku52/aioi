@@ -1621,7 +1621,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             // placement and charge proven zeros in the same order.
             const UndatedDtl* lossless=nullptr;
             const UndatedDtl* direct_lossless=nullptr;
-            if(!lossless_x1 && !keep_ranked && ((!radius && batch_sequence) || (radius && !batch_sequence)) &&
+            if(!keep_ranked && ((!radius && batch_sequence) || (radius && !batch_sequence)) &&
                !parallel && !filter && !learn && !options.mad_rooting && !model.local_msc && !model.profile_root_eta &&
                std::isfinite(original_score)) {
                 if(const auto* dtl=dynamic_cast<const UndatedDtl*>(model.reconciliation);
@@ -1656,6 +1656,20 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 progress_poll();
                 return true;
             };
+            std::vector<std::array<NodeId,3>> support;
+            if(lossless) support=lossless->lossless_spr_ancestors(current);
+            const auto disjoint=[&](SprMove m) {
+                // Without transfer or loss a nonzero clade maps to its LCA.
+                // Each meet climbs at most one species edge. Even if X1
+                // bypasses the new join or one of its children, both LCAs
+                // must meet within two edges of each. An ancestral target's
+                // old LCA already contains the prune, so it is the LCA of
+                // that pair after regrafting and satisfies the same bound.
+                const auto& a=support[m.pruned];
+                const auto& b=support[m.target];
+                for(auto x:a) for(auto y:b) if(x==y) return false;
+                return true;
+            };
             std::optional<SprCandidates> probe;
             if(lossless) probe.emplace(candidates);
             std::vector<SprMove> possible;
@@ -1666,11 +1680,11 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 const auto limit=std::min(capacity,options.max_evaluations-result.evaluations);
                 possible.clear();next_possible=0;
                 std::size_t cuts=0;
-                while(sparse_left<limit && probe->next()) {
+                while(sparse_left<limit && probe->next_deferred()) {
                     if(stop_cpu()) return false;
                     ++sparse_left;
-                    if(!lossless->zero_lossless_spr(probe->view(),model.eta)) {
-                        const auto move=probe->move();
+                    const auto move=probe->move();
+                    if(!disjoint(move) && !lossless->zero_lossless_spr(probe->view(),model.eta)) {
                         if(possible.empty() || possible.back().pruned!=move.pruned) ++cuts;
                         possible.push_back(move);
                     }
@@ -1764,7 +1778,9 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
     __GNUC__ == 13 && defined(AIOI_ARM_ORDERED_RELEASE) && !defined(__FAST_MATH__)
             bool spr_scale_source_prepared=false;
 #endif
-            while(candidates.next()) {
+            // Known zeros still advance both cursors and consume one
+            // evaluation, without materializing a tree at either cursor.
+            while(lossless ? candidates.next_deferred() : candidates.next()) {
                 if(track_work&&!size) work.observe(candidates.completed_prune_entries());
                 const auto move=candidates.move();
                 if(filter && (move.pruned+move.target)%16 &&
@@ -1773,12 +1789,11 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                     continue;
                 }
                 JointScore score;++result.topology_candidates;
-                const auto view=candidates.view();
 #if defined(__linux__) && defined(__aarch64__) && defined(__GNUC__) && !defined(__clang__) && \
     __GNUC__ == 13 && defined(AIOI_ARM_ORDERED_RELEASE) && !defined(__FAST_MATH__)
                 if(!spr_scale_source_prepared) {
                     // SPR and NNI use the same immutable source scale layout.
-                    seq.prepare_nni_scale_order(current,view);
+                    seq.prepare_nni_scale_order(current,candidates.view());
                     spr_scale_source_prepared=true;
                 }
 #endif
@@ -1803,17 +1818,23 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                         continue;
                     }
                     const auto* recon=std::isfinite(fixed_scores[i].log_likelihood)?&fixed_scores[i]:nullptr;
-                    if(!evaluate_placement(view,score,&*screened[i],recon)) return false;
+                    if(!evaluate_placement(candidates.view(),score,&*screened[i],recon)) return false;
                 } else if(lossless && sparse_left) {
                     --sparse_left;
                     if(next_possible<possible.size() && possible[next_possible].pruned==move.pruned &&
                        possible[next_possible].target==move.target) {
-                        if(!evaluate_placement(view,score,&sparse_scores[next_possible++])) return false;
-                    } else if(!charge_impossible(score)) return false;
+                        if(!evaluate_placement(candidates.view(),score,&sparse_scores[next_possible++])) return false;
+                    } else {
+                        // No rank list consumes this impossible placement.
+                        // Its deferred tree stays unmaterialized on both cursors.
+                        if(!charge_impossible(score)) return false;
+                        if(track_work&&size) work.advance_candidate(score);
+                        continue;
+                    }
                 } else if(direct_lossless && result.evaluations<options.max_evaluations &&
-                          !detail::CpuBudget::expired() && direct_lossless->zero_lossless_spr(view,model.eta)) {
+                          !detail::CpuBudget::expired() && direct_lossless->zero_lossless_spr(candidates.view(),model.eta)) {
                     if(!charge_impossible(score)) return false;
-                } else if(!evaluate_spr(view,move,score,batch,grafts.get(),parallel.get(),large?&*large:nullptr)) return false;
+                } else if(!evaluate_spr(candidates.view(),move,score,batch,grafts.get(),parallel.get(),large?&*large:nullptr)) return false;
                 if(learn) {
                     auto& seen=nearby_scores[move.pruned][direction(move)];
                     if(score.objective>seen) seen=score.objective;

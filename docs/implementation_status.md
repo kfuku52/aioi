@@ -1,3 +1,19 @@
+## December 19 — Defer SPR trees on sparse lossless passes
+
+An unranked scan with complete detection, zero transfer and zero loss
+can eliminate distant attachments using species ancestors. It builds
+only the remaining candidate trees on demand. The
+[paired study](validation/sparse-lossless-spr-20261219.md) matched
+trees, RF, likelihoods and search traces at 1,620,000 evaluations.
+On eight Shirokane ARM cores, GTR+R4 was 2.10–2.18 times faster
+and LG+R4 was 2.34–2.35 times faster. All four pairs used fixed
+parameters. These measurements do not establish ML convergence.
+
+The Release builds passed 113/113 AppleClang tests with Python
+references and 79/79 GCC native tests. The
+[five-method comparison](five_method_comparison.md) verified 560
+fresh runs.
+
 ## December 19 — Reuse DTL scores for sister tips
 
 Large batched SPR scans can now reuse a reconciliation score when

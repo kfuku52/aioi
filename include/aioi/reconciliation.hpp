@@ -153,6 +153,7 @@ private:
     friend class ParameterEstimator;
     friend SearchResult search_joint(Tree,SearchModel&,SearchOptions);
     bool can_screen_lossless_spr(const Tree&,double) const noexcept;
+    std::vector<std::array<NodeId,3>> lossless_spr_ancestors(const Tree&) const;
     bool zero_lossless_spr(const CandidateTreeView&,double) const;
     double positive_diagnostic_likelihood(const Tree&,double eta) const;
     std::unique_ptr<UndatedDtl> clone_for_parallel_spr() const;

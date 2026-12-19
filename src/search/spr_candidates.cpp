@@ -174,7 +174,10 @@ void apply_spr(Tree& tree,SprMove move) {
 }
 struct SprCandidates::Impl {
     Impl(const Tree&,std::size_t,std::uint64_t);
-    bool next();
+    bool next(bool defer=false);
+    bool deferred_=false;
+    void apply(NodeId u,NodeId p,NodeId g,NodeId v,NodeId w);
+    void ensure_tree();
     detail::CandidateTraversal traversal_;
     using ShapeKey=std::array<std::uint64_t,3>;
     struct ShapeHash {std::uint64_t mask=~std::uint64_t{0};std::size_t operator()(const ShapeKey&) const noexcept;};
@@ -280,10 +283,32 @@ void SprCandidates::Impl::rollback() {
     }
     undo_size_=0;
 }
-bool SprCandidates::Impl::next() {
+void SprCandidates::Impl::apply(NodeId u,NodeId p,NodeId g,NodeId v,NodeId w) {
+    const auto parent=w==v?g:*source_.nodes[w].parent;
+    for(auto id:{u,p,g,v,w,parent}) if(std::find(undo_.begin(),undo_.begin()+undo_size_,id)==undo_.begin()+undo_size_) {undo_[undo_size_++]=id;traversal_.touch(id);}
+    regraft(candidate_,u,p,g,v,w);
+    if(unique_binary_) traversal_.prepare(candidate_);
+}
+void SprCandidates::Impl::ensure_tree() {
+    if(!deferred_) return;
     traversal_.begin();
+    rollback();
+    const auto u=move_.pruned,p=*source_.nodes[u].parent,g=*source_.nodes[p].parent;
+    const auto& children=source_.nodes[p].children;
+    const auto v=children[children[0]==u?1:0];
+    apply(u,p,g,v,move_.target);
+    deferred_=false;
+}
+bool SprCandidates::Impl::next(bool defer) {
+    deferred_=false;
+    // Revisions track materialized moves. A skipped move still expires
+    // the previous view, but leaves its rollback frontier intact.
+    const bool lazy=defer && unique_binary_;
+    if(lazy) traversal_.invalidate();
+    else traversal_.begin();
     while(cut_<order_.size()) {
-        rollback();const auto u=order_[cut_];
+        if(!lazy) rollback();
+        const auto u=order_[cut_];
         if(u==source_.root||*source_.nodes[u].parent==source_.root) {++cut_;ready_=false;continue;}
         const auto p=*source_.nodes[u].parent,g=*source_.nodes[p].parent;
         const auto v=source_.nodes[p].children[source_.nodes[p].children[0]==u?1:0];
@@ -312,19 +337,23 @@ bool SprCandidates::Impl::next() {
             target_=0;ready_=true;
         }
         while(target_<(targets_.empty()?order_.size():targets_.size())) {
-            rollback();const auto position=targets_.empty()?target_:targets_[target_];++target_;
+            if(!lazy) rollback();
+            const auto position=targets_.empty()?target_:targets_[target_];++target_;
             const auto w=order_[position];
             if(w==source_.root||w==p||(position>=subtree_begin_[u]&&position<=cut_)) continue;
             if(unique_binary_&&!new_binary_neighbor(u,p,g,v,w)) continue;
-            const auto parent=w==v?g:*source_.nodes[w].parent;
-            for(auto id:{u,p,g,v,w,parent}) if(std::find(undo_.begin(),undo_.begin()+undo_size_,id)==undo_.begin()+undo_size_) {undo_[undo_size_++]=id;traversal_.touch(id);}
-            move_={u,w};regraft(candidate_,u,p,g,v,w);
-            if(unique_binary_) traversal_.prepare(candidate_);
-            else if(!visited_.insert(shape()).second) continue;
+            move_={u,w};
+            if(lazy) {
+                deferred_=true;
+                return true;
+            }
+            apply(u,p,g,v,w);
+            if(!unique_binary_ && !visited_.insert(shape()).second) continue;
             return true;
         }
         ++cut_;ready_=false;
     }
+    if(lazy) traversal_.begin();
     rollback();traversal_.invalidate();return false;
 }
 SprCandidates::SprCandidates(const Tree& tree,std::size_t radius,std::uint64_t mask):impl_(std::make_unique<Impl>(tree,radius,mask)) {}
@@ -337,6 +366,13 @@ bool SprCandidates::next() {
     if(!impl_) return false;
     TimingScope timing(TimingPhase::spr_generation);
     if(!impl_->next()) return false;
+    timing_count(TimingCounter::spr_candidates);
+    return true;
+}
+bool SprCandidates::next_deferred() {
+    if(!impl_) return false;
+    TimingScope timing(TimingPhase::spr_generation);
+    if(!impl_->next(true)) return false;
     timing_count(TimingCounter::spr_candidates);
     return true;
 }
@@ -375,8 +411,8 @@ std::optional<std::size_t> SprCandidates::unrestricted_size() const {
 }
 std::size_t SprCandidates::prune_scan_size() const {return impl_?impl_->order_.size():0;}
 std::size_t SprCandidates::completed_prune_entries() const {return impl_?impl_->cut_:0;}
-const Tree& SprCandidates::tree() const {if(!impl_) invalid("Moved-from SPR iterator");return impl_->candidate_;}
+const Tree& SprCandidates::tree() const {if(!impl_) invalid("Moved-from SPR iterator");impl_->ensure_tree();return impl_->candidate_;}
 SprMove SprCandidates::move() const {if(!impl_) invalid("Moved-from SPR iterator");return impl_->move_;}
-CandidateTreeView SprCandidates::view() const {if(!impl_) invalid("Moved-from SPR iterator");return impl_->traversal_.view(impl_->candidate_,std::span(impl_->undo_).first(impl_->undo_size_));}
+CandidateTreeView SprCandidates::view() const {if(!impl_) invalid("Moved-from SPR iterator");impl_->ensure_tree();return impl_->traversal_.view(impl_->candidate_,std::span(impl_->undo_).first(impl_->undo_size_));}
 
 }

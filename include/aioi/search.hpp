@@ -127,6 +127,10 @@ public:
     SprCandidates(SprCandidates&&) noexcept;
     SprCandidates& operator=(SprCandidates&&) noexcept;
     bool next();
+    // Advance in the same order as next(), invalidating prior views.
+    // A binary move may be scored by its endpoints alone. If requested,
+    // tree() or view() constructs the candidate before returning it.
+    bool next_deferred();
     // Exact move count on an unrestricted, uniquely labelled binary source tree.
     // The count is independent of the cursor. Other layouts return no estimate.
     std::optional<std::size_t> unrestricted_size() const;

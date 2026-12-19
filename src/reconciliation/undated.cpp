@@ -2859,6 +2859,19 @@ ReconciliationScore UndatedDtl::evaluate(const Tree& tree,double eta) const {
 bool UndatedDtl::can_screen_lossless_spr(const Tree& tree,double eta) const noexcept {
     return eta>=0. && eta<=1. && impl_->lossless_spr && tree.nodes.size()>=8191 && !MemoryBudget::current();
 }
+std::vector<std::array<NodeId,3>> UndatedDtl::lossless_spr_ancestors(const Tree& tree) const {
+    const auto& p=*impl_;
+    const auto up=[&](NodeId id){return p.species.nodes[id].parent.value_or(id);};
+    std::vector<std::array<NodeId,3>> states(tree.nodes.size());
+    for(auto id:postorder(tree)) {
+        const auto& node=tree.nodes[id];
+        const auto species=node.leaf()
+            ? p.context->leaf_nodes[p.leaf_index.at(p.mapping.at(node.label))]
+            : p.context->lca(states[node.children[0]][0],states[node.children[1]][0]);
+        states[id]={species,up(species),up(up(species))};
+    }
+    return states;
+}
 bool UndatedDtl::zero_lossless_spr(const CandidateTreeView& view,double eta) const {
     return impl_->incompatible_without_loss(view.tree(),view.owner_,view.revision_,view.changed_,eta);
 }
