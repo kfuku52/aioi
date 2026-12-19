@@ -56,7 +56,7 @@ bound. Replaying every verified endpoint independently reproduced
 scores within 10⁻⁸. The two arms matched exactly on scores, tree
 including lengths (RF 0), model, evaluations and ordered trace.
 
-Verification snapshot on December 20 at 00:17 JST.
+Verification snapshot on December 20 at 01:37 JST.
 
 ### Order blocks after compacting the traversal
 
@@ -76,12 +76,13 @@ Build 136520257, 10,800 s per arm, 4/4 pairs verified. Binaries `59bb395bdc42aad
 
 ### Compact the traversal alone
 
-Build 136518022, 8,100 s per arm, 3/4 pairs verified. Binaries `e3ead8cce3b8596e` → `59bb395bdc42aadc`.
+Build 136518022, 8,100 s per arm, 4/4 pairs verified. Binaries `e3ead8cce3b8596e` → `59bb395bdc42aadc`.
 
 | Job | Input | Fit | Order | Wall s | CPU s | Peak MiB | Other cores | Speed ratio | B removals |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 136518023.1 | B DNA | Fixed | AB | 2767.84 → 2795.97 | 5118.36 → 5037.26 | 5722.25 → 5722.12 | 0.94 → 1.15 | 0.990× | 398991791 |
 | 136518023.2 | B DNA | Fixed | BA | 1700.08 → 1700.54 | 5085.58 → 4965.01 | 5722.19 → 5722.00 | 0.12 → 0.26 | 1.000× | 398991791 |
+| 136518024.3 | B AA | Fixed | BA | 5432.47 → 5367.28 | 12992.56 → 12915.58 | 9489.25 → 9490.44 | 3.62 → 3.55 | 1.012× | 398984279 |
 | 136518024.4 | B AA | Fixed | AB | 3307.68 → 3258.77 | 13025.52 → 12818.13 | 9488.94 → 9489.69 | 0.44 → 0.32 | 1.015× | 398984279 |
 
 | Input | Fit | Sequence log L | Reconciliation log L | Objective | RF to start | RF to truth |
@@ -89,17 +90,18 @@ Build 136518022, 8,100 s per arm, 3/4 pairs verified. Binaries `e3ead8cce3b8596e
 | B DNA | Fixed | -2,791,163.150082 | -23,357.001169 | -2,814,520.151251 | 2 | 44 |
 | B AA | Fixed | -1,281,060.370676 | -23,357.090771 | -1,304,417.461447 | 2 | 76 |
 
-Awaiting a verified pair
-
-- 136518024.3 (large-b-aa). B partial (5,367.28 s, 9,490 MiB), A running.
-
 ### Apply both changes together
 
-Build 136531101, 10,800 s per arm, 0/4 pairs verified.
+Build 136531101, 10,800 s per arm, 4/4 pairs verified. Binaries `e3ead8cce3b8596e` → `f1ac1aa8e23aa7e1`.
 
-Awaiting a verified pair
+| Job | Input | Fit | Order | Wall s | CPU s | Peak MiB | Other cores | Speed ratio | B removals |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 136531102.1 | B DNA | Fixed | AB | 1351.44 → 1184.88 | 5077.21 → 3978.27 | 5721.94 → 5791.00 | 0.04 → 0.02 | 1.141× | 398991793 |
+| 136531102.2 | B DNA | Fixed | BA | 1473.10 → 1304.24 | 5077.91 → 4039.90 | 5722.19 → 5790.00 | 0.62 → 1.26 | 1.129× | 398991793 |
+| 136531103.3 | B AA | Fixed | BA | 3457.11 → 2634.43 | 12405.80 → 8604.20 | 9489.44 → 9534.56 | 0.23 → 0.25 | 1.312× | 398984345 |
+| 136531103.4 | B AA | Fixed | AB | 3608.10 → 2757.26 | 13428.91 → 9341.89 | 9489.88 → 9535.12 | 0.28 → 0.27 | 1.309× | 398984345 |
 
-- 136531102.1 (large-b-dna). A partial (1,351.44 s, 5,722 MiB), B partial (1,184.88 s, 5,791 MiB). Independent replay pending.
-- 136531102.2 (large-b-dna). B partial (1,304.24 s, 5,790 MiB), A partial (1,473.10 s, 5,722 MiB). Independent replay pending.
-- 136531103.3 (large-b-aa). B partial (2,634.43 s, 9,535 MiB), A running.
-- 136531103.4 (large-b-aa). A running.
+| Input | Fit | Sequence log L | Reconciliation log L | Objective | RF to start | RF to truth |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| B DNA | Fixed | -2,791,163.150082 | -23,357.001169 | -2,814,520.151251 | 2 | 44 |
+| B AA | Fixed | -1,281,060.370676 | -23,357.090771 | -1,304,417.461447 | 2 | 76 |

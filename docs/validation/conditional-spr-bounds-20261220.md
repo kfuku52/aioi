@@ -86,16 +86,17 @@ evaluation counts. Independent evaluation of each distinct endpoint
 agreed within 10⁻⁸. Only byte-identical scoring inputs, options and
 verifier binaries can share a replay. Every timing is a fresh run.
 
-Verification snapshot on December 20 at 01:21 JST.
+Verification snapshot on December 20 at 01:37 JST.
 
 ### Use a target-state bound with ordered site blocks
 
-Build 136532082, 10,800 s per arm, 3/4 pairs verified. Binaries `f1ac1aa8e23aa7e1` → `1db815f5d099a488`.
+Build 136532082, 10,800 s per arm, 4/4 pairs verified. Binaries `f1ac1aa8e23aa7e1` → `1db815f5d099a488`.
 
 | Job | Input | Fit | Order | Wall s | CPU s | Peak MiB | Other cores | Speed ratio | B removals |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 136532083.1 | B DNA | Fixed | AB | 1365.79 → 988.36 | 4049.72 → 2441.54 | 5792.00 → 5806.75 | 0.68 → 0.87 | 1.382× | 398991793 |
 | 136532083.2 | B DNA | Fixed | BA | 1263.64 → 924.45 | 4015.09 → 2458.53 | 5792.44 → 5804.44 | 0.70 → 0.70 | 1.367× | 398991793 |
+| 136532084.3 | B AA | Fixed | BA | 2786.72 → 3056.45 | 8507.78 → 6532.06 | 9534.44 → 9542.50 | 2.02 → 3.96 | 0.912× | 398984345 |
 | 136532084.4 | B AA | Fixed | AB | 2587.71 → 2205.72 | 8774.45 → 6679.77 | 9536.31 → 9542.94 | 0.65 → 0.59 | 1.173× | 398984345 |
 
 | Input | Fit | Sequence log L | Reconciliation log L | Objective | RF to start | RF to truth |
@@ -103,9 +104,11 @@ Build 136532082, 10,800 s per arm, 3/4 pairs verified. Binaries `f1ac1aa8e23aa7e
 | B DNA | Fixed | -2,791,163.150082 | -23,357.001169 | -2,814,520.151251 | 2 | 44 |
 | B AA | Fixed | -1,281,060.370676 | -23,357.090771 | -1,304,417.461447 | 2 | 76 |
 
-Awaiting a verified pair
-
-- 136532084.3 (large-b-aa). B partial (3,056.45 s, 9,542 MiB), A running.
+In job 136532084.3 the first step took 9.7% more elapsed time
+despite using 23% less CPU. Estimated concurrent work increased
+from 2.02 to 3.96 of the eight cores. The other order ran faster.
+The two subsequent steps improved elapsed time in both orders
+for both alphabets.
 
 ### Condition on the first neighboring clade
 

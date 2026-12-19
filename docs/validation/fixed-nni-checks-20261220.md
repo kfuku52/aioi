@@ -44,26 +44,25 @@ checked each distinct endpoint within 10⁻⁸. An exact match of the
 verification binary, all input bytes, tree and scoring options can
 share a replay score. All inference timings are separate.
 
-Verification snapshot on December 20 at 00:44 JST.
+Verification snapshot on December 20 at 01:37 JST.
 
 ### Narrowing the direct recheck
 
-Build 136532350, binaries `e95303ed5d6a91b2` → `efb6bc2da2ba0e46`. Both arms stopped normally in 2/4 verified pairs.
+Build 136532350, binaries `e95303ed5d6a91b2` → `efb6bc2da2ba0e46`. Both arms stopped normally in 4/4 verified pairs.
 
 | Job | Input | Fit | Order | Wall s | CPU s | Peak MiB | Other cores | Speed ratio | Evaluations |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 136532352.1 | B DNA | Fixed | AB | 364.41 → 320.81 | 1288.00 → 1253.48 | 3825.56 → 3825.00 | 1.07 → 0.68 | 1.136× | 1239753 |
+| 136532353.2 | B AA | Fixed | BA | 2399.76 → 813.60 | 6215.31 → 4651.33 | 5201.00 → 5200.50 | 0.57 → 0.23 | 2.950× | 2819437 |
 | 136532354.3 | X1 B DNA | Fixed | BA | 1056.67 → 421.44 | 2402.38 → 1782.03 | 4076.62 → 4063.44 | 1.40 → 0.37 | 2.507× | 1539693 |
+| 136532356.4 | X1 A AA | Fixed | AB | 2517.85 → 1332.07 | 5262.87 → 4585.52 | 6910.12 → 6910.50 | 3.18 → 3.47 | 1.890× | 1399721 |
 
 | Input | Fit | Sequence log L | Reconciliation log L | Objective | RF to start | RF to truth |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | B DNA | Fixed | -2,988,937.784809 | -36,535.116871 | -3,025,472.901680 | 122 | 182 |
+| B AA | Fixed | -1,320,918.106089 | -36,636.924541 | -1,357,555.030629 | 280 | 340 |
 | X1 B DNA | Fixed | -7,049,173.085439 | -37,035.807049 | -7,086,208.892488 | 150 | 22 |
-
-Awaiting a verified pair
-
-- 136532353.2 (large-b-aa). B normal (813.60 s, 5,200 MiB), A running.
-- 136532356.4 (large-x1-a-aa). A normal (2,517.85 s, 6,910 MiB), B running.
+| X1 A AA | Fixed | -4,343,688.541112 | -37,027.196199 | -4,380,715.737311 | 138 | 16 |
 
 ### Using the last completed table time after narrowing the recheck
 
