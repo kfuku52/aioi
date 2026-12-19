@@ -1028,7 +1028,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
     const bool can_refit=model.fit_parameters||options.optimize_branches;
     const bool batch_fixed=options.allow_fixed_nni_batching && !can_refit && options.nni_batching && seq.uses_free_rate() &&
         options.stream_nni && !options.nni_prefit && !options.mad_rooting && !model.local_msc &&
-        options.topology_moves=="nni";
+        (options.topology_moves=="spr" || options.topology_moves=="nni");
     const double free_rate_round_tolerance=adaptive?.03:.001;
     struct Candidate {
         JointScore score;
@@ -2114,7 +2114,15 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         };
         if(!scan_nni()) {commit();return result;}
         const bool greedy_spr=adaptive&&options.spr_batching;
-        if(batch_fixed || (!(greedy_spr&&unrestricted_round)&&options.nni_batching&&fit_free_rate&&options.optimize_branches&&options.stream_nni&&
+        // Fixed branches give SPR and NNI comparable scores in this
+        // round. Let the best single move decide whether to form a group.
+        const bool fixed_spr=batch_fixed && options.topology_moves=="spr";
+        if(fixed_spr) {
+            if(!scan_spr(options.spr_radius,false,false)) {commit();return result;}
+            ++result.completed_neighborhoods;
+        }
+        const bool group_fixed=batch_fixed && (!fixed_spr || best.action=="nni");
+        if(group_fixed || (!(greedy_spr&&unrestricted_round)&&options.nni_batching&&fit_free_rate&&options.optimize_branches&&options.stream_nni&&
            options.topology_moves=="spr"&&!options.mad_rooting&&!model.local_msc)) {
             struct LocalNniFit {
                 NniMove move;
@@ -2194,10 +2202,10 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 continue;
             }
         }
-        // These fixed scores only serve the attempted group.
+        // Fixed NNI scores only serve the attempted group.
         if(batch_fixed) ranked.clear();
         bool completed_neighborhood=true;
-        if(options.topology_moves=="spr") {
+        if(options.topology_moves=="spr" && !fixed_spr) {
             const bool local_round=expand_on_stall&&!unrestricted_round;
             const bool staged=!expand_on_stall&&options.spr_staging && options.stream_spr && fit_free_rate && options.optimize_branches &&
                 (options.spr_radius==0 || options.spr_radius>=4) &&
@@ -2241,7 +2249,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         }
         // A later model or branch refit invalidates the source score.
         zero_edges.reset();
-        if(completed_neighborhood) ++result.completed_neighborhoods;
+        if(completed_neighborhood && !fixed_spr) ++result.completed_neighborhoods;
         scanned_unrestricted=unrestricted_round&&completed_neighborhood;
         if(options.spr_batching && options.topology_moves=="spr" && (options.spr_radius>0||greedy_spr) &&
            fit_free_rate && options.optimize_branches && !options.mad_rooting && !model.local_msc) {

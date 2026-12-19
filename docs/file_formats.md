@@ -71,7 +71,10 @@ For FreeRate inference with `--parameter-mode fixed` and
 `--branch-optimization off`, grouping is **off by default**. Use
 `--nni-batching on` with `--topology-moves nni` to
 [group fixed NNIs](validation/fixed-nni-batches-20261220.md).
-This requires ordinary candidate and root scoring. The `positive-start`
+With `--topology-moves spr`, the same option first
+[completes the SPR scan](validation/fixed-spr-nni-groups-20261220.md)
+and tries a group only when an NNI is the best single proposal.
+Both settings require ordinary candidate and root scoring. The `positive-start`
 policy and `--nni-prefit on` remain specific to ML. Grouping can
 change the search path and the final result.
 
@@ -81,7 +84,8 @@ scores the combined tree on the full objective and accepts it only when it
 improves on the best single proposal or root found so far. If necessary it
 retries the higher-ranked half of the group. A successful batch starts the next
 round after any enabled continuous optimization. When no group is accepted,
-an SPR search continues with its usual scan.
+an ML SPR search continues with its usual scan. A fixed SPR search
+keeps its best single proposal without repeating the scan.
 Each accepted group counts as one decision and its `nni-batch`
 trace gives the number of NNIs. The run report records the effective setting in
 `search.nni_batching_enabled`.

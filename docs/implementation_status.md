@@ -1,3 +1,23 @@
+## December 20 — Compare individual SPRs before grouping fixed NNIs
+
+Fixed FreeRate inference with branch optimization off can opt into
+NNI grouping with SPR. The search completes the SPR neighborhood
+and tries a group only when an individual NNI wins. Single moves
+remain the default.
+
+In [two 10,000-tip DTLX searches](validation/fixed-spr-nni-groups-20261220.md)
+with fixed parameters, roots and branches and zero transfer and
+loss, wall time fell from 99.64 to 53.33 s on DNA and from 3,344.43
+to 670.29 s on protein. Both pairs reached normal termination with
+identical trees, branch lengths, scores and fitted states. Traces
+differed. Two alternatives reduced protein log likelihood by 0.159.
+Separate radius-four runs with positive transfer and loss had no
+verified pairs out of four at this checkpoint.
+
+Apple Release passed 113/113 tests including the opt-in, default
+and single-scan checks. The [five-method comparison](five_method_comparison.md)
+matched all 560 scientific records and 336 fitted states and traces.
+
 ## December 20 — Screen medium SPR panels while retaining near ties
 
 Unrestricted η = 0 scans from 400 tips can use the SPR sequence

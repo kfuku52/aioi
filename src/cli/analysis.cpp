@@ -410,11 +410,11 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
     const bool fixed_batch=supplied("--nni-batching") && options.search.nni_batching &&
         !options.batch_nni_positive_start_only && infer && options.parameter_mode=="fixed" &&
         free_rate && !options.search.optimize_branches &&
-        options.search.topology_moves=="nni" &&
+        (options.search.topology_moves=="spr" || options.search.topology_moves=="nni") &&
         options.search.stream_nni && !options.search.mad_rooting && options.local_msc!="select" &&
         !options.search.nni_prefit;
     if(supplied("--nni-batching")&&options.search.nni_batching&&!batch_eligible&&!fixed_batch)
-        unsupported("--nni-batching on requires ordinary FreeRate inference with ML SPR and branch optimization or fixed NNI with branch optimization off");
+        unsupported("--nni-batching on requires FreeRate inference with ordinary candidates and roots, plus ML SPR with branch optimization or fixed parameters and branches");
     if(options.batch_nni_positive_start_only && (!batch_eligible || !reconciliation_has_x1(report.reconciliation) ||
        options.input.x_rate!="auto" || !options.search.nni_batching))
         unsupported("--nni-batching positive-start requires eligible DLX or DTLX inference with automatic eta");
