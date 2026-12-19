@@ -1,0 +1,129 @@
+{
+  "description": "Initial ML fitting on simulation B and X1 A. Run aioi infer with each argument set and its variant evaluation limit. Expand {arm} to base or skip in the output names. The shorter limit is a pre-fit control. Starting trees and alignments are identified by SHA-256.",
+  "inputs": {
+    "large-b-aa": {
+      "start.nwk": "2802349fd35966f2b955f793a76decbe4290a309d7015b1da2c86c6beee07d37",
+      "species.nwk": "493b1615d010c33db62c3cc21713ed7bf4eea57562b75ab15a2e1b89d00e7f53",
+      "mapping.tsv": "9131c8c4d71b2683be8ad2b806fcb489c6d5655687c1fcdf1644857b3c02a6aa",
+      "truth.nwk": "f9bb70ac6606164b5c8eb20c9cbed1d591726b48aa6665a8fb71b0e7868d16cb",
+      "alignment.fa": "fa4a2715f20c4c29b523509f0948c7c4edc859ecfcfb75b1bee8a324cb602904"
+    },
+    "large-x1-a-aa": {
+      "x1-changes.json": "385811c005f15880da20cad51fe1093e4f5aa47fd66e21a7dc9162d27556f097",
+      "start.nwk": "9ef41aa2b9d5fa03630139c4f4d1db41b9bc286ac55639e72efd4ec1ecf238fa",
+      "species.nwk": "85f0bd5c320747926865fa51be0e323b66ef0a035ef7e8575b05142c23faecd5",
+      "mapping.tsv": "1b552933a276afcab5d5a549b9376fdd7b7dc0afa2b9c383dff8d7b0fb2c73e1",
+      "truth.nwk": "7df65145fb01e33c5c128c0c37d332555575c77a0e2660faf28115c5bec9c8ab",
+      "alignment.fa": "683c599acc1b1ecb5574f047375bbdec0ea1a98c58b7f1353468a3a873899eba",
+      "latent-H.nwk": "34d55396e65e432397a4b05edc02d45046671a20be60dc32d6df98d8ca4d4b85"
+    }
+  },
+  "arguments": {
+    "large-b-aa": {
+      "--species-tree": "data/large-b-aa/species.nwk",
+      "--gene-tree": "data/large-b-aa/start.nwk",
+      "--alignment": "data/large-b-aa/alignment.fa",
+      "--mapping": "data/large-b-aa/mapping.tsv",
+      "--datatype": "aa",
+      "--model": "LG+R4",
+      "--reconciliation": "DTLX",
+      "--parameter-mode": "ml",
+      "--threads": "8",
+      "--seed": "0",
+      "--root-search": "fixed",
+      "--root-support": "off",
+      "--traceback-mode": "off",
+      "--topology-moves": "spr",
+      "--spr-radius": "0",
+      "--spr-staging": "radius4-adaptive",
+      "--spr-batching": "on",
+      "--nni-batching": "positive-start",
+      "--sequence-seed": "off",
+      "--max-rounds": "100000",
+      "--max-wall-seconds": "4300",
+      "--profile-timing": "result/{arm}/timing.json",
+      "--prefix": "result/{arm}/aioi",
+      "--progress-log": "result/{arm}/progress.jsonl",
+      "--progress-interval": "30",
+      "--x-rate": "auto"
+    },
+    "large-x1-a-aa": {
+      "--species-tree": "data/large-x1-a-aa/species.nwk",
+      "--gene-tree": "data/large-x1-a-aa/start.nwk",
+      "--alignment": "data/large-x1-a-aa/alignment.fa",
+      "--mapping": "data/large-x1-a-aa/mapping.tsv",
+      "--datatype": "aa",
+      "--model": "LG+R4",
+      "--reconciliation": "DTLX",
+      "--parameter-mode": "ml",
+      "--threads": "8",
+      "--seed": "0",
+      "--root-search": "fixed",
+      "--root-support": "off",
+      "--traceback-mode": "off",
+      "--topology-moves": "spr",
+      "--spr-radius": "0",
+      "--spr-staging": "radius4-adaptive",
+      "--spr-batching": "on",
+      "--nni-batching": "positive-start",
+      "--sequence-seed": "off",
+      "--max-rounds": "100000",
+      "--max-wall-seconds": "4300",
+      "--profile-timing": "result/{arm}/timing.json",
+      "--prefix": "result/{arm}/aioi",
+      "--progress-log": "result/{arm}/progress.jsonl",
+      "--progress-interval": "30",
+      "--x-rate": "auto"
+    }
+  },
+  "variants": {
+    "fit134": {
+      "build": "136551704",
+      "initial_source": "87c54b33eb9ea022543e59ef4b07d00af050cc85",
+      "base_overlay_sha256": "52e1a752c439badcf2826d4799956743d3b7f67d8a94b9f6a77bc7b47faa6385",
+      "candidate_overlay_sha256": "9529be3a480f7584b6180c70d2685acc3d41e31ca725ef689fbedebe29ba7bfc",
+      "--max-evaluations": "310000",
+      "jobs": {
+        "136551705.1": "large-b-aa",
+        "136551706.2": "large-b-aa",
+        "136551708.3": "large-x1-a-aa"
+      }
+    },
+    "fit135": {
+      "build": "136551845",
+      "initial_source": "87c54b33eb9ea022543e59ef4b07d00af050cc85",
+      "base_overlay_sha256": "52e1a752c439badcf2826d4799956743d3b7f67d8a94b9f6a77bc7b47faa6385",
+      "candidate_overlay_sha256": "51512a8cf71799dbb57bb146a685f8e63d5793155b85245aad9ac1aa685b6bc6",
+      "--max-evaluations": "310000",
+      "jobs": {
+        "136551846.1": "large-b-aa",
+        "136551847.2": "large-b-aa",
+        "136551848.3": "large-x1-a-aa"
+      }
+    },
+    "fit134long": {
+      "build": "136551704",
+      "initial_source": "87c54b33eb9ea022543e59ef4b07d00af050cc85",
+      "base_overlay_sha256": "52e1a752c439badcf2826d4799956743d3b7f67d8a94b9f6a77bc7b47faa6385",
+      "candidate_overlay_sha256": "9529be3a480f7584b6180c70d2685acc3d41e31ca725ef689fbedebe29ba7bfc",
+      "--max-evaluations": "450000",
+      "jobs": {
+        "136552152.1": "large-b-aa",
+        "136552153.2": "large-b-aa",
+        "136552154.3": "large-x1-a-aa"
+      }
+    },
+    "fit135long": {
+      "build": "136551845",
+      "initial_source": "87c54b33eb9ea022543e59ef4b07d00af050cc85",
+      "base_overlay_sha256": "52e1a752c439badcf2826d4799956743d3b7f67d8a94b9f6a77bc7b47faa6385",
+      "candidate_overlay_sha256": "51512a8cf71799dbb57bb146a685f8e63d5793155b85245aad9ac1aa685b6bc6",
+      "--max-evaluations": "450000",
+      "jobs": {
+        "136552288.1": "large-b-aa",
+        "136552289.2": "large-b-aa",
+        "136552293.3": "large-x1-a-aa"
+      }
+    }
+  }
+}

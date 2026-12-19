@@ -1,3 +1,21 @@
+## December 20 — Pair protein projections during initial model fitting
+
+For large full-pattern LG+R4 fits on Linux Arm the native evaluator
+projects two child rows together, reusing each matrix coefficient.
+At an unambiguous tip it selects the observed transition column.
+Ambiguous tips retain the full sum. Existing workspace limits apply.
+
+In the [10,000-tip comparison](validation/arm-protein-fit-20261220.md)
+the fitting step took 37–38% less time on 256 amino acids and 48% less
+on 768. Wall time through the 450,000-evaluation stop fell by 24–32%.
+These are startup measurements. All twelve pairs including the shorter
+controls matched on likelihoods, parameters, trees and ordered traces.
+
+Both Shirokane experiments passed 79/79 native tests. Apple Release
+passed 113/113 tests including the references. The independent
+[five-method comparison](five_method_comparison.md) matched all
+560 scientific records and 336 fitted states and traces.
+
 ## December 20 — Share local DTLX cuts across workers
 
 When one worker finishes a radius-four cut, it can request the next

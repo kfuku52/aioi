@@ -18,7 +18,7 @@
 #include <cfloat>
 #include <cmath>
 #include <cfenv>
-#if defined(__aarch64__) && defined(__APPLE__)
+#if defined(__aarch64__) && (defined(__APPLE__) || defined(AIOI_ARM_ORDERED_RELEASE))
 #include <arm_neon.h>
 #endif
 #include <cstring>
@@ -3297,6 +3297,51 @@ struct SequenceLikelihood::FixedModelFit::PatternBand {
     }
 #endif
 
+#if AIOI_ARM_NATIVE_BRANCH_SLICES
+    // Project each distinct child row once. A single observed residue
+    // selects a transition column. Ambiguous tips use the full reduction.
+    template<std::size_t Categories>
+    static void project_lg_classes(double* output, const Buffer& input, std::size_t count,
+                                   std::span<const std::uint64_t> masks, std::size_t category,
+                                   const std::array<double, 400>& matrix) {
+        const auto t = transpose_native<20>(matrix.data());
+        const auto* source = input.partials.data();
+        if (!masks.empty()) {
+            for (std::size_t row = 0; row < count; ++row) {
+                const auto mask = masks[row];
+                if (std::has_single_bit(mask)) {
+                    std::copy_n(t.data() + 20 * static_cast<std::size_t>(std::countr_zero(mask)), 20, output + 20 * row);
+                } else {
+                    std::array<double, 20> sum{};
+                    for (std::size_t j = 0; j < 20; ++j)
+                        for (std::size_t i = 0; i < 20; ++i)
+                            sum[i] += t[20 * j + i] * source[20 * row + j];
+                    std::copy_n(sum.data(), 20, output + 20 * row);
+                }
+            }
+            return;
+        }
+        for (std::size_t row = 0; row < count; row += 2) {
+            const auto* a = source + 20 * (Categories * row + category);
+            const auto* b = row + 1 < count ? a + 20 * Categories : a;
+            float64x2_t x[10]{}, y[10]{};
+            for (unsigned j = 0; j < 20; ++j) {
+#pragma GCC unroll 10
+                for (unsigned i = 0; i < 10; ++i) {
+                    const auto col = vld1q_f64(t.data() + 20 * j + 2 * i);
+                    x[i] = vfmaq_n_f64(x[i], col, a[j]);
+                    y[i] = vfmaq_n_f64(y[i], col, b[j]);
+                }
+            }
+#pragma GCC unroll 10
+            for (unsigned i = 0; i < 10; ++i) {
+                vst1q_f64(output + row * 20 + 2 * i, x[i]);
+                if (row + 1 < count) vst1q_f64(output + (row + 1) * 20 + 2 * i, y[i]);
+            }
+        }
+    }
+#endif
+
     PatternBand(const Tree& tree, const Impl& kernel, std::span<const std::vector<std::uint64_t>> masks,
                 bool serial_fit, std::shared_ptr<const Layout> shared = {})
         : layout(shared ? std::move(shared) : std::make_shared<Layout>(tree, masks, kernel.taxa)),
@@ -3405,6 +3450,10 @@ struct SequenceLikelihood::FixedModelFit::PatternBand {
         auto& projected_classes = storage.projected_classes;
 #if AIOI_NATIVE_AVX20_ENABLED
         const bool share_projections = native_avx20_available();
+#elif AIOI_ARM_NATIVE_BRANCH_SLICES
+        std::uint64_t fpcr = 0;
+        if constexpr (States == 20) __asm__ volatile("mrs %0, fpcr" : "=r"(fpcr));
+        const bool share_projections = States == 4 || (States == 20 && tree.nodes.size() >= 8191 && !fpcr);
 #else
         constexpr bool share_projections = States == 4;
 #endif
@@ -3447,14 +3496,28 @@ struct SequenceLikelihood::FixedModelFit::PatternBand {
                     const auto right_rows = right_tip ? right_classes.masks.size() : right_classes.children.size();
                     const auto child_rows = left_rows + right_rows, parent_rows = entry.children.size();
                     constexpr auto max_rows = (2 * 1024 * 1024) / (States * sizeof(double));
-                    // Reusing projections pays off when parent pairs share sufficiently many child classes.
-                    if (rate != 0 && parent_rows >= 8 && child_rows <= parent_rows + parent_rows / 2 &&
+                    // The paired projection also saves work when most child classes are unique.
+                    const bool reuse = child_rows <= parent_rows + parent_rows / 2;
+#if AIOI_ARM_NATIVE_BRANCH_SLICES
+                    constexpr bool paired = States == 20;
+#else
+                    constexpr bool paired = false;
+#endif
+                    if (rate != 0 && parent_rows >= 8 && (reuse || paired) &&
                         child_rows <= max_rows) {
                         projected_classes.resize(States * child_rows);
                         double* left_projected = projected_classes.data();
                         double* right_projected = left_projected + States * left_rows;
-                        project_classes<States, Categories>(left_projected, a, left_rows, left_tip, cat, left_matrix);
-                        project_classes<States, Categories>(right_projected, b, right_rows, right_tip, cat, right_matrix);
+#if AIOI_ARM_NATIVE_BRANCH_SLICES
+                        if constexpr (States == 20) {
+                            project_lg_classes<Categories>(left_projected, a, left_rows, left_classes.masks, cat, left_matrix);
+                            project_lg_classes<Categories>(right_projected, b, right_rows, right_classes.masks, cat, right_matrix);
+                        } else
+#endif
+                        {
+                            project_classes<States, Categories>(left_projected, a, left_rows, left_tip, cat, left_matrix);
+                            project_classes<States, Categories>(right_projected, b, right_rows, right_tip, cat, right_matrix);
+                        }
                         // The projected buffers hold one vector per class. Scales retain the current category stride.
                         native_inside_class_rows<States, false, true>(
                             dst.partials.data(), dst.scales.data(), left_projected, a.scales.data(),

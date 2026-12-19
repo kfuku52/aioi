@@ -431,6 +431,7 @@ int main() {try {
     parallel_fixed_r4_trials(253,67,true);
     parallel_fixed_r4_trials(502,67,true);
     parallel_fixed_r4_trials(1024,67,true);
+    parallel_fixed_r4_trials(4096,67,true);
     deep_edge_profiles();
     constexpr unsigned tips=1000,sites=67;
     std::mt19937 rng(2026102309);
