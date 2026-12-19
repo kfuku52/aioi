@@ -1,3 +1,16 @@
+## aioi 0.1.58-dev delivery
+
+The tested source was `4f95b820` and pre-push GitHub main was
+`06a478a1`. Mac Release passed 113 reference-enabled
+tests and Shirokane GCC Release passed 84 native tests.
+The Mac Debug build passed 88 tests with AddressSanitizer and
+UndefinedBehaviorSanitizer. Both installed Release builds passed
+the version contract. All 21 original
+specification files matched the preserved manifest. The standing
+comparison verified 560 outcomes, 1,120 independent RF distances
+and 336 fitted-state and ordered-trace pairs.
+[Delivery verification](validation/main-delivery-058-20261220.json) · [Five-method comparison](five_method_comparison.md)
+
 ## December 20 — Resolve exact zero-edge cases before SPR sequence pruning
 
 The [paired DTLX searches](validation/zero-edge-panels-20261220.md)

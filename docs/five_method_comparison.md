@@ -1,3 +1,29 @@
+## aioi 0.1.58-dev delivery
+
+The installed Release build ran on an Apple M2 Max on December 20,
+2026. The [standing comparison](../benchmarks/generax/README.md)
+used 112 JC inputs from 20 equally weighted families, one worker and
+a 60 s wall limit per run. Aioi allowed 500,000 evaluations. GeneRax
+used its own stopping rule. Actual work and elapsed time varied.
+
+All 336 fresh aioi results matched the last `0.1.57-dev` candidate
+in fitted states, likelihoods, trees and search order. Only the
+software version changed in the traces. The 224 GeneRax results used
+exact execution keys and verified inventories from October 13, 2026
+(17:18:28–17:19:23 JST).
+There were no missing, failed, partial or timed-out runs. The timings
+come from different sessions and serve as regression checks.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112/112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.58-dev | 112/112 | 0 | 0.1336 | 0.2823 | 7.38 |
+| aioi DTL | 0.1.58-dev | 112/112 | 0 | 0.1046 | 0.2737 | 7.58 |
+| aioi DTLX | 0.1.58-dev | 112/112 | 0 | 0.0866 | 0.6657 | 9.34 |
+
+[Delivery verification](validation/main-delivery-058-20261220.json)
+
 ## December 20 — Resolve zero-edge SPR placements before sequence pruning
 
 The installed Release build of `19a4c598` with this change ran on
