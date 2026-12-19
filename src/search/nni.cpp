@@ -1990,7 +1990,9 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 }
                 if(screen_large && large)
                     result.spr_scoring_workers_used=std::max(result.spr_scoring_workers_used,large->workers_used());
-                auto values=batch->filter(panel,floors);
+                auto values=can_screen && zero_edges && !rescore ?
+                    batch->filter_zero_edges(panel,std::move(floors),*zero_edges,result.score.sequence) :
+                    batch->filter(panel,floors);
                 if(!values) {stop_cpu();return false;}
                 screened=std::move(*values);
                 result.spr_scoring_workers_used=std::max(result.spr_scoring_workers_used,batch->workers_used());

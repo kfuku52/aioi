@@ -1,4 +1,5 @@
 #include "aioi/detail/spr_likelihood.hpp"
+#include "aioi/detail/zero_length_spr.hpp"
 #include "aioi/detail/cpu_budget.hpp"
 #include "aioi/detail/empirical_aa.hpp"
 #include "aioi/error.hpp"
@@ -1951,6 +1952,31 @@ std::optional<SprSequenceLikelihood::Filtered> SprSequenceLikelihood::filter(
     Filtered result(moves.size());
     for(std::size_t i=0;i<moves.size();++i)
         if(!dropped[i]) result[i]=(*values)[i];
+    return result;
+}
+std::optional<SprSequenceLikelihood::Filtered> SprSequenceLikelihood::filter_zero_edges(
+        std::span<const SprMove> moves,std::vector<double> floors,ZeroLengthSpr& screen,double inherited) {
+    if(moves.size()!=floors.size()) invalid("Missing SPR comparison threshold");
+    std::vector<SprMove> pending;
+    pending.reserve(moves.size());
+    Filtered result(moves.size());
+    for(std::size_t i=0;i<moves.size();++i) {
+        const auto move=moves[i];
+        if(screen.impossible(move)) result[i]=-std::numeric_limits<double>::infinity();
+        else if(screen.same_component(move)) result[i]=inherited;
+        else {
+            floors[pending.size()]=floors[i];
+            pending.push_back(move);
+        }
+    }
+    if(!pending.empty()) {
+        floors.resize(pending.size());
+        const auto values=filter(pending,floors);
+        if(!values) return {};
+        std::size_t j=0;
+        for(auto& score:result)
+            if(!score) score=(*values)[j++];
+    }
     return result;
 }
 bool SprSequenceLikelihood::supports_large_local(std::size_t states) noexcept {

@@ -6,6 +6,7 @@
 namespace aioi {struct SprMove;}
 
 namespace aioi::detail {
+class ZeroLengthSpr;
 // Indexed by the internal child and the index of its exchanged grandchild.
 // Requires a fixed binary tree and a four-category reversible substitution.
 std::optional<std::vector<std::array<double,2>>> nni_sequence_likelihoods(
@@ -60,6 +61,10 @@ public:
     // Set a floor of -infinity for an obligatory or exploratory placement.
     using Filtered=std::vector<std::optional<double>>;
     std::optional<Filtered> filter(std::span<const SprMove>,std::span<const double>);
+    // Keep original panel indices for ranking. Both the zero-edge screen
+    // and the inherited score must describe this workspace's source tree.
+    std::optional<Filtered> filter_zero_edges(std::span<const SprMove>,std::vector<double> floors,
+                                              ZeroLengthSpr&,double inherited);
 private:
     struct Impl;
     template<unsigned States> struct Workspace;

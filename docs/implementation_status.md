@@ -1,3 +1,19 @@
+## December 20 — Resolve exact zero-edge cases before SPR sequence pruning
+
+The [paired DTLX searches](validation/zero-edge-panels-20261220.md)
+on eight Neoverse-N1 cores reduced wall time for the 600-tip
+OG0000035 from 2,395.84 to 2,237.80 s on DNA and 3,362.88 to
+2,862.36 s on protein. Three other normal-stop pairs changed by
+under 0.7%. All five preserved the tree with lengths, likelihoods,
+fits, traces and evaluation count. Pairwise RF was zero. The
+sixth comparison and the additional bounded panel are itemized
+separately.
+
+The Linux pilot passed 79/79 native tests. The integrated Apple
+Release build passed 113/113 with the references. The [five-method
+comparison](five_method_comparison.md) checked 560 new searches
+and 336 fitted models and ordered traces.
+
 ## December 20 — Share FreeRate NNI work from 250 tips
 
 The [253-copy follow-up](validation/nni-250-20261220.md)

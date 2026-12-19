@@ -255,18 +255,48 @@ void check_zero_length_spr(bool protein) {
         const double initial=scorer.evaluate(tree);
         expect(std::isfinite(initial),"Nonfinite zero-edge fixture");
         aioi::detail::ZeroLengthSpr screen(tree,patterns);
+        std::vector<aioi::SprMove> panel,known;
+        std::vector<double> expected;
         aioi::SprCandidates cursor(tree);
         while(cursor.next()) {
             const auto move=cursor.move();
             const auto score=scorer.evaluate(cursor.tree());
+            panel.push_back(move);
+            expected.push_back(score);
             if(screen.impossible(move)) {
+                known.push_back(move);
                 expect(score==-std::numeric_limits<double>::infinity(),"False SPR zero");
                 ++conflicts;
             } else if(screen.same_component(move)) {
+                known.push_back(move);
                 close(initial,score);
                 ++neutral;
             } else if(std::isfinite(score)) ++finite;
         }
+        aioi::detail::SprSequenceLikelihood batch(tree,patterns,sub);
+        for(unsigned pass=0;pass<2;++pass) {
+            std::vector<double> floors(panel.size(),-INFINITY);
+            if(pass) for(std::size_t i=0;i<panel.size();i+=2) floors[i]=0.;
+            const auto ordinary=batch.filter(panel,floors);
+            expect(ordinary && ordinary->size()==panel.size(),"Missing ordinary panel");
+            const auto scores=batch.filter_zero_edges(panel,floors,screen,initial);
+            expect(scores && scores->size()==panel.size(),"Missing mixed zero-edge panel");
+            for(std::size_t i=0;i<panel.size();++i) {
+                const auto value=(*scores)[i];
+                if(screen.impossible(panel[i])) expect(value && *value==-INFINITY,"Lost SPR conflict");
+                else if(screen.same_component(panel[i])) expect(value && *value==initial,"Lost inherited score");
+                else {
+                    // A near-zero transition can amplify rounding in the
+                    // midpoint approximation. Compaction must reproduce
+                    // the ordinary panel arithmetic for retained scores.
+                    if(value && (*ordinary)[i]) exact(*value,*(*ordinary)[i]);
+                    else expect(expected[i]<floors[i],"Wrong SPR floor after compaction");
+                }
+            }
+        }
+        const auto resolved=batch.filter_zero_edges(known,std::vector<double>(known.size()),screen,initial);
+        expect(resolved && resolved->size()==known.size(),"Missing fully resolved zero-edge panel");
+        for(const auto value:*resolved) expect(value && (*value==initial || *value==-INFINITY),"Missing resolved score");
     }
     expect(conflicts && neutral && finite,"Missing zero-edge SPR coverage");
 }
