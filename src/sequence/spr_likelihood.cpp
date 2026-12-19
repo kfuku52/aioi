@@ -655,6 +655,16 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         NodeId node, other;
         std::size_t parent_row, node_row;
     };
+    // A conditional lower bound at an unchanged target midpoint.
+    // Code zero leaves the ordinary likelihood ceiling unchanged.
+    static constexpr double levels[]={.0625,.125,.25,.375,.4375,.46875,.5,.75};
+    static constexpr unsigned codes=1+States*std::size(levels);
+    static_assert(codes<=256);
+    static constexpr double penalty_scale=4096.;
+    using Penalty=std::array<std::uint16_t,codes>;
+    bool target_ready=false;
+    std::vector<unsigned char> target_hint;
+    std::vector<NodeId> context_root;
     struct Cut {
         NodeId node,anchor;
         EdgeMatrices<States> sibling_edge;
@@ -663,6 +673,8 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         bool sibling_identity;
         std::vector<double> upper{},minimum{},discrimination{},ordered{};
         bool measuring=false;
+        std::vector<Penalty> penalties{};
+        std::vector<std::uint32_t> remaining_penalty{};
     };
     const std::size_t radius;
     std::size_t cuts_per_batch;
@@ -1049,6 +1061,105 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         return cut;
     }
 
+    // Carry the conditional probability of a likely midpoint state
+    // through the two unchanged sister clades. Minimize over every
+    // rate and outside state, so no outside message is assumed.
+    static constexpr unsigned chain_depth=2;
+    struct Link {NodeId parent,sister;};
+    using Chain=std::array<Link,chain_depth>;
+    unsigned char target_code(const Matrix<States>& edge_half,const Site<States>& midpoint,
+                              const Chain& chain,std::size_t site) const {
+        const auto* a=midpoint.values[0];
+        const auto state=static_cast<unsigned>(std::max_element(a,a+States)-a);
+        double c=1.;
+        for(unsigned k=0;k<4;++k) {
+            const auto* v=midpoint.values[k];
+            if(!(v[state]>1.e-240)) return 0;
+            std::array<double,States> p{},nums{},dens{};
+            for(unsigned j=0;j<States;++j) p[j]=model.frequencies[j]*v[j];
+            const auto& sister=active_full[chain[0].sister*block+site];
+            // Rows indexed by child state span all parent states.
+            for(unsigned t=0;t<States;++t) {
+                const auto* m=edge_half[k].data()+t*States;
+                nums[t]=sister.values[k][t]*p[state]*m[state];
+                dens[t]=sister.values[k][t]*std::inner_product(m,m+States,p.begin(),0.);
+            }
+            for(unsigned level=1;level<chain_depth;++level) {
+                const auto& side=active_full[chain[level].sister*block+site];
+                const auto& transition=full_matrix(chain[level-1].parent);
+                std::array<double,States> x{},y{};
+                for(unsigned i=0;i<States;++i) {
+                    const auto* m=transition[k].data()+i*States;
+                    x[i]=std::inner_product(m,m+States,nums.begin(),0.)*side.values[k][i];
+                    y[i]=std::inner_product(m,m+States,dens.begin(),0.)*side.values[k][i];
+                }
+                nums=x;
+                dens=y;
+            }
+            const auto& stem=full_matrix(chain.back().parent);
+            for(unsigned i=0;i<States;++i) {
+                const auto* m=stem[k].data()+i*States;
+                const double num=std::inner_product(m,m+States,nums.begin(),0.);
+                if(!(num>1.e-245) || !std::isfinite(num)) return 0;
+                const double den=std::inner_product(m,m+States,dens.begin(),0.);
+                if(!(den>1.e-245) || !std::isfinite(den)) return 0;
+                c=std::min(c,num/den);
+                if(c<levels[0]) return 0;
+            }
+        }
+        unsigned level=0;
+        while(level<std::size(levels) && levels[level]+1.e-7<c) ++level;
+        return level?static_cast<unsigned char>(1+state+States*(level-1)):0;
+    }
+    // The bound assigns the stem peak to every midpoint state.
+    // A known minimum mass on a weaker state reduces that ceiling.
+    // Round the reduction down, including the saturation at 65535.
+    void make_penalty(Penalty& p,std::size_t index,const Site<States>& left,
+                      const Site<States>& right,const Site<States>& stem,const Site<States>& peak) const {
+        std::array<double,4> weight{};
+        double total=0.;
+        for(unsigned k=0;k<4;++k) {
+            for(unsigned j=0;j<States;++j)
+                weight[k]+=model.frequencies[j]*left.values[k][j]*right.values[k][j];
+            weight[k]*=model.weights[k];
+            total+=weight[k]*peak.values[k][0];
+        }
+        if(!(total>1.e-250) || !std::isfinite(total)) return;
+        for(unsigned j=0;j<States;++j) {
+            double loss=0.;
+            for(unsigned k=0;k<4;++k)
+                loss+=weight[k]*(peak.values[k][0]-stem.values[k][j]);
+            const double fraction=loss/total;
+            if(!(fraction>0. && fraction<=1.)) continue;
+            for(unsigned h=0;h<std::size(levels);++h) {
+                const double reduced=1.-levels[h]*fraction;
+                const double amount=-patterns.weights[index]*std::log(reduced);
+                if(amount>1.e-8) p[1+j+h*States]=static_cast<std::uint16_t>(std::min(65535.,(amount-1.e-8)*penalty_scale));
+            }
+        }
+    }
+    void prune_targets(Cut& cut,const Scratch& scratch) const {
+        const auto bound=std::accumulate(cut.upper.begin(),cut.upper.end(),0.);
+        if(!std::isfinite(bound)) return;
+        const auto n=patterns.masks.size();
+        cut.remaining_penalty.resize(tree.nodes.size());
+        for(const auto& step:cut.neighborhood) {
+            const auto id=step.node;
+            auto& threshold=cut.minimum[id];
+            if(!std::isfinite(threshold) || scratch.changed_slot[id]!=Scratch::original_slot) continue;
+            const auto top=context_root[id];
+            // A cut inside this context invalidates its certificate.
+            if(top==tree.root || top==*tree.nodes[cut.node].parent ||
+               scratch.changed_slot[top]!=Scratch::original_slot) continue;
+            const double pad=1.e-4+1.e-9*(std::abs(bound)+std::abs(threshold));
+            const auto* hint=target_hint.data()+id*n;
+            std::uint32_t penalty=0;
+            for(std::size_t i=0;i<n;++i) penalty+=cut.penalties[i][hint[i]];
+            if(bound-static_cast<double>(penalty)/penalty_scale+pad<threshold) threshold=INFINITY;
+            else cut.remaining_penalty[id]=penalty;
+        }
+    }
+
     bool place(Cut& cut,std::size_t begin,std::size_t width,Scratch& scratch,
                std::atomic_bool& cancelled,bool owns_clock) {
         // A removed edge cannot reenter the bounds on later blocks.
@@ -1116,6 +1227,8 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                         std::fill_n(typical.values[k],States,mean);
                     }
                 }
+                if(!cut.penalties.empty())
+                    make_penalty(cut.penalties[begin+i],begin+i,left[i],right[i],stem[i],peak);
                 const auto site=join_log_likelihood(model,left[i],right[i],peak);
                 if(!std::isfinite(site) || site < -1.e7) bound=INFINITY;
                 else {
@@ -1127,6 +1240,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                 }
             }
             cut.upper.push_back(bound);
+            if(!cut.penalties.empty() && begin+width==patterns.masks.size()) prune_targets(cut,scratch);
             cut.discrimination.push_back(info);
             for(auto id=sibling;id!=cut.anchor;id=(id==sibling?g:*tree.nodes[id].parent))
                 changed_slot[id]=Scratch::original_slot;
@@ -1232,10 +1346,18 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             std::vector<unsigned char> needed;
             if (!cut.minimum.empty()) {
                 needed.resize(tree.nodes.size());
-                const double tail=cut.upper[begin/block];
+                const double ceiling=cut.upper[begin/block];
                 for(auto it=cut.neighborhood.rbegin();it!=cut.neighborhood.rend();++it) {
                     const auto id=it->node;
                     const double value=cut.scores[id];
+                    double tail=ceiling;
+                    if(!cut.remaining_penalty.empty() && cut.remaining_penalty[id]!=0) {
+                        auto& remaining_loss=cut.remaining_penalty[id];
+                        tail-=static_cast<double>(remaining_loss)/penalty_scale;
+                        const auto* hint=target_hint.data()+id*patterns.masks.size();
+                        for(std::size_t i=begin;i<begin+width;++i)
+                            remaining_loss-=cut.penalties[i][hint[i]];
+                    }
                     auto& floor=cut.minimum[id];
                     // +infinity marks a removed target, including edges
                     // needed only to reach descendants. A nonfinite score
@@ -1423,6 +1545,13 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         }
         std::vector<std::size_t> order_blocks((patterns.masks.size()+block-1)/block);
         std::iota(order_blocks.begin(),order_blocks.end(),0);
+        // Require both projections for every site block. A 128 MiB
+        // byte table on a binary tree this large permits at most 8,192
+        // patterns, so accumulated 16-bit reductions fit in 32 bits.
+        const bool hints=!floors.empty() && parallel_broad && !cache_full_only && !MemoryBudget::current() &&
+            patterns.taxa.size()>=8192 && sites_ready.size()==order_blocks.size() &&
+            patterns.masks.size()<=8192 && patterns.masks.size()<=(128ull<<20)/order.size() &&
+            std::ranges::any_of(floors,[](double x){return std::isfinite(x);});
         auto score_pass=[&]() {
             for(auto bid:order_blocks) {
                 const auto begin=bid*block;
@@ -1464,6 +1593,32 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                 }
                 if(ready) for(auto& worker:workers) set_outside_root(worker.outside.data(),outside_offset[tree.root],0,width);
                 if(cached) sites_ready[slab]=true;
+                if(hints && !target_ready && cuts.front().measuring) {
+                    auto prepare_target=[&](std::size_t worker) {
+                        for(auto j=order.size()*worker/count;j<order.size()*(worker+1)/count;++j) {
+                            const auto id=order[j];
+                            if(id==tree.root) continue;
+                            Chain chain{};
+                            NodeId child=id;
+                            for(auto& link:chain) {
+                                const auto parent=*tree.nodes[child].parent;
+                                if(parent==tree.root) {child=parent;break;}
+                                const auto& pair=tree.nodes[parent].children;
+                                link={parent,pair[pair.front()==child]};
+                                child=parent;
+                            }
+                            if(!begin) context_root[id]=child;
+                            if(child==tree.root) continue;
+                            const auto& matrix=half_matrix(id);
+                            auto* hint=target_hint.data()+id*patterns.masks.size()+begin;
+                            for(std::size_t i=0;i<width;++i)
+                                hint[i]=target_code(matrix,active_half[id*block+i],chain,i);
+                        }
+                    };
+                    if(wide_team) wide_team->dispatch(count,prepare_target);
+                    else for(std::size_t i=0;i<count;++i) prepare_target(i);
+                }
+
                 std::atomic_bool cancelled=false;
                 if(count==1) {
                     SprScoringActivity::Scope scoring(activity);
@@ -1526,8 +1681,16 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                     for(auto& v:freq) v/=total;
                 }
             }
+            if(hints) {
+                if(!target_ready) {
+                    target_hint.resize(order.size()*patterns.masks.size());
+                    context_root.assign(order.size(),tree.root);
+                }
+                for(auto& cut:cuts) cut.penalties.resize(patterns.masks.size());
+            }
             for(auto& cut:cuts) cut.measuring=true;
             if(!score_pass()) return false;
+            if(hints) target_ready=true;
             if(reorder) {
                 for(auto& cut:cuts) cut.ordered.assign(tree.nodes.size()*order_blocks.size(),0.);
                 std::vector<double> key(order_blocks.size(),0.);

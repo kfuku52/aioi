@@ -1,3 +1,23 @@
+## December 20 — Bound SPR scores using two neighboring clades
+
+A parallel unrestricted SPR scan with at least 8,192 tips and a full
+projection cache can tighten the stem bound using minimum midpoint
+state probabilities. It retains the existing scoring path for changed
+contexts and unavailable bounds.
+
+All 3,200,006 placement decisions agreed with full-site rescoring on
+the [two 10,000-tip prefixes](validation/conditional-spr-bounds-20261220.md).
+In 11/12 verified one-round comparisons, each target-state bound
+(1.17–1.38×), first neighboring clade (1.73–2.44×) and second
+clade (1.11–1.30×) was measured against its immediate predecessor.
+Every pair agreed on the evaluation count, scores, RF, fitted tree
+with lengths, model and trace. These are partial searches. Job 136532084.3 still awaited a verified pair.
+
+Apple Release passed all 113 tests including references and a
+mixed-rate 8,192-tip screen. The
+[five-method comparison](five_method_comparison.md) reproduced 560
+scientific records and all 336 aioi fitted states and ordered traces.
+
 ## December 20 — Opt-in NNI grouping with fixed FreeRate parameters
 
 Fixed-parameter, fixed-branch inference with NNI moves now accepts

@@ -148,6 +148,52 @@ void check_large_filtered_panels() {
     }
 }
 
+void check_mixed_target_bounds() {
+    // The second panel reuses projections. Vary the rate mixture, edge
+    // lengths and pattern weights, including a final partial group of 64.
+    constexpr unsigned leaves=8192;
+    auto tree=aioi::parse_newick(balanced(0,leaves)+";",false);
+    std::mt19937_64 random(904);
+    for(auto& node:tree.nodes)
+        if(node.parent) node.length=.005+.002*static_cast<double>(random()%201);
+    auto patterns=aioi::compress_patterns(alignment(leaves,false,71));
+    for(auto& weight:patterns.weights) weight*=1.+static_cast<double>(random()%10);
+    aioi::SubstitutionParameters params;
+    params.frequencies={.12,.23,.29,.36};
+    params.free_rate_rates={.05,.4,1.1,2.8};
+    params.free_rate_weights={.1,.35,.4,.15};
+    const auto sub=aioi::make_substitution(aioi::parse_model("GTR+R4",aioi::Datatype::dna),
+                                            aioi::Datatype::dna,params);
+    aioi::SprCandidates cursor(tree);
+    std::vector<aioi::SprMove> panel(120000);
+    for(auto& move:panel) {
+        expect(cursor.next(),"Missing mixed-rate SPR placement");
+        move=cursor.move();
+    }
+    aioi::detail::SprSequenceLikelihood reference(tree,patterns,sub,0,2),batch(tree,patterns,sub,0,2);
+    const auto all=reference.score_selected(panel);
+    expect(all && all->size()==panel.size(),"Incomplete mixed-rate reference");
+    std::vector<double> floors(panel.size());
+    for(unsigned pass=0;pass<2;++pass) {
+        for(std::size_t i=0;i<panel.size();++i) {
+            const auto offset=(i+pass)%5;
+            floors[i]=offset==0?-INFINITY:offset==1?(*all)[i]:offset==2?(*all)[i]-1.e-7:
+                      offset==3?(*all)[i]+.01:0.;
+        }
+        const auto kept=batch.filter(panel,floors);
+        expect(kept && kept->size()==panel.size(),"Incomplete mixed-rate screening");
+        std::size_t removed=0;
+        for(std::size_t i=0;i<panel.size();++i) {
+            if((*kept)[i]) exact(*(*kept)[i],(*all)[i]);
+            else {
+                expect((*all)[i]<floors[i],"Unsafe mixed-rate SPR bound");
+                ++removed;
+            }
+        }
+        expect(removed>0,"No mixed-rate placements removed");
+    }
+}
+
 void check_zero_length_spr(bool protein) {
     const auto type=protein?aioi::Datatype::aa:aioi::Datatype::dna;
     const auto model=aioi::parse_model(protein?"LG+R4":"GTR+R4",type);
@@ -399,6 +445,7 @@ int main() {try {
     check_fixed_root_workspace();
     check_sparse_projections();
     check_large_filtered_panels();
+    check_mixed_target_bounds();
     check_zero_length_spr(false);check_zero_length_spr(true);
     check_midpoint_scores(false);check_midpoint_scores(true);
     check_medium_workers(false,127);
