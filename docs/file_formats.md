@@ -212,7 +212,10 @@ in groups of up to 1,024 between time checks. Every placement still
 counts toward the evaluation budget.
 For these scans with complete detection and zero extinction, each
 surviving clade needs [just its species LCA](validation/lossless-single-state-20261219.md)
-to evaluate the reconciliation proposal.
+to evaluate the reconciliation proposal. In a ranked scan the
+[finite scores](validation/ranked-lossless-reconciliation-20261220.md)
+also inform the joint and reconciliation bounds. The search reuses
+these scores when a proposal survives sequence screening.
 
 For eligible FreeRate SPR scans with 4,096–10,000 tips, a fixed
 substitution model can use the same sequence batches when

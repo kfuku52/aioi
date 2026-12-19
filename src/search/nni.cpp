@@ -1853,14 +1853,20 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             const bool check_sequence=compact_ranked && lossless_broad && batch && !parallel &&
                 !large && !grafts && options.candidate_refinements && !MemoryBudget::current() &&
                 std::isfinite(original_score);
-            if(check_sequence) support=large_dtl->lossless_spr_ancestors(current);
+            if(check_sequence) {
+                support=large_dtl->lossless_spr_ancestors(current);
+                exact_support.emplace(*large_dtl,model.eta);
+            }
             if((compact_ranked && can_screen) || screen_large || check_sequence) ahead.emplace(candidates);
             std::vector<SprMove> panel;
             std::vector<std::optional<ReconciliationScore>> fixed_scores;
             std::vector<std::optional<double>> screened;
-            std::size_t readout=0;
+            // Lossless panels can skip whole runs. Only finite scores
+            // occupy storage, in increasing order of their panel index.
+            std::vector<std::pair<std::size_t,ReconciliationScore>> finite_scores;
+            std::size_t readout=0,next_score=0;
             const auto fetch=[&]() {
-                panel.clear();fixed_scores.clear();readout=0;
+                panel.clear();fixed_scores.clear();finite_scores.clear();readout=next_score=0;
                 std::vector<double> floors;
                 bool ready=true;
                 for(unsigned k=0;k<3;++k)
@@ -1897,25 +1903,29 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                     }
                     if(!ahead->next_deferred()) break;
                     const auto m=ahead->move();
+                    std::optional<ReconciliationScore> rec;
+                    bool impossible=false;
                     if(check_sequence) {
-                        const auto index=ordinal+panel.size()+streamed_spr_prefix;
-                        const bool bounded=finite_ranks &&
-                            std::ranges::find(exploratory_ordinals,index)==exploratory_ordinals.end() &&
-                            (disjoint(m) || large_dtl->zero_lossless_spr(ahead->view(),model.eta));
-                        floors.push_back(bounded ? spr_prefixes[1].front().score.sequence-1.e-5 :
-                            -std::numeric_limits<double>::infinity());
-                        panel.push_back(m);
-                        continue;
+                        // An overlapping pair can have a finite single-state
+                        // score. Compute it once for both ranking and readout.
+                        impossible=disjoint(m);
+                        if(!impossible) {
+                            rec=exact_support->score(ahead->view());
+                            impossible=rec && rec->log_likelihood==-std::numeric_limits<double>::infinity();
+                        }
+                    } else {
+                        rec=screen_large && large ? large->next(m,remaining-panel.size()) :
+                            grafts->score(m.pruned,m.target,remaining-panel.size());
+                        // A disabled large workspace leaves the floor open
+                        // for the ordinary reconciliation on readout.
+                        if(!rec && (stop_cpu() || !screen_large)) return false;
                     }
-                    const auto rec=screen_large && large ? large->next(m,remaining-panel.size()) :
-                        grafts->score(m.pruned,m.target,remaining-panel.size());
-                    // A missing large-tree score can also signal a small
-                    // tail or a disabled workspace. Leave its floor open
-                    // and invoke the ordinary reconciliation on readout.
-                    if(!rec && (stop_cpu() || !screen_large)) return false;
                     const auto index=ordinal+panel.size()+streamed_spr_prefix;
                     double floor=-std::numeric_limits<double>::infinity();
-                    if(!compact_ranked && rec && std::isfinite(rec->log_likelihood))
+                    if(impossible && finite_ranks &&
+                       std::ranges::find(exploratory_ordinals,index)==exploratory_ordinals.end())
+                        floor=spr_prefixes[1].front().score.sequence-1.e-5;
+                    else if(!compact_ranked && rec && std::isfinite(rec->log_likelihood))
                         floor=original_score-prior-rec->log_likelihood-1.e-5;
                     else if(ready && rec && std::isfinite(rec->log_likelihood) &&
                        rec->log_likelihood<spr_prefixes[2].front().score.reconciliation-1.e-6 &&
@@ -1926,8 +1936,10 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                         floor=std::min(spr_prefixes[1].front().score.sequence,
                                        joint-prior-rec->log_likelihood)-1.e-5;
                     }
+                    if(!check_sequence) fixed_scores.push_back(rec);
+                    else if(rec && std::isfinite(rec->log_likelihood))
+                        finite_scores.emplace_back(panel.size(),*rec);
                     panel.push_back(m);
-                    fixed_scores.push_back(rec);
                     floors.push_back(floor);
                 }
                 if(screen_large && large)
@@ -2000,9 +2012,16 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                         progress_poll();
                         continue;
                     }
-                    const auto* recon=!check_sequence && fixed_scores[i] && std::isfinite(fixed_scores[i]->log_likelihood)?
-                        &*fixed_scores[i]:nullptr;
-                    if(!evaluate_placement(candidates.view(),score,&*screened[i],recon,&move)) return false;
+                    const auto view=candidates.view();
+                    const ReconciliationScore* recon=nullptr;
+                    if(check_sequence) {
+                        while(next_score<finite_scores.size() && finite_scores[next_score].first<i) ++next_score;
+                        if(next_score<finite_scores.size() && finite_scores[next_score].first==i)
+                            recon=&finite_scores[next_score++].second;
+                    } else if(fixed_scores[i] && std::isfinite(fixed_scores[i]->log_likelihood)) {
+                        recon=&*fixed_scores[i];
+                    }
+                    if(!evaluate_placement(view,score,&*screened[i],recon,&move)) return false;
                     if(!compact_ranked) ++ordinal;
                 } else if(lossless && sparse_left) {
                     --sparse_left;

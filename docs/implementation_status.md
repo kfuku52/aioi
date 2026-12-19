@@ -1,3 +1,23 @@
+## December 20 — Reuse finite reconciliation scores during ranked SPR scans
+
+Large ranked SPR scans with zero transfer and loss and complete
+detection can evaluate overlapping placements with a single species
+state per clade. Finite scores guide the sequence bound and can be
+reused by surviving placements. Sequence-only and exploratory
+nominees remain eligible.
+
+On [10,000 tips](validation/ranked-lossless-reconciliation-20261220.md),
+median wall ratios were 1.186× for scoring survivors and
+1.031× for moving the score ahead of the bound. These were
+successive one-round trials with fixed parameters and branch fitting.
+All eight pairs retained the same scores, trees, lengths, fits, traces
+and counts. Local reconciliation checks differed by at most
+7.28 × 10⁻¹² in log likelihood, with unchanged finite support.
+
+Apple Release passed 113/113 tests, including skipped-cursor checks.
+The [five-method comparison](five_method_comparison.md) matched 560
+scientific records and 336 fitted states and traces.
+
 ## December 20 — Compare individual SPRs before grouping fixed NNIs
 
 Fixed FreeRate inference with branch optimization off can opt into

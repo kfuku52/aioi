@@ -172,6 +172,17 @@ void check_workspace_widths(const aioi::Tree& genes) {
                         else ++impossible;
                     }
                 }
+                // The ranker may skip several disjoint placements before
+                // it next requests a tree for an overlapping pair.
+                aioi::SprCandidates sparse(genes);
+                std::size_t checked=0;
+                while(sparse.next_deferred()) {
+                    const auto v=sparse.view();
+                    check_score(quick.score(v),pure.evaluate(v.tree(),eta));
+                    ++checked;
+                    if(sparse.skip_deferred(7)!=7) break;
+                }
+                if(checked<2) throw std::runtime_error("Missing deferred SPR score checks");
                 if(!impossible || (eta<1. && !possible))
                     throw std::runtime_error("Incomplete scalar SPR test");
             }
