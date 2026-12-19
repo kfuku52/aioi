@@ -1,3 +1,20 @@
+## December 20 — Order SPR blocks by expected separation
+
+A parallel unrestricted scan can visit more informative site blocks
+first. It reassembles surviving scores in their original order.
+The [10,000-tip checks](validation/ordered-spr-blocks-20261220.md)
+covered 3,200,006 placements against all-site scoring. All four
+paired full first rounds that isolated ordering gave the same scores,
+trees, fitted states, evaluations and traces. The wall ratios were
+1.16–1.18× on DNA and 1.23–1.32× on protein. The separate compaction
+and combined comparisons were still incomplete at the initial check.
+
+Apple Release passed 113/113 tests including references. A clean
+rebuild produced the same installed executable and passed the
+candidate test again. All [560 fresh runs](five_method_comparison.md)
+matched the scientific records, including 336 exact aioi model and
+ordered trace comparisons.
+
 ## December 20 — Sequence cutoffs for ranked lossless SPR
 
 Unrestricted FreeRate passes can skip an impossible reconciliation

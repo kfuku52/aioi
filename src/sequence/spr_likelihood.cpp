@@ -18,6 +18,7 @@
 #include <cmath>
 #include <cstdint>
 #include <numbers>
+#include <numeric>
 #if defined(__linux__)
 #include <cerrno>
 #include <limits>
@@ -660,12 +661,13 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         std::vector<double> scores;
         std::vector<Step> neighborhood;
         bool sibling_identity;
-        std::vector<double> upper{},minimum{};
+        std::vector<double> upper{},minimum{},discrimination{},ordered{};
         bool measuring=false;
     };
     const std::size_t radius;
     std::size_t cuts_per_batch;
     const Tree& tree;
+    std::vector<std::array<double,States>> profile;
     const Patterns& patterns;
     const Substitution& model;
     const std::vector<NodeId> order;
@@ -917,8 +919,8 @@ struct SprSequenceLikelihood::Workspace final:Impl {
     }
     Cut prepare_cut(NodeId node) const {
         const auto parent=*tree.nodes[node].parent;
-        const auto& kids=tree.nodes[parent].children;
-        const auto sibling=kids[kids[0]==node?1:0];
+        const auto& pair=tree.nodes[parent].children;
+        const auto sibling=pair[pair[0]==node?1:0];
         const auto length=tree.nodes[sibling].length.value_or(.1)+tree.nodes[parent].length.value_or(.1);
         Cut cut{node,tree.root,edge_matrices<States>(model,length),
                 std::vector<double>(radius?0:tree.nodes.size()),{},identity_projection&&zero_length_bits(length)};
@@ -1049,6 +1051,9 @@ struct SprSequenceLikelihood::Workspace final:Impl {
 
     bool place(Cut& cut,std::size_t begin,std::size_t width,Scratch& scratch,
                std::atomic_bool& cancelled,bool owns_clock) {
+        // A removed edge cannot reenter the bounds on later blocks.
+        // An empty filtered cut is complete, unlike a full-tree walk.
+        if(!cut.minimum.empty() && cut.neighborhood.empty()) return true;
         auto& [outside,changed_full,changed_half,changed_slot,pending]=scratch;
         const auto toward_parent=[&](NodeId id) {
             const auto slot=changed_slot[id];
@@ -1100,18 +1105,29 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             const auto root_children=remaining_children(tree.root);
             const auto left=toward_parent(root_children[0]),right=toward_parent(root_children[1]);
             const auto stem=active_full+u*block;
-            double bound=0;
+            double bound=0.,info=0.;
             for(std::size_t i=0;i<width;++i) {
-                auto peak=stem[i];
+                auto peak=stem[i],typical=stem[i];
                 for(unsigned k=0;k<4;++k) {
                     const auto max=*std::max_element(peak.values[k],peak.values[k]+States);
                     std::fill_n(peak.values[k],States,max);
+                    if(!profile.empty()) {
+                        const double mean=std::inner_product(typical.values[k],typical.values[k]+States,profile[begin+i].begin(),0.);
+                        std::fill_n(typical.values[k],States,mean);
+                    }
                 }
                 const auto site=join_log_likelihood(model,left[i],right[i],peak);
                 if(!std::isfinite(site) || site < -1.e7) bound=INFINITY;
-                else bound+=patterns.weights[begin+i]*site;
+                else {
+                    bound+=patterns.weights[begin+i]*site;
+                    if(!profile.empty()) {
+                        const double diff=site-join_log_likelihood(model,left[i],right[i],typical);
+                        if(std::isfinite(diff)) info+=patterns.weights[begin+i]*diff;
+                    }
+                }
             }
             cut.upper.push_back(bound);
+            cut.discrimination.push_back(info);
             for(auto id=sibling;id!=cut.anchor;id=(id==sibling?g:*tree.nodes[id].parent))
                 changed_slot[id]=Scratch::original_slot;
             return true;
@@ -1235,11 +1251,23 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                     }
                 }
             }
+            std::size_t kept=0;
             for(std::size_t i=0;i<cut.neighborhood.size();++i) {
                 const auto& step=cut.neighborhood[i];
                 if(!needed.empty() && !needed[step.node]) continue;
-                score_edge(step.node,step.other,step.parent_row,step.node_row,cut.scores[radius?i:step.node]);
+                auto& total=cut.scores[radius?i:step.node];
+                if(cut.ordered.empty()) score_edge(step.node,step.other,step.parent_row,step.node_row,total);
+                else {
+                    auto& part=cut.ordered[(begin/block)*cut.scores.size()+step.node];
+                    score_edge(step.node,step.other,step.parent_row,step.node_row,part);
+                    total+=part;
+                }
+                // Preserve parent-first order and every path leading to
+                // a surviving edge. The score table stays indexed by node.
+                if(kept!=i) cut.neighborhood[kept]=step;
+                ++kept;
             }
+            cut.neighborhood.resize(kept);
             complete=!stopped();
         } else {
             pending.clear();pending.push_back(tree.root);
@@ -1393,8 +1421,11 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             wide_team.emplace();
             wide_team->start(count);
         }
+        std::vector<std::size_t> order_blocks((patterns.masks.size()+block-1)/block);
+        std::iota(order_blocks.begin(),order_blocks.end(),0);
         auto score_pass=[&]() {
-            for(std::size_t begin=0;begin<patterns.masks.size();begin+=block) {
+            for(auto bid:order_blocks) {
+                const auto begin=bid*block;
                 if(CpuBudget::expired()) return false;
                 const auto width=std::min(block,patterns.masks.size()-begin);
                 const auto slab=begin/block;
@@ -1472,15 +1503,56 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             return true;
         };
         if(!floors.empty()) {
+            const bool reorder=parallel_broad && !MemoryBudget::current() &&
+                patterns.taxa.size()>=8192 && order_blocks.size()>=4 &&
+                cuts.size()<=((128ull<<20)/sizeof(double))/tree.nodes.size()/order_blocks.size() &&
+                std::ranges::any_of(floors,[](double v){return std::isfinite(v);});
+            // Estimate which blocks separate a typical join from its
+            // upper bound most quickly. Sample unambiguous tips only for
+            // scheduling. Neither the scores nor the bound use this mean.
+            if(reorder && profile.empty()) {
+                profile.resize(patterns.masks.size());
+                for(std::size_t i=0;i<profile.size();++i) {
+                    auto& freq=profile[i];
+                    double total=1.;
+                    std::copy_n(model.frequencies.begin(),States,freq.begin());
+                    for(std::size_t j=0;j<patterns.taxa.size();j+=1+patterns.taxa.size()/512) {
+                        const auto mask=patterns.masks[i][j];
+                        if(std::has_single_bit(mask) && mask<(1u<<States)) {
+                            ++total;
+                            ++freq[static_cast<std::size_t>(std::countr_zero(mask))];
+                        }
+                    }
+                    for(auto& v:freq) v/=total;
+                }
+            }
             for(auto& cut:cuts) cut.measuring=true;
             if(!score_pass()) return false;
+            if(reorder) {
+                for(auto& cut:cuts) cut.ordered.assign(tree.nodes.size()*order_blocks.size(),0.);
+                std::vector<double> key(order_blocks.size(),0.);
+                for(const auto& cut:cuts) for(auto j:order_blocks)
+                    key[j]+=cut.discrimination[j]/static_cast<double>(std::min(block,patterns.masks.size()-j*block));
+                std::stable_sort(order_blocks.begin(),order_blocks.end(),[&](auto i,auto j){return key[i]>key[j];});
+            }
             for(auto& cut:cuts) {
                 cut.measuring=false;
                 double sum=0.;
-                for(auto it=cut.upper.rbegin();it!=cut.upper.rend();++it) *it=sum+=*it;
+                for(auto it=order_blocks.rbegin();it!=order_blocks.rend();++it) cut.upper[*it]=sum+=cut.upper[*it];
             }
         }
-        return score_pass();
+        if(!score_pass()) return false;
+        // Reassemble surviving scores in the original summation order.
+        for(auto& cut:cuts) if(!cut.ordered.empty()) {
+            for(auto& step:cut.neighborhood) {
+                const auto id=step.node;
+                if(cut.minimum[id]==INFINITY) continue;
+                double total=0.;
+                for(auto i=id;i<cut.ordered.size();i+=tree.nodes.size()) total+=cut.ordered[i];
+                cut.scores[id]=total;
+            }
+        }
+        return true;
     }
     std::optional<std::vector<double>> score_selected(std::span<const SprMove> selected,
             std::span<const double> floors,std::span<unsigned char> dropped) override {

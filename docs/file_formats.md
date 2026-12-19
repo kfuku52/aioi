@@ -329,6 +329,13 @@ site projections. The optimization requires the full-pattern sequence
 workspace and no explicit memory budget. See the
 [10,000-tip checks](validation/spr-large-bounds-20261219.md).
 
+With 8,192 or more tips, a parallel unrestricted scan can process
+[informative blocks first](validation/ordered-spr-blocks-20261220.md).
+Sampled tip frequencies guide block order only. The scorer keeps
+the original summation order for surviving edges. This requires at
+least four blocks, a finite cutoff, no explicit memory budget and
+at most 128 MiB for the block score table.
+
 During batched DTL scoring of large SPR neighborhoods, two sister tips
 mapped to the same species can share reconciliation scores as pruned
 subtrees or as targets. At zero η this reuse can extend to

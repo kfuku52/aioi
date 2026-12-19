@@ -25,11 +25,11 @@ std::string balanced(unsigned first,unsigned last) {
     const auto mid=(first+last)/2;
     return "("+balanced(first,mid)+","+balanced(mid,last)+"):0.1";
 }
-aioi::Alignment alignment(unsigned tips,bool aa) {
+aioi::Alignment alignment(unsigned tips,bool aa,unsigned sites=17) {
     std::string fasta;const std::string alphabet=aa?"ARNDCQEGHILKMFPSTWYVX?-":"ACGTRYSWKMBDHVN?-";
     for(unsigned tip=0;tip<tips;++tip) {
         fasta+=">g"+std::to_string(tip)+"\n";
-        for(unsigned site=0;site<17;++site) fasta+=alphabet[(site*7+tip*(site%5+1))%alphabet.size()];
+        for(unsigned site=0;site<sites;++site) fasta+=alphabet[(site*7+tip*(site%5+1))%alphabet.size()];
         fasta+='\n';
     }
     return aioi::parse_fasta(fasta,aa?"aa":"dna");
@@ -111,12 +111,13 @@ void check_sparse_projections() {
 }
 
 void check_large_filtered_panels() {
-    // Two slabs, including a short last one. Repeated panels exercise
-    // uncached bound rows and the full/half projections kept for later cuts.
+    // Four blocks including a short final block. Check unordered
+    // survivors against ordinary summation on repeated, overlapping cuts.
     constexpr unsigned leaves=8192;
     auto tree=aioi::parse_newick(balanced(0,leaves)+";",false);
-    const auto data=alignment(leaves,false);
+    const auto data=alignment(leaves,false,53);
     const auto patterns=aioi::compress_patterns(data);
+    expect(patterns.masks.size()==53,"Missing large-panel patterns");
     const auto model=aioi::parse_model("GTR+R4",aioi::Datatype::dna);
     const auto sub=aioi::make_substitution(model,aioi::Datatype::dna);
     aioi::SprCandidates cursor(tree);
@@ -132,7 +133,7 @@ void check_large_filtered_panels() {
         const auto all=reference.score_selected(panel);
         expect(all && all->size()==panel.size(),"Missing large SPR panel");
         for(std::size_t i=0;i<panel.size();++i)
-            floors[i]=i%13==0?-INFINITY:i%11==0?(*all)[i]:0.;
+            floors[i]=i%13==0?-INFINITY:i%11==0?(*all)[i]:i%17==0?(*all)[i]+.1:0.;
         const auto kept=batch.filter(panel,floors);
         expect(kept && kept->size()==panel.size(),"Incomplete filtered SPR panel");
         std::size_t removed=0;
