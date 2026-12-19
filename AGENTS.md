@@ -49,7 +49,8 @@ Use the matching skill in `.agents/skills/` for the work in scope.
 
 # aioi development
 
-Follow AIOI_SPEC.md v0.3.0 and CODEX_PROMPT.md. Preserve the downloaded original
+For implementation, use the relevant requirements in `AIOI_SPEC.md` v0.3.0
+and [the implementation brief](CODEX_PROMPT.md). Preserve the original
 bundle in aioi_codex_spec_v0.3.0/ and its SHA-256 manifest. Do not alter it.
 
 Use C++20 and CMake with aioi/aioi_core targets and include/aioi/ namespace.
@@ -58,7 +59,9 @@ oracles are development-only, behind AIOI_ENABLE_REFERENCE_TESTS.
 Never replace an unimplemented likelihood/reconciliation with a dummy score.
 Keep unsupported commands/options explicit (exit 3). No implicit model fallback.
 Distinguish M0 syntax/input validation from an implemented inference model.
-Update docs/implementation_status.md with actual build/test evidence and limits.
+Record implemented requirement IDs, build and test results, and unresolved
+limits in `docs/implementation_status.md`. See [README](README.md) for native
+CMake and CTest commands.
 Push to main only when explicitly requested. Creating remotes or publishing
 releases requires separate explicit authorization.
 
@@ -86,4 +89,3 @@ check for open transactions. If another task owns an affected transaction, pause
 that portion and continue independent work; never take over or overwrite it.
 If the gateway or transaction status cannot be established, stop the memory write
 and report what is missing. These rules do not authorize creating memory stores.
-
