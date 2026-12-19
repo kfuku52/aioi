@@ -3298,6 +3298,45 @@ struct SequenceLikelihood::FixedModelFit::PatternBand {
 #endif
 
 #if AIOI_ARM_NATIVE_BRANCH_SLICES
+    // Reuse the four transition rows for independent internal classes.
+    // A leaf has a single category and shares the scalar remainder.
+    template<std::size_t Categories>
+    static void project_dna_classes(double* output, const Buffer& input, std::size_t count,
+                                    std::span<const std::uint64_t> masks, std::size_t category,
+                                    const std::array<double, 16>& matrix) {
+        const auto t = transpose_native<4>(matrix.data());
+        std::size_t row = 0;
+        if (masks.empty()) {
+            for (; row + 4 <= count; row += 4) {
+                float64x2_t lo[4]{}, hi[4]{};
+                const auto* source = input.partials.data() + 4 * (Categories * row + category);
+#pragma GCC unroll 4
+                for (unsigned j = 0; j < 4; ++j) {
+                    const auto left = vld1q_f64(t.data() + 4 * j);
+                    const auto right = vld1q_f64(t.data() + 4 * j + 2);
+#pragma GCC unroll 4
+                    for (unsigned k = 0; k < 4; ++k) {
+                        const auto a = source[4 * Categories * k + j];
+                        lo[k] = vfmaq_n_f64(lo[k], left, a);
+                        hi[k] = vfmaq_n_f64(hi[k], right, a);
+                    }
+                }
+#pragma GCC unroll 4
+                for (unsigned k = 0; k < 4; ++k) {
+                    vst1q_f64(output + 4 * (row + k), lo[k]);
+                    vst1q_f64(output + 4 * (row + k) + 2, hi[k]);
+                }
+            }
+        }
+        for (; row < count; ++row) {
+            const auto source = input.partials.data() + 4 * (masks.empty() ? Categories * row + category : row);
+            std::array<double, 4> result{};
+            for (unsigned j = 0; j < 4; ++j)
+                for (unsigned i = 0; i < 4; ++i)
+                    result[i] += t[4 * j + i] * source[j];
+            std::copy_n(result.data(), 4, output + 4 * row);
+        }
+    }
     // Project each distinct child row once. A single observed residue
     // selects a transition column. Ambiguous tips use the full reduction.
     template<std::size_t Categories>
@@ -3452,7 +3491,7 @@ struct SequenceLikelihood::FixedModelFit::PatternBand {
         const bool share_projections = native_avx20_available();
 #elif AIOI_ARM_NATIVE_BRANCH_SLICES
         std::uint64_t fpcr = 0;
-        if constexpr (States == 20) __asm__ volatile("mrs %0, fpcr" : "=r"(fpcr));
+        __asm__ volatile("mrs %0, fpcr" : "=r"(fpcr));
         // The compact LG fit includes the subtree-scale backend from
         // 500 tips (999 nodes on a rooted binary tree).
         const bool share_projections = States == 4 || (States == 20 && tree.nodes.size() >= 999 && !fpcr);
@@ -3498,14 +3537,14 @@ struct SequenceLikelihood::FixedModelFit::PatternBand {
                     const auto right_rows = right_tip ? right_classes.masks.size() : right_classes.children.size();
                     const auto child_rows = left_rows + right_rows, parent_rows = entry.children.size();
                     constexpr auto max_rows = (2 * 1024 * 1024) / (States * sizeof(double));
-                    // The paired projection also saves work when most child classes are unique.
+                    // Projecting multiple rows at once can pay even when most classes are unique.
                     const bool reuse = child_rows <= parent_rows + parent_rows / 2;
 #if AIOI_ARM_NATIVE_BRANCH_SLICES
-                    constexpr bool paired = States == 20;
+                    const bool grouped = States == 20 || (tree.nodes.size() >= 8191 && !fpcr);
 #else
-                    constexpr bool paired = false;
+                    constexpr bool grouped = false;
 #endif
-                    if (rate != 0 && parent_rows >= 8 && (reuse || paired) &&
+                    if (rate != 0 && parent_rows >= 8 && (reuse || grouped) &&
                         child_rows <= max_rows) {
                         projected_classes.resize(States * child_rows);
                         double* left_projected = projected_classes.data();
@@ -3514,6 +3553,9 @@ struct SequenceLikelihood::FixedModelFit::PatternBand {
                         if constexpr (States == 20) {
                             project_lg_classes<Categories>(left_projected, a, left_rows, left_classes.masks, cat, left_matrix);
                             project_lg_classes<Categories>(right_projected, b, right_rows, right_classes.masks, cat, right_matrix);
+                        } else if (grouped) {
+                            project_dna_classes<Categories>(left_projected, a, left_rows, left_classes.masks, cat, left_matrix);
+                            project_dna_classes<Categories>(right_projected, b, right_rows, right_classes.masks, cat, right_matrix);
                         } else
 #endif
                         {

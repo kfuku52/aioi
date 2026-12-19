@@ -1,3 +1,16 @@
+## December 20 — Four-row DNA projections for compact Arm fits
+
+On eight Neoverse-N1 workers the [GTR+R4 initial-search comparison](validation/dna-row-fit-20261220.md)
+reduced CPU time in all eight pairs and elapsed time in seven,
+with median ratios of 1.037× and 1.022× respectively.
+One replicate slowed by 30.92 s. The two 10,000-tip simulations
+used a 450,000-evaluation cap. Both kernels agreed on likelihood,
+tree, traces and fitted parameters, with RF zero between arms.
+
+Apple Release passed 113/113 reference-enabled tests. The Arm
+pilot passed 79/79 native tests. The [five-method comparison](five_method_comparison.md)
+verified 560 fresh records and 336 fitted models and traces.
+
 ## December 20 — Ordered Arm projections on medium LG SPR scans
 
 The [eight-core LG+R4 tests](validation/medium-lg-spr-20261220.md)
