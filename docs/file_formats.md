@@ -233,6 +233,10 @@ scores](validation/parallel-x1-nni-20261219.md) across up to eight
 workers. This path requires at least eight threads, the default inside
 cache and no explicit memory or CPU-time limit. It affects scoring
 even when `--nni-batching off` restricts acceptance to one NNI.
+An exchange between [matching mapped clades](validation/mapped-x1-exchanges-20261219.md)
+preserves the reconciliation likelihood. Corresponding targets in
+unchanged sister clades can also share an SPR reconciliation score. Each candidate
+retains its own sequence score and position.
 
 For adaptive FreeRate SPR with 500–999 gene tips, up to 32 leaves in the
 species tree and at least eight requested threads, aioi can share undated DTL

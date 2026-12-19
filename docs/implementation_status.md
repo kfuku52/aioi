@@ -1,3 +1,19 @@
+## December 19 — Repeated mapped subtrees in positive-η NNI and SPR
+
+Mapped sister subtrees can share reconciliation work during an exchange
+or a regraft. Each candidate keeps its own sequence score. In the
+[Shirokane comparison](validation/mapped-x1-exchanges-20261219.md),
+10,000-tip NNI searches were 1.02–1.16× faster to normal stopping
+on four fixed-parameter inputs. Six additional SPR prefixes were
+faster with one unusually slow control. All ten pairs retained
+the tree, likelihoods, fitted state and trace (RF 0). All 39,992
+direct NNI checks agreed within 4 × 10⁻¹¹ with the same maxima.
+
+Apple Release passed 113/113 tests with references, and all
+[560 fresh five-method runs](five_method_comparison.md) passed.
+The NNI and SPR results use distinct prototype pairs. They do
+not estimate the speedup of a full ML search.
+
 ## December 19 — Mapped SPR cuts at zero η
 
 At zero η the DTL scorer can reuse placements under child reversals

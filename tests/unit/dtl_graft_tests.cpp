@@ -104,6 +104,16 @@ void check_workspace_widths(const aioi::Tree& genes) {
             aioi::UndatedDtl repeated(species,quality,same,{.14,.13,.16},"crown");
             check_neighborhood(mirror,repeated,repeated,0,.35);
             check_neighborhood(mirror,repeated,repeated,0,1.);
+            // For asymmetric sister subtrees the corresponding child
+            // may be either a leaf or an internal edge after reversal.
+            const auto asymmetric=aioi::parse_newick("(((a,(b,c)),((d,e),f)),(g,(h,(i,j))));",false);
+            auto permuted=same;
+            permuted["c"]=permuted["d"]="s20";
+            permuted["e"]=permuted["b"]="s80";
+            permuted["a"]=permuted["f"]="s1";
+            aioi::UndatedDtl reversed(species,quality,permuted,{.19,.08,.21});
+            check_neighborhood(asymmetric,reversed,reversed,0,.41);
+            check_neighborhood(asymmetric,reversed,reversed,0,1.);
             // Exercise both sides of a parallel subtree boundary. Compare
             // every entry to one worker and sample full direct evaluations.
             std::map<std::string,std::string> direct;
