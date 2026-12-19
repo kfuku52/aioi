@@ -7,9 +7,12 @@
 #include "aioi/timing.hpp"
 #include <algorithm>
 #include <array>
+#include <atomic>
+#include <chrono>
 #include <cmath>
 #include <future>
 #include <limits>
+#include <system_error>
 #include <type_traits>
 
 namespace aioi::detail {
@@ -21,6 +24,7 @@ template<std::size_t Width>
 class DtlGraftWorkspace final : public DtlGraftLikelihood {
 public:
     DtlGraftWorkspace(const Tree&, DtlGraftModel, unsigned workers, std::size_t radius);
+    SprDtlNeighborhood::NniScores nni_scores() const override;
     std::optional<ReconciliationScore> score(NodeId cut, NodeId target, std::size_t remaining) override;
 
 private:
@@ -52,6 +56,75 @@ private:
     std::vector<TreeTransferSolve> factors_;
     bool disabled_ = false;
     CutEquivalence equivalent_;
+    // All members of a complete subtree occupy one postorder interval.
+    // Keep the upper connecting nodes on the caller and hand disjoint
+    // intervals to independent solver lanes in either direction.
+    template<class Visit>
+    bool traverse(bool upward, const Visit& visit) const {
+        if(Width!=0 || model_.eta==0. || workers_==1 || order_.size()<512) {
+            for(std::size_t i=0;i<order_.size();++i) {
+                if(CpuBudget::expired()) return false;
+                visit(order_[upward?i:order_.size()-1-i],0);
+            }
+            return true;
+        }
+        struct Block {std::size_t first,last;};
+        std::vector<std::size_t> sizes(order_.size(),1);
+        for(auto n:order_) for(auto c:tree_.nodes[n].children) sizes[n]+=sizes[c];
+        std::vector<Block> tasks;
+        std::vector<NodeId> trunk;
+        const auto limit=std::max<std::size_t>(64,order_.size()/(workers_*4));
+        for(std::size_t end=order_.size();end;) {
+            const auto id=order_[end-1];
+            if(sizes[id]>limit) {
+                --end;
+                trunk.push_back(id);
+            } else {
+                tasks.push_back({end-sizes[id],end});
+                end-=sizes[id];
+            }
+        }
+        if(!upward) for(auto node:trunk) {
+            if(CpuBudget::expired()) return false;
+            visit(node,0);
+        }
+        std::atomic_size_t next=0;
+        std::atomic_bool abort=false;
+        auto stop=[&](unsigned lane) {
+            if(!lane && CpuBudget::expired()) abort.store(true,std::memory_order_relaxed);
+            return abort.load(std::memory_order_relaxed);
+        };
+        auto consume=[&](unsigned lane) {
+            for(auto i=next.fetch_add(1,std::memory_order_relaxed);i<tasks.size();
+                i=next.fetch_add(1,std::memory_order_relaxed)) {
+                const auto [first,last]=tasks[i];
+                for(auto j=first;j<last;++j) {
+                    if(stop(lane)) return;
+                    visit(order_[upward?j:last-1-(j-first)],lane);
+                }
+            }
+        };
+        std::vector<std::future<void>> jobs;
+        for(unsigned lane=1;lane<workers_ && lane<tasks.size();++lane) {
+            try {
+                jobs.push_back(std::async(std::launch::async,consume,lane));
+            } catch(const std::system_error&) {
+                // Active lanes and the caller can drain the full queue.
+                break;
+            }
+        }
+        consume(0);
+        for(auto& f:jobs) {
+            while(f.wait_for(std::chrono::milliseconds(2))!=std::future_status::ready) stop(0);
+            f.get();
+        }
+        if(stop(0)) return false;
+        if(upward) for(auto i=trunk.rbegin();i!=trunk.rend();++i) {
+            if(CpuBudget::expired()) return false;
+            visit(*i,0);
+        }
+        return true;
+    }
     NodeId representative(NodeId cut) const {
         if constexpr (Width==0) if(model_.eta>0) return equivalent_.representative(cut);
         return cut;
@@ -103,27 +176,30 @@ DtlGraftWorkspace<Width>::DtlGraftWorkspace(const Tree& tree, DtlGraftModel mode
     std::vector<unsigned> copies(count_);
     std::vector<const InsideRow*> down;
     if (model_.eta>0) for (const auto& r:inside_) down.push_back(&r);
-    for (auto id : order_) {
+    for (auto id:order_) {
+        const auto& node=tree_.nodes[id];
+        if(node.leaf()) ++copies[model_.gene_species[id]];
+        if(node.parent && *node.parent!=tree.root && representative(id)==id) cuts_.push_back(id);
+    }
+    const auto fill=[&](NodeId id,unsigned lane) {
         const auto& node = tree.nodes[id];
         if (node.leaf()) {
             const auto species = model_.gene_species[id];
-            ++copies[species];
             auto rhs=row();
             rhs[species] = model_.speciation[species] * model_.detection[species];
             auto& tip = inside_[id];
             tip.value=row();
             tip.means=row();
-            multiply(rhs, tip.value, false, 0);
+            multiply(rhs, tip.value, false, lane);
             tip.scale = normalize(tip.value);
             means(tip);
         } else if (model_.eta>0)
-            inside_[id]=mixed(node.children[0],node.children[1],down,tree.root,tree.root,0,false,
+            inside_[id]=mixed(node.children[0],node.children[1],down,tree.root,tree.root,lane,false,
                               Width==0?&uncle_:nullptr,Width==0?&direct_[id]:nullptr);
         else
-            inside_[id] = join(inside_[node.children[0]], inside_[node.children[1]], 0);
-        if (node.parent && *node.parent != tree.root && representative(id)==id)
-            cuts_.push_back(id);
-    }
+            inside_[id] = join(inside_[node.children[0]], inside_[node.children[1]], lane);
+    };
+    if(!traverse(true,fill)) {disabled_=true;return;}
     auto origin=row();
     root_.adjoint=row();
     std::copy(model_.origin.begin(), model_.origin.end(), origin.begin());
@@ -286,6 +362,92 @@ DtlGraftWorkspace<Width>::mixed(NodeId a, NodeId b, const std::vector<const Insi
     rotate(b,a);
     if (!unsolved) means(result);
     return result;
+}
+
+template<std::size_t Width>
+SprDtlNeighborhood::NniScores DtlGraftWorkspace<Width>::nni_scores() const {
+    if constexpr (Width!=0) return {};
+    else {
+        if(disabled_ || !(model_.eta>0) || radius_) return {};
+        // A rotation at the parent of the exchanged edge can use
+        // its two new children separately. All other ancestral terms
+        // act linearly on the parent's unprojected event source.
+        std::vector<OutsideRow> weights(inside_.size());
+        weights[tree_.root]=root_;
+        const auto sibling=[&](NodeId x) {
+            const auto& pair=tree_.nodes[*tree_.nodes[x].parent].children;
+            return pair[pair[0]==x?1:0];
+        };
+        std::vector<std::array<double,2>> scores(inside_.size(),{impossible,impossible});
+        std::vector<std::vector<const InsideRow*>> rows(workers_);
+        for(auto& down:rows) {
+            down.reserve(inside_.size());
+            for(const auto& r:inside_) down.push_back(&r);
+        }
+        const auto score=[&](NodeId t,unsigned lane) {
+            if(tree_.nodes[t].leaf() || t==tree_.root) return;
+            auto& down=rows[lane];
+            const auto back=[&](const OutsideRow& w,const InsideRow& x,bool project) {
+                OutsideRow v;
+                outside_child(w,x,v,lane,project);
+                return v;
+            };
+            // Combine the ordinary parent message, both rotations through
+            // the sibling and the two terms which bypass the parent.
+            const auto p=*tree_.nodes[t].parent,s=sibling(t);
+            auto incoming=back(weights[p],inside_[s],false);
+            incoming.scale+=std::log1p(-model_.eta);
+            const auto add=[&](const OutsideRow& v,double factor) {
+                combine(incoming.adjoint,incoming.scale,v.adjoint,v.scale,factor);
+            };
+            for(auto b:tree_.nodes[s].children)
+                add(back(back(weights[p],inside_[b],true),inside_[sibling(b)],false),weight(b));
+            if(p!=tree_.root) {
+                const auto g=*tree_.nodes[p].parent,u=sibling(p);
+                add(back(back(weights[g],inside_[s],true),inside_[u],false),weight(s));
+                add(back(weights[g],uncle_[s],false),model_.eta/4.);
+            }
+            auto& projected=weights[t];
+            multiply(incoming.adjoint,projected.adjoint,true,lane);
+            projected.scale=incoming.scale+normalize(projected.adjoint);
+            const auto dot=[&](const OutsideRow& w,const InsideRow& r) {
+                double total=0.;
+                for(std::size_t j=0;j<count_;++j) total+=w.adjoint[j]*r.value[j];
+                return total>0.?w.scale+r.scale+std::log(total):impossible;
+            };
+            const auto sum=[](double a,double b) {
+                if(!std::isfinite(a)) return b;
+                if(!std::isfinite(b)) return a;
+                return std::max(a,b)+std::log1p(std::exp(-std::abs(a-b)));
+            };
+            InsideRow buffer;
+            buffer.value=row();
+            const auto& pair=tree_.nodes[t].children;
+            for(unsigned k=0;k<2;++k) {
+                const auto x=pair[k];
+                const auto lower=mixed(k==0?s:pair[0],k==1?s:pair[1],down,tree_.root,tree_.root,lane);
+                down[t]=&lower;
+                const bool left=tree_.nodes[p].children[0]==t;
+                const auto upper=mixed(left?t:x,left?x:t,down,x,s,lane,true);
+                down[t]=&inside_[t];
+                auto total=dot(weights[p],upper);
+                if(p!=tree_.root) {
+                    const auto g=*tree_.nodes[p].parent,u=sibling(p);
+                    const auto skip=[&](const InsideRow& a,const InsideRow& b,double factor) {
+                        const auto r=join(a,inside_[u],lane);
+                        source(r,b,buffer.value);
+                        buffer.scale=r.scale+b.scale;
+                        total=sum(total,dot(weights[g],buffer)+std::log(factor));
+                    };
+                    skip(lower,inside_[x],weight(x));
+                    skip(inside_[x],lower,weight(t));
+                }
+                scores[t][k]=total+label_factor_+model_.ascertainment;
+            }
+        };
+        if(!traverse(false,score)) return {};
+        return {std::move(scores),model_.ascertainment};
+    }
 }
 
 template<std::size_t Width>

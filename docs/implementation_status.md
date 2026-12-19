@@ -1,3 +1,17 @@
+## December 19 — Parallel positive-η NNI reconciliation
+
+A large positive-η scan can reuse outside weights across NNI exchanges
+and process independent subtrees on up to eight workers. On Shirokane
+the first table gave 1.39–1.91× and parallel preparation another
+1.05–1.11× across [twelve capped pairs](validation/parallel-x1-nni-20261219.md).
+Both tables agreed at all 39,992 positions checked directly. Error
+against fresh evaluations was at most 3.64 × 10⁻¹¹. Search scores,
+traces, fitted models and trees matched (RF 0).
+
+Both candidate builds passed 79/79 native tests. Apple Release passed
+113/113 tests including references and all
+[560 fresh five-method runs](five_method_comparison.md).
+
 ## December 19 — LG+R4 radius-four searches on ARM
 
 Large radius-four passes can use the ARM protein projections with

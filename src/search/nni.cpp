@@ -1372,6 +1372,25 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             std::size_t positive_begin=0;
             auto start_positive_scores=[&](std::size_t begin) {
                 try {
+                    if(taxa>=8192 && positive_workers>=8 &&
+                       positive_dtl->extinction().size()>detail::DtlGraftLikelihood::dense_max_states) {
+                        // Reserve a full outside row and score metadata per
+                        // node in addition to the shared placement workspace.
+                        constexpr auto budget=std::size_t{4}<<30;
+                        const auto row_bytes=positive_dtl->extinction().size()*sizeof(double)+64;
+                        if(current.nodes.size()<budget/row_bytes) {
+                            const auto extra=current.nodes.size()*row_bytes;
+                            TimingScope timing(TimingPhase::dtl_nni_scoring);
+                            try {
+                                auto table=detail::DtlGraftLikelihood::make(
+                                    *positive_dtl,current,positive_workers,0,budget-extra,model.eta);
+                                if(table) dtl_scores=table->nni_scores();
+                            } catch(const Error& error) {
+                                if(error.code()!=ExitCode::numerical) throw;
+                            }
+                            if(!dtl_scores.values.empty() || detail::CpuBudget::expired()) return;
+                        }
+                    }
                     positive_nni=std::make_unique<PositiveNniScores>(current,candidates,*positive_dtl,
                         model.eta,*count-begin,positive_workers);
                     positive_begin=begin;

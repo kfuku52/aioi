@@ -1,5 +1,6 @@
 #pragma once
 
+#include "aioi/detail/spr_dtl_neighborhood.hpp"
 #include "aioi/reconciliation.hpp"
 #include "aioi/tree_update.hpp"
 #include <optional>
@@ -35,6 +36,9 @@ class DtlGraftLikelihood {
   public:
     static constexpr std::size_t dense_max_states = 511;
     virtual ~DtlGraftLikelihood() = default;
+    // Scores indexed by the child and exchanged side in the original tree.
+    // An unsupported model or an expired clock leaves the table empty.
+    virtual SprDtlNeighborhood::NniScores nni_scores() const = 0;
     // The source tree must outlive the round. An unavailable or poorly
     // conditioned species operator leaves the ordinary DTL scorer in charge.
     static std::unique_ptr<DtlGraftLikelihood> make(const UndatedDtl&, const Tree&, unsigned workers,

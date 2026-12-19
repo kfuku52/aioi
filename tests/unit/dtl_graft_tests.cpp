@@ -23,6 +23,16 @@ std::size_t check_neighborhood(const aioi::Tree& genes, const aioi::UndatedDtl& 
     auto scorer = aioi::detail::DtlGraftLikelihood::make(model, genes, 8, radius, aioi::detail::DtlGraftLikelihood::default_workspace_bytes,eta);
     if (!scorer)
         throw std::runtime_error("Expected a compact graft workspace");
+    if(eta>0 && !radius && model.extinction().size()>aioi::detail::DtlGraftLikelihood::dense_max_states) {
+        const auto [scores,asc]=scorer->nni_scores();
+        if(scores.size()!=genes.nodes.size()) throw std::runtime_error("Missing positive NNI scores");
+        aioi::NniCandidates nni(genes);
+        while(nni.next()) {
+            const auto m=nni.move();
+            const auto total=scores[m.child][m.which];
+            check_score(aioi::ReconciliationScore{total-asc,asc,total,0},reference.evaluate(nni.view().tree(),eta));
+        }
+    }
     aioi::SprCandidates proposals(genes, radius);
     std::vector<std::pair<aioi::SprMove, aioi::ReconciliationScore>> replay;
     std::size_t checked = 0;
@@ -94,6 +104,26 @@ void check_workspace_widths(const aioi::Tree& genes) {
             aioi::UndatedDtl repeated(species,quality,same,{.14,.13,.16},"crown");
             check_neighborhood(mirror,repeated,repeated,0,.35);
             check_neighborhood(mirror,repeated,repeated,0,1.);
+            // Exercise both sides of a parallel subtree boundary. Compare
+            // every entry to one worker and sample full direct evaluations.
+            std::map<std::string,std::string> direct;
+            for(const auto& label:species.leaf_labels()) direct.emplace(label,label);
+            aioi::UndatedDtl parallel(species,quality,direct,{.1,.1,.2});
+            const auto all=Graft::make(parallel,species,8,0,Graft::default_workspace_bytes,.35);
+            const auto one=Graft::make(parallel,species,1,0,Graft::default_workspace_bytes,.35);
+            if(!all || !one) throw std::runtime_error("Missing factored NNI workspace");
+            const auto table=all->nni_scores();
+            if(table.values.size()!=species.nodes.size() || table.values!=one->nni_scores().values)
+                throw std::runtime_error("Parallel positive-eta NNI table mismatch");
+            aioi::NniCandidates rotations(species);
+            std::size_t index=0;
+            while(rotations.next()) {
+                if(index++%41) continue;
+                const auto move=rotations.move();
+                const auto v=table.values[move.child][move.which];
+                check_score(aioi::ReconciliationScore{v-table.ascertainment,table.ascertainment,v,0},
+                            parallel.evaluate(rotations.view().tree(),.35));
+            }
             aioi::detail::CutEquivalence group;
             std::vector<aioi::NodeId> labels(mirror.nodes.size());
             const auto order=aioi::postorder(mirror);

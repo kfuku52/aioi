@@ -211,6 +211,13 @@ depend on the stage, available candidate work, and cache and memory limits.
 `runtime.spr_scoring_workers` records the largest candidate scoring width
 used. The evaluation budget counts each candidate once across all workers.
 
+With positive η, eligible FreeRate scans on at least 8,192 tips and
+more than 511 species-tree nodes can [share NNI reconciliation
+scores](validation/parallel-x1-nni-20261219.md) across up to eight
+workers. This path requires at least eight threads, the default inside
+cache and no explicit memory or CPU-time limit. It affects scoring
+even when `--nni-batching off` restricts acceptance to one NNI.
+
 For adaptive FreeRate SPR with 500–999 gene tips, up to 32 leaves in the
 species tree and at least eight requested threads, aioi can share undated DTL
 likelihoods across attachment sites of the same pruned subtree. DNA searches
