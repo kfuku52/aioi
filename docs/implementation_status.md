@@ -1,3 +1,22 @@
+## December 19 — Zero transfer and loss under X1
+
+With complete detection and zero transfer and loss, a large-tree SPR
+candidate can now be ruled out by checking both direct joins and X1
+rotations. The search shares four-category FreeRate sequence work for
+these cuts and retains component rankings. The
+[10,000-tip benchmark](validation/lossless-x1-spr-20261219.md)
+matched all four capped pairs, including the ordered trace, likelihoods
+and RF. Elapsed time fell by factors of 19.8–20.7 for GTR+R4 and
+7.7–11.5 for LG+R4. Peak RSS rose by up to 661 MiB. Both arms stopped
+after 180,000 evaluations with fixed parameters. These factors apply
+only to that portion of the search.
+
+The AppleClang Release build passed 113/113 tests including the Python
+references. The [five-method comparison](five_method_comparison.md)
+verified 560 fresh runs. The Linux benchmark build passed 79/79 native
+tests before the extra detection and transfer eligibility checks were
+added to the test fixture.
+
 ## December 16 — Sequence bounds for unrestricted SPR
 
 Adaptive FreeRate searches with SPR batching can screen placements on

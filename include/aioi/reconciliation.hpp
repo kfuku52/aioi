@@ -153,7 +153,7 @@ private:
     friend class ParameterEstimator;
     friend SearchResult search_joint(Tree,SearchModel&,SearchOptions);
     bool can_screen_lossless_spr(const Tree&,double) const noexcept;
-    bool zero_lossless_spr(const CandidateTreeView&) const;
+    bool zero_lossless_spr(const CandidateTreeView&,double) const;
     double positive_diagnostic_likelihood(const Tree&,double eta) const;
     std::unique_ptr<UndatedDtl> clone_for_parallel_spr() const;
     friend class RootInsideReuse;

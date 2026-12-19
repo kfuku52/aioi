@@ -138,6 +138,16 @@ sequence and reconciliation workers with at least eight threads,
 8,192 placements and 8,192 remaining evaluations. The additional
 workspaces can increase peak memory. Explicit memory limits retain
 the existing streaming behavior for these sizes.
+For undated analyses with complete detection and exactly zero transfer
+and loss, aioi can identify impossible SPR placements from the mapped
+species, including all permitted X1 rotations. This requires at least
+511 species-tree nodes, at least 8,191 gene-tree nodes, inside reuse
+and no explicit memory budget. The optional timing counters
+`dtl_lossless_spr_checks` and `dtl_lossless_spr_zero` report how often
+the test ran and how often it proved a zero likelihood. Eligible
+unrestricted FreeRate scans can also share sequence partials at
+positive η in this case. See the [fixed-model measurements](validation/lossless-x1-spr-20261219.md).
+
 With `--threads N`, unrestricted DNA SPR scans on 500–999 tips can score up to
 eight cuts concurrently. With requests above eight workers, eligible large
 FreeRate searches can divide the NNI score table by site pattern and radius-four

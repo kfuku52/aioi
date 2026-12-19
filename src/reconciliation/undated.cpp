@@ -264,9 +264,20 @@ struct UndatedDtl::Impl {
     mutable std::weak_ptr<const detail::CandidateEpoch> quick_spr_owner;
     mutable std::uint64_t quick_spr_revision=0;
     mutable std::vector<NodeId> quick_spr_states;
+    mutable double quick_spr_eta=0.;
 
     bool incompatible_without_loss(const Tree& tree,const std::weak_ptr<const detail::CandidateEpoch>& owner,
-                                   std::uint64_t revision,std::span<const NodeId> changed) const {
+                                   std::uint64_t revision,std::span<const NodeId> changed,double eta) const {
+        // With complete detection, no transfer and no loss, every nonzero
+        // term must be at the LCA of all mapped descendants. A rotation
+        // changes the grouping but cannot change that LCA. One successful
+        // term suffices to keep the move for the full numerical calculation.
+        const auto meet=[&](NodeId a,NodeId b) -> NodeId {
+            if(a==n || b==n) return n;
+            if(a==b) return pd[a]>0. ? a : n;
+            const auto parent=species.nodes[a].parent;
+            return parent && parent==species.nodes[b].parent ? *parent : n;
+        };
         const auto set=[&](NodeId id) {
             const auto& children=tree.nodes[id].children;
             if(children.empty()) {
@@ -275,18 +286,24 @@ struct UndatedDtl::Impl {
                 return;
             }
             const auto a=quick_spr_states[children[0]],b=quick_spr_states[children[1]];
-            auto target=n;
-            if(a!=n && b!=n) {
-                if(a==b) {
-                    if(pd[a]>0.) target=a;
-                } else if(const auto parent=species.nodes[a].parent;parent && parent==species.nodes[b].parent) {
-                    target=*parent;
+            const bool direct=eta<1. || (tree.nodes[children[0]].leaf() && tree.nodes[children[1]].leaf());
+            auto target=direct ? meet(a,b) : n;
+            if(eta>0. && target==n) {
+                // Rotating through a child bypasses that child's own entry.
+                // Even a zero child may have two usable grandchildren.
+                for(unsigned side=0;side<2 && target==n;++side) {
+                    const auto other=side ? a : b;
+                    const auto& pair=tree.nodes[children[side]].children;
+                    if(other==n || pair.empty()) continue;
+                    const auto l=quick_spr_states[pair[0]],r=quick_spr_states[pair[1]];
+                    target=meet(meet(l,other),r);
+                    if(target==n) target=meet(meet(r,other),l);
                 }
             }
             quick_spr_states[id]=target;
         };
         const bool same_producer=!quick_spr_owner.owner_before(owner) && !owner.owner_before(quick_spr_owner);
-        const bool consecutive=same_producer && (revision==quick_spr_revision || revision==quick_spr_revision+1);
+        const bool consecutive=same_producer && eta==quick_spr_eta && (revision==quick_spr_revision || revision==quick_spr_revision+1);
         if(!consecutive) {
             quick_spr_owner.reset();
             quick_spr_states.resize(tree.nodes.size());
@@ -298,6 +315,7 @@ struct UndatedDtl::Impl {
             for(auto id:changed) if(!tree.nodes[id].leaf()) set(id);
         }
         quick_spr_revision=revision;
+        quick_spr_eta=eta;
         const auto root=quick_spr_states[tree.root];
         return root==n || q[root]==0.;
     }
@@ -2768,10 +2786,10 @@ ReconciliationScore UndatedDtl::evaluate(const Tree& tree,double eta) const {
     return evaluate_optimized(tree,eta,nullptr);
 }
 bool UndatedDtl::can_screen_lossless_spr(const Tree& tree,double eta) const noexcept {
-    return eta==0. && impl_->lossless_spr && tree.nodes.size()>=8191 && !MemoryBudget::current();
+    return eta>=0. && eta<=1. && impl_->lossless_spr && tree.nodes.size()>=8191 && !MemoryBudget::current();
 }
-bool UndatedDtl::zero_lossless_spr(const CandidateTreeView& view) const {
-    return impl_->incompatible_without_loss(view.tree(),view.owner_,view.revision_,view.changed_);
+bool UndatedDtl::zero_lossless_spr(const CandidateTreeView& view,double eta) const {
+    return impl_->incompatible_without_loss(view.tree(),view.owner_,view.revision_,view.changed_,eta);
 }
 ReconciliationScore UndatedDtl::evaluate(const CandidateTreeView& view,double eta) const {
     if(impl_->candidate_means && (!(eta>0) || MemoryBudget::current())) impl_->candidate_means.reset();
@@ -2784,7 +2802,7 @@ ReconciliationScore UndatedDtl::evaluate(const CandidateTreeView& view,double et
         auto& p=*impl_;
         TimingScope screen(TimingPhase::reconciliation_evaluate);
         timing_count(TimingCounter::dtl_lossless_spr_checks);
-        if(p.incompatible_without_loss(tree,view.owner_,view.revision_,view.changed_)) {
+        if(zero_lossless_spr(view,eta)) {
             timing_count(TimingCounter::dtl_lossless_spr_zero);
             const double correction=p.ascertainment?-std::log(p.z):0.;
             return {negative_infinity,correction,negative_infinity,0};

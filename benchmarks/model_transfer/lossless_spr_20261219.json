@@ -1,0 +1,143 @@
+{
+  "reference": "87c54b33eb9ea022543e59ef4b07d00af050cc85",
+  "build": "136424427",
+  "data_source": "model_transfer/suite.json, 24 h ordinary endpoint",
+  "runs_per_case": 2,
+  "program": "aioi infer",
+  "cases": {
+    "large-b-dna": {
+      "job": "135938606.25",
+      "arm": "ordinary",
+      "inputs": {
+        "original.json": "2bd8d53eb02a5038f5006efc8a36585b347b8b8b1f6bd2b460a23a97319c2d22",
+        "start.nwk": "8130db602b727d1155d271c6dd10c87096dca2222e9400e95e2332ccb6a62968",
+        "alignment.fa": "022976176e36f7637ad5cb8357117d3b44782818be522e8f9cc65a1e77a08f15",
+        "mapping.tsv": "9131c8c4d71b2683be8ad2b806fcb489c6d5655687c1fcdf1644857b3c02a6aa",
+        "species.nwk": "493b1615d010c33db62c3cc21713ed7bf4eea57562b75ab15a2e1b89d00e7f53",
+        "truth.nwk": "f9bb70ac6606164b5c8eb20c9cbed1d591726b48aa6665a8fb71b0e7868d16cb",
+        "rates.json": "410bd4919828d78b553f0fc966307290c2efbb67e2ea0df95b1c1ed6e20279a6"
+      },
+      "dtl": {
+        "duplication": 0.8182602599216198,
+        "transfer": 0,
+        "loss": 0
+      },
+      "eta": 0.01470250367284536,
+      "sequence": "GTR+R4",
+      "arguments": {
+        "--species-tree": "data/large-b-dna/species.nwk",
+        "--gene-tree": "data/large-b-dna/start.nwk",
+        "--alignment": "data/large-b-dna/alignment.fa",
+        "--mapping": "data/large-b-dna/mapping.tsv",
+        "--datatype": "dna",
+        "--model": "GTR+R4",
+        "--reconciliation": "DTLX",
+        "--parameter-mode": "fixed",
+        "--threads": "8",
+        "--seed": "0",
+        "--root-search": "fixed",
+        "--root-support": "off",
+        "--traceback-mode": "off",
+        "--topology-moves": "spr",
+        "--spr-radius": "0",
+        "--spr-staging": "off",
+        "--spr-batching": "off",
+        "--nni-batching": "off",
+        "--max-evaluations": "180000",
+        "--max-rounds": "1",
+        "--max-wall-seconds": "2500",
+        "--profile-timing": "timing.json",
+        "--prefix": "aioi",
+        "--progress-log": "progress.jsonl",
+        "--progress-interval": "30",
+        "--branch-optimization": "off",
+        "--x-rate": "fixed:0.01470250367284536",
+        "--dtl-parameters": "data/large-b-dna/rates.json",
+        "--free-rate-rates": "0.14820763201446555,0.4483963152962584,1.308584851521291,3.5509692814022684",
+        "--free-rate-weights": "0.3387205763312944,0.28182823445599237,0.23367591484876238,0.1457752743639509",
+        "--frequencies": "0.31052466550152047,0.1903273331530583,0.22989434411017098,0.2692536572352502",
+        "--exchangeabilities": "1.2005432248255277,4.015139101409023,0.6970205791165599,0.7967129532125016,3.0175013126151895,1"
+      },
+      "replays": [
+        {
+          "job": "136424428.23",
+          "first": "skip",
+          "archive_sha256": "556504a5355bfa298b4c4ec7c3a1a754d5f3c2c823f778cdfe7e86c90256322d"
+        },
+        {
+          "job": "136424429.23",
+          "first": "base",
+          "archive_sha256": "bea3721bce6799c4097b9a840f50452c9a76dc45d9abd7bdb9e5dcc2edc43b1f"
+        }
+      ],
+      "start_objective": -2814520.2364856936
+    },
+    "large-b-aa": {
+      "job": "135938606.26",
+      "arm": "ordinary",
+      "inputs": {
+        "original.json": "b0c9168fa6c871f69ab07df13dce14252e3da54523ab92b5861fad7cec235c96",
+        "start.nwk": "cc5de5682da75cee11bab5ac86c06193538fa2b5cc6269575e1eb86256e3b5f4",
+        "alignment.fa": "fa4a2715f20c4c29b523509f0948c7c4edc859ecfcfb75b1bee8a324cb602904",
+        "mapping.tsv": "9131c8c4d71b2683be8ad2b806fcb489c6d5655687c1fcdf1644857b3c02a6aa",
+        "species.nwk": "493b1615d010c33db62c3cc21713ed7bf4eea57562b75ab15a2e1b89d00e7f53",
+        "truth.nwk": "f9bb70ac6606164b5c8eb20c9cbed1d591726b48aa6665a8fb71b0e7868d16cb",
+        "rates.json": "e1dfa99db039695c46bbf9a77482adba29f32c8756539cff4f039fa52e27f192"
+      },
+      "dtl": {
+        "duplication": 0.8182531058185439,
+        "transfer": 0,
+        "loss": 0
+      },
+      "eta": 0.012711170421259951,
+      "sequence": "LG+R4",
+      "arguments": {
+        "--species-tree": "data/large-b-aa/species.nwk",
+        "--gene-tree": "data/large-b-aa/start.nwk",
+        "--alignment": "data/large-b-aa/alignment.fa",
+        "--mapping": "data/large-b-aa/mapping.tsv",
+        "--datatype": "aa",
+        "--model": "LG+R4",
+        "--reconciliation": "DTLX",
+        "--parameter-mode": "fixed",
+        "--threads": "8",
+        "--seed": "0",
+        "--root-search": "fixed",
+        "--root-support": "off",
+        "--traceback-mode": "off",
+        "--topology-moves": "spr",
+        "--spr-radius": "0",
+        "--spr-staging": "off",
+        "--spr-batching": "off",
+        "--nni-batching": "off",
+        "--max-evaluations": "180000",
+        "--max-rounds": "1",
+        "--max-wall-seconds": "2500",
+        "--profile-timing": "timing.json",
+        "--prefix": "aioi",
+        "--progress-log": "progress.jsonl",
+        "--progress-interval": "30",
+        "--branch-optimization": "off",
+        "--x-rate": "fixed:0.012711170421259951",
+        "--dtl-parameters": "data/large-b-aa/rates.json",
+        "--free-rate-rates": "0.13731480773498894,0.4126574221144735,1.207917253961966,3.277176902050291",
+        "--free-rate-weights": "0.3182108545679704,0.31347442231623485,0.18368169164140388,0.18463303147439086"
+      },
+      "replays": [
+        {
+          "job": "136424431.24",
+          "first": "base",
+          "archive_sha256": "bb63905ddf253e314363089f80b59a6e07a3f7056614338c2b24161c51850065"
+        },
+        {
+          "job": "136424432.24",
+          "first": "skip",
+          "archive_sha256": "ff59407a929c3fa8716030d446229af26b3de6add9ecd8af168c06dc21a4e64a"
+        }
+      ],
+      "start_objective": -1304421.8665433952
+    }
+  },
+  "control_sha256": "a09026a5101a551156f111ab0d1a1ed3d6eb3673759545243eceaad4fc2fbc13",
+  "trial_sha256": "997c1388e27d14d9d2ba935e743ca63f3084d53248558b0a7992f89812cc4e81"
+}

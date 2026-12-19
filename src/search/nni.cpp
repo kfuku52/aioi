@@ -1531,10 +1531,13 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             }
             return evaluate_placement(candidate,score,likelihood?&*likelihood:nullptr,reconciliation?&*reconciliation:nullptr);
         };
+        const auto* large_dtl=large_broad_spr && model.eta>0 && !options.mad_rooting && !model.local_msc ?
+            dynamic_cast<const UndatedDtl*>(model.reconciliation) : nullptr;
+        const bool lossless_x1=large_dtl && large_dtl->can_screen_lossless_spr(current,model.eta);
         auto can_batch_spr=[&](std::size_t radius,std::optional<std::size_t> unrestricted_size) {
             const bool large_local=radius==4 && !options.spr_staging && nni_scoring_eligible && taxa>=4096 &&
                 options.spr_scoring_workers>=4 && detail::SprSequenceLikelihood::supports_large_local(substitution.states);
-            const bool broad=unrestricted_size && (broad_spr_scoring || (large_broad_spr && model.eta==0));
+            const bool broad=unrestricted_size && (broad_spr_scoring || (large_broad_spr && (model.eta==0 || lossless_x1)));
             return (broad || (radius>0 && radius<=4 && local_spr_scoring) || large_local) &&
                    options.max_evaluations-result.evaluations>=current.nodes.size();
         };
@@ -1570,7 +1573,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             SprCandidates candidates(current,radius);
             const bool track_work=ProgressWork::enabled();
             // Large fixed-model runs also need the count to admit batch scoring.
-            const bool fixed_broad_batch=!can_refit && !radius && large_broad_spr && model.eta==0 &&
+            const bool fixed_broad_batch=!can_refit && !radius && large_broad_spr && (model.eta==0 || lossless_x1) &&
                 options.max_evaluations-result.evaluations>=current.nodes.size();
             const auto size=(can_refit||track_work||fixed_broad_batch)?candidates.unrestricted_size():std::nullopt;
             const bool keep_ranked=can_refit&&(!size||*size<=options.max_evaluations-result.evaluations);
@@ -1618,7 +1621,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             // placement and charge proven zeros in the same order.
             const UndatedDtl* lossless=nullptr;
             const UndatedDtl* direct_lossless=nullptr;
-            if(!keep_ranked && ((!radius && batch_sequence) || (radius && !batch_sequence)) &&
+            if(!lossless_x1 && !keep_ranked && ((!radius && batch_sequence) || (radius && !batch_sequence)) &&
                !parallel && !filter && !learn && !options.mad_rooting && !model.local_msc && !model.profile_root_eta &&
                std::isfinite(original_score)) {
                 if(const auto* dtl=dynamic_cast<const UndatedDtl*>(model.reconciliation);
@@ -1666,7 +1669,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 while(sparse_left<limit && probe->next()) {
                     if(stop_cpu()) return false;
                     ++sparse_left;
-                    if(!lossless->zero_lossless_spr(probe->view())) {
+                    if(!lossless->zero_lossless_spr(probe->view(),model.eta)) {
                         const auto move=probe->move();
                         if(possible.empty() || possible.back().pruned!=move.pruned) ++cuts;
                         possible.push_back(move);
@@ -1808,7 +1811,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                         if(!evaluate_placement(view,score,&sparse_scores[next_possible++])) return false;
                     } else if(!charge_impossible(score)) return false;
                 } else if(direct_lossless && result.evaluations<options.max_evaluations &&
-                          !detail::CpuBudget::expired() && direct_lossless->zero_lossless_spr(view)) {
+                          !detail::CpuBudget::expired() && direct_lossless->zero_lossless_spr(view,model.eta)) {
                     if(!charge_impossible(score)) return false;
                 } else if(!evaluate_spr(view,move,score,batch,grafts.get(),parallel.get(),large?&*large:nullptr)) return false;
                 if(learn) {

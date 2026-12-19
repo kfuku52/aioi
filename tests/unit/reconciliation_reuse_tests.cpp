@@ -56,9 +56,54 @@ void check_lossless_spr_screen() {
     aioi::SprCandidates candidates(g,0);
     expect(candidates.next(),"Missing SPR control placement");
     const auto view=candidates.view();
-    screened.evaluate(view,.2);
-    screened.with_parameters({.2,0.,.005})->evaluate(view,0.);
-    expect(timing.counters()[checks]==impossible+feasible,"The zero-loss SPR screen changed another model");
+    for(double eta:{.2,1.,0.,.2}) {
+        const auto fast=screened.evaluate(view,eta);
+        const auto full=ordinary.evaluate(view.tree(),eta);
+        expect(fast.log_likelihood==full.log_likelihood,"Stale zero-loss support after eta changed");
+    }
+    const auto checked=timing.counters()[checks];
+    screened.with_parameters({.2,0.,.005})->evaluate(view,.2);
+    screened.with_parameters({.2,1.e-8,0.})->evaluate(view,.2);
+    aioi::UndatedDtl(s,quality(s,.999),mapping,rates,"crown").evaluate(view,.2);
+    expect(timing.counters()[checks]==checked,"Only exact zero rates and complete detection allow screening");
+    for(double eta:{.2,1.}) {
+        const auto initial=timing.counters()[zeros];
+        std::size_t valid=0,invalid=0,rescued=0;
+        for(auto radius:{std::size_t{0},std::size_t{4}}) {
+            aioi::SprCandidates moves(g,radius);
+            for(unsigned i=0;i<96 && moves.next();++i) {
+                if(i%11==5) continue;
+                const auto move=moves.view();
+                const auto fast=screened.evaluate(move,eta);
+                const auto full=ordinary.evaluate(move.tree(),eta);
+                expect(fast.log_likelihood==full.log_likelihood && fast.log_unconditional==full.log_unconditional,
+                       "The X1 support test changed a candidate");
+                if(std::isfinite(full.log_likelihood)) {
+                    ++valid;
+                    if(!std::isfinite(ordinary.evaluate(move.tree(),0.).log_likelihood)) ++rescued;
+                }
+                else ++invalid;
+            }
+        }
+        expect(invalid && timing.counters()[zeros]==initial+invalid,
+               "The X1 support test missed an impossible placement");
+        if(eta<1.) expect(valid && rescued,"Missing an X1 placement rescued by a rotation");
+        else expect(valid==0,"A forced rotation should break this balanced species split");
+    }
+
+    // At eta=1 every non-cherry must rotate. Within one species those
+    // rotations still have positive duplication probability.
+    for(auto& [gene,sp]:mapping) sp=species.front();
+    aioi::UndatedDtl only_dup(s,observations,mapping,rates);
+    aioi::UndatedDtl reference(s,observations,mapping,rates);
+    aioi::SprCandidates copies(g,0);
+    for(unsigned i=0;i<8 && copies.next();++i) {
+        const auto move=copies.view();
+        const auto fast=only_dup.evaluate(move,1.);
+        const auto full=reference.evaluate(move.tree(),1.);
+        expect(std::isfinite(full.log_likelihood) && fast.log_likelihood==full.log_likelihood,
+               "A possible forced rotation was screened out");
+    }
 }
 void check_medium_copy_counts() {
     std::vector<std::string> species,genes;
