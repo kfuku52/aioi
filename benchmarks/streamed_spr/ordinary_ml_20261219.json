@@ -1,0 +1,384 @@
+{
+  "description": "Simulation B from the model transfer suite with its original starting trees. No fitted parameters are transferred. For each job run aioi infer with its input arguments plus the build overrides. Each output path is relative to a separate working directory. Reference trees are only used for RF.",
+  "inputs": {
+    "large-b-dna": {
+      "start.nwk": "2802349fd35966f2b955f793a76decbe4290a309d7015b1da2c86c6beee07d37",
+      "species.nwk": "493b1615d010c33db62c3cc21713ed7bf4eea57562b75ab15a2e1b89d00e7f53",
+      "mapping.tsv": "9131c8c4d71b2683be8ad2b806fcb489c6d5655687c1fcdf1644857b3c02a6aa",
+      "truth.nwk": "f9bb70ac6606164b5c8eb20c9cbed1d591726b48aa6665a8fb71b0e7868d16cb",
+      "alignment.fa": "022976176e36f7637ad5cb8357117d3b44782818be522e8f9cc65a1e77a08f15"
+    },
+    "large-b-aa": {
+      "start.nwk": "2802349fd35966f2b955f793a76decbe4290a309d7015b1da2c86c6beee07d37",
+      "species.nwk": "493b1615d010c33db62c3cc21713ed7bf4eea57562b75ab15a2e1b89d00e7f53",
+      "mapping.tsv": "9131c8c4d71b2683be8ad2b806fcb489c6d5655687c1fcdf1644857b3c02a6aa",
+      "truth.nwk": "f9bb70ac6606164b5c8eb20c9cbed1d591726b48aa6665a8fb71b0e7868d16cb",
+      "alignment.fa": "fa4a2715f20c4c29b523509f0948c7c4edc859ecfcfb75b1bee8a324cb602904"
+    }
+  },
+  "arguments": {
+    "large-b-dna": {
+      "--species-tree": "data/large-b-dna/species.nwk",
+      "--gene-tree": "data/large-b-dna/start.nwk",
+      "--alignment": "data/large-b-dna/alignment.fa",
+      "--mapping": "data/large-b-dna/mapping.tsv",
+      "--datatype": "dna",
+      "--model": "GTR+R4",
+      "--reconciliation": "DTLX",
+      "--parameter-mode": "ml",
+      "--threads": "8",
+      "--seed": "0",
+      "--root-search": "fixed",
+      "--root-support": "off",
+      "--traceback-mode": "off",
+      "--topology-moves": "spr",
+      "--spr-radius": "0",
+      "--spr-staging": "radius4-adaptive",
+      "--spr-batching": "on",
+      "--nni-batching": "positive-start",
+      "--sequence-seed": "off",
+      "--max-evaluations": "1000000000000",
+      "--max-rounds": "100000",
+      "--profile-timing": "result/skip/timing.json",
+      "--prefix": "result/skip/aioi",
+      "--progress-log": "result/skip/progress.jsonl",
+      "--progress-interval": "30",
+      "--x-rate": "auto"
+    },
+    "large-b-aa": {
+      "--species-tree": "data/large-b-aa/species.nwk",
+      "--gene-tree": "data/large-b-aa/start.nwk",
+      "--alignment": "data/large-b-aa/alignment.fa",
+      "--mapping": "data/large-b-aa/mapping.tsv",
+      "--datatype": "aa",
+      "--model": "LG+R4",
+      "--reconciliation": "DTLX",
+      "--parameter-mode": "ml",
+      "--threads": "8",
+      "--seed": "0",
+      "--root-search": "fixed",
+      "--root-support": "off",
+      "--traceback-mode": "off",
+      "--topology-moves": "spr",
+      "--spr-radius": "0",
+      "--spr-staging": "radius4-adaptive",
+      "--spr-batching": "on",
+      "--nni-batching": "positive-start",
+      "--sequence-seed": "off",
+      "--max-evaluations": "1000000000000",
+      "--max-rounds": "100000",
+      "--profile-timing": "result/skip/timing.json",
+      "--prefix": "result/skip/aioi",
+      "--progress-log": "result/skip/progress.jsonl",
+      "--progress-interval": "30",
+      "--x-rate": "auto"
+    }
+  },
+  "builds": {
+    "136514370": {
+      "architecture": "aarch64",
+      "queue": "arm.q",
+      "overrides": {
+        "--max-wall-seconds": "37800",
+        "--spr-stop-gain": "1"
+      },
+      "baseline": "87c54b33eb9ea022543e59ef4b07d00af050cc85",
+      "before_patch_sha256": "d4013ff65e0b599f5b163e4001e4ca0c769d26d7dfd3c92d8669fa18711c66b9",
+      "change_patch_sha256": "2c3aaa277d75220664db6f9c4031623e0b534c446dc95800bfedac1bafd1d210",
+      "jobs": {
+        "large-b-dna": "136514372.1",
+        "large-b-aa": "136514375.2"
+      }
+    },
+    "136516764": {
+      "architecture": "x86_64",
+      "queue": "mjobs.q",
+      "overrides": {
+        "--max-wall-seconds": "37800",
+        "--spr-stop-gain": "1"
+      },
+      "baseline": "87c54b33eb9ea022543e59ef4b07d00af050cc85",
+      "before_patch_sha256": "d4013ff65e0b599f5b163e4001e4ca0c769d26d7dfd3c92d8669fa18711c66b9",
+      "change_patch_sha256": "51f09991673f914f8e10784c0478872a55610f0430d084459446e83b23ab85b6",
+      "jobs": {
+        "large-b-dna": "136516765.1",
+        "large-b-aa": "136516767.2"
+      }
+    },
+    "136519920": {
+      "architecture": "aarch64",
+      "queue": "arm.q",
+      "overrides": {
+        "--max-wall-seconds": "37800",
+        "--spr-stop-gain": "1"
+      },
+      "baseline": "87c54b33eb9ea022543e59ef4b07d00af050cc85",
+      "before_patch_sha256": "ee7af51150aed09d9f56ddc148e032cb07f20534c61634322d69b31feec28077",
+      "change_patch_sha256": "cafdcb859fe446d9400ed88956281bea374ebd0d2f46e28007a13723990287c5",
+      "jobs": {
+        "large-b-dna": "136519922.1",
+        "large-b-aa": "136519923.2"
+      }
+    },
+    "136526575": {
+      "architecture": "aarch64",
+      "queue": "arm.q",
+      "overrides": {
+        "--max-wall-seconds": "32400",
+        "--spr-stop-gain": "1"
+      },
+      "baseline": "87c54b33eb9ea022543e59ef4b07d00af050cc85",
+      "before_patch_sha256": "f1afd881a7500b2baf9862f6be1b19c05d27e213f08dd88553dde59c559faff9",
+      "change_patch_sha256": "95b05f0ecd0f2deac3917c3ef6d2833433a828e3a8da78dcefc98eacbea4a910",
+      "jobs": {
+        "large-b-dna": "136526576.1",
+        "large-b-aa": "136526579.2"
+      }
+    },
+    "136531586": {
+      "architecture": "aarch64",
+      "queue": "arm.q",
+      "overrides": {
+        "--max-wall-seconds": "28800",
+        "--spr-stop-gain": "1"
+      },
+      "baseline": "87c54b33eb9ea022543e59ef4b07d00af050cc85",
+      "before_patch_sha256": "9dfeb069e042566b6ac9ca84c5f5e8676771063bf86ebfcdcc26cf3b52ff5432",
+      "change_patch_sha256": "7815c9d33e5303b2661a25182b15c0a04e4c8799f3d66dc47cc70fa70ebf5eae",
+      "jobs": {
+        "large-b-dna": "136531587.1",
+        "large-b-aa": "136531588.2"
+      }
+    },
+    "136531573": {
+      "architecture": "x86_64",
+      "queue": "mjobs.q",
+      "overrides": {
+        "--max-wall-seconds": "28800",
+        "--spr-stop-gain": "1"
+      },
+      "baseline": "87c54b33eb9ea022543e59ef4b07d00af050cc85",
+      "before_patch_sha256": "9dfeb069e042566b6ac9ca84c5f5e8676771063bf86ebfcdcc26cf3b52ff5432",
+      "change_patch_sha256": "7815c9d33e5303b2661a25182b15c0a04e4c8799f3d66dc47cc70fa70ebf5eae",
+      "jobs": {
+        "large-b-dna": "136531574.1",
+        "large-b-aa": "136531575.2"
+      }
+    },
+    "136534745": {
+      "architecture": "aarch64",
+      "queue": "arm.q",
+      "overrides": {
+        "--max-wall-seconds": "28800"
+      },
+      "baseline": "87c54b33eb9ea022543e59ef4b07d00af050cc85",
+      "before_patch_sha256": "9dfeb069e042566b6ac9ca84c5f5e8676771063bf86ebfcdcc26cf3b52ff5432",
+      "change_patch_sha256": "456849282c23f37bb07e1c062faeb9bc683bffb1ece6e2ad16788d3d494b7951",
+      "jobs": {
+        "large-b-dna": "136534747.1",
+        "large-b-aa": "136534748.2"
+      }
+    },
+    "136534764": {
+      "architecture": "x86_64",
+      "queue": "mjobs.q",
+      "overrides": {
+        "--max-wall-seconds": "28800"
+      },
+      "baseline": "87c54b33eb9ea022543e59ef4b07d00af050cc85",
+      "before_patch_sha256": "9dfeb069e042566b6ac9ca84c5f5e8676771063bf86ebfcdcc26cf3b52ff5432",
+      "change_patch_sha256": "456849282c23f37bb07e1c062faeb9bc683bffb1ece6e2ad16788d3d494b7951",
+      "jobs": {
+        "large-b-dna": "136534765.1",
+        "large-b-aa": "136534766.2"
+      }
+    },
+    "136537398": {
+      "architecture": "aarch64",
+      "queue": "arm.q",
+      "overrides": {
+        "--max-wall-seconds": "24900"
+      },
+      "baseline": "87c54b33eb9ea022543e59ef4b07d00af050cc85",
+      "before_patch_sha256": "9dfeb069e042566b6ac9ca84c5f5e8676771063bf86ebfcdcc26cf3b52ff5432",
+      "change_patch_sha256": "2d15b8acdfd711e0a2c60e67b731f88fae2ac62e66dca0b89937524a85358392",
+      "jobs": {
+        "large-b-dna": "136537400.1",
+        "large-b-aa": "136537401.2"
+      }
+    },
+    "136537418": {
+      "architecture": "aarch64",
+      "queue": "arm.q",
+      "overrides": {
+        "--max-wall-seconds": "24900",
+        "--spr-stop-gain": "1"
+      },
+      "baseline": "87c54b33eb9ea022543e59ef4b07d00af050cc85",
+      "before_patch_sha256": "9dfeb069e042566b6ac9ca84c5f5e8676771063bf86ebfcdcc26cf3b52ff5432",
+      "change_patch_sha256": "2d15b8acdfd711e0a2c60e67b731f88fae2ac62e66dca0b89937524a85358392",
+      "jobs": {
+        "large-b-dna": "136537419.1",
+        "large-b-aa": "136537420.2"
+      }
+    },
+    "136543556": {
+      "architecture": "aarch64",
+      "queue": "arm.q",
+      "overrides": {
+        "--max-wall-seconds": "20800",
+        "--spr-stop-gain": "1"
+      },
+      "baseline": "87c54b33eb9ea022543e59ef4b07d00af050cc85",
+      "before_patch_sha256": "96553cf447347aba8039ab78edfdaaa18fc5582e9993c6dde2da618c31d5aac8",
+      "change_patch_sha256": "24e1880a06ba5bda058fb9282e858ad58b87ce2a5472a91f0b968127ac04eb1f",
+      "jobs": {
+        "large-b-dna": "136543558.1",
+        "large-b-aa": "136543559.2"
+      }
+    },
+    "136543875": {
+      "architecture": "aarch64",
+      "queue": "arm.q",
+      "overrides": {
+        "--max-wall-seconds": "20800"
+      },
+      "baseline": "87c54b33eb9ea022543e59ef4b07d00af050cc85",
+      "before_patch_sha256": "96553cf447347aba8039ab78edfdaaa18fc5582e9993c6dde2da618c31d5aac8",
+      "change_patch_sha256": "a9a2930e0c5ef2b5f762b448634f07b58381307664feb2125d7e6fee2565ccd6",
+      "jobs": {
+        "large-b-dna": "136543876.1",
+        "large-b-aa": "136543877.2"
+      }
+    },
+    "136544679": {
+      "architecture": "aarch64",
+      "queue": "arm.q",
+      "overrides": {
+        "--max-wall-seconds": "20800"
+      },
+      "baseline": "87c54b33eb9ea022543e59ef4b07d00af050cc85",
+      "before_patch_sha256": "97bfe4238937bdd08516185ff0fd4ddf2046899d55873efd63f93ffef0fa230b",
+      "change_patch_sha256": "550b96ae3e373b32ff2b084cac72d42fd0df855e3bf1149c75d859ca17b62001",
+      "jobs": {
+        "large-b-dna": "136544681.1",
+        "large-b-aa": "136544682.2"
+      }
+    },
+    "136546644": {
+      "architecture": "x86_64",
+      "queue": "mjobs.q",
+      "overrides": {
+        "--max-wall-seconds": "17500",
+        "--spr-stop-gain": "1"
+      },
+      "baseline": "87c54b33eb9ea022543e59ef4b07d00af050cc85",
+      "before_patch_sha256": "96553cf447347aba8039ab78edfdaaa18fc5582e9993c6dde2da618c31d5aac8",
+      "change_patch_sha256": "0a8e346c26c000d602e2b91781e645bc6179160d45f01f61acd176dcf57f41c9",
+      "jobs": {
+        "large-b-dna": "136546645.1",
+        "large-b-aa": "136546646.2"
+      }
+    },
+    "136546675": {
+      "architecture": "aarch64",
+      "queue": "arm.q",
+      "overrides": {
+        "--max-wall-seconds": "17500",
+        "--spr-stop-gain": "1"
+      },
+      "baseline": "87c54b33eb9ea022543e59ef4b07d00af050cc85",
+      "before_patch_sha256": "96553cf447347aba8039ab78edfdaaa18fc5582e9993c6dde2da618c31d5aac8",
+      "change_patch_sha256": "0a8e346c26c000d602e2b91781e645bc6179160d45f01f61acd176dcf57f41c9",
+      "jobs": {
+        "large-b-dna": "136546678.1",
+        "large-b-aa": "136546679.2"
+      }
+    },
+    "136547474": {
+      "architecture": "aarch64",
+      "queue": "arm.q",
+      "overrides": {
+        "--max-wall-seconds": "17500"
+      },
+      "baseline": "87c54b33eb9ea022543e59ef4b07d00af050cc85",
+      "before_patch_sha256": "96553cf447347aba8039ab78edfdaaa18fc5582e9993c6dde2da618c31d5aac8",
+      "change_patch_sha256": "4969342031b6039c38e0871a1269b12f67df4db99cc92654890e3024cc206bd8",
+      "jobs": {
+        "large-b-dna": "136547476.1",
+        "large-b-aa": "136547478.2"
+      }
+    },
+    "136551101": {
+      "architecture": "aarch64",
+      "queue": "arm.q",
+      "overrides": {
+        "--max-wall-seconds": "17500"
+      },
+      "baseline": "87c54b33eb9ea022543e59ef4b07d00af050cc85",
+      "before_patch_sha256": "52e1a752c439badcf2826d4799956743d3b7f67d8a94b9f6a77bc7b47faa6385",
+      "change_patch_sha256": "a8fb0b5207f9e027eb585534fa64806d48c7de7ec41aba7214e62d0b67b7060e",
+      "jobs": {
+        "large-b-dna": "136551102.1",
+        "large-b-aa": "136551104.2"
+      }
+    },
+    "136553438": {
+      "architecture": "aarch64",
+      "queue": "arm.q",
+      "overrides": {
+        "--max-wall-seconds": "17500",
+        "--spr-stop-gain": "1"
+      },
+      "baseline": "87c54b33eb9ea022543e59ef4b07d00af050cc85",
+      "before_patch_sha256": "d8fa4e6cb5e020872eec9b0a5cefacabf32e2ff46e7c651e3ea7b25f9a9b05fe",
+      "change_patch_sha256": "e9cf196f4e9cd18cd1d18ada6c39c019f9d9fd0367d81f5c8c5d528fa1e766af",
+      "jobs": {
+        "large-b-dna": "136553439.1",
+        "large-b-aa": "136553440.2"
+      }
+    },
+    "136553656": {
+      "architecture": "x86_64",
+      "queue": "mjobs.q",
+      "overrides": {
+        "--max-wall-seconds": "14100"
+      },
+      "baseline": "87c54b33eb9ea022543e59ef4b07d00af050cc85",
+      "before_patch_sha256": "52e1a752c439badcf2826d4799956743d3b7f67d8a94b9f6a77bc7b47faa6385",
+      "change_patch_sha256": "fcc3e7773b1bb04ac6877eac45d7704a9e38e824305d710c48c0d0344a0dff3f",
+      "jobs": {
+        "large-b-dna": "136553658.1",
+        "large-b-aa": "136553659.2"
+      }
+    },
+    "136554914": {
+      "architecture": "x86_64",
+      "queue": "mjobs.q",
+      "overrides": {
+        "--max-wall-seconds": "14100"
+      },
+      "baseline": "87c54b33eb9ea022543e59ef4b07d00af050cc85",
+      "before_patch_sha256": "2e99a1c000d1a10875249b54ada98ec021e68716a98a9a62ef0573cb6aa80484",
+      "change_patch_sha256": "6db0a5689dee9ca28cb57980055efbe98d6419f38b25fe476b51a3a2a00df987",
+      "jobs": {
+        "large-b-dna": "136554915.1",
+        "large-b-aa": "136554916.2"
+      }
+    },
+    "136556079": {
+      "architecture": "aarch64",
+      "queue": "arm.q",
+      "overrides": {
+        "--max-wall-seconds": "12600"
+      },
+      "baseline": "87c54b33eb9ea022543e59ef4b07d00af050cc85",
+      "before_patch_sha256": "4debc0ae3b1d1cb8a71b5eb758e43aa6841161263c269126506ee3f2ff4472b3",
+      "change_patch_sha256": "a8833209d94039a2e6f3afba9a5f4f5a5b1c3837441052b3c0c2e7b811a50b50",
+      "jobs": {
+        "large-b-dna": "136556080.1",
+        "large-b-aa": "136556081.2"
+      }
+    }
+  }
+}

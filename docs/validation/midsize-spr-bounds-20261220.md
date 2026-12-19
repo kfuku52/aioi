@@ -139,3 +139,110 @@ Build 136537674, 8/8 pairs verified. Binaries `398372bbce463634` → `e75f623267
 | OG0000068 | AA | 2,000,000 | -42,556.493810 | -1,509.232595 | -44,065.726404 | 300 | Budget |
 | OG0000065 | DNA | 2,000,000 | -81,084.403108 | -2,270.242372 | -83,354.645480 | 520 | Budget |
 | OG0000065 | AA | 2,000,000 | -57,810.803864 | -2,278.658357 | -60,089.462221 | 420 | Budget |
+
+## Combined search on ten orthogroups
+
+The complete input panel uses the
+[registered alignments and options](../../benchmarks/streamed_spr/zero_length_20261219.json).
+Each real family from the Triphyophyllum–Ancistrocladus project
+was run as GTR+R4 and LG+R4, fitting DTLX parameters including η,
+all root positions, topology, branch lengths and substitution model
+parameters. The stopping rule used a gain of 1 on unrestricted
+rounds, up to 10¹² evaluations, 100,000 rounds and 10,800 wall
+seconds per arm. Root support and traceback were disabled.
+
+The comparison covers the eight-worker cut assignment from 400
+tips, the sequence ceiling and the revised site order. Both arms
+used aioi 0.1.57-dev, GCC 13.2 Release on eight bound Shirokane
+Neoverse-N1 cores on December 20, 2026 JST. A and B ran in series
+on the same allocation. An arrow goes from control to candidate,
+regardless of order. CPU is process time. Other cores estimates
+simultaneous use of the allocation. Peak MiB is RSS. Median speed
+ratios divide control seconds by candidate seconds for each pair.
+
+| Alignment | Verified normal pairs | Faster | Median wall ratio | Median CPU ratio | Largest peak RSS increase |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| GTR+R4 | 10/10 | 10/10 | 1.163× | 1.199× | 545.9 MiB |
+| LG+R4 | 9/10 | 9/9 | 1.673× | 1.486× | 532.1 MiB |
+
+All 19 normal pairs matched on likelihoods, parameters, tree
+including branch lengths, unrooted RF (zero), evaluation count
+and ordered trace. RF to start is the unnormalized unrooted
+distance to the input tree. These are real data with no known
+generating tree. Every distinct completed endpoint passed CPU
+BEAGLE scoring within 10⁻⁸. Evaluation inputs, arguments and
+verifier had to agree for score replay reuse. Each timing was
+a fresh execution. The summary excludes the time-limited pair.
+
+Build 136540917, control `76064adaee277412`, candidate `561b35530296b098`.
+
+| Job | OG | Tips | Data | Order | Wall s | CPU s | Peak MiB | Other cores | Speed ratio | Joint log L | RF to start |
+| --- | --- | ---: | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 136540919.1 | OG0000042 | 502 | DNA | BA | 3,674.68 → 3,525.91 | 8,441.09 → 7,899.94 | 914.69 → 920.38 | 3.79 → 3.78 | 1.042× | -154,238.9801219 | 634 |
+| 136540919.2 | OG0000042 | 502 | AA | BA | 2,205.97 → 1,906.34 | 8,477.42 → 6,317.90 | 1,311.38 → 1,319.94 | 0.49 → 0.63 | 1.157× | -80,258.7021857 | 542 |
+| 136540920.3 | OG0000038 | 524 | DNA | AB | 4,456.77 → 4,334.74 | 10,765.98 → 9,916.66 | 1,271.81 → 1,281.81 | 1.10 → 0.97 | 1.028× | -159,580.9932532 | 940 |
+| 136540921.5 | OG0000035 | 600 | DNA | BA | 1,359.98 → 1,350.06 | 2,913.08 → 2,767.79 | 781.50 → 787.31 | 0.88 → 0.94 | 1.007× | -20,389.7641976 | 1056 |
+| 136540921.6 | OG0000035 | 600 | AA | BA | 3,501.32 → 3,416.71 | 13,555.92 → 12,889.73 | 1,645.56 → 1,645.56 | 0.78 → 0.75 | 1.025× | -14,711.2709941 | 968 |
+| 136540926.7 | OG0000067 | 401 | DNA | AB | 1,200.77 → 1,043.02 | 2,808.67 → 2,327.80 | 845.75 → 1,029.75 | 1.58 → 1.37 | 1.151× | -272,847.9791168 | 430 |
+| 136540926.8 | OG0000067 | 401 | AA | AB | 2,833.14 → 1,850.88 | 8,875.13 → 6,610.94 | 1,797.56 → 1,963.25 | 1.96 → 1.48 | 1.531× | -192,633.6858331 | 338 |
+| 136540927.9 | OG0000057 | 431 | DNA | BA | 1,230.29 → 1,062.18 | 1,377.65 → 1,167.61 | 758.94 → 890.31 | 3.56 → 3.75 | 1.158× | -97,633.3063335 | 274 |
+| 136540927.10 | OG0000057 | 431 | AA | BA | 1,860.38 → 1,074.71 | 6,202.79 → 3,933.91 | 2,092.00 → 2,285.00 | 0.31 → 0.30 | 1.731× | -49,854.5065795 | 188 |
+| 136540928.11 | OG0000068 | 400 | DNA | AB | 902.64 → 729.17 | 1,152.85 → 947.44 | 779.94 → 905.69 | 3.74 → 3.70 | 1.238× | -75,570.1467387 | 344 |
+| 136540928.12 | OG0000068 | 400 | AA | AB | 2,345.49 → 1,210.73 | 8,071.30 → 4,492.93 | 1,688.38 → 1,823.44 | 0.16 → 0.12 | 1.937× | -44,047.2684507 | 316 |
+| 136540929.13 | OG0000065 | 407 | DNA | BA | 828.45 → 621.67 | 2,132.43 → 1,516.21 | 789.44 → 912.94 | 0.62 → 0.58 | 1.333× | -83,037.1940806 | 598 |
+| 136540929.14 | OG0000065 | 407 | AA | BA | 2,627.43 → 1,435.92 | 8,853.42 → 5,305.89 | 1,769.69 → 1,721.06 | 0.37 → 0.22 | 1.830× | -59,964.1030177 | 520 |
+| 136540932.15 | OG0000056 | 434 | DNA | AB | 1,232.00 → 1,020.76 | 2,725.24 → 2,115.85 | 1,367.56 → 1,802.81 | 1.21 → 1.74 | 1.207× | -203,722.0815890 | 514 |
+| 136540932.16 | OG0000056 | 434 | AA | AB | 4,916.61 → 2,932.46 | 16,365.07 → 10,997.54 | 3,210.75 → 3,742.81 | 0.45 → 0.53 | 1.677× | -128,828.2279801 | 444 |
+| 136540933.17 | OG0000043 | 493 | DNA | BA | 1,968.91 → 1,687.43 | 4,662.05 → 3,834.43 | 1,022.50 → 1,318.69 | 1.34 → 1.14 | 1.167× | -102,166.4806009 | 824 |
+| 136540933.18 | OG0000043 | 493 | AA | BA | 6,296.18 → 4,069.77 | 19,253.64 → 13,299.67 | 2,375.56 → 2,555.50 | 0.62 → 0.42 | 1.547× | -62,241.8554494 | 740 |
+| 136540934.19 | OG0000050 | 457 | DNA | AB | 2,949.73 → 2,463.77 | 4,204.86 → 3,527.96 | 1,626.69 → 2,172.62 | 4.08 → 4.19 | 1.197× | -338,885.6752145 | 444 |
+| 136540934.20 | OG0000050 | 457 | AA | AB | 4,605.67 → 2,753.39 | 15,737.16 → 10,587.48 | 3,780.88 → 4,161.25 | 0.07 → 0.10 | 1.673× | -199,087.7790096 | 420 |
+
+### Time-limited OG0000038 protein pair
+
+On 524 tips the control reached the wall limit after 35,628,156
+evaluations and 190 rounds. The 775 SPR moves reflect batching.
+The inclusive SPR midpoint timer accounted for 5,736 s and branch
+optimization for 2,572 s. Coordinate verification alone took
+1,650 s inside branch optimization. The timers overlap.
+
+As of 05:11 JST the pair was awaiting completion and independent replay.
+
+Awaiting a verified pair
+
+- 136540920.4 (og). A partial (10,805.47 s, 1,970 MiB), B running.
+
+
+## Separate test of subtree scaling
+
+The branch workspace variant below enabled BEAGLE subtree scaling
+from 400 tips on 64 or more patterns and retained the branch
+optimization route for these trees. The same 10,800 s limit applied.
+This build was excluded. It reduced median wall time slightly,
+but three of eight normal pairs differed in topology and had lower
+joint log likelihood. DNA OG0000067 lost 2.57527 units with RF 86.
+Deltas are B minus A. These runs used another control binary.
+
+Build 136538286, 8/8 pairs verified. Binaries `27ba585765c6044c` → `6ce74e7d529254bd`.
+
+| Job | OG | Tips | Data | Order | Wall s | CPU s | Peak MiB | Other cores | Speed ratio |
+| --- | --- | ---: | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 136538287.7 | OG0000067 | 401 | DNA | AB | 911.08 → 903.97 | 2875.05 → 2523.85 | 862.88 → 511.50 | 0.26 → 0.39 | 1.008× |
+| 136538287.8 | OG0000067 | 401 | AA | AB | 1956.09 → 1933.46 | 8275.54 → 8346.20 | 1799.75 → 704.88 | 1.17 → 1.49 | 1.012× |
+| 136538288.9 | OG0000057 | 431 | DNA | BA | 553.23 → 548.30 | 1366.12 → 1288.97 | 777.50 → 481.69 | 0.19 → 0.39 | 1.009× |
+| 136538288.10 | OG0000057 | 431 | AA | BA | 1353.00 → 1339.64 | 5906.76 → 5542.44 | 2093.75 → 803.12 | 0.48 → 0.99 | 1.010× |
+| 136538289.11 | OG0000068 | 400 | DNA | AB | 499.38 → 462.52 | 1137.26 → 1052.69 | 801.38 → 495.62 | 0.80 → 1.06 | 1.080× |
+| 136538289.12 | OG0000068 | 400 | AA | AB | 1875.48 → 1783.72 | 7790.32 → 7381.46 | 1690.56 → 685.69 | 1.88 → 1.92 | 1.051× |
+| 136538290.13 | OG0000065 | 407 | DNA | BA | 716.86 → 699.96 | 2154.90 → 2018.01 | 804.44 → 503.38 | 0.36 → 0.34 | 1.024× |
+| 136538290.14 | OG0000065 | 407 | AA | BA | 1815.29 → 1714.95 | 8475.92 → 8109.35 | 1771.62 → 726.19 | 0.39 → 0.45 | 1.059× |
+
+| OG | Data | Δ sequence | Δ reconciliation | Δ objective | RF between | Same trace | Stop |
+| --- | --- | ---: | ---: | ---: | ---: | --- | --- |
+| OG0000067 | DNA | -3.35614953 | +0.78087729 | -2.57527224 | 86 | False | Two rounds |
+| OG0000067 | AA | -0.00000338 | -0.00156447 | -0.00156786 | 4 | False | Two rounds |
+| OG0000057 | DNA | +0.00000009 | +0.00000000 | +0.00000009 | 0 | False | Continuous |
+| OG0000057 | AA | +0.00000113 | +0.00000000 | +0.00000113 | 0 | False | Two rounds |
+| OG0000068 | DNA | +0.00000008 | +0.00000000 | +0.00000008 | 0 | False | Two rounds |
+| OG0000068 | AA | +0.00000138 | +0.00000000 | +0.00000138 | 0 | False | Two rounds |
+| OG0000065 | DNA | -0.00022917 | +0.00000000 | -0.00022917 | 0 | False | Two rounds |
+| OG0000065 | AA | -0.17659902 | -0.11536162 | -0.29196064 | 2 | False | Two rounds |
