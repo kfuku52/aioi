@@ -160,6 +160,11 @@ to 8 GiB of [site projections](validation/sparse-projections-20261219.md)
 when no explicit memory limit is set. Every placement still counts
 toward the evaluation budget.
 
+For eligible FreeRate SPR scans with 4,096–10,000 tips, a fixed
+substitution model can use the same sequence batches when
+[branch optimization is enabled](validation/fixed-freerate-branches-20261219.md).
+Branch fitting takes place outside each scan.
+
 With `--threads N`, unrestricted DNA SPR scans on 500–999 tips can score up to
 eight cuts concurrently. With requests above eight workers, eligible large
 FreeRate searches can divide the NNI score table by site pattern and radius-four

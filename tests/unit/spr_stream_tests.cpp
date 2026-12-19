@@ -77,15 +77,16 @@ void sparse_lossless_scan() {
     }
     const auto alignment=aioi::parse_fasta(fasta,"dna");
     const auto model=aioi::parse_model("GTR+R4",aioi::Datatype::dna);
-    const auto run=[&](unsigned workers) {
+    const auto run=[&](unsigned workers,bool branches) {
         aioi::SequenceLikelihood seq(alignment,aioi::make_substitution(model,aioi::Datatype::dna));
         aioi::UndatedDtl dtl(species,quality,mapping,{.2,0.,0.},"crown");
         aioi::SearchModel fixed{seq,&dtl,.1,{},{}};
         aioi::SearchOptions options;
-        options.optimize_branches=false;
+        options.optimize_branches=branches;
+        if(branches) options.branch_iterations=1;
         options.topology_moves="spr";
         options.spr_scoring_workers=workers;
-        options.max_evaluations=18432;
+        options.max_evaluations=branches?220000:18432;
         options.max_rounds=1;
         aioi::TimingSession timer(true);
         auto result=aioi::search_joint(genes,fixed,options);
@@ -93,13 +94,19 @@ void sparse_lossless_scan() {
         expect(workers==1?skipped==0:skipped>10000,"Sparse SPR path was not exercised");
         return result;
     };
-    const auto ordinary=run(1),sparse=run(8);
-    expect(ordinary.evaluations==18432 && sparse.evaluations==ordinary.evaluations &&
-           sparse.topology_candidates==ordinary.topology_candidates && sparse.stop_reason==ordinary.stop_reason,
-           "Sparse SPR changed a partially evaluated cut");
-    expect(ordinary.score.sequence==sparse.score.sequence && ordinary.score.reconciliation==sparse.score.reconciliation,
-           "Sparse SPR changed the endpoint");
-    identical(ordinary.tree,sparse.tree);
+    // A fixed substitution model can also be used with a branch fit.
+    // Both scans must stop at the same position in an incomplete cut.
+    for(bool branches:{false,true}) {
+        const auto ordinary=run(1,branches),sparse=run(8,branches);
+        expect(ordinary.evaluations==(branches?220000u:18432u) && sparse.evaluations==ordinary.evaluations &&
+               sparse.topology_candidates==ordinary.topology_candidates && sparse.stop_reason==ordinary.stop_reason,
+               "Sparse SPR changed a partially evaluated cut");
+        expect(ordinary.score.sequence==sparse.score.sequence && ordinary.score.reconciliation==sparse.score.reconciliation,
+               "Sparse SPR changed the endpoint");
+        if(branches) expect(sparse.branch_updates && sparse.branch_updates==ordinary.branch_updates,
+                            "Sparse SPR changed fixed-model branch fitting");
+        identical(ordinary.tree,sparse.tree);
+    }
 }
 }
 int main() {try {

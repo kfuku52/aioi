@@ -1273,7 +1273,9 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         const bool small_spr=taxa<500 && (substitution.states==4 || (taxa>=250 && small_lg_spr)) &&
             options.spr_adaptive_fitting && options.spr_scoring_workers>=4 &&
             !options.mad_rooting && !model.local_msc && !MemoryBudget::current();
-        const bool fixed_r4_batch=!options.optimize_branches && taxa>=4096 && seq.uses_free_rate();
+        // The scan uses an immutable substitution model and source tree.
+        // Refitting branch lengths before or after it needs no scalar scan.
+        const bool fixed_r4_batch=taxa>=4096 && seq.uses_free_rate();
         const bool full_pattern_r4_spr=(fit_free_rate || fixed_r4_batch) &&
             (substitution.states==4||substitution.states==20) &&
             substitution.rates.size()==4 && (small_spr || (taxa>=500 && taxa<=10'000)) &&

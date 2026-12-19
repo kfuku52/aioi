@@ -1,3 +1,17 @@
+## December 19 — Fixed FreeRate models with fitted branches
+
+Large fixed-model FreeRate scans can use sequence batches with branch
+optimization enabled. In four [paired Shirokane checks](validation/fixed-freerate-branches-20261219.md)
+on 10,000 tips, scores, branch lengths, fitted state and trace matched
+and RF was 0. Wall speed ratios were 16.03–17.33× for DNA and 40.92–41.30× for protein.
+The 500,000-evaluation endpoints used zero transfer and loss. These
+were partial searches with fixed substitution and DTLX parameters.
+
+The candidate passed 79/79 native ARM tests. The integrated Apple
+M2 Max Release build passed 113/113 with reference tests. The
+[five-method comparison](five_method_comparison.md) verified all
+560 fresh runs.
+
 ## December 19 — Sparse SPR site projections
 
 Large sparse unrestricted scans can retain up to 8 GiB of fixed-tree
