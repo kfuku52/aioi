@@ -1,3 +1,18 @@
+## December 19 — Sparse SPR site projections
+
+Large sparse unrestricted scans can retain up to 8 GiB of fixed-tree
+projections and compute midpoint rows on demand. See the
+[method and paired checks](validation/sparse-projections-20261219.md).
+At 64.02 million evaluations, eight Shirokane ARM cores reduced wall
+time by 31.8–34.4% on Simulation B DNA and 50.0–50.3% on protein.
+The four pairs had identical model parameters, scores, traces and
+trees (RF 0). Peak RSS reached 7,789 MiB. All runs reached the
+evaluation limit under fixed DTLX with zero transfer and loss.
+
+The ARM candidate passed 79/79 native tests. The integrated Release
+build passed 113/113 with reference tests on Apple M2 Max and all
+560 fresh [five-method runs](five_method_comparison.md) were verified.
+
 ## December 19 — Larger sparse SPR batches
 
 Sparse, unranked SPR scans on at least 8,192 tips can reuse the

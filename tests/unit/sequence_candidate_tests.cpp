@@ -85,6 +85,30 @@ void scan(Producer& producer,aioi::SequenceLikelihood& full,aioi::SequenceLikeli
         ++i;
     }
 }
+void check_sparse_projections() {
+    constexpr unsigned leaves=8192;
+    const auto tree=aioi::parse_newick(balanced(0,leaves)+";",false);
+    const auto patterns=aioi::compress_patterns(alignment(leaves,false));
+    const auto model=aioi::parse_model("GTR+R4",aioi::Datatype::dna);
+    const auto sub=aioi::make_substitution(model,aioi::Datatype::dna);
+    aioi::SprCandidates cursor(tree);
+    aioi::detail::SprSequenceLikelihood batch(tree,patterns,sub,0,2);
+    for(unsigned pass=0;pass<3;++pass) {
+        std::vector<aioi::SprMove> panel;
+        for(unsigned k=0;k<61000;++k) {
+            expect(cursor.next(),"Missing sparse placement");
+            if(k%503==0 || k%107==3) panel.push_back(cursor.move());
+        }
+        expect(panel.front().pruned!=panel.back().pruned,"Single-cut projection test");
+        aioi::detail::SprSequenceLikelihood reference(tree,patterns,sub,0,2);
+        const auto all=reference.score_selected(panel);
+        const auto stored=batch.score_selected(panel);
+        expect(all && stored && all->size()==panel.size() && stored->size()==panel.size(),
+               "Incomplete sparse projection panel");
+        for(std::size_t k=0;k<panel.size();++k) exact((*stored)[k],(*all)[k]);
+    }
+}
+
 void check_large_filtered_panels() {
     // Two slabs, including a short last one. Repeated panels exercise
     // uncached bound rows and the full/half projections kept for later cuts.
@@ -328,6 +352,7 @@ void check_large_local_spr(bool protein,unsigned workers) {
 }
 int main() {try {
     check_fixed_root_workspace();
+    check_sparse_projections();
     check_large_filtered_panels();
     check_midpoint_scores(false);check_midpoint_scores(true);
     check_medium_workers(false,127);

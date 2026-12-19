@@ -685,7 +685,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
     std::unique_ptr<Site<States>[]> cached_sites;
     std::vector<bool> sites_ready;
     bool try_cache_sites=false;
-    bool seen_large_panel=false;
+    bool seen_large_panel=false,seen_sparse_panel=false,cache_full_only=false;
     struct Scratch {
         std::vector<Site<States>> outside,changed_full,changed_half;
         std::vector<std::size_t> changed_slot;
@@ -1115,6 +1115,18 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             const bool internal=!tree.nodes[w].leaf();
             const auto* sister_rows=toward_parent(other);
             const auto* midpoint_rows=toward_midpoint(w);
+            // Sparse cuts name very few targets. Retain only the full
+            // rows and project a requested original edge on demand.
+            if(cache_full_only && changed_slot[w]==Scratch::original_slot) {
+                // The parent and cut occupy two levels below the first
+                // changed ancestor, leaving a spare slot in this worker.
+                auto* projected=changed_half.data()+(path_slot+1)*block;
+                const auto& half_edge=half_matrix(w);
+                const bool identity=original_identity(w);
+                for(std::size_t j=0;j<width;++j)
+                    projected[j]=graft_project(half_edge,source_inside(w,begin,j),identity);
+                midpoint_rows=projected;
+            }
             const auto* cut_rows=active_full+u*block;
 #if AIOI_NATIVE_AVX20_ENABLED
             if constexpr(States==4) {
@@ -1241,14 +1253,15 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         return complete;
     }
 
-    void allocate_site_cache(std::size_t budget=2ull*1024*1024*1024) {
-        const auto rows=2*full.size();
+    void allocate_site_cache(std::size_t budget=2ull*1024*1024*1024,bool full_only=false) {
+        const auto rows=(full_only?1:2)*full.size();
         const auto spans=std::min((patterns.masks.size()+block-1)/block,budget/(rows*sizeof(Site<States>)));
         if(!spans) return;
         try {
             std::vector<bool> ready(spans);
             cached_sites=std::make_unique_for_overwrite<Site<States>[]>(spans*rows);
             sites_ready=std::move(ready);
+            cache_full_only=full_only;
         } catch(const std::bad_alloc&) {
             // Keep the original block storage if the optional cache cannot be allocated.
         }
@@ -1259,6 +1272,19 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         TimingScope timing(TimingPhase::spr_midpoint_scoring);
         // Short tails have little time to amortize filling the immutable
         // site rows. Keep the existing block workspace on those passes.
+        // Sparse multi-cut panels revisit the same source rows on each
+        // call. After the first such panel, retain full projections and
+        // construct only the selected midpoints. Keep the ordinary
+        // workspace on single-panel or explicitly budgeted scans.
+        if(!cached_sites && parallel_broad && !radius && !selected.empty() &&
+           selected.size()<=65'536 && selected.front().pruned!=selected.back().pruned &&
+           floors.empty() && patterns.taxa.size()>=8192 && !MemoryBudget::current()) {
+            if(seen_sparse_panel) {
+                try_cache_sites=false;
+                allocate_site_cache(8ull*1024*1024*1024,true);
+            }
+            seen_sparse_panel=true;
+        }
         // A filtered panel needs two site passes. Retain ordinary projections
         // for later cuts on the same tree, but only for complete slabs.
         // Only repeated large filtered panels can amortize this larger
@@ -1368,11 +1394,13 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                 const bool cached=slab<sites_ready.size();
                 const bool ready=cached && sites_ready[slab];
                 // The upper bound uses only residual-tree and stem rows.
-                // Cached slabs must still hold both projections for later scoring.
-                const bool omit_half=!cached && !floors.empty() && cuts.front().measuring && parallel_broad;
+                // Filtered panels keep both projections. Sparse panels
+                // reconstruct a target midpoint from its children on demand.
+                const bool omit_half=cache_full_only ||
+                    (!cached && !floors.empty() && cuts.front().measuring && parallel_broad);
                 if(cached_sites) {
-                    active_full=cached?cached_sites.get()+2*slab*full.size():full.data();
-                    active_half=cached?active_full+full.size():half.data();
+                    active_full=cached?cached_sites.get()+(cache_full_only?1:2)*slab*full.size():full.data();
+                    active_half=cached && !cache_full_only ? active_full+full.size():half.data();
                 }
                 const auto prep_workers=count>8 || wide_local || parallel_broad || medium_team
                     ? std::max<std::size_t>(1,std::min(count,width/2)) : count;
