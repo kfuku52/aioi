@@ -145,6 +145,11 @@ FreeRate DTLX scans at 8,192–10,000 tips can share
 This requires more than 511 species-tree nodes, at least eight workers,
 the default inside cache and no explicit CPU or memory limit.
 The optional scorer has a separate workspace ceiling of 4 GiB.
+With at least 640,000 evaluations left in an eligible scan, the
+scorer can [stop evaluating sites](validation/positive-eta-spr-filter-20261219.md)
+when the placement cannot affect the result or a refinement list.
+The timing counter `spr_dominated_bounds` includes these placements.
+The panel and site buffers can increase peak memory.
 On eligible Linux ARM builds, placement scores at zero or positive η
 can use [residual-checked binary64 solves](validation/arm-graft-solve-20261219.md).
 If a trial misses the original tolerance, aioi repeats the solve

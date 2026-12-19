@@ -1,3 +1,18 @@
+## December 19 — Sequence bounds for positive-η SPR
+
+Eligible factored DTLX scans can stop scoring sites once a placement
+misses every relevant threshold. All six integrated 10k-tip
+[paired prefixes](validation/positive-eta-spr-filter-20261219.md)
+were faster by 1.16–1.55×. Peak RSS increased by 2,016–8,134 MiB.
+All ten pairs including the initial study matched in likelihoods,
+traces, models and final tree (RF 0). These were partial searches.
+A forced ranking check verified all 1,600,006 positions and reproduced
+both sets of 49 records.
+
+The two Shirokane builds passed 79/79 native tests each. Apple Release
+passed 113/113 tests including references and all
+[560 fresh five-method runs](five_method_comparison.md).
+
 ## December 19 — Parallel positive-η NNI reconciliation
 
 A large positive-η scan can reuse outside weights across NNI exchanges

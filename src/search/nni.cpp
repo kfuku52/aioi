@@ -1595,7 +1595,8 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             SprCandidates candidates(current,radius);
             const bool track_work=ProgressWork::enabled();
             // Large fixed-model runs also need the count to admit batch scoring.
-            const bool fixed_broad_batch=!can_refit && !radius && large_broad_spr && (model.eta==0 || lossless_x1) &&
+            const bool fixed_broad_batch=!can_refit && !radius && large_broad_spr &&
+                (model.eta==0 || lossless_x1 || (taxa>=8192 && options.spr_scoring_workers>=8)) &&
                 options.max_evaluations-result.evaluations>=current.nodes.size();
             const auto size=(can_refit||track_work||fixed_broad_batch)?candidates.unrestricted_size():std::nullopt;
             const bool keep_ranked=can_refit&&(!size||*size<=options.max_evaluations-result.evaluations);
@@ -1788,10 +1789,11 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             // An unrestricted large neighborhood has the same fixed-rate
             // reconciliation before sequence scoring. When a pass cannot
             // produce a shortlist, only the incumbent's recheck band matters.
-            const bool screen_large=large && batch && size && !radius && !filter && !learn &&
+            const bool screen_x1=grafts && model.eta>0 && taxa>=8192;
+            const bool screen_large=(large || screen_x1) && batch && size && !radius && !filter && !learn &&
                 !model.profile_root_eta && !model.local_msc && !options.mad_rooting && !MemoryBudget::current() &&
                 (compact_ranked || !keep_ranked) && std::isfinite(original_score) &&
-                options.max_evaluations-result.evaluations>=1'000'000;
+                options.max_evaluations-result.evaluations>=(screen_x1?640'000:1'000'000);
             if((compact_ranked && can_screen) || screen_large) ahead.emplace(candidates);
             std::vector<SprMove> panel;
             std::vector<std::optional<ReconciliationScore>> fixed_scores;
@@ -1806,10 +1808,10 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 const auto prior=eta_regularization(model.eta,model.eta_penalty,model.eta_precision,model.eta_center);
                 const auto remaining=std::min(*size-ordinal,options.max_evaluations-result.evaluations);
                 const auto limit=std::min(screen_large?std::size_t{160000}:std::size_t{32768},remaining);
-                while(panel.size()<limit && ahead->next()) {
+                while(panel.size()<limit && ahead->next_deferred()) {
                     if(stop_cpu()) return false;
                     const auto m=ahead->move();
-                    const auto rec=screen_large ? large->next(m,remaining-panel.size()) :
+                    const auto rec=screen_large && large ? large->next(m,remaining-panel.size()) :
                         grafts->score(m.pruned,m.target,remaining-panel.size());
                     // A missing large-tree score can also signal a small
                     // tail or a disabled workspace. Leave its floor open
@@ -1832,7 +1834,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                     fixed_scores.push_back(rec);
                     floors.push_back(floor);
                 }
-                if(screen_large)
+                if(screen_large && large)
                     result.spr_scoring_workers_used=std::max(result.spr_scoring_workers_used,large->workers_used());
                 auto values=batch->filter(panel,floors);
                 if(!values) {stop_cpu();return false;}
@@ -1847,12 +1849,12 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             NodeId previous_cut=current.root;
             // Known zeros still advance both cursors and consume one
             // evaluation, without materializing a tree at either cursor.
-            while(lossless ? candidates.next_deferred() : candidates.next()) {
+            while((lossless || ahead) ? candidates.next_deferred() : candidates.next()) {
                 if(track_work&&!size) work.observe(candidates.completed_prune_entries());
                 const auto move=candidates.move();
                 // A near-empty final cut costs a full per-target reverse pass.
                 // Keep the ordinary scorer for a short remaining budget.
-                if(grafts && taxa>=8192 && model.eta>0 && move.pruned!=previous_cut) {
+                if(!ahead && grafts && taxa>=8192 && model.eta>0 && move.pruned!=previous_cut) {
                     previous_cut=move.pruned;
                     if(options.max_evaluations-result.evaluations<current.nodes.size()/64)
                         grafts.reset();
