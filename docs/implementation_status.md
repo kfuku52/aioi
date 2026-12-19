@@ -1,3 +1,18 @@
+## December 19 — Sequence rechecks on zero-length SPR components
+
+Ambiguity masks and unchanged zero-length components let eligible
+FreeRate searches avoid redundant sequence evaluations. On Shirokane,
+the [paired DTLX study](validation/zero-length-spr-20261219.md) reached
+normal stopping on 25/29 pairs with equal likelihoods, models and
+trees (RF 0). OG0000035 on x86 was 3.65× faster on DNA and 4.91× on
+protein. Effects varied across inputs. 3 of the 16 completed
+Arm pairs were slower. The x86 OG0000042 DNA trace changed two
+evaluation counters by four.
+
+Both Shirokane builds passed 79/79 native tests. Apple Release passed
+113/113 tests including references and all
+[560 fresh five-method runs](five_method_comparison.md).
+
 ## December 19 — Sequence bounds for positive-η SPR
 
 Eligible factored DTLX scans can stop scoring sites once a placement

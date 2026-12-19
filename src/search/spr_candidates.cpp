@@ -1,6 +1,7 @@
 #include "aioi/search.hpp"
 #include "aioi/detail/cpu_budget.hpp"
 #include "aioi/detail/tip_spr.hpp"
+#include "aioi/detail/zero_length_spr.hpp"
 #include <array>
 #include <bit>
 #include <numeric>
@@ -162,6 +163,65 @@ void regraft(Tree& tree,NodeId u,NodeId p,NodeId g,NodeId v,NodeId w) {
     tree.nodes[u].parent=p;tree.nodes[w].parent=p;tree.nodes[w].length=length*.5;
 }
 }
+void detail::ZeroLengthSpr::prepare_components() {
+    if(!top_.empty()) return;
+    const auto order=postorder(tree_);
+    top_.resize(tree_.nodes.size());
+    for(auto it=order.rbegin();it!=order.rend();++it) {
+        const auto id=*it;
+        top_[id]=id==tree_.root || !zero(id) ? id : top_[*tree_.nodes[id].parent];
+    }
+}
+
+void detail::ZeroLengthSpr::prepare_masks() {
+    // A zero edge has the identity transition in every rate category.
+    // Intersect only observations connected to the node by zero edges.
+    const auto n=patterns_.masks.size();
+    masks_.assign(tree_.nodes.size()*n,~std::uint64_t{0});
+    for(auto id:postorder(tree_)) {
+        const auto& node=tree_.nodes[id];
+        auto* row=masks_.data()+id*n;
+        if(node.leaf()) {
+            const auto& taxa=patterns_.taxa;
+            const auto i=std::lower_bound(taxa.begin(),taxa.end(),node.label)-taxa.begin();
+            for(std::size_t j=0;j<n;++j) row[j]=patterns_.masks[j][static_cast<std::size_t>(i)];
+        } else for(auto child:node.children) if(zero(child)) {
+            const auto* from=masks_.data()+child*n;
+            for(std::size_t j=0;j<n;++j) row[j]&=from[j];
+        }
+    }
+}
+
+bool detail::ZeroLengthSpr::impossible(SprMove move) {
+    // Suppression preserves every zero path between remaining tips. The cut
+    // keeps its stem and splitting the target edge halves its length. If both
+    // are zero, the target component and the cut's zero descendants must
+    // agree at every observed site. The original sibling is a special case
+    // because suppression may lengthen its edge before the split.
+    if(!zero(move.pruned) || !zero(move.target) ||
+       tree_.nodes[move.target].parent==tree_.nodes[move.pruned].parent) return false;
+    const auto n=patterns_.masks.size();
+    constexpr std::size_t max_bytes=64u*1024*1024;
+    if(!n || n>max_bytes/sizeof(std::uint64_t)/tree_.nodes.size()) return false;
+    prepare_components();
+    if(top_[move.pruned]==top_[move.target]) return false;
+    if(masks_.empty()) prepare_masks();
+    const auto* x=masks_.data()+move.pruned*n;
+    const auto* y=masks_.data()+top_[move.target]*n;
+    for(std::size_t j=0;j<n;++j)
+        if(!(x[j]&y[j]) && patterns_.weights[j]>0.) return true;
+    return false;
+}
+
+bool detail::ZeroLengthSpr::same_component(SprMove move) {
+    // Reassociating products on a connected set of zero edges leaves all
+    // incident positive edges (including the cut stem) unchanged.
+    const auto parent=*tree_.nodes[move.pruned].parent;
+    if(!zero(move.target) || !zero(parent)) return false;
+    prepare_components();
+    return top_[parent]==top_[move.target];
+}
+
 void apply_spr(Tree& tree,SprMove move) {
     const auto u=move.pruned,w=move.target;
     if(u>=tree.nodes.size()||w>=tree.nodes.size()||u==tree.root||!tree.nodes[u].parent) invalid("Invalid SPR move");

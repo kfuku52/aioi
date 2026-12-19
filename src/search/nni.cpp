@@ -14,6 +14,7 @@
 #include "aioi/optimize.hpp"
 #include "aioi/detail/candidate_selection.hpp"
 #include "aioi/detail/tip_spr.hpp"
+#include "aioi/detail/zero_length_spr.hpp"
 #include "aioi/detail/spr_likelihood.hpp"
 #include "aioi/detail/dtl_graft.hpp"
 #include "aioi/detail/empirical_aa.hpp"
@@ -1295,10 +1296,20 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
              (substitution.states==20 && seq.pattern_count()>=128 &&
               std::ranges::equal(substitution.empirical_exchangeabilities,detail::lg_exchangeabilities)));
         const bool local_spr_scoring=nni_scoring_eligible && taxa<1000;
+        std::optional<detail::ZeroLengthSpr> zero_edges;
+        if(full_pattern_r4_spr && adaptive && options.spr_batching &&
+           !options.mad_rooting && !model.local_msc && !MemoryBudget::current() && std::isfinite(original_score))
+            zero_edges.emplace(current,seq.compressed_patterns());
         auto evaluate_placement=[&](const CandidateTreeView& candidate,JointScore& score,const double* sequence_score,const ReconciliationScore* reconciled=nullptr,
+                                   const SprMove* placement=nullptr,
                                    std::optional<SequenceLikelihood::NniRecheckBlocks>* cold_stream=nullptr,
                                    std::unique_ptr<SequenceLikelihood>* cold_lg=nullptr) {
-            if(sequence_score&&!std::isfinite(*sequence_score)) sequence_score=nullptr;
+            if(sequence_score && !std::isfinite(*sequence_score)) {
+                if(*sequence_score==-std::numeric_limits<double>::infinity() && placement &&
+                   zero_edges && zero_edges->impossible(*placement))
+                    timing_count(TimingCounter::spr_impossible_sequences);
+                else sequence_score=nullptr;
+            }
             if(!sequence_score) {
                 if(cold_stream) cold_stream->reset();
                 if(cold_lg) cold_lg->reset();
@@ -1314,12 +1325,21 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                     else if(cold_lg)
                         recheck_score=seq.try_lg_nni_recheck(*cold_lg,candidate);
                 }
-                score.sequence=recheck_score?*recheck_score:seq.evaluate(candidate);
                 if(reconciled) {
                     const auto exact=model.reconciliation->evaluate(candidate,model.eta);
                     score.reconciliation=exact.log_likelihood;
                     score.ascertainment_correction=exact.log_ascertainment_correction;
                 }
+                // Within one zero-length component the sequence likelihood is
+                // unchanged. Keep ordinary summation for potential improvements
+                // and for ties near the batch acceptance threshold (1e-8).
+                if(placement && zero_edges &&
+                   result.score.sequence+score.reconciliation+score.parameter_prior<=original_score+5e-9 &&
+                   std::abs(score.sequence-result.score.sequence)<5e-9 &&
+                   zero_edges->same_component(*placement)) {
+                    score.sequence=result.score.sequence;
+                    timing_count(TimingCounter::spr_neutral_sequences);
+                } else score.sequence=recheck_score?*recheck_score:seq.evaluate(candidate);
                 score.update_objective();
             }
             return true;
@@ -1446,7 +1466,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                     if(std::isfinite(value)) reconciliation=ReconciliationScore{
                         value-dtl_scores.ascertainment,dtl_scores.ascertainment,value,0};
                 }
-                if(!evaluate_placement(view,s,proposed,reconciliation?&*reconciliation:nullptr,
+                if(!evaluate_placement(view,s,proposed,reconciliation?&*reconciliation:nullptr,nullptr,
                                        allow_cold_stream?&cold_stream:nullptr,
                                        allow_cold_lg?&cold_lg:nullptr)) return false;
                 Candidate c{s,model.eta,"nni",move};retain(c,&candidates.tree());
@@ -1550,7 +1570,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 result.spr_scoring_workers_used=std::max(result.spr_scoring_workers_used,large->workers_used());
                 if(stop_cpu())return false;
             }
-            return evaluate_placement(candidate,score,likelihood?&*likelihood:nullptr,reconciliation?&*reconciliation:nullptr);
+            return evaluate_placement(candidate,score,likelihood?&*likelihood:nullptr,reconciliation?&*reconciliation:nullptr,&move);
         };
         const auto* large_dtl=large_broad_spr && model.eta>0 && !options.mad_rooting && !model.local_msc ?
             dynamic_cast<const UndatedDtl*>(model.reconciliation) : nullptr;
@@ -1895,7 +1915,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                     }
                     const auto* recon=fixed_scores[i] && std::isfinite(fixed_scores[i]->log_likelihood)?
                         &*fixed_scores[i]:nullptr;
-                    if(!evaluate_placement(candidates.view(),score,&*screened[i],recon)) return false;
+                    if(!evaluate_placement(candidates.view(),score,&*screened[i],recon,&move)) return false;
                     if(!compact_ranked) ++ordinal;
                 } else if(lossless && sparse_left) {
                     --sparse_left;
@@ -2120,6 +2140,8 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             }
             completed_neighborhood=!short_gain&&!local_round;
         }
+        // A later model or branch refit invalidates the source score.
+        zero_edges.reset();
         if(completed_neighborhood) ++result.completed_neighborhoods;
         scanned_unrestricted=unrestricted_round&&completed_neighborhood;
         if(options.spr_batching && options.topology_moves=="spr" && (options.spr_radius>0||greedy_spr) &&

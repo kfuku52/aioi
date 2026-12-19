@@ -139,6 +139,17 @@ sequence and reconciliation workers with at least eight threads,
 workspaces can increase peak memory. Explicit memory limits retain
 the existing streaming behavior for these sizes.
 
+In adaptive batched SPR scans with full-pattern four-category FreeRate
+scoring, [zero-length components](validation/zero-length-spr-20261219.md)
+can avoid redundant sequence rechecks. The timing counter
+`spr_impossible_sequences` counts negative infinite sequence scores
+confirmed by incompatible observations across zero edges.
+`spr_neutral_sequences` counts moves which preserve the sequence
+likelihood within one such component. Reconciliation scores can still
+change. Positive lengths, however short, always separate components.
+The optional mask table is limited to 64 MiB and disabled under
+an explicit memory limit.
+
 For positive η and transfer, eligible unrestricted four-category
 FreeRate DTLX scans at 8,192–10,000 tips can share
 [reconciliation calculations across a cut](validation/factored-x1-spr-20261219.md).

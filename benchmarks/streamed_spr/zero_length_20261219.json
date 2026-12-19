@@ -1,0 +1,371 @@
+{
+  "description": "DTLX with 8 cores per arm. Run aioi infer with the shared arguments and one profile in a separate directory for each arm, resolving input paths relative to the dataset directory. OGs are the Triphyophyllum panel with the positive-branch starts, and dtl samples are simulated.",
+  "arguments": {
+    "--species-tree": "species.nwk",
+    "--gene-tree": "start.nwk",
+    "--mapping": "mapping.tsv",
+    "--reconciliation": "DTLX",
+    "--parameter-mode": "ml",
+    "--threads": "8",
+    "--seed": "0",
+    "--root-search": "all",
+    "--root-support": "off",
+    "--traceback-mode": "off",
+    "--topology-moves": "spr",
+    "--spr-radius": "0",
+    "--spr-staging": "radius4-adaptive",
+    "--spr-batching": "on",
+    "--nni-batching": "positive-start",
+    "--sequence-seed": "screened",
+    "--max-evaluations": "1000000000000",
+    "--max-rounds": "100000",
+    "--profile-timing": "timing.json",
+    "--prefix": "aioi",
+    "--progress-log": "progress.jsonl",
+    "--progress-interval": "30",
+    "--x-rate": "auto",
+    "--spr-stop-gain": "1"
+  },
+  "profiles": {
+    "OG-dna": {
+      "--alignment": "dna.fa",
+      "--datatype": "dna",
+      "--model": "GTR+R4",
+      "--max-wall-seconds": "21600"
+    },
+    "OG-aa": {
+      "--alignment": "aa.fa",
+      "--datatype": "aa",
+      "--model": "LG+R4",
+      "--max-wall-seconds": "21600"
+    },
+    "simulation-dna": {
+      "--alignment": "alignment.fa",
+      "--datatype": "dna",
+      "--model": "GTR+R4",
+      "--max-wall-seconds": "6800"
+    },
+    "simulation-aa": {
+      "--alignment": "alignment.fa",
+      "--datatype": "aa",
+      "--model": "LG+R4",
+      "--max-wall-seconds": "6800"
+    }
+  },
+  "inputs": {
+    "OG0000035-dna": {
+      "dataset": "OG0000035",
+      "tips": 600,
+      "profile": "OG-dna",
+      "sha256": {
+        "species.nwk": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18",
+        "mapping.tsv": "6137d17cd7e8986f60a8c2430fe6257549af5eca991552c4d2f75420b647d12f",
+        "mapping.link": "46a36210a062ba42f35374f1403ce8451bf01ef82e1acaa2bf2b2d9bc31deeee",
+        "start.nwk": "54b4c14e4a2a06609083fca7d569439e4f6f7548161ed35a7153c15c3eed7e6e",
+        "dna.fa": "f639cee3140160a613add3756db0daa2293e053643601fb47d590f2e0bc97589"
+      }
+    },
+    "OG0000035-aa": {
+      "dataset": "OG0000035",
+      "tips": 600,
+      "profile": "OG-aa",
+      "sha256": {
+        "species.nwk": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18",
+        "mapping.tsv": "6137d17cd7e8986f60a8c2430fe6257549af5eca991552c4d2f75420b647d12f",
+        "mapping.link": "46a36210a062ba42f35374f1403ce8451bf01ef82e1acaa2bf2b2d9bc31deeee",
+        "start.nwk": "54b4c14e4a2a06609083fca7d569439e4f6f7548161ed35a7153c15c3eed7e6e",
+        "aa.fa": "95e5e33a415b9029c9f77df452caefdb8af7f026823be5f138635290f0affe00"
+      }
+    },
+    "OG0000042-dna": {
+      "dataset": "OG0000042",
+      "tips": 502,
+      "profile": "OG-dna",
+      "sha256": {
+        "species.nwk": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18",
+        "mapping.tsv": "0b4e85bd05a7cc7e1ccdc6e7f91ceeaa213e92799f39ed705befd10cddc3c6cd",
+        "mapping.link": "9badc007431024bee69d474134d9be8e8cc1101fd6ff1b55af1a169093490d82",
+        "start.nwk": "a86c1ac6070569b8e4045407694f4c59c5c5266a93984b2493b31267d81e7c1b",
+        "dna.fa": "457e0c225ba41af359130a31dbbab568a627540789b71a6652ef02b6b2493a34"
+      }
+    },
+    "OG0000042-aa": {
+      "dataset": "OG0000042",
+      "tips": 502,
+      "profile": "OG-aa",
+      "sha256": {
+        "species.nwk": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18",
+        "mapping.tsv": "0b4e85bd05a7cc7e1ccdc6e7f91ceeaa213e92799f39ed705befd10cddc3c6cd",
+        "mapping.link": "9badc007431024bee69d474134d9be8e8cc1101fd6ff1b55af1a169093490d82",
+        "start.nwk": "a86c1ac6070569b8e4045407694f4c59c5c5266a93984b2493b31267d81e7c1b",
+        "aa.fa": "98269ff1557d73b732abd1f5db3204ceeb872ed6043104632b145bc8629106d6"
+      }
+    },
+    "OG0000068-dna": {
+      "dataset": "OG0000068",
+      "tips": 400,
+      "profile": "OG-dna",
+      "sha256": {
+        "species.nwk": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18",
+        "mapping.tsv": "4aa0f5295b72798314312baac2588a329a3deebb822dd5f5e9af953645fa164e",
+        "mapping.link": "7bfffdc4fa1e2682b461d826568d3d0e056362c3caf688c41e50a531e2617e12",
+        "start.nwk": "6faac446c0453ba686460950aef72879b08ea416f3a63e870a2917a8559592d2",
+        "dna.fa": "196d69f7bd9c5c1d1245245ccf3c3748d42b7effab4e7fbd07ed780d7bfdadcf"
+      }
+    },
+    "OG0000068-aa": {
+      "dataset": "OG0000068",
+      "tips": 400,
+      "profile": "OG-aa",
+      "sha256": {
+        "species.nwk": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18",
+        "mapping.tsv": "4aa0f5295b72798314312baac2588a329a3deebb822dd5f5e9af953645fa164e",
+        "mapping.link": "7bfffdc4fa1e2682b461d826568d3d0e056362c3caf688c41e50a531e2617e12",
+        "start.nwk": "6faac446c0453ba686460950aef72879b08ea416f3a63e870a2917a8559592d2",
+        "aa.fa": "0cc38cea6d2ab894b3f7bbe27402bfb0eebb23ef21cb08b53c4167bd68c63b96"
+      }
+    },
+    "dtl-250-dna": {
+      "dataset": "dtl-250-dna",
+      "tips": 253,
+      "profile": "simulation-dna",
+      "sha256": {
+        "alignment.fa": "adda7ff59d084d30825f85e69bc121266bf3f9b0fab09000f20ea30b9d5aec16",
+        "locus.nwk": "91dc512ff87010daa39bc1ac03dbe4f7329b601af137c87e8b551b37c3df1ee3",
+        "mapping.tsv": "fb9763693347480f01e3161d93093bb2450d0a6b3fe73120e42dc9ab985f24aa",
+        "species.nwk": "df754646615f4b7138103f0eb24eca282fcdf6b75fdce39cf4ca378562ff8f2f",
+        "start.nwk": "5251c65829d9f853ee1383490eaf0b4ca353bcbea4fca2a812d5a2939fea8d16",
+        "truth.nwk": "a3de7cadb2ebc62d71e11e5cf02e2f4cf68f785df3c3c418638fd335e7043e4e"
+      }
+    },
+    "dtl-ils-250-dna": {
+      "dataset": "dtl-ils-250-dna",
+      "tips": 247,
+      "profile": "simulation-dna",
+      "sha256": {
+        "alignment.fa": "8edcf0c4fdad50b7872abb59fa3d655cdd28581aba56968dcc03e730d68d39b6",
+        "locus.nwk": "c05fb9996d7a9c3d2c81a47bc021828a141afee9df989d5bdf1c058f5e9b885d",
+        "mapping.tsv": "36b5e723a790abaa26df0da793ccb3e0ac543445179f8cd28cbdf4ca2af4cae9",
+        "species.nwk": "752fc1c69ebc6656b5ef5a04ab72f091de330f3449bfbb9e31ea08c6e9f39b4b",
+        "start.nwk": "9f3697d5b48ed0c9f148e43e8877123571c11334fd775fb2bd328fa44246517f",
+        "truth.nwk": "691ca809c1ed57d8de6c31d3ef623247fcd197e16b1ac0e7badd784f9f84038d"
+      }
+    },
+    "dtl-250-aa": {
+      "dataset": "dtl-250-aa",
+      "tips": 253,
+      "profile": "simulation-aa",
+      "sha256": {
+        "alignment.fa": "8a6d94a71c3ee5d06c2b860bc7f997c94585a3c1a1d931ce9bf889cdaa086d45",
+        "locus.nwk": "91dc512ff87010daa39bc1ac03dbe4f7329b601af137c87e8b551b37c3df1ee3",
+        "mapping.tsv": "fb9763693347480f01e3161d93093bb2450d0a6b3fe73120e42dc9ab985f24aa",
+        "species.nwk": "df754646615f4b7138103f0eb24eca282fcdf6b75fdce39cf4ca378562ff8f2f",
+        "start.nwk": "b26d8750499ca68b1ffe5a164265dfa4c4a873c90f3a69bdeaf4761bf2f9de81",
+        "truth.nwk": "a3de7cadb2ebc62d71e11e5cf02e2f4cf68f785df3c3c418638fd335e7043e4e"
+      }
+    },
+    "OG0000038-dna": {
+      "dataset": "OG0000038",
+      "tips": 524,
+      "profile": "OG-dna",
+      "sha256": {
+        "species.nwk": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18",
+        "mapping.tsv": "fb2ae7d5d7aa5593f6332cb458a5dd5220d4b8b095ffa28de4aeb662760512d8",
+        "mapping.link": "d98efe9ea4636682341bd2fdeb04465602a437a7df5ddffac837e11429c77833",
+        "start.nwk": "6123b792fc79a591ae6976bcf91e9c8f19636e72b2dec97d56763d9219e8e5c9",
+        "dna.fa": "8d3fc41b7c987739496479d7c3fc6bba4f142126ea9377d8d9a43fe874640c0d"
+      }
+    },
+    "OG0000038-aa": {
+      "dataset": "OG0000038",
+      "tips": 524,
+      "profile": "OG-aa",
+      "sha256": {
+        "species.nwk": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18",
+        "mapping.tsv": "fb2ae7d5d7aa5593f6332cb458a5dd5220d4b8b095ffa28de4aeb662760512d8",
+        "mapping.link": "d98efe9ea4636682341bd2fdeb04465602a437a7df5ddffac837e11429c77833",
+        "start.nwk": "6123b792fc79a591ae6976bcf91e9c8f19636e72b2dec97d56763d9219e8e5c9",
+        "aa.fa": "aed842b62c7def4b0f6e1a314849986ce9f4e4658903e76ee0a94a87a966cb5c"
+      }
+    },
+    "OG0000057-aa": {
+      "dataset": "OG0000057",
+      "tips": 431,
+      "profile": "OG-aa",
+      "sha256": {
+        "species.nwk": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18",
+        "mapping.tsv": "3cfb35dcabb492653c55ee4218d7069264aa9950e1d91dc6bb5b385656f93460",
+        "mapping.link": "5fb09559bd96a36a58a777881475938073ecbe2b511991809598770b8a1fc8a8",
+        "start.nwk": "04724b8ac0c842163b8f41febac2bca67f0a9f1828b8b72b1146f4249175ae61",
+        "aa.fa": "a6ebd236f8be0760bc95bc2ade1a980a6a43a6f8c08ff41a2b814faaa7c08680"
+      }
+    },
+    "OG0000067-dna": {
+      "dataset": "OG0000067",
+      "tips": 401,
+      "profile": "OG-dna",
+      "sha256": {
+        "species.nwk": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18",
+        "mapping.tsv": "78b66f069a2d5f8573e07a7bf53a0ad4779a75b3292c80373975c4dff3df1616",
+        "mapping.link": "3ea63b5ae5e50bee8dbb7bb3800a75d0567c5ae5b9420cc3941eb278ff977bde",
+        "start.nwk": "9492eff5ec1aed76a5a975b2187dc5a8540d77a819d2346d3aaeda21d9decca0",
+        "dna.fa": "5084cfb00d66ae0699c95a24eeeb7dbd0bc2d52fb267529023daf29fcfa3133b"
+      }
+    },
+    "OG0000067-aa": {
+      "dataset": "OG0000067",
+      "tips": 401,
+      "profile": "OG-aa",
+      "sha256": {
+        "species.nwk": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18",
+        "mapping.tsv": "78b66f069a2d5f8573e07a7bf53a0ad4779a75b3292c80373975c4dff3df1616",
+        "mapping.link": "3ea63b5ae5e50bee8dbb7bb3800a75d0567c5ae5b9420cc3941eb278ff977bde",
+        "start.nwk": "9492eff5ec1aed76a5a975b2187dc5a8540d77a819d2346d3aaeda21d9decca0",
+        "aa.fa": "82ef495d8cc766cbc30bccd57773c9012fb40aac030ef78ebe56fce1fcf298a3"
+      }
+    },
+    "OG0000057-dna": {
+      "dataset": "OG0000057",
+      "tips": 431,
+      "profile": "OG-dna",
+      "sha256": {
+        "species.nwk": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18",
+        "mapping.tsv": "3cfb35dcabb492653c55ee4218d7069264aa9950e1d91dc6bb5b385656f93460",
+        "mapping.link": "5fb09559bd96a36a58a777881475938073ecbe2b511991809598770b8a1fc8a8",
+        "start.nwk": "04724b8ac0c842163b8f41febac2bca67f0a9f1828b8b72b1146f4249175ae61",
+        "dna.fa": "0511b2ace28e5b032f60b287b9016456df9b5dac0dc7d842a773dc4661a23b5c"
+      }
+    },
+    "OG0000065-dna": {
+      "dataset": "OG0000065",
+      "tips": 407,
+      "profile": "OG-dna",
+      "sha256": {
+        "species.nwk": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18",
+        "mapping.tsv": "43bc08c562a9902676b3b6ca1c9eae7c6f44a29bee5543c457f4606db7355699",
+        "mapping.link": "4c540abde36ff44d561fda9538bc0f8c9c01e33a5fc4301419dada71ad2e655a",
+        "start.nwk": "01c2dd2d2d1272b7530b868590ae35834fbabdce786bf9c5c07b880e9fc8b6ee",
+        "dna.fa": "b588b9544474c6e620865193ecfdd62ea07b44abbe7b3e62dff122f331936d56"
+      }
+    },
+    "OG0000065-aa": {
+      "dataset": "OG0000065",
+      "tips": 407,
+      "profile": "OG-aa",
+      "sha256": {
+        "species.nwk": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18",
+        "mapping.tsv": "43bc08c562a9902676b3b6ca1c9eae7c6f44a29bee5543c457f4606db7355699",
+        "mapping.link": "4c540abde36ff44d561fda9538bc0f8c9c01e33a5fc4301419dada71ad2e655a",
+        "start.nwk": "01c2dd2d2d1272b7530b868590ae35834fbabdce786bf9c5c07b880e9fc8b6ee",
+        "aa.fa": "5f17f01c4bcb47b08384bcd6fd343e8557a381d8189af9922f8e2d4b31ee37bc"
+      }
+    },
+    "OG0000056-dna": {
+      "dataset": "OG0000056",
+      "tips": 434,
+      "profile": "OG-dna",
+      "sha256": {
+        "species.nwk": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18",
+        "mapping.tsv": "854f92e50ef891a2d9c2680b6f146f1d8864d9a7a164a7e773e6605f20463114",
+        "mapping.link": "8c105964b560b080343749bec9e193af58f7c0384aa6ac5c2afc18e9f75c514f",
+        "start.nwk": "47a829138caa959b68808e2c30ff85c7dfc789ff423ec6686b4cd1342ce2bdd9",
+        "dna.fa": "3687b4eb4d1f007b46e619e436ac3fccdfe104e99cc326b2e3c950384f0e7456"
+      }
+    },
+    "OG0000056-aa": {
+      "dataset": "OG0000056",
+      "tips": 434,
+      "profile": "OG-aa",
+      "sha256": {
+        "species.nwk": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18",
+        "mapping.tsv": "854f92e50ef891a2d9c2680b6f146f1d8864d9a7a164a7e773e6605f20463114",
+        "mapping.link": "8c105964b560b080343749bec9e193af58f7c0384aa6ac5c2afc18e9f75c514f",
+        "start.nwk": "47a829138caa959b68808e2c30ff85c7dfc789ff423ec6686b4cd1342ce2bdd9",
+        "aa.fa": "47891af983e313da8957961102fc661ebbf6c09f4b36667708e00c5a230ed6bb"
+      }
+    },
+    "OG0000043-dna": {
+      "dataset": "OG0000043",
+      "tips": 493,
+      "profile": "OG-dna",
+      "sha256": {
+        "species.nwk": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18",
+        "mapping.tsv": "aff683088ce29c36d039ec5d009b6d7350b3daa8399d164911da4df6ff09ed5f",
+        "mapping.link": "c07ed688f204fdfa5dddf5fecf314bc82eb93a2d4bff46014afac323aa19740d",
+        "start.nwk": "2a678d0faa92f06c7b78d78f925cf6cf719a72db161676375fc4a38fc9de77b3",
+        "dna.fa": "12c69418fbca47df78ca4da1184bb2a6e2244e87e637af173b317621fd6af826"
+      }
+    },
+    "OG0000043-aa": {
+      "dataset": "OG0000043",
+      "tips": 493,
+      "profile": "OG-aa",
+      "sha256": {
+        "species.nwk": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18",
+        "mapping.tsv": "aff683088ce29c36d039ec5d009b6d7350b3daa8399d164911da4df6ff09ed5f",
+        "mapping.link": "c07ed688f204fdfa5dddf5fecf314bc82eb93a2d4bff46014afac323aa19740d",
+        "start.nwk": "2a678d0faa92f06c7b78d78f925cf6cf719a72db161676375fc4a38fc9de77b3",
+        "aa.fa": "b6a6bdb51f1a0eca977017b929f64430ca85f726d4bda5879a6709df7e7f2350"
+      }
+    },
+    "OG0000050-dna": {
+      "dataset": "OG0000050",
+      "tips": 457,
+      "profile": "OG-dna",
+      "sha256": {
+        "species.nwk": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18",
+        "mapping.tsv": "4083d6820349995893bbd6560921cc3c107d998aa3ef122b8cb4c1147b5fb7e1",
+        "mapping.link": "d2cf3ec847fba38bb113c01321fed812f2da611093ed664bc3701e20be78e82e",
+        "start.nwk": "be1e60056fa092cb237f33b33a56101460fa53a5566d06e38cd060ea3d8e9124",
+        "dna.fa": "92474219a40583d3c3fecf194d1ec79f8415fd25c60d90fd8d56f30b7cf103c8"
+      }
+    },
+    "OG0000050-aa": {
+      "dataset": "OG0000050",
+      "tips": 457,
+      "profile": "OG-aa",
+      "sha256": {
+        "species.nwk": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18",
+        "mapping.tsv": "4083d6820349995893bbd6560921cc3c107d998aa3ef122b8cb4c1147b5fb7e1",
+        "mapping.link": "d2cf3ec847fba38bb113c01321fed812f2da611093ed664bc3701e20be78e82e",
+        "start.nwk": "be1e60056fa092cb237f33b33a56101460fa53a5566d06e38cd060ea3d8e9124",
+        "aa.fa": "be793efbb7083dd7bee9239caae14cdd1f78879b271a0c3151fefc8012bcbaa7"
+      }
+    }
+  },
+  "allocations": {
+    "x86_64": {
+      "136508050.5": "OG0000035-dna",
+      "136508051.6": "OG0000035-aa",
+      "136508052.1": "OG0000042-dna",
+      "136508052.2": "OG0000042-aa",
+      "136508053.11": "OG0000068-dna",
+      "136508053.12": "OG0000068-aa",
+      "136508054.1": "dtl-250-dna",
+      "136508055.2": "dtl-ils-250-dna",
+      "136508057.3": "dtl-250-aa"
+    },
+    "aarch64": {
+      "136508802.5": "OG0000035-dna",
+      "136508803.6": "OG0000035-aa",
+      "136508805.1": "OG0000042-dna",
+      "136508805.2": "OG0000042-aa",
+      "136511577.3": "OG0000038-dna",
+      "136511577.4": "OG0000038-aa",
+      "136511579.10": "OG0000057-aa",
+      "136511579.11": "OG0000068-dna",
+      "136511579.7": "OG0000067-dna",
+      "136511579.8": "OG0000067-aa",
+      "136511579.9": "OG0000057-dna",
+      "136511580.12": "OG0000068-aa",
+      "136511580.13": "OG0000065-dna",
+      "136511580.14": "OG0000065-aa",
+      "136511581.15": "OG0000056-dna",
+      "136511581.16": "OG0000056-aa",
+      "136511582.17": "OG0000043-dna",
+      "136511582.18": "OG0000043-aa",
+      "136511582.19": "OG0000050-dna",
+      "136511582.20": "OG0000050-aa"
+    }
+  }
+}

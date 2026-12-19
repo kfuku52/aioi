@@ -1,5 +1,6 @@
 #include "aioi/search.hpp"
 #include "aioi/detail/spr_likelihood.hpp"
+#include "aioi/detail/zero_length_spr.hpp"
 #include "aioi/detail/cpu_budget.hpp"
 #include "aioi/error.hpp"
 #include "aioi/timing.hpp"
@@ -144,6 +145,49 @@ void check_large_filtered_panels() {
         }
         expect(removed>0,"No large SPR bound exercised");
     }
+}
+
+void check_zero_length_spr(bool protein) {
+    const auto type=protein?aioi::Datatype::aa:aioi::Datatype::dna;
+    const auto model=aioi::parse_model(protein?"LG+R4":"GTR+R4",type);
+    aioi::SubstitutionParameters params;
+    params.free_rate_rates={0.,.3,1.1,3.};
+    params.free_rate_weights={.1,.3,.4,.2};
+    const auto sub=aioi::make_substitution(model,type,params);
+    auto tree=aioi::parse_newick("((((a:0,b:0):0,c:0):0,d:0.1):0,((e:0,f:0):0,g:0):0.2);",false);
+    const auto data=aioi::parse_fasta(
+        protein?">a\nARE\n>b\nA-X\n>c\n?RE\n>d\nRYN\n>e\nVQE\n>f\n-XE\n>g\n?Q?\n":
+                ">a\nAGC\n>b\nR-N\n>c\n?GC\n>d\nTGT\n>e\nCCT\n>f\n-NY\n>g\n?C?\n",
+        protein?"aa":"dna");
+    const auto patterns=aioi::compress_patterns(data);
+    aioi::SequenceLikelihood scorer(data,sub,false);
+    std::size_t conflicts=0,neutral=0,finite=0;
+    for(unsigned trial=0;trial<4;++trial) {
+        for(auto& node:tree.nodes) {
+            if(node.label=="b") node.length=trial==1?1.e-8:0.;
+            if(node.label=="c") {
+                node.length=0.;
+                if(trial==2) node.length.reset();
+            }
+            if(node.label=="d") node.length=trial==3?1.e-6:.1;
+        }
+        const double initial=scorer.evaluate(tree);
+        expect(std::isfinite(initial),"Nonfinite zero-edge fixture");
+        aioi::detail::ZeroLengthSpr screen(tree,patterns);
+        aioi::SprCandidates cursor(tree);
+        while(cursor.next()) {
+            const auto move=cursor.move();
+            const auto score=scorer.evaluate(cursor.tree());
+            if(screen.impossible(move)) {
+                expect(score==-std::numeric_limits<double>::infinity(),"False SPR zero");
+                ++conflicts;
+            } else if(screen.same_component(move)) {
+                close(initial,score);
+                ++neutral;
+            } else if(std::isfinite(score)) ++finite;
+        }
+    }
+    expect(conflicts && neutral && finite,"Missing zero-edge SPR coverage");
 }
 
 void check_midpoint_scores(bool protein) {
@@ -354,6 +398,7 @@ int main() {try {
     check_fixed_root_workspace();
     check_sparse_projections();
     check_large_filtered_panels();
+    check_zero_length_spr(false);check_zero_length_spr(true);
     check_midpoint_scores(false);check_midpoint_scores(true);
     check_medium_workers(false,127);
     check_medium_workers(false,247);
