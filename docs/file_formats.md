@@ -253,6 +253,15 @@ counter `spr_dominated_bounds` records the number skipped. Site projections
 can use up to 1 GiB of additional cache. See the
 [bound and validation](validation/spr-bounds-20261216.md).
 
+The larger DTL scorer also uses this bound for unrestricted SPR scans
+at η = 0 when at least one million evaluations remain. A pass that
+cannot form a shortlist keeps the incumbent's recheck range. A ranked
+pass also protects all three lists and the exploratory choices. With
+at least 8,192 tips, repeated large panels can reuse up to 8 GiB of
+site projections. The optimization requires the full-pattern sequence
+workspace and no explicit memory budget. See the
+[10,000-tip checks](validation/spr-large-bounds-20261219.md).
+
 During batched DTL scoring of large SPR neighborhoods, two sister tips
 mapped to the same species can share reconciliation scores as pruned
 subtrees or as targets. The optional timing counter `spr_sister_reuses`

@@ -240,6 +240,69 @@
           "--x-rate": "fixed:0"
         }
       }
+    },
+    "large-filter-5020000": {
+      "files": {},
+      "arguments": {
+        "large-b-dna": {
+          "--species-tree": "data/large-b-dna/species.nwk",
+          "--gene-tree": "data/large-b-dna/start.nwk",
+          "--alignment": "data/large-b-dna/alignment.fa",
+          "--mapping": "data/large-b-dna/mapping.tsv",
+          "--datatype": "dna",
+          "--model": "GTR+R4",
+          "--reconciliation": "DTLX",
+          "--parameter-mode": "ml",
+          "--threads": "8",
+          "--seed": "0",
+          "--root-search": "fixed",
+          "--root-support": "off",
+          "--traceback-mode": "off",
+          "--topology-moves": "spr",
+          "--spr-radius": "0",
+          "--spr-staging": "off",
+          "--spr-batching": "off",
+          "--nni-batching": "off",
+          "--sequence-seed": "off",
+          "--max-evaluations": "5020000",
+          "--max-rounds": "3",
+          "--max-wall-seconds": "4400",
+          "--profile-timing": "timing.json",
+          "--prefix": "aioi",
+          "--progress-log": "progress.jsonl",
+          "--progress-interval": "30",
+          "--x-rate": "fixed:0"
+        },
+        "large-b-aa": {
+          "--species-tree": "data/large-b-aa/species.nwk",
+          "--gene-tree": "data/large-b-aa/start.nwk",
+          "--alignment": "data/large-b-aa/alignment.fa",
+          "--mapping": "data/large-b-aa/mapping.tsv",
+          "--datatype": "aa",
+          "--model": "LG+R4",
+          "--reconciliation": "DTLX",
+          "--parameter-mode": "ml",
+          "--threads": "8",
+          "--seed": "0",
+          "--root-search": "fixed",
+          "--root-support": "off",
+          "--traceback-mode": "off",
+          "--topology-moves": "spr",
+          "--spr-radius": "0",
+          "--spr-staging": "off",
+          "--spr-batching": "off",
+          "--nni-batching": "off",
+          "--sequence-seed": "off",
+          "--max-evaluations": "5020000",
+          "--max-rounds": "3",
+          "--max-wall-seconds": "4400",
+          "--profile-timing": "timing.json",
+          "--prefix": "aioi",
+          "--progress-log": "progress.jsonl",
+          "--progress-interval": "30",
+          "--x-rate": "fixed:0"
+        }
+      }
     }
   }
 }

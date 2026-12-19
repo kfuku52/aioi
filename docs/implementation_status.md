@@ -1,3 +1,21 @@
+## December 19 — Large DTL sequence bounds
+
+Unrestricted batched SPR at η = 0 can now reject a placement by its
+remaining sequence bound after computing its DTL score. The full
+recheck range, separate ranks and exploratory positions remain protected.
+See the [conditions and measurements](validation/spr-large-bounds-20261219.md).
+
+On eight Shirokane ARM cores, six fixed 10,000-tip comparisons at
+1.62 million evaluations saved 6.8–20.9% wall time. Peak RSS reached
+14,740 MiB. Two shorter ML comparisons did not trigger the change.
+All eight had identical fitted values, ordered traces and trees (RF 0).
+These were evaluation-limited scans. Longer ML checks are pending.
+
+The integrated Release build with reference tests passed 113/113
+on Apple M2 Max and the fresh
+[five-method comparison](five_method_comparison.md) verified 560/560.
+The separate ARM build passed 79/79 native tests.
+
 ## December 19 — Defer SPR trees on sparse lossless passes
 
 An unranked scan with complete detection, zero transfer and zero loss

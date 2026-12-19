@@ -685,6 +685,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
     std::unique_ptr<Site<States>[]> cached_sites;
     std::vector<bool> sites_ready;
     bool try_cache_sites=false;
+    bool seen_large_panel=false;
     struct Scratch {
         std::vector<Site<States>> outside,changed_full,changed_half;
         std::vector<std::size_t> changed_slot;
@@ -831,7 +832,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         return product(active_full[node.children[0]*block+i],active_full[node.children[1]*block+i]);
     }
 
-    void prepare_inside(std::size_t begin,std::size_t first,std::size_t last) {
+    void prepare_inside(std::size_t begin,std::size_t first,std::size_t last,bool full_only) {
 #if AIOI_ARM_PROTEIN_SPR
         const bool observed_tips=arm_projection!=ArmProteinSpr::off;
 #elif AIOI_GNU_X86_ORDERED_PROTEIN_SPR
@@ -853,18 +854,18 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                         auto& half_row=active_half[id*block+i];
                         if(state<States && std::has_single_bit(mask)) {
                             full_row=project_observed_protein_tip(full_edge,state);
-                            half_row=project_observed_protein_tip(half_edge,state);
+                            if(!full_only) half_row=project_observed_protein_tip(half_edge,state);
 #if AIOI_ARM_PROTEIN_SPR
                             if(arm_projection==ArmProteinSpr::audit) {
                                 const auto row=tip_likelihood<States>(mask);
                                 audit_arm_projection(full_row,graft_project(full_edge,row,identity));
-                                audit_arm_projection(half_row,graft_project(half_edge,row,identity));
+                                if(!full_only) audit_arm_projection(half_row,graft_project(half_edge,row,identity));
                             }
 #endif
                         } else {
                             const auto row=tip_likelihood<States>(mask);
                             full_row=graft_project(full_edge,row,identity);
-                            half_row=graft_project(half_edge,row,identity);
+                            if(!full_only) half_row=graft_project(half_edge,row,identity);
                         }
                     }
                     continue;
@@ -875,7 +876,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                 const auto row=source_inside(id,begin,i);
                 if(!large_local && !large_broad_protein && !cached_sites) inside[id*block+i]=row;
                 active_full[id*block+i]=graft_project(full_matrix(id),row,identity);
-                if(half_needed.empty()||half_needed[id])
+                if(!full_only && (half_needed.empty()||half_needed[id]))
                     active_half[id*block+i]=graft_project(half_matrix(id),row,identity);
             }
         }
@@ -1260,6 +1261,16 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         // site rows. Keep the existing block workspace on those passes.
         // A filtered panel needs two site passes. Retain ordinary projections
         // for later cuts on the same tree, but only for complete slabs.
+        // Only repeated large filtered panels can amortize this larger
+        // projection cache. One-panel probes retain the normal workspace.
+        if(!cached_sites && parallel_broad && !radius && selected.size()>=120000 &&
+           patterns.taxa.size()>=8192 && !MemoryBudget::current()) {
+            if(seen_large_panel && !floors.empty()) {
+                try_cache_sites=false;
+                allocate_site_cache(8ull*1024*1024*1024);
+            }
+            seen_large_panel=true;
+        }
         if(!cached_sites && !floors.empty() && selected.size()>=4096 &&
            patterns.taxa.size()<1000 && !MemoryBudget::current() && !radius)
             allocate_site_cache(1024ull*1024*1024);
@@ -1356,6 +1367,9 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                 const auto slab=begin/block;
                 const bool cached=slab<sites_ready.size();
                 const bool ready=cached && sites_ready[slab];
+                // The upper bound uses only residual-tree and stem rows.
+                // Cached slabs must still hold both projections for later scoring.
+                const bool omit_half=!cached && !floors.empty() && cuts.front().measuring && parallel_broad;
                 if(cached_sites) {
                     active_full=cached?cached_sites.get()+2*slab*full.size():full.data();
                     active_half=cached?active_full+full.size():half.data();
@@ -1368,7 +1382,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                     auto prepare=[&](std::size_t worker) {
                         const auto first=worker*width/prep_workers;
                         const auto last=(worker+1)*width/prep_workers;
-                        prepare_inside(begin,first,last);
+                        prepare_inside(begin,first,last,omit_half);
                         if(radius) prepare_original_outside(first,last);
                     };
                     if(wide_team) wide_team->dispatch(prep_workers,prepare);
@@ -1379,7 +1393,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                         prepare(0);
                     }
                 } else if(!ready) {
-                    prepare_inside(begin,0,width);
+                    prepare_inside(begin,0,width,omit_half);
                     if(radius) prepare_original_outside(0,width);
                 }
                 if(ready) for(auto& worker:workers) set_outside_root(worker.outside.data(),outside_offset[tree.root],0,width);

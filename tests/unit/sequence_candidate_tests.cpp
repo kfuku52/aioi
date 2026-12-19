@@ -85,6 +85,43 @@ void scan(Producer& producer,aioi::SequenceLikelihood& full,aioi::SequenceLikeli
         ++i;
     }
 }
+void check_large_filtered_panels() {
+    // Two slabs, including a short last one. Repeated panels exercise
+    // uncached bound rows and the full/half projections kept for later cuts.
+    constexpr unsigned leaves=8192;
+    auto tree=aioi::parse_newick(balanced(0,leaves)+";",false);
+    const auto data=alignment(leaves,false);
+    const auto patterns=aioi::compress_patterns(data);
+    const auto model=aioi::parse_model("GTR+R4",aioi::Datatype::dna);
+    const auto sub=aioi::make_substitution(model,aioi::Datatype::dna);
+    aioi::SprCandidates cursor(tree);
+    std::vector<aioi::SprMove> panel(120000);
+    std::vector<double> floors(panel.size());
+    aioi::detail::SprSequenceLikelihood batch(tree,patterns,sub,0,2);
+    for(unsigned pass=0;pass<3;++pass) {
+        for(auto& move:panel) {
+            expect(cursor.next(),"Missing large SPR placement");
+            move=cursor.move();
+        }
+        aioi::detail::SprSequenceLikelihood reference(tree,patterns,sub,0,2);
+        const auto all=reference.score_selected(panel);
+        expect(all && all->size()==panel.size(),"Missing large SPR panel");
+        for(std::size_t i=0;i<panel.size();++i)
+            floors[i]=i%13==0?-INFINITY:i%11==0?(*all)[i]:0.;
+        const auto kept=batch.filter(panel,floors);
+        expect(kept && kept->size()==panel.size(),"Incomplete filtered SPR panel");
+        std::size_t removed=0;
+        for(std::size_t i=0;i<panel.size();++i) {
+            if((*kept)[i]) exact(*(*kept)[i],(*all)[i]);
+            else {
+                expect((*all)[i]<floors[i],"Unsafe large SPR bound");
+                ++removed;
+            }
+        }
+        expect(removed>0,"No large SPR bound exercised");
+    }
+}
+
 void check_midpoint_scores(bool protein) {
     const auto type=protein?aioi::Datatype::aa:aioi::Datatype::dna;
     const auto model=aioi::parse_model(protein?"LG+R4":"GTR+R4",type);
@@ -291,6 +328,7 @@ void check_large_local_spr(bool protein,unsigned workers) {
 }
 int main() {try {
     check_fixed_root_workspace();
+    check_large_filtered_panels();
     check_midpoint_scores(false);check_midpoint_scores(true);
     check_medium_workers(false,127);
     check_medium_workers(false,247);
