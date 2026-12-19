@@ -1,3 +1,17 @@
+## December 19 — Mapped SPR cuts at zero η
+
+At zero η the DTL scorer can reuse placements under child reversals
+and remap targets within the remaining clade. On Shirokane, the
+[six fixed-parameter pairs](validation/zero-eta-mapped-cuts-20261219.md)
+ran 1.03–1.17× faster. One of two initial ML prefixes took 6.3%
+longer. All four 5.02M-evaluation ML repeats were 1.04–1.09× faster.
+The twelve pairs agreed in likelihoods, models, traces and trees
+(RF 0). All were partial searches.
+
+Both Shirokane builds passed 79/79 native tests. Apple Release passed
+113/113 tests including references and all
+[560 fresh five-method runs](five_method_comparison.md).
+
 ## December 19 — Sequence rechecks on zero-length SPR components
 
 Ambiguity masks and unchanged zero-length components let eligible

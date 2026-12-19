@@ -1,4 +1,5 @@
 #include "aioi/detail/spr_dtl_neighborhood.hpp"
+#include "aioi/detail/spr_equivalence.hpp"
 #include "aioi/detail/cpu_budget.hpp"
 #include <exception>
 #include <new>
@@ -1798,6 +1799,7 @@ struct detail::SprDtlNeighborhood::Workspace {
     };
     std::vector<NodeId> representative;
     std::vector<Saved> saved;
+    CutEquivalence equivalent;
 
     void prepare_twins() {
         for (auto id : order) {
@@ -1810,7 +1812,10 @@ struct detail::SprDtlNeighborhood::Workspace {
             if (representative.empty()) {
                 representative.resize(tree.nodes.size());
                 std::iota(representative.begin(), representative.end(), NodeId{});
-                saved.assign(tree.nodes.size(), {tree.root, 0.});
+                // Leaf identifiers are interned indices into rows, all below
+                // the node count. Reserve that count for the internal marker.
+                equivalent.prepare(tree, order, ids, tree.nodes.size());
+                saved.assign(tree.nodes.size() * CutEquivalence::limit, {tree.root, 0.});
             }
             representative[right] = left;
         }
@@ -1821,27 +1826,33 @@ struct detail::SprDtlNeighborhood::Workspace {
             return score_distinct(moves);
         if (CpuBudget::expired())
             return {};
-        // Keep one previous cut per target across refill boundaries. Old
-        // entries are valid only within this immutable tree and DTL model.
+        // A slot is shared by cuts whose postorder positions differ
+        // by a multiple of the window size. Compare the cut ID as well
+        // so collisions can evict a value but cannot create a hit.
         const auto none = moves.size();
-        std::vector<std::pair<NodeId, std::size_t>> seen(tree.nodes.size(), {tree.root, none});
+        const auto route = [&](SprMove m) {
+            const auto id = equivalent.representative(m.pruned);
+            const auto target = representative[equivalent.target(m.pruned, m.target)];
+            return std::pair{id, equivalent.slot(id) * tree.nodes.size() + target};
+        };
+        std::unordered_map<std::size_t, std::pair<NodeId, std::size_t>> seen;
+        seen.reserve(moves.size());
         std::vector<std::size_t> indices(moves.size(), none);
         std::vector<SprMove> unique;
         unique.reserve(moves.size());
         std::vector<double> scores(moves.size());
         for (std::size_t i = 0; i < moves.size(); ++i) {
-            const auto cut = representative[moves[i].pruned], target = representative[moves[i].target];
+            const auto [cut, target] = route(moves[i]);
             if (saved[target].cut == cut) {
                 scores[i] = saved[target].value;
                 continue;
             }
-            auto &[prior, index] = seen[target];
-            if (prior != cut) {
-                prior = cut;
-                index = unique.size();
+            auto [it, inserted] = seen.try_emplace(target, cut, unique.size());
+            if (inserted || it->second.first != cut) {
+                it->second = {cut, unique.size()};
                 unique.push_back(moves[i]);
             }
-            indices[i] = index;
+            indices[i] = it->second.second;
         }
         auto result = score_distinct(unique);
         if (result.values.size() != unique.size() || CpuBudget::expired())
@@ -1851,8 +1862,10 @@ struct detail::SprDtlNeighborhood::Workspace {
                 scores[i] = result.values[indices[i]];
         // Cache publication follows a successful block so an allocation
         // failure or cancelled traversal can retry its original input.
-        for (std::size_t i = 0; i < unique.size(); ++i)
-            saved[representative[unique[i].target]] = {representative[unique[i].pruned], result.values[i]};
+        for (std::size_t i = 0; i < unique.size(); ++i) {
+            const auto [cut, target] = route(unique[i]);
+            saved[target] = {cut, result.values[i]};
+        }
         timing_count(TimingCounter::spr_sister_reuses, moves.size() - unique.size());
         return {std::move(scores), ascertainment, result.workers};
     }

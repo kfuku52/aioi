@@ -147,6 +147,54 @@ void repeated_species_tips() {
     check_block({{a,e},{b,f},{c,d}});
 }
 
+void mapped_cuts() {
+    using namespace aioi;
+    const auto species = parse_newick("((A,B),(C,D));", true);
+    const auto genes = parse_newick("((((a,b),(c,d)),((e,f),(g,h))),(i,j));", false);
+    QualityResult quality;
+    for (const auto& name : species.leaf_labels()) quality.species[name].detection = .89;
+    const std::map<std::string, std::string> mapping{
+        {"a","A"}, {"b","B"}, {"c","A"}, {"d","B"}, {"e","B"},
+        {"f","A"}, {"g","B"}, {"h","A"}, {"i","C"}, {"j","C"}};
+    const DtlParameters rates{.14, .13, .16};
+    UndatedDtl model(species, quality, mapping, rates);
+    UndatedDtl dense(species, quality, mapping, rates, "uniform", true, false, false);
+    const auto table = detail::SprDtlNeighborhood::make(genes, model, 4);
+    check(bool(table), "No mapped-cut test workspace");
+    std::map<std::string, NodeId> ids;
+    for (const auto id : postorder(genes))
+        if (genes.nodes[id].leaf()) ids.emplace(genes.nodes[id].label, id);
+
+    // The two halves coincide only after permuting children. Both
+    // the removed tip and the target tip have different identifiers.
+    TimingSession timing(true);
+    const std::array<SprMove, 1> first{{{ids.at("a"), ids.at("e")}}};
+    const std::array<SprMove, 1> mirror{{{ids.at("f"), ids.at("b")}}};
+    const auto a = table->score(first);
+    const auto b = table->score(mirror);
+    check(a.values.size() == 1 && a.values == b.values &&
+              timing.counters()[static_cast<std::size_t>(TimingCounter::spr_sister_reuses)] == 1,
+          "Mapped cut with a mirrored target was not reused");
+
+    std::vector<SprMove> moves;
+    std::vector<double> reference;
+    for (SprCandidates cursor(genes); cursor.next();) {
+        moves.push_back(cursor.move());
+        reference.push_back(dense.evaluate(cursor.view()).log_likelihood);
+    }
+    for (auto width : {11u, 29u}) {
+        for (std::size_t i = 0; i < moves.size(); i += width) {
+            const auto block = std::span<const SprMove>(moves).subspan(i, std::min<std::size_t>(width, moves.size() - i));
+            const auto scored = table->score(block);
+            check(scored.values.size() == block.size(), "Incomplete mapped-cut block");
+            for (std::size_t j = 0; j < block.size(); ++j)
+                check(close(scored.values[j], reference[i + j]), "Incorrect mapped target after refill");
+        }
+        std::reverse(moves.begin(), moves.end());
+        std::reverse(reference.begin(), reference.end());
+    }
+}
+
 void one_cut_uses_multiple_workers() {
     using namespace aioi;
     const auto species = parse_newick(tree_text(0, 8) + ";", true);
@@ -254,6 +302,7 @@ int main() try {
           "Zero transfer entered the transpose scorer");
     stream_boundaries();
     repeated_species_tips();
+    mapped_cuts();
     one_cut_uses_multiple_workers();
     check(checked > 1000, "Insufficient SPR placements checked");
     std::cout << checked << " signed SPR inspections\n";

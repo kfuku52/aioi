@@ -320,8 +320,11 @@ workspace and no explicit memory budget. See the
 
 During batched DTL scoring of large SPR neighborhoods, two sister tips
 mapped to the same species can share reconciliation scores as pruned
-subtrees or as targets. The optional timing counter `spr_sister_reuses`
-counts placements served by this reuse. Each move keeps its own sequence
+subtrees or as targets. At zero η this reuse can extend to
+[mapped cuts](validation/zero-eta-mapped-cuts-20261219.md) with matching
+removed and residual clades, including child reversals. The optional
+timing counter `spr_sister_reuses` counts placements served by this
+reuse. Each move keeps its own sequence
 score, evaluation charge and rank. An explicit memory budget disables
 this extra cache. See the [paired checks](validation/spr-sister-reuse-20261219.md).
 
