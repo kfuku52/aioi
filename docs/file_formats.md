@@ -362,7 +362,10 @@ With 8,192 or more tips, a parallel unrestricted scan can process
 Sampled tip frequencies guide block order only. The scorer keeps
 the original summation order for surviving edges. This requires at
 least four blocks, a finite cutoff, no explicit memory budget and
-at most 128 MiB for the block score table.
+a dense size estimate of at most 384 MiB for block scores. Only
+[active targets](validation/sparse-ranked-sums-20261220.md)
+need score columns. Ancestors needed solely to reach those targets
+still propagate the outside messages.
 
 During batched DTL scoring of large SPR neighborhoods, two sister tips
 mapped to the same species can share reconciliation scores as pruned

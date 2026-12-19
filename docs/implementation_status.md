@@ -1,3 +1,18 @@
+## December 20 — Skip discarded SPR midpoints and compact block sums
+
+An edge needed only to reach a viable descendant now propagates
+the outside message without a midpoint score. Reordered panels
+allocate columns for active targets only. In the
+[eight paired one-round runs](validation/sparse-ranked-sums-20261220.md)
+on 10,000 tips, CPU time fell in 8/8 and wall time in 6/8.
+The second change reduced peak RSS by 109–179 MiB.
+One protein run took 4.4% longer than its control. The fits, trees
+with lengths, scores, traces and evaluation counts were unchanged.
+
+Apple Release passed 113/113 tests including a sparse survivor
+panel. The [five-method comparison](five_method_comparison.md)
+matched 560 scientific records and 336 fitted states and traces.
+
 ## December 20 — Use ordered ARM outside messages on large FreeRate trees
 
 Eligible eight-worker Linux ARM branch sweeps can propagate fixed

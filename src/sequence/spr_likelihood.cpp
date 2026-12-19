@@ -672,6 +672,8 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         std::vector<Step> neighborhood;
         bool sibling_identity;
         std::vector<double> upper{},minimum{},discrimination{},ordered{};
+        std::vector<std::uint32_t> column{};
+        std::size_t stride=0;
         bool measuring=false;
         std::vector<Penalty> penalties{};
         std::vector<std::uint32_t> remaining_penalty{};
@@ -1266,6 +1268,29 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         auto score_edge=[&](NodeId w,NodeId other,std::size_t parent_row,std::size_t node_row,double& score) {
             const bool internal=!tree.nodes[w].leaf();
             const auto* sister_rows=toward_parent(other);
+            // Ancestors kept only to reach a descendant need the
+            // full outside projection, never a midpoint likelihood.
+            if(!cut.minimum.empty() && cut.minimum[w]==INFINITY) {
+                const auto& matrix=w==sibling?cut.sibling_edge.full:full_matrix(w);
+                const bool identity=w==sibling?cut.sibling_identity:original_identity(w);
+                std::size_t i=0;
+#if AIOI_ARM_PROTEIN_SPR
+                if constexpr(States==20) if(!identity && arm_projection!=ArmProteinSpr::off) {
+                    for(;i+1<width;i+=2) {
+                        const auto a=product(outside[parent_row+i],sister_rows[i]);
+                        const auto b=product(outside[parent_row+i+1],sister_rows[i+1]);
+                        project_protein_arm_site_pair(matrix,a,b,outside[node_row+i],outside[node_row+i+1]);
+                        if(arm_projection==ArmProteinSpr::audit) {
+                            audit_arm_projection(outside[node_row+i],graft_project(matrix,a,identity));
+                            audit_arm_projection(outside[node_row+i+1],graft_project(matrix,b,identity));
+                        }
+                    }
+                }
+#endif
+                for(;i<width;++i)
+                    outside[node_row+i]=graft_project(matrix,product(outside[parent_row+i],sister_rows[i]),identity);
+                return;
+            }
             const auto* midpoint_rows=toward_midpoint(w);
             // Sparse cuts name very few targets. Retain only the full
             // rows and project a requested original edge on demand.
@@ -1393,9 +1418,9 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                 const auto& step=cut.neighborhood[i];
                 if(!needed.empty() && !needed[step.node]) continue;
                 auto& total=cut.scores[radius?i:step.node];
-                if(cut.ordered.empty()) score_edge(step.node,step.other,step.parent_row,step.node_row,total);
+                if(cut.ordered.empty() || cut.minimum[step.node]==INFINITY) score_edge(step.node,step.other,step.parent_row,step.node_row,total);
                 else {
-                    auto& part=cut.ordered[(begin/block)*cut.scores.size()+step.node];
+                    auto& part=cut.ordered[(begin/block)*cut.stride+cut.column[step.node]];
                     score_edge(step.node,step.other,step.parent_row,step.node_row,part);
                     total+=part;
                 }
@@ -1708,7 +1733,16 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             if(!score_pass()) return false;
             if(hints) target_ready=true;
             if(reorder) {
-                for(auto& cut:cuts) cut.ordered.assign(tree.nodes.size()*order_blocks.size(),0.);
+                for(auto& cut:cuts) {
+                    // A rejected target cannot re-enter. Store block
+                    // sums only for targets active after the first pass.
+                    // The dense storage limit above also bounds the node
+                    // count well below the 32-bit column limit.
+                    cut.column.resize(tree.nodes.size());
+                    for(std::size_t i=0;i<tree.nodes.size();++i)
+                        if(cut.minimum[i]!=INFINITY) cut.column[i]=static_cast<std::uint32_t>(cut.stride++);
+                    cut.ordered.assign(cut.stride*order_blocks.size(),0.);
+                }
                 std::vector<double> key(order_blocks.size(),0.);
                 for(const auto& cut:cuts) for(auto j:order_blocks)
                     key[j]+=cut.discrimination[j]/static_cast<double>(std::min(block,patterns.masks.size()-j*block));
@@ -1727,7 +1761,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                 const auto id=step.node;
                 if(cut.minimum[id]==INFINITY) continue;
                 double total=0.;
-                for(auto i=id;i<cut.ordered.size();i+=tree.nodes.size()) total+=cut.ordered[i];
+                for(std::size_t i=cut.column[id];i<cut.ordered.size();i+=cut.stride) total+=cut.ordered[i];
                 cut.scores[id]=total;
             }
         }

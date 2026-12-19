@@ -192,6 +192,19 @@ void check_mixed_target_bounds() {
         }
         expect(removed>0,"No mixed-rate placements removed");
     }
+    // Empty the first cut and leave sparse descendants in the others.
+    // Their paths must survive even when the ancestors fail the bound.
+    for(std::size_t i=0;i<panel.size();++i)
+        floors[i]=panel[i].pruned!=panel.front().pruned && i%521==0?-INFINITY:0.;
+    const auto sparse=batch.filter(panel,floors);
+    expect(sparse && sparse->size()==panel.size(),"Incomplete sparse column panel");
+    std::size_t protected_count=0;
+    for(std::size_t i=0;i<panel.size();++i) {
+        if((*sparse)[i]) exact(*(*sparse)[i],(*all)[i]);
+        else expect((*all)[i]<floors[i],"Missing protected sparse placement");
+        protected_count+=floors[i]==-INFINITY;
+    }
+    expect(protected_count>0,"Missing sparse descendants");
 }
 
 void check_zero_length_spr(bool protein) {
