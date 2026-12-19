@@ -1,3 +1,20 @@
+## December 20 — Reuse the measured cost of a shared NNI table
+
+Positive-η NNI passes can omit a serial timing pilot when a previous
+full table finished with enough time left to repeat the work twice.
+Single-move fixed NNIs narrow direct rechecks around the best score.
+In the [10,000-tip comparisons](validation/fixed-nni-checks-20261220.md)
+the pilot change reduced wall time by 9–13% on all four simulations.
+Narrower rechecks alone also helped in the two verified DNA pairs.
+The two protein comparisons of that step were still in progress.
+These were fixed NNI searches. All six verified pairs matched trees
+including lengths, scores, model, ordered trace and evaluation count.
+
+Apple Release passed 113/113 tests including references and an
+exhaustive NNI check on 4,096 tips. The
+[560 fresh five-method runs](five_method_comparison.md) agreed
+with prior records, including all 336 aioi fitted states and traces.
+
 ## December 20 — Order SPR blocks by expected separation
 
 A parallel unrestricted scan can visit more informative site blocks

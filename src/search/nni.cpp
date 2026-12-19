@@ -1114,6 +1114,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
     };
     bool unrestricted_round=false,scanned_unrestricted=false;
     unsigned small_full_rounds=0;
+    std::optional<double> positive_table_seconds;
     // A large unrestricted neighborhood can cost hundreds of local rounds.
     // Let improving local rounds finish before expanding on small gains.
     const bool large_adaptive_spr=adaptive && seq.compressed_patterns().taxa.size()>=4096;
@@ -1317,7 +1318,12 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             if(!evaluate(candidate.tree(),score,nullptr,&candidate,sequence_score,reconciled)) return false;
             // Recheck contenders using the usual summation order. Scoring a
             // proposal twice still consumes one joint comparison.
-            if((sequence_score||reconciled)&&score.objective>=original_score-1e-6) {
+            // A fixed NNI pass keeps only its best objective. Recheck
+            // any possible winner and near tie. Keep the original
+            // threshold for SPR and for passes with ranked refinement.
+            const bool contender=can_refit || placement || !std::isfinite(best.score.objective) ||
+                score.objective>=best.score.objective-1e-5;
+            if((sequence_score||reconciled)&&score.objective>=original_score-1e-6 && contender) {
                 std::optional<double> recheck_score;
                 if(sequence_score) {
                     if(cold_stream)
@@ -1401,6 +1407,8 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                         if(current.nodes.size()<budget/row_bytes) {
                             const auto extra=current.nodes.size()*row_bytes;
                             TimingScope timing(TimingPhase::dtl_nni_scoring);
+                            const double table_started=detail::monotonic_seconds();
+                            positive_table_seconds.reset();
                             try {
                                 auto table=detail::DtlGraftLikelihood::make(
                                     *positive_dtl,current,positive_workers,0,budget-extra,model.eta);
@@ -1408,7 +1416,11 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                             } catch(const Error& error) {
                                 if(error.code()!=ExitCode::numerical) throw;
                             }
-                            if(!dtl_scores.values.empty() || detail::CpuBudget::expired()) return;
+                            if(!dtl_scores.values.empty()) {
+                                positive_table_seconds=detail::monotonic_seconds()-table_started;
+                                return;
+                            }
+                            if(detail::CpuBudget::expired()) return;
                         }
                     }
                     positive_nni=std::make_unique<PositiveNniScores>(current,candidates,*positive_dtl,
@@ -1423,7 +1435,13 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             // reaches it. Under a deadline, measure the current serial
             // prefix and leave room for lane warmup and uneven work.
             constexpr std::size_t pilot_placements=32;
-            const bool positive_pilot=positive_dtl && detail::CpuBudget::wall_remaining().has_value();
+            // A completed shared pass measures the whole neighborhood
+            // directly. Reserve twice that wall time before skipping the
+            // next serial pilot. Keep the pilot for the first pass and
+            // whenever a deadline is close or no table was available.
+            const auto time_left=detail::CpuBudget::wall_remaining();
+            const bool positive_pilot=positive_dtl && time_left &&
+                (!positive_table_seconds || *time_left<2.*positive_table_seconds.value());
             const double pilot_started=positive_pilot?detail::monotonic_seconds():0.;
             if(positive_dtl && !positive_pilot) start_positive_scores(0);
             if(cached && taxa>=4096 && model.eta==0 && !options.mad_rooting && options.spr_scoring_workers>=4 &&

@@ -240,6 +240,10 @@ scores](validation/parallel-x1-nni-20261219.md) across up to eight
 workers. This path requires at least eight threads, the default inside
 cache and no explicit memory or CPU-time limit. It affects scoring
 even when `--nni-batching off` restricts acceptance to one NNI.
+With a wall limit, aioi can use the measured time of a completed table
+to skip the next 32-move timing pilot. A fixed single-move NNI scan
+can restrict direct rechecks to moves that could still win, including
+[near ties](validation/fixed-nni-checks-20261220.md).
 An exchange between [matching mapped clades](validation/mapped-x1-exchanges-20261219.md)
 preserves the reconciliation likelihood. Corresponding targets in
 unchanged sister clades can also share an SPR reconciliation score. Each candidate

@@ -102,6 +102,45 @@ void bulk_cursors() {
     aioi::SprCandidates bounded(tree,4);
     expect(!bounded.skip_deferred(999) && bounded.next(),"Bounded SPR cursor skipped a placement");
 }
+void fixed_nni_contenders() {
+    // Many local improvements compete with a stronger exchange.
+    // Compare selection and accounting with a direct score for every move.
+    constexpr unsigned tips=4096;
+    auto tree=aioi::parse_newick(balanced(0,tips)+";",false);
+    std::string fasta;
+    for(auto& node:tree.nodes) if(node.parent) node.length=.1;
+    for(unsigned i=0;i<tips;++i) {
+        fasta+=">g"+std::to_string(i)+"\n";
+        for(unsigned j=0;j<4;++j)
+            fasta+=i%4==0 && j<1+(i/4)%4?'C':'A';
+        fasta+='\n';
+    }
+    const auto data=aioi::parse_fasta(fasta,"dna");
+    const auto model=aioi::parse_model("GTR+R4",aioi::Datatype::dna);
+    const auto sub=aioi::make_substitution(model,aioi::Datatype::dna);
+    aioi::SequenceLikelihood direct(data,sub),cached(data,sub);
+    aioi::NniCandidates cursor(tree);
+    auto expected=tree;
+    const auto initial=direct.evaluate(tree);
+    double best=initial;
+    std::size_t count=0,losers=0;
+    while(cursor.next()) {
+        ++count;
+        const auto score=direct.evaluate(cursor.view());
+        if(score>initial+1.e-8 && score<best-1.e-5) ++losers;
+        if(score>best+1.e-8) {best=score;expected=cursor.tree();}
+    }
+    expect(losers>0,"Expected improving NNI moves below an earlier winner");
+    aioi::SearchModel fixed{cached,nullptr,0,{},{}};
+    aioi::SearchOptions options;
+    options.optimize_branches=false;
+    options.max_rounds=1;
+    options.max_evaluations=count+1;
+    const auto result=aioi::search_joint(tree,fixed,options);
+    expect(result.topology_candidates==count && result.evaluations==count+1,"Changed fixed NNI budget");
+    expect(result.accepted_moves==1 && result.score.sequence==best,"Changed fixed NNI winner");
+    identical(expected,result.tree);
+}
 void sparse_lossless_scan() {
     // The first 128 species have one copy each. The other 128 have 31
     // copies each, so most placements of the early cuts are impossible.
@@ -153,6 +192,7 @@ void sparse_lossless_scan() {
 }
 int main() {try {
     bulk_cursors();
+    fixed_nni_contenders();
     sparse_lossless_scan();
     std::mt19937 random(2026122202);auto tree=aioi::parse_newick("(((a,b),c),(d,(e,f)));",false);
     for(unsigned iteration=0;iteration<300;++iteration) {
