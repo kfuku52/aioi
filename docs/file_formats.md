@@ -175,6 +175,13 @@ and no explicit memory budget. The optional timing counters
 the test ran and how often it proved a zero likelihood. Eligible
 unrestricted FreeRate scans can also share sequence partials at
 positive η in this case. See the [fixed-model measurements](validation/lossless-x1-spr-20261219.md).
+An unrestricted scan that ranks moves for branch refinement also
+keeps candidates that are strong under the sequence model alone.
+Once all three lists have finite cutoffs, a placement with zero
+reconciliation probability can be [eliminated by its sequence
+bound](validation/sequence-only-spr-ranks-20261220.md) outside the
+exploratory positions. The timing counter `spr_dominated_bounds`
+includes these placements.
 When a pass cannot supply a refinement shortlist, the joint score
 alone can eliminate a placement with zero reconciliation likelihood.
 The counter `spr_zero_skipped_sequence` counts the sequence evaluations

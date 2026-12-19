@@ -1572,13 +1572,13 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             }
             return evaluate_placement(candidate,score,likelihood?&*likelihood:nullptr,reconciliation?&*reconciliation:nullptr,&move);
         };
-        const auto* large_dtl=large_broad_spr && model.eta>0 && !options.mad_rooting && !model.local_msc ?
+        const auto* large_dtl=large_broad_spr && !options.mad_rooting && !model.local_msc ?
             dynamic_cast<const UndatedDtl*>(model.reconciliation) : nullptr;
-        const bool lossless_x1=large_dtl && large_dtl->can_screen_lossless_spr(current,model.eta);
+        const bool lossless_broad=large_dtl && large_dtl->can_screen_lossless_spr(current,model.eta);
         auto can_batch_spr=[&](std::size_t radius,std::optional<std::size_t> unrestricted_size) {
             const bool large_local=radius==4 && !options.spr_staging && nni_scoring_eligible && taxa>=4096 &&
                 options.spr_scoring_workers>=4 && detail::SprSequenceLikelihood::supports_large_local(substitution.states);
-            const bool broad=unrestricted_size && (broad_spr_scoring || (large_broad_spr && (model.eta==0 || lossless_x1)));
+            const bool broad=unrestricted_size && (broad_spr_scoring || (large_broad_spr && (model.eta==0 || lossless_broad)));
             return (broad || (radius>0 && radius<=4 && local_spr_scoring) || large_local) &&
                    options.max_evaluations-result.evaluations>=current.nodes.size();
         };
@@ -1616,7 +1616,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             const bool track_work=ProgressWork::enabled();
             // Large fixed-model runs also need the count to admit batch scoring.
             const bool fixed_broad_batch=!can_refit && !radius && large_broad_spr &&
-                (model.eta==0 || lossless_x1 || (taxa>=8192 && options.spr_scoring_workers>=8)) &&
+                (model.eta==0 || lossless_broad || (taxa>=8192 && options.spr_scoring_workers>=8)) &&
                 options.max_evaluations-result.evaluations>=current.nodes.size();
             const auto size=(can_refit||track_work||fixed_broad_batch)?candidates.unrestricted_size():std::nullopt;
             const bool keep_ranked=can_refit&&(!size||*size<=options.max_evaluations-result.evaluations);
@@ -1652,7 +1652,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             // A large positive-X1 cut needs a factored species solver.
             // Amortize the inside and outside sweeps over two full cuts.
             // Leave short scans and explicit memory plans on the scalar path.
-            if(!x1_grafts && !filter && !learn && !radius && !lossless_x1 && large_broad_spr &&
+            if(!x1_grafts && !filter && !learn && !radius && !lossless_broad && large_broad_spr &&
                taxa>=8192 && model.eta>0 && !options.mad_rooting && !model.local_msc &&
                available>=8 && !detail::CpuBudget::cpu_limited() && !MemoryBudget::current() &&
                options.inside_cache.bytes==InsideCacheLimits{}.bytes &&
@@ -1814,7 +1814,13 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 !model.profile_root_eta && !model.local_msc && !options.mad_rooting && !MemoryBudget::current() &&
                 (compact_ranked || !keep_ranked) && std::isfinite(original_score) &&
                 options.max_evaluations-result.evaluations>=(screen_x1?640'000:1'000'000);
-            if((compact_ranked && can_screen) || screen_large) ahead.emplace(candidates);
+            // Impossible joins can still be nominated on sequence
+            // alone. Preserve that list and every exploratory position.
+            const bool check_sequence=compact_ranked && lossless_broad && batch && !parallel &&
+                !large && !grafts && options.candidate_refinements && !MemoryBudget::current() &&
+                std::isfinite(original_score);
+            if(check_sequence) support=large_dtl->lossless_spr_ancestors(current);
+            if((compact_ranked && can_screen) || screen_large || check_sequence) ahead.emplace(candidates);
             std::vector<SprMove> panel;
             std::vector<std::optional<ReconciliationScore>> fixed_scores;
             std::vector<std::optional<double>> screened;
@@ -1827,10 +1833,24 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                     if (spr_prefixes[k].size()<shortlist_limits[k]) ready=false;
                 const auto prior=eta_regularization(model.eta,model.eta_penalty,model.eta_precision,model.eta_center);
                 const auto remaining=std::min(*size-ordinal,options.max_evaluations-result.evaluations);
-                const auto limit=std::min(screen_large?std::size_t{160000}:std::size_t{32768},remaining);
+                const auto limit=std::min((screen_large || check_sequence) ? std::size_t{160000} : std::size_t{32768},remaining);
+                const bool finite_ranks=check_sequence && ready &&
+                    std::isfinite(spr_prefixes[0].front().score.objective) &&
+                    std::isfinite(spr_prefixes[1].front().score.sequence) &&
+                    std::isfinite(spr_prefixes[2].front().score.reconciliation);
                 while(panel.size()<limit && ahead->next_deferred()) {
                     if(stop_cpu()) return false;
                     const auto m=ahead->move();
+                    if(check_sequence) {
+                        const auto index=ordinal+panel.size()+streamed_spr_prefix;
+                        const bool bounded=finite_ranks &&
+                            std::ranges::find(exploratory_ordinals,index)==exploratory_ordinals.end() &&
+                            (disjoint(m) || large_dtl->zero_lossless_spr(ahead->view(),model.eta));
+                        floors.push_back(bounded ? spr_prefixes[1].front().score.sequence-1.e-5 :
+                            -std::numeric_limits<double>::infinity());
+                        panel.push_back(m);
+                        continue;
+                    }
                     const auto rec=screen_large && large ? large->next(m,remaining-panel.size()) :
                         grafts->score(m.pruned,m.target,remaining-panel.size());
                     // A missing large-tree score can also signal a small
@@ -1913,7 +1933,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                         progress_poll();
                         continue;
                     }
-                    const auto* recon=fixed_scores[i] && std::isfinite(fixed_scores[i]->log_likelihood)?
+                    const auto* recon=!check_sequence && fixed_scores[i] && std::isfinite(fixed_scores[i]->log_likelihood)?
                         &*fixed_scores[i]:nullptr;
                     if(!evaluate_placement(candidates.view(),score,&*screened[i],recon,&move)) return false;
                     if(!compact_ranked) ++ordinal;

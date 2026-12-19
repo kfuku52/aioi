@@ -119,10 +119,10 @@ void sparse_lossless_scan() {
     }
     const auto alignment=aioi::parse_fasta(fasta,"dna");
     const auto model=aioi::parse_model("GTR+R4",aioi::Datatype::dna);
-    const auto run=[&](unsigned workers,bool branches) {
+    const auto run=[&](unsigned workers,bool branches,double eta) {
         aioi::SequenceLikelihood seq(alignment,aioi::make_substitution(model,aioi::Datatype::dna));
         aioi::UndatedDtl dtl(species,quality,mapping,{.2,0.,0.},"crown");
-        aioi::SearchModel fixed{seq,&dtl,.1,{},{}};
+        aioi::SearchModel fixed{seq,&dtl,eta,{},{}};
         aioi::SearchOptions options;
         options.optimize_branches=branches;
         if(branches) options.branch_iterations=1;
@@ -138,8 +138,8 @@ void sparse_lossless_scan() {
     };
     // A fixed substitution model can also be used with a branch fit.
     // Both scans must stop at the same position in an incomplete cut.
-    for(bool branches:{false,true}) {
-        const auto ordinary=run(1,branches),sparse=run(8,branches);
+    for(bool branches:{false,true}) for(double eta:{0.,.1}) {
+        const auto ordinary=run(1,branches,eta),sparse=run(8,branches,eta);
         expect(ordinary.evaluations==(branches?220000u:18432u) && sparse.evaluations==ordinary.evaluations &&
                sparse.topology_candidates==ordinary.topology_candidates && sparse.stop_reason==ordinary.stop_reason,
                "Sparse SPR changed a partially evaluated cut");

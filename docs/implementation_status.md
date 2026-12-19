@@ -1,3 +1,18 @@
+## December 20 — Sequence cutoffs for ranked lossless SPR
+
+Unrestricted FreeRate passes can skip an impossible reconciliation
+after the sequence bound also excludes the move from the shortlist.
+The [10,000-tip checks](validation/sequence-only-spr-ranks-20261220.md)
+compared 6,400,012 positions with unfiltered all-site scoring. All
+retained records matched. On Shirokane the positive-η DNA first
+round took 1,684 s versus 7,313 s, with identical scores, tree,
+model and trace. This is one verified pair out of four at the
+initial check. The other pairs were still running.
+
+Apple Release passed 113/113 tests including references. The
+[560 fresh five-method runs](five_method_comparison.md) matched
+the reference records, including 336 exact aioi models and traces.
+
 ## December 19 — Repeated mapped subtrees in positive-η NNI and SPR
 
 Mapped sister subtrees can share reconciliation work during an exchange
