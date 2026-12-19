@@ -1661,6 +1661,8 @@ struct detail::SprDtlNeighborhood::Workspace {
         }
         if (keep_nni_shapes)
             shapes = std::move(initial_shapes);
+        else if (!MemoryBudget::current())
+            prepare_twins();
         correction = config.ascertainment ? -std::log(config.z) : 0.;
         ascertainment = correction;
         for (const auto count : copies)
@@ -1782,7 +1784,76 @@ struct detail::SprDtlNeighborhood::Workspace {
         return {std::move(scores), ascertainment};
     }
 
+    // A pair of leaves mapped to one species has identical inside rows.
+    // Pruning either leaves the same sibling at the same position. As
+    // targets, they have the same parent and the same opposite row. This
+    // symmetry is specific to reconciliation, not the sequence alignment.
+    struct Saved {
+        NodeId cut;
+        double value;
+    };
+    std::vector<NodeId> representative;
+    std::vector<Saved> saved;
+
+    void prepare_twins() {
+        for (auto id : order) {
+            const auto &children = tree.nodes[id].children;
+            if (children.empty())
+                continue;
+            const auto left = children[0], right = children[1];
+            if (!tree.nodes[left].leaf() || ids[left] != ids[right])
+                continue;
+            if (representative.empty()) {
+                representative.resize(tree.nodes.size());
+                std::iota(representative.begin(), representative.end(), NodeId{});
+                saved.assign(tree.nodes.size(), {tree.root, 0.});
+            }
+            representative[right] = left;
+        }
+    }
+
     SprDtlNeighborhood::Block score(std::span<const SprMove> moves) {
+        if (representative.empty() || moves.empty())
+            return score_distinct(moves);
+        if (CpuBudget::expired())
+            return {};
+        // Keep one previous cut per target across refill boundaries. Old
+        // entries are valid only within this immutable tree and DTL model.
+        const auto none = moves.size();
+        std::vector<std::pair<NodeId, std::size_t>> seen(tree.nodes.size(), {tree.root, none});
+        std::vector<std::size_t> indices(moves.size(), none);
+        std::vector<SprMove> unique;
+        unique.reserve(moves.size());
+        std::vector<double> scores(moves.size());
+        for (std::size_t i = 0; i < moves.size(); ++i) {
+            const auto cut = representative[moves[i].pruned], target = representative[moves[i].target];
+            if (saved[target].cut == cut) {
+                scores[i] = saved[target].value;
+                continue;
+            }
+            auto &[prior, index] = seen[target];
+            if (prior != cut) {
+                prior = cut;
+                index = unique.size();
+                unique.push_back(moves[i]);
+            }
+            indices[i] = index;
+        }
+        auto result = score_distinct(unique);
+        if (result.values.size() != unique.size() || CpuBudget::expired())
+            return {};
+        for (std::size_t i = 0; i < moves.size(); ++i)
+            if (indices[i] != none)
+                scores[i] = result.values[indices[i]];
+        // Cache publication follows a successful block so an allocation
+        // failure or cancelled traversal can retry its original input.
+        for (std::size_t i = 0; i < unique.size(); ++i)
+            saved[representative[unique[i].target]] = {representative[unique[i].pruned], result.values[i]};
+        timing_count(TimingCounter::spr_sister_reuses, moves.size() - unique.size());
+        return {std::move(scores), ascertainment, result.workers};
+    }
+
+    SprDtlNeighborhood::Block score_distinct(std::span<const SprMove> moves) {
         if (moves.empty())
             return {};
         // Mutable per-lane scratch is overwritten before every solve. A new block may retry the same cursor after

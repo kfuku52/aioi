@@ -1,5 +1,6 @@
 #include "aioi/detail/spr_dtl_neighborhood.hpp"
 #include "aioi/detail/cpu_budget.hpp"
+#include "aioi/timing.hpp"
 #include <algorithm>
 #include <atomic>
 #include <cstdlib>
@@ -98,6 +99,52 @@ void stream_boundaries() {
     }
     check(scores.workers_used() > 1 && scores.workers_used() <= 3, "Unexpected worker count");
     check(cursor.next() && !scores.next(cursor.move(), 12), "Short refill must return control to full scoring");
+}
+
+void repeated_species_tips() {
+    using namespace aioi;
+    const auto species = parse_newick("((A,B),(C,D));", true);
+    const auto genes = parse_newick("(((a:0,b:0.9),c),((d:0.3,e:0),f));", false);
+    QualityResult quality;
+    for (const auto &name : species.leaf_labels())
+        quality.species[name].detection = .83;
+    const std::map<std::string,std::string> mapping{
+        {"a","A"},{"b","A"},{"c","C"},{"d","D"},{"e","D"},{"f","B"}};
+    const DtlParameters rates{.19,.11,.23};
+    UndatedDtl model(species,quality,mapping,rates);
+    UndatedDtl dense(species,quality,mapping,rates,"uniform",true,false,false);
+    const auto table = detail::SprDtlNeighborhood::make(genes, model, 4);
+    std::map<std::string, NodeId> tips;
+    for (const auto id : postorder(genes))
+        if (genes.nodes[id].leaf())
+            tips[genes.nodes[id].label] = id;
+    TimingSession timing(true);
+    auto check_block = [&](std::vector<SprMove> moves) {
+        const auto result = table->score(moves);
+        check(result.values.size() == moves.size(), "Missing repeated-species score");
+        for (std::size_t i = 0; i < moves.size(); ++i) {
+            auto trial = genes;
+            apply_spr(trial, moves[i]);
+            check(close(result.values[i], dense.evaluate(trial).log_likelihood),
+                  "A sibling's DTL likelihood was reused for a different move");
+        }
+        return result.values;
+    };
+    const auto a=tips.at("a"), b=tips.at("b"), c=tips.at("c");
+    const auto d=tips.at("d"), e=tips.at("e"), f=tips.at("f");
+    const auto first = check_block({{a,d},{a,e},{a,f}});
+    check(first[0]==first[1], "Equivalent target scores differ");
+    {
+        detail::CpuBudget expired(.1, tick);
+        const std::array<SprMove,1> moves{{{b,d}}};
+        check(table->score(moves).values.empty(), "Reused score ignored cancellation");
+    }
+    const auto second = check_block({{b,e},{b,d},{b,f}});
+    check(first==second, "Equivalent cuts differ across refills");
+    check(timing.counters()[static_cast<std::size_t>(TimingCounter::spr_sister_reuses)]==4,
+          "SPR reuse did not cover both cuts and targets");
+    check_block({{c,d},{c,e},{f,a},{f,b}});
+    check_block({{a,e},{b,f},{c,d}});
 }
 
 void one_cut_uses_multiple_workers() {
@@ -206,6 +253,7 @@ int main() try {
     check(!detail::SprDtlNeighborhood::supports(dl) && !detail::SprDtlNeighborhood::make(genes, dl, 2),
           "Zero transfer entered the transpose scorer");
     stream_boundaries();
+    repeated_species_tips();
     one_cut_uses_multiple_workers();
     check(checked > 1000, "Insufficient SPR placements checked");
     std::cout << checked << " signed SPR inspections\n";

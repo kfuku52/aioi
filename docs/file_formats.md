@@ -246,6 +246,13 @@ counter `spr_dominated_bounds` records the number skipped. Site projections
 can use up to 1 GiB of additional cache. See the
 [bound and validation](validation/spr-bounds-20261216.md).
 
+During batched DTL scoring of large SPR neighborhoods, two sister tips
+mapped to the same species can share reconciliation scores as pruned
+subtrees or as targets. The optional timing counter `spr_sister_reuses`
+counts placements served by this reuse. Each move keeps its own sequence
+score, evaluation charge and rank. An explicit memory budget disables
+this extra cache. See the [paired checks](validation/spr-sister-reuse-20261219.md).
+
 The optional `--spr-stop-gain LOG_UNITS` is an absolute threshold on the
 native objective for adaptive staging. A positive value allows practical
 termination after two fully scanned unrestricted SPR rounds with gains below

@@ -1,3 +1,18 @@
+## December 19 — Reuse DTL scores for sister tips
+
+Large batched SPR scans can now reuse a reconciliation score when
+either the cut or the target changes between two sister tips mapped
+to the same species. Sequence scoring and candidate order are
+unchanged. The [eight paired checks](validation/spr-sister-reuse-20261219.md)
+matched scores, RF, trees, fitted models and search traces. Fixed
+GTR+R4 and LG+R4 runs were 9.5–15.3% shorter. The two capped ML
+runs were 0.9% and 3.2% shorter. These measurements use η = 0 and
+give no estimate for a full search with positive η.
+
+AppleClang Release passed 113/113 tests. GCC 13.2.0 Release passed
+79/79 native tests. The [five-method comparison](five_method_comparison.md)
+and independent audit covered 560 fresh runs.
+
 ## December 19 — Zero transfer and loss under X1
 
 With complete detection and zero transfer and loss, a large-tree SPR
