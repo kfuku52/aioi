@@ -13,6 +13,22 @@ bool valid_candidate_score(const Score& score) {
            !std::isnan(score.reconciliation);
 }
 
+template<class Score>
+double candidate_component(const Score& score,unsigned criterion) {
+    if(criterion==1) return score.sequence;
+    if(criterion==2) return score.reconciliation;
+    return score.objective;
+}
+
+// The worst retained score can only rise. A tie at the final cutoff
+// must also lie within the tolerance at the time it enters the stream.
+template<class Entry,class Score>
+bool near_candidate_prefix(const std::vector<Entry>& heap,const Score& score,unsigned criterion,
+                           std::size_t count,double tolerance) {
+    return count && (heap.size()<count ||
+        candidate_component(score,criterion)>=candidate_component(heap.front().score,criterion)-tolerance);
+}
+
 // Match the successive stable objective/sequence/reconciliation sorts exactly
 // for non-NaN scores. Earlier rankings become tie breakers of later rankings.
 // Candidate indices provide the final stable tie break, including signed zero.

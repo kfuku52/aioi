@@ -324,12 +324,14 @@ proposal. The report records the policy in `search.spr_batching_policy`.
 An accepted `spr-batch` is one search decision and its trace records the
 individual move count in `spr_count`.
 
-For 500–999 tips, an unrestricted adaptive FreeRate scan with SPR batching
+For 400–999 tips, an unrestricted adaptive FreeRate scan with SPR batching
 can stop scoring a placement before the last site block. This needs η = 0,
 branch optimization, candidate refinement, a usable DTL graft scorer and
 no explicit memory budget. The placement must lose on sequence,
 reconciliation and joint rankings and be outside the batch and exploratory
-sets. Each such placement still counts as one evaluation. The timing
+sets. Below 500 tips, the scorer also keeps near ties for the ordinary
+shortlist recheck and uses the original exploratory positions. Each
+rejected placement still counts as one evaluation. The timing
 counter `spr_dominated_bounds` records the number skipped. Site projections
 can use up to 1 GiB of additional cache. See the
 [bound and validation](validation/spr-bounds-20261216.md).

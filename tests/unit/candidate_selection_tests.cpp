@@ -64,8 +64,21 @@ Selection streamed_selection(const Candidates& candidates,Counts counts) {
     Selection result;
     for(unsigned criterion=0;criterion<3;++criterion) {
         std::vector<Placement> heap;
-        for(std::size_t i=0;i<candidates.size();++i)
+        std::vector<bool> saved(candidates.size());
+        constexpr double tolerance=1.e-6;
+        for(std::size_t i=0;i<candidates.size();++i) {
             aioi::detail::keep_candidate_score_prefix(heap,Placement{i,candidates[i].score},criterion,counts[criterion]);
+            saved[i]=aioi::detail::near_candidate_prefix(heap,candidates[i].score,criterion,counts[criterion],tolerance);
+        }
+        if(!heap.empty()) {
+            const auto value=[criterion](const Score& s) {
+                return criterion==0?s.objective:(criterion==1?s.sequence:s.reconciliation);
+            };
+            const auto cutoff=value(heap.front().score)-tolerance;
+            for(std::size_t i=0;i<candidates.size();++i)
+                if(!saved[i] && value(candidates[i].score)>=cutoff)
+                    throw std::runtime_error("Streamed selection lost a candidate tied at the final cutoff");
+        }
         if(heap.size()!=std::min(counts[criterion],candidates.size()))
             throw std::runtime_error("Streamed selection stored an unexpected number of candidates");
         std::sort_heap(heap.begin(),heap.end(),[criterion](const auto& a,const auto& b) {

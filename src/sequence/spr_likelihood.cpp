@@ -1673,8 +1673,9 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             return true;
         };
         if(!floors.empty()) {
-            const bool reorder=parallel_broad && !MemoryBudget::current() &&
-                patterns.taxa.size()>=8192 && order_blocks.size()>=4 &&
+            const bool reorder=!MemoryBudget::current() &&
+                ((parallel_broad && patterns.taxa.size()>=8192) || (medium_cuts && medium_team && !radius && count==8)) &&
+                order_blocks.size()>=4 &&
                 cuts.size()<=((384ull<<20)/sizeof(double))/tree.nodes.size()/order_blocks.size() &&
                 std::ranges::any_of(floors,[](double v){return std::isfinite(v);});
             // Estimate which blocks separate a typical join from its

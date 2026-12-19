@@ -1,3 +1,24 @@
+## December 20 — Screen medium SPR panels while retaining near ties
+
+Unrestricted η = 0 scans from 400 tips can use the SPR sequence
+ceiling while keeping exploration positions and near ties for
+shortlist rechecks. Eligible eight-worker scans can order the
+blocks to resolve more decisions earlier.
+
+In [four real OGs under both alphabets](validation/midsize-spr-bounds-20261220.md)
+screening rejected 36,542,068 placements across eight normally
+stopped ML DTLX pairs with a gain threshold of one.
+Wall time improved in 7/8 cases, with a median speed ratio
+of 1.057×. The median CPU ratio was 1.188×.
+Ordering improved seven of eight two-million-evaluation
+prefixes. A separate conditional-bound trial remains experimental.
+All 24 pairs agreed on scores, fits, trees, lengths, traces and
+evaluation counts.
+
+Apple Release passed 113/113 tests including retention of final
+ties during streaming. The [five-method comparison](five_method_comparison.md)
+matched all 560 scientific records and 336 fitted states and traces.
+
 ## December 20 — Use up to eight workers on more FreeRate SPR scans
 
 For unrestricted scans at 400–499 tips without a memory limit,
