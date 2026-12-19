@@ -9,6 +9,7 @@
 #include "aioi/timing.hpp"
 #include <algorithm>
 #include <limits>
+#include <stdexcept>
 
 namespace aioi {
 namespace {
@@ -437,11 +438,25 @@ bool SprCandidates::next_deferred() {
     return true;
 }
 std::size_t SprCandidates::skip_deferred(std::size_t count,std::span<const std::array<NodeId,3>> support) {
+    return take_deferred(count,support,nullptr);
+}
+std::size_t SprCandidates::append_deferred(std::size_t count,std::span<const std::array<NodeId,3>> support,
+                                           std::vector<SprMove>& moves) {
+    return take_deferred(count,support,&moves);
+}
+std::size_t SprCandidates::take_deferred(std::size_t count,std::span<const std::array<NodeId,3>> support,
+                                         std::vector<SprMove>* moves) {
     if(!count || !impl_ || impl_->radius_ || !impl_->unique_binary_) return 0;
     TimingScope timing(TimingPhase::spr_generation);
     auto& c=*impl_;
     const auto& nodes=c.source_.nodes;
     if(!support.empty() && support.size()!=nodes.size()) invalid("Missing SPR support entries");
+    // Grow the endpoint buffer before advancing. The search normally
+    // reserves the whole panel before entering here.
+    if(moves && count>moves->capacity()-moves->size()) {
+        if(count>moves->max_size()-moves->size()) throw std::length_error("SPR endpoint buffer too large");
+        moves->reserve(moves->size()+count);
+    }
     std::size_t done=0;
     // As in next(), keep the exact set of adjacent NNI clades across
     // cuts. One invalidation is enough for a run with no borrowed view.
@@ -465,6 +480,7 @@ std::size_t SprCandidates::skip_deferred(std::size_t count,std::span<const std::
             ++c.target_;
             if(!c.new_binary_neighbor(u,p,g,v,w)) continue;
             c.move_={u,w};
+            if(moves) moves->push_back(c.move_);
             ++done;
         }
         if(done==count || c.target_<c.order_.size()) break;

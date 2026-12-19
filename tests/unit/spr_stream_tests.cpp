@@ -65,17 +65,24 @@ void bulk_cursors() {
     using Set=std::array<aioi::NodeId,3>;
     std::vector<Set> tags(tree.nodes.size());
     for(std::size_t i=0;i<tags.size();++i) tags[i]={i,i%11+80,i%7+100};
-    for(bool filtered:{false,true}) {
+    for(bool filtered:{false,true}) for(bool collect:{false,true}) {
         aioi::SprCandidates reference(tree),fast(tree,0,0);
         std::size_t advances=0,skips=0;
+        std::vector<aioi::SprMove> endpoints{{tree.root,tree.root}};
         std::optional<aioi::CandidateTreeView> prior;
         for(std::size_t step=0;;++step) {
             const auto limit=step%4==0?0:step%3==0?1024:13;
-            const auto n=filtered?fast.skip_deferred(limit,tags):fast.skip_deferred(limit);
+            const auto before=endpoints.size();
+            const auto support=filtered?std::span<const Set>{tags}:std::span<const Set>{};
+            const auto n=collect?fast.append_deferred(limit,support,endpoints):fast.skip_deferred(limit,support);
+            expect(endpoints.size()==before+(collect?n:0) && endpoints[0].pruned==tree.root &&
+                   endpoints[0].target==tree.root,"SPR endpoints overwrote a prefix");
             expect(n<=static_cast<unsigned>(limit),"SPR cursor exceeded skip allowance");
             for(std::size_t j=0;j<n;++j) {
                 expect(reference.next(),"Skipped past end of SPR stream");
                 const auto m=reference.move();
+                if(collect) expect(m.pruned==endpoints[before+j].pruned && m.target==endpoints[before+j].target,
+                                   "Bulk SPR endpoints changed order");
                 if(filtered) for(auto x:tags[m.pruned]) for(auto y:tags[m.target])
                     expect(x!=y,"Jumped over a compatible SPR pair");
             }

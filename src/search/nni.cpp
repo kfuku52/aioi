@@ -1861,8 +1861,26 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                     std::isfinite(spr_prefixes[0].front().score.objective) &&
                     std::isfinite(spr_prefixes[1].front().score.sequence) &&
                     std::isfinite(spr_prefixes[2].front().score.reconciliation);
-                while(panel.size()<limit && ahead->next_deferred()) {
+                if(finite_ranks) {
+                    panel.reserve(limit);
+                    floors.reserve(limit);
+                }
+                while(panel.size()<limit) {
                     if(stop_cpu()) return false;
+                    if(finite_ranks) {
+                        // Species-disjoint runs need only endpoints. Protect
+                        // the original exploratory indices even inside a run.
+                        const auto begin=ordinal+panel.size()+streamed_spr_prefix;
+                        const auto n=ahead->append_deferred(std::min<std::size_t>(1024,limit-panel.size()),support,panel);
+                        if(n) {
+                            floors.insert(floors.end(),n,spr_prefixes[1].front().score.sequence-1.e-5);
+                            for(auto id:exploratory_ordinals)
+                                if(id>=begin && id-begin<n)
+                                    floors[floors.size()-n+(id-begin)]=-std::numeric_limits<double>::infinity();
+                            continue;
+                        }
+                    }
+                    if(!ahead->next_deferred()) break;
                     const auto m=ahead->move();
                     if(check_sequence) {
                         const auto index=ordinal+panel.size()+streamed_spr_prefix;
@@ -1950,9 +1968,20 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                         throw Error(ExitCode::numerical,"SPR block cursor mismatch");
                     if(!screened[i]) {
                         if(stop_cpu()) return false;
-                        ++result.evaluations; ++ordinal;
-                        timing_count(TimingCounter::spr_dominated_bounds);
-                        if(track_work) work.advance();
+                        // Positions rejected by the sequence ceiling
+                        // have no tree view. Advance the replay cursor
+                        // over their run, retaining frequent budget polls.
+                        const auto limit=std::min<std::size_t>(1024,screened.size()-i);
+                        std::size_t count=1;
+                        while(count<limit && !screened[i+count]) ++count;
+                        if(count>1 && candidates.skip_deferred(count-1)!=count-1)
+                            throw Error(ExitCode::numerical,"Unrestricted SPR screening run ended early");
+                        result.evaluations+=count;
+                        result.topology_candidates+=count-1;
+                        ordinal+=count;
+                        readout+=count-1;
+                        timing_count(TimingCounter::spr_dominated_bounds,count);
+                        if(track_work) work.observe(result.evaluations-scan_start);
                         progress_poll();
                         continue;
                     }

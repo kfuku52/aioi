@@ -139,6 +139,9 @@ public:
     // per-node support table, stop before any overlap. May advance
     // fewer moves, including zero, without exhausting the cursor.
     std::size_t skip_deferred(std::size_t count,std::span<const std::array<NodeId,3>> support={});
+    // Append the endpoints of the same run that skip_deferred would skip.
+    std::size_t append_deferred(std::size_t count,std::span<const std::array<NodeId,3>> support,
+                                std::vector<SprMove>& moves);
     // Exact move count on an unrestricted, uniquely labelled binary source tree.
     // The count is independent of the cursor. Other layouts return no estimate.
     std::optional<std::size_t> unrestricted_size() const;
@@ -152,6 +155,7 @@ public:
     CandidateTreeView view() const;
 private:
     struct Impl;
+    std::size_t take_deferred(std::size_t,std::span<const std::array<NodeId,3>>,std::vector<SprMove>*);
     std::unique_ptr<Impl> impl_;
 };
 // One reusable candidate and an immutable undirected edge layout. next() keeps

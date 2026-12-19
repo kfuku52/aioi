@@ -1,3 +1,21 @@
+## December 20 — Advance screened SPR candidates in runs
+
+The ranked lossless search can append disjoint endpoints in runs.
+The scoring cursor can advance over a run of rejected moves while
+preserving charges to the evaluation budget and the order of
+exploratory positions. Both operations stop at panel boundaries.
+
+In [four paired 10,000-tip comparisons](validation/streamed-spr-runs-20261220.md)
+one full SPR round ran 1.23–1.47× faster. All four pairs and eight
+shorter checks matched on RF, branch lengths, model parameters,
+scores, ordered trace and evaluation count. One partial DNA scan
+was slower with the replay change alone.
+
+Apple Release passed 113/113 tests, including the reference suite
+and direct comparisons of single steps, skips and appends. The
+[five-method comparison](five_method_comparison.md) repeated all
+560 scientific records and all 336 aioi fitted states and traces.
+
 ## December 20 — Bound SPR scores using two neighboring clades
 
 A parallel unrestricted SPR scan with at least 8,192 tips and a full
