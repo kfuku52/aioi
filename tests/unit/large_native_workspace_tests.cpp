@@ -429,6 +429,8 @@ int main() {try {
     parallel_fixed_r4_trials(8192,16,false);
     parallel_fixed_r4_trials(127,67,true);
     parallel_fixed_r4_trials(253,67,true);
+    parallel_fixed_r4_trials(499,67,true);
+    parallel_fixed_r4_trials(500,129,true);
     parallel_fixed_r4_trials(502,67,true);
     parallel_fixed_r4_trials(1024,67,true);
     parallel_fixed_r4_trials(4096,67,true);

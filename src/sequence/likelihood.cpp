@@ -3453,7 +3453,9 @@ struct SequenceLikelihood::FixedModelFit::PatternBand {
 #elif AIOI_ARM_NATIVE_BRANCH_SLICES
         std::uint64_t fpcr = 0;
         if constexpr (States == 20) __asm__ volatile("mrs %0, fpcr" : "=r"(fpcr));
-        const bool share_projections = States == 4 || (States == 20 && tree.nodes.size() >= 8191 && !fpcr);
+        // The compact LG fit includes the subtree-scale backend from
+        // 500 tips (999 nodes on a rooted binary tree).
+        const bool share_projections = States == 4 || (States == 20 && tree.nodes.size() >= 999 && !fpcr);
 #else
         constexpr bool share_projections = States == 4;
 #endif

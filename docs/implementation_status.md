@@ -1,3 +1,18 @@
+## December 20 — Paired Arm LG projections from 500 tips
+
+Extend the compact LG+R4 projection kernel to subtree-scale fits
+on Linux AArch64. In [two real protein families](validation/medium-lg-fit-20261220.md)
+with 502 and 524 tips the fit took 118.03 → 52.54 s and
+261.77 → 120.97 s. Whole time fell 8.1% and 11.7% at two
+million evaluations. Trees with lengths, ordered traces, fitted
+parameters and likelihoods were identical, with between-arm RF zero.
+The measurement covers partial searches on eight Neoverse-N1 cores.
+The integrated normal-stop check is recorded separately.
+
+Apple Release passed 113/113 reference-enabled tests. The Linux pilot
+passed 79/79 native tests. The [five-method comparison](five_method_comparison.md)
+verified 560 fresh scientific records and 336 fitted states and traces.
+
 ## December 20 — Reuse NNI scores in medium adaptive SPR searches
 
 The full-pattern NNI pass now covers 400–499 tips for eligible
