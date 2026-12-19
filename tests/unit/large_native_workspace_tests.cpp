@@ -256,7 +256,9 @@ void parallel_fixed_r4_trials(unsigned tips,unsigned sites,bool adaptive_classes
             if(adaptive_classes) {
                 aioi::SequenceLikelihood fresh(report.alignment,aioi::make_substitution(report.model,datatype,parameters),false);
                 near(score.sequence,fresh.evaluate(tree));
-                if(sequence.model_fit_pattern_classes_used()&&sequence.model_fit_workers_used()!=std::min(workers,4u))
+                const unsigned expected = (tips >= 8192 && sites >= 128 && workers == 8)
+                                              ? 8u : std::min(workers, 4u);
+                if (sequence.model_fit_pattern_classes_used() && sequence.model_fit_workers_used() != expected)
                     throw std::runtime_error("Adaptive FreeRate fit did not use the requested category workers");
             }
             std::string state;
@@ -434,6 +436,9 @@ int main() {try {
     parallel_fixed_r4_trials(502,67,true);
     parallel_fixed_r4_trials(1024,67,true);
     parallel_fixed_r4_trials(4096,67,true);
+    // Eight workers can divide a balanced tree at a subtree boundary
+    // instead of constructing two overlapping site-class layouts.
+    parallel_fixed_r4_trials(8192,129,true);
     deep_edge_profiles();
     constexpr unsigned tips=1000,sites=67;
     std::mt19937 rng(2026102309);

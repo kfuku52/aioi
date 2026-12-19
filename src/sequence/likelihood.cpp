@@ -3709,8 +3709,15 @@ struct SequenceLikelihood::FixedModelFit::Workspace {
     std::unique_ptr<FitTasks> pruning_workers;
 
     static bool consider_frontier(const Tree& tree, const Impl& kernel, unsigned count) {
+#if AIOI_NATIVE_AVX20_ENABLED || AIOI_ARM_NATIVE_BRANCH_SLICES
+        if (count != 8 || kernel.substitution.states != 20) return false;
 #if AIOI_NATIVE_AVX20_ENABLED
-        if (count != 8 || kernel.substitution.states != 20 || !native_avx20_available()) return false;
+        if (!native_avx20_available()) return false;
+#else
+        std::uint64_t fpcr = 0;
+        __asm__ volatile("mrs %0, fpcr" : "=r"(fpcr));
+        if (fpcr) return false;
+#endif
         // Reject markedly unbalanced topologies before constructing a full
         // class layout. The exact work estimate can narrow eligibility again.
         const auto minimum = (tree.nodes.size() * 36 + 99) / 100;

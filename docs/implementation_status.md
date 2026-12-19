@@ -1,3 +1,18 @@
+## December 20 — A balanced subtree cut for eight-worker LG fits on Arm
+
+The ordered Linux AArch64 fit can divide a balanced tree between
+two sets of four rate-category workers. The initial
+[10,000-tip LG+R4 search](validation/subtree-fit-20261220.md)
+took 368.07 → 258.35 s and 300.66 → 237.81 s on simulation B with
+reversed order. Both runs used 450,000 evaluations. Fitted models,
+trees with lengths, traces and likelihoods agreed, with RF zero
+between arms. Time to normal stopping is measured separately.
+
+Apple Release passed 113/113 reference-enabled tests, including
+the new 8,192-tip check. The Linux pilot passed 79/79 native tests.
+The [five-method comparison](five_method_comparison.md) verified
+560 fresh records and 336 fitted models and traces.
+
 ## December 20 — Paired Arm LG projections from 500 tips
 
 Extend the compact LG+R4 projection kernel to subtree-scale fits
