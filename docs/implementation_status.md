@@ -1,3 +1,17 @@
+## December 19 — LG+R4 radius-four searches on ARM
+
+Large radius-four passes can use the ARM protein projections with
+16-pattern blocks, selective tip midpoints and up to 8,192 cuts per
+batch. In [six capped pairs](validation/local-arm-lg-20261219.md)
+the speed ratios were 1.20–1.39× on fixed B, 4.69–4.70× on fixed
+X1 A and 3.21–3.37× for B with ML parameters. All scores, trees,
+branch lengths and traces matched (RF 0). The ML runs used about
+854 MiB more peak RSS.
+
+Both Shirokane candidates passed 79/79 native tests. Apple Release
+passed 113/113 tests with references and all
+[560 fresh five-method runs](five_method_comparison.md).
+
 ## December 19 — Equivalent mapped cuts in positive-η SPR
 
 A factored positive-η workspace can reuse all target scores if both

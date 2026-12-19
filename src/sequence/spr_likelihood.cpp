@@ -645,6 +645,9 @@ struct SprSequenceLikelihood::Workspace final:Impl {
 #endif
 #if AIOI_ARM_PROTEIN_SPR
     ArmProteinSpr arm_projection=ArmProteinSpr::off;
+    const bool wide_local_protein;
+#else
+    static constexpr bool wide_local_protein=false;
 #endif
     const std::size_t block;
     struct Step {
@@ -711,8 +714,11 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         default_matrix_policy(pooled_half && !MemoryBudget::current() && default_projection_policy()),
         lazy_site_storage(default_matrix_policy && threads>=8 && p.taxa.size()==10'000 && p.masks.size()==472),
         parallel_broad(!maximum_radius && p.taxa.size()>=4096 && threads>1 && !MemoryBudget::current()),
+#if AIOI_ARM_PROTEIN_SPR
+        wide_local_protein(States==20 && large_local && threads>=8 && !MemoryBudget::current()),
+#endif
         block(States==4 ? ((large_local || (!maximum_radius && p.taxa.size()>=4096)) ? 16 : 64)
-                        : (large_local || large_broad_protein ? 8 : 16)),
+                        : ((large_local || large_broad_protein) && !wide_local_protein ? 8 : 16)),
         radius(maximum_radius),
         cuts_per_batch(!maximum_radius && States==4 && p.taxa.size()>=4096 ? 8 :
             (States==4 || (threads>=8 && p.taxa.size()>=500 && p.taxa.size()<1000) ? 128 : 16)),
@@ -846,7 +852,8 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             if constexpr(States==20) {
                 if(observed_tips && tree.nodes[id].leaf()) {
                     const auto& full_edge=full_matrix(id);
-                    const auto& half_edge=half_matrix(id);
+                    const bool midpoint=!full_only && (half_needed.empty() || half_needed[id]);
+                    const auto& half_edge=midpoint?half_matrix(id):full_edge;
                     for(std::size_t i=first;i<last;++i) {
                         const auto mask=patterns.masks[begin+i][taxon[id]];
                         const auto state=static_cast<unsigned>(std::countr_zero(mask));
@@ -854,18 +861,18 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                         auto& half_row=active_half[id*block+i];
                         if(state<States && std::has_single_bit(mask)) {
                             full_row=project_observed_protein_tip(full_edge,state);
-                            if(!full_only) half_row=project_observed_protein_tip(half_edge,state);
+                            if(midpoint) half_row=project_observed_protein_tip(half_edge,state);
 #if AIOI_ARM_PROTEIN_SPR
                             if(arm_projection==ArmProteinSpr::audit) {
                                 const auto row=tip_likelihood<States>(mask);
                                 audit_arm_projection(full_row,graft_project(full_edge,row,identity));
-                                if(!full_only) audit_arm_projection(half_row,graft_project(half_edge,row,identity));
+                                if(midpoint) audit_arm_projection(half_row,graft_project(half_edge,row,identity));
                             }
 #endif
                         } else {
                             const auto row=tip_likelihood<States>(mask);
                             full_row=graft_project(full_edge,row,identity);
-                            if(!full_only) half_row=graft_project(half_edge,row,identity);
+                            if(midpoint) half_row=graft_project(half_edge,row,identity);
                         }
                     }
                     continue;
@@ -1314,7 +1321,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                 std::ranges::equal(model.empirical_exchangeabilities,lg_exchangeabilities);
 #endif
 #if AIOI_ARM_PROTEIN_SPR
-        if constexpr(States==20) if(large_broad_protein && !MemoryBudget::current() &&
+        if constexpr(States==20) if((large_broad_protein || large_local) && !MemoryBudget::current() &&
              std::ranges::equal(model.empirical_exchangeabilities,lg_exchangeabilities))
             arm_projection=arm_protein_spr_mode();
 #endif
@@ -1326,7 +1333,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         // 1 + 3*(2^r - 1) nodes. A short evaluation tail needs fewer cuts.
         std::size_t targets_per_cut=order.size();
         if(radius>0&&radius<=4) targets_per_cut=std::min(targets_per_cut,1+3*((std::size_t{1}<<radius)-1));
-        const std::size_t local_capacity=large_local?2048:256;
+        const std::size_t local_capacity=wide_local_protein?8192:(large_local?2048:256);
         const auto capacity=std::min(radius?local_capacity:cuts_per_batch,
             std::max<std::size_t>(1,remaining/targets_per_cut));
         const auto requested=selected;
@@ -1553,7 +1560,9 @@ std::optional<SprSequenceLikelihood::Filtered> SprSequenceLikelihood::filter(
     return result;
 }
 bool SprSequenceLikelihood::supports_large_local(std::size_t states) noexcept {
-#if AIOI_NATIVE_AVX20_ENABLED
+#if AIOI_ARM_PROTEIN_SPR
+    if(states==20) return arm_protein_spr_mode()!=ArmProteinSpr::off;
+#elif AIOI_NATIVE_AVX20_ENABLED
     if(states==20) return avx_grafts_available();
 #endif
     return states==4;

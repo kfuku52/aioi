@@ -763,6 +763,116 @@
           "--free-rate-weights": ".12,.28,.34,.26"
         }
       }
+    },
+    "local-fixed19": {
+      "files": {
+        "dtl-start.json": {
+          "duplication": 0.1,
+          "transfer": 0.1,
+          "loss": 0.2
+        }
+      },
+      "arguments": {
+        "large-b-aa": {
+          "--species-tree": "data/large-b-aa/species.nwk",
+          "--gene-tree": "data/large-b-aa/start.nwk",
+          "--alignment": "data/large-b-aa/alignment.fa",
+          "--mapping": "data/large-b-aa/mapping.tsv",
+          "--datatype": "aa",
+          "--model": "LG+R4",
+          "--reconciliation": "DTLX",
+          "--parameter-mode": "fixed",
+          "--threads": "8",
+          "--seed": "0",
+          "--root-search": "fixed",
+          "--root-support": "off",
+          "--traceback-mode": "off",
+          "--topology-moves": "spr",
+          "--spr-radius": "4",
+          "--spr-staging": "off",
+          "--spr-batching": "off",
+          "--nni-batching": "off",
+          "--max-evaluations": "120000",
+          "--max-rounds": "1",
+          "--max-wall-seconds": "3000",
+          "--profile-timing": "timing.json",
+          "--prefix": "aioi",
+          "--progress-log": "progress.jsonl",
+          "--progress-interval": "30",
+          "--x-rate": "fixed:0",
+          "--dtl-parameters": "dtl-start.json",
+          "--branch-optimization": "off",
+          "--free-rate-rates": "0.13731480773498894,0.4126574221144735,1.207917253961966,3.277176902050291",
+          "--free-rate-weights": "0.3182108545679704,0.31347442231623485,0.18368169164140388,0.18463303147439086"
+        },
+        "large-x1-a-aa": {
+          "--species-tree": "data/large-x1-a-aa/species.nwk",
+          "--gene-tree": "data/large-x1-a-aa/start.nwk",
+          "--alignment": "data/large-x1-a-aa/alignment.fa",
+          "--mapping": "data/large-x1-a-aa/mapping.tsv",
+          "--datatype": "aa",
+          "--model": "LG+R4",
+          "--reconciliation": "DTLX",
+          "--parameter-mode": "fixed",
+          "--threads": "8",
+          "--seed": "0",
+          "--root-search": "fixed",
+          "--root-support": "off",
+          "--traceback-mode": "off",
+          "--topology-moves": "spr",
+          "--spr-radius": "4",
+          "--spr-staging": "off",
+          "--spr-batching": "off",
+          "--nni-batching": "off",
+          "--max-evaluations": "120000",
+          "--max-rounds": "1",
+          "--max-wall-seconds": "3000",
+          "--profile-timing": "timing.json",
+          "--prefix": "aioi",
+          "--progress-log": "progress.jsonl",
+          "--progress-interval": "30",
+          "--x-rate": "fixed:0",
+          "--dtl-parameters": "dtl-start.json",
+          "--branch-optimization": "off",
+          "--free-rate-rates": "0.13731480773498894,0.4126574221144735,1.207917253961966,3.277176902050291",
+          "--free-rate-weights": "0.3182108545679704,0.31347442231623485,0.18368169164140388,0.18463303147439086"
+        }
+      }
+    },
+    "large-local19": {
+      "files": {},
+      "arguments": {
+        "large-b-aa": {
+          "--species-tree": "data/large-b-aa/species.nwk",
+          "--gene-tree": "data/large-b-aa/start.nwk",
+          "--alignment": "data/large-b-aa/alignment.fa",
+          "--mapping": "data/large-b-aa/mapping.tsv",
+          "--datatype": "aa",
+          "--model": "LG+R4",
+          "--reconciliation": "DTLX",
+          "--parameter-mode": "ml",
+          "--threads": "8",
+          "--seed": "0",
+          "--root-search": "fixed",
+          "--root-support": "off",
+          "--traceback-mode": "off",
+          "--topology-moves": "spr",
+          "--spr-radius": "0",
+          "--spr-staging": "radius4-adaptive",
+          "--spr-batching": "on",
+          "--nni-batching": "positive-start",
+          "--sequence-seed": "off",
+          "--max-evaluations": "1180000",
+          "--max-rounds": "100000",
+          "--max-wall-seconds": "6000",
+          "--profile-timing": "timing.json",
+          "--prefix": "aioi",
+          "--progress-log": "progress.jsonl",
+          "--progress-interval": "30",
+          "--x-rate": "auto",
+          "--spr-stop-gain": "1"
+        }
+      }
     }
   }
 }

@@ -182,6 +182,12 @@ substitution model can use the same sequence batches when
 [branch optimization is enabled](validation/fixed-freerate-branches-20261219.md).
 Branch fitting takes place outside each scan.
 
+On supported ARM builds, LG+R4 searches with at least 4,096 tips can
+use [vectorized radius-four SPR](validation/local-arm-lg-20261219.md).
+With eight or more threads and no explicit memory limit, the search
+can process 16 patterns at a time and up to 8,192 cuts per batch.
+These batches can increase peak memory during a local scan.
+
 With `--threads N`, unrestricted DNA SPR scans on 500–999 tips can score up to
 eight cuts concurrently. With requests above eight workers, eligible large
 FreeRate searches can divide the NNI score table by site pattern and radius-four
