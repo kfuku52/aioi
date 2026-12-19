@@ -1026,6 +1026,9 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
     // then alternate ML parameter and tree updates under the same likelihood.
     bool parameters_active=!model.fit_parameters;
     const bool can_refit=model.fit_parameters||options.optimize_branches;
+    const bool batch_fixed=options.allow_fixed_nni_batching && !can_refit && options.nni_batching && seq.uses_free_rate() &&
+        options.stream_nni && !options.nni_prefit && !options.mad_rooting && !model.local_msc &&
+        options.topology_moves=="nni";
     const double free_rate_round_tolerance=adaptive?.03:.001;
     struct Candidate {
         JointScore score;
@@ -1318,10 +1321,12 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             if(!evaluate(candidate.tree(),score,nullptr,&candidate,sequence_score,reconciled)) return false;
             // Recheck contenders using the usual summation order. Scoring a
             // proposal twice still consumes one joint comparison.
-            // A fixed NNI pass keeps only its best objective. Recheck
-            // any possible winner and near tie. Keep the original
-            // threshold for SPR and for passes with ranked refinement.
-            const bool contender=can_refit || placement || !std::isfinite(best.score.objective) ||
+            // Recheck possible individual winners, and near ties at the
+            // threshold for admission to a fixed NNI group. Each group
+            // also gets an ordinary joint score before acceptance.
+            const bool contender=can_refit || placement ||
+                (batch_fixed && score.objective<=original_score+1.e-5) ||
+                !std::isfinite(best.score.objective) ||
                 score.objective>=best.score.objective-1e-5;
             if((sequence_score||reconciled)&&score.objective>=original_score-1e-6 && contender) {
                 std::optional<double> recheck_score;
@@ -1488,7 +1493,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                                        allow_cold_stream?&cold_stream:nullptr,
                                        allow_cold_lg?&cold_lg:nullptr)) return false;
                 Candidate c{s,model.eta,"nni",move};retain(c,&candidates.tree());
-                if(can_refit) ranked.push_back(std::move(c));
+                if(can_refit || (batch_fixed && s.objective>original_score+1.e-8)) ranked.push_back(std::move(c));
                 work.advance();
                 ++position;
                 if(positive_pilot && position==pilot_placements) {
@@ -2055,8 +2060,8 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         };
         if(!scan_nni()) {commit();return result;}
         const bool greedy_spr=adaptive&&options.spr_batching;
-        if(!(greedy_spr&&unrestricted_round)&&options.nni_batching&&fit_free_rate&&options.optimize_branches&&options.stream_nni&&
-           options.topology_moves=="spr"&&!options.mad_rooting&&!model.local_msc) {
+        if(batch_fixed || (!(greedy_spr&&unrestricted_round)&&options.nni_batching&&fit_free_rate&&options.optimize_branches&&options.stream_nni&&
+           options.topology_moves=="spr"&&!options.mad_rooting&&!model.local_msc)) {
             struct LocalNniFit {
                 NniMove move;
                 std::size_t index;
@@ -2135,6 +2140,8 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 continue;
             }
         }
+        // These fixed scores only serve the attempted group.
+        if(batch_fixed) ranked.clear();
         bool completed_neighborhood=true;
         if(options.topology_moves=="spr") {
             const bool local_round=expand_on_stall&&!unrestricted_round;

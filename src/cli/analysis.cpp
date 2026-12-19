@@ -405,12 +405,21 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
     const bool batch_eligible=infer&&ml&&free_rate&&options.search.optimize_branches&&
         options.search.topology_moves=="spr"&&options.search.stream_nni&&
         !options.search.mad_rooting&&options.local_msc!="select";
-    if(supplied("--nni-batching")&&options.search.nni_batching&&!batch_eligible)
-        unsupported("--nni-batching on requires FreeRate ML inference with SPR, branch optimization, and ordinary candidate and root scoring");
+    // Grouping fixed-parameter NNIs is opt-in. The ML default and
+    // the positive-start policy remain independent of this mode.
+    const bool fixed_batch=supplied("--nni-batching") && options.search.nni_batching &&
+        !options.batch_nni_positive_start_only && infer && options.parameter_mode=="fixed" &&
+        free_rate && !options.search.optimize_branches &&
+        options.search.topology_moves=="nni" &&
+        options.search.stream_nni && !options.search.mad_rooting && options.local_msc!="select" &&
+        !options.search.nni_prefit;
+    if(supplied("--nni-batching")&&options.search.nni_batching&&!batch_eligible&&!fixed_batch)
+        unsupported("--nni-batching on requires ordinary FreeRate inference with ML SPR and branch optimization or fixed NNI with branch optimization off");
     if(options.batch_nni_positive_start_only && (!batch_eligible || !reconciliation_has_x1(report.reconciliation) ||
        options.input.x_rate!="auto" || !options.search.nni_batching))
         unsupported("--nni-batching positive-start requires eligible DLX or DTLX inference with automatic eta");
-    options.search.nni_batching=options.search.nni_batching&&batch_eligible;
+    options.search.nni_batching=options.search.nni_batching&&(batch_eligible||fixed_batch);
+    options.search.allow_fixed_nni_batching=fixed_batch;
     if(options.search.spr_staging&&(!batch_eligible||report.model.categories!=4||
        (options.search.spr_radius>0&&options.search.spr_radius<4)))
         unsupported("--spr-staging on requires four-category FreeRate ML SPR with branch optimization, radius 0 or at least 4, and ordinary candidate and root scoring");

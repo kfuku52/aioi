@@ -1,3 +1,20 @@
+## December 20 — Opt-in NNI grouping with fixed FreeRate parameters
+
+Fixed-parameter, fixed-branch inference with NNI moves now accepts
+`--nni-batching on`. Single moves remain the default here. Four
+[10,000-tip simulations](validation/fixed-nni-batches-20261220.md)
+ran 2.82–7.15× faster with grouping. Narrowing direct rechecks in
+the grouped pass gave another 1.007–1.405× in four separate pairs.
+All eight pairs stopped normally and matched final trees including
+lengths, objective components and RF. Grouping changed the path to
+the result. An early-group SPR trial lost 0.159141 log units on
+protein despite RF zero, so this version excludes fixed SPR.
+
+Apple Release passed 113/113 tests including references, with
+explicit on, off and default CLI coverage. The
+[five-method refresh](five_method_comparison.md) matched all 560
+scientific records and all 336 aioi fitted states and ordered traces.
+
 ## December 20 — Reuse the measured cost of a shared NNI table
 
 Positive-η NNI passes can omit a serial timing pilot when a previous

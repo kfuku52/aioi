@@ -66,13 +66,23 @@ NNI batching is on by default for FreeRate ML inference with SPR and branch
 optimization, for both sequence-only and reconciliation searches. Use
 `--nni-batching off` to disable it. MAD rooting and local MSC selection disable
 batching automatically. Explicit `--nni-batching on` requires an eligible search.
+
+For FreeRate inference with `--parameter-mode fixed` and
+`--branch-optimization off`, grouping is **off by default**. Use
+`--nni-batching on` with `--topology-moves nni` to
+[group fixed NNIs](validation/fixed-nni-batches-20261220.md).
+This requires ordinary candidate and root scoring. The `positive-start`
+policy and `--nni-prefit on` remain specific to ML. Grouping can
+change the search path and the final result.
+
 At the beginning of a round, aioi scores the individual NNIs, orders improving
 moves by objective and groups moves with disjoint five-node neighborhoods. It
 scores the combined tree on the full objective and accepts it only when it
 improves on the best single proposal or root found so far. If necessary it
 retries the higher-ranked half of the group. A successful batch starts the next
-round after continuous optimization. When no group is accepted, the usual SPR
-scan follows. Each accepted group counts as one decision and its `nni-batch`
+round after any enabled continuous optimization. When no group is accepted,
+an SPR search continues with its usual scan.
+Each accepted group counts as one decision and its `nni-batch`
 trace gives the number of NNIs. The run report records the effective setting in
 `search.nni_batching_enabled`.
 
