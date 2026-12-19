@@ -1,3 +1,22 @@
+## December 20 — Reuse NNI scores in medium adaptive SPR searches
+
+The full-pattern NNI pass now covers 400–499 tips for eligible
+GTR+R4 and LG+R4 searches. It recomputes selected NNIs in the
+ordinary order when resolving mixed SPR and NNI shortlist ties.
+A 400-tip test compares serial and four-worker results.
+
+All eight [paired searches](validation/medium-nni-shortlist-20261220.md)
+on real plant alignments matched scores, parameters, trees, branch
+lengths and ordered traces at two million evaluations. Wall time
+fell by 7–18% (median 10.9%), CPU by 2–8%. One protein pair needed
+209 MiB more peak RSS. The first prototype changed the DNA tree
+for OG0000067 by RF 18 and was excluded. A separate full-search
+test covers all seven eligible families.
+
+Apple Release passed 113/113 tests and the Shirokane builds passed
+79/79 native tests. The [five-method comparison](five_method_comparison.md)
+matched 560 scientific records and 336 fitted states and traces.
+
 ## December 20 — Pair protein projections during initial model fitting
 
 For large full-pattern LG+R4 fits on Linux Arm the native evaluator

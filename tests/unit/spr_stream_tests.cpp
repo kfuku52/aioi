@@ -148,6 +148,48 @@ void fixed_nni_contenders() {
     expect(result.accepted_moves==1 && result.score.sequence==best,"Changed fixed NNI winner");
     identical(expected,result.tree);
 }
+void medium_nni_shortlist() {
+    // Repeated patterns and short branches put many similar NNI and SPR
+    // scores in the same shortlist. Compare with a serial ordinary scan.
+    constexpr unsigned tips=400;
+    auto tree=aioi::parse_newick(balanced(0,tips)+";",false);
+    for(auto& node:tree.nodes) if(node.parent) node.length=.01;
+    std::string fasta;
+    for(unsigned i=0;i<tips;++i) {
+        fasta+=">g"+std::to_string(i)+"\n";
+        for(unsigned j=0;j<8;++j)
+            fasta+="ACGT"[((i>>((j+2)%6))+(i%4==j%3))%4];
+        fasta+='\n';
+    }
+    const auto data=aioi::parse_fasta(fasta,"dna");
+    const auto model=aioi::parse_model("GTR+R4",aioi::Datatype::dna);
+    const auto sub=aioi::make_substitution(model,aioi::Datatype::dna);
+    auto run=[&](unsigned workers) {
+        aioi::SequenceLikelihood seq(data,sub);
+        aioi::SearchModel search{seq,nullptr,0,{},{}};
+        // Keep the same GTR+R4 parameters throughout the test.
+        search.fit_sequence_parameters=[](const auto&,auto&,auto&,auto) {return true;};
+        aioi::SearchOptions options;
+        options.max_rounds=1;
+        options.max_evaluations=1'000'000;
+        options.topology_moves="spr";
+        options.spr_radius=4;
+        options.spr_adaptive_fitting=true;
+        options.nni_batching=false;
+        options.spr_scoring_workers=workers;
+        options.branch_iterations=4;
+        aioi::TimingSession timing(true);
+        auto result=aioi::search_joint(tree,search,options);
+        const auto phase=static_cast<std::size_t>(aioi::TimingPhase::nni_sequence_scoring);
+        expect((timing.phases()[phase].calls>0)==(workers>1),"Unexpected medium NNI path");
+        expect(!result.budget_exhausted || result.stop_reason=="max-rounds","Incomplete medium SPR pass");
+        return result;
+    };
+    const auto serial=run(1),batched=run(4);
+    expect(serial.score.sequence==batched.score.sequence && serial.evaluations==batched.evaluations &&
+           serial.topology_candidates==batched.topology_candidates,"Medium NNI result changed");
+    identical(serial.tree,batched.tree);
+}
 void sparse_lossless_scan() {
     // The first 128 species have one copy each. The other 128 have 31
     // copies each, so most placements of the early cuts are impossible.
@@ -200,6 +242,7 @@ void sparse_lossless_scan() {
 int main() {try {
     bulk_cursors();
     fixed_nni_contenders();
+    medium_nni_shortlist();
     sparse_lossless_scan();
     std::mt19937 random(2026122202);auto tree=aioi::parse_newick("(((a,b),c),(d,(e,f)));",false);
     for(unsigned iteration=0;iteration<300;++iteration) {

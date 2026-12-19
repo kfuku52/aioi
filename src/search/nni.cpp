@@ -1355,13 +1355,18 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             }
             return true;
         };
+        const bool small_nni=full_pattern_r4_spr && small_spr && taxa>=400 &&
+            options.stream_spr && options.topology_moves=="spr" && !options.nni_prefit;
         auto scan_nni=[&](ProgressWork* rescore=nullptr,std::size_t prefix=0) {
             std::optional<ProgressPhase> progress_phase;
             if(!rescore) progress_phase.emplace("nni_scan");
             if(!options.stream_nni) return scan(nni_neighbors(current),"nni");
             NniCandidates candidates(current);
-            const auto count=(ProgressWork::enabled()||nni_scoring_eligible)?candidates.size():std::nullopt;
-            const bool cached=nni_scoring_eligible&&count&&options.max_evaluations-result.evaluations>=*count;
+            // Apply the same full-pattern NNI scorer to the medium
+            // adaptive FreeRate pass. Keep the SPR workspace independent.
+            const bool eligible=nni_scoring_eligible || small_nni;
+            const auto count=(ProgressWork::enabled()||eligible)?candidates.size():std::nullopt;
+            const bool cached=eligible&&count&&options.max_evaluations-result.evaluations>=*count;
             if(rescore && count!=prefix)
                 throw Error(ExitCode::numerical,"NNI prefix changed during rescoring");
             std::optional<ProgressWork> scan_work;
@@ -2179,9 +2184,22 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             else if(exploratory)
                 for(std::size_t i=0;i<4 && i<ranked.size();++i) selected[i*ranked.size()/4]=true;
             SprCandidates replay(current,*ranked_spr_radius);
+            std::optional<NniCandidates> nni;
             for(std::size_t i=0;i<ranked.size();++i) {
                 if(!selected[i]) continue;
                 auto& candidate=ranked[i];
+                // The first entries in the mixed shortlist can be NNIs.
+                // Resolve those ties with the same ordinary arithmetic.
+                if(const auto* m=std::get_if<NniMove>(&candidate.source); small_nni && m) {
+                    if(!nni) nni.emplace(current);
+                    do {
+                        if(stop_cpu()) return false;
+                        if(!nni->next()) throw Error(ExitCode::numerical,"NNI shortlist cursor mismatch");
+                    } while(nni->move().child!=m->child || nni->move().which!=m->which);
+                    candidate.score.sequence=seq.evaluate(nni->view());
+                    candidate.score.update_objective();
+                    continue;
+                }
                 const auto* move=std::get_if<SprMove>(&candidate.source);
                 if(!move) continue;
                 do {
