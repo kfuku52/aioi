@@ -1686,18 +1686,20 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             const unsigned sequence_lanes=available/4;
             auto x1_grafts=model.eta>0 && !radius && (batch_sequence || medium_positive_spr) && !filter && size?
                 prepare_dtl_grafts(true,0,has_placements):nullptr;
-            // A large positive-X1 cut needs a factored species solver.
-            // Amortize the inside and outside sweeps over two full cuts.
-            // Leave short scans and explicit memory plans on the scalar path.
-            if(!x1_grafts && !filter && !learn && !radius && !lossless_broad && large_broad_spr &&
-               taxa>=8192 && model.eta>0 && !options.mad_rooting && !model.local_msc &&
-               available>=8 && !detail::CpuBudget::cpu_limited() && !MemoryBudget::current() &&
-               options.inside_cache.bytes==InsideCacheLimits{}.bytes &&
-               options.inside_cache.entries==InsideCacheLimits{}.entries &&
-               options.max_evaluations-result.evaluations>=2*current.nodes.size()) {
+            // A broad scan amortizes the species solver over two full
+            // cuts. A radius-four scan shares outside messages across
+            // the small neighborhoods and keeps the same worker limit.
+            const bool wide_x1=!radius && !lossless_broad && large_broad_spr && taxa>=8192 &&
+                available>=8 && options.max_evaluations-result.evaluations>=2*current.nodes.size();
+            const bool local_x1=radius==4 && batch_sequence && taxa>=4096 && available==8;
+            if(!x1_grafts && !filter && !learn && (wide_x1 || local_x1) && model.eta>0 &&
+               !options.mad_rooting && !model.local_msc && !detail::CpuBudget::cpu_limited() &&
+               !MemoryBudget::current() && options.inside_cache.bytes==InsideCacheLimits{}.bytes &&
+               options.inside_cache.entries==InsideCacheLimits{}.entries) {
                 if(const auto* dtl=dynamic_cast<const UndatedDtl*>(model.reconciliation);
-                   dtl && dtl->extinction().size()>detail::DtlGraftLikelihood::dense_max_states && dtl->supports_positive_nni_workers())
-                    x1_grafts=detail::DtlGraftLikelihood::make(*dtl,current,available,0,
+                   dtl && dtl->extinction().size()>detail::DtlGraftLikelihood::dense_max_states &&
+                   dtl->supports_positive_nni_workers())
+                    x1_grafts=detail::DtlGraftLikelihood::make(*dtl,current,available,radius,
                         std::size_t{4}<<30,model.eta);
             }
             if(parallel_dtlx && !x1_grafts) {
@@ -1965,7 +1967,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 const auto move=candidates.move();
                 // A near-empty final cut costs a full per-target reverse pass.
                 // Keep the ordinary scorer for a short remaining budget.
-                if(!ahead && grafts && taxa>=8192 && model.eta>0 && move.pruned!=previous_cut) {
+                if(!radius && !ahead && grafts && taxa>=8192 && model.eta>0 && move.pruned!=previous_cut) {
                     previous_cut=move.pruned;
                     if(options.max_evaluations-result.evaluations<current.nodes.size()/64)
                         grafts.reset();

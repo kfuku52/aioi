@@ -78,11 +78,13 @@ void check_workspace_widths(const aioi::Tree& genes) {
             const auto move = proposals.move();
             check_score(scorer->score(move.pruned,move.target,1),model.evaluate(proposals.view(),0));
         }
-        if (Graft::make(model,genes,4,0,1024,.25) || Graft::make(model,genes,4,4,Graft::default_workspace_bytes,.25))
+        if (Graft::make(model,genes,4,0,1024,.25) || Graft::make(model,genes,4,4,1024,.25) ||
+            (tips<=256 && Graft::make(model,genes,4,4,Graft::default_workspace_bytes,.25)))
             throw std::runtime_error("X1 graft workspace bypassed its limits");
         // Both dense and factored cut workspaces must reproduce the
         // direct tree solver, including rotations through a zero weight.
         check_neighborhood(genes,model,model,0,.25);
+        if(tips>256) check_neighborhood(genes,model,model,4,.25);
         if(tips==257) {
             check_neighborhood(genes,model,model,0,1.);
             // Repeated sister cuts, targets and new sister leaves formed
@@ -95,6 +97,8 @@ void check_workspace_widths(const aioi::Tree& genes) {
             // parent and grandparent contributions are target-specific.
             const auto ladder=aioi::parse_newick("(a,(g,(b,(h,(c,(i,(d,(j,(e,f)))))))));",false);
             check_neighborhood(ladder,twins,twins,0,.35);
+            check_neighborhood(ladder,twins,twins,4,.35);
+            check_neighborhood(ladder,twins,twins,4,1.);
             // The two halves match after species mapping and child reversal.
             // The target IDs inside the residual tree must be permuted too.
             const auto mirror=aioi::parse_newick("((((a,b),(c,d)),((e,f),(g,h))),(i,j));",false);

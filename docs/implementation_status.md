@@ -1,3 +1,20 @@
+## December 20 — Share outside weights in radius-four X1 reconciliation
+
+Eligible eight-worker positive-η scans reuse the outside weights above
+a local cut, including both ways a rotation can bypass its top ancestor.
+Cuts keep their local targets. This removed 1,996–2,626 unavailable
+scores per 60,004 SPR proposals in the final [four comparisons](validation/local-x1-grafts-20261220.md)
+and reduced wall time by 27–50%. All 16 development pairs on 10,000
+tips reached the same 80,000-evaluation ceiling with identical scores,
+trees, fitted states and trace. The intermediate local workspace used
+up to 882 MiB more than the ordinary worker pool. The partial runs do
+not establish speed to convergence.
+
+Apple Release passed 113/113 tests with direct radius-four comparisons
+at positive η, including a ladder and η = 1. The [five-method
+comparison](five_method_comparison.md) matched 560 scientific records
+and 336 fitted states and traces.
+
 ## December 20 — Sum site bounds across 16 ARM targets
 
 Large cached SPR panels can now use byte reductions and 16-target

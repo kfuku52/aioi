@@ -170,6 +170,13 @@ FreeRate DTLX scans at 8,192–10,000 tips can share
 This requires more than 511 species-tree nodes, at least eight workers,
 the default inside cache and no explicit CPU or memory limit.
 The optional scorer has a separate workspace ceiling of 4 GiB.
+Eligible [radius-four scans with positive η](validation/local-x1-grafts-20261220.md)
+can share outside messages above the cut neighborhood at
+4,096–10,000 tips and eight scoring workers. This requires a supported
+four-category sequence batch, a factored solver for more than 511
+species-tree nodes, default cache limits, no MAD or local MSC and
+no explicit memory or CPU time limit. Each local cut keeps its own
+targets, including the last cuts before an evaluation limit.
 With at least 640,000 evaluations left in an eligible scan, the
 scorer can [stop evaluating sites](validation/positive-eta-spr-filter-20261219.md)
 when the placement cannot affect the result or a refinement list.

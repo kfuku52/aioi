@@ -1432,7 +1432,8 @@ std::optional<std::size_t> detail::DtlGraftLikelihood::minimum_placements(const 
 std::unique_ptr<detail::DtlGraftLikelihood> detail::DtlGraftLikelihood::make(
         const UndatedDtl& backend,const Tree& tree,unsigned workers,std::size_t radius,std::size_t workspace_bytes,double eta) {
     if(eta!=0) {
-        if(radius || !(eta>0 && eta<=1) || MemoryBudget::current()) return {};
+        if(!(eta>0 && eta<=1) || MemoryBudget::current()) return {};
+        if(radius && (radius!=4 || backend.impl_->n<=dense_max_states)) return {};
         if(backend.impl_->n>dense_max_states) {
             if(!backend.supports_positive_nni_workers()) return {};
         } else if(tree.nodes.size()>1997) return {};
