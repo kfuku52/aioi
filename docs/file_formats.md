@@ -145,6 +145,10 @@ FreeRate DTLX scans at 8,192–10,000 tips can share
 This requires more than 511 species-tree nodes, at least eight workers,
 the default inside cache and no explicit CPU or memory limit.
 The optional scorer has a separate workspace ceiling of 4 GiB.
+On eligible Linux ARM builds, placement scores at zero or positive η
+can use [residual-checked binary64 solves](validation/arm-graft-solve-20261219.md).
+If a trial misses the original tolerance, aioi repeats the solve
+in extended precision.
 
 For undated analyses with complete detection and exactly zero transfer
 and loss, aioi can identify impossible SPR placements from the mapped

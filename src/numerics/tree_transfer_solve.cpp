@@ -432,8 +432,7 @@ bool dd_rounding_bin(DoubleDouble value,double relative_error) {
     return midpoint_distance-std::abs(low)>high*relative_error;
 }
 }
-bool TreeTransferSolve::arm_round_certified(std::vector<double>& result,double tolerance,bool audit) const {
-    timing_count(TimingCounter::arm_dd_attempts);
+TreeTransferSolve::ArmPrecisionTrial& TreeTransferSolve::arm_work() const {
     if(!arm_precision_ || !arm_precision_.unique()) {
         ArmPrecisionTrial work;
         work.inverse_diagonal.reserve(size_);
@@ -445,7 +444,11 @@ bool TreeTransferSolve::arm_round_certified(std::vector<double>& result,double t
         if(work.eligible) work.solution.resize(size_);
         arm_precision_=std::make_shared<ArmPrecisionTrial>(std::move(work));
     }
-    auto& work=*arm_precision_;
+    return *arm_precision_;
+}
+bool TreeTransferSolve::arm_round_certified(std::vector<double>& result,double tolerance,bool audit) const {
+    timing_count(TimingCounter::arm_dd_attempts);
+    auto& work=arm_work();
     if(!work.eligible) return false;
     bool eligible=true;
     double norm=0.;
@@ -708,6 +711,125 @@ std::vector<double> TreeTransferSolve::positive_witness(double margin) const {
     for(auto id:leaves_) check(id,0.);
     return h;
 }
+#if AIOI_ARM_DD_TRANSFER
+TreeTransferSolve::ArmPrecisionTrial& TreeTransferSolve::graft_work() const {
+    auto& work=arm_work();
+    auto& gain=work.compact;
+    if(gain.empty()) {
+        gain.reserve(size_);
+        for(std::size_t i=0;i<size_;++i)
+            gain.push_back({static_cast<double>(node_gain_[i]),static_cast<double>(total_gain_[i]),
+                            static_cast<double>(left_gain_[i]),static_cast<double>(right_gain_[i])});
+    }
+    return work;
+}
+bool TreeTransferSolve::graft_proposal(std::vector<double>& rhs) const {
+    auto& work=graft_work();
+    if(!work.eligible) return false;
+    auto& node=work.solution;
+    const auto& gain=work.compact;
+    double norm=0.;
+    for(const auto v:rhs) {
+        if(!(v>=0. && std::isfinite(v))) return false;
+        norm=std::max(norm,v);
+    }
+    if(norm<1.e-100) return false;
+    auto& total=original_rhs_;
+    total.resize(size_);
+    node_source_.resize(size_);
+    const DoubleDoubleScratch pairs{node_source_};
+    for(auto id:leaves_)
+        node[id]=total[id]=rhs[id]*work.inverse_diagonal[id][0];
+    for(std::size_t k=0;k<forks_.size();++k) {
+        const auto& f=forks_[k];
+        const auto id=f.id,l=f.left,r=f.right;
+        const double p=work.inverse_fork_pivot[k][0];
+        const double ul=(total[l]+gain[l].total*total[r])*p;
+        const double ur=(total[r]+gain[r].total*total[l])*p;
+        pairs.put(id,{ul,ur});
+        node[id]=(rhs[id]+left_[id]*(gain[l].node*ur+node[l])+
+                          right_[id]*(gain[r].node*ul+node[r]))*work.inverse_diagonal[id][0];
+        total[id]=node[id]+ul+ur;
+    }
+    total[root_]=0.;
+    for(auto it=forks_.rbegin();it!=forks_.rend();++it) {
+        const auto id=it->id;
+        const auto incoming=total[id];
+        const auto [ul,ur]=pairs.get(id);
+        total[it->left]=gain[id].right*incoming+ur;
+        total[it->right]=gain[id].left*incoming+ul;
+    }
+    double largest=0.;
+    for(std::size_t i=0;i<size_;++i) {
+        node[i]+=gain[i].node*total[i];
+        if(!(node[i]>=0. && std::isfinite(node[i]))) return false;
+        largest=std::max(largest,node[i]);
+    }
+    // The RHS stays unmodified until the result passes an independent
+    // residual check at the same tolerance as the full-precision solver.
+    if(!nominal_residual_certified(node,rhs,largest,norm,1.e-12*norm) &&
+       !residual_enclosed(node,rhs,1.e-12*norm)) return false;
+    std::copy(node.begin(),node.end(),rhs.begin());
+    return true;
+}
+#endif
+void TreeTransferSolve::solve_graft_inplace(std::vector<double>& rhs) const {
+#if AIOI_ARM_DD_TRANSFER
+    static const bool enabled=std::getenv("AIOI_TEST_ARM_DD_SOLVE")==nullptr;
+    if(enabled && size_>=1023 && rhs.size()==size_ && !MemoryBudget::current() &&
+       normal_arm_fp_environment() && graft_proposal(rhs)) return;
+#endif
+    solve_inplace(rhs,1.e-12);
+}
+
+std::vector<double> TreeTransferSolve::solve_graft_transposed(const std::vector<double>& rhs) const {
+#if AIOI_ARM_DD_TRANSFER
+    static const bool enabled=std::getenv("AIOI_TEST_ARM_TRANSPOSE_RESIDUAL")==nullptr;
+    if(enabled && size_>=1023 && rhs.size()==size_ && !MemoryBudget::current() && normal_arm_fp_environment()) {
+        auto& work=graft_work();
+        if(!work.eligible) return solve_transposed(rhs);
+        const auto& gain=work.compact;
+        auto& incoming=original_rhs_;
+        incoming.resize(size_);
+        double norm=0.;
+        for(std::size_t i=0;i<size_;++i) {
+            if(!(rhs[i]>=0. && std::isfinite(rhs[i]))) return solve_transposed(rhs);
+            norm=std::max(norm,rhs[i]);
+            incoming[i]=gain[i].node*rhs[i];
+        }
+        if(norm<1.e-100) return solve_transposed(rhs);
+        for(const auto& f:forks_)
+            incoming[f.id]+=gain[f.id].right*incoming[f.left]+gain[f.id].left*incoming[f.right];
+        std::vector<double> result(size_);
+        auto& total=work.solution;
+        total[root_]=0.;
+        for(std::size_t k=forks_.size();k--;) {
+            const auto& f=forks_[k];
+            const auto id=f.id,l=f.left,r=f.right;
+            const auto source=(rhs[id]+result[id]+total[id])*work.inverse_diagonal[id][0];
+            result[id]=source;
+            result[l]=left_[id]*source;
+            result[r]=right_[id]*source;
+            const auto ls=incoming[r]+total[id]+gain[r].node*result[r];
+            const auto rs=incoming[l]+total[id]+gain[l].node*result[l];
+            total[l]=(ls+gain[r].total*rs)*work.inverse_fork_pivot[k][0];
+            total[r]=(rs+gain[l].total*ls)*work.inverse_fork_pivot[k][0];
+        }
+        for(auto id:leaves_)
+            result[id]=(rhs[id]+result[id]+total[id])*work.inverse_diagonal[id][0];
+        node_source_.resize(size_);left_source_.resize(size_);
+        // Require the original residual enclosure before using this
+        // lower precision proposal. Fallback solves redo the whole RHS.
+        timing_count(TimingCounter::arm_transpose_checks);
+        if(transposed_residual_enclosed(result,rhs,1.e-12*norm)) {
+            timing_count(TimingCounter::arm_transpose_certified);
+            return result;
+        }
+    }
+#endif
+    return solve_transposed(rhs);
+}
+
 // Reverse accumulation through the linear factored solve. For y=A^-T b,
 // the returned doubles must also satisfy the original transposed equations.
 std::vector<double> TreeTransferSolve::solve_transposed(const std::vector<double>& rhs,double tolerance) const {
@@ -793,6 +915,7 @@ std::size_t TreeTransferSolve::working_memory_bytes() const {
     for(const auto* vector:std::array<const std::vector<long double>*,9>{&total_gain_,&node_gain_,&left_gain_,&right_gain_,&denominator_,&node_source_,&left_source_,&right_source_,&incoming_}) bytes+=vector->capacity()*sizeof(long double);
     if(arm_precision_) {
         const auto& work=*arm_precision_;
+        bytes+=work.compact.capacity()*sizeof(ArmPrecisionTrial::Gain);
         bytes+=sizeof(ArmPrecisionTrial)+work.solution.capacity()*sizeof(double);
         bytes+=(work.inverse_diagonal.capacity()+work.inverse_fork_pivot.capacity())*sizeof(ArmPrecisionTrial::DD);
     }

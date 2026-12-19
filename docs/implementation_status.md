@@ -1,3 +1,17 @@
+## December 19 — Residual-checked ARM solves for placement scores
+
+Large factored placement scores on eligible Linux AArch64 builds can
+try a binary64 solution before falling back to extended precision.
+At η = 0 the speed ratios were 1.90–3.25× for fixed parameters and
+1.09–1.13× for ML. At positive η the transposed trial gave 1.33–1.67×
+and the forward trial another 1.13–1.27×. In [26 capped pairs](validation/arm-graft-solve-20261219.md)
+all scores, traces and fitted trees matched (RF 0). The best positions
+were unchanged in four direct score comparisons.
+
+Shirokane builds passed 79/79 native tests. Apple Release passed
+113/113 tests with references. Its [560 fresh five-method runs](five_method_comparison.md)
+exercise the portable path.
+
 ## December 19 — Direct terminal scores in positive-η SPR
 
 The factored X1 scorer reuses a cut's inside row across targets of

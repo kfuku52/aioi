@@ -164,10 +164,12 @@ double DtlGraftWorkspace<Width>::normalize(Row& row) const {
 template<std::size_t Width>
 void DtlGraftWorkspace<Width>::multiply(const Row& rhs, Row& result, bool transpose, unsigned lane) const {
     if constexpr (Width==0) {
-        if (transpose) result=factors_[lane].solve_transposed(rhs);
+        if (transpose) result=model_.eta>0 ?
+            factors_[lane].solve_graft_transposed(rhs) : factors_[lane].solve_transposed(rhs);
         else {
             result=rhs;
-            factors_[lane].solve_inplace(result,1e-12);
+            if(model_.eta>0) factors_[lane].solve_graft_inplace(result);
+            else factors_[lane].solve_inplace(result,1e-12);
         }
         return;
     }
@@ -635,6 +637,7 @@ bool DtlGraftLikelihood::workspace_fits(const Tree& tree, std::size_t states, un
             // full rows. Every species node still has a lookup slot.
             const auto leaves=std::min((nodes+1)/2,(states+1)/2);
             if(!charge(lanes*states,64) || !charge(lanes*leaves,2*row_bytes)) return false;
+            if(!charge(lanes*states,4*sizeof(double))) return false;
             if(!charge(nodes,4*row_bytes+lanes*192) || !charge(lanes*(11*depth+48),row_bytes)) return false;
         } else if(!charge(nodes,lanes*(row_bytes+64)) || !charge(lanes*48,row_bytes)) return false;
     }

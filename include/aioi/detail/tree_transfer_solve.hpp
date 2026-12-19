@@ -21,6 +21,9 @@ public:
     // approximate solve to attain a small absolute unit-RHS residual.
     std::vector<double> positive_witness(double margin) const;
     std::vector<double> solve_transposed(const std::vector<double>& rhs,double tolerance=1e-12) const;
+    // Nonnegative adjoints used in the optional graft scorer only.
+    std::vector<double> solve_graft_transposed(const std::vector<double>& rhs) const;
+    void solve_graft_inplace(std::vector<double>&) const;
     std::size_t working_memory_bytes() const;
 private:
     struct Fork {NodeId id,left,right;bool left_leaf,right_leaf,symmetric_cherry;};
@@ -37,9 +40,14 @@ private:
         using DD=std::array<double,2>;
         std::vector<DD> inverse_diagonal,inverse_fork_pivot;
         std::vector<double> solution;
+        struct Gain { double node,total,left,right; };
+        std::vector<Gain> compact;
         bool eligible=true;
     };
     mutable std::shared_ptr<ArmPrecisionTrial> arm_precision_;
+    ArmPrecisionTrial& arm_work() const;
+    ArmPrecisionTrial& graft_work() const;
+    bool graft_proposal(std::vector<double>&) const;
     bool arm_round_certified(std::vector<double>&,double,bool) const;
     std::array<double,4> residual_coefficients_{};
     void solve_impl(std::vector<double>&,double,bool verify_residual) const;

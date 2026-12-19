@@ -105,6 +105,19 @@ void transposed_known_solution() {
     const auto attempted=counts[static_cast<std::size_t>(aioi::TimingCounter::arm_transpose_checks)];
     const auto accepted=counts[static_cast<std::size_t>(aioi::TimingCounter::arm_transpose_certified)];
     if(attempted) expect(attempted==4 && accepted==2,"Transposed residual test must exercise both numerical checks");
+    for(double scale : {1., -0.125, 1.e-125, 0., 5., 1.e-76}) {
+        std::vector<double> b(n);
+        for(std::size_t i=0;i<n;++i) b[i]=scale*static_cast<double>((i*139)%101)/101.;
+        auto tmp=b;
+        system.solve_graft_inplace(tmp);
+        compare(tmp,system.solve(b,1.e-12),1.e-12);
+        const auto ref=system.solve_transposed(b);
+        const auto proposal=system.solve_graft_transposed(b);
+        compare(proposal,ref,1.e-12);
+        const auto copy=system;
+        compare(copy.solve_graft_transposed(b),ref,1.e-12);
+        compare(system.solve_transposed(b),ref,1.e-12);
+    }
 }
 }
 int main() {try {

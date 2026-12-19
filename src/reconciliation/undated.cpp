@@ -1631,7 +1631,7 @@ struct detail::SprDtlNeighborhood::Workspace {
             rhs[f.right] += weight * sibling.inside.values[f.left];
         }
         Inside result;
-        result.values = factor.solve_transposed(rhs);
+        result.values = factor.solve_graft_transposed(rhs);
         result.log_scale = parent.log_scale + sibling.inside.log_scale;
         normalize(result);
         return result;
@@ -1745,7 +1745,7 @@ struct detail::SprDtlNeighborhood::Workspace {
             }
         };
         Inside top;
-        top.values = factors.front()->solve_transposed(config.q);
+        top.values = factors.front()->solve_graft_transposed(config.q);
         normalize(top);
         std::vector<Visit> tasks;
         tasks.push_back({tree.root, std::move(top)});
@@ -1910,7 +1910,7 @@ struct detail::SprDtlNeighborhood::Workspace {
         }
         // Transpose the root likelihood through the unchanged part of the tree once.
         Inside top;
-        top.values = factors[0]->solve_transposed(config.q);
+        top.values = factors[0]->solve_graft_transposed(config.q);
         normalize(top);
         std::vector<Inside> anchor_weights(tree.nodes.size());
         std::vector<Visit> branches;
