@@ -122,18 +122,16 @@ bulk cursor work with the control used for the full panels above.
 
 ### Two-clade bound and both cursor operations
 
-Build 136537066, 10,800 s per arm, 2/4 pairs verified. Binaries `59061fe843d00ec1` → `4a0a64ac67b126fe`.
+Build 136537066, 10,800 s per arm, 4/4 pairs verified. Binaries `59061fe843d00ec1` → `4a0a64ac67b126fe`.
 
 | Job | Input | Fit | Order | Wall s | CPU s | Peak MiB | Other cores | Speed ratio | B removals |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 136537067.1 | B DNA | Fixed | AB | 1511.33 → 335.61 | 3984.60 → 630.92 | 5790.88 → 5805.38 | 0.81 → 1.25 | 4.503× | 398991835 |
 | 136537067.2 | B DNA | Fixed | BA | 1373.33 → 304.23 | 4015.56 → 635.47 | 5790.62 → 5805.38 | 0.34 → 0.48 | 4.514× | 398991835 |
+| 136537068.3 | B AA | Fixed | BA | 2304.34 → 466.93 | 8672.09 → 970.87 | 9534.31 → 9538.44 | 0.36 → 1.32 | 4.935× | 398991996 |
+| 136537068.4 | B AA | Fixed | AB | 2250.39 → 450.97 | 8579.08 → 955.28 | 9534.38 → 9539.75 | 0.16 → 0.88 | 4.990× | 398991996 |
 
 | Input | Fit | Sequence log L | Reconciliation log L | Objective | RF to start | RF to truth |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | B DNA | Fixed | -2,791,163.150082 | -23,357.001169 | -2,814,520.151251 | 2 | 44 |
-
-Awaiting a verified pair
-
-- 136537068.3 (large-b-aa). B partial (466.93 s, 9,538 MiB), A partial (2,304.34 s, 9,534 MiB). Independent replay pending.
-- 136537068.4 (large-b-aa). A partial (2,250.39 s, 9,534 MiB), B partial (450.97 s, 9,540 MiB). Independent replay pending.
+| B AA | Fixed | -1,281,060.370676 | -23,357.090771 | -1,304,417.461447 | 2 | 76 |
