@@ -230,6 +230,43 @@ int main() {try {
         expect(r.stop_reason=="no-improving-tested-move"&&r.evaluations==moves+1&&r.completed_neighborhoods==1,
                "A fully scored fixed neighborhood should finish without a repeated scan");
         identical(r.tree,zero);
+        // A conserved alignment at the branch-length boundary forces a
+        // flat parameter update. The test environment enables compact
+        // ranking here, including ties and individually refined proposals.
+        auto refit=[&](bool streamed,std::size_t cap,std::size_t& at_fit) {
+            aioi::SequenceLikelihood likelihood(conserved,aioi::make_substitution(
+                aioi::parse_model("JC",aioi::Datatype::dna),aioi::Datatype::dna));
+            aioi::SearchModel model{likelihood,nullptr,0,{},{}};
+            model.fit_parameters=[&](const auto&,auto&,std::size_t& used,std::size_t) {
+                at_fit=used;
+                return true;
+            };
+            auto config=options;
+            config.optimize_branches=true;
+            config.max_rounds=1;
+            config.max_evaluations=cap;
+            config.stream_spr=streamed;
+            config.candidate_refinements=2;
+            return aioi::search_joint(zero,model,config);
+        };
+        std::size_t fitted_at=0;
+        const auto complete=refit(false,50000,fitted_at);
+        expect(fitted_at>moves && !complete.budget_exhausted &&
+               complete.evaluations>=fitted_at+moves,"Missing complete plateau rescore");
+        // Include every interruption during the intervening branch
+        // update and the NNI prefix and SPR replay on this small tree.
+        std::vector<std::size_t> limits{complete.evaluations+1};
+        for(std::size_t offset=1;offset<=3*moves;++offset) limits.push_back(fitted_at+offset);
+        for(auto cap:limits) {
+            std::size_t at_a=0,at_b=0;
+            const auto a=refit(false,cap,at_a),b=refit(true,cap,at_b);
+            identical(a.tree,b.tree);
+            expect(at_a==fitted_at && at_a==at_b && a.evaluations==b.evaluations &&
+                   a.topology_candidates==moves && a.topology_candidates==b.topology_candidates &&
+                   a.stop_reason==b.stop_reason && a.trace==b.trace && a.score.objective==b.score.objective &&
+                   a.accepted_moves==b.accepted_moves && a.branch_updates==b.branch_updates,
+                   "Compact plateau replay changed scoring, ordering or accounting");
+        }
     }
     const auto alignment=aioi::parse_fasta(">a\nACGTNRACGTAC\n>b\nACGTR?ACGTTC\n>c\nTCGTN-ACGTGC\n>d\nTCGTNYACGTGC\n","dna");
     aioi::QualityResult quality;for(const auto& label:species.leaf_labels()) quality.species[label].detection=.8;

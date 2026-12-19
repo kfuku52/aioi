@@ -1,3 +1,22 @@
+## December 20 — Reuse scoring code for a second unrestricted pass
+
+After a flat parameter update the compact SPR ranking can use the
+same screening algorithms with freshly prepared model state. The NNI
+prefix can also use cached scores computed under that model. Proposals
+whose own branches have been refined still use their saved trees. The
+[controlled replay](validation/streamed-rescoring-20261220.md) covered
+19,996 NNI and 1,600,007 SPR positions twice on 10,000 tips.
+Across four partial pairs the diagnostic ran 14.1–15.7× faster on
+DNA and 4.76–4.93× faster on protein. All saved candidate identities,
+rank order, final trees, parameters and traces matched. The largest
+NNI score difference was below 2.8e-9. Full default-stop ML searches
+are separate measurements.
+
+Apple Release passed 113/113 tests, including a flat-fit regression
+against explicit trees under interrupted and complete searches. The
+[five-method comparison](five_method_comparison.md) matched all 560
+scientific records and 336 fitted states and traces.
+
 ## December 20 — Cache outside messages on complete sparse scans
 
 A sparse cut can start below the root when an unrestricted neighborhood
