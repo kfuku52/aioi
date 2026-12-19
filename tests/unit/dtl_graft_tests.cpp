@@ -79,6 +79,10 @@ void check_workspace_widths(const aioi::Tree& genes) {
             aioi::UndatedDtl twins(species,quality,mapping,{.14,.13,.16},"crown");
             check_neighborhood(genes,twins,twins,0,.35);
             check_neighborhood(genes,twins,twins,0,1.);
+            // The same terminal row can appear at multiple depths. Its
+            // parent and grandparent contributions are target-specific.
+            const auto ladder=aioi::parse_newick("(a,(g,(b,(h,(c,(i,(d,(j,(e,f)))))))));",false);
+            check_neighborhood(ladder,twins,twins,0,.35);
         }
         if (tips > 256 && Graft::minimum_placements(model,1893)!=3786)
             throw std::runtime_error("Factored graft threshold did not account for gene tree size");

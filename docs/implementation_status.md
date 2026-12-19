@@ -1,3 +1,18 @@
+## December 19 — Direct terminal scores in positive-η SPR
+
+The factored X1 scorer reuses a cut's inside row across targets of
+the same species and omits the projection below a leaf. In
+[six paired comparisons](validation/x1-terminal-targets-20261219.md)
+at 820,000 evaluations, wall time fell by 7.9–13.4% with up to
+236.8 MiB more peak RSS. All trees, scores, models and
+ordered traces matched (RF 0). The partial scans held the substitution
+and DTLX parameters fixed.
+
+The corrected ARM build passed 79/79 native tests, the integrated
+Apple Release build passed 113/113 with references, and the
+[five-method comparison](five_method_comparison.md) verified 560
+fresh runs.
+
 ## December 19 — Factored reconciliation for positive η and transfer
 
 Large unrestricted DTLX scans can use the factored species solver
