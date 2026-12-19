@@ -26,6 +26,7 @@
     FLT_EVAL_METHOD == 0 && FLT_RADIX == 2 && LDBL_MANT_DIG == 113 && DBL_MANT_DIG == 53 && \
     __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__ && \
     defined(NDEBUG) && defined(__OPTIMIZE__) && !defined(__FAST_MATH__)
+#include <arm_neon.h>
 #define AIOI_ARM_DD_TRANSFER 1
 #endif
 
@@ -723,16 +724,34 @@ TreeTransferSolve::ArmPrecisionTrial& TreeTransferSolve::graft_work() const {
     }
     return work;
 }
+namespace {
+// Graft vectors are nonnegative. Min/max propagate NaNs. Invalid
+// vectors request the usual checked solve, including on the scalar tail.
+double graft_maximum(const std::vector<double>& row) {
+    auto lo=vdupq_n_f64(0.),hi=lo,lo2=lo,hi2=hi;
+    std::size_t i=0;
+    for(;i+4<=row.size();i+=4) {
+        const auto a=vld1q_f64(row.data()+i),b=vld1q_f64(row.data()+i+2);
+        lo=vminq_f64(lo,a);
+        hi=vmaxq_f64(hi,a);
+        lo2=vminq_f64(lo2,b);
+        hi2=vmaxq_f64(hi2,b);
+    }
+    double peak=vmaxvq_f64(vmaxq_f64(hi,hi2));
+    if(!(vminvq_f64(vminq_f64(lo,lo2))>=0.) || !std::isfinite(peak)) return -1.;
+    for(;i<row.size();++i) {
+        if(!(row[i]>=0.) || !std::isfinite(row[i])) return -1.;
+        peak=std::max(peak,row[i]);
+    }
+    return peak;
+}
+}
 bool TreeTransferSolve::graft_proposal(std::vector<double>& rhs) const {
     auto& work=graft_work();
     if(!work.eligible) return false;
     auto& node=work.solution;
     const auto& gain=work.compact;
-    double norm=0.;
-    for(const auto v:rhs) {
-        if(!(v>=0. && std::isfinite(v))) return false;
-        norm=std::max(norm,v);
-    }
+    const double norm=graft_maximum(rhs);
     if(norm<1.e-100) return false;
     auto& total=original_rhs_;
     total.resize(size_);
@@ -759,12 +778,9 @@ bool TreeTransferSolve::graft_proposal(std::vector<double>& rhs) const {
         total[it->left]=gain[id].right*incoming+ur;
         total[it->right]=gain[id].left*incoming+ul;
     }
-    double largest=0.;
-    for(std::size_t i=0;i<size_;++i) {
-        node[i]+=gain[i].node*total[i];
-        if(!(node[i]>=0. && std::isfinite(node[i]))) return false;
-        largest=std::max(largest,node[i]);
-    }
+    for(std::size_t i=0;i<size_;++i) node[i]+=gain[i].node*total[i];
+    const double largest=graft_maximum(node);
+    if(largest<0.) return false;
     // The RHS stays unmodified until the result passes an independent
     // residual check at the same tolerance as the full-precision solver.
     if(!nominal_residual_certified(node,rhs,largest,norm,1.e-12*norm) &&
@@ -791,13 +807,9 @@ std::vector<double> TreeTransferSolve::solve_graft_transposed(const std::vector<
         const auto& gain=work.compact;
         auto& incoming=original_rhs_;
         incoming.resize(size_);
-        double norm=0.;
-        for(std::size_t i=0;i<size_;++i) {
-            if(!(rhs[i]>=0. && std::isfinite(rhs[i]))) return solve_transposed(rhs);
-            norm=std::max(norm,rhs[i]);
-            incoming[i]=gain[i].node*rhs[i];
-        }
+        const double norm=graft_maximum(rhs);
         if(norm<1.e-100) return solve_transposed(rhs);
+        for(std::size_t i=0;i<size_;++i) incoming[i]=gain[i].node*rhs[i];
         for(const auto& f:forks_)
             incoming[f.id]+=gain[f.id].right*incoming[f.left]+gain[f.id].left*incoming[f.right];
         std::vector<double> result(size_);

@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <cmath>
 #include <iostream>
+#include <limits>
 #include <random>
 #include <stdexcept>
 
@@ -105,6 +106,25 @@ void transposed_known_solution() {
     const auto attempted=counts[static_cast<std::size_t>(aioi::TimingCounter::arm_transpose_checks)];
     const auto accepted=counts[static_cast<std::size_t>(aioi::TimingCounter::arm_transpose_certified)];
     if(attempted) expect(attempted==4 && accepted==2,"Transposed residual test must exercise both numerical checks");
+    // Exercise both vector pairs and the scalar tail of the graft
+    // maximum. Invalid proposals must reach the checked solve.
+    for(auto index : {std::size_t{0},std::size_t{3},n-1}) {
+        for(double value : {std::numeric_limits<double>::quiet_NaN(),
+                            std::numeric_limits<double>::infinity()}) {
+            for(bool transpose : {false,true}) {
+                auto b=std::vector<double>(n,1.);
+                b[index]=value;
+                bool rejected=false;
+                try {
+                    if(transpose) (void)system.solve_graft_transposed(b);
+                    else system.solve_graft_inplace(b);
+                } catch(const aioi::Error& e) {
+                    rejected=e.code()==aioi::ExitCode::numerical;
+                }
+                expect(rejected,"Nonfinite graft RHS escaped numerical validation");
+            }
+        }
+    }
     for(double scale : {1., -0.125, 1.e-125, 0., 5., 1.e-76}) {
         std::vector<double> b(n);
         for(std::size_t i=0;i<n;++i) b[i]=scale*static_cast<double>((i*139)%101)/101.;

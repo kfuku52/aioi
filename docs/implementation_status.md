@@ -1,3 +1,19 @@
+## December 20 — Arm checks for DTLX graft vectors
+
+[Four radius-four comparisons](validation/graft-vector-peaks-20261220.md)
+on 10,000 tips with fixed lengths and rates on eight Neoverse-N1
+cores measured median wall ratios of 1.050× for graft scoring
+and 1.013× overall. The median CPU ratio was 1.017×. Each run
+covered one complete local pass. Each pair had identical scores,
+models, trees with lengths, evaluation counts and traces, with
+RF zero. There was one timing pair per input.
+
+The Linux AArch64 build passed 79 native tests. A separate Apple
+vector check matched all 523,341 scalar results. Apple Release
+passed 113/113 tests with the references and nonfinite-RHS cases.
+The [five-method comparison](five_method_comparison.md) matched
+560 records and 336 fitted states and traces.
+
 ## December 20 — Four-row DNA projections for compact Arm fits
 
 On eight Neoverse-N1 workers the [GTR+R4 initial-search comparison](validation/dna-row-fit-20261220.md)
