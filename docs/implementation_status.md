@@ -1,3 +1,20 @@
+## December 20 — Ordered Arm projections on medium LG SPR scans
+
+The [eight-core LG+R4 tests](validation/medium-lg-spr-20261220.md)
+on Shirokane reduced elapsed time in all eight verified pairs
+out of ten at two million evaluations. Median ratios were
+1.217× overall, 1.417× for CPU time and 1.779× for midpoint
+scoring. The 524-tip family took 1,046.48 s after 1,232.30 s
+and the 401-tip family took 433.82 s after 557.34 s. Likelihoods,
+branch lengths, models and traces matched and pairwise RF was
+zero. Peak RSS increased by 260 MiB for OG0000057. Longer runs
+use separate measurements through the usual stopping rule.
+
+The Linux AArch64 pilot passed 79/79 native tests with projection
+checks. Apple Release passed 113/113 reference-enabled tests. The
+[five-method comparison](five_method_comparison.md) verified all
+560 records and 336 fitted models with ordered traces.
+
 ## December 20 — Parallel cold rate trials for large undated DTLX fits
 
 Partition disjoint postorder intervals over up to eight solvers

@@ -888,6 +888,9 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                     for(std::size_t i=first;i<last;++i) {
                         const auto mask=patterns.masks[begin+i][taxon[id]];
                         const auto state=static_cast<unsigned>(std::countr_zero(mask));
+                        // The medium workspace also reads an unprojected
+                        // sister after a cut. Keep the leaf row in its slot.
+                        if(!inside.empty()) inside[id*block+i]=tip_likelihood<States>(mask);
                         auto& full_row=active_full[id*block+i];
                         auto& half_row=active_half[id*block+i];
                         if(state<States && std::has_single_bit(mask)) {
@@ -1610,9 +1613,13 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                 std::ranges::equal(model.empirical_exchangeabilities,lg_exchangeabilities);
 #endif
 #if AIOI_ARM_PROTEIN_SPR
-        if constexpr(States==20) if((large_broad_protein || large_local) && !MemoryBudget::current() &&
-             std::ranges::equal(model.empirical_exchangeabilities,lg_exchangeabilities))
-            arm_projection=arm_protein_spr_mode();
+        if constexpr(States==20) {
+            const bool medium=model.free_rate && patterns.taxa.size()>=400 && patterns.taxa.size()<1000 &&
+                (radius==0 || radius==4) && requested_workers>=4;
+            if((large_broad_protein || large_local || medium) && !MemoryBudget::current() &&
+               std::ranges::equal(model.empirical_exchangeabilities,lg_exchangeabilities))
+                arm_projection=arm_protein_spr_mode();
+        }
 #endif
         cuts.clear();
         // Every prior prepare/scoring worker has joined. Their address

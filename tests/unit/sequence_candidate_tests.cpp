@@ -412,11 +412,14 @@ void check_medium_workers(bool aa, std::size_t tips) {
     aioi::SequenceLikelihood reference(data,model,false);
     const auto& patterns=reference.compressed_patterns();
     expect(patterns.masks.size()==data.sites,"Medium SPR fixture lost its short last block");
-    for(std::size_t radius:{0,2}) {
+    // The medium LG path also builds the residual tree after a
+    // radius-four cut. Exercise both single-state and ambiguous leaves.
+    for(std::size_t radius:{0,2,4}) {
+        if(radius==4 && !aa) continue;
         aioi::detail::SprSequenceLikelihood serial(tree,patterns,model,radius,1);
         aioi::detail::SprSequenceLikelihood parallel(tree,patterns,model,radius,8);
         aioi::SprCandidates candidates(tree,radius);
-        const bool replay=!radius && !aa;
+        const bool replay=!radius;
         for(unsigned sample=0;sample<(replay?32u:24u);++sample) {
             expect(candidates.next(),"Missing medium-tree SPR placement");
             const auto move=candidates.move();
