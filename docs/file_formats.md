@@ -138,6 +138,14 @@ sequence and reconciliation workers with at least eight threads,
 8,192 placements and 8,192 remaining evaluations. The additional
 workspaces can increase peak memory. Explicit memory limits retain
 the existing streaming behavior for these sizes.
+
+For positive η and transfer, eligible unrestricted four-category
+FreeRate DTLX scans at 8,192–10,000 tips can share
+[reconciliation calculations across a cut](validation/factored-x1-spr-20261219.md).
+This requires more than 511 species-tree nodes, at least eight workers,
+the default inside cache and no explicit CPU or memory limit.
+The optional scorer has a separate workspace ceiling of 4 GiB.
+
 For undated analyses with complete detection and exactly zero transfer
 and loss, aioi can identify impossible SPR placements from the mapped
 species, including all permitted X1 rotations. This requires at least

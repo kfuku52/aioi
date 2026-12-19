@@ -33,6 +33,7 @@ struct DtlGraftModel {
 };
 class DtlGraftLikelihood {
   public:
+    static constexpr std::size_t dense_max_states = 511;
     virtual ~DtlGraftLikelihood() = default;
     // The source tree must outlive the round. An unavailable or poorly
     // conditioned species operator leaves the ordinary DTL scorer in charge.
@@ -48,7 +49,6 @@ class DtlGraftLikelihood {
 
 private:
     static constexpr std::size_t small_max_states = 63;
-    static constexpr std::size_t dense_max_states = 511;
     static bool workspace_fits(const Tree&, std::size_t species_nodes, unsigned workers, std::size_t radius,
                                const TreeTransferSolve*, std::size_t budget, bool x1);
     static std::unique_ptr<DtlGraftLikelihood> build(const Tree&, DtlGraftModel, unsigned workers, std::size_t radius);

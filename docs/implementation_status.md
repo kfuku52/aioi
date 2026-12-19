@@ -1,3 +1,18 @@
+## December 19 — Factored reconciliation for positive η and transfer
+
+Large unrestricted DTLX scans can use the factored species solver
+and reuse joins and adjoints on a cut. In
+[paired Shirokane tests](validation/factored-x1-spr-20261219.md),
+factored scoring gave 10.10–11.64× at 80,000 evaluations. Reuse then
+reduced wall time by 15.6–26.3% at 820,000. All 12 matched pairs
+kept the same tree, scores, branch lengths and trace (RF 0).
+One additional control hit its wall cap and is reported separately.
+These are fixed-parameter, partial searches on simulations.
+
+The ARM builds passed 79/79 native tests. The integrated M2 Max
+Release build passed 113/113 including reference tests and all
+560 fresh [five-method runs](five_method_comparison.md).
+
 ## December 19 — One-state reconciliation in sparse SPR scans
 
 With zero transfer and loss, complete detection and zero extinction,

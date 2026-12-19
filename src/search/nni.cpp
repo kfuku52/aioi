@@ -1550,7 +1550,8 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                options.inside_cache.bytes<InsideCacheLimits{}.bytes || options.inside_cache.entries<InsideCacheLimits{}.entries ||
                !options.spr_adaptive_fitting || options.mad_rooting || (model.eta!=0 && (radius || !options.spr_batching))) return {};
             const auto* undated=dynamic_cast<const UndatedDtl*>(model.reconciliation);
-            if(!undated || radius>4) return {};
+            if(!undated || radius>4 || (model.eta>0 &&
+               undated->extinction().size()>detail::DtlGraftLikelihood::dense_max_states)) return {};
             const auto minimum=detail::DtlGraftLikelihood::minimum_placements(*undated,current.nodes.size());
             if(!minimum || (*minimum && (options.max_evaluations-result.evaluations<*minimum ||
                                          !has_placements(*minimum)))) return {};
@@ -1608,6 +1609,20 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             const unsigned sequence_lanes=available/4;
             auto x1_grafts=model.eta>0 && !radius && (batch_sequence || medium_positive_spr) && !filter && size?
                 prepare_dtl_grafts(true,0,has_placements):nullptr;
+            // A large positive-X1 cut needs a factored species solver.
+            // Amortize the inside and outside sweeps over two full cuts.
+            // Leave short scans and explicit memory plans on the scalar path.
+            if(!x1_grafts && !filter && !learn && !radius && !lossless_x1 && large_broad_spr &&
+               taxa>=8192 && model.eta>0 && !options.mad_rooting && !model.local_msc &&
+               available>=8 && !detail::CpuBudget::cpu_limited() && !MemoryBudget::current() &&
+               options.inside_cache.bytes==InsideCacheLimits{}.bytes &&
+               options.inside_cache.entries==InsideCacheLimits{}.entries &&
+               options.max_evaluations-result.evaluations>=2*current.nodes.size()) {
+                if(const auto* dtl=dynamic_cast<const UndatedDtl*>(model.reconciliation);
+                   dtl && dtl->extinction().size()>detail::DtlGraftLikelihood::dense_max_states && dtl->supports_positive_nni_workers())
+                    x1_grafts=detail::DtlGraftLikelihood::make(*dtl,current,available,0,
+                        std::size_t{4}<<30,model.eta);
+            }
             if(parallel_dtlx && !x1_grafts) {
                 if(const auto* dtl=dynamic_cast<const UndatedDtl*>(model.reconciliation);
                    dtl && (dtl->extinction().size()<63 || medium_positive_spr || positive_local))
@@ -1810,11 +1825,19 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
     __GNUC__ == 13 && defined(AIOI_ARM_ORDERED_RELEASE) && !defined(__FAST_MATH__)
             bool spr_scale_source_prepared=false;
 #endif
+            NodeId previous_cut=current.root;
             // Known zeros still advance both cursors and consume one
             // evaluation, without materializing a tree at either cursor.
             while(lossless ? candidates.next_deferred() : candidates.next()) {
                 if(track_work&&!size) work.observe(candidates.completed_prune_entries());
                 const auto move=candidates.move();
+                // A near-empty final cut costs a full per-target reverse pass.
+                // Keep the ordinary scorer for a short remaining budget.
+                if(grafts && taxa>=8192 && model.eta>0 && move.pruned!=previous_cut) {
+                    previous_cut=move.pruned;
+                    if(options.max_evaluations-result.evaluations<current.nodes.size()/64)
+                        grafts.reset();
+                }
                 if(filter && (move.pruned+move.target)%16 &&
                    nearby_scores[move.pruned][direction(move)]<original_score-2.) {
                     if(stop_cpu()) return false;

@@ -12,7 +12,7 @@ void check_score(const std::optional<aioi::ReconciliationScore>& fast,
     if (!fast || !close(fast->log_likelihood, reference.log_likelihood) ||
         !close(fast->log_unconditional, reference.log_unconditional) ||
         !close(fast->log_ascertainment_correction, reference.log_ascertainment_correction)) {
-        throw std::runtime_error("Graft score differs from full dense reconciliation");
+        throw std::runtime_error("Graft score differs from full reconciliation");
     }
 }
 
@@ -66,13 +66,20 @@ void check_workspace_widths(const aioi::Tree& genes) {
             const auto move = proposals.move();
             check_score(scorer->score(move.pruned,move.target,1),model.evaluate(proposals.view(),0));
         }
-        if (tips<=256) {
-            if (Graft::make(model,genes,4,0,1024,.25) || Graft::make(model,genes,4,4,Graft::default_workspace_bytes,.25))
-                throw std::runtime_error("X1 graft workspace bypassed its limits");
-            // Compare dense widths against the ordinary tree solver.
-            check_neighborhood(genes,model,model,0,.25);
-        } else if(Graft::make(model,genes,4,0,Graft::default_workspace_bytes,.25))
-            throw std::runtime_error("Unsupported X1 width accepted");
+        if (Graft::make(model,genes,4,0,1024,.25) || Graft::make(model,genes,4,4,Graft::default_workspace_bytes,.25))
+            throw std::runtime_error("X1 graft workspace bypassed its limits");
+        // Both dense and factored cut workspaces must reproduce the
+        // direct tree solver, including rotations through a zero weight.
+        check_neighborhood(genes,model,model,0,.25);
+        if(tips==257) {
+            check_neighborhood(genes,model,model,0,1.);
+            // Repeated sister cuts, targets and new sister leaves formed
+            // by suppressing a cut parent. Revisit prior blocks in reverse.
+            for(const auto* label:{"b","c","d","e","f","j"}) mapping[label]=mapping.at("a");
+            aioi::UndatedDtl twins(species,quality,mapping,{.14,.13,.16},"crown");
+            check_neighborhood(genes,twins,twins,0,.35);
+            check_neighborhood(genes,twins,twins,0,1.);
+        }
         if (tips > 256 && Graft::minimum_placements(model,1893)!=3786)
             throw std::runtime_error("Factored graft threshold did not account for gene tree size");
         if(tips==256) {
