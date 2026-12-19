@@ -1,3 +1,19 @@
+## December 20 — Sum site bounds across 16 ARM targets
+
+Large cached SPR panels can now use byte reductions and 16-target
+NEON lookups for conditional bounds. Rounding down and clipping
+can only loosen a bound. The [combined comparison](validation/arm-target-bounds-20261220.md)
+after sparse column allocation cut wall time by 5–12% in four
+10,000-tip one-round pairs. Scores, lengths, topology, fitted state,
+evaluation counts and trace matched in all 16 pairs across the
+component, alternative and combined tests. The alternative logarithm
+table was dropped.
+
+Apple Release passed 113/113 tests including a partially filled
+target group. Diagnostic runs agreed on all 49 retained positions
+for both alphabets. The [five-method comparison](five_method_comparison.md)
+matched 560 scientific records and 336 fitted states and traces.
+
 ## December 20 — Reuse single-state reconciliation in NNI scans
 
 With zero transfer and loss, complete detection and fixed positive η

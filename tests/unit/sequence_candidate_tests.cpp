@@ -150,8 +150,9 @@ void check_large_filtered_panels() {
 
 void check_mixed_target_bounds() {
     // The second panel reuses projections. Vary the rate mixture, edge
-    // lengths and pattern weights, including a final partial group of 64.
-    constexpr unsigned leaves=8192;
+    // lengths and pattern weights. Leave just one real target in the
+    // last 16-wide table and a partial group of 64 patterns.
+    constexpr unsigned leaves=8193;
     auto tree=aioi::parse_newick(balanced(0,leaves)+";",false);
     std::mt19937_64 random(904);
     for(auto& node:tree.nodes)

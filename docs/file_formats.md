@@ -196,6 +196,10 @@ reconciliation probability can be [eliminated by its sequence
 bound](validation/sequence-only-spr-ranks-20261220.md) outside the
 exploratory positions. The timing counter `spr_dominated_bounds`
 includes these placements.
+On supported ARM builds, filters for repeated large panels can
+[sum conservative reductions for 16 targets at a time](validation/arm-target-bounds-20261220.md).
+Only the bound uses rounded values. Surviving placements keep their
+ordinary double-precision scores.
 When a pass cannot supply a refinement shortlist, the joint score
 alone can eliminate a placement with zero reconciliation likelihood.
 The counter `spr_zero_skipped_sequence` counts the sequence evaluations

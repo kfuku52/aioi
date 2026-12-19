@@ -660,8 +660,18 @@ struct SprSequenceLikelihood::Workspace final:Impl {
     static constexpr double levels[]={.0625,.125,.25,.375,.4375,.46875,.5,.75};
     static constexpr unsigned codes=1+States*std::size(levels);
     static_assert(codes<=256);
+#if AIOI_ARM_PROTEIN_SPR
+    // One byte per downward-rounded reduction permits table lookups
+    // across 16 targets. Clipping a reduction only loosens the bound.
+    static constexpr std::size_t target_width=16;
+    static constexpr double penalty_scale=128.;
+    using PenaltyValue=std::uint8_t;
+#else
+    static constexpr std::size_t target_width=1;
     static constexpr double penalty_scale=4096.;
-    using Penalty=std::array<std::uint16_t,codes>;
+    using PenaltyValue=std::uint16_t;
+#endif
+    using Penalty=std::array<PenaltyValue,codes>;
     bool target_ready=false;
     std::vector<unsigned char> target_hint;
     std::vector<NodeId> context_root;
@@ -1138,26 +1148,79 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             for(unsigned h=0;h<std::size(levels);++h) {
                 const double reduced=1.-levels[h]*fraction;
                 const double amount=-patterns.weights[index]*std::log(reduced);
-                if(amount>1.e-8) p[1+j+h*States]=static_cast<std::uint16_t>(std::min(65535.,(amount-1.e-8)*penalty_scale));
+                if(amount>1.e-8) {
+                    constexpr double limit=std::numeric_limits<PenaltyValue>::max();
+                    p[1+j+h*States]=static_cast<PenaltyValue>(std::min(limit,(amount-1.e-8)*penalty_scale));
+                }
             }
         }
     }
+    static std::size_t padded_nodes(std::size_t n) {
+        return (n+target_width-1)/target_width*target_width;
+    }
+    std::size_t hint_position(std::size_t node,std::size_t pattern) const {
+        return ((node/target_width)*patterns.weights.size()+pattern)*target_width+node%target_width;
+    }
+#if AIOI_ARM_PROTEIN_SPR
+    void dense_penalties(Cut& cut) const {
+        // Code zero maps to 255 after subtracting one. Out-of-range
+        // table lanes return zero, including in both continuation tables.
+        static_assert((States==4 && codes==33) || (States==20 && codes==161));
+        constexpr std::size_t group=192;
+        static_assert(group*255<=std::numeric_limits<std::uint16_t>::max());
+        const auto n=patterns.masks.size();
+        cut.remaining_penalty.resize(padded_nodes(tree.nodes.size()));
+        for(std::size_t first=0;first<tree.nodes.size();first+=target_width) {
+            auto* sums=cut.remaining_penalty.data()+first;
+            const auto* hint=target_hint.data()+first*n;
+            for(std::size_t i=0;i<n;) {
+                const auto end=std::min(i+group,n);
+                auto lower=vdupq_n_u16(0),upper=vdupq_n_u16(0);
+                for(;i<end;++i) {
+                    const auto* cost=cut.penalties[i].data()+1;
+                    const auto id=vsubq_u8(vld1q_u8(hint+i*target_width),vdupq_n_u8(1));
+                    uint8x16_t v;
+                    if constexpr(States==4) v=vqtbl2q_u8(vld1q_u8_x2(cost),id);
+                    else {
+                        const auto a=vqtbl4q_u8(vld1q_u8_x4(cost),id);
+                        const auto b=vqtbl4q_u8(vld1q_u8_x4(cost+64),vsubq_u8(id,vdupq_n_u8(64)));
+                        const auto c=vqtbl2q_u8(vld1q_u8_x2(cost+128),vsubq_u8(id,vdupq_n_u8(128)));
+                        v=vorrq_u8(vorrq_u8(a,b),c);
+                    }
+                    lower=vaddw_u8(lower,vget_low_u8(v));
+                    upper=vaddw_high_u8(upper,v);
+                }
+                vst1q_u32(sums,vaddw_u16(vld1q_u32(sums),vget_low_u16(lower)));
+                vst1q_u32(sums+4,vaddw_high_u16(vld1q_u32(sums+4),lower));
+                vst1q_u32(sums+8,vaddw_u16(vld1q_u32(sums+8),vget_low_u16(upper)));
+                vst1q_u32(sums+12,vaddw_high_u16(vld1q_u32(sums+12),upper));
+            }
+        }
+    }
+#endif
     void prune_targets(Cut& cut,const Scratch& scratch) const {
         const auto bound=std::accumulate(cut.upper.begin(),cut.upper.end(),0.);
         if(!std::isfinite(bound)) return;
+#if AIOI_ARM_PROTEIN_SPR
+        dense_penalties(cut);
+#else
         const auto n=patterns.masks.size();
         cut.remaining_penalty.resize(tree.nodes.size());
+#endif
         for(const auto& step:cut.neighborhood) {
             const auto id=step.node;
             auto& threshold=cut.minimum[id];
-            if(!std::isfinite(threshold) || scratch.changed_slot[id]!=Scratch::original_slot) continue;
+            auto& penalty=cut.remaining_penalty[id];
             const auto top=context_root[id];
-            // A cut inside this context invalidates its certificate.
-            if(top==tree.root || top==*tree.nodes[cut.node].parent ||
-               scratch.changed_slot[top]!=Scratch::original_slot) continue;
+            if(!std::isfinite(threshold) || scratch.changed_slot[id]!=Scratch::original_slot ||
+               top==tree.root || top==*tree.nodes[cut.node].parent ||
+               scratch.changed_slot[top]!=Scratch::original_slot) {
+                penalty=0;
+                continue;
+            }
             const double pad=1.e-4+1.e-9*(std::abs(bound)+std::abs(threshold));
+#if !AIOI_ARM_PROTEIN_SPR
             const auto* hint=target_hint.data()+id*n;
-            std::uint32_t penalty=0;
             const auto loses=[&] {return bound-static_cast<double>(penalty)/penalty_scale+pad<threshold;};
             std::size_t i=0;
             if constexpr(States==4) {
@@ -1172,8 +1235,11 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                 }
             }
             if(!loses()) for(;i<n;++i) penalty+=cut.penalties[i][hint[i]];
-            if(loses()) threshold=INFINITY;
-            else cut.remaining_penalty[id]=penalty;
+#endif
+            if(bound-static_cast<double>(penalty)/penalty_scale+pad<threshold) {
+                threshold=INFINITY;
+                penalty=0;
+            }
         }
     }
 
@@ -1394,9 +1460,9 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                     if(!cut.remaining_penalty.empty() && cut.remaining_penalty[id]!=0) {
                         auto& remaining_loss=cut.remaining_penalty[id];
                         tail-=static_cast<double>(remaining_loss)/penalty_scale;
-                        const auto* hint=target_hint.data()+id*patterns.masks.size();
+                        const auto* hint=target_hint.data()+hint_position(id,0);
                         for(std::size_t i=begin;i<begin+width;++i)
-                            remaining_loss-=cut.penalties[i][hint[i]];
+                            remaining_loss-=cut.penalties[i][hint[target_width*i]];
                     }
                     auto& floor=cut.minimum[id];
                     // +infinity marks a removed target, including edges
@@ -1587,10 +1653,10 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         std::iota(order_blocks.begin(),order_blocks.end(),0);
         // Require both projections for every site block. A 128 MiB
         // byte table on a binary tree this large permits at most 8,192
-        // patterns, so accumulated 16-bit reductions fit in 32 bits.
+        // patterns, so accumulated reductions fit in 32 bits.
         const bool hints=!floors.empty() && parallel_broad && !cache_full_only && !MemoryBudget::current() &&
             patterns.taxa.size()>=8192 && sites_ready.size()==order_blocks.size() &&
-            patterns.masks.size()<=8192 && patterns.masks.size()<=(128ull<<20)/order.size() &&
+            patterns.masks.size()<=8192 && patterns.masks.size()<=(128ull<<20)/padded_nodes(order.size()) &&
             std::ranges::any_of(floors,[](double x){return std::isfinite(x);});
         auto score_pass=[&]() {
             for(auto bid:order_blocks) {
@@ -1650,9 +1716,9 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                             if(!begin) context_root[id]=child;
                             if(child==tree.root) continue;
                             const auto& matrix=half_matrix(id);
-                            auto* hint=target_hint.data()+id*patterns.masks.size()+begin;
+                            auto* hint=target_hint.data()+hint_position(id,begin);
                             for(std::size_t i=0;i<width;++i)
-                                hint[i]=target_code(matrix,active_half[id*block+i],chain,i);
+                                hint[i*target_width]=target_code(matrix,active_half[id*block+i],chain,i);
                         }
                     };
                     if(wide_team) wide_team->dispatch(count,prepare_target);
@@ -1724,7 +1790,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             }
             if(hints) {
                 if(!target_ready) {
-                    target_hint.resize(order.size()*patterns.masks.size());
+                    target_hint.resize(padded_nodes(order.size())*patterns.masks.size());
                     context_root.assign(order.size(),tree.root);
                 }
                 for(auto& cut:cuts) cut.penalties.resize(patterns.masks.size());
