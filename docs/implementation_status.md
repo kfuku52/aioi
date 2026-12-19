@@ -1,3 +1,21 @@
+## December 20 — Larger ranked SPR panels and earlier DNA rejection
+
+At 8,192 tips or more, searches with at least eight workers can
+process more ranked placements in one panel. DNA tests a partial
+target bound every 64 patterns. Neither change reduces the
+evaluation budget or removes exploratory positions.
+
+In [paired 10,000-tip trials](validation/wider-ranked-spr-panels-20261220.md)
+a full round ran 1.30–1.41× faster on DNA and 1.18–1.20× faster
+on protein. Peak RSS rose by up to 158 MiB. All four pairs and
+eight prefix checks matched on tree, lengths, scores, fitted model,
+trace and evaluations. Local score audits preserved the 49 retained
+entries on both inputs under two rate settings.
+
+Apple Release passed 113/113 tests including the reference suite.
+The [five-method comparison](five_method_comparison.md) matched
+560 scientific records and the 336 aioi fitted states and traces.
+
 ## December 20 — Advance screened SPR candidates in runs
 
 The ranked lossless search can append disjoint endpoints in runs.

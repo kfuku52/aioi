@@ -1856,11 +1856,15 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                     if (spr_prefixes[k].size()<shortlist_limits[k]) ready=false;
                 const auto prior=eta_regularization(model.eta,model.eta_penalty,model.eta_precision,model.eta_center);
                 const auto remaining=std::min(*size-ordinal,options.max_evaluations-result.evaluations);
-                const auto limit=std::min((screen_large || check_sequence) ? std::size_t{160000} : std::size_t{32768},remaining);
                 const bool finite_ranks=check_sequence && ready &&
                     std::isfinite(spr_prefixes[0].front().score.objective) &&
                     std::isfinite(spr_prefixes[1].front().score.sequence) &&
                     std::isfinite(spr_prefixes[2].front().score.reconciliation);
+                // Once the three shortlists are finite, each batch can
+                // amortize setup across more targets for the same cut.
+                const auto width=finite_ranks && taxa>=8192 && options.spr_scoring_workers>=8 ?
+                    std::size_t{480000} : (screen_large || check_sequence ? std::size_t{160000} : std::size_t{32768});
+                const auto limit=std::min(width,remaining);
                 if(finite_ranks) {
                     panel.reserve(limit);
                     floors.reserve(limit);

@@ -1154,8 +1154,21 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             const double pad=1.e-4+1.e-9*(std::abs(bound)+std::abs(threshold));
             const auto* hint=target_hint.data()+id*n;
             std::uint32_t penalty=0;
-            for(std::size_t i=0;i<n;++i) penalty+=cut.penalties[i][hint[i]];
-            if(bound-static_cast<double>(penalty)/penalty_scale+pad<threshold) threshold=INFINITY;
+            const auto loses=[&] {return bound-static_cast<double>(penalty)/penalty_scale+pad<threshold;};
+            std::size_t i=0;
+            if constexpr(States==4) {
+                // Each contribution is nonnegative. A partial sum can
+                // rule out a distant target before visiting every site.
+                constexpr std::size_t batch=64;
+                while(i+batch<=n && !loses()) {
+                    std::uint32_t amount=0;
+                    for(std::size_t j=0;j<batch;++j) amount+=cut.penalties[i+j][hint[i+j]];
+                    penalty+=amount;
+                    i+=batch;
+                }
+            }
+            if(!loses()) for(;i<n;++i) penalty+=cut.penalties[i][hint[i]];
+            if(loses()) threshold=INFINITY;
             else cut.remaining_penalty[id]=penalty;
         }
     }
@@ -1660,7 +1673,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         if(!floors.empty()) {
             const bool reorder=parallel_broad && !MemoryBudget::current() &&
                 patterns.taxa.size()>=8192 && order_blocks.size()>=4 &&
-                cuts.size()<=((128ull<<20)/sizeof(double))/tree.nodes.size()/order_blocks.size() &&
+                cuts.size()<=((384ull<<20)/sizeof(double))/tree.nodes.size()/order_blocks.size() &&
                 std::ranges::any_of(floors,[](double v){return std::isfinite(v);});
             // Estimate which blocks separate a typical join from its
             // upper bound most quickly. Sample unambiguous tips only for
