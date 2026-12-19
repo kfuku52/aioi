@@ -1,3 +1,18 @@
+## December 20 — Share local DTLX cuts across workers
+
+When one worker finishes a radius-four cut, it can request the next
+cut in a bounded window. The serial cursor reads the completed scores
+in its original order. The [one-round comparisons](validation/local-cut-workers-20261220.md)
+used eight Shirokane cores on 10,000 tips. Four of four pairs ran
+faster in wall time (1.10–1.51×). CPU consumption changed by −0.2%
+to +1.3% and peak RSS increased by at most 14.2 MiB. All likelihood
+components, parameters, trees and traces matched. A separate test
+of sparse temporary storage gave mixed results and was excluded.
+
+Apple Release passed 113/113 tests including direct two-lane score
+checks. The [five-method comparison](five_method_comparison.md)
+matched all 560 scientific records and 336 fitted states and traces.
+
 ## December 20 — Reduce local DTLX solves near the SPR radius
 
 The positive-η factored scorer skips the far side of the boundary

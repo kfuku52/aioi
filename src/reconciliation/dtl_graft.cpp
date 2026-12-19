@@ -21,6 +21,9 @@ namespace aioi::detail {
 namespace {
 constexpr double impossible = -std::numeric_limits<double>::infinity();
 unsigned graft_lanes(unsigned requested, bool large_x1) {return std::clamp(requested,1u,large_x1?8u:4u);}
+std::size_t graft_window(unsigned lanes,bool local_x1) {
+    return local_x1 && lanes>1 ? 8u*lanes : lanes;
+}
 
 template<std::size_t Width>
 class DtlGraftWorkspace final : public DtlGraftLikelihood {
@@ -877,19 +880,38 @@ std::optional<ReconciliationScore> DtlGraftWorkspace<Width>::score(NodeId cut, N
         // A binary radius-four ball has at most 46 nodes. Work
         // per cut is bounded independently of the full tree size.
         const auto size=radius_==4 && model_.eta>0 ? std::size_t{46} : tree_.nodes.size();
-        const auto count = std::min({std::size_t(workers_), cuts_.size() - first_cut_,
+        // Across local cuts the number of targets and legal rotations
+        // varies. Share a window while keeping solver scratch per lane.
+        const auto window=graft_window(workers_,Width==0 && radius_==4 && model_.eta>0);
+        const auto count = std::min({window, cuts_.size() - first_cut_,
                            std::max(std::size_t(1), remaining / size)});
         timing_count(TimingCounter::dtl_graft_cuts, count);
+        const auto lanes=static_cast<unsigned>(std::min<std::size_t>(workers_,count));
         if (auto* session = TimingSession::current())
-            session->note_concurrency(static_cast<unsigned>(count));
+            session->note_concurrency(lanes);
         scores_.resize(count);
         try {
-            std::vector<std::future<std::vector<double>>> tasks;
-            for (unsigned i = 1; i < count; ++i)
-                tasks.push_back(std::async(std::launch::async, [this, i] {return score_cut(cuts_[first_cut_+i],i);}));
-            scores_[0] = score_cut(cut,0);
-            for (std::size_t i = 1; i < count; ++i)
-                scores_[i] = tasks[i-1].get();
+            std::atomic<std::size_t> next{lanes};
+            const auto work=[&](unsigned lane) {
+                std::size_t index=lane;
+                do {
+                    scores_[index]=score_cut(cuts_[first_cut_+index],lane);
+                    if(count==lanes) return;
+                    // The submitting thread owns the clock. Do not
+                    // publish a partially populated set of scores.
+                    if(!lane && CpuBudget::expired()) {
+                        next.store(count,std::memory_order_relaxed);
+                        return;
+                    }
+                    index=next.fetch_add(1,std::memory_order_relaxed);
+                } while(index<count);
+            };
+            std::vector<std::future<void>> tasks;
+            for(unsigned lane=1;lane<lanes;++lane)
+                tasks.push_back(std::async(std::launch::async,work,lane));
+            work(0);
+            for(auto& task:tasks) task.get();
+            if(count>lanes && CpuBudget::expired()) return {};
         } catch (const Error& error) {
             if (error.code()!=ExitCode::numerical) throw;
             // One failed factored block invalidates this optional scorer.
@@ -939,6 +961,10 @@ bool DtlGraftLikelihood::workspace_fits(const Tree& tree, std::size_t states, un
     // Each unvisited branch can retain its sibling and both bypass rows.
     if(x1) {
         if(factor) {
+            // Account for the extra target arrays retained until the
+            // serial cursor finishes this window of independent cuts.
+            const auto extra=graft_window(lanes,radius==4)-lanes;
+            if(extra && !charge(nodes,extra*sizeof(double))) return false;
             if(!charge(lanes*states,4*sizeof(double))) return false;
             // Only species represented by a target leaf receive two
             // full rows. Every species node still has a lookup slot.

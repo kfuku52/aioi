@@ -33,6 +33,13 @@ std::size_t check_neighborhood(const aioi::Tree& genes, const aioi::UndatedDtl& 
             check_score(aioi::ReconciliationScore{total-asc,asc,total,0},reference.evaluate(nni.view().tree(),eta));
         }
     }
+    // Two lanes exercise refill within a local window on small trees.
+    std::unique_ptr<aioi::detail::DtlGraftLikelihood> pair;
+    if(eta>0 && radius==4) {
+        pair=aioi::detail::DtlGraftLikelihood::make(model,genes,2,radius,
+            aioi::detail::DtlGraftLikelihood::default_workspace_bytes,eta);
+        if(!pair) throw std::runtime_error("Missing local two-lane scorer");
+    }
     aioi::SprCandidates proposals(genes, radius);
     std::vector<std::pair<aioi::SprMove, aioi::ReconciliationScore>> replay;
     std::size_t checked = 0;
@@ -40,6 +47,7 @@ std::size_t check_neighborhood(const aioi::Tree& genes, const aioi::UndatedDtl& 
         const auto move = proposals.move();
         const auto full = reference.evaluate(proposals.tree(), eta);
         check_score(scorer->score(move.pruned, move.target, 100000), full);
+        if(pair) check_score(pair->score(move.pruned,move.target,100000),full);
         if (checked++ % 7 == 0)
             replay.emplace_back(move, full);
     }
