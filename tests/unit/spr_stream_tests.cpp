@@ -148,10 +148,9 @@ void fixed_nni_contenders() {
     expect(result.accepted_moves==1 && result.score.sequence==best,"Changed fixed NNI winner");
     identical(expected,result.tree);
 }
-void medium_nni_shortlist() {
+void medium_nni_shortlist(unsigned tips) {
     // Repeated patterns and short branches put many similar NNI and SPR
     // scores in the same shortlist. Compare with a serial ordinary scan.
-    constexpr unsigned tips=400;
     auto tree=aioi::parse_newick(balanced(0,tips)+";",false);
     for(auto& node:tree.nodes) if(node.parent) node.length=.01;
     std::string fasta;
@@ -181,7 +180,7 @@ void medium_nni_shortlist() {
         aioi::TimingSession timing(true);
         auto result=aioi::search_joint(tree,search,options);
         const auto phase=static_cast<std::size_t>(aioi::TimingPhase::nni_sequence_scoring);
-        expect((timing.phases()[phase].calls>0)==(workers>1),"Unexpected medium NNI path");
+        expect((timing.phases()[phase].calls>0)==(workers>1 && tips>=250),"Unexpected medium NNI path");
         expect(!result.budget_exhausted || result.stop_reason=="max-rounds","Incomplete medium SPR pass");
         return result;
     };
@@ -242,7 +241,7 @@ void sparse_lossless_scan() {
 int main() {try {
     bulk_cursors();
     fixed_nni_contenders();
-    medium_nni_shortlist();
+    for(unsigned tips:{249u,250u,400u}) medium_nni_shortlist(tips);
     sparse_lossless_scan();
     std::mt19937 random(2026122202);auto tree=aioi::parse_newick("(((a,b),c),(d,(e,f)));",false);
     for(unsigned iteration=0;iteration<300;++iteration) {

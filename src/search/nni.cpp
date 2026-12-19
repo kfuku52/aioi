@@ -1355,7 +1355,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             }
             return true;
         };
-        const bool small_nni=full_pattern_r4_spr && small_spr && taxa>=400 &&
+        const bool small_nni=full_pattern_r4_spr && small_spr && taxa>=250 &&
             options.stream_spr && options.topology_moves=="spr" && !options.nni_prefit;
         auto scan_nni=[&](ProgressWork* rescore=nullptr,std::size_t prefix=0) {
             std::optional<ProgressPhase> progress_phase;

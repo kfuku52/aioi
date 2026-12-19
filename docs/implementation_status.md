@@ -1,3 +1,17 @@
+## December 20 — Share FreeRate NNI work from 250 tips
+
+The [253-copy follow-up](validation/nni-250-20261220.md)
+reached normal stops in all eight searches. For the two GTR+R4
+and two LG+R4 order pairs on eight Arm cores, median wall and
+CPU ratios were 1.014× and 1.008×. Peak RSS varied by up to
+14 MiB. Likelihoods, branches, models and traces agreed, with RF
+zero between arms. All four pairs represent one simulated family.
+
+The pilot passed 79/79 native tests. Apple Release passed 113/113
+tests including both sides of the new threshold. The
+[five-method comparison](five_method_comparison.md) verified the
+560 records and 336 fitted states with traces.
+
 ## December 20 — Arm checks for DTLX graft vectors
 
 [Four radius-four comparisons](validation/graft-vector-peaks-20261220.md)
