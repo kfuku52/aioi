@@ -73,6 +73,5 @@ active on the Mac, so the table uses the paired Shirokane runs.
 
 ## Longer checks
 
-Jobs 136515433.1 and 136515435.2 were submitted at 20:38 JST with
-the same fixed parameters, 10¹² evaluations, 100,000 rounds and
-28,800 s. The paired timings above describe partial searches.
+See [ordinary stopping at fixed parameters](sparse-spr-cursor-20261219.md#longer-checks)
+for the separate eight-core runs, their limits and outstanding jobs.

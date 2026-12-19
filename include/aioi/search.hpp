@@ -6,6 +6,7 @@
 #include <array>
 #include <limits>
 #include <set>
+#include <span>
 #include <unordered_map>
 #include <unordered_set>
 
@@ -131,6 +132,10 @@ public:
     // A binary move may be scored by its endpoints alone. If requested,
     // tree() or view() constructs the candidate before returning it.
     bool next_deferred();
+    // Advance over at most count unrestricted binary moves. With a
+    // per-node support table, stop before any overlap. May advance
+    // fewer moves, including zero, without exhausting the cursor.
+    std::size_t skip_deferred(std::size_t count,std::span<const std::array<NodeId,3>> support={});
     // Exact move count on an unrestricted, uniquely labelled binary source tree.
     // The count is independent of the cursor. Other layouts return no estimate.
     std::optional<std::size_t> unrestricted_size() const;

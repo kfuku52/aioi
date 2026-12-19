@@ -1643,7 +1643,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             }
             if(lossless && large) {lossless=nullptr;make_batch();}
             if(large) direct_lossless=nullptr;
-            const auto charge_impossible=[&](JointScore& score) {
+            const auto charge_impossible=[&](JointScore& score,std::size_t count=1) {
                 if(result.evaluations>=options.max_evaluations || detail::CpuBudget::expired()) {
                     result.budget_exhausted=true;
                     result.stop_reason=evaluation_limit_reason();
@@ -1651,10 +1651,10 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 }
                 // The pass consumes only the joint score for impossible moves.
                 score.objective=-std::numeric_limits<double>::infinity();
-                ++result.evaluations;
-                timing_count(TimingCounter::dtl_lossless_spr_checks);
-                timing_count(TimingCounter::dtl_lossless_spr_zero);
-                timing_count(TimingCounter::spr_zero_skipped_sequence);
+                result.evaluations+=count;
+                timing_count(TimingCounter::dtl_lossless_spr_checks,count);
+                timing_count(TimingCounter::dtl_lossless_spr_zero,count);
+                timing_count(TimingCounter::spr_zero_skipped_sequence,count);
                 progress_poll();
                 return true;
             };
@@ -1675,6 +1675,8 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             std::optional<SprCandidates> probe;
             if(lossless) probe.emplace(candidates);
             std::vector<SprMove> possible;
+            const auto scan_start=result.evaluations;
+            std::vector<std::size_t> positions;
             std::vector<double> sparse_scores;
             std::size_t sparse_left=0,next_possible=0;
             auto prepare_sparse=[&] {
@@ -1682,15 +1684,22 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 const std::size_t capacity=taxa>=8192?2'097'152:262'144;
                 const std::size_t max_cuts=taxa>=8192?128:32;
                 const auto limit=std::min(capacity,options.max_evaluations-result.evaluations);
-                possible.clear();next_possible=0;
+                possible.clear();positions.clear();next_possible=0;
                 std::size_t cuts=0;
-                while(sparse_left<limit && probe->next_deferred()) {
+                while(sparse_left<limit) {
                     if(stop_cpu()) return false;
-                    ++sparse_left;
-                    const auto move=probe->move();
-                    if(!disjoint(move) && !lossless->zero_lossless_spr(probe->view(),model.eta)) {
-                        if(possible.empty() || possible.back().pruned!=move.pruned) ++cuts;
-                        possible.push_back(move);
+                    const auto room=std::min(check_interval-sparse_left%check_interval,limit-sparse_left);
+                    const auto skipped=probe->skip_deferred(room,support);
+                    sparse_left+=skipped;
+                    if(skipped<room) {
+                        if(!probe->next_deferred()) break;
+                        ++sparse_left;
+                        const auto move=probe->move();
+                        if(!disjoint(move) && !lossless->zero_lossless_spr(probe->view(),model.eta)) {
+                            if(possible.empty() || possible.back().pruned!=move.pruned) ++cuts;
+                            possible.push_back(move);
+                            positions.push_back(result.evaluations+sparse_left-1);
+                        }
                     }
                     if(sparse_left%check_interval==0 && possible.size()>=sparse_left/32) {
                         lossless=nullptr;probe.reset();batch.reset();make_batch();
@@ -1848,8 +1857,15 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                     } else {
                         // No rank list consumes this impossible placement.
                         // Its deferred tree stays unmaterialized on both cursors.
-                        if(!charge_impossible(score)) return false;
-                        if(track_work&&size) work.advance_candidate(score);
+                        const auto remaining=next_possible<positions.size() ?
+                            positions[next_possible]-result.evaluations-1 : sparse_left;
+                        const auto extra=std::min<std::size_t>(1023,remaining);
+                        if(!charge_impossible(score,1+extra)) return false;
+                        if(candidates.skip_deferred(extra)!=extra)
+                            throw Error(ExitCode::numerical,"Unrestricted SPR zero run ended early");
+                        sparse_left-=extra;
+                        result.topology_candidates+=extra;
+                        if(track_work&&size) work.observe(result.evaluations-scan_start);
                         continue;
                     }
                 } else if(direct_lossless && result.evaluations<options.max_evaluations &&

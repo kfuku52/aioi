@@ -1,3 +1,17 @@
+## December 19 — Skipping runs of incompatible SPR placements
+
+An unrestricted binary cursor can traverse runs of impossible moves
+without constructing or polling for each tree. It retains the same
+NNI duplicates policy and evaluation charges. On 10,000 tips,
+[four Shirokane pairs](validation/sparse-spr-cursor-20261219.md)
+matched at 64.02 million evaluations, including the ordered traces,
+component scores, lengths and topology (RF 0). The paired speed ratios were 2.35–2.39× for DNA and 1.70–1.80× for protein.
+The fixed DTLX endpoints have no transfer or loss.
+
+The ARM build passed 79/79 native tests. The integrated Release
+build on Apple M2 Max passed 113/113 tests with reference checks.
+All 560 fresh [five-method runs](five_method_comparison.md) were verified.
+
 ## December 19 — Fixed FreeRate models with fitted branches
 
 Large fixed-model FreeRate scans can use sequence batches with branch

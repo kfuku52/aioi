@@ -376,6 +376,48 @@ bool SprCandidates::next_deferred() {
     timing_count(TimingCounter::spr_candidates);
     return true;
 }
+std::size_t SprCandidates::skip_deferred(std::size_t count,std::span<const std::array<NodeId,3>> support) {
+    if(!count || !impl_ || impl_->radius_ || !impl_->unique_binary_) return 0;
+    TimingScope timing(TimingPhase::spr_generation);
+    auto& c=*impl_;
+    const auto& nodes=c.source_.nodes;
+    if(!support.empty() && support.size()!=nodes.size()) invalid("Missing SPR support entries");
+    std::size_t done=0;
+    // As in next(), keep the exact set of adjacent NNI clades across
+    // cuts. One invalidation is enough for a run with no borrowed view.
+    while(c.cut_<c.order_.size() && done<count) {
+        const auto u=c.order_[c.cut_];
+        if(u==c.source_.root || *nodes[u].parent==c.source_.root) {++c.cut_;c.ready_=false;continue;}
+        const auto p=*nodes[u].parent,g=*nodes[p].parent;
+        const auto v=nodes[p].children[nodes[p].children[0]==u?1:0];
+        if(!c.ready_) {c.target_=0;c.ready_=true;}
+        while(c.target_<c.order_.size() && done<count) {
+            if(c.target_>=c.subtree_begin_[u] && c.target_<=c.cut_) {c.target_=c.cut_+1;continue;}
+            const auto w=c.order_[c.target_];
+            if(w==c.source_.root || w==p || w==v) {++c.target_;continue;}
+            if(!support.empty()) {
+                const auto& a=support[u];
+                const auto& b=support[w];
+                if(a[0]==b[0] || a[0]==b[1] || a[0]==b[2] ||
+                   a[1]==b[0] || a[1]==b[1] || a[1]==b[2] ||
+                   a[2]==b[0] || a[2]==b[1] || a[2]==b[2]) break;
+            }
+            ++c.target_;
+            if(!c.new_binary_neighbor(u,p,g,v,w)) continue;
+            c.move_={u,w};
+            ++done;
+        }
+        if(done==count || c.target_<c.order_.size()) break;
+        ++c.cut_;
+        c.ready_=false;
+    }
+    if(done) {
+        c.traversal_.invalidate();
+        c.deferred_=true;
+        timing_count(TimingCounter::spr_candidates,done);
+    }
+    return done;
+}
 bool SprCandidates::has_remaining(std::size_t minimum) const {
     if(!minimum) return true;
     if(!impl_) return false;

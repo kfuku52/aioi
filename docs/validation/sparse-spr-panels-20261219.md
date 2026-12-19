@@ -58,7 +58,5 @@ at most 16.4 MiB. These are partial searches at fixed parameters.
 
 ## Longer checks
 
-Separate runs allow 100,000 rounds, 10¹² evaluations and 28,800 s to
-test the ordinary stopping condition at fixed parameters. At 20:24 JST
-jobs 136511028.1 and 136511029.2 (A), 136513164.1 and 136513166.2 (B)
-were running on separate hosts. They supply no paired timing evidence.
+See [ordinary stopping at fixed parameters](sparse-spr-cursor-20261219.md#longer-checks)
+for the separate eight-core runs, their limits and outstanding jobs.

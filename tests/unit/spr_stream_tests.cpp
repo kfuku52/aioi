@@ -60,6 +60,48 @@ std::string balanced(unsigned a,unsigned b) {
     if(b-a==1) return "g"+std::to_string(a);const auto mid=(a+b)/2;
     return "("+balanced(a,mid)+","+balanced(mid,b)+")";
 }
+void bulk_cursors() {
+    const auto tree=aioi::parse_newick("("+balanced(0,17)+","+balanced(17,33)+");",false);
+    using Set=std::array<aioi::NodeId,3>;
+    std::vector<Set> tags(tree.nodes.size());
+    for(std::size_t i=0;i<tags.size();++i) tags[i]={i,i%11+80,i%7+100};
+    for(bool filtered:{false,true}) {
+        aioi::SprCandidates reference(tree),fast(tree,0,0);
+        std::size_t advances=0,skips=0;
+        std::optional<aioi::CandidateTreeView> prior;
+        for(std::size_t step=0;;++step) {
+            const auto limit=step%4==0?0:step%3==0?1024:13;
+            const auto n=filtered?fast.skip_deferred(limit,tags):fast.skip_deferred(limit);
+            expect(n<=static_cast<unsigned>(limit),"SPR cursor exceeded skip allowance");
+            for(std::size_t j=0;j<n;++j) {
+                expect(reference.next(),"Skipped past end of SPR stream");
+                const auto m=reference.move();
+                if(filtered) for(auto x:tags[m.pruned]) for(auto y:tags[m.target])
+                    expect(x!=y,"Jumped over a compatible SPR pair");
+            }
+            if(n) {
+                if(prior) {
+                    bool expired=false;
+                    try {(void)prior->tree();} catch(const aioi::Error& e) {expired=e.code()==aioi::ExitCode::input;}
+                    expect(expired,"Bulk skip left a borrowed tree active");
+                }
+                const auto a=reference.move(),b=fast.move();
+                expect(a.pruned==b.pruned && a.target==b.target,"Bulk SPR cursor order changed");
+                if(step%5==0) identical(reference.tree(),fast.tree());
+                skips+=n;
+            }
+            const bool available=reference.next();
+            expect(fast.next_deferred()==available,"SPR cursor ended at a different position");
+            if(!available) break;
+            prior=fast.view();
+            identical(reference.tree(),prior->tree());
+            ++advances;
+        }
+        expect(skips>0 && advances+skips==reference.unrestricted_size(),"Incorrect number of SPR placements");
+    }
+    aioi::SprCandidates bounded(tree,4);
+    expect(!bounded.skip_deferred(999) && bounded.next(),"Bounded SPR cursor skipped a placement");
+}
 void sparse_lossless_scan() {
     // The first 128 species have one copy each. The other 128 have 31
     // copies each, so most placements of the early cuts are impossible.
@@ -110,6 +152,7 @@ void sparse_lossless_scan() {
 }
 }
 int main() {try {
+    bulk_cursors();
     sparse_lossless_scan();
     std::mt19937 random(2026122202);auto tree=aioi::parse_newick("(((a,b),c),(d,(e,f)));",false);
     for(unsigned iteration=0;iteration<300;++iteration) {
