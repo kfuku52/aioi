@@ -1673,7 +1673,11 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 return true;
             };
             std::optional<SprCandidates> probe;
-            if(lossless) probe.emplace(candidates);
+            std::optional<detail::LosslessSprScore> exact_support;
+            if(lossless) {
+                probe.emplace(candidates);
+                exact_support.emplace(*lossless,model.eta);
+            }
             std::vector<SprMove> possible;
             const auto scan_start=result.evaluations;
             std::vector<std::size_t> positions;
@@ -1853,7 +1857,10 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                     --sparse_left;
                     if(next_possible<possible.size() && possible[next_possible].pruned==move.pruned &&
                        possible[next_possible].target==move.target) {
-                        if(!evaluate_placement(candidates.view(),score,&sparse_scores[next_possible++])) return false;
+                        const auto view=candidates.view();
+                        const auto rec=exact_support->score(view);
+                        if(!evaluate_placement(view,score,&sparse_scores[next_possible++],
+                            rec && std::isfinite(rec->log_likelihood)?&*rec:nullptr)) return false;
                     } else {
                         // No rank list consumes this impossible placement.
                         // Its deferred tree stays unmaterialized on both cursors.

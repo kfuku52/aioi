@@ -9,6 +9,7 @@
 namespace aioi {
 class NniCandidates;class SprCandidates;class RootCandidates;class UndatedDtl;class SequenceLikelihood;
 namespace detail {
+class LosslessSprScore;
 struct CandidateEpoch {
     std::uint64_t revision=0;
     bool ready=false,roots=false;
@@ -27,6 +28,7 @@ public:
     const Tree& tree() const;
 private:
     friend class detail::CandidateTraversal;friend class UndatedDtl;friend class SequenceLikelihood;
+    friend class detail::LosslessSprScore;
     CandidateTreeView(const Tree*,std::weak_ptr<const detail::CandidateEpoch>,std::uint64_t,std::span<const NodeId>,std::span<const NodeId>);
     const Tree* tree_;
     std::weak_ptr<const detail::CandidateEpoch> owner_;

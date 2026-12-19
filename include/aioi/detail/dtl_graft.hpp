@@ -1,10 +1,26 @@
 #pragma once
 
 #include "aioi/reconciliation.hpp"
+#include "aioi/tree_update.hpp"
 #include <optional>
 
 namespace aioi::detail {
 class TreeTransferSolve;
+// One immutable zero-transfer, zero-loss SPR scan with complete
+// detection. Every feasible inside row is supported at just its LCA.
+class LosslessSprScore {
+public:
+    LosslessSprScore(const UndatedDtl& model,double eta) : model_(model),eta_(eta) {}
+    std::optional<ReconciliationScore> score(const CandidateTreeView&);
+private:
+    struct Row {NodeId id;double scale;};
+    const UndatedDtl& model_;
+    double eta_,correction_=0.;
+    std::vector<Row> rows_;
+    std::weak_ptr<const CandidateEpoch> owner_;
+    std::uint64_t revision_=0;
+};
+
 // Compact, constant-rate bilinear DTL operator for one SPR round.
 // The inverse maps a new visible-event source to a solved species inside row.
 struct DtlGraftModel {

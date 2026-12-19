@@ -161,6 +161,9 @@ when no explicit memory limit is set. A scan can
 [advance past incompatible placements](validation/sparse-spr-cursor-20261219.md)
 in groups of up to 1,024 between time checks. Every placement still
 counts toward the evaluation budget.
+For these scans with complete detection and zero extinction, each
+surviving clade needs [just its species LCA](validation/lossless-single-state-20261219.md)
+to evaluate the reconciliation proposal.
 
 For eligible FreeRate SPR scans with 4,096–10,000 tips, a fixed
 substitution model can use the same sequence batches when

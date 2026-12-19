@@ -7,7 +7,7 @@
 #include <span>
 
 namespace aioi {
-namespace detail {class DtlGraftLikelihood;class SprDtlScores;class SprDtlNeighborhood;}
+namespace detail {class LosslessSprScore;class DtlGraftLikelihood;class SprDtlScores;class SprDtlNeighborhood;}
 class CandidateTreeView;
 class RootCandidates;
 struct SearchModel;struct SearchOptions;struct SearchResult;
@@ -147,6 +147,7 @@ public:
     void enter_root_scan(const Tree& t) const override {begin_root_reuse(t);}
     void leave_root_scan() const override {end_root_reuse();}
 private:
+    friend class detail::LosslessSprScore;
     friend class detail::DtlGraftLikelihood;
     friend class detail::SprDtlScores;
     friend class detail::SprDtlNeighborhood;

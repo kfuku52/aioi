@@ -2856,6 +2856,88 @@ ReconciliationScore UndatedDtl::evaluate(const Tree& tree,double eta) const {
     MemoryBudget::poll();
     return evaluate_optimized(tree,eta,nullptr);
 }
+std::optional<ReconciliationScore> detail::LosslessSprScore::score(const CandidateTreeView& view) {
+    const auto& tree=view.tree();
+    const auto& p=*model_.impl_;
+    if(!p.lossless_spr || view.spr_edits_.empty() || MemoryBudget::current() ||
+       !(eta_>=0. && eta_<=1.)) return {};
+    TimingScope timing(TimingPhase::reconciliation_evaluate);
+    const Row zero{p.n,negative_infinity};
+    // Extinction is exactly zero. Consequently every diagonal is one,
+    // there are no hidden events and the origin and label factors enter
+    // once at the root. Keep the order of the five possible X1 terms.
+    const auto join=[&](Row a,Row b) {
+        if(a.id==p.n || b.id==p.n) return zero;
+        if(a.id==b.id) {
+            const auto mass=2*p.pd[a.id];
+            return mass>0. ? Row{a.id,a.scale+b.scale+std::log(mass)} : zero;
+        }
+        const auto parent=p.species.nodes[a.id].parent;
+        if(!parent || parent!=p.species.nodes[b.id].parent || p.ps[*parent]==0.) return zero;
+        return Row{*parent,a.scale+b.scale+std::log(p.ps[*parent])};
+    };
+    const auto update=[&](NodeId id) {
+        const auto& c=tree.nodes[id].children;
+        const auto direct=join(rows_[c[0]],rows_[c[1]]);
+        if(eta_==0. || (tree.nodes[c[0]].leaf() && tree.nodes[c[1]].leaf())) {
+            rows_[id]=direct;
+            return;
+        }
+        std::array<double,5> terms;
+        std::size_t count=0;
+        auto out=zero;
+        const auto add=[&](double weight,Row row) {
+            if(weight<=0. || row.id==p.n) return;
+            const auto term=std::log(weight)+row.scale;
+            terms[count++]=term;
+            out.id=row.id;
+            out.scale=std::max(out.scale,term);
+        };
+        add(1-eta_,direct);
+        for(unsigned i=0;i<2;++i) {
+            const auto& children=tree.nodes[c[i]].children;
+            if(children.empty()) continue;
+            const auto other=rows_[c[1-i]];
+            for(unsigned k=0;k<2;++k) {
+                const auto a=children[k],b=children[1-k];
+                add(eta_/(tree.nodes[b].leaf()?2.:4.),join(join(rows_[a],other),rows_[b]));
+            }
+        }
+        if(count>1) {
+            double sum=0.;
+            for(std::size_t i=0;i<count;++i) sum+=std::exp(terms[i]-out.scale);
+            out.scale+=std::log(sum);
+        }
+        rows_[id]=out;
+    };
+    const bool same=!owner_.owner_before(view.owner_) && !view.owner_.owner_before(owner_);
+    if(!same || (view.revision_!=revision_ && view.revision_!=revision_+1)) {
+        owner_.reset();
+        rows_.resize(tree.nodes.size());
+        std::vector<unsigned> copies(p.leaf_index.size());
+        for(auto id:postorder(tree)) {
+            const auto& node=tree.nodes[id];
+            if(node.leaf()) {
+                const auto k=p.leaf_index.at(p.mapping.at(node.label));
+                const auto s=p.context->leaf_nodes[k];
+                ++copies[k];
+                rows_[id]={s,std::log(p.ps[s])};
+            } else update(id);
+        }
+        correction_=0.;
+        for(auto n:copies) correction_-=std::lgamma(n+1.);
+        owner_=view.owner_;
+    } else if(view.revision_!=revision_) {
+        for(auto id:view.changed_) if(!tree.nodes[id].leaf()) update(id);
+    }
+    revision_=view.revision_;
+    const auto root=rows_[tree.root];
+    const double raw=root.id==p.n || p.q[root.id]==0. ? negative_infinity :
+        std::log(p.q[root.id])+root.scale+correction_;
+    const double asc=p.ascertainment ? -std::log(p.z) : 0.;
+    return ReconciliationScore{raw,asc,raw+asc,0};
+}
+
 bool UndatedDtl::can_screen_lossless_spr(const Tree& tree,double eta) const noexcept {
     return eta>=0. && eta<=1. && impl_->lossless_spr && tree.nodes.size()>=8191 && !MemoryBudget::current();
 }

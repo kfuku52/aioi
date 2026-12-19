@@ -75,11 +75,13 @@ input hashes, fitted model and scores.
 | 136513164.1 | DNA | Larger batches | normal | 1,618.42 | 4,164.98 | 2,475.8 | 1.36 | 1,598,235,911 | 4 | 3 | -2,814,520.160653 | 48 |
 | 136515433.1 | DNA | Site cache | normal | 995.92 | 1,166.71 | 4,466.8 | 2.45 | 1,598,235,911 | 4 | 3 | -2,814,520.160653 | 48 |
 | 136518179.1 | DNA | Bulk cursor | normal | 261.07 | 473.75 | 4,466.5 | 2.50 | 1,598,235,911 | 4 | 3 | -2,814,520.160653 | 48 |
+| 136519054.1 | DNA | Single-state reconciliation | normal | 130.41 | 333.55 | 4,463.1 | 3.16 | 1,598,235,911 | 4 | 3 | -2,814,520.160653 | 48 |
 | 136511029.2 | AA | Original sparse cursor | Pending | — | — | — | — | — | — | — | — | — |
 | 136513166.2 | AA | Larger batches | Pending | — | — | — | — | — | — | — | — | — |
 | 136515435.2 | AA | Site cache | Pending | — | — | — | — | — | — | — | — | — |
 | 136518180.2 | AA | Bulk cursor | Pending | — | — | — | — | — | — | — | — | — |
+| 136519056.2 | AA | Single-state reconciliation | Pending | — | — | — | — | — | — | — | — | — |
 
 DNA stopped with `no-improving-tested-move`. Its sequence and reconciliation log likelihoods were -2,791,163.170169 and -23,356.990484. The unnormalized RF to the starting tree was 6.
 
-3 of 8 runs reached ordinary stopping and passed independent replay.
+4 of 10 runs reached ordinary stopping and passed independent replay.

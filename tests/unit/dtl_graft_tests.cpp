@@ -75,6 +75,48 @@ void check_workspace_widths(const aioi::Tree& genes) {
             throw std::runtime_error("Unsupported X1 width accepted");
         if (tips > 256 && Graft::minimum_placements(model,1893)!=3786)
             throw std::runtime_error("Factored graft threshold did not account for gene tree size");
+        if(tips==256) {
+            auto complete=quality;
+            for(auto& entry:complete.species) entry.second.detection=1.;
+            auto clades=mapping;
+            for(const auto& label:leaves) clades[label]="s0";
+            for(const auto* label:{"d","e","f"}) clades[label]="s1";
+            for(const auto* label:{"g","h"}) clades[label]="s2";
+            for(const auto* label:{"i","j"}) clades[label]="s3";
+            aioi::UndatedDtl pure(species,complete,clades,{.25,0.,0.});
+            for(double eta:{0.,.2,1.}) {
+                aioi::detail::LosslessSprScore quick(pure,eta);
+                std::size_t possible=0,impossible=0;
+                for(unsigned pass=0;pass<2;++pass) {
+                    aioi::SprCandidates cursor(genes);
+                    std::size_t n=0;
+                    while(cursor.next_deferred()) {
+                        const auto candidate=cursor.view();
+                        if(pass && n++%5==0) continue;
+                        const auto expected=pure.evaluate(candidate.tree(),eta);
+                        check_score(quick.score(candidate),expected);
+                        check_score(quick.score(candidate),expected);
+                        if(std::isfinite(expected.log_likelihood)) ++possible;
+                        else ++impossible;
+                    }
+                }
+                if(!impossible || (eta<1. && !possible))
+                    throw std::runtime_error("Incomplete scalar SPR test");
+            }
+            for(auto& entry:clades) entry.second="s0";
+            aioi::UndatedDtl single(species,complete,clades,{.25,0.,0.});
+            aioi::detail::LosslessSprScore always_rearrange(single,1.);
+            aioi::SprCandidates all(genes);
+            while(all.next_deferred()) {
+                const auto expected=single.evaluate(all.view().tree(),1.);
+                if(!std::isfinite(expected.log_likelihood))
+                    throw std::runtime_error("Missing all-duplication likelihood");
+                check_score(always_rearrange.score(all.view()),expected);
+            }
+            aioi::SprCandidates cursor(genes);
+            if(!cursor.next() || aioi::detail::LosslessSprScore(model,.2).score(cursor.view()))
+                throw std::runtime_error("Lossless scorer admitted a transferring model");
+        }
         if (tips == 33) {
             aioi::UndatedDtl dl(species,quality,mapping,{.1,0,.2});
             if (Graft::minimum_placements(dl,genes.nodes.size()) || Graft::make(dl,genes,1,4))

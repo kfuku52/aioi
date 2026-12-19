@@ -1,3 +1,18 @@
+## December 19 — One-state reconciliation in sparse SPR scans
+
+With zero transfer and loss, complete detection and zero extinction,
+a surviving candidate needs at most one species state per clade.
+[Four Shirokane pairs](validation/lossless-single-state-20261219.md)
+on 10,000 tips matched in both scores, trace, branch lengths and tree
+(RF 0) after 64,020,000 evaluations. The paired speed ratios were 1.33–1.45× for DNA and 1.16–1.17× for protein.
+The six sampled windows agreed on support and best placement, with
+an absolute log-likelihood difference of at most 7.28 × 10⁻¹².
+
+The ARM candidate passed 79/79 native tests. The integrated Release
+build on Apple M2 Max passed 113/113 tests including the references.
+The [five-method comparison](five_method_comparison.md) verified
+560 fresh runs.
+
 ## December 19 — Skipping runs of incompatible SPR placements
 
 An unrestricted binary cursor can traverse runs of impossible moves
