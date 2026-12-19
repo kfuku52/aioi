@@ -388,8 +388,13 @@ DtlGraftWorkspace<Width>::mixed(NodeId a, NodeId b, const std::vector<const Insi
                                 NodeId removed, NodeId sibling, unsigned lane, bool unsolved,
                                 std::vector<InsideRow>* rotated,InsideRow* direct,std::optional<NodeId> swapped) const {
     const auto eta=model_.eta;
+    // Rotations and the ordinary join share the same linear system.
+    // In local mixed rows solve their weighted sources together after
+    // combining. Keep a separately requested direct join unchanged.
+    const bool grouped=Width==0 && radius_ && !unsolved && !direct &&
+        (!tree_.nodes[a].leaf() || !tree_.nodes[b].leaf());
     const auto last=[&](const InsideRow& x,const InsideRow& y) {
-        if (!unsolved) return join(x,y,lane);
+        if (!unsolved && !grouped) return join(x,y,lane);
         InsideRow r{row(),row(),x.scale+y.scale};
         source(x,y,r.value);
         return r;
@@ -422,6 +427,10 @@ DtlGraftWorkspace<Width>::mixed(NodeId a, NodeId b, const std::vector<const Insi
     };
     rotate(a,b);
     rotate(b,a);
+    if constexpr (Width==0) if(grouped) {
+        factors_[lane].solve_graft_inplace(result.value);
+        result.scale+=normalize(result.value);
+    }
     if (!unsolved) means(result);
     return result;
 }
@@ -512,6 +521,8 @@ std::vector<double> DtlGraftWorkspace<Width>::score_x1(NodeId cut,unsigned lane)
     const auto other=arms[arms[0]==cut?1:0];
     const auto child=[&](NodeId v){return v==parent?other:v;};
     auto anchor=tree_.root;
+    // A parent of a valid target can itself lie outside the radius.
+    constexpr unsigned char expand_children=1,inside_ball=2;
     std::vector<unsigned char> expand;
     if(radius_) {
         // Score both children of a visited parent. A target four
@@ -522,13 +533,14 @@ std::vector<double> DtlGraftWorkspace<Width>::score_x1(NodeId cut,unsigned lane)
         expand.resize(inside_.size());
         const auto mark=[&](auto&& self,NodeId id,NodeId from,std::size_t distance)->void {
             const auto& node=tree_.nodes[id];
-            if(node.parent) expand[*node.parent]=1;
+            expand[id]|=inside_ball;
+            if(node.parent) expand[*node.parent]|=expand_children;
             if(distance==radius_) return;
             if(node.parent && *node.parent!=from) self(self,*node.parent,id,distance+1);
             for(auto c:node.children) if(c!=cut && c!=from) self(self,c,id,distance+1);
         };
         mark(mark,parent,parent,0);
-        expand[*tree_.nodes[parent].parent]=1;
+        expand[*tree_.nodes[parent].parent]|=expand_children;
     }
     std::vector<const InsideRow*> down;
     down.reserve(inside_.size());
@@ -643,15 +655,27 @@ std::vector<double> DtlGraftWorkspace<Width>::score_x1(NodeId cut,unsigned lane)
             }
             const auto& wp=outside[p];
             const auto& sib=*down[s];
+            if constexpr (Width==0) if(radius_ && !expand[t]) {
+                // This side lies beyond the ball. Its opposite side
+                // can still require projections for grandchild bypasses.
+                if(expand[s]&expand_children) {
+                    for(auto v:tree_.nodes[s].children) {
+                        const auto b=child(v);
+                        bypass[b]=back(wp,*down[b]);
+                    }
+                }
+                continue;
+            }
             // A terminal target does not need an adjoint for descendants.
             // Evaluate its inside row directly against each parent or
             // grandparent source, including the two bypass contributions.
-            if constexpr (Width==0) if(tree_.nodes[t].leaf()) {
-                // The cut is fixed within this pass. Leaves of the same
-                // species have identical inputs, even under a rotation.
-                auto& cached_leaf=leaves[model_.gene_species[t]];
-                if(cached_leaf.value.empty()) cached_leaf=mixed(cut,t,down,parent,other,lane);
-                const auto& graft=cached_leaf;
+            const bool leaf=tree_.nodes[t].leaf();
+            if constexpr (Width==0) if(leaf || (radius_ && !(expand[t]&expand_children))) {
+                // Only leaves can reuse the same-species cache. Internal
+                // targets on the fringe have no visited descendants.
+                InsideRow edge;
+                auto& graft=leaf ? leaves[model_.gene_species[t]] : edge;
+                if(graft.value.empty()) graft=mixed(cut,t,down,parent,other,lane);
                 double total=raw_dot(wp,graft,sib)+std::log1p(-model_.eta);
                 if (!tree_.nodes[s].leaf()) {
                     const auto& kids=tree_.nodes[s].children;
@@ -705,7 +729,7 @@ std::vector<double> DtlGraftWorkspace<Width>::score_x1(NodeId cut,unsigned lane)
             auto& projected=outside[t];
             multiply(incoming.adjoint,projected.adjoint,true,lane);
             projected.scale=incoming.scale+normalize(projected.adjoint);
-            if (!tree_.nodes[t].leaf() && (!radius_ || expand[t])) {
+            if (!tree_.nodes[t].leaf() && (!radius_ || (expand[t]&expand_children))) {
                 stack.push_back({t,p,s});
                 if constexpr (Width==0) ++readers[p];
             }

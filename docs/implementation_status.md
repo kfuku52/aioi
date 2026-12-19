@@ -1,3 +1,20 @@
+## December 20 — Reduce local DTLX solves near the SPR radius
+
+The positive-η factored scorer skips the far side of the boundary
+while preserving the bypass terms used by neighboring rotations.
+It combines weighted sources before solving their common linear
+system. The [eight matched pairs](validation/local-rotation-sources-20261220.md)
+on 10,000 tips retained likelihoods, branch lengths, traces and splits.
+The two steps reduced CPU time by 2.4–4.0% and 4.2–7.4% respectively.
+Wall time improved in all eight pairs, including one gain of just
+0.33 s. Each run stopped at one complete radius-four round with
+parameters and lengths fixed.
+
+Both native candidates passed 79/79 tests. The Apple Release build
+passed 113/113 tests, including additional ordinary scorer comparisons
+at η near one. The [five-method comparison](five_method_comparison.md)
+matched 560 scientific records and 336 fitted states and traces.
+
 ## December 20 — Reuse scoring code for a second unrestricted pass
 
 After a flat parameter update the compact SPR ranking can use the

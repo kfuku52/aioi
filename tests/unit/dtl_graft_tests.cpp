@@ -97,6 +97,10 @@ void check_workspace_widths(const aioi::Tree& genes) {
             // parent and grandparent contributions are target-specific.
             const auto ladder=aioi::parse_newick("(a,(g,(b,(h,(c,(i,(d,(j,(e,f)))))))));",false);
             check_neighborhood(ladder,twins,twins,0,.35);
+            // A cut near a tip can put the parent just beyond the
+            // radius. Cover both terminal internal edges and rotations
+            // across that boundary, including an almost absent direct term.
+            check_neighborhood(ladder,twins,twins,4,.999999);
             check_neighborhood(ladder,twins,twins,4,.35);
             check_neighborhood(ladder,twins,twins,4,1.);
             // The two halves match after species mapping and child reversal.
@@ -106,6 +110,8 @@ void check_workspace_widths(const aioi::Tree& genes) {
             for(const auto* label:{"a","c","f","h"}) same[label]="s1";
             for(const auto* label:{"b","d","e","g"}) same[label]="s80";
             aioi::UndatedDtl repeated(species,quality,same,{.14,.13,.16},"crown");
+            check_neighborhood(mirror,repeated,repeated,4,.35);
+            check_neighborhood(mirror,repeated,repeated,4,1.);
             check_neighborhood(mirror,repeated,repeated,0,.35);
             check_neighborhood(mirror,repeated,repeated,0,1.);
             // For asymmetric sister subtrees the corresponding child

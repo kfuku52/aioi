@@ -1,3 +1,33 @@
+## December 20 — Combine local rotation sources before solving
+
+The installed Release build of `a50cf5e0` with this change ran on
+Apple M2 Max with AppleClang 21. We supplied it to
+`benchmarks/generax/fair_compare.py --aioi` under epoch
+`profile-20261220-lg136b` (December 20, 04:17:50–04:27:14 JST).
+The binary SHA-256 starts with `1128281a25c9fd48`. The standing JC panel
+used 112 inputs, one worker and a 60 s ceiling per method.
+GeneRax used native stopping and aioi allowed 500,000 evaluations.
+Actual work and elapsed times varied. The means give the 20 families
+equal weight.
+
+| Method | Version | Completed | Normalized RF | Quartet error | Wall s | Process peak MiB | η MAE |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.0628 | 0.3345 | 11.27 | — |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.0466 | 0.3453 | 11.32 | — |
+| aioi DL | 0.1.57-dev | 112/112 | 0.1336 | 0.0667 | 0.8856 | 7.38 | — |
+| aioi DTL | 0.1.57-dev | 112/112 | 0.1046 | 0.0510 | 0.8088 | 7.53 | — |
+| aioi DTLX | 0.1.57-dev | 112/112 | 0.0866 | 0.0426 | 2.2625 | 9.56 | 0.1716 |
+
+All 560 runs were fresh. There were no partial, missing, failed or
+timed-out rows. The independent audit verified the inventories, peak
+RSS and 1,120 RF distances. All 560 scientific results and all 336
+aioi fitted states and ordered traces matched the December 14 control.
+The measured cache size included an extra 24 bytes
+in each DTL rate cache, from the stored η in its three backends.
+This shared host was also running other analyses. We use the JC
+panel for output checks. See the
+[paired measurements](validation/local-rotation-sources-20261220.md) for the target workload.
+
 ## December 20 — Reuse candidate scoring on a second unrestricted pass
 
 The installed Release build of `0034c15a` with this change ran on
