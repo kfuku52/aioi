@@ -108,9 +108,8 @@ bool ordered_scale_group_environment() {
 #endif
 }
 
-// The x86 baseline preserves the same arithmetic after loop interchange.
-// Other targets retain the scalar outside messages. Large FreeRate protein
-// inside messages on Apple arm64 have their own ordered kernel below.
+// x86 can use fixed-width outside messages by default. ARM entry points
+// check the model, branch workspace and floating-point controls at runtime.
 #if defined(__x86_64__) && (defined(__GNUC__) || defined(__clang__))
 constexpr bool native_fixed_rows=true;
 #else
@@ -2424,6 +2423,18 @@ struct SequenceLikelihood::Impl {
         for(std::size_t k=0;k<size;++k) std::copy_n(substitution.frequencies.data(),substitution.states,m.values.data()+k*substitution.states);
         m.key=key;m.token=fresh_token();
     }
+    bool use_arm_outside(const Tree& tree,std::size_t sites) const {
+#if AIOI_ARM_NATIVE_BRANCH_SLICES
+        return branch_tree==&tree && incremental && shared_root && !block_patterns && !MemoryBudget::current() &&
+            fit_threads_requested==8 && sites>=128 && taxa.size()>=4096 && substitution.free_rate &&
+            substitution.rates.size()==4 && (substitution.states==4 || eligible_cherry_model(substitution)) &&
+            ordered_scale_group_environment();
+#else
+        (void)tree;
+        (void)sites;
+        return false;
+#endif
+    }
     bool use_apple_lg_outside(const Tree& tree,std::size_t sites) const {
 #if AIOI_APPLE_ARM64_CLANG21_RELEASE && defined(AIOI_ORDERED_APPLE_TRANSITION)
         if(branch_tree!=&tree || !shared_root || fit_threads_requested!=8 || sites<128 || taxa.size()<4096 ||
@@ -2447,6 +2458,10 @@ struct SequenceLikelihood::Impl {
         m.values.resize(sites*cats*substitution.states);m.scales.resize(sites*cats);
         const auto sibling_row=partial_row(sibling);
         const bool sibling_tip=compact_tip(sibling);
+        const bool arm_rows=use_arm_outside(tree,sites);
+        // A protein tip already has a direct one-hot column lookup.
+        const bool fixed_rows=native_fixed_rows ||
+            (arm_rows && (substitution.states==4 || !tree.nodes[sibling].leaf()));
         std::span<const std::size_t> apple_representatives;
         if(!tree.nodes[sibling].leaf() && use_apple_lg_outside(tree,sites) && native_representative_tokens[sibling]) {
             const auto& reps=native_representatives[sibling];
@@ -2466,7 +2481,7 @@ struct SequenceLikelihood::Impl {
                     native_lg_sibling_repeat_rows<true>(m.values.data(),m.scales.data(),source.values.data(),source.scales.data(),
                         sibling_row.data(),native_scales[sibling].data(),matrix,apple_representatives,cat,false);
             }
-        } else if(!native_fixed_rows || (substitution.states!=4 && substitution.states!=20)) {
+        } else if(!fixed_rows || (substitution.states!=4 && substitution.states!=20)) {
             const auto states=substitution.states;
             const bool observed_sibling=(states==20||states==61)&&tree.nodes[sibling].leaf();
             for(std::size_t site=0;site<sites;++site) {
@@ -2498,16 +2513,18 @@ struct SequenceLikelihood::Impl {
         } else {
         std::span<const std::size_t> sibling_representatives;
 #if defined(__linux__) && defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
-        if(branch_tree==&tree && shared_root && !block_patterns && !MemoryBudget::current() &&
-           incremental && model_fit_supports_eight && patterns.taxa.size()==10000 && sites==472 &&
-           native_representative_tokens[sibling] &&
-           native_representatives[sibling].size()==sites && eligible_cherry_model(substitution)) {
+        const bool reuse_rows=branch_tree==&tree && shared_root && !block_patterns && !MemoryBudget::current() &&
+            incremental && model_fit_supports_eight && patterns.taxa.size()==10000 && sites==472 &&
+            eligible_cherry_model(substitution);
+#else
+        const bool reuse_rows=arm_rows && substitution.states==20;
+#endif
+        if(reuse_rows && native_representative_tokens[sibling] && native_representatives[sibling].size()==sites) {
             const auto& reps=native_representatives[sibling];
             std::size_t unique=0;
             for(std::size_t site=0;site<sites;++site) unique+=reps[site]==site;
             if(unique<=sites/2) sibling_representatives=reps;
         }
-#endif
         for(std::size_t cat=0;cat<cats;++cat) {
             const auto* matrix=native_matrices[sibling].data()+cat*substitution.states*substitution.states;
             if(!sibling_representatives.empty() && substitution.rates[cat]!=0) {
@@ -2529,11 +2546,11 @@ struct SequenceLikelihood::Impl {
         const Key key{source.token,std::bit_cast<std::uint64_t>(tree.nodes[child].length.value_or(.1)),0,0,3};
         if(m.token&&m.key==key) {timing_count(TimingCounter::outside_reused);return;}
         const auto cats=substitution.rates.size(),sites=patterns.masks.size();
-        const bool apple_propagation=use_apple_lg_outside(tree,sites);
-        if(apple_propagation) m.values.resize(sites*cats*substitution.states);
+        const bool fixed_propagation=use_apple_lg_outside(tree,sites) || use_arm_outside(tree,sites);
+        if(fixed_propagation) m.values.resize(sites*cats*substitution.states);
         else m.values.assign(sites*cats*substitution.states,0);
         m.scales.resize(sites*cats);
-        if(!apple_propagation && (!native_fixed_rows || (substitution.states!=4 && substitution.states!=20))) {
+        if(!fixed_propagation && (!native_fixed_rows || (substitution.states!=4 && substitution.states!=20))) {
         if(substitution.states==20) {
             for(std::size_t site=0;site<sites;++site) for(std::size_t cat=0;cat<cats;++cat) {
                 const auto k=site*cats+cat,offset=k*20;
@@ -4885,7 +4902,8 @@ void SequenceLikelihood::prepare_edge_likelihood(const Tree& tree,NodeId edge,Ed
     profile.coefficients.resize(count*categories*n);profile.log_scales.resize(count*categories);
     profile.inside.resize(count*categories*n);profile.outside.resize(count*categories*n);
     impl_->prepare_native(tree,nullptr,edge);
-    const bool observed_leaf=native_fixed_rows&&n==20&&tree.nodes[edge].leaf();
+    const bool fixed_profile=native_fixed_rows || impl_->use_arm_outside(tree,count);
+    const bool observed_leaf=fixed_profile && n==20 && tree.nodes[edge].leaf();
     const bool edge_tip=impl_->compact_tip(edge);
     auto& path=impl_->edge_path;path.clear();for(auto id=*tree.nodes[edge].parent;id!=tree.root;id=*tree.nodes[id].parent) path.push_back(id);std::reverse(path.begin(),path.end());
     timing_count(TimingCounter::edge_path_hops,path.size()+1);
@@ -4916,7 +4934,7 @@ void SequenceLikelihood::prepare_edge_likelihood(const Tree& tree,NodeId edge,Ed
     }
     const auto edge_row=impl_->partial_row(edge);
     if(by_depth && n==4 && impl_->shared_root && count>=128) {
-        bool use_dna_profile=native_fixed_rows;
+        bool use_dna_profile=fixed_profile;
 #if AIOI_APPLE_ARM64_CLANG21_RELEASE && defined(AIOI_ORDERED_APPLE_TRANSITION)
         if(impl_->fit_threads_requested==8 && impl_->taxa.size()>=4096) {
             std::uint64_t fp_control;
@@ -5020,6 +5038,16 @@ void SequenceLikelihood::prepare_edge_likelihood(const Tree& tree,NodeId edge,Ed
                     continue;
                 }
 #endif
+                if(!native_fixed_rows) {
+                    // Visit adjacent eigenvectors together, retaining the
+                    // ascending row order within each dot product.
+                    std::array<double,20> left{};
+                    for(unsigned i=0;i<20;++i) for(unsigned k=0;k<20;++k)
+                        left[k]+=outside[i]*left_basis[i*20+k];
+                    for(unsigned k=0;k<20;++k)
+                        profile.coefficients[offset+k]=left[k]*(right_basis[observed*20+k]+0.);
+                    continue;
+                }
                 for(unsigned k=0;k<n;++k) {
                     double left=0;for(unsigned i=0;i<n;++i) left+=outside[i]*left_basis[i*n+k];
                     profile.coefficients[offset+k]=left*(right_basis[observed*n+k]+0.0);

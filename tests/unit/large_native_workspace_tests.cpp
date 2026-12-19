@@ -328,6 +328,45 @@ void large_root_scale_accuracy() {
                 throw std::runtime_error("Large-tree BEAGLE root scales failed independent scalar verification");
     }
 }
+void large_free_rate_branch_profiles() {
+    constexpr unsigned tips=4096,sites=129;
+    const auto tree=aioi::parse_newick(subtree(0,tips)+";",false);
+    for(auto alphabet:{4u,20u}) {
+        const bool dna=alphabet==4;
+        aioi::Alignment a;
+        a.datatype=dna?aioi::Datatype::dna:aioi::Datatype::aa;
+        a.sites=a.columns=sites;
+        std::mt19937 rng(42);
+        for(unsigned i=0;i<tips;++i) {
+            auto& row=a.masks["t"+std::to_string(i)];
+            for(unsigned j=0;j<sites;++j) {
+                // Distinct site patterns with many identical local subtrees.
+                const auto state=i%32==31?rng()%alphabet:(i+j%4)%alphabet;
+                row.push_back((j+i)%47==0?(1u<<alphabet)-1u:1u<<state);
+            }
+        }
+        aioi::SubstitutionParameters p;
+        p.free_rate_rates={0.,.5,1.,2.5};
+        p.free_rate_weights={.25,.25,.25,.25};
+        const auto model=aioi::make_substitution(aioi::parse_model(dna?"GTR+R4":"LG+R4",a.datatype),a.datatype,p);
+        auto run=[&](unsigned workers) {
+            aioi::SequenceLikelihood seq(a,model,true,true);
+            if(seq.pattern_count()!=sites) throw std::runtime_error("Expected distinct large-tree site patterns");
+            seq.set_model_fit_workers(workers);
+            aioi::SearchModel search{seq};
+            aioi::SearchOptions options;
+            options.max_evaluations=256;
+            options.max_rounds=1;
+            return aioi::search_joint(tree,search,options);
+        };
+        const auto serial=run(1),parallel=run(8);
+        if(!serial.branch_updates || serial.branch_updates!=parallel.branch_updates ||
+           serial.evaluations!=parallel.evaluations || serial.trace!=parallel.trace ||
+           serial.score.sequence!=parallel.score.sequence ||
+           aioi::canonical_newick(serial.tree)!=aioi::canonical_newick(parallel.tree))
+            throw std::runtime_error("Eight-worker FreeRate branch profiles changed a large-tree fit");
+    }
+}
 void large_dna_topology_pattern_pairs() {
     constexpr unsigned tips=4096,sites=256;
     auto tree=aioi::parse_newick(subtree(0,tips)+";",false);
@@ -385,6 +424,7 @@ int main() {try {
     mixed_gtr_fit_scales();
     large_root_scale_accuracy();
     large_dna_topology_pattern_pairs();
+    large_free_rate_branch_profiles();
     fixed_r4_parameter_trials();
     parallel_fixed_r4_trials(8192,16,false);
     parallel_fixed_r4_trials(127,67,true);

@@ -227,6 +227,11 @@ use [vectorized radius-four SPR](validation/local-arm-lg-20261219.md).
 With eight or more threads and no explicit memory limit, the search
 can process 16 patterns at a time and up to 8,192 cuts per batch.
 These batches can increase peak memory during a local scan.
+With eight workers, compatible Linux ARM builds can also compute
+[fixed-width branch profiles](validation/arm-branch-rows-20261220.md)
+on large DNA and LG FreeRate trees. This requires at least 4,096
+tips, 128 patterns, four rate categories, a shared full-pattern
+branch workspace and no explicit memory budget.
 
 With `--threads N`, unrestricted DNA SPR scans on 500–999 tips can score up to
 eight cuts concurrently. With requests above eight workers, eligible large

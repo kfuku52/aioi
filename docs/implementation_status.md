@@ -1,3 +1,18 @@
+## December 20 — Use ordered ARM outside messages on large FreeRate trees
+
+Eligible eight-worker Linux ARM branch sweeps can propagate fixed
+rows and reuse repeated internal LG projections. Ambiguous tips
+keep the full leaf projection. The [four Shirokane pairs](validation/arm-branch-rows-20261220.md)
+reduced outside time by 36–41% and one-round wall time by 5–9%.
+All scores, fitted states, trees with lengths, traces and evaluation
+counts matched. These 10,000-tip runs had fixed substitution and
+DTLX parameters with branch optimization enabled.
+
+Apple Release passed 113/113 tests, including serial and eight-worker
+branch fits at 4,096 tips in both alphabets. Shirokane build
+136545281 passed 79/79 native tests. The [five-method comparison](five_method_comparison.md)
+matched all 560 scientific records and 336 fitted states and traces.
+
 ## December 20 — Reuse finite reconciliation scores during ranked SPR scans
 
 Large ranked SPR scans with zero transfer and loss and complete
