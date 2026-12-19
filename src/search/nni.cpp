@@ -1383,12 +1383,14 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             detail::SprDtlNeighborhood::NniScores dtl_scores;
             std::unique_ptr<PositiveNniScores> positive_nni;
             const UndatedDtl* positive_dtl=nullptr;
+            std::optional<detail::LosslessSprScore> one_state;
             if(cached && taxa>=4096 && model.eta>0 && !options.mad_rooting && !model.profile_root_eta &&
                options.spr_scoring_workers>=4 && !detail::CpuBudget::cpu_limited() &&
                options.inside_cache.bytes==InsideCacheLimits{}.bytes &&
                options.inside_cache.entries==InsideCacheLimits{}.entries) {
                 const auto* dtl=dynamic_cast<const UndatedDtl*>(model.reconciliation);
-                if(dtl && dtl->supports_positive_nni_workers()) positive_dtl=dtl;
+                if(dtl && dtl->can_screen_lossless_spr(current,model.eta)) one_state.emplace(*dtl,model.eta);
+                else if(dtl && dtl->supports_positive_nni_workers()) positive_dtl=dtl;
             }
             unsigned positive_worker_limit=8;
 #if defined(__linux__) && defined(__aarch64__) && defined(__GNUC__) && !defined(__clang__) && \
@@ -1475,7 +1477,8 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 const auto move=candidates.move();
                 const double* proposed=scores?&(*scores)[move.child][move.which]:nullptr;
                 std::optional<ReconciliationScore> reconciliation;
-                if(positive_nni) {
+                if(one_state) reconciliation=one_state->score(view);
+                else if(positive_nni) {
                     try {
                         reconciliation=positive_nni->take(position-positive_begin);
                     } catch(const std::bad_alloc&) {

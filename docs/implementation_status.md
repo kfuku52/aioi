@@ -1,3 +1,19 @@
+## December 20 — Reuse single-state reconciliation in NNI scans
+
+With zero transfer and loss, complete detection and fixed positive η
+during a scan, eligible large NNIs now use the same species-LCA
+calculation as SPR. In [six 10,000-tip pairs](validation/single-state-nni-20261220.md)
+with fixed branch lengths and model parameters, NNI searches took
+56–64% less time at identical scores, trees, fitted states and
+traces. With unrestricted SPR and NNI batching, the ratios were
+1.13× in DNA and 1.01× in protein. These are topology searches with
+fixed parameters. The test does not measure full ML speed.
+
+Apple Release passed 113/113 tests, including full comparisons for
+η = 0, 0.2 and 1 after changes of cursor and skipped rotations. The
+[five-method comparison](five_method_comparison.md) matched 560
+scientific records and 336 fitted states and traces.
+
 ## December 20 — Skip discarded SPR midpoints and compact block sums
 
 An edge needed only to reach a viable descendant now propagates

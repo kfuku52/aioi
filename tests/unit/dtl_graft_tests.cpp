@@ -183,6 +183,20 @@ void check_workspace_widths(const aioi::Tree& genes) {
                     if(sparse.skip_deferred(7)!=7) break;
                 }
                 if(checked<2) throw std::runtime_error("Missing deferred SPR score checks");
+                // Reuse the scorer across cursors. Check both the incremental
+                // postorder and a fresh pass after skipping rotations.
+                for(unsigned step:{1u,3u}) {
+                    aioi::NniCandidates rotations(genes);
+                    unsigned seen=0;
+                    while(rotations.next()) {
+                        if(seen++%step) continue;
+                        const auto view=rotations.view();
+                        const auto expected=pure.evaluate(view.tree(),eta);
+                        check_score(quick.score(view),expected);
+                        check_score(quick.score(view),expected);
+                    }
+                    if(seen<=step) throw std::runtime_error("Missing lossless NNI proposals");
+                }
                 if(!impossible || (eta<1. && !possible))
                     throw std::runtime_error("Incomplete scalar SPR test");
             }

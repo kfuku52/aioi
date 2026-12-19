@@ -216,6 +216,10 @@ to evaluate the reconciliation proposal. In a ranked scan the
 [finite scores](validation/ranked-lossless-reconciliation-20261220.md)
 also inform the joint and reconciliation bounds. The search reuses
 these scores when a proposal survives sequence screening.
+The [same calculation for NNI](validation/single-state-nni-20261220.md)
+applies to cached scans of at least 4,096 tips with positive fixed η,
+at least four scoring workers, standard cache limits, and no MAD,
+memory or CPU limit. The selection rules for NNI moves are unchanged.
 
 For eligible FreeRate SPR scans with 4,096–10,000 tips, a fixed
 substitution model can use the same sequence batches when

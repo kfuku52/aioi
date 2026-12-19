@@ -2876,8 +2876,11 @@ ReconciliationScore UndatedDtl::evaluate(const Tree& tree,double eta) const {
 std::optional<ReconciliationScore> detail::LosslessSprScore::score(const CandidateTreeView& view) {
     const auto& tree=view.tree();
     const auto& p=*model_.impl_;
-    if(!p.lossless_spr || view.spr_edits_.empty() || MemoryBudget::current() ||
-       !(eta_>=0. && eta_<=1.)) return {};
+    if(!p.lossless_spr || MemoryBudget::current() || !(eta_>=0. && eta_<=1.)) return {};
+    if(view.spr_edits_.empty()) {
+        const auto epoch=view.owner_.lock();
+        if(!epoch || !epoch->nni_endpoints) return {};
+    }
     TimingScope timing(TimingPhase::reconciliation_evaluate);
     const Row zero{p.n,negative_infinity};
     // Extinction is exactly zero. Consequently every diagonal is one,

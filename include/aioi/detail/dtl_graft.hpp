@@ -7,7 +7,7 @@
 
 namespace aioi::detail {
 class TreeTransferSolve;
-// One immutable zero-transfer, zero-loss SPR scan with complete
+// One immutable zero-transfer, zero-loss SPR or NNI scan with complete
 // detection. Every feasible inside row is supported at just its LCA.
 class LosslessSprScore {
 public:
