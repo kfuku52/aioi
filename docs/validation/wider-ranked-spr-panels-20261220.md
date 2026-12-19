@@ -59,6 +59,31 @@ Peak RSS rose by up to 158 MiB on DNA and 121 MiB on protein.
 Elapsed time fell in both orders. Protein process CPU time changed
 much less than wall time.
 
+## Larger panels without the early DNA test
+
+The earlier prototype increased the panel and scratch ceilings
+without adding the early partial-sum test. These four pairs ran
+the full round under the same protocol. Wall time fell in both
+orders for both alphabets. Process CPU use rose by 4–6% on DNA
+and 11–12% on protein. Use the integrated measurements above
+for the two changes together.
+
+### Isolated panel change
+
+Build 136531544, 10,800 s per arm, 4/4 pairs verified. Binaries `f1ac1aa8e23aa7e1` → `73d40873ff944d3f`.
+
+| Job | Input | Fit | Order | Wall s | CPU s | Peak MiB | Other cores | Speed ratio | B removals |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 136531545.1 | B DNA | Fixed | AB | 1298.43 → 1041.69 | 4000.83 → 4230.92 | 5789.94 → 5942.06 | 0.22 → 0.27 | 1.246× | 398991793 |
+| 136531545.2 | B DNA | Fixed | BA | 1477.28 → 1229.63 | 4074.18 → 4225.88 | 5790.12 → 5943.12 | 1.08 → 1.03 | 1.201× | 398991793 |
+| 136531546.3 | B AA | Fixed | BA | 2445.09 → 2113.35 | 8719.22 → 9676.18 | 9534.50 → 9646.06 | 0.33 → 0.37 | 1.157× | 398984334 |
+| 136531546.4 | B AA | Fixed | AB | 3964.93 → 3602.62 | 8888.90 → 9889.74 | 9534.56 → 9647.06 | 3.51 → 3.63 | 1.101× | 398984334 |
+
+| Input | Fit | Sequence log L | Reconciliation log L | Objective | RF to start | RF to truth |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| B DNA | Fixed | -2,791,163.150082 | -23,357.001169 | -2,814,520.151251 | 2 | 44 |
+| B AA | Fixed | -1,281,060.370676 | -23,357.090771 | -1,304,417.461447 | 2 | 76 |
+
 ## Isolated changes on a prefix
 
 Both arms used a diagnostic build forcing the ranked path through

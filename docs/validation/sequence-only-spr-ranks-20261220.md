@@ -44,7 +44,7 @@ A wall time by B wall time. Other cores estimates concurrent work
 on the assigned cores. Times and binary hashes refer to the paired
 prototypes. The production change combines both η cases.
 
-As of December 20, 01:37 JST, 2/4 pairs had completed both arms
+As of December 20, 04:49 JST, 4/4 pairs had completed both arms
 and independent replay. Each verified pair matched scores, fitted
 model, ordered trace, evaluations and tree with lengths (RF 0).
 All replays agreed within 10⁻⁸. A full round is a partial search.
@@ -66,12 +66,17 @@ The per-arm ceiling was 18,000 s. A used binary `e1482c67ae0789a0` and B used `6
 
 ### Build 136533017 with fixed η = 0
 
-The per-arm ceiling was 14,400 s.
+The per-arm ceiling was 14,400 s. A used binary `6c8ad8ce93ed1ad1` and B used `e3ead8cce3b8596e`.
 
-Pairs awaiting completion and replay
+| Job | Input | Fit | Order | Wall s | CPU s | Peak MiB | Other cores | Speed ratio | B removals |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 136533019.1 | B DNA | Fixed | AB | 4986.86 → 1419.12 | 33603.52 → 5193.27 | 3680.19 → 5696.00 | 0.03 → 0.25 | 3.514× | 398943774 |
+| 136533020.3 | B AA | Fixed | BA | 13072.83 → 3308.42 | 82275.90 → 13075.41 | 3116.00 → 9464.75 | 0.15 → 0.55 | 3.951× | 398935851 |
 
-- 136533019.1, B DNA. A reached 400,473,468 evaluations in 4,986.86 s (3,680 MiB peak RSS), B running.
-- 136533020.3, B AA. B reached 400,243,239 evaluations in 3,308.42 s (9,465 MiB peak RSS), A running.
+| Input | Fit | Sequence log L | Reconciliation log L | Objective | RF to start | RF to truth |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| B DNA | Fixed | -2,791,162.958925 | -23,357.299834 | -2,814,520.258759 | 2 | 44 |
+| B AA | Fixed | -1,281,060.370676 | -23,357.299834 | -1,304,417.670510 | 2 | 76 |
 
 ## All-site audit on Apple M2 Max
 

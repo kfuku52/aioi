@@ -141,3 +141,35 @@ Build 136534992, 10,800 s per arm, 4/4 pairs verified. Binaries `a16fe22ea46a95b
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | B DNA | Fixed | -2,791,163.150082 | -23,357.001169 | -2,814,520.151251 | 2 | 44 |
 | B AA | Fixed | -1,281,060.370676 | -23,357.090771 | -1,304,417.461447 | 2 | 76 |
+
+## Independent x86 check on December 20
+
+The first target-state bound and ordered site blocks were also
+tested on eight Shirokane mjobs.q EPYC 9654 cores. The diagnostic
+build forced ranked scoring at a shorter prefix. Both arms used
+the same transferred parameters, branch fitting and input trees,
+one round and 2,400 s per run. Each reached 32,020,000 evaluations.
+This includes setup and the earlier NNI pass. Wall time fell by
+21–28% on DNA and 13–20% on protein. These are prefix measurements.
+All four pairs matched on trees with lengths, parameters, scores,
+trace and evaluation count. Pairwise RF was zero. Separate scoring
+of distinct endpoints agreed within 10⁻⁸.
+
+Build 136531375, 4/4 pairs verified. Binaries `7a11d72e984350b4` → `903f55e6b18f66d9`.
+
+| Job | Input | Fit | Order | Wall s | CPU s | Peak MiB | Other cores | Speed ratio | B removals |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 136531376.1 | B DNA | Fixed | AB | 126.49 → 90.87 | 286.50 → 184.55 | 5786.00 → 5803.42 | 2.34 → 2.78 | 1.392× | 31504226 |
+| 136531377.2 | B DNA | Fixed | BA | 196.59 → 155.85 | 569.57 → 401.50 | 5789.20 → 5805.66 | 1.85 → 1.12 | 1.261× | 31504226 |
+| 136531378.3 | B AA | Fixed | BA | 173.26 → 150.18 | 533.90 → 411.80 | 9101.18 → 9110.10 | 1.31 → 1.89 | 1.154× | 31581376 |
+| 136531379.4 | B AA | Fixed | AB | 229.42 → 184.75 | 669.66 → 489.46 | 9101.12 → 9109.60 | 1.67 → 1.72 | 1.242× | 31581376 |
+
+| Input | Fit | Sequence log L | Reconciliation log L | Objective | RF to start | RF to truth |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| B DNA | Fixed | -2,791,163.160992 | -23,357.001169 | -2,814,520.162161 | 2 | 44 |
+| B AA | Fixed | -1,281,064.744666 | -23,357.087538 | -1,304,421.832203 | 2 | 76 |
+
+| Input | Fit | Sequence log L | Reconciliation log L | Objective | RF to start | RF to truth |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| B DNA | Fixed | -2,791,163.160992 | -23,357.001169 | -2,814,520.162161 | 2 | 44 |
+| B AA | Fixed | -1,281,064.744666 | -23,357.087538 | -1,304,421.832203 | 2 | 76 |

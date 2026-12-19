@@ -73,7 +73,36 @@ trees, branch-update counts, evaluations and traces. Apple tests
 exercise the portable path. The ARM kernel requires the Linux build.
 
 Shirokane build 136545281 passed 79/79 native tests, including
-`large_native_workspace_correctness` (18.95 s). The follow-up
-timing repeat on this more narrowly gated version was queued at
-02:38 JST. Jobs 136545282.1–2 and 136545283.3–4 had 0/4 verified
-pairs and are excluded from the four prototype measurements.
+`large_native_workspace_correctness` (18.95 s).
+
+## Follow-up with the production LG check
+
+All four additional pairs finished their one-round search. The two
+DNA wall ratios were 1.09× and 1.32×. Both protein ratios were
+about 1.07×. The run with the larger DNA difference had less competing
+work in B. CPU use was 1.8% higher in one DNA run and 1.9–3.3% lower in
+the other three runs. These measurements use the protocol and
+reference checks above.
+
+### Production eligibility check
+
+Build 136545281, 10,800 s per arm, 4/4 pairs verified. Binaries `76064adaee277412` → `ad11ee8c69f78b8b`.
+
+| Job | Input | Fit | Order | Wall s | CPU s | Peak MiB | Other cores | Speed ratio | B removals |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 136545282.1 | B DNA | Fixed | AB | 308.97 → 234.35 | 473.40 → 481.71 | 5964.38 → 5962.19 | 1.34 → 1.17 | 1.318× | 398991835 |
+| 136545282.2 | B DNA | Fixed | BA | 227.75 → 208.63 | 469.37 → 454.98 | 5961.88 → 5963.12 | 2.04 → 1.30 | 1.092× | 398991835 |
+| 136545283.3 | B AA | Fixed | BA | 402.81 → 374.07 | 961.51 → 930.24 | 9656.25 → 9658.06 | 1.07 → 1.04 | 1.077× | 398991985 |
+| 136545283.4 | B AA | Fixed | AB | 370.07 → 346.10 | 946.15 → 928.51 | 9658.75 → 9657.56 | 0.45 → 0.35 | 1.069× | 398991985 |
+
+| Input | Fit | Sequence log L | Reconciliation log L | Objective | RF to start | RF to truth |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| B DNA | Fixed | -2,791,163.150082 | -23,357.001169 | -2,814,520.151251 | 2 | 44 |
+| B AA | Fixed | -1,281,060.370676 | -23,357.090771 | -1,304,417.461447 | 2 | 76 |
+
+| Job | Input | Outside s A | Outside s B | A/B |
+| --- | --- | ---: | ---: | ---: |
+| 136545282.1 | DNA | 40.52 | 25.71 | 1.576× |
+| 136545282.2 | DNA | 40.69 | 23.92 | 1.701× |
+| 136545283.3 | AA | 85.24 | 55.46 | 1.537× |
+| 136545283.4 | AA | 84.23 | 54.79 | 1.537× |

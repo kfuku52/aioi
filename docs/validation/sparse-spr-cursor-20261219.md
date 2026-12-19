@@ -66,22 +66,33 @@ These independent eight-core jobs use the fixed parameters above
 with up to 10¹² evaluations, 100,000 rounds and 28,800 s. They run
 on different hosts with different competing work. Use the pairs
 above to quantify changes in speed. Within each datatype, all
-completed runs agreed on the tree with branch lengths (RF 0), trace,
+runs reaching ordinary stopping agreed on the tree with branch lengths (RF 0), trace,
 input hashes, fitted model and scores.
 
 | Job | Input | Change | Stop | Wall s | CPU s | Peak MiB | Other cores | Eval | Rounds | Accepted | Joint log L | RF to truth |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 136511028.1 | DNA | Original sparse cursor | Pending | — | — | — | — | — | — | — | — | — |
+| 136511028.1 | DNA | Original sparse cursor | normal | 19,739.67 | 127,534.07 | 4,450.1 | 0.07 | 1,598,235,911 | 4 | 3 | -2,814,520.160653 | 48 |
 | 136513164.1 | DNA | Larger batches | normal | 1,618.42 | 4,164.98 | 2,475.8 | 1.36 | 1,598,235,911 | 4 | 3 | -2,814,520.160653 | 48 |
 | 136515433.1 | DNA | Site cache | normal | 995.92 | 1,166.71 | 4,466.8 | 2.45 | 1,598,235,911 | 4 | 3 | -2,814,520.160653 | 48 |
 | 136518179.1 | DNA | Bulk cursor | normal | 261.07 | 473.75 | 4,466.5 | 2.50 | 1,598,235,911 | 4 | 3 | -2,814,520.160653 | 48 |
 | 136519054.1 | DNA | Single-state reconciliation | normal | 130.41 | 333.55 | 4,463.1 | 3.16 | 1,598,235,911 | 4 | 3 | -2,814,520.160653 | 48 |
-| 136511029.2 | AA | Original sparse cursor | Pending | — | — | — | — | — | — | — | — | — |
-| 136513166.2 | AA | Larger batches | Pending | — | — | — | — | — | — | — | — | — |
-| 136515435.2 | AA | Site cache | Pending | — | — | — | — | — | — | — | — | — |
-| 136518180.2 | AA | Bulk cursor | Pending | — | — | — | — | — | — | — | — | — |
-| 136519056.2 | AA | Single-state reconciliation | Pending | — | — | — | — | — | — | — | — | — |
+| 136511029.2 | AA | Original sparse cursor | partial | 28,807.35 | 175,926.35 | 4,610.5 | 0.12 | 917,537,252 | 3 | 3 | -1,304,415.642446 | 80 |
+| 136513166.2 | AA | Larger batches | partial | 28,807.18 | 86,585.66 | 4,628.2 | 2.01 | 17,384,477,707 | 44 | 44 | -1,304,414.133072 | 162 |
+| 136515435.2 | AA | Site cache | partial | 28,825.56 | 19,047.16 | 7,792.6 | 5.45 | 13,539,900,884 | 34 | 34 | -1,304,414.133243 | 142 |
+| 136518180.2 | AA | Bulk cursor | normal | 15,272.02 | 19,700.32 | 7,792.4 | 5.35 | 20,377,504,937 | 51 | 50 | -1,304,414.133051 | 174 |
+| 136519056.2 | AA | Single-state reconciliation | normal | 4,461.17 | 17,982.52 | 7,792.2 | 0.62 | 20,377,504,937 | 51 | 50 | -1,304,414.133051 | 174 |
 
 DNA stopped with `no-improving-tested-move`. Its sequence and reconciliation log likelihoods were -2,791,163.170169 and -23,356.990484. The unnormalized RF to the starting tree was 6.
 
-4 of 10 runs reached ordinary stopping and passed independent replay.
+AA stopped with `no-improving-tested-move`. Its sequence and reconciliation log likelihoods were -1,281,057.215162 and -23,356.917889. The unnormalized RF to the starting tree was 100.
+
+7 of 10 runs reached ordinary stopping and passed independent replay.
+
+The other three protein jobs ended at the 28,800 s wall limit.
+Finalization took up to 26 additional seconds. The partial trees
+had RF 6, 88 and 68 to the starting tree in the order shown. These
+three endpoints also passed independent scoring, with absolute
+errors below 3 × 10⁻⁹. Their different search depths preclude a
+comparison of final accuracy or time to convergence. The near tie
+between the last incomplete and complete scores illustrates why
+the comparison also checks topology.
