@@ -368,10 +368,10 @@ void check_medium_workers(bool aa, std::size_t tips) {
     const auto tree=aioi::parse_newick(balanced(0,tips)+";",false);
     const auto type=aa?aioi::Datatype::aa:aioi::Datatype::dna;
     const auto model=aioi::make_substitution(aioi::parse_model(aa?"LG+R4":"GTR+R4",type),type);
-    // Two full site blocks and a five-site tail. The tail prepares with
-    // fewer lanes, then all cut workers must resume for the last dispatch.
+    // A short final block prepares with fewer lanes. All cut workers
+    // must resume for the last dispatch.
     auto data=alignment(tips,aa);
-    data.sites=data.columns=aa?37u:133u;
+    data.sites=data.columns=aa && tips!=400?37u:133u;
     std::mt19937 rng(314);
     for(auto& [name,row]:data.masks)
         while(row.size()<data.sites) row.push_back(std::uint64_t{1}<<(rng()%(aa?20:4)));
@@ -396,7 +396,7 @@ void check_medium_workers(bool aa, std::size_t tips) {
             exact(*one,*many);
             close(*many,reference.evaluate(candidates.tree()));
         }
-        const unsigned expected_workers=!radius && tips>=500 ? 8u : 4u;
+        const unsigned expected_workers=!radius && tips>=400 ? 8u : 4u;
         expect(parallel.workers_used()==expected_workers,"Unexpected medium-tree SPR worker limit");
     }
 }
@@ -450,6 +450,10 @@ int main() {try {
     check_midpoint_scores(false);check_midpoint_scores(true);
     check_medium_workers(false,127);
     check_medium_workers(false,247);
+    check_medium_workers(false,399);
+    check_medium_workers(true,399);
+    check_medium_workers(false,400);
+    check_medium_workers(true,400);
     check_medium_workers(false,500);
     check_medium_workers(true,500);
     check_large_local_spr(false,8);

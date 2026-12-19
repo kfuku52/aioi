@@ -1,3 +1,33 @@
+## December 20 — Eight workers on more unrestricted FreeRate scans
+
+The installed Release build of `b002969d` with this change ran on
+Apple M2 Max with AppleClang 21. We supplied it to
+`benchmarks/generax/fair_compare.py --aioi` under epoch
+`profile-20261220-mid71` (December 20, 01:53:20–01:59:11 JST).
+The binary SHA-256 starts with `8f0fe24414fb898c`. The standing JC panel
+used 112 inputs, one worker and a 60 s ceiling per method.
+GeneRax used native stopping and aioi allowed 500,000 evaluations.
+Actual work and elapsed times varied. The means give the 20 families
+equal weight.
+
+| Method | Version | Completed | Normalized RF | Quartet error | Wall s | Process peak MiB | η MAE |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 0.1300 | 0.0628 | 0.2969 | 11.27 | — |
+| GeneRax DTL | 2.1.3 | 112/112 | 0.0981 | 0.0466 | 0.3047 | 11.31 | — |
+| aioi DL | 0.1.57-dev | 112/112 | 0.1336 | 0.0667 | 0.4923 | 7.40 | — |
+| aioi DTL | 0.1.57-dev | 112/112 | 0.1046 | 0.0510 | 0.4795 | 7.66 | — |
+| aioi DTLX | 0.1.57-dev | 112/112 | 0.0866 | 0.0426 | 1.2984 | 9.46 | 0.1716 |
+
+All 560 runs were fresh. There were no partial, missing, failed or
+timed-out rows. The independent audit verified the inventories, peak
+RSS and 1,120 RF distances. All 560 scientific results and all 336
+aioi fitted states and ordered traces matched the December 14 control.
+The measured cache size included an extra 24 bytes
+in each DTL rate cache, from the stored η in its three backends.
+This shared host was also running other analyses. We use the JC
+panel for output checks. See the
+[paired measurements](validation/midsize-spr-workers-20261220.md) for the target workload.
+
 ## December 20 — Use larger ranked SPR panels and reject DNA targets earlier
 
 The installed Release build of `a493e2c0` with this change ran on

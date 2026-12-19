@@ -1,3 +1,22 @@
+## December 20 — Use up to eight workers on more FreeRate SPR scans
+
+For unrestricted scans at 400–499 tips without a memory limit,
+use up to eight cut workers when requested. The protein path also
+uses a wider site block.
+
+[Shirokane trials](validation/midsize-spr-workers-20261220.md)
+compare four real orthogroups under GTR+R4 and LG+R4 with ML
+DTLX and a gain threshold of one. In 8/8 verified pairs, the new worker policy finished sooner. Wall-time
+ratios ranged from 1.038× to 1.459× with a median of
+1.180×. The median process CPU ratio was
+1.018×.
+Each pair stopped normally with matching scores, fitted states,
+trees including branch lengths, traces and evaluation counts.
+
+Apple Release passed 113/113 tests, including comparisons across
+the 399/400-tip boundary. The [five-method comparison](five_method_comparison.md)
+reproduced 560 scientific records and the 336 aioi fits and traces.
+
 ## December 20 — Larger ranked SPR panels and earlier DNA rejection
 
 At 8,192 tips or more, searches with at least eight workers can

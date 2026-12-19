@@ -639,7 +639,7 @@ struct SprSequenceLikelihood::Impl {
 template<unsigned States>
 struct SprSequenceLikelihood::Workspace final:Impl {
     const bool large_local, large_broad_protein, pooled_half, default_matrix_policy, lazy_site_storage;
-    const bool parallel_broad;
+    const bool parallel_broad, medium_cuts;
     bool identity_projection=false;
 #if AIOI_GNU_X86_ORDERED_PROTEIN_SPR
     bool fused_protein_projection=false;
@@ -728,6 +728,8 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         default_matrix_policy(pooled_half && !MemoryBudget::current() && default_projection_policy()),
         lazy_site_storage(default_matrix_policy && threads>=8 && p.taxa.size()==10'000 && p.masks.size()==472),
         parallel_broad(!maximum_radius && p.taxa.size()>=4096 && threads>1 && !MemoryBudget::current()),
+        medium_cuts(p.taxa.size()<1000 && (p.taxa.size()>=500 ||
+            (p.taxa.size()>=400 && s.free_rate && threads>=8 && !maximum_radius && !MemoryBudget::current()))),
 #if AIOI_ARM_PROTEIN_SPR
         wide_local_protein(States==20 && large_local && threads>=8 && !MemoryBudget::current()),
 #endif
@@ -735,7 +737,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                         : ((large_local || large_broad_protein) && !wide_local_protein ? 8 : 16)),
         radius(maximum_radius),
         cuts_per_batch(!maximum_radius && States==4 && p.taxa.size()>=4096 ? 8 :
-            (States==4 || (threads>=8 && p.taxa.size()>=500 && p.taxa.size()<1000) ? 128 : 16)),
+            (States==4 || (threads>=8 && medium_cuts) ? 128 : 16)),
         tree(t),patterns(p),model(s),order(postorder(t)),position(t.nodes.size()),taxon(t.nodes.size()),outside_offset(t.nodes.size()),
         edge(pooled_half?0:t.nodes.size()),original_full(pooled_half?t.nodes.size():0),
         original_half(original_full.size()),inside(large_local||large_broad_protein ? 0 : t.nodes.size()*block),full(t.nodes.size()*block),
@@ -744,7 +746,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             large_local && !MemoryBudget::current() &&
                 (threads>8 || (threads==8 && s.free_rate && !CpuBudget::cpu_limited())) ? 64u :
             shared_activity && maximum_radius==4 && threads>4 ? 16u :
-            !maximum_radius && p.taxa.size()>=500 && p.taxa.size()<1000 ? 8u : 4u)),activity(shared_activity) {
+            !maximum_radius && medium_cuts ? 8u : 4u)),activity(shared_activity) {
         if(s.states!=States||s.rates.size()!=4||s.weights.size()!=4)
             invalid("SPR midpoint scoring requires four rate categories");
         std::vector<std::size_t> depth(t.nodes.size());
