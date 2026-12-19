@@ -152,8 +152,10 @@ alone can eliminate a placement with zero reconciliation likelihood.
 The counter `spr_zero_skipped_sequence` counts the sequence evaluations
 avoided this way. An unrestricted pass can also
 [defer tree construction](validation/sparse-lossless-spr-20261219.md)
-until the mapped clades pass a species-ancestor check. Every placement
-still counts toward the evaluation budget.
+until the mapped clades pass a species-ancestor check. At 8,192 tips
+or more, [sparse batches](validation/sparse-spr-panels-20261219.md)
+can share the sequence setup across up to 128 cuts with surviving
+placements. Every placement still counts toward the evaluation budget.
 
 With `--threads N`, unrestricted DNA SPR scans on 500–999 tips can score up to
 eight cuts concurrently. With requests above eight workers, eligible large

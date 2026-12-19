@@ -1,3 +1,18 @@
+## December 19 — Larger sparse SPR batches
+
+Sparse, unranked SPR scans on at least 8,192 tips can reuse the
+same preparation across up to 128 cuts with surviving placements.
+Four Shirokane pairs at 16.02 million evaluations retained identical
+scores, trees and search traces. The integrated Release build repeated
+both datasets on Apple M2 Max. See the
+[workload and limits](validation/sparse-spr-panels-20261219.md).
+These 2.40–3.41× wall speedups apply to fixed-model DTLX with positive
+η, zero transfer and zero loss. The longer stopping checks are pending.
+
+Release tests with references passed 113/113 locally and the ARM
+candidate passed 79/79 native tests. All 560 fresh runs in the
+[five-method comparison](five_method_comparison.md) were verified.
+
 ## December 19 — Large DTL sequence bounds
 
 Unrestricted batched SPR at η = 0 can now reject a placement by its

@@ -1676,7 +1676,9 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             std::vector<double> sparse_scores;
             std::size_t sparse_left=0,next_possible=0;
             auto prepare_sparse=[&] {
-                constexpr std::size_t capacity=262'144, check_interval=1024, max_cuts=32;
+                constexpr std::size_t check_interval=1024;
+                const std::size_t capacity=taxa>=8192?2'097'152:262'144;
+                const std::size_t max_cuts=taxa>=8192?128:32;
                 const auto limit=std::min(capacity,options.max_evaluations-result.evaluations);
                 possible.clear();next_possible=0;
                 std::size_t cuts=0;
