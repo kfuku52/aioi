@@ -1,0 +1,188 @@
+{
+  "r145rate": {
+    "description": "Six NNI rounds with fixed positive X rates and branch lengths. Replace {arm} by base or skip. Apply the evaluation limit of the variant.",
+    "inputs": {
+      "large-b-dna": {
+        "start.nwk": "2802349fd35966f2b955f793a76decbe4290a309d7015b1da2c86c6beee07d37",
+        "species.nwk": "493b1615d010c33db62c3cc21713ed7bf4eea57562b75ab15a2e1b89d00e7f53",
+        "mapping.tsv": "9131c8c4d71b2683be8ad2b806fcb489c6d5655687c1fcdf1644857b3c02a6aa",
+        "truth.nwk": "f9bb70ac6606164b5c8eb20c9cbed1d591726b48aa6665a8fb71b0e7868d16cb",
+        "alignment.fa": "022976176e36f7637ad5cb8357117d3b44782818be522e8f9cc65a1e77a08f15"
+      },
+      "large-b-aa": {
+        "start.nwk": "2802349fd35966f2b955f793a76decbe4290a309d7015b1da2c86c6beee07d37",
+        "species.nwk": "493b1615d010c33db62c3cc21713ed7bf4eea57562b75ab15a2e1b89d00e7f53",
+        "mapping.tsv": "9131c8c4d71b2683be8ad2b806fcb489c6d5655687c1fcdf1644857b3c02a6aa",
+        "truth.nwk": "f9bb70ac6606164b5c8eb20c9cbed1d591726b48aa6665a8fb71b0e7868d16cb",
+        "alignment.fa": "fa4a2715f20c4c29b523509f0948c7c4edc859ecfcfb75b1bee8a324cb602904"
+      }
+    },
+    "arguments": {
+      "large-b-dna": {
+        "--species-tree": "data/large-b-dna/species.nwk",
+        "--gene-tree": "data/large-b-dna/start.nwk",
+        "--alignment": "data/large-b-dna/alignment.fa",
+        "--mapping": "data/large-b-dna/mapping.tsv",
+        "--datatype": "dna",
+        "--model": "GTR+R4",
+        "--reconciliation": "DTLX",
+        "--parameter-mode": "ml",
+        "--threads": "8",
+        "--seed": "0",
+        "--root-search": "fixed",
+        "--root-support": "off",
+        "--traceback-mode": "off",
+        "--topology-moves": "nni",
+        "--spr-radius": "4",
+        "--spr-staging": "off",
+        "--spr-batching": "off",
+        "--nni-batching": "off",
+        "--sequence-seed": "off",
+        "--max-rounds": "6",
+        "--max-wall-seconds": "4300",
+        "--profile-timing": "result/{arm}/timing.json",
+        "--prefix": "result/{arm}/aioi",
+        "--progress-log": "result/{arm}/progress.jsonl",
+        "--progress-interval": "30",
+        "--x-rate": "fixed:0.35",
+        "--branch-optimization": "off"
+      },
+      "large-b-aa": {
+        "--species-tree": "data/large-b-aa/species.nwk",
+        "--gene-tree": "data/large-b-aa/start.nwk",
+        "--alignment": "data/large-b-aa/alignment.fa",
+        "--mapping": "data/large-b-aa/mapping.tsv",
+        "--datatype": "aa",
+        "--model": "LG+R4",
+        "--reconciliation": "DTLX",
+        "--parameter-mode": "ml",
+        "--threads": "8",
+        "--seed": "0",
+        "--root-search": "fixed",
+        "--root-support": "off",
+        "--traceback-mode": "off",
+        "--topology-moves": "nni",
+        "--spr-radius": "4",
+        "--spr-staging": "off",
+        "--spr-batching": "off",
+        "--nni-batching": "off",
+        "--sequence-seed": "off",
+        "--max-rounds": "6",
+        "--max-wall-seconds": "4300",
+        "--profile-timing": "result/{arm}/timing.json",
+        "--prefix": "result/{arm}/aioi",
+        "--progress-log": "result/{arm}/progress.jsonl",
+        "--progress-interval": "30",
+        "--x-rate": "fixed:0.45",
+        "--branch-optimization": "off"
+      }
+    },
+    "variants": {
+      "r145rate": {
+        "build": "136553905",
+        "initial_source": "87c54b33eb9ea022543e59ef4b07d00af050cc85",
+        "base_overlay_sha256": "d8fa4e6cb5e020872eec9b0a5cefacabf32e2ff46e7c651e3ea7b25f9a9b05fe",
+        "candidate_overlay_sha256": "89b7172690993d48a28e7a363a548a5b91a85c25c39275cd0a34af2441e1f580",
+        "--max-evaluations": "1000000000000",
+        "jobs": {
+          "136555110.1": "large-b-dna",
+          "136555111.2": "large-b-dna",
+          "136555113.3": "large-b-aa",
+          "136555116.4": "large-b-aa"
+        }
+      }
+    }
+  },
+  "r145": {
+    "description": "Adaptive search with automatic X rate, limited to 1,600,000 evaluations. Replace {arm} by base or skip. Apply the evaluation limit of the variant.",
+    "inputs": {
+      "large-b-dna": {
+        "start.nwk": "2802349fd35966f2b955f793a76decbe4290a309d7015b1da2c86c6beee07d37",
+        "species.nwk": "493b1615d010c33db62c3cc21713ed7bf4eea57562b75ab15a2e1b89d00e7f53",
+        "mapping.tsv": "9131c8c4d71b2683be8ad2b806fcb489c6d5655687c1fcdf1644857b3c02a6aa",
+        "truth.nwk": "f9bb70ac6606164b5c8eb20c9cbed1d591726b48aa6665a8fb71b0e7868d16cb",
+        "alignment.fa": "022976176e36f7637ad5cb8357117d3b44782818be522e8f9cc65a1e77a08f15"
+      },
+      "large-b-aa": {
+        "start.nwk": "2802349fd35966f2b955f793a76decbe4290a309d7015b1da2c86c6beee07d37",
+        "species.nwk": "493b1615d010c33db62c3cc21713ed7bf4eea57562b75ab15a2e1b89d00e7f53",
+        "mapping.tsv": "9131c8c4d71b2683be8ad2b806fcb489c6d5655687c1fcdf1644857b3c02a6aa",
+        "truth.nwk": "f9bb70ac6606164b5c8eb20c9cbed1d591726b48aa6665a8fb71b0e7868d16cb",
+        "alignment.fa": "fa4a2715f20c4c29b523509f0948c7c4edc859ecfcfb75b1bee8a324cb602904"
+      }
+    },
+    "arguments": {
+      "large-b-dna": {
+        "--species-tree": "data/large-b-dna/species.nwk",
+        "--gene-tree": "data/large-b-dna/start.nwk",
+        "--alignment": "data/large-b-dna/alignment.fa",
+        "--mapping": "data/large-b-dna/mapping.tsv",
+        "--datatype": "dna",
+        "--model": "GTR+R4",
+        "--reconciliation": "DTLX",
+        "--parameter-mode": "ml",
+        "--threads": "8",
+        "--seed": "0",
+        "--root-search": "fixed",
+        "--root-support": "off",
+        "--traceback-mode": "off",
+        "--topology-moves": "spr",
+        "--spr-radius": "0",
+        "--spr-staging": "radius4-adaptive",
+        "--spr-batching": "on",
+        "--nni-batching": "positive-start",
+        "--sequence-seed": "off",
+        "--max-rounds": "100000",
+        "--max-wall-seconds": "4300",
+        "--profile-timing": "result/{arm}/timing.json",
+        "--prefix": "result/{arm}/aioi",
+        "--progress-log": "result/{arm}/progress.jsonl",
+        "--progress-interval": "30",
+        "--x-rate": "auto"
+      },
+      "large-b-aa": {
+        "--species-tree": "data/large-b-aa/species.nwk",
+        "--gene-tree": "data/large-b-aa/start.nwk",
+        "--alignment": "data/large-b-aa/alignment.fa",
+        "--mapping": "data/large-b-aa/mapping.tsv",
+        "--datatype": "aa",
+        "--model": "LG+R4",
+        "--reconciliation": "DTLX",
+        "--parameter-mode": "ml",
+        "--threads": "8",
+        "--seed": "0",
+        "--root-search": "fixed",
+        "--root-support": "off",
+        "--traceback-mode": "off",
+        "--topology-moves": "spr",
+        "--spr-radius": "0",
+        "--spr-staging": "radius4-adaptive",
+        "--spr-batching": "on",
+        "--nni-batching": "positive-start",
+        "--sequence-seed": "off",
+        "--max-rounds": "100000",
+        "--max-wall-seconds": "4300",
+        "--profile-timing": "result/{arm}/timing.json",
+        "--prefix": "result/{arm}/aioi",
+        "--progress-log": "result/{arm}/progress.jsonl",
+        "--progress-interval": "30",
+        "--x-rate": "auto"
+      }
+    },
+    "variants": {
+      "r145": {
+        "build": "136553905",
+        "initial_source": "87c54b33eb9ea022543e59ef4b07d00af050cc85",
+        "base_overlay_sha256": "d8fa4e6cb5e020872eec9b0a5cefacabf32e2ff46e7c651e3ea7b25f9a9b05fe",
+        "candidate_overlay_sha256": "89b7172690993d48a28e7a363a548a5b91a85c25c39275cd0a34af2441e1f580",
+        "--max-evaluations": "1600000",
+        "jobs": {
+          "136553906.1": "large-b-dna",
+          "136553907.2": "large-b-dna",
+          "136553908.3": "large-b-aa",
+          "136553909.4": "large-b-aa"
+        }
+      }
+    }
+  }
+}

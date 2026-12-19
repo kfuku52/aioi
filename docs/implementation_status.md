@@ -1,3 +1,20 @@
+## December 20 — Parallel cold rate trials for large undated DTLX fits
+
+Partition disjoint postorder intervals over up to eight solvers
+during uncached positive-transfer rate trials. On Shirokane,
+[four matched pairs](validation/parallel-rate-20261220.md)
+of 10,000-tip, six-round NNI searches took 23–24% less wall time
+for GTR+R4 and 16–17% less for LG+R4. Both tests fixed η, root
+and branch lengths. Four additional evaluation-limited pairs
+checked the unchanged pre-fit path. All eight pairs agreed on
+fitted models, likelihoods, trees, traces and evaluations with
+between-arm RF zero. CPU time was similar.
+
+Apple Release passed 113/113 reference-enabled tests including
+η = 0 and η = 0.3 with one and eight workers. The Linux pilots
+passed 79/79 native tests. The [five-method comparison](five_method_comparison.md)
+verified 560 fresh records including 336 fitted states and traces.
+
 ## December 20 — A balanced subtree cut for eight-worker LG fits on Arm
 
 The ordered Linux AArch64 fit can divide a balanced tree between

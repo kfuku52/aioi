@@ -104,6 +104,7 @@ public:
     bool model_fit_pattern_classes_used() const;
 private:
     friend class ParameterEstimator;
+    unsigned fit_worker_limit() const;
     friend void detail::enable_gtr_branch_root_fold(SequenceLikelihood&) noexcept;
     friend void detail::enable_four_category_dtlx_model_fit(SequenceLikelihood&) noexcept;
     friend void detail::set_prefit_lg_branch_profile_avx(SequenceLikelihood&, bool) noexcept;

@@ -15,8 +15,59 @@ std::size_t field(const std::string& s,const std::string& key) {
     std::smatch match;expect(std::regex_search(s,match,std::regex("\""+key+"\":([0-9]+)")),"Missing rate reuse accounting");return std::stoull(match[1]);
 }
 std::string balanced(const std::vector<std::string>& s,std::size_t a,std::size_t b) {if(b-a==1) return s[a];const auto m=(a+b)/2;return "("+balanced(s,a,m)+","+balanced(s,m,b)+")";}
+// A 256-species tree activates tree elimination. Leaf pairs repeat
+// across worker blocks. Test both sides of the X1 boundary with a
+// limited fit so only the first few rate trials are attempted.
+void subtree_rate_trials() {
+    std::vector<std::string> species,genes;
+    std::map<std::string,std::string> mapping;
+    aioi::ValidationReport report;
+    report.model=aioi::parse_model("JC",aioi::Datatype::dna);
+    report.reconciliation="DTLX";
+    report.dtl_mode="undated";
+    report.alignment.datatype=aioi::Datatype::dna;
+    report.alignment.sites=report.alignment.columns=1;
+    for(unsigned i=0;i<256;++i) species.push_back("S"+std::to_string(i));
+    for(unsigned i=0;i<4096;++i) {
+        const auto name="g"+std::to_string(i);
+        genes.push_back(name);
+        mapping.emplace(name,species[(i/3)%species.size()]);
+        report.alignment.masks[name]={1};
+    }
+    report.species_tree=aioi::parse_newick(balanced(species,0,species.size())+";",true);
+    report.quality=quality(report.species_tree,.875);
+    const auto tree=aioi::parse_newick(balanced(genes,0,genes.size())+";",false);
+    for(double eta : {0.,.3}) {
+        double reference=0;
+        aioi::DtlParameters expected;
+        for(unsigned lanes : {1u,8u}) {
+            aioi::SubstitutionParameters sub;
+            aioi::SequenceLikelihood seq(report.alignment,aioi::make_substitution(report.model,aioi::Datatype::dna,sub));
+            seq.set_model_fit_workers(lanes);
+            aioi::DtlParameters rates{.04,.12,.25};
+            auto dtl=std::make_unique<aioi::UndatedDtl>(report.species_tree,report.quality,mapping,rates);
+            aioi::SearchModel model{seq,dtl.get(),eta,{},{}};
+            aioi::ParameterEstimator fit(report,mapping,"uniform",true,false,sub,rates,dtl,model);
+            auto score=aioi::score_tree(tree,seq,dtl.get(),eta);
+            std::size_t used=0;
+            aioi::TimingSession timer(true);
+            expect(!fit.fit(tree,score,used,6) && used==6,"Subtree rate trial budget changed");
+            expect(field(timer.json(),"threads")==lanes,"Rate fit did not honor worker limit");
+            if(lanes==1) {
+                reference=score.reconciliation;
+                expected=rates;
+            } else {
+                close(reference,score.reconciliation);
+                close(score.reconciliation,dtl->evaluate(tree,eta).log_likelihood);
+                expect(expected.duplication==rates.duplication && expected.loss==rates.loss &&
+                       expected.transfer==rates.transfer,"Parallel rate trials changed fitted rates");
+            }
+        }
+    }
+}
 }
 int main() {try {
+    subtree_rate_trials();
     aioi::ValidationReport report;report.species_tree=aioi::parse_newick("((A,B),(C,D));",true);report.model=aioi::parse_model("JC",aioi::Datatype::dna);
     report.alignment=aioi::parse_fasta(">a\nACGTACGT\n>b\nTCGTACGT\n>c\nGGGTATGT\n>d\nACGTATGC\n>e\nTCGTTCGC\n>f\nGGGTTCGC\n","dna");
     const std::map<std::string,std::string> mapping{{"a","A"},{"b","B"},{"c","C"},{"d","D"},{"e","A"},{"f","B"}};

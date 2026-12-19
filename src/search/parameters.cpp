@@ -236,7 +236,32 @@ bool ParameterEstimator::fit_impl(const Tree& tree,JointScore& score,std::size_t
                         backend=cached.get();
                     }
                     if(gradient) {const auto g=backend->evaluate_gradient(tree,eta,estimate_eta_);*gradient=g.gradient;++gradient_trials_;value={g.score.log_likelihood,g.score.log_ascertainment_correction,false};}
-                    else {const auto r=backend->evaluate(tree,eta);value={r.log_likelihood,r.log_ascertainment_correction,false};}
+                    else {
+                        // Split cold, positive-transfer trials only. The
+                        // incumbent and analytic gradients keep their caches.
+                        const bool trial=memoize && p.transfer>0 && tree.nodes.size()>=8191 &&
+                            !tree.unrooted && eta>=0 && eta<=1 &&
+                            model_.sequence.fit_worker_limit()>=8 && !MemoryBudget::current() &&
+                            report_.reconciliation=="DTLX" && report_.dtl_mode=="undated" &&
+                            report_.undated_branch_model=="constant" && std::fegetround()==FE_TONEAREST;
+                        const auto* u=trial?dynamic_cast<const UndatedDtl*>(backend):nullptr;
+                        const auto r=[&] {
+                            if(u && u->supports_positive_nni_workers()) {
+                                try {
+                                    return u->parallel_rate_score(tree,eta,8);
+                                } catch(const std::bad_alloc&) {
+                                    // The trial owns its temporary rows and all
+                                    // workers have joined. Keep the serial path
+                                    // available when the team cannot be started.
+                                } catch(const std::system_error& error) {
+                                    if(error.code()!=std::errc::resource_unavailable_try_again &&
+                                       error.code()!=std::errc::not_enough_memory) throw;
+                                }
+                            }
+                            return backend->evaluate(tree,eta);
+                        }();
+                        value={r.log_likelihood,r.log_ascertainment_correction,false};
+                    }
                 }
                 if(value.infeasible) {++infeasible_;out.reconciliation=negative_infinity;out.objective=negative_infinity;}
                 else {
@@ -697,7 +722,7 @@ std::string ParameterEstimator::diagnostics_impl(const Tree& tree,unsigned reque
                                 ~ReturnSlot() {used.fetch_sub(1,std::memory_order_relaxed);}
                             } slot{active_transfer};
                             try {
-                                test.score=undated->positive_diagnostic_likelihood(tree,model_.eta);
+                                test.score=undated->parallel_rate_score(tree,model_.eta,2).log_likelihood;
                                 auto peak=peak_transfer.load(std::memory_order_relaxed);
                                 while(peak<count && !peak_transfer.compare_exchange_weak(peak,count,std::memory_order_relaxed)) {}
                                 continue;

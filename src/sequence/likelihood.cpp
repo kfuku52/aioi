@@ -4868,6 +4868,7 @@ void SequenceLikelihood::set_model_fit_workers(unsigned workers) {
     impl_->fit_threads_requested = workers;
     impl_->model_fit_supports_eight = workers >= 8;
 }
+unsigned SequenceLikelihood::fit_worker_limit() const { return impl_->model_fit_workers; }
 unsigned SequenceLikelihood::model_fit_workers_used() const { return impl_->model_fit_workers_used; }
 unsigned SequenceLikelihood::branch_rescore_workers_used() const { return impl_->branch_rescore_workers_used; }
 unsigned SequenceLikelihood::nni_rescore_workers_used() const { return impl_->nni_rescore_workers_used; }

@@ -156,7 +156,7 @@ private:
     bool can_screen_lossless_spr(const Tree&,double) const noexcept;
     std::vector<std::array<NodeId,3>> lossless_spr_ancestors(const Tree&) const;
     bool zero_lossless_spr(const CandidateTreeView&,double) const;
-    double positive_diagnostic_likelihood(const Tree&,double eta) const;
+    ReconciliationScore parallel_rate_score(const Tree&,double eta,unsigned lanes) const;
     std::unique_ptr<UndatedDtl> clone_for_parallel_spr() const;
     friend class RootInsideReuse;
     void begin_root_reuse(const Tree&) const;

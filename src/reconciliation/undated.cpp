@@ -3358,7 +3358,7 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
     score.log_likelihood=score.log_unconditional+score.log_ascertainment_correction;
     return score;
 }
-double UndatedDtl::positive_diagnostic_likelihood(const Tree& tree,double eta) const {
+ReconciliationScore UndatedDtl::parallel_rate_score(const Tree& tree,double eta,unsigned lanes) const {
     const auto& model=*impl_;
     const auto raw_join=[](const UndatedDtl& lane,const Inside& first,const Inside& second) {
         timing_count(TimingCounter::dtl_joins);
@@ -3368,9 +3368,11 @@ double UndatedDtl::positive_diagnostic_likelihood(const Tree& tree,double eta) c
     std::vector<Inside> rows(tree.nodes.size());
     std::vector<const Inside*> inputs(tree.nodes.size());
     std::vector<Inside> observations(model.leaf_index.size());
-    std::vector<std::size_t> height(tree.nodes.size());
+    const bool split_subtrees=lanes>2;
+    std::vector<std::size_t> height(split_subtrees ? 0 : tree.nodes.size());
     std::vector<std::vector<NodeId>> levels;
-    for(auto id:postorder(tree)) {
+    const auto order=postorder(tree);
+    for(auto id:order) {
         const auto& node=tree.nodes[id];
         if(node.leaf()) {
             const auto species=model.leaf_index.at(model.mapping.at(node.label));
@@ -3379,11 +3381,13 @@ double UndatedDtl::positive_diagnostic_likelihood(const Tree& tree,double eta) c
             inputs[id]=&row;
             continue;
         }
-        const auto l=node.children[0],r=node.children[1];
-        const auto slot=std::max(height[l],height[r]);
-        height[id]=slot+1;
-        if(levels.size()<=slot) levels.resize(slot+1);
-        levels[slot].push_back(id);
+        if(!split_subtrees) {
+            const auto l=node.children[0],r=node.children[1];
+            const auto slot=std::max(height[l],height[r]);
+            height[id]=slot+1;
+            if(levels.size()<=slot) levels.resize(slot+1);
+            levels[slot].push_back(id);
+        }
         inputs[id]=&rows[id];
     }
     // Keep only the repeated ordered pair of identical leaf observations.
@@ -3396,10 +3400,11 @@ double UndatedDtl::positive_diagnostic_likelihood(const Tree& tree,double eta) c
         if(seen[index]==2) return;
         if(++seen[index]==2) same_species_pairs[index]=raw_join(*this,*inputs[a],*inputs[b]);
     };
-    for(const auto& level:levels) for(auto id:level) {
+    for(auto id:order) {
+        if(tree.nodes[id].leaf()) continue;
         const auto& children=tree.nodes[id].children;
         note_pair(children[0],children[1]);
-        for(unsigned side=0;side<2;++side) {
+        if(eta>0) for(unsigned side=0;side<2;++side) {
             const auto& child=tree.nodes[children[side]];
             for(auto grandchild:child.children) note_pair(grandchild,children[1-side]);
         }
@@ -3426,7 +3431,7 @@ double UndatedDtl::positive_diagnostic_likelihood(const Tree& tree,double eta) c
             return raw_join(lane,*inputs[a],*inputs[b]);
         };
         append(internal?1-eta:1,b(children[0],children[1]));
-        for(unsigned direction=0;direction<2;++direction) {
+        if(eta>0) for(unsigned direction=0;direction<2;++direction) {
             const auto child=children[direction],c=children[1-direction];
             if(tree.nodes[child].leaf()) continue;
             const auto a=tree.nodes[child].children[0],d=tree.nodes[child].children[1];
@@ -3440,25 +3445,72 @@ double UndatedDtl::positive_diagnostic_likelihood(const Tree& tree,double eta) c
             for(auto grandchild:tree.nodes[child].children)
                 if(!tree.nodes[grandchild].leaf()) rows[grandchild]={};
     };
-    const auto worker=with_parameters(model.parameters);
     auto* session=TimingSession::current();
-    for(const auto& level:levels) {
-        if(level.size()>=16) {
-            const auto middle=level.size()/2;
-            auto pending=std::async(std::launch::async,[&] {
+    if(split_subtrees) {
+        // Assign independent postorder intervals to workers with private
+        // rate solvers. Join before the parent above each interval can
+        // consume the rows retained for rotations through its children.
+        struct Block {std::size_t first,last;};
+        std::vector<Block> blocks;
+        std::vector<NodeId> trunk;
+        std::vector<std::size_t> sizes(tree.nodes.size(),1);
+        for(auto id:order) for(auto c:tree.nodes[id].children) sizes[id]+=sizes[c];
+        const auto limit=std::max<std::size_t>(64,order.size()/(lanes*4));
+        for(std::size_t end=order.size();end;) {
+            const auto id=order[end-1];
+            if(sizes[id]>limit) {
+                trunk.push_back(id);
+                --end;
+            } else {
+                if(sizes[id]>1) blocks.push_back({end-sizes[id],end});
+                end-=sizes[id];
+            }
+        }
+        std::atomic<std::size_t> next=0;
+        const auto run=[&](const UndatedDtl& owner) {
+            for(;;) {
+                const auto index=next.fetch_add(1,std::memory_order_relaxed);
+                if(index>=blocks.size()) return;
+                const auto block=blocks[index];
+                for(auto i=block.first;i<block.last;++i)
+                    if(!tree.nodes[order[i]].leaf()) score(owner,order[i]);
+            }
+        };
+        std::vector<std::future<TimingSession::WorkerMetrics>> work;
+        for(unsigned i=1;i<lanes && i<blocks.size();++i)
+            work.push_back(std::async(std::launch::async,[&] {
                 TimingSession local(session!=nullptr);
-                for(std::size_t i=middle;i<level.size();++i) score(*worker,level[i]);
+                const auto worker=with_parameters(model.parameters);
+                run(*worker);
                 return local.worker_metrics();
-            });
-            for(std::size_t i=0;i<middle;++i) score(*this,level[i]);
-            const auto metrics=pending.get();
-            if(session) session->merge_worker(metrics,2);
-        } else {
-            for(auto id:level) score(*this,id);
+            }));
+        run(*this);
+        for(auto& task:work) {
+            const auto metrics=task.get();
+            if(session) session->merge_worker(metrics,static_cast<unsigned>(work.size()+1));
+        }
+        for(auto i=trunk.rbegin();i!=trunk.rend();++i) score(*this,*i);
+    } else {
+        const auto worker=with_parameters(model.parameters);
+        for(const auto& level:levels) {
+            if(level.size()>=16) {
+                const auto middle=level.size()/2;
+                auto pending=std::async(std::launch::async,[&] {
+                    TimingSession local(session!=nullptr);
+                    for(std::size_t i=middle;i<level.size();++i) score(*worker,level[i]);
+                    return local.worker_metrics();
+                });
+                for(std::size_t i=0;i<middle;++i) score(*this,level[i]);
+                const auto metrics=pending.get();
+                if(session) session->merge_worker(metrics,2);
+            } else {
+                for(auto id:level) score(*this,id);
+            }
         }
     }
     const double correction=model.ascertainment?-std::log(model.z):0;
-    return log_probability(*inputs[tree.root])+correction;
+    const double unconditioned=log_probability(*inputs[tree.root]);
+    return {unconditioned,correction,unconditioned+correction,0};
 }
 
 
