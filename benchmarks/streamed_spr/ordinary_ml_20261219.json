@@ -379,6 +379,65 @@
         "large-b-dna": "136556080.1",
         "large-b-aa": "136556081.2"
       }
+    },
+    "136555531": {
+      "architecture": "aarch64",
+      "queue": "arm.q",
+      "overrides": {
+        "--max-wall-seconds": "10500",
+        "--spr-stop-gain": "1"
+      },
+      "baseline": "87c54b33eb9ea022543e59ef4b07d00af050cc85",
+      "before_patch_sha256": "1e54ff604cbc5d8cb234ba690c1667335695f3286fbe6695ea3f2dde702a8c49",
+      "change_patch_sha256": "c49b8ca92ed98dcbf7d694f87e092f194fc659228a843b7126d6f3faa135e016",
+      "jobs": {
+        "large-b-dna": "136559623.1",
+        "large-b-aa": "136559625.2"
+      }
+    },
+    "136560279": {
+      "architecture": "aarch64",
+      "queue": "arm.q",
+      "overrides": {
+        "--max-wall-seconds": "17500",
+        "--spr-stop-gain": "1"
+      },
+      "baseline": "87c54b33eb9ea022543e59ef4b07d00af050cc85",
+      "before_patch_sha256": "a774ff68960239e7c4a32facb6528518c27c7046d1056b960875e65c68435942",
+      "change_patch_sha256": "a436b37de19cfa647f509f6be0e0e76ee0c98f10500ddec14a974f9e5113b8ca",
+      "jobs": {
+        "large-b-dna": "136560283.1",
+        "large-b-aa": "136560284.2"
+      }
+    },
+    "136561043": {
+      "architecture": "x86_64",
+      "queue": "mjobs.q",
+      "overrides": {
+        "--max-wall-seconds": "17500",
+        "--spr-stop-gain": "1"
+      },
+      "baseline": "87c54b33eb9ea022543e59ef4b07d00af050cc85",
+      "before_patch_sha256": "a774ff68960239e7c4a32facb6528518c27c7046d1056b960875e65c68435942",
+      "change_patch_sha256": "a436b37de19cfa647f509f6be0e0e76ee0c98f10500ddec14a974f9e5113b8ca",
+      "jobs": {
+        "large-b-dna": "136561044.1",
+        "large-b-aa": "136561047.2"
+      }
+    },
+    "136561413": {
+      "architecture": "x86_64",
+      "queue": "mjobs.q",
+      "overrides": {
+        "--max-wall-seconds": "14100"
+      },
+      "baseline": "87c54b33eb9ea022543e59ef4b07d00af050cc85",
+      "before_patch_sha256": "2e99a1c000d1a10875249b54ada98ec021e68716a98a9a62ef0573cb6aa80484",
+      "change_patch_sha256": "77953227a8fde6220212f890957079be39ed9c805c93f14e9c37cc5807ae22e5",
+      "jobs": {
+        "large-b-dna": "136561415.1",
+        "large-b-aa": "136561417.2"
+      }
     }
   }
 }

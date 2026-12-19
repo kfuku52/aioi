@@ -43,8 +43,9 @@ evaluation limit. They do not estimate time to convergence.
 | 136554269.14 | OG0000065 | 407 | 8 | 98.42 → 102.60 | 0.959× |
 | 136554270.16 | OG0000056 | 434 | 12 | 208.55 → 204.33 | 1.021× |
 | 136554271.18 | OG0000043 | 493 | 10 | 149.89 → 156.91 | 0.955× |
+| 136554272.20 | OG0000050 | 457 | 11 | 411.32 → 420.46 | 0.978× |
 
-Build 136554260, 9/10 pairs verified. Binaries `e197d79e6cf81949` → `10b126409bf2c3ba`.
+Build 136554260, 10/10 pairs verified. Binaries `e197d79e6cf81949` → `10b126409bf2c3ba`.
 
 | Job | OG | Tips | Data | Order | Wall s | CPU s | Peak MiB | Other cores | Speed ratio |
 | --- | --- | ---: | --- | --- | ---: | ---: | ---: | ---: | ---: |
@@ -57,6 +58,7 @@ Build 136554260, 9/10 pairs verified. Binaries `e197d79e6cf81949` → `10b126409
 | 136554269.14 | OG0000065 | 407 | AA | AB | 587.63 → 602.99 | 1983.43 → 1955.94 | 1720.31 → 1927.44 | 1.45 → 2.13 | 0.975× |
 | 136554270.16 | OG0000056 | 434 | AA | BA | 1140.45 → 1142.38 | 3268.02 → 3277.63 | 3100.56 → 3742.88 | 1.16 → 1.13 | 0.998× |
 | 136554271.18 | OG0000043 | 493 | AA | AB | 1174.26 → 1170.10 | 2857.81 → 2763.97 | 2551.19 → 2552.31 | 0.72 → 0.76 | 1.004× |
+| 136554272.20 | OG0000050 | 457 | AA | BA | 2445.65 → 2471.03 | 4042.62 → 4052.66 | 3735.56 → 4152.50 | 3.61 → 3.67 | 0.990× |
 
 | OG | Data | Evaluations | Sequence log L | Reconciliation log L | Objective | RF to start | Stop |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
@@ -69,10 +71,7 @@ Build 136554260, 9/10 pairs verified. Binaries `e197d79e6cf81949` → `10b126409
 | OG0000065 | AA | 2,000,000 | -57,810.803864 | -2,278.658357 | -60,089.462221 | 420 | Budget |
 | OG0000056 | AA | 2,000,000 | -126,992.767330 | -1,940.847540 | -128,933.614870 | 386 | Budget |
 | OG0000043 | AA | 2,000,000 | -60,239.101817 | -2,902.926672 | -63,142.028489 | 602 | Budget |
-
-Awaiting a verified pair
-
-- 136554272.20 (og). B partial (2,471.03 s, 4,152 MiB), A running.
+| OG0000050 | AA | 2,000,000 | -197,168.545796 | -2,028.394998 | -199,196.940794 | 384 | Budget |
 
 
 ## Integrated check
@@ -83,13 +82,13 @@ have a 4,900 s ceiling per arm with up to 10¹² evaluations and
 [earlier panel](midsize-spr-bounds-20261220.md), so its independent
 repeat uses the pilot limits again.
 
-Build 136558242, 0/3 pairs verified.
+Build 136558242, 0/3 pairs verified. The candidate passed 79 GNU native tests.
 
 Awaiting a verified pair
 
-- 136558243.2 (og). queued or awaiting the first record.
-- 136558245.4 (og). queued or awaiting the first record.
-- 136558246.6 (og). queued or awaiting the first record.
+- 136558243.2 (og). B running.
+- 136558245.4 (og). A partial (1,286.12 s, 1,975 MiB), B running.
+- 136558246.6 (og). B running.
 
 
 ## Checks

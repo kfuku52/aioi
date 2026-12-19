@@ -109,29 +109,90 @@ Build 136552323, 8/8 pairs verified. Binaries `1aa614244c00409f` → `c7b0883ff5
 
 ## Full search follow-up
 
-The same two binaries from the revised test have been submitted for
-all seven eligible families and both models with the original panel
-settings, 10¹² evaluations, 100,000 rounds and 7,200 s per arm.
-These results are separate from the two-million-evaluation panel.
+The same binaries were tested on all seven eligible families and
+both models with 10¹² evaluations, 100,000 rounds and 7,200 s per
+arm. Each job ran two fresh searches. Order AB means control first.
+RF pair compares the outputs, RF start compares each to the input
+gene tree and RF truth applies only to simulations. Deltas are B
+minus A. The NNI timer covers sequence scoring. An Index trace
+agrees on every action and objective with differences confined to
+evaluation numbers. Exact traces match on those numbers too.
 
-As of 05:03 JST, 0/14 pairs had completed replay.
+Build 136553488, 12/14 pairs verified. Binaries `1aa614244c00409f` → `47b53f4aecfb37df`.
+
+| Job | Input | Tips | Model | Order | Wall s | CPU s | NNI s | Peak MiB | Other cores | Ratio |
+| --- | --- | ---: | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 136554483.7 | OG0000067 | 401 | GTR+R4 | AB | 921.21 → 796.25 | 2,375.60 → 2,255.84 | 0.00 → 17.72 | 1,028.19 → 1,028.19 | 1.06 → 0.97 | 1.157× |
+| 136554483.8 | OG0000067 | 401 | LG+R4 | AB | 1,809.50 → 1,652.97 | 6,589.96 → 6,382.41 | 0.00 → 65.07 | 1,965.06 → 2,085.75 | 0.80 → 1.45 | 1.095× |
+| 136554484.9 | OG0000057 | 431 | GTR+R4 | BA | 561.36 → 511.83 | 1,184.66 → 1,134.43 | 0.00 → 6.81 | 891.12 → 890.00 | 0.64 → 0.57 | 1.097× |
+| 136554484.10 | OG0000057 | 431 | LG+R4 | BA | 1,065.89 → 1,008.66 | 3,871.89 → 3,804.32 | 0.00 → 43.12 | 2,285.31 → 2,290.62 | 0.51 → 0.59 | 1.057× |
+| 136554487.11 | OG0000068 | 400 | GTR+R4 | AB | 459.90 → 410.64 | 927.12 → 891.79 | 0.00 → 6.48 | 906.44 → 908.00 | 0.99 → 1.06 | 1.120× |
+| 136554487.12 | OG0000068 | 400 | LG+R4 | AB | 1,269.76 → 1,163.56 | 4,510.88 → 4,425.43 | 0.00 → 51.59 | 1,824.44 → 1,823.38 | 0.81 → 0.42 | 1.091× |
+| 136554488.13 | OG0000065 | 407 | GTR+R4 | BA | 780.03 → 601.36 | 1,492.41 → 1,431.75 | 0.00 → 11.15 | 913.00 → 912.44 | 1.66 → 0.56 | 1.297× |
+| 136554488.14 | OG0000065 | 407 | LG+R4 | BA | 1,431.46 → 1,338.15 | 5,265.02 → 5,134.41 | 0.00 → 57.68 | 1,926.75 → 2,047.44 | 0.44 → 0.58 | 1.070× |
+| 136554489.15 | OG0000056 | 434 | GTR+R4 | AB | 1,690.50 → 1,452.50 | 2,160.23 → 2,027.98 | 0.00 → 31.93 | 1,801.31 → 1,801.94 | 4.04 → 4.08 | 1.164× |
+| 136554490.17 | OG0000043 | 493 | GTR+R4 | BA | 1,824.70 → 1,417.87 | 3,693.12 → 3,326.68 | 0.00 → 24.47 | 1,315.94 → 1,316.56 | 2.20 → 1.64 | 1.287× |
+| 136554491.19 | OG0000050 | 457 | GTR+R4 | AB | 2,243.92 → 1,873.15 | 3,535.15 → 3,326.38 | 0.00 → 42.61 | 2,173.56 → 2,170.62 | 3.26 → 3.27 | 1.198× |
+| 136554491.20 | OG0000050 | 457 | LG+R4 | AB | 2,916.33 → 2,570.23 | 10,585.57 → 10,221.28 | 0.00 → 119.53 | 3,737.94 → 3,735.56 | 0.90 → 0.66 | 1.135× |
+
+| Job | Evaluations | Joint log L | Δ sequence | Δ reconciliation | RF pair | RF start | RF truth | Trace | Stop |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| 136554483.7 | 12,736,453 → 12,738,132 | -272,847.97911682 | +0.00000000 | +0.00000000 | 0 | 430 | — | Index | two-small-unrestricted-spr-rounds |
+| 136554483.8 | 7,960,023 → 7,959,324 | -192,633.68583309 | +0.00000000 | +0.00000000 | 0 | 338 | — | Index | two-small-unrestricted-spr-rounds |
+| 136554484.9 | 7,958,910 | -97,633.30633348 | +0.00000000 | +0.00000000 | 0 | 274 | — | Exact | free-rate-small-continuous-gain |
+| 136554484.10 | 5,672,723 | -49,854.50657945 | +0.00000000 | +0.00000000 | 0 | 188 | — | Exact | two-small-unrestricted-spr-rounds |
+| 136554487.11 | 5,928,889 | -75,570.14673865 | +0.00000000 | +0.00000000 | 0 | 344 | — | Exact | two-small-unrestricted-spr-rounds |
+| 136554487.12 | 8,480,954 | -44,047.26845073 | +0.00000000 | +0.00000000 | 0 | 316 | — | Exact | two-small-unrestricted-spr-rounds |
+| 136554488.13 | 11,940,858 | -83,037.19408055 | +0.00000000 | +0.00000000 | 0 | 598 | — | Exact | two-small-unrestricted-spr-rounds |
+| 136554488.14 | 8,656,899 | -59,964.10301774 | +0.00000000 | +0.00000000 | 0 | 520 | — | Exact | two-small-unrestricted-spr-rounds |
+| 136554489.15 | 7,352,132 | -203,722.08158902 | +0.00000000 | +0.00000000 | 0 | 514 | — | Exact | two-small-unrestricted-spr-rounds |
+| 136554490.17 | 15,413,822 | -102,166.48060090 | +0.00000000 | +0.00000000 | 0 | 824 | — | Exact | two-small-unrestricted-spr-rounds |
+| 136554491.19 | 8,146,165 | -338,885.67521451 | +0.00000000 | +0.00000000 | 0 | 444 | — | Exact | two-small-unrestricted-spr-rounds |
+| 136554491.20 | 7,498,324 | -199,087.77900962 | +0.00000000 | +0.00000000 | 0 | 420 | — | Exact | two-small-unrestricted-spr-rounds |
 
 Awaiting a verified pair
 
-- 136554483.7 (og). queued or awaiting the first record.
-- 136554483.8 (og). queued or awaiting the first record.
-- 136554484.9 (og). queued or awaiting the first record.
-- 136554484.10 (og). queued or awaiting the first record.
-- 136554487.11 (og). queued or awaiting the first record.
-- 136554487.12 (og). queued or awaiting the first record.
-- 136554488.13 (og). queued or awaiting the first record.
-- 136554488.14 (og). queued or awaiting the first record.
-- 136554489.15 (og). queued or awaiting the first record.
-- 136554489.16 (og). queued or awaiting the first record.
-- 136554490.17 (og). queued or awaiting the first record.
-- 136554490.18 (og). queued or awaiting the first record.
-- 136554491.19 (og). queued or awaiting the first record.
-- 136554491.20 (og). queued or awaiting the first record.
+- 136554489.16 (og). A normal (2,975.15 s, 3,749 MiB), B running.
+- 136554490.18 (og). B normal (3,576.02 s, 2,558 MiB), A running.
+
+
+### Ordered traces on OG0000067
+
+On DNA the controlled NNI build made 1,679 more evaluations, with nine
+more branch updates and 1,598 more root candidates. The first
+index change is in entry 258 of 272. Both searches recorded the
+same 272 actions and objective values. Likelihoods, tree with
+lengths and model parameters agreed and RF was zero.
+
+On protein the NNI build made 699 fewer evaluations. Entry 135
+was the first index difference. Both traces contained the same
+165 actions and objectives. Both components of the final score,
+the model, branches and splits agreed.
+
+## Smaller simulation
+
+A separate prototype lowered the admission threshold from 400 to
+250 tips. Two fresh pairs per model on the [registered 253-copy
+simulation](../../benchmarks/streamed_spr/zero_length_20261219.json)
+use the same panel search policy and the registered 6,800 s limit.
+The 10¹²-evaluation and 100,000-round limits are unchanged. The
+two models each use one input with two orders of execution.
+
+Build 136555372, 4/4 pairs verified. Binaries `1aa614244c00409f` → `9d23e0ce00d341f0`.
+
+| Job | Input | Tips | Model | Order | Wall s | CPU s | NNI s | Peak MiB | Other cores | Ratio |
+| --- | --- | ---: | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 136555374.1 | dtl-250-dna | 253 | GTR+R4 | AB | 334.14 → 332.05 | 611.42 → 605.51 | 0.00 → 2.34 | 411.38 → 408.19 | 1.65 → 1.70 | 1.006× |
+| 136555375.2 | dtl-250-dna | 253 | GTR+R4 | BA | 319.67 → 307.16 | 611.46 → 599.97 | 0.00 → 2.37 | 389.81 → 395.62 | 1.36 → 1.32 | 1.041× |
+| 136555377.3 | dtl-250-aa | 253 | LG+R4 | BA | 960.32 → 940.20 | 2,427.01 → 2,412.46 | 0.00 → 21.89 | 570.25 → 583.62 | 0.04 → 0.04 | 1.021× |
+| 136555378.4 | dtl-250-aa | 253 | LG+R4 | AB | 1,745.00 → 1,735.94 | 2,439.81 → 2,424.69 | 0.00 → 39.80 | 582.00 → 586.50 | 2.97 → 3.06 | 1.005× |
+
+| Job | Evaluations | Joint log L | Δ sequence | Δ reconciliation | RF pair | RF start | RF truth | Trace | Stop |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| 136555374.1 | 2,810,738 | -118,482.81312244 | +0.00000000 | +0.00000000 | 0 | 62 | 12 | Exact | two-small-unrestricted-spr-rounds |
+| 136555375.2 | 2,810,738 | -118,482.81312244 | +0.00000000 | +0.00000000 | 0 | 62 | 12 | Exact | two-small-unrestricted-spr-rounds |
+| 136555377.3 | 3,621,277 | -77,835.02342202 | +0.00000000 | +0.00000000 | 0 | 88 | 24 | Exact | two-small-unrestricted-spr-rounds |
+| 136555378.4 | 3,621,277 | -77,835.02342202 | +0.00000000 | +0.00000000 | 0 | 88 | 24 | Exact | two-small-unrestricted-spr-rounds |
 
 
 Both ARM variants passed 79 native tests. The integrated Apple
