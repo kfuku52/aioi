@@ -1,3 +1,20 @@
+## December 20 — Cache outside messages on complete sparse scans
+
+A sparse cut can start below the root when an unrestricted neighborhood
+fits the remaining evaluation allowance. On protein alignments the
+shared 8 GiB projection allowance can also hold midpoint rows. An
+explicit memory limit still disables this cache. In [ten normal-stop
+pairs](validation/sparse-outside-20261220.md) with fixed parameters
+and 10,000 tips, outside messages reduced the unbatched protein run
+from 3,166 to 2,420 s in a repeat. Adding midpoint rows to the batched
+protein run reduced wall time from 532 to 418 s at an extra 3,163 MiB.
+All paired scores, trees and traces matched, including four shorter
+probes whose wall times were mixed.
+
+Apple Release passed 113/113 tests, including cached DNA and protein
+scores against the uncached evaluator. The [five-method comparison](five_method_comparison.md)
+matched all 560 scientific records and 336 fitted states and traces.
+
 ## December 20 — Share outside weights in radius-four X1 reconciliation
 
 Eligible eight-worker positive-η scans reuse the outside weights above

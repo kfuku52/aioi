@@ -1806,7 +1806,10 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                     if(cuts==max_cuts) break;
                 }
                 if(possible.empty()) return true;
-                if(!batch) make_batch();
+                if(!batch) {
+                    make_batch();
+                    if(size && *size<=options.max_evaluations-scan_start) batch->enable_sparse_outside();
+                }
                 auto scores=batch->score_selected(possible);
                 result.spr_scoring_workers_used=std::max(result.spr_scoring_workers_used,batch->workers_used());
                 if(!scores) {stop_cpu();return false;}

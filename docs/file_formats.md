@@ -217,7 +217,11 @@ or more, [sparse batches](validation/sparse-spr-panels-20261219.md)
 can share the sequence setup across up to 128 cuts with surviving
 placements. On repeated sparse panels a parallel scan can retain up
 to 8 GiB of [site projections](validation/sparse-projections-20261219.md)
-when no explicit memory limit is set. A scan can
+when no explicit memory limit is set. When the remaining evaluation
+budget admits the full scan, [outside messages for sparse panels](validation/sparse-outside-20261220.md)
+can start a cut below the root. The same cache allowance can also
+hold protein midpoint projections if all three sets of rows fit.
+A scan can
 [advance past incompatible placements](validation/sparse-spr-cursor-20261219.md)
 in groups of up to 1,024 between time checks. Every placement still
 counts toward the evaluation budget.

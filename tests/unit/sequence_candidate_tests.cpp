@@ -86,14 +86,16 @@ void scan(Producer& producer,aioi::SequenceLikelihood& full,aioi::SequenceLikeli
         ++i;
     }
 }
-void check_sparse_projections() {
+void check_sparse_projections(bool protein,bool use_outside) {
     constexpr unsigned leaves=8192;
     const auto tree=aioi::parse_newick(balanced(0,leaves)+";",false);
-    const auto patterns=aioi::compress_patterns(alignment(leaves,false));
-    const auto model=aioi::parse_model("GTR+R4",aioi::Datatype::dna);
-    const auto sub=aioi::make_substitution(model,aioi::Datatype::dna);
+    const auto patterns=aioi::compress_patterns(alignment(leaves,protein,protein?5:17));
+    const auto alphabet=protein?aioi::Datatype::aa:aioi::Datatype::dna;
+    const auto model=aioi::parse_model(protein?"LG+R4":"GTR+R4",alphabet);
+    const auto sub=aioi::make_substitution(model,alphabet);
     aioi::SprCandidates cursor(tree);
     aioi::detail::SprSequenceLikelihood batch(tree,patterns,sub,0,2);
+    if(use_outside) batch.enable_sparse_outside();
     for(unsigned pass=0;pass<3;++pass) {
         std::vector<aioi::SprMove> panel;
         for(unsigned k=0;k<61000;++k) {
@@ -108,6 +110,24 @@ void check_sparse_projections() {
                "Incomplete sparse projection panel");
         for(std::size_t k=0;k<panel.size();++k) exact((*stored)[k],(*all)[k]);
     }
+    // The targets near the first cuts occupy a small proper subtree.
+    // Compare cached and root-based paths for cuts that change
+    // parents, direct siblings and ancestors of the target.
+    aioi::SprCandidates local(tree);
+    std::vector<aioi::SprMove> nearby;
+    auto previous=tree.root;
+    unsigned visited=0,targets=0;
+    while(visited<=5 && local.next_deferred()) {
+        const auto m=local.move();
+        if(previous!=m.pruned) {previous=m.pruned;targets=0;++visited;}
+        if(++targets<=32) nearby.push_back(m);
+    }
+    expect(nearby.size()>128,"Incomplete sparse subtree example");
+    aioi::detail::SprSequenceLikelihood direct(tree,patterns,sub,0,2);
+    const auto full=direct.score_selected(nearby),cached=batch.score_selected(nearby);
+    expect(full && cached && full->size()==nearby.size() && cached->size()==nearby.size(),
+           "Incomplete sparse outside comparison");
+    for(std::size_t i=0;i<nearby.size();++i) exact((*full)[i],(*cached)[i]);
 }
 
 void check_large_filtered_panels() {
@@ -457,7 +477,9 @@ void check_large_local_spr(bool protein,unsigned workers) {
 }
 int main() {try {
     check_fixed_root_workspace();
-    check_sparse_projections();
+    check_sparse_projections(false,false);
+    check_sparse_projections(false,true);
+    check_sparse_projections(true,true);
     check_large_filtered_panels();
     check_mixed_target_bounds();
     check_zero_length_spr(false);check_zero_length_spr(true);

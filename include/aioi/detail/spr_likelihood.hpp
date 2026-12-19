@@ -50,6 +50,9 @@ public:
     // Empty if the search clock expires while preparing a block of placements.
     std::optional<double> score(NodeId cut,NodeId target,
         std::size_t remaining=std::numeric_limits<std::size_t>::max());
+    // Request cached outside messages for repeated sparse panels
+    // during an unrestricted scan with a complete evaluation budget.
+    void enable_sparse_outside();
     // Score an ordered list of legal unrestricted placements. Every site
     // and edge uses the same arithmetic as the ordinary broad scorer.
     std::optional<std::vector<double>> score_selected(std::span<const SprMove> moves);
