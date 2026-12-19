@@ -1,5 +1,6 @@
 #include "aioi/detail/dtl_graft.hpp"
 #include "aioi/detail/cpu_budget.hpp"
+#include "aioi/detail/spr_equivalence.hpp"
 #include "aioi/detail/tree_transfer_solve.hpp"
 #include "aioi/error.hpp"
 #include "aioi/likelihood.hpp"
@@ -50,17 +51,9 @@ private:
     double label_factor_ = 0;
     std::vector<TreeTransferSolve> factors_;
     bool disabled_ = false;
-    // Pruning either of two identically mapped sister leaves produces
-    // the same residual tree. Neither leaf is itself a legal target.
+    CutEquivalence equivalent_;
     NodeId representative(NodeId cut) const {
-        if constexpr (Width==0) {
-            if(model_.eta>0 && tree_.nodes[cut].leaf()) {
-                const auto parent=*tree_.nodes[cut].parent;
-                const auto left=tree_.nodes[parent].children[0];
-                if(cut!=left && tree_.nodes[left].leaf() &&
-                   model_.gene_species[left]==model_.gene_species[cut]) return left;
-            }
-        }
+        if constexpr (Width==0) if(model_.eta>0) return equivalent_.representative(cut);
         return cut;
     }
     Row row() const {
@@ -97,6 +90,7 @@ DtlGraftWorkspace<Width>::DtlGraftWorkspace(const Tree& tree, DtlGraftModel mode
     if constexpr (Width==0) {
         factors_.assign(workers_,*model_.factor);
         if(model_.eta>0) {
+            equivalent_.prepare(tree_,order_,model_.gene_species,count_);
             direct_.resize(inside_.size());
             uncle_.resize(inside_.size());
         }
@@ -557,13 +551,28 @@ std::optional<ReconciliationScore> DtlGraftWorkspace<Width>::score(NodeId cut, N
         result.log_likelihood = impossible;
         return result;
     }
-    cut=representative(cut);
+    const auto answer=[&](const std::vector<double>& values) {
+        timing_count(TimingCounter::dtl_graft_scores);
+        ReconciliationScore result;
+        result.log_unconditional=values[target];
+        result.log_ascertainment_correction=model_.ascertainment;
+        result.log_likelihood=result.log_unconditional+model_.ascertainment;
+        return result;
+    };
+    if constexpr (Width==0) if(model_.eta>0) {
+        const auto id=representative(cut);
+        if(id!=cut) target=equivalent_.target(cut,target);
+        cut=id;
+        if(const auto* old=equivalent_.lookup(id)) return answer(*old);
+    }
     auto found = std::find(cuts_.begin() + first_cut_, cuts_.begin() + first_cut_ + ready_, cut);
     if (found == cuts_.begin() + first_cut_ + ready_) {
         TimingScope phase(TimingPhase::dtl_graft_scoring);
         found = std::find(cuts_.begin(), cuts_.end(), cut);
         if (found == cuts_.end())
             throw std::logic_error("Ineligible DTL cut");
+        if constexpr (Width==0) if(model_.eta>0)
+            for(std::size_t j=0;j<ready_;++j) equivalent_.retain(cuts_[first_cut_+j],scores_[j]);
         first_cut_ = static_cast<std::size_t>(found - cuts_.begin());
         ready_ = 0;
         const auto count = std::min({std::size_t(workers_), cuts_.size() - first_cut_,
@@ -591,12 +600,7 @@ std::optional<ReconciliationScore> DtlGraftWorkspace<Width>::score(NodeId cut, N
         // Publish only fully populated cuts. A retry rebuilds an interrupted batch.
         ready_ = count;
     }
-    timing_count(TimingCounter::dtl_graft_scores);
-    ReconciliationScore result;
-    result.log_unconditional = scores_[static_cast<std::size_t>(found - cuts_.begin()) - first_cut_][target];
-    result.log_ascertainment_correction = model_.ascertainment;
-    result.log_likelihood = result.log_unconditional + model_.ascertainment;
-    return result;
+    return answer(scores_[static_cast<std::size_t>(found-cuts_.begin())-first_cut_]);
 }
 } // namespace
 
@@ -633,11 +637,12 @@ bool DtlGraftLikelihood::workspace_fits(const Tree& tree, std::size_t states, un
     // Each unvisited branch can retain its sibling and both bypass rows.
     if(x1) {
         if(factor) {
+            if(!charge(lanes*states,4*sizeof(double))) return false;
             // Only species represented by a target leaf receive two
             // full rows. Every species node still has a lookup slot.
             const auto leaves=std::min((nodes+1)/2,(states+1)/2);
             if(!charge(lanes*states,64) || !charge(lanes*leaves,2*row_bytes)) return false;
-            if(!charge(lanes*states,4*sizeof(double))) return false;
+            if(!charge(nodes,128+CutEquivalence::limit*(sizeof(double)+sizeof(NodeId)))) return false;
             if(!charge(nodes,4*row_bytes+lanes*192) || !charge(lanes*(11*depth+48),row_bytes)) return false;
         } else if(!charge(nodes,lanes*(row_bytes+64)) || !charge(lanes*48,row_bytes)) return false;
     }

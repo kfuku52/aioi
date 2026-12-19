@@ -1,4 +1,6 @@
 #include "aioi/detail/dtl_graft.hpp"
+#include "aioi/detail/spr_equivalence.hpp"
+#include "aioi/likelihood.hpp"
 #include "aioi/search.hpp"
 #include <array>
 #include <cmath>
@@ -83,6 +85,25 @@ void check_workspace_widths(const aioi::Tree& genes) {
             // parent and grandparent contributions are target-specific.
             const auto ladder=aioi::parse_newick("(a,(g,(b,(h,(c,(i,(d,(j,(e,f)))))))));",false);
             check_neighborhood(ladder,twins,twins,0,.35);
+            // The two halves match after species mapping and child reversal.
+            // The target IDs inside the residual tree must be permuted too.
+            const auto mirror=aioi::parse_newick("((((a,b),(c,d)),((e,f),(g,h))),(i,j));",false);
+            auto same=mapping;
+            for(const auto* label:{"a","c","f","h"}) same[label]="s1";
+            for(const auto* label:{"b","d","e","g"}) same[label]="s80";
+            aioi::UndatedDtl repeated(species,quality,same,{.14,.13,.16},"crown");
+            check_neighborhood(mirror,repeated,repeated,0,.35);
+            check_neighborhood(mirror,repeated,repeated,0,1.);
+            aioi::detail::CutEquivalence group;
+            std::vector<aioi::NodeId> labels(mirror.nodes.size());
+            const auto order=aioi::postorder(mirror);
+            for(auto id:order) if(mirror.nodes[id].leaf())
+                labels[id]=std::stoul(same.at(mirror.nodes[id].label).substr(1));
+            group.prepare(mirror,order,labels,species.nodes.size());
+            const auto& halves=mirror.nodes[mirror.nodes[mirror.root].children[0]].children;
+            if(group.representative(halves[1])!=halves[0] ||
+               group.target(halves[1],halves[0])!=halves[1])
+                throw std::runtime_error("Missing equivalent SPR cut or mapped target");
         }
         if (tips > 256 && Graft::minimum_placements(model,1893)!=3786)
             throw std::runtime_error("Factored graft threshold did not account for gene tree size");

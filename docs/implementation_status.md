@@ -1,3 +1,16 @@
+## December 19 — Equivalent mapped cuts in positive-η SPR
+
+A factored positive-η workspace can reuse all target scores if both
+the removed clade and residual subtree match after species mapping,
+even with reversed child order. In [twelve capped pairs](validation/mapped-spr-cuts-20261219.md)
+the extra reuse alone gave 1.26–1.39×. Together with terminal reuse
+and the ARM solve changes the ratio was 2.20–3.40×. All trees, scores,
+models and traces matched (RF 0).
+
+Shirokane passed 79/79 native tests on both candidate builds.
+Release on Apple passed 113/113 tests including references and all
+[560 fresh five-method runs](five_method_comparison.md).
+
 ## December 19 — Residual-checked ARM solves for placement scores
 
 Large factored placement scores on eligible Linux AArch64 builds can
