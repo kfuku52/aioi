@@ -1,0 +1,55 @@
+{
+  "version": "0.1.59-dev",
+  "pre_push_main": "b4babeb4bcc5241213feb800a0a3abd4cdfcd1e7",
+  "tested_source": "66543129746c11ec9c94179046dc36b0eb5a79aa",
+  "specification_manifest": {
+    "verified_files": 21,
+    "manifest_sha256": "08cfe1fd80278e79652e7382d6fa82f73a723119967c8521fc0ab654725c00fa"
+  },
+  "macos_debug": {
+    "asan_ubsan_tests": 88
+  },
+  "macos_release": {
+    "reference_enabled_tests": 113,
+    "installed_version_contract": "pass",
+    "benchmark_executable_sha256": "63425eae299c25c7fdcb0f5870ec4754072ab216b6a6de9de5343bd5491fceeb"
+  },
+  "linux_arm64_release": {
+    "gcc": "13.3.0",
+    "native_tests": 84,
+    "installed_version_contract": "pass",
+    "source_archive_sha256": "f8a16440936381a3ab4152a8fdee6876dc36eb826d2f78131df5f8f903a751d6",
+    "evidence_sha256": "18f80ad99bb3781f730d33e68ad8041c4c3d1ea9dc8c260d1c3586406b1d2144"
+  },
+  "standing": {
+    "status": "verified",
+    "checks": {
+      "complete_cache_inventories": 560,
+      "exact_process_peak_rss": 560,
+      "command_contracts": 560,
+      "generax_model_rate_contract": 224,
+      "independent_RF": 1120,
+      "native_schema_budget_trace": 336,
+      "independent_family_means": 5
+    },
+    "rows": 560,
+    "datasets": 112,
+    "statuses": {
+      "success": 560
+    },
+    "reused": 224,
+    "protocol_sha256": "9e77d4d51a7c549d2954430bd11cc86eb9a5559bd06a98c176ed8190239c60db",
+    "results_sha256": "98eead5b6861d85372e37b42f917bec5dc55ddbcc27c77fe49939633e04df3e5",
+    "fresh": 336,
+    "fresh_timing_window": [
+      "2026-12-20T19:57:38+09:00",
+      "2026-12-20T20:00:34+09:00"
+    ],
+    "reused_timing_window": [
+      "2026-10-13T17:18:28+09:00",
+      "2026-10-13T17:19:23+09:00"
+    ],
+    "identical_aioi_fitted_states_and_ordered_traces": 336,
+    "trace_metadata_change": "software_version 0.1.58-dev to 0.1.59-dev"
+  }
+}

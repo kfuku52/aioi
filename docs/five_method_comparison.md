@@ -1,3 +1,29 @@
+## aioi 0.1.59-dev delivery
+
+The installed Release build ran on an Apple M2 Max on December 20,
+2026. The [standing comparison](../benchmarks/generax/README.md)
+used 112 JC inputs from 20 equally weighted families, one worker and
+a 60 s wall limit per run. Aioi allowed 500,000 evaluations. GeneRax
+used its own stopping rule. Actual work and elapsed time varied.
+
+All 336 fresh aioi results matched the `0.1.58-dev` restart candidate
+in fitted states, likelihoods, trees and search order. Only the
+software version changed in the traces. The 224 GeneRax results used
+exact execution keys and verified inventories from October 13, 2026
+(17:18:28–17:19:23 JST).
+There were no missing, failed, partial or timed-out runs. The Mac sanitizer checks and a local Linux build overlapped part of
+the suite. Timings across sessions and loads are descriptive.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112/112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.59-dev | 112/112 | 0 | 0.1336 | 0.3660 | 7.41 |
+| aioi DTL | 0.1.59-dev | 112/112 | 0 | 0.1046 | 0.3231 | 7.60 |
+| aioi DTLX | 0.1.59-dev | 112/112 | 0 | 0.0866 | 0.7674 | 9.29 |
+
+[Delivery verification](validation/main-delivery-059-20261220.json)
+
 ## December 20 — DTLX restart and boundary seed options
 
 The installed 0.1.58-dev Release build ran the [standing suite](../benchmarks/generax/README.md)

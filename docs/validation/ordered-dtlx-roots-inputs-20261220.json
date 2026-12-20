@@ -1,0 +1,64 @@
+{
+  "cases": [
+    {
+      "input": "large-x1-b-dna",
+      "datatype": "dna",
+      "model": "GTR+R4",
+      "tips": 10000,
+      "sites": 1536,
+      "source": "simulation",
+      "sha256": {
+        "alignment.fa": "9523d5e9c908f1cae03f1f2fcb011bd3d4760c3555edee9662c4c5428a8b23a2",
+        "start.nwk": "47562596fe1a3467d014d0b7bdbc09044f76be4f6a3e38349b5a69177270a670",
+        "mapping.tsv": "9131c8c4d71b2683be8ad2b806fcb489c6d5655687c1fcdf1644857b3c02a6aa",
+        "species.nwk": "493b1615d010c33db62c3cc21713ed7bf4eea57562b75ab15a2e1b89d00e7f53",
+        "truth.nwk": "4eff39c985e2a32ffe578080ff90cb3951a0c588bbb92b7327cb9e11eb59faaf"
+      }
+    },
+    {
+      "input": "large-b-dna",
+      "datatype": "dna",
+      "model": "GTR+R4",
+      "tips": 10000,
+      "sites": 768,
+      "source": "simulation",
+      "sha256": {
+        "alignment.fa": "022976176e36f7637ad5cb8357117d3b44782818be522e8f9cc65a1e77a08f15",
+        "start.nwk": "2802349fd35966f2b955f793a76decbe4290a309d7015b1da2c86c6beee07d37",
+        "mapping.tsv": "9131c8c4d71b2683be8ad2b806fcb489c6d5655687c1fcdf1644857b3c02a6aa",
+        "species.nwk": "493b1615d010c33db62c3cc21713ed7bf4eea57562b75ab15a2e1b89d00e7f53",
+        "truth.nwk": "f9bb70ac6606164b5c8eb20c9cbed1d591726b48aa6665a8fb71b0e7868d16cb"
+      }
+    },
+    {
+      "input": "large-b-aa",
+      "datatype": "aa",
+      "model": "LG+R4",
+      "tips": 10000,
+      "sites": 256,
+      "source": "simulation",
+      "sha256": {
+        "alignment.fa": "fa4a2715f20c4c29b523509f0948c7c4edc859ecfcfb75b1bee8a324cb602904",
+        "start.nwk": "2802349fd35966f2b955f793a76decbe4290a309d7015b1da2c86c6beee07d37",
+        "mapping.tsv": "9131c8c4d71b2683be8ad2b806fcb489c6d5655687c1fcdf1644857b3c02a6aa",
+        "species.nwk": "493b1615d010c33db62c3cc21713ed7bf4eea57562b75ab15a2e1b89d00e7f53",
+        "truth.nwk": "f9bb70ac6606164b5c8eb20c9cbed1d591726b48aa6665a8fb71b0e7868d16cb"
+      }
+    },
+    {
+      "input": "large-x1-a-aa",
+      "datatype": "aa",
+      "model": "LG+R4",
+      "tips": 10000,
+      "sites": 768,
+      "source": "simulation",
+      "sha256": {
+        "alignment.fa": "683c599acc1b1ecb5574f047375bbdec0ea1a98c58b7f1353468a3a873899eba",
+        "start.nwk": "9ef41aa2b9d5fa03630139c4f4d1db41b9bc286ac55639e72efd4ec1ecf238fa",
+        "mapping.tsv": "1b552933a276afcab5d5a549b9376fdd7b7dc0afa2b9c383dff8d7b0fb2c73e1",
+        "species.nwk": "85f0bd5c320747926865fa51be0e323b66ef0a035ef7e8575b05142c23faecd5",
+        "truth.nwk": "7df65145fb01e33c5c128c0c37d332555575c77a0e2660faf28115c5bec9c8ab"
+      }
+    }
+  ]
+}

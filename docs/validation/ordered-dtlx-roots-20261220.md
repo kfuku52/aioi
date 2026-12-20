@@ -4,9 +4,9 @@
 
 The parent is `b4babeb4`, aioi 0.1.58-dev. These measurements use
 constant undated DTLX. The two simulated root fixtures and two separate
-ML fixtures have 10,000 gene tips in 1,000 species. All four input
-inventories match the [registered hashes](../../benchmarks/spr_policies_20261216/suite.json).
-Only input identities carry over from that experiment.
+ML fixtures have 10,000 gene tips in 1,000 species. The
+[input inventory](ordered-dtlx-roots-inputs-20261220.json) records the
+SHA-256 hashes verified for all five files in each of the four fixtures.
 
 Eight workers can run ordered pairs of adjacent roots on eligible
 8,192–16,384-tip trees. The backend requires 511–2,047 species-tree

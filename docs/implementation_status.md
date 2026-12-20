@@ -1,3 +1,16 @@
+## aioi 0.1.59-dev delivery
+
+The tested source was `66543129` and pre-push GitHub main was
+`b4babeb4`. Mac Release passed 113 reference-enabled
+tests and Linux arm64 GCC 13.3 Release passed 84 native tests.
+The Mac Debug build passed 88 tests with AddressSanitizer and
+UndefinedBehaviorSanitizer. Both installed Release builds passed
+the version contract. All 21 original
+specification files matched the preserved manifest. The standing
+comparison verified 560 outcomes, 1,120 independent RF distances
+and 336 fitted-state and ordered-trace pairs.
+[Delivery verification](validation/main-delivery-059-20261220.json) · [Five-method comparison](five_method_comparison.md)
+
 ## December 20 — DTLX search starts
 
 DTLX ML accepts `--positive-start-tree fitted` for the optional positive
