@@ -352,6 +352,8 @@ struct UndatedDtl::Impl {
         }
     };
     using Pair=TokenHash::Key;
+    // This worker lives only for the shortlist of one fixed rate generation.
+    std::unique_ptr<RootWindow> proposal_window;
     struct Age {Pair key;std::size_t bytes;bool raw;};
     using Position=std::list<Age>::iterator;
     struct CompactEntry {ShapePtr shape;Value value;Position position;};
@@ -2122,8 +2124,27 @@ std::optional<ReconciliationScore> detail::SprNeighborhoodStream::next(SprMove m
     return ReconciliationScore{value - block_.ascertainment, block_.ascertainment, value, 0};
 }
 
+struct UndatedDtl::RootWindow {
+    struct Row {std::size_t id; Inside value;};
+    std::unordered_map<Impl::Pair,Row,Impl::TokenHash> rows;
+    double eta=0.;
+    std::size_t begin=0,end=0;
+    std::vector<Inside> observations;
+    std::vector<std::unique_ptr<UndatedDtl>> lanes;
+};
 std::size_t UndatedDtl::working_memory_bytes() const {
     const auto& p=*impl_;std::size_t bytes=sizeof(Impl)+p.cache_stats.bytes+p.direction_bytes;
+    if(p.proposal_window) {
+        const auto& window=*p.proposal_window;
+        bytes+=sizeof(window)+window.observations.capacity()*sizeof(Inside)+
+            window.rows.bucket_count()*sizeof(void*)+window.lanes.capacity()*sizeof(std::unique_ptr<UndatedDtl>);
+        const auto storage=[](const Inside& row) {
+            return row.values.capacity()*sizeof(double)+row.counts.capacity()*sizeof(unsigned);
+        };
+        for(const auto& row:window.observations) bytes+=storage(row);
+        for(const auto& entry:window.rows) bytes+=sizeof(entry)+32+storage(entry.second.value);
+        for(const auto& lane:window.lanes) bytes+=lane->working_memory_bytes();
+    }
     bytes+=p.quick_spr_states.capacity()*sizeof(NodeId);
     bytes+=p.root_species.capacity()*sizeof(std::size_t)+p.root_layout.capacity()*sizeof(std::vector<NodeId>);
     for(const auto& edges:p.root_layout) bytes+=edges.capacity()*sizeof(NodeId);
@@ -2361,11 +2382,28 @@ std::optional<std::vector<double>> UndatedDtl::search_root_likelihoods(
         return std::nullopt;
     }
 }
-struct UndatedDtl::RootWindow {
-    std::size_t begin=0,end=0;
-    std::vector<Inside> observations;
-    std::vector<std::unique_ptr<UndatedDtl>> lanes;
-};
+std::optional<std::vector<double>> UndatedDtl::candidate_root_likelihoods(
+        const RootCandidates& roots,double eta,unsigned workers,unsigned* workers_used) {
+    if(!workers || !supports_positive_nni_workers() || !(eta>0. && eta<=1.) ||
+       detail::CpuBudget::expired() || std::fegetround()!=FE_TONEAREST) return std::nullopt;
+    auto& window=impl_->proposal_window;
+    try {
+        if(!window || window->eta!=eta || window->lanes.size()+1>workers) {
+            auto fresh=std::make_unique<RootWindow>();
+            fresh->observations.resize(impl_->leaf_index.size());
+            fresh->eta=eta;
+            window=std::move(fresh);
+        }
+        return directional_root_likelihoods(
+            roots,1536ULL*1024*1024,true,workers,eta,{},window.get(),workers_used);
+    } catch(const std::bad_alloc&) {
+    } catch(const std::system_error&) {
+    } catch(const Error& error) {
+        if(error.code()!=ExitCode::numerical && error.code()!=ExitCode::resource) throw;
+    }
+    window.reset();
+    return std::nullopt;
+}
 std::optional<std::vector<double>> UndatedDtl::search_root_likelihoods_windowed(
         const RootCandidates& roots,unsigned workers) const {
     constexpr std::size_t windows=12;
@@ -2403,9 +2441,12 @@ std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
     const auto count=roots.size();
     if(!count || (prefix && *prefix>*count)) return std::nullopt;
     if(prefix && *prefix==0) return std::vector<double>{};
-    const auto output_begin=window?window->begin:0;
-    const auto output_end=window?window->end:prefix.value_or(*count);
-    const bool restricted=prefix.has_value()||window;
+    // At eta zero the window restricts output edges. A positive-eta
+    // window instead spans all edges of successive candidate topologies.
+    const bool memo=window && eta>0.;
+    const auto output_begin=window && !memo?window->begin:0;
+    const auto output_end=window && !memo?window->end:prefix.value_or(*count);
+    const bool restricted=prefix.has_value()||(window && !memo);
     const auto& tree=roots.tree();
     const bool ancestors=search && eta==0 && p.triangular;
     const auto& adjacent=roots.adjacency();
@@ -2432,10 +2473,15 @@ std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
     const auto state_bytes=p.n*sizeof(double)+p.leaf_index.size()*sizeof(unsigned);
     if(state_bytes>max_workspace_bytes || metadata>max_workspace_bytes-state_bytes) return std::nullopt;
     const auto slots=max_workspace_bytes/(state_bytes+metadata);
+    const auto row_limit=memo ? (384ULL*1024*1024)/(state_bytes+sizeof(Inside)+128) : 0;
     const auto working_slots=(eta>0 ? 40 : 8)*block;
     if(slots<=working_slots || *count>(slots-working_slots)/2) return std::nullopt;
 
     std::vector<Direction> messages(2*(*count));
+    // Species tokens are 1..S. Intern an ordered pair of tokens for
+    // every saved join. Token zero prevents reuse above an uncached
+    // child. Neither mutable node IDs nor branch lengths identify a row.
+    std::vector<std::size_t> tokens(memo?messages.size():0);
     std::vector<std::array<std::size_t,3>> outward(adjacent.size());
     std::size_t edge_count=0;
     for(NodeId a=0;a<adjacent.size();++a) {
@@ -2468,6 +2514,7 @@ std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
                 const auto species=p.leaf_index.at(p.mapping.at(label));
                 if(ancestors) target.support=p.context->leaf_nodes[species];
                 if(window) {
+                    if(memo) tokens[output]=species+1;
                     auto& saved=window->observations[species];
                     if(saved.values.empty()) saved=leaf(label);
                     target.value=&saved;
@@ -2683,7 +2730,20 @@ std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
             append_operands(2*edge,2*edge+1);
         }
         for(std::size_t i=first;i<end;++i) {
-            const auto& inputs=messages[ready[i]].inputs;
+            auto& message=messages[ready[i]];
+            const auto& inputs=message.inputs;
+            if(memo) {
+                const Impl::Pair key{tokens[inputs[0]],tokens[inputs[1]]};
+                if(key.first && key.second) {
+                    const auto found=window->rows.find(key);
+                    if(found!=window->rows.end()) {
+                        tokens[ready[i]]=found->second.id;
+                        message.value=&found->second.value;
+                        ++p.cache_stats.subtree_hits;
+                        continue;
+                    }
+                }
+            }
             append_operands(inputs[0],inputs[1]);
         }
         auto joined=join_operands();
@@ -2699,11 +2759,13 @@ std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
             release_operand(2*edge+1);
         }
         ready_roots.erase(ready_roots.begin(),ready_roots.begin()+static_cast<std::ptrdiff_t>(root_count));
+        auto next_join=root_count;
         for(std::size_t i=first;i<end;++i) {
             const auto id=ready[i];
             auto& message=messages[id];
             if(search) for(auto input:message.inputs) release_operand(input);
-            const auto joined_index=root_count+i-first;
+            if(message.value) {publish(id);continue;}
+            const auto joined_index=next_join++;
             message.owned=std::move(joined[joined_index]);
             if(ancestors) message.support=supports[joined_index];
             // At eta zero, the independent mixture preserves a finite unit
@@ -2711,6 +2773,15 @@ std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
             if(message.owned.log_scale==negative_infinity)
                 std::fill(message.owned.values.begin(),message.owned.values.end(),0.);
             message.value=&message.owned;
+            if(memo && window->rows.size()<row_limit) {
+                const Impl::Pair key{tokens[message.inputs[0]],tokens[message.inputs[1]]};
+                if(key.first && key.second) {
+                    const auto token=p.leaf_index.size()+window->rows.size()+1;
+                    const auto entry=window->rows.try_emplace(key,token,std::move(message.owned)).first;
+                    tokens[id]=entry->second.id;
+                    message.value=&entry->second.value;
+                }
+            }
             publish(id);
         }
         first=end;
@@ -3057,10 +3128,22 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
     }
     // A dense row occupies far more of the cache. Keep completed clades
     // that save a substantial traversal before admitting transient joins.
-    const bool retain_deep_clades = default_large_x1 && !impl_->triangular && !impl_->root_reuse;
+    const auto owner=view?view->owner_.lock():std::shared_ptr<const detail::CandidateEpoch>{};
+    // During a large eta scan every short-lived profile trial can evict
+    // the entire directional cache. Reserve it for expensive clades so
+    // repeated eta values can reach them on the next root.
+    const auto root_limits=RootCacheBudget::current_for(this);
+    const bool deep_profile=large_inside && impl_->active_root_eta_profile &&
+        root_limits.bytes==RootCacheLimits{}.bytes && root_limits.entries==RootCacheLimits{}.entries &&
+        tree.nodes.size()>=16383 && tree.nodes.size()<=32767 && impl_->root_reuse &&
+        !impl_->fixed_root_eta && owner && owner->roots && supports_positive_nni_workers() &&
+        requested_limits.bytes==default_inside_limits.bytes &&
+        requested_limits.entries==default_inside_limits.entries;
+    const bool retain_deep_clades = deep_profile ||
+        (default_large_x1 && !impl_->triangular && !impl_->root_reuse);
     unsigned minimum_dense_height=4;
 #if AIOI_ARM_OUTSIDE_SOURCE
-    if (retain_deep_clades && impl_->large_positive_nni_worker) {
+    if (retain_deep_clades && !deep_profile && impl_->large_positive_nni_worker) {
         // A worker revisits adjacent placements. Keep the extra height-three
         // clades only with enough room for their dense species rows.
         inside_limits.bytes=128ULL*1024*1024;
@@ -3075,7 +3158,7 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
     const auto species_count=impl_->leaf_index.size();
     const auto leaf_row_bytes=sizeof(Inside)+impl_->n*sizeof(double)+
         (count_storage==CopyCountStorage::compact?2:species_count)*sizeof(unsigned);
-    const bool reuse_observations=retain_deep_clades &&
+    const bool reuse_observations=retain_deep_clades && !deep_profile &&
         species_count<=leaf_storage_limit/leaf_row_bytes && std::fegetround()==FE_TONEAREST;
     if(reuse_observations && impl_->leaf_observations.empty())
         impl_->leaf_observations.resize(species_count);
@@ -3085,7 +3168,6 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
     // cherries and X1 rotations. Reuse only two identical observed rows
     // from this numerical generation, independent of eta and copy labels.
     std::vector<Impl::Value> observed_pairs(reuse_observations && !view ? species_count : 0);
-    const auto owner=view?view->owner_.lock():std::shared_ptr<const detail::CandidateEpoch>{};
     const bool same_producer=owner&&impl_->prepared_owner.lock()==owner;
     if(!same_producer) impl_->candidate_means.reset();
     const bool large_proposal=release_children && owner && !owner->roots && !impl_->root_reuse;
@@ -3114,7 +3196,6 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
         Impl* model;bool active;
         ~MemoReset() {if(active) {for(auto id:model->evaluation_touched) model->evaluation_values[id].reset();model->evaluation_touched.clear();}}
     } reset{impl_.get(),lazy};
-    const auto root_limits=RootCacheBudget::current_for(this);
     const auto bits=std::bit_cast<std::uint64_t>(eta);
     const bool root_means=impl_->fixed_root_eta && bits==impl_->fixed_root_eta &&
         impl_->root_reuse && owner && owner->roots && lazy && impl_->optimized && !impl_->triangular &&
@@ -3124,7 +3205,7 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
     if(!root_means || !same_producer) impl_->clear_root_means();
     const bool use_token_means=cache_means||(root_means&&impl_->prepare_root_means());
     const auto eta_text_bytes=std::to_string(bits).size()+1;
-    const bool cache_constant_cherries=eta>0&&requested_limits.bytes>64*1024*1024;
+    const bool cache_constant_cherries=deep_profile || (eta>0&&requested_limits.bytes>64*1024*1024);
     const bool parent_projections_eligible=release_grandchildren && owner &&
         impl_->optimized && !impl_->triangular && impl_->reference_ready &&
         impl_->optimized_recipients==OptimizedRecipients::positive_exceptions &&
@@ -3238,7 +3319,8 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
             NodeId excluded=tree.root;
             if(id!=tree.root) {excluded=*node.parent;if(excluded==tree.root) {const auto& c=tree.nodes[tree.root].children;excluded=c[c[0]==id?1:0];}}
             const auto direction_key=Impl::DirectionKey{eta_bits,id,excluded};
-            const bool directional=impl_->root_reuse&&id!=tree.root;
+            const bool directional=impl_->root_reuse&&id!=tree.root &&
+                (!deep_profile || (!node.leaf() && !constant_cherry));
             const auto direction=directional?impl_->directions.find(direction_key):impl_->directions.end();
             const bool direction_missing=direction==impl_->directions.end();
             const auto found=impl_->compact_cache.find(key);
@@ -3327,7 +3409,15 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
                     for(auto child:node.children)
                         for(auto grandchild:tree.nodes[child].children) f[grandchild].reset();
             }
-            if (retain_deep_clades && Impl::bounded_height(*shape, minimum_dense_height) < minimum_dense_height)
+            if(deep_profile) {
+                // Leaves and pairs of leaves do not depend on eta. Share these by
+                // canonical shape, and keep the expensive clades by direction.
+                if(!node.leaf() && !constant_cherry) {
+                    if(directional && direction_missing && Impl::bounded_height(*shape,11)>=11)
+                        impl_->store_direction(direction_key,shape,f[id],root_limits);
+                    return;
+                }
+            } else if (retain_deep_clades && Impl::bounded_height(*shape, minimum_dense_height) < minimum_dense_height)
                 return;
             if(impl_->retain_large_clades) {
                 // Preserve checkpoints at alternate shallow heights and retain

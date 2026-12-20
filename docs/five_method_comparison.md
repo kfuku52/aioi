@@ -1,3 +1,31 @@
+## December 20 — Ordered DTLX profiles across 19,997 root placements
+
+The installed Release binary ran the [standing suite](../benchmarks/generax/README.md)
+on an Apple M2 Max on December 20, 2026. The suite weights 20 families
+equally across 112 JC inputs, with one worker and a 60 s wall ceiling.
+Aioi had 500,000 evaluations per input. GeneRax used its own stop rule.
+The shared ceiling allows different work counts and elapsed times.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 112 | 0.1300 | 0.1847 | 11.2642 |
+| GeneRax DTL | 2.1.3 | 112/112 | 112 | 0.0981 | 0.1917 | 11.3111 |
+| aioi DL | 0.1.58-dev | 112/112 | 0 | 0.1336 | 0.3207 | 7.3826 |
+| aioi DTL | 0.1.58-dev | 112/112 | 0 | 0.1046 | 0.3017 | 7.5174 |
+| aioi DTLX | 0.1.58-dev | 112/112 | 0 | 0.0866 | 0.7480 | 9.5497 |
+
+No missing, failed, partial or timed-out rows occurred. The audit
+verified 560 inventories and 1,120 RF measurements. The 224 GeneRax
+rows used exact keys from October 13, 2026, 17:18:28–17:19:23 JST.
+All 336 new aioi rows matched the installed parent in fitted states,
+trees, scores and byte-for-byte search traces. The recorded rate-cache
+memory estimate grew by 24 bytes per run from the worker pointer in
+three cached backends. The different timing sessions and local machine
+load limit interpretation of elapsed times. These one-worker inputs
+test regressions outside the large DTLX path.
+
+[Root profiling measurements](validation/ordered-dtlx-roots-20261220.md)
+
 ## aioi 0.1.58-dev delivery
 
 The installed Release build ran on an Apple M2 Max on December 20,

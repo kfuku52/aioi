@@ -250,11 +250,16 @@ private:
 
 constexpr std::size_t root_eta_brent_steps=24;
 
+// All columns belong to this root pass and this rate generation. A seed
+// appears once even when the current eta or the hint is also a fixed start.
+using RootEtaSeeds=std::vector<std::pair<double,std::vector<double>>>;
+
 template<class Input>
 RootEtaProfile profile_root_eta_impl(const Input& tree,const ReconciliationBackend& dtl,const JointScore& baseline,
     double eta,double penalty,std::size_t& evaluations,std::size_t budget,
     double precision,double center,std::optional<double> hint,EtaSeedWorkers* workers=nullptr,
-    const std::atomic_bool* cancelled=nullptr) {
+    const std::atomic_bool* cancelled=nullptr,const RootEtaSeeds* samples=nullptr,
+    std::size_t ordinal=0) {
     TimingScope timing(TimingPhase::root_eta_profile);
     struct Join {EtaSeedWorkers* workers; ~Join() {if(workers) workers->finish();}} join{workers};
     if(workers && evaluations<budget && !detail::CpuBudget::expired())
@@ -265,9 +270,17 @@ RootEtaProfile profile_root_eta_impl(const Input& tree,const ReconciliationBacke
         if(evaluations>=budget || detail::CpuBudget::expired() ||
            (cancelled && cancelled->load(std::memory_order_relaxed))) {best.complete=false;return false;}
         ++evaluations;++best.evaluations;progress_poll();
-        const auto seed=workers?workers->take(value):std::nullopt;
-        const auto r=seed?*seed:dtl.evaluate(tree,value);auto s=baseline;
-        s.reconciliation=r.log_likelihood;s.ascertainment_correction=r.log_ascertainment_correction;
+        auto s=baseline;
+        const auto cached=samples ? std::ranges::find(*samples,value,&RootEtaSeeds::value_type::first)
+                                  : RootEtaSeeds::const_iterator{};
+        if(samples && cached!=samples->end()) {
+            // The ascertainment correction depends on the rate generation only.
+            s.reconciliation=cached->second[ordinal];
+        } else {
+            const auto seed=workers?workers->take(value):std::nullopt;
+            const auto r=seed?*seed:dtl.evaluate(tree,value);
+            s.reconciliation=r.log_likelihood;s.ascertainment_correction=r.log_ascertainment_correction;
+        }
         s.parameter_prior=eta_regularization(value,penalty,precision,center);s.update_objective();
         objective=s.objective;
         if(s.objective>best.score.objective) {best.score=s;best.eta=value;}
@@ -291,7 +304,8 @@ class RootProfileWorkers {
     static constexpr std::size_t max_trials=8+root_eta_brent_steps;
     static constexpr std::size_t lookahead_batches=2;
     static constexpr std::size_t roots_per_group=2;
-    static constexpr std::array eta_knots{.01,.05,.2,.35,.5,.75,.90,.97,.99};
+    static constexpr std::size_t large_knot_count=32;
+    static constexpr std::array small_knots{.01,.05,.2,.35,.5,.75,.90,.97,.99};
 
     struct Completed {
         RootEtaProfile profile;
@@ -317,14 +331,17 @@ public:
         count_(count.value_or(0)) {
         // Even below 250 tips, profiling every root can dominate an ML run.
         // Require a full group per lane at the maximum supported width.
+        const bool large=tree.nodes.size()>=16383 && tree.nodes.size()<=32767 &&
+            options.spr_scoring_workers==8 && !detail::CpuBudget::cpu_limited();
         if(!options.parallel_root_profiles || options.spr_scoring_workers<4 ||
            !model.profile_root_eta || options.mad_rooting || tree.unrooted ||
-           tree.nodes.size()>1997 || count_<64*roots_per_group ||
+           (!large && tree.nodes.size()>1997) || count_<64*roots_per_group ||
            root_limits_.bytes!=RootCacheLimits{}.bytes || root_limits_.entries!=RootCacheLimits{}.entries ||
            inside_limits_.bytes!=InsideCacheLimits{}.bytes || inside_limits_.entries!=InsideCacheLimits{}.entries ||
            MemoryBudget::current()) return;
         const auto* backend=dynamic_cast<const UndatedDtl*>(model.reconciliation);
-        if(!backend || backend->extinction().size()<31 || backend->extinction().size()>511) return;
+        if(!backend || backend->extinction().size()<31 ||
+           (large ? !backend->supports_positive_nni_workers() : backend->extinction().size()>511)) return;
         try {
             std::size_t cap=64;
             if(backend->extinction().size()<63) {
@@ -333,7 +350,9 @@ public:
                 cap=count_>=512 && backend->linear_solver_statistics().contraction_bound>=.8 ? 8 : 4;
             }
             const auto width=std::min<std::size_t>({options.spr_scoring_workers,cap,count_});
-            group_=width>8?roots_per_group:1;
+            // Keep consecutive roots together on the large species backend.
+            large_=large;
+            group_=(width>8 || large)?roots_per_group:1;
             if(width>8 && std::getenv("AIOI_DYNAMIC_ROOTS"))
                 ordered_.resize(width*group_*lookahead_batches);
             if(width>8) {
@@ -343,7 +362,7 @@ public:
             }
             for(std::size_t i=0;i<width;++i) {
                 if(detail::CpuBudget::expired()) {lanes_.clear();return;}
-                auto clone=backend->root_profile_worker();
+                auto clone=large ? backend->positive_nni_worker() : backend->root_profile_worker();
                 if(!clone) {lanes_.clear();return;}
                 lanes_.push_back(std::make_unique<Lane>(std::move(clone),tree));
             }
@@ -357,7 +376,7 @@ public:
     ~RootProfileWorkers() {reset();}
 
     std::optional<RootEtaProfile> take(const JointScore& baseline,std::size_t remaining) {
-        if(lanes_.empty() || ordinal_>=count_) return std::nullopt;
+        if(lanes_.empty() || ordinal_+skipped_>=count_) return std::nullopt;
         if(detail::CpuBudget::expired()) {cancel();return std::nullopt;}
         auto* timing=TimingSession::current();
         const auto width=lanes_.size();
@@ -366,15 +385,30 @@ public:
         auto& lane=*lanes_[(ordinal_/group_)%width];
         auto& ready=result_slot(lane,ordinal_,batch_width);
 
-        if(workers_used_==1 && ordinal_==0 && remaining/(max_trials+eta_knots.size())>=count_ &&
-           !detail::CpuBudget::cpu_limited() && detail::CpuBudget::wall_remaining().value_or(60.)>=15.) {
-            prepare_screen(baseline);
+        const auto knots=large_?large_knot_count:small_knots.size();
+        if(ordinal_+skipped_==0 && remaining/(max_trials+knots)>=count_ &&
+           !detail::CpuBudget::cpu_limited() &&
+           detail::CpuBudget::wall_remaining().value_or(900.)>=(large_?900.:15.)) {
+            if(large_) {
+                // Space the interior knots uniformly in the arcsine coordinate.
+                // This narrows intervals near both ends of the mixture domain.
+                std::array<double,large_knot_count> grid;
+                for(std::size_t i=0;i<grid.size();++i)
+                    grid[i]=std::clamp(.5-.5*std::cos(static_cast<double>(i)*std::acos(-1.)/(grid.size()-1)),1e-5,1.-1e-5);
+                prepare_screen(baseline,grid);
+            } else prepare_screen(baseline,small_knots);
             if(detail::CpuBudget::expired()) return std::nullopt;
+        }
+        if(!seeds_.empty() && screened_[ordinal_+skipped_]) {
+            ++skipped_;
+            RootEtaProfile omitted{baseline,model_.eta,true,screen_charge()+seeds_.size()};
+            omitted.score.objective=-std::numeric_limits<double>::infinity();
+            return omitted;
         }
         {
             std::lock_guard lock(mutex_);
-            const auto batch_end=std::min(count_,(batch+1)*batch_width);
-            const auto lookahead_end=std::min(count_,(batch+lookahead_batches)*batch_width);
+            const auto batch_end=std::min(task_count(),(batch+1)*batch_width);
+            const auto lookahead_end=std::min(task_count(),(batch+lookahead_batches)*batch_width);
             const auto funded=remaining/(max_trials+screen_charge());
             if(group_>1 && funded>0) {
                 admitted_=std::max(admitted_,ordinal_+std::min(funded,lookahead_end-ordinal_));
@@ -441,14 +475,19 @@ public:
     }
 
     bool enabled() const {return !lanes_.empty();}
-    unsigned workers_used() const {return workers_used_;}
+    unsigned workers_used() const {return seeds_.empty()?workers_used_:8;}
 
 private:
-    std::size_t screen_charge() const noexcept {return screened_.empty()?0:eta_knots.size();}
+    std::size_t task_count() const noexcept {return seeds_.empty()?count_:survivors_.size();}
+    std::size_t screen_charge() const noexcept {
+        return screened_.empty()?0:(large_?large_knot_count:small_knots.size());
+    }
 
-    void prepare_screen(const JointScore& feasible) {
+    template<std::size_t N>
+    void prepare_screen(const JointScore& feasible,const std::array<double,N>& eta_knots) {
         const auto* dtl=dynamic_cast<const UndatedDtl*>(model_.reconciliation);
-        if(!dtl || dtl->extinction().size()<31 || dtl->linear_solver_statistics().contraction_bound>=.8 ||
+        if(!dtl || dtl->extinction().size()<31 ||
+           dtl->linear_solver_statistics().contraction_bound>=.8 ||
            !std::isfinite(feasible.objective) || std::fegetround()!=FE_TONEAREST) return;
         TimingScope timing(TimingPhase::root_eta_bound);
         const auto& tree=lanes_.front()->cursor.tree();
@@ -468,18 +507,29 @@ private:
                 (cherries?cherries-1:0));
             if(degree<=0) return;
             using Samples=std::optional<std::vector<double>>;
-            std::array<Samples,eta_knots.size()> scores;
+            std::vector<double> values(eta_knots.begin(),eta_knots.end());
+            if(large_) {
+                // Only these starts are guaranteed to be visited by every
+                // complete scalar profile. Do not add grid points to Brent.
+                for(double seed:{model_.eta,0.,.2,.5,1.,model_.eta_hint.value_or(0.)})
+                    if(std::find(values.begin()+N,values.end(),seed)==values.end()) values.push_back(seed);
+            }
+            std::vector<Samples> scores(values.size());
             const auto wall=detail::CpuBudget::wall_remaining();
             const auto deadline=wall?std::optional(detail::monotonic_seconds()+*wall):std::nullopt;
             const auto sample=[&](std::size_t lane,std::size_t knot) {
                 const auto remaining=deadline?std::optional(*deadline-detail::monotonic_seconds()):std::nullopt;
                 if(remaining && *remaining<=0.) return Samples{};
                 detail::CpuBudget timer(std::nullopt,detail::process_cpu_seconds,remaining);
-                return lanes_[lane]->backend->root_eta_bound_samples(directions,eta_knots[knot]);
+                auto& backend=*lanes_[lane]->backend;
+                if(!large_) return backend.root_eta_bound_samples(directions,values[knot]);
+                return values[knot]==0. ? backend.search_root_likelihoods(directions,1)
+                    : backend.search_positive_root_likelihoods(directions,values[knot],1,nullptr);
             };
-            std::array<std::future<Samples>,4> pending;
-            for(std::size_t first=0;first<eta_knots.size();first+=pending.size()) {
-                const auto count=std::min(pending.size(),eta_knots.size()-first);
+            std::array<std::future<Samples>,8> pending;
+            const std::size_t width=large_?8:4;
+            for(std::size_t first=0;first<values.size();first+=width) {
+                const auto count=std::min(width,values.size()-first);
                 for(std::size_t lane=1;lane<count;++lane)
                     pending[lane]=std::async(std::launch::async,sample,lane,first+lane);
                 scores[first]=sample(0,first);
@@ -500,7 +550,7 @@ private:
                 return static_cast<long double>(upper);
             };
             const auto logit=[](long double eta){return std::log(eta)-std::log1p(-eta);};
-            std::array<long double,eta_knots.size()> logits,tails;
+            std::array<long double,N> logits,tails;
             for(std::size_t i=0;i<eta_knots.size();++i) {
                 logits[i]=logit(eta_knots[i]);
                 tails[i]=degree*std::log1p(-static_cast<long double>(eta_knots[i]));
@@ -508,17 +558,31 @@ private:
             const auto left_prior=prior_upper(0.,eta_knots.front());
             const auto right_prior=prior_upper(eta_knots.back(),1.);
             const auto right_factor=degree*std::log(static_cast<long double>(eta_knots.back()));
-            const auto lower=static_cast<long double>(feasible.reconciliation)+feasible.parameter_prior;
+            auto lower=static_cast<long double>(feasible.reconciliation)+feasible.parameter_prior;
+            std::vector<long double> prefix;
+            if(large_) {
+                // Only earlier roots can strengthen the cutoff. Even an
+                // interrupted ordered scan can never depend on a future seed.
+                prefix.reserve(count_);
+                for(std::size_t root=0;root<count_;++root) {
+                    prefix.push_back(lower);
+                    for(std::size_t i=N;i<values.size();++i) {
+                        const auto value=static_cast<long double>((*scores[i])[root])+prior(values[i]);
+                        if(std::isfinite(value)) lower=std::max(lower,value);
+                    }
+                }
+            }
+            const auto cutoff=[&](std::size_t root) {return large_?prefix[root]:lower;};
             // Leave a log-likelihood unit between the computed envelope and
             // the incumbent to account for the floating-point scoring path.
             constexpr long double numeric_margin=1;
             screened_.assign(count_,1);
             for(std::size_t root=0;root<count_;++root) {
-                const auto left=(*scores.front())[root],right=(*scores.back())[root];
+                const auto left=(*scores.front())[root],right=(*scores[N-1])[root];
                 // A nonnegative history sum is bounded on each exterior
                 // interval by its endpoint score times the largest factor ratio.
                 if(!std::isfinite(left) || !std::isfinite(right) ||
-                   !(std::max(left-tails.front()+left_prior,right-right_factor+right_prior)+numeric_margin<lower))
+                   !(std::max(left-tails.front()+left_prior,right-right_factor+right_prior)+numeric_margin<cutoff(root)))
                     screened_[root]=0;
             }
             for(std::size_t i=1;i<eta_knots.size();++i) {
@@ -538,11 +602,20 @@ private:
                     const auto upper=lifted+slope*(logit(peak)-logits[i-1])+degree*std::log1p(-peak);
                     if(!std::isfinite(upper) ||
                        !(std::max({static_cast<long double>(a),static_cast<long double>(b),upper})+
-                         largest_prior+numeric_margin<lower)) screened_[root]=0;
+                         largest_prior+numeric_margin<cutoff(root))) screened_[root]=0;
                 }
             }
             const auto pruned=std::count(screened_.begin(),screened_.end(),1);
-            timing_count(TimingCounter::root_eta_bound_scores,eta_knots.size()*count_);
+            RootEtaSeeds seeds;
+            for(std::size_t i=N;i<values.size();++i) seeds.emplace_back(values[i],std::move(*scores[i]));
+            // Distribute only surviving ordinals. Widely separated groups
+            // of competitive roots can then run together in the same batch.
+            if(large_) {
+                survivors_.reserve(count_-static_cast<std::size_t>(pruned));
+                for(std::size_t i=0;i<count_;++i) if(!screened_[i]) survivors_.push_back(i);
+            }
+            seeds_=std::move(seeds);
+            timing_count(TimingCounter::root_eta_bound_scores,values.size()*count_);
             timing_count(TimingCounter::root_eta_bound_pruned,static_cast<std::uint64_t>(pruned));
         } catch(const std::bad_alloc&) {
             screened_.clear();
@@ -574,7 +647,7 @@ private:
                 std::unique_lock lock(mutex_);
                 if(ordered_.empty()) {
                     target=(i/group_)*batch_width+first*group_+i%group_;
-                    if(target>=count_) break;
+                    if(target>=task_count()) break;
                     changed_.wait(lock,[&] {
                         return cancelled_.load(std::memory_order_relaxed) ||
                             (target<admitted_ && !result_slot(lane,target,batch_width));
@@ -601,18 +674,20 @@ private:
                 TimingSession local_timing(profile_timing);
                 RootCacheBudget root_budget(lane.backend.get(),root_limits_);
                 InsideCacheBudget inside_budget(inside_limits_);
-                while(lane.next<=target) {
+                const auto root=seeds_.empty()?target:survivors_[target];
+                while(lane.next<=root) {
                     if(cancelled_.load(std::memory_order_relaxed)) return;
                     if(!lane.cursor.next()) throw std::logic_error("Root profile cursor exhausted");
                     ++lane.next;
                 }
-                if(!screened_.empty() && screened_[target]) {
+                if(!screened_.empty() && screened_[root]) {
                     completed.profile={baseline,eta,true,screen_charge()};
                     completed.profile.score.objective=-std::numeric_limits<double>::infinity();
                 } else {
                     std::size_t evaluations=0;
                     completed.profile=profile_root_eta_impl(lane.cursor.view(),*lane.backend,baseline,eta,
-                        penalty,evaluations,max_trials,precision,center,hint,nullptr,&cancelled_);
+                        penalty,evaluations,max_trials,precision,center,hint,nullptr,&cancelled_,
+                        seeds_.empty()?nullptr:&seeds_,root);
                     completed.profile.evaluations+=screen_charge();
                 }
                 if(profile_timing)
@@ -643,6 +718,10 @@ private:
         lanes_.clear();
     }
     const SearchModel& model_;
+    bool large_=false;
+    RootEtaSeeds seeds_;
+    std::size_t skipped_=0;
+    std::vector<std::size_t> survivors_;
     std::vector<unsigned char> screened_;
     RootCacheLimits root_limits_;
     InsideCacheLimits inside_limits_;
@@ -2485,6 +2564,9 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             } else if(options.candidate_refinements && streamed_spr_total) {
                 visit_streamed_exploration(add);
             } else if(options.candidate_refinements) for(std::size_t i=0;i<4&&i<ranked.size();++i) add(i*ranked.size()/4);
+            // The candidates share one DTL rate generation. Keep their
+            // directional workspace separate from the incumbent scorer.
+            std::unique_ptr<UndatedDtl> proposal_roots;
             for(auto i:selected) {
                 auto& candidate=ranked[i];
                 auto& refined_tree=materialize(candidate);
@@ -2494,7 +2576,25 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                     RootInsideReuse reuse(model.reconciliation,refined_tree,candidate.eta);
                     const auto weights=root_weights(refined_tree);
                     RootCandidates roots(refined_tree);
-                    const auto table=root_table(roots,true);
+                    auto table=root_table(roots,true);
+                    if(!table && candidate.eta>0. && !weights && options.parallel_root_profiles &&
+                       options.spr_scoring_workers==8 && taxa>=8192 && taxa<=16384 &&
+                       !detail::CpuBudget::cpu_limited() && detail::CpuBudget::wall_remaining().value_or(300.)>120.) {
+                        const auto count=roots.size();
+                        const auto* backend=dynamic_cast<const UndatedDtl*>(model.reconciliation);
+                        if(backend && backend->supports_positive_nni_workers() && count &&
+                           *count<=options.max_evaluations-result.evaluations) {
+                            TimingScope scoring(TimingPhase::root_scoring);
+                            if(!proposal_roots) {
+                                try {proposal_roots=backend->positive_nni_worker();}
+                                catch(const std::bad_alloc&) {}
+                                catch(const Error& error) {if(error.code()!=ExitCode::resource) throw;}
+                            }
+                            if(proposal_roots)
+                                table=proposal_roots->candidate_root_likelihoods(roots,candidate.eta,
+                                    options.spr_scoring_workers,&result.root_eta_workers_used);
+                        }
+                    }
                     if(stop_cpu()) {retain(candidate);commit();return result;}
                     std::size_t root_index=0;
                     ProgressWork work("root_edge",ProgressWork::enabled()?roots.size():std::nullopt);

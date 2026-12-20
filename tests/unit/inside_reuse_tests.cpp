@@ -45,6 +45,34 @@ void check_search_root_table() {
         expect(index==table->size(),"Search root table did not cover the traversal");
     }
 
+    {
+        auto worker=backend.positive_nni_worker();
+        aioi::NniCandidates changes(gene);
+        const auto empty_bytes=worker->working_memory_bytes();
+        double last=0.;
+        for(double eta:{.35,.35,.35,1.,.35}) {
+            expect(changes.next(),"Missing candidate root fixture");
+            aioi::RootCandidates changed(changes.tree());
+            const auto fresh=backend.search_positive_root_likelihoods(changed,eta,1);
+            const auto hits=worker->cache_statistics().subtree_hits;
+            const auto reused=worker->candidate_root_likelihoods(changed,eta,1);
+            expect(fresh && reused && *fresh==*reused,
+                   "A changed topology or eta reused an incompatible directional row");
+            expect(worker->working_memory_bytes()>empty_bytes+256*511*sizeof(double),
+                   "Candidate cache was omitted from working memory");
+            if(eta==last) expect(worker->cache_statistics().subtree_hits>hits,
+                                 "No clades were shared across neighboring NNI placements");
+            last=eta;
+            const auto previous=worker->cache_statistics().subtree_hits;
+            expect(worker->candidate_root_likelihoods(changed,eta,1)==fresh &&
+                   worker->cache_statistics().subtree_hits>previous,
+                   "Repeated candidate table failed to reuse matching clades");
+        }
+        aioi::RootCandidates changed(gene);
+        aioi::detail::CpuBudget budget({},advance_clock,.5,advance_clock);
+        expect(!worker->candidate_root_likelihoods(changed,.35,1),
+               "Interrupted candidate scan returned a partial table");
+    }
     for(double eta:{.2,1.}) {
         aioi::RootCandidates positive_roots(gene);
         unsigned workers_used=1;

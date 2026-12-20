@@ -1,3 +1,19 @@
+## December 20 — Ordered DTLX profiles across 19,997 root placements
+
+On eight bound Shirokane cores, the 10,000-tip GTR+R4 and LG+R4
+root passes finished in 154.43 and 262.76 process seconds, with
+4.47 and 7.19 GiB peak RSS. The shared η envelope retained 11 and
+9 of 19,997 roots for individual optimization. All retained profiles
+matched the scalar parent on the Mac. The fixed-η cache across six
+nearby topologies reduced total table time by 19.2% and 12.9%
+with exact scores. Individual timings varied. Full ML jobs are
+reported separately in the [measurement record](validation/ordered-dtlx-roots-20261220.md).
+
+Release passed 113/113 Mac CTests with references, the installed
+version contract and the [560-row comparison](five_method_comparison.md).
+The Shirokane inference snapshot passed 79/79 native tests before
+a local working-memory accounting update.
+
 ## aioi 0.1.58-dev delivery
 
 The tested source was `4f95b820` and pre-push GitHub main was
