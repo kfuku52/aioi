@@ -1,3 +1,23 @@
+## December 20 — DTLX search starts
+
+DTLX ML accepts `--positive-start-tree fitted` for the optional positive
+η restart. The fitted tree improved joint log likelihood on the 253-tip
+GTR+R4 and LG+R4 simulations. A fixed-root counterexample favored the
+input tree, which remains the default. Under a wall ceiling, screened
+sequence starts now test the incumbent η when the alternate is infeasible
+at zero transfer and loss. Only a verified profile gain can give the
+main search priority. Existing evaluation and likelihood checks apply.
+
+In a [180 s replay of a 10,000-tip GTR+R4 boundary](validation/dtlx-restarts-20261220.md),
+joint log likelihood improved by 3.52318 while truth RF increased from
+22 to 32. All four runs reached the wall ceiling. End-to-end speed and
+convergence on this input remain unmeasured for the new policy.
+
+Release built and passed 113/113 CTests with reference tests and the
+installed version contract. The [standing comparison](five_method_comparison.md)
+verified 560/560 rows including all 336 fresh aioi traces against the
+parent. The separate Shirokane restart pilot passed 79/79 native tests.
+
 ## December 20 — Verified branch and FreeRate extensions
 
 [Fixed-root DTLX pilots and sensitivity checks](validation/free-rate-line-20261220.md)

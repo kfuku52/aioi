@@ -1,3 +1,29 @@
+## December 20 — DTLX restart and boundary seed options
+
+The installed 0.1.58-dev Release build ran the [standing suite](../benchmarks/generax/README.md)
+on Apple M2 Max on December 20, 2026. Each of 112 JC inputs received
+one worker and a 60 s wall ceiling. The table weights 20 families
+equally. Aioi had 500,000 evaluations. GeneRax followed its own stop
+rules. Equal ceilings allow different work and elapsed time.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 112 | 0.1300 | 0.1847 | 11.2642 |
+| GeneRax DTL | 2.1.3 | 112/112 | 112 | 0.0981 | 0.1917 | 11.3111 |
+| aioi DL | 0.1.58-dev | 112/112 | 0 | 0.1336 | 0.2497 | 7.3079 |
+| aioi DTL | 0.1.58-dev | 112/112 | 0 | 0.1046 | 0.2338 | 7.5218 |
+| aioi DTLX | 0.1.58-dev | 112/112 | 0 | 0.0866 | 0.5799 | 9.4408 |
+
+All 560 runs succeeded with zero missing, failed, partial or timeout rows.
+The audit checked 560 output inventories and 1,120 RF distances.
+The GeneRax rows reuse verified exact keys from October 13, 2026,
+17:18:28–17:19:23 JST. The 336 fresh aioi runs matched the installed
+parent in scores, fitted parameters, trees, diagnostics and ordered
+traces. These default JC commands leave the new options inactive.
+See the [separate DTLX validation](validation/dtlx-restarts-20261220.md)
+for actual use of each option. Timing comparisons across dates and loads
+are descriptive.
+
 ## December 20 — Large-tree FreeRate line search
 
 The installed 0.1.58-dev Release binary ran the [standing suite](../benchmarks/generax/README.md)

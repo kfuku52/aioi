@@ -117,8 +117,13 @@ an unscored receipt. Existing outputs require `--force`.
 [Quick and large-family R4 benchmarks](benchmarks/cpu_budget_r4/README.md).
 
 Auto-DTLX profiles eta in current-tree root candidates and retains an eta=0
-incumbent obtained with a sequence start inside the shared cap. Optional
-`--x-penalty LAMBDA` adds an explicitly labelled linear eta penalty; default 0
+incumbent obtained with a sequence start inside the shared cap.
+For the optional positive-eta restart, DTLX ML uses the input tree by default.
+`--positive-start-tree fitted` starts from the best tree and branch lengths
+found so far and resets the D/T/L rates. Either tree can lead to a better
+local optimum. See [restart choices](docs/file_formats.md#numerical-search-controls-partial-implementation)
+and [sequence seed rules](docs/file_formats.md#model-and-starting-tree-optimization).
+Optional `--x-penalty LAMBDA` adds an explicitly labelled linear eta penalty; default 0
 keeps ML. Positive values require calibration for the intended data and do not
 guarantee better tree accuracy. With `--root-support conditional` (default),
 constant-rate DNA and constant undated DTLX use reconciliation and a stationary

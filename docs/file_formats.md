@@ -91,7 +91,7 @@ trace gives the number of NNIs. The run report records the effective setting in
 `search.nni_batching_enabled`.
 
 Use `--nni-batching positive-start` with DLX or DTLX and `--x-rate auto`
-to reserve NNI groups for the independent search starting at η = 0.2.
+to reserve NNI groups for the extra search starting at η = 0.2.
 The η = 0 boundary, the main search and sequence seeds still try single
 NNIs. SPR batching remains a separate choice. For example,
 `--spr-staging radius4-adaptive --spr-batching on --nni-batching positive-start`
@@ -102,6 +102,17 @@ requires an eligible search and a budget of at least 200 evaluations.
 `search.nni_batching_policy` records `positive-start` and
 `search_budget.stages[].nni_batching_enabled` records the setting for
 each stage. The same restriction applies to `--nni-prefit on`.
+
+For DTLX ML inference with automatic η, `--positive-start-tree input` (default)
+starts that search from the original gene tree. `--positive-start-tree fitted`
+uses the current best tree and its fitted branch lengths. Both choices reuse
+the fitted substitution parameters and reset D/T/L to their initial values.
+They use the same shared budget, regardless of NNI batching. The option
+requires at least 200 available evaluations. It does not force a restart.
+If the restart runs, only a better objective replaces the incumbent.
+When specified, the choice appears in `dtlx_initialization.positive_start_tree`
+alongside the actual restart evaluation count. Keeping an independent
+starting tree can help escape local optima.
 
 With DTLX, `--nni-batching positive-start` can end a losing extra start
 early. This requires unrestricted adaptive SPR, a positive
@@ -534,6 +545,23 @@ the improvement during the probe. An interrupted probe cannot reject a start
 on its score gap. `seed_diagnostics` records the gap, margin and decision.
 The screen is heuristic. A start can improve after branch or model fitting
 even when its fixed-model score is low.
+
+Under a wall limit, a completed screened probe can return negative infinity
+at the automatic DTLX boundary when transfer and loss are both zero.
+For constant undated DTLX with root η profiling and ordinary root scoring,
+aioi then checks η on the finite incumbent at fixed rates. This requires
+100 spare evaluations beyond the minimum alternate-start allowance.
+Only a completed profile with a positive η and a higher objective gives
+the main search priority over the boundary alternate. The post-search
+sequence seed remains eligible under the shared budget. The boundary
+objective still reports η = 0. A profile with no gain leaves the alternate
+eligible because refitting rates can make it feasible.
+
+The boundary seed record reports `prioritized_main_search` and
+`incumbent_eta_evaluations` when this check runs. The latter is included
+in `joint_probe_evaluations` and appears as a separate
+`sequence_seed_eta_probe` stage. The search trace records an accepted
+profile as `sequence-seed-eta-profile`.
 
 The main trace records input-start progress plus the best final seed result, not
 the alternate start's lower intermediate values. Model diagnostics describe the

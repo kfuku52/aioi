@@ -44,6 +44,7 @@ struct AnalysisOptions {
     bool batch_nni_positive_start_only=false;
     std::optional<std::string> initial_model,initial_model_mode;
     std::optional<std::filesystem::path> initial_model_file,write_model;
+    bool fitted_positive_start=false;
 };
 int run_analysis(const AnalysisOptions&,bool infer);
 }
