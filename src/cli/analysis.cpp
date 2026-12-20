@@ -1,5 +1,6 @@
 #include "aioi/version.hpp"
 #include "aioi/detail/model_start.hpp"
+#include "aioi/detail/free_rate_line.hpp"
 #include "aioi/detail/streamed_output.hpp"
 #include "root_topology_text.hpp"
 #include "aioi/output.hpp"
@@ -632,6 +633,11 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
         (report.model.base=="GTR" || report.model.base=="LG") && !free_rates_supplied &&
         report.alignment.masks.size()>=1000;
     search_model.probe_distant_tips=ml && screen_r4_starts;
+    const detail::FreeRateLine free_rate_line{report.model,substitution_parameters};
+    if(infer && ml && constant_undated && report.reconciliation=="DTLX" &&
+       free_rate && report.model.categories==4 && !report.model.invariant &&
+       (report.model.base=="GTR" || report.model.base=="LG") && !MemoryBudget::current())
+        search_model.free_rate_line=&free_rate_line;
     bool first_gtr_start=true;
     ParameterEstimator::StartScreen start_screen;
     const bool screen_start=imported && start_mode=="screen";

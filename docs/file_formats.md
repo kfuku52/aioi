@@ -319,13 +319,27 @@ inference, which defaults to radius 4.
 `--spr-staging radius4-adaptive` accepts the same inputs. It makes one
 all-branch sweep on each side of the initial sequence-model fit. After an
 improving move it makes one sweep and refits active parameters every third
-improving round. With active parameters it also tries unrestricted SPR at
-the end of round six or after two local gains below one log unit. A local
+improving round. With active parameters it also tries unrestricted SPR after
+two local gains below one log unit, or at the end of round six on trees
+with fewer than 4,096 tips. A local
 stall triggers expansion as well. At a stall it refits the incumbent, makes up to three branch
 sweeps, and tests the union of the best eight joint, three sequence and
 three reconciliation candidates before an ordinary unrestricted stop. The
 continuous-gain tolerance is 0.03 log units. As in other modes, reaching a
 time or evaluation limit returns a partial result with its stop reason.
+
+For constant undated DTLX ML with GTR+R4 or LG+R4, at least 4,096 tips,
+at least 32 allowed rounds, zero SPR stop gain and no explicit memory
+limit, a stalled topology can trigger extra fitting. If the first refit
+and branch sweeps gain more than 0.03 but less than one log unit, aioi
+restarts the count of small local gains and tries up to two more cycles
+on that tree. If both gain more than 0.03, it tests up to eight extensions
+of the last change in branch lengths and substitution parameters. Each
+trial consumes an evaluation. The trace records `line-lengths-rates` only
+when a finite joint score improves by more than 1e-8. A rejection or
+interruption preserves the last accepted state. The next round checks
+topology moves again if the budget permits.
+
 This mode groups identical subtree patterns during eligible fixed-branch
 model trials. LG+R4 can use these groups from 500 tips. Below 500 tips
 GTR+R4 requires at least 64 compressed patterns, shared incremental

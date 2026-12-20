@@ -1,4 +1,5 @@
 #include "aioi/detail/cpu_budget.hpp"
+#include "aioi/detail/free_rate_line.hpp"
 #include "aioi/parameters.hpp"
 #include "aioi/detail/verification_workers.hpp"
 #include "aioi/memory.hpp"
@@ -95,6 +96,68 @@ bool estimate_sister_gtr(const Tree& tree,const Alignment& alignment,Substitutio
 }
 double& rate(DtlParameters& p,unsigned i) {return i==0?p.duplication:i==1?p.transfer:p.loss;}
 }
+bool detail::FreeRateLine::extend(SequenceLikelihood& sequence,SearchResult& result,
+        const SubstitutionParameters& previous,std::span<const double> previous_lengths,
+        const std::function<bool(const Tree&,JointScore&)>& evaluate,
+        const std::function<void()>& accepted) const {
+    const bool dna=model.base=="GTR";
+    const auto install=[&](const SubstitutionParameters& p) {
+        sequence.set_substitution(make_substitution(model,dna?Datatype::dna:Datatype::aa,p));
+    };
+    // Extrapolate from the same two fits for every trial. The last accepted
+    // point is the comparison threshold, never the origin of a new ray.
+    const auto anchor=parameters;
+    const auto baseline=result.tree;
+    for(double extra:{.5,1.,3.,7.,15.,31.,63.,127.}) {
+        auto proposal=anchor;
+        const auto along=[&](double x,double y){return x+extra*(x-y);};
+        for(std::size_t i=0;i+1<proposal.free_rate_rates.size();++i) {
+            auto& rate=proposal.free_rate_rates[i];
+            auto& weight=proposal.free_rate_weights[i];
+            rate=std::clamp(along(rate,previous.free_rate_rates[i]),0.,free_rate_ratio_bound);
+            weight=std::exp(std::clamp(along(std::log(weight),std::log(previous.free_rate_weights[i])),
+                                       -free_rate_weight_log_bound,free_rate_weight_log_bound));
+        }
+        if(dna) {
+            double sum=1.;
+            for(unsigned i=0;i<3;++i) {
+                const double x=std::log(anchor.frequencies[i]/anchor.frequencies[3]);
+                const double y=std::log(previous.frequencies[i]/previous.frequencies[3]);
+                proposal.frequencies[i]=std::exp(std::clamp(along(x,y),-11.5,11.5));
+                sum+=proposal.frequencies[i];
+            }
+            proposal.frequencies[3]=1.;
+            for(double& value:proposal.frequencies) value/=sum;
+            for(unsigned i=0;i<5;++i) {
+                auto& value=proposal.exchangeabilities[i];
+                const double x=along(std::log(value),std::log(previous.exchangeabilities[i]));
+                value=std::clamp(std::exp(std::clamp(x,std::log(1e-4),std::log(1e4))),1e-4,1e4);
+            }
+        }
+        auto trial=baseline;
+        std::size_t changes=0;
+        for(std::size_t i=0;i<trial.nodes.size();++i) {
+            auto& node=trial.nodes[i];
+            if(!node.parent || !node.length) continue;
+            node.length=std::clamp(along(*node.length,previous_lengths[i]),0.,10.);
+            if(node.length!=result.tree.nodes[i].length) ++changes;
+        }
+        install(proposal);
+        JointScore score;
+        const bool complete=evaluate(trial,score);
+        if(!complete || !std::isfinite(score.objective) || score.objective<=result.score.objective+1e-8) {
+            install(parameters);
+            return complete;
+        }
+        parameters=std::move(proposal);
+        result.tree=std::move(trial);
+        result.score=score;
+        result.branch_updates+=changes;
+        accepted();
+    }
+    return true;
+}
+
 ParameterEstimator::BackendOwner& ParameterEstimator::BackendOwner::operator=(std::unique_ptr<ReconciliationBackend> value) {
     if(generic_) *generic_=std::move(value);
     else {

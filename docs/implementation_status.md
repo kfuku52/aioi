@@ -1,3 +1,21 @@
+## December 20 — Verified branch and FreeRate extensions
+
+[Fixed-root DTLX pilots and sensitivity checks](validation/free-rate-line-20261220.md)
+motivated extra alternating fits and a checked line search after large
+adaptive SPR stalls. On the 10,000-tip GTR+R4 simulation the pilot
+improved fitted joint log likelihood by 1.3100 over an earlier normal
+stop, while RF to truth rose from 52 to 58. All three lost true
+splits had fitted length zero. With shared coefficients and refitted
+branches the new topology led by about 0.55. One alignment column
+contributed about 0.77 to this difference. LG+R4 matched the two-fit
+control exactly. Host and load differences limit timing comparisons.
+
+Mac Release passed 113/113 reference-enabled tests and the installed
+version contract. The [five-method comparison](five_method_comparison.md)
+verified 560 outcomes and 336 unchanged fitted states and traces.
+The integrated code passed targeted line and budget tests. Full
+10,000-tip integrated search times remain unmeasured.
+
 ## December 20 — Ordered DTLX profiles across 19,997 root placements
 
 On eight bound Shirokane cores, the 10,000-tip GTR+R4 and LG+R4

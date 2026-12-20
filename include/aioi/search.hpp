@@ -11,6 +11,7 @@
 #include <unordered_set>
 
 namespace aioi {
+namespace detail { struct FreeRateLine; }
 class LocalMscGuide;
 struct JointScore {
     double sequence=0,reconciliation=0,ascertainment_correction=0,objective=0;
@@ -79,6 +80,7 @@ struct SearchModel {
     std::function<bool(const Tree&,JointScore&,std::size_t&,std::size_t)> fit_initial_substitution={};
     bool batch_inactive_root_eta=false;
     bool compare_model_starts=false;
+    const detail::FreeRateLine* free_rate_line=nullptr;
 };
 double eta_regularization(double eta,double linear,double precision=0,double center=0);
 JointScore score_tree(const Tree&,SequenceLikelihood&,const ReconciliationBackend*,double eta,double eta_penalty=0,double precision=0,double center=0);

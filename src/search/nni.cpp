@@ -2,6 +2,7 @@
 #include <map>
 #include "aioi/version.hpp"
 #include "aioi/detail/restart.hpp"
+#include "aioi/detail/free_rate_line.hpp"
 #include "aioi/detail/spr_dtl_neighborhood.hpp"
 #include "aioi/detail/cpu_budget.hpp"
 #include "aioi/search.hpp"
@@ -1200,6 +1201,8 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
     // A large unrestricted neighborhood can cost hundreds of local rounds.
     // Let improving local rounds finish before expanding on small gains.
     const bool large_adaptive_spr=adaptive && seq.compressed_patterns().taxa.size()>=4096;
+    const auto* line=large_adaptive_spr && options.spr_stop_gain==0. && options.max_rounds>=32
+        ? model.free_rate_line : nullptr;
     unsigned small_local_rounds=0,rounds_since_fit=0;
     auto refit_after_move=[&]() {
         if(!adaptive) return (!parameters_active||fit())&&all_branches(4);
@@ -2622,6 +2625,26 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             if(!fit()||!all_branches(adaptive?3:8)) return result;
             const double continuous_gain=result.score.objective-before;
             if(continuous_gain>(fit_free_rate?free_rate_round_tolerance:1e-7)) {
+                // No move improved the tree. Try two more alternating fits
+                // before rebuilding a large neighborhood. Even if they stall,
+                // the updated model must go through another topology search.
+                if(line && continuous_gain<1.) {
+                    small_local_rounds=0;
+                    const double first=result.score.objective;
+                    if(!fit() || !all_branches(3)) return result;
+                    if(result.score.objective-first>free_rate_round_tolerance) {
+                        const double second=result.score.objective;
+                        const auto previous=line->parameters;
+                        std::vector<double> lengths;
+                        lengths.reserve(result.tree.nodes.size());
+                        for(const auto& node:result.tree.nodes) lengths.push_back(node.length.value_or(0.));
+                        if(!fit() || !all_branches(3)) return result;
+                        if(result.score.objective-second>free_rate_round_tolerance &&
+                           !line->extend(seq,result,previous,lengths,
+                               [&](const Tree& t,JointScore& s){return evaluate(t,s,&result.score);},
+                               [&]{trace("line-lengths-rates");})) return result;
+                    }
+                }
                 finish_improving_round(round_start_evaluations,original_score);
                 continue;
             }

@@ -1,4 +1,5 @@
 #include "aioi/parameters.hpp"
+#include "aioi/detail/free_rate_line.hpp"
 #include "aioi/error.hpp"
 #include <cmath>
 #include <iostream>
@@ -41,7 +42,59 @@ void check_r4_budget(bool mismatches) {
     }
 }
 
+void check_free_rate_line(aioi::Datatype type) {
+    const bool dna=type==aioi::Datatype::dna;
+    const auto model=aioi::parse_model(dna?"GTR+R4":"LG+R4",type);
+    const auto alignment=aioi::parse_fasta(">a\nAAAA\n>b\nAAAA\n",dna?"dna":"aa");
+    const auto patterns=aioi::compress_patterns(alignment);
+    for(unsigned budget:{0u,1u,2u,8u}) {
+        aioi::SubstitutionParameters state;
+        state.free_rate_rates={.1,.3,.6,1.};
+        state.free_rate_weights={1.,1.,1.,1.};
+        auto previous=state;
+        previous.free_rate_rates.front()=.11;
+        previous.free_rate_weights[1]=.99;
+        if(dna) {
+            previous.frequencies={.245,.25,.25,.255};
+            previous.exchangeabilities[0]=1.01;
+        }
+        aioi::SequenceLikelihood sequence(alignment,aioi::make_substitution(model,type,state));
+        aioi::SearchResult result;
+        result.tree=aioi::parse_newick("(a:.25,b:.25);",false);
+        result.score=aioi::score_tree(result.tree,sequence,nullptr,0);
+        const std::vector<double> lengths(result.tree.nodes.size(),.5);
+        unsigned accepts=0;
+        const aioi::detail::FreeRateLine line{model,state};
+        const auto evaluate=[&](const aioi::Tree& tree,aioi::JointScore& score) {
+            if(result.evaluations==budget) return false;
+            ++result.evaluations;
+            score=aioi::score_tree(tree,sequence,nullptr,0);
+            return true;
+        };
+        const auto complete=line.extend(sequence,result,previous,lengths,evaluate,[&]{++accepts;});
+        // Identical tips favor shorter edges. LG reaches length zero at the
+        // second point, after which further rate changes cannot improve it.
+        if((budget<8 && complete) || (budget==8 && !complete) || result.evaluations>budget ||
+           (budget<=2 && accepts!=budget) || (budget==8 && !dna && accepts!=2))
+            throw std::runtime_error("Unexpected R4 line acceptance or budget handling");
+        const auto reference=aioi::reference_sequence_log_likelihood(
+            result.tree,patterns,aioi::make_substitution(model,type,state));
+        // A zero-length LG tree is insensitive to the installed mixture.
+        // Recheck on positive edges to expose a stale rejected trial.
+        const auto probe=aioi::parse_newick("(a:.1,b:.4);",false);
+        const auto probe_reference=aioi::reference_sequence_log_likelihood(
+            probe,patterns,aioi::make_substitution(model,type,state));
+        if(std::abs(reference-result.score.objective)>1e-9 ||
+           std::abs(reference-sequence.evaluate(result.tree))>1e-9 ||
+           std::abs(probe_reference-sequence.evaluate(probe))>1e-9 ||
+           state.free_rate_rates.back()!=1 || state.free_rate_weights.back()!=1)
+            throw std::runtime_error("R4 line left a rejected substitution installed");
+    }
+}
+
 int main() {try {
+    check_free_rate_line(aioi::Datatype::dna);
+    check_free_rate_line(aioi::Datatype::aa);
     check_r4_budget(false);
     check_r4_budget(true);
     aioi::ValidationReport report;
