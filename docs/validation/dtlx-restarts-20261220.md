@@ -190,11 +190,36 @@ returned trees without designating either as truth.
 | Job | Input | Stop | Wall s | Peak MiB | Load | Joint log L | Gain | Truth RF | Pair RF |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 136616106.1 | dtl-250-dna dna | normal → normal | 355.04 → 333.88 | 407.9 → 400.1 | 1.94 → 1.62 | -118482.81312 → -118482.05514 | +0.75799 | 12 → 14 | 2 |
+| 136616107.1 | dtl-250-aa aa | normal → normal | 1793.92 → 1450.41 | 572.3 → 584.4 | 3.66 → 3.69 | -77835.02342 → -77832.42890 | +2.59453 | 24 → 20 | 10 |
+| 136616108.1 | OG0000042 dna | normal → normal | 2112.11 → 919.48 | 921.1 → 916.4 | 0.75 → 0.58 | -154238.98012 → -154259.78314 | -20.80302 | — | 184 |
+| 136616108.2 | OG0000042 aa | normal → normal | 2618.58 → 2641.70 | 1322.5 → 1322.7 | 3.57 → 3.66 | -80258.70219 → -80258.70219 | +0.00000 | — | 0 |
+| 136616109.1 | dtl-500-dna dna | normal → normal | 4370.42 → 3552.66 | 783.2 → 638.2 | 3.11 → 3.37 | -379470.63478 → -379464.70901 | +5.92577 | 40 → 30 | 12 |
+| 136616109.2 | dtl-500-aa aa | normal → normal | 2252.88 → 1782.78 | 1066.2 → 1051.4 | 3.34 → 4.07 | -47088.22896 → -47082.00264 | +6.22632 | 64 → 48 | 22 |
+| 136616109.3 | dtl-545-dna dna | normal → normal | 2968.21 → 2387.78 | 664.5 → 644.4 | 3.58 → 3.65 | -173503.27246 → -173506.10227 | -2.82982 | 34 → 38 | 8 |
+| 136616109.4 | dtl-545-aa aa | normal → normal | 2793.88 → 2617.35 | 870.7 → 895.2 | 3.19 → 5.05 | -121645.65204 → -121643.63107 | +2.02097 | 32 → 36 | 4 |
+| 136616109.5 | dtl-ils-500-aa aa | normal → normal | 2712.87 → 2468.51 | 936.6 → 913.8 | 2.07 → 1.17 | -49514.68576 → -49514.68576 | +0.00000 | 140 → 140 | 0 |
 
-At this check 1/9 pairs were verified. Of 2 paired runs, 2 stopped
-normally and 0 hit the wall ceiling. The other 8 pairs were still running.
-Pending tasks were 136616107.1, 136616108.1, 136616108.2, 136616109.1, 136616109.2, 136616109.3, 136616109.4, 136616109.5.
-We verified archive and member hashes, program and plugin hashes,
-input hashes, RF distances, and fixed-parameter scores. The maximum
-absolute difference across sequence, reconciliation and joint scores
-was 8.73e-11.
+All 18 runs across the nine pairs stopped normally, with zero missing,
+failed, partial or timed-out results. We verified archive and member
+hashes, program and plugin hashes, input hashes, and unrooted RF
+distances. Independent fixed-parameter rescoring reproduced the
+sequence, reconciliation and joint scores within 1.46 × 10⁻¹⁰.
+
+The search traces agreed through the primary fit in every pair.
+Two cases skipped the restart, returning identical trees and scores.
+In the seven active pairs, fitted starts finished sooner in all seven.
+The median of the seven within-pair wall reductions was 19.1%.
+There was one measurement per arm and allocation. Competing CPU
+load differed even on the same cores, so the magnitude is uncertain.
+
+Fitted starts improved the joint score on five active pairs, including
+all three active protein pairs and two of four active DNA pairs.
+Of these five gains, truth RF improved on three and worsened on two.
+The simulations therefore support reporting RF separately from the
+optimized score. The empirical family has no truth RF.
+
+On OG0000042 DNA, the input restart added 34.55251 log units over
+the primary result, compared with 13.74949 from the fitted tree.
+The latter saved 1,192.63 s but gave up 20.80302 log units. On
+610-tip DNA the fitted restart also lost 2.82982 log units.
+These outcomes support retaining the input tree as the default.

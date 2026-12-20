@@ -17,6 +17,10 @@ Release built and passed 113/113 CTests with reference tests and the
 installed version contract. The [standing comparison](five_method_comparison.md)
 verified 560/560 rows including all 336 fresh aioi traces against the
 parent. The separate Shirokane restart pilot passed 79/79 native tests.
+All 18 Shirokane runs stopped normally. Of seven pairs that restarted,
+fitted starts improved five scores. The median within-pair reduction in
+wall time was 19.1%. Two DNA inputs favored the original tree, with a
+20.80302 log-unit advantage on OG0000042.
 
 ## December 20 — Verified branch and FreeRate extensions
 
