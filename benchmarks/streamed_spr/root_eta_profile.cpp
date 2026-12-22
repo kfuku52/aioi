@@ -12,7 +12,16 @@ static std::string read_data(const std::string& name){
     return {std::istreambuf_iterator<char>(in),{}};
 }
 int main(int argc,char** argv) try {
-    require(argc==6||argc==7,"usage: profile data-dir aa|dna 1|8 roots max-evals [screened.tsv]");
+    const bool triangular=argc>=5 && std::string_view(argv[1])=="--zero-transfer";
+    DtlParameters rates{.1,.1,.2};
+    double eta0=0.;
+    if(triangular) {
+        rates={std::stod(argv[2]),0.,std::stod(argv[3])};
+        eta0=std::stod(argv[4]);
+        require(eta0>=0. && eta0<=1.,"invalid eta");
+        argc-=4;argv+=4;
+    }
+    require(argc==6||argc==7,"usage: profile [--zero-transfer D L eta] data-dir aa|dna 1|8 roots max-evals [screened.tsv]");
     const std::string path=std::string(argv[1])+"/";
     const std::string dt=argv[2]; const auto width=std::stoul(argv[3]);
     const auto count=std::stoul(argv[4]),budget=std::stoul(argv[5]);
@@ -29,9 +38,9 @@ int main(int argc,char** argv) try {
     auto alignment=parse_fasta(read_data(path+"alignment.fa"),dt);
     auto sub=make_substitution(parse_model(dt=="dna"?"GTR+R4":"LG+R4",alignment.datatype),alignment.datatype);
     SequenceLikelihood seq(alignment,sub,true,true);
-    UndatedDtl dtl(species,quality,mapping,{.1,.1,.2});
-    require(dtl.supports_positive_nni_workers(),"wrong solver");
-    SearchModel model{seq,&dtl,dt=="dna"?.35:.45,{},{}};
+    UndatedDtl dtl(species,quality,mapping,rates);
+    require(triangular?dtl.supports_zero_transfer_root_workers():dtl.supports_positive_nni_workers(),"wrong solver");
+    SearchModel model{seq,&dtl,triangular?eta0:(dt=="dna"?.35:.45),{},{}};
     model.profile_root_eta=true;
     SearchOptions options;options.root_search="all";options.spr_scoring_workers=8;
     options.parallel_root_profiles=width==8;
@@ -73,7 +82,7 @@ int main(int argc,char** argv) try {
                 double eta,sequence,reconciliation,objective;
                 require(bool(row>>index>>charged>>complete>>eta>>sequence>>reconciliation>>objective),
                         "Invalid screening record");
-                require(charged==fit.evaluations+32 && complete && fit.complete && eta==fit.eta &&
+                require(charged==fit.evaluations+(triangular?0:32) && complete && fit.complete && eta==fit.eta &&
                         sequence==fit.score.sequence && reconciliation==fit.score.reconciliation &&
                         objective==fit.score.objective,"Profile changed during scalar replay");
             }
@@ -85,7 +94,8 @@ int main(int argc,char** argv) try {
     }
     const auto elapsed=std::chrono::duration<double>(std::chrono::steady_clock::now()-begin).count();
     std::cerr<<"done="<<done<<" eval="<<eval<<" workers="<<workers<<" batched="<<batched<<" seconds="<<elapsed<<std::endl;
-    require((done==count||eval==budget) && (budget<32 || workers==width),"incomplete");
+    require((done==count||eval==budget) && (budget<32 || workers==width ||
+            (triangular && batched && workers<=width)),"incomplete");
     require(argc!=7 || (eval && mask.peek()==std::char_traits<char>::eof()),"Incomplete replay");
     return 0;
 } catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}

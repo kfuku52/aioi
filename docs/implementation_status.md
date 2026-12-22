@@ -1,3 +1,20 @@
+## December 23 — Zero-transfer DTLX root profiles
+
+For M4 large-tree FreeRate searches, an eligible eight-worker run
+can now profile roots when the fitted transfer rate reaches zero.
+Under full detection with zero loss, one pass over the root cursor
+also identifies impossible roots across the entire X1 mixture.
+The ordinary optimizer handles surviving roots. The code preserves
+the original candidate order and charges the distinct initial trials
+for each impossible root.
+
+AppleClang Release passed 113/113 reference-enabled CTests.
+Both Shirokane GCC 13.2.0 Release builds passed 79/79 native tests.
+The [standing comparison](five_method_comparison.md) verified 560/560
+records. The [10,000-tip validation](validation/zero-transfer-roots-20261223.md)
+covers two fitted trees and the pending four-input end-to-end comparison.
+The magnitude of any improvement in time to a normal stop remains open.
+
 ## aioi 0.1.59-dev delivery
 
 The tested source was `66543129` and pre-push GitHub main was

@@ -122,6 +122,7 @@ public:
     std::optional<std::vector<double>> root_eta_bound_samples(
         const RootCandidates&,double eta) const;
     bool supports_positive_nni_workers() const;
+    bool supports_zero_transfer_root_workers() const;
     std::unique_ptr<UndatedDtl> positive_nni_worker() const;
     std::unique_ptr<UndatedDtl> root_eta_worker() const;
     std::unique_ptr<UndatedDtl> root_profile_worker() const;

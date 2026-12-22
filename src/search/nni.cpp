@@ -341,8 +341,10 @@ public:
            inside_limits_.bytes!=InsideCacheLimits{}.bytes || inside_limits_.entries!=InsideCacheLimits{}.entries ||
            MemoryBudget::current()) return;
         const auto* backend=dynamic_cast<const UndatedDtl*>(model.reconciliation);
-        if(!backend || backend->extinction().size()<31 ||
-           (large ? !backend->supports_positive_nni_workers() : backend->extinction().size()>511)) return;
+        if(!backend || backend->extinction().size()<31) return;
+        zero_transfer_=large && backend->supports_zero_transfer_root_workers();
+        if(large ? !zero_transfer_ && !backend->supports_positive_nni_workers()
+                 : backend->extinction().size()>511) return;
         try {
             std::size_t cap=64;
             if(backend->extinction().size()<63) {
@@ -353,7 +355,7 @@ public:
             const auto width=std::min<std::size_t>({options.spr_scoring_workers,cap,count_});
             // Keep consecutive roots together on the large species backend.
             large_=large;
-            group_=(width>8 || large)?roots_per_group:1;
+            group_=(width>8 || (large && !zero_transfer_))?roots_per_group:1;
             if(width>8 && std::getenv("AIOI_DYNAMIC_ROOTS"))
                 ordered_.resize(width*group_*lookahead_batches);
             if(width>8) {
@@ -380,14 +382,9 @@ public:
         if(lanes_.empty() || ordinal_+skipped_>=count_) return std::nullopt;
         if(detail::CpuBudget::expired()) {cancel();return std::nullopt;}
         auto* timing=TimingSession::current();
-        const auto width=lanes_.size();
-        const auto batch_width=width*group_;
-        const auto batch=ordinal_/batch_width;
-        auto& lane=*lanes_[(ordinal_/group_)%width];
-        auto& ready=result_slot(lane,ordinal_,batch_width);
 
         const auto knots=large_?large_knot_count:small_knots.size();
-        if(ordinal_+skipped_==0 && remaining/(max_trials+knots)>=count_ &&
+        if(!zero_transfer_ && ordinal_+skipped_==0 && remaining/(max_trials+knots)>=count_ &&
            !detail::CpuBudget::cpu_limited() &&
            detail::CpuBudget::wall_remaining().value_or(900.)>=(large_?900.:15.)) {
             if(large_) {
@@ -400,12 +397,22 @@ public:
             } else prepare_screen(baseline,small_knots);
             if(detail::CpuBudget::expired()) return std::nullopt;
         }
-        if(!seeds_.empty() && screened_[ordinal_+skipped_]) {
+        if(zero_transfer_ && ordinal_+skipped_==0 && remaining/max_trials>=count_) {
+            prepare_lossless_screen();
+            if(detail::CpuBudget::expired()) return std::nullopt;
+        }
+        if(compact_tasks() && screened_[ordinal_+skipped_]) {
             ++skipped_;
-            RootEtaProfile omitted{baseline,model_.eta,true,screen_charge()+seeds_.size()};
+            RootEtaProfile omitted{baseline,model_.eta,true,screen_charge()+seeds_.size()+zero_trials_};
+            if(zero_trials_) omitted.score.reconciliation=-std::numeric_limits<double>::infinity();
             omitted.score.objective=-std::numeric_limits<double>::infinity();
             return omitted;
         }
+        const auto width=zero_trials_?std::min(lanes_.size(),task_count()):lanes_.size();
+        const auto batch_width=width*group_;
+        const auto batch=ordinal_/batch_width;
+        auto& lane=*lanes_[(ordinal_/group_)%width];
+        auto& ready=result_slot(lane,ordinal_,batch_width);
         {
             std::lock_guard lock(mutex_);
             const auto batch_end=std::min(task_count(),(batch+1)*batch_width);
@@ -479,9 +486,44 @@ public:
     unsigned workers_used() const {return seeds_.empty()?workers_used_:8;}
 
 private:
-    std::size_t task_count() const noexcept {return seeds_.empty()?count_:survivors_.size();}
+    bool compact_tasks() const noexcept {return zero_trials_ || !seeds_.empty();}
+    std::size_t task_count() const noexcept {return compact_tasks()?survivors_.size():count_;}
     std::size_t screen_charge() const noexcept {
-        return screened_.empty()?0:(large_?large_knot_count:small_knots.size());
+        return screened_.empty() || zero_trials_ ? 0 : (large_?large_knot_count:small_knots.size());
+    }
+
+    // At T=L=0 with complete detection each feasible clade has one
+    // possible species. At eta=1/2 both the direct and all X1 histories
+    // have positive mixture weight. Absent support there is therefore
+    // absent at every eta, including both endpoints. Reuse consecutive
+    // root edits for this test only. Survivors keep the full scalar fit.
+    void prepare_lossless_screen() {
+        TimingScope timing(TimingPhase::root_eta_bound);
+        try {
+            RootCandidates roots(lanes_.front()->cursor.tree());
+            detail::LosslessSprScore support(*lanes_.front()->backend,.5);
+            std::vector<unsigned char> empty;
+            std::vector<std::size_t> survivors;
+            empty.reserve(count_);
+            while(roots.next()) {
+                if(detail::CpuBudget::expired()) return;
+                const auto feasible=support.has_support(roots.view());
+                if(!feasible) return;
+                if(*feasible) survivors.push_back(empty.size());
+                empty.push_back(!*feasible);
+            }
+            if(empty.size()!=count_ || survivors.size()==count_) return;
+            // Infeasible roots run only the distinct starts, never Brent.
+            const std::array starts{model_.eta,0.,.2,.5,1.,model_.eta_hint.value_or(0.)};
+            for(auto it=starts.begin();it!=starts.end();++it)
+                if(std::find(starts.begin(),it,*it)==it) ++zero_trials_;
+            screened_=std::move(empty);
+            survivors_=std::move(survivors);
+            timing_count(TimingCounter::root_eta_bound_scores,count_);
+            timing_count(TimingCounter::root_eta_bound_pruned,count_-survivors_.size());
+        } catch(const std::bad_alloc&) {
+            // The ordinary ordered workers remain available.
+        }
     }
 
     template<std::size_t N>
@@ -675,7 +717,7 @@ private:
                 TimingSession local_timing(profile_timing);
                 RootCacheBudget root_budget(lane.backend.get(),root_limits_);
                 InsideCacheBudget inside_budget(inside_limits_);
-                const auto root=seeds_.empty()?target:survivors_[target];
+                const auto root=compact_tasks()?survivors_[target]:target;
                 while(lane.next<=root) {
                     if(cancelled_.load(std::memory_order_relaxed)) return;
                     if(!lane.cursor.next()) throw std::logic_error("Root profile cursor exhausted");
@@ -719,9 +761,9 @@ private:
         lanes_.clear();
     }
     const SearchModel& model_;
-    bool large_=false;
+    bool large_=false,zero_transfer_=false;
     RootEtaSeeds seeds_;
-    std::size_t skipped_=0;
+    std::size_t skipped_=0,zero_trials_=0;
     std::vector<std::size_t> survivors_;
     std::vector<unsigned char> screened_;
     RootCacheLimits root_limits_;

@@ -7,12 +7,14 @@
 
 namespace aioi::detail {
 class TreeTransferSolve;
-// One immutable zero-transfer, zero-loss SPR or NNI scan with complete
+// One immutable zero-transfer, zero-loss SPR, NNI or root scan with complete
 // detection. Every feasible inside row is supported at just its LCA.
 class LosslessSprScore {
 public:
     LosslessSprScore(const UndatedDtl& model,double eta) : model_(model),eta_(eta) {}
     std::optional<ReconciliationScore> score(const CandidateTreeView&);
+    // Structural test, independent of the numerical log-likelihood.
+    std::optional<bool> has_support(const CandidateTreeView&);
 private:
     struct Row {NodeId id;double scale;};
     const UndatedDtl& model_;

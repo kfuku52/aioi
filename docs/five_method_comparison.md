@@ -1,3 +1,27 @@
+## December 23 — Zero-transfer root profiles, 0.1.59-dev
+
+The installed Release binary ran on Apple M2 Max on December 23,
+2026, using the [standing protocol](../benchmarks/generax/README.md).
+The 112 JC inputs cover 20 equally weighted families with one worker,
+a 60 s wall ceiling, 500,000 evaluations for aioi and native stopping
+for GeneRax. The 224 GeneRax records from October 13, 2026
+(17:18:28–17:19:23 JST) matched exact keys and verified inventories.
+All 336 fresh aioi records matched the December 20 delivery in
+likelihood, tree, fitted state and ordered trace. The verifier checked
+1,120 RF distances. Missing, failed, partial and timed-out counts were
+all zero out of 560. The suite overlapped local builds, tests and
+component measurements. Timing is descriptive. The eight-worker
+[large-tree path](validation/zero-transfer-roots-20261223.md) requires
+separate tests.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112/112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.59-dev | 112/112 | 0 | 0.1336 | 0.4299 | 7.35 |
+| aioi DTL | 0.1.59-dev | 112/112 | 0 | 0.1046 | 0.3598 | 7.59 |
+| aioi DTLX | 0.1.59-dev | 112/112 | 0 | 0.0866 | 1.0302 | 9.37 |
+
 ## aioi 0.1.59-dev delivery
 
 The installed Release build ran on an Apple M2 Max on December 20,

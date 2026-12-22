@@ -1505,6 +1505,12 @@ bool UndatedDtl::supports_positive_nni_workers() const {
            p.optimized_solve==OptimizedSolve::tree_elimination &&
            !MemoryBudget::current();
 }
+bool UndatedDtl::supports_zero_transfer_root_workers() const {
+    const auto& p=*impl_;
+    return p.triangular && p.reuse_inside && p.n>=511 && p.n<=2047 &&
+           p.reference_solve==ReferenceSolve::scalar &&
+           p.optimized_solve==OptimizedSolve::tree_elimination && !MemoryBudget::current();
+}
 std::unique_ptr<UndatedDtl> UndatedDtl::positive_nni_worker() const {
     auto worker=with_parameters(impl_->parameters);
 #if AIOI_ARM_OUTSIDE_SOURCE
@@ -2951,7 +2957,7 @@ std::optional<ReconciliationScore> detail::LosslessSprScore::score(const Candida
     if(!p.lossless_spr || MemoryBudget::current() || !(eta_>=0. && eta_<=1.)) return {};
     if(view.spr_edits_.empty()) {
         const auto epoch=view.owner_.lock();
-        if(!epoch || !epoch->nni_endpoints) return {};
+        if(!epoch || (!epoch->nni_endpoints && !epoch->roots)) return {};
     }
     TimingScope timing(TimingPhase::reconciliation_evaluate);
     const Row zero{p.n,negative_infinity};
@@ -3028,6 +3034,13 @@ std::optional<ReconciliationScore> detail::LosslessSprScore::score(const Candida
         std::log(p.q[root.id])+root.scale+correction_;
     const double asc=p.ascertainment ? -std::log(p.z) : 0.;
     return ReconciliationScore{raw,asc,raw+asc,0};
+}
+
+std::optional<bool> detail::LosslessSprScore::has_support(const CandidateTreeView& view) {
+    if(!score(view)) return std::nullopt;
+    const auto id=rows_[view.tree().root].id;
+    const auto& p=*model_.impl_;
+    return id!=p.n && p.q[id]>0.;
 }
 
 bool UndatedDtl::can_screen_lossless_spr(const Tree& tree,double eta) const noexcept {

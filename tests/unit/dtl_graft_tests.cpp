@@ -218,6 +218,36 @@ void check_workspace_widths(const aioi::Tree& genes) {
                 if(!impossible || (eta<1. && !possible))
                     throw std::runtime_error("Incomplete scalar SPR test");
             }
+            // The interior support test must include histories that exist
+            // only through a rotation, and survive skipped cursor revisions.
+            aioi::UndatedDtl loss(species,complete,clades,{.25,0.,.01});
+            aioi::UndatedDtl hidden(species,quality,clades,{.25,0.,0.});
+            aioi::UndatedDtl near(species,complete,clades,{.25,1e-12,0.});
+            if(!pure.supports_zero_transfer_root_workers() || !loss.supports_zero_transfer_root_workers() ||
+               near.supports_zero_transfer_root_workers() || pure.supports_positive_nni_workers())
+                throw std::runtime_error("Wrong zero-transfer root dispatch");
+            aioi::detail::LosslessSprScore support(pure,.5);
+            for(unsigned pass=0;pass<2;++pass) {
+                aioi::RootCandidates roots(genes);
+                unsigned n=0,kept=0,rejected=0;
+                while(roots.next()) {
+                    if(pass && ++n%3==0) continue;
+                    const auto v=roots.view();
+                    const auto possible=support.has_support(v);
+                    if(!possible) throw std::runtime_error("Missing root support");
+                    *possible ? ++kept : ++rejected;
+                    check_score(support.score(v),pure.evaluate(v.tree(),.5));
+                    for(double eta:{0.,.0001,.2,.5,.9,1.}) {
+                        const auto finite=std::isfinite(pure.evaluate(v.tree(),eta).log_likelihood);
+                        if((finite && !*possible) || (eta>0. && eta<1. && finite!=*possible))
+                            throw std::runtime_error("Invalid lossless root exclusion");
+                    }
+                    for(const auto* other:{&loss,&hidden,&near})
+                        if(aioi::detail::LosslessSprScore(*other,.5).has_support(v))
+                            throw std::runtime_error("Unsafe root support shortcut");
+                }
+                if(!pass && (!kept || !rejected)) throw std::runtime_error("Root support coverage incomplete");
+            }
             for(auto& entry:clades) entry.second="s0";
             aioi::UndatedDtl single(species,complete,clades,{.25,0.,0.});
             aioi::detail::LosslessSprScore always_rearrange(single,1.);
