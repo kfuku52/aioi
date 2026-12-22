@@ -1,3 +1,30 @@
+## December 23 — X1 species coverage and event reporting, 0.1.59-dev
+
+The installed AppleClang Release build ran the
+[standing protocol](../benchmarks/generax/README.md) on Apple M2 Max
+on December 23, 2026. The 112 DNA JC inputs from 20 equally weighted
+families used a single worker and a common 60 s wall ceiling. GeneRax
+used its native stop, and aioi also had a 500,000-evaluation cap.
+All 224 reused GeneRax records from October 13, 2026
+(17:18:28–17:19:23 JST) matched exact keys and verified inventories.
+The verifier confirmed all 560 records and 1,120 independent RF distances.
+There were zero missing, failed, partial or timed-out runs out of 560.
+Local tests and fixed-tree evaluations overlapped these timings.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112/112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.59-dev | 112/112 | 0 | 0.1336 | 0.3728 | 7.39 |
+| aioi DTL | 0.1.59-dev | 112/112 | 0 | 0.1046 | 0.3498 | 7.56 |
+| aioi DTLX | 0.1.59-dev | 112/112 | 0 | 0.0866 | 0.9907 | 9.22 |
+
+All 336 fresh aioi runs matched the earlier December 23 zero-transfer
+build in objective, tree, fitted parameters and ordered search trace.
+Each DTLX input represented 5–16 species. The single-species constraint
+was exercised separately in the
+[Triphyophyllum check](validation/x1-species-20261223.md).
+
 ## December 23 — Zero-transfer root profiles, 0.1.59-dev
 
 The installed Release binary ran on Apple M2 Max on December 23,

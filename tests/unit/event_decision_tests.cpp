@@ -117,6 +117,43 @@ int main()try{
  require(dc.size()==1 && dc[0].at("feature").array()[0].string()=="D" &&
          dc[0].at("votes").number()==37 && dc[0].at("support").number()==1,
          "Zero loss suppressed an obligatory duplication");
+ require(certain.events.at("sample_mean_counts").at("D").number()==1,"Wrong sampled duplication count");
+ require(half.at("mean_empty_boundaries").number()==boundary.at("support").number(),
+         "An empty side under incomplete detection must survive in the draw mean");
+ // Eta one forces exactly one rotation at the root of this comb. The
+ // boundaries (a,b), c, d distinguish repeated copies inside a clade
+ // from repeated species across clades. Test both resolutions together.
+ {
+  auto species=parse_newick("((A,B),C);",true), copies=parse_newick("(((a,b),c),d);",false);
+  QualityResult quality;
+  for(const auto& label:species.leaf_labels()) quality.species[label].detection=1;
+  for(auto [assignment,scope]:std::map<std::string,std::string>{
+          {"AAAA","within_species"},{"AABB","two_species"},
+          {"ABAC","overlapping_species"},{"AABC","disjoint_species"}}){
+   std::map<std::string,std::string> map;
+   for(unsigned i=0;i<4;++i) map[std::string(1,"abcd"[i])]=std::string(1,assignment[i]);
+   DtlParameters rates{.2,.1,.3};
+   auto rep=traceback_history(species,quality,map,rates,"uniform",true,copies,1.);
+   const auto doc=parse_json(history_document_json(species,copies,rep,rates,"uniform",true,1.,"DTLX"));
+   const auto& summary=doc.at("reconciliations").array()[0].at("summary").at("representative_counts");
+   require(summary.at("X").number()==1 && summary.at("X_by_scope").at(scope).number()==1,
+           "Representative X scope mismatch");
+   auto samples=observable_support(species,quality,map,rates,"uniform",true,copies,1.,128,7,
+                                    nullptr,false,SupportedEvents::dtx);
+   const auto& means=samples.events.at("sample_mean_counts");
+   require(means.at("X").number()==1 && means.at("X_by_scope").at(scope).number()==1,
+           "Posterior X scope mismatch");
+   require(means.at("T").number()==means.at("T1").number()+means.at("T2").number() &&
+           means.at("empty_boundaries").number()==samples.losses.at("mean_empty_boundaries").number() &&
+           means.at("empty_boundaries").number()>=means.at("T1").number(),"Wrong transfer projection");
+   bool seen=false;
+   for(const auto& call:samples.events.at("calls").array()) if(call.at("feature").array()[0].string()=="X"){
+    require(call.at("x1_scope").string()==scope,"X support scope mismatch");
+    seen=true;
+   }
+   require(seen,"Missing forced X call");
+  }
+ }
  const auto missing=observable_support(pair,detection,single,{0,0,.1},"uniform",true,
      tip,0,17,32,nullptr,false,SupportedEvents::dtx);
  require(missing.events.at("calls").array().empty() && missing.events.at("draws_completed").number()==0 &&

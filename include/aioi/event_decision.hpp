@@ -12,6 +12,7 @@ struct EventDecisionOptions {
     double x_beta=1;
     double stability_margin=-1;
     std::uint64_t seed=0;
+    bool hold_eta=false; // Preserve a constrained eta during marginal rate refits.
 };
 // Conditional MC supports integrate H, reconciliation and G root, keeping one
 // shared fitted parameter vector. Marginal mode first refits that vector against

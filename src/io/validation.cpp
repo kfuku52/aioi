@@ -60,8 +60,8 @@ ValidationReport validate_inputs(const ValidationOptions& options, bool record_i
     choice(options.discordance_model,{std::string("X1")},"discordance model");
     choice(options.origin,{std::string("uniform"),std::string("crown")},"origin");
     choice(options.ascertainment,{std::string("at-least-one"),std::string("none")},"ascertainment");
-    if (options.x_rate != "auto") {
-        if (!options.x_rate.starts_with("fixed:")) unsupported("x-rate must be auto or fixed:<fraction>");
+    if (options.x_rate != "auto" && options.x_rate != "auto-copy") {
+        if (!options.x_rate.starts_with("fixed:")) unsupported("x-rate must be auto, auto-copy or fixed:<fraction>");
         const double eta = parse_number(std::string_view(options.x_rate).substr(6),"fixed x-rate");
         if (eta < 0 || eta > 1) invalid("X1 rate must be in [0,1]");
     }

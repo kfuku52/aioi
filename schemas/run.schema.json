@@ -274,6 +274,19 @@
       "properties": {"observable_loss_support": {"$ref": "#/$defs/observableLossSupport"},
                      "observable_event_support": {"$ref": "#/$defs/observableEventSupport"}}
     },
+    "x1_diagnostics": {
+      "type": "object",
+      "required": ["represented_species", "requested_rate", "eta_policy", "eta_estimated", "eta_at_upper_bound", "species_triplet_possible"],
+      "properties": {
+        "represented_species": {"type": "integer", "minimum": 1},
+        "requested_rate": {"type": "string", "minLength": 1},
+        "eta_policy": {"enum": ["fixed", "copy_tree_ml", "single_species_zero"]},
+        "eta_estimated": {"type": "boolean"},
+        "eta_at_upper_bound": {"type": "boolean"},
+        "species_triplet_possible": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
     "event_inference": {
       "type": [
         "object",
@@ -366,6 +379,7 @@
               "selected"
             ],
             "properties": {
+              "x1_scope": {"$ref": "#/$defs/x1Scope"},
               "feature": {
                 "type": "array",
                 "minItems": 3
@@ -466,6 +480,26 @@
   ],
   "dependentRequired": {"reconciliation_state": ["reconciliation_state_sha256"], "reconciliation_state_sha256": ["reconciliation_state"]},
   "$defs": {
+    "x1Scope": {"enum": ["within_species", "two_species", "overlapping_species", "disjoint_species"]},
+    "meanEventCounts": {
+      "type": "object",
+      "required": ["D", "T", "T1", "T2", "empty_boundaries", "X", "X_by_scope"],
+      "properties": {
+        "D": {"type": "number", "minimum": 0},
+        "T": {"type": "number", "minimum": 0},
+        "T1": {"type": "number", "minimum": 0},
+        "T2": {"type": "number", "minimum": 0},
+        "empty_boundaries": {"type": "number", "minimum": 0},
+        "X": {"type": "number", "minimum": 0},
+        "X_by_scope": {
+          "type": "object",
+          "required": ["within_species", "two_species", "overlapping_species", "disjoint_species"],
+          "propertyNames": {"$ref": "#/$defs/x1Scope"},
+          "additionalProperties": {"type": "number", "minimum": 0}
+        }
+      },
+      "additionalProperties": false
+    },
     "observableLossSupport": {
       "oneOf": [
         {"type": "object", "properties": {"status": {"const": "disabled"}}, "required": ["status"], "additionalProperties": false},
@@ -476,6 +510,7 @@
             "status": {"const": "ok"},
             "conditioning": {"enum": ["returned_rooted_tree_and_fitted_parameters", "unrooted_tree_and_fitted_parameters_equal_root_prior", "unrooted_tree_and_fitted_parameters_mad_root_prior"]},
             "root_evidence": {"type": "string", "pattern": "^(sequence|joint)_stationary_(circulation|unrest|nq[.]pfam|synonymous-cycle)_midpoint_feasible_roots$"},
+            "mean_empty_boundaries": {"type": "number", "minimum": 0},
             "complete_detection": {"type": "boolean"},
             "seed": {"type": "integer", "minimum": 0, "maximum": 4294967295},
             "threshold": {"const": 0.35},
@@ -512,6 +547,7 @@
             "status": {"const": "ok"},
             "conditioning": {"$ref": "#/$defs/observableLossSupport/oneOf/2/properties/conditioning"},
             "root_evidence": {"$ref": "#/$defs/observableLossSupport/oneOf/2/properties/root_evidence"},
+            "sample_mean_counts": {"$ref": "#/$defs/meanEventCounts"},
             "kinds": {"enum": ["DX", "DT2X"]},
             "seed": {"$ref": "#/$defs/observableLossSupport/oneOf/2/properties/seed"},
             "threshold": {"const": 0.35},
@@ -522,6 +558,7 @@
               "properties": {
                 "votes": {"type": "integer", "minimum": 1, "maximum": 65536},
                 "support": {"type": "number", "minimum": 0.35, "maximum": 1},
+                "x1_scope": {"$ref": "#/$defs/x1Scope"},
                 "feature": {"oneOf": [
                   {"type": "array", "minItems": 3, "maxItems": 3, "prefixItems": [
                     {"const": "D"}, {"type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/$defs/lossClade"}},

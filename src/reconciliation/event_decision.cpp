@@ -1,3 +1,4 @@
+#include "event_counts.hpp"
 #include "aioi/event_decision.hpp"
 #include "aioi/detail/event_expression_limit.hpp"
 #include "aioi/search.hpp"
@@ -64,6 +65,10 @@ struct Sampler {
  std::mt19937_64& rng;std::size_t steps=0;
  DrawSplits* split_events=nullptr;
  DrawLosses* loss_events=nullptr;
+ detail::EventCounts* counts=nullptr;
+ // One observed internal edge identifies the same boundary partition
+ // for either inverse rotation. Reset the cache with each sampled root.
+ std::map<NodeId,detail::XScope> scopes;
  SupportedEvents alongside_losses=SupportedEvents::off;
  struct Choice {unsigned kind;NodeId a,b;bool flip;};
  std::vector<Choice> choices;
@@ -118,6 +123,11 @@ struct Sampler {
    const auto& selected=current.resolutions[pick];
    if(pick!=0 && collect!=SupportedEvents::off) {
     const auto& block=selected.block;
+    if(counts) {
+     auto [it,inserted]=scopes.try_emplace(block.target_consumed);
+     if(inserted) it->second=detail::x_scope(g,p.mapping,block);
+     counts->add(it->second);
+    }
     events.insert(feature("X",{labels(current.genes),labels(expr[expr[selected.expression].a].genes),
                               labels(expr[fs.at(block.target_consumed)].genes),labels(expr[fs.at(block.boundary[2])].genes)}));
    }
@@ -154,6 +164,7 @@ struct Sampler {
    if(materialized || loss_events){
     const bool transfer=p.s.nodes[c.a].parent!=state;
     const auto empty=transfer?state:(sc[0]==c.a?sc[1]:sc[0]);
+    if(counts) counts->add(transfer ? HistoryKind::hidden_transfer : HistoryKind::hidden_speciation);
     if(loss_events) ++(*loss_events)[{current.genes,empty}];
     if(materialized){
     materialized->events.push_back({transfer?HistoryKind::hidden_transfer:HistoryKind::hidden_speciation,gene,state,{gene,absent_node},{c.a,absent_node},empty});
@@ -163,6 +174,8 @@ struct Sampler {
   }
   if(c.kind==1){if(materialized){materialized->latent_tree.nodes[gene].label=g.nodes[current.node].label;materialized->events.push_back({HistoryKind::leaf,gene,state});materialized->log_unconditional+=lp(p.ps[state])+lp(p.rho[state]);}return gene;}
   const auto a=current.a,b=current.b;
+  if(counts && c.kind==2) counts->add(HistoryKind::duplication);
+  if(counts && c.kind==3) counts->add(HistoryKind::transfer);
   if(split_events){
    auto daughters=std::minmax(expr[a].genes,expr[b].genes);
    const auto event=c.kind==2?SplitEvent::duplication:c.kind==3?SplitEvent::transfer:SplitEvent::speciation;
@@ -202,10 +215,26 @@ std::set<std::string> features(const Tree& s,const Tree& g,const History& h){
 }
 std::string kind(const std::string& f){return parse_json(f).array().front().string();}
 
+// The X feature stores U, the latent pair, the observed pair, and the
+// observed sister. Partition genes before mapping so repeated species
+// across boundaries remain visible, including for mixed-root calls.
+void annotate_x(Json::Object& call, const std::map<std::string,std::string>& mapping) {
+    const auto& f=call.at("feature").array();
+    if(f.front().string()!="X") return;
+    std::set<std::string_view> latent;
+    for(const auto& gene:f[2].array()) latent.insert(gene.string());
+    detail::BoundarySpecies boundaries;
+    for(const auto& gene:f[3].array())
+        boundaries.add(mapping.at(gene.string()),latent.contains(gene.string()) ? 0 : 1);
+    for(const auto& gene:f[4].array()) boundaries.add(mapping.at(gene.string()),2);
+    call["x1_scope"]=std::string(detail::x_scope_names[static_cast<unsigned>(boundaries.scope())]);
+}
+
 struct SupportVotes {
     std::map<LossBoundary,std::vector<unsigned>> losses;
     std::map<std::string,unsigned> events;
     SupportedEvents kinds;
+    detail::EventCounts counts;
 };
 
 void sample_calls(const Tree& gene, const UndatedDtl& backend, const Primitive& primitive,
@@ -219,6 +248,7 @@ void sample_calls(const Tree& gene, const UndatedDtl& backend, const Primitive& 
     std::set<std::string> observed;
     sampler.alongside_losses = votes.kinds;
     sampler.loss_events = &occurrences;
+    sampler.counts = &votes.counts;
     for (std::size_t i=0; i<draws; ++i) {
         occurrences.clear();
         sampler.steps = 0;
@@ -309,19 +339,21 @@ SupportedCalls observable_support(const Tree& species, const QualityResult& qual
     const bool sample_events=kinds!=SupportedEvents::off &&
         (rates.duplication>0 || eta>0 || (kinds==SupportedEvents::dtx && rates.transfer>0));
     Json::Array calls, event_calls;
+    SupportVotes votes{{},{},sample_events ? kinds : SupportedEvents::off,{}};
     if (!exact_empty || sample_events) {
         if (species.nodes.size() > 2048)
             throw Error(ExitCode::resource,"Loss support exceeds the 2048 species-node limit");
         UndatedDtl backend(species, quality, mapping, rates, origin, ascertainment);
         Primitive primitive(species, quality, mapping, rates, origin, backend);
         std::mt19937_64 rng(seed);
-        SupportVotes votes{{},{},sample_events ? kinds : SupportedEvents::off};
         if (weights) sample_roots(gene,backend,primitive,eta,draws,seed,rng,*weights,votes);
         else sample_calls(gene,backend,primitive,eta,rng,draws,votes);
         for (const auto& [feature,count] : votes.events) {
             const double support=static_cast<double>(count)/static_cast<double>(draws);
-            if (support>=threshold) event_calls.emplace_back(Json::Object{
-                {"feature",parse_json(feature)},{"votes",double(count)},{"support",support}});
+            if (support<threshold) continue;
+            Json::Object call{{"feature",parse_json(feature)},{"votes",double(count)},{"support",support}};
+            annotate_x(call,mapping);
+            event_calls.emplace_back(std::move(call));
         }
         for (const auto& [boundary,levels] : votes.losses) {
             for (std::size_t j=0; j<levels.size(); ++j) {
@@ -338,13 +370,18 @@ SupportedCalls observable_support(const Tree& species, const QualityResult& qual
                      "unrooted_tree_and_fitted_parameters_equal_root_prior";
     Json loss=Json::Object{{"status",std::string("ok")},{"conditioning",conditioning},
         {"complete_detection",complete},{"threshold",threshold},{"seed",double(seed)},{"draws_requested",double(draws)},
-        {"draws_completed",exact_empty?0.:double(draws)},{"calls",std::move(calls)}};
+        {"draws_completed",exact_empty?0.:double(draws)},{"calls",std::move(calls)},
+        {"mean_empty_boundaries",double(votes.counts.empty)/double(draws)}};
     Json events=Json::Object{{"status",std::string("disabled")}};
     if (kinds!=SupportedEvents::off)
         events=Json::Object{{"status",std::string("ok")},{"conditioning",conditioning},
             {"kinds",std::string(kinds==SupportedEvents::dx ? "DX" : "DT2X")},{"threshold",threshold},
             {"seed",double(seed)},{"draws_requested",double(draws)},{"draws_completed",sample_events?double(draws):0.},
             {"calls",std::move(event_calls)}};
+    // No sampled mean when the selected features are analytically empty
+    // and the existing sampler did not draw histories.
+    if(sample_events)
+        std::get<Json::Object>(events.value)["sample_mean_counts"]=votes.counts.report(double(draws));
     return {std::move(loss),std::move(events)};
 }
 
@@ -374,9 +411,11 @@ std::string event_decision_json(const Tree& s,const QualityResult& quality,const
  auto score=[&](const UndatedDtl& k,double x){RootInsideReuse reuse(&k,g);std::vector<double> ll;double peak=neg;for(const auto& r:roots){auto v=k.evaluate(r,x).log_likelihood;ll.push_back(v);peak=std::max(peak,v);++evaluations;}double total=0;for(auto v:ll)total+=std::exp(v-peak);return std::isfinite(peak)?peak+std::log(total)-penalty*x:neg;};
  const auto initial_parameters=parameters;const auto initial_eta=eta;const double initial_score=score(*backend,eta);double objective=initial_score;
  if(options.mode=="marginal")for(std::size_t round=0;round<options.refit_rounds;++round){
-  auto eta_trial=[&](double x,double& value){value=score(*backend,x);return true;};double best_eta=eta,best=objective;
-  for(double x:{0.,.2,.5,1.}){double v;eta_trial(x,v);if(v>best){best=v;best_eta=x;}}
-  auto fitted=maximize_bounded(0,1,best_eta,best,eta_trial,2e-4,16);eta=fitted.x;objective=fitted.value;
+  if(!options.hold_eta){
+   auto eta_trial=[&](double x,double& value){value=score(*backend,x);return true;};double best_eta=eta,best=objective;
+   for(double x:{0.,.2,.5,1.}){double v;eta_trial(x,v);if(v>best){best=v;best_eta=x;}}
+   auto fitted=maximize_bounded(0,1,best_eta,best,eta_trial,2e-4,16);eta=fitted.x;objective=fitted.value;
+  }
   for(unsigned axis=0;axis<3;++axis){if(axis==1&&!reconciliation_has_transfer(model))continue;auto current=parameters;double raw=axis==0?current.duplication:axis==1?current.transfer:current.loss;
    auto trial=[&](double x,double& value){auto p=current;auto& rate=axis==0?p.duplication:axis==1?p.transfer:p.loss;rate=std::expm1(x);try{auto k=backend->with_parameters(p);value=score(*k,eta);}catch(const Error& e){if(e.code()!=ExitCode::input)throw;value=neg;}return true;};
    auto fit=maximize_bounded(0,std::log(21.),std::log1p(raw),objective,trial,2e-4,10);
@@ -458,6 +497,7 @@ std::string event_decision_json(const Tree& s,const QualityResult& quality,const
  if(std::abs(replay.log_weight-chosen.log_weight)>1e-8)throw Error(ExitCode::numerical,"Posterior decision history replay differs");
  Json::Array support,root_items;double entropy=0;auto selected_features=features(s,roots[selected],chosen);for(const auto& f:selected_features)hits.try_emplace(f,0);
  for(const auto& [f,n]:hits){const double v=static_cast<double>(n)/static_cast<double>(options.draws);Json::Object item{{"feature",parse_json(f)},{"count",double(n)},{"probability",v},{"mc_standard_error",std::sqrt(v*(1-v)/static_cast<double>(options.draws))},{"selected",selected_features.contains(f)}};
+  annotate_x(item,mapping);
   if(options.decoder=="sampled"){Json::Array histogram;for(auto [count,occurrences]:count_hits[f])histogram.emplace_back(Json::Array{double(count),double(occurrences)});item["counts_by_event_total"]=std::move(histogram);}support.emplace_back(std::move(item));}
  for(std::size_t i=0;i<roots.size();++i){if(weights[i]>0)entropy-=weights[i]*std::log(weights[i]);root_items.emplace_back(Json::Object{{"root",double(i)},{"weight",weights[i]},{"gene_tree_newick",canonical_newick(roots[i],false)}});}
  Json::Array transfer_split_supports;

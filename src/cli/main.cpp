@@ -25,7 +25,7 @@ Usage:
                 [--dated-max-step 0.005] [--species-metadata T.tsv] [--dtl-mode auto|undated|dated]
                 [--default-detection FRACTION] [--fragmented-weight FRACTION]
                 [--reconciliation none|DL|DLX|DTL|DTLX] [--discordance-model X1]
-                [--x-rate auto|fixed:FRACTION] [--origin uniform|crown]
+                [--x-rate auto|auto-copy|fixed:FRACTION] [--origin uniform|crown]
                 [--ascertainment at-least-one|none] [--stem-length LENGTH]
   aioi reconcile --run saved.run.json --prefix history [--force]
   aioi models
@@ -69,7 +69,9 @@ CPU double with independent BEAGLE verification, dated and undated DL/DLX/DTL/DT
 Default ml estimates DNA/ASRV and shared DTL parameters; AA empirical Q stays fixed.
 Fixed mode preserves supplied parameters.
 The experimental analytic rate optimizer uses the same ML objective; legacy is default.
-DLX/DTLX auto estimates eta; fixed:FRACTION holds it fixed even in ML mode.
+DLX/DTLX auto estimates eta unless all observed copies map to one species.
+There auto holds eta at zero. Use auto-copy for unrestricted copy-tree ML
+or fixed:FRACTION to specify eta. X1 blocks can rearrange same-species copies.
 Root eta profiling is enabled for auto-DTLX ML inference. Conditional root
 reports condition on the fitted tree and rates. For constant-rate DNA in undated
 constant DTLX, auto reports joint midpoint root weights and uses reconciliation

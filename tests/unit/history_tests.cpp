@@ -41,6 +41,27 @@ std::size_t cases=0,blocks=0,transfers=0;double max_error=0;
  }
  }
  }
+ // Deep DL families with near-critical duplications used to lose the
+ // unit-RHS certificate gap even though the diagonal is subcritical.
+ {
+  auto species=aioi::parse_newick("(((((((A,B),C),D),E),F),G),H);",true);
+  auto gene=aioi::parse_newick("((x,y),z);",false);
+  aioi::QualityResult quality;
+  for(const auto& name:species.leaf_labels()) quality.species[name].detection=1;
+  const std::map<std::string,std::string> map{{"x","A"},{"y","A"},{"z","A"}};
+  const aioi::DtlParameters rates{20,0,19.013};
+  auto history=aioi::traceback_history(species,quality,map,rates,"uniform",true,gene,1.);
+  auto replay=aioi::replay_history(species,quality,map,rates,"uniform",true,gene,1.,history);
+  require(std::abs(replay.log_weight-history.log_weight)<1e-9,"Deep DL replay mismatch");
+  for(double loss:{19.,18.}) {
+   try {
+    aioi::replay_history(species,quality,map,{20,0,loss},"uniform",true,gene,1.,history);
+    throw std::runtime_error("Replay accepted critical or supercritical DL");
+   } catch(const aioi::Error& e) {
+    require(std::string(e.what()).find("critical DL")!=std::string::npos,"Wrong DL rejection");
+   }
+  }
+ }
  // Independent boundary checks: nearly critical but finite DL, heterogeneous
  // detection, zero-detection branches, uneven trees, and X channel endpoints.
  std::mt19937_64 rng(2026101502);unsigned diverse=0;double boundary_error=0;

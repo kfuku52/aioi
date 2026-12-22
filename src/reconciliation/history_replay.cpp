@@ -39,13 +39,11 @@ DlReplayScore replay_history(const Tree& s,const QualityResult& quality,const st
  // convergence from a small last step. No native backend is constructed.
  const bool no_transfers=std::all_of(pt.begin(),pt.end(),[](auto value){return value==0;});
  if(no_transfers){
-  // The independent M certificate and extinction equations are triangular
-  // quadratics when no transfer recipient has positive weight. Solve them
-  // in postorder rather than imposing a Neumann iteration count near criticality.
-  long double bound=0;
-  for(auto i:so){long double rhs=1;for(auto child:s.nodes[i].children)rhs+=ps[i]*witness[child];check(1-2*pd[i]>0,"Replay critical DL process");witness[i]=rhs/(1-2*pd[i]);}
-  for(auto i:so){long double mh=2*pd[i]*witness[i];for(auto child:s.nodes[i].children)mh+=ps[i]*witness[child];bound=std::max(bound,mh/witness[i]);}
-  check(bound<1-1e-12L,"Independent replay DL finite-process witness failed");
+  // In species postorder the mean offspring matrix is triangular:
+  // only duplications stay on the diagonal. Check its spectral radius
+  // directly. Solving (I-M)h=1 can round Mh/h to one on deep trees.
+  for(auto i:so)
+   check(2*pd[i]<1-1e-12L,"Replay critical DL process");
   for(auto i:so){const auto& children=s.nodes[i].children;long double observed=children.empty()?rho[i]:(1-empty[children[0]])+empty[children[0]]*(1-empty[children[1]]);
    long double constant=pl[i]+ps[i]*(1-observed);long double gap=ps[i]+pl[i]-pd[i];long double discriminant=gap*gap+4*pd[i]*ps[i]*observed;
    empty[i]=2*constant/(1+std::sqrt(discriminant));check(empty[i]>=0&&empty[i]<=1+1e-15L,"Replay invalid DL extinction");empty[i]=std::min(1.0L,empty[i]);

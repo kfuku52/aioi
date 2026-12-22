@@ -31,6 +31,7 @@
 #include <iomanip>
 #include <iostream>
 #include <limits>
+#include <set>
 #include <sstream>
 #include <sys/resource.h>
 #include <sys/utsname.h>
@@ -319,6 +320,24 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
     if(options.rate_optimizer!="legacy"&&(!ml||!infer)) unsupported("analytic rate optimizer requires ML inference");
     if(infer&&options.root_search!="fixed"&&options.root_search!="all"&&options.root_search!="adaptive") unsupported("Root search must be fixed, all or adaptive");
     auto report=[&] {TimingScope timing(TimingPhase::input_validation);return validate_inputs(options.input,true);}();
+    const bool x1=reconciliation_has_x1(report.reconciliation);
+    const auto represented_species=[&] {
+        std::set<std::string_view> species;
+        if(x1) for(const auto& item:report.mapping) species.insert(item.second);
+        return species.size();
+    }();
+    // Resolve the parameter domain once, before any seed, profile or restart.
+    // A fixed request and a saved state always use the literal X1 kernel.
+    const bool single_species_constraint=x1 && ml && represented_species==1 &&
+        options.input.x_rate=="auto";
+    if(options.input.x_rate=="auto-copy") {
+        if(!x1 || !ml) unsupported("--x-rate auto-copy requires DLX or DTLX ML");
+        options.input.x_rate="auto";
+    } else if(single_species_constraint) {
+        options.input.x_rate="fixed:0";
+        options.event_decision.hold_eta=true;
+        report.warnings.emplace_back("One mapped species. Automatic X1 fixes eta at zero. Use --x-rate auto-copy to fit within-species copy rearrangements.");
+    }
     const double leaves=static_cast<double>(report.alignment.masks.size());
     if(infer&&options.automatic_rounds)
         options.search.max_rounds=static_cast<std::size_t>(std::clamp(2*leaves,100.0,100000000.0));
@@ -1296,6 +1315,18 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
         <<",\"round_mode\":"<<json_string(options.automatic_rounds?"automatic":"fixed")
         <<",\"evaluation_ceiling\":"<<options.search.max_evaluations<<",\"round_ceiling_per_start\":"<<options.search.max_rounds
         <<",\"leaf_based_allowance\":"<<options.search.automatic_round_allowance<<",\"stages\":["<<budget_stages.str()<<"]}";
+    if(x1) {
+        const auto policy=single_species_constraint ? "single_species_zero" :
+            options.input.x_rate=="auto" ? "copy_tree_ml" : "fixed";
+        out<<",\"x1_diagnostics\":"<<Json(Json::Object{
+            {"represented_species",double(represented_species)},{"requested_rate",requested.input.x_rate},
+            {"eta_policy",std::string(policy)},{"eta_estimated",ml && options.input.x_rate=="auto"},
+            {"eta_at_upper_bound",eta==1.},{"species_triplet_possible",represented_species>=3}}).dump();
+        if(eta>0 && represented_species<3)
+            report.warnings.emplace_back("Fewer than three mapped species. X1 blocks cannot resolve a species triplet.");
+        if(eta==1. && options.input.x_rate=="auto")
+            report.warnings.emplace_back("X1 eta reached its upper bound. Inspect within-species and overlapping copy blocks before interpreting discordance.");
+    }
     if(events_enabled) out<<",\"event_inference\":"<<event_decision;
     out<<",\"terminal_nni\":{\"requested\":"<<json_string(options.terminal_nni)<<",\"status\":"<<json_string(terminal_status)
        <<",\"applied\":"<<(terminal_selected?"true":"false")<<",\"evaluations\":"<<terminal.evaluations

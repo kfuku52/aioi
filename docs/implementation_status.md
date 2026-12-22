@@ -1,3 +1,21 @@
+## December 23 — Species representation in X1 event counts
+
+RQ-04, RQ-06, RQ-11 and RQ-17, with T-P03, T-P04 and T-P11 coverage.
+In DLX and DTLX, automatic ML holds eta at zero for a family mapping to
+one species. `--x-rate auto-copy` retains unrestricted copy-tree fitting.
+The representative, event calls and sampled means distinguish four X1
+contexts, and counts separate T1, T2 and empty observation boundaries.
+The independent zero-transfer replay checks the triangular spectral
+radius directly. The normalized X1 kernel and saved states are unchanged.
+
+AppleClang Release passed 83/83 native CTests and 113/113 tests with
+reference and benchmark targets enabled. The installed executable
+restored all 20 archived [Triphyophyllum fits](validation/x1-species-20261223.md).
+The new constraint lowered the single-species fixed-tree joint log likelihood
+by 17.17 for DNA and 79.60 for protein. No biological truth or whole-search
+gain was inferred. The [standing comparison](five_method_comparison.md)
+verified 560/560 runs and matched all 336 multi-species aioi fits and traces.
+
 ## December 23 — Zero-transfer DTLX root profiles
 
 For M4 large-tree FreeRate searches, an eligible eight-worker run

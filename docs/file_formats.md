@@ -515,8 +515,13 @@ charged to the fit.
 ### Model and starting-tree optimization
 
 `--parameter-mode ml` is now the default. Native ML estimates shared dated rates or undated propensities
-D/L/T (DL fixes T=0), X1 eta with `--x-rate auto`, HKY/GTR frequencies and relative
-exchangeabilities, Gamma shape and invariant fraction. `--x-rate fixed:VALUE`
+D/L/T (DL fixes T=0), HKY/GTR frequencies and relative exchangeabilities,
+Gamma shape and invariant fraction. For DLX and DTLX, `--x-rate auto`
+estimates eta with two or more mapped species and fixes eta at zero
+with one. `--x-rate auto-copy` estimates eta regardless of species count.
+The run's `x1_diagnostics` records the requested setting, effective policy,
+species count and boundary flags. See [event outputs](validation/x1-species-20261223.md).
+`--x-rate fixed:VALUE`
 holds eta fixed even in ML mode. DTL JSON and DNA flags are initial values in ML;
 they are preserved in fixed mode. Fixed reconciliation requires DTL JSON and fixed
 DTLX requires explicit eta. ML without a DTL file starts at d=.1,l=.2,t=.1 (DL t=0).

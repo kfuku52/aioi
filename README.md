@@ -116,7 +116,13 @@ an unscored receipt. Existing outputs require `--force`.
 [Inference budgets and stop diagnostics](docs/file_formats.md#inference-budgets) ·
 [Quick and large-family R4 benchmarks](benchmarks/cpu_budget_r4/README.md).
 
-Auto-DTLX profiles eta in current-tree root candidates and retains an eta=0
+DLX and DTLX use the species represented in the mapping. With a single
+represented species, `--x-rate auto` holds eta at zero. Use `--x-rate auto-copy`
+to estimate rearrangements among same-species copies, or `--x-rate fixed:VALUE`
+to supply eta. With multiple represented species both automatic modes fit
+the original copy-tree model.
+
+When estimating eta, DTLX profiles current-tree root candidates and retains an eta=0
 incumbent obtained with a sequence start inside the shared cap.
 For the optional positive-eta restart, DTLX ML uses the input tree by default.
 `--positive-start-tree fitted` starts from the best tree and branch lengths
@@ -180,8 +186,12 @@ Use `--support-roots fixed` for calls on the supplied or returned root, or
 `--support-draws 0` to disable both reports. The older `--loss-support-roots`,
 `--loss-support-draws` and `--loss-support-seed` spellings are aliases for
 the shared controls. With incomplete detection a loss boundary may contain
-undetected genes. A coherent joint history is available separately with
-`--traceback-mode viterbi_derivation`.
+undetected genes. Use
+`outputs.observable_event_support.sample_mean_counts` for averages over
+the sampled histories. For one representative history use
+`--traceback-mode viterbi_derivation`. Both separate X1 blocks within one species,
+across two species, and among three or more species with overlapping or
+disjoint boundary sets. See [event definitions and validation](docs/validation/x1-species-20261223.md).
 [Event support and independent verification](docs/native_event_support_20261120.md) ·
 [Loss boundary accuracy and scope](docs/loss_roots_20261120.md)
 

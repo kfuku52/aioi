@@ -4,7 +4,8 @@ The file-only visualization scope and the A0 representative derivation
 measurement/proof are recorded in [representative derivations](representative_derivation.md).
 A0 did not implement native traceback. [A1](dl_representative_derivation.md) now provides
 opt-in undated DL representative derivations, independently re-scored; summed
-inference is unchanged. DTL/DTLX traceback remains pending.
+inference is unchanged. Constant-undated DLX, DTL and DTLX now support
+representative traceback and saved-state restoration as well.
 
 The canonical definition is AIOI_SPEC.md §§3–7 and Appendix A. The native
 CLI computes DNA sequence and dated/undated DL/DTL/DTLX likelihoods.
@@ -23,6 +24,18 @@ nonoverlapping NNI channel. X1 is cause-unspecified discordance, not proof of IL
 Raw bilinear DTL join B and channel-applied inside F must remain separate.
 Inverse coefficients use latent eligible internal-child counts. A consumed block
 must not receive X again at its inner B.
+
+The X1 kernel works on copy labels. Even if every copy maps to one
+species, rotations can change the probability of a labelled gene tree.
+In DLX and DTLX ML, `--x-rate auto` constrains eta to zero for that case
+because the family supplies no between-species comparison. This also
+applies during the optional marginal event refit. It can lower the
+attainable likelihood. Use `--x-rate auto-copy` to fit unrestricted eta
+for any family. Both policies use the same normalized kernel, including
+all within-species rotations when eta is positive. Fixed-eta evaluation
+and saved-run restoration preserve the supplied model. Condition model
+comparisons on the chosen policy and count a constrained eta as fixed.
+See [event counts and their scope](validation/x1-species-20261223.md).
 
 The optional local-MSC guide is separate from that likelihood. It marginalizes
 an explicit exponential prior on effective quartet coalescent length, then
