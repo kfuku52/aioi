@@ -1,0 +1,60 @@
+{
+  "study": "Undated shared states on a fixed rooted tree, synthetic development panel only",
+  "source_label": "da99e8cb",
+  "binary_sha256": "ff7735624c6c412325cb7a3826aecce7c9cdf1dd7f45942a2cba5e7ef16c5656",
+  "survivor_suite_sha256": "38410f521bd36934d9110fdffaa6ec0cfdf1965ca356843508458cada2b4123c",
+  "seed": 2026122359,
+  "replicates": 64,
+  "columns": 384,
+  "tract": [81,240],
+  "species": "((A,B),C);",
+  "tips": "abcd",
+  "cases": {
+    "single": {
+      "source": "single", "stream": 0, "terminal": ["a","b"],
+      "history": "C splits off d. D in AB gives a (loss in B) and bc. Copy a to bc in AB."
+    },
+    "complementary": {
+      "source": "complementary", "stream": 1, "terminal": ["a","c"],
+      "history": "D in ABC. Lose C on ab and B on cd. Copy ab to surviving c in AB."
+    },
+    "recent": {
+      "source": "recent", "stream": 2, "terminal": ["a","b"],
+      "history": "C splits off d. Two D in AB first separate c then a and b. Lose A on c and B on a and b. Copy a to b before AB splits.",
+      "alias": "Reuse exactly the same graft as a within-A negative after a recent duplication of ab, with c and d from normal speciations. Do not pool these labels."
+    },
+    "nested": {
+      "stream": 3, "mapping": "AAAB", "terminal": ["a","c"],
+      "background": "((a:.24,b:.03):.08,(c:.02,d:.03):.24);",
+      "direction": ["a","cd"],
+      "graft": "((a:.12,(c:.02,d:.03):.13):.12,b:.03);",
+      "history": "D in AB separates ab and cd. D again in AB, lose B on a and b. Copy a to cd in AB. Alternative ab duplication after B loss."
+    },
+    "split": {
+      "stream": 4, "mapping": "AABB", "terminal": ["a","b"],
+      "background": "((a:.03,b:.03):.32,(c:.04,d:.04):.32);",
+      "direction": ["ab","cd"],
+      "graft": "((a:.03,b:.03):.16,(c:.04,d:.04):.17);",
+      "history": "D in AB and copy ab to cd, reciprocal losses followed by D in A and B. Alternative ordinary speciation and two recent duplications."
+    },
+    "retained": {
+      "stream": 5, "mapping": "ABAB", "terminal": ["a","c"],
+      "background": "((a:.03,b:.03):.32,(c:.04,d:.04):.32);",
+      "direction": ["ab","cd"],
+      "graft": "((a:.03,b:.03):.16,(c:.04,d:.04):.17);",
+      "history": "D in AB and copy ab to cd, both paralogs retained in A and B. LCA positive control."
+    }
+  },
+  "simulation": "Use conversion_survivors.py cases for source fields. For each stream and zero-based replicate use numpy default_rng([seed,stream,rep]) and simulate background then explicit graft with JC. Replace interval on background. Separately copy terminal recipient from observed donor with JC residual noise on same interval using next uniforms. Null is unmodified. Share data across methods and priors. c=1 ancestral only, c=0 null, tip terminal or recent alias.",
+  "priors_DL": {"base":[0.1,0.2], "low":[0.1,0.02], "high":[0.45,0.8]},
+  "fit": "No fitting or label inputs. Undated DTLX, eta=T=0, detection 1, uniform origin over nodes, at-least-one, fixed JC, root and edges. Serial evaluate both profiles for each ancestry option and prior. One thread. Python exact DL sum with geometric closure of hidden D, extinction and one-survivor paths.",
+  "weighted": "Condition on mapped tree. Per collapsed history collect distinct directed incomparable edge pairs sharing at least one internal species state, excluding root edge. Report both probability of inclusion and expected uniform share among that history's pairs. Empty sets contribute no-tract ratio 1 with all their mass. Mix full interval ratios, never columns independently.",
+  "mean_length": 100,
+  "distance": 0.01,
+  "ratio_cutoff": 10,
+  "iou_cutoff": 0.5,
+  "calls": "Primary family call if ancestral marginal LR strictly above cutoff. Secondary also require beating native terminal LR. No pairs means LR 1. Report all controls separately. No threshold selection. Highest marginal pair contribution then highest conditional interval mass. Count directed ties within 1e-9 log units as unresolved.",
+  "metrics": "Calls per condition, direction, IoU, joint recovery, tied winners, competing calls, paired gains and losses over expanded. Within-case AUC ancestral vs each control, all cross pairs, half ties, and matched win rate. Include ineligible. Descriptive only. Vary DL together for all methods.",
+  "checks": "Before conclusions compare DL log evidence with native and pair and empty weights with independent enumeration, JC emissions and interval sums with explicit alternatives, native profile agreement where comparable. Absolute log tolerance 1e-8 and probability tolerance 1e-10. Abort on incomplete runs. No speed claim.",
+  "timeout_seconds": 60
+}
