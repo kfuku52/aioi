@@ -1,0 +1,84 @@
+--- a/include/aioi/detail/spr_likelihood.hpp
++++ b/include/aioi/detail/spr_likelihood.hpp
+@@ -16,6 +16,11 @@
+ // Count the threads actually scoring placements, including the main thread.
+ class SprScoringActivity {
+ public:
++    // Experimental unfiltered SPR probe. The owner can raise this ceiling
++    // between site blocks as companion scorers finish. Only the sequence
++    // coordinator writes these counters, read after the scan joins.
++    std::atomic_uint sequence_limit{std::numeric_limits<unsigned>::max()};
++    std::size_t shared_blocks=0,full_blocks=0,batch_cuts=0;
+     class Scope {
+     public:
+         explicit Scope(SprScoringActivity* activity) noexcept : activity_(activity) {
+--- a/src/sequence/spr_likelihood.cpp
++++ b/src/sequence/spr_likelihood.cpp
+@@ -63,8 +63,10 @@
+         ready_.notify_all();
+     }
+
++    // Between completed dispatches the coordinator may grow a narrow
++    // team. New indices cannot match the previous dispatch's width.
+     void start(std::size_t width) {
+-        for(std::size_t worker=1;worker<width;++worker)
++        for(std::size_t worker=threads_.size()+1;worker<width;++worker)
+             threads_.emplace_back([this,worker] {work(worker);});
+     }
+
+@@ -1675,21 +1677,23 @@
+             }
+         }
+         if constexpr(States==20) if(pooled_half) prepare_half_matrices();
+-        const auto count=std::min<std::size_t>(requested_workers,cuts.size());
++        const auto team_size=std::min<std::size_t>(requested_workers,cuts.size());
+         const auto scratch_rows=radius?std::min(internal_nodes,1+targets_per_cut):internal_nodes;
+-        while(workers.size()<count)
++        while(workers.size()<team_size)
+             workers.emplace_back(tree.nodes.size(),scratch_rows,maximum_depth,block);
+         // A medium FreeRate scan can visit dozens of blocks per batch.
+         // Keep the existing cut lanes and divide preparation by site.
+-        const bool medium_team=count>1 && model.free_rate && (States==4 || patterns.taxa.size()>=250) &&
++        const bool medium_team=team_size>1 && model.free_rate && (States==4 || patterns.taxa.size()>=250) &&
+             patterns.taxa.size()<1000 && patterns.masks.size()>block &&
+             !MemoryBudget::current() && !CpuBudget::cpu_limited();
+         std::optional<SiteBlockWorkers> wide_team;
+-        const bool wide_local=large_local && count==8 && requested_workers==8;
+-        if(count>8 || wide_local || (parallel_broad && count>1) || medium_team) {
+-            wide_team.emplace();
+-            wide_team->start(count);
++        const bool share=activity && !radius && requested.empty();
++        const bool wide_local=large_local && team_size==8 && requested_workers==8;
++        if(team_size>8 || wide_local || (parallel_broad && team_size>1) || medium_team) {
++            wide_team.emplace();
++            if(!share) wide_team->start(team_size);
+         }
++        if(share) activity->batch_cuts+=cuts.size();
+         std::vector<std::size_t> order_blocks((patterns.masks.size()+block-1)/block);
+         std::iota(order_blocks.begin(),order_blocks.end(),0);
+         // Require both projections for every site block. A 128 MiB
+@@ -1701,6 +1705,15 @@
+             std::ranges::any_of(floors,[](double x){return std::isfinite(x);});
+         auto score_pass=[&]() {
+             for(auto bid:order_blocks) {
++                // Do not change the cuts in a batch, the projection cache
++                // policy, or the order in which a cut sees its sites.
++                auto count=team_size;
++                if(share) {
++                    count=std::min<std::size_t>(count,std::max(1u,activity->sequence_limit.load()));
++                    if(wide_team) wide_team->start(count);
++                    if(count<team_size) ++activity->shared_blocks;
++                    else ++activity->full_blocks;
++                }
+                 const auto begin=bid*block;
+                 if(CpuBudget::expired()) return false;
+                 const auto width=std::min(block,patterns.masks.size()-begin);
+@@ -1808,7 +1821,7 @@
+         };
+         if(!floors.empty()) {
+             const bool reorder=!MemoryBudget::current() &&
+-                ((parallel_broad && patterns.taxa.size()>=8192) || (medium_cuts && medium_team && !radius && count==8)) &&
++                ((parallel_broad && patterns.taxa.size()>=8192) || (medium_cuts && medium_team && !radius && team_size==8)) &&
+                 order_blocks.size()>=4 &&
+                 cuts.size()<=((384ull<<20)/sizeof(double))/tree.nodes.size()/order_blocks.size() &&
+                 std::ranges::any_of(floors,[](double v){return std::isfinite(v);});

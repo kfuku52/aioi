@@ -1,0 +1,391 @@
+diff --git a/include/aioi/search.hpp b/include/aioi/search.hpp
+--- a/include/aioi/search.hpp
++++ b/include/aioi/search.hpp
+@@ -11,7 +11,7 @@
+ #include <unordered_set>
+
+ namespace aioi {
+-namespace detail { struct FreeRateLine; }
++namespace detail { struct FreeRateLine; struct Revisit; }
+ class LocalMscGuide;
+ struct JointScore {
+     double sequence=0,reconciliation=0,ascertainment_correction=0,objective=0;
+@@ -52,6 +52,7 @@
+     // Retain single-move searches for callers that never requested
+     // batches with both model and branches fixed.
+     bool allow_fixed_nni_batching=false;
++    detail::Revisit* revisit=nullptr;
+ };
+ struct SearchResult {
+     Tree tree;JointScore score;std::size_t evaluations=0,accepted_moves=0,branch_updates=0,rounds=0;
+diff --git a/include/aioi/reconciliation.hpp b/include/aioi/reconciliation.hpp
+--- a/include/aioi/reconciliation.hpp
++++ b/include/aioi/reconciliation.hpp
+@@ -163,6 +163,7 @@
+     friend struct detail::RootEtaScreen;
+     friend class ParameterEstimator;
+     friend SearchResult search_joint(Tree,SearchModel&,SearchOptions);
++    std::shared_ptr<const void> revisit_context(DtlParameters&) const;
+     bool can_screen_lossless_spr(const Tree&,double) const noexcept;
+     std::vector<std::array<NodeId,3>> lossless_spr_ancestors(const Tree&) const;
+     bool zero_lossless_spr(const CandidateTreeView&,double) const;
+diff --git a/src/reconciliation/undated.cpp b/src/reconciliation/undated.cpp
+--- a/src/reconciliation/undated.cpp
++++ b/src/reconciliation/undated.cpp
+@@ -1403,6 +1403,16 @@
+ }
+ UndatedDtl::UndatedDtl(std::unique_ptr<Impl> impl):impl_(std::move(impl)) {}
+ UndatedDtl::~UndatedDtl()=default;
++std::shared_ptr<const void> UndatedDtl::revisit_context(DtlParameters& rates) const {
++    const auto& p=*impl_;
++    rates=p.parameters;
++    // Hold the immutable mapping, species tree, detection, origin and
++    // exposures alive across backend replacement. Restrict all other modes.
++    if(typeid(*this)!=typeid(UndatedDtl) || !p.optimized || !p.reuse_inside ||
++       !p.ascertainment || p.optimized_solve!=OptimizedSolve::tree_elimination ||
++       p.optimized_recipients!=OptimizedRecipients::positive_exceptions) return {};
++    return p.context;
++}
+ void UndatedDtl::begin_root_reuse(const Tree& tree) const {
+     auto& p=*impl_;
+     p.candidate_means.reset();
+diff --git a/src/search/nni.cpp b/src/search/nni.cpp
+--- a/src/search/nni.cpp
++++ b/src/search/nni.cpp
+@@ -21,6 +21,7 @@
+ #include "aioi/detail/dtl_graft.hpp"
+ #include "aioi/detail/empirical_aa.hpp"
+ #include "spr_dtl_scores.hpp"
++#include "spr_revisit.hpp"
+ #include <algorithm>
+ #include <array>
+ #include <atomic>
+@@ -774,6 +775,8 @@
+     return search_joint(std::move(tree),model,options);
+ }
+ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
++    using detail::Revisit;
++    auto* observer=options.revisit;
+     InsideCacheBudget inside_budget(options.inside_cache);
+     TimingScope timing(TimingPhase::search);
+     auto& seq=model.sequence;
+@@ -797,7 +800,10 @@
+     };
+     result.evaluations=1;result.evaluation_allowance=hard_ceiling;
+     ProgressSearch progress(result,model.reconciliation?(model.eta_penalty||model.eta_precision||options.mad_rooting?"penalized_joint_tree":"joint_tree_ml"):"sequence_ml");
+-    auto trace=[&](const std::string& action,std::size_t batch_size=0) {std::ostringstream out;out<<std::setprecision(17)<<"{\"schema_version\":\"0.1.0\",\"software_version\":" << json_string(software_version) << ",\"model_id\":\"search-cached-verified\",\"action\":"<<json_string(action)<<",\"evaluation\":"<<result.evaluations<<",\"objective\":";if(std::isfinite(result.score.objective)) out<<result.score.objective;else out<<"null";if(batch_size) out<<(action=="spr-batch"?",\"spr_count\":":",\"nni_count\":")<<batch_size;out<<"}";result.trace.push_back(out.str());progress_mark(action);};
++    auto trace=[&](const std::string& action,std::size_t batch_size=0) {std::ostringstream out;out<<std::setprecision(17)<<"{\"schema_version\":\"0.1.0\",\"software_version\":" << json_string(software_version) << ",\"model_id\":\"search-cached-verified\",\"action\":"<<json_string(action)<<",\"evaluation\":"<<result.evaluations<<",\"objective\":";if(std::isfinite(result.score.objective)) out<<result.score.objective;else out<<"null";if(batch_size) out<<(action=="spr-batch"?",\"spr_count\":":",\"nni_count\":")<<batch_size;out<<"}";result.trace.push_back(out.str());progress_mark(action);
++        if(observer && observer->moves.size()<result.accepted_moves)
++            observer->moves.push_back(action+"@"+canonical_newick(result.tree,false));
++    };
+     trace("initial");
+     auto stop_cpu=[&] {
+         if(!detail::CpuBudget::expired()) return false;
+@@ -1211,6 +1217,7 @@
+         }
+         result.rounds=round+1;progress_round_start();const Tree current=result.tree;const double original_score=result.score.objective;
+         Incumbent best{current,result.score,"none",model.eta};std::vector<Candidate> ranked;
++        detail::RevisitRows memo;
+         Tree scratch;
+         auto view=[&](const Candidate& candidate)->const Tree& {
+             if(const auto* tree=std::get_if<std::unique_ptr<Tree>>(&candidate.source)) return **tree;
+@@ -1225,6 +1232,7 @@
+             return *candidate.source.emplace<std::unique_ptr<Tree>>(std::make_unique<Tree>(view(candidate)));
+         };
+         auto retain=[&](const Candidate& candidate,const Tree* scored=nullptr) {
++            if(observer && std::abs(candidate.score.objective-best.score.objective)<=1e-8) ++observer->ties;
+             if(candidate.score.objective>best.score.objective+1e-8)
+                 best={scored?*scored:view(candidate),candidate.score,candidate.action,candidate.eta};
+         };
+@@ -1312,7 +1320,12 @@
+             seq.site_block_patterns()==seq.pattern_count() &&
+             std::all_of(current.nodes.begin(),current.nodes.end(),[](const auto& node){return node.leaf()||node.children.size()==2;});
+         const bool r4_spr_eligible=full_pattern_r4_spr && taxa>=500;
+-        const bool nni_scoring_eligible=r4_spr_eligible && !MemoryBudget::current();
++        // Admit the same full-pattern R4 scorers on scaled binary fixtures.
++        const bool scaled=observer && taxa<500 && seq.uses_free_rate() &&
++            (substitution.states==4 || substitution.states==20) && substitution.rates.size()==4 &&
++            seq.site_block_patterns()==seq.pattern_count() && !MemoryBudget::current() &&
++            std::ranges::all_of(current.nodes,[](const auto& n){return n.leaf()||n.children.size()==2;});
++        const bool nni_scoring_eligible=(r4_spr_eligible || scaled) && !MemoryBudget::current();
+         // An explicit memory plan can admit DTL-only batching independently
+         // of the larger sequence workspace.
+         const bool budgeted_dtl_spr=r4_spr_eligible && MemoryBudget::current() && taxa<1000;
+@@ -1332,7 +1345,8 @@
+         auto evaluate_placement=[&](const CandidateTreeView& candidate,JointScore& score,const double* sequence_score,const ReconciliationScore* reconciled=nullptr,
+                                    const SprMove* placement=nullptr,
+                                    std::optional<SequenceLikelihood::NniRecheckBlocks>* cold_stream=nullptr,
+-                                   std::unique_ptr<SequenceLikelihood>* cold_lg=nullptr) {
++                                   std::unique_ptr<SequenceLikelihood>* cold_lg=nullptr,
++                                   const ReconciliationScore* exact_hit=nullptr) {
+             if(sequence_score && !std::isfinite(*sequence_score)) {
+                 if(*sequence_score==-std::numeric_limits<double>::infinity() && placement &&
+                    zero_edges && zero_edges->impossible(*placement))
+@@ -1343,7 +1357,7 @@
+                 if(cold_stream) cold_stream->reset();
+                 if(cold_lg) cold_lg->reset();
+             }
+-            if(!evaluate(candidate.tree(),score,nullptr,&candidate,sequence_score,reconciled)) return false;
++            if(!evaluate(candidate.tree(),score,nullptr,&candidate,sequence_score,exact_hit?exact_hit:reconciled)) return false;
+             // Recheck contenders using the usual summation order. Scoring a
+             // proposal twice still consumes one joint comparison.
+             // Recheck possible individual winners, and near ties at the
+@@ -1384,6 +1398,7 @@
+             options.stream_spr && options.topology_moves=="spr" && !options.nni_prefit;
+         auto scan_nni=[&](ProgressWork* rescore=nullptr,std::size_t prefix=0) {
+             std::optional<ProgressPhase> progress_phase;
++            Revisit::Timer timer(rescore?nullptr:observer,&Revisit::nni,result);
+             if(!rescore) progress_phase.emplace("nni_scan");
+             if(!options.stream_nni) return scan(nni_neighbors(current),"nni");
+             NniCandidates candidates(current);
+@@ -1408,7 +1423,7 @@
+ #else
+                 constexpr unsigned parallel_threshold=9;
+ #endif
+-                const unsigned workers=taxa>=4096 && options.spr_scoring_workers>=parallel_threshold ?
++                const unsigned workers=(taxa>=4096 || scaled) && options.spr_scoring_workers>=parallel_threshold ?
+                     options.spr_scoring_workers : 1u;
+                 scores=detail::nni_sequence_likelihoods(current,seq.compressed_patterns(),substitution,workers);
+                 result.spr_scoring_workers_used=std::max(result.spr_scoring_workers_used,
+@@ -1634,7 +1649,8 @@
+         const bool prefetch_spr=std::getenv("AIOI_PREFETCH_SPR")!=nullptr;
+         auto evaluate_spr=[&](const CandidateTreeView& candidate,SprMove move,JointScore& score,
+                               std::optional<detail::SprSequenceLikelihood>& batch,detail::DtlGraftLikelihood* grafts=nullptr,
+-                              detail::SprDtlScores* parallel=nullptr, detail::SprNeighborhoodStream* large=nullptr) {
++                              detail::SprDtlScores* parallel=nullptr, detail::SprNeighborhoodStream* large=nullptr,
++                              const detail::RevisitRows::Row* hit=nullptr) {
+             std::optional<double> likelihood;
+             if(parallel && prefetch_spr)
+                 parallel->prefetch(options.max_evaluations-result.evaluations);
+@@ -1658,6 +1674,16 @@
+                 reconciliation=large->next(move,options.max_evaluations-result.evaluations);
+                 result.spr_scoring_workers_used=std::max(result.spr_scoring_workers_used,large->workers_used());
+                 if(stop_cpu())return false;
++            }
++            if(hit) {
++                const ReconciliationScore exact_hit{hit->likelihood-hit->correction,hit->correction,hit->likelihood,0};
++                if(observer->audit) {
++                    const auto exact=model.reconciliation->evaluate(candidate,model.eta);
++                    if(exact.log_likelihood!=hit->likelihood || exact.log_ascertainment_correction!=hit->correction)
++                        throw Error(ExitCode::numerical,"Revisit audit mismatch");
++                }
++                return evaluate_placement(candidate,score,likelihood?&*likelihood:nullptr,nullptr,&move,
++                                          nullptr,nullptr,&exact_hit);
+             }
+             return evaluate_placement(candidate,score,likelihood?&*likelihood:nullptr,reconciliation?&*reconciliation:nullptr,&move);
+         };
+@@ -1701,6 +1727,7 @@
+         std::map<std::size_t,Candidate> fitted_spr;
+         auto scan_spr=[&](std::size_t radius, bool learn, bool filter, ProgressWork* rescore=nullptr) {
+             std::optional<ProgressPhase> progress_phase;
++            Revisit::Timer timer(observer,rescore?&Revisit::replay:&Revisit::spr,result);
+             if(!rescore) progress_phase.emplace(learn?"spr_radius2":filter?"spr_radius4_screened":"spr_scan");
+             // A fit can replace the reconciliation model between passes.
+             const auto* large_dtl=current_large_dtl();
+@@ -1887,9 +1914,19 @@
+             // candidates eligible for greedy batching need to survive the scan.
+             const bool compact_ranked=rescore || (keep_ranked && size && *size>=4 && options.optimize_branches &&
+                 !radius && !filter && !learn && !model.local_msc && !options.mad_rooting &&
+-                (!small_spr || can_screen) &&
+-                (taxa>=4096 || can_screen || std::getenv("AIOI_TEST_SPR_RANK_STREAM")) &&
++                (scaled || !small_spr || can_screen) &&
++                (observer || taxa>=4096 || can_screen || std::getenv("AIOI_TEST_SPR_RANK_STREAM")) &&
+                 std::ranges::none_of(ranked,[](const auto& entry){return std::holds_alternative<SprMove>(entry.source);}));
++            // One bounded prefix of the unrestricted inherited placements.
++            // Never mix ordinary and panel/graft/parallel operation orders.
++            if(observer && compact_ranked && observer->mode==Revisit::cache) {
++                DtlParameters rates;
++                const auto* backend=dynamic_cast<const UndatedDtl*>(model.reconciliation);
++                const bool eligible=backend && !MemoryBudget::current() && use_batches &&
++                    !large && !grafts && !parallel && !lossless_broad && std::fegetround()==FE_TONEAREST;
++                auto ctx=eligible?backend->revisit_context(rates):nullptr;
++                memo.begin(*observer,rescore!=nullptr,*size,std::move(ctx),rates,model.eta);
++            }
+             std::array<std::size_t,4> exploratory_ordinals{};
+             std::size_t next_exploratory=exploratory_ordinals.size();
+             if(compact_ranked && !rescore) {
+@@ -2076,6 +2113,7 @@
+                         large->next(move,options.max_evaluations-result.evaluations);
+                         if(stop_cpu()) return false;
+                     }
++                    if(observer) ++observer->fitted;
+                     auto& candidate=fitted->second;
+                     if(!evaluate(view(candidate),candidate.score)) return false;
+                     candidate.eta=model.eta;retain(candidate);
+@@ -2146,7 +2184,16 @@
+                     // An explicit memory plan can require the ordinary
+                     // tree path during rescoring.
+                     if(!evaluate(candidates.tree(),score)) return false;
+-                } else if(!evaluate_spr(candidates.view(),move,score,batch,grafts.get(),parallel.get(),large?&*large:nullptr)) return false;
++                } else if(const auto* hit=memo.lookup(ordinal,move)) {
++                    if(!evaluate_spr(candidates.view(),move,score,batch,nullptr,nullptr,nullptr,hit)) return false;
++                    ++observer->hits;
++                } else {
++                    if(!evaluate_spr(candidates.view(),move,score,batch,grafts.get(),parallel.get(),large?&*large:nullptr)) return false;
++                    if(!rescore && ordinal<memo.rows.size()) {
++                        memo.rows[ordinal]={move,score.reconciliation,score.ascertainment_correction};
++                        ++observer->stores;
++                    }
++                }
+                 if(learn) {
+                     auto& seen=nearby_scores[move.pruned][direction(move)];
+                     if(score.objective>seen) seen=score.objective;
+@@ -2174,6 +2221,10 @@
+                 if(ordinal!=*streamed_spr_total || fitted!=fitted_spr.end())
+                     throw Error(ExitCode::numerical,"Streamed SPR size changed during ranking");
+                 restore_ranked(fitted_spr);
++                if(observer) {
++                    if(rescore) {++observer->finished;observer->final_round=result.rounds;}
++                    else ++observer->full;
++                }
+             }
+             return true;
+         };
+@@ -2564,8 +2615,11 @@
+         if(can_refit&&best.score.objective<=original_score+1e-8) {
+             // Finish the current tree's alternating optimization before
+             // spending work on broader branch-refined topology proposals.
++            Revisit::Timer update(observer,&Revisit::update,result);
++            const auto previous_updates=result.branch_updates;
+             const double before=result.score.objective;parameters_active=true;
+             if(!fit()||!all_branches(adaptive?3:8)) return result;
++            update.finish();
+             const double continuous_gain=result.score.objective-before;
+             if(continuous_gain>(fit_free_rate?free_rate_round_tolerance:1e-7)) {
+                 // No move improved the tree. Try two more alternating fits
+@@ -2604,8 +2658,9 @@
+             if(streamed_spr_total) {
+                 ProgressPhase phase("candidate_rescoring");
+                 ProgressWork work("candidate",streamed_spr_prefix+*streamed_spr_total);
++                Revisit::Timer prefix(observer,&Revisit::prefix,result);
+                 recheck_small_spr_ranks=false;
+-                if(options.stream_nni && taxa>=4096 && nni_scoring_eligible &&
++                if(options.stream_nni && (taxa>=4096 || scaled) && nni_scoring_eligible &&
+                    streamed_spr_prefix && streamed_spr_prefix<=options.max_evaluations-result.evaluations) {
+                     if(!scan_nni(&work,streamed_spr_prefix)) {commit();return result;}
+                 } else {
+@@ -2615,14 +2670,33 @@
+                         c.eta=model.eta;retain(c);work.advance();
+                     }
+                 }
+-                for(std::size_t i=0;i<retained_spr_ordinals.size();++i) {
+-                    auto& candidate=ranked[streamed_spr_prefix+i];
+-                    if(std::holds_alternative<std::unique_ptr<Tree>>(candidate.source))
+-                        fitted_spr.emplace(retained_spr_ordinals[i],std::move(candidate));
+-                }
+-                ranked.resize(streamed_spr_prefix);
+-                invalid_streamed_score=false;
+-                if(!scan_spr(0,false,false,&work)) {commit();return result;}
++                prefix.finish();
++                const bool improved=best.action=="nni" && best.score.objective>result.score.objective+1e-8;
++                if(observer) {
++                    ++observer->passes;
++                    observer->changed+=result.branch_updates-previous_updates;
++                    if(!observer->first_tail) {observer->first_tail=result.evaluations;observer->first_size=*streamed_spr_total;}
++                    if(improved) {++observer->wins;observer->prefix_gain+=best.score.objective-result.score.objective;}
++                }
++                // This changes the search schedule, never the comparison rule.
++                // Keep the incumbent root pass and normal commit/refit below.
++                // Require room for another full scan, disable practical stops.
++                if(observer && observer->mode==Revisit::early && improved && options.stream_nni &&
++                   options.spr_stop_gain==0 && !options.restart_incumbent && !options.automatic_round_allowance &&
++                   round+1<options.max_rounds && !detail::CpuBudget::expired() &&
++                   options.max_evaluations-result.evaluations>=*streamed_spr_total+streamed_spr_prefix) {
++                    ++observer->skips;
++                    observer->saved+=*streamed_spr_total;
++                } else {
++                    for(std::size_t i=0;i<retained_spr_ordinals.size();++i) {
++                        auto& candidate=ranked[streamed_spr_prefix+i];
++                        if(std::holds_alternative<std::unique_ptr<Tree>>(candidate.source))
++                            fitted_spr.emplace(retained_spr_ordinals[i],std::move(candidate));
++                    }
++                    ranked.resize(streamed_spr_prefix);
++                    invalid_streamed_score=false;
++                    if(!scan_spr(0,false,false,&work)) {commit();return result;}
++                }
+             } else {
+                 ProgressPhase phase("candidate_rescoring");
+                 ProgressWork work("candidate",ranked.size());
+diff --git a/src/search/spr_revisit.hpp b/src/search/spr_revisit.hpp
+new file mode 100644
+--- /dev/null
++++ b/src/search/spr_revisit.hpp
+@@ -0,0 +1,78 @@
++#pragma once
++#include "aioi/search.hpp"
++#include "aioi/detail/cpu_budget.hpp"
++#include <algorithm>
++#include <bit>
++#include <cmath>
++
++namespace aioi::detail {
++// Disposable probe. The caller owns one observer for one synchronous search.
++struct Revisit {
++    enum Mode { base, early, cache } mode=base;
++    static constexpr std::size_t limit=1u<<20;
++    std::size_t cap=limit;
++    bool audit=false, fail_allocation=false;
++    struct Time { double wall=0,cpu=0; std::size_t evaluations=0; };
++    Time nni,spr,update,prefix,replay;
++    std::size_t full=0,passes=0,wins=0,skips=0,saved=0,finished=0,final_round=0;
++    std::size_t stores=0,hits=0,invalid=0,discarded=0,fitted=0,failures=0,peak=0;
++    std::size_t changed=0,ties=0,first_tail=0,first_size=0;
++    double prefix_gain=0;
++    std::vector<std::string> moves;
++    struct Timer {
++        Time* total;
++        const SearchResult& result;
++        Time start;
++        Time now() const {return {monotonic_seconds(),process_cpu_seconds(),result.evaluations};}
++        Timer(Revisit* p,Time Revisit::*field,const SearchResult& r)
++            :total(p?&(p->*field):nullptr),result(r),start(p?now():Time{}) {}
++        void finish() {
++            if(!total) return;
++            const auto end=now();
++            total->wall+=end.wall-start.wall;
++            total->cpu+=end.cpu-start.cpu;
++            total->evaluations+=end.evaluations-start.evaluations;
++            total=nullptr;
++        }
++        ~Timer(){finish();}
++    };
++};
++
++// Both calls to scan_spr capture the *same const current* in one round.
++// No node id or ordinal is meaningful outside that scope. Only ordinary
++// inherited placements can consume a row. Fitted trees use evaluate(Tree).
++struct RevisitRows {
++    struct Row { SprMove move; double likelihood,correction; };
++    std::vector<Row> rows;
++    std::shared_ptr<const void> context;
++    std::array<std::uint64_t,4> key{};
++    bool reading=false;
++    void begin(Revisit& p,bool replay,std::size_t count,std::shared_ptr<const void> ctx,
++               DtlParameters rates,double eta) {
++        const auto bits=[](double x){return std::bit_cast<std::uint64_t>(x);};
++        const std::array id{bits(rates.duplication),bits(rates.transfer),bits(rates.loss),bits(eta)};
++        if(replay) {
++            if(!rows.empty() && (context!=ctx || key!=id)) {
++                ++p.invalid;
++                p.discarded+=rows.size();
++                rows.clear();
++            }
++            reading=true;
++        } else if(ctx && rates.transfer==0 && eta==0 && p.cap) {
++            context=std::move(ctx);
++            key=id;
++            try {
++                if(p.fail_allocation) throw std::bad_alloc{};
++                rows.resize(std::min({count,p.cap,Revisit::limit}));
++                p.peak=std::max(p.peak,rows.capacity()*sizeof(Row));
++            } catch(const std::bad_alloc&) {++p.failures;}
++        }
++    }
++    const Row* lookup(std::size_t i,SprMove m) const {
++        if(!reading || i>=rows.size()) return nullptr;
++        const auto& r=rows[i];
++        return r.move.pruned==m.pruned && r.move.target==m.target && std::isfinite(r.likelihood)
++            && std::isfinite(r.correction) ? &r : nullptr;
++    }
++};
++}
