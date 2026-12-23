@@ -69,7 +69,7 @@ def pairs(mapping):
     return [(i, j) for i in range(6) for j in range(6) if i != j and mapping[i] == mapping[j]]
 
 
-def native(exe, mapping, index, eta, seq=None, extra=()):
+def native(exe, mapping, index, eta, seq=None, extra=(), command="evaluate"):
     with tempfile.TemporaryDirectory() as tmp:
         p = Path(tmp)
         (p / "s").write_text(CFG["species_tree"] + "\n")
@@ -79,7 +79,7 @@ def native(exe, mapping, index, eta, seq=None, extra=()):
         data = ["ACGT"] * 6 if seq is None else ["".join(BASES[r]) for r in seq]
         (p / "a").write_text("".join(f">{x}\n{v}\n" for x, v in zip(TIPS, data)))
         cmd = [exe] + [
-            "evaluate",
+            command,
             "--species-tree",
             "s",
             "--gene-tree",

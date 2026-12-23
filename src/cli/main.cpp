@@ -33,7 +33,7 @@ Usage:
   aioi --version
 
   aioi evaluate [input options above] [--parameter-mode ml|fixed] [--mad-rooting]
-                --dtl-parameters rates.json --x-rate fixed:0.1 [--x-scope-profile on|nni|off]
+                --dtl-parameters rates.json --x-rate fixed:0.1 [--x-scope-profile on|nni|off] [--x-root-mixture on|off]
                 [--conversion-profile on|ancestral|both|off] [--conversion-mean-length N] [--conversion-distance D]
   aioi infer [evaluate options] [--root-search adaptive|all|fixed]
              [--rate-optimizer legacy|analytic] [--traceback-mode off|viterbi_derivation]
@@ -56,7 +56,7 @@ Usage:
              [--event-support dx|dtx|off] [--support-roots mixed|fixed]
              [--root-evidence auto|reconciliation|sequence|joint] [--root-cycles 1|3]
              [--root-model circulation|unrest|nq.pfam|synonymous-cycle]
-             [--terminal-nni auto|on|off]
+             [--terminal-nni auto|on|off] [--conversion-search off|control|terminal|ancestral|both]
              [--support-draws 256] [--support-seed 0]
              [--event-inference off|conditional|marginal]
              [--event-draws 512] [--event-refit-rounds 1] [--event-seed 0]

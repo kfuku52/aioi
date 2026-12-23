@@ -140,6 +140,16 @@ int main() try {
     check(detail::conversion_profile(g,a,jc,separate,0,0,100,.01).at("status").string()=="no_same_species_pair",
           "No eligible pair must be explicit");
 
+    // One full group of eight donors and a partial group. The self
+    // boundary and ambiguous masks must not change the pair average.
+    {
+        const auto multi=parse_newick("(((a,b),(c,d)),(((e,f),(g,h)),(i,j)));",false);
+        const auto many=parse_fasta(">a\nAAAA\n>b\nGGGG\n>c\nCCNC\n>d\nTTTT\n>e\nA--G\n"
+                                    ">f\nGCGA\n>g\nTACA\n>h\nRYCK\n>i\nCGGA\n>j\nGTAC\n","dna");
+        Mapping group;
+        for(const auto& name:multi.leaf_labels()) group[name]="A";
+        enumerate(multi,many,jc,group);
+    }
     // The linear-domain forward sum must fall back to log space when
     // copying many identical bases generates an extremely strong signal.
     {

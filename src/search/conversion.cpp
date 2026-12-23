@@ -4,6 +4,7 @@
 #include "aioi/detail/spr_likelihood.hpp"
 #include "aioi/error.hpp"
 #include "aioi/version.hpp"
+#include "aioi/progress.hpp"
 #include <algorithm>
 #include <cmath>
 #include <future>
@@ -36,6 +37,8 @@ double ConversionSearch::mixture(const Tree& tree,const JointScore& s,bool verif
 }
 
 Json ConversionSearch::run(SearchResult& out,Tree tree,SearchModel& search,const SearchOptions& options) const {
+    ProgressStage stage("conversion_search");
+    ProgressSearch progress(out,"joint_tree_ml");
     struct Proposal {NniMove move;JointScore score;};
     out.tree=std::move(tree);
     out.score=score_tree(out.tree,search.sequence,search.reconciliation,search.eta);
@@ -66,10 +69,14 @@ Json ConversionSearch::run(SearchResult& out,Tree tree,SearchModel& search,const
     trace("conversion-start");
     while(out.rounds<options.max_rounds) {
         ++out.rounds;
+        progress_round_start();
+        ProgressPhase scan("conversion_nni_scan");
         std::vector<Proposal> proposals;
         NniCandidates cursor(out.tree);
         std::optional<std::vector<std::array<double,2>>> scores;
         const auto count=cursor.size();
+        std::optional<ProgressWork> work;
+        if(ProgressWork::enabled()) work.emplace("candidate",count);
         if(model.rates.size()==4 && count && *count<=options.max_evaluations-out.evaluations &&
            alignment.masks.size()>=64 && alignment.masks.size()<=10000 && !CpuBudget::expired()) {
             const auto width=std::clamp(options.spr_scoring_workers,1u,8u);
@@ -89,17 +96,22 @@ Json ConversionSearch::run(SearchResult& out,Tree tree,SearchModel& search,const
             s.reconciliation=rec.log_likelihood;
             s.ascertainment_correction=rec.log_ascertainment_correction;
             s.update_objective();
+            if(work) work->advance_candidate(s);
             if(s.objective==-std::numeric_limits<double>::infinity()) continue;
             if(!std::isfinite(s.objective)) throw Error(ExitCode::numerical,"Invalid conversion NNI proposal");
             proposals.push_back({cursor.move(),s});
         }
         if(out.budget_exhausted) break;
+        work.reset();
         ++out.completed_neighborhoods;
         std::stable_sort(proposals.begin(),proposals.end(),[](const Proposal& a,const Proposal& b) {
             return a.score.objective>b.score.objective;
         });
         proposals.resize(std::min(proposals.size(),options.candidate_refinements));
+        ProgressPhase rescoring("conversion_tract_rescore");
+        if(ProgressWork::enabled()) work.emplace("candidate",proposals.size());
         if(scores) for(auto& proposal:proposals) {
+            if(CpuBudget::expired()) break;
             auto candidate=out.tree;
             apply_nni(candidate,proposal.move);
             const double replay=search.sequence.evaluate(candidate);
@@ -129,6 +141,7 @@ Json ConversionSearch::run(SearchResult& out,Tree tree,SearchModel& search,const
                 const double v=j ? jobs[j-1].get() : evaluate(i);
                 ++out.evaluations;
                 ++rescored;
+                if(work) work->advance();
                 const auto joint=proposals[i+j].score.objective+v;
                 if(joint>best+1e-8) {winner=i+j;best=joint;change=v;}
             }
@@ -145,6 +158,7 @@ Json ConversionSearch::run(SearchResult& out,Tree tree,SearchModel& search,const
         delta=change;
         ++out.accepted_moves;
         trace("conversion-nni");
+        progress_mark("conversion-nni");
     }
     if(out.stop_reason.empty()) {out.stop_reason="max-rounds";out.budget_exhausted=true;}
     trace("conversion-stop");

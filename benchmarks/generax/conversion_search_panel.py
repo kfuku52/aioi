@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import subprocess
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import trees
@@ -70,6 +71,12 @@ def run(exe, panel, directory, og, mode):
     ]:
         cmd += ["--" + opt, ",".join(map(str, model[key]))]
     stem = directory / (og + "-" + mode)
+    cmd += [
+        "--progress-log",
+        str(stem.with_suffix(".progress.jsonl")),
+        "--progress-interval",
+        "15",
+    ]
     stem.with_suffix(".cmd").write_text(json.dumps(cmd))
     with (
         stem.with_suffix(".json").open("xb") as f,
@@ -118,11 +125,13 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for k in ["--aioi", "--panel", "--directory"]:
         p.add_argument(k, required=True, type=Path)
+    p.add_argument("--workers", type=int, default=1)
     args = p.parse_args()
     exe = args.aioi.resolve()
     args.directory.mkdir()
-    rows = []
-    for og in CFG["empirical_ogs"]:
+
+    def pair(og):
+        rows = []
         for mode in ["control", "both"]:
             row, s = run(exe, args.panel, args.directory, og, mode)
             if mode == "control":
@@ -130,7 +139,13 @@ def main():
             row["RF_control"] = len(s[2] ^ baseline[2])
             row["rooted_RF_control"] = len(s[1] ^ baseline[1])
             rows.append(row)
-    write(args.directory, exe, rows)
+        return rows
+
+    with ThreadPoolExecutor(args.workers) as pool:
+        combined = [
+            row for group in pool.map(pair, CFG["empirical_ogs"]) for row in group
+        ]
+    write(args.directory, exe, combined)
 
 
 if __name__ == "__main__":

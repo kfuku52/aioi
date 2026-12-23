@@ -416,23 +416,41 @@ double terminal_log_ratio(const Tree& tree,const Alignment& alignment,const Subs
     for(std::size_t i=0;i<n;++i) prior.add(i,0.,log_q);
     double mass=neg;
     std::vector<std::array<double,16>> ratio(n);
-    for(const auto& [species,g]:groups) if(g.size()>1) for(auto r:g) {
-        for(std::size_t i=0;i<n;++i) {
-            const auto base=(*tips[r].bases)[i];
-            ratio[i].fill(1.);
-            if(std::has_single_bit(base)) for(unsigned j=0;j<4;++j)
-                ratio[i][1u<<j]=std::exp(log_kernel[1u<<j][base]+tips[r].leave_out[i]);
+    constexpr std::size_t width=8;
+    for(const auto& [species,g]:groups) if(g.size()>1) {
+        // Pack donors across independent forward recurrences. Avoid a
+        // vectorized reduction over sites, which would change interval order.
+        using Masks=std::array<unsigned char,width>;
+        const auto batches=(g.size()+width-1)/width;
+        std::vector<Masks> columns(batches*n);
+        for(std::size_t j=0;j<g.size();++j) {
+            const auto& bases=*tips[g[j]].bases;
+            for(std::size_t i=0;i<n;++i) columns[(j/width)*n+i][j%width]=static_cast<unsigned char>(bases[i]);
         }
-        for(auto d:g) if(d!=r) {
-            const auto& donor=*tips[d].bases;
-            double z=0,total=0;
+        for(auto r:g) {
             for(std::size_t i=0;i<n;++i) {
-                z=(1+q*z)*ratio[i][donor[i]];
-                total+=z;
+                const auto base=(*tips[r].bases)[i];
+                ratio[i].fill(1.);
+                if(std::has_single_bit(base)) for(unsigned j=0;j<4;++j)
+                    ratio[i][1u<<j]=std::exp(log_kernel[1u<<j][base]+tips[r].leave_out[i]);
             }
-            const auto log_total=std::isfinite(total) && total>0 ? std::log(total) :
-                scan(tips[d],tips[r],log_kernel,log_q).total;
-            mass=logadd(mass,log_total);
+            for(std::size_t b=0;b<batches;++b) {
+                std::array<double,width> ending{},total{};
+                for(std::size_t i=0;i<n;++i) {
+                    const auto& donor=columns[b*n+i];
+                    for(std::size_t j=0;j<width;++j) {
+                        ending[j]=(1+q*ending[j])*ratio[i][donor[j]];
+                        total[j]+=ending[j];
+                    }
+                }
+                for(std::size_t j=0;j<width && b*width+j<g.size();++j) {
+                    const auto d=g[b*width+j];
+                    if(d==r) continue;
+                    const auto log_total=std::isfinite(total[j]) && total[j]>0 ? std::log(total[j]) :
+                        scan(tips[d],tips[r],log_kernel,log_q).total;
+                    mass=logadd(mass,log_total);
+                }
+            }
         }
     }
     return mass-prior.total-std::log(double(pairs));

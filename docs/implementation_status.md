@@ -1,3 +1,22 @@
+## December 23 — Batched terminal tracts and ordinary-winner restarts
+
+RQ-04, RQ-06, RQ-11, RQ-17. Added eight-donor interval evaluation,
+conversion progress counters, [paired restarts and empirical results](validation/conversion-search-20261223.md).
+All 7,200 restarts reached normal stops. The six Triphyophyllum fits
+matched the single-donor implementation in trees, scores and rounds.
+No C-attributable change in tree or X count was observed for those OGs.
+The three wider final checks also stopped without improvement. The
+kernel accelerated in local measurements. Whole-run timings were noisy.
+
+AppleClang Release, CMake 3.31.8, BUILD_TESTING=ON. Native CTest passed
+85/85 with AIOI_ENABLE_REFERENCE_TESTS=OFF. The separate ON build passed
+105/105. The last multi-batch unit case was also exercised in the native
+build. Root calibration, the 800 tract controls and 2,400 paired search
+runs reproduced their pre-batching CSVs byte for byte. The [standing
+comparison](five_method_comparison.md) verified 560/560, including
+336 new aioi runs. This experimental mode remains opt-in and fixes
+substitution, reconciliation and branch parameters during NNI.
+
 ## December 23 — Conversion-aware selection during rooted NNI
 
 RQ-04, RQ-06, RQ-11, RQ-17. Added optional fixed-parameter DNA

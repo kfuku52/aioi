@@ -1,3 +1,26 @@
+## December 23 — Eight-donor terminal scoring and progress reporting
+
+The installed AppleClang Release 0.1.59-dev build ran 336 new aioi
+commands from 12:09:42 to 12:13:59 JST, December 23, 2026 on Apple M2
+Max. The standing 112 DNA JC inputs, 20 equally weighted families,
+one worker, 60 s common wall ceiling and aioi cap of 500,000 evaluations
+were unchanged. GeneRax used native stopping. Actual work differed.
+All 224 GeneRax keys and inventories matched the October 13, 2026,
+17:18:28–17:19:23 JST measurements. Missing, failed, partial and
+timed-out results were each 0/560. Independent checks verified all 560
+inventories and 1,120 RF values. All 336 ordinary aioi fits and ordered
+traces matched 9adb3270. The [C experiments](validation/conversion-search-20261223.md)
+ran separately with overlapping load. These wall times cannot isolate
+a speed change.
+
+| Method | Version | Success | Reused | Normalized unrooted RF | Family-mean wall s | Peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112/112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.59-dev | 112/112 | 0 | 0.1336 | 0.4760 | 7.52 |
+| aioi DTL | 0.1.59-dev | 112/112 | 0 | 0.1046 | 0.4278 | 7.69 |
+| aioi DTLX | 0.1.59-dev | 112/112 | 0 | 0.0866 | 1.1461 | 9.45 |
+
 ## December 23 — Optional mixture counts and DNA tract selection
 
 Apple M2 Max, AppleClang Release 0.1.59-dev with conversion selection
