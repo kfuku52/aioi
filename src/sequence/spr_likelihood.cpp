@@ -14,6 +14,7 @@
 #include <exception>
 #include <functional>
 #include <mutex>
+#include <system_error>
 #include <thread>
 #include <array>
 #include <cmath>
@@ -64,8 +65,18 @@ public:
     }
 
     void start(std::size_t width) {
-        for(std::size_t worker=1;worker<width;++worker)
+        // Only grow between completed dispatches. A new index is outside
+        // every earlier dispatch, even if its thread starts immediately.
+        for(std::size_t worker=threads_.size()+1;worker<width;++worker)
             threads_.emplace_back([this,worker] {work(worker);});
+    }
+
+    std::size_t grow(std::size_t width) {
+        try {start(width);}
+        catch(const std::system_error&) {}
+        catch(const std::bad_alloc&) {}
+        // The coordinator can always score the remaining cuts itself.
+        return std::min(width,threads_.size()+1);
     }
 
     void dispatch(std::size_t width,std::function<void(std::size_t)> task) {
@@ -1675,20 +1686,21 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             }
         }
         if constexpr(States==20) if(pooled_half) prepare_half_matrices();
-        const auto count=std::min<std::size_t>(requested_workers,cuts.size());
+        const auto team_size=std::min<std::size_t>(requested_workers,cuts.size());
         const auto scratch_rows=radius?std::min(internal_nodes,1+targets_per_cut):internal_nodes;
-        while(workers.size()<count)
+        while(workers.size()<team_size)
             workers.emplace_back(tree.nodes.size(),scratch_rows,maximum_depth,block);
         // A medium FreeRate scan can visit dozens of blocks per batch.
         // Keep the existing cut lanes and divide preparation by site.
-        const bool medium_team=count>1 && model.free_rate && (States==4 || patterns.taxa.size()>=250) &&
+        const bool medium_team=team_size>1 && model.free_rate && (States==4 || patterns.taxa.size()>=250) &&
             patterns.taxa.size()<1000 && patterns.masks.size()>block &&
             !MemoryBudget::current() && !CpuBudget::cpu_limited();
         std::optional<SiteBlockWorkers> wide_team;
-        const bool wide_local=large_local && count==8 && requested_workers==8;
-        if(count>8 || wide_local || (parallel_broad && count>1) || medium_team) {
+        const bool sharing=parallel_broad && activity && activity->sequence_limit && requested.empty();
+        const bool wide_local=large_local && team_size==8 && requested_workers==8;
+        if(team_size>8 || wide_local || (parallel_broad && team_size>1) || medium_team) {
             wide_team.emplace();
-            wide_team->start(count);
+            if(!sharing) wide_team->start(team_size);
         }
         std::vector<std::size_t> order_blocks((patterns.masks.size()+block-1)/block);
         std::iota(order_blocks.begin(),order_blocks.end(),0);
@@ -1703,6 +1715,11 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             for(auto bid:order_blocks) {
                 const auto begin=bid*block;
                 if(CpuBudget::expired()) return false;
+                // Preserve cut capacity, projection policy and summation order.
+                // Only the number of workers serving this block can change.
+                auto count=team_size;
+                if(sharing && wide_team)
+                    count=wide_team->grow(std::clamp<std::size_t>(activity->sequence_limit(),1,team_size));
                 const auto width=std::min(block,patterns.masks.size()-begin);
                 const auto slab=begin/block;
                 const bool cached=slab<sites_ready.size();
@@ -1808,7 +1825,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         };
         if(!floors.empty()) {
             const bool reorder=!MemoryBudget::current() &&
-                ((parallel_broad && patterns.taxa.size()>=8192) || (medium_cuts && medium_team && !radius && count==8)) &&
+                ((parallel_broad && patterns.taxa.size()>=8192) || (medium_cuts && medium_team && !radius && team_size==8)) &&
                 order_blocks.size()>=4 &&
                 cuts.size()<=((384ull<<20)/sizeof(double))/tree.nodes.size()/order_blocks.size() &&
                 std::ranges::any_of(floors,[](double v){return std::isfinite(v);});

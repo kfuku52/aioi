@@ -21,6 +21,7 @@
 #include "aioi/detail/dtl_graft.hpp"
 #include "aioi/detail/empirical_aa.hpp"
 #include "spr_dtl_scores.hpp"
+#include "spr_boundary.hpp"
 #include <algorithm>
 #include <array>
 #include <atomic>
@@ -1332,7 +1333,8 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         auto evaluate_placement=[&](const CandidateTreeView& candidate,JointScore& score,const double* sequence_score,const ReconciliationScore* reconciled=nullptr,
                                    const SprMove* placement=nullptr,
                                    std::optional<SequenceLikelihood::NniRecheckBlocks>* cold_stream=nullptr,
-                                   std::unique_ptr<SequenceLikelihood>* cold_lg=nullptr) {
+                                   std::unique_ptr<SequenceLikelihood>* cold_lg=nullptr,
+                                   detail::SprBoundary* boundary=nullptr) {
             if(sequence_score && !std::isfinite(*sequence_score)) {
                 if(*sequence_score==-std::numeric_limits<double>::infinity() && placement &&
                    zero_edges && zero_edges->impossible(*placement))
@@ -1340,6 +1342,8 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 else sequence_score=nullptr;
             }
             if(!sequence_score) {
+                // The ordinary evaluator can itself dispatch a full team.
+                if(boundary) {boundary->finish();reconciled=nullptr;}
                 if(cold_stream) cold_stream->reset();
                 if(cold_lg) cold_lg->reset();
             }
@@ -1354,6 +1358,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 !std::isfinite(best.score.objective) ||
                 score.objective>=best.score.objective-1e-5;
             if((sequence_score||reconciled)&&score.objective>=original_score-1e-6 && contender) {
+                if(boundary) boundary->finish();
                 std::optional<double> recheck_score;
                 if(sequence_score) {
                     if(cold_stream)
@@ -1634,13 +1639,15 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         const bool prefetch_spr=std::getenv("AIOI_PREFETCH_SPR")!=nullptr;
         auto evaluate_spr=[&](const CandidateTreeView& candidate,SprMove move,JointScore& score,
                               std::optional<detail::SprSequenceLikelihood>& batch,detail::DtlGraftLikelihood* grafts=nullptr,
-                              detail::SprDtlScores* parallel=nullptr, detail::SprNeighborhoodStream* large=nullptr) {
+                              detail::SprDtlScores* parallel=nullptr, detail::SprNeighborhoodStream* large=nullptr,
+                              detail::SprBoundary* boundary=nullptr) {
             std::optional<double> likelihood;
             if(parallel && prefetch_spr)
                 parallel->prefetch(options.max_evaluations-result.evaluations);
             if(batch&&result.evaluations<options.max_evaluations) {
                 likelihood=batch->score(move.pruned,move.target,options.max_evaluations-result.evaluations);
                 result.spr_scoring_workers_used=std::max(result.spr_scoring_workers_used,batch->workers_used());
+                if(boundary) result.spr_scoring_workers_used=std::max(result.spr_scoring_workers_used,boundary->activity().peak());
                 if(!likelihood) {stop_cpu();return false;}
             }
             std::optional<ReconciliationScore> reconciliation;
@@ -1659,7 +1666,12 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 result.spr_scoring_workers_used=std::max(result.spr_scoring_workers_used,large->workers_used());
                 if(stop_cpu())return false;
             }
-            return evaluate_placement(candidate,score,likelihood?&*likelihood:nullptr,reconciliation?&*reconciliation:nullptr,&move);
+            if(boundary) {
+                reconciliation=boundary->take(move);
+                if(!reconciliation && stop_cpu()) return false;
+            }
+            return evaluate_placement(candidate,score,likelihood?&*likelihood:nullptr,
+                                      reconciliation?&*reconciliation:nullptr,&move,nullptr,nullptr,boundary);
         };
         const auto current_large_dtl=[&] {
             return large_broad_spr && !options.mad_rooting && !model.local_msc ?
@@ -1719,6 +1731,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             const bool keep_ranked=can_refit&&(rescore||!size||*size<=options.max_evaluations-result.evaluations);
             if(keep_ranked&&!MemoryBudget::current()) ranked_spr_radius=radius;
             std::unique_ptr<detail::SprDtlScores> parallel;
+            std::unique_ptr<detail::SprBoundary> boundary;
             std::optional<detail::SprSequenceLikelihood> batch;
             auto has_placements=[&](std::size_t minimum) {
                 return size ? *size-fitted_spr.size()>=minimum : candidates.has_remaining(minimum);
@@ -1768,10 +1781,17 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                    dtl && (dtl->extinction().size()<63 || medium_positive_spr || positive_local))
                     parallel=detail::SprDtlScores::make(candidates,*dtl,available-sequence_lanes,options.inside_cache,model.eta);
             }
+            // Root profiling does not vary eta during an SPR pass. On replay
+            // test the newly fitted backend again and stop before fitted trees.
+            if(!radius && !filter && !learn && size && batch_sequence && large_dtl &&
+               !lossless_broad && !parallel && !x1_grafts && std::isfinite(original_score))
+                boundary=detail::SprBoundary::make(*large_dtl,options,model.eta,current.nodes.size(),
+                    std::min(*size,options.max_evaluations-result.evaluations));
             const auto make_batch=[&] {
                 if(batch_sequence || parallel || x1_grafts)
                     batch.emplace(current,seq.compressed_patterns(),seq.current_substitution(),radius,
-                                  parallel?sequence_lanes:options.spr_scoring_workers,parallel?&parallel->activity():nullptr);
+                                  parallel?sequence_lanes:options.spr_scoring_workers,
+                                  parallel?&parallel->activity():boundary?&boundary->activity():nullptr);
             };
             // A pass without component rankings only uses the joint score.
             // Preserve the ordinary midpoint calculation for every possible
@@ -2146,7 +2166,20 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                     // An explicit memory plan can require the ordinary
                     // tree path during rescoring.
                     if(!evaluate(candidates.tree(),score)) return false;
-                } else if(!evaluate_spr(candidates.view(),move,score,batch,grafts.get(),parallel.get(),large?&*large:nullptr)) return false;
+                } else {
+                    detail::SprBoundary* shared=nullptr;
+                    if(boundary) {
+                        // Fixed scans need no ordinal heap. Every unfiltered
+                        // proposal (including a fitted one) costs one evaluation.
+                        const auto position=result.evaluations-scan_start;
+                        const auto end=fitted==fitted_spr.end()?*size:fitted->first;
+                        const auto left=std::min(end-position,options.max_evaluations-result.evaluations);
+                        if(boundary->prepare(candidates,left)) shared=boundary.get();
+                        else if(stop_cpu()) return false;
+                    }
+                    if(!evaluate_spr(candidates.view(),move,score,batch,grafts.get(),parallel.get(),
+                                     large?&*large:nullptr,shared)) return false;
+                }
                 if(learn) {
                     auto& seen=nearby_scores[move.pruned][direction(move)];
                     if(score.objective>seen) seen=score.objective;

@@ -2,6 +2,7 @@
 #include "aioi/likelihood.hpp"
 #include <limits>
 #include <atomic>
+#include <functional>
 
 namespace aioi {struct SprMove;}
 
@@ -16,6 +17,9 @@ std::optional<std::vector<std::array<double,2>>> nni_sequence_likelihoods(
 // Count the threads actually scoring placements, including the main thread.
 class SprScoringActivity {
 public:
+    // Optional coordinator callback at site-block barriers. The owner joins
+    // retired reconciliation workers before returning their slots.
+    std::function<unsigned()> sequence_limit;
     class Scope {
     public:
         explicit Scope(SprScoringActivity* activity) noexcept : activity_(activity) {

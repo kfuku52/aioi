@@ -1,3 +1,30 @@
+## December 23 — Unrestricted SPR worker sharing, 0.1.60-dev
+
+The installed Release and GeneRax 2.1.3 ran all 112 cases per method
+on December 23, 2026, 20:47:36–20:50:35 JST (179.91 s). All 560 fits
+succeeded in a fresh cache. Missing, unavailable, failed, partial,
+timed out, late, error, import and reuse counts were each 0/560.
+
+| Method | Success | RF | Mean wall s | Mean peak RSS MiB | Max peak RSS MiB | Counted evaluations |
+|---|---:|---:|---:|---:|---:|---:|
+| GeneRax DL | 112/112 | 0.1300 | 0.1787 | 11.270 | 12.22 | unavailable |
+| GeneRax DTL | 112/112 | 0.0981 | 0.1849 | 11.320 | 12.34 | unavailable |
+| aioi DL | 112/112 | 0.1336 | 0.2524 | 7.533 | 12.14 | 19,450–208,389 |
+| aioi DTL | 112/112 | 0.1046 | 0.2351 | 7.807 | 12.30 | 19,781–170,953 |
+| aioi DTLX | 112/112 | 0.0866 | 0.5812 | 9.850 | 15.36 | 42,007–272,374 |
+
+Normalized unrooted RF, wall time and peak RSS were averaged within
+family and equally across 20 families. All RF means match the previous
+ordinary run to four decimals. [Verification](validation/parallel-boundary-spr-20261223.json)
+covered all 560 inventories and commands, 1,120 RF distances and five means.
+
+The 104 inside-reuse and eight archived DL cases shared JC DNA, NJ starts,
+seed 0, radius five, one worker and a 60 s ceiling in one cyclic repetition.
+GeneRax used native stopping. aioi allowed 100 rounds, K = 24 and 500,000
+evaluations including 29 reserved. Time consumed and counts differed.
+[Validation](validation/parallel-boundary-spr-20261223.md) records the
+protocol, executable hashes and separate eight-worker measurements.
+
 ## December 23 — Adaptive root screening, 0.1.60-dev
 
 The installed Release and GeneRax 2.1.3 completed 560/560 fresh fits on

@@ -1,4 +1,5 @@
 #include <spr_dtl_scores.hpp>
+#include <spr_boundary.hpp>
 #include "aioi/detail/cpu_budget.hpp"
 #include <algorithm>
 #include <atomic>
@@ -106,6 +107,56 @@ void check_retry(const aioi::Tree& genes,const aioi::UndatedDtl& dtl,bool owner_
     }
 }
 
+void check_partial_boundary_launch() {
+    using namespace aioi;
+    const auto species=parse_newick(tree_text(0,256)+";",true);
+    const auto genes=parse_newick(tree_text(0,4096)+";",false);
+    QualityResult quality;
+    for(const auto& label:species.leaf_labels()) quality.species[label].detection=1.;
+    std::map<std::string,std::string> mapping;
+    for(unsigned i=0;i<4096;++i) mapping["g"+std::to_string(i)]="g"+std::to_string(i/16);
+    UndatedDtl dtl(species,quality,mapping,{.1,0.,.2});
+    SearchOptions options;
+    options.spr_scoring_workers=8;
+    constexpr std::size_t count=9001;
+    SprCandidates cursor(genes);
+    require(cursor.next(),"Missing boundary launch fixture");
+    const auto expected=dtl.evaluate(cursor.view());
+    auto make=[&] {return detail::SprBoundary::make(dtl,options,0.,genes.nodes.size(),count);};
+    auto team=make();
+    require(bool(team),"Boundary team not admitted");
+    // Fail halfway through copying the second private cursor. The first
+    // thread has been launched and may still own a borrowed view.
+    allocation::count=0;
+    allocation::counting=true;
+    auto copy=cursor;
+    allocation::counting=false;
+    require(allocation::count>4096,"Missing cursor allocation calibration");
+    allocation::on_owner=true;
+    allocation::remaining=static_cast<long>(allocation::count+allocation::count/2);
+    const auto started=team->prepare(cursor,count);
+    const bool failed=allocation::remaining<0;
+    allocation::remaining=-1;
+    require(failed && !started && team->activity().sequence_limit()==8 &&
+            !team->prepare(cursor,count),"Partial launch did not retire the team");
+    require(cursor.move().target==copy.move().target && cursor.move().pruned==copy.move().pruned &&
+            dtl.evaluate(cursor.view()).log_likelihood==expected.log_likelihood,"Launch failure advanced cursor");
+    team=make();
+    require(team && team->prepare(cursor,count) && team->take(cursor.move()).value().log_likelihood==expected.log_likelihood,
+            "Fresh boundary scan lost the failed placement");
+    // Abandon the suffix. A scoring error on another scan must surface at
+    // its ordinal, rather than being treated as a resource fallback.
+    team.reset();
+    mapping.erase("g3");
+    UndatedDtl incomplete(species,quality,mapping,{.1,0.,.2});
+    team=detail::SprBoundary::make(incomplete,options,0.,genes.nodes.size(),count);
+    require(team && team->prepare(cursor,count),"Missing worker failure fixture");
+    bool reported=false;
+    try {(void)team->take(cursor.move());}
+    catch(const std::out_of_range&) {reported=true;}
+    require(reported,"Boundary reconciliation failure was swallowed");
+}
+
 void check_medium_cache() {
     using namespace aioi;
     constexpr unsigned species_count=125, gene_count=253;
@@ -151,6 +202,7 @@ int main() try {
     check_retry(genes,dtl,false);
     check_retry(genes,dtl,true);
     check_medium_cache();
+    check_partial_boundary_launch();
     SprCandidates cursor(genes,0);
     require(!detail::SprDtlScores::make(cursor,dtl,2,{},0.),"Zero eta must take the existing path");
     require(!detail::SprDtlScores::make(cursor,dtl,1,{},.2),"Single worker must take the ordinary path");

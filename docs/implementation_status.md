@@ -1,3 +1,25 @@
+## December 23 — Eight-worker unrestricted SPR at zero transfer
+
+RQ-06, RQ-08–12, RQ-17, RQ-20. On the supplied `9faf7367` snapshot
+(0.1.60-dev), eligible large R4 scans at T = η = 0 and L > 0 now share
+eight workers between sequence and reconciliation. Compact replay uses
+the refreshed model and stops lookahead before each fitted placement.
+The search retains ordered charging, shortlist selection, contender
+rechecks and sequential commit. A wall cap allows sharing. CPU limits,
+memory plans or changed cache limits keep the previous schedule.
+
+[Integrated validation](validation/parallel-boundary-spr-20261223.md)
+on 10,000-tip, 319,000-move prefixes found median paired wall reductions
+of 32.0% for DNA and 26.6% for AA with identical results. CPU rose
+18.4% and 5.6% and private workers used more memory. Full-site Linux
+timings and end-to-end ML speed remain unmeasured.
+
+Release passed 91/91 native CTests and 116/116 with references and
+benchmarks, the installed version contract, both focused sanitizer
+suites and all 21 spec hashes. The [standing comparison](five_method_comparison.md)
+verified 560/560 fresh successes with all five RF means unchanged to
+four decimals.
+
 ## December 23 — Adaptive eta grid for large ordered DTLX roots
 
 RQ-06, RQ-09, RQ-11, RQ-17, RQ-20. On the supplied `196bed8d` snapshot
