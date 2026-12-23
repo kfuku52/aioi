@@ -335,6 +335,14 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
         if(!x1 || !ml) unsupported("--x-rate auto-copy requires DLX or DTLX ML");
         options.input.x_rate="auto";
     }
+    if(options.x_draws && !options.x_posterior) invalid("--x-draws requires --x-posterior");
+    std::vector<detail::X1Component> x_prior;
+    if(options.x_posterior) {
+        if(!x1 || report.dtl_mode!="undated" || report.undated_branch_model!="constant" || options.memory_limit)
+            unsupported("--x-posterior requires constant undated DLX/DTLX without --memory-limit");
+        const auto data=parse_json(read_text(*options.x_posterior,"x_prior",&report.input_files));
+        x_prior=detail::parse_x1_prior(data,represented_species);
+    }
     if(options.x_root_mixture && (!x1 || report.dtl_mode!="undated" ||
        report.undated_branch_model!="constant" || options.memory_limit))
         unsupported("--x-root-mixture requires constant undated DLX/DTLX without --memory-limit");
@@ -422,7 +430,8 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
         unsupported("Sequence root evidence requires root diagnostics or mixed-root support sampling");
     if (((supplied("--event-support") && options.supported_events!=SupportedEvents::off) ||
          supplied("--support-roots") || supplied("--loss-support-roots") ||
-         supplied("--support-seed") || supplied("--loss-support-seed") ||
+         ((supplied("--support-seed") || supplied("--loss-support-seed")) &&
+          !(options.x_posterior && options.x_draws.value_or(256)>0)) ||
          ((supplied("--support-draws") || supplied("--loss-support-draws")) && options.loss_support_draws))
         && (!loss_model || options.memory_limit || !options.loss_support_draws))
         unsupported("Event and loss sampling controls require constant undated DTLX with positive draws and without --memory-limit");
@@ -1218,12 +1227,14 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
     if(options.local_msc=="diagnostic"&&!local_guide) prepare_guide();
     const auto local_diagnostics=local_guide?local_guide->diagnostics(result.tree,options.local_msc=="off"?"eta-"+options.msc_eta:options.local_msc):"null";
     const auto eta_diagnostics=eta_guided?eta_hint.json(options.msc_eta,options.msc_eta_strength):"null";
+    std::optional<std::size_t> primary_x;
     std::string representative="null",latent="null",traceback="",document="null";
     if(options.traceback_mode!="off"&&feasible) {
         const auto trace_start=std::chrono::steady_clock::now();
         const auto& mapping=report.mapping;
         const auto history=traceback_history(report.species_tree,report.quality,mapping,parameters,
             options.input.origin,options.input.ascertainment=="at-least-one",result.tree,eta);
+        primary_x=history.blocks.size();
         const auto replay=replay_history(report.species_tree,report.quality,mapping,parameters,
             options.input.origin,options.input.ascertainment=="at-least-one",result.tree,eta,history);
         const double difference=std::max({std::abs(replay.log_unconditional-history.log_unconditional),
@@ -1248,7 +1259,12 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
     // Release it before the primary estimator's rate diagnostics.
     Json scope_profile,scope_nni,conversion;
     const Json infeasible_profile=Json::Object{{"status",std::string("infeasible")}};
-    Json root_mixture,copy_background,beta_profile;
+    Json root_mixture,copy_background,beta_profile,x_posterior;
+    if(options.x_posterior) {
+        if(progress) progress->analysis_state("x1_posterior",result);
+        x_posterior=detail::x1_posterior(result.tree,report.mapping,dynamic_cast<const UndatedDtl&>(*final_dtl),
+            x_prior,options.x_draws.value_or(256),options.loss_support_seed,primary_x);
+    }
     if(options.x_root_mixture) {
         if(progress) progress->analysis_state("x1_root_mixture",result);
         if(options.beta_profile) beta_profile=detail::x1_beta_profile(result.tree);
@@ -1409,6 +1425,7 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
         if(eta==1. && options.input.x_rate=="auto")
             report.warnings.emplace_back("X1 eta reached its upper bound. Inspect within-species and overlapping copy blocks before interpreting discordance.");
     }
+    if(options.x_posterior) out<<",\"x1_posterior\":"<<x_posterior.dump();
     if(options.beta_profile) out<<",\"x1_beta_profile\":"<<beta_profile.dump();
     if(options.copy_background) out<<",\"x1_copy_background\":"<<copy_background.dump();
     if(options.x_root_mixture) out<<",\"x1_root_mixture\":"<<root_mixture.dump();

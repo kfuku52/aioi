@@ -126,6 +126,10 @@ See the [X1 controls and worked examples](docs/validation/x1-scope-profile-20261
 
 Optional post-fit reports include `--x-scope-profile nni` and
 [`--x-root-mixture on`](docs/file_formats.md#root-averaged-x-count).
+Use [`--x-root-mixture beta`](docs/file_formats.md#continuous-split-profile)
+for single-species duplication shape and [`--x-posterior PRIOR.json`](docs/file_formats.md#family-level-x-posterior)
+for family-specific X counts, intervals and individual calls. These are
+experimental reports. The examples can miss true X events.
 In constant undated DNA DTLX, `--conversion-profile both` compares
 [terminal](docs/validation/terminal-conversion-20261223.md) and
 [ancestral](docs/validation/ancestral-conversion-20261223.md) copying

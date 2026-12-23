@@ -8,6 +8,7 @@
 #include "aioi/detail/verification_workers.hpp"
 #include "aioi/reconciliation.hpp"
 #include "aioi/detail/x1_profile.hpp"
+#include "aioi/detail/x1_hierarchy.hpp"
 #include "aioi/timing.hpp"
 #include "aioi/likelihood.hpp"
 #include "aioi/error.hpp"
@@ -149,6 +150,10 @@ Inside add_term_views(std::span<const std::pair<double,const Inside*>> terms) {
     normalize(sum);return sum;
 }
 }
+Inside detail::x1_sum(const std::vector<std::pair<double,Inside>>& terms) {
+    return add_terms(terms);
+}
+
 struct UndatedDtl::Impl {
     struct Context {
         Tree species;std::map<std::string,std::string> mapping;

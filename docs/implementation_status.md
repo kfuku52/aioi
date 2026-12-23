@@ -1,9 +1,25 @@
+## December 23 — Family-level X mixture and count uncertainty
+
+RQ-04, RQ-06, RQ-17. Added an optional discrete family mixture with
+clade-specific X probabilities and either constant undated DL/DTL
+or single-species beta-splitting. The marked recursion computes
+P(X > 0) and E[X] across all roots. Conditional sampling reports count
+quantiles and supported features. [Forward enumeration](../benchmarks/generax/x1_posterior_check.py)
+matched all 840 checks within 1e-8. Maximum sampled error was 0.01325
+at 8,192 draws. The AppleClang Release builds using CMake 3.31.8 passed
+85/85 native and 105/105 reference-enabled tests. [Standing five-method
+results](five_method_comparison.md) passed 560/560, including 336 fresh
+aioi runs with unchanged diagnostics and traces. Three archived GTR+R4
+fits retained identical scores, output trees and histories with the
+report enabled. The prior examples have limited detection power and
+remain opt-in. No change to topology selection or default event calls.
+
 ## December 23 — Continuous single-species split profile
 
 RQ-04, RQ-06, RQ-17. The optional beta profile computes normalized
 labelled split probabilities including virtual joins. Release build
 and dlx_contract passed. [Forward enumeration](../benchmarks/generax/x1_beta_check.py)
-over 945 six-copy histories' source trees matched 105 unrooted topologies
+over 945 latent six-copy trees matched 105 unrooted topologies
 under two rootings and 56 parameter pairs within 1e-9. Among 300
 32-copy nulls and 300 eta=0.4 controls, 2 and 5 respectively gained
 more than two log units over eta zero. The archived OG0000035 NNI

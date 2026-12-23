@@ -695,6 +695,60 @@ count over all roots and histories. It does not locate individual events.
 correction. An infeasible mixture reports only its status. See the
 [calibration study](validation/root-mixture-20261223.md).
 
+### Family-level X posterior
+
+`--x-posterior PRIOR.json` adds `x1_posterior` under the same conditions
+as the root average. It uses all root edges of the final unrooted tree.
+This optional report leaves the ordinary search, ML rates, tree,
+saved history and event calls intact. It can run with or without
+`--x-root-mixture`. No conversion emission, branch length, MAD weighting
+or directionality term enters the conditional X calculation.
+
+* A prior has a `background` and a nonempty array of `components`.
+  [dtl.json](../examples/x1/dtl.json) uses the fitted DL or DTL
+  reconciliation kernel, including ascertainment.
+  [beta.json](../examples/x1/beta.json) requires one represented species
+  and conditions on the labelled copy count. Each component then also
+  requires a `beta` in [−1.95, 3]. Compare evidence only within the same
+  background and conditioning. Both examples are illustrative.
+* One component applies to the entire family. Its positive `weight`
+  contributes to a total of one. At each eligible parent of n tips the
+  X probability is given by `logit(eta) = logit(q) + slope * log2(n / 4)`.
+  The finite `slope` is shared across clades. The baseline q is `within`
+  if all mapped tips of this clade share a species and `mixed` otherwise.
+  Both are required in [0,1]. Zero and one remain fixed. This classification
+  describes mapped descendants and does not identify a donor or date.
+* The report includes component prior weights, posterior weights and
+  log evidence. Impossible components report null evidence and zero
+  posterior mass. An impossible mixture reports only `status: infeasible`.
+  `expected_X` and `probability_any_X` sum over histories exactly.
+  Even a positive rate can produce no realized X. `primary_representative_X`
+  gives the count from the ordinary Viterbi history, or null without it.
+* `--x-draws` accepts 0–65536 (default 256). Zero sets `sample` to null
+  and retains both exact summaries. Positive values use `--support-seed`
+  (default 0) for a separate sample of components, roots and histories.
+  `histogram` stores nonempty count bins and `count_interval_95` gives
+  empirical 2.5% and 97.5% quantiles. `supported_X` counts the `calls`
+  with at least 35% support. Each reports votes, support and an X feature
+  with sorted tip sets for the parent, latent joined pair, observed joined
+  pair and observed other child. This threshold has no guaranteed error
+  rate. Near it, monitor sampling variability. `--support-draws` controls
+  ordinary support separately.
+
+For an empirical prior, run the same example prior with `--x-draws 0`
+once per independent training OG. Fit weights on those documents and
+supply the resulting file with `--x-posterior` on held-out families.
+
+```sh
+python3 benchmarks/generax/x1_fit_prior.py --output trained.json train/*.run.json
+```
+
+The development utility uses a Dirichlet prior with parameters
+`1 + strength * initial_weight` (default strength 2) and holds the
+component grid fixed. Keep related OGs and repeated fits together when
+splitting training and validation sets. The report conditions on fitted
+weights, the chosen topology and the D/T/L parameters.
+
 ### Ancestral DNA conversion
 
 `--conversion-profile ancestral` emits `ancestral_conversion_profile`

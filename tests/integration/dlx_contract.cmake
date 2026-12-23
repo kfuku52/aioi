@@ -350,3 +350,47 @@ string(JSON n LENGTH "${value}" x1_beta_profile surface)
 if(NOT n EQUAL 56 OR NOT beta_type STREQUAL "NULL" OR NOT eta_type STREQUAL "NULL")
     message(FATAL_ERROR "A flat four-tip profile must leave beta and eta unidentified")
 endif()
+
+# A single shared component must reduce to the existing all-root DTLX
+# likelihood. A spike at zero is different from a positive rate with no hit.
+file(WRITE "${work}/prior.json" [=[
+{"background":"dtl","components":[{"weight":1,"within":0,"mixed":0,"slope":0}]}
+]=])
+run(2 evaluate ${inputs} --reconciliation DTLX --x-draws 10)
+run(3 evaluate ${inputs} --reconciliation DTL --x-posterior "${work}/prior.json")
+run(0 evaluate ${inputs} --reconciliation DTLX --x-posterior "${work}/prior.json"
+    --traceback-mode viterbi_derivation --x-draws 64)
+string(JSON mean GET "${value}" x1_posterior expected_X)
+string(JSON any GET "${value}" x1_posterior probability_any_X)
+string(JSON hi GET "${value}" x1_posterior sample count_interval_95 1)
+string(JSON hits GET "${value}" x1_posterior sample histogram 0 draws)
+string(JSON representative TYPE "${value}" x1_posterior primary_representative_X)
+if(NOT mean EQUAL 0 OR NOT any EQUAL 0 OR NOT hi EQUAL 0 OR NOT hits EQUAL 64 OR NOT representative STREQUAL "NUMBER")
+    message(FATAL_ERROR "Zero rate X posterior failed")
+endif()
+file(WRITE "${work}/prior.json" [=[
+{"background":"beta","components":[{"weight":1,"within":0.4,"mixed":0,"slope":0,"beta":-1}]}
+]=])
+run(3 evaluate ${inputs} --reconciliation DTLX --x-posterior "${work}/prior.json")
+run(0 evaluate ${one} --reconciliation DTLX --x-posterior "${work}/prior.json" --x-draws 0)
+string(JSON any GET "${value}" x1_posterior probability_any_X)
+string(JSON sample TYPE "${value}" x1_posterior sample)
+if(NOT any GREATER 0 OR NOT any LESS 1 OR NOT sample STREQUAL "NULL")
+    message(FATAL_ERROR "Positive eta must allow an X-free outcome")
+endif()
+file(WRITE "${work}/prior.json" [=[
+{"background":"dtl","components":[{"weight":0.6,"within":0.2,"mixed":0.5,"slope":0}]}
+]=])
+run(2 evaluate ${inputs} --reconciliation DTLX --x-posterior "${work}/prior.json")
+file(WRITE "${work}/seeded.json" [=[
+{"background":"dtl","components":[{"weight":1,"within":0.1,"mixed":0.5,"slope":0.2}]}
+]=])
+set(seeded_args ${inputs} --reconciliation DLX --x-posterior "${work}/seeded.json"
+    --x-draws 128 --support-draws 0 --support-seed 31)
+run(0 evaluate ${seeded_args})
+string(JSON first GET "${value}" x1_posterior)
+run(0 evaluate ${seeded_args})
+string(JSON second GET "${value}" x1_posterior)
+if(NOT first STREQUAL second)
+    message(FATAL_ERROR "Non-reproducible seeded X posterior")
+endif()

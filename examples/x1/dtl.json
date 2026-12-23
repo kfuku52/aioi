@@ -1,0 +1,13 @@
+{"background": "dtl", "components": [
+  {"weight": 0.5, "within": 0, "mixed": 0, "slope": 0},
+  {"weight": 0.06, "within": 0.05, "mixed": 0.05, "slope": 0},
+  {"weight": 0.08, "within": 0.2, "mixed": 0.2, "slope": 0},
+  {"weight": 0.08, "within": 0.4, "mixed": 0.4, "slope": 0},
+  {"weight": 0.04, "within": 0.8, "mixed": 0.8, "slope": 0},
+  {"weight": 0.05, "within": 0.4, "mixed": 0, "slope": 0},
+  {"weight": 0.05, "within": 0, "mixed": 0.4, "slope": 0},
+  {"weight": 0.05, "within": 0.05, "mixed": 0.6, "slope": 0},
+  {"weight": 0.05, "within": 0.6, "mixed": 0.05, "slope": 0},
+  {"weight": 0.02, "within": 0.1, "mixed": 0.4, "slope": -0.5},
+  {"weight": 0.02, "within": 0.4, "mixed": 0.1, "slope": 0.5}
+]}

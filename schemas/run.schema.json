@@ -465,6 +465,78 @@
         }
       ]
     },
+    "x1_posterior": {
+      "oneOf": [
+        {"$ref": "#/$defs/infeasibleDiagnostic"},
+        {
+          "type": "object",
+          "required": ["status", "affects_primary_fit", "background", "roots", "components", "log_evidence",
+                       "expected_X", "probability_any_X", "primary_representative_X", "sample"],
+          "properties": {
+            "status": {"const": "ok"},
+            "affects_primary_fit": {"const": false},
+            "background": {"enum": ["beta","dtl"]},
+            "roots": {"type": "integer", "minimum": 1},
+            "log_evidence": {"type": "number"},
+            "expected_X": {"type": "number", "minimum": 0},
+            "probability_any_X": {"$ref": "#/$defs/unitInterval"},
+            "primary_representative_X": {"type": ["integer","null"], "minimum": 0},
+            "components": {
+              "type": "array", "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["weight", "within", "mixed", "slope", "posterior", "log_evidence"],
+                "properties": {
+                  "weight": {"$ref": "#/$defs/unitInterval"},
+                  "within": {"$ref": "#/$defs/unitInterval"},
+                  "mixed": {"$ref": "#/$defs/unitInterval"},
+                  "beta": {"type": "number", "minimum": -1.95, "maximum": 3},
+                  "slope": {"type": "number"},
+                  "posterior": {"$ref": "#/$defs/unitInterval"},
+                  "log_evidence": {"type": ["number","null"]}
+                }, "additionalProperties": false
+              }
+            },
+            "sample": {
+              "type": ["object","null"],
+              "required": ["draws", "seed", "histogram", "count_interval_95", "threshold", "supported_X", "calls"],
+              "properties": {
+                "draws": {"type": "integer", "minimum": 1, "maximum": 65536},
+                "seed": {"type": "integer", "minimum": 0},
+                "histogram": {
+                  "type": "array", "minItems": 1,
+                  "items": {
+                    "type": "object", "required": ["count","draws"],
+                    "properties": {
+                      "count": {"type": "integer", "minimum": 0},
+                      "draws": {"type": "integer", "minimum": 1}
+                    }, "additionalProperties": false
+                  }
+                },
+                "count_interval_95": {
+                  "type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer", "minimum": 0}
+                },
+                "threshold": {"const": 0.35},
+                "supported_X": {"type": "integer", "minimum": 0},
+                "calls": {
+                  "type": "array", "items": {
+                    "type": "object", "required": ["votes", "support", "feature"],
+                    "properties": {
+                      "votes": {"type": "integer", "minimum": 1},
+                      "support": {"$ref": "#/$defs/unitInterval"},
+                      "feature": {
+                        "type": "array", "minItems": 5, "maxItems": 5,
+                        "prefixItems": [{"const":"X"}], "items": {"$ref": "#/$defs/copyLineages"}
+                      }
+                    }, "additionalProperties": false
+                  }
+                }
+              }, "additionalProperties": false
+            }
+          }, "additionalProperties": false
+        }
+      ]
+    },
     "x1_beta_profile": {
       "type": "object",
       "required": ["affects_primary_fit", "global_optimum_certified", "beta", "eta",

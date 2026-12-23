@@ -34,6 +34,7 @@ Usage:
 
   aioi evaluate [input options above] [--parameter-mode ml|fixed] [--mad-rooting]
                 --dtl-parameters rates.json --x-rate fixed:0.1 [--x-scope-profile on|nni|off] [--x-root-mixture on|shape|beta|off]
+                [--x-posterior PRIOR.json] [--x-draws 256]
                 [--conversion-profile on|ancestral|both|recurrent|off] [--conversion-mean-length N] [--conversion-distance D]
   aioi infer [evaluate options] [--root-search adaptive|all|fixed]
              [--rate-optimizer legacy|analytic] [--traceback-mode off|viterbi_derivation]
@@ -74,6 +75,8 @@ DLX/DTLX auto and auto-copy estimate eta even for one represented species.
 Use fixed:0 to suppress X1 in the main fit. --x-scope-profile on separately fits within-species
 and mixed-species eta on the returned rooted tree at fixed D/T/L rates
 (constant undated DLX/DTLX). nni also compares a rooted NNI sweep at each fit.
+--x-posterior PRIOR.json averages family-specific X rates across all roots.
+--x-draws 0 skips count intervals and individual calls. Uses --support-seed.
 --x-root-mixture on integrates all root edges and an explicit discrete eta prior
 for a separate mean X count on the returned unrooted DLX/DTLX tree.
 shape also tests three duplication backgrounds conditioned on a single
@@ -173,7 +176,7 @@ aioi::ValidationOptions arguments(int argc, char** argv,aioi::AnalysisOptions* a
             name.erase(2,5); // Canonicalise legacy aliases before duplicate checking.
         if (!seen.insert(name).second) aioi::invalid("Duplicate option: " + name);
         const std::set<std::string> supported{"--species-tree","--gene-tree","--alignment","--mapping","--datatype","--model","--species-quality","--species-metadata","--species-units","--dtl-mode","--reconciliation","--discordance-model","--x-rate","--origin","--ascertainment","--default-detection","--fragmented-weight","--stem-length","--time-unit","--undated-branch-model","--dated-max-step"};
-        const std::set<std::string> analysis_options{"--initial-model","--initial-model-file","--initial-model-mode","--write-model","--omega","--codon-frequencies","--root-model","--root-cycles","--terminal-nni","--root-evidence","--event-support","--support-roots","--support-seed","--support-draws","--mad-rooting","--mad-branch-newton","--mad-branch-brent","--event-stability","--event-decoder","--event-candidates","--event-x-beta","--event-inference","--event-draws","--event-refit-rounds","--event-seed","--parameter-mode","--rate-optimizer","--traceback-mode","--dtl-parameters","--root-search","--max-evaluations","--max-rounds","--max-cpu-seconds","--max-wall-seconds","--branch-optimization","--prefix","--force","--threads","--seed","--frequencies","--exchangeabilities","--kappa","--gamma-shape","--free-rate-rates","--free-rate-weights","--invariant-fraction","--topology-moves","--nni-batching","--positive-start-tree","--nni-prefit","--spr-staging","--spr-stop-gain","--spr-batching","--spr-radius","--candidate-refinements","--sequence-seed","--root-eta-profile","--root-support","--root-cache-mib","--inside-cache-mib","--x-penalty","--x-scope-profile","--x-root-mixture","--conversion-guide","--conversion-search","--conversion-profile","--conversion-mean-length","--conversion-distance","--local-msc","--local-msc-mean","--local-msc-windows","--msc-eta","--msc-eta-strength","--memory-limit","--profile-timing","--progress-log","--progress-interval"};
+        const std::set<std::string> analysis_options{"--initial-model","--initial-model-file","--initial-model-mode","--write-model","--omega","--codon-frequencies","--root-model","--root-cycles","--terminal-nni","--root-evidence","--event-support","--support-roots","--support-seed","--support-draws","--mad-rooting","--mad-branch-newton","--mad-branch-brent","--event-stability","--event-decoder","--event-candidates","--event-x-beta","--event-inference","--event-draws","--event-refit-rounds","--event-seed","--parameter-mode","--rate-optimizer","--traceback-mode","--dtl-parameters","--root-search","--max-evaluations","--max-rounds","--max-cpu-seconds","--max-wall-seconds","--branch-optimization","--prefix","--force","--threads","--seed","--frequencies","--exchangeabilities","--kappa","--gamma-shape","--free-rate-rates","--free-rate-weights","--invariant-fraction","--topology-moves","--nni-batching","--positive-start-tree","--nni-prefit","--spr-staging","--spr-stop-gain","--spr-batching","--spr-radius","--candidate-refinements","--sequence-seed","--root-eta-profile","--root-support","--root-cache-mib","--inside-cache-mib","--x-penalty","--x-scope-profile","--x-root-mixture","--x-posterior","--x-draws","--conversion-guide","--conversion-search","--conversion-profile","--conversion-mean-length","--conversion-distance","--local-msc","--local-msc-mean","--local-msc-windows","--msc-eta","--msc-eta-strength","--memory-limit","--profile-timing","--progress-log","--progress-interval"};
         if (!supported.contains(name)&&(!analysis||!analysis_options.contains(name))) aioi::unsupported("Unsupported option: " + name);
         if(analysis&&name=="--force") {analysis->force=true;continue;}
         if(analysis&&name=="--mad-rooting") {analysis->search.mad_rooting=true;continue;}
@@ -307,6 +310,12 @@ aioi::ValidationOptions arguments(int argc, char** argv,aioi::AnalysisOptions* a
                 if(name=="--root-cache-mib") analysis->search.root_cache={static_cast<std::size_t>(n)*unit,static_cast<std::size_t>(n)*64};
                 else analysis->search.inside_cache={static_cast<std::size_t>(n)*unit,static_cast<std::size_t>(n)*64};
             }
+            else if(name=="--x-draws") {
+                const double n=aioi::parse_number(value,name);
+                if(n<0 || n>65536 || std::floor(n)!=n) aioi::invalid("x-draws must be an integer in [0,65536]");
+                analysis->x_draws=static_cast<std::size_t>(n);
+            }
+            else if(name=="--x-posterior") analysis->x_posterior=value;
             else if(name=="--x-root-mixture") {
                 if(value!="on" && value!="off" && value!="shape" && value!="beta")
                     aioi::unsupported("x-root-mixture must be on, shape, beta or off");

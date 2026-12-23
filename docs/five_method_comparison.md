@@ -1,3 +1,28 @@
+## December 23 — Optional family-level X posterior and beta profiles
+
+Apple M2 Max, AppleClang Release, installed aioi 0.1.59-dev
+(SHA-256 `6ff296efa49a98775487743a95f603081a0824fcf42a1970e250b9a8aabc3c6e`).
+The standing 112 DNA JC inputs in 20 equally weighted families used the
+same NJ starts, one worker, SPR radius five and a 60 s wall ceiling.
+GeneRax used native stopping. The aioi caps were 500,000 evaluations
+and 100 rounds. Actual work varied. All 336 aioi executions were fresh
+on December 23, 2026, 13:41:39–13:45:22 JST. Exact keys and inventories
+matched 224 GeneRax runs on October 13, 2026, 17:18:28–17:19:23 JST.
+The audit verified 560 inventories, peak RSS measurements and command
+contracts, 1,120 RF values and all five family means. Missing, failed,
+partial and timed out were each 0/560. The 560 scientific records and
+336 aioi fit diagnostics and ordered traces matched the preceding
+comparison at 605f6421. These ordinary runs leave the new reports off.
+Concurrent testing and simulations limit interpretation of wall times.
+
+| Method | Version | Success | Reused | Normalized unrooted RF | Family-mean wall s | Peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112/112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.59-dev | 112/112 | 0 | 0.1336 | 0.3772 | 7.59 |
+| aioi DTL | 0.1.59-dev | 112/112 | 0 | 0.1046 | 0.3406 | 7.75 |
+| aioi DTLX | 0.1.59-dev | 112/112 | 0 | 0.0866 | 0.8997 | 9.82 |
+
 ## December 23 — Conditional copy backgrounds and recurrent C search
 
 Apple M2 Max, AppleClang Release, installed aioi 0.1.59-dev

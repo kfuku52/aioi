@@ -56,6 +56,8 @@ struct AnalysisOptions {
     std::string conversion_search="off";
     bool copy_background=false;
     bool beta_profile=false;
+    std::optional<std::filesystem::path> x_posterior;
+    std::optional<std::size_t> x_draws;
 };
 int run_analysis(const AnalysisOptions&,bool infer);
 }
