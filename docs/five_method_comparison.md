@@ -1,3 +1,36 @@
+## December 23 — 0.1.60-dev delivery comparison
+
+Installed aioi 0.1.60-dev and GeneRax 2.1.3 completed all 560 fits
+on December 23, 2026, 16:44:03–16:47:14 JST (190.96 s).
+All 112 cases succeeded across all five methods. Reused, imported,
+missing, failed, partial, timed out, late and error counts were each 0/560.
+
+| Method | Success | RF | Mean wall s | Mean peak RSS MiB | Max peak RSS MiB | Counted evaluations per fit |
+|---|---:|---:|---:|---:|---:|---:|
+| GeneRax DL | 112/112 | 0.1300 | 0.1942 | 11.2884 | 12.25 | unavailable |
+| GeneRax DTL | 112/112 | 0.0981 | 0.1996 | 11.3376 | 12.34 | unavailable |
+| aioi DL | 112/112 | 0.1336 | 0.2667 | 7.5641 | 12.28 | 19,450–208,389 |
+| aioi DTL | 112/112 | 0.1046 | 0.2526 | 7.7280 | 12.06 | 19,781–170,953 |
+| aioi DTLX | 112/112 | 0.0866 | 0.6244 | 9.7374 | 15.39 | 42,007–272,374 |
+
+Normalized unrooted RF, wall time and process peak RSS were averaged
+within families, then equally across 20 families. All five RF means
+match the prior ordinary comparison to four decimals. The
+[independent audit](validation/main-delivery-060-20261223.json) verified all 560
+inventories, commands and process peaks, 224 GeneRax model and rate
+checks, 336 aioi schema, budget and trace checks, 1,120 RF distances
+and five family means.
+
+Each method used the same 104 inside-reuse and eight DL cases with JC DNA,
+NJ starts, seed 0, one worker and SPR radius five. Each fit had a 60 s
+wall ceiling. Conversion was off. GeneRax used native stopping. aioi
+allowed 100 rounds, K=24 and 500,000 evaluations including 29 reserved
+for diagnostics and verification. Consumed time and work differed.
+Method order rotated across inputs. One-minute load on the shared
+M2 Max ranged from 6.86 to 9.94. Local builds, tests and verification
+ran outside the measurement window.
+The single repetition limits conclusions about speed.
+
 ## December 23 — Recurrent DNA performance regression check
 
 The installed Release build ran all five ordinary methods on December 23,

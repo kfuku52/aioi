@@ -1,3 +1,17 @@
+## December 23 — 0.1.60-dev local delivery checks
+
+The supplied source was `88523752` and pre-push main was `f2401722`.
+On macOS arm64, Release passed 115/115 CTests (90 native and 25 reference)
+and the installed version contract. Debug passed 90/90 with ASan and UBSan.
+Both builds included benchmark targets. All 21 specification files
+matched the preserved manifest. Linux checks, including leak
+detection, remain for CI. AppleClang on this Mac lacks LeakSanitizer.
+
+The [five-method comparison](five_method_comparison.md) verified 560/560
+fresh fits, 1,120 RF distances and all five family means. Each RF mean
+matched the prior result to four decimals.
+[Local delivery record](validation/main-delivery-060-20261223.json)
+
 ## December 23 — Six recurrent length trials on the full 502-tip family
 
 RQ-04, RQ-06, RQ-11, RQ-17, RQ-20. [Matched GTR+R4 measurements](validation/xc-branch-502-20261223.md)

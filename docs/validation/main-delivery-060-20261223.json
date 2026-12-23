@@ -1,0 +1,202 @@
+{
+  "version": "0.1.60-dev",
+  "pre_push_main": "f24017227257861933b320006d47343129368e28",
+  "tested_source": "88523752fcf3eb1338fa3c6554c0410367ef432c",
+  "source_provenance": "Supplied commit IDs. Local checks used the versioned project copy without Git or remote access.",
+  "specification_manifest": {
+    "verified_files": 21,
+    "manifest_sha256": "08cfe1fd80278e79652e7382d6fa82f73a723119967c8521fc0ab654725c00fa"
+  },
+  "local_environment": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "cpu": "Apple M2 Max",
+    "compiler": "AppleClang 21.0.0.21000334",
+    "cmake": "3.31.8",
+    "python": "3.12.16",
+    "beagle_cpu": "4.1.0",
+    "beagle_source": "615c85312953c7febffc0d79b213d060e5302412",
+    "cmakelists_sha256": "f9965fb16fc15045335e917a54221f6d063da239f6b3c534d3ea0eabfe225100",
+    "benchmark_targets_enabled": true,
+    "compiler_warnings_per_build": 102
+  },
+  "macos_debug": {
+    "asan_ubsan_tests": 90,
+    "failed": 0,
+    "reference_tests": 0,
+    "cxx_flags": "-g0 -O1",
+    "sanitizers": "AddressSanitizer and UndefinedBehaviorSanitizer with halt_on_error=1. AppleClang does not support detect_leaks=1 here.",
+    "ctest_window": [
+      "2026-12-23T16:34:48+09:00",
+      "2026-12-23T16:43:32+09:00"
+    ],
+    "ctest_seconds": 523.25,
+    "ctest_parallel": 7,
+    "junit_sha256": "dc75e4c4661b4b1166ba8f018dc5851152f84753a01db635c439ca7f7e8a812b"
+  },
+  "macos_release": {
+    "reference_enabled_tests": 115,
+    "native_tests": 90,
+    "reference_tests": 25,
+    "failed": 0,
+    "cxx_flags": "-O3 -DNDEBUG",
+    "ctest_window": [
+      "2026-12-23T16:33:50+09:00",
+      "2026-12-23T16:34:53+09:00"
+    ],
+    "ctest_seconds": 62.71,
+    "ctest_parallel": 5,
+    "junit_sha256": "4ecc7b87140094507b4d9ce58aa93272aae04f9f2a7803d77f3d3e45e190d6ed",
+    "installed_version_contract": "pass",
+    "contract_warning": "CMake developer warning for unset policy CMP0054.",
+    "benchmark_executable_sha256": "7c1cc3500bc7f8f9708d087626180494fd8da58de11b1ac447f226cd0bd7f6de",
+    "installed_libraries_sha256": {
+      "libhmsbeagle-cpu.41.so": "acbee5898fab875dc01ad7324944be35c4e8096244b07ab5aa9689c518af0cf7",
+      "libhmsbeagle.1.dylib": "e756ec9e0ea0394f30b0b68994db83451c50dde5507547863129d8c29c8ec98e"
+    }
+  },
+  "linux": {
+    "status": "left to CI",
+    "local_checks": "None. The GNU time integration subtest skipped on macOS."
+  },
+  "standing": {
+    "status": "verified",
+    "checks": {
+      "complete_cache_inventories": 560,
+      "exact_process_peak_rss": 560,
+      "command_contracts": 560,
+      "generax_model_rate_contract": 224,
+      "independent_RF": 1120,
+      "native_schema_budget_trace": 336,
+      "independent_family_means": 5
+    },
+    "rows": 560,
+    "datasets": 112,
+    "statuses": {
+      "success": 560
+    },
+    "reused": 0,
+    "protocol_sha256": "2bc6446904a271c91c3540e5b4076d3b4ee08d157acbc623384eb47e4ff728cf",
+    "results_sha256": "313fd1fde5973f8e5f140b43ae9a4668d712d0292161ade404c49253390ce52d",
+    "summary_sha256": "4575ae13c24fd84faf92f750e4d5bf432e2591ee7ff6187cc95d94e9b77ac945",
+    "verification_sha256": "9059de768f605ad38441ef3eaf733b5994bdacc1dd732d4895ac6f842e552ce0",
+    "fresh": 560,
+    "fresh_timing_window": [
+      "2026-12-23T16:44:03+09:00",
+      "2026-12-23T16:47:13+09:00"
+    ],
+    "reused_timing_window": [],
+    "imported": 0,
+    "missing": 0,
+    "failed": 0,
+    "partial": 0,
+    "timeout": 0,
+    "late": 0,
+    "errors": 0,
+    "aioi_runs_and_traces_with_expected_version": 336,
+    "session": "20261223T164403-26585f9d",
+    "runner_window": [
+      "2026-12-23T16:44:03.225+09:00",
+      "2026-12-23T16:47:14.183+09:00"
+    ],
+    "wall_seconds": 190.957,
+    "verification_window": [
+      "2026-12-23T16:47:15.093+09:00",
+      "2026-12-23T16:47:39.934+09:00"
+    ],
+    "verification_seconds": 24.841,
+    "shared_host_load": {
+      "one_minute_range": [
+        6.86,
+        9.94
+      ],
+      "samples": 39,
+      "interval_seconds": 5,
+      "concurrent_local_build_test_or_audit": false
+    },
+    "suite": "fair-current-relocated-suite.json",
+    "suite_sha256": "0e9804ecd03d2ec15396983026164fdc891db01d84804094b530a9bfc251a750",
+    "runner_sha256": "44d3303fa70d8978b842285ae211caa26e5323103646763e68260c739a1ca049",
+    "verifier_sha256": "51e12106471c12f3f0ef39c9e1b4936501a5622c09dceb4f123a7cb72cf14453",
+    "generax_version": "2.1.3",
+    "generax_executable_sha256": "41253862cefa911e09a4f075521f3cfc5fbc982ec79fe32307ae8c35c099b4b7",
+    "protocol": {
+      "inputs": "104 inside-reuse cases plus two prefixes for each of four DL families. Unmodified scratch mirror with two read-only cohort links, fresh cache and --no-import.",
+      "families": 20,
+      "all_five_success": 112,
+      "timing_epoch": "recorded-host-v1",
+      "repetitions": 1,
+      "worker_threads": 1,
+      "seed": 0,
+      "fit": "JC DNA, shared NJ starts, ML, conversion off, rotating order, SPR radius 5. GeneRax used native stopping with post-search traceback off. aioi root support was off.",
+      "wall_limit_seconds_per_fit": 60.0,
+      "aioi_max_rounds": 100,
+      "aioi_candidate_refinements": 24,
+      "aioi_search_cap": 499971,
+      "aioi_total_cap": 500000,
+      "evaluation_counts": "aioi includes diagnostics and final verification. GeneRax has no comparable count. Time and work consumed varied."
+    },
+    "aggregation": "Equal family means of normalized unrooted RF, wall seconds and process peak RSS. Maxima and evaluation ranges cover all 112 fits per method.",
+    "measurements": [
+      {
+        "method": "GeneRax_DL",
+        "success": 112,
+        "unrooted_rf_normalized": 0.129993401,
+        "wall_seconds": 0.194185,
+        "peak_rss_mib": 11.288379,
+        "max_peak_rss_mib": 12.25,
+        "max_wall_seconds": 0.709631,
+        "counted_evaluations": null
+      },
+      {
+        "method": "GeneRax_DTL",
+        "success": 112,
+        "unrooted_rf_normalized": 0.098070796,
+        "wall_seconds": 0.199635,
+        "peak_rss_mib": 11.337598,
+        "max_peak_rss_mib": 12.34375,
+        "max_wall_seconds": 0.720293,
+        "counted_evaluations": null
+      },
+      {
+        "method": "aioi_DL",
+        "success": 112,
+        "unrooted_rf_normalized": 0.133551094,
+        "wall_seconds": 0.266681,
+        "peak_rss_mib": 7.564063,
+        "max_peak_rss_mib": 12.28125,
+        "max_wall_seconds": 1.787671,
+        "counted_evaluations": [
+          19450,
+          208389
+        ]
+      },
+      {
+        "method": "aioi_DTL",
+        "success": 112,
+        "unrooted_rf_normalized": 0.104577206,
+        "wall_seconds": 0.252642,
+        "peak_rss_mib": 7.728027,
+        "max_peak_rss_mib": 12.0625,
+        "max_wall_seconds": 1.588402,
+        "counted_evaluations": [
+          19781,
+          170953
+        ]
+      },
+      {
+        "method": "aioi_DTLX",
+        "success": 112,
+        "unrooted_rf_normalized": 0.086614348,
+        "wall_seconds": 0.624389,
+        "peak_rss_mib": 9.737402,
+        "max_peak_rss_mib": 15.390625,
+        "max_wall_seconds": 2.622245,
+        "counted_evaluations": [
+          42007,
+          272374
+        ]
+      }
+    ],
+    "comparison": "All five RF means match the prior ordinary panel at four decimals. Only aggregate RF was compared with the earlier build. One repetition on a shared host limits timing conclusions."
+  }
+}
