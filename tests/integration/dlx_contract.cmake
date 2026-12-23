@@ -340,3 +340,13 @@ string(JSON added GET "${value}" conversion_search guide_moves)
 if(NOT recovered STREQUAL full OR NOT full GREATER missed OR NOT added EQUAL 1)
     message(FATAL_ERROR "Masked guide failed to recover the full-data winner")
 endif()
+
+run(3 evaluate ${inputs} --reconciliation DTLX --x-root-mixture beta)
+run(0 evaluate ${one} --reconciliation DTLX --x-root-mixture beta --x-rate fixed:0
+    --parameter-mode fixed --dtl-parameters "${work}/zero.json")
+string(JSON beta_type TYPE "${value}" x1_beta_profile beta)
+string(JSON eta_type TYPE "${value}" x1_beta_profile eta)
+string(JSON n LENGTH "${value}" x1_beta_profile surface)
+if(NOT n EQUAL 56 OR NOT beta_type STREQUAL "NULL" OR NOT eta_type STREQUAL "NULL")
+    message(FATAL_ERROR "A flat four-tip profile must leave beta and eta unidentified")
+endif()

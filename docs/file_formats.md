@@ -778,6 +778,16 @@ replays the ordinary score and mixture outside the search budget.
 The existing conversion profiles, support and root-average diagnostics
 remain optional. Their conditioning stays as documented above.
 
+### Continuous split profile
+
+For one represented species, `--x-root-mixture beta` adds
+`x1_beta_profile`. The 56-point surface sums over all roots and
+histories on the fixed unrooted topology. Alternating bounded
+refinement estimates beta in [−1.95,3] and eta in [0,1]. Flat slices
+report null. The no-X score has its own beta fit. The gain is
+descriptive. A global optimum is not certified. This count-conditioned
+topology likelihood does not replace the DTL likelihood.
+
 ### Single-species duplication backgrounds
 
 For a single represented species `--x-root-mixture shape` adds

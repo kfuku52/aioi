@@ -465,6 +465,29 @@
         }
       ]
     },
+    "x1_beta_profile": {
+      "type": "object",
+      "required": ["affects_primary_fit", "global_optimum_certified", "beta", "eta",
+                   "log_best", "log_no_x", "gain_over_no_x", "surface"],
+      "properties": {
+        "affects_primary_fit": {"const": false},
+        "global_optimum_certified": {"const": false},
+        "beta": {"type": ["number","null"], "minimum": -1.95, "maximum": 3},
+        "eta": {"type": ["number","null"], "minimum": 0, "maximum": 1},
+        "log_best": {"type": "number"}, "log_no_x": {"type": "number"},
+        "gain_over_no_x": {"type": "number", "minimum": 0},
+        "surface": {
+          "type": "array", "minItems": 56, "maxItems": 56,
+          "items": {
+            "type": "object", "required": ["beta", "eta", "log_probability"],
+            "properties": {
+              "beta": {"type": "number", "minimum": -1.95, "maximum": 3},
+              "eta": {"$ref": "#/$defs/unitInterval"}, "log_probability": {"type": "number"}
+            }, "additionalProperties": false
+          }
+        }
+      }, "additionalProperties": false
+    },
     "x1_copy_background": {
       "type": "object",
       "required": ["conditioning", "affects_primary_fit", "mean_X", "mean_eta",

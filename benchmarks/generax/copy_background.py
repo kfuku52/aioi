@@ -76,7 +76,7 @@ def verify(exe):
                 assert abs(b["weight"] - s / mass[j].sum()) < 1e-8
 
 
-def draw(exe, task):
+def draw(exe, task, mode="shape"):
     k, eta, rep = task
     rng = random.Random(2026122302 + 10000 * k + rep)
     labels = [f"g{i}" for i in range(32)]
@@ -137,9 +137,11 @@ def draw(exe, task):
             "--root-support",
             "off",
             "--x-root-mixture",
-            "shape",
+            mode,
         ]
         data = json.loads(subprocess.check_output(cmd, cwd=d, timeout=60))
+    if mode == "beta":
+        return data["x1_beta_profile"]
     fit = data["x1_copy_background"]
     return {
         "model": NAMES[k],

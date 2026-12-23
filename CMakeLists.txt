@@ -30,6 +30,7 @@ add_library(aioi_core
     src/reconciliation/dtl_graft.cpp
     src/reconciliation/undated.cpp
     src/reconciliation/x1_profile.cpp
+    src/reconciliation/x1_hierarchy.cpp
     src/io/json.cpp
     src/cli/history_io.cpp
     src/reconciliation/event_decision.cpp

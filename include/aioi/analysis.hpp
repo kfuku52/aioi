@@ -55,6 +55,7 @@ struct AnalysisOptions {
     bool conversion_guide=false;
     std::string conversion_search="off";
     bool copy_background=false;
+    bool beta_profile=false;
 };
 int run_analysis(const AnalysisOptions&,bool infer);
 }

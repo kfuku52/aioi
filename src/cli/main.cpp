@@ -33,7 +33,7 @@ Usage:
   aioi --version
 
   aioi evaluate [input options above] [--parameter-mode ml|fixed] [--mad-rooting]
-                --dtl-parameters rates.json --x-rate fixed:0.1 [--x-scope-profile on|nni|off] [--x-root-mixture on|shape|off]
+                --dtl-parameters rates.json --x-rate fixed:0.1 [--x-scope-profile on|nni|off] [--x-root-mixture on|shape|beta|off]
                 [--conversion-profile on|ancestral|both|recurrent|off] [--conversion-mean-length N] [--conversion-distance D]
   aioi infer [evaluate options] [--root-search adaptive|all|fixed]
              [--rate-optimizer legacy|analytic] [--traceback-mode off|viterbi_derivation]
@@ -77,7 +77,8 @@ and mixed-species eta on the returned rooted tree at fixed D/T/L rates
 --x-root-mixture on integrates all root edges and an explicit discrete eta prior
 for a separate mean X count on the returned unrooted DLX/DTLX tree.
 shape also tests three duplication backgrounds conditioned on a single
-represented species and its observed number of copies.
+represented species and its observed number of copies. beta profiles a continuous
+split model and X1 eta for a single represented species.
 --conversion-profile on compares zero vs one same-species terminal DNA copy tract
 in constant undated DTLX. ancestral tests copying between disjoint internal
 gene clades sharing a species LCA. both reports both profiles. recurrent allows multiple
@@ -307,10 +308,11 @@ aioi::ValidationOptions arguments(int argc, char** argv,aioi::AnalysisOptions* a
                 else analysis->search.inside_cache={static_cast<std::size_t>(n)*unit,static_cast<std::size_t>(n)*64};
             }
             else if(name=="--x-root-mixture") {
-                if(value!="on" && value!="off" && value!="shape")
-                    aioi::unsupported("x-root-mixture must be on, shape or off");
+                if(value!="on" && value!="off" && value!="shape" && value!="beta")
+                    aioi::unsupported("x-root-mixture must be on, shape, beta or off");
                 analysis->x_root_mixture=value!="off";
                 analysis->copy_background=value=="shape";
+                analysis->beta_profile=value=="beta";
             }
             else if(name=="--x-scope-profile") {
                 if(value!="on" && value!="nni" && value!="off") aioi::unsupported("x-scope-profile must be on, nni or off");

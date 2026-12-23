@@ -1,5 +1,6 @@
 #include "aioi/version.hpp"
 #include "aioi/detail/x1_profile.hpp"
+#include "aioi/detail/x1_hierarchy.hpp"
 #include "aioi/detail/conversion.hpp"
 #include "aioi/detail/conversion_search.hpp"
 #include "aioi/detail/model_start.hpp"
@@ -337,8 +338,8 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
     if(options.x_root_mixture && (!x1 || report.dtl_mode!="undated" ||
        report.undated_branch_model!="constant" || options.memory_limit))
         unsupported("--x-root-mixture requires constant undated DLX/DTLX without --memory-limit");
-    if(options.copy_background && represented_species!=1)
-        unsupported("--x-root-mixture shape requires exactly one represented species");
+    if((options.copy_background || options.beta_profile) && represented_species!=1)
+        unsupported("--x-root-mixture shape or beta requires exactly one represented species");
     if(options.x_scope_profile && (!x1 || report.dtl_mode!="undated" ||
        report.undated_branch_model!="constant" || options.memory_limit))
         unsupported("--x-scope-profile on requires constant undated DLX/DTLX without --memory-limit");
@@ -1247,9 +1248,10 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
     // Release it before the primary estimator's rate diagnostics.
     Json scope_profile,scope_nni,conversion;
     const Json infeasible_profile=Json::Object{{"status",std::string("infeasible")}};
-    Json root_mixture,copy_background;
+    Json root_mixture,copy_background,beta_profile;
     if(options.x_root_mixture) {
         if(progress) progress->analysis_state("x1_root_mixture",result);
+        if(options.beta_profile) beta_profile=detail::x1_beta_profile(result.tree);
         if(options.copy_background) copy_background=detail::x1_copy_background(result.tree);
         root_mixture=detail::x1_root_mixture(dynamic_cast<const UndatedDtl&>(*final_dtl),result.tree);
     }
@@ -1407,6 +1409,7 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
         if(eta==1. && options.input.x_rate=="auto")
             report.warnings.emplace_back("X1 eta reached its upper bound. Inspect within-species and overlapping copy blocks before interpreting discordance.");
     }
+    if(options.beta_profile) out<<",\"x1_beta_profile\":"<<beta_profile.dump();
     if(options.copy_background) out<<",\"x1_copy_background\":"<<copy_background.dump();
     if(options.x_root_mixture) out<<",\"x1_root_mixture\":"<<root_mixture.dump();
     if(options.x_scope_profile) out<<",\"x1_scope_profile\":"<<scope_profile.dump();

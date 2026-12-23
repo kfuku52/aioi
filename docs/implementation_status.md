@@ -1,3 +1,15 @@
+## December 23 — Continuous single-species split profile
+
+RQ-04, RQ-06, RQ-17. The optional beta profile computes normalized
+labelled split probabilities including virtual joins. Release build
+and dlx_contract passed. [Forward enumeration](../benchmarks/generax/x1_beta_check.py)
+over 945 six-copy histories' source trees matched 105 unrooted topologies
+under two rootings and 56 parameter pairs within 1e-9. Among 300
+32-copy nulls and 300 eta=0.4 controls, 2 and 5 respectively gained
+more than two log units over eta zero. The archived OG0000035 NNI
+input gave beta −0.642, eta 1 and a gain of 1.782. The two parameters
+can be weakly identified. This is a diagnostic only.
+
 ## December 23 — Matched recurrent search validation
 
 RQ-04, RQ-06, RQ-11, RQ-17. [Paired tests and empirical endpoints](validation/recurrent-search-20261223.md)
