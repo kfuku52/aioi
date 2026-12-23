@@ -1,0 +1,263 @@
+--- a/include/aioi/detail/clade_rec_bound.hpp
++++ b/include/aioi/detail/clade_rec_bound.hpp
+@@ -44,6 +44,16 @@
+         Row envelope;
+     };
+
++public:
++    // Only make() can certify the model context for across-fit reuse.
++    struct Generation {
++        std::shared_ptr<const void> context;
++        DtlParameters rates;
++    };
++    const Generation& generation() const noexcept { return generation_; }
++    const Tree& source() const noexcept { return gene_; }
++private:
++    Generation generation_{};
+     const Tree& gene_;
+     std::vector<NodeId> order_, first_, last_;
+     std::vector<Branch> branch_;
+--- a/src/reconciliation/undated.cpp
++++ b/src/reconciliation/undated.cpp
+@@ -1566,6 +1566,7 @@
+     auto bound=std::unique_ptr<CladeRecBound>(
+         new CladeRecBound(tree,p.species,p.mapping,p.parameters,&model,nullptr));
+     if(!bound->ready_) return {};
++    bound->generation_={p.context,p.parameters};
+     return bound;
+ }
+ std::unique_ptr<UndatedDtl> UndatedDtl::positive_nni_worker() const {
+--- a/src/search/spr_clade.hpp
++++ b/src/search/spr_clade.hpp
+@@ -88,8 +88,9 @@
+
+     // Walk backwards over complete source postorder intervals. A missing
+     // edge or changed cut can still leave smaller subclades (including tips).
++    template<class Lookup=std::nullptr_t>
+     bool floors(CladeRecBound& bound,std::span<const SprMove> moves,std::vector<double>& out,
+-                std::span<const unsigned char> mask={}) const {
++                std::span<const unsigned char> mask={},Lookup lookup=nullptr) const {
+         out.assign(moves.size(),-INFINITY);
+         for(std::size_t end=moves.size();end;) {
+             if(CpuBudget::expired()) return false;
+@@ -109,7 +110,10 @@
+             }
+             if(!complete) {--end;continue;}
+             // Absolute conditioned R, already including the copy correction.
+-            std::fill_n(out.data()+begin,n,floor(bound.upper(cut,v)));
++            if constexpr(std::is_same_v<Lookup,std::nullptr_t>)
++                std::fill_n(out.data()+begin,n,floor(bound.upper(cut,v)));
++            else
++                std::fill_n(out.data()+begin,n,lookup(cut,v,begin,end));
+             end=begin;
+         }
+         return true;
+--- a/src/search/nni.cpp
++++ b/src/search/nni.cpp
+@@ -23,6 +23,7 @@
+ #include "spr_dtl_scores.hpp"
+ #include "spr_boundary.hpp"
+ #include "spr_clade.hpp"
++#include "clade_fit_reuse.hpp"
+ #include <algorithm>
+ #include <array>
+ #include <atomic>
+@@ -1720,6 +1721,8 @@
+                 options.max_evaluations-result.evaluations>=small_spr_minimum &&
+                 has_placements(small_spr_minimum);
+         };
++        // One const source per round. The mutable incumbent can be refitted.
++        detail::CladeFitReuse fit_reuse;
+         std::map<std::size_t,Candidate> fitted_spr;
+         auto scan_spr=[&](std::size_t radius, bool learn, bool filter, ProgressWork* rescore=nullptr) {
+             std::optional<ProgressPhase> progress_phase;
+@@ -1981,6 +1984,9 @@
+                 } catch(const std::bad_alloc&) {clade.reset();}
+                 if(stop_cpu()) return false;
+             }
++            const bool reuse=clade && compact_ranked &&
++                fit_reuse.begin(*clade,seq.compressed_patterns(),seq.current_substitution(),model.eta,
++                                *size,streamed_spr_prefix,rescore!=nullptr);
+             std::vector<SprMove> panel;
+             std::vector<std::optional<ReconciliationScore>> fixed_scores;
+             std::vector<std::optional<double>> screened;
+@@ -1991,6 +1997,7 @@
+             const auto filter_panel=[&](std::vector<double>& floors) {
+                 auto values=can_screen && zero_edges && !rescore ?
+                     batch->filter_zero_edges(panel,std::move(floors),*zero_edges,result.score.sequence) :
++                    reuse && clade ? fit_reuse.filter(*batch,panel,floors) :
+                     batch->filter(panel,floors);
+                 if(!values) {stop_cpu();return false;}
+                 result.spr_scoring_workers_used=std::max(result.spr_scoring_workers_used,batch->workers_used());
+@@ -2005,6 +2012,7 @@
+                         if(value && !std::isfinite(*value)) return false;
+                     }
+                 }
++                if(reuse && clade) fit_reuse.finish(*clade,ordinal,floors,*values);
+                 screened=std::move(*values);
+                 return true;
+             };
+@@ -2023,6 +2031,7 @@
+                     const auto limit=std::min<std::size_t>(remaining,seed?1024:320'000);
+                     detail::SprClade screen{std::min(original_score,best.score.objective),prior};
+                     if(!detail::SprClade::append(*ahead,panel,limit)) {stop_cpu();return false;}
++                    if(reuse) fit_reuse.panel();
+                     if(seed) floors.assign(limit,-INFINITY);
+                     else {
+                         if(compact_ranked) {
+@@ -2030,7 +2039,12 @@
+                             for(unsigned k=0;k<3;++k)
+                                 ranks[k]=detail::candidate_component(spr_prefixes[k].front().score,k);
+                         }
+-                        if(!screen.floors(*clade,panel,floors,clade_protected)) {stop_cpu();return false;}
++                        if(reuse) {
++                            if(!fit_reuse.floors(screen,*clade,panel,floors,clade_protected,ordinal,
++                                                 exploratory_ordinals,fitted,fitted_spr.end())) {
++                                stop_cpu();return false;
++                            }
++                        } else if(!screen.floors(*clade,panel,floors,clade_protected)) {stop_cpu();return false;}
+                         if(compact_ranked)
+                             detail::SprClade::protect(floors,ordinal,streamed_spr_prefix,
+                                                       exploratory_ordinals,fitted,fitted_spr.end());
+@@ -2154,6 +2168,7 @@
+                     // Only lookahead has advanced. Rebuild any partially filled
+                     // sequence workspace before resuming at this same move.
+                     const auto fallback=[&] {
++                        fit_reuse.clear();
+                         clade.reset();
+                         ahead.reset();
+                         batch.reset();
+--- a/tests/unit/spr_boundary_tests.cpp
++++ b/tests/unit/spr_boundary_tests.cpp
+@@ -1,5 +1,6 @@
+ #include "spr_boundary.hpp"
+ #include "spr_clade.hpp"
++#include "clade_fit_reuse.hpp"
+ #include "aioi/detail/candidate_selection.hpp"
+ #include <bit>
+ #include <cmath>
+@@ -391,6 +392,108 @@
+     }
+ }
+
++// Exercise the same proof storage and native filter as the two compact scans.
++// High component cutoffs deliberately give the filter many provable drops.
++void fit_controls(const Fixture& x) {
++    UndatedDtl initial(x.species,x.quality,x.mapping,x.rates);
++    auto first=CladeRecBound::make(x.tree,initial);
++    const auto patterns=compress_patterns(x.data);
++    const auto mask=SprClade::protected_edges(x.tree);
++    const auto nni=NniCandidates(x.tree).size().value();
++    constexpr std::size_t offset=1024;
++    SprCandidates cursor(x.tree);
++    std::vector<SprMove> panel;
++    require(first && cursor.skip_deferred(offset)==offset && SprClade::append(cursor,panel,prefix),
++            "Missing replay controls");
++    const auto total=offset+prefix;
++    const SprClade base{-100.,0.,std::array{-100.,-110.,-1.}};
++    SprScoringActivity activity;
++    SprSequenceLikelihood batch(x.tree,patterns,x.model,0,8,&activity);
++    const std::map<std::size_t,int> none;
++    const auto record=[&](CladeFitReuse& store) {
++        require(store.begin(*first,patterns,x.model,0.,total,nni,false),"Record admission");
++        std::vector<double> floors;
++        store.panel();
++        require(store.floors(base,*first,panel,floors,mask,offset,{},none.begin(),none.end()),"Record floors");
++        auto scores=store.filter(batch,panel,floors);
++        require(scores && scores->size()==prefix,"Short first panel");
++        store.finish(*first,offset,floors,*scores);
++        require(store.stats.records>0 && store.stats.records<prefix && store.stats.bytes<=192u*1024*1024,
++                "Unbounded or empty record set");
++    };
++    const auto run=[&](bool change_r,bool change_s,bool open=false,bool lower=false) {
++        CladeFitReuse store;
++        record(store);
++        auto next=initial.with_parameters(change_r?DtlParameters{.37,0.,.53}:x.rates);
++        auto fresh=CladeRecBound::make(x.tree,*next);
++        auto bound=CladeRecBound::make(x.tree,*next);
++        require(bound && fresh,"Missing changed rate bounds");
++        auto model=x.model;
++        if(change_s) model.rates[1]=std::nextafter(model.rates[1],INFINITY);
++        const auto active=store.begin(*bound,patterns,model,0.,total,nni,true);
++        require(store.stats.r==!change_r && store.stats.s==!change_s && active==(!change_r || !change_s),
++                "Wrong independent fit generation");
++        if(!active) return;
++        auto screen=base;
++        if(open) (*screen.ranks)[2]=-INFINITY;
++        if(lower) (*screen.ranks)[1]=-1.e9;
++        const std::map<std::size_t,int> fitted{{offset+3100,0},{total-12,0}};
++        const std::array explore{nni+offset+2200,nni+total-420};
++        std::vector<double> floors,expected;
++        store.panel();
++        require(store.floors(screen,*bound,panel,floors,mask,offset,explore,fitted.begin(),fitted.end()) &&
++                screen.floors(*fresh,panel,expected,mask),"Replay floors");
++        require(floors==expected,"Wrong regenerated ceiling");
++        SprClade::protect(floors,offset,nni,explore,fitted.begin(),fitted.end());
++        SprSequenceLikelihood live(x.tree,patterns,model,0,8,&activity),full(x.tree,patterns,model,0,8,&activity);
++        auto scores=store.filter(live,panel,floors);
++        const auto reference=full.filter(panel,floors);
++        require(scores && reference && scores->size()==prefix && *scores==*reference,"Changed midpoint or drop");
++        require((store.stats.rskip!=0)==(!change_r && !open) &&
++                (store.stats.sskip!=0)==(!change_s && !open && !lower),"Wrong shortcuts");
++        std::cout<<"fit_controls tips="<<patterns.taxa.size()<<" R="<<store.stats.r<<" S="<<store.stats.s
++                 <<" open="<<open<<" lower="<<lower<<" groups="<<store.stats.records
++                 <<" certified="<<store.stats.certified<<" Rskip="<<store.stats.rskip
++                 <<" Sskip="<<store.stats.sskip<<" protected="<<store.stats.protected_rows<<'\n';
++        for(std::size_t i=0;i<prefix;++i) {
++            const auto m=panel[i];
++            if(fitted.contains(i+offset) || std::ranges::find(explore,nni+i+offset)!=explore.end() ||
++               (!mask.empty() && (mask[m.pruned] || mask[m.target])))
++                require(floors[i]==-INFINITY && (*scores)[i],"Lost a protected row");
++        }
++    };
++    run(false,false);
++    run(true,false);
++    run(false,true);
++    run(true,true);
++    run(false,false,true);
++    run(false,false,false,true);
++
++    CladeFitReuse store;
++    record(store);
++    // Even identical endpoints must miss at shifted legal ordinals.
++    require(store.begin(*first,patterns,x.model,0.,total,nni,true),"Missing shifted control");
++    std::vector<double> shifted;
++    store.panel();
++    require(store.floors(base,*first,panel,shifted,mask,offset-1,{},none.begin(),none.end()) &&
++            store.filter(batch,panel,shifted) && !store.stats.rskip && !store.stats.sskip,
++            "Wrong ordinal hit");
++    record(store);
++    auto other=x.tree;
++    other.nodes[panel[0].target].length=.099;
++    auto changed=CladeRecBound::make(other,initial);
++    require(changed && !store.begin(*changed,patterns,x.model,0.,total,nni,true) &&
++            !store.begin(*first,patterns,x.model,.01,total,nni,true) &&
++            !store.begin(*first,patterns,x.model,0.,total-1,nni,true) &&
++            !store.begin(*first,patterns,x.model,0.,total,nni+1,true),"Changed source or stream");
++    UndatedDtl external(x.species,x.quality,x.mapping,x.rates);
++    auto independent=CladeRecBound::make(x.tree,external);
++    auto other_patterns=patterns;
++    other_patterns.weights.front()+=1.;
++    require(independent && !store.begin(*independent,other_patterns,x.model,0.,total,nni,true),
++            "Unrelated mapping or pattern owner hit");
++}
++
+ double after_drop() {
+     const auto& counters=TimingSession::current()->counters();
+     return counters[static_cast<std::size_t>(TimingCounter::spr_dominated_bounds)]?601.:0.;
+@@ -470,6 +573,7 @@
+             mask[cherry] && mask[parent(cherry)] && mask[tips[2048]] && mask[parent(tips[2050])],
+             "Missing suppression, fusion or graft protection");
+     clade_replay(x);
++    fit_controls(x);
+ }
+
+ void activated_screen() {
+@@ -555,6 +659,7 @@
+     admission(x);
+     clade_guards(x);
+     clade_replay(x);
++    fit_controls(x);
+     activated_screen();
+     grow_team(x);
+     replay(x);

@@ -1,0 +1,140 @@
+--- a/src/search/nni.cpp
++++ b/src/search/nni.cpp
+@@ -1,4 +1,13 @@
+ #include <cstdlib>
++#include <cstdio>
++#include <chrono>
++// Scratch experiment only. Apply to both arms in a disposable source copy.
++namespace {
++using FitClock=std::chrono::steady_clock;
++long long fit_ns(FitClock::time_point t) {
++    return std::chrono::duration_cast<std::chrono::nanoseconds>(FitClock::now()-t).count();
++}
++}
+ #include <map>
+ #include "aioi/version.hpp"
+ #include "aioi/detail/restart.hpp"
+@@ -995,7 +1004,7 @@
+         options.optimize_branches&&options.topology_moves=="spr"&&options.spr_radius==0&&
+         !options.mad_rooting&&!model.local_msc;
+     const bool adaptive=options.spr_adaptive_fitting&&expand_on_stall;
+-    if(!all_branches(adaptive?1:2)) return result;
++    // Preserve the supplied source lengths until the first SPR scan.
+     if(model.probe_distant_tips && options.optimize_branches && options.topology_moves=="spr" &&
+        options.spr_radius==0 && result.evaluations<options.max_evaluations && !MemoryBudget::current()) {
+         ProgressPhase phase("tip_spr_probe");
+@@ -1051,7 +1060,7 @@
+     if(model.fit_sequence_parameters) {
+         ProgressPhase progress_phase("sequence_parameter_fitting");
+         if(!model.fit_sequence_parameters(result.tree,result.score,result.evaluations,options.max_evaluations)) {result.budget_exhausted=true;result.stop_reason=evaluation_limit_reason();return result;}
+-        trace("initial-DNA-parameters");if(!all_branches(adaptive?1:2)) return result;
++        trace("initial-DNA-parameters");
+     }
+     // On a poor starting tree, estimating a rate as exactly zero can lock out
+     // useful topology changes. First optimize the supplied positive-rate model,
+@@ -1735,7 +1744,8 @@
+             const bool fixed_broad_batch=!can_refit && !radius && large_broad_spr &&
+                 (model.eta==0 || lossless_broad || (taxa>=8192 && options.spr_scoring_workers>=8)) &&
+                 options.max_evaluations-result.evaluations>=current.nodes.size();
+-            const auto size=(can_refit||track_work||fixed_broad_batch)?candidates.unrestricted_size():std::nullopt;
++            auto size=(can_refit||track_work||fixed_broad_batch)?candidates.unrestricted_size():std::nullopt;
++            if(!radius && size && *size>321024) size=321024;
+             if(rescore && (!size || size!=streamed_spr_total))
+                 throw Error(ExitCode::numerical,"SPR neighborhood changed during rescoring");
+             const bool keep_ranked=can_refit&&(rescore||!size||*size<=options.max_evaluations-result.evaluations);
+@@ -2117,7 +2127,9 @@
+             NodeId previous_cut=current.root;
+             // Known zeros still advance both cursors and consume one
+             // evaluation, without materializing a tree at either cursor.
+-            while((lossless || ahead) ? candidates.next_deferred() : candidates.next()) {
++            std::size_t control_drops=0;
++            while((!compact_ranked || ordinal<*size) &&
++                  ((lossless || ahead) ? candidates.next_deferred() : candidates.next())) {
+                 if(track_work&&!size) work.observe(candidates.completed_prune_entries());
+                 const auto move=candidates.move();
+                 // A near-empty final cut costs a full per-target reverse pass.
+@@ -2212,6 +2224,7 @@
+                         if(!rescore) result.topology_candidates+=count-1;
+                         ordinal+=count;
+                         readout+=count-1;
++                        control_drops+=count;
+                         timing_count(TimingCounter::spr_dominated_bounds,count);
+                         if(track_work) work.observe((rescore?streamed_spr_prefix:0)+result.evaluations-scan_start);
+                         progress_poll();
+@@ -2297,7 +2310,17 @@
+             if(compact_ranked) {
+                 if(ordinal!=*streamed_spr_total || fitted!=fitted_spr.end())
+                     throw Error(ExitCode::numerical,"Streamed SPR size changed during ranking");
++                std::fprintf(stderr,"pass=%d clade=%d size=%zu prefix=%zu fitted=%zu dropped=%zu mask=%zu best=%.17g\n",
++                    int(rescore!=nullptr),int(bool(clade)),ordinal,streamed_spr_prefix,fitted_spr.size(),control_drops,
++                    std::size_t(std::count(clade_protected.begin(),clade_protected.end(),1)),best.score.objective);
+                 restore_ranked(fitted_spr);
++                for(std::size_t i=0;i<retained_spr_ordinals.size();++i) {
++                    const auto& entry=ranked[streamed_spr_prefix+i];
++                    const auto& score=entry.score;
++                    std::fprintf(stderr,"rank %zu %zu %.17g %.17g %.17g %.17g %.17g\n",
++                        retained_spr_ordinals[i],entry.source.index(),score.sequence,score.reconciliation,
++                        score.ascertainment_correction,score.parameter_prior,score.objective);
++                }
+             }
+             return true;
+         };
+@@ -2499,7 +2522,9 @@
+                 if(staged) ranked.erase(std::remove_if(ranked.begin(),ranked.end(),[](const Candidate& entry) {
+                     return std::holds_alternative<SprMove>(entry.source);
+                 }),ranked.end());
++                const auto scan_begin=FitClock::now();
+                 if(!scan_spr(local_round?4:options.spr_radius,false,false)) {commit();return result;}
++                std::fprintf(stderr,"scan_ns=%lld\n",fit_ns(scan_begin));
+             }
+             completed_neighborhood=!short_gain&&!local_round;
+         }
+@@ -2685,13 +2710,17 @@
+             }
+         }
+         bool free_rate_plateau=false;
+-        if(can_refit&&best.score.objective<=original_score+1e-8) {
++        // Enter the production refit and rescoring path even after gains.
++        if(can_refit && streamed_spr_total) {
++            const auto fit_begin=FitClock::now();
++            const auto old_updates=result.branch_updates;
+             // Finish the current tree's alternating optimization before
+             // spending work on broader branch-refined topology proposals.
+             const double before=result.score.objective;parameters_active=true;
+             if(!fit()||!all_branches(adaptive?3:8)) return result;
+             const double continuous_gain=result.score.objective-before;
+-            if(continuous_gain>(fit_free_rate?free_rate_round_tolerance:1e-7)) {
++            std::fprintf(stderr,"fit_ns=%lld gain=%.17g updates=%zu\n",fit_ns(fit_begin),continuous_gain,result.branch_updates-old_updates);
++            if(!streamed_spr_total && continuous_gain>(fit_free_rate?free_rate_round_tolerance:1e-7)) {
+                 // No move improved the tree. Try two more alternating fits
+                 // before rebuilding a large neighborhood. Even if they stall,
+                 // the updated model must go through another topology search.
+@@ -2727,6 +2756,7 @@
+             best={result.tree,result.score,"none",model.eta};
+             if(streamed_spr_total) {
+                 ProgressPhase phase("candidate_rescoring");
++                const auto replay_begin=FitClock::now();
+                 ProgressWork work("candidate",streamed_spr_prefix+*streamed_spr_total);
+                 recheck_small_spr_ranks=false;
+                 if(options.stream_nni && taxa>=4096 && nni_scoring_eligible &&
+@@ -2746,7 +2776,20 @@
+                 }
+                 ranked.resize(streamed_spr_prefix);
+                 invalid_streamed_score=false;
++                const auto replay_spr=FitClock::now();
+                 if(!scan_spr(0,false,false,&work)) {commit();return result;}
++                const auto spr_time=fit_ns(replay_spr);
++                std::fprintf(stderr,"replay_spr_ns=%lld replay_ns=%lld\n",spr_time,fit_ns(replay_begin));
++#if __has_include("clade_fit_reuse.hpp")
++                const auto& stats=fit_reuse.stats;
++                std::fprintf(stderr,"R=%d S=%d records=%zu bytes=%zu finite=%zu certified=%zu groups=%zu Rskip=%zu Sskip=%zu protected=%zu\n",
++                    int(stats.r),int(stats.s),stats.records,stats.bytes,stats.finite,stats.certified,
++                    stats.groups,stats.rskip,stats.sskip,stats.protected_rows);
++#endif
++                // Report the ordinary verified incumbent after the forced replay.
++                commit();
++                result.stop_reason="forced-replay";
++                return result;
+             } else {
+                 ProgressPhase phase("candidate_rescoring");
+                 ProgressWork work("candidate",ranked.size());
