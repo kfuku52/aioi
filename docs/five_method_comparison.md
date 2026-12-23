@@ -1,3 +1,29 @@
+## December 23 — Conditional copy backgrounds and recurrent C search
+
+Apple M2 Max, AppleClang Release, installed aioi 0.1.59-dev
+(SHA-256 `56e0870690ed4987b69f18bc04fde8e5cd21bd6d329402493e12aa8d85f70334`).
+The common suite used 112 DNA JC inputs in 20 equally weighted families,
+one worker, shared NJ starts, radius 5 and a 60 s wall ceiling.
+GeneRax used its native stop and aioi had 500,000 evaluations and
+100 rounds. Consumed time and work differed. The 336 aioi runs were
+fresh from 13:01:59 to 13:06:21 JST on December 23, 2026. The 224
+GeneRax runs reused exact keys and inventories from October 13, 2026,
+17:18:28 to 17:19:23 JST. The independent audit verified all 560
+inventories, peak RSS values and contracts, 1,120 RF values and all
+five family means. Missing, failed, partial and timeout counts were
+each 0/560. Scientific outputs, fitted diagnostics and ordered traces
+matched the preceding installed build (d8745091). Concurrent tests
+and [C experiments](validation/recurrent-search-20261223.md) affected
+wall times. These ordinary runs leave the new options off.
+
+| Method | Version | Success | Reused | Normalized unrooted RF | Family-mean wall s | Peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112/112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.59-dev | 112/112 | 0 | 0.1336 | 0.5289 | 7.56 |
+| aioi DTL | 0.1.59-dev | 112/112 | 0 | 0.1046 | 0.5144 | 7.84 |
+| aioi DTLX | 0.1.59-dev | 112/112 | 0 | 0.0866 | 1.4439 | 9.68 |
+
 ## December 23 — Eight-donor terminal scoring and progress reporting
 
 The installed AppleClang Release 0.1.59-dev build ran 336 new aioi

@@ -92,11 +92,11 @@ def inputs(tmp, exe, nw):
     ]
 
 
-def call(tmp, cmd, data):
+def call(tmp, cmd, data, timeout=60):
     (Path(tmp) / "a").write_text(
         "".join(f">{x}\n{''.join(BASES[v])}\n" for x, v in zip(TIPS, data))
     )
-    return json.loads(subprocess.check_output(cmd, cwd=tmp, timeout=60))
+    return json.loads(subprocess.check_output(cmd, cwd=tmp, timeout=timeout))
 
 
 def profile(exe, rep):

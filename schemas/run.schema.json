@@ -311,6 +311,10 @@
             "initial_joint": {"type": "number"},
             "selection_joint": {"type": "number"},
             "log_mixture_ratio": {"type": "number"},
+            "branch_trials": {"type": "integer", "minimum": 0},
+            "guide_trials": {"type": "integer", "minimum": 0},
+            "guide_extra": {"type": "integer", "minimum": 0},
+            "guide_moves": {"type": "integer", "minimum": 0},
             "rescored_neighbors": {"type": "integer", "minimum": 0},
             "workers": {"type": "integer", "minimum": 1, "maximum": 8}
           },

@@ -710,6 +710,19 @@ species below the mapped ancestor. Columns are 1-based and inclusive.
 A null candidate means no pair improved on the background.
 See [model assumptions and validation](validation/ancestral-conversion-20261223.md).
 
+### Recurrent DNA conversion
+
+`--conversion-profile recurrent` allows zero or more nonoverlapping copy
+tracts, including switches between terminal and ancestral pairs. It emits
+`recurrent_conversion_profile` with status `ok`, `no_eligible_pair`, or
+`infeasible`. The ratio includes the no-tract component. The eligible
+pair counts are directed. `mean_tracts` and `probability_no_c` summarize
+all paths conditional on the fitted tree. `map_tracts` is one maximum
+posterior path. Each entry has a scope, donor, recipient and species
+clade as lists of descendant labels, plus one-based inclusive alignment
+coordinates. Adjacent tracts have at least one background column between
+them. See [transitions and controls](validation/recurrent-conversion-20261223.md).
+
 ### Conversion-aware rooted NNI
 
 Use `infer --conversion-search both` with constant undated DNA DTLX,
@@ -722,6 +735,34 @@ with ordinary joint likelihood. `terminal` and `ancestral` each mix
 zero and one tract with equal weights. `both` uses weights 1/2, 1/4,
 1/4 for no tract, one terminal tract and one ancestral tract. Unavailable
 components emit the background with their original weight.
+`recurrent` uses the multi-tract marginal instead. For example, given
+the normal fixed DNA DTLX inputs and a rooted gene tree, add these options
+to fit lengths and select rooted SPR moves with the recurrent objective.
+
+```sh
+--parameter-mode fixed --root-search fixed --conversion-search recurrent \
+  --topology-moves spr --spr-radius 4 --branch-optimization on \
+  --candidate-refinements 4 --conversion-guide on --conversion-profile recurrent
+```
+
+For recurrent selection, optional `--conversion-guide on` retains the
+ordinary top K proposals and adds any missing members of a second top K
+using the same reconciliation and the sequence likelihood with current
+MAP recipient observations masked within the tracts. All descendants
+of an ancestral recipient are masked. `guide_trials` counts masked
+proposal scores, `guide_extra` counts additional shortlisted moves and
+`guide_moves` counts accepted additions. All admissions use full data.
+
+All selection modes also accept `--topology-moves spr` with the specified
+radius (0 is unrestricted) and `--branch-optimization on`. With fitting on,
+each topology round is followed by a postorder sweep, including when
+no move improved the score. Each edge uses bounded scalar optimization
+on [0, min(10, 4 × current length + 0.1)] with the incumbent retained.
+A sweep with no move and total branch gain at most 1e-5 ends the local
+search. The topology screen scores moves with their inherited lengths.
+There is no independent root search or re-estimation of DTL, X,
+substitution or tract parameters. Large families can be costly because
+each edge trial reevaluates the tract model.
 
 The main gene tree and its derived outputs use the selected topology.
 `scores` retains the ordinary DTLX score for verification on that tree.
@@ -729,8 +770,10 @@ The main gene tree and its derived outputs use the selected topology.
 the ordinary joint score plus `log_mixture_ratio`. `initial_joint`
 uses the same mixture on the input tree. `rescored_neighbors` counts
 second-stage trials. One evaluation is charged for initialization, one
-per screened NNI and another per shortlisted trial. A partial round
-leaves the last complete incumbent intact. The final verification
+per screened move, one per shortlist rescore, one per guide construction
+and masked proposal, and one per scalar branch trial (`branch_trials`).
+A partial topology scan commits no move. A partial edge optimization
+restores that edge while retaining completed updates. The final verification
 replays the ordinary score and mixture outside the search budget.
 The existing conversion profiles, support and root-average diagnostics
 remain optional. Their conditioning stays as documented above.

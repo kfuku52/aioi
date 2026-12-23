@@ -138,6 +138,8 @@ Use `conversion_search.selection_joint` for this objective.
 [Validation and limits](docs/validation/conversion-search-20261223.md).
 Use [recurrent conversion](docs/validation/recurrent-conversion-20261223.md)
 to allow multiple disjoint ancestral and terminal tracts in one alignment.
+[Search controls](docs/validation/recurrent-search-20261223.md) compare
+branch fitting, NNI, SPR and a second shortlist based on masked recipients.
 
 When estimating eta, DTLX profiles current-tree root candidates and retains an eta=0
 incumbent obtained with a sequence start inside the shared cap.

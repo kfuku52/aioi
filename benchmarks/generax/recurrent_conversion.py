@@ -67,8 +67,12 @@ def run(trial_fn, summarize):
     exe = args.aioi.resolve()
     args.directory.mkdir()
     with ThreadPoolExecutor(args.workers) as pool:
-        rows = [r for batch in pool.map(lambda i: trial_fn(exe, i), range(PLAN["replicates"]))
-                for r in batch]
+        def record(i):
+            values = trial_fn(exe, i)
+            (args.directory / f"rep-{i:03d}.json").write_text(json.dumps(values))
+            return values
+
+        rows = [r for batch in pool.map(record, range(PLAN["replicates"])) for r in batch]
     write(args.directory, exe, rows)
     (args.directory / SUITE.name).write_bytes(SUITE.read_bytes())
     print("suite", hashlib.sha256(SUITE.read_bytes()).hexdigest())

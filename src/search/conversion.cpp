@@ -3,11 +3,14 @@
 #include "aioi/detail/cpu_budget.hpp"
 #include "aioi/detail/spr_likelihood.hpp"
 #include "aioi/error.hpp"
+#include "aioi/optimize.hpp"
 #include "aioi/version.hpp"
 #include "aioi/progress.hpp"
 #include <algorithm>
 #include <cmath>
 #include <future>
+#include <type_traits>
+#include <variant>
 
 namespace aioi::detail {
 namespace {
@@ -41,7 +44,19 @@ double ConversionSearch::mixture(const Tree& tree,const JointScore& s,bool verif
 Json ConversionSearch::run(SearchResult& out,Tree tree,SearchModel& search,const SearchOptions& options) const {
     ProgressStage stage("conversion_search");
     ProgressSearch progress(out,"joint_tree_ml");
-    struct Proposal {NniMove move;JointScore score;};
+    struct Proposal {
+        std::variant<NniMove,SprMove> move;
+        JointScore score;
+        double masked;
+        std::size_t ordinal;
+        void apply(Tree& t) const {
+            if(auto* m=std::get_if<NniMove>(&move)) apply_nni(t,*m);
+            else apply_spr(t,std::get<SprMove>(move));
+        }
+    };
+    const bool spr=options.topology_moves=="spr";
+    const std::string action=spr ? "conversion-spr" : "conversion-nni";
+    std::size_t branch_trials=0,guide_trials=0,guide_extra=0,guide_moves=0;
     out.tree=std::move(tree);
     out.score=score_tree(out.tree,search.sequence,search.reconciliation,search.eta);
     out.evaluations=1;
@@ -62,60 +77,116 @@ Json ConversionSearch::run(SearchResult& out,Tree tree,SearchModel& search,const
         out.budget_exhausted=true;
         return true;
     };
-    auto trace=[&](std::string action) {
+    auto trace=[&](std::string event) {
         out.trace.push_back(Json(Json::Object{{"schema_version",std::string("0.1.0")},
-            {"software_version",std::string(software_version)},{"model_id",std::string("conversion-nni")},
-            {"action",action},{"evaluation",double(out.evaluations)},{"objective",out.score.objective},
+            {"software_version",std::string(software_version)},{"model_id",action},
+            {"action",event},{"evaluation",double(out.evaluations)},{"objective",out.score.objective},
             {"selection_objective",out.score.objective+delta}}).dump());
     };
     trace("conversion-start");
     while(out.rounds<options.max_rounds) {
         ++out.rounds;
         progress_round_start();
-        ProgressPhase scan("conversion_nni_scan");
-        std::vector<Proposal> proposals;
-        NniCandidates cursor(out.tree);
-        std::optional<std::vector<std::array<double,2>>> scores;
-        const auto count=cursor.size();
-        std::optional<ProgressWork> work;
-        if(ProgressWork::enabled()) work.emplace("candidate",count);
-        if(model.rates.size()==4 && count && *count<=options.max_evaluations-out.evaluations &&
-           alignment.masks.size()>=64 && alignment.masks.size()<=10000 && !CpuBudget::expired()) {
-            const auto width=std::clamp(options.spr_scoring_workers,1u,8u);
-            scores=nni_sequence_likelihoods(out.tree,search.sequence.compressed_patterns(),model,width);
-            workers=std::max(workers,std::min(width,unsigned(search.sequence.pattern_count())));
-            if(!scores && !CpuBudget::expired())
-                throw Error(ExitCode::numerical,"Incomplete NNI sequence scan");
-        }
-        while(cursor.next()) {
+        ProgressPhase scan(spr ? "conversion_spr_scan" : "conversion_nni_scan");
+        std::optional<Alignment> masked;
+        std::optional<SequenceLikelihood> guide;
+        if(use_guide) {
             if(stop()) break;
             ++out.evaluations;
-            ++out.topology_candidates;
-            JointScore s;
-            const auto move=cursor.move();
-            s.sequence=scores ? (*scores)[move.child][move.which] : search.sequence.evaluate(cursor.view());
-            auto rec=search.reconciliation->evaluate(cursor.view(),search.eta);
-            s.reconciliation=rec.log_likelihood;
-            s.ascertainment_correction=rec.log_ascertainment_correction;
-            s.update_objective();
-            if(work) work->advance_candidate(s);
-            if(s.objective==-std::numeric_limits<double>::infinity()) continue;
-            if(!std::isfinite(s.objective)) throw Error(ExitCode::numerical,"Invalid conversion NNI proposal");
-            proposals.push_back({cursor.move(),s});
+            const auto profile=recurrent_conversion_profile(out.tree,species,alignment,model,mapping,
+                out.score.sequence,length,distance);
+            if(profile.contains("map_tracts") && !profile.at("map_tracts").array().empty()) {
+                masked=alignment;
+                for(const auto& hit:profile.at("map_tracts").array()) {
+                    const auto start=std::size_t(hit.at("start").number())-1;
+                    const auto end=std::size_t(hit.at("end").number());
+                    for(const auto& tip:hit.at("recipient").array()) {
+                        auto& v=masked->masks.at(tip.string());
+                        std::fill(v.data()+start,v.data()+end,15);
+                    }
+                }
+                guide.emplace(*masked,model);
+            }
+        }
+        // Bound storage even for unrestricted SPR. Preserve traversal
+        // order on ties in each independent ranking.
+        std::vector<Proposal> proposals,guided;
+        const auto keep=[&](auto& top,const Proposal& p,auto score) {
+            const auto limit=options.candidate_refinements;
+            if(top.size()==limit && score(p)<=score(top.back())) return;
+            const auto it=std::upper_bound(top.begin(),top.end(),p,
+                [&](const Proposal& a,const Proposal& b) {return score(a)>score(b);});
+            top.insert(it,p);
+            if(top.size()>limit) top.pop_back();
+        };
+        std::optional<std::vector<std::array<double,2>>> scores;
+        std::optional<ProgressWork> work;
+        const auto scan_candidates=[&](auto& cursor) {
+            while(cursor.next()) {
+                if(stop()) break;
+                ++out.evaluations;
+                ++out.topology_candidates;
+                JointScore s;
+                const auto move=cursor.move();
+                if constexpr(std::is_same_v<decltype(cursor.move()),NniMove>) {
+                    s.sequence=scores ? (*scores)[move.child][move.which] : search.sequence.evaluate(cursor.view());
+                } else s.sequence=search.sequence.evaluate(cursor.view());
+                const auto rec=search.reconciliation->evaluate(cursor.view(),search.eta);
+                s.reconciliation=rec.log_likelihood;
+                s.ascertainment_correction=rec.log_ascertainment_correction;
+                s.update_objective();
+                if(work) work->advance_candidate(s);
+                if(s.objective==-std::numeric_limits<double>::infinity()) continue;
+                if(!std::isfinite(s.objective)) throw Error(ExitCode::numerical,"Invalid conversion proposal");
+                double rank=s.objective;
+                if(guide) {
+                    if(stop()) break;
+                    ++out.evaluations;
+                    ++guide_trials;
+                    rank=guide->evaluate(cursor.view())+s.reconciliation;
+                    if(!std::isfinite(rank)) throw Error(ExitCode::numerical,"Invalid masked proposal");
+                }
+                const Proposal p{move,s,rank,out.topology_candidates};
+                keep(proposals,p,[](const Proposal& x){return x.score.objective;});
+                if(guide) keep(guided,p,[](const Proposal& x){return x.masked;});
+            }
+        };
+        if(spr) {
+            SprCandidates cursor(out.tree,options.spr_radius);
+            if(ProgressWork::enabled()) work.emplace("candidate",cursor.unrestricted_size());
+            scan_candidates(cursor);
+        } else {
+            NniCandidates cursor(out.tree);
+            const auto count=cursor.size();
+            if(ProgressWork::enabled()) work.emplace("candidate",count);
+            if(model.rates.size()==4 && count && *count<=options.max_evaluations-out.evaluations &&
+               alignment.masks.size()>=64 && alignment.masks.size()<=10000 && !CpuBudget::expired()) {
+                const auto width=std::clamp(options.spr_scoring_workers,1u,8u);
+                scores=nni_sequence_likelihoods(out.tree,search.sequence.compressed_patterns(),model,width);
+                workers=std::max(workers,std::min(width,unsigned(search.sequence.pattern_count())));
+                if(!scores && !CpuBudget::expired())
+                    throw Error(ExitCode::numerical,"Incomplete NNI sequence scan");
+            }
+            scan_candidates(cursor);
         }
         if(out.budget_exhausted) break;
         work.reset();
         ++out.completed_neighborhoods;
-        std::stable_sort(proposals.begin(),proposals.end(),[](const Proposal& a,const Proposal& b) {
-            return a.score.objective>b.score.objective;
-        });
-        proposals.resize(std::min(proposals.size(),options.candidate_refinements));
+        // A masked proposal never evicts an ordinary one. Only unmasked
+        // marginal scores can decide which move to accept.
+        const auto k=proposals.size();
+        for(const auto& p:guided) {
+            if(std::none_of(proposals.begin(),proposals.end(),[&](const auto& q){return p.ordinal==q.ordinal;})) {
+                proposals.push_back(p);
+                ++guide_extra;
+            }
+        }
         ProgressPhase rescoring("conversion_tract_rescore");
         if(ProgressWork::enabled()) work.emplace("candidate",proposals.size());
         if(scores) for(auto& proposal:proposals) {
             if(CpuBudget::expired()) break;
             auto candidate=out.tree;
-            apply_nni(candidate,proposal.move);
+            proposal.apply(candidate);
             const double replay=search.sequence.evaluate(candidate);
             if(!std::isfinite(replay) || std::abs(replay-proposal.score.sequence)>1e-7)
                 throw Error(ExitCode::numerical,"NNI sequence replay disagrees with cached scan");
@@ -134,7 +205,7 @@ Json ConversionSearch::run(SearchResult& out,Tree tree,SearchModel& search,const
             workers=std::max(workers,unsigned(n));
             auto evaluate=[&](std::size_t j) {
                 auto candidate=out.tree;
-                apply_nni(candidate,proposals[j].move);
+                proposals[j].apply(candidate);
                 return mixture(candidate,proposals[j].score,false);
             };
             std::vector<std::future<double>> jobs;
@@ -150,22 +221,70 @@ Json ConversionSearch::run(SearchResult& out,Tree tree,SearchModel& search,const
             i+=n;
         }
         if(out.budget_exhausted) break;
+        const bool moved=winner!=proposals.size();
+        if(moved) {
+            proposals[winner].apply(out.tree);
+            out.score=proposals[winner].score;
+            delta=change;
+            ++out.accepted_moves;
+            if(spr) ++out.spr_moves;
+            if(winner>=k) ++guide_moves;
+            trace(action);
+            progress_mark(action);
+        }
+        // Fit the selected topology, including an initial tree that failed
+        // to move. Only the sequence and C terms depend on these lengths.
+        const auto before=out.score.objective+delta;
+        if(options.optimize_branches) {
+            ProgressPhase fit("conversion_branch_fit");
+            for(auto id:postorder(out.tree)) {
+                if(id==out.tree.root) continue;
+                auto& edge=out.tree.nodes[id].length;
+                const double old=edge.value();
+                const double initial_value=out.score.objective+delta;
+                double best_value=initial_value,correction=delta;
+                JointScore best_score=out.score;
+                const auto trial=[&](double t,double& value) {
+                    if(stop()) return false;
+                    ++out.evaluations;
+                    ++branch_trials;
+                    edge=t;
+                    auto candidate=out.score;
+                    candidate.sequence=search.sequence.evaluate(out.tree);
+                    candidate.update_objective();
+                    value=candidate.objective;
+                    if(value==-std::numeric_limits<double>::infinity()) return true;
+                    if(!std::isfinite(value)) throw Error(ExitCode::numerical,"Invalid branch trial");
+                    const auto d=mixture(out.tree,candidate,false);
+                    value+=d;
+                    if(value>best_value) {best_score=candidate;best_value=value;correction=d;}
+                    return true;
+                };
+                auto optimum=maximize_bounded(0.,std::min(10.,4*old+.1),old,initial_value,trial,1e-6,options.branch_iterations);
+                edge=old;
+                if(!optimum.complete) break;
+                if(best_value>initial_value+1e-8) {
+                    edge=optimum.x;
+                    out.score=best_score;
+                    delta=correction;
+                    ++out.branch_updates;
+                }
+            }
+            if(out.score.objective+delta>before) trace("conversion-branches");
+        }
+        if(out.budget_exhausted) break;
         ++out.completed_rounds;
-        if(winner==proposals.size()) {
-            out.stop_reason="no-improving-conversion-nni";
+        if(!moved && out.score.objective+delta<=before+1e-5) {
+            out.stop_reason="no-improving-"+action;
             break;
         }
-        apply_nni(out.tree,proposals[winner].move);
-        out.score=proposals[winner].score;
-        delta=change;
-        ++out.accepted_moves;
-        trace("conversion-nni");
-        progress_mark("conversion-nni");
     }
     if(out.stop_reason.empty()) {out.stop_reason="max-rounds";out.budget_exhausted=true;}
     trace("conversion-stop");
     return Json::Object{{"status",std::string("ok")},{"mode",mode},{"mean_length",length},{"distance",distance},
         {"initial_joint",initial},{"selection_joint",out.score.objective+delta},{"log_mixture_ratio",delta},
+        {"branch_trials",double(branch_trials)},{"guide_trials",double(guide_trials)},
+        {"guide_extra",double(guide_extra)},{"guide_moves",double(guide_moves)},
         {"rescored_neighbors",double(rescored)},{"workers",double(workers)}};
 }
 } // namespace aioi::detail

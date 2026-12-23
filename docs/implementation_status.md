@@ -1,3 +1,21 @@
+## December 23 — Branch fitting and guide selection for C-aware rooted SPR and NNI
+
+RQ-04, RQ-06, RQ-11, RQ-17. Implemented full-data branch sweeps,
+shortlist union and budgeted rooted SPR in the fixed-parameter
+conversion search. [Validation](validation/recurrent-search-20261223.md)
+includes 800 one-round guide comparisons to exhaustive NNI. The guide
+recovered all 45 first-move misses. No default was changed. A complete
+tract evaluation per trial is expensive and some sweeps converge slowly.
+
+AppleClang Release with CMake 3.31.8 and BUILD_TESTING=ON passed
+85/85 native tests with AIOI_ENABLE_REFERENCE_TESTS=OFF and 105/105
+in the separate ON build. dlx_contract also passed in both builds
+after adding the missed-candidate fixture. The installed binary reproduced
+the earlier 600 shape and 800 recurrent profile controls exactly.
+The [five-method comparison](five_method_comparison.md) passed 560/560
+with verified inventories, unchanged scientific records, 336 fresh
+aioi runs and 224 exact GeneRax reuses.
+
 ## December 23 — Recurrent terminal and ancestral copy tracts
 
 RQ-04, RQ-06, RQ-11, RQ-17. Added [recurrent C](validation/recurrent-conversion-20261223.md)

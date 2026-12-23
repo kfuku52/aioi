@@ -270,3 +270,73 @@ string(JSON checked GET "${value}" recurrent_conversion_profile log_likelihood_r
 if(NOT delta STREQUAL checked)
     message(FATAL_ERROR "Recurrent tract profile does not replay on the selected tree")
 endif()
+
+# A recurrent guided SPR fit must preserve its full-data objective across
+# worker counts, including when the last Brent edge cannot be completed.
+set(spr_c ${ancestral} --parameter-mode fixed --dtl-parameters "${work}/positive.json"
+    --x-rate fixed:0.2 --root-search fixed --topology-moves spr --spr-radius 4
+    --root-support off --support-draws 0 --candidate-refinements 1
+    --conversion-guide on --branch-optimization on --max-rounds 100)
+run(3 infer ${spr_c} --conversion-search both)
+list(APPEND spr_c --conversion-search recurrent --conversion-profile recurrent)
+run(0 infer ${spr_c} --threads 1)
+string(JSON tree GET "${value}" outputs gene_tree_newick)
+string(JSON score GET "${value}" conversion_search selection_joint)
+string(JSON start GET "${value}" conversion_search initial_joint)
+string(JSON trials GET "${value}" conversion_search branch_trials)
+string(JSON reason GET "${value}" search stop_reason)
+string(JSON updates GET "${value}" search branch_updates)
+string(JSON spent GET "${value}" search evaluations)
+if(NOT reason STREQUAL "no-improving-conversion-spr" OR NOT score GREATER start OR
+   NOT trials GREATER 0 OR NOT updates GREATER 0)
+    message(FATAL_ERROR "Guided SPR failed to fit lengths and stop")
+endif()
+run(0 infer ${spr_c} --threads 4)
+string(JSON parallel GET "${value}" outputs gene_tree_newick)
+string(JSON parallel_score GET "${value}" conversion_search selection_joint)
+if(NOT parallel STREQUAL tree OR NOT parallel_score STREQUAL score)
+    message(FATAL_ERROR "Worker count changed guided SPR selection")
+endif()
+math(EXPR cap "${spent} - 1")
+run(6 infer ${spr_c} --max-evaluations ${cap})
+string(JSON used GET "${value}" search evaluations)
+string(JSON delta GET "${value}" conversion_search log_mixture_ratio)
+string(JSON replay GET "${value}" recurrent_conversion_profile log_likelihood_ratio)
+if(NOT used EQUAL cap OR NOT delta STREQUAL replay)
+    message(FATAL_ERROR "Incomplete branch trial changed the incumbent or exceeded budget")
+endif()
+
+# First 60 columns of ancestral replicate 4 in recurrent_conversion_20261223.
+# With K=1 the masked guide recovers the full eight-NNI decision.
+file(WRITE "${work}/guide.fa" ">a
+TTATTTGTCGCGATTGGAGGCTGCTACGGCGTCCCGTTACCCTCCTCTCCAGCCCGTATG
+>b
+TTATTTGTCGCGGGTGGAGGCTGCTACGGCGTCGCGGTACCCTCCTTTCCAGCCCGTATT
+>c
+ATGTTTGTCGCGAATGTATGCTATAACGGGTACGGAACACCCGCCTTTCCAGCCCGTATT
+>d
+ATGTCTGTCGCGAATGTATGCTATAACGGTTAGGGAACACCCGCCTTACCAGCCCGTATT
+>e
+TTATTTGTCGCGAGTGGAGGCCGCTACGGCGACGCGTGACCCGCCTTTCAAGCCCGTAAT
+>f
+ATGTTTGTCGCAAATCTATGCTATTACGGGTACGGAACACCCGGCTCTCCAGCCCACAAT
+")
+file(WRITE "${work}/guide.nwk" "((c:.03,d:.03):.08,(((a:.03,b:.03):.08,e:.03):.08,f:.03):.08);\n")
+file(WRITE "${work}/guide.s" "(((A,B),E),F);\n")
+file(WRITE "${work}/guide.tsv" "gene\tspecies\na\tA\nb\tB\nc\tA\nd\tB\ne\tE\nf\tF\n")
+file(WRITE "${work}/guide.json" "{\"duplication\":0.1,\"transfer\":0.01,\"loss\":0.03}\n")
+set(guide_c --species-tree "${work}/guide.s" --gene-tree "${work}/guide.nwk"
+    --alignment "${work}/guide.fa" --mapping "${work}/guide.tsv" --datatype dna --model JC
+    --reconciliation DTLX --parameter-mode fixed --dtl-parameters "${work}/guide.json"
+    --x-rate fixed:0.2 --root-search fixed --topology-moves nni --branch-optimization off
+    --root-support off --support-draws 0 --conversion-search recurrent --max-rounds 1)
+run(6 infer ${guide_c} --candidate-refinements 8)
+string(JSON full GET "${value}" conversion_search selection_joint)
+run(6 infer ${guide_c} --candidate-refinements 1)
+string(JSON missed GET "${value}" conversion_search selection_joint)
+run(6 infer ${guide_c} --candidate-refinements 1 --conversion-guide on --threads 2)
+string(JSON recovered GET "${value}" conversion_search selection_joint)
+string(JSON added GET "${value}" conversion_search guide_moves)
+if(NOT recovered STREQUAL full OR NOT full GREATER missed OR NOT added EQUAL 1)
+    message(FATAL_ERROR "Masked guide failed to recover the full-data winner")
+endif()
