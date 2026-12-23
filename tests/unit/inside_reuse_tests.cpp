@@ -360,6 +360,56 @@ void check_parallel_root_profiles(unsigned species_tips=32,unsigned tips=253) {
            "Root envelope changed the selected fitted tree");
 }
 
+void check_small_profile_evictions() {
+    using namespace aioi;
+    const auto species=parse_newick(balanced(0,24)+";",true);
+    const auto gene=parse_newick(balanced(0,72)+";",false);
+    const auto q=quality(species,.9);
+    std::map<std::string,std::string> mapping;
+    for(unsigned i=0;i<72;++i)
+        mapping["g"+std::to_string(i)]="g"+std::to_string((5*i+i/24)%24);
+    const UndatedDtl model(species,q,mapping,{.1,.1,.2});
+    expect(!model.with_parameters({.1,0.,.2})->root_profile_worker(),"Unexpected small DL worker");
+    for(auto rates:{DtlParameters{.1,.1,.2},DtlParameters{.24,.04,.3}}) {
+        auto ordinary=model.with_parameters(rates);
+        auto worker=ordinary->root_profile_worker();
+        expect(worker && !worker->cache_statistics().entries,"Expected a fresh root profile worker");
+        // The legacy traversal with both caches disabled recomputes every join.
+        const UndatedDtl cold(species,q,mapping,rates,"uniform",true,true,false);
+        for(auto limits:{InsideCacheLimits{},InsideCacheLimits{32768,64},InsideCacheLimits{}}) {
+            InsideCacheBudget budget(limits);
+            RootCandidates roots(gene);
+            RootInsideReuse a(ordinary.get(),gene,0.,RootInsideReuse::EtaProfile::active_incumbent);
+            RootInsideReuse b(worker.get(),gene,0.,RootInsideReuse::EtaProfile::active_incumbent);
+            const auto before=worker->cache_statistics();
+            for(unsigned edge=0;edge<16;++edge) {
+                expect(roots.next(),"Missing profile root");
+                // New eta values turn over the raw LRU while repeated trials hit live clades.
+                for(double eta:{.2,1.,0.,.35+.01*edge,.73-.01*edge}) {
+                    const auto fit=worker->evaluate(roots.view(),eta);
+                    const auto ref=ordinary->evaluate(roots.view(),eta);
+                    const auto x=worker->cache_statistics(),y=ordinary->cache_statistics();
+                    expect(fit.log_likelihood==ref.log_likelihood && fit.bilinear_operations==ref.bilinear_operations &&
+                           x.raw_join_hits==y.raw_join_hits && x.subtree_hits==y.subtree_hits &&
+                           x.directional_hits==y.directional_hits && x.lru_evictions==y.lru_evictions &&
+                           x.bytes==y.bytes && x.entries==y.entries && x.bytes<=limits.bytes &&
+                           x.entries<=x.effective_entry_limit && x.effective_entry_limit<=limits.entries,
+                           "Profile worker changed cache admission, work or score");
+                    InsideCacheBudget disabled({0,0});
+                    const auto full=cold.evaluate(roots.tree(),eta);
+                    expect(std::isfinite(fit.log_likelihood) && fit.log_likelihood==full.log_likelihood &&
+                           fit.log_unconditional==full.log_unconditional &&
+                           fit.log_ascertainment_correction==full.log_ascertainment_correction,
+                           "Evicted profile row differs from cold recomputation");
+                }
+            }
+            const auto after=worker->cache_statistics();
+            expect(after.lru_evictions>before.lru_evictions+limits.entries &&
+                   after.raw_join_hits>before.raw_join_hits,"Profile failed to turn over the raw cache");
+        }
+    }
+}
+
 void check_zero_transfer_ancestor_join() {
     constexpr unsigned tips=4096,species_tips=256;
     const auto species=aioi::parse_newick(balanced(0,species_tips)+";",true);
@@ -435,6 +485,7 @@ int main() {try {
     check_parallel_root_profiles(32,247);
     check_parallel_root_profiles(24);
     check_parallel_root_profiles(24,258);
+    check_small_profile_evictions();
     check_zero_transfer_ancestor_join();
     auto species=aioi::parse_newick("((A,B),(C,D));",true);
     const std::map<std::string,std::string> mapping{{"a","A"},{"b","B"},{"c","C"},{"d","D"},{"e","A"},{"f","B"},{"alias","A"}};

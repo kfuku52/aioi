@@ -363,10 +363,11 @@ struct UndatedDtl::Impl {
     struct Age {Pair key;std::size_t bytes;bool raw;};
     using Position=std::list<Age>::iterator;
     struct CompactEntry {ShapePtr shape;Value value;Position position;};
-    struct RawEntry {Value value;Position position;};
+    struct RawEntry {std::shared_ptr<CachedInside> value;Position position;};
     mutable std::unordered_map<Pair,CompactEntry,TokenHash> compact_cache;
     mutable std::unordered_map<Pair,RawEntry,TokenHash> compact_raw;
     mutable std::list<Age> cache_lru;
+    bool small_profile_worker=false;
     mutable bool use_lru=false;
     mutable bool compact_ancestors=false;
     mutable bool retain_large_clades=false;
@@ -497,6 +498,42 @@ struct UndatedDtl::Impl {
         }
         direction_bytes+=bytes;
         ++cache_stats.directional_stores;cache_stats.directional_peak_bytes=std::max(cache_stats.directional_peak_bytes,direction_bytes);
+    }
+    template<bool UseProjections>
+    static void join_into(const Impl&,Inside&,const Inside&,const Inside&,bool,CopyCountStorage,
+                          std::uint64_t,std::uint64_t,RecipientProjection,RecipientProjection);
+
+    // Only the next eviction qualifies. Each worker owns its cache exclusively,
+    // so a second owner here means a live operand or term, never scratch.
+    Value recycle_raw(const Pair& key,const Inside& u,const Inside& v,InsideCacheLimits limits) const {
+        if(cache_lru.empty() || cache_lru.size()!=limits.entries ||
+           !cache_lru.front().raw || cache_stats.bytes>limits.bytes) return {};
+        const auto age=cache_lru.begin();
+        const auto victim=compact_raw.find(age->key);
+        if(victim==compact_raw.end() || victim->second.value.use_count()!=1) return {};
+        // Dense counts retain their capacity, so the row's byte charge is unchanged.
+        const auto& old=victim->second.value->inside;
+        if(old.values.size()!=n || old.counts.size()!=u.counts.size()) return {};
+
+        auto node=compact_raw.extract(victim);
+        ++cache_stats.lru_evictions;
+        try {
+            auto& row=*node.mapped().value;
+            join_into<false>(*this,row.inside,u,v,false,CopyCountStorage::dense,key.first,key.second,{},{});
+            row.token=next_token++;
+            row.support=0;
+            node.key()=key;
+            auto inserted=compact_raw.insert(std::move(node));
+            if(!inserted.inserted) throw std::logic_error("Duplicate raw join key");
+            age->key=key;
+            touch_cache(age);
+            return inserted.position->second.value;
+        } catch(...) {
+            // The extracted row may be partially overwritten. Finish its eviction.
+            cache_stats.bytes-=age->bytes;
+            cache_lru.erase(age);
+            throw;
+        }
     }
     void reserve_cache(std::size_t bytes,InsideCacheLimits limits) const {
         const auto byte_limit=limits.bytes,entry_limit=limits.entries;
@@ -1532,7 +1569,9 @@ std::unique_ptr<UndatedDtl> UndatedDtl::root_profile_worker() const {
     if(!impl_->optimized || !impl_->reuse_inside || impl_->n<31 || impl_->n>511 ||
        (impl_->n<63 && impl_->triangular) || impl_->reference_solve!=ReferenceSolve::scalar ||
        impl_->optimized_solve!=OptimizedSolve::tree_elimination) return {};
-    return with_parameters(impl_->parameters);
+    auto worker=with_parameters(impl_->parameters);
+    worker->impl_->small_profile_worker=impl_->n<63;
+    return worker;
 }
 std::unique_ptr<UndatedDtl> UndatedDtl::with_parameters(DtlParameters p) const {
     return std::unique_ptr<UndatedDtl>(new UndatedDtl(std::make_unique<Impl>(impl_->context,p,impl_->ascertainment,impl_->optimized,impl_->reuse_inside,impl_->reference_aggregation,impl_->reference_solve,impl_->optimized_recipients,impl_->optimized_solve)));
@@ -2207,11 +2246,21 @@ template<bool UseProjections>
 Inside UndatedDtl::join_impl(const Inside& u,const Inside& v,bool skip_recipient_means,CopyCountStorage counts,
                              std::uint64_t left_token,std::uint64_t right_token,
                              RecipientProjection left,RecipientProjection right) const {
-    const auto& p=*impl_;
     Inside result;
+    Impl::join_into<UseProjections>(*impl_,result,u,v,skip_recipient_means,counts,left_token,right_token,left,right);
+    return result;
+}
+template<bool UseProjections>
+void UndatedDtl::Impl::join_into(const Impl& p,Inside& result,const Inside& u,const Inside& v,
+                                 bool skip_recipient_means,CopyCountStorage counts,
+                                 std::uint64_t left_token,std::uint64_t right_token,
+                                 RecipientProjection left,RecipientProjection right) {
     result.log_scale=counts==CopyCountStorage::compact
         ? p.combine_compact_counts(result,u,v) : p.combine_counts(result,u,v);
-    std::vector<double> source(p.n,0),um_storage,vm_storage;
+    // Both loops assign every RHS entry before accumulating speciation terms.
+    auto source=std::move(result.values);
+    source.resize(p.n);
+    std::vector<double> um_storage,vm_storage;
     auto& um=p.optimized?p.join_means_left:um_storage;auto& vm=p.optimized?p.join_means_right:vm_storage;
     // Only normalized internal operands take the zero-transfer shortcut.
     // The independent reference, public join and transfer derivative keep the full operator.
@@ -2257,7 +2306,7 @@ Inside UndatedDtl::join_impl(const Inside& u,const Inside& v,bool skip_recipient
             if(!c.empty()) source[i]+=p.ps[i]*(u.values[c[0]]*v.values[c[1]]+v.values[c[0]]*u.values[c[1]]);
         }
     }
-    result.values=p.solve(std::move(source));normalize(result);return result;
+    result.values=p.solve(std::move(source));normalize(result);
 }
 double UndatedDtl::log_probability(const Inside& inside) const {
     double result=0;for(std::size_t i=0;i<inside.values.size();++i) result+=impl_->q[i]*inside.values[i];
@@ -3268,6 +3317,10 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
             decltype(parent_projections){}.swap(parent_projections);
         }
     }
+    const bool recycle=impl_->small_profile_worker && small_cache && tree.nodes.size()<=1997 &&
+        owner && owner->roots && impl_->root_reuse && impl_->active_root_eta_profile && !impl_->fixed_root_eta &&
+        requested_limits.entries==default_inside_limits.entries && requested_limits.bytes==default_inside_limits.bytes &&
+        root_limits.entries==default_root_limits.entries && root_limits.bytes==default_root_limits.bytes;
     auto score_inside=[&]<bool UseProjections>() {
         auto* table=profile_table.get();
         if constexpr (UseProjections) {
@@ -3323,6 +3376,10 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
             } else if(species_lca) {
                 joined=impl_->join_ancestors({u->inside,u->support},{v->inside,v->support},*species_lca);
             } else {
+                if(recycle) {
+                    auto reused=impl_->recycle_raw(key,u->inside,v->inside,inside_limits);
+                    if(reused) return reused;
+                }
                 joined=join_impl(u->inside,v->inside,impl_->triangular,count_storage,
                                  use_token_means?u->token:0,use_token_means?v->token:0);
             }
