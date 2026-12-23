@@ -1,0 +1,301 @@
+diff --git a/src/sequence/spr_group_probe.hpp b/src/sequence/spr_group_probe.hpp
+new file mode 100644
+--- /dev/null
++++ b/src/sequence/spr_group_probe.hpp
+@@ -0,0 +1,14 @@
++#pragma once
++#include "aioi/tree.hpp"
++namespace aioi::detail {
++// Disposable benchmark only. One report per call, reduced after workers join.
++struct SprGroupProbe {
++    struct Pair {NodeId cut,left,right; double upper; bool dropped;};
++    bool enabled=false;
++    std::size_t visits=0,midpoints=0,hints=0;
++    std::size_t hinted_pairs=0,hinted_drops=0;
++    double setup_s=0;
++    std::vector<Pair> pairs;
++    static inline thread_local SprGroupProbe* current=nullptr;
++};
++}
+diff --git a/src/sequence/spr_likelihood.cpp b/src/sequence/spr_likelihood.cpp
+--- a/src/sequence/spr_likelihood.cpp
++++ b/src/sequence/spr_likelihood.cpp
+@@ -1,4 +1,5 @@
+ #include "aioi/detail/spr_likelihood.hpp"
++#include "spr_group_probe.hpp"
+ #include "aioi/detail/zero_length_spr.hpp"
+ #include "aioi/detail/cpu_budget.hpp"
+ #include "aioi/detail/empirical_aa.hpp"
+@@ -7,6 +8,7 @@
+ #include "aioi/search.hpp"
+ #include <bit>
+ #include <cfenv>
++#include <chrono>
+ #include "aioi/timing.hpp"
+ #include <algorithm>
+ #include <atomic>
+@@ -677,6 +679,7 @@
+     bool target_ready=false;
+     std::vector<unsigned char> target_hint;
+     std::vector<NodeId> context_root;
++    using Cost=std::array<std::array<double,4>,States>;
+     struct Cut {
+         NodeId node,anchor;
+         EdgeMatrices<States> sibling_edge;
+@@ -689,6 +692,9 @@
+         bool measuring=false;
+         std::vector<Penalty> penalties{};
+         std::vector<std::uint32_t> remaining_penalty{};
++        std::vector<double> slack{};
++        std::vector<Cost> costs{};
++        SprGroupProbe report{};
+     };
+     const std::size_t radius;
+     std::size_t cuts_per_batch;
+@@ -991,6 +997,131 @@
+         return cut;
+     }
+
++    // For two placements below p, condition on p=s and on a path of
++    // unchanged states immediately above p. Minimize over the unknown
++    // state above that path. All ratios use rows before the cut, so the
++    // certificates are reusable across cuts outside the enclosing clade.
++    using Mass=std::array<unsigned char,4>;
++    struct PairSite { unsigned char state; Mass mass; };
++    std::vector<PairSite> pair_sites;
++    std::vector<NodeId> context;
++    bool pairs_ready=false;
++    SprGroupProbe* probe=SprGroupProbe::current;
++    static constexpr unsigned depth_limit=3;
++
++    void prepare_pairs(std::size_t begin,std::size_t width,std::size_t worker,std::size_t count) {
++        const auto n=patterns.masks.size();
++        for(auto j=order.size()*worker/count;j<order.size()*(worker+1)/count;++j) {
++            const auto p=order[j];
++            if(tree.nodes[p].leaf() || p==tree.root) continue;
++            auto top=p;
++            for(unsigned d=1;d<depth_limit && *tree.nodes[top].parent!=tree.root;++d)
++                top=*tree.nodes[top].parent;
++            if(!begin) context[p]=top;
++            const auto& c=tree.nodes[p].children;
++            auto* output=pair_sites.data()+outside_offset[p]/block*n+begin;
++            for(std::size_t i=0;i<width;++i) {
++                const auto parent=source_inside(p,begin,i);
++                const auto* modal=parent.values[0];
++                const auto s=static_cast<unsigned>(std::max_element(modal,modal+States)-modal);
++                output[i].state=static_cast<unsigned char>(s);
++                std::array<double,4> hit{},path{1.,1.,1.,1.};
++                // Max over path lengths of a lower bound on Pr(p=s).
++                // For one link Pr(v=s | up=b, data) = P_bs I_v(s)/F_v(b).
++                for(auto v=p;;v=*tree.nodes[v].parent) {
++                    const auto inside_v=v==p?parent:source_inside(v,begin,i);
++                    const auto& projected=active_full[v*block+i];
++                    for(unsigned k=0;k<4;++k) {
++                        const auto* m=full_matrix(v)[k].data()+s*States;
++                        const auto ratio=[&](unsigned b) {
++                            const double num=m[b]*inside_v.values[k][s],den=projected.values[k][b];
++                            return num>1.e-180 && den>1.e-180 && num<=den*1.00000001 &&
++                                std::isfinite(den) ? std::min(num/den,1.) : 0.;
++                        };
++                        double low=1.;
++                        for(unsigned b=0;b<States;++b) low=std::min(low,ratio(b));
++                        hit[k]=std::max(hit[k],path[k]*low);
++                        path[k]*=ratio(s);
++                    }
++                    if(v==top) break;
++                }
++                // A diagonal half-edge from p to the midpoint and the
++                // other half projected from below, relative to the old edge.
++                std::array<double,4> both{1.,1.,1.,1.};
++                for(auto v:c) {
++                    const auto child=source_inside(v,begin,i);
++                    for(unsigned k=0;k<4;++k) {
++                        const auto& h=half_matrix(v)[k];
++                        double half_s=0.;
++                        for(unsigned b=0;b<States;++b) half_s+=h[b*States+s]*child.values[k][b];
++                        const double num=half_s*h[s*States+s],den=active_full[v*block+i].values[k][s];
++                        const double ratio=num>1.e-180 && std::isfinite(num) && den>1.e-180 ?
++                            std::min(1.,num/den) : 0.;
++                        both[k]=std::min(both[k],ratio);
++                    }
++                }
++                for(unsigned k=0;k<4;++k) {
++                    // Covers both orientations of paths with log slack <= 1e-6.
++                    const double q=std::max(0.,hit[k]*both[k]-1.e-5);
++                    output[i].mass[k]=static_cast<unsigned char>(256*q);
++                }
++            }
++        }
++    }
++
++    // Fractional reduction in the residual-times-peak ceiling per unit
++    // of guaranteed mass, with the rate mixture still inside the logarithm.
++    void pair_cost(Cost& cost,const Site<States>& a,const Site<States>& b,
++                   const Site<States>& stem,const Site<States>& peak) const {
++        double total=0.;
++        std::array<double,4> weight{};
++        for(unsigned k=0;k<4;++k) {
++            for(unsigned j=0;j<States;++j)
++                weight[k]+=model.frequencies[j]*a.values[k][j]*b.values[k][j];
++            weight[k]*=model.weights[k];
++            total+=weight[k]*peak.values[k][0];
++        }
++        if(!(total>1.e-180) || !std::isfinite(total)) return;
++        for(unsigned j=0;j<States;++j) for(unsigned k=0;k<4;++k) {
++            const double x=weight[k]*(peak.values[k][0]-stem.values[k][j])/total;
++            if(x>1.e-12 && x<=1.) cost[j][k]=(x-1.e-12)/256.;
++        }
++    }
++
++    void prune_pairs(Cut& cut,const Scratch& scratch) const {
++        const auto bound=std::accumulate(cut.upper.begin(),cut.upper.end(),0.);
++        if(!std::isfinite(bound)) return;
++        const auto n=patterns.masks.size();
++        for(const auto& step:cut.neighborhood) {
++            const auto a=step.node,b=step.other;
++            if(a>=b || !std::isfinite(cut.minimum[a]) || !std::isfinite(cut.minimum[b])) continue;
++            const auto p=*tree.nodes[a].parent;
++            if(tree.nodes[b].parent!=p || p==tree.root || context[p]==*tree.nodes[cut.node].parent ||
++               scratch.changed_slot[context[p]]!=Scratch::original_slot) continue;
++            if(!(cut.slack[a]>=0. && cut.slack[b]>=0.)) continue;
++            const double slack=std::max(cut.slack[a],cut.slack[b]);
++            const double floor=std::min(cut.minimum[a]+cut.slack[a],cut.minimum[b]+cut.slack[b])-slack;
++            if(!std::isfinite(floor)) continue;
++            const double pad=1.e-4+1.e-9*(std::abs(bound)+std::abs(floor));
++            // Do not count work already removable by the ordinary ceiling.
++            if(bound+pad<std::max(cut.minimum[a],cut.minimum[b])) continue;
++            const auto* row=pair_sites.data()+outside_offset[p]/block*n;
++            double loss=0.;
++            for(std::size_t i=0;i<n;++i) {
++                const auto& cost=cut.costs[i][row[i].state];
++                double x=0.;
++                for(unsigned k=0;k<4;++k) x+=cost[k]*row[i].mass[k];
++                if(x>1.e-9 && x<1.) loss+=patterns.weights[i]*(-std::log(1.-x)-1.e-10);
++                if((i&31)==31 && bound-loss+pad<floor) break;
++            }
++            const double upper=bound-loss+pad;
++            if(!std::isfinite(upper)) continue;
++            const bool dropped=upper+1.e-7<floor;
++            cut.report.pairs.push_back({cut.node,a,b,upper+slack,dropped});
++            if(dropped) cut.minimum[a]=cut.minimum[b]=INFINITY;
++        }
++    }
++
+     struct MatrixSlack { double reversal,split; };
+     std::vector<std::optional<MatrixSlack>> matrix_slack;
+     double site_mass=0.;
+@@ -1048,7 +1179,11 @@
+             const double above=path[fused?*tree.nodes[p].parent:parent];
+             path[id]=above+error.reversal;
+             auto& floor=cut.minimum[id];
+-            if(std::isfinite(floor)) floor-=site_mass*(above+error.split+sum_pad);
++            if(std::isfinite(floor)) {
++                const auto slack=site_mass*(above+error.split+sum_pad);
++                if(!cut.slack.empty() && above+error.split<=1.e-6) cut.slack[id]=slack;
++                floor-=slack;
++            }
+         }
+     }
+
+@@ -1330,6 +1465,8 @@
+                         std::fill_n(typical.values[k],States,mean);
+                     }
+                 }
++                if(!cut.costs.empty())
++                    pair_cost(cut.costs[begin+i],left[i],right[i],stem[i],peak);
+                 if(!cut.penalties.empty())
+                     make_penalty(cut.penalties[begin+i],begin+i,left[i],right[i],stem[i],peak);
+                 const auto site=join_log_likelihood(model,left[i],right[i],peak);
+@@ -1344,6 +1481,7 @@
+             }
+             cut.upper.push_back(bound);
+             if(!cut.penalties.empty() && begin+width==patterns.masks.size()) prune_targets(cut,scratch);
++            if(!cut.costs.empty() && begin+width==patterns.masks.size()) prune_pairs(cut,scratch);
+             cut.discrimination.push_back(info);
+             for(auto id=sibling;id!=cut.anchor;id=(id==sibling?g:*tree.nodes[id].parent))
+                 changed_slot[id]=Scratch::original_slot;
+@@ -1507,6 +1645,10 @@
+             for(std::size_t i=0;i<cut.neighborhood.size();++i) {
+                 const auto& step=cut.neighborhood[i];
+                 if(!needed.empty() && !needed[step.node]) continue;
++                if(probe) {
++                    ++cut.report.visits;
++                    if(cut.minimum.empty() || cut.minimum[step.node]!=INFINITY) ++cut.report.midpoints;
++                }
+                 auto& total=cut.scores[radius?i:step.node];
+                 if(cut.ordered.empty() || cut.minimum[step.node]==INFINITY) score_edge(step.node,step.other,step.parent_row,step.node_row,total);
+                 else {
+@@ -1650,6 +1792,20 @@
+                 selected=selected.subspan(count);
+             }
+         }
++#if defined(__FAST_MATH__)
++        constexpr bool groups=false;
++#else
++        const bool groups=probe && probe->enabled && !floors.empty() && !radius &&
++            std::fegetround()==FE_TONEAREST && !MemoryBudget::current() &&
++            !CpuBudget::cpu_limited() && !CpuBudget::wall_remaining() &&
++            patterns.masks.size()<=8192 && internal_nodes &&
++            patterns.masks.size()<=(128ull<<20)/sizeof(PairSite)/internal_nodes &&
++            std::ranges::all_of(tree.nodes,[&](const auto& node){return node.length.value_or(.1)>0.;});
++#endif
++        if(groups && !pairs_ready) {
++            pair_sites.resize(internal_nodes*patterns.masks.size());
++            context.resize(tree.nodes.size());
++        }
+         if(!floors.empty()) {
+             std::size_t next=0;
+             for(auto& cut:cuts) {
+@@ -1659,6 +1815,10 @@
+                     const double floor=floors[next];
+                     cut.minimum[id]=std::isfinite(floor)?std::min(cut.minimum[id],floor):-INFINITY;
+                     ++next;
++                }
++                if(groups) {
++                    cut.costs.resize(patterns.masks.size());
++                    cut.slack.assign(tree.nodes.size(),-1.);
+                 }
+                 protect_floors(cut);
+             }
+@@ -1742,6 +1902,13 @@
+                 }
+                 if(ready) for(auto& worker:workers) set_outside_root(worker.outside.data(),outside_offset[tree.root],0,width);
+                 if(cached) sites_ready[slab]=true;
++                if(groups && !pairs_ready && cuts.front().measuring) {
++                    const auto start=std::chrono::steady_clock::now();
++                    auto task=[&](std::size_t worker){prepare_pairs(begin,width,worker,count);};
++                    if(wide_team) wide_team->dispatch(count,task);
++                    else for(std::size_t i=0;i<count;++i) task(i);
++                    probe->setup_s+=std::chrono::duration<double>(std::chrono::steady_clock::now()-start).count();
++                }
+                 if(hints && !target_ready && cuts.front().measuring) {
+                     auto prepare_target=[&](std::size_t worker) {
+                         for(auto j=order.size()*worker/count;j<order.size()*(worker+1)/count;++j) {
+@@ -1840,6 +2007,7 @@
+             }
+             for(auto& cut:cuts) cut.measuring=true;
+             if(!score_pass()) return false;
++            if(groups) pairs_ready=true;
+             if(hints) target_ready=true;
+             if(reorder) {
+                 for(auto& cut:cuts) {
+@@ -1864,6 +2032,19 @@
+             }
+         }
+         if(!score_pass()) return false;
++        if(probe) {
++            if(hints) probe->hints+=requested.size();
++            for(const auto& cut:cuts) {
++                probe->visits+=cut.report.visits;
++                probe->midpoints+=cut.report.midpoints;
++                const auto& pairs=cut.report.pairs;
++                if(hints) {
++                    probe->hinted_pairs+=pairs.size();
++                    for(auto& pair:pairs) probe->hinted_drops+=pair.dropped;
++                }
++                probe->pairs.insert(probe->pairs.end(),pairs.begin(),pairs.end());
++            }
++        }
+         // Reassemble surviving scores in the original summation order.
+         for(auto& cut:cuts) if(!cut.ordered.empty()) {
+             for(auto& step:cut.neighborhood) {
