@@ -854,3 +854,18 @@ log probability of the unrooted topology, model weights, mean eta and
 mean X. These conditional probabilities cannot be compared directly
 with the full DTL likelihood. The primary fit stays unchanged.
 [Equations and checks](validation/copy-background-20261223.md)
+
+### Direct NNI scoring near conversion tracts
+
+For recurrent selection, `--conversion-local-nni on` takes the current
+MAP donor and recipient clades for every tract. For each endpoint the
+incoming internal edge and the edge above its attachment (when present)
+supply both rooted NNIs. For a terminal copy only the latter edge is
+internal. With SPR, this selects adjacent regrafts within the configured
+radius, using the SPR cursor's representative lengths. This supplements
+ordinary and optional masked top K without removing any proposal.
+Candidates shared across rankings get one full-data score. The report
+counts feasible local proposals, additions and accepted additions as
+`local_nni_trials`, `local_nni_extra` and `local_nni_moves`. The option
+defaults to off. Constructing the shared guide/endpoint profile uses
+one evaluation per round even if the MAP path contains no tract.

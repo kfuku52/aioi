@@ -1,3 +1,12 @@
+## December 23 — Direct NNI rescoring at recurrent conversion endpoints
+
+RQ-06, RQ-11, RQ-17. Optional endpoint moves supplement both NNI
+and SPR shortlists. Release build, conversion_correctness and dlx_contract
+passed. In 200 paired six-tip cases per setting (50 independent
+backgrounds), all 2,400 fixed-length fits terminated normally. With
+the mask guide already active, additional endpoint moves won 0 times.
+No default change. [Suite](../benchmarks/generax/conversion_extensions_20261223.json)
+
 ## December 23 — X count calibration and power
 
 RQ-04, RQ-06, RQ-17. [Independent training, matched controls and

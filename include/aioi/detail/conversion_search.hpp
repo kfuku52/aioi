@@ -11,7 +11,7 @@ struct ConversionSearch {
     const std::map<std::string,std::string>& mapping;
     std::string mode;
     double length,distance;
-    bool use_guide=false;
+    bool use_guide=false,local_nni=false;
     double mixture(const Tree&,const JointScore&,bool verify) const;
     Json run(SearchResult&,Tree,SearchModel&,const SearchOptions&) const;
 };

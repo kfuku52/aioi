@@ -394,3 +394,14 @@ string(JSON second GET "${value}" x1_posterior)
 if(NOT first STREQUAL second)
     message(FATAL_ERROR "Non-reproducible seeded X posterior")
 endif()
+
+# Donor/recipient NNIs supplement the screen. Each proposal is scored at most once.
+run(3 infer ${search_c} --conversion-search both --conversion-local-nni on)
+run(0 infer ${search_c} --conversion-search recurrent --conversion-local-nni on
+    --candidate-refinements 8 --conversion-guide on)
+string(JSON extra GET "${value}" conversion_search local_nni_extra)
+string(JSON n GET "${value}" search topology_candidates)
+string(JSON rescored GET "${value}" conversion_search rescored_neighbors)
+if(NOT extra EQUAL 0 OR rescored GREATER n)
+    message(FATAL_ERROR "Full NNI ranking should already contain every eligible local move")
+endif()

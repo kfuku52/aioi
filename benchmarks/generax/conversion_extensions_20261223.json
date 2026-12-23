@@ -1,0 +1,7 @@
+{
+  "design": "Paired recurrent C, one worker per control, fixed DTLX starts. Keep all outcomes.",
+  "controls": {"source": "recurrent_conversion_20261223.json", "indices": 50, "perturbation": "cyclic single NNI", "conditions": ["none","terminal","ancestral","both"], "shortlists": [1,8,16,32], "radius": 4},
+  "rates": {"indices": 12, "starts": [0.1,0.01,0.03,0.05], "controls": ["fixed","refit"], "radius": 4, "k": 8},
+  "empirical": {"case": "Triphyophyllum OG0000042, previous single-tract NNI winner", "tips": 502, "sites": 1503, "model": "GTR+R4", "tree_sha_prefix": "8f8ca311f683", "threads": 4, "settings": [["nni",1],["spr",8],["spr",16],["spr",32]], "radius": 4, "guide": "on", "local": "on", "branches": "off", "max_rounds": 1, "wall_ceiling": 1800},
+  "ancestral": "Compare LCA and reconciliation opportunities with complementary copy loss and no shared ancestral lineage, each with and without an inserted ancestral tract."
+}

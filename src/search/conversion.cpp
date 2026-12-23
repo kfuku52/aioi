@@ -14,6 +14,41 @@
 
 namespace aioi::detail {
 namespace {
+// Recurrent MAP endpoints are complete descendant sets on the current tree.
+// Mark the incoming internal edge and the edge above the attachment. For
+// tips only the latter can be the centre of an NNI.
+std::vector<bool> endpoint_edges(const Tree& t,const Json& hits) {
+    std::map<std::string,NodeId> tips;
+    std::vector<std::size_t> size(t.nodes.size());
+    std::vector<bool> edges(t.nodes.size());
+    for(const auto i:postorder(t)) {
+        const auto& n=t.nodes[i];
+        if(n.leaf()) {tips.emplace(n.label,i);size[i]=1;}
+        else for(auto c:n.children) size[i]+=size[c];
+    }
+    for(const auto& hit:hits.array()) for(const auto key:{"donor","recipient"}) {
+        const auto& group=hit.at(key).array();
+        auto i=tips.at(group.front().string());
+        while(size[i]<group.size()) i=*t.nodes[i].parent;
+        if(size[i]!=group.size()) throw Error(ExitCode::numerical,"Invalid conversion endpoint");
+        if(!t.nodes[i].leaf() && i!=t.root) edges[i]=true;
+        if(i!=t.root && *t.nodes[i].parent!=t.root) edges[*t.nodes[i].parent]=true;
+    }
+    return edges;
+}
+bool near_endpoint(const Tree&,NniMove m,const std::vector<bool>& edges) {
+    return edges[m.child];
+}
+// SPR visits one representative of each adjacent regraft. Identify its
+// central NNI edge in the original tree, retaining the cursor's lengths.
+bool near_endpoint(const Tree& t,SprMove m,const std::vector<bool>& edges) {
+    const auto p=*t.nodes[m.pruned].parent,g=*t.nodes[p].parent;
+    const auto& c=t.nodes[p].children;
+    const auto sibling=c[c[0]==m.pruned?1:0];
+    const auto target_parent=*t.nodes[m.target].parent;
+    if(m.target==g || target_parent==g) return edges[p];
+    return target_parent==sibling && edges[sibling];
+}
 double ratio(const Json& profile) {
     const auto& status=profile.at("status").string();
     if(status=="ok") return profile.at("log_likelihood_ratio").number();
@@ -57,6 +92,7 @@ Json ConversionSearch::run(SearchResult& out,Tree tree,SearchModel& search,const
     const bool spr=options.topology_moves=="spr";
     const std::string action=spr ? "conversion-spr" : "conversion-nni";
     std::size_t branch_trials=0,guide_trials=0,guide_extra=0,guide_moves=0;
+    std::size_t local_trials=0,local_extra=0,local_moves=0;
     out.tree=std::move(tree);
     out.score=score_tree(out.tree,search.sequence,search.reconciliation,search.eta);
     out.evaluations=1;
@@ -90,12 +126,15 @@ Json ConversionSearch::run(SearchResult& out,Tree tree,SearchModel& search,const
         ProgressPhase scan(spr ? "conversion_spr_scan" : "conversion_nni_scan");
         std::optional<Alignment> masked;
         std::optional<SequenceLikelihood> guide;
-        if(use_guide) {
+        std::vector<bool> edges;
+        if(use_guide || local_nni) {
             if(stop()) break;
             ++out.evaluations;
             const auto profile=recurrent_conversion_profile(out.tree,species,alignment,model,mapping,
                 out.score.sequence,length,distance);
-            if(profile.contains("map_tracts") && !profile.at("map_tracts").array().empty()) {
+            if(local_nni && profile.contains("map_tracts"))
+                edges=endpoint_edges(out.tree,profile.at("map_tracts"));
+            if(use_guide && profile.contains("map_tracts") && !profile.at("map_tracts").array().empty()) {
                 masked=alignment;
                 for(const auto& hit:profile.at("map_tracts").array()) {
                     const auto start=std::size_t(hit.at("start").number())-1;
@@ -110,7 +149,7 @@ Json ConversionSearch::run(SearchResult& out,Tree tree,SearchModel& search,const
         }
         // Bound storage even for unrestricted SPR. Preserve traversal
         // order on ties in each independent ranking.
-        std::vector<Proposal> proposals,guided;
+        std::vector<Proposal> proposals,guided,local;
         const auto keep=[&](auto& top,const Proposal& p,auto score) {
             const auto limit=options.candidate_refinements;
             if(top.size()==limit && score(p)<=score(top.back())) return;
@@ -147,6 +186,7 @@ Json ConversionSearch::run(SearchResult& out,Tree tree,SearchModel& search,const
                     if(!std::isfinite(rank)) throw Error(ExitCode::numerical,"Invalid masked proposal");
                 }
                 const Proposal p{move,s,rank,out.topology_candidates};
+                if(!edges.empty() && near_endpoint(out.tree,move,edges)) local.push_back(p);
                 keep(proposals,p,[](const Proposal& x){return x.score.objective;});
                 if(guide) keep(guided,p,[](const Proposal& x){return x.masked;});
             }
@@ -179,6 +219,16 @@ Json ConversionSearch::run(SearchResult& out,Tree tree,SearchModel& search,const
             if(std::none_of(proposals.begin(),proposals.end(),[&](const auto& q){return p.ordinal==q.ordinal;})) {
                 proposals.push_back(p);
                 ++guide_extra;
+            }
+        }
+        const auto before_local=proposals.size();
+        if(!local.empty()) {
+            std::set<std::size_t> seen;
+            for(const auto& q:proposals) seen.insert(q.ordinal);
+            local_trials+=local.size();
+            for(const auto& p:local) if(seen.insert(p.ordinal).second) {
+                proposals.push_back(p);
+                ++local_extra;
             }
         }
         ProgressPhase rescoring("conversion_tract_rescore");
@@ -228,7 +278,8 @@ Json ConversionSearch::run(SearchResult& out,Tree tree,SearchModel& search,const
             delta=change;
             ++out.accepted_moves;
             if(spr) ++out.spr_moves;
-            if(winner>=k) ++guide_moves;
+            if(winner>=before_local) ++local_moves;
+            else if(winner>=k) ++guide_moves;
             trace(action);
             progress_mark(action);
         }
@@ -284,6 +335,8 @@ Json ConversionSearch::run(SearchResult& out,Tree tree,SearchModel& search,const
     return Json::Object{{"status",std::string("ok")},{"mode",mode},{"mean_length",length},{"distance",distance},
         {"initial_joint",initial},{"selection_joint",out.score.objective+delta},{"log_mixture_ratio",delta},
         {"branch_trials",double(branch_trials)},{"guide_trials",double(guide_trials)},
+        {"local_nni_trials",double(local_trials)},{"local_nni_extra",double(local_extra)},
+        {"local_nni_moves",double(local_moves)},
         {"guide_extra",double(guide_extra)},{"guide_moves",double(guide_moves)},
         {"rescored_neighbors",double(rescored)},{"workers",double(workers)}};
 }
