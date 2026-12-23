@@ -90,6 +90,9 @@ enum class Gate { off, large, diagnostic };
 Gate admission(const Input& x,const Window& w,const SequenceLikelihood& seq,const UndatedDtl& dtl) {
     if(CpuBudget::cpu_limited() || MemoryBudget::current() || seq.site_block_patterns()!=seq.pattern_count() ||
        (x.model.states==20 && seq.pattern_count()<128)) return Gate::off;
+    // Production can protect isolated zeros. Neither standalone arm applies that mask.
+    if(std::ranges::any_of(x.gene.nodes,[](const auto& node){return node.parent && node.length==0.;}))
+        return Gate::off;
     if(x.gene.nodes.size()>=2*8192-1)
         return SprClade::supported(x.gene,x.model,w.legal) && dtl.supports_zero_transfer_root_workers()
             ? Gate::large : Gate::off;
@@ -332,22 +335,22 @@ Comparison verify(const Input& x,const Window& w) {
     return run;
 }
 
-Input fixture() {
+Input fixture(unsigned tips=512,unsigned copies=4) {
     Input x;
     x.data.datatype=Datatype::dna;
     x.data.columns=x.data.sites=256;
     std::mt19937 rng(197);
     auto build=[&](auto&& self,unsigned i,unsigned n)->std::string {
         if(n==1) return "g"+std::to_string(i)+":0.075";
-        return "("+self(self,i,n/2)+","+self(self,i+n/2,n/2)+"):0.075";
+        return "("+self(self,i,n/2)+","+self(self,i+n/2,n-n/2)+"):0.075";
     };
-    x.gene=parse_newick(build(build,0,512)+";",false);
-    x.species=parse_newick(build(build,0,128)+";",true);
-    for(unsigned i=0;i<512;++i) {
+    x.gene=parse_newick(build(build,0,tips)+";",false);
+    x.species=parse_newick(build(build,0,tips/copies)+";",true);
+    for(unsigned i=0;i<tips;++i) {
         const auto gene="g"+std::to_string(i);
-        x.mapping[gene]="g"+std::to_string(i/4);
+        x.mapping[gene]="g"+std::to_string(i/copies);
         auto& row=x.data.masks[gene];
-        if(i%4) row=x.data.masks.at("g"+std::to_string(i-i%4));
+        if(i%copies) row=x.data.masks.at("g"+std::to_string(i-i%copies));
         else for(size_t j=0;j<x.data.sites;++j) row.push_back(1u<<(rng()%4));
     }
     x.prepare();
@@ -425,6 +428,17 @@ void self_test() {
         }
         x.gene.nodes[moves.front().pruned].length=0.;
         check(admission(x,w,seq,model)==Gate::off,"Zero edge admitted");
+    }
+    {
+        auto large=fixture(10000,10);
+        Window prefix(large.gene,0,seed+1);
+        SequenceLikelihood seq(large.data,large.model,true,true);
+        UndatedDtl dtl(large.species,large.quality,large.mapping,large.rates);
+        check(admission(large,prefix,seq,dtl)==Gate::large,"Large positive control inactive");
+        std::ranges::find_if(large.gene.nodes,[](const auto& node){return node.leaf();})->length=0.;
+        check(SprClade::supported(large.gene,large.model,prefix.legal) &&
+              !SprClade::protected_edges(large.gene).empty(),"Expected isolated zero with production mask");
+        check(admission(large,prefix,seq,dtl)==Gate::off,"Unmasked large replay admitted a zero edge");
     }
     std::cout<<"self_test=pass tested="<<w.count<<" sparse="<<moves.size()<<" checked="<<visits
              <<" gained="<<trial.opened<<" probes="<<trial.probes<<" dropped="<<runs.trial.dropped<<" violations=0 digest="<<runs.trial.digest<<'\n';
