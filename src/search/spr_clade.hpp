@@ -31,11 +31,39 @@ struct SprClade {
            !std::ranges::all_of(model.q,[](double q){return std::abs(q)>=1.e-8 && std::abs(q)<=100.;}))
             return false;
         const double slowest=std::ranges::min(model.rates);
-        for(const auto& node:tree.nodes) if(node.parent) {
+        for(NodeId id=0;id<tree.nodes.size();++id) {
+            const auto& node=tree.nodes[id];
+            if(!node.parent) continue;
             const double length=node.length.value_or(.1);
+            if(length==0.) {
+                // Only isolated identities below the root. A zero chain or
+                // two zero sisters can constrain several observations.
+                const auto& parent=tree.nodes[*node.parent];
+                if(!parent.parent || parent.length==0.) return false;
+                for(auto child:parent.children)
+                    if(child!=id && tree.nodes[child].length==0.) return false;
+                continue;
+            }
             if(!(length<=10. && .5*length*slowest>=1.e-10)) return false;
         }
         return true;
+    }
+
+    // Protect every edge incident to either endpoint. In particular this
+    // covers the cut stem, both edges fused by suppression and the target
+    // before bisection. All screened moves leave every identity intact.
+    static std::vector<unsigned char> protected_edges(const Tree& tree) {
+        std::vector<unsigned char> mask;
+        for(NodeId id=0;id<tree.nodes.size();++id) {
+            const auto& node=tree.nodes[id];
+            if(!node.parent || node.length!=0.) continue;
+            if(mask.empty()) mask.resize(tree.nodes.size());
+            for(auto end:{id,*node.parent}) {
+                mask[end]=1;
+                for(auto child:tree.nodes[end].children) mask[child]=1;
+            }
+        }
+        return mask;
     }
 
     // An open floor requests the ordinary score. In addition to the padding,
@@ -60,7 +88,8 @@ struct SprClade {
 
     // Walk backwards over complete source postorder intervals. A missing
     // edge or changed cut can still leave smaller subclades (including tips).
-    bool floors(CladeRecBound& bound,std::span<const SprMove> moves,std::vector<double>& out) const {
+    bool floors(CladeRecBound& bound,std::span<const SprMove> moves,std::vector<double>& out,
+                std::span<const unsigned char> mask={}) const {
         out.assign(moves.size(),-INFINITY);
         for(std::size_t end=moves.size();end;) {
             if(CpuBudget::expired()) return false;
@@ -72,7 +101,8 @@ struct SprClade {
             bool complete=true;
             for(std::size_t i=0;i<n;++i) {
                 const auto m=moves[begin+i];
-                if(m.pruned!=cut || m.target!=group[i] || !bound.eligible(cut,m.target)) {
+                if(m.pruned!=cut || m.target!=group[i] || !bound.eligible(cut,m.target) ||
+                   (!mask.empty() && (mask[cut] || mask[m.target]))) {
                     complete=false;
                     break;
                 }

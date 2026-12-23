@@ -653,7 +653,7 @@ template<unsigned States>
 struct SprSequenceLikelihood::Workspace final:Impl {
     const bool large_local, large_broad_protein, pooled_half, default_matrix_policy, lazy_site_storage;
     const bool parallel_broad, medium_cuts;
-    bool identity_projection=false;
+    bool identity_projection=false,has_zero_edge=false;
 #if AIOI_GNU_X86_ORDERED_PROTEIN_SPR
     bool fused_protein_projection=false;
 #endif
@@ -792,6 +792,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             }
             if(id==t.root) continue;
             const auto length=node.length.value_or(.1);
+            if(length==0.) has_zero_edge=true;
             if(pooled_half) original_full[id]=transition_matrix<States>(s,length);
             else edge[id]=edge_matrices<States>(s,length);
         }
@@ -1005,6 +1006,52 @@ struct SprSequenceLikelihood::Workspace final:Impl {
     struct MatrixSlack { double reversal,split; };
     std::vector<std::optional<MatrixSlack>> matrix_slack;
     double site_mass=0.;
+
+    // On large zero-edge scans a finite root score alone cannot certify a
+    // finite midpoint. A rate class can vanish when the path is reversed.
+    // Work in unscaled powers of two. For every path down to a possible
+    // target, bound the product of the off-path sibling peaks and the
+    // target inside peak. Off-path rows are identical in both evaluations.
+    struct PathScale {
+        // See clade-zero-20261224.md for the rescaling and split margins.
+        static constexpr int max_loss_bits=190;
+        int peak=0,path=0;
+        static int join(PathScale left,PathScale right) {
+            return std::max(left.path+right.peak,right.path+left.peak);
+        }
+        static PathScale project(const Site<States>& row,int inside) {
+            double peak=0.;
+            for(const auto& category:row.values)
+                for(double x:category) peak=std::max(peak,x);
+            int power=0;
+            std::frexp(peak,&power);
+            power+=row.exponent;
+            return {power,std::max(power,inside)};
+        }
+    };
+    std::vector<PathScale> scales;
+    static bool safe_projection(const EdgeMatrices<States>& pair) {
+        for(const auto* matrix:{&pair.full,&pair.half}) for(const auto& m:*matrix)
+            for(unsigned i=0;i<States;++i) {
+                double sum=0.;
+                for(unsigned j=0;j<States;++j) {
+                    const double x=m[j*States+i];
+                    if(!(x>=(i==j?1.e-5:1.e-12))) return false;
+                    sum+=x;
+                }
+                if(!(sum<=1.000001)) return false;
+            }
+        return true;
+    }
+    void prepare_scales(std::size_t first,std::size_t last) {
+        for(auto id:order) if(id!=tree.root) {
+            const auto& c=tree.nodes[id].children;
+            for(auto i=first;i<last;++i) {
+                const int path=c.empty()?0:PathScale::join(scales[c[0]*block+i],scales[c[1]*block+i]);
+                scales[id*block+i]=PathScale::project(active_full[id*block+i],path);
+            }
+        }
+    }
     // For the stored matrices, bound the cost of reversing each path edge
     // and replacing the last edge by a join at its midpoint. Nonnegative
     // sums preserve a componentwise bound, including the mixture sum.
@@ -1045,6 +1092,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             for(double w:patterns.weights) site_mass+=w;
         }
         const auto p=*tree.nodes[cut.node].parent;
+        const bool safe=scales.empty() || (tree.nodes[cut.node].length!=0. && safe_projection(cut.sibling_edge));
         std::vector<double> path(tree.nodes.size());
         // The traversal is parent-first. The suppressed parent contributes
         // a new sibling edge, which must not use its original matrix.
@@ -1059,6 +1107,8 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             const double above=path[fused?*tree.nodes[p].parent:parent];
             path[id]=above+error.reversal;
             auto& floor=cut.minimum[id];
+            if(!scales.empty() && std::isfinite(floor) &&
+               (!safe || tree.nodes[id].length==0. || !(above+error.split<.5))) floor=-INFINITY;
             if(std::isfinite(floor)) floor-=site_mass*(above+error.split+sum_pad);
         }
     }
@@ -1330,6 +1380,22 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             const auto root_children=remaining_children(tree.root);
             const auto left=toward_parent(root_children[0]),right=toward_parent(root_children[1]);
             const auto stem=active_full+u*block;
+            // Only suppression and its ancestors change the source scales.
+            // Include the stem peak in the product. Require enough mass
+            // above absolute underflow even at the three-way scaled join.
+            const auto safe_site=[&](std::size_t i,double site) {
+                auto side=PathScale::project(changed_full[i],scales[sibling*block+i].path);
+                auto child=sibling;
+                for(auto id=g;;id=*tree.nodes[id].parent) {
+                    const auto c=remaining_children(id);
+                    const auto other=c[c[0]==child?1:0];
+                    const int path=PathScale::join(side,scales[other*block+i]);
+                    if(id==tree.root)
+                        return site>std::numbers::ln2*(path+scales[u*block+i].peak-PathScale::max_loss_bits);
+                    side=PathScale::project(toward_parent(id)[i],path);
+                    child=id;
+                }
+            };
             double bound=0.,info=0.;
             for(std::size_t i=0;i<width;++i) {
                 auto peak=stem[i],typical=stem[i];
@@ -1344,7 +1410,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                 if(!cut.penalties.empty())
                     make_penalty(cut.penalties[begin+i],begin+i,left[i],right[i],stem[i],peak);
                 const auto site=join_log_likelihood(model,left[i],right[i],peak);
-                if(!std::isfinite(site) || site < -1.e7) bound=INFINITY;
+                if(!std::isfinite(site) || site < -1.e7 || (!scales.empty() && !safe_site(i,site))) bound=INFINITY;
                 else {
                     bound+=patterns.weights[begin+i]*site;
                     if(!profile.empty()) {
@@ -1707,7 +1773,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         // Require both projections for every site block. A 128 MiB
         // byte table on a binary tree this large permits at most 8,192
         // patterns, so accumulated reductions fit in 32 bits.
-        const bool hints=!floors.empty() && parallel_broad && !cache_full_only && !MemoryBudget::current() &&
+        const bool hints=!floors.empty() && scales.empty() && parallel_broad && !cache_full_only && !MemoryBudget::current() &&
             patterns.taxa.size()>=8192 && sites_ready.size()==order_blocks.size() &&
             patterns.masks.size()<=8192 && patterns.masks.size()<=(128ull<<20)/padded_nodes(order.size()) &&
             std::ranges::any_of(floors,[](double x){return std::isfinite(x);});
@@ -1759,6 +1825,13 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                 }
                 if(ready) for(auto& worker:workers) set_outside_root(worker.outside.data(),outside_offset[tree.root],0,width);
                 if(cached) sites_ready[slab]=true;
+                if(!scales.empty() && cuts.front().measuring) {
+                    const auto prepare=[&](std::size_t worker) {
+                        prepare_scales(worker*width/prep_workers,(worker+1)*width/prep_workers);
+                    };
+                    if(wide_team) wide_team->dispatch(prep_workers,prepare);
+                    else prepare_scales(0,width);
+                }
                 if(hints && !target_ready && cuts.front().measuring) {
                     auto prepare_target=[&](std::size_t worker) {
                         for(auto j=order.size()*worker/count;j<order.size()*(worker+1)/count;++j) {
@@ -1857,6 +1930,11 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             }
             for(auto& cut:cuts) cut.measuring=true;
             if(!score_pass()) return false;
+            // A single uncertain site protects the whole cut, including
+            // targets that would otherwise disappear before that block.
+            if(!scales.empty()) for(auto& cut:cuts)
+                if(std::ranges::any_of(cut.upper,[](double b){return !std::isfinite(b);}))
+                    for(auto& floor:cut.minimum) if(std::isfinite(floor)) floor=-INFINITY;
             if(hints) target_ready=true;
             if(reorder) {
                 for(auto& cut:cuts) {
@@ -1897,6 +1975,17 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             std::span<const double> floors,std::span<unsigned char> dropped) override {
         if(radius) invalid("Selected SPR scoring requires unrestricted placements");
         if(selected.empty()) return std::vector<double>{};
+        // At this size only the boundary scorer supplies shared activity.
+        // Leave the independent transfer and lossless filters unchanged.
+        if(!floors.empty() && has_zero_edge && activity && patterns.taxa.size()>=8192 && scales.empty()) {
+            // Check the actual matrices, including the half edges. Exact
+            // zeros use identity transitions in all four categories.
+            for(auto id:order) if(id!=tree.root && tree.nodes[id].length!=0. && !safe_projection(edge[id])) {
+                floors={};
+                break;
+            }
+            if(!floors.empty()) scales.resize(tree.nodes.size()*block);
+        }
         try {
             if(!fill(selected.front().pruned,0,selected,floors)) {cuts.clear();return std::nullopt;}
         } catch(...) {

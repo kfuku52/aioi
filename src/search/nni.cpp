@@ -1961,8 +1961,10 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             if((compact_ranked && can_screen) || screen_large || check_sequence) ahead.emplace(candidates);
             // Rebuild from the current rate generation, including on replay.
             // Boundary admission already checks the model, caches, budgets,
-            // worker count and full-pattern workspace. No lanes have started.
+            // worker count and full-pattern workspace. Its shared activity
+            // also selects the zero-edge safeguards in the sequence filter.
             std::unique_ptr<detail::CladeRecBound> clade;
+            std::vector<unsigned char> clade_protected;
             if(boundary && !ahead && !large && !grafts && !model.profile_root_eta && finite_midpoints &&
                (!keep_ranked || compact_ranked) && std::isfinite(best.score.objective) &&
                detail::SprClade::supported(current,seq.current_substitution(),
@@ -1970,6 +1972,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 try {
                     clade=detail::CladeRecBound::make(current,*large_dtl);
                     if(clade) {
+                        clade_protected=detail::SprClade::protected_edges(current);
                         ahead.emplace(candidates);
                         if(rescore && options.candidate_refinements)
                             for(std::size_t i=0;i<4;++i)
@@ -2027,7 +2030,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                             for(unsigned k=0;k<3;++k)
                                 ranks[k]=detail::candidate_component(spr_prefixes[k].front().score,k);
                         }
-                        if(!screen.floors(*clade,panel,floors)) {stop_cpu();return false;}
+                        if(!screen.floors(*clade,panel,floors,clade_protected)) {stop_cpu();return false;}
                         if(compact_ranked)
                             detail::SprClade::protect(floors,ordinal,streamed_spr_prefix,
                                                       exploratory_ordinals,fitted,fitted_spr.end());

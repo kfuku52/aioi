@@ -303,8 +303,9 @@ void clade_replay(const Fixture& x) {
     const UndatedDtl initial(x.species,x.quality,x.mapping,x.rates);
     const auto patterns=compress_patterns(x.data);
     constexpr std::size_t seed=1024;
-    constexpr std::size_t nni=8188;
-    constexpr std::array<std::size_t,4> explore{0,nni+seed,nni+9000,nni+prefix-1};
+    const auto mask=SprClade::protected_edges(x.tree);
+    const auto nni=NniCandidates(x.tree).size().value();
+    const std::array<std::size_t,4> explore{0,nni+seed,nni+9000,nni+prefix-1};
     const std::map<std::size_t,double> fitted{{seed+1,.23},{9001,.33},{prefix-2,.24}};
     constexpr double prior=-.125;
     double previous=0.;
@@ -316,10 +317,11 @@ void clade_replay(const Fixture& x) {
         const double incumbent=score_tree(x.tree,ordinary,dtl.get(),0.).objective+prior;
         require(incumbent!=previous,"Stale fitted rates");
         previous=incumbent;
-        SprSequenceLikelihood batch(x.tree,patterns,x.model,0,8),exact(x.tree,patterns,x.model,0,8);
+        SprScoringActivity activity;
+        SprSequenceLikelihood batch(x.tree,patterns,x.model,0,8,&activity),exact(x.tree,patterns,x.model,0,8);
         SprCandidates ahead(x.tree),cursor(x.tree);
         Ranks ranked,reference;
-        std::size_t dropped=0,protected_count=0;
+        std::size_t dropped=0,protected_count=0,affected=0;
         auto insert=[](Ranks& heaps,Rank entry) {
             for(unsigned k=0;k<3;++k) keep_candidate_score_prefix(heaps[k],entry,k,k?4:8);
         };
@@ -332,7 +334,7 @@ void clade_replay(const Fixture& x) {
             if(begin) {
                 auto& ranks=screen.ranks.emplace();
                 for(unsigned k=0;k<3;++k) ranks[k]=candidate_component(ranked[k].front().score,k);
-                require(screen.floors(*bound,panel,floors),"Missing clade floors");
+                require(screen.floors(*bound,panel,floors,mask),"Missing clade floors");
                 SprClade::protect(floors,begin,nni,explore,fitted.begin(),fitted.end());
             }
             auto filtered=batch.filter(panel,floors);
@@ -343,6 +345,10 @@ void clade_replay(const Fixture& x) {
                         cursor.move().target==panel[j].target,"Clade cursor mismatch");
                 const auto m=cursor.move();
                 const auto value=(*filtered)[j];
+                if(begin && !mask.empty() && (mask[m.pruned] || mask[m.target])) {
+                    require(floors[j]==-INFINITY && value,"Exposed a zero-edge placement");
+                    ++affected;
+                }
                 if(fitted.contains(i) || std::ranges::find(explore,nni+i)!=explore.end()) {
                     require(floors[j]==-INFINITY && value,"Dropped fitted or exploratory ordinal");
                     ++protected_count;
@@ -372,7 +378,8 @@ void clade_replay(const Fixture& x) {
                 if(value) insert(ranked,{i,score});
             }
         }
-        require(dropped && protected_count==6,"Missing ranked drops or replay protections");
+        require(dropped && protected_count==6 && (mask.empty() || affected),
+                "Missing ranked drops or replay protections");
         for(unsigned k=0;k<3;++k) {
             auto by_id=[](const Rank& a,const Rank& b){return a.ordinal<b.ordinal;};
             std::sort(reference[k].begin(),reference[k].end(),by_id);
@@ -387,6 +394,82 @@ void clade_replay(const Fixture& x) {
 double after_drop() {
     const auto& counters=TimingSession::current()->counters();
     return counters[static_cast<std::size_t>(TimingCounter::spr_dominated_bounds)]?601.:0.;
+}
+
+void zero_guards(Fixture& x) {
+    auto& tree=x.tree;
+    auto tips=postorder(tree);
+    std::erase_if(tips,[&](auto id){return !tree.nodes[id].leaf();});
+    const auto parent=[&](NodeId id){return *tree.nodes[id].parent;};
+    const auto admitted=[&]{return SprClade::supported(tree,x.model,150000);};
+    const auto first=tips[0],second=tips[16];
+    tree.nodes[first].length=0.;
+    tree.nodes[tips[1]].length=0.;
+    require(!admitted(),"Zero sisters admitted");
+    tree.nodes[tips[1]].length=.075;
+    tree.nodes[second].length=0.;
+    require(admitted(),"Separate zero tips rejected");
+    // Only the last block conflicts. Even a floor above every finite
+    // likelihood must return the impossible score for ordinary rechecking.
+    auto patterns=compress_patterns(x.data);
+    const auto index=[&](NodeId id) {
+        return std::size_t(std::ranges::lower_bound(patterns.taxa,tree.nodes[id].label)-patterns.taxa.begin());
+    };
+    const auto a=index(first),b=index(second);
+    for(auto& row:patterns.masks) row[a]=row[b]=1;
+    patterns.masks.back()[b]=2;
+    const std::array<SprMove,1> conflict{{{first,second}}};
+    const std::array<double,1> high{0.};
+    SprScoringActivity activity;
+    {
+        SprSequenceLikelihood batch(tree,patterns,x.model,0,8,&activity);
+        const auto scores=batch.filter(conflict,high);
+        require(scores && scores->front()==-INFINITY,"Lost nonfinite zero graft");
+    }
+    tree.nodes[first].length=.075;
+    const std::array<SprMove,1> move{{{first,tips[100]}}};
+    {
+        // The length and generator pass the admission thresholds separately,
+        // but together give a very small off-diagonal transition.
+        auto short_edge=tree;
+        short_edge.nodes[tips[256]].length=2.e-9;
+        SubstitutionParameters params;
+        params.exchangeabilities[0]=1.e-5;
+        const auto model=make_substitution(parse_model("GTR+R4",Datatype::dna),Datatype::dna,params);
+        require(SprClade::supported(short_edge,model,150000),"Missing small matrix test");
+        SprSequenceLikelihood batch(short_edge,patterns,model,0,8,&activity);
+        const auto exact=batch.score_selected(move);
+        const auto scores=batch.filter(move,high);
+        require(exact && std::isfinite(exact->front()) && scores && scores->front()==exact->front(),
+                "Unsafe positive transition admitted");
+    }
+    // One half strongly favors slow categories and the other fast ones.
+    // A finite midpoint still needs protection when the path margin fails.
+    auto mixed=tree;
+    for(auto& node:mixed.nodes) if(node.length!=0. && node.parent) node.length=.02;
+    for(std::size_t i=0;i<tips.size()/2;++i) patterns.masks.back()[index(tips[i])]=1;
+    {
+        SprSequenceLikelihood batch(mixed,patterns,x.model,0,8,&activity);
+        const auto exact=batch.score_selected(move);
+        const auto scores=batch.filter(move,high);
+        require(exact && std::isfinite(exact->front()) && scores && scores->front()==exact->front(),
+                "Screened an uncertain rate mixture");
+    }
+    // Match the four isolated stem sizes of the fitted protein start.
+    tree.nodes[second].length=.075;
+    tree.nodes[tips[1024]].length=0.;
+    const auto cherry=parent(tips[2048]);
+    tree.nodes[cherry].length=0.;
+    for(auto start:{3072u,4096u}) {
+        const auto stem=parent(tips[start]);
+        apply_spr(tree,{tips[start],parent(tips[start+4])});
+        tree.nodes[stem].length=0.;
+    }
+    const auto mask=SprClade::protected_edges(tree);
+    require(admitted() && mask.size()==tree.nodes.size() && !mask[first] &&
+            mask[cherry] && mask[parent(cherry)] && mask[tips[2048]] && mask[parent(tips[2050])],
+            "Missing suppression, fusion or graft protection");
+    clade_replay(x);
 }
 
 void activated_screen() {
@@ -441,11 +524,28 @@ void activated_screen() {
     const auto stopped=run(8,width,true,after_drop);
     compare(run(7,stopped.evaluations-1-nni,false),stopped);
     compare(run(7,width-1,false),run(8,width-1,false));
-    auto& edge=x.tree.nodes.at(postorder(x.tree).front());
+    const auto order=postorder(x.tree);
+    auto& edge=x.tree.nodes.at(order.front());
     edge.length=1.e-300;
     require(!SprClade::supported(x.tree,x.model,width),"Underflowing midpoint admitted");
     edge.length=0.;
+    require(SprClade::supported(x.tree,x.model,width),"Isolated zero disabled the entire scan");
+    compare(run(7,width,false),run(8,width,true));
+    x.tree.nodes[*edge.parent].length=0.;
+    require(!SprClade::supported(x.tree,x.model,width),"Zero chain admitted");
     compare(run(7,width,false),run(8,width,false));
+    x.tree.nodes[*edge.parent].length=.075;
+    // Joining distant incompatible tips makes a nonfinite midpoint in
+    // the first cut. The entire speculative panel must be abandoned.
+    auto& other=x.tree.nodes[order[31]];
+    require(other.leaf() && x.data.masks.at(other.label)!=x.data.masks.at(edge.label),
+            "Missing zero conflict");
+    other.length=0.;
+    require(SprClade::supported(x.tree,x.model,width),"Missing speculative fallback case");
+    compare(run(7,width,false),run(8,width,false));
+    other.length=.075;
+    zero_guards(x);
+    compare(run(7,width,false),run(8,width,true));
 }
 
 }
