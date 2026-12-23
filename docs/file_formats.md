@@ -734,3 +734,15 @@ leaves the last complete incumbent intact. The final verification
 replays the ordinary score and mixture outside the search budget.
 The existing conversion profiles, support and root-average diagnostics
 remain optional. Their conditioning stays as documented above.
+
+### Single-species duplication backgrounds
+
+For a single represented species `--x-root-mixture shape` adds
+`x1_copy_background` alongside the usual DTL-based root average.
+The three models condition on the observed number of labelled copies.
+They average over all possible roots, the same eta grid and all X1
+histories. Each gets prior weight 1/3. The output includes the conditional
+log probability of the unrooted topology, model weights, mean eta and
+mean X. These conditional probabilities cannot be compared directly
+with the full DTL likelihood. The primary fit stays unchanged.
+[Equations and checks](validation/copy-background-20261223.md)

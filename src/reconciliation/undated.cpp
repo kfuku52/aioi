@@ -3621,7 +3621,9 @@ ReconciliationScore UndatedDtl::parallel_rate_score(const Tree& tree,double eta,
 // A marked inside message carries the sum of history weights and the sum
 // weighted by X block count. Keep separate scales for very rare events.
 // Child references point only to stable directed messages, never to raw joins.
-Json detail::x1_root_mixture(const UndatedDtl& dtl,const Tree& gene) {
+template<class Leaf,class Join,class Project>
+static Json marked_root_mixture(const Tree& gene,double correction,const std::string& score_key,
+                                Leaf leaf,Join join,Project project) {
     struct Mark {
         Inside mass;
         std::optional<Inside> count;
@@ -3631,10 +3633,10 @@ Json detail::x1_root_mixture(const UndatedDtl& dtl,const Tree& gene) {
     for(auto id:order) if(!gene.nodes[id].leaf() && gene.nodes[id].children.size()!=2)
         unsupported("Root averaging requires binary trees");
     auto raw=[&](const Mark& a,const Mark& b) {
-        Mark r{dtl.join(a.mass,b.mass),{}};
-        if(a.count) r.count=dtl.join(*a.count,b.mass);
+        Mark r{join(a.mass,b.mass),{}};
+        if(a.count) r.count=join(*a.count,b.mass);
         if(b.count) {
-            auto other=dtl.join(a.mass,*b.count);
+            auto other=join(a.mass,*b.count);
             r.count=r.count ? add_terms({{1,*r.count},{1,other}}) : std::move(other);
         }
         return r;
@@ -3669,7 +3671,6 @@ Json detail::x1_root_mixture(const UndatedDtl& dtl,const Tree& gene) {
         if(a<b) std::swap(a,b);
         return b==negative_infinity ? a : a+std::log1p(std::exp(b-a));
     };
-    const auto correction=dtl.evaluate(gene,0).log_ascertainment_correction;
     double total=negative_infinity,marked=negative_infinity;
     std::array<double,11> scores{};
     std::size_t roots=0;
@@ -3680,15 +3681,15 @@ Json detail::x1_root_mixture(const UndatedDtl& dtl,const Tree& gene) {
         scores[k]=negative_infinity;
         auto add_root=[&](const Mark& m) {
             ++roots;
-            scores[k]=plus(scores[k],dtl.log_probability(m.mass));
-            if(m.count) marked=plus(marked,log_prior+dtl.log_probability(*m.count));
+            scores[k]=plus(scores[k],project(m.mass));
+            if(m.count) marked=plus(marked,log_prior+project(*m.count));
         };
         // Suppress the input degree-two root. Each remaining edge is
         // visited once, including the joined edge at the original root.
         std::vector<Mark> up(gene.nodes.size()),down(gene.nodes.size());
         for(auto id:order) {
             const auto& node=gene.nodes[id];
-            if(node.leaf()) up[id].mass=dtl.leaf(node.label);
+            if(node.leaf()) up[id].mass=leaf(node.label);
             else up[id]=combine(up[node.children[0]],up[node.children[1]],eta);
         }
         add_root(up[gene.root]);
@@ -3719,7 +3720,63 @@ Json detail::x1_root_mixture(const UndatedDtl& dtl,const Tree& gene) {
     }
     return Json::Object{{"status",std::string("ok")},{"affects_primary_fit",false},
         {"roots",double(roots)},{"eta_weights",weights},{"mean_eta",std::clamp(mean_eta,0.,1.)},
-        {"mean_X",expected},{"log_marginal_reconciliation",total+correction}};
+        {"mean_X",expected},{score_key,total+correction}};
+}
+
+Json detail::x1_root_mixture(const UndatedDtl& dtl,const Tree& gene) {
+    return marked_root_mixture(gene,dtl.evaluate(gene,0).log_ascertainment_correction,
+        "log_marginal_reconciliation",
+        [&](const auto& label){return dtl.leaf(label);},
+        [&](const Inside& a,const Inside& b){return dtl.join(a,b);},
+        [&](const Inside& x){return dtl.log_probability(x);});
+}
+
+// A separate, count-conditioned model of a single-species copy tree.
+// The split probability belongs to H, including each virtual raw join.
+// For sizes i and n-i the probability of a particular unordered labelled
+// partition is twice the ordered size probability divided by choose(n,i).
+Json detail::x1_copy_background(const Tree& gene) {
+    const auto n=gene.leaf_labels().size();
+    std::vector<double> factorial(n+1),pda(n+1),harmonic(n+1);
+    for(std::size_t i=1;i<=n;++i) {
+        factorial[i]=factorial[i-1]+std::log(double(i));
+        harmonic[i]=harmonic[i-1]+1./double(i);
+        if(i>=2) pda[i]=pda[i-1]+std::log(double(2*i-3));
+    }
+    Json::Array rows;
+    double peak=negative_infinity;
+    for(const std::string name:{"uniform_labelled","harmonic_split","uniform_split"}) {
+        auto join=[&](const Inside& a,const Inside& b) {
+            const auto i=a.counts.front(),j=b.counts.front(),m=i+j;
+            double split=pda[i]+pda[j]-pda[m];
+            if(name!="uniform_labelled") {
+                const double partition=factorial[i]+factorial[j]-factorial[m];
+                const double twice=name=="uniform_split" ? 2./double(m-1) :
+                    double(m)/(harmonic[m-1]*double(i)*double(j));
+                split=partition+std::log(twice);
+            }
+            return Inside{{1.},{m},a.log_scale+b.log_scale+split};
+        };
+        auto result=marked_root_mixture(gene,0.,"log_shape_probability",
+            [](const auto&){return Inside{{1.},{1},0.};},join,
+            [](const Inside& v){return v.log_scale;});
+        peak=std::max(peak,result.at("log_shape_probability").number());
+        std::get<Json::Object>(result.value)["background"]=name;
+        rows.push_back(std::move(result));
+    }
+    double total=0,marked=0,eta=0;
+    for(const auto& row:rows) {
+        const auto p=std::exp(row.at("log_shape_probability").number()-peak);
+        total+=p;
+        marked+=p*row.at("mean_X").number();
+        eta+=p*row.at("mean_eta").number();
+    }
+    for(auto& row:rows)
+        std::get<Json::Object>(row.value)["weight"]=std::exp(row.at("log_shape_probability").number()-peak)/total;
+    return Json::Object{{"conditioning",std::string("single_species_given_copy_count")},
+        {"affects_primary_fit",false},{"backgrounds",std::move(rows)},
+        {"mean_X",marked/total},{"mean_eta",std::clamp(eta/total,0.,1.)},
+        {"log_shape_probability",peak+std::log(total/3.)}};
 }
 
 ReconciliationScore UndatedDtl::evaluate_x1_scopes(const Tree& tree,double within,double mixed) const {

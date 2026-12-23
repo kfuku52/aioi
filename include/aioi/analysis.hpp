@@ -52,6 +52,7 @@ struct AnalysisOptions {
     bool x_root_mixture=false;
     bool ancestral_conversion=false;
     std::string conversion_search="off";
+    bool copy_background=false;
 };
 int run_analysis(const AnalysisOptions&,bool infer);
 }

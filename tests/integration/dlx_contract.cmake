@@ -251,3 +251,14 @@ string(JSON moves GET "${value}" search accepted_moves)
 if(NOT consumed EQUAL 6 OR NOT moves EQUAL 0)
     message(FATAL_ERROR "Partial C round exceeded its budget or committed an incomplete choice")
 endif()
+
+run(3 evaluate ${inputs} --reconciliation DTLX --x-root-mixture shape)
+run(0 evaluate ${one} --reconciliation DTLX --x-root-mixture shape --x-rate fixed:0
+    --parameter-mode fixed --dtl-parameters "${work}/zero.json")
+string(JSON n LENGTH "${value}" x1_copy_background backgrounds)
+string(JSON p GET "${value}" x1_copy_background log_shape_probability)
+string(JSON eta GET "${value}" model eta)
+# Four labelled tips have three exchangeable unrooted trees under every background.
+if(NOT n EQUAL 3 OR p LESS -1.09861229 OR p GREATER -1.09861228 OR NOT eta EQUAL 0)
+    message(FATAL_ERROR "Conditional copy background is not normalized or changed the primary estimate")
+endif()

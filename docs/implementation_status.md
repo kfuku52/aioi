@@ -1,3 +1,11 @@
+## December 23 — Conditional single-species duplication backgrounds
+
+RQ-04, RQ-06, RQ-17. [Three normalized split models](validation/copy-background-20261223.md)
+share the marked X1 recursion. The native Release build passed
+conversion_correctness, x1_scope_correctness and dlx_contract. Six-tip
+enumeration, 600 generated 32-copy trees and one archived 600-copy
+fit completed. The optional diagnostic can undercount true X events.
+
 ## December 23 — Batched terminal tracts and ordinary-winner restarts
 
 RQ-04, RQ-06, RQ-11, RQ-17. Added eight-donor interval evaluation,

@@ -423,6 +423,39 @@
         }
       ]
     },
+    "x1_copy_background": {
+      "type": "object",
+      "required": ["conditioning", "affects_primary_fit", "mean_X", "mean_eta",
+                   "log_shape_probability", "backgrounds"],
+      "properties": {
+        "conditioning": {"const": "single_species_given_copy_count"},
+        "affects_primary_fit": {"const": false},
+        "mean_X": {"type": "number", "minimum": 0},
+        "mean_eta": {"$ref": "#/$defs/unitInterval"},
+        "log_shape_probability": {"type": "number"},
+        "backgrounds": {
+          "type": "array", "minItems": 3, "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": ["background", "weight", "status", "affects_primary_fit", "roots",
+                         "mean_X", "mean_eta", "eta_weights", "log_shape_probability"],
+            "properties": {
+              "background": {"enum": ["uniform_labelled", "harmonic_split", "uniform_split"]},
+              "weight": {"$ref": "#/$defs/unitInterval"},
+              "status": {"const": "ok"},
+              "affects_primary_fit": {"const": false},
+              "roots": {"type": "integer", "minimum": 1},
+              "mean_X": {"type": "number", "minimum": 0},
+              "mean_eta": {"$ref": "#/$defs/unitInterval"},
+              "eta_weights": {"type": "array", "minItems": 11, "maxItems": 11, "items": {"$ref": "#/$defs/unitInterval"}},
+              "log_shape_probability": {"type": "number"}
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
     "x1_root_mixture": {
       "oneOf": [
         {"$ref": "#/$defs/infeasibleDiagnostic"},
