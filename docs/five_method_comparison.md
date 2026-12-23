@@ -1,3 +1,29 @@
+## December 24, 2026 — Integrated clade SPR · 8bce7815 · 0.1.61-dev
+
+The [installed Release](validation/clade-followup-checks-20261224.md) and
+GeneRax 2.1.3 completed **560/560 fresh fits** from 08:27:58 to 08:31:03 JST.
+All 112 cases succeeded across all five methods. Missing, unavailable,
+failed, partial, timed out, late, output error, cache error, resource
+fallback, imported and reused counts were each 0/560. The
+[independent audit](validation/clade-followup-checks-20261224.json)
+verified all 560 inventories and 1,120 RF distances.
+
+| Method | Success | Mean RF | Mean wall s | Mean peak RSS MiB | Max peak RSS MiB | Counted evaluations |
+|---|---:|---:|---:|---:|---:|---:|
+| GeneRax DL | 112/112 | 0.1300 | 0.1876 | 11.2737 | 12.22 | unavailable |
+| GeneRax DTL | 112/112 | 0.0981 | 0.1942 | 11.3300 | 12.34 | unavailable |
+| aioi DL | 112/112 | 0.1336 | 0.2609 | 7.5769 | 12.28 | 19,450–208,389 |
+| aioi DTL | 112/112 | 0.1046 | 0.2448 | 7.6938 | 12.03 | 19,781–170,953 |
+| aioi DTLX | 112/112 | 0.0866 | 0.6051 | 9.7391 | 15.19 | 42,007–272,374 |
+
+Normalized unrooted RF, wall and peak RSS means weight 20 families
+equally. All five RF means matched the earlier December 24 run.
+Each method ran once per case in cyclic order with JC DNA, a common
+NJ start, seed 0, SPR radius five, one worker and a 60 s ceiling.
+GeneRax used native stopping. aioi allowed 100 rounds, K = 24 and
+500,000 evaluations including 29 reserved. Actual time and work varied.
+This shared-host regression does not measure the eight-worker screen.
+
 ## December 24, 2026 — Clade SPR candidate · 0.1.61-dev
 
 The installed Release from the [candidate based on 0dacff59](validation/clade-screen-production-20261223.md)
