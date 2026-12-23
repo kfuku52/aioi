@@ -1,0 +1,686 @@
+[
+  {
+    "job": "137034399.1",
+    "build": "137034398",
+    "base": "9faf7367b8ee655464a85bb0ef2d0194725595bb",
+    "host": "node-f21d6",
+    "cpu_model": "Intel(R) Xeon(R) 6966P-C",
+    "cores": [
+      56,
+      52,
+      46,
+      47,
+      62,
+      60,
+      58,
+      40
+    ],
+    "archive_sha256": "3b6ff8ffcfb312eab55c69c59d897c66ef653295303ddd3c085d567209aebf3b",
+    "data": "31a7c8a8703a4efd69e1084746d3d0927b3dce20631dd72b897ef4c1ee92dadc",
+    "program": "62eb4d011fe32ef88f5290c0d6f8dd6874d683a9b88f674952c0b433bd1ba95d",
+    "baseline": "5bbc2d247f54b9034851625f8d9cd7512e063babee8c1ae59a9b8985c533ba73",
+    "scheduler_bound": true,
+    "status": "finished",
+    "patch": "14d29d23cd4ae27035d57b939d04bfe47a62ea9e1618bd12e3a42ec6fa2d1979",
+    "driver": "89bafc6f0f400e0b7a9e9c839d6bb9ce1164424a6342041c8a31284c79c50208",
+    "limit": 1500,
+    "commands": [
+      [
+        "runtime/probe",
+        "large-x1-b-dna",
+        "dna",
+        "319000",
+        "8",
+        "0",
+        "1200"
+      ],
+      [
+        "runtime/plain",
+        "large-x1-b-dna",
+        "dna",
+        "319000",
+        "8",
+        "0",
+        "1200"
+      ],
+      [
+        "runtime/plain",
+        "large-x1-b-dna",
+        "dna",
+        "319000",
+        "8",
+        "0",
+        "1200"
+      ],
+      [
+        "runtime/probe",
+        "large-x1-b-dna",
+        "dna",
+        "319000",
+        "8",
+        "0",
+        "1200"
+      ],
+      [
+        "runtime/probe",
+        "large-x1-b-dna",
+        "dna",
+        "319000",
+        "8",
+        "0",
+        "1200"
+      ],
+      [
+        "runtime/plain",
+        "large-x1-b-dna",
+        "dna",
+        "319000",
+        "8",
+        "0",
+        "1200"
+      ],
+      [
+        "runtime/plain",
+        "large-x1-b-dna",
+        "dna",
+        "319000",
+        "8",
+        "0",
+        "1200"
+      ],
+      [
+        "runtime/probe",
+        "large-x1-b-dna",
+        "dna",
+        "319000",
+        "8",
+        "0",
+        "1200"
+      ]
+    ],
+    "exit": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "job": "137034399.2",
+    "build": "137034398",
+    "base": "9faf7367b8ee655464a85bb0ef2d0194725595bb",
+    "host": "node-78718",
+    "cpu_model": "Intel(R) Xeon(R) 6966P-C",
+    "cores": [
+      47,
+      40,
+      37,
+      61,
+      49,
+      41,
+      63,
+      60
+    ],
+    "archive_sha256": "320f0779736f638a8b1ff810a993ac1d8b42ae99cf02ff34e8b90c2e82ebeacf",
+    "data": "31a7c8a8703a4efd69e1084746d3d0927b3dce20631dd72b897ef4c1ee92dadc",
+    "program": "62eb4d011fe32ef88f5290c0d6f8dd6874d683a9b88f674952c0b433bd1ba95d",
+    "baseline": "5bbc2d247f54b9034851625f8d9cd7512e063babee8c1ae59a9b8985c533ba73",
+    "scheduler_bound": true,
+    "status": "finished",
+    "patch": "14d29d23cd4ae27035d57b939d04bfe47a62ea9e1618bd12e3a42ec6fa2d1979",
+    "driver": "89bafc6f0f400e0b7a9e9c839d6bb9ce1164424a6342041c8a31284c79c50208",
+    "limit": 1500,
+    "commands": [
+      [
+        "runtime/probe",
+        "large-x1-a-aa",
+        "aa",
+        "319000",
+        "8",
+        "0",
+        "1200"
+      ],
+      [
+        "runtime/plain",
+        "large-x1-a-aa",
+        "aa",
+        "319000",
+        "8",
+        "0",
+        "1200"
+      ],
+      [
+        "runtime/plain",
+        "large-x1-a-aa",
+        "aa",
+        "319000",
+        "8",
+        "0",
+        "1200"
+      ],
+      [
+        "runtime/probe",
+        "large-x1-a-aa",
+        "aa",
+        "319000",
+        "8",
+        "0",
+        "1200"
+      ],
+      [
+        "runtime/probe",
+        "large-x1-a-aa",
+        "aa",
+        "319000",
+        "8",
+        "0",
+        "1200"
+      ],
+      [
+        "runtime/plain",
+        "large-x1-a-aa",
+        "aa",
+        "319000",
+        "8",
+        "0",
+        "1200"
+      ],
+      [
+        "runtime/plain",
+        "large-x1-a-aa",
+        "aa",
+        "319000",
+        "8",
+        "0",
+        "1200"
+      ],
+      [
+        "runtime/probe",
+        "large-x1-a-aa",
+        "aa",
+        "319000",
+        "8",
+        "0",
+        "1200"
+      ]
+    ],
+    "exit": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "job": "137034399.3",
+    "build": "137034398",
+    "base": "9faf7367b8ee655464a85bb0ef2d0194725595bb",
+    "host": "node-96dc3",
+    "cpu_model": "Intel(R) Xeon(R) 6966P-C",
+    "cores": [
+      53,
+      48,
+      47,
+      42,
+      36,
+      58,
+      55,
+      44
+    ],
+    "archive_sha256": "f58569ce2c4a120bf919e20d9f58aced0cbf2c373824cd7ebc8480a19a8ffc01",
+    "data": "31a7c8a8703a4efd69e1084746d3d0927b3dce20631dd72b897ef4c1ee92dadc",
+    "program": "62eb4d011fe32ef88f5290c0d6f8dd6874d683a9b88f674952c0b433bd1ba95d",
+    "baseline": "5bbc2d247f54b9034851625f8d9cd7512e063babee8c1ae59a9b8985c533ba73",
+    "scheduler_bound": true,
+    "status": "finished",
+    "patch": "14d29d23cd4ae27035d57b939d04bfe47a62ea9e1618bd12e3a42ec6fa2d1979",
+    "driver": "89bafc6f0f400e0b7a9e9c839d6bb9ce1164424a6342041c8a31284c79c50208",
+    "limit": 1500,
+    "commands": [
+      [
+        "runtime/probe",
+        "large-x1-b-dna",
+        "dna",
+        "319000",
+        "8",
+        "0",
+        "1200",
+        "resume-large-x1-b-dna/start.nwk"
+      ],
+      [
+        "runtime/plain",
+        "large-x1-b-dna",
+        "dna",
+        "319000",
+        "8",
+        "0",
+        "1200",
+        "resume-large-x1-b-dna/start.nwk"
+      ],
+      [
+        "runtime/plain",
+        "large-x1-b-dna",
+        "dna",
+        "319000",
+        "8",
+        "0",
+        "1200",
+        "resume-large-x1-b-dna/start.nwk"
+      ],
+      [
+        "runtime/probe",
+        "large-x1-b-dna",
+        "dna",
+        "319000",
+        "8",
+        "0",
+        "1200",
+        "resume-large-x1-b-dna/start.nwk"
+      ],
+      [
+        "runtime/probe",
+        "large-x1-b-dna",
+        "dna",
+        "319000",
+        "8",
+        "0",
+        "1200",
+        "resume-large-x1-b-dna/start.nwk"
+      ],
+      [
+        "runtime/plain",
+        "large-x1-b-dna",
+        "dna",
+        "319000",
+        "8",
+        "0",
+        "1200",
+        "resume-large-x1-b-dna/start.nwk"
+      ],
+      [
+        "runtime/plain",
+        "large-x1-b-dna",
+        "dna",
+        "319000",
+        "8",
+        "0",
+        "1200",
+        "resume-large-x1-b-dna/start.nwk"
+      ],
+      [
+        "runtime/probe",
+        "large-x1-b-dna",
+        "dna",
+        "319000",
+        "8",
+        "0",
+        "1200",
+        "resume-large-x1-b-dna/start.nwk"
+      ]
+    ],
+    "exit": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "job": "137034399.4",
+    "build": "137034398",
+    "base": "9faf7367b8ee655464a85bb0ef2d0194725595bb",
+    "host": "node-257f5",
+    "cpu_model": "Intel(R) Xeon(R) 6966P-C",
+    "cores": [
+      48,
+      58,
+      40,
+      38,
+      37,
+      63,
+      57,
+      45
+    ],
+    "archive_sha256": "ad2dffba5d55a4e0834a7e54e147eb8c9dd777c4df3de9b3be9b63759fc355d5",
+    "data": "31a7c8a8703a4efd69e1084746d3d0927b3dce20631dd72b897ef4c1ee92dadc",
+    "program": "62eb4d011fe32ef88f5290c0d6f8dd6874d683a9b88f674952c0b433bd1ba95d",
+    "baseline": "5bbc2d247f54b9034851625f8d9cd7512e063babee8c1ae59a9b8985c533ba73",
+    "scheduler_bound": true,
+    "status": "finished",
+    "patch": "14d29d23cd4ae27035d57b939d04bfe47a62ea9e1618bd12e3a42ec6fa2d1979",
+    "driver": "89bafc6f0f400e0b7a9e9c839d6bb9ce1164424a6342041c8a31284c79c50208",
+    "limit": 1500,
+    "commands": [
+      [
+        "runtime/probe",
+        "large-x1-a-aa",
+        "aa",
+        "319000",
+        "8",
+        "0",
+        "1200",
+        "resume-large-x1-a-aa/start.nwk"
+      ],
+      [
+        "runtime/plain",
+        "large-x1-a-aa",
+        "aa",
+        "319000",
+        "8",
+        "0",
+        "1200",
+        "resume-large-x1-a-aa/start.nwk"
+      ],
+      [
+        "runtime/plain",
+        "large-x1-a-aa",
+        "aa",
+        "319000",
+        "8",
+        "0",
+        "1200",
+        "resume-large-x1-a-aa/start.nwk"
+      ],
+      [
+        "runtime/probe",
+        "large-x1-a-aa",
+        "aa",
+        "319000",
+        "8",
+        "0",
+        "1200",
+        "resume-large-x1-a-aa/start.nwk"
+      ],
+      [
+        "runtime/probe",
+        "large-x1-a-aa",
+        "aa",
+        "319000",
+        "8",
+        "0",
+        "1200",
+        "resume-large-x1-a-aa/start.nwk"
+      ],
+      [
+        "runtime/plain",
+        "large-x1-a-aa",
+        "aa",
+        "319000",
+        "8",
+        "0",
+        "1200",
+        "resume-large-x1-a-aa/start.nwk"
+      ],
+      [
+        "runtime/plain",
+        "large-x1-a-aa",
+        "aa",
+        "319000",
+        "8",
+        "0",
+        "1200",
+        "resume-large-x1-a-aa/start.nwk"
+      ],
+      [
+        "runtime/probe",
+        "large-x1-a-aa",
+        "aa",
+        "319000",
+        "8",
+        "0",
+        "1200",
+        "resume-large-x1-a-aa/start.nwk"
+      ]
+    ],
+    "exit": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "job": "137034678.1",
+    "build": "137034398",
+    "base": "9faf7367b8ee655464a85bb0ef2d0194725595bb",
+    "host": "node-f21d6",
+    "cpu_model": "Intel(R) Xeon(R) 6966P-C",
+    "cores": [
+      58,
+      35,
+      32,
+      54,
+      61,
+      52,
+      46,
+      55
+    ],
+    "archive_sha256": "fd0b24a3acfe46e66f50232e8c2ea9b77def6709d2fec5ecd6446c1393712c50",
+    "data": "31a7c8a8703a4efd69e1084746d3d0927b3dce20631dd72b897ef4c1ee92dadc",
+    "program": "62eb4d011fe32ef88f5290c0d6f8dd6874d683a9b88f674952c0b433bd1ba95d",
+    "baseline": "5bbc2d247f54b9034851625f8d9cd7512e063babee8c1ae59a9b8985c533ba73",
+    "scheduler_bound": true,
+    "status": "finished",
+    "patch": "14d29d23cd4ae27035d57b939d04bfe47a62ea9e1618bd12e3a42ec6fa2d1979",
+    "driver": "89bafc6f0f400e0b7a9e9c839d6bb9ce1164424a6342041c8a31284c79c50208",
+    "limit": 1500,
+    "commands": [
+      [
+        "runtime/probe",
+        "large-x1-a-aa",
+        "aa",
+        "319000",
+        "8",
+        "0",
+        "1200"
+      ],
+      [
+        "runtime/plain",
+        "large-x1-a-aa",
+        "aa",
+        "319000",
+        "8",
+        "0",
+        "1200"
+      ],
+      [
+        "runtime/plain",
+        "large-x1-a-aa",
+        "aa",
+        "319000",
+        "8",
+        "0",
+        "1200"
+      ],
+      [
+        "runtime/probe",
+        "large-x1-a-aa",
+        "aa",
+        "319000",
+        "8",
+        "0",
+        "1200"
+      ],
+      [
+        "runtime/probe",
+        "large-x1-a-aa",
+        "aa",
+        "319000",
+        "8",
+        "0",
+        "1200"
+      ],
+      [
+        "runtime/plain",
+        "large-x1-a-aa",
+        "aa",
+        "319000",
+        "8",
+        "0",
+        "1200"
+      ],
+      [
+        "runtime/plain",
+        "large-x1-a-aa",
+        "aa",
+        "319000",
+        "8",
+        "0",
+        "1200"
+      ],
+      [
+        "runtime/probe",
+        "large-x1-a-aa",
+        "aa",
+        "319000",
+        "8",
+        "0",
+        "1200"
+      ]
+    ],
+    "exit": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "job": "137034678.2",
+    "build": "137034398",
+    "base": "9faf7367b8ee655464a85bb0ef2d0194725595bb",
+    "host": "node-0df84",
+    "cpu_model": "Intel(R) Xeon(R) 6966P-C",
+    "cores": [
+      63,
+      56,
+      51,
+      49,
+      47,
+      46,
+      43,
+      32
+    ],
+    "archive_sha256": "ccf62fb5acfd8ebe628492f878aa549bb21ae111f716b560296354ba103ec050",
+    "data": "31a7c8a8703a4efd69e1084746d3d0927b3dce20631dd72b897ef4c1ee92dadc",
+    "program": "62eb4d011fe32ef88f5290c0d6f8dd6874d683a9b88f674952c0b433bd1ba95d",
+    "baseline": "5bbc2d247f54b9034851625f8d9cd7512e063babee8c1ae59a9b8985c533ba73",
+    "scheduler_bound": true,
+    "status": "finished",
+    "patch": "14d29d23cd4ae27035d57b939d04bfe47a62ea9e1618bd12e3a42ec6fa2d1979",
+    "driver": "89bafc6f0f400e0b7a9e9c839d6bb9ce1164424a6342041c8a31284c79c50208",
+    "limit": 1500,
+    "commands": [
+      [
+        "runtime/probe",
+        "large-x1-a-aa",
+        "aa",
+        "319000",
+        "8",
+        "0",
+        "1200",
+        "resume-large-x1-a-aa/start.nwk"
+      ],
+      [
+        "runtime/plain",
+        "large-x1-a-aa",
+        "aa",
+        "319000",
+        "8",
+        "0",
+        "1200",
+        "resume-large-x1-a-aa/start.nwk"
+      ],
+      [
+        "runtime/plain",
+        "large-x1-a-aa",
+        "aa",
+        "319000",
+        "8",
+        "0",
+        "1200",
+        "resume-large-x1-a-aa/start.nwk"
+      ],
+      [
+        "runtime/probe",
+        "large-x1-a-aa",
+        "aa",
+        "319000",
+        "8",
+        "0",
+        "1200",
+        "resume-large-x1-a-aa/start.nwk"
+      ],
+      [
+        "runtime/probe",
+        "large-x1-a-aa",
+        "aa",
+        "319000",
+        "8",
+        "0",
+        "1200",
+        "resume-large-x1-a-aa/start.nwk"
+      ],
+      [
+        "runtime/plain",
+        "large-x1-a-aa",
+        "aa",
+        "319000",
+        "8",
+        "0",
+        "1200",
+        "resume-large-x1-a-aa/start.nwk"
+      ],
+      [
+        "runtime/plain",
+        "large-x1-a-aa",
+        "aa",
+        "319000",
+        "8",
+        "0",
+        "1200",
+        "resume-large-x1-a-aa/start.nwk"
+      ],
+      [
+        "runtime/probe",
+        "large-x1-a-aa",
+        "aa",
+        "319000",
+        "8",
+        "0",
+        "1200",
+        "resume-large-x1-a-aa/start.nwk"
+      ]
+    ],
+    "exit": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+]
