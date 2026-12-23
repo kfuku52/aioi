@@ -50,7 +50,8 @@ def enumerate_model(cat, mapping, spec):
             rotated = {b[0] for b in blocks}
             assert len(eta.keys() - consumed - rotated) == m
             w = np.full(len(cs), coefficient)
-            for p, q in eta.items():
+            for p in sorted(eta):
+                q = eta[p]
                 if p not in consumed:
                     w *= q if p in rotated else 1-q
             total += w

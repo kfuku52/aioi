@@ -1,3 +1,15 @@
+## December 23 — X count calibration and power
+
+RQ-04, RQ-06, RQ-17. [Independent training, matched controls and
+limitations](validation/x1-hierarchy-20261223.md). Across 1,200 six-copy
+families, learning the new mixture reduced the mean count in the null
+group from 0.376 to 0.172 compared with shared root averaging. Correct
+calls changed from 183 to 182 of 592 and false calls from 87 to 86.
+Single-species power remained poor even at known generating parameters
+in 900 additional controls. We retain experimental status. The
+10,000-copy check covers one represented species and fixed-tree
+evaluation only.
+
 ## December 23 — Family-level X mixture and count uncertainty
 
 RQ-04, RQ-06, RQ-17. Added an optional discrete family mixture with

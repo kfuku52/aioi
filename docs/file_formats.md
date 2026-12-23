@@ -747,7 +747,8 @@ The development utility uses a Dirichlet prior with parameters
 `1 + strength * initial_weight` (default strength 2) and holds the
 component grid fixed. Keep related OGs and repeated fits together when
 splitting training and validation sets. The report conditions on fitted
-weights, the chosen topology and the D/T/L parameters.
+weights, the chosen topology and the D/T/L parameters. See the
+[power and calibration results](validation/x1-hierarchy-20261223.md).
 
 ### Ancestral DNA conversion
 

@@ -1,0 +1,14 @@
+{
+  "purpose": "Report-only X1 calibration at fixed unrooted trees. No filtering on observed outcomes.",
+  "seed": 2026122317,
+  "draws": 1024,
+  "oracle_check_draws": 8192,
+  "threshold": 0.35,
+  "training": {"per_mapping": 300, "eta_cycle": [0, 0, 0.05, 0.4], "em_strength": 2},
+  "six_copy": {"base": "conversion_tree_20261223.json", "evaluation": "archived ordinary topology, no tract, all three mappings, eta 0 or 0.4, 200 per cell"},
+  "single_species": {"tips": 32, "backgrounds": ["uniform_labelled","harmonic_split","uniform_split"], "eta": [0, 0.05, 0.4], "replicates": 100},
+  "copy_comparators": ["dtl", "shared (beta -1.5)", "beta example", "trained", "oracle (true beta and eta, diagnostic only)"],
+  "scope_check": {"mappings": ["AAABBB", "AABBCC"], "within_mixed": [[0,0],[0.4,0],[0,0.4],[0.4,0.4]]},
+  "scale_checks": [128, 512, 10000],
+  "empirical": "Triphyophyllum GTR+R4 OG0000035/42/65, preceding single-tract NNI winners"
+}
