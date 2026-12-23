@@ -1,3 +1,26 @@
+## December 24, 2026 — Clade SPR screen · 0.1.61-dev candidate
+
+M4/M6, RQ-04, RQ-05, RQ-08–12, RQ-16–18, RQ-20. The
+[unrestricted SPR candidate](validation/clade-screen-production-20261223.md)
+combines a conditioned DL clade bound with the native sequence filter.
+Admission requires positive branches, complete detection, D and L positive,
+T = η = 0, full-pattern R4, 8,192–10,000 tips, eight workers, default
+caches and at least 150,000 funded moves. Short and zero-edge scans keep
+their existing paths. No CLI or version change.
+
+On 10,000 tips and 174,000 SPR placements, median paired wall time fell
+47.6% for DNA, 58.0% for AA and 58.8% for previously fitted DNA. All
+paired results matched exactly with both RF distances zero. Fitted AA
+had four zero edges. Longer DNA screening used more memory and ranked
+timings were inconclusive. These are reduced-site prefixes on macOS.
+Full neighborhoods, full-site speed and Linux validation remain open.
+
+Release passed 116/116 CTests with references, 91/91 without references and the
+installed version contract. Targeted ASan/UBSan passed 2/2 plus the
+standalone bound checks. The [fresh five-method comparison](five_method_comparison.md)
+passed 560/560 fits. The [receipt](validation/clade-screen-production-20261223.json)
+covers 560 inventories and 1,120 independent RF checks.
+
 ## December 23 — 0.1.61-dev local delivery checks
 
 RQ-12, RQ-20, RQ-21. Only the CMake project version changed on the

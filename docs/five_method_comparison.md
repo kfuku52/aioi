@@ -1,3 +1,32 @@
+## December 24, 2026 — Clade SPR candidate · 0.1.61-dev
+
+The installed Release from the [candidate based on 0dacff59](validation/clade-screen-production-20261223.md)
+and GeneRax 2.1.3 completed **560/560 fresh fits** at 00:10:34–00:13:54 JST.
+Missing, unavailable, failed, partial, timed out, late, error, resource
+fallback, imported and reused counts were each 0/560. All five normalized
+unrooted RF means matched the December 23 delivery to four decimals.
+
+| Method | Success | Mean RF | Mean wall s | Mean peak RSS MiB | Max peak RSS MiB | Counted evaluations |
+|---|---:|---:|---:|---:|---:|---:|
+| GeneRax DL | 112/112 | 0.1300 | 0.2321 | 11.2839 | 12.20 | unavailable |
+| GeneRax DTL | 112/112 | 0.0981 | 0.2307 | 11.3337 | 12.34 | unavailable |
+| aioi DL | 112/112 | 0.1336 | 0.2767 | 7.5829 | 12.14 | 19,450–208,389 |
+| aioi DTL | 112/112 | 0.1046 | 0.2578 | 7.8604 | 12.16 | 19,781–170,953 |
+| aioi DTLX | 112/112 | 0.0866 | 0.6304 | 9.7255 | 15.30 | 42,007–272,374 |
+
+Means give each of 20 families equal weight after averaging within family.
+The [verification receipt](validation/clade-screen-production-20261223.json)
+covers 560 output inventories, commands and process peaks, 224 GeneRax
+model and rate checks, 336 aioi schema, evaluation budget and trace checks,
+1,120 independent RF distances and five means.
+
+Each method ran once per case in rotating order on 104 inside-reuse and
+eight archived DL inputs with JC DNA, NJ starts, seed 0, radius five,
+one worker and a common 60 s wall ceiling. GeneRax used native stopping.
+aioi allowed 100 rounds, K = 24 and 500,000 evaluations including 29
+reserved. Consumed time and evaluation counts differ. This single-worker
+run on a shared M2 Max does not exercise the eight-worker screen.
+
 ## December 23 — 0.1.61-dev local delivery comparison
 
 The installed Release and GeneRax 2.1.3 completed **560/560 fresh fits**

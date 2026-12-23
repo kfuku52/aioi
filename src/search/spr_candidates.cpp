@@ -445,7 +445,7 @@ std::size_t SprCandidates::append_deferred(std::size_t count,std::span<const std
     return take_deferred(count,support,&moves);
 }
 std::size_t SprCandidates::take_deferred(std::size_t count,std::span<const std::array<NodeId,3>> support,
-                                         std::vector<SprMove>* moves) {
+                                         std::vector<SprMove>* moves,bool count_candidates) {
     if(!count || !impl_ || impl_->radius_ || !impl_->unique_binary_) return 0;
     TimingScope timing(TimingPhase::spr_generation);
     auto& c=*impl_;
@@ -490,7 +490,7 @@ std::size_t SprCandidates::take_deferred(std::size_t count,std::span<const std::
     if(done) {
         c.traversal_.invalidate();
         c.deferred_=true;
-        timing_count(TimingCounter::spr_candidates,done);
+        if(count_candidates) timing_count(TimingCounter::spr_candidates,done);
     }
     return done;
 }

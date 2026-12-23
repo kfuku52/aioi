@@ -11,7 +11,7 @@
 #include <unordered_set>
 
 namespace aioi {
-namespace detail { struct FreeRateLine; }
+namespace detail { struct FreeRateLine; struct SprClade; }
 class LocalMscGuide;
 struct JointScore {
     double sequence=0,reconciliation=0,ascertainment_correction=0,objective=0;
@@ -157,7 +157,9 @@ public:
     CandidateTreeView view() const;
 private:
     struct Impl;
-    std::size_t take_deferred(std::size_t,std::span<const std::array<NodeId,3>>,std::vector<SprMove>*);
+    friend struct detail::SprClade;
+    std::size_t take_deferred(std::size_t,std::span<const std::array<NodeId,3>>,std::vector<SprMove>*,
+                              bool count_candidates=true);
     std::unique_ptr<Impl> impl_;
 };
 // One reusable candidate and an immutable undirected edge layout. next() keeps

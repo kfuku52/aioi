@@ -1,3 +1,4 @@
+#include "aioi/detail/clade_rec_bound.hpp"
 #include "aioi/detail/spr_dtl_neighborhood.hpp"
 #include "aioi/detail/spr_equivalence.hpp"
 #include "aioi/detail/cpu_budget.hpp"
@@ -1553,6 +1554,19 @@ bool UndatedDtl::supports_zero_transfer_root_workers() const {
     return p.triangular && p.reuse_inside && p.n>=511 && p.n<=2047 &&
            p.reference_solve==ReferenceSolve::scalar &&
            p.optimized_solve==OptimizedSolve::tree_elimination && !MemoryBudget::current();
+}
+std::unique_ptr<detail::CladeRecBound> detail::CladeRecBound::make(const Tree& tree,const UndatedDtl& model) {
+    const auto& p=*model.impl_;
+    // The sparse recurrence uses unit exposures, a uniform origin (including
+    // the stem), complete observation and one ascertainment correction.
+    if(!model.supports_zero_transfer_root_workers() || !p.ascertainment ||
+       !(p.parameters.duplication>0 && p.parameters.loss>0) || !p.context->complete_detection ||
+       !std::ranges::all_of(p.context->branch_weights,[](double w){return w==1.;}) ||
+       !std::ranges::all_of(p.q,[q=1./static_cast<double>(p.n)](double w){return w==q;})) return {};
+    auto bound=std::unique_ptr<CladeRecBound>(
+        new CladeRecBound(tree,p.species,p.mapping,p.parameters,&model,nullptr));
+    if(!bound->ready_) return {};
+    return bound;
 }
 std::unique_ptr<UndatedDtl> UndatedDtl::positive_nni_worker() const {
     auto worker=with_parameters(impl_->parameters);

@@ -1,0 +1,1553 @@
+{
+  "status": "verified",
+  "checks": {
+    "complete_cache_inventories": 560,
+    "exact_process_peak_rss": 560,
+    "command_contracts": 560,
+    "generax_model_rate_contract": 224,
+    "independent_RF": 1120,
+    "native_schema_budget_trace": 336,
+    "independent_family_means": 5
+  },
+  "rows": 560,
+  "datasets": 112,
+  "statuses": {
+    "success": 560
+  },
+  "reused": 0,
+  "protocol_sha256": "6251b7b5e926f8bfb3c51028933082667d112e7dc301e1d2f1090333733878aa",
+  "version": "0.1.61-dev",
+  "baseline": "0dacff59",
+  "source_provenance": "Supplied production snapshot before and after adoption edits. No local Git history.",
+  "specification_manifest": {
+    "verified_files": 21,
+    "manifest_sha256": "08cfe1fd80278e79652e7382d6fa82f73a723119967c8521fc0ab654725c00fa"
+  },
+  "local_environment": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "cpu": "Apple M2 Max",
+    "compiler": "AppleClang 21.0.0.21000334",
+    "cmake": "3.31.8",
+    "python": "3.12.16",
+    "beagle_cpu": "4.1.0",
+    "beagle_source": "615c85312953c7febffc0d79b213d060e5302412",
+    "cmakelists_sha256": "23173cf81224a076e05695fea5a081fe681f6ea6edf2dfc4dcdc39703e978205",
+    "source_sha256": "d59d23570f8e643441bb9922ff0173e4ec8c637ede3229a98db713f719b2461f",
+    "source_digest_recipe": "docs/validation/ordinary-root-dispatch-20261223.md#build-and-provenance",
+    "benchmark_targets_enabled": true
+  },
+  "macos_release": {
+    "reference_enabled_tests": 116,
+    "native_tests": 91,
+    "reference_tests": 25,
+    "failed": 0,
+    "cxx_flags": "-O3 -DNDEBUG",
+    "build_parallel": 4,
+    "ctest_parallel": 4,
+    "ctest_seconds": 85.66,
+    "native_only_ctest_seconds": 53.11,
+    "installed_version_contract": "pass",
+    "contract_warning": "CMake developer warning for unset policy CMP0054.",
+    "benchmark_executable_sha256": "da9939a7ce547b01fbfa5fc8e5151c1bec7afc2e6faf2d0e1348f7703aca3eee"
+  },
+  "macos_asan_ubsan": {
+    "flags": "-O1 -DNDEBUG",
+    "passed": [
+      "spr_boundary",
+      "parallel_spr_reconciliation"
+    ],
+    "ctest_seconds": 74.32,
+    "standalone_finite": 11959,
+    "dna_offset": 19900,
+    "dna_count": 1024,
+    "dna_finite": 992,
+    "violations": 0
+  },
+  "results_sha256": "1ada929b4d0632aefa3962b29cc3d322f583fdff38436f9452b52c5cb00f9de4",
+  "summary_sha256": "0bff54e364f1dfaad6ddbea24f2454cd0e6bfb8231c29b07e241dd13bd2dfb83",
+  "verification_sha256": "baa7b50dae7679ca858ab1c37a4a9ae121c7c518c06303cbac8ac3a616f47b83",
+  "fresh": 560,
+  "fresh_timing_window": [
+    "2026-12-24T00:10:34+09:00",
+    "2026-12-24T00:13:54+09:00"
+  ],
+  "comparison_seconds": 199.37,
+  "reused_timing_window": [],
+  "imported": 0,
+  "missing": 0,
+  "unavailable": 0,
+  "failed": 0,
+  "partial": 0,
+  "timeout": 0,
+  "late": 0,
+  "cache_error": 0,
+  "output_error": 0,
+  "verification_window": [
+    "2026-12-24T00:13:56+09:00",
+    "2026-12-24T00:14:22+09:00"
+  ],
+  "verification_seconds": 25.294,
+  "standing_comparison": {
+    "session": "20261224T001034-78de84cb",
+    "cohort_families": 20,
+    "common_pairs": 112,
+    "distinct_keys": 560,
+    "resource_fallback": 0,
+    "installed_version_and_trace_checks": 336,
+    "methods": [
+      {
+        "method": "GeneRax_DL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.1299934012066365,
+        "quartet_error": 0.06276176244635998,
+        "root_correct": 0.51875,
+        "wall_seconds": 0.23214028983784374,
+        "process_peak_rss_bytes": 11832012.8,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.1299934012066365,
+        "peak_rss_max_mib": 12.203125,
+        "counted_evaluations_range": null
+      },
+      {
+        "method": "GeneRax_DTL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.09807079562594269,
+        "quartet_error": 0.0466387189307081,
+        "root_correct": 0.525,
+        "wall_seconds": 0.23071183121064678,
+        "process_peak_rss_bytes": 11884236.8,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.09807079562594269,
+        "peak_rss_max_mib": 12.34375,
+        "counted_evaluations_range": null
+      },
+      {
+        "method": "aioi_DL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.1335510935143288,
+        "quartet_error": 0.06667175091420448,
+        "root_correct": 0.51875,
+        "wall_seconds": 0.27674487270996906,
+        "process_peak_rss_bytes": 7951257.6,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.1335510935143288,
+        "peak_rss_max_mib": 12.140625,
+        "counted_evaluations_range": [
+          19450,
+          208389
+        ]
+      },
+      {
+        "method": "aioi_DTL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.10457720588235295,
+        "quartet_error": 0.050984578609385114,
+        "root_correct": 0.525,
+        "wall_seconds": 0.25781211018911565,
+        "process_peak_rss_bytes": 8242278.4,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.10457720588235295,
+        "peak_rss_max_mib": 12.15625,
+        "counted_evaluations_range": [
+          19781,
+          170953
+        ]
+      },
+      {
+        "method": "aioi_DTLX",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.08661434766214178,
+        "quartet_error": 0.042575181955986904,
+        "root_correct": 0.51875,
+        "wall_seconds": 0.6303592866868712,
+        "process_peak_rss_bytes": 10197913.6,
+        "eta_absolute_error": 0.17163938692500283,
+        "complete_only_rf": 0.08661434766214178,
+        "peak_rss_max_mib": 15.296875,
+        "counted_evaluations_range": [
+          42007,
+          272374
+        ]
+      }
+    ],
+    "worker_count": 1,
+    "wall_limit_seconds": 60,
+    "seed": 0,
+    "spr_radius": 5,
+    "round_limit_aioi": 100,
+    "candidate_refinements_aioi": 24,
+    "evaluation_limit_aioi": 500000,
+    "reserved_aioi": 29,
+    "no_import": true,
+    "scheme": "One repetition in cyclic order. Means weighted equally across 20 families."
+  },
+  "integrated_search": {
+    "date": "2026-12-24",
+    "zone": "Asia/Tokyo",
+    "pair_order": [
+      "0dacff59",
+      "candidate"
+    ],
+    "workers": 8,
+    "primary_window": [
+      "00:01:58",
+      "00:06:14"
+    ],
+    "repeat_window": [
+      "00:06:22",
+      "00:08:30"
+    ],
+    "profile_window": [
+      "00:08:30",
+      "00:09:16"
+    ],
+    "order": "One excluded candidate-first warm-up per series and case. Measured pairs alternate, baseline first in odd rounds. Separate baseline-first profiles for fixed branches.",
+    "units": "Wall and process CPU in seconds. Peak process RSS in MiB. Percent saved is median of paired 100*(1-candidate/base).",
+    "fixed_branch_cases": "dna and aa are X1 B and A starts. fitdna and fitaa substitute the supplied fitted tree. long and short use the X1 B DNA start.",
+    "ranked_case": "Generated positive-length DNA with branch optimization. Ranking enabled by normal search options. Wall stop after 321024 placements.",
+    "primary": {
+      "dna": {
+        "signature": {
+          "sha256": "ff905964dd9fe73c4a2c2ab7b6d075a1de1f5e9b4fb70ee400706f9e3a22dff1",
+          "zero_edges": 0,
+          "stop": "max-evaluations",
+          "accepted": 1,
+          "best": -627595.0333221457,
+          "tips": 10000,
+          "sites": 120,
+          "patterns": 120,
+          "nni": 19996,
+          "spr": "174000/399513396",
+          "workers": 8,
+          "cap_s": 180,
+          "evaluations": 193997,
+          "candidates": 193997,
+          "spr_moves": 0,
+          "start": -627639.9433617479,
+          "seq": -602585.8069945221,
+          "rec": -25009.226327623623,
+          "asc": 0.4657621021663038
+        },
+        "canonical_tree_sha256": "82bd6d79cfbd1ac75e5cf68fe3a3f76317a1008b4e066d4b60d6d6b067d35977",
+        "placements": 174000,
+        "drops": 169397,
+        "exact_survivors": 4603,
+        "rf_pairs_checked": 5,
+        "rooted_RF": 0,
+        "unrooted_RF": 0,
+        "warmup": {
+          "wall": [
+            2.27765092,
+            0.998338916
+          ],
+          "cpu": [
+            5.703579,
+            1.754814
+          ],
+          "peak_MiB": [
+            947.5625,
+            939.40625
+          ]
+        },
+        "pairs": [
+          {
+            "wall": [
+              1.98744208,
+              1.19066554
+            ],
+            "cpu": [
+              5.775944,
+              1.589546
+            ],
+            "peak_MiB": [
+              947.15625,
+              941.140625
+            ]
+          },
+          {
+            "wall": [
+              2.29008833,
+              1.19965083
+            ],
+            "cpu": [
+              5.997121,
+              1.656184
+            ],
+            "peak_MiB": [
+              944.421875,
+              940.125
+            ]
+          },
+          {
+            "wall": [
+              1.61864287,
+              0.716416875
+            ],
+            "cpu": [
+              5.627091,
+              1.390641
+            ],
+            "peak_MiB": [
+              946.453125,
+              940.25
+            ]
+          }
+        ],
+        "medians": {
+          "wall": [
+            1.98744208,
+            1.19066554
+          ],
+          "cpu": [
+            5.775944,
+            1.589546
+          ]
+        },
+        "median_paired_percent_saved": {
+          "wall": 47.61552145021412,
+          "cpu": 72.47989246433137
+        },
+        "peak_MiB": [
+          947.15625,
+          941.140625
+        ],
+        "profile_owner_joins": [
+          243155,
+          383297
+        ]
+      },
+      "aa": {
+        "signature": {
+          "sha256": "cb3d9433ab240434e3c8302618f14cfa25a276fd711a1c9fd31c47cb9d34c523",
+          "zero_edges": 0,
+          "stop": "max-evaluations",
+          "accepted": 1,
+          "best": -811168.1282892567,
+          "tips": 10000,
+          "sites": 144,
+          "patterns": 144,
+          "nni": 19996,
+          "spr": "174000/399513858",
+          "workers": 8,
+          "cap_s": 180,
+          "evaluations": 193997,
+          "candidates": 193997,
+          "spr_moves": 0,
+          "start": -811251.5887170245,
+          "seq": -786104.9130469315,
+          "rec": -25063.2152423252,
+          "asc": 0.5748093658550862
+        },
+        "canonical_tree_sha256": "aa4c3b9db767909915bb36efd2e4c740ca163f3a8f7a5ccaba45f5e9fb597914",
+        "placements": 174000,
+        "drops": 169190,
+        "exact_survivors": 4810,
+        "rf_pairs_checked": 5,
+        "rooted_RF": 0,
+        "unrooted_RF": 0,
+        "warmup": {
+          "wall": [
+            8.93196346,
+            4.58167725
+          ],
+          "cpu": [
+            23.272771,
+            10.258401
+          ],
+          "peak_MiB": [
+            2920.35938,
+            2915.1875
+          ]
+        },
+        "pairs": [
+          {
+            "wall": [
+              9.32106408,
+              3.91331433
+            ],
+            "cpu": [
+              22.421426,
+              9.377596
+            ],
+            "peak_MiB": [
+              2920.64062,
+              2914.5625
+            ]
+          },
+          {
+            "wall": [
+              9.44830354,
+              3.85481075
+            ],
+            "cpu": [
+              21.111577,
+              9.384248
+            ],
+            "peak_MiB": [
+              2919.09375,
+              2917.26562
+            ]
+          },
+          {
+            "wall": [
+              8.02597042,
+              3.56677575
+            ],
+            "cpu": [
+              21.075624,
+              8.69015
+            ],
+            "peak_MiB": [
+              2919.15625,
+              2914.20312
+            ]
+          }
+        ],
+        "medians": {
+          "wall": [
+            9.32106408,
+            3.85481075
+          ],
+          "cpu": [
+            21.111577,
+            9.377596
+          ]
+        },
+        "median_paired_percent_saved": {
+          "wall": 58.016442152814804,
+          "cpu": 58.17573779651659
+        },
+        "peak_MiB": [
+          2920.64062,
+          2917.26562
+        ],
+        "profile_owner_joins": [
+          247455,
+          401796
+        ]
+      },
+      "fitdna": {
+        "signature": {
+          "sha256": "4f063d46b29098a8daf9875e8fa25d95fa77ae95bbf1e7608ec58ca712732fcc",
+          "zero_edges": 0,
+          "stop": "max-evaluations",
+          "accepted": 1,
+          "best": -604135.0361219923,
+          "tips": 10000,
+          "sites": 120,
+          "patterns": 120,
+          "nni": 19996,
+          "spr": "174000/399526802",
+          "workers": 8,
+          "cap_s": 180,
+          "evaluations": 193997,
+          "candidates": 193997,
+          "spr_moves": 0,
+          "start": -604142.0881747602,
+          "seq": -579152.2584396674,
+          "rec": -24982.77768232489,
+          "asc": 0.4657621021663038
+        },
+        "canonical_tree_sha256": "7c0a5b6b9d58f7e9014b0289b0e8f5f73ebbd758e3d666c53723eec37cb684aa",
+        "placements": 174000,
+        "drops": 169436,
+        "exact_survivors": 4564,
+        "rf_pairs_checked": 4,
+        "rooted_RF": 0,
+        "unrooted_RF": 0,
+        "warmup": {
+          "wall": [
+            2.11227687,
+            1.10584404
+          ],
+          "cpu": [
+            5.686575,
+            1.734951
+          ],
+          "peak_MiB": [
+            950.234375,
+            942.140625
+          ]
+        },
+        "pairs": [
+          {
+            "wall": [
+              1.93054237,
+              0.759231292
+            ],
+            "cpu": [
+              5.496975,
+              1.484666
+            ],
+            "peak_MiB": [
+              950.265625,
+              942.25
+            ]
+          },
+          {
+            "wall": [
+              1.92802571,
+              0.829161875
+            ],
+            "cpu": [
+              5.177185,
+              1.522883
+            ],
+            "peak_MiB": [
+              949.015625,
+              942.015625
+            ]
+          }
+        ],
+        "medians": {
+          "wall": [
+            1.92928404,
+            0.7941965835
+          ],
+          "cpu": [
+            5.33708,
+            1.5037745
+          ]
+        },
+        "median_paired_percent_saved": {
+          "wall": 58.83344752870104,
+          "cpu": 71.78797342848296
+        },
+        "peak_MiB": [
+          950.265625,
+          942.25
+        ],
+        "profile_owner_joins": [
+          248630,
+          384904
+        ]
+      },
+      "fitaa": {
+        "signature": {
+          "sha256": "93bf678b0d515c37ee614cabbfecb423a59bff1dd3bc73ce20e68cdcd42cd14f",
+          "zero_edges": 4,
+          "stop": "max-evaluations",
+          "accepted": 1,
+          "best": -782506.166192356,
+          "tips": 10000,
+          "sites": 144,
+          "patterns": 144,
+          "nni": 19996,
+          "spr": "174000/399516058",
+          "workers": 8,
+          "cap_s": 180,
+          "evaluations": 193997,
+          "candidates": 193997,
+          "spr_moves": 0,
+          "start": -782512.2477533687,
+          "seq": -757472.1772602983,
+          "rec": -25033.988932057775,
+          "asc": 0.5748093658550862
+        },
+        "canonical_tree_sha256": "f057a4a549281a994827e31458ad307dd9a594136aba9e44fc7fdc1f105b8f1d",
+        "placements": 174000,
+        "drops": 0,
+        "exact_survivors": 174000,
+        "rf_pairs_checked": 4,
+        "rooted_RF": 0,
+        "unrooted_RF": 0,
+        "warmup": {
+          "wall": [
+            7.05208617,
+            6.43676017
+          ],
+          "cpu": [
+            21.832748,
+            21.159931
+          ],
+          "peak_MiB": [
+            2924.92188,
+            2914.39062
+          ]
+        },
+        "pairs": [
+          {
+            "wall": [
+              10.4028843,
+              8.2406915
+            ],
+            "cpu": [
+              20.514443,
+              22.036749
+            ],
+            "peak_MiB": [
+              2916.46875,
+              2910.96875
+            ]
+          },
+          {
+            "wall": [
+              9.05750725,
+              7.301406
+            ],
+            "cpu": [
+              22.005701,
+              21.510787
+            ],
+            "peak_MiB": [
+              2923.71875,
+              2925.10938
+            ]
+          }
+        ],
+        "medians": {
+          "wall": [
+            9.730195775,
+            7.77104875
+          ],
+          "cpu": [
+            21.260072,
+            21.773768
+          ]
+        },
+        "median_paired_percent_saved": {
+          "wall": 20.086450772478702,
+          "cpu": -2.585814258808483
+        },
+        "peak_MiB": [
+          2923.71875,
+          2925.10938
+        ],
+        "profile_owner_joins": [
+          240927,
+          240927
+        ]
+      },
+      "long": {
+        "signature": {
+          "sha256": "5863267f74a8e0cfb91b682fcabcef5171f66ec66a8482fb132ec41b6335d8f0",
+          "zero_edges": 0,
+          "stop": "max-evaluations",
+          "accepted": 1,
+          "best": -627595.0333221457,
+          "tips": 10000,
+          "sites": 120,
+          "patterns": 120,
+          "nni": 19996,
+          "spr": "482301/399513396",
+          "workers": 8,
+          "cap_s": 180,
+          "evaluations": 502298,
+          "candidates": 502298,
+          "spr_moves": 0,
+          "start": -627639.9433617479,
+          "seq": -602585.8069945221,
+          "rec": -25009.226327623623,
+          "asc": 0.4657621021663038
+        },
+        "canonical_tree_sha256": "82bd6d79cfbd1ac75e5cf68fe3a3f76317a1008b4e066d4b60d6d6b067d35977",
+        "placements": 482301,
+        "drops": 469527,
+        "exact_survivors": 12774,
+        "rf_pairs_checked": 4,
+        "rooted_RF": 0,
+        "unrooted_RF": 0,
+        "warmup": {
+          "wall": [
+            3.27797225,
+            1.171854
+          ],
+          "cpu": [
+            12.996845,
+            3.100809
+          ],
+          "peak_MiB": [
+            985.75,
+            1637.45312
+          ]
+        },
+        "pairs": [
+          {
+            "wall": [
+              4.30378,
+              1.33278017
+            ],
+            "cpu": [
+              14.827627,
+              2.901707
+            ],
+            "peak_MiB": [
+              967.96875,
+              1627.42188
+            ]
+          },
+          {
+            "wall": [
+              4.38031208,
+              1.49969054
+            ],
+            "cpu": [
+              12.98862,
+              3.245987
+            ],
+            "peak_MiB": [
+              988.34375,
+              1629.54688
+            ]
+          }
+        ],
+        "medians": {
+          "wall": [
+            4.34204604,
+            1.416235355
+          ],
+          "cpu": [
+            13.908123499999999,
+            3.0738469999999998
+          ]
+        },
+        "median_paired_percent_saved": {
+          "wall": 67.39763222414895,
+          "cpu": 77.71969723297721
+        },
+        "peak_MiB": [
+          988.34375,
+          1629.54688
+        ],
+        "profile_owner_joins": [
+          249658,
+          615722
+        ]
+      },
+      "short": {
+        "signature": {
+          "sha256": "0e162a4f681f6ad2ff563614b937bd64fcf7f63a9ad6f8a4e00ab4945c0129c5",
+          "zero_edges": 0,
+          "stop": "max-evaluations",
+          "accepted": 1,
+          "best": -627595.0333221457,
+          "tips": 10000,
+          "sites": 120,
+          "patterns": 120,
+          "nni": 19996,
+          "spr": "149999/399513396",
+          "workers": 8,
+          "cap_s": 180,
+          "evaluations": 169996,
+          "candidates": 169996,
+          "spr_moves": 0,
+          "start": -627639.9433617479,
+          "seq": -602585.8069945221,
+          "rec": -25009.226327623623,
+          "asc": 0.4657621021663038
+        },
+        "canonical_tree_sha256": "82bd6d79cfbd1ac75e5cf68fe3a3f76317a1008b4e066d4b60d6d6b067d35977",
+        "placements": 149999,
+        "drops": 0,
+        "exact_survivors": 149999,
+        "rf_pairs_checked": 4,
+        "rooted_RF": 0,
+        "unrooted_RF": 0,
+        "warmup": {
+          "wall": [
+            1.50004742,
+            1.30754987
+          ],
+          "cpu": [
+            5.11159,
+            4.605372
+          ],
+          "peak_MiB": [
+            923.359375,
+            924.390625
+          ]
+        },
+        "pairs": [
+          {
+            "wall": [
+              1.67530192,
+              2.8691
+            ],
+            "cpu": [
+              4.619343,
+              4.89777
+            ],
+            "peak_MiB": [
+              923.421875,
+              880.515625
+            ]
+          },
+          {
+            "wall": [
+              2.10827004,
+              1.41320858
+            ],
+            "cpu": [
+              4.949025,
+              4.618361
+            ],
+            "peak_MiB": [
+              924.4375,
+              921.15625
+            ]
+          }
+        ],
+        "medians": {
+          "wall": [
+            1.8917859799999999,
+            2.1411542900000002
+          ],
+          "cpu": [
+            4.784184,
+            4.758065500000001
+          ]
+        },
+        "median_paired_percent_saved": {
+          "wall": -19.1451755147963,
+          "cpu": 0.3269906268850318
+        },
+        "peak_MiB": [
+          924.4375,
+          921.15625
+        ],
+        "profile_owner_joins": [
+          243155,
+          243155
+        ]
+      },
+      "ranked": {
+        "signature": {
+          "sha256": "396bfabd5f6969858c12c56f6a06c69e3a03d792baa31223232c224782261664",
+          "zero_edges": 0,
+          "stop": "max-wall-seconds",
+          "accepted": 1,
+          "best": -464569.66280364257,
+          "generated": 321025,
+          "evals": 840201,
+          "branches": 32693
+        },
+        "canonical_tree_sha256": "5e9151f5417614805e7bee1c72dd49e4b2b3120e01973a3b5d4ea73d60ca468b",
+        "placements": 321024,
+        "drops": 313394,
+        "exact_survivors": 7630,
+        "rf_pairs_checked": 4,
+        "rooted_RF": 0,
+        "unrooted_RF": 0,
+        "warmup": {
+          "wall": [
+            13.623903832864016,
+            8.919554916676134
+          ],
+          "cpu": [
+            17.509759000000003,
+            12.372353
+          ],
+          "peak_MiB": [
+            1411.3125,
+            725.765625
+          ]
+        },
+        "pairs": [
+          {
+            "wall": [
+              7.774016415700316,
+              12.377095041330904
+            ],
+            "cpu": [
+              14.17375,
+              12.803878000000001
+            ],
+            "peak_MiB": [
+              1413.125,
+              725.171875
+            ]
+          },
+          {
+            "wall": [
+              11.279583541676402,
+              17.355971625074744
+            ],
+            "cpu": [
+              15.557853,
+              14.050263000000001
+            ],
+            "peak_MiB": [
+              1395.328125,
+              729.671875
+            ]
+          },
+          {
+            "wall": [
+              11.88826512498781,
+              12.99633845826611
+            ],
+            "cpu": [
+              16.269776,
+              13.248078999999999
+            ],
+            "peak_MiB": [
+              1399.640625,
+              729.078125
+            ]
+          }
+        ],
+        "medians": {
+          "wall": [
+            11.279583541676402,
+            12.99633845826611
+          ],
+          "cpu": [
+            15.557853,
+            13.248078999999999
+          ]
+        },
+        "median_paired_percent_saved": {
+          "wall": -53.87067759148183,
+          "cpu": 9.690218823895547
+        },
+        "peak_MiB": [
+          1413.125,
+          729.671875
+        ],
+        "tips": 8192,
+        "sites": 160,
+        "patterns": 160
+      }
+    },
+    "repeated_controls": {
+      "short": {
+        "signature": {
+          "sha256": "0e162a4f681f6ad2ff563614b937bd64fcf7f63a9ad6f8a4e00ab4945c0129c5",
+          "zero_edges": 0,
+          "stop": "max-evaluations",
+          "accepted": 1,
+          "best": -627595.0333221457,
+          "tips": 10000,
+          "sites": 120,
+          "patterns": 120,
+          "nni": 19996,
+          "spr": "149999/399513396",
+          "workers": 8,
+          "cap_s": 180,
+          "evaluations": 169996,
+          "candidates": 169996,
+          "spr_moves": 0,
+          "start": -627639.9433617479,
+          "seq": -602585.8069945221,
+          "rec": -25009.226327623623,
+          "asc": 0.4657621021663038
+        },
+        "canonical_tree_sha256": "82bd6d79cfbd1ac75e5cf68fe3a3f76317a1008b4e066d4b60d6d6b067d35977",
+        "placements": 149999,
+        "rf_pairs_checked": 7,
+        "rooted_RF": 0,
+        "unrooted_RF": 0,
+        "warmup": {
+          "wall": [
+            1.53356112,
+            1.55138342
+          ],
+          "cpu": [
+            4.936775,
+            5.024568
+          ],
+          "peak_MiB": [
+            922.96875,
+            924.125
+          ]
+        },
+        "pairs": [
+          {
+            "wall": [
+              1.45085337,
+              1.58375667
+            ],
+            "cpu": [
+              5.085435,
+              4.657704
+            ],
+            "peak_MiB": [
+              924.65625,
+              921.609375
+            ]
+          },
+          {
+            "wall": [
+              1.71882971,
+              1.54976108
+            ],
+            "cpu": [
+              4.762564,
+              4.769431
+            ],
+            "peak_MiB": [
+              922.515625,
+              922.4375
+            ]
+          },
+          {
+            "wall": [
+              1.28981767,
+              1.59955692
+            ],
+            "cpu": [
+              4.519336,
+              4.666309
+            ],
+            "peak_MiB": [
+              919.890625,
+              923.484375
+            ]
+          },
+          {
+            "wall": [
+              1.48829062,
+              1.84682558
+            ],
+            "cpu": [
+              4.708108,
+              4.800496
+            ],
+            "peak_MiB": [
+              927.390625,
+              921.71875
+            ]
+          },
+          {
+            "wall": [
+              1.44922242,
+              1.41516496
+            ],
+            "cpu": [
+              4.645818,
+              4.732302
+            ],
+            "peak_MiB": [
+              922.21875,
+              921.296875
+            ]
+          },
+          {
+            "wall": [
+              1.86526521,
+              1.32988575
+            ],
+            "cpu": [
+              4.935642,
+              4.775808
+            ],
+            "peak_MiB": [
+              926.625,
+              921.359375
+            ]
+          }
+        ],
+        "medians": {
+          "wall": [
+            1.469571995,
+            1.566758875
+          ],
+          "cpu": [
+            4.735336,
+            4.7508665
+          ]
+        },
+        "median_paired_percent_saved": {
+          "wall": -3.4051515436717867,
+          "cpu": -1.0028660980665238
+        },
+        "peak_MiB": [
+          927.390625,
+          923.484375
+        ],
+        "owner_joins": 243155
+      },
+      "fitaa": {
+        "signature": {
+          "sha256": "93bf678b0d515c37ee614cabbfecb423a59bff1dd3bc73ce20e68cdcd42cd14f",
+          "zero_edges": 4,
+          "stop": "max-evaluations",
+          "accepted": 1,
+          "best": -782506.166192356,
+          "tips": 10000,
+          "sites": 144,
+          "patterns": 144,
+          "nni": 19996,
+          "spr": "174000/399516058",
+          "workers": 8,
+          "cap_s": 180,
+          "evaluations": 193997,
+          "candidates": 193997,
+          "spr_moves": 0,
+          "start": -782512.2477533687,
+          "seq": -757472.1772602983,
+          "rec": -25033.988932057775,
+          "asc": 0.5748093658550862
+        },
+        "canonical_tree_sha256": "f057a4a549281a994827e31458ad307dd9a594136aba9e44fc7fdc1f105b8f1d",
+        "placements": 174000,
+        "rf_pairs_checked": 3,
+        "rooted_RF": 0,
+        "unrooted_RF": 0,
+        "warmup": {
+          "wall": [
+            8.52647425,
+            7.6453065
+          ],
+          "cpu": [
+            21.820188,
+            21.124412
+          ],
+          "peak_MiB": [
+            2916.32812,
+            2912.76562
+          ]
+        },
+        "pairs": [
+          {
+            "wall": [
+              7.40307792,
+              8.62123404
+            ],
+            "cpu": [
+              21.51247,
+              22.367221
+            ],
+            "peak_MiB": [
+              2926.01562,
+              2914.25
+            ]
+          },
+          {
+            "wall": [
+              8.54253387,
+              8.17192675
+            ],
+            "cpu": [
+              21.512282,
+              22.282334
+            ],
+            "peak_MiB": [
+              2920.65625,
+              2922.48438
+            ]
+          }
+        ],
+        "medians": {
+          "wall": [
+            7.9728058950000005,
+            8.396580395
+          ],
+          "cpu": [
+            21.512376,
+            22.3247775
+          ]
+        },
+        "median_paired_percent_saved": {
+          "wall": -6.058175243174253,
+          "cpu": -3.7764369447897295
+        },
+        "peak_MiB": [
+          2926.01562,
+          2922.48438
+        ],
+        "owner_joins": 240927
+      },
+      "ranked": {
+        "signature": {
+          "sha256": "396bfabd5f6969858c12c56f6a06c69e3a03d792baa31223232c224782261664",
+          "zero_edges": 0,
+          "stop": "max-wall-seconds",
+          "accepted": 1,
+          "best": -464569.66280364257,
+          "generated": 321025,
+          "evals": 840201,
+          "branches": 32693
+        },
+        "canonical_tree_sha256": "5e9151f5417614805e7bee1c72dd49e4b2b3120e01973a3b5d4ea73d60ca468b",
+        "placements": 321024,
+        "drops": 313394,
+        "exact_survivors": 7630,
+        "rf_pairs_checked": 3,
+        "rooted_RF": 0,
+        "unrooted_RF": 0,
+        "warmup": {
+          "wall": [
+            11.198816209100187,
+            7.799411792308092
+          ],
+          "cpu": [
+            13.591401,
+            11.30737
+          ],
+          "peak_MiB": [
+            1314.0625,
+            725.203125
+          ],
+          "branch_s": [
+            9.698181125000001,
+            7.152026541000001
+          ],
+          "wall_less_branch_s": [
+            1.5006350841001854,
+            0.6473852513080915
+          ]
+        },
+        "pairs": [
+          {
+            "wall": [
+              12.654877624940127,
+              9.205399665981531
+            ],
+            "cpu": [
+              16.08881,
+              11.331999999999999
+            ],
+            "peak_MiB": [
+              1367.203125,
+              724.875
+            ],
+            "branch_s": [
+              10.828272,
+              8.550643708
+            ],
+            "wall_less_branch_s": [
+              1.826605624940127,
+              0.6547559579815303
+            ]
+          },
+          {
+            "wall": [
+              5.729443209245801,
+              5.440651458222419
+            ],
+            "cpu": [
+              12.300178,
+              9.152458999999999
+            ],
+            "peak_MiB": [
+              1415.671875,
+              724.828125
+            ],
+            "branch_s": [
+              4.6164362500000005,
+              4.827829958000001
+            ],
+            "wall_less_branch_s": [
+              1.1130069592458005,
+              0.6128215002224184
+            ]
+          }
+        ],
+        "medians": {
+          "wall": [
+            9.192160417092964,
+            7.323025562101975
+          ],
+          "cpu": [
+            14.194493999999999,
+            10.242229499999999
+          ]
+        },
+        "median_paired_percent_saved": {
+          "wall": 16.149287827291094,
+          "cpu": 27.5783970126707
+        },
+        "peak_MiB": [
+          1415.671875,
+          724.875
+        ],
+        "tips": 8192,
+        "sites": 160,
+        "patterns": 160
+      }
+    },
+    "additional_real_ranked_checks": {
+      "dna": {
+        "arms": [
+          {
+            "branch_s": 4.681293583,
+            "patterns": 120,
+            "wall": 7.114738166797906,
+            "cpu": 14.446075,
+            "peak_MiB": 964.015625,
+            "generated": 321025,
+            "drops": 0,
+            "evals": 800482,
+            "best": -594735.1314410411,
+            "branches": 39328,
+            "accepted": 1,
+            "stop": "max-wall-seconds",
+            "sha256": "a00f6a1e0ab34e475050f612a2714bcddada7b451b464809f14338eaef8d7c9a",
+            "zero_edges": 816
+          },
+          {
+            "branch_s": 4.594490959000001,
+            "patterns": 120,
+            "wall": 7.145851000212133,
+            "cpu": 15.209631,
+            "peak_MiB": 969.265625,
+            "generated": 321025,
+            "drops": 0,
+            "evals": 800482,
+            "best": -594735.1314410411,
+            "branches": 39328,
+            "accepted": 1,
+            "stop": "max-wall-seconds",
+            "sha256": "a00f6a1e0ab34e475050f612a2714bcddada7b451b464809f14338eaef8d7c9a",
+            "zero_edges": 816
+          }
+        ],
+        "rooted_RF": 0,
+        "unrooted_RF": 0,
+        "canonical_tree_sha256": "3eb68b8168c0a2efe4aab755f0eaf50aab453aa0e3a6f0ac919de3e0250578e4"
+      },
+      "aa": {
+        "arms": [
+          {
+            "branch_s": 25.026888458000002,
+            "patterns": 144,
+            "wall": 35.016951750032604,
+            "cpu": 111.165717,
+            "peak_MiB": 2948.796875,
+            "generated": 321025,
+            "drops": 0,
+            "evals": 803859,
+            "best": -773969.5585561936,
+            "branches": 39413,
+            "accepted": 1,
+            "stop": "max-wall-seconds",
+            "sha256": "522cc9133e10a5d8a181d61a0d4e9e321d2c8a4b37d1757399cbc38548b08bd3",
+            "zero_edges": 605
+          },
+          {
+            "branch_s": 17.6918265,
+            "patterns": 144,
+            "wall": 29.13240804243833,
+            "cpu": 99.819935,
+            "peak_MiB": 2961.78125,
+            "generated": 321025,
+            "drops": 0,
+            "evals": 803859,
+            "best": -773969.5585561936,
+            "branches": 39413,
+            "accepted": 1,
+            "stop": "max-wall-seconds",
+            "sha256": "522cc9133e10a5d8a181d61a0d4e9e321d2c8a4b37d1757399cbc38548b08bd3",
+            "zero_edges": 605
+          }
+        ],
+        "rooted_RF": 0,
+        "unrooted_RF": 0,
+        "canonical_tree_sha256": "82d9771be05d9fa20afdbd16548efc06726a8e0016ce7158f1bd3f83a258bb66"
+      }
+    },
+    "rf_pairs_checked": 45,
+    "rooted_RF_nonzero": 0,
+    "unrooted_RF_nonzero": 0,
+    "allocation_failure_after_seed": "Matched the original ranked search with zero drops after one failure."
+  },
+  "placement_audit": {
+    "joint": {
+      "dna": {
+        "incumbent": -627639.9433617479,
+        "checked": 174000,
+        "floors": 169397,
+        "drops": 169397,
+        "kept": 4603,
+        "min_joint_gap": 12.205128875910304,
+        "min_floor_gap": 12.205118821235374
+      },
+      "aa": {
+        "incumbent": -811251.5887170245,
+        "checked": 174000,
+        "floors": 169190,
+        "drops": 169190,
+        "kept": 4810,
+        "min_joint_gap": 20.25185168616008,
+        "min_floor_gap": 20.251841629156843
+      },
+      "fitdna": {
+        "incumbent": -604142.0881747602,
+        "checked": 174000,
+        "floors": 169436,
+        "drops": 169436,
+        "kept": 4564,
+        "min_joint_gap": 9.832999175298028,
+        "min_floor_gap": 9.832989121088758
+      },
+      "long": {
+        "incumbent": -627639.9433617479,
+        "checked": 482301,
+        "floors": 469528,
+        "drops": 469527,
+        "kept": 12774,
+        "min_joint_gap": 11.35663014522288,
+        "min_floor_gap": 11.356620090547949
+      }
+    },
+    "ranked": {
+      "dna": {
+        "checked": 174000,
+        "floors": 168270,
+        "drops": 168127,
+        "protected": 6,
+        "rechecks": 0,
+        "min_incumbent_gap": 78.30685621849261,
+        "min_floor_gap": 10.055251763318665,
+        "min_J": 10.750501802540384,
+        "min_S": 26.22271260758862,
+        "min_R": 3.8480289725957846
+      },
+      "aa": {
+        "checked": 174000,
+        "floors": 168029,
+        "drops": 167765,
+        "protected": 6,
+        "rechecks": 0,
+        "min_incumbent_gap": 210.04587876109872,
+        "min_floor_gap": 2.105063308146782,
+        "min_J": 15.367220695596188,
+        "min_S": 100.46367310313508,
+        "min_R": 6.401823911048268
+      },
+      "fitdna": {
+        "checked": 174000,
+        "floors": 168295,
+        "drops": 167853,
+        "protected": 6,
+        "rechecks": 1,
+        "min_incumbent_gap": 95.1288005055394,
+        "min_floor_gap": 5.626425159513019,
+        "min_J": 5.626435213838704,
+        "min_S": 19.01816294027958,
+        "min_R": 3.122208153727115
+      },
+      "long": {
+        "checked": 482301,
+        "floors": 468197,
+        "drops": 467846,
+        "protected": 6,
+        "rechecks": 1,
+        "min_incumbent_gap": 24.014469378627837,
+        "min_floor_gap": 6.205913100508042,
+        "min_J": 6.205973198171705,
+        "min_S": 15.338712205295451,
+        "min_R": 0.0011346523933752906
+      }
+    },
+    "independent_rank_order": "Successive stable sorts by objective, sequence and reconciliation with prefixes 32/8/8.",
+    "standalone_bound_finite": {
+      "long": 469490,
+      "aa": 169176,
+      "fitdna": 169415
+    },
+    "violations": 0
+  },
+  "provenance_sha256": {
+    "production_base": "3b5a9438416c5a1da75782c7d6da39b2720004dd6ba92b739b1630eb6594ee0e",
+    "production_candidate": "d59d23570f8e643441bb9922ff0173e4ec8c637ede3229a98db713f719b2461f",
+    "CMakeLists.txt": "23173cf81224a076e05695fea5a081fe681f6ea6edf2dfc4dcdc39703e978205",
+    "src/search/nni.cpp": "ba7f0b5c301a87d4965f14f1853f4c008fdc34f78f198a97be0e0003d659e473",
+    "src/search/spr_clade.hpp": "9f1e318df3b0d45f8075d06a462db5c57c711ac664d861914fd2f704f7c56fa7",
+    "include/aioi/detail/clade_rec_bound.hpp": "159998f209873116554de67fd78a5ffc3d6f1e16db2ca7a114895d2022d04cbb",
+    "src/reconciliation/undated.cpp": "ae4555fe66376ac885dec2abf5ee3d915a3937cf7cb5c688be1e0d5e6feed119",
+    "include/aioi/reconciliation.hpp": "e3df3946715d431076e634b4458843c22de80a9855508a869e3ef6228b7d3fff",
+    "include/aioi/search.hpp": "7acaf2d1af923700c69b4684a8398d5b6ab7532a2cd3df3c7a475e807e73ca98",
+    "src/search/spr_candidates.cpp": "5e8f159110f4dd08335b2184a3ffa1768652a1ac63e45d45b947a96cf7b8b13b",
+    "tests/unit/spr_boundary_tests.cpp": "7ea6329ae300969cc5f88b024ad0068517e8e7fa67df29c01cb4a7c581ef700b",
+    "benchmarks/streamed_spr/clade_rec.hpp": "6e9f0cc73c6f0ecf4c8d0ff5dd77e65400e3dc5866b9ac26099a98b2c0354e28",
+    "benchmarks/streamed_spr/clade_search.patch": "89baa156f882f142db4aeba080417d29b3e25a8b12cb671c6286a9eb32bed31b",
+    "benchmarks/streamed_spr/boundary_profile.cpp": "89bafc6f0f400e0b7a9e9c839d6bb9ce1164424a6342041c8a31284c79c50208",
+    "benchmarks/streamed_spr/clade_rec.cpp": "80888d2a44179d1673158da18ca6bc3b71a0be2eaf8ed192580050883bddd55a",
+    "benchmarks/generax/fair_compare.py": "44d3303fa70d8978b842285ae211caa26e5323103646763e68260c739a1ca049",
+    "benchmarks/generax/fair_compare_verify.py": "51e12106471c12f3f0ef39c9e1b4936501a5622c09dceb4f123a7cb72cf14453",
+    "benchmarks/generax/conditions_metrics.py": "978a4ec349469cd42fe3e14da61bc5a7c2aed845e11280e01debdb1b402158f8",
+    "benchmarks/generax/trees.py": "91042db69ada923b89c21788f2e5851318fedda84cf77581348d3e4e4e7c6943",
+    "aioi_codex_spec_v0.3.0/manifest_sha256.json": "08cfe1fd80278e79652e7382d6fa82f73a723119967c8521fc0ab654725c00fa",
+    "base/src/search/nni.cpp": "1e07165e04a32045ec3ec6a45d6f322a1124bb779e6b35f138a82cfd5fb9f811",
+    "base/benchmarks/streamed_spr/clade_rec.hpp": "dde1e65db0ad6dd9611fa9e941c4ca4a434a0615d243e881081a1f3315925e72",
+    "base/benchmarks/streamed_spr/clade_search.patch": "d8a5fd2fc9af011f4b191bb5a946999575a47b439887d5991279efdea354ffca",
+    "tree_probe.cpp": "1ec2d09f2e2d08aefebdbed17120065f1821f690ff5f898d732813b5543fb40c",
+    "ranked.cpp": "46253fc72a15ae638b746fdc42aa556f24fded929a161e39862a1917e8bf03a9",
+    "phase.cpp": "7dbd3ca5d4c45c4fc9bb5e030ba1cf2c71b3caa3150babecc73b8bd0ad8b4972",
+    "rankaudit.cpp": "9245850be2e2e4f3027e033450e3f722f3650b95e2818adee77ae1e91bc85c30",
+    "release/rankaudit": "50844ba1fcd9d62fa95e64785bc7e657fa44b20ff1d44d051f68764181217ce3",
+    "realrank.cpp": "6b41e0050d40631dd58039052bdba97753fc01f2e1b5573ba5cb2320a41a19be",
+    "fault.cpp": "bc0e88b8def63e0088f096e905bb94589f41d06b206e86eb69fad6d5d1c989e0",
+    "old/phase": "d3ea6978abc4286525ae5c698728cf33edcfee0c7d1ed1733a31178adfdf9188",
+    "release/phase": "5e87632e22910bf39f521adfbec52f0896dee366bd5e6a89dcc8e2c39cee02fc",
+    "old/realrank": "5a9a0401f8630c9b16e9c7914c16a14036ad5753e19ba6a4ef3bd0bd5c525a4a",
+    "release/realrank": "8325c2b98816e58b1178e84dd9f83c9bcd9792bb61eff754ec2c64418ef7bd1a",
+    "release/fault": "ce2c84b15063b21fceb03a6f5e22a8a0e5b825123bb3e615408f9a1e47e89955",
+    "audit.cpp": "c7204d76619d2936a303138a8e5156a0515752f317913aeb0959f996965dc11e",
+    "old/tree_probe": "8678f23c0327291c067b0ca267b3986237c2d675712f8b946680021c77ba1e74",
+    "release/tree_probe": "7ec2fecaebbb9b4f3feb03863355c1842583bace980af252d195abc44771545d",
+    "old/ranked": "2270192129565cf159ff8b872d17efe37459ca9da40eeb70dd4ca9a4cf5314c6",
+    "release/ranked": "17c5b03afd00a4a860693f1650eaccfab126455b17b3f8fee1f49d3e52fdde6c",
+    "release/audit": "1e463f870fe5e18c6a560e83559d28d46436b625755432098125b6b35248df59",
+    "release/rec_check": "2870cad87a6633200b8a5f8b4cbe6e9b1d7973972727a59f79a4628c491fc849",
+    "sanitize/rec_check": "bfd79b1f0198109a5523c1d20e2c2de36e572d2c863fb5ddde1ad9db880efdfb",
+    "install/bin/aioi": "da9939a7ce547b01fbfa5fc8e5151c1bec7afc2e6faf2d0e1348f7703aca3eee",
+    "install/lib/libhmsbeagle.1.dylib": "e756ec9e0ea0394f30b0b68994db83451c50dde5507547863129d8c29c8ec98e",
+    "install/lib/libhmsbeagle-cpu.41.so": "6933f441618150048760636d832800e5319992e470e0b1fccb01357bba46170b",
+    "standing/protocol.json": "6251b7b5e926f8bfb3c51028933082667d112e7dc301e1d2f1090333733878aa",
+    "standing/results.json": "1ada929b4d0632aefa3962b29cc3d322f583fdff38436f9452b52c5cb00f9de4",
+    "standing/summary.json": "0bff54e364f1dfaad6ddbea24f2454cd0e6bfb8231c29b07e241dd13bd2dfb83",
+    "verify.json": "baa7b50dae7679ca858ab1c37a4a9ae121c7c518c06303cbac8ac3a616f47b83",
+    "generax": "41253862cefa911e09a4f075521f3cfc5fbc982ec79fe32307ae8c35c099b4b7",
+    "fair-current-relocated-suite.json": "0e9804ecd03d2ec15396983026164fdc891db01d84804094b530a9bfc251a750",
+    "large-x1-b-dna/start.nwk": "47562596fe1a3467d014d0b7bdbc09044f76be4f6a3e38349b5a69177270a670",
+    "large-x1-b-dna/species.nwk": "493b1615d010c33db62c3cc21713ed7bf4eea57562b75ab15a2e1b89d00e7f53",
+    "large-x1-b-dna/mapping.tsv": "9131c8c4d71b2683be8ad2b806fcb489c6d5655687c1fcdf1644857b3c02a6aa",
+    "large-x1-b-dna/alignment.fa": "9523d5e9c908f1cae03f1f2fcb011bd3d4760c3555edee9662c4c5428a8b23a2",
+    "resume-large-x1-b-dna/start.nwk": "4f63430e60ccc58d2a126b0d60b2ac966876b00bf0ee6dd959b66e24e3e47f74",
+    "large-x1-a-aa/start.nwk": "9ef41aa2b9d5fa03630139c4f4d1db41b9bc286ac55639e72efd4ec1ecf238fa",
+    "large-x1-a-aa/species.nwk": "85f0bd5c320747926865fa51be0e323b66ef0a035ef7e8575b05142c23faecd5",
+    "large-x1-a-aa/mapping.tsv": "1b552933a276afcab5d5a549b9376fdd7b7dc0afa2b9c383dff8d7b0fb2c73e1",
+    "large-x1-a-aa/alignment.fa": "683c599acc1b1ecb5574f047375bbdec0ea1a98c58b7f1353468a3a873899eba",
+    "resume-large-x1-a-aa/start.nwk": "4e3940f192caff77b5aa31d9cc841201b42e5f4913c38ecbd6bda3bebad4dd72",
+    "resume-large-x1-b-dna/mapping.tsv": "9131c8c4d71b2683be8ad2b806fcb489c6d5655687c1fcdf1644857b3c02a6aa",
+    "resume-large-x1-b-dna/species.nwk": "493b1615d010c33db62c3cc21713ed7bf4eea57562b75ab15a2e1b89d00e7f53"
+  },
+  "limits": [
+    "Shared macOS host, reduced site prefixes and partial neighborhoods.",
+    "No ranked or full ML speed conclusion.",
+    "Linux validation, complete large neighborhoods and adoption remain with the parent."
+  ]
+}

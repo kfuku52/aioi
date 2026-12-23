@@ -8,7 +8,7 @@
 
 namespace aioi {
 namespace detail {class LosslessSprScore;class DtlGraftLikelihood;class SprDtlScores;class SprDtlNeighborhood;}
-namespace detail {struct RootEtaScreen;}
+namespace detail {class CladeRecBound;struct RootEtaScreen;}
 class CandidateTreeView;
 class RootCandidates;
 struct SearchModel;struct SearchOptions;struct SearchResult;
@@ -160,6 +160,7 @@ private:
     friend class detail::DtlGraftLikelihood;
     friend class detail::SprDtlScores;
     friend class detail::SprDtlNeighborhood;
+    friend class detail::CladeRecBound;
     friend struct detail::RootEtaScreen;
     friend class ParameterEstimator;
     friend SearchResult search_joint(Tree,SearchModel&,SearchOptions);

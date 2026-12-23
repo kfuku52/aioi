@@ -1,0 +1,111 @@
+#pragma once
+
+#include "aioi/detail/clade_rec_bound.hpp"
+#include "aioi/detail/cpu_budget.hpp"
+#include "aioi/detail/empirical_aa.hpp"
+#include "aioi/search.hpp"
+
+namespace aioi::detail {
+
+// Frozen at panel entry. Each full heap's weakest score can only rise.
+struct SprClade {
+    double incumbent,prior;
+    std::optional<std::array<double,3>> ranks{}; // joint, sequence, reconciliation
+
+    // Additional restrictions after admission to the unrestricted R4 boundary
+    // scorer. Keep extreme mixtures and near-zero midpoint distances on the
+    // ordinary path, where nonfinite proposals get full-tree rechecks.
+    static bool supported(const Tree& tree,const Substitution& model,std::size_t remaining) {
+        if(remaining<150'000 || tree.nodes.size()<2*8192-1 || tree.unrooted ||
+           (model.states!=4 && (model.states!=20 ||
+            !std::ranges::equal(model.empirical_exchangeabilities,lg_exchangeabilities))) ||
+           !model.free_rate || model.rates.size()!=4 || model.weights.size()!=4 ||
+           std::fegetround()!=FE_TONEAREST) return false;
+        // The bound's roundoff allowance assumes gradual underflow.
+        volatile double tiny=std::numeric_limits<double>::denorm_min();
+        if(!(tiny+tiny>tiny)) return false;
+        const auto probability=[](double p){return p>=1.e-5 && p<=1.;};
+        if(!std::ranges::all_of(model.weights,probability) ||
+           !std::ranges::all_of(model.frequencies,probability) ||
+           !std::ranges::all_of(model.rates,[](double r){return r>=1.e-4 && r<=100.;}) ||
+           !std::ranges::all_of(model.q,[](double q){return std::abs(q)>=1.e-8 && std::abs(q)<=100.;}))
+            return false;
+        const double slowest=std::ranges::min(model.rates);
+        for(const auto& node:tree.nodes) if(node.parent) {
+            const double length=node.length.value_or(.1);
+            if(!(length<=10. && .5*length*slowest>=1.e-10)) return false;
+        }
+        return true;
+    }
+
+    // An open floor requests the ordinary score. In addition to the padding,
+    // check the rounded comparisons in the order used by update_objective().
+    double floor(double upper) const {
+        constexpr double band=1.e-6,margin=1.e-5;
+        if(!std::isfinite(incumbent) || !std::isfinite(prior) || !std::isfinite(upper)) return -INFINITY;
+        double joint=incumbent;
+        if(ranks) {
+            for(double x:*ranks) if(!std::isfinite(x)) return -INFINITY;
+            if(!(upper<(*ranks)[2]-band)) return -INFINITY;
+            joint=std::min(joint,(*ranks)[0]);
+        }
+        const double residual=joint-prior-upper;
+        if(!std::isfinite(residual)) return -INFINITY;
+        const double threshold=(ranks?std::min((*ranks)[1],residual):residual)-margin;
+        const double ceiling=threshold+upper+prior;
+        if(!std::isfinite(ceiling) || !(ceiling<joint-band) ||
+           (ranks && !(threshold<(*ranks)[1]-band))) return -INFINITY;
+        return threshold;
+    }
+
+    // Walk backwards over complete source postorder intervals. A missing
+    // edge or changed cut can still leave smaller subclades (including tips).
+    bool floors(CladeRecBound& bound,std::span<const SprMove> moves,std::vector<double>& out) const {
+        out.assign(moves.size(),-INFINITY);
+        for(std::size_t end=moves.size();end;) {
+            if(CpuBudget::expired()) return false;
+            const auto [cut,v]=moves[end-1];
+            const auto group=bound.subtree(v);
+            const auto n=group.size();
+            if(!n || n>64 || n>end) {--end;continue;}
+            const auto begin=end-n;
+            bool complete=true;
+            for(std::size_t i=0;i<n;++i) {
+                const auto m=moves[begin+i];
+                if(m.pruned!=cut || m.target!=group[i] || !bound.eligible(cut,m.target)) {
+                    complete=false;
+                    break;
+                }
+            }
+            if(!complete) {--end;continue;}
+            // Absolute conditioned R, already including the copy correction.
+            std::fill_n(out.data()+begin,n,floor(bound.upper(cut,v)));
+            end=begin;
+        }
+        return true;
+    }
+
+    // Exploration counts the NNI prefix. Stored branch fits are indexed
+    // within SPR and must be evaluated in place, even inside a dropped run.
+    static void protect(std::span<double> out,std::size_t ordinal,std::size_t prefix,
+                        std::span<const std::size_t> exploratory,auto fitted,auto last) {
+        const auto start=prefix+ordinal;
+        for(auto id:exploratory)
+            if(id>=start && id-start<out.size()) out[id-start]=-INFINITY;
+        for(;fitted!=last && fitted->first-ordinal<out.size();++fitted)
+            out[fitted->first-ordinal]=-INFINITY;
+    }
+
+    // Speculation must not charge proposals. Only the canonical cursor counts.
+    static bool append(SprCandidates& ahead,std::vector<SprMove>& panel,std::size_t limit) {
+        panel.reserve(limit);
+        while(panel.size()<limit) {
+            if(CpuBudget::expired()) return false;
+            const auto n=std::min<std::size_t>(1024,limit-panel.size());
+            if(ahead.take_deferred(n,{},&panel,false)!=n)
+                throw Error(ExitCode::numerical,"Incomplete clade SPR panel");
+        }
+        return true;
+    }
+};
+} // namespace aioi::detail

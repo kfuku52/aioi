@@ -1,4 +1,5 @@
 #include "spr_boundary.hpp"
+#include "spr_clade.hpp"
 #include "aioi/detail/candidate_selection.hpp"
 #include <bit>
 #include <cmath>
@@ -22,15 +23,16 @@ std::string balanced(unsigned i,unsigned count) {
     return "("+balanced(i,count/2)+","+balanced(i+count/2,count/2)+")";
 }
 struct Fixture {
-    Tree tree=parse_newick(balanced(0,4096)+";",false);
-    Tree species=parse_newick(balanced(0,256)+";",true);
+    Tree tree,species;
     QualityResult quality;
     std::map<std::string,std::string> mapping;
     Alignment data;
     Substitution model=make_substitution(parse_model("GTR+R4",Datatype::dna),Datatype::dna);
     SearchOptions options;
     DtlParameters rates{1.84687,0.,1.1681};
-    Fixture() {
+    explicit Fixture(unsigned tips=4096)
+        :tree(parse_newick(balanced(0,tips)+";",false)),
+         species(parse_newick(balanced(0,tips/16)+";",true)) {
         options.optimize_branches=false;
         options.topology_moves="spr";
         options.spr_scoring_workers=8;
@@ -40,7 +42,7 @@ struct Fixture {
         data.datatype=Datatype::dna;
         data.columns=data.sites=48;
         std::mt19937 rng(197);
-        for(unsigned i=0;i<4096;++i) {
+        for(unsigned i=0;i<tips;++i) {
             const auto label="g"+std::to_string(i);
             mapping[label]="g"+std::to_string(i/16);
             auto& row=data.masks[label];
@@ -212,6 +214,9 @@ SearchResult scan(const Fixture& x,std::size_t count,bool allow,CpuBudget::Clock
 void compare(const SearchResult& a,const SearchResult& b) {
     require(a.trace==b.trace && a.evaluations==b.evaluations && a.accepted_moves==b.accepted_moves &&
             a.spr_moves==b.spr_moves && a.topology_candidates==b.topology_candidates &&
+            a.rounds==b.rounds && a.completed_neighborhoods==b.completed_neighborhoods &&
+            a.tree.nodes.size()==b.tree.nodes.size() && same(a.starting_objective,b.starting_objective) &&
+            same(a.score.parameter_prior,b.score.parameter_prior) &&
             same(a.score.sequence,b.score.sequence) && same(a.score.reconciliation,b.score.reconciliation) &&
             same(a.score.ascertainment_correction,b.score.ascertainment_correction) &&
             same(a.score.objective,b.score.objective) && a.tree.root==b.tree.root,"Search result changed");
@@ -222,11 +227,235 @@ void compare(const SearchResult& a,const SearchResult& b) {
                 "Committed tree changed");
     }
 }
+
+// Exercise the same factory used after a fit, including unsupported and
+// numerically unsafe rate generations. None may supply pruning thresholds.
+void clade_guards(const Fixture& x) {
+    auto admitted=[&](const UndatedDtl& dtl){return bool(CladeRecBound::make(x.tree,dtl));};
+    const UndatedDtl model(x.species,x.quality,x.mapping,x.rates);
+    require(admitted(model),"Missing conditioned DL bound");
+    auto quality=x.quality;
+    quality.species.begin()->second.detection=.999;
+    require(!admitted(UndatedDtl(x.species,quality,x.mapping,x.rates)) &&
+            !admitted(UndatedDtl(x.species,x.quality,x.mapping,x.rates,"crown")) &&
+            !admitted(UndatedDtl(x.species,x.quality,x.mapping,x.rates,"uniform",false)) &&
+            !admitted(UndatedDtl(x.species,x.quality,x.mapping,x.rates,"uniform",true,true,false)),
+            "Incomplete detection, origin, ascertainment or uncached context admitted");
+    auto weights=std::vector<double>(x.species.nodes.size(),1.);
+    weights.front()=.9;
+    require(!admitted(UndatedDtl(x.species,x.quality,x.mapping,x.rates,"uniform",true,true,true,
+                    RecipientAggregation::explicit_sum,ReferenceSolve::scalar,
+                    OptimizedRecipients::positive_exceptions,weights)),"Nonunit exposure admitted");
+    for(auto rates:{DtlParameters{.1,0.,0.},DtlParameters{0.,0.,.2},DtlParameters{.1,.001,.2},
+                    DtlParameters{.1,0.,1.e-80},DtlParameters{1.e-80,0.,.2}})
+        require(!admitted(*model.with_parameters(rates)),"Unsupported or unsafe DL generation admitted");
+
+    SprClade screen{-12.,-1.};
+    require(screen.floor(-4.)==-7.-1.e-5,"Missing prior or joint guard");
+    screen.ranks=std::array{-13.,-9.,-3.};
+    require(screen.floor(-4.)==-9.-1.e-5 && screen.floor(-3.5)==-9.-1.e-5 &&
+            screen.floor(-3.-1.e-6)==-INFINITY && screen.floor(-3.)==-INFINITY,
+            "Missing component or near-tie guard");
+    screen.ranks=std::array{-15.,-9.,-3.};
+    require(screen.floor(-4.)==-10.-1.e-5,"Joint rank did not govern the floor");
+    for(double bad:{double(NAN),double(INFINITY),-double(INFINITY)}) {
+        require(screen.floor(bad)==-INFINITY && SprClade{bad,0.}.floor(-4.)==-INFINITY &&
+                SprClade{-12.,bad}.floor(-4.)==-INFINITY,"Nonfinite floor input");
+        for(unsigned k=0;k<3;++k) {
+            auto copy=screen;
+            (*copy.ranks)[k]=bad;
+            require(copy.floor(-4.)==-INFINITY,"Nonfinite rank used for a drop");
+        }
+    }
+    require(SprClade{-1.e30,-1.e30}.floor(-4.)==-INFINITY,"Rounded-away joint margin");
+
+    // Only ordinals inside this panel may mask a floor. The first and last
+    // slots lie on different sides of a fitted/exploratory pair.
+    std::array<double,6> mask{};
+    const std::array<std::size_t,4> explore{19,20,24,26};
+    const std::map<std::size_t,int> fitted{{11,0},{15,0},{16,0}};
+    SprClade::protect(mask,10,10,explore,fitted.begin(),fitted.end());
+    require(mask==std::array<double,6>{-INFINITY,-INFINITY,0.,0.,-INFINITY,-INFINITY},
+            "Wrong panel offset or protected ordinal");
+
+    auto bound=CladeRecBound::make(x.tree,model);
+    const auto order=postorder(x.tree);
+    const auto cut=order[0],stem=order[9];
+    const auto group=bound->subtree(stem);
+    require(group.size()==3 && bound->eligible(cut,stem),"Missing eligible test group");
+    std::array<SprMove,3> moves{{{cut,group[0]},{cut,group[1]},{cut,stem}}};
+    std::vector<double> floors;
+    const SprClade joint{-100.,0.};
+    require(joint.floors(*bound,moves,floors) && std::isfinite(floors[2]) &&
+            floors[0]==floors[2] && floors[1]==floors[2],"Missing complete group");
+    moves[0].pruned=order[1];
+    require(joint.floors(*bound,moves,floors) && floors[2]==-INFINITY &&
+            std::isfinite(floors[1]),"Bound crossed a cut change");
+    moves[0]={cut,order[4]};
+    require(joint.floors(*bound,moves,floors) && floors[2]==-INFINITY,
+            "Bound crossed a gap");
+}
+
+// Replay real ranked panels with a new rate generation and branch-fitted
+// trees. Compare *every* rejection with a separate unfiltered cursor and
+// *every* retained midpoint with its ordinary score.
+void clade_replay(const Fixture& x) {
+    const UndatedDtl initial(x.species,x.quality,x.mapping,x.rates);
+    const auto patterns=compress_patterns(x.data);
+    constexpr std::size_t seed=1024;
+    constexpr std::size_t nni=8188;
+    constexpr std::array<std::size_t,4> explore{0,nni+seed,nni+9000,nni+prefix-1};
+    const std::map<std::size_t,double> fitted{{seed+1,.23},{9001,.33},{prefix-2,.24}};
+    constexpr double prior=-.125;
+    double previous=0.;
+    for(auto rates:{x.rates,DtlParameters{.37,0.,.53},x.rates}) {
+        auto dtl=initial.with_parameters(rates);
+        auto bound=CladeRecBound::make(x.tree,*dtl);
+        require(bool(bound),"Missing regenerated bound");
+        SequenceLikelihood ordinary(x.data,x.model,true,true);
+        const double incumbent=score_tree(x.tree,ordinary,dtl.get(),0.).objective+prior;
+        require(incumbent!=previous,"Stale fitted rates");
+        previous=incumbent;
+        SprSequenceLikelihood batch(x.tree,patterns,x.model,0,8),exact(x.tree,patterns,x.model,0,8);
+        SprCandidates ahead(x.tree),cursor(x.tree);
+        Ranks ranked,reference;
+        std::size_t dropped=0,protected_count=0;
+        auto insert=[](Ranks& heaps,Rank entry) {
+            for(unsigned k=0;k<3;++k) keep_candidate_score_prefix(heaps[k],entry,k,k?4:8);
+        };
+        for(auto begin:{std::size_t{0},seed}) {
+            const auto count=begin?prefix-begin:seed;
+            std::vector<SprMove> panel;
+            require(SprClade::append(ahead,panel,count),"Interrupted panel");
+            std::vector<double> floors(count,-INFINITY);
+            SprClade screen{incumbent,prior};
+            if(begin) {
+                auto& ranks=screen.ranks.emplace();
+                for(unsigned k=0;k<3;++k) ranks[k]=candidate_component(ranked[k].front().score,k);
+                require(screen.floors(*bound,panel,floors),"Missing clade floors");
+                SprClade::protect(floors,begin,nni,explore,fitted.begin(),fitted.end());
+            }
+            auto filtered=batch.filter(panel,floors);
+            require(filtered && filtered->size()==count,"Short filtered panel");
+            for(std::size_t j=0;j<count;++j) {
+                const auto i=begin+j;
+                require(cursor.next() && cursor.move().pruned==panel[j].pruned &&
+                        cursor.move().target==panel[j].target,"Clade cursor mismatch");
+                const auto m=cursor.move();
+                const auto value=(*filtered)[j];
+                if(fitted.contains(i) || std::ranges::find(explore,nni+i)!=explore.end()) {
+                    require(floors[j]==-INFINITY && value,"Dropped fitted or exploratory ordinal");
+                    ++protected_count;
+                }
+                JointScore score;
+                score.sequence=exact.score(m.pruned,m.target).value();
+                score.reconciliation=dtl->evaluate(cursor.view()).log_likelihood;
+                score.parameter_prior=prior;
+                score.update_objective();
+                require(std::isfinite(score.sequence) && std::isfinite(score.reconciliation) &&
+                        std::isfinite(score.objective),"Infeasible reference placement");
+                if(value) require(same(*value,score.sequence),"Midpoint changed");
+                else {
+                    require(screen.ranks && std::isfinite(floors[j]) && score.sequence<floors[j] &&
+                            score.objective<incumbent-1.e-6,"Missed contender or seed");
+                    for(unsigned k=0;k<3;++k)
+                        require(candidate_component(score,k)<(*screen.ranks)[k]-1.e-6,"Missed rank or tie");
+                    ++dropped;
+                }
+                if(fitted.contains(i)) {
+                    auto tree=cursor.tree();
+                    tree.nodes[m.pruned].length=fitted.at(i);
+                    score.sequence=ordinary.evaluate(tree);
+                } else if(score.objective>=incumbent-1.e-6) score.sequence=ordinary.evaluate(cursor.view());
+                score.update_objective();
+                insert(reference,{i,score});
+                if(value) insert(ranked,{i,score});
+            }
+        }
+        require(dropped && protected_count==6,"Missing ranked drops or replay protections");
+        for(unsigned k=0;k<3;++k) {
+            auto by_id=[](const Rank& a,const Rank& b){return a.ordinal<b.ordinal;};
+            std::sort(reference[k].begin(),reference[k].end(),by_id);
+            std::sort(ranked[k].begin(),ranked[k].end(),by_id);
+            require(ranked[k].size()==(k?4u:8u),"Short heap");
+            for(std::size_t j=0;j<ranked[k].size();++j)
+                require(ranked[k][j].ordinal==reference[k][j].ordinal,"Lost ranked position");
+        }
+    }
+}
+
+double after_drop() {
+    const auto& counters=TimingSession::current()->counters();
+    return counters[static_cast<std::size_t>(TimingCounter::spr_dominated_bounds)]?601.:0.;
+}
+
+void activated_screen() {
+    Fixture x(8192);
+    constexpr std::size_t width=150000;
+    require(!SprClade::supported(x.tree,x.model,width-1) && SprClade::supported(x.tree,x.model,width),
+            "Wrong clade panel admission");
+    auto extreme=x.model;
+    extreme.weights[0]=1.e-300;
+    require(!SprClade::supported(x.tree,extreme,width),"Extreme weight admitted");
+    extreme=x.model;
+    extreme.rates[0]=1.e-300;
+    require(!SprClade::supported(x.tree,extreme,width),"Extreme rate admitted");
+    extreme=x.model;
+    extreme.q[1]=1.e-300;
+    require(!SprClade::supported(x.tree,extreme,width),"Extreme generator admitted");
+    const auto nni=NniCandidates(x.tree).size().value();
+    auto run=[&](unsigned workers,std::size_t count,bool active,CpuBudget::Clock clock=monotonic_seconds) {
+        auto options=x.options;
+        options.spr_scoring_workers=workers;
+        options.max_evaluations=1+nni+count;
+        SequenceLikelihood seq(x.data,x.model,true,true,0,nullptr,8);
+        seq.set_model_fit_workers(8);
+        UndatedDtl dtl(x.species,x.quality,x.mapping,x.rates);
+        TimingSession timing(true);
+        CpuBudget timer({},process_cpu_seconds,600.,clock);
+        const auto result=search_nni(x.tree,seq,&dtl,0.,options);
+        const auto completed=result.evaluations-1-nni;
+        const auto drops=timing.counters()[static_cast<std::size_t>(TimingCounter::spr_dominated_bounds)];
+        require(result.spr_scoring_workers_used<=workers && generated()==completed+1 &&
+                result.topology_candidates==nni+generated() && result.budget_exhausted &&
+                !result.completed_neighborhoods,"Incorrect clade accounting");
+        if(clock==monotonic_seconds) {
+            require(completed==count && result.stop_reason=="max-evaluations","Short clade prefix");
+            require(active?(drops && drops<count):!drops,"Unexpected clade dispatch");
+            if(!active && workers==8)
+                require(timing.counters()[static_cast<std::size_t>(TimingCounter::dtl_backends_completed)]==4,
+                        "Lost four-way boundary fallback");
+        } else {
+            require(result.stop_reason=="max-wall-seconds" &&
+                    (clock==during_fill?(!completed && !drops):(drops && completed<count)),
+                    "Speculative clade rows charged after stop");
+        }
+        return result;
+    };
+    // Seven workers use ordinary exact midpoint and reconciliation scoring.
+    // The eighth enables the production screen, with no dispatch override.
+    const auto exact=run(7,width,false);
+    compare(exact,run(8,width,true));
+    require(exact.spr_moves==1 && exact.score.objective>exact.starting_objective,"No SPR winner");
+    compare(run(7,0,false),run(8,width,true,during_fill));
+    const auto stopped=run(8,width,true,after_drop);
+    compare(run(7,stopped.evaluations-1-nni,false),stopped);
+    compare(run(7,width-1,false),run(8,width-1,false));
+    auto& edge=x.tree.nodes.at(postorder(x.tree).front());
+    edge.length=1.e-300;
+    require(!SprClade::supported(x.tree,x.model,width),"Underflowing midpoint admitted");
+    edge.length=0.;
+    compare(run(7,width,false),run(8,width,false));
+}
+
 }
 
 int main() try {
     Fixture x;
     admission(x);
+    clade_guards(x);
+    clade_replay(x);
+    activated_screen();
     grow_team(x);
     replay(x);
     const auto old=scan(x,prefix,false);
@@ -241,7 +470,7 @@ int main() try {
     for(auto& node:x.tree.nodes) if(node.parent && !node.leaf() && zeros<4) {node.length=0.;++zeros;}
     require(zeros==4,"Missing zero branches");
     compare(scan(x,prefix,false),scan(x,prefix,true));
-    std::cout<<"SPR worker limits, 60000 midpoints, fitted replay, rechecks, budgets and zero branches passed\n";
+    std::cout<<"SPR worker limits, 60000 midpoints, clade screening, fitted replay, rechecks, budgets and zero branches passed\n";
     return 0;
 } catch(const std::exception& e) {
     std::cerr<<e.what()<<'\n';

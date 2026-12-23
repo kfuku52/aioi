@@ -22,6 +22,7 @@
 #include "aioi/detail/empirical_aa.hpp"
 #include "spr_dtl_scores.hpp"
 #include "spr_boundary.hpp"
+#include "spr_clade.hpp"
 #include <algorithm>
 #include <array>
 #include <atomic>
@@ -1337,12 +1338,14 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         if(full_pattern_r4_spr && adaptive && options.spr_batching &&
            !options.mad_rooting && !model.local_msc && !MemoryBudget::current() && std::isfinite(original_score))
             zero_edges.emplace(current,seq.compressed_patterns());
+        bool finite_midpoints=true;
         auto evaluate_placement=[&](const CandidateTreeView& candidate,JointScore& score,const double* sequence_score,const ReconciliationScore* reconciled=nullptr,
                                    const SprMove* placement=nullptr,
                                    std::optional<SequenceLikelihood::NniRecheckBlocks>* cold_stream=nullptr,
                                    std::unique_ptr<SequenceLikelihood>* cold_lg=nullptr,
                                    detail::SprBoundary* boundary=nullptr) {
             if(sequence_score && !std::isfinite(*sequence_score)) {
+                finite_midpoints=false;
                 if(*sequence_score==-std::numeric_limits<double>::infinity() && placement &&
                    zero_edges && zero_edges->impossible(*placement))
                     timing_count(TimingCounter::spr_impossible_sequences);
@@ -1956,6 +1959,25 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 exact_support.emplace(*large_dtl,model.eta);
             }
             if((compact_ranked && can_screen) || screen_large || check_sequence) ahead.emplace(candidates);
+            // Rebuild from the current rate generation, including on replay.
+            // Boundary admission already checks the model, caches, budgets,
+            // worker count and full-pattern workspace. No lanes have started.
+            std::unique_ptr<detail::CladeRecBound> clade;
+            if(boundary && !ahead && !large && !grafts && !model.profile_root_eta && finite_midpoints &&
+               (!keep_ranked || compact_ranked) && std::isfinite(best.score.objective) &&
+               detail::SprClade::supported(current,seq.current_substitution(),
+                   std::min(*size,options.max_evaluations-result.evaluations))) {
+                try {
+                    clade=detail::CladeRecBound::make(current,*large_dtl);
+                    if(clade) {
+                        ahead.emplace(candidates);
+                        if(rescore && options.candidate_refinements)
+                            for(std::size_t i=0;i<4;++i)
+                                exploratory_ordinals[i]=i*(streamed_spr_prefix+*size)/4;
+                    }
+                } catch(const std::bad_alloc&) {clade.reset();}
+                if(stop_cpu()) return false;
+            }
             std::vector<SprMove> panel;
             std::vector<std::optional<ReconciliationScore>> fixed_scores;
             std::vector<std::optional<double>> screened;
@@ -1963,6 +1985,26 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             // occupy storage, in increasing order of their panel index.
             std::vector<std::pair<std::size_t,ReconciliationScore>> finite_scores;
             std::size_t readout=0,next_score=0;
+            const auto filter_panel=[&](std::vector<double>& floors) {
+                auto values=can_screen && zero_edges && !rescore ?
+                    batch->filter_zero_edges(panel,std::move(floors),*zero_edges,result.score.sequence) :
+                    batch->filter(panel,floors);
+                if(!values) {stop_cpu();return false;}
+                result.spr_scoring_workers_used=std::max(result.spr_scoring_workers_used,batch->workers_used());
+                if(clade) {
+                    if(values->size()!=panel.size()) throw Error(ExitCode::numerical,"Short clade SPR readout");
+                    for(std::size_t i=0;i<panel.size();++i) {
+                        const auto& value=(*values)[i];
+                        if(!value && !std::isfinite(floors[i]))
+                            throw Error(ExitCode::numerical,"Dropped protected SPR placement");
+                        // A nonfinite midpoint needs ordinary re-evaluation.
+                        // Discard all speculative decisions in this panel.
+                        if(value && !std::isfinite(*value)) return false;
+                    }
+                }
+                screened=std::move(*values);
+                return true;
+            };
             const auto fetch=[&]() {
                 panel.clear();fixed_scores.clear();finite_scores.clear();readout=next_score=0;
                 std::vector<double> floors;
@@ -1971,6 +2013,27 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                     if (spr_prefixes[k].size()<shortlist_limits[k]) ready=false;
                 const auto prior=eta_regularization(model.eta,model.eta_penalty,model.eta_precision,model.eta_center);
                 const auto remaining=std::min(*size-ordinal,options.max_evaluations-result.evaluations);
+                if(clade) {
+                    // Fill the real heaps before taking a snapshot. Keep both
+                    // the original recheck band and a refitted incumbent safe.
+                    const bool seed=compact_ranked && !ready;
+                    const auto limit=std::min<std::size_t>(remaining,seed?1024:320'000);
+                    detail::SprClade screen{std::min(original_score,best.score.objective),prior};
+                    if(!detail::SprClade::append(*ahead,panel,limit)) {stop_cpu();return false;}
+                    if(seed) floors.assign(limit,-INFINITY);
+                    else {
+                        if(compact_ranked) {
+                            auto& ranks=screen.ranks.emplace();
+                            for(unsigned k=0;k<3;++k)
+                                ranks[k]=detail::candidate_component(spr_prefixes[k].front().score,k);
+                        }
+                        if(!screen.floors(*clade,panel,floors)) {stop_cpu();return false;}
+                        if(compact_ranked)
+                            detail::SprClade::protect(floors,ordinal,streamed_spr_prefix,
+                                                      exploratory_ordinals,fitted,fitted_spr.end());
+                    }
+                    return filter_panel(floors);
+                }
                 const bool finite_ranks=check_sequence && ready &&
                     std::isfinite(spr_prefixes[0].front().score.objective) &&
                     std::isfinite(spr_prefixes[1].front().score.sequence) &&
@@ -2042,13 +2105,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 }
                 if(screen_large && large)
                     result.spr_scoring_workers_used=std::max(result.spr_scoring_workers_used,large->workers_used());
-                auto values=can_screen && zero_edges && !rescore ?
-                    batch->filter_zero_edges(panel,std::move(floors),*zero_edges,result.score.sequence) :
-                    batch->filter(panel,floors);
-                if(!values) {stop_cpu();return false;}
-                screened=std::move(*values);
-                result.spr_scoring_workers_used=std::max(result.spr_scoring_workers_used,batch->workers_used());
-                return true;
+                return filter_panel(floors);
             };
 #if defined(__linux__) && defined(__aarch64__) && defined(__GNUC__) && !defined(__clang__) && \
     __GNUC__ == 13 && defined(AIOI_ARM_ORDERED_RELEASE) && !defined(__FAST_MATH__)
@@ -2089,9 +2146,33 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                     if(lossless && !sparse_left && result.evaluations<options.max_evaluations)
                         throw Error(ExitCode::numerical,"Unrestricted SPR feasibility cursor ended early");
                 }
-                const bool from_panel=ahead && result.evaluations<options.max_evaluations;
+                bool from_panel=ahead && result.evaluations<options.max_evaluations;
+                if(from_panel && readout==panel.size()) {
+                    // Only lookahead has advanced. Rebuild any partially filled
+                    // sequence workspace before resuming at this same move.
+                    const auto fallback=[&] {
+                        clade.reset();
+                        ahead.reset();
+                        batch.reset();
+                        std::vector<SprMove>().swap(panel);
+                        detail::SprSequenceLikelihood::Filtered().swap(screened);
+                        make_batch();
+                        from_panel=false;
+                    };
+                    try {
+                        if(!fetch()) {
+                            if(!clade || stop_cpu()) return false;
+                            fallback();
+                        }
+                    } catch(const std::bad_alloc&) {
+                        if(!clade) throw;
+                        fallback();
+                    } catch(const std::system_error& e) {
+                        if(!clade || e.code()!=std::errc::resource_unavailable_try_again) throw;
+                        fallback();
+                    }
+                }
                 if(from_panel) {
-                    if(readout==panel.size() && !fetch()) return false;
                     if(readout>=panel.size() || panel[readout].pruned!=move.pruned || panel[readout].target!=move.target)
                         throw Error(ExitCode::numerical,"SPR block cursor mismatch");
                 }
@@ -2139,7 +2220,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                         while(next_score<finite_scores.size() && finite_scores[next_score].first<i) ++next_score;
                         if(next_score<finite_scores.size() && finite_scores[next_score].first==i)
                             recon=&finite_scores[next_score++].second;
-                    } else if(fixed_scores[i] && std::isfinite(fixed_scores[i]->log_likelihood)) {
+                    } else if(!clade && fixed_scores[i] && std::isfinite(fixed_scores[i]->log_likelihood)) {
                         recon=&*fixed_scores[i];
                     }
                     if(!evaluate_placement(view,score,&*screened[i],recon,&move)) return false;
