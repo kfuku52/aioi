@@ -2338,15 +2338,17 @@ std::optional<std::vector<double>> UndatedDtl::independent_x1_root_likelihoods(
 }
 std::optional<std::vector<double>> UndatedDtl::search_positive_root_likelihoods(
         const RootCandidates& roots,double eta,unsigned workers,unsigned* workers_used) const {
-    const auto& p=*impl_;
-    if(!p.optimized || !p.reuse_inside || p.n<511 || p.n>2047 ||
-       !(eta>0 && eta<=1.) || p.hidden_bound>=.95 || p.triangular ||
-       p.optimized_solve!=OptimizedSolve::tree_elimination || MemoryBudget::current() ||
+    return positive_root_likelihoods(roots,eta,workers,workers_used,{});
+}
+std::optional<std::vector<double>> UndatedDtl::positive_root_likelihoods(
+        const RootCandidates& roots,double eta,unsigned workers,unsigned* workers_used,
+        std::span<const unsigned char> selected) const {
+    if(!supports_positive_nni_workers() || !(eta>0 && eta<=1.) ||
        detail::CpuBudget::expired()) return std::nullopt;
     try {
-        const auto work=with_parameters(p.parameters);
+        const auto work=with_parameters(impl_->parameters);
         return work->directional_root_likelihoods(
-            roots,1536ULL*1024*1024,true,workers,eta,{},nullptr,workers_used);
+            roots,1536ULL*1024*1024,true,workers,eta,{},nullptr,workers_used,selected);
     } catch(const std::bad_alloc&) {
         return std::nullopt;
     } catch(const std::system_error&) {
@@ -2448,17 +2450,26 @@ std::optional<std::vector<double>> UndatedDtl::search_root_likelihoods_windowed(
 }
 std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
         const RootCandidates& roots,std::size_t max_workspace_bytes,bool search,unsigned workers,double eta,
-        std::optional<std::size_t> prefix,RootWindow* window,unsigned* workers_used) const {
+        std::optional<std::size_t> prefix,RootWindow* window,unsigned* workers_used,
+        std::span<const unsigned char> selected) const {
     const auto& p=*impl_;
     const auto count=roots.size();
     if(!count || (prefix && *prefix>*count)) return std::nullopt;
+    if(!selected.empty() && (!search || window || prefix || !(eta>0.) || selected.size()!=*count ||
+       std::ranges::any_of(selected,[](auto bit){return bit>1;}))) return std::nullopt;
     if(prefix && *prefix==0) return std::vector<double>{};
     // At eta zero the window restricts output edges. A positive-eta
     // window instead spans all edges of successive candidate topologies.
     const bool memo=window && eta>0.;
     const auto output_begin=window && !memo?window->begin:0;
     const auto output_end=window && !memo?window->end:prefix.value_or(*count);
-    const bool restricted=prefix.has_value()||(window && !memo);
+    const auto expected=selected.empty()?output_end-output_begin:
+        static_cast<std::size_t>(std::ranges::count(selected,1));
+    if(!selected.empty() && !expected) return std::nullopt;
+    const bool restricted=expected!=*count;
+    const auto is_output=[&](std::size_t edge) {
+        return edge>=output_begin && edge<output_end && (selected.empty() || selected[edge]);
+    };
     const auto& tree=roots.tree();
     const bool ancestors=search && eta==0 && p.triangular;
     const auto& adjacent=roots.adjacency();
@@ -2549,6 +2560,16 @@ std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
             }
         }
     }
+    // Count only direct uses of a live direction. Each X1 use also reads
+    // both children for rotations, even at a selected final root. Add these
+    // references independently of the order in which we visit directions.
+    const auto count_uses=[&](std::size_t id) {
+        auto& message=messages[id];
+        const auto uses=message.consumer_count+static_cast<unsigned>(is_output(id/2));
+        message.remaining+=uses;
+        if(eta>0 && !message.terminal)
+            for(auto child:message.inputs) messages[child].remaining+=uses;
+    };
     std::size_t direction_count=messages.size();
     if(restricted) {
         // Mark only the dependencies of the selected roots in native cursor
@@ -2557,6 +2578,7 @@ std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
         std::vector<std::size_t> closure;
         closure.reserve(messages.size());
         for(std::size_t id=2*output_begin;id<2*output_end;++id) {
+            if(!is_output(id/2)) continue;
             needed[id]=1;
             closure.push_back(id);
         }
@@ -2575,7 +2597,7 @@ std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
             const auto end=std::remove_if(message.consumers.begin(),message.consumers.begin()+message.consumer_count,
                                           [&](std::size_t consumer) {return !needed[consumer];});
             message.consumer_count=static_cast<unsigned>(end-message.consumers.begin());
-            message.remaining=message.consumer_count+static_cast<unsigned>(id/2>=output_begin&&id/2<output_end);
+            count_uses(id);
         }
     }
     const double correction=p.ascertainment?-std::log(p.z):0.;
@@ -2584,16 +2606,8 @@ std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
     std::vector<std::unique_ptr<UndatedDtl>> local_lanes;
     auto& lanes=window?window->lanes:local_lanes;
     if(search) {
-        likelihoods.resize(output_end-output_begin);
-        if(!restricted) for(auto& message:messages) message.remaining=message.consumer_count+1;
-        if(eta>0) {
-            // An X1 mixed join also reads each nonterminal operand's
-            // children, including at the final root of every edge.
-            for(const auto& message:messages) if(!message.terminal) {
-                const auto uses=message.consumer_count+1;
-                for(auto child:message.inputs) messages[child].remaining+=uses;
-            }
-        }
+        likelihoods.resize(output_end-output_begin,std::numeric_limits<double>::quiet_NaN());
+        if(!restricted) for(std::size_t id=0;id<messages.size();++id) count_uses(id);
         if(!ancestors && edge_count>=8191 && lanes.empty()) {
             for(unsigned lane=1;lane<std::min(workers,4u);++lane) {
                 if(detail::CpuBudget::expired()) return std::nullopt;
@@ -2619,7 +2633,7 @@ std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
             const auto target=source.consumers[j];
             if(--messages[target].pending==0) ready.push_back(target);
         }
-        if(!search || id/2<output_begin || id/2>=output_end || !messages[id^1].published) return;
+        if(!search || !is_output(id/2) || !messages[id^1].published) return;
         // Retain each direction until this root and all dependent directions
         // have consumed it.
         ready_roots.push_back(id/2);
@@ -2798,7 +2812,7 @@ std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
         }
         first=end;
     }
-    if(ready.size()!=direction_count || (search && scored_roots!=likelihoods.size()))
+    if(ready.size()!=direction_count || (search && scored_roots!=expected))
         invalid("Incomplete conditional-root schedule");
     if(prefix) {
         timing_count(TimingCounter::dtl_capped_root_scores,scored_roots);

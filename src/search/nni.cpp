@@ -2,6 +2,7 @@
 #include <map>
 #include "aioi/version.hpp"
 #include "aioi/detail/restart.hpp"
+#include "aioi/detail/root_eta_screen.hpp"
 #include "aioi/detail/free_rate_line.hpp"
 #include "aioi/detail/spr_dtl_neighborhood.hpp"
 #include "aioi/detail/cpu_budget.hpp"
@@ -253,7 +254,7 @@ constexpr std::size_t root_eta_brent_steps=24;
 
 // All columns belong to this root pass and this rate generation. A seed
 // appears once even when the current eta or the hint is also a fixed start.
-using RootEtaSeeds=std::vector<std::pair<double,std::vector<double>>>;
+using RootEtaSeeds=detail::RootEtaScreen::Seeds;
 
 template<class Input>
 RootEtaProfile profile_root_eta_impl(const Input& tree,const ReconciliationBackend& dtl,const JointScore& baseline,
@@ -305,7 +306,7 @@ class RootProfileWorkers {
     static constexpr std::size_t max_trials=8+root_eta_brent_steps;
     static constexpr std::size_t lookahead_batches=2;
     static constexpr std::size_t roots_per_group=2;
-    static constexpr std::size_t large_knot_count=32;
+    static constexpr auto large_knot_count=detail::RootEtaScreen::large_knot_count;
     static constexpr std::array small_knots{.01,.05,.2,.35,.5,.75,.90,.97,.99};
 
     struct Completed {
@@ -387,14 +388,8 @@ public:
         if(!zero_transfer_ && ordinal_+skipped_==0 && remaining/(max_trials+knots)>=count_ &&
            !detail::CpuBudget::cpu_limited() &&
            detail::CpuBudget::wall_remaining().value_or(900.)>=(large_?900.:15.)) {
-            if(large_) {
-                // Space the interior knots uniformly in the arcsine coordinate.
-                // This narrows intervals near both ends of the mixture domain.
-                std::array<double,large_knot_count> grid;
-                for(std::size_t i=0;i<grid.size();++i)
-                    grid[i]=std::clamp(.5-.5*std::cos(static_cast<double>(i)*std::acos(-1.)/(grid.size()-1)),1e-5,1.-1e-5);
-                prepare_screen(baseline,grid);
-            } else prepare_screen(baseline,small_knots);
+            if(large_) prepare_screen(baseline,detail::RootEtaScreen::large_grid());
+            else prepare_screen(baseline,small_knots);
             if(detail::CpuBudget::expired()) return std::nullopt;
         }
         if(zero_transfer_ && ordinal_+skipped_==0 && remaining/max_trials>=count_) {
@@ -530,7 +525,7 @@ private:
     void prepare_screen(const JointScore& feasible,const std::array<double,N>& eta_knots) {
         const auto* dtl=dynamic_cast<const UndatedDtl*>(model_.reconciliation);
         if(!dtl || dtl->extinction().size()<31 ||
-           dtl->linear_solver_statistics().contraction_bound>=.8 ||
+           !(dtl->linear_solver_statistics().contraction_bound<.8) ||
            !std::isfinite(feasible.objective) || std::fegetround()!=FE_TONEAREST) return;
         TimingScope timing(TimingPhase::root_eta_bound);
         const auto& tree=lanes_.front()->cursor.tree();
@@ -549,117 +544,23 @@ private:
             const auto degree=static_cast<long double>(tree.nodes.size()-tree.leaf_labels().size()-
                 (cherries?cherries-1:0));
             if(degree<=0) return;
-            using Samples=std::optional<std::vector<double>>;
-            std::vector<double> values(eta_knots.begin(),eta_knots.end());
-            if(large_) {
-                // Only these starts are guaranteed to be visited by every
-                // complete scalar profile. Do not add grid points to Brent.
-                for(double seed:{model_.eta,0.,.2,.5,1.,model_.eta_hint.value_or(0.)})
-                    if(std::find(values.begin()+N,values.end(),seed)==values.end()) values.push_back(seed);
-            }
-            std::vector<Samples> scores(values.size());
-            const auto wall=detail::CpuBudget::wall_remaining();
-            const auto deadline=wall?std::optional(detail::monotonic_seconds()+*wall):std::nullopt;
-            const auto sample=[&](std::size_t lane,std::size_t knot) {
-                const auto remaining=deadline?std::optional(*deadline-detail::monotonic_seconds()):std::nullopt;
-                if(remaining && *remaining<=0.) return Samples{};
-                detail::CpuBudget timer(std::nullopt,detail::process_cpu_seconds,remaining);
+            const auto sample=[&](std::size_t lane,double eta,detail::RootEtaScreen::Mask mask) {
                 auto& backend=*lanes_[lane]->backend;
-                if(!large_) return backend.root_eta_bound_samples(directions,values[knot]);
-                return values[knot]==0. ? backend.search_root_likelihoods(directions,1)
-                    : backend.search_positive_root_likelihoods(directions,values[knot],1,nullptr);
+                if(!large_) return backend.root_eta_bound_samples(directions,eta);
+                return detail::RootEtaScreen::sample(backend,directions,eta,mask);
             };
-            std::array<std::future<Samples>,8> pending;
-            const std::size_t width=large_?8:4;
-            for(std::size_t first=0;first<values.size();first+=width) {
-                const auto count=std::min(width,values.size()-first);
-                for(std::size_t lane=1;lane<count;++lane)
-                    pending[lane]=std::async(std::launch::async,sample,lane,first+lane);
-                scores[first]=sample(0,first);
-                for(std::size_t lane=1;lane<count;++lane)
-                    scores[first+lane]=pending[lane].get();
-                for(std::size_t knot=first;knot<first+count;++knot)
-                    if(!scores[knot] || scores[knot]->size()!=count_) return;
-            }
-            const auto prior=[&](double eta) {
-                return eta_regularization(eta,model_.eta_penalty,model_.eta_precision,model_.eta_center);
-            };
-            const auto prior_upper=[&](double left,double right) {
-                auto upper=std::max(prior(left),prior(right));
-                if(model_.eta_precision>0) {
-                    const auto peak=model_.eta_center-model_.eta_penalty/(2*model_.eta_precision);
-                    upper=std::max(upper,prior(std::clamp(peak,left,right)));
-                }
-                return static_cast<long double>(upper);
-            };
-            const auto logit=[](long double eta){return std::log(eta)-std::log1p(-eta);};
-            std::array<long double,N> logits,tails;
-            for(std::size_t i=0;i<eta_knots.size();++i) {
-                logits[i]=logit(eta_knots[i]);
-                tails[i]=degree*std::log1p(-static_cast<long double>(eta_knots[i]));
-            }
-            const auto left_prior=prior_upper(0.,eta_knots.front());
-            const auto right_prior=prior_upper(eta_knots.back(),1.);
-            const auto right_factor=degree*std::log(static_cast<long double>(eta_knots.back()));
-            auto lower=static_cast<long double>(feasible.reconciliation)+feasible.parameter_prior;
-            std::vector<long double> prefix;
-            if(large_) {
-                // Only earlier roots can strengthen the cutoff. Even an
-                // interrupted ordered scan can never depend on a future seed.
-                prefix.reserve(count_);
-                for(std::size_t root=0;root<count_;++root) {
-                    prefix.push_back(lower);
-                    for(std::size_t i=N;i<values.size();++i) {
-                        const auto value=static_cast<long double>((*scores[i])[root])+prior(values[i]);
-                        if(std::isfinite(value)) lower=std::max(lower,value);
-                    }
-                }
-            }
-            const auto cutoff=[&](std::size_t root) {return large_?prefix[root]:lower;};
-            // Leave a log-likelihood unit between the computed envelope and
-            // the incumbent to account for the floating-point scoring path.
-            constexpr long double numeric_margin=1;
-            screened_.assign(count_,1);
-            for(std::size_t root=0;root<count_;++root) {
-                const auto left=(*scores.front())[root],right=(*scores[N-1])[root];
-                // A nonnegative history sum is bounded on each exterior
-                // interval by its endpoint score times the largest factor ratio.
-                if(!std::isfinite(left) || !std::isfinite(right) ||
-                   !(std::max(left-tails.front()+left_prior,right-right_factor+right_prior)+numeric_margin<cutoff(root)))
-                    screened_[root]=0;
-            }
-            for(std::size_t i=1;i<eta_knots.size();++i) {
-                const long double left=eta_knots[i-1],right=eta_knots[i];
-                const auto largest_prior=prior_upper(eta_knots[i-1],eta_knots[i]);
-                const auto span=logits[i]-logits[i-1];
-                for(std::size_t root=0;root<count_;++root) {
-                    if(!screened_[root]) continue;
-                    const auto a=(*scores[i-1])[root],b=(*scores[i])[root];
-                    if(!std::isfinite(a) || !std::isfinite(b)) {screened_[root]=0;continue;}
-                    // After degree elevation log L - N log(1-eta) is a
-                    // log-sum-exp of affine functions of logit(eta). Its
-                    // secant upper bounds the lifted score between the knots.
-                    const auto lifted=static_cast<long double>(a)-tails[i-1];
-                    const auto slope=(static_cast<long double>(b)-tails[i]-lifted)/span;
-                    const auto peak=std::clamp(slope/degree,left,right);
-                    const auto upper=lifted+slope*(logit(peak)-logits[i-1])+degree*std::log1p(-peak);
-                    if(!std::isfinite(upper) ||
-                       !(std::max({static_cast<long double>(a),static_cast<long double>(b),upper})+
-                         largest_prior+numeric_margin<cutoff(root))) screened_[root]=0;
-                }
-            }
-            const auto pruned=std::count(screened_.begin(),screened_.end(),1);
-            RootEtaSeeds seeds;
-            for(std::size_t i=N;i<values.size();++i) seeds.emplace_back(values[i],std::move(*scores[i]));
+            auto screen=detail::RootEtaScreen::compute(model_,feasible,count_,degree,eta_knots,sample);
+            if(!screen) return;
+            const auto pruned=static_cast<std::size_t>(std::ranges::count(screen->omitted,1));
             // Distribute only surviving ordinals. Widely separated groups
             // of competitive roots can then run together in the same batch.
             if(large_) {
-                survivors_.reserve(count_-static_cast<std::size_t>(pruned));
-                for(std::size_t i=0;i<count_;++i) if(!screened_[i]) survivors_.push_back(i);
+                survivors_.reserve(count_-pruned);
+                for(std::size_t i=0;i<count_;++i) if(!screen->omitted[i]) survivors_.push_back(i);
             }
-            seeds_=std::move(seeds);
-            timing_count(TimingCounter::root_eta_bound_scores,values.size()*count_);
-            timing_count(TimingCounter::root_eta_bound_pruned,static_cast<std::uint64_t>(pruned));
+            screened_=std::move(screen->omitted);
+            seeds_=std::move(screen->seeds);
+            timing_count(TimingCounter::root_eta_bound_pruned,pruned);
         } catch(const std::bad_alloc&) {
             screened_.clear();
         } catch(const std::system_error&) {

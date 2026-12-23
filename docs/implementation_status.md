@@ -1,3 +1,23 @@
+## December 23 — Adaptive eta grid for large ordered DTLX roots
+
+RQ-06, RQ-09, RQ-11, RQ-17, RQ-20. On the supplied `196bed8d` snapshot
+(0.1.60-dev), eligible positive-transfer scans start with nine of the
+32 knots and bisect unresolved intervals for selected roots. The timing
+counter records actual scores. Eligibility, the 32 logical grid trials
+per root, ordered consumption, Brent and scalar fallback are unchanged.
+
+[Validation](validation/adaptive-root-screen-20261223.md) passed 115/115
+Release CTests with benchmarks and references enabled, the installed
+version contract, targeted ASan/UBSan checks and all 21 spec hashes.
+The [five-method comparison](five_method_comparison.md) verified 560/560
+fresh successes with unchanged RF means to four decimals.
+
+With a temporary lower size threshold for paired timings, median root
+pass wall time fell 41.1% on 768-tip DNA and 52.5% on 384-tip protein.
+All 9,192 ordered row comparisons matched. Median DNA peak RSS rose
+5.3%. The normal 8,192-tip check covered screening and the first edge.
+Full 10,000-tip timings and end-to-end ML speed remain unverified here.
+
 ## December 23 — 0.1.60-dev local delivery checks
 
 The supplied source was `88523752` and pre-push main was `f2401722`.

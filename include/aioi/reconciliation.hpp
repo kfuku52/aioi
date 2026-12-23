@@ -8,6 +8,7 @@
 
 namespace aioi {
 namespace detail {class LosslessSprScore;class DtlGraftLikelihood;class SprDtlScores;class SprDtlNeighborhood;}
+namespace detail {struct RootEtaScreen;}
 class CandidateTreeView;
 class RootCandidates;
 struct SearchModel;struct SearchOptions;struct SearchResult;
@@ -159,6 +160,7 @@ private:
     friend class detail::DtlGraftLikelihood;
     friend class detail::SprDtlScores;
     friend class detail::SprDtlNeighborhood;
+    friend struct detail::RootEtaScreen;
     friend class ParameterEstimator;
     friend SearchResult search_joint(Tree,SearchModel&,SearchOptions);
     bool can_screen_lossless_spr(const Tree&,double) const noexcept;
@@ -175,9 +177,12 @@ private:
     ReconciliationScore evaluate_optimized(const Tree&,double,const CandidateTreeView*) const;
     ReconciliationScore evaluate_batched(const Tree&,double) const;
     struct RootWindow;
+    std::optional<std::vector<double>> positive_root_likelihoods(
+        const RootCandidates&,double,unsigned,unsigned*,std::span<const unsigned char>) const;
     std::optional<std::vector<double>> directional_root_likelihoods(
         const RootCandidates&,std::size_t max_workspace_bytes,bool search,unsigned workers=1,double eta=0.,
-        std::optional<std::size_t> prefix={},RootWindow* window=nullptr,unsigned* workers_used=nullptr) const;
+        std::optional<std::size_t> prefix={},RootWindow* window=nullptr,unsigned* workers_used=nullptr,
+        std::span<const unsigned char> selected={}) const;
     struct RecipientProjection {
         std::vector<double>* output;
         bool held;

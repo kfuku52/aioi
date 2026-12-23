@@ -1,3 +1,32 @@
+## December 23 — Adaptive root screening, 0.1.60-dev
+
+The installed Release and GeneRax 2.1.3 completed 560/560 fresh fits on
+December 23, 2026, 17:57:38–18:00:39 JST (181.28 s). Each method ran
+on every input. Reused, imported, missing, failed, partial, timed out,
+late and error counts were each 0/560.
+
+| Method | Success | RF | Mean wall s | Mean peak RSS MiB | Max peak RSS MiB | Counted evaluations |
+|---|---:|---:|---:|---:|---:|---:|
+| GeneRax DL | 112/112 | 0.1300 | 0.1783 | 11.265 | 12.20 | unavailable |
+| GeneRax DTL | 112/112 | 0.0981 | 0.1855 | 11.318 | 12.33 | unavailable |
+| aioi DL | 112/112 | 0.1336 | 0.2548 | 7.458 | 12.12 | 19,450–208,389 |
+| aioi DTL | 112/112 | 0.1046 | 0.2389 | 7.680 | 11.94 | 19,781–170,953 |
+| aioi DTLX | 112/112 | 0.0866 | 0.6011 | 9.464 | 15.03 | 42,007–272,374 |
+
+Normalized unrooted RF, wall time and process peak RSS were averaged
+within families, then equally across 20 families. All five RF means
+match the previous ordinary comparison to four decimals. The
+[independent audit](validation/adaptive-root-screen-20261223.json)
+verified 560 inventories and commands, 1,120 RF distances and five means.
+
+The 104 inside-reuse and eight DL cases shared JC DNA, NJ starts,
+seed 0, SPR radius five, one worker and a 60 s wall ceiling per fit.
+GeneRax used native stopping. aioi allowed 100 rounds, K=24 and
+500,000 counted evaluations including 29 reserved. Actual time and work
+differed. The single cyclic repetition checks ordinary inference.
+[Separate eight-worker measurements](validation/adaptive-root-screen-20261223.md)
+exercise the adaptive screen.
+
 ## December 23 — 0.1.60-dev delivery comparison
 
 Installed aioi 0.1.60-dev and GeneRax 2.1.3 completed all 560 fits

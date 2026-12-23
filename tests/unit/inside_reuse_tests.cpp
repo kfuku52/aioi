@@ -1,5 +1,8 @@
 #include "aioi/reconciliation.hpp"
 #include "aioi/detail/cpu_budget.hpp"
+#include "aioi/detail/root_eta_screen.hpp"
+#include <atomic>
+#include <utility>
 #include "aioi/search.hpp"
 #include "aioi/timing.hpp"
 #include <cmath>
@@ -107,6 +110,174 @@ void check_batched_search_root_table() {
     const auto parallel=backend.search_root_likelihoods(roots,4);
     expect(parallel==serial,"Batched search root table changed scores or their order");
 }
+using EtaScreen=aioi::detail::RootEtaScreen;
+
+// Independent fixed-32 decision for a nonnegative linear penalty. Use the
+// previous prefix cutoff and maximize every adjacent secant, including both
+// exterior intervals, regardless of the adaptive sampling order.
+std::vector<unsigned char> fixed_grid(const std::map<double,std::vector<double>>& table,
+        const std::array<double,32>& grid,const std::array<double,5>& starts,
+        long double lower,double penalty) {
+    constexpr long double degree=36; // 68 tips, 32 cherries
+    const auto logit=[](long double x){return std::log(x/(1-x));};
+    std::vector<unsigned char> skipped;
+    for(std::size_t r=0;r<table.at(0.).size();++r) {
+        const auto score=[&](double eta) -> long double {return table.at(eta)[r];};
+        const long double first=grid.front(),last=grid.back();
+        auto upper=std::max(score(grid.front())-degree*std::log1p(-first),
+                            score(grid.back())-degree*std::log(last)-penalty*last);
+        for(std::size_t i=1;i<grid.size();++i) {
+            const long double x=grid[i-1],y=grid[i];
+            const auto a=score(grid[i-1]),b=score(grid[i]);
+            const auto slope=(b-a+degree*std::log((1-x)/(1-y)))/(logit(y)-logit(x));
+            const auto t=std::clamp(slope/degree,x,y);
+            const auto peak=a+slope*(logit(t)-logit(x))+degree*std::log((1-t)/(1-x));
+            upper=std::max(upper,std::max({a,b,peak})-penalty*x);
+        }
+        skipped.push_back(upper+1<lower);
+        for(double eta:starts) lower=std::max(lower,score(eta)-penalty*eta);
+    }
+    return skipped;
+}
+
+void check_adaptive_eta_screen() {
+    const auto species=aioi::parse_newick(balanced(0,256)+";",true);
+    const auto gene=aioi::parse_newick(balanced(0,68)+";",false);
+    std::map<std::string,std::string> mapping;
+    aioi::Alignment alignment;
+    alignment.sites=alignment.columns=12;
+    for(unsigned i=0;i<68;++i) {
+        const auto label="g"+std::to_string(i);
+        const auto j=i%8==1?i+1:i%8==2?i-1:i;
+        mapping[label]="g"+std::to_string(j*256/68);
+        for(unsigned k=0;k<12;++k) alignment.masks[label].push_back(1U<<((i+k+i/(k+1))%4));
+    }
+    const auto dt=aioi::Datatype::dna;
+    aioi::SequenceLikelihood sequence(alignment,aioi::make_substitution(aioi::parse_model("JC",dt),dt));
+    aioi::UndatedDtl backend(species,quality(species,1.),mapping,{.1,.1,.2});
+    aioi::SearchModel model{sequence,&backend,.35,{},{}};
+    const aioi::RootCandidates roots(gene);
+    constexpr std::size_t count=133;
+    const auto grid=EtaScreen::large_grid();
+    const std::array starts{.35,0.,.2,.5,1.};
+    std::map<double,std::vector<double>> table;
+    const auto full=[&](double eta) {
+        auto scores=eta==0. ? backend.search_root_likelihoods(roots)
+                            : backend.search_positive_root_likelihoods(roots,eta,1);
+        expect(scores && scores->size()==count,"Missing fixed eta column");
+        table.emplace(eta,std::move(*scores));
+    };
+    for(double eta:grid) full(eta);
+    for(double eta:starts) full(eta);
+    const auto check_column=[&](const aioi::UndatedDtl& worker,double eta,EtaScreen::Mask mask) {
+        auto scores=EtaScreen::sample(worker,roots,eta,mask);
+        if(!scores || scores->size()!=count) throw std::runtime_error("Missing adaptive column");
+        const auto& reference=std::as_const(table).at(eta);
+        for(std::size_t r=0;r<count;++r) {
+            if((mask.empty() || mask[r]) ? (*scores)[r]!=reference[r] : !std::isnan((*scores)[r]))
+                throw std::runtime_error("Masked directional score or unrequested cell changed");
+        }
+        return scores;
+    };
+    std::vector<unsigned char> mask(count);
+    expect(!EtaScreen::sample(backend,roots,.2,mask),"Empty selection accepted");
+    mask.back()=1;
+    check_column(backend,grid[1],mask);
+    for(std::size_t i=0;i<count;i+=7) mask[i]=1;
+    check_column(backend,grid[30],mask);
+    for(auto& bit:mask) bit=!bit;
+    check_column(backend,.5,mask);
+    expect(!EtaScreen::sample(backend,roots,0.,mask),"Selected eta-zero table accepted");
+    const auto zero=backend.with_parameters({.1,0.,.2});
+    expect(!EtaScreen::sample(*zero,roots,.2,mask),"Selected zero-transfer table accepted");
+    mask.back()=2;
+    expect(!EtaScreen::sample(backend,roots,.2,mask),"Nonbinary selection accepted");
+    mask.pop_back();
+    expect(!EtaScreen::sample(backend,roots,.2,mask),"Short selection accepted");
+
+    std::array<std::unique_ptr<aioi::UndatedDtl>,8> workers;
+    for(auto& worker:workers) worker=backend.positive_nni_worker();
+    const auto sample=[&](std::size_t lane,double eta,EtaScreen::Mask selected) {
+        return check_column(*workers.at(lane),eta,selected);
+    };
+    // The two perturbations straddle the first edge's finest-grid cutoff.
+    for(double penalty:{0.,1.19588988,1.19589008}) {
+        model.eta_penalty=penalty;
+        aioi::JointScore base;
+        base.reconciliation=backend.evaluate(gene,model.eta).log_likelihood;
+        base.parameter_prior=-penalty*model.eta;
+        base.update_objective();
+        const auto fixed=fixed_grid(table,grid,starts,static_cast<long double>(base.reconciliation)+base.parameter_prior,penalty);
+        aioi::TimingSession timing(true);
+        const auto screen=EtaScreen::compute(model,base,count,36,grid,sample);
+        expect(screen && screen->omitted==fixed && screen->seeds.size()==starts.size(),
+               "Adaptive decisions or starts differ from fixed grid");
+        for(std::size_t i=0;i<starts.size();++i)
+            expect(screen->seeds[i].first==starts[i] && screen->seeds[i].second==table.at(starts[i]),
+                   "Changed Brent start order or score");
+        if(penalty) {
+            expect(fixed.front()==(penalty>1.19588998),"Cutoff did not change the first decision");
+            continue;
+        }
+        const auto physical=timing.counters()[static_cast<std::size_t>(aioi::TimingCounter::root_eta_bound_scores)];
+        expect(physical==14*count+8+4 && std::ranges::count(fixed,1)==128,
+               "Expected nine coarse knots, five starts and two sparse refinements");
+        aioi::RootCandidates cursor(gene);
+        auto incumbent=base.objective;
+        std::size_t r=0,trials=0;
+        while(cursor.next()) {
+            const auto fit=aioi::profile_root_eta(cursor.view(),backend,base,model.eta,0.,trials,64*count);
+            expect(fit.complete && (!fixed.at(r) || fit.score.objective+1<incumbent),
+                   "A skipped root was competitive under ordinary Brent profiling");
+            if(fit.score.objective>incumbent+1e-8) incumbent=fit.score.objective;
+            ++r;
+        }
+        expect(r==count && incumbent>base.objective,"Incomplete or uncompetitive scalar fixture");
+    }
+
+    // A constant log likelihood with degree bound one clears every finest
+    // secant but no two-step secant. Force all 32 columns, including 28..31.
+    model.eta_penalty=0.;
+    model.eta_hint=.2;
+    std::array<std::atomic<unsigned>,32> visits{};
+    const auto constant=[&](std::size_t,double eta,EtaScreen::Mask) -> EtaScreen::Samples {
+        const auto it=std::ranges::find(grid,eta);
+        if(it!=grid.end()) ++visits[static_cast<std::size_t>(it-grid.begin())];
+        return std::vector<double>{-1.002};
+    };
+    const auto dense=EtaScreen::compute(model,{},1,1,grid,constant);
+    expect(dense && dense->omitted[0] && dense->seeds.size()==5 &&
+           std::ranges::all_of(visits,[](const auto& n){return n==1;}),"Degenerate grid missed or repeated a knot");
+    const auto interrupted=[&](std::size_t lane,double eta,EtaScreen::Mask selected) {
+        return eta==grid[29]?EtaScreen::Samples{}:constant(lane,eta,selected);
+    };
+    expect(!EtaScreen::compute(model,{},1,1,grid,interrupted),"Published a partial refinement");
+    for(auto failing_lane:{0u,2u}) {
+        std::atomic<unsigned> finished=0;
+        const auto fail=[&](std::size_t lane,double eta,EtaScreen::Mask selected) {
+            if(lane==failing_lane) throw std::bad_alloc();
+            auto column=constant(lane,eta,selected);
+            ++finished;
+            return column;
+        };
+        try {
+            (void)EtaScreen::compute(model,{},1,1,grid,fail);
+            expect(false,"Lost column failure");
+        } catch(const std::bad_alloc&) {
+            expect(finished==7,"A sampling lane outlived a failed wave");
+        }
+    }
+    for(double bad:{.2,grid[29],grid[30]}) {
+        const auto nonfinite=[&](std::size_t lane,double eta,EtaScreen::Mask selected) {
+            auto column=constant(lane,eta,selected);
+            if(eta==bad) column->front()=std::numeric_limits<double>::quiet_NaN();
+            return column;
+        };
+        const auto kept=EtaScreen::compute(model,{},1,1,grid,nonfinite);
+        expect(kept && !kept->omitted[0],"Nonfinite sample certified an omission");
+    }
+}
+
 void check_parallel_root_profiles(unsigned species_tips=32,unsigned tips=253) {
     const auto species=aioi::parse_newick(balanced(0,species_tips)+";",true);
     const auto gene=aioi::parse_newick(balanced(0,tips)+";",false);
@@ -256,6 +427,7 @@ void check_zero_transfer_ancestor_join() {
 }
 }
 int main() {try {
+    check_adaptive_eta_screen();
     check_search_root_table();
     check_batched_search_root_table();
     check_parallel_root_profiles();
