@@ -10,6 +10,8 @@ import subprocess
 
 # mode, topology, branch optimization, recipient guide
 SETTINGS = {
+    "ordinary_nni": ("control", "nni", "on", "off"),
+    "one_nni": ("both", "nni", "on", "off"),
     "ordinary": ("control", "spr", "on", "off"),
     "one": ("both", "spr", "on", "off"),
     "nni": ("recurrent", "nni", "on", "on"),

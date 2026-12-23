@@ -1,3 +1,14 @@
+## December 23 — Matched recurrent search validation
+
+RQ-04, RQ-06, RQ-11, RQ-17. [Paired tests and empirical endpoints](validation/recurrent-search-20261223.md)
+on the same installed binary completed 6,400 normal comparisons and
+2,400 fixed-length shortlist searches, plus 2,400 deliberate one-round
+checks. All nine eight-tip GTR+R4 fits stopped normally. Three full
+Triphyophyllum OGs reached local fixed-length NNI stops, one after
+a verified restart at the wall ceiling. Representative and root-averaged
+X did not change in the full OGs. A common score improved on one.
+No full-scale branch or SPR convergence claim is made.
+
 ## December 23 — Branch fitting and guide selection for C-aware rooted SPR and NNI
 
 RQ-04, RQ-06, RQ-11, RQ-17. Implemented full-data branch sweeps,
