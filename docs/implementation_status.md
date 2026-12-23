@@ -1,3 +1,13 @@
+## December 23 — Full-site Linux root passes · 0.1.60-dev
+
+M4/M6, RQ-06, RQ-08, RQ-09, RQ-10, RQ-11, RQ-12, RQ-17, RQ-20.
+The [Shirokane results](validation/combined-linux-20261223.md) supersede
+the Linux availability note below only for fixed-tree root passes on
+`22b58826` versus `9faf7367` without an internal deadline. All 32 processes
+succeeded. The 14 measured pairs matched on 89,998 ordered rows. Median
+paired wall time fell 17.3% for 10,000-tip DNA and 11.8% for AA, and
+5.9% and 3.9% for the 502-tip controls. Full ML speed remains unverified.
+
 ## December 23 — Combined adaptive η, small-join reuse and SPR · 0.1.60-dev
 
 M4/M6, RQ-06, RQ-08, RQ-09, RQ-10, RQ-11, RQ-12, RQ-17, RQ-20. The supplied `7860efe3` copy
