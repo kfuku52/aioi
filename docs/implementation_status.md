@@ -1,3 +1,13 @@
+## December 23 — Conversion search with conditional rate refitting
+
+RQ-06, RQ-11, RQ-17. Opt-in ML estimation of D/T/L and eta alternates
+with guided conversion moves and optional branch sweeps. Substitution
+parameters stay fixed. [Paired driver](../benchmarks/generax/conversion_extensions.py)
+completed 192/192 fits (12 backgrounds × four conditions × four settings).
+All recovered the reference rooted topology. Rate refitting with branches
+on gained 2.899 log units on average in this favorable no-X control.
+Release conversion and CLI tests passed, including a partial rate fit.
+
 ## December 23 — Direct NNI rescoring at recurrent conversion endpoints
 
 RQ-06, RQ-11, RQ-17. Optional endpoint moves supplement both NNI

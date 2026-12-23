@@ -53,6 +53,7 @@ struct AnalysisOptions {
     bool ancestral_conversion=false;
     bool recurrent_conversion=false;
     bool conversion_local_nni=false;
+    bool conversion_refit=false;
     bool conversion_guide=false;
     std::string conversion_search="off";
     bool copy_background=false;

@@ -93,6 +93,7 @@ by repeated rooted NNI or SPR in undated DNA DTLX. Use --parameter-mode fixed
 --root-search fixed with --branch-optimization on or off. The top
 --candidate-refinements proposals get mixture scores in each round.
 --conversion-local-nni on also rescores recurrent donor and recipient NNIs.
+--conversion-refit on fits D/T/L and eta with --parameter-mode ml --x-rate auto. Substitution parameters stay fixed.
 --conversion-guide on adds a second shortlist masking recurrent MAP recipients.
 Branch fitting and final selection always use all columns.
 Root eta profiling is enabled for auto-DTLX ML inference. Conditional root
@@ -177,7 +178,7 @@ aioi::ValidationOptions arguments(int argc, char** argv,aioi::AnalysisOptions* a
             name.erase(2,5); // Canonicalise legacy aliases before duplicate checking.
         if (!seen.insert(name).second) aioi::invalid("Duplicate option: " + name);
         const std::set<std::string> supported{"--species-tree","--gene-tree","--alignment","--mapping","--datatype","--model","--species-quality","--species-metadata","--species-units","--dtl-mode","--reconciliation","--discordance-model","--x-rate","--origin","--ascertainment","--default-detection","--fragmented-weight","--stem-length","--time-unit","--undated-branch-model","--dated-max-step"};
-        const std::set<std::string> analysis_options{"--initial-model","--initial-model-file","--initial-model-mode","--write-model","--omega","--codon-frequencies","--root-model","--root-cycles","--terminal-nni","--root-evidence","--event-support","--support-roots","--support-seed","--support-draws","--mad-rooting","--mad-branch-newton","--mad-branch-brent","--event-stability","--event-decoder","--event-candidates","--event-x-beta","--event-inference","--event-draws","--event-refit-rounds","--event-seed","--parameter-mode","--rate-optimizer","--traceback-mode","--dtl-parameters","--root-search","--max-evaluations","--max-rounds","--max-cpu-seconds","--max-wall-seconds","--branch-optimization","--prefix","--force","--threads","--seed","--frequencies","--exchangeabilities","--kappa","--gamma-shape","--free-rate-rates","--free-rate-weights","--invariant-fraction","--topology-moves","--nni-batching","--positive-start-tree","--nni-prefit","--spr-staging","--spr-stop-gain","--spr-batching","--spr-radius","--candidate-refinements","--sequence-seed","--root-eta-profile","--root-support","--root-cache-mib","--inside-cache-mib","--x-penalty","--x-scope-profile","--x-root-mixture","--x-posterior","--x-draws","--conversion-local-nni","--conversion-guide","--conversion-search","--conversion-profile","--conversion-mean-length","--conversion-distance","--local-msc","--local-msc-mean","--local-msc-windows","--msc-eta","--msc-eta-strength","--memory-limit","--profile-timing","--progress-log","--progress-interval"};
+        const std::set<std::string> analysis_options{"--initial-model","--initial-model-file","--initial-model-mode","--write-model","--omega","--codon-frequencies","--root-model","--root-cycles","--terminal-nni","--root-evidence","--event-support","--support-roots","--support-seed","--support-draws","--mad-rooting","--mad-branch-newton","--mad-branch-brent","--event-stability","--event-decoder","--event-candidates","--event-x-beta","--event-inference","--event-draws","--event-refit-rounds","--event-seed","--parameter-mode","--rate-optimizer","--traceback-mode","--dtl-parameters","--root-search","--max-evaluations","--max-rounds","--max-cpu-seconds","--max-wall-seconds","--branch-optimization","--prefix","--force","--threads","--seed","--frequencies","--exchangeabilities","--kappa","--gamma-shape","--free-rate-rates","--free-rate-weights","--invariant-fraction","--topology-moves","--nni-batching","--positive-start-tree","--nni-prefit","--spr-staging","--spr-stop-gain","--spr-batching","--spr-radius","--candidate-refinements","--sequence-seed","--root-eta-profile","--root-support","--root-cache-mib","--inside-cache-mib","--x-penalty","--x-scope-profile","--x-root-mixture","--x-posterior","--x-draws","--conversion-local-nni","--conversion-refit","--conversion-guide","--conversion-search","--conversion-profile","--conversion-mean-length","--conversion-distance","--local-msc","--local-msc-mean","--local-msc-windows","--msc-eta","--msc-eta-strength","--memory-limit","--profile-timing","--progress-log","--progress-interval"};
         if (!supported.contains(name)&&(!analysis||!analysis_options.contains(name))) aioi::unsupported("Unsupported option: " + name);
         if(analysis&&name=="--force") {analysis->force=true;continue;}
         if(analysis&&name=="--mad-rooting") {analysis->search.mad_rooting=true;continue;}
@@ -332,6 +333,10 @@ aioi::ValidationOptions arguments(int argc, char** argv,aioi::AnalysisOptions* a
             else if(name=="--conversion-local-nni") {
                 if(value!="on" && value!="off") aioi::invalid("conversion-local-nni must be on or off");
                 analysis->conversion_local_nni=value=="on";
+            }
+            else if(name=="--conversion-refit") {
+                if(value!="on" && value!="off") aioi::invalid("conversion-refit must be on or off");
+                analysis->conversion_refit=value=="on";
             }
             else if(name=="--conversion-guide") {
                 if(value!="on" && value!="off") aioi::invalid("conversion-guide must be on or off");

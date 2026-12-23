@@ -93,6 +93,8 @@ Json ConversionSearch::run(SearchResult& out,Tree tree,SearchModel& search,const
     const std::string action=spr ? "conversion-spr" : "conversion-nni";
     std::size_t branch_trials=0,guide_trials=0,guide_extra=0,guide_moves=0;
     std::size_t local_trials=0,local_extra=0,local_moves=0;
+    std::size_t rate_trials=0,rate_sweeps=0;
+    bool need_rates=true;
     out.tree=std::move(tree);
     out.score=score_tree(out.tree,search.sequence,search.reconciliation,search.eta);
     out.evaluations=1;
@@ -324,6 +326,25 @@ Json ConversionSearch::run(SearchResult& out,Tree tree,SearchModel& search,const
             if(out.score.objective+delta>before) trace("conversion-branches");
         }
         if(out.budget_exhausted) break;
+        // The conversion ratio on fixed clades and lengths has no rate
+        // dependence. Fit only summed reconciliation, never ordinary Q.
+        if(search.fit_parameters && (moved || need_rates)) {
+            if(stop()) break;
+            ProgressPhase fit("conversion_rate_fit");
+            const auto start=out.evaluations;
+            const auto prev=out.score.objective;
+            ++rate_sweeps;
+            const bool complete=search.fit_parameters(out.tree,out.score,out.evaluations,options.max_evaluations);
+            rate_trials+=out.evaluations-start;
+            if(out.score.objective+1e-8<prev)
+                throw Error(ExitCode::numerical,"Conversion rate step decreased likelihood");
+            if(out.score.objective>prev) trace("conversion-rates");
+            need_rates=out.score.objective>prev+1e-5;
+            if(!complete) {
+                if(!stop()) throw Error(ExitCode::numerical,"Interrupted rate fit without budget stop");
+                break;
+            }
+        }
         ++out.completed_rounds;
         if(!moved && out.score.objective+delta<=before+1e-5) {
             out.stop_reason="no-improving-"+action;
@@ -335,6 +356,7 @@ Json ConversionSearch::run(SearchResult& out,Tree tree,SearchModel& search,const
     return Json::Object{{"status",std::string("ok")},{"mode",mode},{"mean_length",length},{"distance",distance},
         {"initial_joint",initial},{"selection_joint",out.score.objective+delta},{"log_mixture_ratio",delta},
         {"branch_trials",double(branch_trials)},{"guide_trials",double(guide_trials)},
+        {"rate_trials",double(rate_trials)},{"rate_sweeps",double(rate_sweeps)},
         {"local_nni_trials",double(local_trials)},{"local_nni_extra",double(local_extra)},
         {"local_nni_moves",double(local_moves)},
         {"guide_extra",double(guide_extra)},{"guide_moves",double(guide_moves)},

@@ -315,6 +315,8 @@
             "local_nni_trials": {"type": "integer", "minimum": 0},
             "local_nni_extra": {"type": "integer", "minimum": 0},
             "local_nni_moves": {"type": "integer", "minimum": 0},
+            "rate_trials": {"type": "integer", "minimum": 0},
+            "rate_sweeps": {"type": "integer", "minimum": 0},
             "guide_trials": {"type": "integer", "minimum": 0},
             "guide_extra": {"type": "integer", "minimum": 0},
             "guide_moves": {"type": "integer", "minimum": 0},

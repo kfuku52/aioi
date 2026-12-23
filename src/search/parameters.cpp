@@ -221,7 +221,11 @@ bool ParameterEstimator::fit(const Tree& tree,JointScore& score,std::size_t& eva
 bool ParameterEstimator::screen_undated_dtl(const Tree& tree,JointScore& score,std::size_t& evaluations,std::size_t budget) {
     return fit_impl(tree,score,evaluations,budget,true);
 }
-bool ParameterEstimator::fit_impl(const Tree& tree,JointScore& score,std::size_t& evaluations,std::size_t budget,bool screen_only) {
+bool ParameterEstimator::fit_reconciliation(const Tree& tree,JointScore& score,std::size_t& evaluations,std::size_t budget) {
+    return fit_impl(tree,score,evaluations,budget,false,true);
+}
+bool ParameterEstimator::fit_impl(const Tree& tree,JointScore& score,std::size_t& evaluations,std::size_t budget,
+                                  bool screen_only,bool rates_only) {
     const double rate_scale=report_.dtl_mode=="dated"?report_.time->scale:1;
     const double rate_upper=report_.dtl_mode=="dated"?100:20;
     auto consume=[&]() {if(evaluations>=budget || detail::CpuBudget::expired()) return false;++evaluations;++trials_;progress_poll();return true;};
@@ -418,6 +422,7 @@ bool ParameterEstimator::fit_impl(const Tree& tree,JointScore& score,std::size_t
         if(!complete) return false;
     }
     if(screen_only) return true;
+    if(rates_only) {first_=false;return true;}
     const bool complete=fit_sequence(tree,score,evaluations,budget);first_=false;return complete;
 }
 bool ParameterEstimator::screen_model_start(const Tree& tree,JointScore& best,std::size_t& evaluations,

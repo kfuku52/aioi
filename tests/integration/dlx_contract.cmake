@@ -405,3 +405,27 @@ string(JSON rescored GET "${value}" conversion_search rescored_neighbors)
 if(NOT extra EQUAL 0 OR rescored GREATER n)
     message(FATAL_ERROR "Full NNI ranking should already contain every eligible local move")
 endif()
+
+# Conversion rate fitting keeps the supplied sequence model and can stop
+# part-way through its first rate sweep without publishing stale rates.
+run(3 infer ${search_c} --conversion-search recurrent --conversion-refit on)
+set(refit_c ${ancestral} --parameter-mode ml --x-rate auto --root-search fixed
+    --dtl-parameters "${work}/positive.json" --topology-moves nni --branch-optimization off
+    --support-draws 0 --root-support off --conversion-search recurrent
+    --conversion-profile recurrent --conversion-refit on --max-rounds 100)
+run(0 infer ${refit_c})
+string(JSON n GET "${value}" conversion_search rate_trials)
+string(JSON m GET "${value}" conversion_search rate_sweeps)
+string(JSON initial GET "${value}" conversion_search initial_joint)
+string(JSON final GET "${value}" conversion_search selection_joint)
+string(JSON replay GET "${value}" recurrent_conversion_profile log_likelihood_ratio)
+string(JSON delta GET "${value}" conversion_search log_mixture_ratio)
+if(NOT n GREATER 0 OR NOT m GREATER 0 OR NOT final GREATER initial OR NOT replay STREQUAL delta)
+    message(FATAL_ERROR "Conversion rate refit failed to improve or replay")
+endif()
+run(6 infer ${refit_c} --max-evaluations 25)
+string(JSON n GET "${value}" conversion_search rate_trials)
+string(JSON used GET "${value}" search evaluations)
+if(NOT n GREATER 0 OR NOT used EQUAL 25)
+    message(FATAL_ERROR "Conversion rate sweep did not respect the evaluation ceiling")
+endif()

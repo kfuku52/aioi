@@ -869,3 +869,21 @@ counts feasible local proposals, additions and accepted additions as
 `local_nni_trials`, `local_nni_extra` and `local_nni_moves`. The option
 defaults to off. Constructing the shared guide/endpoint profile uses
 one evaluation per round even if the MAP path contains no tract.
+
+### Alternating D/T/L and X fitting during conversion selection
+
+Use `--conversion-refit on --parameter-mode ml --x-rate auto` for a
+separate conditional ML search with `--root-search fixed` and a conversion
+search mode. D/T/L begin at the input rates (or ordinary ML starts).
+Eta starts at 0.05. The input substitution and tract parameters remain
+fixed throughout. Supply the intended sequence parameters explicitly.
+Sequence seed searches, model screening and MSC guidance are unavailable
+in this mode. Ordinary conversion search continues to require fixed rates.
+
+Each round selects one improving topology if available and optionally
+fits the branches on all columns. The rate step reuses the summed DTLX
+optimizer on the current tree. It runs after the first scan, after a
+move, or when the previous rate step still gained more than 1e-5.
+The usual branch sweep stopping test includes the rate gain. Rate
+evaluations count against the shared ceiling. `rate_sweeps` counts
+attempted fits and `rate_trials` counts the evaluations charged.

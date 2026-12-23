@@ -17,6 +17,7 @@ public:
     ParameterEstimator(const ValidationReport&,std::map<std::string,std::string>,
         std::string,bool,bool,SubstitutionParameters&,DtlParameters&,
         std::unique_ptr<UndatedDtl>&,SearchModel&,bool reuse_rate_trials=true,bool analytic_rates=false);
+    bool fit_reconciliation(const Tree&,JointScore&,std::size_t& evaluations,std::size_t budget);
     bool fit(const Tree&,JointScore&,std::size_t& evaluations,std::size_t budget);
     struct StartScreen {
         std::optional<double> ordinary,external;
@@ -34,7 +35,7 @@ public:
 private:
     friend std::string detail::cli_parameter_diagnostics(ParameterEstimator&,const Tree&,unsigned,unsigned*);
     std::string diagnostics_impl(const Tree&,unsigned requested_workers,bool split_cli_eta,unsigned* workers_used=nullptr);
-    bool fit_impl(const Tree&,JointScore&,std::size_t& evaluations,std::size_t budget,bool screen_only);
+    bool fit_impl(const Tree&,JointScore&,std::size_t& evaluations,std::size_t budget,bool screen_only,bool rates_only=false);
     class BackendOwner {
     public:
         explicit BackendOwner(std::unique_ptr<ReconciliationBackend>& v):generic_(&v) {}
