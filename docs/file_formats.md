@@ -694,3 +694,18 @@ count over all roots and histories. It does not locate individual events.
 `log_marginal_reconciliation` includes the configured ascertainment
 correction. An infeasible mixture reports only its status. See the
 [calibration study](validation/root-mixture-20261223.md).
+
+### Ancestral DNA conversion
+
+`--conversion-profile ancestral` emits `ancestral_conversion_profile`
+under the same conditions as terminal conversion. `both` requests both
+reports separately. The status is `ok`, `infeasible` or
+`no_ancestral_pair`. The latter includes single-species inputs.
+The model conditions on one tract between disjoint internal gene edges
+mapping to the same internal species LCA. All ordered pairs are averaged.
+`log_likelihood_ratio` and `log_whole_over_no_c` compare the tract and
+whole-copy alternatives to the background. Donor and recipient arrays
+identify the gene descendants. The species array identifies all reference
+species below the mapped ancestor. Columns are 1-based and inclusive.
+A null candidate means no pair improved on the background.
+See [model assumptions and validation](validation/ancestral-conversion-20261223.md).

@@ -1,0 +1,15 @@
+{
+  "purpose": "Ancestral vs terminal tract detection and paired rooted tree searches in undated DNA DTLX",
+  "seed": 2026122301,
+  "replicates": 200,
+  "columns": 384,
+  "species_tree": "(((A,B),E),F);",
+  "mapping": "ABABEF",
+  "gene_tree": "(((a:.03,b:.03):.08,e:.03):.08,((c:.03,d:.03):.08,f:.03):.08);",
+  "grafted_tree": "((((a:.03,b:.03):.04,(c:.03,d:.03):.05):.04,e:.03):.08,f:.11);",
+  "conditions": ["none","terminal80","ancestral80","ancestral240"],
+  "rates": {"duplication": 0.1, "transfer": 0.01, "loss": 0.03},
+  "eta": 0.2,
+  "empirical_ogs": ["OG0000035","OG0000042","OG0000065"],
+  "empirical_source": "Triphyophyllum archived DNA GTR+R4 parameters and rooted fits, same three inputs as conversion_tree_20261223.json"
+}

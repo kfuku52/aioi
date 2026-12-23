@@ -50,6 +50,7 @@ struct AnalysisOptions {
     bool conversion_profile=false;
     std::optional<double> conversion_mean_length,conversion_distance;
     bool x_root_mixture=false;
+    bool ancestral_conversion=false;
 };
 int run_analysis(const AnalysisOptions&,bool infer);
 }

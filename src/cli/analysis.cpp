@@ -339,11 +339,12 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
     if(options.x_scope_profile && (!x1 || report.dtl_mode!="undated" ||
        report.undated_branch_model!="constant" || options.memory_limit))
         unsupported("--x-scope-profile on requires constant undated DLX/DTLX without --memory-limit");
-    if(!options.conversion_profile && (options.conversion_mean_length || options.conversion_distance))
-        invalid("Conversion parameters require --conversion-profile on");
-    if(options.conversion_profile && (report.reconciliation!="DTLX" || report.dtl_mode!="undated" ||
+    const bool any_conversion=options.conversion_profile || options.ancestral_conversion;
+    if(!any_conversion && (options.conversion_mean_length || options.conversion_distance))
+        invalid("Conversion parameters require an enabled conversion profile");
+    if(any_conversion && (report.reconciliation!="DTLX" || report.dtl_mode!="undated" ||
        report.undated_branch_model!="constant" || options.memory_limit || report.alignment.datatype!=Datatype::dna))
-        unsupported("--conversion-profile on requires constant undated DNA DTLX without --memory-limit");
+        unsupported("--conversion-profile requires constant undated DNA DTLX without --memory-limit");
     const double leaves=static_cast<double>(report.alignment.masks.size());
     if(infer&&options.automatic_rounds)
         options.search.max_rounds=static_cast<std::size_t>(std::clamp(2*leaves,100.0,100000000.0));
@@ -1247,6 +1248,15 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
                 options.conversion_distance.value_or(.01));
         } else conversion=infeasible_profile;
     }
+    Json ancestral;
+    if(options.ancestral_conversion) {
+        if(feasible) {
+            if(progress) progress->analysis_state("ancestral_conversion_profile",result);
+            ancestral=detail::ancestral_conversion_profile(result.tree,report.species_tree,report.alignment,
+                substitution,report.mapping,result.score.sequence,options.conversion_mean_length.value_or(100.),
+                options.conversion_distance.value_or(.01));
+        } else ancestral=infeasible_profile;
+    }
     Json loss_support,event_support;
     if (report.reconciliation=="DTLX") {
         const Json disabled=Json::Object{{"status",std::string("disabled")}};
@@ -1364,6 +1374,7 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
     if(options.x_root_mixture) out<<",\"x1_root_mixture\":"<<root_mixture.dump();
     if(options.x_scope_profile) out<<",\"x1_scope_profile\":"<<scope_profile.dump();
     if(options.x_scope_nni) out<<",\"x1_scope_nni\":"<<scope_nni.dump();
+    if(options.ancestral_conversion) out<<",\"ancestral_conversion_profile\":"<<ancestral.dump();
     if(options.conversion_profile) out<<",\"conversion_profile\":"<<conversion.dump();
     if(events_enabled) out<<",\"event_inference\":"<<event_decision;
     out<<",\"terminal_nni\":{\"requested\":"<<json_string(options.terminal_nni)<<",\"status\":"<<json_string(terminal_status)

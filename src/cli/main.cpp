@@ -34,7 +34,7 @@ Usage:
 
   aioi evaluate [input options above] [--parameter-mode ml|fixed] [--mad-rooting]
                 --dtl-parameters rates.json --x-rate fixed:0.1 [--x-scope-profile on|nni|off]
-                [--conversion-profile on|off] [--conversion-mean-length N] [--conversion-distance D]
+                [--conversion-profile on|ancestral|both|off] [--conversion-mean-length N] [--conversion-distance D]
   aioi infer [evaluate options] [--root-search adaptive|all|fixed]
              [--rate-optimizer legacy|analytic] [--traceback-mode off|viterbi_derivation]
              [--max-evaluations N] [--max-rounds N] [--max-cpu-seconds SECONDS] [--max-wall-seconds SECONDS]
@@ -77,7 +77,8 @@ and mixed-species eta on the returned rooted tree at fixed D/T/L rates
 --x-root-mixture on integrates all root edges and an explicit discrete eta prior
 for a separate mean X count on the returned unrooted DLX/DTLX tree.
 --conversion-profile on compares zero vs one same-species terminal DNA copy tract
-in constant undated DTLX. Mean length defaults to 100 columns and residual
+in constant undated DTLX. ancestral tests copying between disjoint internal
+gene clades sharing a species LCA. both reports both profiles. Mean length defaults to 100 columns and residual
 distance to 0.01 substitutions per site. These diagnostics leave the primary fit
 unchanged, run outside the search budget and require no explicit --memory-limit.
 Root eta profiling is enabled for auto-DTLX ML inference. Conditional root
@@ -306,8 +307,10 @@ aioi::ValidationOptions arguments(int argc, char** argv,aioi::AnalysisOptions* a
                 analysis->x_scope_nni=value=="nni";
             }
             else if(name=="--conversion-profile") {
-                if(value!="on" && value!="off") aioi::unsupported("conversion-profile must be on or off");
-                analysis->conversion_profile=value=="on";
+                if(value!="on" && value!="off" && value!="ancestral" && value!="both")
+                    aioi::unsupported("conversion-profile must be on, ancestral, both or off");
+                analysis->conversion_profile=value=="on" || value=="both";
+                analysis->ancestral_conversion=value=="ancestral" || value=="both";
             }
             else if(name=="--conversion-mean-length") {
                 const double n=aioi::parse_number(value,name);

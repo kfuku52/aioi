@@ -1,3 +1,12 @@
+## December 23 — Inherited DNA tracts
+
+RQ-04, RQ-06 and RQ-17. Implemented optional undated ancestral C on
+species-LCA-compatible internal edges. [Model, controls and limits](validation/ancestral-conversion-20261223.md).
+Native Release conversion_correctness and dlx_contract passed. Both
+directions matched independently grafted trees for three DNA models,
+and 800 paired inputs completed. This profile fixes the gene tree and
+uses a midpoint assumption. No time inference is implemented.
+
 ## December 23 — Root averaging for X1
 
 RQ-04, RQ-06, RQ-17. Added an optional marked inside pass and

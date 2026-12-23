@@ -74,6 +74,43 @@ void enumerate(const Tree& tree,const Alignment& a,const Substitution& subst,con
     close(c.at("interval_weight_given_pair").number(),hit.best/hit.sum);
     check(c.at("start").number()==hit.start && c.at("end").number()==hit.end,"Off-by-one tract");
 }
+// Re-prune two explicitly grafted whole trees, including paths on both
+// sides of the LCA and evidence outside it. Compare all possible tracts.
+void ancestral(const Substitution& model) {
+    const auto sp=parse_newick("((((A,B),E),F),G);",true);
+    const Mapping mapping{{"a","A"},{"b","B"},{"c","A"},{"d","B"},{"e","E"},{"f","F"},{"g","G"}};
+    const auto g=parse_newick("((((a:.01,b:.01):.2,e:.05):.3,((c:.01,d:.01):.4,f:.04):.21):.05,g:.08);",false);
+    const auto left=parse_newick("(((((a:.01,b:.01):.1,(c:.01,d:.01):.21):.1,e:.05):.3,f:.25):.05,g:.08);",false);
+    const auto right=parse_newick("((e:.35,(((a:.01,b:.01):.11,(c:.01,d:.01):.2):.2,f:.04):.21):.05,g:.08);",false);
+    const auto a=parse_fasta(">a\nAACCGAAG\n>b\nAACCGAAG\n>c\nTACCGAAC\n>d\nTANCGAAC\n>e\nAATTGTGG\n>f\nTTTTGTGC\n>g\nT--RAGGG\n","dna");
+    const auto score=reference_sequence_log_likelihood(g,compress_patterns(a),model);
+    const auto profile=detail::ancestral_conversion_profile(g,sp,a,model,mapping,score,4,.01);
+    close(profile.at("ordered_pairs").number(),2);
+    double total=0,whole=0,prior=0;
+    for(const auto& tree:{left,right}) {
+        std::vector<double> ratios;
+        for(std::size_t i=0;i<a.sites;++i) {
+            auto site=a;
+            site.columns=site.sites=1;
+            for(auto& [k,v]:site.masks) v={v.at(i)};
+            const auto patterns=compress_patterns(site);
+            ratios.push_back(std::exp(reference_sequence_log_likelihood(tree,patterns,model)-
+                                      reference_sequence_log_likelihood(g,patterns,model)));
+        }
+        for(std::size_t i=0;i<a.sites;++i) {
+            double ratio=1;
+            for(std::size_t j=i;j<a.sites;++j) {
+                ratio*=ratios[j];
+                const auto weight=std::pow(.75,double(j-i));
+                total+=weight*ratio;
+                prior+=weight;
+                if(!i && j+1==a.sites) whole+=ratio;
+            }
+        }
+    }
+    close(profile.at("log_likelihood_ratio").number(),std::log(total/prior));
+    close(profile.at("log_whole_over_no_c").number(),std::log(whole/2));
+}
 }
 
 int main() try {
@@ -88,6 +125,7 @@ int main() try {
             pars.exchangeabilities={1,1,2,3,4,1};
         }
         if(m.asrv=="free-rate") initialize_free_rate(m,pars);
+        ancestral(make_substitution(m,Datatype::dna,pars));
         enumerate(g,a,make_substitution(m,Datatype::dna,pars),mapping);
     }
     const auto jc=make_substitution(parse_model("JC",Datatype::dna),Datatype::dna);
