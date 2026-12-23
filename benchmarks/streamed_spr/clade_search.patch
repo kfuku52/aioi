@@ -1,0 +1,434 @@
+diff --git a/include/aioi/detail/clade_search.hpp b/include/aioi/detail/clade_search.hpp
+new file mode 100644
+index 0000000..71fecc4
+--- /dev/null
++++ b/include/aioi/detail/clade_search.hpp
+@@ -0,0 +1,19 @@
++#pragma once
++
++#include "aioi/search.hpp"
++
++namespace aioi::detail {
++// Disposable probe hook. No CLI option or default dispatch change.
++struct CladeSearchProbe {
++    bool trial=false, quota=false, shadow=false;
++    std::size_t panels=0, groups=0, covered=0, floors=0, dropped=0, boundary=0;
++    std::size_t fail_panel=0;
++    struct Drop {std::size_t ordinal; SprMove move; double floor,upper;};
++    std::vector<Drop> audit;
++    std::array<std::size_t,3> limits{};
++    struct Entry {std::size_t ordinal; SprMove move; JointScore score;};
++    std::array<std::vector<Entry>,4> ranks; // joint, sequence, reconciliation, exploratory
++    std::vector<std::pair<SprMove,double>> improving;
++};
++inline thread_local CladeSearchProbe* clade_probe=nullptr;
++}
+diff --git a/include/aioi/reconciliation.hpp b/include/aioi/reconciliation.hpp
+index 0263bb8..7b6bb37 100644
+--- a/include/aioi/reconciliation.hpp
++++ b/include/aioi/reconciliation.hpp
+@@ -8,7 +8,7 @@
+
+ namespace aioi {
+ namespace detail {class LosslessSprScore;class DtlGraftLikelihood;class SprDtlScores;class SprDtlNeighborhood;}
+-namespace detail {struct RootEtaScreen;}
++namespace detail {class CladeRecBound;struct RootEtaScreen;}
+ class CandidateTreeView;
+ class RootCandidates;
+ struct SearchModel;struct SearchOptions;struct SearchResult;
+@@ -163,6 +163,7 @@ private:
+     friend struct detail::RootEtaScreen;
+     friend class ParameterEstimator;
+     friend SearchResult search_joint(Tree,SearchModel&,SearchOptions);
++    std::unique_ptr<detail::CladeRecBound> clade_bound(const Tree&) const;
+     bool can_screen_lossless_spr(const Tree&,double) const noexcept;
+     std::vector<std::array<NodeId,3>> lossless_spr_ancestors(const Tree&) const;
+     bool zero_lossless_spr(const CandidateTreeView&,double) const;
+diff --git a/include/aioi/search.hpp b/include/aioi/search.hpp
+index 6f427e8..d6729dc 100644
+--- a/include/aioi/search.hpp
++++ b/include/aioi/search.hpp
+@@ -157,7 +157,9 @@ public:
+     CandidateTreeView view() const;
+ private:
+     struct Impl;
+-    std::size_t take_deferred(std::size_t,std::span<const std::array<NodeId,3>>,std::vector<SprMove>*);
++    friend SearchResult search_joint(Tree,SearchModel&,SearchOptions);
++    std::size_t take_deferred(std::size_t,std::span<const std::array<NodeId,3>>,std::vector<SprMove>*,
++                              bool count_candidates=true);
+     std::unique_ptr<Impl> impl_;
+ };
+ // One reusable candidate and an immutable undirected edge layout. next() keeps
+diff --git a/src/reconciliation/undated.cpp b/src/reconciliation/undated.cpp
+index 780e22a..1ced71d 100644
+--- a/src/reconciliation/undated.cpp
++++ b/src/reconciliation/undated.cpp
+@@ -1,3 +1,4 @@
++#include "../../benchmarks/streamed_spr/clade_rec.hpp"
+ #include "aioi/detail/spr_dtl_neighborhood.hpp"
+ #include "aioi/detail/spr_equivalence.hpp"
+ #include "aioi/detail/cpu_budget.hpp"
+@@ -1554,6 +1555,19 @@ bool UndatedDtl::supports_zero_transfer_root_workers() const {
+            p.reference_solve==ReferenceSolve::scalar &&
+            p.optimized_solve==OptimizedSolve::tree_elimination && !MemoryBudget::current();
+ }
++std::unique_ptr<detail::CladeRecBound> UndatedDtl::clade_bound(const Tree& tree) const {
++    // The experimental header rebuilds a unit-exposure, uniform, conditioned
++    // model. Require an identical immutable context and current generation.
++    const auto& p=*impl_;
++    if(!supports_zero_transfer_root_workers() || !p.optimized || !p.ascertainment ||
++       p.parameters.transfer!=0 || !(p.parameters.duplication>0 && p.parameters.loss>0) ||
++       !p.context->complete_detection ||
++       !std::ranges::all_of(p.context->branch_weights,[](double w){return w==1.;}) ||
++       !std::ranges::all_of(p.q,[q=1./static_cast<double>(p.n)](double w){return w==q;})) return {};
++    QualityResult quality;
++    for(auto i:p.context->leaf_nodes) quality.species[p.species.nodes[i].label].detection=p.rho[i];
++    return std::make_unique<detail::CladeRecBound>(tree,p.species,quality,p.mapping,p.parameters);
++}
+ std::unique_ptr<UndatedDtl> UndatedDtl::positive_nni_worker() const {
+     auto worker=with_parameters(impl_->parameters);
+ #if AIOI_ARM_OUTSIDE_SOURCE
+diff --git a/src/search/nni.cpp b/src/search/nni.cpp
+index 3dd417f..d8d8992 100644
+--- a/src/search/nni.cpp
++++ b/src/search/nni.cpp
+@@ -22,6 +22,7 @@
+ #include "aioi/detail/empirical_aa.hpp"
+ #include "spr_dtl_scores.hpp"
+ #include "spr_boundary.hpp"
++#include "spr_clade.hpp"
+ #include <algorithm>
+ #include <array>
+ #include <atomic>
+@@ -1056,7 +1057,11 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
+     // useful topology changes. First optimize the supplied positive-rate model,
+     // then alternate ML parameter and tree updates under the same likelihood.
+     bool parameters_active=!model.fit_parameters;
+-    const bool can_refit=model.fit_parameters||options.optimize_branches;
++    // Probe only. Inspect the real compact heaps at a fixed evaluation
++    // cutoff without fitting branches or claiming a complete neighborhood.
++    auto* const diagnostic=detail::clade_probe;
++    const bool quota=diagnostic && diagnostic->quota;
++    const bool can_refit=model.fit_parameters||options.optimize_branches||quota;
+     const bool batch_fixed=options.allow_fixed_nni_batching && !can_refit && options.nni_batching && seq.uses_free_rate() &&
+         options.stream_nni && !options.nni_prefit && !options.mad_rooting && !model.local_msc &&
+         (options.topology_moves=="spr" || options.topology_moves=="nni");
+@@ -1597,10 +1602,11 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
+         bool recheck_small_spr_ranks=false;
+         bool invalid_streamed_score=false;
+         const auto component_refinements=std::min<std::size_t>(4,options.candidate_refinements);
++        const bool adaptive_ranks=adaptive || quota;
+         const std::array<std::size_t,3> shortlist_limits{
+-            std::max<std::size_t>(options.candidate_refinements,adaptive?8:32),
+-            std::max<std::size_t>(component_refinements,adaptive?3:8),
+-            std::max<std::size_t>(component_refinements,adaptive?3:8)};
++            std::max<std::size_t>(options.candidate_refinements,adaptive_ranks?8:32),
++            std::max<std::size_t>(component_refinements,adaptive_ranks?3:8),
++            std::max<std::size_t>(component_refinements,adaptive_ranks?3:8)};
+         constexpr double tie_tolerance=1.e-6;
+         auto rank_streamed=[&](const RankedPlacement& entry) {
+             if(!detail::valid_candidate_score(entry.score)) {
+@@ -1735,7 +1741,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
+             const auto size=(can_refit||track_work||fixed_broad_batch)?candidates.unrestricted_size():std::nullopt;
+             if(rescore && (!size || size!=streamed_spr_total))
+                 throw Error(ExitCode::numerical,"SPR neighborhood changed during rescoring");
+-            const bool keep_ranked=can_refit&&(rescore||!size||*size<=options.max_evaluations-result.evaluations);
++            const bool keep_ranked=can_refit&&(quota||rescore||!size||*size<=options.max_evaluations-result.evaluations);
+             if(keep_ranked&&!MemoryBudget::current()) ranked_spr_radius=radius;
+             std::unique_ptr<detail::SprDtlScores> parallel;
+             std::unique_ptr<detail::SprBoundary> boundary;
+@@ -1912,15 +1918,15 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
+             // Full SPR scans can visit hundreds of millions of placements.
+             // Only the rank prefixes, the original exploratory positions and
+             // candidates eligible for greedy batching need to survive the scan.
+-            const bool compact_ranked=rescore || (keep_ranked && size && *size>=4 && options.optimize_branches &&
++            const bool compact_ranked=rescore || (keep_ranked && size && *size>=4 && (options.optimize_branches || quota) &&
+                 !radius && !filter && !learn && !model.local_msc && !options.mad_rooting &&
+                 (!small_spr || can_screen) &&
+-                (taxa>=4096 || can_screen || std::getenv("AIOI_TEST_SPR_RANK_STREAM")) &&
++                (quota || taxa>=4096 || can_screen || std::getenv("AIOI_TEST_SPR_RANK_STREAM")) &&
+                 std::ranges::none_of(ranked,[](const auto& entry){return std::holds_alternative<SprMove>(entry.source);}));
+             std::array<std::size_t,4> exploratory_ordinals{};
+             std::size_t next_exploratory=exploratory_ordinals.size();
+             if(compact_ranked && !rescore) {
+-                streamed_spr_total=*size;
++                streamed_spr_total=quota?std::min(*size,options.max_evaluations-result.evaluations):*size;
+                 streamed_spr_prefix=ranked.size();
+                 if(options.candidate_refinements) {
+                     const auto total=streamed_spr_prefix+*streamed_spr_total;
+@@ -1936,7 +1942,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
+                 track_work?std::optional{size.value_or(candidates.prune_scan_size())}:std::nullopt,progress_order);
+             auto& work=rescore?*rescore:*scan_work;
+             std::size_t ordinal=0;
+-            const bool greedy_batch=!rescore && compact_ranked && adaptive && options.spr_batching && fit_free_rate;
++            const bool greedy_batch=!rescore && compact_ranked && (quota || (adaptive && options.spr_batching && fit_free_rate));
+             std::optional<SprCandidates> ahead;
+             // An unrestricted large neighborhood has the same fixed-rate
+             // reconciliation before sequence scoring. When a pass cannot
+@@ -1956,6 +1962,25 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
+                 exact_support.emplace(*large_dtl,model.eta);
+             }
+             if((compact_ranked && can_screen) || screen_large || check_sequence) ahead.emplace(candidates);
++            // Boundary admission covers the immutable binary R4 workspace,
++            // worker and cache plans, eta, backend type and remaining budget.
++            std::optional<detail::SprClade> clade;
++            if(diagnostic && diagnostic->trial && boundary && !ahead && !large && !grafts &&
++               !model.profile_root_eta && (!keep_ranked || compact_ranked) &&
++               detail::SprClade::supported(current,substitution)) {
++                try {
++                    if(auto bound=large_dtl->clade_bound(current)) {
++                        clade.emplace(current,std::move(bound));
++                        ahead.emplace(candidates);
++                        // Replay does not nominate new exploratory moves,
++                        // but leave the original positions unscreened.
++                        if(rescore && options.candidate_refinements)
++                            for(std::size_t i=0;i<4;++i)
++                                exploratory_ordinals[i]=i*(streamed_spr_prefix+*size)/4;
++                    }
++                } catch(const std::bad_alloc&) {clade.reset();}
++                if(stop_cpu()) return false;
++            }
+             std::vector<SprMove> panel;
+             std::vector<std::optional<ReconciliationScore>> fixed_scores;
+             std::vector<std::optional<double>> screened;
+@@ -1971,6 +1996,51 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
+                     if (spr_prefixes[k].size()<shortlist_limits[k]) ready=false;
+                 const auto prior=eta_regularization(model.eta,model.eta_penalty,model.eta_precision,model.eta_center);
+                 const auto remaining=std::min(*size-ordinal,options.max_evaluations-result.evaluations);
++                if(clade) {
++                    // Seed all real rank heaps with an exact panel. Once
++                    // full, their weakest entries can only improve.
++                    const bool seed=compact_ranked && !ready;
++                    const auto limit=std::min<std::size_t>(remaining,seed?1024:320000);
++                    panel.reserve(limit);
++                    while(panel.size()<limit) {
++                        if(stop_cpu()) return false;
++                        const auto take=std::min<std::size_t>(1024,limit-panel.size());
++                        // Count proposals only at the canonical cursor.
++                        if(ahead->take_deferred(take,{},&panel,false)!=take)
++                            throw Error(ExitCode::numerical,"Incomplete clade SPR panel");
++                    }
++                    if(diagnostic->fail_panel==diagnostic->panels+1) throw std::bad_alloc{};
++                    if(seed) floors.assign(limit,-INFINITY);
++                    else {
++                        std::array<double,3> thresholds{};
++                        if(compact_ranked) for(unsigned k=0;k<3;++k)
++                            thresholds[k]=detail::candidate_component(spr_prefixes[k].front().score,k);
++                        if(!clade->floors(panel,floors,original_score,prior,
++                                          compact_ranked?&thresholds:nullptr,*diagnostic)) {
++                            stop_cpu();return false;
++                        }
++                    }
++                    if(compact_ranked) {
++                        const auto start=streamed_spr_prefix+ordinal;
++                        for(auto id:exploratory_ordinals)
++                            if(id>=start && id-start<limit) floors[id-start]=-INFINITY;
++                        for(auto it=fitted;it!=fitted_spr.end() && it->first<ordinal+limit;++it)
++                            floors.at(it->first-ordinal)=-INFINITY;
++                    }
++                    auto values=batch->filter(panel,floors);
++                    if(!values) {stop_cpu();return false;}
++                    if(values->size()!=limit) throw Error(ExitCode::numerical,"Short clade SPR readout");
++                    screened=std::move(*values);
++                    result.spr_scoring_workers_used=std::max(result.spr_scoring_workers_used,batch->workers_used());
++                    ++diagnostic->panels;
++                    for(std::size_t i=0;i<limit;++i) {
++                        if(std::isfinite(floors[i])) ++diagnostic->floors;
++                        else if(!screened[i]) throw Error(ExitCode::numerical,"Dropped protected SPR");
++                        if(!screened[i] && diagnostic->shadow)
++                            diagnostic->audit.push_back({ordinal+i,panel[i],floors[i],clade->audit_upper[i]});
++                    }
++                    return true;
++                }
+                 const bool finite_ranks=check_sequence && ready &&
+                     std::isfinite(spr_prefixes[0].front().score.objective) &&
+                     std::isfinite(spr_prefixes[1].front().score.sequence) &&
+@@ -2055,9 +2125,19 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
+             bool spr_scale_source_prepared=false;
+ #endif
+             NodeId previous_cut=current.root;
++            const auto inspect_quota=[&] {
++                if(!quota || !compact_ranked || ordinal!=*streamed_spr_total) return;
++                diagnostic->limits=shortlist_limits;
++                for(unsigned k=0;k<4;++k) {
++                    const auto& entries=k==3?spr_required:spr_prefixes[k];
++                    for(const auto& e:entries) diagnostic->ranks[k].push_back({e.ordinal,e.move,e.score});
++                }
++                for(const auto& e:improving_spr) diagnostic->improving.emplace_back(e.move,e.score);
++            };
+             // Known zeros still advance both cursors and consume one
+             // evaluation, without materializing a tree at either cursor.
+             while((lossless || ahead) ? candidates.next_deferred() : candidates.next()) {
++                if(quota && result.evaluations==options.max_evaluations) inspect_quota();
+                 if(track_work&&!size) work.observe(candidates.completed_prune_entries());
+                 const auto move=candidates.move();
+                 // A near-empty final cut costs a full per-target reverse pass.
+@@ -2089,9 +2169,30 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
+                     if(lossless && !sparse_left && result.evaluations<options.max_evaluations)
+                         throw Error(ExitCode::numerical,"Unrestricted SPR feasibility cursor ended early");
+                 }
+-                const bool from_panel=ahead && result.evaluations<options.max_evaluations;
++                bool from_panel=ahead && result.evaluations<options.max_evaluations;
++                if(from_panel && readout==panel.size()) {
++                    const auto fallback=[&] {
++                        // Only lookahead advanced. Rebuild the batch in
++                        // case an allocation failed inside the filter.
++                        clade.reset();
++                        ahead.reset();
++                        batch.reset();
++                        std::vector<SprMove>().swap(panel);
++                        detail::SprSequenceLikelihood::Filtered().swap(screened);
++                        make_batch();
++                        from_panel=false;
++                    };
++                    try {
++                        if(!fetch()) return false;
++                    } catch(const std::bad_alloc&) {
++                        if(!clade) throw;
++                        fallback();
++                    } catch(const std::system_error& e) {
++                        if(!clade || e.code()!=std::errc::resource_unavailable_try_again) throw;
++                        fallback();
++                    }
++                }
+                 if(from_panel) {
+-                    if(readout==panel.size() && !fetch()) return false;
+                     if(readout>=panel.size() || panel[readout].pruned!=move.pruned || panel[readout].target!=move.target)
+                         throw Error(ExitCode::numerical,"SPR block cursor mismatch");
+                 }
+@@ -2128,6 +2229,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
+                         if(!rescore) result.topology_candidates+=count-1;
+                         ordinal+=count;
+                         readout+=count-1;
++                        if(clade) diagnostic->dropped+=count;
+                         timing_count(TimingCounter::spr_dominated_bounds,count);
+                         if(track_work) work.observe((rescore?streamed_spr_prefix:0)+result.evaluations-scan_start);
+                         progress_poll();
+@@ -2139,7 +2241,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
+                         while(next_score<finite_scores.size() && finite_scores[next_score].first<i) ++next_score;
+                         if(next_score<finite_scores.size() && finite_scores[next_score].first==i)
+                             recon=&finite_scores[next_score++].second;
+-                    } else if(fixed_scores[i] && std::isfinite(fixed_scores[i]->log_likelihood)) {
++                    } else if(!clade && fixed_scores[i] && std::isfinite(fixed_scores[i]->log_likelihood)) {
+                         recon=&*fixed_scores[i];
+                     }
+                     if(!evaluate_placement(view,score,&*screened[i],recon,&move)) return false;
+@@ -2184,6 +2286,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
+                         if(boundary->prepare(candidates,left)) shared=boundary.get();
+                         else if(stop_cpu()) return false;
+                     }
++                    if(shared && diagnostic) ++diagnostic->boundary;
+                     if(!evaluate_spr(candidates.view(),move,score,batch,grafts.get(),parallel.get(),
+                                      large?&*large:nullptr,shared)) return false;
+                 }
+@@ -2211,6 +2314,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
+                 }
+             }
+             if(compact_ranked) {
++                inspect_quota();
+                 if(ordinal!=*streamed_spr_total || fitted!=fitted_spr.end())
+                     throw Error(ExitCode::numerical,"Streamed SPR size changed during ranking");
+                 restore_ranked(fitted_spr);
+diff --git a/src/search/spr_candidates.cpp b/src/search/spr_candidates.cpp
+index e665340..116da80 100644
+--- a/src/search/spr_candidates.cpp
++++ b/src/search/spr_candidates.cpp
+@@ -445,7 +445,7 @@ std::size_t SprCandidates::append_deferred(std::size_t count,std::span<const std
+     return take_deferred(count,support,&moves);
+ }
+ std::size_t SprCandidates::take_deferred(std::size_t count,std::span<const std::array<NodeId,3>> support,
+-                                         std::vector<SprMove>* moves) {
++                                         std::vector<SprMove>* moves,bool count_candidates) {
+     if(!count || !impl_ || impl_->radius_ || !impl_->unique_binary_) return 0;
+     TimingScope timing(TimingPhase::spr_generation);
+     auto& c=*impl_;
+@@ -490,7 +490,7 @@ std::size_t SprCandidates::take_deferred(std::size_t count,std::span<const std::
+     if(done) {
+         c.traversal_.invalidate();
+         c.deferred_=true;
+-        timing_count(TimingCounter::spr_candidates,done);
++        if(count_candidates) timing_count(TimingCounter::spr_candidates,done);
+     }
+     return done;
+ }
+diff --git a/src/search/spr_clade.hpp b/src/search/spr_clade.hpp
+new file mode 100644
+index 0000000..ee9cd4d
+--- /dev/null
++++ b/src/search/spr_clade.hpp
+@@ -0,0 +1,75 @@
++#pragma once
++
++#include "../../benchmarks/streamed_spr/clade_rec.hpp"
++#include "aioi/detail/clade_search.hpp"
++#include "aioi/detail/cpu_budget.hpp"
++#include "aioi/detail/spr_likelihood.hpp"
++
++namespace aioi::detail {
++
++// Only the owner touches the bound. Neither its scratch nor its envelopes
++// survive a scan, including when a fit causes a replay on the same tree.
++class SprClade {
++    std::unique_ptr<CladeRecBound> bound_;
++    std::vector<std::size_t> rank_,size_;
++public:
++    std::vector<double> audit_upper;
++    static bool supported(const Tree& tree,const Substitution& model) {
++        const auto positive=[](double x){return std::isfinite(x) && x>0.;};
++        return !tree.unrooted && model.free_rate && model.rates.size()==4 && model.weights.size()==4 &&
++            std::ranges::all_of(model.rates,positive) && std::ranges::all_of(model.weights,positive) &&
++            std::ranges::all_of(model.frequencies,positive) && std::fegetround()==FE_TONEAREST &&
++            std::ranges::all_of(tree.nodes,[&](const auto& n){return !n.parent || positive(n.length.value_or(.1));});
++    }
++
++    SprClade(const Tree& tree,std::unique_ptr<CladeRecBound> bound)
++        : bound_(std::move(bound)),rank_(tree.nodes.size()),size_(tree.nodes.size(),1) {
++        std::size_t next=0;
++        for(auto id:postorder(tree)) {
++            rank_[id]=next++;
++            for(auto c:tree.nodes[id].children) size_[id]+=size_[c];
++        }
++    }
++
++    // Use contiguous runs of eligible edges only. Walking backwards selects
++    // disjoint complete subtrees, even at panel boundaries and NNI holes.
++    bool floors(std::span<const SprMove> moves,std::vector<double>& out,
++                double incumbent,double prior,const std::array<double,3>* ranks,
++                CladeSearchProbe& probe) {
++        out.assign(moves.size(),-INFINITY);
++        if(probe.shadow) audit_upper.assign(moves.size(),INFINITY);
++        if(!std::isfinite(prior)) return true;
++        if(ranks) for(double x:*ranks) if(!std::isfinite(x)) return true;
++        for(std::size_t end=moves.size();end;) {
++            if(CpuBudget::expired()) return false;
++            const auto [cut,v]=moves[end-1];
++            const auto n=size_[v];
++            if(n>64 || n>end) {--end;continue;}
++            const auto begin=end-n;
++            bool complete=true;
++            for(auto i=begin;i<end;++i) {
++                const auto m=moves[i];
++                if(m.pruned!=cut || rank_[m.target]+(end-1-i)!=rank_[v] || !bound_->eligible(cut,m.target)) {
++                    complete=false;
++                    break;
++                }
++            }
++            if(!complete) {--end;continue;}
++            end=begin;
++            // Absolute conditioned R, already including the copy correction.
++            const auto upper=bound_->upper(cut,v);
++            if(!std::isfinite(upper)) continue;
++            ++probe.groups;
++            probe.covered+=n;
++            if(ranks && !(upper<(*ranks)[2]-1.e-6)) continue;
++            const double joint=ranks?std::min(incumbent,(*ranks)[0]):incumbent;
++            const auto residual=joint-prior-upper;
++            if(!std::isfinite(residual)) continue;
++            const double floor=(ranks?std::min((*ranks)[1],residual):residual)-1.e-5;
++            std::fill_n(out.data()+begin,n,floor);
++            if(probe.shadow) std::fill_n(audit_upper.data()+begin,n,upper);
++        }
++        return true;
++    }
++};
++}
