@@ -1,3 +1,31 @@
+## December 23 — Conversion neighborhoods, refitting and ancestral pairs
+
+The [conversion experiments](validation/conversion-extensions-20261223.md)
+use separate opt-in modes. This regression check leaves those modes off.
+The installed Release build (AppleClang, M2 Max, SHA-256
+`ff7735624c6c412325cb7a3826aecce7c9cdf1dd7f45942a2cba5e7ef16c5656`)
+ran all 336 aioi fits on December 23, 2026, 14:22:31–14:26:07 JST.
+Exact execution keys and verified inventories allowed reuse of 224 GeneRax
+fits from October 13, 2026, 17:18:28–17:19:23 JST. Each program used the
+same 112 DNA JC inputs, NJ starts, one worker, SPR radius five and 60 s
+wall ceiling. GeneRax used native stopping. The aioi limits were 500,000
+evaluations and 100 rounds. Work consumed varies between programs.
+
+| Method | Version | Success | Reused | Normalized unrooted RF | Family-mean wall s | Peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112/112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.59-dev | 112/112 | 0 | 0.1336 | 0.3964 | 7.62 |
+| aioi DTL | 0.1.59-dev | 112/112 | 0 | 0.1046 | 0.3440 | 7.84 |
+| aioi DTLX | 0.1.59-dev | 112/112 | 0 | 0.0866 | 0.9029 | 9.68 |
+
+The audit checked all 560 inventories, process peaks and commands,
+1,120 RF values and all five means over 20 equally weighted families.
+Missing, failed, partial and timed out each totaled 0/560. All 560
+scientific records and the 336 aioi fitted diagnostics and ordered
+traces matched 39121723. Concurrent builds, tests and inference limit
+the interpretation of wall times.
+
 ## December 23 — Optional family-level X posterior and beta profiles
 
 Apple M2 Max, AppleClang Release, installed aioi 0.1.59-dev

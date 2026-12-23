@@ -429,3 +429,59 @@ string(JSON used GET "${value}" search evaluations)
 if(NOT n GREATER 0 OR NOT used EQUAL 25)
     message(FATAL_ERROR "Conversion rate sweep did not respect the evaluation ceiling")
 endif()
+
+# An ancient duplication with a loss in B leaves a singleton on the AB branch.
+file(WRITE "${work}/survivor.nwk" "((a:.3,(b:.01,c:.01):.2):.1,d:.1);\n")
+file(WRITE "${work}/survivor.tsv" "gene\tspecies\na\tA\nb\tA\nc\tB\nd\tC\n")
+file(WRITE "${work}/survivor.json" [=[{"duplication":0.1,"transfer":0,"loss":0.2}]=])
+string(REPEAT "ACGT" 20 ab)
+string(REPEAT "GAGT" 20 c)
+string(REPEAT "TTTA" 20 d)
+file(WRITE "${work}/survivor.fa" ">a\n${ab}\n>b\n${ab}\n>c\n${c}\n>d\n${d}\n")
+set(survivor --gene-tree "${work}/survivor.nwk" --mapping "${work}/survivor.tsv"
+    --alignment "${work}/survivor.fa" --species-tree "${work}/species.nwk"
+    --dtl-parameters "${work}/survivor.json" --datatype dna --model JC
+    --reconciliation DTLX --support-draws 0 --root-support off)
+set(fixed_survivor ${survivor} --parameter-mode fixed --x-rate fixed:0)
+run(3 evaluate ${fixed_survivor} --conversion-ancestry expanded --conversion-profile on)
+run(0 evaluate ${fixed_survivor} --conversion-profile ancestral)
+string(JSON status GET "${value}" ancestral_conversion_profile status)
+string(JSON baseline GET "${value}" scores)
+run(0 evaluate ${fixed_survivor} --conversion-profile ancestral --conversion-ancestry expanded)
+string(JSON profile GET "${value}" ancestral_conversion_profile)
+string(JSON scores GET "${value}" scores)
+string(JSON added GET "${profile}" added_pairs)
+string(JSON donor LENGTH "${profile}" candidate donor)
+string(JSON recipient LENGTH "${profile}" candidate recipient)
+string(JSON first GET "${profile}" candidate species_clade 0)
+string(JSON second GET "${profile}" candidate species_clade 1)
+if(NOT status STREQUAL no_ancestral_pair OR NOT added EQUAL 2 OR NOT donor EQUAL 1
+   OR NOT recipient EQUAL 2 OR NOT first STREQUAL A OR NOT second STREQUAL B
+   OR NOT baseline STREQUAL scores)
+    message(FATAL_ERROR "Ancestral conversion failed to recover a surviving copy on AB")
+endif()
+
+# Replaying the incumbent must reproduce the mixture after a partial rate fit.
+set(fit_survivor ${survivor} --parameter-mode ml --x-rate auto --conversion-refit on
+    --topology-moves nni --conversion-search recurrent --conversion-profile recurrent
+    --root-search fixed --branch-optimization off --conversion-local-nni on
+    --conversion-ancestry expanded --conversion-guide on)
+foreach(cap IN ITEMS 64 10000)
+    if(cap EQUAL 64)
+        run(6 infer ${fit_survivor} --max-evaluations ${cap})
+        string(JSON rollbacks GET "${value}" conversion_search rate_rollbacks)
+        if(NOT rollbacks EQUAL 1)
+            message(FATAL_ERROR "Partial expanded rate fit did not roll back")
+        endif()
+    else()
+        run(0 infer ${fit_survivor} --max-evaluations ${cap})
+    endif()
+    string(JSON trials GET "${value}" conversion_search rate_trials)
+    string(JSON initial GET "${value}" conversion_search initial_joint)
+    string(JSON final GET "${value}" conversion_search selection_joint)
+    string(JSON replay GET "${value}" recurrent_conversion_profile log_likelihood_ratio)
+    string(JSON delta GET "${value}" conversion_search log_mixture_ratio)
+    if(NOT trials GREATER 0 OR final LESS initial OR NOT replay STREQUAL delta)
+        message(FATAL_ERROR "Expanded rate fit failed to preserve or replay the incumbent")
+    endif()
+endforeach()

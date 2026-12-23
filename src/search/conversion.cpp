@@ -62,7 +62,7 @@ double mix(double a,double b) {
 double ConversionSearch::mixture(const Tree& tree,const JointScore& s,bool verify) const {
     if(mode=="control") return 0;
     if(mode=="recurrent")
-        return ratio(recurrent_conversion_profile(tree,species,alignment,model,mapping,s.sequence,length,distance));
+        return ratio(recurrent_conversion_profile(tree,species,alignment,model,mapping,s.sequence,length,distance,ancestry));
     double terminal=0,ancestral=0;
     if(mode=="both" || mode=="terminal")
         terminal=verify ? ratio(conversion_profile(tree,alignment,model,mapping,s.sequence,
@@ -70,7 +70,7 @@ double ConversionSearch::mixture(const Tree& tree,const JointScore& s,bool verif
             terminal_log_ratio(tree,alignment,model,mapping,s.sequence,length,distance);
     if(mode=="both" || mode=="ancestral")
         ancestral=ratio(ancestral_conversion_profile(tree,species,alignment,model,mapping,
-            s.sequence,length,distance));
+            s.sequence,length,distance,ancestry));
     const auto delta=mix(0.,mode=="both" ? mix(terminal,ancestral) : terminal+ancestral);
     if(!std::isfinite(delta)) throw Error(ExitCode::numerical,"Nonfinite conversion mixture");
     return delta;
@@ -93,7 +93,7 @@ Json ConversionSearch::run(SearchResult& out,Tree tree,SearchModel& search,const
     const std::string action=spr ? "conversion-spr" : "conversion-nni";
     std::size_t branch_trials=0,guide_trials=0,guide_extra=0,guide_moves=0;
     std::size_t local_trials=0,local_extra=0,local_moves=0;
-    std::size_t rate_trials=0,rate_sweeps=0;
+    std::size_t rate_trials=0,rate_sweeps=0,rate_rollbacks=0;
     bool need_rates=true;
     out.tree=std::move(tree);
     out.score=score_tree(out.tree,search.sequence,search.reconciliation,search.eta);
@@ -133,7 +133,7 @@ Json ConversionSearch::run(SearchResult& out,Tree tree,SearchModel& search,const
             if(stop()) break;
             ++out.evaluations;
             const auto profile=recurrent_conversion_profile(out.tree,species,alignment,model,mapping,
-                out.score.sequence,length,distance);
+                out.score.sequence,length,distance,ancestry);
             if(local_nni && profile.contains("map_tracts"))
                 edges=endpoint_edges(out.tree,profile.at("map_tracts"));
             if(use_guide && profile.contains("map_tracts") && !profile.at("map_tracts").array().empty()) {
@@ -326,20 +326,38 @@ Json ConversionSearch::run(SearchResult& out,Tree tree,SearchModel& search,const
             if(out.score.objective+delta>before) trace("conversion-branches");
         }
         if(out.budget_exhausted) break;
-        // The conversion ratio on fixed clades and lengths has no rate
-        // dependence. Fit only summed reconciliation, never ordinary Q.
+        // With fixed opportunities, the conversion ratio does not depend
+        // on D/T/L or eta. A new traceback can change opportunities, so
+        // a rate proposal in expanded mode needs a full mixture recheck.
         if(search.fit_parameters && (moved || need_rates)) {
             if(stop()) break;
             ProgressPhase fit("conversion_rate_fit");
             const auto start=out.evaluations;
-            const auto prev=out.score.objective;
+            const auto old=out.score;
+            const auto prev=old.objective+delta;
+            const auto eta=search.eta;
+            const auto rates=ancestry ? ancestry->rates : DtlParameters{};
             ++rate_sweeps;
-            const bool complete=search.fit_parameters(out.tree,out.score,out.evaluations,options.max_evaluations);
+            bool complete=search.fit_parameters(out.tree,out.score,out.evaluations,options.max_evaluations);
+            if(ancestry && out.score.objective!=old.objective) {
+                bool accept=false;
+                if(stop()) complete=false;
+                else {
+                    ++out.evaluations;
+                    const auto candidate=mixture(out.tree,out.score,false);
+                    if(out.score.objective+candidate>prev+1e-8) {delta=candidate;accept=true;}
+                }
+                if(!accept) {
+                    restore_rates(rates,eta);
+                    out.score=old;
+                    ++rate_rollbacks;
+                }
+            }
             rate_trials+=out.evaluations-start;
-            if(out.score.objective+1e-8<prev)
+            if(out.score.objective+delta+1e-8<prev)
                 throw Error(ExitCode::numerical,"Conversion rate step decreased likelihood");
-            if(out.score.objective>prev) trace("conversion-rates");
-            need_rates=out.score.objective>prev+1e-5;
+            if(out.score.objective+delta>prev) trace("conversion-rates");
+            need_rates=out.score.objective+delta>prev+1e-5;
             if(!complete) {
                 if(!stop()) throw Error(ExitCode::numerical,"Interrupted rate fit without budget stop");
                 break;
@@ -356,6 +374,7 @@ Json ConversionSearch::run(SearchResult& out,Tree tree,SearchModel& search,const
     return Json::Object{{"status",std::string("ok")},{"mode",mode},{"mean_length",length},{"distance",distance},
         {"initial_joint",initial},{"selection_joint",out.score.objective+delta},{"log_mixture_ratio",delta},
         {"branch_trials",double(branch_trials)},{"guide_trials",double(guide_trials)},
+        {"ancestry",std::string(ancestry?"expanded":"lca")},{"rate_rollbacks",double(rate_rollbacks)},
         {"rate_trials",double(rate_trials)},{"rate_sweeps",double(rate_sweeps)},
         {"local_nni_trials",double(local_trials)},{"local_nni_extra",double(local_extra)},
         {"local_nni_moves",double(local_moves)},

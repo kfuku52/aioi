@@ -391,6 +391,12 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
     if(options.event_decision.mode=="marginal"&&!reconciliation_has_x1(report.reconciliation)) unsupported("Marginal event refit requires DLX/DTLX");
     if(events_enabled&&options.traceback_mode=="off") unsupported("Event inference requires explicit viterbi_derivation traceback");
     auto supplied=[&](const std::string& name) {return std::find(options.arguments.begin(),options.arguments.end(),name)!=options.arguments.end();};
+    const bool search_ancestral=options.conversion_search=="ancestral" || options.conversion_search=="both" ||
+        options.conversion_search=="recurrent";
+    if(options.conversion_expanded && !options.ancestral_conversion && !options.recurrent_conversion && !search_ancestral)
+        unsupported("--conversion-ancestry expanded requires an ancestral or recurrent profile or search");
+    if(options.conversion_expanded)
+        report.warnings.emplace_back("Additional ancestral conversion pairs use one representative undated history. Coexistence times are unknown.");
     if(options.conversion_local_nni && options.conversion_search!="recurrent")
         unsupported("--conversion-local-nni on requires --conversion-search recurrent");
     if(options.conversion_guide && options.conversion_search!="recurrent")
@@ -961,8 +967,18 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
         };
     if(detail::CpuBudget::expired()) return no_scored_state();
     Json conversion_selection;
+    const detail::ConversionAncestry ancestry{report.quality,parameters,search_model.eta,
+        options.input.origin,options.input.ascertainment=="at-least-one"};
+    const auto* expanded=options.conversion_expanded ? &ancestry : nullptr;
     const detail::ConversionSearch conversion_search{report.species_tree,report.alignment,substitution,report.mapping,
-        options.conversion_search,options.conversion_mean_length.value_or(100.),options.conversion_distance.value_or(.01),options.conversion_guide,options.conversion_local_nni};
+        options.conversion_search,options.conversion_mean_length.value_or(100.),options.conversion_distance.value_or(.01),options.conversion_guide,
+        options.conversion_local_nni,search_ancestral ? expanded : nullptr,
+        [&](DtlParameters old,double old_eta) {
+            parameters=old;
+            search_model.eta=old_eta;
+            dtl=make_reconciliation(report,report.mapping,parameters,options.input.origin,ancestry.conditioned);
+            search_model.reconciliation=dtl.get();
+        }};
     if(select_conversion) {
         if(progress) progress->analysis_state("conversion_search",result);
         conversion_selection=conversion_search.run(result,std::move(tree),search_model,effective_search);
@@ -1313,7 +1329,7 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
             if(progress) progress->analysis_state("ancestral_conversion_profile",result);
             ancestral=detail::ancestral_conversion_profile(result.tree,report.species_tree,report.alignment,
                 substitution,report.mapping,result.score.sequence,options.conversion_mean_length.value_or(100.),
-                options.conversion_distance.value_or(.01));
+                options.conversion_distance.value_or(.01),expanded);
         } else ancestral=infeasible_profile;
     }
     Json recurrent;
@@ -1322,7 +1338,7 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
             if(progress) progress->analysis_state("recurrent_conversion_profile",result);
             recurrent=detail::recurrent_conversion_profile(result.tree,report.species_tree,report.alignment,
                 substitution,report.mapping,result.score.sequence,options.conversion_mean_length.value_or(100.),
-                options.conversion_distance.value_or(.01));
+                options.conversion_distance.value_or(.01),expanded);
         } else recurrent=infeasible_profile;
     }
     Json loss_support,event_support;

@@ -1,3 +1,23 @@
+## December 23 — Ancestral conversion after copy loss
+
+RQ-04, RQ-06, RQ-11, RQ-17. Optional expanded eligibility includes
+shared ancestral states from one representative DTLX history. The
+midpoint calculation supports single survivors. A changed opportunity
+set is rescored after fitting rates, with rollback on failure to
+improve or exhaustion of the evaluation allowance. Coexistence times
+and uncertainty over pair eligibility remain unresolved.
+
+[Validation](validation/conversion-extensions-20261223.md) covers
+2,400 local search controls, 192 rate fits and 600 survivor profiles.
+On the 502-tip family, guided SPR4 gained 20.059 recurrent joint log
+units in two moves. The ordinary joint decreased 14.790 and the true
+tree is unknown. Three single-round SPR runs hit the intended limit.
+The K=8 continuation and endpoint checks stopped normally. The new
+features remain opt-in. AppleClang Release passed native CTest 85/85
+and reference-enabled CTest 105/105. Both builds also passed the
+expanded CLI contract. [Five-method regression](five_method_comparison.md)
+verified 560/560 runs with identical scientific records.
+
 ## December 23 — Conversion search with conditional rate refitting
 
 RQ-06, RQ-11, RQ-17. Opt-in ML estimation of D/T/L and eta alternates

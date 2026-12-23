@@ -144,6 +144,10 @@ Use [recurrent conversion](docs/validation/recurrent-conversion-20261223.md)
 to allow multiple disjoint ancestral and terminal tracts in one alignment.
 [Search controls](docs/validation/recurrent-search-20261223.md) compare
 branch fitting, NNI, SPR and a second shortlist based on masked recipients.
+[Additional controls](docs/validation/conversion-extensions-20261223.md)
+test local NNIs around donor and recipient branches, D/T/L and eta
+refitting, and ancestral copying after loss of a duplicate.
+All three options are off by default.
 
 When estimating eta, DTLX profiles current-tree root candidates and retains an eta=0
 incumbent obtained with a sequence start inside the shared cap.

@@ -75,6 +75,48 @@ void enumerate(const Tree& tree,const Alignment& a,const Substitution& subst,con
     close(c.at("interval_weight_given_pair").number(),hit.best/hit.sum);
     check(c.at("start").number()==hit.start && c.at("end").number()==hit.end,"Off-by-one tract");
 }
+// Duplicated at AB, one copy lost from B. Its singleton survivor
+// still has an ancestral opportunity with the retained AB copy.
+void survivor(const Substitution& model) {
+    const auto sp=parse_newick("((A,B),C);",true);
+    const Mapping mapping{{"a","A"},{"b","A"},{"c","B"},{"d","C"}};
+    const auto g=parse_newick("((a:.30,(b:.01,c:.01):.20):.10,d:.10);",false);
+    const auto a=parse_fasta(">a\nGACT--AR\n>b\nGAATCTAC\n>c\nGACGCTNC\n>d\nTATCAAAT\n","dna");
+    QualityResult q;
+    for(const auto* name:{"A","B","C"}) q.species[name].detection=1;
+    const DtlParameters rates{.1,0,.2};
+    const double eta=0;
+    const std::string origin="uniform";
+    const detail::ConversionAncestry extra{q,rates,eta,origin,true};
+    const auto bg=reference_sequence_log_likelihood(g,compress_patterns(a),model);
+    const auto z=detail::ancestral_conversion_profile(g,sp,a,model,mapping,bg,4,.01,&extra);
+    close(z.at("added_pairs").number(),2);
+    close(z.at("ordered_pairs").number(),2);
+    double total=0,prior=0;
+    for(const auto* nw:{"((a:.15,(b:.01,c:.01):.11):.25,d:.10);",
+                       "((a:.16,(b:.01,c:.01):.10):.20,d:.10);"}) {
+        const auto graft=parse_newick(nw,false);
+        for(std::size_t i=0;i<a.sites;++i) for(std::size_t j=i;j<a.sites;++j) {
+            double value=0;
+            for(std::size_t k=0;k<a.sites;++k) {
+                auto site=a;
+                for(auto& [name,bases]:site.masks) bases={bases[k]};
+                site.columns=site.sites=1;
+                value+=reference_sequence_log_likelihood(k>=i && k<=j ? graft : g,compress_patterns(site),model);
+            }
+            const auto weight=std::pow(.75,double(j-i));
+            total+=weight*std::exp(value-bg);
+            prior+=weight;
+        }
+    }
+    close(z.at("log_likelihood_ratio").number(),std::log(total/prior));
+    const auto m=detail::recurrent_conversion_profile(g,sp,a,model,mapping,bg,4,.01,&extra);
+    close(m.at("ancestral_pairs").number(),2);
+    close(m.at("terminal_pairs").number(),2);
+    const auto young=parse_newick("(((a:.1,b:.1):.2,c:.3):.1,d:.1);",false);
+    const auto none=detail::ancestral_conversion_profile(young,sp,a,model,mapping,0,4,.01,&extra);
+    check(none.at("status").string()=="no_ancestral_pair","Recent duplication leaked into ancestor");
+}
 // Re-prune two explicitly grafted whole trees, including paths on both
 // sides of the LCA and evidence outside it. Compare all possible tracts.
 void ancestral(const Substitution& model) {
@@ -162,6 +204,7 @@ int main() try {
         }
         if(m.asrv=="free-rate") initialize_free_rate(m,pars);
         ancestral(make_substitution(m,Datatype::dna,pars));
+        survivor(make_substitution(m,Datatype::dna,pars));
         enumerate(g,a,make_substitution(m,Datatype::dna,pars),mapping);
     }
     const auto jc=make_substitution(parse_model("JC",Datatype::dna),Datatype::dna);

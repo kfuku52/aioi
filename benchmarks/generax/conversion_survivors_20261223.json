@@ -1,0 +1,22 @@
+{
+  "seed": 2026122314, "replicates": 50, "columns": 384,
+  "tract": [81,240], "species": "((A,B),C);",
+  "rates": {"duplication": 0.1, "transfer": 0, "loss": 0.2},
+  "cases": {
+    "single": {
+      "mapping": "AABC", "ordered_pairs": 2, "direction": ["a","bc"],
+      "background": "((a:.30,(b:.01,c:.01):.20):.10,d:.10);",
+      "graft": "((a:.15,(b:.01,c:.01):.11):.25,d:.10);"
+    },
+    "complementary": {
+      "mapping": "ABAC", "ordered_pairs": 4, "direction": ["ab","c"],
+      "background": "((a:.03,b:.03):.24,(c:.24,d:.03):.24);",
+      "graft": "(((a:.03,b:.03):.12,c:.13):.12,d:.27);"
+    },
+    "recent": {
+      "mapping": "AABC", "ordered_pairs": 0, "direction": ["a","b"],
+      "background": "(((a:.30,b:.20):.10,c:.02):.10,d:.10);",
+      "graft": "(((a:.15,b:.11):.25,c:.02):.10,d:.10);"
+    }
+  }
+}

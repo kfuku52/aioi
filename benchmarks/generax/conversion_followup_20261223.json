@@ -1,0 +1,19 @@
+{
+  "source": "conversion_extensions_20261223.json",
+  "endpoints": {
+    "start": "OG0000042 guided SPR4 K8 winner after one round",
+    "continuation": ["fixed LCA without local NNIs to normal stop (6 workers, 100 rounds, 1800 s)"],
+    "checks_from_continuation": [
+      "fixed LCA with local NNIs (8 workers, 3 rounds, 900 s)",
+      "refit LCA without local NNIs (8 workers, 100 rounds, 1200 s)",
+      "fixed expanded without local NNIs (8 workers, 100 rounds, 1200 s)"
+    ]
+  },
+  "branch_controls": {
+    "source": "docs/validation/recurrent-search-20261223.md#branch-fitting-on-small-induced-trees",
+    "families": ["OG0000035","OG0000042","OG0000065"],
+    "tips": 8, "threads": 1, "guide": "on", "local": "on",
+    "radius": 4, "k": 4, "eta_start": 0.05, "max_rounds": 1000, "max_evaluations": 200000,
+    "settings": ["lca-fixed", "lca-refit", "expanded-fixed", "expanded-refit"]
+  }
+}

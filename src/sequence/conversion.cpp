@@ -1,5 +1,8 @@
 #include "aioi/detail/conversion.hpp"
 #include "aioi/error.hpp"
+#include "aioi/history.hpp"
+#include "aioi/reconciliation.hpp"
+#include <set>
 #include <algorithm>
 #include <array>
 #include <bit>
@@ -93,7 +96,9 @@ struct Ancestral {
     std::vector<Matrix> half,copy;
     std::vector<Message> donor,recipient;
     std::vector<NodeId> active;
-    explicit Ancestral(const Tree& tree,const Tree& species,const std::map<std::string,std::string>& mapping)
+    std::size_t added=0;
+    explicit Ancestral(const Tree& tree,const Tree& species,const std::map<std::string,std::string>& mapping,
+                       const ConversionAncestry* ancestry)
         :gene(tree),half(tree.nodes.size()),copy(half.size()),donor(half.size()),recipient(half.size()) {
         Paths sp(species);
         std::map<std::string,NodeId> names;
@@ -120,6 +125,55 @@ struct Ancestral {
             }
             if(used) active.push_back(d);
         }
+        if(!ancestry) return;
+        const auto h=traceback_history(species,ancestry->quality,mapping,ancestry->rates,
+                                      ancestry->origin,ancestry->conditioned,tree,ancestry->eta);
+        // Project H edges onto G only when the descendant labels agree
+        // exactly. X can remove clades. LCA alone would silently enlarge them.
+        std::map<std::string,NodeId> leaves;
+        std::vector<std::size_t> observed(tree.nodes.size()),latent(h.latent_tree.nodes.size());
+        for(auto i:postorder(tree)) {
+            const auto& n=tree.nodes[i];
+            if(n.leaf()) {leaves.emplace(n.label,i);observed[i]=1;}
+            else for(auto j:n.children) observed[i]+=observed[j];
+        }
+        std::vector<NodeId> projected(latent.size());
+        for(auto i:postorder(h.latent_tree)) {
+            const auto& n=h.latent_tree.nodes[i];
+            if(n.leaf()) {projected[i]=leaves.at(n.label);latent[i]=1;}
+            else {
+                const auto a=n.children[0],b=n.children[1];
+                projected[i]=gene.lca(projected[a],projected[b]);
+                latent[i]=latent[a]+latent[b];
+            }
+        }
+        // Include states on one-survivor paths, including those above
+        // terminal gene edges. A shared state is an undated opportunity.
+        std::map<NodeId,std::set<NodeId>> occupancy;
+        for(const auto& ev:h.events) {
+            const auto i=projected[ev.gene];
+            if(i!=tree.root && latent[ev.gene]==observed[i] && !species.nodes[ev.species].leaf())
+                occupancy[ev.species].insert(i);
+        }
+        // One midpoint emission per directed pair even across several
+        // shared states. Keep existing LCA annotations, otherwise report
+        // one deepest shared state, with postorder breaking ties.
+        std::vector<NodeId> order=postorder(species);
+        std::stable_sort(order.begin(),order.end(),[&](auto i,auto j){return sp.depth[i]>sp.depth[j];});
+        std::set<std::pair<NodeId,NodeId>> seen;
+        std::vector<bool> enabled(tree.nodes.size());
+        for(const auto& p:pairs) {seen.emplace(p.d,p.r);enabled[p.d]=true;}
+        for(auto s:order) {
+            const auto found=occupancy.find(s);
+            if(found==occupancy.end()) continue;
+            for(auto d:found->second) for(auto r:found->second) if(d!=r) {
+                const auto a=gene.lca(d,r);
+                if(a==d || a==r || !seen.emplace(d,r).second) continue;
+                pairs.push_back({d,r,a,s,{}});
+                ++added;
+                if(!enabled[d]) {active.push_back(d);enabled[d]=true;}
+            }
+        }
     }
     void prepare(const Substitution& subst,double rate,double distance) {
         for(auto id:active) {
@@ -129,12 +183,12 @@ struct Ancestral {
             std::copy_n(b.begin(),16,copy[id].begin());
         }
     }
-    void accumulate(std::size_t site,double weight,const std::vector<Message>& up,
+    void accumulate(std::size_t site,double weight,const std::vector<Message>& tips,const std::vector<Message>& up,
                     const std::vector<Message>& down,const std::vector<Matrix>& matrices) {
         const auto& nodes=gene.tree.nodes;
         for(auto id:active) {
             const auto& c=nodes[id].children;
-            const auto v=product(up[c[0]],up[c[1]]);
+            const auto v=c.empty() ? tips[id] : product(up[c[0]],up[c[1]]);
             donor[id]=step(v,half[id],false);
             recipient[id]=step(v,copy[id],false);
         }
@@ -170,7 +224,7 @@ std::vector<double> conditionals(const Tree& tree,const Substitution& model,std:
     for(std::size_t i=0;i<tips.size();++i) index.emplace(*tips[i].name,i);
     std::vector<std::size_t> leaf(n);
     std::vector<Matrix> matrices(n);
-    std::vector<Message> up(n),down(n);
+    std::vector<Message> up(n),down(n),observations(paths && paths->added ? n : 0);
     std::vector<double> full(sites,neg);
     Message prior;
     std::copy_n(model.frequencies.begin(),4,prior.v.begin());
@@ -193,6 +247,7 @@ std::vector<double> conditionals(const Tree& tree,const Substitution& model,std:
                 if(c.empty()) {
                     const auto mask=tips[leaf[id]].bases->at(s+offset);
                     for(unsigned i=0;i<4;++i) a.v[i]=double((mask>>i)&1);
+                    if(!observations.empty()) observations[id]=a;
                 } else a=product(up[c[0]],up[c[1]]);
                 up[id]=id==tree.root ? a : step(a,matrices[id],false);
             }
@@ -209,7 +264,7 @@ std::vector<double> conditionals(const Tree& tree,const Substitution& model,std:
                 } else for(unsigned j=0;j<2;++j)
                     down[c[j]]=step(product(down[id],up[c[1-j]]),matrices[c[j]],true);
             }
-            if(paths) paths->accumulate(s,log_weight,up,down,matrices);
+            if(paths) paths->accumulate(s,log_weight,observations,up,down,matrices);
         }
     }
     return full;
@@ -339,11 +394,11 @@ Json conversion_profile(const Tree& tree,const Alignment& alignment,const Substi
 }
 Json ancestral_conversion_profile(const Tree& tree,const Tree& species,const Alignment& alignment,
                         const Substitution& subst,const std::map<std::string,std::string>& mapping,
-                        double log_sequence,double mean_length,double distance) {
+                        double log_sequence,double mean_length,double distance,const ConversionAncestry* ancestry) {
     if(alignment.datatype!=Datatype::dna || subst.states!=4) unsupported("Conversion requires DNA");
     if(!(mean_length>1 && std::isfinite(mean_length) && distance>0 && std::isfinite(distance)))
         invalid("Conversion requires a mean length above one and a positive distance");
-    Ancestral paths(tree,species,mapping);
+    Ancestral paths(tree,species,mapping,ancestry);
     if(paths.pairs.empty()) return Json::Object{{"status",std::string("no_ancestral_pair")}};
     std::vector<Tip> tips;
     for(const auto& [name,bases]:alignment.masks) tips.push_back({&name,&bases,{}});
@@ -382,6 +437,7 @@ Json ancestral_conversion_profile(const Tree& tree,const Tree& species,const Ali
             {"interval_weight_given_pair",std::exp(hit.best-hit.total)}};
     }
     return Json::Object{{"status",std::string("ok")},{"affects_primary_fit",false},
+        {"ancestry",std::string(ancestry?"expanded":"lca")},{"added_pairs",double(paths.added)},
         {"model",std::string("one_ancestral_midpoint_tract")},{"ordered_pairs",double(scans.size())},
         {"mean_length",mean_length},{"distance",distance},{"log_likelihood_ratio",mass-prior.total-norm},
         {"log_whole_over_no_c",whole-norm},{"candidate",candidate}};
@@ -463,11 +519,11 @@ struct TractChain {
 
 Json recurrent_conversion_profile(const Tree& tree,const Tree& species,const Alignment& alignment,
                         const Substitution& subst,const std::map<std::string,std::string>& mapping,
-                        double log_sequence,double mean_length,double distance) {
+                        double log_sequence,double mean_length,double distance,const ConversionAncestry* ancestry) {
     if(alignment.datatype!=Datatype::dna || subst.states!=4) unsupported("Conversion requires DNA");
     if(!(alignment.sites && mean_length>1 && std::isfinite(mean_length) && distance>0 && std::isfinite(distance)))
         invalid("Recurrent conversion requires sites, a mean length above one and a positive distance");
-    Ancestral paths(tree,species,mapping);
+    Ancestral paths(tree,species,mapping,ancestry);
     std::vector<Tip> tips;
     std::map<std::string,std::vector<std::size_t>> groups;
     for(const auto& [name,bases]:alignment.masks) {
@@ -533,6 +589,7 @@ Json recurrent_conversion_profile(const Tree& tree,const Tree& species,const Ali
         hits.emplace_back(std::move(hit));
     }
     return Json::Object{{"status",std::string("ok")},{"terminal_pairs",double(nt)},{"ancestral_pairs",double(na)},
+        {"ancestry",std::string(ancestry?"expanded":"lca")},{"added_pairs",double(paths.added)},
         {"start_probability",std::exp(chain.enter)},{"mean_length",mean_length},{"distance",distance},
         {"probability_no_c",std::min(1.,.5*std::exp(-z.logp))},{"mean_tracts",z.mean},
         {"log_likelihood_ratio",z.logp},{"map_tracts",std::move(hits)}};

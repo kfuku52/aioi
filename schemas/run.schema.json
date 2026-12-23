@@ -316,7 +316,9 @@
             "local_nni_extra": {"type": "integer", "minimum": 0},
             "local_nni_moves": {"type": "integer", "minimum": 0},
             "rate_trials": {"type": "integer", "minimum": 0},
+            "ancestry": {"enum": ["lca", "expanded"]},
             "rate_sweeps": {"type": "integer", "minimum": 0},
+            "rate_rollbacks": {"type": "integer", "minimum": 0},
             "guide_trials": {"type": "integer", "minimum": 0},
             "guide_extra": {"type": "integer", "minimum": 0},
             "guide_moves": {"type": "integer", "minimum": 0},
@@ -341,6 +343,8 @@
           "properties": {
             "status": {"const": "ok"},
             "terminal_pairs": {"type": "integer", "minimum": 0},
+            "ancestry": {"enum": ["lca", "expanded"]},
+            "added_pairs": {"type": "integer", "minimum": 0},
             "ancestral_pairs": {"type": "integer", "minimum": 0},
             "start_probability": {"$ref": "#/$defs/unitInterval"},
             "mean_length": {"type": "number", "exclusiveMinimum": 1},
@@ -380,6 +384,8 @@
           "properties": {
             "status": {"const": "ok"},
             "model": {"const": "one_ancestral_midpoint_tract"},
+            "ancestry": {"enum": ["lca", "expanded"]},
+            "added_pairs": {"type": "integer", "minimum": 0},
             "affects_primary_fit": {"const": false},
             "ordered_pairs": {"type": "integer", "minimum": 2},
             "mean_length": {"type": "number", "exclusiveMinimum": 1},
@@ -394,8 +400,8 @@
                   "required": ["donor", "recipient", "species_clade", "start", "end",
                                "pair_weight", "interval_weight_given_pair"],
                   "properties": {
-                    "donor": {"$ref": "#/$defs/conversionClade"},
-                    "recipient": {"$ref": "#/$defs/conversionClade"},
+                    "donor": {"$ref": "#/$defs/copyLineages"},
+                    "recipient": {"$ref": "#/$defs/copyLineages"},
                     "species_clade": {"$ref": "#/$defs/conversionClade"},
                     "start": {"type": "integer", "minimum": 1},
                     "end": {"type": "integer", "minimum": 1},

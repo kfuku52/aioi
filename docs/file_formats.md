@@ -756,7 +756,7 @@ weights, the chosen topology and the D/T/L parameters. See the
 under the same conditions as terminal conversion. `both` requests both
 reports separately. The status is `ok`, `infeasible` or
 `no_ancestral_pair`. The latter includes single-species inputs.
-The model conditions on one tract between disjoint internal gene edges
+By default the model conditions on one tract between disjoint internal gene edges
 mapping to the same internal species LCA. All ordered pairs are averaged.
 `log_likelihood_ratio` and `log_whole_over_no_c` compare the tract and
 whole-copy alternatives to the background. Donor and recipient arrays
@@ -764,6 +764,23 @@ identify the gene descendants. The species array identifies all reference
 species below the mapped ancestor. Columns are 1-based and inclusive.
 A null candidate means no pair improved on the background.
 See [model assumptions and validation](validation/ancestral-conversion-20261223.md).
+
+With `--conversion-ancestry expanded`, ancestral, both and recurrent
+profiles or searches retain these pairs and add disjoint gene edges
+that visit a shared internal species state in one representative
+Viterbi history. This includes paths with losses and a single surviving
+gene. An edge in the latent history contributes only if its descendants
+exactly match a non-root clade on the observed tree. For each direction
+the emission uses a midpoint graft once, even for several shared states.
+The species annotation retains the original LCA where applicable or
+selects the deepest shared state, breaking ties by species postorder.
+
+Successful profiles give `ancestry` (`lca` by default) and `added_pairs`
+(the number of new directed pairs). Ancestral donor and recipient lists
+can now be singletons. The representative history defines extra
+opportunities only. DTLX still sums over histories. This approximation
+does not establish temporal overlap or integrate uncertainty in pair
+eligibility. See [copy-loss controls](validation/conversion-extensions-20261223.md).
 
 ### Recurrent DNA conversion
 
@@ -815,8 +832,9 @@ no move improved the score. Each edge uses bounded scalar optimization
 on [0, min(10, 4 × current length + 0.1)] with the incumbent retained.
 A sweep with no move and total branch gain at most 1e-5 ends the local
 search. The topology screen scores moves with their inherited lengths.
-There is no independent root search or re-estimation of DTL, X,
-substitution or tract parameters. Large families can be costly because
+The root has no independent search. DTL and X rates are fixed unless
+`--conversion-refit on` is used. Substitution and tract parameters stay
+fixed. Large families can be costly because
 each edge trial reevaluates the tract model.
 
 The main gene tree and its derived outputs use the selected topology.
@@ -887,3 +905,9 @@ move, or when the previous rate step still gained more than 1e-5.
 The usual branch sweep stopping test includes the rate gain. Rate
 evaluations count against the shared ceiling. `rate_sweeps` counts
 attempted fits and `rate_trials` counts the evaluations charged.
+The search reports its `ancestry` setting. In expanded mode a rate
+proposal can change which pairs are eligible. The search charges one
+more evaluation to check the full mixture after a rate change. When
+the gain is at most 1e-8 or no budget remains for this check, the
+search restores the preceding rates and score. `rate_rollbacks` counts
+these reversions.

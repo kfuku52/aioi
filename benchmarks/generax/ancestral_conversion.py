@@ -18,17 +18,17 @@ CFG = json.loads(SUITE.read_text())
 N = CFG["columns"]
 
 
-def simulate(rng, nw):
+def simulate(rng, nw, tips=TIPS, columns=N):
     nodes, root = trees.parse(nw)
-    seq = np.empty((6, N), dtype=int)
+    seq = np.empty((len(tips), columns), dtype=int)
     for i, node in enumerate(nodes):
         if i == root:
-            node["value"] = rng.integers(4, size=N)
+            node["value"] = rng.integers(4, size=columns)
         else:
             cdf = jc(node["length"])[nodes[node["parent"]]["value"]].cumsum(axis=1)
-            node["value"] = (rng.random((N, 1)) > cdf[:, :3]).sum(axis=1)
+            node["value"] = (rng.random((columns, 1)) > cdf[:, :3]).sum(axis=1)
         if not node["children"]:
-            seq[TIPS.index(node["label"])] = node["value"]
+            seq[tips.index(node["label"])] = node["value"]
     return seq
 
 

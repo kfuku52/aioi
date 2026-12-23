@@ -55,6 +55,7 @@ struct AnalysisOptions {
     bool conversion_local_nni=false;
     bool conversion_refit=false;
     bool conversion_guide=false;
+    bool conversion_expanded=false;
     std::string conversion_search="off";
     bool copy_background=false;
     bool beta_profile=false;
