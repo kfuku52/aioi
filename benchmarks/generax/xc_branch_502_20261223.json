@@ -1,0 +1,108 @@
+{
+  "schema": "aioi-xc-branch-502-1",
+  "family": "Triphyophyllum OG0000042",
+  "baseline_label": "da99e8cb",
+  "candidate_label": "02fd8728",
+  "baseline_sha256": "ff7735624c6c412325cb7a3826aecce7c9cdf1dd7f45942a2cba5e7ef16c5656",
+  "candidate_sha256": "ae06a7cb0648ff090edd9d485dfc0cd48a3d77668e86c55482af9414d75cdf78",
+  "threads": 1,
+  "warmup_pairs": 1,
+  "timed_pairs": 3,
+  "order": [
+    "new-old",
+    "old-new",
+    "new-old",
+    "old-new"
+  ],
+  "watchdog_seconds": 240,
+  "expected": {
+    "exit_code": 6,
+    "stop": "max-evaluations",
+    "candidates": 1000,
+    "rescored": 1,
+    "branch_trials": 6
+  },
+  "metric": "Median paired old/new launch-to-exit wall ratio over all timed pairs. Require identical scientific records across all runs including warmups.",
+  "common": {
+    "datatype": "dna",
+    "model": "GTR+R4",
+    "parameter-mode": "fixed",
+    "reconciliation": "DTLX",
+    "x-rate": "fixed:0",
+    "root-support": "off",
+    "support-draws": "0",
+    "frequencies": "0.31989919981675785,0.17037769734096614,0.19139268325164124,0.31833041959063474",
+    "exchangeabilities": "1.8817281973848983,3.9825590194770357,1.4535016138065346,1.5008601495916105,4.881443155585329,1",
+    "free-rate-weights": "0.23177860777827783,0.2522705583141063,0.27721756084864063,0.2387332730589753",
+    "free-rate-rates": "0.18704026383582556,0.5043698634843126,1.0944386937922006,2.2033492401801245",
+    "x-root-mixture": "on",
+    "conversion-profile": "recurrent"
+  },
+  "shared_inputs": {
+    "species-tree": [
+      "scope",
+      "panel/OG0000042/species.nwk",
+      "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18"
+    ],
+    "dtl-parameters": [
+      "scope",
+      "final/OG0000042-dna-rates.json",
+      "c27f702b5be7eaa681f6dd57e1004c22b68a7d72b0fce9a347ba2e21809d7d72"
+    ]
+  },
+  "case": {
+    "name": "branch502",
+    "command_source": [
+      "real2/OG0000042.cmd",
+      "d45353c9cb8bda5744e8296d518bce7315ebd4d1a7f94e2df17a1c0e142d6e25"
+    ],
+    "action": "infer",
+    "dimensions": [
+      502,
+      1503,
+      1500
+    ],
+    "options": {
+      "root-search": "fixed",
+      "topology-moves": "nni",
+      "candidate-refinements": "1",
+      "conversion-search": "recurrent",
+      "conversion-guide": "off",
+      "conversion-local-nni": "off",
+      "conversion-ancestry": "lca",
+      "conversion-mean-length": "100",
+      "conversion-distance": "0.01",
+      "conversion-refit": "off",
+      "branch-optimization": "on",
+      "max-rounds": "1",
+      "max-evaluations": "1008",
+      "progress-log": "progress.jsonl",
+      "progress-interval": "1"
+    },
+    "inputs": {
+      "gene-tree": [
+        "repeat",
+        "real2/OG0000042.nwk",
+        "8f8ca311f68379c3253c1db1568aa0aebcf6630d9eefabbb5c68a9b61e9d128d"
+      ],
+      "alignment": [
+        "scope",
+        "panel/OG0000042/dna.fa",
+        "457e0c225ba41af359130a31dbbab568a627540789b71a6652ef02b6b2493a34"
+      ],
+      "mapping": [
+        "scope",
+        "panel/OG0000042/mapping.tsv",
+        "0b4e85bd05a7cc7e1ccdc6e7f91ceeaa213e92799f39ed705befd10cddc3c6cd"
+      ]
+    }
+  },
+  "factorial_backgrounds": 8,
+  "dependencies": {
+    "xc_speed.py": "eba6cf466828b1896167a2c775d8723545013b2b9c1bd2a8f9894096debc7f07",
+    "trees.py": "91042db69ada923b89c21788f2e5851318fedda84cf77581348d3e4e4e7c6943",
+    "xc_factorial.py": "7b4b2a70c9193809da1f032a4eef9c9021cf93ac94d40c040e9714fc9d02f9d1",
+    "xc_factorial_summary.py": "21827045368dc4c150a9f8d41cc357bc27ecce8e7eae832100c03fb7c009530f",
+    "xc_factorial_20261223.json": "591b28ef758024c04f70aebb4de299f1cf74549e613eb5efb1933522e7c7c5a1"
+  }
+}

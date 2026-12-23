@@ -1,3 +1,19 @@
+## December 23 — Six recurrent length trials on the full 502-tip family
+
+RQ-04, RQ-06, RQ-11, RQ-17, RQ-20. [Matched GTR+R4 measurements](validation/xc-branch-502-20261223.md)
+on Triphyophyllum OG0000042 gave 1.450× median paired end-to-end
+speedup for 02fd8728 over da99e8cb and 1.474× over the estimated
+six-trial interval. All three timed pairs and one warm-up pair stopped
+as planned at 1,008 evaluations (exit 6). Scores, trees, moves, traces
+and MAP tracts matched. No branch updates were committed. Peak RSS
+was higher for the candidate after search. Shared load and one family
+limit interpretation. Full sweeps and convergence remain unmeasured.
+
+Release install and reference-enabled CTest passed 105/105. The
+eight-background X/C replay matched 128/128 scientific rows, including
+common endpoint scores. Measurement only. The previous five-method
+audit covers this native change.
+
 ## December 23 — Faster recurrent DNA branch fitting
 
 RQ-04, RQ-06, RQ-11, RQ-17, RQ-20. Recurrent conversion now reuses
