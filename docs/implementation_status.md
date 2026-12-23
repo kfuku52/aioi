@@ -1,3 +1,22 @@
+## December 24, 2026 — Shirokane clade SPR adoption · 0.1.61-dev
+
+M4/M6, RQ-04, RQ-05, RQ-08–12, RQ-16–18, RQ-20.
+The [Linux comparison](validation/clade-linux-20261224.md) and
+[receipt](validation/clade-linux-20261224.json) resolve the full-site
+prefix question below. Adopted `38059c8c` over `0dacff59` for eligible
+positive-length scans using clade R and the native S filter. GCC 13.2
+Release on eight cores cut median paired command time by 61.4% on DNA,
+56.0% on fitted DNA and 61.3% on AA. Peak RSS rose 7.80–8.13 GiB.
+Fitted AA stayed inactive. All 26 commands stopped as planned at 680,000
+evaluations with identical paired scores, trees and histories and
+unrooted RF zero between arms.
+
+Earlier joint verification passed 10/12 strictly. Two unscreened AA
+failures remain recorded despite exact ranks and traces in separate
+diagnostics with at most 1 ULP of raw R drift. Standalone clade S and
+replay maxima remain experimental. Full large scans, ML performance,
+reuse after fitting and strict raw R reproducibility remain open.
+
 ## December 24, 2026 — Clade SPR screen · 0.1.61-dev candidate
 
 M4/M6, RQ-04, RQ-05, RQ-08–12, RQ-16–18, RQ-20. The

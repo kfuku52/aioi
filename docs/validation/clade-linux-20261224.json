@@ -1,0 +1,2211 @@
+{
+ "baseline": "0dacff59787a0169237534c2f611c8b5832ce36e",
+ "source_patch_sha256": "d86c53ee02cb5df0de323680339992fc9b33b0ea8b07e918d479b077f4b8a644",
+ "inputs_sha256": "cc0753b720239cb94129fcb204ec3b5c17b87e8a8415d61fed1bee0d2d19525b",
+ "files": {
+  "clade": {
+   "base": null,
+   "program": "849101f7053d558e9a1a124b368a4a72f74ccc09bf2f4504242ee851e25a5ce6",
+   "build": "137042692",
+   "wd": "aioi-061-clade.plyj7mtJ",
+   "upload_sha256": "5eceb2a64a0d07f939da82a19c717e9e1a9bc8946b97727ef9bcc8a204029da8",
+   "plan_sha256": "78569254459a195d7f43c8c9f649d24e50dbb48dc684decd1a217a28909aeee3",
+   "jobs": [
+    {
+     "id": "137042693.1",
+     "status": "finished",
+     "cpu": "AMD EPYC 9654 96-Core Processor",
+     "archive": "fc5d52d2b41f25e3c9aeeaa55ba7a313f21a04451f4d465b4e77762002f1ce87"
+    },
+    {
+     "id": "137042693.2",
+     "status": "finished",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "archive": "2a3e94b3dbbe425b7057e7bd11b32bea2227e93ea6ea2e665ca1f80b521144a8"
+    },
+    {
+     "id": "137042693.3",
+     "status": "finished",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "archive": "4d31bfdeea06927ecf902f822ecf40b3d0e153a8454aca8426e7309d10fc86a1"
+    },
+    {
+     "id": "137042693.4",
+     "status": "finished",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "archive": "8a880f896480746a7a02b59210ad08a9db9c40cce62a962d6c32aa528910dd15"
+    },
+    {
+     "id": "137042693.5",
+     "status": "finished",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "archive": "d500e60390998bfa7a162996eb8447d3cc6ad9deaa66fe9a3e0e02080524be61"
+    },
+    {
+     "id": "137042693.6",
+     "status": "finished",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "archive": "8b54bd40e55a27c413fbdfab3c9d7ca1afafa84c425a2a97948f5fdc81fbae7b"
+    },
+    {
+     "id": "137042693.7",
+     "status": "finished",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "archive": "9a3b59f0507632d1cd77ccef75110e0075561b0e0b36f977a43644859a75c7f4"
+    },
+    {
+     "id": "137042693.8",
+     "status": "finished",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "archive": "019ad8baf240d9eedce4367618795976bee63a55315338296742ca280b69a084"
+    },
+    {
+     "id": "137042693.9",
+     "status": "finished",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "archive": "58a53c8abf6289c9d1ca159dcf362980757ab0579d9c19baf11477dd35f189bd"
+    },
+    {
+     "id": "137042693.10",
+     "status": "finished",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "archive": "4f3a44a0924f3a7b5f06b2f7fbc0c11c0fd9ec6deefc0f253337f60d900c6c31"
+    },
+    {
+     "id": "137042693.11",
+     "status": "finished",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "archive": "4c7a1a4fe7d1bf39f5242191bbf96ba81209cb97201cc22d2bc2e72cd6b34abd"
+    },
+    {
+     "id": "137042693.12",
+     "status": "finished",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "archive": "357b4d97b76f9cfbe2464787377e1aa05bf6aa001b8ef9991ce6f2fbb6da8be8"
+    }
+   ]
+  },
+  "joint": {
+   "base": null,
+   "program": "f7216b4340bdd25677601a9b7811b18bf469a42a4b3c0abfd7f900fd7d05010a",
+   "build": "137044593",
+   "wd": "aioi-061-joint.m2oVyi64",
+   "upload_sha256": "b9494e108b837663e59c05fcfc8d1f0245ff8d3cb2ab57d6765368d0c6f563f4",
+   "plan_sha256": "398e43f3aa6059e3873104242b8e3fd2ac137cd8331f254ce3e77442aa0d6f01",
+   "jobs": [
+    {
+     "id": "137044594.1",
+     "status": "finished",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "archive": "4c74ab2b5ffa72ab8bddd00b4f21b4de5620bf058cb0fff88c57bb884b8c0dc0"
+    },
+    {
+     "id": "137044594.2",
+     "status": "finished",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "archive": "0d89e4f2098649365b4a6e7437bde6429bd317f462055f23674880fc5470ae9f"
+    },
+    {
+     "id": "137044594.3",
+     "status": "finished",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "archive": "6375ccc58f181f07404b3d6b122578aba40fc405e94e88283e759744c03a34be"
+    },
+    {
+     "id": "137044594.4",
+     "status": "finished",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "archive": "802acc2053b90fb8ac5eb5dc34ff70807a64a22535a0f7d4902e1e209e093d6d"
+    },
+    {
+     "id": "137044594.5",
+     "status": "finished",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "archive": "19e1b77f5e0f756a63eaf5f1336b432d65113b640b78b55f7a9f2b6dbf19d573"
+    },
+    {
+     "id": "137044594.6",
+     "status": "finished",
+     "cpu": "AMD EPYC 9654 96-Core Processor",
+     "archive": "1c0b83ed6c49349cc0a19d1c8094a1374510c9fbdac2df741c5e9b8c3c0e582a"
+    },
+    {
+     "id": "137044594.7",
+     "status": "failed",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "archive": "0fdc5ecedb6ab5d23519eefaa13e9e3f2ef8c64c6f1689633ba3cb7b9ba5e055"
+    },
+    {
+     "id": "137044594.8",
+     "status": "finished",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "archive": "42eccee75a3549916813ae3778996a56d41e78566286218c9c742d11e82fb94d"
+    },
+    {
+     "id": "137044594.9",
+     "status": "finished",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "archive": "9d3c8ab988a9fcf192f479f74535c430ebc83727dc07c897436b45715cc8c9fa"
+    },
+    {
+     "id": "137044594.10",
+     "status": "finished",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "archive": "ba89b852511196501da32cef54860366d695f2fcd78c6a50d6993f4e75245655"
+    },
+    {
+     "id": "137044594.11",
+     "status": "finished",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "archive": "d6d13fce0d99ce827cdd6c6f7bae2acd6ee27fc73c56f91a6e465a1892b479ae"
+    },
+    {
+     "id": "137044594.12",
+     "status": "failed",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "archive": "7e4bce5a025ae98d1f9068f1cd3d57e195b3bc31d8f24d70a88406002477978d"
+    }
+   ]
+  },
+  "parity": {
+   "base": null,
+   "program": "8fac2df0511eadf04f14b3465eeba882e251f4e698e86102e0261dccd9d4fc13",
+   "build": "137046373",
+   "wd": "aioi-061-parity.dI90DkoS",
+   "upload_sha256": "a205ff756a097db847cbf52befb20f3bdf0d57f71606285d0c9c5090c483b419",
+   "plan_sha256": "9fa1e5029889e44d7f7c97cfa681af8b72caa369d53087316c282c0130de1ee4",
+   "jobs": [
+    {
+     "id": "137046374.1",
+     "status": "finished",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "archive": "6830014c96c1ce4367e20b8513fd5c0d81649c9a7e277062c215b87e8c5c18b8"
+    },
+    {
+     "id": "137046374.2",
+     "status": "finished",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "archive": "6f6fd2dba675b49c8617e2f2c2e5984845b0eac03b9b1f0b8a69be49e56516f7"
+    }
+   ]
+  },
+  "search": {
+   "base": null,
+   "program": "b3018fe31d87b8e571207cf21c718a3714a0d8bc666583870d3ffabde7e3356f",
+   "build": "137044599",
+   "wd": "aioi-061-search.Ngslcc1v",
+   "upload_sha256": "a77c0bf0b9d3443e36614030729175af13ef7cff740a2f72151c1688673a1532",
+   "plan_sha256": "6786c8f872aee983d7330a41305c794ee3f749e62104974b95ee6449c21c9e1a",
+   "jobs": [
+    {
+     "id": "137044600.1",
+     "status": "finished",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "archive": "18fe25ed312eda5a4ab5bdb096db4c03bc82d7ba7cee04d48ab0861a6983255f"
+    },
+    {
+     "id": "137044600.2",
+     "status": "finished",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "archive": "1848d267782361ff86b3bca0adab4153771ac5f7f95cdd8c57e2f2a2fd25f5ec"
+    },
+    {
+     "id": "137044600.3",
+     "status": "finished",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "archive": "31c09a3ec7e5446533c6c0dd9713b345dfb05b0755c29388dd9fa04a620f55aa"
+    },
+    {
+     "id": "137044600.4",
+     "status": "finished",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "archive": "4734af3b124567ddb5131e888ac591d0c8d31230575b579c989e85153d96b7b8"
+    }
+   ]
+  },
+  "replay": {
+   "base": null,
+   "program": "bb2b84971fafc7eb948b45365b7e41380cd2cbb9681b23cdd7ea5e42a88c1220",
+   "build": "137046776",
+   "wd": "aioi-061-replay.zeVJGmEq",
+   "upload_sha256": "b4dd91eca2e41d2c59befe83f5884d49939a618ef9bda1a1d437e79cce31f811",
+   "plan_sha256": "a1602fca766b411ade2e7f620d23c6c5cf4dab911c37cfbb792ad1473b5a7f7d",
+   "jobs": [
+    {
+     "id": "137046777.1",
+     "status": "finished",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "archive": "f8cd5b7a80d8990a02a7d6777eb5a0dcdbfb4b1fd8a7885038a3a989feffb8ce"
+    },
+    {
+     "id": "137046777.2",
+     "status": "finished",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "archive": "d38d2c1aad388520125aca1c5d0ad8470bdb339dd3cb79aba85938d31c58176e"
+    },
+    {
+     "id": "137046777.3",
+     "status": "finished",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "archive": "85af4173da254b5aef2655afe03cc7fe78eb306624a9a3241f391d165aa7e6cd"
+    },
+    {
+     "id": "137046777.4",
+     "status": "finished",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "archive": "1f84cb940b2c26552c91f81bc32dce81cbee46ba0c80b8d0f7754fa5db6f79cc"
+    },
+    {
+     "id": "137046777.5",
+     "status": "finished",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "archive": "5f40af6e21037608f1bc4fa753ce6db2bbab35e63201599bda035e3fc3f39f79"
+    },
+    {
+     "id": "137046777.6",
+     "status": "finished",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "archive": "deac93ef86ddd5e8d4d3ad5d3f3d6e7135f305b60904d4c7cad5482271a82f86"
+    },
+    {
+     "id": "137046777.7",
+     "status": "finished",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "archive": "f89893a167fdbf4c7266e269a28f6f991449a0791d1f95b4894df84b6a453b02"
+    },
+    {
+     "id": "137046777.8",
+     "status": "finished",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "archive": "3298b38aaa830a45900f83c430266b5d8e6e29663cb3a6c72cf4852b53d43c10"
+    },
+    {
+     "id": "137046777.9",
+     "status": "finished",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "archive": "0b24f98069f849bd522ad85115270875f8c35350a3e31a714f15426a7d508b23"
+    },
+    {
+     "id": "137046777.10",
+     "status": "finished",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "archive": "c611d48ea57ce7f67d95f2f82986d87003d7058994c385b62507361760e6e2a7"
+    }
+   ]
+  },
+  "cliwork/actual": {
+   "base": "b20e1976dc033002432c7d63278734e210dff056b69907919f27e2a913818958",
+   "program": "4dbd554d9f60e92267d7a0a9b7926d1c559a3c8a03bc6b0ac30b5f401dc25414",
+   "build": "137046915",
+   "wd": "aioi-061-actual.hqBq8z5z",
+   "upload_sha256": "0c31315db95411699dd492d5816be759249578cda088bfd22378f49452b22627",
+   "plan_sha256": "b32c6540f371f8728fded3a7ae75640661d02bbe7e1fa70dac56b84631823696",
+   "jobs": [
+    {
+     "id": "137046916.1",
+     "status": "finished",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "archive": "4881c5ac252d960e82d1fa242846f4ee724746ac9cb95aa0a85063cb74ba4ce0"
+    },
+    {
+     "id": "137046916.2",
+     "status": "finished",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "archive": "1b525e0e5171ffa6b9132b3e449bed613263562cdca7236095dd2276eaccba05"
+    },
+    {
+     "id": "137046916.3",
+     "status": "finished",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "archive": "469a528a86d27c311f4805d7ab0b8064c98cbd8c2a4e735d73fd6fcf554c0297"
+    },
+    {
+     "id": "137046916.4",
+     "status": "finished",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "archive": "e18f446d80e0aa0058f78875f2dbbbca6ff56eb2d1fd82c3d33e594f639b0f6e"
+    }
+   ]
+  }
+ },
+ "runs": {
+  "components": [
+   {
+    "job": "137042693.1",
+    "case": "start-dna",
+    "arm": "R",
+    "offset": "0",
+    "count": "90001",
+    "compared": "87618",
+    "violations": "0",
+    "slack": "5.474430509e-08",
+    "setup": "0.014788987",
+    "query": "0.010583558",
+    "exact": "1.845012533"
+   },
+   {
+    "job": "137042693.1",
+    "case": "start-dna",
+    "arm": "S",
+    "offset": "0",
+    "count": "90001",
+    "compared": "87618",
+    "violations": "0",
+    "slack": "1197.87763",
+    "setup": "5.73594694",
+    "query": "0.031854529",
+    "exact": "10.2143209"
+   },
+   {
+    "job": "137042693.2",
+    "case": "fit-dna",
+    "arm": "R",
+    "offset": "0",
+    "count": "90001",
+    "compared": "87621",
+    "violations": "0",
+    "slack": "5.433685146e-08",
+    "setup": "0.011721404",
+    "query": "0.008581021",
+    "exact": "1.604701927"
+   },
+   {
+    "job": "137042693.2",
+    "case": "fit-dna",
+    "arm": "S",
+    "offset": "0",
+    "count": "90001",
+    "compared": "87621",
+    "violations": "0",
+    "slack": "1313.54689",
+    "setup": "4.16515453",
+    "query": "0.01942051",
+    "exact": "7.42697543"
+   },
+   {
+    "job": "137042693.3",
+    "case": "mid-dna",
+    "arm": "R",
+    "offset": "199710000",
+    "count": "90001",
+    "compared": "87618",
+    "violations": "0",
+    "slack": "5.433685146e-08",
+    "setup": "0.012093273",
+    "query": "0.013570194",
+    "exact": "1.575043691"
+   },
+   {
+    "job": "137042693.3",
+    "case": "mid-dna",
+    "arm": "S",
+    "offset": "199710000",
+    "count": "90001",
+    "compared": "87618",
+    "violations": "0",
+    "slack": "1356.1428",
+    "setup": "4.03309922",
+    "query": "0.018724892",
+    "exact": "7.49774541"
+   },
+   {
+    "job": "137042693.4",
+    "case": "late-dna",
+    "arm": "R",
+    "offset": "399390000",
+    "count": "90001",
+    "compared": "87655",
+    "violations": "0",
+    "slack": "5.434412742e-08",
+    "setup": "0.013305157",
+    "query": "0.018128577",
+    "exact": "1.621514466"
+   },
+   {
+    "job": "137042693.4",
+    "case": "late-dna",
+    "arm": "S",
+    "offset": "399390000",
+    "count": "90001",
+    "compared": "87655",
+    "violations": "0",
+    "slack": "1216.45046",
+    "setup": "4.03092401",
+    "query": "0.017706976",
+    "exact": "6.94293964"
+   },
+   {
+    "job": "137042693.5",
+    "case": "contender-dna",
+    "arm": "R",
+    "offset": "20900000",
+    "count": "90001",
+    "compared": "87638",
+    "violations": "0",
+    "slack": "5.433685146e-08",
+    "setup": "0.0115679",
+    "query": "0.015355872",
+    "exact": "1.580875754"
+   },
+   {
+    "job": "137042693.5",
+    "case": "contender-dna",
+    "arm": "S",
+    "offset": "20900000",
+    "count": "90001",
+    "compared": "87638",
+    "violations": "0",
+    "slack": "1380.70653",
+    "setup": "3.79682884",
+    "query": "0.018200219",
+    "exact": "6.80842357"
+   },
+   {
+    "job": "137042693.6",
+    "case": "empirical-dna",
+    "arm": "R",
+    "offset": "0",
+    "count": "977772",
+    "compared": "909261",
+    "violations": "0",
+    "slack": "2.042270353e-09",
+    "setup": "0.000499654",
+    "query": "0.153728679",
+    "exact": "16.31744511"
+   },
+   {
+    "job": "137042693.6",
+    "case": "empirical-dna",
+    "arm": "S",
+    "offset": "0",
+    "count": "977772",
+    "compared": "909261",
+    "violations": "0",
+    "slack": "793.932059",
+    "setup": "0.144333361",
+    "query": "0.216308782",
+    "exact": "21.9912149"
+   },
+   {
+    "job": "137042693.7",
+    "case": "start-aa",
+    "arm": "R",
+    "offset": "0",
+    "count": "90001",
+    "compared": "87500",
+    "violations": "0",
+    "slack": "5.699985195e-08",
+    "setup": "0.011396675",
+    "query": "0.015030166",
+    "exact": "1.627338946"
+   },
+   {
+    "job": "137042693.7",
+    "case": "start-aa",
+    "arm": "S",
+    "offset": "0",
+    "count": "90001",
+    "compared": "87500",
+    "violations": "0",
+    "slack": "1097.36858",
+    "setup": "17.3874845",
+    "query": "0.029606726",
+    "exact": "27.6932991"
+   },
+   {
+    "job": "137042693.8",
+    "case": "fit-aa",
+    "arm": "R",
+    "offset": "0",
+    "count": "90001",
+    "compared": "87499",
+    "violations": "0",
+    "slack": "5.700348993e-08",
+    "setup": "0.011641996",
+    "query": "0.011261412",
+    "exact": "1.74478055"
+   },
+   {
+    "job": "137042693.8",
+    "case": "fit-aa",
+    "arm": "S",
+    "offset": "0",
+    "count": "90001",
+    "compared": "87499",
+    "violations": "0",
+    "slack": "1083.69327",
+    "setup": "31.6005848",
+    "query": "0.034316234",
+    "exact": "29.5631231"
+   },
+   {
+    "job": "137042693.9",
+    "case": "mid-aa",
+    "arm": "R",
+    "offset": "199710000",
+    "count": "90001",
+    "compared": "87507",
+    "violations": "0",
+    "slack": "5.700712791e-08",
+    "setup": "0.012562106",
+    "query": "0.018587822",
+    "exact": "1.969828796"
+   },
+   {
+    "job": "137042693.9",
+    "case": "mid-aa",
+    "arm": "S",
+    "offset": "199710000",
+    "count": "90001",
+    "compared": "87507",
+    "violations": "0",
+    "slack": "1238.75991",
+    "setup": "29.2027074",
+    "query": "0.025221005",
+    "exact": "26.0134845"
+   },
+   {
+    "job": "137042693.10",
+    "case": "late-aa",
+    "arm": "R",
+    "offset": "399390000",
+    "count": "90001",
+    "compared": "87537",
+    "violations": "0",
+    "slack": "5.699985195e-08",
+    "setup": "0.012136566",
+    "query": "0.018644896",
+    "exact": "1.718484389"
+   },
+   {
+    "job": "137042693.10",
+    "case": "late-aa",
+    "arm": "S",
+    "offset": "399390000",
+    "count": "90001",
+    "compared": "87537",
+    "violations": "0",
+    "slack": "865.855101",
+    "setup": "32.4932489",
+    "query": "0.040989103",
+    "exact": "29.5675366"
+   },
+   {
+    "job": "137042693.11",
+    "case": "contender-aa",
+    "arm": "R",
+    "offset": "229260000",
+    "count": "90001",
+    "compared": "87513",
+    "violations": "0",
+    "slack": "5.700348993e-08",
+    "setup": "0.012206421",
+    "query": "0.015495607",
+    "exact": "1.732742563"
+   },
+   {
+    "job": "137042693.11",
+    "case": "contender-aa",
+    "arm": "S",
+    "offset": "229260000",
+    "count": "90001",
+    "compared": "87513",
+    "violations": "0",
+    "slack": "1091.30009",
+    "setup": "27.7973766",
+    "query": "0.023036651",
+    "exact": "27.5468081"
+   },
+   {
+    "job": "137042693.12",
+    "case": "empirical-aa",
+    "arm": "R",
+    "offset": "0",
+    "count": "977772",
+    "compared": "909261",
+    "violations": "0",
+    "slack": "2.165506885e-09",
+    "setup": "0.000552055",
+    "query": "0.151438141",
+    "exact": "15.51601657"
+   },
+   {
+    "job": "137042693.12",
+    "case": "empirical-aa",
+    "arm": "S",
+    "offset": "0",
+    "count": "977772",
+    "compared": "909261",
+    "violations": "0",
+    "slack": "474.454342",
+    "setup": "0.616666531",
+    "query": "0.119772974",
+    "exact": "54.3007316"
+   }
+  ],
+  "joint": [
+   {
+    "job": "137044594.1",
+    "case": "start-dna",
+    "arm": "group",
+    "tested": "319000",
+    "offset": "0",
+    "finite": "310537",
+    "group_drop": "305055",
+    "seq_drop": "0",
+    "matched": "319000",
+    "winner": "incumbent",
+    "digest": "918622d1a0b75010e9b79846c76c34bb96e2bb6b1e78482301b23ad123280142"
+   },
+   {
+    "job": "137044594.1",
+    "case": "start-dna",
+    "arm": "hybrid",
+    "tested": "319000",
+    "offset": "0",
+    "finite": "310537",
+    "group_drop": "305055",
+    "seq_drop": "9764",
+    "matched": "319000",
+    "winner": "incumbent",
+    "digest": "918622d1a0b75010e9b79846c76c34bb96e2bb6b1e78482301b23ad123280142"
+   },
+   {
+    "job": "137044594.2",
+    "case": "fit-dna",
+    "arm": "group",
+    "tested": "319000",
+    "offset": "0",
+    "finite": "310581",
+    "group_drop": "292173",
+    "seq_drop": "0",
+    "matched": "319000",
+    "winner": "incumbent",
+    "digest": "e098a87db6d219247d23bd46810c44733350d4228ed5f3f866803566a7f63a37"
+   },
+   {
+    "job": "137044594.2",
+    "case": "fit-dna",
+    "arm": "hybrid",
+    "tested": "319000",
+    "offset": "0",
+    "finite": "310581",
+    "group_drop": "292173",
+    "seq_drop": "22663",
+    "matched": "319000",
+    "winner": "incumbent",
+    "digest": "e098a87db6d219247d23bd46810c44733350d4228ed5f3f866803566a7f63a37"
+   },
+   {
+    "job": "137044594.3",
+    "case": "mid-dna",
+    "arm": "group",
+    "tested": "90001",
+    "offset": "199710000",
+    "finite": "87612",
+    "group_drop": "0",
+    "seq_drop": "0",
+    "matched": "90001",
+    "winner": "incumbent",
+    "digest": "d8f99a56546fe19011bf6e4b2bf33b586e0ed6c3bfecaa6a6baf93a2120b5fd8"
+   },
+   {
+    "job": "137044594.3",
+    "case": "mid-dna",
+    "arm": "hybrid",
+    "tested": "90001",
+    "offset": "199710000",
+    "finite": "87612",
+    "group_drop": "0",
+    "seq_drop": "61331",
+    "matched": "90001",
+    "winner": "incumbent",
+    "digest": "d8f99a56546fe19011bf6e4b2bf33b586e0ed6c3bfecaa6a6baf93a2120b5fd8"
+   },
+   {
+    "job": "137044594.4",
+    "case": "late-dna",
+    "arm": "group",
+    "tested": "90001",
+    "offset": "399390000",
+    "finite": "87650",
+    "group_drop": "80859",
+    "seq_drop": "0",
+    "matched": "90001",
+    "winner": "incumbent",
+    "digest": "66f83b500f5c7029840ea643d4b77e4a6a9bd946d4f7f689c11e7e14eca21247"
+   },
+   {
+    "job": "137044594.4",
+    "case": "late-dna",
+    "arm": "hybrid",
+    "tested": "90001",
+    "offset": "399390000",
+    "finite": "87650",
+    "group_drop": "80859",
+    "seq_drop": "5027",
+    "matched": "90001",
+    "winner": "incumbent",
+    "digest": "66f83b500f5c7029840ea643d4b77e4a6a9bd946d4f7f689c11e7e14eca21247"
+   },
+   {
+    "job": "137044594.5",
+    "case": "contender-dna",
+    "arm": "group",
+    "tested": "90001",
+    "offset": "20900000",
+    "finite": "87634",
+    "group_drop": "3",
+    "seq_drop": "0",
+    "matched": "90001",
+    "winner": "incumbent",
+    "digest": "98ef69261653dbfa7f02e9c172c3f266cbb33a7d828d5d9c089d6fa6d7c71eab"
+   },
+   {
+    "job": "137044594.5",
+    "case": "contender-dna",
+    "arm": "hybrid",
+    "tested": "90001",
+    "offset": "20900000",
+    "finite": "87634",
+    "group_drop": "3",
+    "seq_drop": "79189",
+    "matched": "90001",
+    "winner": "incumbent",
+    "digest": "98ef69261653dbfa7f02e9c172c3f266cbb33a7d828d5d9c089d6fa6d7c71eab"
+   },
+   {
+    "job": "137044594.6",
+    "case": "empirical-dna",
+    "arm": "group",
+    "tested": "977772",
+    "offset": "0",
+    "finite": "909203",
+    "group_drop": "116556",
+    "seq_drop": "0",
+    "matched": "977772",
+    "winner": "403885",
+    "digest": "e4a48490f83b8fa9b4f3fcefd02f07381fccb1c9a2439f20ac5838f1a6606ae3"
+   },
+   {
+    "job": "137044594.6",
+    "case": "empirical-dna",
+    "arm": "hybrid",
+    "tested": "977772",
+    "offset": "0",
+    "finite": "909203",
+    "group_drop": "116556",
+    "seq_drop": "851369",
+    "matched": "977772",
+    "winner": "403885",
+    "digest": "e4a48490f83b8fa9b4f3fcefd02f07381fccb1c9a2439f20ac5838f1a6606ae3"
+   },
+   {
+    "job": "137044594.8",
+    "case": "fit-aa",
+    "arm": "group",
+    "tested": "319000",
+    "offset": "0",
+    "finite": "310131",
+    "group_drop": "304550",
+    "seq_drop": "0",
+    "matched": "319000",
+    "winner": "incumbent",
+    "digest": "d4faa2d9eb42da6c6eec11cecc44ca7df3c53a553b1a3702ea2a528b8175afa0"
+   },
+   {
+    "job": "137044594.8",
+    "case": "fit-aa",
+    "arm": "hybrid",
+    "tested": "319000",
+    "offset": "0",
+    "finite": "310131",
+    "group_drop": "304550",
+    "seq_drop": "10323",
+    "matched": "319000",
+    "winner": "incumbent",
+    "digest": "d4faa2d9eb42da6c6eec11cecc44ca7df3c53a553b1a3702ea2a528b8175afa0"
+   },
+   {
+    "job": "137044594.9",
+    "case": "mid-aa",
+    "arm": "group",
+    "tested": "90001",
+    "offset": "199710000",
+    "finite": "87503",
+    "group_drop": "57",
+    "seq_drop": "0",
+    "matched": "90001",
+    "winner": "incumbent",
+    "digest": "d85ceebc34a0fabbd7924703e7195ff5e2bedf4df48232d757e4979c31813e2c"
+   },
+   {
+    "job": "137044594.9",
+    "case": "mid-aa",
+    "arm": "hybrid",
+    "tested": "90001",
+    "offset": "199710000",
+    "finite": "87503",
+    "group_drop": "57",
+    "seq_drop": "83613",
+    "matched": "90001",
+    "winner": "incumbent",
+    "digest": "d85ceebc34a0fabbd7924703e7195ff5e2bedf4df48232d757e4979c31813e2c"
+   },
+   {
+    "job": "137044594.10",
+    "case": "late-aa",
+    "arm": "group",
+    "tested": "90001",
+    "offset": "399390000",
+    "finite": "87526",
+    "group_drop": "4545",
+    "seq_drop": "0",
+    "matched": "90001",
+    "winner": "incumbent",
+    "digest": "718053ef8b33f614544776fbf4a52fcc4a9ab38db3043c78bcaa980c6e668d3f"
+   },
+   {
+    "job": "137044594.10",
+    "case": "late-aa",
+    "arm": "hybrid",
+    "tested": "90001",
+    "offset": "399390000",
+    "finite": "87526",
+    "group_drop": "4545",
+    "seq_drop": "80111",
+    "matched": "90001",
+    "winner": "incumbent",
+    "digest": "718053ef8b33f614544776fbf4a52fcc4a9ab38db3043c78bcaa980c6e668d3f"
+   },
+   {
+    "job": "137044594.11",
+    "case": "contender-aa",
+    "arm": "group",
+    "tested": "90001",
+    "offset": "229260000",
+    "finite": "87508",
+    "group_drop": "895",
+    "seq_drop": "0",
+    "matched": "90001",
+    "winner": "incumbent",
+    "digest": "bc1e36c0353434d0f09d49aae22a3a29dd39d626b26bd1ac4ea9de410b0b099c"
+   },
+   {
+    "job": "137044594.11",
+    "case": "contender-aa",
+    "arm": "hybrid",
+    "tested": "90001",
+    "offset": "229260000",
+    "finite": "87508",
+    "group_drop": "895",
+    "seq_drop": "83927",
+    "matched": "90001",
+    "winner": "incumbent",
+    "digest": "bc1e36c0353434d0f09d49aae22a3a29dd39d626b26bd1ac4ea9de410b0b099c"
+   }
+  ],
+  "parity": [
+   {
+    "job": "137046374.1",
+    "case": "start-aa",
+    "arm": "base",
+    "count": "319000",
+    "finite": "0",
+    "group_drop": "0",
+    "seq_drop": "0",
+    "checks": "0",
+    "strict": "FAIL",
+    "different": "2",
+    "ulp": "1",
+    "delta": "3.637978807091713e-12",
+    "scientific": "PASS",
+    "winner": "incumbent",
+    "best": "-4378039.9670601441",
+    "digest": "154f27640cd1a51eb8edd5e9e3c5d08ac17a7d4b1576587e5e3d8f12aef0f5d3"
+   },
+   {
+    "job": "137046374.1",
+    "case": "start-aa",
+    "arm": "group",
+    "count": "319000",
+    "finite": "310176",
+    "group_drop": "304645",
+    "seq_drop": "0",
+    "checks": "0",
+    "strict": "PASS",
+    "different": "0",
+    "ulp": "0",
+    "delta": "0",
+    "scientific": "PASS",
+    "winner": "incumbent",
+    "best": "-4378039.9670601441",
+    "digest": "154f27640cd1a51eb8edd5e9e3c5d08ac17a7d4b1576587e5e3d8f12aef0f5d3"
+   },
+   {
+    "job": "137046374.1",
+    "case": "start-aa",
+    "arm": "filter",
+    "count": "319000",
+    "finite": "0",
+    "group_drop": "0",
+    "seq_drop": "314810",
+    "checks": "0",
+    "strict": "PASS",
+    "different": "0",
+    "ulp": "0",
+    "delta": "0",
+    "scientific": "PASS",
+    "winner": "incumbent",
+    "best": "-4378039.9670601441",
+    "digest": "154f27640cd1a51eb8edd5e9e3c5d08ac17a7d4b1576587e5e3d8f12aef0f5d3"
+   },
+   {
+    "job": "137046374.1",
+    "case": "start-aa",
+    "arm": "hybrid",
+    "count": "319000",
+    "finite": "310176",
+    "group_drop": "304645",
+    "seq_drop": "10165",
+    "checks": "0",
+    "strict": "PASS",
+    "different": "0",
+    "ulp": "0",
+    "delta": "0",
+    "scientific": "PASS",
+    "winner": "incumbent",
+    "best": "-4378039.9670601441",
+    "digest": "154f27640cd1a51eb8edd5e9e3c5d08ac17a7d4b1576587e5e3d8f12aef0f5d3"
+   },
+   {
+    "job": "137046374.2",
+    "case": "empirical-aa",
+    "arm": "base",
+    "count": "977772",
+    "finite": "0",
+    "group_drop": "0",
+    "seq_drop": "0",
+    "checks": "0",
+    "strict": "FAIL",
+    "different": "3",
+    "ulp": "1",
+    "delta": "4.5474735088646412e-13",
+    "scientific": "PASS",
+    "winner": "404757",
+    "best": "-82926.212649087116",
+    "digest": "fe00f11875525099b062fa39af3541dd9447e509d0ff174d3c9f090a991cce22"
+   },
+   {
+    "job": "137046374.2",
+    "case": "empirical-aa",
+    "arm": "group",
+    "count": "977772",
+    "finite": "909203",
+    "group_drop": "217839",
+    "seq_drop": "0",
+    "checks": "0",
+    "strict": "FAIL",
+    "different": "6",
+    "ulp": "1",
+    "delta": "4.5474735088646412e-13",
+    "scientific": "PASS",
+    "winner": "404757",
+    "best": "-82926.212649087116",
+    "digest": "fe00f11875525099b062fa39af3541dd9447e509d0ff174d3c9f090a991cce22"
+   },
+   {
+    "job": "137046374.2",
+    "case": "empirical-aa",
+    "arm": "filter",
+    "count": "977772",
+    "finite": "0",
+    "group_drop": "0",
+    "seq_drop": "970027",
+    "checks": "0",
+    "strict": "FAIL",
+    "different": "6",
+    "ulp": "1",
+    "delta": "4.5474735088646412e-13",
+    "scientific": "PASS",
+    "winner": "404757",
+    "best": "-82926.212649087116",
+    "digest": "fe00f11875525099b062fa39af3541dd9447e509d0ff174d3c9f090a991cce22"
+   },
+   {
+    "job": "137046374.2",
+    "case": "empirical-aa",
+    "arm": "hybrid",
+    "count": "977772",
+    "finite": "909203",
+    "group_drop": "217839",
+    "seq_drop": "752188",
+    "checks": "0",
+    "strict": "FAIL",
+    "different": "4",
+    "ulp": "1",
+    "delta": "4.5474735088646412e-13",
+    "scientific": "PASS",
+    "winner": "404757",
+    "best": "-82926.212649087116",
+    "digest": "fe00f11875525099b062fa39af3541dd9447e509d0ff174d3c9f090a991cce22"
+   }
+  ],
+  "search": [
+   {
+    "job": "137044600.1",
+    "case": "start-dna",
+    "mode": "joint",
+    "paired_seconds": [
+     [
+      13.034823,
+      5.37804412
+     ],
+     [
+      12.0325146,
+      4.67591304
+     ],
+     [
+      15.449245,
+      5.27165648
+     ]
+    ],
+    "digest": "90f435fe861cd1e4c62a4f6d32ec5bea8a3cef5ab1c8ce1992a9dd1d6f8ea3f6",
+    "median_ratio": 0.3886064713355926,
+    "pruned": "310567",
+    "shadow": "310567",
+    "stop": "max-evaluations"
+   },
+   {
+    "job": "137044600.1",
+    "case": "start-dna",
+    "mode": "ranked",
+    "paired_seconds": [
+     [
+      13.8831237,
+      7.65064871
+     ],
+     [
+      12.3126956,
+      7.78602794
+     ],
+     [
+      13.3711897,
+      7.95002347
+     ]
+    ],
+    "digest": "f9e5fa0bac2f2897da71549f4ddc0e0740aa1723a912fb4c4d93218096ca2436",
+    "median_ratio": 0.5945636587595492,
+    "pruned": "309414",
+    "shadow": "309414",
+    "stop": "max-evaluations"
+   },
+   {
+    "job": "137044600.2",
+    "case": "fit-dna",
+    "mode": "joint",
+    "paired_seconds": [
+     [
+      13.3718882,
+      5.82078937
+     ],
+     [
+      13.788519,
+      5.98524691
+     ],
+     [
+      13.5167169,
+      5.72744646
+     ]
+    ],
+    "digest": "045825d82212351f5071b5f7493a053749a927e911a2471cc50dadfe1b0b8c76",
+    "median_ratio": 0.43407467546006934,
+    "pruned": "310631",
+    "shadow": "310631",
+    "stop": "max-evaluations"
+   },
+   {
+    "job": "137044600.2",
+    "case": "fit-dna",
+    "mode": "ranked",
+    "paired_seconds": [
+     [
+      13.6626881,
+      9.07609733
+     ],
+     [
+      12.6044454,
+      8.66654729
+     ],
+     [
+      15.0394554,
+      8.23838685
+     ]
+    ],
+    "digest": "c359010422a11f7d8c8b3142f7f9a1f3d6328b380067bb13233d2f5359f45f6a",
+    "median_ratio": 0.6642980695724144,
+    "pruned": "309413",
+    "shadow": "309413",
+    "stop": "max-evaluations"
+   },
+   {
+    "job": "137044600.3",
+    "case": "start-aa",
+    "mode": "joint",
+    "paired_seconds": [
+     [
+      46.959365,
+      16.6325037
+     ],
+     [
+      47.1400418,
+      16.9179718
+     ],
+     [
+      45.1032786,
+      15.6289389
+     ]
+    ],
+    "digest": "2ca1dba587d3cb89bbcab20c19b855f0dddec0b4f8baaee308ccd8f775eb5bc5",
+    "median_ratio": 0.35418928045555986,
+    "pruned": "310207",
+    "shadow": "310207",
+    "stop": "max-evaluations"
+   },
+   {
+    "job": "137044600.3",
+    "case": "start-aa",
+    "mode": "ranked",
+    "paired_seconds": [
+     [
+      48.687589,
+      26.5681369
+     ],
+     [
+      48.4194406,
+      28.4384323
+     ],
+     [
+      45.6920215,
+      26.2879675
+     ]
+    ],
+    "digest": "8342194fa90385b496db4e7d2cdb57e227c5116c1c9fee06a991770c27ba69d7",
+    "median_ratio": 0.5753294916050059,
+    "pruned": "308905",
+    "shadow": "308905",
+    "stop": "max-evaluations"
+   },
+   {
+    "job": "137044600.4",
+    "case": "fit-aa",
+    "mode": "joint",
+    "paired_seconds": [],
+    "digest": "d54c524ace6061b4e077df7283f67838149fbd619d5d5af98bd5951c7e70db6f",
+    "median_ratio": null,
+    "pruned": "0",
+    "shadow": "0",
+    "stop": "max-evaluations"
+   },
+   {
+    "job": "137044600.4",
+    "case": "fit-aa",
+    "mode": "ranked",
+    "paired_seconds": [],
+    "digest": "013f0a99ac091d9ebc7b336a8fd63a752ee0eeddecb6ea8db4875afc6ed2e8f3",
+    "median_ratio": null,
+    "pruned": "0",
+    "shadow": "0",
+    "stop": "max-evaluations"
+   }
+  ],
+  "replay": [
+   {
+    "job": "137046777.1",
+    "case": "start-dna",
+    "mode": "shared",
+    "paired_seconds": [
+     [
+      18.154428,
+      17.996963
+     ],
+     [
+      19.386968,
+      18.561269
+     ],
+     [
+      19.02609,
+      18.403735
+     ]
+    ],
+    "digest": "638ca78a1f7197ef5f9de244d1cf30a1121347a31767a062ebe5a6fae70cb484",
+    "median_ratio": 0.9672893905158654,
+    "pruned": "166072",
+    "shadow": null,
+    "stop": "count"
+   },
+   {
+    "job": "137046777.2",
+    "case": "mid-dna",
+    "mode": "shared",
+    "paired_seconds": [
+     [
+      23.871073,
+      22.943848
+     ],
+     [
+      23.967098,
+      23.06975
+     ],
+     [
+      24.38351,
+      22.741739
+     ]
+    ],
+    "digest": "f0bb4196d886e8ba783e3e16380353b10e8c43f9fa3ad4f6874cde6f583697ff",
+    "median_ratio": 0.9611569618173427,
+    "pruned": "97790",
+    "shadow": null,
+    "stop": "count"
+   },
+   {
+    "job": "137046777.3",
+    "case": "empirical-dna",
+    "mode": "shared",
+    "paired_seconds": [
+     [
+      12.707656,
+      11.173245
+     ],
+     [
+      13.45373,
+      11.860777
+     ],
+     [
+      13.441506,
+      10.949732
+     ]
+    ],
+    "digest": "21633207b500fd87b862c7b0c69f60013d570b26c2f9c0589b0096ecf10ae0ec",
+    "median_ratio": 0.8792530266793498,
+    "pruned": "889087",
+    "shadow": null,
+    "stop": "end"
+   },
+   {
+    "job": "137046777.6",
+    "case": "start-aa",
+    "mode": "shared",
+    "paired_seconds": [
+     [
+      65.585489,
+      59.804808
+     ],
+     [
+      62.328819,
+      61.226339
+     ],
+     [
+      61.541509,
+      56.737954
+     ]
+    ],
+    "digest": "e3b33642226d2f9bc323905cf13f8d67ebf012df1ff780bfd056d7f350b71761",
+    "median_ratio": 0.921946096576865,
+    "pruned": "165826",
+    "shadow": null,
+    "stop": "count"
+   },
+   {
+    "job": "137046777.7",
+    "case": "mid-aa",
+    "mode": "shared",
+    "paired_seconds": [
+     [
+      62.020821,
+      58.295055
+     ],
+     [
+      66.365992,
+      60.466612
+     ],
+     [
+      64.443324,
+      57.657852
+     ]
+    ],
+    "digest": "d2d887d312f7469fa90a629739e6a2ef542b5c5ceabc4095c7e87a27073e61aa",
+    "median_ratio": 0.9111083881636244,
+    "pruned": "153636",
+    "shadow": null,
+    "stop": "count"
+   },
+   {
+    "job": "137046777.8",
+    "case": "empirical-aa",
+    "mode": "shared",
+    "paired_seconds": [
+     [
+      21.511085,
+      18.333063
+     ],
+     [
+      18.318937,
+      14.805775
+     ],
+     [
+      19.139581,
+      14.892266
+     ]
+    ],
+    "digest": "e401457ca4a0052b13f80a63408c4c896444bc154acec9dca7e1b3a9c92fe5dd",
+    "median_ratio": 0.8082223875763098,
+    "pruned": "893631",
+    "shadow": null,
+    "stop": "end"
+   }
+  ],
+  "changes": [
+   {
+    "job": "137046777.4",
+    "case": "audit-fit-dna",
+    "scenario": "shared",
+    "charged": "40006",
+    "stored": "425",
+    "hit_r": "425",
+    "hit_s": "425",
+    "group_drop": "10635",
+    "stale_rank": "0",
+    "audited_drops": "28839",
+    "sha256": "a7ebdd987f160aec676bb56e96c18f0ea5f5cc5813aa543001fe3a9e4465e3bd"
+   },
+   {
+    "job": "137046777.4",
+    "case": "audit-fit-dna",
+    "scenario": "r_changed",
+    "charged": "40006",
+    "stored": "425",
+    "hit_r": "0",
+    "hit_s": "425",
+    "group_drop": "10924",
+    "stale_rank": "0",
+    "audited_drops": "28958",
+    "sha256": "3021a8f252c34cb4b64393dcd0852bca9ffe795a013b145c4efdb561edd5471f"
+   },
+   {
+    "job": "137046777.4",
+    "case": "audit-fit-dna",
+    "scenario": "s_changed",
+    "charged": "40006",
+    "stored": "425",
+    "hit_r": "425",
+    "hit_s": "0",
+    "group_drop": "0",
+    "stale_rank": "0",
+    "audited_drops": "28419",
+    "sha256": "9006f8d6405730e63d0dfaf10468fb1683fce6822a3203787b134ed00826d374"
+   },
+   {
+    "job": "137046777.4",
+    "case": "audit-fit-dna",
+    "scenario": "both_changed",
+    "charged": "40006",
+    "stored": "425",
+    "hit_r": "0",
+    "hit_s": "0",
+    "group_drop": "0",
+    "stale_rank": "0",
+    "audited_drops": "28620",
+    "sha256": "561d2ce8867b5f4fcdaf9f4a8f5ed1350a32d2c04a0d8793e52633c7819c5b26"
+   },
+   {
+    "job": "137046777.4",
+    "case": "audit-fit-dna",
+    "scenario": "fitted",
+    "charged": "40006",
+    "stored": "425",
+    "hit_r": "0",
+    "hit_s": "0",
+    "group_drop": "0",
+    "stale_rank": "0",
+    "audited_drops": "28827",
+    "sha256": "40b760bf865b40bb2d0489f1c64279ea5ce2c33e48003e3a276c78691ab44343"
+   },
+   {
+    "job": "137046777.5",
+    "case": "audit-empirical-dna",
+    "scenario": "shared",
+    "charged": "24578",
+    "stored": "355",
+    "hit_r": "355",
+    "hit_s": "355",
+    "group_drop": "7499",
+    "stale_rank": "0",
+    "audited_drops": "15469",
+    "sha256": "76c8e80cc80940a194ddf83ec7e5fdc1ab503b6921f78619b1e1897604e859e3"
+   },
+   {
+    "job": "137046777.5",
+    "case": "audit-empirical-dna",
+    "scenario": "r_changed",
+    "charged": "24578",
+    "stored": "355",
+    "hit_r": "0",
+    "hit_s": "355",
+    "group_drop": "4150",
+    "stale_rank": "0",
+    "audited_drops": "15464",
+    "sha256": "39d34e0f2ee5a167cfabd5f1ac3bc1f98ce7a2799e8023fafe476628e3c946df"
+   },
+   {
+    "job": "137046777.5",
+    "case": "audit-empirical-dna",
+    "scenario": "s_changed",
+    "charged": "24578",
+    "stored": "355",
+    "hit_r": "355",
+    "hit_s": "0",
+    "group_drop": "0",
+    "stale_rank": "0",
+    "audited_drops": "15473",
+    "sha256": "3ff274f36a109e2e0ff43de680a2f0fe28b4f58ea3b5a316aa20332074c7c73f"
+   },
+   {
+    "job": "137046777.5",
+    "case": "audit-empirical-dna",
+    "scenario": "both_changed",
+    "charged": "24578",
+    "stored": "355",
+    "hit_r": "0",
+    "hit_s": "0",
+    "group_drop": "0",
+    "stale_rank": "0",
+    "audited_drops": "15465",
+    "sha256": "b0917ce00be0722cc99d4cb8283ed003944c6402f42f1ab5572c5bbb31651aff"
+   },
+   {
+    "job": "137046777.5",
+    "case": "audit-empirical-dna",
+    "scenario": "fitted",
+    "charged": "24578",
+    "stored": "355",
+    "hit_r": "0",
+    "hit_s": "0",
+    "group_drop": "0",
+    "stale_rank": "0",
+    "audited_drops": "15467",
+    "sha256": "efabc62c38d47ae17ceff7dbd9eb2ab6daf5bfc35ce7630d746b11162e20f165"
+   },
+   {
+    "job": "137046777.9",
+    "case": "audit-fit-aa",
+    "scenario": "shared",
+    "charged": "40006",
+    "stored": "443",
+    "hit_r": "443",
+    "hit_s": "443",
+    "group_drop": "9330",
+    "stale_rank": "0",
+    "audited_drops": "23704",
+    "sha256": "695f2e5a4fd99ebe2471dd2d153c1b3681a30e11ec65f512d6b9be87fb92094b"
+   },
+   {
+    "job": "137046777.9",
+    "case": "audit-fit-aa",
+    "scenario": "r_changed",
+    "charged": "40006",
+    "stored": "443",
+    "hit_r": "0",
+    "hit_s": "443",
+    "group_drop": "9578",
+    "stale_rank": "0",
+    "audited_drops": "23518",
+    "sha256": "ddcdac04451411dafd42497f3961992ebc9c48a57dfa6446b672183e989a9538"
+   },
+   {
+    "job": "137046777.9",
+    "case": "audit-fit-aa",
+    "scenario": "s_changed",
+    "charged": "40006",
+    "stored": "443",
+    "hit_r": "443",
+    "hit_s": "0",
+    "group_drop": "0",
+    "stale_rank": "0",
+    "audited_drops": "23649",
+    "sha256": "e54850a7de93e2d7b2abf70bd9833a1cc2bc2434f96ac91b82c40f2221202e11"
+   },
+   {
+    "job": "137046777.9",
+    "case": "audit-fit-aa",
+    "scenario": "both_changed",
+    "charged": "40006",
+    "stored": "443",
+    "hit_r": "0",
+    "hit_s": "0",
+    "group_drop": "0",
+    "stale_rank": "0",
+    "audited_drops": "23472",
+    "sha256": "8bf77f8ae118e95db1632cf61480f6c48684ce63f04b274a26b3631b441b7634"
+   },
+   {
+    "job": "137046777.9",
+    "case": "audit-fit-aa",
+    "scenario": "fitted",
+    "charged": "40006",
+    "stored": "443",
+    "hit_r": "0",
+    "hit_s": "0",
+    "group_drop": "0",
+    "stale_rank": "0",
+    "audited_drops": "23701",
+    "sha256": "bffb0a12b4f0d7c81f6df2774761987c349732506f64176319ac7702f69c0032"
+   },
+   {
+    "job": "137046777.10",
+    "case": "audit-empirical-aa",
+    "scenario": "shared",
+    "charged": "24578",
+    "stored": "355",
+    "hit_r": "355",
+    "hit_s": "355",
+    "group_drop": "7520",
+    "stale_rank": "0",
+    "audited_drops": "15462",
+    "sha256": "ffc35ad729680a4dcf2ae4a734c39a9345fe8c0a77a2067c004b70986e320590"
+   },
+   {
+    "job": "137046777.10",
+    "case": "audit-empirical-aa",
+    "scenario": "r_changed",
+    "charged": "24578",
+    "stored": "355",
+    "hit_r": "0",
+    "hit_s": "355",
+    "group_drop": "4089",
+    "stale_rank": "0",
+    "audited_drops": "15445",
+    "sha256": "b020139d0308b59de5da2a34ef26d63a6a456cd019ab8520d11ff8d7fcc8c63d"
+   },
+   {
+    "job": "137046777.10",
+    "case": "audit-empirical-aa",
+    "scenario": "s_changed",
+    "charged": "24578",
+    "stored": "355",
+    "hit_r": "355",
+    "hit_s": "0",
+    "group_drop": "0",
+    "stale_rank": "0",
+    "audited_drops": "15461",
+    "sha256": "247c2166cf57f008c0f2bff98c3305b652415878906d8a5212d9e1ef2489e253"
+   },
+   {
+    "job": "137046777.10",
+    "case": "audit-empirical-aa",
+    "scenario": "both_changed",
+    "charged": "24578",
+    "stored": "355",
+    "hit_r": "0",
+    "hit_s": "0",
+    "group_drop": "0",
+    "stale_rank": "0",
+    "audited_drops": "15448",
+    "sha256": "4cbb6a002d35afef00c772365fcadf2af78c591f198880316f39dc30c368e0d0"
+   },
+   {
+    "job": "137046777.10",
+    "case": "audit-empirical-aa",
+    "scenario": "fitted",
+    "charged": "24578",
+    "stored": "355",
+    "hit_r": "0",
+    "hit_s": "0",
+    "group_drop": "0",
+    "stale_rank": "0",
+    "audited_drops": "15459",
+    "sha256": "f6c4e786a8d5ecfafe7469ab9bce6ac4ad6c7d46b7bd801f5846c271453afe85"
+   }
+  ]
+ },
+ "actual": [
+  {
+   "job": "137046916.1",
+   "name": "large-x1-b-dna",
+   "score": "-6977936.505329127",
+   "sequence": "-6952927.27898732",
+   "reconciliation": "-25009.22634180715",
+   "rf_truth": "126",
+   "rf_start": "2",
+   "rf_pair": "0",
+   "tree_sha": "2372a79786d944580ffb9030635d23a3812a5256053637db45c7200a65e6fa60",
+   "history_sha": "84afae80da660a9c5ab95a448e8a270fcb98d131640080a370fcc3729095041d",
+   "accepted": "1",
+   "spr": "0",
+   "records": [
+    {
+     "i": 0,
+     "arm": "probe",
+     "wall_s": 11.44,
+     "cpu_s": 33.730000000000004,
+     "other_core_s": 9.440000001788139,
+     "peak_GiB": 10.46240234375,
+     "skipped": 642524
+    },
+    {
+     "i": 1,
+     "arm": "plain",
+     "wall_s": 26.78,
+     "cpu_s": 104.05,
+     "other_core_s": 18.23999999910593,
+     "peak_GiB": 2.6565284729003906,
+     "skipped": 0
+    },
+    {
+     "i": 2,
+     "arm": "plain",
+     "wall_s": 25.53,
+     "cpu_s": 104.17999999999999,
+     "other_core_s": 20.0400000025332,
+     "peak_GiB": 2.656169891357422,
+     "skipped": 0
+    },
+    {
+     "i": 3,
+     "arm": "probe",
+     "wall_s": 10.85,
+     "cpu_s": 31.25,
+     "other_core_s": 14.179999999701977,
+     "peak_GiB": 10.461380004882812,
+     "skipped": 642524
+    },
+    {
+     "i": 4,
+     "arm": "probe",
+     "wall_s": 10.1,
+     "cpu_s": 32.68,
+     "other_core_s": 5.570000000000001,
+     "peak_GiB": 10.459964752197266,
+     "skipped": 642524
+    },
+    {
+     "i": 5,
+     "arm": "plain",
+     "wall_s": 28.84,
+     "cpu_s": 103.69000000000001,
+     "other_core_s": 34.32000000163912,
+     "peak_GiB": 2.6547279357910156,
+     "skipped": 0
+    },
+    {
+     "i": 6,
+     "arm": "plain",
+     "wall_s": 26.27,
+     "cpu_s": 104.29,
+     "other_core_s": 17.909999999254936,
+     "peak_GiB": 2.6561737060546875,
+     "skipped": 0
+    },
+    {
+     "i": 7,
+     "arm": "probe",
+     "wall_s": 10.14,
+     "cpu_s": 33.43,
+     "other_core_s": 1.7499999997019762,
+     "peak_GiB": 10.460029602050781,
+     "skipped": 642524
+    }
+   ],
+   "median_ratio": 0.38599162542824517
+  },
+  {
+   "job": "137046916.2",
+   "name": "resume-large-x1-b-dna",
+   "score": "-6726911.683588284",
+   "sequence": "-6701928.905905959",
+   "reconciliation": "-24982.77768232489",
+   "rf_truth": "4",
+   "rf_start": "0",
+   "rf_pair": "0",
+   "tree_sha": "4f63430e60ccc58d2a126b0d60b2ac966876b00bf0ee6dd959b66e24e3e47f74",
+   "history_sha": "c3424a130f1be62c9c6f6e1b8d72a4bb1434e4331fa329c5bf5e36047ff18fe4",
+   "accepted": "0",
+   "spr": "0",
+   "records": [
+    {
+     "i": 0,
+     "arm": "probe",
+     "wall_s": 15.18,
+     "cpu_s": 41.620000000000005,
+     "other_core_s": 55.05000000178814,
+     "peak_GiB": 10.456279754638672,
+     "skipped": 642654
+    },
+    {
+     "i": 1,
+     "arm": "plain",
+     "wall_s": 33.79,
+     "cpu_s": 101.71000000000001,
+     "other_core_s": 120.34000000074505,
+     "peak_GiB": 2.6574554443359375,
+     "skipped": 0
+    },
+    {
+     "i": 2,
+     "arm": "plain",
+     "wall_s": 34.15,
+     "cpu_s": 102.38,
+     "other_core_s": 128.38999999955297,
+     "peak_GiB": 2.6570091247558594,
+     "skipped": 0
+    },
+    {
+     "i": 3,
+     "arm": "probe",
+     "wall_s": 14.99,
+     "cpu_s": 43.96,
+     "other_core_s": 50.04999999791383,
+     "peak_GiB": 10.456108093261719,
+     "skipped": 642654
+    },
+    {
+     "i": 4,
+     "arm": "probe",
+     "wall_s": 15.44,
+     "cpu_s": 49.5,
+     "other_core_s": 52.12000000104308,
+     "peak_GiB": 10.454368591308594,
+     "skipped": 642654
+    },
+    {
+     "i": 5,
+     "arm": "plain",
+     "wall_s": 30.79,
+     "cpu_s": 103.44,
+     "other_core_s": 99.93000000104308,
+     "peak_GiB": 2.6551361083984375,
+     "skipped": 0
+    },
+    {
+     "i": 6,
+     "arm": "plain",
+     "wall_s": 34.83,
+     "cpu_s": 104.67,
+     "other_core_s": 134.68999999940397,
+     "peak_GiB": 2.653881072998047,
+     "skipped": 0
+    },
+    {
+     "i": 7,
+     "arm": "probe",
+     "wall_s": 15.31,
+     "cpu_s": 45.47,
+     "other_core_s": 54.25000000253319,
+     "peak_GiB": 10.455188751220703,
+     "skipped": 642654
+    }
+   ],
+   "median_ratio": 0.43956359460235434
+  },
+  {
+   "job": "137046916.3",
+   "name": "large-x1-a-aa",
+   "score": "-4368839.401830726",
+   "sequence": "-4343776.212014249",
+   "reconciliation": "-25063.189816477832",
+   "rf_truth": "120",
+   "rf_start": "2",
+   "rf_pair": "0",
+   "tree_sha": "8b3100197ba8deae8d71d947fe376c45a3791c4bf1e966d236582580d1890192",
+   "history_sha": "fbd5eb136683d9b8e69b8845b8cb43a4adc99e510739508e4d8553e455ff59b9",
+   "accepted": "1",
+   "spr": "0",
+   "records": [
+    {
+     "i": 0,
+     "arm": "probe",
+     "wall_s": 34.71,
+     "cpu_s": 100.93,
+     "other_core_s": 90.28000000089406,
+     "peak_GiB": 14.321174621582031,
+     "skipped": 641795
+    },
+    {
+     "i": 1,
+     "arm": "plain",
+     "wall_s": 92.28,
+     "cpu_s": 344.04,
+     "other_core_s": 249.00999999701975,
+     "peak_GiB": 6.196231842041016,
+     "skipped": 0
+    },
+    {
+     "i": 2,
+     "arm": "plain",
+     "wall_s": 91.68,
+     "cpu_s": 341.15999999999997,
+     "other_core_s": 245.30999999880794,
+     "peak_GiB": 6.1989898681640625,
+     "skipped": 0
+    },
+    {
+     "i": 3,
+     "arm": "probe",
+     "wall_s": 35.25,
+     "cpu_s": 99.88,
+     "other_core_s": 102.959999999851,
+     "peak_GiB": 14.319755554199219,
+     "skipped": 641795
+    },
+    {
+     "i": 4,
+     "arm": "probe",
+     "wall_s": 35.74,
+     "cpu_s": 98.27000000000001,
+     "other_core_s": 136.6300000022352,
+     "peak_GiB": 14.324195861816406,
+     "skipped": 641795
+    },
+    {
+     "i": 5,
+     "arm": "plain",
+     "wall_s": 89.47,
+     "cpu_s": 338.34999999999997,
+     "other_core_s": 220.77999999895695,
+     "peak_GiB": 6.197650909423828,
+     "skipped": 0
+    },
+    {
+     "i": 6,
+     "arm": "plain",
+     "wall_s": 89.04,
+     "cpu_s": 336.69,
+     "other_core_s": 228.01000000298023,
+     "peak_GiB": 6.1930999755859375,
+     "skipped": 0
+    },
+    {
+     "i": 7,
+     "arm": "probe",
+     "wall_s": 34.46,
+     "cpu_s": 99.35000000000001,
+     "other_core_s": 111.23999999985098,
+     "peak_GiB": 14.321552276611328,
+     "skipped": 641795
+    }
+   ],
+   "median_ratio": 0.38701707097933513
+  },
+  {
+   "job": "137046916.4",
+   "name": "resume-large-x1-a-aa",
+   "score": "-4221994.839689288",
+   "sequence": "-4196960.858045847",
+   "reconciliation": "-25033.981643441202",
+   "rf_truth": "8",
+   "rf_start": "2",
+   "rf_pair": "0",
+   "tree_sha": "431221180a879c0ac1cead5c988ab06efc990c7b3dc6741eb1f117d4f467af17",
+   "history_sha": "dab5b0bd9c289491876dedf05bbf70d01558fab1c147e4a05807aaae1ece3492",
+   "accepted": "1",
+   "spr": "0",
+   "records": [
+    {
+     "i": 0,
+     "arm": "probe",
+     "wall_s": 89.01,
+     "cpu_s": 363.91999999999996,
+     "other_core_s": 120.2000000010431,
+     "peak_GiB": 6.195697784423828,
+     "skipped": 0
+    },
+    {
+     "i": 1,
+     "arm": "plain",
+     "wall_s": 89.4,
+     "cpu_s": 362.53,
+     "other_core_s": 75.75999999910594,
+     "peak_GiB": 6.192615509033203,
+     "skipped": 0
+    }
+   ],
+   "median_ratio": null
+  }
+ ],
+ "cli_plan_examples": {
+  "large-x1-b-dna": [
+   "runtime/probe",
+   "infer",
+   "--species-tree",
+   "large-x1-b-dna/species.nwk",
+   "--gene-tree",
+   "large-x1-b-dna/start.nwk",
+   "--alignment",
+   "large-x1-b-dna/alignment.fa",
+   "--mapping",
+   "large-x1-b-dna/mapping.tsv",
+   "--datatype",
+   "dna",
+   "--model",
+   "GTR+R4",
+   "--reconciliation",
+   "DTLX",
+   "--parameter-mode",
+   "fixed",
+   "--threads",
+   "8",
+   "--seed",
+   "0",
+   "--root-search",
+   "fixed",
+   "--root-support",
+   "off",
+   "--traceback-mode",
+   "off",
+   "--topology-moves",
+   "spr",
+   "--spr-radius",
+   "0",
+   "--spr-staging",
+   "off",
+   "--spr-batching",
+   "off",
+   "--nni-batching",
+   "off",
+   "--max-evaluations",
+   "680000",
+   "--max-rounds",
+   "1",
+   "--max-wall-seconds",
+   "2400",
+   "--profile-timing",
+   "result/timing0.json",
+   "--prefix",
+   "result/run0",
+   "--progress-log",
+   "result/progress0.jsonl",
+   "--progress-interval",
+   "30",
+   "--x-rate",
+   "fixed:0",
+   "--dtl-parameters",
+   "dna.json",
+   "--branch-optimization",
+   "off",
+   "--free-rate-rates",
+   "0.14820763201446555,0.4483963152962584,1.308584851521291,3.5509692814022684",
+   "--free-rate-weights",
+   "0.3387205763312944,0.28182823445599237,0.23367591484876238,0.1457752743639509",
+   "--exchangeabilities",
+   "1.2005432248255277,4.015139101409023,0.6970205791165599,0.7967129532125016,3.0175013126151895,1",
+   "--frequencies",
+   "0.31052466550152047,0.1903273331530583,0.22989434411017098,0.2692536572352502"
+  ],
+  "resume-large-x1-b-dna": [
+   "runtime/probe",
+   "infer",
+   "--species-tree",
+   "resume-large-x1-b-dna/species.nwk",
+   "--gene-tree",
+   "resume-large-x1-b-dna/start.nwk",
+   "--alignment",
+   "resume-large-x1-b-dna/alignment.fa",
+   "--mapping",
+   "resume-large-x1-b-dna/mapping.tsv",
+   "--datatype",
+   "dna",
+   "--model",
+   "GTR+R4",
+   "--reconciliation",
+   "DTLX",
+   "--parameter-mode",
+   "fixed",
+   "--threads",
+   "8",
+   "--seed",
+   "0",
+   "--root-search",
+   "fixed",
+   "--root-support",
+   "off",
+   "--traceback-mode",
+   "off",
+   "--topology-moves",
+   "spr",
+   "--spr-radius",
+   "0",
+   "--spr-staging",
+   "off",
+   "--spr-batching",
+   "off",
+   "--nni-batching",
+   "off",
+   "--max-evaluations",
+   "680000",
+   "--max-rounds",
+   "1",
+   "--max-wall-seconds",
+   "2400",
+   "--profile-timing",
+   "result/timing0.json",
+   "--prefix",
+   "result/run0",
+   "--progress-log",
+   "result/progress0.jsonl",
+   "--progress-interval",
+   "30",
+   "--x-rate",
+   "fixed:0",
+   "--dtl-parameters",
+   "dna.json",
+   "--branch-optimization",
+   "off",
+   "--free-rate-rates",
+   "0.14820763201446555,0.4483963152962584,1.308584851521291,3.5509692814022684",
+   "--free-rate-weights",
+   "0.3387205763312944,0.28182823445599237,0.23367591484876238,0.1457752743639509",
+   "--exchangeabilities",
+   "1.2005432248255277,4.015139101409023,0.6970205791165599,0.7967129532125016,3.0175013126151895,1",
+   "--frequencies",
+   "0.31052466550152047,0.1903273331530583,0.22989434411017098,0.2692536572352502"
+  ],
+  "large-x1-a-aa": [
+   "runtime/probe",
+   "infer",
+   "--species-tree",
+   "large-x1-a-aa/species.nwk",
+   "--gene-tree",
+   "large-x1-a-aa/start.nwk",
+   "--alignment",
+   "large-x1-a-aa/alignment.fa",
+   "--mapping",
+   "large-x1-a-aa/mapping.tsv",
+   "--datatype",
+   "aa",
+   "--model",
+   "LG+R4",
+   "--reconciliation",
+   "DTLX",
+   "--parameter-mode",
+   "fixed",
+   "--threads",
+   "8",
+   "--seed",
+   "0",
+   "--root-search",
+   "fixed",
+   "--root-support",
+   "off",
+   "--traceback-mode",
+   "off",
+   "--topology-moves",
+   "spr",
+   "--spr-radius",
+   "0",
+   "--spr-staging",
+   "off",
+   "--spr-batching",
+   "off",
+   "--nni-batching",
+   "off",
+   "--max-evaluations",
+   "680000",
+   "--max-rounds",
+   "1",
+   "--max-wall-seconds",
+   "2400",
+   "--profile-timing",
+   "result/timing0.json",
+   "--prefix",
+   "result/run0",
+   "--progress-log",
+   "result/progress0.jsonl",
+   "--progress-interval",
+   "30",
+   "--x-rate",
+   "fixed:0",
+   "--dtl-parameters",
+   "aa.json",
+   "--branch-optimization",
+   "off",
+   "--free-rate-rates",
+   "0.13731480773498894,0.4126574221144735,1.207917253961966,3.277176902050291",
+   "--free-rate-weights",
+   "0.3182108545679704,0.31347442231623485,0.18368169164140388,0.18463303147439086"
+  ],
+  "resume-large-x1-a-aa": [
+   "runtime/probe",
+   "infer",
+   "--species-tree",
+   "resume-large-x1-a-aa/species.nwk",
+   "--gene-tree",
+   "resume-large-x1-a-aa/start.nwk",
+   "--alignment",
+   "resume-large-x1-a-aa/alignment.fa",
+   "--mapping",
+   "resume-large-x1-a-aa/mapping.tsv",
+   "--datatype",
+   "aa",
+   "--model",
+   "LG+R4",
+   "--reconciliation",
+   "DTLX",
+   "--parameter-mode",
+   "fixed",
+   "--threads",
+   "8",
+   "--seed",
+   "0",
+   "--root-search",
+   "fixed",
+   "--root-support",
+   "off",
+   "--traceback-mode",
+   "off",
+   "--topology-moves",
+   "spr",
+   "--spr-radius",
+   "0",
+   "--spr-staging",
+   "off",
+   "--spr-batching",
+   "off",
+   "--nni-batching",
+   "off",
+   "--max-evaluations",
+   "680000",
+   "--max-rounds",
+   "1",
+   "--max-wall-seconds",
+   "2400",
+   "--profile-timing",
+   "result/timing0.json",
+   "--prefix",
+   "result/run0",
+   "--progress-log",
+   "result/progress0.jsonl",
+   "--progress-interval",
+   "30",
+   "--x-rate",
+   "fixed:0",
+   "--dtl-parameters",
+   "aa.json",
+   "--branch-optimization",
+   "off",
+   "--free-rate-rates",
+   "0.13731480773498894,0.4126574221144735,1.207917253961966,3.277176902050291",
+   "--free-rate-weights",
+   "0.3182108545679704,0.31347442231623485,0.18368169164140388,0.18463303147439086"
+  ]
+ },
+ "shared_file_counts": {
+  "clade": 55,
+  "joint": 55,
+  "search": 31,
+  "parity": 25,
+  "replay": 49,
+  "cliwork/actual": 31
+ },
+ "actual_source": "38059c8cc6a0cdfc8872837656070878e6fcca47",
+ "experiment_dates_JST": "2026-12-23/24"
+}
