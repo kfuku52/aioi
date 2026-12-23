@@ -1,3 +1,19 @@
+## December 23 — 0.1.61-dev local delivery checks
+
+RQ-12, RQ-20, RQ-21. Only the CMake project version changed on the
+supplied main snapshot `b016f894` (13 commits beyond `196bed8d`).
+On macOS arm64, Release passed 116/116 CTests in 85.21 s (91 native,
+25 reference) and the installed version contract. Debug passed 91/91
+native tests with ASan and UBSan in 562.42 s. Both builds included
+benchmark targets. All 21 specification files matched the manifest.
+Linux and leak checks remain for CI.
+
+The [five-method comparison](five_method_comparison.md) completed 560/560
+fresh fits. The [delivery audit](validation/main-delivery-061-20261223.json)
+verified all 560 inventories and 1,120 RF distances. All 336 aioi runs
+and traces reported `0.1.61-dev`. All five RF means matched the prior
+ordinary comparison to four decimals.
+
 ## December 23 — Full-site Linux root passes · 0.1.60-dev
 
 M4/M6, RQ-06, RQ-08, RQ-09, RQ-10, RQ-11, RQ-12, RQ-17, RQ-20.
