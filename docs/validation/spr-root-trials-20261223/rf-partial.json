@@ -1,0 +1,56 @@
+[
+  {
+    "case": "large-x1-b-dna",
+    "time": "1h",
+    "true_RF": 4,
+    "vs_start": 132,
+    "vs_previous": 132,
+    "objective": -6648076.696051472,
+    "moves": 10
+  },
+  {
+    "case": "large-x1-b-dna",
+    "time": "6h",
+    "true_RF": 4,
+    "vs_start": 132,
+    "vs_previous": 0,
+    "objective": -6648076.695978305,
+    "moves": 10
+  },
+  {
+    "case": "large-x1-b-dna",
+    "time": "latest",
+    "true_RF": 6,
+    "vs_start": 134,
+    "vs_previous": 2,
+    "objective": -6648076.536260382,
+    "moves": 12
+  },
+  {
+    "case": "large-x1-a-aa",
+    "time": "1h",
+    "true_RF": 6,
+    "vs_start": 128,
+    "vs_previous": 128,
+    "objective": -4209390.709358937,
+    "moves": 8
+  },
+  {
+    "case": "large-x1-a-aa",
+    "time": "6h",
+    "true_RF": 6,
+    "vs_start": 128,
+    "vs_previous": 0,
+    "objective": -4209390.709358937,
+    "moves": 8
+  },
+  {
+    "case": "large-x1-a-aa",
+    "time": "latest",
+    "true_RF": 8,
+    "vs_start": 130,
+    "vs_previous": 6,
+    "objective": -4209389.805356256,
+    "moves": 11
+  }
+]

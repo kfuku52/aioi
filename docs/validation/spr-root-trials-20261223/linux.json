@@ -1,0 +1,2085 @@
+[
+ {
+  "arm": "rev",
+  "task": "137033071.1",
+  "build": "137033070",
+  "source": "9faf7367b8ee655464a85bb0ef2d0194725595bb",
+  "driver": "d531c8a5970471539d739c28054ddfe377521324b0e23bf7903d1303e88e8c0c",
+  "patch": "cda955783fc29b183dd67267e6b712d17931800e36fa6c3a7b5b1a561a9a30b1",
+  "data": "31a7c8a8703a4efd69e1084746d3d0927b3dce20631dd72b897ef4c1ee92dadc",
+  "status": "finished",
+  "plan": {
+   "name": "P",
+   "limit": 1200,
+   "cmds": [
+    [
+     "runtime/probe",
+     "--data",
+     "large-x1-b-dna",
+     "--truth",
+     "--workers",
+     "8",
+     "--tips",
+     "32",
+     "--sites",
+     "64",
+     "--pairs",
+     "3",
+     "--seconds",
+     "60",
+     "--proposal",
+     ".020136879424098877",
+     ".02",
+     ".01"
+    ]
+   ]
+  },
+  "host": "node-d614e",
+  "cpu_model": "Intel(R) Xeon(R) 6966P-C",
+  "program": "917a69fb61cdc3640e788209d441620f4eaed59547b88d07e359dbd7bb693574",
+  "cores": [
+   36,
+   37,
+   52,
+   49,
+   48,
+   34,
+   63,
+   59
+  ],
+  "archive_sha256": "0169dca73851040981d0e2e938b9fcaa190e358f2610679b4bcb468f0570a20c",
+  "exit": [
+   0
+  ]
+ },
+ {
+  "arm": "rev",
+  "task": "137033071.2",
+  "build": "137033070",
+  "source": "9faf7367b8ee655464a85bb0ef2d0194725595bb",
+  "driver": "d531c8a5970471539d739c28054ddfe377521324b0e23bf7903d1303e88e8c0c",
+  "patch": "cda955783fc29b183dd67267e6b712d17931800e36fa6c3a7b5b1a561a9a30b1",
+  "data": "31a7c8a8703a4efd69e1084746d3d0927b3dce20631dd72b897ef4c1ee92dadc",
+  "status": "finished",
+  "plan": {
+   "name": "Q",
+   "limit": 1200,
+   "cmds": [
+    [
+     "runtime/probe",
+     "--data",
+     "large-x1-b-dna",
+     "--truth",
+     "--workers",
+     "8",
+     "--tips",
+     "48",
+     "--sites",
+     "64",
+     "--pairs",
+     "3",
+     "--seconds",
+     "60",
+     "--proposal",
+     ".020769067970395558",
+     ".02",
+     ".01",
+     "--trial",
+     "early"
+    ]
+   ]
+  },
+  "host": "node-257f5",
+  "cpu_model": "Intel(R) Xeon(R) 6966P-C",
+  "program": "917a69fb61cdc3640e788209d441620f4eaed59547b88d07e359dbd7bb693574",
+  "cores": [
+   49,
+   48,
+   45,
+   42,
+   36,
+   34,
+   32,
+   46
+  ],
+  "archive_sha256": "259e6d87d8dbf4577908b7e1951519dd9f961e42720c60b3af196a061f7fbf50",
+  "exit": [
+   0
+  ]
+ },
+ {
+  "arm": "rev",
+  "task": "137033071.3",
+  "build": "137033070",
+  "source": "9faf7367b8ee655464a85bb0ef2d0194725595bb",
+  "driver": "d531c8a5970471539d739c28054ddfe377521324b0e23bf7903d1303e88e8c0c",
+  "patch": "cda955783fc29b183dd67267e6b712d17931800e36fa6c3a7b5b1a561a9a30b1",
+  "data": "31a7c8a8703a4efd69e1084746d3d0927b3dce20631dd72b897ef4c1ee92dadc",
+  "status": "finished",
+  "plan": {
+   "name": "B",
+   "limit": 1200,
+   "cmds": [
+    [
+     "runtime/probe",
+     "--data",
+     "large-x1-b-dna",
+     "--truth",
+     "--workers",
+     "8",
+     "--tips",
+     "24",
+     "--sites",
+     "96",
+     "--pairs",
+     "3",
+     "--seconds",
+     "60",
+     "--trial",
+     "cache"
+    ]
+   ]
+  },
+  "host": "node-d614e",
+  "cpu_model": "Intel(R) Xeon(R) 6966P-C",
+  "program": "917a69fb61cdc3640e788209d441620f4eaed59547b88d07e359dbd7bb693574",
+  "cores": [
+   63,
+   57,
+   62,
+   59,
+   55,
+   53,
+   48,
+   41
+  ],
+  "archive_sha256": "d3b0a3ec47aa10e5430653400b409eacc7aab0565a963076a9559b8dad30e978",
+  "exit": [
+   0
+  ]
+ },
+ {
+  "arm": "rev",
+  "task": "137033071.4",
+  "build": "137033070",
+  "source": "9faf7367b8ee655464a85bb0ef2d0194725595bb",
+  "driver": "d531c8a5970471539d739c28054ddfe377521324b0e23bf7903d1303e88e8c0c",
+  "patch": "cda955783fc29b183dd67267e6b712d17931800e36fa6c3a7b5b1a561a9a30b1",
+  "data": "31a7c8a8703a4efd69e1084746d3d0927b3dce20631dd72b897ef4c1ee92dadc",
+  "status": "finished",
+  "plan": {
+   "name": "M",
+   "limit": 1200,
+   "cmds": [
+    [
+     "runtime/probe",
+     "--data",
+     "large-x1-b-dna",
+     "--truth",
+     "--workers",
+     "8",
+     "--tips",
+     "32",
+     "--sites",
+     "64",
+     "--pairs",
+     "3",
+     "--seconds",
+     "60",
+     "--fit",
+     "ml"
+    ]
+   ]
+  },
+  "host": "node-257f5",
+  "cpu_model": "Intel(R) Xeon(R) 6966P-C",
+  "program": "917a69fb61cdc3640e788209d441620f4eaed59547b88d07e359dbd7bb693574",
+  "cores": [
+   49,
+   62,
+   47,
+   37,
+   46,
+   35,
+   59,
+   39
+  ],
+  "archive_sha256": "1216d3473bdc980f5f29e493d6a0c8e3c9ccafc195b3666d05038a274367a8d7",
+  "exit": [
+   0
+  ]
+ },
+ {
+  "arm": "rev",
+  "task": "137033071.5",
+  "build": "137033070",
+  "source": "9faf7367b8ee655464a85bb0ef2d0194725595bb",
+  "driver": "d531c8a5970471539d739c28054ddfe377521324b0e23bf7903d1303e88e8c0c",
+  "patch": "cda955783fc29b183dd67267e6b712d17931800e36fa6c3a7b5b1a561a9a30b1",
+  "data": "31a7c8a8703a4efd69e1084746d3d0927b3dce20631dd72b897ef4c1ee92dadc",
+  "status": "finished",
+  "plan": {
+   "name": "Z",
+   "limit": 1200,
+   "cmds": [
+    [
+     "runtime/probe",
+     "--data",
+     "large-x1-b-dna",
+     "--truth",
+     "--workers",
+     "8",
+     "--tips",
+     "24",
+     "--sites",
+     "96",
+     "--pairs",
+     "3",
+     "--seconds",
+     "60",
+     "--proposal",
+     ".028541149920201854",
+     "0",
+     ".01"
+    ]
+   ]
+  },
+  "host": "node-d614e",
+  "cpu_model": "Intel(R) Xeon(R) 6966P-C",
+  "program": "917a69fb61cdc3640e788209d441620f4eaed59547b88d07e359dbd7bb693574",
+  "cores": [
+   62,
+   39,
+   37,
+   35,
+   59,
+   57,
+   55,
+   49
+  ],
+  "archive_sha256": "435dd50788a43aea5757cde5a2e08621fa587c266f48fd120f8090c81c7575a8",
+  "exit": [
+   0
+  ]
+ },
+ {
+  "arm": "rev",
+  "task": "137033071.6",
+  "build": "137033070",
+  "source": "9faf7367b8ee655464a85bb0ef2d0194725595bb",
+  "driver": "d531c8a5970471539d739c28054ddfe377521324b0e23bf7903d1303e88e8c0c",
+  "patch": "cda955783fc29b183dd67267e6b712d17931800e36fa6c3a7b5b1a561a9a30b1",
+  "data": "31a7c8a8703a4efd69e1084746d3d0927b3dce20631dd72b897ef4c1ee92dadc",
+  "status": "finished",
+  "plan": {
+   "name": "A",
+   "limit": 1200,
+   "cmds": [
+    [
+     "runtime/probe",
+     "--data",
+     "large-x1-a-aa",
+     "--truth",
+     "--workers",
+     "8",
+     "--tips",
+     "24",
+     "--sites",
+     "32",
+     "--pairs",
+     "3",
+     "--seconds",
+     "60",
+     "--type",
+     "aa",
+     "--trial",
+     "cache"
+    ]
+   ]
+  },
+  "host": "node-257f5",
+  "cpu_model": "Intel(R) Xeon(R) 6966P-C",
+  "program": "917a69fb61cdc3640e788209d441620f4eaed59547b88d07e359dbd7bb693574",
+  "cores": [
+   48,
+   62,
+   46,
+   55,
+   49,
+   63,
+   57,
+   52
+  ],
+  "archive_sha256": "ee9c0b42ba20133c30659dd0afee758e6b66a9fd5d0cbf7db625f46fbc997ef1",
+  "exit": [
+   0
+  ]
+ },
+ {
+  "arm": "spl",
+  "task": "137033114.1",
+  "build": "137033112",
+  "source": "9faf7367b8ee655464a85bb0ef2d0194725595bb",
+  "driver": "a4c6b683c9ef424dbfbe6ffdc4c640760351d37de4f2f2257e9afea9fa2c516a",
+  "patch": "78d14c036bdb4cd8a342f89919e85768e18c6dcd9558cf73a634022b830cc762",
+  "data": "31a7c8a8703a4efd69e1084746d3d0927b3dce20631dd72b897ef4c1ee92dadc",
+  "status": "finished",
+  "plan": {
+   "name": "orig-dna-319000-4",
+   "limit": 2800,
+   "cmds": [
+    [
+     "runtime/probe",
+     "large-x1-b-dna",
+     "dna",
+     "319000",
+     "8",
+     "3",
+     "0",
+     "0",
+     "4"
+    ]
+   ]
+  },
+  "host": "node-d614e",
+  "cpu_model": "Intel(R) Xeon(R) 6966P-C",
+  "program": "8bd72b9b95cfff1e2e34b2ebdea13fd5d9bd6508d2363edb03a90e3f6cb7b8c0",
+  "cores": [
+   59,
+   63,
+   60,
+   58,
+   55,
+   37,
+   62,
+   57
+  ],
+  "archive_sha256": "e69caec719d8ceeefb8b7159558857462a4ca79c364cb7e824e3e8ca5458660a",
+  "exit": [
+   0
+  ]
+ },
+ {
+  "arm": "spl",
+  "task": "137033114.2",
+  "build": "137033112",
+  "source": "9faf7367b8ee655464a85bb0ef2d0194725595bb",
+  "driver": "a4c6b683c9ef424dbfbe6ffdc4c640760351d37de4f2f2257e9afea9fa2c516a",
+  "patch": "78d14c036bdb4cd8a342f89919e85768e18c6dcd9558cf73a634022b830cc762",
+  "data": "31a7c8a8703a4efd69e1084746d3d0927b3dce20631dd72b897ef4c1ee92dadc",
+  "status": "finished",
+  "plan": {
+   "name": "orig-aa-319000-4",
+   "limit": 2800,
+   "cmds": [
+    [
+     "runtime/probe",
+     "large-x1-a-aa",
+     "aa",
+     "319000",
+     "8",
+     "3",
+     "0",
+     "0",
+     "4"
+    ]
+   ]
+  },
+  "host": "node-2f398",
+  "cpu_model": "Intel(R) Xeon(R) 6966P-C",
+  "program": "8bd72b9b95cfff1e2e34b2ebdea13fd5d9bd6508d2363edb03a90e3f6cb7b8c0",
+  "cores": [
+   92,
+   89,
+   82,
+   78,
+   73,
+   66,
+   77,
+   93
+  ],
+  "archive_sha256": "cf8eeaa3dc9dd42fd60b89fd23d5f22102330ecbaa625e13bde8053902d12a86",
+  "exit": [
+   0
+  ]
+ },
+ {
+  "arm": "spl",
+  "task": "137033114.3",
+  "build": "137033112",
+  "source": "9faf7367b8ee655464a85bb0ef2d0194725595bb",
+  "driver": "a4c6b683c9ef424dbfbe6ffdc4c640760351d37de4f2f2257e9afea9fa2c516a",
+  "patch": "78d14c036bdb4cd8a342f89919e85768e18c6dcd9558cf73a634022b830cc762",
+  "data": "31a7c8a8703a4efd69e1084746d3d0927b3dce20631dd72b897ef4c1ee92dadc",
+  "status": "finished",
+  "plan": {
+   "name": "snapshot-dna-319000-4",
+   "limit": 2800,
+   "cmds": [
+    [
+     "runtime/probe",
+     "resume-large-x1-b-dna",
+     "dna",
+     "319000",
+     "8",
+     "3",
+     "0",
+     "0",
+     "4"
+    ]
+   ]
+  },
+  "host": "node-257f5",
+  "cpu_model": "Intel(R) Xeon(R) 6966P-C",
+  "program": "8bd72b9b95cfff1e2e34b2ebdea13fd5d9bd6508d2363edb03a90e3f6cb7b8c0",
+  "cores": [
+   61,
+   59,
+   37,
+   55,
+   53,
+   52,
+   50,
+   36
+  ],
+  "archive_sha256": "7fb617cb1dad0ed03738d36c237a3279f383e46b18699734f72fdead7460893e",
+  "exit": [
+   0
+  ]
+ },
+ {
+  "arm": "spl",
+  "task": "137033114.4",
+  "build": "137033112",
+  "source": "9faf7367b8ee655464a85bb0ef2d0194725595bb",
+  "driver": "a4c6b683c9ef424dbfbe6ffdc4c640760351d37de4f2f2257e9afea9fa2c516a",
+  "patch": "78d14c036bdb4cd8a342f89919e85768e18c6dcd9558cf73a634022b830cc762",
+  "data": "31a7c8a8703a4efd69e1084746d3d0927b3dce20631dd72b897ef4c1ee92dadc",
+  "status": "failed",
+  "plan": {
+   "name": "snapshot-aa-319000-4",
+   "limit": 2800,
+   "cmds": [
+    [
+     "runtime/probe",
+     "resume-large-x1-a-aa",
+     "aa",
+     "319000",
+     "8",
+     "3",
+     "0",
+     "0",
+     "4"
+    ]
+   ]
+  },
+  "error": "exit 1",
+  "host": "node-abe13",
+  "cpu_model": "Intel(R) Xeon(R) 6966P-C",
+  "program": "8bd72b9b95cfff1e2e34b2ebdea13fd5d9bd6508d2363edb03a90e3f6cb7b8c0",
+  "cores": [
+   46,
+   32,
+   58,
+   56,
+   45,
+   54,
+   40,
+   63
+  ],
+  "archive_sha256": "bbeb0be358d86daff64afe627f1984ef9a1224c9ad26e93941fa7c1ac05009cf",
+  "exit": [
+   1
+  ],
+  "why": "probe failed: Use a positive-length source (no zero-edge shortcuts in this probe)\n"
+ },
+ {
+  "arm": "spl",
+  "task": "137033114.5",
+  "build": "137033112",
+  "source": "9faf7367b8ee655464a85bb0ef2d0194725595bb",
+  "driver": "a4c6b683c9ef424dbfbe6ffdc4c640760351d37de4f2f2257e9afea9fa2c516a",
+  "patch": "78d14c036bdb4cd8a342f89919e85768e18c6dcd9558cf73a634022b830cc762",
+  "data": "31a7c8a8703a4efd69e1084746d3d0927b3dce20631dd72b897ef4c1ee92dadc",
+  "status": "finished",
+  "plan": {
+   "name": "snapshot-dna-319000-2",
+   "limit": 2800,
+   "cmds": [
+    [
+     "runtime/probe",
+     "resume-large-x1-b-dna",
+     "dna",
+     "319000",
+     "8",
+     "3",
+     "0",
+     "0",
+     "2"
+    ]
+   ]
+  },
+  "host": "node-f3eaa",
+  "cpu_model": "AMD EPYC 9654 96-Core Processor",
+  "program": "8bd72b9b95cfff1e2e34b2ebdea13fd5d9bd6508d2363edb03a90e3f6cb7b8c0",
+  "cores": [
+   62,
+   50,
+   46,
+   56,
+   49,
+   38,
+   55,
+   47
+  ],
+  "archive_sha256": "92c9068b6ed6a2ad16f5789b20fa4421babbfb2cc5079505e1d862bbae255bd8",
+  "exit": [
+   0
+  ]
+ },
+ {
+  "arm": "spl",
+  "task": "137033114.6",
+  "build": "137033112",
+  "source": "9faf7367b8ee655464a85bb0ef2d0194725595bb",
+  "driver": "a4c6b683c9ef424dbfbe6ffdc4c640760351d37de4f2f2257e9afea9fa2c516a",
+  "patch": "78d14c036bdb4cd8a342f89919e85768e18c6dcd9558cf73a634022b830cc762",
+  "data": "31a7c8a8703a4efd69e1084746d3d0927b3dce20631dd72b897ef4c1ee92dadc",
+  "status": "failed",
+  "plan": {
+   "name": "snapshot-aa-319000-2",
+   "limit": 2800,
+   "cmds": [
+    [
+     "runtime/probe",
+     "resume-large-x1-a-aa",
+     "aa",
+     "319000",
+     "8",
+     "3",
+     "0",
+     "0",
+     "2"
+    ]
+   ]
+  },
+  "error": "exit 1",
+  "host": "node-257f5",
+  "cpu_model": "Intel(R) Xeon(R) 6966P-C",
+  "program": "8bd72b9b95cfff1e2e34b2ebdea13fd5d9bd6508d2363edb03a90e3f6cb7b8c0",
+  "cores": [
+   60,
+   46,
+   63,
+   59,
+   55,
+   43,
+   54,
+   37
+  ],
+  "archive_sha256": "2100164ed10e4c63c3fc38a568d6c2d036798f6444af62e1096387c32d724fdf",
+  "exit": [
+   1
+  ],
+  "why": "probe failed: Use a positive-length source (no zero-edge shortcuts in this probe)\n"
+ },
+ {
+  "arm": "spl",
+  "task": "137033114.7",
+  "build": "137033112",
+  "source": "9faf7367b8ee655464a85bb0ef2d0194725595bb",
+  "driver": "a4c6b683c9ef424dbfbe6ffdc4c640760351d37de4f2f2257e9afea9fa2c516a",
+  "patch": "78d14c036bdb4cd8a342f89919e85768e18c6dcd9558cf73a634022b830cc762",
+  "data": "31a7c8a8703a4efd69e1084746d3d0927b3dce20631dd72b897ef4c1ee92dadc",
+  "status": "finished",
+  "plan": {
+   "name": "snapshot-dna-200000-3",
+   "limit": 2800,
+   "cmds": [
+    [
+     "runtime/probe",
+     "resume-large-x1-b-dna",
+     "dna",
+     "200000",
+     "8",
+     "2",
+     "0",
+     "0",
+     "3"
+    ]
+   ]
+  },
+  "host": "node-96dc3",
+  "cpu_model": "Intel(R) Xeon(R) 6966P-C",
+  "program": "8bd72b9b95cfff1e2e34b2ebdea13fd5d9bd6508d2363edb03a90e3f6cb7b8c0",
+  "cores": [
+   52,
+   54,
+   49,
+   57,
+   55,
+   50,
+   59,
+   48
+  ],
+  "archive_sha256": "50993b749063f2ca77ebe404ddfbc7f3c1134c1740afc370901f917a7f776e15",
+  "exit": [
+   0
+  ]
+ },
+ {
+  "arm": "spl",
+  "task": "137033114.8",
+  "build": "137033112",
+  "source": "9faf7367b8ee655464a85bb0ef2d0194725595bb",
+  "driver": "a4c6b683c9ef424dbfbe6ffdc4c640760351d37de4f2f2257e9afea9fa2c516a",
+  "patch": "78d14c036bdb4cd8a342f89919e85768e18c6dcd9558cf73a634022b830cc762",
+  "data": "31a7c8a8703a4efd69e1084746d3d0927b3dce20631dd72b897ef4c1ee92dadc",
+  "status": "failed",
+  "plan": {
+   "name": "snapshot-aa-200000-3",
+   "limit": 2800,
+   "cmds": [
+    [
+     "runtime/probe",
+     "resume-large-x1-a-aa",
+     "aa",
+     "200000",
+     "8",
+     "2",
+     "0",
+     "0",
+     "3"
+    ]
+   ]
+  },
+  "error": "exit 1",
+  "host": "node-7dff8",
+  "cpu_model": "AMD EPYC 9654 96-Core Processor",
+  "program": "8bd72b9b95cfff1e2e34b2ebdea13fd5d9bd6508d2363edb03a90e3f6cb7b8c0",
+  "cores": [
+   57,
+   51,
+   49,
+   40,
+   34,
+   32,
+   47,
+   44
+  ],
+  "archive_sha256": "61623f472c9841d7a1c977702939c778a8e2ac6f06ba42e9a9e222e11e0636e3",
+  "exit": [
+   1
+  ],
+  "why": "probe failed: Use a positive-length source (no zero-edge shortcuts in this probe)\n"
+ },
+ {
+  "arm": "buf",
+  "task": "137033153.1",
+  "build": "137033152",
+  "source": "9faf7367b8ee655464a85bb0ef2d0194725595bb",
+  "driver": "ac802f34cf4a5619cd0e6890a6939474c00a871ba036ecedd0dfe46d3a80602e",
+  "patch": "781b4a98747d14a16c29f79b5954034c0911a0fd353ba053be1d7bebb721e60e",
+  "data": "31a7c8a8703a4efd69e1084746d3d0927b3dce20631dd72b897ef4c1ee92dadc",
+  "status": "build_failed",
+  "plan": {
+   "name": "plain-dna",
+   "limit": 300,
+   "cmds": [
+    [
+     "runtime/plain",
+     "floored-OG0000042-dna",
+     "dna",
+     "8",
+     "2000000",
+     "plain"
+    ],
+    [
+     "runtime/probe",
+     "floored-OG0000042-dna",
+     "dna",
+     "8",
+     "2000000",
+     "plain",
+     "result/0.out"
+    ],
+    [
+     "runtime/probe",
+     "floored-OG0000042-dna",
+     "dna",
+     "8",
+     "2000000",
+     "plain",
+     "result/0.out"
+    ],
+    [
+     "runtime/plain",
+     "floored-OG0000042-dna",
+     "dna",
+     "8",
+     "2000000",
+     "plain",
+     "result/0.out"
+    ],
+    [
+     "runtime/plain",
+     "floored-OG0000042-dna",
+     "dna",
+     "8",
+     "2000000",
+     "plain",
+     "result/0.out"
+    ],
+    [
+     "runtime/probe",
+     "floored-OG0000042-dna",
+     "dna",
+     "8",
+     "2000000",
+     "plain",
+     "result/0.out"
+    ],
+    [
+     "runtime/probe",
+     "floored-OG0000042-dna",
+     "dna",
+     "8",
+     "2000000",
+     "plain",
+     "result/0.out"
+    ],
+    [
+     "runtime/plain",
+     "floored-OG0000042-dna",
+     "dna",
+     "8",
+     "2000000",
+     "plain",
+     "result/0.out"
+    ],
+    [
+     "runtime/plain",
+     "floored-OG0000042-dna",
+     "dna",
+     "8",
+     "2000000",
+     "plain",
+     "result/0.out"
+    ],
+    [
+     "runtime/probe",
+     "floored-OG0000042-dna",
+     "dna",
+     "8",
+     "2000000",
+     "plain",
+     "result/0.out"
+    ],
+    [
+     "runtime/probe",
+     "floored-OG0000042-dna",
+     "dna",
+     "8",
+     "2000000",
+     "plain",
+     "result/0.out"
+    ],
+    [
+     "runtime/plain",
+     "floored-OG0000042-dna",
+     "dna",
+     "8",
+     "2000000",
+     "plain",
+     "result/0.out"
+    ]
+   ]
+  },
+  "why": "Wrong source subdirectory in touch after successful first link; no measurements. Retried as raw."
+ },
+ {
+  "arm": "buf",
+  "task": "137033153.2",
+  "build": "137033152",
+  "source": "9faf7367b8ee655464a85bb0ef2d0194725595bb",
+  "driver": "ac802f34cf4a5619cd0e6890a6939474c00a871ba036ecedd0dfe46d3a80602e",
+  "patch": "781b4a98747d14a16c29f79b5954034c0911a0fd353ba053be1d7bebb721e60e",
+  "data": "31a7c8a8703a4efd69e1084746d3d0927b3dce20631dd72b897ef4c1ee92dadc",
+  "status": "build_failed",
+  "plan": {
+   "name": "plain-aa",
+   "limit": 300,
+   "cmds": [
+    [
+     "runtime/probe",
+     "floored-OG0000042-aa",
+     "aa",
+     "8",
+     "2000000",
+     "plain"
+    ],
+    [
+     "runtime/plain",
+     "floored-OG0000042-aa",
+     "aa",
+     "8",
+     "2000000",
+     "plain",
+     "result/0.out"
+    ],
+    [
+     "runtime/plain",
+     "floored-OG0000042-aa",
+     "aa",
+     "8",
+     "2000000",
+     "plain",
+     "result/0.out"
+    ],
+    [
+     "runtime/probe",
+     "floored-OG0000042-aa",
+     "aa",
+     "8",
+     "2000000",
+     "plain",
+     "result/0.out"
+    ],
+    [
+     "runtime/probe",
+     "floored-OG0000042-aa",
+     "aa",
+     "8",
+     "2000000",
+     "plain",
+     "result/0.out"
+    ],
+    [
+     "runtime/plain",
+     "floored-OG0000042-aa",
+     "aa",
+     "8",
+     "2000000",
+     "plain",
+     "result/0.out"
+    ],
+    [
+     "runtime/plain",
+     "floored-OG0000042-aa",
+     "aa",
+     "8",
+     "2000000",
+     "plain",
+     "result/0.out"
+    ],
+    [
+     "runtime/probe",
+     "floored-OG0000042-aa",
+     "aa",
+     "8",
+     "2000000",
+     "plain",
+     "result/0.out"
+    ],
+    [
+     "runtime/probe",
+     "floored-OG0000042-aa",
+     "aa",
+     "8",
+     "2000000",
+     "plain",
+     "result/0.out"
+    ],
+    [
+     "runtime/plain",
+     "floored-OG0000042-aa",
+     "aa",
+     "8",
+     "2000000",
+     "plain",
+     "result/0.out"
+    ],
+    [
+     "runtime/plain",
+     "floored-OG0000042-aa",
+     "aa",
+     "8",
+     "2000000",
+     "plain",
+     "result/0.out"
+    ],
+    [
+     "runtime/probe",
+     "floored-OG0000042-aa",
+     "aa",
+     "8",
+     "2000000",
+     "plain",
+     "result/0.out"
+    ]
+   ]
+  },
+  "why": "Wrong source subdirectory in touch after successful first link; no measurements. Retried as raw."
+ },
+ {
+  "arm": "buf",
+  "task": "137033153.3",
+  "build": "137033152",
+  "source": "9faf7367b8ee655464a85bb0ef2d0194725595bb",
+  "driver": "ac802f34cf4a5619cd0e6890a6939474c00a871ba036ecedd0dfe46d3a80602e",
+  "patch": "781b4a98747d14a16c29f79b5954034c0911a0fd353ba053be1d7bebb721e60e",
+  "data": "31a7c8a8703a4efd69e1084746d3d0927b3dce20631dd72b897ef4c1ee92dadc",
+  "status": "build_failed",
+  "plan": {
+   "name": "fits8-dna",
+   "limit": 300,
+   "cmds": [
+    [
+     "runtime/plain",
+     "floored-OG0000042-dna",
+     "dna",
+     "8",
+     "2000000",
+     "fits8"
+    ],
+    [
+     "runtime/probe",
+     "floored-OG0000042-dna",
+     "dna",
+     "8",
+     "2000000",
+     "fits8",
+     "result/0.out"
+    ],
+    [
+     "runtime/probe",
+     "floored-OG0000042-dna",
+     "dna",
+     "8",
+     "2000000",
+     "fits8",
+     "result/0.out"
+    ],
+    [
+     "runtime/plain",
+     "floored-OG0000042-dna",
+     "dna",
+     "8",
+     "2000000",
+     "fits8",
+     "result/0.out"
+    ],
+    [
+     "runtime/plain",
+     "floored-OG0000042-dna",
+     "dna",
+     "8",
+     "2000000",
+     "fits8",
+     "result/0.out"
+    ],
+    [
+     "runtime/probe",
+     "floored-OG0000042-dna",
+     "dna",
+     "8",
+     "2000000",
+     "fits8",
+     "result/0.out"
+    ]
+   ]
+  },
+  "why": "Wrong source subdirectory in touch after successful first link; no measurements. Retried as raw."
+ },
+ {
+  "arm": "buf",
+  "task": "137033153.4",
+  "build": "137033152",
+  "source": "9faf7367b8ee655464a85bb0ef2d0194725595bb",
+  "driver": "ac802f34cf4a5619cd0e6890a6939474c00a871ba036ecedd0dfe46d3a80602e",
+  "patch": "781b4a98747d14a16c29f79b5954034c0911a0fd353ba053be1d7bebb721e60e",
+  "data": "31a7c8a8703a4efd69e1084746d3d0927b3dce20631dd72b897ef4c1ee92dadc",
+  "status": "build_failed",
+  "plan": {
+   "name": "fits8-aa",
+   "limit": 300,
+   "cmds": [
+    [
+     "runtime/probe",
+     "floored-OG0000042-aa",
+     "aa",
+     "8",
+     "2000000",
+     "fits8"
+    ],
+    [
+     "runtime/plain",
+     "floored-OG0000042-aa",
+     "aa",
+     "8",
+     "2000000",
+     "fits8",
+     "result/0.out"
+    ],
+    [
+     "runtime/plain",
+     "floored-OG0000042-aa",
+     "aa",
+     "8",
+     "2000000",
+     "fits8",
+     "result/0.out"
+    ],
+    [
+     "runtime/probe",
+     "floored-OG0000042-aa",
+     "aa",
+     "8",
+     "2000000",
+     "fits8",
+     "result/0.out"
+    ],
+    [
+     "runtime/probe",
+     "floored-OG0000042-aa",
+     "aa",
+     "8",
+     "2000000",
+     "fits8",
+     "result/0.out"
+    ],
+    [
+     "runtime/plain",
+     "floored-OG0000042-aa",
+     "aa",
+     "8",
+     "2000000",
+     "fits8",
+     "result/0.out"
+    ]
+   ]
+  },
+  "why": "Wrong source subdirectory in touch after successful first link; no measurements. Retried as raw."
+ },
+ {
+  "arm": "raw",
+  "task": "137033183.1",
+  "build": "137033182",
+  "source": "9faf7367b8ee655464a85bb0ef2d0194725595bb",
+  "driver": "ac802f34cf4a5619cd0e6890a6939474c00a871ba036ecedd0dfe46d3a80602e",
+  "patch": "781b4a98747d14a16c29f79b5954034c0911a0fd353ba053be1d7bebb721e60e",
+  "data": "31a7c8a8703a4efd69e1084746d3d0927b3dce20631dd72b897ef4c1ee92dadc",
+  "status": "finished",
+  "plan": {
+   "name": "plain-dna",
+   "limit": 300,
+   "cmds": [
+    [
+     "runtime/plain",
+     "floored-OG0000042-dna",
+     "dna",
+     "8",
+     "2000000",
+     "plain"
+    ],
+    [
+     "runtime/probe",
+     "floored-OG0000042-dna",
+     "dna",
+     "8",
+     "2000000",
+     "plain",
+     "result/0.out"
+    ],
+    [
+     "runtime/probe",
+     "floored-OG0000042-dna",
+     "dna",
+     "8",
+     "2000000",
+     "plain",
+     "result/0.out"
+    ],
+    [
+     "runtime/plain",
+     "floored-OG0000042-dna",
+     "dna",
+     "8",
+     "2000000",
+     "plain",
+     "result/0.out"
+    ],
+    [
+     "runtime/plain",
+     "floored-OG0000042-dna",
+     "dna",
+     "8",
+     "2000000",
+     "plain",
+     "result/0.out"
+    ],
+    [
+     "runtime/probe",
+     "floored-OG0000042-dna",
+     "dna",
+     "8",
+     "2000000",
+     "plain",
+     "result/0.out"
+    ],
+    [
+     "runtime/probe",
+     "floored-OG0000042-dna",
+     "dna",
+     "8",
+     "2000000",
+     "plain",
+     "result/0.out"
+    ],
+    [
+     "runtime/plain",
+     "floored-OG0000042-dna",
+     "dna",
+     "8",
+     "2000000",
+     "plain",
+     "result/0.out"
+    ],
+    [
+     "runtime/plain",
+     "floored-OG0000042-dna",
+     "dna",
+     "8",
+     "2000000",
+     "plain",
+     "result/0.out"
+    ],
+    [
+     "runtime/probe",
+     "floored-OG0000042-dna",
+     "dna",
+     "8",
+     "2000000",
+     "plain",
+     "result/0.out"
+    ],
+    [
+     "runtime/probe",
+     "floored-OG0000042-dna",
+     "dna",
+     "8",
+     "2000000",
+     "plain",
+     "result/0.out"
+    ],
+    [
+     "runtime/plain",
+     "floored-OG0000042-dna",
+     "dna",
+     "8",
+     "2000000",
+     "plain",
+     "result/0.out"
+    ]
+   ]
+  },
+  "host": "node-15268",
+  "cpu_model": "AMD EPYC 9654 96-Core Processor",
+  "program": "2b8cd378a12e5fd9bee0b18e96e94d02772298c2588808d3ebb33b62fa5c0b0e",
+  "baseline": "f56f0d60083698ee668a197a55f949bcb97127d9f95529c65300baa7b93ab2d1",
+  "cores": [
+   94,
+   80,
+   73,
+   71,
+   89,
+   86,
+   78,
+   64
+  ],
+  "archive_sha256": "fbfac6977d3d4e56d1050621c1eb602d02048c31da4f88228b1d0c973d302c25",
+  "exit": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "arm": "raw",
+  "task": "137033183.2",
+  "build": "137033182",
+  "source": "9faf7367b8ee655464a85bb0ef2d0194725595bb",
+  "driver": "ac802f34cf4a5619cd0e6890a6939474c00a871ba036ecedd0dfe46d3a80602e",
+  "patch": "781b4a98747d14a16c29f79b5954034c0911a0fd353ba053be1d7bebb721e60e",
+  "data": "31a7c8a8703a4efd69e1084746d3d0927b3dce20631dd72b897ef4c1ee92dadc",
+  "status": "finished",
+  "plan": {
+   "name": "plain-aa",
+   "limit": 300,
+   "cmds": [
+    [
+     "runtime/probe",
+     "floored-OG0000042-aa",
+     "aa",
+     "8",
+     "2000000",
+     "plain"
+    ],
+    [
+     "runtime/plain",
+     "floored-OG0000042-aa",
+     "aa",
+     "8",
+     "2000000",
+     "plain",
+     "result/0.out"
+    ],
+    [
+     "runtime/plain",
+     "floored-OG0000042-aa",
+     "aa",
+     "8",
+     "2000000",
+     "plain",
+     "result/0.out"
+    ],
+    [
+     "runtime/probe",
+     "floored-OG0000042-aa",
+     "aa",
+     "8",
+     "2000000",
+     "plain",
+     "result/0.out"
+    ],
+    [
+     "runtime/probe",
+     "floored-OG0000042-aa",
+     "aa",
+     "8",
+     "2000000",
+     "plain",
+     "result/0.out"
+    ],
+    [
+     "runtime/plain",
+     "floored-OG0000042-aa",
+     "aa",
+     "8",
+     "2000000",
+     "plain",
+     "result/0.out"
+    ],
+    [
+     "runtime/plain",
+     "floored-OG0000042-aa",
+     "aa",
+     "8",
+     "2000000",
+     "plain",
+     "result/0.out"
+    ],
+    [
+     "runtime/probe",
+     "floored-OG0000042-aa",
+     "aa",
+     "8",
+     "2000000",
+     "plain",
+     "result/0.out"
+    ],
+    [
+     "runtime/probe",
+     "floored-OG0000042-aa",
+     "aa",
+     "8",
+     "2000000",
+     "plain",
+     "result/0.out"
+    ],
+    [
+     "runtime/plain",
+     "floored-OG0000042-aa",
+     "aa",
+     "8",
+     "2000000",
+     "plain",
+     "result/0.out"
+    ],
+    [
+     "runtime/plain",
+     "floored-OG0000042-aa",
+     "aa",
+     "8",
+     "2000000",
+     "plain",
+     "result/0.out"
+    ],
+    [
+     "runtime/probe",
+     "floored-OG0000042-aa",
+     "aa",
+     "8",
+     "2000000",
+     "plain",
+     "result/0.out"
+    ]
+   ]
+  },
+  "host": "node-15268",
+  "cpu_model": "AMD EPYC 9654 96-Core Processor",
+  "program": "2b8cd378a12e5fd9bee0b18e96e94d02772298c2588808d3ebb33b62fa5c0b0e",
+  "baseline": "f56f0d60083698ee668a197a55f949bcb97127d9f95529c65300baa7b93ab2d1",
+  "cores": [
+   189,
+   185,
+   181,
+   179,
+   167,
+   160,
+   158,
+   156
+  ],
+  "archive_sha256": "9be8804c617403c8ecf80a3cb23afcbbc0870c8deab681947e8510f9e22fe4df",
+  "exit": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "arm": "raw",
+  "task": "137033183.3",
+  "build": "137033182",
+  "source": "9faf7367b8ee655464a85bb0ef2d0194725595bb",
+  "driver": "ac802f34cf4a5619cd0e6890a6939474c00a871ba036ecedd0dfe46d3a80602e",
+  "patch": "781b4a98747d14a16c29f79b5954034c0911a0fd353ba053be1d7bebb721e60e",
+  "data": "31a7c8a8703a4efd69e1084746d3d0927b3dce20631dd72b897ef4c1ee92dadc",
+  "status": "finished",
+  "plan": {
+   "name": "fits8-dna",
+   "limit": 300,
+   "cmds": [
+    [
+     "runtime/plain",
+     "floored-OG0000042-dna",
+     "dna",
+     "8",
+     "2000000",
+     "fits8"
+    ],
+    [
+     "runtime/probe",
+     "floored-OG0000042-dna",
+     "dna",
+     "8",
+     "2000000",
+     "fits8",
+     "result/0.out"
+    ],
+    [
+     "runtime/probe",
+     "floored-OG0000042-dna",
+     "dna",
+     "8",
+     "2000000",
+     "fits8",
+     "result/0.out"
+    ],
+    [
+     "runtime/plain",
+     "floored-OG0000042-dna",
+     "dna",
+     "8",
+     "2000000",
+     "fits8",
+     "result/0.out"
+    ],
+    [
+     "runtime/plain",
+     "floored-OG0000042-dna",
+     "dna",
+     "8",
+     "2000000",
+     "fits8",
+     "result/0.out"
+    ],
+    [
+     "runtime/probe",
+     "floored-OG0000042-dna",
+     "dna",
+     "8",
+     "2000000",
+     "fits8",
+     "result/0.out"
+    ]
+   ]
+  },
+  "host": "node-f3eaa",
+  "cpu_model": "AMD EPYC 9654 96-Core Processor",
+  "program": "2b8cd378a12e5fd9bee0b18e96e94d02772298c2588808d3ebb33b62fa5c0b0e",
+  "baseline": "f56f0d60083698ee668a197a55f949bcb97127d9f95529c65300baa7b93ab2d1",
+  "cores": [
+   45,
+   37,
+   34,
+   59,
+   55,
+   49,
+   44,
+   63
+  ],
+  "archive_sha256": "ec37e4e65495e73fada626694cc5f74092cfad6f079380295c4a50845dabdd38",
+  "exit": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "arm": "raw",
+  "task": "137033183.4",
+  "build": "137033182",
+  "source": "9faf7367b8ee655464a85bb0ef2d0194725595bb",
+  "driver": "ac802f34cf4a5619cd0e6890a6939474c00a871ba036ecedd0dfe46d3a80602e",
+  "patch": "781b4a98747d14a16c29f79b5954034c0911a0fd353ba053be1d7bebb721e60e",
+  "data": "31a7c8a8703a4efd69e1084746d3d0927b3dce20631dd72b897ef4c1ee92dadc",
+  "status": "finished",
+  "plan": {
+   "name": "fits8-aa",
+   "limit": 300,
+   "cmds": [
+    [
+     "runtime/probe",
+     "floored-OG0000042-aa",
+     "aa",
+     "8",
+     "2000000",
+     "fits8"
+    ],
+    [
+     "runtime/plain",
+     "floored-OG0000042-aa",
+     "aa",
+     "8",
+     "2000000",
+     "fits8",
+     "result/0.out"
+    ],
+    [
+     "runtime/plain",
+     "floored-OG0000042-aa",
+     "aa",
+     "8",
+     "2000000",
+     "fits8",
+     "result/0.out"
+    ],
+    [
+     "runtime/probe",
+     "floored-OG0000042-aa",
+     "aa",
+     "8",
+     "2000000",
+     "fits8",
+     "result/0.out"
+    ],
+    [
+     "runtime/probe",
+     "floored-OG0000042-aa",
+     "aa",
+     "8",
+     "2000000",
+     "fits8",
+     "result/0.out"
+    ],
+    [
+     "runtime/plain",
+     "floored-OG0000042-aa",
+     "aa",
+     "8",
+     "2000000",
+     "fits8",
+     "result/0.out"
+    ]
+   ]
+  },
+  "host": "node-f3eaa",
+  "cpu_model": "AMD EPYC 9654 96-Core Processor",
+  "program": "2b8cd378a12e5fd9bee0b18e96e94d02772298c2588808d3ebb33b62fa5c0b0e",
+  "baseline": "f56f0d60083698ee668a197a55f949bcb97127d9f95529c65300baa7b93ab2d1",
+  "cores": [
+   45,
+   35,
+   42,
+   38,
+   34,
+   39,
+   33,
+   61
+  ],
+  "archive_sha256": "b784a98b1f9ae05b41b220e9a097f2f83f4b2718448145954ca9984074b80359",
+  "exit": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "arm": "etaw",
+  "task": "137033213.1",
+  "build": "137033212",
+  "source": "9faf7367b8ee655464a85bb0ef2d0194725595bb",
+  "driver": "477431d753cb291fd55d6ee64b4b55580918aee2694ff0a9d14dcf0fad468d5d",
+  "patch": "8b71cfa5cd7b78972584e09257a4813625c9a1950ca35fa8c6b3d7a4c5e26760",
+  "data": "31a7c8a8703a4efd69e1084746d3d0927b3dce20631dd72b897ef4c1ee92dadc",
+  "status": "finished",
+  "plan": {
+   "name": "dna-0.1",
+   "limit": 1200,
+   "cmds": [
+    [
+     "runtime/probe",
+     "large-x1-b-dna",
+     "dna",
+     "0.1",
+     "8",
+     "pair"
+    ],
+    [
+     "runtime/probe",
+     "large-x1-b-dna",
+     "dna",
+     "0.1",
+     "8",
+     "reverse"
+    ]
+   ]
+  },
+  "host": "node-257f5",
+  "cpu_model": "Intel(R) Xeon(R) 6966P-C",
+  "program": "2c4d01ff80ab01d18abfe3d4df64e74241cebf9c150b63a4878e62199dcf1245",
+  "baseline": null,
+  "cores": [
+   57,
+   52,
+   47,
+   38,
+   48,
+   42,
+   32,
+   40
+  ],
+  "archive_sha256": "1209a8b6a7d0019811ac0a6bdcef0addd9b0fe010ceedca41c1ebba0ea3ff753",
+  "exit": [
+   0,
+   0
+  ]
+ },
+ {
+  "arm": "etaw",
+  "task": "137033213.2",
+  "build": "137033212",
+  "source": "9faf7367b8ee655464a85bb0ef2d0194725595bb",
+  "driver": "477431d753cb291fd55d6ee64b4b55580918aee2694ff0a9d14dcf0fad468d5d",
+  "patch": "8b71cfa5cd7b78972584e09257a4813625c9a1950ca35fa8c6b3d7a4c5e26760",
+  "data": "31a7c8a8703a4efd69e1084746d3d0927b3dce20631dd72b897ef4c1ee92dadc",
+  "status": "finished",
+  "plan": {
+   "name": "aa-0.1",
+   "limit": 1200,
+   "cmds": [
+    [
+     "runtime/probe",
+     "large-x1-a-aa",
+     "aa",
+     "0.1",
+     "8",
+     "reverse"
+    ],
+    [
+     "runtime/probe",
+     "large-x1-a-aa",
+     "aa",
+     "0.1",
+     "8",
+     "pair"
+    ]
+   ]
+  },
+  "host": "node-ff307",
+  "cpu_model": "AMD EPYC 9654 96-Core Processor",
+  "program": "2c4d01ff80ab01d18abfe3d4df64e74241cebf9c150b63a4878e62199dcf1245",
+  "baseline": null,
+  "cores": [
+   32,
+   63,
+   44,
+   38,
+   48,
+   40,
+   36,
+   56
+  ],
+  "archive_sha256": "c3d1393e1c686bdd597e8382f746a244917eec861d3f96836b7fdc658d11d250",
+  "exit": [
+   0,
+   0
+  ]
+ },
+ {
+  "arm": "etaw",
+  "task": "137033213.3",
+  "build": "137033212",
+  "source": "9faf7367b8ee655464a85bb0ef2d0194725595bb",
+  "driver": "477431d753cb291fd55d6ee64b4b55580918aee2694ff0a9d14dcf0fad468d5d",
+  "patch": "8b71cfa5cd7b78972584e09257a4813625c9a1950ca35fa8c6b3d7a4c5e26760",
+  "data": "31a7c8a8703a4efd69e1084746d3d0927b3dce20631dd72b897ef4c1ee92dadc",
+  "status": "finished",
+  "plan": {
+   "name": "dna-0.0001",
+   "limit": 1200,
+   "cmds": [
+    [
+     "runtime/probe",
+     "large-x1-b-dna",
+     "dna",
+     "0.0001",
+     "8",
+     "reverse"
+    ]
+   ]
+  },
+  "host": "node-f3eaa",
+  "cpu_model": "AMD EPYC 9654 96-Core Processor",
+  "program": "2c4d01ff80ab01d18abfe3d4df64e74241cebf9c150b63a4878e62199dcf1245",
+  "baseline": null,
+  "cores": [
+   57,
+   56,
+   39,
+   36,
+   49,
+   45,
+   42,
+   61
+  ],
+  "archive_sha256": "b5ef39fe1e27a24135dfe20bbcc812fb8ba5ea69d8272e1363e9af54dc37f6da",
+  "exit": [
+   0
+  ]
+ },
+ {
+  "arm": "etaw",
+  "task": "137033213.4",
+  "build": "137033212",
+  "source": "9faf7367b8ee655464a85bb0ef2d0194725595bb",
+  "driver": "477431d753cb291fd55d6ee64b4b55580918aee2694ff0a9d14dcf0fad468d5d",
+  "patch": "8b71cfa5cd7b78972584e09257a4813625c9a1950ca35fa8c6b3d7a4c5e26760",
+  "data": "31a7c8a8703a4efd69e1084746d3d0927b3dce20631dd72b897ef4c1ee92dadc",
+  "status": "finished",
+  "plan": {
+   "name": "aa-0.0001",
+   "limit": 1200,
+   "cmds": [
+    [
+     "runtime/probe",
+     "large-x1-a-aa",
+     "aa",
+     "0.0001",
+     "8",
+     "pair"
+    ]
+   ]
+  },
+  "host": "node-e6c8e",
+  "cpu_model": "Intel(R) Xeon(R) 6966P-C",
+  "program": "2c4d01ff80ab01d18abfe3d4df64e74241cebf9c150b63a4878e62199dcf1245",
+  "baseline": null,
+  "cores": [
+   62,
+   50,
+   58,
+   44,
+   36,
+   49,
+   63,
+   57
+  ],
+  "archive_sha256": "44136cfe1f97c516d447b2797f2a2603740226d773c8e9173a20e3abac6c2367",
+  "exit": [
+   0
+  ]
+ },
+ {
+  "arm": "etaw",
+  "task": "137033213.5",
+  "build": "137033212",
+  "source": "9faf7367b8ee655464a85bb0ef2d0194725595bb",
+  "driver": "477431d753cb291fd55d6ee64b4b55580918aee2694ff0a9d14dcf0fad468d5d",
+  "patch": "8b71cfa5cd7b78972584e09257a4813625c9a1950ca35fa8c6b3d7a4c5e26760",
+  "data": "31a7c8a8703a4efd69e1084746d3d0927b3dce20631dd72b897ef4c1ee92dadc",
+  "status": "finished",
+  "plan": {
+   "name": "dna-0.3",
+   "limit": 1200,
+   "cmds": [
+    [
+     "runtime/probe",
+     "large-x1-b-dna",
+     "dna",
+     "0.3",
+     "8",
+     "pair"
+    ]
+   ]
+  },
+  "host": "node-257f5",
+  "cpu_model": "Intel(R) Xeon(R) 6966P-C",
+  "program": "2c4d01ff80ab01d18abfe3d4df64e74241cebf9c150b63a4878e62199dcf1245",
+  "baseline": null,
+  "cores": [
+   52,
+   48,
+   36,
+   34,
+   38,
+   33,
+   57,
+   54
+  ],
+  "archive_sha256": "a147800dd517dc5d99c9fb98dcf95633a91f9b822e2a78c1d2bdbda2edb7a451",
+  "exit": [
+   0
+  ]
+ },
+ {
+  "arm": "etaw",
+  "task": "137033213.6",
+  "build": "137033212",
+  "source": "9faf7367b8ee655464a85bb0ef2d0194725595bb",
+  "driver": "477431d753cb291fd55d6ee64b4b55580918aee2694ff0a9d14dcf0fad468d5d",
+  "patch": "8b71cfa5cd7b78972584e09257a4813625c9a1950ca35fa8c6b3d7a4c5e26760",
+  "data": "31a7c8a8703a4efd69e1084746d3d0927b3dce20631dd72b897ef4c1ee92dadc",
+  "status": "finished",
+  "plan": {
+   "name": "aa-0.3",
+   "limit": 1200,
+   "cmds": [
+    [
+     "runtime/probe",
+     "large-x1-a-aa",
+     "aa",
+     "0.3",
+     "8",
+     "reverse"
+    ]
+   ]
+  },
+  "host": "node-18bd0",
+  "cpu_model": "Intel(R) Xeon(R) 6966P-C",
+  "program": "2c4d01ff80ab01d18abfe3d4df64e74241cebf9c150b63a4878e62199dcf1245",
+  "baseline": null,
+  "cores": [
+   59,
+   54,
+   51,
+   44,
+   32,
+   53,
+   46,
+   62
+  ],
+  "archive_sha256": "b002c12edd3086cebe075a9cf74d01d0ea2fec6b381e33919107eabd8b791e25",
+  "exit": [
+   0
+  ]
+ },
+ {
+  "arm": "etaw",
+  "task": "137033213.7",
+  "build": "137033212",
+  "source": "9faf7367b8ee655464a85bb0ef2d0194725595bb",
+  "driver": "477431d753cb291fd55d6ee64b4b55580918aee2694ff0a9d14dcf0fad468d5d",
+  "patch": "8b71cfa5cd7b78972584e09257a4813625c9a1950ca35fa8c6b3d7a4c5e26760",
+  "data": "31a7c8a8703a4efd69e1084746d3d0927b3dce20631dd72b897ef4c1ee92dadc",
+  "status": "finished",
+  "plan": {
+   "name": "dna-0.01",
+   "limit": 1200,
+   "cmds": [
+    [
+     "runtime/probe",
+     "large-x1-b-dna",
+     "dna",
+     "0.01",
+     "8",
+     "reverse"
+    ]
+   ]
+  },
+  "host": "node-0df84",
+  "cpu_model": "Intel(R) Xeon(R) 6966P-C",
+  "program": "2c4d01ff80ab01d18abfe3d4df64e74241cebf9c150b63a4878e62199dcf1245",
+  "baseline": null,
+  "cores": [
+   63,
+   56,
+   46,
+   39,
+   37,
+   36,
+   62,
+   61
+  ],
+  "archive_sha256": "4b8a94fa5c767b90c0f2f1fc94d160cae5b9a753f20d91d9012840873e411243",
+  "exit": [
+   0
+  ]
+ },
+ {
+  "arm": "etaw",
+  "task": "137033213.8",
+  "build": "137033212",
+  "source": "9faf7367b8ee655464a85bb0ef2d0194725595bb",
+  "driver": "477431d753cb291fd55d6ee64b4b55580918aee2694ff0a9d14dcf0fad468d5d",
+  "patch": "8b71cfa5cd7b78972584e09257a4813625c9a1950ca35fa8c6b3d7a4c5e26760",
+  "data": "31a7c8a8703a4efd69e1084746d3d0927b3dce20631dd72b897ef4c1ee92dadc",
+  "status": "finished",
+  "plan": {
+   "name": "aa-0.01",
+   "limit": 1200,
+   "cmds": [
+    [
+     "runtime/probe",
+     "large-x1-a-aa",
+     "aa",
+     "0.01",
+     "8",
+     "pair"
+    ]
+   ]
+  },
+  "host": "node-7d3d7",
+  "cpu_model": "Intel(R) Xeon(R) 6966P-C",
+  "program": "2c4d01ff80ab01d18abfe3d4df64e74241cebf9c150b63a4878e62199dcf1245",
+  "baseline": null,
+  "cores": [
+   63,
+   62,
+   58,
+   36,
+   40,
+   41,
+   45,
+   46
+  ],
+  "archive_sha256": "92cba6d42681546fb3af12fd511b3f3ee6b05b4a0d1e5dd406b2fac17dac9af1",
+  "exit": [
+   0
+  ]
+ },
+ {
+  "arm": "zfit",
+  "task": "137033520.1",
+  "build": "137033519",
+  "source": "9faf7367b8ee655464a85bb0ef2d0194725595bb",
+  "driver": "626c710fca05cfbf68d2228316a21a85881c77a59f82fe634d389a820e859c9f",
+  "patch": "33b3743e24477fb06d57e577543b38afc15aacfbc7f73ef611e1bee8dc0f1735",
+  "data": "31a7c8a8703a4efd69e1084746d3d0927b3dce20631dd72b897ef4c1ee92dadc",
+  "status": "finished",
+  "plan": {
+   "name": "snapshot-aa-319000-4",
+   "limit": 2800,
+   "cmds": [
+    [
+     "runtime/probe",
+     "resume-large-x1-a-aa",
+     "aa",
+     "319000",
+     "8",
+     "3",
+     "0",
+     "0",
+     "4"
+    ]
+   ]
+  },
+  "host": "node-f3eaa",
+  "cpu_model": "AMD EPYC 9654 96-Core Processor",
+  "program": "87c0d1be64a2718e3180cc544d25ff4979291398c123093177ec7ca99c78e134",
+  "baseline": null,
+  "cores": [
+   57,
+   49,
+   41,
+   37,
+   48,
+   61,
+   34,
+   42
+  ],
+  "archive_sha256": "5e03b5c907998749d5adb35e4ae045897b2bbc88ede1031f9d3a6846df356356",
+  "exit": [
+   0
+  ]
+ },
+ {
+  "arm": "zfit",
+  "task": "137033520.2",
+  "build": "137033519",
+  "source": "9faf7367b8ee655464a85bb0ef2d0194725595bb",
+  "driver": "626c710fca05cfbf68d2228316a21a85881c77a59f82fe634d389a820e859c9f",
+  "patch": "33b3743e24477fb06d57e577543b38afc15aacfbc7f73ef611e1bee8dc0f1735",
+  "data": "31a7c8a8703a4efd69e1084746d3d0927b3dce20631dd72b897ef4c1ee92dadc",
+  "status": "finished",
+  "plan": {
+   "name": "snapshot-aa-319000-2",
+   "limit": 2800,
+   "cmds": [
+    [
+     "runtime/probe",
+     "resume-large-x1-a-aa",
+     "aa",
+     "319000",
+     "8",
+     "3",
+     "0",
+     "0",
+     "2"
+    ]
+   ]
+  },
+  "host": "node-96dc3",
+  "cpu_model": "Intel(R) Xeon(R) 6966P-C",
+  "program": "87c0d1be64a2718e3180cc544d25ff4979291398c123093177ec7ca99c78e134",
+  "baseline": null,
+  "cores": [
+   49,
+   48,
+   45,
+   42,
+   47,
+   51,
+   46,
+   58
+  ],
+  "archive_sha256": "867352043584f124363e048882c9082fa7b0343fdaba70e29653327e5c33482c",
+  "exit": [
+   0
+  ]
+ },
+ {
+  "arm": "zfit",
+  "task": "137033520.3",
+  "build": "137033519",
+  "source": "9faf7367b8ee655464a85bb0ef2d0194725595bb",
+  "driver": "626c710fca05cfbf68d2228316a21a85881c77a59f82fe634d389a820e859c9f",
+  "patch": "33b3743e24477fb06d57e577543b38afc15aacfbc7f73ef611e1bee8dc0f1735",
+  "data": "31a7c8a8703a4efd69e1084746d3d0927b3dce20631dd72b897ef4c1ee92dadc",
+  "status": "finished",
+  "plan": {
+   "name": "snapshot-aa-200000-3",
+   "limit": 2800,
+   "cmds": [
+    [
+     "runtime/probe",
+     "resume-large-x1-a-aa",
+     "aa",
+     "200000",
+     "8",
+     "2",
+     "0",
+     "0",
+     "3"
+    ]
+   ]
+  },
+  "host": "node-15268",
+  "cpu_model": "AMD EPYC 9654 96-Core Processor",
+  "program": "87c0d1be64a2718e3180cc544d25ff4979291398c123093177ec7ca99c78e134",
+  "baseline": null,
+  "cores": [
+   91,
+   74,
+   80,
+   84,
+   64,
+   89,
+   92,
+   82
+  ],
+  "archive_sha256": "8a4e935478458563ab5426777a7c12e624f1f1a43c748344142999ccc0192c95",
+  "exit": [
+   0
+  ]
+ },
+ {
+  "arm": "zfit",
+  "task": "137033520.4",
+  "build": "137033519",
+  "source": "9faf7367b8ee655464a85bb0ef2d0194725595bb",
+  "driver": "626c710fca05cfbf68d2228316a21a85881c77a59f82fe634d389a820e859c9f",
+  "patch": "33b3743e24477fb06d57e577543b38afc15aacfbc7f73ef611e1bee8dc0f1735",
+  "data": "31a7c8a8703a4efd69e1084746d3d0927b3dce20631dd72b897ef4c1ee92dadc",
+  "status": "finished",
+  "plan": {
+   "name": "positive-aa-24576",
+   "limit": 1800,
+   "cmds": [
+    [
+     "runtime/probe",
+     "resume-large-x1-a-aa",
+     "aa",
+     "24576",
+     "8",
+     "2",
+     "0",
+     "0.000001"
+    ]
+   ]
+  },
+  "host": "node-15268",
+  "cpu_model": "AMD EPYC 9654 96-Core Processor",
+  "program": "87c0d1be64a2718e3180cc544d25ff4979291398c123093177ec7ca99c78e134",
+  "baseline": null,
+  "cores": [
+   88,
+   84,
+   76,
+   68,
+   64,
+   85,
+   78,
+   82
+  ],
+  "archive_sha256": "1f39da57d18acfc591731fb766d401309ad12fdd1bd695e28076b8ffbb70eb9a",
+  "exit": [
+   0
+  ]
+ }
+]
