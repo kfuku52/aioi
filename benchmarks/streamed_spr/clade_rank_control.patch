@@ -1,0 +1,231 @@
+--- a/src/search/nni.cpp
++++ b/src/search/nni.cpp
+@@ -1,4 +1,13 @@
+ #include <cstdlib>
++#include <cstdio>
++#include <chrono>
++// Scratch experiment only. Apply to both arms in a disposable source copy.
++namespace {
++using FitClock=std::chrono::steady_clock;
++long long fit_ns(FitClock::time_point t) {
++    return std::chrono::duration_cast<std::chrono::nanoseconds>(FitClock::now()-t).count();
++}
++}
+ #include <map>
+ #include "aioi/version.hpp"
+ #include "aioi/detail/restart.hpp"
+@@ -996,7 +1005,7 @@
+         options.optimize_branches&&options.topology_moves=="spr"&&options.spr_radius==0&&
+         !options.mad_rooting&&!model.local_msc;
+     const bool adaptive=options.spr_adaptive_fitting&&expand_on_stall;
+-    if(!all_branches(adaptive?1:2)) return result;
++    // Preserve the supplied source lengths until the first SPR scan.
+     if(model.probe_distant_tips && options.optimize_branches && options.topology_moves=="spr" &&
+        options.spr_radius==0 && result.evaluations<options.max_evaluations && !MemoryBudget::current()) {
+         ProgressPhase phase("tip_spr_probe");
+@@ -1052,7 +1061,7 @@
+     if(model.fit_sequence_parameters) {
+         ProgressPhase progress_phase("sequence_parameter_fitting");
+         if(!model.fit_sequence_parameters(result.tree,result.score,result.evaluations,options.max_evaluations)) {result.budget_exhausted=true;result.stop_reason=evaluation_limit_reason();return result;}
+-        trace("initial-DNA-parameters");if(!all_branches(adaptive?1:2)) return result;
++        trace("initial-DNA-parameters");
+     }
+     // On a poor starting tree, estimating a rate as exactly zero can lock out
+     // useful topology changes. First optimize the supplied positive-rate model,
+@@ -1736,7 +1745,8 @@
+             const bool fixed_broad_batch=!can_refit && !radius && large_broad_spr &&
+                 (model.eta==0 || lossless_broad || (taxa>=8192 && options.spr_scoring_workers>=8)) &&
+                 options.max_evaluations-result.evaluations>=current.nodes.size();
+-            const auto size=(can_refit||track_work||fixed_broad_batch)?candidates.unrestricted_size():std::nullopt;
++            auto size=(can_refit||track_work||fixed_broad_batch)?candidates.unrestricted_size():std::nullopt;
++            if(!radius && size && *size>321024) size=321024;
+             if(rescore && (!size || size!=streamed_spr_total))
+                 throw Error(ExitCode::numerical,"SPR neighborhood changed during rescoring");
+             const bool keep_ranked=can_refit&&(rescore||!size||*size<=options.max_evaluations-result.evaluations);
+@@ -2005,6 +2015,53 @@
+                         // Discard all speculative decisions in this panel.
+                         if(value && !std::isfinite(*value)) return false;
+                     }
++                    // Optional exact panel comparison outside timed pairs.
++                    if(const auto path=std::getenv("AIOI_RANK_AUDIT")) {
++                        auto* file=std::fopen(path,"ab");
++                        if(!file) throw std::runtime_error("Cannot open panel audit");
++                        const auto emit=[&](auto& v) {
++                            if(std::fwrite(&v,sizeof(v),1,file)!=1) throw std::runtime_error("Panel audit failed");
++                        };
++                        for(std::size_t j=0;j<panel.size();++j) {
++                            emit(panel[j].pruned);
++                            emit(panel[j].target);
++                            emit(floors[j]);
++                            const double value=(*values)[j].value_or(-INFINITY);
++                            emit(value);
++                        }
++                        if(std::fclose(file)) throw std::runtime_error("Cannot close panel audit");
++#ifdef AIOI_RANK_CHECK_DROPS
++                        // Independent cursor and ordinary scorers for the forced DLX runs.
++                        SprCandidates cursor(current);
++                        if(cursor.skip_deferred(ordinal)!=ordinal) throw std::runtime_error("Short audit seek");
++                        detail::SprSequenceLikelihood exact(current,seq.compressed_patterns(),seq.current_substitution(),0,8);
++                        auto dtl=large_dtl->positive_nni_worker();
++                        std::size_t checked=0;
++                        for(std::size_t j=0;j<panel.size();++j) {
++                            const auto m=panel[j];
++                            if(!cursor.next() || cursor.move().pruned!=m.pruned || cursor.move().target!=m.target)
++                                throw std::runtime_error("Reordered panel");
++                            JointScore s;
++                            s.sequence=exact.score(m.pruned,m.target,*size-ordinal-j).value();
++                            if((*values)[j]) {
++                                if(s.sequence!=*(*values)[j]) throw std::runtime_error("Changed midpoint");
++                                continue;
++                            }
++                            s.reconciliation=dtl->evaluate(cursor.view(),model.eta).log_likelihood;
++                            s.parameter_prior=eta_regularization(model.eta,model.eta_penalty,model.eta_precision,model.eta_center);
++                            s.update_objective();
++                            if(!std::isfinite(s.objective) || !(s.sequence<floors[j]) ||
++                               !(s.objective<std::min(original_score,best.score.objective)-1.e-6))
++                                throw std::runtime_error("False joint drop");
++                            for(unsigned k=0;k<3;++k)
++                                if(!(detail::candidate_component(s,k)<
++                                     detail::candidate_component(spr_prefixes[k].front().score,k)-1.e-6))
++                                    throw std::runtime_error("False rank drop");
++                            ++checked;
++                        }
++                        std::fprintf(stderr,"oracle=%zu drops_checked=%zu\n",panel.size(),checked);
++#endif
++                    }
+                 }
+                 screened=std::move(*values);
+                 return true;
+@@ -2126,7 +2183,9 @@
+             NodeId previous_cut=current.root;
+             // Known zeros still advance both cursors and consume one
+             // evaluation, without materializing a tree at either cursor.
+-            while((lossless || ahead) ? candidates.next_deferred() : candidates.next()) {
++            std::size_t control_drops=0;
++            while((!compact_ranked || ordinal<*size) &&
++                  ((lossless || ahead) ? candidates.next_deferred() : candidates.next())) {
+                 if(track_work&&!size) work.observe(candidates.completed_prune_entries());
+                 const auto move=candidates.move();
+                 // A near-empty final cut costs a full per-target reverse pass.
+@@ -2221,6 +2280,7 @@
+                         if(!rescore) result.topology_candidates+=count-1;
+                         ordinal+=count;
+                         readout+=count-1;
++                        control_drops+=count;
+                         timing_count(TimingCounter::spr_dominated_bounds,count);
+                         if(track_work) work.observe((rescore?streamed_spr_prefix:0)+result.evaluations-scan_start);
+                         progress_poll();
+@@ -2306,7 +2366,17 @@
+             if(compact_ranked) {
+                 if(ordinal!=*streamed_spr_total || fitted!=fitted_spr.end())
+                     throw Error(ExitCode::numerical,"Streamed SPR size changed during ranking");
++                std::fprintf(stderr,"pass=%d clade=%d size=%zu prefix=%zu fitted=%zu dropped=%zu mask=%zu best=%.17g\n",
++                    int(rescore!=nullptr),int(bool(clade)),ordinal,streamed_spr_prefix,fitted_spr.size(),control_drops,
++                    std::size_t(std::count(clade_protected.begin(),clade_protected.end(),1)),best.score.objective);
+                 restore_ranked(fitted_spr);
++                for(std::size_t i=0;i<retained_spr_ordinals.size();++i) {
++                    const auto& entry=ranked[streamed_spr_prefix+i];
++                    const auto& score=entry.score;
++                    std::fprintf(stderr,"rank %zu %zu %.17g %.17g %.17g %.17g %.17g\n",
++                        retained_spr_ordinals[i],entry.source.index(),score.sequence,score.reconciliation,
++                        score.ascertainment_correction,score.parameter_prior,score.objective);
++                }
+             }
+             return true;
+         };
+@@ -2508,7 +2578,9 @@
+                 if(staged) ranked.erase(std::remove_if(ranked.begin(),ranked.end(),[](const Candidate& entry) {
+                     return std::holds_alternative<SprMove>(entry.source);
+                 }),ranked.end());
++                const auto scan_begin=FitClock::now();
+                 if(!scan_spr(local_round?4:options.spr_radius,false,false)) {commit();return result;}
++                std::fprintf(stderr,"scan_ns=%lld\n",fit_ns(scan_begin));
+             }
+             completed_neighborhood=!short_gain&&!local_round;
+         }
+@@ -2694,13 +2766,17 @@
+             }
+         }
+         bool free_rate_plateau=false;
+-        if(can_refit&&best.score.objective<=original_score+1e-8) {
++        // Enter the production refit and rescoring path even after gains.
++        if(can_refit && streamed_spr_total) {
++            const auto fit_begin=FitClock::now();
++            const auto old_updates=result.branch_updates;
+             // Finish the current tree's alternating optimization before
+             // spending work on broader branch-refined topology proposals.
+             const double before=result.score.objective;parameters_active=true;
+             if(!fit()||!all_branches(adaptive?3:8)) return result;
+             const double continuous_gain=result.score.objective-before;
+-            if(continuous_gain>(fit_free_rate?free_rate_round_tolerance:1e-7)) {
++            std::fprintf(stderr,"fit_ns=%lld gain=%.17g updates=%zu\n",fit_ns(fit_begin),continuous_gain,result.branch_updates-old_updates);
++            if(!streamed_spr_total && continuous_gain>(fit_free_rate?free_rate_round_tolerance:1e-7)) {
+                 // No move improved the tree. Try two more alternating fits
+                 // before rebuilding a large neighborhood. Even if they stall,
+                 // the updated model must go through another topology search.
+@@ -2736,6 +2812,7 @@
+             best={result.tree,result.score,"none",model.eta};
+             if(streamed_spr_total) {
+                 ProgressPhase phase("candidate_rescoring");
++                const auto replay_begin=FitClock::now();
+                 ProgressWork work("candidate",streamed_spr_prefix+*streamed_spr_total);
+                 recheck_small_spr_ranks=false;
+                 if(options.stream_nni && taxa>=4096 && nni_scoring_eligible &&
+@@ -2755,7 +2832,19 @@
+                 }
+                 ranked.resize(streamed_spr_prefix);
+                 invalid_streamed_score=false;
++                const auto replay_spr=FitClock::now();
+                 if(!scan_spr(0,false,false,&work)) {commit();return result;}
++                const auto spr_time=fit_ns(replay_spr);
++                std::fprintf(stderr,"replay_spr_ns=%lld replay_ns=%lld\n",spr_time,fit_ns(replay_begin));
++#if __has_include("clade_rank_reuse.hpp")
++                const auto& stats=rank_reuse.stats;
++                std::fprintf(stderr,"same_R=%d records=%zu bytes=%zu hits=%zu broad_hits=%zu child_hits=%zu\n",
++                    int(stats.same),stats.records,stats.bytes,stats.hits,stats.broad_hits,stats.child_hits);
++#endif
++                // Report the ordinary verified incumbent after the forced replay.
++                commit();
++                result.stop_reason="forced-replay";
++                return result;
+             } else {
+                 ProgressPhase phase("candidate_rescoring");
+                 ProgressWork work("candidate",ranked.size());
+--- a/src/search/clade_hierarchy.hpp
++++ b/src/search/clade_hierarchy.hpp
+@@ -3,6 +3,8 @@
+ #include "aioi/detail/clade_rec_bound.hpp"
+ #include "aioi/detail/cpu_budget.hpp"
+ #include "aioi/search.hpp"
++#include <chrono>
++#include <cstdio>
+
+ namespace aioi::detail {
+
+@@ -17,6 +19,8 @@
+         out.assign(moves.size(),-INFINITY);
+         std::optional<NodeId> active;
+         std::size_t queries=0, gained=0;
++        const auto start=std::chrono::steady_clock::now();
++        std::size_t calls=0;
+         std::size_t next_outer=moves.size();
+         const bool adaptive=screen.ranks && !fixed;
+         for(std::size_t end=moves.size();end;) {
+@@ -36,6 +40,7 @@
+                 }
+             }
+             if(!complete) {--end;continue;}
++            ++calls;
+             if(active!=cut) {
+                 active=cut;
+                 queries=gained=0;
+@@ -92,5 +97,9 @@
+             if(!visit(visit,begin,end,0)) return false;
+             end=begin;
+         }
++        const auto ns=std::chrono::duration_cast<std::chrono::nanoseconds>(
++            std::chrono::steady_clock::now()-start).count();
++        std::fprintf(stderr,"hierarchy_ns=%lld calls=%zu broad=%zu probes=%zu opened=%zu stopped=%zu capped=%zu\n",
++            static_cast<long long>(ns),calls+probes,broad,probes,opened,stopped,capped);
+         return true;
+     }

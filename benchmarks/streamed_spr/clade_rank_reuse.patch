@@ -1,0 +1,247 @@
+--- a/include/aioi/detail/clade_rec_bound.hpp
++++ b/include/aioi/detail/clade_rec_bound.hpp
+@@ -44,6 +44,16 @@
+         Row envelope;
+     };
+
++public:
++    // Only make() certifies a generation for across-fit reuse.
++    struct Generation {
++        std::shared_ptr<const void> context;
++        DtlParameters rates;
++    };
++    const Generation& generation() const noexcept {return generation_;}
++    const Tree& source() const noexcept {return gene_;}
++private:
++    Generation generation_{};
+     const Tree& gene_;
+     std::vector<NodeId> order_, first_, last_;
+     std::vector<Branch> branch_;
+--- a/src/reconciliation/undated.cpp
++++ b/src/reconciliation/undated.cpp
+@@ -1566,6 +1566,7 @@
+     auto bound=std::unique_ptr<CladeRecBound>(
+         new CladeRecBound(tree,p.species,p.mapping,p.parameters,&model,nullptr));
+     if(!bound->ready_) return {};
++    bound->generation_={p.context,p.parameters};
+     return bound;
+ }
+ std::unique_ptr<UndatedDtl> UndatedDtl::positive_nni_worker() const {
+--- a/src/search/clade_hierarchy.hpp
++++ b/src/search/clade_hierarchy.hpp
+@@ -1,4 +1,6 @@
+ #pragma once
++
++#include "clade_rank_reuse.hpp"
+
+ #include "aioi/detail/clade_rec_bound.hpp"
+ #include "aioi/detail/cpu_budget.hpp"
+@@ -7,6 +9,7 @@
+ namespace aioi::detail {
+
+ struct CladeHierarchy {
++    CladeRankReuse* reuse=nullptr;
+     std::size_t probes=0, opened=0, stopped=0, broad=0, capped=0;
+
+     // The caller owns admission, the frozen SprClade snapshot, protection
+@@ -45,7 +48,7 @@
+             // revisit the interior at the ordinary 64-edge granularity.
+             if(n>64) {
+                 ++broad;
+-                const auto upper=bound.upper(cut,v);
++                const auto upper=reuse ? reuse->upper(bound,cut,v,end,true,false) : bound.upper(cut,v);
+                 const auto floor=screen.floor(upper);
+                 observe(begin,end,upper);
+                 const auto& ranks=*screen.ranks;
+@@ -72,7 +75,8 @@
+                     ++queries;
+                     ++probes;
+                 }
+-                const auto upper=bound.upper(cut,moves[last-1].target);
++                const auto root=moves[last-1].target;
++                const auto upper=reuse ? reuse->upper(bound,cut,root,last,false,depth!=0) : bound.upper(cut,root);
+                 const auto floor=screen.floor(upper);
+                 observe(first,last,upper);
+                 if(std::isfinite(floor)) {
+--- a/src/search/nni.cpp
++++ b/src/search/nni.cpp
+@@ -1721,6 +1721,8 @@
+                 options.max_evaluations-result.evaluations>=small_spr_minimum &&
+                 has_placements(small_spr_minimum);
+         };
++        // The const round source outlives both scans and this cache.
++        detail::CladeRankReuse rank_reuse;
+         std::map<std::size_t,Candidate> fitted_spr;
+         auto scan_spr=[&](std::size_t radius, bool learn, bool filter, ProgressWork* rescore=nullptr) {
+             std::optional<ProgressPhase> progress_phase;
+@@ -1982,6 +1984,9 @@
+                 } catch(const std::bad_alloc&) {clade.reset();}
+                 if(stop_cpu()) return false;
+             }
++            if(clade && compact_ranked && seq.current_substitution().states==4 && clade_protected.empty())
++                rank_reuse.begin(*clade,model.eta,*size,streamed_spr_prefix,rescore!=nullptr);
++            else rank_reuse.clear();
+             std::vector<SprMove> panel;
+             std::vector<std::optional<ReconciliationScore>> fixed_scores;
+             std::vector<std::optional<double>> screened;
+@@ -2037,7 +2042,7 @@
+                         const bool hierarchical=compact_ranked && limit==panel_size &&
+                             seq.current_substitution().states==4 && clade_protected.empty();
+                         const bool complete=hierarchical
+-                            ? detail::CladeHierarchy{}.floors(screen,*clade,panel,floors)
++                            ? detail::CladeHierarchy{rank_reuse.panel(ordinal,limit)}.floors(screen,*clade,panel,floors)
+                             : screen.floors(*clade,panel,floors,clade_protected);
+                         if(!complete) {stop_cpu();return false;}
+                         if(compact_ranked)
+@@ -2163,6 +2168,7 @@
+                     // Only lookahead has advanced. Rebuild any partially filled
+                     // sequence workspace before resuming at this same move.
+                     const auto fallback=[&] {
++                        rank_reuse.clear();
+                         clade.reset();
+                         ahead.reset();
+                         batch.reset();
+--- a/tests/unit/spr_boundary_tests.cpp
++++ b/tests/unit/spr_boundary_tests.cpp
+@@ -345,6 +345,89 @@
+         require(std::isfinite(floors[i]) && floors[i]<=screen.floor(exact),
+                 "Child floor exceeds the exact placement threshold");
+     }
++    // The capped parent alone is recorded on the first panel. On the
++    // second, record the open parent and its descendants. Replay both
++    // with the tighter joint rank and a tie at the left child's R rank.
++    auto second=model.with_parameters(x.rates);
++    auto replay=CladeRecBound::make(x.tree,*second);
++    require(bool(replay),"Missing fresh replay bound");
++    SprClade cap{upper-100.,-.125};
++    cap.ranks=std::array{upper-105.,-110.,upper+1.};
++    constexpr std::size_t start=1024,total=2000,prefix_nni=99;
++    CladeRankReuse store;
++    store.begin(*bound,0.,total,prefix_nni,false);
++    for(unsigned i=0;i<2;++i) {
++        CladeHierarchy walk{store.panel(start+i*panel.size(),panel.size())};
++        require(walk.reuse && walk.floors(i?screen:cap,*bound,panel,floors),"Missing recording");
++        require(i ? walk.probes>0 : walk.capped==panel.size(),"Missing sparse parent control");
++    }
++    store.begin(*replay,0.,total,prefix_nni,true);
++    std::size_t calls=0;
++    for(unsigned i=0;i<2;++i) {
++        CladeHierarchy walk{store.panel(start+i*panel.size(),panel.size())};
++        const auto before=store.stats.hits;
++        calls=0;
++        auto audit=[&](std::size_t,std::size_t last,double value) {
++            ++calls;
++            require(same(value,bound->upper(cut,panel[last-1].target)),"Changed R query");
++        };
++        require(walk.reuse && walk.floors(screen,*replay,panel,floors,audit) &&
++                CladeHierarchy{}.floors(screen,*bound,panel,fixed) && floors==fixed,
++                "Reuse changed an interval or a threshold");
++        require(walk.probes && store.stats.hits-before==(i?calls:1) &&
++                store.stats.broad_hits==i+1 && store.stats.child_hits==(i?walk.probes:0),
++                "Sparse miss displaced later parent or child hits");
++    }
++    std::cout<<"Rank reuse sparse hits 1/"<<calls<<" then "<<calls<<"/"<<calls<<'\n';
++
++    // A valid interval at the right ordinal still needs both endpoints.
++    const auto alternate=std::ranges::find_if(order,[&](NodeId v){
++        return v!=*stem && bound->subtree(v).size()==panel.size() && bound->eligible(cut,v);
++    });
++    require(alternate!=order.end(),"Missing second disjoint clade");
++    for(bool change_cut:{true,false}) {
++        store.begin(*bound,0.,total,prefix_nni,false);
++        require(CladeHierarchy{store.panel(start,panel.size())}.floors(cap,*bound,panel,floors) &&
++                store.stats.records==1,"Missing key control");
++        std::vector<SprMove> changed_panel;
++        for(auto v:bound->subtree(change_cut?*stem:*alternate))
++            changed_panel.push_back({change_cut?order[1]:cut,v});
++        store.begin(*replay,0.,total,prefix_nni,true);
++        CladeHierarchy walk{store.panel(start,panel.size())};
++        require(walk.reuse && walk.floors(cap,*replay,changed_panel,floors) && walk.broad==1 &&
++                !store.stats.hits && CladeHierarchy{}.floors(cap,*bound,changed_panel,fixed) && floors==fixed,
++                "Wrong cut or target reused");
++    }
++
++    const auto rejected=[&](const CladeRecBound& other,double eta=0.,std::size_t count=total,
++                            std::size_t offset=prefix_nni,std::size_t first=start) {
++        store.begin(*bound,0.,total,prefix_nni,false);
++        require(CladeHierarchy{store.panel(start,panel.size())}.floors(cap,*bound,panel,floors) &&
++                store.stats.records==1,"Missing invalidation control");
++        store.begin(other,eta,count,offset,true);
++        require(!store.panel(first,panel.size()),"Stale R certificate");
++    };
++    rejected(*replay,.01);
++    rejected(*replay,-0.);
++    rejected(*replay,0.,total+1);
++    rejected(*replay,0.,total,prefix_nni+1);
++    rejected(*replay,0.,total,prefix_nni,start+1);
++    auto changed=x.rates;
++    changed.loss=std::nextafter(changed.loss,INFINITY);
++    auto changed_model=model.with_parameters(changed);
++    const UndatedDtl independent(x.species,x.quality,x.mapping,x.rates);
++    auto source=x.tree;
++    source.nodes[cut].length=.15;
++    for(const auto* dtl:{static_cast<const UndatedDtl*>(changed_model.get()),&independent}) {
++        auto other=CladeRecBound::make(x.tree,*dtl);
++        require(bool(other),"Missing context or rate control");
++        rejected(*other);
++    }
++    auto moved=CladeRecBound::make(source,model);
++    require(bool(moved),"Missing source control");
++    rejected(*moved);
++    rejected(CladeRecBound(x.tree,x.species,x.quality,x.mapping,x.rates));
++
+     static double now;
+     now=0.;
+     CpuBudget wall({},process_cpu_seconds,1.,[](){return now;});
+@@ -356,7 +439,7 @@
+ // Replay real ranked panels with a new rate generation and branch-fitted
+ // trees. Compare *every* rejection with a separate unfiltered cursor and
+ // *every* retained midpoint with its ordinary score.
+-void clade_replay(const Fixture& x) {
++void clade_replay(const Fixture& x,bool hierarchy=false) {
+     const UndatedDtl initial(x.species,x.quality,x.mapping,x.rates);
+     const auto patterns=compress_patterns(x.data);
+     constexpr std::size_t seed=1024;
+@@ -391,7 +474,25 @@
+             if(begin) {
+                 auto& ranks=screen.ranks.emplace();
+                 for(unsigned k=0;k<3;++k) ranks[k]=candidate_component(ranked[k].front().score,k);
+-                require(screen.floors(*bound,panel,floors,mask),"Missing clade floors");
++                if(hierarchy) {
++                    // Keep the existing unfiltered checks below for every
++                    // rejection, retained midpoint, protection and shortlist.
++                    auto recorded=CladeRecBound::make(x.tree,initial);
++                    require(recorded && mask.empty(),"Invalid hierarchy fixture");
++                    CladeRankReuse cache;
++                    cache.begin(*recorded,0.,prefix,nni,false);
++                    require(CladeHierarchy{cache.panel(begin,count)}.floors(screen,*recorded,panel,floors),
++                            "Interrupted recording");
++                    cache.begin(*bound,0.,prefix,nni,true);
++                    std::vector<double> fresh;
++                    require(CladeHierarchy{cache.panel(begin,count)}.floors(screen,*bound,panel,floors) &&
++                            CladeHierarchy{}.floors(screen,*bound,panel,fresh) && floors==fresh,
++                            "Cached walk changed ranked floors");
++                    const bool unchanged=same(rates.duplication,x.rates.duplication);
++                    require(cache.stats.records && cache.stats.same==unchanged &&
++                            cache.stats.hits==(unchanged?cache.stats.records:0),"Unexpected R hits");
++                    std::cout<<"Hierarchy hits="<<cache.stats.hits<<" recorded="<<cache.stats.records;
++                } else require(screen.floors(*bound,panel,floors,mask),"Missing clade floors");
+                 SprClade::protect(floors,begin,nni,explore,fitted.begin(),fitted.end());
+             }
+             auto filtered=batch.filter(panel,floors);
+@@ -435,6 +536,7 @@
+                 if(value) insert(ranked,{i,score});
+             }
+         }
++        if(hierarchy) std::cout<<" dropped="<<dropped<<" checked="<<prefix<<'\n';
+         require(dropped && protected_count==6 && (mask.empty() || affected),
+                 "Missing ranked drops or replay protections");
+         for(unsigned k=0;k<3;++k) {
+@@ -613,6 +715,7 @@
+     clade_guards(x);
+     clade_hierarchy(x);
+     clade_replay(x);
++    clade_replay(x,true);
+     activated_screen();
+     grow_team(x);
+     replay(x);
