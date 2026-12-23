@@ -1,0 +1,131 @@
+{
+  "baseline": "da99e8cb",
+  "version": "0.1.59-dev",
+  "binary_sha256": "ff7735624c6c412325cb7a3826aecce7c9cdf1dd7f45942a2cba5e7ef16c5656",
+  "frozen_utc": "2026-12-23T06:28:15.742158+00:00",
+  "scope": "Full Triphyophyllum families in recurrent-search-20261223. One descriptive run per conditional restricted arm. No ground truth, model fitting or speed ranking.",
+  "arms": {
+    "DTL": [
+      "fixed:0",
+      "control"
+    ],
+    "DTLX": [
+      "fixed:0.05",
+      "control"
+    ],
+    "DTLC": [
+      "fixed:0",
+      "recurrent"
+    ],
+    "DTLXC": [
+      "fixed:0.05",
+      "recurrent"
+    ]
+  },
+  "shared": {
+    "datatype": "dna",
+    "model": "GTR+R4",
+    "parameter-mode": "fixed",
+    "reconciliation": "DTLX",
+    "dtl-mode": "undated",
+    "root-support": "off",
+    "support-draws": "0",
+    "traceback-mode": "viterbi_derivation"
+  },
+  "infer": {
+    "root-search": "fixed",
+    "branch-optimization": "off",
+    "topology-moves": "spr",
+    "spr-radius": "4",
+    "candidate-refinements": "8",
+    "threads": "4",
+    "max-evaluations": "100000000",
+    "max-rounds": "100",
+    "max-wall-seconds": "600",
+    "x-root-mixture": "on",
+    "progress-interval": "15"
+  },
+  "conversion": "Guide on only for recurrent. Default LCA, no local NNI or refits, default mean 100 columns and distance 0.01. Report recurrent profile on selected C trees. Control correction zero.",
+  "order": [
+    "OG0000035",
+    "OG0000065",
+    "OG0000042"
+  ],
+  "schedule": "Two workers. First matched control searches then recurrent searches, each by family order, zero eta then 0.05. Retain every attempt. No selection by results. Budget stops may restart once from exact returned rooted Newick with remaining rounds and up to 900 more search seconds if time permits. Prioritize unfinished first scans, then family and arm order. Never pool extensions into first-budget results.",
+  "timing": "Monotonic elapsed per process, peak RSS bytes by wait4. Sum elapsed and take max RSS for a chain. Search clocks exclude verification/reporting. No reused runs. Global wall guard includes auxiliaries. Do not launch without reporting margin.",
+  "total_seconds": 3070,
+  "margin_seconds": 110,
+  "checks": "Native initial_joint and final selection vs ordinary plus recurrent log ratio if enabled, monotonic, no rate/branch trials, fixed model, matched labels, replay restarts. Fixed input interaction XC-X-C+base zero. Absolute tolerance 1e-7. Raw RF by nontrivial unrooted split symmetric difference for input and all pairs.",
+  "diagnostics": "Single-thread evaluate on inputs for both etas (root mixture and recurrent profile once). Cross-score endpoints at alternate eta as time permits, adding recurrent profile on controls for common eta=0.05 plus C comparison. Distinguish primary Viterbi X, secondary all-root eta-mixture mean X, recurrent mean and MAP tracts.",
+  "files": {
+    "OG0000035": {
+      "tips": 600,
+      "columns": 1752,
+      "cmd_sha256": "4cb8e1ba335e83689383d78998641811926cedc2ee86eea2f08f09e98fe8668c",
+      "sha256": {
+        "species-tree": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18",
+        "gene-tree": "a9b629ab54ff14c8cebb5b3dcab11135e11e842881b1cda24ebe6ec63457ff95",
+        "alignment": "f639cee3140160a613add3756db0daa2293e053643601fb47d590f2e0bc97589",
+        "mapping": "6137d17cd7e8986f60a8c2430fe6257549af5eca991552c4d2f75420b647d12f",
+        "dtl-parameters": "45ddfc08e81937fca2aaebf00f50299972d128088f6ddc34c09f568fa9d49534"
+      },
+      "substitution": {
+        "frequencies": "0.21186688358984826,0.3020262789394061,0.23442298992715938,0.25168384754358625",
+        "exchangeabilities": "1.1967201265604974,2.5965194822613977,0.7576094645836976,1.2734041532657154,1.698504134368205,1",
+        "free-rate-rates": "0.7782609708890705,1.7796590909638679,5.293436768273461,39.018886981312356",
+        "free-rate-weights": "0.8098682622534727,0.18669518402779076,0.002865288442823788,0.000571265275912686"
+      },
+      "rates": {
+        "duplication": 20,
+        "transfer": 0,
+        "loss": 19.013239672177964
+      }
+    },
+    "OG0000042": {
+      "tips": 502,
+      "columns": 1503,
+      "cmd_sha256": "d45353c9cb8bda5744e8296d518bce7315ebd4d1a7f94e2df17a1c0e142d6e25",
+      "sha256": {
+        "species-tree": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18",
+        "gene-tree": "8f8ca311f68379c3253c1db1568aa0aebcf6630d9eefabbb5c68a9b61e9d128d",
+        "alignment": "457e0c225ba41af359130a31dbbab568a627540789b71a6652ef02b6b2493a34",
+        "mapping": "0b4e85bd05a7cc7e1ccdc6e7f91ceeaa213e92799f39ed705befd10cddc3c6cd",
+        "dtl-parameters": "c27f702b5be7eaa681f6dd57e1004c22b68a7d72b0fce9a347ba2e21809d7d72"
+      },
+      "substitution": {
+        "frequencies": "0.31989919981675785,0.17037769734096614,0.19139268325164124,0.31833041959063474",
+        "exchangeabilities": "1.8817281973848983,3.9825590194770357,1.4535016138065346,1.5008601495916105,4.881443155585329,1",
+        "free-rate-rates": "0.18704026383582556,0.5043698634843126,1.0944386937922006,2.2033492401801245",
+        "free-rate-weights": "0.23177860777827783,0.2522705583141063,0.27721756084864063,0.2387332730589753"
+      },
+      "rates": {
+        "duplication": 19.443186101908974,
+        "transfer": 0.565473409534165,
+        "loss": 20
+      }
+    },
+    "OG0000065": {
+      "tips": 407,
+      "columns": 1803,
+      "cmd_sha256": "d3573226eee03e53bb0545d74d6d2ad4c50c30ccc1a1f0f77f570a0cea170b58",
+      "sha256": {
+        "species-tree": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18",
+        "gene-tree": "cda826b4473db525c4b6933cbc2b3bc720253ba3cfd8d38688e030c5d3ec0596",
+        "alignment": "b588b9544474c6e620865193ecfdd62ea07b44abbe7b3e62dff122f331936d56",
+        "mapping": "43bc08c562a9902676b3b6ca1c9eae7c6f44a29bee5543c457f4606db7355699",
+        "dtl-parameters": "0c2915ff8e55e313184d7c79f1a0b817efd37805f190fa6ea55f3d411a0b339e"
+      },
+      "substitution": {
+        "frequencies": "0.3312641023105805,0.16079882227612993,0.23232862628008993,0.2756084491331995",
+        "exchangeabilities": "1.4085934121503503,2.107295483760259,0.8663829590206249,1.2810054544808716,2.4765116978877755,1",
+        "free-rate-rates": "0.4142993529431898,0.643673139808158,0.96950117640806,9695.0117640806",
+        "free-rate-weights": "0.28270120067108073,0.5092057677536725,0.20805657943777414,3.645213747261847e-05"
+      },
+      "rates": {
+        "duplication": 20,
+        "transfer": 0.11795778484996433,
+        "loss": 19.756499058572093
+      }
+    }
+  }
+}
