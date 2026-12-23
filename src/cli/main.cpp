@@ -33,7 +33,7 @@ Usage:
   aioi --version
 
   aioi evaluate [input options above] [--parameter-mode ml|fixed] [--mad-rooting]
-                --dtl-parameters rates.json --x-rate fixed:0.1
+                --dtl-parameters rates.json --x-rate fixed:0.1 [--x-scope-profile on|off]
   aioi infer [evaluate options] [--root-search adaptive|all|fixed]
              [--rate-optimizer legacy|analytic] [--traceback-mode off|viterbi_derivation]
              [--max-evaluations N] [--max-rounds N] [--max-cpu-seconds SECONDS] [--max-wall-seconds SECONDS]
@@ -69,9 +69,10 @@ CPU double with independent BEAGLE verification, dated and undated DL/DLX/DTL/DT
 Default ml estimates DNA/ASRV and shared DTL parameters; AA empirical Q stays fixed.
 Fixed mode preserves supplied parameters.
 The experimental analytic rate optimizer uses the same ML objective; legacy is default.
-DLX/DTLX auto estimates eta unless all observed copies map to one species.
-There auto holds eta at zero. Use auto-copy for unrestricted copy-tree ML
-or fixed:FRACTION to specify eta. X1 blocks can rearrange same-species copies.
+DLX/DTLX auto and auto-copy estimate eta even for one represented species.
+Use fixed:0 to suppress X1 in the main fit. --x-scope-profile on separately fits within-species
+and mixed-species eta on the returned rooted tree at fixed D/T/L rates
+(constant undated DLX/DTLX). This diagnostic leaves the primary fit unchanged.
 Root eta profiling is enabled for auto-DTLX ML inference. Conditional root
 reports condition on the fitted tree and rates. For constant-rate DNA in undated
 constant DTLX, auto reports joint midpoint root weights and uses reconciliation
@@ -154,7 +155,7 @@ aioi::ValidationOptions arguments(int argc, char** argv,aioi::AnalysisOptions* a
             name.erase(2,5); // Canonicalise legacy aliases before duplicate checking.
         if (!seen.insert(name).second) aioi::invalid("Duplicate option: " + name);
         const std::set<std::string> supported{"--species-tree","--gene-tree","--alignment","--mapping","--datatype","--model","--species-quality","--species-metadata","--species-units","--dtl-mode","--reconciliation","--discordance-model","--x-rate","--origin","--ascertainment","--default-detection","--fragmented-weight","--stem-length","--time-unit","--undated-branch-model","--dated-max-step"};
-        const std::set<std::string> analysis_options{"--initial-model","--initial-model-file","--initial-model-mode","--write-model","--omega","--codon-frequencies","--root-model","--root-cycles","--terminal-nni","--root-evidence","--event-support","--support-roots","--support-seed","--support-draws","--mad-rooting","--mad-branch-newton","--mad-branch-brent","--event-stability","--event-decoder","--event-candidates","--event-x-beta","--event-inference","--event-draws","--event-refit-rounds","--event-seed","--parameter-mode","--rate-optimizer","--traceback-mode","--dtl-parameters","--root-search","--max-evaluations","--max-rounds","--max-cpu-seconds","--max-wall-seconds","--branch-optimization","--prefix","--force","--threads","--seed","--frequencies","--exchangeabilities","--kappa","--gamma-shape","--free-rate-rates","--free-rate-weights","--invariant-fraction","--topology-moves","--nni-batching","--positive-start-tree","--nni-prefit","--spr-staging","--spr-stop-gain","--spr-batching","--spr-radius","--candidate-refinements","--sequence-seed","--root-eta-profile","--root-support","--root-cache-mib","--inside-cache-mib","--x-penalty","--local-msc","--local-msc-mean","--local-msc-windows","--msc-eta","--msc-eta-strength","--memory-limit","--profile-timing","--progress-log","--progress-interval"};
+        const std::set<std::string> analysis_options{"--initial-model","--initial-model-file","--initial-model-mode","--write-model","--omega","--codon-frequencies","--root-model","--root-cycles","--terminal-nni","--root-evidence","--event-support","--support-roots","--support-seed","--support-draws","--mad-rooting","--mad-branch-newton","--mad-branch-brent","--event-stability","--event-decoder","--event-candidates","--event-x-beta","--event-inference","--event-draws","--event-refit-rounds","--event-seed","--parameter-mode","--rate-optimizer","--traceback-mode","--dtl-parameters","--root-search","--max-evaluations","--max-rounds","--max-cpu-seconds","--max-wall-seconds","--branch-optimization","--prefix","--force","--threads","--seed","--frequencies","--exchangeabilities","--kappa","--gamma-shape","--free-rate-rates","--free-rate-weights","--invariant-fraction","--topology-moves","--nni-batching","--positive-start-tree","--nni-prefit","--spr-staging","--spr-stop-gain","--spr-batching","--spr-radius","--candidate-refinements","--sequence-seed","--root-eta-profile","--root-support","--root-cache-mib","--inside-cache-mib","--x-penalty","--x-scope-profile","--local-msc","--local-msc-mean","--local-msc-windows","--msc-eta","--msc-eta-strength","--memory-limit","--profile-timing","--progress-log","--progress-interval"};
         if (!supported.contains(name)&&(!analysis||!analysis_options.contains(name))) aioi::unsupported("Unsupported option: " + name);
         if(analysis&&name=="--force") {analysis->force=true;continue;}
         if(analysis&&name=="--mad-rooting") {analysis->search.mad_rooting=true;continue;}
@@ -287,6 +288,10 @@ aioi::ValidationOptions arguments(int argc, char** argv,aioi::AnalysisOptions* a
                 if(n>static_cast<double>(std::numeric_limits<std::size_t>::max()/unit)) aioi::invalid(name+" exceeds addressable size");
                 if(name=="--root-cache-mib") analysis->search.root_cache={static_cast<std::size_t>(n)*unit,static_cast<std::size_t>(n)*64};
                 else analysis->search.inside_cache={static_cast<std::size_t>(n)*unit,static_cast<std::size_t>(n)*64};
+            }
+            else if(name=="--x-scope-profile") {
+                if(value!="on" && value!="off") aioi::unsupported("x-scope-profile must be on or off");
+                analysis->x_scope_profile=value=="on";
             }
             else if(name=="--local-msc") {if(value!="off"&&value!="diagnostic"&&value!="select") aioi::unsupported("local-msc must be off, diagnostic or select");analysis->local_msc=value;}
             else if(name=="--local-msc-mean") {const double n=aioi::parse_number(value,name);if(n<.01||n>10) aioi::invalid("local-msc-mean must be in [0.01,10]");analysis->local_msc_mean=n;}

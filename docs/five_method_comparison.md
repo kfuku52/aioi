@@ -1,3 +1,30 @@
+## December 23 — Restored single-species X1 and conditional profiles, 0.1.59-dev
+
+The installed AppleClang Release executable ran the
+[standing protocol](../benchmarks/generax/README.md) on Apple M2 Max
+on December 23, 2026, from 09:41 to 09:45 JST. All methods used
+the same 112 DNA JC inputs in 20 equally weighted families and one
+worker with a 60 s wall ceiling per input. GeneRax used native stopping.
+Aioi also had a 500,000-evaluation limit. Actual work and time differed.
+The 224 GeneRax timings come from October 13, 2026, 17:18:28–17:19:23
+JST, with exact execution keys and verified output inventories.
+All 560 runs and 1,120 independent RF computations verified. Missing,
+failed, partial and timeout counts were each 0/560. Local tests and
+simulations overlapped these timings, which are descriptive only.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112/112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.59-dev | 112/112 | 0 | 0.1336 | 0.4805 | 7.52 |
+| aioi DTL | 0.1.59-dev | 112/112 | 0 | 0.1046 | 0.4256 | 7.75 |
+| aioi DTLX | 0.1.59-dev | 112/112 | 0 | 0.0866 | 1.1177 | 9.66 |
+
+All 336 new aioi estimates, objectives, trees and ordered search traces
+matched 1819cae9. These inputs represent 5–16 species, and the optional
+profile was off. The [separate controls](validation/x1-scope-profile-20261223.md)
+cover single-species fits, two-rate profiles and conditional event calls.
+
 ## December 23 — X1 species coverage and event reporting, 0.1.59-dev
 
 The installed AppleClang Release build ran the

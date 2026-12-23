@@ -3617,14 +3617,20 @@ ReconciliationScore UndatedDtl::parallel_rate_score(const Tree& tree,double eta,
 }
 
 
-ReconciliationScore UndatedDtl::evaluate_legacy(const Tree& tree,double eta) const {
+ReconciliationScore UndatedDtl::evaluate_x1_scopes(const Tree& tree,double within,double mixed) const {
+    if(!(within>=0 && within<=1)) invalid("Within-species X1 eta must be in [0,1]");
+    return evaluate_legacy(tree,mixed,within);
+}
+
+ReconciliationScore UndatedDtl::evaluate_legacy(const Tree& tree,double eta,std::optional<double> within) const {
     TimingScope timing(TimingPhase::reconciliation_evaluate);
     if(!(eta>=0&&eta<=1&&std::isfinite(eta))) invalid("X1 eta must be in [0,1]");
     if(tree.unrooted) unsupported("Undated reconciliation currently requires an explicitly rooted binary gene tree");
     const auto inside_limits=InsideCacheBudget::current();impl_->constrain_cache(inside_limits);
     impl_->cache_stats.effective_entry_limit = inside_limits.entries;
     ReconciliationScore score;std::vector<Impl::CachedInside> f(tree.nodes.size());std::vector<std::string> keys(tree.nodes.size());
-    const auto eta_key=std::to_string(std::bit_cast<std::uint64_t>(eta))+":";
+    auto eta_key=std::to_string(std::bit_cast<std::uint64_t>(eta))+":";
+    if(within) eta_key="split:"+std::to_string(std::bit_cast<std::uint64_t>(*within))+":"+eta_key;
     const bool cache_constant_cherries=eta>0&&inside_limits.bytes>64*1024*1024;
     auto b=[&](const Impl::CachedInside& u,const Impl::CachedInside& v) {
         // Ordered operands preserve the original floating-point evaluation
@@ -3643,8 +3649,8 @@ ReconciliationScore UndatedDtl::evaluate_legacy(const Tree& tree,double eta) con
     };
     for(auto id:postorder(tree)) {
         const auto& node=tree.nodes[id];
-        if(node.leaf()) keys[id]=json_string(impl_->mapping.at(node.label));
-        else {auto a=keys[node.children[0]],other=keys[node.children[1]];if(a>other) std::swap(a,other);keys[id]="("+a+","+other+")";}
+        if(impl_->optimized && node.leaf()) keys[id]=json_string(impl_->mapping.at(node.label));
+        else if(impl_->optimized) {auto a=keys[node.children[0]],other=keys[node.children[1]];if(a>other) std::swap(a,other);keys[id]="("+a+","+other+")";}
         // Leaves do not depend on eta; their cached tokens can also serve raw
         // joins across successive eta profiles within this rate generation.
         const bool constant_cherry=cache_constant_cherries&&node.children.size()==2&&
@@ -3657,13 +3663,18 @@ ReconciliationScore UndatedDtl::evaluate_legacy(const Tree& tree,double eta) con
         const auto l=node.children[0],r=node.children[1];
         const unsigned internal=static_cast<unsigned>(!tree.nodes[l].leaf())+static_cast<unsigned>(!tree.nodes[r].leaf());
         std::vector<std::pair<double,Inside>> terms;
-        terms.emplace_back(internal?1-eta:1,b(f[l],f[r]).inside);
-        if(eta>0) for(unsigned side=0;side<2;++side) {
+        auto direct=b(f[l],f[r]).inside;
+        // The dense copy counts are invariant across all inverse rotations.
+        // Choose the rate at the parent, before choosing a latent internal child.
+        const double local_eta=within && std::count_if(direct.counts.begin(),direct.counts.end(),
+            [](unsigned count){return count!=0;})==1 ? *within : eta;
+        terms.emplace_back(internal?1-local_eta:1,std::move(direct));
+        if(local_eta>0) for(unsigned side=0;side<2;++side) {
             const auto child=node.children[side],c=node.children[1-side];
             if(tree.nodes[child].leaf()) continue;
             const auto a=tree.nodes[child].children[0],d=tree.nodes[child].children[1];
-            terms.emplace_back(eta/(2*(1+static_cast<unsigned>(!tree.nodes[d].leaf()))),b(b(f[a],f[c]),f[d]).inside);
-            terms.emplace_back(eta/(2*(1+static_cast<unsigned>(!tree.nodes[a].leaf()))),b(b(f[d],f[c]),f[a]).inside);
+            terms.emplace_back(local_eta/(2*(1+static_cast<unsigned>(!tree.nodes[d].leaf()))),b(b(f[a],f[c]),f[d]).inside);
+            terms.emplace_back(local_eta/(2*(1+static_cast<unsigned>(!tree.nodes[a].leaf()))),b(b(f[d],f[c]),f[a]).inside);
         }
         f[id]={add_terms(terms),impl_->next_token++};store();
     }

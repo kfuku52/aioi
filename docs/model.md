@@ -27,15 +27,26 @@ must not receive X again at its inner B.
 
 The X1 kernel works on copy labels. Even if every copy maps to one
 species, rotations can change the probability of a labelled gene tree.
-In DLX and DTLX ML, `--x-rate auto` constrains eta to zero for that case
-because the family supplies no between-species comparison. This also
-applies during the optional marginal event refit. It can lower the
-attainable likelihood. Use `--x-rate auto-copy` to fit unrestricted eta
-for any family. Both policies use the same normalized kernel, including
-all within-species rotations when eta is positive. Fixed-eta evaluation
-and saved-run restoration preserve the supplied model. Condition model
-comparisons on the chosen policy and count a constrained eta as fixed.
-See [event counts and their scope](validation/x1-species-20261223.md).
+DLX and DTLX ML fit eta for any family with `--x-rate auto` or its
+`auto-copy` alias. Fixed-eta evaluation and saved-run restoration preserve
+the supplied model. A positive fit can arise from the balance of the tree
+even under a pure duplication process.
+
+An optional [conditional X1 profile](validation/x1-scope-profile-20261223.md)
+chooses the rate by the union of mapped species at the rotating parent.
+One species uses the within rate. Two or more use the mixed rate, including
+overlapping sets of species. This union is invariant to the local rotation,
+so the no-rotation and rotation terms use the same rate and their forward
+probabilities still sum to one. The more detailed
+[event counts](validation/x1-species-20261223.md#counting) describe the
+reported blocks.
+
+T adds a lineage on another species branch while retaining the donor.
+[Conversion between paralogs](https://pmc.ncbi.nlm.nih.gov/articles/PMC2828729/)
+can homogenize part of an existing sequence and change the inferred
+genealogy without creating a copy. X1 can accommodate some resulting
+topology changes. It has no donor, recipient or tract coordinates and
+cannot identify conversions or estimate their frequency.
 
 The optional local-MSC guide is separate from that likelihood. It marginalizes
 an explicit exponential prior on effective quartet coalescent length, then

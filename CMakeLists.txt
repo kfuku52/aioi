@@ -27,6 +27,7 @@ add_library(aioi_core
     src/reconciliation/dated.cpp
     src/reconciliation/dtl_graft.cpp
     src/reconciliation/undated.cpp
+    src/reconciliation/x1_profile.cpp
     src/io/json.cpp
     src/cli/history_io.cpp
     src/reconciliation/event_decision.cpp
@@ -123,6 +124,9 @@ if(BUILD_TESTING)
     add_test(NAME memory_budget_contract COMMAND "${CMAKE_COMMAND}"
         -DAIOI_EXECUTABLE=$<TARGET_FILE:aioi>
         -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/memory_budget_contract.cmake")
+    add_executable(aioi_x1_scope_tests tests/unit/x1_scope_tests.cpp)
+    target_link_libraries(aioi_x1_scope_tests PRIVATE aioi_core)
+    add_test(NAME x1_scope_correctness COMMAND aioi_x1_scope_tests)
     add_executable(aioi_event_decision_tests tests/unit/event_decision_tests.cpp)
     target_link_libraries(aioi_event_decision_tests PRIVATE aioi_core)
     add_test(NAME event_decision_signature COMMAND aioi_event_decision_tests)

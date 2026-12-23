@@ -274,6 +274,43 @@
       "properties": {"observable_loss_support": {"$ref": "#/$defs/observableLossSupport"},
                      "observable_event_support": {"$ref": "#/$defs/observableEventSupport"}}
     },
+    "x1_scope_profile": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["status"],
+          "properties": {"status": {"const": "infeasible"}},
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "status", "conditioning", "affects_primary_fit", "global_optimum_certified",
+            "log_no_x", "eta_shared", "log_shared", "log_within_only", "log_mixed_only",
+            "eta_within", "eta_mixed", "log_split", "gain_over_shared",
+            "gain_over_within_only", "evaluations"
+          ],
+          "properties": {
+            "status": {"const": "ok"},
+            "conditioning": {"const": "fixed_returned_rooted_tree_and_dtl"},
+            "affects_primary_fit": {"const": false},
+            "global_optimum_certified": {"const": false},
+            "log_no_x": {"type": ["number", "null"]},
+            "eta_shared": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+            "log_shared": {"type": "number"},
+            "log_within_only": {"type": ["number", "null"]},
+            "log_mixed_only": {"type": ["number", "null"]},
+            "eta_within": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+            "eta_mixed": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+            "log_split": {"type": "number"},
+            "gain_over_shared": {"type": "number", "minimum": 0},
+            "gain_over_within_only": {"type": ["number", "null"], "minimum": 0},
+            "evaluations": {"type": "integer", "minimum": 1}
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
     "x1_diagnostics": {
       "type": "object",
       "required": ["represented_species", "requested_rate", "eta_policy", "eta_estimated", "eta_at_upper_bound", "species_triplet_possible"],

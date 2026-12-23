@@ -1,4 +1,5 @@
 #include "aioi/version.hpp"
+#include "aioi/detail/x1_profile.hpp"
 #include "aioi/detail/model_start.hpp"
 #include "aioi/detail/free_rate_line.hpp"
 #include "aioi/detail/streamed_output.hpp"
@@ -326,18 +327,14 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
         if(x1) for(const auto& item:report.mapping) species.insert(item.second);
         return species.size();
     }();
-    // Resolve the parameter domain once, before any seed, profile or restart.
-    // A fixed request and a saved state always use the literal X1 kernel.
-    const bool single_species_constraint=x1 && ml && represented_species==1 &&
-        options.input.x_rate=="auto";
+    // Keep the explicit copy-tree spelling accepted by earlier runs.
     if(options.input.x_rate=="auto-copy") {
         if(!x1 || !ml) unsupported("--x-rate auto-copy requires DLX or DTLX ML");
         options.input.x_rate="auto";
-    } else if(single_species_constraint) {
-        options.input.x_rate="fixed:0";
-        options.event_decision.hold_eta=true;
-        report.warnings.emplace_back("One mapped species. Automatic X1 fixes eta at zero. Use --x-rate auto-copy to fit within-species copy rearrangements.");
     }
+    if(options.x_scope_profile && (!x1 || report.dtl_mode!="undated" ||
+       report.undated_branch_model!="constant" || options.memory_limit))
+        unsupported("--x-scope-profile on requires constant undated DLX/DTLX without --memory-limit");
     const double leaves=static_cast<double>(report.alignment.masks.size());
     if(infer&&options.automatic_rounds)
         options.search.max_rounds=static_cast<std::size_t>(std::clamp(2*leaves,100.0,100000000.0));
@@ -1210,9 +1207,16 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
         event_decision=event_decision_json(report.species_tree,report.quality,report.mapping,parameters,
             options.input.origin,options.input.ascertainment=="at-least-one",result.tree,eta,report.reconciliation,options.x_penalty,options.event_decision);
     }
-    // Root support and DL traceback are the last users of the independent
-    // dense verifier. Release it before allocating perturbed rate diagnostics;
-    // keep those diagnostics on the original optimized backend as before.
+    // Use the independent backend for the optional fixed-tree profile.
+    // Release it before the primary estimator's rate diagnostics.
+    Json scope_profile;
+    if(options.x_scope_profile) {
+        if(feasible) {
+            if(progress) progress->analysis_state("x1_scope_profile",result);
+            scope_profile=detail::profile_x1_scopes(dynamic_cast<const UndatedDtl&>(*final_dtl),
+                result.tree,eta,result.score.reconciliation);
+        } else scope_profile=Json::Object{{"status",std::string("infeasible")}};
+    }
     final_dtl.reset();
     Json loss_support,event_support;
     if (report.reconciliation=="DTLX") {
@@ -1316,17 +1320,19 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
         <<",\"evaluation_ceiling\":"<<options.search.max_evaluations<<",\"round_ceiling_per_start\":"<<options.search.max_rounds
         <<",\"leaf_based_allowance\":"<<options.search.automatic_round_allowance<<",\"stages\":["<<budget_stages.str()<<"]}";
     if(x1) {
-        const auto policy=single_species_constraint ? "single_species_zero" :
-            options.input.x_rate=="auto" ? "copy_tree_ml" : "fixed";
+        const auto policy=options.input.x_rate=="auto" ? "copy_tree_ml" : "fixed";
         out<<",\"x1_diagnostics\":"<<Json(Json::Object{
             {"represented_species",double(represented_species)},{"requested_rate",requested.input.x_rate},
             {"eta_policy",std::string(policy)},{"eta_estimated",ml && options.input.x_rate=="auto"},
             {"eta_at_upper_bound",eta==1.},{"species_triplet_possible",represented_species>=3}}).dump();
-        if(eta>0 && represented_species<3)
+        if(represented_species==1)
+            report.warnings.emplace_back("All mapped copies belong to one species. X1 can reflect copy-tree shape alone. Eta does not estimate a gene conversion rate.");
+        else if(eta>0 && represented_species<3)
             report.warnings.emplace_back("Fewer than three mapped species. X1 blocks cannot resolve a species triplet.");
         if(eta==1. && options.input.x_rate=="auto")
             report.warnings.emplace_back("X1 eta reached its upper bound. Inspect within-species and overlapping copy blocks before interpreting discordance.");
     }
+    if(options.x_scope_profile) out<<",\"x1_scope_profile\":"<<scope_profile.dump();
     if(events_enabled) out<<",\"event_inference\":"<<event_decision;
     out<<",\"terminal_nni\":{\"requested\":"<<json_string(options.terminal_nni)<<",\"status\":"<<json_string(terminal_status)
        <<",\"applied\":"<<(terminal_selected?"true":"false")<<",\"evaluations\":"<<terminal.evaluations

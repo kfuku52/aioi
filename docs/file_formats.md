@@ -512,13 +512,38 @@ counts only fully finished rounds. A cached seed has no additional physical
 search stage in this list. The usual `search.evaluations` remains the total
 charged to the fit.
 
+### Optional X1 scope profile
+
+`evaluate` and `infer` accept `--x-scope-profile on|off` (default off)
+for constant undated DLX and DTLX. Combining it with an explicit
+`--memory-limit` is unsupported. The extra fixed-tree evaluations run
+after final verification, outside search budgets. They can be expensive.
+The primary estimates, history, support calculations and saved state
+continue to use one eta.
+
+When enabled, `x1_scope_profile.status` is `infeasible` for an infeasible
+primary fit. Otherwise it is `ok`. At the returned root and D/T/L
+parameters, the diagnostic reports unpenalized reconciliation log
+likelihoods for no X, one re-estimated eta, within-only, mixed-only and
+separate eta fits (`log_no_x`, `log_shared`, `log_within_only`,
+`log_mixed_only`, `log_split`). In each restricted fit the other eta is
+zero. An impossible score and gains relative to it are JSON null.
+`gain_over_shared` and `gain_over_within_only` subtract the named score
+from `log_split`. `evaluations` counts distinct rate pairs scored.
+
+`eta_shared` belongs to the one-rate profile. `eta_within` and
+`eta_mixed` belong to the two-rate profile. An absent or numerically
+flat coordinate is null. A zero is an estimated boundary.
+The [profile and controls](validation/x1-scope-profile-20261223.md)
+describe the optimizer and scope definitions.
+
 ### Model and starting-tree optimization
 
 `--parameter-mode ml` is now the default. Native ML estimates shared dated rates or undated propensities
 D/L/T (DL fixes T=0), HKY/GTR frequencies and relative exchangeabilities,
 Gamma shape and invariant fraction. For DLX and DTLX, `--x-rate auto`
-estimates eta with two or more mapped species and fixes eta at zero
-with one. `--x-rate auto-copy` estimates eta regardless of species count.
+estimates eta regardless of species count. `--x-rate auto-copy` is a
+compatible synonym for ML. Older runs may record `single_species_zero`.
 The run's `x1_diagnostics` records the requested setting, effective policy,
 species count and boundary flags. See [event outputs](validation/x1-species-20261223.md).
 `--x-rate fixed:VALUE`

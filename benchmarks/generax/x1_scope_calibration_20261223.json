@@ -1,0 +1,17 @@
+{
+  "purpose": "Fixed true rooted trees, X1 shape and scope calibration, no topology search",
+  "seed": 20261223,
+  "replicates": 200,
+  "duplication": 0.1,
+  "transfer": 0,
+  "loss": 0,
+  "species": "(A,B);",
+  "positive_gain": 0.000001,
+  "support_draws": 256,
+  "support_threshold": 0.35,
+  "cases": [
+    [4,0,0,0], [16,0,0,0], [64,0,0,0], [256,0,0,0],
+    [16,16,0,0], [32,32,0,0], [32,32,0.6,0], [32,32,0,0.6], [32,32,0.6,0.6]
+  ],
+  "shape_controls": [4,16,64,256]
+}

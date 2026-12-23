@@ -116,11 +116,13 @@ an unscored receipt. Existing outputs require `--force`.
 [Inference budgets and stop diagnostics](docs/file_formats.md#inference-budgets) ·
 [Quick and large-family R4 benchmarks](benchmarks/cpu_budget_r4/README.md).
 
-DLX and DTLX use the species represented in the mapping. With a single
-represented species, `--x-rate auto` holds eta at zero. Use `--x-rate auto-copy`
-to estimate rearrangements among same-species copies, or `--x-rate fixed:VALUE`
-to supply eta. With multiple represented species both automatic modes fit
-the original copy-tree model.
+DLX and DTLX estimate eta on the copy tree even if all copies map to
+one species. `--x-rate auto-copy` is an alias of `auto`. Use
+`--x-rate fixed:0` to exclude X from the primary fit. A positive eta
+can reflect copy-tree shape alone. For constant undated DLX and DTLX,
+`--x-scope-profile on` compares shared and separate eta estimates for
+single-species and mixed-species clades on the returned tree.
+See the [X1 controls and worked examples](docs/validation/x1-scope-profile-20261223.md).
 
 When estimating eta, DTLX profiles current-tree root candidates and retains an eta=0
 incumbent obtained with a sequence start inside the shared cap.

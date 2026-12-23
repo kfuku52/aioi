@@ -127,6 +127,9 @@ public:
     std::unique_ptr<UndatedDtl> root_eta_worker() const;
     std::unique_ptr<UndatedDtl> root_profile_worker() const;
     double log_probability(const Inside&) const;
+    // Conditional X1 diagnostic. The scope is the union of mapped tips
+    // below the rotating parent, invariant under either local resolution.
+    ReconciliationScore evaluate_x1_scopes(const Tree&,double within,double mixed) const;
     ReconciliationScore evaluate(const Tree&, double eta=0) const override;
     ReconciliationScore evaluate(const CandidateTreeView&,double eta=0) const override;
     // A1: undated zero-transfer DL only, final fixed state, no effect on summed
@@ -168,7 +171,7 @@ private:
     void set_fixed_root_eta(double) const noexcept;
     void end_root_reuse() const;
     struct Impl;
-    ReconciliationScore evaluate_legacy(const Tree&,double) const;
+    ReconciliationScore evaluate_legacy(const Tree&,double,std::optional<double> within={}) const;
     ReconciliationScore evaluate_optimized(const Tree&,double,const CandidateTreeView*) const;
     ReconciliationScore evaluate_batched(const Tree&,double) const;
     struct RootWindow;

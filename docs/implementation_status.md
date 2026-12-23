@@ -1,7 +1,29 @@
+## December 23 — Copy-tree eta and an optional two-rate diagnostic
+
+RQ-04, RQ-06, RQ-11 and RQ-17, with T-P01 through T-P04 and T-P06
+coverage. This supersedes the one-species ML restriction in 1819cae9.
+DLX and DTLX again fit eta for one represented species. The copy-scope
+counts remain. A warning explains why positive eta can reflect shape.
+`--x-scope-profile on` profiles within-species and mixed-species eta on
+the returned rooted tree with fixed D/T/L. It supports constant undated
+DLX and DTLX without an explicit memory cap. It leaves tree search and
+event decoding on the shared model. The optimizer is heuristic.
+
+AppleClang Release passed 84/84 native and 114/114 reference-enabled
+and benchmark CTests. The two extended X1 tests also passed separately
+in each build. Independent forward enumeration agreed on 945 six-copy
+trees at seven rate pairs. All 42 real-data JSON outputs validated.
+The [fixed-tree study](validation/x1-scope-profile-20261223.md) covered
+20 archived fits and 1,808 simulation and shape controls. It found
+supported X features in 89/200 pure duplication nulls with 16 copies.
+There is no calibrated conversion test or two-rate tree search.
+The [standing comparison](five_method_comparison.md) verified all
+560 runs and matched 336 multi-species aioi fits and traces.
+
 ## December 23 — Species representation in X1 event counts
 
 RQ-04, RQ-06, RQ-11 and RQ-17, with T-P03, T-P04 and T-P11 coverage.
-In DLX and DTLX, automatic ML holds eta at zero for a family mapping to
+In 1819cae9, automatic DLX and DTLX ML held eta at zero for a family mapping to
 one species. `--x-rate auto-copy` retains unrestricted copy-tree fitting.
 The representative, event calls and sampled means distinguish four X1
 contexts, and counts separate T1, T2 and empty observation boundaries.
