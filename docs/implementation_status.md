@@ -1,3 +1,34 @@
+## December 23 — Combined adaptive η, small-join reuse and SPR · 0.1.60-dev
+
+M4/M6, RQ-06, RQ-08, RQ-09, RQ-10, RQ-11, RQ-12, RQ-17, RQ-20. The supplied `7860efe3` copy
+includes [small-join reuse](validation/small-join-reuse-20261223.md)
+and [parallel boundary SPR](validation/parallel-boundary-spr-20261223.md).
+[Adaptive η](validation/adaptive-root-screen-20261223.md) now shares
+eight lanes, callers included, across 2–4 masked refinement columns
+on eligible large positive-transfer all-edge scans without CPU or wall
+limits. The ordered caller runs one survivor lane after sharing. A
+missing parallel column gets one serial retry before screen fallback.
+The [η experiment](validation/eta_workers-20261223.md) records the earlier split tests.
+
+[Combined validation](validation/combined-eta-workers-20261223.md)
+matched 59,991 measured 10,000-tip row pairs, including winners and
+charges. Protein pass wall fell 6.1% across two orders, with 2.2% more
+CPU and 10.0% higher peak RSS. One DNA pair saved 12.6% wall at 1.6%
+more CPU. Both 502-tip controls and the 319,000-move SPR prefix matched.
+Blocked small AA was 9.0% slower over four pairs. The original driver
+showed −0.01% paired wall over four repeats. The cause remains open.
+The [Shirokane trials](validation/spr-root-trials-20261223/README.md)
+and [production reuse recheck](validation/reuse-linux-20261223.csv)
+are earlier measurements. Combined Linux and end-to-end ML gains
+remain unverified.
+
+Release passed 116/116 CTests (91 native, 25 reference), the installed
+version contract and all 21 spec hashes. The
+[five-method comparison](five_method_comparison.md) completed 560/560
+fresh fits with all five RF means unchanged to four decimals.
+[Independent verification](validation/combined-eta-workers-20261223.json)
+covered all 560 inventories and 1,120 RF distances.
+
 ## December 23 — Eight-worker unrestricted SPR at zero transfer
 
 RQ-06, RQ-08–12, RQ-17, RQ-20. On the supplied `9faf7367` snapshot

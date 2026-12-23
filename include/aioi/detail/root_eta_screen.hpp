@@ -23,6 +23,7 @@ struct RootEtaScreen {
     using Samples=std::optional<std::vector<double>>;
     std::vector<unsigned char> omitted;
     Seeds seeds;
+    bool shared_refinement=false;
 
     static constexpr std::size_t large_knot_count=32;
     static auto large_grid() {
@@ -32,9 +33,10 @@ struct RootEtaScreen {
         return grid;
     }
 
-    static Samples sample(const UndatedDtl& backend,const RootCandidates& roots,double eta,Mask mask) {
+    static Samples sample(const UndatedDtl& backend,const RootCandidates& roots,double eta,Mask mask,
+                          unsigned workers=1) {
         if(eta==0. && mask.empty()) return backend.search_root_likelihoods(roots,1);
-        return backend.positive_root_likelihoods(roots,eta,1,nullptr,mask);
+        return backend.positive_root_likelihoods(roots,eta,workers,nullptr,mask);
     }
 
 private:
@@ -42,6 +44,8 @@ private:
         double eta;
         std::vector<unsigned char> mask;
         Samples scores;
+        std::size_t selected=0;
+        unsigned workers=1;
         explicit Column(double value) : eta(value) {}
         bool requested(std::size_t r) const {return mask.empty() || mask[r];}
     };
@@ -53,7 +57,13 @@ private:
             const auto remaining=deadline?std::optional(*deadline-monotonic_seconds()):std::nullopt;
             if(remaining && *remaining<=0.) return {};
             CpuBudget timer(std::nullopt,process_cpu_seconds,remaining);
-            return sample_column(lane,table[k].eta,Mask(table[k].mask));
+            const auto& column=table[k];
+            auto scores=sample_column(lane,column.eta,Mask(column.mask),column.workers);
+            // The directional call joins its helpers before reporting an
+            // unavailable workspace or launch. Retry the whole column once.
+            if(column.workers>1 && (!scores || scores->size()!=count) && !CpuBudget::expired())
+                return sample_column(lane,column.eta,Mask(column.mask),1u);
+            return scores;
         };
         for(std::size_t first=0;first<columns.size();first+=Width) {
             const auto n=std::min(Width,columns.size()-first);
@@ -69,8 +79,7 @@ private:
             for(std::size_t i=first;i<first+n;++i) {
                 const auto& column=table[columns[i]];
                 if(!column.scores || column.scores->size()!=count) {complete=false;continue;}
-                timing_count(TimingCounter::root_eta_bound_scores,column.mask.empty()?count:
-                    static_cast<std::size_t>(std::ranges::count(column.mask,1)));
+                timing_count(TimingCounter::root_eta_bound_scores,column.mask.empty()?count:column.selected);
             }
             if(!complete) return false;
         }
@@ -81,6 +90,14 @@ public:
     template<std::size_t N,class Sample>
     static std::optional<RootEtaScreen> compute(const SearchModel& model,const JointScore& feasible,
             std::size_t count,long double degree,const std::array<double,N>& knots,Sample&& sample_column) {
+        return compute(model,feasible,count,degree,knots,0,
+            [&](std::size_t lane,double eta,Mask mask,unsigned) {return sample_column(lane,eta,mask);});
+    }
+
+    template<std::size_t N,class Sample>
+    static std::optional<RootEtaScreen> compute(const SearchModel& model,const JointScore& feasible,
+            std::size_t count,long double degree,const std::array<double,N>& knots,
+            std::size_t lanes,Sample&& sample_column) {
         static_assert(N>=2);
         constexpr bool large=N==large_knot_count;
         constexpr std::size_t stride=large?4:1;
@@ -197,10 +214,27 @@ public:
                 if(mask.empty()) continue;
                 // A later interval may have forced a full profile already.
                 for(std::size_t r=0;r<count;++r) mask[r]&=omitted[r];
-                if(std::ranges::find(mask,1)==mask.end()) continue;
+                table[mid].selected=static_cast<std::size_t>(std::ranges::count(mask,1));
+                if(!table[mid].selected) continue;
                 columns.push_back(mid);
                 next.push_back({i,mid});
                 next.push_back({mid,j});
+            }
+            // Only a complete sparse refinement wave can borrow spare lanes.
+            // Each column caller is its own first join worker. Rank by mask
+            // size, breaking ties in submission order without moving columns.
+            const auto n=columns.size();
+            if(large && lanes==8 && n>=2 && n<=4 && !deadline && !CpuBudget::cpu_limited()) {
+                result.shared_refinement=true;
+                for(std::size_t i=0;i<n;++i) {
+                    auto& column=table[columns[i]];
+                    std::size_t rank=0;
+                    for(std::size_t j=0;j<n;++j) {
+                        const auto size=table[columns[j]].selected;
+                        if(size>column.selected || (size==column.selected && j<i)) ++rank;
+                    }
+                    column.workers=static_cast<unsigned>(lanes/n+(rank<lanes%n));
+                }
             }
             if(!gather<width>(table,columns,count,deadline,sample_column)) return std::nullopt;
             active=std::move(next);

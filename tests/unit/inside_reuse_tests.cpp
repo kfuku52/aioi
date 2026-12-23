@@ -1,12 +1,14 @@
 #include "aioi/reconciliation.hpp"
 #include "aioi/detail/cpu_budget.hpp"
 #include "aioi/detail/root_eta_screen.hpp"
+#include "aioi/memory.hpp"
 #include <atomic>
 #include <utility>
 #include "aioi/search.hpp"
 #include "aioi/timing.hpp"
 #include <cmath>
 #include <iostream>
+#include <thread>
 #include <random>
 #include <stdexcept>
 
@@ -97,6 +99,7 @@ void check_search_root_table() {
                "Interrupted positive-eta root scan returned incomplete scores");
     }
 }
+using EtaScreen=aioi::detail::RootEtaScreen;
 void check_batched_search_root_table() {
     constexpr unsigned tips=4097;
     const auto species=aioi::parse_newick(balanced(0,256)+";",true);
@@ -109,8 +112,77 @@ void check_batched_search_root_table() {
     expect(serial && serial->size()==2*tips-3,"Serial root table is incomplete");
     const auto parallel=backend.search_root_likelihoods(roots,4);
     expect(parallel==serial,"Batched search root table changed scores or their order");
+
+    // At the real directional size floor, require actual join helpers.
+    std::vector<unsigned char> mask(serial->size());
+    for(std::size_t i=0;i<mask.size();i+=7) mask[i]=1;
+    const auto full=backend.search_positive_root_likelihoods(roots,.35,1);
+    aioi::TimingSession timing(true);
+    const auto sparse=EtaScreen::sample(backend,roots,.35,mask,4);
+    expect(full && sparse && sparse->size()==mask.size() && full->size()==mask.size() &&
+           timing.json().find("\"threads\":4,")!=std::string::npos,"Masked joins missed four-way dispatch");
+    for(std::size_t i=0;i<mask.size();++i)
+        expect(mask[i]?sparse->at(i)==full->at(i):std::isnan(sparse->at(i)),"Parallel masked score changed");
+    aioi::MemoryPlan plan;
+    plan.planned_peak=plan.limit=std::numeric_limits<std::size_t>::max();
+    aioi::MemoryBudget budget(plan);
+    expect(!EtaScreen::sample(backend,roots,.35,mask,4),"Active memory plan admitted helpers");
 }
-using EtaScreen=aioi::detail::RootEtaScreen;
+
+void check_eta_waves(const aioi::SearchModel& model) {
+    const auto grid=EtaScreen::large_grid();
+    // Each row is close to the cutoff only at the two ends of one
+    // coarse interval. For three columns the mask sizes are 1, 1, 2.
+    const auto run=[&](std::size_t lanes,std::vector<unsigned> widths,unsigned failures=0) {
+        const auto n=widths.size();
+        const auto caller=std::this_thread::get_id();
+        std::array<std::vector<unsigned>,8> calls;
+        const auto sample=[&](std::size_t lane,double eta,EtaScreen::Mask mask,unsigned width)
+                -> EtaScreen::Samples {
+            std::vector<double> scores(n+1,-50.);
+            for(std::size_t r=0;r<scores.size();++r) {
+                const auto left=4*std::min(r,n-1);
+                if(eta==grid[left] || eta==grid[left+4]) scores[r]=-1.002;
+            }
+            if(mask.empty()) {
+                if(width!=1) throw std::runtime_error("Shared a start or coarse knot");
+            } else {
+                if(lane>=n || eta!=grid[4*lane+2] || !mask[lane] ||
+                   (lane==0)!=(std::this_thread::get_id()==caller))
+                    throw std::runtime_error("Refinement order or caller changed");
+                auto& attempts=calls.at(lane);
+                attempts.push_back(width);
+                if(lane==1 && attempts.size()<=failures) return {};
+            }
+            return scores;
+        };
+        auto screen=EtaScreen::compute(model,{},n+1,1,grid,lanes,sample);
+        expect(bool(screen)==(failures<2),"Published incomplete wave or lost serial retry");
+        if(screen) expect(screen->shared_refinement==(widths.front()>1) &&
+            screen->omitted==std::vector<unsigned char>(n+1,1),"Changed sparse decisions");
+        for(std::size_t i=0;i<n;++i) {
+            std::vector<unsigned> attempts{widths[i]};
+            if(i==1 && failures) attempts.push_back(1);
+            expect(calls[i]==attempts,"Changed worker allocation, tie order or retry count");
+        }
+    };
+    run(8,{1});
+    run(8,{4,4});
+    run(8,{3,2,3});
+    run(8,{2,2,2,2});
+    run(8,{1,1,1,1,1});
+    run(7,{1,1,1});
+    run(8,{3,2,3},1);
+    run(8,{3,2,3},2);
+    {
+        aioi::detail::CpuBudget cpu(1000.);
+        run(8,{1,1,1});
+    }
+    {
+        aioi::detail::CpuBudget wall({},aioi::detail::process_cpu_seconds,1000.);
+        run(8,{1,1,1});
+    }
+}
 
 // Independent fixed-32 decision for a nonnegative linear penalty. Use the
 // previous prefix cutoff and maximize every adjacent secant, including both
@@ -156,6 +228,7 @@ void check_adaptive_eta_screen() {
     aioi::SequenceLikelihood sequence(alignment,aioi::make_substitution(aioi::parse_model("JC",dt),dt));
     aioi::UndatedDtl backend(species,quality(species,1.),mapping,{.1,.1,.2});
     aioi::SearchModel model{sequence,&backend,.35,{},{}};
+    check_eta_waves(model);
     const aioi::RootCandidates roots(gene);
     constexpr std::size_t count=133;
     const auto grid=EtaScreen::large_grid();
@@ -169,8 +242,8 @@ void check_adaptive_eta_screen() {
     };
     for(double eta:grid) full(eta);
     for(double eta:starts) full(eta);
-    const auto check_column=[&](const aioi::UndatedDtl& worker,double eta,EtaScreen::Mask mask) {
-        auto scores=EtaScreen::sample(worker,roots,eta,mask);
+    const auto check_column=[&](const aioi::UndatedDtl& worker,double eta,EtaScreen::Mask mask,unsigned width=1) {
+        auto scores=EtaScreen::sample(worker,roots,eta,mask,width);
         if(!scores || scores->size()!=count) throw std::runtime_error("Missing adaptive column");
         const auto& reference=std::as_const(table).at(eta);
         for(std::size_t r=0;r<count;++r) {
@@ -190,6 +263,9 @@ void check_adaptive_eta_screen() {
     expect(!EtaScreen::sample(backend,roots,0.,mask),"Selected eta-zero table accepted");
     const auto zero=backend.with_parameters({.1,0.,.2});
     expect(!EtaScreen::sample(*zero,roots,.2,mask),"Selected zero-transfer table accepted");
+    const auto negative_zero=backend.with_parameters({.1,-0.,.2});
+    expect(!EtaScreen::sample(*negative_zero,roots,.2,mask,4) &&
+           !EtaScreen::sample(backend,roots,-0.,mask,4),"Signed zero admitted to masked joins");
     mask.back()=2;
     expect(!EtaScreen::sample(backend,roots,.2,mask),"Nonbinary selection accepted");
     mask.pop_back();
@@ -197,8 +273,8 @@ void check_adaptive_eta_screen() {
 
     std::array<std::unique_ptr<aioi::UndatedDtl>,8> workers;
     for(auto& worker:workers) worker=backend.positive_nni_worker();
-    const auto sample=[&](std::size_t lane,double eta,EtaScreen::Mask selected) {
-        return check_column(*workers.at(lane),eta,selected);
+    const auto sample=[&](std::size_t lane,double eta,EtaScreen::Mask selected,unsigned width) {
+        return check_column(*workers.at(lane),eta,selected,width);
     };
     // The two perturbations straddle the first edge's finest-grid cutoff.
     for(double penalty:{0.,1.19588988,1.19589008}) {
@@ -209,7 +285,7 @@ void check_adaptive_eta_screen() {
         base.update_objective();
         const auto fixed=fixed_grid(table,grid,starts,static_cast<long double>(base.reconciliation)+base.parameter_prior,penalty);
         aioi::TimingSession timing(true);
-        const auto screen=EtaScreen::compute(model,base,count,36,grid,sample);
+        const auto screen=EtaScreen::compute(model,base,count,36,grid,workers.size(),sample);
         expect(screen && screen->omitted==fixed && screen->seeds.size()==starts.size(),
                "Adaptive decisions or starts differ from fixed grid");
         for(std::size_t i=0;i<starts.size();++i)
@@ -220,7 +296,7 @@ void check_adaptive_eta_screen() {
             continue;
         }
         const auto physical=timing.counters()[static_cast<std::size_t>(aioi::TimingCounter::root_eta_bound_scores)];
-        expect(physical==14*count+8+4 && std::ranges::count(fixed,1)==128,
+        expect(screen->shared_refinement && physical==14*count+8+4 && std::ranges::count(fixed,1)==128,
                "Expected nine coarse knots, five starts and two sparse refinements");
         aioi::RootCandidates cursor(gene);
         auto incumbent=base.objective;

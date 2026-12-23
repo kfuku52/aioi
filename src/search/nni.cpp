@@ -427,7 +427,7 @@ public:
         }
         if(workers_used_==1) {
             try {
-                for(std::size_t i=0;i<width;++i) {
+                for(std::size_t i=caller_lane_?1:0;i<width;++i) {
                     auto& owned_lane=*lanes_[i];
                     owned_lane.worker=std::async(std::launch::async,[this,&owned_lane,baseline,i,width,
                             eta=model_.eta,penalty=model_.eta_penalty,precision=model_.eta_precision,
@@ -444,6 +444,11 @@ public:
             if(timing) timing->note_concurrency(workers_used_);
         }
         changed_.notify_all();
+        // Keep the ordered consumer inside the same eight-lane allocation.
+        // Its own timing session already covers this step.
+        if(caller_lane_ && &lane==lanes_.front().get())
+            run_lane(lane,0,width,baseline,model_.eta,model_.eta_penalty,model_.eta_precision,
+                     model_.eta_center,model_.eta_hint,false,ordinal_);
 
         std::unique_lock lock(mutex_);
         std::optional<TimingScope> wait;
@@ -545,12 +550,12 @@ private:
             const auto degree=static_cast<long double>(tree.nodes.size()-tree.leaf_labels().size()-
                 (cherries?cherries-1:0));
             if(degree<=0) return;
-            const auto sample=[&](std::size_t lane,double eta,detail::RootEtaScreen::Mask mask) {
+            const auto sample=[&](std::size_t lane,double eta,detail::RootEtaScreen::Mask mask,unsigned workers) {
                 auto& backend=*lanes_[lane]->backend;
                 if(!large_) return backend.root_eta_bound_samples(directions,eta);
-                return detail::RootEtaScreen::sample(backend,directions,eta,mask);
+                return detail::RootEtaScreen::sample(backend,directions,eta,mask,workers);
             };
-            auto screen=detail::RootEtaScreen::compute(model_,feasible,count_,degree,eta_knots,sample);
+            auto screen=detail::RootEtaScreen::compute(model_,feasible,count_,degree,eta_knots,lanes_.size(),sample);
             if(!screen) return;
             const auto pruned=static_cast<std::size_t>(std::ranges::count(screen->omitted,1));
             // Distribute only surviving ordinals. Widely separated groups
@@ -561,6 +566,7 @@ private:
             }
             screened_=std::move(screen->omitted);
             seeds_=std::move(screen->seeds);
+            caller_lane_=screen->shared_refinement;
             timing_count(TimingCounter::root_eta_bound_pruned,pruned);
         } catch(const std::bad_alloc&) {
             screened_.clear();
@@ -582,7 +588,7 @@ private:
 
     void run_lane(Lane& lane,std::size_t first,std::size_t width,const JointScore& baseline,
                   double eta,double penalty,double precision,double center,
-                  std::optional<double> hint,bool profile_timing) {
+                  std::optional<double> hint,bool profile_timing,std::optional<std::size_t> single={}) {
         const auto batch_width=width*group_;
         std::size_t dynamic_end=0;
         std::size_t dynamic_next=0;
@@ -590,7 +596,8 @@ private:
             std::size_t target;
             {
                 std::unique_lock lock(mutex_);
-                if(ordered_.empty()) {
+                if(single) target=*single;
+                else if(ordered_.empty()) {
                     target=(i/group_)*batch_width+first*group_+i%group_;
                     if(target>=task_count()) break;
                     changed_.wait(lock,[&] {
@@ -646,7 +653,7 @@ private:
                 ready.emplace(std::move(completed));
             }
             changed_.notify_all();
-            if(failed) return;
+            if(failed || single) return;
         }
     }
 
@@ -663,7 +670,7 @@ private:
         lanes_.clear();
     }
     const SearchModel& model_;
-    bool large_=false,zero_transfer_=false;
+    bool large_=false,zero_transfer_=false,caller_lane_=false;
     RootEtaSeeds seeds_;
     std::size_t skipped_=0,zero_trials_=0;
     std::vector<std::size_t> survivors_;

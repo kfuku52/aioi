@@ -1,3 +1,39 @@
+## December 23 — Combined η workers, small-join reuse and SPR · 0.1.60-dev
+
+The installed combined Release and GeneRax 2.1.3 completed all 560 fresh
+fits on December 23, 2026, 21:10:49–21:13:49 JST (179.83 s).
+Missing, unavailable, failed, partial, timed out, late, error, imported
+and reused rows were each 0/560. The [verification receipt](validation/combined-eta-workers-20261223.json)
+covers 560 inventories, commands and peaks, 1,120 independent RF
+distances and five means. All RF means match the previous ordinary
+comparison to four decimals.
+
+| Method | Success | RF | Mean wall s | Mean peak RSS MiB | Max peak RSS MiB | Counted evaluations |
+|---|---:|---:|---:|---:|---:|---:|
+| GeneRax DL | 112/112 | 0.1300 | 0.1818 | 11.268 | 12.25 | unavailable |
+| GeneRax DTL | 112/112 | 0.0981 | 0.1871 | 11.317 | 12.33 | unavailable |
+| aioi DL | 112/112 | 0.1336 | 0.2550 | 7.585 | 12.38 | 19,450–208,389 |
+| aioi DTL | 112/112 | 0.1046 | 0.2371 | 7.708 | 12.38 | 19,781–170,953 |
+| aioi DTLX | 112/112 | 0.0866 | 0.5860 | 9.540 | 14.86 | 42,007–272,374 |
+
+Normalized unrooted RF, elapsed time and peak RSS give each of 20
+families equal weight after averaging within family. All methods ran
+on the same 104 inside-reuse and eight archived DL inputs with JC DNA,
+NJ starts, seed 0, SPR radius five, one worker and a 60 s wall ceiling
+in one cyclic rotation. GeneRax used its own stopping rules. aioi allowed
+100 rounds, K = 24 and 500,000 evaluations including 29 reserved.
+Consumed time and evaluation counts differed.
+
+[Combined validation](validation/combined-eta-workers-20261223.md)
+separates the eight-worker replay from these ordinary fits and links the
+[small-join](validation/small-join-reuse-20261223.md),
+[Linux reuse](validation/reuse-linux-20261223.csv),
+[SPR](validation/parallel-boundary-spr-20261223.md),
+[η](validation/eta_workers-20261223.md) and
+[Shirokane trials](validation/spr-root-trials-20261223/README.md).
+Release passed 116/116 CTests with references and benchmarks enabled,
+the installed version contract and all 21 preserved spec hashes.
+
 ## December 23 — Unrestricted SPR worker sharing, 0.1.60-dev
 
 The installed Release and GeneRax 2.1.3 ran all 112 cases per method
