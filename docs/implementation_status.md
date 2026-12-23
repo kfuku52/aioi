@@ -1,3 +1,21 @@
+## December 23 — Terminal conversion during tree selection
+
+Development-only validation of RQ-04, RQ-06, RQ-11 and RQ-17 at
+9adb3270. The [six-copy comparison](validation/conversion-tree-20261223.md)
+combined native shared-eta scores for all 945 rooted trees with an
+independently checked zero/one-tract DNA mixture. Each of two panels
+comprised 4,800 alignments. Repetition reproduced all four result and
+summary CSVs byte for byte. Mean X and RF fell for long tracts in the
+pooled multi-species controls. Root selection still favored eta one
+for every six-copy single-species unrooted topology. Both objectives
+selected the same local winner in each of three empirical OGs.
+
+The native build and default estimators are unchanged. The C profile
+only models terminal copying. The experiment does not implement
+ancestral conversion or full joint parameter fitting. The
+[standing comparison](five_method_comparison.md) revalidated all
+560 exact-key cached runs.
+
 ## December 23 — Conditional NNI and single-tract DNA experiments
 
 RQ-04, RQ-06, RQ-11 and RQ-17. The original shared-eta X1 estimator,

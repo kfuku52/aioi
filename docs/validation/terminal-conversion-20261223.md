@@ -1,5 +1,9 @@
 # Conditional terminal conversion and X1 topology controls
 
+The [follow-up tree comparison](conversion-tree-20261223.md) tests
+whether including a tract during candidate selection changes the
+number of X blocks or the inferred topology.
+
 ## Scope
 
 In the 0.1.59-dev experiments, DTLX continues to treat X1 as a local

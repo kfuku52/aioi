@@ -1,3 +1,16 @@
+## December 23 — Tree choice with a conditional C mixture, validation only
+
+The [new study](validation/conversion-tree-20261223.md) uses the
+unchanged installed 9adb3270 executable. A fresh invocation of
+`fair_compare.py` with that executable reused the 560 exact-key records
+of the comparison immediately below. The full inventory and 1,120
+independent RF checks passed. Each of GeneRax DL, GeneRax DTL, aioi DL,
+aioi DTL and aioi DTLX had 112/112 successes. Missing, failed, partial
+and timeout counts were each 0/560. All wall times below belong to the
+listed October 13 and December 23 runs under a shared 60 s wall ceiling.
+The conditional C mixture was tested separately in the development
+scorer and has no standing-suite speed measurement.
+
 ## December 23 — Conditional X1 neighborhood and DNA tract profiles, 0.1.59-dev
 
 The installed AppleClang Release binary ran the

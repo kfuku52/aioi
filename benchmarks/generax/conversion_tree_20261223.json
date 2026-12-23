@@ -1,0 +1,21 @@
+{
+  "purpose": "Paired six-tip exhaustive tree choice and X1 calibration, plus a local empirical sensitivity analysis",
+  "seed": 20261223,
+  "replicates": 200,
+  "species_tree": "((A,B),C);",
+  "mappings": ["AAAAAA","AAABBB","AABBCC"],
+  "rates": {"duplication": 0.1, "transfer": 0.01, "loss": 0.03},
+  "eta": [0, 0.4],
+  "columns": 256,
+  "tract_lengths": [0,20,80,160],
+  "stress": {"length_multipliers": [0.5,1.5], "true_copy_distance": 0.05},
+  "terminal": 0.12,
+  "internal": 0.04,
+  "copy_distance": 0.01,
+  "copy_mean_length": 100,
+  "copy_mixture": [0,0.5,0.1],
+  "support_draws": 1024,
+  "bootstrap_draws": 5000,
+  "empirical_ogs": ["OG0000035","OG0000042","OG0000065"],
+  "empirical_neighborhood": "primary, both X1 NNI winners, all NNI on each terminal C candidate's parent edge"
+}
