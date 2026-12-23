@@ -1,6 +1,7 @@
 #pragma once
 #include "aioi/json.hpp"
 #include "aioi/likelihood.hpp"
+#include <functional>
 
 namespace aioi { struct DtlParameters; }
 namespace aioi::detail {
@@ -19,6 +20,12 @@ Json recurrent_conversion_profile(const Tree&,const Tree& species,const Alignmen
                         const std::map<std::string,std::string>& mapping,
                         double log_sequence,double mean_length,double distance,
                         const ConversionAncestry* ancestry=nullptr);
+// Scope to one serial branch sweep. All referenced inputs must outlive
+// the scorer and only the gene edge lengths may change between calls.
+// Each call takes the trial's background log likelihood for replay.
+std::function<double(double)> recurrent_branch_scorer(const Tree&,const Tree& species,
+                        const Alignment&,const Substitution&,const std::map<std::string,std::string>& mapping,
+                        double mean_length,double distance,const ConversionAncestry* ancestry=nullptr);
 Json ancestral_conversion_profile(const Tree&,const Tree& species,const Alignment&,const Substitution&,
                         const std::map<std::string,std::string>& mapping,
                         double log_sequence,double mean_length,double distance,

@@ -117,6 +117,98 @@ void survivor(const Substitution& model) {
     const auto none=detail::ancestral_conversion_profile(young,sp,a,model,mapping,0,4,.01,&extra);
     check(none.at("status").string()=="no_ancestral_pair","Recent duplication leaked into ancestor");
 }
+// Explicitly sum all recurrent paths on the supplied grafts and the
+// independently re-pruned terminal copies. Both classes are present.
+void check_paths(const Tree& g,const Tree& sp,const Alignment& a,const Substitution& model,
+                 const Mapping& mapping,double score,std::vector<std::vector<double>> emissions,
+                 const detail::ConversionAncestry* extra=nullptr) {
+    const auto ancestral_count=emissions.size();
+    const auto kernel=model.transition(.01);
+    for(const auto& [d,u]:a.masks) for(const auto& [r,v]:a.masks) {
+        if(d==r || mapping.at(d)!=mapping.at(r)) continue;
+        auto& ratios=emissions.emplace_back(a.sites,1.);
+        for(std::size_t i=0;i<a.sites;++i) if(std::has_single_bit(u[i]) && std::has_single_bit(v[i])) {
+            auto missing=a;
+            missing.masks[r][i]=15;
+            const auto z=reference_sequence_log_likelihood(g,compress_patterns(missing),model);
+            ratios[i]=std::exp(z-score)*kernel[4*std::countr_zero(u[i])+std::countr_zero(v[i])];
+        }
+    }
+    const double start=1-std::pow(.5,1./a.sites);
+    double mass=0,marked=0;
+    const auto bg=emissions.size();
+    const auto visit=[&](auto&& self,std::size_t i,std::size_t last,double p,unsigned count)->void {
+        if(i==a.sites) {mass+=p;marked+=count*p;return;}
+        if(last==bg) {
+            self(self,i+1,bg,p*(1-start),count);
+            for(std::size_t j=0;j<bg;++j)
+                self(self,i+1,j,p*start*.5*emissions[j][i]/double(j<ancestral_count ? ancestral_count : bg-ancestral_count),count+1);
+        } else {
+            self(self,i+1,bg,p*.25,count);
+            self(self,i+1,last,p*.75*emissions[last][i],count);
+        }
+    };
+    visit(visit,0,bg,1.,0);
+    const auto multi=detail::recurrent_conversion_profile(g,sp,a,model,mapping,score,4,.01,extra);
+    close(multi.at("ancestral_pairs").number(),double(ancestral_count));
+    close(multi.at("terminal_pairs").number(),double(bg-ancestral_count));
+    close(multi.at("log_likelihood_ratio").number(),std::log(mass));
+    close(multi.at("mean_tracts").number(),marked/mass);
+    close(multi.at("probability_no_c").number(),.5/mass);
+}
+
+// The singleton a can meet the retained bc copy at its parent or
+// the ef copy one level higher. Removing a must preserve the bc side
+// branch on the way up. Each graft suppresses the old unary nodes.
+void branched_survivor(const Substitution& model) {
+    const auto sp=parse_newick("((A,B),C);",true);
+    const Mapping mapping{{"a","A"},{"b","A"},{"c","B"},{"e","A"},{"f","B"},{"d","C"}};
+    auto g=parse_newick("(((a:.3,(b:.01,c:.01):.2):.17,(e:.04,f:.05):.08):.1,d:.1);",false);
+    const auto a=parse_fasta(">a\nGAG-AR\n>b\nGAGTAC\n>c\nGCGNAC\n>e\nATARCG\n>f\nATATCG\n>d\nTATATT\n","dna");
+    QualityResult q;
+    for(const auto& name:sp.leaf_labels()) q.species[name].detection=1;
+    const DtlParameters rates{.1,0,.2};
+    const double eta=0;
+    const std::string origin="uniform";
+    const detail::ConversionAncestry extra{q,rates,eta,origin,true};
+    std::vector<std::vector<double>> emissions;
+    for(const auto* nw:{
+            "(((a:.15,(b:.01,c:.01):.11):.32,(e:.04,f:.05):.08):.1,d:.1);",
+            "(((a:.16,(b:.01,c:.01):.1):.27,(e:.04,f:.05):.08):.1,d:.1);",
+            "(((a:.15,(e:.04,f:.05):.05):.15,(b:.01,c:.01):.2):.27,d:.1);",
+            "(((b:.01,c:.01):.37,(a:.16,(e:.04,f:.05):.04):.04):.1,d:.1);",
+            "((a:.3,((b:.01,c:.01):.1,(e:.04,f:.05):.05):.1):.27,d:.1);",
+            "((a:.47,((b:.01,c:.01):.11,(e:.04,f:.05):.04):.04):.1,d:.1);",
+            "(((a:.3,(b:.01,c:.01):.2):.085,(e:.04,f:.05):.05):.185,d:.1);",
+            "(((a:.3,(b:.01,c:.01):.2):.095,(e:.04,f:.05):.04):.14,d:.1);"}) {
+        const auto graft=parse_newick(nw,false);
+        auto& row=emissions.emplace_back();
+        for(std::size_t i=0;i<a.sites;++i) {
+            auto site=a;
+            site.columns=site.sites=1;
+            for(auto& [name,v]:site.masks) v={v.at(i)};
+            const auto pattern=compress_patterns(site);
+            row.push_back(std::exp(reference_sequence_log_likelihood(graft,pattern,model)-
+                                   reference_sequence_log_likelihood(g,pattern,model)));
+        }
+    }
+    const auto patterns=compress_patterns(a);
+    const auto score=[&]{return reference_sequence_log_likelihood(g,patterns,model);};
+    check_paths(g,sp,a,model,mapping,score(),emissions,&extra);
+    auto sweep=detail::recurrent_branch_scorer(g,sp,a,model,mapping,4,.01,&extra);
+    for(auto id:postorder(g)) if(id!=g.root) {
+        auto& edge=g.nodes[id].length;
+        const auto old=edge.value();
+        for(double t:{0.,1e-10,10.,old}) {
+            edge=t;
+            const auto bg=score();
+            const auto fresh=detail::recurrent_conversion_profile(g,sp,a,model,mapping,bg,4,.01,&extra);
+            close(fresh.at("added_pairs").number(),4);
+            check(sweep(bg)==fresh.at("log_likelihood_ratio").number(),"Stale branch or survivor message");
+        }
+    }
+}
+
 // Re-prune two explicitly grafted whole trees, including paths on both
 // sides of the LCA and evidence outside it. Compare all possible tracts.
 void ancestral(const Substitution& model) {
@@ -156,38 +248,7 @@ void ancestral(const Substitution& model) {
     close(profile.at("log_likelihood_ratio").number(),std::log(total/prior));
     close(profile.at("log_whole_over_no_c").number(),std::log(whole/2));
 
-    // Explicitly sum every path on the two grafts and four terminal
-    // copies. Each background site can stay ordinary or start any copy.
-    const auto kernel=model.transition(.01);
-    for(const auto& [d,u]:a.masks) for(const auto& [r,v]:a.masks) {
-        if(d==r || mapping.at(d)!=mapping.at(r)) continue;
-        auto& ratios=emissions.emplace_back(a.sites,1.);
-        for(std::size_t i=0;i<a.sites;++i) if(std::has_single_bit(u[i]) && std::has_single_bit(v[i])) {
-            auto missing=a;
-            missing.masks[r][i]=15;
-            const auto z=reference_sequence_log_likelihood(g,compress_patterns(missing),model);
-            ratios[i]=std::exp(z-score)*kernel[4*std::countr_zero(u[i])+std::countr_zero(v[i])];
-        }
-    }
-    const double start=1-std::pow(.5,1./a.sites);
-    double mass=0,marked=0;
-    const auto bg=emissions.size();
-    const auto visit=[&](auto&& self,std::size_t i,std::size_t last,double p,unsigned count)->void {
-        if(i==a.sites) {mass+=p;marked+=count*p;return;}
-        if(last==bg) {
-            self(self,i+1,bg,p*(1-start),count);
-            for(std::size_t j=0;j<bg;++j)
-                self(self,i+1,j,p*start*(j<2?.25:.125)*emissions[j][i],count+1);
-        } else {
-            self(self,i+1,bg,p*.25,count);
-            self(self,i+1,last,p*.75*emissions[last][i],count);
-        }
-    };
-    visit(visit,0,bg,1.,0);
-    const auto multi=detail::recurrent_conversion_profile(g,sp,a,model,mapping,score,4,.01);
-    close(multi.at("log_likelihood_ratio").number(),std::log(mass));
-    close(multi.at("mean_tracts").number(),marked/mass);
-    close(multi.at("probability_no_c").number(),.5/mass);
+    check_paths(g,sp,a,model,mapping,score,emissions);
 }
 }
 
@@ -205,6 +266,7 @@ int main() try {
         if(m.asrv=="free-rate") initialize_free_rate(m,pars);
         ancestral(make_substitution(m,Datatype::dna,pars));
         survivor(make_substitution(m,Datatype::dna,pars));
+        branched_survivor(make_substitution(m,Datatype::dna,pars));
         enumerate(g,a,make_substitution(m,Datatype::dna,pars),mapping);
     }
     const auto jc=make_substitution(parse_model("JC",Datatype::dna),Datatype::dna);
@@ -223,6 +285,7 @@ int main() try {
     const Mapping separate{{"a","A"},{"b","B"},{"c","D"},{"d","C"}};
     check(detail::recurrent_conversion_profile(g,species,a,jc,separate,0,100,.01).at("status").string()
           =="no_eligible_pair","Ineligible recurrent profile");
+    close(detail::recurrent_branch_scorer(g,species,a,jc,separate,100,.01)(0),0);
     check(detail::conversion_profile(g,a,jc,separate,0,0,100,.01).at("status").string()=="no_same_species_pair",
           "No eligible pair must be explicit");
 
@@ -246,6 +309,29 @@ int main() try {
         const auto log=detail::conversion_profile(deep,strong,jc,mapping,bg,0,100,.01);
         check(log.at("log_likelihood_ratio").number()>1000,"Overflow case is too weak");
         close(detail::terminal_log_ratio(deep,strong,jc,mapping,bg,100,.01),log.at("log_likelihood_ratio").number());
+        const auto recurrent=detail::recurrent_conversion_profile(deep,species,strong,jc,mapping,bg,100,.01);
+        check(recurrent.at("log_likelihood_ratio").number()>1000,"Weak recurrent overflow case");
+        close(detail::recurrent_branch_scorer(deep,species,strong,jc,mapping,100,.01)(bg),
+              recurrent.at("log_likelihood_ratio").number());
+    }
+    // Repeated flanks and one continuous tract through the dictionary
+    // boundary. A second evaluation must not reuse the last short block.
+    {
+        const auto flank=std::string(65510,'C');
+        const auto donor=std::string(65590,'A');
+        const auto recipient=flank+std::string(60,'A')+std::string(20,'C');
+        const auto long_sites=parse_fasta(">a\n"+donor+"\n>b\n"+donor+"\n>c\n"+recipient+"\n>d\n"+donor+"\n","dna");
+        auto deep=parse_newick("((a:2,b:2):1,(c:2,d:2):1);",false);
+        auto sweep=detail::recurrent_branch_scorer(deep,species,long_sites,jc,disjoint,100,.01);
+        for(double length:{2.,1.}) {
+            deep.nodes[deep.nodes[deep.root].children[0]].length=length;
+            const auto bg=reference_sequence_log_likelihood(deep,compress_patterns(long_sites),jc);
+            const auto z=detail::recurrent_conversion_profile(deep,species,long_sites,jc,disjoint,bg,100,.01);
+            const auto& hits=z.at("map_tracts").array();
+            check(hits.size()==1 && hits[0].at("start").number()==65511 && hits[0].at("end").number()==65570,
+                  "Changed recurrent tract across column blocks");
+            check(sweep(bg)==z.at("log_likelihood_ratio").number(),"Stale column dictionary");
+        }
     }
     const auto sp=parse_newick("(A,B);",true);
     QualityResult q;

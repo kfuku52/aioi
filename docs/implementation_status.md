@@ -1,3 +1,27 @@
+## December 23 — Faster recurrent DNA branch fitting
+
+RQ-04, RQ-06, RQ-11, RQ-17, RQ-20. Recurrent conversion now reuses
+identical column emissions and recipient paths. Each branch sweep keeps
+a fixed opportunity set, recomputes all length-dependent likelihoods
+and leaves MAP and moment calculations to full profiles. Search order,
+budgets, defaults and reporting are unchanged.
+
+[Paired Release measurements](validation/xc-speed-20261223.md) on
+OG0000042 gave median paired speedups of 3.23× for guided eight-tip
+GTR+R4 branch fitting and 1.27× for fixed 502-tip evaluation. All 16
+timed processes succeeded. Scores, trees, traces and MAP records
+matched the previous installation exactly. The fit used 2,688 branch
+trials. Full-family branch optimization and generalization beyond this
+family remain unmeasured.
+
+AppleClang Release passed native CTest 85/85, with two targeted
+sanitizer tests passing and 1,400 synthetic control rows matching.
+The [fresh five-method check](five_method_comparison.md) verified
+560/560 ordinary runs, no reuse or incomplete outcomes and all five
+previous RF means to four decimals. The project copy lacked the
+packaging license copy. The scratch install used the hash-verified
+license from the pinned BEAGLE source.
+
 ## December 23 — Ancestral conversion after copy loss
 
 RQ-04, RQ-06, RQ-11, RQ-17. Optional expanded eligibility includes

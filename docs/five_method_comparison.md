@@ -1,3 +1,29 @@
+## December 23 — Recurrent DNA performance regression check
+
+The installed Release build ran all five ordinary methods on December 23,
+2026, 15:34:44–15:38:08 JST. Conversion was off. All 560 fits were
+fresh, with zero reused or imported results. Each method succeeded on
+112/112 inputs. Missing, failed, partial and timed out were each 0/560.
+The independent audit verified all inventories, commands, process peaks,
+1,120 RF distances and five family means. All five normalized unrooted
+RF means match the previous readout to four decimals.
+
+| Method | Success | Reused | RF | Wall s | Peak RSS MiB |
+|---|---:|---:|---:|---:|---:|
+| GeneRax DL | 112/112 | 0 | 0.1300 | 0.2154 | 11.2890 |
+| GeneRax DTL | 112/112 | 0 | 0.0981 | 0.2235 | 11.3437 |
+| aioi DL | 112/112 | 0 | 0.1336 | 0.2846 | 7.5769 |
+| aioi DTL | 112/112 | 0 | 0.1046 | 0.2651 | 7.8247 |
+| aioi DTLX | 112/112 | 0 | 0.0866 | 0.6360 | 9.6162 |
+
+The last three columns average within each of 20 families and then
+weight families equally. GeneRax 2.1.3 and aioi 0.1.59-dev shared JC
+DNA inputs, NJ starts, one worker, SPR radius five and 60 s per fit.
+GeneRax used native stopping. aioi had 500,000 counted evaluations,
+100 rounds and K=24. Actual work and time differed. The M2 Max had
+concurrent load, including native tests. See the [protocol, binary
+identities and separate recurrent timings](validation/xc-speed-20261223.md).
+
 ## December 23 — Conversion neighborhoods, refitting and ancestral pairs
 
 The [conversion experiments](validation/conversion-extensions-20261223.md)

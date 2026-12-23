@@ -290,6 +290,8 @@ Json ConversionSearch::run(SearchResult& out,Tree tree,SearchModel& search,const
         const auto before=out.score.objective+delta;
         if(options.optimize_branches) {
             ProgressPhase fit("conversion_branch_fit");
+            // Discard the plan before any rate refit or topology change.
+            std::function<double(double)> recurrent;
             for(auto id:postorder(out.tree)) {
                 if(id==out.tree.root) continue;
                 auto& edge=out.tree.nodes[id].length;
@@ -308,7 +310,9 @@ Json ConversionSearch::run(SearchResult& out,Tree tree,SearchModel& search,const
                     value=candidate.objective;
                     if(value==-std::numeric_limits<double>::infinity()) return true;
                     if(!std::isfinite(value)) throw Error(ExitCode::numerical,"Invalid branch trial");
-                    const auto d=mixture(out.tree,candidate,false);
+                    if(mode=="recurrent" && !recurrent)
+                        recurrent=recurrent_branch_scorer(out.tree,species,alignment,model,mapping,length,distance,ancestry);
+                    const auto d=recurrent ? recurrent(candidate.sequence) : mixture(out.tree,candidate,false);
                     value+=d;
                     if(value>best_value) {best_score=candidate;best_value=value;correction=d;}
                     return true;
