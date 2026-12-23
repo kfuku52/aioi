@@ -105,6 +105,28 @@ int main() try {
     QualityResult q;
     for(const auto& key:sp.leaf_labels()) q.species[key].detection=1;
     UndatedDtl dtl(sp,q,mapping,{.1,.02,.1});
+    // Compare all edge sums to a separate full reconciliation per root.
+    // A three-tip family permits exactly one block at most, so subtraction
+    // of its no-rotation term also checks the marked inside recurrence.
+    const auto trio=parse_newick("((a,b),d);",false);
+    for(const auto& tree:{trio,g}) {
+        const auto mix=detail::x1_root_mixture(dtl,tree);
+        double mass=0,no_x=0;
+        RootCandidates roots(tree);
+        std::size_t count=0;
+        while(roots.next()) {
+            ++count;
+            const auto z=std::exp(dtl.evaluate(roots.tree(),0).log_likelihood);
+            for(int k=0;k<=10;++k) {
+                const double eta=k/10.,prior=k==0?.5:.05;
+                mass+=prior*std::exp(dtl.evaluate(roots.tree(),eta).log_likelihood);
+                no_x+=prior*(1-eta)*z;
+            }
+        }
+        close(mix.at("roots").number(),double(count));
+        close(mix.at("log_marginal_reconciliation").number(),std::log(mass));
+        if(count==3) close(mix.at("mean_X").number(),1-no_x/mass);
+    }
     const auto patterns=compress_patterns(a);
     const auto seq=reference_sequence_log_likelihood(g,patterns,jc);
     const detail::X1Point p{.3,.1,.8};

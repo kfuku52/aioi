@@ -69,7 +69,7 @@ def pairs(mapping):
     return [(i, j) for i in range(6) for j in range(6) if i != j and mapping[i] == mapping[j]]
 
 
-def native(exe, mapping, index, eta, seq=None):
+def native(exe, mapping, index, eta, seq=None, extra=()):
     with tempfile.TemporaryDirectory() as tmp:
         p = Path(tmp)
         (p / "s").write_text(CFG["species_tree"] + "\n")
@@ -128,7 +128,7 @@ def native(exe, mapping, index, eta, seq=None):
                 "--traceback-mode",
                 "viterbi_derivation",
             ]
-        return json.loads(subprocess.check_output(cmd, cwd=p, timeout=60))
+        return json.loads(subprocess.check_output([*cmd, *extra], cwd=p, timeout=60))
 
 
 def catalog_one(args):

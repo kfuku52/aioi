@@ -49,6 +49,7 @@ struct AnalysisOptions {
     bool x_scope_nni=false;
     bool conversion_profile=false;
     std::optional<double> conversion_mean_length,conversion_distance;
+    bool x_root_mixture=false;
 };
 int run_analysis(const AnalysisOptions&,bool infer);
 }

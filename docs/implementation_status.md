@@ -1,3 +1,12 @@
+## December 23 — Root averaging for X1
+
+RQ-04, RQ-06, RQ-17. Added an optional marked inside pass and
+[root and eta averaging checks](validation/root-mixture-20261223.md).
+Release native build passed x1_scope_correctness, conversion_correctness
+and dlx_contract. All 630 enumeration checks passed. Count error fell
+for single-species controls, with weaker results for some multi-species
+families. The option leaves primary inference unchanged.
+
 ## December 23 — Terminal conversion during tree selection
 
 Development-only validation of RQ-04, RQ-06, RQ-11 and RQ-17 at

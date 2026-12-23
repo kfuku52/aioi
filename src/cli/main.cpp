@@ -74,9 +74,11 @@ DLX/DTLX auto and auto-copy estimate eta even for one represented species.
 Use fixed:0 to suppress X1 in the main fit. --x-scope-profile on separately fits within-species
 and mixed-species eta on the returned rooted tree at fixed D/T/L rates
 (constant undated DLX/DTLX). nni also compares a rooted NNI sweep at each fit.
+--x-root-mixture on integrates all root edges and an explicit discrete eta prior
+for a separate mean X count on the returned unrooted DLX/DTLX tree.
 --conversion-profile on compares zero vs one same-species terminal DNA copy tract
 in constant undated DTLX. Mean length defaults to 100 columns and residual
-distance to 0.01 substitutions per site. Both diagnostics leave the primary fit
+distance to 0.01 substitutions per site. These diagnostics leave the primary fit
 unchanged, run outside the search budget and require no explicit --memory-limit.
 Root eta profiling is enabled for auto-DTLX ML inference. Conditional root
 reports condition on the fitted tree and rates. For constant-rate DNA in undated
@@ -160,7 +162,7 @@ aioi::ValidationOptions arguments(int argc, char** argv,aioi::AnalysisOptions* a
             name.erase(2,5); // Canonicalise legacy aliases before duplicate checking.
         if (!seen.insert(name).second) aioi::invalid("Duplicate option: " + name);
         const std::set<std::string> supported{"--species-tree","--gene-tree","--alignment","--mapping","--datatype","--model","--species-quality","--species-metadata","--species-units","--dtl-mode","--reconciliation","--discordance-model","--x-rate","--origin","--ascertainment","--default-detection","--fragmented-weight","--stem-length","--time-unit","--undated-branch-model","--dated-max-step"};
-        const std::set<std::string> analysis_options{"--initial-model","--initial-model-file","--initial-model-mode","--write-model","--omega","--codon-frequencies","--root-model","--root-cycles","--terminal-nni","--root-evidence","--event-support","--support-roots","--support-seed","--support-draws","--mad-rooting","--mad-branch-newton","--mad-branch-brent","--event-stability","--event-decoder","--event-candidates","--event-x-beta","--event-inference","--event-draws","--event-refit-rounds","--event-seed","--parameter-mode","--rate-optimizer","--traceback-mode","--dtl-parameters","--root-search","--max-evaluations","--max-rounds","--max-cpu-seconds","--max-wall-seconds","--branch-optimization","--prefix","--force","--threads","--seed","--frequencies","--exchangeabilities","--kappa","--gamma-shape","--free-rate-rates","--free-rate-weights","--invariant-fraction","--topology-moves","--nni-batching","--positive-start-tree","--nni-prefit","--spr-staging","--spr-stop-gain","--spr-batching","--spr-radius","--candidate-refinements","--sequence-seed","--root-eta-profile","--root-support","--root-cache-mib","--inside-cache-mib","--x-penalty","--x-scope-profile","--conversion-profile","--conversion-mean-length","--conversion-distance","--local-msc","--local-msc-mean","--local-msc-windows","--msc-eta","--msc-eta-strength","--memory-limit","--profile-timing","--progress-log","--progress-interval"};
+        const std::set<std::string> analysis_options{"--initial-model","--initial-model-file","--initial-model-mode","--write-model","--omega","--codon-frequencies","--root-model","--root-cycles","--terminal-nni","--root-evidence","--event-support","--support-roots","--support-seed","--support-draws","--mad-rooting","--mad-branch-newton","--mad-branch-brent","--event-stability","--event-decoder","--event-candidates","--event-x-beta","--event-inference","--event-draws","--event-refit-rounds","--event-seed","--parameter-mode","--rate-optimizer","--traceback-mode","--dtl-parameters","--root-search","--max-evaluations","--max-rounds","--max-cpu-seconds","--max-wall-seconds","--branch-optimization","--prefix","--force","--threads","--seed","--frequencies","--exchangeabilities","--kappa","--gamma-shape","--free-rate-rates","--free-rate-weights","--invariant-fraction","--topology-moves","--nni-batching","--positive-start-tree","--nni-prefit","--spr-staging","--spr-stop-gain","--spr-batching","--spr-radius","--candidate-refinements","--sequence-seed","--root-eta-profile","--root-support","--root-cache-mib","--inside-cache-mib","--x-penalty","--x-scope-profile","--x-root-mixture","--conversion-profile","--conversion-mean-length","--conversion-distance","--local-msc","--local-msc-mean","--local-msc-windows","--msc-eta","--msc-eta-strength","--memory-limit","--profile-timing","--progress-log","--progress-interval"};
         if (!supported.contains(name)&&(!analysis||!analysis_options.contains(name))) aioi::unsupported("Unsupported option: " + name);
         if(analysis&&name=="--force") {analysis->force=true;continue;}
         if(analysis&&name=="--mad-rooting") {analysis->search.mad_rooting=true;continue;}
@@ -293,6 +295,10 @@ aioi::ValidationOptions arguments(int argc, char** argv,aioi::AnalysisOptions* a
                 if(n>static_cast<double>(std::numeric_limits<std::size_t>::max()/unit)) aioi::invalid(name+" exceeds addressable size");
                 if(name=="--root-cache-mib") analysis->search.root_cache={static_cast<std::size_t>(n)*unit,static_cast<std::size_t>(n)*64};
                 else analysis->search.inside_cache={static_cast<std::size_t>(n)*unit,static_cast<std::size_t>(n)*64};
+            }
+            else if(name=="--x-root-mixture") {
+                if(value!="on" && value!="off") aioi::unsupported("x-root-mixture must be on or off");
+                analysis->x_root_mixture=value=="on";
             }
             else if(name=="--x-scope-profile") {
                 if(value!="on" && value!="nni" && value!="off") aioi::unsupported("x-scope-profile must be on, nni or off");

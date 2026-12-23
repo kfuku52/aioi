@@ -333,6 +333,9 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
         if(!x1 || !ml) unsupported("--x-rate auto-copy requires DLX or DTLX ML");
         options.input.x_rate="auto";
     }
+    if(options.x_root_mixture && (!x1 || report.dtl_mode!="undated" ||
+       report.undated_branch_model!="constant" || options.memory_limit))
+        unsupported("--x-root-mixture requires constant undated DLX/DTLX without --memory-limit");
     if(options.x_scope_profile && (!x1 || report.dtl_mode!="undated" ||
        report.undated_branch_model!="constant" || options.memory_limit))
         unsupported("--x-scope-profile on requires constant undated DLX/DTLX without --memory-limit");
@@ -1217,6 +1220,11 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
     // Release it before the primary estimator's rate diagnostics.
     Json scope_profile,scope_nni,conversion;
     const Json infeasible_profile=Json::Object{{"status",std::string("infeasible")}};
+    Json root_mixture;
+    if(options.x_root_mixture) {
+        if(progress) progress->analysis_state("x1_root_mixture",result);
+        root_mixture=detail::x1_root_mixture(dynamic_cast<const UndatedDtl&>(*final_dtl),result.tree);
+    }
     if(options.x_scope_profile) {
         if(feasible) {
             if(progress) progress->analysis_state("x1_scope_profile",result);
@@ -1353,6 +1361,7 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
         if(eta==1. && options.input.x_rate=="auto")
             report.warnings.emplace_back("X1 eta reached its upper bound. Inspect within-species and overlapping copy blocks before interpreting discordance.");
     }
+    if(options.x_root_mixture) out<<",\"x1_root_mixture\":"<<root_mixture.dump();
     if(options.x_scope_profile) out<<",\"x1_scope_profile\":"<<scope_profile.dump();
     if(options.x_scope_nni) out<<",\"x1_scope_nni\":"<<scope_nni.dump();
     if(options.conversion_profile) out<<",\"conversion_profile\":"<<conversion.dump();

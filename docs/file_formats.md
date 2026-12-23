@@ -677,3 +677,20 @@ epochs, solver state counts and final half-step difference are recorded in run
 JSON. `--dated-max-step` is in internal normalized time. Experimental scaled
 undated inference requires `--species-units substitutions` and records normalized
 non-root species lengths and root weight1. Details: [model contract](dated_and_exposure_models.md).
+
+### Root-averaged X count
+
+`--x-root-mixture on` adds `x1_root_mixture` in evaluate or infer with
+constant undated DLX/DTLX and no memory limit. It conditions on the returned
+unrooted topology, mapping and DTL parameters. It sums reconciliation
+probabilities over all root edges and weights eta 0 by 0.5 and each of
+0.1, 0.2, …, 1 by 0.05. No MAD or directional sequence information enters
+this calculation. The primary estimate, event support and saved history
+are unchanged, including with an explicitly fixed primary eta.
+
+`eta_weights` follows that grid in ascending order. `mean_eta` and
+`mean_X` average over the posterior grid weights. The latter is an expected
+count over all roots and histories. It does not locate individual events.
+`log_marginal_reconciliation` includes the configured ascertainment
+correction. An infeasible mixture reports only its status. See the
+[calibration study](validation/root-mixture-20261223.md).

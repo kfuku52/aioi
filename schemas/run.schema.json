@@ -355,6 +355,26 @@
         }
       ]
     },
+    "x1_root_mixture": {
+      "oneOf": [
+        {"$ref": "#/$defs/infeasibleDiagnostic"},
+        {
+          "type": "object",
+          "required": ["status", "affects_primary_fit", "roots", "mean_X", "mean_eta",
+                       "eta_weights", "log_marginal_reconciliation"],
+          "properties": {
+            "status": {"const": "ok"},
+            "affects_primary_fit": {"const": false},
+            "roots": {"type": "integer", "minimum": 1},
+            "mean_X": {"type": "number", "minimum": 0},
+            "mean_eta": {"$ref": "#/$defs/unitInterval"},
+            "eta_weights": {"type": "array", "minItems": 11, "maxItems": 11, "items": {"$ref": "#/$defs/unitInterval"}},
+            "log_marginal_reconciliation": {"type": "number"}
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
     "x1_scope_profile": {
       "oneOf": [
         {"$ref": "#/$defs/infeasibleDiagnostic"},

@@ -7,6 +7,7 @@
 #include <future>
 #include "aioi/detail/verification_workers.hpp"
 #include "aioi/reconciliation.hpp"
+#include "aioi/detail/x1_profile.hpp"
 #include "aioi/timing.hpp"
 #include "aioi/likelihood.hpp"
 #include "aioi/error.hpp"
@@ -3616,6 +3617,110 @@ ReconciliationScore UndatedDtl::parallel_rate_score(const Tree& tree,double eta,
     return {unconditioned,correction,unconditioned+correction,0};
 }
 
+
+// A marked inside message carries the sum of history weights and the sum
+// weighted by X block count. Keep separate scales for very rare events.
+// Child references point only to stable directed messages, never to raw joins.
+Json detail::x1_root_mixture(const UndatedDtl& dtl,const Tree& gene) {
+    struct Mark {
+        Inside mass;
+        std::optional<Inside> count;
+        const Mark* child[2]{};
+    };
+    const auto order=postorder(gene);
+    for(auto id:order) if(!gene.nodes[id].leaf() && gene.nodes[id].children.size()!=2)
+        unsupported("Root averaging requires binary trees");
+    auto raw=[&](const Mark& a,const Mark& b) {
+        Mark r{dtl.join(a.mass,b.mass),{}};
+        if(a.count) r.count=dtl.join(*a.count,b.mass);
+        if(b.count) {
+            auto other=dtl.join(a.mass,*b.count);
+            r.count=r.count ? add_terms({{1,*r.count},{1,other}}) : std::move(other);
+        }
+        return r;
+    };
+    auto combine=[&](const Mark& a,const Mark& b,double eta) {
+        auto out=raw(a,b);
+        out.child[0]=&a;
+        out.child[1]=&b;
+        if(eta==0 || (!a.child[0] && !b.child[0])) return out;
+        std::vector<std::pair<double,Inside>> mass,count;
+        if(eta<1) {
+            if(out.count) count.emplace_back(1-eta,std::move(*out.count));
+            mass.emplace_back(1-eta,std::move(out.mass));
+        }
+        for(unsigned i=0;i<2;++i) {
+            const auto& side=*out.child[i];
+            if(!side.child[0]) continue;
+            for(unsigned j=0;j<2;++j) {
+                const auto& c=*side.child[1-j];
+                const auto w=eta/(c.child[0]?4:2);
+                auto term=raw(raw(*side.child[j],*out.child[1-i]),c);
+                if(term.count) count.emplace_back(w,std::move(*term.count));
+                count.emplace_back(w,term.mass); // One additional X at this parent.
+                mass.emplace_back(w,std::move(term.mass));
+            }
+        }
+        out.mass=add_terms(mass);
+        out.count=add_terms(count);
+        return out;
+    };
+    auto plus=[](double a,double b) {
+        if(a<b) std::swap(a,b);
+        return b==negative_infinity ? a : a+std::log1p(std::exp(b-a));
+    };
+    const auto correction=dtl.evaluate(gene,0).log_ascertainment_correction;
+    double total=negative_infinity,marked=negative_infinity;
+    std::array<double,11> scores{};
+    std::size_t roots=0;
+    for(std::size_t k=0;k<scores.size();++k) {
+        const double eta=double(k)/10;
+        const double log_prior=std::log(k==0?.5:.05);
+        roots=0;
+        scores[k]=negative_infinity;
+        auto add_root=[&](const Mark& m) {
+            ++roots;
+            scores[k]=plus(scores[k],dtl.log_probability(m.mass));
+            if(m.count) marked=plus(marked,log_prior+dtl.log_probability(*m.count));
+        };
+        // Suppress the input degree-two root. Each remaining edge is
+        // visited once, including the joined edge at the original root.
+        std::vector<Mark> up(gene.nodes.size()),down(gene.nodes.size());
+        for(auto id:order) {
+            const auto& node=gene.nodes[id];
+            if(node.leaf()) up[id].mass=dtl.leaf(node.label);
+            else up[id]=combine(up[node.children[0]],up[node.children[1]],eta);
+        }
+        add_root(up[gene.root]);
+        for(auto it=order.rbegin();it!=order.rend();++it) {
+            const auto id=*it;
+            if(id==gene.root || gene.nodes[id].leaf()) continue;
+            const auto parent=*gene.nodes[id].parent;
+            const auto& pc=gene.nodes[parent].children;
+            const auto& outer=parent==gene.root ? up[pc[pc[0]==id?1:0]] : down[id];
+            const auto& c=gene.nodes[id].children;
+            for(unsigned j=0;j<2;++j) {
+                down[c[j]]=combine(outer,up[c[1-j]],eta);
+                add_root(combine(down[c[j]],up[c[j]],eta));
+            }
+        }
+        total=plus(total,log_prior+scores[k]);
+    }
+    if(total==negative_infinity) return Json::Object{{"status",std::string("infeasible")}};
+    const double expected=std::exp(marked-total);
+    if(!std::isfinite(total) || !std::isfinite(expected))
+        throw Error(ExitCode::numerical,"Invalid root-averaged X1 moment");
+    double mean_eta=0;
+    Json::Array weights;
+    for(std::size_t k=0;k<scores.size();++k) {
+        const double w=std::exp(scores[k]+std::log(k==0?.5:.05)-total);
+        weights.emplace_back(w);
+        mean_eta+=w*double(k)/10;
+    }
+    return Json::Object{{"status",std::string("ok")},{"affects_primary_fit",false},
+        {"roots",double(roots)},{"eta_weights",weights},{"mean_eta",std::clamp(mean_eta,0.,1.)},
+        {"mean_X",expected},{"log_marginal_reconciliation",total+correction}};
+}
 
 ReconciliationScore UndatedDtl::evaluate_x1_scopes(const Tree& tree,double within,double mixed) const {
     if(!(within>=0 && within<=1)) invalid("Within-species X1 eta must be in [0,1]");
