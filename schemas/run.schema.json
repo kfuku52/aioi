@@ -305,7 +305,7 @@
                        "log_mixture_ratio", "rescored_neighbors", "workers"],
           "properties": {
             "status": {"const": "ok"},
-            "mode": {"enum": ["control", "terminal", "ancestral", "both"]},
+            "mode": {"enum": ["control", "terminal", "ancestral", "both", "recurrent"]},
             "mean_length": {"type": "number", "exclusiveMinimum": 1},
             "distance": {"type": "number", "exclusiveMinimum": 0},
             "initial_joint": {"type": "number"},
@@ -315,6 +315,44 @@
             "workers": {"type": "integer", "minimum": 1, "maximum": 8}
           },
           "additionalProperties": false
+        }
+      ]
+    },
+    "recurrent_conversion_profile": {
+      "oneOf": [
+        {"$ref": "#/$defs/infeasibleDiagnostic"},
+        {
+          "type": "object", "required": ["status"],
+          "properties": {"status": {"const": "no_eligible_pair"}}, "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["status", "terminal_pairs", "ancestral_pairs", "start_probability", "mean_length",
+                       "distance", "log_likelihood_ratio", "probability_no_c", "mean_tracts", "map_tracts"],
+          "properties": {
+            "status": {"const": "ok"},
+            "terminal_pairs": {"type": "integer", "minimum": 0},
+            "ancestral_pairs": {"type": "integer", "minimum": 0},
+            "start_probability": {"$ref": "#/$defs/unitInterval"},
+            "mean_length": {"type": "number", "exclusiveMinimum": 1},
+            "distance": {"type": "number", "exclusiveMinimum": 0},
+            "log_likelihood_ratio": {"type": "number"},
+            "probability_no_c": {"$ref": "#/$defs/unitInterval"},
+            "mean_tracts": {"type": "number", "minimum": 0},
+            "map_tracts": {
+              "type": "array", "items": {
+                "type": "object", "required": ["scope", "donor", "recipient", "species_clade", "start", "end"],
+                "properties": {
+                  "scope": {"enum": ["terminal", "ancestral"]},
+                  "donor": {"$ref": "#/$defs/copyLineages"},
+                  "recipient": {"$ref": "#/$defs/copyLineages"},
+                  "species_clade": {"$ref": "#/$defs/copyLineages"},
+                  "start": {"type": "integer", "minimum": 1},
+                  "end": {"type": "integer", "minimum": 1}
+                }, "additionalProperties": false
+              }
+            }
+          }, "additionalProperties": false
         }
       ]
     },
@@ -714,6 +752,9 @@
   ],
   "dependentRequired": {"reconciliation_state": ["reconciliation_state_sha256"], "reconciliation_state_sha256": ["reconciliation_state"]},
   "$defs": {
+    "copyLineages": {
+      "type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}
+    },
     "conversionClade": {
       "type": "array", "minItems": 2, "uniqueItems": true, "items": {"type": "string"}
     },

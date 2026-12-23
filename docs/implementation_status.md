@@ -1,3 +1,12 @@
+## December 23 — Recurrent terminal and ancestral copy tracts
+
+RQ-04, RQ-06, RQ-11, RQ-17. Added [recurrent C](validation/recurrent-conversion-20261223.md)
+as an optional diagnostic and rooted selection score. Native Release
+passed conversion_correctness, x1_scope_correctness and dlx_contract.
+All 800 controls and three archived DNA evaluations completed. Tracts
+are nonoverlapping and share one latent state per column. Neither C
+parameters nor dates are inferred.
+
 ## December 23 — Conditional single-species duplication backgrounds
 
 RQ-04, RQ-06, RQ-17. [Three normalized split models](validation/copy-background-20261223.md)

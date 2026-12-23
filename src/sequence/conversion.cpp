@@ -203,7 +203,7 @@ std::vector<double> conditionals(const Tree& tree,const Substitution& model,std:
                 const auto id=*it;
                 const auto& c=tree.nodes[id].children;
                 if(c.empty()) {
-                    if(paths) continue;
+                    if(tips[leaf[id]].leave_out.empty()) continue;
                     auto& v=tips[leaf[id]].leave_out[s];
                     v=logadd(v,log_weight+down[id].total());
                 } else for(unsigned j=0;j<2;++j)
@@ -385,6 +385,157 @@ Json ancestral_conversion_profile(const Tree& tree,const Tree& species,const Ali
         {"model",std::string("one_ancestral_midpoint_tract")},{"ordered_pairs",double(scans.size())},
         {"mean_length",mean_length},{"distance",distance},{"log_likelihood_ratio",mass-prior.total-norm},
         {"log_whole_over_no_c",whole-norm},{"candidate",candidate}};
+}
+namespace {
+// Forward mass and conditional first moment of the number of starts.
+// Each state also retains its best single path for tract localization.
+struct Mass {
+    double logp=neg,mean=0;
+    void add(double x,double m) {
+        if(x==neg) return;
+        const auto z=logadd(logp,x);
+        mean+=std::exp(x-z)*(m-mean);
+        logp=z;
+    }
+};
+struct CopyState {
+    Mass mass;
+    double best=neg;
+    std::size_t start=0;
+};
+struct Hit {
+    double score=neg;
+    std::size_t pair=0,start=0,end=0;
+};
+struct TractChain {
+    const double stay,enter,extend,leave;
+    std::vector<CopyState> active;
+    std::vector<Hit> trace;
+    Mass background{0,0},total;
+    double best_bg=0;
+    Hit best;
+    TractChain(std::size_t sites,std::size_t pairs,double length)
+        :stay(-std::log(2.)/double(sites)),enter(std::log(-std::expm1(stay))),
+         extend(std::log1p(-1/length)),leave(-std::log(length)),active(pairs),trace(sites+1) {}
+
+    template<class Ratio>
+    void advance(std::size_t site,Ratio emission) {
+        Mass next_bg{background.logp+stay,background.mean},next_total;
+        next_bg.add(total.logp+leave,total.mean);
+        Hit next_best;
+        for(std::size_t i=0;i<active.size();++i) {
+            auto& state=active[i];
+            const auto [gain,prior]=emission(i);
+            const double open=enter+prior;
+            state.mass.logp+=extend;
+            state.mass.add(background.logp+open,background.mean+1);
+            state.mass.logp+=gain;
+            next_total.add(state.mass.logp,state.mass.mean);
+            state.best+=extend;
+            if(state.best<best_bg+open) {state.best=best_bg+open;state.start=site;}
+            state.best+=gain;
+            if(state.best>next_best.score) next_best={state.best,i,state.start,site};
+        }
+        // Backpointers are needed only on exits. Within a tract the
+        // predecessor is either its own pair or the background at start.
+        best_bg+=stay;
+        if(best.score+leave>best_bg) {
+            trace[site+1]=best;
+            best_bg=best.score+leave;
+        }
+        best=next_best;
+        background=next_bg;
+        total=next_total;
+    }
+    std::vector<Hit> path() const {
+        std::vector<Hit> hits;
+        auto i=trace.size()-1;
+        if(best.score>best_bg) {hits.push_back(best);i=best.start;}
+        while(i) {
+            if(trace[i].score==neg) --i;
+            else {hits.push_back(trace[i]);i=trace[i].start;}
+        }
+        std::reverse(hits.begin(),hits.end());
+        return hits;
+    }
+};
+} // namespace
+
+Json recurrent_conversion_profile(const Tree& tree,const Tree& species,const Alignment& alignment,
+                        const Substitution& subst,const std::map<std::string,std::string>& mapping,
+                        double log_sequence,double mean_length,double distance) {
+    if(alignment.datatype!=Datatype::dna || subst.states!=4) unsupported("Conversion requires DNA");
+    if(!(alignment.sites && mean_length>1 && std::isfinite(mean_length) && distance>0 && std::isfinite(distance)))
+        invalid("Recurrent conversion requires sites, a mean length above one and a positive distance");
+    Ancestral paths(tree,species,mapping);
+    std::vector<Tip> tips;
+    std::map<std::string,std::vector<std::size_t>> groups;
+    for(const auto& [name,bases]:alignment.masks) {
+        groups[mapping.at(name)].push_back(tips.size());
+        tips.push_back({&name,&bases,{}});
+    }
+    std::vector<std::pair<std::size_t,std::size_t>> pairs;
+    for(const auto& [name,g]:groups) for(auto r:g) for(auto d:g) if(d!=r) pairs.emplace_back(d,r);
+    const auto nt=pairs.size(),na=paths.pairs.size();
+    if(!nt && !na) return Json::Object{{"status",std::string("no_eligible_pair")}};
+    // Split start mass equally across available classes, then ordered pairs.
+    const auto share=nt && na ? .5 : 1.;
+    const double terminal=nt ? std::log(share/double(nt)) : neg;
+    const double internal=na ? std::log(share/double(na)) : neg;
+    Kernel kernel{};
+    if(nt) {
+        const auto t=subst.transition(distance);
+        for(unsigned i=0;i<4;++i) for(unsigned j=0;j<4;++j) {
+            if(!(t[4*i+j]>0)) throw Error(ExitCode::numerical,"Degenerate conversion substitution kernel");
+            kernel[1u<<i][1u<<j]=std::log(t[4*i+j]);
+        }
+    }
+    TractChain chain(alignment.sites,nt+na,mean_length);
+    const auto block=std::max<std::size_t>(1,(8*1024*1024)/(tips.size()+na));
+    long double replay=0;
+    for(std::size_t offset=0;offset<alignment.sites;offset+=block) {
+        const auto n=std::min(block,alignment.sites-offset);
+        if(nt) for(auto& t:tips) t.leave_out.assign(n,neg);
+        for(auto& p:paths.pairs) p.log_sites.assign(n,neg);
+        auto full=conditionals(tree,subst,n,tips,na ? &paths : nullptr,distance,offset);
+        for(std::size_t i=0;i<n;++i) {
+            replay+=full[i];
+            const auto s=i+offset;
+            chain.advance(s,[&](std::size_t j)->std::pair<double,double> {
+                if(j>=nt) return {paths.pairs[j-nt].log_sites[i]-full[i],internal};
+                const auto [d,r]=pairs[j];
+                const auto a=(*tips[d].bases)[s],b=(*tips[r].bases)[s];
+                return {callable(a,b) ? kernel[a][b]+tips[r].leave_out[i]-full[i] : 0.,terminal};
+            });
+        }
+    }
+    check_background(replay,log_sequence);
+    auto z=chain.background;
+    z.add(chain.total.logp,chain.total.mean);
+    if(!std::isfinite(z.logp) || !std::isfinite(z.mean))
+        throw Error(ExitCode::numerical,"Invalid recurrent conversion evidence");
+    Json::Array hits;
+    for(const auto& h:chain.path()) {
+        Json::Object hit{{"start",double(h.start+1)},{"end",double(h.end+1)}};
+        if(h.pair<nt) {
+            const auto [d,r]=pairs[h.pair];
+            hit["scope"]=std::string("terminal");
+            hit["donor"]=Json::Array{*tips[d].name};
+            hit["recipient"]=Json::Array{*tips[r].name};
+            hit["species_clade"]=Json::Array{mapping.at(*tips[d].name)};
+        } else {
+            const auto& p=paths.pairs[h.pair-nt];
+            hit["scope"]=std::string("ancestral");
+            hit["donor"]=descendants(tree,p.d);
+            hit["recipient"]=descendants(tree,p.r);
+            hit["species_clade"]=descendants(species,p.species);
+        }
+        hits.emplace_back(std::move(hit));
+    }
+    return Json::Object{{"status",std::string("ok")},{"terminal_pairs",double(nt)},{"ancestral_pairs",double(na)},
+        {"start_probability",std::exp(chain.enter)},{"mean_length",mean_length},{"distance",distance},
+        {"probability_no_c",std::min(1.,.5*std::exp(-z.logp))},{"mean_tracts",z.mean},
+        {"log_likelihood_ratio",z.logp},{"map_tracts",std::move(hits)}};
 }
 // Linear-domain interval sums for search. The log recurrence handles
 // very strong pairs if a double-precision accumulator overflows.

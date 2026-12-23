@@ -88,6 +88,7 @@ void ancestral(const Substitution& model) {
     const auto profile=detail::ancestral_conversion_profile(g,sp,a,model,mapping,score,4,.01);
     close(profile.at("ordered_pairs").number(),2);
     double total=0,whole=0,prior=0;
+    std::vector<std::vector<double>> emissions;
     for(const auto& tree:{left,right}) {
         std::vector<double> ratios;
         for(std::size_t i=0;i<a.sites;++i) {
@@ -98,6 +99,7 @@ void ancestral(const Substitution& model) {
             ratios.push_back(std::exp(reference_sequence_log_likelihood(tree,patterns,model)-
                                       reference_sequence_log_likelihood(g,patterns,model)));
         }
+        emissions.push_back(ratios);
         for(std::size_t i=0;i<a.sites;++i) {
             double ratio=1;
             for(std::size_t j=i;j<a.sites;++j) {
@@ -111,6 +113,39 @@ void ancestral(const Substitution& model) {
     }
     close(profile.at("log_likelihood_ratio").number(),std::log(total/prior));
     close(profile.at("log_whole_over_no_c").number(),std::log(whole/2));
+
+    // Explicitly sum every path on the two grafts and four terminal
+    // copies. Each background site can stay ordinary or start any copy.
+    const auto kernel=model.transition(.01);
+    for(const auto& [d,u]:a.masks) for(const auto& [r,v]:a.masks) {
+        if(d==r || mapping.at(d)!=mapping.at(r)) continue;
+        auto& ratios=emissions.emplace_back(a.sites,1.);
+        for(std::size_t i=0;i<a.sites;++i) if(std::has_single_bit(u[i]) && std::has_single_bit(v[i])) {
+            auto missing=a;
+            missing.masks[r][i]=15;
+            const auto z=reference_sequence_log_likelihood(g,compress_patterns(missing),model);
+            ratios[i]=std::exp(z-score)*kernel[4*std::countr_zero(u[i])+std::countr_zero(v[i])];
+        }
+    }
+    const double start=1-std::pow(.5,1./a.sites);
+    double mass=0,marked=0;
+    const auto bg=emissions.size();
+    const auto visit=[&](auto&& self,std::size_t i,std::size_t last,double p,unsigned count)->void {
+        if(i==a.sites) {mass+=p;marked+=count*p;return;}
+        if(last==bg) {
+            self(self,i+1,bg,p*(1-start),count);
+            for(std::size_t j=0;j<bg;++j)
+                self(self,i+1,j,p*start*(j<2?.25:.125)*emissions[j][i],count+1);
+        } else {
+            self(self,i+1,bg,p*.25,count);
+            self(self,i+1,last,p*.75*emissions[last][i],count);
+        }
+    };
+    visit(visit,0,bg,1.,0);
+    const auto multi=detail::recurrent_conversion_profile(g,sp,a,model,mapping,score,4,.01);
+    close(multi.at("log_likelihood_ratio").number(),std::log(mass));
+    close(multi.at("mean_tracts").number(),marked/mass);
+    close(multi.at("probability_no_c").number(),.5/mass);
 }
 }
 
@@ -136,7 +171,15 @@ int main() try {
         reference_sequence_log_likelihood(g,compress_patterns(missing),jc),0,100,.01);
     close(zero.at("log_likelihood_ratio").number(),0);
     check(zero.at("candidate").null(),"No overlap produced a candidate");
+    const auto species=parse_newick("((A,B),(C,D));",true);
+    const auto flat=detail::recurrent_conversion_profile(g,species,missing,jc,disjoint,
+        reference_sequence_log_likelihood(g,compress_patterns(missing),jc),100,.01);
+    close(flat.at("log_likelihood_ratio").number(),0);
+    close(flat.at("probability_no_c").number(),.5);
+    check(flat.at("map_tracts").array().empty(),"Uninformative sites produced tracts");
     const Mapping separate{{"a","A"},{"b","B"},{"c","D"},{"d","C"}};
+    check(detail::recurrent_conversion_profile(g,species,a,jc,separate,0,100,.01).at("status").string()
+          =="no_eligible_pair","Ineligible recurrent profile");
     check(detail::conversion_profile(g,a,jc,separate,0,0,100,.01).at("status").string()=="no_same_species_pair",
           "No eligible pair must be explicit");
 

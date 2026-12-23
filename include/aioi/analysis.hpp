@@ -51,6 +51,7 @@ struct AnalysisOptions {
     std::optional<double> conversion_mean_length,conversion_distance;
     bool x_root_mixture=false;
     bool ancestral_conversion=false;
+    bool recurrent_conversion=false;
     std::string conversion_search="off";
     bool copy_background=false;
 };

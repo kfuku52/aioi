@@ -136,6 +136,8 @@ For a separate fixed-parameter inference run, [`--conversion-search both`](docs/
 selects the returned tree with a zero/one-tract mixture during rooted NNI.
 Use `conversion_search.selection_joint` for this objective.
 [Validation and limits](docs/validation/conversion-search-20261223.md).
+Use [recurrent conversion](docs/validation/recurrent-conversion-20261223.md)
+to allow multiple disjoint ancestral and terminal tracts in one alignment.
 
 When estimating eta, DTLX profiles current-tree root candidates and retains an eta=0
 incumbent obtained with a sequence start inside the shared cap.

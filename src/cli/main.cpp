@@ -34,7 +34,7 @@ Usage:
 
   aioi evaluate [input options above] [--parameter-mode ml|fixed] [--mad-rooting]
                 --dtl-parameters rates.json --x-rate fixed:0.1 [--x-scope-profile on|nni|off] [--x-root-mixture on|shape|off]
-                [--conversion-profile on|ancestral|both|off] [--conversion-mean-length N] [--conversion-distance D]
+                [--conversion-profile on|ancestral|both|recurrent|off] [--conversion-mean-length N] [--conversion-distance D]
   aioi infer [evaluate options] [--root-search adaptive|all|fixed]
              [--rate-optimizer legacy|analytic] [--traceback-mode off|viterbi_derivation]
              [--max-evaluations N] [--max-rounds N] [--max-cpu-seconds SECONDS] [--max-wall-seconds SECONDS]
@@ -56,7 +56,7 @@ Usage:
              [--event-support dx|dtx|off] [--support-roots mixed|fixed]
              [--root-evidence auto|reconciliation|sequence|joint] [--root-cycles 1|3]
              [--root-model circulation|unrest|nq.pfam|synonymous-cycle]
-             [--terminal-nni auto|on|off] [--conversion-search off|control|terminal|ancestral|both]
+             [--terminal-nni auto|on|off] [--conversion-search off|control|terminal|ancestral|both|recurrent]
              [--support-draws 256] [--support-seed 0]
              [--event-inference off|conditional|marginal]
              [--event-draws 512] [--event-refit-rounds 1] [--event-seed 0]
@@ -80,10 +80,11 @@ shape also tests three duplication backgrounds conditioned on a single
 represented species and its observed number of copies.
 --conversion-profile on compares zero vs one same-species terminal DNA copy tract
 in constant undated DTLX. ancestral tests copying between disjoint internal
-gene clades sharing a species LCA. both reports both profiles. Mean length defaults to 100 columns and residual
+gene clades sharing a species LCA. both reports both profiles. recurrent allows multiple
+non-overlapping terminal and ancestral tracts in one alignment. Mean length defaults to 100 columns and residual
 distance to 0.01 substitutions per site. These diagnostics leave the primary fit
 unchanged, run outside the search budget and require no explicit --memory-limit.
---conversion-search control|terminal|ancestral|both selects the returned tree
+--conversion-search control|terminal|ancestral|both|recurrent selects the returned tree
 by repeated rooted NNI in fixed undated DNA DTLX. Use --parameter-mode fixed
 --root-search fixed --branch-optimization off --topology-moves nni. The top
 --candidate-refinements proposals get mixture scores in each round.
@@ -315,14 +316,15 @@ aioi::ValidationOptions arguments(int argc, char** argv,aioi::AnalysisOptions* a
                 analysis->x_scope_nni=value=="nni";
             }
             else if(name=="--conversion-search") {
-                if(value!="off" && value!="control" && value!="terminal" && value!="ancestral" && value!="both")
-                    aioi::unsupported("conversion-search must be off, control, terminal, ancestral or both");
+                if(value!="off" && value!="control" && value!="terminal" && value!="recurrent" && value!="ancestral" && value!="both")
+                    aioi::unsupported("conversion-search must be off, control, terminal, ancestral, both or recurrent");
                 analysis->conversion_search=value;
             }
             else if(name=="--conversion-profile") {
-                if(value!="on" && value!="off" && value!="ancestral" && value!="both")
-                    aioi::unsupported("conversion-profile must be on, ancestral, both or off");
+                if(value!="on" && value!="off" && value!="recurrent" && value!="ancestral" && value!="both")
+                    aioi::unsupported("conversion-profile must be on, ancestral, both, recurrent or off");
                 analysis->conversion_profile=value=="on" || value=="both";
+                analysis->recurrent_conversion=value=="recurrent";
                 analysis->ancestral_conversion=value=="ancestral" || value=="both";
             }
             else if(name=="--conversion-mean-length") {

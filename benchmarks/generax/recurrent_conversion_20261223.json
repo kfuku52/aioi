@@ -1,0 +1,13 @@
+{
+  "base": "ancestral_conversion_20261223.json",
+  "seed": 2026122302,
+  "replicates": 200,
+  "conditions": {
+    "none": [],
+    "terminal": [["terminal", 241, 320]],
+    "ancestral": [["ancestral", 41, 120]],
+    "both": [["ancestral", 41, 120], ["terminal", 241, 320]]
+  },
+  "truth": "JC, terminal a to c at 0.01 substitutions, ancestral (a,b) to (c,d) per grafted_tree; background tree has no planted X",
+  "empirical": "Archived Triphyophyllum GTR+R4 winners of both-scope NNI, four candidates, OG0000035/42/65"
+}

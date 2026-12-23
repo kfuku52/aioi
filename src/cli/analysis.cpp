@@ -343,7 +343,7 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
        report.undated_branch_model!="constant" || options.memory_limit))
         unsupported("--x-scope-profile on requires constant undated DLX/DTLX without --memory-limit");
     const bool select_conversion=options.conversion_search!="off";
-    const bool any_conversion=options.conversion_profile || options.ancestral_conversion || select_conversion;
+    const bool any_conversion=options.conversion_profile || options.ancestral_conversion || options.recurrent_conversion || select_conversion;
     if(!any_conversion && (options.conversion_mean_length || options.conversion_distance))
         invalid("Conversion parameters require an enabled conversion profile");
     if(any_conversion && (report.reconciliation!="DTLX" || report.dtl_mode!="undated" ||
@@ -1281,6 +1281,15 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
                 options.conversion_distance.value_or(.01));
         } else ancestral=infeasible_profile;
     }
+    Json recurrent;
+    if(options.recurrent_conversion) {
+        if(feasible) {
+            if(progress) progress->analysis_state("recurrent_conversion_profile",result);
+            recurrent=detail::recurrent_conversion_profile(result.tree,report.species_tree,report.alignment,
+                substitution,report.mapping,result.score.sequence,options.conversion_mean_length.value_or(100.),
+                options.conversion_distance.value_or(.01));
+        } else recurrent=infeasible_profile;
+    }
     Json loss_support,event_support;
     if (report.reconciliation=="DTLX") {
         const Json disabled=Json::Object{{"status",std::string("disabled")}};
@@ -1399,6 +1408,7 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
     if(options.x_root_mixture) out<<",\"x1_root_mixture\":"<<root_mixture.dump();
     if(options.x_scope_profile) out<<",\"x1_scope_profile\":"<<scope_profile.dump();
     if(options.x_scope_nni) out<<",\"x1_scope_nni\":"<<scope_nni.dump();
+    if(options.recurrent_conversion) out<<",\"recurrent_conversion_profile\":"<<recurrent.dump();
     if(select_conversion) out<<",\"conversion_search\":"<<conversion_selection.dump();
     if(options.ancestral_conversion) out<<",\"ancestral_conversion_profile\":"<<ancestral.dump();
     if(options.conversion_profile) out<<",\"conversion_profile\":"<<conversion.dump();

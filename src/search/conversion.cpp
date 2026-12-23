@@ -14,7 +14,7 @@ namespace {
 double ratio(const Json& profile) {
     const auto& status=profile.at("status").string();
     if(status=="ok") return profile.at("log_likelihood_ratio").number();
-    if(status=="no_same_species_pair" || status=="no_ancestral_pair") return 0;
+    if(status=="no_same_species_pair" || status=="no_ancestral_pair" || status=="no_eligible_pair") return 0;
     throw Error(ExitCode::numerical,"Failed to profile a conversion candidate");
 }
 double mix(double a,double b) {
@@ -23,6 +23,8 @@ double mix(double a,double b) {
 }
 double ConversionSearch::mixture(const Tree& tree,const JointScore& s,bool verify) const {
     if(mode=="control") return 0;
+    if(mode=="recurrent")
+        return ratio(recurrent_conversion_profile(tree,species,alignment,model,mapping,s.sequence,length,distance));
     double terminal=0,ancestral=0;
     if(mode=="both" || mode=="terminal")
         terminal=verify ? ratio(conversion_profile(tree,alignment,model,mapping,s.sequence,
