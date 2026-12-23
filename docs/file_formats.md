@@ -709,3 +709,28 @@ identify the gene descendants. The species array identifies all reference
 species below the mapped ancestor. Columns are 1-based and inclusive.
 A null candidate means no pair improved on the background.
 See [model assumptions and validation](validation/ancestral-conversion-20261223.md).
+
+### Conversion-aware rooted NNI
+
+Use `infer --conversion-search both` with constant undated DNA DTLX,
+`--parameter-mode fixed --root-search fixed --topology-moves nni
+--branch-optimization off`, a rooted gene tree and fixed X and DTL
+rates. This mode requires a positive `--candidate-refinements` value
+(default 8). It excludes MAD, X penalties, NNI batching and memory caps.
+`off` preserves existing inference. `control` uses the matched search
+with ordinary joint likelihood. `terminal` and `ancestral` each mix
+zero and one tract with equal weights. `both` uses weights 1/2, 1/4,
+1/4 for no tract, one terminal tract and one ancestral tract. Unavailable
+components emit the background with their original weight.
+
+The main gene tree and its derived outputs use the selected topology.
+`scores` retains the ordinary DTLX score for verification on that tree.
+`conversion_search.selection_joint` gives the actual selection score,
+the ordinary joint score plus `log_mixture_ratio`. `initial_joint`
+uses the same mixture on the input tree. `rescored_neighbors` counts
+second-stage trials. One evaluation is charged for initialization, one
+per screened NNI and another per shortlisted trial. A partial round
+leaves the last complete incumbent intact. The final verification
+replays the ordinary score and mixture outside the search budget.
+The existing conversion profiles, support and root-average diagnostics
+remain optional. Their conditioning stays as documented above.

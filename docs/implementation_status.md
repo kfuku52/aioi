@@ -1,3 +1,18 @@
+## December 23 — Conversion-aware selection during rooted NNI
+
+RQ-04, RQ-06, RQ-11, RQ-17. Added optional fixed-parameter DNA
+DTLX tree selection under a terminal and ancestral tract mixture.
+[All 2,400 paired searches](validation/conversion-search-20261223.md)
+reached a non-improving round. The largest gains were in rooted RF.
+Only shortlisted NNIs receive C scores. SPR, parameter optimization
+and dated conversion remain outside this experiment.
+
+The native Release build passed 85/85 CTests. The reference build
+passed 105/105 before adding overflow and search CLI assertions.
+The [five-method comparison](five_method_comparison.md) verified all
+560 runs. All 336 fresh ordinary aioi fits and traces matched the
+previous binary. The empirical stopping comparison is separate.
+
 ## December 23 — Inherited DNA tracts
 
 RQ-04, RQ-06 and RQ-17. Implemented optional undated ancestral C on

@@ -386,4 +386,55 @@ Json ancestral_conversion_profile(const Tree& tree,const Tree& species,const Ali
         {"mean_length",mean_length},{"distance",distance},{"log_likelihood_ratio",mass-prior.total-norm},
         {"log_whole_over_no_c",whole-norm},{"candidate",candidate}};
 }
+// Linear-domain interval sums for search. The log recurrence handles
+// very strong pairs if a double-precision accumulator overflows.
+// The selected tree is independently rescored by the reporting path.
+double terminal_log_ratio(const Tree& tree,const Alignment& alignment,const Substitution& subst,
+                          const std::map<std::string,std::string>& mapping,
+                          double log_sequence,double mean_length,double distance) {
+    std::map<std::string,std::vector<std::size_t>> groups;
+    std::vector<Tip> tips;
+    for(const auto& [name,bases]:alignment.masks) {
+        groups[mapping.at(name)].push_back(tips.size());
+        tips.push_back({&name,&bases,{}});
+    }
+    std::size_t pairs=0;
+    for(const auto& [species,g]:groups) pairs+=g.size()*(g.size()-1);
+    if(!pairs) return 0;
+    const auto n=alignment.sites;
+    for(auto& t:tips) t.leave_out.assign(n,neg);
+    terminal_conditionals(tree,subst,n,tips,log_sequence);
+    const double q=1-1/mean_length;
+    const double log_q=std::log1p(-1/mean_length);
+    const auto t=subst.transition(distance);
+    Kernel log_kernel{};
+    for(unsigned i=0;i<4;++i) for(unsigned j=0;j<4;++j) {
+        if(!(t[4*i+j]>0)) throw Error(ExitCode::numerical,"Degenerate conversion substitution kernel");
+        log_kernel[1u<<i][1u<<j]=std::log(t[4*i+j]);
+    }
+    Intervals prior;
+    for(std::size_t i=0;i<n;++i) prior.add(i,0.,log_q);
+    double mass=neg;
+    std::vector<std::array<double,16>> ratio(n);
+    for(const auto& [species,g]:groups) if(g.size()>1) for(auto r:g) {
+        for(std::size_t i=0;i<n;++i) {
+            const auto base=(*tips[r].bases)[i];
+            ratio[i].fill(1.);
+            if(std::has_single_bit(base)) for(unsigned j=0;j<4;++j)
+                ratio[i][1u<<j]=std::exp(log_kernel[1u<<j][base]+tips[r].leave_out[i]);
+        }
+        for(auto d:g) if(d!=r) {
+            const auto& donor=*tips[d].bases;
+            double z=0,total=0;
+            for(std::size_t i=0;i<n;++i) {
+                z=(1+q*z)*ratio[i][donor[i]];
+                total+=z;
+            }
+            const auto log_total=std::isfinite(total) && total>0 ? std::log(total) :
+                scan(tips[d],tips[r],log_kernel,log_q).total;
+            mass=logadd(mass,log_total);
+        }
+    }
+    return mass-prior.total-std::log(double(pairs));
+}
 } // namespace aioi::detail

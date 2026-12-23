@@ -296,6 +296,28 @@
         }
       ]
     },
+    "conversion_search": {
+      "oneOf": [
+        {"$ref": "#/$defs/infeasibleDiagnostic"},
+        {
+          "type": "object",
+          "required": ["status", "mode", "mean_length", "distance", "initial_joint", "selection_joint",
+                       "log_mixture_ratio", "rescored_neighbors", "workers"],
+          "properties": {
+            "status": {"const": "ok"},
+            "mode": {"enum": ["control", "terminal", "ancestral", "both"]},
+            "mean_length": {"type": "number", "exclusiveMinimum": 1},
+            "distance": {"type": "number", "exclusiveMinimum": 0},
+            "initial_joint": {"type": "number"},
+            "selection_joint": {"type": "number"},
+            "log_mixture_ratio": {"type": "number"},
+            "rescored_neighbors": {"type": "integer", "minimum": 0},
+            "workers": {"type": "integer", "minimum": 1, "maximum": 8}
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
     "ancestral_conversion_profile": {
       "oneOf": [
         {"$ref": "#/$defs/infeasibleDiagnostic"},

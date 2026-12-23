@@ -8,6 +8,9 @@ namespace aioi::detail {
 Json ancestral_conversion_profile(const Tree&,const Tree& species,const Alignment&,const Substitution&,
                         const std::map<std::string,std::string>& mapping,
                         double log_sequence,double mean_length,double distance);
+double terminal_log_ratio(const Tree&,const Alignment&,const Substitution&,
+                          const std::map<std::string,std::string>& mapping,
+                          double log_sequence,double mean_length,double distance);
 Json conversion_profile(const Tree&,const Alignment&,const Substitution&,
                         const std::map<std::string,std::string>& mapping,
                         double log_sequence,double log_reconciliation,

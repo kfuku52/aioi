@@ -124,15 +124,18 @@ can reflect copy-tree shape alone. For constant undated DLX and DTLX,
 single-species and mixed-species clades on the returned tree.
 See the [X1 controls and worked examples](docs/validation/x1-scope-profile-20261223.md).
 
-Two optional experiments run after the primary fit. `--x-scope-profile nni`
-compares a rooted NNI sweep under each eta fit. For constant undated
-DNA DTLX, `--conversion-profile on` compares the original model, one
-recent same-species copy tract and copying across the full alignment.
-These are conditional comparisons. Neither changes the primary tree
-or assigns a cause to an X block. Check the coverage on both sides of
-a candidate tract before interpreting its coordinates.
-[Options and output](docs/file_formats.md#conditional-dna-conversion) ·
-[Validation and limitations](docs/validation/terminal-conversion-20261223.md).
+Optional post-fit reports include `--x-scope-profile nni` and
+[`--x-root-mixture on`](docs/file_formats.md#root-averaged-x-count).
+In constant undated DNA DTLX, `--conversion-profile both` compares
+[terminal](docs/validation/terminal-conversion-20261223.md) and
+[ancestral](docs/validation/ancestral-conversion-20261223.md) copying
+on the fitted tree. Check coverage and the whole-copy alternative before
+interpreting a tract. X blocks have no assigned biological cause.
+
+For a separate fixed-parameter inference run, [`--conversion-search both`](docs/file_formats.md#conversion-aware-rooted-nni)
+selects the returned tree with a zero/one-tract mixture during rooted NNI.
+Use `conversion_search.selection_joint` for this objective.
+[Validation and limits](docs/validation/conversion-search-20261223.md).
 
 When estimating eta, DTLX profiles current-tree root candidates and retains an eta=0
 incumbent obtained with a sequence start inside the shared cap.

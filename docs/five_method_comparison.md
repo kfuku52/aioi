@@ -1,3 +1,27 @@
+## December 23 — Optional mixture counts and DNA tract selection
+
+Apple M2 Max, AppleClang Release 0.1.59-dev with conversion selection
+and diagnostics off. New runs used 12:03:40–12:07:08 JST on December 23,
+2026. The standing 112 JC inputs from 20 equally weighted families
+used one worker, the shared 60 s wall ceiling and a 500,000-evaluation
+cap for aioi. GeneRax used its native stopping rule. Consumption differed.
+The GeneRax runs from October 13, 2026, 17:18:28–17:19:23 JST matched all
+execution keys and verified inventories. Missing, failed, partial and timeout
+counts were each 0/560. Concurrent testing precludes speed comparisons.
+
+| Method | Version | Success | Reused | Normalized unrooted RF | Family-mean wall s | Peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112/112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.59-dev | 112/112 | 0 | 0.1336 | 0.3992 | 7.55 |
+| aioi DTL | 0.1.59-dev | 112/112 | 0 | 0.1046 | 0.3883 | 7.73 |
+| aioi DTLX | 0.1.59-dev | 112/112 | 0 | 0.0866 | 1.0139 | 9.69 |
+
+The independent audit with the current schema verified all 560 inventories
+and 1,120 RF distances. All 336 new aioi fits and ordered traces matched
+9adb3270. The [C-enabled study](validation/conversion-search-20261223.md)
+uses a separate fixed-parameter design.
+
 ## December 23 — Tree choice with a conditional C mixture, validation only
 
 The [new study](validation/conversion-tree-20261223.md) uses the

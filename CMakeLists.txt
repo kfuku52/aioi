@@ -20,6 +20,7 @@ add_library(aioi_core
     src/search/terminal_nni.cpp
     src/sequence/codon.cpp
     src/sequence/conversion.cpp
+    src/search/conversion.cpp
     src/sequence/mixture_roots.cpp
     src/sequence/directional.cpp
     src/sequence/nonreversible_roots.cpp

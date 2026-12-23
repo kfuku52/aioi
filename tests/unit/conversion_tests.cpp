@@ -50,6 +50,7 @@ void enumerate(const Tree& tree,const Alignment& a,const Substitution& subst,con
     }
     check(out.at("ordered_pairs").number()==results.size(),"Cross-species or self pair");
     close(out.at("log_likelihood_ratio").number(),std::log(total/prior));
+    close(detail::terminal_log_ratio(tree,a,subst,mapping,background,4,.02),std::log(total/prior));
     close(out.at("log_whole_over_no_c").number(),std::log(whole/results.size()));
     close(out.at("log_tract_over_whole").number(),std::log(total/prior)-std::log(whole/results.size()));
     close(out.at("log_joint_one_c").number(),background-3+std::log(total/prior));
@@ -139,6 +140,17 @@ int main() try {
     check(detail::conversion_profile(g,a,jc,separate,0,0,100,.01).at("status").string()=="no_same_species_pair",
           "No eligible pair must be explicit");
 
+    // The linear-domain forward sum must fall back to log space when
+    // copying many identical bases generates an extremely strong signal.
+    {
+        const auto same=std::string(3000,'A');
+        const auto strong=parse_fasta(">a\n"+same+"\n>b\n"+same+"\n>c\n"+same+"\n>d\n"+same+"\n","dna");
+        const auto deep=parse_newick("((a:2,b:2):1,(c:2,d:2):1);",false);
+        const auto bg=reference_sequence_log_likelihood(deep,compress_patterns(strong),jc);
+        const auto log=detail::conversion_profile(deep,strong,jc,mapping,bg,0,100,.01);
+        check(log.at("log_likelihood_ratio").number()>1000,"Overflow case is too weak");
+        close(detail::terminal_log_ratio(deep,strong,jc,mapping,bg,100,.01),log.at("log_likelihood_ratio").number());
+    }
     const auto sp=parse_newick("(A,B);",true);
     QualityResult q;
     for(const auto& key:sp.leaf_labels()) q.species[key].detection=1;
