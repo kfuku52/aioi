@@ -514,7 +514,7 @@ charged to the fit.
 
 ### Optional X1 scope profile
 
-`evaluate` and `infer` accept `--x-scope-profile on|off` (default off)
+`evaluate` and `infer` accept `--x-scope-profile on|nni|off` (default off)
 for constant undated DLX and DTLX. Combining it with an explicit
 `--memory-limit` is unsupported. The extra fixed-tree evaluations run
 after final verification, outside search budgets. They can be expensive.
@@ -536,6 +536,53 @@ from `log_split`. `evaluations` counts distinct rate pairs scored.
 flat coordinate is null. A zero is an estimated boundary.
 The [profile and controls](validation/x1-scope-profile-20261223.md)
 describe the optimizer and scope definitions.
+
+The `nni` mode adds `x1_scope_nni`. It compares one complete sweep of the
+same rooted nearest-neighbor interchanges at the profiled rates.
+Both arms keep the starting tree eligible. Substitution parameters,
+branch lengths and D/T/L stay fixed. `shared_point`, `within_point` and
+`mixed_point` give the numerical coordinates used to score neighbors.
+Flat coordinates retain the profiler's working value. Consult the
+corresponding nullable estimates before interpreting these values.
+`neighbors` counts proposals, excluding the incumbent. Each arm records
+its winning Newick tree, unpenalized scores and joint gain over its
+own starting score. The diagnostic leaves the output tree unchanged.
+
+### Conditional DNA conversion
+
+Use `--conversion-profile on` with `evaluate` or `infer` for constant
+undated DNA DTLX without an explicit memory limit. It defaults to off.
+`--conversion-mean-length` sets the geometric length scale in alignment
+columns (default 100, greater than one). `--conversion-distance` sets the
+residual substitution distance after copying (default 0.01, positive).
+Both options require the profile to be on. The profile uses the primary
+tree even when a separate NNI comparison is requested. Its additional
+work runs after verification and falls outside the search limits.
+
+`conversion_profile.status` is `infeasible`, `no_same_species_pair` or `ok`.
+For a feasible family with eligible pairs, the profile reports the
+number of ordered same-species pairs and the fixed settings. The fields
+`log_sequence_no_c`, `log_sequence_one_c`, `log_joint_no_c` and
+`log_joint_one_c` give natural log likelihoods. The joint scores include
+the original summed reconciliation without penalties or root weights.
+`log_likelihood_ratio` subtracts the no-copy score from the one-tract
+score. `log_whole_over_no_c` uses copying throughout the alignment.
+`log_tract_over_whole` compares the tract and full-alignment models after
+averaging over ordered pairs.
+
+`candidate` describes the pair with greatest interval-averaged evidence.
+It is null if no pair exceeds the no-copy likelihood by 1e-9 log units.
+A candidate can appear even when averaging over all pairs favors no C.
+`donor` and `recipient` are gene IDs. `species` gives their common mapped
+species. `start` and `end` are **one-based inclusive alignment columns**
+of the highest-weight interval on that pair. `matches` and `callable_sites`
+count identical bases and jointly unambiguous positions in this interval.
+Prefixes `left_` and `right_` give the same counts outside the interval
+on each side. `log_tract_over_whole_pair` compares the two copy models
+for this pair. `pair_weight` and `reverse_pair_weight` condition on
+exactly one tract. `interval_weight_given_pair` also conditions on that
+direction. None of these weights gives the probability that a conversion
+occurred. See the [model and controls](validation/terminal-conversion-20261223.md).
 
 ### Model and starting-tree optimization
 

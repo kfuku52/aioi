@@ -46,6 +46,9 @@ struct AnalysisOptions {
     std::optional<std::filesystem::path> initial_model_file,write_model;
     bool fitted_positive_start=false;
     bool x_scope_profile=false;
+    bool x_scope_nni=false;
+    bool conversion_profile=false;
+    std::optional<double> conversion_mean_length,conversion_distance;
 };
 int run_analysis(const AnalysisOptions&,bool infer);
 }

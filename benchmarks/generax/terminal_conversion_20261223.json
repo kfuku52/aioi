@@ -1,0 +1,20 @@
+{
+  "purpose": "Conditional DNA conversion and a matched rooted NNI neighborhood with one or two X1 rates",
+  "seed": 20261223,
+  "replicates": 200,
+  "conversion": {
+    "tree": "(((a:0.12,b:0.12):0.15,(c:0.12,d:0.12):0.15):0.1,((e:0.12,f:0.12):0.15,(g:0.12,h:0.12):0.15):0.1);",
+    "columns": 512,
+    "lengths": [0, 20, 80, 160, 512],
+    "distance": 0.01,
+    "mean_length": 100,
+    "gap_probability": 0.1
+  },
+  "nni": {
+    "cases": [[0,0],[0.6,0],[0,0.6],[0.6,0.6]],
+    "strata": [["unrestricted", 8], ["terminal", 16]],
+    "columns": 60,
+    "branch_length": 0.03,
+    "duplication": 0.1
+  }
+}

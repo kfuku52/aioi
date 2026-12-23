@@ -48,6 +48,12 @@ genealogy without creating a copy. X1 can accommodate some resulting
 topology changes. It has no donor, recipient or tract coordinates and
 cannot identify conversions or estimate their frequency.
 
+The optional [terminal conversion experiment](validation/terminal-conversion-20261223.md)
+adds a separate DNA emission model to the summed DTLX reconciliation.
+It compares zero or one recent copy tract conditional on the fitted
+gene tree. This keeps the original X1 process cause-unspecified.
+It neither converts existing X blocks into C calls nor refits T.
+
 The optional local-MSC guide is separate from that likelihood. It marginalizes
 an explicit exponential prior on effective quartet coalescent length, then
 normalizes the product with locally profiled JC sequence likelihoods across

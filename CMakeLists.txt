@@ -19,6 +19,7 @@ add_library(aioi_core
     src/io/validation.cpp
     src/search/terminal_nni.cpp
     src/sequence/codon.cpp
+    src/sequence/conversion.cpp
     src/sequence/mixture_roots.cpp
     src/sequence/directional.cpp
     src/sequence/nonreversible_roots.cpp
@@ -127,6 +128,9 @@ if(BUILD_TESTING)
     add_executable(aioi_x1_scope_tests tests/unit/x1_scope_tests.cpp)
     target_link_libraries(aioi_x1_scope_tests PRIVATE aioi_core)
     add_test(NAME x1_scope_correctness COMMAND aioi_x1_scope_tests)
+    add_executable(aioi_conversion_tests tests/unit/conversion_tests.cpp)
+    target_link_libraries(aioi_conversion_tests PRIVATE aioi_core)
+    add_test(NAME conversion_correctness COMMAND aioi_conversion_tests)
     add_executable(aioi_event_decision_tests tests/unit/event_decision_tests.cpp)
     target_link_libraries(aioi_event_decision_tests PRIVATE aioi_core)
     add_test(NAME event_decision_signature COMMAND aioi_event_decision_tests)

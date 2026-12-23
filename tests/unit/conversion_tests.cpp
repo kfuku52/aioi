@@ -1,0 +1,128 @@
+#include "aioi/detail/conversion.hpp"
+#include "aioi/detail/x1_profile.hpp"
+#include "aioi/search.hpp"
+
+#include <algorithm>
+#include <bit>
+#include <cmath>
+#include <iostream>
+#include <stdexcept>
+
+namespace {
+using namespace aioi;
+using Mapping=std::map<std::string,std::string>;
+void check(bool ok,const char* reason) { if(!ok) throw std::runtime_error(reason); }
+void close(double x,double y) { check(std::abs(x-y)<1e-9,"Mismatch with independent enumeration"); }
+
+// Directly re-prune each site with each possible recipient unobserved.
+// Explicitly enumerate every ordered pair and every inclusive interval.
+void enumerate(const Tree& tree,const Alignment& a,const Substitution& subst,const Mapping& mapping) {
+    const auto score=[&](const Alignment& x){
+        return reference_sequence_log_likelihood(tree,compress_patterns(x),subst);
+    };
+    const double background=score(a);
+    const auto out=detail::conversion_profile(tree,a,subst,mapping,background,-3,4,.02);
+    const auto copy=subst.transition(.02);
+    struct Result { double sum=0,best=0,whole=0;std::size_t start=0,end=0; };
+    std::map<std::pair<std::string,std::string>,Result> results;
+    double total=0,prior=0,whole=0;
+    for(const auto& [d,u]:a.masks) for(const auto& [r,v]:a.masks) {
+        if(r==d || mapping.at(d)!=mapping.at(r)) continue;
+        std::vector<double> ratios(a.sites,1);
+        for(std::size_t i=0;i<a.sites;++i) if(std::has_single_bit(u[i]) && std::has_single_bit(v[i])) {
+            auto missing=a;
+            missing.masks[r][i]=15;
+            ratios[i]=std::exp(score(missing)-background)*copy[4*std::countr_zero(u[i])+std::countr_zero(v[i])];
+        }
+        auto& result=results[{d,r}];
+        for(std::size_t i=0;i<a.sites;++i) for(std::size_t j=i;j<a.sites;++j) {
+            double weight=std::pow(.75,double(j-i));
+            prior+=weight;
+            for(auto pos=i;pos<=j;++pos) weight*=ratios[pos];
+            total+=weight;
+            result.sum+=weight;
+            if(!i && j+1==a.sites) {
+                result.whole=weight/std::pow(.75,double(j));
+                whole+=result.whole;
+            }
+            if(weight>result.best) {result.best=weight;result.start=i+1;result.end=j+1;}
+        }
+    }
+    check(out.at("ordered_pairs").number()==results.size(),"Cross-species or self pair");
+    close(out.at("log_likelihood_ratio").number(),std::log(total/prior));
+    close(out.at("log_whole_over_no_c").number(),std::log(whole/results.size()));
+    close(out.at("log_tract_over_whole").number(),std::log(total/prior)-std::log(whole/results.size()));
+    close(out.at("log_joint_one_c").number(),background-3+std::log(total/prior));
+    const auto& c=out.at("candidate");
+    const auto& donor=c.at("donor").string();
+    const auto& recipient=c.at("recipient").string();
+    const auto& hit=results.at({donor,recipient});
+    for(const auto& [key,v]:results) check(v.sum<=hit.sum+1e-10,"Wrong ordered pair");
+    close(c.at("log_tract_over_whole_pair").number(),std::log(hit.sum*results.size()/prior/hit.whole));
+    for(const std::string part:{"left_","","right_"}) {
+        std::size_t sites=0,matches=0;
+        for(std::size_t i=1;i<=a.sites;++i) {
+            if((i<hit.start ? "left_" : i>hit.end ? "right_" : "")!=part) continue;
+            auto u=a.masks.at(donor)[i-1],v=a.masks.at(recipient)[i-1];
+            if(std::has_single_bit(u) && std::has_single_bit(v)) { ++sites;matches+=u==v; }
+        }
+        close(c.at(part+"callable_sites").number(),sites);
+        close(c.at(part+"matches").number(),matches);
+    }
+    close(c.at("pair_weight").number(),hit.sum/total);
+    close(c.at("reverse_pair_weight").number(),results.at({recipient,donor}).sum/total);
+    close(c.at("interval_weight_given_pair").number(),hit.best/hit.sum);
+    check(c.at("start").number()==hit.start && c.at("end").number()==hit.end,"Off-by-one tract");
+}
+}
+
+int main() try {
+    const auto g=parse_newick("((a:.04,b:.15):.2,(c:.01,d:.02):.2);",false);
+    const auto a=parse_fasta(">a\nAAG-GCTG\n>b\nCCNGRACA\n>c\nAAGAGCGT\n>d\nTTCCTATT\n","dna");
+    const Mapping mapping{{"a","A"},{"b","A"},{"c","A"},{"d","B"}};
+    for(auto model:{"JC","GTR+G4+I","GTR+R4"}) {
+        auto m=parse_model(model,Datatype::dna);
+        SubstitutionParameters pars;
+        if(m.base=="GTR") {
+            pars.frequencies={.1,.2,.3,.4};
+            pars.exchangeabilities={1,1,2,3,4,1};
+        }
+        if(m.asrv=="free-rate") initialize_free_rate(m,pars);
+        enumerate(g,a,make_substitution(m,Datatype::dna,pars),mapping);
+    }
+    const auto jc=make_substitution(parse_model("JC",Datatype::dna),Datatype::dna);
+    const auto missing=parse_fasta(">a\nN-A\n>b\n-CA\n>c\nT--\n>d\nTTT\n","dna");
+    const Mapping disjoint{{"a","A"},{"b","B"},{"c","A"},{"d","C"}};
+    const auto zero=detail::conversion_profile(g,missing,jc,disjoint,
+        reference_sequence_log_likelihood(g,compress_patterns(missing),jc),0,100,.01);
+    close(zero.at("log_likelihood_ratio").number(),0);
+    check(zero.at("candidate").null(),"No overlap produced a candidate");
+    const Mapping separate{{"a","A"},{"b","B"},{"c","D"},{"d","C"}};
+    check(detail::conversion_profile(g,a,jc,separate,0,0,100,.01).at("status").string()=="no_same_species_pair",
+          "No eligible pair must be explicit");
+
+    const auto sp=parse_newick("(A,B);",true);
+    QualityResult q;
+    for(const auto& key:sp.leaf_labels()) q.species[key].detection=1;
+    UndatedDtl dtl(sp,q,mapping,{.1,.02,.1});
+    const auto patterns=compress_patterns(a);
+    const auto seq=reference_sequence_log_likelihood(g,patterns,jc);
+    const detail::X1Point p{.3,.1,.8};
+    const auto rec=[&](const Tree& t,bool split) {
+        return split ? dtl.evaluate_x1_scopes(t,p.within,p.mixed).log_likelihood :
+                       dtl.evaluate(t,p.shared).log_likelihood;
+    };
+    const Json profile=Json::Object{{"log_shared",rec(g,false)},{"log_split",rec(g,true)}};
+    const auto report=detail::x1_scope_nni(dtl,g,a,jc,seq,p,profile);
+    check(report.at("neighbors").number()==4,"Incomplete rooted NNI scan");
+    for(bool split:{false,true}) {
+        double best=seq+rec(g,split);
+        for(const auto& t:nni_neighbors(g))
+            best=std::max(best,reference_sequence_log_likelihood(t,patterns,jc)+rec(t,split));
+        const auto& result=report.at(split?"split":"shared");
+        close(result.at("log_joint").number(),best);
+        const auto selected=parse_newick(result.at("newick").string(),false);
+        close(reference_sequence_log_likelihood(selected,patterns,jc)+rec(selected,split),best);
+    }
+    std::cout<<"Checked summed conversion likelihoods, localization and matched X1 candidates\n";
+} catch(const std::exception& e) {std::cerr<<e.what()<<'\n';return 1;}

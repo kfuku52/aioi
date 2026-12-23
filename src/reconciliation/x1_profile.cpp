@@ -1,6 +1,7 @@
 #include "aioi/detail/x1_profile.hpp"
 #include "aioi/error.hpp"
 #include "aioi/optimize.hpp"
+#include "aioi/search.hpp"
 
 #include <algorithm>
 #include <array>
@@ -43,7 +44,8 @@ Json finite_value(double x) { return std::isfinite(x) ? Json(x) : Json(); }
 Json location(const Peak& p) { return p.flat || p.value==neg ? Json() : Json(p.x); }
 }
 
-Json profile_x1_scopes(const UndatedDtl& backend,const Tree& gene,double fitted_eta,double fitted_log_likelihood) {
+Json profile_x1_scopes(const UndatedDtl& backend,const Tree& gene,double fitted_eta,double fitted_log_likelihood,
+                       X1Point* point) {
     std::map<std::pair<double,double>,double> scores;
     auto score=[&](double within,double mixed) {
         auto [it,fresh]=scores.try_emplace({within,mixed});
@@ -84,6 +86,7 @@ Json profile_x1_scopes(const UndatedDtl& backend,const Tree& gene,double fitted_
         });
     };
     const bool fw=flat(true),fm=flat(false);
+    if(point) *point={shared.x,w,m};
     return Json::Object{
         {"status",std::string("ok")},{"conditioning",std::string("fixed_returned_rooted_tree_and_dtl")},
         {"affects_primary_fit",false},{"global_optimum_certified",false},
@@ -94,5 +97,52 @@ Json profile_x1_scopes(const UndatedDtl& backend,const Tree& gene,double fitted_
         {"log_split",best},{"gain_over_shared",best-shared.value},
         {"gain_over_within_only",finite_value(best-within_only.value)},
         {"evaluations",double(scores.size())}};
+}
+// Compare the SAME rooted NNI neighborhood under two sets of frozen rates.
+// Leave the production search, incumbent tree and history untouched.
+Json x1_scope_nni(const UndatedDtl& backend,const Tree& gene,const Alignment& alignment,
+                  const Substitution& subst,double log_sequence,const X1Point& p,const Json& profile) {
+    struct Winner {
+        Tree tree;
+        double sequence,rec;
+        double joint() const { return sequence+rec; }
+    };
+    const double base_shared=profile.at("log_shared").number();
+    const double base_split=profile.at("log_split").number();
+    Winner shared{gene,log_sequence,base_shared},split{gene,log_sequence,base_split};
+    std::size_t count=0;
+    constexpr double improvement=1e-8;
+    SequenceLikelihood sequence(alignment,subst);
+    NniCandidates candidates(gene);
+    while(candidates.next()) {
+        ++count;
+        const Tree& tree=candidates.tree();
+        const double seq=sequence.evaluate(candidates.view());
+        if(seq==neg) continue;
+        if(!std::isfinite(seq)) throw Error(ExitCode::numerical,"Invalid X1 NNI sequence score");
+        auto consider=[&](Winner& best,double rec) {
+            if(rec==neg) return;
+            if(!std::isfinite(rec)) throw Error(ExitCode::numerical,"Invalid X1 NNI reconciliation");
+            if(seq+rec>best.joint()+improvement) best={tree,seq,rec};
+        };
+        const double diagonal=backend.evaluate_x1_scopes(tree,p.shared,p.shared).log_likelihood;
+        consider(shared,diagonal);
+        consider(split,p.shared==p.within && p.shared==p.mixed ? diagonal :
+                       backend.evaluate_x1_scopes(tree,p.within,p.mixed).log_likelihood);
+    }
+    sequence.release_workspace();
+    SequenceLikelihood verifier(alignment,subst,false);
+    auto render=[&](const Winner& best,double start) {
+        const double check=verifier.evaluate(best.tree);
+        if(!std::isfinite(check) || std::abs(check-best.sequence)>1e-7)
+            throw Error(ExitCode::numerical,"X1 NNI full sequence replay failed");
+        return Json::Object{{"newick",canonical_newick(best.tree)},{"log_sequence",best.sequence},
+            {"log_reconciliation",best.rec},{"log_joint",best.joint()},
+            {"gain",best.joint()-(log_sequence+start)}};
+    };
+    return Json::Object{{"status",std::string("ok")},{"affects_primary_fit",false},
+        {"conditioning",std::string("one_rooted_sweep_fixed_lengths_and_profiled_rates")},
+        {"neighbors",double(count)},{"shared_point",p.shared},{"within_point",p.within},{"mixed_point",p.mixed},
+        {"shared",render(shared,base_shared)},{"split",render(split,base_split)}};
 }
 } // namespace aioi::detail

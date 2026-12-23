@@ -1,5 +1,6 @@
 #include "aioi/version.hpp"
 #include "aioi/detail/x1_profile.hpp"
+#include "aioi/detail/conversion.hpp"
 #include "aioi/detail/model_start.hpp"
 #include "aioi/detail/free_rate_line.hpp"
 #include "aioi/detail/streamed_output.hpp"
@@ -335,6 +336,11 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
     if(options.x_scope_profile && (!x1 || report.dtl_mode!="undated" ||
        report.undated_branch_model!="constant" || options.memory_limit))
         unsupported("--x-scope-profile on requires constant undated DLX/DTLX without --memory-limit");
+    if(!options.conversion_profile && (options.conversion_mean_length || options.conversion_distance))
+        invalid("Conversion parameters require --conversion-profile on");
+    if(options.conversion_profile && (report.reconciliation!="DTLX" || report.dtl_mode!="undated" ||
+       report.undated_branch_model!="constant" || options.memory_limit || report.alignment.datatype!=Datatype::dna))
+        unsupported("--conversion-profile on requires constant undated DNA DTLX without --memory-limit");
     const double leaves=static_cast<double>(report.alignment.masks.size());
     if(infer&&options.automatic_rounds)
         options.search.max_rounds=static_cast<std::size_t>(std::clamp(2*leaves,100.0,100000000.0));
@@ -1209,15 +1215,30 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
     }
     // Use the independent backend for the optional fixed-tree profile.
     // Release it before the primary estimator's rate diagnostics.
-    Json scope_profile;
+    Json scope_profile,scope_nni,conversion;
+    const Json infeasible_profile=Json::Object{{"status",std::string("infeasible")}};
     if(options.x_scope_profile) {
         if(feasible) {
             if(progress) progress->analysis_state("x1_scope_profile",result);
-            scope_profile=detail::profile_x1_scopes(dynamic_cast<const UndatedDtl&>(*final_dtl),
-                result.tree,eta,result.score.reconciliation);
-        } else scope_profile=Json::Object{{"status",std::string("infeasible")}};
+            const auto& backend=dynamic_cast<const UndatedDtl&>(*final_dtl);
+            detail::X1Point point;
+            scope_profile=detail::profile_x1_scopes(backend,result.tree,eta,result.score.reconciliation,&point);
+            if(options.x_scope_nni) {
+                if(progress) progress->analysis_state("x1_scope_nni",result);
+                scope_nni=detail::x1_scope_nni(backend,result.tree,report.alignment,substitution,
+                                               result.score.sequence,point,scope_profile);
+            }
+        } else scope_profile=scope_nni=infeasible_profile;
     }
     final_dtl.reset();
+    if(options.conversion_profile) {
+        if(feasible) {
+            if(progress) progress->analysis_state("conversion_profile",result);
+            conversion=detail::conversion_profile(result.tree,report.alignment,substitution,report.mapping,
+                result.score.sequence,result.score.reconciliation,options.conversion_mean_length.value_or(100.),
+                options.conversion_distance.value_or(.01));
+        } else conversion=infeasible_profile;
+    }
     Json loss_support,event_support;
     if (report.reconciliation=="DTLX") {
         const Json disabled=Json::Object{{"status",std::string("disabled")}};
@@ -1333,6 +1354,8 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
             report.warnings.emplace_back("X1 eta reached its upper bound. Inspect within-species and overlapping copy blocks before interpreting discordance.");
     }
     if(options.x_scope_profile) out<<",\"x1_scope_profile\":"<<scope_profile.dump();
+    if(options.x_scope_nni) out<<",\"x1_scope_nni\":"<<scope_nni.dump();
+    if(options.conversion_profile) out<<",\"conversion_profile\":"<<conversion.dump();
     if(events_enabled) out<<",\"event_inference\":"<<event_decision;
     out<<",\"terminal_nni\":{\"requested\":"<<json_string(options.terminal_nni)<<",\"status\":"<<json_string(terminal_status)
        <<",\"applied\":"<<(terminal_selected?"true":"false")<<",\"evaluations\":"<<terminal.evaluations

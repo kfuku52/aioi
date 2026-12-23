@@ -274,14 +274,90 @@
       "properties": {"observable_loss_support": {"$ref": "#/$defs/observableLossSupport"},
                      "observable_event_support": {"$ref": "#/$defs/observableEventSupport"}}
     },
-    "x1_scope_profile": {
+    "x1_scope_nni": {
       "oneOf": [
+        {"$ref": "#/$defs/infeasibleDiagnostic"},
+        {
+          "type": "object",
+          "required": ["status", "affects_primary_fit", "conditioning", "neighbors", "shared_point",
+                       "within_point", "mixed_point", "shared", "split"],
+          "properties": {
+            "status": {"const": "ok"},
+            "affects_primary_fit": {"const": false},
+            "conditioning": {"const": "one_rooted_sweep_fixed_lengths_and_profiled_rates"},
+            "neighbors": {"type": "integer", "minimum": 0},
+            "shared_point": {"$ref": "#/$defs/unitInterval"},
+            "within_point": {"$ref": "#/$defs/unitInterval"},
+            "mixed_point": {"$ref": "#/$defs/unitInterval"},
+            "shared": {"$ref": "#/$defs/scopeNniWinner"},
+            "split": {"$ref": "#/$defs/scopeNniWinner"}
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "conversion_profile": {
+      "oneOf": [
+        {"$ref": "#/$defs/infeasibleDiagnostic"},
         {
           "type": "object",
           "required": ["status"],
-          "properties": {"status": {"const": "infeasible"}},
+          "properties": {"status": {"const": "no_same_species_pair"}},
           "additionalProperties": false
         },
+        {
+          "type": "object",
+          "required": ["status", "model", "affects_primary_fit", "ordered_pairs", "mean_length",
+                       "distance", "log_likelihood_ratio", "log_whole_over_no_c", "log_tract_over_whole",
+                       "log_sequence_no_c", "log_sequence_one_c",
+                       "log_joint_no_c", "log_joint_one_c", "candidate"],
+          "properties": {
+            "status": {"const": "ok"},
+            "model": {"const": "one_terminal_copy_tract"},
+            "affects_primary_fit": {"const": false},
+            "ordered_pairs": {"type": "integer", "minimum": 2},
+            "mean_length": {"type": "number", "exclusiveMinimum": 1},
+            "distance": {"type": "number", "exclusiveMinimum": 0},
+            "log_likelihood_ratio": {"type": "number"},
+            "log_whole_over_no_c": {"type": "number"},
+            "log_tract_over_whole": {"type": "number"},
+            "log_sequence_no_c": {"type": "number"},
+            "log_sequence_one_c": {"type": "number"},
+            "log_joint_no_c": {"type": "number"},
+            "log_joint_one_c": {"type": "number"},
+            "candidate": {
+              "type": ["object", "null"],
+              "required": ["donor", "recipient", "species", "start", "end", "callable_sites",
+                           "matches", "left_callable_sites", "right_callable_sites", "left_matches",
+                           "right_matches", "log_tract_over_whole_pair", "pair_weight",
+                           "reverse_pair_weight", "interval_weight_given_pair"],
+              "properties": {
+                "donor": {"type": "string", "minLength": 1},
+                "recipient": {"type": "string", "minLength": 1},
+                "species": {"type": "string", "minLength": 1},
+                "start": {"type": "integer", "minimum": 1},
+                "end": {"type": "integer", "minimum": 1},
+                "callable_sites": {"type": "integer", "minimum": 1},
+                "matches": {"type": "integer", "minimum": 0},
+                "left_callable_sites": {"type": "integer", "minimum": 0},
+                "right_callable_sites": {"type": "integer", "minimum": 0},
+                "left_matches": {"type": "integer", "minimum": 0},
+                "right_matches": {"type": "integer", "minimum": 0},
+                "log_tract_over_whole_pair": {"type": "number"},
+                "pair_weight": {"$ref": "#/$defs/unitInterval"},
+                "reverse_pair_weight": {"$ref": "#/$defs/unitInterval"},
+                "interval_weight_given_pair": {"$ref": "#/$defs/unitInterval"}
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "x1_scope_profile": {
+      "oneOf": [
+        {"$ref": "#/$defs/infeasibleDiagnostic"},
         {
           "type": "object",
           "required": [
@@ -517,6 +593,25 @@
   ],
   "dependentRequired": {"reconciliation_state": ["reconciliation_state_sha256"], "reconciliation_state_sha256": ["reconciliation_state"]},
   "$defs": {
+    "unitInterval": {"type": "number", "minimum": 0, "maximum": 1},
+    "infeasibleDiagnostic": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {"status": {"const": "infeasible"}},
+      "additionalProperties": false
+    },
+    "scopeNniWinner": {
+      "type": "object",
+      "required": ["newick", "log_sequence", "log_reconciliation", "log_joint", "gain"],
+      "properties": {
+        "newick": {"type": "string", "minLength": 1},
+        "log_sequence": {"type": "number"},
+        "log_reconciliation": {"type": "number"},
+        "log_joint": {"type": "number"},
+        "gain": {"type": "number", "minimum": 0}
+      },
+      "additionalProperties": false
+    },
     "x1Scope": {"enum": ["within_species", "two_species", "overlapping_species", "disjoint_species"]},
     "meanEventCounts": {
       "type": "object",

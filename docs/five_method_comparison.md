@@ -1,3 +1,31 @@
+## December 23 — Conditional X1 neighborhood and DNA tract profiles, 0.1.59-dev
+
+The installed AppleClang Release binary ran the
+[standing comparison](../benchmarks/generax/README.md) on Apple M2 Max
+on December 23, 2026, from 11:11:02 to 11:14:26 JST. Both new diagnostics
+were off. The 112 DNA JC inputs from 20 equally weighted families used
+one worker and a common 60 s wall ceiling per input. Aioi also had a
+500,000-evaluation cap. GeneRax used native stopping. Actual work
+and consumed time differed. The 224 GeneRax records from October 13,
+2026, 17:18:28–17:19:23 JST matched exact keys and verified inventories.
+The audit verified all 560 runs and 1,120 independent RF distances.
+Missing, failed, partial and timed-out runs were each 0/560.
+The panel, simulations and local tests overlapped this measurement,
+so the wall times do not establish a speed change.
+
+| Method | Version | Success / planned | Reused | Normalized unrooted RF | Family-mean wall s | Family-mean peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 2.1.3 | 112/112 | 112 | 0.1300 | 0.1847 | 11.26 |
+| GeneRax DTL | 2.1.3 | 112/112 | 112 | 0.0981 | 0.1917 | 11.31 |
+| aioi DL | 0.1.59-dev | 112/112 | 0 | 0.1336 | 0.3549 | 7.46 |
+| aioi DTL | 0.1.59-dev | 112/112 | 0 | 0.1046 | 0.3291 | 7.65 |
+| aioi DTLX | 0.1.59-dev | 112/112 | 0 | 0.0866 | 0.8068 | 9.56 |
+
+All 336 fresh aioi runs matched 2c96b5e0 in fitted parameters,
+objective, estimated tree and ordered search trace. See the
+[conditional experiments](validation/terminal-conversion-20261223.md)
+for the separate two-rate NNI and conversion diagnostics.
+
 ## December 23 — Restored single-species X1 and conditional profiles, 0.1.59-dev
 
 The installed AppleClang Release executable ran the

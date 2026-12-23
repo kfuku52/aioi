@@ -1,3 +1,27 @@
+## December 23 — Conditional NNI and single-tract DNA experiments
+
+RQ-04, RQ-06, RQ-11 and RQ-17. The original shared-eta X1 estimator,
+same-species eligibility and history semantics remain in force.
+The optional nni mode of the scope profile compares two complete
+rooted NNI sweeps with fixed lengths and frozen parameter points.
+The conversion profile compares the original DNA sequence likelihood
+against one terminal tract and a full-copy alternative. It sums over
+same-species ordered pairs and marginalizes interval locations in the
+tract model. This experimental extension sits outside the base X1
+specification. It conditions on constant undated DNA DTLX and cannot
+estimate historical or multiple conversions, change the fitted tree
+or label X events as conversions.
+
+AppleClang Release passed 85/85 native CTests and 115/115 CTests with
+reference and benchmark targets enabled. The new independent test
+enumerated all intervals and ordered pairs under three DNA models
+and verified both NNI scores. The [profile study](validation/terminal-conversion-20261223.md)
+covered 1,600 paired NNI comparisons, 1,000 conversion controls and
+20 archived fits. All 69 real-panel and sensitivity records validated
+against the run schema. Split eta did not improve average RF accuracy.
+All 336 fresh estimates and ordered traces matched 2c96b5e0 in the
+[verified 560-run comparison](five_method_comparison.md).
+
 ## December 23 — Copy-tree eta and an optional two-rate diagnostic
 
 RQ-04, RQ-06, RQ-11 and RQ-17, with T-P01 through T-P04 and T-P06
