@@ -1,5 +1,6 @@
 #include "spr_boundary.hpp"
 #include "spr_clade.hpp"
+#include "clade_hierarchy.hpp"
 #include "aioi/detail/candidate_selection.hpp"
 #include <bit>
 #include <cmath>
@@ -296,6 +297,62 @@ void clade_guards(const Fixture& x) {
             "Bound crossed a gap");
 }
 
+void clade_hierarchy(const Fixture& x) {
+    const UndatedDtl model(x.species,x.quality,x.mapping,x.rates);
+    auto bound=CladeRecBound::make(x.tree,model);
+    require(bool(bound),"Missing hierarchy bound");
+    const auto order=postorder(x.tree);
+    const auto cut=order.front();
+    const auto stem=std::ranges::find_if(order,[&](NodeId v){
+        return bound->subtree(v).size()==127 && bound->eligible(cut,v);
+    });
+    require(stem!=order.end(),"Missing disjoint 64-tip clade");
+    std::vector<SprMove> panel;
+    for(auto v:bound->subtree(*stem)) panel.push_back({cut,v});
+    const double upper=bound->upper(cut,*stem);
+    SprClade screen{upper-100.,-.125};
+    screen.ranks=std::array{upper-105.,-110.,upper+1.};
+    std::vector<double> fixed,floors;
+    CladeHierarchy capped;
+    require(screen.floors(*bound,panel,fixed) && fixed.back()==-INFINITY &&
+            CladeHierarchy{}.floors(screen,*bound,panel,floors,[](auto...){},true) &&
+            floors==fixed,"Hierarchy changed the fixed partition");
+    require(capped.floors(screen,*bound,panel,floors) && capped.broad==1 &&
+            capped.capped==panel.size() && std::isfinite(floors.back()) &&
+            std::ranges::all_of(floors,[&](double f){return f==screen.floor(upper);}),
+            "Sequence cap failed to cover the complete outer interval");
+    panel.front().pruned=order[1];
+    require(CladeHierarchy{}.floors(screen,*bound,panel,floors) && floors.back()==-INFINITY,
+            "Outer bound crossed a cut change");
+    panel.front().pruned=cut;
+
+    // When the joint rank binds, keep the outer stem and tighten both interiors.
+    (*screen.ranks)[1]=-20.;
+    require(screen.floors(*bound,panel,fixed) && CladeHierarchy{}.floors(screen,*bound,panel,floors) &&
+            floors.back()==screen.floor(upper) && floors.front()>floors.back() &&
+            std::equal(fixed.begin(),fixed.end()-1,floors.begin()),"Lost a stronger inner floor");
+
+    // Tie the 63-edge parent's R rank. Only its two 31-edge children can close.
+    const auto half=std::span<const SprMove>(panel).first(63);
+    (*screen.ranks)[2]=bound->upper(cut,half.back().target);
+    CladeHierarchy split;
+    require(split.floors(screen,*bound,half,floors) && split.probes==2 && split.opened==62 &&
+            floors.back()==-INFINITY,"Child bound leaked onto the tied parent stem");
+    for(std::size_t i=0;i+1<half.size();++i) {
+        auto tree=x.tree;
+        apply_spr(tree,half[i]);
+        const double exact=model.evaluate(tree).log_likelihood;
+        require(std::isfinite(floors[i]) && floors[i]<=screen.floor(exact),
+                "Child floor exceeds the exact placement threshold");
+    }
+    static double now;
+    now=0.;
+    CpuBudget wall({},process_cpu_seconds,1.,[](){return now;});
+    CladeHierarchy cancelled;
+    require(!cancelled.floors(screen,*bound,half,floors,[](auto...){now=2.;}) &&
+            !cancelled.probes && CpuBudget::expired(),"Ignored deadline before subdivision");
+}
+
 // Replay real ranked panels with a new rate generation and branch-fitted
 // trees. Compare *every* rejection with a separate unfiltered cursor and
 // *every* retained midpoint with its ordinary score.
@@ -554,6 +611,7 @@ int main() try {
     Fixture x;
     admission(x);
     clade_guards(x);
+    clade_hierarchy(x);
     clade_replay(x);
     activated_screen();
     grow_team(x);

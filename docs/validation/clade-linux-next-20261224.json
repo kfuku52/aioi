@@ -1,0 +1,1970 @@
+{
+ "zero_production": "541df2cb4abdf3f2a7261e9ce661c89142e13ad0",
+ "studies": {
+  "cli/zero": {
+   "job": "137072888",
+   "build": "137072887",
+   "input": "cc0753b720239cb94129fcb204ec3b5c17b87e8a8415d61fed1bee0d2d19525b",
+   "source": "68b7f30b381a4f158b47e13bf1c4e0eb8b8fd7fb",
+   "program": "35757cecc09ae915ac35b555d0a8c7ef9cf3a40c1dc7ad781d07d037d6f6de01",
+   "base": "4dbd554d9f60e92267d7a0a9b7926d1c559a3c8a03bc6b0ac30b5f401dc25414",
+   "patch": "89a5a4ef2f7868ea5b08d7a0605e83153201f371165015dca54b55814550521f",
+   "driver": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "upload": "208d6f71515665569f8b7e6bc55c0ed3306b33058873491c854437026bf102ed",
+   "plan": "70073dd39a2ea64bbe0f38e0a842fdba1abe759a4c0358b4b6a7ad70ca170575",
+   "archive": [
+    "39636117c0968b4c93d9106a858b085cebe57adb19bf51ca21a9e550747bb387",
+    "ba55a9662da4a74b265c9eeb23712bb7683b69fabea392f8ea511e70bc175417",
+    "32d9abab1059a1fe7333deb308b0a0dcc54457207ed3bcaa011be3c106b12bc4",
+    "3ba4cad316d0fda33b92fabaf5ed9b41630f9f326571d778292c579b8a023ebb"
+   ],
+   "host_cpu": [
+    "Intel(R) Xeon(R) 6966P-C",
+    "Intel(R) Xeon(R) 6966P-C",
+    "Intel(R) Xeon(R) 6966P-C",
+    "Intel(R) Xeon(R) 6966P-C"
+   ],
+   "files": 31,
+   "jobs": 4,
+   "wd": "aioi-061-zero.nBUBDbI1",
+   "executions": 32
+  },
+  "cli/zrepeat": {
+   "job": "137073050",
+   "build": "137073049",
+   "input": "cc0753b720239cb94129fcb204ec3b5c17b87e8a8415d61fed1bee0d2d19525b",
+   "source": "68b7f30b381a4f158b47e13bf1c4e0eb8b8fd7fb",
+   "program": "35757cecc09ae915ac35b555d0a8c7ef9cf3a40c1dc7ad781d07d037d6f6de01",
+   "base": "4dbd554d9f60e92267d7a0a9b7926d1c559a3c8a03bc6b0ac30b5f401dc25414",
+   "patch": "89a5a4ef2f7868ea5b08d7a0605e83153201f371165015dca54b55814550521f",
+   "driver": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "upload": "cd2620012ef1b1ea3c7842f87b00ffb503b3d8a3f337f58409c429b6f1fb443c",
+   "plan": "8c4cea542b67f693f855b91e2a9cc2d93f76bf042810c78ca66e4ba79ee9e881",
+   "archive": [
+    "154ab8ae8c8734a2c5256aef090b57497679cb64f5ff7bedbcc9e8e85bbb50bc"
+   ],
+   "host_cpu": [
+    "Intel(R) Xeon(R) 6966P-C"
+   ],
+   "files": 22,
+   "jobs": 1,
+   "wd": "aioi-061-zrepeat.mInVxiLl",
+   "executions": 8
+  },
+  "proto/hier": {
+   "job": "137072894",
+   "build": "137072893",
+   "input": "cc0753b720239cb94129fcb204ec3b5c17b87e8a8415d61fed1bee0d2d19525b",
+   "source": "aad6ac01c8136947e759c9d74e9b0e61fa722702",
+   "program": "6cfb6cb29d347de41845f4a728ba308a8810ff5e9a36c0285735a279e7edcd7b",
+   "base": null,
+   "patch": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "driver": "12e7af0198247a188bfb51a9b243c9d9208a9044dd8c567f909d46ac258bf7ec",
+   "upload": "ad3594c1c3088ab1005c1b8c1d7145b3136d3dfeda24c6b9e3d6b923e2e3d04d",
+   "plan": "423ae806446bba57de17189b28e8edcdc1fb95b5ea5260ca49be0302d5387008",
+   "archive": [
+    "2fb3f70c9fdbd3bea02d88b4c560dcbd7eda9df1c532dd99a99446ad18b6e2da",
+    "e847f4cc7286c228dec001c560bf1adedbbc6d2951e0b62be7e06eeb6c122202",
+    "d4bcdb2931840b2a2b87eeb4600ebd9b2a2282e1f28539e673a32191ce61f430",
+    "af578d099fccd30ba1312e937cf88caf423c81549f3ce8ed5697497d48c93012",
+    "e1c21fbdfbf47a8a16d2fc5e834957dbeb0300ff1da27ffb3eb61fca4d5f90b9",
+    "95b4ec9c9d475bd91f863c656bdaa70e3b0f592ca7d3bd5b84d66179feada765",
+    "6e2105ec5d0bd4da885bc1bd5dc74abd55f990fb438f541aafc635ad589b8b88",
+    "4a91cc2b0aae6f16af8ce3b87d1009667ca266586aee45cba0472e1737986082",
+    "b70c93151516eaa83cfee830b6641faa6e6d94410a795a06d07fefec545e3c47",
+    "e8605d8ccef206aa9eea3a8b55ee9e6364ba052256cc9a1c425f8d22b9486690",
+    "0728d3b1f1f063e5bb57f6dae35f3e435909d315eb1a9f8a27147b1161ee1066"
+   ],
+   "host_cpu": [
+    "Intel(R) Xeon(R) 6966P-C",
+    "AMD EPYC 9654 96-Core Processor",
+    "Intel(R) Xeon(R) 6966P-C",
+    "Intel(R) Xeon(R) 6966P-C",
+    "Intel(R) Xeon(R) 6966P-C",
+    "Intel(R) Xeon(R) 6966P-C",
+    "Intel(R) Xeon(R) 6966P-C",
+    "Intel(R) Xeon(R) 6966P-C",
+    "AMD EPYC 9654 96-Core Processor",
+    "AMD EPYC 9654 96-Core Processor",
+    "AMD EPYC 9654 96-Core Processor"
+   ],
+   "files": 52,
+   "jobs": 11,
+   "wd": "aioi-061-hier.xIr2Oczv",
+   "executions": 99
+  },
+  "proto/positives": {
+   "job": "137073107",
+   "build": "137073106",
+   "input": "cc0753b720239cb94129fcb204ec3b5c17b87e8a8415d61fed1bee0d2d19525b",
+   "source": "aad6ac01c8136947e759c9d74e9b0e61fa722702",
+   "program": "5690049d29214d8fc3e978c46666ad82c2a63d1062aec77ed7e274491b2bb1c7",
+   "base": null,
+   "patch": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "driver": "12e7af0198247a188bfb51a9b243c9d9208a9044dd8c567f909d46ac258bf7ec",
+   "upload": "447a4a0c8a6247a47e70ede43e1a9f1a1bd702aea7f96927550967e8697173ba",
+   "plan": "e04830b2de3adf8e22a173d8c1b9d2a10d9c941a487ba3b80177bf85555887bb",
+   "archive": [
+    "47cf56dc88f633afb8dc6fc42d70df78e1aa87292013c0cd048bac20189a8e32",
+    "52027da307b82c8c86dec0f8ad514f4961ce96057def2ee8d11b4ad85aa8f402",
+    "bf245a4dc661a48f7d75fc14802460b6ab76ac47ac072c22c314cf3f387e0b76",
+    "ffeaa8e173ff6976e6e46cbf65c7ef28f6391ff037299c2deea9b1db51faabc5",
+    "c7103ebfcc210d60910f8012d0b4f005564e610ad47d110c184a80409e1ee64c",
+    "a0dad1803fd9affef031325d7d75797377d8a7d06d16c1a37b55c4bafb7f240b"
+   ],
+   "host_cpu": [
+    "Intel(R) Xeon(R) 6966P-C",
+    "Intel(R) Xeon(R) 6966P-C",
+    "Intel(R) Xeon(R) 6966P-C",
+    "Intel(R) Xeon(R) 6966P-C",
+    "AMD EPYC 9654 96-Core Processor",
+    "AMD EPYC 9654 96-Core Processor"
+   ],
+   "files": 37,
+   "jobs": 6,
+   "wd": "aioi-061-positives.eFIPXb2E",
+   "executions": 54
+  },
+  "combined/rank2": {
+   "job": "137073393",
+   "build": "137073392",
+   "input": "cc0753b720239cb94129fcb204ec3b5c17b87e8a8415d61fed1bee0d2d19525b",
+   "source": "866a596f887d90acc0729f32d62d2b16ef422e07",
+   "program": "b5b0dc0c83e3c448e4f3d15e8df7709ac055ba44434e93ef8604544a2cc73633",
+   "base": "0bb9f7ae0bb2164635306809c2a2ab9ac88ec023b91a0ff329f4b0a88947d5db",
+   "patch": "ae1e725bdb566d822d1820a5fc74bc48a69d0feff42d5916d8b20fbd6a6255ba",
+   "driver": "c554bd5a57917a156e9ffd8ad3ae3dcf32af731bc831638424fdf09882779961",
+   "upload": "430dddbb56ea6f319765c7679f6830e2404119d6726b2ba9e52444d5489c9811",
+   "plan": "8d083379b72acf7fcac23a0399194de01fe1fc7131d9e089e9319295d3887c64",
+   "archive": [
+    "da23932c3e7deab0c055450091991a5d3967e22f39b24a43419f4d52bca2325e",
+    "9d58f20415b9dc970907253edfa7b57d8f9fd800e8c79a2bab789ff79a5c5fd6"
+   ],
+   "host_cpu": [
+    "Intel(R) Xeon(R) 6966P-C",
+    "Intel(R) Xeon(R) 6966P-C"
+   ],
+   "files": 25,
+   "jobs": 2,
+   "wd": "aioi-061-rank2.1VxukjBy",
+   "executions": 16
+  }
+ },
+ "zero": [
+  {
+   "job": "137072888.1",
+   "name": "large-x1-b-dna",
+   "model": "Intel(R) Xeon(R) 6966P-C",
+   "score": "-6977936.505329127",
+   "sequence": "-6952927.27898732",
+   "reconciliation": "-25009.22634180715",
+   "history_sha": "84afae80da660a9c5ab95a448e8a270fcb98d131640080a370fcc3729095041d",
+   "tree_sha": "2372a79786d944580ffb9030635d23a3812a5256053637db45c7200a65e6fa60",
+   "rf_pair": "0",
+   "rf_truth": "126",
+   "rf_start": "2",
+   "accepted": "1",
+   "spr": "0",
+   "search_evals": "680000",
+   "exit": "6",
+   "trials": [
+    {
+     "i": "0",
+     "program": "probe",
+     "seconds": "13.05",
+     "cpu": "47.54",
+     "rss": "10.4608154296875",
+     "pruned": "642524",
+     "other": "16.699999998360877"
+    },
+    {
+     "i": "1",
+     "program": "plain",
+     "seconds": "13.73",
+     "cpu": "42.78",
+     "rss": "10.460166931152344",
+     "pruned": "642524",
+     "other": "23.52000000074506"
+    },
+    {
+     "i": "2",
+     "program": "plain",
+     "seconds": "13.85",
+     "cpu": "44.8",
+     "rss": "10.459121704101562",
+     "pruned": "642524",
+     "other": "28.900000002980235"
+    },
+    {
+     "i": "3",
+     "program": "probe",
+     "seconds": "13.41",
+     "cpu": "45.11",
+     "rss": "10.460502624511719",
+     "pruned": "642524",
+     "other": "20.18000000283122"
+    },
+    {
+     "i": "4",
+     "program": "probe",
+     "seconds": "13.5",
+     "cpu": "41.5",
+     "rss": "10.460105895996094",
+     "pruned": "642524",
+     "other": "21.91000000014901"
+    },
+    {
+     "i": "5",
+     "program": "plain",
+     "seconds": "13.63",
+     "cpu": "45.120000000000005",
+     "rss": "10.459980010986328",
+     "pruned": "642524",
+     "other": "24.840000000894072"
+    },
+    {
+     "i": "6",
+     "program": "plain",
+     "seconds": "12.71",
+     "cpu": "47.25",
+     "rss": "10.460411071777344",
+     "pruned": "642524",
+     "other": "4.9400000013411045"
+    },
+    {
+     "i": "7",
+     "program": "probe",
+     "seconds": "12.35",
+     "cpu": "46.33",
+     "rss": "10.460895538330078",
+     "pruned": "642524",
+     "other": "14.189999999552967"
+    }
+   ],
+   "plain": {
+    "wall": 13.63,
+    "peak_GiB": 10.460411071777344,
+    "pruned": 642524
+   },
+   "probe": {
+    "wall": 13.41,
+    "peak_GiB": 10.460895538330078,
+    "pruned": 642524
+   },
+   "ratios": [
+    0.9682310469314079,
+    0.9904622157006603,
+    0.9716758457907159
+   ],
+   "median_ratio": 0.9716758457907159
+  },
+  {
+   "job": "137072888.2",
+   "name": "resume-large-x1-b-dna",
+   "model": "Intel(R) Xeon(R) 6966P-C",
+   "score": "-6726911.683588284",
+   "sequence": "-6701928.905905959",
+   "reconciliation": "-24982.77768232489",
+   "history_sha": "c3424a130f1be62c9c6f6e1b8d72a4bb1434e4331fa329c5bf5e36047ff18fe4",
+   "tree_sha": "4f63430e60ccc58d2a126b0d60b2ac966876b00bf0ee6dd959b66e24e3e47f74",
+   "rf_pair": "0",
+   "rf_truth": "4",
+   "rf_start": "0",
+   "accepted": "0",
+   "spr": "0",
+   "search_evals": "680000",
+   "exit": "6",
+   "trials": [
+    {
+     "i": "0",
+     "program": "probe",
+     "seconds": "13.11",
+     "cpu": "46.05",
+     "rss": "10.458427429199219",
+     "pruned": "642654",
+     "other": "19.280000001937154"
+    },
+    {
+     "i": "1",
+     "program": "plain",
+     "seconds": "13.6",
+     "cpu": "44.79",
+     "rss": "10.45428466796875",
+     "pruned": "642654",
+     "other": "23.459999999999994"
+    },
+    {
+     "i": "2",
+     "program": "plain",
+     "seconds": "12.65",
+     "cpu": "45.41",
+     "rss": "10.453369140625",
+     "pruned": "642654",
+     "other": "16.609999999552965"
+    },
+    {
+     "i": "3",
+     "program": "probe",
+     "seconds": "13.97",
+     "cpu": "42.24",
+     "rss": "10.45541000366211",
+     "pruned": "642654",
+     "other": "31.560000000745056"
+    },
+    {
+     "i": "4",
+     "program": "probe",
+     "seconds": "12.92",
+     "cpu": "34.88",
+     "rss": "10.45535659790039",
+     "pruned": "642654",
+     "other": "28.459999999850993"
+    },
+    {
+     "i": "5",
+     "program": "plain",
+     "seconds": "11.23",
+     "cpu": "34.31",
+     "rss": "10.456527709960938",
+     "pruned": "642654",
+     "other": "22.600000000149013"
+    },
+    {
+     "i": "6",
+     "program": "plain",
+     "seconds": "13.2",
+     "cpu": "34.22",
+     "rss": "10.456462860107422",
+     "pruned": "642654",
+     "other": "38.44000000014901"
+    },
+    {
+     "i": "7",
+     "program": "probe",
+     "seconds": "10.62",
+     "cpu": "34.21",
+     "rss": "10.455810546875",
+     "pruned": "642654",
+     "other": "16.349999998658895"
+    }
+   ],
+   "plain": {
+    "wall": 12.65,
+    "peak_GiB": 10.456527709960938,
+    "pruned": 642654
+   },
+   "probe": {
+    "wall": 12.92,
+    "peak_GiB": 10.455810546875,
+    "pruned": 642654
+   },
+   "ratios": [
+    1.1043478260869566,
+    1.1504897595725734,
+    0.8045454545454546
+   ],
+   "median_ratio": 1.1043478260869566
+  },
+  {
+   "job": "137072888.3",
+   "name": "large-x1-a-aa",
+   "model": "Intel(R) Xeon(R) 6966P-C",
+   "score": "-4368839.401830726",
+   "sequence": "-4343776.212014249",
+   "reconciliation": "-25063.189816477832",
+   "history_sha": "fbd5eb136683d9b8e69b8845b8cb43a4adc99e510739508e4d8553e455ff59b9",
+   "tree_sha": "8b3100197ba8deae8d71d947fe376c45a3791c4bf1e966d236582580d1890192",
+   "rf_pair": "0",
+   "rf_truth": "120",
+   "rf_start": "2",
+   "accepted": "1",
+   "spr": "0",
+   "search_evals": "680000",
+   "exit": "6",
+   "trials": [
+    {
+     "i": "0",
+     "program": "probe",
+     "seconds": "37.49",
+     "cpu": "108.55000000000001",
+     "rss": "14.32352066040039",
+     "pruned": "641795",
+     "other": "91.67000000253319"
+    },
+    {
+     "i": "1",
+     "program": "plain",
+     "seconds": "40.31",
+     "cpu": "118.18",
+     "rss": "14.322261810302734",
+     "pruned": "641795",
+     "other": "119.10999999910592"
+    },
+    {
+     "i": "2",
+     "program": "plain",
+     "seconds": "40.28",
+     "cpu": "119.28",
+     "rss": "14.32537841796875",
+     "pruned": "641795",
+     "other": "92.87000000223517"
+    },
+    {
+     "i": "3",
+     "program": "probe",
+     "seconds": "39.13",
+     "cpu": "114.76",
+     "rss": "14.321235656738281",
+     "pruned": "641795",
+     "other": "91.56000000029802"
+    },
+    {
+     "i": "4",
+     "program": "probe",
+     "seconds": "40.51",
+     "cpu": "120.92999999999999",
+     "rss": "14.321697235107422",
+     "pruned": "641795",
+     "other": "99.8500000011921"
+    },
+    {
+     "i": "5",
+     "program": "plain",
+     "seconds": "36.63",
+     "cpu": "106.64",
+     "rss": "14.321308135986328",
+     "pruned": "641795",
+     "other": "72.73000000104308"
+    },
+    {
+     "i": "6",
+     "program": "plain",
+     "seconds": "35.89",
+     "cpu": "102.71000000000001",
+     "rss": "14.32162857055664",
+     "pruned": "641795",
+     "other": "91.82000000119208"
+    },
+    {
+     "i": "7",
+     "program": "probe",
+     "seconds": "35.99",
+     "cpu": "101.25",
+     "rss": "14.322162628173828",
+     "pruned": "641795",
+     "other": "107.07000000029802"
+    }
+   ],
+   "plain": {
+    "wall": 36.63,
+    "peak_GiB": 14.32537841796875,
+    "pruned": 641795
+   },
+   "probe": {
+    "wall": 39.13,
+    "peak_GiB": 14.322162628173828,
+    "pruned": 641795
+   },
+   "ratios": [
+    0.9714498510427011,
+    1.1059241059241058,
+    1.0027862914460852
+   ],
+   "median_ratio": 1.0027862914460852
+  },
+  {
+   "job": "137072888.4",
+   "name": "resume-large-x1-a-aa",
+   "model": "Intel(R) Xeon(R) 6966P-C",
+   "score": "-4221994.839689288",
+   "sequence": "-4196960.858045847",
+   "reconciliation": "-25033.981643441202",
+   "history_sha": "dab5b0bd9c289491876dedf05bbf70d01558fab1c147e4a05807aaae1ece3492",
+   "tree_sha": "431221180a879c0ac1cead5c988ab06efc990c7b3dc6741eb1f117d4f467af17",
+   "rf_pair": "0",
+   "rf_truth": "8",
+   "rf_start": "2",
+   "accepted": "1",
+   "spr": "0",
+   "search_evals": "680000",
+   "exit": "6",
+   "trials": [
+    {
+     "i": "0",
+     "program": "probe",
+     "seconds": "58.36",
+     "cpu": "175.26",
+     "rss": "14.32436752319336",
+     "pruned": "640538",
+     "other": "132.41000000178815"
+    },
+    {
+     "i": "1",
+     "program": "plain",
+     "seconds": "135.99",
+     "cpu": "512.22",
+     "rss": "6.194011688232422",
+     "pruned": "0",
+     "other": "284.850000000298"
+    },
+    {
+     "i": "2",
+     "program": "plain",
+     "seconds": "97.44",
+     "cpu": "393.51",
+     "rss": "6.191707611083984",
+     "pruned": "0",
+     "other": "187.06999999821184"
+    },
+    {
+     "i": "3",
+     "program": "probe",
+     "seconds": "42.91",
+     "cpu": "125.73",
+     "rss": "14.32339859008789",
+     "pruned": "640538",
+     "other": "107.01000000208616"
+    },
+    {
+     "i": "4",
+     "program": "probe",
+     "seconds": "43.31",
+     "cpu": "126.46",
+     "rss": "14.32474136352539",
+     "pruned": "640538",
+     "other": "93.61999999821187"
+    },
+    {
+     "i": "5",
+     "program": "plain",
+     "seconds": "120.71",
+     "cpu": "475.09999999999997",
+     "rss": "6.198627471923828",
+     "pruned": "0",
+     "other": "225.57000000178817"
+    },
+    {
+     "i": "6",
+     "program": "plain",
+     "seconds": "108.3",
+     "cpu": "449.43",
+     "rss": "6.192768096923828",
+     "pruned": "0",
+     "other": "193.45000000268217"
+    },
+    {
+     "i": "7",
+     "program": "probe",
+     "seconds": "38.76",
+     "cpu": "108.57",
+     "rss": "14.325149536132812",
+     "pruned": "640538",
+     "other": "98.07000000059605"
+    }
+   ],
+   "plain": {
+    "wall": 108.3,
+    "peak_GiB": 6.198627471923828,
+    "pruned": 0
+   },
+   "probe": {
+    "wall": 42.91,
+    "peak_GiB": 14.325149536132812,
+    "pruned": 640538
+   },
+   "ratios": [
+    0.4403735632183908,
+    0.3587938033302958,
+    0.35789473684210527
+   ],
+   "median_ratio": 0.3587938033302958
+  }
+ ],
+ "zrepeat": [
+  {
+   "job": "137073050.1",
+   "name": "resume-large-x1-a-aa",
+   "model": "Intel(R) Xeon(R) 6966P-C",
+   "score": "-4221994.839689288",
+   "sequence": "-4196960.858045847",
+   "reconciliation": "-25033.981643441202",
+   "history_sha": "dab5b0bd9c289491876dedf05bbf70d01558fab1c147e4a05807aaae1ece3492",
+   "tree_sha": "431221180a879c0ac1cead5c988ab06efc990c7b3dc6741eb1f117d4f467af17",
+   "rf_pair": "0",
+   "rf_truth": "8",
+   "rf_start": "2",
+   "accepted": "1",
+   "spr": "0",
+   "search_evals": "680000",
+   "exit": "6",
+   "trials": [
+    {
+     "i": "0",
+     "program": "plain",
+     "seconds": "88.4",
+     "cpu": "358.40999999999997",
+     "rss": "6.197978973388672",
+     "pruned": "0",
+     "other": "127.20999999731781"
+    },
+    {
+     "i": "1",
+     "program": "probe",
+     "seconds": "35.22",
+     "cpu": "104.52000000000001",
+     "rss": "14.325702667236328",
+     "pruned": "640538",
+     "other": "48.110000002682206"
+    },
+    {
+     "i": "2",
+     "program": "probe",
+     "seconds": "35.97",
+     "cpu": "103.46000000000001",
+     "rss": "14.324836730957031",
+     "pruned": "640538",
+     "other": "61.97999999761581"
+    },
+    {
+     "i": "3",
+     "program": "plain",
+     "seconds": "86.21",
+     "cpu": "358.61",
+     "rss": "6.197803497314453",
+     "pruned": "0",
+     "other": "75.38000000208615"
+    },
+    {
+     "i": "4",
+     "program": "plain",
+     "seconds": "84.53",
+     "cpu": "359.54",
+     "rss": "6.200836181640625",
+     "pruned": "0",
+     "other": "78.79999999985097"
+    },
+    {
+     "i": "5",
+     "program": "probe",
+     "seconds": "35.38",
+     "cpu": "104.33",
+     "rss": "14.325237274169922",
+     "pruned": "640538",
+     "other": "54.67"
+    },
+    {
+     "i": "6",
+     "program": "probe",
+     "seconds": "35.67",
+     "cpu": "105.89",
+     "rss": "14.32476806640625",
+     "pruned": "640538",
+     "other": "36.73999999895692"
+    },
+    {
+     "i": "7",
+     "program": "plain",
+     "seconds": "84.66",
+     "cpu": "360.58",
+     "rss": "6.196441650390625",
+     "pruned": "0",
+     "other": "95.38000000089409"
+    }
+   ],
+   "plain": {
+    "wall": 84.66,
+    "peak_GiB": 6.200836181640625,
+    "pruned": 0
+   },
+   "probe": {
+    "wall": 35.67,
+    "peak_GiB": 14.325237274169922,
+    "pruned": 640538
+   },
+   "ratios": [
+    0.41723697946873917,
+    0.4185496273512363,
+    0.4213323883770376
+   ],
+   "median_ratio": 0.4185496273512363
+  }
+ ],
+ "hier": [
+  {
+   "job": "137072894.1",
+   "name": "start-dna",
+   "digest": "a91f745d1e17da7463df266229d99aef4e0ddfc6d55e17ab5035a190b9874c6f",
+   "gate": "large",
+   "offset": 0,
+   "tested": 341000,
+   "audited": 341000,
+   "checks": 967958,
+   "violations": 0,
+   "seconds": [
+    [
+     7.92205580883,
+     9.05311289616,
+     12.5158139998
+    ],
+    [
+     8.21325297002,
+     8.57824326307,
+     6.88406626787
+    ]
+   ],
+   "ratios": [
+    1.0367577770489105,
+    0.9475462596637426,
+    0.5500294481829152
+   ],
+   "median": 0.9475462596637426,
+   "peak_GiB": [
+    3.1666183471679688,
+    3.168079376220703
+   ],
+   "dropped": [
+    330803,
+    337460
+   ],
+   "probes": 0,
+   "gained": 0,
+   "floors": 337556
+  },
+  {
+   "job": "137072894.2",
+   "name": "fit-dna",
+   "digest": "0899c501dbadff88cb7822e38ef61386b34539e8078b783e64b70a38dd376e1a",
+   "gate": "large",
+   "offset": 0,
+   "tested": 341000,
+   "audited": 341000,
+   "checks": 971322,
+   "violations": 0,
+   "seconds": [
+    [
+     11.7547013182,
+     7.97804613877,
+     8.25254508853
+    ],
+    [
+     11.4751879461,
+     6.91096013039,
+     7.44967207313
+    ]
+   ],
+   "ratios": [
+    0.9762211421172203,
+    0.8662472001516257,
+    0.9027120716352228
+   ],
+   "median": 0.9027120716352228,
+   "peak_GiB": [
+    3.1680831909179688,
+    3.168720245361328
+   ],
+   "dropped": [
+    330812,
+    337568
+   ],
+   "probes": 24,
+   "gained": 138,
+   "floors": 337623
+  },
+  {
+   "job": "137072894.3",
+   "name": "mid-dna",
+   "digest": "08cc0c48af9c3b5ed0986b6d1853f43e6f0d35fade90f6cc0e3610447f6c06da",
+   "gate": "large",
+   "offset": 199710000,
+   "tested": 341000,
+   "audited": 341000,
+   "checks": 1155817,
+   "violations": 0,
+   "seconds": [
+    [
+     13.6099139769,
+     13.7020355826,
+     11.8626851672
+    ],
+    [
+     13.0334996739,
+     11.1903969711,
+     12.9806649471
+    ]
+   ],
+   "ratios": [
+    0.9576474690451134,
+    0.8166959502944591,
+    1.0942433997145251
+   ],
+   "median": 0.9576474690451134,
+   "peak_GiB": [
+    3.1694679260253906,
+    3.1710128784179688
+   ],
+   "dropped": [
+    137684,
+    174076
+   ],
+   "probes": 16332,
+   "gained": 84914,
+   "floors": 310903
+  },
+  {
+   "job": "137072894.4",
+   "name": "late-dna",
+   "digest": "a90d4fa9ab47532dea1793ba8f569de40832a4ac56b49a9bedbb4037076c2d99",
+   "gate": "large",
+   "offset": 399390000,
+   "tested": 90001,
+   "audited": 90001,
+   "checks": 237674,
+   "violations": 0,
+   "seconds": [
+    [
+     4.75529379304,
+     5.12301721703,
+     4.18310348038
+    ],
+    [
+     4.84986239858,
+     4.44173724949,
+     4.44363155775
+    ]
+   ],
+   "ratios": [
+    1.0198870163770772,
+    0.8670158739121,
+    1.062281050084454
+   ],
+   "median": 1.0198870163770772,
+   "peak_GiB": [
+    2.945423126220703,
+    2.9464492797851562
+   ],
+   "dropped": [
+    85883,
+    88164
+   ],
+   "probes": 62,
+   "gained": 626,
+   "floors": 88226
+  },
+  {
+   "job": "137072894.5",
+   "name": "contender-dna",
+   "digest": "0b3a9eaa6205aac3e24ee5b226afc8a9ddd252fb8c2987d3efcd11c9102091f3",
+   "gate": "large",
+   "offset": 20900000,
+   "tested": 341000,
+   "audited": 341000,
+   "checks": 1012663,
+   "violations": 0,
+   "seconds": [
+    [
+     14.6123494934,
+     14.4725583475,
+     13.5166264977
+    ],
+    [
+     14.046150458,
+     13.0822265334,
+     13.5940840915
+    ]
+   ],
+   "ratios": [
+    0.9612520193514577,
+    0.9039332382902318,
+    1.0057305418488245
+   ],
+   "median": 0.9612520193514577,
+   "peak_GiB": [
+    3.168964385986328,
+    3.1680984497070312
+   ],
+   "dropped": [
+    165262,
+    168799
+   ],
+   "probes": 4004,
+   "gained": 14310,
+   "floors": 329658
+  },
+  {
+   "job": "137072894.6",
+   "name": "empirical-dna",
+   "digest": "f269110195f56bd2351de7a8e4898a060343612f13c435433c152a92a320b92d",
+   "gate": "diagnostic",
+   "offset": 0,
+   "tested": 240003,
+   "audited": 240003,
+   "checks": 626686,
+   "violations": 0,
+   "seconds": [
+    [
+     1.27973083965,
+     1.25707708579,
+     1.29410266411
+    ],
+    [
+     1.15972318873,
+     1.17187356204,
+     1.20136078075
+    ]
+   ],
+   "ratios": [
+    0.9062243034224122,
+    0.9322209236703615,
+    0.9283349876852454
+   ],
+   "median": 0.9283349876852454,
+   "peak_GiB": [
+    0.72509765625,
+    0.7265625
+   ],
+   "dropped": [
+    224398,
+    231253
+   ],
+   "probes": 152,
+   "gained": 460,
+   "floors": 231987
+  },
+  {
+   "job": "137072894.7",
+   "name": "start-aa",
+   "digest": "a52937294b008d95e190701088d99d71a333c588b4c146d8f1b45efb091c2a70",
+   "gate": "large",
+   "offset": 0,
+   "tested": 90001,
+   "audited": 90001,
+   "checks": 257527,
+   "violations": 0,
+   "seconds": [
+    [
+     18.969100696,
+     18.7115387339,
+     19.1758849462
+    ],
+    [
+     16.8803024553,
+     15.9941584254,
+     17.1284613172
+    ]
+   ],
+   "ratios": [
+    0.8898841714124874,
+    0.8547751552053345,
+    0.8932292494065194
+   ],
+   "median": 0.8898841714124874,
+   "peak_GiB": [
+    6.317203521728516,
+    6.3174591064453125
+   ],
+   "dropped": [
+    86423,
+    88295
+   ],
+   "probes": 8,
+   "gained": 48,
+   "floors": 88297
+  },
+  {
+   "job": "137072894.8",
+   "name": "mid-aa",
+   "digest": "d4e94c4ca03c61d5b25798558c08555dee0d868c17edbc4c40116419ec751b2e",
+   "gate": "off",
+   "offset": 199710000,
+   "tested": 90001,
+   "audited": 90001,
+   "checks": 0,
+   "violations": 0,
+   "seconds": [
+    [
+     22.6278355354,
+     23.924364618,
+     23.7574687479
+    ],
+    [
+     24.2429732829,
+     23.4442345574,
+     24.2987624221
+    ]
+   ],
+   "ratios": [
+    1.0713783580834855,
+    0.9799313349271244,
+    1.0227841475850767
+   ],
+   "median": 1.0227841475850767,
+   "peak_GiB": [
+    6.297992706298828,
+    6.298042297363281
+   ],
+   "dropped": [
+    0,
+    0
+   ],
+   "probes": 0,
+   "gained": 0,
+   "floors": 0
+  },
+  {
+   "job": "137072894.9",
+   "name": "late-aa",
+   "digest": "3c72067df8a5a10d874dbf01110284e0e8f02e13e3aee8c3cfd3fc1ea65463cc",
+   "gate": "off",
+   "offset": 399390000,
+   "tested": 90001,
+   "audited": 90001,
+   "checks": 0,
+   "violations": 0,
+   "seconds": [
+    [
+     38.7772928374,
+     31.7854954209,
+     31.7176937722
+    ],
+    [
+     43.4296873957,
+     28.5294867689,
+     30.8198853899
+    ]
+   ],
+   "ratios": [
+    1.1199772912928272,
+    0.8975630674027794,
+    0.9716937685082604
+   ],
+   "median": 0.9716937685082604,
+   "peak_GiB": [
+    6.299400329589844,
+    6.298866271972656
+   ],
+   "dropped": [
+    0,
+    0
+   ],
+   "probes": 0,
+   "gained": 0,
+   "floors": 0
+  },
+  {
+   "job": "137072894.10",
+   "name": "contender-aa",
+   "digest": "57c873439709c61ae9ab00f005ce464e3a2913e942789fb25af6dc336ccb90f9",
+   "gate": "off",
+   "offset": 229260000,
+   "tested": 90001,
+   "audited": 90001,
+   "checks": 0,
+   "violations": 0,
+   "seconds": [
+    [
+     26.9206227222,
+     31.9909849884,
+     32.6095316941
+    ],
+    [
+     26.1198303411,
+     25.4024204221,
+     25.0896866219
+    ]
+   ],
+   "ratios": [
+    0.9702535714213018,
+    0.7940493370651442,
+    0.7693973301198755
+   ],
+   "median": 0.7940493370651442,
+   "peak_GiB": [
+    6.298908233642578,
+    6.298252105712891
+   ],
+   "dropped": [
+    0,
+    0
+   ],
+   "probes": 0,
+   "gained": 0,
+   "floors": 0
+  },
+  {
+   "job": "137072894.11",
+   "name": "empirical-aa",
+   "digest": "b291d2f9997d08af7001dd13bee62279da88b5d8f16c0822a446d7975bf88596",
+   "gate": "diagnostic",
+   "offset": 0,
+   "tested": 240003,
+   "audited": 240003,
+   "checks": 598670,
+   "violations": 0,
+   "seconds": [
+    [
+     2.29665038735,
+     2.27238120604,
+     2.44729095977
+    ],
+    [
+     2.03991893493,
+     2.06053796504,
+     2.03318756353
+    ]
+   ],
+   "ratios": [
+    0.8882148306794616,
+    0.9067747786168449,
+    0.8307911061466438
+   ],
+   "median": 0.8882148306794616,
+   "peak_GiB": [
+    1.1350326538085938,
+    1.1350288391113281
+   ],
+   "dropped": [
+    224515,
+    231371
+   ],
+   "probes": 152,
+   "gained": 460,
+   "floors": 231987
+  }
+ ],
+ "positives": [
+  {
+   "job": "137073107.1",
+   "name": "positive-mid-dna",
+   "digest": "bc5366645bce96c815a431441da44465999fd2c93d3d8b69146c94d719a32757",
+   "gate": "large",
+   "offset": 199710000,
+   "tested": 341000,
+   "audited": 341000,
+   "checks": 957942,
+   "violations": 0,
+   "seconds": [
+    [
+     7.18438356183,
+     7.1424548272,
+     8.53385990392
+    ],
+    [
+     6.91948696785,
+     6.85783405416,
+     6.84555360116
+    ]
+   ],
+   "ratios": [
+    0.9631288346870326,
+    0.9601508473030724,
+    0.8021638131199597
+   ],
+   "median": 0.9601508473030724,
+   "peak_GiB": [
+    3.1709671020507812,
+    3.169769287109375
+   ],
+   "dropped": [
+    321818,
+    334174
+   ],
+   "probes": 1292,
+   "gained": 7104,
+   "floors": 335193
+  },
+  {
+   "job": "137073107.2",
+   "name": "positive-late-dna",
+   "digest": "75d212ba47ca82e361949adad7fa60bb7de6fb1d17ac15dba8035a46833ea098",
+   "gate": "large",
+   "offset": 399390000,
+   "tested": 90001,
+   "audited": 90001,
+   "checks": 258826,
+   "violations": 0,
+   "seconds": [
+    [
+     7.22364450339,
+     5.72854995355,
+     6.40324553754
+    ],
+    [
+     6.26991095673,
+     6.89154603984,
+     6.33557662368
+    ]
+   ],
+   "ratios": [
+    0.8679705865629987,
+    1.2030175342312042,
+    0.9894320913569093
+   ],
+   "median": 0.9894320913569093,
+   "peak_GiB": [
+    2.9443740844726562,
+    2.9469070434570312
+   ],
+   "dropped": [
+    52463,
+    52721
+   ],
+   "probes": 144,
+   "gained": 792,
+   "floors": 78428
+  },
+  {
+   "job": "137073107.3",
+   "name": "positive-contender-dna",
+   "digest": "7177a61ba4b649fcb28bafdd3fab6ec8ed9ae82fc4c9241e50583b9ecd2c1072",
+   "gate": "large",
+   "offset": 20900000,
+   "tested": 341000,
+   "audited": 341000,
+   "checks": 968570,
+   "violations": 0,
+   "seconds": [
+    [
+     9.29403900355,
+     9.49450993817,
+     9.07671537157
+    ],
+    [
+     8.88505285792,
+     9.25642316788,
+     9.27056945208
+    ]
+   ],
+   "ratios": [
+    0.9559947891897397,
+    0.9749237431062303,
+    1.0213572941944602
+   ],
+   "median": 0.9749237431062303,
+   "peak_GiB": [
+    3.1684112548828125,
+    3.167499542236328
+   ],
+   "dropped": [
+    317741,
+    330128
+   ],
+   "probes": 1752,
+   "gained": 8449,
+   "floors": 333574
+  },
+  {
+   "job": "137073107.4",
+   "name": "positive-mid-aa",
+   "digest": "c768ea6ffed5bda502f2433f7c27368b37e4b84f3d26dc791639aa2d97835cea",
+   "gate": "large",
+   "offset": 199710000,
+   "tested": 90001,
+   "audited": 90001,
+   "checks": 259965,
+   "violations": 0,
+   "seconds": [
+    [
+     20.6700405534,
+     20.6885434845,
+     20.9870951762
+    ],
+    [
+     20.9302605819,
+     21.2154804077,
+     20.9735331489
+    ]
+   ],
+   "ratios": [
+    1.0125892364762292,
+    1.0254699864973476,
+    0.9993537920714545
+   ],
+   "median": 1.0125892364762292,
+   "peak_GiB": [
+    6.316684722900391,
+    6.316825866699219
+   ],
+   "dropped": [
+    82570,
+    85598
+   ],
+   "probes": 500,
+   "gained": 2890,
+   "floors": 87474
+  },
+  {
+   "job": "137073107.5",
+   "name": "positive-late-aa",
+   "digest": "1278b98d03ac8b0e156d52788f047da4975302b920dbfc62615f29deac5a53c0",
+   "gate": "large",
+   "offset": 399390000,
+   "tested": 90001,
+   "audited": 90001,
+   "checks": 258292,
+   "violations": 0,
+   "seconds": [
+    [
+     41.6982036158,
+     28.0332972081,
+     40.68093096
+    ],
+    [
+     27.971146469,
+     26.1969021494,
+     32.0208818037
+    ]
+   ],
+   "ratios": [
+    0.6707997957591,
+    0.9344923629543874,
+    0.7871226407081221
+   ],
+   "median": 0.7871226407081221,
+   "peak_GiB": [
+    6.368633270263672,
+    6.369289398193359
+   ],
+   "dropped": [
+    76891,
+    77756
+   ],
+   "probes": 82,
+   "gained": 18,
+   "floors": 83098
+  },
+  {
+   "job": "137073107.6",
+   "name": "positive-contender-aa",
+   "digest": "896a0ceea512baaded2c191262b55c4e0c6926ce5b89e5e3e688f64225b0ac89",
+   "gate": "large",
+   "offset": 229260000,
+   "tested": 90001,
+   "audited": 90001,
+   "checks": 270149,
+   "violations": 0,
+   "seconds": [
+    [
+     27.4546064837,
+     28.8126327423,
+     30.6280786647
+    ],
+    [
+     26.0059031211,
+     28.1835037349,
+     32.4977245517
+    ]
+   ],
+   "ratios": [
+    0.9472327762752635,
+    0.9781648205137335,
+    1.0610435250434054
+   ],
+   "median": 0.9781648205137335,
+   "peak_GiB": [
+    6.318576812744141,
+    6.318611145019531
+   ],
+   "dropped": [
+    58129,
+    60138
+   ],
+   "probes": 1176,
+   "gained": 5450,
+   "floors": 86181
+  }
+ ],
+ "integrated": {
+  "resume-large-x1-b-dna": [
+   {
+    "job": "137073393.1",
+    "case": "resume-large-x1-b-dna",
+    "arm": "probe",
+    "i": 0,
+    "wall": 73.48,
+    "peak_kib": 11314064.0,
+    "other": 88.25999999940395,
+    "sites": "1536",
+    "patterns": "1536",
+    "legal": "399526802",
+    "eval": "2198410",
+    "topology": "1621021",
+    "branches": "39699",
+    "accepted": "0",
+    "spr_moves": "0",
+    "zeros": "0",
+    "nni": "19996",
+    "spr": "1601025",
+    "drops": "1587908",
+    "workers": "8",
+    "stop": "max-wall-seconds",
+    "start": "-6726911.6835882841",
+    "joint": "-6726525.5279857302",
+    "seq": "-6701542.7503034053",
+    "rec": "-24982.77768232489",
+    "asc": "0.46576210216630382",
+    "digest": "771a508ac20e836fb7cab6638d904bc70cc99856494fdf9908d7a0766ddda602",
+    "tree": "3ebaa844e90b560b71bc7627c5683de855b8afd1d9de604b72bf1a548d802e77",
+    "ns": "72838406858",
+    "spr_ns": "10592406500",
+    "branch_ns": "59353699609",
+    "mid_ns": "9684825797",
+    "cpu": "176.718529184",
+    "peak": "11585601536"
+   },
+   {
+    "job": "137073393.1",
+    "case": "resume-large-x1-b-dna",
+    "arm": "plain",
+    "i": 1,
+    "wall": 79.07,
+    "peak_kib": 11315780.0,
+    "other": 149.66000000089406,
+    "sites": "1536",
+    "patterns": "1536",
+    "legal": "399526802",
+    "eval": "2198410",
+    "topology": "1621021",
+    "branches": "39699",
+    "accepted": "0",
+    "spr_moves": "0",
+    "zeros": "0",
+    "nni": "19996",
+    "spr": "1601025",
+    "drops": "1556837",
+    "workers": "8",
+    "stop": "max-wall-seconds",
+    "start": "-6726911.6835882841",
+    "joint": "-6726525.5279857302",
+    "seq": "-6701542.7503034053",
+    "rec": "-24982.77768232489",
+    "asc": "0.46576210216630382",
+    "digest": "771a508ac20e836fb7cab6638d904bc70cc99856494fdf9908d7a0766ddda602",
+    "tree": "3ebaa844e90b560b71bc7627c5683de855b8afd1d9de604b72bf1a548d802e77",
+    "ns": "78462090341",
+    "spr_ns": "13543587325",
+    "branch_ns": "61841576812",
+    "mid_ns": "11392466654",
+    "cpu": "174.20452455",
+    "peak": "11587358720"
+   },
+   {
+    "job": "137073393.1",
+    "case": "resume-large-x1-b-dna",
+    "arm": "plain",
+    "i": 2,
+    "wall": 78.16,
+    "peak_kib": 11315696.0,
+    "other": 122.00999999836087,
+    "sites": "1536",
+    "patterns": "1536",
+    "legal": "399526802",
+    "eval": "2198410",
+    "topology": "1621021",
+    "branches": "39699",
+    "accepted": "0",
+    "spr_moves": "0",
+    "zeros": "0",
+    "nni": "19996",
+    "spr": "1601025",
+    "drops": "1556837",
+    "workers": "8",
+    "stop": "max-wall-seconds",
+    "start": "-6726911.6835882841",
+    "joint": "-6726525.5279857302",
+    "seq": "-6701542.7503034053",
+    "rec": "-24982.77768232489",
+    "asc": "0.46576210216630382",
+    "digest": "771a508ac20e836fb7cab6638d904bc70cc99856494fdf9908d7a0766ddda602",
+    "tree": "3ebaa844e90b560b71bc7627c5683de855b8afd1d9de604b72bf1a548d802e77",
+    "ns": "77576944631",
+    "spr_ns": "12450026468",
+    "branch_ns": "62058766881",
+    "mid_ns": "10459077516",
+    "cpu": "176.903344844",
+    "peak": "11587272704"
+   },
+   {
+    "job": "137073393.1",
+    "case": "resume-large-x1-b-dna",
+    "arm": "probe",
+    "i": 3,
+    "wall": 75.86,
+    "peak_kib": 11313192.0,
+    "other": 141.15999999985098,
+    "sites": "1536",
+    "patterns": "1536",
+    "legal": "399526802",
+    "eval": "2198410",
+    "topology": "1621021",
+    "branches": "39699",
+    "accepted": "0",
+    "spr_moves": "0",
+    "zeros": "0",
+    "nni": "19996",
+    "spr": "1601025",
+    "drops": "1587908",
+    "workers": "8",
+    "stop": "max-wall-seconds",
+    "start": "-6726911.6835882841",
+    "joint": "-6726525.5279857302",
+    "seq": "-6701542.7503034053",
+    "rec": "-24982.77768232489",
+    "asc": "0.46576210216630382",
+    "digest": "771a508ac20e836fb7cab6638d904bc70cc99856494fdf9908d7a0766ddda602",
+    "tree": "3ebaa844e90b560b71bc7627c5683de855b8afd1d9de604b72bf1a548d802e77",
+    "ns": "75312543413",
+    "spr_ns": "10568902151",
+    "branch_ns": "62031002112",
+    "mid_ns": "9805499013",
+    "cpu": "171.39766943000001",
+    "peak": "11584708608"
+   },
+   {
+    "job": "137073393.1",
+    "case": "resume-large-x1-b-dna",
+    "arm": "probe",
+    "i": 4,
+    "wall": 78.01,
+    "peak_kib": 11313272.0,
+    "other": 194.80000000193715,
+    "sites": "1536",
+    "patterns": "1536",
+    "legal": "399526802",
+    "eval": "2198410",
+    "topology": "1621021",
+    "branches": "39699",
+    "accepted": "0",
+    "spr_moves": "0",
+    "zeros": "0",
+    "nni": "19996",
+    "spr": "1601025",
+    "drops": "1587908",
+    "workers": "8",
+    "stop": "max-wall-seconds",
+    "start": "-6726911.6835882841",
+    "joint": "-6726525.5279857302",
+    "seq": "-6701542.7503034053",
+    "rec": "-24982.77768232489",
+    "asc": "0.46576210216630382",
+    "digest": "771a508ac20e836fb7cab6638d904bc70cc99856494fdf9908d7a0766ddda602",
+    "tree": "3ebaa844e90b560b71bc7627c5683de855b8afd1d9de604b72bf1a548d802e77",
+    "ns": "77455721774",
+    "spr_ns": "10641067956",
+    "branch_ns": "64312718663",
+    "mid_ns": "9858139676",
+    "cpu": "166.732195391",
+    "peak": "11584790528"
+   },
+   {
+    "job": "137073393.1",
+    "case": "resume-large-x1-b-dna",
+    "arm": "plain",
+    "i": 5,
+    "wall": 82.53,
+    "peak_kib": 11316336.0,
+    "other": 242.62000000014902,
+    "sites": "1536",
+    "patterns": "1536",
+    "legal": "399526802",
+    "eval": "2198410",
+    "topology": "1621021",
+    "branches": "39699",
+    "accepted": "0",
+    "spr_moves": "0",
+    "zeros": "0",
+    "nni": "19996",
+    "spr": "1601025",
+    "drops": "1556837",
+    "workers": "8",
+    "stop": "max-wall-seconds",
+    "start": "-6726911.6835882841",
+    "joint": "-6726525.5279857302",
+    "seq": "-6701542.7503034053",
+    "rec": "-24982.77768232489",
+    "asc": "0.46576210216630382",
+    "digest": "771a508ac20e836fb7cab6638d904bc70cc99856494fdf9908d7a0766ddda602",
+    "tree": "3ebaa844e90b560b71bc7627c5683de855b8afd1d9de604b72bf1a548d802e77",
+    "ns": "82029558182",
+    "spr_ns": "14567935409",
+    "branch_ns": "64858393697",
+    "mid_ns": "12485992511",
+    "cpu": "170.049373178",
+    "peak": "11587928064"
+   },
+   {
+    "job": "137073393.1",
+    "case": "resume-large-x1-b-dna",
+    "arm": "plain",
+    "i": 6,
+    "wall": 78.8,
+    "peak_kib": 11316696.0,
+    "other": 168.78999999985098,
+    "sites": "1536",
+    "patterns": "1536",
+    "legal": "399526802",
+    "eval": "2198410",
+    "topology": "1621021",
+    "branches": "39699",
+    "accepted": "0",
+    "spr_moves": "0",
+    "zeros": "0",
+    "nni": "19996",
+    "spr": "1601025",
+    "drops": "1556837",
+    "workers": "8",
+    "stop": "max-wall-seconds",
+    "start": "-6726911.6835882841",
+    "joint": "-6726525.5279857302",
+    "seq": "-6701542.7503034053",
+    "rec": "-24982.77768232489",
+    "asc": "0.46576210216630382",
+    "digest": "771a508ac20e836fb7cab6638d904bc70cc99856494fdf9908d7a0766ddda602",
+    "tree": "3ebaa844e90b560b71bc7627c5683de855b8afd1d9de604b72bf1a548d802e77",
+    "ns": "78291367129",
+    "spr_ns": "12528254167",
+    "branch_ns": "63152144821",
+    "mid_ns": "10351312934",
+    "cpu": "172.05142347899999",
+    "peak": "11588296704"
+   },
+   {
+    "job": "137073393.1",
+    "case": "resume-large-x1-b-dna",
+    "arm": "probe",
+    "i": 7,
+    "wall": 76.78,
+    "peak_kib": 11313396.0,
+    "other": 164.92999999836087,
+    "sites": "1536",
+    "patterns": "1536",
+    "legal": "399526802",
+    "eval": "2198410",
+    "topology": "1621021",
+    "branches": "39699",
+    "accepted": "0",
+    "spr_moves": "0",
+    "zeros": "0",
+    "nni": "19996",
+    "spr": "1601025",
+    "drops": "1587908",
+    "workers": "8",
+    "stop": "max-wall-seconds",
+    "start": "-6726911.6835882841",
+    "joint": "-6726525.5279857302",
+    "seq": "-6701542.7503034053",
+    "rec": "-24982.77768232489",
+    "asc": "0.46576210216630382",
+    "digest": "771a508ac20e836fb7cab6638d904bc70cc99856494fdf9908d7a0766ddda602",
+    "tree": "3ebaa844e90b560b71bc7627c5683de855b8afd1d9de604b72bf1a548d802e77",
+    "ns": "76270431265",
+    "spr_ns": "11659762908",
+    "branch_ns": "62116211166",
+    "mid_ns": "10904962938",
+    "cpu": "164.55372810100002",
+    "peak": "11584917504"
+   }
+  ],
+  "large-x1-b-dna": [
+   {
+    "job": "137073393.2",
+    "case": "large-x1-b-dna",
+    "arm": "probe",
+    "i": 0,
+    "wall": 80.92,
+    "peak_kib": 11507980.0,
+    "other": 59.799999998509875,
+    "sites": "1536",
+    "patterns": "1536",
+    "legal": "399513396",
+    "eval": "2266066",
+    "topology": "1621021",
+    "branches": "39958",
+    "accepted": "1",
+    "spr_moves": "0",
+    "zeros": "52",
+    "nni": "19996",
+    "spr": "1601025",
+    "drops": "1528537",
+    "workers": "8",
+    "stop": "max-wall-seconds",
+    "start": "-6978369.3102660924",
+    "joint": "-6733156.3473236924",
+    "seq": "-6708147.1206335435",
+    "rec": "-25009.226690148782",
+    "asc": "0.46576210216630382",
+    "digest": "55773250edc6d385e8d54ad328ba57aaa99112490f64a686aec7bdb18797159a",
+    "tree": "1c476f9e045dc101e166f448e489b0094c9260a1a500079175b4f637bfc5efa8",
+    "ns": "80350340526",
+    "spr_ns": "16102373565",
+    "branch_ns": "61090959942",
+    "mid_ns": "13286097906",
+    "cpu": "190.79159538100001",
+    "peak": "11784171520"
+   },
+   {
+    "job": "137073393.2",
+    "case": "large-x1-b-dna",
+    "arm": "plain",
+    "i": 1,
+    "wall": 82.01,
+    "peak_kib": 11510460.0,
+    "other": 111.71000000074507,
+    "sites": "1536",
+    "patterns": "1536",
+    "legal": "399513396",
+    "eval": "2266066",
+    "topology": "1621021",
+    "branches": "39958",
+    "accepted": "1",
+    "spr_moves": "0",
+    "zeros": "52",
+    "nni": "19996",
+    "spr": "1601025",
+    "drops": "1528537",
+    "workers": "8",
+    "stop": "max-wall-seconds",
+    "start": "-6978369.3102660924",
+    "joint": "-6733156.3473236924",
+    "seq": "-6708147.1206335435",
+    "rec": "-25009.226690148782",
+    "asc": "0.46576210216630382",
+    "digest": "55773250edc6d385e8d54ad328ba57aaa99112490f64a686aec7bdb18797159a",
+    "tree": "1c476f9e045dc101e166f448e489b0094c9260a1a500079175b4f637bfc5efa8",
+    "ns": "81518134826",
+    "spr_ns": "15160156592",
+    "branch_ns": "63802749202",
+    "mid_ns": "12422561047",
+    "cpu": "184.855817798",
+    "peak": "11786711040"
+   },
+   {
+    "job": "137073393.2",
+    "case": "large-x1-b-dna",
+    "arm": "plain",
+    "i": 2,
+    "wall": 86.66,
+    "peak_kib": 11510004.0,
+    "other": 170.9800000011921,
+    "sites": "1536",
+    "patterns": "1536",
+    "legal": "399513396",
+    "eval": "2266066",
+    "topology": "1621021",
+    "branches": "39958",
+    "accepted": "1",
+    "spr_moves": "0",
+    "zeros": "52",
+    "nni": "19996",
+    "spr": "1601025",
+    "drops": "1528537",
+    "workers": "8",
+    "stop": "max-wall-seconds",
+    "start": "-6978369.3102660924",
+    "joint": "-6733156.3473236924",
+    "seq": "-6708147.1206335435",
+    "rec": "-25009.226690148782",
+    "asc": "0.46576210216630382",
+    "digest": "55773250edc6d385e8d54ad328ba57aaa99112490f64a686aec7bdb18797159a",
+    "tree": "1c476f9e045dc101e166f448e489b0094c9260a1a500079175b4f637bfc5efa8",
+    "ns": "86172182487",
+    "spr_ns": "15184170330",
+    "branch_ns": "68265838519",
+    "mid_ns": "12439303685",
+    "cpu": "186.81448522399998",
+    "peak": "11786244096"
+   },
+   {
+    "job": "137073393.2",
+    "case": "large-x1-b-dna",
+    "arm": "probe",
+    "i": 3,
+    "wall": 85.69,
+    "peak_kib": 11511940.0,
+    "other": 158.92000000089408,
+    "sites": "1536",
+    "patterns": "1536",
+    "legal": "399513396",
+    "eval": "2266066",
+    "topology": "1621021",
+    "branches": "39958",
+    "accepted": "1",
+    "spr_moves": "0",
+    "zeros": "52",
+    "nni": "19996",
+    "spr": "1601025",
+    "drops": "1528537",
+    "workers": "8",
+    "stop": "max-wall-seconds",
+    "start": "-6978369.3102660924",
+    "joint": "-6733156.3473236924",
+    "seq": "-6708147.1206335435",
+    "rec": "-25009.226690148782",
+    "asc": "0.46576210216630382",
+    "digest": "55773250edc6d385e8d54ad328ba57aaa99112490f64a686aec7bdb18797159a",
+    "tree": "1c476f9e045dc101e166f448e489b0094c9260a1a500079175b4f637bfc5efa8",
+    "ns": "85203353556",
+    "spr_ns": "14604975205",
+    "branch_ns": "68027011389",
+    "mid_ns": "11848926864",
+    "cpu": "187.80116607100001",
+    "peak": "11788226560"
+   },
+   {
+    "job": "137073393.2",
+    "case": "large-x1-b-dna",
+    "arm": "probe",
+    "i": 4,
+    "wall": 86.8,
+    "peak_kib": 11510296.0,
+    "other": 176.860000000149,
+    "sites": "1536",
+    "patterns": "1536",
+    "legal": "399513396",
+    "eval": "2266066",
+    "topology": "1621021",
+    "branches": "39958",
+    "accepted": "1",
+    "spr_moves": "0",
+    "zeros": "52",
+    "nni": "19996",
+    "spr": "1601025",
+    "drops": "1528537",
+    "workers": "8",
+    "stop": "max-wall-seconds",
+    "start": "-6978369.3102660924",
+    "joint": "-6733156.3473236924",
+    "seq": "-6708147.1206335435",
+    "rec": "-25009.226690148782",
+    "asc": "0.46576210216630382",
+    "digest": "55773250edc6d385e8d54ad328ba57aaa99112490f64a686aec7bdb18797159a",
+    "tree": "1c476f9e045dc101e166f448e489b0094c9260a1a500079175b4f637bfc5efa8",
+    "ns": "86301569924",
+    "spr_ns": "16654854614",
+    "branch_ns": "67394233038",
+    "mid_ns": "13914586310",
+    "cpu": "188.06241398099999",
+    "peak": "11786543104"
+   },
+   {
+    "job": "137073393.2",
+    "case": "large-x1-b-dna",
+    "arm": "plain",
+    "i": 5,
+    "wall": 88.59,
+    "peak_kib": 11513140.0,
+    "other": 194.7900000010431,
+    "sites": "1536",
+    "patterns": "1536",
+    "legal": "399513396",
+    "eval": "2266066",
+    "topology": "1621021",
+    "branches": "39958",
+    "accepted": "1",
+    "spr_moves": "0",
+    "zeros": "52",
+    "nni": "19996",
+    "spr": "1601025",
+    "drops": "1528537",
+    "workers": "8",
+    "stop": "max-wall-seconds",
+    "start": "-6978369.3102660924",
+    "joint": "-6733156.3473236924",
+    "seq": "-6708147.1206335435",
+    "rec": "-25009.226690148782",
+    "asc": "0.46576210216630382",
+    "digest": "55773250edc6d385e8d54ad328ba57aaa99112490f64a686aec7bdb18797159a",
+    "tree": "1c476f9e045dc101e166f448e489b0094c9260a1a500079175b4f637bfc5efa8",
+    "ns": "88095819286",
+    "spr_ns": "16603291156",
+    "branch_ns": "68852505115",
+    "mid_ns": "13642369318",
+    "cpu": "197.34756717599998",
+    "peak": "11789455360"
+   },
+   {
+    "job": "137073393.2",
+    "case": "large-x1-b-dna",
+    "arm": "plain",
+    "i": 6,
+    "wall": 91.56,
+    "peak_kib": 11512724.0,
+    "other": 194.43,
+    "sites": "1536",
+    "patterns": "1536",
+    "legal": "399513396",
+    "eval": "2266066",
+    "topology": "1621021",
+    "branches": "39958",
+    "accepted": "1",
+    "spr_moves": "0",
+    "zeros": "52",
+    "nni": "19996",
+    "spr": "1601025",
+    "drops": "1528537",
+    "workers": "8",
+    "stop": "max-wall-seconds",
+    "start": "-6978369.3102660924",
+    "joint": "-6733156.3473236924",
+    "seq": "-6708147.1206335435",
+    "rec": "-25009.226690148782",
+    "asc": "0.46576210216630382",
+    "digest": "55773250edc6d385e8d54ad328ba57aaa99112490f64a686aec7bdb18797159a",
+    "tree": "1c476f9e045dc101e166f448e489b0094c9260a1a500079175b4f637bfc5efa8",
+    "ns": "91066634825",
+    "spr_ns": "19068287078",
+    "branch_ns": "69444850840",
+    "mid_ns": "15685607864",
+    "cpu": "215.092537674",
+    "peak": "11789029376"
+   },
+   {
+    "job": "137073393.2",
+    "case": "large-x1-b-dna",
+    "arm": "probe",
+    "i": 7,
+    "wall": 94.83,
+    "peak_kib": 11508104.0,
+    "other": 178.020000000149,
+    "sites": "1536",
+    "patterns": "1536",
+    "legal": "399513396",
+    "eval": "2266066",
+    "topology": "1621021",
+    "branches": "39958",
+    "accepted": "1",
+    "spr_moves": "0",
+    "zeros": "52",
+    "nni": "19996",
+    "spr": "1601025",
+    "drops": "1528537",
+    "workers": "8",
+    "stop": "max-wall-seconds",
+    "start": "-6978369.3102660924",
+    "joint": "-6733156.3473236924",
+    "seq": "-6708147.1206335435",
+    "rec": "-25009.226690148782",
+    "asc": "0.46576210216630382",
+    "digest": "55773250edc6d385e8d54ad328ba57aaa99112490f64a686aec7bdb18797159a",
+    "tree": "1c476f9e045dc101e166f448e489b0094c9260a1a500079175b4f637bfc5efa8",
+    "ns": "94333221586",
+    "spr_ns": "22547933524",
+    "branch_ns": "68576412594",
+    "mid_ns": "19318012486",
+    "cpu": "230.91021350399998",
+    "peak": "11784298496"
+   }
+  ]
+ },
+ "preflight": {
+  "failed_build": "137073317",
+  "tasks": [
+   "137073318.1",
+   "137073318.2"
+  ],
+  "reason": "wrong scratch header copy destination. Neither task reached scoring. Fixed and rebuilt in 137073392."
+ },
+ "dates_JST": "2026-12-24 07:31 to 08:07",
+ "threads": 8,
+ "cli_before": "68b7f30b381a4f158b47e13bf1c4e0eb8b8fd7fb",
+ "wd_note": "mjobs.q shared hosts, 8 physical cores assigned and scheduler binding verified, XFS TMPDIR. qsub -wd per study."
+}

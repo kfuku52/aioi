@@ -23,6 +23,7 @@
 #include "spr_dtl_scores.hpp"
 #include "spr_boundary.hpp"
 #include "spr_clade.hpp"
+#include "clade_hierarchy.hpp"
 #include <algorithm>
 #include <array>
 #include <atomic>
@@ -2020,7 +2021,8 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                     // Fill the real heaps before taking a snapshot. Keep both
                     // the original recheck band and a refitted incumbent safe.
                     const bool seed=compact_ranked && !ready;
-                    const auto limit=std::min<std::size_t>(remaining,seed?1024:320'000);
+                    constexpr std::size_t panel_size=320'000;
+                    const auto limit=std::min<std::size_t>(remaining,seed?1024:panel_size);
                     detail::SprClade screen{std::min(original_score,best.score.objective),prior};
                     if(!detail::SprClade::append(*ahead,panel,limit)) {stop_cpu();return false;}
                     if(seed) floors.assign(limit,-INFINITY);
@@ -2030,7 +2032,14 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                             for(unsigned k=0;k<3;++k)
                                 ranks[k]=detail::candidate_component(spr_prefixes[k].front().score,k);
                         }
-                        if(!screen.floors(*clade,panel,floors,clade_protected)) {stop_cpu();return false;}
+                        // Limit extra queries to full ranked DNA panels.
+                        // Masked trees require the fixed walk's endpoint checks.
+                        const bool hierarchical=compact_ranked && limit==panel_size &&
+                            seq.current_substitution().states==4 && clade_protected.empty();
+                        const bool complete=hierarchical
+                            ? detail::CladeHierarchy{}.floors(screen,*clade,panel,floors)
+                            : screen.floors(*clade,panel,floors,clade_protected);
+                        if(!complete) {stop_cpu();return false;}
                         if(compact_ranked)
                             detail::SprClade::protect(floors,ordinal,streamed_spr_prefix,
                                                       exploratory_ordinals,fitted,fitted_spr.end());
