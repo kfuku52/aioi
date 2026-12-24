@@ -1,0 +1,310 @@
+--- a/include/aioi/detail/spr_likelihood.hpp
++++ b/include/aioi/detail/spr_likelihood.hpp
+@@ -37,6 +37,15 @@
+     unsigned peak() const noexcept {return peak_.load(std::memory_order_relaxed);}
+ private:
+     std::atomic_uint active_{0},peak_{0};
++};
++
++// Round-local only. Keep the immutable source and pattern owners alive
++// through both passes. Only certified group reductions cross the refit.
++struct SprIntervalDelta {
++    struct Data;
++    std::shared_ptr<Data> data{};
++    std::size_t records=0,covered=0,hits=0;
++    std::vector<double> audit_upper{}; // optional panel-sized check
+ };
+
+ struct SprIntervals {
+@@ -79,6 +88,7 @@
+     std::optional<Filtered> filter(std::span<const SprMove>,std::span<const double>);
+     // Positive DNA, after enable_high_rate_guard. False discards the panel.
+     bool filter_intervals(SprIntervals&);
++    bool attach_delta(SprIntervalDelta&,bool replay,std::size_t prefix,std::size_t legal);
+     // Keep original panel indices for ranking. Both the zero-edge screen
+     // and the inherited score must describe this workspace's source tree.
+     std::optional<Filtered> filter_zero_edges(std::span<const SprMove>,std::vector<double> floors,
+--- a/src/search/nni.cpp
++++ b/src/search/nni.cpp
+@@ -1722,6 +1722,7 @@
+                 has_placements(small_spr_minimum);
+         };
+         std::map<std::size_t,Candidate> fitted_spr;
++        detail::SprIntervalDelta interval_delta;
+         auto scan_spr=[&](std::size_t radius, bool learn, bool filter, ProgressWork* rescore=nullptr) {
+             std::optional<ProgressPhase> progress_phase;
+             if(!rescore) progress_phase.emplace(learn?"spr_radius2":filter?"spr_radius4_screened":"spr_scan");
+@@ -1974,6 +1975,8 @@
+                         clade=detail::CladeRecBound::make(current,*large_dtl);
+                     if(clade) {
+                         clade_protected=detail::SprClade::protected_edges(current);
++                        if(compact_ranked && clade_protected.empty() && model.eta==0.)
++                            batch->attach_delta(interval_delta,rescore!=nullptr,streamed_spr_prefix,*size);
+                         ahead.emplace(candidates);
+                         if(rescore && options.candidate_refinements)
+                             for(std::size_t i=0;i<4;++i)
+@@ -2180,6 +2183,7 @@
+                     // Only lookahead has advanced. Rebuild any partially filled
+                     // sequence workspace before resuming at this same move.
+                     const auto fallback=[&] {
++                        interval_delta={};
+                         clade.reset();
+                         intervals={};
+                         ahead.reset();
+--- a/src/sequence/spr_likelihood.cpp
++++ b/src/sequence/spr_likelihood.cpp
+@@ -640,6 +640,19 @@
+     invalid("NNI scoring requires DNA or protein states");
+ }
+
++struct SprIntervalDelta::Data {
++    struct Row {
++        std::vector<std::uint32_t> loss; // indexed by group root, zero means absent
++        std::vector<std::array<std::uint16_t,33>> penalty;
++    };
++    const Tree* source{};
++    const Patterns* patterns{};
++    // At 19,999 nodes and 1,536 patterns, tables and rows stay below 64 MiB.
++    std::size_t prefix{},legal{},remaining=160;
++    std::vector<unsigned char> codes;
++    std::vector<Row> rows;
++};
++
+ struct SprSequenceLikelihood::Impl {
+     unsigned workers_used=1;
+     bool cache_sparse_outside=false;
+@@ -704,6 +717,8 @@
+         std::vector<std::uint32_t> remaining_penalty{};
+         std::span<const SprIntervals::Range> runs{};
+         std::size_t early=0,grouped=0,largest=0;
++        std::vector<std::uint32_t> saved{};
++        std::size_t records=0,covered=0,reused=0;
+     };
+     const std::size_t radius;
+     std::size_t cuts_per_batch;
+@@ -1273,6 +1288,47 @@
+     std::vector<unsigned char> single_hint,group_hint;
+     double interval_slack=0.;
+     bool intervals_ready=false;
++    SprIntervalDelta* delta=nullptr;
++    bool replay=false;
++    std::vector<std::uint32_t> changed;
++
++    bool attach(SprIntervalDelta& owner,bool second,std::size_t prefix,std::size_t legal) {
++        if(scales.empty() || intervals_ready || delta || requested_workers!=8 || !parallel_broad ||
++           legal<150000 || order.size()<16383 ||
++           CpuBudget::cpu_limited() || MemoryBudget::current() || order.size()>19999 ||
++           patterns.masks.size()>1536 || std::ranges::max(model.rates)<=100.) return false;
++        if(!second) {
++            owner={};
++            owner.data=std::make_shared<SprIntervalDelta::Data>();
++            auto& d=*owner.data;
++            d.source=&tree;
++            d.patterns=&patterns;
++            d.prefix=prefix;
++            d.legal=legal;
++            d.rows.resize(order.size());
++        } else {
++            if(!owner.data || !owner.records) return false;
++            const auto& d=*owner.data;
++            if(d.source!=&tree || d.patterns!=&patterns || d.prefix!=prefix || d.legal!=legal ||
++               d.rows.size()!=order.size() || d.codes.size()!=order.size()*patterns.masks.size()) return false;
++        }
++        delta=&owner;
++        replay=second;
++        return true;
++    }
++
++    // One debit per cut for all sites with unchanged group code. Charge
++    // the worst possible old reduction separately for every changed code.
++    static std::uint32_t penalty_debit(const Cut& cut,const SprIntervalDelta::Data::Row& row) {
++        std::uint32_t sum=0;
++        for(std::size_t i=0;i<row.penalty.size();++i) {
++            int worst=0;
++            for(std::size_t j=1;j<row.penalty[i].size();++j)
++                worst=std::max(worst,int(row.penalty[i][j])-int(cut.penalties[i][j]));
++            sum+=static_cast<std::uint32_t>(worst);
++        }
++        return sum;
++    }
+
+     void prepare_intervals() {
+         if(intervals_ready) return;
+@@ -1346,6 +1402,11 @@
+         // An uncertain scale at any site makes the ceiling nonfinite.
+         // Test this before removing even the first interval of this cut.
+         const bool safe=error<.5 && safe_projection(cut.sibling_edge) && std::isfinite(ceiling);
++        const auto* row=safe && delta ? &delta->data->rows[cut.node] : nullptr;
++        // Reserve room for the entire panel before workers produce audit rows.
++        const bool record=row && !replay && row->loss.empty() && cuts.size()<=delta->data->remaining;
++        const bool reuse=row && replay && !row->loss.empty();
++        const auto debit=reuse?penalty_debit(cut,*row):0;
+         cut.minimum.assign(order.size(),INFINITY);
+         std::vector<SprMove> live;
+         for(const auto& run:cut.runs) {
+@@ -1354,7 +1415,7 @@
+             for(auto end=run.last;end>run.first;) {
+                 const auto v=order[end-1];
+                 const auto first=subtree_begin[v];
+-                const auto loses=[&](const auto& hints) {
++                const auto loses=[&](const auto& hints,bool group) {
+                     // The two sisters and the path through the grandparent
+                     // must be unchanged for every target, including the stem.
+                     auto top=v;
+@@ -1364,25 +1425,58 @@
+                             return false;
+                     }
+                     const auto* codes_at=hints.data()+v*n;
++                    const auto upper=[&](std::uint32_t reduction) {
++                        return ceiling-static_cast<double>(reduction)/penalty_scale+margin;
++                    };
++                    const auto audit=[&](double bound) {
++                        if(delta->audit_upper.empty()) return;
++                        const auto start=run.offset+first-run.first;
++                        std::fill_n(delta->audit_upper.data()+start,end-first,bound+site_mass*(error+pad));
++                    };
++                    // Match this exact cut and complete subtree. Its old partial
++                    // sum less both debits bounds the current full sum from below.
++                    if(group && reuse && row->loss[v]) {
++                        const auto cost=debit+changed[v]*std::numeric_limits<PenaltyValue>::max();
++                        if(row->loss[v]>cost && upper(row->loss[v]-cost)<floor) {
++                            if(!delta->audit_upper.empty()) {
++                                std::uint32_t full_loss=0;
++                                for(std::size_t j=0;j<n;++j) full_loss+=cut.penalties[j][codes_at[j]];
++                                if(full_loss<row->loss[v]-cost)
++                                    throw Error(ExitCode::numerical,"Invalid differential SPR reduction");
++                            }
++                            cut.reused+=end-first;
++                            audit(upper(row->loss[v]-cost));
++                            return true;
++                        }
++                    }
+                     std::uint32_t loss=0;
+                     // All reductions are nonnegative and rounded down.
+                     // Even 8192 saturated 16-bit entries fit the accumulator.
+                     for(std::size_t j=0;j<n;) {
+                         const auto stop=std::min(j+128,n);
+                         for(;j<stop;++j) loss+=cut.penalties[j][codes_at[j]];
+-                        if(ceiling-static_cast<double>(loss)/penalty_scale+margin<floor) return true;
++                        if(upper(loss)<floor) {
++                            if(group && record && loss) {
++                                if(cut.saved.empty()) cut.saved.resize(order.size());
++                                cut.saved[v]=loss;
++                                ++cut.records;
++                                cut.covered+=end-first;
++                                audit(upper(loss));
++                            }
++                            return true;
++                        }
+                     }
+                     return false;
+                 };
+                 if(std::isfinite(floor)) {
+-                    if(first>=run.first && end-first>=3 && loses(group_hint)) {
++                    if(first>=run.first && end-first>=3 && loses(group_hint,true)) {
+                         cut.early+=end-first;
+                         cut.grouped+=end-first;
+                         cut.largest=std::max(cut.largest,end-first);
+                         end=first;
+                         continue;
+                     }
+-                    if(loses(single_hint)) {++cut.early;--end;continue;}
++                    if(loses(single_hint,false)) {++cut.early;--end;continue;}
+                 }
+                 cut.minimum[v]=floor;
+                 live.push_back({cut.node,v});
+@@ -2006,6 +2100,17 @@
+                     if(wide_team) wide_team->dispatch(prep_workers,prepare);
+                     else prepare(0);
+                 }
++                if(panel && replay && !intervals_ready && begin+width==patterns.masks.size()) {
++                    // The last preparation barrier completed the new table.
++                    const auto n=patterns.masks.size();
++                    const auto& old=delta->data->codes;
++                    changed.assign(order.size(),0);
++                    for(auto v:order) {
++                        std::uint32_t count_changed=0;
++                        for(std::size_t j=v*n;j<(v+1)*n;++j) count_changed+=old[j]!=group_hint[j];
++                        changed[v]=count_changed;
++                    }
++                }
+                 if(hints && !target_ready && cuts.front().measuring) {
+                     auto prepare_target=[&](std::size_t worker) {
+                         for(auto j=order.size()*worker/count;j<order.size()*(worker+1)/count;++j) {
+@@ -2186,6 +2291,7 @@
+            cache_full_only || std::fegetround()!=FE_TONEAREST || MemoryBudget::current() ||
+            CpuBudget::cpu_limited() || patterns.masks.size()>8192 ||
+            patterns.masks.size()>(64ull<<20)/order.size()) return false;
++        if(delta && !delta->audit_upper.empty() && delta->audit_upper.size()!=panel.size) return false;
+         panel.hits.clear();
+         panel.early=panel.grouped=panel.largest=0;
+         if(!fill(panel.runs.front().cut,0,{},{},&panel)) return false;
+@@ -2202,6 +2308,22 @@
+                 if(it==cut.runs.end() || i<it->first || !std::isfinite(cut.scores[v])) return false;
+                 panel.hits.push_back({it->offset+i-it->first,cut.node,v,cut.scores[v]});
+             }
++        }
++        // Publish only after successful, finite panel readout. A cut split
++        // across panels keeps its first certified fragment. Misses fall through.
++        if(delta) for(auto& cut:cuts) {
++            delta->hits+=cut.reused;
++            auto& d=*delta->data;
++            if(!cut.records) continue;
++            if(d.codes.empty()) d.codes=group_hint;
++            auto& row=d.rows[cut.node];
++            row.penalty.resize(cut.penalties.size());
++            for(std::size_t i=0;i<row.penalty.size();++i)
++                std::copy_n(cut.penalties[i].begin(),row.penalty[i].size(),row.penalty[i].begin());
++            row.loss=std::move(cut.saved);
++            --d.remaining;
++            delta->records+=cut.records;
++            delta->covered+=cut.covered;
+         }
+         cuts.clear();
+         std::ranges::sort(panel.hits,{},&SprIntervals::Hit::offset);
+@@ -2251,6 +2373,10 @@
+ bool SprSequenceLikelihood::enable_high_rate_guard(const Tree& tree,const Substitution& model) {
+     return impl_->enable_high_rate_guard(tree,model);
+ }
++bool SprSequenceLikelihood::attach_delta(SprIntervalDelta& owner,bool replay,std::size_t prefix,std::size_t legal) {
++    auto* dna=dynamic_cast<Workspace<4>*>(impl_.get());
++    return dna && dna->attach(owner,replay,prefix,legal);
++}
+ bool SprSequenceLikelihood::filter_intervals(SprIntervals& panel) {
+     return impl_->filter_intervals(panel);
+ }
+--- a/tests/unit/spr_boundary_tests.cpp
++++ b/tests/unit/spr_boundary_tests.cpp
+@@ -366,6 +366,8 @@
+     const std::map<std::size_t,double> fitted{{seed+1,.23},{9001,.33},{prefix-2,.24}};
+     constexpr double prior=-.125;
+     double previous=0.;
++    SprIntervalDelta delta;
++    bool replay=false;
+     for(auto rates:{x.rates,DtlParameters{.37,0.,.53},x.rates}) {
+         auto dtl=initial.with_parameters(rates);
+         auto bound=CladeRecBound::make(x.tree,*dtl);
+@@ -405,8 +407,13 @@
+                 std::vector<std::size_t> required;
+                 for(auto i:explore) if(i>=nni+begin) required.push_back(i-nni-begin);
+                 for(auto [i,length]:fitted) required.push_back(i-begin);
++                require(batch.attach_delta(delta,replay,nni,cursor.unrestricted_size().value()),"Delta admission");
++                const auto hits=delta.hits;
++                delta.audit_upper.assign(count,INFINITY);
+                 require(screen.intervals(look,*bound,x.tree.root,count,compact,required) &&
+                         batch.filter_intervals(compact),"Missing interval readout");
++                require(replay?delta.hits>hits:delta.records>0,"Missing group reuse");
++                replay=true;
+                 const auto order=postorder(x.tree);
+                 std::size_t pos=0;
+                 for(auto run:compact.runs) {
+@@ -446,6 +453,9 @@
+                 score.update_objective();
+                 require(std::isfinite(score.sequence) && std::isfinite(score.reconciliation) &&
+                         std::isfinite(score.objective),"Infeasible reference placement");
++                if(begin && ranges && std::isfinite(delta.audit_upper[j]))
++                    require(!value && score.sequence<=delta.audit_upper[j] && delta.audit_upper[j]<floors[j],
++                            "Invalid interval certificate");
+                 if(value) require(same(*value,score.sequence),"Midpoint changed");
+                 else {
+                     require(screen.ranks && std::isfinite(floors[j]) && score.sequence<floors[j] &&
