@@ -1982,6 +1982,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 } catch(const std::bad_alloc&) {clade.reset();}
                 if(stop_cpu()) return false;
             }
+            detail::SprIntervals intervals;
             std::vector<SprMove> panel;
             std::vector<std::optional<ReconciliationScore>> fixed_scores;
             std::vector<std::optional<double>> screened;
@@ -2010,6 +2011,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 return true;
             };
             const auto fetch=[&]() {
+                intervals={};
                 panel.clear();fixed_scores.clear();finite_scores.clear();readout=next_score=0;
                 std::vector<double> floors;
                 bool ready=true;
@@ -2024,14 +2026,29 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                     constexpr std::size_t panel_size=320'000;
                     const auto limit=std::min<std::size_t>(remaining,seed?1024:panel_size);
                     detail::SprClade screen{std::min(original_score,best.score.objective),prior};
+                    if(compact_ranked && !seed) {
+                        auto& ranks=screen.ranks.emplace();
+                        for(unsigned k=0;k<3;++k)
+                            ranks[k]=detail::candidate_component(spr_prefixes[k].front().score,k);
+                    }
+                    // Only guarded positive DNA needs the interval path.
+                    // Zero edges and ordinary rate panels keep their filters.
+                    if(!seed && limit>=150'000 && std::ranges::max(seq.current_substitution().rates)>100. &&
+                       seq.pattern_count()<=8192 && seq.pattern_count()<=(64ull<<20)/current.nodes.size()) {
+                        std::vector<std::size_t> required;
+                        const auto start=streamed_spr_prefix+ordinal;
+                        if(compact_ranked) for(auto id:exploratory_ordinals)
+                            if(id>=start && id-start<limit) required.push_back(id-start);
+                        for(auto it=fitted;it!=fitted_spr.end() && it->first-ordinal<limit;++it)
+                            required.push_back(it->first-ordinal);
+                        if(!screen.intervals(*ahead,*clade,current.root,limit,intervals,std::move(required)) ||
+                           !batch->filter_intervals(intervals)) return false;
+                        result.spr_scoring_workers_used=std::max(result.spr_scoring_workers_used,batch->workers_used());
+                        return true;
+                    }
                     if(!detail::SprClade::append(*ahead,panel,limit)) {stop_cpu();return false;}
                     if(seed) floors.assign(limit,-INFINITY);
                     else {
-                        if(compact_ranked) {
-                            auto& ranks=screen.ranks.emplace();
-                            for(unsigned k=0;k<3;++k)
-                                ranks[k]=detail::candidate_component(spr_prefixes[k].front().score,k);
-                        }
                         // Limit extra queries to full ranked DNA panels.
                         // Masked trees require the fixed walk's endpoint checks.
                         const bool hierarchical=compact_ranked && limit==panel_size &&
@@ -2159,11 +2176,12 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                         throw Error(ExitCode::numerical,"Unrestricted SPR feasibility cursor ended early");
                 }
                 bool from_panel=ahead && result.evaluations<options.max_evaluations;
-                if(from_panel && readout==panel.size()) {
+                if(from_panel && readout==(intervals.size?intervals.size:panel.size())) {
                     // Only lookahead has advanced. Rebuild any partially filled
                     // sequence workspace before resuming at this same move.
                     const auto fallback=[&] {
                         clade.reset();
+                        intervals={};
                         ahead.reset();
                         batch.reset();
                         std::vector<SprMove>().swap(panel);
@@ -2184,7 +2202,15 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                         fallback();
                     }
                 }
-                if(from_panel) {
+                const detail::SprIntervals::Hit* hit=nullptr;
+                if(from_panel && intervals.size) {
+                    if(next_score<intervals.hits.size() && intervals.hits[next_score].offset==readout) {
+                        hit=&intervals.hits[next_score++];
+                        if(hit->cut!=move.pruned || hit->target!=move.target)
+                            throw Error(ExitCode::numerical,"SPR interval cursor mismatch");
+                    } else if(fitted!=fitted_spr.end() && fitted->first==ordinal)
+                        throw Error(ExitCode::numerical,"Lost fitted SPR placement");
+                } else if(from_panel) {
                     if(readout>=panel.size() || panel[readout].pruned!=move.pruned || panel[readout].target!=move.target)
                         throw Error(ExitCode::numerical,"SPR block cursor mismatch");
                 }
@@ -2206,16 +2232,20 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 }
                 if(from_panel) {
                     const auto i=readout++;
-                    if(!screened[i]) {
+                    if(intervals.size?!hit:!screened[i]) {
                         if(stop_cpu()) return false;
                         // Positions rejected by the sequence ceiling
                         // have no tree view. Advance the replay cursor
                         // over their run, retaining frequent budget polls.
-                        auto limit=std::min<std::size_t>(1024,screened.size()-i);
+                        const auto end=intervals.size ?
+                            (next_score<intervals.hits.size()?intervals.hits[next_score].offset:intervals.size) :
+                            screened.size();
+                        auto limit=std::min<std::size_t>(1024,end-i);
                         if(fitted!=fitted_spr.end()) limit=std::min(limit,fitted->first-ordinal);
-                        std::size_t count=1;
+                        std::size_t count=intervals.size?limit:1;
                         while(count<limit && !screened[i+count]) ++count;
-                        if(count>1 && candidates.skip_deferred(count-1)!=count-1)
+                        if(count>1 && (intervals.size?detail::SprClade::advance(candidates,*clade,count-1):
+                                      candidates.skip_deferred(count-1))!=count-1)
                             throw Error(ExitCode::numerical,"Unrestricted SPR screening run ended early");
                         result.evaluations+=count;
                         if(!rescore) result.topology_candidates+=count-1;
@@ -2235,7 +2265,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                     } else if(!clade && fixed_scores[i] && std::isfinite(fixed_scores[i]->log_likelihood)) {
                         recon=&*fixed_scores[i];
                     }
-                    if(!evaluate_placement(view,score,&*screened[i],recon,&move)) return false;
+                    if(!evaluate_placement(view,score,hit?&hit->score:&*screened[i],recon,&move)) return false;
                     if(!compact_ranked) ++ordinal;
                 } else if(lossless && sparse_left) {
                     --sparse_left;

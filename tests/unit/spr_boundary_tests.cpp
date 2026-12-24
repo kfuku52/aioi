@@ -356,7 +356,7 @@ void clade_hierarchy(const Fixture& x) {
 // Replay real ranked panels with a new rate generation and branch-fitted
 // trees. Compare *every* rejection with a separate unfiltered cursor and
 // *every* retained midpoint with its ordinary score.
-void clade_replay(const Fixture& x) {
+void clade_replay(const Fixture& x,bool ranges=false) {
     const UndatedDtl initial(x.species,x.quality,x.mapping,x.rates);
     const auto patterns=compress_patterns(x.data);
     constexpr std::size_t seed=1024;
@@ -398,7 +398,32 @@ void clade_replay(const Fixture& x) {
                              : screen.floors(*bound,panel,floors,mask),"Missing clade floors");
                 SprClade::protect(floors,begin,nni,explore,fitted.begin(),fitted.end());
             }
-            auto filtered=batch.filter(panel,floors);
+            std::optional<SprSequenceLikelihood::Filtered> filtered;
+            if(begin && ranges) {
+                auto look=cursor;
+                SprIntervals compact;
+                std::vector<std::size_t> required;
+                for(auto i:explore) if(i>=nni+begin) required.push_back(i-nni-begin);
+                for(auto [i,length]:fitted) required.push_back(i-begin);
+                require(screen.intervals(look,*bound,x.tree.root,count,compact,required) &&
+                        batch.filter_intervals(compact),"Missing interval readout");
+                const auto order=postorder(x.tree);
+                std::size_t pos=0;
+                for(auto run:compact.runs) {
+                    require(run.offset==pos,"Wrong interval offset");
+                    for(auto j=run.first;j<run.last;++j,++pos) {
+                        require(panel.at(pos).pruned==run.cut && panel[pos].target==order[j],"Interval drift");
+                        floors[pos]=run.floor;
+                    }
+                }
+                require(pos==count,"Incomplete interval coverage");
+                filtered.emplace(count);
+                for(auto hit:compact.hits) {
+                    require(panel.at(hit.offset).target==hit.target && panel[hit.offset].pruned==hit.cut &&
+                            !filtered->at(hit.offset),"Interval survivor drift");
+                    (*filtered)[hit.offset]=hit.score;
+                }
+            } else filtered=batch.filter(panel,floors);
             require(filtered && filtered->size()==count,"Short filtered panel");
             for(std::size_t j=0;j<count;++j) {
                 const auto i=begin+j;
@@ -547,6 +572,9 @@ void high_rate_guards(Fixture& x) {
     const auto order=postorder(tree);
     const std::array<SprMove,1> move{{{order[0],order[31]}}};
     const std::array<double,1> high{0.};
+    SprIntervals single;
+    single.runs.push_back({order[0],31,32,0,0.});
+    single.size=1;
     const auto admitted=[&](const Substitution& s) {
         SprSequenceLikelihood batch(tree,patterns,s,0,8);
         return SprClade::supported(tree,s,width,&batch);
@@ -589,6 +617,8 @@ void high_rate_guards(Fixture& x) {
         const auto exact=batch.score_selected(move).value();
         require(SprClade::supported(tree,broken,width,&batch) && std::isfinite(exact[0]) &&
                 batch.filter(move,high).value()[0]==exact[0],"Unsafe fused edge screened");
+        require(batch.filter_intervals(single) && single.hits.size()==1 && same(single.hits[0].score,exact[0]),
+                "Interval screened unsafe fusion");
     }
     stationary=4.e-9;
     require(!admitted(broken),"Unsafe full matrix admitted");
@@ -602,6 +632,7 @@ void high_rate_guards(Fixture& x) {
     const auto exact=mixed.score_selected(move).value();
     require(exact[0]==-INFINITY && SprClade::supported(tree,x.model,width,&mixed) &&
             mixed.filter(move,high).value()[0]==exact[0],"Uncertain final site screened");
+    require(!mixed.filter_intervals(single) && !single.early,"Uncertain interval escaped full recheck");
 }
 
 void activated_screen() {
@@ -667,6 +698,7 @@ void activated_screen() {
         for(unsigned i=1;i<8192;++i) if(i%4)
             x.data.masks.at("g"+std::to_string(i))=x.data.masks.at("g"+std::to_string(i-i%4));
         clade_replay(x);
+        clade_replay(x,true);
         compare(run(7,width,false),run(8,width,true));
         compare(run(7,0,false),run(8,width,true,during_fill));
         // The full edge is safe, but its slowest half projection is too small.

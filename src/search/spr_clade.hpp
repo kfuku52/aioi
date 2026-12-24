@@ -131,6 +131,84 @@ struct SprClade {
             out[fitted->first-ordinal]=-INFINITY;
     }
 
+    // With no destination this advances the canonical cursor and charges
+    // generation. Only the private lookahead collects source intervals.
+    static std::size_t advance(SprCandidates&,const CladeRecBound&,std::size_t,
+                               std::vector<SprIntervals::Range>* =nullptr);
+
+    bool intervals(SprCandidates& ahead,CladeRecBound& bound,NodeId root,std::size_t limit,
+                   SprIntervals& out,std::vector<std::size_t> required) const {
+        out={};
+        std::vector<SprIntervals::Range> runs;
+        if(advance(ahead,bound,limit,&runs)!=limit) return false;
+        std::ranges::sort(required);
+        const auto order=bound.subtree(root);
+        for(auto run:runs) {
+            auto end=run.last;
+            const auto start=out.runs.size();
+            auto emit=[&](std::size_t first,std::size_t last,double f) {
+                out.runs.push_back({run.cut,first,last,run.offset+first-run.first,f});
+            };
+            // A complete eligible subtree cannot contain a cut ancestor,
+            // its sibling or an adjacent NNI edge. No endpoint walk needed.
+            std::size_t queries=0,gained=0;
+            auto visit=[&](auto&& self,std::size_t last,unsigned depth)->void {
+                const auto v=order[last-1];
+                const auto n=bound.subtree(v).size(),first=last-n;
+                const auto upper=bound.upper(run.cut,v);
+                const auto f=floor(upper);
+                if(depth) {
+                    ++queries;
+                    if(std::isfinite(f)) gained+=n;
+                }
+                if(ranks && !std::isfinite(f) && std::isfinite(upper) && n>=7 &&
+                   depth<4 && (queries<16 || gained>=2*queries)) {
+                    const auto mid=last-1-bound.subtree(order[last-2]).size();
+                    emit(last-1,last,f);
+                    self(self,last-1,depth+1);
+                    self(self,mid,depth+1);
+                } else emit(first,last,f);
+            };
+            while(end>run.first) {
+                if(CpuBudget::expired()) return false;
+                const auto v=order[end-1];
+                const auto n=bound.subtree(v).size();
+                const auto offset=run.offset+end-run.first;
+                const auto it=std::lower_bound(required.begin(),required.end(),offset);
+                if(n>1023 || n>end-run.first || !bound.eligible(run.cut,v) ||
+                   (it!=required.begin() && it[-1]>=offset-n)) {
+                    emit(end-1,end,-INFINITY);
+                    --end;
+                } else if(n>64 && ranks) {
+                    // Try a broad ceiling once. When sequence is binding,
+                    // no tighter reconciliation bound can raise this floor.
+                    const auto u=bound.upper(run.cut,v);
+                    const auto f=floor(u);
+                    if(std::isfinite(f) && std::min(incumbent,(*ranks)[0])-prior-u>=(*ranks)[1]) {
+                        emit(end-n,end,f);
+                        end-=n;
+                    } else {
+                        const auto first=end-n;
+                        emit(end-1,end,f);
+                        --end;
+                        while(end>first) {
+                            if(CpuBudget::expired()) return false;
+                            const auto m=bound.subtree(order[end-1]).size();
+                            if(m>64) {emit(end-1,end,f);--end;}
+                            else {visit(visit,end,0);end-=m;}
+                        }
+                    }
+                } else {
+                    visit(visit,end,0);
+                    end-=n;
+                }
+            }
+            std::reverse(out.runs.begin()+static_cast<std::ptrdiff_t>(start),out.runs.end());
+        }
+        out.size=limit;
+        return true;
+    }
+
     // Speculation must not charge proposals. Only the canonical cursor counts.
     static bool append(SprCandidates& ahead,std::vector<SprMove>& panel,std::size_t limit) {
         panel.reserve(limit);

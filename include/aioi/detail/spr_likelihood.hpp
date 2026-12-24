@@ -39,6 +39,15 @@ private:
     std::atomic_uint active_{0},peak_{0};
 };
 
+struct SprIntervals {
+    // Half-open source postorder runs. Offset counts legal moves within this panel.
+    struct Range { NodeId cut; std::size_t first,last,offset; double floor; };
+    struct Hit { std::size_t offset; NodeId cut,target; double score; };
+    std::vector<Range> runs;
+    std::vector<Hit> hits;
+    std::size_t size=0,early=0,grouped=0,largest=0;
+};
+
 // Four-category reversible graft scores from a fixed binary source tree.
 // Moves keep the cut stem and bisect the target edge. All three constructor
 // arguments must outlive this workspace and retain their original values.
@@ -68,6 +77,8 @@ public:
     // Set a floor of -infinity for an obligatory or exploratory placement.
     using Filtered=std::vector<std::optional<double>>;
     std::optional<Filtered> filter(std::span<const SprMove>,std::span<const double>);
+    // Positive DNA, after enable_high_rate_guard. False discards the panel.
+    bool filter_intervals(SprIntervals&);
     // Keep original panel indices for ranking. Both the zero-edge screen
     // and the inherited score must describe this workspace's source tree.
     std::optional<Filtered> filter_zero_edges(std::span<const SprMove>,std::vector<double> floors,

@@ -1,4 +1,5 @@
 #include "aioi/search.hpp"
+#include "spr_clade.hpp"
 #include "aioi/detail/cpu_budget.hpp"
 #include "aioi/detail/tip_spr.hpp"
 #include "aioi/detail/zero_length_spr.hpp"
@@ -239,6 +240,7 @@ struct SprCandidates::Impl {
     bool deferred_=false;
     void apply(NodeId u,NodeId p,NodeId g,NodeId v,NodeId w);
     void ensure_tree();
+    void defer() {traversal_.invalidate();deferred_=true;}
     detail::CandidateTraversal traversal_;
     using ShapeKey=std::array<std::uint64_t,3>;
     struct ShapeHash {std::uint64_t mask=~std::uint64_t{0};std::size_t operator()(const ShapeKey&) const noexcept;};
@@ -488,12 +490,62 @@ std::size_t SprCandidates::take_deferred(std::size_t count,std::span<const std::
         c.ready_=false;
     }
     if(done) {
-        c.traversal_.invalidate();
-        c.deferred_=true;
+        c.defer();
         if(count_candidates) timing_count(TimingCounter::spr_candidates,done);
     }
     return done;
 }
+std::size_t detail::SprClade::advance(SprCandidates& cursor,const CladeRecBound& bound,
+                                      std::size_t count,std::vector<SprIntervals::Range>* runs) {
+    if(!count || !cursor.impl_ || cursor.impl_->radius_ || !cursor.impl_->unique_binary_) return 0;
+    TimingScope timing(TimingPhase::spr_generation);
+    auto& c=*cursor.impl_;
+    const auto& nodes=c.source_.nodes;
+    const auto order=bound.subtree(c.source_.root);
+    const auto index=[&](NodeId v){return static_cast<std::size_t>(&bound.subtree(v).back()-order.data());};
+    std::size_t done=0;
+    while(c.cut_<order.size() && done<count) {
+        if(runs && CpuBudget::expired()) break;
+        const auto u=order[c.cut_];
+        if(u==c.source_.root || nodes[u].parent==c.source_.root) {++c.cut_;c.ready_=false;continue;}
+        const auto p=*nodes[u].parent,g=*nodes[p].parent;
+        const auto& pair=nodes[p].children;
+        const auto v=pair[pair.front()==u];
+        if(!c.ready_) {c.target_=0;c.ready_=true;}
+        // Only the cut interval, suppressed edges and adjacent NNI cases
+        // can interrupt a run of unique endpoints. Visit exceptions in
+        // canonical order, including their exact clade interning.
+        while(c.target_<order.size() && done<count) {
+            const auto first=c.target_;
+            if(first>=c.subtree_begin_[u] && first<=c.cut_) {c.target_=c.cut_+1;continue;}
+            const auto w=order[first];
+            if(w==c.source_.root || w==p || w==v) {++c.target_;continue;}
+            if(w==g || nodes[w].parent==g || nodes[w].parent==v) {
+                ++c.target_;
+                if(!c.new_binary_neighbor(u,p,g,v,w)) continue;
+            } else {
+                auto last=std::min(order.size()-1,first+(count-done));
+                auto stop=[&](std::size_t i){if(i>first) last=std::min(last,i);};
+                stop(c.subtree_begin_[u]);
+                stop(index(v));
+                stop(index(g));
+                for(auto id:nodes[g].children) stop(index(id));
+                for(auto id:nodes[v].children) stop(index(id));
+                c.target_=last;
+            }
+            if(runs) runs->push_back({u,first,c.target_,done,-INFINITY});
+            done+=c.target_-first;
+            c.move_={u,order[c.target_-1]};
+        }
+        if(done<count) {++c.cut_;c.ready_=false;}
+    }
+    if(done) {
+        c.defer();
+        if(!runs) timing_count(TimingCounter::spr_candidates,done);
+    }
+    return done;
+}
+
 bool SprCandidates::has_remaining(std::size_t minimum) const {
     if(!minimum) return true;
     if(!impl_) return false;

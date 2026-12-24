@@ -644,6 +644,7 @@ struct SprSequenceLikelihood::Impl {
     unsigned workers_used=1;
     bool cache_sparse_outside=false;
     virtual ~Impl()=default;
+    virtual bool filter_intervals(SprIntervals&)=0;
     virtual bool enable_high_rate_guard(const Tree&,const Substitution&)=0;
     virtual std::optional<double> score(NodeId cut,NodeId target,std::size_t remaining)=0;
     virtual std::optional<std::vector<double>> score_selected(
@@ -701,6 +702,8 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         bool measuring=false;
         std::vector<Penalty> penalties{};
         std::vector<std::uint32_t> remaining_penalty{};
+        std::span<const SprIntervals::Range> runs{};
+        std::size_t early=0,grouped=0,largest=0;
     };
     const std::size_t radius;
     std::size_t cuts_per_batch;
@@ -1110,7 +1113,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
     void protect_floors(Cut& cut) {
         if(matrix_slack.empty()) {
             matrix_slack.resize(tree.nodes.size());
-            for(double w:patterns.weights) site_mass+=w;
+            site_mass=std::accumulate(patterns.weights.begin(),patterns.weights.end(),0.);
         }
         const auto p=*tree.nodes[cut.node].parent;
         const bool safe=scales.empty() || (tree.nodes[cut.node].length!=0. && safe_projection(cut.sibling_edge));
@@ -1138,8 +1141,6 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         auto cut=prepare_cut(moves.front().pruned);
         const auto parent=*tree.nodes[cut.node].parent;
         const auto grandparent=*tree.nodes[parent].parent;
-        const auto& children=tree.nodes[parent].children;
-        const auto sibling=children[children[0]==cut.node?1:0];
         // Anchor below the root only if the entire outside context
         // above it survives suppression of the cut's parent unchanged.
         if(localize) {
@@ -1153,6 +1154,14 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                   (subtree_begin[cut.anchor]>first || position[cut.anchor]<=last))
                 cut.anchor=*tree.nodes[cut.anchor].parent;
         }
+        select_edges(cut,moves);
+        return cut;
+    }
+    void select_edges(Cut& cut,std::span<const SprMove> moves) const {
+        const auto parent=*tree.nodes[cut.node].parent;
+        const auto grandparent=*tree.nodes[parent].parent;
+        const auto& pair=tree.nodes[parent].children;
+        const auto sibling=pair[pair.front()==cut.node];
         std::vector<bool> needed(tree.nodes.size());
         for(const auto move:moves) {
             auto node=move.target;
@@ -1174,7 +1183,6 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                 if(!tree.nodes[child].leaf()) pending.push_back(child);
             }
         }
-        return cut;
     }
 
     // Carry the conditional probability of a likely midpoint state
@@ -1184,11 +1192,12 @@ struct SprSequenceLikelihood::Workspace final:Impl {
     struct Link {NodeId parent,sister;};
     using Chain=std::array<Link,chain_depth>;
     unsigned char target_code(const Matrix<States>& edge_half,const Site<States>& midpoint,
-                              const Chain& chain,std::size_t site) const {
-        const auto* a=midpoint.values[0];
+                              const Chain& chain,std::size_t site,unsigned focus=4) const {
+        const auto* a=midpoint.values[focus%4];
         const auto state=static_cast<unsigned>(std::max_element(a,a+States)-a);
         double c=1.;
         for(unsigned k=0;k<4;++k) {
+            if(focus<4 && k!=focus) continue;
             const auto* v=midpoint.values[k];
             if(!(v[state]>1.e-240)) return 0;
             std::array<double,States> p{},nums{},dens{};
@@ -1231,7 +1240,8 @@ struct SprSequenceLikelihood::Workspace final:Impl {
     // A known minimum mass on a weaker state reduces that ceiling.
     // Round the reduction down, including the saturation at 65535.
     void make_penalty(Penalty& p,std::size_t index,const Site<States>& left,
-                      const Site<States>& right,const Site<States>& stem,const Site<States>& peak) const {
+                      const Site<States>& right,const Site<States>& stem,const Site<States>& peak,
+                      unsigned focus=4) const {
         std::array<double,4> weight{};
         double total=0.;
         for(unsigned k=0;k<4;++k) {
@@ -1243,7 +1253,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         if(!(total>1.e-250) || !std::isfinite(total)) return;
         for(unsigned j=0;j<States;++j) {
             double loss=0.;
-            for(unsigned k=0;k<4;++k)
+            for(unsigned k=0;k<4;++k) if(focus==4 || k==focus)
                 loss+=weight[k]*(peak.values[k][0]-stem.values[k][j]);
             const double fraction=loss/total;
             if(!(fraction>0. && fraction<=1.)) continue;
@@ -1257,6 +1267,131 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             }
         }
     }
+    // Within this guarded high-rate workspace only. One rate per pattern
+    // supplies a reduction. Every other rate retains its unrestricted peak.
+    std::vector<unsigned> focus_rate;
+    std::vector<unsigned char> single_hint,group_hint;
+    double interval_slack=0.;
+    bool intervals_ready=false;
+
+    void prepare_intervals() {
+        if(intervals_ready) return;
+        const auto n=patterns.masks.size();
+        focus_rate.resize(n);
+        single_hint.resize(order.size()*n);
+        group_hint.resize(order.size()*n);
+        subtree_begin=position;
+        double reversal=0.,split=0.;
+        for(auto v:order) {
+            const auto& c=tree.nodes[v].children;
+            if(!c.empty()) subtree_begin[v]=subtree_begin[c.front()];
+            if(v==tree.root) continue;
+            const auto slack=edge_slack(edge[v]);
+            reversal+=slack.reversal;
+            split=std::max(split,slack.split);
+        }
+        // A path uses a subset of these nonnegative reversal allowances.
+        // Add the changed edge separately and leave room for summation.
+        interval_slack=reversal+split+1.e-10;
+        site_mass=std::accumulate(patterns.weights.begin(),patterns.weights.end(),0.);
+    }
+
+    void interval_codes(std::size_t begin,std::size_t first,std::size_t last) {
+        const auto n=patterns.masks.size();
+        for(auto i=first;i<last;++i) {
+            const auto root=source_inside(tree.root,begin,i);
+            double best=0.;
+            for(unsigned k=0;k<4;++k) {
+                const double weight=model.weights[k]*std::inner_product(model.frequencies.begin(),
+                    model.frequencies.end(),root.values[k],0.);
+                if(weight>best) {best=weight;focus_rate[begin+i]=k;}
+            }
+        }
+        for(auto v:order) {
+            if(v==tree.root) continue;
+            Chain chain{};
+            auto top=v;
+            for(auto& link:chain) {
+                const auto parent=*tree.nodes[top].parent;
+                if(parent==tree.root) {top=parent;break;}
+                const auto& pair=tree.nodes[parent].children;
+                link={parent,pair[pair.front()==top]};
+                top=parent;
+            }
+            if(top==tree.root) continue;
+            const auto& kids=tree.nodes[v].children;
+            for(auto i=first;i<last;++i) {
+                const auto j=begin+i;
+                auto code=target_code(half_matrix(v),active_half[v*block+i],chain,i,focus_rate[j]);
+                single_hint[v*n+j]=code;
+                // The same state must be certified throughout the subtree.
+                // The minimum level then applies to every target in it.
+                for(auto kid:kids) {
+                    const auto child=group_hint[kid*n+j];
+                    code=(child%States==code%States)?std::min(code,child):0;
+                }
+                group_hint[v*n+j]=code;
+            }
+        }
+    }
+
+    void open_intervals(Cut& cut,const Scratch& scratch) const {
+        const auto n=patterns.masks.size();
+        const auto p=*tree.nodes[cut.node].parent;
+        const auto extra=edge_slack(cut.sibling_edge);
+        const double error=interval_slack+extra.reversal+extra.split;
+        const double pad=512.*std::numeric_limits<double>::epsilon()*
+            static_cast<double>(States*tree.nodes.size()+n);
+        const auto ceiling=std::accumulate(cut.upper.begin(),cut.upper.end(),0.);
+        // An uncertain scale at any site makes the ceiling nonfinite.
+        // Test this before removing even the first interval of this cut.
+        const bool safe=error<.5 && safe_projection(cut.sibling_edge) && std::isfinite(ceiling);
+        cut.minimum.assign(order.size(),INFINITY);
+        std::vector<SprMove> live;
+        for(const auto& run:cut.runs) {
+            const double floor=safe?run.floor-site_mass*(error+pad):-INFINITY;
+            const double margin=1.e-4+1.e-9*(std::abs(ceiling)+std::abs(floor));
+            for(auto end=run.last;end>run.first;) {
+                const auto v=order[end-1];
+                const auto first=subtree_begin[v];
+                const auto loses=[&](const auto& hints) {
+                    // The two sisters and the path through the grandparent
+                    // must be unchanged for every target, including the stem.
+                    auto top=v;
+                    for(unsigned i=0;i<chain_depth;++i) {
+                        top=*tree.nodes[top].parent;
+                        if(top==tree.root || top==p || scratch.changed_slot[top]!=Scratch::original_slot)
+                            return false;
+                    }
+                    const auto* codes_at=hints.data()+v*n;
+                    std::uint32_t loss=0;
+                    // All reductions are nonnegative and rounded down.
+                    // Even 8192 saturated 16-bit entries fit the accumulator.
+                    for(std::size_t j=0;j<n;) {
+                        const auto stop=std::min(j+128,n);
+                        for(;j<stop;++j) loss+=cut.penalties[j][codes_at[j]];
+                        if(ceiling-static_cast<double>(loss)/penalty_scale+margin<floor) return true;
+                    }
+                    return false;
+                };
+                if(std::isfinite(floor)) {
+                    if(first>=run.first && end-first>=3 && loses(group_hint)) {
+                        cut.early+=end-first;
+                        cut.grouped+=end-first;
+                        cut.largest=std::max(cut.largest,end-first);
+                        end=first;
+                        continue;
+                    }
+                    if(loses(single_hint)) {++cut.early;--end;continue;}
+                }
+                cut.minimum[v]=floor;
+                live.push_back({cut.node,v});
+                --end;
+            }
+        }
+        select_edges(cut,live);
+    }
+
     static std::size_t padded_nodes(std::size_t n) {
         return (n+target_width-1)/target_width*target_width;
     }
@@ -1429,7 +1564,8 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                     }
                 }
                 if(!cut.penalties.empty())
-                    make_penalty(cut.penalties[begin+i],begin+i,left[i],right[i],stem[i],peak);
+                    make_penalty(cut.penalties[begin+i],begin+i,left[i],right[i],stem[i],peak,
+                                 cut.runs.empty()?4:focus_rate[begin+i]);
                 const auto site=join_log_likelihood(model,left[i],right[i],peak);
                 if(!std::isfinite(site) || site < -1.e7 || (!scales.empty() && !safe_site(i,site))) bound=INFINITY;
                 else {
@@ -1441,7 +1577,10 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                 }
             }
             cut.upper.push_back(bound);
-            if(!cut.penalties.empty() && begin+width==patterns.masks.size()) prune_targets(cut,scratch);
+            if(!cut.penalties.empty() && begin+width==patterns.masks.size()) {
+                if(cut.runs.empty()) prune_targets(cut,scratch);
+                else open_intervals(cut,scratch);
+            }
             cut.discrimination.push_back(info);
             for(auto id=sibling;id!=cut.anchor;id=(id==sibling?g:*tree.nodes[id].parent))
                 changed_slot[id]=Scratch::original_slot;
@@ -1666,8 +1805,9 @@ struct SprSequenceLikelihood::Workspace final:Impl {
     }
 
     bool fill(NodeId first,std::size_t remaining,std::span<const SprMove> selected={},
-              std::span<const double> floors={}) {
+              std::span<const double> floors={},SprIntervals* panel=nullptr) {
         TimingScope timing(TimingPhase::spr_midpoint_scoring);
+        const bool filtering=panel || !floors.empty();
         // Short tails have little time to amortize filling the immutable
         // site rows. Keep the existing block workspace on those passes.
         // Sparse multi-cut panels revisit the same source rows on each
@@ -1687,9 +1827,9 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         // for later cuts on the same tree, but only for complete slabs.
         // Only repeated large filtered panels can amortize this larger
         // projection cache. One-panel probes retain the normal workspace.
-        if(!cached_sites && parallel_broad && !radius && selected.size()>=120000 &&
+        if(!cached_sites && parallel_broad && !radius && (panel?panel->size:selected.size())>=120000 &&
            patterns.taxa.size()>=8192 && !MemoryBudget::current()) {
-            if(seen_large_panel && !floors.empty()) {
+            if(seen_large_panel && filtering) {
                 try_cache_sites=false;
                 allocate_site_cache(8ull*1024*1024*1024);
             }
@@ -1732,7 +1872,18 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         const auto capacity=std::min(radius?local_capacity:cuts_per_batch,
             std::max<std::size_t>(1,remaining/targets_per_cut));
         const auto requested=selected;
-        if(selected.empty()) {
+        if(panel) {
+            prepare_intervals();
+            auto runs=std::span(panel->runs);
+            while(!runs.empty()) {
+                const auto cut=runs.front().cut;
+                std::size_t count=1;
+                while(count<runs.size() && runs[count].cut==cut) ++count;
+                cuts.push_back(prepare_cut(cut));
+                cuts.back().runs=runs.first(count);
+                runs=runs.subspan(count);
+            }
+        } else if(selected.empty()) {
             cuts.reserve(capacity);
             for(auto i=position[first];i<order.size()&&cuts.size()<capacity;++i) {
                 const auto id=order[i];
@@ -1783,7 +1934,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             patterns.taxa.size()<1000 && patterns.masks.size()>block &&
             !MemoryBudget::current() && !CpuBudget::cpu_limited();
         std::optional<SiteBlockWorkers> wide_team;
-        const bool sharing=parallel_broad && activity && activity->sequence_limit && requested.empty();
+        const bool sharing=parallel_broad && activity && activity->sequence_limit && !panel && requested.empty();
         const bool wide_local=large_local && team_size==8 && requested_workers==8;
         if(team_size>8 || wide_local || (parallel_broad && team_size>1) || medium_team) {
             wide_team.emplace();
@@ -1815,7 +1966,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                 // Filtered panels keep both projections. Sparse panels
                 // reconstruct a target midpoint from its children on demand.
                 const bool omit_half=cache_full_only ||
-                    (!cached && !floors.empty() && cuts.front().measuring && parallel_broad);
+                    (!cached && filtering && (!panel || intervals_ready) && cuts.front().measuring && parallel_broad);
                 if(cached_sites) {
                     active_full=cached?cached_sites.get()+(cache_full_only?1:2)*slab*full.size():full.data();
                     active_half=cached && !cache_full_only ? active_full+full.size():half.data();
@@ -1849,9 +2000,11 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                 if(!scales.empty() && cuts.front().measuring) {
                     const auto prepare=[&](std::size_t worker) {
                         prepare_scales(worker*width/prep_workers,(worker+1)*width/prep_workers);
+                        if(panel && !intervals_ready)
+                            interval_codes(begin,worker*width/prep_workers,(worker+1)*width/prep_workers);
                     };
                     if(wide_team) wide_team->dispatch(prep_workers,prepare);
-                    else prepare_scales(0,width);
+                    else prepare(0);
                 }
                 if(hints && !target_ready && cuts.front().measuring) {
                     auto prepare_target=[&](std::size_t worker) {
@@ -1917,12 +2070,12 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             }
             return true;
         };
-        if(!floors.empty()) {
+        if(filtering) {
             const bool reorder=!MemoryBudget::current() &&
                 ((parallel_broad && patterns.taxa.size()>=8192) || (medium_cuts && medium_team && !radius && team_size==8)) &&
                 order_blocks.size()>=4 &&
                 cuts.size()<=((384ull<<20)/sizeof(double))/tree.nodes.size()/order_blocks.size() &&
-                std::ranges::any_of(floors,[](double v){return std::isfinite(v);});
+                (panel || std::ranges::any_of(floors,[](double v){return std::isfinite(v);}));
             // Estimate which blocks separate a typical join from its
             // upper bound most quickly. Sample unambiguous tips only for
             // scheduling. Neither the scores nor the bound use this mean.
@@ -1947,8 +2100,8 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                     target_hint.resize(padded_nodes(order.size())*patterns.masks.size());
                     context_root.assign(order.size(),tree.root);
                 }
-                for(auto& cut:cuts) cut.penalties.resize(patterns.masks.size());
             }
+            if(hints || panel) for(auto& cut:cuts) cut.penalties.resize(patterns.masks.size());
             for(auto& cut:cuts) cut.measuring=true;
             if(!score_pass()) return false;
             // A single uncertain site protects the whole cut, including
@@ -1957,6 +2110,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                 if(std::ranges::any_of(cut.upper,[](double b){return !std::isfinite(b);}))
                     for(auto& floor:cut.minimum) if(std::isfinite(floor)) floor=-INFINITY;
             if(hints) target_ready=true;
+            if(panel) intervals_ready=true;
             if(reorder) {
                 for(auto& cut:cuts) {
                     // A rejected target cannot re-enter. Store block
@@ -2027,6 +2181,33 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         return scores;
     }
 
+    bool filter_intervals(SprIntervals& panel) override {
+        if(States!=4 || radius || scales.empty() || has_zero_edge || panel.runs.empty() ||
+           cache_full_only || std::fegetround()!=FE_TONEAREST || MemoryBudget::current() ||
+           CpuBudget::cpu_limited() || patterns.masks.size()>8192 ||
+           patterns.masks.size()>(64ull<<20)/order.size()) return false;
+        panel.hits.clear();
+        panel.early=panel.grouped=panel.largest=0;
+        if(!fill(panel.runs.front().cut,0,{},{},&panel)) return false;
+        for(const auto& cut:cuts) {
+            panel.early+=cut.early;
+            panel.grouped+=cut.grouped;
+            panel.largest=std::max(panel.largest,cut.largest);
+            for(const auto& step:cut.neighborhood) {
+                const auto v=step.node;
+                if(cut.minimum[v]==INFINITY) continue;
+                const auto i=position[v];
+                const auto it=std::lower_bound(cut.runs.begin(),cut.runs.end(),i,
+                    [](const auto& run,std::size_t index){return run.last<=index;});
+                if(it==cut.runs.end() || i<it->first || !std::isfinite(cut.scores[v])) return false;
+                panel.hits.push_back({it->offset+i-it->first,cut.node,v,cut.scores[v]});
+            }
+        }
+        cuts.clear();
+        std::ranges::sort(panel.hits,{},&SprIntervals::Hit::offset);
+        return true;
+    }
+
     double score_at(const Cut& cut,NodeId target) const {
         if(!radius) return cut.scores[target];
         const auto at=std::find_if(cut.neighborhood.begin(),cut.neighborhood.end(),
@@ -2069,6 +2250,9 @@ SprSequenceLikelihood::SprSequenceLikelihood(const Tree& t,const Patterns& p,con
 SprSequenceLikelihood::~SprSequenceLikelihood()=default;
 bool SprSequenceLikelihood::enable_high_rate_guard(const Tree& tree,const Substitution& model) {
     return impl_->enable_high_rate_guard(tree,model);
+}
+bool SprSequenceLikelihood::filter_intervals(SprIntervals& panel) {
+    return impl_->filter_intervals(panel);
 }
 void SprSequenceLikelihood::enable_sparse_outside() {impl_->cache_sparse_outside=true;}
 std::optional<SprSequenceLikelihood::Filtered> SprSequenceLikelihood::filter(
