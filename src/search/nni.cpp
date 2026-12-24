@@ -2055,7 +2055,8 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                             seq.current_substitution().states==4 && clade_protected.empty();
                         const bool complete=hierarchical
                             ? detail::CladeHierarchy{}.floors(screen,*clade,panel,floors)
-                            : screen.floors(*clade,panel,floors,clade_protected);
+                            : screen.floors(*clade,panel,floors,clade_protected,
+                                            seq.current_substitution().states==20);
                         if(!complete) {stop_cpu();return false;}
                         if(compact_ranked)
                             detail::SprClade::protect(floors,ordinal,streamed_spr_prefix,

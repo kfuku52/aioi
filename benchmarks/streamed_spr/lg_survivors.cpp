@@ -4,8 +4,8 @@
 #undef main
 
 namespace {
-void exercise(const Input& x,size_t n,bool audit,bool stems) {
-    Window w(x.gene,0,n);
+void exercise(const Input& x,size_t n,bool audit,bool stems,size_t offset=0) {
+    Window w(x.gene,offset,n);
     UndatedDtl dtl(x.species,x.quality,x.mapping,x.rates);
     SequenceLikelihood seq(x.data,x.model,true,true,0,nullptr,workers);
     const auto initial=score_tree(x.gene,seq,&dtl,0.);
@@ -28,7 +28,7 @@ void exercise(const Input& x,size_t n,bool audit,bool stems) {
         for(size_t i=0;i<n;++i) {
             check(cursor.next_deferred() && same(moves[i],cursor.move()),"Wrong ordinal");
             const auto rec=dtl.evaluate(cursor.view(),0.);
-            Entry e{i,moves[i],{}};
+            Entry e{offset+i,moves[i],{}};
             auto& s=e.score;
             s.sequence=scores.at(i);
             s.reconciliation=rec.log_likelihood;
@@ -60,10 +60,10 @@ void exercise(const Input& x,size_t n,bool audit,bool stems) {
         check(screen.floors(*bound,moves,fixed,mask),"Missing fixed groups");
         std::fill_n(floors.begin(),seed,-INFINITY);
         // Test protection on either side of a chunk boundary.
-        w.fitted={{2047,.02},{2050,.03}};
-        w.explore[1]=w.nni+2048;
-        SprClade::protect(floors,0,w.nni,w.explore,w.fitted.begin(),w.fitted.end());
+        w.fitted={{offset+2047,.02},{offset+2050,.03}};
+        w.explore[0]=w.nni+offset+2048;
     }
+    SprClade::protect(floors,offset,w.nni,w.explore,w.fitted.begin(),w.fitted.end());
     const auto grouped=monotonic_seconds();
     SprScoringActivity activity;
     SprSequenceLikelihood batch(x.gene,seq.compressed_patterns(),x.model,0,workers,&activity);
@@ -81,21 +81,22 @@ void exercise(const Input& x,size_t n,bool audit,bool stems) {
     Result check_result;
     for(size_t i=0;i<n;++i) {
         const auto m=moves[i];
+        const auto ordinal=offset+i;
         const bool marked=!mask.empty() && (mask[m.pruned] || mask[m.target]);
         covered+=marked;
-        if(marked || w.fitted.contains(i) || w.explores(i))
-            require_at(floors[i]==-INFINITY && values.at(i),i,"Lost protected move");
+        if(marked || w.fitted.contains(ordinal) || w.explores(ordinal))
+            require_at(floors[i]==-INFINITY && values.at(i),ordinal,"Lost protected move");
         if(values.at(i)) ++kept;
-        else require_at(std::isfinite(floors[i]),i,"Open floor dropped");
+        else require_at(std::isfinite(floors[i]),ordinal,"Open floor dropped");
         if(!audit) continue;
         if(std::isfinite(floors[i]) && !std::isfinite(fixed[i])) {
             const auto upper=bound->stem_upper(m.pruned,m.target);
-            require_at(all[i].rec<=upper && floors[i]==screen.floor(upper),i,"Unsafe stem");
+            require_at(all[i].rec<=upper && floors[i]==screen.floor(upper),ordinal,"Unsafe stem");
             ++extra;
         }
         if(!values[i]) check_drop(all[i],screen,floors[i],check_result);
         else {
-            require_at(same(*values[i],all[i].midpoint),i,"Midpoint drift");
+            require_at(same(*values[i],all[i].midpoint),ordinal,"Midpoint drift");
             auto e=all[i].entry;
             retained.add(e,*values[i],all[i].rec);
         }
@@ -109,10 +110,11 @@ void exercise(const Input& x,size_t n,bool audit,bool stems) {
         for(size_t i=0;i<n;i+=97) floors[i]=-INFINITY;
         const auto again=batch.filter(moves,floors).value();
         for(size_t i=0;i<n;++i) {
-            if(again.at(i)) require_at(same(*again[i],all[i].midpoint),i,"Stale row");
-            else require_at(std::isfinite(floors[i]) && !values[i],i,"Lost replay survivor");
+            if(again.at(i)) require_at(same(*again[i],all[i].midpoint),offset+i,"Stale row");
+            else require_at(std::isfinite(floors[i]) && !values[i],offset+i,"Lost replay survivor");
         }
     }
+    if(offset) std::cout<<"offset="<<offset<<" ";
     std::cout<<std::setprecision(12)<<"positions="<<n<<" patterns="<<seq.pattern_count()
              <<" mask="<<std::ranges::count(mask,1)<<" covered="<<covered<<" kept="<<kept
              <<" checked_stems="<<extra<<" audit="<<audit<<" grouping="<<grouped-before
@@ -163,10 +165,10 @@ void test_lg() {
 int main(int argc,char** argv) try {
     if(argc==2 && std::string_view(argv[1])=="--self-test") test_lg();
     else {
-        check(argc==4,"Usage lg_survivors DIR COUNT audit|fixed|stem");
+        check(argc==4 || argc==5,"Usage lg_survivors DIR COUNT audit|fixed|stem [OFFSET]");
         const std::string_view mode=argv[3];
         check(mode=="audit" || mode=="fixed" || mode=="stem","Unknown mode");
-        exercise(load(argv[1],"aa"),number(argv[2]),mode=="audit",mode!="fixed");
+        exercise(load(argv[1],"aa"),number(argv[2]),mode=="audit",mode!="fixed",argc==5?number(argv[4]):0);
     }
     return 0;
 } catch(const std::exception& e) {

@@ -94,14 +94,21 @@ struct SprClade {
     // Walk backwards over complete source postorder intervals. A missing
     // edge or changed cut can still leave smaller subclades (including tips).
     bool floors(CladeRecBound& bound,std::span<const SprMove> moves,std::vector<double>& out,
-                std::span<const unsigned char> mask={}) const {
+                std::span<const unsigned char> mask={},bool lg_stems=false) const {
         out.assign(moves.size(),-INFINITY);
         for(std::size_t end=moves.size();end;) {
             if(CpuBudget::expired()) return false;
             const auto [cut,v]=moves[end-1];
             const auto group=bound.subtree(v);
             const auto n=group.size();
-            if(!n || n>64 || n>end) {--end;continue;}
+            // A missing or oversized clade can still have a legal stem.
+            // Certify only that placement, never any of its descendants.
+            const auto stem=[&] {
+                if(lg_stems && (mask.empty() || (!mask[cut] && !mask[v])))
+                    out[end-1]=floor(bound.stem_upper(cut,v));
+                --end;
+            };
+            if(!n || n>64 || n>end) {stem();continue;}
             const auto begin=end-n;
             bool complete=true;
             for(std::size_t i=0;i<n;++i) {
@@ -112,7 +119,7 @@ struct SprClade {
                     break;
                 }
             }
-            if(!complete) {--end;continue;}
+            if(!complete) {stem();continue;}
             // Absolute conditioned R, already including the copy correction.
             std::fill_n(out.data()+begin,n,floor(bound.upper(cut,v)));
             end=begin;

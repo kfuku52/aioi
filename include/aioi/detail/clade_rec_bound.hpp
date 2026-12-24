@@ -402,11 +402,18 @@ public:
     std::size_t cache_hits() const { return hits_; }
     double rounding_pad() const { return max_pad_; }
 
-    double upper(NodeId cut, NodeId v) {
+    double upper(NodeId cut, NodeId v) { return evaluate_upper(cut, v, false); }
+    double stem_upper(NodeId cut, NodeId v) { return evaluate_upper(cut, v, true); }
+
+private:
+    double evaluate_upper(NodeId cut, NodeId v, bool stem_only) {
         if (!eligible(cut, v) || !arithmetic_ok()) return infinity;
         try {
             prepare_cut(cut);
-            envelope(cut, v);
+            // The stem alone is the first alternative in envelope(). It
+            // needs the same reduced outside path and numerical allowance.
+            if (stem_only) join(ascent_, inside_[cut], inside_[v]);
+            else envelope(cut, v);
             // Apply the outside functional by ascending in the reduced tree.
             for (auto i = v; i != gene_.root; i = parent(i)) {
                 if (parent(i) == parent(cut)) continue;

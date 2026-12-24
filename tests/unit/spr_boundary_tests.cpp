@@ -295,6 +295,45 @@ void clade_guards(const Fixture& x) {
     moves[0]={cut,order[4]};
     require(joint.floors(*bound,moves,floors) && floors[2]==-INFINITY,
             "Bound crossed a gap");
+    const auto fixed=floors;
+    const auto upper=bound->stem_upper(cut,stem);
+    require(joint.floors(*bound,moves,floors,{},true) && std::isfinite(upper) &&
+            floors[2]==joint.floor(upper) && floors[0]==fixed[0] && floors[1]==fixed[1],
+            "LG gap changed more than the stem");
+    for(auto endpoint:{cut,stem}) {
+        std::vector<unsigned char> protected_edges(order.size());
+        protected_edges[endpoint]=1;
+        require(joint.floors(*bound,moves,floors,protected_edges,true) && floors[2]==-INFINITY,
+                "LG stem ignored a protected endpoint");
+    }
+    moves[2]={cut,*x.tree.nodes[cut].parent};
+    require(joint.floors(*bound,moves,floors,{},true) && floors[2]==-INFINITY,
+            "LG stem admitted a cut ancestor");
+}
+
+void lg_stems(const Fixture& x,std::span<const SprMove> panel) {
+    // Map a distant target tip to the cut species so an interior placement
+    // beats the stem. The whole-clade envelope must then be strictly looser.
+    const auto [cut,stem]=panel.back();
+    auto mapping=x.mapping;
+    mapping.at(x.tree.nodes[panel.front().target].label)=mapping.at(x.tree.nodes[cut].label);
+    const UndatedDtl model(x.species,x.quality,mapping,x.rates);
+    auto bound=CladeRecBound::make(x.tree,model);
+    require(bool(bound),"Missing LG bound");
+    auto graft=x.tree;
+    apply_spr(graft,panel.back());
+    const double exact=model.evaluate(graft).log_likelihood;
+    const double upper=bound->stem_upper(cut,stem);
+    require(std::isfinite(exact) && exact<=upper && upper<bound->upper(cut,stem),
+            "Unsafe or nonspecific LG stem bound");
+    SprClade lg{exact-100.,-.125};
+    std::vector<double> fixed,floors;
+    require(lg.floors(*bound,panel,fixed) && fixed.back()==-INFINITY &&
+            lg.floors(*bound,panel,floors,{},true) && floors.back()==lg.floor(upper) &&
+            std::equal(fixed.begin(),fixed.end()-1,floors.begin()),"LG stem changed child floors");
+    lg.ranks=std::array{lg.incumbent,-110.,upper+5.e-7};
+    require(lg.floors(*bound,panel,floors,{},true) && floors.back()==-INFINITY,
+            "LG stem screened a near-tied reconciliation");
 }
 
 void clade_hierarchy(const Fixture& x) {
@@ -309,6 +348,7 @@ void clade_hierarchy(const Fixture& x) {
     require(stem!=order.end(),"Missing disjoint 64-tip clade");
     std::vector<SprMove> panel;
     for(auto v:bound->subtree(*stem)) panel.push_back({cut,v});
+    lg_stems(x,panel);
     const double upper=bound->upper(cut,*stem);
     SprClade screen{upper-100.,-.125};
     screen.ranks=std::array{upper-105.,-110.,upper+1.};
@@ -638,6 +678,12 @@ void high_rate_guards(Fixture& x) {
 void activated_screen() {
     Fixture x(8192);
     constexpr std::size_t width=150000;
+    auto lg=make_substitution(parse_model("LG+R4",Datatype::aa),Datatype::aa);
+    const auto wag=make_substitution(parse_model("WAG+R4",Datatype::aa),Datatype::aa);
+    require(SprClade::supported(x.tree,lg,width) && !SprClade::supported(x.tree,wag,width),
+            "Wrong LG exchangeability guard");
+    lg.rates.back()=101.;
+    require(!SprClade::supported(x.tree,lg,width),"High-rate LG admitted to DNA screening");
     require(!SprClade::supported(x.tree,x.model,width-1) && SprClade::supported(x.tree,x.model,width),
             "Wrong clade panel admission");
     auto extreme=x.model;
