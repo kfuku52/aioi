@@ -1,3 +1,48 @@
+## December 24, 2026 JST — Linux ML and SPR results · 0.1.61-dev
+
+M4/M6 · AIOI_SPEC v0.3.0 · RQ-04, RQ-05, RQ-08–12, RQ-16–18, RQ-20.
+Production `6d795836`, main through `cf85ef18`. All 130 production
+files match the verified Release digest.
+
+At 16:54:55 JST the [Linux report](validation/interval-linux-20261224.md)
+records **306/306** specialist processes passed and **15/19** ordinary
+ML jobs finished on Shirokane, GCC 13.2.0 C++20 CMake Release with
+pinned CPU BEAGLE and eight bound cores. The four remaining 10,000-tip
+LG jobs were running, none queued or timed out. Record their final
+times, peak RSS, scores, RF and stops separately.
+
+**X1 B DNA finished in 4995.45 s, down 46.08% from 9264.45 s** on
+different shared Xeon 6966P-C nodes, one run each. Peak RSS was
+11.547 versus 11.521 GiB. Both reached J −6647158.920293257, RF 4
+to truth and 2,415,356,086 evaluations with identical trees and traces.
+The eight additional same-node OG confirmations within the 306 reproduced
+both 502-tip endpoints. Paired wall changes were −0.28% DNA and −1.22% LG.
+
+* [Guarded DNA intervals](validation/interval-adoption-20261224.md)
+  (`feaf16bb`) saved 39.27% on the long fixed prefix and 10.24% in
+  ranked search. The LG control was 3.42% slower. Both refit deltas
+  remain experimental.
+* [LG survivor screening](validation/lg-survivors-adoption-20261224.md)
+  (`4d5dec01`) saved 47.44–47.65% on fixed LG prefixes and 8.50–12.00%
+  in ranked search. Fixed peak RSS fell from about 14.32 to 6.64 GiB.
+* [Root and η sharing](validation/root-eta-adoption-20261224.md)
+  (`6d795836`) saved 26.87% DNA and 25.90% LG on positive-transfer
+  root passes. Zero-transfer controls were mixed. Prefix and pass
+  savings do not establish full ML speedups.
+* Keep the [FreeRate scale trial](validation/freerate-scale-20261224.md)
+  experimental. X1 B gained 22,988.84 joint log units but truth RF
+  worsened to 6. The [unmodified R4 crosscheck](validation/freerate-scale-crosscheck-20261224.md)
+  left a 0.390-unit gap after matching scale and two branch sweeps under
+  the trial model. No new rate cap is justified.
+
+[Release verification](validation/interval-checks-20261224.md) passed
+116/116 reference-enabled and 91/91 native macOS CTests. One Linux-only
+collector subtest was skipped. Each adoption passed 3/3 selected
+ASan/UBSan tests. The [five-method comparison](five_method_comparison.md)
+completed 560/560 fresh fits, 112 each for GeneRax DL/DTL and aioi
+DL/DTL/DTLX. Zero missing, failed, partial, timed out or reused.
+The 60 s ceiling allowed unequal time and work.
+
 ## December 24, 2026 JST — High-rate DNA screening · 0.1.61-dev
 
 M4/M6 · AIOI_SPEC v0.3.0 · RQ-04, RQ-05, RQ-08–12, RQ-16–18, RQ-20.

@@ -1,0 +1,6152 @@
+{
+ "as_of_jst": "2026-12-24T16:54:55+09:00",
+ "complete": [
+  {
+   "accepted_moves": 13,
+   "archive_sha256": "921302255d15801ba69e53808bb39c3ea138c39a1153336f05b3d5cc52b78567",
+   "base": "fd56e5bf693132a2b52fa2bcb7ecbd964acf781c",
+   "baseline": "44146f9b30ce4b9cd0310c2373f8f3ce765ed20427054f6e5a3625e85253c24a",
+   "branch_updates": 160504,
+   "build": "137080596",
+   "cpu": 38576.55,
+   "cpu_model": "Intel(R) Xeon(R) 6966P-C",
+   "data": "65b2c307ce2066d2a66f802dc848599d2854910f2a3f2e841a6feaa90b3386f2",
+   "elapsed": 9264.45,
+   "evaluations": 2415356086,
+   "files": {
+    "large-x1-b-dna/alignment.fa": "9523d5e9c908f1cae03f1f2fcb011bd3d4760c3555edee9662c4c5428a8b23a2",
+    "large-x1-b-dna/mapping.tsv": "9131c8c4d71b2683be8ad2b806fcb489c6d5655687c1fcdf1644857b3c02a6aa",
+    "large-x1-b-dna/species.nwk": "493b1615d010c33db62c3cc21713ed7bf4eea57562b75ab15a2e1b89d00e7f53",
+    "large-x1-b-dna/start.nwk": "47562596fe1a3467d014d0b7bdbc09044f76be4f6a3e38349b5a69177270a670",
+    "large-x1-b-dna/truth.nwk": "4eff39c985e2a32ffe578080ff90cb3951a0c588bbb92b7327cb9e11eb59faaf"
+   },
+   "initial_RF": 132,
+   "job": "137080598.1",
+   "label": "matrix",
+   "log_reconciliation": -24065.002009252643,
+   "log_sequence": -6623093.918284004,
+   "name": "large-x1-b-dna",
+   "objective_value": -6647158.920293257,
+   "pair_RF": 0,
+   "patch": "f38fd27fa9f6763bfea6b3c01e144d39c14bdeb1a8639599adbdc64771a0bec5",
+   "peak_kib": 12080276.0,
+   "phases": {
+    "branch_optimization": 901.7236,
+    "native_prepare": 2004.2798,
+    "reconciliation_evaluate": 455.6235,
+    "root_eta_profile": 10.794,
+    "run": 9264.3737,
+    "search": 9260.13,
+    "sequence_parameter_fit": 296.9905,
+    "spr_midpoint_scoring": 7284.8144
+   },
+   "program": "744258438b935e3f64962b8d68a6299f13ba5929e0702fde422b48af3415d95c",
+   "ref_job": "137080598.1",
+   "rounds": 17,
+   "status": "finished",
+   "stop_reason": "free-rate-small-continuous-gain",
+   "trace_sha": "7713185213a1c59d6a39c279853737daf9bf22822649a4594ae714cf2ed5f9bc",
+   "tree_sha": "a0141451d9d9a2a47e3a9d43dcd04dd44094d36d60de04b22b3064a9cc989c06",
+   "true_RF": 4
+  },
+  {
+   "accepted_moves": 133,
+   "archive_sha256": "8eadaa26fa4d514c13722fcdd245f07c8329cac4363bda3bc7a8c2b118e47849",
+   "base": "12df4859c63d9d49128bebf218cc202e50fe91a8",
+   "baseline": "744258438b935e3f64962b8d68a6299f13ba5929e0702fde422b48af3415d95c",
+   "branch_updates": 153498,
+   "build": "137090043",
+   "cpu": 2960.72,
+   "cpu_model": "Intel(R) Xeon(R) 6966P-C",
+   "data": "dab243bd66dd59cb33cfe6aa0222b8e7ace5b3366e601c9ff0544c5f9f453a07",
+   "elapsed": 1043.7,
+   "evaluations": 31647264,
+   "files": {
+    "floored-OG0000042-dna/alignment.fa": "457e0c225ba41af359130a31dbbab568a627540789b71a6652ef02b6b2493a34",
+    "floored-OG0000042-dna/mapping.tsv": "0b4e85bd05a7cc7e1ccdc6e7f91ceeaa213e92799f39ed705befd10cddc3c6cd",
+    "floored-OG0000042-dna/species.nwk": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18",
+    "floored-OG0000042-dna/start.nwk": "a86c1ac6070569b8e4045407694f4c59c5c5266a93984b2493b31267d81e7c1b"
+   },
+   "initial_RF": 634,
+   "job": "137090044.1",
+   "label": "originalog",
+   "log_reconciliation": -2266.1137345272077,
+   "log_sequence": -151972.8218600759,
+   "name": "floored-OG0000042-dna",
+   "objective_value": -154238.9355946031,
+   "pair_RF": 0,
+   "patch": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "peak_kib": 938552.0,
+   "phases": {
+    "branch_optimization": 358.6945,
+    "native_prepare": 614.2619,
+    "reconciliation_evaluate": 1561.4182,
+    "root_eta_profile": 1495.2393,
+    "run": 1043.6833,
+    "search": 1042.2554,
+    "sequence_parameter_fit": 174.3328,
+    "spr_midpoint_scoring": 155.2981
+   },
+   "program": "744258438b935e3f64962b8d68a6299f13ba5929e0702fde422b48af3415d95c",
+   "ref_job": "137090044.1",
+   "rounds": 141,
+   "status": "finished",
+   "stop_reason": "free-rate-small-continuous-gain",
+   "trace_sha": "323055c3be98e962cda564aeed6d118e2d53c61ba70bb64f0194371abd04cea6",
+   "tree_sha": "894181339d8850d9bde7641f823effae248ff39c3be73749911a957b5353b681",
+   "true_RF": null
+  },
+  {
+   "accepted_moves": 96,
+   "archive_sha256": "3a0e8fa0b51b98e7010f6607460716aca7ff0cb2bacfeaceccd621cc11e1467f",
+   "base": "12df4859c63d9d49128bebf218cc202e50fe91a8",
+   "baseline": "744258438b935e3f64962b8d68a6299f13ba5929e0702fde422b48af3415d95c",
+   "branch_updates": 104030,
+   "build": "137090043",
+   "cpu": 5002.2699999999995,
+   "cpu_model": "Intel(R) Xeon(R) 6966P-C",
+   "data": "dab243bd66dd59cb33cfe6aa0222b8e7ace5b3366e601c9ff0544c5f9f453a07",
+   "elapsed": 1307.04,
+   "evaluations": 29782771,
+   "files": {
+    "floored-OG0000042-aa/alignment.fa": "98269ff1557d73b732abd1f5db3204ceeb872ed6043104632b145bc8629106d6",
+    "floored-OG0000042-aa/mapping.tsv": "0b4e85bd05a7cc7e1ccdc6e7f91ceeaa213e92799f39ed705befd10cddc3c6cd",
+    "floored-OG0000042-aa/species.nwk": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18",
+    "floored-OG0000042-aa/start.nwk": "a86c1ac6070569b8e4045407694f4c59c5c5266a93984b2493b31267d81e7c1b"
+   },
+   "initial_RF": 574,
+   "job": "137090044.2",
+   "label": "originalog",
+   "log_reconciliation": -2275.6892253862334,
+   "log_sequence": -77963.39287167002,
+   "name": "floored-OG0000042-aa",
+   "objective_value": -80239.08209705625,
+   "pair_RF": 0,
+   "patch": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "peak_kib": 1348496.0,
+   "phases": {
+    "branch_optimization": 368.9854,
+    "native_prepare": 403.9314,
+    "reconciliation_evaluate": 1189.8224,
+    "root_eta_profile": 1073.766,
+    "run": 1307.0287,
+    "search": 1301.8551,
+    "sequence_parameter_fit": 101.2056,
+    "spr_midpoint_scoring": 461.9193
+   },
+   "program": "744258438b935e3f64962b8d68a6299f13ba5929e0702fde422b48af3415d95c",
+   "ref_job": "137090044.2",
+   "rounds": 101,
+   "status": "finished",
+   "stop_reason": "free-rate-small-continuous-gain",
+   "trace_sha": "a0da67b64bc894b4f14259f81f7a4398111b65e03e254ba32725d33739696b31",
+   "tree_sha": "a423f3d23529482435b3bde32268ae2f0cb3e2cb385ce5d219d1e423a0a687c8",
+   "true_RF": null
+  },
+  {
+   "accepted_moves": 13,
+   "archive_sha256": "f4589702e5867258344b0f63c1a1d9dd4bc86068f6b82886d28a87e8cd547aed",
+   "base": "12df4859c63d9d49128bebf218cc202e50fe91a8",
+   "baseline": "744258438b935e3f64962b8d68a6299f13ba5929e0702fde422b48af3415d95c",
+   "branch_updates": 160504,
+   "build": "137091580",
+   "cpu": 20038.859999999997,
+   "cpu_model": "Intel(R) Xeon(R) 6966P-C",
+   "data": "dab243bd66dd59cb33cfe6aa0222b8e7ace5b3366e601c9ff0544c5f9f453a07",
+   "elapsed": 6140.88,
+   "evaluations": 2415356086,
+   "files": {
+    "large-x1-b-dna/alignment.fa": "9523d5e9c908f1cae03f1f2fcb011bd3d4760c3555edee9662c4c5428a8b23a2",
+    "large-x1-b-dna/mapping.tsv": "9131c8c4d71b2683be8ad2b806fcb489c6d5655687c1fcdf1644857b3c02a6aa",
+    "large-x1-b-dna/species.nwk": "493b1615d010c33db62c3cc21713ed7bf4eea57562b75ab15a2e1b89d00e7f53",
+    "large-x1-b-dna/start.nwk": "47562596fe1a3467d014d0b7bdbc09044f76be4f6a3e38349b5a69177270a670",
+    "large-x1-b-dna/truth.nwk": "4eff39c985e2a32ffe578080ff90cb3951a0c588bbb92b7327cb9e11eb59faaf"
+   },
+   "initial_RF": 132,
+   "job": "137091581.1",
+   "label": "fullrange",
+   "log_reconciliation": -24065.002009252643,
+   "log_sequence": -6623093.918284004,
+   "name": "large-x1-b-dna",
+   "objective_value": -6647158.920293257,
+   "pair_RF": 0,
+   "patch": "55d9fc70fed88c4f30e4b689036b527c9035598dd919305505ec40f94e8e20ab",
+   "peak_kib": 12047136.0,
+   "phases": {
+    "branch_optimization": 945.3463,
+    "native_prepare": 2615.623,
+    "reconciliation_evaluate": 349.7079,
+    "root_eta_profile": 12.1119,
+    "run": 6140.7842,
+    "search": 6136.0936,
+    "sequence_parameter_fit": 452.3561,
+    "spr_midpoint_scoring": 4135.5091
+   },
+   "program": "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c",
+   "ref_job": "137080598.1",
+   "rounds": 17,
+   "status": "finished",
+   "stop_reason": "free-rate-small-continuous-gain",
+   "trace_sha": "7713185213a1c59d6a39c279853737daf9bf22822649a4594ae714cf2ed5f9bc",
+   "tree_sha": "a0141451d9d9a2a47e3a9d43dcd04dd44094d36d60de04b22b3064a9cc989c06",
+   "true_RF": 4
+  },
+  {
+   "accepted_moves": 133,
+   "archive_sha256": "7e01d895b6afe30869865e11372f82f0690d8f0a159ed09ab38f5404cd0fb945",
+   "base": "12df4859c63d9d49128bebf218cc202e50fe91a8",
+   "baseline": "744258438b935e3f64962b8d68a6299f13ba5929e0702fde422b48af3415d95c",
+   "branch_updates": 153498,
+   "build": "137091580",
+   "cpu": 2859.18,
+   "cpu_model": "Intel(R) Xeon(R) 6966P-C",
+   "data": "dab243bd66dd59cb33cfe6aa0222b8e7ace5b3366e601c9ff0544c5f9f453a07",
+   "elapsed": 923.99,
+   "evaluations": 31647264,
+   "files": {
+    "floored-OG0000042-dna/alignment.fa": "457e0c225ba41af359130a31dbbab568a627540789b71a6652ef02b6b2493a34",
+    "floored-OG0000042-dna/mapping.tsv": "0b4e85bd05a7cc7e1ccdc6e7f91ceeaa213e92799f39ed705befd10cddc3c6cd",
+    "floored-OG0000042-dna/species.nwk": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18",
+    "floored-OG0000042-dna/start.nwk": "a86c1ac6070569b8e4045407694f4c59c5c5266a93984b2493b31267d81e7c1b"
+   },
+   "initial_RF": 634,
+   "job": "137091581.2",
+   "label": "fullrange",
+   "log_reconciliation": -2266.1137345272077,
+   "log_sequence": -151972.8218600759,
+   "name": "floored-OG0000042-dna",
+   "objective_value": -154238.9355946031,
+   "pair_RF": 0,
+   "patch": "55d9fc70fed88c4f30e4b689036b527c9035598dd919305505ec40f94e8e20ab",
+   "peak_kib": 938876.0,
+   "phases": {
+    "branch_optimization": 344.7395,
+    "native_prepare": 594.8512,
+    "reconciliation_evaluate": 1372.6534,
+    "root_eta_profile": 1311.3722,
+    "run": 923.9728,
+    "search": 922.5843,
+    "sequence_parameter_fit": 159.2156,
+    "spr_midpoint_scoring": 119.3372
+   },
+   "program": "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c",
+   "ref_job": "137090044.1",
+   "rounds": 141,
+   "status": "finished",
+   "stop_reason": "free-rate-small-continuous-gain",
+   "trace_sha": "323055c3be98e962cda564aeed6d118e2d53c61ba70bb64f0194371abd04cea6",
+   "tree_sha": "894181339d8850d9bde7641f823effae248ff39c3be73749911a957b5353b681",
+   "true_RF": null
+  },
+  {
+   "accepted_moves": 96,
+   "archive_sha256": "c92f901f622c3a0f764b11964b35db4eadab94b28e13cc0828b6a41bed0bd675",
+   "base": "12df4859c63d9d49128bebf218cc202e50fe91a8",
+   "baseline": "744258438b935e3f64962b8d68a6299f13ba5929e0702fde422b48af3415d95c",
+   "branch_updates": 104030,
+   "build": "137091580",
+   "cpu": 5096.53,
+   "cpu_model": "Intel(R) Xeon(R) 6966P-C",
+   "data": "dab243bd66dd59cb33cfe6aa0222b8e7ace5b3366e601c9ff0544c5f9f453a07",
+   "elapsed": 1294.88,
+   "evaluations": 29782771,
+   "files": {
+    "floored-OG0000042-aa/alignment.fa": "98269ff1557d73b732abd1f5db3204ceeb872ed6043104632b145bc8629106d6",
+    "floored-OG0000042-aa/mapping.tsv": "0b4e85bd05a7cc7e1ccdc6e7f91ceeaa213e92799f39ed705befd10cddc3c6cd",
+    "floored-OG0000042-aa/species.nwk": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18",
+    "floored-OG0000042-aa/start.nwk": "a86c1ac6070569b8e4045407694f4c59c5c5266a93984b2493b31267d81e7c1b"
+   },
+   "initial_RF": 574,
+   "job": "137091581.3",
+   "label": "fullrange",
+   "log_reconciliation": -2275.6892253862334,
+   "log_sequence": -77963.39287167002,
+   "name": "floored-OG0000042-aa",
+   "objective_value": -80239.08209705625,
+   "pair_RF": 0,
+   "patch": "55d9fc70fed88c4f30e4b689036b527c9035598dd919305505ec40f94e8e20ab",
+   "peak_kib": 1346652.0,
+   "phases": {
+    "branch_optimization": 364.4025,
+    "native_prepare": 397.3217,
+    "reconciliation_evaluate": 1174.9414,
+    "root_eta_profile": 1059.9279,
+    "run": 1294.8683,
+    "search": 1289.7485,
+    "sequence_parameter_fit": 98.0014,
+    "spr_midpoint_scoring": 459.5027
+   },
+   "program": "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c",
+   "ref_job": "137090044.2",
+   "rounds": 101,
+   "status": "finished",
+   "stop_reason": "free-rate-small-continuous-gain",
+   "trace_sha": "a0da67b64bc894b4f14259f81f7a4398111b65e03e254ba32725d33739696b31",
+   "tree_sha": "a423f3d23529482435b3bde32268ae2f0cb3e2cb385ce5d219d1e423a0a687c8",
+   "true_RF": null
+  },
+  {
+   "accepted_moves": 96,
+   "archive_sha256": "ceacdc356e9eda678115b130a98e85ff2c85898c24b5263793851745535417d2",
+   "base": "feaf16bb35351e0d0ca20b09be99ba9a9f822db0",
+   "baseline": "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c",
+   "branch_updates": 104030,
+   "build": "137094761",
+   "cpu": 5059.48,
+   "cpu_model": "Intel(R) Xeon(R) 6966P-C",
+   "data": "dab243bd66dd59cb33cfe6aa0222b8e7ace5b3366e601c9ff0544c5f9f453a07",
+   "elapsed": 1250.33,
+   "evaluations": 29782771,
+   "files": {
+    "floored-OG0000042-aa/alignment.fa": "98269ff1557d73b732abd1f5db3204ceeb872ed6043104632b145bc8629106d6",
+    "floored-OG0000042-aa/mapping.tsv": "0b4e85bd05a7cc7e1ccdc6e7f91ceeaa213e92799f39ed705befd10cddc3c6cd",
+    "floored-OG0000042-aa/species.nwk": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18",
+    "floored-OG0000042-aa/start.nwk": "a86c1ac6070569b8e4045407694f4c59c5c5266a93984b2493b31267d81e7c1b"
+   },
+   "initial_RF": 574,
+   "job": "137094762.2",
+   "label": "fulllg",
+   "log_reconciliation": -2275.6892253862334,
+   "log_sequence": -77963.39287167002,
+   "name": "floored-OG0000042-aa",
+   "objective_value": -80239.08209705625,
+   "pair_RF": 0,
+   "patch": "9483965d217a4e8291a7c9a7a21617e14f9911f6c8a7b2075c8d5cfeae2c4f71",
+   "peak_kib": 1346500.0,
+   "phases": {
+    "branch_optimization": 352.5905,
+    "native_prepare": 391.7194,
+    "reconciliation_evaluate": 1132.4348,
+    "root_eta_profile": 1016.3869,
+    "run": 1250.3169,
+    "search": 1245.1928,
+    "sequence_parameter_fit": 95.0732,
+    "spr_midpoint_scoring": 439.1924
+   },
+   "program": "41f7b101952776558bfd24653597eb9248ee220b31e3c81fed4e9488df307189",
+   "ref_job": "137090044.2",
+   "rounds": 101,
+   "status": "finished",
+   "stop_reason": "free-rate-small-continuous-gain",
+   "trace_sha": "a0da67b64bc894b4f14259f81f7a4398111b65e03e254ba32725d33739696b31",
+   "tree_sha": "a423f3d23529482435b3bde32268ae2f0cb3e2cb385ce5d219d1e423a0a687c8",
+   "true_RF": null
+  },
+  {
+   "accepted_moves": 133,
+   "archive_sha256": "a44b3ecd7c2f811bb1596662a015b1e1e0fbebfb34c302ee8ef745a08e1bfdf3",
+   "base": "feaf16bb35351e0d0ca20b09be99ba9a9f822db0",
+   "baseline": "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c",
+   "branch_updates": 153498,
+   "build": "137094761",
+   "cpu": 2864.83,
+   "cpu_model": "Intel(R) Xeon(R) 6966P-C",
+   "data": "dab243bd66dd59cb33cfe6aa0222b8e7ace5b3366e601c9ff0544c5f9f453a07",
+   "elapsed": 931.32,
+   "evaluations": 31647264,
+   "files": {
+    "floored-OG0000042-dna/alignment.fa": "457e0c225ba41af359130a31dbbab568a627540789b71a6652ef02b6b2493a34",
+    "floored-OG0000042-dna/mapping.tsv": "0b4e85bd05a7cc7e1ccdc6e7f91ceeaa213e92799f39ed705befd10cddc3c6cd",
+    "floored-OG0000042-dna/species.nwk": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18",
+    "floored-OG0000042-dna/start.nwk": "a86c1ac6070569b8e4045407694f4c59c5c5266a93984b2493b31267d81e7c1b"
+   },
+   "initial_RF": 634,
+   "job": "137094762.3",
+   "label": "fulllg",
+   "log_reconciliation": -2266.1137345272077,
+   "log_sequence": -151972.8218600759,
+   "name": "floored-OG0000042-dna",
+   "objective_value": -154238.9355946031,
+   "pair_RF": 0,
+   "patch": "9483965d217a4e8291a7c9a7a21617e14f9911f6c8a7b2075c8d5cfeae2c4f71",
+   "peak_kib": 938340.0,
+   "phases": {
+    "branch_optimization": 345.446,
+    "native_prepare": 597.2296,
+    "reconciliation_evaluate": 1367.8466,
+    "root_eta_profile": 1306.5086,
+    "run": 931.2899,
+    "search": 929.9004,
+    "sequence_parameter_fit": 158.9636,
+    "spr_midpoint_scoring": 126.5826
+   },
+   "program": "41f7b101952776558bfd24653597eb9248ee220b31e3c81fed4e9488df307189",
+   "ref_job": "137090044.1",
+   "rounds": 141,
+   "status": "finished",
+   "stop_reason": "free-rate-small-continuous-gain",
+   "trace_sha": "323055c3be98e962cda564aeed6d118e2d53c61ba70bb64f0194371abd04cea6",
+   "tree_sha": "894181339d8850d9bde7641f823effae248ff39c3be73749911a957b5353b681",
+   "true_RF": null
+  },
+  {
+   "accepted_moves": 13,
+   "archive_sha256": "11ee269418b0bdfa87e941dc834a23f6379d801cef6322de6c3d51afef8dc5e7",
+   "base": "4d5dec01a45e72695a001d92a567632470e218f1",
+   "baseline": "41f7b101952776558bfd24653597eb9248ee220b31e3c81fed4e9488df307189",
+   "branch_updates": 160504,
+   "build": "137096424",
+   "cpu": 19918.05,
+   "cpu_model": "Intel(R) Xeon(R) 6966P-C",
+   "data": "dab243bd66dd59cb33cfe6aa0222b8e7ace5b3366e601c9ff0544c5f9f453a07",
+   "elapsed": 4562.77,
+   "evaluations": 2415356086,
+   "files": {
+    "large-x1-b-dna/alignment.fa": "9523d5e9c908f1cae03f1f2fcb011bd3d4760c3555edee9662c4c5428a8b23a2",
+    "large-x1-b-dna/mapping.tsv": "9131c8c4d71b2683be8ad2b806fcb489c6d5655687c1fcdf1644857b3c02a6aa",
+    "large-x1-b-dna/species.nwk": "493b1615d010c33db62c3cc21713ed7bf4eea57562b75ab15a2e1b89d00e7f53",
+    "large-x1-b-dna/start.nwk": "47562596fe1a3467d014d0b7bdbc09044f76be4f6a3e38349b5a69177270a670",
+    "large-x1-b-dna/truth.nwk": "4eff39c985e2a32ffe578080ff90cb3951a0c588bbb92b7327cb9e11eb59faaf"
+   },
+   "initial_RF": 132,
+   "job": "137096425.1",
+   "label": "fullscale",
+   "log_reconciliation": -24065.002009252643,
+   "log_sequence": -6623093.918284004,
+   "name": "large-x1-b-dna",
+   "objective_value": -6647158.920293257,
+   "pair_RF": 0,
+   "patch": "d6d498f276144d0fafc0b1ba9839e01169f84c57be074ba6664ced2c9f0bc33b",
+   "peak_kib": 12067148.0,
+   "phases": {
+    "branch_optimization": 892.2774,
+    "native_prepare": 1902.8355,
+    "reconciliation_evaluate": 328.0579,
+    "root_eta_profile": 9.1829,
+    "run": 4562.6825,
+    "search": 4558.2108,
+    "sequence_parameter_fit": 262.251,
+    "spr_midpoint_scoring": 2847.2001
+   },
+   "program": "41f7b101952776558bfd24653597eb9248ee220b31e3c81fed4e9488df307189",
+   "ref_job": "137080598.1",
+   "rounds": 17,
+   "status": "finished",
+   "stop_reason": "free-rate-small-continuous-gain",
+   "trace_sha": "7713185213a1c59d6a39c279853737daf9bf22822649a4594ae714cf2ed5f9bc",
+   "tree_sha": "a0141451d9d9a2a47e3a9d43dcd04dd44094d36d60de04b22b3064a9cc989c06",
+   "true_RF": 4
+  },
+  {
+   "accepted_moves": 11,
+   "archive_sha256": "fe522aff67f0b75cdee057d1814654c597c46a00240b1b1a4da578e6074ce838",
+   "base": "4d5dec01a45e72695a001d92a567632470e218f1",
+   "baseline": "41f7b101952776558bfd24653597eb9248ee220b31e3c81fed4e9488df307189",
+   "branch_updates": 234815,
+   "build": "137096424",
+   "cpu": 7664.72,
+   "cpu_model": "Intel(R) Xeon(R) 6966P-C",
+   "data": "dab243bd66dd59cb33cfe6aa0222b8e7ace5b3366e601c9ff0544c5f9f453a07",
+   "elapsed": 2491.57,
+   "evaluations": 2016235098,
+   "files": {
+    "large-x1-b-dna/alignment.fa": "9523d5e9c908f1cae03f1f2fcb011bd3d4760c3555edee9662c4c5428a8b23a2",
+    "large-x1-b-dna/mapping.tsv": "9131c8c4d71b2683be8ad2b806fcb489c6d5655687c1fcdf1644857b3c02a6aa",
+    "large-x1-b-dna/species.nwk": "493b1615d010c33db62c3cc21713ed7bf4eea57562b75ab15a2e1b89d00e7f53",
+    "large-x1-b-dna/start.nwk": "47562596fe1a3467d014d0b7bdbc09044f76be4f6a3e38349b5a69177270a670",
+    "large-x1-b-dna/truth.nwk": "4eff39c985e2a32ffe578080ff90cb3951a0c588bbb92b7327cb9e11eb59faaf"
+   },
+   "initial_RF": 134,
+   "job": "137096425.2",
+   "label": "fullscale",
+   "log_reconciliation": -24065.52410542262,
+   "log_sequence": -6600104.557298814,
+   "name": "large-x1-b-dna",
+   "objective_value": -6624170.081404236,
+   "pair_RF": 2,
+   "patch": "d6d498f276144d0fafc0b1ba9839e01169f84c57be074ba6664ced2c9f0bc33b",
+   "peak_kib": 11695748.0,
+   "phases": {
+    "branch_optimization": 793.3936,
+    "native_prepare": 3124.0862,
+    "reconciliation_evaluate": 351.172,
+    "root_eta_profile": 7.3025,
+    "run": 2491.4859,
+    "search": 2487.1581,
+    "sequence_parameter_fit": 454.5093,
+    "spr_midpoint_scoring": 627.3593
+   },
+   "program": "d707175d815dcdb5693fe17d01525c1d20c8a76c87e7a8e17ead15418f09b855",
+   "ref_job": "137080598.1",
+   "rounds": 17,
+   "status": "finished",
+   "stop_reason": "no-improving-tested-move",
+   "trace_sha": "38eecb9b105852ae155a95b4029b758445e832af8e32a647305c9bddd03c3737",
+   "tree_sha": "57babc12856f17b29c7ea2b1eee7bcf3d894b24d4bd711a76d39cb5055ce44f4",
+   "true_RF": 6
+  },
+  {
+   "accepted_moves": 133,
+   "archive_sha256": "42e824f8f08bc2bfe1675644ee4a8e73b67879bf834b6a139949eb4481aaf533",
+   "base": "4d5dec01a45e72695a001d92a567632470e218f1",
+   "baseline": "41f7b101952776558bfd24653597eb9248ee220b31e3c81fed4e9488df307189",
+   "branch_updates": 153498,
+   "build": "137096424",
+   "cpu": 2873.6400000000003,
+   "cpu_model": "Intel(R) Xeon(R) 6966P-C",
+   "data": "dab243bd66dd59cb33cfe6aa0222b8e7ace5b3366e601c9ff0544c5f9f453a07",
+   "elapsed": 910.72,
+   "evaluations": 31647519,
+   "files": {
+    "floored-OG0000042-dna/alignment.fa": "457e0c225ba41af359130a31dbbab568a627540789b71a6652ef02b6b2493a34",
+    "floored-OG0000042-dna/mapping.tsv": "0b4e85bd05a7cc7e1ccdc6e7f91ceeaa213e92799f39ed705befd10cddc3c6cd",
+    "floored-OG0000042-dna/species.nwk": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18",
+    "floored-OG0000042-dna/start.nwk": "a86c1ac6070569b8e4045407694f4c59c5c5266a93984b2493b31267d81e7c1b"
+   },
+   "initial_RF": 634,
+   "job": "137096425.4",
+   "label": "fullscale",
+   "log_reconciliation": -2266.1137345272077,
+   "log_sequence": -151972.8218600759,
+   "name": "floored-OG0000042-dna",
+   "objective_value": -154238.9355946031,
+   "pair_RF": 0,
+   "patch": "d6d498f276144d0fafc0b1ba9839e01169f84c57be074ba6664ced2c9f0bc33b",
+   "peak_kib": 931756.0,
+   "phases": {
+    "branch_optimization": 345.6772,
+    "native_prepare": 597.5647,
+    "reconciliation_evaluate": 1317.625,
+    "root_eta_profile": 1256.3109,
+    "run": 910.6969,
+    "search": 909.3063,
+    "sequence_parameter_fit": 158.1243,
+    "spr_midpoint_scoring": 112.6353
+   },
+   "program": "d707175d815dcdb5693fe17d01525c1d20c8a76c87e7a8e17ead15418f09b855",
+   "ref_job": "137090044.1",
+   "rounds": 141,
+   "status": "finished",
+   "stop_reason": "free-rate-small-continuous-gain",
+   "trace_sha": "fa61e4f378da71252bbd6f2d35680c801e14b9e788b9e60e238209f6794100ef",
+   "tree_sha": "894181339d8850d9bde7641f823effae248ff39c3be73749911a957b5353b681",
+   "true_RF": null
+  },
+  {
+   "accepted_moves": 96,
+   "archive_sha256": "88863db8453ee8405da2daa4c9c342cfcd058d91b926f3b2acff8682a597a78f",
+   "base": "4d5dec01a45e72695a001d92a567632470e218f1",
+   "baseline": "41f7b101952776558bfd24653597eb9248ee220b31e3c81fed4e9488df307189",
+   "branch_updates": 104030,
+   "build": "137096424",
+   "cpu": 5322.92,
+   "cpu_model": "Intel(R) Xeon(R) 6966P-C",
+   "data": "dab243bd66dd59cb33cfe6aa0222b8e7ace5b3366e601c9ff0544c5f9f453a07",
+   "elapsed": 1377.29,
+   "evaluations": 29782951,
+   "files": {
+    "floored-OG0000042-aa/alignment.fa": "98269ff1557d73b732abd1f5db3204ceeb872ed6043104632b145bc8629106d6",
+    "floored-OG0000042-aa/mapping.tsv": "0b4e85bd05a7cc7e1ccdc6e7f91ceeaa213e92799f39ed705befd10cddc3c6cd",
+    "floored-OG0000042-aa/species.nwk": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18",
+    "floored-OG0000042-aa/start.nwk": "a86c1ac6070569b8e4045407694f4c59c5c5266a93984b2493b31267d81e7c1b"
+   },
+   "initial_RF": 574,
+   "job": "137096425.5",
+   "label": "fullscale",
+   "log_reconciliation": -2275.6892253862334,
+   "log_sequence": -77963.39287167002,
+   "name": "floored-OG0000042-aa",
+   "objective_value": -80239.08209705625,
+   "pair_RF": 0,
+   "patch": "d6d498f276144d0fafc0b1ba9839e01169f84c57be074ba6664ced2c9f0bc33b",
+   "peak_kib": 1345948.0,
+   "phases": {
+    "branch_optimization": 380.6781,
+    "native_prepare": 398.4934,
+    "reconciliation_evaluate": 1250.3524,
+    "root_eta_profile": 1130.7071,
+    "run": 1377.2789,
+    "search": 1371.7885,
+    "sequence_parameter_fit": 97.7145,
+    "spr_midpoint_scoring": 485.9622
+   },
+   "program": "d707175d815dcdb5693fe17d01525c1d20c8a76c87e7a8e17ead15418f09b855",
+   "ref_job": "137090044.2",
+   "rounds": 101,
+   "status": "finished",
+   "stop_reason": "free-rate-small-continuous-gain",
+   "trace_sha": "780315b0aed4d86a6631ee15cc8f5f8f9e88251c21dbc692944324982440186c",
+   "tree_sha": "a423f3d23529482435b3bde32268ae2f0cb3e2cb385ce5d219d1e423a0a687c8",
+   "true_RF": null
+  },
+  {
+   "accepted_moves": 133,
+   "archive_sha256": "37ec473df8bff1533690f7823404e0afae8132f82f02d7c69f8a85973024c935",
+   "base": "6d79583603e91b5d5dac9684b6fd6b78435aaf85",
+   "baseline": "06b34c2a036ca82e50af3ed167fbe611a851e6654789d7d2454bd0ac8c65288a",
+   "branch_updates": 153498,
+   "build": "137096721",
+   "cpu": 4409.830000000001,
+   "cpu_model": "AMD EPYC 9654 96-Core Processor",
+   "data": "dab243bd66dd59cb33cfe6aa0222b8e7ace5b3366e601c9ff0544c5f9f453a07",
+   "elapsed": 1431.0,
+   "evaluations": 31647264,
+   "files": {
+    "floored-OG0000042-dna/alignment.fa": "457e0c225ba41af359130a31dbbab568a627540789b71a6652ef02b6b2493a34",
+    "floored-OG0000042-dna/mapping.tsv": "0b4e85bd05a7cc7e1ccdc6e7f91ceeaa213e92799f39ed705befd10cddc3c6cd",
+    "floored-OG0000042-dna/species.nwk": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18",
+    "floored-OG0000042-dna/start.nwk": "a86c1ac6070569b8e4045407694f4c59c5c5266a93984b2493b31267d81e7c1b"
+   },
+   "initial_RF": 634,
+   "job": "137096722.1",
+   "label": "integrated",
+   "log_reconciliation": -2266.1137345272077,
+   "log_sequence": -151972.8218600759,
+   "name": "floored-OG0000042-dna",
+   "objective_value": -154238.9355946031,
+   "pair_RF": 0,
+   "patch": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "peak_kib": 943052.0,
+   "phases": {
+    "branch_optimization": 394.3815,
+    "native_prepare": 843.2637,
+    "reconciliation_evaluate": 2468.7405,
+    "root_eta_profile": 2366.8968,
+    "run": 1430.9963,
+    "search": 1429.1285,
+    "sequence_parameter_fit": 264.5205,
+    "spr_midpoint_scoring": 258.3651
+   },
+   "program": "06b34c2a036ca82e50af3ed167fbe611a851e6654789d7d2454bd0ac8c65288a",
+   "ref_job": "137090044.1",
+   "rounds": 141,
+   "status": "finished",
+   "stop_reason": "free-rate-small-continuous-gain",
+   "trace_sha": "323055c3be98e962cda564aeed6d118e2d53c61ba70bb64f0194371abd04cea6",
+   "tree_sha": "894181339d8850d9bde7641f823effae248ff39c3be73749911a957b5353b681",
+   "true_RF": null
+  },
+  {
+   "accepted_moves": 96,
+   "archive_sha256": "41b6912279c355f95161fa754df12fb61507e248e613c9cc569af6f8d88a0d5d",
+   "base": "6d79583603e91b5d5dac9684b6fd6b78435aaf85",
+   "baseline": "06b34c2a036ca82e50af3ed167fbe611a851e6654789d7d2454bd0ac8c65288a",
+   "branch_updates": 104030,
+   "build": "137096721",
+   "cpu": 4994.9,
+   "cpu_model": "Intel(R) Xeon(R) 6966P-C",
+   "data": "dab243bd66dd59cb33cfe6aa0222b8e7ace5b3366e601c9ff0544c5f9f453a07",
+   "elapsed": 1296.06,
+   "evaluations": 29782771,
+   "files": {
+    "floored-OG0000042-aa/alignment.fa": "98269ff1557d73b732abd1f5db3204ceeb872ed6043104632b145bc8629106d6",
+    "floored-OG0000042-aa/mapping.tsv": "0b4e85bd05a7cc7e1ccdc6e7f91ceeaa213e92799f39ed705befd10cddc3c6cd",
+    "floored-OG0000042-aa/species.nwk": "c0d62df18cbf2edf51611a9bfaa5ed852b9a296d0fca21dcbbc918020c38ea18",
+    "floored-OG0000042-aa/start.nwk": "a86c1ac6070569b8e4045407694f4c59c5c5266a93984b2493b31267d81e7c1b"
+   },
+   "initial_RF": 574,
+   "job": "137096722.2",
+   "label": "integrated",
+   "log_reconciliation": -2275.6892253862334,
+   "log_sequence": -77963.39287167002,
+   "name": "floored-OG0000042-aa",
+   "objective_value": -80239.08209705625,
+   "pair_RF": 0,
+   "patch": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "peak_kib": 1347688.0,
+   "phases": {
+    "branch_optimization": 370.8498,
+    "native_prepare": 400.9208,
+    "reconciliation_evaluate": 1186.3385,
+    "root_eta_profile": 1070.8574,
+    "run": 1296.0485,
+    "search": 1290.9629,
+    "sequence_parameter_fit": 97.8532,
+    "spr_midpoint_scoring": 452.914
+   },
+   "program": "06b34c2a036ca82e50af3ed167fbe611a851e6654789d7d2454bd0ac8c65288a",
+   "ref_job": "137090044.2",
+   "rounds": 101,
+   "status": "finished",
+   "stop_reason": "free-rate-small-continuous-gain",
+   "trace_sha": "a0da67b64bc894b4f14259f81f7a4398111b65e03e254ba32725d33739696b31",
+   "tree_sha": "a423f3d23529482435b3bde32268ae2f0cb3e2cb385ce5d219d1e423a0a687c8",
+   "true_RF": null
+  },
+  {
+   "accepted_moves": 13,
+   "archive_sha256": "2a29b1a1793ce3ea644531f0b0d8d5c0e3c8f980317f855f6c1aef07528834a0",
+   "base": "6d79583603e91b5d5dac9684b6fd6b78435aaf85",
+   "baseline": "06b34c2a036ca82e50af3ed167fbe611a851e6654789d7d2454bd0ac8c65288a",
+   "branch_updates": 160504,
+   "build": "137096721",
+   "cpu": 21367.34,
+   "cpu_model": "Intel(R) Xeon(R) 6966P-C",
+   "data": "dab243bd66dd59cb33cfe6aa0222b8e7ace5b3366e601c9ff0544c5f9f453a07",
+   "elapsed": 4995.45,
+   "evaluations": 2415356086,
+   "files": {
+    "large-x1-b-dna/alignment.fa": "9523d5e9c908f1cae03f1f2fcb011bd3d4760c3555edee9662c4c5428a8b23a2",
+    "large-x1-b-dna/mapping.tsv": "9131c8c4d71b2683be8ad2b806fcb489c6d5655687c1fcdf1644857b3c02a6aa",
+    "large-x1-b-dna/species.nwk": "493b1615d010c33db62c3cc21713ed7bf4eea57562b75ab15a2e1b89d00e7f53",
+    "large-x1-b-dna/start.nwk": "47562596fe1a3467d014d0b7bdbc09044f76be4f6a3e38349b5a69177270a670",
+    "large-x1-b-dna/truth.nwk": "4eff39c985e2a32ffe578080ff90cb3951a0c588bbb92b7327cb9e11eb59faaf"
+   },
+   "initial_RF": 132,
+   "job": "137096722.3",
+   "label": "integrated",
+   "log_reconciliation": -24065.002009252643,
+   "log_sequence": -6623093.918284004,
+   "name": "large-x1-b-dna",
+   "objective_value": -6647158.920293257,
+   "pair_RF": 0,
+   "patch": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "peak_kib": 12108280.0,
+   "phases": {
+    "branch_optimization": 914.5943,
+    "native_prepare": 1967.3721,
+    "reconciliation_evaluate": 345.659,
+    "root_eta_profile": 10.877,
+    "run": 4995.374,
+    "search": 4990.8798,
+    "sequence_parameter_fit": 285.656,
+    "spr_midpoint_scoring": 3199.2887
+   },
+   "program": "06b34c2a036ca82e50af3ed167fbe611a851e6654789d7d2454bd0ac8c65288a",
+   "ref_job": "137080598.1",
+   "rounds": 17,
+   "status": "finished",
+   "stop_reason": "free-rate-small-continuous-gain",
+   "trace_sha": "7713185213a1c59d6a39c279853737daf9bf22822649a4594ae714cf2ed5f9bc",
+   "tree_sha": "a0141451d9d9a2a47e3a9d43dcd04dd44094d36d60de04b22b3064a9cc989c06",
+   "true_RF": 4
+  }
+ ],
+ "examples": {
+  "deltaone-audit": [
+   "runtime/rankB",
+   "large-x1-b-dna",
+   "previous.state",
+   "1536",
+   "321024",
+   "small",
+   "audit",
+   "0"
+  ],
+  "deltaone-time": [
+   "runtime/rankB",
+   "large-x1-b-dna",
+   "previous.state",
+   "1536",
+   "641024",
+   "small",
+   "time",
+   "0"
+  ],
+  "eta-rootpass": [
+   "runtime/rankB",
+   "large-x1-b-dna",
+   "dna",
+   "2400",
+   "0.1"
+  ],
+  "interval-fixed": [
+   "runtime/probe",
+   "infer",
+   "--species-tree",
+   "ml-x1-b-dna/species.nwk",
+   "--gene-tree",
+   "ml-x1-b-dna/start.nwk",
+   "--alignment",
+   "ml-x1-b-dna/alignment.fa",
+   "--mapping",
+   "ml-x1-b-dna/mapping.tsv",
+   "--datatype",
+   "dna",
+   "--model",
+   "GTR+R4",
+   "--reconciliation",
+   "DTLX",
+   "--parameter-mode",
+   "fixed",
+   "--threads",
+   "8",
+   "--seed",
+   "0",
+   "--root-search",
+   "fixed",
+   "--root-support",
+   "off",
+   "--traceback-mode",
+   "off",
+   "--topology-moves",
+   "spr",
+   "--spr-radius",
+   "0",
+   "--spr-staging",
+   "off",
+   "--spr-batching",
+   "off",
+   "--nni-batching",
+   "off",
+   "--max-evaluations",
+   "3220000",
+   "--max-rounds",
+   "1",
+   "--max-wall-seconds",
+   "2400",
+   "--profile-timing",
+   "result/timing0.json",
+   "--prefix",
+   "result/run0",
+   "--progress-log",
+   "result/progress0.jsonl",
+   "--progress-interval",
+   "30",
+   "--x-rate",
+   "fixed:0",
+   "--dtl-parameters",
+   "dna-ml.json",
+   "--branch-optimization",
+   "off",
+   "--free-rate-rates",
+   "0.17535019460165005,0.5201287681887853,1.089982409604776,5197.900692518969",
+   "--free-rate-weights",
+   "0.39768942555517184,0.3242125805147592,0.2780097646495063,8.82292805626613e-05",
+   "--exchangeabilities",
+   "0.6966250100184384,2.498159736458186,0.8512175329935844,1.0424499835490897,1.793311997121487,1.0",
+   "--frequencies",
+   "0.28977926438657053,0.19113279020713636,0.23997930212147636,0.2791086432848166"
+  ],
+  "interval-rank": [
+   "runtime/rankB",
+   "ml-x1-b-dna",
+   "dna",
+   "3201024"
+  ],
+  "joineta-rootpass": [
+   "runtime/rankB",
+   "large-x1-b-dna",
+   "dna",
+   "2400",
+   "0.1"
+  ],
+  "jointreuse-audit": [
+   "runtime/rankA",
+   "large-x1-b-dna",
+   "previous.state",
+   "1536",
+   "321024",
+   "small",
+   "audit",
+   "0"
+  ],
+  "jointreuse-time": [
+   "runtime/rankB",
+   "large-x1-b-dna",
+   "previous.state",
+   "1536",
+   "1601024",
+   "small",
+   "time",
+   "0"
+  ],
+  "lg-fixed": [
+   "runtime/probe",
+   "infer",
+   "--species-tree",
+   "resume-large-x1-a-aa/species.nwk",
+   "--gene-tree",
+   "resume-large-x1-a-aa/start.nwk",
+   "--alignment",
+   "resume-large-x1-a-aa/alignment.fa",
+   "--mapping",
+   "resume-large-x1-a-aa/mapping.tsv",
+   "--datatype",
+   "aa",
+   "--model",
+   "LG+R4",
+   "--reconciliation",
+   "DTLX",
+   "--parameter-mode",
+   "fixed",
+   "--threads",
+   "8",
+   "--seed",
+   "0",
+   "--root-search",
+   "fixed",
+   "--root-support",
+   "off",
+   "--traceback-mode",
+   "off",
+   "--topology-moves",
+   "spr",
+   "--spr-radius",
+   "0",
+   "--spr-staging",
+   "off",
+   "--spr-batching",
+   "off",
+   "--nni-batching",
+   "off",
+   "--max-evaluations",
+   "680000",
+   "--max-rounds",
+   "1",
+   "--max-wall-seconds",
+   "2400",
+   "--profile-timing",
+   "result/timing0.json",
+   "--prefix",
+   "result/run0",
+   "--progress-log",
+   "result/progress0.jsonl",
+   "--progress-interval",
+   "30",
+   "--x-rate",
+   "fixed:0",
+   "--dtl-parameters",
+   "aa.json",
+   "--branch-optimization",
+   "off",
+   "--free-rate-rates",
+   "0.13731480773498894,0.4126574221144735,1.207917253961966,3.277176902050291",
+   "--free-rate-weights",
+   "0.3182108545679704,0.31347442231623485,0.18368169164140388,0.18463303147439086"
+  ],
+  "lg-rank": [
+   "runtime/rankB",
+   "resume-large-x1-a-aa",
+   "aa",
+   "1281024"
+  ],
+  "ogfinal-normal": [
+   "runtime/plain",
+   "infer",
+   "--species-tree",
+   "floored-OG0000042-dna/species.nwk",
+   "--gene-tree",
+   "floored-OG0000042-dna/start.nwk",
+   "--mapping",
+   "floored-OG0000042-dna/mapping.tsv",
+   "--alignment",
+   "floored-OG0000042-dna/alignment.fa",
+   "--datatype",
+   "dna",
+   "--model",
+   "GTR+R4",
+   "--reconciliation",
+   "DTLX",
+   "--parameter-mode",
+   "ml",
+   "--threads",
+   "8",
+   "--seed",
+   "0",
+   "--root-search",
+   "all",
+   "--root-support",
+   "off",
+   "--traceback-mode",
+   "off",
+   "--topology-moves",
+   "spr",
+   "--spr-radius",
+   "0",
+   "--spr-staging",
+   "radius4-adaptive",
+   "--spr-batching",
+   "on",
+   "--nni-batching",
+   "positive-start",
+   "--sequence-seed",
+   "off",
+   "--x-rate",
+   "auto",
+   "--max-evaluations",
+   "1000000000000",
+   "--max-rounds",
+   "100000",
+   "--max-wall-seconds",
+   "169200",
+   "--profile-timing",
+   "result/timing0.json",
+   "--prefix",
+   "result/run0",
+   "--progress-log",
+   "result/progress0.jsonl",
+   "--progress-interval",
+   "60"
+  ],
+  "ordinary": [
+   "runtime/probe",
+   "infer",
+   "--species-tree",
+   "large-x1-b-dna/species.nwk",
+   "--gene-tree",
+   "large-x1-b-dna/start.nwk",
+   "--mapping",
+   "large-x1-b-dna/mapping.tsv",
+   "--alignment",
+   "large-x1-b-dna/alignment.fa",
+   "--datatype",
+   "dna",
+   "--model",
+   "GTR+R4",
+   "--reconciliation",
+   "DTLX",
+   "--parameter-mode",
+   "ml",
+   "--threads",
+   "8",
+   "--seed",
+   "0",
+   "--root-search",
+   "all",
+   "--root-support",
+   "off",
+   "--traceback-mode",
+   "off",
+   "--topology-moves",
+   "spr",
+   "--spr-radius",
+   "0",
+   "--spr-staging",
+   "radius4-adaptive",
+   "--spr-batching",
+   "on",
+   "--nni-batching",
+   "positive-start",
+   "--sequence-seed",
+   "off",
+   "--x-rate",
+   "auto",
+   "--max-evaluations",
+   "1000000000000",
+   "--max-rounds",
+   "100000",
+   "--max-wall-seconds",
+   "169200",
+   "--profile-timing",
+   "ml/timing.json",
+   "--prefix",
+   "ml/aioi",
+   "--progress-log",
+   "ml/progress.jsonl",
+   "--progress-interval",
+   "60"
+  ],
+  "positions-audit": [
+   "runtime/rankB",
+   "large-x1-b-dna",
+   "previous.state",
+   "ml",
+   "audit",
+   "0",
+   "1"
+  ],
+  "positions-time": [
+   "runtime/rankB",
+   "large-x1-b-dna",
+   "previous.state",
+   "ml",
+   "range",
+   "0",
+   "10"
+  ]
+ },
+ "ordinary": {
+  "fulllg": {
+   "build": 137094761,
+   "jobs": {
+    "137094762.1": {
+     "baseline": "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c",
+     "elapsed_s": 12061.160710334778,
+     "name": "large-x1-a-aa",
+     "program": "41f7b101952776558bfd24653597eb9248ee220b31e3c81fed4e9488df307189",
+     "scans": {
+      "first_observed_scan": {
+       "completed": 7362048,
+       "elapsed_seconds": 1380.006202605,
+       "evaluations": 13242101,
+       "objective": -4209390.709358937,
+       "peak_rss_bytes": 7739506688,
+       "phase": "spr_scan",
+       "record": 67,
+       "round": 9,
+       "stage": "dtlx_eta0_boundary",
+       "total": 399516058
+      },
+      "latest_observed_scan": {
+       "completed": 303362048,
+       "elapsed_seconds": 10320.037510446,
+       "evaluations": 1112653459,
+       "objective": -4209389.625867716,
+       "peak_rss_bytes": 7748280320,
+       "phase": "spr_scan",
+       "record": 243,
+       "round": 15,
+       "stage": "dtlx_eta0_boundary",
+       "total": 399516058
+      }
+     },
+     "snapshot": {
+      "completed": 121942044,
+      "elapsed_seconds": 12060.043368023,
+      "evaluations": 1331531234,
+      "objective": -4209389.624827854,
+      "peak_rss_bytes": 7748280320,
+      "phase": "candidate_rescoring",
+      "round": 15,
+      "stage": "dtlx_eta0_boundary",
+      "total": 399536054
+     },
+     "status": "running"
+    },
+    "137094762.2": {
+     "baseline": "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c",
+     "name": "floored-OG0000042-aa",
+     "program": "41f7b101952776558bfd24653597eb9248ee220b31e3c81fed4e9488df307189",
+     "status": "finished"
+    },
+    "137094762.3": {
+     "baseline": "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c",
+     "name": "floored-OG0000042-dna",
+     "program": "41f7b101952776558bfd24653597eb9248ee220b31e3c81fed4e9488df307189",
+     "status": "finished"
+    }
+   },
+   "plan_sha256": "9bf3ca2508ef704980edf64510bdc70f0fb294a28ea46b1bfa10f36f43f509a6",
+   "upload_sha256": "a45f235c5aff9abb38d4bd0b3f1d68ae3f224e96aaae9296e13e683900ee78db"
+  },
+  "fullrange": {
+   "build": 137091580,
+   "jobs": {
+    "137091581.1": {
+     "baseline": "744258438b935e3f64962b8d68a6299f13ba5929e0702fde422b48af3415d95c",
+     "name": "large-x1-b-dna",
+     "program": "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c",
+     "status": "finished"
+    },
+    "137091581.2": {
+     "baseline": "744258438b935e3f64962b8d68a6299f13ba5929e0702fde422b48af3415d95c",
+     "name": "floored-OG0000042-dna",
+     "program": "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c",
+     "status": "finished"
+    },
+    "137091581.3": {
+     "baseline": "744258438b935e3f64962b8d68a6299f13ba5929e0702fde422b48af3415d95c",
+     "name": "floored-OG0000042-aa",
+     "program": "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c",
+     "status": "finished"
+    }
+   },
+   "plan_sha256": "7addcbc03b36cbef61becddead679730bbf44cb0698ec1a522a2f38d0637305c",
+   "upload_sha256": "acd252cf97db00587792d9fdb7673f35e96f546caa842678eb75ecd6034d163a"
+  },
+  "fullscale": {
+   "build": 137096424,
+   "jobs": {
+    "137096425.1": {
+     "baseline": "41f7b101952776558bfd24653597eb9248ee220b31e3c81fed4e9488df307189",
+     "name": "large-x1-b-dna",
+     "program": "41f7b101952776558bfd24653597eb9248ee220b31e3c81fed4e9488df307189",
+     "scale": null,
+     "scans": {
+      "first_observed_scan": {
+       "completed": 177281024,
+       "elapsed_seconds": 840.00305033,
+       "evaluations": 185016467,
+       "objective": -6648076.696051472,
+       "peak_rss_bytes": 11929509888,
+       "phase": "spr_scan",
+       "record": 67,
+       "round": 11,
+       "stage": "dtlx_eta0_boundary",
+       "total": 399526802
+      },
+      "latest_observed_scan": {
+       "completed": 248641029,
+       "elapsed_seconds": 2040.008758965,
+       "evaluations": 1058918693,
+       "objective": -6648076.536260382,
+       "peak_rss_bytes": 11930161152,
+       "phase": "spr_scan",
+       "record": 97,
+       "round": 13,
+       "stage": "dtlx_eta0_boundary",
+       "total": 399526798
+      }
+     },
+     "status": "finished"
+    },
+    "137096425.2": {
+     "baseline": "41f7b101952776558bfd24653597eb9248ee220b31e3c81fed4e9488df307189",
+     "name": "large-x1-b-dna",
+     "program": "d707175d815dcdb5693fe17d01525c1d20c8a76c87e7a8e17ead15418f09b855",
+     "scale": "1",
+     "scans": {
+      "first_observed_scan": {
+       "completed": 24001025,
+       "elapsed_seconds": 840.00328681,
+       "evaluations": 33031424,
+       "objective": -6625213.056717993,
+       "peak_rss_bytes": 11897344000,
+       "phase": "spr_scan",
+       "record": 72,
+       "round": 12,
+       "stage": "dtlx_eta0_boundary",
+       "total": 399526798
+      },
+      "latest_observed_scan": {
+       "completed": 24001025,
+       "elapsed_seconds": 840.00328681,
+       "evaluations": 33031424,
+       "objective": -6625213.056717993,
+       "peak_rss_bytes": 11897344000,
+       "phase": "spr_scan",
+       "record": 72,
+       "round": 12,
+       "stage": "dtlx_eta0_boundary",
+       "total": 399526798
+      }
+     },
+     "status": "finished"
+    },
+    "137096425.3": {
+     "baseline": "41f7b101952776558bfd24653597eb9248ee220b31e3c81fed4e9488df307189",
+     "elapsed_s": 9090.860511541367,
+     "name": "large-x1-a-aa",
+     "program": "d707175d815dcdb5693fe17d01525c1d20c8a76c87e7a8e17ead15418f09b855",
+     "scale": "1",
+     "scans": {
+      "first_observed_scan": {
+       "completed": 48961046,
+       "elapsed_seconds": 2400.011364538,
+       "evaluations": 57885577,
+       "objective": -4199516.290163597,
+       "peak_rss_bytes": 7700328448,
+       "phase": "spr_scan",
+       "record": 98,
+       "round": 12,
+       "stage": "dtlx_eta0_boundary",
+       "total": 399516058
+      },
+      "latest_observed_scan": {
+       "completed": 357762048,
+       "elapsed_seconds": 8100.034258234,
+       "evaluations": 767837807,
+       "objective": -4199516.177452024,
+       "peak_rss_bytes": 7700815872,
+       "phase": "spr_scan",
+       "record": 202,
+       "round": 14,
+       "stage": "dtlx_eta0_boundary",
+       "total": 399516058
+      }
+     },
+     "snapshot": {
+      "completed": 67862044,
+      "elapsed_seconds": 9060.03805874,
+      "evaluations": 878334522,
+      "objective": -4199516.176065905,
+      "peak_rss_bytes": 7700815872,
+      "phase": "candidate_rescoring",
+      "round": 14,
+      "stage": "dtlx_eta0_boundary",
+      "total": 399536054
+     },
+     "status": "running"
+    },
+    "137096425.4": {
+     "baseline": "41f7b101952776558bfd24653597eb9248ee220b31e3c81fed4e9488df307189",
+     "name": "floored-OG0000042-dna",
+     "program": "d707175d815dcdb5693fe17d01525c1d20c8a76c87e7a8e17ead15418f09b855",
+     "scale": "1",
+     "status": "finished"
+    },
+    "137096425.5": {
+     "baseline": "41f7b101952776558bfd24653597eb9248ee220b31e3c81fed4e9488df307189",
+     "name": "floored-OG0000042-aa",
+     "program": "d707175d815dcdb5693fe17d01525c1d20c8a76c87e7a8e17ead15418f09b855",
+     "scale": "1",
+     "status": "finished"
+    }
+   },
+   "plan_sha256": "6b09e75b998e42da275979f319efd331bb8bd2802aa56f7b5f7074aea7c4a4f1",
+   "upload_sha256": "b325094b161222e40b61f7c78af502d37795e0a0bd5aae42a5bb662b6fd9a9d7"
+  },
+  "integrated": {
+   "build": 137096721,
+   "jobs": {
+    "137096722.1": {
+     "baseline": "06b34c2a036ca82e50af3ed167fbe611a851e6654789d7d2454bd0ac8c65288a",
+     "name": "floored-OG0000042-dna",
+     "program": "06b34c2a036ca82e50af3ed167fbe611a851e6654789d7d2454bd0ac8c65288a",
+     "status": "finished"
+    },
+    "137096722.2": {
+     "baseline": "06b34c2a036ca82e50af3ed167fbe611a851e6654789d7d2454bd0ac8c65288a",
+     "name": "floored-OG0000042-aa",
+     "program": "06b34c2a036ca82e50af3ed167fbe611a851e6654789d7d2454bd0ac8c65288a",
+     "status": "finished"
+    },
+    "137096722.3": {
+     "baseline": "06b34c2a036ca82e50af3ed167fbe611a851e6654789d7d2454bd0ac8c65288a",
+     "name": "large-x1-b-dna",
+     "program": "06b34c2a036ca82e50af3ed167fbe611a851e6654789d7d2454bd0ac8c65288a",
+     "scans": {
+      "first_observed_scan": {
+       "completed": 42241025,
+       "elapsed_seconds": 840.003283838,
+       "evaluations": 49976467,
+       "objective": -6648076.696051472,
+       "peak_rss_bytes": 11979481088,
+       "phase": "spr_scan",
+       "record": 67,
+       "round": 11,
+       "stage": "dtlx_eta0_boundary",
+       "total": 399526802
+      },
+      "latest_observed_scan": {
+       "completed": 315521024,
+       "elapsed_seconds": 2280.011388933,
+       "evaluations": 1125798689,
+       "objective": -6648076.536260382,
+       "peak_rss_bytes": 11979481088,
+       "phase": "spr_scan",
+       "record": 101,
+       "round": 13,
+       "stage": "dtlx_eta0_boundary",
+       "total": 399526798
+      }
+     },
+     "status": "finished"
+    },
+    "137096722.4": {
+     "baseline": "06b34c2a036ca82e50af3ed167fbe611a851e6654789d7d2454bd0ac8c65288a",
+     "elapsed_s": 8010.623015403748,
+     "name": "large-x1-a-aa",
+     "program": "06b34c2a036ca82e50af3ed167fbe611a851e6654789d7d2454bd0ac8c65288a",
+     "scans": {
+      "first_observed_scan": {
+       "completed": 48321821,
+       "elapsed_seconds": 1740.009329494,
+       "evaluations": 54201874,
+       "objective": -4209390.709358937,
+       "peak_rss_bytes": 7690760192,
+       "phase": "spr_scan",
+       "record": 73,
+       "round": 9,
+       "stage": "dtlx_eta0_boundary",
+       "total": 399516058
+      },
+      "latest_observed_scan": {
+       "completed": 309440603,
+       "elapsed_seconds": 7020.028786487,
+       "evaluations": 716888542,
+       "objective": -4209389.805356256,
+       "peak_rss_bytes": 7692255232,
+       "phase": "spr_scan",
+       "record": 175,
+       "round": 12,
+       "stage": "dtlx_eta0_boundary",
+       "total": 399516058
+      }
+     },
+     "snapshot": {
+      "elapsed_seconds": 7983.584832045,
+      "evaluations": 809251418,
+      "objective": -4209389.625867716,
+      "peak_rss_bytes": 7692255232,
+      "phase": "initialization",
+      "round": 15,
+      "stage": "dtlx_eta0_boundary"
+     },
+     "status": "running"
+    }
+   },
+   "plan_sha256": "d6cd7c4dd93ed10d14f20c13fac4ebb7341f9aae3c1140ff1db6e19bf70b1797",
+   "upload_sha256": "4940cf566b09af0fe318d6b3725fedc525d95b76b1481207753fe9332dd4c637"
+  },
+  "matrix": {
+   "build": 137080596,
+   "jobs": {
+    "137080598.1": {
+     "baseline": "44146f9b30ce4b9cd0310c2373f8f3ce765ed20427054f6e5a3625e85253c24a",
+     "name": "large-x1-b-dna-probe",
+     "program": "744258438b935e3f64962b8d68a6299f13ba5929e0702fde422b48af3415d95c",
+     "status": "finished"
+    }
+   },
+   "plan_sha256": "f735b472336b3e8154ae3e5cc73fc8224a81c6f3fe9271dc9665829606e183df",
+   "upload_sha256": "f70f6fd8fcbc21147a4acf2a58659bdf4ccb1e04346f8a3e22c5e8fbaeab1a74"
+  },
+  "originallg": {
+   "build": 137091578,
+   "jobs": {
+    "137091579.1": {
+     "baseline": "744258438b935e3f64962b8d68a6299f13ba5929e0702fde422b48af3415d95c",
+     "elapsed_s": 15661.239974975586,
+     "name": "large-x1-a-aa",
+     "program": "744258438b935e3f64962b8d68a6299f13ba5929e0702fde422b48af3415d95c",
+     "scans": {
+      "first_observed_scan": {
+       "completed": 4777159,
+       "elapsed_seconds": 1320.00796437,
+       "evaluations": 10657213,
+       "objective": -4209390.709358937,
+       "peak_rss_bytes": 15923023872,
+       "phase": "spr_scan",
+       "record": 66,
+       "round": 9,
+       "stage": "dtlx_eta0_boundary",
+       "total": 399516058
+      },
+      "latest_observed_scan": {
+       "completed": 332121233,
+       "elapsed_seconds": 15660.073889901,
+       "evaluations": 739569172,
+       "objective": -4209389.805356256,
+       "peak_rss_bytes": 15942180864,
+       "phase": "spr_scan",
+       "record": 319,
+       "round": 12,
+       "stage": "dtlx_eta0_boundary",
+       "total": 399516058
+      }
+     },
+     "snapshot": {
+      "completed": 332121233,
+      "elapsed_seconds": 15660.073889901,
+      "evaluations": 739569172,
+      "objective": -4209389.805356256,
+      "peak_rss_bytes": 15942180864,
+      "phase": "spr_scan",
+      "round": 12,
+      "stage": "dtlx_eta0_boundary",
+      "total": 399516058
+     },
+     "status": "running"
+    }
+   },
+   "plan_sha256": "29c23937ac815a0044ee97b16335b6c857f638545062703b24bb19a0a4ff74a4",
+   "upload_sha256": "4889789ddff9a76f79d4c554c9b67ab4acae9770018eb3ced0425b435034b569"
+  },
+  "originalog": {
+   "build": 137090043,
+   "jobs": {
+    "137090044.1": {
+     "baseline": "744258438b935e3f64962b8d68a6299f13ba5929e0702fde422b48af3415d95c",
+     "name": "floored-OG0000042-dna",
+     "program": "744258438b935e3f64962b8d68a6299f13ba5929e0702fde422b48af3415d95c",
+     "status": "finished"
+    },
+    "137090044.2": {
+     "baseline": "744258438b935e3f64962b8d68a6299f13ba5929e0702fde422b48af3415d95c",
+     "name": "floored-OG0000042-aa",
+     "program": "744258438b935e3f64962b8d68a6299f13ba5929e0702fde422b48af3415d95c",
+     "status": "finished"
+    }
+   },
+   "plan_sha256": "cdbe8f386801376ece7e4205d321ade547bacf8a828f273ed53815011f7d2b66",
+   "upload_sha256": "a2071231de39675209e596024cc1438e971bdce1f791f145af23c1191d771f10"
+  }
+ },
+ "studies": {
+  "deltaone": {
+   "arms": [
+    "744258438b935e3f64962b8d68a6299f13ba5929e0702fde422b48af3415d95c  runtime/plain",
+    "08dfde9bfb9adf00be47a7ff55261bf4bc916d4b1760c79702ca322123e96fb0  runtime/probe",
+    "b33985ddc7fff7ac0113fe1120683f27f5a78bdadd1a4706cbd5273183099c04  runtime/rankA",
+    "529e6984c1bc3dcf93206a42a86c859b3a1d5a9743fda00a5f6a0e51e14852dd  runtime/rankB"
+   ],
+   "base": "12df4859c63d9d49128bebf218cc202e50fe91a8",
+   "build": 137091317,
+   "details": {
+    "audit-120-large-399500000": {
+     "archive": "c0959b58feefa2e1b242bf34e99e470ab5ebab204d206dacc43972bdd86b99de",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "job": "137091319.4",
+     "passes": [
+      {
+       "active": "1",
+       "checked": "13840",
+       "cpu": "1.7684097090000002",
+       "drops": "13840",
+       "gap": "0",
+       "groups": "273",
+       "guarded": "2",
+       "hits": "0",
+       "initial": "-589330.97280111175",
+       "ns": "1387360425",
+       "peak": "814686208",
+       "ranks": "32f08c108b7e42e7d36ab59d027affe77fde13daade727cd1bfffc89ec130e77",
+       "records": "13840",
+       "replay": "0",
+       "setup": "11879583",
+       "trace": "3fe9f658218522d00c787ea2e603d29fb271ab832f43c6696e17a5c70a9ca71e",
+       "violations": "0"
+      },
+      {
+       "active": "0",
+       "checked": "13715",
+       "cpu": "1.7437784189999999",
+       "drops": "13715",
+       "gap": "0",
+       "groups": "273",
+       "guarded": "2",
+       "hits": "0",
+       "initial": "-596362.65994469216",
+       "ns": "1391727362",
+       "peak": "814686208",
+       "ranks": "c484d9ae3e43f1225a1d4b9d6539f24fdb5917a75cddea83f8d4651e86f400e4",
+       "records": "13840",
+       "replay": "1",
+       "setup": "45848491",
+       "trace": "f898bcee1ca55724ae6a626ad8e7e2208121c642648161df7445ddfd109246b3",
+       "violations": "0"
+      }
+     ],
+     "series": {
+      "cpu": [
+       6.64
+      ],
+      "peak_GiB": [
+       0.7587356567382812
+      ],
+      "scan_s": [
+       2.779087787
+      ],
+      "seconds": [
+       5.94
+      ]
+     }
+    },
+    "audit-120-same-0": {
+     "archive": "c002cfe50ad4b70ba26335677e9fea1bd7f21b7d39bfb1a1bfb9a0d211bd2ad6",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "job": "137091319.5",
+     "passes": [
+      {
+       "active": "1",
+       "checked": "317665",
+       "cpu": "10.679696853999999",
+       "drops": "317665",
+       "gap": "0",
+       "groups": "5011",
+       "guarded": "17",
+       "hits": "0",
+       "initial": "-589330.97280111175",
+       "ns": "7496613297",
+       "peak": "1103360000",
+       "ranks": "cff8b1d41f0dab454ec00ef77628047cbfec8043b4756dc32b13853a2b734466",
+       "records": "317665",
+       "replay": "0",
+       "setup": "12056824",
+       "trace": "1791537eaffc840ebdf1c7e2e06dc7df79e182e7b06b6fa3712f95f8ae5cf130",
+       "violations": "0"
+      },
+      {
+       "active": "1",
+       "checked": "317665",
+       "cpu": "9.9444648960000013",
+       "drops": "317665",
+       "gap": "9.5229831542819738",
+       "groups": "5011",
+       "guarded": "34",
+       "hits": "314496",
+       "initial": "-589330.97280111175",
+       "ns": "7889095700",
+       "peak": "1110757376",
+       "ranks": "cff8b1d41f0dab454ec00ef77628047cbfec8043b4756dc32b13853a2b734466",
+       "records": "317665",
+       "replay": "1",
+       "setup": "326891145",
+       "trace": "1791537eaffc840ebdf1c7e2e06dc7df79e182e7b06b6fa3712f95f8ae5cf130",
+       "violations": "0"
+      }
+     ],
+     "series": {
+      "cpu": [
+       21.25
+      ],
+      "peak_GiB": [
+       1.0344734191894531
+      ],
+      "scan_s": [
+       15.385708997
+      ],
+      "seconds": [
+       16.02
+      ]
+     }
+    },
+    "audit-120-small-199710000": {
+     "archive": "de71a5c93aa09006276e3793e5d81fe077149f8aab194a65baadffd5e03606e7",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "job": "137091319.6",
+     "passes": [
+      {
+       "active": "1",
+       "checked": "226975",
+       "cpu": "11.729417393",
+       "drops": "226975",
+       "gap": "0",
+       "groups": "4670",
+       "guarded": "17",
+       "hits": "0",
+       "initial": "-589330.97280111175",
+       "ns": "8098918236",
+       "peak": "1106169856",
+       "ranks": "1335dd1adfb72b0d6e4e94d31e2c33870d190ffafb69d06d2d004e6734794964",
+       "records": "226975",
+       "replay": "0",
+       "setup": "11849979",
+       "trace": "8d685ff63a4c6632904006a9f8ad8fde1209b8265a4fe4fb58f250f2d4a01648",
+       "violations": "0"
+      },
+      {
+       "active": "1",
+       "checked": "226975",
+       "cpu": "11.651492188000001",
+       "drops": "226975",
+       "gap": "1.3286876690108329",
+       "groups": "4670",
+       "guarded": "34",
+       "hits": "51147",
+       "initial": "-589330.96494354203",
+       "ns": "9319120231",
+       "peak": "1111937024",
+       "ranks": "d1c5f799ff49d55d3fc07bd24a2cf28fcaa835a3e555f1548dc2238171516f75",
+       "records": "226975",
+       "replay": "1",
+       "setup": "348385906",
+       "trace": "657f728059e6c2d513f140a5811cf917de95b2f8976cbbae7aa94e7cedf7c458",
+       "violations": "0"
+      }
+     ],
+     "series": {
+      "cpu": [
+       25.400000000000002
+      ],
+      "peak_GiB": [
+       1.0355720520019531
+      ],
+      "scan_s": [
+       17.418038467
+      ],
+      "seconds": [
+       19.46
+      ]
+     }
+    },
+    "audit-1536-small-0": {
+     "archive": "4e1232b00ac1d7ebd2a4a4dbaf7fb1fb5606f9183eba10ef12938f147263b5c4",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "job": "137091319.3",
+     "passes": [
+      {
+       "active": "1",
+       "checked": "317736",
+       "cpu": "57.108115261999998",
+       "drops": "317736",
+       "gap": "0",
+       "groups": "5011",
+       "guarded": "17",
+       "hits": "0",
+       "initial": "-6648076.6960514719",
+       "ns": "18172798188",
+       "peak": "3605684224",
+       "ranks": "438d806691e9ff1b781f13397ceccb351ec53f6a2eb35c4a5fa0ab814904ca40",
+       "records": "317736",
+       "replay": "0",
+       "setup": "12761824",
+       "trace": "e199d7d3c934292aaba46de70684fa98382593816f10a13acc97b9afab80768d",
+       "violations": "0"
+      },
+      {
+       "active": "1",
+       "checked": "317736",
+       "cpu": "58.568081347000003",
+       "drops": "317736",
+       "gap": "1170.9691969798878",
+       "groups": "5011",
+       "guarded": "34",
+       "hits": "104",
+       "initial": "-6648076.6962022986",
+       "ns": "23668829182",
+       "peak": "3613786112",
+       "ranks": "1c8ccd71cefa5e4b3f5cc3a433ed0e2af429e3f94b141ad464f061f762f33de9",
+       "records": "317736",
+       "replay": "1",
+       "setup": "3994957436",
+       "trace": "3cd65ef2d6c8da0de19920612d23d742e076b7b49660fcaa2dfd1700264e4eb3",
+       "violations": "0"
+      }
+     ],
+     "series": {
+      "cpu": [
+       120.07000000000001
+      ],
+      "peak_GiB": [
+       3.3656005859375
+      ],
+      "scan_s": [
+       41.84162737
+      ],
+      "seconds": [
+       46.29
+      ]
+     }
+    },
+    "time-1536-dtl-0": {
+     "archive": "5f947b4c38706369e9c03db155a291929f2d57405817392f3e79c75933ecf4d1",
+     "cpu": "AMD EPYC 9654 96-Core Processor",
+     "job": "137091319.2",
+     "order": "BAABBAAB",
+     "passes": [
+      {
+       "active": "1",
+       "checked": "0",
+       "cpu": "36.110205284000003",
+       "drops": "635552",
+       "gap": "0",
+       "groups": "10022",
+       "guarded": "34",
+       "hits": "0",
+       "initial": "-6648076.6960514719",
+       "ns": "13707702481",
+       "peak": "11794280448",
+       "ranks": "7a89428a756bd62b664abcbeaeff80d15d8793607fcea8061b5d00e6cc705365",
+       "records": "635552",
+       "replay": "0",
+       "setup": "5741264",
+       "trace": "10281894012cfd62253791a85d907d2f77224f32dc522445ed38c481885f6043"
+      },
+      {
+       "active": "1",
+       "checked": "0",
+       "cpu": "33.773180137999994",
+       "drops": "635552",
+       "gap": "0",
+       "groups": "10022",
+       "guarded": "68",
+       "hits": "507504",
+       "initial": "-6648076.6960514095",
+       "ns": "14562839979",
+       "peak": "11794280448",
+       "ranks": "fb59dcb5866034713eb7ddada6699e0139c7e1dc6ad0d188b3cab6467b3f3687",
+       "records": "635552",
+       "replay": "1",
+       "setup": "4177745392",
+       "trace": "c459cc61158a2907a7e32160c9879acd2d3b08d3877b7c78a7f14bcfaf202cc8"
+      }
+     ],
+     "series": {
+      "cpu": [
+       71.89,
+       83.36999999999999,
+       87.2,
+       86.97999999999999,
+       79.43,
+       87.94,
+       85.36,
+       77.83
+      ],
+      "peak_GiB": [
+       10.98427963256836,
+       10.953903198242188,
+       10.954368591308594,
+       10.984699249267578,
+       10.984992980957031,
+       10.953987121582031,
+       10.95444107055664,
+       10.985054016113281
+      ],
+      "scan_s": [
+       28.27054246,
+       24.251981958,
+       23.173644779,
+       25.110540546,
+       25.602742084,
+       24.569060479,
+       25.498633804,
+       25.199678749
+      ],
+      "seconds": [
+       30.3,
+       26.23,
+       25.23,
+       27.4,
+       27.75,
+       26.69,
+       27.5,
+       27.19
+      ]
+     },
+     "stats": {
+      "cpu": [
+       87.2,
+       79.43,
+       0.9117853795688847
+      ],
+      "peak_GiB": [
+       10.954368591308594,
+       10.984992980957031,
+       1.0027945693768825
+      ],
+      "scan_s": [
+       24.569060479,
+       25.199678749,
+       1.0420724921851823
+      ],
+      "seconds": [
+       26.69,
+       27.4,
+       1.0397152491569877
+      ]
+     }
+    },
+    "time-1536-small-0": {
+     "archive": "c88b3880609542312b8f17e4a344fd77825edacf273f49ed0fc08f758a4bfb46",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "job": "137091319.1",
+     "order": "BAABBAAB",
+     "passes": [
+      {
+       "active": "1",
+       "checked": "0",
+       "cpu": "48.362407502000003",
+       "drops": "635552",
+       "gap": "0",
+       "groups": "10022",
+       "guarded": "34",
+       "hits": "0",
+       "initial": "-6648076.6960514719",
+       "ns": "10808266029",
+       "peak": "11787853824",
+       "ranks": "7a89428a756bd62b664abcbeaeff80d15d8793607fcea8061b5d00e6cc705365",
+       "records": "635552",
+       "replay": "0",
+       "setup": "13001937",
+       "trace": "10281894012cfd62253791a85d907d2f77224f32dc522445ed38c481885f6043"
+      },
+      {
+       "active": "1",
+       "checked": "0",
+       "cpu": "50.606936248000004",
+       "drops": "635552",
+       "gap": "0",
+       "groups": "10022",
+       "guarded": "68",
+       "hits": "104",
+       "initial": "-6648076.6962022986",
+       "ns": "14263045543",
+       "peak": "11790766080",
+       "ranks": "c65c0e1f23726a9aae49b5d33dd12f8e9c8ec94c17dbe77546680e22909bb39d",
+       "records": "635552",
+       "replay": "1",
+       "setup": "4114111916",
+       "trace": "938890f275bfeee34998b5e36723fa721b00b98b003df246dd82e98c7b11b1ec"
+      }
+     ],
+     "series": {
+      "cpu": [
+       104.91,
+       92.28,
+       99.57,
+       99.82,
+       89.45,
+       92.87,
+       92.88,
+       91.94
+      ],
+      "peak_GiB": [
+       10.981006622314453,
+       10.949691772460938,
+       10.951515197753906,
+       10.9810791015625,
+       10.98099136352539,
+       10.949634552001953,
+       10.948959350585938,
+       10.977630615234375
+      ],
+      "scan_s": [
+       25.071311572,
+       20.250535067,
+       20.524240531,
+       24.111445171,
+       24.370404079,
+       19.745366895,
+       21.719075416,
+       25.561123495
+      ],
+      "seconds": [
+       31.09,
+       24.82,
+       25.18,
+       28.51,
+       28.59,
+       24.38,
+       26.58,
+       29.89
+      ]
+     },
+     "stats": {
+      "cpu": [
+       92.88,
+       91.94,
+       0.989879414298019
+      ],
+      "peak_GiB": [
+       10.949634552001953,
+       10.98099136352539,
+       1.002699526346332
+      ],
+      "scan_s": [
+       20.524240531,
+       24.370404079,
+       1.1768974049498278
+      ],
+      "seconds": [
+       25.18,
+       28.59,
+       1.1322478157267672
+      ]
+     }
+    }
+   },
+   "driver_sha256": "d7e2f067ec94b84a9d19161fefd2e0ab58ab71b8bf1a4f9ee720bde8a761b60d",
+   "inputs_sha256": "dab243bd66dd59cb33cfe6aa0222b8e7ace5b3366e601c9ff0544c5f9f453a07",
+   "jobs": {
+    "137091319.1": {
+     "baseline": "744258438b935e3f64962b8d68a6299f13ba5929e0702fde422b48af3415d95c",
+     "executions": 8,
+     "name": "time-1536-small-0",
+     "program": "08dfde9bfb9adf00be47a7ff55261bf4bc916d4b1760c79702ca322123e96fb0",
+     "status": "finished"
+    },
+    "137091319.2": {
+     "baseline": "744258438b935e3f64962b8d68a6299f13ba5929e0702fde422b48af3415d95c",
+     "executions": 8,
+     "name": "time-1536-dtl-0",
+     "program": "08dfde9bfb9adf00be47a7ff55261bf4bc916d4b1760c79702ca322123e96fb0",
+     "status": "finished"
+    },
+    "137091319.3": {
+     "baseline": "744258438b935e3f64962b8d68a6299f13ba5929e0702fde422b48af3415d95c",
+     "executions": 1,
+     "name": "audit-1536-small-0",
+     "program": "08dfde9bfb9adf00be47a7ff55261bf4bc916d4b1760c79702ca322123e96fb0",
+     "status": "finished"
+    },
+    "137091319.4": {
+     "baseline": "744258438b935e3f64962b8d68a6299f13ba5929e0702fde422b48af3415d95c",
+     "executions": 1,
+     "name": "audit-120-large-399500000",
+     "program": "08dfde9bfb9adf00be47a7ff55261bf4bc916d4b1760c79702ca322123e96fb0",
+     "status": "finished"
+    },
+    "137091319.5": {
+     "baseline": "744258438b935e3f64962b8d68a6299f13ba5929e0702fde422b48af3415d95c",
+     "executions": 1,
+     "name": "audit-120-same-0",
+     "program": "08dfde9bfb9adf00be47a7ff55261bf4bc916d4b1760c79702ca322123e96fb0",
+     "status": "finished"
+    },
+    "137091319.6": {
+     "baseline": "744258438b935e3f64962b8d68a6299f13ba5929e0702fde422b48af3415d95c",
+     "executions": 1,
+     "name": "audit-120-small-199710000",
+     "program": "08dfde9bfb9adf00be47a7ff55261bf4bc916d4b1760c79702ca322123e96fb0",
+     "status": "finished"
+    }
+   },
+   "patch_sha256": "5e560884df2cefe08713ee87f6a3c51837b7bdfffa737299d301c10d6a4e2858",
+   "plan_sha256": "9261a05e37f146f0bd44db2e367b9dbf9248eb964d1a10b58e44c62e0a880c6e",
+   "planned_processes": 20,
+   "upload_sha256": "abcf13bbc67963153032e2620fcdb9656ddc06b86be7660a5e24852ac65b14f5",
+   "verified_processes": 20
+  },
+  "eta": {
+   "arms": [
+    "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c  runtime/plain",
+    "8e2e11c11d8dfa92d94828bb6e83d3ef4d7556e168c771e60d835048fec8a4d7  runtime/probe",
+    "5c5d7fd51bb780a529697b31baf9cc6283665168bb28533711b8e84d7b23a2a6  runtime/rankA",
+    "cd842ee728a58675260f4a631e8f744f7e3048094232525392479b213d2ce3bb  runtime/rankB"
+   ],
+   "base": "feaf16bb35351e0d0ca20b09be99ba9a9f822db0",
+   "build": 137094896,
+   "details": {
+    "floored-OG0000042-aa-T0": {
+     "R": "-3088.5153671427679",
+     "S": "-80424.734209326693",
+     "archive": "58f96a01983541fd370d8e45c624f33fb394851fcb6e65be05cdeecc675b90d7",
+     "charged": "14193",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "edge": "1",
+     "eta": "0.39326401791160281",
+     "grid": "0",
+     "initial": "-83513.734708397431",
+     "job": "137094897.8",
+     "joint": "-83513.249576469461",
+     "order": "BAABBAAB",
+     "pooled": "0",
+     "rows": "1001",
+     "series": {
+      "cpu": [
+       "9.197501",
+       "9.176539498",
+       "9.279374248",
+       "9.169857273",
+       "9.097161117",
+       "9.216991313",
+       "9.246208062",
+       "9.11234799"
+      ],
+      "peak_GiB": [
+       0.099609375,
+       0.099609375,
+       0.099609375,
+       0.099609375,
+       0.099609375,
+       0.099609375,
+       0.099609375,
+       0.099609375
+      ],
+      "seconds": [
+       9.45,
+       9.44,
+       9.54,
+       9.44,
+       9.36,
+       9.48,
+       9.51,
+       9.37
+      ],
+      "wall": [
+       "9.27022414934",
+       "9.25873277709",
+       "9.35971277114",
+       "9.25191558711",
+       "9.17642441951",
+       "9.29765483271",
+       "9.32657743338",
+       "9.19010283705"
+      ]
+     },
+     "sha256": "522812e21e88b5750278bb7cb7fe5fc6a31ab7447bb51716e871493b15ef7e08",
+     "skips": "0",
+     "stats": {
+      "cpu": [
+       9.246208062,
+       9.11234799,
+       0.9869989900249786
+      ],
+      "peak_GiB": [
+       0.099609375,
+       0.099609375,
+       1.0
+      ],
+      "screen": [
+       0.0,
+       0.0,
+       null
+      ],
+      "seconds": [
+       9.51,
+       9.37,
+       0.9873417721518987
+      ],
+      "wall": [
+       9.32657743338,
+       9.19010283705,
+       0.9869611837198452
+      ]
+     },
+     "violations": "0",
+     "workers": "1"
+    },
+    "floored-OG0000042-aa-T0.1": {
+     "R": "-2776.52512727566",
+     "S": "-80424.734209326693",
+     "archive": "2b5cbd0e62712f30316d47e97461cec55637832b61e81c7db060a8c26ff6e73d",
+     "charged": "23499",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "edge": "424",
+     "eta": "0.30175019858529772",
+     "grid": "9009",
+     "initial": "-83215.706152527797",
+     "job": "137094897.7",
+     "joint": "-83201.25933660235",
+     "order": "BAABBAAB",
+     "pooled": "1001",
+     "rows": "1001",
+     "series": {
+      "cpu": [
+       "24.065712297",
+       "23.652153928",
+       "23.733004284",
+       "24.048733844",
+       "23.878637835",
+       "23.71725922",
+       "23.809865571",
+       "24.020718299"
+      ],
+      "peak_GiB": [
+       0.12451171875,
+       0.12451171875,
+       0.12451171875,
+       0.123046875,
+       0.123046875,
+       0.12451171875,
+       0.123046875,
+       0.123046875
+      ],
+      "seconds": [
+       6.52,
+       6.36,
+       6.41,
+       6.51,
+       6.42,
+       6.4,
+       6.43,
+       6.47
+      ],
+      "wall": [
+       "6.33616786171",
+       "6.17708145734",
+       "6.22745695431",
+       "6.31631263439",
+       "6.23826176114",
+       "6.21451773681",
+       "6.24830847606",
+       "6.28334439639"
+      ]
+     },
+     "sha256": "d093344ffecc24ab78a5f4e1951fa10a8c35519c78d152af9e4663dec2d3202f",
+     "skips": "0",
+     "stats": {
+      "cpu": [
+       23.733004284,
+       24.020718299,
+       1.0088556874616215
+      ],
+      "peak_GiB": [
+       0.12451171875,
+       0.123046875,
+       0.9882352941176471
+      ],
+      "screen": [
+       0.115551642,
+       0.116828745,
+       1.0110522271937945
+      ],
+      "seconds": [
+       6.41,
+       6.47,
+       1.0062208398133747
+      ],
+      "wall": [
+       6.22745695431,
+       6.28334439639,
+       1.0056072648244303
+      ]
+     },
+     "violations": "0",
+     "workers": "4"
+    },
+    "floored-OG0000042-dna-T0": {
+     "R": "-3088.5153671619064",
+     "S": "-166062.88482459102",
+     "archive": "47abfb1aec7f0652f77091be9a750c5050ef92a17f8080a9edd54f199a165253",
+     "charged": "14498",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "edge": "1",
+     "eta": "0.39328158557246884",
+     "grid": "0",
+     "initial": "-169151.70261683778",
+     "job": "137094897.6",
+     "joint": "-169151.40019175294",
+     "order": "BAABBAAB",
+     "pooled": "0",
+     "rows": "1001",
+     "series": {
+      "cpu": [
+       "9.662280213",
+       "9.633517279",
+       "9.644231783",
+       "9.608530849",
+       "9.655654965",
+       "9.790663855",
+       "9.929531539",
+       "9.660198781"
+      ],
+      "peak_GiB": [
+       0.03515625,
+       0.03515625,
+       0.03515625,
+       0.03515625,
+       0.03515625,
+       0.03515625,
+       0.03515625,
+       0.03515625
+      ],
+      "seconds": [
+       9.8,
+       9.77,
+       9.77,
+       9.74,
+       9.8,
+       9.92,
+       10.07,
+       9.79
+      ],
+      "wall": [
+       "9.7332148999",
+       "9.70576663502",
+       "9.71218192857",
+       "9.6788766617",
+       "9.7334554987",
+       "9.86096151453",
+       "10.0073275855",
+       "9.72756884526"
+      ]
+     },
+     "sha256": "c4a749136cfc55ebeb5378085359ec0b388ae6c854d51844dc3e91cc3549c488",
+     "skips": "0",
+     "stats": {
+      "cpu": [
+       9.790663855,
+       9.655654965,
+       0.9862104457879991
+      ],
+      "peak_GiB": [
+       0.03515625,
+       0.03515625,
+       1.0
+      ],
+      "screen": [
+       0.0,
+       0.0,
+       null
+      ],
+      "seconds": [
+       9.92,
+       9.79,
+       0.9879032258064517
+      ],
+      "wall": [
+       9.86096151453,
+       9.72756884526,
+       0.9870696163206679
+      ]
+     },
+     "violations": "0",
+     "workers": "1"
+    },
+    "floored-OG0000042-dna-T0.1": {
+     "R": "-2776.5251272758137",
+     "S": "-166062.88482459102",
+     "archive": "559a16e2b3999ef3650d96fc106949e31c81fab67d4bccb225bb57fa497cf7b0",
+     "charged": "23687",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "edge": "424",
+     "eta": "0.30174950721713978",
+     "grid": "9009",
+     "initial": "-168852.65153129556",
+     "job": "137094897.5",
+     "joint": "-168839.40995186684",
+     "order": "BAABBAAB",
+     "pooled": "1001",
+     "rows": "1001",
+     "series": {
+      "cpu": [
+       "24.753724069",
+       "24.265993599",
+       "24.502713771",
+       "24.385361722",
+       "24.563469368",
+       "24.322700017",
+       "24.298402947",
+       "24.51825503"
+      ],
+      "peak_GiB": [
+       0.06005859375,
+       0.06005859375,
+       0.05859375,
+       0.05859375,
+       0.06005859375,
+       0.05859375,
+       0.06005859375,
+       0.05859375
+      ],
+      "seconds": [
+       6.59,
+       6.47,
+       6.53,
+       6.49,
+       6.53,
+       6.46,
+       6.48,
+       6.52
+      ],
+      "wall": [
+       "6.51780844387",
+       "6.40195123665",
+       "6.46087298822",
+       "6.42480854131",
+       "6.45620949846",
+       "6.395309343",
+       "6.41513802763",
+       "6.44635341316"
+      ]
+     },
+     "sha256": "c32fa7b4923af89ff40462bbfa2eb96df7563bd66a0db366a90d862e01d9263a",
+     "skips": "2",
+     "stats": {
+      "cpu": [
+       24.322700017,
+       24.51825503,
+       1.009048005479189
+      ],
+      "peak_GiB": [
+       0.05859375,
+       0.05859375,
+       1.0
+      ],
+      "screen": [
+       0.11508508,
+       0.116664002,
+       1.0138715139696322
+      ],
+      "seconds": [
+       6.48,
+       6.52,
+       1.0061728395061726
+      ],
+      "wall": [
+       6.41513802763,
+       6.44635341316,
+       1.0048658946067184
+      ]
+     },
+     "violations": "0",
+     "workers": "4"
+    },
+    "large-x1-a-aa-T0": {
+     "R": "-35720.54803724958",
+     "S": "-4352976.752413651",
+     "archive": "7c9151d23a40aba28f45587d3ed4bbdb44da3fe1e0a728437d851848becf417f",
+     "charged": "288082",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "edge": "2",
+     "eta": "0.53233859477851919",
+     "grid": "0",
+     "initial": "-4388707.0205004988",
+     "job": "137094897.4",
+     "joint": "-4388697.3004509006",
+     "order": "BAABBAAB",
+     "pooled": "19997",
+     "rows": "19997",
+     "series": {
+      "cpu": [
+       "11147.4569427",
+       "11077.7548665",
+       "10944.211095",
+       "10297.4275645",
+       "10479.3043436",
+       "10058.3249187",
+       "10373.3328816",
+       "9887.03048476"
+      ],
+      "peak_GiB": [
+       1.4105796813964844,
+       1.4105796813964844,
+       1.412017822265625,
+       1.4102401733398438,
+       1.4105796813964844,
+       1.4120216369628906,
+       1.4117774963378906,
+       1.412017822265625
+      ],
+      "seconds": [
+       1425.12,
+       1415.51,
+       1395.5,
+       1317.41,
+       1341.5,
+       1289.1,
+       1328.79,
+       1269.17
+      ],
+      "wall": [
+       "1422.10595054",
+       "1412.52415037",
+       "1393.02863669",
+       "1314.50221672",
+       "1338.52645539",
+       "1286.6516235",
+       "1325.95943971",
+       "1266.72575376"
+      ]
+     },
+     "sha256": "e51bd2dafc844e8c6a04cc863d4970bfb45acedae8e785c27d1870718f779931",
+     "skips": "0",
+     "stats": {
+      "cpu": [
+       10373.3328816,
+       10297.4275645,
+       0.9531199468492337
+      ],
+      "peak_GiB": [
+       1.412017822265625,
+       1.4105796813964844,
+       0.9989788006581063
+      ],
+      "screen": [
+       0.005905014,
+       0.005752865,
+       0.978425416404911
+      ],
+      "seconds": [
+       1328.79,
+       1317.41,
+       0.9551321126739365
+      ],
+      "wall": [
+       1325.95943971,
+       1314.50221672,
+       0.9553276788293352
+      ]
+     },
+     "violations": "0",
+     "workers": "8"
+    },
+    "large-x1-a-aa-T0.1": {
+     "R": "-37058.179293302179",
+     "S": "-4352976.752413651",
+     "archive": "b4cf99ae78bf0f80f2bfd5bf1de47d260ce2002fd2241b658b8cc83161994d6e",
+     "charged": "739970",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "edge": "2",
+     "eta": "0.53291591253345316",
+     "grid": "320211",
+     "initial": "-4390045.1444209348",
+     "job": "137094897.3",
+     "joint": "-4390034.9317069529",
+     "order": "BAABBAAB",
+     "pooled": "19997",
+     "rows": "19997",
+     "series": {
+      "cpu": [
+       "459.507472004",
+       "514.317089306",
+       "514.159827859",
+       "459.150258049",
+       "459.307206432",
+       "514.144899543",
+       "514.003390945",
+       "459.180573149"
+      ],
+      "peak_GiB": [
+       2.03717041015625,
+       2.0078697204589844,
+       2.00933837890625,
+       2.0371665954589844,
+       2.0357017517089844,
+       2.00787353515625,
+       2.00787353515625,
+       2.03717041015625
+      ],
+      "seconds": [
+       84.12,
+       114.17,
+       113.49,
+       86.18,
+       83.98,
+       113.3,
+       112.8,
+       83.96
+      ],
+      "wall": [
+       "77.8752434533",
+       "107.949376069",
+       "107.089487887",
+       "80.0506613338",
+       "77.7977870088",
+       "107.199972291",
+       "106.663815487",
+       "77.8979930151"
+      ]
+     },
+     "sha256": "20cc845a130897bf953a721c52ebf0c1725f7e63f6973d1417e023b63217609d",
+     "skips": "19988",
+     "stats": {
+      "cpu": [
+       514.144899543,
+       459.180573149,
+       0.8933415250525727
+      ],
+      "peak_GiB": [
+       2.00787353515625,
+       2.0371665954589844,
+       1.0138595464632034
+      ],
+      "screen": [
+       77.472045649,
+       48.311056584,
+       0.6259808252228948
+      ],
+      "seconds": [
+       113.3,
+       83.98,
+       0.7443262411347518
+      ],
+      "wall": [
+       107.089487887,
+       77.8979930151,
+       0.7303132056493336
+      ]
+     },
+     "violations": "0",
+     "workers": "8"
+    },
+    "large-x1-b-dna-T0": {
+     "R": "-35717.90714174688",
+     "S": "-7061479.9863519249",
+     "archive": "2a17f689071dfe65208b7f5a27d7361f735dac72aac87191502e093f175887c8",
+     "charged": "259963",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "edge": "2",
+     "eta": "0.47234838872041096",
+     "grid": "0",
+     "initial": "-7097219.2631934639",
+     "job": "137094897.2",
+     "joint": "-7097197.8934936719",
+     "order": "BAABBAAB",
+     "pooled": "19997",
+     "rows": "19997",
+     "series": {
+      "cpu": [
+       "12038.842909",
+       "10289.5680828",
+       "9333.69981536",
+       "9537.01638242",
+       "9788.3498405",
+       "9684.22083457",
+       "9961.53559164",
+       "9705.29087584"
+      ],
+      "peak_GiB": [
+       0.5337257385253906,
+       0.533477783203125,
+       0.533477783203125,
+       0.5342483520507812,
+       0.5334815979003906,
+       0.5343513488769531,
+       0.5340690612792969,
+       0.5343894958496094
+      ],
+      "seconds": [
+       1531.01,
+       1314.74,
+       1191.59,
+       1217.9,
+       1251.85,
+       1234.05,
+       1268.31,
+       1235.96
+      ],
+      "wall": [
+       "1528.87888104",
+       "1312.47582548",
+       "1189.4875424",
+       "1215.81346933",
+       "1249.6674532",
+       "1232.0124833",
+       "1266.2735678",
+       "1233.9432503"
+      ]
+     },
+     "sha256": "f20297cf1bf81f220dcf8d62cccf7d22c7a5f48f37848f2a07fff2d60458bfa3",
+     "skips": "0",
+     "stats": {
+      "cpu": [
+       9684.22083457,
+       9705.29087584,
+       1.0107524402539734
+      ],
+      "peak_GiB": [
+       0.5340690612792969,
+       0.5342483520507812,
+       1.0005999871431326
+      ],
+      "screen": [
+       0.005867512,
+       0.005915034,
+       1.0097986247415927
+      ],
+      "seconds": [
+       1234.05,
+       1235.96,
+       1.014424050889348
+      ],
+      "wall": [
+       1232.0124833,
+       1233.9432503,
+       1.0143301875097162
+      ]
+     },
+     "violations": "0",
+     "workers": "8"
+    },
+    "large-x1-b-dna-T0.1": {
+     "R": "-37053.886448105441",
+     "S": "-7061479.9863519249",
+     "archive": "2ecb2de01dd79569ed45ae747a31f39aa88806d1017220a421bb971786cbc975",
+     "charged": "739977",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "edge": "2",
+     "eta": "0.47348309067933569",
+     "grid": "326098",
+     "initial": "-7098556.2846005429",
+     "job": "137094897.1",
+     "joint": "-7098533.8728000307",
+     "order": "BAABBAAB",
+     "pooled": "19997",
+     "rows": "19997",
+     "series": {
+      "cpu": [
+       "463.443152565",
+       "524.411729577",
+       "524.29335631",
+       "462.898770686",
+       "463.030560618",
+       "523.926712917",
+       "524.623061351",
+       "464.134882216"
+      ],
+      "peak_GiB": [
+       2.1644744873046875,
+       2.138103485107422,
+       2.1337127685546875,
+       2.164470672607422,
+       2.1660194396972656,
+       2.133869171142578,
+       2.135761260986328,
+       2.1659393310546875
+      ],
+      "seconds": [
+       82.99,
+       107.87,
+       107.51,
+       81.97,
+       79.28,
+       107.48,
+       107.43,
+       80.35
+      ],
+      "wall": [
+       "77.7643047553",
+       "102.485283529",
+       "102.225536858",
+       "76.7188032549",
+       "74.094170264",
+       "102.304627079",
+       "102.136935191",
+       "74.9444209971"
+      ]
+     },
+     "sha256": "9608161c85d90160959284ab495cf47592024923d3656cc29fb1712943b58532",
+     "skips": "19986",
+     "stats": {
+      "cpu": [
+       524.29335631,
+       463.030560618,
+       0.8837697128288109
+      ],
+      "peak_GiB": [
+       2.133869171142578,
+       2.1659393310546875,
+       1.014415203632853
+      ],
+      "screen": [
+       77.473095752,
+       49.335404746,
+       0.6366155586305813
+      ],
+      "seconds": [
+       107.48,
+       80.35,
+       0.7479288839244158
+      ],
+      "wall": [
+       102.225536858,
+       74.9444209971,
+       0.7337641457221233
+      ]
+     },
+     "violations": "0",
+     "workers": "8"
+    }
+   },
+   "driver_sha256": "1165084de1136e9a17c27188c053b5883608084cb3f876795630bad4dd67cc21",
+   "inputs_sha256": "dab243bd66dd59cb33cfe6aa0222b8e7ace5b3366e601c9ff0544c5f9f453a07",
+   "jobs": {
+    "137094897.1": {
+     "baseline": "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c",
+     "executions": 8,
+     "name": "large-x1-b-dna-T0.1",
+     "program": "8e2e11c11d8dfa92d94828bb6e83d3ef4d7556e168c771e60d835048fec8a4d7",
+     "status": "finished"
+    },
+    "137094897.2": {
+     "baseline": "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c",
+     "executions": 8,
+     "name": "large-x1-b-dna-T0",
+     "program": "8e2e11c11d8dfa92d94828bb6e83d3ef4d7556e168c771e60d835048fec8a4d7",
+     "status": "finished"
+    },
+    "137094897.3": {
+     "baseline": "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c",
+     "executions": 8,
+     "name": "large-x1-a-aa-T0.1",
+     "program": "8e2e11c11d8dfa92d94828bb6e83d3ef4d7556e168c771e60d835048fec8a4d7",
+     "status": "finished"
+    },
+    "137094897.4": {
+     "baseline": "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c",
+     "executions": 8,
+     "name": "large-x1-a-aa-T0",
+     "program": "8e2e11c11d8dfa92d94828bb6e83d3ef4d7556e168c771e60d835048fec8a4d7",
+     "status": "finished"
+    },
+    "137094897.5": {
+     "baseline": "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c",
+     "executions": 8,
+     "name": "floored-OG0000042-dna-T0.1",
+     "program": "8e2e11c11d8dfa92d94828bb6e83d3ef4d7556e168c771e60d835048fec8a4d7",
+     "status": "finished"
+    },
+    "137094897.6": {
+     "baseline": "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c",
+     "executions": 8,
+     "name": "floored-OG0000042-dna-T0",
+     "program": "8e2e11c11d8dfa92d94828bb6e83d3ef4d7556e168c771e60d835048fec8a4d7",
+     "status": "finished"
+    },
+    "137094897.7": {
+     "baseline": "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c",
+     "executions": 8,
+     "name": "floored-OG0000042-aa-T0.1",
+     "program": "8e2e11c11d8dfa92d94828bb6e83d3ef4d7556e168c771e60d835048fec8a4d7",
+     "status": "finished"
+    },
+    "137094897.8": {
+     "baseline": "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c",
+     "executions": 8,
+     "name": "floored-OG0000042-aa-T0",
+     "program": "8e2e11c11d8dfa92d94828bb6e83d3ef4d7556e168c771e60d835048fec8a4d7",
+     "status": "finished"
+    }
+   },
+   "patch_sha256": "2a4e26f9d72443781d85b713fcbfdec7d87d91886dcb08bb3ecdfbf196eb305a",
+   "plan_sha256": "9f579a14a4726026147c817a410eb16dd4ca6278b48a804f60a92ebb6f6d0046",
+   "planned_processes": 64,
+   "upload_sha256": "e9e486391458f9e99838658f1fad94ea4bbea57727e60d0d4ffda377878a3cef",
+   "verified_processes": 64
+  },
+  "interval": {
+   "arms": [
+    "744258438b935e3f64962b8d68a6299f13ba5929e0702fde422b48af3415d95c  runtime/plain",
+    "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c  runtime/probe",
+    "983e7bdafe9899e12b474b5774bd449159e0c72ff57b435c088cb2b8287bec58  runtime/rankA",
+    "2d84a07654f0df8a06e2436d9946785ba52f1536d695a88a641265e71ecd2724  runtime/rankB"
+   ],
+   "base": "12df4859c63d9d49128bebf218cc202e50fe91a8",
+   "build": 137091362,
+   "details": {
+    "fixed-floored-OG0000042-aa": {
+     "accepted": 1,
+     "archive": "eb66967380f4ae0282578d72290d01d3966c0a0fb528c21dff2a80d9022190fe",
+     "branch": 0,
+     "candidates": 155000,
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "digest": "d47dea10f60f4461a86100f59f5e6207790b2788079e469de6accb7bddcf0a41",
+     "eval": 155000,
+     "job": "137091363.6",
+     "joint": -83293.235589476,
+     "order": "BAABBAAB",
+     "rec": -2685.8415074646614,
+     "seq": -80607.39408201133,
+     "series": {
+      "cpu": [
+       552.95,
+       557.36,
+       563.44,
+       562.3299999999999,
+       564.08,
+       575.6400000000001,
+       588.19,
+       558.04
+      ],
+      "drops": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "peak_GiB": [
+       0.33293914794921875,
+       0.33293914794921875,
+       0.3329429626464844,
+       0.33293914794921875,
+       0.33266448974609375,
+       0.332916259765625,
+       0.33293914794921875,
+       0.3329429626464844
+      ],
+      "seconds": [
+       557.82,
+       561.99,
+       568.17,
+       567.21,
+       568.92,
+       580.26,
+       592.97,
+       562.43
+      ],
+      "spr_s": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "spr": 1,
+     "start_rf": 6,
+     "stats": {
+      "cpu": [
+       575.6400000000001,
+       562.3299999999999,
+       0.9799180043082482,
+       3
+      ],
+      "peak_GiB": [
+       0.33293914794921875,
+       0.33293914794921875,
+       0.9999885424901752,
+       2
+      ],
+      "seconds": [
+       580.26,
+       567.21,
+       0.9804570365008789,
+       3
+      ],
+      "spr_s": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "stop": "max-evaluations",
+     "tree": "392f65c4093aa11e76ab2d4972fd019f890f4898e02798d21ec687171ba45887",
+     "truth_rf": null
+    },
+    "fixed-floored-OG0000042-dna": {
+     "accepted": 1,
+     "archive": "103477b0caa56dfe48e241aeab03f34e2f4cd9873cfe136cb889110c9e145b8e",
+     "branch": 0,
+     "candidates": 155000,
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "digest": "fe1fb9f1a8e4a18568188b2fa1c7347839455f60d215b183b5700ddbae0931d5",
+     "eval": 155000,
+     "job": "137091363.7",
+     "joint": -165049.4797951483,
+     "order": "BAABBAAB",
+     "rec": -2732.680803996518,
+     "seq": -162316.7989911518,
+     "series": {
+      "cpu": [
+       201.03,
+       200.94000000000003,
+       204.37,
+       200.18,
+       201.38,
+       200.89000000000001,
+       201.51999999999998,
+       202.31
+      ],
+      "drops": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "peak_GiB": [
+       0.30908203125,
+       0.30908203125,
+       0.30908203125,
+       0.30908203125,
+       0.30908203125,
+       0.3076171875,
+       0.3076171875,
+       0.30908203125
+      ],
+      "seconds": [
+       202.67,
+       202.49,
+       206.1,
+       201.77,
+       202.95,
+       202.5,
+       203.15,
+       203.95
+      ],
+      "spr_s": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "spr": 1,
+     "start_rf": 6,
+     "stats": {
+      "cpu": [
+       201.51999999999998,
+       201.38,
+       1.0024391458011845,
+       1
+      ],
+      "peak_GiB": [
+       0.3076171875,
+       0.30908203125,
+       1.0047619047619047,
+       0
+      ],
+      "seconds": [
+       203.15,
+       202.95,
+       1.0022222222222221,
+       1
+      ],
+      "spr_s": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "stop": "max-evaluations",
+     "tree": "392f65c4093aa11e76ab2d4972fd019f890f4898e02798d21ec687171ba45887",
+     "truth_rf": null
+    },
+    "fixed-mix-x1-b-dna": {
+     "accepted": 0,
+     "archive": "e5b7ecd5250caf15df8a97129bac730a159d11dfe12d2efbc5cb45b507202a85",
+     "branch": 0,
+     "candidates": 3220000,
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "digest": "64fcd78ed34229260e7632b2cff8cb12bf15266cbeb6ec09d9e25dea96cbf4c5",
+     "eval": 3220000,
+     "job": "137091363.4",
+     "joint": -6710307.608099144,
+     "order": "BAABBAAB",
+     "rec": -24982.77768232489,
+     "seq": -6685324.830416819,
+     "series": {
+      "cpu": [
+       76.69,
+       126.28999999999999,
+       122.93,
+       79.91,
+       94.39,
+       86.83,
+       138.2,
+       82.34
+      ],
+      "drops": [
+       3193799,
+       3115932,
+       3115932,
+       3193799,
+       3193799,
+       3115932,
+       3115932,
+       3193799
+      ],
+      "peak_GiB": [
+       10.454078674316406,
+       10.649829864501953,
+       10.650150299072266,
+       10.451141357421875,
+       10.452625274658203,
+       10.650306701660156,
+       10.654132843017578,
+       10.454334259033203
+      ],
+      "seconds": [
+       29.07,
+       43.09,
+       39.08,
+       24.48,
+       28.07,
+       34.68,
+       47.43,
+       30.65
+      ],
+      "spr_s": [
+       18.227897313,
+       28.55182853,
+       25.769466835000003,
+       14.957843392000001,
+       19.506554477,
+       22.870414098,
+       32.259071933,
+       18.196543926
+      ]
+     },
+     "spr": 0,
+     "start_rf": 0,
+     "stats": {
+      "cpu": [
+       122.93,
+       82.34,
+       0.6500447409094606,
+       2
+      ],
+      "peak_GiB": [
+       10.650306701660156,
+       10.452625274658203,
+       0.9813139781071704,
+       3
+      ],
+      "seconds": [
+       39.08,
+       28.07,
+       0.6462154754374868,
+       3
+      ],
+      "spr_s": [
+       25.769466835000003,
+       18.196543926,
+       0.5804483068188399,
+       3
+      ]
+     },
+     "stop": "max-evaluations",
+     "tree": "4f63430e60ccc58d2a126b0d60b2ac966876b00bf0ee6dd959b66e24e3e47f74",
+     "truth_rf": 4
+    },
+    "fixed-ml-x1-b-dna": {
+     "accepted": 0,
+     "archive": "3bf2fa8b9d15ffdcda061aa7fe3c7805efc17df4fe42f510db4d8fe1123b4d06",
+     "branch": 0,
+     "candidates": 680000,
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "digest": "d9101f980fd51ba636e581515ec437c46af3e31ae285a0c1f17954b6d3be0007",
+     "eval": 680000,
+     "job": "137091363.3",
+     "joint": -6648076.696051471,
+     "order": "BAABBAAB",
+     "rec": -24982.777682774744,
+     "seq": -6623093.918368696,
+     "series": {
+      "cpu": [
+       54.900000000000006,
+       53.45,
+       56.400000000000006,
+       49.05,
+       44.480000000000004,
+       50.61,
+       58.599999999999994,
+       56.769999999999996
+      ],
+      "drops": [
+       658301,
+       642654,
+       642654,
+       658301,
+       658301,
+       642654,
+       642654,
+       658301
+      ],
+      "peak_GiB": [
+       10.463428497314453,
+       10.647777557373047,
+       10.646488189697266,
+       10.462200164794922,
+       10.461406707763672,
+       10.64886474609375,
+       10.647743225097656,
+       10.462345123291016
+      ],
+      "seconds": [
+       14.5,
+       15.86,
+       17.56,
+       15.27,
+       14.63,
+       15.58,
+       19.72,
+       15.39
+      ],
+      "spr_s": [
+       6.469598007,
+       7.901169524,
+       8.804274302000001,
+       7.616829653000001,
+       7.108607763,
+       7.621841518,
+       10.595281089,
+       6.946791235
+      ]
+     },
+     "spr": 0,
+     "start_rf": 0,
+     "stats": {
+      "cpu": [
+       56.400000000000006,
+       49.05,
+       0.8788776921557006,
+       3
+      ],
+      "peak_GiB": [
+       10.647743225097656,
+       10.462200164794922,
+       0.9825880378698801,
+       3
+      ],
+      "seconds": [
+       17.56,
+       15.27,
+       0.8695899772209568,
+       3
+      ],
+      "spr_s": [
+       8.804274302000001,
+       7.108607763,
+       0.8651286172751049,
+       3
+      ]
+     },
+     "stop": "max-evaluations",
+     "tree": "e3ea829c3a4f4491c1a20fd805ed3f34b8b98eb0aaf7838107fc42199434a118",
+     "truth_rf": 4
+    },
+    "fixed-ml-x1-b-dna-long": {
+     "accepted": 0,
+     "archive": "e10beba6a5b3e513a79850cbbff199b4180511d46d61aafc9e00e649e5c05490",
+     "branch": 0,
+     "candidates": 3220000,
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "digest": "d9101f980fd51ba636e581515ec437c46af3e31ae285a0c1f17954b6d3be0007",
+     "eval": 3220000,
+     "job": "137091363.1",
+     "joint": -6648076.696051471,
+     "order": "BAABBAAB",
+     "rec": -24982.777682774744,
+     "seq": -6623093.918368696,
+     "series": {
+      "cpu": [
+       50.81,
+       84.06,
+       78.31,
+       44.5,
+       44.519999999999996,
+       72.34,
+       72.07,
+       45.629999999999995
+      ],
+      "drops": [
+       3193799,
+       3115932,
+       3115932,
+       3193799,
+       3193799,
+       3115932,
+       3115932,
+       3193799
+      ],
+      "peak_GiB": [
+       10.453536987304688,
+       10.648990631103516,
+       10.650379180908203,
+       10.453239440917969,
+       10.453670501708984,
+       10.6514892578125,
+       10.652584075927734,
+       10.452056884765625
+      ],
+      "seconds": [
+       13.41,
+       23.68,
+       23.47,
+       14.81,
+       14.89,
+       24.52,
+       24.74,
+       13.98
+      ],
+      "spr_s": [
+       6.765619678,
+       13.464530761,
+       13.171511641,
+       8.105598907000001,
+       8.243806483,
+       14.159546741000002,
+       14.415749974,
+       7.179340723
+      ]
+     },
+     "spr": 0,
+     "start_rf": 0,
+     "stats": {
+      "cpu": [
+       72.34,
+       44.519999999999996,
+       0.6154271495714679,
+       3
+      ],
+      "peak_GiB": [
+       10.6514892578125,
+       10.453239440917969,
+       0.9814280659431335,
+       3
+      ],
+      "seconds": [
+       24.52,
+       14.81,
+       0.6072593800978793,
+       3
+      ],
+      "spr_s": [
+       14.159546741000002,
+       8.105598907000001,
+       0.5822083597583994,
+       3
+      ]
+     },
+     "stop": "max-evaluations",
+     "tree": "e3ea829c3a4f4491c1a20fd805ed3f34b8b98eb0aaf7838107fc42199434a118",
+     "truth_rf": 4
+    },
+    "fixed-resume-large-x1-a-aa": {
+     "accepted": 1,
+     "archive": "83c051ff8ccd64b464dee0c39e36d250c1154ec47cad2cb60519d6fa931039d9",
+     "branch": 0,
+     "candidates": 680000,
+     "cpu": "AMD EPYC 9654 96-Core Processor",
+     "digest": "dab5b0bd9c289491876dedf05bbf70d01558fab1c147e4a05807aaae1ece3492",
+     "eval": 680000,
+     "job": "137091363.5",
+     "joint": -4221994.839689288,
+     "order": "BAABBAAB",
+     "rec": -25033.981643441202,
+     "seq": -4196960.858045847,
+     "series": {
+      "cpu": [
+       127.46,
+       118.99000000000001,
+       124.46,
+       124.24,
+       124.99000000000001,
+       122.77,
+       121.96,
+       123.66
+      ],
+      "drops": [
+       640538,
+       640538,
+       640538,
+       640538,
+       640538,
+       640538,
+       640538,
+       640538
+      ],
+      "peak_GiB": [
+       14.331539154052734,
+       14.33199691772461,
+       14.331562042236328,
+       14.33148193359375,
+       14.331829071044922,
+       14.332321166992188,
+       14.33157730102539,
+       14.333904266357422
+      ],
+      "seconds": [
+       47.83,
+       44.34,
+       46.17,
+       47.06,
+       48.32,
+       44.5,
+       44.8,
+       46.33
+      ],
+      "spr_s": [
+       28.573506329,
+       25.357749598,
+       27.853709543,
+       28.777525819,
+       28.505235197,
+       25.197461568,
+       26.196595196,
+       27.426882751
+      ]
+     },
+     "spr": 0,
+     "start_rf": 2,
+     "stats": {
+      "cpu": [
+       122.77,
+       124.24,
+       1.0139389963922598,
+       1
+      ],
+      "peak_GiB": [
+       14.33157730102539,
+       14.331829071044922,
+       0.9999944103341741,
+       2
+      ],
+      "seconds": [
+       44.8,
+       47.06,
+       1.0341517857142857,
+       0
+      ],
+      "spr_s": [
+       26.196595196,
+       28.505235197,
+       1.0469636433969807,
+       0
+      ]
+     },
+     "stop": "max-evaluations",
+     "tree": "431221180a879c0ac1cead5c988ab06efc990c7b3dc6741eb1f117d4f467af17",
+     "truth_rf": 8
+    },
+    "fixed-resume-large-x1-b-dna": {
+     "accepted": 0,
+     "archive": "615f68ba5fea64ce893c5b9fab1f4ee53bda9cb998e3b5057e3931d33b0b489b",
+     "branch": 0,
+     "candidates": 680000,
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "digest": "c3424a130f1be62c9c6f6e1b8d72a4bb1434e4331fa329c5bf5e36047ff18fe4",
+     "eval": 680000,
+     "job": "137091363.8",
+     "joint": -6726911.683588284,
+     "order": "BAABBAAB",
+     "rec": -24982.77768232489,
+     "seq": -6701928.905905959,
+     "series": {
+      "cpu": [
+       30.990000000000002,
+       30.93,
+       30.47,
+       30.39,
+       29.58,
+       29.75,
+       31.119999999999997,
+       32.01
+      ],
+      "drops": [
+       642654,
+       642654,
+       642654,
+       642654,
+       642654,
+       642654,
+       642654,
+       642654
+      ],
+      "peak_GiB": [
+       10.459545135498047,
+       10.45736312866211,
+       10.458000183105469,
+       10.45975112915039,
+       10.457759857177734,
+       10.459182739257812,
+       10.458515167236328,
+       10.457813262939453
+      ],
+      "seconds": [
+       12.15,
+       12.76,
+       12.15,
+       11.81,
+       12.33,
+       11.98,
+       12.24,
+       12.3
+      ],
+      "spr_s": [
+       4.8503996570000005,
+       5.218510918000001,
+       4.9719779090000005,
+       4.655972848,
+       5.263188678000001,
+       4.816630593,
+       5.049454923,
+       5.0105787070000005
+      ]
+     },
+     "spr": 0,
+     "start_rf": 0,
+     "stats": {
+      "cpu": [
+       30.47,
+       30.39,
+       0.9973744666885461,
+       2
+      ],
+      "peak_GiB": [
+       10.458515167236328,
+       10.457813262939453,
+       0.9999328868117844,
+       2
+      ],
+      "seconds": [
+       12.15,
+       12.3,
+       1.0049019607843137,
+       1
+      ],
+      "spr_s": [
+       4.9719779090000005,
+       5.0105787070000005,
+       0.9923009083964844,
+       2
+      ]
+     },
+     "stop": "max-evaluations",
+     "tree": "4f63430e60ccc58d2a126b0d60b2ac966876b00bf0ee6dd959b66e24e3e47f74",
+     "truth_rf": 4
+    },
+    "rank-ml-x1-b-dna": {
+     "archive": "9dbfae1d234b7bfcf1b33580abfe30273a69d0aab9ccc8eb25d0bf2635a0eb44",
+     "branches": "238",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "digest": "35684b9b4bd264706ba54ce02b3743ef383737bcfb3e718fb51d92428d63ed56",
+     "eval": "3458030",
+     "job": "137091363.2",
+     "joint": "-6648076.6959914044",
+     "order": "BAABBAAB",
+     "rec": "-24982.777682774744",
+     "seq": "-6623093.9183086297",
+     "series": {
+      "cpu": [
+       96.49000000000001,
+       130.60000000000002,
+       128.09,
+       101.13,
+       100.01,
+       132.39,
+       129.61,
+       89.88000000000001
+      ],
+      "drops": [
+       "3192276",
+       "3176828",
+       "3176828",
+       "3192276",
+       "3192276",
+       "3176828",
+       "3176828",
+       "3192276"
+      ],
+      "peak_GiB": [
+       10.805301666259766,
+       10.975406646728516,
+       10.976043701171875,
+       10.802986145019531,
+       10.806503295898438,
+       10.977210998535156,
+       10.97671127319336,
+       10.804939270019531
+      ],
+      "search_s": [
+       42.763079449,
+       48.598148992000006,
+       47.467126956,
+       40.173439342,
+       42.842081564000004,
+       47.725387956000006,
+       48.000775172000004,
+       43.083971469000005
+      ],
+      "seconds": [
+       43.26,
+       49.11,
+       47.97,
+       40.68,
+       43.35,
+       48.24,
+       48.52,
+       43.6
+      ],
+      "spr_s": [
+       16.728471571,
+       22.585133449,
+       21.310370938000002,
+       14.277009809,
+       16.686572875,
+       21.62022525,
+       21.73182642,
+       16.938009799
+      ]
+     },
+     "spr": "3201025",
+     "stats": {
+      "cpu": [
+       129.61,
+       100.01,
+       0.7554195936248963,
+       3
+      ],
+      "peak_GiB": [
+       10.97671127319336,
+       10.804939270019531,
+       0.9843512324503497,
+       3
+      ],
+      "search_s": [
+       47.725387956000006,
+       42.842081564000004,
+       0.8975682437339452,
+       3
+      ],
+      "seconds": [
+       48.24,
+       43.35,
+       0.898598516075845,
+       3
+      ],
+      "spr_s": [
+       21.62022525,
+       16.686572875,
+       0.7718038402490741,
+       3
+      ]
+     },
+     "stop": "max-wall-seconds",
+     "tree": "3ebaa844e90b560b71bc7627c5683de855b8afd1d9de604b72bf1a548d802e77"
+    }
+   },
+   "driver_sha256": "0c3cd2234765dbbf1f68b669f6c8b93f913423e2d80b52c8b747c1875d57ffb6",
+   "inputs_sha256": "dab243bd66dd59cb33cfe6aa0222b8e7ace5b3366e601c9ff0544c5f9f453a07",
+   "jobs": {
+    "137091363.1": {
+     "baseline": "744258438b935e3f64962b8d68a6299f13ba5929e0702fde422b48af3415d95c",
+     "executions": 8,
+     "name": "fixed-ml-x1-b-dna-long",
+     "program": "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c",
+     "status": "finished"
+    },
+    "137091363.2": {
+     "baseline": "744258438b935e3f64962b8d68a6299f13ba5929e0702fde422b48af3415d95c",
+     "executions": 8,
+     "name": "rank-ml-x1-b-dna",
+     "program": "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c",
+     "status": "finished"
+    },
+    "137091363.3": {
+     "baseline": "744258438b935e3f64962b8d68a6299f13ba5929e0702fde422b48af3415d95c",
+     "executions": 8,
+     "name": "fixed-ml-x1-b-dna",
+     "program": "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c",
+     "status": "finished"
+    },
+    "137091363.4": {
+     "baseline": "744258438b935e3f64962b8d68a6299f13ba5929e0702fde422b48af3415d95c",
+     "executions": 8,
+     "name": "fixed-mix-x1-b-dna",
+     "program": "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c",
+     "status": "finished"
+    },
+    "137091363.5": {
+     "baseline": "744258438b935e3f64962b8d68a6299f13ba5929e0702fde422b48af3415d95c",
+     "executions": 8,
+     "name": "fixed-resume-large-x1-a-aa",
+     "program": "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c",
+     "status": "finished"
+    },
+    "137091363.6": {
+     "baseline": "744258438b935e3f64962b8d68a6299f13ba5929e0702fde422b48af3415d95c",
+     "executions": 8,
+     "name": "fixed-floored-OG0000042-aa",
+     "program": "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c",
+     "status": "finished"
+    },
+    "137091363.7": {
+     "baseline": "744258438b935e3f64962b8d68a6299f13ba5929e0702fde422b48af3415d95c",
+     "executions": 8,
+     "name": "fixed-floored-OG0000042-dna",
+     "program": "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c",
+     "status": "finished"
+    },
+    "137091363.8": {
+     "baseline": "744258438b935e3f64962b8d68a6299f13ba5929e0702fde422b48af3415d95c",
+     "executions": 8,
+     "name": "fixed-resume-large-x1-b-dna",
+     "program": "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c",
+     "status": "finished"
+    }
+   },
+   "patch_sha256": "55d9fc70fed88c4f30e4b689036b527c9035598dd919305505ec40f94e8e20ab",
+   "plan_sha256": "5bb6c2af6c1d0e284f8445b07d55b60eca727f9152323a5f83715b426ed0c2de",
+   "planned_processes": 64,
+   "upload_sha256": "e5d1911ec244e45367f1412dd7e97efa2aa89cf320155dec94ebd55f6cb95413",
+   "verified_processes": 64
+  },
+  "joineta": {
+   "arms": [
+    "41f7b101952776558bfd24653597eb9248ee220b31e3c81fed4e9488df307189  runtime/plain",
+    "06b34c2a036ca82e50af3ed167fbe611a851e6654789d7d2454bd0ac8c65288a  runtime/probe",
+    "9ce76cdce36550c686c962cae08524e370701a0e342ea9a7be9cf2d5f8ea6303  runtime/rankA",
+    "bb1684f3bd9e3d6bfe5a3ce3928f77596237b56da05e1f73a389870b68e48bd7  runtime/rankB"
+   ],
+   "base": "4d5dec01a45e72695a001d92a567632470e218f1",
+   "build": 137096172,
+   "details": {
+    "large-x1-a-aa-T0-eta0": {
+     "R": "-35720.54803724958",
+     "S": "-4352976.752413651",
+     "archive": "790dd7a0e5b8200d4d4d2ecf17b38fda5cac00df9bef57a9280d61be71b86f74",
+     "charged": "1722",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "edge": "2",
+     "eta": "0.53233859477851919",
+     "grid": "0",
+     "initial": "-4389686.6185827842",
+     "job": "137096173.5",
+     "joint": "-4388697.3004509006",
+     "order": "BAABBAAB",
+     "pooled": "128",
+     "rows": "128",
+     "series": {
+      "cpu": [
+       "83.676315474",
+       "83.108467663",
+       "83.294131664",
+       "83.215468235",
+       "81.659612965",
+       "84.97948174",
+       "84.542939327",
+       "81.893874014"
+      ],
+      "peak_GiB": [
+       1.398101806640625,
+       1.3990821838378906,
+       1.3988380432128906,
+       1.3983497619628906,
+       1.398834228515625,
+       1.3991355895996094,
+       1.399322509765625,
+       1.3993263244628906
+      ],
+      "seconds": [
+       13.9,
+       13.73,
+       13.92,
+       13.64,
+       13.47,
+       14.34,
+       16.25,
+       13.4
+      ],
+      "wall": [
+       "11.1877046051",
+       "11.0744614098",
+       "11.3125796877",
+       "11.0336218523",
+       "10.893783628",
+       "11.6891407492",
+       "13.7013514079",
+       "10.7733878428"
+      ]
+     },
+     "sha256": "09377b63d1d14663bf0706e04cc60bf45baee70b953cc6564745b9d883bbd45b",
+     "skips": "0",
+     "stats": {
+      "cpu": [
+       84.542939327,
+       81.893874014,
+       0.968666037234005
+      ],
+      "peak_GiB": [
+       1.3991355895996094,
+       1.398834228515625,
+       0.999784609092768
+      ],
+      "screen": [
+       0.00594951,
+       0.00606687,
+       0.9848437688073332
+      ],
+      "seconds": [
+       14.34,
+       13.47,
+       0.9393305439330545
+      ],
+      "wall": [
+       11.6891407492,
+       10.893783628,
+       0.9319576059297229
+      ]
+     },
+     "violations": "0",
+     "workers": "8"
+    },
+    "large-x1-a-aa-T0-etaPlus": {
+     "R": "-35720.54803724958",
+     "S": "-4352976.752413651",
+     "archive": "06b52a93454de75ea32a7ea53ae9e90873f31e9bbb74d986440937f2c1390203",
+     "charged": "1850",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "edge": "2",
+     "eta": "0.53233859477851919",
+     "grid": "0",
+     "initial": "-4388741.4954605764",
+     "job": "137096173.6",
+     "joint": "-4388697.3004509006",
+     "order": "BAABBAAB",
+     "pooled": "128",
+     "rows": "128",
+     "series": {
+      "cpu": [
+       "75.796439177",
+       "77.087944045",
+       "74.17335493",
+       "76.835751578",
+       "75.112901445",
+       "74.484377825",
+       "74.16576185",
+       "73.46545439"
+      ],
+      "peak_GiB": [
+       1.411041259765625,
+       1.4120216369628906,
+       1.4120216369628906,
+       1.412017822265625,
+       1.412017822265625,
+       1.4120216369628906,
+       1.4120216369628906,
+       1.4120216369628906
+      ],
+      "seconds": [
+       12.21,
+       13.15,
+       11.96,
+       13.66,
+       12.35,
+       12.0,
+       13.71,
+       13.06
+      ],
+      "wall": [
+       "9.77363829222",
+       "10.7471386418",
+       "9.54470217507",
+       "11.2316060923",
+       "9.95209053345",
+       "9.59085916076",
+       "11.3101246543",
+       "10.6457788171"
+      ]
+     },
+     "sha256": "db3727544b2713b76769f47abb9521ce874d2c26a7678b8cbb534f281349efdf",
+     "skips": "0",
+     "stats": {
+      "cpu": [
+       74.17335493,
+       75.112901445,
+       1.0084383281213238
+      ],
+      "peak_GiB": [
+       1.4120216369628906,
+       1.412017822265625,
+       0.9999972984144394
+      ],
+      "screen": [
+       0.005897403,
+       0.005840489,
+       0.9823296385245501
+      ],
+      "seconds": [
+       12.0,
+       13.06,
+       1.0291666666666666
+      ],
+      "wall": [
+       9.59085916076,
+       10.6457788171,
+       1.0376641306722492
+      ]
+     },
+     "violations": "0",
+     "workers": "8"
+    },
+    "large-x1-a-aa-positive": {
+     "R": "-37058.179293302179",
+     "S": "-4352976.752413651",
+     "archive": "86423848a14c9a152179734b9a0688075a2f0d198d62adfb0714450b53281fe8",
+     "charged": "739970",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "edge": "2",
+     "eta": "0.53291591253345316",
+     "grid": "320211",
+     "initial": "-4390045.1444209348",
+     "job": "137096173.4",
+     "joint": "-4390034.9317069529",
+     "order": "BAABBAAB",
+     "pooled": "19997",
+     "rows": "19997",
+     "series": {
+      "cpu": [
+       "465.223934883",
+       "514.187501914",
+       "515.856454819",
+       "465.749464684",
+       "465.411771364",
+       "513.947737893",
+       "514.09517983",
+       "465.048283266"
+      ],
+      "peak_GiB": [
+       2.038562774658203,
+       2.009979248046875,
+       2.0093765258789062,
+       2.0362167358398438,
+       2.036792755126953,
+       2.010334014892578,
+       2.0110244750976562,
+       2.034618377685547
+      ],
+      "seconds": [
+       92.49,
+       113.68,
+       114.08,
+       84.93,
+       85.0,
+       112.49,
+       112.5,
+       84.8
+      ],
+      "wall": [
+       "86.5654994491",
+       "107.627956983",
+       "108.01738653",
+       "79.3001459772",
+       "79.3886930617",
+       "106.853945194",
+       "106.848828873",
+       "79.1776908785"
+      ]
+     },
+     "sha256": "20cc845a130897bf953a721c52ebf0c1725f7e63f6973d1417e023b63217609d",
+     "skips": "19988",
+     "stats": {
+      "cpu": [
+       514.09517983,
+       465.411771364,
+       0.9045956887200951
+      ],
+      "peak_GiB": [
+       2.010334014892578,
+       2.0362167358398438,
+       1.0131613652449634
+      ],
+      "screen": [
+       77.435330854,
+       49.24466294,
+       0.6281782058594677
+      ],
+      "seconds": [
+       112.5,
+       84.93,
+       0.7537777777777778
+      ],
+      "wall": [
+       106.853945194,
+       79.3001459772,
+       0.7410253506157771
+      ]
+     },
+     "violations": "0",
+     "workers": "8"
+    },
+    "large-x1-b-dna-T0-eta0": {
+     "R": "-35717.90714174688",
+     "S": "-7061479.9863519249",
+     "archive": "f093de61eaab08591a06d00b9e0481cfdf7b01a4b584772c778e5b34766e9bf1",
+     "charged": "1536",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "edge": "2",
+     "eta": "0.47234838872041096",
+     "grid": "0",
+     "initial": "-7098070.8009461621",
+     "job": "137096173.2",
+     "joint": "-7097197.8934936719",
+     "order": "BAABBAAB",
+     "pooled": "128",
+     "rows": "128",
+     "series": {
+      "cpu": [
+       "61.410776297",
+       "62.782976791",
+       "62.589646841",
+       "62.41253362",
+       "59.683542769",
+       "61.559033307",
+       "62.112373302",
+       "62.137475978"
+      ],
+      "peak_GiB": [
+       0.5212440490722656,
+       0.5217552185058594,
+       0.5220947265625,
+       0.5215263366699219,
+       0.52178955078125,
+       0.5210647583007812,
+       0.5218086242675781,
+       0.5218467712402344
+      ],
+      "seconds": [
+       9.92,
+       10.93,
+       10.27,
+       10.66,
+       9.71,
+       10.4,
+       10.64,
+       10.94
+      ],
+      "wall": [
+       "7.9288480049",
+       "8.94277516287",
+       "8.2831264101",
+       "8.65219639242",
+       "7.72104009055",
+       "8.41737259831",
+       "8.65037299693",
+       "8.94709008373"
+      ]
+     },
+     "sha256": "1b62e86b39e98a3236dad98336b5cfc11a1442b3a2eda30713196ab92ce78bbc",
+     "skips": "0",
+     "stats": {
+      "cpu": [
+       62.112373302,
+       62.137475978,
+       0.9971702473182198
+      ],
+      "peak_GiB": [
+       0.5218086242675781,
+       0.52178955078125,
+       1.0000731052935543
+      ],
+      "screen": [
+       0.005851205,
+       0.005821493,
+       0.9949220716074723
+      ],
+      "seconds": [
+       10.4,
+       10.66,
+       1.0281954887218043
+      ],
+      "wall": [
+       8.41737259831,
+       8.65219639242,
+       1.0343010742895484
+      ]
+     },
+     "violations": "0",
+     "workers": "8"
+    },
+    "large-x1-b-dna-T0-etaPlus": {
+     "R": "-35717.90714174688",
+     "S": "-7061479.9863519249",
+     "archive": "b24dae5aa78e464fe37ebe897448aba5c5f3b9c832a3148ab9c37619be6230c8",
+     "charged": "1664",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "edge": "2",
+     "eta": "0.47234838872041096",
+     "grid": "0",
+     "initial": "-7097219.2631934639",
+     "job": "137096173.3",
+     "joint": "-7097197.8934936719",
+     "order": "BAABBAAB",
+     "pooled": "128",
+     "rows": "128",
+     "series": {
+      "cpu": [
+       "64.527673306",
+       "61.617026007",
+       "61.99207624",
+       "62.228749573",
+       "61.735781462",
+       "61.508573669",
+       "61.512808828",
+       "62.483610983"
+      ],
+      "peak_GiB": [
+       0.5334815979003906,
+       0.533477783203125,
+       0.5334815979003906,
+       0.5345306396484375,
+       0.5320167541503906,
+       0.5328025817871094,
+       0.5338554382324219,
+       0.5333671569824219
+      ],
+      "seconds": [
+       10.89,
+       10.13,
+       10.18,
+       10.53,
+       11.46,
+       10.98,
+       10.04,
+       10.4
+      ],
+      "wall": [
+       "8.72048603185",
+       "8.00179316662",
+       "8.06381855439",
+       "8.39611078613",
+       "9.33391224034",
+       "8.87432084512",
+       "7.99228375405",
+       "8.28831432201"
+      ]
+     },
+     "sha256": "464e7efd6c15d810102c170bb294db311c2b2cbfe3872ed321976a02834fb81e",
+     "skips": "0",
+     "stats": {
+      "cpu": [
+       61.512808828,
+       62.228749573,
+       1.0038177997472406
+      ],
+      "peak_GiB": [
+       0.5334815979003906,
+       0.5333671569824219,
+       0.9990853680321836
+      ],
+      "screen": [
+       0.005779201,
+       0.005742167,
+       0.9960183422187822
+      ],
+      "seconds": [
+       10.18,
+       10.53,
+       1.0358565737051795
+      ],
+      "wall": [
+       8.06381855439,
+       8.39611078613,
+       1.0412078011798886
+      ]
+     },
+     "violations": "0",
+     "workers": "8"
+    },
+    "large-x1-b-dna-positive": {
+     "R": "-37053.886448105441",
+     "S": "-7061479.9863519249",
+     "archive": "2533876513ebd834e05d69aae83d5f5b964348452eda4af9baabf20e9053c629",
+     "charged": "739977",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "edge": "2",
+     "eta": "0.47348309067933569",
+     "grid": "326098",
+     "initial": "-7098556.2846005429",
+     "job": "137096173.1",
+     "joint": "-7098533.8728000307",
+     "order": "BAABBAAB",
+     "pooled": "19997",
+     "rows": "19997",
+     "series": {
+      "cpu": [
+       "469.2238247",
+       "524.778092562",
+       "525.394180058",
+       "469.16530068",
+       "468.751073835",
+       "525.661846193",
+       "525.053772637",
+       "469.109406014"
+      ],
+      "peak_GiB": [
+       2.1695823669433594,
+       2.1350746154785156,
+       2.1357650756835938,
+       2.1666717529296875,
+       2.16693115234375,
+       2.1343307495117188,
+       2.135448455810547,
+       2.1680679321289062
+      ],
+      "seconds": [
+       80.95,
+       112.85,
+       107.48,
+       80.07,
+       80.63,
+       109.79,
+       107.66,
+       80.64
+      ],
+      "wall": [
+       "75.6923199901",
+       "107.643188662",
+       "102.287956249",
+       "74.8070142856",
+       "75.3998315483",
+       "104.599556439",
+       "102.459586961",
+       "75.4347801507"
+      ]
+     },
+     "sha256": "9608161c85d90160959284ab495cf47592024923d3656cc29fb1712943b58532",
+     "skips": "19986",
+     "stats": {
+      "cpu": [
+       525.394180058,
+       469.109406014,
+       0.892977726986255
+      ],
+      "peak_GiB": [
+       2.135448455810547,
+       2.16693115234375,
+       1.015274297500277
+      ],
+      "screen": [
+       77.60791608,
+       50.044529089,
+       0.6404881389094211
+      ],
+      "seconds": [
+       107.66,
+       80.63,
+       0.7449758094529214
+      ],
+      "wall": [
+       102.459586961,
+       75.3998315483,
+       0.7313374616997623
+      ]
+     },
+     "violations": "0",
+     "workers": "8"
+    }
+   },
+   "driver_sha256": "1165084de1136e9a17c27188c053b5883608084cb3f876795630bad4dd67cc21",
+   "inputs_sha256": "dab243bd66dd59cb33cfe6aa0222b8e7ace5b3366e601c9ff0544c5f9f453a07",
+   "jobs": {
+    "137096173.1": {
+     "baseline": "41f7b101952776558bfd24653597eb9248ee220b31e3c81fed4e9488df307189",
+     "executions": 8,
+     "name": "large-x1-b-dna-positive",
+     "program": "06b34c2a036ca82e50af3ed167fbe611a851e6654789d7d2454bd0ac8c65288a",
+     "status": "finished"
+    },
+    "137096173.2": {
+     "baseline": "41f7b101952776558bfd24653597eb9248ee220b31e3c81fed4e9488df307189",
+     "executions": 8,
+     "name": "large-x1-b-dna-T0-eta0",
+     "program": "06b34c2a036ca82e50af3ed167fbe611a851e6654789d7d2454bd0ac8c65288a",
+     "status": "finished"
+    },
+    "137096173.3": {
+     "baseline": "41f7b101952776558bfd24653597eb9248ee220b31e3c81fed4e9488df307189",
+     "executions": 8,
+     "name": "large-x1-b-dna-T0-etaPlus",
+     "program": "06b34c2a036ca82e50af3ed167fbe611a851e6654789d7d2454bd0ac8c65288a",
+     "status": "finished"
+    },
+    "137096173.4": {
+     "baseline": "41f7b101952776558bfd24653597eb9248ee220b31e3c81fed4e9488df307189",
+     "executions": 8,
+     "name": "large-x1-a-aa-positive",
+     "program": "06b34c2a036ca82e50af3ed167fbe611a851e6654789d7d2454bd0ac8c65288a",
+     "status": "finished"
+    },
+    "137096173.5": {
+     "baseline": "41f7b101952776558bfd24653597eb9248ee220b31e3c81fed4e9488df307189",
+     "executions": 8,
+     "name": "large-x1-a-aa-T0-eta0",
+     "program": "06b34c2a036ca82e50af3ed167fbe611a851e6654789d7d2454bd0ac8c65288a",
+     "status": "finished"
+    },
+    "137096173.6": {
+     "baseline": "41f7b101952776558bfd24653597eb9248ee220b31e3c81fed4e9488df307189",
+     "executions": 8,
+     "name": "large-x1-a-aa-T0-etaPlus",
+     "program": "06b34c2a036ca82e50af3ed167fbe611a851e6654789d7d2454bd0ac8c65288a",
+     "status": "finished"
+    }
+   },
+   "patch_sha256": "2a4e26f9d72443781d85b713fcbfdec7d87d91886dcb08bb3ecdfbf196eb305a",
+   "plan_sha256": "ef672353411d91c0ce7ad6430dd06f88e4659ace9e27f9285f9291722d2a0f4b",
+   "planned_processes": 48,
+   "upload_sha256": "9a48d223b43e6ec007dc82e7d3aee71f658031172640566b0706e2671adc483d",
+   "verified_processes": 48
+  },
+  "jointreuse": {
+   "arms": [
+    "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c  runtime/plain",
+    "7279831f4b776adcfcf7e5e1b29d11822644c2a6acaf9f61228722824bc4690a  runtime/probe",
+    "84b3620be024a2c1fc1832ec51e52f3ea7c094df584d27ac6e30bb041add698e  runtime/rankA",
+    "f93c5bb113d7ae8a20b33ba820dd10adb4ad4a76f2eed81e5a466a3ec4fc72b3  runtime/rankB"
+   ],
+   "base": "feaf16bb35351e0d0ca20b09be99ba9a9f822db0",
+   "build": 137093356,
+   "details": {
+    "large-audit": {
+     "archive": "73e4e4ae640a38e4fa49379d591f64c39176379733176c68ab88ab95971be233",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "job": "137093357.4",
+     "passes": [
+      {
+       "active": "1",
+       "checked": "319283",
+       "covered": "144719",
+       "cpu": "63.640853178000008",
+       "drops": "319283",
+       "early": "246336",
+       "floors": "cfd1f92391ec18733e113c2dbe63d455c6dfd6c2cf09acb63a07edc893c64fd4",
+       "gap": "1263.0358388051391",
+       "grouped": "144719",
+       "hits": "0",
+       "initial": "-6648076.6960514719",
+       "ns": "22950769103",
+       "ordered": "b0f83d5ea5ba87806facbb017c26c70e63232dff61d6327e2a65a15f1a1deee9",
+       "peak": "3595657216",
+       "ranks": "8c48182b84ff044067e40045e2158962b6cf5d7cfad2bf3c5d4700258d22512d",
+       "rechecks": "0",
+       "records": "36021",
+       "replay": "0",
+       "survivors": "906e7483335aa13e00e9d08a4fe44651b01128df3658134d3a164dedfc20823d",
+       "violations": "0"
+      },
+      {
+       "active": "0",
+       "checked": "317736",
+       "covered": "144719",
+       "cpu": "61.625754419999993",
+       "drops": "317736",
+       "early": "0",
+       "floors": "ebd6e2e690cdf82e6cb37e723ca75b6a2f6bf6d63004bb87aafce91a9e75c686",
+       "gap": "0",
+       "grouped": "0",
+       "hits": "0",
+       "initial": "-6747132.9382768981",
+       "ns": "22458357420",
+       "ordered": "4ed0264e1a25317e9239ed51a14c197ecd7791483c6c2d18ac552b602615f6c3",
+       "peak": "3615920128",
+       "ranks": "cc0414cf1a828b1fb12c8787ebcabe012717ed3f41a26b3c4c690710d6a39995",
+       "rechecks": "0",
+       "records": "36021",
+       "replay": "1",
+       "survivors": "70a6034f1e35c716143a44aa006427931b61420223f7483804adf192f8a77b43",
+       "violations": "0"
+      }
+     ],
+     "series": {
+      "cpu": [
+       128.23000000000002,
+       128.85
+      ],
+      "peak_GiB": [
+       3.3336944580078125,
+       3.3675880432128906
+      ],
+      "scan_s": [
+       45.088249029,
+       45.409126523
+      ],
+      "seconds": [
+       49.04,
+       49.14
+      ]
+     }
+    },
+    "large-time": {
+     "archive": "72ced40c03e9ce83f028a88118737ecc0dbee926610ec525bf13524de58b5906",
+     "cpu": "AMD EPYC 9654 96-Core Processor",
+     "job": "137093357.3",
+     "order": "BAABBAAB",
+     "passes": [
+      {
+       "active": "1",
+       "checked": "0",
+       "covered": "1146723",
+       "cpu": "43.090064843999997",
+       "drops": "1596854",
+       "early": "1517555",
+       "gap": "0",
+       "grouped": "1210991",
+       "hits": "0",
+       "initial": "-6648076.6960514719",
+       "ns": "14450626395",
+       "peak": "11654164480",
+       "ranks": "112f1c064d98e19c043986e0a88743297215aab69cf5c31b78e20279b401b0fe",
+       "rechecks": "0",
+       "records": "179909",
+       "replay": "0"
+      },
+      {
+       "active": "0",
+       "checked": "0",
+       "covered": "1146723",
+       "cpu": "56.740486139999994",
+       "drops": "1589026",
+       "early": "0",
+       "gap": "0",
+       "grouped": "0",
+       "hits": "0",
+       "initial": "-6747132.9382768981",
+       "ns": "16998137364",
+       "peak": "11845836800",
+       "ranks": "dfa210856e13299234d76a3f1780adaf0b79315b0daea7002efd8bf4cee53300",
+       "rechecks": "0",
+       "records": "179909",
+       "replay": "1"
+      }
+     ],
+     "series": {
+      "cpu": [
+       102.73,
+       98.22999999999999,
+       97.14,
+       99.06,
+       101.66000000000001,
+       107.39,
+       98.48,
+       95.25
+      ],
+      "peak_GiB": [
+       11.032295227050781,
+       10.991371154785156,
+       10.990440368652344,
+       11.0318603515625,
+       11.02947998046875,
+       10.990520477294922,
+       10.990615844726562,
+       11.031169891357422
+      ],
+      "scan_s": [
+       31.448763759,
+       32.789815714,
+       30.14308377,
+       30.198879587,
+       35.678299235,
+       29.657483798,
+       29.986265326,
+       29.302907196
+      ],
+      "seconds": [
+       34.37,
+       35.77,
+       33.08,
+       33.1,
+       38.65,
+       32.85,
+       32.96,
+       32.2
+      ]
+     },
+     "stats": {
+      "cpu": [
+       98.48,
+       99.06,
+       0.9672014622258326
+      ],
+      "peak_GiB": [
+       10.990520477294922,
+       11.031169891357422,
+       1.003689879366525
+      ],
+      "scan_s": [
+       29.986265326,
+       30.198879587,
+       1.0018510321447447
+      ],
+      "seconds": [
+       32.96,
+       33.1,
+       1.0006045949214029
+      ]
+     }
+    },
+    "small-audit": {
+     "archive": "6ca1462ced62fc4b48059730abb2938207774977bc16d1123b12599c370349ce",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "job": "137093357.2",
+     "passes": [
+      {
+       "active": "1",
+       "checked": "319283",
+       "covered": "144719",
+       "cpu": "63.022993923999991",
+       "drops": "319283",
+       "early": "246336",
+       "floors": "cfd1f92391ec18733e113c2dbe63d455c6dfd6c2cf09acb63a07edc893c64fd4",
+       "gap": "1263.0358388051391",
+       "grouped": "144719",
+       "hits": "0",
+       "initial": "-6648076.6960514719",
+       "ns": "22791484856",
+       "ordered": "b0f83d5ea5ba87806facbb017c26c70e63232dff61d6327e2a65a15f1a1deee9",
+       "peak": "3595530240",
+       "ranks": "8c48182b84ff044067e40045e2158962b6cf5d7cfad2bf3c5d4700258d22512d",
+       "rechecks": "0",
+       "records": "36021",
+       "replay": "0",
+       "survivors": "906e7483335aa13e00e9d08a4fe44651b01128df3658134d3a164dedfc20823d",
+       "violations": "0"
+      },
+      {
+       "active": "1",
+       "checked": "319281",
+       "covered": "144719",
+       "cpu": "62.964703614999991",
+       "drops": "319281",
+       "early": "246340",
+       "floors": "49af304d8f4c55b76527229cf032ef7ae398454215ad6f804c2bdde8322b3735",
+       "gap": "1263.0554109448567",
+       "grouped": "144719",
+       "hits": "144686",
+       "initial": "-6648076.6962022986",
+       "ns": "22977986088",
+       "ordered": "407c1164c31da08c8314d6d8ccf16699b1fba51fc41ec2a54eb50d94d4f40003",
+       "peak": "3595530240",
+       "ranks": "3117bcdf9a1c8ae2edb6b8f4ff0a35787ec7caff1ba043325dea180f0e20359c",
+       "rechecks": "0",
+       "records": "36021",
+       "replay": "1",
+       "survivors": "3119f57ffd91db924d88a05557b20b91d4665943adc3330e8b0c90e344f25c72",
+       "violations": "0"
+      }
+     ],
+     "series": {
+      "cpu": [
+       134.96,
+       129.65
+      ],
+      "peak_GiB": [
+       3.298664093017578,
+       3.3485984802246094
+      ],
+      "scan_s": [
+       48.495848073,
+       45.769470944
+      ],
+      "seconds": [
+       52.35,
+       49.56
+      ]
+     }
+    },
+    "small-time": {
+     "archive": "a5edd8723c6daebd709712be7b713debeaa8a320bd063f776be689c4b3f681cb",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "job": "137093357.1",
+     "order": "BAABBAAB",
+     "passes": [
+      {
+       "active": "1",
+       "checked": "0",
+       "covered": "1146723",
+       "cpu": "27.741460375999999",
+       "drops": "1596854",
+       "early": "1517555",
+       "gap": "0",
+       "grouped": "1210991",
+       "hits": "0",
+       "initial": "-6648076.6960514719",
+       "ns": "22438840749",
+       "peak": "11652681728",
+       "ranks": "112f1c064d98e19c043986e0a88743297215aab69cf5c31b78e20279b401b0fe",
+       "rechecks": "0",
+       "records": "179909",
+       "replay": "0"
+      },
+      {
+       "active": "1",
+       "checked": "0",
+       "covered": "1146723",
+       "cpu": "29.180016144000003",
+       "drops": "1596852",
+       "early": "1517559",
+       "gap": "0",
+       "grouped": "1210991",
+       "hits": "1146485",
+       "initial": "-6648076.6962022986",
+       "ns": "12381183726",
+       "peak": "11665018880",
+       "ranks": "951ee6c91f2725b05c0dcb82618e18a656cc6713d9f63756f24dd66d88d28139",
+       "rechecks": "0",
+       "records": "179909",
+       "replay": "1"
+      }
+     ],
+     "series": {
+      "cpu": [
+       59.5,
+       60.660000000000004,
+       54.489999999999995,
+       57.7,
+       54.86,
+       60.66,
+       61.21,
+       60.800000000000004
+      ],
+      "peak_GiB": [
+       10.863895416259766,
+       10.820945739746094,
+       10.821361541748047,
+       10.864032745361328,
+       10.861541748046875,
+       10.821449279785156,
+       10.822212219238281,
+       10.862865447998047
+      ],
+      "scan_s": [
+       34.820024475,
+       20.99940327,
+       38.384256294,
+       23.338495955,
+       39.348001978,
+       17.087929576,
+       14.966615807,
+       24.818707031
+      ],
+      "seconds": [
+       37.43,
+       23.57,
+       40.94,
+       26.28,
+       41.89,
+       19.66,
+       17.54,
+       27.79
+      ]
+     },
+     "stats": {
+      "cpu": [
+       60.66,
+       57.7,
+       0.9933017480803791
+      ],
+      "peak_GiB": [
+       10.821449279785156,
+       10.862865447998047,
+       1.0037564619817285
+      ],
+      "scan_s": [
+       17.087929576,
+       24.818707031,
+       1.6582711383151896
+      ],
+      "seconds": [
+       19.66,
+       27.79,
+       1.5843785632839225
+      ]
+     }
+    }
+   },
+   "driver_sha256": "c73105b448b9c771449120b447c1fc403403a69683765fcdbc355910e825de3c",
+   "inputs_sha256": "dab243bd66dd59cb33cfe6aa0222b8e7ace5b3366e601c9ff0544c5f9f453a07",
+   "jobs": {
+    "137093357.1": {
+     "baseline": "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c",
+     "executions": 8,
+     "name": "small-time",
+     "program": "7279831f4b776adcfcf7e5e1b29d11822644c2a6acaf9f61228722824bc4690a",
+     "status": "finished"
+    },
+    "137093357.2": {
+     "baseline": "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c",
+     "executions": 2,
+     "name": "small-audit",
+     "program": "7279831f4b776adcfcf7e5e1b29d11822644c2a6acaf9f61228722824bc4690a",
+     "status": "finished"
+    },
+    "137093357.3": {
+     "baseline": "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c",
+     "executions": 8,
+     "name": "large-time",
+     "program": "7279831f4b776adcfcf7e5e1b29d11822644c2a6acaf9f61228722824bc4690a",
+     "status": "finished"
+    },
+    "137093357.4": {
+     "baseline": "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c",
+     "executions": 2,
+     "name": "large-audit",
+     "program": "7279831f4b776adcfcf7e5e1b29d11822644c2a6acaf9f61228722824bc4690a",
+     "status": "finished"
+    }
+   },
+   "patch_sha256": "d51637c67732f61745cb028d17522e1e7a96906e209b39c7b3d9bc6f1d5e1199",
+   "plan_sha256": "2f52ed931730ab30985a328305f07b39f290f2d98a74b224bb72cf730632b13e",
+   "planned_processes": 20,
+   "upload_sha256": "9c0a2a10cf98d10cb6e1c8306af4af04112fce5319a7bef9c53914bf59ecccc8",
+   "verified_processes": 20
+  },
+  "lg": {
+   "arms": [
+    "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c  runtime/plain",
+    "41f7b101952776558bfd24653597eb9248ee220b31e3c81fed4e9488df307189  runtime/probe",
+    "aabad5489cd2d7f8390eff5295516ce470b8553c4d60229042d561e329d7c4d3  runtime/rankA",
+    "10a1da76942a8b8c297887a45a1417825e30285a4512e61e2ca5a9fbe4d29c24  runtime/rankB"
+   ],
+   "base": "feaf16bb35351e0d0ca20b09be99ba9a9f822db0",
+   "build": 137094759,
+   "details": {
+    "fixed-large-x1-a-aa": {
+     "accepted": 1,
+     "archive": "1ae61613a88c76585b9c0ea5daa37774bcf0044fde6e69364240cbe69a114017",
+     "branch": 0,
+     "candidates": 680000,
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "digest": "fbd5eb136683d9b8e69b8845b8cb43a4adc99e510739508e4d8553e455ff59b9",
+     "eval": 680000,
+     "job": "137094760.2",
+     "joint": -4368839.401830726,
+     "order": "BAABBAAB",
+     "rec": -25063.189816477832,
+     "seq": -4343776.212014249,
+     "series": {
+      "cpu": [
+       57.589999999999996,
+       116.05,
+       115.17,
+       58.01,
+       56.800000000000004,
+       114.08999999999999,
+       114.22,
+       57.85
+      ],
+      "drops": [
+       659622,
+       641795,
+       641795,
+       659622,
+       659622,
+       641795,
+       641795,
+       659622
+      ],
+      "peak_GiB": [
+       6.633945465087891,
+       14.322494506835938,
+       14.321773529052734,
+       6.633449554443359,
+       6.633335113525391,
+       14.322586059570312,
+       14.319835662841797,
+       6.6318359375
+      ],
+      "seconds": [
+       19.78,
+       39.01,
+       38.77,
+       20.1,
+       19.69,
+       37.61,
+       38.18,
+       20.04
+      ],
+      "spr_s": [
+       6.574911,
+       23.730108551,
+       23.551660751,
+       6.9480879170000005,
+       6.964578241000001,
+       22.492625765,
+       22.834114267,
+       6.964285675
+      ]
+     },
+     "spr": 0,
+     "start_rf": 2,
+     "stats": {
+      "cpu": [
+       114.22,
+       57.85,
+       0.5036901970999392,
+       3
+      ],
+      "peak_GiB": [
+       14.321773529052734,
+       6.633335113525391,
+       0.4631380873493174,
+       3
+      ],
+      "seconds": [
+       38.18,
+       20.04,
+       0.5235309758043074,
+       3
+      ],
+      "spr_s": [
+       22.834114267,
+       6.964285675,
+       0.30499478077259284,
+       3
+      ]
+     },
+     "stop": "max-evaluations",
+     "tree": "8b3100197ba8deae8d71d947fe376c45a3791c4bf1e966d236582580d1890192",
+     "truth_rf": 120
+    },
+    "fixed-ml-x1-b-dna": {
+     "accepted": 0,
+     "archive": "c303c7f38b41fe7cf7ffb188595b404a4bcfe645f12c0528477873607f94b3aa",
+     "branch": 0,
+     "candidates": 680000,
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "digest": "d9101f980fd51ba636e581515ec437c46af3e31ae285a0c1f17954b6d3be0007",
+     "eval": 680000,
+     "job": "137094760.5",
+     "joint": -6648076.696051471,
+     "order": "BAABBAAB",
+     "rec": -24982.777682774744,
+     "seq": -6623093.918368696,
+     "series": {
+      "cpu": [
+       57.75,
+       51.650000000000006,
+       53.129999999999995,
+       52.68,
+       52.58,
+       51.66,
+       50.16,
+       51.870000000000005
+      ],
+      "drops": [
+       658301,
+       658301,
+       658301,
+       658301,
+       658301,
+       658301,
+       658301,
+       658301
+      ],
+      "peak_GiB": [
+       10.463874816894531,
+       10.462413787841797,
+       10.461406707763672,
+       10.463920593261719,
+       10.45993423461914,
+       10.46286392211914,
+       10.462276458740234,
+       10.46182632446289
+      ],
+      "seconds": [
+       14.3,
+       14.36,
+       13.96,
+       13.78,
+       13.81,
+       14.77,
+       12.89,
+       13.04
+      ],
+      "spr_s": [
+       6.9758238420000005,
+       7.618745290000001,
+       6.7222672050000005,
+       6.653543094000001,
+       6.73018609,
+       7.73189538,
+       5.9220254290000005,
+       6.181155277
+      ]
+     },
+     "spr": 0,
+     "start_rf": 0,
+     "stats": {
+      "cpu": [
+       51.66,
+       52.58,
+       1.0178087495160666,
+       1
+      ],
+      "peak_GiB": [
+       10.462276458740234,
+       10.46182632446289,
+       0.9999569754938976,
+       2
+      ],
+      "seconds": [
+       13.96,
+       13.78,
+       0.987106017191977,
+       2
+      ],
+      "spr_s": [
+       6.7222672050000005,
+       6.653543094000001,
+       0.9897766469400557,
+       2
+      ]
+     },
+     "stop": "max-evaluations",
+     "tree": "e3ea829c3a4f4491c1a20fd805ed3f34b8b98eb0aaf7838107fc42199434a118",
+     "truth_rf": 4
+    },
+    "fixed-resume-large-x1-a-aa": {
+     "accepted": 1,
+     "archive": "836efcb9ac2685d456017085874983c0dcc8104843c4deafcd0a72245b79e5f7",
+     "branch": 0,
+     "candidates": 680000,
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "digest": "dab5b0bd9c289491876dedf05bbf70d01558fab1c147e4a05807aaae1ece3492",
+     "eval": 680000,
+     "job": "137094760.1",
+     "joint": -4221994.839689288,
+     "order": "BAABBAAB",
+     "rec": -25033.981643441202,
+     "seq": -4196960.858045847,
+     "series": {
+      "cpu": [
+       50.379999999999995,
+       108.27,
+       107.82,
+       50.87,
+       50.949999999999996,
+       106.7,
+       106.86,
+       51.35
+      ],
+      "drops": [
+       659176,
+       640538,
+       640538,
+       659176,
+       659176,
+       640538,
+       640538,
+       659176
+      ],
+      "peak_GiB": [
+       6.635425567626953,
+       14.325630187988281,
+       14.323837280273438,
+       6.635890960693359,
+       6.635467529296875,
+       14.324161529541016,
+       14.322639465332031,
+       6.636619567871094
+      ],
+      "seconds": [
+       19.29,
+       37.56,
+       36.28,
+       19.07,
+       19.02,
+       36.3,
+       36.1,
+       19.23
+      ],
+      "spr_s": [
+       6.1622102750000005,
+       22.477807944000002,
+       22.051240834,
+       6.297544287,
+       6.318384137000001,
+       22.437130810000003,
+       22.404949069,
+       6.403093862
+      ]
+     },
+     "spr": 0,
+     "start_rf": 2,
+     "stats": {
+      "cpu": [
+       106.86,
+       50.949999999999996,
+       0.47750702905342074,
+       3
+      ],
+      "peak_GiB": [
+       14.323837280273438,
+       6.635890960693359,
+       0.4632760642870611,
+       3
+      ],
+      "seconds": [
+       36.28,
+       19.07,
+       0.5256339581036383,
+       3
+      ],
+      "spr_s": [
+       22.404949069,
+       6.318384137000001,
+       0.28558684449584565,
+       3
+      ]
+     },
+     "stop": "max-evaluations",
+     "tree": "431221180a879c0ac1cead5c988ab06efc990c7b3dc6741eb1f117d4f467af17",
+     "truth_rf": 8
+    },
+    "rank-large-x1-a-aa": {
+     "archive": "85a06bfe120ffa96cf9c28850e2ce6c05705a1075ccabf2f74f6c9e2ebedd692",
+     "branches": "39954",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "digest": "ae695989e7aced50bce34ac37279399e6b3c26289a7d60a58027e53460b5eeda",
+     "eval": "1953668",
+     "job": "137094760.4",
+     "joint": "-4226457.9679756975",
+     "order": "BAABBAAB",
+     "rec": "-25063.214646493452",
+     "seq": "-4201394.7533292044",
+     "series": {
+      "cpu": [
+       351.78999999999996,
+       410.11,
+       412.66,
+       347.15,
+       348.17,
+       407.63,
+       409.03,
+       346.03000000000003
+      ],
+      "drops": [
+       "1263547",
+       "1223479",
+       "1223479",
+       "1263547",
+       "1263547",
+       "1223479",
+       "1223479",
+       "1263547"
+      ],
+      "peak_GiB": [
+       6.911563873291016,
+       14.602405548095703,
+       14.602291107177734,
+       6.9134063720703125,
+       6.914005279541016,
+       14.604904174804688,
+       14.601505279541016,
+       6.915702819824219
+      ],
+      "search_s": [
+       144.733016034,
+       162.03817159500002,
+       164.96827045400002,
+       142.903226964,
+       155.33148337,
+       164.231956085,
+       165.21721408500002,
+       151.18015266
+      ],
+      "seconds": [
+       145.22,
+       162.47,
+       165.44,
+       143.34,
+       155.77,
+       164.67,
+       165.52,
+       151.46
+      ],
+      "spr_s": [
+       34.622436631,
+       47.467318950000006,
+       50.926286152,
+       30.517094062,
+       34.998567787,
+       49.960925613,
+       47.993727042,
+       30.730789657000003
+      ]
+     },
+     "spr": "1281025",
+     "stats": {
+      "cpu": [
+       409.03,
+       347.15,
+       0.8459770676967461,
+       3
+      ],
+      "peak_GiB": [
+       14.602291107177734,
+       6.914005279541016,
+       0.47344668869613465,
+       3
+      ],
+      "search_s": [
+       164.96827045400002,
+       151.18015266,
+       0.9150387476102926,
+       3
+      ],
+      "seconds": [
+       165.44,
+       151.46,
+       0.9150555824069598,
+       3
+      ],
+      "spr_s": [
+       49.960925613,
+       30.730789657000003,
+       0.6403084642729882,
+       3
+      ]
+     },
+     "stop": "max-wall-seconds",
+     "tree": "4afd014cc3877dbc5fd46adf9f0fde6f8149da24e69e0a6cf05e8f76c335f15f"
+    },
+    "rank-resume-large-x1-a-aa": {
+     "archive": "86a6c0ce44510a628fe19592a18ca46644112ad6d2b6890ef3f5446c0e932189",
+     "branches": "39739",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "digest": "569637fa0a49589c2489e4806d376c56edc448e75f1cc3daf9bab22463f5b858",
+     "eval": "1842866",
+     "job": "137094760.3",
+     "joint": "-4221496.248478353",
+     "order": "BAABBAAB",
+     "rec": "-25033.985623064265",
+     "seq": "-4196462.2628552886",
+     "series": {
+      "cpu": [
+       305.32,
+       380.25,
+       379.69,
+       306.05,
+       304.44,
+       378.36999999999995,
+       378.96,
+       305.77
+      ],
+      "drops": [
+       "1277762",
+       "1241512",
+       "1241512",
+       "1277762",
+       "1277762",
+       "1241512",
+       "1241512",
+       "1277762"
+      ],
+      "peak_GiB": [
+       6.913814544677734,
+       14.6055908203125,
+       14.60342025756836,
+       6.914585113525391,
+       6.917034149169922,
+       14.604251861572266,
+       14.604515075683594,
+       6.915855407714844
+      ],
+      "search_s": [
+       135.191453765,
+       154.31372273000002,
+       148.78362533400002,
+       129.174953961,
+       129.259190582,
+       146.887106014,
+       139.41021640600002,
+       137.01373629100001
+      ],
+      "seconds": [
+       135.6,
+       154.79,
+       149.25,
+       129.64,
+       129.79,
+       147.29,
+       139.8,
+       137.39
+      ],
+      "spr_s": [
+       26.319785557000003,
+       43.131733945,
+       43.420608638000004,
+       23.848267225,
+       23.26235252,
+       43.380239238,
+       44.124287382000006,
+       28.592682784
+      ]
+     },
+     "spr": "1281025",
+     "stats": {
+      "cpu": [
+       378.96,
+       305.77,
+       0.806052305828439,
+       3
+      ],
+      "peak_GiB": [
+       14.604251861572266,
+       6.915855407714844,
+       0.473542282771832,
+       3
+      ],
+      "search_s": [
+       146.887106014,
+       129.259190582,
+       0.8799900419420077,
+       3
+      ],
+      "seconds": [
+       147.29,
+       129.79,
+       0.8811867743906578,
+       3
+      ],
+      "spr_s": [
+       43.420608638000004,
+       23.848267225,
+       0.5492384370708461,
+       3
+      ]
+     },
+     "stop": "max-wall-seconds",
+     "tree": "ae02a494a57da033e277d8c25b1753da1d48d98d05aeb81e6a0e582d15c0d590"
+    }
+   },
+   "driver_sha256": "0c3cd2234765dbbf1f68b669f6c8b93f913423e2d80b52c8b747c1875d57ffb6",
+   "inputs_sha256": "dab243bd66dd59cb33cfe6aa0222b8e7ace5b3366e601c9ff0544c5f9f453a07",
+   "jobs": {
+    "137094760.1": {
+     "baseline": "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c",
+     "executions": 8,
+     "name": "fixed-resume-large-x1-a-aa",
+     "program": "41f7b101952776558bfd24653597eb9248ee220b31e3c81fed4e9488df307189",
+     "status": "finished"
+    },
+    "137094760.2": {
+     "baseline": "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c",
+     "executions": 8,
+     "name": "fixed-large-x1-a-aa",
+     "program": "41f7b101952776558bfd24653597eb9248ee220b31e3c81fed4e9488df307189",
+     "status": "finished"
+    },
+    "137094760.3": {
+     "baseline": "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c",
+     "executions": 8,
+     "name": "rank-resume-large-x1-a-aa",
+     "program": "41f7b101952776558bfd24653597eb9248ee220b31e3c81fed4e9488df307189",
+     "status": "finished"
+    },
+    "137094760.4": {
+     "baseline": "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c",
+     "executions": 8,
+     "name": "rank-large-x1-a-aa",
+     "program": "41f7b101952776558bfd24653597eb9248ee220b31e3c81fed4e9488df307189",
+     "status": "finished"
+    },
+    "137094760.5": {
+     "baseline": "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c",
+     "executions": 8,
+     "name": "fixed-ml-x1-b-dna",
+     "program": "41f7b101952776558bfd24653597eb9248ee220b31e3c81fed4e9488df307189",
+     "status": "finished"
+    }
+   },
+   "patch_sha256": "9483965d217a4e8291a7c9a7a21617e14f9911f6c8a7b2075c8d5cfeae2c4f71",
+   "plan_sha256": "a13765784fca476c7cd200fcc18b10f6dacf91493576a0e39b1112b5d9eb46be",
+   "planned_processes": 40,
+   "upload_sha256": "12aaf97b2914f857c724d4f39d49ce623e566a82fe48642610a6b6384dc20644",
+   "verified_processes": 40
+  },
+  "lgwindows": {
+   "base": "feaf16bb35351e0d0ca20b09be99ba9a9f822db0",
+   "build": 137096156,
+   "details": {
+    "large-x1-a-aa-0": {
+     "archive": "bdefafa9da486c8f6f1954b8499edf6ff33a6b7c7ed67f9adfcb3b6ae082b12c",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "details": {
+      "audit": "1",
+      "checked_stems": "4026",
+      "covered": "0",
+      "filter": "3.96842228621",
+      "grouping": "0.031326815486",
+      "kept": "1272",
+      "mask": "0",
+      "patterns": "768",
+      "positions": "150000",
+      "setup": "0.640747644939",
+      "violations": "0"
+     },
+     "job": "137096157.1",
+     "rss": 7079368.0,
+     "seconds": 28.56
+    },
+    "large-x1-a-aa-1": {
+     "archive": "a865ab3d09d917badaaf27d0b1c6094c21de68d81dd8f37692f1e50940636fa8",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "details": {
+      "audit": "1",
+      "checked_stems": "3196",
+      "covered": "0",
+      "filter": "11.4372061742",
+      "grouping": "0.0292050354183",
+      "kept": "14569",
+      "mask": "0",
+      "offset": "199683029",
+      "patterns": "768",
+      "positions": "150000",
+      "setup": "0.636749264784",
+      "violations": "0"
+     },
+     "job": "137096157.2",
+     "rss": 7078180.0,
+     "seconds": 40.35
+    },
+    "large-x1-a-aa-2": {
+     "archive": "654fc2e2641529569584b24a06d58be12580eeb90b5451f10efb5b5a86eb2ac1",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "details": {
+      "audit": "1",
+      "checked_stems": "3141",
+      "covered": "0",
+      "filter": "10.6519313212",
+      "grouping": "0.0287276431918",
+      "kept": "14622",
+      "mask": "0",
+      "offset": "399363858",
+      "patterns": "768",
+      "positions": "150000",
+      "setup": "0.634549675509",
+      "violations": "0"
+     },
+     "job": "137096157.3",
+     "rss": 7079232.0,
+     "seconds": 43.69
+    },
+    "resume-large-x1-a-aa-0": {
+     "archive": "e8c3650fb9052c13dfa13876ea6721d1fba69c63a5e15aa813375ae77e3b2e14",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "details": {
+      "audit": "1",
+      "checked_stems": "4206",
+      "covered": "136",
+      "filter": "4.35438245256",
+      "grouping": "0.0225349776447",
+      "kept": "1230",
+      "mask": "18",
+      "patterns": "768",
+      "positions": "150000",
+      "setup": "0.63449394796",
+      "violations": "0"
+     },
+     "job": "137096157.4",
+     "rss": 7082940.0,
+     "seconds": 28.77
+    },
+    "resume-large-x1-a-aa-1": {
+     "archive": "658607d34c6d8ee1baef99c731626405ef06df56d59ffefdad36a85d273a1a86",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "details": {
+      "audit": "1",
+      "checked_stems": "3629",
+      "covered": "129",
+      "filter": "10.494425212",
+      "grouping": "0.0289496853948",
+      "kept": "39295",
+      "mask": "18",
+      "offset": "199683029",
+      "patterns": "768",
+      "positions": "150000",
+      "setup": "0.634493716061",
+      "violations": "0"
+     },
+     "job": "137096157.5",
+     "rss": 7081972.0,
+     "seconds": 38.9
+    },
+    "resume-large-x1-a-aa-2": {
+     "archive": "3b08bd84171cebf896436613fd35980043a38ea767cd998a2de2581eb123dca6",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "details": {
+      "audit": "1",
+      "checked_stems": "3082",
+      "covered": "131",
+      "filter": "13.9733460471",
+      "grouping": "0.058008864522",
+      "kept": "46869",
+      "mask": "18",
+      "offset": "399366058",
+      "patterns": "768",
+      "positions": "150000",
+      "setup": "0.815592364408",
+      "violations": "0"
+     },
+     "job": "137096157.6",
+     "rss": 7081364.0,
+     "seconds": 49.67
+    }
+   },
+   "driver_sha256": "29963169c80f16cc8091054c6d62aea6f0e2747e32dcc3de1871123d54f8f278",
+   "inputs_sha256": "dab243bd66dd59cb33cfe6aa0222b8e7ace5b3366e601c9ff0544c5f9f453a07",
+   "jobs": {
+    "137096157.1": {
+     "baseline": "41f7b101952776558bfd24653597eb9248ee220b31e3c81fed4e9488df307189",
+     "executions": 1,
+     "name": "large-x1-a-aa-0",
+     "program": "41f7b101952776558bfd24653597eb9248ee220b31e3c81fed4e9488df307189",
+     "status": "finished"
+    },
+    "137096157.2": {
+     "baseline": "41f7b101952776558bfd24653597eb9248ee220b31e3c81fed4e9488df307189",
+     "executions": 1,
+     "name": "large-x1-a-aa-1",
+     "program": "41f7b101952776558bfd24653597eb9248ee220b31e3c81fed4e9488df307189",
+     "status": "finished"
+    },
+    "137096157.3": {
+     "baseline": "41f7b101952776558bfd24653597eb9248ee220b31e3c81fed4e9488df307189",
+     "executions": 1,
+     "name": "large-x1-a-aa-2",
+     "program": "41f7b101952776558bfd24653597eb9248ee220b31e3c81fed4e9488df307189",
+     "status": "finished"
+    },
+    "137096157.4": {
+     "baseline": "41f7b101952776558bfd24653597eb9248ee220b31e3c81fed4e9488df307189",
+     "executions": 1,
+     "name": "resume-large-x1-a-aa-0",
+     "program": "41f7b101952776558bfd24653597eb9248ee220b31e3c81fed4e9488df307189",
+     "status": "finished"
+    },
+    "137096157.5": {
+     "baseline": "41f7b101952776558bfd24653597eb9248ee220b31e3c81fed4e9488df307189",
+     "executions": 1,
+     "name": "resume-large-x1-a-aa-1",
+     "program": "41f7b101952776558bfd24653597eb9248ee220b31e3c81fed4e9488df307189",
+     "status": "finished"
+    },
+    "137096157.6": {
+     "baseline": "41f7b101952776558bfd24653597eb9248ee220b31e3c81fed4e9488df307189",
+     "executions": 1,
+     "name": "resume-large-x1-a-aa-2",
+     "program": "41f7b101952776558bfd24653597eb9248ee220b31e3c81fed4e9488df307189",
+     "status": "finished"
+    }
+   },
+   "patch_sha256": "9483965d217a4e8291a7c9a7a21617e14f9911f6c8a7b2075c8d5cfeae2c4f71",
+   "plan_sha256": "552469a70d3510a947a95e2cb94fca5c8a0c6d9eeee8685b29989a217efff55b",
+   "planned_processes": 6,
+   "upload_sha256": "6aa7a9a1b66aa3d78bb251f3203888814adc00b8ee86574c00db096ea82b3f82",
+   "verified_processes": 6
+  },
+  "ogfinal": {
+   "arms": [
+    "744258438b935e3f64962b8d68a6299f13ba5929e0702fde422b48af3415d95c  runtime/plain",
+    "06b34c2a036ca82e50af3ed167fbe611a851e6654789d7d2454bd0ac8c65288a  runtime/probe",
+    "b72cb640bdd9f08e9a74770dc18e84451c09b403cb9930f69a65542437ab4fd5  runtime/rankA",
+    "af8a600dab1dae225c3bd39adf927c92c987f7aa72685322f9b9204b84cfb25a  runtime/rankB"
+   ],
+   "base": "12df4859c63d9d49128bebf218cc202e50fe91a8",
+   "build": 137098260,
+   "details": {
+    "normal-floored-OG0000042-aa": {
+     "accepted": 96,
+     "archive": "fc71707c0c1d35e267e8b63f6a6f9dd76bca8b6307874c7735d96b1df338fa9a",
+     "branch": 104030,
+     "candidates": 24439359,
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "digest": "a0da67b64bc894b4f14259f81f7a4398111b65e03e254ba32725d33739696b31",
+     "eval": 29782771,
+     "job": "137098261.2",
+     "joint": -80239.08209705625,
+     "order": "BAAB",
+     "rec": -2275.6892253862334,
+     "seq": -77963.39287167002,
+     "series": {
+      "cpu": [
+       5027.55,
+       4924.53,
+       5150.9,
+       4977.06
+      ],
+      "drops": [
+       13157346,
+       13157346,
+       13157346,
+       13157346
+      ],
+      "peak_GiB": [
+       1.2839088439941406,
+       1.2855796813964844,
+       1.2762184143066406,
+       1.2753944396972656
+      ],
+      "seconds": [
+       1208.74,
+       1197.72,
+       1245.43,
+       1203.6
+      ],
+      "spr_s": [
+       429.20907024200005,
+       409.82916983900003,
+       443.996992657,
+       424.21086122300005
+      ]
+     },
+     "spr": 225,
+     "start_rf": 574,
+     "stats": {
+      "cpu": [
+       5037.715,
+       5002.305,
+       0.9935851605280585,
+       1
+      ],
+      "peak_GiB": [
+       1.2808990478515625,
+       1.2796516418457031,
+       0.9990273430600851,
+       2
+      ],
+      "seconds": [
+       1221.575,
+       1206.17,
+       0.9878070107826218,
+       1
+      ],
+      "spr_s": [
+       426.913081248,
+       426.70996573250005,
+       1.0013620458496915,
+       1
+      ]
+     },
+     "stop": "free-rate-small-continuous-gain",
+     "tree": "a423f3d23529482435b3bde32268ae2f0cb3e2cb385ce5d219d1e423a0a687c8",
+     "truth_rf": null
+    },
+    "normal-floored-OG0000042-dna": {
+     "accepted": 133,
+     "archive": "8e9c866b9b84b1243901c144b314691db993b22fec592a5f03605440fe1becc6",
+     "branch": 153498,
+     "candidates": 23696672,
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "digest": "323055c3be98e962cda564aeed6d118e2d53c61ba70bb64f0194371abd04cea6",
+     "eval": 31647264,
+     "job": "137098261.1",
+     "joint": -154238.9355946031,
+     "order": "ABBA",
+     "rec": -2266.1137345272077,
+     "seq": -151972.8218600759,
+     "series": {
+      "cpu": [
+       2967.32,
+       2925.7200000000003,
+       2867.47,
+       2868.8
+      ],
+      "drops": [
+       23648587,
+       23648587,
+       23648587,
+       23648587
+      ],
+      "peak_GiB": [
+       0.8918876647949219,
+       0.894561767578125,
+       0.8879661560058594,
+       0.8919029235839844
+      ],
+      "seconds": [
+       927.18,
+       924.69,
+       909.99,
+       912.63
+      ],
+      "spr_s": [
+       115.37297774100001,
+       119.67477354900001,
+       118.424704512,
+       119.65372655200001
+      ]
+     },
+     "spr": 347,
+     "start_rf": 634,
+     "stats": {
+      "cpu": [
+       2918.0600000000004,
+       2896.5950000000003,
+       0.9927585035137438,
+       2
+      ],
+      "peak_GiB": [
+       0.8918952941894531,
+       0.8912639617919922,
+       0.9992921768659677,
+       1
+      ],
+      "seconds": [
+       919.905,
+       917.34,
+       0.9972108493786669,
+       2
+      ],
+      "spr_s": [
+       117.51335214650001,
+       119.0497390305,
+       1.0135072505584377,
+       1
+      ]
+     },
+     "stop": "free-rate-small-continuous-gain",
+     "tree": "894181339d8850d9bde7641f823effae248ff39c3be73749911a957b5353b681",
+     "truth_rf": null
+    }
+   },
+   "driver_sha256": "0c3cd2234765dbbf1f68b669f6c8b93f913423e2d80b52c8b747c1875d57ffb6",
+   "inputs_sha256": "dab243bd66dd59cb33cfe6aa0222b8e7ace5b3366e601c9ff0544c5f9f453a07",
+   "jobs": {
+    "137098261.1": {
+     "baseline": "744258438b935e3f64962b8d68a6299f13ba5929e0702fde422b48af3415d95c",
+     "executions": 4,
+     "name": "normal-floored-OG0000042-dna",
+     "program": "06b34c2a036ca82e50af3ed167fbe611a851e6654789d7d2454bd0ac8c65288a",
+     "status": "finished"
+    },
+    "137098261.2": {
+     "baseline": "744258438b935e3f64962b8d68a6299f13ba5929e0702fde422b48af3415d95c",
+     "executions": 4,
+     "name": "normal-floored-OG0000042-aa",
+     "program": "06b34c2a036ca82e50af3ed167fbe611a851e6654789d7d2454bd0ac8c65288a",
+     "status": "finished"
+    }
+   },
+   "patch_sha256": "747237c64c85b7abaef83a7a7c39a12fff37b1693fe373b433c4ac086a27ba4e",
+   "plan_sha256": "3a5128fb5dbb983f664984213366eb7b115523c16d4954dc5edbda05e9c887db",
+   "planned_processes": 8,
+   "upload_sha256": "216abafcf92a468393737d750af1f99d3ca78f56cf15bfb94b3e59c4f26745bf",
+   "verified_processes": 8
+  },
+  "positions": {
+   "arms": [
+    "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c  runtime/plain",
+    "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c  runtime/probe",
+    "64fda94e603f066e94f96664fbdac81ab7867f94325b1337bf2d92b6c1772648  runtime/rankA",
+    "64fda94e603f066e94f96664fbdac81ab7867f94325b1337bf2d92b6c1772648  runtime/rankB"
+   ],
+   "base": "12df4859c63d9d49128bebf218cc202e50fe91a8",
+   "build": 137091384,
+   "details": {
+    "audit0": {
+     "archive": "b641960c7522b06f2ac928a6cde238b54ccf912a5ac7826e0f8e4349aa10fd44",
+     "best": "-6648076.6960514719",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "drops": "319281",
+     "early": "246340",
+     "full": "78",
+     "grouped": "144713",
+     "job": "137091385.2",
+     "n": "321024",
+     "offset": "0",
+     "patterns": "1536",
+     "protected": "3",
+     "ranks": "b121d4696aacf0c37ea665b417cf402e6b17f468e821d8ac9ad867b09139651c",
+     "rechecks": "0",
+     "series": {
+      "cpu": [
+       "67.386064095999998"
+      ],
+      "peak_GiB": [
+       3.2936248779296875
+      ],
+      "seconds": [
+       30.03
+      ],
+      "wall": [
+       "28.043028629384935"
+      ]
+     },
+     "trace": "7b1af03bc3e177b195a6345c018956c0c1c41d084b970f13dc644c9efc447ecc",
+     "violations": "0"
+    },
+    "audit1": {
+     "archive": "bb69f365c267609418e828a5f28e12c34f5345e25514c8a2742ad5ed9705724b",
+     "best": "-6648076.6960514719",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "drops": "148358",
+     "early": "0",
+     "full": "36",
+     "grouped": "0",
+     "job": "137091385.4",
+     "n": "321024",
+     "offset": "20900000",
+     "patterns": "1536",
+     "protected": "3",
+     "ranks": "cb791917aa310aff944bb8b32385810861c5cbea2b0b467061e7de7c0d3ab2fe",
+     "rechecks": "0",
+     "series": {
+      "cpu": [
+       "98.017437024000003"
+      ],
+      "peak_GiB": [
+       3.408985137939453
+      ],
+      "seconds": [
+       44.91
+      ],
+      "wall": [
+       "42.168529476970434"
+      ]
+     },
+     "trace": "c6224312c6a98c266817567bc7f6b8897639ddac9159ecd2acda1144cd3e3757",
+     "violations": "0"
+    },
+    "audit2": {
+     "archive": "d89880569e1350b6f482d1a0c6c60cf23c5c4bbc2af061725bcc0fd1ea54defd",
+     "best": "-6648076.6960514719",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "drops": "141398",
+     "early": "0",
+     "full": "33",
+     "grouped": "0",
+     "job": "137091385.6",
+     "n": "321024",
+     "offset": "199710000",
+     "patterns": "1536",
+     "protected": "4",
+     "ranks": "4f86b3c2ed6ecd8aa066dce7c57ec636d465bce28ff6538eb315e3ed6f188f7c",
+     "rechecks": "0",
+     "series": {
+      "cpu": [
+       "108.58329361"
+      ],
+      "peak_GiB": [
+       3.4101829528808594
+      ],
+      "seconds": [
+       52.48
+      ],
+      "wall": [
+       "49.379884186200798"
+      ]
+     },
+     "trace": "7f872bd41cfc3eb9a743d81c35a37824e0f474a98ffa64d999d5e28acb40b8cd",
+     "violations": "0"
+    },
+    "audit3": {
+     "archive": "894f3b76ed474368ed9e20c8316a5ab6796113c107838cc689b5f4e1b346b429",
+     "best": "-6648076.6960514719",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "drops": "266071",
+     "early": "20499",
+     "full": "63",
+     "grouped": "2535",
+     "job": "137091385.8",
+     "n": "321024",
+     "offset": "396325778",
+     "patterns": "1536",
+     "protected": "3",
+     "ranks": "0569c59e28f82589018304a437d410beb66409d8512fe457a8a933e395151b77",
+     "rechecks": "0",
+     "series": {
+      "cpu": [
+       "74.693463743999999"
+      ],
+      "peak_GiB": [
+       3.3852806091308594
+      ],
+      "seconds": [
+       31.45
+      ],
+      "wall": [
+       "27.680947998538613"
+      ]
+     },
+     "trace": "838c8db2da797cedec72383316bfa3f1f4d64a7c4f920402a686b94307b84ef1",
+     "violations": "0"
+    },
+    "time0": {
+     "archive": "1b2dbb3c580dfacbacf1b84faa7c547767b6f7d6f4d9f631b1c397bf591f40ba",
+     "best": "-6648076.6960514719",
+     "cpu": "AMD EPYC 9654 96-Core Processor",
+     "drops": "3193658",
+     "early": "3109315",
+     "full": "0",
+     "grouped": "2611648",
+     "job": "137091385.1",
+     "n": "3201024",
+     "offset": "0",
+     "order": "BAABBAAB",
+     "patterns": "1536",
+     "protected": "0",
+     "ranks": "e198cef10ef19eaea6a2f7862a52407638fb48caed6eaa7705fd48810cacc2fe",
+     "rechecks": "0",
+     "series": {
+      "cpu": [
+       "61.256439391000001",
+       "103.39293173900001",
+       "106.95675037699999",
+       "56.829209456000001",
+       "54.160733665999999",
+       "103.24117030399999",
+       "103.000760855",
+       "54.866347259000001"
+      ],
+      "peak_GiB": [
+       10.772109985351562,
+       10.95937728881836,
+       10.95941162109375,
+       10.772380828857422,
+       10.772754669189453,
+       10.959220886230469,
+       10.958248138427734,
+       10.771720886230469
+      ],
+      "seconds": [
+       17.85,
+       30.33,
+       29.37,
+       18.97,
+       21.43,
+       33.94,
+       33.02,
+       21.68
+      ],
+      "wall": [
+       "15.846582286059856",
+       "28.253222720697522",
+       "27.352220467291772",
+       "16.912685032002628",
+       "19.36891173850745",
+       "31.870953124016523",
+       "30.946347116492689",
+       "19.671815915033221"
+      ]
+     },
+     "stats": {
+      "cpu": [
+       103.241170304,
+       54.866347259,
+       0.53132887130255
+      ],
+      "filter": [
+       30.243450031615794,
+       18.970416229218245,
+       0.6193627784158444
+      ],
+      "gen": [
+       0.32479465659707785,
+       0.26312005892395973,
+       0.8084452745522326
+      ],
+      "peak_GiB": [
+       10.959220886230469,
+       10.772380828857422,
+       0.9829783693669828
+      ],
+      "read": [
+       0.3641655668616295,
+       0.13584947399795055,
+       0.37330317635895377
+      ],
+      "seconds": [
+       33.02,
+       21.43,
+       0.6458971739870616
+      ],
+      "wall": [
+       30.94634711649269,
+       19.36891173850745,
+       0.6183295082835081
+      ]
+     },
+     "trace": "5a92430ae3312fb690204f81be98f85ce940d2b6334ef0be607ceef6e6b194ac",
+     "violations": "0"
+    },
+    "time1": {
+     "archive": "530686a2e341b3444b50f53d377c57e03dfeb501d465f7cb269bd02e3571d53c",
+     "best": "-6648076.6960514719",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "drops": "3022379",
+     "early": "2836411",
+     "full": "0",
+     "grouped": "2391624",
+     "job": "137091385.3",
+     "n": "3201024",
+     "offset": "20900000",
+     "order": "BAABBAAB",
+     "patterns": "1536",
+     "protected": "0",
+     "ranks": "4cf5296d94557e8d1259575edf26e60c90aed879db1e6da219a0e8701d9f9628",
+     "rechecks": "0",
+     "series": {
+      "cpu": [
+       "65.993451068999988",
+       "112.62710383700001",
+       "111.69658228",
+       "85.573234331000009",
+       "80.172633340000004",
+       "104.448523077",
+       "96.315524384",
+       "63.77186803"
+      ],
+      "peak_GiB": [
+       10.79379653930664,
+       10.95212173461914,
+       10.957050323486328,
+       10.79241943359375,
+       10.79195785522461,
+       10.955345153808594,
+       10.959232330322266,
+       10.798545837402344
+      ],
+      "seconds": [
+       27.68,
+       30.9,
+       36.56,
+       25.48,
+       23.28,
+       38.93,
+       39.37,
+       34.18
+      ],
+      "wall": [
+       "24.417622338980436",
+       "27.555043148808181",
+       "33.208296281285584",
+       "22.35140301566571",
+       "20.035833764821291",
+       "35.703446887433529",
+       "36.060558533295989",
+       "30.902698275633156"
+      ]
+     },
+     "stats": {
+      "cpu": [
+       104.448523077,
+       80.17263334,
+       0.7661222266988061
+      ],
+      "filter": [
+       31.36897921655327,
+       18.118485721759498,
+       0.6256473287836899
+      ],
+      "gen": [
+       0.29833156894892454,
+       0.22742670308798552,
+       0.7672057832360577
+      ],
+      "peak_GiB": [
+       10.957050323486328,
+       10.79241943359375,
+       0.9850860656337073
+      ],
+      "read": [
+       4.028151621110737,
+       4.059285617433488,
+       1.0077291023901842
+      ],
+      "seconds": [
+       38.93,
+       25.48,
+       0.6969365426695842
+      ],
+      "wall": [
+       35.70344688743353,
+       22.35140301566571,
+       0.6730668392723828
+      ]
+     },
+     "trace": "da9cea58db02fa9adc379728c2ab93458f17bc05785db69d96b86529723a0c86",
+     "violations": "0"
+    },
+    "time2": {
+     "archive": "131b1fc7a77ea1d79ec5b3da43b1e4fd0c9f286193f9be5ef4c5570c3165154a",
+     "best": "-6648076.6960514719",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "drops": "3015483",
+     "early": "2859376",
+     "full": "0",
+     "grouped": "2486440",
+     "job": "137091385.5",
+     "n": "3201024",
+     "offset": "199710000",
+     "order": "BAABBAAB",
+     "patterns": "1536",
+     "protected": "1",
+     "ranks": "30b64b680ef6f9406ee87fa3027c9ce37112c9f7c7e08a9605b0d0e49806c90c",
+     "rechecks": "0",
+     "series": {
+      "cpu": [
+       "75.582580243999999",
+       "98.635001047999992",
+       "103.57489453300001",
+       "80.000218208999996",
+       "71.929651121000006",
+       "105.17852379999999",
+       "108.81689712699999",
+       "84.029922757999998"
+      ],
+      "peak_GiB": [
+       10.784698486328125,
+       10.958663940429688,
+       10.95785140991211,
+       10.78499984741211,
+       10.785144805908203,
+       10.95956039428711,
+       10.95669174194336,
+       10.785148620605469
+      ],
+      "seconds": [
+       23.43,
+       28.9,
+       27.78,
+       22.88,
+       22.32,
+       26.54,
+       26.09,
+       22.09
+      ],
+      "wall": [
+       "20.604425867088139",
+       "26.113961364142597",
+       "24.712156804278493",
+       "20.135689477436244",
+       "19.429979050531983",
+       "23.748655038885772",
+       "23.353366704657674",
+       "19.398762873373926"
+      ]
+     },
+     "stats": {
+      "cpu": [
+       105.1785238,
+       80.000218209,
+       0.7722139206002983
+      ],
+      "filter": [
+       19.669237681664526,
+       15.411536342464387,
+       0.7835350099424988
+      ],
+      "gen": [
+       0.27875376865267754,
+       0.2333732396364212,
+       0.8377354183177278
+      ],
+      "peak_GiB": [
+       10.95785140991211,
+       10.785144805908203,
+       0.984225779668481
+      ],
+      "read": [
+       3.8005934776738286,
+       3.7854211097583175,
+       0.9923709033527822
+      ],
+      "seconds": [
+       26.54,
+       22.32,
+       0.8409947249434816
+      ],
+      "wall": [
+       23.748655038885772,
+       19.429979050531983,
+       0.8181507129021648
+      ]
+     },
+     "trace": "57c214612c75660307c260346acd3666847afcfd0b1dbae6bf7f0c6d608b5d30",
+     "violations": "0"
+    },
+    "time3": {
+     "archive": "c1d0bb848ba4092680694d04a0d180cb274d84e460a239daa80fd12eb2ecb60c",
+     "best": "-6648076.6960514719",
+     "cpu": "Intel(R) Xeon(R) 6966P-C",
+     "drops": "3140378",
+     "early": "2882403",
+     "full": "0",
+     "grouped": "2430081",
+     "job": "137091385.7",
+     "n": "3201024",
+     "offset": "396325778",
+     "order": "BAABBAAB",
+     "patterns": "1536",
+     "protected": "0",
+     "ranks": "f0fd692437454847a2a836776629a4cb1f19c14b84fac1e74d045d7c8d08f501",
+     "rechecks": "0",
+     "series": {
+      "cpu": [
+       "85.815256060999999",
+       "120.939810587",
+       "103.422043727",
+       "84.24415393999999",
+       "61.272997097000008",
+       "119.69045917300001",
+       "125.065720489",
+       "59.873205958"
+      ],
+      "peak_GiB": [
+       10.780967712402344,
+       10.957450866699219,
+       10.955631256103516,
+       10.7825927734375,
+       10.783275604248047,
+       10.955692291259766,
+       10.956008911132812,
+       10.782691955566406
+      ],
+      "seconds": [
+       23.14,
+       29.58,
+       26.35,
+       21.02,
+       20.36,
+       32.15,
+       33.51,
+       22.02
+      ],
+      "wall": [
+       "17.820402028039098",
+       "24.613781242631376",
+       "21.785624305717647",
+       "16.104346167296171",
+       "15.754490101709962",
+       "27.241714034229517",
+       "28.366644812747836",
+       "17.210796398110688"
+      ]
+     },
+     "stats": {
+      "cpu": [
+       119.69045917300001,
+       61.27299709700001,
+       0.5119288330946773
+      ],
+      "filter": [
+       25.67034976091236,
+       14.750442343764007,
+       0.593983042939817
+      ],
+      "gen": [
+       0.2623695498332381,
+       0.20664716977626085,
+       0.7876187229333801
+      ],
+      "peak_GiB": [
+       10.955692291259766,
+       10.782691955566406,
+       0.9842055214691884
+      ],
+      "read": [
+       1.3593272138386965,
+       1.1441426761448383,
+       0.8336924723926348
+      ],
+      "seconds": [
+       32.15,
+       21.02,
+       0.657117278424351
+      ],
+      "wall": [
+       27.241714034229517,
+       16.10434616729617,
+       0.606726544916452
+      ]
+     },
+     "trace": "4e5b284cc6fbc4651e4b81a1107dc967ffebbcded5589f482afde7ba9f4c29c1",
+     "violations": "0"
+    }
+   },
+   "driver_sha256": "63c5f854b22416a5275f7bdb3b38c59ed8cbee9d91db330628a0142eb0a698b2",
+   "inputs_sha256": "dab243bd66dd59cb33cfe6aa0222b8e7ace5b3366e601c9ff0544c5f9f453a07",
+   "jobs": {
+    "137091385.1": {
+     "baseline": "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c",
+     "executions": 8,
+     "name": "time0",
+     "program": "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c",
+     "status": "finished"
+    },
+    "137091385.2": {
+     "baseline": "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c",
+     "executions": 1,
+     "name": "audit0",
+     "program": "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c",
+     "status": "finished"
+    },
+    "137091385.3": {
+     "baseline": "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c",
+     "executions": 8,
+     "name": "time1",
+     "program": "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c",
+     "status": "finished"
+    },
+    "137091385.4": {
+     "baseline": "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c",
+     "executions": 1,
+     "name": "audit1",
+     "program": "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c",
+     "status": "finished"
+    },
+    "137091385.5": {
+     "baseline": "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c",
+     "executions": 8,
+     "name": "time2",
+     "program": "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c",
+     "status": "finished"
+    },
+    "137091385.6": {
+     "baseline": "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c",
+     "executions": 1,
+     "name": "audit2",
+     "program": "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c",
+     "status": "finished"
+    },
+    "137091385.7": {
+     "baseline": "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c",
+     "executions": 8,
+     "name": "time3",
+     "program": "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c",
+     "status": "finished"
+    },
+    "137091385.8": {
+     "baseline": "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c",
+     "executions": 1,
+     "name": "audit3",
+     "program": "7fa98e4ed1e69fe3beffbbe05e57458457aa5c49469dd2f6e660867437d3253c",
+     "status": "finished"
+    }
+   },
+   "patch_sha256": "55d9fc70fed88c4f30e4b689036b527c9035598dd919305505ec40f94e8e20ab",
+   "plan_sha256": "bc54a1d0787c063fb28d696f12778f09e172b0bb03687088915f618a5348783a",
+   "planned_processes": 36,
+   "upload_sha256": "1677490a4d141c5ecb549abe98404f01d452dc164bbbbed01c5ab9bc8653a850",
+   "verified_processes": 36
+  }
+ },
+ "verified_processes": 306,
+ "version": "0.1.61-dev"
+}
