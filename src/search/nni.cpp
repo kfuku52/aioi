@@ -569,6 +569,9 @@ private:
             screened_=std::move(screen->omitted);
             seeds_=std::move(screen->seeds);
             caller_lane_=screen->shared_refinement;
+            // With fewer than two survivors per lane, start independent
+            // fits immediately. Keep paired cursor locality for long scans.
+            if(large_ && survivors_.size()<lanes_.size()*roots_per_group) group_=1;
             timing_count(TimingCounter::root_eta_bound_pruned,pruned);
         } catch(const std::bad_alloc&) {
             screened_.clear();

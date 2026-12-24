@@ -220,20 +220,24 @@ public:
                 next.push_back({i,mid});
                 next.push_back({mid,j});
             }
-            // Only a complete sparse refinement wave can borrow spare lanes.
-            // Each column caller is its own first join worker. Rank by mask
-            // size, breaking ties in submission order without moving columns.
+            // A masked pass still needs at least one direction per edge.
+            // Allow for the additional directions and X1 terms at selected
+            // edges. Split the heaviest remaining load, in column order on
+            // ties. Each caller counts as one of its (at most four) lanes.
             const auto n=columns.size();
-            if(large && lanes==8 && n>=2 && n<=4 && !deadline && !CpuBudget::cpu_limited()) {
+            if(large && lanes==8 && n && n<lanes && !CpuBudget::cpu_limited() &&
+               (!deadline || *deadline-monotonic_seconds()>=900.)) {
                 result.shared_refinement=true;
-                for(std::size_t i=0;i<n;++i) {
-                    auto& column=table[columns[i]];
-                    std::size_t rank=0;
-                    for(std::size_t j=0;j<n;++j) {
-                        const auto size=table[columns[j]].selected;
-                        if(size>column.selected || (size==column.selected && j<i)) ++rank;
+                for(auto used=n;used<lanes;++used) {
+                    Column* best=nullptr;
+                    for(auto index:columns) {
+                        auto& column=table[index];
+                        if(column.workers==4) continue;
+                        if(!best || (count+5*column.selected)*best->workers >
+                                    (count+5*best->selected)*column.workers) best=&column;
                     }
-                    column.workers=static_cast<unsigned>(lanes/n+(rank<lanes%n));
+                    if(!best) break;
+                    ++best->workers;
                 }
             }
             if(!gather<width>(table,columns,count,deadline,sample_column)) return std::nullopt;

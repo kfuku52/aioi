@@ -2714,15 +2714,43 @@ std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
         if(eta>0 || ancestors) pairs.push_back({a,b});
         if(ancestors) supports.push_back(p.context->lca(messages[a].support,messages[b].support));
     };
-    const auto join_terms=[&](const auto& terms,std::size_t parallel_minimum) {
+    // A direction names one immutable F within a column. Adjacent
+    // roots and X1 rotations can reuse its transfer-recipient means.
+    // Charge one full row per slot against unused directional space.
+    using Inputs=std::array<std::size_t,2>;
+    const bool share=search && !window && eta>0 && edge_count>=8191 &&
+        supports_positive_nni_workers() && !detail::CpuBudget::cpu_limited() &&
+        slots-working_slots-messages.size()>=(lanes.size()+1)*Impl::mean_slots;
+    std::array<std::vector<Impl::MeanSlot>,4> projections;
+    if(share) for(std::size_t i=0;i<=lanes.size();++i) projections[i].resize(Impl::mean_slots);
+    const auto join_terms=[&](const auto& terms,std::size_t parallel_minimum,
+                              std::span<const Inputs> ids={},bool inner=false) {
         if(!search) return join_batched(terms);
         std::vector<Inside> out(terms.size());
         const auto active=terms.size()<parallel_minimum ? 1u : static_cast<unsigned>(lanes.size()+1);
         auto run=[&](unsigned lane) {
             const auto& model=lane?*lanes[lane-1]:*this;
             const auto counts=eta>0 && p.n<511 ? CopyCountStorage::compact : CopyCountStorage::dense;
-            for(std::size_t i=lane;i<terms.size();i+=active)
-                out[i]=model.join_impl(*terms[i].first,*terms[i].second,eta>0 && p.triangular,counts);
+            if(!share) {
+                for(std::size_t i=lane;i<terms.size();i+=active)
+                    out[i]=model.join_impl(*terms[i].first,*terms[i].second,eta>0 && p.triangular,counts);
+                return;
+            }
+            // Contiguous groups keep sibling projections on one lane.
+            // Outer joins have a transient raw left input. Only their
+            // right input names an immutable direction.
+            auto& cache=projections[lane];
+            for(auto i=terms.size()*lane/active;i<terms.size()*(lane+1)/active;++i) {
+                const auto [a,b]=ids[i];
+                auto& left=cache[a%cache.size()];
+                auto& right=cache[b%cache.size()];
+                RecipientProjection u{},v{&right.means,right.token==b+1};
+                // On a slot collision, compute the left projection in scratch.
+                if(inner && &left!=&right) u={&left.means,left.token==a+1};
+                out[i]=model.join_impl<true>(*terms[i].first,*terms[i].second,false,counts,0,0,u,v);
+                if(u.output) left.token=a+1;
+                right.token=b+1;
+            }
         };
         auto* session=TimingSession::current();
         std::array<std::future<TimingSession::WorkerMetrics>,3> pending;
@@ -2747,10 +2775,13 @@ std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
         work.reserve(pairs.size());
         std::vector<std::pair<const Inside*,const Inside*>> first;
         first.reserve(5*pairs.size());
+        std::vector<Inputs> keys;
+        if(share) keys.reserve(5*pairs.size());
         for(const auto& children:pairs) {
             const auto l=children[0],r=children[1];
             Work current{first.size(),messages[l].terminal && messages[r].terminal ? 1. : 1.-eta,{},0};
             first.emplace_back(messages[l].value,messages[r].value);
+            if(share) keys.push_back(children);
             for(unsigned side=0;side<2;++side) {
                 const auto& child=messages[children[side]];
                 if(child.terminal) continue;
@@ -2760,19 +2791,23 @@ std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
                     const double w=eta/(2*(1+static_cast<unsigned>(!messages[other].terminal)));
                     current.reverse[current.count++]={first.size(),0,other,w};
                     first.emplace_back(messages[child.inputs[k]].value,c);
+                    if(share) keys.push_back({child.inputs[k],children[1-side]});
                 }
             }
             work.push_back(current);
         }
-        auto raw=join_terms(first,16);
+        auto raw=join_terms(first,16,keys,true);
+        std::vector<Inputs> outer_keys;
+        if(share) outer_keys.reserve(4*pairs.size());
         std::vector<std::pair<const Inside*,const Inside*>> second;
         second.reserve(4*pairs.size());
         for(auto& current:work) for(unsigned k=0;k<current.count;++k) {
             auto& reverse=current.reverse[k];
             reverse.outer=second.size();
             second.emplace_back(&raw[reverse.inner],messages[reverse.other].value);
+            if(share) outer_keys.push_back({0,reverse.other});
         }
-        const auto outer=join_terms(second,16);
+        const auto outer=join_terms(second,16,outer_keys);
         std::vector<Inside> values;
         values.reserve(work.size());
         for(const auto& current:work) {

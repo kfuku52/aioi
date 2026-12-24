@@ -117,6 +117,12 @@ void check_batched_search_root_table() {
     std::vector<unsigned char> mask(serial->size());
     for(std::size_t i=0;i<mask.size();i+=7) mask[i]=1;
     const auto full=backend.search_positive_root_likelihoods(roots,.35,1);
+    {
+        // A CPU ceiling retains the original uncached directional path.
+        aioi::detail::CpuBudget cpu(1000.);
+        const auto reference=backend.search_positive_root_likelihoods(roots,.35,1);
+        expect(full && full==reference,"Ordered direction reuse changed a score");
+    }
     aioi::TimingSession timing(true);
     const auto sparse=EtaScreen::sample(backend,roots,.35,mask,4);
     expect(full && sparse && sparse->size()==mask.size() && full->size()==mask.size() &&
@@ -158,7 +164,8 @@ void check_eta_waves(const aioi::SearchModel& model) {
         };
         auto screen=EtaScreen::compute(model,{},n+1,1,grid,lanes,sample);
         expect(bool(screen)==(failures<2),"Published incomplete wave or lost serial retry");
-        if(screen) expect(screen->shared_refinement==(widths.front()>1) &&
+        const bool shared=std::ranges::any_of(widths,[](auto width){return width>1;});
+        if(screen) expect(screen->shared_refinement==shared &&
             screen->omitted==std::vector<unsigned char>(n+1,1),"Changed sparse decisions");
         for(std::size_t i=0;i<n;++i) {
             std::vector<unsigned> attempts{widths[i]};
@@ -166,20 +173,26 @@ void check_eta_waves(const aioi::SearchModel& model) {
             expect(calls[i]==attempts,"Changed worker allocation, tie order or retry count");
         }
     };
-    run(8,{1});
+    run(8,{4});
     run(8,{4,4});
-    run(8,{3,2,3});
+    run(8,{2,2,4});
     run(8,{2,2,2,2});
-    run(8,{1,1,1,1,1});
+    run(8,{2,2,1,1,2});
+    run(8,{1,1,1,1,1,1,2});
     run(7,{1,1,1});
-    run(8,{3,2,3},1);
-    run(8,{3,2,3},2);
+    run(8,{2,2,4},1);
+    run(8,{2,2,4},2);
     {
         aioi::detail::CpuBudget cpu(1000.);
         run(8,{1,1,1});
     }
     {
         aioi::detail::CpuBudget wall({},aioi::detail::process_cpu_seconds,1000.);
+        run(8,{2,2,4});
+        run(8,{4,4},1);
+    }
+    {
+        aioi::detail::CpuBudget wall({},aioi::detail::process_cpu_seconds,899.);
         run(8,{1,1,1});
     }
 }
