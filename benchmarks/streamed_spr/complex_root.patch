@@ -1,0 +1,512 @@
+--- /dev/null
++++ b/include/aioi/detail/root_eta_plan.hpp
+@@ -0,0 +1,20 @@
++#pragma once
++
++#include "aioi/reconciliation.hpp"
++
++namespace aioi::detail {
++
++// One ordered root in one private profile lane. The cursor stays pinned
++// until the last trial returns. Never reuse a program after a cursor edit.
++class RootEtaPlan {
++public:
++    static std::unique_ptr<RootEtaPlan> make(const UndatedDtl&,const RootCandidates&);
++    ~RootEtaPlan();
++    ReconciliationScore score(double eta);
++private:
++    struct Workspace;
++    RootEtaPlan(const UndatedDtl&,const RootCandidates&);
++    std::unique_ptr<Workspace> workspace_;
++};
++
++}
+--- a/include/aioi/reconciliation.hpp
++++ b/include/aioi/reconciliation.hpp
+@@ -11 +11 @@
+-namespace detail {class CladeRecBound;struct RootEtaScreen;}
++namespace detail {class CladeRecBound;class RootEtaPlan;struct RootEtaScreen;}
+@@ -163,0 +164 @@
++    friend class detail::RootEtaPlan;
+--- a/src/reconciliation/undated.cpp
++++ b/src/reconciliation/undated.cpp
+@@ -1,0 +2 @@
++#include "aioi/detail/root_eta_plan.hpp"
+@@ -1072 +1073,5 @@
+-        sum.values.resize(first.values.size());
++        mix_ancestors(sum,terms);
++        return sum;
++    }
++    static void mix_ancestors(Inside& sum,std::span<const std::pair<double,const Inside*>> terms) {
++        sum.values.assign(terms.front().second->values.size(),0.);
+@@ -1076 +1081 @@
+-        if(sum.log_scale==negative_infinity) return sum;
++        if(sum.log_scale==negative_infinity) return;
+@@ -1082 +1086,0 @@
+-        return sum;
+@@ -2189,0 +2194,345 @@
++}
++
++// Only the combinatorics of these joins are invariant in eta. Keep a
++// distinct row for each ordered raw pair, and a different row for F.
++// The factor for the virtual clade in a rotation need not equal the
++// factor for either observed child.
++struct detail::RootEtaPlan::Workspace {
++    using Model=UndatedDtl::Impl;
++    using Id=std::uint32_t;
++    struct Row {
++        Inside inside;
++        NodeId lca;
++        bool constant;
++        bool keyed;
++    };
++    struct Step {
++        Id out;
++        Id left,right;
++        double factor;
++        bool direct;
++    };
++    struct Mixture {
++        Id out,base;
++        std::array<Id,4> terms{};
++        std::array<unsigned,4> denominators{};
++        unsigned size=0;
++        std::size_t end=0;
++    };
++    const UndatedDtl& model;
++    const Model& p;
++    const CandidateTreeView view;
++    std::vector<Row> rows;
++    std::vector<Step> joins;
++    std::vector<Mixture> mixtures;
++    Id root=0;
++    bool initialized=false;
++    std::array<std::optional<ReconciliationScore>,2> endpoints;
++    bool scalar_zero=false;
++    struct Full {};
++
++    Workspace(const UndatedDtl& backend,const RootCandidates& roots):
++        model(backend),p(*backend.impl_),view(roots.view()) {}
++
++    bool build() {
++        const auto& tree=view.tree();
++        const auto n=tree.nodes.size();
++        const auto limit=InsideCacheLimits{}.bytes;
++        // One F per node and at most five raw joins per tip in total
++        // (one direct per fork, four per internal child). Include both
++        // temporary indices, their buckets and the construction traversal.
++        const auto forks=n/2,max_joins=5*forks;
++        const auto fixed=(n+max_joins)*(sizeof(Row)+112)+max_joins*sizeof(Step)+
++            forks*sizeof(Mixture)+n*128;
++        // Earlier scalar fallbacks may already own part of this allowance.
++        if(fixed>=limit || p.cache_stats.bytes>=limit-fixed) return false;
++        std::size_t spare=limit-fixed-p.cache_stats.bytes;
++        rows.reserve(n+max_joins);
++        joins.reserve(max_joins);
++        mixtures.reserve(forks);
++        struct Work {
++            std::size_t entries=0,bytes=0;
++            void include(Work other) {
++                entries=std::max(entries,other.entries);
++                bytes=std::max(bytes,other.bytes);
++            }
++        };
++        struct Clade {
++            Id out,first;
++            std::size_t position;
++            Work start;
++            bool reordered=false;
++        };
++        std::unordered_map<Model::Pair,Clade,Model::TokenHash> shapes;
++        std::unordered_map<Model::Pair,Id,Model::TokenHash> raw;
++        shapes.reserve(forks);
++        raw.reserve(max_joins);
++        std::vector<Id> tips(p.leaf_index.size(),0),values(n);
++        std::vector<std::pair<Id,double>> scales;
++        // Even constant cherries have eta keys in the default scalar LRU.
++        // Count those keys separately from numeric dependence on eta.
++        std::size_t keyed=0,internal_edges=0,charge=0;
++        std::vector<std::size_t> text(n);
++        const auto append=[&](Inside inside,NodeId lca,bool constant,bool eta_key) {
++            const auto id=static_cast<Id>(rows.size());
++            inside.values.resize(p.context->depth[lca]+1);
++            const auto bytes=inside.values.capacity()*sizeof(double)+inside.counts.capacity()*sizeof(unsigned)+32;
++            if(bytes>spare) throw Full{};
++            spare-=bytes;
++            rows.push_back({std::move(inside),lca,constant,eta_key});
++            // Key or decimal eta, plus the scalar LRU metadata charge.
++            charge+=Model::inside_bytes(rows.back().inside)+160;
++            if(eta_key) ++keyed;
++            return id;
++        };
++        const auto join=[&](Id a,Id b,bool direct) {
++            const auto [it,added]=raw.emplace(Model::Pair{a,b},static_cast<Id>(joins.size()));
++            if(!added) {
++                if(direct) joins[it->second].direct=true;
++                return joins[it->second].out;
++            }
++            const auto& u=rows[a];
++            const auto& v=rows[b];
++            Inside joined;
++            // All construction scales are zero, including observations.
++            const auto factor=p.combine_compact_counts(joined,u.inside,v.inside);
++            const auto id=append(std::move(joined),p.context->lca(u.lca,v.lca),
++                                 u.constant && v.constant,u.keyed || v.keyed);
++            joins.push_back({id,a,b,factor,direct});
++            return id;
++        };
++        // A cache miss on a distant copy of an unordered mapped clade
++        // can encounter the opposite child or rotation order. Check both
++        // sizes of the scalar cache before folding such copies.
++        const auto same_order=[&](NodeId a,NodeId b) {
++            for(unsigned i=0;i<2;++i) {
++                const auto x=tree.nodes[a].children[i],y=tree.nodes[b].children[i];
++                if(values[x]!=values[y]) return false;
++                if(!tree.nodes[x].leaf() &&
++                   values[tree.nodes[x].children[0]]!=values[tree.nodes[y].children[0]]) return false;
++            }
++            return true;
++        };
++        // Bound LRU traffic between occurrences even when the entire
++        // positive column would not fit. Charge every possible access.
++        // A cached left child can postpone its grandchildren until after
++        // the right subtree. Bound work shifted across the start by the
++        // pending left subtrees on any one path. Extend the end only for
++        // forks that could defer a reordered occurrence.
++        struct Subtree {
++            Work work,pending;
++            std::size_t counts=0;
++            bool repeat=false,reordered=false;
++        };
++        std::vector<Subtree> subtrees(n);
++        const auto depth=*std::max_element(p.context->depth.begin(),p.context->depth.end());
++        const auto row_bytes=512+(depth+1)*sizeof(double);
++        Work total,between,delay;
++        std::size_t position=0,span=0;
++        for(auto id:postorder(tree)) {
++            ++position;
++            const auto& node=tree.nodes[id];
++            if(node.leaf()) {
++                const auto mapped=p.leaf_index.at(p.mapping.at(node.label));
++                text[id]=p.leaf_shapes[mapped]->text_bytes;
++                const auto bytes=text[id]+row_bytes+2*sizeof(unsigned);
++                subtrees[id]={{1,bytes},{},2};
++                ++total.entries;
++                total.bytes+=bytes;
++                auto& tip=tips[mapped];
++                if(!tip) {
++                    charge+=text[id];
++                    const auto lca=p.context->leaf_nodes[mapped];
++                    auto leaf=p.ancestor_leaf(lca,static_cast<unsigned>(mapped));
++                    scales.emplace_back(static_cast<Id>(rows.size()),leaf.log_scale);
++                    leaf.log_scale=0.;
++                    tip=append(std::move(leaf),lca,true,false)+1;
++                }
++                values[id]=tip-1;
++                continue;
++            }
++            text[id]=text[node.children[0]]+text[node.children[1]]+3;
++            const auto& left=subtrees[node.children[0]];
++            const auto& right=subtrees[node.children[1]];
++            auto& subtree=subtrees[id];
++            subtree.counts=std::min(left.counts+right.counts,p.leaf_index.size());
++            // One F, one direct B and four B per internal child.
++            const auto entries=2U+4U*(!tree.nodes[node.children[0]].leaf()+
++                                      !tree.nodes[node.children[1]].leaf());
++            const auto bytes=text[id]+entries*(row_bytes+subtree.counts*sizeof(unsigned));
++            subtree.work={left.work.entries+right.work.entries+entries,
++                          left.work.bytes+right.work.bytes+bytes};
++            subtree.reordered=left.reordered || right.reordered;
++            subtree.pending=right.pending;
++            if(left.repeat) {
++                subtree.pending.entries+=left.work.entries;
++                subtree.pending.bytes+=left.work.bytes;
++                if(left.reordered) delay.include(subtree.work);
++            }
++            subtree.pending.include(left.pending);
++            total.entries+=entries;
++            total.bytes+=bytes;
++            const auto l=values[node.children[0]],r=values[node.children[1]];
++            // As in prepare_inside, the clade key is unordered. Execute
++            // the first occurrence in the actual child order.
++            const auto [it,added]=shapes.try_emplace(Model::Pair{std::min(l,r),std::max(l,r)},
++                Clade{0,static_cast<Id>(id),position,total});
++            auto& clade=it->second;
++            if(!added) {
++                if(!same_order(clade.first,id)) clade.reordered=true;
++                subtree.repeat=true;
++                if(clade.reordered) {
++                    subtree.reordered=true;
++                    span=std::max(span,position-clade.position+1);
++                    between.include({total.entries-clade.start.entries+1,
++                                     total.bytes-clade.start.bytes+bytes});
++                }
++                values[id]=clade.out;
++                continue;
++            }
++            charge+=text[id];
++            Mixture mix;
++            mix.base=join(l,r,true);
++            for(unsigned side=0;side<2;++side) {
++                const auto& children=tree.nodes[node.children[side]].children;
++                if(children.empty()) continue;
++                ++internal_edges;
++                const auto other=values[node.children[1-side]];
++                for(unsigned first=0;first<2;++first) {
++                    const auto rest=children[1-first];
++                    const auto pair=join(values[children[first]],other,false);
++                    mix.terms[mix.size]=join(pair,values[rest],false);
++                    mix.denominators[mix.size++]=tree.nodes[rest].leaf()?2:4;
++                }
++            }
++            Inside f;
++            f.counts=rows[mix.base].inside.counts;
++            mix.out=append(std::move(f),rows[mix.base].lca,!mix.size,true);
++            mix.end=joins.size();
++            mixtures.push_back(mix);
++            values[id]=clade.out=mix.out;
++        }
++        // On repeated shapes with different operand order require enough
++        // distinct work for a fresh trial to turn over the direction FIFO
++        // and the zero LRU, and two fresh trials to fill the positive LRU.
++        // Every internal child of a distinct F needs its own direction.
++        if(span) {
++            if(internal_edges<RootCacheLimits{}.entries ||
++               shapes.size()<InsideCacheLimits{}.entries || keyed<n) return false;
++            const auto pending=subtrees[tree.root].pending;
++            const bool local=between.entries+pending.entries+delay.entries<=2*n &&
++                             between.bytes+pending.bytes+delay.bytes<=limit;
++            if(!local && (rows.size()>2*n || charge>limit)) return false;
++            // The zero endpoint has a much smaller entry limit. Preserve
++            // scalar eviction order when the span may exhaust it.
++            if(span>InsideCacheLimits{}.entries || span>limit/(text[tree.root]+row_bytes+p.leaf_index.size()*sizeof(unsigned)))
++                scalar_zero=true;
++        }
++        for(const auto& [id,scale]:scales) rows[id].inside.log_scale=scale;
++        root=values[tree.root];
++        return true;
++    }
++
++    ReconciliationScore score(double eta) {
++        (void)view.tree(); // Reject reuse after any cursor edit.
++        // Brent asks for both endpoints again. The optimizer still
++        // polls, charges and applies its own prior on every trial.
++        const bool endpoint=eta==0. || eta==1.;
++        const unsigned index=eta==1.;
++        if(endpoint && endpoints[index]) {
++            TimingScope timing(TimingPhase::reconciliation_evaluate);
++            auto cached=*endpoints[index];
++            cached.bilinear_operations=0;
++            return cached;
++        }
++        if(eta==0. && scalar_zero) {
++            auto worker=model.with_parameters(p.parameters);
++            auto result=worker->evaluate(view,eta);
++            endpoints[index]=result;
++            return result;
++        }
++        TimingScope timing(TimingPhase::reconciliation_evaluate);
++        TimingScope recur(TimingPhase::dtl_inside_recur);
++        std::size_t next=0,operations=0;
++        for(const auto& mix:mixtures) {
++            while(next<mix.end) {
++                const auto& step=joins[next++];
++                auto& out=rows[step.out];
++                if((eta==0. && !step.direct) || (initialized && out.constant)) continue;
++                const auto& u=rows[step.left];
++                const auto& v=rows[step.right];
++                out.inside.log_scale=u.inside.log_scale+v.inside.log_scale+step.factor;
++                // Both operands have every ancestor of their LCA. Above
++                // that LCA they occupy the same child, so both split
++                // products are zero. Keep the original solve and residual.
++                p.solve_ancestors(out.inside,out.lca,[&](NodeId id) {
++                    const auto depth=p.context->depth[id];
++                    double source=2*p.pd[id]*u.inside.values[depth]*v.inside.values[depth];
++                    if(id==out.lca) {
++                        const auto lc=p.context->left_child[id],rc=p.context->right_child[id];
++                        if(lc!=p.n) {
++                            const Model::AncestorRow a{u.inside,u.lca},b{v.inside,v.lca};
++                            source+=p.ps[id]*(p.ancestor_value(a,lc)*p.ancestor_value(b,rc)+
++                                              p.ancestor_value(b,lc)*p.ancestor_value(a,rc));
++                        }
++                    }
++                    return source;
++                });
++                ++operations;
++            }
++            auto& out=rows[mix.out];
++            if(initialized && out.constant) continue;
++            const auto& base=rows[mix.base].inside;
++            if(eta==0.) {
++                out.inside.values=base.values;
++                out.inside.log_scale=base.log_scale;
++            } else {
++                std::array<std::pair<double,const Inside*>,5> terms;
++                terms[0]={mix.size?1-eta:1,&base};
++                for(unsigned j=0;j<mix.size;++j)
++                    terms[1+j]={eta/mix.denominators[j],&rows[mix.terms[j]].inside};
++                Model::mix_ancestors(out.inside,std::span(terms).first(mix.size+1));
++            }
++        }
++        if(eta>0.) initialized=true;
++        timing_count(TimingCounter::dtl_joins,operations);
++        p.cache_stats.joins+=operations;
++        const auto& f=rows[root];
++        const double value=p.ancestor_log_probability({f.inside,f.lca});
++        const double correction=p.ascertainment?-std::log(p.z):0.;
++        ReconciliationScore result{value,correction,value+correction,operations};
++        if(endpoint) endpoints[index]=result;
++        return result;
++    }
++};
++
++detail::RootEtaPlan::RootEtaPlan(const UndatedDtl& model,const RootCandidates& roots):
++    workspace_(std::make_unique<Workspace>(model,roots)) {}
++detail::RootEtaPlan::~RootEtaPlan()=default;
++
++std::unique_ptr<detail::RootEtaPlan> detail::RootEtaPlan::make(
++    const UndatedDtl& model,const RootCandidates& roots) {
++    const auto& p=*model.impl_;
++    const auto n=roots.tree().nodes.size();
++    const auto inside=InsideCacheBudget::current();
++    const auto cache=RootCacheBudget::current_for(&model);
++    if(!model.supports_zero_transfer_root_workers() || !(p.parameters.loss>0.) ||
++       !p.root_reuse || !p.active_root_eta_profile || n<16383 || n>32767 ||
++       inside.bytes!=InsideCacheLimits{}.bytes || inside.entries!=InsideCacheLimits{}.entries ||
++       cache.bytes!=RootCacheLimits{}.bytes || cache.entries!=RootCacheLimits{}.entries ||
++       detail::CpuBudget::cpu_limited() || std::fegetround()!=FE_TONEAREST) return {};
++    try {
++        TimingScope timing(TimingPhase::dtl_inside_prepare);
++        auto plan=std::unique_ptr<RootEtaPlan>(new RootEtaPlan(model,roots));
++        if(plan->workspace_->build()) return plan;
++    } catch(const Workspace::Full&) {
++        return {};
++    } catch(const std::bad_alloc&) {
++        // The original profile and its bounded caches are still available.
++    }
++    return {};
++}
++
++ReconciliationScore detail::RootEtaPlan::score(double eta) {
++    if(!(eta>=0. && eta<=1.)) invalid("X1 eta must be in [0,1]");
++    return workspace_->score(eta);
+--- a/src/search/nni.cpp
++++ b/src/search/nni.cpp
+@@ -5,0 +6 @@
++#include "aioi/detail/root_eta_plan.hpp"
+@@ -267 +268 @@
+-    std::size_t ordinal=0) {
++    std::size_t ordinal=0,detail::RootEtaPlan* plan=nullptr) {
+@@ -286 +287 @@
+-            const auto r=seed?*seed:dtl.evaluate(tree,value);
++            const auto r=seed?*seed:plan?plan->score(value):dtl.evaluate(tree,value);
+@@ -644,0 +646,2 @@
++                    auto plan=zero_transfer_ && !zero_trials_ ?
++                        detail::RootEtaPlan::make(*lane.backend,lane.cursor) : nullptr;
+@@ -647 +650 @@
+-                        seeds_.empty()?nullptr:&seeds_,root);
++                        seeds_.empty()?nullptr:&seeds_,root,plan.get());
+--- a/tests/unit/inside_reuse_tests.cpp
++++ b/tests/unit/inside_reuse_tests.cpp
+@@ -3,0 +4,2 @@
++#include "aioi/detail/root_eta_plan.hpp"
++#include "aioi/error.hpp"
+@@ -501,0 +504,96 @@
++void check_triangular_root_profile() {
++    using namespace aioi;
++    using Plan=detail::RootEtaPlan;
++    constexpr unsigned tips=8192;
++    const auto species=parse_newick(balanced(0,256)+";",true);
++    const auto gene=parse_newick(balanced(0,tips)+";",false);
++    std::map<std::string,std::string> mapping;
++    for(unsigned i=0;i<tips;++i)
++        mapping["g"+std::to_string(i)]="g"+std::to_string(i/32);
++    const UndatedDtl backend(species,quality(species,.89),mapping,{.17,-0.,.23});
++    const auto worker=backend.positive_nni_worker();
++    RootCandidates roots(gene);
++    expect(roots.next(),"Missing triangular profile root");
++    expect(!Plan::make(*worker,roots),"Plan escaped the active root scan");
++    RootInsideReuse reuse(worker.get(),gene,0.,RootInsideReuse::EtaProfile::active_incumbent);
++    RootInsideReuse reference(&backend,gene,0.,RootInsideReuse::EtaProfile::active_incumbent);
++    {
++        InsideCacheBudget limit({1024,2});
++        expect(!Plan::make(*worker,roots),"Plan ignored inside limits");
++    }
++    {
++        RootCacheBudget limit(worker.get(),{1024,2});
++        expect(!Plan::make(*worker,roots),"Plan ignored root limits");
++    }
++    {
++        detail::CpuBudget cpu(1000.);
++        expect(!Plan::make(*worker,roots),"Plan ignored CPU limit");
++    }
++    {
++        MemoryPlan plan;
++        plan.planned_peak=plan.limit=std::numeric_limits<std::size_t>::max();
++        MemoryBudget budget(plan);
++        expect(!Plan::make(*worker,roots),"Plan ignored memory controls");
++    }
++    for(auto rates:{DtlParameters{.1,0.,0.},DtlParameters{.1,1e-8,.2}}) {
++        auto other=backend.with_parameters(rates);
++        RootInsideReuse scan(other.get(),gene,0.,RootInsideReuse::EtaProfile::active_incumbent);
++        expect(!Plan::make(*other,roots),"Plan crossed a rate boundary");
++    }
++    for(unsigned i=0;i<3;++i) {
++        if(i) for(unsigned j=0;j<8;++j) expect(roots.next(),"Missing strided root");
++        auto plan=Plan::make(*worker,roots);
++        expect(bool(plan),"Eligible triangular root did not build a plan");
++        for(double eta:{i==0?0.:.35,.2,.5,1.,.3819660112501051,0.,1.,.71,.2}) {
++            const auto got=plan->score(eta);
++            const auto expected=backend.evaluate(roots.view(),eta);
++            expect(std::isfinite(got.log_likelihood) &&
++                   got.log_unconditional==expected.log_unconditional &&
++                   got.log_ascertainment_correction==expected.log_ascertainment_correction &&
++                   got.log_likelihood==expected.log_likelihood,"Triangular root trial changed");
++        }
++        expect(plan->score(1.).bilinear_operations==0 && plan->score(0.).bilinear_operations==0,
++               "Repeated endpoints recomputed raw joins");
++    }
++    auto stale=Plan::make(*worker,roots);
++    expect(stale && roots.next(),"Missing root for invalidation test");
++    bool expired=false;
++    try {(void)stale->score(.2);}
++    catch(const Error& error) {expired=error.code()==ExitCode::input;}
++    expect(expired,"Plan reused an expired root view");
++    // Distant reversed copies can outlive a bounded scalar cache. Use
++    // the original scorer if the turnover checks cannot certify reuse.
++    std::swap(mapping["g0"],mapping["g4096"]);
++    const UndatedDtl rare(species,quality(species,.9),mapping,{.1,0.,.2});
++    RootInsideReuse scan(&rare,gene,0.,RootInsideReuse::EtaProfile::active_incumbent);
++    expect(!Plan::make(rare,roots),"Folded an ambiguous repeated clade");
++
++    // This column exceeds the positive LRU. The reversed pair is
++    // separated by half a tree, inside the positive reuse interval
++    // but beyond the much smaller zero endpoint cache.
++    const auto mosaic=parse_newick(balanced(0,12288)+";",false);
++    for(unsigned i=0;i<4096;++i) {
++        const auto map=[&](unsigned j,unsigned s) {
++            mapping["g"+std::to_string(3*i+j)]="g"+std::to_string(s);
++        };
++        map(0,i%256);
++        map(1,i/128);
++        map(2,128+i%128);
++    }
++    mapping["g6504"]="g121";
++    mapping["g6505"]="g248";
++    mapping["g6506"]="g0";
++    const UndatedDtl mixed(species,quality(species,.96),mapping,{.1,0.,.2});
++    RootCandidates cursor(mosaic);
++    RootInsideReuse mixed_scan(&mixed,mosaic,0.,RootInsideReuse::EtaProfile::active_incumbent);
++    expect(cursor.next(),"Missing mosaic root");
++    auto plan=Plan::make(mixed,cursor);
++    expect(bool(plan),"Local repeated pair disabled the entire column");
++    for(double eta:{.35,0.,.5,1.,.45}) {
++        const auto got=plan->score(eta);
++        const auto expected=mixed.evaluate(cursor.view(),eta);
++        expect(std::isfinite(got.log_likelihood) && got.log_likelihood==expected.log_likelihood,
++               "Mosaic root changed after a repeated pair");
++    }
++}
++
+@@ -577,0 +676 @@
++    check_triangular_root_profile();
