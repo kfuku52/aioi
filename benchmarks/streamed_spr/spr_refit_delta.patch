@@ -1,0 +1,342 @@
+--- a/include/aioi/detail/spr_likelihood.hpp
++++ b/include/aioi/detail/spr_likelihood.hpp
+@@ -39,6 +39,15 @@
+     std::atomic_uint active_{0},peak_{0};
+ };
+
++// Round-local differential certificate. The immutable source and pattern
++// table must outlive both passes. No stored value is a proposal score.
++struct SprRefitDelta {
++    struct Data;
++    std::shared_ptr<Data> data;
++    std::size_t records=0,regions=0,hits=0,guarded=0;
++    std::vector<double> audit_upper{}; // opt in by sizing to the replay panel
++};
++
+ // Four-category reversible graft scores from a fixed binary source tree.
+ // Moves keep the cut stem and bisect the target edge. All three constructor
+ // arguments must outlive this workspace and retain their original values.
+@@ -64,6 +73,7 @@
+     // Certify the stored source matrices and require per-cut scale and
+     // fused-edge checks before any high-rate clade rejection.
+     bool enable_high_rate_guard(const Tree&,const Substitution&);
++    bool attach_refit(SprRefitDelta&,bool replay,std::size_t prefix,std::size_t legal);
+     // An empty entry was screened out by a site-block upper bound.
+     // Set a floor of -infinity for an obligatory or exploratory placement.
+     using Filtered=std::vector<std::optional<double>>;
+--- a/src/search/nni.cpp
++++ b/src/search/nni.cpp
+@@ -1722,6 +1722,7 @@
+                 has_placements(small_spr_minimum);
+         };
+         std::map<std::size_t,Candidate> fitted_spr;
++        detail::SprRefitDelta refit_delta;
+         auto scan_spr=[&](std::size_t radius, bool learn, bool filter, ProgressWork* rescore=nullptr) {
+             std::optional<ProgressPhase> progress_phase;
+             if(!rescore) progress_phase.emplace(learn?"spr_radius2":filter?"spr_radius4_screened":"spr_scan");
+@@ -1974,6 +1975,8 @@
+                         clade=detail::CladeRecBound::make(current,*large_dtl);
+                     if(clade) {
+                         clade_protected=detail::SprClade::protected_edges(current);
++                        if(compact_ranked && clade_protected.empty() && model.eta==0.)
++                            batch->attach_refit(refit_delta,rescore!=nullptr,streamed_spr_prefix,*size);
+                         ahead.emplace(candidates);
+                         if(rescore && options.candidate_refinements)
+                             for(std::size_t i=0;i<4;++i)
+@@ -2163,6 +2166,7 @@
+                     // Only lookahead has advanced. Rebuild any partially filled
+                     // sequence workspace before resuming at this same move.
+                     const auto fallback=[&] {
++                        refit_delta={};
+                         clade.reset();
+                         ahead.reset();
+                         batch.reset();
+--- a/src/sequence/spr_likelihood.cpp
++++ b/src/sequence/spr_likelihood.cpp
+@@ -640,6 +640,44 @@
+     invalid("NNI scoring requires DNA or protein states");
+ }
+
++struct SprRefitDelta::Data {
++    struct Region {
++        // Keep narrow rejections from weakening the entire region.
++        double upper[2]={-INFINITY,-INFINITY};
++        std::uint64_t mask=0,deep=0;
++    };
++    struct Row {
++        Matrix<4> fused{};
++        std::vector<Region> groups;
++    };
++    const Tree* source{};
++    const Patterns* patterns{};
++    std::size_t prefix{},legal{};
++    bool replay=false;
++    std::vector<EdgeMatrices<4>> edges;
++    std::vector<Row> rows;
++    std::vector<double> pi,weights,closed,path,split;
++    std::vector<std::size_t> first;
++    double mass=0.;
++
++    // Componentwise log increases, summed with the pattern multiplicities.
++    double ratio(const auto& prev,const auto& next) const {
++        double r=0.;
++        for(std::size_t i=0;i<prev.size();++i)
++            r=std::max(r,next[i]/prev[i]);
++        return mass*(std::log(r)+1.e-12);
++    }
++    double matrix(const Matrix<4>& prev,const Matrix<4>& next) const {
++        double cost=-INFINITY;
++        for(unsigned k=0;k<4;++k) cost=std::max(cost,ratio(prev[k],next[k]));
++        return cost;
++    }
++    double children(NodeId v) const {
++        const auto& c=source->nodes[v].children;
++        return c.empty()?0.:closed[c[0]]+closed[c[1]];
++    }
++};
++
+ struct SprSequenceLikelihood::Impl {
+     unsigned workers_used=1;
+     bool cache_sparse_outside=false;
+@@ -695,6 +733,8 @@
+         std::vector<double> scores;
+         std::vector<Step> neighborhood;
+         bool sibling_identity;
++        bool certified=false;
++        std::vector<double> certificate{};
+         std::vector<double> upper{},minimum{},discrimination{},ordered{};
+         std::vector<std::uint32_t> column{};
+         std::size_t stride=0;
+@@ -1064,6 +1104,119 @@
+         scales.resize(tree.nodes.size()*block);
+         return true;
+     }
++    SprRefitDelta* delta=nullptr;
++
++    // Compare the two rounded source projections once, before any replay
++    // panel. Use the same DNA preparation routine and the actual edge tables.
++    // The scratch rows are overwritten before scoring. No site cache is live.
++    bool differences(SprRefitDelta::Data& d) requires (States==4) {
++        d.closed.resize(order.size());
++        std::vector<Site<4>> old(full.size());
++        for(std::size_t b=0;b<patterns.masks.size();b+=block) {
++            if(CpuBudget::expired()) return false;
++            const auto n=std::min(block,patterns.masks.size()-b);
++            active_full=old.data();
++            edge.swap(d.edges);
++            prepare_inside(b,0,n,true);
++            edge.swap(d.edges);
++            active_full=full.data();
++            prepare_inside(b,0,n,true);
++            for(auto v:order) if(v!=tree.root) for(std::size_t i=0;i<n;++i) {
++                const auto& a=old[v*block+i];
++                const auto& z=full[v*block+i];
++                double peak=0.,r=0.;
++                for(auto& row:a.values) for(double x:row) peak=std::max(peak,x);
++                if(!(peak>=1.e-78 && peak<=2.)) return false;
++                // Lift vanished old components only within the absolute
++                // allowance of the expanded two-path scale check.
++                for(unsigned k=0;k<4;++k) for(unsigned j=0;j<4;++j) {
++                    const auto x=a.values[k][j],y=z.values[k][j];
++                    if(!(x>=0. && y>=0. && y<=2.)) return false;
++                    r=std::max(r,y/std::max(x,peak*1.e-110));
++                }
++                const double q=std::log(r)+std::numbers::ln2*(z.exponent-a.exponent);
++                if(!(std::abs(q)<100.)) return false;
++                d.closed[v]+=patterns.weights[b+i]*(q+1.e-10);
++            }
++        }
++        d.path.resize(order.size());
++        d.split.resize(order.size());
++        d.first=position;
++        for(auto v:order) if(!tree.nodes[v].leaf()) d.first[v]=d.first[tree.nodes[v].children[0]];
++        // Expose both paths from the root. A shared expansion is paid at
++        // least once. Discarding negative expansion costs is conservative.
++        d.path[tree.root]=d.children(tree.root)+d.ratio(d.pi,model.frequencies)+
++            d.ratio(d.weights,model.weights)+1.e-6*d.mass;
++        for(auto it=order.rbegin();it!=order.rend();++it) if(*it!=tree.root) {
++            const auto v=*it,p=*tree.nodes[v].parent;
++            const double expose=d.children(v)-d.closed[v];
++            d.path[v]=d.path[p]+std::max(0.,expose+d.matrix(d.edges[v].full,edge[v].full));
++            d.split[v]=d.path[p]+expose+2*d.matrix(d.edges[v].half,edge[v].half);
++            if(!std::isfinite(d.path[v]) || !std::isfinite(d.split[v])) return false;
++        }
++        return true;
++    }
++
++    bool attach(SprRefitDelta& owner,bool replay,std::size_t prefix,std::size_t legal) requires (States==4) {
++        if(delta) return false;
++        if(!replay) owner={};
++        else if(!owner.records || !owner.data || owner.data->replay ||
++                owner.data->legal!=legal || owner.data->prefix!=prefix ||
++                owner.data->source!=&tree || owner.data->patterns!=&patterns) return false;
++        if(radius || cached_sites || !workers.empty() || maximum_depth>128 ||
++           order.size()>19999 || patterns.masks.size()>1536 || CpuBudget::cpu_limited() ||
++           MemoryBudget::current() || std::fegetround()!=FE_TONEAREST || !model.free_rate ||
++           !std::ranges::all_of(patterns.weights,[](double w){return w>=1. && w<=1536.;}) ||
++           !std::ranges::all_of(model.weights,[](double w){return w>=1.e-5 && w<=1.;}) ||
++           !std::ranges::all_of(model.frequencies,[](double w){return w>=1.e-5 && w<=1.;}) ||
++           (scales.empty() && !enable_high_rate_guard(tree,model))) return false;
++        if(!replay) {
++            auto& d=*(owner.data=std::make_shared<SprRefitDelta::Data>());
++            d.source=&tree;
++            d.patterns=&patterns;
++            d.legal=legal;
++            d.prefix=prefix;
++            d.pi=model.frequencies;
++            d.weights=model.weights;
++            d.mass=std::accumulate(patterns.weights.begin(),patterns.weights.end(),0.);
++            if(!(d.mass>=1. && d.mass<=1536.)) return false;
++            d.edges=edge;
++            d.rows.resize(order.size());
++        } else {
++            auto& d=*owner.data;
++            d.replay=true;
++            if(!differences(d)) return false;
++        }
++        delta=&owner;
++        return true;
++    }
++
++    // Called after all sites passed both the native and expanded scale
++    // checks. The protected, freshly computed minimum includes the new R.
++    void replay_cut(Cut& cut) requires (States==4) {
++        auto& d=*delta->data;
++        const auto u=cut.node,p=*tree.nodes[u].parent,g=*tree.nodes[p].parent;
++        const auto& c=tree.nodes[p].children;
++        const auto sibling=c[c[0]==u];
++        const auto& row=d.rows[u];
++        if(row.groups.empty()) return;
++        const double cost=d.path[g]-d.path[tree.root]+d.closed[u]+d.children(sibling)-
++            d.closed[p]+d.matrix(row.fused,cut.sibling_edge.full);
++        for(const auto& step:cut.neighborhood) {
++            const auto v=step.node;
++            if(!std::isfinite(cut.minimum[v]) ||
++               !(position[v]<d.first[p] || position[p]<d.first[v])) continue;
++            const auto& group=row.groups[v/64];
++            if(!(group.mask & (UINT64_C(1)<<(v%64)))) continue;
++            const double upper=group.upper[(group.deep>>(v%64))&1]+cost+d.split[v];
++            if(std::isfinite(upper) && upper<cut.minimum[v]-1.e-5) {
++                cut.minimum[v]=INFINITY;
++                cut.certificate[v]=upper;
++                ++delta->hits;
++            }
++        }
++    }
++
+     void prepare_scales(std::size_t first,std::size_t last) {
+         for(auto id:order) if(id!=tree.root) {
+             const auto& c=tree.nodes[id].children;
+@@ -1130,7 +1283,11 @@
+             auto& floor=cut.minimum[id];
+             if(!scales.empty() && std::isfinite(floor) &&
+                (!safe || tree.nodes[id].length==0. || !(above+error.split<.5))) floor=-INFINITY;
+-            if(std::isfinite(floor)) floor-=site_mass*(above+error.split+sum_pad);
++            if(std::isfinite(floor)) {
++                const double slack=site_mass*(above+error.split+sum_pad);
++                floor-=slack;
++                if(cut.certified && !delta->data->replay) cut.certificate[id]=slack;
++            }
+         }
+     }
+
+@@ -1406,11 +1563,21 @@
+             // above absolute underflow even at the three-way scaled join.
+             const auto safe_site=[&](std::size_t i,double site) {
+                 auto side=PathScale::project(changed_full[i],scales[sibling*block+i].path);
++                // Also expand the suppression path down to the inputs
++                // of the fused projection. Its sister can be a tip.
++                auto expanded=scales[sibling*block+i];
++                expanded.peak=expanded.path;
+                 auto child=sibling;
+                 for(auto id=g;;id=*tree.nodes[id].parent) {
+                     const auto c=remaining_children(id);
+                     const auto other=c[c[0]==child?1:0];
+-                    const int path=PathScale::join(side,scales[other*block+i]);
++                    const auto across=scales[other*block+i];
++                    if(cut.certified) {
++                        expanded={expanded.peak+across.peak,PathScale::join(expanded,across)};
++                        if(id==tree.root && !(site>std::numbers::ln2*(expanded.path+
++                           scales[u*block+i].peak-PathScale::max_loss_bits))) cut.certified=false;
++                    }
++                    const int path=PathScale::join(side,across);
+                     if(id==tree.root)
+                         return site>std::numbers::ln2*(path+scales[u*block+i].peak-PathScale::max_loss_bits);
+                     side=PathScale::project(toward_parent(id)[i],path);
+@@ -1592,7 +1759,11 @@
+                     // itself must reach the ordinary full-score recheck.
+                     if(std::isfinite(floor) && std::isfinite(value) && std::isfinite(tail)) {
+                         const double pad=1.e-4+1.e-9*(std::abs(value)+std::abs(tail)+std::abs(floor));
+-                        if(value+tail+pad<floor) floor=INFINITY;
++                        if(value+tail+pad<floor) {
++                            if(cut.certified && !delta->data->replay)
++                                cut.certificate[id]+=value+tail+pad;
++                            floor=INFINITY;
++                        }
+                     }
+                     if(floor!=INFINITY) needed[id]=1;
+                     if(needed[id]) {
+@@ -1757,6 +1928,10 @@
+                     const double floor=floors[next];
+                     cut.minimum[id]=std::isfinite(floor)?std::min(cut.minimum[id],floor):-INFINITY;
+                     ++next;
++                }
++                if(delta) {
++                    cut.certified=true;
++                    cut.certificate.assign(tree.nodes.size(),INFINITY);
+                 }
+                 protect_floors(cut);
+             }
+@@ -1956,6 +2131,12 @@
+             if(!scales.empty()) for(auto& cut:cuts)
+                 if(std::ranges::any_of(cut.upper,[](double b){return !std::isfinite(b);}))
+                     for(auto& floor:cut.minimum) if(std::isfinite(floor)) floor=-INFINITY;
++            if constexpr(States==4) if(delta) for(auto& cut:cuts) {
++                for(double b:cut.upper) if(!std::isfinite(b)) cut.certified=false;
++                if(!cut.certified) continue;
++                ++delta->guarded;
++                if(delta->data->replay) replay_cut(cut);
++            }
+             if(hints) target_ready=true;
+             if(reorder) {
+                 for(auto& cut:cuts) {
+@@ -2021,6 +2202,28 @@
+             if(cuts[cut].node!=move.pruned) ++cut;
+             if(!floors.empty())
+                 dropped[scores.size()]=cuts[cut].minimum[move.target]==INFINITY;
++            if constexpr(States==4) if(delta && !floors.empty() && cuts[cut].certified &&
++               dropped[scores.size()]) {
++                const double upper=cuts[cut].certificate[move.target];
++                auto& d=*delta->data;
++                if(d.replay) {
++                    if(delta->audit_upper.size()==selected.size()) delta->audit_upper[scores.size()]=upper;
++                } else if(std::isfinite(upper)) {
++                    auto& row=d.rows[move.pruned];
++                    if(row.groups.empty()) {
++                        row.fused=cuts[cut].sibling_edge.full;
++                        row.groups.resize((order.size()+63)/64);
++                    }
++                    auto& group=row.groups[move.target/64];
++                    if(!group.mask) ++delta->regions;
++                    const auto bit=UINT64_C(1)<<(move.target%64);
++                    const bool deep=upper<floors[scores.size()]-1.;
++                    group.mask|=bit;
++                    if(deep) group.deep|=bit;
++                    group.upper[deep]=std::max(group.upper[deep],upper);
++                    ++delta->records;
++                }
++            }
+             scores.push_back(cuts[cut].scores[move.target]);
+         }
+         cuts.clear();
+@@ -2070,6 +2273,10 @@
+ bool SprSequenceLikelihood::enable_high_rate_guard(const Tree& tree,const Substitution& model) {
+     return impl_->enable_high_rate_guard(tree,model);
+ }
++bool SprSequenceLikelihood::attach_refit(SprRefitDelta& owner,bool replay,std::size_t prefix,std::size_t legal) {
++    auto* dna=dynamic_cast<Workspace<4>*>(impl_.get());
++    return dna && dna->attach(owner,replay,prefix,legal);
++}
+ void SprSequenceLikelihood::enable_sparse_outside() {impl_->cache_sparse_outside=true;}
+ std::optional<SprSequenceLikelihood::Filtered> SprSequenceLikelihood::filter(
+         std::span<const SprMove> moves,std::span<const double> floors) {
