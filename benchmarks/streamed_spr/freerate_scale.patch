@@ -1,0 +1,173 @@
+--- a/include/aioi/detail/free_rate_line.hpp
++++ b/include/aioi/detail/free_rate_line.hpp
+@@ -8,6 +8,9 @@
+     const Model& model;
+     SubstitutionParameters& parameters;
+
++    bool scale(SequenceLikelihood&,SearchResult&,
++               const std::function<bool(const Tree&,JointScore&)>& evaluate,
++               const std::function<void()>& accepted) const;
+     bool extend(SequenceLikelihood&,SearchResult&,const SubstitutionParameters& previous,
+                 std::span<const double> previous_lengths,
+                 const std::function<bool(const Tree&,JointScore&)>& evaluate,
+--- a/src/search/parameters.cpp
++++ b/src/search/parameters.cpp
+@@ -96,6 +96,76 @@
+ }
+ double& rate(DtlParameters& p,unsigned i) {return i==0?p.duplication:i==1?p.transfer:p.loss;}
+ }
++// Explore a shorter fast-class distance and smaller weight together. Before
++// reanchoring, each slower raw rate stays fixed. Scaling every edge by
++// new_mean / old_mean thus preserves its product with every slower rate.
++bool detail::FreeRateLine::scale(SequenceLikelihood& sequence,SearchResult& result,
++        const std::function<bool(const Tree&,JointScore&)>& evaluate,
++        const std::function<void()>& accepted) const {
++    const auto& rates=parameters.free_rate_rates;
++    const auto& weights=parameters.free_rate_weights;
++    const auto fast=static_cast<std::size_t>(std::max_element(rates.begin(),rates.end())-rates.begin());
++    double second=0,largest_weight=0;
++    for(std::size_t i=0;i<rates.size();++i) if(i!=fast) {
++        second=std::max(second,rates[i]);
++        largest_weight=std::max(largest_weight,weights[i]);
++    }
++    if(second==0 || second==rates[fast]) return true;
++    // Midpoint in reciprocal rate. If the fast class is the anchor, its
++    // smallest feasible weight is set by the largest other log ratio.
++    const double target_rate=2*second/(1+second/rates[fast]);
++    const double lower_weight=fast+1==rates.size()?largest_weight/std::exp(free_rate_weight_log_bound)
++                                                   :std::exp(-free_rate_weight_log_bound);
++    if(lower_weight>=weights[fast]) return true;
++    // Leave room in log weight space for subsequent fits.
++    const double target_weight=std::sqrt(lower_weight*weights[fast]);
++    const auto mean=[](const SubstitutionParameters& p) {
++        const auto& w=p.free_rate_weights;
++        return std::inner_product(w.begin(),w.end(),p.free_rate_rates.begin(),0.L)/
++               std::accumulate(w.begin(),w.end(),0.L);
++    };
++    const auto install=[&](const SubstitutionParameters& p) {
++        sequence.set_substitution(make_substitution(model,model.base=="GTR"?Datatype::dna:Datatype::aa,p));
++    };
++    for(double step:{1.,.5,.25,.125,.0625}) {
++        auto proposal=parameters;
++        auto& r=proposal.free_rate_rates;
++        auto& w=proposal.free_rate_weights;
++        r[fast]=std::lerp(rates[fast],target_rate,step);
++        w[fast]=std::lerp(weights[fast],target_weight,step);
++        const auto factor=mean(proposal)/mean(parameters);
++        for(double& x:r) x/=r.back();
++        for(double& x:w) x/=w.back();
++        if(!(factor>0 && factor<=1) ||
++           std::any_of(r.begin(),r.end(),[](double x){return !(x>=0 && x<=free_rate_ratio_bound);}) ||
++           std::any_of(w.begin(),w.end(),[](double x){return !(std::abs(std::log(x))<=free_rate_weight_log_bound);}))
++            continue;
++        auto trial=result.tree;
++        std::size_t changes=0;
++        for(auto& node:trial.nodes) if(node.parent) {
++            if(!node.length) return true;
++            const double length=static_cast<double>(*node.length*factor);
++            if(!(length>=0 && length<=10) || (length==0 && *node.length>0)) return true;
++            if(length!=*node.length) ++changes;
++            node.length=length;
++        }
++        install(proposal);
++        JointScore score;
++        const bool complete=evaluate(trial,score);
++        if(complete && std::isfinite(score.objective) && score.objective>result.score.objective+1e-8) {
++            parameters=std::move(proposal);
++            result.tree=std::move(trial);
++            result.score=score;
++            result.branch_updates+=changes;
++            accepted();
++            return true;
++        }
++        install(parameters);
++        if(!complete) return false;
++    }
++    return true;
++}
++
+ bool detail::FreeRateLine::extend(SequenceLikelihood& sequence,SearchResult& result,
+         const SubstitutionParameters& previous,std::span<const double> previous_lengths,
+         const std::function<bool(const Tree&,JointScore&)>& evaluate,
+--- a/src/search/nni.cpp
++++ b/src/search/nni.cpp
+@@ -1,4 +1,5 @@
+ #include <cstdlib>
++#include <string_view>
+ #include <map>
+ #include "aioi/version.hpp"
+ #include "aioi/detail/restart.hpp"
+@@ -982,7 +983,17 @@
+         if(!model.fit_parameters(result.tree,result.score,result.evaluations,options.max_evaluations)) {
+             result.budget_exhausted=true;result.stop_reason=evaluation_limit_reason();trace("parameters-budget");return false;
+         }
+-        trace("parameters");return true;
++        trace("parameters");
++        // Keep the ordinary mixture through topology warm-up. Only offer
++        // a scale step after a joint refit, before its branch sweeps.
++        const auto* scale=std::getenv("AIOI_EXPERIMENTAL_FREERATE_SCALE");
++        if(scale && std::string_view(scale)=="1" && model.free_rate_line &&
++           result.evaluations<options.max_evaluations && options.optimize_branches &&
++           !options.mad_rooting && !model.local_msc && !detail::CpuBudget::cpu_limited() &&
++           !model.free_rate_line->scale(seq,result,
++               [&](const Tree& t,JointScore& s){return evaluate(t,s,&result.score);},
++               [&]{trace("line-lengths-rates");})) return false;
++        return true;
+     };
+     if(model.fit_initial_substitution) {
+         const double previous=result.score.objective;
+--- a/tests/unit/parameter_bounds_tests.cpp
++++ b/tests/unit/parameter_bounds_tests.cpp
+@@ -92,7 +92,52 @@
+     }
+ }
+
++void check_free_rate_scale() {
++    using namespace aioi;
++    const auto model=parse_model("GTR+R4",Datatype::dna);
++    const auto tree=parse_newick("(a:.1,b:.1);",false);
++    // Fifteen changes favor an interior step. The endpoint loses.
++    // With all sites different every contraction should lose.
++    for(unsigned changes:{15u,100u}) for(unsigned budget:{0u,1u,5u}) {
++        const auto data=parse_fasta(">a\n"+std::string(100,'A')+"\n>b\n"+
++            std::string(100-changes,'A')+std::string(changes,'C')+"\n","dna");
++        SubstitutionParameters state;
++        state.free_rate_rates={.1,.3,.6,1.};
++        state.free_rate_weights={1.,1.,1.,1.};
++        const auto initial=make_substitution(model,Datatype::dna,state);
++        SequenceLikelihood sequence(data,initial);
++        SearchResult result;
++        result.tree=tree;
++        result.score=score_tree(tree,sequence,nullptr,0);
++        const auto before=result.score.objective;
++        unsigned accepts=0;
++        const detail::FreeRateLine line{model,state};
++        const bool complete=line.scale(sequence,result,[&](const Tree& trial,JointScore& score) {
++            if(result.evaluations==budget) return false;
++            ++result.evaluations;
++            const auto child=trial.nodes[trial.root].children.front();
++            const auto m=sequence.edge_likelihood(trial,child).substitution;
++            const double b=trial.nodes[child].length.value();
++            for(unsigned i=0;i<3;++i) if(std::abs(b*m.rates[i]-.1*initial.rates[i])>1e-14)
++                throw std::runtime_error("Changed slow effective length");
++            score=score_tree(trial,sequence,nullptr,0);
++            return true;
++        },[&]{++accepts;});
++        const bool improved=budget==5 && changes==15;
++        const auto reference=reference_sequence_log_likelihood(result.tree,compress_patterns(data),
++            make_substitution(model,Datatype::dna,state));
++        if(complete!=(budget==5) || result.evaluations!=(improved?2:budget) ||
++           accepts!=unsigned(improved) || result.branch_updates!=(improved?2u:0u) ||
++           (improved?result.score.objective<=before:result.score.objective!=before) ||
++           std::abs(reference-result.score.objective)>1e-9 ||
++           std::abs(reference-sequence.evaluate(result.tree))>1e-9 ||
++           state.free_rate_weights.back()!=1 || state.free_rate_rates.back()!=1)
++            throw std::runtime_error("R4 scale budget, acceptance or rollback mismatch");
++    }
++}
++
+ int main() {try {
++    check_free_rate_scale();
+     check_free_rate_line(aioi::Datatype::dna);
+     check_free_rate_line(aioi::Datatype::aa);
+     check_r4_budget(false);
