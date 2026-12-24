@@ -1,3 +1,50 @@
+## December 24, 2026 — Clade SPR follow-up · 0.1.61-dev
+
+M4/M6 · AIOI_SPEC v0.3.0 · RQ-04, RQ-05, RQ-08–12, RQ-16–18, RQ-20.
+All 130 production source and build files at `afacfb18` match the
+verified `8bce7815` digest. No version change.
+
+[Stages 1 and 2 on Shirokane](validation/clade-linux-next-20261224.md)
+support two defaults for eligible unrestricted SPR with T = η = 0,
+8,192–10,000 tips, full-pattern R4, eight workers, default caches and
+at least 150,000 funded placements.
+
+* `541df2cb` protects [isolated zero endpoints](validation/clade-zero-20261224.md).
+  Adjacent or root-boundary zeros disable screening. Fitted LG paired
+  wall time fell 64.12% and 58.15% on separate allocations with about
+  8.13 GiB extra peak RSS. Fitted DNA took 10.43% longer.
+* `8bce7815` adopts [hierarchical grouping](validation/clade-integrate-20261224.md)
+  only for full 320,000-placement compact ranked DNA panels on positive
+  trees. Other eligible panels retain fixed groups. Fitted DNA SPR time
+  fell 15.11% and search time fell 2.92%.
+
+Stage 3 forced replays remain benchmark-only experiments on reduced sites.
+[`clade_fit*`](validation/clade-fit-reuse-20261224.md) uses fixed grouping
+against frozen `866a596f`. Both DNA ML passes together cost 0.12% more.
+[`clade_rank*`](validation/clade-rank-reuse-20261224.md) tests the integrated
+hierarchy at `8bce7815`. Both passes took 2.50% less time with unchanged
+reconciliation rates and 2.51% more with changed rates.
+
+Stage 4 keeps positive transfer and X1 experimental. The
+[isolated study](validation/clade-positive-20261224.md) and
+[Linux replication](validation/clade-positive-linux-20261224.md) each
+verified 260,088 drops in 303,429 fixed placements with zero violations.
+The existing post-R filter was faster in all nine timed cases.
+
+[Release verification](validation/clade-followup-checks-20261224.md)
+passed 116/116 CTests with references, 91/91 without, 3/3 ASan/UBSan
+tests and the instrumented hierarchy self-test. macOS skipped one
+Linux-only collector subtest. The [five-method comparison](five_method_comparison.md)
+completed 560/560 fresh one-worker fits, 112 each for GeneRax DL/DTL
+and aioi DL/DTL/DTLX, with zero missing, failed, partial or timed-out fits.
+
+Evidence at 10,000 tips covers partial scans only. Full-search speed,
+convergence and earlier raw protein discrepancies remain open. At
+08:51 JST two separate eight-core all-root ML jobs were running against
+`68b7f30b`, LG 137073330 with `541df2cb` and DNA 137073942 with
+`8bce7815`. Both are excluded here. Their 47 h wall ceilings allow
+early stopping and imply neither matched consumed time nor equal work.
+
 ## December 24, 2026 — Shirokane clade SPR adoption · 0.1.61-dev
 
 M4/M6, RQ-04, RQ-05, RQ-08–12, RQ-16–18, RQ-20.
