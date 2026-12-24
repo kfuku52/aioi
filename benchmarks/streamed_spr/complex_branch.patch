@@ -1,0 +1,307 @@
+--- /dev/null
++++ b/include/aioi/detail/branch_trials.hpp
+@@ -0,0 +1,15 @@
++#pragma once
++#include "aioi/likelihood.hpp"
++
++namespace aioi::detail {
++// The search owns one scratch buffer per sweep. This view lives only until
++// the next coordinate, while the prepared edge is immutable.
++class BranchTrials {
++    const EdgeLikelihood& edge_;
++    const double* packed_=nullptr;
++public:
++    BranchTrials(const EdgeLikelihood&,std::vector<double>* scratch);
++    double evaluate(double length) const {return edge_.evaluate_impl(length,packed_);}
++    std::array<double,3> derivatives(double length) const {return edge_.derivatives_impl(length,packed_);}
++};
++}
+--- a/include/aioi/likelihood.hpp
++++ b/include/aioi/likelihood.hpp
+@@ -9,2 +9,3 @@
+ namespace detail {
++class BranchTrials;
+ void enable_gtr_branch_root_fold(SequenceLikelihood&) noexcept;
+@@ -57,2 +58,6 @@
+     std::array<double,3> derivatives(double length) const;
++private:
++    friend class detail::BranchTrials;
++    double evaluate_impl(double,const double*) const;
++    std::array<double,3> derivatives_impl(double,const double*) const;
+ };
+@@ -149,2 +154,3 @@
+     bool uses_free_rate() const;
++    bool pack_branch_trials() const;
+     const Substitution& current_substitution() const noexcept;
+--- a/src/search/nni.cpp
++++ b/src/search/nni.cpp
+@@ -3,2 +3,3 @@
+ #include "aioi/version.hpp"
++#include "aioi/detail/branch_trials.hpp"
+ #include "aioi/detail/restart.hpp"
+@@ -840,2 +841,4 @@
+         EdgeLikelihood profile;
++        std::vector<double> trial_scratch;
++        const bool pack_trials=!options.mad_rooting && seq.pack_branch_trials();
+         const bool reuse_endpoints=MemoryBudget::current()==nullptr;
+@@ -854,2 +857,3 @@
+                 seq.prepare_edge_likelihood(current,id,profile);
++                const detail::BranchTrials trials(profile,pack_trials?&trial_scratch:nullptr);
+                 double best_length=original,best_objective=current_score.objective;
+@@ -861,3 +865,3 @@
+                     else {
+-                        objective=profile.evaluate(length)+current_score.reconciliation+current_score.parameter_prior;
++                        objective=trials.evaluate(length)+current_score.reconciliation+current_score.parameter_prior;
+                         if(mad_trials) {
+@@ -880,3 +884,3 @@
+                         if(result.evaluations+1>=options.max_evaluations || detail::CpuBudget::expired()) {complete=false;result.budget_exhausted=true;result.stop_reason=evaluation_limit_reason();break;}
+-                        const auto d=profile.derivatives(x);++result.evaluations;progress_poll();
++                        const auto d=trials.derivatives(x);++result.evaluations;progress_poll();
+                         const double objective=d[0]+current_score.reconciliation+current_score.parameter_prior;
+@@ -915,3 +919,3 @@
+                         if(!mad) break;
+-                        const auto d=profile.derivatives(x);
++                        const auto d=trials.derivatives(x);
+                         ++result.evaluations;progress_poll();
+--- a/src/sequence/likelihood.cpp
++++ b/src/sequence/likelihood.cpp
+@@ -2,2 +2,3 @@
+ #include "aioi/version.hpp"
++#include "aioi/detail/branch_trials.hpp"
+ #include "aioi/likelihood.hpp"
+@@ -5387,3 +5388,148 @@
+ #endif
++
++// Transpose once per coordinate. Each lane visits all states, then all
++// categories in order. Only independent sites run side by side.
++#if (AIOI_X86_DNA_BRANCH_ROWS_AVX && __GNUC__ == 13) || \
++    (AIOI_APPLE_ARM64_CLANG21_RELEASE && defined(AIOI_ORDERED_APPLE_TRANSITION) && !defined(__FAST_MATH__))
++#define AIOI_PACKED_BRANCH_TRIALS 1
++namespace {
++constexpr unsigned branch_lanes=8;
++
++template<bool Derivatives,unsigned States>
++#if AIOI_X86_DNA_BRANCH_ROWS_AVX
++__attribute__((target("avx512f")))
++#endif
++bool packed_branch_trial(const EdgeLikelihood& edge,const double* packed,double length,
++                         std::array<double,3>& result) {
++#if AIOI_APPLE_ARM64_CLANG21_RELEASE
++    #pragma clang fp contract(off)
++#endif
++    using Lanes=double __attribute__((vector_size(branch_lanes*sizeof(double))));
++    const auto& model=edge.substitution;
++    double decay[4][States],slope[4][States];
++    for(unsigned c=0;c<4;++c) {
++        if(!(model.rates[c]*length>short_transition_distance)) return false;
++        for(unsigned k=0;k<States;++k) {
++            decay[c][k]=edge_decay(model.eigenvalues[k],length,model.rates[c]);
++            if constexpr(Derivatives) slope[c][k]=model.eigenvalues[k]*model.rates[c];
++        }
++    }
++    for(std::size_t site=0;site<edge.pattern_weights.size();site+=branch_lanes) {
++        Lanes total{},d1{},d2{};
++        auto valid=total==0.;
++        for(unsigned c=0;c<4;++c) {
++            Lanes probability{},first{},second{};
++            for(unsigned k=0;k<States;++k) {
++                Lanes coeff;
++                std::memcpy(&coeff,packed,sizeof(coeff));
++                packed+=branch_lanes;
++                const auto value=coeff*decay[c][k];
++#if AIOI_APPLE_ARM64_CLANG21_RELEASE
++                // AppleClang contracts the scalar tail of a 20-state dot
++                // and all four terms of a DNA dot. The derivative's
++                // probability sum always uses a rounded product.
++                if(States==4 || k>=16) {
++                    if constexpr(Derivatives) {
++                        probability+=value;
++                        const Lanes lambda=Lanes{}+slope[c][k];
++                        first=__builtin_elementwise_fma(value,lambda,first);
++                        second=__builtin_elementwise_fma(value*lambda,lambda,second);
++                    } else {
++                        probability=__builtin_elementwise_fma(coeff,Lanes{}+decay[c][k],probability);
++                    }
++                    continue;
++                }
++#endif
++                probability+=value;
++                if constexpr(Derivatives) {
++                    const auto weighted=value*slope[c][k];
++                    first+=weighted;
++                    second+=weighted*slope[c][k];
++                }
++            }
++            valid&=probability>=1e-9;
++            Lanes scale;
++            std::memcpy(&scale,packed,sizeof(scale));
++            packed+=branch_lanes;
++#if AIOI_APPLE_ARM64_CLANG21_RELEASE
++            total=__builtin_elementwise_fma(scale,probability,total);
++            if constexpr(Derivatives) {
++                d1=__builtin_elementwise_fma(scale,first,d1);
++                d2=__builtin_elementwise_fma(scale,second,d2);
++            }
++#else
++            total+=scale*probability;
++            if constexpr(Derivatives) {d1+=scale*first;d2+=scale*second;}
++#endif
++        }
++        for(unsigned i=0;i<branch_lanes;++i) {
++            const auto center=edge.mixture_centers[site+i],weight=edge.pattern_weights[site+i];
++            if(!valid[i] || !(total[i]>1e-200) || !std::isfinite(center)) return false;
++#if AIOI_APPLE_ARM64_CLANG21_RELEASE
++            result[0]=std::fma(weight,std::log(total[i])+center,result[0]);
++            if constexpr(Derivatives) {
++                const auto d=d1[i]/total[i];
++                result[1]=std::fma(weight,d,result[1]);
++                result[2]=std::fma(weight,std::fma(-d,d,d2[i]/total[i]),result[2]);
++            }
++#else
++            result[0]+=weight*(std::log(total[i])+center);
++            if constexpr(Derivatives) {
++                const auto d=d1[i]/total[i];
++                result[1]+=weight*d;
++                result[2]+=weight*(d2[i]/total[i]-d*d);
++            }
++#endif
++        }
++    }
++    return true;
++}
++}
++#else
++#define AIOI_PACKED_BRANCH_TRIALS 0
++#endif
++
++bool SequenceLikelihood::pack_branch_trials() const {
++    return AIOI_PACKED_BRANCH_TRIALS && impl_->branch_tree && impl_->shared_root && !impl_->block_patterns &&
++        impl_->patterns.taxa.size()>=4096 && impl_->fit_threads_requested==8 && !MemoryBudget::current();
++}
++
++detail::BranchTrials::BranchTrials(const EdgeLikelihood& edge,std::vector<double>* scratch):edge_(edge) {
++#if AIOI_PACKED_BRANCH_TRIALS
++    if(!scratch) return;
++    const auto& model=edge.substitution;
++    const auto sites=edge.pattern_weights.size(),states=model.states;
++    if(!model.free_rate || model.rates.size()!=4 || model.weights.size()!=4 ||
++       (states!=4 && !(states==20 && std::ranges::equal(model.empirical_exchangeabilities,lg_exchangeabilities))) ||
++       sites<512 || sites>2048 || sites%branch_lanes || model.eigenvalues.size()!=states ||
++       edge.mixture_centers.size()!=sites || edge.category_scales.size()!=sites*4 ||
++       edge.coefficients.size()!=sites*4*states || !ordered_scale_group_environment()) return;
++#if AIOI_X86_DNA_BRANCH_ROWS_AVX
++    if((states==20 && !edge.lg_branch_category_packets) ||
++       !native_avx20_available() || !__builtin_cpu_supports("avx512f")) return;
++#endif
++    for(unsigned c=0;c<4;++c)
++        if(!(model.weights[c]>0 && model.rates[c]>0)) return;
++    // At most 1,376,256 bytes for 2048 sites, 4 categories and 20 states.
++    try {scratch->resize(sites*4*(states+1));}
++    catch(const std::bad_alloc&) {return;}
++    auto* out=scratch->data();
++    for(std::size_t site=0;site<sites;site+=branch_lanes) {
++        for(unsigned c=0;c<4;++c) {
++            for(std::size_t k=0;k<states;++k)
++                for(unsigned i=0;i<branch_lanes;++i)
++                    *out++=edge.coefficients[((site+i)*4+c)*states+k];
++            for(unsigned i=0;i<branch_lanes;++i)
++                *out++=edge.category_scales[(site+i)*4+c];
++        }
++    }
++    packed_=scratch->data();
++#else
++    (void)scratch;
++#endif
++}
+ double EdgeLikelihood::evaluate(double length) const {
++    return evaluate_impl(length,nullptr);
++}
++double EdgeLikelihood::evaluate_impl(double length,const double* packed) const {
+     MemoryBudget::poll();
+@@ -5391,2 +5537,11 @@
+     if(!(length>=0&&std::isfinite(length))) invalid("Edge length must be finite and nonnegative");
++#if AIOI_PACKED_BRANCH_TRIALS
++    if(packed) {
++        std::array<double,3> ordered{};
++        if(substitution.states==4 ? packed_branch_trial<false,4>(*this,packed,length,ordered) :
++                                    packed_branch_trial<false,20>(*this,packed,length,ordered)) return ordered[0];
++    }
++#else
++    (void)packed;
++#endif
+ #if AIOI_APPLE_ARM64_CLANG21_RELEASE || AIOI_NATIVE_AVX20_ENABLED || AIOI_ARM_NATIVE_BRANCH_SLICES
+@@ -5544,2 +5699,5 @@
+ std::array<double,3> EdgeLikelihood::derivatives(double length) const {
++    return derivatives_impl(length,nullptr);
++}
++std::array<double,3> EdgeLikelihood::derivatives_impl(double length,const double* packed) const {
+     MemoryBudget::poll();
+@@ -5547,2 +5705,11 @@
+     if(!(length>=0&&std::isfinite(length))) invalid("Edge length must be finite and nonnegative");
++#if AIOI_PACKED_BRANCH_TRIALS
++    if(packed) {
++        std::array<double,3> ordered{};
++        if(substitution.states==4 ? packed_branch_trial<true,4>(*this,packed,length,ordered) :
++                                    packed_branch_trial<true,20>(*this,packed,length,ordered)) return ordered;
++    }
++#else
++    (void)packed;
++#endif
+ #if AIOI_APPLE_ARM64_CLANG21_RELEASE || AIOI_NATIVE_AVX20_ENABLED || AIOI_ARM_NATIVE_BRANCH_SLICES
+--- a/tests/unit/edge_exact_tests.cpp
++++ b/tests/unit/edge_exact_tests.cpp
+@@ -1,2 +1,3 @@
+ #include "aioi/likelihood.hpp"
++#include "aioi/detail/branch_trials.hpp"
+ #include "aioi/error.hpp"
+@@ -22,4 +23,50 @@
+ }
++void check_branch_trials(const aioi::Tree& tree,bool protein) {
++    const auto datatype=protein?aioi::Datatype::aa:aioi::Datatype::dna;
++    const std::string alphabet=protein?"ARNDCQEGHILKMFPSTWYV":"ACGT";
++    std::string fasta;
++    for(unsigned t=0;t<8;++t) {
++        fasta+='>';fasta+=static_cast<char>('a'+t);fasta+='\n';
++        for(unsigned i=0;i<512;++i) {
++            const auto state=t<5?(i>>(2*t))%4:(i*11+t)%alphabet.size();
++            fasta+=t==6 && i%17==0?'-':alphabet[state];
++        }
++        fasta+='\n';
++    }
++    const auto model=aioi::parse_model(protein?"LG+R4":"GTR+R4",datatype);
++    const auto alignment=aioi::parse_fasta(fasta,protein?"aa":"dna");
++    aioi::SequenceLikelihood sequence(alignment,aioi::make_substitution(model,datatype),true);
++    std::vector<double> scratch;
++    auto compare=[&](const aioi::EdgeLikelihood& edge) {
++        const aioi::detail::BranchTrials trials(edge,&scratch);
++        for(double length:{0.,1e-12,.003,.25,10.}) {
++            exact(trials.evaluate(length),edge.evaluate(length));
++            const auto d=trials.derivatives(length),reference=edge.derivatives(length);
++            for(unsigned j=0;j<3;++j) exact(d[j],reference[j]);
++        }
++    };
++    for(auto id:tree.nodes[tree.root].children) {
++        auto edge=sequence.edge_likelihood(tree,id);
++        edge.lg_branch_category_packets=protein;
++        if(edge.pattern_weights.size()!=512) throw std::runtime_error("Unexpected branch pattern count");
++        compare(edge);
++        // Force a late positive-product retry after many regular packets.
++        std::fill_n(edge.coefficients.end()-static_cast<std::ptrdiff_t>(edge.substitution.states),
++                    edge.substitution.states,0.);
++        compare(edge);
++        std::fill_n(edge.category_scales.end()-4,4,0.);
++        compare(edge);
++        edge.substitution.rates.front()=0;
++        edge.prepare_mixture();
++        compare(edge);
++        edge.mixture_centers.clear();
++        edge.category_scales.clear();
++        compare(edge);
++    }
++    std::cout<<(protein?"LG":"GTR")<<" branch scratch doubles "<<scratch.size()<<'\n';
++}
+ void run() {
+     const auto tree=aioi::parse_newick("(((a:0,b:0.2):0.1,(c:0.3,d:0.4):0.05):0.07,((e:0.1,f:0.2):0.3,(g:0.4,h:0.1):0.2):0.1);",false);
++    check_branch_trials(tree,false);
++    check_branch_trials(tree,true);
+     for(const std::string name:{"JC","JC+I","GTR+G4","GTR+R4","GTR+G4+I","HKY+G8+I","LG","LG+G4+I","WAG+G8+I","LG+G16+I"}) {
