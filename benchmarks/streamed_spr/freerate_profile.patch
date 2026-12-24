@@ -1,0 +1,67 @@
+--- a/src/search/nni.cpp
++++ b/src/search/nni.cpp
+@@ -2,2 +2,3 @@
+ #include <map>
++#include <iostream>
+ #include "aioi/version.hpp"
+@@ -809,2 +810,23 @@
+     ProgressSearch progress(result,model.reconciliation?(model.eta_penalty||model.eta_precision||options.mad_rooting?"penalized_joint_tree":"joint_tree_ml"):"sequence_ml");
++    const auto begun=std::chrono::steady_clock::now();
++    auto progress_mark=[&](const std::string& action) {
++        aioi::progress_mark(action);
++        const auto& m=seq.current_substitution();
++        if(!m.free_rate || m.rates.size()!=4) return;
++        double sum=0,lo=INFINITY,hi=0;
++        for(const auto& node:result.tree.nodes) if(node.parent) {
++            const double b=node.length.value_or(.1);
++            sum+=b;
++            lo=std::min(lo,b);
++            hi=std::max(hi,b);
++        }
++        std::ostringstream row;
++        row<<std::setprecision(17)<<"stage "<<action<<' '<<result.rounds<<' '<<result.evaluations
++           <<' '<<result.accepted_moves<<' '<<result.branch_updates<<' '<<result.score.sequence
++           <<' '<<result.score.reconciliation<<' '<<result.score.objective<<' '<<lo<<' '<<sum<<' '<<hi;
++        for(const auto& values:{m.rates,m.weights}) for(double x:values) row<<' '<<x;
++        row<<' '<<std::chrono::duration<double>(std::chrono::steady_clock::now()-begun).count()
++           <<' '<<detail::process_cpu_seconds();
++        std::cerr<<row.str()<<'\n';
++    };
+     auto trace=[&](const std::string& action,std::size_t batch_size=0) {std::ostringstream out;out<<std::setprecision(17)<<"{\"schema_version\":\"0.1.0\",\"software_version\":" << json_string(software_version) << ",\"model_id\":\"search-cached-verified\",\"action\":"<<json_string(action)<<",\"evaluation\":"<<result.evaluations<<",\"objective\":";if(std::isfinite(result.score.objective)) out<<result.score.objective;else out<<"null";if(batch_size) out<<(action=="spr-batch"?",\"spr_count\":":",\"nni_count\":")<<batch_size;out<<"}";result.trace.push_back(out.str());progress_mark(action);};
+--- a/src/search/parameters.cpp
++++ b/src/search/parameters.cpp
+@@ -11,2 +11,3 @@
+ #include <atomic>
++#include <iostream>
+ #include <cstdlib>
+@@ -558,2 +559,14 @@
+     };
++    // Include rejected probes. Finite differences can supply the best sample.
++    auto observe=[&](const std::string& step,const SubstitutionParameters& p,
++                     const JointScore& trial,const JointScore& incumbent) {
++        if(p.free_rate_rates.size()!=4) return;
++        const auto m=make_substitution(report_.model,report_.alignment.datatype,p);
++        std::ostringstream row;
++        row<<std::setprecision(17)<<"trial "<<step<<' '<<evaluations<<' '
++           <<(trial.objective>incumbent.objective)<<' '<<trial.sequence<<' '<<trial.objective;
++        for(const auto& values:{m.rates,m.weights,p.free_rate_rates,p.free_rate_weights})
++            for(double x:values) row<<' '<<x;
++        std::cerr<<row.str()<<'\n';
++    };
+     if(screen_r4_starts) {
+@@ -571,2 +584,3 @@
+             trial.update_objective();
++            observe("screen",candidate,trial,score);
+             if(trial.objective>score.objective) {
+@@ -591,2 +605,3 @@
+             tested.update_objective();
++            observe("joint",candidate,tested,best_score);
+             if(tested.objective>best_score.objective) {
+@@ -659,2 +674,3 @@
+                 auto s=score;s.sequence=fixed.evaluate();s.update_objective();f=s.objective;
++                observe(axis.name,candidate,s,best_score);
+                 if(f>best_score.objective) {best_parameters=candidate;best_score=s;}return true;
+@@ -689,2 +705,3 @@
+             f=tested.objective;
++            observe("weights",candidate,tested,best_score);
+             if(f>best_score.objective) {best_parameters=candidate;best_score=tested;}
