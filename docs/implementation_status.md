@@ -1,3 +1,29 @@
+## December 25, 2026 JST — Final Linux ML results · 0.1.61-dev
+
+M4/M6 · AIOI_SPEC v0.3.0 · RQ-04, RQ-05, RQ-08–12, RQ-16–18, RQ-20.
+Production `07568a43`, main through `f9221473`.
+
+The [Linux report](validation/scale-step-linux-20261225.md) closes the
+four pending 10,000-tip LG jobs and adds eight explicit on/off runs. **27/27**
+ordinary searches finished below all caps, separate from the earlier
+306/306 specialist processes. Full LG peaks were 14.996–15.065 GiB.
+Default off reproduced the original scores, trees, traces and work on
+4/4 inputs. Across the two 10,000-tip inputs, summed wall fell from
+57,163.47 to 33,358.85 s and CPU from 248,976.75 to 152,675.06 s.
+One run per arm on shared nodes limits timing conclusions.
+
+Keep [`--freerate-scale-step`](validation/freerate-scale-option-20261224.md)
+experimental and off by default. Enabling it raised joint log likelihood
+by 9,873.48 on LG and 22,988.84 on GTR. RF to truth improved from 16 to
+14 on LG and worsened from 4 to 6 on GTR. Both real OG0000042 trees
+matched their baselines.
+
+[Release checks](validation/scale-step-checks-20261224.md) passed 91/91
+native, 116/116 with references and 4/4 selected ASan/UBSan CTests.
+One Linux-only Python subtest skipped on macOS. The separate
+[five-method JC comparison](five_method_comparison.md) completed
+560/560 fresh fits with the option inactive.
+
 ## December 24, 2026 JST — Linux ML and SPR results · 0.1.61-dev
 
 M4/M6 · AIOI_SPEC v0.3.0 · RQ-04, RQ-05, RQ-08–12, RQ-16–18, RQ-20.
