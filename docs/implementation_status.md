@@ -1,3 +1,49 @@
+## December 24, 2026 JST — High-rate DNA screening · 0.1.61-dev
+
+M4/M6 · AIOI_SPEC v0.3.0 · RQ-04, RQ-05, RQ-08–12, RQ-16–18, RQ-20.
+Production `a75a1723`, main through `82e0e996`. All 130 production files
+match the verified Release digest.
+
+**Keep the [matrix guard](validation/high-rate-clade-20261224.md).**
+Above rate 100, eligible unrestricted SPR on positive-length DNA checks
+the actual transition matrices and site scales before pruning. The
+existing R4, eight-worker, T = η = 0 and funding gates still apply.
+Scoring, fitting and budget rules are unchanged.
+
+The [Linux comparison](validation/matrix-linux-20261224.md) covers
+159/159 planned commands across 14 tasks on GCC 13.2 C++20 CMake Release,
+pinned CPU BEAGLE and eight bound cores. At 10,000 tips in 1,000 species,
+production pruned 642,654/660,003 fixed SPR placements on both high-rate
+DNA cases. Against `fd56e5bf`, paired CLI wall time fell 56.23% on the
+saved fit and 59.58% on mix. Branch-enabled ranked search time fell
+46.87% and 22.72%, with SPR savings of 71.91% and 62.10%. Peak RSS rose
+about 8 GiB. Paired scores and trees matched, with RF zero. These were
+deliberately limited prefixes.
+
+* Keep [projection reuse](validation/saturated-projection-20261224.md)
+  and write avoidance experimental. All three Linux arms matched on
+  321,024 ordered midpoints. Write avoidance won 16/24 wall pairs with
+  small savings, mixed CPU results and a slower ranked mix arm median.
+* Keep the [FreeRate model](validation/freerate-profile-20261224.md)
+  without a new rate cap. The Linux trace crossed 100 in the first
+  joint refit after round 5 and reached 5197.900693 by round 9. It
+  stopped by design during round 11. All 14 fixed NNI searches finished.
+  On restoring the fitted model and original lengths, all seven
+  original-start endpoints reached the same tree at RF 14 to truth.
+
+[Release verification](validation/matrix-checks-20261224.md) passed
+116/116 reference-enabled, 91/91 native and 3/3 ASan/UBSan CTests plus
+both self-tests. macOS skipped one Linux-only collector subtest.
+The [five-method comparison](five_method_comparison.md) completed
+560/560 fresh fits using the installed Release, 112 each for GeneRax
+DL/DTL and aioi DL/DTL/DTLX. Zero missing, failed, partial, timed out
+or reused. The 60 s ceiling allowed unequal work and time.
+
+The separate live DNA runs 137073942.1 and 137080598.1 showed A/B
+duration ratios of 6.8137× in the first unrestricted SPR overlap and
+5.4244× in candidate rescoring. Both remained open on different shared
+hosts. Full ML latency, final RF and convergence remain unverified.
+
 ## December 24, 2026 — Clade SPR follow-up · 0.1.61-dev
 
 M4/M6 · AIOI_SPEC v0.3.0 · RQ-04, RQ-05, RQ-08–12, RQ-16–18, RQ-20.
