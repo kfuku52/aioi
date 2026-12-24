@@ -3,6 +3,7 @@
 #include "aioi/detail/clade_rec_bound.hpp"
 #include "aioi/detail/cpu_budget.hpp"
 #include "aioi/detail/empirical_aa.hpp"
+#include "aioi/detail/spr_likelihood.hpp"
 #include "aioi/search.hpp"
 
 namespace aioi::detail {
@@ -13,9 +14,10 @@ struct SprClade {
     std::optional<std::array<double,3>> ranks{}; // joint, sequence, reconciliation
 
     // Additional restrictions after admission to the unrestricted R4 boundary
-    // scorer. Keep extreme mixtures and near-zero midpoint distances on the
-    // ordinary path, where nonfinite proposals get full-tree rechecks.
-    static bool supported(const Tree& tree,const Substitution& model,std::size_t remaining) {
+    // scorer. High rates require the actual scoring workspace. Callers
+    // without it (including standalone hierarchy) keep the old domain.
+    static bool supported(const Tree& tree,const Substitution& model,std::size_t remaining,
+                          SprSequenceLikelihood* batch=nullptr) {
         if(remaining<150'000 || tree.nodes.size()<2*8192-1 || tree.unrooted ||
            (model.states!=4 && (model.states!=20 ||
             !std::ranges::equal(model.empirical_exchangeabilities,lg_exchangeabilities))) ||
@@ -27,15 +29,18 @@ struct SprClade {
         const auto probability=[](double p){return p>=1.e-5 && p<=1.;};
         if(!std::ranges::all_of(model.weights,probability) ||
            !std::ranges::all_of(model.frequencies,probability) ||
-           !std::ranges::all_of(model.rates,[](double r){return r>=1.e-4 && r<=100.;}) ||
+           !std::ranges::all_of(model.rates,[](double r){return r>=1.e-4 && std::isfinite(r);}) ||
            !std::ranges::all_of(model.q,[](double q){return std::abs(q)>=1.e-8 && std::abs(q)<=100.;}))
             return false;
-        const double slowest=std::ranges::min(model.rates);
+        const auto [slowest,fastest]=std::ranges::minmax(model.rates);
+        const bool high=fastest>100.;
+        if(high && (!batch || model.states!=4 || tree.nodes.size()>2*10'000-1)) return false;
         for(NodeId id=0;id<tree.nodes.size();++id) {
             const auto& node=tree.nodes[id];
             if(!node.parent) continue;
             const double length=node.length.value_or(.1);
             if(length==0.) {
+                if(high) return false;
                 // Only isolated identities below the root. A zero chain or
                 // two zero sisters can constrain several observations.
                 const auto& parent=tree.nodes[*node.parent];
@@ -46,7 +51,7 @@ struct SprClade {
             }
             if(!(length<=10. && .5*length*slowest>=1.e-10)) return false;
         }
-        return true;
+        return !high || batch->enable_high_rate_guard(tree,model);
     }
 
     // Protect every edge incident to either endpoint. In particular this

@@ -644,6 +644,7 @@ struct SprSequenceLikelihood::Impl {
     unsigned workers_used=1;
     bool cache_sparse_outside=false;
     virtual ~Impl()=default;
+    virtual bool enable_high_rate_guard(const Tree&,const Substitution&)=0;
     virtual std::optional<double> score(NodeId cut,NodeId target,std::size_t remaining)=0;
     virtual std::optional<std::vector<double>> score_selected(
         std::span<const SprMove>,std::span<const double> floors={},std::span<unsigned char> dropped={})=0;
@@ -1007,7 +1008,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
     std::vector<std::optional<MatrixSlack>> matrix_slack;
     double site_mass=0.;
 
-    // On large zero-edge scans a finite root score alone cannot certify a
+    // On zero-edge or high-rate scans a finite root score cannot certify a
     // finite midpoint. A rate class can vanish when the path is reversed.
     // Work in unscaled powers of two. For every path down to a possible
     // target, bound the product of the off-path sibling peaks and the
@@ -1030,7 +1031,9 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         }
     };
     std::vector<PathScale> scales;
-    static bool safe_projection(const EdgeMatrices<States>& pair) {
+    bool safe_projection(const EdgeMatrices<States>& pair) const {
+        // Retain the original one-sided test on isolated-zero scans.
+        const double minimum_sum=has_zero_edge?0.:.999999;
         for(const auto* matrix:{&pair.full,&pair.half}) for(const auto& m:*matrix)
             for(unsigned i=0;i<States;++i) {
                 double sum=0.;
@@ -1039,8 +1042,26 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                     if(!(x>=(i==j?1.e-5:1.e-12))) return false;
                     sum+=x;
                 }
-                if(!(sum<=1.000001)) return false;
+                if(!(sum>=minimum_sum && sum<=1.000001)) return false;
             }
+        return true;
+    }
+    bool enable_high_rate_guard(const Tree& source,const Substitution& substitution) override {
+        if(States!=4 || radius || has_zero_edge || &source!=&tree || &substitution!=&model) return false;
+        // Normalized R4 and positive weights also bound effective distances
+        // on the as-yet unconstructed fused edges. Never repair a mixture.
+        const auto unit=[](double x){return std::abs(x-1.)<=1.e-10;};
+        if(!unit(std::accumulate(model.frequencies.begin(),model.frequencies.end(),0.)) ||
+           !unit(std::accumulate(model.weights.begin(),model.weights.end(),0.)) ||
+           !unit(std::inner_product(model.weights.begin(),model.weights.end(),model.rates.begin(),0.)))
+            return false;
+        for(NodeId id=0;id<edge.size();++id) {
+            if(id%256==0 && CpuBudget::expired()) return false;
+            if(id!=tree.root && !safe_projection(edge[id])) return false;
+        }
+        // This also disables optional target penalties. Every site must
+        // pass the path-scale test before even the first block can prune.
+        scales.resize(tree.nodes.size()*block);
         return true;
     }
     void prepare_scales(std::size_t first,std::size_t last) {
@@ -2046,6 +2067,9 @@ SprSequenceLikelihood::SprSequenceLikelihood(const Tree& t,const Patterns& p,con
     else invalid("SPR midpoint scoring requires DNA or protein states");
 }
 SprSequenceLikelihood::~SprSequenceLikelihood()=default;
+bool SprSequenceLikelihood::enable_high_rate_guard(const Tree& tree,const Substitution& model) {
+    return impl_->enable_high_rate_guard(tree,model);
+}
 void SprSequenceLikelihood::enable_sparse_outside() {impl_->cache_sparse_outside=true;}
 std::optional<SprSequenceLikelihood::Filtered> SprSequenceLikelihood::filter(
         std::span<const SprMove> moves,std::span<const double> floors) {

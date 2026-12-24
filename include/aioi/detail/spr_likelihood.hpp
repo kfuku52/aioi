@@ -61,6 +61,9 @@ public:
     // Score an ordered list of legal unrestricted placements. Every site
     // and edge uses the same arithmetic as the ordinary broad scorer.
     std::optional<std::vector<double>> score_selected(std::span<const SprMove> moves);
+    // Certify the stored source matrices and require per-cut scale and
+    // fused-edge checks before any high-rate clade rejection.
+    bool enable_high_rate_guard(const Tree&,const Substitution&);
     // An empty entry was screened out by a site-block upper bound.
     // Set a floor of -infinity for an obligatory or exploratory placement.
     using Filtered=std::vector<std::optional<double>>;

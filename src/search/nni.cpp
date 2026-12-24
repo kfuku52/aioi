@@ -1962,16 +1962,16 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             if((compact_ranked && can_screen) || screen_large || check_sequence) ahead.emplace(candidates);
             // Rebuild from the current rate generation, including on replay.
             // Boundary admission already checks the model, caches, budgets,
-            // worker count and full-pattern workspace. Its shared activity
-            // also selects the zero-edge safeguards in the sequence filter.
+            // worker count and full-pattern workspace. Bind any extra
+            // sequence safeguards to this generation's actual matrices.
             std::unique_ptr<detail::CladeRecBound> clade;
             std::vector<unsigned char> clade_protected;
             if(boundary && !ahead && !large && !grafts && !model.profile_root_eta && finite_midpoints &&
-               (!keep_ranked || compact_ranked) && std::isfinite(best.score.objective) &&
-               detail::SprClade::supported(current,seq.current_substitution(),
-                   std::min(*size,options.max_evaluations-result.evaluations))) {
+               (!keep_ranked || compact_ranked) && std::isfinite(best.score.objective) && batch) {
                 try {
-                    clade=detail::CladeRecBound::make(current,*large_dtl);
+                    if(detail::SprClade::supported(current,seq.current_substitution(),
+                        std::min(*size,options.max_evaluations-result.evaluations),&*batch))
+                        clade=detail::CladeRecBound::make(current,*large_dtl);
                     if(clade) {
                         clade_protected=detail::SprClade::protected_edges(current);
                         ahead.emplace(candidates);

@@ -376,8 +376,11 @@ void clade_replay(const Fixture& x) {
         previous=incumbent;
         SprScoringActivity activity;
         SprSequenceLikelihood batch(x.tree,patterns,x.model,0,8,&activity),exact(x.tree,patterns,x.model,0,8);
+        const bool high=std::ranges::max(x.model.rates)>100.;
+        if(high) require(SprClade::supported(x.tree,x.model,150000,&batch),"High-rate replay excluded");
         SprCandidates ahead(x.tree),cursor(x.tree);
-        Ranks ranked,reference;
+        Ranks ranked;
+        std::vector<Rank> reference;
         std::size_t dropped=0,protected_count=0,affected=0;
         auto insert=[](Ranks& heaps,Rank entry) {
             for(unsigned k=0;k<3;++k) keep_candidate_score_prefix(heaps[k],entry,k,k?4:8);
@@ -391,7 +394,8 @@ void clade_replay(const Fixture& x) {
             if(begin) {
                 auto& ranks=screen.ranks.emplace();
                 for(unsigned k=0;k<3;++k) ranks[k]=candidate_component(ranked[k].front().score,k);
-                require(screen.floors(*bound,panel,floors,mask),"Missing clade floors");
+                require(high ? CladeHierarchy{}.floors(screen,*bound,panel,floors)
+                             : screen.floors(*bound,panel,floors,mask),"Missing clade floors");
                 SprClade::protect(floors,begin,nni,explore,fitted.begin(),fitted.end());
             }
             auto filtered=batch.filter(panel,floors);
@@ -431,19 +435,26 @@ void clade_replay(const Fixture& x) {
                     score.sequence=ordinary.evaluate(tree);
                 } else if(score.objective>=incumbent-1.e-6) score.sequence=ordinary.evaluate(cursor.view());
                 score.update_objective();
-                insert(reference,{i,score});
+                reference.push_back({i,score});
                 if(value) insert(ranked,{i,score});
             }
         }
         require(dropped && protected_count==6 && (mask.empty() || affected),
                 "Missing ranked drops or replay protections");
         for(unsigned k=0;k<3;++k) {
-            auto by_id=[](const Rank& a,const Rank& b){return a.ordinal<b.ordinal;};
-            std::sort(reference[k].begin(),reference[k].end(),by_id);
-            std::sort(ranked[k].begin(),ranked[k].end(),by_id);
+            // Independent successive stable sorts of the entire unfiltered stream.
+            std::stable_sort(reference.begin(),reference.end(),[k](const Rank& a,const Rank& b) {
+                return candidate_component(a.score,k)>candidate_component(b.score,k);
+            });
+            std::sort(ranked[k].begin(),ranked[k].end(),[k](const Rank& a,const Rank& b) {
+                return candidate_score_precedes(a.score,a.ordinal,b.score,b.ordinal,k);
+            });
             require(ranked[k].size()==(k?4u:8u),"Short heap");
+            if(high && k==2) require(reference[3].score.reconciliation==reference[4].score.reconciliation,
+                                    "Missing binding reconciliation tie");
             for(std::size_t j=0;j<ranked[k].size();++j)
-                require(ranked[k][j].ordinal==reference[k][j].ordinal,"Lost ranked position");
+                require(ranked[k][j].ordinal==reference[j].ordinal &&
+                        same(ranked[k][j].score.objective,reference[j].score.objective),"Lost ranked position");
         }
     }
 }
@@ -529,6 +540,70 @@ void zero_guards(Fixture& x) {
     clade_replay(x);
 }
 
+void high_rate_guards(Fixture& x) {
+    constexpr std::size_t width=150000;
+    auto& tree=x.tree;
+    auto patterns=compress_patterns(x.data);
+    const auto order=postorder(tree);
+    const std::array<SprMove,1> move{{{order[0],order[31]}}};
+    const std::array<double,1> high{0.};
+    const auto admitted=[&](const Substitution& s) {
+        SprSequenceLikelihood batch(tree,patterns,s,0,8);
+        return SprClade::supported(tree,s,width,&batch);
+    };
+    require(x.model.rates.back()>5000. && !SprClade::supported(tree,x.model,width),
+            "Standalone hierarchy bypassed the matrix guard");
+    auto boundary=x.model;
+    boundary.rates={.5,.5,.5,100.};
+    boundary.weights={66./199.,66./199.,66./199.,1./199.};
+    require(SprClade::supported(tree,boundary,width),"Lost ordinary rate boundary");
+    boundary.rates.back()=std::nextafter(100.,INFINITY);
+    require(!SprClade::supported(tree,boundary,width) && admitted(boundary),"Wrong extended rate boundary");
+    {
+        SprSequenceLikelihood batch(tree,patterns,x.model,0,8);
+        const auto other=x.model;
+        require(!SprClade::supported(tree,other,width,&batch) &&
+                SprClade::supported(tree,x.model,width,&batch),"Stale or missing source certificate");
+        const auto exact=batch.score_selected(move).value();
+        require(std::isfinite(exact[0]) && !batch.filter(move,high).value()[0] &&
+                batch.filter(move,exact).value()[0]==exact[0],"Missing high-rate drop or lost exact tie");
+    }
+    auto broken=x.model;
+    broken.rates.back()*=2.;
+    require(!admitted(broken),"Unnormalized mixture admitted");
+    for(double r:{double(NAN),double(INFINITY),0.,1.e-300}) {
+        broken.rates.back()=r;
+        require(!SprClade::supported(tree,broken,width),"Nonfinite or tiny rate admitted");
+    }
+    auto& length=tree.nodes[order[256]].length;
+    length=0.;
+    require(!admitted(x.model),"High-rate zero edge admitted");
+    length=.075;
+    // Perturb the stationary eigenvalue so every original row passes,
+    // but the newly fused .15 edge exceeds the row-sum allowance.
+    broken=x.model;
+    auto& stationary=*std::ranges::max_element(broken.eigenvalues);
+    stationary=1.8e-9;
+    {
+        SprSequenceLikelihood batch(tree,patterns,broken,0,8);
+        const auto exact=batch.score_selected(move).value();
+        require(SprClade::supported(tree,broken,width,&batch) && std::isfinite(exact[0]) &&
+                batch.filter(move,high).value()[0]==exact[0],"Unsafe fused edge screened");
+    }
+    stationary=4.e-9;
+    require(!admitted(broken),"Unsafe full matrix admitted");
+    // The last site alone has incompatible rate preferences across the
+    // two halves. Its uncertain scale must prevent an early block drop.
+    for(std::size_t i=0;i<4096;++i) {
+        const auto label="g"+std::to_string(i);
+        patterns.masks.back()[std::ranges::lower_bound(patterns.taxa,label)-patterns.taxa.begin()]=1;
+    }
+    SprSequenceLikelihood mixed(tree,patterns,x.model,0,8);
+    const auto exact=mixed.score_selected(move).value();
+    require(exact[0]==-INFINITY && SprClade::supported(tree,x.model,width,&mixed) &&
+            mixed.filter(move,high).value()[0]==exact[0],"Uncertain final site screened");
+}
+
 void activated_screen() {
     Fixture x(8192);
     constexpr std::size_t width=150000;
@@ -582,6 +657,33 @@ void activated_screen() {
     compare(run(7,stopped.evaluations-1-nni,false),stopped);
     compare(run(7,width-1,false),run(8,width-1,false));
     const auto order=postorder(x.tree);
+    {
+        const auto original=x.model;
+        x.model.rates={.17535019460165005,.52012876818878528,1.0899824096047761,5197.9006925189688};
+        x.model.weights={.39768942555517184,.32421258051475921,.27800976464950627,8.8229280562661304e-05};
+        high_rate_guards(x);
+        // Identical sister observations give binding ties and informative slow classes.
+        const auto data=x.data;
+        for(unsigned i=1;i<8192;++i) if(i%4)
+            x.data.masks.at("g"+std::to_string(i))=x.data.masks.at("g"+std::to_string(i-i%4));
+        clade_replay(x);
+        compare(run(7,width,false),run(8,width,true));
+        compare(run(7,0,false),run(8,width,true,during_fill));
+        // The full edge is safe, but its slowest half projection is too small.
+        SubstitutionParameters p;
+        p.exchangeabilities[0]=1.e-5;
+        p.free_rate_rates=x.model.rates;
+        p.free_rate_weights=x.model.weights;
+        x.model=make_substitution(parse_model("GTR+R4",Datatype::dna),Datatype::dna,p);
+        x.tree.nodes[order[256]].length=2.e-6;
+        const auto slow=x.model.rates.front();
+        require(x.model.transition(2.e-6*slow)[1]>=1.e-12 && x.model.transition(1.e-6*slow)[1]<1.e-12,
+                "Missing unsafe half projection");
+        compare(run(7,width,false),run(8,width,false));
+        x.tree.nodes[order[256]].length=.075;
+        x.model=original;
+        x.data=data;
+    }
     auto& edge=x.tree.nodes.at(order.front());
     edge.length=1.e-300;
     require(!SprClade::supported(x.tree,x.model,width),"Underflowing midpoint admitted");
