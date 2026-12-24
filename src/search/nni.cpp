@@ -979,13 +979,21 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         if(!options.optimize_branches) return true;
         const bool complete=optimize(result.tree,result.score,postorder(result.tree),passes);trace("branches");return complete;
     };
+    auto evaluate_line=[&](const Tree& t,JointScore& s){return evaluate(t,s,&result.score);};
+    auto accept_line=[&]{trace("line-lengths-rates");};
     auto fit=[&]() {
         ProgressPhase progress_phase("parameter_fitting");
         if(!model.fit_parameters) return true;
         if(!model.fit_parameters(result.tree,result.score,result.evaluations,options.max_evaluations)) {
             result.budget_exhausted=true;result.stop_reason=evaluation_limit_reason();trace("parameters-budget");return false;
         }
-        trace("parameters");return true;
+        trace("parameters");
+        // Only joint refits offer this step, before their branch sweeps.
+        if(options.freerate_scale_step && model.free_rate_line && options.optimize_branches &&
+           !options.mad_rooting && !model.local_msc && !detail::CpuBudget::cpu_limited() &&
+           result.evaluations<options.max_evaluations)
+            return !stop_cpu() && model.free_rate_line->scale(seq,result,evaluate_line,accept_line);
+        return true;
     };
     if(model.fit_initial_substitution) {
         const double previous=result.score.objective;
@@ -2750,9 +2758,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                         for(const auto& node:result.tree.nodes) lengths.push_back(node.length.value_or(0.));
                         if(!fit() || !all_branches(3)) return result;
                         if(result.score.objective-second>free_rate_round_tolerance &&
-                           !line->extend(seq,result,previous,lengths,
-                               [&](const Tree& t,JointScore& s){return evaluate(t,s,&result.score);},
-                               [&]{trace("line-lengths-rates");})) return result;
+                           !line->extend(seq,result,previous,lengths,evaluate_line,accept_line)) return result;
                     }
                 }
                 finish_improving_round(round_start_evaluations,original_score);

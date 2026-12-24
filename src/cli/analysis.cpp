@@ -263,6 +263,8 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
     if(!infer && requested.max_wall_seconds) unsupported("max-wall-seconds is an infer option");
     detail::CpuBudget cpu(requested.max_cpu_seconds,detail::process_cpu_seconds,requested.max_wall_seconds);
     auto options=requested;
+    if(options.search.freerate_scale_step && (options.max_cpu_seconds || options.memory_limit))
+        unsupported("--freerate-scale-step on cannot be combined with --max-cpu-seconds or --memory-limit");
     if(options.memory_limit) {
         if(!*options.memory_limit) invalid("memory-limit must be positive");
         MemoryBudget::preflight_input(*options.memory_limit,options.input);
@@ -467,6 +469,13 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
     if(supplied("--frequencies")&&report.alignment.datatype==Datatype::aa) unsupported("LG/WAG use fixed empirical state frequencies");
     if(supplied("--frequencies")&&report.model.base=="JC") unsupported("JC fixes state frequencies to one quarter");
     const bool free_rate=report.model.asrv=="free-rate";
+    const bool r4=free_rate && report.model.categories==4 && !report.model.invariant &&
+        (report.model.base=="GTR" || report.model.base=="LG");
+    const bool fit_r4_line=infer && ml && loss_model && r4;
+    if(options.search.freerate_scale_step && (!fit_r4_line || !options.search.optimize_branches ||
+       options.search.mad_rooting || options.local_msc=="select" || select_conversion))
+        unsupported("--freerate-scale-step on requires constant undated DTLX ML infer with GTR+R4 or LG+R4 "
+                    "and branch optimization, without MAD rooting, local MSC selection or conversion search");
     const bool batch_eligible=infer&&ml&&!select_conversion&&free_rate&&options.search.optimize_branches&&
         options.search.topology_moves=="spr"&&options.search.stream_nni&&
         !options.search.mad_rooting&&options.local_msc!="select";
@@ -688,22 +697,16 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
         !options.search.spr_staging && !options.search.spr_expand_on_stall &&
         !options.search.spr_batching && options.search.spr_radius == 0 && !options.search.mad_rooting &&
         !options.memory_limit && !options.max_cpu_seconds && options.threads >= 8 &&
-        free_rate && report.model.categories == 4 && !report.model.invariant &&
-        (report.model.base == "GTR" || report.model.base == "LG") &&
-        report.species_tree.nodes.size() == 1999;
+        r4 && report.species_tree.nodes.size() == 1999;
     bool ordinary_eta_zero_boundary = false;
     SearchModel search_model{sequence,dtl.get(),eta,{},{}};
     search_model.eta_penalty=options.x_penalty;
     search_model.profile_root_eta=options.root_eta_profile&&ml&&reconciliation_has_x1(report.reconciliation)&&options.input.x_rate=="auto";
     std::unique_ptr<ParameterEstimator> estimator;
-    bool screen_r4_starts=infer && free_rate && report.model.categories==4 && !report.model.invariant &&
-        (report.model.base=="GTR" || report.model.base=="LG") && !free_rates_supplied &&
-        report.alignment.masks.size()>=1000;
+    bool screen_r4_starts=infer && r4 && !free_rates_supplied && report.alignment.masks.size()>=1000;
     search_model.probe_distant_tips=ml && screen_r4_starts;
     const detail::FreeRateLine free_rate_line{report.model,substitution_parameters};
-    if(infer && ml && constant_undated && report.reconciliation=="DTLX" &&
-       free_rate && report.model.categories==4 && !report.model.invariant &&
-       (report.model.base=="GTR" || report.model.base=="LG") && !MemoryBudget::current())
+    if(fit_r4_line && !MemoryBudget::current())
         search_model.free_rate_line=&free_rate_line;
     bool first_gtr_start=true;
     ParameterEstimator::StartScreen start_screen;

@@ -96,14 +96,87 @@ bool estimate_sister_gtr(const Tree& tree,const Alignment& alignment,Substitutio
 }
 double& rate(DtlParameters& p,unsigned i) {return i==0?p.duplication:i==1?p.transfer:p.loss;}
 }
+detail::FreeRateLine::Step detail::FreeRateLine::try_step(SequenceLikelihood& sequence,SearchResult& result,
+        SubstitutionParameters&& proposal,Tree&& trial,std::size_t changes,
+        const Evaluate& evaluate,const Accepted& accepted) const {
+    const auto install=[&](const SubstitutionParameters& p) {
+        sequence.set_substitution(make_substitution(model,model.base=="GTR"?Datatype::dna:Datatype::aa,p));
+    };
+    install(proposal);
+    JointScore score;
+    const bool complete=evaluate(trial,score);
+    if(!complete || !std::isfinite(score.objective) || !(score.objective>result.score.objective+1e-8)) {
+        install(parameters);
+        return complete?Step::rejected:Step::interrupted;
+    }
+    parameters=std::move(proposal);
+    result.tree=std::move(trial);
+    result.score=score;
+    result.branch_updates+=changes;
+    accepted();
+    return Step::accepted;
+}
+
+// Explore a shorter fast-class distance and smaller weight together. Before
+// reanchoring, each slower raw rate stays fixed. Scaling every edge by
+// new_mean / old_mean thus preserves its product with every slower rate.
+bool detail::FreeRateLine::scale(SequenceLikelihood& sequence,SearchResult& result,
+        const Evaluate& evaluate,const Accepted& accepted) const {
+    const auto& rates=parameters.free_rate_rates;
+    const auto& weights=parameters.free_rate_weights;
+    const auto fast=static_cast<std::size_t>(std::max_element(rates.begin(),rates.end())-rates.begin());
+    double second=0,largest_weight=0;
+    for(std::size_t i=0;i<rates.size();++i) if(i!=fast) {
+        second=std::max(second,rates[i]);
+        largest_weight=std::max(largest_weight,weights[i]);
+    }
+    if(second==0 || second==rates[fast]) return true;
+    // Midpoint in reciprocal rate. If the fast class is the anchor, its
+    // smallest feasible weight is set by the largest other log ratio.
+    const double target_rate=2*second/(1+second/rates[fast]);
+    const double lower_weight=fast+1==rates.size()?largest_weight/std::exp(free_rate_weight_log_bound)
+                                                   :std::exp(-free_rate_weight_log_bound);
+    if(lower_weight>=weights[fast]) return true;
+    // Leave room in log weight space for subsequent fits.
+    const double target_weight=std::sqrt(lower_weight*weights[fast]);
+    const auto mean=[](const SubstitutionParameters& p) {
+        const auto& w=p.free_rate_weights;
+        return std::inner_product(w.begin(),w.end(),p.free_rate_rates.begin(),0.L)/
+               std::accumulate(w.begin(),w.end(),0.L);
+    };
+    const auto old_mean=mean(parameters);
+    for(double step:{1.,.5,.25,.125,.0625}) {
+        auto proposal=parameters;
+        auto& r=proposal.free_rate_rates;
+        auto& w=proposal.free_rate_weights;
+        r[fast]=std::lerp(rates[fast],target_rate,step);
+        w[fast]=std::lerp(weights[fast],target_weight,step);
+        const auto factor=mean(proposal)/old_mean;
+        for(double& x:r) x/=r.back();
+        for(double& x:w) x/=w.back();
+        if(!(factor>0 && factor<=1) ||
+           std::any_of(r.begin(),r.end(),[](double x){return !(x>=0 && x<=free_rate_ratio_bound);}) ||
+           std::any_of(w.begin(),w.end(),[](double x){return !(std::abs(std::log(x))<=free_rate_weight_log_bound);}))
+            continue;
+        auto trial=result.tree;
+        std::size_t changes=0;
+        for(auto& node:trial.nodes) if(node.parent) {
+            if(!node.length) return true;
+            const double length=static_cast<double>(*node.length*factor);
+            if(!(length>=0 && length<=10) || (length==0 && *node.length>0)) return true;
+            if(length!=*node.length) ++changes;
+            node.length=length;
+        }
+        const auto outcome=try_step(sequence,result,std::move(proposal),std::move(trial),changes,evaluate,accepted);
+        if(outcome!=Step::rejected) return outcome==Step::accepted;
+    }
+    return true;
+}
+
 bool detail::FreeRateLine::extend(SequenceLikelihood& sequence,SearchResult& result,
         const SubstitutionParameters& previous,std::span<const double> previous_lengths,
-        const std::function<bool(const Tree&,JointScore&)>& evaluate,
-        const std::function<void()>& accepted) const {
+        const Evaluate& evaluate,const Accepted& accepted) const {
     const bool dna=model.base=="GTR";
-    const auto install=[&](const SubstitutionParameters& p) {
-        sequence.set_substitution(make_substitution(model,dna?Datatype::dna:Datatype::aa,p));
-    };
     // Extrapolate from the same two fits for every trial. The last accepted
     // point is the comparison threshold, never the origin of a new ray.
     const auto anchor=parameters;
@@ -142,18 +215,8 @@ bool detail::FreeRateLine::extend(SequenceLikelihood& sequence,SearchResult& res
             node.length=std::clamp(along(*node.length,previous_lengths[i]),0.,10.);
             if(node.length!=result.tree.nodes[i].length) ++changes;
         }
-        install(proposal);
-        JointScore score;
-        const bool complete=evaluate(trial,score);
-        if(!complete || !std::isfinite(score.objective) || score.objective<=result.score.objective+1e-8) {
-            install(parameters);
-            return complete;
-        }
-        parameters=std::move(proposal);
-        result.tree=std::move(trial);
-        result.score=score;
-        result.branch_updates+=changes;
-        accepted();
+        const auto outcome=try_step(sequence,result,std::move(proposal),std::move(trial),changes,evaluate,accepted);
+        if(outcome!=Step::accepted) return outcome==Step::rejected;
     }
     return true;
 }

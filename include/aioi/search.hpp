@@ -52,6 +52,7 @@ struct SearchOptions {
     // Retain single-move searches for callers that never requested
     // batches with both model and branches fixed.
     bool allow_fixed_nni_batching=false;
+    bool freerate_scale_step=false;
 };
 struct SearchResult {
     Tree tree;JointScore score;std::size_t evaluations=0,accepted_moves=0,branch_updates=0,rounds=0;

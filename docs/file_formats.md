@@ -454,6 +454,28 @@ those lengths. `branch_updates` includes coordinate improvements within candidat
 refinements, even for candidates later discarded. Full tree copies replace move
 rollback; no incremental reconciliation cache has been introduced.
 
+### Experimental FreeRate scale step
+
+`infer --freerate-scale-step on|off` defaults to `off`. Only `on` enables
+the step. It requires constant undated DTLX, ML, DNA GTR+R4 or protein LG+R4
+without +I, and branch optimization. It is incompatible with MAD rooting,
+local MSC selection, conversion search, `--memory-limit` and
+`--max-cpu-seconds`. Only `infer` accepts the option, even with `off`.
+Invalid values return exit 2. Unsupported combinations return exit 3.
+
+After a completed joint parameter fit and before branch sweeps, the search
+can reduce the fastest class's effective distance and weight together.
+Rescaling the branches preserves the other three rate × length products.
+All four classes remain in the likelihood. Initial sequence fitting and
+topology warm-up are unchanged. Each scored trial uses one evaluation
+under the current allowance and wall deadline, up to five per fit.
+The first finite objective gain above 1e-8 records `line-lengths-rates`
+in the search trace, the same action used for the adaptive SPR extensions.
+Rejected or interrupted trials restore the incumbent. Scored runs record
+the supplied option in `arguments` even if no step is accepted.
+Search work, stopping point and tree accuracy can change. See the
+[validation results](validation/freerate-scale-option-20261224.md).
+
 ### Inference budgets
 
 An optional `infer --max-wall-seconds 60` sets a monotonic elapsed-time allowance shared by all search stages and threads. It accepts positive fractional seconds and can be combined with `--max-cpu-seconds` and a work ceiling. The first detected limit governs the stop. If both clocks expire at the same poll, the wall limit takes priority. A running scoring operation can finish before the next poll. Final verification and output take additional time. The `wall_budget` record includes the limit, elapsed search time, overshoot, verification time and elapsed time through reporting. A binding elapsed-time allowance records `max-wall-seconds` as the stopping reason, including a `no-scored-state` receipt if it expires before the first score.

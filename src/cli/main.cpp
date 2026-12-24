@@ -41,6 +41,7 @@ Usage:
              [--max-evaluations N] [--max-rounds N] [--max-cpu-seconds SECONDS] [--max-wall-seconds SECONDS]
              (explicit evaluation cap up to 1000000000000 on 64-bit builds)
              [--branch-optimization on|off] [--topology-moves nni|spr] [--nni-batching on|off|positive-start]
+             [--freerate-scale-step on|off]
              [--nni-prefit on|off] [--positive-start-tree input|fitted]
              (NNI batching defaults on for FreeRate ML SPR with branch optimization,
               ordinary root scoring and no local MSC selection)
@@ -70,6 +71,10 @@ Numerical baseline: DNA JC/HKY/GTR and AA LG/WAG, +Gk conditional means, +Rk Fre
 CPU double with independent BEAGLE verification, dated and undated DL/DLX/DTL/DTLX with sampling and ascertainment.
 Default ml estimates DNA/ASRV and shared DTL parameters; AA empirical Q stays fixed.
 Fixed mode preserves supplied parameters.
+--freerate-scale-step on tries an experimental joint rate, weight and branch step
+after refitting constant undated DTLX ML with GTR+R4 or LG+R4. Default off.
+Requires branch optimization without MAD rooting, conversion search, local MSC
+selection, --max-cpu-seconds or --memory-limit.
 The experimental analytic rate optimizer uses the same ML objective; legacy is default.
 DLX/DTLX auto and auto-copy estimate eta even for one represented species.
 Use fixed:0 to suppress X1 in the main fit. --x-scope-profile on separately fits within-species
@@ -179,7 +184,7 @@ aioi::ValidationOptions arguments(int argc, char** argv,aioi::AnalysisOptions* a
             name.erase(2,5); // Canonicalise legacy aliases before duplicate checking.
         if (!seen.insert(name).second) aioi::invalid("Duplicate option: " + name);
         const std::set<std::string> supported{"--species-tree","--gene-tree","--alignment","--mapping","--datatype","--model","--species-quality","--species-metadata","--species-units","--dtl-mode","--reconciliation","--discordance-model","--x-rate","--origin","--ascertainment","--default-detection","--fragmented-weight","--stem-length","--time-unit","--undated-branch-model","--dated-max-step"};
-        const std::set<std::string> analysis_options{"--initial-model","--initial-model-file","--initial-model-mode","--write-model","--omega","--codon-frequencies","--root-model","--root-cycles","--terminal-nni","--root-evidence","--event-support","--support-roots","--support-seed","--support-draws","--mad-rooting","--mad-branch-newton","--mad-branch-brent","--event-stability","--event-decoder","--event-candidates","--event-x-beta","--event-inference","--event-draws","--event-refit-rounds","--event-seed","--parameter-mode","--rate-optimizer","--traceback-mode","--dtl-parameters","--root-search","--max-evaluations","--max-rounds","--max-cpu-seconds","--max-wall-seconds","--branch-optimization","--prefix","--force","--threads","--seed","--frequencies","--exchangeabilities","--kappa","--gamma-shape","--free-rate-rates","--free-rate-weights","--invariant-fraction","--topology-moves","--nni-batching","--positive-start-tree","--nni-prefit","--spr-staging","--spr-stop-gain","--spr-batching","--spr-radius","--candidate-refinements","--sequence-seed","--root-eta-profile","--root-support","--root-cache-mib","--inside-cache-mib","--x-penalty","--x-scope-profile","--x-root-mixture","--x-posterior","--x-draws","--conversion-local-nni","--conversion-refit","--conversion-ancestry","--conversion-guide","--conversion-search","--conversion-profile","--conversion-mean-length","--conversion-distance","--local-msc","--local-msc-mean","--local-msc-windows","--msc-eta","--msc-eta-strength","--memory-limit","--profile-timing","--progress-log","--progress-interval"};
+        const std::set<std::string> analysis_options{"--initial-model","--initial-model-file","--initial-model-mode","--write-model","--omega","--codon-frequencies","--root-model","--root-cycles","--terminal-nni","--root-evidence","--event-support","--support-roots","--support-seed","--support-draws","--mad-rooting","--mad-branch-newton","--mad-branch-brent","--event-stability","--event-decoder","--event-candidates","--event-x-beta","--event-inference","--event-draws","--event-refit-rounds","--event-seed","--parameter-mode","--rate-optimizer","--traceback-mode","--dtl-parameters","--root-search","--max-evaluations","--max-rounds","--max-cpu-seconds","--max-wall-seconds","--branch-optimization","--freerate-scale-step","--prefix","--force","--threads","--seed","--frequencies","--exchangeabilities","--kappa","--gamma-shape","--free-rate-rates","--free-rate-weights","--invariant-fraction","--topology-moves","--nni-batching","--positive-start-tree","--nni-prefit","--spr-staging","--spr-stop-gain","--spr-batching","--spr-radius","--candidate-refinements","--sequence-seed","--root-eta-profile","--root-support","--root-cache-mib","--inside-cache-mib","--x-penalty","--x-scope-profile","--x-root-mixture","--x-posterior","--x-draws","--conversion-local-nni","--conversion-refit","--conversion-ancestry","--conversion-guide","--conversion-search","--conversion-profile","--conversion-mean-length","--conversion-distance","--local-msc","--local-msc-mean","--local-msc-windows","--msc-eta","--msc-eta-strength","--memory-limit","--profile-timing","--progress-log","--progress-interval"};
         if (!supported.contains(name)&&(!analysis||!analysis_options.contains(name))) aioi::unsupported("Unsupported option: " + name);
         if(analysis&&name=="--force") {analysis->force=true;continue;}
         if(analysis&&name=="--mad-rooting") {analysis->search.mad_rooting=true;continue;}
@@ -214,6 +219,11 @@ aioi::ValidationOptions arguments(int argc, char** argv,aioi::AnalysisOptions* a
             else if(name=="--dtl-parameters") analysis->dtl_parameters=value;
             else if(name=="--root-search") analysis->root_search=value;
             else if(name=="--topology-moves") analysis->search.topology_moves=value;
+            else if(name=="--freerate-scale-step") {
+                if(value!="on" && value!="off") aioi::invalid("--freerate-scale-step must be on or off");
+                if(std::string_view(argv[1])!="infer") aioi::unsupported("--freerate-scale-step is an infer option");
+                analysis->search.freerate_scale_step=value=="on";
+            }
             else if(name=="--positive-start-tree") {
                 if(value!="input"&&value!="fitted") aioi::invalid("--positive-start-tree must be input or fitted");
                 analysis->fitted_positive_start=value=="fitted";

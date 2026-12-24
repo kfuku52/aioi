@@ -92,7 +92,94 @@ void check_free_rate_line(aioi::Datatype type) {
     }
 }
 
+void check_free_rate_scale() {
+    using namespace aioi;
+    const auto model=parse_model("GTR+R4",Datatype::dna);
+    const auto tree=parse_newick("(a:.1,b:.1);",false);
+    // Fifteen changes favor an interior step. The endpoint loses.
+    // With all sites different every contraction should lose.
+    for(unsigned changes:{15u,100u}) for(unsigned budget:{0u,1u,5u}) {
+        const auto data=parse_fasta(">a\n"+std::string(100,'A')+"\n>b\n"+
+            std::string(100-changes,'A')+std::string(changes,'C')+"\n","dna");
+        SubstitutionParameters state;
+        state.free_rate_rates={.1,.3,.6,1.};
+        state.free_rate_weights={1.,1.,1.,1.};
+        const auto original=state;
+        const auto initial=make_substitution(model,Datatype::dna,state);
+        SequenceLikelihood sequence(data,initial);
+        SearchResult result;
+        result.tree=tree;
+        result.score=score_tree(tree,sequence,nullptr,0);
+        const auto before=result.score.objective;
+        unsigned accepts=0;
+        const detail::FreeRateLine line{model,state};
+        const bool complete=line.scale(sequence,result,[&](const Tree& trial,JointScore& score) {
+            if(result.evaluations==budget) return false;
+            ++result.evaluations;
+            const auto child=trial.nodes[trial.root].children.front();
+            const auto m=sequence.edge_likelihood(trial,child).substitution;
+            const double b=trial.nodes[child].length.value();
+            for(unsigned i=0;i<3;++i) if(std::abs(b*m.rates[i]-.1*initial.rates[i])>1e-14)
+                throw std::runtime_error("Changed slow effective length");
+            const double step=std::ldexp(1.,1-static_cast<int>(result.evaluations));
+            if(std::abs(m.rates[3]/m.rates[0]-(1-.25*step)/.1)>1e-13 ||
+               std::abs(m.weights[3]/m.weights[0]-(1-step+step*std::exp(-8.)))>1e-14)
+                throw std::runtime_error("Unexpected fast class distance or weight");
+            score=score_tree(trial,sequence,nullptr,0);
+            return true;
+        },[&]{++accepts;});
+        const bool improved=budget==5 && changes==15;
+        if(!improved && (state.free_rate_rates!=original.free_rate_rates ||
+           state.free_rate_weights!=original.free_rate_weights || canonical_newick(tree)!=canonical_newick(result.tree)))
+            throw std::runtime_error("Rejected scale step changed the incumbent");
+        const auto reference=reference_sequence_log_likelihood(result.tree,compress_patterns(data),
+            make_substitution(model,Datatype::dna,state));
+        if(complete!=(budget==5) || result.evaluations!=(improved?2:budget) ||
+           accepts!=unsigned(improved) || result.branch_updates!=(improved?2u:0u) ||
+           (improved?result.score.objective<=before:result.score.objective!=before) ||
+           std::abs(reference-result.score.objective)>1e-9 ||
+           std::abs(reference-sequence.evaluate(result.tree))>1e-9 ||
+           state.free_rate_weights.back()!=1 || state.free_rate_rates.back()!=1)
+            throw std::runtime_error("R4 scale budget, acceptance or rollback mismatch");
+    }
+}
+
+void check_lg_scale() {
+    using namespace aioi;
+    const auto model=parse_model("LG+R4",Datatype::aa);
+    const auto data=parse_fasta(">a\nAAAA\n>b\nAAAA\n","aa");
+    // The fastest class can move away from the anchor during ML.
+    for(double fast:{1.,2.}) {
+        SubstitutionParameters state;
+        state.free_rate_rates={fast,.1,.3,1.};
+        state.free_rate_weights={1.,1.,1.,1.};
+        SequenceLikelihood sequence(data,make_substitution(model,Datatype::aa,state));
+        SearchResult result;
+        result.tree=parse_newick("(a:0,b:.2);",false);
+        result.score=score_tree(result.tree,sequence,nullptr,0);
+        unsigned accepts=0;
+        const detail::FreeRateLine line{model,state};
+        const bool complete=line.scale(sequence,result,[&](const Tree& trial,JointScore& score) {
+            ++result.evaluations;
+            score=score_tree(trial,sequence,nullptr,0);
+            return true;
+        },[&]{++accepts;});
+        const bool tied=fast==1.;
+        const auto zero_edge=result.tree.nodes[result.tree.root].children.front();
+        const auto reference=reference_sequence_log_likelihood(result.tree,compress_patterns(data),
+            make_substitution(model,Datatype::aa,state));
+        if(!complete || result.evaluations!=unsigned(!tied) || accepts!=result.evaluations ||
+           result.branch_updates!=accepts || result.tree.nodes[zero_edge].length!=0 ||
+           state.free_rate_rates[0]!=(tied?1.:4./3.) ||
+           std::abs(state.free_rate_weights[0]-(tied?1.:std::exp(-8.)))>1e-14 ||
+           std::abs(reference-result.score.objective)>1e-9)
+            throw std::runtime_error("LG scale tie, zero edge or nonanchor mismatch");
+    }
+}
+
 int main() {try {
+    check_free_rate_scale();
+    check_lg_scale();
     check_free_rate_line(aioi::Datatype::dna);
     check_free_rate_line(aioi::Datatype::aa);
     check_r4_budget(false);
