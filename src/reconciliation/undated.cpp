@@ -1,4 +1,5 @@
 #include "aioi/detail/clade_rec_bound.hpp"
+#include "aioi/detail/root_eta_plan.hpp"
 #include "aioi/detail/spr_dtl_neighborhood.hpp"
 #include "aioi/detail/spr_equivalence.hpp"
 #include "aioi/detail/cpu_budget.hpp"
@@ -1069,17 +1070,20 @@ struct UndatedDtl::Impl {
         Inside sum;
         const auto& first=*terms.front().second;
         sum.counts=first.counts;
-        sum.values.resize(first.values.size());
+        mix_ancestors(sum,terms);
+        return sum;
+    }
+    static void mix_ancestors(Inside& sum,std::span<const std::pair<double,const Inside*>> terms) {
+        sum.values.assign(terms.front().second->values.size(),0.);
         sum.log_scale=negative_infinity;
         for(const auto& [weight,term]:terms)
             if(weight>0) sum.log_scale=std::max(sum.log_scale,std::log(weight)+term->log_scale);
-        if(sum.log_scale==negative_infinity) return sum;
+        if(sum.log_scale==negative_infinity) return;
         for(const auto& [weight,term]:terms) if(weight>0 && term->log_scale!=negative_infinity) {
             const double scale=std::exp(std::log(weight)+term->log_scale-sum.log_scale);
             for(std::size_t i=0;i<sum.values.size();++i) sum.values[i]+=scale*term->values[i];
         }
         normalize(sum);
-        return sum;
     }
     double combine_compact_counts(Inside& result, const Inside& u, const Inside& v) const {
         const auto species_count=leaf_index.size();
@@ -2187,6 +2191,351 @@ std::optional<ReconciliationScore> detail::SprNeighborhoodStream::next(SprMove m
     if (!std::isfinite(value))
         return {};
     return ReconciliationScore{value - block_.ascertainment, block_.ascertainment, value, 0};
+}
+
+// Only the combinatorics of these joins are invariant in eta. Keep a
+// distinct row for each ordered raw pair, and a different row for F.
+// The factor for the virtual clade in a rotation need not equal the
+// factor for either observed child.
+struct detail::RootEtaPlan::Workspace {
+    using Model=UndatedDtl::Impl;
+    using Id=std::uint32_t;
+    struct Row {
+        Inside inside;
+        NodeId lca;
+        bool constant;
+        bool keyed;
+    };
+    struct Step {
+        Id out;
+        Id left,right;
+        double factor;
+        bool direct;
+    };
+    struct Mixture {
+        Id out,base;
+        std::array<Id,4> terms{};
+        std::array<unsigned,4> denominators{};
+        unsigned size=0;
+        std::size_t end=0;
+    };
+    const UndatedDtl& model;
+    const Model& p;
+    const CandidateTreeView view;
+    std::vector<Row> rows;
+    std::vector<Step> joins;
+    std::vector<Mixture> mixtures;
+    Id root=0;
+    bool initialized=false;
+    std::array<std::optional<ReconciliationScore>,2> endpoints;
+    bool scalar_zero=false;
+    struct Full {};
+
+    Workspace(const UndatedDtl& backend,const RootCandidates& roots):
+        model(backend),p(*backend.impl_),view(roots.view()) {}
+
+    bool build() {
+        const auto& tree=view.tree();
+        const auto n=tree.nodes.size();
+        const auto limit=InsideCacheLimits{}.bytes;
+        // One F per node and at most five raw joins per tip in total
+        // (one direct per fork, four per internal child). Include both
+        // temporary indices, their buckets and the construction traversal.
+        const auto forks=n/2,max_joins=5*forks;
+        const auto fixed=(n+max_joins)*(sizeof(Row)+112)+max_joins*sizeof(Step)+
+            forks*sizeof(Mixture)+n*128;
+        // Earlier scalar fallbacks may already own part of this allowance.
+        if(fixed>=limit || p.cache_stats.bytes>=limit-fixed) return false;
+        std::size_t spare=limit-fixed-p.cache_stats.bytes;
+        rows.reserve(n+max_joins);
+        joins.reserve(max_joins);
+        mixtures.reserve(forks);
+        struct Work {
+            std::size_t entries=0,bytes=0;
+            void include(Work other) {
+                entries=std::max(entries,other.entries);
+                bytes=std::max(bytes,other.bytes);
+            }
+        };
+        struct Clade {
+            Id out,first;
+            std::size_t position;
+            Work start;
+            bool reordered=false;
+        };
+        std::unordered_map<Model::Pair,Clade,Model::TokenHash> shapes;
+        std::unordered_map<Model::Pair,Id,Model::TokenHash> raw;
+        shapes.reserve(forks);
+        raw.reserve(max_joins);
+        std::vector<Id> tips(p.leaf_index.size(),0),values(n);
+        std::vector<std::pair<Id,double>> scales;
+        // Even constant cherries have eta keys in the default scalar LRU.
+        // Count those keys separately from numeric dependence on eta.
+        std::size_t keyed=0,internal_edges=0,charge=0;
+        std::vector<std::size_t> text(n);
+        const auto append=[&](Inside inside,NodeId lca,bool constant,bool eta_key) {
+            const auto id=static_cast<Id>(rows.size());
+            inside.values.resize(p.context->depth[lca]+1);
+            const auto bytes=inside.values.capacity()*sizeof(double)+inside.counts.capacity()*sizeof(unsigned)+32;
+            if(bytes>spare) throw Full{};
+            spare-=bytes;
+            rows.push_back({std::move(inside),lca,constant,eta_key});
+            // Key or decimal eta, plus the scalar LRU metadata charge.
+            charge+=Model::inside_bytes(rows.back().inside)+160;
+            if(eta_key) ++keyed;
+            return id;
+        };
+        const auto join=[&](Id a,Id b,bool direct) {
+            const auto [it,added]=raw.emplace(Model::Pair{a,b},static_cast<Id>(joins.size()));
+            if(!added) {
+                if(direct) joins[it->second].direct=true;
+                return joins[it->second].out;
+            }
+            const auto& u=rows[a];
+            const auto& v=rows[b];
+            Inside joined;
+            // All construction scales are zero, including observations.
+            const auto factor=p.combine_compact_counts(joined,u.inside,v.inside);
+            const auto id=append(std::move(joined),p.context->lca(u.lca,v.lca),
+                                 u.constant && v.constant,u.keyed || v.keyed);
+            joins.push_back({id,a,b,factor,direct});
+            return id;
+        };
+        // A cache miss on a distant copy of an unordered mapped clade
+        // can encounter the opposite child or rotation order. Check both
+        // sizes of the scalar cache before folding such copies.
+        const auto same_order=[&](NodeId a,NodeId b) {
+            for(unsigned i=0;i<2;++i) {
+                const auto x=tree.nodes[a].children[i],y=tree.nodes[b].children[i];
+                if(values[x]!=values[y]) return false;
+                if(!tree.nodes[x].leaf() &&
+                   values[tree.nodes[x].children[0]]!=values[tree.nodes[y].children[0]]) return false;
+            }
+            return true;
+        };
+        // Bound LRU traffic between occurrences even when the entire
+        // positive column would not fit. Charge every possible access.
+        // A cached left child can postpone its grandchildren until after
+        // the right subtree. Bound work shifted across the start by the
+        // pending left subtrees on any one path. Extend the end only for
+        // forks that could defer a reordered occurrence.
+        struct Subtree {
+            Work work,pending;
+            std::size_t counts=0;
+            bool repeat=false,reordered=false;
+        };
+        std::vector<Subtree> subtrees(n);
+        const auto depth=*std::max_element(p.context->depth.begin(),p.context->depth.end());
+        const auto row_bytes=512+(depth+1)*sizeof(double);
+        Work total,between,delay;
+        std::size_t position=0,span=0;
+        for(auto id:postorder(tree)) {
+            ++position;
+            const auto& node=tree.nodes[id];
+            if(node.leaf()) {
+                const auto mapped=p.leaf_index.at(p.mapping.at(node.label));
+                text[id]=p.leaf_shapes[mapped]->text_bytes;
+                const auto bytes=text[id]+row_bytes+2*sizeof(unsigned);
+                subtrees[id]={{1,bytes},{},2};
+                ++total.entries;
+                total.bytes+=bytes;
+                auto& tip=tips[mapped];
+                if(!tip) {
+                    charge+=text[id];
+                    const auto lca=p.context->leaf_nodes[mapped];
+                    auto leaf=p.ancestor_leaf(lca,static_cast<unsigned>(mapped));
+                    scales.emplace_back(static_cast<Id>(rows.size()),leaf.log_scale);
+                    leaf.log_scale=0.;
+                    tip=append(std::move(leaf),lca,true,false)+1;
+                }
+                values[id]=tip-1;
+                continue;
+            }
+            text[id]=text[node.children[0]]+text[node.children[1]]+3;
+            const auto& left=subtrees[node.children[0]];
+            const auto& right=subtrees[node.children[1]];
+            auto& subtree=subtrees[id];
+            subtree.counts=std::min(left.counts+right.counts,p.leaf_index.size());
+            // One F, one direct B and four B per internal child.
+            const auto entries=2U+4U*(!tree.nodes[node.children[0]].leaf()+
+                                      !tree.nodes[node.children[1]].leaf());
+            const auto bytes=text[id]+entries*(row_bytes+subtree.counts*sizeof(unsigned));
+            subtree.work={left.work.entries+right.work.entries+entries,
+                          left.work.bytes+right.work.bytes+bytes};
+            subtree.reordered=left.reordered || right.reordered;
+            subtree.pending=right.pending;
+            if(left.repeat) {
+                subtree.pending.entries+=left.work.entries;
+                subtree.pending.bytes+=left.work.bytes;
+                if(left.reordered) delay.include(subtree.work);
+            }
+            subtree.pending.include(left.pending);
+            total.entries+=entries;
+            total.bytes+=bytes;
+            const auto l=values[node.children[0]],r=values[node.children[1]];
+            // As in prepare_inside, the clade key is unordered. Execute
+            // the first occurrence in the actual child order.
+            const auto [it,added]=shapes.try_emplace(Model::Pair{std::min(l,r),std::max(l,r)},
+                Clade{0,static_cast<Id>(id),position,total});
+            auto& clade=it->second;
+            if(!added) {
+                if(!same_order(clade.first,id)) clade.reordered=true;
+                subtree.repeat=true;
+                if(clade.reordered) {
+                    subtree.reordered=true;
+                    span=std::max(span,position-clade.position+1);
+                    between.include({total.entries-clade.start.entries+1,
+                                     total.bytes-clade.start.bytes+bytes});
+                }
+                values[id]=clade.out;
+                continue;
+            }
+            charge+=text[id];
+            Mixture mix;
+            mix.base=join(l,r,true);
+            for(unsigned side=0;side<2;++side) {
+                const auto& children=tree.nodes[node.children[side]].children;
+                if(children.empty()) continue;
+                ++internal_edges;
+                const auto other=values[node.children[1-side]];
+                for(unsigned first=0;first<2;++first) {
+                    const auto rest=children[1-first];
+                    const auto pair=join(values[children[first]],other,false);
+                    mix.terms[mix.size]=join(pair,values[rest],false);
+                    mix.denominators[mix.size++]=tree.nodes[rest].leaf()?2:4;
+                }
+            }
+            Inside f;
+            f.counts=rows[mix.base].inside.counts;
+            mix.out=append(std::move(f),rows[mix.base].lca,!mix.size,true);
+            mix.end=joins.size();
+            mixtures.push_back(mix);
+            values[id]=clade.out=mix.out;
+        }
+        // On repeated shapes with different operand order require enough
+        // distinct work for a fresh trial to turn over the direction FIFO
+        // and the zero LRU, and two fresh trials to fill the positive LRU.
+        // Every internal child of a distinct F needs its own direction.
+        if(span) {
+            if(internal_edges<RootCacheLimits{}.entries ||
+               shapes.size()<InsideCacheLimits{}.entries || keyed<n) return false;
+            const auto pending=subtrees[tree.root].pending;
+            const bool local=between.entries+pending.entries+delay.entries<=2*n &&
+                             between.bytes+pending.bytes+delay.bytes<=limit;
+            if(!local && (rows.size()>2*n || charge>limit)) return false;
+            // The zero endpoint has a much smaller entry limit. Preserve
+            // scalar eviction order when the span may exhaust it.
+            if(span>InsideCacheLimits{}.entries || span>limit/(text[tree.root]+row_bytes+p.leaf_index.size()*sizeof(unsigned)))
+                scalar_zero=true;
+        }
+        for(const auto& [id,scale]:scales) rows[id].inside.log_scale=scale;
+        root=values[tree.root];
+        return true;
+    }
+
+    ReconciliationScore score(double eta) {
+        (void)view.tree(); // Reject reuse after any cursor edit.
+        // Brent asks for both endpoints again. The optimizer still
+        // polls, charges and applies its own prior on every trial.
+        const bool endpoint=eta==0. || eta==1.;
+        const unsigned index=eta==1.;
+        if(endpoint && endpoints[index]) {
+            TimingScope timing(TimingPhase::reconciliation_evaluate);
+            auto cached=*endpoints[index];
+            cached.bilinear_operations=0;
+            return cached;
+        }
+        if(eta==0. && scalar_zero) {
+            auto worker=model.with_parameters(p.parameters);
+            auto result=worker->evaluate(view,eta);
+            endpoints[index]=result;
+            return result;
+        }
+        TimingScope timing(TimingPhase::reconciliation_evaluate);
+        TimingScope recur(TimingPhase::dtl_inside_recur);
+        std::size_t next=0,operations=0;
+        for(const auto& mix:mixtures) {
+            while(next<mix.end) {
+                const auto& step=joins[next++];
+                auto& out=rows[step.out];
+                if((eta==0. && !step.direct) || (initialized && out.constant)) continue;
+                const auto& u=rows[step.left];
+                const auto& v=rows[step.right];
+                out.inside.log_scale=u.inside.log_scale+v.inside.log_scale+step.factor;
+                // Both operands have every ancestor of their LCA. Above
+                // that LCA they occupy the same child, so both split
+                // products are zero. Keep the original solve and residual.
+                p.solve_ancestors(out.inside,out.lca,[&](NodeId id) {
+                    const auto depth=p.context->depth[id];
+                    double source=2*p.pd[id]*u.inside.values[depth]*v.inside.values[depth];
+                    if(id==out.lca) {
+                        const auto lc=p.context->left_child[id],rc=p.context->right_child[id];
+                        if(lc!=p.n) {
+                            const Model::AncestorRow a{u.inside,u.lca},b{v.inside,v.lca};
+                            source+=p.ps[id]*(p.ancestor_value(a,lc)*p.ancestor_value(b,rc)+
+                                              p.ancestor_value(b,lc)*p.ancestor_value(a,rc));
+                        }
+                    }
+                    return source;
+                });
+                ++operations;
+            }
+            auto& out=rows[mix.out];
+            if(initialized && out.constant) continue;
+            const auto& base=rows[mix.base].inside;
+            if(eta==0.) {
+                out.inside.values=base.values;
+                out.inside.log_scale=base.log_scale;
+            } else {
+                std::array<std::pair<double,const Inside*>,5> terms;
+                terms[0]={mix.size?1-eta:1,&base};
+                for(unsigned j=0;j<mix.size;++j)
+                    terms[1+j]={eta/mix.denominators[j],&rows[mix.terms[j]].inside};
+                Model::mix_ancestors(out.inside,std::span(terms).first(mix.size+1));
+            }
+        }
+        if(eta>0.) initialized=true;
+        timing_count(TimingCounter::dtl_joins,operations);
+        p.cache_stats.joins+=operations;
+        const auto& f=rows[root];
+        const double value=p.ancestor_log_probability({f.inside,f.lca});
+        const double correction=p.ascertainment?-std::log(p.z):0.;
+        ReconciliationScore result{value,correction,value+correction,operations};
+        if(endpoint) endpoints[index]=result;
+        return result;
+    }
+};
+
+detail::RootEtaPlan::RootEtaPlan(const UndatedDtl& model,const RootCandidates& roots):
+    workspace_(std::make_unique<Workspace>(model,roots)) {}
+detail::RootEtaPlan::~RootEtaPlan()=default;
+
+std::unique_ptr<detail::RootEtaPlan> detail::RootEtaPlan::make(
+    const UndatedDtl& model,const RootCandidates& roots) {
+    const auto& p=*model.impl_;
+    const auto n=roots.tree().nodes.size();
+    const auto inside=InsideCacheBudget::current();
+    const auto cache=RootCacheBudget::current_for(&model);
+    if(!model.supports_zero_transfer_root_workers() || !(p.parameters.loss>0.) ||
+       !p.root_reuse || !p.active_root_eta_profile || n<16383 || n>32767 ||
+       inside.bytes!=InsideCacheLimits{}.bytes || inside.entries!=InsideCacheLimits{}.entries ||
+       cache.bytes!=RootCacheLimits{}.bytes || cache.entries!=RootCacheLimits{}.entries ||
+       detail::CpuBudget::cpu_limited() || std::fegetround()!=FE_TONEAREST) return {};
+    try {
+        TimingScope timing(TimingPhase::dtl_inside_prepare);
+        auto plan=std::unique_ptr<RootEtaPlan>(new RootEtaPlan(model,roots));
+        if(plan->workspace_->build()) return plan;
+    } catch(const Workspace::Full&) {
+        return {};
+    } catch(const std::bad_alloc&) {
+        // The original profile and its bounded caches are still available.
+    }
+    return {};
+}
+
+ReconciliationScore detail::RootEtaPlan::score(double eta) {
+    if(!(eta>=0. && eta<=1.)) invalid("X1 eta must be in [0,1]");
+    return workspace_->score(eta);
 }
 
 struct UndatedDtl::RootWindow {

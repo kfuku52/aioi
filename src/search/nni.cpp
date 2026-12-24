@@ -3,6 +3,7 @@
 #include "aioi/version.hpp"
 #include "aioi/detail/restart.hpp"
 #include "aioi/detail/root_eta_screen.hpp"
+#include "aioi/detail/root_eta_plan.hpp"
 #include "aioi/detail/free_rate_line.hpp"
 #include "aioi/detail/spr_dtl_neighborhood.hpp"
 #include "aioi/detail/cpu_budget.hpp"
@@ -264,7 +265,7 @@ RootEtaProfile profile_root_eta_impl(const Input& tree,const ReconciliationBacke
     double eta,double penalty,std::size_t& evaluations,std::size_t budget,
     double precision,double center,std::optional<double> hint,EtaSeedWorkers* workers=nullptr,
     const std::atomic_bool* cancelled=nullptr,const RootEtaSeeds* samples=nullptr,
-    std::size_t ordinal=0) {
+    std::size_t ordinal=0,detail::RootEtaPlan* plan=nullptr) {
     TimingScope timing(TimingPhase::root_eta_profile);
     struct Join {EtaSeedWorkers* workers; ~Join() {if(workers) workers->finish();}} join{workers};
     if(workers && evaluations<budget && !detail::CpuBudget::expired())
@@ -283,7 +284,7 @@ RootEtaProfile profile_root_eta_impl(const Input& tree,const ReconciliationBacke
             s.reconciliation=cached->second[ordinal];
         } else {
             const auto seed=workers?workers->take(value):std::nullopt;
-            const auto r=seed?*seed:dtl.evaluate(tree,value);
+            const auto r=seed?*seed:plan?plan->score(value):dtl.evaluate(tree,value);
             s.reconciliation=r.log_likelihood;s.ascertainment_correction=r.log_ascertainment_correction;
         }
         s.parameter_prior=eta_regularization(value,penalty,precision,center);s.update_objective();
@@ -642,9 +643,11 @@ private:
                     completed.profile.score.objective=-std::numeric_limits<double>::infinity();
                 } else {
                     std::size_t evaluations=0;
+                    auto plan=zero_transfer_ && !zero_trials_ ?
+                        detail::RootEtaPlan::make(*lane.backend,lane.cursor) : nullptr;
                     completed.profile=profile_root_eta_impl(lane.cursor.view(),*lane.backend,baseline,eta,
                         penalty,evaluations,max_trials,precision,center,hint,nullptr,&cancelled_,
-                        seeds_.empty()?nullptr:&seeds_,root);
+                        seeds_.empty()?nullptr:&seeds_,root,plan.get());
                     completed.profile.evaluations+=screen_charge();
                 }
                 if(profile_timing)

@@ -1,6 +1,8 @@
 #include "aioi/reconciliation.hpp"
 #include "aioi/detail/cpu_budget.hpp"
 #include "aioi/detail/root_eta_screen.hpp"
+#include "aioi/detail/root_eta_plan.hpp"
+#include "aioi/error.hpp"
 #include "aioi/memory.hpp"
 #include <atomic>
 #include <utility>
@@ -499,6 +501,102 @@ void check_small_profile_evictions() {
     }
 }
 
+void check_triangular_root_profile() {
+    using namespace aioi;
+    using Plan=detail::RootEtaPlan;
+    constexpr unsigned tips=8192;
+    const auto species=parse_newick(balanced(0,256)+";",true);
+    const auto gene=parse_newick(balanced(0,tips)+";",false);
+    std::map<std::string,std::string> mapping;
+    for(unsigned i=0;i<tips;++i)
+        mapping["g"+std::to_string(i)]="g"+std::to_string(i/32);
+    const UndatedDtl backend(species,quality(species,.89),mapping,{.17,-0.,.23});
+    const auto worker=backend.positive_nni_worker();
+    RootCandidates roots(gene);
+    expect(roots.next(),"Missing triangular profile root");
+    expect(!Plan::make(*worker,roots),"Plan escaped the active root scan");
+    RootInsideReuse reuse(worker.get(),gene,0.,RootInsideReuse::EtaProfile::active_incumbent);
+    RootInsideReuse reference(&backend,gene,0.,RootInsideReuse::EtaProfile::active_incumbent);
+    {
+        InsideCacheBudget limit({1024,2});
+        expect(!Plan::make(*worker,roots),"Plan ignored inside limits");
+    }
+    {
+        RootCacheBudget limit(worker.get(),{1024,2});
+        expect(!Plan::make(*worker,roots),"Plan ignored root limits");
+    }
+    {
+        detail::CpuBudget cpu(1000.);
+        expect(!Plan::make(*worker,roots),"Plan ignored CPU limit");
+    }
+    {
+        MemoryPlan plan;
+        plan.planned_peak=plan.limit=std::numeric_limits<std::size_t>::max();
+        MemoryBudget budget(plan);
+        expect(!Plan::make(*worker,roots),"Plan ignored memory controls");
+    }
+    for(auto rates:{DtlParameters{.1,0.,0.},DtlParameters{.1,1e-8,.2}}) {
+        auto other=backend.with_parameters(rates);
+        RootInsideReuse scan(other.get(),gene,0.,RootInsideReuse::EtaProfile::active_incumbent);
+        expect(!Plan::make(*other,roots),"Plan crossed a rate boundary");
+    }
+    for(unsigned i=0;i<3;++i) {
+        if(i) for(unsigned j=0;j<8;++j) expect(roots.next(),"Missing strided root");
+        auto plan=Plan::make(*worker,roots);
+        expect(bool(plan),"Eligible triangular root did not build a plan");
+        for(double eta:{i==0?0.:.35,.2,.5,1.,.3819660112501051,0.,1.,.71,.2}) {
+            const auto got=plan->score(eta);
+            const auto expected=backend.evaluate(roots.view(),eta);
+            expect(std::isfinite(got.log_likelihood) &&
+                   got.log_unconditional==expected.log_unconditional &&
+                   got.log_ascertainment_correction==expected.log_ascertainment_correction &&
+                   got.log_likelihood==expected.log_likelihood,"Triangular root trial changed");
+        }
+        expect(plan->score(1.).bilinear_operations==0 && plan->score(0.).bilinear_operations==0,
+               "Repeated endpoints recomputed raw joins");
+    }
+    auto stale=Plan::make(*worker,roots);
+    expect(stale && roots.next(),"Missing root for invalidation test");
+    bool expired=false;
+    try {(void)stale->score(.2);}
+    catch(const Error& error) {expired=error.code()==ExitCode::input;}
+    expect(expired,"Plan reused an expired root view");
+    // Distant reversed copies can outlive a bounded scalar cache. Use
+    // the original scorer if the turnover checks cannot certify reuse.
+    std::swap(mapping["g0"],mapping["g4096"]);
+    const UndatedDtl rare(species,quality(species,.9),mapping,{.1,0.,.2});
+    RootInsideReuse scan(&rare,gene,0.,RootInsideReuse::EtaProfile::active_incumbent);
+    expect(!Plan::make(rare,roots),"Folded an ambiguous repeated clade");
+
+    // This column exceeds the positive LRU. The reversed pair is
+    // separated by half a tree, inside the positive reuse interval
+    // but beyond the much smaller zero endpoint cache.
+    const auto mosaic=parse_newick(balanced(0,12288)+";",false);
+    for(unsigned i=0;i<4096;++i) {
+        const auto map=[&](unsigned j,unsigned s) {
+            mapping["g"+std::to_string(3*i+j)]="g"+std::to_string(s);
+        };
+        map(0,i%256);
+        map(1,i/128);
+        map(2,128+i%128);
+    }
+    mapping["g6504"]="g121";
+    mapping["g6505"]="g248";
+    mapping["g6506"]="g0";
+    const UndatedDtl mixed(species,quality(species,.96),mapping,{.1,0.,.2});
+    RootCandidates cursor(mosaic);
+    RootInsideReuse mixed_scan(&mixed,mosaic,0.,RootInsideReuse::EtaProfile::active_incumbent);
+    expect(cursor.next(),"Missing mosaic root");
+    auto plan=Plan::make(mixed,cursor);
+    expect(bool(plan),"Local repeated pair disabled the entire column");
+    for(double eta:{.35,0.,.5,1.,.45}) {
+        const auto got=plan->score(eta);
+        const auto expected=mixed.evaluate(cursor.view(),eta);
+        expect(std::isfinite(got.log_likelihood) && got.log_likelihood==expected.log_likelihood,
+               "Mosaic root changed after a repeated pair");
+    }
+}
+
 void check_zero_transfer_ancestor_join() {
     constexpr unsigned tips=4096,species_tips=256;
     const auto species=aioi::parse_newick(balanced(0,species_tips)+";",true);
@@ -575,6 +673,7 @@ int main() {try {
     check_parallel_root_profiles(24);
     check_parallel_root_profiles(24,258);
     check_small_profile_evictions();
+    check_triangular_root_profile();
     check_zero_transfer_ancestor_join();
     auto species=aioi::parse_newick("((A,B),(C,D));",true);
     const std::map<std::string,std::string> mapping{{"a","A"},{"b","B"},{"c","C"},{"d","D"},{"e","A"},{"f","B"},{"alias","A"}};
