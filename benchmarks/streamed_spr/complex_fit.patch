@@ -1,0 +1,108 @@
+--- a/src/sequence/likelihood.cpp
++++ b/src/sequence/likelihood.cpp
+@@ -3287 +3287,2 @@
+-                                bool tip, std::size_t category, const std::array<double, States * States>& matrix) {
++                                std::span<const std::uint64_t> masks, std::size_t category,
++                                const std::array<double, States * States>& matrix) {
+@@ -3290 +3291,8 @@
+-            const double* partial = input.partials.data() + States * (tip ? row : Categories * row + category);
++            if constexpr (States == 20 && Categories == 1) {
++                if (!masks.empty() && masks[row] < (1u << 20) && std::has_single_bit(masks[row])) {
++                    const auto state = static_cast<std::size_t>(std::countr_zero(masks[row]));
++                    std::copy_n(transposed.data() + States * state, States, output + States * row);
++                    continue;
++                }
++            }
++            const double* partial = input.partials.data() + States * (masks.empty() ? Categories * row + category : row);
+@@ -3300 +3308 @@
+-#if AIOI_ARM_NATIVE_BRANCH_SLICES
++#if AIOI_ARM_NATIVE_BRANCH_SLICES || AIOI_APPLE_ARM64_CLANG21_RELEASE
+@@ -3346,0 +3355,3 @@
++        // Apple rounds the first 16 products before addition. The ordered
++        // Linux Arm kernel fuses every term, as in the original projection.
++        constexpr unsigned rounded = ordered_arm_protein ? 16 : 0;
+@@ -3351 +3362 @@
+-                if (std::has_single_bit(mask)) {
++                if (mask < (1u << 20) && std::has_single_bit(mask)) {
+@@ -3354,0 +3366,11 @@
++#if AIOI_APPLE_ARM64_CLANG21_RELEASE
++                    {
++#pragma clang fp contract(off)
++                        for (unsigned j = 0; j < rounded; ++j)
++                            for (unsigned i = 0; i < 20; ++i)
++                                sum[i] += t[20 * j + i] * source[20 * row + j];
++                    }
++                    for (unsigned j = rounded; j < 20; ++j)
++                        for (unsigned i = 0; i < 20; ++i)
++                            sum[i] = std::fma(t[20 * j + i], source[20 * row + j], sum[i]);
++#else
+@@ -3357,0 +3380 @@
++#endif
+@@ -3367 +3390,12 @@
+-            for (unsigned j = 0; j < 20; ++j) {
++#if AIOI_APPLE_ARM64_CLANG21_RELEASE
++            for (unsigned j = 0; j < rounded; ++j) {
++#pragma clang fp contract(off)
++#pragma GCC unroll 10
++                for (unsigned i = 0; i < 10; ++i) {
++                    const auto col = vld1q_f64(t.data() + 20 * j + 2 * i);
++                    x[i] = vaddq_f64(x[i], vmulq_n_f64(col, a[j]));
++                    y[i] = vaddq_f64(y[i], vmulq_n_f64(col, b[j]));
++                }
++            }
++#endif
++            for (unsigned j = rounded; j < 20; ++j) {
+@@ -3499 +3533,4 @@
+-        constexpr bool share_projections = States == 4;
++        // Keep the serial traversal as a reference. Each parallel category
++        // owns both projection buffers until it has combined the parent rows.
++        const bool paired = Categories == 1 && tree.nodes.size() >= 8191 && ordered_scale_group_environment();
++        const bool share_projections = States == 4 || paired;
+@@ -3543,0 +3581,4 @@
++#elif AIOI_APPLE_ARM64_CLANG21_RELEASE
++                    const bool grouped = paired;
++#elif AIOI_X86_LG_BRANCH_PROFILE_AVX
++                    const bool grouped = States == 20 && Categories == 1 && tree.nodes.size() >= 8191;
+@@ -3549 +3590,4 @@
+-                        projected_classes.resize(States * child_rows);
++                        // Both projections overwrite every entry. Avoid clearing
++                        // scratch when a larger parent follows a smaller one.
++                        if (projected_classes.size() < States * child_rows)
++                            projected_classes.resize(States * child_rows);
+@@ -3552 +3596 @@
+-#if AIOI_ARM_NATIVE_BRANCH_SLICES
++#if AIOI_ARM_NATIVE_BRANCH_SLICES || AIOI_APPLE_ARM64_CLANG21_RELEASE
+@@ -3562,2 +3606,2 @@
+-                            project_classes<States, Categories>(left_projected, a, left_rows, left_tip, cat, left_matrix);
+-                            project_classes<States, Categories>(right_projected, b, right_rows, right_tip, cat, right_matrix);
++                            project_classes<States, Categories>(left_projected, a, left_rows, left_classes.masks, cat, left_matrix);
++                            project_classes<States, Categories>(right_projected, b, right_rows, right_classes.masks, cat, right_matrix);
+@@ -3752,0 +3797 @@
++    static constexpr std::size_t apple_lg_gradient_cells = 10'000 * 512;
+@@ -3754 +3799 @@
+-#if AIOI_NATIVE_AVX20_ENABLED || AIOI_ARM_NATIVE_BRANCH_SLICES
++#if AIOI_NATIVE_AVX20_ENABLED || AIOI_ARM_NATIVE_BRANCH_SLICES || AIOI_APPLE_ARM64_CLANG21_RELEASE
+@@ -3757,0 +3803,4 @@
++#elif AIOI_APPLE_ARM64_CLANG21_RELEASE
++        // Preserve the two-band layout used by independent gradient trials.
++        if (!ordered_scale_group_environment() ||
++            kernel.patterns.masks.size() <= apple_lg_gradient_cells / kernel.taxa.size()) return false;
+@@ -4576 +4625 @@
+-    const std::size_t maximum_cells=10'000*(dna?1536:512);
++    const std::size_t maximum_cells=dna ? 10'000*1536 : Workspace::apple_lg_gradient_cells;
+--- a/tests/unit/large_native_workspace_tests.cpp
++++ b/tests/unit/large_native_workspace_tests.cpp
+@@ -220 +220 @@
+-void parallel_fixed_r4_trials(unsigned tips,unsigned sites,bool adaptive_classes) {
++void parallel_fixed_r4_trials(unsigned tips,unsigned sites,bool adaptive_classes,bool varied=false) {
+@@ -221,0 +222,4 @@
++    if (varied) {
++        for (auto id : aioi::postorder(tree))
++            if (id != tree.root) tree.nodes[id].length = .001 + .0001 * (id % 3001);
++    }
+@@ -235,0 +240 @@
++                if (varied && (tip + site) % 11 == 0) mask = (std::uint64_t{1} << states) - 1;
+@@ -438,0 +444,3 @@
++    // Mix single-state and missing tips with unequal transition matrices.
++    // Odd class counts exercise the last row of a paired projection.
++    parallel_fixed_r4_trials(4096,71,true,true);
