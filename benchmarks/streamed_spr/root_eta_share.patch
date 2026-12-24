@@ -1,0 +1,197 @@
+--- a/include/aioi/detail/root_eta_screen.hpp
++++ b/include/aioi/detail/root_eta_screen.hpp
+@@ -220,20 +220,24 @@
+                 next.push_back({i,mid});
+                 next.push_back({mid,j});
+             }
+-            // Only a complete sparse refinement wave can borrow spare lanes.
+-            // Each column caller is its own first join worker. Rank by mask
+-            // size, breaking ties in submission order without moving columns.
++            // A masked pass still needs at least one direction per edge.
++            // Allow for the additional directions and X1 terms at selected
++            // edges. Split the heaviest remaining load, in column order on
++            // ties. Each caller counts as one of its (at most four) lanes.
+             const auto n=columns.size();
+-            if(large && lanes==8 && n>=2 && n<=4 && !deadline && !CpuBudget::cpu_limited()) {
++            if(large && lanes==8 && n && n<lanes && !CpuBudget::cpu_limited() &&
++               (!deadline || *deadline-monotonic_seconds()>=900.)) {
+                 result.shared_refinement=true;
+-                for(std::size_t i=0;i<n;++i) {
+-                    auto& column=table[columns[i]];
+-                    std::size_t rank=0;
+-                    for(std::size_t j=0;j<n;++j) {
+-                        const auto size=table[columns[j]].selected;
+-                        if(size>column.selected || (size==column.selected && j<i)) ++rank;
++                for(auto used=n;used<lanes;++used) {
++                    Column* best=nullptr;
++                    for(auto index:columns) {
++                        auto& column=table[index];
++                        if(column.workers==4) continue;
++                        if(!best || (count+5*column.selected)*best->workers >
++                                    (count+5*best->selected)*column.workers) best=&column;
+                     }
+-                    column.workers=static_cast<unsigned>(lanes/n+(rank<lanes%n));
++                    if(!best) break;
++                    ++best->workers;
+                 }
+             }
+             if(!gather<width>(table,columns,count,deadline,sample_column)) return std::nullopt;
+--- a/src/reconciliation/undated.cpp
++++ b/src/reconciliation/undated.cpp
+@@ -2714,15 +2714,43 @@
+         if(eta>0 || ancestors) pairs.push_back({a,b});
+         if(ancestors) supports.push_back(p.context->lca(messages[a].support,messages[b].support));
+     };
+-    const auto join_terms=[&](const auto& terms,std::size_t parallel_minimum) {
++    // A direction names one immutable F within a column. Adjacent
++    // roots and X1 rotations can reuse its transfer-recipient means.
++    // Charge one full row per slot against unused directional space.
++    using Inputs=std::array<std::size_t,2>;
++    const bool share=search && !window && eta>0 && edge_count>=8191 &&
++        supports_positive_nni_workers() && !detail::CpuBudget::cpu_limited() &&
++        slots-working_slots-messages.size()>=(lanes.size()+1)*Impl::mean_slots;
++    std::array<std::vector<Impl::MeanSlot>,4> projections;
++    if(share) for(std::size_t i=0;i<=lanes.size();++i) projections[i].resize(Impl::mean_slots);
++    const auto join_terms=[&](const auto& terms,std::size_t parallel_minimum,
++                              std::span<const Inputs> ids={},bool inner=false) {
+         if(!search) return join_batched(terms);
+         std::vector<Inside> out(terms.size());
+         const auto active=terms.size()<parallel_minimum ? 1u : static_cast<unsigned>(lanes.size()+1);
+         auto run=[&](unsigned lane) {
+             const auto& model=lane?*lanes[lane-1]:*this;
+             const auto counts=eta>0 && p.n<511 ? CopyCountStorage::compact : CopyCountStorage::dense;
+-            for(std::size_t i=lane;i<terms.size();i+=active)
+-                out[i]=model.join_impl(*terms[i].first,*terms[i].second,eta>0 && p.triangular,counts);
++            if(!share) {
++                for(std::size_t i=lane;i<terms.size();i+=active)
++                    out[i]=model.join_impl(*terms[i].first,*terms[i].second,eta>0 && p.triangular,counts);
++                return;
++            }
++            // Contiguous groups keep sibling projections on one lane.
++            // Outer joins have a transient raw left input. Only their
++            // right input names an immutable direction.
++            auto& cache=projections[lane];
++            for(auto i=terms.size()*lane/active;i<terms.size()*(lane+1)/active;++i) {
++                const auto [a,b]=ids[i];
++                auto& left=cache[a%cache.size()];
++                auto& right=cache[b%cache.size()];
++                RecipientProjection u{},v{&right.means,right.token==b+1};
++                // On a slot collision, compute the left projection in scratch.
++                if(inner && &left!=&right) u={&left.means,left.token==a+1};
++                out[i]=model.join_impl<true>(*terms[i].first,*terms[i].second,false,counts,0,0,u,v);
++                if(u.output) left.token=a+1;
++                right.token=b+1;
++            }
+         };
+         auto* session=TimingSession::current();
+         std::array<std::future<TimingSession::WorkerMetrics>,3> pending;
+@@ -2747,10 +2775,13 @@
+         work.reserve(pairs.size());
+         std::vector<std::pair<const Inside*,const Inside*>> first;
+         first.reserve(5*pairs.size());
++        std::vector<Inputs> keys;
++        if(share) keys.reserve(5*pairs.size());
+         for(const auto& children:pairs) {
+             const auto l=children[0],r=children[1];
+             Work current{first.size(),messages[l].terminal && messages[r].terminal ? 1. : 1.-eta,{},0};
+             first.emplace_back(messages[l].value,messages[r].value);
++            if(share) keys.push_back(children);
+             for(unsigned side=0;side<2;++side) {
+                 const auto& child=messages[children[side]];
+                 if(child.terminal) continue;
+@@ -2760,19 +2791,23 @@
+                     const double w=eta/(2*(1+static_cast<unsigned>(!messages[other].terminal)));
+                     current.reverse[current.count++]={first.size(),0,other,w};
+                     first.emplace_back(messages[child.inputs[k]].value,c);
++                    if(share) keys.push_back({child.inputs[k],children[1-side]});
+                 }
+             }
+             work.push_back(current);
+         }
+-        auto raw=join_terms(first,16);
++        auto raw=join_terms(first,16,keys,true);
++        std::vector<Inputs> outer_keys;
++        if(share) outer_keys.reserve(4*pairs.size());
+         std::vector<std::pair<const Inside*,const Inside*>> second;
+         second.reserve(4*pairs.size());
+         for(auto& current:work) for(unsigned k=0;k<current.count;++k) {
+             auto& reverse=current.reverse[k];
+             reverse.outer=second.size();
+             second.emplace_back(&raw[reverse.inner],messages[reverse.other].value);
+-        }
+-        const auto outer=join_terms(second,16);
++            if(share) outer_keys.push_back({0,reverse.other});
++        }
++        const auto outer=join_terms(second,16,outer_keys);
+         std::vector<Inside> values;
+         values.reserve(work.size());
+         for(const auto& current:work) {
+--- a/src/search/nni.cpp
++++ b/src/search/nni.cpp
+@@ -569,6 +569,9 @@
+             screened_=std::move(screen->omitted);
+             seeds_=std::move(screen->seeds);
+             caller_lane_=screen->shared_refinement;
++            // With fewer than two survivors per lane, start independent
++            // fits immediately. Keep paired cursor locality for long scans.
++            if(large_ && survivors_.size()<lanes_.size()*roots_per_group) group_=1;
+             timing_count(TimingCounter::root_eta_bound_pruned,pruned);
+         } catch(const std::bad_alloc&) {
+             screened_.clear();
+--- a/tests/unit/inside_reuse_tests.cpp
++++ b/tests/unit/inside_reuse_tests.cpp
+@@ -117,6 +117,12 @@
+     std::vector<unsigned char> mask(serial->size());
+     for(std::size_t i=0;i<mask.size();i+=7) mask[i]=1;
+     const auto full=backend.search_positive_root_likelihoods(roots,.35,1);
++    {
++        // A CPU ceiling retains the original uncached directional path.
++        aioi::detail::CpuBudget cpu(1000.);
++        const auto reference=backend.search_positive_root_likelihoods(roots,.35,1);
++        expect(full && full==reference,"Ordered direction reuse changed a score");
++    }
+     aioi::TimingSession timing(true);
+     const auto sparse=EtaScreen::sample(backend,roots,.35,mask,4);
+     expect(full && sparse && sparse->size()==mask.size() && full->size()==mask.size() &&
+@@ -158,7 +164,8 @@
+         };
+         auto screen=EtaScreen::compute(model,{},n+1,1,grid,lanes,sample);
+         expect(bool(screen)==(failures<2),"Published incomplete wave or lost serial retry");
+-        if(screen) expect(screen->shared_refinement==(widths.front()>1) &&
++        const bool shared=std::ranges::any_of(widths,[](auto width){return width>1;});
++        if(screen) expect(screen->shared_refinement==shared &&
+             screen->omitted==std::vector<unsigned char>(n+1,1),"Changed sparse decisions");
+         for(std::size_t i=0;i<n;++i) {
+             std::vector<unsigned> attempts{widths[i]};
+@@ -166,20 +173,26 @@
+             expect(calls[i]==attempts,"Changed worker allocation, tie order or retry count");
+         }
+     };
+-    run(8,{1});
++    run(8,{4});
+     run(8,{4,4});
+-    run(8,{3,2,3});
++    run(8,{2,2,4});
+     run(8,{2,2,2,2});
+-    run(8,{1,1,1,1,1});
++    run(8,{2,2,1,1,2});
++    run(8,{1,1,1,1,1,1,2});
+     run(7,{1,1,1});
+-    run(8,{3,2,3},1);
+-    run(8,{3,2,3},2);
++    run(8,{2,2,4},1);
++    run(8,{2,2,4},2);
+     {
+         aioi::detail::CpuBudget cpu(1000.);
+         run(8,{1,1,1});
+     }
+     {
+         aioi::detail::CpuBudget wall({},aioi::detail::process_cpu_seconds,1000.);
++        run(8,{2,2,4});
++        run(8,{4,4},1);
++    }
++    {
++        aioi::detail::CpuBudget wall({},aioi::detail::process_cpu_seconds,899.);
+         run(8,{1,1,1});
+     }
+ }
