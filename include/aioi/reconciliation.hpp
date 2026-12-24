@@ -120,6 +120,9 @@ public:
     // ordered-clade cache is discarded when eta changes or the worker dies.
     std::optional<std::vector<double>> candidate_root_likelihoods(
         const RootCandidates&,double eta,unsigned workers,unsigned* workers_used=nullptr);
+    // Complete eta-zero tables on a private, fixed-rate shortlist worker.
+    std::optional<std::vector<double>> refinement_root_likelihoods(
+        const RootCandidates&,unsigned workers,unsigned* workers_used=nullptr);
     std::optional<std::vector<double>> root_eta_bound_samples(
         const RootCandidates&,double eta) const;
     bool supports_positive_nni_workers() const;

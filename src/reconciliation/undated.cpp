@@ -2662,6 +2662,8 @@ struct UndatedDtl::RootWindow {
     double eta=0.;
     std::size_t begin=0,end=0;
     std::vector<Inside> observations;
+    // Species and interned rows use the same one-based tokens as the joins.
+    std::vector<std::vector<double>> means;
     std::vector<std::unique_ptr<UndatedDtl>> lanes;
 };
 std::size_t UndatedDtl::working_memory_bytes() const {
@@ -2674,6 +2676,8 @@ std::size_t UndatedDtl::working_memory_bytes() const {
             return row.values.capacity()*sizeof(double)+row.counts.capacity()*sizeof(unsigned);
         };
         for(const auto& row:window.observations) bytes+=storage(row);
+        bytes+=window.means.capacity()*sizeof(std::vector<double>);
+        for(const auto& row:window.means) bytes+=row.capacity()*sizeof(double);
         for(const auto& entry:window.rows) bytes+=sizeof(entry)+32+storage(entry.second.value);
         for(const auto& lane:window.lanes) bytes+=lane->working_memory_bytes();
     }
@@ -2948,6 +2952,30 @@ std::optional<std::vector<double>> UndatedDtl::candidate_root_likelihoods(
     window.reset();
     return std::nullopt;
 }
+std::optional<std::vector<double>> UndatedDtl::refinement_root_likelihoods(
+        const RootCandidates& roots,unsigned workers,unsigned* workers_used) {
+    if(workers!=8 || !supports_positive_nni_workers() || detail::CpuBudget::cpu_limited() ||
+       detail::CpuBudget::expired() || std::fegetround()!=FE_TONEAREST ||
+       roots.size().value_or(0)<8191) return std::nullopt;
+    auto& window=impl_->proposal_window;
+    try {
+        if(!window || window->eta!=0.) {
+            auto fresh=std::make_unique<RootWindow>();
+            fresh->observations.resize(impl_->leaf_index.size());
+            fresh->means.resize(impl_->leaf_index.size());
+            window=std::move(fresh);
+        }
+        auto scores=directional_root_likelihoods(
+            roots,1024ULL*1024*1024,true,workers,0.,{},window.get(),workers_used);
+        if(scores) return scores;
+    } catch(const std::bad_alloc&) {
+    } catch(const std::system_error&) {
+    } catch(const Error& error) {
+        if(error.code()!=ExitCode::numerical && error.code()!=ExitCode::resource) throw;
+    }
+    window.reset();
+    return std::nullopt;
+}
 std::optional<std::vector<double>> UndatedDtl::search_root_likelihoods_windowed(
         const RootCandidates& roots,unsigned workers) const {
     constexpr std::size_t windows=12;
@@ -2988,9 +3016,10 @@ std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
     if(!selected.empty() && (!search || window || prefix || !(eta>0.) || selected.size()!=*count ||
        std::ranges::any_of(selected,[](auto bit){return bit>1;}))) return std::nullopt;
     if(prefix && *prefix==0) return std::vector<double>{};
-    // At eta zero the window restricts output edges. A positive-eta
-    // window instead spans all edges of successive candidate topologies.
-    const bool memo=window && eta>0.;
+    // A refinement window spans successive complete candidate topologies.
+    // The incumbent's eta-zero windows still restrict the output edges.
+    const bool projected=window && !window->means.empty();
+    const bool memo=window && (eta>0. || projected);
     const auto output_begin=window && !memo?window->begin:0;
     const auto output_end=window && !memo?window->end:prefix.value_or(*count);
     const auto expected=selected.empty()?output_end-output_begin:
@@ -3020,21 +3049,32 @@ std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
     // plan and retain its safety reserve above the observed working set.
     const auto* budget = MemoryBudget::current();
     if (budget) max_workspace_bytes = budget->optional_workspace_bytes(max_workspace_bytes);
-    constexpr std::size_t block=4*detail::DenseLu::tile_width;
+    const std::size_t block=projected ? 256 : 4*detail::DenseLu::tile_width;
     constexpr std::size_t metadata=sizeof(Direction)+12*sizeof(std::size_t)+64;
     if(p.n>max_workspace_bytes/(sizeof(double)+sizeof(unsigned))) return std::nullopt;
     const auto state_bytes=p.n*sizeof(double)+p.leaf_index.size()*sizeof(unsigned);
     if(state_bytes>max_workspace_bytes || metadata>max_workspace_bytes-state_bytes) return std::nullopt;
     const auto slots=max_workspace_bytes/(state_bytes+metadata);
-    const auto row_limit=memo ? (384ULL*1024*1024)/(state_bytes+sizeof(Inside)+128) : 0;
+    const auto row_bytes=state_bytes+sizeof(Inside)+128+(projected ? p.n*sizeof(double)+64 : 0);
+    const auto row_limit=memo ? (384ULL*1024*1024)/row_bytes : 0;
     const auto working_slots=(eta>0 ? 40 : 8)*block;
     if(slots<=working_slots || *count>(slots-working_slots)/2) return std::nullopt;
 
+    // Charge cached rows, live transient rows and their projections together.
+    // Reserve the full schedule, one join batch and scratch for all lanes.
+    const auto reserved=2*(*count)*(metadata+sizeof(std::vector<double>))+32ULL*1024*1024;
+    if(projected && reserved>=max_workspace_bytes) return std::nullopt;
+    const auto live_limit=projected ? (max_workspace_bytes-reserved)/row_bytes : 0;
+    std::size_t live=projected ? window->means.size() : 0;
     std::vector<Direction> messages(2*(*count));
     // Species tokens are 1..S. Intern an ordered pair of tokens for
     // every saved join. Token zero prevents reuse above an uncached
     // child. Neither mutable node IDs nor branch lengths identify a row.
     std::vector<std::size_t> tokens(memo?messages.size():0);
+    std::vector<std::vector<double>> transient(projected?messages.size():0);
+    auto means=[&](std::size_t id) -> std::vector<double>& {
+        return tokens[id] ? window->means[tokens[id]-1] : transient[id];
+    };
     std::vector<std::array<std::size_t,3>> outward(adjacent.size());
     std::size_t edge_count=0;
     for(NodeId a=0;a<adjacent.size();++a) {
@@ -3069,7 +3109,10 @@ std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
                 if(window) {
                     if(memo) tokens[output]=species+1;
                     auto& saved=window->observations[species];
-                    if(saved.values.empty()) saved=leaf(label);
+                    if(saved.values.empty()) {
+                        saved=leaf(label);
+                        if(projected) p.recipient_means(saved.values,window->means[species]);
+                    }
                     target.value=&saved;
                 } else {
                     auto& saved=observations[species];
@@ -3139,7 +3182,7 @@ std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
         likelihoods.resize(output_end-output_begin,std::numeric_limits<double>::quiet_NaN());
         if(!restricted) for(std::size_t id=0;id<messages.size();++id) count_uses(id);
         if(!ancestors && edge_count>=8191 && lanes.empty()) {
-            for(unsigned lane=1;lane<std::min(workers,4u);++lane) {
+            for(unsigned lane=1;lane<std::min(workers,projected?8u:4u);++lane) {
                 if(detail::CpuBudget::expired()) return std::nullopt;
                 lanes.push_back(with_parameters(p.parameters));
             }
@@ -3148,6 +3191,10 @@ std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
     auto release=[&](std::size_t id) {
         auto& input=messages[id];
         if(--input.remaining || input.terminal) return;
+        if(projected && !tokens[id]) {
+            std::vector<double>().swap(transient[id]);
+            --live;
+        }
         input.owned={};
         input.value=nullptr;
     };
@@ -3173,12 +3220,12 @@ std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
     std::vector<std::pair<const Inside*,const Inside*>> operands;
     operands.reserve(block);
     std::vector<std::array<std::size_t,2>> pairs;
-    if(eta>0 || ancestors) pairs.reserve(block);
+    if(eta>0 || ancestors || projected) pairs.reserve(block);
     std::vector<NodeId> supports;
     if(ancestors) supports.reserve(block);
     auto append_operands=[&](std::size_t a,std::size_t b) {
         operands.emplace_back(messages[a].value,messages[b].value);
-        if(eta>0 || ancestors) pairs.push_back({a,b});
+        if(eta>0 || ancestors || projected) pairs.push_back({a,b});
         if(ancestors) supports.push_back(p.context->lca(messages[a].support,messages[b].support));
     };
     // A direction names one immutable F within a column. Adjacent
@@ -3190,6 +3237,9 @@ std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
         slots-working_slots-messages.size()>=(lanes.size()+1)*Impl::mean_slots;
     std::array<std::vector<Impl::MeanSlot>,4> projections;
     if(share) for(std::size_t i=0;i<=lanes.size();++i) projections[i].resize(Impl::mean_slots);
+    // Each direction feeds two other joins and one root. Publish its
+    // projection with the normalized row. No worker modifies an operand.
+    std::vector<std::size_t> outputs;
     const auto join_terms=[&](const auto& terms,std::size_t parallel_minimum,
                               std::span<const Inputs> ids={},bool inner=false) {
         if(!search) return join_batched(terms);
@@ -3198,6 +3248,19 @@ std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
         auto run=[&](unsigned lane) {
             const auto& model=lane?*lanes[lane-1]:*this;
             const auto counts=eta>0 && p.n<511 ? CopyCountStorage::compact : CopyCountStorage::dense;
+            if(projected) {
+                const auto roots_in_batch=terms.size()-outputs.size();
+                for(std::size_t i=lane;i<terms.size();i+=active) {
+                    const auto [a,b]=pairs[i];
+                    out[i]=model.join_impl<true>(*terms[i].first,*terms[i].second,false,counts,0,0,
+                                                {&means(a),true},{&means(b),true});
+                    if(i<roots_in_batch) continue;
+                    if(out[i].log_scale==negative_infinity)
+                        std::fill(out[i].values.begin(),out[i].values.end(),0.);
+                    model.impl_->recipient_means(out[i].values,transient[outputs[i-roots_in_batch]]);
+                }
+                return;
+            }
             if(!share) {
                 for(std::size_t i=lane;i<terms.size();i+=active)
                     out[i]=model.join_impl(*terms[i].first,*terms[i].second,eta>0 && p.triangular,counts);
@@ -3220,7 +3283,7 @@ std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
             }
         };
         auto* session=TimingSession::current();
-        std::array<std::future<TimingSession::WorkerMetrics>,3> pending;
+        std::array<std::future<TimingSession::WorkerMetrics>,7> pending;
         for(unsigned lane=1;lane<active;++lane)
             pending[lane-1]=std::async(std::launch::async,[&,lane] {
                 TimingSession local(session!=nullptr);
@@ -3311,6 +3374,7 @@ std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
     std::size_t scored_roots=0;
     for(std::size_t first=leaves;first<ready.size() || !ready_roots.empty();) {
         if(search && detail::CpuBudget::expired()) return std::nullopt;
+        outputs.clear();
         const auto root_count=std::min(block,ready_roots.size());
         const auto end=std::min(first+block-root_count,ready.size());
         operands.clear();
@@ -3336,6 +3400,11 @@ std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
                 }
             }
             append_operands(inputs[0],inputs[1]);
+            if(projected) outputs.push_back(ready[i]);
+        }
+        if(projected) {
+            if(live+operands.size()>live_limit) return std::nullopt;
+            live+=outputs.size();
         }
         auto joined=join_operands();
         scored_roots+=root_count;
@@ -3368,7 +3437,16 @@ std::optional<std::vector<double>> UndatedDtl::directional_root_likelihoods(
                 const Impl::Pair key{tokens[message.inputs[0]],tokens[message.inputs[1]]};
                 if(key.first && key.second) {
                     const auto token=p.leaf_index.size()+window->rows.size()+1;
-                    const auto entry=window->rows.try_emplace(key,token,std::move(message.owned)).first;
+                    const auto [entry,added]=window->rows.try_emplace(key,token,std::move(message.owned));
+                    if(projected) {
+                        if(added) window->means.push_back(std::move(transient[id]));
+                        else {
+                            // An equal pair was published earlier in this batch.
+                            message.owned={};
+                            std::vector<double>().swap(transient[id]);
+                            --live;
+                        }
+                    }
                     tokens[id]=entry->second.id;
                     message.value=&entry->second.value;
                 }

@@ -1124,7 +1124,8 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         seq.current_substitution().states==20 && seq.current_substitution().rates.size()==4 &&
         std::ranges::equal(seq.current_substitution().empirical_exchangeabilities,detail::lg_exchangeabilities);
     auto root_table=[&](const RootCandidates& roots,bool capped_refinement=false,
-                       bool inactive_eta_profile=false) -> std::optional<std::vector<double>> {
+                       bool inactive_eta_profile=false,
+                       std::unique_ptr<UndatedDtl>* proposals=nullptr) -> std::optional<std::vector<double>> {
         if(!model.reconciliation || model.eta!=0 || (model.profile_root_eta&&!inactive_eta_profile) || options.mad_rooting ||
            !fit_free_rate || (seq.current_substitution().states!=4 && !batch_lg_roots) ||
            seq.compressed_patterns().taxa.size()<4096 ||
@@ -1147,6 +1148,21 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         if(prefix) return dtl->search_root_likelihoods(roots,options.spr_scoring_workers,prefix,batch_lg_roots);
         if(model.profile_root_eta&&inactive_eta_profile)
             return dtl->search_root_likelihoods_windowed(roots,options.spr_scoring_workers);
+        // Reuse only within this shortlist, after the ordinary full-table
+        // gates. Partial scans and close decisions keep their usual paths.
+        if(proposals && options.parallel_root_profiles && options.spr_scoring_workers==8 &&
+           *count>=8191 && !detail::CpuBudget::cpu_limited() && dtl->supports_positive_nni_workers()) {
+            if(!*proposals) {
+                try {*proposals=dtl->positive_nni_worker();}
+                catch(const std::bad_alloc&) {}
+                catch(const Error& error) {if(error.code()!=ExitCode::resource) throw;}
+            }
+            if(*proposals) {
+                auto scores=(*proposals)->refinement_root_likelihoods(
+                    roots,options.spr_scoring_workers,&result.root_eta_workers_used);
+                if(scores || detail::CpuBudget::expired()) return scores;
+            }
+        }
         return dtl->search_root_likelihoods(roots,options.spr_scoring_workers,std::nullopt,batch_lg_roots);
     };
     auto table_root_score=[&](const std::optional<std::vector<double>>& table,std::size_t& index,
@@ -2700,7 +2716,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                     RootInsideReuse reuse(model.reconciliation,refined_tree,candidate.eta);
                     const auto weights=root_weights(refined_tree);
                     RootCandidates roots(refined_tree);
-                    auto table=root_table(roots,true);
+                    auto table=root_table(roots,true,false,candidate.eta==0. ? &proposal_roots : nullptr);
                     if(!table && candidate.eta>0. && !weights && options.parallel_root_profiles &&
                        options.spr_scoring_workers==8 && taxa>=8192 && taxa<=16384 &&
                        !detail::CpuBudget::cpu_limited() && detail::CpuBudget::wall_remaining().value_or(300.)>120.) {

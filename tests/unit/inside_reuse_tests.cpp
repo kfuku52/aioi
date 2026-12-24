@@ -115,6 +115,41 @@ void check_batched_search_root_table() {
     const auto parallel=backend.search_root_likelihoods(roots,4);
     expect(parallel==serial,"Batched search root table changed scores or their order");
 
+    // Share only exact ordered clades across a fixed-rate shortlist.
+    auto worker=backend.positive_nni_worker();
+    unsigned width=1;
+    expect(!worker->refinement_root_likelihoods(roots,4),"Small team entered refinement batching");
+    auto zero=backend.with_parameters({.4,0.,.2});
+    expect(!zero->refinement_root_likelihoods(roots,8),"Zero transfer entered projection reuse");
+    {
+        aioi::detail::CpuBudget cpu(100.);
+        expect(!worker->refinement_root_likelihoods(roots,8),"CPU limit admitted refinement helpers");
+    }
+    const auto empty=worker->working_memory_bytes();
+    expect(worker->refinement_root_likelihoods(roots,8,&width)==serial && width==8,
+           "Projected refinement changed the ordered table or missed eight lanes");
+    expect(worker->working_memory_bytes()>empty+256*511*2*sizeof(double),
+           "Missing projection and observation storage");
+    aioi::NniCandidates changes(gene);
+    expect(changes.next(),"Missing changed refinement tree");
+    const aioi::RootCandidates changed(changes.tree());
+    const auto fresh=backend.search_root_likelihoods(changed,1);
+    const auto hits=worker->cache_statistics().subtree_hits;
+    {
+        aioi::TimingSession profile(true);
+        expect(fresh && worker->refinement_root_likelihoods(changed,8)==fresh,
+               "Changed candidate reused an incompatible projection");
+        const auto calls=profile.counters()[static_cast<std::size_t>(aioi::TimingCounter::dtl_recipient_calls)];
+        expect(worker->cache_statistics().subtree_hits>hits && calls<3*(tips-2),
+               "Refinement failed to reuse directional projections");
+    }
+    {
+        aioi::detail::CpuBudget deadline({},advance_clock,2.5,advance_clock);
+        expect(!worker->refinement_root_likelihoods(roots,8),"Interrupted refinement returned a partial table");
+    }
+    expect(worker->refinement_root_likelihoods(roots,8)==serial,
+           "Interrupted refinement contaminated the next table");
+
     // At the real directional size floor, require actual join helpers.
     std::vector<unsigned char> mask(serial->size());
     for(std::size_t i=0;i<mask.size();i+=7) mask[i]=1;
@@ -135,6 +170,7 @@ void check_batched_search_root_table() {
     plan.planned_peak=plan.limit=std::numeric_limits<std::size_t>::max();
     aioi::MemoryBudget budget(plan);
     expect(!EtaScreen::sample(backend,roots,.35,mask,4),"Active memory plan admitted helpers");
+    expect(!worker->refinement_root_likelihoods(roots,8),"Active memory plan admitted refinement helpers");
 }
 
 void check_eta_waves(const aioi::SearchModel& model) {
