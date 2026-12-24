@@ -1,0 +1,268 @@
+--- a/src/sequence/spr_likelihood.cpp
++++ b/src/sequence/spr_likelihood.cpp
+@@ -1,4 +1,5 @@
+ #include "aioi/detail/spr_likelihood.hpp"
++#include "saturated_projection.hpp"
+ #include "aioi/detail/zero_length_spr.hpp"
+ #include "aioi/detail/cpu_budget.hpp"
+ #include "aioi/detail/empirical_aa.hpp"
+@@ -6,6 +7,8 @@
+ #include "aioi/memory.hpp"
+ #include "aioi/search.hpp"
+ #include <bit>
++#include <type_traits>
++#include <new>
+ #include <cfenv>
+ #include "aioi/timing.hpp"
+ #include <algorithm>
+@@ -24,9 +27,7 @@
+ #if defined(__linux__)
+ #include <cerrno>
+ #include <limits>
+-#include <new>
+ #include <sys/mman.h>
+-#include <type_traits>
+ #endif
+ #if AIOI_NATIVE_AVX20_ENABLED
+ #include <immintrin.h>
+@@ -243,12 +244,16 @@
+     return available;
+ }
+
+-template<unsigned States>
++// With a fourth row supplied, keep the same dot products for classes
++// 0..2 and copy the certified values for class 3. Scaling is per site.
++template<unsigned States,class Fourth=std::nullptr_t>
+ __attribute__((target("avx")))
+-Site<States> project_avx(const Matrix<States>& matrix,const Site<States>& inside) {
++Site<States> project_avx(const Matrix<States>& matrix,const Site<States>& inside,
++                         Fourth fourth=nullptr) {
++    constexpr bool reuse=!std::is_same_v<Fourth,std::nullptr_t>;
+     Site<States> out;
+     out.exponent=inside.exponent;
+-    for(unsigned k=0;k<4;++k) {
++    for(unsigned k=0;k<(reuse?3:4);++k) {
+         __m256d sums[States/4];
+         const auto first=_mm256_set1_pd(inside.values[k][0]);
+         for(unsigned lane=0;lane<States/4;++lane)
+@@ -262,6 +267,7 @@
+         }
+         for(unsigned lane=0;lane<States/4;++lane) _mm256_storeu_pd(out.values[k]+4*lane,sums[lane]);
+     }
++    if constexpr(reuse) std::copy_n(fourth,States,out.values[3]);
+     return out;
+ }
+
+@@ -307,18 +313,21 @@
+     return out;
+ }
+
+-template<unsigned States>
+-Site<States> project(const Matrix<States>& matrix,const Site<States>& inside) {
++template<unsigned States,class Fourth=std::nullptr_t>
++Site<States> project(const Matrix<States>& matrix,const Site<States>& inside,
++                     Fourth fourth=nullptr) {
++    constexpr bool reuse=!std::is_same_v<Fourth,std::nullptr_t>;
+ #if AIOI_NATIVE_AVX20_ENABLED
+-    if(avx_grafts_available()) return project_avx(matrix,inside);
++    if(avx_grafts_available()) return project_avx(matrix,inside,fourth);
+ #endif
+     Site<States> out;
+     out.exponent=inside.exponent;
+-    for(unsigned k=0;k<4;++k) {
++    for(unsigned k=0;k<(reuse?3:4);++k) {
+         for(unsigned i=0;i<States;++i) out.values[k][i]=matrix[k][i]*inside.values[k][0];
+         for(unsigned j=1;j<States;++j) for(unsigned i=0;i<States;++i)
+             out.values[k][i]+=matrix[k][j*States+i]*inside.values[k][j];
+     }
++    if constexpr(reuse) std::copy_n(fourth,States,out.values[3]);
+     return out;
+ }
+
+@@ -436,7 +445,7 @@
+ // Keep the adjacent partial in the AVX kernel across both edge projections.
+ // The four state products are independent; reduce them in the scalar order.
+ __attribute__((target("avx")))
+-double dna_edge_sites(const Substitution& model,const EdgeMatrices<4>& edge,const Site<4>* above,
++double dna_edge_sites(const Substitution& model,const EdgeMatrices<4>& edge,bool shared,const Site<4>* above,
+                       const Site<4>* sister,const Site<4>* midpoint,const Site<4>* cut,
+                       Site<4>* below,const double* weights,std::size_t width) {
+     const auto frequencies=_mm256_loadu_pd(model.frequencies.data());
+@@ -446,8 +455,14 @@
+         adjacent.exponent=above[site].exponent+sister[site].exponent;
+         const double maximum=product_avx(above[site],sister[site],adjacent);
+         rescale_product(adjacent,maximum);
+-        if(below) below[site]=project_avx(edge.full,adjacent);
+-        const auto opposite=project_avx(edge.half,adjacent);
++        Site<4> opposite;
++        if(shared && positive_zero_row(adjacent.values[3])) {
++            if(below) below[site]=project_avx(edge.full,adjacent,adjacent.values[3]);
++            opposite=project_avx(edge.half,adjacent,adjacent.values[3]);
++        } else {
++            if(below) below[site]=project_avx(edge.full,adjacent);
++            opposite=project_avx(edge.half,adjacent);
++        }
+         double probability=0.;
+         for(unsigned k=0;k<4;++k) {
+             auto terms=_mm256_mul_pd(frequencies,_mm256_loadu_pd(midpoint[site].values[k]));
+@@ -714,6 +729,7 @@
+     std::vector<std::size_t> outside_offset;
+     std::size_t internal_nodes=0;
+     std::vector<EdgeMatrices<States>> edge;
++    std::vector<unsigned char> shared_fourth;
+     std::vector<Matrix<States>> original_full;
+     static constexpr std::size_t half_chunk_size=128;
+     std::vector<std::unique_ptr<Matrix<States>[]>> half_chunks;
+@@ -797,6 +813,14 @@
+             if(pooled_half) original_full[id]=transition_matrix<States>(s,length);
+             else edge[id]=edge_matrices<States>(s,length);
+         }
++        // The rate selects work worth checking. Only actual matrix bits
++        // authorize reuse. A suppressed sister has a different edge.
++        if constexpr(States==4) if(parallel_broad && s.free_rate && s.rates[3]>100.) {
++            try {shared_fourth.resize(edge.size());}
++            catch(const std::bad_alloc&) {}
++            if(!shared_fourth.empty()) for(auto id:order) if(id!=t.root)
++                shared_fourth[id]=shared_dna_projection(edge[id].full[3],edge[id].half[3]);
++        }
+         if(parallel_broad) {
+ #if defined(AIOI_ARM_ORDERED_RELEASE) || defined(AIOI_ORDERED_APPLE_TRANSITION)
+             if constexpr(States==4)
+@@ -813,6 +837,11 @@
+         }
+         workers.reserve(requested_workers);
+         if(radius) source_outside.allocate(internal_nodes*block,lazy_site_storage);
++    }
++
++    bool shared_projection(NodeId id) const noexcept {
++        if constexpr(States==4) return !shared_fourth.empty() && shared_fourth[id];
++        return false;
+     }
+
+     const Matrix<States>& full_matrix(NodeId id) const {
+@@ -927,6 +956,18 @@
+                 }
+             }
+ #endif
++            if(shared_projection(id)) {
++                // Keep only the projected rows. A cut can reconstruct its
++                // single surviving sister input from the same children.
++                for(std::size_t i=first;i<last;++i) {
++                    const auto row=source_inside(id,begin,i);
++                    const auto slot=id*block+i;
++                    active_full[slot]=project(edge[id].full,row);
++                    if(!full_only)
++                        active_half[slot]=project(edge[id].half,row,active_full[slot].values[3]);
++                }
++                continue;
++            }
+             for(std::size_t i=first;i<last;++i) {
+                 const auto row=source_inside(id,begin,i);
+                 if(!large_local && !large_broad_protein && !cached_sites) inside[id*block+i]=row;
+@@ -1374,7 +1415,8 @@
+         // path from its new parent to the root have different inside messages.
+         changed_slot[sibling]=0;
+         for(std::size_t i=0;i<width;++i) {
+-            const auto row=large_local || large_broad_protein || cached_sites ? source_inside(sibling,begin,i) : inside[sibling*block+i];
++            const auto row=large_local || large_broad_protein || cached_sites || shared_projection(sibling)
++                ? source_inside(sibling,begin,i) : inside[sibling*block+i];
+             changed_full[i]=graft_project(cut.sibling_edge.full,row,cut.sibling_identity);
+             if(!cut.measuring) changed_half[i]=graft_project(cut.sibling_edge.half,row,cut.sibling_identity);
+         }
+@@ -1489,11 +1531,12 @@
+                 midpoint_rows=projected;
+             }
+             const auto* cut_rows=active_full+u*block;
++            const bool shared=w!=sibling && shared_projection(w);
+ #if AIOI_NATIVE_AVX20_ENABLED
+             if constexpr(States==4) {
+                 if(avx_grafts_available()) {
+                     const auto& matrix=w==sibling?cut.sibling_edge:edge[w];
+-                    score+=dna_edge_sites(model,matrix,outside.data()+parent_row,sister_rows,
++                    score+=dna_edge_sites(model,matrix,shared,outside.data()+parent_row,sister_rows,
+                         midpoint_rows,cut_rows,internal?outside.data()+node_row:nullptr,
+                         patterns.weights.data()+begin,width);
+                     return;
+@@ -1556,7 +1599,10 @@
+                     }
+                 } else
+ #endif
+-                {
++                if(shared && positive_zero_row(adjacent.values[3])) {
++                    if(internal) outside[node_row+i]=project(full_edge,adjacent,adjacent.values[3]);
++                    opposite=project(half_edge,adjacent,adjacent.values[3]);
++                } else {
+                     if(internal) outside[node_row+i]=graft_project(full_edge,adjacent,identity);
+                     opposite=graft_project(half_edge,adjacent,identity);
+                 }
+--- a/tests/unit/spr_boundary_tests.cpp
++++ b/tests/unit/spr_boundary_tests.cpp
+@@ -1,4 +1,5 @@
+ #include "spr_boundary.hpp"
++#include "../../src/sequence/saturated_projection.hpp"
+ #include "spr_clade.hpp"
+ #include "clade_hierarchy.hpp"
+ #include "aioi/detail/candidate_selection.hpp"
+@@ -540,6 +541,54 @@
+     clade_replay(x);
+ }
+
++void saturated_projections() {
++    std::array<double,16> full{},half{};
++    full.fill(.25);
++    require(shared_dna_projection(full,full),"Equal positive matrices rejected");
++    for(unsigned i=0;i<16;++i) {
++        half=full;
++        half[i]=std::nextafter(full[i],1.);
++        require(!shared_dna_projection(full,half),"One-ulp half edge difference lost");
++    }
++    for(double p:{0.,-0.,-1.,std::numeric_limits<double>::denorm_min(),double(INFINITY),double(NAN)}) {
++        half[15]=p;
++        require(!shared_dna_projection(half,half),"Unsafe coefficient shared");
++    }
++    double row[4]{};
++    require(positive_zero_row(row),"Exact zero row rejected");
++    for(double p:{-0.,std::numeric_limits<double>::denorm_min(),1.e-65,1.,double(INFINITY),double(NAN)}) {
++        row[2]=p;
++        require(!positive_zero_row(row),"Nonzero or signed row elided");
++    }
++
++    Fixture x;
++    x.model.rates={.17535019460165005,.52012876818878528,1.0899824096047761,5197.9006925189688};
++    x.model.weights={.39768942555517184,.32421258051475921,.27800976464950627,8.8229280562661304e-05};
++    const auto order=postorder(x.tree);
++    // Mix saturated and distinct full/half edges, tiny lengths and
++    // ambiguous observations across a partial final site block.
++    for(std::size_t i=0;i+1<order.size();i+=9)
++        x.tree.nodes[order[i]].length=i%2?.001:1.e-90;
++    auto patterns=compress_patterns(x.data);
++    patterns.masks.pop_back();
++    patterns.weights.pop_back();
++    for(auto& masks:patterns.masks) {
++        masks[1]=15;
++        masks[3]=5;
++    }
++    SprCandidates stream(x.tree);
++    std::vector<SprMove> moves;
++    require(SprClade::append(stream,moves,9000),"Short projection panel");
++    SprSequenceLikelihood dense(x.tree,patterns,x.model,0,1),trial(x.tree,patterns,x.model,0,8);
++    const auto expected=dense.score_selected(moves).value();
++    const auto actual=trial.score_selected(moves).value();
++    std::vector<double> open(moves.size(),-INFINITY);
++    const auto filtered=trial.filter(moves,open).value();
++    for(std::size_t i=0;i<moves.size();++i)
++        require(std::isfinite(expected[i]) && same(expected[i],actual[i]) && filtered[i] &&
++                same(expected[i],*filtered[i]),"Mixed SPR projections changed");
++}
++
+ void high_rate_guards(Fixture& x) {
+     constexpr std::size_t width=150000;
+     auto& tree=x.tree;
+@@ -715,6 +764,7 @@
+     clade_guards(x);
+     clade_hierarchy(x);
+     clade_replay(x);
++    saturated_projections();
+     activated_screen();
+     grow_team(x);
+     replay(x);
