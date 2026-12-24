@@ -2234,6 +2234,113 @@ struct detail::RootEtaPlan::Workspace {
     Workspace(const UndatedDtl& backend,const RootCandidates& roots):
         model(backend),p(*backend.impl_),view(roots.view()) {}
 
+    // A repeated F still borrows a direction. Its parent can also
+    // demand grandchildren that the hit skipped. Replay those requests
+    // in scalar order, keeping physical nodes separate from mapped rows.
+    template<class Matches>
+    bool certify_repeats(const Tree& tree,const std::vector<Id>& values,
+                         const std::vector<std::size_t>& text,Matches matches) {
+        const auto n=tree.nodes.size();
+        const auto fifo=RootCacheLimits{}.entries;
+        const auto zero=InsideCacheLimits{}.entries;
+        // Preflight the zero LRU by charging even duplicate F entries.
+        // A zero join retains the capacity of B, not the copied F counts.
+        std::size_t bytes=0;
+        for(NodeId i=0;i<n;++i) {
+            const auto& row=rows[values[i]];
+            bytes+=text[i]+Model::inside_bytes(row.inside)+160;
+            if(!tree.nodes[i].leaf()) bytes+=p.leaf_index.size()*sizeof(unsigned);
+        }
+        if(bytes>InsideCacheLimits{}.bytes) return false;
+
+        std::vector<std::size_t> suffix(n,n);
+        for(bool positive:{true,false}) {
+            // The entire positive column fits. At zero there are no raw
+            // entries. Each access moves the mapped key to the LRU tail.
+            std::vector<unsigned char> memo(n);
+            std::vector<Id> directions;
+            directions.reserve(n);
+            // Intrusive list with a sentinel. Index zero is also the
+            // "absent" link. Numeric row indices start at zero.
+            struct Link {Id next=0,prev=0;};
+            std::vector<Link> lru(rows.size()+2);
+            constexpr Id end=1;
+            lru[end]={end,end};
+            std::size_t used=0;
+            const auto unlink=[&](Id key) {
+                const auto link=lru[key];
+                lru[link.prev].next=link.next;
+                lru[link.next].prev=link.prev;
+                lru[key]={};
+            };
+            const auto visit=[&](auto&& self,NodeId id,unsigned depth)->bool {
+                if(memo[id]) return true;
+                if(depth>256) return false;
+                memo[id]=1;
+                const auto& c=tree.nodes[id].children;
+                const Id key=values[id]+2;
+                if(lru[key].next) unlink(key);
+                else {
+                    if(!c.empty()) {
+                        if(!matches(id)) {
+                            if(positive) return false;
+                            scalar_zero=true;
+                        }
+                        for(auto child:c) if(!self(self,child,depth+1)) return false;
+                        if(positive) for(auto child:c)
+                            for(auto g:tree.nodes[child].children)
+                                if(!self(self,g,depth+1)) return false;
+                    }
+                    if(!positive && used==zero) unlink(lru[end].next);
+                    else ++used;
+                }
+                const auto tail=lru[end].prev;
+                lru[key]={end,tail};
+                lru[tail].next=lru[end].prev=key;
+                if(id!=tree.root) directions.push_back(static_cast<Id>(id));
+                return true;
+            };
+            if(!visit(visit,tree.root,0)) return false;
+
+            // Fresh eta keys force every internal direction to be stored.
+            // Leaves use key zero and might be resident. Bound their number
+            // in any FIFO suffix, including one spanning a root change.
+            constexpr std::size_t margin=16;
+            const auto leaf_limit=fifo/2+margin;
+            std::size_t leaves=0,internal=0;
+            for(auto it=directions.rbegin();it!=directions.rend();++it) {
+                if(tree.nodes[*it].leaf()) {
+                    ++leaves;
+                    if(positive) suffix[*it]=internal;
+                } else ++internal;
+                if(leaves>internal+2*margin) return false;
+            }
+            if(positive) {
+                if(directions.size()<fifo+leaf_limit) return false;
+                // After j requests, h old leaf hits leave at most
+                // min(leaf_limit-h, fifo-j+h) possible later hits. Bound
+                // that minimum by the average. A missing leaf direction
+                // still has the same numerical value as a retained one.
+                const auto total=fifo+leaf_limit;
+                for(std::size_t j=0;j<directions.size();++j) {
+                    const auto i=directions[j];
+                    if(!tree.nodes[i].leaf()) continue;
+                    const auto after=directions.size()-j-1;
+                    const auto hits=std::min(leaf_limit,(total-std::min(j+1,total))/2);
+                    suffix[i]=std::max(suffix[i],after-std::min(after,hits));
+                }
+            } else {
+                // Zero may follow a positive endpoint immediately before
+                // Brent requests it again. Count only guaranteed inserts.
+                std::size_t stores=0;
+                for(auto i:directions)
+                    if(!tree.nodes[i].leaf() || stores+suffix[i]>=fifo) ++stores;
+                if(stores<fifo) return false;
+            }
+        }
+        return true;
+    }
+
     bool build() {
         const auto& tree=view.tree();
         const auto n=tree.nodes.size();
@@ -2417,8 +2524,19 @@ struct detail::RootEtaPlan::Workspace {
         // and the zero LRU, and two fresh trials to fill the positive LRU.
         // Every internal child of a distinct F needs its own direction.
         if(span) {
-            if(internal_edges<RootCacheLimits{}.entries ||
-               shapes.size()<InsideCacheLimits{}.entries || keyed<n) return false;
+            if(shapes.size()<InsideCacheLimits{}.entries || keyed<n) return false;
+            if(internal_edges<RootCacheLimits{}.entries) {
+                // The inexpensive bound counted only the internal children
+                // of distinct mapped forks. Certify the actual traversal
+                // before admitting a less diverse column.
+                if(rows.size()>2*n || charge>limit || spare<n*64+rows.size()*2*sizeof(Id)) return false;
+                const auto matches=[&](NodeId id) {
+                    const auto& c=tree.nodes[id].children;
+                    const auto a=values[c[0]],b=values[c[1]];
+                    return same_order(shapes.at({std::min(a,b),std::max(a,b)}).first,id);
+                };
+                if(!certify_repeats(tree,values,text,matches)) return false;
+            }
             const auto pending=subtrees[tree.root].pending;
             const bool local=between.entries+pending.entries+delay.entries<=2*n &&
                              between.bytes+pending.bytes+delay.bytes<=limit;

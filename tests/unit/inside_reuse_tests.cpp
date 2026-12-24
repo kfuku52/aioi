@@ -568,6 +568,40 @@ void check_triangular_root_profile() {
     RootInsideReuse scan(&rare,gene,0.,RootInsideReuse::EtaProfile::active_incumbent);
     expect(!Plan::make(rare,roots),"Folded an ambiguous repeated clade");
 
+    // Widely separated copies of the same mapped clade. Positive F
+    // rows fit, but the zero endpoint can evict the first orientation.
+    // A narrower set of distinct clades cannot certify FIFO turnover.
+    const auto layers=parse_newick(balanced(0,10000)+";",false);
+    for(unsigned boundary:{1000U,2200U}) {
+        for(unsigned i=0;i<10000;++i) {
+            const auto j=i>=6500 && i<6504 ? 8003-i : i;
+            const auto mapped=j<boundary ? (j%2 ? j%256 : j/128%256) : j/10%128;
+            mapping["g"+std::to_string(i)]="g"+std::to_string(mapped);
+        }
+        const UndatedDtl repeated(species,quality(species,.93),mapping,{.1,0.,.2});
+        auto lane=repeated.positive_nni_worker();
+        RootInsideReuse lane_scan(lane.get(),layers,0.,RootInsideReuse::EtaProfile::active_incumbent);
+        RootInsideReuse scalar(&repeated,layers,0.,RootInsideReuse::EtaProfile::active_incumbent);
+        RootCandidates copies(layers);
+        for(unsigned edge=0;edge<3;++edge) {
+            for(unsigned j=0;j<(edge?8U:1U);++j) expect(copies.next(),"Missing repeated root");
+            auto replay=Plan::make(*lane,copies);
+            if(boundary==1000) {
+                expect(!replay,"Accepted a direction schedule without certified turnover");
+                break;
+            }
+            expect(bool(replay),"Distant copies lost their ordered profile");
+            for(double eta:{.35,0.,.2,.5,1.,.43,0.,1.,.3819660112501051,.15,.21}) {
+                const auto got=replay->score(eta);
+                const auto expected=repeated.evaluate(copies.view(),eta);
+                expect(std::isfinite(got.log_likelihood) &&
+                       got.log_unconditional==expected.log_unconditional &&
+                       got.log_ascertainment_correction==expected.log_ascertainment_correction &&
+                       got.log_likelihood==expected.log_likelihood,"Distant mapped copy changed a trial");
+            }
+        }
+    }
+
     // This column exceeds the positive LRU. The reversed pair is
     // separated by half a tree, inside the positive reuse interval
     // but beyond the much smaller zero endpoint cache.
