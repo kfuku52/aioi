@@ -1,3 +1,29 @@
+## December 24, 2026 — SPR intervals, LG survivors and DTLX root/η sharing · 6d795836 · 0.1.61-dev
+
+The [installed Release](validation/interval-checks-20261224.md) and
+GeneRax 2.1.3 completed **560/560 fresh fits** at 14:28:47–14:31:51 JST.
+All five methods succeeded on all 112 inputs. The [independent verification](validation/interval-checks-20261224.json)
+covered 560 inventories and 1,120 RF distances. Missing, unavailable,
+failed, partial, timed out, late, output error, cache error, resource
+fallback, imported and reused counts were each 0/560.
+
+| Method | Success | Mean RF | Mean wall s | Mean peak RSS MiB | Max peak RSS MiB | Counted evaluations |
+|---|---:|---:|---:|---:|---:|---:|
+| GeneRax DL | 112/112 | 0.1300 | 0.1868 | 11.2821 | 12.25 | unavailable |
+| GeneRax DTL | 112/112 | 0.0981 | 0.1938 | 11.3291 | 12.34 | unavailable |
+| aioi DL | 112/112 | 0.1336 | 0.2571 | 7.6496 | 12.34 | 19,450–208,389 |
+| aioi DTL | 112/112 | 0.1046 | 0.2413 | 7.8609 | 12.11 | 19,781–170,953 |
+| aioi DTLX | 112/112 | 0.0866 | 0.5977 | 9.8230 | 15.34 | 42,007–272,374 |
+
+Each mean weights 20 families equally. All 560 tree hashes and normalized
+unrooted RF values matched the matrix release below, as did all 336 aioi
+evaluation counts. Each method ran once per JC DNA case in cyclic order
+with a shared NJ start, seed 0, SPR radius five, one worker and a 60 s
+ceiling. GeneRax used native stopping. aioi allowed 100 rounds, K = 24
+and 500,000 evaluations including 29 reserved. Elapsed time and work
+varied. This shared-host regression does not exercise the large-tree
+optimizations.
+
 ## December 24, 2026 — Matrix screening above rate 100 · a75a1723 · 0.1.61-dev
 
 The [installed Release](validation/matrix-checks-20261224.md) and GeneRax
