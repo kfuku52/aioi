@@ -263,9 +263,9 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
     if(!infer && requested.max_wall_seconds) unsupported("max-wall-seconds is an infer option");
     detail::CpuBudget cpu(requested.max_cpu_seconds,detail::process_cpu_seconds,requested.max_wall_seconds);
     auto options=requested;
-    const auto fraction=options.dtlx_boundary_wall_fraction;
+    auto fraction=options.dtlx_boundary_wall_fraction;
     if(fraction) {
-        if(!(*fraction>0. && *fraction<1.)) invalid("--dtlx-boundary-wall-fraction must be in (0,1)");
+        if(!(*fraction>0. && *fraction<1.)) invalid("--dtlx-boundary-wall-fraction must be off or in (0,1)");
         if(!infer || !options.max_wall_seconds)
             unsupported("--dtlx-boundary-wall-fraction requires infer with --max-wall-seconds");
     }
@@ -423,11 +423,18 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
        options.search.spr_stop_gain>0 || options.local_msc=="select" || !options.search.candidate_refinements ||
        options.search.mad_rooting || options.x_penalty!=0 || (supplied("--nni-batching") && options.search.nni_batching)))
         unsupported("Conversion selection requires infer with fixed parameters or --conversion-refit on, rooted NNI or SPR, positive candidate refinements, no batching, MSC selection, early SPR stop or penalties");
-    if(fraction && (!ml || report.reconciliation!="DTLX" || options.input.x_rate!="auto" ||
-                    !options.root_eta_profile || select_conversion))
+    constexpr std::size_t minimum_boundary_evaluations=200;
+    const bool boundary_wall_supported=ml && report.reconciliation=="DTLX" && options.input.x_rate=="auto" &&
+        options.root_eta_profile && !select_conversion;
+    if(fraction && !boundary_wall_supported)
         unsupported("--dtlx-boundary-wall-fraction requires automatic DTLX ML with root eta profiling and no conversion search");
-    if(fraction && options.search.max_evaluations<200)
+    if(fraction && options.search.max_evaluations<minimum_boundary_evaluations)
         unsupported("--dtlx-boundary-wall-fraction requires at least 200 search evaluations");
+    // Early global stops also report the policy. Recheck the available work
+    // after any guide has charged its actual evaluations.
+    if(!fraction && options.use_default_dtlx_boundary_wall_fraction && infer && options.max_wall_seconds &&
+       boundary_wall_supported && options.search.max_evaluations>=minimum_boundary_evaluations)
+        fraction=0.975;
     const bool loss_model = report.reconciliation=="DTLX" && constant_undated;
     const bool terminal_eligible=infer && loss_model && report.alignment.datatype==Datatype::dna &&
         report.model.asrv=="constant" && !report.model.invariant && !options.memory_limit &&
@@ -775,10 +782,24 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
         local_guide=std::make_unique<LocalMscGuide>(report.species_tree,report.mapping,report.alignment,guide_options);
         local_profile_seconds=std::chrono::duration<double>(std::chrono::steady_clock::now()-begun).count();
     };
-    if(options.local_msc=="select") {prepare_guide();if(detail::CpuBudget::expired()) return no_scored_state();if(local_guide->windows().empty()) unsupported("local MSC selection has no eligible four-species windows");search_model.local_msc=local_guide.get();}
+    if(options.local_msc=="select" || eta_guided) prepare_guide();
+    const auto guide_evaluations=local_guide?local_guide->evaluations():0;
+    const auto search_cap=options.search.max_evaluations-guide_evaluations;
+    if(search_cap<minimum_boundary_evaluations && !options.dtlx_boundary_wall_fraction) fraction.reset();
+    if(local_guide && detail::CpuBudget::expired()) return no_scored_state();
+    if(fraction && search_cap<minimum_boundary_evaluations)
+        unsupported("--dtlx-boundary-wall-fraction requires at least 200 search evaluations after guide work");
+    if(options.local_msc=="select") {
+        if(local_guide->windows().empty()) unsupported("local MSC selection has no eligible four-species windows");
+        search_model.local_msc=local_guide.get();
+    }
     LocalMscEtaHint eta_hint;
-    if(eta_guided) {prepare_guide();if(detail::CpuBudget::expired()) return no_scored_state();eta_hint=local_guide->eta_hint();search_model.eta_hint=eta_hint.anchor;search_model.eta_center=eta_hint.anchor;if(eta_regularized) search_model.eta_precision=options.msc_eta_strength*eta_hint.precision_factor();}
-    const auto guide_evaluations=options.local_msc=="select"||eta_guided?local_guide->evaluations():0;
+    if(eta_guided) {
+        eta_hint=local_guide->eta_hint();
+        search_model.eta_hint=eta_hint.anchor;
+        search_model.eta_center=eta_hint.anchor;
+        if(eta_regularized) search_model.eta_precision=options.msc_eta_strength*eta_hint.precision_factor();
+    }
     if(progress) progress->auxiliary_evaluations(guide_evaluations);
     std::ostringstream budget_stages;
     auto record_stage=[&](std::string_view stage,const SearchOptions& controls,const SearchResult& fitted) {
@@ -801,7 +822,6 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
         record_stage(stage,controls,fitted);
         return fitted;
     };
-    const auto search_cap=options.search.max_evaluations-guide_evaluations;
     if(infer && !ml && report.reconciliation=="DTLX" && eta>0 && constant_undated &&
        options.root_search=="all" && !options.search.optimize_branches && !options.search.mad_rooting &&
        !options.memory_limit && !MemoryBudget::current() && !supplied("--root-cache-mib") &&
@@ -822,8 +842,6 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
         options.search.prefer_full_dtlx_root_cache=true;
     }
     auto effective_search=options.search;effective_search.max_evaluations=search_cap;
-    if(fraction && search_cap<200)
-        unsupported("--dtlx-boundary-wall-fraction requires at least 200 search evaluations after guide work");
     if(explicit_positive_tree && search_cap<200)
         unsupported("--positive-start-tree requires at least 200 evaluations");
     if(options.batch_nni_positive_start_only) {
@@ -1021,7 +1039,7 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
             spr_scoring_workers=std::max(spr_scoring_workers,unsigned(conversion_selection.at("workers").number()));
     } else if(infer) {
         auto search=effective_search;search.root_search=options.root_search;
-        if(ml&&reconciliation_has_x1(report.reconciliation)&&options.input.x_rate=="auto"&&search.max_evaluations>=200) {
+        if(ml&&reconciliation_has_x1(report.reconciliation)&&options.input.x_rate=="auto"&&search.max_evaluations>=minimum_boundary_evaluations) {
             // eta=0 is an exact boundary of DTLX. Optimize this feasible
             // incumbent first, within the same total trial budget. The final
             // model remains DTLX, including when the fitted eta is zero.

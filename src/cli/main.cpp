@@ -39,7 +39,7 @@ Usage:
   aioi infer [evaluate options] [--root-search adaptive|all|fixed]
              [--rate-optimizer legacy|analytic] [--traceback-mode off|viterbi_derivation]
              [--max-evaluations N] [--max-rounds N] [--max-cpu-seconds SECONDS] [--max-wall-seconds SECONDS]
-             [--dtlx-boundary-wall-fraction FRACTION]
+             [--dtlx-boundary-wall-fraction FRACTION|off]
              (explicit evaluation cap up to 1000000000000 on 64-bit builds)
              [--branch-optimization on|off] [--topology-moves nni|spr] [--nni-batching on|off|positive-start]
              [--freerate-scale-step on|off]
@@ -133,10 +133,13 @@ Root adaptive/all currently scans all edges. SPR radius 0 means all distances.
 Inference budgets default to automatic leaf-count and round-work sizing; explicit limits are binding.
 --max-cpu-seconds limits shared process CPU time from inference initialization.
 --max-wall-seconds limits monotonic elapsed time across all search threads.
---dtlx-boundary-wall-fraction F (0 < F < 1) hands the current eta-zero tree
-to an incumbent eta profile and main search at F times this wall allowance.
-Requires DTLX ML infer, automatic eta, root eta profiling and >=200 search evaluations.
-The handoff is cooperative. All stages share the original limits.
+--dtlx-boundary-wall-fraction F|off defaults to 0.975 for DTLX ML infer with
+--max-wall-seconds, automatic eta (auto or auto-copy), root eta profiling,
+no conversion search and at least 200 search evaluations after guide work.
+Use 0 < F < 1 to change the share or off to disable the local deadline.
+At the next safe stop after F times the wall limit, aioi can profile eta on
+the current tree before main search. All stages share the original limits.
+The profile can run out of time and improvement is not guaranteed.
 A time-limited fit is independently rescored (exit 6). Final reporting uses extra CPU.
 Sequence-only SPR defaults to radius 4. Reconciliation searches default to 0.
 Root cache defaults to 128 MiB; 0 disables retained directions. Its accounting
@@ -403,7 +406,10 @@ aioi::ValidationOptions arguments(int argc, char** argv,aioi::AnalysisOptions* a
             }
             else if(name=="--x-penalty") {const double n=aioi::parse_number(value,name);if(n<0||n>1e6) aioi::invalid("x-penalty must be in [0,1000000]");analysis->x_penalty=n;}
             else if(name=="--max-cpu-seconds") analysis->max_cpu_seconds=aioi::parse_number(value,name);
-            else if(name=="--dtlx-boundary-wall-fraction") analysis->dtlx_boundary_wall_fraction=aioi::parse_number(value,name);
+            else if(name=="--dtlx-boundary-wall-fraction") {
+                if(value=="off") analysis->use_default_dtlx_boundary_wall_fraction=false;
+                else analysis->dtlx_boundary_wall_fraction=aioi::parse_number(value,name);
+            }
             else if(name=="--max-wall-seconds") analysis->max_wall_seconds=aioi::parse_number(value,name);
             else if(name=="--max-evaluations"||name=="--max-rounds") {
                 // Leave headroom for the DTLX boundary budget's multiply by3.

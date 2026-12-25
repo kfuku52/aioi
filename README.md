@@ -3,7 +3,7 @@
 # aioi
 
 C++20 software for single-family gene-tree reconstruction with a fixed species
-tree. The contract is [AIOI_SPEC.md](AIOI_SPEC.md) v0.3.0. Software 0.1.51-dev
+tree. The contract is [AIOI_SPEC.md](AIOI_SPEC.md) v0.3.0. Software 0.1.62-dev
 provides a **DNA, AA and standard-code codon scientific baseline in ordinary undated mode**, with summed DTL+X1 likelihoods
 and heuristic NNI/SPR/root search with native ML parameter estimation.
 Dated inference and species-branch exposure are implemented experimental features.
@@ -123,28 +123,30 @@ an unscored receipt. Existing outputs require `--force`.
 [Inference budgets and stop diagnostics](docs/file_formats.md#inference-budgets) ·
 [Quick and large-family R4 benchmarks](benchmarks/cpu_budget_r4/README.md).
 
-If a wall limit repeatedly leaves DTLX at η = 0, you can test an
-**experimental** handoff. For this 1,200 s example, set the shell variable
-`F` to a fraction strictly between 0 and 1.
+With an explicit wall limit, DTLX ML inference now targets a handoff from
+the η = 0 search at **97.5% of the wall allowance**. This default requires automatic η
+(`auto` or `auto-copy`), root η profiling, no conversion search and at least
+200 search evaluations after guide work. Other runs keep their usual budgets.
 
 ```sh
 build/aioi infer --species-tree examples/species.nwk --gene-tree examples/initial_gene.nwk \
   --alignment examples/family.dna.fasta --mapping examples/gene_to_species.tsv \
   --datatype dna --model JC --reconciliation DTLX --parameter-mode ml --x-rate auto \
-  --max-wall-seconds 1200 --dtlx-boundary-wall-fraction "$F" --progress-log run.progress.jsonl
+  --max-wall-seconds 3600 --progress-log run.progress.jsonl
 ```
 
-Keep root η profiling enabled, conversion search off and at least 200
-search evaluations after guide work. At the first safe poll after F × 1,200
-seconds from analysis entry, aioi can try η on the current tree before
-continuing joint search. All stages share the original limits.
+The target here is 3,510 s from analysis entry, leaving a nominal 90 s
+to profile η on the current tree and continue joint search. The handoff
+waits for a safe stop. All stages share the original limits. Use
+`--dtlx-boundary-wall-fraction F` with `0 < F < 1` to change the share
+or `--dtlx-boundary-wall-fraction off` to restore the former schedule.
 
-For the default comparison, omit the fraction and use a fresh log path.
-Earlier handoff can leave less time for topology and branch optimization,
-lower the likelihood and worsen tree accuracy. Inspect `dtlx_boundary_wall`,
-`search.stop_reason` and the exit code. A completed η profile does not
-establish joint convergence. See [progress and output fields](docs/file_formats.md#experimental-dtlx-boundary-handoff)
-and the [validation results](docs/validation/dtlx-boundary-share-adoption-20261225.md).
+Time can run out during profiling. Earlier handoff can lower likelihood
+or worsen tree accuracy. Check `dtlx_boundary_wall`, `search.stop_reason`
+and the exit code. See [progress and output fields](docs/file_formats.md#experimental-dtlx-boundary-handoff),
+the [one-hour comparison](docs/validation/refine-linux-20261225.md),
+[handoff checks](docs/validation/dtlx-boundary-share-adoption-20261225.md)
+and [default checks](docs/validation/default-boundary-20261225.md).
 
 DLX and DTLX estimate eta on the copy tree even if all copies map to
 one species. `--x-rate auto-copy` is an alias of `auto`. Use

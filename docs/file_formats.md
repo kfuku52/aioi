@@ -536,11 +536,13 @@ charged to the fit.
 
 ### Experimental DTLX boundary handoff
 
-`--dtlx-boundary-wall-fraction F` is off by default. F must be finite
-with `0 < F < 1` (exit 2 for invalid input). Use it with `infer`,
-`--max-wall-seconds W`, DTLX ML, `--x-rate auto` or `auto-copy`,
-`--root-eta-profile on` and `--conversion-search off`. At least 200
-evaluations must remain after guide work. Unsupported combinations exit 3.
+`--dtlx-boundary-wall-fraction F` defaults to `0.975` for DTLX ML `infer`
+with an explicit finite `--max-wall-seconds W`, `--x-rate auto` or `auto-copy`,
+`--root-eta-profile on`, `--conversion-search off` and at least 200 search
+evaluations remaining after guide work. Other runs have no local deadline.
+Use `--dtlx-boundary-wall-fraction off` to restore the former schedule.
+An explicit numeric F must be finite with `0 < F < 1` (exit 2 for invalid
+input). A valid number outside the supported settings exits 3.
 
 The target is F × W on the monotonic clock from analysis entry, including
 setup. The η-zero search scores its first tree before polling the local
@@ -557,11 +559,13 @@ started. A local stop reports `dtlx-boundary-wall-fraction` with
 tracks the global limit. A winning `sequence_seed_eta_probe` takes priority
 over a new profile. The trace action for the new profile is `dtlx-handoff-eta`.
 
-Only opted-in receipts include `dtlx_boundary_wall`.
+Both the default and an explicit fraction produce `dtlx_boundary_wall`,
+including on early budget expiry. The `arguments` list, when present,
+retains the actual command line. Disabled and ineligible runs omit the object.
 
 | Fields | Interpretation |
 | --- | --- |
-| `fraction`, `deadline_seconds`, `reached`, `main_started` | Requested share, target from entry, local stop observed and main search entered. Both flags are false on a `no-scored-state` receipt. |
+| `fraction`, `deadline_seconds`, `reached`, `main_started` | Effective share, target from entry, local stop observed and main search entered. Both flags are false on a `no-scored-state` receipt. |
 | `elapsed_seconds`, `boundary_evaluations`, `boundary_objective`, `boundary_stop_reason` | Elapsed time at boundary exit, charged work including seeds, η-zero objective and incumbent stop reason. A seed can trigger the deadline after the primary search stops. Use `reached` to detect this. |
 | Optional `profile` | `evaluations` counts η trials. `positive_eta_tested`, `complete`, `best_eta`, `best_objective`, `verification_evaluations` and `accepted` distinguish trials from a committed change. |
 | `main_fits_started`, `main_fits_completed` | Joint optimizer calls within `dtlx_main` only. These counts appear when main starts. Earlier global expiry can leave `dtlx_initialization` null. |
@@ -574,12 +578,13 @@ passes the check can replace the incumbent. Partial trials can report a
 better score without changing the tree or η. The independent final check
 is separate. Read `model.eta` and `scores.objective_value` for the return.
 
-With this option, `x1_diagnostics.eta_estimated` reflects completed fitting
+With a local deadline, `x1_diagnostics.eta_estimated` reflects completed fitting
 or profiling. It can be true at zero or false after an interrupted joint
 fit that changed η. Check `search.stop_reason` and the exit code. Exit 6
 still means a budget stop even if the profile completed. Earlier handoff
-can worsen likelihood and topology.
-See the [review and examples](validation/dtlx-boundary-share-adoption-20261225.md).
+can worsen likelihood and topology. At 3,600 s the default targets 3,510 s.
+The remaining 90 s are nominal. See the [one-hour comparison](validation/refine-linux-20261225.md)
+and the [review and examples](validation/dtlx-boundary-share-adoption-20261225.md).
 
 ### Optional X1 scope profile
 
