@@ -3284,10 +3284,18 @@ struct SequenceLikelihood::FixedModelFit::PatternBand {
     __attribute__((target("avx")))
 #endif
     static void project_classes(double* output, const Buffer& input, std::size_t count,
-                                bool tip, std::size_t category, const std::array<double, States * States>& matrix) {
+                                std::span<const std::uint64_t> masks, std::size_t category,
+                                const std::array<double, States * States>& matrix) {
         const auto transposed = transpose_native<States>(matrix.data());
         for (std::size_t row = 0; row < count; ++row) {
-            const double* partial = input.partials.data() + States * (tip ? row : Categories * row + category);
+            if constexpr (States == 20 && Categories == 1) {
+                if (!masks.empty() && masks[row] < (1u << 20) && std::has_single_bit(masks[row])) {
+                    const auto state = static_cast<std::size_t>(std::countr_zero(masks[row]));
+                    std::copy_n(transposed.data() + States * state, States, output + States * row);
+                    continue;
+                }
+            }
+            const double* partial = input.partials.data() + States * (masks.empty() ? Categories * row + category : row);
             std::array<double, States> projected{};
             for (std::size_t state = 0; state < States; ++state)
                 for (std::size_t parent = 0; parent < States; ++parent)
@@ -3297,7 +3305,7 @@ struct SequenceLikelihood::FixedModelFit::PatternBand {
     }
 #endif
 
-#if AIOI_ARM_NATIVE_BRANCH_SLICES
+#if AIOI_ARM_NATIVE_BRANCH_SLICES || AIOI_APPLE_ARM64_CLANG21_RELEASE
     // Reuse the four transition rows for independent internal classes.
     // A leaf has a single category and shares the scalar remainder.
     template<std::size_t Categories>
@@ -3344,17 +3352,32 @@ struct SequenceLikelihood::FixedModelFit::PatternBand {
                                    std::span<const std::uint64_t> masks, std::size_t category,
                                    const std::array<double, 400>& matrix) {
         const auto t = transpose_native<20>(matrix.data());
+        // Apple rounds the first 16 products before addition. The ordered
+        // Linux Arm kernel fuses every term, as in the original projection.
+        constexpr unsigned rounded = ordered_arm_protein ? 16 : 0;
         const auto* source = input.partials.data();
         if (!masks.empty()) {
             for (std::size_t row = 0; row < count; ++row) {
                 const auto mask = masks[row];
-                if (std::has_single_bit(mask)) {
+                if (mask < (1u << 20) && std::has_single_bit(mask)) {
                     std::copy_n(t.data() + 20 * static_cast<std::size_t>(std::countr_zero(mask)), 20, output + 20 * row);
                 } else {
                     std::array<double, 20> sum{};
+#if AIOI_APPLE_ARM64_CLANG21_RELEASE
+                    {
+#pragma clang fp contract(off)
+                        for (unsigned j = 0; j < rounded; ++j)
+                            for (unsigned i = 0; i < 20; ++i)
+                                sum[i] += t[20 * j + i] * source[20 * row + j];
+                    }
+                    for (unsigned j = rounded; j < 20; ++j)
+                        for (unsigned i = 0; i < 20; ++i)
+                            sum[i] = std::fma(t[20 * j + i], source[20 * row + j], sum[i]);
+#else
                     for (std::size_t j = 0; j < 20; ++j)
                         for (std::size_t i = 0; i < 20; ++i)
                             sum[i] += t[20 * j + i] * source[20 * row + j];
+#endif
                     std::copy_n(sum.data(), 20, output + 20 * row);
                 }
             }
@@ -3364,7 +3387,18 @@ struct SequenceLikelihood::FixedModelFit::PatternBand {
             const auto* a = source + 20 * (Categories * row + category);
             const auto* b = row + 1 < count ? a + 20 * Categories : a;
             float64x2_t x[10]{}, y[10]{};
-            for (unsigned j = 0; j < 20; ++j) {
+#if AIOI_APPLE_ARM64_CLANG21_RELEASE
+            for (unsigned j = 0; j < rounded; ++j) {
+#pragma clang fp contract(off)
+#pragma GCC unroll 10
+                for (unsigned i = 0; i < 10; ++i) {
+                    const auto col = vld1q_f64(t.data() + 20 * j + 2 * i);
+                    x[i] = vaddq_f64(x[i], vmulq_n_f64(col, a[j]));
+                    y[i] = vaddq_f64(y[i], vmulq_n_f64(col, b[j]));
+                }
+            }
+#endif
+            for (unsigned j = rounded; j < 20; ++j) {
 #pragma GCC unroll 10
                 for (unsigned i = 0; i < 10; ++i) {
                     const auto col = vld1q_f64(t.data() + 20 * j + 2 * i);
@@ -3496,7 +3530,10 @@ struct SequenceLikelihood::FixedModelFit::PatternBand {
         // 500 tips (999 nodes on a rooted binary tree).
         const bool share_projections = States == 4 || (States == 20 && tree.nodes.size() >= 999 && !fpcr);
 #else
-        constexpr bool share_projections = States == 4;
+        // Keep the serial traversal as a reference. Each parallel category
+        // owns both projection buffers until it has combined the parent rows.
+        const bool paired = Categories == 1 && tree.nodes.size() >= 8191 && ordered_scale_group_environment();
+        const bool share_projections = States == 4 || paired;
 #endif
 #endif
         for (const NodeId id : order) {
@@ -3541,15 +3578,22 @@ struct SequenceLikelihood::FixedModelFit::PatternBand {
                     const bool reuse = child_rows <= parent_rows + parent_rows / 2;
 #if AIOI_ARM_NATIVE_BRANCH_SLICES
                     const bool grouped = States == 20 || (tree.nodes.size() >= 8191 && !fpcr);
+#elif AIOI_APPLE_ARM64_CLANG21_RELEASE
+                    const bool grouped = paired;
+#elif AIOI_X86_LG_BRANCH_PROFILE_AVX
+                    const bool grouped = States == 20 && Categories == 1 && tree.nodes.size() >= 8191;
 #else
                     constexpr bool grouped = false;
 #endif
                     if (rate != 0 && parent_rows >= 8 && (reuse || grouped) &&
                         child_rows <= max_rows) {
-                        projected_classes.resize(States * child_rows);
+                        // Both projections overwrite every entry. Avoid clearing
+                        // scratch when a larger parent follows a smaller one.
+                        if (projected_classes.size() < States * child_rows)
+                            projected_classes.resize(States * child_rows);
                         double* left_projected = projected_classes.data();
                         double* right_projected = left_projected + States * left_rows;
-#if AIOI_ARM_NATIVE_BRANCH_SLICES
+#if AIOI_ARM_NATIVE_BRANCH_SLICES || AIOI_APPLE_ARM64_CLANG21_RELEASE
                         if constexpr (States == 20) {
                             project_lg_classes<Categories>(left_projected, a, left_rows, left_classes.masks, cat, left_matrix);
                             project_lg_classes<Categories>(right_projected, b, right_rows, right_classes.masks, cat, right_matrix);
@@ -3559,8 +3603,8 @@ struct SequenceLikelihood::FixedModelFit::PatternBand {
                         } else
 #endif
                         {
-                            project_classes<States, Categories>(left_projected, a, left_rows, left_tip, cat, left_matrix);
-                            project_classes<States, Categories>(right_projected, b, right_rows, right_tip, cat, right_matrix);
+                            project_classes<States, Categories>(left_projected, a, left_rows, left_classes.masks, cat, left_matrix);
+                            project_classes<States, Categories>(right_projected, b, right_rows, right_classes.masks, cat, right_matrix);
                         }
                         // The projected buffers hold one vector per class. Scales retain the current category stride.
                         native_inside_class_rows<States, false, true>(
@@ -3750,11 +3794,16 @@ struct SequenceLikelihood::FixedModelFit::Workspace {
     std::unique_ptr<PatternBand> second;
     std::unique_ptr<FitTasks> pruning_workers;
 
+    static constexpr std::size_t apple_lg_gradient_cells = 10'000 * 512;
     static bool consider_frontier(const Tree& tree, const Impl& kernel, unsigned count) {
-#if AIOI_NATIVE_AVX20_ENABLED || AIOI_ARM_NATIVE_BRANCH_SLICES
+#if AIOI_NATIVE_AVX20_ENABLED || AIOI_ARM_NATIVE_BRANCH_SLICES || AIOI_APPLE_ARM64_CLANG21_RELEASE
         if (count != 8 || kernel.substitution.states != 20) return false;
 #if AIOI_NATIVE_AVX20_ENABLED
         if (!native_avx20_available()) return false;
+#elif AIOI_APPLE_ARM64_CLANG21_RELEASE
+        // Preserve the two-band layout used by independent gradient trials.
+        if (!ordered_scale_group_environment() ||
+            kernel.patterns.masks.size() <= apple_lg_gradient_cells / kernel.taxa.size()) return false;
 #else
         std::uint64_t fpcr = 0;
         __asm__ volatile("mrs %0, fpcr" : "=r"(fpcr));
@@ -4573,7 +4622,7 @@ bool SequenceLikelihood::FixedModelFit::use_independent_gradient_trials() const 
 #if AIOI_APPLE_ARM64_CLANG21_RELEASE && defined(AIOI_ORDERED_APPLE_TRANSITION)
     const auto& kernel=*owner_.impl_;
     const bool dna=kernel.substitution.states==4;
-    const std::size_t maximum_cells=10'000*(dna?1536:512);
+    const std::size_t maximum_cells=dna ? 10'000*1536 : Workspace::apple_lg_gradient_cells;
     if(!workspace_ || !workspace_->second || workspace_->workers!=8 || !kernel.shared_root ||
        (!dna && !Impl::eligible_cherry_model(kernel.substitution)) || kernel.taxa.size()<8192 ||
        kernel.fit_threads_requested!=8 || kernel.patterns.masks.size()>maximum_cells/kernel.taxa.size()) return false;

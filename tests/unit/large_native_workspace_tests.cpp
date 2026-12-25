@@ -217,8 +217,12 @@ void mixed_gtr_fit_scales() {
 }
 // An uneven division of four categories exercises the two-category worker.
 // Zero and repeated rates, ambiguity and zero-length edges must preserve the serial fit.
-void parallel_fixed_r4_trials(unsigned tips,unsigned sites,bool adaptive_classes) {
+void parallel_fixed_r4_trials(unsigned tips,unsigned sites,bool adaptive_classes,bool varied=false) {
     auto tree = aioi::parse_newick(subtree(0, tips) + ";", false);
+    if (varied) {
+        for (auto id : aioi::postorder(tree))
+            if (id != tree.root) tree.nodes[id].length = .001 + .0001 * (id % 3001);
+    }
     tree.nodes[tree.nodes[tree.root].children.front()].length = 0.;
     for (auto datatype : {aioi::Datatype::dna, aioi::Datatype::aa}) {
         aioi::ValidationReport report;
@@ -233,6 +237,7 @@ void parallel_fixed_r4_trials(unsigned tips,unsigned sites,bool adaptive_classes
             for (unsigned site = 0; site < report.alignment.sites; ++site) {
                 auto mask = std::uint64_t{1} << (rng() % states);
                 if ((tip + site) % 7 == 0) mask |= 1;
+                if (varied && (tip + site) % 11 == 0) mask = (std::uint64_t{1} << states) - 1;
                 row.push_back(mask);
             }
         }
@@ -436,6 +441,9 @@ int main() {try {
     parallel_fixed_r4_trials(502,67,true);
     parallel_fixed_r4_trials(1024,67,true);
     parallel_fixed_r4_trials(4096,67,true);
+    // Mix single-state and missing tips with unequal transition matrices.
+    // Odd class counts exercise the last row of a paired projection.
+    parallel_fixed_r4_trials(4096,71,true,true);
     // Eight workers can divide a balanced tree at a subtree boundary
     // instead of constructing two overlapping site-class layouts.
     parallel_fixed_r4_trials(8192,129,true);
