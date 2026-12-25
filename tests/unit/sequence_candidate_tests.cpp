@@ -468,6 +468,60 @@ void check_medium_workers(bool aa, std::size_t tips) {
     }
 }
 
+void check_local_lg_reuse() {
+    constexpr unsigned tips=4099,sites=19;
+    auto tree=aioi::parse_newick(balanced(0,tips)+";",false);
+    for(std::size_t i=0;i<tree.nodes.size();++i) {
+        auto& node=tree.nodes[i];
+        if(i!=tree.root) node.length=!node.leaf() && i%7==0 ? 0. : .001+.017*static_cast<double>(i%47);
+    }
+    std::mt19937 rng(1907);
+    constexpr std::string_view alphabet="ARNDCQEGHILKMFPSTWYV-BZJX?";
+    std::string fasta;
+    for(unsigned i=0;i<tips;++i) {
+        fasta+=">g"+std::to_string(i)+"\n";
+        for(unsigned j=0;j<sites;++j) fasta+=alphabet[rng()%alphabet.size()];
+        fasta+='\n';
+    }
+    aioi::SubstitutionParameters params;
+    params.free_rate_rates={.02,.4,1.2,4.};
+    params.free_rate_weights={.1,.3,.4,.2};
+    const auto aa=aioi::Datatype::aa;
+    const auto model=aioi::make_substitution(aioi::parse_model("LG+R4",aa),aa,params);
+    aioi::SequenceLikelihood full(aioi::parse_fasta(fasta,"aa"),model,false);
+    const auto& patterns=full.compressed_patterns();
+    expect(patterns.weights.size()==sites,"Expected a short final block");
+    // Both teams use the same site grouping. Only eight workers can
+    // reuse the path. Force multiple cut batches even on a wide layout.
+    aioi::detail::SprSequenceLikelihood reuse(tree,patterns,model,4,8),ordinary(tree,patterns,model,4,16);
+    constexpr std::size_t remaining=46*1025;
+    aioi::SprCandidates moves(tree,4);
+    expect(moves.next_deferred(),"Missing local LG placement");
+    const auto first=moves.move();
+    auto last=first;
+    {
+        auto tick=+[]() {static double time=0.;return ++time;};
+        aioi::detail::CpuBudget wall({},aioi::detail::process_cpu_seconds,1.5,tick);
+        expect(!reuse.score(first.pruned,first.target,remaining),"Published an incomplete LG batch");
+    }
+    std::size_t n=0;
+    do {
+        const auto m=moves.move();
+        last=m;
+        const double expected=ordinary.score(m.pruned,m.target,remaining).value();
+        // Leave gaps in the readout and roll back materialized moves between checks.
+        if(n%17!=3) exact(reuse.score(m.pruned,m.target,remaining).value(),expected);
+        if(n%8191==0) close(expected,full.evaluate(moves.view()));
+        ++n;
+    } while(moves.next_deferred());
+    expect(n>remaining && reuse.workers_used()==8,"Missing later LG batches");
+    // Revisit the start with a single-cut tail and a warm subtree bank.
+    exact(reuse.score(first.pruned,first.target,1).value(),ordinary.score(first.pruned,first.target,1).value());
+    // A CPU limit disables sharing even after a successful fill without one.
+    aioi::detail::CpuBudget limited(3600.);
+    exact(reuse.score(last.pruned,last.target,1).value(),ordinary.score(last.pruned,last.target,1).value());
+}
+
 void check_large_local_spr(bool protein,unsigned workers) {
     constexpr unsigned tips=4096;
     constexpr unsigned sites=37;
@@ -528,6 +582,7 @@ int main() {try {
     check_large_local_spr(false,8);
     check_large_local_spr(false,32);
     if(aioi::detail::SprSequenceLikelihood::supports_large_local(20)) {
+        check_local_lg_reuse();
         check_large_local_spr(true,8);
         check_large_local_spr(true,16);
     }

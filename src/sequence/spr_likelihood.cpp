@@ -749,6 +749,11 @@ struct SprSequenceLikelihood::Workspace final:Impl {
     std::vector<Scratch> workers;
     std::vector<Cut> cuts;
     std::vector<bool> half_needed,outside_needed;
+    // On the path above a suppressed parent only the inside changes.
+    // Share the opposite projections across cuts in one local site pass.
+    bool local_reuse=false;
+    std::vector<std::size_t> opposite_row;
+    std::vector<Site<States>> opposite_half;
     std::size_t current_cut=0;
 
     Workspace(const Tree& t,const Patterns& p,const Substitution& s,std::size_t maximum_radius,unsigned threads,SprScoringActivity* shared_activity):
@@ -840,6 +845,23 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         return project(matrix,row);
     }
 
+    void prepare_local_paths() {
+        opposite_row.assign(order.size(),Scratch::original_slot);
+        std::size_t rows=0;
+        for(const auto& cut:cuts) {
+            const auto parent=*tree.nodes[cut.node].parent;
+            for(auto id=*tree.nodes[parent].parent;id!=cut.anchor;id=*tree.nodes[id].parent) {
+                if(opposite_row[id]!=Scratch::original_slot) continue;
+                opposite_row[id]=rows;
+                rows+=block;
+            }
+        }
+        opposite_half.resize(rows);
+        // The anchor and its ancestors are already marked. Extend the
+        // original outside pass down to each cut's grandparent.
+        for(auto id:order) if(opposite_row[id]!=Scratch::original_slot) outside_needed[id]=true;
+    }
+
     void prepare_half_matrices() {
         // The original-tree site pass uses the attachment edges. Each cut
         // also projects changed inside messages on its path to the anchor.
@@ -891,8 +913,8 @@ struct SprSequenceLikelihood::Workspace final:Impl {
 #if AIOI_ARM_PROTEIN_SPR
         const bool observed_tips=arm_projection!=ArmProteinSpr::off;
 #elif AIOI_GNU_X86_ORDERED_PROTEIN_SPR
-        const bool observed_tips=large_broad_protein && parallel_broad && avx_grafts_available() &&
-            default_projection_policy() && std::ranges::equal(model.empirical_exchangeabilities,lg_exchangeabilities);
+        const bool observed_tips=local_reuse || (large_broad_protein && parallel_broad && avx_grafts_available() &&
+            default_projection_policy() && std::ranges::equal(model.empirical_exchangeabilities,lg_exchangeabilities));
 #endif
         for(auto id:visit) {
             if(id==tree.root) continue;
@@ -961,10 +983,12 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                 const auto child=c[side];
                 if(tree.nodes[child].leaf()||(!outside_needed.empty()&&!outside_needed[child])) continue;
                 const auto identity=original_identity(child);
-                for(std::size_t i=first;i<last;++i)
-                    output[outside_offset[child]+i]=graft_project(full_matrix(child),
-                        product(output[outside_offset[parent]+i],active_full[c[1-side]*block+i]),
-                        identity);
+                for(std::size_t i=first;i<last;++i) {
+                    const auto row=product(output[outside_offset[parent]+i],active_full[c[1-side]*block+i]);
+                    output[outside_offset[child]+i]=graft_project(full_matrix(child),row,identity);
+                    if(local_reuse && opposite_row[child]!=Scratch::original_slot)
+                        opposite_half[opposite_row[child]+i]=graft_project(half_matrix(child),row,identity);
+                }
             }
         }
     }
@@ -1001,8 +1025,12 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             for(std::size_t side=0;side<2;++side) if(distance[c[side]]<=radius) {
                 // Queue positions index the worker's outside rows. A leaf
                 // never needs its own row since it cannot propagate a message.
-                cut.neighborhood.push_back({c[side],c[1-side],head*block,queue.size()*block});
-                if(!tree.nodes[c[side]].leaf()) queue.push_back(c[side]);
+                // At the outward radius boundary no descendant can read
+                // this row. The inward edge just below the anchor continues.
+                const bool terminal=local_reuse && distance[c[side]]==radius && distance[id]<radius;
+                cut.neighborhood.push_back({c[side],c[1-side],head*block,
+                                            terminal?Scratch::original_slot:queue.size()*block});
+                if(!terminal && !tree.nodes[c[side]].leaf()) queue.push_back(c[side]);
             }
         }
         cut.scores.resize(cut.neighborhood.size());
@@ -1069,7 +1097,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         scales.resize(tree.nodes.size()*block);
         return true;
     }
-    // Save a disjoint set of whole subtrees at the first ceiling pass.
+    // Save disjoint subtree roots on the first complete site pass.
     // Rows and scale bounds belong to this immutable source generation.
     struct Region {std::size_t first,last;};
     std::vector<Region> regions;
@@ -1080,12 +1108,12 @@ struct SprSequenceLikelihood::Workspace final:Impl {
     void prepare_regions() {
         const auto n=patterns.masks.size();
         if(!n) return;
-        const auto cap=(256ull<<20)/(sizeof(Site<States>)+sizeof(PathScale))/n;
+        const auto cap=((local_reuse?64ull:256ull)<<20)/(sizeof(Site<States>)+sizeof(PathScale))/n;
         std::vector<std::size_t> size(order.size(),1);
         for(auto id:order) if(id!=tree.root) size[*tree.nodes[id].parent]+=size[id];
         for(auto end=order.size();end && regions.size()<cap;) {
             const auto length=size[order[end-1]];
-            if(length>=15 && length<=63) {
+            if(local_reuse ? length>=63 && length<=255 : length>=15 && length<=63) {
                 regions.push_back({end-length,end});
                 end-=length;
             } else --end;
@@ -1554,7 +1582,8 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             const auto identity=original_identity(id);
             for(std::size_t i=0;i<width;++i) {
                 const auto row=product(left[i],right[i]);
-                above[i]=graft_project(full_matrix(id),row,identity);
+                // The highest radius edge is only scored at its midpoint.
+                if(!local_reuse || path_slot<radius) above[i]=graft_project(full_matrix(id),row,identity);
                 if(!cut.measuring) midpoint[i]=graft_project(half_matrix(id),row,identity);
             }
         }
@@ -1618,7 +1647,20 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         // By reversibility the tree can be scored at the graft midpoint.
         // A downward pass supplies the opposite side of every target edge.
         auto score_edge=[&](NodeId w,NodeId other,std::size_t parent_row,std::size_t node_row,double& score) {
-            const bool internal=!tree.nodes[w].leaf();
+            const bool internal=node_row!=Scratch::original_slot && !tree.nodes[w].leaf();
+            if(local_reuse && w!=sibling && changed_slot[w]!=Scratch::original_slot) {
+                // The parent and sister outside the pruned path are identical
+                // to those in the source tree, including their scale factors.
+                std::copy_n(source_outside.data()+outside_offset[w],width,outside.data()+node_row);
+                const auto* midpoint=toward_midpoint(w);
+                const auto* opposite=opposite_half.data()+opposite_row[w];
+                const auto* stem=active_full+u*block;
+                double sum=0.;
+                for(std::size_t i=0;i<width;++i)
+                    sum+=patterns.weights[begin+i]*join_log_likelihood(model,midpoint[i],opposite[i],stem[i]);
+                score+=sum;
+                return;
+            }
             const auto* sister_rows=toward_parent(other);
             // Ancestors kept only to reach a descendant need the
             // full outside projection, never a midpoint likelihood.
@@ -1895,6 +1937,17 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                 arm_projection=arm_protein_spr_mode();
         }
 #endif
+        // Keep the original site grouping, cut capacity and deadline polls.
+        // Only the ordered large LG+R4 radius-four kernels share path rows.
+        local_reuse=pooled_half && requested_workers==8 && order.size()==tree.nodes.size() &&
+            !MemoryBudget::current() && !CpuBudget::cpu_limited();
+#if AIOI_GNU_X86_ORDERED_PROTEIN_SPR
+        local_reuse=local_reuse && identity_projection && avx_grafts_available();
+#elif AIOI_ARM_PROTEIN_SPR
+        local_reuse=local_reuse && arm_projection==ArmProteinSpr::on;
+#else
+        local_reuse=false;
+#endif
         cuts.clear();
         // Every prior prepare/scoring worker has joined. Their address
         // tables stay valid; the next site pass rewrites any row read.
@@ -1957,6 +2010,20 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                 for(auto id=std::optional<NodeId>{cut.anchor};id&&!outside_needed[*id];id=tree.nodes[*id].parent)
                     outside_needed[*id]=true;
             }
+            if(local_reuse) {
+                try {prepare_local_paths();}
+                catch(const std::bad_alloc&) {local_reuse=false;}
+            }
+            // A late batch can use a few stored subtree roots in place of
+            // most of the source tree. The bank is optional and independent
+            // of the paths above. Never publish a partial site pass.
+            if(local_reuse && !saved && cuts.size()>=1024 && cuts.size()<order.size()/2) {
+                try {prepare_regions();}
+                catch(const std::bad_alloc&) {regions.clear();}
+            }
+#if AIOI_GNU_X86_ORDERED_PROTEIN_SPR
+            if(local_reuse) fused_protein_projection=true;
+#endif
         }
         if constexpr(States==20) if(pooled_half) prepare_half_matrices();
         const auto team_size=std::min<std::size_t>(requested_workers,cuts.size());
@@ -1993,7 +2060,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         }
         std::vector<unsigned char> live;
         std::vector<NodeId> sparse;
-        const bool reuse=lg_panel && saved;
+        const bool reuse=(lg_panel || local_reuse) && saved;
         if(reuse) {
             live.resize(order.size());
             sparse.reserve(order.size());
@@ -2039,8 +2106,11 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                     std::size_t steps=0;
                     if(!measuring) for(const auto& cut:cuts) steps+=cut.neighborhood.size();
                     if(!measuring && !steps) continue;
-                    if(steps<order.size()/2) {
-                        std::ranges::fill(live,0);
+                    if(local_reuse || steps<order.size()/2) {
+                        // A skipped subtree may supply only its full root
+                        // row. Keep every outside path, cut pair and target.
+                        if(local_reuse) std::copy(outside_needed.begin(),outside_needed.end(),live.begin());
+                        else std::ranges::fill(live,0);
                         for(const auto& cut:cuts) if(!cut.neighborhood.empty()) {
                             // The changed path contains the cut. Suppression
                             // also reads the sibling's unprojected children.
@@ -2068,7 +2138,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                 }
                 auto* ancestors=radius ? source_outside.data() :
                     cached_outside ? cached_outside.get()+slab*internal_nodes*block : nullptr;
-                const auto prep_workers=count>8 || wide_local || parallel_broad || medium_team
+                const auto prep_workers=count>8 || wide_local || parallel_broad || medium_team || local_reuse
                     ? std::max<std::size_t>(1,std::min(count,width/2)) : count;
                 const auto scale_visit=visit;
                 if(!upper_order.empty() && visit.size()==order.size()) {
@@ -2263,6 +2333,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             }
         }
         if(!score_pass()) return false;
+        if(local_reuse && reuse) saved_ready=true;
         // Reassemble surviving scores in the original summation order.
         for(auto& cut:cuts) if(!cut.ordered.empty()) {
             for(auto& step:cut.neighborhood) {
