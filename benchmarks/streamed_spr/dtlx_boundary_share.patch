@@ -1,0 +1,368 @@
+--- a/include/aioi/analysis.hpp
++++ b/include/aioi/analysis.hpp
+@@ -63,0 +64 @@
++    std::optional<double> dtlx_boundary_wall_fraction;
+--- a/include/aioi/detail/cpu_budget.hpp
++++ b/include/aioi/detail/cpu_budget.hpp
+@@ -19 +19,11 @@
+-    void finish_search() { limit_.reset(); wall_limit_.reset(); reason_=nullptr; }
++    void finish_search() { finish_boundary(); limit_.reset(); wall_limit_.reset(); reason_=nullptr; }
++    // The boundary uses the analysis origin. Releasing its local stop must
++    // neither restart the clocks nor clear a previously detected global stop.
++    void start_boundary(double seconds) { boundary_limit_=seconds; }
++    bool finish_boundary() {
++        const bool reached=boundary_reached_;
++        boundary_limit_.reset();
++        boundary_reached_=false;
++        return reached;
++    }
++    static bool boundary_reached() { return active_ && active_->boundary_reached_; }
+@@ -22,2 +32,3 @@
+-        if(!active_->reason_) {
+-            if(active_->wall_limit_&&active_->wall_elapsed()>=*active_->wall_limit_) active_->reason_="max-wall-seconds";
++        if(!active_->reason_ && !active_->boundary_reached_) {
++            const double wall=active_->wall_limit_?active_->wall_elapsed():0.;
++            if(active_->wall_limit_ && wall>=*active_->wall_limit_) active_->reason_="max-wall-seconds";
+@@ -24,0 +36 @@
++            else if(active_->boundary_limit_ && wall>=*active_->boundary_limit_) active_->boundary_reached_=true;
+@@ -26 +38 @@
+-        return active_->reason_!=nullptr;
++        return active_->reason_ || active_->boundary_reached_;
+@@ -29 +41 @@
+-    static const char* stop_reason() { return active_->reason_; }
++    static const char* stop_reason() { return active_->boundary_reached_?"dtlx-boundary-wall-fraction":active_->reason_; }
+@@ -33,0 +46 @@
++    // Workers plan against the next stop. Progress reports the global allowance.
+@@ -34,0 +48,4 @@
++        if(active_ && active_->boundary_limit_) return *active_->boundary_limit_-active_->wall_elapsed();
++        return global_wall_remaining();
++    }
++    static std::optional<double> global_wall_remaining() {
+@@ -46,0 +64,2 @@
++    std::optional<double> boundary_limit_;
++    bool boundary_reached_=false;
+--- a/src/cli/analysis.cpp
++++ b/src/cli/analysis.cpp
+@@ -265,0 +266,6 @@
++    const auto fraction=options.dtlx_boundary_wall_fraction;
++    if(fraction) {
++        if(!(*fraction>0. && *fraction<1.)) invalid("--dtlx-boundary-wall-fraction must be in (0,1)");
++        if(!infer || !options.max_wall_seconds)
++            unsupported("--dtlx-boundary-wall-fraction requires infer with --max-wall-seconds");
++    }
+@@ -419,0 +426,5 @@
++    if(fraction && (!ml || report.reconciliation!="DTLX" || options.input.x_rate!="auto" ||
++                    !options.root_eta_profile || select_conversion))
++        unsupported("--dtlx-boundary-wall-fraction requires automatic DTLX ML with root eta profiling and no conversion search");
++    if(fraction && options.search.max_evaluations<200)
++        unsupported("--dtlx-boundary-wall-fraction requires at least 200 search evaluations");
+@@ -642,0 +654,4 @@
++    const double boundary_deadline=fraction ? *fraction * *options.max_wall_seconds : 0.;
++    Json::Object boundary_wall;
++    if(fraction) boundary_wall={{"fraction",*fraction},{"deadline_seconds",boundary_deadline},
++                                {"reached",false},{"main_started",false}};
+@@ -656,0 +672 @@
++        if(fraction) out<<",\"dtlx_boundary_wall\":"<<Json(boundary_wall).dump();
+@@ -701,0 +718,2 @@
++    bool timed_main=false,eta_fitted=false;
++    std::size_t main_fits=0,completed_main_fits=0;
+@@ -745 +763,5 @@
+-            return estimator->fit(t,s,n,budget);
++            if(timed_main) ++main_fits;
++            const bool complete=estimator->fit(t,s,n,budget);
++            if(fraction && complete && search_model.profile_root_eta) eta_fitted=true;
++            if(timed_main && complete) ++completed_main_fits;
++            return complete;
+@@ -802,0 +825,2 @@
++    if(fraction && search_cap<200)
++        unsupported("--dtlx-boundary-wall-fraction requires at least 200 search evaluations after guide work");
+@@ -879 +903,2 @@
+-                if(cache_boundary_seed && !fit_eta) boundary_seed=output;
++                if(cache_boundary_seed && !fit_eta && (!fraction || !detail::CpuBudget::expired()))
++                    boundary_seed=output;
+@@ -924 +949 @@
+-                        controls.max_rounds=0;
++                        controls.max_rounds=fraction?1:0;
+@@ -926,0 +952,5 @@
++                        std::optional<ProgressSearch> progress_probe;
++                        if(fraction) {
++                            work.score=result.score;
++                            progress_probe.emplace(work,options.x_penalty>0 || eta_regularized?"penalized_joint_tree":"joint_tree_ml");
++                        }
+@@ -932,0 +963 @@
++                        if(profile.complete) eta_fitted=true;
+@@ -1015,0 +1047,3 @@
++            // The first score precedes the first safe stop in search_joint.
++            // Keep the same window through optional seeds and their refits.
++            if(fraction) cpu.start_boundary(boundary_deadline);
+@@ -1020,0 +1055,2 @@
++            const bool handoff=fraction && cpu.finish_boundary();
++            const auto boundary_work=incumbent.evaluations;
+@@ -1021,0 +1058,7 @@
++            if(fraction) {
++                boundary_wall["reached"]=handoff;
++                boundary_wall["elapsed_seconds"]=cpu.wall_elapsed();
++                boundary_wall["boundary_stop_reason"]=incumbent.stop_reason;
++                boundary_wall["boundary_evaluations"]=double(boundary_work);
++                boundary_wall["boundary_objective"]=std::isfinite(incumbent_objective)?Json(incumbent_objective):Json();
++            }
+@@ -1027,0 +1071,52 @@
++            }
++            // A second warmup or one large neighborhood can consume the
++            // rest of the run. Try X on the committed tree first. A partial
++            // profile is evidence of work only, never a replacement state.
++            if(handoff && !boundary_eta_start && !detail::CpuBudget::expired()) {
++                ProgressStage stage("dtlx_handoff_eta");
++                auto controls=search;
++                controls.max_rounds=1;
++                // Leave one trial for the ordinary main start and one for a
++                // full check of any improving fixed-rate profile.
++                controls.max_evaluations=std::min<std::size_t>(100,search_cap-boundary_work-1);
++                SearchResult work;
++                work.score=incumbent.score;
++                work.evaluation_allowance=controls.max_evaluations;
++                ProgressSearch observe(work,options.x_penalty>0 || eta_regularized || controls.mad_rooting?
++                                       "penalized_joint_tree":"joint_tree_ml");
++                const auto profile=profile_root_eta(incumbent.tree,*dtl,incumbent.score,0.,options.x_penalty,
++                    work.evaluations,controls.max_evaluations-1,search_model.eta_precision,
++                    search_model.eta_center,search_model.eta_hint);
++                bool accepted=false;
++                if(profile.complete && profile.eta>0. && profile.score.objective>incumbent_objective+1e-8 &&
++                   !detail::CpuBudget::expired()) {
++                    ++work.evaluations;
++                    auto checked=score_tree(incumbent.tree,sequence,dtl.get(),profile.eta,options.x_penalty,
++                                            search_model.eta_precision,search_model.eta_center);
++                    if(controls.mad_rooting) detail::apply_mad_root_weight(checked,incumbent.tree);
++                    if(!std::isfinite(checked.objective) || std::abs(checked.objective-profile.score.objective)>1e-7)
++                        throw Error(ExitCode::numerical,"DTLX handoff profile failed score verification");
++                    if(checked.objective>incumbent_objective+1e-8) {
++                        incumbent.score=work.score=checked;
++                        search_model.eta=profile.eta;
++                        accepted=true;
++                    }
++                }
++                // A completed but unverified improvement is not a fitted return value.
++                eta_fitted=eta_fitted || (profile.complete && (accepted ||
++                    (std::isfinite(incumbent_objective) && profile.score.objective<=incumbent_objective+1e-8)));
++                work.budget_exhausted=detail::CpuBudget::expired();
++                work.stop_reason=work.budget_exhausted?detail::CpuBudget::stop_reason():
++                                 profile.complete?"profile-complete":"profile-evaluation-limit";
++                record_stage("dtlx_handoff_eta",controls,work);
++                incumbent.evaluations+=work.evaluations;
++                incumbent.root_eta_evaluations+=profile.evaluations;
++                incumbent.trace.push_back("{\"schema_version\":\"0.1.0\",\"software_version\":"+json_string(software_version)+
++                    ",\"model_id\":\"search-cached-verified\",\"action\":\"dtlx-handoff-eta\",\"evaluation\":"+
++                    std::to_string(incumbent.evaluations)+",\"objective\":"+number(incumbent.score.objective)+"}");
++                boundary_wall["profile"]=Json::Object{
++                    {"evaluations",double(profile.evaluations)},{"positive_eta_tested",profile.evaluations>=2},
++                    {"complete",profile.complete},{"accepted",accepted},
++                    {"best_eta",std::isfinite(profile.score.objective)?Json(profile.eta):Json()},
++                    {"best_objective",std::isfinite(profile.score.objective)?Json(profile.score.objective):Json()},
++                    {"verification_evaluations",double(work.evaluations-profile.evaluations)}};
+@@ -1040,0 +1136 @@
++                timed_main=fraction.has_value();
+@@ -1041,0 +1138,6 @@
++                timed_main=false;
++                if(fraction) {
++                    boundary_wall["main_started"]=true;
++                    boundary_wall["main_fits_started"]=double(main_fits);
++                    boundary_wall["main_fits_completed"]=double(completed_main_fits);
++                }
+@@ -1088 +1190 @@
+-                dtlx_initialization="{\"policy\":"+json_string(report.reconciliation=="DLX"?"adaptive_full_DL_with_sequence_seed_then_root_eta_profiled_DLX":"adaptive_full_DTL_with_sequence_seed_then_root_eta_profiled_DTLX")+",\"boundary_evaluations\":"+std::to_string(incumbent.evaluations)+",\"boundary_evaluation_cap\":"+std::to_string(boundary_options.max_evaluations)+",\"boundary_sequence_seed\":"+boundary_seed_diagnostics+",\"boundary_stop_reason\":"+json_string(incumbent.stop_reason)+",\"boundary_objective\":"+number(incumbent_objective)+",\"positive_start_eta\":0.2,\"positive_start_evaluations\":"+std::to_string(positive_evaluations)
++                dtlx_initialization="{\"policy\":"+json_string(report.reconciliation=="DLX"?"adaptive_full_DL_with_sequence_seed_then_root_eta_profiled_DLX":"adaptive_full_DTL_with_sequence_seed_then_root_eta_profiled_DTLX")+",\"boundary_evaluations\":"+std::to_string(boundary_work)+",\"boundary_evaluation_cap\":"+std::to_string(boundary_options.max_evaluations)+",\"boundary_sequence_seed\":"+boundary_seed_diagnostics+",\"boundary_stop_reason\":"+json_string(incumbent.stop_reason)+",\"boundary_objective\":"+number(incumbent_objective)+",\"positive_start_eta\":0.2,\"positive_start_evaluations\":"+std::to_string(positive_evaluations)
+@@ -1443,0 +1546 @@
++    if(fraction) out<<",\"dtlx_boundary_wall\":"<<Json(boundary_wall).dump();
+@@ -1452 +1555 @@
+-            {"eta_policy",std::string(policy)},{"eta_estimated",ml && options.input.x_rate=="auto"},
++            {"eta_policy",std::string(policy)},{"eta_estimated",ml && options.input.x_rate=="auto" && (!fraction || eta_fitted)},
+--- a/src/cli/main.cpp
++++ b/src/cli/main.cpp
+@@ -41,0 +42 @@
++             [--dtlx-boundary-wall-fraction FRACTION]
+@@ -134,0 +136,4 @@
++--dtlx-boundary-wall-fraction F (0 < F < 1) hands the current eta-zero tree
++to an incumbent eta profile and main search at F times this wall allowance.
++Requires DTLX ML infer, automatic eta, root eta profiling and >=200 search evaluations.
++The handoff is cooperative. All stages share the original limits.
+@@ -187 +192 @@
+-        const std::set<std::string> analysis_options{"--initial-model","--initial-model-file","--initial-model-mode","--write-model","--omega","--codon-frequencies","--root-model","--root-cycles","--terminal-nni","--root-evidence","--event-support","--support-roots","--support-seed","--support-draws","--mad-rooting","--mad-branch-newton","--mad-branch-brent","--event-stability","--event-decoder","--event-candidates","--event-x-beta","--event-inference","--event-draws","--event-refit-rounds","--event-seed","--parameter-mode","--rate-optimizer","--traceback-mode","--dtl-parameters","--root-search","--max-evaluations","--max-rounds","--max-cpu-seconds","--max-wall-seconds","--branch-optimization","--freerate-scale-step","--prefix","--force","--threads","--seed","--frequencies","--exchangeabilities","--kappa","--gamma-shape","--free-rate-rates","--free-rate-weights","--invariant-fraction","--topology-moves","--nni-batching","--positive-start-tree","--nni-prefit","--spr-staging","--spr-stop-gain","--spr-batching","--spr-radius","--candidate-refinements","--sequence-seed","--root-eta-profile","--root-support","--root-cache-mib","--inside-cache-mib","--x-penalty","--x-scope-profile","--x-root-mixture","--x-posterior","--x-draws","--conversion-local-nni","--conversion-refit","--conversion-ancestry","--conversion-guide","--conversion-search","--conversion-profile","--conversion-mean-length","--conversion-distance","--local-msc","--local-msc-mean","--local-msc-windows","--msc-eta","--msc-eta-strength","--memory-limit","--profile-timing","--progress-log","--progress-interval"};
++        const std::set<std::string> analysis_options{"--initial-model","--initial-model-file","--initial-model-mode","--write-model","--omega","--codon-frequencies","--root-model","--root-cycles","--terminal-nni","--root-evidence","--event-support","--support-roots","--support-seed","--support-draws","--mad-rooting","--mad-branch-newton","--mad-branch-brent","--event-stability","--event-decoder","--event-candidates","--event-x-beta","--event-inference","--event-draws","--event-refit-rounds","--event-seed","--parameter-mode","--rate-optimizer","--traceback-mode","--dtl-parameters","--root-search","--max-evaluations","--max-rounds","--max-cpu-seconds","--max-wall-seconds","--dtlx-boundary-wall-fraction","--branch-optimization","--freerate-scale-step","--prefix","--force","--threads","--seed","--frequencies","--exchangeabilities","--kappa","--gamma-shape","--free-rate-rates","--free-rate-weights","--invariant-fraction","--topology-moves","--nni-batching","--positive-start-tree","--nni-prefit","--spr-staging","--spr-stop-gain","--spr-batching","--spr-radius","--candidate-refinements","--sequence-seed","--root-eta-profile","--root-support","--root-cache-mib","--inside-cache-mib","--x-penalty","--x-scope-profile","--x-root-mixture","--x-posterior","--x-draws","--conversion-local-nni","--conversion-refit","--conversion-ancestry","--conversion-guide","--conversion-search","--conversion-profile","--conversion-mean-length","--conversion-distance","--local-msc","--local-msc-mean","--local-msc-windows","--msc-eta","--msc-eta-strength","--memory-limit","--profile-timing","--progress-log","--progress-interval"};
+@@ -400,0 +406 @@
++            else if(name=="--dtlx-boundary-wall-fraction") analysis->dtlx_boundary_wall_fraction=aioi::parse_number(value,name);
+--- a/src/numerics/progress.cpp
++++ b/src/numerics/progress.cpp
+@@ -47 +47 @@
+-    std::optional<double> wall_budget_remaining=detail::CpuBudget::wall_remaining();
++    std::optional<double> wall_budget_remaining=detail::CpuBudget::global_wall_remaining();
+@@ -192 +192,2 @@
+-            value.budget_exhausted=result.budget_exhausted;value.stop_reason=result.stop_reason;
++            value.budget_exhausted=result.budget_exhausted && !detail::CpuBudget::boundary_reached();
++            value.stop_reason=result.stop_reason;
+--- a/tests/integration/analysis_contract.cmake
++++ b/tests/integration/analysis_contract.cmake
+@@ -571,0 +572,94 @@
++# A sub-tick boundary expires at the first scored checkpoint. The real
++# wall and CPU clocks still allow the regular search to spend its work cap.
++set(share_input --species-tree "${eta_dir}/species.nwk" --gene-tree "${eta_dir}/start.nwk"
++    --mapping "${eta_dir}/mapping.tsv" --alignment "${eta_dir}/gain.fa" --datatype dna --model JC)
++set(share_ml ${share_input} --reconciliation DTLX --parameter-mode ml --x-rate auto)
++set(share --dtlx-boundary-wall-fraction)
++foreach(value 0 1 -0.01 1.001 nan inf bogus)
++    expect_exit(2 infer ${share_ml} --max-wall-seconds 60 ${share} ${value})
++endforeach()
++expect_exit(2 infer ${share_ml} --max-wall-seconds 60 ${share})
++expect_exit(2 infer ${share_ml} --max-wall-seconds 60 ${share} .4 ${share} .7)
++expect_exit(3 evaluate ${share_ml} ${share} .4)
++expect_exit(3 infer ${share_ml} ${share} .4)
++set(window --max-wall-seconds 60 ${share} .4)
++expect_exit(3 infer ${share_input} ${window} --reconciliation DLX)
++expect_exit(3 infer ${share_input} ${window} --reconciliation DTL)
++expect_exit(3 infer ${share_input} ${window} --reconciliation DTLX --x-rate fixed:0.1)
++expect_exit(3 infer ${share_input} ${window} --reconciliation DTLX --parameter-mode fixed)
++expect_exit(3 infer ${share_ml} ${window} --root-eta-profile off)
++expect_exit(3 infer ${share_ml} ${window} --max-evaluations 199)
++expect_exit(6 infer ${share_ml} ${window} --max-cpu-seconds 1e-12)
++string(JSON stop GET "${last_output}" search stop_reason)
++string(JSON charged GET "${last_output}" search evaluations)
++string(JSON handoff GET "${last_output}" dtlx_boundary_wall reached)
++if(NOT stop STREQUAL "max-cpu-seconds" OR charged OR handoff)
++    message(FATAL_ERROR "No-scored-state CPU expiry was lost")
++endif()
++set(short_fit infer ${share_ml} --max-evaluations 200 --max-rounds 1 --max-wall-seconds 60
++    --max-cpu-seconds 60 --root-support off --sequence-seed off --terminal-nni on)
++expect_exit(6 ${short_fit})
++string(JSON missing ERROR_VARIABLE absent GET "${last_output}" dtlx_boundary_wall)
++if(NOT absent)
++    message(FATAL_ERROR "An ordinary fit reported an opt-in policy")
++endif()
++set(ordinary "${last_output}")
++expect_exit(6 ${short_fit} ${share} .7)
++string(JSON handoff GET "${last_output}" dtlx_boundary_wall reached)
++if(handoff)
++    message(FATAL_ERROR "Evaluation exhaustion was misreported as a timed handoff")
++endif()
++foreach(field scores model search search_budget outputs dtlx_initialization)
++    string(JSON a GET "${ordinary}" ${field})
++    string(JSON b GET "${last_output}" ${field})
++    if(NOT a STREQUAL b)
++        message(FATAL_ERROR "Nonbinding handoff changed ${field}")
++    endif()
++endforeach()
++foreach(penalty 0 10000)
++    expect_exit(6 ${short_fit} ${share} 1e-15 --x-penalty ${penalty} --prefix "${work}/share"
++        --progress-log "${work}/share.progress" --force)
++    string(JSON timing GET "${last_output}" dtlx_boundary_wall)
++    string(JSON hit GET "${timing}" reached)
++    string(JSON started GET "${timing}" main_started)
++    string(JSON share_complete GET "${timing}" profile complete)
++    string(JSON positive GET "${timing}" profile positive_eta_tested)
++    string(JSON accepted GET "${timing}" profile accepted)
++    string(JSON checks GET "${timing}" profile verification_evaluations)
++    string(JSON trials GET "${timing}" profile evaluations)
++    string(JSON before GET "${timing}" boundary_objective)
++    string(JSON after GET "${last_output}" scores objective_value)
++    string(JSON eta GET "${last_output}" model eta)
++    string(JSON stages GET "${last_output}" search_budget stages)
++    string(JSON reason GET "${stages}" 0 stop_reason)
++    string(JSON first GET "${stages}" 0 evaluations)
++    string(JSON probe GET "${stages}" 1 evaluations)
++    string(JSON main GET "${stages}" 2 evaluations)
++    string(JSON total GET "${last_output}" search evaluations)
++    string(JSON stop GET "${last_output}" search stop_reason)
++    string(JSON terminal GET "${last_output}" terminal_nni status)
++    string(JSON limit GET "${last_output}" wall_budget limit_seconds)
++    math(EXPR charge "${first}+${probe}+${main}")
++    math(EXPR profile_cost "${trials}+${checks}")
++    file(STRINGS "${work}/share.search.jsonl" trace REGEX [=["action":"dtlx-handoff-eta"]=])
++    file(STRINGS "${work}/share.progress" progress REGEX [=["budget_exhausted":false,"stop_reason":"dtlx-boundary-wall-fraction"]=])
++    if(NOT hit OR NOT started OR NOT share_complete OR NOT positive OR NOT trace OR NOT progress OR
++       NOT reason STREQUAL "dtlx-boundary-wall-fraction" OR NOT first EQUAL 1 OR
++       NOT probe EQUAL profile_cost OR NOT charge EQUAL total OR NOT total EQUAL 200 OR
++       NOT stop STREQUAL "max-evaluations" OR NOT limit EQUAL 60 OR after LESS before OR
++       NOT terminal STREQUAL "ordinary_budget_exhausted")
++        message(FATAL_ERROR "Timed handoff lost the incumbent, ledger or global stop")
++    endif()
++    if((penalty EQUAL 0 AND (NOT accepted OR NOT checks EQUAL 1 OR NOT eta GREATER 0)) OR
++       (penalty GREATER 0 AND (accepted OR checks OR NOT eta EQUAL 0)))
++        message(FATAL_ERROR "Only a verified penalized improvement can change eta")
++    endif()
++endforeach()
++expect_exit(0 infer ${eta_gain} --max-wall-seconds 60 ${share} 1e-15)
++string(JSON completed GET "${last_output}" dtlx_boundary_wall main_fits_completed)
++string(JSON terminal GET "${last_output}" terminal_nni status)
++string(JSON stop GET "${last_output}" search stop_reason)
++if(NOT completed OR NOT terminal STREQUAL "complete" OR NOT stop STREQUAL "no-improving-tested-move")
++    message(FATAL_ERROR "The internal deadline prevented ordinary fitting or terminal search")
++endif()
++
+--- a/tests/unit/cpu_budget_tests.cpp
++++ b/tests/unit/cpu_budget_tests.cpp
+@@ -46,0 +47,25 @@
++    {
++        cpu_now=wall_now=0;
++        CpuBudget shared(8,cpu_clock,10,wall_clock);
++        cpu_now=1;wall_now=2;
++        shared.start_boundary(4);
++        require(CpuBudget::wall_remaining()==2 && CpuBudget::global_wall_remaining()==8,
++                "workers and progress must distinguish local and global time");
++        wall_now=4;
++        require(CpuBudget::expired() && std::string(CpuBudget::stop_reason())=="dtlx-boundary-wall-fraction",
++                "the boundary must include initialization");
++        require(shared.finish_boundary() && !CpuBudget::expired() && CpuBudget::wall_remaining()==6,
++                "handoff must release only the local deadline");
++        cpu_now=8;
++        require(CpuBudget::expired() && std::string(CpuBudget::stop_reason())=="max-cpu-seconds",
++                "handoff reset charged CPU");
++    }
++    for(bool wall_first:{false,true}) {
++        cpu_now=wall_now=0;
++        CpuBudget shared(3,cpu_clock,10,wall_clock);
++        shared.start_boundary(4);
++        cpu_now=3;wall_now=wall_first?10:4;
++        const std::string reason=wall_first?"max-wall-seconds":"max-cpu-seconds";
++        require(CpuBudget::expired() && CpuBudget::stop_reason()==reason && !shared.finish_boundary() &&
++                CpuBudget::expired() && CpuBudget::stop_reason()==reason,"local stop masked a binding global limit");
++    }
+@@ -65,0 +91,41 @@
++    // Expiry on return from a fit must interrupt the next sweep, even
++    // when the optimizer itself finished and the next round has not begun.
++    {
++        aioi::SequenceLikelihood sequence(alignment,model);
++        aioi::SearchModel search{sequence};
++        aioi::SearchOptions options;
++        options.max_rounds=100;
++        options.max_evaluations=100000;
++        cpu_now=wall_now=0;
++        CpuBudget budget({},cpu_clock,10,wall_clock);
++        budget.start_boundary(4);
++        search.fit_parameters=[](const auto&,auto&,auto&,auto) {wall_now=4;return true;};
++        const auto fit=aioi::search_joint(tree,search,options);
++        require(fit.stop_reason=="dtlx-boundary-wall-fraction" && budget.finish_boundary() &&
++                !CpuBudget::expired(),"deadline crossed during a completed fit was lost");
++        aioi::SequenceLikelihood fresh(alignment,model,false);
++        require(std::abs(fresh.evaluate(fit.tree)-fit.score.objective)<1e-7,"post-fit tree and score disagree");
++    }
++    // Interrupt initialization, branch work and unrestricted SPR at real
++    // search polls. Resume from the returned tree under the original clock.
++    for(bool branches:{false,true}) for(unsigned stop:{1,8,21,45}) {
++        aioi::SequenceLikelihood sequence(alignment,model);
++        aioi::SearchOptions options;
++        options.max_rounds=100;options.max_evaluations=100000;
++        options.optimize_branches=branches;options.topology_moves="spr";options.root_search="fixed";
++        ticks=0;
++        CpuBudget budget({},cpu_clock,1000,step_clock);
++        budget.start_boundary(stop);
++        const auto first=aioi::search_nni(tree,sequence,nullptr,0,options);
++        require(first.stop_reason=="dtlx-boundary-wall-fraction" && first.evaluations>=1 &&
++                budget.finish_boundary() && !CpuBudget::expired(),"lost partial incumbent at handoff");
++        aioi::SequenceLikelihood fresh(alignment,model,false);
++        require(std::abs(fresh.evaluate(first.tree)-first.score.objective)<1e-7,"boundary score mismatch");
++        options.max_evaluations=2;
++        const auto next=aioi::search_nni(first.tree,sequence,nullptr,0,options);
++        require(next.stop_reason=="max-evaluations" && next.score.objective>=first.score.objective-1e-7,
++                "main search failed to resume with the incumbent");
++        ticks=1000;
++        require(CpuBudget::expired() && std::string(CpuBudget::stop_reason())=="max-wall-seconds",
++                "handoff moved the global wall deadline");
++    }
