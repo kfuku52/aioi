@@ -39,6 +39,7 @@ Usage:
   aioi infer [evaluate options] [--root-search adaptive|all|fixed]
              [--rate-optimizer legacy|analytic] [--traceback-mode off|viterbi_derivation]
              [--max-evaluations N] [--max-rounds N] [--max-cpu-seconds SECONDS] [--max-wall-seconds SECONDS]
+             [--dtlx-boundary-wall-fraction FRACTION]
              (explicit evaluation cap up to 1000000000000 on 64-bit builds)
              [--branch-optimization on|off] [--topology-moves nni|spr] [--nni-batching on|off|positive-start]
              [--freerate-scale-step on|off]
@@ -132,6 +133,10 @@ Root adaptive/all currently scans all edges. SPR radius 0 means all distances.
 Inference budgets default to automatic leaf-count and round-work sizing; explicit limits are binding.
 --max-cpu-seconds limits shared process CPU time from inference initialization.
 --max-wall-seconds limits monotonic elapsed time across all search threads.
+--dtlx-boundary-wall-fraction F (0 < F < 1) hands the current eta-zero tree
+to an incumbent eta profile and main search at F times this wall allowance.
+Requires DTLX ML infer, automatic eta, root eta profiling and >=200 search evaluations.
+The handoff is cooperative. All stages share the original limits.
 A time-limited fit is independently rescored (exit 6). Final reporting uses extra CPU.
 Sequence-only SPR defaults to radius 4. Reconciliation searches default to 0.
 Root cache defaults to 128 MiB; 0 disables retained directions. Its accounting
@@ -184,7 +189,7 @@ aioi::ValidationOptions arguments(int argc, char** argv,aioi::AnalysisOptions* a
             name.erase(2,5); // Canonicalise legacy aliases before duplicate checking.
         if (!seen.insert(name).second) aioi::invalid("Duplicate option: " + name);
         const std::set<std::string> supported{"--species-tree","--gene-tree","--alignment","--mapping","--datatype","--model","--species-quality","--species-metadata","--species-units","--dtl-mode","--reconciliation","--discordance-model","--x-rate","--origin","--ascertainment","--default-detection","--fragmented-weight","--stem-length","--time-unit","--undated-branch-model","--dated-max-step"};
-        const std::set<std::string> analysis_options{"--initial-model","--initial-model-file","--initial-model-mode","--write-model","--omega","--codon-frequencies","--root-model","--root-cycles","--terminal-nni","--root-evidence","--event-support","--support-roots","--support-seed","--support-draws","--mad-rooting","--mad-branch-newton","--mad-branch-brent","--event-stability","--event-decoder","--event-candidates","--event-x-beta","--event-inference","--event-draws","--event-refit-rounds","--event-seed","--parameter-mode","--rate-optimizer","--traceback-mode","--dtl-parameters","--root-search","--max-evaluations","--max-rounds","--max-cpu-seconds","--max-wall-seconds","--branch-optimization","--freerate-scale-step","--prefix","--force","--threads","--seed","--frequencies","--exchangeabilities","--kappa","--gamma-shape","--free-rate-rates","--free-rate-weights","--invariant-fraction","--topology-moves","--nni-batching","--positive-start-tree","--nni-prefit","--spr-staging","--spr-stop-gain","--spr-batching","--spr-radius","--candidate-refinements","--sequence-seed","--root-eta-profile","--root-support","--root-cache-mib","--inside-cache-mib","--x-penalty","--x-scope-profile","--x-root-mixture","--x-posterior","--x-draws","--conversion-local-nni","--conversion-refit","--conversion-ancestry","--conversion-guide","--conversion-search","--conversion-profile","--conversion-mean-length","--conversion-distance","--local-msc","--local-msc-mean","--local-msc-windows","--msc-eta","--msc-eta-strength","--memory-limit","--profile-timing","--progress-log","--progress-interval"};
+        const std::set<std::string> analysis_options{"--initial-model","--initial-model-file","--initial-model-mode","--write-model","--omega","--codon-frequencies","--root-model","--root-cycles","--terminal-nni","--root-evidence","--event-support","--support-roots","--support-seed","--support-draws","--mad-rooting","--mad-branch-newton","--mad-branch-brent","--event-stability","--event-decoder","--event-candidates","--event-x-beta","--event-inference","--event-draws","--event-refit-rounds","--event-seed","--parameter-mode","--rate-optimizer","--traceback-mode","--dtl-parameters","--root-search","--max-evaluations","--max-rounds","--max-cpu-seconds","--max-wall-seconds","--dtlx-boundary-wall-fraction","--branch-optimization","--freerate-scale-step","--prefix","--force","--threads","--seed","--frequencies","--exchangeabilities","--kappa","--gamma-shape","--free-rate-rates","--free-rate-weights","--invariant-fraction","--topology-moves","--nni-batching","--positive-start-tree","--nni-prefit","--spr-staging","--spr-stop-gain","--spr-batching","--spr-radius","--candidate-refinements","--sequence-seed","--root-eta-profile","--root-support","--root-cache-mib","--inside-cache-mib","--x-penalty","--x-scope-profile","--x-root-mixture","--x-posterior","--x-draws","--conversion-local-nni","--conversion-refit","--conversion-ancestry","--conversion-guide","--conversion-search","--conversion-profile","--conversion-mean-length","--conversion-distance","--local-msc","--local-msc-mean","--local-msc-windows","--msc-eta","--msc-eta-strength","--memory-limit","--profile-timing","--progress-log","--progress-interval"};
         if (!supported.contains(name)&&(!analysis||!analysis_options.contains(name))) aioi::unsupported("Unsupported option: " + name);
         if(analysis&&name=="--force") {analysis->force=true;continue;}
         if(analysis&&name=="--mad-rooting") {analysis->search.mad_rooting=true;continue;}
@@ -398,6 +403,7 @@ aioi::ValidationOptions arguments(int argc, char** argv,aioi::AnalysisOptions* a
             }
             else if(name=="--x-penalty") {const double n=aioi::parse_number(value,name);if(n<0||n>1e6) aioi::invalid("x-penalty must be in [0,1000000]");analysis->x_penalty=n;}
             else if(name=="--max-cpu-seconds") analysis->max_cpu_seconds=aioi::parse_number(value,name);
+            else if(name=="--dtlx-boundary-wall-fraction") analysis->dtlx_boundary_wall_fraction=aioi::parse_number(value,name);
             else if(name=="--max-wall-seconds") analysis->max_wall_seconds=aioi::parse_number(value,name);
             else if(name=="--max-evaluations"||name=="--max-rounds") {
                 // Leave headroom for the DTLX boundary budget's multiply by3.

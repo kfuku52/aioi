@@ -123,6 +123,29 @@ an unscored receipt. Existing outputs require `--force`.
 [Inference budgets and stop diagnostics](docs/file_formats.md#inference-budgets) ·
 [Quick and large-family R4 benchmarks](benchmarks/cpu_budget_r4/README.md).
 
+If a wall limit repeatedly leaves DTLX at η = 0, you can test an
+**experimental** handoff. For this 1,200 s example, set the shell variable
+`F` to a fraction strictly between 0 and 1.
+
+```sh
+build/aioi infer --species-tree examples/species.nwk --gene-tree examples/initial_gene.nwk \
+  --alignment examples/family.dna.fasta --mapping examples/gene_to_species.tsv \
+  --datatype dna --model JC --reconciliation DTLX --parameter-mode ml --x-rate auto \
+  --max-wall-seconds 1200 --dtlx-boundary-wall-fraction "$F" --progress-log run.progress.jsonl
+```
+
+Keep root η profiling enabled, conversion search off and at least 200
+search evaluations after guide work. At the first safe poll after F × 1,200
+seconds from analysis entry, aioi can try η on the current tree before
+continuing joint search. All stages share the original limits.
+
+For the default comparison, omit the fraction and use a fresh log path.
+Earlier handoff can leave less time for topology and branch optimization,
+lower the likelihood and worsen tree accuracy. Inspect `dtlx_boundary_wall`,
+`search.stop_reason` and the exit code. A completed η profile does not
+establish joint convergence. See [progress and output fields](docs/file_formats.md#experimental-dtlx-boundary-handoff)
+and the [validation results](docs/validation/dtlx-boundary-share-adoption-20261225.md).
+
 DLX and DTLX estimate eta on the copy tree even if all copies map to
 one species. `--x-rate auto-copy` is an alias of `auto`. Use
 `--x-rate fixed:0` to exclude X from the primary fit. A positive eta

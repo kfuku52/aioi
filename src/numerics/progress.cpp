@@ -44,7 +44,7 @@ struct Snapshot {
     bool has_score=false,has_round_delta=false,budget_exhausted=false;
     double round_delta=0;
     std::optional<double> cpu=detail::CpuBudget::snapshot();
-    std::optional<double> wall_budget_remaining=detail::CpuBudget::wall_remaining();
+    std::optional<double> wall_budget_remaining=detail::CpuBudget::global_wall_remaining();
     std::optional<WorkSnapshot> work;
     int exit_code=-1;
     Clock::time_point observed=Clock::now();
@@ -189,7 +189,8 @@ void ProgressSession::publish(std::string_view action,bool force,bool refresh) n
             const auto& result=search_->result_;value.scope="search";value.search_id=search_->id_;value.round=result.rounds;
             value.evaluations=result.evaluations;value.total+=result.evaluations;value.score=result.score;value.has_score=result.evaluations!=0;
             value.kind=search_->objective_kind_;value.accepted=result.accepted_moves;value.branch_updates=result.branch_updates;
-            value.budget_exhausted=result.budget_exhausted;value.stop_reason=result.stop_reason;
+            value.budget_exhausted=result.budget_exhausted && !detail::CpuBudget::boundary_reached();
+            value.stop_reason=result.stop_reason;
             value.has_round_delta=search_->round_started_;value.round_delta=result.score.objective-search_->round_start_;
         }
         if(work_) {

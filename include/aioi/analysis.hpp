@@ -61,6 +61,7 @@ struct AnalysisOptions {
     bool beta_profile=false;
     std::optional<std::filesystem::path> x_posterior;
     std::optional<std::size_t> x_draws;
+    std::optional<double> dtlx_boundary_wall_fraction;
 };
 int run_analysis(const AnalysisOptions&,bool infer);
 }

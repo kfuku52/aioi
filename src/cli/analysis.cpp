@@ -263,6 +263,12 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
     if(!infer && requested.max_wall_seconds) unsupported("max-wall-seconds is an infer option");
     detail::CpuBudget cpu(requested.max_cpu_seconds,detail::process_cpu_seconds,requested.max_wall_seconds);
     auto options=requested;
+    const auto fraction=options.dtlx_boundary_wall_fraction;
+    if(fraction) {
+        if(!(*fraction>0. && *fraction<1.)) invalid("--dtlx-boundary-wall-fraction must be in (0,1)");
+        if(!infer || !options.max_wall_seconds)
+            unsupported("--dtlx-boundary-wall-fraction requires infer with --max-wall-seconds");
+    }
     if(options.search.freerate_scale_step && (options.max_cpu_seconds || options.memory_limit))
         unsupported("--freerate-scale-step on cannot be combined with --max-cpu-seconds or --memory-limit");
     if(options.memory_limit) {
@@ -417,6 +423,11 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
        options.search.spr_stop_gain>0 || options.local_msc=="select" || !options.search.candidate_refinements ||
        options.search.mad_rooting || options.x_penalty!=0 || (supplied("--nni-batching") && options.search.nni_batching)))
         unsupported("Conversion selection requires infer with fixed parameters or --conversion-refit on, rooted NNI or SPR, positive candidate refinements, no batching, MSC selection, early SPR stop or penalties");
+    if(fraction && (!ml || report.reconciliation!="DTLX" || options.input.x_rate!="auto" ||
+                    !options.root_eta_profile || select_conversion))
+        unsupported("--dtlx-boundary-wall-fraction requires automatic DTLX ML with root eta profiling and no conversion search");
+    if(fraction && options.search.max_evaluations<200)
+        unsupported("--dtlx-boundary-wall-fraction requires at least 200 search evaluations");
     const bool loss_model = report.reconciliation=="DTLX" && constant_undated;
     const bool terminal_eligible=infer && loss_model && report.alignment.datatype==Datatype::dna &&
         report.model.asrv=="constant" && !report.model.invariant && !options.memory_limit &&
@@ -640,6 +651,10 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
         if(!options.progress_log->parent_path().empty()) std::filesystem::create_directories(options.progress_log->parent_path());
         progress=std::make_unique<ProgressSession>(*options.progress_log,options.progress_interval,options.search.max_evaluations,options.force);
     }
+    const double boundary_deadline=fraction ? *fraction * *options.max_wall_seconds : 0.;
+    Json::Object boundary_wall;
+    if(fraction) boundary_wall={{"fraction",*fraction},{"deadline_seconds",boundary_deadline},
+                                {"reached",false},{"main_started",false}};
     auto no_scored_state=[&] {
         const double search_cpu=cpu.elapsed(),search_wall=cpu.wall_elapsed();
         std::ostringstream out;
@@ -654,6 +669,7 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
                <<",\"overshoot_seconds\":"<<number(std::max(0.,elapsed-limit))
                <<",\"verification_seconds\":0,\"through_report_seconds\":"<<number(total)<<"}";
         };
+        if(fraction) out<<",\"dtlx_boundary_wall\":"<<Json(boundary_wall).dump();
         if(options.max_cpu_seconds) add_limit("cpu_budget",*options.max_cpu_seconds,search_cpu,cpu.elapsed());
         if(options.max_wall_seconds) add_limit("wall_budget",*options.max_wall_seconds,search_wall,cpu.wall_elapsed());
         out<<"}\n";
@@ -699,6 +715,8 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
         !options.memory_limit && !options.max_cpu_seconds && options.threads >= 8 &&
         r4 && report.species_tree.nodes.size() == 1999;
     bool ordinary_eta_zero_boundary = false;
+    bool timed_main=false,eta_fitted=false;
+    std::size_t main_fits=0,completed_main_fits=0;
     SearchModel search_model{sequence,dtl.get(),eta,{},{}};
     search_model.eta_penalty=options.x_penalty;
     search_model.profile_root_eta=options.root_eta_profile&&ml&&reconciliation_has_x1(report.reconciliation)&&options.input.x_rate=="auto";
@@ -742,7 +760,11 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
         };
         search_model.fit_parameters=[&](const Tree& t,JointScore& s,std::size_t& n,std::size_t budget) {
             if(options.conversion_refit) return estimator->fit_reconciliation(t,s,n,budget);
-            return estimator->fit(t,s,n,budget);
+            if(timed_main) ++main_fits;
+            const bool complete=estimator->fit(t,s,n,budget);
+            if(fraction && complete && search_model.profile_root_eta) eta_fitted=true;
+            if(timed_main && complete) ++completed_main_fits;
+            return complete;
         };
     }
     std::unique_ptr<LocalMscGuide> local_guide;double local_profile_seconds=0;
@@ -800,6 +822,8 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
         options.search.prefer_full_dtlx_root_cache=true;
     }
     auto effective_search=options.search;effective_search.max_evaluations=search_cap;
+    if(fraction && search_cap<200)
+        unsupported("--dtlx-boundary-wall-fraction requires at least 200 search evaluations after guide work");
     if(explicit_positive_tree && search_cap<200)
         unsupported("--positive-start-tree requires at least 200 evaluations");
     if(options.batch_nni_positive_start_only) {
@@ -876,7 +900,8 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
                 record_stage("sequence_seed",seed_options,fitted);
                 physical_seed_evaluations=fitted.evaluations;
                 SequenceSeed output{std::move(fitted.tree),fitted.evaluations,seed_options.max_evaluations};
-                if(cache_boundary_seed && !fit_eta) boundary_seed=output;
+                if(cache_boundary_seed && !fit_eta && (!fraction || !detail::CpuBudget::expired()))
+                    boundary_seed=output;
                 return output;
             }();
             seed_evaluations=seed.evaluations;
@@ -921,15 +946,21 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
                         ProgressStage stage("sequence_seed_eta_probe");
                         auto controls=probe_options;
                         controls.max_evaluations=eta_probe_cap;
-                        controls.max_rounds=0;
+                        controls.max_rounds=fraction?1:0;
                         SearchResult work;
                         work.evaluation_allowance=controls.max_evaluations;
+                        std::optional<ProgressSearch> progress_probe;
+                        if(fraction) {
+                            work.score=result.score;
+                            progress_probe.emplace(work,options.x_penalty>0 || eta_regularized?"penalized_joint_tree":"joint_tree_ml");
+                        }
                         const auto profile=profile_root_eta(result.tree,*dtl,result.score,first_eta,
                             options.x_penalty,work.evaluations,controls.max_evaluations,
                             search_model.eta_precision,search_model.eta_center,search_model.eta_hint);
                         work.stop_reason=profile.complete?"profile-complete":
                             (detail::CpuBudget::expired()?detail::CpuBudget::stop_reason():"max-evaluations");
                         record_stage("sequence_seed_eta_probe",controls,work);
+                        if(profile.complete) eta_fitted=true;
                         eta_probe_evaluations=work.evaluations;
                         probe_evaluations+=work.evaluations;
                         result.root_eta_evaluations+=work.evaluations;
@@ -1013,18 +1044,82 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
                 !search.spr_staging && !search.spr_expand_on_stall && !search.spr_batching &&
                 search.spr_radius == 0 && !search.mad_rooting && !tree.unrooted;
             if (lg_prefit_profiles) detail::set_prefit_lg_branch_profile_avx(sequence, true);
+            // The first score precedes the first safe stop in search_joint.
+            // Keep the same window through optional seeds and their refits.
+            if(fraction) cpu.start_boundary(boundary_deadline);
             ordinary_eta_zero_boundary = true;
             auto incumbent=tracked_search(std::move(tree),search_model,boundary_options,"dtlx_eta0_boundary");
             ordinary_eta_zero_boundary = false;
             if (lg_prefit_profiles) detail::set_prefit_lg_branch_profile_avx(sequence, false);
             run_sequence_seed(incumbent,boundary_options,0,false);
+            const bool handoff=fraction && cpu.finish_boundary();
+            const auto boundary_work=incumbent.evaluations;
             const double incumbent_objective=incumbent.score.objective;
+            if(fraction) {
+                boundary_wall["reached"]=handoff;
+                boundary_wall["elapsed_seconds"]=cpu.wall_elapsed();
+                boundary_wall["boundary_stop_reason"]=incumbent.stop_reason;
+                boundary_wall["boundary_evaluations"]=double(boundary_work);
+                boundary_wall["boundary_objective"]=std::isfinite(incumbent_objective)?Json(incumbent_objective):Json();
+            }
             if(boundary_eta_start) {
                 incumbent.score=boundary_eta_start->score;
                 search_model.eta=boundary_eta_start->eta;
                 incumbent.trace.push_back("{\"schema_version\":\"0.1.0\",\"software_version\":"+json_string(software_version)+
                     ",\"model_id\":\"search-cached-verified\",\"action\":\"sequence-seed-eta-profile\",\"evaluation\":"+
                     std::to_string(incumbent.evaluations)+",\"objective\":"+number(incumbent.score.objective)+"}");
+            }
+            // A second warmup or one large neighborhood can consume the
+            // rest of the run. Try X on the committed tree first. A partial
+            // profile is evidence of work only, never a replacement state.
+            if(handoff && !boundary_eta_start && !detail::CpuBudget::expired()) {
+                ProgressStage stage("dtlx_handoff_eta");
+                auto controls=search;
+                controls.max_rounds=1;
+                // Leave one trial for the ordinary main start and one for a
+                // full check of any improving fixed-rate profile.
+                controls.max_evaluations=std::min<std::size_t>(100,search_cap-boundary_work-1);
+                SearchResult work;
+                work.score=incumbent.score;
+                work.evaluation_allowance=controls.max_evaluations;
+                ProgressSearch observe(work,options.x_penalty>0 || eta_regularized || controls.mad_rooting?
+                                       "penalized_joint_tree":"joint_tree_ml");
+                const auto profile=profile_root_eta(incumbent.tree,*dtl,incumbent.score,0.,options.x_penalty,
+                    work.evaluations,controls.max_evaluations-1,search_model.eta_precision,
+                    search_model.eta_center,search_model.eta_hint);
+                bool accepted=false;
+                if(profile.complete && profile.eta>0. && profile.score.objective>incumbent_objective+1e-8 &&
+                   !detail::CpuBudget::expired()) {
+                    ++work.evaluations;
+                    auto checked=score_tree(incumbent.tree,sequence,dtl.get(),profile.eta,options.x_penalty,
+                                            search_model.eta_precision,search_model.eta_center);
+                    if(controls.mad_rooting) detail::apply_mad_root_weight(checked,incumbent.tree);
+                    if(!std::isfinite(checked.objective) || std::abs(checked.objective-profile.score.objective)>1e-7)
+                        throw Error(ExitCode::numerical,"DTLX handoff profile failed score verification");
+                    if(checked.objective>incumbent_objective+1e-8) {
+                        incumbent.score=work.score=checked;
+                        search_model.eta=profile.eta;
+                        accepted=true;
+                    }
+                }
+                // A completed but unverified improvement is not a fitted return value.
+                eta_fitted=eta_fitted || (profile.complete && (accepted ||
+                    (std::isfinite(incumbent_objective) && profile.score.objective<=incumbent_objective+1e-8)));
+                work.budget_exhausted=detail::CpuBudget::expired();
+                work.stop_reason=work.budget_exhausted?detail::CpuBudget::stop_reason():
+                                 profile.complete?"profile-complete":"profile-evaluation-limit";
+                record_stage("dtlx_handoff_eta",controls,work);
+                incumbent.evaluations+=work.evaluations;
+                incumbent.root_eta_evaluations+=profile.evaluations;
+                incumbent.trace.push_back("{\"schema_version\":\"0.1.0\",\"software_version\":"+json_string(software_version)+
+                    ",\"model_id\":\"search-cached-verified\",\"action\":\"dtlx-handoff-eta\",\"evaluation\":"+
+                    std::to_string(incumbent.evaluations)+",\"objective\":"+number(incumbent.score.objective)+"}");
+                boundary_wall["profile"]=Json::Object{
+                    {"evaluations",double(profile.evaluations)},{"positive_eta_tested",profile.evaluations>=2},
+                    {"complete",profile.complete},{"accepted",accepted},
+                    {"best_eta",std::isfinite(profile.score.objective)?Json(profile.eta):Json()},
+                    {"best_objective",std::isfinite(profile.score.objective)?Json(profile.score.objective):Json()},
+                    {"verification_evaluations",double(work.evaluations-profile.evaluations)}};
             }
             if(detail::CpuBudget::expired()) {
                 result=std::move(incumbent);
@@ -1038,7 +1133,14 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
                     options.threads>=8 && !options.max_cpu_seconds &&
                     report.model.base=="GTR" && free_rate && report.model.categories==4 && !report.model.invariant;
                 search.pad_cold_lg_nni_rechecks=pad_lg_nni;
+                timed_main=fraction.has_value();
                 result=tracked_search(incumbent.tree,search_model,search,"dtlx_main");
+                timed_main=false;
+                if(fraction) {
+                    boundary_wall["main_started"]=true;
+                    boundary_wall["main_fits_started"]=double(main_fits);
+                    boundary_wall["main_fits_completed"]=double(completed_main_fits);
+                }
                 search_model.batch_inactive_root_eta=false;
                 if(result.score.objective<incumbent.score.objective-1e-8) throw Error(ExitCode::numerical,"DTLX search lost its incumbent");
                 for(auto& entry:result.trace) {
@@ -1085,7 +1187,7 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
                     if(positive.budget_exhausted) {result.budget_exhausted=true;result.stop_reason="positive-eta-start-"+positive.stop_reason;}
                     result.trace.push_back("{\"schema_version\":\"0.1.0\",\"software_version\":" + json_string(software_version) + ",\"model_id\":\"search-cached-verified\",\"action\":\"positive-eta-start-best\",\"evaluation\":"+std::to_string(result.evaluations)+",\"objective\":"+number(result.score.objective)+"}");
                 }
-                dtlx_initialization="{\"policy\":"+json_string(report.reconciliation=="DLX"?"adaptive_full_DL_with_sequence_seed_then_root_eta_profiled_DLX":"adaptive_full_DTL_with_sequence_seed_then_root_eta_profiled_DTLX")+",\"boundary_evaluations\":"+std::to_string(incumbent.evaluations)+",\"boundary_evaluation_cap\":"+std::to_string(boundary_options.max_evaluations)+",\"boundary_sequence_seed\":"+boundary_seed_diagnostics+",\"boundary_stop_reason\":"+json_string(incumbent.stop_reason)+",\"boundary_objective\":"+number(incumbent_objective)+",\"positive_start_eta\":0.2,\"positive_start_evaluations\":"+std::to_string(positive_evaluations)
+                dtlx_initialization="{\"policy\":"+json_string(report.reconciliation=="DLX"?"adaptive_full_DL_with_sequence_seed_then_root_eta_profiled_DLX":"adaptive_full_DTL_with_sequence_seed_then_root_eta_profiled_DTLX")+",\"boundary_evaluations\":"+std::to_string(boundary_work)+",\"boundary_evaluation_cap\":"+std::to_string(boundary_options.max_evaluations)+",\"boundary_sequence_seed\":"+boundary_seed_diagnostics+",\"boundary_stop_reason\":"+json_string(incumbent.stop_reason)+",\"boundary_objective\":"+number(incumbent_objective)+",\"positive_start_eta\":0.2,\"positive_start_evaluations\":"+std::to_string(positive_evaluations)
                     +(explicit_positive_tree?",\"positive_start_tree\":"+json_string(options.fitted_positive_start?"fitted":"input"):"")
                     +(positive_stop.empty()?"":",\"positive_start_stop_reason\":"+json_string(positive_stop))+",\"positive_start_improved\":"+(positive_improved?"true":"false")+",\"positive_start_skip_policy\":\"skip_if_eta_positive_or_remaining_less_than_completed_boundary_and_X_cost\",\"shared_evaluation_cap\":"+std::to_string(options.search.max_evaluations)+",\"accuracy_guaranteed\":false}";
             }
@@ -1441,6 +1543,7 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
         if(process_peak_bytes()>memory_budget->plan().limit) throw Error(ExitCode::resource,"Observed process peak exceeded memory-limit; result is not reported as budget-compliant");
         out<<",\"memory\":"<<memory_budget->plan().json();
     }
+    if(fraction) out<<",\"dtlx_boundary_wall\":"<<Json(boundary_wall).dump();
     if(infer) out<<",\"search_budget\":{\"evaluation_mode\":"<<json_string(options.automatic_evaluations?"automatic":"fixed")
         <<",\"round_mode\":"<<json_string(options.automatic_rounds?"automatic":"fixed")
         <<",\"evaluation_ceiling\":"<<options.search.max_evaluations<<",\"round_ceiling_per_start\":"<<options.search.max_rounds
@@ -1449,7 +1552,7 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
         const auto policy=options.input.x_rate=="auto" ? "copy_tree_ml" : "fixed";
         out<<",\"x1_diagnostics\":"<<Json(Json::Object{
             {"represented_species",double(represented_species)},{"requested_rate",requested.input.x_rate},
-            {"eta_policy",std::string(policy)},{"eta_estimated",ml && options.input.x_rate=="auto"},
+            {"eta_policy",std::string(policy)},{"eta_estimated",ml && options.input.x_rate=="auto" && (!fraction || eta_fitted)},
             {"eta_at_upper_bound",eta==1.},{"species_triplet_possible",represented_species>=3}}).dump();
         if(represented_species==1)
             report.warnings.emplace_back("All mapped copies belong to one species. X1 can reflect copy-tree shape alone. Eta does not estimate a gene conversion rate.");
