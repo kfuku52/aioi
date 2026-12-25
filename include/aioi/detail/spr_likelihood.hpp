@@ -67,6 +67,8 @@ public:
     // Request cached outside messages for repeated sparse panels
     // during an unrestricted scan with a complete evaluation budget.
     void enable_sparse_outside();
+    // Request per-pattern conditional bounds on a long, admitted LG scan.
+    void enable_lg_certificates();
     // Score an ordered list of legal unrestricted placements. Every site
     // and edge uses the same arithmetic as the ordinary broad scorer.
     std::optional<std::vector<double>> score_selected(std::span<const SprMove> moves);

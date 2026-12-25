@@ -605,6 +605,70 @@ void zero_guards(Fixture& x) {
     clade_replay(x);
 }
 
+// A cancelled table build must be retried from the source rows. The
+// second panel changes the cuts and reuses only immutable certificates.
+double interrupt_table() {
+    static unsigned calls=0;
+    return ++calls>3 ? 2. : 0.;
+}
+
+void lg_certificates(const Fixture& x) {
+    auto tree=x.tree;
+    const auto order=postorder(tree);
+    tree.nodes[order[1024]].length=0.;
+    const auto mask=SprClade::protected_edges(tree);
+    auto data=x.data;
+    data.datatype=Datatype::aa;
+    data.sites=data.columns=19;
+    // Related tips share an observation within each group of 16 copies.
+    // String ordering would interleave otherwise unrelated gene groups.
+    for(std::size_t i=0;i<data.masks.size();++i) {
+        auto& row=data.masks.at("g"+std::to_string(i));
+        row.resize(data.sites);
+        for(std::size_t j=0;j<row.size();++j)
+            row[j]=(i+j)%97==0 ? 0xfffffu : 1u<<((i/16+j)%20);
+    }
+    const auto patterns=compress_patterns(data);
+    const auto model=make_substitution(parse_model("LG+R4",Datatype::aa),Datatype::aa);
+    require(patterns.masks.size()==19 && SprClade::supported(tree,model,960000) && !mask.empty(),
+            "Missing LG certificate fixture");
+    SprCandidates cursor(tree);
+    std::vector<SprMove> moves;
+    require(SprClade::append(cursor,moves,240000),"Short LG replay");
+    std::vector<double> exact;
+    {
+        SprSequenceLikelihood unfiltered(tree,patterns,model,0,8);
+        exact=unfiltered.score_selected(moves).value();
+    }
+    SprScoringActivity activity;
+    SprSequenceLikelihood batch(tree,patterns,model,0,8,&activity);
+    batch.enable_lg_certificates();
+    TimingSession timing(true);
+    for(std::size_t offset:{0u,120000u}) {
+        const auto panel=std::span(moves).subspan(offset,120000);
+        const auto reference=std::span(exact).subspan(offset,panel.size());
+        const auto threshold=std::ranges::max(reference);
+        std::vector<double> floors(panel.size(),threshold);
+        for(std::size_t j=0;j<panel.size();++j) {
+            const auto [cut,target]=panel[j];
+            if(mask[cut] || mask[target] || j%1021==0) floors[j]=-INFINITY;
+            else if(j%251==0) floors[j]=reference[j];
+        }
+        if(!offset) {
+            CpuBudget stop({},process_cpu_seconds,1.,interrupt_table);
+            require(!batch.filter(panel,floors),"Published interrupted LG table");
+        }
+        const auto& early=timing.counters()[static_cast<std::size_t>(TimingCounter::spr_lg_early_targets)];
+        const auto previous=early;
+        const auto scores=batch.filter(panel,floors).value();
+        require(early>previous && scores.size()==panel.size(),"Inactive LG certificate panel");
+        for(std::size_t j=0;j<panel.size();++j) {
+            if(scores[j]) require(same(*scores[j],reference[j]),"LG score drift");
+            else require(reference[j]<floors[j],"Lost LG tie or protected target");
+        }
+    }
+}
+
 void high_rate_guards(Fixture& x) {
     constexpr std::size_t width=150000;
     auto& tree=x.tree;
@@ -635,6 +699,31 @@ void high_rate_guards(Fixture& x) {
         const auto exact=batch.score_selected(move).value();
         require(std::isfinite(exact[0]) && !batch.filter(move,high).value()[0] &&
                 batch.filter(move,exact).value()[0]==exact[0],"Missing high-rate drop or lost exact tie");
+    }
+    {
+        // Cache all original peaks, then change both the suppression path
+        // and the floor. Ordinary selected scores supply independent ties.
+        auto mixed=patterns;
+        mixed.masks.back().front()=15;
+        SprSequenceLikelihood batch(tree,mixed,x.model,0,8);
+        require(SprClade::supported(tree,x.model,width,&batch),"Missing interval scale guard");
+        TimingSession timing(true);
+        const auto& reused=timing.counters()[static_cast<std::size_t>(TimingCounter::spr_reused_scale_blocks)];
+        for(auto index:{0u,64u}) {
+            const auto cut=order[index];
+            const std::array<SprMove,1> selected{{{cut,order[31]}}};
+            const auto exact=batch.score_selected(selected).value().front();
+            auto run=single;
+            run.runs.front().cut=cut;
+            run.runs.front().floor=exact;
+            require(batch.filter_intervals(run) && run.hits.size()==1 && same(run.hits[0].score,exact),
+                    "Interval cache lost a tie");
+            require(reused==(index?(mixed.masks.size()+15)/16:0),"Missing source scale reuse");
+        }
+        MemoryPlan plan;
+        plan.limit=std::numeric_limits<std::size_t>::max();
+        MemoryBudget budget(plan);
+        require(!batch.filter_intervals(single),"Interval cache bypassed explicit memory limit");
     }
     auto broken=x.model;
     broken.rates.back()*=2.;
@@ -678,6 +767,7 @@ void high_rate_guards(Fixture& x) {
 void activated_screen() {
     Fixture x(8192);
     constexpr std::size_t width=150000;
+    lg_certificates(x);
     auto lg=make_substitution(parse_model("LG+R4",Datatype::aa),Datatype::aa);
     const auto wag=make_substitution(parse_model("WAG+R4",Datatype::aa),Datatype::aa);
     require(SprClade::supported(x.tree,lg,width) && !SprClade::supported(x.tree,wag,width),

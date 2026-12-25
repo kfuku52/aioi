@@ -643,6 +643,7 @@ std::optional<std::vector<std::array<double,2>>> nni_sequence_likelihoods(
 struct SprSequenceLikelihood::Impl {
     unsigned workers_used=1;
     bool cache_sparse_outside=false;
+    bool lg_certificates=false;
     virtual ~Impl()=default;
     virtual bool filter_intervals(SprIntervals&)=0;
     virtual bool enable_high_rate_guard(const Tree&,const Substitution&)=0;
@@ -1064,6 +1065,9 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         }
     };
     std::vector<PathScale> scales;
+    // The source subtree peak and the worst path inside it depend only
+    // on this immutable generation. Fused edges still need a fresh walk.
+    std::unique_ptr<PathScale[]> interval_scales;
     bool safe_projection(const EdgeMatrices<States>& pair) const {
         // Retain the original one-sided test on isolated-zero scans.
         const double minimum_sum=has_zero_edge?0.:.999999;
@@ -1124,12 +1128,12 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         saved=std::make_unique_for_overwrite<Site<States>[]>(regions.size()*n);
     }
 
-    void prepare_scales(std::size_t first,std::size_t last,std::span<const NodeId> visit) {
+    void prepare_scales(std::size_t first,std::size_t last,std::span<const NodeId> visit,PathScale* dest) {
         for(auto id:visit) if(id!=tree.root) {
             const auto& c=tree.nodes[id].children;
             for(auto i=first;i<last;++i) {
-                const int path=c.empty()?0:PathScale::join(scales[c[0]*block+i],scales[c[1]*block+i]);
-                scales[id*block+i]=PathScale::project(active_full[id*block+i],path);
+                const int path=c.empty()?0:PathScale::join(dest[c[0]*block+i],dest[c[1]*block+i]);
+                dest[id*block+i]=PathScale::project(active_full[id*block+i],path);
             }
         }
     }
@@ -1324,8 +1328,10 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             }
         }
     }
-    // Within this guarded high-rate workspace only. One rate per pattern
-    // supplies a reduction. Every other rate retains its unrestricted peak.
+    // Guarded DNA intervals and streaming LG tables use one rate per
+    // pattern. Every other rate retains its unrestricted peak. The source
+    // root selects a rate for tightness only. Each cut recomputes all
+    // four residual weights before applying a reduction.
     std::vector<unsigned> focus_rate;
     std::vector<unsigned char> single_hint,group_hint;
     double interval_slack=0.;
@@ -1335,6 +1341,11 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         if(intervals_ready) return;
         const auto n=patterns.masks.size();
         focus_rate.resize(n);
+        const auto slabs=(n+block-1)/block;
+        if(!interval_scales && slabs<=(256ull<<20)/sizeof(PathScale)/full.size()) {
+            try {interval_scales=std::make_unique_for_overwrite<PathScale[]>(slabs*full.size());}
+            catch(const std::bad_alloc&) {} // Keep the ordinary block buffer.
+        }
         single_hint.resize(order.size()*n);
         group_hint.resize(order.size()*n);
         subtree_begin=position;
@@ -1353,8 +1364,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         site_mass=std::accumulate(patterns.weights.begin(),patterns.weights.end(),0.);
     }
 
-    void interval_codes(std::size_t begin,std::size_t first,std::size_t last) {
-        const auto n=patterns.masks.size();
+    void choose_rate(std::size_t begin,std::size_t first,std::size_t last) {
         for(auto i=first;i<last;++i) {
             const auto root=source_inside(tree.root,begin,i);
             double best=0.;
@@ -1364,6 +1374,10 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                 if(weight>best) {best=weight;focus_rate[begin+i]=k;}
             }
         }
+    }
+    void interval_codes(std::size_t begin,std::size_t first,std::size_t last) {
+        const auto n=patterns.masks.size();
+        choose_rate(begin,first,last);
         for(auto v:order) {
             if(v==tree.root) continue;
             Chain chain{};
@@ -1531,6 +1545,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             if(!loses()) for(;i<n;++i) penalty+=cut.penalties[i][hint[i]];
 #endif
             if(bound-static_cast<double>(penalty)/penalty_scale+pad<threshold) {
+                ++cut.early;
                 threshold=INFINITY;
                 penalty=0;
             }
@@ -1597,15 +1612,17 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             // Only suppression and its ancestors change the source scales.
             // Include the stem peak in the product. Require enough mass
             // above absolute underflow even at the three-way scaled join.
+            const auto* source_scale=!cut.runs.empty() && interval_scales ?
+                interval_scales.get()+(begin/block)*full.size() : scales.data();
             const auto safe_site=[&](std::size_t i,double site) {
-                auto side=PathScale::project(changed_full[i],scales[sibling*block+i].path);
+                auto side=PathScale::project(changed_full[i],source_scale[sibling*block+i].path);
                 auto child=sibling;
                 for(auto id=g;;id=*tree.nodes[id].parent) {
                     const auto c=remaining_children(id);
                     const auto other=c[c[0]==child?1:0];
-                    const int path=PathScale::join(side,scales[other*block+i]);
+                    const int path=PathScale::join(side,source_scale[other*block+i]);
                     if(id==tree.root)
-                        return site>std::numbers::ln2*(path+scales[u*block+i].peak-PathScale::max_loss_bits);
+                        return site>std::numbers::ln2*(path+source_scale[u*block+i].peak-PathScale::max_loss_bits);
                     side=PathScale::project(toward_parent(id)[i],path);
                     child=id;
                 }
@@ -1623,7 +1640,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                 }
                 if(!cut.penalties.empty())
                     make_penalty(cut.penalties[begin+i],begin+i,left[i],right[i],stem[i],peak,
-                                 cut.runs.empty()?4:focus_rate[begin+i]);
+                                 focus_rate.empty()?4:focus_rate[begin+i]);
                 const auto site=join_log_likelihood(model,left[i],right[i],peak);
                 if(!std::isfinite(site) || site < -1.e7 || (!scales.empty() && !safe_site(i,site))) bound=INFINITY;
                 else {
@@ -1878,7 +1895,10 @@ struct SprSequenceLikelihood::Workspace final:Impl {
     bool fill(NodeId first,std::size_t remaining,std::span<const SprMove> selected={},
               std::span<const double> floors={},SprIntervals* panel=nullptr) {
         TimingScope timing(TimingPhase::spr_midpoint_scoring);
-        const bool lg_panel=States==20 && large_broad_protein && parallel_broad && activity &&
+        // Only the boundary path protects isolated zeros. The lossless
+        // sequence ranking path may opt in on strictly positive trees.
+        bool lg_panel=States==20 && large_broad_protein && parallel_broad &&
+            (activity || (lg_certificates && !has_zero_edge)) &&
             requested_workers==8 && !floors.empty() && (saved || selected.size()>=120'000) && !cached_sites &&
             !MemoryBudget::current() && !CpuBudget::cpu_limited() && patterns.taxa.size()>=8192 &&
             model.free_rate && std::ranges::equal(model.empirical_exchangeabilities,lg_exchangeabilities);
@@ -1903,7 +1923,14 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         // Only repeated large filtered panels can amortize this larger
         // projection cache. One-panel probes retain the normal workspace.
         // Prefer the smaller subtree cache on eligible LG panels.
-        if(lg_panel && regions.empty()) prepare_regions();
+        if(lg_panel && regions.empty()) {
+            try {prepare_regions();}
+            catch(const std::bad_alloc&) {
+                regions.clear();
+                saved_scale.reset();
+                lg_panel=false;
+            }
+        }
         if(!saved && !cached_sites && parallel_broad && !radius && (panel?panel->size:selected.size())>=120000 &&
            patterns.taxa.size()>=8192 && !MemoryBudget::current()) {
             if(seen_large_panel && filtering) {
@@ -2044,11 +2071,17 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         }
         std::vector<std::size_t> order_blocks((patterns.masks.size()+block-1)/block);
         std::iota(order_blocks.begin(),order_blocks.end(),0);
-        // Require both projections for every site block. A 128 MiB
+        // The first dense pass of a large LG panel can build the byte
+        // table before releasing its projected rows. Later sparse passes
+        // may read that table but cannot rebuild it from partial rows.
+        const bool focus_lg=lg_panel && lg_certificates && (!saved_ready || target_ready);
+        // The ordinary path requires both projections for every block. A 128 MiB
         // byte table on a binary tree this large permits at most 8,192
         // patterns, so accumulated reductions fit in 32 bits.
-        const bool hints=!floors.empty() && scales.empty() && parallel_broad && !cache_full_only && !MemoryBudget::current() &&
-            patterns.taxa.size()>=8192 && sites_ready.size()==order_blocks.size() &&
+        bool hints=!floors.empty() && parallel_broad && !cache_full_only && !MemoryBudget::current() &&
+            patterns.taxa.size()>=8192 &&
+            (focus_lg ||
+             (scales.empty() && sites_ready.size()==order_blocks.size())) &&
             patterns.masks.size()<=8192 && patterns.masks.size()<=(128ull<<20)/padded_nodes(order.size()) &&
             std::ranges::any_of(floors,[](double x){return std::isfinite(x);});
         std::vector<std::size_t> schedule;
@@ -2093,7 +2126,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                 // Filtered panels keep both projections. Sparse panels
                 // reconstruct a target midpoint from its children on demand.
                 const bool omit_half=cache_full_only ||
-                    (!cached && filtering && (!panel || intervals_ready) && cuts.front().measuring && parallel_broad);
+                    (!cached && filtering && (!panel || intervals_ready) && (!hints || target_ready) && cuts.front().measuring && parallel_broad);
                 if(cached_sites) {
                     active_full=cached?cached_sites.get()+(cache_full_only?1:2)*slab*full.size():full.data();
                     active_half=cached && !cache_full_only ? active_full+full.size():half.data();
@@ -2172,9 +2205,10 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                 }
                 if(ready) for(auto& worker:workers) set_outside_root(worker.outside.data(),outside_offset[tree.root],0,width);
                 if(cached) sites_ready[slab]=true;
-                if(!scales.empty() && cuts.front().measuring) {
+                if(!scales.empty() && cuts.front().measuring && !(panel && interval_scales && intervals_ready)) {
+                    auto* dest=panel && interval_scales ? interval_scales.get()+slab*full.size() : scales.data();
                     const auto prepare=[&](std::size_t worker) {
-                        prepare_scales(worker*width/prep_workers,(worker+1)*width/prep_workers,scale_visit);
+                        prepare_scales(worker*width/prep_workers,(worker+1)*width/prep_workers,scale_visit,dest);
                         if(panel && !intervals_ready)
                             interval_codes(begin,worker*width/prep_workers,(worker+1)*width/prep_workers);
                     };
@@ -2191,6 +2225,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                     }
                 }
                 if(hints && !target_ready && cuts.front().measuring) {
+                    if(focus_lg) choose_rate(begin,0,width);
                     auto prepare_target=[&](std::size_t worker) {
                         for(auto j=order.size()*worker/count;j<order.size()*(worker+1)/count;++j) {
                             const auto id=order[j];
@@ -2209,7 +2244,8 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                             const auto& matrix=half_matrix(id);
                             auto* hint=target_hint.data()+hint_position(id,begin);
                             for(std::size_t i=0;i<width;++i)
-                                hint[i*target_width]=target_code(matrix,active_half[id*block+i],chain,i);
+                                hint[i*target_width]=target_code(matrix,active_half[id*block+i],chain,i,
+                                    focus_rate.empty()?4:focus_rate[begin+i]);
                         }
                     };
                     if(wide_team) wide_team->dispatch(count,prepare_target);
@@ -2293,13 +2329,27 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                     for(auto& v:freq) v/=total;
                 }
             }
-            if(hints) {
-                if(!target_ready) {
-                    target_hint.resize(padded_nodes(order.size())*patterns.masks.size());
-                    context_root.assign(order.size(),tree.root);
+            if(hints || panel) {
+                try {
+                    if(hints && !target_ready) {
+                        if(focus_lg) focus_rate.resize(patterns.masks.size());
+                        target_hint.resize(padded_nodes(order.size())*patterns.masks.size());
+                        context_root.assign(order.size(),tree.root);
+                    }
+                    for(auto& cut:cuts) {
+                        cut.penalties.resize(patterns.masks.size());
+                        if(focus_lg) cut.remaining_penalty.reserve(order.size());
+                    }
+                } catch(const std::bad_alloc&) {
+                    if(!focus_lg) throw;
+                    // Keep the ordinary ceiling and all required targets.
+                    hints=false;
+                    for(auto& cut:cuts) {
+                        std::vector<Penalty>().swap(cut.penalties);
+                        std::vector<std::uint32_t>().swap(cut.remaining_penalty);
+                    }
                 }
             }
-            if(hints || panel) for(auto& cut:cuts) cut.penalties.resize(patterns.masks.size());
             for(auto& cut:cuts) cut.measuring=true;
             if(!score_pass()) return false;
             // A single uncertain site protects the whole cut, including
@@ -2307,6 +2357,10 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             if(!scales.empty()) for(auto& cut:cuts)
                 if(std::ranges::any_of(cut.upper,[](double b){return !std::isfinite(b);}))
                     for(auto& floor:cut.minimum) if(std::isfinite(floor)) floor=-INFINITY;
+            if(hints && focus_lg) for(const auto& cut:cuts)
+                timing_count(TimingCounter::spr_lg_early_targets,cut.early);
+            if(panel && interval_scales && intervals_ready)
+                timing_count(TimingCounter::spr_reused_scale_blocks,order_blocks.size());
             if(hints) target_ready=true;
             if(panel) intervals_ready=true;
             if(reuse) saved_ready=true;
@@ -2454,6 +2508,7 @@ bool SprSequenceLikelihood::enable_high_rate_guard(const Tree& tree,const Substi
 bool SprSequenceLikelihood::filter_intervals(SprIntervals& panel) {
     return impl_->filter_intervals(panel);
 }
+void SprSequenceLikelihood::enable_lg_certificates() {impl_->lg_certificates=true;}
 void SprSequenceLikelihood::enable_sparse_outside() {impl_->cache_sparse_outside=true;}
 std::optional<SprSequenceLikelihood::Filtered> SprSequenceLikelihood::filter(
         std::span<const SprMove> moves,std::span<const double> floors) {

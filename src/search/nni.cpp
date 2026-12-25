@@ -2016,6 +2016,13 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 } catch(const std::bad_alloc&) {clade.reset();}
                 if(stop_cpu()) return false;
             }
+            // Amortize the dense target pass across at least three clade
+            // panels. The other eligible use is a fully funded lossless
+            // scan ranking impossible reconciliations by sequence alone.
+            if((clade || check_sequence) && substitution.states==20 && finite_midpoints &&
+               options.max_evaluations-result.evaluations>=960'000 &&
+               (clade || detail::SprClade::supported(current,substitution,*size)))
+                batch->enable_lg_certificates();
             detail::SprIntervals intervals;
             std::vector<SprMove> panel;
             std::vector<std::optional<ReconciliationScore>> fixed_scores;
