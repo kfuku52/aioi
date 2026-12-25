@@ -1,0 +1,259 @@
+--- a/include/aioi/detail/spr_likelihood.hpp
++++ b/include/aioi/detail/spr_likelihood.hpp
+@@ -69,0 +70,2 @@
++    // Request per-pattern conditional bounds on a long, admitted LG scan.
++    void enable_lg_certificates();
+--- a/include/aioi/timing.hpp
++++ b/include/aioi/timing.hpp
+@@ -42 +42,2 @@
+-    spr_impossible_sequences,spr_neutral_sequences,count
++    spr_impossible_sequences,spr_neutral_sequences,
++    spr_lg_early_targets,spr_reused_scale_blocks,count
+--- a/src/numerics/timing.cpp
++++ b/src/numerics/timing.cpp
+@@ -44 +44,2 @@
+-    "spr_impossible_sequences","spr_neutral_sequences"};
++    "spr_impossible_sequences","spr_neutral_sequences",
++    "spr_lg_early_targets","spr_reused_scale_blocks"};
+--- a/src/search/nni.cpp
++++ b/src/search/nni.cpp
+@@ -2018,0 +2019,7 @@
++            // Amortize the dense target pass across at least three clade
++            // panels. The other eligible use is a fully funded lossless
++            // scan ranking impossible reconciliations by sequence alone.
++            if((clade || check_sequence) && substitution.states==20 && finite_midpoints &&
++               options.max_evaluations-result.evaluations>=960'000 &&
++               (clade || detail::SprClade::supported(current,substitution,*size)))
++                batch->enable_lg_certificates();
+--- a/src/sequence/spr_likelihood.cpp
++++ b/src/sequence/spr_likelihood.cpp
+@@ -645,0 +646 @@
++    bool lg_certificates=false;
+@@ -1066,0 +1068,3 @@
++    // The source subtree peak and the worst path inside it depend only
++    // on this immutable generation. Fused edges still need a fresh walk.
++    std::unique_ptr<PathScale[]> interval_scales;
+@@ -1127 +1131 @@
+-    void prepare_scales(std::size_t first,std::size_t last,std::span<const NodeId> visit) {
++    void prepare_scales(std::size_t first,std::size_t last,std::span<const NodeId> visit,PathScale* dest) {
+@@ -1131,2 +1135,2 @@
+-                const int path=c.empty()?0:PathScale::join(scales[c[0]*block+i],scales[c[1]*block+i]);
+-                scales[id*block+i]=PathScale::project(active_full[id*block+i],path);
++                const int path=c.empty()?0:PathScale::join(dest[c[0]*block+i],dest[c[1]*block+i]);
++                dest[id*block+i]=PathScale::project(active_full[id*block+i],path);
+@@ -1327,2 +1331,4 @@
+-    // Within this guarded high-rate workspace only. One rate per pattern
+-    // supplies a reduction. Every other rate retains its unrestricted peak.
++    // Guarded DNA intervals and streaming LG tables use one rate per
++    // pattern. Every other rate retains its unrestricted peak. The source
++    // root selects a rate for tightness only. Each cut recomputes all
++    // four residual weights before applying a reduction.
+@@ -1337,0 +1344,5 @@
++        const auto slabs=(n+block-1)/block;
++        if(!interval_scales && slabs<=(256ull<<20)/sizeof(PathScale)/full.size()) {
++            try {interval_scales=std::make_unique_for_overwrite<PathScale[]>(slabs*full.size());}
++            catch(const std::bad_alloc&) {} // Keep the ordinary block buffer.
++        }
+@@ -1356,2 +1367 @@
+-    void interval_codes(std::size_t begin,std::size_t first,std::size_t last) {
+-        const auto n=patterns.masks.size();
++    void choose_rate(std::size_t begin,std::size_t first,std::size_t last) {
+@@ -1366,0 +1377,4 @@
++    }
++    void interval_codes(std::size_t begin,std::size_t first,std::size_t last) {
++        const auto n=patterns.masks.size();
++        choose_rate(begin,first,last);
+@@ -1533,0 +1548 @@
++                ++cut.early;
+@@ -1599,0 +1615,2 @@
++            const auto* source_scale=!cut.runs.empty() && interval_scales ?
++                interval_scales.get()+(begin/block)*full.size() : scales.data();
+@@ -1601 +1618 @@
+-                auto side=PathScale::project(changed_full[i],scales[sibling*block+i].path);
++                auto side=PathScale::project(changed_full[i],source_scale[sibling*block+i].path);
+@@ -1606 +1623 @@
+-                    const int path=PathScale::join(side,scales[other*block+i]);
++                    const int path=PathScale::join(side,source_scale[other*block+i]);
+@@ -1608 +1625 @@
+-                        return site>std::numbers::ln2*(path+scales[u*block+i].peak-PathScale::max_loss_bits);
++                        return site>std::numbers::ln2*(path+source_scale[u*block+i].peak-PathScale::max_loss_bits);
+@@ -1626 +1643 @@
+-                                 cut.runs.empty()?4:focus_rate[begin+i]);
++                                 focus_rate.empty()?4:focus_rate[begin+i]);
+@@ -1881 +1898,4 @@
+-        const bool lg_panel=States==20 && large_broad_protein && parallel_broad && activity &&
++        // Only the boundary path protects isolated zeros. The lossless
++        // sequence ranking path may opt in on strictly positive trees.
++        bool lg_panel=States==20 && large_broad_protein && parallel_broad &&
++            (activity || (lg_certificates && !has_zero_edge)) &&
+@@ -1906 +1926,8 @@
+-        if(lg_panel && regions.empty()) prepare_regions();
++        if(lg_panel && regions.empty()) {
++            try {prepare_regions();}
++            catch(const std::bad_alloc&) {
++                regions.clear();
++                saved_scale.reset();
++                lg_panel=false;
++            }
++        }
+@@ -2047 +2074,5 @@
+-        // Require both projections for every site block. A 128 MiB
++        // The first dense pass of a large LG panel can build the byte
++        // table before releasing its projected rows. Later sparse passes
++        // may read that table but cannot rebuild it from partial rows.
++        const bool focus_lg=lg_panel && lg_certificates && (!saved_ready || target_ready);
++        // The ordinary path requires both projections for every block. A 128 MiB
+@@ -2050,2 +2081,4 @@
+-        const bool hints=!floors.empty() && scales.empty() && parallel_broad && !cache_full_only && !MemoryBudget::current() &&
+-            patterns.taxa.size()>=8192 && sites_ready.size()==order_blocks.size() &&
++        bool hints=!floors.empty() && parallel_broad && !cache_full_only && !MemoryBudget::current() &&
++            patterns.taxa.size()>=8192 &&
++            (focus_lg ||
++             (scales.empty() && sites_ready.size()==order_blocks.size())) &&
+@@ -2096 +2129 @@
+-                    (!cached && filtering && (!panel || intervals_ready) && cuts.front().measuring && parallel_broad);
++                    (!cached && filtering && (!panel || intervals_ready) && (!hints || target_ready) && cuts.front().measuring && parallel_broad);
+@@ -2175 +2208,2 @@
+-                if(!scales.empty() && cuts.front().measuring) {
++                if(!scales.empty() && cuts.front().measuring && !(panel && interval_scales && intervals_ready)) {
++                    auto* dest=panel && interval_scales ? interval_scales.get()+slab*full.size() : scales.data();
+@@ -2177 +2211 @@
+-                        prepare_scales(worker*width/prep_workers,(worker+1)*width/prep_workers,scale_visit);
++                        prepare_scales(worker*width/prep_workers,(worker+1)*width/prep_workers,scale_visit,dest);
+@@ -2193,0 +2228 @@
++                    if(focus_lg) choose_rate(begin,0,width);
+@@ -2212 +2247,2 @@
+-                                hint[i*target_width]=target_code(matrix,active_half[id*block+i],chain,i);
++                                hint[i*target_width]=target_code(matrix,active_half[id*block+i],chain,i,
++                                    focus_rate.empty()?4:focus_rate[begin+i]);
+@@ -2296,7 +2332,21 @@
+-            if(hints) {
+-                if(!target_ready) {
+-                    target_hint.resize(padded_nodes(order.size())*patterns.masks.size());
+-                    context_root.assign(order.size(),tree.root);
+-                }
+-            }
+-            if(hints || panel) for(auto& cut:cuts) cut.penalties.resize(patterns.masks.size());
++            if(hints || panel) {
++                try {
++                    if(hints && !target_ready) {
++                        if(focus_lg) focus_rate.resize(patterns.masks.size());
++                        target_hint.resize(padded_nodes(order.size())*patterns.masks.size());
++                        context_root.assign(order.size(),tree.root);
++                    }
++                    for(auto& cut:cuts) {
++                        cut.penalties.resize(patterns.masks.size());
++                        if(focus_lg) cut.remaining_penalty.reserve(order.size());
++                    }
++                } catch(const std::bad_alloc&) {
++                    if(!focus_lg) throw;
++                    // Keep the ordinary ceiling and all required targets.
++                    hints=false;
++                    for(auto& cut:cuts) {
++                        std::vector<Penalty>().swap(cut.penalties);
++                        std::vector<std::uint32_t>().swap(cut.remaining_penalty);
++                    }
++                }
++            }
+@@ -2309,0 +2360,4 @@
++            if(hints && focus_lg) for(const auto& cut:cuts)
++                timing_count(TimingCounter::spr_lg_early_targets,cut.early);
++            if(panel && interval_scales && intervals_ready)
++                timing_count(TimingCounter::spr_reused_scale_blocks,order_blocks.size());
+@@ -2456,0 +2511 @@
++void SprSequenceLikelihood::enable_lg_certificates() {impl_->lg_certificates=true;}
+--- a/tests/unit/spr_boundary_tests.cpp
++++ b/tests/unit/spr_boundary_tests.cpp
+@@ -605,0 +606,64 @@
++}
++
++// A cancelled table build must be retried from the source rows. The
++// second panel changes the cuts and reuses only immutable certificates.
++double interrupt_table() {
++    static unsigned calls=0;
++    return ++calls>3 ? 2. : 0.;
++}
++
++void lg_certificates(const Fixture& x) {
++    auto tree=x.tree;
++    const auto order=postorder(tree);
++    tree.nodes[order[1024]].length=0.;
++    const auto mask=SprClade::protected_edges(tree);
++    auto data=x.data;
++    data.datatype=Datatype::aa;
++    data.sites=data.columns=19;
++    // Related tips share an observation within each group of 16 copies.
++    // String ordering would interleave otherwise unrelated gene groups.
++    for(std::size_t i=0;i<data.masks.size();++i) {
++        auto& row=data.masks.at("g"+std::to_string(i));
++        row.resize(data.sites);
++        for(std::size_t j=0;j<row.size();++j)
++            row[j]=(i+j)%97==0 ? 0xfffffu : 1u<<((i/16+j)%20);
++    }
++    const auto patterns=compress_patterns(data);
++    const auto model=make_substitution(parse_model("LG+R4",Datatype::aa),Datatype::aa);
++    require(patterns.masks.size()==19 && SprClade::supported(tree,model,960000) && !mask.empty(),
++            "Missing LG certificate fixture");
++    SprCandidates cursor(tree);
++    std::vector<SprMove> moves;
++    require(SprClade::append(cursor,moves,240000),"Short LG replay");
++    std::vector<double> exact;
++    {
++        SprSequenceLikelihood unfiltered(tree,patterns,model,0,8);
++        exact=unfiltered.score_selected(moves).value();
++    }
++    SprScoringActivity activity;
++    SprSequenceLikelihood batch(tree,patterns,model,0,8,&activity);
++    batch.enable_lg_certificates();
++    TimingSession timing(true);
++    for(std::size_t offset:{0u,120000u}) {
++        const auto panel=std::span(moves).subspan(offset,120000);
++        const auto reference=std::span(exact).subspan(offset,panel.size());
++        const auto threshold=std::ranges::max(reference);
++        std::vector<double> floors(panel.size(),threshold);
++        for(std::size_t j=0;j<panel.size();++j) {
++            const auto [cut,target]=panel[j];
++            if(mask[cut] || mask[target] || j%1021==0) floors[j]=-INFINITY;
++            else if(j%251==0) floors[j]=reference[j];
++        }
++        if(!offset) {
++            CpuBudget stop({},process_cpu_seconds,1.,interrupt_table);
++            require(!batch.filter(panel,floors),"Published interrupted LG table");
++        }
++        const auto& early=timing.counters()[static_cast<std::size_t>(TimingCounter::spr_lg_early_targets)];
++        const auto previous=early;
++        const auto scores=batch.filter(panel,floors).value();
++        require(early>previous && scores.size()==panel.size(),"Inactive LG certificate panel");
++        for(std::size_t j=0;j<panel.size();++j) {
++            if(scores[j]) require(same(*scores[j],reference[j]),"LG score drift");
++            else require(reference[j]<floors[j],"Lost LG tie or protected target");
++        }
++    }
+@@ -638,0 +703,25 @@
++    {
++        // Cache all original peaks, then change both the suppression path
++        // and the floor. Ordinary selected scores supply independent ties.
++        auto mixed=patterns;
++        mixed.masks.back().front()=15;
++        SprSequenceLikelihood batch(tree,mixed,x.model,0,8);
++        require(SprClade::supported(tree,x.model,width,&batch),"Missing interval scale guard");
++        TimingSession timing(true);
++        const auto& reused=timing.counters()[static_cast<std::size_t>(TimingCounter::spr_reused_scale_blocks)];
++        for(auto index:{0u,64u}) {
++            const auto cut=order[index];
++            const std::array<SprMove,1> selected{{{cut,order[31]}}};
++            const auto exact=batch.score_selected(selected).value().front();
++            auto run=single;
++            run.runs.front().cut=cut;
++            run.runs.front().floor=exact;
++            require(batch.filter_intervals(run) && run.hits.size()==1 && same(run.hits[0].score,exact),
++                    "Interval cache lost a tie");
++            require(reused==(index?(mixed.masks.size()+15)/16:0),"Missing source scale reuse");
++        }
++        MemoryPlan plan;
++        plan.limit=std::numeric_limits<std::size_t>::max();
++        MemoryBudget budget(plan);
++        require(!batch.filter_intervals(single),"Interval cache bypassed explicit memory limit");
++    }
+@@ -680,0 +770 @@
++    lg_certificates(x);
