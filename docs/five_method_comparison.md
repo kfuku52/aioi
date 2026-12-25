@@ -1,3 +1,55 @@
+## December 25, 2026 JST — Integrated handoff · 0e412dae · 0.1.62-dev
+
+The [installed Release](validation/handoff-final-20261225.md) and GeneRax 2.1.3
+completed **560/560 fresh fits** at 22:10:59.913–22:14:05.815 JST. The
+[independent audit](validation/handoff-final-20261225.json) covered all
+560 inventories and 1,120 RF distances. Each method finished 112/112 before
+the deadline. Missing, unavailable, failed, partial, timed out, late,
+censored, output error, cache error, resource fallback, imported and reused
+rows each totaled **0/560**.
+
+| Method | Success | Mean RF | Mean wall s | Mean peak RSS MiB | Max peak RSS MiB | Counted evaluations |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 112/112 | 0.1300 | 0.1876 | 11.0477 | 12.03 | unavailable |
+| GeneRax DTL | 112/112 | 0.0981 | 0.1946 | 11.1011 | 12.09 | unavailable |
+| aioi DL | 112/112 | 0.1336 | 0.2623 | 7.4915 | 12.17 | 19,450–208,389 |
+| aioi DTL | 112/112 | 0.1046 | 0.2463 | 7.7447 | 12.08 | 19,781–170,953 |
+| aioi DTLX | 112/112 | 0.0866 | 0.6072 | 9.7636 | 15.25 | 42,007–272,374 |
+
+RF is normalized unrooted Robinson–Foulds distance to truth. Means give
+each of 20 families equal weight after averaging within family. Wall is
+mean process time. Peak RSS maxima and evaluation ranges cover individual
+fits. The next table gives mean RF by generating regime. aioi DTLX
+had the lowest mean RF overall and the longest mean wall time.
+
+| Regime | Families | Inputs | GeneRax DL | GeneRax DTL | aioi DL | aioi DTL | aioi DTLX |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| pure-X1 | 4 | 32 | 0.0529 | 0.0529 | 0.0505 | 0.0529 | 0.0264 |
+| DTLX | 8 | 64 | 0.1341 | 0.0639 | 0.1380 | 0.0691 | 0.0499 |
+| MSC | 4 | 8 | 0.3038 | 0.2846 | 0.3038 | 0.2942 | 0.2692 |
+| DL | 4 | 8 | 0.0250 | 0.0250 | 0.0375 | 0.0375 | 0.0375 |
+
+The [frozen regression](../benchmarks/generax/README.md#reusable-five-method-report)
+ran every method once per JC DNA input in cyclic order with a shared NJ
+start, one worker, seed 0, SPR radius five and an external **60 s** ceiling.
+GeneRax used native stopping. aioi allowed 100 rounds, K = 24 and 500,000
+evaluations including 29 reserved. Actual time and work differed. The
+runner set no internal wall limit, so no timed η handoff occurred. The
+[large-case checks](validation/handoff-final-20261225.md#large-case-checks)
+exercise that path separately.
+
+All 560 tree hashes and RF results matched [c9875f02](validation/main-delivery-062-20261225.json)
+from 15:53:30.072–15:57:34.629 JST the same day. All 336 aioi evaluation
+counts, scores, models and traces agreed. Median one-minute load was
+6.59 versus 51.95 previously. Mean wall time fell 15.10–19.55% for
+aioi and 27.12–28.11% for unchanged GeneRax. The OS also changed.
+One repetition per session on a shared Mac cannot isolate a patch effect.
+
+Independent verification confirmed that the previous comparison retains
+all 742,639 bytes, including its heading. Its SHA-256 checksum and those
+of the suite, GeneRax executable, runner and verifier matched the records
+in the audits.
+
 ## December 25, 2026 JST — Main delivery · c9875f02 · 0.1.62-dev
 
 The [installed Release](validation/main-delivery-062-20261225.md) and GeneRax
