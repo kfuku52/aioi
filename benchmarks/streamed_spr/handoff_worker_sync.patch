@@ -1,0 +1,98 @@
+--- a/src/reconciliation/undated.cpp
++++ b/src/reconciliation/undated.cpp
+@@ -10 +9,0 @@
+-#include <barrier>
+@@ -2982 +2981 @@
+-    // Allocate slots before launching workers and reuse only across barriers.
++    // Allocate slots before launching workers and reuse only between levels.
+@@ -3058,4 +3057,4 @@
+-        // One team per charged value. Finish the entire level before
+-        // consuming its outputs or recycling a temporary slot. A failure
+-        // drops that participant and stops the team at the same barrier.
+-        std::atomic<Id> next=0;
++        // One team per charged value. The last arrival acquires every
++        // lane's row writes and publishes them and the reset cursor together.
++        std::atomic<Id> next=0,generation=0;
++        std::atomic<unsigned> arrived=0;
+@@ -3063,5 +3062,17 @@
+-        bool stop=false;
+-        std::barrier sync(width,[&]() noexcept {
+-            next.store(0,std::memory_order_relaxed);
+-            for(const auto& error:errors) if(error) stop=true;
+-        });
++        const auto finish_level=[&](Id phase) {
++            if(arrived.fetch_add(1,std::memory_order_acq_rel)+1==width) {
++                next.store(0,std::memory_order_relaxed);
++                arrived.store(0,std::memory_order_relaxed);
++                generation.store(phase+1,std::memory_order_release);
++                generation.notify_all();
++                return true;
++            }
++            generation.wait(phase,std::memory_order_acquire);
++            return generation.load(std::memory_order_acquire)!=none;
++        };
++        // A failed or unlaunched lane never arrives, so no last arrival
++        // can overwrite cancellation. Wake both current and late waiters.
++        const auto cancel=[&]() noexcept {
++            generation.store(none,std::memory_order_release);
++            generation.notify_all();
++        };
+@@ -3070,0 +3082 @@
++                Id phase=0;
+@@ -3079,2 +3091 @@
+-                    sync.arrive_and_wait();
+-                    if(stop) break;
++                    if(!finish_level(phase++)) break;
+@@ -3085 +3096 @@
+-                sync.arrive_and_drop();
++                cancel();
+@@ -3095,3 +3106,2 @@
+-            // No thread will arrive for the unlaunched lanes or caller.
+-            errors[0]=std::current_exception();
+-            for(unsigned i=started-1;i<width;++i) sync.arrive_and_drop();
++            cancel();
++            for(auto& task:tasks) if(task.valid()) task.wait();
+--- a/tests/unit/dtlx_cache_failure_tests.cpp
++++ b/tests/unit/dtlx_cache_failure_tests.cpp
+@@ -95,0 +96,39 @@
++// Repeated blocks keep this small while exercising the real eight-lane graph.
++// After the first trial the retained constants leave empty leading levels.
++void check_handoff_levels() {
++    using namespace aioi;
++    const auto species=parse_newick(balanced(0,257)+";",true);
++    const auto gene=parse_newick(balanced(0,4096)+";",false);
++    QualityResult quality;
++    std::map<std::string,std::string> mapping;
++    for(const auto& s:species.leaf_labels()) quality.species[s].detection=.95;
++    for(unsigned i=0;i<4096;++i) mapping["g"+std::to_string(i)]="g"+std::to_string(i%256);
++    const DtlParameters rates{.13,.002,.2};
++    UndatedDtl model(species,quality,mapping,rates);
++    auto oracle=model.with_parameters(rates);
++    unsigned used=1;
++    detail::TransferHandoff plan(gene,model,8,used);
++    const auto trial=[&](double eta,unsigned width,bool shared) {
++        used=1;
++        const auto got=plan.score(eta);
++        const auto ref=oracle->evaluate(gene,eta);
++        const auto a=model.cache_statistics(),b=oracle->cache_statistics();
++        if(used!=width || got.log_unconditional!=ref.log_unconditional ||
++           got.log_ascertainment_correction!=ref.log_ascertainment_correction ||
++           got.log_likelihood!=ref.log_likelihood ||
++           (shared ? got.bilinear_operations>=ref.bilinear_operations :
++                     got.bilinear_operations!=ref.bilinear_operations) ||
++           a.bytes!=b.bytes || a.entries!=b.entries || a.subtree_hits!=b.subtree_hits ||
++           a.lru_evictions!=b.lru_evictions)
++            throw std::runtime_error("Handoff level changed dispatch, likelihood, work or scalar LRU");
++    };
++    trial(0.,1,false);
++    trial(.2,8,true);
++    trial(.55,8,true);
++    trial(.2,1,false);
++    // Fault a later generation with a populated cache and recycled slots.
++    allocation::fail_worker=true;
++    trial(.37,8,false);
++    if(allocation::fail_worker) throw std::runtime_error("Missed warm handoff worker fault");
++    trial(.73,1,false);
++}
+@@ -96,0 +136 @@
++    check_handoff_levels();
