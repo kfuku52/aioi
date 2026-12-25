@@ -4,6 +4,8 @@
 #include "aioi/likelihood.hpp"
 #include <algorithm>
 #include <array>
+#include <bit>
+#include <new>
 #include <cstdint>
 #include <span>
 #include <unordered_map>
@@ -34,7 +36,23 @@ struct FixedModelPatternClasses {
         std::vector<std::size_t> available;
         std::vector<std::vector<ClassId>> site_classes;
         std::unordered_map<std::uint64_t, ClassId> classes;
-        classes.reserve(masks.size());
+        // Reuse one bounded table during planning. At most one new key
+        // per site leaves at least half of the slots vacant. Each node
+        // owns a distinct generation, including tips with mask keys.
+        struct Slot {
+            std::uint64_t key;
+            NodeId node;
+            ClassId index;
+        };
+        std::vector<Slot> slots;
+        if (masks.size() <= 4096) {
+            try {
+                slots.resize(2 * std::bit_ceil(masks.size()), Slot{0, tree.nodes.size(), 0});
+            } catch (const std::bad_alloc&) {
+                // Retain the original planner on allocation failure.
+            }
+        }
+        if (slots.empty()) classes.reserve(masks.size());
         for (const NodeId id : order) {
             const auto& node = tree.nodes[id];
             auto& entry = nodes[id];
@@ -48,13 +66,23 @@ struct FixedModelPatternClasses {
             }
             auto& destination = site_classes[entry.slot];
             classes.clear();
+            auto intern = [&](std::uint64_t key, std::size_t count) {
+                const auto next = static_cast<ClassId>(count);
+                if (slots.empty()) return classes.try_emplace(key, next).first->second;
+                const auto mixed = (key ^ (key >> 29)) * UINT64_C(0x9e3779b97f4a7c15);
+                const auto mask = slots.size() - 1;
+                auto i = (mixed >> 32) & mask;
+                while (slots[i].node == id && slots[i].key != key) i = (i + 1) & mask;
+                if (slots[i].node != id) slots[i] = {key, id, next};
+                return slots[i].index;
+            };
             if (node.leaf()) {
                 const auto taxon = taxa.at(node.label);
                 for (std::size_t site = 0; site < destination.size(); ++site) {
                     const auto mask = masks[site][taxon];
-                    const auto [it, added] = classes.try_emplace(mask, static_cast<ClassId>(classes.size()));
-                    if (added) entry.masks.push_back(mask);
-                    destination[site] = it->second;
+                    const auto index = intern(mask, entry.masks.size());
+                    if (index == entry.masks.size()) entry.masks.push_back(mask);
+                    destination[site] = index;
                 }
             } else {
                 if (node.children.size() != 2) unsupported("Sequence likelihood requires a binary tree");
@@ -63,14 +91,15 @@ struct FixedModelPatternClasses {
                 for (std::size_t site = 0; site < destination.size(); ++site) {
                     const ChildClasses pair{site_classes[left][site], site_classes[right][site]};
                     const auto key = (std::uint64_t{pair[0]} << 32) | pair[1];
-                    const auto [it, added] = classes.try_emplace(key, static_cast<ClassId>(classes.size()));
-                    if (added) entry.children.push_back(pair);
-                    destination[site] = it->second;
+                    const auto index = intern(key, entry.children.size());
+                    if (index == entry.children.size()) entry.children.push_back(pair);
+                    destination[site] = index;
                 }
                 available.push_back(left);
                 available.push_back(right);
             }
-            slot_sizes[entry.slot] = std::max(slot_sizes[entry.slot], classes.size());
+            const auto count = node.leaf() ? entry.masks.size() : entry.children.size();
+            slot_sizes[entry.slot] = std::max(slot_sizes[entry.slot], count);
         }
         root_classes = std::move(site_classes[nodes[tree.root].slot]);
     }

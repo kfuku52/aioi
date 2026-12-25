@@ -377,31 +377,40 @@ void large_free_rate_branch_profiles() {
 }
 // Exercise a full-pattern forest with unequal subtrees, repeated classes,
 // gaps and a final partial group. Reuse the same estimator for a refit.
-void dna_forest_trials() {
-    constexpr unsigned tips=8192, sites=521;
+void forest_trials(aioi::Datatype datatype) {
+    constexpr unsigned tips=8192;
+    const bool dna=datatype==aioi::Datatype::dna;
+    // No single subtree spans 36 to 64% of tips. The odd LG width also
+    // exceeds the Apple independent-gradient threshold.
+    const unsigned sites=dna?521:641;
     auto tree=aioi::parse_newick("("+subtree(0,2600)+","+subtree(2600,tips)+");",false);
     for(auto id:aioi::postorder(tree))
         if(id!=tree.root) tree.nodes[id].length=id%257==0?0.:.001+.0001*(id%1307);
     aioi::ValidationReport report;
-    report.alignment.datatype=aioi::Datatype::dna;
+    report.alignment.datatype=datatype;
     report.alignment.columns=report.alignment.sites=sites;
-    report.model=aioi::parse_model("GTR+R4",report.alignment.datatype);
+    report.model=aioi::parse_model(dna?"GTR+R4":"LG+R4",report.alignment.datatype);
     report.reconciliation="none";
     std::mt19937 rng(52237);
     for(unsigned i=0;i<tips;++i) {
         auto& row=report.alignment.masks["t"+std::to_string(i)];
         for(unsigned j=0;j<sites;++j) {
-            const auto state=i%17==0?rng()%4:(i+j)%4;
-            row.push_back((i+j)%29==0?15u:(i+j)%31==0?5u:1u<<state);
+            if(dna) {
+                const auto state=i%17==0?rng()%4:(i+j)%4;
+                row.push_back((i+j)%29==0?15u:(i+j)%31==0?5u:1u<<state);
+            } else {
+                const auto state=i%113==0?rng()%20:(i+j%11)%20;
+                row.push_back((i+j%11)%29==0?0xfffffu:(i+j%11)%31==0?5u:1u<<state);
+            }
         }
     }
     auto run=[&](unsigned workers) {
         aioi::SubstitutionParameters p;
-        p.free_rate_rates={.125,.5,.5,2.5};
+        p.free_rate_rates={dna ? .125 : 0.,.5,.5,2.5};
         p.free_rate_weights={1.,2.,3.,1.};
         const auto model=aioi::make_substitution(report.model,report.alignment.datatype,p);
         aioi::SequenceLikelihood seq(report.alignment,model,true,true);
-        if(seq.pattern_count()!=sites) throw std::runtime_error("Expected distinct DNA fit patterns");
+        if(seq.pattern_count()!=sites) throw std::runtime_error("Expected distinct FreeRate fit patterns");
         seq.enable_model_fit_pattern_classes();
         seq.set_model_fit_workers(workers);
         aioi::SearchModel search{seq};
@@ -413,18 +422,32 @@ void dna_forest_trials() {
         for(bool initial:{true,false}) {
             std::size_t used=0;
             if(fit.fit_sequence(tree,score,used,7,initial) || used!=7 || !std::isfinite(score.sequence))
-                throw std::runtime_error("Unexpected DNA forest budget stop");
+                throw std::runtime_error("Unexpected FreeRate forest budget stop");
             if(seq.model_fit_pattern_classes_used() && seq.model_fit_workers_used()!=workers)
-                throw std::runtime_error("Unexpected DNA forest worker count");
+                throw std::runtime_error("Unexpected FreeRate forest worker count");
             add(state,score.sequence);
             add(state,p.frequencies);
             add(state,p.exchangeabilities);
             add(state,p.free_rate_rates);
             add(state,p.free_rate_weights);
         }
+        // Screening can displace tied rates. Probe them directly with a
+        // zero category and a short edge, without a screening pass.
+        auto changed=tree;
+        changed.nodes[changed.nodes[changed.root].children.front()].length=1e-11;
+        p.free_rate_rates={0.,.25,.25,1.};
+        seq.set_substitution(aioi::make_substitution(report.model,datatype,p));
+        score.sequence=-std::numeric_limits<double>::infinity();
+        score.update_objective();
+        std::size_t used=0;
+        if(fit.fit_sequence(changed,score,used,1) || used!=1 || !std::isfinite(score.sequence))
+            throw std::runtime_error("Unexpected single-probe FreeRate stop");
+        add(state,score.sequence);
+        add(state,p.free_rate_rates);
+        add(state,p.free_rate_weights);
         return state;
     };
-    if(run(1)!=run(8)) throw std::runtime_error("Parallel DNA forest changed the fitted state");
+    if(run(1)!=run(8)) throw std::runtime_error("Parallel FreeRate forest changed the fitted state");
 }
 void large_dna_topology_pattern_pairs() {
     constexpr unsigned tips=4096,sites=256;
@@ -484,7 +507,8 @@ int main() {try {
     large_root_scale_accuracy();
     large_dna_topology_pattern_pairs();
     large_free_rate_branch_profiles();
-    dna_forest_trials();
+    forest_trials(aioi::Datatype::dna);
+    forest_trials(aioi::Datatype::aa);
     fixed_r4_parameter_trials();
     parallel_fixed_r4_trials(8192,16,false);
     parallel_fixed_r4_trials(127,67,true);
