@@ -1,3 +1,36 @@
+## December 25, 2026 JST — Complex 10,000-tip Linux searches · 0.1.61-dev
+
+M1/M4/M6 · AIOI_SPEC v0.3.0 · RQ-04, RQ-05, RQ-08–12, RQ-16–18, RQ-20.
+Integrated `fc6f4930` in snapshot `7b814102`, baseline `07568a43`.
+
+The [Linux study](validation/complex-linux-20261225.md) and
+[receipt](validation/complex-linux-20261225.json) cover 16 controls and
+50 paired tasks on two synthetic families, each with DNA and AA.
+Four tasks ran after a patch formatting failure and rebuild. The changes
+combine compact FreeRate fitting, branch packing, LG outside updates
+and candidate root rescoring. On eight shared Xeon cores the integrated
+CLI won **10/12** pairs at 2.4 million evaluations. Median paired wall
+savings were 1.97–6.09% for GTR+R4 and 23.59–25.52% for LG+R4.
+All 64 ML pairs including warm-ups matched scores, models, trees with
+lengths, traces, work and verification.
+
+The one-hour runs used different nodes, one per arm at T > 0 and η = 0.
+Time to the last common round fell 10.44–20.45%. All hit the ceiling.
+Joint log likelihood rose in all four cases but skew AA RF worsened
+from 296 to 300. Separately, [mapped clade replay](validation/complex-repeat-adoption-20261225.md)
+saved 84.88–88.54% on full fixed-tree η profiles at T = 0. All 40 profile
+pairs matched ordered rows and charges. Arbitrary warm cache histories
+and ML convergence remain unverified.
+
+[macOS Release checks](validation/complex-checks-20261225.md) passed
+91/91 native and 116/116 with references. ASan/UBSan passed 8/8 selected
+CTests and the hierarchy self-test. One Linux-only Python subtest skipped.
+The [small JC regression](validation/complex-checks-20261225.md#standing-five-method-comparison)
+verified **560/560 fresh fits**, 112/112 each for GeneRax DL, GeneRax DTL,
+aioi DL, aioi DTL and aioi DTLX. None were reused, missing, failed, partial
+or timed out. The shared 60 s ceiling allowed unequal work and consumed
+time. These 6–20-gene fits do not measure 10,000-tip speed.
+
 ## December 25, 2026 JST — Final Linux ML results · 0.1.61-dev
 
 M4/M6 · AIOI_SPEC v0.3.0 · RQ-04, RQ-05, RQ-08–12, RQ-16–18, RQ-20.
