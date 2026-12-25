@@ -1,0 +1,508 @@
+--- a/src/sequence/fixed_model_pattern_classes.hpp
++++ b/src/sequence/fixed_model_pattern_classes.hpp
+@@ -5,4 +5,6 @@
+ #include <algorithm>
+ #include <array>
++#include <bit>
++#include <new>
+ #include <cstdint>
+ #include <span>
+@@ -35,5 +37,21 @@
+         std::vector<std::vector<ClassId>> site_classes;
+         std::unordered_map<std::uint64_t, ClassId> classes;
+-        classes.reserve(masks.size());
++        // Reuse one bounded table during planning. At most one new key
++        // per site leaves at least half of the slots vacant. Each node
++        // owns a distinct generation, including tips with mask keys.
++        struct Slot {
++            std::uint64_t key;
++            NodeId node;
++            ClassId index;
++        };
++        std::vector<Slot> slots;
++        if (masks.size() <= 4096) {
++            try {
++                slots.resize(2 * std::bit_ceil(masks.size()), Slot{0, tree.nodes.size(), 0});
++            } catch (const std::bad_alloc&) {
++                // Retain the original planner on allocation failure.
++            }
++        }
++        if (slots.empty()) classes.reserve(masks.size());
+         for (const NodeId id : order) {
+             const auto& node = tree.nodes[id];
+@@ -49,11 +67,21 @@
+             auto& destination = site_classes[entry.slot];
+             classes.clear();
++            auto intern = [&](std::uint64_t key, std::size_t count) {
++                const auto next = static_cast<ClassId>(count);
++                if (slots.empty()) return classes.try_emplace(key, next).first->second;
++                const auto mixed = (key ^ (key >> 29)) * UINT64_C(0x9e3779b97f4a7c15);
++                const auto mask = slots.size() - 1;
++                auto i = (mixed >> 32) & mask;
++                while (slots[i].node == id && slots[i].key != key) i = (i + 1) & mask;
++                if (slots[i].node != id) slots[i] = {key, id, next};
++                return slots[i].index;
++            };
+             if (node.leaf()) {
+                 const auto taxon = taxa.at(node.label);
+                 for (std::size_t site = 0; site < destination.size(); ++site) {
+                     const auto mask = masks[site][taxon];
+-                    const auto [it, added] = classes.try_emplace(mask, static_cast<ClassId>(classes.size()));
+-                    if (added) entry.masks.push_back(mask);
+-                    destination[site] = it->second;
++                    const auto index = intern(mask, entry.masks.size());
++                    if (index == entry.masks.size()) entry.masks.push_back(mask);
++                    destination[site] = index;
+                 }
+             } else {
+@@ -64,12 +92,13 @@
+                     const ChildClasses pair{site_classes[left][site], site_classes[right][site]};
+                     const auto key = (std::uint64_t{pair[0]} << 32) | pair[1];
+-                    const auto [it, added] = classes.try_emplace(key, static_cast<ClassId>(classes.size()));
+-                    if (added) entry.children.push_back(pair);
+-                    destination[site] = it->second;
++                    const auto index = intern(key, entry.children.size());
++                    if (index == entry.children.size()) entry.children.push_back(pair);
++                    destination[site] = index;
+                 }
+                 available.push_back(left);
+                 available.push_back(right);
+             }
+-            slot_sizes[entry.slot] = std::max(slot_sizes[entry.slot], classes.size());
++            const auto count = node.leaf() ? entry.masks.size() : entry.children.size();
++            slot_sizes[entry.slot] = std::max(slot_sizes[entry.slot], count);
+         }
+         root_classes = std::move(site_classes[nodes[tree.root].slot]);
+--- a/src/sequence/likelihood.cpp
++++ b/src/sequence/likelihood.cpp
+@@ -85,6 +85,6 @@
+ #if (AIOI_X86_DNA_BRANCH_ROWS_AVX && AIOI_X86_LG_BRANCH_PROFILE_AVX) || \
+     (AIOI_APPLE_ARM64_CLANG21_RELEASE && defined(AIOI_ORDERED_APPLE_TRANSITION) && !defined(__FAST_MATH__))
+-#define AIOI_ORDERED_DNA_R4 1
++#define AIOI_ORDERED_R4 1
+ #else
+-#define AIOI_ORDERED_DNA_R4 0
++#define AIOI_ORDERED_R4 0
+ #endif
+@@ -2672,5 +2672,5 @@
+         if(fit_threads_requested!=8 || !shared_root || taxa.size()<4096 || sites<=512 || sites>2048 ||
+            edges>OutsidePath::max_edges || cherry_storage() || !bounded_observations ||
+-           (dna ? !AIOI_ORDERED_DNA_R4 || substitution.weights.size()!=4 ||
++           (dna ? !AIOI_ORDERED_R4 || substitution.weights.size()!=4 ||
+                   !std::ranges::all_of(substitution.weights,[](double w){return w>0;})
+                 : !eligible_cherry_model(substitution)) || detail::CpuBudget::cpu_limited() ||
+@@ -3438,4 +3438,7 @@
+     const Layout& classes;
+     bool defer_scaling = false;
++#if AIOI_ORDERED_R4
++    bool projected_dna = false;
++#endif
+     struct PruningBuffers {
+         std::vector<Buffer> slots;
+@@ -3467,3 +3470,3 @@
+-    bool prepare_frontier(const Tree& tree, Layout& mutable_classes, std::size_t states) {
++    bool prepare_frontier(const Tree& tree, Layout& mutable_classes, std::size_t states, bool forest) {
+         std::vector<double> own(tree.nodes.size()), subtree(tree.nodes.size()), ancestors(tree.nodes.size());
+         auto rows = [&](NodeId id) {
+@@ -3491,5 +3494,5 @@
+         enum class Region : unsigned char { main, frontier, ancestors };
+         std::vector<Region> regions(tree.nodes.size(), Region::main);
+-        if (states == 4) {
++        if (forest) {
+             // A postorder prefix is a forest of complete subtrees, even when
+             // no single balanced cut exists. Only their ancestors must wait.
+@@ -3588,7 +3591,34 @@
+     static void project_classes(double* output, const Buffer& input, std::size_t count,
+                                 std::span<const std::uint64_t> masks, std::size_t category,
+-                                const std::array<double, States * States>& matrix) {
++                                const std::array<double, States * States>& matrix, [[maybe_unused]] bool grouped) {
+         const auto transposed = transpose_native<States>(matrix.data());
+-        for (std::size_t row = 0; row < count; ++row) {
++        std::size_t row = 0;
++#if AIOI_X86_LG_BRANCH_PROFILE_AVX
++        // Two independent LG rows share each transition column. Ten AVX
++        // accumulators retain the ascending sum for all forty outputs.
++        if constexpr (States == 20 && Categories == 1) {
++            if (grouped && masks.empty()) {
++                for (; row + 1 < count; row += 2) {
++                    const auto* source = input.partials.data() + 20*row;
++                    __m256d x[5]{}, y[5]{};
++                    for (unsigned j = 0; j < 20; ++j) {
++                        const auto a = _mm256_set1_pd(source[j]);
++                        const auto b = _mm256_set1_pd(source[j+20]);
++#pragma GCC unroll 5
++                        for (unsigned k = 0; k < 5; ++k) {
++                            const auto col = _mm256_loadu_pd(transposed.data() + 20*j + 4*k);
++                            x[k] = _mm256_add_pd(x[k], _mm256_mul_pd(col, a));
++                            y[k] = _mm256_add_pd(y[k], _mm256_mul_pd(col, b));
++                        }
++                    }
++                    for (unsigned k = 0; k < 5; ++k) {
++                        _mm256_storeu_pd(output + 20*row + 4*k, x[k]);
++                        _mm256_storeu_pd(output + 20*(row+1) + 4*k, y[k]);
++                    }
++                }
++            }
++        }
++#endif
++        for (; row < count; ++row) {
+             if constexpr (States == 20 && Categories == 1) {
+                 if (!masks.empty() && masks[row] < (1u << 20) && std::has_single_bit(masks[row])) {
+@@ -3820,4 +3850,27 @@
+-#if AIOI_ORDERED_DNA_R4
+-    // A category worker reads four adjacent parent states per class.
++#if AIOI_ORDERED_R4
++    // One decay per eigenvalue. Keep k ascending and reuse the first
++    // product across all four targets, without allocating per cache miss.
++    static void fit_dna_transition(const Substitution& model, double length,
++                                   std::span<const double> factors, double* out) {
++        std::array<double, 4> decay;
++        for (unsigned k = 0; k < 4; ++k) decay[k] = std::exp(model.eigenvalues[k] * length);
++        for (unsigned i = 0; i < 4; ++i) {
++            std::array<double, 4> sum{};
++            for (unsigned k = 0; k < 4; ++k) {
++                const auto weight = model.eigenvectors[4*i+k] * decay[k];
++                for (unsigned j = 0; j < 4; ++j)
++                    sum[j] += weight * model.eigenvectors[4*j+k];
++            }
++            for (unsigned j = 0; j < 4; ++j) {
++                const auto value = sum[j] * factors[4*i+j];
++                if (value < -1e-12) throw Error(ExitCode::numerical, "Negative transition probability");
++                out[4*i+j] = std::max(0., value);
++            }
++        }
++    }
++
++    // When the parent edge is known, project each normalized class
++    // immediately. Its slot then holds the value needed at the parent,
++    // even across a forest cut. The root retains its ordinary partials.
+ #if AIOI_X86_DNA_BRANCH_ROWS_AVX
+     __attribute__((target("avx,no-fma")))
+@@ -3825,6 +3878,12 @@
+     static void combine_dna(Buffer& dst, const double* left, const double* right,
+                             const Buffer& a, const Buffer& b,
+-                            std::span<const Layout::ChildClasses> children, bool defer) {
++                            std::span<const Layout::ChildClasses> children, bool defer,
++                            const std::array<double, 16>* incoming = nullptr) {
+         using Row = double __attribute__((vector_size(32)));
++        Row columns[4];
++        if (incoming) {
++            const auto t = transpose_native<4>(incoming->data());
++            std::memcpy(columns, t.data(), sizeof(columns));
++        }
+         for (std::size_t row = 0; row < children.size(); ++row) {
+             const auto [l, r] = children[row];
+@@ -3833,14 +3892,100 @@
+             std::memcpy(&y, right + 4*r, sizeof(y));
+             auto product = x*y;
+-            double maximum = 0;
+-            for (unsigned i = 0; i < 4; ++i) maximum = std::max(maximum, product[i]);
+             auto scale = a.scales[l] + b.scales[r];
+-            if (!defer || !(maximum >= 0x1p-64)) {
+-                if (maximum > 0) {
+-                    product /= maximum;
+-                    scale += std::log(maximum);
+-                } else scale = -std::numeric_limits<double>::infinity();
++            // One entry at the threshold already certifies the maximum.
++            if (!defer || !(product[0] >= 0x1p-64)) {
++                double maximum = 0;
++                for (unsigned i = 0; i < 4; ++i) maximum = std::max(maximum, product[i]);
++                if (!defer || !(maximum >= 0x1p-64)) {
++                    if (maximum > 0) {
++                        product /= maximum;
++                        scale += std::log(maximum);
++                    } else scale = -std::numeric_limits<double>::infinity();
++                }
++            }
++            dst.scales[row] = scale;
++            if (incoming) {
++                Row sum{};
++#pragma GCC unroll 4
++                for (unsigned j = 0; j < 4; ++j) {
++#if AIOI_APPLE_ARM64_CLANG21_RELEASE
++                    const auto v = product[j];
++                    sum = __builtin_elementwise_fma(columns[j], Row{v,v,v,v}, sum);
++#else
++                    sum += columns[j]*product[j];
++#endif
++                }
++                product = sum;
+             }
+             std::memcpy(dst.partials.data() + 4*row, &product, sizeof(product));
++        }
++    }
++
++    template<class CopyTransition>
++    void prune_projected_dna(const Tree& tree, PruningBuffers& storage, double rate,
++                             CopyTransition copy_transition, std::span<const NodeId> order,
++                             const PruningBuffers* external) const {
++        for (const auto id : order) {
++            const auto& node = tree.nodes[id];
++            const auto& entry = classes.nodes[id];
++            auto& dst = storage.slots[entry.slot];
++            std::array<double, 16> matrix;
++            if (id != tree.root) copy_transition(node.length.value_or(.1) * rate, matrix);
++            if (node.leaf()) {
++                for (std::size_t row = 0; row < entry.masks.size(); ++row) {
++                    const auto mask = entry.masks[row];
++                    if (mask < 16 && std::has_single_bit(mask)) {
++                        const auto state = static_cast<unsigned>(std::countr_zero(mask));
++                        for (unsigned i = 0; i < 4; ++i) dst.partials[4*row+i] = matrix[4*i+state];
++                        continue;
++                    }
++                    for (unsigned i = 0; i < 4; ++i) {
++                        double sum = 0;
++                        for (unsigned j = 0; j < 4; ++j)
++                            if (mask & (1u << j)) sum += matrix[4*i+j];
++                        dst.partials[4*row+i] = sum;
++                    }
++                }
++                std::fill_n(dst.scales.begin(), entry.masks.size(), 0.);
++                continue;
++            }
++            const auto child = [&](NodeId c) -> const Buffer& {
++                const auto& slots = external && remote_nodes[c] ? external->slots : storage.slots;
++                return slots[classes.nodes[c].slot];
++            };
++            const auto& a = child(node.children[0]);
++            const auto& b = child(node.children[1]);
++            combine_dna(dst, a.partials.data(), b.partials.data(), a, b, entry.children,
++                        defer_scaling, id == tree.root ? nullptr : &matrix);
++        }
++    }
++
++#if AIOI_X86_DNA_BRANCH_ROWS_AVX
++    __attribute__((target("avx,no-fma")))
++#endif
++    static void combine_lg(Buffer& dst, const double* left, const double* right,
++                           const Buffer& a, const Buffer& b,
++                           std::span<const Layout::ChildClasses> children) {
++        using Row = double __attribute__((vector_size(32)));
++        for (std::size_t row = 0; row < children.size(); ++row) {
++            const auto [l, r] = children[row];
++            Row product[5], peak{};
++#pragma GCC unroll 5
++            for (unsigned k = 0; k < 5; ++k) {
++                Row x, y;
++                std::memcpy(&x, left + 20*l + 4*k, sizeof(x));
++                std::memcpy(&y, right + 20*r + 4*k, sizeof(y));
++                product[k] = x*y;
++                peak = product[k] > peak ? product[k] : peak;
++            }
++            double maximum = 0;
++            for (unsigned k = 0; k < 4; ++k) maximum = std::max(maximum, peak[k]);
++            auto scale = a.scales[l] + b.scales[r];
++            if (maximum > 0) {
++#pragma GCC unroll 5
++                for (unsigned k = 0; k < 5; ++k) product[k] /= maximum;
++                scale += std::log(maximum);
++            } else scale = -std::numeric_limits<double>::infinity();
++            std::memcpy(dst.partials.data() + 20*row, product, sizeof(product));
+             dst.scales[row] = scale;
+         }
+@@ -3852,4 +3997,12 @@
+                unsigned first_category, std::span<const std::uint8_t> log_categories, CopyTransition copy_transition,
+                std::span<const NodeId> order, const PruningBuffers* external = nullptr) {
++#if AIOI_ORDERED_R4
++        if constexpr (States == 4 && Categories == 1) {
++            if (projected_dna && model.rates[first_category] != 0) {
++                prune_projected_dna(tree, storage, model.rates[first_category], copy_transition, order, external);
++                return;
++            }
++        }
++#endif
+         auto& buffers = storage.slots;
+ #if AIOI_APPLE_ARM64_CLANG21_RELEASE || AIOI_NATIVE_AVX20_ENABLED || AIOI_ARM_NATIVE_BRANCH_SLICES
+@@ -3920,5 +4073,5 @@
+ #elif AIOI_X86_LG_BRANCH_PROFILE_AVX
+                     const bool grouped = Categories == 1 && tree.nodes.size() >= 8191 &&
+-                        (States == 20 || (AIOI_ORDERED_DNA_R4 && frontier_end != 0));
++                        (States == 20 || (AIOI_ORDERED_R4 && frontier_end != 0));
+ #else
+                     constexpr bool grouped = false;
+@@ -3942,8 +4095,14 @@
+ #endif
+                         {
+-                            project_classes<States, Categories>(left_projected, a, left_rows, left_classes.masks, cat, left_matrix);
+-                            project_classes<States, Categories>(right_projected, b, right_rows, right_classes.masks, cat, right_matrix);
++                            project_classes<States, Categories>(left_projected, a, left_rows, left_classes.masks, cat, left_matrix, grouped);
++                            project_classes<States, Categories>(right_projected, b, right_rows, right_classes.masks, cat, right_matrix, grouped);
+                         }
+-#if AIOI_ORDERED_DNA_R4
++#if AIOI_ORDERED_R4
++                        if constexpr (States == 20 && Categories == 1) {
++                            if (grouped) {
++                                combine_lg(dst, left_projected, right_projected, a, b, entry.children);
++                                continue;
++                            }
++                        }
+                         if constexpr (States == 4 && Categories == 1) {
+                             if (grouped && parent_rows >= 32 && classes.root_classes.size() <= 2048 &&
+@@ -3988,5 +4147,10 @@
+             auto* cached = storage.matrices.data() + slot * States * States;
+             if (storage.keys[slot] != key) {
+-                fill_cached_transition(model,length,factors,columns,std::span(cached,States*States));
++#if AIOI_ORDERED_R4
++                if (States == 4 && projected_dna && length > short_transition_distance && std::isfinite(length)) {
++                    fit_dna_transition(model, length, factors, cached);
++                } else
++#endif
++                    fill_cached_transition(model,length,factors,columns,std::span(cached,States*States));
+                 storage.keys[slot] = key;
+             }
+@@ -4144,8 +4308,22 @@
+     static constexpr std::size_t apple_lg_gradient_cells = 10'000 * 512;
++    static bool lg_forest(const Impl& kernel) {
++#if AIOI_ORDERED_R4
++        // Two site bands repeat the complete edge schedule and often
++        // project the same child classes. Keep the smaller Apple fits
++        // on independent gradient lanes and bound the live forest slots.
++        return kernel.substitution.states == 20 && kernel.shared_root && kernel.fit_threads_requested == 8 &&
++               kernel.patterns.masks.size() <= 2048 && !detail::CpuBudget::cpu_limited() &&
++               ordered_scale_group_environment() &&
++               (!ordered_arm_protein || kernel.patterns.masks.size() > apple_lg_gradient_cells / kernel.taxa.size());
++#else
++        (void)kernel;
++        return false;
++#endif
++    }
+     static bool consider_frontier(const Tree& tree, const Impl& kernel, unsigned count) {
+ #if AIOI_NATIVE_AVX20_ENABLED || AIOI_ARM_NATIVE_BRANCH_SLICES || AIOI_APPLE_ARM64_CLANG21_RELEASE
+         if (count != 8) return false;
+         if (kernel.substitution.states == 4) {
+-#if AIOI_ORDERED_DNA_R4
++#if AIOI_ORDERED_R4
+ #if AIOI_X86_DNA_BRANCH_ROWS_AVX
+             if (!native_avx20_available()) return false;
+@@ -4170,4 +4348,5 @@
+         if (fpcr) return false;
+ #endif
++        if (lg_forest(kernel)) return true;
+         // Reject markedly unbalanced topologies before constructing a full
+         // class layout. The exact work estimate can narrow eligibility again.
+@@ -4198,10 +4377,11 @@
+         if (workers == 8) {
+             if (try_frontier) {
++                const bool forest = kernel.substitution.states == 4 || lg_forest(kernel);
+                 try {
+                     auto frontier_layout=std::make_shared<PatternBand::Layout>(tree,masks,kernel.taxa);
+                     first.emplace(tree,kernel,masks,false,frontier_layout,true);
+-                    if (!first->prepare_frontier(tree,*frontier_layout,kernel.substitution.states)) first.reset();
++                    if (!first->prepare_frontier(tree,*frontier_layout,kernel.substitution.states,forest)) first.reset();
+                 } catch (const std::bad_alloc&) {
+-                    if (kernel.substitution.states != 4) throw;
++                    if (!forest) throw;
+                     first.reset(); // Retry with the original two smaller site bands.
+                 }
+@@ -4369,4 +4549,14 @@
+         if constexpr (States == 4) {
+             first->defer_scaling = defer_gtr_scaling && !has_log_categories;
++#if AIOI_ORDERED_R4
++            // A whole traversal must agree on the slot representation.
++            // In particular, never feed a projected vector into log_rows.
++            first->projected_dna = !has_log_categories && !second && workers > 1 &&
++                kernel.shared_root && tree.nodes.size() >= 8191 && first->classes.root_classes.size() <= 2048 &&
++                ordered_scale_group_environment();
++#if AIOI_X86_DNA_BRANCH_ROWS_AVX
++            first->projected_dna = first->projected_dna && first->frontier_end && native_avx20_available();
++#endif
++#endif
+             if (second) second->defer_scaling = first->defer_scaling;
+         }
+@@ -6441,5 +6631,5 @@
+             impl_->native_branch_ready && !impl_->native_dirty.empty() && impl_->branch_matches(tree);
+         BranchRescoreWorkers::Root root{model,impl_->patterns.weights};
+-        const bool parallel_root=AIOI_ORDERED_DNA_R4 && dirty_branch_root &&
++        const bool parallel_root=AIOI_ORDERED_R4 && dirty_branch_root &&
+             impl_->fit_threads_requested==8 && impl_->taxa.size()>=4096 && !impl_->block_patterns &&
+             root.weights.size()>=512 && root.weights.size()<=BranchRescoreWorkers::max_root_sites &&
+--- a/tests/unit/large_native_workspace_tests.cpp
++++ b/tests/unit/large_native_workspace_tests.cpp
+@@ -378,13 +378,17 @@
+ // Exercise a full-pattern forest with unequal subtrees, repeated classes,
+ // gaps and a final partial group. Reuse the same estimator for a refit.
+-void dna_forest_trials() {
+-    constexpr unsigned tips=8192, sites=521;
++void forest_trials(aioi::Datatype datatype) {
++    constexpr unsigned tips=8192;
++    const bool dna=datatype==aioi::Datatype::dna;
++    // No single subtree spans 36 to 64% of tips. The odd LG width also
++    // exceeds the Apple independent-gradient threshold.
++    const unsigned sites=dna?521:641;
+     auto tree=aioi::parse_newick("("+subtree(0,2600)+","+subtree(2600,tips)+");",false);
+     for(auto id:aioi::postorder(tree))
+         if(id!=tree.root) tree.nodes[id].length=id%257==0?0.:.001+.0001*(id%1307);
+     aioi::ValidationReport report;
+-    report.alignment.datatype=aioi::Datatype::dna;
++    report.alignment.datatype=datatype;
+     report.alignment.columns=report.alignment.sites=sites;
+-    report.model=aioi::parse_model("GTR+R4",report.alignment.datatype);
++    report.model=aioi::parse_model(dna?"GTR+R4":"LG+R4",report.alignment.datatype);
+     report.reconciliation="none";
+     std::mt19937 rng(52237);
+@@ -392,15 +396,20 @@
+         auto& row=report.alignment.masks["t"+std::to_string(i)];
+         for(unsigned j=0;j<sites;++j) {
+-            const auto state=i%17==0?rng()%4:(i+j)%4;
+-            row.push_back((i+j)%29==0?15u:(i+j)%31==0?5u:1u<<state);
++            if(dna) {
++                const auto state=i%17==0?rng()%4:(i+j)%4;
++                row.push_back((i+j)%29==0?15u:(i+j)%31==0?5u:1u<<state);
++            } else {
++                const auto state=i%113==0?rng()%20:(i+j%11)%20;
++                row.push_back((i+j%11)%29==0?0xfffffu:(i+j%11)%31==0?5u:1u<<state);
++            }
+         }
+     }
+     auto run=[&](unsigned workers) {
+         aioi::SubstitutionParameters p;
+-        p.free_rate_rates={.125,.5,.5,2.5};
++        p.free_rate_rates={dna ? .125 : 0.,.5,.5,2.5};
+         p.free_rate_weights={1.,2.,3.,1.};
+         const auto model=aioi::make_substitution(report.model,report.alignment.datatype,p);
+         aioi::SequenceLikelihood seq(report.alignment,model,true,true);
+-        if(seq.pattern_count()!=sites) throw std::runtime_error("Expected distinct DNA fit patterns");
++        if(seq.pattern_count()!=sites) throw std::runtime_error("Expected distinct FreeRate fit patterns");
+         seq.enable_model_fit_pattern_classes();
+         seq.set_model_fit_workers(workers);
+@@ -414,7 +423,7 @@
+             std::size_t used=0;
+             if(fit.fit_sequence(tree,score,used,7,initial) || used!=7 || !std::isfinite(score.sequence))
+-                throw std::runtime_error("Unexpected DNA forest budget stop");
++                throw std::runtime_error("Unexpected FreeRate forest budget stop");
+             if(seq.model_fit_pattern_classes_used() && seq.model_fit_workers_used()!=workers)
+-                throw std::runtime_error("Unexpected DNA forest worker count");
++                throw std::runtime_error("Unexpected FreeRate forest worker count");
+             add(state,score.sequence);
+             add(state,p.frequencies);
+@@ -423,7 +432,21 @@
+             add(state,p.free_rate_weights);
+         }
++        // Screening can displace tied rates. Probe them directly with a
++        // zero category and a short edge, without a screening pass.
++        auto changed=tree;
++        changed.nodes[changed.nodes[changed.root].children.front()].length=1e-11;
++        p.free_rate_rates={0.,.25,.25,1.};
++        seq.set_substitution(aioi::make_substitution(report.model,datatype,p));
++        score.sequence=-std::numeric_limits<double>::infinity();
++        score.update_objective();
++        std::size_t used=0;
++        if(fit.fit_sequence(changed,score,used,1) || used!=1 || !std::isfinite(score.sequence))
++            throw std::runtime_error("Unexpected single-probe FreeRate stop");
++        add(state,score.sequence);
++        add(state,p.free_rate_rates);
++        add(state,p.free_rate_weights);
+         return state;
+     };
+-    if(run(1)!=run(8)) throw std::runtime_error("Parallel DNA forest changed the fitted state");
++    if(run(1)!=run(8)) throw std::runtime_error("Parallel FreeRate forest changed the fitted state");
+ }
+ void large_dna_topology_pattern_pairs() {
+@@ -485,5 +508,6 @@
+     large_dna_topology_pattern_pairs();
+     large_free_rate_branch_profiles();
+-    dna_forest_trials();
++    forest_trials(aioi::Datatype::dna);
++    forest_trials(aioi::Datatype::aa);
+     fixed_r4_parameter_trials();
+     parallel_fixed_r4_trials(8192,16,false);
