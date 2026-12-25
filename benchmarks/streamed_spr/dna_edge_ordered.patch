@@ -1,0 +1,157 @@
+--- a/src/sequence/likelihood.cpp
++++ b/src/sequence/likelihood.cpp
+@@ -5659,2 +5659,30 @@
+ namespace {
++// Match the contraction policy of the ordered site reduction.
++inline double ordered_trial_add(double sum,double weight,double term) {
++#if AIOI_APPLE_ARM64_CLANG21_RELEASE
++    return std::fma(weight,term,sum);
++#else
++    return sum+weight*term;
++#endif
++}
++
++// The zero endpoint uses the identity transition, including on gapped tips.
++bool dna_zero_endpoint(const EdgeLikelihood& edge,double& result) {
++    const auto sites=edge.pattern_weights.size();
++    if(edge.inside.size()!=16*sites || edge.outside.size()!=16*sites) return false;
++    for(std::size_t site=0;site<sites;++site) {
++        double total=0;
++        for(unsigned c=0;c<4;++c) {
++            const auto row=site*4+c;
++            double probability=0;
++            for(unsigned k=0;k<4;++k)
++                probability=ordered_trial_add(probability,edge.outside[4*row+k],edge.inside[4*row+k]);
++            total=ordered_trial_add(total,edge.category_scales[row],probability);
++        }
++        if(!(total>1e-200)) return false;
++        result=ordered_trial_add(result,edge.pattern_weights[site],std::log(total)+edge.mixture_centers[site]);
++    }
++    return true;
++}
++
+ constexpr unsigned branch_lanes=8;
+@@ -5670,6 +5698,11 @@
+ #endif
+     using Lanes=double __attribute__((vector_size(branch_lanes*sizeof(double))));
+     const auto& model=edge.substitution;
++    if constexpr(States==4 && !Derivatives)
++        if(length==0) return dna_zero_endpoint(edge,result[0]);
++    constexpr std::size_t batch=64;
++    static_assert(batch%branch_lanes==0);
++    alignas(64) double totals[batch],gradient[batch],curvature[batch];
+     double decay[4][States],slope[4][States];
+     for(unsigned c=0;c<4;++c) {
+         if(!(model.rates[c]*length>short_transition_distance)) return false;
+@@ -5726,6 +5759,42 @@
+             if constexpr(Derivatives) {d1+=scale*first;d2+=scale*second;}
+ #endif
+         }
++        if constexpr(States==4) {
++            // Keep scalar log calls out of the spectral loop. Each lane
++            // computes its own quotients before the ordered site reduction.
++            valid&=total>1e-200;
++#if AIOI_APPLE_ARM64_CLANG21_RELEASE
++            if(!__builtin_reduce_and(valid)) return false;
++#else
++            if(_mm512_cmpneq_epi64_mask(reinterpret_cast<__m512i>(valid),_mm512_setzero_si512())!=0xff) return false;
++#endif
++            const auto offset=site%batch;
++            std::memcpy(totals+offset,&total,sizeof(total));
++            if constexpr(Derivatives) {
++                const auto d=d1/total;
++#if AIOI_APPLE_ARM64_CLANG21_RELEASE
++                const auto h=__builtin_elementwise_fma(-d,d,d2/total);
++#else
++                const auto h=d2/total-d*d;
++#endif
++                std::memcpy(gradient+offset,&d,sizeof(d));
++                std::memcpy(curvature+offset,&h,sizeof(h));
++            }
++            const auto count=offset+branch_lanes;
++            if(count==batch || site+branch_lanes==edge.pattern_weights.size()) {
++                for(std::size_t i=0;i<count;++i) {
++                    const auto row=site-offset+i;
++                    const auto weight=edge.pattern_weights[row];
++                    const auto value=std::log(totals[i])+edge.mixture_centers[row];
++                    result[0]=ordered_trial_add(result[0],weight,value);
++                    if constexpr(Derivatives) {
++                        result[1]=ordered_trial_add(result[1],weight,gradient[i]);
++                        result[2]=ordered_trial_add(result[2],weight,curvature[i]);
++                    }
++                }
++            }
++            continue;
++        }
+         for(unsigned i=0;i<branch_lanes;++i) {
+             const auto center=edge.mixture_centers[site+i],weight=edge.pattern_weights[site+i];
+             if(!valid[i] || !(total[i]>1e-200) || !std::isfinite(center)) return false;
+@@ -5774,6 +5843,11 @@
+ #endif
+     for(unsigned c=0;c<4;++c)
+         if(!(model.weights[c]>0 && model.rates[c]>0)) return;
++    // Centers are immutable through all Newton and Brent probes of this edge.
++    if(states==4) {
++        for(const auto center:edge.mixture_centers) if(!std::isfinite(center)) return;
++        for(const auto rate:model.rates) if(!std::isfinite(rate)) return;
++    }
+     // At most 1,376,256 bytes for 2048 sites, 4 categories and 20 states.
+     try {scratch->resize(sites*4*(states+1));}
+     catch(const std::bad_alloc&) {return;}
+--- a/tests/unit/edge_exact_tests.cpp
++++ b/tests/unit/edge_exact_tests.cpp
+@@ -67,0 +68,52 @@
++void check_dna_trial_batches(const aioi::Tree& tree) {
++    const auto model=aioi::parse_model("GTR+R4",aioi::Datatype::dna);
++    aioi::SubstitutionParameters parameters;
++    parameters.frequencies={.17,.23,.29,.31};
++    parameters.exchangeabilities={1.7,.83,.91,2.1,.68,1};
++    parameters.free_rate_weights={.26,.15,.30,.29};
++    std::vector<double> scratch;
++    const auto compare=[&](const aioi::EdgeLikelihood& edge) {
++        scratch.clear();
++        const aioi::detail::BranchTrials trials(edge,&scratch);
++        for(double length:{0.,1e-12,1e-6,.002,.3819660112501051,10.}) {
++            exact(trials.evaluate(length),edge.evaluate(length));
++            const auto actual=trials.derivatives(length),expected=edge.derivatives(length);
++            for(unsigned k=0;k<3;++k) exact(actual[k],expected[k]);
++        }
++    };
++    // Six base-4 digits keep columns distinct despite gaps and ambiguity.
++    // Repeats change the weights. Exercise full and partial batches and
++    // counts on either side of the packing limits.
++    for(unsigned sites:{511,512,513,519,520,568,1536,1544,2048,2056}) {
++        std::string fasta;
++        for(unsigned t=0;t<8;++t) {
++            fasta+='>';fasta+=static_cast<char>('a'+t);fasta+='\n';
++            for(unsigned i=0;i<sites;++i) {
++                const char state=t<6?"ACGT"[(i>>(2*t))%4]:"A-R?CTG"[(i+t)%7];
++                fasta.append(i%13==0?3:1,state);
++            }
++            fasta+='\n';
++        }
++        const auto alignment=aioi::parse_fasta(fasta,"dna");
++        for(double slow:{.001,1e-13}) {
++            parameters.free_rate_rates={slow,.04,.87,2.31};
++            aioi::SequenceLikelihood seq(alignment,aioi::make_substitution(model,aioi::Datatype::dna,parameters),true);
++            auto edge=seq.edge_likelihood(tree,tree.nodes[tree.root].children.front());
++            if(edge.pattern_weights.size()!=sites) throw std::runtime_error("Unexpected DNA pattern count");
++            compare(edge);
++            if((sites%8 || sites<512 || sites>2048) && !scratch.empty())
++                throw std::runtime_error("Ineligible DNA trial packed");
++            if(sites!=520 || slow!=.001) continue;
++            // Force cancellation in the final packet after eight full batches.
++            auto retry=edge;
++            std::fill_n(retry.coefficients.end()-4,4,0.);
++            compare(retry);
++            // At zero distance the last site must retry in the log domain.
++            std::fill_n(edge.inside.end()-16,16,0.);
++            exact(aioi::detail::BranchTrials(edge,&scratch).evaluate(0),edge.evaluate(0));
++            retry=edge;
++            retry.mixture_centers.back()=-std::numeric_limits<double>::infinity();
++            compare(retry);
++        }
++    }
++}
+@@ -71,0 +124,1 @@
++    check_dna_trial_batches(tree);
