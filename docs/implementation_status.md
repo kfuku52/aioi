@@ -1,3 +1,66 @@
+## December 25, 2026 JST — Linux DTLX search and η handoff · 0.1.61-dev
+
+M1/M4/M6 · AIOI_SPEC v0.3.0 · RQ-04–06, RQ-08–12, RQ-16–18, RQ-20.
+Snapshot `02519205` · baseline `08c625a9` · measured `6d9153ef` · final `32e48f84`.
+
+The [Linux report](validation/refine-linux-20261225.md) and
+[receipt](validation/refine-linux-20261225.json) cover **102 tasks and
+222 processes** on eight pinned physical Xeon cores on Shirokane
+with GCC 13.2 Release.
+Two simulated 10,000-tip families each have 1,000 species and gapped alignments
+of 1,536 DNA sites (GTR+R4) and 768 residues (LG+R4). All 88 measured
+fixed-work pairs and two warm-up pairs matched scores, work, rates,
+models, ordered traces, trees with lengths and RF. All 222 returned
+feasible budget stops (exit 6) with
+absolute verification differences below 10⁻⁶. No missing runs, failures
+or unexpected stops. These stops do not establish convergence.
+
+[LG midpoint reuse](validation/lg-midpoint-reuse-adoption-20261225.md)
+and [DNA fitting and branch updates](validation/dna-fit-branch-adoption-20261225.md)
+reduced wall and CPU in 12/12 `verifyall` pairs at 2.4 million evaluations.
+Median paired wall savings were 18.19–26.60% on DNA and 12.63–12.88% on AA.
+`verifydeep` won 4/4 at 11.2 million DNA and 8.8 million AA evaluations,
+saving 12.10–13.58% and 24.19–25.63% respectively. Shared load varied.
+Deep results have one pair per case. Peak RSS rose on AA. The
+[Release guard](validation/ordered-release-include-20261225.md) admits
+the exact inherited include under GCC 13 with AVX20. The mixed
+[edge trial](validation/dna-edge-ordered-20261225.md) was not adopted.
+
+Keep [`--dtlx-boundary-wall-fraction`](validation/dtlx-boundary-share-adoption-20261225.md)
+experimental and off by default. It changes scheduling only. The 42
+schedule runs added two X1 controls. At 1,200 s both 0.4 and 0.7
+lowered joint log likelihood J and worsened RF on all four complex
+cases. At 0.96 three profiles were interrupted.
+At 3,600 s `0.975` triggered five handoffs. All five profiles finished.
+Main search began in each case but completed no joint fits.
+X1-B DNA entered main naturally and finished two fits. Across six cases
+J improved in four, tied in one and fell in one. Raw RF to truth improved
+in two, tied in two and worsened in two. Mosaic AA gained 98.509 in J
+but RF rose from 138 to 142. Skew DNA lost 18.468 and RF rose from 240
+to 244. One run per policy, unequal work and timing effects limit
+interpretation. Peak RSS reached 11.522 GiB.
+
+[Initial checks](validation/refine-checks-20261225.md) exposed a
+[pre-existing AppleClang O1 mismatch](validation/refine-o1-20261225.md).
+The [dispatch fix](validation/refine-o1-fix-20261225.md) restored 3/3
+workspace controls. Linux `o1check` confirmed byte-identical integrated
+CLI and likelihood object. [Final macOS Release](validation/refine-final-20261225.md)
+passed 91/91 native, 116/116 including references twice, 8/8 selected
+ASan/UBSan CTests and the hierarchy self-test. One Linux-only Python
+subtest skipped per reference pass.
+
+The [first JC comparison](validation/refine-checks-20261225.md#standing-five-method-comparison)
+and the [final refresh](validation/refine-final-20261225.md) each verified
+**560/560 fresh fits**. All five methods finished 112/112 inputs each.
+[GeneRax DL](validation/refine-final-20261225.md#standing-five-method-comparison),
+[GeneRax DTL](validation/refine-final-20261225.md#standing-five-method-comparison),
+[aioi DL](validation/refine-final-20261225.md#standing-five-method-comparison),
+[aioi DTL](validation/refine-final-20261225.md#standing-five-method-comparison)
+and [aioi DTLX](validation/refine-final-20261225.md#standing-five-method-comparison)
+had zero missing, failed, partial, timed out or reused fits. The 60 s ceiling
+allowed unequal work and time. The 6–20-gene JC suite provides no GeneRax
+comparison at 10,000 tips.
+
 ## December 25, 2026 JST — Complex 10,000-tip Linux searches · 0.1.61-dev
 
 M1/M4/M6 · AIOI_SPEC v0.3.0 · RQ-04, RQ-05, RQ-08–12, RQ-16–18, RQ-20.
