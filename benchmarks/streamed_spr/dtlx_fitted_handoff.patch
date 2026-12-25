@@ -1,0 +1,607 @@
+--- a/include/aioi/detail/fitted_handoff.hpp
++++ b/include/aioi/detail/fitted_handoff.hpp
+@@ -0,0 +1,26 @@
++#pragma once
++#include "aioi/parameters.hpp"
++
++namespace aioi::detail {
++
++// One committed, rooted primary start. The CLI keeps the tree, sequence
++// kernel and reconciliation owner together across the local deadline.
++struct FittedHandoff {
++    ParameterEstimator& estimator;
++    JointScore initial;
++    std::size_t trials=0,checks=0,accepted=0;
++    bool started=false,complete=false;
++    double objective=initial.objective;
++
++    static bool eligible(bool fitted_primary,bool profiled,double transfer,
++                         std::size_t remaining,double seconds) {
++        // Leave room for a meaningful four-dimensional search and checks.
++        return fitted_primary && profiled && transfer>0 && remaining>=200 && seconds>=10.;
++    }
++    bool fit(SearchResult&,std::size_t budget);
++};
++
++struct JointSearch {
++    static SearchResult run(Tree,SearchModel&,SearchOptions,FittedHandoff*);
++};
++}
+--- a/include/aioi/likelihood.hpp
++++ b/include/aioi/likelihood.hpp
+@@ -7,2 +7,3 @@
+ namespace aioi {
++namespace detail { struct JointSearch; }
+ class SequenceLikelihood;
+@@ -169,3 +170,3 @@
+     explicit SequenceLikelihood(std::unique_ptr<Impl>);
+-    friend SearchResult search_joint(Tree,SearchModel&,SearchOptions);
++    friend struct detail::JointSearch;
+     void prepare_nni_scale_order(const Tree&,const CandidateTreeView&);
+--- a/include/aioi/parameters.hpp
++++ b/include/aioi/parameters.hpp
+@@ -5,6 +5,7 @@
+ namespace aioi {
+ class ParameterEstimator;
+ namespace detail {
++struct FittedHandoff;
+ std::string cli_parameter_diagnostics(ParameterEstimator&,const Tree&,unsigned requested_workers,unsigned* workers_used=nullptr);
+ }
+ // Per-family ML; observation probabilities and origin prior stay fixed.
+@@ -33,9 +34,11 @@
+     std::string diagnostics(const Tree&);
+     std::string diagnostics(const Tree&,unsigned requested_workers);
+ private:
++    friend struct detail::FittedHandoff;
+     friend std::string detail::cli_parameter_diagnostics(ParameterEstimator&,const Tree&,unsigned,unsigned*);
+     std::string diagnostics_impl(const Tree&,unsigned requested_workers,bool split_cli_eta,unsigned* workers_used=nullptr);
+-    bool fit_impl(const Tree&,JointScore&,std::size_t& evaluations,std::size_t budget,bool screen_only,bool rates_only=false);
++    bool fit_impl(const Tree&,JointScore&,std::size_t& evaluations,std::size_t budget,bool screen_only,bool rates_only=false,
++                  detail::FittedHandoff* handoff=nullptr);
+     class BackendOwner {
+     public:
+         explicit BackendOwner(std::unique_ptr<ReconciliationBackend>& v):generic_(&v) {}
+--- a/include/aioi/reconciliation.hpp
++++ b/include/aioi/reconciliation.hpp
+@@ -9,2 +9,3 @@
+ namespace aioi {
++namespace detail { struct JointSearch; }
+ namespace detail {class LosslessSprScore;class DtlGraftLikelihood;class SprDtlScores;class SprDtlNeighborhood;}
+@@ -170,3 +171,3 @@
+     friend class ParameterEstimator;
+-    friend SearchResult search_joint(Tree,SearchModel&,SearchOptions);
++    friend struct detail::JointSearch;
+     bool can_screen_lossless_spr(const Tree&,double) const noexcept;
+--- a/src/cli/analysis.cpp
++++ b/src/cli/analysis.cpp
+@@ -12,6 +12,7 @@
+ #include <bit>
+ #include "aioi/detail/cpu_budget.hpp"
+ #include "aioi/detail/transfer_handoff.hpp"
++#include "aioi/detail/fitted_handoff.hpp"
+ #include "aioi/analysis.hpp"
+ #include "aioi/detail/codon.hpp"
+ #include "aioi/detail/directional.hpp"
+@@ -722,7 +723,7 @@
+         !options.search.spr_batching && options.search.spr_radius == 0 && !options.search.mad_rooting &&
+         !options.memory_limit && !options.max_cpu_seconds && options.threads >= 8 &&
+         r4 && report.species_tree.nodes.size() == 1999;
+-    bool ordinary_eta_zero_boundary = false;
++    bool ordinary_eta_zero_boundary = false,completed_boundary_fit = false;
+     bool timed_main=false,eta_fitted=false;
+     std::size_t main_fits=0,completed_main_fits=0;
+     SearchModel search_model{sequence,dtl.get(),eta,{},{}};
+@@ -770,6 +771,7 @@
+             if(options.conversion_refit) return estimator->fit_reconciliation(t,s,n,budget);
+             if(timed_main) ++main_fits;
+             const bool complete=estimator->fit(t,s,n,budget);
++            if(ordinary_eta_zero_boundary && complete) completed_boundary_fit=true;
+             if(fraction && complete && search_model.profile_root_eta) eta_fitted=true;
+             if(timed_main && complete) ++completed_main_fits;
+             return complete;
+@@ -815,9 +817,10 @@
+             <<",\"stop_reason\":"<<json_string(fitted.stop_reason)<<'}';
+     };
+     unsigned spr_scoring_workers=1,root_eta_workers=1;
+-    auto tracked_search=[&](Tree candidate,SearchModel& model,const SearchOptions& controls,std::string_view stage) {
++    auto tracked_search=[&](Tree candidate,SearchModel& model,const SearchOptions& controls,std::string_view stage,
++                            detail::FittedHandoff* joint=nullptr) {
+         ProgressStage scope(stage);
+-        auto fitted=search_joint(std::move(candidate),model,controls);
++        auto fitted=detail::JointSearch::run(std::move(candidate),model,controls,joint);
+         spr_scoring_workers=std::max(spr_scoring_workers,fitted.spr_scoring_workers_used);
+         root_eta_workers=std::max(root_eta_workers,fitted.root_eta_workers_used);
+         record_stage(stage,controls,fitted);
+@@ -1070,6 +1073,10 @@
+             auto incumbent=tracked_search(std::move(tree),search_model,boundary_options,"dtlx_eta0_boundary");
+             ordinary_eta_zero_boundary = false;
+             if (lg_prefit_profiles) detail::set_prefit_lg_branch_profile_avx(sequence, false);
++            // A deadline in a later seed cannot certify the primary's fit
++            // for that other tree. A stopped primary skips seeds unchanged.
++            const bool fitted_primary=completed_boundary_fit && incumbent.budget_exhausted &&
++                detail::CpuBudget::boundary_reached();
+             run_sequence_seed(incumbent,boundary_options,0,false);
+             const bool handoff=fraction && cpu.finish_boundary();
+             const auto boundary_work=incumbent.evaluations;
+@@ -1156,7 +1163,26 @@
+                     report.model.base=="GTR" && free_rate && report.model.categories==4 && !report.model.invariant;
+                 search.pad_cold_lg_nni_rechecks=pad_lg_nni;
+                 timed_main=fraction.has_value();
+-                result=tracked_search(incumbent.tree,search_model,search,"dtlx_main");
++                detail::FittedHandoff joint{*estimator,incumbent.score};
++                const bool prioritize=handoff && !boundary_eta_start && constant_undated && r4 &&
++                    search.optimize_branches && search.spr_adaptive_fitting && search.root_search=="all" &&
++                    !search.mad_rooting && !search_model.local_msc && !search_model.fit_initial_substitution &&
++                    options.rate_optimizer=="legacy" && options.threads>=8 && !options.max_cpu_seconds &&
++                    !options.memory_limit && !MemoryBudget::current() && !supplied("--inside-cache-mib") &&
++                    !supplied("--root-cache-mib") && std::isfinite(incumbent.score.objective) &&
++                    detail::FittedHandoff::eligible(fitted_primary,eta_fitted,parameters.transfer,
++                        search.max_evaluations,detail::CpuBudget::global_wall_remaining().value_or(0.));
++                result=tracked_search(incumbent.tree,search_model,search,"dtlx_main",prioritize?&joint:nullptr);
++                if(joint.started) {
++                    if(!std::isfinite(result.score.objective) || result.score.objective<joint.objective-1e-8)
++                        throw Error(ExitCode::numerical,"DTLX search lost its checked joint fit");
++                    ++main_fits;
++                    if(joint.complete) ++completed_main_fits;
++                    boundary_wall["joint_handoff"]=Json::Object{
++                        {"complete",joint.complete},{"trials",double(joint.trials)},
++                        {"verification_evaluations",double(joint.checks)},{"accepted",double(joint.accepted)},
++                        {"initial_objective",joint.initial.objective},{"objective",joint.objective}};
++                }
+                 timed_main=false;
+                 if(fraction) {
+                     boundary_wall["main_started"]=true;
+--- a/src/search/nni.cpp
++++ b/src/search/nni.cpp
+@@ -9,6 +9,7 @@
+ #include "aioi/detail/spr_dtl_neighborhood.hpp"
+ #include "aioi/detail/cpu_budget.hpp"
+ #include "aioi/detail/transfer_handoff.hpp"
++#include "aioi/detail/fitted_handoff.hpp"
+ #include "aioi/search.hpp"
+ #include "aioi/detail/mad_rooting.hpp"
+ #include "aioi/timing.hpp"
+@@ -799,6 +800,9 @@
+     return search_joint(std::move(tree),model,options);
+ }
+ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
++    return detail::JointSearch::run(std::move(tree),model,options,nullptr);
++}
++SearchResult detail::JointSearch::run(Tree tree,SearchModel& model,SearchOptions options,FittedHandoff* handoff) {
+     InsideCacheBudget inside_budget(options.inside_cache);
+     TimingScope timing(TimingPhase::search);
+     auto& seq=model.sequence;
+@@ -811,19 +815,23 @@
+         RootCandidates roots(tree);if(!roots.next()) invalid("No root candidates");tree=roots.tree();
+     }
+     SearchResult result;result.tree=std::move(tree);
+-    result.score=score_tree(result.tree,seq,model.reconciliation,model.eta,model.eta_penalty,
+-                            model.eta_precision,model.eta_center);
+-    if(options.mad_rooting) detail::apply_mad_root_weight(result.score,result.tree);
++    if(handoff) result.score=handoff->initial;
++    else {
++        result.score=score_tree(result.tree,seq,model.reconciliation,model.eta,model.eta_penalty,
++                                model.eta_precision,model.eta_center);
++        if(options.mad_rooting) detail::apply_mad_root_weight(result.score,result.tree);
++        result.evaluations=1;
++    }
+     result.starting_objective=result.score.objective;
+     const auto hard_ceiling=options.max_evaluations;
+     auto evaluation_limit_reason=[&] {
+         if(detail::CpuBudget::expired()) return detail::CpuBudget::stop_reason();
+         return options.max_evaluations<hard_ceiling?"automatic-round-allowance":"max-evaluations";
+     };
+-    result.evaluations=1;result.evaluation_allowance=hard_ceiling;
++    result.evaluation_allowance=hard_ceiling;
+     ProgressSearch progress(result,model.reconciliation?(model.eta_penalty||model.eta_precision||options.mad_rooting?"penalized_joint_tree":"joint_tree_ml"):"sequence_ml");
+     auto trace=[&](const std::string& action,std::size_t batch_size=0) {std::ostringstream out;out<<std::setprecision(17)<<"{\"schema_version\":\"0.1.0\",\"software_version\":" << json_string(software_version) << ",\"model_id\":\"search-cached-verified\",\"action\":"<<json_string(action)<<",\"evaluation\":"<<result.evaluations<<",\"objective\":";if(std::isfinite(result.score.objective)) out<<result.score.objective;else out<<"null";if(batch_size) out<<(action=="spr-batch"?",\"spr_count\":":",\"nni_count\":")<<batch_size;out<<"}";result.trace.push_back(out.str());progress_mark(action);};
+-    trace("initial");
++    if(!handoff) trace("initial");
+     auto stop_cpu=[&] {
+         if(!detail::CpuBudget::expired()) return false;
+         result.budget_exhausted=true;result.stop_reason=detail::CpuBudget::stop_reason();
+@@ -1010,6 +1018,19 @@
+             return !stop_cpu() && model.free_rate_line->scale(seq,result,evaluate_line,accept_line);
+         return true;
+     };
++    if(handoff) {
++        ProgressPhase phase("parameter_fitting");
++        if(!handoff->fit(result,hard_ceiling)) {
++            result.budget_exhausted=true;
++            result.stop_reason=evaluation_limit_reason();
++            trace("dtlx-joint-budget");
++            return result;
++        }
++        trace("dtlx-joint-fit");
++        if(stop_cpu()) return result;
++        // The boundary may have stopped mid-refinement. Resume all branch,
++        // proposal, substitution and ordinary alternating work below.
++    }
+     if(model.fit_initial_substitution) {
+         const double previous=result.score.objective;
+         if(!model.fit_initial_substitution(result.tree,result.score,result.evaluations,options.max_evaluations)) {
+@@ -1077,7 +1098,12 @@
+     }
+     if(model.fit_sequence_parameters) {
+         ProgressPhase progress_phase("sequence_parameter_fitting");
+-        if(!model.fit_sequence_parameters(result.tree,result.score,result.evaluations,options.max_evaluations)) {result.budget_exhausted=true;result.stop_reason=evaluation_limit_reason();return result;}
++        if(!model.fit_sequence_parameters(result.tree,result.score,result.evaluations,options.max_evaluations)) {
++            result.budget_exhausted=true;
++            result.stop_reason=evaluation_limit_reason();
++            if(handoff) trace("sequence-parameters-budget");
++            return result;
++        }
+         trace("initial-DNA-parameters");if(!all_branches(adaptive?1:2)) return result;
+     }
+     // On a poor starting tree, estimating a rate as exactly zero can lock out
+--- a/src/search/parameters.cpp
++++ b/src/search/parameters.cpp
+@@ -1,6 +1,7 @@
+ #include "aioi/detail/cpu_budget.hpp"
+ #include "aioi/detail/free_rate_line.hpp"
+ #include "aioi/parameters.hpp"
++#include "aioi/detail/fitted_handoff.hpp"
+ #include "aioi/detail/verification_workers.hpp"
+ #include "aioi/memory.hpp"
+ #include "aioi/dated.hpp"
+@@ -287,8 +288,14 @@
+ bool ParameterEstimator::fit_reconciliation(const Tree& tree,JointScore& score,std::size_t& evaluations,std::size_t budget) {
+     return fit_impl(tree,score,evaluations,budget,false,true);
+ }
++bool detail::FittedHandoff::fit(SearchResult& result,std::size_t budget) {
++    started=true;
++    complete=estimator.fit_impl(result.tree,result.score,result.evaluations,budget,false,true,this);
++    objective=result.score.objective;
++    return complete;
++}
+ bool ParameterEstimator::fit_impl(const Tree& tree,JointScore& score,std::size_t& evaluations,std::size_t budget,
+-                                  bool screen_only,bool rates_only) {
++                                  bool screen_only,bool rates_only,detail::FittedHandoff* handoff) {
+     const double rate_scale=report_.dtl_mode=="dated"?report_.time->scale:1;
+     const double rate_upper=report_.dtl_mode=="dated"?100:20;
+     auto consume=[&]() {if(evaluations>=budget || detail::CpuBudget::expired()) return false;++evaluations;++trials_;progress_poll();return true;};
+@@ -409,6 +416,60 @@
+             }
+             return true;
+         };
++        if(handoff) {
++            // An additional local joint start. Keep first_ set for the ordinary
++            // multi-start and endpoint refinements if search can continue.
++            const auto origin=rates_;
++            const double eta_origin=model_.eta;
++            auto check=[&] {
++                if(!(global_score.objective>score.objective+1e-8)) return true;
++                if(!consume()) return false;
++                ++handoff->checks;
++                // No trial memo, worker rows or warm inside entries in this
++                // check. Only the unchanged sequence kernel can reuse data.
++                cached.reset();
++                backends.clear();
++                auto fresh=make_dtl(global);
++                ++backend_builds_;
++                const auto verified=score_tree(tree,model_.sequence,fresh.get(),global_eta,
++                    model_.eta_penalty,model_.eta_precision,model_.eta_center);
++                if(!std::isfinite(verified.objective) ||
++                   std::abs(verified.objective-global_score.objective)>1e-7)
++                    throw Error(ExitCode::numerical,"DTLX joint handoff failed score verification");
++                if(verified.objective>score.objective+1e-8) {
++                    dtl_=std::move(fresh);
++                    model_.reconciliation=dtl_.get();
++                    rates_=global;
++                    model_.eta=global_eta;
++                    score=verified;
++                    ++handoff->accepted;
++                    progress_mark("dtlx-joint-verified");
++                }
++                global_score=score;
++                return true;
++            };
++            auto trial=[&](const std::vector<double>& x,double& f) {
++                // Scale each axis at the fitted point. The ordinary absolute
++                // simplex step can dwarf T and eta by orders of magnitude.
++                auto shift=[](double base,double delta,double upper) {
++                    return std::clamp(base+delta*std::max(base,1e-3),0.,upper);
++                };
++                const DtlParameters p{shift(origin.duplication,x[0],20.),
++                                      shift(origin.transfer,-x[1],20.),
++                                      shift(origin.loss,x[2],20.)};
++                JointScore tested;
++                if(!evaluate(p,shift(eta_origin,x[3],1.),tested)) return false;
++                f=tested.objective;
++                ++handoff->trials;
++                // Preserve verified progress even when a later trial reaches
++                // the wall. Spend the last available charge on a pending check.
++                if(handoff->trials==8 || handoff->trials==24 || evaluations+1==budget)
++                    return check();
++                return true;
++            };
++            const auto local=maximize_simplex(std::vector<double>(4,0.),score.objective,-1.,1.,trial,24);
++            return local.complete && check();
++        }
+         bool complete=true;std::vector<DtlParameters> starts{rates_};
+         if(first_) {starts.push_back({.01,reconciliation_has_transfer(report_.reconciliation)?.01:0,.1});starts.push_back({.3,reconciliation_has_transfer(report_.reconciliation)?.1:0,1});}
+         if(first_&&report_.dtl_mode=="dated") for(std::size_t j=1;j<starts.size();++j) {starts[j].duplication/=report_.time->scale;starts[j].transfer/=report_.time->scale;starts[j].loss/=report_.time->scale;}
+--- a/tests/unit/fitted_handoff_replay.cpp
++++ b/tests/unit/fitted_handoff_replay.cpp
+@@ -0,0 +1,163 @@
++// Standalone paired replay from the same fitted Mosaic DNA CLI return.
++// Compile against both Release libraries, defining AIOI_FITTED_BASELINE
++// for the integrated baseline. This exercises the main start in isolation.
++#include "aioi/dated.hpp"
++#include "aioi/detail/cpu_budget.hpp"
++#include "aioi/detail/verification_workers.hpp"
++#include "aioi/json.hpp"
++#include "aioi/memory.hpp"
++#include "aioi/parameters.hpp"
++#ifndef AIOI_FITTED_BASELINE
++#include "aioi/detail/fitted_handoff.hpp"
++#endif
++#include <cmath>
++#include <fstream>
++#include <iomanip>
++#include <iostream>
++#include <stdexcept>
++
++using namespace aioi;
++
++static std::string read_file(const std::string& path) {
++    std::ifstream in(path);
++    if(!in) throw std::runtime_error("Missing input");
++    return std::string(std::istreambuf_iterator<char>(in),{});
++}
++
++int main(int argc,char** argv) try {
++    if(argc!=3) throw std::runtime_error("Expected fixture directory and fitted prefix");
++    const std::string dir=std::string(argv[1])+"/",prefix=argv[2];
++    const auto receipt=parse_json(read_file(prefix+".run.json"));
++    const auto& m=receipt.at("model");
++    const auto& p=m.at("dtl_parameters");
++    DtlParameters rates{p.at("duplication").number(),p.at("transfer").number(),p.at("loss").number()};
++    const auto gene=parse_newick(read_file(prefix+".gene_tree.nwk"),false);
++    ValidationReport r;
++    r.reconciliation="DTLX";
++    r.dtl_mode="undated";
++    r.undated_branch_model="constant";
++    r.species_tree=parse_newick(read_file(dir+"species.nwk"),true);
++    r.alignment=parse_fasta(read_file(dir+"alignment.fa"),"dna");
++    r.model=parse_model("GTR+R4",Datatype::dna);
++    std::ifstream in(dir+"mapping.tsv");
++    std::string g,s;
++    in>>g>>s;
++    while(in>>g>>s) r.mapping.emplace(g,s);
++    for(const auto& name:r.species_tree.leaf_labels()) r.quality.species[name].detection=1.;
++    if(r.mapping.size()!=10000 || r.quality.species.size()!=1000 || rates.transfer<=0 ||
++       m.at("substitution").string()!="GTR+R4" || m.at("reconciliation").string()!="DTLX")
++        throw std::runtime_error("Unexpected replay state");
++    auto vector=[&](const char* key) {
++        std::vector<double> values;
++        for(const auto& item:m.at(key).array()) values.push_back(item.number());
++        return values;
++    };
++    SubstitutionParameters sub;
++    sub.frequencies=vector("frequencies");
++    sub.exchangeabilities=vector("exchangeabilities");
++    sub.free_rate_rates=vector("category_rates");
++    sub.free_rate_weights=vector("category_weights");
++    SequenceLikelihood seq(r.alignment,make_substitution(r.model,Datatype::dna,sub),true,true,0,nullptr,8);
++    seq.set_model_fit_workers(8);
++    seq.enable_model_fit_pattern_classes();
++    detail::enable_gtr_branch_root_fold(seq);
++    auto backend=make_reconciliation(r,r.mapping,rates,"uniform",true);
++    SearchModel model{seq,backend.get(),m.at("eta").number(),{}};
++    model.profile_root_eta=true;
++    model.probe_distant_tips=true;
++    ParameterEstimator estimator(r,r.mapping,"uniform",true,true,sub,rates,backend,model);
++    const auto initial=score_tree(gene,seq,backend.get(),model.eta);
++    if(!std::isfinite(initial.objective) ||
++       std::abs(initial.objective-receipt.at("scores").at("objective_value").number())>1e-7)
++        throw std::runtime_error("Could not replay the fitted input");
++    SearchOptions options;
++#ifdef AIOI_FITTED_TIMED
++    options.max_evaluations=1'000'000'000'000;
++    constexpr double seconds=20.;
++#else
++    options.max_evaluations=200;
++    constexpr double seconds=120.;
++#endif
++    options.root_search="all";
++    options.topology_moves="spr";
++    options.spr_adaptive_fitting=options.spr_expand_on_stall=options.spr_batching=true;
++    options.spr_scoring_workers=8;
++    options.nni_batching=false;
++    model.fit_sequence_parameters=[&](const auto& t,auto& score,auto& n,auto cap) {
++        return estimator.fit_sequence(t,score,n,cap);
++    };
++    model.fit_parameters=[&](const auto& t,auto& score,auto& n,auto cap) {
++        return estimator.fit(t,score,n,cap);
++    };
++#ifdef AIOI_FITTED_INTERRUPTION
++    // Inject a reproducible wall poll after trial 16, between checks.
++    detail::FittedHandoff joint{estimator,initial};
++    static const auto* watched=&joint;
++    const auto start=detail::monotonic_seconds();
++    detail::CpuBudget budget({},detail::process_cpu_seconds,1.,[] {return watched->trials>=16?2.:0.;});
++    const auto result=detail::JointSearch::run(gene,model,options,&joint);
++    const auto wall=detail::monotonic_seconds()-start,cpu=budget.elapsed();
++    budget.finish_search();
++    if(!result.budget_exhausted || result.stop_reason!="max-wall-seconds" ||
++       joint.complete || joint.trials!=16 || joint.accepted!=1 || joint.checks!=1 ||
++       result.evaluations!=17 || result.trace.size()!=1 ||
++       parse_json(result.trace.front()).at("action").string()!="dtlx-joint-budget" ||
++       parse_json(result.trace.front()).at("evaluation").number()!=17 ||
++       !(result.score.objective>initial.objective) || result.score.objective!=joint.objective)
++        throw std::runtime_error("Lost verified checkpoint or interrupted charges");
++#else
++    detail::CpuBudget budget({},detail::process_cpu_seconds,seconds);
++#ifdef AIOI_FITTED_BASELINE
++    const auto result=search_joint(gene,model,options);
++#else
++    detail::FittedHandoff joint{estimator,initial};
++    const auto result=detail::JointSearch::run(gene,model,options,&joint);
++#endif
++    const auto wall=budget.wall_elapsed(),cpu=budget.elapsed();
++    budget.finish_search();
++#ifdef AIOI_FITTED_TIMED
++    if(!result.budget_exhausted || result.stop_reason!="max-wall-seconds" ||
++       wall<seconds || !result.evaluations || result.evaluations>=options.max_evaluations ||
++       result.trace.empty() || !std::isfinite(result.score.objective) ||
++       result.score.objective<initial.objective)
++        throw std::runtime_error("Unexpected timed replay stop or score");
++    std::cout<<"charged "<<result.evaluations<<'\n';
++#else
++    // A branch trial reserves one evaluation to check a proposed change.
++    // On a stationary edge that reservation can still be unused at exit.
++    if(!result.budget_exhausted || result.stop_reason!="max-evaluations" ||
++       result.evaluations>options.max_evaluations || options.max_evaluations-result.evaluations>1 ||
++       result.trace.size()!=2 || parse_json(result.trace.back()).at("action").string()!="branches" ||
++       parse_json(result.trace.back()).at("evaluation").number()!=double(result.evaluations) ||
++       !std::isfinite(result.score.objective) || result.score.objective<initial.objective)
++        throw std::runtime_error("Unexpected replay ledger or score");
++#endif
++#ifndef AIOI_FITTED_BASELINE
++#ifndef AIOI_FITTED_TIMED
++    if(!joint.complete) throw std::runtime_error("Incomplete evaluation-capped joint start");
++#endif
++    if(!joint.started || joint.objective<initial.objective || result.score.objective<joint.objective ||
++       (!joint.complete && result.evaluations!=joint.trials+joint.checks) ||
++       parse_json(result.trace.front()).at("action").string()!=(joint.complete?"dtlx-joint-fit":"dtlx-joint-budget") ||
++       parse_json(result.trace.front()).at("evaluation").number()!=double(joint.trials+joint.checks))
++        throw std::runtime_error("Joint start failed");
++    std::cout<<std::setprecision(17)<<"joint "<<joint.trials<<' '<<joint.checks<<' '
++             <<joint.accepted<<' '<<joint.objective<<'\n';
++#endif
++#endif
++    auto reference=make_reconciliation(r,r.mapping,rates,"uniform",true,true);
++    SequenceLikelihood fresh(r.alignment,make_substitution(r.model,Datatype::dna,sub),false,false);
++    detail::VerificationWorkers workers(2);
++    const auto checked=score_tree(result.tree,fresh,reference.get(),model.eta);
++    if(!std::isfinite(checked.objective) || std::abs(checked.objective-result.score.objective)>1e-7)
++        throw std::runtime_error("Independent replay verification failed");
++    std::cout<<std::setprecision(17)<<"scores "<<initial.objective<<' '<<result.score.objective<<' '
++             <<checked.objective<<' '<<rates.duplication<<' '<<rates.transfer<<' '<<rates.loss<<' '
++             <<model.eta<<' '<<result.branch_updates<<'\n';
++    for(const auto& event:result.trace) std::cout<<event<<'\n';
++    std::cerr<<std::setprecision(10)<<wall<<' '<<cpu<<' '<<process_peak_bytes()<<'\n';
++    return 0;
++} catch(const std::exception& e) {
++    std::cerr<<e.what()<<'\n';
++    return 1;
++}
+--- a/tests/unit/rate_reuse_tests.cpp
++++ b/tests/unit/rate_reuse_tests.cpp
+@@ -1,4 +1,6 @@
+ #include "aioi/parameters.hpp"
++#include "aioi/detail/fitted_handoff.hpp"
++#include "aioi/detail/cpu_budget.hpp"
+ #include "aioi/timing.hpp"
+ #include "aioi/error.hpp"
+ #include <cmath>
+@@ -15,6 +17,100 @@
+     std::smatch match;expect(std::regex_search(s,match,std::regex("\""+key+"\":([0-9]+)")),"Missing rate reuse accounting");return std::stoull(match[1]);
+ }
+ std::string balanced(const std::vector<std::string>& s,std::size_t a,std::size_t b) {if(b-a==1) return s[a];const auto m=(a+b)/2;return "("+balanced(s,a,m)+","+balanced(s,m,b)+")";}
++const aioi::detail::FittedHandoff* watched=nullptr;
++std::size_t stop_at=0;
++double joint_clock() {return watched && watched->trials>=stop_at ? 2. : 0.;}
++
++void fitted_handoff(aioi::ValidationReport report,const aioi::Tree& tree,
++                    const std::map<std::string,std::string>& mapping) {
++    using namespace aioi;
++    using detail::FittedHandoff;
++    expect(FittedHandoff::eligible(true,true,.01,200,10.) &&
++           !FittedHandoff::eligible(false,true,.01,200,10.) &&
++           !FittedHandoff::eligible(true,false,.01,200,10.) &&
++           !FittedHandoff::eligible(true,true,0.,200,10.) &&
++           !FittedHandoff::eligible(true,true,.01,199,10.) &&
++           !FittedHandoff::eligible(true,true,.01,200,9.),
++           "Fitted dispatch lost its fit, transfer or budget guard");
++    report.reconciliation="DTLX";
++    report.model=parse_model("GTR+R4",Datatype::dna);
++    auto run=[&](std::size_t cap,std::size_t stop,bool corrupt=false) {
++        SubstitutionParameters sub;
++        sub.frequencies={.3,.15,.25,.3};
++        DtlParameters p{.04,.08,.2};
++        SequenceLikelihood seq(report.alignment,make_substitution(report.model,Datatype::dna,sub));
++        auto backend=std::make_unique<UndatedDtl>(report.species_tree,report.quality,mapping,p);
++        SearchModel model{seq,backend.get(),.12,{}};
++        model.eta_penalty=.5;model.eta_center=.25;model.eta_precision=3.;model.eta_hint=.7;
++        ParameterEstimator fit(report,mapping,"uniform",true,true,sub,p,backend,model);
++        auto initial=score_tree(tree,seq,backend.get(),model.eta,.5,3.,.25);
++        if(corrupt) {initial.sequence+=.01;initial.update_objective();}
++        FittedHandoff joint{fit,initial};
++        SearchOptions options;
++        options.max_evaluations=cap;
++        options.max_rounds=1;
++        bool resumed=false;
++        model.fit_sequence_parameters=[&](const Tree& t,JointScore& s,std::size_t& n,std::size_t budget) {
++            resumed=true;
++            return fit.fit_sequence(t,s,n,budget);
++        };
++        watched=&joint;
++        stop_at=stop;
++        detail::CpuBudget clock({},detail::process_cpu_seconds,1.,joint_clock);
++        const auto result=detail::JointSearch::run(tree,model,options,&joint);
++        watched=nullptr;
++        clock.finish_search();
++        expect(joint.started && joint.objective>=initial.objective &&
++               result.score.objective+1e-9>=joint.objective && result.evaluations<=cap &&
++               model.reconciliation==backend.get(),"Lost a verified joint state or exceeded the cap");
++        const auto charged=joint.trials+joint.checks;
++        expect(!result.trace.empty() && field(result.trace.front(),"evaluation")==charged,
++               "Missing trial or check in main trace");
++        if(!joint.complete) {
++            expect(!resumed && result.budget_exhausted && result.evaluations==charged &&
++                   result.stop_reason==(stop?"max-wall-seconds":"max-evaluations") &&
++                   result.trace.front().find("dtlx-joint-budget")!=std::string::npos,
++                   "Interrupted joint fit advanced or lost charges");
++            expect((stop?joint.trials==stop:charged==cap) && joint.accepted==joint.checks,
++                   "Unexpected trial or verification count");
++            if(stop==8) {
++                expect(!joint.checks && model.eta==.12 && p.duplication==.04 && p.transfer==.08 &&
++                       p.loss==.2 && joint.objective==initial.objective,"Unverified best escaped");
++            } else if(stop==16) {
++                expect(joint.accepted==1 && joint.objective>initial.objective,
++                       "Interrupted fit lost its first checked gain");
++            }
++        } else {
++            expect(resumed && result.branch_updates && joint.accepted && model.eta!=.12 &&
++                   p.duplication!=.04 && p.transfer!=.08 && p.loss!=.2 &&
++                   result.trace.front().find("dtlx-joint-fit")!=std::string::npos,
++                   "Joint start missed an axis or suppressed later branch/substitution work");
++        }
++        const UndatedDtl dense(report.species_tree,report.quality,mapping,p,"uniform",true,false);
++        close(result.score.sequence,reference_sequence_log_likelihood(result.tree,
++            compress_patterns(report.alignment),make_substitution(report.model,Datatype::dna,sub)));
++        close(result.score.objective,score_tree(result.tree,seq,&dense,model.eta,.5,3.,.25).objective);
++        if(joint.complete) {
++            auto score=result.score;
++            std::size_t used=0;
++            expect(fit.fit_reconciliation(result.tree,score,used,10000) &&
++                   field(fit.diagnostics(result.tree),"eta_hint_starts")==1,
++                   "Handoff spent the later multi-start fit");
++        }
++    };
++    for(auto cap:{1u,5u,9u,10u,23u,32u,10000u}) run(cap,0);
++    run(200,8);
++    run(200,16);
++    try {run(200,9,true);}
++    catch(const Error& error) {
++        watched=nullptr;
++        if(error.code()==ExitCode::numerical &&
++           std::string(error.what()).find("joint handoff failed")!=std::string::npos) return;
++        throw;
++    }
++    throw std::runtime_error("Independent joint check missed an invalid cached score");
++}
++
+ // A 256-species tree activates tree elimination. Leaf pairs repeat
+ // across worker blocks. Test both sides of the X1 boundary with a
+ // limited fit so only the first few rate trials are attempted.
+@@ -77,6 +173,7 @@
+     report.reconciliation="DTL";
+     report.dtl_mode="undated";
+     report.quality=quality(report.species_tree,1.);
++    fitted_handoff(report,tree,mapping);
+     const std::array<aioi::DtlParameters,3> starts={{{.25,.05,.1},{.4,.001,.2},{.025,.025,.1}}};
+     for(std::size_t remaining=0;remaining<=starts.size();++remaining) {
+         aioi::SubstitutionParameters sub;
