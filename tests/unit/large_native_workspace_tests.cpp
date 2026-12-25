@@ -336,9 +336,9 @@ void large_root_scale_accuracy() {
     }
 }
 void large_free_rate_branch_profiles() {
-    constexpr unsigned tips=4096,sites=129;
+    constexpr unsigned tips=4096;
     const auto tree=aioi::parse_newick(subtree(0,tips)+";",false);
-    for(auto alphabet:{4u,20u}) {
+    for(auto [alphabet,sites,low]:{std::tuple{4u,129u,0.},{20u,129u,0.},{20u,513u,.125}}) {
         const bool dna=alphabet==4;
         aioi::Alignment a;
         a.datatype=dna?aioi::Datatype::dna:aioi::Datatype::aa;
@@ -353,7 +353,7 @@ void large_free_rate_branch_profiles() {
             }
         }
         aioi::SubstitutionParameters p;
-        p.free_rate_rates={0.,.5,1.,2.5};
+        p.free_rate_rates={low,.5,1.,2.5-low};
         p.free_rate_weights={.25,.25,.25,.25};
         const auto model=aioi::make_substitution(aioi::parse_model(dna?"GTR+R4":"LG+R4",a.datatype),a.datatype,p);
         auto run=[&](unsigned workers) {

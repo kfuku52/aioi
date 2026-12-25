@@ -1,6 +1,7 @@
 #include <cstdlib>
 #include <map>
 #include "aioi/version.hpp"
+#include "aioi/detail/branch_trials.hpp"
 #include "aioi/detail/restart.hpp"
 #include "aioi/detail/root_eta_screen.hpp"
 #include "aioi/detail/root_eta_plan.hpp"
@@ -841,6 +842,8 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         if(stop_cpu()) return false;
         auto branch_scope=seq.branch_scope(current);
         EdgeLikelihood profile;
+        std::vector<double> trial_scratch;
+        const bool pack_trials=!options.mad_rooting && seq.pack_branch_trials();
         const bool reuse_endpoints=MemoryBudget::current()==nullptr;
         std::optional<detail::MadBranchTrials> mad_trials;
         if(options.mad_rooting) mad_trials.emplace(current);
@@ -855,6 +858,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 if(id==current.root) continue;
                 const double original=current.nodes[id].length.value_or(.1);
                 seq.prepare_edge_likelihood(current,id,profile);
+                const detail::BranchTrials trials(profile,pack_trials?&trial_scratch:nullptr);
                 double best_length=original,best_objective=current_score.objective;
                 auto trial=[&](double length,double& objective,const double* cached=nullptr) {
                     if(length==original) {objective=current_score.objective;return true;}
@@ -862,7 +866,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                     if(result.evaluations+1>=options.max_evaluations || detail::CpuBudget::expired()) {result.budget_exhausted=true;result.stop_reason=evaluation_limit_reason();return false;}
                     if(cached) objective=*cached;
                     else {
-                        objective=profile.evaluate(length)+current_score.reconciliation+current_score.parameter_prior;
+                        objective=trials.evaluate(length)+current_score.reconciliation+current_score.parameter_prior;
                         if(mad_trials) {
                             TimingScope mad_timing(TimingPhase::mad_branch_trial);
                             objective+=mad_trials->log_weight(current,id,length);
@@ -881,7 +885,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                     TimingScope newton_timing(TimingPhase::branch_newton);
                     for(unsigned iteration=0;iteration<12;++iteration) {
                         if(result.evaluations+1>=options.max_evaluations || detail::CpuBudget::expired()) {complete=false;result.budget_exhausted=true;result.stop_reason=evaluation_limit_reason();break;}
-                        const auto d=profile.derivatives(x);++result.evaluations;progress_poll();
+                        const auto d=trials.derivatives(x);++result.evaluations;progress_poll();
                         const double objective=d[0]+current_score.reconciliation+current_score.parameter_prior;
                         if(objective>best_objective+1e-8) {best_length=x;best_objective=objective;}
                         if(!std::isfinite(d[1])||!std::isfinite(d[2])) {if(x==0) {x=1e-5;continue;}break;}
@@ -916,7 +920,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                             mad=mad_trials->derivatives(current,id,x);
                         }
                         if(!mad) break;
-                        const auto d=profile.derivatives(x);
+                        const auto d=trials.derivatives(x);
                         ++result.evaluations;progress_poll();
                         timing_count(TimingCounter::mad_newton_iterations);
                         const double slope=d[1]+(*mad)[0], curvature=d[2]+(*mad)[1];

@@ -7,6 +7,7 @@
 namespace aioi {
 class SequenceLikelihood;
 namespace detail {
+class BranchTrials;
 void enable_gtr_branch_root_fold(SequenceLikelihood&) noexcept;
 void enable_four_category_dtlx_model_fit(SequenceLikelihood&) noexcept;
 void set_prefit_lg_branch_profile_avx(SequenceLikelihood&, bool enabled) noexcept;
@@ -55,6 +56,10 @@ struct EdgeLikelihood {
     void prepare_mixture();
     double evaluate(double length) const;
     std::array<double,3> derivatives(double length) const;
+private:
+    friend class detail::BranchTrials;
+    double evaluate_impl(double,const double*) const;
+    std::array<double,3> derivatives_impl(double,const double*) const;
 };
 class SequenceLikelihood {
     struct Impl;
@@ -147,6 +152,7 @@ private:
     void set_substitution_impl(Substitution, bool update_backend);
     void update_site_categories(const Model&,const SubstitutionParameters&);
     bool uses_free_rate() const;
+    bool pack_branch_trials() const;
     const Substitution& current_substitution() const noexcept;
     bool can_stream_cold_nni_recheck() const noexcept;
     bool can_pad_cold_lg_nni_recheck() const noexcept;

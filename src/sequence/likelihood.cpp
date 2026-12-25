@@ -1,5 +1,6 @@
 #include <cstdlib>
 #include "aioi/version.hpp"
+#include "aioi/detail/branch_trials.hpp"
 #include "aioi/likelihood.hpp"
 #include "fixed_model_pattern_classes.hpp"
 #include "beagle_private_row_pad.hpp"
@@ -482,6 +483,142 @@ void protein_branch_rows(std::span<double> output,std::span<double> scales,
 }
 #endif
 
+// Queue only misses in the depth cache. The owner reserves all outputs and
+// pins compact tips before dispatch. Each worker follows the dependencies in
+// order for its own sites, including the final two basis projections.
+struct LgOutsidePath {
+    static constexpr std::size_t max_edges=63;
+#if AIOI_X86_DNA_BRANCH_ROWS_AVX && __GNUC__ == 13
+    static constexpr unsigned workers=8;
+#else
+    static constexpr unsigned workers=1;
+#endif
+    struct Step {
+        double *out,*scales;
+        const double *source,*source_scales,*matrix;
+        const double *sibling,*sibling_scales;
+        const std::size_t* representatives;
+        bool tip;
+    };
+    Step steps[2*max_edges-1];
+    std::size_t count=0;
+    std::uint64_t pinned=0;
+
+    using Row=std::array<double,20>;
+    // One small direct-mapped table per slice and category. Only the input
+    // projection repeats. The outside factor and scale are always site-local.
+    struct Projections {
+        std::size_t tags[64]{};
+        Row rows[64];
+    };
+
+#if AIOI_X86_DNA_BRANCH_ROWS_AVX && __GNUC__ == 13
+#define AIOI_LG_OUTSIDE_TARGET __attribute__((target("avx,no-fma")))
+#else
+#define AIOI_LG_OUTSIDE_TARGET
+#endif
+    template<bool sibling>
+    AIOI_LG_OUTSIDE_TARGET static void project(Row& result,const double* matrix,const double* input) noexcept {
+#if AIOI_X86_DNA_BRANCH_ROWS_AVX && __GNUC__ == 13
+        __m256d sums[5]{};
+        for(std::size_t i=0;i<20;++i) {
+            const auto value=_mm256_set1_pd(input[i]);
+            for(std::size_t lane=0;lane<5;++lane) {
+                const auto row=_mm256_loadu_pd(matrix+20*i+4*lane);
+                sums[lane]=_mm256_add_pd(sums[lane],_mm256_mul_pd(value,row));
+            }
+        }
+        for(std::size_t lane=0;lane<5;++lane) _mm256_storeu_pd(result.data()+4*lane,sums[lane]);
+#else
+#ifdef __clang__
+#pragma clang fp contract(off)
+#endif
+        // AppleClang rounds the first 16 sibling products separately. The
+        // propagation and basis loops contract every multiply-add.
+        constexpr std::size_t prefix=sibling?16:0;
+        result.fill(0.);
+        for(std::size_t i=0;i<prefix;++i) for(std::size_t j=0;j<20;++j)
+            result[j]+=matrix[20*i+j]*input[i];
+        for(std::size_t i=prefix;i<20;++i) for(std::size_t j=0;j<20;++j)
+            result[j]=std::fma(matrix[20*i+j],input[i],result[j]);
+#endif
+    }
+
+    template<bool sibling>
+    AIOI_LG_OUTSIDE_TARGET static const Row& projection(Projections& cache,const double* matrix,
+            const double* input,const std::size_t* representatives,std::size_t site) noexcept {
+        const auto key=representatives?representatives[site]:site;
+        const auto slot=key%std::size(cache.tags);
+        if(cache.tags[slot]!=key+1) {
+            project<sibling>(cache.rows[slot],matrix,input);
+            cache.tags[slot]=key+1;
+        }
+        return cache.rows[slot];
+    }
+
+    template<bool sibling>
+    AIOI_LG_OUTSIDE_TARGET static void advance(const Step& step,std::size_t first,std::size_t last) noexcept {
+        std::array<std::array<double,400>,4> transposed;
+        if constexpr(sibling)
+            for(std::size_t cat=0;cat<4;++cat) transposed[cat]=transpose_native<20>(step.matrix+400*cat);
+        Projections cache[4];
+        for(std::size_t site=first;site<last;++site) {
+            for(std::size_t cat=0;cat<4;++cat) {
+                const auto* matrix=sibling?transposed[cat].data():step.matrix+400*cat;
+                const auto k=4*site+cat;
+                const auto* source=step.source+20*k;
+                Row values;
+                if constexpr(sibling) {
+                    const auto* row=step.sibling+20*(step.tip?site:k);
+                    const auto& product=projection<true>(cache[cat],matrix,row,step.representatives,site);
+                    for(std::size_t i=0;i<20;++i) values[i]=source[i]*product[i];
+                } else project<false>(values,matrix,source);
+                const double maximum=*std::max_element(values.begin(),values.end());
+                if(maximum!=0) for(auto& value:values) value/=maximum;
+                std::copy_n(values.data(),20,step.out+20*k);
+                const auto scale=maximum==0?-std::numeric_limits<double>::infinity():std::log(maximum);
+                if constexpr(sibling) step.scales[k]=step.source_scales[k]+(step.sibling_scales[k]+scale);
+                else step.scales[k]=step.source_scales[k]+scale;
+            }
+        }
+    }
+
+    struct {
+        const double *outside,*outside_scales,*inside,*inside_scales;
+        const std::size_t* representatives;
+        bool tip;
+        const double *left,*right;
+        EdgeLikelihood* profile;
+    } edge;
+
+#if defined(__GNUC__) || defined(__clang__)
+    __attribute__((noinline))
+#endif
+    AIOI_LG_OUTSIDE_TARGET void run(std::size_t first,std::size_t last) const noexcept {
+        auto& profile=*edge.profile;
+        for(std::size_t i=0;i<count;++i) {
+            if(steps[i].sibling) advance<true>(steps[i],first,last);
+            else advance<false>(steps[i],first,last);
+        }
+        Projections cache[4];
+        for(std::size_t site=first;site<last;++site) {
+            for(std::size_t cat=0;cat<4;++cat) {
+                const auto k=4*site+cat,offset=20*k;
+                const auto* inside=edge.inside+20*(edge.tip?site:k);
+                const auto* outside=edge.outside+offset;
+                std::copy_n(inside,20,profile.inside.data()+offset);
+                std::copy_n(outside,20,profile.outside.data()+offset);
+                profile.log_scales[k]=edge.outside_scales[k]+edge.inside_scales[k];
+                const auto& b=projection<false>(cache[cat],edge.right,inside,edge.representatives,site);
+                Row a;
+                project<false>(a,edge.left,outside);
+                for(std::size_t i=0;i<20;++i) profile.coefficients[offset+i]=a[i]*b[i];
+            }
+        }
+    }
+#undef AIOI_LG_OUTSIDE_TARGET
+};
+
 // One dispatch per branch path. All workers traverse the same dirty rows
 // and each reads and writes only its own patterns. A repeated pattern owned
 // by another worker is computed locally using the same child values.
@@ -509,7 +646,10 @@ public:
         extra_ready_.notify_all();
     }
 
+    // Workers inherit FP controls at creation and may predate this sweep.
+    bool ordered_workers() const noexcept {return ordered_;}
     void prepare(unsigned workers) {
+        if(threads_.size()+1<workers && !ordered_scale_group_environment()) ordered_=false;
         while(threads_.size()+1<workers) {
             const auto number=threads_.size()+1;
             const auto initial=generation_;
@@ -518,9 +658,11 @@ public:
     }
 
     void dispatch(unsigned workers, unsigned states, std::span<const double> rates,
-                  std::size_t sites, std::span<const Row> rows) {
+                  std::size_t sites, std::span<const Row> rows,
+                  const LgOutsidePath* outside=nullptr) {
         {
             const std::lock_guard lock(mutex_);
+            outside_=outside;
             states_=states;
             rates_=rates;
             rows_=rows;
@@ -536,6 +678,7 @@ public:
         run(0);
         std::unique_lock lock(mutex_);
         done_.wait(lock,[this] {return pending_==0;});
+        outside_=nullptr;
     }
 
     void forget_rows() noexcept { rows_={}; }
@@ -550,6 +693,10 @@ public:
 private:
     void run(std::size_t number) const {
         const auto first=number*sites_/active_, last=(number+1)*sites_/active_;
+        if(outside_) {
+            outside_->run(first,last);
+            return;
+        }
         auto prune=states_==4?native_inside_rows<4>:native_inside_rows<20>;
 #if AIOI_APPLE_ARM64_CLANG21_RELEASE && defined(AIOI_ORDERED_APPLE_TRANSITION)
         if(states_==20) prune=native_inside_rows<20,true>;
@@ -600,6 +747,8 @@ private:
     unsigned active_=0, pending_=0, states_=0;
     std::size_t generation_=0,sites_=0;
     std::span<const double> rates_;
+    const LgOutsidePath* outside_=nullptr;
+    bool ordered_=true;
     std::span<const Row> rows_;
     std::unique_ptr<std::size_t[]> overflow_representatives_;
     // Destroy and join the threads while their synchronization state is alive.
@@ -2448,7 +2597,41 @@ struct SequenceLikelihood::Impl {
         return false;
 #endif
     }
-    void sibling_message(const Tree& tree,NodeId child,NodeId parent_slot,NodeId child_slot) {
+    bool prepare_lg_outside(std::size_t sites,std::size_t edges) {
+#if (AIOI_X86_DNA_BRANCH_ROWS_AVX && __GNUC__ == 13) || \
+    (AIOI_APPLE_ARM64_CLANG21_RELEASE && defined(AIOI_ORDERED_APPLE_TRANSITION) && !defined(__FAST_MATH__))
+        // At most one pinned sibling per edge plus the final tip. Never
+        // borrow a packed cherry or retain an evictable row across calls.
+        static_assert(LgOutsidePath::max_edges+1<=observation_slots);
+        if(fit_threads_requested!=8 || !shared_root || taxa.size()<4096 || sites<=512 || sites>2048 ||
+           edges>LgOutsidePath::max_edges || cherry_storage() || !bounded_observations ||
+           !eligible_cherry_model(substitution) || detail::CpuBudget::cpu_limited() ||
+           !ordered_scale_group_environment() ||
+           !std::ranges::all_of(substitution.rates,[](double rate){return rate>0;})) return false;
+#if AIOI_X86_DNA_BRANCH_ROWS_AVX
+        if(!native_avx20_available()) return false;
+#endif
+        if constexpr(LgOutsidePath::workers==1) return true;
+        try {
+            if(!branch_workers) branch_workers=std::make_unique<BranchRescoreWorkers>();
+            branch_workers->prepare(LgOutsidePath::workers);
+            return branch_workers->ordered_workers();
+        } catch(const std::system_error&) {
+            branch_workers.reset();
+        } catch(const std::bad_alloc&) {
+            branch_workers.reset();
+        }
+#else
+        (void)sites;
+        (void)edges;
+#endif
+        return false;
+    }
+    const std::size_t* outside_classes(NodeId id) const {
+        const auto& reps=native_representatives[id];
+        return native_representative_tokens[id] && reps.size()==patterns.masks.size()?reps.data():nullptr;
+    }
+    void sibling_message(const Tree& tree,NodeId child,NodeId parent_slot,NodeId child_slot,LgOutsidePath* batch) {
         const auto parent=*tree.nodes[child].parent;
         const auto sibling=tree.nodes[parent].children[tree.nodes[parent].children[0]==child?1:0];
         const auto& source=incoming[parent_slot];auto& m=outgoing[child_slot];
@@ -2456,7 +2639,14 @@ struct SequenceLikelihood::Impl {
         if(m.token&&m.key==key) {timing_count(TimingCounter::outside_reused);return;}
         const auto cats=substitution.rates.size(),sites=patterns.masks.size();
         m.values.resize(sites*cats*substitution.states);m.scales.resize(sites*cats);
-        const auto sibling_row=partial_row(sibling);
+        const auto sibling_row=partial_row(sibling,batch?&batch->pinned:nullptr);
+        if(batch) {
+            batch->steps[batch->count++]={m.values.data(),m.scales.data(),source.values.data(),source.scales.data(),
+                native_matrices[sibling].data(),sibling_row.data(),native_scales[sibling].data(),
+                outside_classes(sibling),compact_tip(sibling)};
+            m.key=key;m.token=fresh_token();timing_count(TimingCounter::outside_messages);
+            return;
+        }
         const bool sibling_tip=compact_tip(sibling);
         const bool arm_rows=use_arm_outside(tree,sites);
         // A protein tip already has a direct one-hot column lookup.
@@ -2541,11 +2731,18 @@ struct SequenceLikelihood::Impl {
         }
         m.key=key;m.token=fresh_token();timing_count(TimingCounter::outside_messages);
     }
-    void propagated_message(const Tree& tree,NodeId child,NodeId slot) {
+    void propagated_message(const Tree& tree,NodeId child,NodeId slot,LgOutsidePath* batch) {
         const auto& source=outgoing[slot];auto& m=incoming[slot];
         const Key key{source.token,std::bit_cast<std::uint64_t>(tree.nodes[child].length.value_or(.1)),0,0,3};
         if(m.token&&m.key==key) {timing_count(TimingCounter::outside_reused);return;}
         const auto cats=substitution.rates.size(),sites=patterns.masks.size();
+        if(batch) {
+            m.values.resize(sites*cats*substitution.states);m.scales.resize(sites*cats);
+            batch->steps[batch->count++]={m.values.data(),m.scales.data(),source.values.data(),source.scales.data(),
+                native_matrices[child].data(),nullptr,nullptr,nullptr,false};
+            m.key=key;m.token=fresh_token();timing_count(TimingCounter::outside_messages);
+            return;
+        }
         const bool fixed_propagation=use_apple_lg_outside(tree,sites) || use_arm_outside(tree,sites);
         if(fixed_propagation) m.values.resize(sites*cats*substitution.states);
         else m.values.assign(sites*cats*substitution.states,0);
@@ -5078,25 +5275,44 @@ void SequenceLikelihood::prepare_edge_likelihood(const Tree& tree,NodeId edge,Ed
     TimingScope outside_timing(TimingPhase::edge_outside);
     NodeId edge_slot=edge;
     bool by_depth=false;
+    LgOutsidePath planned;
+    LgOutsidePath* batch=nullptr;
     if(impl_->incremental) {
         // The branch sweep follows the entire root-to-edge path. Reuse its common
         // prefix across visits. At most one pair of numeric buffers per visited
         // depth is needed, including on highly unbalanced trees.
         by_depth=impl_->branch_matches(tree) && (impl_->shared_root || impl_->beagle_subtree_scales) && s.free_rate && categories==4 && (n==4 || n==20) &&
                             count>=64 && !impl_->block_patterns && !MemoryBudget::current();
+        // Assign tokens in the original order. No other caller can see
+        // unfinished rows, and FailureGuard drops them if planning throws.
+        if(by_depth && n==20 && impl_->prepare_lg_outside(count,path.size()+1)) batch=&planned;
         auto slot=by_depth?NodeId{0}:tree.root;
         const auto child_slot=[&](NodeId child) {return by_depth?slot+1:child;};
         impl_->root_message(slot);
         for(auto child:path) {
             const auto next=child_slot(child);
-            impl_->sibling_message(tree,child,slot,next);
-            impl_->propagated_message(tree,child,next);
+            impl_->sibling_message(tree,child,slot,next,batch);
+            impl_->propagated_message(tree,child,next,batch);
             slot=next;
         }
         edge_slot=child_slot(edge);
-        impl_->sibling_message(tree,edge,slot,edge_slot);
+        impl_->sibling_message(tree,edge,slot,edge_slot,batch);
     }
-    const auto edge_row=impl_->partial_row(edge);
+    const auto edge_row=impl_->partial_row(edge,batch?&batch->pinned:nullptr);
+    if(batch) {
+        const auto& message=impl_->outgoing[edge_slot];
+        batch->edge={message.values.data(),message.scales.data(),edge_row.data(),impl_->native_scales[edge].data(),
+                     impl_->outside_classes(edge),edge_tip,left_basis.data(),right_basis.data(),&profile};
+        constexpr auto workers=LgOutsidePath::workers;
+        if constexpr(workers==1) batch->run(0,count);
+        else {
+            impl_->branch_workers->dispatch(workers,20,s.rates,count,{},batch);
+            if(auto* session=TimingSession::current()) session->note_concurrency(workers);
+        }
+        outside_timing.finish();
+        profile.prepare_mixture();
+        return;
+    }
     if(by_depth && n==4 && impl_->shared_root && count>=128) {
         bool use_dna_profile=fixed_profile;
 #if AIOI_APPLE_ARM64_CLANG21_RELEASE && defined(AIOI_ORDERED_APPLE_TRANSITION)
@@ -5434,10 +5650,164 @@ bool lg_edge_category_packets(const EdgeLikelihood& edge,double length,std::arra
 }
 }
 #endif
+
+// Transpose once per coordinate. Each lane visits all states, then all
+// categories in order. Only independent sites run side by side.
+#if (AIOI_X86_DNA_BRANCH_ROWS_AVX && __GNUC__ == 13) || \
+    (AIOI_APPLE_ARM64_CLANG21_RELEASE && defined(AIOI_ORDERED_APPLE_TRANSITION) && !defined(__FAST_MATH__))
+#define AIOI_PACKED_BRANCH_TRIALS 1
+namespace {
+constexpr unsigned branch_lanes=8;
+
+template<bool Derivatives,unsigned States>
+#if AIOI_X86_DNA_BRANCH_ROWS_AVX
+__attribute__((target("avx512f")))
+#endif
+bool packed_branch_trial(const EdgeLikelihood& edge,const double* packed,double length,
+                         std::array<double,3>& result) {
+#if AIOI_APPLE_ARM64_CLANG21_RELEASE
+    #pragma clang fp contract(off)
+#endif
+    using Lanes=double __attribute__((vector_size(branch_lanes*sizeof(double))));
+    const auto& model=edge.substitution;
+    double decay[4][States],slope[4][States];
+    for(unsigned c=0;c<4;++c) {
+        if(!(model.rates[c]*length>short_transition_distance)) return false;
+        for(unsigned k=0;k<States;++k) {
+            decay[c][k]=edge_decay(model.eigenvalues[k],length,model.rates[c]);
+            if constexpr(Derivatives) slope[c][k]=model.eigenvalues[k]*model.rates[c];
+        }
+    }
+    for(std::size_t site=0;site<edge.pattern_weights.size();site+=branch_lanes) {
+        Lanes total{},d1{},d2{};
+        auto valid=total==0.;
+        for(unsigned c=0;c<4;++c) {
+            Lanes probability{},first{},second{};
+            for(unsigned k=0;k<States;++k) {
+                Lanes coeff;
+                std::memcpy(&coeff,packed,sizeof(coeff));
+                packed+=branch_lanes;
+                const auto value=coeff*decay[c][k];
+#if AIOI_APPLE_ARM64_CLANG21_RELEASE
+                // AppleClang contracts the scalar tail of a 20-state dot
+                // and all four terms of a DNA dot. The derivative's
+                // probability sum always uses a rounded product.
+                if(States==4 || k>=16) {
+                    if constexpr(Derivatives) {
+                        probability+=value;
+                        const Lanes lambda=Lanes{}+slope[c][k];
+                        first=__builtin_elementwise_fma(value,lambda,first);
+                        second=__builtin_elementwise_fma(value*lambda,lambda,second);
+                    } else {
+                        probability=__builtin_elementwise_fma(coeff,Lanes{}+decay[c][k],probability);
+                    }
+                    continue;
+                }
+#endif
+                probability+=value;
+                if constexpr(Derivatives) {
+                    const auto weighted=value*slope[c][k];
+                    first+=weighted;
+                    second+=weighted*slope[c][k];
+                }
+            }
+            valid&=probability>=1e-9;
+            Lanes scale;
+            std::memcpy(&scale,packed,sizeof(scale));
+            packed+=branch_lanes;
+#if AIOI_APPLE_ARM64_CLANG21_RELEASE
+            total=__builtin_elementwise_fma(scale,probability,total);
+            if constexpr(Derivatives) {
+                d1=__builtin_elementwise_fma(scale,first,d1);
+                d2=__builtin_elementwise_fma(scale,second,d2);
+            }
+#else
+            total+=scale*probability;
+            if constexpr(Derivatives) {d1+=scale*first;d2+=scale*second;}
+#endif
+        }
+        for(unsigned i=0;i<branch_lanes;++i) {
+            const auto center=edge.mixture_centers[site+i],weight=edge.pattern_weights[site+i];
+            if(!valid[i] || !(total[i]>1e-200) || !std::isfinite(center)) return false;
+#if AIOI_APPLE_ARM64_CLANG21_RELEASE
+            result[0]=std::fma(weight,std::log(total[i])+center,result[0]);
+            if constexpr(Derivatives) {
+                const auto d=d1[i]/total[i];
+                result[1]=std::fma(weight,d,result[1]);
+                result[2]=std::fma(weight,std::fma(-d,d,d2[i]/total[i]),result[2]);
+            }
+#else
+            result[0]+=weight*(std::log(total[i])+center);
+            if constexpr(Derivatives) {
+                const auto d=d1[i]/total[i];
+                result[1]+=weight*d;
+                result[2]+=weight*(d2[i]/total[i]-d*d);
+            }
+#endif
+        }
+    }
+    return true;
+}
+}
+#else
+#define AIOI_PACKED_BRANCH_TRIALS 0
+#endif
+
+bool SequenceLikelihood::pack_branch_trials() const {
+    return AIOI_PACKED_BRANCH_TRIALS && impl_->branch_tree && impl_->shared_root && !impl_->block_patterns &&
+        impl_->patterns.taxa.size()>=4096 && impl_->fit_threads_requested==8 && !MemoryBudget::current();
+}
+
+detail::BranchTrials::BranchTrials(const EdgeLikelihood& edge,std::vector<double>* scratch):edge_(edge) {
+#if AIOI_PACKED_BRANCH_TRIALS
+    if(!scratch) return;
+    const auto& model=edge.substitution;
+    const auto sites=edge.pattern_weights.size(),states=model.states;
+    if(!model.free_rate || model.rates.size()!=4 || model.weights.size()!=4 ||
+       (states!=4 && !(states==20 && std::ranges::equal(model.empirical_exchangeabilities,lg_exchangeabilities))) ||
+       sites<512 || sites>2048 || sites%branch_lanes || model.eigenvalues.size()!=states ||
+       edge.mixture_centers.size()!=sites || edge.category_scales.size()!=sites*4 ||
+       edge.coefficients.size()!=sites*4*states || !ordered_scale_group_environment()) return;
+#if AIOI_X86_DNA_BRANCH_ROWS_AVX
+    if((states==20 && !edge.lg_branch_category_packets) ||
+       !native_avx20_available() || !__builtin_cpu_supports("avx512f")) return;
+#endif
+    for(unsigned c=0;c<4;++c)
+        if(!(model.weights[c]>0 && model.rates[c]>0)) return;
+    // At most 1,376,256 bytes for 2048 sites, 4 categories and 20 states.
+    try {scratch->resize(sites*4*(states+1));}
+    catch(const std::bad_alloc&) {return;}
+    auto* out=scratch->data();
+    for(std::size_t site=0;site<sites;site+=branch_lanes) {
+        for(unsigned c=0;c<4;++c) {
+            for(std::size_t k=0;k<states;++k)
+                for(unsigned i=0;i<branch_lanes;++i)
+                    *out++=edge.coefficients[((site+i)*4+c)*states+k];
+            for(unsigned i=0;i<branch_lanes;++i)
+                *out++=edge.category_scales[(site+i)*4+c];
+        }
+    }
+    packed_=scratch->data();
+#else
+    (void)scratch;
+#endif
+}
 double EdgeLikelihood::evaluate(double length) const {
+    return evaluate_impl(length,nullptr);
+}
+double EdgeLikelihood::evaluate_impl(double length,const double* packed) const {
     MemoryBudget::poll();
     TimingScope timing(TimingPhase::edge_evaluate);
     if(!(length>=0&&std::isfinite(length))) invalid("Edge length must be finite and nonnegative");
+#if AIOI_PACKED_BRANCH_TRIALS
+    if(packed) {
+        std::array<double,3> ordered{};
+        if(substitution.states==4 ? packed_branch_trial<false,4>(*this,packed,length,ordered) :
+                                    packed_branch_trial<false,20>(*this,packed,length,ordered)) return ordered[0];
+    }
+#else
+    (void)packed;
+#endif
 #if AIOI_APPLE_ARM64_CLANG21_RELEASE || AIOI_NATIVE_AVX20_ENABLED || AIOI_ARM_NATIVE_BRANCH_SLICES
     std::array<double,3> packet{};
 #if AIOI_ARM_NATIVE_BRANCH_SLICES
@@ -5591,9 +5961,21 @@ bool apple_lg_derivative_pairs(const EdgeLikelihood& edge,double length,std::arr
 #endif
 
 std::array<double,3> EdgeLikelihood::derivatives(double length) const {
+    return derivatives_impl(length,nullptr);
+}
+std::array<double,3> EdgeLikelihood::derivatives_impl(double length,const double* packed) const {
     MemoryBudget::poll();
     TimingScope timing(TimingPhase::edge_derivatives);
     if(!(length>=0&&std::isfinite(length))) invalid("Edge length must be finite and nonnegative");
+#if AIOI_PACKED_BRANCH_TRIALS
+    if(packed) {
+        std::array<double,3> ordered{};
+        if(substitution.states==4 ? packed_branch_trial<true,4>(*this,packed,length,ordered) :
+                                    packed_branch_trial<true,20>(*this,packed,length,ordered)) return ordered;
+    }
+#else
+    (void)packed;
+#endif
 #if AIOI_APPLE_ARM64_CLANG21_RELEASE || AIOI_NATIVE_AVX20_ENABLED || AIOI_ARM_NATIVE_BRANCH_SLICES
     std::array<double,3> packet{};
 #if AIOI_ARM_NATIVE_BRANCH_SLICES
