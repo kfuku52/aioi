@@ -1,3 +1,45 @@
+## December 25, 2026 JST — Linux handoff verification · 0e412dae · 0.1.62-dev
+
+M1/M4/M6 · [AIOI_SPEC v0.3.0](../AIOI_SPEC.md) · RQ-04–06, RQ-08–12, RQ-16–18, RQ-20
+
+**Production preserved the fixed-work results on all six 10,000-tip inputs.**
+Against `50fe0158` at 2.4 million evaluations, CPU fell in 6/6 pairs
+and wall in 4/6. At the same one-hour ceiling J improved, tied or fell
+on 4/1/1 and raw unrooted RF to truth improved, tied or worsened on
+3/1/2. Only production X1-B DNA finished normally in that comparison.
+The [Linux report](validation/handoff-linux-20261225.md) and
+[receipt](validation/handoff-linux-20261225.json) cover 108 measured
+fixed-work pairs and 23 warm pairs with matching scientific results, two separate
+scheduler timeouts and all 16 wall pairs including the flagged normal exit.
+
+The [wide SPR trial](validation/wide-spr-certificates-20261225.md)
+in `d835a181` cut median paired wall time by 51.28% on high-rate DNA
+and 74.69% on LG for one full fixed round. The
+[positive-transfer η profiler](validation/transfer-handoff-eta-20261225.md)
+with [worker synchronization](validation/handoff-worker-sync-20261225.md)
+in `45e68769` saved 53.28–66.41% on the short positive-transfer replays.
+Production `0e412dae` also includes [FreeRate fit reuse](validation/fitted-model-work-20261225.md).
+The [early joint fit](validation/dtlx-fitted-handoff-20261225.md)
+remains experimental. It gained J on matched DNA starts but lost J and
+worsened RF in 3/4 live pairs. No CLI or schema change.
+
+At 23:22:18 JST, all three independent X1-B DNA searches without an
+internal wall limit had finished normally with J = −6647158.920293
+and RF = 4. All three X1-A AA searches remained in progress.
+Their final scores, RF and stops await verified outputs. The Linux GCC TSan control failed allocator
+initialization before the workload.
+
+**Local macOS arm64 Release** builds passed 86/86 default and 91/91
+expanded native CTests. Reference-enabled runs passed 93/106 and
+102/116 (both exit 8). The default run had 13 import failures and
+the expanded run had 14. Both lacked `jsonschema` and `scipy`. No CTest
+was skipped. One GNU time subtest skipped per reference run. See the
+[failure list and rerun settings](validation/handoff-linux-20261225.md#local-release-checks).
+All 21 preserved specification files matched. The separate
+[handoff verification](validation/handoff-final-20261225.md) and
+[five-method comparison](five_method_comparison.md) record the installed
+build and 560/560 completed JC DNA fits without timed handoffs.
+
 ## December 25, 2026 JST — Main delivery · c9875f02 · 0.1.62-dev
 
 M4/M6 · AIOI_SPEC v0.3.0 · RQ-04, RQ-05, RQ-08–12, RQ-16–18, RQ-20.
