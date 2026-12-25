@@ -1,0 +1,693 @@
+--- a/include/aioi/detail/transfer_handoff.hpp
++++ b/include/aioi/detail/transfer_handoff.hpp
+@@ -0,0 +1,25 @@
++#pragma once
++#include "aioi/search.hpp"
++
++namespace aioi::detail {
++
++// Confined to one immutable handoff tree and D/T/L generation. The caller
++// still owns every trial, deadline poll and incumbent verification.
++class TransferHandoff {
++public:
++    TransferHandoff(const Tree&,const ReconciliationBackend&,unsigned workers,unsigned& used);
++    ~TransferHandoff();
++    ReconciliationScore score(double eta);
++private:
++    struct Workspace;
++    const Tree& tree_;
++    const ReconciliationBackend& model_;
++    unsigned& used_;
++    bool eligible_,primed_=false;
++    std::unique_ptr<Workspace> workspace_;
++};
++
++RootEtaProfile profile_handoff_eta(const Tree&,const ReconciliationBackend&,const JointScore&,
++    double penalty,std::size_t& evaluations,std::size_t budget,double precision,double center,
++    std::optional<double> hint,unsigned workers,unsigned& used);
++}
+--- a/include/aioi/reconciliation.hpp
++++ b/include/aioi/reconciliation.hpp
+@@ -11 +11 @@
+-namespace detail {class CladeRecBound;class RootEtaPlan;struct RootEtaScreen;}
++namespace detail {class CladeRecBound;class RootEtaPlan;class TransferHandoff;struct RootEtaScreen;}
+@@ -167,0 +168 @@
++    friend class detail::TransferHandoff;
+--- a/src/cli/analysis.cpp
++++ b/src/cli/analysis.cpp
+@@ -13,0 +14 @@
++#include "aioi/detail/transfer_handoff.hpp"
+@@ -1105 +1106,3 @@
+-                const auto profile=profile_root_eta(incumbent.tree,*dtl,incumbent.score,0.,options.x_penalty,
++                const bool default_cache=controls.root_cache.bytes==RootCacheLimits{}.bytes &&
++                    controls.root_cache.entries==RootCacheLimits{}.entries;
++                const auto profile=detail::profile_handoff_eta(incumbent.tree,*dtl,incumbent.score,options.x_penalty,
+@@ -1107 +1110,2 @@
+-                    search_model.eta_center,search_model.eta_hint);
++                    search_model.eta_center,search_model.eta_hint,
++                    constant_undated && default_cache ? options.threads : 1,root_eta_workers);
+--- a/src/reconciliation/undated.cpp
++++ b/src/reconciliation/undated.cpp
+@@ -5,0 +6 @@
++#include "aioi/detail/transfer_handoff.hpp"
+@@ -8,0 +10 @@
++#include <barrier>
+@@ -504 +506 @@
+-    template<bool UseProjections>
++    template<bool UseProjections,bool Planned=false>
+@@ -506 +508 @@
+-                          std::uint64_t,std::uint64_t,RecipientProjection,RecipientProjection);
++                          std::uint64_t,std::uint64_t,RecipientProjection,RecipientProjection,double factor=0.);
+@@ -2738 +2740 @@
+-template<bool UseProjections>
++template<bool UseProjections,bool Planned>
+@@ -2742,2 +2744,3 @@
+-                                 RecipientProjection left,RecipientProjection right) {
+-    result.log_scale=counts==CopyCountStorage::compact
++                                 RecipientProjection left,RecipientProjection right,double factor) {
++    if constexpr (Planned) result.log_scale=u.log_scale+v.log_scale+factor;
++    else result.log_scale=counts==CopyCountStorage::compact
+@@ -2794,0 +2798,350 @@
++}
++// Fixed-tree positive-transfer profile. The numerical graph is ordered,
++// even though the scalar LRU indexes F by unordered mapped shape. Replay
++// its visits on a private copy before scheduling independent operations.
++struct detail::TransferHandoff::Workspace {
++    using Model=UndatedDtl::Impl;
++    using Id=std::size_t;
++    static constexpr Id none=std::numeric_limits<Id>::max();
++    static constexpr unsigned width=8;
++    struct Full {};
++    struct Storage {
++        Inside inside;
++        std::vector<double> means;
++    };
++    struct Row {
++        Inside labels;
++        Storage* storage=nullptr;
++        bool project=false,constant=false,ready=false,scheduled=false;
++        Id level=0,last=0;
++        // A raw join has two arguments. A mixture owns one direct raw
++        // join and up to four rotations in scalar accumulation order.
++        Id left=none,right=none;
++        double factor=0;
++        std::array<Id,5> terms{};
++        std::array<unsigned,4> divisor{};
++        unsigned size=0;
++        NodeId leaf=none;
++    };
++    const Tree& tree;
++    const UndatedDtl& model;
++    const Model& p;
++    std::array<std::unique_ptr<UndatedDtl>,width> lanes;
++    std::vector<Row> rows;
++    std::deque<Storage> retained,scratch;
++    std::vector<Id> leaves;
++    std::unordered_map<Model::Pair,Id,Model::TokenHash> raw;
++    std::map<std::array<Id,5>,Id> mixtures;
++    std::vector<std::vector<Id>> levels;
++    std::size_t bytes=0;
++
++    Workspace(const Tree& input,const UndatedDtl& backend):
++        tree(input),model(backend),p(*backend.impl_),leaves(p.leaf_index.size(),none) {
++        for(auto& lane:lanes) lane=model.with_parameters(p.parameters);
++    }
++
++    void charge(std::size_t amount) {
++        // Bound even profiles with little repetition. This allowance is
++        // separate from the scalar cache and disabled under a memory cap.
++        constexpr std::size_t limit=896ULL*1024*1024;
++        if(amount>limit-bytes) throw Full{};
++        bytes+=amount;
++    }
++    Id append() {
++        charge(2*sizeof(Row)+256);
++        rows.emplace_back();
++        return rows.size()-1;
++    }
++    Id schedule(Id id) {
++        auto& row=rows[id];
++        if(!row.scheduled) {
++            if(levels.size()<=row.level) levels.resize(row.level+1);
++            levels[row.level].push_back(id);
++            row.scheduled=true;
++        }
++        return id;
++    }
++    Id observation(NodeId node) {
++        const auto index=p.dependencies[node].species;
++        auto& id=leaves[index];
++        if(id==none) {
++            id=append();
++            auto& r=rows[id];
++            r.constant=true;
++            r.leaf=node;
++            r.labels.counts={static_cast<unsigned>(index),1};
++        }
++        return schedule(id);
++    }
++    Id join(Id a,Id b) {
++        auto& id=raw[{a,b}];
++        // The first row is always a leaf, so zero denotes a new join.
++        if(!id) {
++            id=append();
++            auto& out=rows[id];
++            out.left=a;
++            out.right=b;
++            out.constant=rows[a].constant && rows[b].constant;
++            out.level=1+std::max(rows[a].level,rows[b].level);
++            // Label-only rows always have log scale zero. Virtual clades
++            // get their own factorial correction, just like direct joins.
++            out.factor=p.combine_compact_counts(out.labels,rows[a].labels,rows[b].labels);
++            charge(out.labels.counts.capacity()*sizeof(unsigned));
++            rows[a].project=rows[b].project=true;
++        }
++        return schedule(id);
++    }
++    Id mix(NodeId node,const std::vector<Id>& f) {
++        const auto& c=tree.nodes[node].children;
++        std::array<Id,5> terms{};
++        std::array<unsigned,4> divisor{};
++        terms[0]=join(f[c[0]],f[c[1]]);
++        unsigned size=1;
++        for(unsigned side=0;side<2;++side) {
++            const auto& children=tree.nodes[c[side]].children;
++            if(children.empty()) continue;
++            for(unsigned first=0;first<2;++first) {
++                const auto rest=children[1-first];
++                const auto pair=join(f[children[first]],f[c[1-side]]);
++                divisor[size-1]=tree.nodes[rest].leaf()?2:4;
++                terms[size++]=join(pair,f[rest]);
++            }
++        }
++        // Each outer raw key includes the remaining F operand, so its
++        // leaf status (and thus the denominator) is fixed by the key.
++        auto& id=mixtures[terms];
++        if(!id) {
++            id=append();
++            auto& out=rows[id];
++            out.terms=terms;
++            out.size=size;
++            out.divisor=divisor;
++            out.constant=size==1;
++            out.labels.counts=rows[terms[0]].labels.counts;
++            charge(out.labels.counts.capacity()*sizeof(unsigned));
++            for(unsigned i=0;i<size;++i) out.level=std::max(out.level,rows[terms[i]].level+1);
++        }
++        return schedule(id);
++    }
++
++    // The caller has just scored zero and pinned the physical plan. Only
++    // deep F entries are inserted at positive eta. Old leaf hits still
++    // touch the LRU. A repeated F can skip its children, but a rotation
++    // through that hit may request them later in a different order.
++    Id prepare(Model& shadow,std::uint64_t bits,std::unordered_map<std::uint64_t,Id>& owners) {
++        shadow.use_lru=true;
++        shadow.compact_cache=p.compact_cache;
++        shadow.cache_lru=p.cache_lru;
++        shadow.cache_stats=p.cache_stats;
++        for(auto it=shadow.cache_lru.begin();it!=shadow.cache_lru.end();++it)
++            shadow.compact_cache.at(it->key).position=it;
++        for(auto& level:levels) level.clear();
++        for(auto& row:rows) row.scheduled=false;
++        const auto suffix=std::to_string(bits).size()+1;
++        std::vector<Id> f(tree.nodes.size(),none);
++        const auto visit=[&](auto&& self,NodeId id,unsigned depth)->void {
++            if(f[id]!=none) return;
++            if(depth>256) throw Full{};
++            const auto& node=tree.nodes[id];
++            const auto& shape=p.plan[id];
++            const Model::Pair key{node.leaf()?0:bits,shape->token};
++            const auto hit=shadow.compact_cache.find(key);
++            if(hit!=shadow.compact_cache.end()) {
++                shadow.touch_cache(hit->second.position);
++                f[id]=node.leaf()?observation(id):owners.at(shape->token);
++                ++shadow.cache_stats.subtree_hits;
++                return;
++            }
++            if(node.leaf()) {
++                f[id]=observation(id);
++                return;
++            }
++            for(auto child:node.children) self(self,child,depth+1);
++            for(auto child:node.children)
++                for(auto g:tree.nodes[child].children) self(self,g,depth+1);
++            f[id]=mix(id,f);
++            if(Model::bounded_height(*shape,4)<4) return;
++            // Charge the scalar dense representation, even though this
++            // graph uses compact ordered counts for its label factors.
++            const auto cost=sizeof(Model::CachedInside)+64+leaves.size()*sizeof(unsigned)+
++                p.n*sizeof(double)+shape->text_bytes+suffix+128;
++            shadow.reserve_cache(cost,{});
++            if(cost>InsideCacheLimits{}.bytes) return;
++            owners[shape->token]=f[id];
++            auto& entry=shadow.compact_cache[key];
++            entry.shape=shape;
++            shadow.cache_stats.bytes+=cost;
++            shadow.remember_cache(false,key,cost,entry.position);
++        };
++        visit(visit,tree.root,0);
++        return f[tree.root];
++    }
++
++    // Retain constants and F rows for the next trial or the scalar LRU.
++    // A variable raw B is dead after the last level that consumes it.
++    // Allocate slots before launching workers and reuse only across barriers.
++    void allocate() {
++        std::vector<std::vector<Storage*>> release(levels.size());
++        for(const auto& level:levels) for(auto i:level) {
++            const auto& r=rows[i];
++            if(r.size) {
++                for(unsigned j=0;j<r.size;++j) rows[r.terms[j]].last=r.level;
++            } else if(r.left!=none) rows[r.left].last=rows[r.right].last=r.level;
++        }
++        std::vector<Storage*> available;
++        for(auto& slot:scratch) available.push_back(&slot);
++        for(Id level=0;level<levels.size();++level) {
++            for(auto i:levels[level]) {
++                auto& row=rows[i];
++                if(row.constant || row.size) {
++                    if(!row.storage) {
++                        charge(sizeof(Storage)+2*p.n*sizeof(double));
++                        row.storage=&retained.emplace_back();
++                    }
++                } else {
++                    if(available.empty()) {
++                        charge(sizeof(Storage)+2*p.n*sizeof(double));
++                        available.push_back(&scratch.emplace_back());
++                    }
++                    row.storage=available.back();
++                    available.pop_back();
++                    release[row.last].push_back(row.storage);
++                }
++            }
++            available.insert(available.end(),release[level].begin(),release[level].end());
++        }
++    }
++    void evaluate(UndatedDtl& lane,Id id,double eta) {
++        auto& r=rows[id];
++        auto& out=*r.storage;
++        if(!r.ready) {
++            if(r.leaf!=none) {
++                out.inside=lane.leaf_impl(tree.nodes[r.leaf].label,UndatedDtl::CopyCountStorage::compact);
++                out.inside.counts.clear();
++            } else if(r.size) {
++                std::array<std::pair<double,const Inside*>,5> terms;
++                terms[0]={r.size==1?1:1-eta,&rows[r.terms[0]].storage->inside};
++                for(unsigned i=1;i<r.size;++i)
++                    terms[i]={eta/r.divisor[i-1],&rows[r.terms[i]].storage->inside};
++                out.inside=add_term_views(std::span(terms).first(r.size));
++            } else {
++                auto& a=*rows[r.left].storage;
++                auto& b=*rows[r.right].storage;
++                Model::join_into<true,true>(*lane.impl_,out.inside,a.inside,b.inside,false,
++                    UndatedDtl::CopyCountStorage::dense,0,0,{&a.means,true},{&b.means,true},r.factor);
++            }
++            r.ready=r.constant;
++        }
++        if(r.project && (!r.constant || out.means.empty()))
++            lane.impl_->recipient_means(out.inside.values,out.means);
++    }
++
++    ReconciliationScore score(double eta,unsigned& used) {
++        TimingScope timing(TimingPhase::reconciliation_evaluate);
++        auto& shadow=*lanes.front()->impl_;
++        std::unordered_map<std::uint64_t,Id> owners;
++        TimingScope setup(TimingPhase::dtl_inside_prepare);
++        const auto root=prepare(shadow,std::bit_cast<std::uint64_t>(eta),owners);
++        allocate();
++        setup.finish();
++        TimingScope recur(TimingPhase::dtl_inside_recur);
++        auto* session=TimingSession::current();
++        std::size_t joins=0;
++        for(auto& level:levels) {
++            std::erase_if(level,[&](Id i) {
++                const auto& row=rows[i];
++                if(!row.ready && row.left!=none) ++joins;
++                return row.ready && (!row.project || !row.storage->means.empty());
++            });
++        }
++
++        // One team per charged value. Finish the entire level before
++        // consuming its outputs or recycling a temporary slot. A failure
++        // drops that participant and stops the team at the same barrier.
++        std::atomic<Id> next=0;
++        std::array<std::exception_ptr,width> errors{};
++        bool stop=false;
++        std::barrier sync(width,[&]() noexcept {
++            next.store(0,std::memory_order_relaxed);
++            for(const auto& error:errors) if(error) stop=true;
++        });
++        const auto run=[&](unsigned lane) {
++            try {
++                TimingSession local(lane!=0 && session);
++                for(const auto& level:levels) {
++                    if(level.empty()) continue;
++                    for(;;) {
++                        const auto begin=next.fetch_add(4,std::memory_order_relaxed);
++                        if(begin>=level.size()) break;
++                        for(auto i=begin;i<std::min(begin+4,level.size());++i)
++                            evaluate(*lanes[lane],level[i],eta);
++                    }
++                    sync.arrive_and_wait();
++                    if(stop) break;
++                }
++                return local.worker_metrics();
++            } catch(...) {
++                errors[lane]=std::current_exception();
++                sync.arrive_and_drop();
++                return TimingSession::WorkerMetrics{};
++            }
++        };
++        std::array<std::future<TimingSession::WorkerMetrics>,width-1> tasks;
++        unsigned started=1;
++        try {
++            for(;started<width;++started)
++                tasks[started-1]=std::async(std::launch::async,run,started);
++        } catch(...) {
++            // No thread will arrive for the unlaunched lanes or caller.
++            errors[0]=std::current_exception();
++            for(unsigned i=started-1;i<width;++i) sync.arrive_and_drop();
++            throw;
++        }
++        used=std::max(used,width);
++        run(0);
++        for(auto& task:tasks) {
++            const auto metrics=task.get();
++            if(session) session->merge_worker(metrics,width);
++        }
++        for(const auto& error:errors) if(error) std::rethrow_exception(error);
++        // Publish only complete scalar-cache rows. An allocation or thread
++        // failure before the swap leaves the original generation intact.
++        auto token=p.next_token;
++        for(auto& [key,entry]:shadow.compact_cache) if(!entry.value) {
++            const auto& row=rows[owners.at(key.second)];
++            Inside copy=row.storage->inside;
++            const auto& counts=row.labels.counts;
++            if(counts.size()==leaves.size()) copy.counts=counts;
++            else {
++                copy.counts.resize(leaves.size());
++                for(Id i=0;i<counts.size();i+=2) copy.counts[counts[i]]=counts[i+1];
++            }
++            entry.value=std::make_shared<Model::CachedInside>(Model::CachedInside{std::move(copy),token++,0});
++        }
++        const auto value=model.log_probability(rows[root].storage->inside);
++        const double correction=p.ascertainment?-std::log(p.z):0.;
++        timing_count(TimingCounter::dtl_joins,joins);
++        timing_count(TimingCounter::dtl_subtree_hits,shadow.cache_stats.subtree_hits-p.cache_stats.subtree_hits);
++        p.compact_cache.swap(shadow.compact_cache);
++        p.cache_lru.swap(shadow.cache_lru);
++        p.next_token=token;
++        p.cache_stats=shadow.cache_stats;
++        p.cache_stats.joins+=joins;
++        return {value,correction,value+correction,joins};
++    }
++};
++
++detail::TransferHandoff::TransferHandoff(const Tree& tree,const ReconciliationBackend& backend,
++    unsigned workers,unsigned& used):tree_(tree),model_(backend),used_(used),eligible_(false) {
++    const auto* native=dynamic_cast<const UndatedDtl*>(&backend);
++    if(!native || workers<Workspace::width || tree.unrooted || tree.nodes.size()<8191 ||
++       tree.nodes.size()>32767 || !native->supports_positive_nni_workers() ||
++       detail::CpuBudget::cpu_limited() || std::fegetround()!=FE_TONEAREST) return;
++    const auto& p=*native->impl_;
++    const auto limits=InsideCacheBudget::current();
++    const auto roots=RootCacheBudget::current_for(native);
++    eligible_=roots.entries==RootCacheLimits{}.entries && roots.bytes==RootCacheLimits{}.bytes &&
++        p.parameters.transfer>0. && p.n>511 && p.tree_solver && !p.root_reuse &&
++        p.reference_ready && p.reference_solve==ReferenceSolve::scalar &&
++        p.optimized_recipients==OptimizedRecipients::positive_exceptions &&
++        limits.entries==InsideCacheLimits{}.entries && limits.bytes==InsideCacheLimits{}.bytes;
+@@ -2795,0 +3149,27 @@
++detail::TransferHandoff::~TransferHandoff()=default;
++
++ReconciliationScore detail::TransferHandoff::score(double eta) {
++    // Preserve the ordinary eta-zero path, including its warm incumbent
++    // hit, and defer all setup until a positive trial has been charged.
++    if(eligible_ && primed_ && eta>0. && eta<=1.) {
++        const auto& native=static_cast<const UndatedDtl&>(model_);
++        const auto& p=*native.impl_;
++        const auto bits=std::bit_cast<std::uint64_t>(eta);
++        if(p.use_lru && p.plan.size()==tree_.nodes.size() && p.compact_raw.empty() &&
++           !std::ranges::any_of(p.cache_lru,[&](const auto& age){return age.key.first==bits;})) {
++            try {
++                if(!workspace_) workspace_=std::make_unique<Workspace>(tree_,native);
++                return workspace_->score(eta,used_);
++            } catch(const Workspace::Full&) {
++            } catch(const std::bad_alloc&) {
++            } catch(const std::system_error&) {
++            }
++            workspace_.reset();
++            eligible_=false;
++        }
++    }
++    auto result=model_.evaluate(tree_,eta);
++    primed_=true;
++    return result;
++}
++
+--- a/src/search/nni.cpp
++++ b/src/search/nni.cpp
+@@ -10,0 +11 @@
++#include "aioi/detail/transfer_handoff.hpp"
+@@ -264 +265 @@
+-template<class Input>
++template<class Input,class Plan=detail::RootEtaPlan>
+@@ -269 +270 @@
+-    std::size_t ordinal=0,detail::RootEtaPlan* plan=nullptr) {
++    std::size_t ordinal=0,Plan* plan=nullptr) {
+@@ -701,0 +703,7 @@
++RootEtaProfile detail::profile_handoff_eta(const Tree& tree,const ReconciliationBackend& dtl,
++    const JointScore& score,double penalty,std::size_t& evaluations,std::size_t budget,
++    double precision,double center,std::optional<double> hint,unsigned workers,unsigned& used) {
++    TransferHandoff plan(tree,dtl,workers,used);
++    return profile_root_eta_impl(tree,dtl,score,0.,penalty,evaluations,budget,precision,center,hint,
++                                 nullptr,nullptr,nullptr,0,&plan);
++}
+--- a/tests/unit/dtlx_cache_failure_tests.cpp
++++ b/tests/unit/dtlx_cache_failure_tests.cpp
+@@ -3,0 +4,3 @@
++#include "aioi/detail/transfer_handoff.hpp"
++#include <atomic>
++#include <thread>
+@@ -9,0 +13,4 @@
++namespace allocation {
++std::atomic_bool fail_worker=false;
++const auto coordinator=std::this_thread::get_id();
++}
+@@ -10,0 +18,3 @@
++    if(n==513*sizeof(double) && allocation::fail_worker &&
++       std::this_thread::get_id()!=allocation::coordinator && allocation::fail_worker.exchange(false))
++        throw std::bad_alloc();
+@@ -59,0 +70,26 @@
++void check_handoff_allocation_recovery() {
++    using namespace aioi;
++    const auto species=parse_newick(balanced(0,257)+";",true);
++    const auto gene=parse_newick(balanced(0,4096)+";",false);
++    QualityResult quality;
++    std::map<std::string,std::string> mapping;
++    for(const auto& s:species.leaf_labels()) quality.species[s].detection=.95;
++    for(unsigned i=0;i<4096;++i) mapping["g"+std::to_string(i)]="g"+std::to_string(i%257);
++    const DtlParameters rates{.13,.002,.2};
++    UndatedDtl model(species,quality,mapping,rates);
++    auto oracle=model.with_parameters(rates);
++    unsigned used=1;
++    detail::TransferHandoff plan(gene,model,8,used);
++    plan.score(0.);
++    oracle->evaluate(gene,0.);
++    // Fail a dense row on a worker after launch. All lanes must join and
++    // the same charged value must fall back on the untouched scalar LRU.
++    allocation::fail_worker=true;
++    const auto got=plan.score(.2);
++    const auto ref=oracle->evaluate(gene,.2);
++    if(allocation::fail_worker || used!=8 || got.log_likelihood!=ref.log_likelihood ||
++       got.bilinear_operations!=ref.bilinear_operations ||
++       model.cache_statistics().bytes!=oracle->cache_statistics().bytes ||
++       plan.score(.5).log_likelihood!=oracle->evaluate(gene,.5).log_likelihood)
++        throw std::runtime_error("Handoff failed to recover after a worker allocation fault");
++}
+@@ -60,0 +97 @@
++    check_handoff_allocation_recovery();
+--- a/tests/unit/inside_reuse_tests.cpp
++++ b/tests/unit/inside_reuse_tests.cpp
+@@ -4,0 +5 @@
++#include "aioi/detail/transfer_handoff.hpp"
+@@ -538,0 +540,29 @@
++
++void check_transfer_handoff() {
++    using namespace aioi;
++    const auto species=parse_newick(balanced(0,257)+";",true);
++    const auto gene=parse_newick(balanced(0,4096)+";",false);
++    std::map<std::string,std::string> mapping;
++    for(unsigned i=0;i<4096;++i) {
++        // Reverse every second 16-tip copy. A scalar deep F hit still
++        // leaves physical grandchildren for the next parent's rotations.
++        const auto j=(i/32)*16+((i&16)?15-i%16:i%16);
++        mapping["g"+std::to_string(i)]="g"+std::to_string((j*37+j/71)%257);
++    }
++    const DtlParameters rates{.13,.003,.21};
++    const UndatedDtl base(species,quality(species,.93),mapping,rates,"crown");
++    auto ordinary=base.with_parameters(rates),fast=base.with_parameters(rates);
++    unsigned used=1;
++    detail::TransferHandoff handoff(gene,*fast,8,used);
++    for(double eta:{0.,.2,.5,1.,0.,1.,.003,.12,.88,.2}) {
++        const auto expected=ordinary->evaluate(gene,eta);
++        const auto got=handoff.score(eta);
++        const auto a=ordinary->cache_statistics(),b=fast->cache_statistics();
++        expect(std::isfinite(expected.log_likelihood) && got.log_unconditional==expected.log_unconditional &&
++               got.log_ascertainment_correction==expected.log_ascertainment_correction &&
++               got.log_likelihood==expected.log_likelihood,"Positive-transfer handoff changed a trial");
++        expect(a.bytes==b.bytes && a.entries==b.entries && a.lru_evictions==b.lru_evictions &&
++               a.subtree_hits==b.subtree_hits,"Handoff changed scalar cache provenance");
++    }
++    expect(used==8 && fast->cache_statistics().joins<ordinary->cache_statistics().joins,
++           "Positive-transfer handoff did not share ordered work");
+@@ -539,0 +570,62 @@
++    JointScore score;
++    score.sequence=-4800000.;
++    score.log_mad_root_weight=-.123;
++    score.reconciliation=base.evaluate(gene).log_likelihood;
++    score.update_objective();
++    const auto compare_fit=[&](std::size_t cap,unsigned width,unsigned expected_workers) {
++        auto a=base.with_parameters(rates),b=base.with_parameters(rates);
++        std::size_t m=3,n=3;
++        unsigned workers=1;
++        const auto ref=profile_root_eta(gene,*a,score,0.,.41,m,cap,3.5,.37,.13);
++        const auto fit=detail::profile_handoff_eta(gene,*b,score,.41,n,cap,3.5,.37,.13,width,workers);
++        expect(m==n && n<=cap && fit.evaluations==n-3 && fit.complete==ref.complete &&
++               fit.complete==(cap==99) && fit.eta==ref.eta && fit.score.objective==ref.score.objective &&
++               fit.score.reconciliation==ref.score.reconciliation &&
++               fit.score.parameter_prior==ref.score.parameter_prior &&
++               fit.score.log_mad_root_weight==score.log_mad_root_weight && workers==expected_workers,
++               "Handoff changed prior, MAD, dispatch, budget or Brent optimum");
++    };
++    compare_fit(99,8,8);
++    compare_fit(5,8,8);
++    compare_fit(5,4,1);
++    {
++        auto zero=base.with_parameters({.13,0.,.21});
++        unsigned workers=1;
++        detail::TransferHandoff plan(gene,*zero,8,workers);
++        plan.score(0.);
++        plan.score(.2);
++        expect(workers==1,"Transfer plan entered the triangular solver");
++    }
++    {
++        auto other=base.with_parameters(rates);
++        RootCacheBudget limited(other.get(),{262144,8});
++        unsigned workers=1;
++        detail::TransferHandoff plan(gene,*other,8,workers);
++        plan.score(0.);
++        plan.score(.2);
++        expect(workers==1,"Handoff ignored scoped root cache limits");
++    }
++    {
++        InsideCacheBudget limited({262144,8});
++        compare_fit(5,8,1);
++    }
++    {
++        detail::CpuBudget cpu(1000.);
++        compare_fit(5,8,1);
++    }
++    {
++        MemoryPlan plan;
++        plan.planned_peak=plan.limit=std::numeric_limits<std::size_t>::max();
++        MemoryBudget memory(plan);
++        compare_fit(5,8,1);
++    }
++    {
++        detail::CpuBudget deadline({},advance_clock,2.5,advance_clock);
++        std::size_t n=0;
++        unsigned workers=1;
++        const auto fit=detail::profile_handoff_eta(gene,base,score,0.,n,99,0.,0.,{},8,workers);
++        expect(!fit.complete && n==2 && fit.evaluations==2 && workers==8 && detail::CpuBudget::expired(),
++               "Handoff ran past the first expired trial poll");
++    }
++}
++
+@@ -745,0 +838 @@
++    check_transfer_handoff();
+--- a/tests/unit/transfer_handoff_replay.cpp
++++ b/tests/unit/transfer_handoff_replay.cpp
+@@ -0,0 +1,81 @@
++// Standalone paired replay. Link this file to each Release library.
++// Define AIOI_HANDOFF_BASELINE for the original scalar entry point.
++#include "aioi/search.hpp"
++#include "aioi/timing.hpp"
++#include "aioi/memory.hpp"
++#include "aioi/detail/cpu_budget.hpp"
++#ifndef AIOI_HANDOFF_BASELINE
++#include "aioi/detail/transfer_handoff.hpp"
++#endif
++#include <cmath>
++#include <fstream>
++#include <iomanip>
++#include <iostream>
++#include <stdexcept>
++
++using namespace aioi;
++
++static void require(bool ok,const char* message) {
++    if(!ok) throw std::runtime_error(message);
++}
++
++int main(int argc,char** argv) try {
++    require(argc==6,"Expected directory, dna|aa, D, T and L");
++    const std::string dir=std::string(argv[1])+"/",type=argv[2];
++    const auto read=[&](const char* file) {
++        std::ifstream input(dir+file);
++        require(bool(input),"Missing input");
++        return std::string(std::istreambuf_iterator<char>(input),{});
++    };
++    const auto species=parse_newick(read("species.nwk"),true);
++    const auto gene=parse_newick(read("start.nwk"),false);
++    std::map<std::string,std::string> mapping;
++    std::ifstream input(dir+"mapping.tsv");
++    std::string g,s;
++    input>>g>>s;
++    while(input>>g>>s) mapping.emplace(g,s);
++    require(mapping.size()==10000 && species.leaf_labels().size()==1000,"Unexpected input dimensions");
++    QualityResult quality;
++    for(const auto& label:species.leaf_labels()) quality.species[label].detection=1.;
++    const DtlParameters rates{std::stod(argv[3]),std::stod(argv[4]),std::stod(argv[5])};
++    UndatedDtl dtl(species,quality,mapping,rates);
++    require(dtl.supports_positive_nni_workers(),"Expected positive transfer with tree elimination");
++    const auto alignment=parse_fasta(read("alignment.fa"),type);
++    const auto model=parse_model(type=="dna"?"GTR+R4":"LG+R4",alignment.datatype);
++    SequenceLikelihood sequence(alignment,make_substitution(model,alignment.datatype),true,true,0,nullptr,8);
++    const auto initial=score_tree(gene,sequence,&dtl,0.);
++    require(std::isfinite(initial.objective),"Infeasible start");
++    TimingSession timing(true);
++    std::size_t charged=0;
++    unsigned workers=1;
++    const auto wall=detail::monotonic_seconds(),cpu=detail::process_cpu_seconds();
++#ifdef AIOI_HANDOFF_BASELINE
++    const auto result=profile_root_eta(gene,dtl,initial,0.,0.,charged,99);
++#else
++    const auto result=detail::profile_handoff_eta(gene,dtl,initial,0.,charged,99,0.,0.,{},8,workers);
++    require(workers==8,"Missed parallel handoff");
++#endif
++    const auto seconds=detail::monotonic_seconds()-wall,used=detail::process_cpu_seconds()-cpu;
++    const auto count=[&](TimingCounter id){return timing.counters()[static_cast<std::size_t>(id)];};
++    std::cerr<<std::setprecision(9)<<seconds<<' '<<used<<' '<<workers<<' '
++             <<count(TimingCounter::dtl_joins)<<' '<<count(TimingCounter::dtl_recipient_calls)<<' '
++             <<count(TimingCounter::dtl_tree_solves)<<' '<<count(TimingCounter::dtl_tree_fallbacks)<<'\n';
++    require(result.complete && charged==result.evaluations && charged<=99,"Incomplete profile or charge mismatch");
++    const bool verify=result.eta>0. && result.score.objective>initial.objective+1e-8;
++    auto checked=initial;
++    if(verify) {
++        ++charged;
++        checked=score_tree(gene,sequence,&dtl,result.eta);
++        require(std::isfinite(checked.objective) && std::abs(checked.objective-result.score.objective)<=1e-7,
++                "Profile verification failed");
++    }
++    std::cout<<std::setprecision(17)<<initial.sequence<<' '<<initial.objective<<' '<<result.evaluations<<' '
++             <<result.eta<<' '<<result.score.reconciliation<<' '<<result.score.ascertainment_correction<<' '
++             <<result.score.objective<<' '<<charged<<' '<<checked.objective<<' '
++             <<(checked.objective>initial.objective+1e-8)<<'\n';
++    std::cerr<<"peak_bytes "<<process_peak_bytes()<<'\n';
++    return 0;
++} catch(const std::exception& error) {
++    std::cerr<<error.what()<<'\n';
++    return 1;
++}
