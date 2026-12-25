@@ -71,9 +71,40 @@ set_property(SOURCE src/version.cpp APPEND PROPERTY COMPILE_DEFINITIONS
 if(aioi_x86_ordered_fp)
     target_compile_options(aioi_core PUBLIC -ffp-contract=off)
 endif()
-# The ordered LG branch profile kernel was verified in the default GNU Release build.
+# Beagle.cmake enables avx20 only on x86-64 with SIMD and compiler support.
+# Match Shirokane's entire cached flag string without parsing a shell or list.
+function(aioi_lg_branch_flags_allowed out flags avx20 version)
+    if(flags STREQUAL "" OR
+       (avx20 AND version MATCHES "^13\\." AND flags STREQUAL "-I/usr/local/include"))
+        set(${out} ON PARENT_SCOPE)
+    else()
+        set(${out} OFF PARENT_SCOPE)
+    endif()
+endfunction()
+
+if(BUILD_TESTING)
+    function(aioi_expect_lg_flags expected flags avx20 version)
+        aioi_lg_branch_flags_allowed(actual "${flags}" "${avx20}" "${version}")
+        if(NOT actual STREQUAL expected)
+            message(FATAL_ERROR "Unexpected LG branch eligibility for '${flags}' (AVX20=${avx20}, GCC ${version})")
+        endif()
+    endfunction()
+    aioi_expect_lg_flags(ON  "" OFF 12.3)
+    aioi_expect_lg_flags(ON  "-I/usr/local/include" ON 13.2)
+    aioi_expect_lg_flags(OFF "-I/usr/local/include" OFF 13.2)
+    aioi_expect_lg_flags(OFF "-I/usr/local/include" ON 14.1)
+    aioi_expect_lg_flags(OFF "-I/usr/include" ON 13.2)
+    aioi_expect_lg_flags(OFF "-I /usr/local/include" ON 13.2)
+    aioi_expect_lg_flags(OFF "-I/usr/local/include -I/usr/local/include" ON 13.2)
+    aioi_expect_lg_flags(OFF "-I/usr/local/include;-ffast-math" ON 13.2)
+    aioi_expect_lg_flags(OFF "-I/usr/local/include&&true" ON 13.2)
+    aioi_expect_lg_flags(OFF "-I/usr/local/include -ffast-math" ON 13.2)
+    aioi_expect_lg_flags(OFF "-fsanitize=address" ON 13.2)
+endif()
+
+aioi_lg_branch_flags_allowed(aioi_lg_flags_ok "${CMAKE_CXX_FLAGS}" "${aioi_beagle_avx20}" "${CMAKE_CXX_COMPILER_VERSION}")
 if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND
-   CMAKE_CXX_FLAGS STREQUAL "" AND CMAKE_CXX_FLAGS_RELEASE STREQUAL "-O3 -DNDEBUG" AND NOT AIOI_ENABLE_SANITIZERS)
+   aioi_lg_flags_ok AND CMAKE_CXX_FLAGS_RELEASE STREQUAL "-O3 -DNDEBUG" AND NOT AIOI_ENABLE_SANITIZERS)
     set_property(SOURCE src/sequence/likelihood.cpp APPEND PROPERTY COMPILE_DEFINITIONS
         "$<$<CONFIG:Release>:AIOI_LG_BRANCH_PROFILE_RELEASE=1>")
 endif()

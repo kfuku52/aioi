@@ -338,7 +338,7 @@ void large_root_scale_accuracy() {
 void large_free_rate_branch_profiles() {
     constexpr unsigned tips=4096;
     const auto tree=aioi::parse_newick(subtree(0,tips)+";",false);
-    for(auto [alphabet,sites,low]:{std::tuple{4u,129u,0.},{20u,129u,0.},{20u,513u,.125}}) {
+    for(auto [alphabet,sites,low]:{std::tuple{4u,129u,0.},{4u,520u,.125},{20u,129u,0.},{20u,513u,.125}}) {
         const bool dna=alphabet==4;
         aioi::Alignment a;
         a.datatype=dna?aioi::Datatype::dna:aioi::Datatype::aa;
@@ -358,6 +358,7 @@ void large_free_rate_branch_profiles() {
         const auto model=aioi::make_substitution(aioi::parse_model(dna?"GTR+R4":"LG+R4",a.datatype),a.datatype,p);
         auto run=[&](unsigned workers) {
             aioi::SequenceLikelihood seq(a,model,true,true);
+            if(dna && sites==520) aioi::detail::enable_gtr_branch_root_fold(seq);
             if(seq.pattern_count()!=sites) throw std::runtime_error("Expected distinct large-tree site patterns");
             seq.set_model_fit_workers(workers);
             aioi::SearchModel search{seq};
@@ -373,6 +374,57 @@ void large_free_rate_branch_profiles() {
            aioi::canonical_newick(serial.tree)!=aioi::canonical_newick(parallel.tree))
             throw std::runtime_error("Eight-worker FreeRate branch profiles changed a large-tree fit");
     }
+}
+// Exercise a full-pattern forest with unequal subtrees, repeated classes,
+// gaps and a final partial group. Reuse the same estimator for a refit.
+void dna_forest_trials() {
+    constexpr unsigned tips=8192, sites=521;
+    auto tree=aioi::parse_newick("("+subtree(0,2600)+","+subtree(2600,tips)+");",false);
+    for(auto id:aioi::postorder(tree))
+        if(id!=tree.root) tree.nodes[id].length=id%257==0?0.:.001+.0001*(id%1307);
+    aioi::ValidationReport report;
+    report.alignment.datatype=aioi::Datatype::dna;
+    report.alignment.columns=report.alignment.sites=sites;
+    report.model=aioi::parse_model("GTR+R4",report.alignment.datatype);
+    report.reconciliation="none";
+    std::mt19937 rng(52237);
+    for(unsigned i=0;i<tips;++i) {
+        auto& row=report.alignment.masks["t"+std::to_string(i)];
+        for(unsigned j=0;j<sites;++j) {
+            const auto state=i%17==0?rng()%4:(i+j)%4;
+            row.push_back((i+j)%29==0?15u:(i+j)%31==0?5u:1u<<state);
+        }
+    }
+    auto run=[&](unsigned workers) {
+        aioi::SubstitutionParameters p;
+        p.free_rate_rates={.125,.5,.5,2.5};
+        p.free_rate_weights={1.,2.,3.,1.};
+        const auto model=aioi::make_substitution(report.model,report.alignment.datatype,p);
+        aioi::SequenceLikelihood seq(report.alignment,model,true,true);
+        if(seq.pattern_count()!=sites) throw std::runtime_error("Expected distinct DNA fit patterns");
+        seq.enable_model_fit_pattern_classes();
+        seq.set_model_fit_workers(workers);
+        aioi::SearchModel search{seq};
+        aioi::DtlParameters rates;
+        std::unique_ptr<aioi::ReconciliationBackend> rec;
+        aioi::ParameterEstimator fit(report,{},"uniform",true,false,p,rates,rec,search);
+        auto score=aioi::score_tree(tree,seq,nullptr,0);
+        std::string state;
+        for(bool initial:{true,false}) {
+            std::size_t used=0;
+            if(fit.fit_sequence(tree,score,used,7,initial) || used!=7 || !std::isfinite(score.sequence))
+                throw std::runtime_error("Unexpected DNA forest budget stop");
+            if(seq.model_fit_pattern_classes_used() && seq.model_fit_workers_used()!=workers)
+                throw std::runtime_error("Unexpected DNA forest worker count");
+            add(state,score.sequence);
+            add(state,p.frequencies);
+            add(state,p.exchangeabilities);
+            add(state,p.free_rate_rates);
+            add(state,p.free_rate_weights);
+        }
+        return state;
+    };
+    if(run(1)!=run(8)) throw std::runtime_error("Parallel DNA forest changed the fitted state");
 }
 void large_dna_topology_pattern_pairs() {
     constexpr unsigned tips=4096,sites=256;
@@ -432,6 +484,7 @@ int main() {try {
     large_root_scale_accuracy();
     large_dna_topology_pattern_pairs();
     large_free_rate_branch_profiles();
+    dna_forest_trials();
     fixed_r4_parameter_trials();
     parallel_fixed_r4_trials(8192,16,false);
     parallel_fixed_r4_trials(127,67,true);
