@@ -1,3 +1,43 @@
+## December 25, 2026 JST — Main delivery · c9875f02 · 0.1.62-dev
+
+M4/M6 · AIOI_SPEC v0.3.0 · RQ-04, RQ-05, RQ-08–12, RQ-16–18, RQ-20.
+
+**Eligible DTLX ML searches now default to `0.975`.** The
+[default change](validation/default-boundary-20261225.md) applies to
+`infer` with an explicit finite `--max-wall-seconds`, automatic X rate,
+root η profiling, conversion search off and at least 200 search trials
+left after guide work. A numeric `--dtlx-boundary-wall-fraction` overrides
+the default. Use `off` for the previous schedule. The older entries below
+describe their original versions. The [handoff study](validation/dtlx-boundary-share-adoption-20261225.md)
+documents partial η updates and seed-stop diagnostics. In the
+[earlier Linux study](validation/refine-linux-20261225.md), RF improved,
+tied or worsened on 2/2/2 cases at 3,600 s.
+
+[Local verification](validation/main-delivery-062-20261225.md) on macOS
+arm64 passed **116/116 Release CTests** (91 native and 25 references)
+in 122.05 s and **91/91 Debug native CTests** with ASan and UBSan in
+991.63 s. CTest skipped no tests. One Linux-only GNU time subtest skipped on macOS.
+All 21 bundle files matched the unchanged manifest. The installed version,
+CLI and analysis contracts passed. Both Release binaries targeted 58.5 s
+with the default or explicit `0.975` and 42 s with `0.7`. The `off` runs
+omitted the deadline. Forcing `1e-15` completed the η profile. All ten
+200-evaluation checks ended at the expected global stop, exit 6.
+
+The [five-method comparison](five_method_comparison.md) and
+[verified receipt](validation/main-delivery-062-20261225.json) cover
+**560/560 fresh fits**. Each method completed 112/112. Family-weighted
+mean normalized unrooted RF was 0.1300 for GeneRax DL, 0.0981 for
+GeneRax DTL, 0.1336 for aioi DL, 0.1046 for aioi DTL and 0.0866 for
+aioi DTLX. Each native objective equalled the sum of sequence and
+reconciliation log likelihoods. All 560 final tree hashes and RF results matched the prior Release.
+Missing, unavailable, failed, partial, timed out, late, censored, output
+error, cache error, resource fallback, imported and reused rows each
+numbered 0/560. The runner enforced 60 s externally. None of the 112 DTLX
+commands set an internal wall budget, so these fits did not activate
+the new default. Actual work and consumed time differed. One repetition
+on a shared host cannot establish a speed change. Linux, leak detection,
+handoff benefits and 10,000-tip convergence remain outside this check.
+
 ## December 25, 2026 JST — Linux DTLX search and η handoff · 0.1.61-dev
 
 M1/M4/M6 · AIOI_SPEC v0.3.0 · RQ-04–06, RQ-08–12, RQ-16–18, RQ-20.

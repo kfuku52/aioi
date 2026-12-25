@@ -1,3 +1,44 @@
+## December 25, 2026 JST — Main delivery · c9875f02 · 0.1.62-dev
+
+The [installed Release](validation/main-delivery-062-20261225.md) and GeneRax
+2.1.3 completed **560/560 fresh fits** at 15:53:30.072–15:57:34.629 JST. All five
+methods finished all 112 inputs. The [independent audit](validation/main-delivery-062-20261225.json)
+verified 560 output inventories, 560 commands and 1,120 RF distances.
+Missing, unavailable, failed, partial, timed out, late, censored, output
+error, cache error, resource fallback, imported and reused rows each
+numbered 0/560.
+
+| Method | Success | Mean RF | Mean wall s | Mean peak RSS MiB | Max peak RSS MiB | Counted evaluations |
+|---|---:|---:|---:|---:|---:|---:|
+| GeneRax DL | 112/112 | 0.1300 | 0.2609 | 11.3021 | 12.22 | unavailable |
+| GeneRax DTL | 112/112 | 0.0981 | 0.2670 | 11.3517 | 12.38 | unavailable |
+| aioi DL | 112/112 | 0.1336 | 0.3139 | 7.6907 | 12.12 | 19,450–208,389 |
+| aioi DTL | 112/112 | 0.1046 | 0.3061 | 7.9639 | 12.30 | 19,781–170,953 |
+| aioi DTLX | 112/112 | 0.0866 | 0.7152 | 9.8539 | 15.30 | 42,007–272,374 |
+
+All 560 tree hashes and RF results matched the
+[prior Release](validation/refine-final-20261225.json) at 0.1.61-dev.
+All 336 native evaluation counts, models and scores agreed. The
+trace digest matched after substituting the prior version in memory
+and indexing by paired prior keys.
+
+The [registered suite](../benchmarks/generax/README.md#reusable-five-method-report)
+uses an **external 60 s deadline**. All 336 aioi commands omitted
+`--max-wall-seconds` and `--dtlx-boundary-wall-fraction`. None of the
+112 DTLX fits activated the [new default](validation/default-boundary-20261225.md).
+Separate CLI checks confirmed a 58.5 s target at `0.975` with a 60 s
+internal budget. See the [handoff study](validation/dtlx-boundary-share-adoption-20261225.md)
+for diagnostic limits.
+
+Means weight 20 families equally. RF is normalized unrooted
+Robinson–Foulds distance to truth. Each JC DNA input used a common NJ
+start, one worker, seed 0 and nominal SPR radius five. GeneRax used
+native stopping. aioi allowed 100 rounds, K = 24 and 500,000 evaluations
+including 29 reserved. Consumed time and work differed. Mean wall times
+rose 21.97–28.80% for aioi and 40.25–42.93% for unchanged GeneRax.
+Median one-minute load rose from 10.59 to 51.95. One cyclic repetition
+on a shared host cannot isolate a speed change.
+
 ## December 25, 2026 — Apple protein O1 fix · 32e48f84 · 0.1.61-dev
 
 The [installed Release](validation/refine-final-20261225.md) and GeneRax
