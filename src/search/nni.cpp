@@ -8,6 +8,7 @@
 #include "aioi/detail/free_rate_line.hpp"
 #include "aioi/detail/spr_dtl_neighborhood.hpp"
 #include "aioi/detail/cpu_budget.hpp"
+#include "aioi/detail/transfer_handoff.hpp"
 #include "aioi/search.hpp"
 #include "aioi/detail/mad_rooting.hpp"
 #include "aioi/timing.hpp"
@@ -261,12 +262,12 @@ constexpr std::size_t root_eta_brent_steps=24;
 // appears once even when the current eta or the hint is also a fixed start.
 using RootEtaSeeds=detail::RootEtaScreen::Seeds;
 
-template<class Input>
+template<class Input,class Plan=detail::RootEtaPlan>
 RootEtaProfile profile_root_eta_impl(const Input& tree,const ReconciliationBackend& dtl,const JointScore& baseline,
     double eta,double penalty,std::size_t& evaluations,std::size_t budget,
     double precision,double center,std::optional<double> hint,EtaSeedWorkers* workers=nullptr,
     const std::atomic_bool* cancelled=nullptr,const RootEtaSeeds* samples=nullptr,
-    std::size_t ordinal=0,detail::RootEtaPlan* plan=nullptr) {
+    std::size_t ordinal=0,Plan* plan=nullptr) {
     TimingScope timing(TimingPhase::root_eta_profile);
     struct Join {EtaSeedWorkers* workers; ~Join() {if(workers) workers->finish();}} join{workers};
     if(workers && evaluations<budget && !detail::CpuBudget::expired())
@@ -699,6 +700,13 @@ private:
     std::size_t next_group_=0;
 };
  }
+RootEtaProfile detail::profile_handoff_eta(const Tree& tree,const ReconciliationBackend& dtl,
+    const JointScore& score,double penalty,std::size_t& evaluations,std::size_t budget,
+    double precision,double center,std::optional<double> hint,unsigned workers,unsigned& used) {
+    TransferHandoff plan(tree,dtl,workers,used);
+    return profile_root_eta_impl(tree,dtl,score,0.,penalty,evaluations,budget,precision,center,hint,
+                                 nullptr,nullptr,nullptr,0,&plan);
+}
 RootEtaProfile profile_root_eta(const Tree& tree,const ReconciliationBackend& dtl,const JointScore& score,double eta,double penalty,std::size_t& evaluations,std::size_t budget,double precision,double center,std::optional<double> hint) {
     return profile_root_eta_impl(tree,dtl,score,eta,penalty,evaluations,budget,precision,center,hint);
 }

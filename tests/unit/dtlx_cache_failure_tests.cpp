@@ -1,13 +1,23 @@
 // Exercise interrupted LRU insertions and recovery on the same model object.
 #include "aioi/reconciliation.hpp"
 #include "aioi/search.hpp"
+#include "aioi/detail/transfer_handoff.hpp"
+#include <atomic>
+#include <thread>
 #include <bit>
 #include <cstdlib>
 #include <iostream>
 #include <new>
 #include <stdexcept>
 namespace allocation {bool tracking=false;long count=0,fail=-1;}
+namespace allocation {
+std::atomic_bool fail_worker=false;
+const auto coordinator=std::this_thread::get_id();
+}
 void* operator new(std::size_t n) {
+    if(n==513*sizeof(double) && allocation::fail_worker &&
+       std::this_thread::get_id()!=allocation::coordinator && allocation::fail_worker.exchange(false))
+        throw std::bad_alloc();
     if(allocation::tracking) {++allocation::count;if(allocation::fail==0) throw std::bad_alloc();if(allocation::fail>0)--allocation::fail;}
     if(auto p=std::malloc(n?n:1)) return p;throw std::bad_alloc();
 }
@@ -57,7 +67,74 @@ void check_direction_allocation_recovery() {
     const long allocations=run(-1);
     for(long point=0;point<allocations;++point)run(point);
 }
+void check_handoff_allocation_recovery() {
+    using namespace aioi;
+    const auto species=parse_newick(balanced(0,257)+";",true);
+    const auto gene=parse_newick(balanced(0,4096)+";",false);
+    QualityResult quality;
+    std::map<std::string,std::string> mapping;
+    for(const auto& s:species.leaf_labels()) quality.species[s].detection=.95;
+    for(unsigned i=0;i<4096;++i) mapping["g"+std::to_string(i)]="g"+std::to_string(i%257);
+    const DtlParameters rates{.13,.002,.2};
+    UndatedDtl model(species,quality,mapping,rates);
+    auto oracle=model.with_parameters(rates);
+    unsigned used=1;
+    detail::TransferHandoff plan(gene,model,8,used);
+    plan.score(0.);
+    oracle->evaluate(gene,0.);
+    // Fail a dense row on a worker after launch. All lanes must join and
+    // the same charged value must fall back on the untouched scalar LRU.
+    allocation::fail_worker=true;
+    const auto got=plan.score(.2);
+    const auto ref=oracle->evaluate(gene,.2);
+    if(allocation::fail_worker || used!=8 || got.log_likelihood!=ref.log_likelihood ||
+       got.bilinear_operations!=ref.bilinear_operations ||
+       model.cache_statistics().bytes!=oracle->cache_statistics().bytes ||
+       plan.score(.5).log_likelihood!=oracle->evaluate(gene,.5).log_likelihood)
+        throw std::runtime_error("Handoff failed to recover after a worker allocation fault");
+}
+// Repeated blocks keep this small while exercising the real eight-lane graph.
+// After the first trial the retained constants leave empty leading levels.
+void check_handoff_levels() {
+    using namespace aioi;
+    const auto species=parse_newick(balanced(0,257)+";",true);
+    const auto gene=parse_newick(balanced(0,4096)+";",false);
+    QualityResult quality;
+    std::map<std::string,std::string> mapping;
+    for(const auto& s:species.leaf_labels()) quality.species[s].detection=.95;
+    for(unsigned i=0;i<4096;++i) mapping["g"+std::to_string(i)]="g"+std::to_string(i%256);
+    const DtlParameters rates{.13,.002,.2};
+    UndatedDtl model(species,quality,mapping,rates);
+    auto oracle=model.with_parameters(rates);
+    unsigned used=1;
+    detail::TransferHandoff plan(gene,model,8,used);
+    const auto trial=[&](double eta,unsigned width,bool shared) {
+        used=1;
+        const auto got=plan.score(eta);
+        const auto ref=oracle->evaluate(gene,eta);
+        const auto a=model.cache_statistics(),b=oracle->cache_statistics();
+        if(used!=width || got.log_unconditional!=ref.log_unconditional ||
+           got.log_ascertainment_correction!=ref.log_ascertainment_correction ||
+           got.log_likelihood!=ref.log_likelihood ||
+           (shared ? got.bilinear_operations>=ref.bilinear_operations :
+                     got.bilinear_operations!=ref.bilinear_operations) ||
+           a.bytes!=b.bytes || a.entries!=b.entries || a.subtree_hits!=b.subtree_hits ||
+           a.lru_evictions!=b.lru_evictions)
+            throw std::runtime_error("Handoff level changed dispatch, likelihood, work or scalar LRU");
+    };
+    trial(0.,1,false);
+    trial(.2,8,true);
+    trial(.55,8,true);
+    trial(.2,1,false);
+    // Fault a later generation with a populated cache and recycled slots.
+    allocation::fail_worker=true;
+    trial(.37,8,false);
+    if(allocation::fail_worker) throw std::runtime_error("Missed warm handoff worker fault");
+    trial(.73,1,false);
+}
 int main() {try {
+    check_handoff_levels();
+    check_handoff_allocation_recovery();
     check_direction_allocation_recovery();
     using namespace aioi;
     const auto species=parse_newick(balanced(0,32)+";",true),gene=parse_newick(balanced(0,64)+";",false);

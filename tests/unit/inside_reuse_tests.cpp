@@ -2,6 +2,7 @@
 #include "aioi/detail/cpu_budget.hpp"
 #include "aioi/detail/root_eta_screen.hpp"
 #include "aioi/detail/root_eta_plan.hpp"
+#include "aioi/detail/transfer_handoff.hpp"
 #include "aioi/error.hpp"
 #include "aioi/memory.hpp"
 #include <atomic>
@@ -537,6 +538,97 @@ void check_small_profile_evictions() {
     }
 }
 
+void check_transfer_handoff() {
+    using namespace aioi;
+    const auto species=parse_newick(balanced(0,257)+";",true);
+    const auto gene=parse_newick(balanced(0,4096)+";",false);
+    std::map<std::string,std::string> mapping;
+    for(unsigned i=0;i<4096;++i) {
+        // Reverse every second 16-tip copy. A scalar deep F hit still
+        // leaves physical grandchildren for the next parent's rotations.
+        const auto j=(i/32)*16+((i&16)?15-i%16:i%16);
+        mapping["g"+std::to_string(i)]="g"+std::to_string((j*37+j/71)%257);
+    }
+    const DtlParameters rates{.13,.003,.21};
+    const UndatedDtl base(species,quality(species,.93),mapping,rates,"crown");
+    auto ordinary=base.with_parameters(rates),fast=base.with_parameters(rates);
+    unsigned used=1;
+    detail::TransferHandoff handoff(gene,*fast,8,used);
+    for(double eta:{0.,.2,.5,1.,0.,1.,.003,.12,.88,.2}) {
+        const auto expected=ordinary->evaluate(gene,eta);
+        const auto got=handoff.score(eta);
+        const auto a=ordinary->cache_statistics(),b=fast->cache_statistics();
+        expect(std::isfinite(expected.log_likelihood) && got.log_unconditional==expected.log_unconditional &&
+               got.log_ascertainment_correction==expected.log_ascertainment_correction &&
+               got.log_likelihood==expected.log_likelihood,"Positive-transfer handoff changed a trial");
+        expect(a.bytes==b.bytes && a.entries==b.entries && a.lru_evictions==b.lru_evictions &&
+               a.subtree_hits==b.subtree_hits,"Handoff changed scalar cache provenance");
+    }
+    expect(used==8 && fast->cache_statistics().joins<ordinary->cache_statistics().joins,
+           "Positive-transfer handoff did not share ordered work");
+
+    JointScore score;
+    score.sequence=-4800000.;
+    score.log_mad_root_weight=-.123;
+    score.reconciliation=base.evaluate(gene).log_likelihood;
+    score.update_objective();
+    const auto compare_fit=[&](std::size_t cap,unsigned width,unsigned expected_workers) {
+        auto a=base.with_parameters(rates),b=base.with_parameters(rates);
+        std::size_t m=3,n=3;
+        unsigned workers=1;
+        const auto ref=profile_root_eta(gene,*a,score,0.,.41,m,cap,3.5,.37,.13);
+        const auto fit=detail::profile_handoff_eta(gene,*b,score,.41,n,cap,3.5,.37,.13,width,workers);
+        expect(m==n && n<=cap && fit.evaluations==n-3 && fit.complete==ref.complete &&
+               fit.complete==(cap==99) && fit.eta==ref.eta && fit.score.objective==ref.score.objective &&
+               fit.score.reconciliation==ref.score.reconciliation &&
+               fit.score.parameter_prior==ref.score.parameter_prior &&
+               fit.score.log_mad_root_weight==score.log_mad_root_weight && workers==expected_workers,
+               "Handoff changed prior, MAD, dispatch, budget or Brent optimum");
+    };
+    compare_fit(99,8,8);
+    compare_fit(5,8,8);
+    compare_fit(5,4,1);
+    {
+        auto zero=base.with_parameters({.13,0.,.21});
+        unsigned workers=1;
+        detail::TransferHandoff plan(gene,*zero,8,workers);
+        plan.score(0.);
+        plan.score(.2);
+        expect(workers==1,"Transfer plan entered the triangular solver");
+    }
+    {
+        auto other=base.with_parameters(rates);
+        RootCacheBudget limited(other.get(),{262144,8});
+        unsigned workers=1;
+        detail::TransferHandoff plan(gene,*other,8,workers);
+        plan.score(0.);
+        plan.score(.2);
+        expect(workers==1,"Handoff ignored scoped root cache limits");
+    }
+    {
+        InsideCacheBudget limited({262144,8});
+        compare_fit(5,8,1);
+    }
+    {
+        detail::CpuBudget cpu(1000.);
+        compare_fit(5,8,1);
+    }
+    {
+        MemoryPlan plan;
+        plan.planned_peak=plan.limit=std::numeric_limits<std::size_t>::max();
+        MemoryBudget memory(plan);
+        compare_fit(5,8,1);
+    }
+    {
+        detail::CpuBudget deadline({},advance_clock,2.5,advance_clock);
+        std::size_t n=0;
+        unsigned workers=1;
+        const auto fit=detail::profile_handoff_eta(gene,base,score,0.,n,99,0.,0.,{},8,workers);
+        expect(!fit.complete && n==2 && fit.evaluations==2 && workers==8 && detail::CpuBudget::expired(),
+               "Handoff ran past the first expired trial poll");
+    }
+}
+
 void check_triangular_root_profile() {
     using namespace aioi;
     using Plan=detail::RootEtaPlan;
@@ -743,6 +835,7 @@ int main() {try {
     check_parallel_root_profiles(24);
     check_parallel_root_profiles(24,258);
     check_small_profile_evictions();
+    check_transfer_handoff();
     check_triangular_root_profile();
     check_zero_transfer_ancestor_join();
     auto species=aioi::parse_newick("((A,B),(C,D));",true);

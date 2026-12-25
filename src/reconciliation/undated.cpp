@@ -3,6 +3,7 @@
 #include "aioi/detail/spr_dtl_neighborhood.hpp"
 #include "aioi/detail/spr_equivalence.hpp"
 #include "aioi/detail/cpu_budget.hpp"
+#include "aioi/detail/transfer_handoff.hpp"
 #include <exception>
 #include <new>
 #include <atomic>
@@ -501,9 +502,9 @@ struct UndatedDtl::Impl {
         direction_bytes+=bytes;
         ++cache_stats.directional_stores;cache_stats.directional_peak_bytes=std::max(cache_stats.directional_peak_bytes,direction_bytes);
     }
-    template<bool UseProjections>
+    template<bool UseProjections,bool Planned=false>
     static void join_into(const Impl&,Inside&,const Inside&,const Inside&,bool,CopyCountStorage,
-                          std::uint64_t,std::uint64_t,RecipientProjection,RecipientProjection);
+                          std::uint64_t,std::uint64_t,RecipientProjection,RecipientProjection,double factor=0.);
 
     // Only the next eviction qualifies. Each worker owns its cache exclusively,
     // so a second owner here means a live operand or term, never scratch.
@@ -2735,12 +2736,13 @@ Inside UndatedDtl::join_impl(const Inside& u,const Inside& v,bool skip_recipient
     Impl::join_into<UseProjections>(*impl_,result,u,v,skip_recipient_means,counts,left_token,right_token,left,right);
     return result;
 }
-template<bool UseProjections>
+template<bool UseProjections,bool Planned>
 void UndatedDtl::Impl::join_into(const Impl& p,Inside& result,const Inside& u,const Inside& v,
                                  bool skip_recipient_means,CopyCountStorage counts,
                                  std::uint64_t left_token,std::uint64_t right_token,
-                                 RecipientProjection left,RecipientProjection right) {
-    result.log_scale=counts==CopyCountStorage::compact
+                                 RecipientProjection left,RecipientProjection right,double factor) {
+    if constexpr (Planned) result.log_scale=u.log_scale+v.log_scale+factor;
+    else result.log_scale=counts==CopyCountStorage::compact
         ? p.combine_compact_counts(result,u,v) : p.combine_counts(result,u,v);
     // Both loops assign every RHS entry before accumulating speciation terms.
     auto source=std::move(result.values);
@@ -2793,6 +2795,394 @@ void UndatedDtl::Impl::join_into(const Impl& p,Inside& result,const Inside& u,co
     }
     result.values=p.solve(std::move(source));normalize(result);
 }
+// Fixed-tree positive-transfer profile. The numerical graph is ordered,
+// even though the scalar LRU indexes F by unordered mapped shape. Replay
+// its visits on a private copy before scheduling independent operations.
+struct detail::TransferHandoff::Workspace {
+    using Model=UndatedDtl::Impl;
+    using Id=std::size_t;
+    static constexpr Id none=std::numeric_limits<Id>::max();
+    static constexpr unsigned width=8;
+    struct Full {};
+    struct Storage {
+        Inside inside;
+        std::vector<double> means;
+    };
+    struct Row {
+        Inside labels;
+        Storage* storage=nullptr;
+        bool project=false,constant=false,ready=false,scheduled=false;
+        Id level=0,last=0;
+        // A raw join has two arguments. A mixture owns one direct raw
+        // join and up to four rotations in scalar accumulation order.
+        Id left=none,right=none;
+        double factor=0;
+        std::array<Id,5> terms{};
+        std::array<unsigned,4> divisor{};
+        unsigned size=0;
+        NodeId leaf=none;
+    };
+    const Tree& tree;
+    const UndatedDtl& model;
+    const Model& p;
+    std::array<std::unique_ptr<UndatedDtl>,width> lanes;
+    std::vector<Row> rows;
+    std::deque<Storage> retained,scratch;
+    std::vector<Id> leaves;
+    std::unordered_map<Model::Pair,Id,Model::TokenHash> raw;
+    std::map<std::array<Id,5>,Id> mixtures;
+    std::vector<std::vector<Id>> levels;
+    std::size_t bytes=0;
+
+    Workspace(const Tree& input,const UndatedDtl& backend):
+        tree(input),model(backend),p(*backend.impl_),leaves(p.leaf_index.size(),none) {
+        for(auto& lane:lanes) lane=model.with_parameters(p.parameters);
+    }
+
+    void charge(std::size_t amount) {
+        // Bound even profiles with little repetition. This allowance is
+        // separate from the scalar cache and disabled under a memory cap.
+        constexpr std::size_t limit=896ULL*1024*1024;
+        if(amount>limit-bytes) throw Full{};
+        bytes+=amount;
+    }
+    Id append() {
+        charge(2*sizeof(Row)+256);
+        rows.emplace_back();
+        return rows.size()-1;
+    }
+    Id schedule(Id id) {
+        auto& row=rows[id];
+        if(!row.scheduled) {
+            if(levels.size()<=row.level) levels.resize(row.level+1);
+            levels[row.level].push_back(id);
+            row.scheduled=true;
+        }
+        return id;
+    }
+    Id observation(NodeId node) {
+        const auto index=p.dependencies[node].species;
+        auto& id=leaves[index];
+        if(id==none) {
+            id=append();
+            auto& r=rows[id];
+            r.constant=true;
+            r.leaf=node;
+            r.labels.counts={static_cast<unsigned>(index),1};
+        }
+        return schedule(id);
+    }
+    Id join(Id a,Id b) {
+        auto& id=raw[{a,b}];
+        // The first row is always a leaf, so zero denotes a new join.
+        if(!id) {
+            id=append();
+            auto& out=rows[id];
+            out.left=a;
+            out.right=b;
+            out.constant=rows[a].constant && rows[b].constant;
+            out.level=1+std::max(rows[a].level,rows[b].level);
+            // Label-only rows always have log scale zero. Virtual clades
+            // get their own factorial correction, just like direct joins.
+            out.factor=p.combine_compact_counts(out.labels,rows[a].labels,rows[b].labels);
+            charge(out.labels.counts.capacity()*sizeof(unsigned));
+            rows[a].project=rows[b].project=true;
+        }
+        return schedule(id);
+    }
+    Id mix(NodeId node,const std::vector<Id>& f) {
+        const auto& c=tree.nodes[node].children;
+        std::array<Id,5> terms{};
+        std::array<unsigned,4> divisor{};
+        terms[0]=join(f[c[0]],f[c[1]]);
+        unsigned size=1;
+        for(unsigned side=0;side<2;++side) {
+            const auto& children=tree.nodes[c[side]].children;
+            if(children.empty()) continue;
+            for(unsigned first=0;first<2;++first) {
+                const auto rest=children[1-first];
+                const auto pair=join(f[children[first]],f[c[1-side]]);
+                divisor[size-1]=tree.nodes[rest].leaf()?2:4;
+                terms[size++]=join(pair,f[rest]);
+            }
+        }
+        // Each outer raw key includes the remaining F operand, so its
+        // leaf status (and thus the denominator) is fixed by the key.
+        auto& id=mixtures[terms];
+        if(!id) {
+            id=append();
+            auto& out=rows[id];
+            out.terms=terms;
+            out.size=size;
+            out.divisor=divisor;
+            out.constant=size==1;
+            out.labels.counts=rows[terms[0]].labels.counts;
+            charge(out.labels.counts.capacity()*sizeof(unsigned));
+            for(unsigned i=0;i<size;++i) out.level=std::max(out.level,rows[terms[i]].level+1);
+        }
+        return schedule(id);
+    }
+
+    // The caller has just scored zero and pinned the physical plan. Only
+    // deep F entries are inserted at positive eta. Old leaf hits still
+    // touch the LRU. A repeated F can skip its children, but a rotation
+    // through that hit may request them later in a different order.
+    Id prepare(Model& shadow,std::uint64_t bits,std::unordered_map<std::uint64_t,Id>& owners) {
+        shadow.use_lru=true;
+        shadow.compact_cache=p.compact_cache;
+        shadow.cache_lru=p.cache_lru;
+        shadow.cache_stats=p.cache_stats;
+        for(auto it=shadow.cache_lru.begin();it!=shadow.cache_lru.end();++it)
+            shadow.compact_cache.at(it->key).position=it;
+        for(auto& level:levels) level.clear();
+        for(auto& row:rows) row.scheduled=false;
+        const auto suffix=std::to_string(bits).size()+1;
+        std::vector<Id> f(tree.nodes.size(),none);
+        const auto visit=[&](auto&& self,NodeId id,unsigned depth)->void {
+            if(f[id]!=none) return;
+            if(depth>256) throw Full{};
+            const auto& node=tree.nodes[id];
+            const auto& shape=p.plan[id];
+            const Model::Pair key{node.leaf()?0:bits,shape->token};
+            const auto hit=shadow.compact_cache.find(key);
+            if(hit!=shadow.compact_cache.end()) {
+                shadow.touch_cache(hit->second.position);
+                f[id]=node.leaf()?observation(id):owners.at(shape->token);
+                ++shadow.cache_stats.subtree_hits;
+                return;
+            }
+            if(node.leaf()) {
+                f[id]=observation(id);
+                return;
+            }
+            for(auto child:node.children) self(self,child,depth+1);
+            for(auto child:node.children)
+                for(auto g:tree.nodes[child].children) self(self,g,depth+1);
+            f[id]=mix(id,f);
+            if(Model::bounded_height(*shape,4)<4) return;
+            // Charge the scalar dense representation, even though this
+            // graph uses compact ordered counts for its label factors.
+            const auto cost=sizeof(Model::CachedInside)+64+leaves.size()*sizeof(unsigned)+
+                p.n*sizeof(double)+shape->text_bytes+suffix+128;
+            shadow.reserve_cache(cost,{});
+            if(cost>InsideCacheLimits{}.bytes) return;
+            owners[shape->token]=f[id];
+            auto& entry=shadow.compact_cache[key];
+            entry.shape=shape;
+            shadow.cache_stats.bytes+=cost;
+            shadow.remember_cache(false,key,cost,entry.position);
+        };
+        visit(visit,tree.root,0);
+        return f[tree.root];
+    }
+
+    // Retain constants and F rows for the next trial or the scalar LRU.
+    // A variable raw B is dead after the last level that consumes it.
+    // Allocate slots before launching workers and reuse only between levels.
+    void allocate() {
+        std::vector<std::vector<Storage*>> release(levels.size());
+        for(const auto& level:levels) for(auto i:level) {
+            const auto& r=rows[i];
+            if(r.size) {
+                for(unsigned j=0;j<r.size;++j) rows[r.terms[j]].last=r.level;
+            } else if(r.left!=none) rows[r.left].last=rows[r.right].last=r.level;
+        }
+        std::vector<Storage*> available;
+        for(auto& slot:scratch) available.push_back(&slot);
+        for(Id level=0;level<levels.size();++level) {
+            for(auto i:levels[level]) {
+                auto& row=rows[i];
+                if(row.constant || row.size) {
+                    if(!row.storage) {
+                        charge(sizeof(Storage)+2*p.n*sizeof(double));
+                        row.storage=&retained.emplace_back();
+                    }
+                } else {
+                    if(available.empty()) {
+                        charge(sizeof(Storage)+2*p.n*sizeof(double));
+                        available.push_back(&scratch.emplace_back());
+                    }
+                    row.storage=available.back();
+                    available.pop_back();
+                    release[row.last].push_back(row.storage);
+                }
+            }
+            available.insert(available.end(),release[level].begin(),release[level].end());
+        }
+    }
+    void evaluate(UndatedDtl& lane,Id id,double eta) {
+        auto& r=rows[id];
+        auto& out=*r.storage;
+        if(!r.ready) {
+            if(r.leaf!=none) {
+                out.inside=lane.leaf_impl(tree.nodes[r.leaf].label,UndatedDtl::CopyCountStorage::compact);
+                out.inside.counts.clear();
+            } else if(r.size) {
+                std::array<std::pair<double,const Inside*>,5> terms;
+                terms[0]={r.size==1?1:1-eta,&rows[r.terms[0]].storage->inside};
+                for(unsigned i=1;i<r.size;++i)
+                    terms[i]={eta/r.divisor[i-1],&rows[r.terms[i]].storage->inside};
+                out.inside=add_term_views(std::span(terms).first(r.size));
+            } else {
+                auto& a=*rows[r.left].storage;
+                auto& b=*rows[r.right].storage;
+                Model::join_into<true,true>(*lane.impl_,out.inside,a.inside,b.inside,false,
+                    UndatedDtl::CopyCountStorage::dense,0,0,{&a.means,true},{&b.means,true},r.factor);
+            }
+            r.ready=r.constant;
+        }
+        if(r.project && (!r.constant || out.means.empty()))
+            lane.impl_->recipient_means(out.inside.values,out.means);
+    }
+
+    ReconciliationScore score(double eta,unsigned& used) {
+        TimingScope timing(TimingPhase::reconciliation_evaluate);
+        auto& shadow=*lanes.front()->impl_;
+        std::unordered_map<std::uint64_t,Id> owners;
+        TimingScope setup(TimingPhase::dtl_inside_prepare);
+        const auto root=prepare(shadow,std::bit_cast<std::uint64_t>(eta),owners);
+        allocate();
+        setup.finish();
+        TimingScope recur(TimingPhase::dtl_inside_recur);
+        auto* session=TimingSession::current();
+        std::size_t joins=0;
+        for(auto& level:levels) {
+            std::erase_if(level,[&](Id i) {
+                const auto& row=rows[i];
+                if(!row.ready && row.left!=none) ++joins;
+                return row.ready && (!row.project || !row.storage->means.empty());
+            });
+        }
+
+        // One team per charged value. The last arrival acquires every
+        // lane's row writes and publishes them and the reset cursor together.
+        std::atomic<Id> next=0,generation=0;
+        std::atomic<unsigned> arrived=0;
+        std::array<std::exception_ptr,width> errors{};
+        const auto finish_level=[&](Id phase) {
+            if(arrived.fetch_add(1,std::memory_order_acq_rel)+1==width) {
+                next.store(0,std::memory_order_relaxed);
+                arrived.store(0,std::memory_order_relaxed);
+                generation.store(phase+1,std::memory_order_release);
+                generation.notify_all();
+                return true;
+            }
+            generation.wait(phase,std::memory_order_acquire);
+            return generation.load(std::memory_order_acquire)!=none;
+        };
+        // A failed or unlaunched lane never arrives, so no last arrival
+        // can overwrite cancellation. Wake both current and late waiters.
+        const auto cancel=[&]() noexcept {
+            generation.store(none,std::memory_order_release);
+            generation.notify_all();
+        };
+        const auto run=[&](unsigned lane) {
+            try {
+                TimingSession local(lane!=0 && session);
+                Id phase=0;
+                for(const auto& level:levels) {
+                    if(level.empty()) continue;
+                    for(;;) {
+                        const auto begin=next.fetch_add(4,std::memory_order_relaxed);
+                        if(begin>=level.size()) break;
+                        for(auto i=begin;i<std::min(begin+4,level.size());++i)
+                            evaluate(*lanes[lane],level[i],eta);
+                    }
+                    if(!finish_level(phase++)) break;
+                }
+                return local.worker_metrics();
+            } catch(...) {
+                errors[lane]=std::current_exception();
+                cancel();
+                return TimingSession::WorkerMetrics{};
+            }
+        };
+        std::array<std::future<TimingSession::WorkerMetrics>,width-1> tasks;
+        unsigned started=1;
+        try {
+            for(;started<width;++started)
+                tasks[started-1]=std::async(std::launch::async,run,started);
+        } catch(...) {
+            cancel();
+            for(auto& task:tasks) if(task.valid()) task.wait();
+            throw;
+        }
+        used=std::max(used,width);
+        run(0);
+        for(auto& task:tasks) {
+            const auto metrics=task.get();
+            if(session) session->merge_worker(metrics,width);
+        }
+        for(const auto& error:errors) if(error) std::rethrow_exception(error);
+        // Publish only complete scalar-cache rows. An allocation or thread
+        // failure before the swap leaves the original generation intact.
+        auto token=p.next_token;
+        for(auto& [key,entry]:shadow.compact_cache) if(!entry.value) {
+            const auto& row=rows[owners.at(key.second)];
+            Inside copy=row.storage->inside;
+            const auto& counts=row.labels.counts;
+            if(counts.size()==leaves.size()) copy.counts=counts;
+            else {
+                copy.counts.resize(leaves.size());
+                for(Id i=0;i<counts.size();i+=2) copy.counts[counts[i]]=counts[i+1];
+            }
+            entry.value=std::make_shared<Model::CachedInside>(Model::CachedInside{std::move(copy),token++,0});
+        }
+        const auto value=model.log_probability(rows[root].storage->inside);
+        const double correction=p.ascertainment?-std::log(p.z):0.;
+        timing_count(TimingCounter::dtl_joins,joins);
+        timing_count(TimingCounter::dtl_subtree_hits,shadow.cache_stats.subtree_hits-p.cache_stats.subtree_hits);
+        p.compact_cache.swap(shadow.compact_cache);
+        p.cache_lru.swap(shadow.cache_lru);
+        p.next_token=token;
+        p.cache_stats=shadow.cache_stats;
+        p.cache_stats.joins+=joins;
+        return {value,correction,value+correction,joins};
+    }
+};
+
+detail::TransferHandoff::TransferHandoff(const Tree& tree,const ReconciliationBackend& backend,
+    unsigned workers,unsigned& used):tree_(tree),model_(backend),used_(used),eligible_(false) {
+    const auto* native=dynamic_cast<const UndatedDtl*>(&backend);
+    if(!native || workers<Workspace::width || tree.unrooted || tree.nodes.size()<8191 ||
+       tree.nodes.size()>32767 || !native->supports_positive_nni_workers() ||
+       detail::CpuBudget::cpu_limited() || std::fegetround()!=FE_TONEAREST) return;
+    const auto& p=*native->impl_;
+    const auto limits=InsideCacheBudget::current();
+    const auto roots=RootCacheBudget::current_for(native);
+    eligible_=roots.entries==RootCacheLimits{}.entries && roots.bytes==RootCacheLimits{}.bytes &&
+        p.parameters.transfer>0. && p.n>511 && p.tree_solver && !p.root_reuse &&
+        p.reference_ready && p.reference_solve==ReferenceSolve::scalar &&
+        p.optimized_recipients==OptimizedRecipients::positive_exceptions &&
+        limits.entries==InsideCacheLimits{}.entries && limits.bytes==InsideCacheLimits{}.bytes;
+}
+detail::TransferHandoff::~TransferHandoff()=default;
+
+ReconciliationScore detail::TransferHandoff::score(double eta) {
+    // Preserve the ordinary eta-zero path, including its warm incumbent
+    // hit, and defer all setup until a positive trial has been charged.
+    if(eligible_ && primed_ && eta>0. && eta<=1.) {
+        const auto& native=static_cast<const UndatedDtl&>(model_);
+        const auto& p=*native.impl_;
+        const auto bits=std::bit_cast<std::uint64_t>(eta);
+        if(p.use_lru && p.plan.size()==tree_.nodes.size() && p.compact_raw.empty() &&
+           !std::ranges::any_of(p.cache_lru,[&](const auto& age){return age.key.first==bits;})) {
+            try {
+                if(!workspace_) workspace_=std::make_unique<Workspace>(tree_,native);
+                return workspace_->score(eta,used_);
+            } catch(const Workspace::Full&) {
+            } catch(const std::bad_alloc&) {
+            } catch(const std::system_error&) {
+            }
+            workspace_.reset();
+            eligible_=false;
+        }
+    }
+    auto result=model_.evaluate(tree_,eta);
+    primed_=true;
+    return result;
+}
+
 double UndatedDtl::log_probability(const Inside& inside) const {
     double result=0;for(std::size_t i=0;i<inside.values.size();++i) result+=impl_->q[i]*inside.values[i];
     return result>0?std::log(result)+inside.log_scale:negative_infinity;

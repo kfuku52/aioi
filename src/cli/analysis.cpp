@@ -11,6 +11,7 @@
 #include "aioi/detail/verification_workers.hpp"
 #include <bit>
 #include "aioi/detail/cpu_budget.hpp"
+#include "aioi/detail/transfer_handoff.hpp"
 #include "aioi/analysis.hpp"
 #include "aioi/detail/codon.hpp"
 #include "aioi/detail/directional.hpp"
@@ -1102,9 +1103,12 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
                 work.evaluation_allowance=controls.max_evaluations;
                 ProgressSearch observe(work,options.x_penalty>0 || eta_regularized || controls.mad_rooting?
                                        "penalized_joint_tree":"joint_tree_ml");
-                const auto profile=profile_root_eta(incumbent.tree,*dtl,incumbent.score,0.,options.x_penalty,
+                const bool default_cache=controls.root_cache.bytes==RootCacheLimits{}.bytes &&
+                    controls.root_cache.entries==RootCacheLimits{}.entries;
+                const auto profile=detail::profile_handoff_eta(incumbent.tree,*dtl,incumbent.score,options.x_penalty,
                     work.evaluations,controls.max_evaluations-1,search_model.eta_precision,
-                    search_model.eta_center,search_model.eta_hint);
+                    search_model.eta_center,search_model.eta_hint,
+                    constant_undated && default_cache ? options.threads : 1,root_eta_workers);
                 bool accepted=false;
                 if(profile.complete && profile.eta>0. && profile.score.objective>incumbent_objective+1e-8 &&
                    !detail::CpuBudget::expired()) {
