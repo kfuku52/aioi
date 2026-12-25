@@ -2517,8 +2517,8 @@ struct SequenceLikelihood::Impl {
             // children, including rows copied from a site representative.
             // Expanded tips also overwrite every state, with zero log scales.
             if(node.leaf()) std::fill(scales.begin(),scales.end(),0.0);
-#if AIOI_APPLE_ARM64_CLANG21_RELEASE
-            // Leave the observed two-tip shortcut in charge of cherries.
+#if AIOI_APPLE_ARM64_CLANG21_RELEASE && !defined(__FAST_MATH__)
+#if defined(AIOI_ORDERED_APPLE_TRANSITION) || (__has_feature(address_sanitizer) && __has_feature(undefined_behavior_sanitizer))
             if(shared_root && substitution.free_rate && substitution.states==20 &&
                !MemoryBudget::current() && node.children.size()==2 &&
                !(tree.nodes[node.children[0]].leaf() && tree.nodes[node.children[1]].leaf())) {
@@ -2530,9 +2530,9 @@ struct SequenceLikelihood::Impl {
                         native_matrices[a].data()+cat*400,native_matrices[c].data()+cat*400,
                         sites,cats,cat,substitution.rates[cat]==0,use_repeats?representatives.data():nullptr,
                         compact_tip(a),compact_tip(c));
-                native_keys[id]=node_tokens[id];
-                continue;
+                native_keys[id]=node_tokens[id];continue;
             }
+#endif
 #endif
             if(!native_fixed_rows || (substitution.states!=4 && substitution.states!=20)) {
             for(std::size_t site=0;site<sites;++site) for(std::size_t cat=0;cat<cats;++cat) {
