@@ -1,0 +1,260 @@
+--- a/include/aioi/detail/spr_likelihood.hpp
++++ b/include/aioi/detail/spr_likelihood.hpp
+@@ -71,2 +71,5 @@
+     void enable_lg_certificates();
++    // Independent wide LG panels with per-placement reconciliation floors.
++    // Validate this generation's projections before using any target hint.
++    bool enable_transfer_lg_screen();
+     // A long guarded DNA scan can reuse the first panel's projections.
+--- a/src/search/nni.cpp
++++ b/src/search/nni.cpp
+@@ -2170,2 +2170,11 @@
+                 batch->enable_lg_certificates();
++            // The nontriangular neighborhood stream already supplies each
++            // reconciliation score. Only tighten the sequence ceiling here.
++            // Biological extinction starts at zero and stays zero without loss.
++            if(screen_large && large && large_dtl && substitution.states==20 &&
++               options.spr_scoring_workers==8 &&
++               std::ranges::any_of(large_dtl->biological_extinction(),[](double e){return e>0.;})) {
++                batch->enable_transfer_lg_screen();
++                if(stop_cpu()) return false;
++            }
+             detail::SprIntervals intervals;
+--- a/src/sequence/spr_likelihood.cpp
++++ b/src/sequence/spr_likelihood.cpp
+@@ -651,2 +651,3 @@
+     virtual bool enable_medium_screen()=0;
++    virtual bool enable_transfer_lg_screen()=0;
+     virtual bool enable_high_rate_guard(const Tree&,const Substitution&)=0;
+@@ -662,2 +663,3 @@
+     bool identity_projection=false,has_zero_edge=false;
++    bool transfer_lg=false;
+ #if AIOI_GNU_X86_ORDERED_PROTEIN_SPR
+@@ -1091,3 +1093,18 @@
+     bool enable_medium_screen() override {
+-        if(radius || requested_workers!=8 || patterns.taxa.size()<400 || patterns.taxa.size()>=1000 ||
++        if(patterns.taxa.size()<400 || patterns.taxa.size()>=1000 || !prepare_path_guard()) return false;
++        medium_screen=true;
++        return true;
++    }
++    bool enable_transfer_lg_screen() override {
++        const auto n=patterns.masks.size();
++        if(!large_broad_protein || !parallel_broad || activity || saved || cached_sites ||
++           patterns.taxa.size()<8192 || patterns.taxa.size()>10000 || n<128 || n>8192 ||
++           n>(128ull<<20)/padded_nodes(order.size()) || !prepare_path_guard()) return false;
++        // Guard identities per placement. The clade endpoint mask would
++        // keep entire cuts open on trees with many adjacent zero edges.
++        transfer_lg=lg_certificates=true;
++        return true;
++    }
++    bool prepare_path_guard() {
++        if(radius || requested_workers!=8 ||
+            !model.free_rate || MemoryBudget::current() || CpuBudget::cpu_limited() ||
+@@ -1106,3 +1123,2 @@
+         catch(const std::bad_alloc&) {return false;}
+-        medium_screen=true;
+         return true;
+@@ -1127,6 +1143,6 @@
+     }
+-    // Shared activity distinguishes boundary scoring from independent
+-    // lossless ranking on a funded unrestricted LG scan.
+-    bool lg_boundary() const {
+-        return large_broad_protein && lg_certificates && activity;
++    // Both positive-loss paths can use nested source regions and stop
++    // accumulating conditional penalties once a target is ruled out.
++    bool sparse_lg() const {
++        return large_broad_protein && lg_certificates && (activity || transfer_lg);
+     }
+@@ -1162,6 +1178,6 @@
+         };
+-        // Allow up to 40 tips per dense region on the boundary to
++        // Allow up to 40 tips per dense region on positive-loss scans to
+         // leave room for coarser roots under the same 256 MiB cap.
+         if(local_reuse) collect(regions,63,255);
+-        else collect(regions,15,lg_boundary()?79:63);
++        else collect(regions,15,sparse_lg()?79:63);
+         std::reverse(regions.begin(),regions.end());
+@@ -1169,3 +1185,3 @@
+         std::vector<Region> nested;
+-        if(lg_boundary() && regions.size()<cap) {
++        if(sparse_lg() && regions.size()<cap) {
+             nested=regions;
+@@ -1237,5 +1253,6 @@
+         const auto sibling=pair[pair[0]==cut.node];
+-        const bool identity=medium_screen && tree.nodes[p].length==0. && tree.nodes[sibling].length==0.;
++        const bool guarded=medium_screen || transfer_lg;
++        const bool identity=guarded && tree.nodes[p].length==0. && tree.nodes[sibling].length==0.;
+         const bool safe=scales.empty() || ((protected_edges.empty() || !protected_edges[cut.node]) &&
+-            (identity || ((positive_stem || medium_screen) && safe_projection(cut.sibling_edge))));
++            (identity || ((positive_stem || guarded) && safe_projection(cut.sibling_edge))));
+         std::vector<double> path(tree.nodes.size());
+@@ -1258,3 +1275,3 @@
+             // a frequency >= 1e-5. Keep two identities for full scoring.
+-            const bool supported=tree.nodes[id].length!=0. || (medium_screen && positive_stem);
++            const bool supported=tree.nodes[id].length!=0. || (guarded && positive_stem);
+             if(!scales.empty() && std::isfinite(floor) &&
+@@ -1603,3 +1620,3 @@
+             std::size_t i=0;
+-            if(States==4 || lg_boundary()) {
++            if(States==4 || sparse_lg()) {
+                 // Each contribution is nonnegative. A partial sum can
+@@ -2162,3 +2179,4 @@
+             cuts.size()<=(64ull<<20)/sizeof(Penalty)/patterns.masks.size();
+-        const bool focus_lg=medium_lg || (lg_panel && lg_certificates && (!saved_ready || target_ready));
++        const bool focus_lg=medium_lg || (lg_panel && lg_certificates && (!saved_ready || target_ready) &&
++            (!transfer_lg || cuts.size()<=(64ull<<20)/sizeof(Penalty)/patterns.masks.size()));
+         // Reuse the interval bound on selected DNA panels. The source
+@@ -2205,4 +2223,4 @@
+         } catch(const std::bad_alloc&) {
+-            if(protected_edges.empty()) throw;
+-            // Independent zero-edge LG has no boundary fallback. Discard
++            if(protected_edges.empty() && !transfer_lg) throw;
++            // Independent LG has no boundary fallback. Discard
+             // partial partitions and measure the full source in postorder.
+@@ -2223,3 +2241,3 @@
+         std::vector<NodeId> deferred_order;
+-        const bool lg_seed=lg_boundary() && parallel_broad && requested_workers==8 &&
++        const bool lg_seed=sparse_lg() && activity && parallel_broad && requested_workers==8 &&
+             team_size==1 && !filtering && !requested.empty() && !cached_sites && !saved &&
+@@ -2284,4 +2302,4 @@
+                     // scorer compacts it after the first block.
+-                    const bool boundary=focus_lg && activity && !measuring;
+-                    if(boundary && bid==order_blocks.front())
++                    const bool sparse_targets=focus_lg && (activity || transfer_lg) && !measuring;
++                    if(sparse_targets && bid==order_blocks.front())
+                         for(const auto& cut:cuts) steps-=cut.early;
+@@ -2301,3 +2319,3 @@
+                             if(!measuring) for(const auto& step:cut.neighborhood)
+-                                if(!boundary || cut.minimum[step.node]!=INFINITY) live[step.node]=1;
++                                if(!sparse_targets || cut.minimum[step.node]!=INFINITY) live[step.node]=1;
+                         }
+@@ -2680,2 +2698,3 @@
+ SprSequenceLikelihood::~SprSequenceLikelihood()=default;
++bool SprSequenceLikelihood::enable_transfer_lg_screen() {return impl_->enable_transfer_lg_screen();}
+ bool SprSequenceLikelihood::enable_medium_screen() {return impl_->enable_medium_screen();}
+--- a/tests/unit/spr_boundary_tests.cpp
++++ b/tests/unit/spr_boundary_tests.cpp
+@@ -2,0 +3 @@
++#include "aioi/detail/spr_dtl_neighborhood.hpp"
+@@ -1055,0 +1057,119 @@
++// Match every drop against ordinary ordered midpoints and every rank
++// against the full stream, including a zero chain and identity sisters.
++void transfer_lg(const Fixture& x) {
++    auto tree=x.tree;
++    auto tips=postorder(tree);
++    std::erase_if(tips,[&](NodeId id){return !tree.nodes[id].leaf();});
++    for(auto id:{tips[0],tips[1],*tree.nodes[tips[0]].parent,tips[16],tips[1024]})
++        tree.nodes[id].length=0.;
++    const auto model=make_substitution(parse_model("LG+R4",Datatype::aa),Datatype::aa);
++    auto data=x.data;
++    data.datatype=Datatype::aa;
++    data.sites=data.columns=131;
++    for(std::size_t i=0;i<tips.size();++i) {
++        auto& row=data.masks.at(tree.nodes[tips[i]].label);
++        row.resize(data.sites);
++        for(std::size_t j=0;j<row.size();++j)
++            row[j]=(i+j)%151==0 ? 0xfffffu : (i+j)%139==0 && i>32 ? 3u : 1u<<((i/16+j)%20);
++    }
++    const auto patterns=compress_patterns(data);
++    require(patterns.masks.size()==131 && !SprClade::supported(tree,model,1000000),"Missing gapped LG fixture");
++    {
++        const auto dna_patterns=compress_patterns(x.data);
++        SprSequenceLikelihood dna(tree,dna_patterns,x.model,0,8);
++        require(!dna.enable_transfer_lg_screen(),"DNA used transfer LG screening");
++    }
++    {
++        auto tiny=tree;
++        tiny.nodes[tips.back()].length=1.e-12;
++        SprSequenceLikelihood unsafe(tiny,patterns,model,0,8);
++        require(!unsafe.enable_transfer_lg_screen(),"Unsafe transfer projection admitted");
++    }
++    SprCandidates cursor(tree);
++    std::vector<SprMove> moves;
++    require(SprClade::append(cursor,moves,120000),"Short transfer LG replay");
++    std::vector<double> exact;
++    {
++        SprSequenceLikelihood ordinary(tree,patterns,model,0,8);
++        exact=ordinary.score_selected(moves).value();
++    }
++    const UndatedDtl dtl(x.species,x.quality,x.mapping,{.14,.008,.023});
++    std::vector<double> rec;
++    {
++        SprNeighborhoodStream stream(tree,dtl,SprCandidates(tree),8);
++        for(auto move:moves) rec.push_back(stream.next(move,moves.size()-rec.size()).value().log_likelihood);
++    }
++    Ranks unfiltered;
++    const auto insert=[&](Ranks& ranks,std::size_t j,double sequence) {
++        JointScore score;
++        score.sequence=sequence;
++        score.reconciliation=rec[j];
++        score.update_objective();
++        for(unsigned k=0;k<3;++k) keep_candidate_score_prefix(ranks[k],Rank{j,score},k,k?4:8);
++    };
++    // Freeze cutoffs from a seed and protect exploration and ties.
++    std::vector<double> floors(moves.size(),-INFINITY);
++    SprClade screen{0.,0.};
++    for(std::size_t j=0;j<moves.size();++j) {
++        if(j==1024) {
++            std::array<double,3> ranks{};
++            for(unsigned k=0;k<3;++k) ranks[k]=candidate_component(unfiltered[k].front().score,k);
++            screen.ranks=ranks;
++        }
++        if(screen.ranks && j%991) {
++            floors[j]=screen.floor(rec[j]);
++            if(j%769==0 && std::isfinite(floors[j])) floors[j]=std::min(floors[j],std::nextafter(exact[j],0.));
++        }
++        insert(unfiltered,j,exact[j]);
++    }
++    SprSequenceLikelihood batch(tree,patterns,model,0,8);
++    {
++        CpuBudget cpu(600.);
++        require(!batch.enable_transfer_lg_screen(),"CPU budget bypassed");
++    }
++    {
++        MemoryPlan plan;
++        plan.limit=std::numeric_limits<std::size_t>::max();
++        MemoryBudget budget(plan);
++        require(!batch.enable_transfer_lg_screen(),"Memory plan bypassed");
++    }
++    {
++        CpuBudget stop({},process_cpu_seconds,1.,[] {
++            static unsigned polls=0;
++            return ++polls>2 ? 2. : 0.;
++        });
++        require(!batch.enable_transfer_lg_screen() && CpuBudget::expired(),"Missed transfer guard deadline");
++    }
++    require(batch.enable_transfer_lg_screen(),"Transfer LG guard unavailable");
++    TimingSession timing(true);
++    const auto& early=timing.counters()[static_cast<std::size_t>(TimingCounter::spr_lg_early_targets)];
++    for(unsigned pass=0;pass<2;++pass) {
++        {
++            static unsigned calls;
++            calls=0;
++            CpuBudget stop({},process_cpu_seconds,1.,[] {return ++calls>5 ? 2. : 0.;});
++            require(!batch.filter(moves,floors),"Published interrupted transfer panel");
++        }
++        const auto previous=early;
++        const auto values=batch.filter(moves,floors).value();
++        require(values.size()==moves.size() && early>previous,"Inactive transfer LG certificates");
++        Ranks filtered;
++        std::size_t conflicts=0,reopen=0;
++        for(std::size_t j=0;j<moves.size();++j) {
++            if(values[j]) {
++                require(same(*values[j],exact[j]),"Transfer LG survivor changed");
++                conflicts+=exact[j]==-INFINITY;
++                insert(filtered,j,*values[j]);
++            } else {
++                require((tree.nodes[moves[j].pruned].length!=0. || tree.nodes[moves[j].target].length!=0.) &&
++                        std::isfinite(exact[j]) && std::nextafter(exact[j],0.)<floors[j],
++                        "Lost transfer LG conflict, tie or protected target");
++                if(!pass && j%257==0) {floors[j]=exact[j];++reopen;}
++            }
++        }
++        require(conflicts && (pass || reopen),"Missing conflict or reopened target");
++        for(unsigned k=0;k<3;++k) for(std::size_t i=0;i<unfiltered[k].size();++i)
++            require(unfiltered[k][i].ordinal==filtered[k].at(i).ordinal,"Transfer LG shortlist drift");
++    }
++}
++
+@@ -1058,0 +1179 @@
++    transfer_lg(x);
