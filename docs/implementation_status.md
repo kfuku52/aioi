@@ -1,3 +1,11 @@
+## 27 December 2026 JST · Ten empirical Triphyophyllum orthogroups · 0.1.65-dev
+
+[Shirokane report](validation/medium27.md) · 26–27 December JST · M4/M6 · [AIOI_SPEC 0.3.0](../AIOI_SPEC.md) RQ-05–06, RQ-08–12 and RQ-16–17
+
+* GCC 13.2 Release with CPU BEAGLE compared 0.1.62-dev (`47e77e3e`) with 0.1.65-dev (`415c5962`) on 400–600 tips before the separate recovery update. Of 20 DTLX pairs, 18 stopped normally. Median paired wall savings were 11.15% on DNA (8/8 faster) and 5.75% on protein (7/10 faster). OG38 DNA returned two round-limited partials. OG35 DNA timed out and its retry was pending at 02:51:14 JST.
+* All nine completed DNA pairs matched on tree, J and normalized trace. Protein splits differed in 6/10 pairs and in 4/10 after zero-edge contraction. Single pairs on shared hosts and unknown truth limit speed and accuracy claims. Species counts need verification against the mappings.
+* Verified all three supplied hashes, 19 CSV pairs against JSON and nine array summaries. [Existing tests at 415c5962](validation/weekend-integrated-20261227.md#what-ran) passed 91/91 native and 116/116 reference-enabled Release CTests on macOS. No new builds, CTests or benchmarks ran for this report.
+
 ## 27 December 2026 JST · LG+R4 zero-rate SPR recovery · 0.1.65-dev
 
 M4/M6 and selected M7 checks under [AIOI_SPEC 0.3.0](../AIOI_SPEC.md)
