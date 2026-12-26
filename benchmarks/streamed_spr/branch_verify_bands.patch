@@ -1,0 +1,321 @@
+--- a/src/sequence/likelihood.cpp
++++ b/src/sequence/likelihood.cpp
+@@ -714,2 +714,105 @@
+ private:
++#if AIOI_ORDERED_R4
++    // Accumulate into private lanes before publishing any result. Each
++    // destination state still sees all 20 source states in ascending order.
++    using Lanes=double __attribute__((vector_size(32)));
++#if AIOI_X86_DNA_BRANCH_ROWS_AVX
++    __attribute__((target("avx,no-fma")))
++#endif
++    static void lg_product(double* out,const double* matrix,const double* input) {
++#if AIOI_APPLE_ARM64_CLANG21_RELEASE
++#pragma clang fp contract(off)
++#endif
++        Lanes sum[5]{};
++        for(unsigned j=0;j<20;++j) {
++            const auto value=input[j];
++#pragma GCC unroll 5
++            for(unsigned i=0;i<5;++i) {
++                Lanes column;
++                std::memcpy(&column,matrix+20*j+4*i,sizeof(column));
++#if AIOI_APPLE_ARM64_CLANG21_RELEASE
++                // Match native_inside_class_rows<20,true,false>.
++                if(j>=16) {
++                    sum[i]=__builtin_elementwise_fma(column,Lanes{}+value,sum[i]);
++                    continue;
++                }
++#endif
++                sum[i]+=column*value;
++            }
++        }
++        std::memcpy(out,sum,sizeof(sum));
++    }
++
++    // A cache hit leaves just the changing child's matrix product.
++#if AIOI_X86_DNA_BRANCH_ROWS_AVX
++    __attribute__((target("avx,no-fma")))
++#endif
++    static void projected_lg(const Row& row,std::span<const std::size_t> reps,
++                             std::size_t first,std::size_t last) {
++        const auto held=row.stable, other=1-held;
++        for(std::size_t cat=0;cat<4;++cat) {
++            const auto matrix=transpose_native<20>(row.matrices[other].data()+400*cat);
++            std::array<double,400> fixed;
++            if(row.store) fixed=transpose_native<20>(row.matrices[held].data()+400*cat);
++            for(std::size_t site=first;site<last;++site) {
++                const auto rep=reps[site],k=4*site+cat;
++                auto* out=row.output.data()+20*k;
++                if(rep!=site && rep>=first) {
++                    const auto src=4*rep+cat;
++                    std::copy_n(row.output.data()+20*src,20,out);
++                    row.scales[k]=row.scales[src];
++                    continue;
++                }
++                // A remote representative is readable only in the complete
++                // projection from a previous dispatch. Write our own slice.
++                auto* stable=row.projected.data()+20*(row.store?k:4*rep+cat);
++                if(row.store)
++                    lg_product(stable,fixed.data(),row.children[held].data()+20*(row.tips[held]?site:k));
++                std::array<double,20> varying;
++                lg_product(varying.data(),matrix.data(),row.children[other].data()+20*(row.tips[other]?site:k));
++                Lanes product[5],peak{};
++#pragma GCC unroll 5
++                for(unsigned i=0;i<5;++i) {
++                    Lanes a,b;
++                    std::memcpy(&a,stable+4*i,sizeof(a));
++                    std::memcpy(&b,varying.data()+4*i,sizeof(b));
++                    product[i]=held==0?a*b:b*a;
++                    peak=product[i]>peak?product[i]:peak;
++                }
++                double maximum=0;
++                for(unsigned i=0;i<4;++i) maximum=std::max(maximum,peak[i]);
++                auto scale=row.child_scales[0][k]+row.child_scales[1][k];
++                if(maximum>0) {
++                    for(auto& value:product) value/=maximum;
++                    scale+=std::log(maximum);
++                } else scale=-std::numeric_limits<double>::infinity();
++                std::memcpy(out,product,sizeof(product));
++                row.scales[k]=scale;
++            }
++        }
++    }
++#endif
++
++    // Repeated rows whose global representative belongs to an earlier
++    // worker cannot read that worker's output. Compute the first occurrence
++    // here as usual (including its global projection index), then copy only
++    // from a completed local site. A collision just costs another product.
++    struct BandCopies {
++        std::array<std::size_t,max_root_sites> local;
++        std::span<const std::size_t> map(std::span<const std::size_t> reps,
++                                         std::size_t first,std::size_t last) {
++            if(!first || reps.empty()) return reps;
++            std::array<std::size_t,64> seen{};
++            for(auto site=first;site<last;++site) {
++                auto rep=reps[site];
++                if(rep<first) {
++                    auto& prev=seen[rep%seen.size()];
++                    if(prev && reps[prev]==rep) rep=prev;
++                    else prev=site;
++                }
++                local[site]=rep;
++            }
++            return std::span(local).first(last);
++        }
++    };
+     void integrate_root(std::size_t first,std::size_t last);
+@@ -729,4 +832,12 @@
+ #endif
++        BandCopies copies;
+         for(const auto& row:rows_) {
++            const auto reps=root_?copies.map(row.representatives,first,last):row.representatives;
+             if(row.stable<2) {
++#if AIOI_ORDERED_R4
++                if(states_==20 && (ordered_arm_protein || root_)) {
++                    projected_lg(row,reps,first,last);
++                    continue;
++                }
++#endif
+ #if defined(AIOI_NATIVE_AVX20_ENABLED) && AIOI_NATIVE_AVX20_ENABLED
+@@ -734,3 +845,3 @@
+                     protein_branch_rows(row.output,row.scales,row.children,row.child_scales,row.matrices,row.tips,
+-                                        rates_,row.representatives,row.stable,row.store,row.projected,first,last);
++                                        rates_,reps,row.stable,row.store,row.projected,first,last);
+                     continue;
+@@ -739,3 +850,3 @@
+                 dna_branch_rows(row.output,row.scales,row.children,row.child_scales,row.matrices,row.tips,
+-                                rates_,row.representatives,row.stable,row.store,row.projected,first,last);
++                                rates_,reps,row.stable,row.store,row.projected,first,last);
+                 continue;
+@@ -747,3 +858,3 @@
+                       row.matrices[1].data()+matrix,last,rates_.size(),cat,rates_[cat]==0,
+-                      row.representatives.data(),row.tips[0],row.tips[1],first);
++                      reps.data(),row.tips[0],row.tips[1],first);
+             }
+@@ -2211,8 +2322,2 @@
+ #endif
+-        const bool project=frontier && !candidate_order && shared_root && (substitution.states==4 || protein_projection) &&
+-            cats==4 && substitution.free_rate && sites>=64 && !block_patterns && !MemoryBudget::current();
+-        if(project && branch_projections.empty()) {
+-            constexpr std::size_t doubles_budget=12*1024*1024/sizeof(double);
+-            branch_projections.resize(std::min<std::size_t>(32,doubles_budget/sites/(cats*substitution.states)));
+-        }
+         // SPR and NNI supply the same postorder guarantee for changed rows.
+@@ -2291,2 +2396,16 @@
+                 parallel=false;
++            }
++        }
++        if(root && (!parallel || workers!=8 || !branch_workers->ordered_workers())) root=nullptr;
++        // The ordered Apple kernel can use the same depth cache as AVX.
++        // Admit it only after all eight workers are available.
++        if(root && substitution.states==20) protein_projection=true;
++        const bool project=frontier && !candidate_order && shared_root && (substitution.states==4 || protein_projection) &&
++            cats==4 && substitution.free_rate && sites>=64 && !block_patterns && !MemoryBudget::current();
++        if(project && branch_projections.empty()) {
++            constexpr std::size_t doubles_budget=12*1024*1024/sizeof(double);
++            try {
++                branch_projections.resize(std::min<std::size_t>(32,doubles_budget/sites/(cats*substitution.states)));
++            } catch(const std::bad_alloc&) {
++                // The ordinary pruning rows do not need this optional cache.
+             }
+@@ -2489,4 +2608,10 @@
+                 slot.children=keys;slot.side=stable;
++                if(stable<2 && slot.projected.size()!=sites*cats*substitution.states) {
++                    try {
++                        slot.projected.resize(sites*cats*substitution.states);
++                    } catch(const std::bad_alloc&) {
++                        slot.side=stable=2;
++                    }
++                }
+                 if(stable<2) {
+-                    slot.projected.resize(sites*cats*substitution.states);
+                     if(parallel) append_branch_row(stable,store,slot.projected);
+@@ -2606,4 +2731,3 @@
+         if(parallel && !branch_rows.empty()) {
+-            if(root && (workers!=8 || !branch_workers->ordered_workers() ||
+-                        branch_rows.back().output.data()!=native_partials[tree.root].data())) root=nullptr;
++            if(root && branch_rows.back().output.data()!=native_partials[tree.root].data()) root=nullptr;
+             branch_workers->dispatch(workers,substitution.states,substitution.rates,sites,branch_rows,nullptr,root);
+@@ -3377,3 +3501,3 @@
+ // floating-point sum, including when several global sites share a root row.
+-template<bool BranchRoot, bool Emit=false>
++template<bool BranchRoot, std::size_t EmitStates=0>
+ double weighted_root_fold(const Substitution& model, std::span<const double> weights,
+@@ -3382,4 +3506,5 @@
+                                     std::span<double> mixtures = {}) {
++    constexpr bool Emit = EmitStates != 0;
+     const auto categories = BranchRoot || Emit ? 4 : model.rates.size();
+-    const auto states = BranchRoot || Emit ? 4 : model.states;
++    const auto states = Emit ? EmitStates : BranchRoot ? 4 : model.states;
+     auto log_weights = [&] {
+@@ -3418,3 +3543,9 @@
+     const auto count=last-first;
+-    weighted_root_fold<AIOI_X86_DNA_BRANCH_ROWS_AVX,true>(root_->model,root_->weights.subspan(first,count),
++    if(states_==20) {
++        weighted_root_fold<false,20>(root_->model,root_->weights.subspan(first,count),
++            row.output.subspan(80*first,80*count),row.scales.subspan(4*first,4*count),false,{},0.,
++            std::span(mixtures_).subspan(first,count));
++        return;
++    }
++    weighted_root_fold<AIOI_X86_DNA_BRANCH_ROWS_AVX,4>(root_->model,root_->weights.subspan(first,count),
+         row.output.subspan(16*first,16*count),row.scales.subspan(4*first,4*count),false,{},0.,
+@@ -6627,12 +6758,22 @@
+         // Preparing the certified frontier consumes its dirty rows.
+-        const bool dirty_branch_root=impl_->gtr_branch_root_fold && !view && model.free_rate &&
+-            model.states==4 && model.rates.size()==4 && !tree.nodes[tree.root].leaf() &&
+-            !MemoryBudget::current() && impl_->native_layout_valid && impl_->native_keys.size()==tree.nodes.size() &&
+-            impl_->native_branch_ready && !impl_->native_dirty.empty() && impl_->branch_matches(tree);
++        const bool dirty_branch_root=!view && model.free_rate && model.rates.size()==4 &&
++            (model.states==4 || model.states==20) && !MemoryBudget::current() &&
++            impl_->native_layout_valid && impl_->native_keys.size()==tree.nodes.size() &&
++            impl_->native_branch_ready && !impl_->native_dirty.empty() && impl_->branch_matches(tree) &&
++            !tree.nodes[tree.root].leaf();
++        const bool gtr_root=dirty_branch_root && impl_->gtr_branch_root_fold && model.states==4;
+         BranchRescoreWorkers::Root root{model,impl_->patterns.weights};
+-        const bool parallel_root=AIOI_ORDERED_R4 && dirty_branch_root &&
++        const bool ordered_bands=AIOI_ORDERED_R4 && dirty_branch_root &&
+             impl_->fit_threads_requested==8 && impl_->taxa.size()>=4096 && !impl_->block_patterns &&
+             root.weights.size()>=512 && root.weights.size()<=BranchRescoreWorkers::max_root_sites &&
+-            !detail::CpuBudget::cpu_limited() && ordered_scale_group_environment() &&
+-            (!AIOI_X86_DNA_BRANCH_ROWS_AVX || branch_root_environment());
++            !detail::CpuBudget::cpu_limited() && ordered_scale_group_environment();
++        // Wider LG rows are dense. Retain the existing identity-category
++        // path and never change the projection arithmetic on non-AVX x86.
++        const bool lg_bands=ordered_bands && root.weights.size()>512 && Impl::eligible_cherry_model(model) &&
++#if AIOI_X86_DNA_BRANCH_ROWS_AVX
++            native_avx20_available() &&
++#endif
++            std::ranges::all_of(model.rates,[](double rate){return rate>0;});
++        const bool parallel_root=lg_bands ||
++            (ordered_bands && gtr_root && (!AIOI_X86_DNA_BRANCH_ROWS_AVX || branch_root_environment()));
+         impl_->prepare_native(tree,consecutive?&changed:gap_order.empty()?nullptr:&gap_order,
+@@ -6650,3 +6791,3 @@
+         } else {
+-            result=dirty_branch_root && !tip && branch_root_environment() ?
++            result=gtr_root && !tip && branch_root_environment() ?
+                 weighted_root_fold<true>(model,impl_->patterns.weights,partials,scales,false,{},initial) :
+--- a/tests/unit/large_native_workspace_tests.cpp
++++ b/tests/unit/large_native_workspace_tests.cpp
+@@ -1,2 +1,3 @@
+ #include "aioi/parameters.hpp"
++#include "aioi/detail/cpu_budget.hpp"
+ #include "aioi/sha256.hpp"
+@@ -6,4 +7,6 @@
+ #include <numeric>
++#include <optional>
+ #include <limits>
+ #include <tuple>
++#include <utility>
+ #include <random>
+@@ -377,2 +380,65 @@
+ }
++// Eight uneven bands. Classes 0 and 64 collide in the local copy table
++// and recur in later bands. The other half of the tree distinguishes all
++// 521 patterns. Append duplicate columns to exercise weighted root sums.
++void branch_band_interruptions() {
++    constexpr unsigned tips=4096,patterns=521;
++    auto tree=aioi::parse_newick(subtree(0,tips)+";",false);
++    for(auto& node:tree.nodes) {
++        if(node.label=="t0") node.length=0.;
++        if(node.label=="t2") node.length=1e-11;
++        if(node.label=="t4") node.length=10.;
++    }
++    for(const auto datatype:{aioi::Datatype::dna,aioi::Datatype::aa}) {
++        const bool dna=datatype==aioi::Datatype::dna;
++        const unsigned states=dna?4:20;
++        aioi::Alignment a;
++        a.datatype=datatype;
++        a.sites=a.columns=patterns+37;
++        for(unsigned i=0;i<tips;++i) {
++            auto& row=a.masks["t"+std::to_string(i)];
++            for(unsigned site=0;site<a.sites;++site) {
++                const auto j=site%patterns;
++                const auto key=i>=tips/2 || j<65 ? j : j%3==0 ? 64u : j%7;
++                const auto state=(i+((key>>(i%10))&1u))%states;
++                row.push_back(i%37==0?(1u<<states)-1:i%31==0?5u:1u<<state);
++            }
++        }
++        aioi::SubstitutionParameters params;
++        params.free_rate_rates={.001,.4,1.,3.};
++        params.free_rate_weights={1.,2.,3.,4.};
++        const auto model=aioi::make_substitution(aioi::parse_model(dna?"GTR+R4":"LG+R4",datatype),datatype,params);
++        aioi::SequenceLikelihood seq(a,model,true,true);
++        if(dna) aioi::detail::enable_gtr_branch_root_fold(seq);
++        if(seq.pattern_count()!=patterns) throw std::runtime_error("Unexpected branch band pattern count");
++        auto run=[&](unsigned workers,bool cpu_limit=false) {
++            seq.set_model_fit_workers(workers);
++            static unsigned ticks;
++            ticks=0;
++            const std::optional<double> limit=cpu_limit?std::optional{1.}:std::nullopt;
++            aioi::detail::CpuBudget clock(limit,[]{return 0.;},10000.,[]{return double(ticks++);});
++            clock.start_boundary(211.);
++            aioi::SearchOptions options;
++            options.max_evaluations=1000;
++            auto result=aioi::search_nni(tree,seq,nullptr,0.,options);
++            if(!clock.finish_boundary() || result.stop_reason!="dtlx-boundary-wall-fraction" ||
++               !result.budget_exhausted || !result.branch_updates || result.evaluations>=options.max_evaluations)
++                throw std::runtime_error("Missed the branch verification interruption");
++            if(seq.evaluate(result.tree)!=result.score.sequence)
++                throw std::runtime_error("Branch band incumbent disagrees with the ordinary native root");
++            return result;
++        };
++        const auto serial=run(1);
++        for(auto [workers,limited]:{std::pair{8u,false},{8u,true},{4u,false},{8u,false}}) {
++            const auto fit=run(workers,limited);
++            if(fit.score.sequence!=serial.score.sequence || fit.trace!=serial.trace ||
++               fit.evaluations!=serial.evaluations || fit.branch_updates!=serial.branch_updates ||
++               aioi::canonical_newick(fit.tree)!=aioi::canonical_newick(serial.tree))
++                throw std::runtime_error("Site bands changed the interrupted branch search");
++        }
++        seq.release_workspace();
++        aioi::SequenceLikelihood fresh(a,model,false,false,64);
++        near(fresh.evaluate(serial.tree),serial.score.sequence);
++    }
++}
+ // Exercise a full-pattern forest with unequal subtrees, repeated classes,
+@@ -509,2 +575,3 @@
+     large_free_rate_branch_profiles();
++    branch_band_interruptions();
+     forest_trials(aioi::Datatype::dna);
