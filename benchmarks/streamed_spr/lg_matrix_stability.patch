@@ -1,0 +1,233 @@
+--- a/src/sequence/likelihood.cpp
++++ b/src/sequence/likelihood.cpp
+@@ -1253,0 +1254,3 @@
++void fill_protein_transition(const Substitution& model,double length,std::span<const double> factors,
++                             std::span<const double> columns,std::span<double> out);
++
+@@ -1267,0 +1271,5 @@
++    if(states==20) {
++        const auto columns=transpose_native<20>(eigenvectors.data());
++        fill_protein_transition(model,length,factors,columns,result);
++        return result;
++    }
+@@ -1297,0 +1306,5 @@
++    fill_protein_transition(model,length,factors,columns,out);
++}
++
++void fill_protein_transition(const Substitution& model,double length,std::span<const double> factors,
++                             std::span<const double> columns,std::span<double> out) {
+@@ -1298,0 +1312,6 @@
++    // For small spectral arguments, avoid recovering rare transitions by
++    // cancellation of order-one terms. Take I + tQ directly from the model
++    // and transform only exp(x) - 1 - x. Beyond unit spectral radius use the
++    // direct decays to avoid cancellation against a growing linear term.
++    const double fastest=-*std::min_element(model.eigenvalues.begin(),model.eigenvalues.end());
++    const bool centered=fastest*length<=1.;
+@@ -1300 +1319,4 @@
+-    for(std::size_t k=0;k<states;++k) decay[k]=std::exp(model.eigenvalues[k]*length);
++    for(std::size_t k=0;k<states;++k) {
++        const double x=model.eigenvalues[k]*length;
++        decay[k]=centered ? std::expm1(x)-x : std::exp(x);
++    }
+@@ -1322 +1344,7 @@
+-                const double value=sums[lane]*factors[index];
++                const double factor=factors.empty() ? std::sqrt(model.frequencies[j+lane]/model.frequencies[i])
++                                                    : factors[index];
++                double value=sums[lane]*factor;
++                if(centered) {
++                    value+=length*model.q[index];
++                    if(i==j+lane) value+=1.;
++                }
+@@ -5870,0 +5899,9 @@
++// Signed spectral sums can lose a small site likelihood even when every
++// category passed the individual checks. With the maximum category scale
++// factored out, at most one unit of scale per category remains. Retry with
++// positive products below 2^-18 of that scale (about a third of binary64
++// precision lost to cancellation). This heuristic only requests a retry.
++constexpr double protein_mixture_floor(std::size_t categories) {
++    return 0x1p-18*static_cast<double>(categories);
++}
++
+@@ -5934 +5971 @@
+-            if(!(total>1e-200) || !std::isfinite(center)) return false;
++            if(!(total>1e-200) || (States==20 && total<protein_mixture_floor(4)) || !std::isfinite(center)) return false;
+@@ -6011 +6048 @@
+-        if(!(total>1e-200) || !std::isfinite(center)) return false;
++        if(!(total>1e-200) || total<protein_mixture_floor(4) || !std::isfinite(center)) return false;
+@@ -6101 +6138 @@
+-            if(!valid[i] || !(total[i]>1e-200) || !std::isfinite(center)) return false;
++            if(!valid[i] || !(total[i]>1e-200) || (States==20 && total[i]<protein_mixture_floor(4)) || !std::isfinite(center)) return false;
+@@ -6218 +6255 @@
+-    for(std::size_t site=0;site<pattern_weights.size();++site) {
++    for(std::size_t site=0;site<pattern_weights.size();++site) for(bool retry : {false,true}) {
+@@ -6223 +6260 @@
+-            if(distance>short_transition_distance) for(unsigned k=0;k<n;++k) probability+=coefficients[offset+k]*decay[cat*n+k];
++            if(!retry && distance>short_transition_distance) for(unsigned k=0;k<n;++k) probability+=coefficients[offset+k]*decay[cat*n+k];
+@@ -6232 +6269 @@
+-            } else if(distance<=short_transition_distance||probability<1e-9) {
++            } else if(retry||distance<=short_transition_distance||probability<1e-9) {
+@@ -6239,0 +6277,10 @@
++        if(!retry && n==20) {
++            if(cached) {
++                if(total<protein_mixture_floor(categories)) continue;
++            } else {
++                double center=-std::numeric_limits<double>::infinity();
++                for(std::size_t cat=0;cat<categories;++cat) if(s.weights[cat]>0)
++                    center=std::max(center,std::log(s.weights[cat])+log_scales[site*categories+cat]);
++                if(mixture<center+std::log(protein_mixture_floor(categories))) continue;
++            }
++        }
+@@ -6244,0 +6292 @@
++        break;
+@@ -6320 +6368 @@
+-        if(!(total>1e-200) || !std::isfinite(center)) return false;
++        if(!(total>1e-200) || total<protein_mixture_floor(4) || !std::isfinite(center)) return false;
+@@ -6376 +6424 @@
+-    for(std::size_t site=0;site<pattern_weights.size();++site) {
++    for(std::size_t site=0;site<pattern_weights.size();++site) for(bool retry : {false,true}) {
+@@ -6385 +6433 @@
+-            if(distance>short_transition_distance) for(unsigned k=0;k<n;++k) {const double v=coefficients[offset+k]*decay[cat*n+k],lambda=s.eigenvalues[k]*s.rates[cat];p+=v;a+=v*lambda;b+=v*lambda*lambda;}
++            if(!retry && distance>short_transition_distance) for(unsigned k=0;k<n;++k) {const double v=coefficients[offset+k]*decay[cat*n+k],lambda=s.eigenvalues[k]*s.rates[cat];p+=v;a+=v*lambda;b+=v*lambda*lambda;}
+@@ -6391 +6439 @@
+-            } else if(distance<=short_transition_distance||p<1e-9) {
++            } else if(retry||distance<=short_transition_distance||p<1e-9) {
+@@ -6401,0 +6450 @@
++        if(!retry && n==20 && total<protein_mixture_floor(cats)) continue;
+@@ -6403,0 +6453 @@
++        break;
+--- a/tests/unit/aa_tests.cpp
++++ b/tests/unit/aa_tests.cpp
+@@ -1,0 +2 @@
++#include "aioi/detail/branch_trials.hpp"
+@@ -7,0 +9 @@
++#include <limits>
+@@ -18,0 +21,98 @@
++std::vector<double> uniformization(const aioi::Substitution& s,double distance) {
++    double lambda=0;for(std::size_t i=0;i<20;++i) lambda=std::max(lambda,-s.q[i*20+i]);
++    std::vector<double> power(400,0),sum(400,0),r=s.q;
++    for(double& x:r)x/=lambda;
++    for(std::size_t i=0;i<20;++i) {power[i*20+i]=1;r[i*20+i]+=1;}
++    double coefficient=std::exp(-lambda*distance);
++    for(unsigned k=0;k<120;++k) {
++        for(std::size_t i=0;i<400;++i)sum[i]+=coefficient*power[i];
++        std::vector<double> next(400,0);
++        for(std::size_t i=0;i<20;++i)for(std::size_t j=0;j<20;++j)for(std::size_t l=0;l<20;++l)next[i*20+j]+=power[i*20+l]*r[l*20+j];
++        power=std::move(next);coefficient*=lambda*distance/(k+1);
++    }
++    return sum;
++}
++
++void protein_transitions(const aioi::Substitution& s) {
++    const double boundary=1/(-*std::min_element(s.eigenvalues.begin(),s.eigenvalues.end()));
++    for(double t : {-0.,0.,1e-200,1e-12,1e-8,std::nextafter(1e-8,1.),1e-6,3e-4,.05,
++                    std::nextafter(boundary,0.),boundary,std::nextafter(boundary,1.),2.}) {
++        const auto p=s.transition(t),expected=uniformization(s,t);
++        for(std::size_t i=0;i<20;++i) {
++            double sum=0;
++            for(std::size_t j=0;j<20;++j) {
++                const auto k=20*i+j;
++                sum+=p[k];
++                if(t==0) close(p[k],i==j?1.:0.,0.,"Protein identity");
++                else close(p[k]/expected[k],1.,1e-11,"Relative protein transition vs uniformization");
++                close(s.frequencies[i]*p[k],s.frequencies[j]*p[20*j+i],1e-14,"Protein reversibility");
++            }
++            close(sum,1.,2e-14,"Protein transition row sum");
++        }
++    }
++    const auto limit=s.transition(1e6);
++    for(std::size_t k=0;k<400;++k)
++        close(limit[k],s.frequencies[k%20],1e-13,"Saturated protein transition");
++    for(double t : {-1.,std::numeric_limits<double>::infinity(),std::numeric_limits<double>::quiet_NaN()}) {
++        try {s.transition(t);}
++        catch(const aioi::Error& e) {if(e.code()==aioi::ExitCode::input) continue;}
++        throw std::runtime_error("Invalid protein distance accepted");
++    }
++}
++
++void rare_protein_edge() {
++    // An identity sister fixes the ancestor at C. Repeated observations
++    // of E amplify a small relative error in this rare transition.
++    constexpr std::size_t sites=768;
++    const auto data=aioi::parse_fasta(">a\n"+std::string(sites,'C')+"\n>b\n"+std::string(sites,'E')+"\n","aa");
++    auto tree=aioi::parse_newick("(a:0,b:0);",false);
++    const auto tip=tree.nodes[tree.root].children.back();
++    const auto model=aioi::make_substitution(aioi::parse_model("LG+R4",aioi::Datatype::aa),aioi::Datatype::aa);
++    aioi::SequenceLikelihood cached(data,model),full(data,model,false);
++    const auto edge=cached.edge_likelihood(tree,tip),uncached=full.edge_likelihood(tree,tip);
++    // Expand the same observation to exercise the packet retry as well.
++    auto expanded=edge;
++    expanded.pattern_weights.assign(sites,1.);
++    for(auto field : {&aioi::EdgeLikelihood::coefficients,&aioi::EdgeLikelihood::inside,
++                      &aioi::EdgeLikelihood::outside,&aioi::EdgeLikelihood::log_scales}) {
++        auto& values=expanded.*field;
++        const auto& pattern=edge.*field;
++        values.reserve(sites*pattern.size());
++        for(std::size_t i=1;i<sites;++i) values.insert(values.end(),pattern.begin(),pattern.end());
++    }
++    expanded.prepare_mixture();
++    expanded.lg_branch_category_packets=true;
++    std::vector<double> scratch;
++    const aioi::detail::BranchTrials trials(expanded,&scratch);
++    for(double t : {1e-12,5e-6,3.5e-4,.001}) {
++        double p=0,first=0,second=0;
++        for(std::size_t c=0;c<model.rates.size();++c) {
++            const auto rate=model.rates[c],weight=model.weights[c];
++            const auto m=uniformization(model,t*rate);
++            p+=weight*m[4*20+6];
++            for(std::size_t i=0;i<20;++i) {
++                const auto a=weight*rate*model.q[4*20+i];
++                first+=a*m[i*20+6];
++                for(std::size_t j=0;j<20;++j)
++                    second+=a*rate*model.q[i*20+j]*m[j*20+6];
++            }
++        }
++        tree.nodes[tip].length=t;
++        const double expected=sites*std::log(model.frequencies[4]*p),slope=first/p;
++        close(cached.evaluate(tree),expected,1e-8,"Cached rare protein score");
++        close(full.evaluate(tree),expected,1e-8,"Fresh rare protein score");
++        close(trials.evaluate(t),expected,1e-8,"Uncompressed protein trial");
++        const auto trial=trials.derivatives(t);
++        close(trial[0],expected,1e-8,"Uncompressed protein derivative score");
++        close(trial[1]/(sites*slope),1.,1e-10,"Uncompressed protein gradient");
++        close(trial[2]/(sites*(second/p-slope*slope)),1.,1e-10,"Uncompressed protein curvature");
++        for(const auto* profile : {&edge,&uncached}) {
++            close(profile->evaluate(t),expected,1e-8,"Rare protein edge score");
++            const auto d=profile->derivatives(t);
++            close(d[0],expected,1e-8,"Rare protein derivative score");
++            close(d[1]/(sites*slope),1.,1e-10,"Rare protein gradient");
++            close(d[2]/(sites*(second/p-slope*slope)),1.,1e-10,"Rare protein curvature");
++        }
++    }
++}
++
+@@ -39,0 +140,4 @@
++    protein_transitions(parallel[0]);
++    protein_transitions(parallel[1]);
++    rare_protein_edge();
++
+@@ -50,0 +155,12 @@
++    {
++        aioi::SubstitutionParameters p;
++        p.free_rate_rates={0.,.5,1.,1e4};
++        p.free_rate_weights={.25,.5,.24995,.00005};
++        const auto model=aioi::make_substitution(aioi::parse_model("LG+R4",aioi::Datatype::aa),aioi::Datatype::aa,p);
++        auto changed=tree;
++        changed.nodes[changed.nodes[changed.root].children.front()].length=0.;
++        const auto expected=aioi::reference_sequence_log_likelihood(changed,aioi::compress_patterns(a),model);
++        aioi::SequenceLikelihood cached(a,model),full(a,model,false);
++        close(cached.evaluate(changed),expected,1e-8,"Ambiguous protein tips with zero and high rates");
++        close(full.evaluate(changed),expected,1e-8,"Fresh protein mixture with identity and saturated rows");
++    }
+@@ -66,11 +182 @@
+-        double lambda=0;for(std::size_t i=0;i<20;++i) lambda=std::max(lambda,-s.q[i*20+i]);
+-        std::vector<double> power(400,0),sum(400,0),r=s.q;
+-        for(double& x:r)x/=lambda;
+-        for(std::size_t i=0;i<20;++i) {power[i*20+i]=1;r[i*20+i]+=1;}
+-        double coefficient=std::exp(-lambda*.5);
+-        for(unsigned k=0;k<120;++k) {
+-            for(std::size_t i=0;i<400;++i)sum[i]+=coefficient*power[i];
+-            std::vector<double> next(400,0);
+-            for(std::size_t i=0;i<20;++i)for(std::size_t j=0;j<20;++j)for(std::size_t l=0;l<20;++l)next[i*20+j]+=power[i*20+l]*r[l*20+j];
+-            power=std::move(next);coefficient*=lambda*.5/(k+1);
+-        }
++        const auto sum=uniformization(s,.5);
