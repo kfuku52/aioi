@@ -1251,6 +1251,146 @@ Substitution make_substitution(const Model& model,Datatype datatype,const Substi
     return s;
 }
 namespace {
+#if AIOI_ORDERED_R4 && AIOI_X86_LG_BRANCH_PROFILE_AVX
+// Share each column across four rows without reordering any dot product.
+__attribute__((target("avx512f")))
+static void lg_quads(double* out, const double* in, const double* columns, std::size_t count) {
+    using Eight = double __attribute__((vector_size(64)));
+    using Four = double __attribute__((vector_size(32)));
+    // Exactly 20 destinations per row, including at the end of a buffer.
+    for (std::size_t i = 0; i < count; i += 4) {
+        Eight x[4]{}, y[4]{};
+        Four z[4]{};
+        for (unsigned k = 0; k < 20; ++k) {
+            Eight a, b;
+            Four c;
+            std::memcpy(&a, columns + 20*k, sizeof(a));
+            std::memcpy(&b, columns + 20*k + 8, sizeof(b));
+            std::memcpy(&c, columns + 20*k + 16, sizeof(c));
+#pragma GCC unroll 4
+            for (unsigned j = 0; j < 4; ++j) {
+                const auto weight = in[20*(i+j) + k];
+                x[j] += a*weight;
+                y[j] += b*weight;
+                z[j] += c*weight;
+            }
+        }
+        for (unsigned j = 0; j < 4; ++j) {
+            auto* target = out + 20*(i+j);
+            std::memcpy(target, &x[j], sizeof(Eight));
+            std::memcpy(target + 8, &y[j], sizeof(Eight));
+            std::memcpy(target + 16, &z[j], sizeof(Four));
+        }
+    }
+}
+#endif
+
+#if AIOI_ARM_NATIVE_BRANCH_SLICES || AIOI_APPLE_ARM64_CLANG21_RELEASE
+template<std::size_t Categories>
+static void lg_pairs(double* output, const double* source, const double* columns,
+                     std::size_t count, std::size_t category) {
+    constexpr unsigned rounded = ordered_arm_protein ? 16 : 0;
+    for (std::size_t row = 0; row < count; row += 2) {
+        const auto* a = source + 20 * (Categories * row + category);
+        const auto* b = row + 1 < count ? a + 20 * Categories : a;
+        float64x2_t x[10]{}, y[10]{};
+#if AIOI_APPLE_ARM64_CLANG21_RELEASE
+        for (unsigned j = 0; j < rounded; ++j) {
+#pragma clang fp contract(off)
+#pragma GCC unroll 10
+            for (unsigned i = 0; i < 10; ++i) {
+                const auto col = vld1q_f64(columns + 20 * j + 2 * i);
+                x[i] = vaddq_f64(x[i], vmulq_n_f64(col, a[j]));
+                y[i] = vaddq_f64(y[i], vmulq_n_f64(col, b[j]));
+            }
+        }
+#endif
+#if AIOI_APPLE_ARM64_CLANG21_RELEASE
+#pragma clang loop unroll(disable)
+#endif
+        for (unsigned j = rounded; j < 20; ++j) {
+#pragma GCC unroll 10
+            for (unsigned i = 0; i < 10; ++i) {
+                const auto col = vld1q_f64(columns + 20 * j + 2 * i);
+                x[i] = vfmaq_n_f64(x[i], col, a[j]);
+                y[i] = vfmaq_n_f64(y[i], col, b[j]);
+            }
+        }
+#pragma GCC unroll 10
+        for (unsigned i = 0; i < 10; ++i) {
+            vst1q_f64(output + row * 20 + 2 * i, x[i]);
+            if (row + 1 < count) vst1q_f64(output + (row + 1) * 20 + 2 * i, y[i]);
+        }
+    }
+}
+#endif
+
+void fill_protein_transition(const Substitution& model,double length,std::span<const double> factors,
+                             std::span<const double> columns,std::span<double> out) {
+    constexpr std::size_t states=20;
+    // For small spectral arguments, avoid recovering rare transitions by
+    // cancellation of order-one terms. Take I + tQ directly from the model
+    // and transform only exp(x) - 1 - x. Beyond unit spectral radius use the
+    // direct decays to avoid cancellation against a growing linear term.
+    const double fastest=-*std::min_element(model.eigenvalues.begin(),model.eigenvalues.end());
+    const bool centered=fastest*length<=1.;
+    std::array<double,states> decay;
+    for(std::size_t k=0;k<states;++k) {
+        const double x=model.eigenvalues[k]*length;
+        decay[k]=centered ? std::expm1(x)-x : std::exp(x);
+    }
+    std::array<double,states*states> weights;
+    for(std::size_t i=0;i<states;++i)
+        for(std::size_t k=0;k<states;++k)
+            weights[i*states+k]=model.eigenvectors[i*states+k]*decay[k];
+
+    // Use the fit sweep's ordered projection for public, cached and fit
+    // matrices alike. Round the first product before reducing in k order.
+#if AIOI_ORDERED_R4 && AIOI_APPLE_ARM64_CLANG21_RELEASE
+    lg_pairs<1>(out.data(),weights.data(),columns.data(),states,0);
+#else
+#if AIOI_ORDERED_R4 && AIOI_X86_LG_BRANCH_PROFILE_AVX
+    if(native_avx20_available() && __builtin_cpu_supports("avx512f"))
+        lg_quads(out.data(),weights.data(),columns.data(),states);
+    else
+#endif
+    {
+        // Four destinations share each weighted source state. Keep the
+        // contracted Apple tail even without the ordered fit dispatcher.
+        constexpr std::size_t rounded=ordered_arm_protein?16:states;
+        for(std::size_t i=0;i<states;++i) for(std::size_t j=0;j<states;j+=4) {
+            std::array<double,4> sums{};
+            {
+#ifdef __clang__
+#pragma clang fp contract(off)
+#endif
+                for(std::size_t k=0;k<rounded;++k)
+                    for(std::size_t lane=0;lane<4;++lane)
+                        sums[lane]+=weights[i*states+k]*columns[k*states+j+lane];
+            }
+            for(std::size_t k=rounded;k<states;++k)
+                for(std::size_t lane=0;lane<4;++lane)
+                    sums[lane]=std::fma(weights[i*states+k],columns[k*states+j+lane],sums[lane]);
+            std::copy_n(sums.data(),4,out.data()+i*states+j);
+        }
+    }
+#endif
+    if(factors.empty()) {
+        for(std::size_t i=0;i<states;++i) for(std::size_t j=0;j<states;++j)
+            out[i*states+j]*=std::sqrt(model.frequencies[j]/model.frequencies[i]);
+    } else {
+        for(std::size_t i=0;i<400;++i) out[i]*=factors[i];
+    }
+    if(centered) {
+        for(std::size_t i=0;i<400;++i) out[i]+=length*model.q[i];
+        for(std::size_t i=0;i<400;i+=21) out[i]+=1.;
+    }
+    for(double& value:out) {
+        if(value < -1e-12) throw Error(ExitCode::numerical,"Negative transition probability");
+        value=std::max(0.,value);
+    }
+}
+
 std::vector<double> transition_matrix(const Substitution& model,double length,std::span<const double> factors={}) {
     const auto states=model.states;
     const auto& frequencies=model.frequencies;
@@ -1265,6 +1405,11 @@ std::vector<double> transition_matrix(const Substitution& model,double length,st
     }
     std::vector<double> result(states*states,0);
     if(length==0) {for(std::size_t i=0;i<states;++i) result[i*states+i]=1;return result;}
+    if(states==20) {
+        const auto columns=transpose_native<20>(eigenvectors.data());
+        fill_protein_transition(model,length,factors,columns,result);
+        return result;
+    }
     std::array<double,4> small_decay;std::vector<double> large_decay;
     double* decay=small_decay.data();
     if(states>small_decay.size()) {large_decay.resize(states);decay=large_decay.data();}
@@ -1295,36 +1440,7 @@ void fill_cached_transition(const Substitution& model,double length,std::span<co
         std::copy(matrix.begin(),matrix.end(),out.begin());
         return;
     }
-    constexpr std::size_t states=20;
-    std::array<double,states> decay;
-    for(std::size_t k=0;k<states;++k) decay[k]=std::exp(model.eigenvalues[k]*length);
-    // The Apple arm64 Release reduction rounds the first sixteen products and
-    // fuses the remaining four. Linux x86 uses rounded products throughout.
-    constexpr std::size_t rounded=ordered_arm_protein?16:states;
-    for(std::size_t i=0;i<states;++i) {
-        std::array<double,states> weights;
-        for(std::size_t k=0;k<states;++k) weights[k]=model.eigenvectors[i*states+k]*decay[k];
-        for(std::size_t j=0;j<states;j+=4) {
-            std::array<double,4> sums{};
-            {
-#ifdef __clang__
-#pragma clang fp contract(off)
-#endif
-                for(std::size_t k=0;k<rounded;++k)
-                    for(std::size_t lane=0;lane<4;++lane)
-                        sums[lane]+=weights[k]*columns[k*states+j+lane];
-            }
-            for(std::size_t k=rounded;k<states;++k)
-                for(std::size_t lane=0;lane<4;++lane)
-                    sums[lane]=std::fma(weights[k],columns[k*states+j+lane],sums[lane]);
-            for(std::size_t lane=0;lane<4;++lane) {
-                const auto index=i*states+j+lane;
-                const double value=sums[lane]*factors[index];
-                if(value < -1e-12) throw Error(ExitCode::numerical,"Negative transition probability");
-                out[index]=std::max(0.,value);
-            }
-        }
-    }
+    fill_protein_transition(model,length,factors,columns,out);
 }
 }
 std::vector<double> Substitution::transition(double length) const {
@@ -3633,40 +3749,6 @@ struct SequenceLikelihood::FixedModelFit::PatternBand {
         return true;
     }
 
-#if AIOI_ORDERED_R4 && AIOI_X86_LG_BRANCH_PROFILE_AVX
-    // Share each column across four rows without reordering any dot product.
-    __attribute__((target("avx512f")))
-    static void lg_quads(double* out, const double* in, const double* columns, std::size_t count) {
-        using Eight = double __attribute__((vector_size(64)));
-        using Four = double __attribute__((vector_size(32)));
-        // Exactly 20 destinations per row, including at the end of a buffer.
-        for (std::size_t i = 0; i < count; i += 4) {
-            Eight x[4]{}, y[4]{};
-            Four z[4]{};
-            for (unsigned k = 0; k < 20; ++k) {
-                Eight a, b;
-                Four c;
-                std::memcpy(&a, columns + 20*k, sizeof(a));
-                std::memcpy(&b, columns + 20*k + 8, sizeof(b));
-                std::memcpy(&c, columns + 20*k + 16, sizeof(c));
-#pragma GCC unroll 4
-                for (unsigned j = 0; j < 4; ++j) {
-                    const auto weight = in[20*(i+j) + k];
-                    x[j] += a*weight;
-                    y[j] += b*weight;
-                    z[j] += c*weight;
-                }
-            }
-            for (unsigned j = 0; j < 4; ++j) {
-                auto* target = out + 20*(i+j);
-                std::memcpy(target, &x[j], sizeof(Eight));
-                std::memcpy(target + 8, &y[j], sizeof(Eight));
-                std::memcpy(target + 16, &z[j], sizeof(Four));
-            }
-        }
-    }
-#endif
-
 #if AIOI_APPLE_ARM64_CLANG21_RELEASE || AIOI_NATIVE_AVX20_ENABLED || AIOI_ARM_NATIVE_BRANCH_SLICES
     template<std::size_t States, std::size_t Categories>
 #if AIOI_NATIVE_AVX20_ENABLED
@@ -3806,44 +3888,6 @@ struct SequenceLikelihood::FixedModelFit::PatternBand {
             return;
         }
         lg_pairs<Categories>(output, source, t.data(), count, category);
-    }
-
-    template<std::size_t Categories>
-    static void lg_pairs(double* output, const double* source, const double* columns,
-                         std::size_t count, std::size_t category) {
-        constexpr unsigned rounded = ordered_arm_protein ? 16 : 0;
-        for (std::size_t row = 0; row < count; row += 2) {
-            const auto* a = source + 20 * (Categories * row + category);
-            const auto* b = row + 1 < count ? a + 20 * Categories : a;
-            float64x2_t x[10]{}, y[10]{};
-#if AIOI_APPLE_ARM64_CLANG21_RELEASE
-            for (unsigned j = 0; j < rounded; ++j) {
-#pragma clang fp contract(off)
-#pragma GCC unroll 10
-                for (unsigned i = 0; i < 10; ++i) {
-                    const auto col = vld1q_f64(columns + 20 * j + 2 * i);
-                    x[i] = vaddq_f64(x[i], vmulq_n_f64(col, a[j]));
-                    y[i] = vaddq_f64(y[i], vmulq_n_f64(col, b[j]));
-                }
-            }
-#endif
-#if AIOI_APPLE_ARM64_CLANG21_RELEASE
-#pragma clang loop unroll(disable)
-#endif
-            for (unsigned j = rounded; j < 20; ++j) {
-#pragma GCC unroll 10
-                for (unsigned i = 0; i < 10; ++i) {
-                    const auto col = vld1q_f64(columns + 20 * j + 2 * i);
-                    x[i] = vfmaq_n_f64(x[i], col, a[j]);
-                    y[i] = vfmaq_n_f64(y[i], col, b[j]);
-                }
-            }
-#pragma GCC unroll 10
-            for (unsigned i = 0; i < 10; ++i) {
-                vst1q_f64(output + row * 20 + 2 * i, x[i]);
-                if (row + 1 < count) vst1q_f64(output + (row + 1) * 20 + 2 * i, y[i]);
-            }
-        }
     }
 #endif
 
@@ -3985,29 +4029,6 @@ struct SequenceLikelihood::FixedModelFit::PatternBand {
             combined_root.scales[k] = mask ? 0. : -std::numeric_limits<double>::infinity();
             for (unsigned j = 0; j < States; ++j)
                 combined_root.partials[k*States+j] = static_cast<double>((mask >> j) & 1U);
-        }
-    }
-
-    // Use the internal-row projection kernel for the spectral expansion.
-    // Materialize the first product before reducing in ascending k order.
-    static void fit_lg_transition(const Substitution& model, double length,
-                                  std::span<const double> factors, std::span<const double> columns,
-                                  double* out) {
-        std::array<double, 20> decay;
-        for (unsigned k = 0; k < 20; ++k) decay[k] = std::exp(model.eigenvalues[k] * length);
-        std::array<double, 400> weights;
-        for (unsigned i = 0; i < 20; ++i)
-            for (unsigned k = 0; k < 20; ++k)
-                weights[20*i+k] = model.eigenvectors[20*i+k] * decay[k];
-#if AIOI_APPLE_ARM64_CLANG21_RELEASE
-        lg_pairs<1>(out, weights.data(), columns.data(), 20, 0);
-#else
-        lg_quads(out, weights.data(), columns.data(), 20);
-#endif
-        for (unsigned i = 0; i < 400; ++i) {
-            const auto value = out[i] * factors[i];
-            if (value < -1e-12) throw Error(ExitCode::numerical, "Negative transition probability");
-            out[i] = std::max(0., value);
         }
     }
 
@@ -4306,12 +4327,6 @@ struct SequenceLikelihood::FixedModelFit::PatternBand {
 #if AIOI_ORDERED_R4
                 if (States == 4 && projected_dna && length > short_transition_distance && std::isfinite(length)) {
                     fit_dna_transition(model, length, factors, cached);
-                } else if (States == 20 && frontier_end && !columns.empty() &&
-#if AIOI_X86_LG_BRANCH_PROFILE_AVX
-                           __builtin_cpu_supports("avx512f") &&
-#endif
-                           length > short_transition_distance && std::isfinite(length)) {
-                    fit_lg_transition(model, length, factors, columns, cached);
                 } else
 #endif
                     fill_cached_transition(model,length,factors,columns,std::span(cached,States*States));
@@ -6040,6 +6055,99 @@ void EdgeLikelihood::prepare_mixture() {
     }
 }
 namespace {
+// Signed spectral sums can lose a small site likelihood even when every
+// category passed the individual checks. With the maximum category scale
+// factored out, at most one unit of scale per category remains. Retry with
+// positive products below 2^-18 of that scale (about a third of binary64
+// precision lost to cancellation). This heuristic only requests a retry.
+constexpr double protein_retry_threshold(std::size_t categories) {
+    return 0x1p-18*static_cast<double>(categories);
+}
+
+// Form (rate Q)P and (rate Q)^2 P. Vectorize independent destinations,
+// keeping each dot product in increasing source order.
+void protein_derivatives(const Substitution& model,double rate,const double* matrix,
+                         double* first,double* second) {
+#if AIOI_ORDERED_R4 && AIOI_X86_LG_BRANCH_PROFILE_AVX
+    if(native_avx20_available() && __builtin_cpu_supports("avx512f")) {
+        std::array<double,400> generator;
+        for(unsigned i=0;i<400;++i) generator[i]=rate*model.q[i];
+        lg_quads(first,generator.data(),matrix,20);
+        lg_quads(second,generator.data(),first,20);
+        return;
+    }
+#endif
+    auto apply=[&](const double* input,double* out) {
+        for(unsigned i=0;i<20;++i) {
+            std::array<double,20> row{};
+            for(unsigned k=0;k<20;++k) {
+                const double factor=rate*model.q[20*i+k];
+                for(unsigned j=0;j<20;++j) row[j]+=factor*input[20*k+j];
+            }
+            std::copy_n(row.data(),20,out+20*i);
+        }
+    };
+    apply(matrix,first);
+    apply(first,second);
+}
+
+// The packet kernels have four positive categories. Keep their ordered
+// results on regular lanes. Only the first suspect site builds matrices,
+// sharing the transpose and frequency factors across all four rates.
+template<bool Derivatives>
+class ProteinRetry {
+    using Matrix=std::array<double,400>;
+    using Category=std::array<Matrix,Derivatives?3:1>;
+    std::unique_ptr<Category[]> matrices;
+public:
+    std::optional<std::array<double,3>> site(const EdgeLikelihood& edge,double length,std::size_t site_index) {
+        if(!matrices) {
+            // On a constrained run or a failed allocation use the ordinary
+            // scalar fallback, which also handles impossible sites.
+            if(MemoryBudget::current()) return std::nullopt;
+            try {matrices=std::make_unique_for_overwrite<Category[]>(4);}
+            catch(const std::bad_alloc&) {return std::nullopt;}
+            const auto& s=edge.substitution;
+            const auto columns=transpose_native<20>(s.eigenvectors.data());
+            Matrix factors;
+            for(unsigned i=0;i<20;++i) for(unsigned j=0;j<20;++j)
+                factors[20*i+j]=std::sqrt(s.frequencies[j]/s.frequencies[i]);
+            for(unsigned c=0;c<4;++c) {
+                auto& m=matrices[c];
+                fill_cached_transition(s,length*s.rates[c],factors,columns,m[0]);
+                if constexpr(Derivatives)
+                    protein_derivatives(s,s.rates[c],m[0].data(),m[1].data(),m[2].data());
+            }
+        }
+        std::array<double,3> sums{};
+        for(unsigned c=0;c<4;++c) {
+            const auto& m=matrices[c];
+            const auto index=site_index*4+c;
+            const auto* left=edge.outside.data()+20*index;
+            const auto* right=edge.inside.data()+20*index;
+            double p=0,a=0,b=0;
+            for(unsigned i=0;i<20;++i) for(unsigned j=0;j<20;++j) {
+                const unsigned k=i*20+j;
+                if constexpr(Derivatives) {
+                    const double v=left[i]*right[j];
+                    p+=v*m[0][k];
+                    a+=v*m[1][k];
+                    b+=v*m[2][k];
+                } else {
+                    p+=left[i]*m[0][k]*right[j];
+                }
+            }
+            const double scale=edge.category_scales[index];
+            sums[0]+=scale*p;
+            if constexpr(Derivatives) {
+                sums[1]+=scale*a;
+                sums[2]+=scale*b;
+            }
+        }
+        return sums;
+    }
+};
+
 double edge_decay(double eigenvalue,double length,double rate) {
     const double exponent_per_rate=eigenvalue*length;
     // A small category rate can keep the effective distance finite even
@@ -6069,6 +6177,7 @@ bool edge_pattern_packets(const EdgeLikelihood& edge, double length,
             slope[c*States+s]=model.eigenvalues[s]*model.rates[c];
         }
     }
+    ProteinRetry<Derivatives> retry;
     constexpr std::size_t stride=4*States;
     for(std::size_t site=0;site<edge.pattern_weights.size();site+=2) {
         const auto other=std::min(site+1,edge.pattern_weights.size()-1);
@@ -6101,8 +6210,13 @@ bool edge_pattern_packets(const EdgeLikelihood& edge, double length,
         }
         for(std::size_t k=site;k<=other;++k) {
             const auto lane=k-site;
-            const auto total=mixture[lane];
+            double total=mixture[lane];
             const auto center=edge.mixture_centers[k];
+            if constexpr(States==20) if(total<protein_retry_threshold(4)) {
+                const auto corrected=retry.site(edge,length,k);
+                if(!corrected) return false;
+                total=(*corrected)[0];d1[lane]=(*corrected)[1];d2[lane]=(*corrected)[2];
+            }
             if(!(total>1e-200) || !std::isfinite(center)) return false;
             result[0]+=edge.pattern_weights[k]*(std::log(total)+center);
             if constexpr(Derivatives) {
@@ -6130,6 +6244,7 @@ bool lg_edge_category_packets(const EdgeLikelihood& edge,double length,std::arra
     const auto& model=edge.substitution;
     const auto sites=edge.pattern_weights.size();
     if(edge.mixture_centers.size()!=sites || edge.category_scales.size()!=4*sites) return false;
+    ProteinRetry<Derivatives> retry;
     __m256d decay[20],slope[20];
     alignas(32) std::array<double,4> decays,slopes;
     for(unsigned cat=0;cat<4;++cat)
@@ -6170,8 +6285,8 @@ bool lg_edge_category_packets(const EdgeLikelihood& edge,double length,std::arra
         alignas(32) std::array<double,4> p,a,b;
         _mm256_store_pd(p.data(),probability);
         if constexpr(Derivatives) {_mm256_store_pd(a.data(),first);_mm256_store_pd(b.data(),second);}
-        // Site and category sums keep their scalar order. Restart the trial
-        // in the original path if a category needs positive products.
+        // A category failure still restarts the trial in the scalar path.
+        // A small mixture alone needs only the current site recomputed.
         double total=0,d1=0,d2=0;
         for(unsigned cat=0;cat<4;++cat) {
             if(!(p[cat]>=1e-9)) return false;
@@ -6180,6 +6295,11 @@ bool lg_edge_category_packets(const EdgeLikelihood& edge,double length,std::arra
             if constexpr(Derivatives) {d1+=weight*a[cat];d2+=weight*b[cat];}
         }
         const auto center=edge.mixture_centers[site];
+        if(total<protein_retry_threshold(4)) {
+            const auto corrected=retry.site(edge,length,site);
+            if(!corrected) return false;
+            total=(*corrected)[0];d1=(*corrected)[1];d2=(*corrected)[2];
+        }
         if(!(total>1e-200) || !std::isfinite(center)) return false;
         result[0]+=edge.pattern_weights[site]*(std::log(total)+center);
         if constexpr(Derivatives) {
@@ -6201,17 +6321,18 @@ bool lg_edge_category_packets(const EdgeLikelihood& edge,double length,std::arra
 namespace {
 constexpr unsigned branch_lanes=8;
 
-template<bool Derivatives,unsigned States>
+template<bool Derivatives,unsigned States,bool Repair=false>
 #if AIOI_X86_DNA_BRANCH_ROWS_AVX
 __attribute__((target("avx512f")))
 #endif
 bool packed_branch_trial(const EdgeLikelihood& edge,const double* packed,double length,
-                         std::array<double,3>& result) {
+                         std::array<double,3>& result,std::size_t resume=0) {
 #if AIOI_APPLE_ARM64_CLANG21_RELEASE
     #pragma clang fp contract(off)
 #endif
     using Lanes=double __attribute__((vector_size(branch_lanes*sizeof(double))));
     const auto& model=edge.substitution;
+    ProteinRetry<Derivatives> retry;
     double decay[4][States],slope[4][States];
     for(unsigned c=0;c<4;++c) {
         if(!(model.rates[c]*length>short_transition_distance)) return false;
@@ -6220,7 +6341,7 @@ bool packed_branch_trial(const EdgeLikelihood& edge,const double* packed,double 
             if constexpr(Derivatives) slope[c][k]=model.eigenvalues[k]*model.rates[c];
         }
     }
-    for(std::size_t site=0;site<edge.pattern_weights.size();site+=branch_lanes) {
+    for(std::size_t site=resume-resume%branch_lanes;site<edge.pattern_weights.size();site+=branch_lanes) {
         Lanes total{},d1{},d2{};
         auto valid=total==0.;
         for(unsigned c=0;c<4;++c) {
@@ -6268,9 +6389,24 @@ bool packed_branch_trial(const EdgeLikelihood& edge,const double* packed,double 
             if constexpr(Derivatives) {d1+=scale*first;d2+=scale*second;}
 #endif
         }
-        for(unsigned i=0;i<branch_lanes;++i) {
+        const auto begin=Repair && resume>site ? static_cast<unsigned>(resume-site) : 0u;
+        for(unsigned i=begin;i<branch_lanes;++i) {
             const auto center=edge.mixture_centers[site+i],weight=edge.pattern_weights[site+i];
-            if(!valid[i] || !(total[i]>1e-200) || !std::isfinite(center)) return false;
+            if(!valid[i] || !std::isfinite(center)) return false;
+            if constexpr(States==20) if(total[i]<protein_retry_threshold(4)) {
+                if constexpr(!Repair) {
+                    // Leave the regular kernel free of lane writes and matrix
+                    // ownership. Resume at this lane, replaying at most one
+                    // packet without adding any completed site twice.
+                    return packed_branch_trial<Derivatives,States,true>(
+                        edge,packed-4*(States+1)*branch_lanes,length,result,site+i);
+                } else {
+                    const auto corrected=retry.site(edge,length,site+i);
+                    if(!corrected) return false;
+                    total[i]=(*corrected)[0];d1[i]=(*corrected)[1];d2[i]=(*corrected)[2];
+                }
+            }
+            if(!(total[i]>1e-200)) return false;
 #if AIOI_APPLE_ARM64_CLANG21_RELEASE
             result[0]=std::fma(weight,std::log(total[i])+center,result[0]);
             if constexpr(Derivatives) {
@@ -6387,12 +6523,15 @@ double EdgeLikelihood::evaluate_impl(double length,const double* packed) const {
         result=0;
     }
     std::vector<double> probabilities(categories);
-    for(std::size_t site=0;site<pattern_weights.size();++site) {
+    const bool guard=n==20 && length>0;
+    const double threshold=guard && !cached ? std::log(protein_retry_threshold(categories)) : 0.;
+    for(std::size_t site=0;site<pattern_weights.size();++site) for(bool retry : {false,true}) {
         double mixture=-std::numeric_limits<double>::infinity(),total=0;
+        double center=-std::numeric_limits<double>::infinity();
         for(std::size_t cat=0;cat<categories;++cat) {
             if(s.weights[cat]==0) continue;const auto offset=(site*categories+cat)*n;double probability=0;
             const double distance=length*s.rates[cat];
-            if(distance>short_transition_distance) for(unsigned k=0;k<n;++k) probability+=coefficients[offset+k]*decay[cat*n+k];
+            if(!retry && distance>short_transition_distance) for(unsigned k=0;k<n;++k) probability+=coefficients[offset+k]*decay[cat*n+k];
             // Cancellation at very short edges can obscure a genuinely zero
             // probability. Recompute as a sum of positive transition products.
             if(distance==0) {
@@ -6401,19 +6540,27 @@ double EdgeLikelihood::evaluate_impl(double length,const double* packed) const {
                    zero_rate_slots[cat]!=std::numeric_limits<std::size_t>::max())
                     probability=zero_rate_probabilities[zero_rate_slots[cat]+site];
                 else for(std::size_t i=0;i<s.states;++i) probability+=outside[offset+i]*inside[offset+i];
-            } else if(distance<=short_transition_distance||probability<1e-9) {
+            } else if(retry||distance<=short_transition_distance||probability<1e-9) {
                 if(fallback[cat].empty()) fallback[cat]=s.transition(distance);probability=0;
                 for(unsigned i=0;i<n;++i) for(unsigned j=0;j<n;++j) probability+=outside[offset+i]*fallback[cat][i*n+j]*inside[offset+j];
             }
             probabilities[cat]=probability;
             if(cached) total+=category_scales[site*categories+cat]*probability;
-            else if(probability>0) mixture=logadd(mixture,std::log(s.weights[cat])+std::log(probability)+log_scales[site*categories+cat]);
+            else {
+                const auto log_weight=std::log(s.weights[cat]);
+                const auto scale=log_scales[site*categories+cat];
+                if(guard) center=std::max(center,log_weight+scale);
+                if(probability>0) mixture=logadd(mixture,log_weight+std::log(probability)+scale);
+            }
         }
+        if(guard && !retry && (cached ? total<protein_retry_threshold(categories) : mixture<center+threshold))
+            continue;
         if(cached) {
             if(total>1e-200) mixture=std::log(total)+mixture_centers[site];
             else for(std::size_t cat=0;cat<categories;++cat) if(s.weights[cat]>0&&probabilities[cat]>0) mixture=logadd(mixture,std::log(s.weights[cat])+std::log(probabilities[cat])+log_scales[site*categories+cat]);
         }
         result+=pattern_weights[site]*mixture;
+        break;
     }
     return result;
 }
@@ -6435,6 +6582,7 @@ bool apple_lg_derivative_pairs(const EdgeLikelihood& edge,double length,std::arr
        !ordered_scale_group_environment()) return false;
     for(unsigned cat=0;cat<4;++cat)
         if(!(length*model.rates[cat]>short_transition_distance) || !(model.weights[cat]>0)) return false;
+    ProteinRetry<true> retry;
     float64x2_t decays[2][20],slopes[2][20];
     for(unsigned pair=0;pair<2;++pair) {
         const double left=model.rates[2*pair],right=model.rates[2*pair+1];
@@ -6489,6 +6637,11 @@ bool apple_lg_derivative_pairs(const EdgeLikelihood& edge,double length,std::arr
             d2=std::fma(weight,b[cat],d2);
         }
         const auto center=edge.mixture_centers[site];
+        if(total<protein_retry_threshold(4)) {
+            const auto corrected=retry.site(edge,length,site);
+            if(!corrected) return false;
+            total=(*corrected)[0];d1=(*corrected)[1];d2=(*corrected)[2];
+        }
         if(!(total>1e-200) || !std::isfinite(center)) return false;
         const auto weight=edge.pattern_weights[site];
         const auto slope=d1/total;
@@ -6545,7 +6698,7 @@ std::array<double,3> EdgeLikelihood::derivatives_impl(double length,const double
     for(std::size_t cat=0;cat<cats;++cat) for(unsigned k=0;k<n;++k) decay[cat*n+k]=edge_decay(s.eigenvalues[k],length,s.rates[cat]);
     std::vector<std::vector<double>> matrix(cats),first(cats),second(cats);std::array<double,3> result{};
     const bool cached=mixture_centers.size()==pattern_weights.size()&&category_scales.size()==pattern_weights.size()*cats;
-    for(std::size_t site=0;site<pattern_weights.size();++site) {
+    for(std::size_t site=0;site<pattern_weights.size();++site) for(bool retry : {false,true}) {
         double center=-std::numeric_limits<double>::infinity();
         if(cached) center=mixture_centers[site];
         else for(std::size_t cat=0;cat<cats;++cat) if(s.weights[cat]>0) center=std::max(center,std::log(s.weights[cat])+log_scales[site*cats+cat]);
@@ -6554,25 +6707,31 @@ std::array<double,3> EdgeLikelihood::derivatives_impl(double length,const double
         for(std::size_t cat=0;cat<cats;++cat) {
             if(s.weights[cat]==0) continue;const auto offset=(site*cats+cat)*n;double p=0,a=0,b=0;
             const double distance=length*s.rates[cat];
-            if(distance>short_transition_distance) for(unsigned k=0;k<n;++k) {const double v=coefficients[offset+k]*decay[cat*n+k],lambda=s.eigenvalues[k]*s.rates[cat];p+=v;a+=v*lambda;b+=v*lambda*lambda;}
+            if(!retry && distance>short_transition_distance) for(unsigned k=0;k<n;++k) {const double v=coefficients[offset+k]*decay[cat*n+k],lambda=s.eigenvalues[k]*s.rates[cat];p+=v;a+=v*lambda;b+=v*lambda*lambda;}
             if(s.rates[cat]==0) {
                 p=a=b=0;
                 if(zero_rate_slots.size()==cats && zero_rate_slots[cat]!=std::numeric_limits<std::size_t>::max())
                     p=zero_rate_probabilities[zero_rate_slots[cat]+site];
                 else for(std::size_t i=0;i<s.states;++i) p+=outside[offset+i]*inside[offset+i];
-            } else if(distance<=short_transition_distance||p<1e-9) {
+            } else if(retry||distance<=short_transition_distance||p<1e-9) {
                 if(matrix[cat].empty()) {
                     matrix[cat]=s.transition(distance);first[cat].assign((n*n),0);second[cat].assign((n*n),0);
-                    for(unsigned i=0;i<n;++i) for(unsigned j=0;j<n;++j) for(unsigned k=0;k<n;++k) first[cat][i*n+j]+=s.rates[cat]*s.q[i*n+k]*matrix[cat][k*n+j];
-                    for(unsigned i=0;i<n;++i) for(unsigned j=0;j<n;++j) for(unsigned k=0;k<n;++k) second[cat][i*n+j]+=s.rates[cat]*s.q[i*n+k]*first[cat][k*n+j];
+                    if(n==20) {
+                        protein_derivatives(s,s.rates[cat],matrix[cat].data(),first[cat].data(),second[cat].data());
+                    } else {
+                        for(unsigned i=0;i<n;++i) for(unsigned j=0;j<n;++j) for(unsigned k=0;k<n;++k) first[cat][i*n+j]+=s.rates[cat]*s.q[i*n+k]*matrix[cat][k*n+j];
+                        for(unsigned i=0;i<n;++i) for(unsigned j=0;j<n;++j) for(unsigned k=0;k<n;++k) second[cat][i*n+j]+=s.rates[cat]*s.q[i*n+k]*first[cat][k*n+j];
+                    }
                 }
                 p=a=b=0;
                 for(unsigned i=0;i<n;++i) for(unsigned j=0;j<n;++j) {const double v=outside[offset+i]*inside[offset+j];p+=v*matrix[cat][i*n+j];a+=v*first[cat][i*n+j];b+=v*second[cat][i*n+j];}
             }
             const double weight=cached?category_scales[site*cats+cat]:std::exp(std::log(s.weights[cat])+log_scales[site*cats+cat]-center);total+=weight*p;d1+=weight*a;d2+=weight*b;
         }
+        if(!retry && n==20 && length>0 && total<protein_retry_threshold(cats)) continue;
         if(!(total>1e-200)) return {evaluate(length),NAN,NAN};
         const double slope=d1/total;result[0]+=pattern_weights[site]*(std::log(total)+center);result[1]+=pattern_weights[site]*slope;result[2]+=pattern_weights[site]*(d2/total-slope*slope);
+        break;
     }
     return result;
 }
