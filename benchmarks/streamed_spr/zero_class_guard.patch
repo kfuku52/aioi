@@ -1,0 +1,298 @@
+--- a/src/sequence/spr_likelihood.cpp
++++ b/src/sequence/spr_likelihood.cpp
+@@ -664,2 +664,3 @@
+     bool transfer_lg=false;
++    unsigned zero_classes=0; // Bit mask published only after transfer guard admission.
+ #if AIOI_GNU_X86_ORDERED_PROTEIN_SPR
+@@ -1128,2 +1129,5 @@
+         int peak=0,path=0;
++        static bool safe(double site,int residual,int stem) {
++            return site>std::numbers::ln2*(residual+stem-max_loss_bits);
++        }
+         static int join(PathScale left,PathScale right) {
+@@ -1147,6 +1151,12 @@
+     bool scales_ready=false;
+-    bool safe_projection(const EdgeMatrices<States>& pair) const {
++    bool safe_projection(const EdgeMatrices<States>& pair,unsigned identities=0) const {
+         // Retain the original one-sided test on isolated-zero scans.
+         const double minimum_sum=has_zero_edge?0.:.999999;
+-        for(const auto* matrix:{&pair.full,&pair.half}) for(const auto& m:*matrix)
++        for(const auto* matrix:{&pair.full,&pair.half}) for(unsigned k=0;k<4;++k) {
++            const auto& m=(*matrix)[k];
++            if(identities & (1u<<k)) {
++                for(unsigned i=0;i<States;++i) for(unsigned j=0;j<States;++j)
++                    if(m[j*States+i]!=(i==j?1.:0.)) return false;
++                continue;
++            }
+             for(unsigned i=0;i<States;++i) {
+@@ -1160,2 +1170,3 @@
+             }
++        }
+         return true;
+@@ -1172,3 +1183,7 @@
+            patterns.taxa.size()<8192 || patterns.taxa.size()>10000 || n<128 || n>8192 ||
+-           n>(128ull<<20)/padded_nodes(order.size()) || !prepare_path_guard()) return false;
++           n>(128ull<<20)/padded_nodes(order.size())) return false;
++        unsigned identities=0;
++        for(unsigned k=0;k<4;++k) if(model.rates[k]==0.) identities|=1u<<k;
++        if(!prepare_path_guard(identities)) return false;
++        zero_classes=identities;
+         // Guard identities per placement. The clade endpoint mask would
+@@ -1178,3 +1193,3 @@
+     }
+-    bool prepare_path_guard() {
++    bool prepare_path_guard(unsigned identities=0) {
+         if(radius || requested_workers!=8 ||
+@@ -1190,3 +1205,3 @@
+             if(id%256==0 && CpuBudget::expired()) return false;
+-            if(id!=tree.root && tree.nodes[id].length!=0. && !safe_projection(edge[id])) return false;
++            if(id!=tree.root && tree.nodes[id].length!=0. && !safe_projection(edge[id],identities)) return false;
+         }
+@@ -1271,3 +1286,3 @@
+         const auto rows=(nested.empty()?regions:nested).size()*n;
+-        if(!scales.empty()) saved_scale=std::make_unique<PathScale[]>(rows);
++        if(!scales.empty() && !source_scales) saved_scale=std::make_unique<PathScale[]>(rows);
+         saved=std::make_unique_for_overwrite<Site<States>[]>(rows);
+@@ -1331,3 +1346,3 @@
+         const bool safe=scales.empty() || ((protected_edges.empty() || !protected_edges[cut.node]) &&
+-            (identity || ((positive_stem || guarded) && safe_projection(cut.sibling_edge))));
++            (identity || ((positive_stem || guarded) && safe_projection(cut.sibling_edge,zero_classes))));
+         std::vector<double> path(tree.nodes.size());
+@@ -1466,2 +1481,11 @@
+         for(unsigned k=0;k<4;++k) {
++            if(zero_classes & (1u<<k)) {
++                // Exact constant mass dilutes a loss in the variable part.
++                // Leave its own penalty weight zero.
++                double fixed=0.;
++                for(unsigned j=0;j<States;++j)
++                    fixed+=model.frequencies[j]*left.values[k][j]*right.values[k][j]*stem.values[k][j];
++                total+=model.weights[k]*fixed;
++                continue;
++            }
+             for(unsigned j=0;j<States;++j)
+@@ -1533,2 +1557,3 @@
+             for(unsigned k=0;k<4;++k) {
++                if(zero_classes & (1u<<k)) continue;
+                 const double weight=model.weights[k]*std::inner_product(model.frequencies.begin(),
+@@ -1745,2 +1770,6 @@
+         };
++        const auto restore_slots=[&] {
++            for(auto id=sibling;id!=cut.anchor;id=(id==sibling?g:*tree.nodes[id].parent))
++                changed_slot[id]=Scratch::original_slot;
++        };
+         // Suppress the cut parent. Only the surviving sibling edge and the
+@@ -1795,3 +1824,3 @@
+                     if(id==tree.root)
+-                        return site>std::numbers::ln2*(path+source_scale[u*block+i].peak-PathScale::max_loss_bits);
++                        return PathScale::safe(site,path,source_scale[u*block+i].peak);
+                     side=PathScale::project(toward_parent(id)[i],path);
+@@ -1799,2 +1828,30 @@
+                 }
++            };
++            // A single uncertain path need not disable the entire cut.
++            // Apply the same scale inequality to each actual placement.
++            // The parent-first walk uses only internal outside exponents
++            // as scratch. The exact pass rebuilds those rows from the root.
++            const auto protect_paths=[&](std::size_t i,double site) {
++                const auto peak=[&](NodeId id) {
++                    if(changed_slot[id]==Scratch::original_slot) return source_scale[id*block+i].peak;
++                    return PathScale::project(toward_parent(id)[i],0).peak;
++                };
++                outside[outside_offset[tree.root]+i].exponent=0;
++                std::size_t count=0;
++                for(const auto& step:cut.neighborhood) {
++                    if(count++%256==0 && stopped()) return false;
++                    const int above=outside[step.parent_row+i].exponent+peak(step.other);
++                    const auto id=step.node;
++                    int inside_peak=0; // A tip starts with a mask.
++                    if(!tree.nodes[id].leaf()) {
++                        outside[step.node_row+i].exponent=above;
++                        const auto c=remaining_children(id);
++                        inside_peak=peak(c[0])+peak(c[1]);
++                    }
++                    auto& floor=cut.minimum[id];
++                    const int path=above+std::max(peak(id),inside_peak);
++                    if(std::isfinite(floor) && !PathScale::safe(site,path,source_scale[u*block+i].peak))
++                        floor=-INFINITY;
++                }
++                return true;
+             };
+@@ -1804,2 +1861,6 @@
+                 for(unsigned k=0;k<4;++k) {
++                    // Identity transitions preserve the intersection of tip masks.
++                    // Joining the actual stem with the two residual rows gives
++                    // exactly that support at every target, even when empty.
++                    if(zero_classes & (1u<<k)) continue;
+                     const auto max=*std::max_element(peak.values[k],peak.values[k]+States);
+@@ -1815,9 +1876,12 @@
+                 const auto site=join_log_likelihood(model,left[i],right[i],peak);
+-                if(!std::isfinite(site) || site < -1.e7 || (!scales.empty() && !safe_site(i,site))) bound=INFINITY;
+-                else {
+-                    bound+=patterns.weights[begin+i]*site;
+-                    if(!profile.empty()) {
+-                        const double diff=site-join_log_likelihood(model,left[i],right[i],typical);
+-                        if(std::isfinite(diff)) info+=patterns.weights[begin+i]*diff;
+-                    }
++                if(!std::isfinite(site) || site < -1.e7) {bound=INFINITY;continue;}
++                if(!scales.empty() && !safe_site(i,site)) {
++                    // Restored roots alone cannot certify interior placements.
++                    if(!transfer_lg || (saved_ready && !source_scales)) {bound=INFINITY;continue;}
++                    if(!protect_paths(i,site)) {restore_slots();return false;}
++                }
++                bound+=patterns.weights[begin+i]*site;
++                if(!profile.empty()) {
++                    const double diff=site-join_log_likelihood(model,left[i],right[i],typical);
++                    if(std::isfinite(diff)) info+=patterns.weights[begin+i]*diff;
+                 }
+@@ -1830,4 +1894,3 @@
+             cut.discrimination.push_back(info);
+-            for(auto id=sibling;id!=cut.anchor;id=(id==sibling?g:*tree.nodes[id].parent))
+-                changed_slot[id]=Scratch::original_slot;
++            restore_slots();
+             return true;
+@@ -2035,5 +2098,3 @@
+         }
+-        for(auto id=sibling;id!=cut.anchor;id=(id==sibling?g:*tree.nodes[id].parent)) {
+-            changed_slot[id]=Scratch::original_slot;
+-        }
++        restore_slots();
+         return complete;
+@@ -2124,2 +2185,5 @@
+         if(lg_panel && regions.empty()) {
++            // Per-target checks can descend into restored regions. Keep their
++            // interior scales only if the entire bounded cache fits.
++            if(transfer_lg) prepare_scale_cache();
+             try {prepare_regions();}
+--- a/tests/unit/spr_boundary_tests.cpp
++++ b/tests/unit/spr_boundary_tests.cpp
+@@ -17,3 +17,3 @@
+ struct Probe {
+-    enum Fault { none, scales, hints, measured, outside };
++    enum Fault { none, scales, hints, measured, outside, scale_cache };
+     static inline thread_local Probe* active=nullptr;
+@@ -32,3 +32,4 @@
+         const bool table=bytes>=nodes*patterns && bytes<=(nodes+15)*patterns;
+-        if(!denied && (fault==scales || (fault==hints && table) ||
++        const bool all_scales=bytes==nodes*patterns*2*sizeof(int);
++        if(!denied && (fault==scales || (fault==hints && table) || (fault==scale_cache && all_scales) ||
+                        (fault==measured && rows) || (fault==outside && index))) {
+@@ -1187,3 +1188,3 @@
+ // against the full stream, including a zero chain and identity sisters.
+-void transfer_lg(const Fixture& x) {
++void transfer_lg(const Fixture& x,bool zero_class) {
+     auto tree=x.tree;
+@@ -1193,6 +1194,11 @@
+         tree.nodes[id].length=0.;
+-    const auto model=make_substitution(parse_model("LG+R4",Datatype::aa),Datatype::aa);
++    SubstitutionParameters params;
++    if(zero_class) {
++        params.free_rate_rates={0.,.25,1.,2.75};
++        params.free_rate_weights={.25,.25,.25,.25};
++    }
++    const auto model=make_substitution(parse_model("LG+R4",Datatype::aa),Datatype::aa,params);
+     auto data=x.data;
+     data.datatype=Datatype::aa;
+-    data.sites=data.columns=131;
++    data.sites=data.columns=zero_class?137:131;
+     for(std::size_t i=0;i<tips.size();++i) {
+@@ -1202,5 +1208,24 @@
+             row[j]=(i+j)%151==0 ? 0xfffffu : (i+j)%139==0 && i>32 ? 3u : 1u<<((i/16+j)%20);
++        if(zero_class) {
++            // Preserve positive constant mass, including a repeated pattern.
++            // B accepts N or D. Missing tips impose no restriction.
++            row[131]=row[132]=1u;
++            row[133]=i%3?12u:0xfffffu;
++            row[134]=i%3?12u:4u;
++            row[135]=0xfffffu;
++            row[136]=i==5000?1u:12u;
++        }
+     }
+     const auto patterns=compress_patterns(data);
+-    require(patterns.masks.size()==131 && !SprClade::supported(tree,model,1000000),"Missing gapped LG fixture");
++    require(patterns.masks.size()==(zero_class?136u:131u) && !SprClade::supported(tree,model,1000000),
++            "Missing gapped LG fixture");
++    if(zero_class) {
++        require(model.rates[0]==0. && model.weights[0]==.25 && patterns.weights[131]==2.,
++                "Missing weighted zero class or compressed constant");
++        auto tiny=params;
++        tiny.free_rate_rates[0]=1.e-15;
++        const auto near=make_substitution(parse_model("LG+R4",Datatype::aa),Datatype::aa,tiny);
++        require(near.rates[0]>0. && !SprSequenceLikelihood(tree,patterns,near,0,8).enable_transfer_lg_screen(),
++                "Near-zero rate admitted as an identity");
++    }
+     {
+@@ -1240,2 +1265,43 @@
+         exact=ordinary.score_selected(moves).value();
++    }
++    if(zero_class) {
++        // The lone A among B masks makes the path to that tip uncertain.
++        // A high floor must not lose it on either dense or sparse passes.
++        // Force a missing scale cache separately from a missing hint table.
++        for(auto fault:{Probe::none,Probe::scale_cache}) {
++            SprSequenceLikelihood guarded(tree,patterns,model,0,8);
++            require(guarded.enable_transfer_lg_screen(),"Missing zero-class guard");
++            TimingSession session(true);
++            const std::vector<double> high(moves.size(),0.);
++            if(fault==Probe::none) {
++                // One cut, 17 eight-site blocks. Interrupt the last block's
++                // path checks and reuse this worker for a different first cut.
++                static unsigned calls;
++                calls=0;
++                CpuBudget stop({},process_cpu_seconds,1.,[] {return ++calls>19 ? 2. : 0.;});
++                require(!guarded.filter(std::span(moves).subspan(20000,1024),std::span(high).first(1024)) &&
++                        CpuBudget::expired(),"Published interrupted zero-class path walk");
++            }
++            Probe probe(fault,tree.nodes.size(),patterns.masks.size());
++            for(unsigned pass=0;pass<2;++pass) {
++                const auto values=guarded.filter(moves,high).value();
++                std::size_t protected_tips=0,drops=0;
++                require(values.size()==moves.size(),"Short zero-class panel");
++                for(std::size_t j=0;j<moves.size();++j) {
++                    if(values[j]) {
++                        require(same(*values[j],exact[j]),"Zero-class survivor drift");
++                        protected_tips+=moves[j].target==tips[5000];
++                    } else {
++                        require(moves[j].target!=tips[5000] && std::isfinite(exact[j]) && exact[j]<high[j],
++                                "Dropped an uncertain zero-class placement");
++                        ++drops;
++                    }
++                }
++                require(protected_tips && (drops || (pass && fault==Probe::scale_cache)),
++                        "Missing selective scale protection");
++            }
++            const auto reused=session.counters()[static_cast<std::size_t>(TimingCounter::spr_reused_scale_blocks)];
++            require(probe.denied==(fault==Probe::scale_cache) && (reused!=0)==!probe.denied,
++                    "Missing scale cache failure or reuse");
++        }
+     }
+@@ -1307,6 +1373,5 @@
+     {
+-        CpuBudget stop({},process_cpu_seconds,1.,[] {
+-            static unsigned polls=0;
+-            return ++polls>2 ? 2. : 0.;
+-        });
++        static unsigned polls;
++        polls=0;
++        CpuBudget stop({},process_cpu_seconds,1.,[] {return ++polls>2 ? 2. : 0.;});
+         require(!batch.enable_transfer_lg_screen() && CpuBudget::expired(),"Missed transfer guard deadline");
+@@ -1314,3 +1379,3 @@
+     {
+-        Probe probe(Probe::scales,tree.nodes.size(),data.sites);
++        Probe probe(Probe::scales,tree.nodes.size(),patterns.masks.size());
+         require(!batch.enable_transfer_lg_screen() && probe.denied,"Failed scale allocation admitted transfer");
+@@ -1348,3 +1413,3 @@
+         require(fallback.enable_transfer_lg_screen(),"Missing transfer fallback guard");
+-        Probe probe(Probe::hints,tree.nodes.size(),data.sites);
++        Probe probe(Probe::hints,tree.nodes.size(),patterns.masks.size());
+         for(unsigned pass=0;pass<2;++pass) {
+@@ -1367,3 +1432,3 @@
+         const auto previous=early;
+-        Probe probe(Probe::none,tree.nodes.size(),data.sites);
++        Probe probe(Probe::none,tree.nodes.size(),patterns.masks.size());
+         const auto values=batch.filter(moves,floors).value();
+@@ -1394,3 +1459,4 @@
+     wide_lg_stream(x);
+-    transfer_lg(x);
++    transfer_lg(x,false);
++    transfer_lg(x,true);
+     lg_certificates(x);
