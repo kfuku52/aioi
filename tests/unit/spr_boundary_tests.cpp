@@ -669,6 +669,59 @@ void lg_certificates(const Fixture& x) {
     }
 }
 
+// Lossless ranking uses selected panels, with no interval runs or
+// boundary activity. Check the same guard on changed cuts and a short
+// final site block, including a retry after an interrupted measurement.
+void dna_panel_reuse(const Fixture& x) {
+    auto data=x.data;
+    data.columns=data.sites=37;
+    for(auto& [label,row]:data.masks) row.resize(data.sites);
+    data.masks.at("g6").back()=15;
+    const auto patterns=compress_patterns(data);
+    require(patterns.masks.size()==37,"Missing partial DNA block");
+    SprCandidates cursor(x.tree);
+    std::vector<SprMove> moves;
+    constexpr std::size_t count=120000;
+    require(SprClade::append(cursor,moves,2*count),"Short DNA replay");
+    SprSequenceLikelihood batch(x.tree,patterns,x.model,0,8);
+    require(SprClade::supported(x.tree,x.model,960000,&batch),"Missing DNA guard");
+    batch.enable_dna_panel_reuse();
+    TimingSession timing(true);
+    const auto& reused=timing.counters()[static_cast<std::size_t>(TimingCounter::spr_reused_scale_blocks)];
+    for(auto offset:{0u,120000u}) {
+        const auto panel=std::span(moves).subspan(offset,count);
+        SprSequenceLikelihood reference(x.tree,patterns,x.model,0,8);
+        const auto exact=reference.score_selected(panel).value();
+        std::vector<double> floors(count,std::ranges::max(exact));
+        for(std::size_t j=0;j<count;++j) {
+            if(j%251==0) floors[j]=-INFINITY;
+            else if(j%97==0) floors[j]=exact[j];
+            else if(j%59==0) floors[j]=std::nextafter(exact[j],INFINITY);
+        }
+        if(!offset) {
+            // First the open seed, then a stop during table construction.
+            const auto seed=batch.score_selected(panel.first(1024)).value();
+            require(std::equal(seed.begin(),seed.end(),exact.begin(),same),"DNA seed drift");
+            CpuBudget stop({},process_cpu_seconds,1.,[] {
+                static int calls=0;
+                return ++calls>3?2.:0.;
+            });
+            require(!batch.filter(panel,floors) && !reused,"Published incomplete DNA cache");
+        }
+        const auto scores=batch.filter(panel,floors).value();
+        require(scores.size()==count && reused==(offset?3u:0u),"Wrong DNA scale reuse");
+        std::size_t dropped=0;
+        for(std::size_t j=0;j<count;++j) {
+            if(scores[j]) require(same(*scores[j],exact[j]),"DNA midpoint drift");
+            else {
+                require(exact[j]<floors[j] && j%59!=0,"Lost protected DNA score or near tie");
+                ++dropped;
+            }
+        }
+        require(dropped>0,"Inactive DNA panel filter");
+    }
+}
+
 void high_rate_guards(Fixture& x) {
     constexpr std::size_t width=150000;
     auto& tree=x.tree;
@@ -761,6 +814,8 @@ void high_rate_guards(Fixture& x) {
     const auto exact=mixed.score_selected(move).value();
     require(exact[0]==-INFINITY && SprClade::supported(tree,x.model,width,&mixed) &&
             mixed.filter(move,high).value()[0]==exact[0],"Uncertain final site screened");
+    mixed.enable_dna_panel_reuse();
+    require(mixed.filter(move,high).value()[0]==exact[0],"DNA hints bypassed uncertain last site");
     require(!mixed.filter_intervals(single) && !single.early,"Uncertain interval escaped full recheck");
 }
 
@@ -834,6 +889,7 @@ void activated_screen() {
         for(unsigned i=1;i<8192;++i) if(i%4)
             x.data.masks.at("g"+std::to_string(i))=x.data.masks.at("g"+std::to_string(i-i%4));
         clade_replay(x);
+        dna_panel_reuse(x);
         clade_replay(x,true);
         compare(run(7,width,false),run(8,width,true));
         compare(run(7,0,false),run(8,width,true,during_fill));

@@ -2024,6 +2024,22 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 } catch(const std::bad_alloc&) {clade.reset();}
                 if(stop_cpu()) return false;
             }
+            // The lossless pass still ranks impossible joins by sequence.
+            // A single-rate conditional bound needs the same source and
+            // path checks as the high-rate boundary scan, also on replay.
+            // At 10,000 tips 1,536 patterns fit both the 8 GiB projection
+            // bank and the 256 MiB source scale cache, including padding.
+            if((clade || check_sequence) && substitution.states==4 && finite_midpoints &&
+               seq.pattern_count()<=1536 &&
+               options.spr_scoring_workers==8 && !detail::CpuBudget::cpu_limited() &&
+               std::min(*size,options.max_evaluations-result.evaluations)>=960'000 &&
+               std::ranges::max(seq.current_substitution().rates)>100.) {
+                try {
+                    if(clade || detail::SprClade::supported(current,seq.current_substitution(),*size,&*batch))
+                        batch->enable_dna_panel_reuse();
+                } catch(const std::bad_alloc&) {} // Keep ordinary lossless ranking.
+                if(stop_cpu()) return false;
+            }
             // Amortize the dense target pass across at least three clade
             // panels. The other eligible use is a fully funded lossless
             // scan ranking impossible reconciliations by sequence alone.
