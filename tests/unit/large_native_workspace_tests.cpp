@@ -448,6 +448,51 @@ void forest_trials(aioi::Datatype datatype) {
         return state;
     };
     if(run(1)!=run(8)) throw std::runtime_error("Parallel FreeRate forest changed the fitted state");
+
+    // Give two tied identity categories nonempty intersections at the root.
+    // Include a duplicated pattern, a multi-state intersection and a late
+    // conflict. The compressed row count still crosses several 128-row tiles.
+    const auto high = std::uint64_t{1} << (dna ? 3 : 19);
+    const auto missing = 2*high - 1;
+    for (unsigned tip = 0; tip < tips; ++tip) {
+        auto& row = report.alignment.masks.at("t"+std::to_string(tip));
+        row.push_back(missing);
+        row.push_back(tip % 3 ? high : missing);
+        row.push_back(tip % 5 ? high | 1 : missing);
+        row.push_back(tip + 1 == tips ? 1 : high);
+        row.push_back(missing);
+    }
+    report.alignment.sites += 5;
+    report.alignment.columns += 5;
+    auto probe = [&](unsigned workers) {
+        aioi::SubstitutionParameters p;
+        p.free_rate_rates = {0., 0., .25, 1.};
+        p.free_rate_weights = {2., 3., 1., 1.};
+        aioi::SequenceLikelihood seq(report.alignment, aioi::make_substitution(report.model, datatype, p), true, true);
+        seq.enable_model_fit_pattern_classes();
+        seq.set_model_fit_workers(workers);
+        if (seq.pattern_count() != sites + 4) throw std::runtime_error("Unexpected identity probe patterns");
+        aioi::SearchModel search{seq};
+        aioi::DtlParameters rates;
+        std::unique_ptr<aioi::ReconciliationBackend> rec;
+        aioi::ParameterEstimator fit(report, {}, "uniform", true, false, p, rates, rec, search);
+        std::string state;
+        for (double length : {1e-11, 0x1p-900}) {
+            auto trial = tree;
+            trial.nodes[trial.nodes[trial.root].children.back()].length = length;
+            aioi::JointScore score;
+            score.sequence = -std::numeric_limits<double>::infinity();
+            score.update_objective();
+            std::size_t used = 0;
+            if (fit.fit_sequence(trial, score, used, 1) || used != 1 || !std::isfinite(score.sequence) ||
+                p.free_rate_rates[0] != 0 || p.free_rate_rates[1] != 0)
+                throw std::runtime_error("Identity probe lost a category or budget stop");
+            add(state, score.sequence);
+            add(state, p.free_rate_weights);
+        }
+        return state;
+    };
+    if (probe(1) != probe(8)) throw std::runtime_error("FreeRate identity or log fallback changed the fit");
 }
 void large_dna_topology_pattern_pairs() {
     constexpr unsigned tips=4096,sites=256;

@@ -3583,6 +3583,40 @@ struct SequenceLikelihood::FixedModelFit::PatternBand {
         return true;
     }
 
+#if AIOI_ORDERED_R4 && AIOI_X86_LG_BRANCH_PROFILE_AVX
+    // Share each column across four rows without reordering any dot product.
+    __attribute__((target("avx512f")))
+    static void lg_quads(double* out, const double* in, const double* columns, std::size_t count) {
+        using Eight = double __attribute__((vector_size(64)));
+        using Four = double __attribute__((vector_size(32)));
+        // Exactly 20 destinations per row, including at the end of a buffer.
+        for (std::size_t i = 0; i < count; i += 4) {
+            Eight x[4]{}, y[4]{};
+            Four z[4]{};
+            for (unsigned k = 0; k < 20; ++k) {
+                Eight a, b;
+                Four c;
+                std::memcpy(&a, columns + 20*k, sizeof(a));
+                std::memcpy(&b, columns + 20*k + 8, sizeof(b));
+                std::memcpy(&c, columns + 20*k + 16, sizeof(c));
+#pragma GCC unroll 4
+                for (unsigned j = 0; j < 4; ++j) {
+                    const auto weight = in[20*(i+j) + k];
+                    x[j] += a*weight;
+                    y[j] += b*weight;
+                    z[j] += c*weight;
+                }
+            }
+            for (unsigned j = 0; j < 4; ++j) {
+                auto* target = out + 20*(i+j);
+                std::memcpy(target, &x[j], sizeof(Eight));
+                std::memcpy(target + 8, &y[j], sizeof(Eight));
+                std::memcpy(target + 16, &z[j], sizeof(Four));
+            }
+        }
+    }
+#endif
+
 #if AIOI_APPLE_ARM64_CLANG21_RELEASE || AIOI_NATIVE_AVX20_ENABLED || AIOI_ARM_NATIVE_BRANCH_SLICES
     template<std::size_t States, std::size_t Categories>
 #if AIOI_NATIVE_AVX20_ENABLED
@@ -3598,6 +3632,12 @@ struct SequenceLikelihood::FixedModelFit::PatternBand {
         // accumulators retain the ascending sum for all forty outputs.
         if constexpr (States == 20 && Categories == 1) {
             if (grouped && masks.empty()) {
+#if AIOI_ORDERED_R4
+                if (__builtin_cpu_supports("avx512f")) {
+                    row = count - count % 4;
+                    lg_quads(output, input.partials.data(), transposed.data(), row);
+                }
+#endif
                 for (; row + 1 < count; row += 2) {
                     const auto* source = input.partials.data() + 20*row;
                     __m256d x[5]{}, y[5]{};
@@ -3686,7 +3726,6 @@ struct SequenceLikelihood::FixedModelFit::PatternBand {
         const auto t = transpose_native<20>(matrix.data());
         // Apple rounds the first 16 products before addition. The ordered
         // Linux Arm kernel fuses every term, as in the original projection.
-        constexpr unsigned rounded = ordered_arm_protein ? 16 : 0;
         const auto* source = input.partials.data();
         if (!masks.empty()) {
             for (std::size_t row = 0; row < count; ++row) {
@@ -3696,6 +3735,7 @@ struct SequenceLikelihood::FixedModelFit::PatternBand {
                 } else {
                     std::array<double, 20> sum{};
 #if AIOI_APPLE_ARM64_CLANG21_RELEASE
+                    constexpr unsigned rounded = 16;
                     {
 #pragma clang fp contract(off)
                         for (unsigned j = 0; j < rounded; ++j)
@@ -3715,6 +3755,13 @@ struct SequenceLikelihood::FixedModelFit::PatternBand {
             }
             return;
         }
+        lg_pairs<Categories>(output, source, t.data(), count, category);
+    }
+
+    template<std::size_t Categories>
+    static void lg_pairs(double* output, const double* source, const double* columns,
+                         std::size_t count, std::size_t category) {
+        constexpr unsigned rounded = ordered_arm_protein ? 16 : 0;
         for (std::size_t row = 0; row < count; row += 2) {
             const auto* a = source + 20 * (Categories * row + category);
             const auto* b = row + 1 < count ? a + 20 * Categories : a;
@@ -3724,16 +3771,19 @@ struct SequenceLikelihood::FixedModelFit::PatternBand {
 #pragma clang fp contract(off)
 #pragma GCC unroll 10
                 for (unsigned i = 0; i < 10; ++i) {
-                    const auto col = vld1q_f64(t.data() + 20 * j + 2 * i);
+                    const auto col = vld1q_f64(columns + 20 * j + 2 * i);
                     x[i] = vaddq_f64(x[i], vmulq_n_f64(col, a[j]));
                     y[i] = vaddq_f64(y[i], vmulq_n_f64(col, b[j]));
                 }
             }
 #endif
+#if AIOI_APPLE_ARM64_CLANG21_RELEASE
+#pragma clang loop unroll(disable)
+#endif
             for (unsigned j = rounded; j < 20; ++j) {
 #pragma GCC unroll 10
                 for (unsigned i = 0; i < 10; ++i) {
-                    const auto col = vld1q_f64(t.data() + 20 * j + 2 * i);
+                    const auto col = vld1q_f64(columns + 20 * j + 2 * i);
                     x[i] = vfmaq_n_f64(x[i], col, a[j]);
                     y[i] = vfmaq_n_f64(y[i], col, b[j]);
                 }
@@ -3869,56 +3919,143 @@ struct SequenceLikelihood::FixedModelFit::PatternBand {
         }
     }
 
-    // When the parent edge is known, project each normalized class
-    // immediately. Its slot then holds the value needed at the parent,
-    // even across a forest cut. The root retains its ordinary partials.
+    // At rate zero every transition is the identity. Each product
+    // intersects the child masks, with unit or impossible scale. A
+    // full-pattern forest can write the corresponding root slot directly.
+    template<std::size_t States>
+    void identity_root(const Patterns& patterns, unsigned cat) {
+        for (std::size_t site = 0; site < patterns.masks.size(); ++site) {
+            auto mask = (std::uint64_t{1} << States) - 1;
+            for (const auto tip : patterns.masks[site]) {
+                mask &= tip;
+                if (!mask) break;
+            }
+            const std::size_t row = classes.root_classes[site];
+            const auto k = 4 * row + cat;
+            combined_root.scales[k] = mask ? 0. : -std::numeric_limits<double>::infinity();
+            for (unsigned j = 0; j < States; ++j)
+                combined_root.partials[k*States+j] = static_cast<double>((mask >> j) & 1U);
+        }
+    }
+
+    // Use the internal-row projection kernel for the spectral expansion.
+    // Materialize the first product before reducing in ascending k order.
+    static void fit_lg_transition(const Substitution& model, double length,
+                                  std::span<const double> factors, std::span<const double> columns,
+                                  double* out) {
+        std::array<double, 20> decay;
+        for (unsigned k = 0; k < 20; ++k) decay[k] = std::exp(model.eigenvalues[k] * length);
+        std::array<double, 400> weights;
+        for (unsigned i = 0; i < 20; ++i)
+            for (unsigned k = 0; k < 20; ++k)
+                weights[20*i+k] = model.eigenvectors[20*i+k] * decay[k];
+#if AIOI_APPLE_ARM64_CLANG21_RELEASE
+        lg_pairs<1>(out, weights.data(), columns.data(), 20, 0);
+#else
+        lg_quads(out, weights.data(), columns.data(), 20);
+#endif
+        for (unsigned i = 0; i < 400; ++i) {
+            const auto value = out[i] * factors[i];
+            if (value < -1e-12) throw Error(ExitCode::numerical, "Negative transition probability");
+            out[i] = std::max(0., value);
+        }
+    }
+
+    // Keep libm calls out of the projection loop. Each row still adds the
+    // two inherited scales first, then its own log in the same precision.
+    // Deferred DNA usually needs only a few of the logarithms in a tile.
+    template<std::size_t States, bool Defer>
 #if AIOI_X86_DNA_BRANCH_ROWS_AVX
     __attribute__((target("avx,no-fma")))
 #endif
-    static void combine_dna(Buffer& dst, const double* left, const double* right,
-                            const Buffer& a, const Buffer& b,
-                            std::span<const Layout::ChildClasses> children, bool defer,
-                            const std::array<double, 16>* incoming = nullptr) {
+    static void combine_rows(Buffer& dst, const double* left, const double* right,
+                             const Buffer& a, const Buffer& b,
+                             std::span<const Layout::ChildClasses> children,
+                             const std::array<double, 16>* incoming = nullptr) {
+        static_assert(States == 4 || (States == 20 && !Defer));
         using Row = double __attribute__((vector_size(32)));
         Row columns[4];
         if (incoming) {
             const auto t = transpose_native<4>(incoming->data());
             std::memcpy(columns, t.data(), sizeof(columns));
         }
-        for (std::size_t row = 0; row < children.size(); ++row) {
-            const auto [l, r] = children[row];
-            Row x, y;
-            std::memcpy(&x, left + 4*l, sizeof(x));
-            std::memcpy(&y, right + 4*r, sizeof(y));
-            auto product = x*y;
-            auto scale = a.scales[l] + b.scales[r];
-            // One entry at the threshold already certifies the maximum.
-            if (!defer || !(product[0] >= 0x1p-64)) {
-                double maximum = 0;
-                for (unsigned i = 0; i < 4; ++i) maximum = std::max(maximum, product[i]);
-                if (!defer || !(maximum >= 0x1p-64)) {
-                    if (maximum > 0) {
-                        product /= maximum;
-                        scale += std::log(maximum);
-                    } else scale = -std::numeric_limits<double>::infinity();
+        constexpr std::size_t tile = 128;
+        double maxima[tile];
+        unsigned char scaled[tile];
+        for (std::size_t start = 0; start < children.size(); start += tile) {
+            const auto count = std::min(tile, children.size() - start);
+            std::size_t used = 0;
+            for (std::size_t i = 0; i < count; ++i) {
+                const auto row = start + i;
+                const auto [l, r] = children[row];
+                Row product[States/4], peak{};
+#pragma GCC unroll 5
+                for (unsigned k = 0; k < States/4; ++k) {
+                    Row x, y;
+                    std::memcpy(&x, left + States*l + 4*k, sizeof(x));
+                    std::memcpy(&y, right + States*r + 4*k, sizeof(y));
+                    product[k] = x*y;
+                    if constexpr (States == 4) peak = product[k];
+                    else peak = product[k] > peak ? product[k] : peak;
                 }
-            }
-            dst.scales[row] = scale;
-            if (incoming) {
-                Row sum{};
-#pragma GCC unroll 4
-                for (unsigned j = 0; j < 4; ++j) {
+                auto scale = a.scales[l] + b.scales[r];
+                if (!Defer || !(peak[0] >= 0x1p-64)) {
+                    // Products are nonnegative. Only the value of the
+                    // maximum enters normalization, never its index.
 #if AIOI_APPLE_ARM64_CLANG21_RELEASE
-                    const auto v = product[j];
-                    sum = __builtin_elementwise_fma(columns[j], Row{v,v,v,v}, sum);
+                    float64x2_t halves[2];
+                    std::memcpy(halves, &peak, sizeof(peak));
+                    const auto maximum = vmaxvq_f64(vmaxq_f64(halves[0], halves[1]));
 #else
-                    sum += columns[j]*product[j];
+                    const auto maximum = std::max(std::max(peak[0], peak[1]), std::max(peak[2], peak[3]));
 #endif
+                    if (!Defer || !(maximum >= 0x1p-64)) {
+                        if (maximum > 0) {
+#pragma GCC unroll 5
+                            for (unsigned k = 0; k < States/4; ++k) product[k] /= maximum;
+                            if constexpr (Defer) {
+                                maxima[used] = maximum;
+                                scaled[used++] = static_cast<unsigned char>(i);
+                            }
+                        } else scale = -std::numeric_limits<double>::infinity();
+                        if constexpr (!Defer) maxima[i] = maximum;
+                    }
                 }
-                product = sum;
+                dst.scales[row] = scale;
+                // Project normalized DNA once for the sole consuming
+                // parent, including across a forest cut. Leave roots linear.
+                if constexpr (States == 4) {
+                    if (incoming) {
+                        Row sum{};
+#pragma GCC unroll 4
+                        for (unsigned j = 0; j < 4; ++j) {
+#if AIOI_APPLE_ARM64_CLANG21_RELEASE
+                            const auto v = product[0][j];
+                            sum = __builtin_elementwise_fma(columns[j], Row{v,v,v,v}, sum);
+#else
+                            sum += columns[j]*product[0][j];
+#endif
+                        }
+                        product[0] = sum;
+                    }
+                }
+                std::memcpy(dst.partials.data() + States*row, product, sizeof(product));
             }
-            std::memcpy(dst.partials.data() + 4*row, &product, sizeof(product));
+            if constexpr (Defer) {
+                for (std::size_t j = 0; j < used; ++j)
+                    dst.scales[start + scaled[j]] += std::log(maxima[j]);
+            } else {
+                for (std::size_t j = 0; j < count; ++j)
+                    if (maxima[j] > 0) dst.scales[start + j] += std::log(maxima[j]);
+            }
         }
+    }
+
+    void combine_dna(Buffer& dst, const double* left, const double* right,
+                     const Buffer& a, const Buffer& b, std::span<const Layout::ChildClasses> children,
+                     const std::array<double, 16>* incoming = nullptr) const {
+        if (defer_scaling) combine_rows<4, true>(dst, left, right, a, b, children, incoming);
+        else combine_rows<4, false>(dst, left, right, a, b, children, incoming);
     }
 
     template<class CopyTransition>
@@ -3956,40 +4093,10 @@ struct SequenceLikelihood::FixedModelFit::PatternBand {
             const auto& a = child(node.children[0]);
             const auto& b = child(node.children[1]);
             combine_dna(dst, a.partials.data(), b.partials.data(), a, b, entry.children,
-                        defer_scaling, id == tree.root ? nullptr : &matrix);
+                        id == tree.root ? nullptr : &matrix);
         }
     }
 
-#if AIOI_X86_DNA_BRANCH_ROWS_AVX
-    __attribute__((target("avx,no-fma")))
-#endif
-    static void combine_lg(Buffer& dst, const double* left, const double* right,
-                           const Buffer& a, const Buffer& b,
-                           std::span<const Layout::ChildClasses> children) {
-        using Row = double __attribute__((vector_size(32)));
-        for (std::size_t row = 0; row < children.size(); ++row) {
-            const auto [l, r] = children[row];
-            Row product[5], peak{};
-#pragma GCC unroll 5
-            for (unsigned k = 0; k < 5; ++k) {
-                Row x, y;
-                std::memcpy(&x, left + 20*l + 4*k, sizeof(x));
-                std::memcpy(&y, right + 20*r + 4*k, sizeof(y));
-                product[k] = x*y;
-                peak = product[k] > peak ? product[k] : peak;
-            }
-            double maximum = 0;
-            for (unsigned k = 0; k < 4; ++k) maximum = std::max(maximum, peak[k]);
-            auto scale = a.scales[l] + b.scales[r];
-            if (maximum > 0) {
-#pragma GCC unroll 5
-                for (unsigned k = 0; k < 5; ++k) product[k] /= maximum;
-                scale += std::log(maximum);
-            } else scale = -std::numeric_limits<double>::infinity();
-            std::memcpy(dst.partials.data() + 20*row, product, sizeof(product));
-            dst.scales[row] = scale;
-        }
-    }
 #endif
 
     template<std::size_t States, std::size_t Categories, class CopyTransition>
@@ -4100,14 +4207,14 @@ struct SequenceLikelihood::FixedModelFit::PatternBand {
 #if AIOI_ORDERED_R4
                         if constexpr (States == 20 && Categories == 1) {
                             if (grouped) {
-                                combine_lg(dst, left_projected, right_projected, a, b, entry.children);
+                                combine_rows<20, false>(dst, left_projected, right_projected, a, b, entry.children);
                                 continue;
                             }
                         }
                         if constexpr (States == 4 && Categories == 1) {
                             if (grouped && parent_rows >= 32 && classes.root_classes.size() <= 2048 &&
                                 classes.root_classes.size() >= 512) {
-                                combine_dna(dst, left_projected, right_projected, a, b, entry.children, defer_scaling);
+                                combine_dna(dst, left_projected, right_projected, a, b, entry.children);
                                 continue;
                             }
                         }
@@ -4149,6 +4256,12 @@ struct SequenceLikelihood::FixedModelFit::PatternBand {
 #if AIOI_ORDERED_R4
                 if (States == 4 && projected_dna && length > short_transition_distance && std::isfinite(length)) {
                     fit_dna_transition(model, length, factors, cached);
+                } else if (States == 20 && frontier_end && !columns.empty() &&
+#if AIOI_X86_LG_BRANCH_PROFILE_AVX
+                           __builtin_cpu_supports("avx512f") &&
+#endif
+                           length > short_transition_distance && std::isfinite(length)) {
+                    fit_lg_transition(model, length, factors, columns, cached);
                 } else
 #endif
                     fill_cached_transition(model,length,factors,columns,std::span(cached,States*States));
@@ -4468,6 +4581,15 @@ struct SequenceLikelihood::FixedModelFit::Workspace {
             if (frontier) {
                 const auto cat = worker % 4;
                 const bool cut_worker = worker >= 4;
+#if AIOI_ORDERED_R4
+                // Both workers see the same rate. There is no cut to
+                // join when the consumer can compute the root directly.
+                if (model.rates[cat] == 0 && !has_log_categories &&
+                    tree.nodes.size() == 2 * kernel.taxa.size() - 1) {
+                    if (!cut_worker) first->identity_root<States>(kernel.patterns, cat);
+                    return;
+                }
+#endif
                 try {
                     first->prune_category<States>(tree, model, cat, factors, columns, log_categories,
                                                  cut_worker, &ready[cat], &errors[cat + 4]);
