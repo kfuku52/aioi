@@ -7,11 +7,28 @@ Supply a fixed, rooted species tree, a starting gene tree, a sequence
 alignment and a mapping from gene copies to species. For DNA, protein or
 standard-code codon data, aioi returns the fitted tree, scores and diagnostics.
 
-The default analysis uses an undated species tree. The DTLX model allows
-gene duplication, transfer, loss and local changes in tree topology (X1).
-X1 describes discordance without assigning a biological cause. A positive
-estimate can arise from copy-tree shape alone and does not establish
-incomplete lineage sorting.
+## Why gene trees can differ from species trees
+
+Thin lines trace gene lineages inside shaded species branches. The panels
+show duplication, transfer, loss and local discordance.
+[Four scenarios (PDF)](assets/readme/four-scenarios-compact.pdf)
+
+![A gains a second copy, A transfers a copy to C, B loses a copy, or genes a and c group together.](assets/readme/four-scenarios-compact.png)
+
+In the last panel, species A and B are sisters, but genes a and c are
+sisters. X1 allows this local rearrangement of the copy tree. Tree shape
+alone can yield a positive X1 estimate, so it cannot establish incomplete
+lineage sorting.
+
+![The same trees require one duplication and three losses under DL, one transfer and one loss under DTL, or one X1 block under DTLX.](assets/readme/discordance-dl-dtl-dtlx-compact.png)
+
+With all surviving copies detected, the minimum counts here are **4 events
+under DL**, **2 under DTL** and **1 under DTLX**.
+[Model comparison (PDF)](assets/readme/discordance-dl-dtl-dtlx-compact.pdf)
+
+Counts alone cannot rank these models. aioi combines sequence evidence
+with a sum over [possible histories](docs/guide.md#choose-which-events-to-allow)
+on the species tree, which is undated by default.
 
 ## Build and test
 
