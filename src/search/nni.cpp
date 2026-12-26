@@ -1474,7 +1474,11 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
               std::ranges::equal(substitution.empirical_exchangeabilities,detail::lg_exchangeabilities)));
         const bool local_spr_scoring=nni_scoring_eligible && taxa<1000;
         std::optional<detail::ZeroLengthSpr> zero_edges;
-        if(full_pattern_r4_spr && adaptive && options.spr_batching &&
+        // A confirmed zero is also exact for single-move DNA searches.
+        // Keep neutral reassociation exclusive to the grouped path.
+        const bool single_dna=taxa>=400 && taxa<1000 && substitution.states==4 && !options.spr_batching &&
+            options.spr_scoring_workers==8 && !detail::CpuBudget::cpu_limited();
+        if(full_pattern_r4_spr && adaptive && (options.spr_batching || single_dna) &&
            !options.mad_rooting && !model.local_msc && !MemoryBudget::current() && std::isfinite(original_score))
             zero_edges.emplace(current,seq.compressed_patterns());
         bool finite_midpoints=true;
@@ -1485,9 +1489,15 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                                    detail::SprBoundary* boundary=nullptr) {
             if(sequence_score && !std::isfinite(*sequence_score)) {
                 finite_midpoints=false;
-                if(*sequence_score==-std::numeric_limits<double>::infinity() && placement &&
-                   zero_edges && zero_edges->impossible(*placement))
-                    timing_count(TimingCounter::spr_impossible_sequences);
+                bool conflict=false;
+                if(*sequence_score==-std::numeric_limits<double>::infinity() && placement && zero_edges) {
+                    try {conflict=zero_edges->impossible(*placement);}
+                    catch(const std::bad_alloc&) {
+                        if(!single_dna) throw;
+                        zero_edges.reset();
+                    }
+                }
+                if(conflict) timing_count(TimingCounter::spr_impossible_sequences);
                 else sequence_score=nullptr;
             }
             if(!sequence_score) {
@@ -1523,7 +1533,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 // Within one zero-length component the sequence likelihood is
                 // unchanged. Keep ordinary summation for potential improvements
                 // and for ties near the batch acceptance threshold (1e-8).
-                if(placement && zero_edges &&
+                if(placement && options.spr_batching && zero_edges &&
                    result.score.sequence+score.reconciliation+score.parameter_prior<=original_score+5e-9 &&
                    std::abs(score.sequence-result.score.sequence)<5e-9 &&
                    zero_edges->same_component(*placement)) {
@@ -1737,6 +1747,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         std::optional<std::size_t> streamed_spr_total;
         std::size_t streamed_spr_prefix=0;
         bool recheck_small_spr_ranks=false;
+        bool ordinary_lg_replay=false;
         bool invalid_streamed_score=false;
         const auto component_refinements=std::min<std::size_t>(4,options.candidate_refinements);
         const std::array<std::size_t,3> shortlist_limits{
@@ -1889,7 +1900,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             const bool small_spr_batch=use_batches && !filter && small_spr_has_work(radius,has_placements,rescore!=nullptr);
             if(keep_ranked) recheck_small_spr_ranks=small_spr_batch;
             const bool batch_sequence=use_batches && (can_batch_spr(radius,size,lossless_broad) || small_spr_batch);
-            const bool medium_positive_spr=taxa<500 && fit_free_rate &&
+            const bool medium_positive_spr=taxa<500 && !(rescore && ordinary_lg_replay) && fit_free_rate &&
                 (substitution.states==4 || (taxa>=253 && substitution.states==20)) && substitution.rates.size()==4 &&
                 seq.site_block_patterns()==seq.pattern_count() && !MemoryBudget::current() &&
                 size && *size>=8192 && options.max_evaluations-result.evaluations>=8192 &&
@@ -2048,9 +2059,16 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             };
             auto grafts=model.eta>0 ? std::move(x1_grafts) : prepare_dtl_grafts(use_batches && (batch || budgeted_dtl_spr) &&
                 (size || radius==2 || radius==4) && !filter,radius,has_placements);
-            const bool can_screen=taxa>=400 && taxa<1000 && batch && grafts && !parallel &&
-                adaptive && options.spr_batching && fit_free_rate && options.candidate_refinements &&
-                model.eta==0 && !MemoryBudget::current() && std::isfinite(original_score);
+            const bool medium=taxa>=400 && taxa<1000 && batch && grafts && !parallel &&
+                adaptive && fit_free_rate && options.candidate_refinements &&
+                !MemoryBudget::current() && std::isfinite(original_score);
+            // These passes already use graft scores at the current eta.
+            // Enable pruning only after checking the actual projections.
+            const bool guarded=medium && !radius && keep_ranked && options.spr_scoring_workers==8 &&
+                ((single_dna && model.eta==0) ||
+                 (options.spr_batching && small_lg_spr && model.eta>0)) &&
+                batch->enable_medium_screen();
+            const bool can_screen=guarded || (medium && options.spr_batching && model.eta==0);
             // Full SPR scans can visit hundreds of millions of placements.
             // Only the rank prefixes, the original exploratory positions and
             // candidates eligible for greedy batching need to survive the scan.
@@ -2062,6 +2080,10 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             std::array<std::size_t,4> exploratory_ordinals{};
             std::size_t next_exploratory=exploratory_ordinals.size();
             if(compact_ranked && !rescore) {
+                // Below 500 tips the positive LG scan can create its
+                // sequence batch via X1 grafts alone. The old full-list
+                // replay requires independent batch eligibility.
+                ordinary_lg_replay=guarded && !batch_sequence;
                 streamed_spr_total=*size;
                 streamed_spr_prefix=ranked.size();
                 if(options.candidate_refinements) {
@@ -2097,7 +2119,10 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 support=large_dtl->lossless_spr_ancestors(current);
                 exact_support.emplace(*large_dtl,model.eta);
             }
-            if((compact_ranked && can_screen) || screen_large || check_sequence) ahead.emplace(candidates);
+            if((compact_ranked && can_screen) || screen_large || check_sequence) {
+                try {ahead.emplace(candidates);}
+                catch(const std::bad_alloc&) {if(!guarded) throw;}
+            }
             // Rebuild from the current rate generation, including on replay.
             // Boundary admission already checks the model, caches, budgets,
             // worker count and full-pattern workspace. Bind any extra
@@ -2233,7 +2258,10 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 // amortize setup across more targets for the same cut.
                 const auto width=finite_ranks && taxa>=8192 && options.spr_scoring_workers>=8 ?
                     std::size_t{480000} : (screen_large || check_sequence ? std::size_t{160000} : std::size_t{32768});
-                const auto limit=std::min(width,remaining);
+                // Seed all three heaps before amortizing the guarded
+                // residual and scale passes over wider cut panels.
+                const std::size_t panel_width=guarded ? (ready ? 131072 : 8192) : width;
+                const auto limit=std::min(panel_width,remaining);
                 if(finite_ranks) {
                     panel.reserve(limit);
                     floors.reserve(limit);
@@ -2347,6 +2375,10 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                         ahead.reset();
                         batch.reset();
                         std::vector<SprMove>().swap(panel);
+                        if(guarded) {
+                            std::vector<std::optional<ReconciliationScore>>().swap(fixed_scores);
+                            if(zero_edges) zero_edges.emplace(current,seq.compressed_patterns());
+                        }
                         detail::SprSequenceLikelihood::Filtered().swap(screened);
                         make_batch();
                         from_panel=false;
@@ -2357,10 +2389,10 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                             fallback();
                         }
                     } catch(const std::bad_alloc&) {
-                        if(!clade) throw;
+                        if(!clade && !guarded) throw;
                         fallback();
                     } catch(const std::system_error& e) {
-                        if(!clade || e.code()!=std::errc::resource_unavailable_try_again) throw;
+                        if((!clade && !guarded) || e.code()!=std::errc::resource_unavailable_try_again) throw;
                         fallback();
                     }
                 }

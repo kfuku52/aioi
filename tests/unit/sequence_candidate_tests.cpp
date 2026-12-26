@@ -3,6 +3,7 @@
 #include "aioi/detail/zero_length_spr.hpp"
 #include "aioi/detail/cpu_budget.hpp"
 #include "aioi/error.hpp"
+#include "aioi/memory.hpp"
 #include "aioi/timing.hpp"
 #include <bit>
 #include <cmath>
@@ -468,6 +469,183 @@ void check_medium_workers(bool aa, std::size_t tips) {
     }
 }
 
+void check_medium_ranking(bool protein) {
+    constexpr unsigned tips=504,sites=131;
+    auto tree=aioi::parse_newick(balanced(0,tips)+";",false);
+    const auto type=protein?aioi::Datatype::aa:aioi::Datatype::dna;
+    auto data=alignment(tips,protein,sites);
+    std::mt19937 rng(191);
+    unsigned tip=0;
+    for(auto id:aioi::postorder(tree)) {
+        auto& node=tree.nodes[id];
+        if(!node.leaf()) {
+            if(tip<=8) node.length=0.;
+            continue;
+        }
+        node.length=tip>=8 && tip%2==0 ? 0. : (tip%3==0 ? 1.e-6 : .08);
+        auto& row=data.masks.at(node.label);
+        for(auto& mask:row) mask=rng()%5<3 ? (protein?0xfffffu:15u) : (1u<<(rng()%(protein?20:4)));
+        ++tip;
+    }
+    auto patterns=aioi::compress_patterns(data);
+    patterns.weights[3]=7;
+    const auto sub=aioi::make_substitution(aioi::parse_model(protein?"LG+R4":"GTR+R4",type),type);
+    using Scorer=aioi::detail::SprSequenceLikelihood;
+    Scorer reference(tree,patterns,sub,0,8),batch(tree,patterns,sub,0,8);
+    {
+        aioi::detail::CpuBudget cpu(3600.);
+        expect(!batch.enable_medium_screen(),"CPU budget admitted medium SPR screen");
+    }
+    {
+        aioi::MemoryPlan plan;
+        plan.limit=std::numeric_limits<std::size_t>::max();
+        aioi::MemoryBudget memory(plan);
+        expect(!batch.enable_medium_screen(),"Memory budget admitted medium SPR screen");
+    }
+    expect(batch.enable_medium_screen(),"Medium SPR guard rejected safe projections");
+    aioi::detail::ZeroLengthSpr zeros(tree,patterns);
+    aioi::SprCandidates cursor(tree);
+    std::vector<aioi::SprMove> moves(24577);
+    std::vector<double> floors(moves.size());
+    for(auto& move:moves) {
+        expect(cursor.next_deferred(),"Missing guarded medium SPR move");
+        move=cursor.move();
+    }
+    // Use the ordinary full-cut scorer, including the short last block.
+    std::vector<double> all;
+    for(auto m:moves) all.push_back(reference.score(m.pruned,m.target).value());
+    {
+        auto tick=+[] {static double now=0.;return ++now;};
+        aioi::detail::CpuBudget wall({},aioi::detail::process_cpu_seconds,2.5,tick);
+        expect(!batch.filter(moves,floors),"Published interrupted medium panel");
+    }
+    std::size_t removed=0,conflicts=0,neutral=0;
+    aioi::TimingSession timing(true);
+    // First resolve certified conflicts, then replay without shortcuts.
+    // A neutral attachment must never inherit the sentinel score.
+    for(unsigned pass=0;pass<2;++pass) {
+        for(std::size_t i=0;i<moves.size();++i) {
+            const auto k=(i+pass)%5;
+            floors[i]=k==0?-INFINITY:k==1?all[i]:k==2?all[i]+1.e-7:0.;
+        }
+        const auto kept=pass ? batch.filter(moves,floors).value() :
+            batch.filter_zero_edges(moves,floors,zeros,-123.).value();
+        expect(kept.size()==moves.size(),"Short guarded medium panel");
+        for(std::size_t i=0;i<moves.size();++i) {
+            if(zeros.impossible(moves[i])) {
+                expect(kept[i] && *kept[i]==-INFINITY,"Lost explicit SPR conflict");
+                ++conflicts;
+            }
+            if(zeros.same_component(moves[i])) ++neutral;
+            if(kept[i]) exact(*kept[i],all[i]);
+            else {
+                expect(all[i]+1.e-6<floors[i],"Removed protected medium SPR rank");
+                ++removed;
+            }
+        }
+    }
+    if(protein) expect(timing.counters()[static_cast<std::size_t>(aioi::TimingCounter::spr_lg_early_targets)]>0,
+                       "Missing medium LG target bounds");
+    expect(removed && conflicts && neutral,"Incomplete guarded medium coverage");
+    auto tiny=tree;
+    tiny.nodes[tiny.nodes[tiny.root].children[0]].length=1.e-18;
+    expect(!Scorer(tiny,patterns,sub,0,8).enable_medium_screen(),"Unsafe source matrix admitted");
+}
+
+// A long stem above a small variable clade. Most placements differ in
+// topology, some change only the log scales and others change the root.
+void check_sparse_spr_partials() {
+    constexpr unsigned tips=512,sites=259;
+    auto shape=balanced(0,32);
+    for(unsigned i=32;i<96;++i) shape="("+shape+",g"+std::to_string(i)+":0):0";
+    auto tree=aioi::parse_newick("("+shape+","+balanced(96,tips)+");",false);
+    auto data=alignment(tips,false,sites);
+    std::mt19937 rng(691);
+    for(auto& node:tree.nodes) if(node.parent) node.length=0.;
+    unsigned tip=0;
+    for(auto id:aioi::postorder(tree)) {
+        auto& node=tree.nodes[id];
+        if(!node.leaf()) continue;
+        auto& row=data.masks.at(node.label);
+        for(unsigned j=0;j<sites;++j) {
+            row[j]=1u<<(j%4);
+            if(tip>=96 && rng()%64==0) row[j]=rng()%2 ? 15u : (5u|row[j]);
+        }
+        if(tip==5 || tip==17 || tip==48 || tip%17==16) {
+            node.length=tip==5 ? 1.e-12 : .001;
+            row[tip%sites]=1u<<((tip%sites+1)%4);
+        }
+        if(tip==22 || tip==23) {
+            row.back()=8u;
+            tree.nodes[*node.parent].length=.01;
+        }
+        ++tip;
+    }
+    const auto model=aioi::parse_model("GTR+R4",aioi::Datatype::dna);
+    // Equal categories make it easy to recover identical normalized
+    // partials above a changed positive edge with a different log scale.
+    aioi::SubstitutionParameters equal;
+    equal.free_rate_rates={1.,1.,1.,1.};
+    equal.free_rate_weights={.25,.25,.25,.25};
+    auto sub=aioi::make_substitution(model,aioi::Datatype::dna,equal);
+    aioi::SequenceLikelihood ordinary(data,sub,true,true),cached(data,sub,true,true);
+    cached.set_model_fit_workers(8);
+    expect(cached.pattern_count()>=256,"Missing sparse SPR patterns");
+    aioi::TimingSession timing(true);
+    const auto partials=[&]{return timing.counters()[static_cast<std::size_t>(aioi::TimingCounter::sequence_partials)];};
+    std::size_t saved=0,finite=0,conflicts=0,changed=0;
+    double last=-INFINITY;
+    for(unsigned pass=0;pass<2;++pass) {
+        aioi::SprCandidates cursor(tree,pass?4:0);
+        for(unsigned i=0;i<160;++i) {
+            expect(cursor.next(),"Missing deep SPR candidate");
+            if(i%13==5) continue;
+            if(i==52) {
+                aioi::SubstitutionParameters parameters;
+                parameters.free_rate_rates={.2,.6,1.2,3.4};
+                parameters.free_rate_weights={.1,.4,.3,.2};
+                sub=aioi::make_substitution(model,aioi::Datatype::dna,parameters);
+                ordinary.set_substitution(sub);
+                cached.set_substitution(sub);
+            }
+            if(i==90) {ordinary.release_workspace();cached.release_workspace();}
+            const auto initial=partials();
+            const auto expected=ordinary.evaluate(cursor.tree());
+            const auto start=partials();
+            std::optional<aioi::detail::CpuBudget> cpu;
+            std::optional<aioi::MemoryBudget> memory;
+            if(i==20) cpu.emplace(3600.);
+            if(i==65) {
+                aioi::MemoryPlan plan;
+                plan.limit=std::numeric_limits<std::size_t>::max();
+                memory.emplace(plan);
+            }
+            const auto actual=cached.evaluate(cursor.view());
+            const auto used=partials()-start;
+            exact(actual,expected);
+            expect(used<=start-initial,"Extra SPR pruning work");
+            if(cpu || memory) expect(used==start-initial,"SPR partial reuse under a resource cap");
+            saved+=start-initial-used;
+            if(used<start-initial && std::isfinite(last) && std::isfinite(actual) &&
+               std::abs(last-actual)>1.e-6) ++changed;
+            last=actual;
+            if(std::isfinite(actual)) ++finite;
+            else ++conflicts;
+            if(i%43==0) {
+                exact(actual,cached.evaluate(cursor.view()));
+                close(actual,aioi::reference_sequence_log_likelihood(cursor.tree(),cached.compressed_patterns(),sub));
+            }
+        }
+    }
+    expect(finite && conflicts,"Missing finite or conflicting SPR placements");
+#if defined(__linux__) && defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__) && \
+    __GNUC__==13 && defined(NDEBUG) && !defined(__FAST_MATH__)
+    expect(saved>0,"No SPR ancestor reuse on the ordered CPU backend");
+#endif
+    if(saved) expect(changed>0,"No changed SPR scale below a reused ancestor");
+    std::cout<<"Sparse SPR rechecks "<<finite<<" finite, "<<conflicts<<" impossible, "<<changed<<" changed, "<<saved<<" partials reused\n";
+}
+
 void check_local_lg_reuse() {
     constexpr unsigned tips=4099,sites=19;
     auto tree=aioi::parse_newick(balanced(0,tips)+";",false);
@@ -579,6 +757,9 @@ int main() {try {
     check_medium_workers(true,400);
     check_medium_workers(false,500);
     check_medium_workers(true,500);
+    check_medium_ranking(false);
+    check_medium_ranking(true);
+    check_sparse_spr_partials();
     check_large_local_spr(false,8);
     check_large_local_spr(false,32);
     if(aioi::detail::SprSequenceLikelihood::supports_large_local(20)) {

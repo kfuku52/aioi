@@ -1517,6 +1517,55 @@ std::shared_ptr<const FixedRootPartials> plan_fixed_root(
 
 }
 struct SequenceLikelihood::Impl {
+    // A stable CPU buffer can be reused above an SPR edit even when its
+    // subtree token changed. Keep the ordered children and lengths from
+    // the last write, scoped to one cursor, model and pruning kernel.
+    struct SprPartialCheck {
+        struct Inputs {
+            std::size_t left=0,right=0;
+            double first=0.,second=0.;
+            bool operator==(const Inputs&) const = default;
+        };
+        std::vector<Inputs> rows;
+        std::vector<double> partials;
+        bool parallel=false;
+
+        std::size_t plan(std::span<const BeagleOperation> ops,std::span<const double> lengths,
+                         std::size_t tips,std::size_t sites,bool partitioned) {
+            if(parallel!=partitioned) rows.clear();
+            parallel=partitioned;
+            try {
+                rows.resize(tips);
+                // Stable tip and internal buffer IDs below 2 * tips.
+                std::array<bool,2000> dirty{};
+                std::size_t tail=0,identities=0;
+                for(const auto& op:ops) {
+                    const Inputs now{
+                        static_cast<std::size_t>(op.child1Partials),
+                        static_cast<std::size_t>(op.child2Partials),
+                        lengths[static_cast<std::size_t>(op.child1TransitionMatrix)],
+                        lengths[static_cast<std::size_t>(op.child2TransitionMatrix)]};
+                    const auto dest=static_cast<std::size_t>(op.destinationPartials);
+                    auto& old=rows[dest-tips];
+                    // In postorder a join of two dirty paths, a new pair
+                    // of operands or a changed matrix ends the chain.
+                    if(old==now && dirty[now.left]!=dirty[now.right]) ++tail;
+                    else tail=0;
+                    dirty[dest]=true;
+                    old=now;
+                    identities+=now.first==0. || now.second==0.;
+                }
+                // Cost gates only. Allow two more projections to remove
+                // differences before testing at least eight ancestors.
+                if(tail<10 || identities<4) return ops.size();
+                partials.resize(2*16*sites);
+                return ops.size()-tail+2;
+            } catch(const std::bad_alloc&) {
+                rows.clear();
+                return ops.size();
+            }
+        }
+    } spr_check;
     struct FailureGuard {
         Impl& owner;
         bool release_on_failure=true;
@@ -3082,6 +3131,7 @@ struct SequenceLikelihood::Impl {
         if(handle>=0) {beagleFinalizeInstance(handle);handle=-1;}
         row_pad_upload=nullptr;
         auto drop=[](auto& values) noexcept {std::decay_t<decltype(values)> empty;values.swap(empty);};
+        drop(spr_check.rows);drop(spr_check.partials);
         drop(matrix_lengths);drop(native_lengths);drop(dependencies);drop(node_tokens);
         drop(compact_root_pending);drop(compact_tips);
         drop(beagle_keys);drop(native_keys);drop(leaf_labels);drop(buffer_layout);
@@ -6996,7 +7046,14 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
     matrices_timing.reset();
     std::optional<TimingScope> pruning_timing;
     if(fit_timing!=TimingPhase::count) pruning_timing.emplace(TimingPhase::fit_prune);
-    timing_count(TimingCounter::sequence_partials,operations.size());
+    auto& check=impl_->spr_check;
+    const auto sites=patterns.weights.size();
+    const bool probe=same_owner && subtree_scales && tips>=500 && tips<1000 &&
+        !view->spr_edits_.empty() && impl_->synchronous_scalar_dna &&
+        s.states==4 && s.free_rate && s.rates.size()==4 && sites<=8192 &&
+        operations.size()>10 && !MemoryBudget::current() && !detail::CpuBudget::cpu_limited() &&
+        ordered_scale_group_environment();
+    if(!probe) check.rows.clear();
     const int root=buffer[tree.root];
     int cumulative=tips-1;
     if(!subtree_scales||root<tips) checked(beagleResetScaleFactors(impl_->handle,cumulative),"reset scale");
@@ -7035,14 +7092,35 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
                 workers.reset();
             }
         }
-        if(partitioned && workers) {
-            if(auto* timing=TimingSession::current()) timing->note_concurrency(BeagleCandidatePruning::width);
-            workers->update(operations);
+        const bool parallel=partitioned && workers;
+        if(parallel) {
+            if(auto* session=TimingSession::current()) session->note_concurrency(BeagleCandidatePruning::width);
             if(partitioned_branch) impl_->branch_rescore_workers_used=BeagleCandidatePruning::width;
             if(nni_endpoints) impl_->nni_rescore_workers_used=BeagleCandidatePruning::width;
             if(partitioned_fit) impl_->model_fit_workers_used=std::max(impl_->model_fit_workers_used,
                                                                       BeagleCandidatePruning::width);
-        } else checked(beagleUpdatePartials(impl_->handle,operations.data(),static_cast<int>(operations.size()),BEAGLE_OP_NONE),"scaled pruning");
+        }
+        const auto update=[&](std::span<const BeagleOperation> batch) {
+            timing_count(TimingCounter::sequence_partials,batch.size());
+            if(parallel) workers->update(batch);
+            else checked(beagleUpdatePartials(impl_->handle,batch.data(),static_cast<int>(batch.size()),BEAGLE_OP_NONE),"scaled pruning");
+        };
+        const auto split=probe ?
+            check.plan(operations,impl_->matrix_lengths,patterns.taxa.size(),sites,parallel) : operations.size();
+        if(split==operations.size()) update(operations);
+        else {
+            const int pivot=operations[split-1].destinationPartials;
+            auto* before=check.partials.data();
+            auto* after=before+16*sites;
+            checked(beagleGetPartials(impl_->handle,pivot,BEAGLE_OP_NONE,before),"previous SPR partials");
+            update(std::span(operations).first(split));
+            checked(beagleGetPartials(impl_->handle,pivot,BEAGLE_OP_NONE,after),"updated SPR partials");
+            // Equality across *every* state, rate and pattern leaves all
+            // ancestor partials and local scales unchanged. Subtree scale
+            // totals below still include every operation in postorder.
+            if(std::memcmp(before,after,16*sites*sizeof(double))!=0)
+                update(std::span(operations).subspan(split));
+        }
     }
     if(subtree_scales) {
         // The postorder partial operations visit each changed subtree after its

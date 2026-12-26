@@ -74,6 +74,9 @@ public:
     // Score an ordered list of legal unrestricted placements. Every site
     // and edge uses the same arithmetic as the ordinary broad scorer.
     std::optional<std::vector<double>> score_selected(std::span<const SprMove> moves);
+    // Check full and half projections before enabling guarded ranked
+    // panels on medium trees. An unavailable guard keeps ordinary scoring.
+    bool enable_medium_screen();
     // Certify the stored source matrices and require per-cut scale and
     // fused-edge checks before any high-rate clade rejection.
     bool enable_high_rate_guard(const Tree&,const Substitution&);
@@ -85,6 +88,8 @@ public:
     bool filter_intervals(SprIntervals&);
     // Keep original panel indices for ranking. Both the zero-edge screen
     // and the inherited score must describe this workspace's source tree.
+    // Guarded medium panels resolve only conflicts. Neutral moves retain
+    // the original midpoint arithmetic for ranking.
     std::optional<Filtered> filter_zero_edges(std::span<const SprMove>,std::vector<double> floors,
                                               ZeroLengthSpr&,double inherited);
 private:

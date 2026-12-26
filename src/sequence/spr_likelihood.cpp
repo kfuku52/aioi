@@ -644,9 +644,11 @@ struct SprSequenceLikelihood::Impl {
     unsigned workers_used=1;
     bool cache_sparse_outside=false;
     bool lg_certificates=false;
+    bool medium_screen=false;
     bool dna_panel_reuse=false;
     virtual ~Impl()=default;
     virtual bool filter_intervals(SprIntervals&)=0;
+    virtual bool enable_medium_screen()=0;
     virtual bool enable_high_rate_guard(const Tree&,const Substitution&)=0;
     virtual std::optional<double> score(NodeId cut,NodeId target,std::size_t remaining)=0;
     virtual std::optional<std::vector<double>> score_selected(
@@ -1086,6 +1088,25 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             }
         return true;
     }
+    bool enable_medium_screen() override {
+        if(radius || requested_workers!=8 || patterns.taxa.size()<400 || patterns.taxa.size()>=1000 ||
+           !model.free_rate || MemoryBudget::current() || CpuBudget::cpu_limited() ||
+           std::fegetround()!=FE_TONEAREST ||
+           (States==20 && !std::ranges::equal(model.empirical_exchangeabilities,lg_exchangeabilities)))
+            return false;
+        volatile double tiny=std::numeric_limits<double>::denorm_min();
+        const auto probability=[](double x){return x>=1.e-5 && x<=1.;};
+        if(!(tiny+tiny>tiny) || !std::ranges::all_of(model.weights,probability) ||
+           !std::ranges::all_of(model.frequencies,probability)) return false;
+        for(auto id:order) {
+            if(id%256==0 && CpuBudget::expired()) return false;
+            if(id!=tree.root && tree.nodes[id].length!=0. && !safe_projection(edge[id])) return false;
+        }
+        try {scales.resize(full.size());}
+        catch(const std::bad_alloc&) {return false;}
+        medium_screen=true;
+        return true;
+    }
     bool enable_high_rate_guard(const Tree& source,const Substitution& substitution) override {
         if(States!=4 || radius || has_zero_edge || &source!=&tree || &substitution!=&model) return false;
         // Normalized R4 and positive weights also bound effective distances
@@ -1211,8 +1232,12 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             site_mass=std::accumulate(patterns.weights.begin(),patterns.weights.end(),0.);
         }
         const auto p=*tree.nodes[cut.node].parent;
+        const bool positive_stem=tree.nodes[cut.node].length!=0.;
+        const auto& pair=tree.nodes[p].children;
+        const auto sibling=pair[pair[0]==cut.node];
+        const bool identity=medium_screen && tree.nodes[p].length==0. && tree.nodes[sibling].length==0.;
         const bool safe=scales.empty() || ((protected_edges.empty() || !protected_edges[cut.node]) &&
-            tree.nodes[cut.node].length!=0. && safe_projection(cut.sibling_edge));
+            (identity || ((positive_stem || medium_screen) && safe_projection(cut.sibling_edge))));
         std::vector<double> path(tree.nodes.size());
         // The traversal is parent-first. The suppressed parent contributes
         // a new sibling edge, which must not use its original matrix.
@@ -1227,9 +1252,14 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             const double above=path[fused?*tree.nodes[p].parent:parent];
             path[id]=above+error.reversal;
             auto& floor=cut.minimum[id];
+            // A positive stem supplies every state, even on an identity
+            // target. For a zero stem and positive target, the midpoint
+            // can take the peak stem state via two entries >= 1e-12 and
+            // a frequency >= 1e-5. Keep two identities for full scoring.
+            const bool supported=tree.nodes[id].length!=0. || (medium_screen && positive_stem);
             if(!scales.empty() && std::isfinite(floor) &&
                (!safe || (!protected_edges.empty() && protected_edges[id]) ||
-                tree.nodes[id].length==0. || !(above+error.split<.5))) floor=-INFINITY;
+                !supported || !(above+error.split<.5))) floor=-INFINITY;
             if(std::isfinite(floor)) floor-=site_mass*(above+error.split+sum_pad);
         }
     }
@@ -1989,7 +2019,9 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             }
             seen_large_panel=true;
         }
-        if(!cached_sites && !floors.empty() && selected.size()>=4096 &&
+        // Wide medium panels amortize source preparation without adding
+        // the optional 1 GiB bank to a formerly unfiltered search.
+        if(!medium_screen && !cached_sites && !floors.empty() && selected.size()>=4096 &&
            patterns.taxa.size()<1000 && !MemoryBudget::current() && !radius)
             allocate_site_cache(1024ull*1024*1024);
         if(try_cache_sites && selected.empty() && remaining>=1'000'000 &&
@@ -2124,7 +2156,11 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         // The first dense pass of a large LG panel can build the byte
         // table before releasing its projected rows. Later sparse passes
         // may read that table but cannot rebuild it from partial rows.
-        const bool focus_lg=lg_panel && lg_certificates && (!saved_ready || target_ready);
+        // Guarded medium panels always prepare dense source rows.
+        const bool medium_lg=medium_screen && States==20 && requested.size()>=8192 &&
+            patterns.masks.size()>=128 && medium_team && team_size==8 &&
+            cuts.size()<=(64ull<<20)/sizeof(Penalty)/patterns.masks.size();
+        const bool focus_lg=medium_lg || (lg_panel && lg_certificates && (!saved_ready || target_ready));
         // Reuse the interval bound on selected DNA panels. The source
         // picks a class for tightness. All four terms still enter each
         // cut's residual and every actual score.
@@ -2135,8 +2171,8 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         // The ordinary path requires both projections for every block. A 128 MiB
         // byte table on a binary tree this large permits at most 8,192
         // patterns, so accumulated reductions fit in 32 bits.
-        bool hints=!floors.empty() && parallel_broad && !cache_full_only && !MemoryBudget::current() &&
-            patterns.taxa.size()>=8192 &&
+        bool hints=!floors.empty() && !cache_full_only && !MemoryBudget::current() &&
+            (medium_lg || (parallel_broad && patterns.taxa.size()>=8192)) &&
             (focus ||
              (scales.empty() && sites_ready.size()==order_blocks.size())) &&
             patterns.masks.size()<=8192 && patterns.masks.size()<=(128ull<<20)/padded_nodes(order.size()) &&
@@ -2642,6 +2678,7 @@ SprSequenceLikelihood::SprSequenceLikelihood(const Tree& t,const Patterns& p,con
     else invalid("SPR midpoint scoring requires DNA or protein states");
 }
 SprSequenceLikelihood::~SprSequenceLikelihood()=default;
+bool SprSequenceLikelihood::enable_medium_screen() {return impl_->enable_medium_screen();}
 bool SprSequenceLikelihood::enable_high_rate_guard(const Tree& tree,const Substitution& model) {
     return impl_->enable_high_rate_guard(tree,model);
 }
@@ -2673,7 +2710,7 @@ std::optional<SprSequenceLikelihood::Filtered> SprSequenceLikelihood::filter_zer
     for(std::size_t i=0;i<moves.size();++i) {
         const auto move=moves[i];
         if(screen.impossible(move)) result[i]=-std::numeric_limits<double>::infinity();
-        else if(screen.same_component(move)) result[i]=inherited;
+        else if(!impl_->medium_screen && screen.same_component(move)) result[i]=inherited;
         else {
             floors[pending.size()]=floors[i];
             pending.push_back(move);

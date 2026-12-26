@@ -230,6 +230,42 @@ void compare(const SearchResult& a,const SearchResult& b) {
     }
 }
 
+// A local single-move pass has no rank screen. Exact zero conflicts
+// alone can avoid a second likelihood traversal after the midpoint.
+void single_dna_conflicts() {
+    Fixture x(512);
+    for(unsigned i=0;i<512;++i) x.mapping.at("g"+std::to_string(i))="g"+std::to_string(i%32);
+    for(NodeId id=0;id<x.tree.nodes.size();++id)
+        if(x.tree.nodes[id].parent && id%3==0) x.tree.nodes[id].length=1.e-6;
+    x.data.sites=x.data.columns=10;
+    std::mt19937 rng(57);
+    for(auto& [label,row]:x.data.masks) {
+        row.resize(x.data.sites);
+        for(auto& mask:row) mask=rng()%5<2 ? (1u<<(rng()%4)) : 15u;
+    }
+    auto run=[&](unsigned workers) {
+        auto options=x.options;
+        options.spr_scoring_workers=workers;
+        options.optimize_branches=true;
+        options.spr_adaptive_fitting=options.spr_expand_on_stall=true;
+        options.nni_batching=options.spr_batching=false;
+        options.branch_iterations=2;
+        options.max_evaluations=100000;
+        UndatedDtl dtl(x.species,x.quality,x.mapping,{.1,.03,.2});
+        SequenceLikelihood seq(x.data,x.model);
+        SearchModel model{seq,&dtl,0.,{},{}};
+        model.fit_sequence_parameters=[](const auto&,auto&,auto&,auto){return true;};
+        TimingSession timing(true);
+        auto result=search_joint(x.tree,model,options);
+        const auto conflicts=timing.counters()[static_cast<std::size_t>(TimingCounter::spr_impossible_sequences)];
+        require((conflicts>0)==(workers==8) && result.stop_reason=="max-rounds" &&
+                !timing.counters()[static_cast<std::size_t>(TimingCounter::spr_dominated_bounds)],
+                "Single DNA conflict dispatch or budget changed");
+        return result;
+    };
+    compare(run(7),run(8));
+}
+
 // Exercise the same factory used after a fit, including unsupported and
 // numerically unsafe rate generations. None may supply pruning thresholds.
 void clade_guards(const Fixture& x) {
@@ -1135,6 +1171,7 @@ void activated_screen() {
 int main() try {
     Fixture x;
     admission(x);
+    single_dna_conflicts();
     clade_guards(x);
     clade_hierarchy(x);
     clade_replay(x);
