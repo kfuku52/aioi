@@ -1,0 +1,338 @@
+--- a/src/reconciliation/undated.cpp
++++ b/src/reconciliation/undated.cpp
+@@ -373,0 +374,142 @@
++
++    // Private to a single positive-transfer worker and root scan. The scalar
++    // LRU can select either ordering of an unordered mapped clade. Name the
++    // actual numerical inputs it selected, including the grandchildren used
++    // for rotations. Never infer numerical identity from the shape alone.
++    struct ProfileReplay {
++        using Token=std::uint64_t;
++        using Key=std::array<Token,7>;
++        struct Hash {
++            std::size_t operator()(const Key& key) const noexcept {
++                Token h=0;
++                for(auto x:key) h=h*0x9e3779b97f4a7c15ULL+x;
++                return h^(h>>32);
++            }
++        };
++        static constexpr std::size_t max_mixtures=8192;
++        std::unordered_map<Key,Value,Hash> mixtures;
++        std::array<Token,16> columns{};
++        std::array<Token,62> tips{};
++        bool full=false;
++
++        // Ordinary tokens stay unique. A displaced alias only loses reuse.
++        // The constant flag follows observations, cherries and raw joins
++        // whose two operands are themselves independent of eta.
++        struct Alias {Token token=0,original=0;bool constant=false;};
++        std::array<Alias,32768> aliases{};
++        Alias version(Token token) const {
++            const auto& slot=aliases[token%aliases.size()];
++            return slot.token==token?slot:Alias{token,token,false};
++        }
++        void alias(Token token,Token original,bool constant) {
++            aliases[token%aliases.size()]={token,original,constant};
++        }
++        struct Raw {Pair inputs;Value held;};
++        std::array<Raw,2048> raw{};
++        Raw* constant_pair(Pair key,Pair& inputs) {
++            const auto a=version(key.first),b=version(key.second);
++            if(!a.constant || !b.constant) return nullptr;
++            inputs={a.original,b.original};
++            return &raw[TokenHash{}(inputs)%raw.size()];
++        }
++        // Keep the early columns (starts and repeated boundary steps).
++        // A stream of unique interpolation points cannot displace them.
++        bool admit(Token eta) {
++            for(auto& x:columns) {
++                if(x==eta) return true;
++                if(!x) {x=eta;return true;}
++            }
++            return false;
++        }
++        Value* lookup(NodeId id,const Tree& tree,const Impl& p,const std::vector<Value>& f,
++                      Token eta,bool admitted) {
++            const auto& c=tree.nodes[id].children;
++            const bool cherry=tree.nodes[c[0]].leaf() && tree.nodes[c[1]].leaf();
++            auto operand=[&](NodeId node) {
++                const auto token=f[node]->token;
++                if(!tree.nodes[node].leaf()) return version(token).original;
++                auto& tip=tips[p.dependencies[node].species];
++                if(!tip) tip=token;
++                alias(token,tip,true);
++                return tip;
++            };
++            // Zero is never an operand token. Empty grandchild slots and
++            // distinct leaf identities retain the latent X1 divisors.
++            Key key{cherry?0:eta};
++            for(unsigned side=0;side<2;++side) {
++                key[1+3*side]=operand(c[side]);
++                const auto& gc=tree.nodes[c[side]].children;
++                for(unsigned k=0;k<gc.size();++k) key[2+3*side+k]=operand(gc[k]);
++            }
++            if(!cherry && !admitted) return nullptr;
++            if(!full && mixtures.size()<max_mixtures) {
++                try {return &mixtures[key];}
++                catch(const std::bad_alloc&) {full=true;}
++            }
++            const auto it=mixtures.find(key);
++            return it==mixtures.end()?nullptr:&it->second;
++        }
++        std::size_t bytes() const {
++            // Charge even shared owners in full.
++            auto total=sizeof(*this)+mixtures.bucket_count()*sizeof(void*);
++            for(const auto& entry:mixtures) {
++                total+=sizeof(entry)+64;
++                if(entry.second) total+=inside_bytes(entry.second->inside);
++            }
++            for(const auto& entry:raw) if(entry.held) total+=inside_bytes(entry.held->inside);
++            return total;
++        }
++    };
++    mutable std::unique_ptr<ProfileReplay> profile_replay;
++    mutable bool replay_unavailable=false;
++    ProfileReplay* prepare_profile_replay() const {
++        if(!profile_replay && !replay_unavailable) {
++            try {
++                auto replay=std::make_unique<ProfileReplay>();
++                replay->mixtures.reserve(ProfileReplay::max_mixtures);
++                profile_replay=std::move(replay);
++            } catch(const std::bad_alloc&) {
++                replay_unavailable=true;
++            }
++        }
++        return profile_replay.get();
++    }
++
++    // Skipping B arithmetic must still advance the mixed B/F LRU, even
++    // for temporary inner rotations. Enter its ordinary dense row charge
++    // and fresh token. A later consumer can form B from the same ordered
++    // operands on demand, preserving the token used in outer keys.
++    std::uint64_t defer_raw(Pair key,InsideCacheLimits limits) const {
++        if(const auto it=compact_raw.find(key);it!=compact_raw.end()) {
++            touch_cache(it->second.position);
++            ++cache_stats.raw_join_hits;
++            timing_count(TimingCounter::dtl_raw_hits);
++            return it->second.value->token;
++        }
++        // Empty values mark a deferred dense row. A computed zero-mass B
++        // always has all n states. Leave the storage available for refills.
++        if(auto row=recycle_raw(key,limits,[](Inside& inside) {inside.values.clear();}))
++            return row->token;
++        auto row=std::make_shared<CachedInside>();
++        row->token=next_token++;
++        row->inside.values.reserve(n);
++        row->inside.counts.resize(leaf_index.size());
++        const auto bytes=inside_bytes(row->inside)+n*sizeof(double)+sizeof(Pair)+128;
++        reserve_cache(bytes,limits);
++        auto& entry=compact_raw.emplace(key,RawEntry{row,{}}).first->second;
++        cache_stats.bytes+=bytes;
++        remember_cache(true,key,bytes,entry.position);
++        return row->token;
++    }
++    void defer_terms(const Tree& tree,NodeId id,const std::vector<Value>& f,InsideCacheLimits limits) const {
++        const auto& children=tree.nodes[id].children;
++        defer_raw({f[children[0]]->token,f[children[1]]->token},limits);
++        for(unsigned side=0;side<2;++side) {
++            const auto& grandchildren=tree.nodes[children[side]].children;
++            for(unsigned first=0;first<grandchildren.size();++first) {
++                const auto pair=defer_raw({f[grandchildren[first]]->token,f[children[1-side]]->token},limits);
++                defer_raw({pair,f[grandchildren[1-first]]->token},limits);
++            }
++        }
++    }
++
+@@ -445,0 +588 @@
++        profile_replay.reset();replay_unavailable=false;
+@@ -511 +654,2 @@
+-    Value recycle_raw(const Pair& key,const Inside& u,const Inside& v,InsideCacheLimits limits) const {
++    template<class Fill>
++    Value recycle_raw(const Pair& key,InsideCacheLimits limits,Fill fill) const {
+@@ -519 +663 @@
+-        if(old.values.size()!=n || old.counts.size()!=u.counts.size()) return {};
++        if((!old.values.empty() && old.values.size()!=n) || old.counts.size()!=leaf_index.size()) return {};
+@@ -525 +669 @@
+-            join_into<false>(*this,row.inside,u,v,false,CopyCountStorage::dense,key.first,key.second,{},{});
++            fill(row.inside);
+@@ -2693,0 +2838 @@
++    if(p.profile_replay) bytes+=p.profile_replay->bytes();
+@@ -4307,0 +4453,15 @@
++    // The contraction guard prevents the nine-column screen on these
++    // passes. Restrict the extra workspace to the medium, default-cache
++    // worker. Keep it across zero endpoints but release it under limits.
++    Impl::ProfileReplay* replay=nullptr;
++    constexpr std::size_t min_tips=400,max_tips=600;
++    if(recycle && impl_->hidden_bound>=.8 && impl_->tree_solver &&
++       tree.nodes.size()>=2*min_tips-1 && tree.nodes.size()<=2*max_tips-1 &&
++       !detail::CpuBudget::cpu_limited() && std::fegetround()==FE_TONEAREST)
++        replay=impl_->prepare_profile_replay();
++    else if(impl_->profile_replay && (eta>0 || MemoryBudget::current() ||
++            requested_limits.entries!=default_inside_limits.entries ||
++            requested_limits.bytes!=default_inside_limits.bytes ||
++            root_limits.entries!=default_root_limits.entries || root_limits.bytes!=default_root_limits.bytes))
++        impl_->profile_replay.reset();
++    const bool admitted=replay && replay->admit(bits);
+@@ -4327 +4487,14 @@
+-            if(eta>0 && !retain_deep_clades) {const auto found=impl_->compact_raw.find(key);if(found!=impl_->compact_raw.end()) {impl_->touch_cache(found->second.position);++impl_->cache_stats.raw_join_hits;timing_count(TimingCounter::dtl_raw_hits);return found->second.value;}}
++            if(eta>0 && !retain_deep_clades) {
++                const auto found=impl_->compact_raw.find(key);
++                if(found!=impl_->compact_raw.end()) {
++                    auto& entry=found->second;
++                    if(impl_->small_profile_worker && entry.value->inside.values.empty()) {
++                        entry.value->inside=join_impl(u->inside,v->inside,false,count_storage,
++                            use_token_means?u->token:0,use_token_means?v->token:0);
++                        ++score.bilinear_operations;++impl_->cache_stats.joins;timing_count(TimingCounter::dtl_joins);
++                    }
++                    impl_->touch_cache(entry.position);
++                    ++impl_->cache_stats.raw_join_hits;timing_count(TimingCounter::dtl_raw_hits);
++                    return entry.value;
++                }
++            }
+@@ -4335 +4508,13 @@
+-            ++score.bilinear_operations;++impl_->cache_stats.joins;timing_count(TimingCounter::dtl_joins);
++            Impl::Pair inputs;
++            auto* record=replay?replay->constant_pair(key,inputs):nullptr;
++            const auto* saved=record && record->held && record->inputs==inputs ? &record->held->inside : nullptr;
++            if(!saved) {
++                ++score.bilinear_operations;++impl_->cache_stats.joins;timing_count(TimingCounter::dtl_joins);
++            }
++            auto remember=[&](const Impl::Value& result) {
++                if(!record) return;
++                // This extra owner also protects the retained raw row from
++                // in-place recycling when the ordinary LRU evicts its key.
++                if(!saved) *record={inputs,result};
++                replay->alias(result->token,record->held->token,true);
++            };
+@@ -4364,2 +4549,6 @@
+-                    auto reused=impl_->recycle_raw(key,u->inside,v->inside,inside_limits);
+-                    if(reused) return reused;
++                    auto reused=impl_->recycle_raw(key,inside_limits,[&](Inside& row) {
++                        if(saved) row=*saved;
++                        else Impl::join_into<false>(*impl_,row,u->inside,v->inside,false,count_storage,
++                                                   key.first,key.second,{},{});
++                    });
++                    if(reused) {remember(reused);return reused;}
+@@ -4367 +4556 @@
+-                joined=join_impl(u->inside,v->inside,impl_->triangular,count_storage,
++                joined=saved?*saved:join_impl(u->inside,v->inside,impl_->triangular,count_storage,
+@@ -4370,0 +4560 @@
++            remember(value);
+@@ -4443 +4633,7 @@
+-                if(eta==0 && impl_->triangular) {
++                auto* slot=replay?replay->lookup(id,tree,*impl_,f,bits,admitted):nullptr;
++                if(slot && *slot) {
++                    impl_->defer_terms(tree,id,f,inside_limits);
++                    const auto token=impl_->next_token++;
++                    replay->alias(token,(*slot)->token,tree.nodes[l].leaf() && tree.nodes[r].leaf());
++                    f[id]=std::make_shared<Impl::CachedInside>(Impl::CachedInside{(*slot)->inside,token});
++                } else if(eta==0 && impl_->triangular) {
+@@ -4475,0 +4672,2 @@
++                    if(slot) *slot=f[id];
++                    if(replay && !internal) replay->alias(f[id]->token,f[id]->token,true);
+--- a/tests/unit/inside_reuse_tests.cpp
++++ b/tests/unit/inside_reuse_tests.cpp
+@@ -540,0 +541,101 @@
++void check_medium_profile_replay() {
++    using namespace aioi;
++    constexpr unsigned tips=502;
++    const auto species=parse_newick(balanced(0,24)+";",true);
++    const auto gene=parse_newick(balanced(0,tips)+";",false);
++    const auto q=quality(species,.93);
++    std::map<std::string,std::string> mapping;
++    for(unsigned i=0;i<tips;++i) {
++        // Distant repeats in reverse order, interleaved with same-species pairs.
++        const unsigned j=i%96;
++        const unsigned s=j<24?j:j<48?47-j:(j-48)/2;
++        mapping["g"+std::to_string(i)]="g"+std::to_string(s);
++    }
++    const UndatedDtl model(species,q,mapping,{.1,.1,.2});
++    const auto active=RootInsideReuse::EtaProfile::active_incumbent;
++    auto exercise=[&](DtlParameters rates,bool eligible) {
++        auto scalar=model.with_parameters(rates);
++        auto worker=scalar->root_profile_worker();
++        expect(worker && (worker->linear_solver_statistics().contraction_bound>=.8)==eligible,
++               "Unexpected medium profile dispatch");
++        const UndatedDtl cold(species,q,mapping,rates,"uniform",true,true,false);
++        RootCandidates roots(gene);
++        RootInsideReuse a(scalar.get(),gene,0.,active),b(worker.get(),gene,0.,active);
++        auto trial=[&](double eta,bool allow_replay) {
++            const auto ref=scalar->evaluate(roots.view(),eta);
++            const auto got=worker->evaluate(roots.view(),eta);
++            const auto x=worker->cache_statistics(),y=scalar->cache_statistics();
++            expect(got.log_unconditional==ref.log_unconditional &&
++                   got.log_ascertainment_correction==ref.log_ascertainment_correction &&
++                   got.log_likelihood==ref.log_likelihood && std::isfinite(got.log_likelihood),
++                   "Medium profile changed ordered X1 arithmetic");
++            expect(x.raw_join_hits==y.raw_join_hits && x.subtree_hits==y.subtree_hits &&
++                   x.lru_evictions==y.lru_evictions && x.directional_hits==y.directional_hits &&
++                   x.directional_stores==y.directional_stores && x.directional_evictions==y.directional_evictions &&
++                   x.entries==y.entries && x.bytes==y.bytes,
++                   "Medium replay changed LRU or directional provenance");
++            if(!allow_replay) expect(got.bilinear_operations==ref.bilinear_operations,
++                                    "Medium replay ignored a dispatch guard");
++        };
++        for(unsigned edge=0;edge<(eligible?18U:2U);++edge) {
++            for(unsigned k=0;k<(edge?8U:1U);++k) expect(roots.next(),"Missing strided profile edge");
++            for(double eta:{0.,.2,.5,1.,0.,1.,.3819660112501051,.00002,.7+.001*edge})
++                trial(eta,eligible);
++            if(eligible) for(unsigned j=1;j<=12;++j) trial(j/64.,true);
++            if(edge==0 || edge==17) {
++                const double eta=.7+.001*edge;
++                const auto ref=cold.evaluate(roots.tree(),eta);
++                expect(std::abs(ref.log_likelihood-worker->evaluate(roots.view(),eta).log_likelihood)<1e-9,
++                       "Medium replay disagreed with uncached evaluation");
++                scalar->evaluate(roots.view(),eta);
++            }
++        }
++        const auto x=worker->cache_statistics(),y=scalar->cache_statistics();
++        if(eligible) expect(x.directional_evictions && x.lru_evictions && x.joins<y.joins,
++                            "Medium profile failed to reuse work across evictions");
++        if(!eligible) return;
++        for(std::size_t cap:{1,7,32}) {
++            std::size_t used=0,expected=0;
++            const auto ref=profile_root_eta(roots.view(),*scalar,{},.2,.41,expected,cap,2.,.3,.13);
++            const auto got=profile_root_eta(roots.view(),*worker,{},.2,.41,used,cap,2.,.3,.13);
++            expect(used==expected && used==got.evaluations && got.complete==ref.complete &&
++                   got.eta==ref.eta && got.score.objective==ref.score.objective &&
++                   got.score.reconciliation==ref.score.reconciliation,
++                   "Medium profile changed trial charges or partial incumbent");
++        }
++        {
++            InsideCacheBudget budget({32768,64});
++            trial(.251,false);
++        }
++        {
++            RootCacheBudget c(scalar.get(),{32768,64}),d(worker.get(),{32768,64});
++            trial(.252,false);
++        }
++        {
++            detail::CpuBudget cpu(1000.);
++            trial(.253,false);
++        }
++        trial(.254,true);
++        {
++            MemoryPlan plan;
++            plan.planned_peak=plan.limit=std::numeric_limits<std::size_t>::max();
++            plan.inside_cache=InsideCacheLimits{}.bytes;
++            plan.inside_entries=InsideCacheLimits{}.entries;
++            plan.root_cache=RootCacheLimits{}.bytes;
++            plan.root_entries=RootCacheLimits{}.entries;
++            MemoryBudget memory(plan);
++            trial(.255,false);
++        }
++        trial(.256,true);
++        {
++            detail::CpuBudget deadline({},advance_clock,2.5,advance_clock);
++            std::size_t used=0;
++            const auto got=profile_root_eta(roots.view(),*worker,{},.2,0.,used,32);
++            expect(!got.complete && used==2 && got.evaluations==2 && detail::CpuBudget::expired(),
++                   "Medium profile ran past a trial deadline");
++        }
++    };
++    exercise({19.4,.565,20.},true);
++    exercise({.1,.1,.2},false);
++}
++
+@@ -837,0 +939 @@
++    check_medium_profile_replay();
