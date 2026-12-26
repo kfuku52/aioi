@@ -1,5 +1,6 @@
 #include "spr_boundary.hpp"
 #include "aioi/detail/dtl_graft.hpp"
+#include "aioi/detail/spr_dtl_neighborhood.hpp"
 #include "spr_clade.hpp"
 #include "clade_hierarchy.hpp"
 #include "aioi/detail/candidate_selection.hpp"
@@ -7,10 +8,51 @@
 #include <cmath>
 #include <iostream>
 #include <random>
+#include <cstdlib>
+#include <new>
+
+// Only the coordinator allocates optional panel storage. Observe the
+// actual requests and deny a single one without changing worker behavior.
+namespace panel_test {
+struct Probe {
+    enum Fault { none, scales, hints, measured, outside };
+    static inline thread_local Probe* active=nullptr;
+    Fault fault;
+    std::size_t nodes,patterns;
+    bool bank=false,shared=false,denied=false;
+    Probe(Fault f,std::size_t n,std::size_t sites):fault(f),nodes(n),patterns(sites) {active=this;}
+    ~Probe() {active=nullptr;}
+    void inspect(std::size_t bytes) {
+        // A whole number of LG sites fits in the 160 MiB allocation.
+        const bool rows=bytes>(159u<<20) && bytes<=(160u<<20);
+        bank|=rows;
+        // The shared ancestor index is allocated after the measured rows.
+        const bool index=bank && bytes==nodes*sizeof(std::size_t);
+        shared|=index;
+        const bool table=bytes>=nodes*patterns && bytes<=(nodes+15)*patterns;
+        if(!denied && (fault==scales || (fault==hints && table) ||
+                       (fault==measured && rows) || (fault==outside && index))) {
+            denied=true;
+            throw std::bad_alloc();
+        }
+    }
+};
+}
+void* operator new(std::size_t bytes) {
+    if(auto* p=panel_test::Probe::active) p->inspect(bytes);
+    if(auto* p=std::malloc(bytes?bytes:1)) return p;
+    throw std::bad_alloc();
+}
+void* operator new[](std::size_t bytes) {return ::operator new(bytes);}
+void operator delete(void* p) noexcept {std::free(p);}
+void operator delete[](void* p) noexcept {std::free(p);}
+void operator delete(void* p,std::size_t) noexcept {std::free(p);}
+void operator delete[](void* p,std::size_t) noexcept {std::free(p);}
 
 namespace {
 using namespace aioi;
 using namespace aioi::detail;
+using panel_test::Probe;
 
 void require(bool condition,const char* why) {
     if(!condition) throw std::runtime_error(why);
@@ -687,7 +729,9 @@ void lossless_lg(const Fixture& x,const Tree& tree,const Patterns& patterns,cons
             require(!batch.filter(panel,floors),"Published interrupted independent LG panel");
         }
         const auto before=early;
+        Probe probe(Probe::none,tree.nodes.size(),patterns.masks.size());
         const auto scores=batch.filter(panel,floors).value();
+        require(!probe.bank,"Gapped ranked LG acquired measured paths");
         require(early>before && scores.size()==panel.size(),"Inactive lossless zero-edge LG screen");
         for(std::size_t j=0;j<panel.size();++j) {
             const auto [cut,target]=panel[j];
@@ -831,7 +875,9 @@ void lg_certificates(const Fixture& x) {
         }
         const auto& early=timing.counters()[static_cast<std::size_t>(TimingCounter::spr_lg_early_targets)];
         const auto previous=early;
+        Probe probe(Probe::none,tree.nodes.size(),patterns.masks.size());
         const auto scores=batch.filter(panel,floors).value();
+        require(!probe.bank,"Gapped boundary LG acquired measured paths");
         require(early>previous && scores.size()==panel.size(),"Inactive LG certificate panel");
         for(std::size_t j=0;j<panel.size();++j) {
             if(scores[j]) require(same(*scores[j],reference[j]),"LG score drift");
@@ -1053,9 +1099,300 @@ void high_rate_guards(Fixture& x) {
     require(!mixed.filter_intervals(single) && !single.early,"Uncertain interval escaped full recheck");
 }
 
+// Eight neighboring cuts share part of their outside walk. Force the
+// changed path to shorten, then reopen both a high ancestor and a remote
+// target. Include isolated identities and a partial final site block.
+void wide_lg_stream(const Fixture& x) {
+    auto tree=x.tree;
+    const auto order=postorder(tree);
+    tree.nodes[order[1024]].length=0.;
+    const auto mask=SprClade::protected_edges(tree);
+    auto data=x.data;
+    data.datatype=Datatype::aa;
+    data.sites=data.columns=35;
+    for(std::size_t i=0;i<data.masks.size();++i) {
+        auto& row=data.masks.at("g"+std::to_string(i));
+        row.resize(data.sites);
+        for(std::size_t j=0;j<row.size();++j)
+            row[j]=1u<<((i/16+j+(i==j?1:0))%20);
+    }
+    const auto patterns=compress_patterns(data);
+    const auto model=make_substitution(parse_model("LG+R4",Datatype::aa),Datatype::aa);
+    require(patterns.masks.size()==data.sites && SprClade::supported(tree,model,960000),
+            "Missing wide LG stream fixture");
+    SprCandidates cursor(tree);
+    std::vector<SprMove> moves;
+    require(SprClade::append(cursor,moves,120000),"Short wide LG panel");
+    std::vector<double> exact;
+    {
+        SprSequenceLikelihood oracle(tree,patterns,model,0,8);
+        exact=oracle.score_selected(moves).value();
+    }
+    enum Mode { ranked, clade, short_scan, no_rows, no_outside };
+    for(const auto mode:{ranked,clade,short_scan,no_rows,no_outside}) {
+        SprScoringActivity activity;
+        SprSequenceLikelihood batch(tree,patterns,model,0,8,mode==ranked?nullptr:&activity);
+        batch.enable_lg_certificates(mode!=short_scan);
+        const auto fault=mode==no_rows?Probe::measured:mode==no_outside?Probe::outside:Probe::none;
+        TimingSession timing(true);
+        std::vector<double> floors(moves.size(),0.);
+        for(std::size_t i=0;i<moves.size();++i) {
+            const auto [cut,target]=moves[i];
+            if(mask[cut] || mask[target] || target==order[29]) floors[i]=-INFINITY;
+        }
+        // The boundary caller has no preceding ranked-edge clock poll.
+        if(mode==clade) {
+            CpuBudget stop({},process_cpu_seconds,1.,[] {
+                static unsigned calls=0;
+                return ++calls>1 ? 2. : 0.;
+            });
+            require(!batch.filter(moves,floors) && CpuBudget::expired(),"Skipped LG mask deadline");
+        }
+        Probe probe(fault,tree.nodes.size(),data.sites);
+        const auto first=batch.filter(moves,floors).value();
+        require(probe.bank==(mode!=short_scan) && probe.shared==probe.bank &&
+                probe.denied==(fault!=Probe::none),"Wrong LG path allocation or fallback");
+        const auto& early=timing.counters()[static_cast<std::size_t>(TimingCounter::spr_lg_early_targets)];
+        require(early && first.size()==moves.size(),"Inactive wide LG stream");
+        std::size_t reopened=0;
+        for(std::size_t i=0;i<moves.size();++i) {
+            if(first[i]) require(same(*first[i],exact[i]),"Wide LG midpoint drift");
+            else require(exact[i]<floors[i],"Dropped protected LG midpoint");
+            const auto [cut,target]=moves[i];
+            if(target==order[15000] || target==order[4094] || i%977==0) {
+                reopened+=!first[i];
+                floors[i]=exact[i];
+            }
+        }
+        require(reopened,"Wide LG panel did not reopen a target");
+        {
+            // Interrupt the exact pass after all five measurement blocks.
+            static unsigned calls;
+            calls=0;
+            CpuBudget wall({},process_cpu_seconds,1.,[] {
+                return ++calls>15 ? 2. : 0.;
+            });
+            require(!batch.filter(moves,floors),"Published interrupted wide LG scores");
+        }
+        const auto again=batch.filter(moves,floors).value();
+        require(again.size()==moves.size(),"Short wide LG retry");
+        for(std::size_t i=0;i<moves.size();++i) {
+            if(again[i]) require(same(*again[i],exact[i]),"Stale LG outside path");
+            else require(!first[i] && exact[i]<floors[i],"Lost LG tie on retry");
+        }
+    }
+}
+
+// Match every drop against ordinary ordered midpoints and every rank
+// against the full stream, including a zero chain and identity sisters.
+void transfer_lg(const Fixture& x) {
+    auto tree=x.tree;
+    auto tips=postorder(tree);
+    std::erase_if(tips,[&](NodeId id){return !tree.nodes[id].leaf();});
+    for(auto id:{tips[0],tips[1],*tree.nodes[tips[0]].parent,tips[4],tips[16],tips[1024]})
+        tree.nodes[id].length=0.;
+    const auto model=make_substitution(parse_model("LG+R4",Datatype::aa),Datatype::aa);
+    auto data=x.data;
+    data.datatype=Datatype::aa;
+    data.sites=data.columns=131;
+    for(std::size_t i=0;i<tips.size();++i) {
+        auto& row=data.masks.at(tree.nodes[tips[i]].label);
+        row.resize(data.sites);
+        for(std::size_t j=0;j<row.size();++j)
+            row[j]=(i+j)%151==0 ? 0xfffffu : (i+j)%139==0 && i>32 ? 3u : 1u<<((i/16+j)%20);
+    }
+    const auto patterns=compress_patterns(data);
+    require(patterns.masks.size()==131 && !SprClade::supported(tree,model,1000000),"Missing gapped LG fixture");
+    {
+        const auto dna_patterns=compress_patterns(x.data);
+        SprSequenceLikelihood dna(tree,dna_patterns,x.model,0,8);
+        require(!dna.enable_transfer_lg_screen(),"DNA used transfer LG screening");
+    }
+    {
+        auto tiny=tree;
+        tiny.nodes[tips.back()].length=1.e-12;
+        SprSequenceLikelihood unsafe(tiny,patterns,model,0,8);
+        require(!unsafe.enable_transfer_lg_screen(),"Unsafe transfer projection admitted");
+    }
+    {
+        SprScoringActivity activity;
+        require(!SprSequenceLikelihood(tree,patterns,model,0,8,&activity).enable_transfer_lg_screen() &&
+                !SprSequenceLikelihood(tree,patterns,model,0,7).enable_transfer_lg_screen() &&
+                !SprSequenceLikelihood(tree,patterns,model,4,8).enable_transfer_lg_screen(),
+                "Transfer LG interfered with boundary, worker or radius dispatch");
+        const auto wag=make_substitution(parse_model("WAG+R4",Datatype::aa),Datatype::aa);
+        require(!SprSequenceLikelihood(tree,patterns,wag,0,8).enable_transfer_lg_screen(),"Transfer admitted WAG");
+        auto short_data=patterns;
+        short_data.masks.resize(127);
+        short_data.weights.resize(127);
+        require(!SprSequenceLikelihood(tree,short_data,model,0,8).enable_transfer_lg_screen(),
+                "Transfer admitted a short alignment");
+        SprSequenceLikelihood ranked(tree,patterns,model,0,8);
+        ranked.enable_lg_certificates();
+        require(!ranked.enable_transfer_lg_screen(),"Transfer replaced the ranked endpoint guard");
+    }
+    SprCandidates cursor(tree);
+    std::vector<SprMove> moves;
+    require(SprClade::append(cursor,moves,120000),"Short transfer LG replay");
+    std::vector<double> exact;
+    {
+        SprSequenceLikelihood ordinary(tree,patterns,model,0,8);
+        exact=ordinary.score_selected(moves).value();
+    }
+    const DtlParameters rates{.14,.008,.023};
+    // Enter through search, expire between measurement and readout and
+    // compare the verified incumbent to a run funded only through NNI.
+    const auto scan_to_panel=[&](bool interrupt) {
+        auto options=x.options;
+        const auto prefix_count=1+NniCandidates(tree).size().value();
+        options.max_evaluations=prefix_count+(interrupt?1'000'000:0);
+        SequenceLikelihood sequence(data,model,true,true,0,nullptr,8);
+        sequence.set_model_fit_workers(8);
+        UndatedDtl backend(x.species,x.quality,x.mapping,rates);
+        TimingSession session(true);
+        const auto after_measurement=+[] {
+            const auto& counters=TimingSession::current()->counters();
+            return counters[static_cast<std::size_t>(TimingCounter::spr_lg_early_targets)]?2.:0.;
+        };
+        CpuBudget clock({},process_cpu_seconds,1.,after_measurement);
+        const auto result=search_nni(tree,sequence,&backend,0.,options);
+        require(result.budget_exhausted && result.evaluations==prefix_count &&
+                result.stop_reason==(interrupt?"max-wall-seconds":"max-evaluations") &&
+                !session.counters()[static_cast<std::size_t>(TimingCounter::spr_dominated_bounds)] &&
+                (after_measurement()>0.)==interrupt,"Incorrect transfer LG activation or speculative charge");
+        return result;
+    };
+    const auto nni_only=scan_to_panel(false);
+    compare(nni_only,scan_to_panel(true));
+    const UndatedDtl dtl(x.species,x.quality,x.mapping,rates);
+    std::vector<double> rec;
+    {
+        SprNeighborhoodStream stream(tree,dtl,SprCandidates(tree),8);
+        for(auto move:moves) rec.push_back(stream.next(move,moves.size()-rec.size()).value().log_likelihood);
+    }
+    Ranks unfiltered;
+    const auto insert=[&](Ranks& ranks,std::size_t j,double sequence) {
+        JointScore score;
+        score.sequence=sequence;
+        score.reconciliation=rec[j];
+        score.update_objective();
+        for(unsigned k=0;k<3;++k) keep_candidate_score_prefix(ranks[k],Rank{j,score},k,k?4:8);
+    };
+    // Freeze cutoffs from a seed and protect exploration and ties.
+    std::vector<double> floors(moves.size(),-INFINITY);
+    SprClade screen{0.,0.};
+    for(std::size_t j=0;j<moves.size();++j) {
+        if(j==1024) {
+            std::array<double,3> ranks{};
+            for(unsigned k=0;k<3;++k) ranks[k]=candidate_component(unfiltered[k].front().score,k);
+            screen.ranks=ranks;
+        }
+        if(screen.ranks && j%991) {
+            floors[j]=screen.floor(rec[j]);
+            if(j%769==0 && std::isfinite(floors[j])) floors[j]=std::min(floors[j],std::nextafter(exact[j],0.));
+        }
+        insert(unfiltered,j,exact[j]);
+    }
+    SprSequenceLikelihood batch(tree,patterns,model,0,8);
+    {
+        CpuBudget cpu(600.);
+        require(!batch.enable_transfer_lg_screen(),"CPU budget bypassed");
+    }
+    {
+        MemoryPlan plan;
+        plan.limit=std::numeric_limits<std::size_t>::max();
+        MemoryBudget budget(plan);
+        require(!batch.enable_transfer_lg_screen(),"Memory plan bypassed");
+    }
+    {
+        CpuBudget stop({},process_cpu_seconds,1.,[] {
+            static unsigned polls=0;
+            return ++polls>2 ? 2. : 0.;
+        });
+        require(!batch.enable_transfer_lg_screen() && CpuBudget::expired(),"Missed transfer guard deadline");
+    }
+    {
+        Probe probe(Probe::scales,tree.nodes.size(),data.sites);
+        require(!batch.enable_transfer_lg_screen() && probe.denied,"Failed scale allocation admitted transfer");
+    }
+    require(!batch.enable_medium_screen() && batch.enable_transfer_lg_screen(),"Transfer LG guard unavailable");
+    // An identity stem meeting an identity target must stay open even
+    // under an impossible floor. Exercise finite and conflicting joins
+    // as well as both ways a positive edge can supply support.
+    {
+        std::vector<SprMove> corner;
+        std::vector<double> oracle;
+        for(std::size_t j=0;j<moves.size();++j) {
+            const auto [u,v]=moves[j];
+            if((u==tips[0] && (v==tips[4] || v==tips[16] || v==tips[17])) ||
+               (u==tips[2] && v==tips[16])) {
+                corner.push_back(moves[j]);
+                oracle.push_back(exact[j]);
+            }
+        }
+        require(corner.size()==4,"Missing guarded corner placements");
+        const auto kept=batch.filter(corner,std::vector<double>(4,0.)).value();
+        unsigned finite=0,conflict=0,pruned=0;
+        for(std::size_t j=0;j<corner.size();++j) {
+            const auto [u,v]=corner[j];
+            if(tree.nodes[u].length==0. && tree.nodes[v].length==0.) {
+                require(kept[j] && same(*kept[j],oracle[j]),"Lost identity pair");
+                if(std::isfinite(oracle[j])) ++finite;
+                else if(oracle[j]==-INFINITY) ++conflict;
+            } else if(!kept[j] && std::isfinite(oracle[j]) && oracle[j]<0.) ++pruned;
+        }
+        require(finite==1 && conflict==1 && pruned==2,"Missing mixed-edge guard coverage");
+    }
+    {
+        SprSequenceLikelihood fallback(tree,patterns,model,0,8);
+        require(fallback.enable_transfer_lg_screen(),"Missing transfer fallback guard");
+        Probe probe(Probe::hints,tree.nodes.size(),data.sites);
+        for(unsigned pass=0;pass<2;++pass) {
+            const auto values=fallback.filter(moves,floors).value();
+            require(probe.denied && !probe.bank && values.size()==moves.size(),"Missing transfer table fault");
+            for(std::size_t j=0;j<values.size();++j)
+                require(values[j]?same(*values[j],exact[j]):std::isfinite(exact[j]) && exact[j]<floors[j],
+                        "Incomplete target table changed transfer results");
+        }
+    }
+    TimingSession timing(true);
+    const auto& early=timing.counters()[static_cast<std::size_t>(TimingCounter::spr_lg_early_targets)];
+    for(unsigned pass=0;pass<2;++pass) {
+        {
+            static unsigned calls;
+            calls=0;
+            CpuBudget stop({},process_cpu_seconds,1.,[] {return ++calls>5 ? 2. : 0.;});
+            require(!batch.filter(moves,floors),"Published interrupted transfer panel");
+        }
+        const auto previous=early;
+        Probe probe(Probe::none,tree.nodes.size(),data.sites);
+        const auto values=batch.filter(moves,floors).value();
+        require(!probe.bank && values.size()==moves.size() && early>previous,"Wrong transfer LG dispatch");
+        Ranks filtered;
+        std::size_t conflicts=0,reopen=0;
+        for(std::size_t j=0;j<moves.size();++j) {
+            if(values[j]) {
+                require(same(*values[j],exact[j]),"Transfer LG survivor changed");
+                conflicts+=exact[j]==-INFINITY;
+                insert(filtered,j,*values[j]);
+            } else {
+                require((tree.nodes[moves[j].pruned].length!=0. || tree.nodes[moves[j].target].length!=0.) &&
+                        std::isfinite(exact[j]) && std::nextafter(exact[j],0.)<floors[j],
+                        "Lost transfer LG conflict, tie or protected target");
+                if(!pass && j%257==0) {floors[j]=exact[j];++reopen;}
+            }
+        }
+        require(conflicts && (pass || reopen),"Missing conflict or reopened target");
+        for(unsigned k=0;k<3;++k) for(std::size_t i=0;i<unfiltered[k].size();++i)
+            require(unfiltered[k][i].ordinal==filtered[k].at(i).ordinal,"Transfer LG shortlist drift");
+    }
+}
+
 void activated_screen() {
     Fixture x(8192);
     constexpr std::size_t width=150000;
+    wide_lg_stream(x);
+    transfer_lg(x);
     lg_certificates(x);
     lg_scale_retry(x);
     auto lg=make_substitution(parse_model("LG+R4",Datatype::aa),Datatype::aa);

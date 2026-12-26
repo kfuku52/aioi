@@ -27,6 +27,8 @@ public:
     Block score(std::span<const SprMove>);
 
 private:
+    friend class SprNeighborhoodStream;
+    void prepare_outside();
     struct Workspace;
     static std::unique_ptr<SprDtlNeighborhood> make_workspace(const Tree&, const UndatedDtl&,
                                                               unsigned workers, bool keep_nni_shapes);

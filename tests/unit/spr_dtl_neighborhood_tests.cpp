@@ -195,6 +195,55 @@ void mapped_cuts() {
     }
 }
 
+void outside_replay() {
+    using namespace aioi;
+    const auto species = parse_newick(tree_text(0, 32) + ";", true);
+    const auto genes = parse_newick(tree_text(0, 256) + ";", false);
+    QualityResult quality;
+    std::map<std::string, std::string> mapping;
+    for (const auto &label : species.leaf_labels())
+        quality.species[label].detection = 1.;
+    for (unsigned i = 0; i < 256; ++i)
+        mapping["g" + std::to_string(i)] = "g" + std::to_string(i % 32);
+    constexpr std::size_t width = 8192, count = 3 * width;
+    for (const auto rates : {DtlParameters{.14, .008, .023}, DtlParameters{.38, .00018, .016}}) {
+        UndatedDtl model(species, quality, mapping, rates);
+        UndatedDtl dense(species, quality, mapping, rates, "uniform", true, false, false);
+        SprCandidates cursor(genes);
+        // An allowance of just one block on the first refill keeps the
+        // ordinary traversal. All three streams receive identical blocks.
+        detail::SprNeighborhoodStream plain(genes, model, cursor, 1), cached(genes, model, cursor, 1),
+            parallel(genes, model, cursor, 8);
+        std::size_t plain_allocations = 0, cached_allocations = 0;
+        for (std::size_t i = 0; i < count; ++i) {
+            check(cursor.next(), "Short outside replay cursor");
+            const auto move = cursor.move();
+            const auto get = [&](auto &stream, std::size_t remaining, std::size_t &allocations) {
+                allocation::count = 0;
+                allocation::counting = i >= width && i % width == 0;
+                const auto result = stream.next(move, remaining);
+                allocation::counting = false;
+                allocations += allocation::count;
+                return result;
+            };
+            const auto a = get(plain, width, plain_allocations);
+            const auto b = get(cached, count - i, cached_allocations);
+            const auto c = parallel.next(move, count - i);
+            check(a && b && c, "Missing positive-transfer outside score");
+            for (const auto *value : {&*b, &*c})
+                check(a->log_likelihood == value->log_likelihood &&
+                          a->log_unconditional == value->log_unconditional &&
+                          a->log_ascertainment_correction == value->log_ascertainment_correction,
+                      "Outside replay changed an ordered score");
+            if (i % 997 == 0 || i % width == 0 || i + 1 == count)
+                check(close(b->log_likelihood, dense.evaluate(cursor.view()).log_likelihood),
+                      "Outside replay differs from full dense evaluation");
+        }
+        check(parallel.workers_used() == 8, "Outside replay did not exercise eight workers");
+        check(cached_allocations < plain_allocations, "Outside replay failed to avoid solver allocations");
+    }
+}
+
 void one_cut_uses_multiple_workers() {
     using namespace aioi;
     const auto species = parse_newick(tree_text(0, 8) + ";", true);
@@ -301,6 +350,7 @@ int main() try {
     check(!detail::SprDtlNeighborhood::supports(dl) && !detail::SprDtlNeighborhood::make(genes, dl, 2),
           "Zero transfer entered the transpose scorer");
     stream_boundaries();
+    outside_replay();
     repeated_species_tips();
     mapped_cuts();
     one_cut_uses_multiple_workers();

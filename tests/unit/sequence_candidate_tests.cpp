@@ -469,6 +469,18 @@ void check_medium_workers(bool aa, std::size_t tips) {
     }
 }
 
+void check_medium_lg_limits() {
+    const auto aa=aioi::Datatype::aa;
+    const auto model=aioi::make_substitution(aioi::parse_model("LG+R4",aa),aa);
+    for(unsigned tips:{399u,400u,999u,1000u}) {
+        const auto tree=aioi::parse_newick(balanced(0,tips)+";",false);
+        const auto patterns=aioi::compress_patterns(alignment(tips,true,131));
+        aioi::detail::SprSequenceLikelihood batch(tree,patterns,model,0,8);
+        expect(!batch.enable_transfer_lg_screen() &&
+               batch.enable_medium_screen()==(tips>=400 && tips<1000),"Wrong medium LG interval");
+    }
+}
+
 void check_medium_ranking(bool protein) {
     constexpr unsigned tips=504,sites=131;
     auto tree=aioi::parse_newick(balanced(0,tips)+";",false);
@@ -502,7 +514,9 @@ void check_medium_ranking(bool protein) {
         aioi::MemoryBudget memory(plan);
         expect(!batch.enable_medium_screen(),"Memory budget admitted medium SPR screen");
     }
+    expect(!batch.enable_transfer_lg_screen(),"Transfer screen intercepted a medium panel");
     expect(batch.enable_medium_screen(),"Medium SPR guard rejected safe projections");
+    expect(!batch.enable_transfer_lg_screen(),"Transfer screen replaced medium guard");
     aioi::detail::ZeroLengthSpr zeros(tree,patterns);
     aioi::SprCandidates cursor(tree);
     std::vector<aioi::SprMove> moves(24577);
@@ -749,6 +763,7 @@ int main() {try {
     check_mixed_target_bounds();
     check_zero_length_spr(false);check_zero_length_spr(true);
     check_midpoint_scores(false);check_midpoint_scores(true);
+    check_medium_lg_limits();
     check_medium_workers(false,127);
     check_medium_workers(false,247);
     check_medium_workers(false,399);

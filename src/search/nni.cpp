@@ -2167,7 +2167,16 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             if((clade || check_sequence) && substitution.states==20 && finite_midpoints &&
                options.max_evaluations-result.evaluations>=960'000 &&
                (clade || detail::SprClade::supported(current,substitution,*size)))
-                batch->enable_lg_certificates();
+                batch->enable_lg_certificates(*size<=options.max_evaluations-result.evaluations);
+            // The nontriangular neighborhood stream already supplies each
+            // reconciliation score. Only tighten the sequence ceiling here.
+            // Biological extinction starts at zero and stays zero without loss.
+            if(screen_large && large && large_dtl && substitution.states==20 &&
+               options.spr_scoring_workers==8 &&
+               std::ranges::any_of(large_dtl->biological_extinction(),[](double e){return e>0.;})) {
+                batch->enable_transfer_lg_screen();
+                if(stop_cpu()) return false;
+            }
             detail::SprIntervals intervals;
             std::vector<SprMove> panel;
             std::vector<std::optional<ReconciliationScore>> fixed_scores;

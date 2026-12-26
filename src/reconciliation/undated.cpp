@@ -1604,6 +1604,7 @@ struct detail::SprDtlNeighborhood::Workspace {
     struct Visit {
         NodeId id;
         Inside adjoint;
+        bool reused = false;
     };
     const Tree &tree;
     const UndatedDtl &model;
@@ -1654,7 +1655,8 @@ struct detail::SprDtlNeighborhood::Workspace {
         normalize(result);
         return finish(std::move(result), lane);
     }
-    Inside outside_child(const Inside &parent, const Row &sibling, const TreeTransferSolve &factor) const {
+    Inside outside_child(const Inside &parent, const Row &sibling, const TreeTransferSolve &factor,
+                         bool step_only = false) const {
         std::vector<double> rhs(states, 0.);
 #if AIOI_ARM_OUTSIDE_SOURCE
         static const auto mode=[] {
@@ -1706,10 +1708,112 @@ struct detail::SprDtlNeighborhood::Workspace {
         }
         Inside result;
         result.values = factor.solve_graft_transposed(rhs);
-        result.log_scale = parent.log_scale + sibling.inside.log_scale;
+        if (!step_only)
+            result.log_scale = parent.log_scale + sibling.inside.log_scale;
         normalize(result);
         return result;
     }
+    // The normalized outside vector is independent of the accumulated log
+    // scale. A pruned traversal can rejoin the original traversal once the
+    // vectors coincide bit for bit. Keep the edge's own normalization term
+    // so the cut-specific scale can still be accumulated in its usual order.
+    struct Outside {
+        Inside row;
+        std::optional<NodeId> base;
+        std::vector<std::pair<std::size_t, double>> changes;
+        bool ready() const { return !row.values.empty() || base.has_value(); }
+    };
+    std::vector<Outside> outside;
+    static constexpr std::size_t row_budget = 384u * 1024 * 1024;
+
+    Inside expand(const Outside &entry) const {
+        if (!entry.row.values.empty())
+            return entry.row;
+        Inside result;
+        result.values = outside[*entry.base].row.values;
+        for (const auto &[i, value] : entry.changes)
+            result.values[i] = value;
+        result.log_scale = entry.row.log_scale;
+        return result;
+    }
+
+    void prepare_outside() {
+        if (MemoryBudget::current())
+            return;
+        std::size_t used = rows.capacity() * sizeof(Row);
+        for (const auto &row : rows) {
+            used += (row.inside.values.capacity() + row.means.capacity()) * sizeof(double);
+            used += row.inside.counts.capacity() * sizeof(unsigned);
+        }
+        if (used >= row_budget || sequence.size() > (row_budget - used) / sizeof(Outside))
+            return;
+        outside.resize(sequence.size());
+        used += outside.capacity() * sizeof(Outside);
+        std::unordered_map<std::uint64_t, NodeId> last;
+        // Fill by depth, keeping shared paths even when the table fills.
+        std::vector<NodeId> queue{tree.root};
+        for (std::size_t j = 0; j < queue.size(); ++j) {
+            const auto id = queue[j];
+            if (stop(0)) {
+                decltype(outside)().swap(outside);
+                return;
+            }
+            Outside entry;
+            if (id == tree.root) {
+                entry.row.values = factors.front()->solve_graft_transposed(config.q);
+                normalize(entry.row);
+            } else {
+                const auto parent = *tree.nodes[id].parent;
+                const auto &pair = tree.nodes[parent].children;
+                const auto sibling = pair[pair.front() == id];
+                const auto &above = outside[parent];
+                Inside decoded;
+                if (above.row.values.empty())
+                    decoded = expand(above);
+                entry.row = outside_child(above.row.values.empty() ? decoded : above.row,
+                                          rows[ids[sibling]], *factors.front(), true);
+            }
+            // The last word only selects a possible base. Store every
+            // differing word or retain the full vector. No delta chains.
+            auto &values = entry.row.values;
+            const auto key = std::bit_cast<std::uint64_t>(values.back());
+            if (const auto it = last.find(key); it != last.end()) {
+                constexpr std::size_t limit = 32;
+                const auto &base = outside[it->second].row.values;
+                for (std::size_t i = 0; i < states; ++i) {
+                    if (std::bit_cast<std::uint64_t>(values[i]) != std::bit_cast<std::uint64_t>(base[i])) {
+                        entry.changes.emplace_back(i, values[i]);
+                        if (entry.changes.size() == limit)
+                            break;
+                    }
+                }
+                if (entry.changes.size() < limit) {
+                    entry.base = it->second;
+                    std::vector<double>().swap(values);
+                } else {
+                    decltype(entry.changes)().swap(entry.changes);
+                }
+            }
+            used += values.capacity() * sizeof(double) + entry.changes.capacity() * sizeof(entry.changes[0]);
+            if (used > row_budget)
+                break;
+            if (!values.empty())
+                last[key] = id;
+            outside[id] = std::move(entry);
+            for (auto c : tree.nodes[id].children)
+                queue.push_back(c);
+        }
+    }
+
+    bool matches_outside(NodeId id, const Inside &current) const {
+        if (outside.empty())
+            return false;
+        // A fresh solve can rejoin at a full row. Deltas are only
+        // replayed below an already matched parent.
+        const auto &values = outside[id].row.values;
+        return !values.empty() && !std::memcmp(values.data(), current.values.data(), states * sizeof(double));
+    }
+
     bool initialize(bool keep_nni_shapes) {
         // Gene subtrees with identical ordered child rows share the same inside likelihood.
         std::map<std::string, std::size_t> tips;
@@ -2073,11 +2177,25 @@ struct detail::SprDtlNeighborhood::Workspace {
                         target[v] = moves.size();
                     }
                     const auto &c = tree.nodes[v].children;
+                    const bool same = !c.empty() && (visit.reused || matches_outside(v, visit.adjoint));
                     for (std::size_t side = 0; side < c.size(); ++side) {
                         const auto v2 = child(c[side]);
-                        if (mark[v2] == g)
-                            stack.push_back(
-                                {v2, outside_child(visit.adjoint, *down[child(c[1 - side])], *factors[lane])});
+                        if (mark[v2] != g)
+                            continue;
+                        const auto other = c[1 - side];
+                        const auto *opposite = down[child(other)];
+                        // Suppression changes an edge. Rebuilt inside rows on
+                        // the path to the anchor also invalidate the step.
+                        if (same && v2 == c[side] && other != parent && opposite == &rows[ids[other]] &&
+                            outside[v2].ready()) {
+                            auto next_row = expand(outside[v2]);
+                            if (next_row.log_scale != negative_infinity)
+                                next_row.log_scale = visit.adjoint.log_scale + opposite->inside.log_scale +
+                                                     next_row.log_scale;
+                            stack.push_back({v2, std::move(next_row), true});
+                        } else {
+                            stack.push_back({v2, outside_child(visit.adjoint, *opposite, *factors[lane])});
+                        }
                     }
                 }
                 for (auto v = grandparent;; v = *tree.nodes[v].parent) {
@@ -2123,7 +2241,7 @@ detail::SprDtlNeighborhood::make_workspace(const Tree &tree, const UndatedDtl &m
     const auto &config = *model.impl_;
     // One inside row and one recipient projection per distinct ordered subtree.
     const auto max_rows = tree.nodes.size() / 2 + config.leaf_index.size();
-    if (max_rows > (384u * 1024 * 1024) / (2 * sizeof(double) * config.n + sizeof(Workspace::Row)))
+    if (max_rows > Workspace::row_budget / (2 * sizeof(double) * config.n + sizeof(Workspace::Row)))
         return {};
     auto workspace = std::make_unique<Workspace>(tree, model, workers);
     if (!workspace->initialize(keep_nni_shapes))
@@ -2137,7 +2255,25 @@ detail::SprDtlNeighborhood::NniScores detail::SprDtlNeighborhood::score_nni(
     return neighborhood ? neighborhood->workspace_->score_nni() : NniScores{};
 }
 detail::SprDtlNeighborhood::Block detail::SprDtlNeighborhood::score(std::span<const SprMove> moves) {
-    return workspace_->score(moves);
+    try {
+        return workspace_->score(moves);
+    } catch (const std::bad_alloc &) {
+        // Free optional storage before the caller retries this same cursor.
+        decltype(workspace_->outside)().swap(workspace_->outside);
+        throw;
+    }
+}
+void detail::SprDtlNeighborhood::prepare_outside() {
+    try {
+        workspace_->prepare_outside();
+        return;
+    } catch (const Error &error) {
+        if (error.code() != ExitCode::numerical)
+            throw;
+    } catch (const std::bad_alloc &) {
+        // The original traversal needs no reference table.
+    }
+    decltype(workspace_->outside)().swap(workspace_->outside);
 }
 std::optional<ReconciliationScore> detail::SprNeighborhoodStream::next(SprMove move, std::size_t remaining) {
     if (disabled_ || !remaining || CpuBudget::expired())
@@ -2163,8 +2299,13 @@ std::optional<ReconciliationScore> detail::SprNeighborhoodStream::next(SprMove m
         }
         SprDtlNeighborhood::Block block;
         try {
-            if (!workspace_)
+            if (!workspace_) {
                 workspace_ = SprDtlNeighborhood::make(tree_, model_, requested_);
+                // Reserve setup for an unrestricted stream with a budget
+                // for at least 32 tree-sized blocks of placements.
+                if (workspace_ && remaining / tree_.nodes.size() >= 32 && trial.unrestricted_size())
+                    workspace_->prepare_outside();
+            }
             if (workspace_)
                 block = workspace_->score(moves);
         } catch (const Error &error) {

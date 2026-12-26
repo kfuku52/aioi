@@ -68,7 +68,12 @@ public:
     // during an unrestricted scan with a complete evaluation budget.
     void enable_sparse_outside();
     // Request per-pattern conditional bounds on a long, admitted LG scan.
-    void enable_lg_certificates();
+    // Skip panel path storage when the remaining evaluation budget cannot
+    // cover the neighborhood. The ordinary certificates still apply.
+    void enable_lg_certificates(bool full_scan=true);
+    // Independent wide LG panels with per-placement reconciliation floors.
+    // Validate this generation's projections before using any target hint.
+    bool enable_transfer_lg_screen();
     // A long guarded DNA scan can reuse the first panel's projections.
     void enable_dna_panel_reuse();
     // Score an ordered list of legal unrestricted placements. Every site
