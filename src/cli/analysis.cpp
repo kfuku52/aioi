@@ -1091,6 +1091,7 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
             // A second warmup or one large neighborhood can consume the
             // rest of the run. Try X on the committed tree first. A partial
             // profile is evidence of work only, never a replacement state.
+            bool refine_rates=false;
             if(handoff && !boundary_eta_start && !detail::CpuBudget::expired()) {
                 ProgressStage stage("dtlx_handoff_eta");
                 auto controls=search;
@@ -1124,6 +1125,8 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
                         accepted=true;
                     }
                 }
+                refine_rates=accepted && default_cache && parameters.transfer>0 && root_eta_workers>=8 &&
+                    detail::CpuBudget::global_wall_remaining().value_or(0.)>=30.;
                 // A completed but unverified improvement is not a fitted return value.
                 eta_fitted=eta_fitted || (profile.complete && (accepted ||
                     (std::isfinite(incumbent_objective) && profile.score.objective<=incumbent_objective+1e-8)));
@@ -1142,6 +1145,39 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
                     {"best_eta",std::isfinite(profile.score.objective)?Json(profile.eta):Json()},
                     {"best_objective",std::isfinite(profile.score.objective)?Json(profile.score.objective):Json()},
                     {"verification_evaluations",double(work.evaluations-profile.evaluations)}};
+            }
+            if(refine_rates && !detail::CpuBudget::expired() && search_cap-incumbent.evaluations>=200 &&
+               loss_model && r4 && options.threads>=8 && !options.max_cpu_seconds && !options.memory_limit &&
+               !options.sequence_seed && !options.search.mad_rooting && !search_model.local_msc &&
+               !search_model.fit_initial_substitution && options.rate_optimizer=="legacy" &&
+               search.optimize_branches && search.root_search=="all" && search.topology_moves=="spr" &&
+               search.spr_adaptive_fitting && search.spr_batching && search.spr_radius==0 &&
+               !supplied("--root-cache-mib") && !supplied("--inside-cache-mib")) {
+                ProgressStage stage("dtlx_handoff_rates");
+                auto controls=search;
+                controls.max_rounds=1;
+                controls.max_evaluations=19;
+                SearchResult work;
+                work.score=incumbent.score;
+                work.evaluation_allowance=controls.max_evaluations;
+                ProgressSearch observe(work,options.x_penalty>0?"penalized_joint_tree":"joint_tree_ml");
+                const auto fit=detail::refine_handoff_rates(incumbent.tree,work.score,search_model,parameters,
+                    dtl,work.evaluations,controls.max_evaluations,options.threads);
+                if(work.evaluations) {
+                    work.budget_exhausted=detail::CpuBudget::expired();
+                    work.stop_reason=work.budget_exhausted?detail::CpuBudget::stop_reason():fit.stop;
+                    record_stage("dtlx_handoff_rates",controls,work);
+                    incumbent.score=work.score;
+                    incumbent.evaluations+=work.evaluations;
+                    root_eta_workers=std::max(root_eta_workers,fit.workers);
+                    boundary_wall["rate_refinement"]=Json::Object{
+                        {"trials",double(fit.trials)},{"verification_evaluations",double(fit.checks)},
+                        {"workers",double(fit.workers)},{"accepted",fit.accepted},
+                        {"objective",incumbent.score.objective},{"eta",search_model.eta}};
+                    incumbent.trace.push_back("{\"schema_version\":\"0.1.0\",\"software_version\":"+json_string(software_version)+
+                        ",\"model_id\":\"search-cached-verified\",\"action\":\"dtlx-handoff-rates\",\"evaluation\":"+
+                        std::to_string(incumbent.evaluations)+",\"objective\":"+number(incumbent.score.objective)+"}");
+                }
             }
             if(detail::CpuBudget::expired()) {
                 result=std::move(incumbent);

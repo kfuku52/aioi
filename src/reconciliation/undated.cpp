@@ -2834,9 +2834,10 @@ struct detail::TransferHandoff::Workspace {
     std::vector<std::vector<Id>> levels;
     std::size_t bytes=0;
 
-    Workspace(const Tree& input,const UndatedDtl& backend):
+    Id rate_root=none;
+    Workspace(const Tree& input,const UndatedDtl& backend,bool cold=false):
         tree(input),model(backend),p(*backend.impl_),leaves(p.leaf_index.size(),none) {
-        for(auto& lane:lanes) lane=model.with_parameters(p.parameters);
+        if(!cold) for(auto& lane:lanes) lane=model.with_parameters(p.parameters);
     }
 
     void charge(std::size_t amount) {
@@ -2860,8 +2861,7 @@ struct detail::TransferHandoff::Workspace {
         }
         return id;
     }
-    Id observation(NodeId node) {
-        const auto index=p.dependencies[node].species;
+    Id observation(NodeId node,Id index) {
         auto& id=leaves[index];
         if(id==none) {
             id=append();
@@ -2947,12 +2947,12 @@ struct detail::TransferHandoff::Workspace {
             const auto hit=shadow.compact_cache.find(key);
             if(hit!=shadow.compact_cache.end()) {
                 shadow.touch_cache(hit->second.position);
-                f[id]=node.leaf()?observation(id):owners.at(shape->token);
+                f[id]=node.leaf()?observation(id,p.dependencies[id].species):owners.at(shape->token);
                 ++shadow.cache_stats.subtree_hits;
                 return;
             }
             if(node.leaf()) {
-                f[id]=observation(id);
+                f[id]=observation(id,p.dependencies[id].species);
                 return;
             }
             for(auto child:node.children) self(self,child,depth+1);
@@ -3035,25 +3035,8 @@ struct detail::TransferHandoff::Workspace {
             lane.impl_->recipient_means(out.inside.values,out.means);
     }
 
-    ReconciliationScore score(double eta,unsigned& used) {
-        TimingScope timing(TimingPhase::reconciliation_evaluate);
-        auto& shadow=*lanes.front()->impl_;
-        std::unordered_map<std::uint64_t,Id> owners;
-        TimingScope setup(TimingPhase::dtl_inside_prepare);
-        const auto root=prepare(shadow,std::bit_cast<std::uint64_t>(eta),owners);
-        allocate();
-        setup.finish();
-        TimingScope recur(TimingPhase::dtl_inside_recur);
+    void execute(double eta,unsigned& used) {
         auto* session=TimingSession::current();
-        std::size_t joins=0;
-        for(auto& level:levels) {
-            std::erase_if(level,[&](Id i) {
-                const auto& row=rows[i];
-                if(!row.ready && row.left!=none) ++joins;
-                return row.ready && (!row.project || !row.storage->means.empty());
-            });
-        }
-
         // One team per charged value. The last arrival acquires every
         // lane's row writes and publishes them and the reset cursor together.
         std::atomic<Id> next=0,generation=0;
@@ -3114,6 +3097,61 @@ struct detail::TransferHandoff::Workspace {
             if(session) session->merge_worker(metrics,width);
         }
         for(const auto& error:errors) if(error) std::rethrow_exception(error);
+    }
+
+    ReconciliationScore rate_score(DtlParameters rates,double eta,unsigned& used) {
+        TimingScope timing(TimingPhase::reconciliation_evaluate);
+        TimingScope setup(TimingPhase::dtl_inside_prepare);
+        // Expand the complete ordered X1 graph once. Cold trials cannot
+        // borrow a scalar F hit or publish anything into the incumbent.
+        if(rate_root==none) {
+            std::vector<Id> f(tree.nodes.size(),none);
+            for(auto id:postorder(tree)) {
+                const auto& node=tree.nodes[id];
+                f[id]=node.leaf()?observation(id,p.leaf_index.at(p.mapping.at(node.label))):mix(id,f);
+            }
+            rate_root=f[tree.root];
+            allocate();
+        }
+        // Even leaf observations and recipient means depend on D/T/L.
+        // A constant in the eta sweep is not constant across these trials.
+        lanes.front()=model.with_parameters(rates);
+        if(!lanes.front()->supports_positive_nni_workers() || !lanes.front()->impl_->tree_solver)
+            throw Full{};
+        for(unsigned i=1;i<width;++i) lanes[i]=model.with_parameters(rates);
+        for(auto& row:rows) {
+            row.ready=false;
+            if(row.constant) row.storage->means.clear();
+        }
+        setup.finish();
+        TimingScope recur(TimingPhase::dtl_inside_recur);
+        execute(eta,used);
+        const auto& trial=*lanes.front();
+        const double value=trial.log_probability(rows[rate_root].storage->inside);
+        const double correction=p.ascertainment?-std::log(trial.impl_->z):0.;
+        timing_count(TimingCounter::dtl_joins,raw.size());
+        return {value,correction,value+correction,raw.size()};
+    }
+
+    ReconciliationScore score(double eta,unsigned& used) {
+        TimingScope timing(TimingPhase::reconciliation_evaluate);
+        auto& shadow=*lanes.front()->impl_;
+        std::unordered_map<std::uint64_t,Id> owners;
+        TimingScope setup(TimingPhase::dtl_inside_prepare);
+        const auto root=prepare(shadow,std::bit_cast<std::uint64_t>(eta),owners);
+        allocate();
+        setup.finish();
+        TimingScope recur(TimingPhase::dtl_inside_recur);
+        std::size_t joins=0;
+        for(auto& level:levels) {
+            std::erase_if(level,[&](Id i) {
+                const auto& row=rows[i];
+                if(!row.ready && row.left!=none) ++joins;
+                return row.ready && (!row.project || !row.storage->means.empty());
+            });
+        }
+
+        execute(eta,used);
         // Publish only complete scalar-cache rows. An allocation or thread
         // failure before the swap leaves the original generation intact.
         auto token=p.next_token;
@@ -3157,6 +3195,23 @@ detail::TransferHandoff::TransferHandoff(const Tree& tree,const ReconciliationBa
         limits.entries==InsideCacheLimits{}.entries && limits.bytes==InsideCacheLimits{}.bytes;
 }
 detail::TransferHandoff::~TransferHandoff()=default;
+
+std::optional<ReconciliationScore> detail::TransferHandoff::RateTrials::score(DtlParameters rates,double eta) {
+    if(!enabled()) return std::nullopt;
+    try {
+        if(!plan_.workspace_) plan_.workspace_=std::make_unique<Workspace>(plan_.tree_,
+            static_cast<const UndatedDtl&>(plan_.model_),true);
+        return plan_.workspace_->rate_score(rates,eta,plan_.used_);
+    } catch(const Workspace::Full&) {
+    } catch(const std::bad_alloc&) {
+    } catch(const std::system_error& error) {
+        if(error.code()!=std::errc::resource_unavailable_try_again &&
+           error.code()!=std::errc::not_enough_memory) throw;
+    }
+    plan_.workspace_.reset();
+    plan_.eligible_=false;
+    return std::nullopt;
+}
 
 ReconciliationScore detail::TransferHandoff::score(double eta) {
     // Preserve the ordinary eta-zero path, including its warm incumbent

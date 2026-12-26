@@ -131,6 +131,11 @@ void check_handoff_levels() {
     trial(.37,8,false);
     if(allocation::fail_worker) throw std::runtime_error("Missed warm handoff worker fault");
     trial(.73,1,false);
+    detail::TransferHandoff::RateTrials cold(gene,model,8,used);
+    allocation::fail_worker=true;
+    if(cold.score({.12,.001,.21},.11) || allocation::fail_worker || cold.enabled())
+        throw std::runtime_error("Failed rate generation was retained");
+    trial(.15,1,false);
 }
 int main() {try {
     check_handoff_levels();

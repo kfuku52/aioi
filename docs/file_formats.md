@@ -553,8 +553,8 @@ without resetting clocks or adding evaluations. Time can run out before
 a profile or joint fit. Final verification and output take additional time.
 
 In progress JSONL and `search_budget.stages`, look for `dtlx_eta0_boundary`,
-optional seed stages, `dtlx_handoff_eta` if attempted and `dtlx_main` if
-started. A local stop reports `dtlx-boundary-wall-fraction` with
+optional seed stages, `dtlx_handoff_eta`, optional `dtlx_handoff_rates`
+and `dtlx_main` when started. A local stop reports `dtlx-boundary-wall-fraction` with
 `budget_exhausted=false` in progress. `search_wall_budget_remaining_seconds`
 tracks the global limit. A winning `sequence_seed_eta_probe` takes priority
 over a new profile. The trace action for the new profile is `dtlx-handoff-eta`.
@@ -568,6 +568,7 @@ retains the actual command line. Disabled and ineligible runs omit the object.
 | `fraction`, `deadline_seconds`, `reached`, `main_started` | Effective share, target from entry, local stop observed and main search entered. Both flags are false on a `no-scored-state` receipt. |
 | `elapsed_seconds`, `boundary_evaluations`, `boundary_objective`, `boundary_stop_reason` | Elapsed time at boundary exit, charged work including seeds, η-zero objective and incumbent stop reason. A seed can trigger the deadline after the primary search stops. Use `reached` to detect this. |
 | Optional `profile` | `evaluations` counts η trials. `positive_eta_tested`, `complete`, `best_eta`, `best_objective`, `verification_evaluations` and `accepted` distinguish trials from a committed change. |
+| Optional `rate_refinement` | `trials` plus `verification_evaluations` gives charged work. `workers` records the worker count. `accepted` reports a verified change. `objective` and `eta` describe the incumbent at stage exit. |
 | `main_fits_started`, `main_fits_completed` | Joint optimizer calls within `dtlx_main` only. These counts appear when main starts. Earlier global expiry can leave `dtlx_initialization` null. |
 
 The handoff profiles the committed root at fixed topology, lengths and
@@ -585,6 +586,40 @@ still means a budget stop even if the profile completed. Earlier handoff
 can worsen likelihood and topology. At 3,600 s the default targets 3,510 s.
 The remaining 90 s are nominal. See the [one-hour comparison](validation/refine-linux-20261225.md)
 and the [review and examples](validation/dtlx-boundary-share-adoption-20261225.md).
+
+**Rate refinement** can follow a timed handoff when the complete profile
+passes verification and aioi accepts 0 < η < 1 with positive transfer.
+At least 30 seconds and 200 evaluations must remain. The run must request
+at least eight threads and use eight root η workers. Both default and
+explicit fractions qualify. There is no new flag. Runs without a wall
+limit are unchanged.
+
+* The run uses constant undated DTLX ML, GTR+R4 or LG+R4 without +I,
+  legacy rate optimization, branch optimization, all roots and batched SPR
+  with radius zero and `--spr-staging radius4-adaptive`. Sequence seeding,
+  MAD rooting, local MSC selection, initial substitution screening, CPU or
+  memory limits and explicit root or inside cache options exclude this step.
+* The eight-worker plan requires a rooted gene tree with 8,191–32,767 nodes,
+  512–2,047 species-tree nodes, default caches, round-to-nearest, tree
+  elimination with hidden contraction bound below 0.95, positive recipient
+  exceptions, scalar reference solves and no active root reuse.
+
+With the tree, lengths and sequence model fixed, aioi tries T, D, L, η,
+T and L in order. It starts up to 18 trials, stopping new trials after
+12 seconds or 15% of the wall time left at stage entry, whichever comes
+first. One reserved full-tree check can start while at least 80% of that
+initial remainder is available. The check uses a fresh scalar backend and
+retains any η penalty. A nonfinite check or disagreement above 10⁻⁷ is
+a numerical error. Only a verified gain above 10⁻⁸ replaces the incumbent.
+
+Progress can show a stage that exits before its first charge. Charged work
+adds a row in `search_budget.stages` with a ceiling of 19, the
+`dtlx_boundary_wall.rate_refinement` object and a `dtlx-handoff-rates`
+trace entry with the cumulative evaluation count and retained objective.
+The stage can stop at `main-reserve` and still accept a checked gain.
+Main fit counts exclude this step. Main charges its own initial score.
+Read `model.dtl_parameters`, `model.eta` and `scores.objective_value` for
+the final state. See the [matched comparisons and limits](validation/verified-handoff-refine-adoption-20261226.md).
 
 ### Optional X1 scope profile
 

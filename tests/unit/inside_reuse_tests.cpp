@@ -538,6 +538,95 @@ void check_small_profile_evictions() {
     }
 }
 
+void check_verified_rates() {
+    using namespace aioi;
+    const auto species=parse_newick(balanced(0,257)+";",true);
+    const auto tree=parse_newick(balanced(0,4096)+";",false);
+    std::map<std::string,std::string> mapping;
+    Alignment alignment;
+    alignment.datatype=Datatype::dna;
+    alignment.sites=alignment.columns=1;
+    for(unsigned i=0;i<4096;++i) {
+        const auto name="g"+std::to_string(i);
+        mapping[name]="g"+std::to_string((i*37)%256);
+        alignment.masks[name]={1};
+    }
+    const auto detection=quality(species,.93);
+    const DtlParameters start{.13,.003,.21};
+    const UndatedDtl base(species,detection,mapping,start,"crown");
+    {
+        unsigned workers=1;
+        detail::TransferHandoff::RateTrials plan(tree,base,8,workers);
+        // Revisit a point after changing each parameter. Even a leaf bank
+        // or a constant join carried across generations breaks this test.
+        for(const auto p:{start,DtlParameters{.15,.003,.21},DtlParameters{.15,.005,.21},
+                           DtlParameters{.15,.005,.11},start}) {
+            const double eta=p.loss==.11?.025:.2;
+            const auto got=plan.score(p,eta);
+            const UndatedDtl fresh(species,detection,mapping,p,"crown",true,false,false,
+                                     RecipientAggregation::positive_subtrees,ReferenceSolve::batched);
+            const auto ref=fresh.evaluate(tree,eta);
+            expect(got && workers==8 && std::isfinite(ref.log_likelihood) &&
+                   std::abs(got->log_unconditional-ref.log_unconditional)<1e-8 &&
+                   got->log_ascertainment_correction==ref.log_ascertainment_correction &&
+                   std::abs(got->log_likelihood-ref.log_likelihood)<1e-8 &&
+                   got->bilinear_operations<ref.bilinear_operations,"Stale or unshared rate graph");
+        }
+        expect(base.cache_statistics().entries==0,"A cold rate graph polluted the scalar cache");
+        InsideCacheBudget limited({262144,8});
+        expect(!detail::TransferHandoff::RateTrials(tree,base,8,workers).enabled(),
+               "Rate graph ignored the inside cache limit");
+    }
+
+    SequenceLikelihood sequence(alignment,make_substitution(parse_model("JC",Datatype::dna),Datatype::dna));
+    static std::size_t charged,stop;
+    static double elapsed;
+    const auto run=[&](std::optional<double> wall,std::size_t cap,unsigned workers,
+                       std::size_t interrupt=100,double jump=100.) {
+        DtlParameters rates=start;
+        std::unique_ptr<ReconciliationBackend> owner=base.with_parameters(start);
+        const auto* original=owner.get();
+        SearchModel model{sequence,original,.2,{}};
+        model.eta_penalty=.3;
+        model.eta_precision=2.;
+        model.eta_center=.12;
+        const auto initial=score_tree(tree,sequence,original,model.eta,.3,2.,.12);
+        auto score=initial;
+        charged=7;
+        stop=interrupt;
+        elapsed=jump;
+        detail::CpuBudget clock({},detail::process_cpu_seconds,wall,[] {return charged>=stop?elapsed:0.;});
+        const auto fit=detail::refine_handoff_rates(tree,score,model,rates,owner,charged,7+cap,workers);
+        expect(charged==7+fit.trials+fit.checks && charged<=7+cap &&
+               model.reconciliation==owner.get() && initial.sequence==score.sequence,
+               "Refinement lost charges, sequence or backend ownership");
+        if(fit.accepted) {
+            const UndatedDtl fresh(species,detection,mapping,rates,"crown",true,true,false);
+            const auto check=score_tree(tree,sequence,&fresh,model.eta,.3,2.,.12);
+            expect(fit.checks==1 && score.objective>initial.objective+1e-8 &&
+                   std::abs(check.objective-score.objective)<1e-8 &&
+                   check.parameter_prior==score.parameter_prior,"Unchecked refinement accepted");
+        } else {
+            expect(owner.get()==original && rates.duplication==start.duplication &&
+                   rates.transfer==start.transfer && rates.loss==start.loss &&
+                   model.eta==.2 && score.objective==initial.objective,
+                   "Unverified trial replaced the handoff incumbent");
+        }
+        return fit;
+    };
+    expect(!run({},19,8).trials && !run(29.,19,8).trials && !run(90.,19,4).trials &&
+           !run(90.,1,8).trials,"Refinement bypassed admission or reserved check");
+    const auto cut=run(90.,19,8,9);
+    expect(cut.trials==2 && !cut.checks && cut.stop=="max-wall-seconds","Late deadline poll");
+    const auto reserve=run(90.,19,8,9,20.);
+    expect(reserve.trials==2 && !reserve.checks && reserve.stop=="main-reserve","Lost main reserve");
+    const auto capped=run(90.,3,8);
+    expect(capped.trials==2 && capped.accepted && capped.stop=="trial-limit","Lost reserved verification");
+    const auto fit=run(90.,19,8);
+    expect(fit.trials>=12 && fit.trials<=18 && fit.accepted && fit.workers==8 &&
+           fit.stop=="sweep-complete","Rate sweep did not produce a verified gain");
+}
+
 void check_transfer_handoff() {
     using namespace aioi;
     const auto species=parse_newick(balanced(0,257)+";",true);
@@ -836,6 +925,7 @@ int main() {try {
     check_parallel_root_profiles(24,258);
     check_small_profile_evictions();
     check_transfer_handoff();
+    check_verified_rates();
     check_triangular_root_profile();
     check_zero_transfer_ancestor_join();
     auto species=aioi::parse_newick("((A,B),(C,D));",true);

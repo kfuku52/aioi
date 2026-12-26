@@ -265,6 +265,18 @@ An earlier switch can lower likelihood or tree accuracy. Check
 [fraction tests](validation/dtlx-boundary-share-adoption-20261225.md) and
 [default checks](validation/default-boundary-20261225.md).
 
+On eligible large GTR+R4 or LG+R4 runs, aioi can refine duplication,
+transfer, loss and η on the same tree after accepting a positive η.
+This needs positive transfer, eight workers, at least 30 seconds and
+200 evaluations left. It uses up to 19 evaluations, including a fresh
+check before accepting a gain. No new flag is needed. Runs without a
+wall limit are unchanged.
+
+Look for `dtlx_handoff_rates` in progress and `search_budget.stages`.
+The `dtlx-handoff-rates` trace entry records the retained score. Check
+`dtlx_boundary_wall.rate_refinement.accepted` to see whether the update passed.
+See the [exact conditions and output fields](file_formats.md#experimental-dtlx-boundary-handoff).
+
 ### Control memory and measure runtime
 
 - For `infer` and `evaluate`, [`--memory-limit 64GiB`](memory_budget.md)

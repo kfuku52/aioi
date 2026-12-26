@@ -707,6 +707,102 @@ RootEtaProfile detail::profile_handoff_eta(const Tree& tree,const Reconciliation
     return profile_root_eta_impl(tree,dtl,score,0.,penalty,evaluations,budget,precision,center,hint,
                                  nullptr,nullptr,nullptr,0,&plan);
 }
+detail::RateRefinement detail::refine_handoff_rates(const Tree& tree,JointScore& score,SearchModel& model,
+        DtlParameters& rates,std::unique_ptr<ReconciliationBackend>& owner,std::size_t& evaluations,
+        std::size_t budget,unsigned workers) {
+    RateRefinement fit;
+    const auto remaining=CpuBudget::global_wall_remaining();
+    if(!remaining || *remaining<30. || CpuBudget::expired() || evaluations>=budget ||
+       budget-evaluations<2 || !owner || model.reconciliation!=owner.get() ||
+       !(rates.transfer>0 && model.eta>0 && model.eta<1) || !std::isfinite(score.objective)) return fit;
+    TimingScope timing(TimingPhase::dtl_parameter_fit);
+    // Poll between charged points. Reserve most of the tail for ordinary
+    // main search, including when one trial runs longer than expected.
+    const double reserve=*remaining-std::min(12.,.15 * *remaining);
+    using Point=std::array<double,4>;
+    Point best{rates.duplication,rates.transfer,rates.loss,model.eta};
+    double best_value=score.objective;
+    auto process=[](const Point& x) {return DtlParameters{x[0],x[1],x[2]};};
+    {
+        TransferHandoff::RateTrials plan(tree,*owner,workers,fit.workers);
+        if(!plan.enabled()) return fit;
+        auto trial=[&](const Point& x,double& value) {
+            if(CpuBudget::expired()) {fit.stop=CpuBudget::stop_reason();return false;}
+            if(evaluations>=budget-1) {fit.stop="trial-limit";return false;}
+            if(*CpuBudget::global_wall_remaining()<=reserve) {fit.stop="main-reserve";return false;}
+            ++evaluations;
+            ++fit.trials;
+            progress_poll();
+            try {
+                const auto r=plan.score(process(x),x[3]);
+                if(!r) {fit.stop="workspace-unavailable";return false;}
+                auto s=score;
+                s.reconciliation=r->log_likelihood;
+                s.ascertainment_correction=r->log_ascertainment_correction;
+                s.parameter_prior=eta_regularization(x[3],model.eta_penalty,model.eta_precision,model.eta_center);
+                s.update_objective();
+                value=s.objective;
+            } catch(const Error& error) {
+                if(error.code()!=ExitCode::input) throw;
+                value=-std::numeric_limits<double>::infinity();
+            }
+            if(value>best_value+1e-8) {best=x;best_value=value;}
+            return true;
+        };
+        // Two probes and at most one safeguarded quadratic proposal per
+        // coordinate. Revisit transfer and loss after the eta update.
+        constexpr Point relative{.01,.25,.05,.125};
+        for(unsigned axis:{1u,0u,2u,3u,1u,2u}) {
+            const auto center=best;
+            const double f=best_value;
+            const double upper=axis==3?1.:20.;
+            const double h=std::min(relative[axis]*center[axis],(upper-center[axis])*.5);
+            if(!(h>0.)) continue;
+            auto point=center;
+            double left,right;
+            point[axis]-=h;
+            if(!trial(point,left)) break;
+            point[axis]=center[axis]+h;
+            if(!trial(point,right)) break;
+            const double curvature=(f-left)+(f-right);
+            if(!std::isfinite(curvature) || curvature<=0.) continue;
+            const double step=std::clamp(.5*(right-left)/curvature,-2.,2.);
+            point[axis]=std::clamp(center[axis]+h*step,0.,upper);
+            double value;
+            if(point!=center && point!=best && !trial(point,value)) break;
+        }
+    }
+    if(fit.stop.empty()) fit.stop="sweep-complete";
+    if(CpuBudget::expired()) {fit.stop=CpuBudget::stop_reason();return fit;}
+    if(!(best_value>score.objective+1e-8)) return fit;
+    if(*CpuBudget::global_wall_remaining()<.8 * *remaining) {fit.stop="main-reserve";return fit;}
+    // The graph has been released. Check once with a cold scalar backend
+    // and the committed sequence state before publishing any part of a fit.
+    ++evaluations;
+    ++fit.checks;
+    progress_poll();
+    std::unique_ptr<ReconciliationBackend> next;
+    JointScore verified;
+    try {
+        next=owner->clone_parameters(process(best));
+        verified=score_tree(tree,model.sequence,next.get(),best[3],model.eta_penalty,
+                            model.eta_precision,model.eta_center);
+    } catch(const std::bad_alloc&) {
+        fit.stop="verification-unavailable";
+        return fit;
+    }
+    if(!std::isfinite(verified.objective) || std::abs(verified.objective-best_value)>1e-7)
+        throw Error(ExitCode::numerical,"DTLX rate refinement failed score verification");
+    if(verified.objective>score.objective+1e-8) {
+        owner=std::move(next);
+        model.reconciliation=owner.get();
+        rates=process(best);
+        model.eta=best[3];
+        score=verified;
+        fit.accepted=true;
+    }
+    return fit;
+}
 RootEtaProfile profile_root_eta(const Tree& tree,const ReconciliationBackend& dtl,const JointScore& score,double eta,double penalty,std::size_t& evaluations,std::size_t budget,double precision,double center,std::optional<double> hint) {
     return profile_root_eta_impl(tree,dtl,score,eta,penalty,evaluations,budget,precision,center,hint);
 }
