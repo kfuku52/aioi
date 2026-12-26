@@ -1,0 +1,288 @@
+--- a/include/aioi/detail/spr_likelihood.hpp
++++ b/include/aioi/detail/spr_likelihood.hpp
+@@ -70,4 +70,6 @@
+     // Request per-pattern conditional bounds on a long, admitted LG scan.
+     void enable_lg_certificates();
++    // A long guarded DNA scan can reuse the first panel's projections.
++    void enable_dna_panel_reuse();
+     // Score an ordered list of legal unrestricted placements. Every site
+     // and edge uses the same arithmetic as the ordinary broad scorer.
+--- a/src/search/nni.cpp
++++ b/src/search/nni.cpp
+@@ -2025,4 +2025,20 @@
+                 if(stop_cpu()) return false;
+             }
++            // The lossless pass still ranks impossible joins by sequence.
++            // A single-rate conditional bound needs the same source and
++            // path checks as the high-rate boundary scan, also on replay.
++            // At 10,000 tips 1,536 patterns fit both the 8 GiB projection
++            // bank and the 256 MiB source scale cache, including padding.
++            if((clade || check_sequence) && substitution.states==4 && finite_midpoints &&
++               seq.pattern_count()<=1536 &&
++               options.spr_scoring_workers==8 && !detail::CpuBudget::cpu_limited() &&
++               std::min(*size,options.max_evaluations-result.evaluations)>=960'000 &&
++               std::ranges::max(seq.current_substitution().rates)>100.) {
++                try {
++                    if(clade || detail::SprClade::supported(current,seq.current_substitution(),*size,&*batch))
++                        batch->enable_dna_panel_reuse();
++                } catch(const std::bad_alloc&) {} // Keep ordinary lossless ranking.
++                if(stop_cpu()) return false;
++            }
+             // Amortize the dense target pass across at least three clade
+             // panels. The other eligible use is a fully funded lossless
+--- a/src/sequence/spr_likelihood.cpp
++++ b/src/sequence/spr_likelihood.cpp
+@@ -645,4 +645,5 @@
+     bool cache_sparse_outside=false;
+     bool lg_certificates=false;
++    bool dna_panel_reuse=false;
+     virtual ~Impl()=default;
+     virtual bool filter_intervals(SprIntervals&)=0;
+@@ -1068,5 +1069,6 @@
+     // The source subtree peak and the worst path inside it depend only
+     // on this immutable generation. Fused edges still need a fresh walk.
+-    std::unique_ptr<PathScale[]> interval_scales;
++    std::unique_ptr<PathScale[]> source_scales;
++    bool scales_ready=false;
+     bool safe_projection(const EdgeMatrices<States>& pair) const {
+         // Retain the original one-sided test on isolated-zero scans.
+@@ -1097,6 +1099,6 @@
+             if(id!=tree.root && !safe_projection(edge[id])) return false;
+         }
+-        // This also disables optional target penalties. Every site must
+-        // pass the path-scale test before even the first block can prune.
++        // Every site must pass the path-scale test before even the
++        // first block can prune, including when using target penalties.
+         scales.resize(tree.nodes.size()*block);
+         return true;
+@@ -1329,5 +1331,5 @@
+         }
+     }
+-    // Guarded DNA intervals and streaming LG tables use one rate per
++    // Guarded DNA panels and streaming LG tables use one rate per
+     // pattern. Every other rate retains its unrestricted peak. The source
+     // root selects a rate for tightness only. Each cut recomputes all
+@@ -1339,0 +1342,8 @@
++    void prepare_scale_cache() {
++        const auto slabs=(patterns.masks.size()+block-1)/block;
++        if(!source_scales && slabs<=(256ull<<20)/sizeof(PathScale)/full.size()) {
++            try {source_scales=std::make_unique_for_overwrite<PathScale[]>(slabs*full.size());}
++            catch(const std::bad_alloc&) {} // Keep the ordinary block buffer.
++        }
++    }
++
+@@ -1342,9 +1352,5 @@
+         const auto n=patterns.masks.size();
+         focus_rate.resize(n);
+-        const auto slabs=(n+block-1)/block;
+-        if(!interval_scales && slabs<=(256ull<<20)/sizeof(PathScale)/full.size()) {
+-            try {interval_scales=std::make_unique_for_overwrite<PathScale[]>(slabs*full.size());}
+-            catch(const std::bad_alloc&) {} // Keep the ordinary block buffer.
+-        }
++        prepare_scale_cache();
+         single_hint.resize(order.size()*n);
+         group_hint.resize(order.size()*n);
+@@ -1613,6 +1619,6 @@
+             // Include the stem peak in the product. Require enough mass
+             // above absolute underflow even at the three-way scaled join.
+-            const auto* source_scale=!cut.runs.empty() && interval_scales ?
+-                interval_scales.get()+(begin/block)*full.size() : scales.data();
++            const auto* source_scale=source_scales ?
++                source_scales.get()+(begin/block)*full.size() : scales.data();
+             const auto safe_site=[&](std::size_t i,double site) {
+                 auto side=PathScale::project(changed_full[i],source_scale[sibling*block+i].path);
+@@ -1904,4 +1910,14 @@
+             model.free_rate && std::ranges::equal(model.empirical_exchangeabilities,lg_exchangeabilities);
+         const bool filtering=panel || !floors.empty();
++        // Keep the seed projections only for a funded, guarded scan.
++        // The bank is local to this tree, branch and model generation.
++        const bool guarded_dna=States==4 && dna_panel_reuse && !scales.empty() &&
++            !has_zero_edge && parallel_broad && requested_workers==8 &&
++            !MemoryBudget::current() && !CpuBudget::cpu_limited();
++        if(guarded_dna && !cached_sites && !seen_large_panel &&
++           (patterns.masks.size()+block-1)/block<=(8ull<<30)/sizeof(Site<States>)/2/full.size()) {
++            try_cache_sites=false;
++            allocate_site_cache(8ull<<30);
++        }
+         // Short tails have little time to amortize filling the immutable
+         // site rows. Keep the existing block workspace on those passes.
+@@ -2076,4 +2092,11 @@
+         // may read that table but cannot rebuild it from partial rows.
+         const bool focus_lg=lg_panel && lg_certificates && (!saved_ready || target_ready);
++        // Reuse the interval bound on selected DNA panels. The source
++        // picks a class for tightness. All four terms still enter each
++        // cut's residual and every actual score.
++        const bool focus_dna=guarded_dna && !floors.empty() && sites_ready.size()==order_blocks.size();
++        if(focus_dna) prepare_scale_cache();
++        const bool focus=focus_lg || focus_dna;
++        const bool reuse_scales=scales_ready && (!panel || intervals_ready);
+         // The ordinary path requires both projections for every block. A 128 MiB
+         // byte table on a binary tree this large permits at most 8,192
+@@ -2081,5 +2104,5 @@
+         bool hints=!floors.empty() && parallel_broad && !cache_full_only && !MemoryBudget::current() &&
+             patterns.taxa.size()>=8192 &&
+-            (focus_lg ||
++            (focus ||
+              (scales.empty() && sites_ready.size()==order_blocks.size())) &&
+             patterns.masks.size()<=8192 && patterns.masks.size()<=(128ull<<20)/padded_nodes(order.size()) &&
+@@ -2109,4 +2132,31 @@
+             }
+             upper_order.insert(upper_order.end(),order.data()+cursor,order.data()+order.size());
++        }
++        // During the first dense DNA pass give each lane all 16 sites
++        // of a contiguous range of nodes. A subtree that crosses a lane
++        // boundary is completed in postorder after the barrier. This
++        // also parallelizes preparation for a single-cut ranking seed.
++        std::vector<std::vector<NodeId>> dna_parts;
++        std::vector<NodeId> dna_upper;
++        if(guarded_dna && cached_sites && !cache_full_only && !sharing &&
++           std::ranges::find(sites_ready,false)!=sites_ready.end()) {
++            if(!wide_team) wide_team.emplace();
++            const auto lanes=wide_team->grow(requested_workers);
++            try {
++                std::vector<unsigned char> deferred(order.size());
++                dna_parts.resize(lanes);
++                for(std::size_t i=0;i<lanes;++i) {
++                    const auto lane_begin=order.size()*i/lanes;
++                    for(auto j=lane_begin;j<order.size()*(i+1)/lanes;++j) {
++                        const auto id=order[j];
++                        const auto& c=tree.nodes[id].children;
++                        if(id==tree.root || (!c.empty() &&
++                           (position[c.front()]<lane_begin || deferred[c[0]] || deferred[c[1]]))) {
++                            deferred[id]=1;
++                            dna_upper.push_back(id);
++                        } else dna_parts[i].push_back(id);
++                    }
++                }
++            } catch(const std::bad_alloc&) {dna_parts.clear();}
+         }
+         auto score_pass=[&]() {
+@@ -2184,5 +2234,12 @@
+                     visit=upper_order;
+                 }
+-                if(!ready && (large_local || parallel_broad || medium_team) && prep_workers>1 && width>=2*prep_workers) {
++                if(!ready && cached && !dna_parts.empty()) {
++                    wide_team->dispatch(dna_parts.size(),[&](std::size_t lane) {
++                        if(!dna_parts[lane].empty()) prepare_inside(begin,0,width,false,dna_parts[lane],{});
++                    });
++                    prepare_inside(begin,0,width,false,dna_upper,{});
++                    workers_used=std::max(workers_used,static_cast<unsigned>(dna_parts.size()));
++                    if(auto* session=TimingSession::current()) session->note_concurrency(workers_used);
++                } else if(!ready && (large_local || parallel_broad || medium_team) && prep_workers>1 && width>=2*prep_workers) {
+                     // Each worker fills its site range in both passes. Graft
+                     // scoring starts after the preparation workers have joined.
+@@ -2206,6 +2263,6 @@
+                 if(ready) for(auto& worker:workers) set_outside_root(worker.outside.data(),outside_offset[tree.root],0,width);
+                 if(cached) sites_ready[slab]=true;
+-                if(!scales.empty() && cuts.front().measuring && !(panel && interval_scales && intervals_ready)) {
+-                    auto* dest=panel && interval_scales ? interval_scales.get()+slab*full.size() : scales.data();
++                if(!scales.empty() && cuts.front().measuring && !reuse_scales) {
++                    auto* dest=source_scales ? source_scales.get()+slab*full.size() : scales.data();
+                     const auto prepare=[&](std::size_t worker) {
+                         prepare_scales(worker*width/prep_workers,(worker+1)*width/prep_workers,scale_visit,dest);
+@@ -2226,5 +2283,5 @@
+                 }
+                 if(hints && !target_ready && cuts.front().measuring) {
+-                    if(focus_lg) choose_rate(begin,0,width);
++                    if(focus) choose_rate(begin,0,width);
+                     auto prepare_target=[&](std::size_t worker) {
+                         for(auto j=order.size()*worker/count;j<order.size()*(worker+1)/count;++j) {
+@@ -2333,5 +2390,5 @@
+                 try {
+                     if(hints && !target_ready) {
+-                        if(focus_lg) focus_rate.resize(patterns.masks.size());
++                        if(focus) focus_rate.resize(patterns.masks.size());
+                         target_hint.resize(padded_nodes(order.size())*patterns.masks.size());
+                         context_root.assign(order.size(),tree.root);
+@@ -2340,7 +2397,8 @@
+                         cut.penalties.resize(patterns.masks.size());
+                         if(focus_lg) cut.remaining_penalty.reserve(order.size());
++                        if(focus_dna) cut.remaining_penalty.reserve(padded_nodes(order.size()));
+                     }
+                 } catch(const std::bad_alloc&) {
+-                    if(!focus_lg) throw;
++                    if(!focus) throw;
+                     // Keep the ordinary ceiling and all required targets.
+                     hints=false;
+@@ -2361,4 +2419,5 @@
+                 timing_count(TimingCounter::spr_lg_early_targets,cut.early);
+-            if(panel && interval_scales && intervals_ready)
++            if(reuse_scales)
+                 timing_count(TimingCounter::spr_reused_scale_blocks,order_blocks.size());
++            if(source_scales) scales_ready=true;
+             if(hints) target_ready=true;
+@@ -2510,4 +2569,5 @@
+ }
+ void SprSequenceLikelihood::enable_lg_certificates() {impl_->lg_certificates=true;}
++void SprSequenceLikelihood::enable_dna_panel_reuse() {impl_->dna_panel_reuse=true;}
+ void SprSequenceLikelihood::enable_sparse_outside() {impl_->cache_sparse_outside=true;}
+ std::optional<SprSequenceLikelihood::Filtered> SprSequenceLikelihood::filter(
+--- a/tests/unit/spr_boundary_tests.cpp
++++ b/tests/unit/spr_boundary_tests.cpp
+@@ -671,0 +672,53 @@
++// Lossless ranking uses selected panels, with no interval runs or
++// boundary activity. Check the same guard on changed cuts and a short
++// final site block, including a retry after an interrupted measurement.
++void dna_panel_reuse(const Fixture& x) {
++    auto data=x.data;
++    data.columns=data.sites=37;
++    for(auto& [label,row]:data.masks) row.resize(data.sites);
++    data.masks.at("g6").back()=15;
++    const auto patterns=compress_patterns(data);
++    require(patterns.masks.size()==37,"Missing partial DNA block");
++    SprCandidates cursor(x.tree);
++    std::vector<SprMove> moves;
++    constexpr std::size_t count=120000;
++    require(SprClade::append(cursor,moves,2*count),"Short DNA replay");
++    SprSequenceLikelihood batch(x.tree,patterns,x.model,0,8);
++    require(SprClade::supported(x.tree,x.model,960000,&batch),"Missing DNA guard");
++    batch.enable_dna_panel_reuse();
++    TimingSession timing(true);
++    const auto& reused=timing.counters()[static_cast<std::size_t>(TimingCounter::spr_reused_scale_blocks)];
++    for(auto offset:{0u,120000u}) {
++        const auto panel=std::span(moves).subspan(offset,count);
++        SprSequenceLikelihood reference(x.tree,patterns,x.model,0,8);
++        const auto exact=reference.score_selected(panel).value();
++        std::vector<double> floors(count,std::ranges::max(exact));
++        for(std::size_t j=0;j<count;++j) {
++            if(j%251==0) floors[j]=-INFINITY;
++            else if(j%97==0) floors[j]=exact[j];
++            else if(j%59==0) floors[j]=std::nextafter(exact[j],INFINITY);
++        }
++        if(!offset) {
++            // First the open seed, then a stop during table construction.
++            const auto seed=batch.score_selected(panel.first(1024)).value();
++            require(std::equal(seed.begin(),seed.end(),exact.begin(),same),"DNA seed drift");
++            CpuBudget stop({},process_cpu_seconds,1.,[] {
++                static int calls=0;
++                return ++calls>3?2.:0.;
++            });
++            require(!batch.filter(panel,floors) && !reused,"Published incomplete DNA cache");
++        }
++        const auto scores=batch.filter(panel,floors).value();
++        require(scores.size()==count && reused==(offset?3u:0u),"Wrong DNA scale reuse");
++        std::size_t dropped=0;
++        for(std::size_t j=0;j<count;++j) {
++            if(scores[j]) require(same(*scores[j],exact[j]),"DNA midpoint drift");
++            else {
++                require(exact[j]<floors[j] && j%59!=0,"Lost protected DNA score or near tie");
++                ++dropped;
++            }
++        }
++        require(dropped>0,"Inactive DNA panel filter");
++    }
++}
++
+@@ -762,4 +815,6 @@
+     require(exact[0]==-INFINITY && SprClade::supported(tree,x.model,width,&mixed) &&
+             mixed.filter(move,high).value()[0]==exact[0],"Uncertain final site screened");
++    mixed.enable_dna_panel_reuse();
++    require(mixed.filter(move,high).value()[0]==exact[0],"DNA hints bypassed uncertain last site");
+     require(!mixed.filter_intervals(single) && !single.early,"Uncertain interval escaped full recheck");
+ }
+@@ -835,4 +890,5 @@
+             x.data.masks.at("g"+std::to_string(i))=x.data.masks.at("g"+std::to_string(i-i%4));
+         clade_replay(x);
++        dna_panel_reuse(x);
+         clade_replay(x,true);
+         compare(run(7,width,false),run(8,width,true));
