@@ -1,0 +1,258 @@
+--- a/src/sequence/spr_likelihood.cpp
++++ b/src/sequence/spr_likelihood.cpp
+@@ -707,0 +708,3 @@
++        // Disjoint panel storage, in path order within each site block.
++        Site<States>* measured=nullptr;
++        std::size_t path_rows=0;
+@@ -866,0 +870,67 @@
++    // The measurement pass already projects the fused sibling and
++    // each changed ancestor up to the root. Reuse the full rows for
++    // this panel only, including their exact scaling exponents.
++    std::unique_ptr<Site<States>[]> measured_paths;
++    void plan_measured_paths(std::size_t blocks) {
++        constexpr std::size_t capacity=(160ull<<20)/sizeof(Site<States>);
++        if(!blocks || blocks>capacity/block) return;
++        const auto sites=blocks*block;
++        if(!measured_paths) measured_paths=std::make_unique_for_overwrite<Site<States>[]>(capacity);
++        std::size_t offset=0;
++        for(auto& cut:cuts) {
++            std::size_t rows=1;
++            const auto parent=*tree.nodes[cut.node].parent;
++            for(auto id=*tree.nodes[parent].parent;id!=tree.root;id=*tree.nodes[id].parent) ++rows;
++            if(rows>(capacity-offset)/sites) continue;
++            cut.measured=measured_paths.get()+offset;
++            cut.path_rows=rows;
++            offset+=rows*sites;
++        }
++    }
++
++    // Above a suppressed parent, the outside message on the changed
++    // path uses the original parent context and the original sister.
++    // Share these rows across nearby cuts for just one exact site block.
++    struct OutsideStep { NodeId node,sister; };
++    std::vector<OutsideStep> shared_path;
++    std::vector<Site<States>> shared_outside;
++    void plan_shared_path() {
++        opposite_row.assign(order.size(),Scratch::original_slot);
++        bool shared=false;
++        for(const auto& cut:cuts) {
++            const auto parent=*tree.nodes[cut.node].parent;
++            const auto start=shared_path.size();
++            for(auto id=*tree.nodes[parent].parent;id!=tree.root;id=*tree.nodes[id].parent) {
++                if(opposite_row[id]!=Scratch::original_slot) {shared=true;break;}
++                if(shared_path.size()+2>(4ull<<20)/block/sizeof(Site<States>)) {
++                    shared_path.clear();
++                    return;
++                }
++                const auto& pair=tree.nodes[*tree.nodes[id].parent].children;
++                shared_path.push_back({id,pair[pair.front()==id]});
++                opposite_row[id]=shared_path.size()*block;
++            }
++            // The first already recorded ancestor precedes this entire path.
++            std::reverse(shared_path.begin()+static_cast<std::ptrdiff_t>(start),shared_path.end());
++        }
++        if(!shared) {
++            shared_path.clear();
++            return;
++        }
++        opposite_row[tree.root]=0;
++        shared_outside.resize((shared_path.size()+1)*block);
++        opposite_half.resize(shared_outside.size());
++    }
++    void prepare_shared_path(std::size_t first,std::size_t last) {
++        set_outside_root(shared_outside.data(),0,first,last);
++        for(const auto [id,sister]:shared_path) {
++            const auto from=opposite_row[*tree.nodes[id].parent];
++            const auto to=opposite_row[id];
++            for(auto i=first;i<last;++i) {
++                const auto row=product(shared_outside[from+i],active_full[sister*block+i]);
++                shared_outside[to+i]=project(full_matrix(id),row);
++                opposite_half[to+i]=project(half_matrix(id),row);
++            }
++        }
++    }
++
+@@ -1112,0 +1183,4 @@
++    // The independent lossless ranker can restore the same nested
++    // source subtrees as the clade scan, including their path scales.
++    std::optional<bool> unambiguous_lg;
++    bool stream_lg=false;
+@@ -1145 +1219 @@
+-        else collect(regions,15,lg_boundary()?79:63);
++        else collect(regions,15,(lg_boundary() || stream_lg)?79:63);
+@@ -1149 +1223 @@
+-        if(lg_boundary() && regions.size()<cap) {
++        if((lg_boundary() || stream_lg) && regions.size()<cap) {
+@@ -1574 +1648 @@
+-            if(States==4 || lg_boundary()) {
++            if(States==4 || lg_boundary() || stream_lg) {
+@@ -1600,0 +1675,4 @@
++        // Measurement visits every block before a reordered exact pass
++        // can read it. A cancellation discards the cuts and their views.
++        auto* path_full=cut.measured?cut.measured+begin*cut.path_rows:changed_full.data();
++        const bool restore=cut.measured && !cut.measuring;
+@@ -1603 +1681 @@
+-            return slot==Scratch::original_slot ? active_full+id*block : changed_full.data()+slot*block;
++            return slot==Scratch::original_slot ? active_full+id*block : path_full+slot*block;
+@@ -1621,0 +1700 @@
++        const bool sparse_path=stream_lg && !cut.measuring;
+@@ -1623 +1702,2 @@
+-        for(std::size_t i=0;i<width;++i) {
++        const bool half_sibling=!cut.measuring && (!sparse_path || cut.minimum[sibling]!=INFINITY);
++        if(!restore || half_sibling) for(std::size_t i=0;i<width;++i) {
+@@ -1625,2 +1705,3 @@
+-            changed_full[i]=graft_project(cut.sibling_edge.full,row,cut.sibling_identity);
+-            if(!cut.measuring) changed_half[i]=graft_project(cut.sibling_edge.half,row,cut.sibling_identity);
++            if(!restore) path_full[i]=graft_project(cut.sibling_edge.full,row,cut.sibling_identity);
++            if(half_sibling)
++                changed_half[i]=graft_project(cut.sibling_edge.half,row,cut.sibling_identity);
+@@ -1632,0 +1714,2 @@
++            const bool need_half=!cut.measuring && (!sparse_path || cut.minimum[id]!=INFINITY);
++            if(restore && !need_half) continue;
+@@ -1641,2 +1724,2 @@
+-                if(!local_reuse || path_slot<radius) above[i]=graft_project(full_matrix(id),row,identity);
+-                if(!cut.measuring) midpoint[i]=graft_project(half_matrix(id),row,identity);
++                if(!restore && (!local_reuse || path_slot<radius)) above[i]=graft_project(full_matrix(id),row,identity);
++                if(need_half) midpoint[i]=graft_project(half_matrix(id),row,identity);
+@@ -1658 +1741 @@
+-                auto side=PathScale::project(changed_full[i],source_scale[sibling*block+i].path);
++                auto side=PathScale::project(path_full[i],source_scale[sibling*block+i].path);
+@@ -1708 +1791 @@
+-            if(local_reuse && w!=sibling && changed_slot[w]!=Scratch::original_slot) {
++            if((local_reuse || !shared_path.empty()) && w!=sibling && changed_slot[w]!=Scratch::original_slot) {
+@@ -1711 +1794,4 @@
+-                std::copy_n(source_outside.data()+outside_offset[w],width,outside.data()+node_row);
++                const auto* above=local_reuse ? source_outside.data()+outside_offset[w] :
++                    shared_outside.data()+opposite_row[w];
++                std::copy_n(above,width,outside.data()+node_row);
++                if(!cut.minimum.empty() && cut.minimum[w]==INFINITY) return;
+@@ -1975,0 +2062,14 @@
++        shared_path.clear();
++        stream_lg=lg_panel && lg_certificates && order.size()==tree.nodes.size() &&
++            patterns.masks.size()<=8192 && patterns.masks.size()<=(128ull<<20)/padded_nodes(order.size());
++        if(stream_lg) {
++            if(!unambiguous_lg) {
++                bool clear=true;
++                for(std::size_t i=0;i<patterns.masks.size() && clear;++i) {
++                    if(i%64==0 && CpuBudget::expired()) return false;
++                    clear=std::ranges::all_of(patterns.masks[i],[](auto mask){return std::has_single_bit(mask);});
++                }
++                unambiguous_lg=clear;
++            }
++            stream_lg=*unambiguous_lg;
++        }
+@@ -2249,2 +2349,2 @@
+-                    const bool boundary=focus_lg && activity && !measuring;
+-                    if(boundary && bid==order_blocks.front())
++                    const bool boundary=focus_lg && (activity || stream_lg) && !measuring;
++                    if(boundary && !stream_lg && bid==order_blocks.front())
+@@ -2252 +2352,4 @@
+-                    if(local_reuse || steps<order.size()/2) {
++                    // Many cuts can share a small set of survivors.
++                    // Even when every region is active, only those
++                    // original edges need half projections.
++                    if(local_reuse || stream_lg || steps<order.size()/2) {
+@@ -2257 +2360,3 @@
+-                        for(const auto& cut:cuts) if(!cut.neighborhood.empty()) {
++                        // A shared outside row still reads the original
++                        // sister, even if this particular cut finished.
++                        for(const auto& cut:cuts) if(!cut.neighborhood.empty() || !shared_path.empty()) {
+@@ -2292,0 +2398,4 @@
++                // On the sparse pass a lane owns the entire postorder
++                // for its sites. Compute scales before the same barrier.
++                const bool measure_scales=stream_lg && !scales.empty() && cuts.front().measuring &&
++                    !reuse_scales && prep_workers>1 && visit.size()<order.size();
+@@ -2315,0 +2425,2 @@
++                        if(measure_scales) prepare_scales(first,last,visit,scales.data());
++                        if(!shared_path.empty()) prepare_shared_path(first,last);
+@@ -2326,0 +2438 @@
++                    if(!shared_path.empty()) prepare_shared_path(0,width);
+@@ -2331 +2443 @@
+-                if(!scales.empty() && cuts.front().measuring && !reuse_scales) {
++                if(!measure_scales && !scales.empty() && cuts.front().measuring && !reuse_scales) {
+@@ -2475,0 +2588,4 @@
++            if(stream_lg && reuse && team_size==8) {
++                try {plan_measured_paths(order_blocks.size());}
++                catch(const std::bad_alloc&) {} // Rebuild in ordinary worker scratch.
++            }
+@@ -2512,0 +2629,4 @@
++        if(stream_lg && reuse && team_size==8) {
++            try {plan_shared_path();}
++            catch(const std::bad_alloc&) {shared_path.clear();}
++        }
+--- a/tests/unit/spr_boundary_tests.cpp
++++ b/tests/unit/spr_boundary_tests.cpp
+@@ -826,0 +827,71 @@
++// Eight neighboring cuts share part of their outside walk. Force the
++// changed path to shorten, then reopen both a high ancestor and a remote
++// target. Include isolated identities and a partial final site block.
++void wide_lg_stream(const Fixture& x) {
++    auto tree=x.tree;
++    const auto order=postorder(tree);
++    tree.nodes[order[1024]].length=0.;
++    const auto mask=SprClade::protected_edges(tree);
++    auto data=x.data;
++    data.datatype=Datatype::aa;
++    data.sites=data.columns=35;
++    for(std::size_t i=0;i<data.masks.size();++i) {
++        auto& row=data.masks.at("g"+std::to_string(i));
++        row.resize(data.sites);
++        for(std::size_t j=0;j<row.size();++j)
++            row[j]=1u<<((i/16+j+(i==j?1:0))%20);
++    }
++    const auto patterns=compress_patterns(data);
++    const auto model=make_substitution(parse_model("LG+R4",Datatype::aa),Datatype::aa);
++    require(patterns.masks.size()==data.sites && SprClade::supported(tree,model,960000),
++            "Missing wide LG stream fixture");
++    SprCandidates cursor(tree);
++    std::vector<SprMove> moves;
++    require(SprClade::append(cursor,moves,120000),"Short wide LG panel");
++    std::vector<double> exact;
++    {
++        SprSequenceLikelihood oracle(tree,patterns,model,0,8);
++        exact=oracle.score_selected(moves).value();
++    }
++    for(bool boundary:{false,true}) {
++        SprScoringActivity activity;
++        SprSequenceLikelihood batch(tree,patterns,model,0,8,boundary?&activity:nullptr);
++        batch.enable_lg_certificates();
++        TimingSession timing(true);
++        std::vector<double> floors(moves.size(),0.);
++        for(std::size_t i=0;i<moves.size();++i) {
++            const auto [cut,target]=moves[i];
++            if(mask[cut] || mask[target] || target==order[29]) floors[i]=-INFINITY;
++        }
++        const auto first=batch.filter(moves,floors).value();
++        const auto& early=timing.counters()[static_cast<std::size_t>(TimingCounter::spr_lg_early_targets)];
++        require(early && first.size()==moves.size(),"Inactive wide LG stream");
++        std::size_t reopened=0;
++        for(std::size_t i=0;i<moves.size();++i) {
++            if(first[i]) require(same(*first[i],exact[i]),"Wide LG midpoint drift");
++            else require(exact[i]<floors[i],"Dropped protected LG midpoint");
++            const auto [cut,target]=moves[i];
++            if(target==order[15000] || target==order[4094] || i%977==0) {
++                reopened+=!first[i];
++                floors[i]=exact[i];
++            }
++        }
++        require(reopened,"Wide LG panel did not reopen a target");
++        {
++            // Five measurement blocks each poll before and after dispatch.
++            static unsigned calls;
++            calls=0;
++            CpuBudget wall({},process_cpu_seconds,1.,[] {
++                return ++calls>13 ? 2. : 0.;
++            });
++            require(!batch.filter(moves,floors),"Published interrupted wide LG scores");
++        }
++        const auto again=batch.filter(moves,floors).value();
++        require(again.size()==moves.size(),"Short wide LG retry");
++        for(std::size_t i=0;i<moves.size();++i) {
++            if(again[i]) require(same(*again[i],exact[i]),"Stale LG outside path");
++            else require(!first[i] && exact[i]<floors[i],"Lost LG tie on retry");
++        }
++    }
++}
++
+@@ -1023,0 +1095 @@
++    wide_lg_stream(x);
