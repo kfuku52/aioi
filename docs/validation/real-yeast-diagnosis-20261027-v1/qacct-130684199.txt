@@ -17,12 +17,12 @@ submit_cmd               orgqsub -terse -N aioi_yeast_diag_db -q mjobs.q@node-89
 qsub_time                10/27/2026 23:34:36.077
 start_time               10/27/2026 23:35:04.156
 end_time                 10/27/2026 23:36:40.143
-exec_host_list           node-895a5i:1            
+exec_host_list           node-895a5i:1
 granted_pe               NONE                
 slots                    1                   
 hard_resources           h_rt=3600,mem_req=4G,s_vmem=4G
 soft_resources           NONE                
-hard_queues              mjobs.q@node-895a5i      
+hard_queues              mjobs.q@node-895a5i
 soft_queues              NONE                
 granted_req.             NONE                
 failed                   0    

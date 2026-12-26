@@ -1,5 +1,7 @@
 # 自然界で起きた水平遺伝子転移の評価設計（2026-11-11）
 
+> 配布版のアーカイブでは、実データを使った家族別の入力を除いています。[原資料の入手先と照合方法](data_provenance.md)を参照してください。
+
 対象はイネ科 *Alloteropsis* と寄生植物 *Cuscuta* の自然界で起きた核ゲノムHGT。Förster et al. の *Bacillus* は実験的形質転換のため、自然HGTの正例・負例・集計から外す。過去の結果は実験データとして保存する。[Förster et al.](https://pubmed.ncbi.nlm.nih.gov/37971327/)
 
 ## 採点と比較条件
@@ -52,7 +54,7 @@ Fig. 5cの *Daucus* に近い系統から *C. campestris* への転移候補に�
 - 草本の6種Angiosperms353アラインメントは177件。固有のゲノム位置へ対応したマーカーはAUS1で176件、*Setaria italica* と *Sorghum bicolor* で各177件。両方の種との共線条件を通過した76件から対照24家族を選んだ。[GPWG III](https://zenodo.org/records/13778480)
 - 草本の種樹と対照のマーカーには由来の重なりがある。対照24マーカーと同じAngiosperms353遺伝子の別パラログを除いた公開遺伝子樹で種樹を照合し、対照の6種から作る全15 quartetで登録種樹の分割が最多だった。*Cuscuta* の対照は公開Cerda orthogroupの24異なるグループに対応する。[草本種樹の独立マーカー検査](validation/natural-hgt-20261111/grass-reference-audit.json)
 - *Cuscuta* の相互上位ヒットと共線条件を通過した354件から対照24家族を選んだ。ニンジン近縁ブロックで使った `Dcarota` 配列はGenBank `KZN03944.1` の468アミノ酸と一致した。受容側の2配列は独立に組み立てたCerdaの第12染色体上で近接する座位 `g004860` と `g004880` に対応する。CYP81Qの受容側はCerdaの第7・第13染色体のコピーと *C. australis* の `RAL50776.1`、供与側はセサミの `BAE48234.1` を用いた。[Cerda-Herrera et al.](https://pubmed.ncbi.nlm.nih.gov/40831357/) · [Vogel et al.](https://www.nature.com/articles/s41467-018-04344-z) · [Ono et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC13591195/)
-- 正例5件は独立の転移ブロック各1件。対象正例と対照を含む53家族のアラインメント・種マップ・種樹・根付き初期樹とラベルは[入力アーカイブ](validation/natural-hgt-20261111/pilot-inputs.zip)に保存し、アーカイブの各入力を登録時のSHA-256と照合した。[入力ハッシュと由来](validation/natural-hgt-20261111/pilot-input-provenance.json)
+- 正例5件は独立の転移ブロック各1件。対象正例と対照を含む53家族のアラインメント・種マップ・種樹・根付き初期樹とラベルを保存し、各入力を登録時のSHA-256と照合した。[配布版の入力目録](validation/natural-hgt-20261111/pilot-inputs.zip)を参照。[入力ハッシュと由来](validation/natural-hgt-20261111/pilot-input-provenance.json)
 
 ## 6手法の先行比較結果
 

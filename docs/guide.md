@@ -351,6 +351,8 @@ Two experimental options for DNA JC DTLX use local multispecies coalescent
 
 ## Compare methods and check performance
 
+See [benchmark data availability](data_provenance.md).
+
 Start with the [five-method comparison](five_method_comparison.md) of GeneRax
 DL/DTL and aioi DL/DTL/DTLX. The [SHIROKANE six-model study](../benchmarks/shirokane_six_20261206/README.md)
 reports eight-core runtime, memory, event counts and simulated-tree accuracy.

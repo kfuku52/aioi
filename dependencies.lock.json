@@ -124,6 +124,25 @@
       "shipped": true,
       "header": "include/aioi/detail/empirical_aa.hpp",
       "license_file": "licenses/Pyvolve-BSD-2-Clause.txt"
+    },
+    {
+      "name": "NQ.PFAM rate matrix",
+      "citation": "Dang et al. (2022), doi:10.1093/sysbio/syac007",
+      "dataset": "https://doi.org/10.5061/dryad.3tx95x6hx",
+      "license": "CC0-1.0",
+      "license_scope": "Dryad numerical data only. IQ-TREE software is separately licensed. No IQ-TREE code is included.",
+      "source": "https://github.com/iqtree/iqtree3",
+      "source_version": "v3.1.4",
+      "source_file": "model/modelprotein.cpp",
+      "source_block": "NQ.PFAM bytes after the model header newline and before the semicolon (420 values including the frequency row)",
+      "source_block_sha256": "3962e60cd2599e74765bf8461375f0abcac4b766918afc88cd4a3b30897e3c81",
+      "extraction": "All 400 stored values match the first 20 rows in ARNDCQEGHILKMFPSTWYV order. The frequency row is excluded.",
+      "embedded_encoding": "20 rows of 20 ASCII fixed-point values with six decimal places, one space between values and LF after every row including the last",
+      "embedded_sha256": "bc068ef700cce0f3f52b8926ac8b5bdeb1ab47ba7c730f13b17e07e39b645c72",
+      "data_only": true,
+      "python_runtime_required": false,
+      "shipped": true,
+      "header": "include/aioi/detail/nq_pfam.hpp"
     }
   ]
 }

@@ -332,7 +332,9 @@ DTLXで偽陽性が消えた2家族は、DTLと無根樹が同じで、根だけ
 使って描画範囲を決め、集計は全観測を使用した。
 [事前計画](../benchmarks/natural_hgt_heldout_controls_20261112/design.json) ·
 [集計と対応差](validation/natural-hgt-heldout-controls-20261112/summary.json) ·
-[入力とラベル](validation/natural-hgt-heldout-controls-20261112/inputs.zip) ·
+> 配布版のアーカイブでは、実データを使った家族別の入力を除いています。[原資料の入手先と照合方法](data_provenance.md)を参照してください。
+
+[入力目録と選定記録](validation/natural-hgt-heldout-controls-20261112/inputs.zip) ·
 [全実行と履歴](validation/natural-hgt-heldout-controls-20261112/run-evidence.zip) ·
 [実行監査](validation/natural-hgt-heldout-controls-20261112/execution-audit.json) ·
 [図のPDF](validation/natural-hgt-heldout-controls-20261112/heldout-control-results.pdf)

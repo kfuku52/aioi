@@ -1,5 +1,7 @@
 # 酵母WGDのコピー由来を通常探索で評価する
 
+> 配布版のアーカイブでは、実データを使った家族別の入力を除いています。[原資料の入手先と照合方法](data_provenance.md)を参照してください。
+
 ## 推論前に固定した設計
 
 YGOBの *S. cerevisiae* ohnolog表、v7のpillarとタンパク質配列、既存の非コード両側フランク検証v3/v4を使う。既知の同種内ohnologペアを起点に、外部証拠が支持する同一コピー・異なるコピーの関係を伝播する。起点とつながらない遺伝子、矛盾する対応、複数pillarに所属する遺伝子を除外する。フランクの証拠は各祖先コピーへのゲノム上の対応を示す。酵母WGDには古い種間交雑の証拠があり、WGDの位置を単一の正解D枝として固定しない。[YGOB原著](https://genome.cshlp.org/content/15/10/1456) · [WGDの交雑の証拠](https://journals.plos.org/plosbiology/article?id=10.1371%2Fjournal.pbio.1002220)
@@ -40,4 +42,4 @@ Apple M2 Maxでaioi 0.1.30-devとGeneRax 2.1.3を実行し、46入力×6手法�
 
 適格23家族は単一の古いWGDに由来する。シンテニーが確認しやすい家族への選択と、既知コピーの観測マスクの両方がある。結論の範囲は、ここで採点できたWGD由来コピー群の回収に限る。特定のD枝の正しさ、一般の小規模重複、実際のコピー消失の再現率はこの設計では測定していない。
 
-[図のPDF](validation/yeast-duplication-20261111/yeast-duplication.pdf) · [家族別結果](validation/yeast-duplication-20261111/family-results.tsv) · [集計と家族対応差](validation/yeast-duplication-20261111/summary.json) · [固定入力と正解ラベル](validation/yeast-duplication-20261111/pilot-inputs.zip) · [予測樹・代表履歴・実行記録](validation/yeast-duplication-20261111/pilot-run-evidence.zip)
+[図のPDF](validation/yeast-duplication-20261111/yeast-duplication.pdf) · [家族別結果](validation/yeast-duplication-20261111/family-results.tsv) · [集計と家族対応差](validation/yeast-duplication-20261111/summary.json) · [入力目録](validation/yeast-duplication-20261111/pilot-inputs.zip) · [予測樹・代表履歴・実行記録](validation/yeast-duplication-20261111/pilot-run-evidence.zip)

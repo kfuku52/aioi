@@ -17,12 +17,12 @@ submit_cmd               orgqsub -terse -N aioi_yeast_T0_probe -q mjobs.q@node-8
 qsub_time                10/27/2026 23:49:53.489
 start_time               10/27/2026 23:50:00.103
 end_time                 10/27/2026 23:50:40.017
-exec_host_list           node-895a5i:1            
+exec_host_list           node-895a5i:1
 granted_pe               NONE                
 slots                    1                   
 hard_resources           h_rt=1800,mem_req=4G,s_vmem=4G
 soft_resources           NONE                
-hard_queues              mjobs.q@node-895a5i      
+hard_queues              mjobs.q@node-895a5i
 soft_queues              NONE                
 granted_req.             NONE                
 failed                   0    
