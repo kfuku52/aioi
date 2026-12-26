@@ -1,3 +1,43 @@
+## December 26, 2026 JST — Verified DTLX handoff · 0.1.64-dev checks
+
+M1/M4/M6 and M7 build checks · [AIOI_SPEC 0.3.0](../AIOI_SPEC.md) · RQ-04–06, RQ-08–12, RQ-14, RQ-16–18, RQ-20–21
+
+**The [short rate pass](validation/verified-handoff-refine-20261226.md)
+adopted as [`3c1b7249`](validation/verified-handoff-refine-adoption-20261226.md)
+improved returned J in 28/28 primary matched Linux pairs.** With the same
+pre-refinement η profile, the median gain was 4.74208 nats. Unrooted
+splits and raw RF to truth matched within each of those pairs. Median
+paired wall and CPU costs rose 1.23% and 2.50%. The [retest on `dd9c01bd`](validation/weekend-handoff-20261226.md#retest-on-the-newer-baseline)
+gained J in 8/8 matched pairs. Among four 1,500 s searches J improved
+in three and RF improved in one, tied in two and worsened in one.
+
+The [Linux report](validation/weekend-handoff-20261226.md) and
+[receipt](validation/weekend-handoff-20261226.json) cover **132/132
+historical 0.1.62-dev executions** on four 10,000-tip simulations.
+All returned partial results at the wall limit (exit 6), including
+16 warm-up pairs. None failed, went missing or timed out externally.
+In job 137297034 and the reversed one-hour pairs, the first arm led
+before refinement and at return in 8/8. B won four. The
+[six-hour runs](validation/weekend-handoff-20261226.md#six-hour-production-searches)
+used `d3125649` without refinement and retained η = 0 in 4/4. Convergence
+and an end-to-end speed gain remain unproven.
+
+**[Fresh 0.1.64-dev Release checks](validation/weekend-handoff-20261226.md#local-release-checks)
+at `fc6e34d2`** passed 86/86 native and 106/106 reference-enabled
+CTests on macOS arm64, plus 91/91 and 116/116 with benchmark checks
+enabled. All four builds emitted 100 compiler warnings each. No CTest
+failed, timed out or skipped. One Linux-only GNU time subtest skipped
+in each reference suite.
+
+The [interim 0.1.62-dev checks](validation/weekend-first-20261226.md#freerate-fit-limits)
+found independent LG errors above 10⁻⁷ nat on Mosaic and Skew AA.
+The [experimental correction](validation/protein-transition-speed-20261226.md)
+passed those cases. Production verification remains separate. See the
+[integration checks](validation/sparse-conflict-rescue-adoption-20261226.md#local-verification)
+and [five-method comparison](five_method_comparison.md). The 560/560
+interim JC regression predates this adoption. Current Linux and
+five-method results require separate evidence.
+
 ## December 26, 2026 JST — FreeRate sweep adoption and Linux controls · 0.1.63-dev
 
 M1/M4/M6 and M7 build checks · [AIOI_SPEC 0.3.0](../AIOI_SPEC.md) · RQ-04–06, RQ-08–12, RQ-16–18, RQ-20–21
