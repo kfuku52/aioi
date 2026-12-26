@@ -1,3 +1,52 @@
+## December 26, 2026 JST — Paired SPR searches on 10,000 tips · 0.1.65-dev checks
+
+M1/M4/M6 and M7 build checks · [AIOI_SPEC 0.3.0](../AIOI_SPEC.md) · RQ-04–06, RQ-08–12, RQ-14, RQ-16–18, RQ-20–21
+
+**[All 13 normal ML pairs](validation/weekend-spr-20261226.md#normal-ml-stops)
+preserved J, raw unrooted RF, trees, traces, models, rates and search
+results.** X1-B DNA finished at J = -6647158.920293257 and RF 4 to truth.
+X1-A LG finished at J = -4208431.180388484 and RF 16. In Linux array
+`137298548`, [DNA reuse](validation/dna-rescore-work-adoption-20261226.md)
+(`f0c99fb1`) plus [integrated LG screening](validation/lg-rescore-integrated-adoption-20261226.md)
+(`d3125649`) saved 37.08% wall and 51.04% CPU on DNA and 69.05% wall
+and 74.35% CPU on LG against `47e77e3e`. Each used one pair on a shared
+host, AMD for DNA and Intel for LG. LG peak RSS fell 52.42%.
+
+[Late LG subtree reuse](validation/late-lg-clades-adoption-20261226.md)
+(`dd9c01bd`) saved a median paired 19.89% wall and 17.42% CPU in two
+opposite-order LG pairs against `d3125649`. These pairs do not measure
+the total change from the pre-series build. [Round replay](validation/spr-round-replay-20261226.md)
+lost both normal DNA wall pairs and was not adopted.
+
+The [report](validation/weekend-spr-20261226.md) and [unchanged receipt](validation/weekend-spr-20261226.json)
+account for all **54 historical 0.1.62-dev tasks**. Across 47 completed
+tasks, 160 processes returned feasible outputs, including 26 normal ML
+and two normal fixed exits plus 132 partials. Four tasks failed before
+inference and three infeasible starts were cancelled. None went missing
+or timed out externally. All 78 equal-work pairs matched, including
+11 warm-ups. The two matched wall ceilings yielded unequal work with
+equal J and RF. The six fixed-work LG endpoint pairs with a 500M cap
+stopped at one round with 400,413,889 charges per arm.
+
+**[Fresh local Release checks](validation/weekend-spr-20261226.md#local-release-checks)
+on `3c809607` (0.1.65-dev)** passed 86/86 native and 106/106
+reference-enabled CTests on macOS arm64, plus 91/91 and 116/116 with
+benchmark checks on. All four builds emitted 100 compiler warnings each.
+No CTest failed, timed out or skipped. One Linux-only GNU time subtest
+skipped in each reference suite. The [standalone LG trial](validation/lg-rescore-work-20261226.md#outstanding-reference-checks)
+had two missing-import failures in four references. Both affected checks
+passed during integration and in the fresh reference suites.
+
+The [interim 0.1.62-dev audit](validation/weekend-first-20261226.md#freerate-fit-limits)
+found independent LG+R4 errors above 10⁻⁷ nat on Mosaic and Skew AA.
+The [experimental correction](validation/protein-transition-speed-20261226.md)
+passed those cases. See the [0.1.63-dev integration](validation/sparse-conflict-rescue-adoption-20261226.md#local-verification)
+and [0.1.64-dev checks](validation/weekend-handoff-20261226.md#local-release-checks).
+Fresh full-size independent checks, Linux results and the
+[five-method comparison](five_method_comparison.md) for later production
+code remain separate. The interim 560/560 JC fits do not establish
+large-case speed or convergence.
+
 ## December 26, 2026 JST — Verified DTLX handoff · 0.1.64-dev checks
 
 M1/M4/M6 and M7 build checks · [AIOI_SPEC 0.3.0](../AIOI_SPEC.md) · RQ-04–06, RQ-08–12, RQ-14, RQ-16–18, RQ-20–21
