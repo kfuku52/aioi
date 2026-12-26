@@ -1,0 +1,129 @@
+--- a/src/numerics/tree_transfer_solve.cpp
++++ b/src/numerics/tree_transfer_solve.cpp
+@@ -97,6 +97,35 @@
+             // These immutable multipliers are only used in the incoming pass
+             // after factorization. Perform the same rounded addition once.
+             left_gain_[id]=1+left_gain_[id];right_gain_[id]=1+right_gain_[id];
++        }
++    }
++    if(size_>=1023 && !process_certificate) {
++        // Schedule independent forks together in short postorder blocks.
++        // Group by subtree height, then by which children are leaves, to
++        // break dependency chains and keep like branches together in both
++        // sweeps. Never exchange the left and right operands of a row.
++        constexpr std::size_t block=96;
++        auto& height=left_child_;
++        auto& position=order_;
++        auto& end=right_child_;
++        for(auto id:leaves_) height[id]=0;
++        std::fill(end.begin(),end.end(),0);
++        for(std::size_t i=0;i<forks_.size();++i) {
++            const auto& f=forks_[i];
++            height[f.id]=1+std::max(height[f.left],height[f.right]);
++            const auto key=4*height[f.id]+2*f.left_leaf+f.right_leaf;
++            position[f.id]=(i/block)*block+std::min(key,block-1);
++            ++end[position[f.id]];
++        }
++        // Reuse the validation arrays for a stable counting sort. A child
++        // has a lower key than its parent unless both hit the last bin.
++        // Stability preserves their original order even on deep ladders.
++        for(std::size_t i=1;i<size_;++i) end[i]+=end[i-1];
++        for(auto it=forks_.rbegin();it!=forks_.rend();++it)
++            position[it->id]=--end[position[it->id]];
++        for(std::size_t i=0;i<forks_.size();++i) {
++            auto& f=forks_[i];
++            while(position[f.id]!=i) std::swap(f,forks_[position[f.id]]);
+         }
+     }
+ #if AIOI_X86_NOMINAL_RESIDUAL || AIOI_ARM_DD_TRANSFER
+--- a/src/reconciliation/undated.cpp
++++ b/src/reconciliation/undated.cpp
+@@ -2784,6 +2784,13 @@
+         // Zero transfer leaves only the duplication product and the direct
+         // speciation term at binary species nodes.
+         for(std::size_t i=0;i<p.n;++i) source[i]=2*p.pd[i]*u.values[i]*v.values[i];
++        for(const auto& f:p.context->forks)
++            source[f.id]+=p.ps[f.id]*(u.values[f.left]*v.values[f.right]+v.values[f.left]*u.values[f.right]);
++    } else if(p.n>=1023 && p.tree_solver) {
++        // Assemble the independent duplication and transfer terms contiguously.
++        // Add speciation last, only at forks, in the same operand order.
++        for(std::size_t i=0;i<p.n;++i)
++            source[i]=2*p.pd[i]*u.values[i]*v.values[i]+p.pt[i]*(u.values[i]*right_means[i]+v.values[i]*left_means[i]);
+         for(const auto& f:p.context->forks)
+             source[f.id]+=p.ps[f.id]*(u.values[f.left]*v.values[f.right]+v.values[f.left]*u.values[f.right]);
+     } else {
+--- a/tests/unit/tree_workspace_tests.cpp
++++ b/tests/unit/tree_workspace_tests.cpp
+@@ -3,4 +3,6 @@
+ #include "aioi/error.hpp"
+ #include "aioi/input.hpp"
++#include "aioi/reconciliation.hpp"
++#include "aioi/detail/positive_recipients.hpp"
+ #include "../reference/legacy_tree_transfer_solve.hpp"
+ #include <algorithm>
+@@ -10,4 +12,5 @@
+ #include <iostream>
+ #include <limits>
++#include <map>
+ #include <random>
+ #include <stdexcept>
+@@ -67,6 +70,59 @@
+     expect(exact(result,expected),"Solver missed the first passing tolerance after rollback");
+ }
++void large_transfer_regression() {
++    // A deep stem of forks, both leaf orientations and a partial final block.
++    const auto species=reversed_ids(aioi::parse_newick("("+tree(0,61,true)+","+tree(61,512,false)+");",true));
++    const auto n=species.nodes.size();
++    std::vector<double> diagonal(n,1.25),left(n,.125),right(n,.0625),remote(n,0x1p-16),rhs(n);
++    for(std::size_t i=0;i<n;++i) rhs[i]=std::ldexp((i%3==0?-1.:1.),-static_cast<int>(i%47));
++    rhs[species.root]=std::numeric_limits<double>::denorm_min();
++    const aioi::detail::TreeTransferSolve solver(species,diagonal,left,right,remote);
++    const aioi::detail::LegacyTreeTransferSolve legacy(species,diagonal,left,right,remote);
++    const auto expected=legacy.solve(rhs,1e-12);
++    expect(exact(solver.solve(rhs,1e-12),expected),"Mixed transfer layout changed elimination bits");
++    check_residual_boundary(legacy,solver,rhs,expected);
++    // The certificate factor uses the original traversal even on large trees.
++    const aioi::detail::TreeTransferSolve original(species,diagonal,left,right,remote,true);
++    expect(exact(solver.solve_transposed(rhs),original.solve_transposed(rhs)),"Transposed traversal changed bits");
++    expect(exact(solver.solve(rhs,1e-12),expected),"Transposed sweep leaked scratch into direct solve");
++
++    // With complete detection and no loss, E=0 and the hidden system is the
++    // identity. Use unit tips and add overlap at x for the sibling case
++    // to check duplication alongside transfer and speciation. Tiny transfer
++    // between unrelated tips may round to zero.
++    const aioi::detail::PositiveRecipients recipients(species);
++    aioi::QualityResult quality;
++    for(const auto& label:species.leaf_labels()) quality.species[label].detection=1.;
++    const std::map<std::string,std::string> mapping{{"a","s0"},{"b","s1"},{"c","s511"}};
++    for(double transfer:{0.,std::numeric_limits<double>::denorm_min(),0x1p-1022,1e-12,.0001}) {
++        constexpr double duplication=.001;
++        aioi::UndatedDtl model(species,quality,mapping,{duplication,transfer,0.});
++        const auto u=model.leaf("a");
++        for(bool siblings:{false,true}) {
++            auto v=model.leaf(siblings?"b":"c");
++            const auto tip=[](const aioi::Inside& row) {
++                return static_cast<aioi::NodeId>(std::find(row.values.begin(),row.values.end(),1.)-row.values.begin());
++            };
++            const auto x=tip(u),y=tip(v);
++            expect(x<n && y<n,"Missing unit tip");
++            if(siblings) v.values[x]=.25;
++            const auto result=model.join(u,v);
++            const double denominator=1+duplication+transfer;
++            std::vector<double> source(n);
++            source[x]=2*(duplication/denominator)*v.values[x]+
++                (transfer/denominator)*static_cast<double>(1.L/recipients.counts()[x]);
++            source[y]=(transfer/denominator)*static_cast<double>(1.L/recipients.counts()[y]);
++            if(siblings) source[*species.nodes[x].parent]=1/denominator;
++            const auto peak=*std::max_element(source.begin(),source.end());
++            if(peak>0) for(auto& value:source) value/=peak;
++            const double scale=peak>0 ? u.log_scale+v.log_scale+std::log(peak) : -std::numeric_limits<double>::infinity();
++            expect(exact(result.values,source) && result.log_scale==scale,"Large transfer join changed tip mass or scale");
++        }
++        expect((model.linear_solver_statistics().structured>0)==(transfer>0),"Positive transfer dispatch changed");
++    }
++}
+ }
+ int main() {try {
++    large_transfer_regression();
+     std::mt19937_64 rng(2026101607);std::uniform_real_distribution<double> uniform(0,1);
+     for(unsigned leaves:{1U,2U,4U,8U,32U,64U,128U,1000U}) for(bool ladder:{false,true}) for(bool reverse:{false,true}) {
