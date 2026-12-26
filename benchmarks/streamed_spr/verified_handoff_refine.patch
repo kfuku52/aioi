@@ -1,0 +1,412 @@
+--- a/include/aioi/detail/transfer_handoff.hpp
++++ b/include/aioi/detail/transfer_handoff.hpp
+@@ -11,0 +12 @@
++    class RateTrials;
+@@ -21,0 +23,21 @@
++// A separate, cold graph. Only ordered incidence, copy factors and storage
++// survive a rate change. No access to the ordinary eta profile's LRU.
++class TransferHandoff::RateTrials {
++public:
++    RateTrials(const Tree& tree,const ReconciliationBackend& dtl,unsigned workers,unsigned& used)
++        :plan_(tree,dtl,workers,used) {}
++    bool enabled() const {return plan_.eligible_;}
++    std::optional<ReconciliationScore> score(DtlParameters,double eta);
++private:
++    TransferHandoff plan_;
++};
++
++struct RateRefinement {
++    std::size_t trials=0,checks=0;
++    unsigned workers=1;
++    bool accepted=false;
++    std::string stop;
++};
++RateRefinement refine_handoff_rates(const Tree&,JointScore&,SearchModel&,DtlParameters&,
++    std::unique_ptr<ReconciliationBackend>&,std::size_t& evaluations,std::size_t budget,unsigned workers);
++
+--- a/src/cli/analysis.cpp
++++ b/src/cli/analysis.cpp
+@@ -1091,6 +1091,7 @@
+             // A second warmup or one large neighborhood can consume the
+             // rest of the run. Try X on the committed tree first. A partial
+             // profile is evidence of work only, never a replacement state.
++            bool refine_rates=false;
+             if(handoff && !boundary_eta_start && !detail::CpuBudget::expired()) {
+                 ProgressStage stage("dtlx_handoff_eta");
+                 auto controls=search;
+@@ -1124,6 +1125,8 @@
+                         accepted=true;
+                     }
+                 }
++                refine_rates=accepted && default_cache && parameters.transfer>0 && root_eta_workers>=8 &&
++                    detail::CpuBudget::global_wall_remaining().value_or(0.)>=30.;
+                 // A completed but unverified improvement is not a fitted return value.
+                 eta_fitted=eta_fitted || (profile.complete && (accepted ||
+                     (std::isfinite(incumbent_objective) && profile.score.objective<=incumbent_objective+1e-8)));
+@@ -1142,6 +1145,39 @@
+                     {"best_eta",std::isfinite(profile.score.objective)?Json(profile.eta):Json()},
+                     {"best_objective",std::isfinite(profile.score.objective)?Json(profile.score.objective):Json()},
+                     {"verification_evaluations",double(work.evaluations-profile.evaluations)}};
++            }
++            if(refine_rates && !detail::CpuBudget::expired() && search_cap-incumbent.evaluations>=200 &&
++               loss_model && r4 && options.threads>=8 && !options.max_cpu_seconds && !options.memory_limit &&
++               !options.sequence_seed && !options.search.mad_rooting && !search_model.local_msc &&
++               !search_model.fit_initial_substitution && options.rate_optimizer=="legacy" &&
++               search.optimize_branches && search.root_search=="all" && search.topology_moves=="spr" &&
++               search.spr_adaptive_fitting && search.spr_batching && search.spr_radius==0 &&
++               !supplied("--root-cache-mib") && !supplied("--inside-cache-mib")) {
++                ProgressStage stage("dtlx_handoff_rates");
++                auto controls=search;
++                controls.max_rounds=1;
++                controls.max_evaluations=19;
++                SearchResult work;
++                work.score=incumbent.score;
++                work.evaluation_allowance=controls.max_evaluations;
++                ProgressSearch observe(work,options.x_penalty>0?"penalized_joint_tree":"joint_tree_ml");
++                const auto fit=detail::refine_handoff_rates(incumbent.tree,work.score,search_model,parameters,
++                    dtl,work.evaluations,controls.max_evaluations,options.threads);
++                if(work.evaluations) {
++                    work.budget_exhausted=detail::CpuBudget::expired();
++                    work.stop_reason=work.budget_exhausted?detail::CpuBudget::stop_reason():fit.stop;
++                    record_stage("dtlx_handoff_rates",controls,work);
++                    incumbent.score=work.score;
++                    incumbent.evaluations+=work.evaluations;
++                    root_eta_workers=std::max(root_eta_workers,fit.workers);
++                    boundary_wall["rate_refinement"]=Json::Object{
++                        {"trials",double(fit.trials)},{"verification_evaluations",double(fit.checks)},
++                        {"workers",double(fit.workers)},{"accepted",fit.accepted},
++                        {"objective",incumbent.score.objective},{"eta",search_model.eta}};
++                    incumbent.trace.push_back("{\"schema_version\":\"0.1.0\",\"software_version\":"+json_string(software_version)+
++                        ",\"model_id\":\"search-cached-verified\",\"action\":\"dtlx-handoff-rates\",\"evaluation\":"+
++                        std::to_string(incumbent.evaluations)+",\"objective\":"+number(incumbent.score.objective)+"}");
++                }
+             }
+             if(detail::CpuBudget::expired()) {
+                 result=std::move(incumbent);
+--- a/src/reconciliation/undated.cpp
++++ b/src/reconciliation/undated.cpp
+@@ -2837 +2837,2 @@
+-    Workspace(const Tree& input,const UndatedDtl& backend):
++    Id rate_root=none;
++    Workspace(const Tree& input,const UndatedDtl& backend,bool cold=false):
+@@ -2839 +2840 @@
+-        for(auto& lane:lanes) lane=model.with_parameters(p.parameters);
++        if(!cold) for(auto& lane:lanes) lane=model.with_parameters(p.parameters);
+@@ -2863,2 +2864 @@
+-    Id observation(NodeId node) {
+-        const auto index=p.dependencies[node].species;
++    Id observation(NodeId node,Id index) {
+@@ -2950 +2950 @@
+-                f[id]=node.leaf()?observation(id):owners.at(shape->token);
++                f[id]=node.leaf()?observation(id,p.dependencies[id].species):owners.at(shape->token);
+@@ -2955 +2955 @@
+-                f[id]=observation(id);
++                f[id]=observation(id,p.dependencies[id].species);
+@@ -3038,9 +3038 @@
+-    ReconciliationScore score(double eta,unsigned& used) {
+-        TimingScope timing(TimingPhase::reconciliation_evaluate);
+-        auto& shadow=*lanes.front()->impl_;
+-        std::unordered_map<std::uint64_t,Id> owners;
+-        TimingScope setup(TimingPhase::dtl_inside_prepare);
+-        const auto root=prepare(shadow,std::bit_cast<std::uint64_t>(eta),owners);
+-        allocate();
+-        setup.finish();
+-        TimingScope recur(TimingPhase::dtl_inside_recur);
++    void execute(double eta,unsigned& used) {
+@@ -3048,9 +3039,0 @@
+-        std::size_t joins=0;
+-        for(auto& level:levels) {
+-            std::erase_if(level,[&](Id i) {
+-                const auto& row=rows[i];
+-                if(!row.ready && row.left!=none) ++joins;
+-                return row.ready && (!row.project || !row.storage->means.empty());
+-            });
+-        }
+-
+@@ -3116,0 +3100,55 @@
++    }
++
++    ReconciliationScore rate_score(DtlParameters rates,double eta,unsigned& used) {
++        TimingScope timing(TimingPhase::reconciliation_evaluate);
++        TimingScope setup(TimingPhase::dtl_inside_prepare);
++        // Expand the complete ordered X1 graph once. Cold trials cannot
++        // borrow a scalar F hit or publish anything into the incumbent.
++        if(rate_root==none) {
++            std::vector<Id> f(tree.nodes.size(),none);
++            for(auto id:postorder(tree)) {
++                const auto& node=tree.nodes[id];
++                f[id]=node.leaf()?observation(id,p.leaf_index.at(p.mapping.at(node.label))):mix(id,f);
++            }
++            rate_root=f[tree.root];
++            allocate();
++        }
++        // Even leaf observations and recipient means depend on D/T/L.
++        // A constant in the eta sweep is not constant across these trials.
++        lanes.front()=model.with_parameters(rates);
++        if(!lanes.front()->supports_positive_nni_workers() || !lanes.front()->impl_->tree_solver)
++            throw Full{};
++        for(unsigned i=1;i<width;++i) lanes[i]=model.with_parameters(rates);
++        for(auto& row:rows) {
++            row.ready=false;
++            if(row.constant) row.storage->means.clear();
++        }
++        setup.finish();
++        TimingScope recur(TimingPhase::dtl_inside_recur);
++        execute(eta,used);
++        const auto& trial=*lanes.front();
++        const double value=trial.log_probability(rows[rate_root].storage->inside);
++        const double correction=p.ascertainment?-std::log(trial.impl_->z):0.;
++        timing_count(TimingCounter::dtl_joins,raw.size());
++        return {value,correction,value+correction,raw.size()};
++    }
++
++    ReconciliationScore score(double eta,unsigned& used) {
++        TimingScope timing(TimingPhase::reconciliation_evaluate);
++        auto& shadow=*lanes.front()->impl_;
++        std::unordered_map<std::uint64_t,Id> owners;
++        TimingScope setup(TimingPhase::dtl_inside_prepare);
++        const auto root=prepare(shadow,std::bit_cast<std::uint64_t>(eta),owners);
++        allocate();
++        setup.finish();
++        TimingScope recur(TimingPhase::dtl_inside_recur);
++        std::size_t joins=0;
++        for(auto& level:levels) {
++            std::erase_if(level,[&](Id i) {
++                const auto& row=rows[i];
++                if(!row.ready && row.left!=none) ++joins;
++                return row.ready && (!row.project || !row.storage->means.empty());
++            });
++        }
++
++        execute(eta,used);
+@@ -3159,0 +3198,17 @@
++
++std::optional<ReconciliationScore> detail::TransferHandoff::RateTrials::score(DtlParameters rates,double eta) {
++    if(!enabled()) return std::nullopt;
++    try {
++        if(!plan_.workspace_) plan_.workspace_=std::make_unique<Workspace>(plan_.tree_,
++            static_cast<const UndatedDtl&>(plan_.model_),true);
++        return plan_.workspace_->rate_score(rates,eta,plan_.used_);
++    } catch(const Workspace::Full&) {
++    } catch(const std::bad_alloc&) {
++    } catch(const std::system_error& error) {
++        if(error.code()!=std::errc::resource_unavailable_try_again &&
++           error.code()!=std::errc::not_enough_memory) throw;
++    }
++    plan_.workspace_.reset();
++    plan_.eligible_=false;
++    return std::nullopt;
++}
+--- a/src/search/nni.cpp
++++ b/src/search/nni.cpp
+@@ -706,6 +706,102 @@
+     TransferHandoff plan(tree,dtl,workers,used);
+     return profile_root_eta_impl(tree,dtl,score,0.,penalty,evaluations,budget,precision,center,hint,
+                                  nullptr,nullptr,nullptr,0,&plan);
++}
++detail::RateRefinement detail::refine_handoff_rates(const Tree& tree,JointScore& score,SearchModel& model,
++        DtlParameters& rates,std::unique_ptr<ReconciliationBackend>& owner,std::size_t& evaluations,
++        std::size_t budget,unsigned workers) {
++    RateRefinement fit;
++    const auto remaining=CpuBudget::global_wall_remaining();
++    if(!remaining || *remaining<30. || CpuBudget::expired() || evaluations>=budget ||
++       budget-evaluations<2 || !owner || model.reconciliation!=owner.get() ||
++       !(rates.transfer>0 && model.eta>0 && model.eta<1) || !std::isfinite(score.objective)) return fit;
++    TimingScope timing(TimingPhase::dtl_parameter_fit);
++    // Poll between charged points. Reserve most of the tail for ordinary
++    // main search, including when one trial runs longer than expected.
++    const double reserve=*remaining-std::min(12.,.15 * *remaining);
++    using Point=std::array<double,4>;
++    Point best{rates.duplication,rates.transfer,rates.loss,model.eta};
++    double best_value=score.objective;
++    auto process=[](const Point& x) {return DtlParameters{x[0],x[1],x[2]};};
++    {
++        TransferHandoff::RateTrials plan(tree,*owner,workers,fit.workers);
++        if(!plan.enabled()) return fit;
++        auto trial=[&](const Point& x,double& value) {
++            if(CpuBudget::expired()) {fit.stop=CpuBudget::stop_reason();return false;}
++            if(evaluations>=budget-1) {fit.stop="trial-limit";return false;}
++            if(*CpuBudget::global_wall_remaining()<=reserve) {fit.stop="main-reserve";return false;}
++            ++evaluations;
++            ++fit.trials;
++            progress_poll();
++            try {
++                const auto r=plan.score(process(x),x[3]);
++                if(!r) {fit.stop="workspace-unavailable";return false;}
++                auto s=score;
++                s.reconciliation=r->log_likelihood;
++                s.ascertainment_correction=r->log_ascertainment_correction;
++                s.parameter_prior=eta_regularization(x[3],model.eta_penalty,model.eta_precision,model.eta_center);
++                s.update_objective();
++                value=s.objective;
++            } catch(const Error& error) {
++                if(error.code()!=ExitCode::input) throw;
++                value=-std::numeric_limits<double>::infinity();
++            }
++            if(value>best_value+1e-8) {best=x;best_value=value;}
++            return true;
++        };
++        // Two probes and at most one safeguarded quadratic proposal per
++        // coordinate. Revisit transfer and loss after the eta update.
++        constexpr Point relative{.01,.25,.05,.125};
++        for(unsigned axis:{1u,0u,2u,3u,1u,2u}) {
++            const auto center=best;
++            const double f=best_value;
++            const double upper=axis==3?1.:20.;
++            const double h=std::min(relative[axis]*center[axis],(upper-center[axis])*.5);
++            if(!(h>0.)) continue;
++            auto point=center;
++            double left,right;
++            point[axis]-=h;
++            if(!trial(point,left)) break;
++            point[axis]=center[axis]+h;
++            if(!trial(point,right)) break;
++            const double curvature=(f-left)+(f-right);
++            if(!std::isfinite(curvature) || curvature<=0.) continue;
++            const double step=std::clamp(.5*(right-left)/curvature,-2.,2.);
++            point[axis]=std::clamp(center[axis]+h*step,0.,upper);
++            double value;
++            if(point!=center && point!=best && !trial(point,value)) break;
++        }
++    }
++    if(fit.stop.empty()) fit.stop="sweep-complete";
++    if(CpuBudget::expired()) {fit.stop=CpuBudget::stop_reason();return fit;}
++    if(!(best_value>score.objective+1e-8)) return fit;
++    if(*CpuBudget::global_wall_remaining()<.8 * *remaining) {fit.stop="main-reserve";return fit;}
++    // The graph has been released. Check once with a cold scalar backend
++    // and the committed sequence state before publishing any part of a fit.
++    ++evaluations;
++    ++fit.checks;
++    progress_poll();
++    std::unique_ptr<ReconciliationBackend> next;
++    JointScore verified;
++    try {
++        next=owner->clone_parameters(process(best));
++        verified=score_tree(tree,model.sequence,next.get(),best[3],model.eta_penalty,
++                            model.eta_precision,model.eta_center);
++    } catch(const std::bad_alloc&) {
++        fit.stop="verification-unavailable";
++        return fit;
++    }
++    if(!std::isfinite(verified.objective) || std::abs(verified.objective-best_value)>1e-7)
++        throw Error(ExitCode::numerical,"DTLX rate refinement failed score verification");
++    if(verified.objective>score.objective+1e-8) {
++        owner=std::move(next);
++        model.reconciliation=owner.get();
++        rates=process(best);
++        model.eta=best[3];
++        score=verified;
++        fit.accepted=true;
++    }
++    return fit;
+ }
+ RootEtaProfile profile_root_eta(const Tree& tree,const ReconciliationBackend& dtl,const JointScore& score,double eta,double penalty,std::size_t& evaluations,std::size_t budget,double precision,double center,std::optional<double> hint) {
+     return profile_root_eta_impl(tree,dtl,score,eta,penalty,evaluations,budget,precision,center,hint);
+--- a/tests/unit/dtlx_cache_failure_tests.cpp
++++ b/tests/unit/dtlx_cache_failure_tests.cpp
+@@ -131,6 +131,11 @@
+     trial(.37,8,false);
+     if(allocation::fail_worker) throw std::runtime_error("Missed warm handoff worker fault");
+     trial(.73,1,false);
++    detail::TransferHandoff::RateTrials cold(gene,model,8,used);
++    allocation::fail_worker=true;
++    if(cold.score({.12,.001,.21},.11) || allocation::fail_worker || cold.enabled())
++        throw std::runtime_error("Failed rate generation was retained");
++    trial(.15,1,false);
+ }
+ int main() {try {
+     check_handoff_levels();
+--- a/tests/unit/inside_reuse_tests.cpp
++++ b/tests/unit/inside_reuse_tests.cpp
+@@ -540,0 +541,89 @@
++void check_verified_rates() {
++    using namespace aioi;
++    const auto species=parse_newick(balanced(0,257)+";",true);
++    const auto tree=parse_newick(balanced(0,4096)+";",false);
++    std::map<std::string,std::string> mapping;
++    Alignment alignment;
++    alignment.datatype=Datatype::dna;
++    alignment.sites=alignment.columns=1;
++    for(unsigned i=0;i<4096;++i) {
++        const auto name="g"+std::to_string(i);
++        mapping[name]="g"+std::to_string((i*37)%256);
++        alignment.masks[name]={1};
++    }
++    const auto detection=quality(species,.93);
++    const DtlParameters start{.13,.003,.21};
++    const UndatedDtl base(species,detection,mapping,start,"crown");
++    {
++        unsigned workers=1;
++        detail::TransferHandoff::RateTrials plan(tree,base,8,workers);
++        // Revisit a point after changing each parameter. Even a leaf bank
++        // or a constant join carried across generations breaks this test.
++        for(const auto p:{start,DtlParameters{.15,.003,.21},DtlParameters{.15,.005,.21},
++                           DtlParameters{.15,.005,.11},start}) {
++            const double eta=p.loss==.11?.025:.2;
++            const auto got=plan.score(p,eta);
++            const UndatedDtl fresh(species,detection,mapping,p,"crown",true,false,false,
++                                     RecipientAggregation::positive_subtrees,ReferenceSolve::batched);
++            const auto ref=fresh.evaluate(tree,eta);
++            expect(got && workers==8 && std::isfinite(ref.log_likelihood) &&
++                   std::abs(got->log_unconditional-ref.log_unconditional)<1e-8 &&
++                   got->log_ascertainment_correction==ref.log_ascertainment_correction &&
++                   std::abs(got->log_likelihood-ref.log_likelihood)<1e-8 &&
++                   got->bilinear_operations<ref.bilinear_operations,"Stale or unshared rate graph");
++        }
++        expect(base.cache_statistics().entries==0,"A cold rate graph polluted the scalar cache");
++        InsideCacheBudget limited({262144,8});
++        expect(!detail::TransferHandoff::RateTrials(tree,base,8,workers).enabled(),
++               "Rate graph ignored the inside cache limit");
++    }
++
++    SequenceLikelihood sequence(alignment,make_substitution(parse_model("JC",Datatype::dna),Datatype::dna));
++    static std::size_t charged,stop;
++    static double elapsed;
++    const auto run=[&](std::optional<double> wall,std::size_t cap,unsigned workers,
++                       std::size_t interrupt=100,double jump=100.) {
++        DtlParameters rates=start;
++        std::unique_ptr<ReconciliationBackend> owner=base.with_parameters(start);
++        const auto* original=owner.get();
++        SearchModel model{sequence,original,.2,{}};
++        model.eta_penalty=.3;
++        model.eta_precision=2.;
++        model.eta_center=.12;
++        const auto initial=score_tree(tree,sequence,original,model.eta,.3,2.,.12);
++        auto score=initial;
++        charged=7;
++        stop=interrupt;
++        elapsed=jump;
++        detail::CpuBudget clock({},detail::process_cpu_seconds,wall,[] {return charged>=stop?elapsed:0.;});
++        const auto fit=detail::refine_handoff_rates(tree,score,model,rates,owner,charged,7+cap,workers);
++        expect(charged==7+fit.trials+fit.checks && charged<=7+cap &&
++               model.reconciliation==owner.get() && initial.sequence==score.sequence,
++               "Refinement lost charges, sequence or backend ownership");
++        if(fit.accepted) {
++            const UndatedDtl fresh(species,detection,mapping,rates,"crown",true,true,false);
++            const auto check=score_tree(tree,sequence,&fresh,model.eta,.3,2.,.12);
++            expect(fit.checks==1 && score.objective>initial.objective+1e-8 &&
++                   std::abs(check.objective-score.objective)<1e-8 &&
++                   check.parameter_prior==score.parameter_prior,"Unchecked refinement accepted");
++        } else {
++            expect(owner.get()==original && rates.duplication==start.duplication &&
++                   rates.transfer==start.transfer && rates.loss==start.loss &&
++                   model.eta==.2 && score.objective==initial.objective,
++                   "Unverified trial replaced the handoff incumbent");
++        }
++        return fit;
++    };
++    expect(!run({},19,8).trials && !run(29.,19,8).trials && !run(90.,19,4).trials &&
++           !run(90.,1,8).trials,"Refinement bypassed admission or reserved check");
++    const auto cut=run(90.,19,8,9);
++    expect(cut.trials==2 && !cut.checks && cut.stop=="max-wall-seconds","Late deadline poll");
++    const auto reserve=run(90.,19,8,9,20.);
++    expect(reserve.trials==2 && !reserve.checks && reserve.stop=="main-reserve","Lost main reserve");
++    const auto capped=run(90.,3,8);
++    expect(capped.trials==2 && capped.accepted && capped.stop=="trial-limit","Lost reserved verification");
++    const auto fit=run(90.,19,8);
++    expect(fit.trials>=12 && fit.trials<=18 && fit.accepted && fit.workers==8 &&
++           fit.stop=="sweep-complete","Rate sweep did not produce a verified gain");
++}
++
+@@ -838,0 +928 @@
++    check_verified_rates();
