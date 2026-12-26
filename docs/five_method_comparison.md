@@ -1,3 +1,51 @@
+## December 26, 2026 JST — Interim validation · 45a1a85e · 0.1.62-dev
+
+The [installed build](validation/weekend-first-20261226.md) and GeneRax 2.1.3
+finished **560/560 fresh JC DNA fits** at 16:09:59.745–16:14:06.926 JST.
+All 560 tree hashes and RF results matched the [25 December run](validation/handoff-final-20261225.json)
+of `0e412dae` at 22:10:59–22:14:05 JST. All 336 aioi scores, evaluation
+counts, models and ordered traces matched. Production code is at `f7490b23`.
+The [10,000-tip checks](validation/weekend-first-20261226.md#funded-10000-tip-checks)
+are separate from this small regression.
+
+| Method | Success | Mean RF | Mean wall s | Wall vs Dec 25 | Mean peak RSS MiB | Max peak RSS MiB | Counted evaluations |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 112/112 | 0.1300 | 0.2614 | +39.3% | 11.0698 | 11.98 | unavailable |
+| GeneRax DTL | 112/112 | 0.0981 | 0.2730 | +40.3% | 11.1268 | 12.12 | unavailable |
+| aioi DL | 112/112 | 0.1336 | 0.3347 | +27.6% | 7.5338 | 12.34 | 19,450–208,389 |
+| aioi DTL | 112/112 | 0.1046 | 0.2957 | +20.1% | 7.7812 | 12.20 | 19,781–170,953 |
+| aioi DTLX | 112/112 | 0.0866 | 0.7555 | +24.4% | 9.5518 | 15.38 | 42,007–272,374 |
+
+Mean RF is normalized unrooted Robinson–Foulds distance to truth.
+The table below groups it by generating regime.
+
+| Regime | Families | Inputs | GeneRax DL | GeneRax DTL | aioi DL | aioi DTL | aioi DTLX |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| pure-X1 | 4 | 32 | 0.0529 | 0.0529 | 0.0505 | 0.0529 | 0.0264 |
+| DTLX | 8 | 64 | 0.1341 | 0.0639 | 0.1380 | 0.0691 | 0.0499 |
+| MSC | 4 | 8 | 0.3038 | 0.2846 | 0.3038 | 0.2942 | 0.2692 |
+| DL | 4 | 8 | 0.0250 | 0.0250 | 0.0375 | 0.0375 | 0.0375 |
+
+Means weight families equally after averaging within each family.
+Maxima and evaluation ranges cover individual fits. The [frozen suite](../benchmarks/generax/README.md#reusable-five-method-report)
+uses 104 inside-reuse and eight GeneRax ML inputs across 20 families,
+with 6–20 genes, 8 or 16 species, 100 or 500 sites and 14–499 distinct
+columns. All five methods ran
+once per input in cyclic order with one worker, the same NJ start,
+seed 0, SPR radius five and a **60 s external ceiling**. GeneRax used
+native stopping. aioi allowed 100 rounds, K = 24 and 500,000 evaluations
+including 29 reserved. Consumed time and work differed. No internal wall
+limit applied. η reached its upper bound on 10/112 DTLX fits.
+
+An empty cache and `--no-import` forced fresh measurements. The
+[independent verification](validation/weekend-first-20261226.json)
+covered all 560 inventories and 1,120 RF distances. Missing, unavailable,
+failed, partial, timed out, late, censored, output error, cache error,
+resource fallback, imported and reused each totaled **0/560**.
+Median one-minute load was 33.10 versus 6.59 on 25 December.
+Wall time rose for every method, including unchanged GeneRax. A single
+shared-host run cannot isolate the effect of the production changes.
+
 ## December 25, 2026 JST — Integrated handoff · 0e412dae · 0.1.62-dev
 
 The [installed Release](validation/handoff-final-20261225.md) and GeneRax 2.1.3
