@@ -1,3 +1,42 @@
+## December 26, 2026 JST — FreeRate sweep adoption and Linux controls · 0.1.63-dev
+
+M1/M4/M6 and M7 build checks · [AIOI_SPEC 0.3.0](../AIOI_SPEC.md) · RQ-04–06, RQ-08–12, RQ-16–18, RQ-20–21
+
+**FreeRate sweep work landed in `1b476938`.** The [adoption decision](validation/freerate-sweep-work-adoption-20261226.md#matched-linux-prefixes)
+used [tasks 1–6 of Shirokane array `137310324`](validation/weekend-fit-20261226.md#freerate-sweeps).
+At 1.2 million evaluations the patch preserved scientific outputs and
+reduced fit time and CPU in 18/18 measured pairs and wall time in 17/18.
+At 8 million, CPU fell in 4/4 pairs and wall time in 3/4.
+Skew DNA took 3.56% longer.
+Standalone [branch verification](validation/branch-verify-bands-20261226.md),
+[edge preparation](validation/repeated-native-edge-20261226.md) and
+[positive-transfer solves](validation/positive-transfer-kernel-20261226.md)
+had mixed process results and were not adopted.
+
+The [Linux report](validation/weekend-fit-20261226.md) and [receipt](validation/weekend-fit-20261226.json)
+cover **316/316 historical 0.1.62-dev executions** on six 10,000-tip inputs.
+All returned partial results at the evaluation limit (exit 6). None failed,
+went missing or timed out. Trees, traces, scores, search summaries, models,
+rates and raw unrooted RF to truth matched in 116 measured and 42 warm-up
+pairs. The fitted replays had a ceiling of 1,800 s and used 43.49–67.06 s
+each. The solver controls at 8.5 million evaluations started from
+the original trees. Convergence and equal-time accuracy remain open.
+
+**Fresh [0.1.63-dev Release checks](validation/weekend-fit-20261226.md#local-release-checks) at `2a97bb3e`** on macOS arm64 passed
+86/86 native and 106/106 reference-enabled CTests, then 91/91 and
+116/116 with benchmark tests enabled. Each build emitted 100 compiler
+warnings. No CTest failed or skipped. One Linux-only GNU time subtest
+skipped per reference suite.
+
+Mosaic and Skew AA exceeded the independent
+10⁻⁷ nat tolerance in the [interim LG checks](validation/weekend-first-20261226.md#freerate-fit-limits).
+The [experimental correction](validation/protein-transition-speed-20261226.md)
+passed both cases. A production fix remains unverified.
+See the [integration checks](validation/sparse-conflict-rescue-adoption-20261226.md#local-verification)
+and [five-method comparison](five_method_comparison.md). The interim
+560/560 JC regression predates this adoption. Final 0.1.63-dev Linux and
+five-method results require separate evidence.
+
 ## December 26, 2026 JST — Linux DTLX endpoints · 0.1.62-dev
 
 **6/6 independent 10,000-tip searches finished normally** on
