@@ -1,3 +1,48 @@
+## December 27, 2026 JST — Linux DTLX on 10,000 tips · 0.1.65-dev
+
+M1/M4/M6 and selected M7 checks · [AIOI_SPEC 0.3.0](../AIOI_SPEC.md) · RQ-04–06, RQ-08–12, RQ-14, RQ-16–18, RQ-20–21
+
+**[X1-B GTR+R4](validation/weekend-integrated-linux-20261227.md#normal-ml-searches)
+finished normally in both orders with median paired savings of 42.59%
+wall and 54.83% CPU.** The comparison spans `9ca24a28` (current
+`47e77e3e`, 0.1.62-dev) to `415c5962` (0.1.65-dev) on eight bound
+cores on shared Shirokane hosts. Wall fell from 3,226.54 to 1,865.15 s
+with the baseline first and 2,921.71 to 1,665.78 s with the candidate
+first. Each search ran 17 rounds
+and 2,415,356,086 evaluations to J = -6647158.920293257 and raw unrooted
+RF 4 to truth. Tree, model, rates, search and scores matched. Removing
+only `software_version` matched the ordered traces.
+
+The [joint SPR changes](validation/transfer-graft-work-adoption-20261226.md)
+in `87af3d32` saved 10.82% wall and 15.85% CPU on two normal X1-A LG+R4
+pairs against `45cd6978`, before [stable protein transitions](validation/protein-transition-speed-adoption-20261226.md).
+The [fixed replays](validation/weekend-integrated-linux-20261227.md#positive-transfer-replays)
+preserved RF. In the full version comparison two late LG scores fell by
+about 1.3 × 10⁻⁷ nat with the correction. [Separate late checks](validation/zero-class-guard-20261227.md#matched-late-returns)
+passed 12/12 at 10⁻⁷. The [standalone zero-rate guard](validation/weekend-integrated-linux-20261227.md#zero-rate-stress-test)
+remains unadopted. It helped Mosaic but raised CPU by 85.81% and
+124.99% on the two Skew stress prefixes.
+
+The [receipt](validation/weekend-integrated-linux-20261227.json) records
+52 of 54 paired tasks complete with 84 measured and 24 warm-up pairs.
+The 216 verified processes yielded 16 normal results and 200 partials
+with no missing runs, inference failures or external timeouts. Four
+pre-launch archive failures were retried in full. [Still open at 01:16:47 JST](validation/weekend-integrated-linux-20261227.md#coverage-and-open-runs)
+were both Overall X1-A pairs and four separate six-hour searches on
+the pre-correction integration. Prefix results cannot predict those outcomes.
+The [source check](validation/weekend-integrated-linux-20261227.md#source-check)
+matched all 18 changed files despite a different local Overall diff hash.
+
+[Installed Mac checks](validation/weekend-integrated-20261227.md#what-ran)
+on `415c5962` passed 91/91 native and 116/116 reference-enabled Release
+CTests, a workspace repeat and 38/38 Debug plus 2/2 ordered Release
+ASan/UBSan checks. No CTest failed, skipped or timed out. One Linux
+subtest skipped on macOS. See [verification and earlier failures](validation/weekend-integrated-linux-20261227.md#verification-and-scope).
+The [five-method comparison](five_method_comparison.md) completed
+560/560 fresh JC fits, 112 each for GeneRax DL and DTL and aioi DL,
+DTL and DTLX under a 60 s ceiling with no missing, failed, partial or
+timed-out fits. These small cases provide no large-case speed ranking.
+
 ## December 26, 2026 JST — Paired SPR searches on 10,000 tips · 0.1.65-dev checks
 
 M1/M4/M6 and M7 build checks · [AIOI_SPEC 0.3.0](../AIOI_SPEC.md) · RQ-04–06, RQ-08–12, RQ-14, RQ-16–18, RQ-20–21
