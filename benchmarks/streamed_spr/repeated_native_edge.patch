@@ -1,0 +1,302 @@
+--- a/src/sequence/likelihood.cpp
++++ b/src/sequence/likelihood.cpp
+@@ -514,2 +514,3 @@
+     std::array<double,4> log_weights{};
++    void mixture(std::size_t first,std::size_t last) const noexcept;
+     void run_dna(std::size_t first,std::size_t last) const noexcept;
+@@ -525,9 +526,9 @@
+ #if AIOI_X86_DNA_BRANCH_ROWS_AVX && __GNUC__ == 13
+-#define AIOI_LG_OUTSIDE_TARGET __attribute__((target("avx,no-fma")))
++#define AIOI_OUTSIDE_TARGET __attribute__((target("avx,no-fma")))
+ #else
+-#define AIOI_LG_OUTSIDE_TARGET
++#define AIOI_OUTSIDE_TARGET
+ #endif
+     template<bool sibling>
+-    AIOI_LG_OUTSIDE_TARGET static void project(Row& result,const double* matrix,const double* input) noexcept {
++    AIOI_OUTSIDE_TARGET static void project(Row& result,const double* matrix,const double* input) noexcept {
+ #if AIOI_X86_DNA_BRANCH_ROWS_AVX && __GNUC__ == 13
+         __m256d sums[5]{};
+@@ -557,4 +558,29 @@
++    // The two input rows share the matrix. Keep two independent sets of
++    // accumulators to overlap the loads and the ordered reductions.
++    AIOI_OUTSIDE_TARGET static void project_pair(Row& a_out,Row& b_out,const double* matrix,const double* input) noexcept {
++#if (AIOI_X86_DNA_BRANCH_ROWS_AVX && __GNUC__ == 13) || AIOI_APPLE_ARM64_CLANG21_RELEASE
++        using Lanes=double __attribute__((vector_size(4*sizeof(double))));
++        Lanes a[5]{},b[5]{};
++        for(std::size_t i=0;i<20;++i) for(std::size_t j=0;j<5;++j) {
++            Lanes row;
++            std::memcpy(&row,matrix+20*i+4*j,sizeof(row));
++#if AIOI_APPLE_ARM64_CLANG21_RELEASE
++            a[j]=__builtin_elementwise_fma(row,Lanes{}+input[i],a[j]);
++            b[j]=__builtin_elementwise_fma(row,Lanes{}+input[i+20],b[j]);
++#else
++            a[j]+=row*input[i];
++            b[j]+=row*input[i+20];
++#endif
++        }
++        std::memcpy(a_out.data(),a,sizeof(a));
++        std::memcpy(b_out.data(),b,sizeof(b));
++#else
++        project<false>(a_out,matrix,input);
++        project<false>(b_out,matrix,input+20);
++#endif
++    }
++
+     template<bool sibling>
+-    AIOI_LG_OUTSIDE_TARGET static const Row& projection(Projections& cache,const double* matrix,
++    AIOI_OUTSIDE_TARGET static const Row& projection(Projections& cache,const double* matrix,
+             const double* input,const std::size_t* representatives,std::size_t site) noexcept {
+         const auto key=representatives?representatives[site]:site;
+@@ -569,23 +595,49 @@
+-    template<bool sibling>
+-    AIOI_LG_OUTSIDE_TARGET static void advance(const Step& step,std::size_t first,std::size_t last) noexcept {
+-        std::array<std::array<double,400>,4> transposed;
++    template<std::size_t N>
++    AIOI_OUTSIDE_TARGET static double row_maximum(const std::array<double,N>& values) noexcept {
++        if constexpr(N==4) return *std::max_element(values.begin(),values.end());
++        // Shorten the 20-state comparison chain. Seeding each lane with
++        // state zero preserves max_element's first-NaN behavior. Either
++        // sign of a zero maximum takes the same impossible-row path.
++        std::array<double,4> peaks;
++        peaks.fill(values[0]);
++        for(std::size_t j=0;j<N;j+=4) for(std::size_t lane=0;lane<4;++lane)
++            peaks[lane]=std::max(peaks[lane],values[j+lane]);
++        return *std::max_element(peaks.begin(),peaks.end());
++    }
++
++    // Work in site order on all four categories. Each row has its own
++    // normalizer. Finish the projections and divides before calling libm.
++    template<std::size_t N,bool sibling>
++    AIOI_OUTSIDE_TARGET static void advance(const Step& step,std::size_t first,std::size_t last) noexcept {
++        std::array<std::array<double,N*N>,4> transposed;
+         if constexpr(sibling)
+-            for(std::size_t cat=0;cat<4;++cat) transposed[cat]=transpose_native<20>(step.matrix+400*cat);
+-        Projections cache[4];
++            for(std::size_t cat=0;cat<4;++cat) transposed[cat]=transpose_native<N>(step.matrix+N*N*cat);
++        std::array<Projections,(N==20 && sibling)?4:0> cache;
+         for(std::size_t site=first;site<last;++site) {
++            std::array<double,4> maxima;
+             for(std::size_t cat=0;cat<4;++cat) {
+-                const auto* matrix=sibling?transposed[cat].data():step.matrix+400*cat;
++                const auto* matrix=sibling?transposed[cat].data():step.matrix+N*N*cat;
+                 const auto k=4*site+cat;
+-                const auto* source=step.source+20*k;
+-                Row values;
+-                if constexpr(sibling) {
+-                    const auto* row=step.sibling+20*(step.tip?site:k);
+-                    const auto& product=projection<true>(cache[cat],matrix,row,step.representatives,site);
++                const auto* source=step.source+N*k;
++                const auto* input=sibling?step.sibling+N*(step.tip?site:k):source;
++                std::array<double,N> values;
++                if constexpr(N==4) {
++                    values.fill(0.);
++                    for(std::size_t i=0;i<4;++i) for(std::size_t j=0;j<4;++j)
++                        values[j]+=matrix[4*i+j]*input[i];
++                    if constexpr(sibling)
++                        for(std::size_t j=0;j<4;++j) values[j]=source[j]*values[j];
++                } else if constexpr(sibling) {
++                    const auto& product=projection<true>(cache[cat],matrix,input,step.representatives,site);
+                     for(std::size_t i=0;i<20;++i) values[i]=source[i]*product[i];
+                 } else project<false>(values,matrix,source);
+-                const double maximum=*std::max_element(values.begin(),values.end());
++                const double maximum=row_maximum(values);
++                maxima[cat]=maximum;
+                 if(maximum!=0) for(auto& value:values) value/=maximum;
+-                std::copy_n(values.data(),20,step.out+20*k);
+-                const auto scale=maximum==0?-std::numeric_limits<double>::infinity():std::log(maximum);
++                std::copy_n(values.data(),N,step.out+N*k);
++            }
++            for(std::size_t cat=0;cat<4;++cat) {
++                const auto k=4*site+cat;
++                const double scale=maxima[cat]==0?-std::numeric_limits<double>::infinity():std::log(maxima[cat]);
+                 if constexpr(sibling) step.scales[k]=step.source_scales[k]+(step.sibling_scales[k]+scale);
+                 else step.scales[k]=step.source_scales[k]+scale;
+@@ -605,12 +657,15 @@
+     __attribute__((noinline))
+ #endif
+-    AIOI_LG_OUTSIDE_TARGET void run(std::size_t first,std::size_t last) const noexcept {
++    AIOI_OUTSIDE_TARGET void run(std::size_t first,std::size_t last) const noexcept {
+         auto& profile=*edge.profile;
+         for(std::size_t i=0;i<count;++i) {
+-            if(steps[i].sibling) advance<true>(steps[i],first,last);
+-            else advance<false>(steps[i],first,last);
++            if(steps[i].sibling) advance<20,true>(steps[i],first,last);
++            else advance<20,false>(steps[i],first,last);
+         }
+         Projections cache[4];
+         for(std::size_t site=first;site<last;++site) {
++            std::array<Row,4> left;
++            for(unsigned c=0;c<4;c+=2)
++                project_pair(left[c],left[c+1],edge.left,edge.outside+80*site+20*c);
+             for(std::size_t cat=0;cat<4;++cat) {
+                 const auto k=4*site+cat,offset=20*k;
+@@ -620,11 +675,11 @@
+                 std::copy_n(outside,20,profile.outside.data()+offset);
+                 profile.log_scales[k]=edge.outside_scales[k]+edge.inside_scales[k];
+-                const auto& b=projection<false>(cache[cat],edge.right,inside,edge.representatives,site);
+-                Row a;
+-                project<false>(a,edge.left,outside);
+-                for(std::size_t i=0;i<20;++i) profile.coefficients[offset+i]=a[i]*b[i];
++                // A compact tip and the right basis are independent of category.
++                const auto& b=projection<false>(cache[edge.tip?0:cat],edge.right,inside,edge.representatives,site);
++                for(std::size_t i=0;i<20;++i) profile.coefficients[offset+i]=left[cat][i]*b[i];
+             }
+         }
++        mixture(first,last);
+     }
+-#undef AIOI_LG_OUTSIDE_TARGET
++#undef AIOI_OUTSIDE_TARGET
+ };
+@@ -882,19 +937,7 @@
+ // cache miss, both basis projections and the category normalization.
+ void OutsidePath::run_dna(std::size_t first,std::size_t last) const noexcept {
+-    const auto sites=last-first;
+     for(std::size_t i=0;i<count;++i) {
+-        const auto& step=steps[i];
+-        for(std::size_t cat=0;cat<4;++cat) {
+-            const auto* matrix=step.matrix+16*cat;
+-            if(step.sibling) {
+-                native_sibling_rows<4>(step.out+16*first,step.scales+4*first,
+-                    step.source+16*first,step.source_scales+4*first,
+-                    step.sibling+(step.tip?4:16)*first,step.sibling_scales+4*first,
+-                    matrix,sites,4,cat,false,step.tip);
+-            } else {
+-                native_propagated_rows<4>(step.out+16*first,step.scales+4*first,
+-                    step.source+16*first,step.source_scales+4*first,matrix,sites,4,cat,false);
+-            }
+-        }
++        if(steps[i].sibling) advance<4,true>(steps[i],first,last);
++        else advance<4,false>(steps[i],first,last);
+     }
+     auto& profile=*edge.profile;
+@@ -902,4 +945,11 @@
+     assemble(profile,edge.inside,edge.outside,edge.inside_scales,edge.outside_scales,
+              edge.left,edge.right,last,first);
++    mixture(first,last);
++}
++
++// All rates and weights are positive on this path. Keep even the LG
++// normalization local to the worker that assembled these sites.
++void OutsidePath::mixture(std::size_t first,std::size_t last) const noexcept {
++    auto& profile=*edge.profile;
+     for(std::size_t site=first;site<last;++site) {
+         double center=-std::numeric_limits<double>::infinity();
+@@ -2672,7 +2722,6 @@
+         if(fit_threads_requested!=8 || !shared_root || taxa.size()<4096 || sites<=512 || sites>2048 ||
+            edges>OutsidePath::max_edges || cherry_storage() || !bounded_observations ||
+-           (dna ? !AIOI_ORDERED_R4 || substitution.weights.size()!=4 ||
+-                  !std::ranges::all_of(substitution.weights,[](double w){return w>0;})
+-                : !eligible_cherry_model(substitution)) || detail::CpuBudget::cpu_limited() ||
++           (dna ? !AIOI_ORDERED_R4 : !eligible_cherry_model(substitution)) || detail::CpuBudget::cpu_limited() ||
++           substitution.weights.size()!=4 || !std::ranges::all_of(substitution.weights,[](double w){return w>0;}) ||
+            !ordered_scale_group_environment() ||
+            !std::ranges::all_of(substitution.rates,[](double rate){return rate>0;})) return false;
+@@ -5647,11 +5696,7 @@
+         if(by_depth && impl_->prepare_outside_path(count,path.size()+1)) {
+             batch=&planned;
+-            if(n==4) {
+-                profile.mixture_centers.resize(count);
+-                profile.category_scales.resize(4*count);
+-                profile.zero_rate_slots.clear();
+-                profile.zero_rate_probabilities.clear();
+-                for(unsigned cat=0;cat<4;++cat) batch->log_weights[cat]=std::log(s.weights[cat]);
+-            }
++            profile.mixture_centers.resize(count);
++            profile.category_scales.resize(4*count);
++            for(unsigned cat=0;cat<4;++cat) batch->log_weights[cat]=std::log(s.weights[cat]);
+         }
+         auto slot=by_depth?NodeId{0}:tree.root;
+@@ -5681,5 +5726,4 @@
+         }
+         outside_timing.finish();
+-        if(n==20) profile.prepare_mixture();
+         return;
+     }
+--- a/tests/unit/sequence_branch_tests.cpp
++++ b/tests/unit/sequence_branch_tests.cpp
+@@ -1,3 +1,4 @@
+ #include "aioi/search.hpp"
++#include "aioi/detail/cpu_budget.hpp"
+ #include "aioi/error.hpp"
+ #include "aioi/parameters.hpp"
+@@ -8,4 +9,5 @@
+ #include <iostream>
+ #include <limits>
++#include <optional>
+ #include <random>
+ #include <stdexcept>
+@@ -32,5 +34,65 @@
+ }
+ std::string shape(unsigned a,unsigned b,bool ladder) {if(b-a==1) return "g"+std::to_string(a);const auto m=ladder?b-1:(a+b)/2;return "("+shape(a,m,ladder)+","+shape(m,b,ladder)+")";}
+-
++
++// Visit depths 63, 64 and 63 again in one postorder prefix. The two
++// deepest tips cannot be pinned by the outside plan. Their parent can.
++void outside_depth_boundary(bool dna) {
++    constexpr unsigned tips=4096;
++    std::string crown="((g0:0,g1:0.17):0.13,(g2:1e-11,(g3:0,g4:0.2):0.1):0.1):0.12";
++    for(unsigned i=5;i<65;++i) crown="("+crown+","+shape(i,i+1,false)+"):0.13";
++    auto tree=aioi::parse_newick("("+crown+","+shape(65,tips,false)+");",false);
++    for(auto& node:tree.nodes) if(node.parent && !node.length) node.length=.17;
++    const unsigned states=dna?4:20;
++    const unsigned patterns=dna?523:528;
++    aioi::Alignment data;
++    data.datatype=dna?aioi::Datatype::dna:aioi::Datatype::aa;
++    data.sites=data.columns=patterns+11;
++    for(unsigned i=0;i<tips;++i) {
++        auto& row=data.masks["g"+std::to_string(i)];
++        for(unsigned j=0;j<data.sites;++j) {
++            const auto site=j%patterns;
++            // Five base-four digits force distinct global patterns. Local
++            // classes repeat, including gaps and non-singleton masks.
++            if(i<5 && site%17==i) row.push_back((1u<<states)-1);
++            else if(i<5 && site%13==i) row.push_back(3);
++            else if(i>=65 && i<70) row.push_back(1u<<((site>>(2*(i-65)))&3));
++            else row.push_back(1u<<((site%7+i)%states));
++        }
++    }
++    aioi::SubstitutionParameters p;
++    p.free_rate_rates={.05,.45,1.,2.};
++    p.free_rate_weights={.1,.2,.3,.4};
++    const auto model=aioi::make_substitution(aioi::parse_model(dna?"GTR+R4":"LG+R4",data.datatype),data.datatype,p);
++    aioi::SequenceLikelihood seq(data,model,true,true);
++    seq.set_model_fit_workers(8);
++    expect(seq.pattern_count()==patterns,"Unexpected outside pattern count");
++    auto sweep=[&](bool fallback) {
++        aioi::detail::CpuBudget budget(fallback?std::optional<double>{3600.}:std::nullopt);
++        aioi::TimingSession timing(true);
++        aioi::SearchModel search{seq};
++        aioi::SearchOptions options;
++        options.max_evaluations=320;
++        options.max_rounds=1;
++        auto result=aioi::search_joint(tree,search,options);
++        expect(result.budget_exhausted && result.branch_updates &&
++               timing.phases()[static_cast<std::size_t>(aioi::TimingPhase::edge_prepare)].calls>=8 &&
++               timing.counters()[static_cast<std::size_t>(aioi::TimingCounter::outside_reused)],
++               "Outside depth boundary was not exercised");
++        return result;
++    };
++    const auto reference=sweep(true);
++    for(int pass=0;pass<2;++pass) {
++        const auto actual=sweep(false);
++        expect(actual.evaluations==reference.evaluations && actual.stop_reason==reference.stop_reason &&
++               actual.branch_updates==reference.branch_updates && actual.trace==reference.trace &&
++               actual.score.sequence==reference.score.sequence &&
++               aioi::canonical_newick(actual.tree)==aioi::canonical_newick(reference.tree),
++               "Outside depth fallback changed a verified branch sweep");
++        expect(std::abs(seq.evaluate(actual.tree)-actual.score.sequence)<1e-7,
++               "Outside sweep did not retain the verified score");
++        seq.release_workspace();
++    }
++}
++
+ void check_ordered_parallel_model_trials(bool protein, unsigned tips=160) {
+     auto tree=aioi::parse_newick(shape(0,tips,false)+";",false);
+@@ -234,4 +296,6 @@
+     check_parallel_branch_sweep(500);
+     check_parallel_branch_sweep(1000);
++    outside_depth_boundary(true);
++    outside_depth_boundary(false);
+     aioi::TimingSession session(true);aioi::TimingScope all(aioi::TimingPhase::run);
+     std::mt19937_64 rng(2026101612);
