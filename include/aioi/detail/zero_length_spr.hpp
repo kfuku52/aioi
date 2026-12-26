@@ -12,6 +12,23 @@ public:
     bool impossible(SprMove);
     bool same_component(SprMove);
 
+    // Protect every edge incident to either endpoint. In particular this
+    // covers the cut stem, both edges fused by suppression and the target
+    // before bisection. All screened moves leave every identity intact.
+    static std::vector<unsigned char> protected_edges(const Tree& tree) {
+        std::vector<unsigned char> mask;
+        for(NodeId id=0;id<tree.nodes.size();++id) {
+            const auto& node=tree.nodes[id];
+            if(!node.parent || node.length!=0.) continue;
+            if(mask.empty()) mask.resize(tree.nodes.size());
+            for(auto end:{id,*node.parent}) {
+                mask[end]=1;
+                for(auto child:tree.nodes[end].children) mask[child]=1;
+            }
+        }
+        return mask;
+    }
+
 private:
     const Tree& tree_;
     const Patterns& patterns_;

@@ -4,6 +4,7 @@
 #include "aioi/detail/cpu_budget.hpp"
 #include "aioi/detail/empirical_aa.hpp"
 #include "aioi/detail/spr_likelihood.hpp"
+#include "aioi/detail/zero_length_spr.hpp"
 #include "aioi/search.hpp"
 
 namespace aioi::detail {
@@ -54,21 +55,8 @@ struct SprClade {
         return !high || batch->enable_high_rate_guard(tree,model);
     }
 
-    // Protect every edge incident to either endpoint. In particular this
-    // covers the cut stem, both edges fused by suppression and the target
-    // before bisection. All screened moves leave every identity intact.
     static std::vector<unsigned char> protected_edges(const Tree& tree) {
-        std::vector<unsigned char> mask;
-        for(NodeId id=0;id<tree.nodes.size();++id) {
-            const auto& node=tree.nodes[id];
-            if(!node.parent || node.length!=0.) continue;
-            if(mask.empty()) mask.resize(tree.nodes.size());
-            for(auto end:{id,*node.parent}) {
-                mask[end]=1;
-                for(auto child:tree.nodes[end].children) mask[child]=1;
-            }
-        }
-        return mask;
+        return ZeroLengthSpr::protected_edges(tree);
     }
 
     // An open floor requests the ordinary score. In addition to the padding,

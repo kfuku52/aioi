@@ -1066,6 +1066,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         }
     };
     std::vector<PathScale> scales;
+    std::vector<unsigned char> protected_edges;
     // The source subtree peak and the worst path inside it depend only
     // on this immutable generation. Fused edges still need a fresh walk.
     std::unique_ptr<PathScale[]> source_scales;
@@ -1179,7 +1180,8 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             site_mass=std::accumulate(patterns.weights.begin(),patterns.weights.end(),0.);
         }
         const auto p=*tree.nodes[cut.node].parent;
-        const bool safe=scales.empty() || (tree.nodes[cut.node].length!=0. && safe_projection(cut.sibling_edge));
+        const bool safe=scales.empty() || ((protected_edges.empty() || !protected_edges[cut.node]) &&
+            tree.nodes[cut.node].length!=0. && safe_projection(cut.sibling_edge));
         std::vector<double> path(tree.nodes.size());
         // The traversal is parent-first. The suppressed parent contributes
         // a new sibling edge, which must not use its original matrix.
@@ -1195,7 +1197,8 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             path[id]=above+error.reversal;
             auto& floor=cut.minimum[id];
             if(!scales.empty() && std::isfinite(floor) &&
-               (!safe || tree.nodes[id].length==0. || !(above+error.split<.5))) floor=-INFINITY;
+               (!safe || (!protected_edges.empty() && protected_edges[id]) ||
+                tree.nodes[id].length==0. || !(above+error.split<.5))) floor=-INFINITY;
             if(std::isfinite(floor)) floor-=site_mass*(above+error.split+sum_pad);
         }
     }
@@ -1901,10 +1904,10 @@ struct SprSequenceLikelihood::Workspace final:Impl {
     bool fill(NodeId first,std::size_t remaining,std::span<const SprMove> selected={},
               std::span<const double> floors={},SprIntervals* panel=nullptr) {
         TimingScope timing(TimingPhase::spr_midpoint_scoring);
-        // Only the boundary path protects isolated zeros. The lossless
-        // sequence ranking path may opt in on strictly positive trees.
+        // On zero-edge scans the scale guard must be active before
+        // saving subtree rows or certifying a target penalty.
         bool lg_panel=States==20 && large_broad_protein && parallel_broad &&
-            (activity || (lg_certificates && !has_zero_edge)) &&
+            (activity || lg_certificates) && (!has_zero_edge || !scales.empty()) &&
             requested_workers==8 && !floors.empty() && (saved || selected.size()>=120'000) && !cached_sites &&
             !MemoryBudget::current() && !CpuBudget::cpu_limited() && patterns.taxa.size()>=8192 &&
             model.free_rate && std::ranges::equal(model.empirical_exchangeabilities,lg_exchangeabilities);
@@ -2109,28 +2112,40 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             std::ranges::any_of(floors,[](double x){return std::isfinite(x);});
         std::vector<std::size_t> schedule;
         std::vector<double> costs;
-        if(lg_panel && team_size>1 && cuts.size()>team_size) {
-            schedule.resize(cuts.size());
-            std::iota(schedule.begin(),schedule.end(),0);
-            costs.resize(cuts.size());
-        }
         std::vector<unsigned char> live;
-        std::vector<NodeId> sparse;
-        const bool reuse=(lg_panel || local_reuse) && saved;
-        if(reuse) {
-            live.resize(order.size());
-            sparse.reserve(order.size());
-        }
-        // In dense passes partition independent subtrees across the
-        // team. Each matrix serves all eight adjacent sites on one lane.
-        std::vector<NodeId> upper_order;
-        if(reuse && wide_team) {
-            std::size_t cursor=0;
-            for(auto [lo,hi]:regions) {
-                upper_order.insert(upper_order.end(),order.data()+cursor,order.data()+lo);
-                cursor=hi;
+        std::vector<NodeId> sparse,upper_order;
+        bool reuse=(lg_panel || local_reuse) && saved;
+        try {
+            if(lg_panel && team_size>1 && cuts.size()>team_size) {
+                schedule.resize(cuts.size());
+                std::iota(schedule.begin(),schedule.end(),0);
+                costs.resize(cuts.size());
             }
-            upper_order.insert(upper_order.end(),order.data()+cursor,order.data()+order.size());
+            if(reuse) {
+                live.resize(order.size());
+                sparse.reserve(order.size());
+            }
+            // In dense passes partition independent subtrees across the
+            // team. Each matrix serves all eight adjacent sites on one lane.
+            if(reuse && wide_team) {
+                std::size_t cursor=0;
+                for(auto [lo,hi]:regions) {
+                    upper_order.insert(upper_order.end(),order.data()+cursor,order.data()+lo);
+                    cursor=hi;
+                }
+                upper_order.insert(upper_order.end(),order.data()+cursor,order.data()+order.size());
+            }
+        } catch(const std::bad_alloc&) {
+            if(protected_edges.empty()) throw;
+            // Independent zero-edge LG has no boundary fallback. Discard
+            // partial partitions and measure the full source in postorder.
+            schedule.clear();
+            upper_order.clear();
+            reuse=false;
+            saved.reset();
+            saved_scale.reset();
+            saved_ready=false;
+            regions.clear();
         }
         // During the first dense DNA pass give each lane all 16 sites
         // of a contiguous range of nodes. A subtree that crosses a lane
@@ -2395,8 +2410,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                     }
                     for(auto& cut:cuts) {
                         cut.penalties.resize(patterns.masks.size());
-                        if(focus_lg) cut.remaining_penalty.reserve(order.size());
-                        if(focus_dna) cut.remaining_penalty.reserve(padded_nodes(order.size()));
+                        if(focus) cut.remaining_penalty.reserve(padded_nodes(order.size()));
                     }
                 } catch(const std::bad_alloc&) {
                     if(!focus) throw;
@@ -2463,16 +2477,32 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             std::span<const double> floors,std::span<unsigned char> dropped) override {
         if(radius) invalid("Selected SPR scoring requires unrestricted placements");
         if(selected.empty()) return std::vector<double>{};
-        // At this size only the boundary scorer supplies shared activity.
-        // Leave the independent transfer and lossless filters unchanged.
-        if(!floors.empty() && has_zero_edge && activity && patterns.taxa.size()>=8192 && scales.empty()) {
+        // The boundary caller masks identities before grouping. The
+        // independent lossless ranker supplies individual floors instead.
+        // Guard the same endpoints here, including the fused sibling.
+        const bool ranked_lg=!activity && lg_certificates && requested_workers==8 &&
+            large_broad_protein && parallel_broad && !CpuBudget::cpu_limited() && !MemoryBudget::current();
+        if(!floors.empty() && has_zero_edge && (activity || ranked_lg) &&
+           patterns.taxa.size()>=8192 && scales.empty()) {
             // Check the actual matrices, including the half edges. Exact
             // zeros use identity transitions in all four categories.
-            for(auto id:order) if(id!=tree.root && tree.nodes[id].length!=0. && !safe_projection(edge[id])) {
-                floors={};
-                break;
+            for(std::size_t i=0;i<order.size();++i) {
+                if(ranked_lg && i%256==0 && CpuBudget::expired()) return std::nullopt;
+                const auto id=order[i];
+                if(id!=tree.root && tree.nodes[id].length!=0. && !safe_projection(edge[id])) {
+                    floors={};
+                    break;
+                }
             }
-            if(!floors.empty()) scales.resize(tree.nodes.size()*block);
+            if(!floors.empty()) {
+                try {
+                    if(ranked_lg) protected_edges=ZeroLengthSpr::protected_edges(tree);
+                    scales.resize(tree.nodes.size()*block);
+                } catch(const std::bad_alloc&) {
+                    if(!ranked_lg) throw;
+                    floors={}; // No independent rejection without both guards.
+                }
+            }
         }
         try {
             if(!fill(selected.front().pruned,0,selected,floors)) {cuts.clear();return std::nullopt;}

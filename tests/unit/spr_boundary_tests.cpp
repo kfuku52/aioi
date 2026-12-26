@@ -1,4 +1,5 @@
 #include "spr_boundary.hpp"
+#include "aioi/detail/dtl_graft.hpp"
 #include "spr_clade.hpp"
 #include "clade_hierarchy.hpp"
 #include "aioi/detail/candidate_selection.hpp"
@@ -612,6 +613,129 @@ double interrupt_table() {
     return ++calls>3 ? 2. : 0.;
 }
 
+// Lossless X1 ranks even impossible reconciliations by sequence. No
+// boundary activity or caller mask accompanies this independent workspace.
+void lossless_lg(const Fixture& x,const Tree& tree,const Patterns& patterns,const Substitution& model,
+                 std::span<const SprMove> moves,std::span<const double> exact) {
+    const UndatedDtl dtl(x.species,x.quality,x.mapping,{.8,0.,0.});
+    LosslessSprScore support(dtl,.54);
+    SprCandidates cursor(tree);
+    const auto mask=SprClade::protected_edges(tree);
+    SprSequenceLikelihood batch(tree,patterns,model,0,8);
+    batch.enable_lg_certificates();
+    TimingSession timing(true);
+    const auto& early=timing.counters()[static_cast<std::size_t>(TimingCounter::spr_lg_early_targets)];
+    std::size_t protected_count=0,feasible=0;
+    for(std::size_t offset:{0u,120000u}) {
+        const auto panel=moves.subspan(offset,120000);
+        const auto reference=exact.subspan(offset,panel.size());
+        std::vector<double> floors(panel.size(),std::ranges::max(reference)-1.e-5);
+        for(std::size_t j=0;j<panel.size();++j) {
+            require(cursor.next_deferred() && cursor.move().pruned==panel[j].pruned &&
+                    cursor.move().target==panel[j].target,"Lossless LG cursor drift");
+            const auto rec=support.score(cursor.view()).value();
+            if(std::isfinite(rec.log_likelihood)) {++feasible;floors[j]=-INFINITY;}
+            else if(j%1021==0) floors[j]=-INFINITY;
+            else if(j%251==0) floors[j]=reference[j];
+            else if(j%257==0) floors[j]=std::nextafter(reference[j],0.);
+            else if(mask[panel[j].pruned] || mask[panel[j].target]) {
+                ++protected_count;
+                floors[j]=0.; // Even this floor must leave an incident edge open.
+            }
+        }
+        if(offset) {
+            CpuBudget stop({},process_cpu_seconds,1.,[] {
+                static unsigned calls=0;
+                return ++calls>2 ? 2. : 0.;
+            });
+            require(!batch.filter(panel,floors),"Published interrupted independent LG panel");
+        }
+        const auto before=early;
+        const auto scores=batch.filter(panel,floors).value();
+        require(early>before && scores.size()==panel.size(),"Inactive lossless zero-edge LG screen");
+        for(std::size_t j=0;j<panel.size();++j) {
+            const auto [cut,target]=panel[j];
+            if(scores[j]) require(same(*scores[j],reference[j]),"Lossless LG survivor changed");
+            else require(!mask[cut] && !mask[target] && std::nextafter(reference[j],0.)<floors[j],
+                         "Lost an incident edge, protected placement or tie");
+        }
+    }
+    require(protected_count && feasible,"Missing protected or feasible LG targets");
+    auto root_zero=tree;
+    root_zero.nodes[root_zero.nodes[tree.root].children.front()].length=0.;
+    require(!SprClade::supported(root_zero,model,960000),"Root identity admitted to LG screening");
+
+    // One pattern at the end favors incompatible rates on the two sides.
+    // Its scale check must reopen the entire cut before any block can drop.
+    auto mixed=patterns;
+    for(std::size_t i=0;i<mixed.taxa.size();++i) {
+        const auto id=std::stoul(mixed.taxa[i].substr(1));
+        mixed.masks.back()[i]=id<4096 ? 1u : 1u<<(id%20);
+    }
+    SprSequenceLikelihood guarded(tree,mixed,model,0,8);
+    guarded.enable_lg_certificates();
+    const auto panel=moves.first(120000);
+    const auto probe=panel[2000];
+    require(!mask[probe.pruned] && !mask[probe.target],"Masked LG scale probe");
+    const auto expected=guarded.score_selected(panel).value();
+    const std::vector<double> high(panel.size(),0.);
+    const auto& fills=timing.phases()[static_cast<std::size_t>(TimingPhase::spr_midpoint_scoring)];
+    const auto before=fills.calls;
+    {
+        CpuBudget stop({},process_cpu_seconds,1.,[] {
+            static unsigned calls=0;
+            return ++calls>2 ? 2. : 0.;
+        });
+        require(!guarded.filter(panel,high) && fills.calls==before,
+                "Missed deadline during LG matrix validation");
+    }
+    const auto result=guarded.filter(panel,high).value();
+    require(result.size()==panel.size() && result[2000],"Uncertain last LG pattern screened");
+    for(std::size_t j=0;j<panel.size();++j) {
+        if(result[j]) require(same(*result[j],expected[j]),"LG scale retry drift");
+        else require(panel[j].pruned!=probe.pruned && expected[j]<high[j],"Lost uncertain LG cut");
+    }
+}
+
+// Neither a zero stem, a zero on the suppressed pair nor an identity
+// at the graft may lose its ordinary midpoint on a ranked panel.
+void lossless_lg_zeros(const Fixture& x,Patterns patterns,const Substitution& model) {
+    auto tree=x.tree;
+    auto tips=postorder(tree);
+    std::erase_if(tips,[&](NodeId id){return !tree.nodes[id].leaf();});
+    const auto a=tips[0],b=tips[16],far=tips[512],parent=*tree.nodes[a].parent;
+    tree.nodes[a].length=tree.nodes[b].length=0.;
+    const auto index=[&](NodeId id) {
+        return std::size_t(std::ranges::lower_bound(patterns.taxa,tree.nodes[id].label)-patterns.taxa.begin());
+    };
+    const auto i=index(a),j=index(b);
+    for(auto& row:patterns.masks) row[i]=row[j]=1;
+    patterns.masks.back()[j]=2;
+    const std::array<SprMove,8> moves{{{a,b},{a,far},{tips[1],far},{parent,far},
+                                       {far,a},{far,tips[1]},{far,parent},{far,tips[256]}}};
+    const std::array<double,moves.size()> high{};
+    require(SprClade::supported(tree,model,960000),"Missing isolated LG identities");
+    {
+        SprSequenceLikelihood batch(tree,patterns,model,0,8);
+        batch.enable_lg_certificates();
+        const auto exact=batch.score_selected(moves).value();
+        const auto scores=batch.filter(moves,high).value();
+        require(exact.front()==-INFINITY && !scores.back(),"Missing LG zero conflict or unmasked control");
+        for(std::size_t k=0;k+1<moves.size();++k)
+            require(scores[k] && same(*scores[k],exact[k]),"Changed LG zero-edge placement");
+    }
+    // The lengths pass admission but a positive matrix entry is too small.
+    // Even the unmasked control must now be scored normally.
+    tree.nodes[tips[1024]].length=2.1e-10/std::ranges::min(model.rates);
+    require(SprClade::supported(tree,model,960000),"Missing short positive LG edge");
+    SprSequenceLikelihood unsafe(tree,patterns,model,0,8);
+    unsafe.enable_lg_certificates();
+    const auto exact=unsafe.score_selected(moves).value();
+    const auto scores=unsafe.filter(moves,high).value();
+    for(std::size_t k=0;k<moves.size();++k)
+        require(scores[k] && same(*scores[k],exact[k]),"Unsafe LG projection rejected a placement");
+}
+
 void lg_certificates(const Fixture& x) {
     auto tree=x.tree;
     const auto order=postorder(tree);
@@ -640,6 +764,8 @@ void lg_certificates(const Fixture& x) {
         SprSequenceLikelihood unfiltered(tree,patterns,model,0,8);
         exact=unfiltered.score_selected(moves).value();
     }
+    lossless_lg(x,tree,patterns,model,moves,exact);
+    lossless_lg_zeros(x,patterns,model);
     SprScoringActivity activity;
     SprSequenceLikelihood batch(tree,patterns,model,0,8,&activity);
     batch.enable_lg_certificates();
