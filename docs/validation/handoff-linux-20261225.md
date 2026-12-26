@@ -1,3 +1,7 @@
+**[26 December 2026 JST · Final results for all six independent searches](handoff-endpoints-20261226.md)**
+
+All six exited normally, including the three X1-A runs still in progress at the cutoff below.
+
 # Linux DTLX handoff and search on 10,000 tips
 
 25 December 2026 JST · aioi 0.1.62-dev · base `50fe0158` · production `0e412dae` · [evidence](handoff-linux-20261225.json) through 23:22:18 JST (14:22:18 UTC)

@@ -1,3 +1,21 @@
+## December 26, 2026 JST — Linux DTLX endpoints · 0.1.62-dev
+
+**6/6 independent 10,000-tip searches finished normally** on
+`free-rate-small-continuous-gain`, including the three pending X1-A runs.
+None failed, went missing, returned partial results or timed out.
+Base `50fe0158`, pre-sync `two` and production `0e412dae` matched on trees,
+traces, scores, fitted rates and search results. X1-B DNA returned
+J = −6647158.920293 and raw unrooted RF to truth = 4. X1-A AA returned
+J = −4208431.180388 and RF = 16. All six final reconciliation differences
+were zero.
+
+Production had the shortest DNA wall time and `two` the shortest AA time.
+These single runs on different hosts had no internal wall limit or timed
+η handoff. The [endpoint addendum](validation/handoff-endpoints-20261226.md)
+and [receipt](validation/handoff-endpoints-20261226.json) update the M1/M4/M6
+evidence. The [integrated verification](validation/handoff-final-20261225.md)
+and [five-method comparison](five_method_comparison.md) remain separate.
+
 ## December 25, 2026 JST — Linux handoff verification · 0e412dae · 0.1.62-dev
 
 M1/M4/M6 · [AIOI_SPEC v0.3.0](../AIOI_SPEC.md) · RQ-04–06, RQ-08–12, RQ-16–18, RQ-20
