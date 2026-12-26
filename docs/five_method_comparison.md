@@ -1,3 +1,70 @@
+## 27 December 2026 JST · Zero-rate recovery · 0.1.65-dev
+
+**560/560 fresh fits succeeded.** Installed aioi and GeneRax 2.1.3
+ran on macOS arm64 from 02:26:12.269–02:29:53.958 JST. The prior
+[415c5962 run](validation/weekend-integrated-20261227.json) was on
+26 December 23:56:03.127–23:59:26.853 JST. See the [validation report](validation/weekend-recovery-20261227.md)
+and [audit JSON](validation/weekend-recovery-20261227.json).
+
+The frozen JC DNA suite retains 104 inside-reuse inputs plus both
+prefixes for the first four DL families, 20 families total. Every method ran on every
+input in one serial cycle, rotating by dataset with no warm-up.
+The M2 Max host, suite `0e9804ecd03d`, inputs and truth
+matched. The protocol changed from `f6eff352bcca` to
+`2dacec1624f7` with the fresh install `f352ec2d1ba6`.
+
+The common 60 s external ceiling per process permits unequal time and work.
+One thread, seed 0, common NJ starts with lengths, species trees and
+mappings, D/L = 0.1/0.2, T = 0.1 when enabled and nominal SPR radius
+five were shared. GeneRax optimized reconciliation rates and omitted
+post-search traceback. aioi used all roots, support off, K = 24,
+100 rounds and 500,000 total trials (499,971 search, up to 28 diagnostics
+and one final verification). No internal wall deadline or η handoff
+applied. GeneRax has no comparable evaluation counter.
+
+All 560 fits were fresh under `--no-import`. Each method succeeded on
+112/112 inputs. Common and all-success sets both cover 112/112.
+Missing, unavailable, failed, partial, timeout, late, censored, cache
+error, output error, resource fallback, imported and reused counts
+were each 0/560. The longest fit took 3.247 s.
+All 336 aioi searches stopped on `no-improving-tested-move`.
+
+| Method | Success | Wall s, prior → new | Wall change | CPU s, prior → new | Peak RSS MiB, prior → new | Mean nRF | aioi evaluations |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 112/112 | 0.207 → 0.244 | +17.9% | 0.177 → 0.193 | 11.06 → 11.07 | 0.129993 | — |
+| GeneRax DTL | 112/112 | 0.217 → 0.259 | +19.0% | 0.187 → 0.202 | 11.12 → 11.12 | 0.098071 | — |
+| aioi DL | 112/112 | 0.285 → 0.323 | +13.4% | 0.259 → 0.273 | 7.59 → 7.61 | 0.133551 | 19,450–208,389 |
+| aioi DTL | 112/112 | 0.265 → 0.281 | +6.0% | 0.240 → 0.251 | 7.81 → 7.82 | 0.104577 | 19,781–170,953 |
+| aioi DTLX | 112/112 | 0.659 → 0.714 | +8.3% | 0.618 → 0.638 | 9.76 → 9.76 | 0.086614 | 42,007–272,374 |
+
+Each cell below gives **normalized unrooted RF / wall seconds / peak
+RSS MiB** for the new run. Means weight families equally after averaging
+within each family. RF uses 2 × (genes − 3) as denominator. Lower is
+better. Each method succeeded on every listed input.
+
+| Generating regime | Inputs / families | GeneRax DL | GeneRax DTL | aioi DL | aioi DTL | aioi DTLX |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| pure-X1 | 32 / 4 | 0.05288 / 0.211 / 11.28 | 0.05288 / 0.221 / 11.34 | 0.05048 / 0.275 / 7.96 | 0.05288 / 0.290 / 8.40 | 0.02644 / 0.651 / 10.26 |
+| DTLX | 64 / 8 | 0.13412 / 0.273 / 11.31 | 0.06393 / 0.289 / 11.37 | 0.13796 / 0.391 / 7.80 | 0.06914 / 0.297 / 7.83 | 0.04995 / 0.742 / 10.06 |
+| MSC | 8 / 4 | 0.30385 / 0.209 / 10.31 | 0.28462 / 0.216 / 10.36 | 0.30385 / 0.359 / 8.07 | 0.29423 / 0.321 / 8.46 | 0.26923 / 0.943 / 10.22 |
+| DL | 8 / 4 | 0.02500 / 0.252 / 11.13 | 0.02500 / 0.278 / 11.17 | 0.03750 / 0.199 / 6.44 | 0.03750 / 0.200 / 6.57 | 0.03750 / 0.491 / 8.21 |
+
+Against [415c5962](validation/weekend-integrated-20261227.json), all 560 tree
+hashes and accuracy records matched. All 336 aioi models, raw traces,
+sequence and reconciliation scores, objectives, stops and evaluation
+counts matched. All 224 GeneRax keys matched. All 336 aioi keys changed.
+The independent verifier confirmed 560 cache inventories, commands
+and peak RSS values, 1,120 RF distances, 224 GeneRax model and rate
+contracts, 336 native schema, budget and trace checks and all five
+family means.
+
+Mean wall time rose for all five methods, including the unchanged GeneRax
+executable. Median one-minute host load rose from 22.95 to 25.61. One
+cycle cannot isolate the cause. This suite has no wide LG+R4 panels,
+matched-time trajectory or common likelihood evaluation count.
+The [Linux pairs](validation/weekend-recovery-20261227.md#linux-paired-evidence)
+measure a separate fixed-work simulation.
+
 ## 26 December 2026 JST — Integrated validation · 415c5962 · 0.1.65-dev
 
 [Installed aioi 0.1.65-dev](validation/weekend-integrated-20261227.md) and GeneRax

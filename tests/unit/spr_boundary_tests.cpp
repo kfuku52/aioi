@@ -15,7 +15,7 @@
 // actual requests and deny a single one without changing worker behavior.
 namespace panel_test {
 struct Probe {
-    enum Fault { none, scales, hints, measured, outside };
+    enum Fault { none, scales, hints, measured, outside, scale_cache };
     static inline thread_local Probe* active=nullptr;
     Fault fault;
     std::size_t nodes,patterns;
@@ -30,7 +30,8 @@ struct Probe {
         const bool index=bank && bytes==nodes*sizeof(std::size_t);
         shared|=index;
         const bool table=bytes>=nodes*patterns && bytes<=(nodes+15)*patterns;
-        if(!denied && (fault==scales || (fault==hints && table) ||
+        const bool all_scales=bytes==nodes*patterns*2*sizeof(int);
+        if(!denied && (fault==scales || (fault==hints && table) || (fault==scale_cache && all_scales) ||
                        (fault==measured && rows) || (fault==outside && index))) {
             denied=true;
             throw std::bad_alloc();
@@ -1185,24 +1186,51 @@ void wide_lg_stream(const Fixture& x) {
 
 // Match every drop against ordinary ordered midpoints and every rank
 // against the full stream, including a zero chain and identity sisters.
-void transfer_lg(const Fixture& x) {
+void transfer_lg(const Fixture& x,bool zero_class) {
     auto tree=x.tree;
     auto tips=postorder(tree);
     std::erase_if(tips,[&](NodeId id){return !tree.nodes[id].leaf();});
     for(auto id:{tips[0],tips[1],*tree.nodes[tips[0]].parent,tips[4],tips[16],tips[1024]})
         tree.nodes[id].length=0.;
-    const auto model=make_substitution(parse_model("LG+R4",Datatype::aa),Datatype::aa);
+    SubstitutionParameters params;
+    if(zero_class) {
+        params.free_rate_rates={0.,.25,1.,2.75};
+        params.free_rate_weights={.25,.25,.25,.25};
+    }
+    const auto model=make_substitution(parse_model("LG+R4",Datatype::aa),Datatype::aa,params);
     auto data=x.data;
     data.datatype=Datatype::aa;
-    data.sites=data.columns=131;
+    data.sites=data.columns=zero_class?137:131;
     for(std::size_t i=0;i<tips.size();++i) {
         auto& row=data.masks.at(tree.nodes[tips[i]].label);
         row.resize(data.sites);
         for(std::size_t j=0;j<row.size();++j)
             row[j]=(i+j)%151==0 ? 0xfffffu : (i+j)%139==0 && i>32 ? 3u : 1u<<((i/16+j)%20);
+        if(zero_class) {
+            // The path to the lone A among W masks exceeds the generic
+            // scale bound but the measured stem makes it certifiable.
+            row[130]=i==2500?1u:1u<<17;
+            // Preserve positive constant mass, including a repeated pattern.
+            // B accepts N or D. Missing tips impose no restriction.
+            row[131]=row[132]=1u;
+            row[133]=i%3?12u:0xfffffu;
+            row[134]=i%3?12u:4u;
+            row[135]=0xfffffu;
+            row[136]=i==5000?1u:12u;
+        }
     }
     const auto patterns=compress_patterns(data);
-    require(patterns.masks.size()==131 && !SprClade::supported(tree,model,1000000),"Missing gapped LG fixture");
+    require(patterns.masks.size()==(zero_class?136u:131u) && !SprClade::supported(tree,model,1000000),
+            "Missing gapped LG fixture");
+    if(zero_class) {
+        require(model.rates[0]==0. && model.weights[0]==.25 && patterns.weights[131]==2.,
+                "Missing weighted zero class or compressed constant");
+        auto tiny=params;
+        tiny.free_rate_rates[0]=1.e-15;
+        const auto near=make_substitution(parse_model("LG+R4",Datatype::aa),Datatype::aa,tiny);
+        require(near.rates[0]>0. && !SprSequenceLikelihood(tree,patterns,near,0,8).enable_transfer_lg_screen(),
+                "Near-zero rate admitted as an identity");
+    }
     {
         const auto dna_patterns=compress_patterns(x.data);
         SprSequenceLikelihood dna(tree,dna_patterns,x.model,0,8);
@@ -1238,6 +1266,51 @@ void transfer_lg(const Fixture& x) {
     {
         SprSequenceLikelihood ordinary(tree,patterns,model,0,8);
         exact=ordinary.score_selected(moves).value();
+    }
+    if(zero_class) {
+        // The lone A among B masks makes the path to that tip uncertain.
+        // A high floor must not lose it on either dense or sparse passes.
+        // Force a missing scale cache separately from a missing hint table.
+        for(auto fault:{Probe::none,Probe::scale_cache}) {
+            SprSequenceLikelihood guarded(tree,patterns,model,0,8);
+            require(guarded.enable_transfer_lg_screen(),"Missing zero-class guard");
+            TimingSession session(true);
+            const std::vector<double> high(moves.size(),0.);
+            if(fault==Probe::none) {
+                // One cut, 17 eight-site blocks. Interrupt the last block's
+                // path checks and reuse this worker for a different first cut.
+                static unsigned calls;
+                calls=0;
+                CpuBudget stop({},process_cpu_seconds,1.,[] {return ++calls>19 ? 2. : 0.;});
+                require(!guarded.filter(std::span(moves).subspan(20000,1024),std::span(high).first(1024)) &&
+                        CpuBudget::expired(),"Published interrupted zero-class path walk");
+            }
+            Probe probe(fault,tree.nodes.size(),patterns.masks.size());
+            for(unsigned pass=0;pass<2;++pass) {
+                const auto values=guarded.filter(moves,high).value();
+                std::size_t protected_tips=0,drops=0;
+                bool recovered=false;
+                require(values.size()==moves.size(),"Short zero-class panel");
+                for(std::size_t j=0;j<moves.size();++j) {
+                    if(values[j]) {
+                        require(same(*values[j],exact[j]),"Zero-class survivor drift");
+                        protected_tips+=moves[j].target==tips[5000];
+                    } else {
+                        require(moves[j].target!=tips[5000] && std::isfinite(exact[j]) && exact[j]<high[j],
+                                "Dropped an uncertain zero-class placement");
+                        if(moves[j].pruned==tips[2] && moves[j].target==tips[2500]) recovered=true;
+                        ++drops;
+                    }
+                }
+                if(!pass || fault==Probe::none)
+                    require(recovered,"Did not recover the finite W-conflict placement");
+                require(protected_tips && (drops || (pass && fault==Probe::scale_cache)),
+                        "Missing selective scale protection");
+            }
+            const auto reused=session.counters()[static_cast<std::size_t>(TimingCounter::spr_reused_scale_blocks)];
+            require(probe.denied==(fault==Probe::scale_cache) && (reused!=0)==!probe.denied,
+                    "Missing scale cache failure or reuse");
+        }
     }
     const DtlParameters rates{.14,.008,.023};
     // Enter through search, expire between measurement and readout and
@@ -1305,14 +1378,13 @@ void transfer_lg(const Fixture& x) {
         require(!batch.enable_transfer_lg_screen(),"Memory plan bypassed");
     }
     {
-        CpuBudget stop({},process_cpu_seconds,1.,[] {
-            static unsigned polls=0;
-            return ++polls>2 ? 2. : 0.;
-        });
+        static unsigned polls;
+        polls=0;
+        CpuBudget stop({},process_cpu_seconds,1.,[] {return ++polls>2 ? 2. : 0.;});
         require(!batch.enable_transfer_lg_screen() && CpuBudget::expired(),"Missed transfer guard deadline");
     }
     {
-        Probe probe(Probe::scales,tree.nodes.size(),data.sites);
+        Probe probe(Probe::scales,tree.nodes.size(),patterns.masks.size());
         require(!batch.enable_transfer_lg_screen() && probe.denied,"Failed scale allocation admitted transfer");
     }
     require(!batch.enable_medium_screen() && batch.enable_transfer_lg_screen(),"Transfer LG guard unavailable");
@@ -1346,7 +1418,7 @@ void transfer_lg(const Fixture& x) {
     {
         SprSequenceLikelihood fallback(tree,patterns,model,0,8);
         require(fallback.enable_transfer_lg_screen(),"Missing transfer fallback guard");
-        Probe probe(Probe::hints,tree.nodes.size(),data.sites);
+        Probe probe(Probe::hints,tree.nodes.size(),patterns.masks.size());
         for(unsigned pass=0;pass<2;++pass) {
             const auto values=fallback.filter(moves,floors).value();
             require(probe.denied && !probe.bank && values.size()==moves.size(),"Missing transfer table fault");
@@ -1365,9 +1437,12 @@ void transfer_lg(const Fixture& x) {
             require(!batch.filter(moves,floors),"Published interrupted transfer panel");
         }
         const auto previous=early;
-        Probe probe(Probe::none,tree.nodes.size(),data.sites);
+        Probe probe(Probe::none,tree.nodes.size(),patterns.masks.size());
         const auto values=batch.filter(moves,floors).value();
         require(!probe.bank && values.size()==moves.size() && early>previous,"Wrong transfer LG dispatch");
+        if(!zero_class)
+            require(!timing.counters()[static_cast<std::size_t>(TimingCounter::spr_reused_scale_blocks)],
+                    "All-positive LG model used zero-class scale cache");
         Ranks filtered;
         std::size_t conflicts=0,reopen=0;
         for(std::size_t j=0;j<moves.size();++j) {
@@ -1392,7 +1467,8 @@ void activated_screen() {
     Fixture x(8192);
     constexpr std::size_t width=150000;
     wide_lg_stream(x);
-    transfer_lg(x);
+    transfer_lg(x,false);
+    transfer_lg(x,true);
     lg_certificates(x);
     lg_scale_retry(x);
     auto lg=make_substitution(parse_model("LG+R4",Datatype::aa),Datatype::aa);

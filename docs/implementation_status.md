@@ -1,3 +1,36 @@
+## 27 December 2026 JST · LG+R4 zero-rate SPR recovery · 0.1.65-dev
+
+M4/M6 and selected M7 checks under [AIOI_SPEC 0.3.0](../AIOI_SPEC.md)
+§§7–8, 12–13 and 15–16 cover RQ-04–06, 08–12, 14, 16–18 and 20–21.
+The [validation report](validation/weekend-recovery-20261227.md) and [audit JSON](validation/weekend-recovery-20261227.json) record commands, hashes,
+warnings and limits.
+
+* Applied the standalone recovery patch once to `9eaf5e97`. Both source
+  and boundary tests match the Linux trial. The wide transfer screen
+  accounts for exact invariant mass and checks uncertain paths per
+  placement. Uncertified targets retain ordinary scoring. Model, CLI,
+  tolerance, budgets and contender verification are unchanged.
+* **Linux** recorded 8/8 paired tasks and 48/48 verified partials with
+  zero missing, failed or timed out. Recovery was faster in all 14
+  measured zero-rate pairs. Wall savings by task were 34.60–60.53% on gapped 10,000-tip simulations.
+  Two positive controls were mixed. J, tree, trace and RF matched
+  within every task. Long Mosaic rejected one extra placement. A separate
+  [Mac replay](validation/weekend-recovery-20261227.md#the-additional-mosaic-rejection)
+  found one new drop 6.78978 nats below its floor and 493 bit-identical
+  common survivors. Linux has aggregate counts only. These are fixed
+  prefixes with no empirical orthogroups or full searches.
+* **Mac** passed 91/91 native and 116/116 reference-enabled Release
+  CTests with benchmarks, 1/1 reuse repeat and 19/19 focused Debug
+  ASan/UBSan tests. Fresh installation contracts passed. One Linux-only
+  subtest skipped on macOS. Each build emitted 100 warnings. Both full
+  suites logged CMP0054 warnings. No sanitizer diagnostics appeared.
+* [Five methods](five_method_comparison.md) passed 112/112 per method,
+  560 fresh successes with zero missing, failed, partial, timed out
+  or reused. All tree hashes matched the prior run. The external 60 s
+  ceiling allows unequal work and time. JC DNA never enters this screen.
+* The [protein report](validation/protein-transition-speed-adoption-20261226.md)
+  now records 0.1.65-dev for the `stable/aa64` trial.
+
 ## December 27, 2026 JST — Linux DTLX on 10,000 tips · 0.1.65-dev
 
 M1/M4/M6 and selected M7 checks · [AIOI_SPEC 0.3.0](../AIOI_SPEC.md) · RQ-04–06, RQ-08–12, RQ-14, RQ-16–18, RQ-20–21

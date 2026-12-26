@@ -6,7 +6,7 @@
 Search times varied and six real families changed splits. There is no evidence of a uniform speedup.
 
 Applied the [measured patch](../../benchmarks/streamed_spr/protein_transition_speed.patch) once with `/usr/bin/patch -p1 -F0`.
-All 42 hunks applied, with offsets in the likelihood file. Its hash matches the supplied 0.1.64-dev medium trial.
+All 42 hunks applied, with offsets in the likelihood file. Its hash matches the supplied 0.1.65-dev medium trial.
 The two-file diff with three context lines matches `supplement.real.patch` (`16c731e0f605…`). Reversing it in scratch restored both originals byte for byte.
 
 | Path | SHA-256 |
@@ -130,7 +130,7 @@ The fast candidate took less wall time in 3/8 pairs. X1-A took 44.72 s longer at
 
 ### Triphyophyllum LG+R4 searches
 
-Array 137345293 (0.1.64-dev) ran 10/10 orthogroups once per condition in BA order without warm-up.
+Array 137345293 (0.1.65-dev) ran 10/10 orthogroups once per condition in BA order without warm-up.
 All 20/20 processes stopped normally after two small unrestricted SPR rounds. None were missing, failed, partial or timed out.
 Limits were 10¹² evaluations, 100,000 rounds and 26,500 s external without an internal wall limit.
 See `supplement.real.finished.*.command` for screened seeding, disabled NNI batching and `--spr-stop-gain 1`.
