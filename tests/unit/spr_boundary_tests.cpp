@@ -770,6 +770,14 @@ void lg_certificates(const Fixture& x) {
     SprSequenceLikelihood batch(tree,patterns,model,0,8,&activity);
     batch.enable_lg_certificates();
     TimingSession timing(true);
+    // One cut seeds the heaps with all floors open. The dense postorder
+    // partition crosses subtree boundaries and ends on a short site block.
+    const auto seed=std::span(moves).first(1024);
+    require(seed.front().pruned==seed.back().pruned,"Missing single-cut LG seed");
+    const auto warm=batch.filter(seed,std::vector<double>(seed.size(),-INFINITY)).value();
+    require(batch.workers_used()==8 && warm.size()==seed.size(),"Serial or incomplete LG seed");
+    for(std::size_t j=0;j<seed.size();++j)
+        require(warm[j] && same(*warm[j],exact[j]),"Changed LG seed midpoint");
     for(std::size_t offset:{0u,120000u}) {
         const auto panel=std::span(moves).subspan(offset,120000);
         const auto reference=std::span(exact).subspan(offset,panel.size());
@@ -779,6 +787,7 @@ void lg_certificates(const Fixture& x) {
             const auto [cut,target]=panel[j];
             if(mask[cut] || mask[target] || j%1021==0) floors[j]=-INFINITY;
             else if(j%251==0) floors[j]=reference[j];
+            else if(j%257==0) floors[j]=std::nextafter(reference[j],0.);
         }
         if(!offset) {
             CpuBudget stop({},process_cpu_seconds,1.,interrupt_table);
@@ -790,7 +799,70 @@ void lg_certificates(const Fixture& x) {
         require(early>previous && scores.size()==panel.size(),"Inactive LG certificate panel");
         for(std::size_t j=0;j<panel.size();++j) {
             if(scores[j]) require(same(*scores[j],reference[j]),"LG score drift");
-            else require(reference[j]<floors[j],"Lost LG tie or protected target");
+            else require(std::nextafter(reference[j],0.)<floors[j],"Lost LG tie or protected target");
+        }
+    }
+    // Reopen distant targets under a high floor. Paths across saved
+    // subtree boundaries must be reconstructed for the new live set.
+    const auto tail=std::span(moves).last(4096);
+    std::vector<double> high(tail.size(),0.);
+    for(std::size_t j=0;j<tail.size();++j)
+        if(mask[tail[j].pruned] || mask[tail[j].target]) high[j]=-INFINITY;
+    const auto screened=batch.filter(tail,high).value();
+    require(std::ranges::any_of(screened,[](const auto& v){return !v;}),"No screened LG tail");
+    for(std::size_t j=0;j<tail.size();++j) {
+        const auto expected=exact[exact.size()-tail.size()+j];
+        if(screened[j]) require(same(*screened[j],expected),"Stale LG subtree row");
+        else require(expected<high[j],"Lost protected LG tail");
+        if(j%509==0) high[j]=-INFINITY;
+    }
+    const auto restored=batch.filter(tail,high).value();
+    for(std::size_t j=0;j<tail.size();++j) {
+        const auto expected=exact[exact.size()-tail.size()+j];
+        if(restored[j]) require(same(*restored[j],expected),"Stale reopened LG subtree");
+        else require(high[j]>expected && !screened[j],"Lost reopened LG target");
+    }
+}
+
+// An unsafe final pattern must keep the whole cut open on both the
+// dense and sparse walk, even with a floor above every finite score.
+void lg_scale_retry(const Fixture& x) {
+    auto tree=x.tree;
+    tree.nodes[postorder(tree)[1024]].length=0.;
+    const auto mask=SprClade::protected_edges(tree);
+    auto patterns=compress_patterns(x.data);
+    patterns.masks.resize(9);
+    patterns.weights.resize(9);
+    for(std::size_t i=0;i<patterns.taxa.size();++i) {
+        const auto gene=std::stoul(patterns.taxa[i].substr(1));
+        for(std::size_t j=0;j<8;++j) patterns.masks[j][i]=1u<<((gene/16+j)%20);
+        patterns.masks.back()[i]=gene<4096?1u:1u<<(gene%20);
+    }
+    const auto model=make_substitution(parse_model("LG+R4",Datatype::aa),Datatype::aa);
+    SprCandidates cursor(tree);
+    std::vector<SprMove> moves;
+    require(SprClade::append(cursor,moves,120000),"Missing LG scale panel");
+    const auto probe=moves[2000];
+    require(!mask[probe.pruned] && !mask[probe.target],"Masked LG scale control");
+    SprScoringActivity activity;
+    SprSequenceLikelihood batch(tree,patterns,model,0,8,&activity);
+    batch.enable_lg_certificates();
+    const auto exact=batch.score_selected(moves).value();
+    std::vector<double> high(moves.size(),0.);
+    for(std::size_t j=0;j<moves.size();++j)
+        if(mask[moves[j].pruned] || mask[moves[j].target]) high[j]=-INFINITY;
+    for(unsigned pass=0;pass<2;++pass) {
+        if(pass) {
+            CpuBudget stop({},process_cpu_seconds,1.,[] {
+                static unsigned calls=0;
+                return ++calls>3?2.:0.;
+            });
+            require(!batch.filter(moves,high),"Published interrupted sparse LG pass");
+        }
+        const auto scores=batch.filter(moves,high).value();
+        for(std::size_t j=0;j<moves.size();++j) {
+            if(scores[j]) require(same(*scores[j],exact[j]),"LG scale fallback drift");
+            else require(moves[j].pruned!=probe.pruned && exact[j]<high[j],"Lost uncertain LG cut");
         }
     }
 }
@@ -949,6 +1021,7 @@ void activated_screen() {
     Fixture x(8192);
     constexpr std::size_t width=150000;
     lg_certificates(x);
+    lg_scale_retry(x);
     auto lg=make_substitution(parse_model("LG+R4",Datatype::aa),Datatype::aa);
     const auto wag=make_substitution(parse_model("WAG+R4",Datatype::aa),Datatype::aa);
     require(SprClade::supported(x.tree,lg,width) && !SprClade::supported(x.tree,wag,width),
