@@ -1,0 +1,427 @@
+--- a/include/aioi/detail/spr_likelihood.hpp
++++ b/include/aioi/detail/spr_likelihood.hpp
+@@ -74,6 +74,9 @@
+     // Score an ordered list of legal unrestricted placements. Every site
+     // and edge uses the same arithmetic as the ordinary broad scorer.
+     std::optional<std::vector<double>> score_selected(std::span<const SprMove> moves);
++    // Check full and half projections before enabling guarded ranked
++    // panels on medium trees. An unavailable guard keeps ordinary scoring.
++    bool enable_medium_screen();
+     // Certify the stored source matrices and require per-cut scale and
+     // fused-edge checks before any high-rate clade rejection.
+     bool enable_high_rate_guard(const Tree&,const Substitution&);
+@@ -85,6 +88,8 @@
+     bool filter_intervals(SprIntervals&);
+     // Keep original panel indices for ranking. Both the zero-edge screen
+     // and the inherited score must describe this workspace's source tree.
++    // Guarded medium panels resolve only conflicts. Neutral moves retain
++    // the original midpoint arithmetic for ranking.
+     std::optional<Filtered> filter_zero_edges(std::span<const SprMove>,std::vector<double> floors,
+                                               ZeroLengthSpr&,double inherited);
+ private:
+--- a/src/search/nni.cpp
++++ b/src/search/nni.cpp
+@@ -1378,7 +1378,11 @@
+               std::ranges::equal(substitution.empirical_exchangeabilities,detail::lg_exchangeabilities)));
+         const bool local_spr_scoring=nni_scoring_eligible && taxa<1000;
+         std::optional<detail::ZeroLengthSpr> zero_edges;
+-        if(full_pattern_r4_spr && adaptive && options.spr_batching &&
++        // A confirmed zero is also exact for single-move DNA searches.
++        // Keep neutral reassociation exclusive to the grouped path.
++        const bool single_dna=taxa>=400 && taxa<1000 && substitution.states==4 && !options.spr_batching &&
++            options.spr_scoring_workers==8 && !detail::CpuBudget::cpu_limited();
++        if(full_pattern_r4_spr && adaptive && (options.spr_batching || single_dna) &&
+            !options.mad_rooting && !model.local_msc && !MemoryBudget::current() && std::isfinite(original_score))
+             zero_edges.emplace(current,seq.compressed_patterns());
+         bool finite_midpoints=true;
+@@ -1389,9 +1393,15 @@
+                                    detail::SprBoundary* boundary=nullptr) {
+             if(sequence_score && !std::isfinite(*sequence_score)) {
+                 finite_midpoints=false;
+-                if(*sequence_score==-std::numeric_limits<double>::infinity() && placement &&
+-                   zero_edges && zero_edges->impossible(*placement))
+-                    timing_count(TimingCounter::spr_impossible_sequences);
++                bool conflict=false;
++                if(*sequence_score==-std::numeric_limits<double>::infinity() && placement && zero_edges) {
++                    try {conflict=zero_edges->impossible(*placement);}
++                    catch(const std::bad_alloc&) {
++                        if(!single_dna) throw;
++                        zero_edges.reset();
++                    }
++                }
++                if(conflict) timing_count(TimingCounter::spr_impossible_sequences);
+                 else sequence_score=nullptr;
+             }
+             if(!sequence_score) {
+@@ -1427,7 +1437,7 @@
+                 // Within one zero-length component the sequence likelihood is
+                 // unchanged. Keep ordinary summation for potential improvements
+                 // and for ties near the batch acceptance threshold (1e-8).
+-                if(placement && zero_edges &&
++                if(placement && options.spr_batching && zero_edges &&
+                    result.score.sequence+score.reconciliation+score.parameter_prior<=original_score+5e-9 &&
+                    std::abs(score.sequence-result.score.sequence)<5e-9 &&
+                    zero_edges->same_component(*placement)) {
+@@ -1641,6 +1651,7 @@
+         std::optional<std::size_t> streamed_spr_total;
+         std::size_t streamed_spr_prefix=0;
+         bool recheck_small_spr_ranks=false;
++        bool ordinary_lg_replay=false;
+         bool invalid_streamed_score=false;
+         const auto component_refinements=std::min<std::size_t>(4,options.candidate_refinements);
+         const std::array<std::size_t,3> shortlist_limits{
+@@ -1793,7 +1804,7 @@
+             const bool small_spr_batch=use_batches && !filter && small_spr_has_work(radius,has_placements,rescore!=nullptr);
+             if(keep_ranked) recheck_small_spr_ranks=small_spr_batch;
+             const bool batch_sequence=use_batches && (can_batch_spr(radius,size,lossless_broad) || small_spr_batch);
+-            const bool medium_positive_spr=taxa<500 && fit_free_rate &&
++            const bool medium_positive_spr=taxa<500 && !(rescore && ordinary_lg_replay) && fit_free_rate &&
+                 (substitution.states==4 || (taxa>=253 && substitution.states==20)) && substitution.rates.size()==4 &&
+                 seq.site_block_patterns()==seq.pattern_count() && !MemoryBudget::current() &&
+                 size && *size>=8192 && options.max_evaluations-result.evaluations>=8192 &&
+@@ -1952,9 +1963,16 @@
+             };
+             auto grafts=model.eta>0 ? std::move(x1_grafts) : prepare_dtl_grafts(use_batches && (batch || budgeted_dtl_spr) &&
+                 (size || radius==2 || radius==4) && !filter,radius,has_placements);
+-            const bool can_screen=taxa>=400 && taxa<1000 && batch && grafts && !parallel &&
+-                adaptive && options.spr_batching && fit_free_rate && options.candidate_refinements &&
+-                model.eta==0 && !MemoryBudget::current() && std::isfinite(original_score);
++            const bool medium=taxa>=400 && taxa<1000 && batch && grafts && !parallel &&
++                adaptive && fit_free_rate && options.candidate_refinements &&
++                !MemoryBudget::current() && std::isfinite(original_score);
++            // These passes already use graft scores at the current eta.
++            // Enable pruning only after checking the actual projections.
++            const bool guarded=medium && !radius && keep_ranked && options.spr_scoring_workers==8 &&
++                ((single_dna && model.eta==0) ||
++                 (options.spr_batching && small_lg_spr && model.eta>0)) &&
++                batch->enable_medium_screen();
++            const bool can_screen=guarded || (medium && options.spr_batching && model.eta==0);
+             // Full SPR scans can visit hundreds of millions of placements.
+             // Only the rank prefixes, the original exploratory positions and
+             // candidates eligible for greedy batching need to survive the scan.
+@@ -1966,6 +1984,10 @@
+             std::array<std::size_t,4> exploratory_ordinals{};
+             std::size_t next_exploratory=exploratory_ordinals.size();
+             if(compact_ranked && !rescore) {
++                // Below 500 tips the positive LG scan can create its
++                // sequence batch via X1 grafts alone. The old full-list
++                // replay requires independent batch eligibility.
++                ordinary_lg_replay=guarded && !batch_sequence;
+                 streamed_spr_total=*size;
+                 streamed_spr_prefix=ranked.size();
+                 if(options.candidate_refinements) {
+@@ -2001,7 +2023,10 @@
+                 support=large_dtl->lossless_spr_ancestors(current);
+                 exact_support.emplace(*large_dtl,model.eta);
+             }
+-            if((compact_ranked && can_screen) || screen_large || check_sequence) ahead.emplace(candidates);
++            if((compact_ranked && can_screen) || screen_large || check_sequence) {
++                try {ahead.emplace(candidates);}
++                catch(const std::bad_alloc&) {if(!guarded) throw;}
++            }
+             // Rebuild from the current rate generation, including on replay.
+             // Boundary admission already checks the model, caches, budgets,
+             // worker count and full-pattern workspace. Bind any extra
+@@ -2137,7 +2162,10 @@
+                 // amortize setup across more targets for the same cut.
+                 const auto width=finite_ranks && taxa>=8192 && options.spr_scoring_workers>=8 ?
+                     std::size_t{480000} : (screen_large || check_sequence ? std::size_t{160000} : std::size_t{32768});
+-                const auto limit=std::min(width,remaining);
++                // Seed all three heaps before amortizing the guarded
++                // residual and scale passes over wider cut panels.
++                const std::size_t panel_width=guarded ? (ready ? 131072 : 8192) : width;
++                const auto limit=std::min(panel_width,remaining);
+                 if(finite_ranks) {
+                     panel.reserve(limit);
+                     floors.reserve(limit);
+@@ -2251,6 +2279,10 @@
+                         ahead.reset();
+                         batch.reset();
+                         std::vector<SprMove>().swap(panel);
++                        if(guarded) {
++                            std::vector<std::optional<ReconciliationScore>>().swap(fixed_scores);
++                            if(zero_edges) zero_edges.emplace(current,seq.compressed_patterns());
++                        }
+                         detail::SprSequenceLikelihood::Filtered().swap(screened);
+                         make_batch();
+                         from_panel=false;
+@@ -2261,10 +2293,10 @@
+                             fallback();
+                         }
+                     } catch(const std::bad_alloc&) {
+-                        if(!clade) throw;
++                        if(!clade && !guarded) throw;
+                         fallback();
+                     } catch(const std::system_error& e) {
+-                        if(!clade || e.code()!=std::errc::resource_unavailable_try_again) throw;
++                        if((!clade && !guarded) || e.code()!=std::errc::resource_unavailable_try_again) throw;
+                         fallback();
+                     }
+                 }
+--- a/src/sequence/spr_likelihood.cpp
++++ b/src/sequence/spr_likelihood.cpp
+@@ -644,9 +644,11 @@
+     unsigned workers_used=1;
+     bool cache_sparse_outside=false;
+     bool lg_certificates=false;
++    bool medium_screen=false;
+     bool dna_panel_reuse=false;
+     virtual ~Impl()=default;
+     virtual bool filter_intervals(SprIntervals&)=0;
++    virtual bool enable_medium_screen()=0;
+     virtual bool enable_high_rate_guard(const Tree&,const Substitution&)=0;
+     virtual std::optional<double> score(NodeId cut,NodeId target,std::size_t remaining)=0;
+     virtual std::optional<std::vector<double>> score_selected(
+@@ -1085,6 +1087,25 @@
+             }
+         return true;
+     }
++    bool enable_medium_screen() override {
++        if(radius || requested_workers!=8 || patterns.taxa.size()<400 || patterns.taxa.size()>=1000 ||
++           !model.free_rate || MemoryBudget::current() || CpuBudget::cpu_limited() ||
++           std::fegetround()!=FE_TONEAREST ||
++           (States==20 && !std::ranges::equal(model.empirical_exchangeabilities,lg_exchangeabilities)))
++            return false;
++        volatile double tiny=std::numeric_limits<double>::denorm_min();
++        const auto probability=[](double x){return x>=1.e-5 && x<=1.;};
++        if(!(tiny+tiny>tiny) || !std::ranges::all_of(model.weights,probability) ||
++           !std::ranges::all_of(model.frequencies,probability)) return false;
++        for(auto id:order) {
++            if(id%256==0 && CpuBudget::expired()) return false;
++            if(id!=tree.root && tree.nodes[id].length!=0. && !safe_projection(edge[id])) return false;
++        }
++        try {scales.resize(full.size());}
++        catch(const std::bad_alloc&) {return false;}
++        medium_screen=true;
++        return true;
++    }
+     bool enable_high_rate_guard(const Tree& source,const Substitution& substitution) override {
+         if(States!=4 || radius || has_zero_edge || &source!=&tree || &substitution!=&model) return false;
+         // Normalized R4 and positive weights also bound effective distances
+@@ -1179,7 +1200,12 @@
+             site_mass=std::accumulate(patterns.weights.begin(),patterns.weights.end(),0.);
+         }
+         const auto p=*tree.nodes[cut.node].parent;
+-        const bool safe=scales.empty() || (tree.nodes[cut.node].length!=0. && safe_projection(cut.sibling_edge));
++        const bool positive_stem=tree.nodes[cut.node].length!=0.;
++        const auto& pair=tree.nodes[p].children;
++        const auto sibling=pair[pair[0]==cut.node];
++        const bool identity=medium_screen && tree.nodes[p].length==0. && tree.nodes[sibling].length==0.;
++        const bool safe=scales.empty() || identity ||
++            ((positive_stem || medium_screen) && safe_projection(cut.sibling_edge));
+         std::vector<double> path(tree.nodes.size());
+         // The traversal is parent-first. The suppressed parent contributes
+         // a new sibling edge, which must not use its original matrix.
+@@ -1194,8 +1220,14 @@
+             const double above=path[fused?*tree.nodes[p].parent:parent];
+             path[id]=above+error.reversal;
+             auto& floor=cut.minimum[id];
++            // A positive stem supplies every state, even on an identity
++            // target. For a zero stem and positive target, the midpoint
++            // can take the peak stem state via two entries >= 1e-12 and
++            // a frequency >= 1e-5. Keep two identities for full scoring.
++            const bool positive_target=tree.nodes[id].length!=0.;
++            const bool supported=medium_screen ? positive_stem || positive_target : positive_target;
+             if(!scales.empty() && std::isfinite(floor) &&
+-               (!safe || tree.nodes[id].length==0. || !(above+error.split<.5))) floor=-INFINITY;
++               (!safe || !supported || !(above+error.split<.5))) floor=-INFINITY;
+             if(std::isfinite(floor)) floor-=site_mass*(above+error.split+sum_pad);
+         }
+     }
+@@ -1955,7 +1987,9 @@
+             }
+             seen_large_panel=true;
+         }
+-        if(!cached_sites && !floors.empty() && selected.size()>=4096 &&
++        // Wide medium panels amortize source preparation without adding
++        // the optional 1 GiB bank to a formerly unfiltered search.
++        if(!medium_screen && !cached_sites && !floors.empty() && selected.size()>=4096 &&
+            patterns.taxa.size()<1000 && !MemoryBudget::current() && !radius)
+             allocate_site_cache(1024ull*1024*1024);
+         if(try_cache_sites && selected.empty() && remaining>=1'000'000 &&
+@@ -2090,7 +2124,11 @@
+         // The first dense pass of a large LG panel can build the byte
+         // table before releasing its projected rows. Later sparse passes
+         // may read that table but cannot rebuild it from partial rows.
+-        const bool focus_lg=lg_panel && lg_certificates && (!saved_ready || target_ready);
++        // Guarded medium panels always prepare dense source rows.
++        const bool medium_lg=medium_screen && States==20 && requested.size()>=8192 &&
++            patterns.masks.size()>=128 && medium_team && team_size==8 &&
++            cuts.size()<=(64ull<<20)/sizeof(Penalty)/patterns.masks.size();
++        const bool focus_lg=medium_lg || (lg_panel && lg_certificates && (!saved_ready || target_ready));
+         // Reuse the interval bound on selected DNA panels. The source
+         // picks a class for tightness. All four terms still enter each
+         // cut's residual and every actual score.
+@@ -2101,8 +2139,8 @@
+         // The ordinary path requires both projections for every block. A 128 MiB
+         // byte table on a binary tree this large permits at most 8,192
+         // patterns, so accumulated reductions fit in 32 bits.
+-        bool hints=!floors.empty() && parallel_broad && !cache_full_only && !MemoryBudget::current() &&
+-            patterns.taxa.size()>=8192 &&
++        bool hints=!floors.empty() && !cache_full_only && !MemoryBudget::current() &&
++            (medium_lg || (parallel_broad && patterns.taxa.size()>=8192)) &&
+             (focus ||
+              (scales.empty() && sites_ready.size()==order_blocks.size())) &&
+             patterns.masks.size()<=8192 && patterns.masks.size()<=(128ull<<20)/padded_nodes(order.size()) &&
+@@ -2395,7 +2433,7 @@
+                     }
+                     for(auto& cut:cuts) {
+                         cut.penalties.resize(patterns.masks.size());
+-                        if(focus_lg) cut.remaining_penalty.reserve(order.size());
++                        if(focus_lg) cut.remaining_penalty.reserve(medium_lg?padded_nodes(order.size()):order.size());
+                         if(focus_dna) cut.remaining_penalty.reserve(padded_nodes(order.size()));
+                     }
+                 } catch(const std::bad_alloc&) {
+@@ -2561,6 +2599,7 @@
+     else invalid("SPR midpoint scoring requires DNA or protein states");
+ }
+ SprSequenceLikelihood::~SprSequenceLikelihood()=default;
++bool SprSequenceLikelihood::enable_medium_screen() {return impl_->enable_medium_screen();}
+ bool SprSequenceLikelihood::enable_high_rate_guard(const Tree& tree,const Substitution& model) {
+     return impl_->enable_high_rate_guard(tree,model);
+ }
+@@ -2592,7 +2631,7 @@
+     for(std::size_t i=0;i<moves.size();++i) {
+         const auto move=moves[i];
+         if(screen.impossible(move)) result[i]=-std::numeric_limits<double>::infinity();
+-        else if(screen.same_component(move)) result[i]=inherited;
++        else if(!impl_->medium_screen && screen.same_component(move)) result[i]=inherited;
+         else {
+             floors[pending.size()]=floors[i];
+             pending.push_back(move);
+--- a/tests/unit/sequence_candidate_tests.cpp
++++ b/tests/unit/sequence_candidate_tests.cpp
+@@ -5,0 +6 @@
++#include "aioi/memory.hpp"
+@@ -470,0 +472,83 @@
++void check_medium_ranking(bool protein) {
++    constexpr unsigned tips=504,sites=131;
++    auto tree=aioi::parse_newick(balanced(0,tips)+";",false);
++    const auto type=protein?aioi::Datatype::aa:aioi::Datatype::dna;
++    auto data=alignment(tips,protein,sites);
++    std::mt19937 rng(191);
++    unsigned tip=0;
++    for(auto id:aioi::postorder(tree)) {
++        auto& node=tree.nodes[id];
++        if(!node.leaf()) {
++            if(tip<=8) node.length=0.;
++            continue;
++        }
++        node.length=tip>=8 && tip%2==0 ? 0. : (tip%3==0 ? 1.e-6 : .08);
++        auto& row=data.masks.at(node.label);
++        for(auto& mask:row) mask=rng()%5<3 ? (protein?0xfffffu:15u) : (1u<<(rng()%(protein?20:4)));
++        ++tip;
++    }
++    auto patterns=aioi::compress_patterns(data);
++    patterns.weights[3]=7;
++    const auto sub=aioi::make_substitution(aioi::parse_model(protein?"LG+R4":"GTR+R4",type),type);
++    using Scorer=aioi::detail::SprSequenceLikelihood;
++    Scorer reference(tree,patterns,sub,0,8),batch(tree,patterns,sub,0,8);
++    {
++        aioi::detail::CpuBudget cpu(3600.);
++        expect(!batch.enable_medium_screen(),"CPU budget admitted medium SPR screen");
++    }
++    {
++        aioi::MemoryPlan plan;
++        plan.limit=std::numeric_limits<std::size_t>::max();
++        aioi::MemoryBudget memory(plan);
++        expect(!batch.enable_medium_screen(),"Memory budget admitted medium SPR screen");
++    }
++    expect(batch.enable_medium_screen(),"Medium SPR guard rejected safe projections");
++    aioi::detail::ZeroLengthSpr zeros(tree,patterns);
++    aioi::SprCandidates cursor(tree);
++    std::vector<aioi::SprMove> moves(24577);
++    std::vector<double> floors(moves.size());
++    for(auto& move:moves) {
++        expect(cursor.next_deferred(),"Missing guarded medium SPR move");
++        move=cursor.move();
++    }
++    // Use the ordinary full-cut scorer, including the short last block.
++    std::vector<double> all;
++    for(auto m:moves) all.push_back(reference.score(m.pruned,m.target).value());
++    {
++        auto tick=+[] {static double now=0.;return ++now;};
++        aioi::detail::CpuBudget wall({},aioi::detail::process_cpu_seconds,2.5,tick);
++        expect(!batch.filter(moves,floors),"Published interrupted medium panel");
++    }
++    std::size_t removed=0,conflicts=0,neutral=0;
++    aioi::TimingSession timing(true);
++    // First resolve certified conflicts, then replay without shortcuts.
++    // A neutral attachment must never inherit the sentinel score.
++    for(unsigned pass=0;pass<2;++pass) {
++        for(std::size_t i=0;i<moves.size();++i) {
++            const auto k=(i+pass)%5;
++            floors[i]=k==0?-INFINITY:k==1?all[i]:k==2?all[i]+1.e-7:0.;
++        }
++        const auto kept=pass ? batch.filter(moves,floors).value() :
++            batch.filter_zero_edges(moves,floors,zeros,-123.).value();
++        expect(kept.size()==moves.size(),"Short guarded medium panel");
++        for(std::size_t i=0;i<moves.size();++i) {
++            if(zeros.impossible(moves[i])) {
++                expect(kept[i] && *kept[i]==-INFINITY,"Lost explicit SPR conflict");
++                ++conflicts;
++            }
++            if(zeros.same_component(moves[i])) ++neutral;
++            if(kept[i]) exact(*kept[i],all[i]);
++            else {
++                expect(all[i]+1.e-6<floors[i],"Removed protected medium SPR rank");
++                ++removed;
++            }
++        }
++    }
++    if(protein) expect(timing.counters()[static_cast<std::size_t>(aioi::TimingCounter::spr_lg_early_targets)]>0,
++                       "Missing medium LG target bounds");
++    expect(removed && conflicts && neutral,"Incomplete guarded medium coverage");
++    auto tiny=tree;
++    tiny.nodes[tiny.nodes[tiny.root].children[0]].length=1.e-18;
++    expect(!Scorer(tiny,patterns,sub,0,8).enable_medium_screen(),"Unsafe source matrix admitted");
++}
++
+@@ -581,0 +666,2 @@
++    check_medium_ranking(false);
++    check_medium_ranking(true);
+--- a/tests/unit/spr_boundary_tests.cpp
++++ b/tests/unit/spr_boundary_tests.cpp
+@@ -229,2 +229,38 @@
+     }
++}
++
++// A local single-move pass has no rank screen. Exact zero conflicts
++// alone can avoid a second likelihood traversal after the midpoint.
++void single_dna_conflicts() {
++    Fixture x(512);
++    for(unsigned i=0;i<512;++i) x.mapping.at("g"+std::to_string(i))="g"+std::to_string(i%32);
++    for(NodeId id=0;id<x.tree.nodes.size();++id)
++        if(x.tree.nodes[id].parent && id%3==0) x.tree.nodes[id].length=1.e-6;
++    x.data.sites=x.data.columns=10;
++    std::mt19937 rng(57);
++    for(auto& [label,row]:x.data.masks) {
++        row.resize(x.data.sites);
++        for(auto& mask:row) mask=rng()%5<2 ? (1u<<(rng()%4)) : 15u;
++    }
++    auto run=[&](unsigned workers) {
++        auto options=x.options;
++        options.spr_scoring_workers=workers;
++        options.optimize_branches=true;
++        options.spr_adaptive_fitting=options.spr_expand_on_stall=true;
++        options.nni_batching=options.spr_batching=false;
++        options.branch_iterations=2;
++        options.max_evaluations=100000;
++        UndatedDtl dtl(x.species,x.quality,x.mapping,{.1,.03,.2});
++        SequenceLikelihood seq(x.data,x.model);
++        SearchModel model{seq,&dtl,0.,{},{}};
++        model.fit_sequence_parameters=[](const auto&,auto&,auto&,auto){return true;};
++        TimingSession timing(true);
++        auto result=search_joint(x.tree,model,options);
++        const auto conflicts=timing.counters()[static_cast<std::size_t>(TimingCounter::spr_impossible_sequences)];
++        require((conflicts>0)==(workers==8) && result.stop_reason=="max-rounds" &&
++                !timing.counters()[static_cast<std::size_t>(TimingCounter::spr_dominated_bounds)],
++                "Single DNA conflict dispatch or budget changed");
++        return result;
++    };
++    compare(run(7),run(8));
+ }
+@@ -938,2 +974,3 @@
+     admission(x);
++    single_dna_conflicts();
+     clade_guards(x);
