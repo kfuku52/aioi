@@ -9,6 +9,9 @@ Supply a fixed, rooted species tree, a starting gene tree, a sequence
 alignment and a mapping from gene copies to species. For DNA, protein or
 standard-code codon data, aioi returns the fitted tree, scores and diagnostics.
 
+The name `aioi` comes from [Aioi no Matsu (相生の松)](https://www.mlit.go.jp/tagengo-db/en/R5-00194.html#nativeLang),
+the twin pines that grow from the same roots at Takasago Shrine.
+
 ## Why gene trees can differ from species trees
 
 Thin lines trace gene lineages inside shaded species branches. The panels
