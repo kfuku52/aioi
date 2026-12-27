@@ -1,0 +1,442 @@
+--- a/include/aioi/detail/free_rate_line.hpp
++++ b/include/aioi/detail/free_rate_line.hpp
+@@ -23,2 +23,3 @@
+     FreeRateRestart* restart=nullptr;
++    const ValidationReport* opening_input=nullptr; // Borrowed only for the initial benchmark search.
+
+--- a/src/cli/analysis.cpp
++++ b/src/cli/analysis.cpp
+@@ -33,2 +33,3 @@
+ #include <chrono>
++#include <cstdlib>
+ #include <algorithm>
+@@ -738,5 +739,10 @@
+     detail::FreeRateRestart restart_state;
+-    const detail::FreeRateLine free_rate_line{report.model,substitution_parameters,restart?&restart_state:nullptr};
+-    if(fit_r4_line && !MemoryBudget::current())
++    detail::FreeRateLine free_rate_line{report.model,substitution_parameters,restart?&restart_state:nullptr};
++    if(fit_r4_line && !MemoryBudget::current()) {
+         search_model.free_rate_line=&free_rate_line;
++        const auto* flag=std::getenv("AIOI_BENCH_NEUTRAL_OPENING");
++        if(flag && std::string_view(flag)=="1" && options.search.nni_batching &&
++           !options.sequence_seed && !select_conversion)
++            free_rate_line.opening_input=&report;
++    }
+     bool first_gtr_start=true;
+@@ -825,2 +831,3 @@
+         auto fitted=search_joint(std::move(candidate),model,controls);
++        free_rate_line.opening_input=nullptr; // No repeats on main/alternate starts after the boundary.
+         spr_scoring_workers=std::max(spr_scoring_workers,fitted.spr_scoring_workers_used);
+--- /dev/null
++++ b/src/search/neutral_opening.hpp
+@@ -0,0 +1,260 @@
++#pragma once
++#include "aioi/detail/cpu_budget.hpp"
++#include "aioi/error.hpp"
++#include "aioi/memory.hpp"
++#include "aioi/progress.hpp"
++#include "aioi/search.hpp"
++#include "aioi/timing.hpp"
++#include <algorithm>
++#include <array>
++#include <bit>
++#include <cmath>
++#include <cstdio>
++#include <cstdint>
++#include <string_view>
++#include <map>
++
++namespace aioi::detail {
++// Benchmark only. One immutable topology per branch scope. Closing a zero
++// internal edge makes all its resolutions identical for the edge profiles
++// elsewhere. Color independent swaps to share one native sweep per color.
++inline std::size_t neutral_opening(const ValidationReport& input,SearchResult& r,
++        const SearchModel& model,const SearchOptions& options,const Substitution& sub,
++        auto scope,auto& evaluate,auto disjoint,auto& optimize) {
++    auto& seq=model.sequence;
++    const auto* dtl=dynamic_cast<const UndatedDtl*>(model.reconciliation);
++    const auto& src=r.tree;
++    const auto n=src.nodes.size(),tips=input.alignment.masks.size();
++    const auto positive=[](double x){return x>0 && std::isfinite(x);};
++    if(!dtl || input.reconciliation!="DTLX" || model.eta_penalty!=0 || model.eta_precision!=0 ||
++       MemoryBudget::current() || options.automatic_round_allowance || src.unrooted ||
++       tips<4 || tips>10'000 || tips!=seq.compressed_patterns().taxa.size() ||
++       input.alignment.sites>4096 || seq.pattern_count()!=seq.site_block_patterns() ||
++       (tips>=1000 && seq.backend()!="aioi-native-double-shared") ||
++       !sub.free_rate || (sub.states!=4 && sub.states!=20) ||
++       sub.rates.size()!=4 || sub.weights.size()!=4 ||
++       !std::ranges::all_of(sub.rates,positive) || !std::ranges::all_of(sub.weights,positive) ||
++       !std::isfinite(r.score.objective)) return 0;
++
++    const auto start=r.evaluations;
++    const auto before=r.score.objective;
++    std::size_t short_edges=0,eligible=0,profiles=0,trials=0,checks=0,nominated=0,kept=0;
++    std::vector<std::vector<NniMove>> groups;
++    const auto partials=[]() -> std::uint64_t {
++        const auto* timer=TimingSession::current();
++        return timer?timer->counters()[static_cast<std::size_t>(TimingCounter::native_partials)]:0;
++    };
++    const auto initial_rows=partials();
++    auto finish=[&](const char* status,std::size_t count=0) {
++        const auto fit=r.evaluations-start-trials-checks;
++        std::fprintf(stderr,"neutral-opening %s short=%zu eligible=%zu groups=%zu profiles=%zu "
++            "trials=%zu checks=%zu fit=%zu nominated=%zu kept=%zu opened=%zu charged=%zu "
++            "native_rows=%lld gain=%.12g\n",!count && CpuBudget::expired()?"interrupted":status,
++            short_edges,eligible,groups.size(),profiles,trials,checks,fit,nominated,kept,count,
++            r.evaluations-start,
++            TimingSession::current()?static_cast<long long>(partials()-initial_rows):-1LL,
++            r.score.objective-before);
++        return count;
++    };
++    // IDs are the first node of each exact species or unordered child pair.
++    // A leaf ID can never also be an internal ID.
++    std::map<std::string_view,NodeId> leaves;
++    std::map<std::pair<NodeId,NodeId>,NodeId> joins;
++    std::vector<NodeId> shape(n),edges;
++    std::vector<std::uint64_t> used(n);
++    for(const auto id:postorder(src)) {
++        if(CpuBudget::expired()) return finish("interrupted");
++        const auto& node=src.nodes[id];
++        if(node.leaf()) {
++            auto it=input.mapping.find(node.label);
++            if(it==input.mapping.end() || it->second.empty()) return finish("unmapped");
++            shape[id]=leaves.emplace(it->second,id).first->second;
++        } else {
++            if(node.children.size()!=2) return finish("nonbinary");
++            auto key=std::minmax(shape[node.children[0]],shape[node.children[1]]);
++            shape[id]=joins.emplace(key,id).first->second;
++            // A parent at the root only slides the root on an unrooted edge.
++            if(node.parent && *node.parent!=src.root && node.length && *node.length>=0 && *node.length<=1e-7)
++                edges.push_back(id);
++        }
++    }
++    short_edges=edges.size();
++    std::vector<NodeId> centers;
++    for(auto id:edges) {
++        if(CpuBudget::expired()) return finish("interrupted");
++        const auto& c=src.nodes[id].children;
++        const auto p=*src.nodes[id].parent;
++        const auto& pair=src.nodes[p].children;
++        const auto s=pair[pair[0]==id?1:0];
++        const std::array footprint{id,p,c[0],c[1],s};
++        for(unsigned w=0;w<2;++w) {
++            if(shape[s]!=shape[c[w]]) continue;
++            if(centers.empty() || centers.back()!=id) centers.push_back(id);
++            std::uint64_t mask=0;
++            for(auto x:footprint) mask|=used[x];
++            // At most ten binary NNI footprints contain any one node.
++            const auto k=static_cast<std::size_t>(std::countr_one(mask));
++            if(k>=64) return finish("too-many-groups");
++            if(k==groups.size()) groups.emplace_back();
++            for(auto x:footprint) used[x]|=std::uint64_t{1}<<k;
++            groups[k].push_back({id,w});
++            ++eligible;
++        }
++    }
++    if(!eligible) return finish("none");
++
++    // At most one control per center, five tree checks and four coordinates
++    // per winner. Each allows 12 Newton, two endpoints, Brent (up to three
++    // extra probes) and one verification. Reserve the NNI scan as well.
++    constexpr std::array grid{0.,.001,.003,.01,.03,.1,.3};
++    if(options.branch_iterations>1000) return finish("allowance");
++    const auto cost=(eligible+centers.size())*grid.size()+5+4*(options.branch_iterations+18)*centers.size();
++    if(start>=options.max_evaluations || options.max_evaluations-start<cost+n)
++        return finish("allowance");
++    if(CpuBudget::expired()) return finish("interrupted");
++    ProgressPhase phase("neutral_opening");
++    struct Fit {double best=0,second=0,length=0;NniMove move;};
++    std::vector<Fit> fits(n);
++    Tree work=src;
++    bool contracted=false;
++    for(auto id:centers) if(*work.nodes[id].length!=0) {
++        work.nodes[id].length=0;
++        contracted=true;
++    }
++    // The ordinary evaluator charges on success. Charge a numerical
++    // exception as well if it aborts that evaluation before the increment.
++    auto ordinary=[&](JointScore& score,const JointScore* unchanged=nullptr) {
++        const auto last=r.evaluations;
++        try {
++            if(!evaluate(work,score,unchanged)) return false;
++        } catch(const Error& error) {
++            if(error.code()==ExitCode::numerical && r.evaluations==last) {
++                ++r.evaluations;
++                ++checks;
++            }
++            throw;
++        }
++        ++checks;
++        return !CpuBudget::expired();
++    };
++    try {
++        double baseline=r.score.sequence;
++        if(contracted) {
++            JointScore closed;
++            if(!ordinary(closed,&r.score)) return finish("interrupted");
++            baseline=closed.sequence;
++            if(!(std::abs(baseline-r.score.sequence)<=.1)) return finish("contraction");
++        }
++        EdgeLikelihood profile;
++        constexpr double margin=5.;
++        auto scan=[&](NodeId id,double& gain,double& length) {
++            if(CpuBudget::expired()) return false;
++            seq.prepare_edge_likelihood(work,id,profile);
++            ++profiles;
++            for(auto t:grid) {
++                if(CpuBudget::expired()) return false;
++                ++r.evaluations;++trials;
++                const auto score=profile.evaluate(t);
++                progress_poll();
++                if(!std::isfinite(score) || (t==0 && std::abs(score-baseline)>1e-6))
++                    return false;
++                if(t>0 && score-baseline>gain+1e-7) {gain=score-baseline;length=t;}
++            }
++            return true;
++        };
++        for(const auto& group:groups) {
++            if(CpuBudget::expired()) return finish("interrupted");
++            for(auto m:group) apply_nni(work,m);
++            {
++                auto fixed=scope(work);
++                for(auto m:group) {
++                    double gain=0,length=0;
++                    if(CpuBudget::expired()) return finish("interrupted");
++                    ++r.topology_candidates;
++                    if(!scan(m.child,gain,length)) return finish("uncertain");
++                    auto& f=fits[m.child];
++                    if(gain>f.best) f={gain,f.best,length,m};
++                    else f.second=std::max(f.second,gain);
++                }
++            }
++            for(auto m:group) apply_nni(work,m);
++        }
++
++        // A stale coordinate can improve by opening without an NNI. Require
++        // separation from both that control and any other neutral resolution.
++        std::vector<std::pair<double,NniMove>> proposals;
++        {
++            auto fixed=scope(work);
++            for(auto id:centers) {
++                const auto& f=fits[id];
++                if(!(f.best>f.second+margin)) continue;
++                double gain=0,length=0;
++                if(!scan(id,gain,length)) return finish("uncertain");
++                if(f.best>gain+margin) proposals.emplace_back(f.best-gain,f.move);
++            }
++        }
++        nominated=proposals.size();
++        if(!nominated) return finish("miss");
++        // Stable gain order, with immutable postorder breaking ties across
++        // centers. Materialize from the original, including all short lengths.
++        const auto moves=disjoint(src,proposals);
++        kept=moves.size();
++        work=src;
++        std::vector<bool> arm(n);
++        for(auto m:moves) {
++            apply_nni(work,m);
++            work.nodes[m.child].length=fits[m.child].length;
++            const auto& c=work.nodes[m.child];
++            auto p=*c.parent;
++            const auto& pair=work.nodes[p].children;
++            for(auto id:{c.children[0],c.children[1],p,pair[pair[0]==m.child?1:0]}) arm[id]=true;
++        }
++        if(kept>1) ++r.topology_candidates;
++        JointScore fitted;
++        if(!ordinary(fitted)) return finish("interrupted");
++        if(!(fitted.objective>before+1e-6) || !std::isfinite(fitted.objective)) return finish("rejected");
++        auto ids=postorder(work);
++        std::erase_if(ids,[&](NodeId id){return !arm[id];});
++        // One ordinary sweep over the four adjoining branches. The centers
++        // stay open. Count length changes only on joint acceptance.
++        std::size_t updates=0;
++        if(!optimize(work,fitted,ids,1,&updates) || CpuBudget::expired()) return finish("interrupted");
++
++        // Verify independently with new BEAGLE partials and an unpopulated
++        // copy of the same DTL generation. Bound the extra site slab.
++        const auto block=(256ULL<<20)/tips/sub.states/4/sizeof(double);
++        SequenceLikelihood cold(input.alignment,sub,false,false,std::max<std::size_t>(1,block));
++        const auto agrees=[](const JointScore& a,const JointScore& b) {
++            return std::abs(a.objective-b.objective)<=1e-7 &&
++                   std::abs(a.sequence-b.sequence)<=1e-7 &&
++                   std::abs(a.reconciliation-b.reconciliation)<=1e-7 &&
++                   std::abs(a.ascertainment_correction-b.ascertainment_correction)<=1e-7;
++        };
++        auto fresh=[&](const Tree& t,JointScore& score) {
++            if(CpuBudget::expired()) return false;
++            auto worker=dtl->positive_nni_worker();
++            if(CpuBudget::expired()) return false;
++            ++r.evaluations;++checks;
++            score=score_tree(t,cold,worker.get(),model.eta);
++            progress_poll();
++            return !CpuBudget::expired();
++        };
++        JointScore old,proposed,live;
++        if(!fresh(src,old) || !agrees(old,r.score)) return finish("uncertain");
++        if(!fresh(work,proposed)) return finish("interrupted");
++        if(!(std::abs(proposed.reconciliation-old.reconciliation)<=1e-7 &&
++             proposed.objective>old.objective+1e-6)) return finish("rejected");
++        if(!ordinary(live)) return finish("interrupted");
++        if(!agrees(proposed,fitted) || !agrees(proposed,live) || !(live.objective>before+1e-6)) return finish("uncertain");
++        if(CpuBudget::expired()) return finish("interrupted");
++        r.tree=std::move(work);
++        r.score=live;
++        ++r.accepted_moves;
++        r.branch_updates+=kept+updates;
++        return finish("accepted",kept);
++    } catch(const Error& e) {
++        if(e.code()!=ExitCode::numerical) throw;
++        return finish("numerical");
++    }
++}
++}
+--- a/src/search/nni.cpp
++++ b/src/search/nni.cpp
+@@ -47,2 +47,3 @@
+ #include <variant>
++#include "neutral_opening.hpp"
+
+@@ -942,3 +943,3 @@
+     };
+-    auto optimize=[&](Tree& current,JointScore& current_score,const std::vector<NodeId>& ids,unsigned passes) {
++    auto optimize=[&](Tree& current,JointScore& current_score,const std::vector<NodeId>& ids,unsigned passes,std::size_t* staged=nullptr) {
+         TimingScope timing(TimingPhase::branch_optimization);
+@@ -1078,3 +1079,3 @@
+                     if(std::isfinite(verified.objective)&&std::abs(verified.objective-best_objective)>1e-7) throw Error(ExitCode::numerical,"Edge likelihood failed full BEAGLE verification");
+-                    if(verified.objective>current_score.objective+1e-8) {current_score=verified;++result.branch_updates;}
++                    if(verified.objective>current_score.objective+1e-8) {current_score=verified;++(staged?*staged:result.branch_updates);}
+                     else seq.set_branch_length(current,id,original);
+@@ -1177,2 +1178,10 @@
+         trace("initial-DNA-parameters");if(!all_branches(adaptive?1:2)) return result;
++    }
++    if(adaptive && options.stream_nni && options.spr_batching && model.fit_parameters &&
++       model.free_rate_line && model.free_rate_line->opening_input) {
++        const auto opened=detail::neutral_opening(*model.free_rate_line->opening_input,
++            result,model,options,seq.current_substitution(),
++            [&](const Tree& t){return seq.branch_scope(t);},evaluate,disjoint_nnis,optimize);
++        if(opened) trace("neutral-nni-opening",opened);
++        if(result.budget_exhausted || stop_cpu()) return result;
+     }
+--- /dev/null
++++ b/benchmarks/streamed_spr/neutral_opening_check.cpp
+@@ -0,0 +1,120 @@
++#include "aioi/detail/free_rate_line.hpp"
++#include "aioi/detail/cpu_budget.hpp"
++#include "aioi/timing.hpp"
++#include <iostream>
++#include <iomanip>
++#include <random>
++#include <cmath>
++#include <stdexcept>
++using namespace aioi;
++
++// Isolate the probe with a deterministic test clock. The third branch
++// scope is the first group. The fifth reconciliation is the live recheck.
++unsigned stop_at,reads;
++double limit_clock() {
++    const auto& timer=*TimingSession::current();
++    const auto scopes=timer.counters()[static_cast<std::size_t>(TimingCounter::sequence_branch_scopes)];
++    const auto rechecks=timer.phases()[static_cast<std::size_t>(TimingPhase::reconciliation_evaluate)].calls;
++    if(stop_at==1 && scopes>=3 && ++reads>=6) return 1.;
++    if(stop_at==2 && rechecks>=5) return 1.;
++    if(stop_at==5 && scopes>=5 && ++reads>=24) return 1.;
++    return timer.counters()[static_cast<std::size_t>(TimingCounter::nni_candidates)]?1.:0.;
++}
++int main(int argc,char** argv) {
++    if(argc>2 || (argc==2 && std::string(argv[1])!="aa" && std::string(argv[1])!="dna")) return 2;
++    const unsigned groups=argc==1?2:172,sites=argc==1?192:128,workers=8;
++    const bool protein=argc==2 && std::string(argv[1])=="aa";
++    ValidationReport in;
++    in.reconciliation="DTLX";
++    in.species_tree=parse_newick("((A,B),(C,D));",true);
++    for(auto label:in.species_tree.leaf_labels()) in.quality.species[label].detection=1.;
++    std::string alphabet=protein?"ARNDCQEGHILKMFPSTWYV":"ACGT";
++    std::mt19937 rng(71);
++    auto mutate=[&](char x,unsigned p) {return rng()%100<p?alphabet[rng()%alphabet.size()]:x;};
++    std::vector<std::string> sequences(groups*6);
++    for(unsigned j=0;j<sites;++j) {
++        char x=alphabet[rng()%alphabet.size()];
++        for(unsigned i=0;i<groups;++i) {
++            char u=mutate(x,20),v=mutate(u,5),w=mutate(v,18),a=mutate(v,4),c=mutate(w,4);
++            unsigned k=6*i;
++            for(auto b:{a,a,w,c,c,u}) sequences[k++]+=mutate(b,3);
++        }
++    }
++    std::string fasta;
++    std::vector<std::string> blocks;
++    for(unsigned i=0;i<groups;++i) {
++        std::string g[6];
++        for(unsigned j=0;j<6;++j) {
++            auto k=6*i+j;
++            g[j]="g"+std::to_string(k);
++            fasta+=">"+g[j]+"\n"+sequences[k]+"\n";
++            in.mapping[g[j]]="ABCBAD"[j];
++        }
++        blocks.push_back("(((("+g[0]+","+g[1]+"),"+g[2]+"),("+g[3]+","+g[4]+")),"+g[5]+")");
++    }
++    auto pair=[&](auto&& self,unsigned i,unsigned j)->std::string{
++        if(j-i==1) return blocks[i];
++        auto k=(i+j)/2;
++        return "("+self(self,i,k)+","+self(self,k,j)+")";
++    };
++    auto tree=parse_newick(pair(pair,0,groups)+";",false);
++    for(auto& node:tree.nodes) if(node.parent) node.length=.04;
++    in.alignment=parse_fasta(fasta,protein?"aa":"dna");
++    in.model=parse_model(protein?"LG+R4":"GTR+R4",in.alignment.datatype);
++    SubstitutionParameters p;
++    auto sub=make_substitution(in.model,in.alignment.datatype,p);
++    // Rates stay fixed in this branch/search check. The CLI trial runs ML.
++    // Mode 4 injects a mismatching cold input to check abstention.
++    auto stale=in;
++    auto& mask=stale.alignment.masks.begin()->second[0];
++    mask=mask==1?2:1;
++    auto run=[&](unsigned mode) {
++        SequenceLikelihood seq(in.alignment,sub,true,true,0,nullptr,workers);
++        seq.set_model_fit_workers(workers);
++        const DtlParameters rates{.14,.008,.023};
++        UndatedDtl dtl(in.species_tree,in.quality,in.mapping,rates);
++        detail::FreeRateLine line{in.model,p,nullptr,mode==4?&stale:mode?&in:nullptr};
++        SearchModel model{seq,&dtl,.1,{},{}};
++        model.free_rate_line=&line;
++        model.fit_parameters=model.fit_sequence_parameters=[](const auto&,auto&,auto&,auto) {return true;};
++        SearchOptions o;
++        o.max_rounds=1;o.max_evaluations=100000000;
++        o.spr_adaptive_fitting=o.spr_expand_on_stall=o.spr_batching=true;
++        o.topology_moves="spr";
++        o.spr_scoring_workers=workers;
++        TimingSession timing(true);
++        stop_at=mode;reads=0;
++        detail::CpuBudget clock({},detail::process_cpu_seconds,1.,limit_clock);
++        auto r=search_joint(tree,model,o);
++        clock.finish_search();
++        SequenceLikelihood fresh(in.alignment,sub,false);
++        UndatedDtl check(in.species_tree,in.quality,in.mapping,rates,"uniform",true,true,false);
++        auto s=score_tree(r.tree,fresh,&check,.1);
++        if(!r.budget_exhausted || r.stop_reason!="max-wall-seconds" || r.completed_neighborhoods ||
++           !(std::abs(s.sequence-r.score.sequence)<=1e-7 && std::abs(s.reconciliation-r.score.reconciliation)<=1e-7 &&
++             std::abs(s.objective-r.score.objective)<=1e-7)) throw std::runtime_error("stop or rescore");
++        std::cout<<std::setprecision(16)<<mode<<" "<<r.stop_reason<<" accepted="<<r.accepted_moves
++                 <<" branches="<<r.branch_updates<<" n="<<r.evaluations
++                 <<" candidates="<<r.topology_candidates<<" logL="<<r.score.sequence<<" logR="<<r.score.reconciliation
++                 <<" J="<<r.score.objective<<" rec_err="<<s.reconciliation-r.score.reconciliation<<" seq_err="<<s.sequence-r.score.sequence<<"\n";
++        return r;
++    };
++    auto base=run(0);
++    if(base.accepted_moves) throw std::runtime_error("late stop");
++    auto hit=run(3);
++    const auto cost=hit.evaluations-base.evaluations;
++    if(argc==1) for(auto mode:{1U,2U,4U,5U}) {
++        auto mid=run(mode);
++        const auto spent=mid.evaluations-base.evaluations;
++        const bool charged=mode==5?(spent>29 && spent<cost-3):spent==(mode==1?3:mode==2?cost:cost-2);
++        if(canonical_newick(mid.tree)!=canonical_newick(base.tree) || mid.score.objective!=base.score.objective ||
++           mid.score.sequence!=base.score.sequence || mid.score.reconciliation!=base.score.reconciliation ||
++           mid.branch_updates!=base.branch_updates || mid.accepted_moves || mid.trace!=base.trace ||
++           !charged) throw std::runtime_error("rollback");
++    }
++    if(hit.accepted_moves!=1 || !(hit.score.objective>base.score.objective) ||
++       hit.trace.back().find("neutral-nni-opening")==std::string::npos ||
++       (argc==1 && (cost<=32 || hit.branch_updates<=base.branch_updates+2 ||
++                    hit.topology_candidates!=base.topology_candidates+3)))
++        throw std::runtime_error("opening or accounting");
++}
