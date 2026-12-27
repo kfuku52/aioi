@@ -1,0 +1,354 @@
+diff --git a/include/aioi/detail/free_rate_line.hpp b/include/aioi/detail/free_rate_line.hpp
+--- a/include/aioi/detail/free_rate_line.hpp
++++ b/include/aioi/detail/free_rate_line.hpp
+@@ -10,2 +10,5 @@
+     bool just_reanchored=false;
++    const Alignment* plateau_data=nullptr;
++    std::size_t pairs=0,checks=0,jumps=0;
++    double gain=0,seconds=0;
+ };
+@@ -26,2 +29,4 @@
+     using Accepted=std::function<void()>;
++    bool project(SequenceLikelihood&,SearchResult&,const Tree&,const SubstitutionParameters&,
++                 double sequence_gain,std::size_t limit,const std::function<void(const char*)>& trace) const;
+     bool scale(SequenceLikelihood&,SearchResult&,const Evaluate&,const Accepted&) const;
+diff --git a/src/cli/analysis.cpp b/src/cli/analysis.cpp
+--- a/src/cli/analysis.cpp
++++ b/src/cli/analysis.cpp
+@@ -823,4 +823,8 @@
+     auto tracked_search=[&](Tree candidate,SearchModel& model,const SearchOptions& controls,std::string_view stage) {
+         ProgressStage scope(stage);
++        // Without seeds the main stage inherits the recovered boundary fit.
++        restart_state.plateau_data=restart && fit_r4_line && report.model.base=="LG" &&
++            !options.sequence_seed && (stage=="primary_search" || stage=="dtlx_eta0_boundary" ||
++                                      stage=="dtlx_main") ? &report.alignment : nullptr;
+         auto fitted=search_joint(std::move(candidate),model,controls);
+         spr_scoring_workers=std::max(spr_scoring_workers,fitted.spr_scoring_workers_used);
+@@ -1614,4 +1618,8 @@
+                    <<",\"evaluations\":"<<unsigned(restart_state.evaluated)
+                    <<",\"accepted\":"<<(restart_state.accepted?"true":"false")<<"}";
++    if(restart_state.pairs)
++        out<<",\"r4_plateau\":{\"pairs\":"<<restart_state.pairs<<",\"evaluations\":"<<restart_state.checks
++           <<",\"accepted\":"<<restart_state.jumps<<",\"gain\":"<<number(restart_state.gain)
++           <<",\"seconds\":"<<number(restart_state.seconds)<<"}";
+     if(infer) out<<",\"search_budget\":{\"evaluation_mode\":"<<json_string(options.automatic_evaluations?"automatic":"fixed")
+         <<",\"round_mode\":"<<json_string(options.automatic_rounds?"automatic":"fixed")
+diff --git a/src/search/nni.cpp b/src/search/nni.cpp
+--- a/src/search/nni.cpp
++++ b/src/search/nni.cpp
+@@ -1295,4 +1295,11 @@
+     const auto* line=large_adaptive_spr && options.spr_stop_gain==0. && options.max_rounds>=32
+         ? model.free_rate_line : nullptr;
++    // Never carry endpoint history across starts, including DTLX handoff.
++    const auto* plateau=model.free_rate_line;
++    if(!plateau || !plateau->restart || !plateau->restart->plateau_data ||
++       adaptive || !fit_free_rate || !model.fit_parameters || !model.reconciliation ||
++       !options.freerate_scale_step || !options.optimize_branches || options.mad_rooting || model.local_msc ||
++       detail::CpuBudget::cpu_limited() || std::getenv("AIOI_DISABLE_R4_PLATEAU")) plateau=nullptr;
++    std::size_t paired_round=0;
+     unsigned small_local_rounds=0,rounds_since_fit=0;
+     auto refit_after_move=[&]() {
+@@ -2932,7 +2939,26 @@
+             // spending work on broader branch-refined topology proposals.
+             const double before=result.score.objective;parameters_active=true;
+-            if(!fit()||!all_branches(adaptive?3:8)) return result;
++            // Snapshot only the immediately preceding ordinary stall endpoint.
++            // Every discrete commit ends its round on another path.
++            std::optional<SubstitutionParameters> previous_fit;
++            if(plateau && paired_round==result.rounds) previous_fit=plateau->parameters;
++            const double initial_sequence=result.score.sequence;
++            if(!fit()) return result;
++            const double fitted_sequence=result.score.sequence;
++            if(!all_branches(adaptive?3:8)) return result;
+             const double continuous_gain=result.score.objective-before;
+             if(continuous_gain>(fit_free_rate?free_rate_round_tolerance:1e-7)) {
++                if(plateau && plateau->restart->accepted && !plateau->restart->just_reanchored &&
++                   continuous_gain<.05 && fitted_sequence>initial_sequence+1e-8 &&
++                   result.score.sequence>fitted_sequence+1e-8) {
++                    if(!previous_fit) paired_round=result.rounds+1;
++                    else {
++                        const double begun=detail::monotonic_seconds();
++                        const bool done=plateau->project(seq,result,current,*previous_fit,
++                            result.score.sequence-initial_sequence,options.max_evaluations,trace);
++                        plateau->restart->seconds+=detail::monotonic_seconds()-begun;
++                        if(!done) return result;
++                    }
++                }
+                 // No move improved the tree. Try two more alternating fits
+                 // before rebuilding a large neighborhood. Even if they stall,
+diff --git a/src/search/parameters.cpp b/src/search/parameters.cpp
+--- a/src/search/parameters.cpp
++++ b/src/search/parameters.cpp
+@@ -213,4 +213,126 @@
+         const auto outcome=try_step(sequence,result,std::move(proposal),std::move(trial),*changes,evaluate,accepted);
+         if(outcome!=Step::rejected) return outcome==Step::accepted;
++    }
++    return true;
++}
++
++// Project the last weight displacement onto the common rate/length scale.
++// Fixed raw rates and b' = b * mean'/mean preserve every class distance.
++bool detail::FreeRateLine::project(SequenceLikelihood& seq,SearchResult& result,const Tree& previous_tree,
++        const SubstitutionParameters& previous,double gain,std::size_t limit,
++        const std::function<void(const char*)>& trace) const {
++    if(!restart || !restart->accepted || restart->just_reanchored || !restart->plateau_data ||
++       model.base!="LG" || model.asrv!="free-rate" || model.categories!=4 || model.invariant) return true;
++    const auto& data=*restart->plateau_data;
++    const auto& tree=result.tree;
++    ++restart->pairs;
++    if(data.datatype!=Datatype::aa || data.masks.empty() || !data.sites || !(gain>0 && std::isfinite(gain)) ||
++       !std::isfinite(result.score.objective) || !std::isfinite(result.score.ascertainment_correction) ||
++       result.evaluations>=limit || limit-result.evaluations<2 ||
++       tree.unrooted || previous_tree.unrooted || tree.root!=previous_tree.root ||
++       tree.nodes.size()!=previous_tree.nodes.size()) return true;
++    for(std::size_t i=0;i<tree.nodes.size();++i) {
++        const auto& a=previous_tree.nodes[i];
++        const auto& b=tree.nodes[i];
++        if(a.parent!=b.parent || a.children!=b.children || a.label!=b.label) return true;
++        if(b.parent && !(a.length && b.length && *a.length>=0 && *a.length<=10 &&
++                          *b.length>=0 && *b.length<=10)) return true;
++    }
++    auto valid=[](const SubstitutionParameters& p) {
++        const auto& r=p.free_rate_rates;
++        const auto& w=p.free_rate_weights;
++        if(r.size()!=4 || w.size()!=4 || r.back()!=1 || w.back()!=1) return false;
++        for(unsigned i=0;i<4;++i)
++            if(!(r[i]>1e-12 && r[i]<=free_rate_ratio_bound && w[i]>0 &&
++                 std::abs(std::log(w[i]))<=free_rate_weight_log_bound)) return false;
++        return true;
++    };
++    if(!valid(previous) || !valid(parameters)) return true;
++    // The unit anchor need not be fastest. Keep optimizer slot identities.
++    const auto& r=parameters.free_rate_rates;
++    const auto& w=parameters.free_rate_weights;
++    const auto& old=previous.free_rate_rates;
++    auto order=[](double a,double b) {return (a>b*(1+1e-12))-(b>a*(1+1e-12));};
++    for(unsigned i=0;i<4;++i) for(unsigned j=0;j<i;++j)
++        if(order(r[i],r[j])*order(old[i],old[j])!=1) return true;
++    const double sum=std::accumulate(w.begin(),w.end(),0.);
++    const auto& prior=previous.free_rate_weights;
++    const double total=std::accumulate(prior.begin(),prior.end(),0.);
++    const double mean=std::inner_product(r.begin(),r.end(),w.begin(),0.)/sum;
++    double variance=0,shift=0,largest=0;
++    for(unsigned i=0;i<4;++i) {
++        const double x=r[i]/mean-1;
++        variance+=w[i]/sum*x*x;
++        shift+=(w[i]/sum-prior[i]/total)*x;
++        largest=std::max(largest,std::abs(x));
++    }
++    if(!(variance>1e-10 && std::abs(shift)>1e-12)) return true;
++    // Use complete-data mixture curvature only to size the trial.
++    const double steps=std::clamp(.8*gain*variance/(static_cast<double>(data.sites)*shift*shift),1.,256.);
++    const double tilt=std::clamp(steps*shift/variance,-.125/largest,.125/largest);
++    auto expired=[&] {
++        if(!CpuBudget::expired()) return false;
++        result.budget_exhausted=true;
++        result.stop_reason=CpuBudget::stop_reason();
++        trace("r4-plateau-timeout");
++        return true;
++    };
++    if(expired()) return false;
++    ProgressPhase phase("r4_plateau");
++    std::optional<SequenceLikelihood> fresh;
++    auto score=[&](const Tree& t) {
++        // Constant undated DTLX, eta, ascertainment and prior are unchanged.
++        auto s=result.score;
++        s.sequence=fresh->evaluate(t);
++        s.update_objective();
++        ++result.evaluations;
++        ++restart->checks;
++        progress_poll();
++        return s;
++    };
++    double threshold=result.score.objective;
++    for(double fraction:{1.,.25}) {
++        if(result.evaluations>=limit) break;
++        auto proposal=parameters;
++        auto& weights=proposal.free_rate_weights;
++        for(unsigned i=0;i<4;++i) weights[i]*=1+fraction*tilt*(r[i]/mean-1);
++        const double anchor=weights.back();
++        for(double& value:weights) value/=anchor;
++        if(!valid(proposal)) continue;
++        const double factor=std::inner_product(r.begin(),r.end(),weights.begin(),0.)/
++            std::accumulate(weights.begin(),weights.end(),0.)/mean;
++        auto trial=tree;
++        const auto changed=scale_lengths(trial,factor);
++        if(!changed || !*changed) continue;
++        auto basis=make_substitution(model,Datatype::aa,proposal);
++        if(expired()) return false;
++        if(!fresh) {
++            // A private, nonincremental verifier leaves live caches untouched.
++            const auto block=std::bit_floor(std::max<std::size_t>(1,(512u<<20)/data.masks.size()/(20*4)/sizeof(double)));
++            fresh.emplace(data,make_substitution(model,Datatype::aa,parameters),false,false,block);
++            if(expired()) return false;
++            const auto check=score(tree);
++            if(expired()) return false;
++            trace("r4-plateau-base");
++            if(!(std::abs(check.objective-threshold)<=1e-7))
++                throw Error(ExitCode::numerical,"R4 plateau incumbent failed full verification");
++            threshold=std::max(threshold,check.objective);
++        }
++        fresh->set_substitution(basis);
++        if(expired()) return false;
++        const auto candidate=score(trial);
++        if(expired()) return false;
++        if(std::isfinite(candidate.objective) && candidate.objective>threshold+1e-8) {
++            seq.set_substitution(std::move(basis));
++            parameters=std::move(proposal);
++            result.tree=std::move(trial);
++            ++restart->jumps;
++            restart->gain+=candidate.objective-result.score.objective;
++            result.score=candidate;
++            result.branch_updates+=*changed;
++            trace("r4-plateau-accept");
++            return true;
++        }
++        trace("r4-plateau-reject");
+     }
+     return true;
+diff --git a/tests/unit/free_rate_restart_tests.cpp b/tests/unit/free_rate_restart_tests.cpp
+--- a/tests/unit/free_rate_restart_tests.cpp
++++ b/tests/unit/free_rate_restart_tests.cpp
+@@ -205,7 +205,96 @@
+     near(seq.evaluate(probe),reference_sequence_log_likelihood(probe,patterns,final),"stale branch cache",1e-8);
+ }
++
++const detail::FreeRateRestart* observed=nullptr;
++double cutoff() {return double(observed->checks);}
++
++void check_plateau() {
++    const auto model=parse_model("LG+R4",Datatype::aa);
++    const auto tree=balanced(8,.1);
++    const auto data=alignment({{"AAAAAAAA",64},{"AAAAAAAX",8}},Datatype::aa);
++    const auto patterns=compress_patterns(data);
++    SubstitutionParameters initial;
++    initial.free_rate_rates={2.4,.1,.44,1}; // consistent unsorted slots
++    initial.free_rate_weights={1.4,.5,1.2,1};
++    const auto original=make_substitution(model,Datatype::aa,initial);
++    SequenceLikelihood seq(data,original);
++    SearchResult start;
++    start.tree=tree;
++    start.score=score_tree(tree,seq,nullptr,.3,2.);
++    start.evaluations=10;
++    auto run=[&](std::string kind,unsigned spare,unsigned checks,bool accept=false) {
++        seq.set_substitution(original);
++        auto state=initial,old=initial;
++        auto from=tree;
++        auto result=start;
++        const auto edge=from.nodes[from.root].children.front();
++        const auto child=from.nodes[edge].children.front();
++        detail::FreeRateRestart restart;
++        restart.plateau_data=&data;
++        restart.accepted=kind!="inactive";
++        restart.just_reanchored=kind=="split";
++        const detail::FreeRateLine line{model,state,&restart};
++        // Constant columns favor more weight on the slow class.
++        old.free_rate_weights[1]+=kind=="loss"?.001:-.001;
++        if(kind=="root") from.root=edge;
++        if(kind=="label") {
++            const auto& ids=from.nodes[child].children;
++            std::swap(from.nodes[ids[0]].label,from.nodes[ids[1]].label);
++        }
++        if(kind=="order") std::swap(from.nodes[from.root].children[0],from.nodes[from.root].children[1]);
++        if(kind=="cross") std::swap(old.free_rate_rates[0],old.free_rate_rates[1]);
++        if(kind=="tie") old.free_rate_rates[0]=old.free_rate_rates[1];
++        if(kind=="zero") old.free_rate_rates[1]=0;
++        if(kind=="weight") old.free_rate_weights[0]=1e9;
++        if(kind=="nan") old.free_rate_rates[1]=NAN;
++        if(kind=="length") from.nodes[edge].length=11;
++        if(kind=="inf") from.nodes[edge].length=INFINITY;
++        if(kind=="missing") from.nodes[edge].length.reset();
++        observed=&restart;
++        detail::CpuBudget budget({},clock_step,kind=="time"?2.:100.,cutoff);
++        const bool complete=line.project(seq,result,from,old,.004,10+spare,
++            [&](const char* event){result.trace.emplace_back(event);});
++        require(complete==(kind!="time") && complete!=result.budget_exhausted &&
++                (complete || result.stop_reason=="max-wall-seconds"),"plateau deadline");
++        require(result.evaluations==10+checks && restart.checks==checks && restart.jumps==unsigned(accept) &&
++                result.branch_updates==(accept?8:0) && result.trace.size()==checks,"plateau work");
++        require(result.tree.root==tree.root && canonical_newick(tree,false)==canonical_newick(result.tree,false) &&
++                result.score.parameter_prior==start.score.parameter_prior && !result.accepted_moves &&
++                state.free_rate_rates==initial.free_rate_rates,"plateau changed fixed terms");
++        const auto final=make_substitution(model,Datatype::aa,state);
++        if(!accept) {
++            require(state.free_rate_weights==initial.free_rate_weights &&
++                    canonical_newick(result.tree)==canonical_newick(tree) &&
++                    result.score.sequence==start.score.sequence && result.score.objective==start.score.objective,
++                    "plateau rollback");
++        } else {
++            require(result.score.objective>start.score.objective+1e-8 &&
++                    result.trace.back()=="r4-plateau-accept" && state.free_rate_weights.back()==1,"plateau acceptance");
++            near(std::accumulate(final.weights.begin(),final.weights.end(),0.),1.,"weight sum");
++            near(std::inner_product(final.rates.begin(),final.rates.end(),final.weights.begin(),0.),1.,"rate mean");
++            for(std::size_t i=0;i<tree.nodes.size();++i) if(tree.nodes[i].parent)
++                for(unsigned k=0;k<4;++k)
++                    near(*result.tree.nodes[i].length*final.rates[k],*tree.nodes[i].length*original.rates[k],"distance");
++        }
++        near(result.score.sequence,reference_sequence_log_likelihood(result.tree,patterns,final),"plateau score",1e-8);
++        near(seq.evaluate(result.tree),result.score.sequence,"plateau stale model",1e-8);
++        auto probe=result.tree;
++        probe.nodes[edge].length=.03;
++        near(seq.edge_likelihood(result.tree,edge).evaluate(.03),
++             reference_sequence_log_likelihood(probe,patterns,final),"plateau stale profile",1e-8);
++    };
++    for(auto kind:{"root","order","label","length","missing","inf","cross","zero","weight","tie","nan","inactive","split"})
++        run(kind,3,0);
++    run("gain",1,0);
++    run("gain",2,2,true);
++    run("loss",2,2);
++    run("loss",3,3);
++    run("time",3,2);
++    observed=nullptr;
++}
+ }
+ int main() try {
+     check_gate();
++    check_plateau();
+     for(auto type:{Datatype::dna,Datatype::aa}) {
+         check_proxy(type);
+diff --git a/tests/integration/free_rate_restart.cmake b/tests/integration/free_rate_restart.cmake
+--- a/tests/integration/free_rate_restart.cmake
++++ b/tests/integration/free_rate_restart.cmake
+@@ -124,2 +124,42 @@
+     message(FATAL_ERROR "Unexpected restart without opt-in")
+ endif()
++
++# Warm LG fit, 24 patterns repeated 32 times.
++unset(ENV{AIOI_DISABLE_R4_PLATEAU})
++file(WRITE "${work}/warm" "(((g28:0.3565,g29:0.6645):0,((g17:0.6527,(g18:0.5888,(g16:0.3892,g19:0.4859):0.1257):0.09764):0,((g23:0.7371,(g20:0.637,(g21:0.291,g22:0.3829):0.1061):0.1167):0,(g30:0.2286,(g31:0,((g24:0.7002,g26:0.2418):0.2799,(g25:0.662,g27:0.3623):0):0.08862):0.2408):0):0):0):0,((g7:1.074,((g0:0.5806,g1:0.1998):0.05854,(g6:0.3983,(g4:0.3581,g5:1.176):0.1655):0.0297):0.07971):0,((g12:0.9024,(g10:0.3376,g11:0.4002):0.04876):0.08738,((g14:2.222,(g13:0.3914,g15:0.2111):0):0.1219,((g2:0.4606,g8:0.324):0.1344,(g3:0.3293,g9:0.4899):0.1409):0.02321):0):0):0);\n")
++file(WRITE "${work}/dtl" [=[{"duplication": 0.909081333014971, "transfer": 0, "loss": 0}]=])
++file(WRITE "${work}/aa" "")
++file(WRITE "${work}/map32" "gene\tspecies\n")
++set(i 0)
++set(sp A)
++foreach(s IN ITEMS
++    AAAAAAAAAAAAAAAAAVLLIMAS AAAAAASAAAAAAAAAAAAAMLSA AAAAAAAAAAALAATATAATAVSV AAAAAAAAAAAAAAAAASVSMAVT
++    AAAAAAAAAAAIAAATAAIAAIAL AAAASASAAAVAIVAAAIMAATTL AAATAAAAATAAAAMAAAAASLAV IAAAAAAAAATAATALAAMLVSTA
++    AAAAAAAAAAAATIMATAAAAAAT AAAAAAAAIAAAAAAAALSTAAVL AAAAAAAAAAAAATLAAAMMAAAS AAAAAAAAAAAATAATAAIIVAAA
++    AAAAAAASAAAVALALTASIAVTA AAAAAAIAAAAAAAAIASAALTAA AALAAASIAAAIVIAASTAIIALM AAAAAAAAAAAAAAAAAASALMSA
++    AAAAAAAAASAAAAASVALVAAIA ALAAAAAAIAAAASAAAAIAASAI AAAAAAAAAASAAALIAASAAAII AAAAAAAAAAAAAAAAIATSLALS
++    AAAAAAAAAAAATVTAAAALASLV AAAAAAAAVAAAAAAAAVAIMAVV AAAAAAAAAMAAAAVAAALIMTAA AAAAAAAAAAAAALAMATLASLAS
++    AAAAAAAAAISALAAAASTILTVT AAAAAAAAAAAAAAMAAAAAIISI AAAAAAAVAAAATAAAAAAVLAMT AAAAAIAALAAASAAASAATITAA
++    AAAAAAALAAAAAALAIASAAAAA AAAAAAAAAAAAAAAIAASLLMSA AAAAAAAAAAAAAAAATAAATASA AAAAAAAAAAAATAAAAAATATAA)
++    string(REPEAT "${s}" 32 row)
++    file(APPEND "${work}/aa" ">g${i}\n${row}\n")
++    if(i EQUAL 16)
++        set(sp B)
++    endif()
++    file(APPEND "${work}/map32" "g${i}\t${sp}\n")
++    math(EXPR i "${i}+1")
++endforeach()
++run(6 infer --species-tree "${work}/species" --mapping "${work}/map32"
++    --gene-tree "${work}/warm" --alignment "${work}/aa" --dtl-parameters "${work}/dtl"
++    --datatype aa --model LG+R4 --parameter-mode ml --reconciliation DTLX
++    --x-rate fixed:0.5456547078172163 --root-search fixed --root-support off --traceback-mode off
++    --sequence-seed off --threads 1 --topology-moves nni --freerate-scale-step off --freerate-restart
++    --free-rate-rates 0.18314059872289637,0.50594001912105979,1.0599076142098276,28.947515060559027
++    --free-rate-weights 0.39441050869352123,0.33552957804508604,0.25314304347568373,0.01691686978570902
++    --max-evaluations 1000000 --max-rounds 5 --prefix "${work}/jump" --force)
++string(JSON jumps GET "${record}" r4_plateau accepted)
++string(JSON cost GET "${record}" r4_plateau evaluations)
++file(STRINGS "${work}/jump.search.jsonl" actions REGEX "r4-plateau-accept")
++if(NOT jumps EQUAL 1 OR NOT cost EQUAL 2 OR NOT actions)
++    message(FATAL_ERROR "Expected one fully scored plateau step")
++endif()
