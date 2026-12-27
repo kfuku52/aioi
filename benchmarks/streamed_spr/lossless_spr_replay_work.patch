@@ -1,0 +1,464 @@
+diff --git a/include/aioi/reconciliation.hpp b/include/aioi/reconciliation.hpp
+index d10a296..033c669 100644
+--- a/include/aioi/reconciliation.hpp
++++ b/include/aioi/reconciliation.hpp
+@@ -169,6 +169,7 @@
+     friend struct detail::RootEtaScreen;
+     friend class ParameterEstimator;
+     friend SearchResult search_joint(Tree,SearchModel&,SearchOptions);
++    std::array<double,4> spr_replay_rates(double eta) const noexcept;
+     bool can_screen_lossless_spr(const Tree&,double) const noexcept;
+     std::vector<std::array<NodeId,3>> lossless_spr_ancestors(const Tree&) const;
+     bool zero_lossless_spr(const CandidateTreeView&,double) const;
+diff --git a/include/aioi/timing.hpp b/include/aioi/timing.hpp
+index 956c2ce..d2ae07a 100644
+--- a/include/aioi/timing.hpp
++++ b/include/aioi/timing.hpp
+@@ -40,7 +40,11 @@
+     arm_recipient_single_checks,arm_recipient_single_certified,dtl_lossless_spr_checks,dtl_lossless_spr_zero,spr_zero_skipped_sequence,arm_dd_nominal_residual,spr_dominated_bounds,
+     spr_sister_reuses,
+     spr_impossible_sequences,spr_neutral_sequences,
+-    spr_lg_early_targets,spr_reused_scale_blocks,count
++    spr_lg_early_targets,spr_reused_scale_blocks,
++    spr_replay_scans,spr_replay_stored,spr_replay_bytes,spr_replay_unsaved,
++    spr_replay_rescans,spr_replay_rate_changes,spr_replay_basis_changes,spr_replay_dtl_changes,spr_replay_invalidated,
++    spr_replay_panels,spr_replay_positions,spr_replay_fitted,spr_replay_missing,spr_replay_floor_misses,
++    spr_replay_hits,spr_replay_avoided,spr_replay_scores,count
+ };
+ struct TimingMetric {
+     std::uint64_t calls=0,inclusive_ns=0,exclusive_ns=0,max_ns=0,unwound_calls=0;
+diff --git a/src/numerics/timing.cpp b/src/numerics/timing.cpp
+index 6389c53..d965a07 100644
+--- a/src/numerics/timing.cpp
++++ b/src/numerics/timing.cpp
+@@ -42,7 +42,11 @@
+     "arm_recipient_single_checks","arm_recipient_single_certified","dtl_lossless_spr_checks","dtl_lossless_spr_zero","spr_zero_skipped_sequence","arm_dd_nominal_residual","spr_dominated_bounds",
+     "spr_sister_reuses",
+     "spr_impossible_sequences","spr_neutral_sequences",
+-    "spr_lg_early_targets","spr_reused_scale_blocks"};
++    "spr_lg_early_targets","spr_reused_scale_blocks",
++    "spr_replay_scans","spr_replay_stored","spr_replay_bytes","spr_replay_unsaved",
++    "spr_replay_rescans","spr_replay_rate_changes","spr_replay_basis_changes","spr_replay_dtl_changes","spr_replay_invalidated",
++    "spr_replay_panels","spr_replay_positions","spr_replay_fitted","spr_replay_missing","spr_replay_floor_misses",
++    "spr_replay_hits","spr_replay_avoided","spr_replay_scores"};
+ static_assert(phase_names.size()==static_cast<std::size_t>(TimingPhase::count));
+ static_assert(counter_names.size()==static_cast<std::size_t>(TimingCounter::count));
+ }
+diff --git a/src/reconciliation/undated.cpp b/src/reconciliation/undated.cpp
+index 584d326..6341a07 100644
+--- a/src/reconciliation/undated.cpp
++++ b/src/reconciliation/undated.cpp
+@@ -4292,6 +4292,10 @@
+     return id!=p.n && p.q[id]>0.;
+ }
+
++std::array<double,4> UndatedDtl::spr_replay_rates(double eta) const noexcept {
++    const auto& r=impl_->parameters;
++    return {r.duplication,r.transfer,r.loss,eta};
++}
+ bool UndatedDtl::can_screen_lossless_spr(const Tree& tree,double eta) const noexcept {
+     return eta>=0. && eta<=1. && impl_->lossless_spr && tree.nodes.size()>=8191 && !MemoryBudget::current();
+ }
+diff --git a/src/search/lossless_spr_replay.hpp b/src/search/lossless_spr_replay.hpp
+new file mode 100644
+index 0000000..4cc421c
+--- /dev/null
++++ b/src/search/lossless_spr_replay.hpp
+@@ -0,0 +1,145 @@
++#pragma once
++#include "aioi/detail/cpu_budget.hpp"
++#include "aioi/detail/spr_likelihood.hpp"
++#include "aioi/memory.hpp"
++#include "aioi/search.hpp"
++#include "aioi/timing.hpp"
++#include <algorithm>
++#include <bit>
++#include <cfenv>
++#include <cmath>
++#include <cstring>
++
++namespace aioi::detail {
++// Owned by a single search round. Both input objects are immutable for
++// its lifetime. The fitted substitution, in contrast, needs a deep copy.
++class LosslessSprReplay {
++    using Filtered=SprSequenceLikelihood::Filtered;
++    using Rates=std::array<double,4>;
++    struct Record {
++        std::uint16_t cut,first;
++        std::uint32_t count; // consecutive postorder targets dropped, or 0 for one score
++        double floor,score;
++    };
++    struct Panel {
++        std::size_t ordinal,size,records;
++        std::unique_ptr<Record[]> data;
++    };
++    const Tree* tree_;
++    const Patterns* patterns_;
++    Substitution model_;
++    Rates rates_;
++    unsigned workers_;
++    std::size_t prefix_,remaining_;
++    bool guard_;
++    std::vector<std::size_t> position_;
++    std::vector<Panel> panels_;
++
++    static bool same(std::span<const double> a,std::span<const double> b) {
++        return a.size()==b.size() && (a.empty() || !std::memcmp(a.data(),b.data(),a.size_bytes()));
++    }
++    static bool equal(double a,double b) {
++        return std::bit_cast<std::uint64_t>(a)==std::bit_cast<std::uint64_t>(b);
++    }
++public:
++    static bool allowed() {
++        volatile double tiny=std::numeric_limits<double>::denorm_min();
++        return !MemoryBudget::current() && !CpuBudget::cpu_limited() &&
++            std::fegetround()==FE_TONEAREST && tiny+tiny>tiny;
++    }
++    LosslessSprReplay(const Tree& tree,const Patterns& patterns,const Substitution& model,Rates rates,
++                      unsigned workers,std::size_t prefix,bool guard,std::size_t bytes=32u<<20)
++        :tree_(&tree),patterns_(&patterns),model_(model),rates_(rates),workers_(workers),
++         prefix_(prefix),remaining_(bytes),guard_(guard),position_(tree.nodes.size()) {
++        std::size_t i=0;
++        for(auto id:postorder(tree)) position_[id]=i++;
++    }
++    bool matches(const Tree& tree,const Patterns& patterns,const Substitution& model,Rates rates,
++                 unsigned workers,std::size_t prefix,bool guard) const {
++        const bool r4=same(model_.rates,model.rates) && same(model_.weights,model.weights);
++        const bool basis=model_.states==model.states && model_.free_rate==model.free_rate &&
++            same(model_.frequencies,model.frequencies) && same(model_.q,model.q) &&
++            same(model_.eigenvalues,model.eigenvalues) && same(model_.eigenvectors,model.eigenvectors) &&
++            same(model_.empirical_exchangeabilities,model.empirical_exchangeabilities);
++        const bool dtl=same(rates_,rates);
++        if(!r4) timing_count(TimingCounter::spr_replay_rate_changes);
++        if(!basis) timing_count(TimingCounter::spr_replay_basis_changes);
++        if(!dtl) timing_count(TimingCounter::spr_replay_dtl_changes);
++        return r4 && basis && dtl && tree_==&tree && patterns_==&patterns &&
++            workers_==workers && prefix_==prefix && guard_==guard && allowed();
++    }
++
++    void save(std::size_t ordinal,std::span<const SprMove> moves,std::span<const double> floors,
++              const Filtered& values) {
++        const auto n=moves.size();
++        if(!n || n!=floors.size() || n!=values.size() || position_.size()>UINT16_MAX || !allowed()) return;
++        const auto starts=[&](std::size_t i) {
++            return !i || values[i] || values[i-1] || moves[i].pruned!=moves[i-1].pruned ||
++                position_[moves[i].target]!=position_[moves[i-1].target]+1 || !equal(floors[i],floors[i-1]);
++        };
++        std::size_t count=0;
++        for(std::size_t i=0;i<n;++i) {
++            if(i%1024==0 && CpuBudget::expired()) return;
++            if(moves[i].pruned>=position_.size() || moves[i].target>=position_.size() ||
++               (values[i] && !std::isfinite(*values[i])) ||
++               (!std::isfinite(floors[i]) && !(values[i] && floors[i]==-INFINITY))) {
++                timing_count(TimingCounter::spr_replay_unsaved);
++                return;
++            }
++            if(starts(i)) ++count;
++        }
++        const auto bytes=sizeof(Panel)+count*sizeof(Record);
++        if(bytes>remaining_) {timing_count(TimingCounter::spr_replay_unsaved);return;}
++        auto data=std::make_unique_for_overwrite<Record[]>(count);
++        for(std::size_t i=0,k=0;i<n;++i) {
++            if(i%1024==0 && CpuBudget::expired()) return;
++            if(starts(i)) data[k++]={static_cast<std::uint16_t>(moves[i].pruned),
++                static_cast<std::uint16_t>(position_[moves[i].target]),values[i]?0u:1u,
++                floors[i],values[i].value_or(0.)};
++            else ++data[k-1].count;
++        }
++        panels_.push_back({ordinal,n,count,std::move(data)});
++        remaining_-=bytes;
++        timing_count(TimingCounter::spr_replay_stored);
++        timing_count(TimingCounter::spr_replay_bytes,bytes);
++    }
++
++    // A drop proves S < its old finite floor, hence S < any stronger floor.
++    // A finite survivor is the ordinary unpruned midpoint. Require unchanged
++    // protection even there. Check every endpoint before publishing.
++    bool restore(std::size_t ordinal,std::span<const SprMove> moves,std::span<const double> floors,
++                 Filtered& scores) const {
++        const auto p=std::ranges::lower_bound(panels_,ordinal,{},&Panel::ordinal);
++        if(p==panels_.end() || p->ordinal!=ordinal || p->size!=moves.size() ||
++           p->size!=floors.size() || !allowed()) {
++            timing_count(TimingCounter::spr_replay_missing);
++            return false;
++        }
++        Filtered tmp(p->size);
++        std::size_t i=0,hits=0;
++        for(std::size_t k=0;k<p->records;++k) {
++            const auto& r=p->data[k];
++            if(!r.count) {tmp[i]=r.score;++hits;}
++            for(unsigned j=0;j<std::max(1u,r.count);++j,++i) {
++                if(i%1024==0 && CpuBudget::expired()) return false;
++                if(moves[i].pruned!=r.cut || moves[i].target>=position_.size() ||
++                   position_[moves[i].target]!=r.first+j) {
++                    timing_count(TimingCounter::spr_replay_missing);
++                    return false;
++                }
++                const auto floor=floors[i];
++                if(!equal(floor,r.floor) &&
++                   (!std::isfinite(floor) || !std::isfinite(r.floor) || (r.count && floor<r.floor))) {
++                    timing_count(TimingCounter::spr_replay_floor_misses);
++                    return false;
++                }
++            }
++        }
++        scores.swap(tmp);
++        timing_count(TimingCounter::spr_replay_hits);
++        timing_count(TimingCounter::spr_replay_avoided,i);
++        timing_count(TimingCounter::spr_replay_scores,hits);
++        return true;
++    }
++};
++}
+diff --git a/src/search/nni.cpp b/src/search/nni.cpp
+index 1ff60cc..d50a2e1 100644
+--- a/src/search/nni.cpp
++++ b/src/search/nni.cpp
+@@ -25,6 +25,7 @@
+ #include "aioi/detail/empirical_aa.hpp"
+ #include "spr_dtl_scores.hpp"
+ #include "spr_boundary.hpp"
++#include "lossless_spr_replay.hpp"
+ #include "spr_clade.hpp"
+ #include "clade_hierarchy.hpp"
+ #include <algorithm>
+@@ -1871,6 +1872,7 @@
+                 has_placements(small_spr_minimum);
+         };
+         std::map<std::size_t,Candidate> fitted_spr;
++        std::optional<detail::LosslessSprReplay> replay_cache;
+         auto scan_spr=[&](std::size_t radius, bool learn, bool filter, ProgressWork* rescore=nullptr) {
+             std::optional<ProgressPhase> progress_phase;
+             if(!rescore) progress_phase.emplace(learn?"spr_radius2":filter?"spr_radius4_screened":"spr_scan");
+@@ -2145,6 +2147,7 @@
+                 } catch(const std::bad_alloc&) {clade.reset();}
+                 if(stop_cpu()) return false;
+             }
++            bool replay_guard=false;
+             // The lossless pass still ranks impossible joins by sequence.
+             // A single-rate conditional bound needs the same source and
+             // path checks as the high-rate boundary scan, also on replay.
+@@ -2156,8 +2159,10 @@
+                std::min(*size,options.max_evaluations-result.evaluations)>=960'000 &&
+                std::ranges::max(seq.current_substitution().rates)>100.) {
+                 try {
+-                    if(clade || detail::SprClade::supported(current,seq.current_substitution(),*size,&*batch))
++                    if(clade || detail::SprClade::supported(current,seq.current_substitution(),*size,&*batch)) {
+                         batch->enable_dna_panel_reuse();
++                        replay_guard=true;
++                    }
+                 } catch(const std::bad_alloc&) {} // Keep ordinary lossless ranking.
+                 if(stop_cpu()) return false;
+             }
+@@ -2166,8 +2171,10 @@
+             // scan ranking impossible reconciliations by sequence alone.
+             if((clade || check_sequence) && substitution.states==20 && finite_midpoints &&
+                options.max_evaluations-result.evaluations>=960'000 &&
+-               (clade || detail::SprClade::supported(current,substitution,*size)))
++               (clade || detail::SprClade::supported(current,substitution,*size))) {
+                 batch->enable_lg_certificates(*size<=options.max_evaluations-result.evaluations);
++                replay_guard=true;
++            }
+             // The nontriangular neighborhood stream already supplies each
+             // reconciliation score. Only tighten the sequence ceiling here.
+             // Biological extinction starts at zero and stays zero without loss.
+@@ -2177,6 +2184,29 @@
+                 batch->enable_transfer_lg_screen(!can_refit && !keep_ranked && !rescore);
+                 if(stop_cpu()) return false;
+             }
++            // Only two complete, lossless passes over this round's const current.
++            // A refit acts on result.tree. Rebuild all reconciliation and rank floors.
++            const bool replayable=check_sequence && !radius && !filter && !learn &&
++                *size<=options.max_evaluations-result.evaluations && detail::LosslessSprReplay::allowed();
++            if(!rescore) {
++                replay_cache.reset();
++                if(replayable) {
++                    timing_count(TimingCounter::spr_replay_scans);
++                    try {
++                        replay_cache.emplace(current,seq.compressed_patterns(),seq.current_substitution(),
++                            large_dtl->spr_replay_rates(model.eta),options.spr_scoring_workers,streamed_spr_prefix,replay_guard);
++                    } catch(const std::bad_alloc&) {timing_count(TimingCounter::spr_replay_unsaved);}
++                }
++            } else if(replay_cache) {
++                timing_count(TimingCounter::spr_replay_rescans);
++                const bool match=large_dtl && replay_cache->matches(current,seq.compressed_patterns(),
++                    seq.current_substitution(),large_dtl->spr_replay_rates(model.eta),
++                    options.spr_scoring_workers,streamed_spr_prefix,replay_guard);
++                if(!replayable || !match) {
++                    timing_count(TimingCounter::spr_replay_invalidated);
++                    replay_cache.reset();
++                }
++            }
+             detail::SprIntervals intervals;
+             std::vector<SprMove> panel;
+             std::vector<std::optional<ReconciliationScore>> fixed_scores;
+@@ -2186,6 +2216,19 @@
+             std::vector<std::pair<std::size_t,ReconciliationScore>> finite_scores;
+             std::size_t readout=0,next_score=0;
+             const auto filter_panel=[&](std::vector<double>& floors) {
++                if(rescore && check_sequence) {
++                    timing_count(TimingCounter::spr_replay_panels);
++                    timing_count(TimingCounter::spr_replay_positions,panel.size());
++                    if(ordinal && replay_cache) {
++                        // A fitted proposal can have different branches or a different root.
++                        if(fitted!=fitted_spr.end() && fitted->first-ordinal<panel.size())
++                            timing_count(TimingCounter::spr_replay_fitted);
++                        else try {
++                            if(replay_cache->restore(ordinal,panel,floors,screened)) return !stop_cpu();
++                        } catch(const std::bad_alloc&) {replay_cache.reset();}
++                        if(stop_cpu()) return false;
++                    }
++                }
+                 auto values=can_screen && zero_edges && !rescore ?
+                     batch->filter_zero_edges(panel,std::move(floors),*zero_edges,result.score.sequence) :
+                     batch->filter(panel,floors);
+@@ -2202,6 +2245,15 @@
+                         if(value && !std::isfinite(*value)) return false;
+                     }
+                 }
++                // Leave the unfiltered seed and its workspace setup to both passes.
++                if(!rescore && ordinal && replay_cache) {
++                    try {replay_cache->save(ordinal,panel,floors,*values);}
++                    catch(const std::bad_alloc&) {
++                        timing_count(TimingCounter::spr_replay_unsaved);
++                        replay_cache.reset();
++                    }
++                    if(stop_cpu()) return false;
++                }
+                 screened=std::move(*values);
+                 return true;
+             };
+diff --git a/tests/unit/spr_boundary_tests.cpp b/tests/unit/spr_boundary_tests.cpp
+index 2f3ba3e..93aeab4 100644
+--- a/tests/unit/spr_boundary_tests.cpp
++++ b/tests/unit/spr_boundary_tests.cpp
+@@ -1,4 +1,5 @@
+ #include "spr_boundary.hpp"
++#include "lossless_spr_replay.hpp"
+ #include "aioi/detail/dtl_graft.hpp"
+ #include "aioi/detail/spr_dtl_neighborhood.hpp"
+ #include "spr_clade.hpp"
+@@ -100,6 +101,101 @@
+ };
+ constexpr std::size_t prefix=18323;
+
++void lossless_replay(const Fixture& x) {
++    const auto patterns=compress_patterns(x.data);
++    SprCandidates cursor(x.tree);
++    std::vector<SprMove> moves;
++    require(SprClade::append(cursor,moves,8192),"Short replay panel");
++    std::vector<double> floors(moves.size(),0.);
++    for(std::size_t i=0;i<moves.size();i+=101) floors[i]=-INFINITY;
++    SprSequenceLikelihood batch(x.tree,patterns,x.model,0,2);
++    const auto full=batch.score_selected(moves).value();
++    const auto values=batch.filter(moves,floors).value();
++    const std::array<double,4> rates{.8,0.,0.,.5};
++    LosslessSprReplay cache(x.tree,patterns,x.model,rates,2,18,false);
++    cache.save(0,moves,floors,values);
++    SprSequenceLikelihood::Filtered out;
++    const auto restore=[&]{return cache.restore(0,moves,floors,out);};
++    require(restore() && out==values,"Replay changed filter");
++    std::size_t drop=moves.size();
++    for(std::size_t i=0;i<out.size();++i) {
++        if(out[i]) require(same(*out[i],full[i]),"Survivor bits changed");
++        else {
++            require(full[i]<floors[i],"Competitive placement dropped");
++            drop=i;
++        }
++    }
++    require(drop<moves.size() && out.front(),"Missing protected score or rejection");
++    require(!cache.restore(1,moves,floors,out) &&
++            !cache.restore(0,std::span(moves).first(1024),std::span(floors).first(1024),out),"Clipped replay");
++    std::swap(moves[10],moves[11]);
++    require(!restore(),"Reordered moves");
++    std::swap(moves[10],moves[11]);
++    const auto saved=moves[drop];
++    moves[drop].pruned=x.tree.root;
++    require(!restore(),"Changed cut");
++    moves[drop]=saved;
++    for(double f:{-std::numeric_limits<double>::infinity(),std::nextafter(0.,-1.)}) {
++        floors[drop]=f;
++        require(!restore(),"Changed or protected floor");
++    }
++    floors[drop]=1.;
++    require(restore() && out==values && out==batch.filter(moves,floors).value(),"Stronger floor drift");
++    floors[drop]=0.;
++    floors[0]=0.;
++    require(!restore(),"Changed protection");
++    floors[0]=-INFINITY;
++    require(restore() && out==values,"Miss corrupted data");
++    auto model=x.model;
++    auto rec=rates;
++    const auto match=[&]{return cache.matches(x.tree,patterns,model,rec,2,18,false);};
++    auto changed=x.tree;
++    changed.nodes[moves[0].target].length=.2;
++    require(match() && !cache.matches(changed,patterns,model,rec,2,18,false) &&
++            !cache.matches(x.tree,Patterns(patterns),model,rec,2,18,false) &&
++            !cache.matches(x.tree,patterns,model,rec,1,18,false) &&
++            !cache.matches(x.tree,patterns,model,rec,2,17,false) &&
++            !cache.matches(x.tree,patterns,model,rec,2,18,true),"Incorrect replay ownership");
++    for(auto* v:{&model.q,&model.frequencies,&model.rates,&model.weights,&model.eigenvalues,&model.eigenvectors}) {
++        const auto old=v->at(0);
++        v->front()=std::nextafter(old,INFINITY);
++        require(!match(),"One-ULP change accepted");
++        v->front()=old;
++    }
++    for(auto& v:rec) {
++        const auto old=v;
++        v=std::nextafter(old,INFINITY);
++        require(!match(),"Reconciliation change accepted");
++        v=old;
++    }
++    LosslessSprReplay small(x.tree,patterns,model,rates,2,18,false,128);
++    small.save(0,moves,floors,values);
++    require(!small.restore(0,moves,floors,out),"Partial record");
++    const auto next=moves.size();
++    auto bad=values;
++    bad.front()=NAN;
++    cache.save(next,moves,floors,bad);
++    bad.front().reset();
++    cache.save(next,moves,floors,bad);
++    require(!cache.restore(next,moves,floors,out),"Stored nonfinite or missing protected score");
++    {
++        MemoryPlan plan;
++        plan.limit=std::numeric_limits<std::size_t>::max();
++        MemoryBudget budget(plan);
++        require(!match() && !restore(),"Explicit memory plan");
++    }
++    {
++        CpuBudget cpu(600.);
++        require(!match() && !restore(),"Explicit CPU limit");
++    }
++    {
++        CpuBudget wall({},process_cpu_seconds,4.,[]{static double t=0.;return t++;});
++        require(!restore() && CpuBudget::expired(),"Ignored wall stop");
++        cache.save(next,moves,floors,values);
++    }
++    require(!cache.restore(next,moves,floors,out),"Stored interrupted panel");
++}
++
+ void admission(const Fixture& x) {
+     UndatedDtl dtl(x.species,x.quality,x.mapping,x.rates);
+     auto options=x.options;
+@@ -734,6 +830,13 @@
+         const auto before=early;
+         Probe probe(Probe::none,tree.nodes.size(),patterns.masks.size());
+         const auto scores=batch.filter(panel,floors).value();
++        LosslessSprReplay replay(tree,patterns,model,{.8,0.,0.,.54},8,0,true);
++        replay.save(offset,panel,floors,scores);
++        SprSequenceLikelihood::Filtered restored;
++        require(replay.restore(offset,panel,floors,restored) && restored==scores,"LG replay mismatch");
++        auto other=model;
++        other.empirical_exchangeabilities.front()+=1.;
++        require(!replay.matches(tree,patterns,other,{.8,0.,0.,.54},8,0,true),"Changed LG table");
+         require(!probe.bank,"Gapped ranked LG acquired measured paths");
+         require(early>before && scores.size()==panel.size(),"Inactive lossless zero-edge LG screen");
+         for(std::size_t j=0;j<panel.size();++j) {
+@@ -1714,6 +1817,7 @@
+
+ int main() try {
+     Fixture x;
++    lossless_replay(x);
+     admission(x);
+     single_dna_conflicts();
+     clade_guards(x);
