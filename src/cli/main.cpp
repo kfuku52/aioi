@@ -42,7 +42,7 @@ Usage:
              [--dtlx-boundary-wall-fraction FRACTION|off]
              (explicit evaluation cap up to 1000000000000 on 64-bit builds)
              [--branch-optimization on|off] [--topology-moves nni|spr] [--nni-batching on|off|positive-start]
-             [--freerate-scale-step on|off]
+             [--freerate-scale-step on|off] [--freerate-restart]
              [--nni-prefit on|off] [--positive-start-tree input|fitted]
              (NNI batching defaults on for FreeRate ML SPR with branch optimization,
               ordinary root scoring and no local MSC selection)
@@ -76,6 +76,10 @@ Fixed mode preserves supplied parameters.
 after refitting constant undated DTLX ML with GTR+R4 or LG+R4. Default off.
 Requires branch optimization without MAD rooting, conversion search, local MSC
 selection, --max-cpu-seconds or --memory-limit.
+--freerate-restart is a separate experimental alternative under the same conditions.
+After a joint fit, try one Fitch-guided split if the fastest class has under
+5% weight and carries over 20% of the mean rate. Default off.
+Use without --freerate-scale-step on.
 The experimental analytic rate optimizer uses the same ML objective; legacy is default.
 DLX/DTLX auto and auto-copy estimate eta even for one represented species.
 Use fixed:0 to suppress X1 in the main fit. --x-scope-profile on separately fits within-species
@@ -191,6 +195,11 @@ aioi::ValidationOptions arguments(int argc, char** argv,aioi::AnalysisOptions* a
         if (name=="--loss-support-roots" || name=="--loss-support-draws" || name=="--loss-support-seed")
             name.erase(2,5); // Canonicalise legacy aliases before duplicate checking.
         if (!seen.insert(name).second) aioi::invalid("Duplicate option: " + name);
+        // This opt-in is read from the recorded command line by run_analysis.
+        if(analysis && name=="--freerate-restart") {
+            if(std::string_view(argv[1])!="infer") aioi::unsupported("--freerate-restart is an infer option");
+            continue;
+        }
         const std::set<std::string> supported{"--species-tree","--gene-tree","--alignment","--mapping","--datatype","--model","--species-quality","--species-metadata","--species-units","--dtl-mode","--reconciliation","--discordance-model","--x-rate","--origin","--ascertainment","--default-detection","--fragmented-weight","--stem-length","--time-unit","--undated-branch-model","--dated-max-step"};
         const std::set<std::string> analysis_options{"--initial-model","--initial-model-file","--initial-model-mode","--write-model","--omega","--codon-frequencies","--root-model","--root-cycles","--terminal-nni","--root-evidence","--event-support","--support-roots","--support-seed","--support-draws","--mad-rooting","--mad-branch-newton","--mad-branch-brent","--event-stability","--event-decoder","--event-candidates","--event-x-beta","--event-inference","--event-draws","--event-refit-rounds","--event-seed","--parameter-mode","--rate-optimizer","--traceback-mode","--dtl-parameters","--root-search","--max-evaluations","--max-rounds","--max-cpu-seconds","--max-wall-seconds","--dtlx-boundary-wall-fraction","--branch-optimization","--freerate-scale-step","--prefix","--force","--threads","--seed","--frequencies","--exchangeabilities","--kappa","--gamma-shape","--free-rate-rates","--free-rate-weights","--invariant-fraction","--topology-moves","--nni-batching","--positive-start-tree","--nni-prefit","--spr-staging","--spr-stop-gain","--spr-batching","--spr-radius","--candidate-refinements","--sequence-seed","--root-eta-profile","--root-support","--root-cache-mib","--inside-cache-mib","--x-penalty","--x-scope-profile","--x-root-mixture","--x-posterior","--x-draws","--conversion-local-nni","--conversion-refit","--conversion-ancestry","--conversion-guide","--conversion-search","--conversion-profile","--conversion-mean-length","--conversion-distance","--local-msc","--local-msc-mean","--local-msc-windows","--msc-eta","--msc-eta-strength","--memory-limit","--profile-timing","--progress-log","--progress-interval"};
         if (!supported.contains(name)&&(!analysis||!analysis_options.contains(name))) aioi::unsupported("Unsupported option: " + name);

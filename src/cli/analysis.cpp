@@ -264,6 +264,10 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
     if(!infer && requested.max_wall_seconds) unsupported("max-wall-seconds is an infer option");
     detail::CpuBudget cpu(requested.max_cpu_seconds,detail::process_cpu_seconds,requested.max_wall_seconds);
     auto options=requested;
+    auto supplied=[&](const std::string& name) {return std::find(options.arguments.begin(),options.arguments.end(),name)!=options.arguments.end();};
+    const bool restart=supplied("--freerate-restart");
+    if(restart && (options.search.freerate_scale_step || options.max_cpu_seconds || options.memory_limit))
+        unsupported("--freerate-restart cannot be combined with --freerate-scale-step on, --max-cpu-seconds or --memory-limit");
     auto fraction=options.dtlx_boundary_wall_fraction;
     if(fraction) {
         if(!(*fraction>0. && *fraction<1.)) invalid("--dtlx-boundary-wall-fraction must be off or in (0,1)");
@@ -276,7 +280,7 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
         if(!*options.memory_limit) invalid("memory-limit must be positive");
         MemoryBudget::preflight_input(*options.memory_limit,options.input);
     }
-    const bool interval_supplied=std::find(options.arguments.begin(),options.arguments.end(),"--progress-interval")!=options.arguments.end();
+    const bool interval_supplied=supplied("--progress-interval");
     if(!infer&&(options.progress_log||interval_supplied)) unsupported("Progress logging is an infer option");
     if(!options.progress_log&&(interval_supplied||options.progress_interval!=30)) invalid("progress-interval requires --progress-log");
     std::vector<std::filesystem::path> inputs{options.input.species_tree,options.input.gene_tree,options.input.alignment,options.input.mapping};
@@ -399,7 +403,6 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
     if(events_enabled&&(report.dtl_mode!="undated"||report.undated_branch_model!="constant"||report.reconciliation=="none")) unsupported("Event inference requires constant-undated incomparable reconciliation");
     if(options.event_decision.mode=="marginal"&&!reconciliation_has_x1(report.reconciliation)) unsupported("Marginal event refit requires DLX/DTLX");
     if(events_enabled&&options.traceback_mode=="off") unsupported("Event inference requires explicit viterbi_derivation traceback");
-    auto supplied=[&](const std::string& name) {return std::find(options.arguments.begin(),options.arguments.end(),name)!=options.arguments.end();};
     const bool search_ancestral=options.conversion_search=="ancestral" || options.conversion_search=="both" ||
         options.conversion_search=="recurrent";
     if(options.conversion_expanded && !options.ancestral_conversion && !options.recurrent_conversion && !search_ancestral)
@@ -491,10 +494,11 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
     const bool r4=free_rate && report.model.categories==4 && !report.model.invariant &&
         (report.model.base=="GTR" || report.model.base=="LG");
     const bool fit_r4_line=infer && ml && loss_model && r4;
-    if(options.search.freerate_scale_step && (!fit_r4_line || !options.search.optimize_branches ||
+    if((restart || options.search.freerate_scale_step) && (!fit_r4_line || !options.search.optimize_branches ||
        options.search.mad_rooting || options.local_msc=="select" || select_conversion))
-        unsupported("--freerate-scale-step on requires constant undated DTLX ML infer with GTR+R4 or LG+R4 "
-                    "and branch optimization, without MAD rooting, local MSC selection or conversion search");
+        unsupported(std::string(restart?"--freerate-restart":"--freerate-scale-step on")+
+                    " requires constant undated DTLX ML infer with GTR+R4 or LG+R4 and branch optimization, "
+                    "without MAD rooting, local MSC selection or conversion search");
     const bool batch_eligible=infer&&ml&&!select_conversion&&free_rate&&options.search.optimize_branches&&
         options.search.topology_moves=="spr"&&options.search.stream_nni&&
         !options.search.mad_rooting&&options.local_msc!="select";
@@ -731,7 +735,8 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
     std::unique_ptr<ParameterEstimator> estimator;
     bool screen_r4_starts=infer && r4 && !free_rates_supplied && report.alignment.masks.size()>=1000;
     search_model.probe_distant_tips=ml && screen_r4_starts;
-    const detail::FreeRateLine free_rate_line{report.model,substitution_parameters};
+    detail::FreeRateRestart restart_state;
+    const detail::FreeRateLine free_rate_line{report.model,substitution_parameters,restart?&restart_state:nullptr};
     if(fit_r4_line && !MemoryBudget::current())
         search_model.free_rate_line=&free_rate_line;
     bool first_gtr_start=true;
@@ -843,6 +848,9 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
         options.search.prefer_full_dtlx_root_cache=true;
     }
     auto effective_search=options.search;effective_search.max_evaluations=search_cap;
+    // Reuse the budgeted full-score callback after a joint fit, before its
+    // branch sweep. The restart replaces the scale direction only for this run.
+    if(restart) effective_search.freerate_scale_step=true;
     if(explicit_positive_tree && search_cap<200)
         unsupported("--positive-start-tree requires at least 200 evaluations");
     if(options.batch_nni_positive_start_only) {
@@ -1602,6 +1610,9 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
         out<<",\"memory\":"<<memory_budget->plan().json();
     }
     if(fraction) out<<",\"dtlx_boundary_wall\":"<<Json(boundary_wall).dump();
+    if(restart) out<<",\"freerate_restart\":{\"attempted\":"<<(restart_state.attempted?"true":"false")
+                   <<",\"evaluations\":"<<unsigned(restart_state.evaluated)
+                   <<",\"accepted\":"<<(restart_state.accepted?"true":"false")<<"}";
     if(infer) out<<",\"search_budget\":{\"evaluation_mode\":"<<json_string(options.automatic_evaluations?"automatic":"fixed")
         <<",\"round_mode\":"<<json_string(options.automatic_rounds?"automatic":"fixed")
         <<",\"evaluation_ceiling\":"<<options.search.max_evaluations<<",\"round_ceiling_per_start\":"<<options.search.max_rounds

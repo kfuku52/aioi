@@ -95,6 +95,18 @@ bool estimate_sister_gtr(const Tree& tree,const Alignment& alignment,Substitutio
     return true;
 }
 double& rate(DtlParameters& p,unsigned i) {return i==0?p.duplication:i==1?p.transfer:p.loss;}
+
+std::optional<std::size_t> scale_lengths(Tree& trial,long double factor) {
+    std::size_t changes=0;
+    for(auto& node:trial.nodes) if(node.parent) {
+        if(!node.length) return {};
+        const double length=static_cast<double>(*node.length*factor);
+        if(!(length>=0 && length<=10) || (length==0 && *node.length>0)) return {};
+        if(length!=*node.length) ++changes;
+        node.length=length;
+    }
+    return changes;
+}
 }
 detail::FreeRateLine::Step detail::FreeRateLine::try_step(SequenceLikelihood& sequence,SearchResult& result,
         SubstitutionParameters&& proposal,Tree&& trial,std::size_t changes,
@@ -104,7 +116,13 @@ detail::FreeRateLine::Step detail::FreeRateLine::try_step(SequenceLikelihood& se
     };
     install(proposal);
     JointScore score;
-    const bool complete=evaluate(trial,score);
+    bool complete;
+    try {
+        complete=evaluate(trial,score);
+    } catch(...) {
+        install(parameters);
+        throw;
+    }
     if(!complete || !std::isfinite(score.objective) || !(score.objective>result.score.objective+1e-8)) {
         install(parameters);
         return complete?Step::rejected:Step::interrupted;
@@ -117,11 +135,42 @@ detail::FreeRateLine::Step detail::FreeRateLine::try_step(SequenceLikelihood& se
     return Step::accepted;
 }
 
+bool detail::FreeRateLine::split(SequenceLikelihood& sequence,SearchResult& result,
+        const Evaluate& evaluate,const Accepted& accepted) const {
+    restart->just_reanchored=false;
+    if(restart->attempted || model.asrv!="free-rate" || model.categories!=4 || model.invariant ||
+       (model.base!="GTR" && model.base!="LG") || !std::isfinite(result.score.objective)) return true;
+    // The estimator's unit anchor need not be fastest. Use the same sorted,
+    // normalized categories as the likelihood for both the gate and the split.
+    const auto current=make_substitution(model,model.base=="GTR"?Datatype::dna:Datatype::aa,parameters);
+    if(current.rates.front()<=0 || current.rates[2]==current.rates[3] ||
+       current.weights[3]>=.05 || current.weights[3]*current.rates[3]<=.20) return true;
+    restart->attempted=true;
+    auto proposal=parameters;
+    const auto factor=split_free_rate(result.tree,sequence.compressed_patterns(),current,proposal);
+    if(CpuBudget::expired()) {
+        result.budget_exhausted=true;
+        result.stop_reason=CpuBudget::stop_reason();
+        return false;
+    }
+    if(!factor || !(*factor>0 && std::isfinite(*factor))) return true;
+    for(double r:proposal.free_rate_rates) if(!(r>0 && r<=free_rate_ratio_bound)) return true;
+    for(double w:proposal.free_rate_weights) if(!(std::abs(std::log(w))<=free_rate_weight_log_bound)) return true;
+    auto trial=result.tree;
+    const auto changes=scale_lengths(trial,*factor);
+    if(!changes) return true;
+    const auto step=try_step(sequence,result,std::move(proposal),std::move(trial),*changes,evaluate,accepted);
+    restart->evaluated=step!=Step::interrupted;
+    restart->just_reanchored=restart->accepted=step==Step::accepted;
+    return restart->evaluated;
+}
+
 // Explore a shorter fast-class distance and smaller weight together. Before
 // reanchoring, each slower raw rate stays fixed. Scaling every edge by
 // new_mean / old_mean thus preserves its product with every slower rate.
 bool detail::FreeRateLine::scale(SequenceLikelihood& sequence,SearchResult& result,
         const Evaluate& evaluate,const Accepted& accepted) const {
+    if(restart) return split(sequence,result,evaluate,accepted);
     const auto& rates=parameters.free_rate_rates;
     const auto& weights=parameters.free_rate_weights;
     const auto fast=static_cast<std::size_t>(std::max_element(rates.begin(),rates.end())-rates.begin());
@@ -159,15 +208,9 @@ bool detail::FreeRateLine::scale(SequenceLikelihood& sequence,SearchResult& resu
            std::any_of(w.begin(),w.end(),[](double x){return !(std::abs(std::log(x))<=free_rate_weight_log_bound);}))
             continue;
         auto trial=result.tree;
-        std::size_t changes=0;
-        for(auto& node:trial.nodes) if(node.parent) {
-            if(!node.length) return true;
-            const double length=static_cast<double>(*node.length*factor);
-            if(!(length>=0 && length<=10) || (length==0 && *node.length>0)) return true;
-            if(length!=*node.length) ++changes;
-            node.length=length;
-        }
-        const auto outcome=try_step(sequence,result,std::move(proposal),std::move(trial),changes,evaluate,accepted);
+        const auto changes=scale_lengths(trial,factor);
+        if(!changes) return true;
+        const auto outcome=try_step(sequence,result,std::move(proposal),std::move(trial),*changes,evaluate,accepted);
         if(outcome!=Step::rejected) return outcome==Step::accepted;
     }
     return true;
@@ -176,6 +219,8 @@ bool detail::FreeRateLine::scale(SequenceLikelihood& sequence,SearchResult& resu
 bool detail::FreeRateLine::extend(SequenceLikelihood& sequence,SearchResult& result,
         const SubstitutionParameters& previous,std::span<const double> previous_lengths,
         const Evaluate& evaluate,const Accepted& accepted) const {
+    // The pre-split coordinates no longer describe the same classes.
+    if(restart && restart->just_reanchored) return true;
     const bool dna=model.base=="GTR";
     // Extrapolate from the same two fits for every trial. The last accepted
     // point is the comparison threshold, never the origin of a new ray.

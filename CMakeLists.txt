@@ -51,6 +51,7 @@ add_library(aioi_core
     src/search/tree_update.cpp
     src/search/optimize.cpp
     src/search/parameters.cpp
+    src/search/free_rate_restart.cpp
     src/io/output.cpp
     src/io/sha256.cpp
     src/numerics/cpu_budget.cpp
@@ -585,6 +586,12 @@ if(BUILD_TESTING)
     add_executable(aioi_parameter_bounds_tests tests/unit/parameter_bounds_tests.cpp)
     target_link_libraries(aioi_parameter_bounds_tests PRIVATE aioi_core)
     add_test(NAME parameter_bounds_correctness COMMAND aioi_parameter_bounds_tests)
+    add_executable(aioi_free_rate_restart_tests tests/unit/free_rate_restart_tests.cpp)
+    target_link_libraries(aioi_free_rate_restart_tests PRIVATE aioi_core)
+    add_test(NAME free_rate_restart_correctness COMMAND aioi_free_rate_restart_tests)
+    add_test(NAME free_rate_restart_contract COMMAND "${CMAKE_COMMAND}"
+        "-DAIOI_EXECUTABLE=$<TARGET_FILE:aioi>"
+        -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/free_rate_restart.cmake")
     add_test(NAME ml_bounds_contract COMMAND "${CMAKE_COMMAND}"
         "-DAIOI_EXECUTABLE=$<TARGET_FILE:aioi>"
         -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/ml_bounds_contract.cmake")
