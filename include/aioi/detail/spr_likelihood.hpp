@@ -74,6 +74,9 @@ public:
     // Independent wide LG panels with per-placement reconciliation floors.
     // Validate this generation's projections before using any target hint.
     bool enable_transfer_lg_screen();
+    // Only a fixed incumbent comparison may screen joins of two zero
+    // edges. Rankings, refits and replay need ordinary midpoint scores.
+    bool enable_transfer_lg_screen(bool incumbent_only);
     // A long guarded DNA scan can reuse the first panel's projections.
     void enable_dna_panel_reuse();
     // Score an ordered list of legal unrestricted placements. Every site
@@ -85,7 +88,7 @@ public:
     // Certify the stored source matrices and require per-cut scale and
     // fused-edge checks before any high-rate clade rejection.
     bool enable_high_rate_guard(const Tree&,const Substitution&);
-    // An empty entry was screened out by a site-block upper bound.
+    // An empty entry lost by a site-block bound or an exact conflict.
     // Set a floor of -infinity for an obligatory or exploratory placement.
     using Filtered=std::vector<std::optional<double>>;
     std::optional<Filtered> filter(std::span<const SprMove>,std::span<const double>);

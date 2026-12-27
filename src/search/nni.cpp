@@ -2174,7 +2174,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             if(screen_large && large && large_dtl && substitution.states==20 &&
                options.spr_scoring_workers==8 &&
                std::ranges::any_of(large_dtl->biological_extinction(),[](double e){return e>0.;})) {
-                batch->enable_transfer_lg_screen();
+                batch->enable_transfer_lg_screen(!can_refit && !keep_ranked && !rescore);
                 if(stop_cpu()) return false;
             }
             detail::SprIntervals intervals;

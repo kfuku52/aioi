@@ -15,11 +15,11 @@
 // actual requests and deny a single one without changing worker behavior.
 namespace panel_test {
 struct Probe {
-    enum Fault { none, scales, hints, measured, outside, scale_cache };
+    enum Fault { none, scales, hints, measured, outside, scale_cache, components };
     static inline thread_local Probe* active=nullptr;
     Fault fault;
     std::size_t nodes,patterns;
-    bool bank=false,shared=false,denied=false;
+    bool bank=false,shared=false,indexed=false,denied=false;
     Probe(Fault f,std::size_t n,std::size_t sites):fault(f),nodes(n),patterns(sites) {active=this;}
     ~Probe() {active=nullptr;}
     void inspect(std::size_t bytes) {
@@ -31,7 +31,9 @@ struct Probe {
         shared|=index;
         const bool table=bytes>=nodes*patterns && bytes<=(nodes+15)*patterns;
         const bool all_scales=bytes==nodes*patterns*2*sizeof(int);
+        indexed|=bytes==nodes*2*sizeof(aioi::NodeId);
         if(!denied && (fault==scales || (fault==hints && table) || (fault==scale_cache && all_scales) ||
+                       (fault==components && indexed) ||
                        (fault==measured && rows) || (fault==outside && index))) {
             denied=true;
             throw std::bad_alloc();
@@ -1184,6 +1186,133 @@ void wide_lg_stream(const Fixture& x) {
     }
 }
 
+// Compare every decision to the ordinary scorer, including unsupported
+// identities. A high floor alone must never dispose of a nonfinite score.
+void transfer_identities(Tree source,Patterns mixed,const Substitution& model,
+                         const std::vector<NodeId>& tips,bool zero_class) {
+    const auto parent=[&](NodeId id){return *source.nodes[id].parent;};
+    const auto target=parent(tips[18]),forced=parent(tips[16]),isolated=parent(tips[64]);
+    const auto stem=parent(tips[8]),sibling=parent(tips[10]),ancestor=parent(parent(tips[4]));
+    const auto adjacent=parent(tips[48]);
+    const auto& root=source.nodes[source.root].children;
+    const auto near=source.nodes[root[0]].children[1];
+    for(auto id:{target,forced,isolated,stem,sibling,ancestor,adjacent,parent(adjacent),root[1],near})
+        source.nodes[id].length=0.;
+    // Suppression lengthens tip 1. Its state cannot constrain tip 0
+    // after the move, even though both original tip edges are zero.
+    source.nodes[parent(tips[0])].length=.075;
+    const auto index=[&](NodeId id) {
+        return static_cast<std::size_t>(std::ranges::lower_bound(mixed.taxa,source.nodes[id].label)-mixed.taxa.begin());
+    };
+    const auto a=index(tips[0]),b=index(tips[1]),late=index(tips[1024]);
+    const auto c=index(tips[16]),d=index(tips[4]);
+    for(std::size_t i=0;i<mixed.masks.size();++i) {
+        auto& row=mixed.masks[i];
+        row[a]=i%2?3u:0xfffffu;
+        row[b]=1u;
+        row[d]=9u;
+        row[c]=i<63?3u:6u;
+        row[late]=i==64?2u:1u;
+    }
+    enum Outcome { conflict, late_conflict, finite_loss, uncertain };
+    struct Example {SprMove move; Outcome outcome;};
+    const Example examples[]{
+        {{tips[4],target},conflict}, // disjoint ambiguities via the parent at pattern 63
+        {{tips[4],tips[1024]},late_conflict}, // pattern 64 is outside the prefix
+        {{tips[4],ancestor},finite_loss}, // one child becomes the fused edge
+        {{tips[4],root[1]},finite_loss}, // unit outside the root
+        {{tips[0],tips[16]},uncertain}, // overlapping masks after suppression
+        {{tips[0],isolated},finite_loss},
+        {{tips[0],adjacent},uncertain}, // incoming identity
+        {{tips[0],near},finite_loss},
+        {{stem,tips[16]},finite_loss}, // measured stem against a forced tip
+        {{stem,target},finite_loss},
+        {{stem,sibling},uncertain}, // defensive probe, excluded by the normal iterator
+        {{forced,tips[4]},conflict},
+        {{forced,isolated},uncertain}, // zero-linked tip on an internal stem
+        {{tips[1],tips[16]},conflict},
+        {{tips[1024],tips[16]},conflict},
+        {{tips[16],isolated},finite_loss},
+        {{target,tips[4]},finite_loss} // the forced tip is outside this cut
+    };
+    std::vector<SprMove> joins;
+    for(auto example:examples) joins.push_back(example.move);
+    const auto oracle=SprSequenceLikelihood(source,mixed,model,0,8).score_selected(joins).value();
+    for(std::size_t j=0;j<joins.size();++j) {
+        const auto outcome=examples[j].outcome;
+        require(outcome==conflict || outcome==late_conflict ? oracle[j]==-INFINITY :
+                std::isfinite(oracle[j]) && oracle[j]<0.,"Bad identity control");
+    }
+    for(auto fault:{Probe::none,Probe::components}) {
+        SprSequenceLikelihood trial(source,mixed,model,0,8);
+        {
+            Probe probe(fault,source.nodes.size(),mixed.masks.size());
+            if(!zero_class && fault==Probe::none) {
+                CpuBudget deadline({},process_cpu_seconds,1.,[] {return Probe::active->indexed?2.:0.;});
+                require(!trial.enable_transfer_lg_screen(true) && CpuBudget::expired(),
+                        "Missed deadline during component indexing");
+            }
+            require(trial.enable_transfer_lg_screen(true) && probe.indexed==!zero_class &&
+                    probe.denied==(!zero_class && fault==Probe::components),"Wrong identity admission");
+        }
+        std::vector<double> floors(joins.size(),0.);
+        const auto screened=trial.filter(joins,floors).value();
+        for(std::size_t j=0;j<joins.size();++j) {
+            const auto outcome=examples[j].outcome;
+            const bool drop=!zero_class && fault==Probe::none && (outcome==conflict || outcome==finite_loss);
+            require(drop ? !screened[j] && std::nextafter(oracle[j],0.)<floors[j] :
+                    screened[j] && same(*screened[j],oracle[j]),"Incorrect identity rejection");
+            floors[j]=std::isfinite(oracle[j]) && j%2 ? std::nextafter(oracle[j],0.) : oracle[j];
+        }
+        const auto kept=trial.filter(joins,floors).value();
+        for(std::size_t j=0;j<joins.size();++j)
+            require(kept[j] && same(*kept[j],oracle[j]),"Lost obligatory score or tie");
+    }
+    if(zero_class) return;
+    // In the last partial block, 42 variable tips put log2(P/W) just
+    // above 190 (190.013 on the measured stem). Even finite losses
+    // must stay open. With half the tree variable whole classes vanish.
+    for(std::size_t varied:{42u,4096u}) {
+        for(std::size_t i=0;i<tips.size();++i)
+            mixed.masks.back()[index(tips[i])]=i<tips.size()-varied ? 1u : 1u<<(i%20);
+        SprSequenceLikelihood unsafe(source,mixed,model,0,8);
+        const auto exact=unsafe.score_selected(joins).value();
+        require(unsafe.enable_transfer_lg_screen(true),"Missing scale failure guard");
+        const auto kept=unsafe.filter(joins,std::vector<double>(joins.size(),0.)).value();
+        for(std::size_t j=0;j<joins.size();++j) {
+            if(varied==42 && examples[j].outcome==finite_loss)
+                require(std::isfinite(exact[j]),"Missing finite score at scale boundary");
+            require(kept[j] && same(*kept[j],exact[j]),"Lost identity on an uncertain cut");
+        }
+    }
+}
+
+// Two four-tip stems straddle the 1e-27 minimum/peak test. Only the
+// last pattern breaks the weaker stem. Positive targets remain eligible.
+void transfer_stem_support(Tree tree,Patterns patterns,const Substitution& model,
+                           const std::vector<NodeId>& tips) {
+    const auto parent=[&](NodeId id){return *tree.nodes[id].parent;};
+    const auto weak=parent(parent(tips[8])),strong=parent(parent(tips[12]));
+    for(std::size_t i=8;i<16;++i) {
+        const auto tip=tips[i];
+        tree.nodes[tip].length=i<12?.0001095:.0001097;
+        tree.nodes[parent(tip)].length=tree.nodes[parent(parent(tip))].length=0.;
+        const auto column=static_cast<std::size_t>(
+            std::ranges::lower_bound(patterns.taxa,tree.nodes[tip].label)-patterns.taxa.begin());
+        for(auto& row:patterns.masks) row[column]=0xfffffu;
+        patterns.masks.back()[column]=1u;
+    }
+    const std::vector<SprMove> pairs{{weak,tips[16]},{weak,tips[1024]},{weak,tips[17]},
+                                     {strong,tips[16]},{strong,tips[1024]}};
+    SprSequenceLikelihood trial(tree,patterns,model,0,8);
+    const auto exact=trial.score_selected(pairs).value();
+    require(trial.enable_transfer_lg_screen(true),"Missing stem support guard");
+    const auto kept=trial.filter(pairs,std::vector<double>(pairs.size(),0.)).value();
+    for(std::size_t j=0;j<pairs.size();++j)
+        require(std::isfinite(exact[j]) && exact[j]<0. &&
+                (j<2 ? kept[j] && same(*kept[j],exact[j]) : !kept[j]),"Wrong stem support boundary");
+}
+
 // Match every drop against ordinary ordered midpoints and every rank
 // against the full stream, including a zero chain and identity sisters.
 void transfer_lg(const Fixture& x,bool zero_class) {
@@ -1312,6 +1441,8 @@ void transfer_lg(const Fixture& x,bool zero_class) {
                     "Missing scale cache failure or reuse");
         }
     }
+    transfer_identities(tree,patterns,model,tips,zero_class);
+    if(!zero_class) transfer_stem_support(tree,patterns,model,tips);
     const DtlParameters rates{.14,.008,.023};
     // Enter through search, expire between measurement and readout and
     // compare the verified incumbent to a run funded only through NNI.

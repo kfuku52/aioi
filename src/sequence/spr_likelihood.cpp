@@ -649,7 +649,7 @@ struct SprSequenceLikelihood::Impl {
     virtual ~Impl()=default;
     virtual bool filter_intervals(SprIntervals&)=0;
     virtual bool enable_medium_screen()=0;
-    virtual bool enable_transfer_lg_screen()=0;
+    virtual bool enable_transfer_lg_screen(bool incumbent_only)=0;
     virtual bool enable_high_rate_guard(const Tree&,const Substitution&)=0;
     virtual std::optional<double> score(NodeId cut,NodeId target,std::size_t remaining)=0;
     virtual std::optional<std::vector<double>> score_selected(
@@ -662,6 +662,8 @@ struct SprSequenceLikelihood::Workspace final:Impl {
     const bool parallel_broad, medium_cuts;
     bool identity_projection=false,has_zero_edge=false;
     bool transfer_lg=false;
+    struct Component {NodeId top,tip;};
+    std::vector<Component> components;
     unsigned zero_classes=0; // Bit mask published only after transfer guard admission.
 #if AIOI_GNU_X86_ORDERED_PROTEIN_SPR
     bool fused_protein_projection=false;
@@ -706,7 +708,8 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         std::vector<double> upper{},minimum{},discrimination{},ordered{};
         std::vector<std::uint32_t> column{};
         std::size_t stride=0;
-        bool measuring=false;
+        bool measuring=false,check_stem=false;
+        std::vector<NodeId> conflicts{};
         std::vector<Penalty> penalties{};
         // Disjoint panel storage, in path order within each site block.
         Site<States>* measured=nullptr;
@@ -1184,7 +1187,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         medium_screen=true;
         return true;
     }
-    bool enable_transfer_lg_screen() override {
+    bool enable_transfer_lg_screen(bool incumbent_only) override {
         const auto n=patterns.masks.size();
         if(!large_broad_protein || !parallel_broad || activity || lg_certificates || saved || cached_sites ||
            order.size()!=tree.nodes.size() ||
@@ -1193,9 +1196,33 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         unsigned identities=0;
         for(unsigned k=0;k<4;++k) if(model.rates[k]==0.) identities|=1u<<k;
         if(!prepare_path_guard(identities)) return false;
-        zero_classes=identities;
+        if(incumbent_only && has_zero_edge &&
+           std::ranges::all_of(model.rates,[](double r){return r>0. && std::isfinite(r);})) {
+            // Record one tip reachable *below* each node by zero edges
+            // and the top of its entire component. Publish both together.
+            try {
+                std::vector<Component> index(order.size());
+                std::size_t visited=0;
+                for(auto id:order) {
+                    if(visited++%256==0 && CpuBudget::expired()) return false;
+                    auto& tip=index[id].tip;
+                    tip=tree.nodes[id].leaf()?id:tree.root; // root is never a tip
+                    for(auto c:tree.nodes[id].children)
+                        if(tree.nodes[c].length==0. && index[c].tip!=tree.root) tip=index[c].tip;
+                }
+                for(auto it=order.rbegin();it!=order.rend();++it) {
+                    const auto id=*it;
+                    if(visited++%256==0 && CpuBudget::expired()) return false;
+                    index[id].top=id==tree.root || tree.nodes[id].length!=0. ?
+                        id:index[*tree.nodes[id].parent].top;
+                }
+                if(CpuBudget::expired()) return false;
+                components=std::move(index);
+            } catch(const std::bad_alloc&) {} // Keep ordinary identity scoring.
+        }
         // Guard identities per placement. The clade endpoint mask would
         // keep entire cuts open on trees with many adjacent zero edges.
+        zero_classes=identities;
         transfer_lg=lg_certificates=true;
         return true;
     }
@@ -1340,7 +1367,21 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         constexpr double pad=256*States*std::numeric_limits<double>::epsilon();
         return {std::log(rev)+pad,std::log(mid)+pad};
     }
-    void protect_floors(Cut& cut) {
+    bool conflicting_tips(NodeId u,NodeId v) const {
+        // Only the descendants of u move. Distinct components ensure the
+        // target witness stays behind. Suppression preserves zero paths
+        // among remaining tips. Never split the fused sibling here.
+        if(components[u].top==components[v].top) return false;
+        const auto x=components[u].tip,y=components[components[v].top].tip;
+        if(x==tree.root || y==tree.root) return false;
+        // Identities force one state in every class. A missed or ambiguous
+        // conflict in this bounded prefix leaves the placement open.
+        for(std::size_t i=0;i<std::min<std::size_t>(64,patterns.masks.size());++i)
+            if(patterns.weights[i]>0. && !(patterns.masks[i][taxon[x]]&patterns.masks[i][taxon[y]]))
+                return true;
+        return false;
+    }
+    bool protect_floors(Cut& cut) {
         if(matrix_slack.empty()) {
             matrix_slack.resize(tree.nodes.size());
             site_mass=std::accumulate(patterns.weights.begin(),patterns.weights.end(),0.);
@@ -1358,7 +1399,11 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         // a new sibling edge, which must not use its original matrix.
         const double sum_pad=512.*std::numeric_limits<double>::epsilon()*
             static_cast<double>(States*tree.nodes.size()+patterns.masks.size());
+        const bool check_identities=!components.empty() && !positive_stem &&
+            !MemoryBudget::current() && !CpuBudget::cpu_limited();
+        std::size_t visited=0;
         for(const auto& step:cut.neighborhood) {
+            if(check_identities && visited++%256==0 && CpuBudget::expired()) return false;
             const auto id=step.node;
             const auto parent=*tree.nodes[id].parent;
             const bool fused=parent==p;
@@ -1370,13 +1415,36 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             // A positive stem supplies every state, even on an identity
             // target. For a zero stem and positive target, the midpoint
             // can take the peak stem state via two entries >= 1e-12 and
-            // a frequency >= 1e-5. Keep two identities for full scoring.
-            const bool supported=tree.nodes[id].length!=0. || (guarded && positive_stem);
-            if(!scales.empty() && std::isfinite(floor) &&
-               (!safe || (!protected_edges.empty() && protected_edges[id]) ||
-                !supported || !(above+error.split<.5))) floor=-INFINITY;
+            // a frequency >= 1e-5.
+            bool supported=tree.nodes[id].length!=0. || (guarded && positive_stem);
+            if(!scales.empty() && std::isfinite(floor)) {
+                const bool guarded_path=safe && (protected_edges.empty() || !protected_edges[id]) &&
+                    above+error.split<.5;
+                if(!supported && guarded_path && !fused && check_identities) {
+                    if(components[cut.node].tip==tree.root) {
+                        // Tentative until every site proves stem support.
+                        cut.check_stem=true;
+                        supported=true;
+                    } else if(conflicting_tips(cut.node,id)) {
+                        try {cut.conflicts.push_back(id);}
+                        catch(const std::bad_alloc&) {} // Score this placement.
+                    } else if(tree.nodes[cut.node].leaf() && !tree.nodes[id].leaf()) {
+                        // After suppression these four positive projections
+                        // (unit outside at the root) retain any tip state.
+                        // A fusion can only lengthen a positive neighbor.
+                        // The tip's unit peak reduces the join error. The
+                        // ordinary 190-bit scale test still applies.
+                        const auto& c=tree.nodes[id].children;
+                        supported=tree.nodes[c[0]].length!=0. && tree.nodes[c[1]].length!=0. &&
+                                  tree.nodes[step.other].length!=0. &&
+                                  (parent==tree.root || tree.nodes[parent].length!=0.);
+                    }
+                }
+                if(!guarded_path || !supported) floor=-INFINITY;
+            }
             if(std::isfinite(floor)) floor-=site_mass*(above+error.split+sum_pad);
         }
+        return true;
     }
 
     Cut prepare_selected_cut(std::span<const SprMove> moves,bool localize) const {
@@ -1877,6 +1945,22 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                     // exactly that support at every target, even when empty.
                     if(zero_classes & (1u<<k)) continue;
                     const auto max=*std::max_element(peak.values[k],peak.values[k]+States);
+                    if(cut.check_stem) {
+                        // Retain at least 2^-90 of the stored class peak at
+                        // every state. Scale up to avoid underflow. One weak
+                        // site vetoes all identity targets before pruning.
+                        // This worker owns the cut until the block barrier.
+                        const auto low=*std::min_element(peak.values[k],peak.values[k]+States);
+                        if(!(low*1.e27>=max)) {
+                            cut.check_stem=false;
+                            std::size_t visited=0;
+                            for(const auto& step:cut.neighborhood) {
+                                if(visited++%256==0 && stopped()) {restore_slots();return false;}
+                                auto& floor=cut.minimum[step.node];
+                                if(tree.nodes[step.node].length==0. && std::isfinite(floor)) floor=-INFINITY;
+                            }
+                        }
+                    }
                     std::fill_n(peak.values[k],States,max);
                     if(!profile.empty()) {
                         const double mean=std::inner_product(typical.values[k],typical.values[k]+States,profile[begin+i].begin(),0.);
@@ -2301,7 +2385,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                     cut.minimum[id]=std::isfinite(floor)?std::min(cut.minimum[id],floor):-INFINITY;
                     ++next;
                 }
-                protect_floors(cut);
+                if(!protect_floors(cut)) return false;
             }
         }
         if(large_local) {
@@ -2727,9 +2811,17 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             if(!score_pass()) return false;
             // A single uncertain site protects the whole cut, including
             // targets that would otherwise disappear before that block.
-            if(!scales.empty()) for(auto& cut:cuts)
-                if(std::ranges::any_of(cut.upper,[](double b){return !std::isfinite(b);}))
+            if(!scales.empty()) for(auto& cut:cuts) {
+                if(std::ranges::any_of(cut.upper,[](double b){return !std::isfinite(b);})) {
                     for(auto& floor:cut.minimum) if(std::isfinite(floor)) floor=-INFINITY;
+                } else {
+                    // Commit exact conflicts only after the whole cut passes.
+                    for(std::size_t i=0;i<cut.conflicts.size();++i) {
+                        if(i%256==0 && CpuBudget::expired()) return false;
+                        cut.minimum[cut.conflicts[i]]=INFINITY;
+                    }
+                }
+            }
             if(hints && focus_lg) for(const auto& cut:cuts)
                 timing_count(TimingCounter::spr_lg_early_targets,cut.early);
             if(reuse_scales)
@@ -2897,7 +2989,10 @@ SprSequenceLikelihood::SprSequenceLikelihood(const Tree& t,const Patterns& p,con
     else invalid("SPR midpoint scoring requires DNA or protein states");
 }
 SprSequenceLikelihood::~SprSequenceLikelihood()=default;
-bool SprSequenceLikelihood::enable_transfer_lg_screen() {return impl_->enable_transfer_lg_screen();}
+bool SprSequenceLikelihood::enable_transfer_lg_screen() {return enable_transfer_lg_screen(false);}
+bool SprSequenceLikelihood::enable_transfer_lg_screen(bool incumbent_only) {
+    return impl_->enable_transfer_lg_screen(incumbent_only);
+}
 bool SprSequenceLikelihood::enable_medium_screen() {return impl_->enable_medium_screen();}
 bool SprSequenceLikelihood::enable_high_rate_guard(const Tree& tree,const Substitution& model) {
     return impl_->enable_high_rate_guard(tree,model);
