@@ -1,0 +1,385 @@
+diff --git a/include/aioi/timing.hpp b/include/aioi/timing.hpp
+--- a/include/aioi/timing.hpp
++++ b/include/aioi/timing.hpp
+@@ -40,7 +40,9 @@
+     arm_recipient_single_checks,arm_recipient_single_certified,dtl_lossless_spr_checks,dtl_lossless_spr_zero,spr_zero_skipped_sequence,arm_dd_nominal_residual,spr_dominated_bounds,
+     spr_sister_reuses,
+     spr_impossible_sequences,spr_neutral_sequences,
+-    spr_lg_early_targets,spr_reused_scale_blocks,count
++    spr_lg_early_targets,spr_reused_scale_blocks,
++    spr_native_lg_midpoints,spr_native_lg_neg_inf,spr_native_lg_existing,
++    spr_native_lg_reused,spr_native_lg_required,spr_native_lg_fallback,count
+ };
+ struct TimingMetric {
+     std::uint64_t calls=0,inclusive_ns=0,exclusive_ns=0,max_ns=0,unwound_calls=0;
+diff --git a/src/numerics/timing.cpp b/src/numerics/timing.cpp
+--- a/src/numerics/timing.cpp
++++ b/src/numerics/timing.cpp
+@@ -42,7 +42,9 @@
+     "arm_recipient_single_checks","arm_recipient_single_certified","dtl_lossless_spr_checks","dtl_lossless_spr_zero","spr_zero_skipped_sequence","arm_dd_nominal_residual","spr_dominated_bounds",
+     "spr_sister_reuses",
+     "spr_impossible_sequences","spr_neutral_sequences",
+-    "spr_lg_early_targets","spr_reused_scale_blocks"};
++    "spr_lg_early_targets","spr_reused_scale_blocks",
++    "spr_native_lg_midpoints","spr_native_lg_neg_inf","spr_native_lg_existing",
++    "spr_native_lg_reused","spr_native_lg_required","spr_native_lg_fallback"};
+ static_assert(phase_names.size()==static_cast<std::size_t>(TimingPhase::count));
+ static_assert(counter_names.size()==static_cast<std::size_t>(TimingCounter::count));
+ }
+diff --git a/src/search/native_lg_conflicts.hpp b/src/search/native_lg_conflicts.hpp
+new file mode 100644
+--- /dev/null
++++ b/src/search/native_lg_conflicts.hpp
+@@ -0,0 +1,55 @@
++#pragma once
++#include "aioi/search.hpp"
++#include <algorithm>
++#include <array>
++#include <bit>
++#include <cmath>
++
++namespace aioi::detail {
++enum class LgRecheck { ordinary, inherited, required };
++
++inline LgRecheck lg_recheck_floor(LgRecheck scan,double floor) {
++    return scan==LgRecheck::inherited && !std::isfinite(floor) ? LgRecheck::required : scan;
++}
++
++// Only an actual graft can supply a witness. Suppression may lengthen the
++// sibling before the split. A missing branch has the positive default.
++inline bool native_lg_conflict(const Tree& source,const Tree& graft,const Patterns& patterns,
++                               SprMove move,double midpoint,LgRecheck check) {
++    if(check!=LgRecheck::inherited || midpoint!=-INFINITY) return false;
++    const auto zero=[](const Node& n) {
++        return n.length && (std::bit_cast<std::uint64_t>(*n.length)<<1)==0;
++    };
++    const auto& u=graft.nodes[move.pruned];
++    const auto& v=graft.nodes[move.target];
++    // Even halving a positive subnormal can produce a stored zero.
++    if(!u.parent || u.parent!=v.parent || !zero(u) || !zero(v) || !zero(source.nodes[move.target]))
++        return false;
++
++    // A zero edge is exactly identity in every native category, including
++    // zero-rate classes. Intersect observed masks only. Partial visits may
++    // miss a proof but cannot create one. No table proportional to n*sites.
++    std::array<std::uint64_t,64> common;
++    common.fill(0xfffffu);
++    const auto sites=std::min(common.size(),patterns.masks.size());
++    unsigned remaining=64;
++    const auto visit=[&](auto&& self,NodeId id,NodeId from)->bool {
++        if(!remaining) return false;
++        --remaining;
++        const auto& node=graft.nodes[id];
++        if(node.leaf()) {
++            const auto it=std::ranges::lower_bound(patterns.taxa,node.label);
++            if(it==patterns.taxa.end() || *it!=node.label) return false;
++            const auto tip=static_cast<std::size_t>(it-patterns.taxa.begin());
++            for(std::size_t j=0;j<sites;++j) {
++                common[j]&=patterns.masks[j][tip];
++                if(!common[j] && patterns.weights[j]>0. && std::isfinite(patterns.weights[j])) return true;
++            }
++        }
++        for(auto child:node.children)
++            if(child!=from && zero(graft.nodes[child]) && self(self,child,id)) return true;
++        return node.parent && *node.parent!=from && zero(node) && self(self,*node.parent,id);
++    };
++    return visit(visit,*u.parent,*u.parent);
++}
++}
+diff --git a/src/search/nni.cpp b/src/search/nni.cpp
+--- a/src/search/nni.cpp
++++ b/src/search/nni.cpp
+@@ -27,4 +27,5 @@
+ #include "spr_boundary.hpp"
+ #include "spr_clade.hpp"
++#include "native_lg_conflicts.hpp"
+ #include "clade_hierarchy.hpp"
+ #include <algorithm>
+@@ -1482,22 +1483,41 @@
+            !options.mad_rooting && !model.local_msc && !MemoryBudget::current() && std::isfinite(original_score))
+             zero_edges.emplace(current,seq.compressed_patterns());
+-        bool finite_midpoints=true;
++        using detail::LgRecheck;
++        bool finite_midpoints=true,skip_masks=false;
+         auto evaluate_placement=[&](const CandidateTreeView& candidate,JointScore& score,const double* sequence_score,const ReconciliationScore* reconciled=nullptr,
+                                    const SprMove* placement=nullptr,
+                                    std::optional<SequenceLikelihood::NniRecheckBlocks>* cold_stream=nullptr,
+                                    std::unique_ptr<SequenceLikelihood>* cold_lg=nullptr,
+-                                   detail::SprBoundary* boundary=nullptr) {
++                                   detail::SprBoundary* boundary=nullptr,LgRecheck check=LgRecheck::ordinary) {
++            auto outcome=TimingCounter::count;
++            bool negative=false;
+             if(sequence_score && !std::isfinite(*sequence_score)) {
+                 finite_midpoints=false;
++                negative=*sequence_score==-INFINITY;
+                 bool conflict=false;
+-                if(*sequence_score==-std::numeric_limits<double>::infinity() && placement && zero_edges) {
++                if(negative && placement && zero_edges && !skip_masks && check!=LgRecheck::required) {
+                     try {conflict=zero_edges->impossible(*placement);}
+                     catch(const std::bad_alloc&) {
+-                        if(!single_dna) throw;
+-                        zero_edges.reset();
+-                    }
+-                }
+-                if(conflict) timing_count(TimingCounter::spr_impossible_sequences);
+-                else sequence_score=nullptr;
++                        if(check==LgRecheck::inherited) {
++                            // Drop partial masks, keep neutral ties available.
++                            zero_edges.emplace(current,seq.compressed_patterns());
++                            skip_masks=true;
++                            outcome=TimingCounter::spr_native_lg_fallback;
++                        } else {
++                            if(!single_dna) throw;
++                            zero_edges.reset();
++                        }
++                    }
++                }
++                if(check!=LgRecheck::ordinary && outcome==TimingCounter::count) {
++                    if(conflict) outcome=TimingCounter::spr_native_lg_existing;
++                    else if(check==LgRecheck::required) outcome=TimingCounter::spr_native_lg_required;
++                    else if(placement && detail::native_lg_conflict(current,candidate.tree(),seq.compressed_patterns(),
++                                                                  *placement,*sequence_score,check)) {
++                        conflict=true;
++                        outcome=TimingCounter::spr_native_lg_reused;
++                    } else outcome=TimingCounter::spr_native_lg_fallback;
++                }
++                if(!conflict) sequence_score=nullptr;
+             }
+             if(!sequence_score) {
+@@ -1508,4 +1528,12 @@
+             }
+             if(!evaluate(candidate.tree(),score,nullptr,&candidate,sequence_score,reconciled)) return false;
++            // Count only consumed placements. A proof supplies the sequence
++            // term, leaving reconciliation, ordinal and refinement unchanged.
++            if(negative && sequence_score) timing_count(TimingCounter::spr_impossible_sequences);
++            if(check!=LgRecheck::ordinary) {
++                timing_count(TimingCounter::spr_native_lg_midpoints);
++                if(negative) timing_count(TimingCounter::spr_native_lg_neg_inf);
++                if(outcome!=TimingCounter::count) timing_count(outcome);
++            }
+             // Recheck contenders using the usual summation order. Scoring a
+             // proposal twice still consumes one joint comparison.
+@@ -1801,5 +1829,5 @@
+                               std::optional<detail::SprSequenceLikelihood>& batch,detail::DtlGraftLikelihood* grafts=nullptr,
+                               detail::SprDtlScores* parallel=nullptr, detail::SprNeighborhoodStream* large=nullptr,
+-                              detail::SprBoundary* boundary=nullptr) {
++                              detail::SprBoundary* boundary=nullptr,LgRecheck check=LgRecheck::ordinary) {
+             std::optional<double> likelihood;
+             if(parallel && prefetch_spr)
+@@ -1832,5 +1860,5 @@
+             }
+             return evaluate_placement(candidate,score,likelihood?&*likelihood:nullptr,
+-                                      reconciliation?&*reconciliation:nullptr,&move,nullptr,nullptr,boundary);
++                                      reconciliation?&*reconciliation:nullptr,&move,nullptr,nullptr,boundary,check);
+         };
+         const auto current_large_dtl=[&] {
+@@ -2178,4 +2206,15 @@
+                 if(stop_cpu()) return false;
+             }
++            // The nontriangular stream requires positive transfer. This
++            // proof needs neither a finite bound nor a safe numeric midpoint.
++            bool native_lg=false;
++            if(large && batch && large_broad_spr && substitution.states==20 && options.optimize_branches &&
++               std::isfinite(original_score) && std::fegetround()==FE_TONEAREST) {
++                try {native_lg=seq.backend()=="aioi-native-double-shared";}
++                catch(const std::bad_alloc&) {} // Fall back if the backend name cannot be copied.
++            }
++            const auto check=!native_lg ? LgRecheck::ordinary :
++                rescore ? LgRecheck::required : LgRecheck::inherited;
++            std::vector<double> panel_floors;
+             detail::SprIntervals intervals;
+             std::vector<SprMove> panel;
+@@ -2203,4 +2242,5 @@
+                     }
+                 }
++                if(native_lg) panel_floors=std::move(floors);
+                 screened=std::move(*values);
+                 return true;
+@@ -2209,5 +2249,6 @@
+                 intervals={};
+                 panel.clear();fixed_scores.clear();finite_scores.clear();readout=next_score=0;
+-                std::vector<double> floors;
++                auto floors=std::move(panel_floors);
++                floors.clear();
+                 bool ready=true;
+                 for(unsigned k=0;k<3;++k)
+@@ -2469,5 +2510,7 @@
+                         recon=&*fixed_scores[i];
+                     }
+-                    if(!evaluate_placement(view,score,hit?&hit->score:&*screened[i],recon,&move)) return false;
++                    const auto policy=native_lg ? detail::lg_recheck_floor(check,panel_floors.at(i)) : check;
++                    if(!evaluate_placement(view,score,hit?&hit->score:&*screened[i],recon,&move,
++                                           nullptr,nullptr,nullptr,policy)) return false;
+                     if(!compact_ranked) ++ordinal;
+                 } else if(lossless && sparse_left) {
+@@ -2512,5 +2555,5 @@
+                     }
+                     if(!evaluate_spr(candidates.view(),move,score,batch,grafts.get(),parallel.get(),
+-                                     large?&*large:nullptr,shared)) return false;
++                                     large?&*large:nullptr,shared,check)) return false;
+                 }
+                 if(learn) {
+diff --git a/tests/unit/spr_boundary_tests.cpp b/tests/unit/spr_boundary_tests.cpp
+--- a/tests/unit/spr_boundary_tests.cpp
++++ b/tests/unit/spr_boundary_tests.cpp
+@@ -1,4 +1,5 @@
+ #include "spr_boundary.hpp"
++#include "native_lg_conflicts.hpp"
+ #include "aioi/detail/dtl_graft.hpp"
+ #include "aioi/detail/spr_dtl_neighborhood.hpp"
+ #include "spr_clade.hpp"
+@@ -1184,6 +1185,138 @@
+     }
+ }
+
++// Stop both real searches at the same negative midpoint. The ranked
++// scan's first panel has no thresholds and must do all the rechecks.
++void native_lg_prefix(Fixture x) {
++    x.options.optimize_branches=true;
++    x.options.nni_batching=false;
++    x.data.datatype=Datatype::aa;
++    x.data.columns=x.data.sites=128;
++    std::vector<unsigned> size(x.tree.nodes.size());
++    for(auto id:postorder(x.tree)) {
++        auto& node=x.tree.nodes[id];
++        if(node.leaf()) {
++            size[id]=1;
++            const auto i=std::stoul(node.label.substr(1));
++            auto& row=x.data.masks.at(node.label);
++            row.resize(128);
++            for(unsigned j=0;j<128;++j)
++                row[j]=(i+j)%151==0?0xfffffu:1u<<((j%4?i/8+j:j)%20);
++        } else for(auto c:node.children) size[id]+=size[c];
++        if(size[id]<=4) node.length=0.;
++    }
++    const auto model=make_substitution(parse_model("LG+R4",Datatype::aa),Datatype::aa);
++    std::uint64_t calls[2]{};
++    auto run=[&](bool ranked) {
++        x.options.max_evaluations=ranked?100000000:300000;
++        SequenceLikelihood seq(x.data,model,true,true,0,nullptr,8);
++        seq.set_model_fit_workers(8);
++        UndatedDtl dtl(x.species,x.quality,x.mapping,{.14,.008,.023});
++        TimingSession timing(true);
++        CpuBudget stop({},process_cpu_seconds,1.,[] {
++            const auto& c=TimingSession::current()->counters();
++            return c[static_cast<std::size_t>(TimingCounter::spr_native_lg_neg_inf)]>=32 ||
++                   c[static_cast<std::size_t>(TimingCounter::spr_candidates)]>500000 ? 2. : 0.;
++        });
++        auto result=search_nni(x.tree,seq,&dtl,0.,x.options);
++        calls[ranked]=timing.phases()[static_cast<std::size_t>(TimingPhase::sequence_evaluate)].calls;
++        const auto count=[&](TimingCounter k){return timing.counters()[static_cast<std::size_t>(k)];};
++        require(result.budget_exhausted && result.stop_reason=="max-wall-seconds" &&
++                count(TimingCounter::spr_native_lg_neg_inf)==32 &&
++                count(TimingCounter::spr_native_lg_required)==(ranked?32u:0u) &&
++                count(TimingCounter::spr_native_lg_reused)==(ranked?0u:32u),"Wrong native LG prefix");
++        return result;
++    };
++    const auto initial=run(false);
++    compare(initial,run(true));
++    require(calls[1]==calls[0]+32,"Native LG did not save the expected whole sequence calls");
++}
++
++// Full native pruning on independently regrafted trees is the oracle.
++// Do not use the midpoint engine to label either side of the test.
++void native_lg_control(Tree tree,Alignment data,const Substitution& model,const std::vector<NodeId>& tips) {
++    const auto parent=[&](NodeId id){return *tree.nodes[id].parent;};
++    const auto u=tips[0],sister=tips[1],bad=tips[4],good=tips[16],late=tips[1024];
++    const auto target=parent(tips[18]);
++    tree.nodes[parent(u)].length=.075; // suppression separates N from B (N|D)
++    tree.nodes[target].length=tree.nodes[parent(good)].length=0.;
++    for(auto id:{u,sister,bad,good,late}) {
++        auto& row=data.masks.at(tree.nodes[id].label);
++        for(std::size_t j=0;j<row.size();++j)
++            row[j]=id==u?(j%7==0?0xfffffu:12u):id==sister?4u:id==bad?96u:id==late&&j==64?1u:8u;
++    }
++    // D agrees with B after suppression. The internal target inherits
++    // D through its parent. The late mismatch is outside the proof prefix.
++    const std::vector<SprMove> moves{{u,bad},{u,good},{u,target},{u,late},{bad,target},{bad,good}};
++    const std::vector<double> floors{-1.,-1.,-1.,-1.,-1.,-INFINITY};
++    const bool impossible[]{true,false,false,true,true,true};
++    const bool reuse[]{true,false,false,false,true,false};
++    auto patterns=compress_patterns(data);
++    SprSequenceLikelihood::Filtered mids;
++    {
++        SprSequenceLikelihood panel(tree,patterns,model,0,8);
++        require(panel.enable_transfer_lg_screen(),"Missing native LG control panel");
++        mids=panel.filter(moves,floors).value();
++    }
++    SequenceLikelihood native(data,model,true,true);
++    require(native.backend()=="aioi-native-double-shared" && std::isfinite(native.evaluate(tree)),
++            "Native LG oracle unavailable");
++    std::vector<double> exact;
++    for(auto m:moves) {
++        auto graft=tree;
++        apply_spr(graft,m);
++        exact.push_back(native.evaluate(graft));
++    }
++    TimingSession timing(true);
++    for(std::size_t j=0;j<moves.size();++j) {
++        const auto m=moves[j];
++        auto graft=tree;
++        apply_spr(graft,m);
++        require(mids.at(j) && (impossible[j] ? exact[j]==-INFINITY && *mids[j]==-INFINITY :
++                std::isfinite(exact[j]) && std::abs(*mids[j]-exact[j])<1.e-6),"Bad native LG witnesses");
++        const auto check=lg_recheck_floor(LgRecheck::inherited,floors[j]);
++        const bool proof=native_lg_conflict(tree,graft,patterns,m,*mids[j],check);
++        require(proof==reuse[j] && !native_lg_conflict(tree,graft,patterns,m,*mids[j],LgRecheck::required),
++                "Lost protected or unsupported LG score");
++        if(impossible[j])
++            require(same(proof ? *mids[j] : native.evaluate(graft),exact[j]),"Native LG recheck changed");
++        if(!impossible[j])
++            require(!native_lg_conflict(tree,graft,patterns,m,-INFINITY,check),"Numeric zero accepted as proof");
++    }
++    require(timing.phases()[static_cast<std::size_t>(TimingPhase::sequence_evaluate)].calls==2,
++            "Wrong number of mandatory and late rechecks");
++    auto graft=tree;
++    apply_spr(graft,moves[0]);
++    const auto certify=[&](double value) {
++        return native_lg_conflict(tree,graft,patterns,moves[0],value,LgRecheck::inherited);
++    };
++    require(!certify(NAN) && !certify(INFINITY) && !certify(-1.),"Invalid midpoint certified");
++    auto weights=patterns.weights;
++    for(auto& weight:patterns.weights) weight=0.;
++    require(!certify(-INFINITY),"Zero weight supplied a contradiction");
++    patterns.weights=std::move(weights);
++    auto tiny=tree;
++    tiny.nodes[bad].length=std::numeric_limits<double>::denorm_min();
++    auto rounded=tiny;
++    apply_spr(rounded,moves[0]);
++    require(!native_lg_conflict(tiny,rounded,patterns,moves[0],-INFINITY,LgRecheck::inherited),
++            "Positive edge rounded to zero certified");
++    graft.nodes[u].length=.075;
++    require(!certify(-INFINITY) && std::isfinite(native.evaluate(graft)),"Conflict survived branch refit");
++    graft.nodes[u].length.reset();
++    require(!certify(-INFINITY) && std::isfinite(native.evaluate(graft)),"Missing stem treated as zero");
++    // Two tiny positive transitions to the same residue can multiply to zero.
++    const SprMove m{u,parent(tips[8])};
++    tree.nodes[m.target].length=0.;
++    tree.nodes[tips[8]].length=tree.nodes[tips[9]].length=1.e-200;
++    graft=tree;
++    apply_spr(graft,m);
++    require(std::isfinite(native.evaluate(tree)) && native.evaluate(graft)==-INFINITY &&
++            !native_lg_conflict(tree,graft,patterns,m,-INFINITY,LgRecheck::inherited),"Underflow certified");
++    graft.nodes[tips[8]].length=graft.nodes[tips[9]].length=1.e-120;
++    require(std::isfinite(native.evaluate(graft)),"Underflow control did not recover");
++}
++
+ // Match every drop against ordinary ordered midpoints and every rank
+ // against the full stream, including a zero chain and identity sisters.
+ void transfer_lg(const Fixture& x,bool zero_class) {
+@@ -1219,6 +1352,7 @@
+             row[136]=i==5000?1u:12u;
+         }
+     }
++    native_lg_control(tree,data,model,tips);
+     const auto patterns=compress_patterns(data);
+     require(patterns.masks.size()==(zero_class?136u:131u) && !SprClade::supported(tree,model,1000000),
+             "Missing gapped LG fixture");
+@@ -1584,6 +1718,7 @@
+ int main() try {
+     Fixture x;
+     admission(x);
++    native_lg_prefix(x);
+     single_dna_conflicts();
+     clade_guards(x);
+     clade_hierarchy(x);
