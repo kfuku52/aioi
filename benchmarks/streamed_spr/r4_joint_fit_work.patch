@@ -1,0 +1,230 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -639,6 +639,9 @@
+     add_executable(aioi_large_native_workspace_tests tests/unit/large_native_workspace_tests.cpp)
+     target_link_libraries(aioi_large_native_workspace_tests PRIVATE aioi_core)
+     add_test(NAME large_native_workspace_correctness COMMAND aioi_large_native_workspace_tests)
++    add_executable(aioi_r4_joint_fit_tests tests/unit/r4_joint_fit_tests.cpp)
++    target_link_libraries(aioi_r4_joint_fit_tests PRIVATE aioi_core)
++    add_test(NAME r4_joint_fit_parity COMMAND aioi_r4_joint_fit_tests)
+ endif()
+
+ if(BUILD_TESTING)
+diff --git a/src/sequence/likelihood.cpp b/src/sequence/likelihood.cpp
+--- a/src/sequence/likelihood.cpp
++++ b/src/sequence/likelihood.cpp
+@@ -4032,10 +4032,19 @@
+         }
+     }
+
++    // Between projected tiles, isolate scalar log calls so the compiler
++    // can restore the 16 transition coefficients once per tile. Otherwise
++    // it can reload the entire matrix from the stack for every class.
++    __attribute__((noinline))
++    static void finish_dna_scales(double* scales, const double* maxima, std::size_t count) {
++        for (std::size_t i = 0; i < count; ++i)
++            if (maxima[i] > 0) scales[i] += std::log(maxima[i]);
++    }
++
+     // Keep libm calls out of the projection loop. Each row still adds the
+     // two inherited scales first, then its own log in the same precision.
+     // Deferred DNA usually needs only a few of the logarithms in a tile.
+-    template<std::size_t States, bool Defer>
++    template<std::size_t States, bool Defer, bool FixedProjection = false>
+ #if AIOI_X86_DNA_BRANCH_ROWS_AVX
+     __attribute__((target("avx,no-fma")))
+ #endif
+@@ -4046,7 +4055,11 @@
+         static_assert(States == 4 || (States == 20 && !Defer));
+         using Row = double __attribute__((vector_size(32)));
+         Row columns[4];
+-        if (incoming) {
++        // Only fully scaled, non-root DNA classes specialize on a known
++        // matrix. Initial deferred fits still decide at runtime.
++        static_assert(!FixedProjection || (States == 4 && !Defer));
++        const bool project = FixedProjection || incoming != nullptr;
++        if (project) {
+             const auto t = transpose_native<4>(incoming->data());
+             std::memcpy(columns, t.data(), sizeof(columns));
+         }
+@@ -4096,7 +4109,7 @@
+                 // Project normalized DNA once for the sole consuming
+                 // parent, including across a forest cut. Leave roots linear.
+                 if constexpr (States == 4) {
+-                    if (incoming) {
++                    if (project) {
+                         Row sum{};
+ #pragma GCC unroll 4
+                         for (unsigned j = 0; j < 4; ++j) {
+@@ -4116,8 +4129,15 @@
+                 for (std::size_t j = 0; j < used; ++j)
+                     dst.scales[start + scaled[j]] += std::log(maxima[j]);
+             } else {
++                if constexpr (FixedProjection) {
++                    if (children.size() - start > tile) {
++                        finish_dna_scales(dst.scales.data() + start, maxima, count);
++                        continue;
++                    }
++                }
+                 for (std::size_t j = 0; j < count; ++j)
+                     if (maxima[j] > 0) dst.scales[start + j] += std::log(maxima[j]);
++                if constexpr (FixedProjection) return; // No matrix needs to survive the last tile.
+             }
+         }
+     }
+@@ -4126,7 +4146,8 @@
+                      const Buffer& a, const Buffer& b, std::span<const Layout::ChildClasses> children,
+                      const std::array<double, 16>* incoming = nullptr) const {
+         if (defer_scaling) combine_rows<4, true>(dst, left, right, a, b, children, incoming);
+-        else combine_rows<4, false>(dst, left, right, a, b, children, incoming);
++        else if (incoming) combine_rows<4, false, true>(dst, left, right, a, b, children, incoming);
++        else combine_rows<4, false>(dst, left, right, a, b, children);
+     }
+
+     template<class CopyTransition>
+diff --git a/tests/unit/r4_joint_fit_tests.cpp b/tests/unit/r4_joint_fit_tests.cpp
+new file mode 100644
+--- /dev/null
++++ b/tests/unit/r4_joint_fit_tests.cpp
+@@ -0,0 +1,140 @@
++#include "aioi/detail/cpu_budget.hpp"
++#include "aioi/detail/free_rate_line.hpp"
++#include "aioi/parameters.hpp"
++#include "aioi/sha256.hpp"
++#include "aioi/timing.hpp"
++#include <cmath>
++#include <cstdint>
++#include <iomanip>
++#include <iostream>
++#include <memory>
++#include <random>
++#include <stdexcept>
++#include <string>
++#include <utility>
++#include <vector>
++
++namespace {
++using namespace aioi;
++constexpr unsigned tips = 8192, sites = 521;
++
++std::string subtree(unsigned first, unsigned last) {
++    if (first + 1 == last) return "t" + std::to_string(first);
++    const auto mid = (first + last) / 2;
++    return "(" + subtree(first, mid) + "," + subtree(mid, last) + ")";
++}
++
++// Four levels of variation. The odd width crosses four full 128-row tiles
++// and the subtrees have different numbers of compressed patterns.
++void populate(Tree& tree, Alignment& alignment) {
++    std::mt19937 rng(477);
++    using Row = std::vector<std::uint64_t>;
++    auto visit = [&](auto&& self, NodeId id, Row row) -> void {
++        auto& node = tree.nodes[id];
++        if (node.parent) {
++            const auto length = 30 + rng() % 190;
++            node.length = .001 * static_cast<double>(length);
++            constexpr unsigned changes[] = {55, 268, 623, 1463};
++            for (unsigned j = 0; j < sites; ++j)
++                if (rng() % 1000000 < length * changes[j % 4])
++                    row[j] = 1u << (rng() % 4);
++        }
++        if (node.leaf()) alignment.masks.emplace(node.label, std::move(row));
++        else for (auto child : node.children) self(self, child, row);
++    };
++    Row root(sites);
++    for (auto& x : root) x = 1u << (rng() % 4);
++    visit(visit, tree.root, root);
++}
++
++std::string refit(unsigned workers, const ValidationReport& report, const Tree& tree) {
++    SubstitutionParameters p;
++    p.frequencies = {.29, .19, .21, .31};
++    p.exchangeabilities = {.91, 1.42, 1.11, .78, 1.29, 1.};
++    p.free_rate_rates = {4000., .05, .25, 1.};
++    p.free_rate_weights = {.0002, .5, .5, 1.};
++    SequenceLikelihood seq(report.alignment, make_substitution(report.model, Datatype::dna, p), true, true);
++    seq.enable_model_fit_pattern_classes();
++    seq.set_model_fit_workers(workers);
++    if (seq.pattern_count() != sites || seq.backend() != "aioi-native-double-shared")
++        throw std::runtime_error("Expected shared native GTR+R4 patterns");
++
++    SearchResult state;
++    state.tree = tree;
++    auto evaluate = [&](const Tree& t, JointScore& s) {
++        s = score_tree(t, seq, nullptr, 0);
++        return true;
++    };
++    evaluate(tree, state.score);
++    const auto before = state.score.objective;
++    detail::FreeRateRestart restart;
++    detail::FreeRateLine line{report.model, p, &restart};
++    if (!line.scale(seq, state, evaluate, []{}) || !restart.accepted || state.branch_updates != 2 * tips - 2)
++        throw std::runtime_error("Expected an improving rare-class restart");
++    const auto after = state.score.objective;
++
++    SearchModel search{seq};
++    DtlParameters rates;
++    std::unique_ptr<ReconciliationBackend> rec;
++    ParameterEstimator fit(report, {}, "uniform", true, false, p, rates, rec, search);
++    // A complete 14-coordinate stencil and four more charged points.
++    constexpr std::size_t cap = 32;
++    std::size_t used = 0;
++    TimingSession timing(true);
++    const auto wall = detail::monotonic_seconds(), cpu = detail::process_cpu_seconds();
++    const bool done = fit.fit_sequence(state.tree, state.score, used, cap);
++    const auto seconds = detail::process_cpu_seconds() - cpu, elapsed = detail::monotonic_seconds() - wall;
++    if (done || used != cap || !(state.score.objective > after) || !std::isfinite(state.score.objective) ||
++        (seq.model_fit_pattern_classes_used() && seq.model_fit_workers_used() != workers))
++        throw std::runtime_error("Unexpected post-restart fit or budget stop");
++
++    const auto fitted = make_substitution(report.model, Datatype::dna, p);
++    std::string bits;
++    auto add = [&](const std::vector<double>& v) {
++        bits.append(reinterpret_cast<const char*>(v.data()), v.size() * sizeof(double));
++    };
++    add({before, after, state.score.sequence, state.score.objective});
++    add(p.frequencies); add(p.exchangeabilities); add(p.free_rate_rates); add(p.free_rate_weights);
++    add(fitted.q); add(fitted.rates); add(fitted.weights);
++    auto calls = [&](TimingPhase phase) { return timing.phases()[static_cast<std::size_t>(phase)].calls; };
++    auto count = [&](TimingCounter key) { return timing.counters()[static_cast<std::size_t>(key)]; };
++    if (!calls(TimingPhase::fit_gradient) || !calls(TimingPhase::fit_line_search) ||
++        calls(TimingPhase::fit_install) != cap + 1)
++        throw std::runtime_error("Expected finite differences, line search and incumbent installation");
++    if (seq.model_fit_pattern_classes_used() &&
++        (calls(TimingPhase::native_prepare) != workers * cap ||
++         count(TimingCounter::native_matrices) != (2 * tips - 2) * cap ||
++         count(TimingCounter::native_partials) != (2 * tips - 1) * cap))
++        throw std::runtime_error("Unexpected work in the native four-category fit");
++    std::cout << std::setprecision(17) << "workers " << seq.model_fit_workers_used()
++              << " classes " << seq.model_fit_pattern_classes_used() << " used " << used
++              << " gradient " << calls(TimingPhase::fit_gradient) << " line " << calls(TimingPhase::fit_line_search)
++              << " installs " << calls(TimingPhase::fit_install) << " native " << calls(TimingPhase::native_prepare)
++              << " matrices " << count(TimingCounter::native_matrices) << " partials " << count(TimingCounter::native_partials)
++              << "\nscores " << before << ' ' << after << ' ' << state.score.objective << " sha256 " << sha256(bits)
++              << "\nCPU " << seconds << " wall " << elapsed << '\n';
++    if (workers == 8) {
++        const auto restored = seq.evaluate(state.tree);
++        seq.release_workspace();
++        SequenceLikelihood fresh(report.alignment, fitted, false);
++        const auto full = fresh.evaluate(state.tree);
++        if (!(std::abs(state.score.sequence - full) <= 1e-7 && std::abs(restored - full) <= 1e-7))
++            throw std::runtime_error("Retained model or installed state disagrees with fresh BEAGLE");
++        std::cout << "restored " << restored << " fresh " << full << '\n';
++    }
++    return bits;
++}
++}
++
++int main() {
++    aioi::ValidationReport report;
++    report.reconciliation = "none";
++    report.model = aioi::parse_model("GTR+R4", aioi::Datatype::dna);
++    report.alignment.datatype = aioi::Datatype::dna;
++    report.alignment.sites = report.alignment.columns = sites;
++    auto tree = aioi::parse_newick(subtree(0, tips) + ";", false);
++    populate(tree, report.alignment);
++    const auto serial = refit(1, report, tree);
++    if (serial != refit(8, report, tree))
++        throw std::runtime_error("Parallel post-restart GTR+R4 fit changed the retained state");
++}
