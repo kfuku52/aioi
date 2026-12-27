@@ -1,3 +1,75 @@
+## 27 December 2026 JST · FreeRate restart and LG+R4 screening · 0.1.65-dev
+
+**GeneRax 2.1.3 and aioi 0.1.65-dev completed 560/560 fresh fits in each
+run.** Model results, tree digests and accuracy matched across the two
+builds. The JC DNA suite cannot exercise LG or R4. The new
+`--freerate-restart` flag defaults to off and stayed off in both runs.
+See the
+[paired LG+R4 and restart experiments](validation/continued-improvements-20261227.md).
+
+### Binaries and verification
+
+Both independent runs used `benchmarks/generax/fair_compare.py --aioi`
+with the indicated binary and `--no-import` on an Apple M2 Max (macOS
+arm64) on 27 December 2026 JST. The binaries came from working copies built
+before commit. Each snapshot was source-equivalent to the listed revision.
+CMake recorded the commit label `unversioned` for both.
+
+| Run | Source | Time (JST) | Binary SHA-256 prefix | Mac Release CTest | Linux GCC 13.2 CTest |
+| --- | --- | --- | --- | ---: | ---: |
+| A | `a8defb4b` | 15:00:02–15:04:40 | `cf1c2b51d1c2` | 88/88 (250.47 s) | 84/84 |
+| B | `54aaa39e` | 20:29:48–20:46:39 | `f6805c2c8abf` | 88/88 (690.86 s) | 84/84 |
+
+Both native Mac C++20 Release builds used pinned BEAGLE with reference
+tests off. Full binary and protocol SHA-256 digests follow in that order.
+
+* A binary `cf1c2b51d1c2d13c88cb1fb779b38f3102076705b06c10dcb941339055ff620f`
+* A protocol `e6ca1d2541ec6f54e1b10dbc8196d661d3e0f34b3ae8b054c3e24824cae328de`
+* B binary `f6805c2c8abf638c9b0753bff92835634afe1915a08588cb3258d1b60220d001`
+* B protocol `104e2eeee1c83eaf808716b70c7174dcbcb55a6c58f68b66323a5df188b797c4`
+
+### Common protocol
+
+The [standing suite](../benchmarks/generax/README.md#reusable-five-method-report)
+used the same 112 inputs from 20 families as the zero-rate recovery run.
+It includes 104 inside-reuse inputs and both prefixes of the first four
+DL families. All methods ran on every input in one serial cycle per run,
+rotating order by dataset with no warm-up. They shared one thread, seed
+0, the species tree, mapping, JC alignment, NJ start with lengths,
+initial D/L = 0.1/0.2, T = 0.1 when enabled and nominal SPR radius five.
+
+The external wall ceiling was **60 s per process**. Each search used its
+own stopping rules. GeneRax optimized reconciliation rates and omitted
+post-search traceback. It has no comparable trial counter. aioi used all
+roots, support off, K = 24, 100 rounds and a **500,000** trial cap
+(499,971 search, up to 28 diagnostics and one final verification).
+No internal wall deadline or η handoff applied. The runs did not match
+consumed wall time, search work or likelihood evaluation counts.
+Concurrent load varied sharply. These runs support no cross-build speed
+claim.
+
+### Equal-family means
+
+The common and all-success sets each contain 112/112 inputs per run.
+For each metric we averaged within families, then weighted families
+equally. Normalized unrooted RF divides the split distance by
+2 × (genes − 3). RF and quartet error are lower for closer trees.
+η MAE applies only to aioi DTLX where η truth is known. The accuracy
+columns apply to both runs. Peak RSS is the mean of process peaks.
+
+| Method | Success A | Success B | Normalized RF | Quartet error | A wall s | A peak MiB | B wall s | B peak MiB | η MAE |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 112/112 | 112/112 | 0.1300 | 0.0628 | 0.2445 | 11.0338 | 0.5163 | 11.0557 | — |
+| GeneRax DTL | 112/112 | 112/112 | 0.0981 | 0.0466 | 0.2534 | 11.0810 | 0.5250 | 11.1035 | — |
+| aioi DL | 112/112 | 112/112 | 0.1336 | 0.0667 | 0.3991 | 7.5286 | 1.7575 | 7.5792 | — |
+| aioi DTL | 112/112 | 112/112 | 0.1046 | 0.0510 | 0.3608 | 7.6233 | 1.6128 | 7.7985 | — |
+| aioi DTLX | 112/112 | 112/112 | 0.0866 | 0.0426 | 0.9893 | 9.6800 | 4.1693 | 9.5026 | 0.1716 |
+
+Both runs had **0/560** reused, imported, missing, partial, failed or
+timeout rows. Per run, verification covered 560 output inventories, 560
+peak RSS values, 560 commands, 224 GeneRax contracts, 1,120 RF checks,
+336 aioi checks and all five family means.
+
 ## 27 December 2026 JST · Zero-rate recovery · 0.1.65-dev
 
 **560/560 fresh fits succeeded.** Installed aioi and GeneRax 2.1.3

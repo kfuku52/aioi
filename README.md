@@ -67,3 +67,13 @@ Use a new prefix for each run to keep earlier results.
 - [Interpret roots and events](docs/guide.md#interpret-roots-and-events) and [manage long runs](docs/guide.md#manage-long-runs)
 - [File formats](docs/file_formats.md), [scientific model](docs/model.md) and [implementation status](docs/implementation_status.md)
 - [MIT license](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES)
+
+### Optional FreeRate restart
+
+For undated DTLX fits with `GTR+R4` (DNA) or `LG+R4` (protein), add
+`--freerate-restart` to `aioi infer` to try an alternative set of rates and
+weights when a rare, fast class carries a large share of the mean rate.
+The option is off by default. The search scores at most one proposal and
+keeps it only if the joint score improves. See the
+[restart guide](docs/validation/r4-restart-20261227.md) for eligibility,
+incompatible options and how to check the result.

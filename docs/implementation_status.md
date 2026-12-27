@@ -1,3 +1,45 @@
+## 27 December 2026 JST · FreeRate restart and LG+R4 screening · 0.1.65-dev
+
+M4/M6 checks cover [AIOI_SPEC 0.3.0](../AIOI_SPEC.md) RQ-05, RQ-06 and
+RQ-08 (models), RQ-09 and RQ-10 (large CPU runs), RQ-11 and RQ-14
+(search results and CLI), RQ-16 and RQ-17 (joint scoring) and RQ-12
+and RQ-20 (native builds).
+See the [paired results and limits](validation/continued-improvements-20261227.md).
+
+* **`a8defb4b`** adds [`--freerate-restart`](validation/r4-restart-20261227.md)
+  for eligible undated DTLX ML fits with branch optimization and GTR+R4
+  or LG+R4. It is off by default. At most one full trial counts against
+  the evaluation budget. Acceptance requires a finite joint objective
+  gain above 1e-8. On the two 10,000-tip X1 simulations, enabling it
+  raised the score and took longer. Raw unrooted RF to truth rose from
+  4 to 6 on DNA and fell from 16 to 14 on protein. Of 20 Triphyophyllum
+  pairs, 18 finished normally on both arms and 17 of those agreed on
+  topology. Truth is unknown. Two DNA pairs reached the round cap.
+* **`54aaa39e`** integrates [LG+R4 identity screening](validation/lg-identity-adoption-20261227.md).
+  Exact conflicts on zero-length paths and two finite bounds can rule
+  out placements against a fixed incumbent with positive rates. Uncertain
+  placements retain ordinary scoring. Refits, rankings and replay are
+  outside this screen. On Shirokane, all 18 pairs matched on scores,
+  tree, RF, model, trace and charged work. All 36 runs stopped at budget
+  (exit 6). At 32,021,000 evaluations, median wall time fell from
+  772.130 to 321.115 s on Mosaic and 740.830 to 223.025 s on Skew.
+  These fixed-branch results cannot predict full ML search time.
+* **Separate experiments.** The native ML results for
+  [`lg_native_conflicts.patch`](validation/lg-native-conflicts-20261227.md)
+  apply only to that benchmark patch on `a8defb4b`. Its effect on time
+  to normal termination remains unmeasured. Both
+  [NNI before global SPR](validation/nni-before-global-20261227.md) and
+  [its gain threshold](validation/nni-priority-20261227.md) remain
+  experimental. Production search defaults are unchanged.
+
+Both revisions passed native C++20 Release CTest with pinned BEAGLE and
+reference tests off on Mac arm64, **88/88** in 250.47 s at `a8defb4b`
+and **88/88** in 690.86 s at `54aaa39e`. Linux GCC 13.2 passed **84/84**
+for each. Each [five-method run](five_method_comparison.md) returned
+560/560 fresh successes with matching model results, trees and accuracy
+across builds. JC DNA exercises neither LG nor R4. Concurrent load varied
+too much for a speed comparison between builds.
+
 ## 27 December 2026 JST · Ten empirical Triphyophyllum orthogroups · 0.1.65-dev
 
 [Shirokane report](validation/medium27.md) · 26–27 December JST · M4/M6 · [AIOI_SPEC 0.3.0](../AIOI_SPEC.md) RQ-05–06, RQ-08–12 and RQ-16–17
