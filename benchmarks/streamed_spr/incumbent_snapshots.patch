@@ -1,0 +1,138 @@
+--- a/include/aioi/search.hpp
++++ b/include/aioi/search.hpp
+@@ -53,6 +53,8 @@
+     // batches with both model and branches fixed.
+     bool allow_fixed_nni_batching=false;
+     bool freerate_scale_step=false;
++    // Benchmark only. The search thread observes the committed state synchronously.
++    std::function<void(const SearchResult&)> benchmark_snapshot{};
+ };
+ struct SearchResult {
+     Tree tree;JointScore score;std::size_t evaluations=0,accepted_moves=0,branch_updates=0,rounds=0;
+--- a/src/search/nni.cpp
++++ b/src/search/nni.cpp
+@@ -922,2 +922,8 @@
+     trace("initial");
++    auto snapshot=[&] { if(options.benchmark_snapshot) options.benchmark_snapshot(result); };
++    snapshot();
++    auto trace_incumbent=[&](const std::string& action,std::size_t count=0) {
++        trace(action,count);
++        snapshot();
++    };
+     auto stop_cpu=[&] {
+@@ -1140,3 +1146,3 @@
+                 ++result.spr_moves;
+-                trace("spr");
++                trace_incumbent("spr");
+             }
+@@ -1166,3 +1172,3 @@
+                 ++result.spr_moves;
+-                trace("spr");
++                trace_incumbent("spr");
+             }
+@@ -1327,3 +1333,3 @@
+                                (!large_adaptive_spr && result.completed_rounds==6);
+-            if(unrestricted_round) {small_local_rounds=0;trace("spr-broaden");}
++            if(unrestricted_round) {small_local_rounds=0;trace_incumbent("spr-broaden");}
+         } else {unrestricted_round=false;small_local_rounds=0;}
+@@ -1386,3 +1392,3 @@
+             result.spr_moves+=best.group_size;
+-            trace(best.action,best.group_size);
++            trace_incumbent(best.action,best.group_size);
+         };
+@@ -2691,3 +2697,3 @@
+                     ++result.accepted_moves;
+-                    trace("nni-batch",moves.size());
++                    trace_incumbent("nni-batch",moves.size());
+                     break;
+@@ -2839,3 +2845,3 @@
+                     result.spr_moves+=moves.size();
+-                    trace("spr-batch",moves.size());
++                    trace_incumbent("spr-batch",moves.size());
+                     if(!refit_after_move()) return result;
+@@ -2961,3 +2967,3 @@
+                 unrestricted_round=true;small_local_rounds=0;
+-                trace("spr-broaden");
++                trace_incumbent("spr-broaden");
+                 continue;
+@@ -3076,3 +3082,3 @@
+                 unrestricted_round=true;
+-                trace("spr-broaden");
++                trace_incumbent("spr-broaden");
+                 continue;
+--- a/src/cli/analysis.cpp
++++ b/src/cli/analysis.cpp
+@@ -33,2 +33,4 @@
+ #include <chrono>
++#include <cstdio>
++#include <cstdlib>
+ #include <algorithm>
+@@ -809,2 +811,38 @@
+     if(progress) progress->auxiliary_evaluations(guide_evaluations);
++    // BENCHMARK ONLY. One fresh sidecar per inference, independent of the output bundle.
++    std::unique_ptr<std::FILE,decltype(&std::fclose)> snapshots{nullptr,&std::fclose};
++    if(const char* path=std::getenv("AIOI_BENCH_SNAPSHOTS"); infer && path && *path) {
++        if(!ml || !loss_model || !r4 || options.input.x_rate!="auto" || options.sequence_seed ||
++           select_conversion || search_cap<minimum_boundary_evaluations)
++            unsupported("Benchmark snapshots require two-stage constant undated DTLX ML +R4, automatic eta and sequence seed off");
++        snapshots.reset(std::fopen(path,"wx"));
++        if(!snapshots) throw Error(ExitCode::resource,"Cannot create fresh AIOI_BENCH_SNAPSHOTS file");
++    }
++    std::size_t snapshot_order=0,bytes_left=1024*1024*1024;
++    auto snapshot=[&](std::string_view stage,const SearchResult& state,
++                      std::size_t prior_work=0,std::size_t prior_lines=0) {
++        if(!snapshots) return;
++        const double elapsed=cpu.wall_elapsed();
++        const bool verified=stage=="verified";
++        const auto& p=substitution_parameters;
++        std::ostringstream row;
++        row<<"{\"order\":"<<++snapshot_order<<",\"stage\":"<<json_string(stage)
++           <<",\"elapsed_seconds\":"<<number(elapsed)<<",\"evaluation\":"<<prior_work+state.evaluations
++           <<",\"trace_line\":"<<(verified?"null":std::to_string(prior_lines+state.trace.size()))
++           <<",\"trace\":"<<(verified?"null":state.trace.back())
++           <<",\"objective\":"<<number(state.score.objective)<<",\"eta\":"<<number(search_model.eta)
++           <<",\"dtl\":{\"duplication\":"<<number(parameters.duplication)
++           <<",\"transfer\":"<<number(parameters.transfer)<<",\"loss\":"<<number(parameters.loss)<<"}"
++           <<",\"model\":"<<json_string(report.model.text)
++           <<",\"free_rate_rates\":"<<array(p.free_rate_rates)<<",\"free_rate_weights\":"<<array(p.free_rate_weights);
++        if(report.model.base=="GTR")
++            row<<",\"frequencies\":"<<array(p.frequencies)<<",\"exchangeabilities\":"<<array(p.exchangeabilities);
++        row<<",\"newick\":"<<json_string(canonical_newick(state.tree))<<"}\n";
++        const auto line=std::move(row).str();
++        if(line.size()>bytes_left || std::fwrite(line.data(),1,line.size(),snapshots.get())!=line.size() ||
++           std::fflush(snapshots.get())!=0) {
++            std::fputs("aioi: incomplete benchmark snapshots (1 GiB limit or write failure), continuing inference\n",stderr);
++            snapshots.reset();
++        } else bytes_left-=line.size();
++    };
+     std::ostringstream budget_stages;
+@@ -1077,2 +1115,5 @@
+             ordinary_eta_zero_boundary = true;
++            if(snapshots) boundary_options.benchmark_snapshot=[&](const SearchResult& s) {
++                snapshot("dtlx_eta0_boundary",s);
++            };
+             auto incumbent=tracked_search(std::move(tree),search_model,boundary_options,"dtlx_eta0_boundary");
+@@ -1149,2 +1190,3 @@
+                     std::to_string(incumbent.evaluations)+",\"objective\":"+number(incumbent.score.objective)+"}");
++                snapshot("dtlx_handoff_eta",incumbent);
+                 boundary_wall["profile"]=Json::Object{
+@@ -1187,2 +1229,3 @@
+                         std::to_string(incumbent.evaluations)+",\"objective\":"+number(incumbent.score.objective)+"}");
++                    snapshot("dtlx_handoff_rates",incumbent);
+                 }
+@@ -1202,2 +1245,6 @@
+                 timed_main=fraction.has_value();
++                // Match the trace splice below, including any handoff work and rows.
++                if(snapshots) search.benchmark_snapshot=[&](const SearchResult& s) {
++                    snapshot("dtlx_main",s,incumbent.evaluations,incumbent.trace.size());
++                };
+                 result=tracked_search(incumbent.tree,search_model,search,"dtlx_main");
+@@ -1254,2 +1301,4 @@
+                     result.trace.push_back("{\"schema_version\":\"0.1.0\",\"software_version\":" + json_string(software_version) + ",\"model_id\":\"search-cached-verified\",\"action\":\"positive-eta-start-best\",\"evaluation\":"+std::to_string(result.evaluations)+",\"objective\":"+number(result.score.objective)+"}");
++                    // Only the winner is committed to the public trace. Do not observe the trial restart.
++                    snapshot("dtlx_positive_start",result);
+                 }
+@@ -1383,2 +1432,3 @@
+     const double verification_wall=cpu.wall_elapsed()-search_wall;
++    snapshot("verified",result);
+     const auto solver_stats=dtl?dtl->linear_solver_statistics():LinearSolverStatistics{};
