@@ -1,0 +1,270 @@
+--- a/include/aioi/detail/spr_likelihood.hpp
++++ b/include/aioi/detail/spr_likelihood.hpp
+@@ -74,6 +74,9 @@
+     // Independent wide LG panels with per-placement reconciliation floors.
+     // Validate this generation's projections before using any target hint.
+     bool enable_transfer_lg_screen();
++    // Only a fixed incumbent comparison can discard a proved impossible
++    // placement without publishing a score to a ranking or refit pass.
++    bool enable_transfer_lg_screen(bool incumbent_only);
+     // A long guarded DNA scan can reuse the first panel's projections.
+     void enable_dna_panel_reuse();
+     // Score an ordered list of legal unrestricted placements. Every site
+--- a/src/search/nni.cpp
++++ b/src/search/nni.cpp
+@@ -2174,7 +2174,7 @@
+             if(screen_large && large && large_dtl && substitution.states==20 &&
+                options.spr_scoring_workers==8 &&
+                std::ranges::any_of(large_dtl->biological_extinction(),[](double e){return e>0.;})) {
+-                batch->enable_transfer_lg_screen();
++                batch->enable_transfer_lg_screen(!can_refit && !keep_ranked && !rescore);
+                 if(stop_cpu()) return false;
+             }
+             detail::SprIntervals intervals;
+--- a/src/sequence/spr_likelihood.cpp
++++ b/src/sequence/spr_likelihood.cpp
+@@ -21,6 +21,7 @@
+ #include <cstdint>
+ #include <numbers>
+ #include <numeric>
++#include <ranges>
+ #if defined(__linux__)
+ #include <cerrno>
+ #include <limits>
+@@ -649,7 +650,7 @@
+     virtual ~Impl()=default;
+     virtual bool filter_intervals(SprIntervals&)=0;
+     virtual bool enable_medium_screen()=0;
+-    virtual bool enable_transfer_lg_screen()=0;
++    virtual bool enable_transfer_lg_screen(bool incumbent_only)=0;
+     virtual bool enable_high_rate_guard(const Tree&,const Substitution&)=0;
+     virtual std::optional<double> score(NodeId cut,NodeId target,std::size_t remaining)=0;
+     virtual std::optional<std::vector<double>> score_selected(
+@@ -662,6 +663,8 @@
+     const bool parallel_broad, medium_cuts;
+     bool identity_projection=false,has_zero_edge=false;
+     bool transfer_lg=false;
++    struct ZeroComponent {NodeId top,tip;};
++    std::vector<ZeroComponent> components;
+     unsigned zero_classes=0; // Bit mask published only after transfer guard admission.
+ #if AIOI_GNU_X86_ORDERED_PROTEIN_SPR
+     bool fused_protein_projection=false;
+@@ -706,7 +709,7 @@
+         std::vector<double> upper{},minimum{},discrimination{},ordered{};
+         std::vector<std::uint32_t> column{};
+         std::size_t stride=0;
+-        bool measuring=false;
++        bool measuring=false,check_stem=false;
+         std::vector<Penalty> penalties{};
+         // Disjoint panel storage, in path order within each site block.
+         Site<States>* measured=nullptr;
+@@ -1184,7 +1187,7 @@
+         medium_screen=true;
+         return true;
+     }
+-    bool enable_transfer_lg_screen() override {
++    bool enable_transfer_lg_screen(bool incumbent_only) override {
+         const auto n=patterns.masks.size();
+         if(!large_broad_protein || !parallel_broad || activity || lg_certificates || saved || cached_sites ||
+            order.size()!=tree.nodes.size() ||
+@@ -1194,6 +1197,24 @@
+         for(unsigned k=0;k<4;++k) if(model.rates[k]==0.) identities|=1u<<k;
+         if(!prepare_path_guard(identities)) return false;
+         zero_classes=identities;
++        if(incumbent_only && has_zero_edge &&
++           std::ranges::all_of(model.rates,[](double r){return r>0.;})) {
++            // A single observed descendant connected by identities can prove
++            // a contradiction. The root sentinel is never an observed tip.
++            try {components.resize(order.size());}
++            catch(const std::bad_alloc&) {} // Leave double identities open.
++            if(!components.empty()) {
++                for(auto id:order) {
++                    auto& tip=components[id].tip;
++                    tip=tree.nodes[id].leaf()?id:tree.root;
++                    for(auto c:tree.nodes[id].children)
++                        if(tree.nodes[c].length==0. && components[c].tip!=tree.root) tip=components[c].tip;
++                }
++                for(auto id:std::views::reverse(order))
++                    components[id].top=id==tree.root || tree.nodes[id].length!=0. ?
++                        id:components[*tree.nodes[id].parent].top;
++            }
++        }
+         // Guard identities per placement. The clade endpoint mask would
+         // keep entire cuts open on trees with many adjacent zero edges.
+         transfer_lg=lg_certificates=true;
+@@ -1340,6 +1361,20 @@
+         constexpr double pad=256*States*std::numeric_limits<double>::epsilon();
+         return {std::log(rev)+pad,std::log(mid)+pad};
+     }
++    // Two identity edges force their incident states to agree. Suppression
++    // preserves zero paths in the residual tree. Do not use an observation
++    // from the removed subtree or a sibling edge lengthened by suppression.
++    bool conflicting_tips(NodeId u,NodeId v) const {
++        const auto x=components[u].tip,y=components[components[v].top].tip;
++        if(x==tree.root || y==tree.root || components[u].top==components[v].top) return false;
++        // A short prefix bounds work between cancellation polls. An inconclusive
++        // prefix never establishes compatibility or justifies a rejection.
++        for(std::size_t i=0;i<std::min<std::size_t>(64,patterns.masks.size());++i)
++            if(patterns.weights[i]>0. && !(patterns.masks[i][taxon[x]]&patterns.masks[i][taxon[y]]))
++                return true;
++        return false;
++    }
++
+     void protect_floors(Cut& cut) {
+         if(matrix_slack.empty()) {
+             matrix_slack.resize(tree.nodes.size());
+@@ -1370,8 +1405,30 @@
+             // A positive stem supplies every state, even on an identity
+             // target. For a zero stem and positive target, the midpoint
+             // can take the peak stem state via two entries >= 1e-12 and
+-            // a frequency >= 1e-5. Keep two identities for full scoring.
+-            const bool supported=tree.nodes[id].length!=0. || (guarded && positive_stem);
++            // a frequency >= 1e-5.
++            bool supported=tree.nodes[id].length!=0. || (guarded && positive_stem);
++            if(!supported && !components.empty() && safe && !fused &&
++               std::isfinite(floor) && above+error.split<.5) {
++                if(conflicting_tips(cut.node,id)) {
++                    floor=INFINITY;
++                    continue;
++                }
++                // With no forced tip on the cut side, check actual support
++                // over every rate and pattern before allowing a finite bound.
++                if(components[cut.node].tip==tree.root) {
++                    cut.check_stem=true;
++                    supported=true;
++                } else if(tree.nodes[cut.node].leaf() && !tree.nodes[id].leaf()) {
++                    // A tip stem has stored peak one, hence 128 spare bits
++                    // in guarded_peak. An isolated identity retains a tip
++                    // state through four positive neighbors (40 bits each)
++                    // and its frequency (17 bits), within 99 + 128 bits.
++                    const auto& c=tree.nodes[id].children;
++                    supported=tree.nodes[c[0]].length!=0. && tree.nodes[c[1]].length!=0. &&
++                              tree.nodes[step.other].length!=0. &&
++                              (parent==tree.root || tree.nodes[parent].length!=0.);
++                }
++            }
+             if(!scales.empty() && std::isfinite(floor) &&
+                (!safe || (!protected_edges.empty() && protected_edges[id]) ||
+                 !supported || !(above+error.split<.5))) floor=-INFINITY;
+@@ -1877,6 +1934,20 @@
+                     // exactly that support at every target, even when empty.
+                     if(zero_classes & (1u<<k)) continue;
+                     const auto max=*std::max_element(peak.values[k],peak.values[k]+States);
++                    if(cut.check_stem) {
++                        // At an identity target keep at least 1e-27 of each
++                        // class peak (the positive split proof needs 1e-29).
++                        // Multiply the minimum up to avoid rounding a tiny
++                        // threshold down to zero. One miss vetoes all blocks.
++                        const auto low=*std::min_element(peak.values[k],peak.values[k]+States);
++                        if(!(low*1.e27>=max)) {
++                            cut.check_stem=false;
++                            for(const auto& step:cut.neighborhood) {
++                                auto& floor=cut.minimum[step.node];
++                                if(tree.nodes[step.node].length==0. && std::isfinite(floor)) floor=-INFINITY;
++                            }
++                        }
++                    }
+                     std::fill_n(peak.values[k],States,max);
+                     if(!profile.empty()) {
+                         const double mean=std::inner_product(typical.values[k],typical.values[k]+States,profile[begin+i].begin(),0.);
+@@ -2897,7 +2968,10 @@
+     else invalid("SPR midpoint scoring requires DNA or protein states");
+ }
+ SprSequenceLikelihood::~SprSequenceLikelihood()=default;
+-bool SprSequenceLikelihood::enable_transfer_lg_screen() {return impl_->enable_transfer_lg_screen();}
++bool SprSequenceLikelihood::enable_transfer_lg_screen() {return enable_transfer_lg_screen(false);}
++bool SprSequenceLikelihood::enable_transfer_lg_screen(bool incumbent_only) {
++    return impl_->enable_transfer_lg_screen(incumbent_only);
++}
+ bool SprSequenceLikelihood::enable_medium_screen() {return impl_->enable_medium_screen();}
+ bool SprSequenceLikelihood::enable_high_rate_guard(const Tree& tree,const Substitution& model) {
+     return impl_->enable_high_rate_guard(tree,model);
+--- a/tests/unit/spr_boundary_tests.cpp
++++ b/tests/unit/spr_boundary_tests.cpp
+@@ -15,7 +15,7 @@
+ // actual requests and deny a single one without changing worker behavior.
+ namespace panel_test {
+ struct Probe {
+-    enum Fault { none, scales, hints, measured, outside, scale_cache };
++    enum Fault { none, scales, hints, measured, outside, scale_cache, components };
+     static inline thread_local Probe* active=nullptr;
+     Fault fault;
+     std::size_t nodes,patterns;
+@@ -32,6 +32,7 @@
+         const bool table=bytes>=nodes*patterns && bytes<=(nodes+15)*patterns;
+         const bool all_scales=bytes==nodes*patterns*2*sizeof(int);
+         if(!denied && (fault==scales || (fault==hints && table) || (fault==scale_cache && all_scales) ||
++                       (fault==components && bytes==nodes*2*sizeof(aioi::NodeId)) ||
+                        (fault==measured && rows) || (fault==outside && index))) {
+             denied=true;
+             throw std::bad_alloc();
+@@ -1310,8 +1311,69 @@
+             const auto reused=session.counters()[static_cast<std::size_t>(TimingCounter::spr_reused_scale_blocks)];
+             require(probe.denied==(fault==Probe::scale_cache) && (reused!=0)==!probe.denied,
+                     "Missing scale cache failure or reuse");
++        }
++    }
++    // Only the incumbent-only pass can certify double identities. Check
++    // exact conflicts, unsupported intersections, an isolated internal
++    // target and a zero stem whose two children supply every state.
++    {
++        auto paired=tree;
++        const auto stem=*paired.nodes[tips[2]].parent;
++        const auto target=*paired.nodes[tips[64]].parent;
++        paired.nodes[stem].length=paired.nodes[target].length=0.;
++        const std::vector<SprMove> pairs{{tips[0],tips[16]}, {tips[0],tips[4]},
++                                         {tips[0],target}, {stem,tips[16]}};
++        const auto oracle=SprSequenceLikelihood(paired,patterns,model,0,8).score_selected(pairs).value();
++        require(oracle[0]==-INFINITY && std::isfinite(oracle[1]) &&
++                std::isfinite(oracle[2]) && std::isfinite(oracle[3]),"Bad double-identity oracle");
++        for(auto fault:{Probe::none,Probe::components}) {
++            SprSequenceLikelihood trial(paired,patterns,model,0,8);
++            const bool admit=!zero_class && fault==Probe::none;
++            {
++                Probe probe(fault,paired.nodes.size(),patterns.masks.size());
++                require(trial.enable_transfer_lg_screen(true) &&
++                        probe.denied==(!zero_class && fault==Probe::components),"Wrong component dispatch");
++            }
++            std::vector<double> high(pairs.size(),0.);
++            const auto screened=trial.filter(pairs,high).value();
++            for(std::size_t j=0;j<pairs.size();++j)
++                require(admit && j!=1 ? !screened[j] && std::nextafter(oracle[j],0.)<high[j] :
++                        screened[j] && same(*screened[j],oracle[j]),"Incorrect identity certificate");
++            high[0]=-INFINITY;
++            high[2]=oracle[2];
++            high[3]=std::nextafter(oracle[3],0.);
++            const auto ties=trial.filter(pairs,high).value();
++            for(std::size_t j=0;j<pairs.size();++j)
++                require(ties[j] && same(*ties[j],oracle[j]),"Lost protected identity or near tie");
+         }
+     }
++    if(!zero_class) {
++        // No forced tip, but many nearly identical leaves on short edges
++        // can make one stem state too small. A late miss vetoes the cut.
++        auto thin=tree;
++        auto u=tips[0];
++        for(unsigned i=0;i<3;++i) u=*thin.nodes[u].parent;
++        for(std::size_t i=0;i<8;++i) {
++            thin.nodes[tips[i]].length=.0001;
++            for(auto v=*thin.nodes[tips[i]].parent;;v=*thin.nodes[v].parent) {
++                thin.nodes[v].length=0.;
++                if(v==u) break;
++            }
++        }
++        const std::vector<SprMove> pair{{u,tips[16]}};
++        auto mixed=patterns;
++        for(std::size_t i=0;i<8;++i) {
++            const auto& name=thin.nodes[tips[i]].label;
++            const auto tip=static_cast<std::size_t>(std::ranges::find(mixed.taxa,name)-mixed.taxa.begin());
++            for(auto& mask:mixed.masks) mask[tip]=0xfffffu;
++            mixed.masks.back()[tip]=1u;
++        }
++        const auto oracle=SprSequenceLikelihood(thin,mixed,model,0,8).score_selected(pair).value();
++        SprSequenceLikelihood trial(thin,mixed,model,0,8);
++        require(trial.enable_transfer_lg_screen(true),"Missing thin stem guard");
++        const auto kept=trial.filter(pair,std::vector<double>{0.}).value();
++        require(kept[0] && same(*kept[0],oracle[0]),"Lost late weak stem");
++    }
+     const DtlParameters rates{.14,.008,.023};
+     // Enter through search, expire between measurement and readout and
+     // compare the verified incumbent to a run funded only through NNI.
