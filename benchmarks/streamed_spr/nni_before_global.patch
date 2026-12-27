@@ -1,0 +1,343 @@
+--- a/src/search/nni.cpp
++++ b/src/search/nni.cpp
+@@ -1287,6 +1287,9 @@
+         return true;
+     };
+     bool unrestricted_round=false,scanned_unrestricted=false;
++    // A verified NNI can defer one wide pass. After one local round the
++    // next pass must run unrestricted, even if the local round improves.
++    bool broad_due=false;
+     unsigned small_full_rounds=0;
+     std::optional<double> positive_table_seconds;
+     // A large unrestricted neighborhood can cost hundreds of local rounds.
+@@ -1323,7 +1326,7 @@
+         if(adaptive&&parameters_active&&!unrestricted_round) {
+             const double gain=result.score.objective-starting_score;
+             small_local_rounds=gain<1.?small_local_rounds+1:0;
+-            unrestricted_round=small_local_rounds>=2 ||
++            unrestricted_round=broad_due || small_local_rounds>=2 ||
+                                (!large_adaptive_spr && result.completed_rounds==6);
+             if(unrestricted_round) {small_local_rounds=0;trace("spr-broaden");}
+         } else {unrestricted_round=false;small_local_rounds=0;}
+@@ -2610,8 +2613,128 @@
+             }
+             return true;
+         };
++        auto refine_shortlist=[&](bool nni_only) {
++            validate_streamed_scores();
++            if(!recheck_spr_shortlist(options.candidate_refinements,std::min<std::size_t>(4,options.candidate_refinements),
++                                      options.candidate_refinements!=0)) return false;
++            // Union of joint, sequence, reconciliation and evenly spaced
++            // exploratory candidates; no single score discards every candidate.
++            std::vector<std::size_t> selected,indices(ranked.size());
++            std::iota(indices.begin(),indices.end(),0);
++            auto add=[&](std::size_t id) {if(std::find(selected.begin(),selected.end(),id)==selected.end()) selected.push_back(id);};
++            for(unsigned criterion=0;criterion<3;++criterion) {
++                const auto count=criterion==0?options.candidate_refinements:std::min<std::size_t>(4,options.candidate_refinements);
++                detail::candidate_score_prefix(indices,ranked,criterion,count);
++                for(std::size_t i=0;i<std::min(count,indices.size());++i) add(indices[i]);
++            }
++            if(options.candidate_refinements&&model.local_msc&&!ranked.empty()) {
++                std::vector<double> guide;guide.reserve(ranked.size());
++                for(const auto& c:ranked) {
++                    if(stop_cpu()) return false;
++                    guide.push_back(model.local_msc->rank(view(c)));
++                }
++                std::iota(indices.begin(),indices.end(),0);
++                std::stable_sort(indices.begin(),indices.end(),[&](auto a,auto b) {
++                    if(guide[a]!=guide[b]) return guide[a]>guide[b];
++                    return ranked[a].score.objective>ranked[b].score.objective;
++                });
++                ++result.local_msc_selection_rounds;
++                for(std::size_t i=0;i<std::min<std::size_t>(4,indices.size());++i) {const auto before=selected.size();add(indices[i]);result.local_msc_selected+=selected.size()>before;}
++            } else if(options.candidate_refinements && streamed_spr_total) {
++                visit_streamed_exploration(add);
++            } else if(options.candidate_refinements) for(std::size_t i=0;i<4&&i<ranked.size();++i) add(i*ranked.size()/4);
++            // The candidates share one DTL rate generation. Keep their
++            // directional workspace separate from the incumbent scorer.
++            std::unique_ptr<UndatedDtl> proposal_roots;
++            for(auto i:selected) {
++                // An unsuccessful probe must leave the original NNI prefix
++                // intact for mixed ranking, refinement and ordered replay.
++                std::optional<Candidate> probe;
++                if(nni_only) {
++                    const auto& c=ranked[i];
++                    probe.emplace(Candidate{c.score,c.eta,c.action,std::get<NniMove>(c.source)});
++                }
++                auto& candidate=probe?*probe:ranked[i];
++                auto& refined_tree=materialize(candidate);
++                if(nni_only && !evaluate(refined_tree,candidate.score)) return false;
++                if(model.reconciliation&&options.root_search!="fixed") {
++                    ProgressPhase progress_phase("candidate_root_refinement");
++                    RootCacheBudget cache_budget(model.reconciliation,options.root_cache);
++                    RootInsideReuse reuse(model.reconciliation,refined_tree,candidate.eta);
++                    const auto weights=root_weights(refined_tree);
++                    RootCandidates roots(refined_tree);
++                    auto table=root_table(roots,true,false,candidate.eta==0. ? &proposal_roots : nullptr);
++                    if(!table && candidate.eta>0. && !weights && options.parallel_root_profiles &&
++                       options.spr_scoring_workers==8 && taxa>=8192 && taxa<=16384 &&
++                       !detail::CpuBudget::cpu_limited() && detail::CpuBudget::wall_remaining().value_or(300.)>120.) {
++                        const auto count=roots.size();
++                        const auto* backend=dynamic_cast<const UndatedDtl*>(model.reconciliation);
++                        if(backend && backend->supports_positive_nni_workers() && count &&
++                           *count<=options.max_evaluations-result.evaluations) {
++                            TimingScope scoring(TimingPhase::root_scoring);
++                            if(!proposal_roots) {
++                                try {proposal_roots=backend->positive_nni_worker();}
++                                catch(const std::bad_alloc&) {}
++                                catch(const Error& error) {if(error.code()!=ExitCode::resource) throw;}
++                            }
++                            if(proposal_roots)
++                                table=proposal_roots->candidate_root_likelihoods(roots,candidate.eta,
++                                    options.spr_scoring_workers,&result.root_eta_workers_used);
++                        }
++                    }
++                    if(stop_cpu()) {retain(candidate);return false;}
++                    std::size_t root_index=0;
++                    ProgressWork work("root_edge",ProgressWork::enabled()?roots.size():std::nullopt);
++                    while(roots.next()) {
++                        const auto root_view=roots.view();const auto& t=root_view.tree();
++                        auto s=candidate.score;double eta=candidate.eta;++result.root_candidates;
++                        const bool complete=table_root_score(table,root_index,candidate.score.objective,s) ||
++                            root_score(t,s,eta,false,weights,&root_view);
++                        if(s.objective>candidate.score.objective+1e-8) {refined_tree=t;candidate.score=s;candidate.eta=eta;}
++                        if(!complete) {retain(candidate);return false;}
++                        work.advance();
++                    }
++                }
++                std::vector<NodeId> changed;
++                for(auto id:postorder(refined_tree)) if(id!=refined_tree.root&&(refined_tree.nodes[id].parent!=current.nodes[id].parent||refined_tree.nodes[id].children!=current.nodes[id].children||refined_tree.nodes[id].length!=current.nodes[id].length)) changed.push_back(id);
++                const bool complete=optimize(refined_tree,candidate.score,changed,2);retain(candidate);
++                if(!complete) return false;
++            }
++            return true;
++        };
+         if(!scan_nni()) {commit();return result;}
+         const bool greedy_spr=adaptive&&options.spr_batching;
++        // Reuse the completed all-site NNI scan. Give its ordinary shortlist
++        // the same root and changed-edge fits as the mixed shortlist. Reserve
++        // room for two wide cursors, without promising that refits will fit.
++        if(large_adaptive_spr && greedy_spr && unrestricted_round && !broad_due &&
++           nni_scoring_eligible && options.stream_nni && !ranked.empty() &&
++           options.candidate_refinements && options.candidate_refinements<=8 &&
++           !options.automatic_round_allowance && !options.restart_incumbent &&
++           options.spr_stop_gain==0 && best.action!="root" && std::isfinite(original_score) &&
++           options.max_rounds-round>=3 &&
++           options.max_evaluations-result.evaluations>=2*current.nodes.size()*current.nodes.size()) {
++            trace("nni-before-global");
++            if(!refine_shortlist(true)) {commit();return result;}
++            if(best.action=="nni") {
++                JointScore verified;
++                if(!evaluate(best.tree,verified)) {commit();return result;}
++                if(!std::isfinite(verified.objective) ||
++                   std::abs(verified.objective-best.score.objective)>1e-7)
++                    throw Error(ExitCode::numerical,"Early NNI failed joint verification");
++                best.score=verified;
++                if(verified.objective>original_score+1e-8) {
++                    trace("spr-deferred");
++                    commit();
++                    if(!refit_after_move()) return result;
++                    finish_improving_round(round_start_evaluations,original_score);
++                    broad_due=true;
++                    continue;
++                }
++                best={current,result.score,"none",model.eta};
++            }
++            trace("nni-before-global-miss");
++        }
+         // Fixed branches give SPR and NNI comparable scores in this
+         // round. Let the best single move decide whether to form a group.
+         const bool fixed_spr=batch_fixed && options.topology_moves=="spr";
+@@ -2749,6 +2872,7 @@
+         zero_edges.reset();
+         if(completed_neighborhood && !fixed_spr) ++result.completed_neighborhoods;
+         scanned_unrestricted=unrestricted_round&&completed_neighborhood;
++        if(scanned_unrestricted) broad_due=false;
+         if(options.spr_batching && options.topology_moves=="spr" && (options.spr_radius>0||greedy_spr) &&
+            fit_free_rate && options.optimize_branches && !options.mad_rooting && !model.local_msc) {
+             ProgressPhase batching_phase("spr_batching");
+@@ -2845,87 +2969,7 @@
+                 if(moves.size()>=2) continue;
+             }
+         }
+-
+-        if(options.optimize_branches) {
+-            validate_streamed_scores();
+-            if(!recheck_spr_shortlist(options.candidate_refinements,std::min<std::size_t>(4,options.candidate_refinements),
+-                                      options.candidate_refinements!=0)) {commit();return result;}
+-            // Union of joint, sequence, reconciliation and evenly spaced
+-            // exploratory candidates; no single score discards every candidate.
+-            std::vector<std::size_t> selected,indices(ranked.size());
+-            std::iota(indices.begin(),indices.end(),0);
+-            auto add=[&](std::size_t id) {if(std::find(selected.begin(),selected.end(),id)==selected.end()) selected.push_back(id);};
+-            for(unsigned criterion=0;criterion<3;++criterion) {
+-                const auto count=criterion==0?options.candidate_refinements:std::min<std::size_t>(4,options.candidate_refinements);
+-                detail::candidate_score_prefix(indices,ranked,criterion,count);
+-                for(std::size_t i=0;i<std::min(count,indices.size());++i) add(indices[i]);
+-            }
+-            if(options.candidate_refinements&&model.local_msc&&!ranked.empty()) {
+-                std::vector<double> guide;guide.reserve(ranked.size());
+-                for(const auto& c:ranked) {
+-                    if(stop_cpu()) {commit();return result;}
+-                    guide.push_back(model.local_msc->rank(view(c)));
+-                }
+-                std::iota(indices.begin(),indices.end(),0);
+-                std::stable_sort(indices.begin(),indices.end(),[&](auto a,auto b) {
+-                    if(guide[a]!=guide[b]) return guide[a]>guide[b];
+-                    return ranked[a].score.objective>ranked[b].score.objective;
+-                });
+-                ++result.local_msc_selection_rounds;
+-                for(std::size_t i=0;i<std::min<std::size_t>(4,indices.size());++i) {const auto before=selected.size();add(indices[i]);result.local_msc_selected+=selected.size()>before;}
+-            } else if(options.candidate_refinements && streamed_spr_total) {
+-                visit_streamed_exploration(add);
+-            } else if(options.candidate_refinements) for(std::size_t i=0;i<4&&i<ranked.size();++i) add(i*ranked.size()/4);
+-            // The candidates share one DTL rate generation. Keep their
+-            // directional workspace separate from the incumbent scorer.
+-            std::unique_ptr<UndatedDtl> proposal_roots;
+-            for(auto i:selected) {
+-                auto& candidate=ranked[i];
+-                auto& refined_tree=materialize(candidate);
+-                if(model.reconciliation&&options.root_search!="fixed") {
+-                    ProgressPhase progress_phase("candidate_root_refinement");
+-                    RootCacheBudget cache_budget(model.reconciliation,options.root_cache);
+-                    RootInsideReuse reuse(model.reconciliation,refined_tree,candidate.eta);
+-                    const auto weights=root_weights(refined_tree);
+-                    RootCandidates roots(refined_tree);
+-                    auto table=root_table(roots,true,false,candidate.eta==0. ? &proposal_roots : nullptr);
+-                    if(!table && candidate.eta>0. && !weights && options.parallel_root_profiles &&
+-                       options.spr_scoring_workers==8 && taxa>=8192 && taxa<=16384 &&
+-                       !detail::CpuBudget::cpu_limited() && detail::CpuBudget::wall_remaining().value_or(300.)>120.) {
+-                        const auto count=roots.size();
+-                        const auto* backend=dynamic_cast<const UndatedDtl*>(model.reconciliation);
+-                        if(backend && backend->supports_positive_nni_workers() && count &&
+-                           *count<=options.max_evaluations-result.evaluations) {
+-                            TimingScope scoring(TimingPhase::root_scoring);
+-                            if(!proposal_roots) {
+-                                try {proposal_roots=backend->positive_nni_worker();}
+-                                catch(const std::bad_alloc&) {}
+-                                catch(const Error& error) {if(error.code()!=ExitCode::resource) throw;}
+-                            }
+-                            if(proposal_roots)
+-                                table=proposal_roots->candidate_root_likelihoods(roots,candidate.eta,
+-                                    options.spr_scoring_workers,&result.root_eta_workers_used);
+-                        }
+-                    }
+-                    if(stop_cpu()) {retain(candidate);commit();return result;}
+-                    std::size_t root_index=0;
+-                    ProgressWork work("root_edge",ProgressWork::enabled()?roots.size():std::nullopt);
+-                    while(roots.next()) {
+-                        const auto view=roots.view();const auto& t=view.tree();
+-                        auto s=candidate.score;double eta=candidate.eta;++result.root_candidates;
+-                        const bool complete=table_root_score(table,root_index,candidate.score.objective,s) ||
+-                            root_score(t,s,eta,false,weights,&view);
+-                        if(s.objective>candidate.score.objective+1e-8) {refined_tree=t;candidate.score=s;candidate.eta=eta;}
+-                        if(!complete) {retain(candidate);commit();return result;}
+-                        work.advance();
+-                    }
+-                }
+-                std::vector<NodeId> changed;
+-                for(auto id:postorder(refined_tree)) if(id!=refined_tree.root&&(refined_tree.nodes[id].parent!=current.nodes[id].parent||refined_tree.nodes[id].children!=current.nodes[id].children||refined_tree.nodes[id].length!=current.nodes[id].length)) changed.push_back(id);
+-                const bool complete=optimize(refined_tree,candidate.score,changed,2);retain(candidate);
+-                if(!complete) {commit();return result;}
+-            }
+-        }
++        if(options.optimize_branches && !refine_shortlist(false)) {commit();return result;}
+         bool free_rate_plateau=false;
+         if(can_refit&&best.score.objective<=original_score+1e-8) {
+             // Finish the current tree's alternating optimization before
+--- a/tests/unit/spr_stream_tests.cpp
++++ b/tests/unit/spr_stream_tests.cpp
+@@ -1,6 +1,10 @@
+ #include "aioi/search.hpp"
+ #include "aioi/timing.hpp"
+ #include "aioi/error.hpp"
++#include "aioi/detail/cpu_budget.hpp"
++#include "aioi/json.hpp"
++#include <algorithm>
++#include <cmath>
+ #include <iostream>
+ #include <random>
+ #include <stdexcept>
+@@ -189,6 +193,73 @@
+            serial.topology_candidates==batched.topology_candidates,"Medium NNI result changed");
+     identical(serial.tree,batched.tree);
+ }
++// Interrupt well into the first wide scan, independent of host speed.
++double spr_clock() {
++    const auto& counts=aioi::TimingSession::current()->counters();
++    return counts[static_cast<std::size_t>(aioi::TimingCounter::spr_candidates)]>=2'000'000 ? 1. : 0.;
++}
++void adaptive_nni(unsigned tips,unsigned seed) {
++    auto tree=aioi::parse_newick(balanced(0,tips)+";",false);
++    for(auto& node:tree.nodes) if(node.parent) node.length=.01;
++    const auto species=aioi::parse_newick(balanced(0,tips/8)+";",true);
++    aioi::QualityResult quality;
++    for(const auto& name:species.leaf_labels()) quality.species[name].detection=1.;
++    std::mt19937 rng(seed);
++    std::map<std::string,std::string> mapping;
++    std::string fasta;
++    for(unsigned i=0;i<tips;++i) {
++        const auto label="g"+std::to_string(i);
++        mapping.emplace(label,"g"+std::to_string(i/8));
++        fasta+=">"+label+"\n";
++        for(unsigned j=0;j<8;++j) fasta+="ACGT"[i<8?rng()%4:(i>>(3+j))%4];
++        fasta+='\n';
++    }
++    const auto data=aioi::parse_fasta(fasta,"dna");
++    const auto sub=aioi::make_substitution(aioi::parse_model("GTR+R4",aioi::Datatype::dna),aioi::Datatype::dna);
++    aioi::SequenceLikelihood seq(data,sub);
++    aioi::UndatedDtl dtl(species,quality,mapping,{.8,0.,0.},"crown");
++    aioi::SearchModel model{seq,&dtl,0,{},{}};
++    // Isolate topology and branch work under one real R4 rate generation.
++    model.fit_sequence_parameters=[](const auto&,auto&,auto&,auto) {return true;};
++    aioi::SearchOptions options;
++    options.topology_moves="spr";
++    options.spr_expand_on_stall=options.spr_adaptive_fitting=options.spr_batching=true;
++    options.nni_batching=false;
++    options.spr_scoring_workers=4;
++    options.max_rounds=14;
++    options.max_evaluations=500'000'000;
++    options.branch_iterations=4;
++    const auto result=[&] {
++        aioi::TimingSession timing(true);
++        aioi::detail::CpuBudget budget({},aioi::detail::process_cpu_seconds,1.,spr_clock);
++        return aioi::search_joint(tree,model,options);
++    }();
++    aioi::SequenceLikelihood fresh(data,sub,false);
++    aioi::UndatedDtl other(species,quality,mapping,{.8,0.,0.},"crown");
++    const auto check=aioi::score_tree(result.tree,fresh,&other,0.);
++    expect(std::abs(check.sequence-result.score.sequence)<1e-7 &&
++           std::abs(check.reconciliation-result.score.reconciliation)<1e-7 &&
++           result.score.objective>result.starting_objective,"Lost verified adaptive incumbent");
++    std::vector<std::string> actions;
++    for(const auto& record:result.trace) actions.push_back(aioi::parse_json(record).at("action").string());
++    const auto probes=std::count(actions.begin(),actions.end(),"nni-before-global");
++    if(tips<4096) {
++        expect(!probes && !result.budget_exhausted && result.completed_neighborhoods &&
++               actions.back()=="stop","Small adaptive search must certify a normal stop without probing");
++        return;
++    }
++    const std::vector<std::string> restart{"spr-broaden","nni-before-global","spr-deferred","nni","branches",
++                                           "nni","branches","spr-broaden"};
++    expect(probes==1 && std::search(actions.begin(),actions.end(),restart.begin(),restart.end())!=actions.end(),
++           "Expected one verified NNI, one improving local restart and a mandatory wide scan");
++    // The wide prefix already contains a better SPR. A partial scan must
++    // keep it, without claiming the remaining placements were evaluated.
++    expect(actions.back()=="spr" && aioi::parse_json(result.trace.back()).at("objective").number()==result.score.objective &&
++           result.budget_exhausted && result.stop_reason=="max-wall-seconds" &&
++           result.completed_neighborhoods==0 && result.rounds==result.completed_rounds+1 &&
++           result.topology_candidates>1'000'000 && result.evaluations<=options.max_evaluations,
++           "Interrupted wide scan must retain a partial result without certification");
++}
+ void sparse_lossless_scan() {
+     // The first 128 species have one copy each. The other 128 have 31
+     // copies each, so most placements of the early cuts are impossible.
+@@ -243,6 +314,8 @@
+     fixed_nni_contenders();
+     for(unsigned tips:{249u,250u,400u}) medium_nni_shortlist(tips);
+     sparse_lossless_scan();
++    adaptive_nni(64,5);
++    adaptive_nni(4096,1);
+     std::mt19937 random(2026122202);auto tree=aioi::parse_newick("(((a,b),c),(d,(e,f)));",false);
+     for(unsigned iteration=0;iteration<300;++iteration) {
+         for(std::size_t radius:{0U,1U,2U,5U}) stream(tree,radius);

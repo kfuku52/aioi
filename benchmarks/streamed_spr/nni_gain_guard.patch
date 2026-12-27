@@ -1,0 +1,154 @@
+--- a/src/search/nni.cpp
++++ b/src/search/nni.cpp
+@@ -919,5 +919,14 @@
+     result.evaluations=1;result.evaluation_allowance=hard_ceiling;
+     ProgressSearch progress(result,model.reconciliation?(model.eta_penalty||model.eta_precision||options.mad_rooting?"penalized_joint_tree":"joint_tree_ml"):"sequence_ml");
+-    auto trace=[&](const std::string& action,std::size_t batch_size=0) {std::ostringstream out;out<<std::setprecision(17)<<"{\"schema_version\":\"0.1.0\",\"software_version\":" << json_string(software_version) << ",\"model_id\":\"search-cached-verified\",\"action\":"<<json_string(action)<<",\"evaluation\":"<<result.evaluations<<",\"objective\":";if(std::isfinite(result.score.objective)) out<<result.score.objective;else out<<"null";if(batch_size) out<<(action=="spr-batch"?",\"spr_count\":":",\"nni_count\":")<<batch_size;out<<"}";result.trace.push_back(out.str());progress_mark(action);};
++    auto trace=[&](const std::string& action,std::size_t batch_size=0,std::optional<double> probe_gain={}) {
++        std::ostringstream out;
++        out<<std::setprecision(17)<<"{\"schema_version\":\"0.1.0\",\"software_version\":"<<json_string(software_version)
++           <<",\"model_id\":\"search-cached-verified\",\"action\":"<<json_string(action)
++           <<",\"evaluation\":"<<result.evaluations<<",\"objective\":";
++        if(std::isfinite(result.score.objective)) out<<result.score.objective;else out<<"null";
++        if(batch_size) out<<(action=="spr-batch"?",\"spr_count\":":",\"nni_count\":")<<batch_size;
++        if(probe_gain) out<<",\"nni_probe_gain\":"<<*probe_gain;
++        out<<"}";result.trace.push_back(out.str());progress_mark(action);
++    };
+     trace("initial");
+     auto stop_cpu=[&] {
+@@ -2716,14 +2725,20 @@
+            options.max_evaluations-result.evaluations>=2*current.nodes.size()*current.nodes.size()) {
+             trace("nni-before-global");
+-            if(!refine_shortlist(true)) {commit();return result;}
++            // The entry winner may already be a scored NNI. Keep its tree,
++            // lengths, score and eta while refining copies of the prefix.
++            // All work stays charged, even on an interrupted probe.
++            auto entry=best;
++            double gain=0.;
++            if(!refine_shortlist(true)) {best=std::move(entry);commit();return result;}
+             if(best.action=="nni") {
+                 JointScore verified;
+-                if(!evaluate(best.tree,verified)) {commit();return result;}
++                if(!evaluate(best.tree,verified) || stop_cpu()) {best=std::move(entry);commit();return result;}
+                 if(!std::isfinite(verified.objective) ||
+                    std::abs(verified.objective-best.score.objective)>1e-7)
+                     throw Error(ExitCode::numerical,"Early NNI failed joint verification");
+-                best.score=verified;
+-                if(verified.objective>original_score+1e-8) {
+-                    trace("spr-deferred");
++                gain=verified.objective-original_score;
++                if(gain>=0.1) {
++                    best.score=verified;
++                    trace("spr-deferred",0,gain);
+                     commit();
+                     if(!refit_after_move()) return result;
+@@ -2732,7 +2747,7 @@
+                     continue;
+                 }
+-                best={current,result.score,"none",model.eta};
+             }
+-            trace("nni-before-global-miss");
++            best=std::move(entry);
++            trace("nni-before-global-miss",0,gain);
+         }
+         // Fixed branches give SPR and NNI comparable scores in this
+--- a/tests/unit/spr_stream_tests.cpp
++++ b/tests/unit/spr_stream_tests.cpp
+@@ -199,7 +199,24 @@
+     return counts[static_cast<std::size_t>(aioi::TimingCounter::spr_candidates)]>=2'000'000 ? 1. : 0.;
+ }
+-void adaptive_nni(unsigned tips,unsigned seed) {
++// The uniform fixtures broaden after three local rounds. Stop either
++// inside refinement or on the first SPR cursor advance following it.
++enum class ProbeCase { ordinary, trigger, interrupted, rollback };
++template<bool during>
++double probe_clock() {
++    const auto& counts=aioi::TimingSession::current()->counters();
++    if(counts[static_cast<std::size_t>(aioi::TimingCounter::nni_candidates)]<4*8188) return 0.;
++    if constexpr(during) {
++        static unsigned reads=0;
++        return ++reads>=300 ? 1. : 0.;
++    }
++    const auto visits=counts[static_cast<std::size_t>(aioi::TimingCounter::spr_candidates)];
++    static const auto before=visits;
++    return visits>before ? 1. : 0.;
++}
++void adaptive_nni(unsigned tips,unsigned seed,ProbeCase test=ProbeCase::ordinary) {
++    const bool uniform=test!=ProbeCase::ordinary;
+     auto tree=aioi::parse_newick(balanced(0,tips)+";",false);
+-    for(auto& node:tree.nodes) if(node.parent) node.length=.01;
++    for(auto& node:tree.nodes) if(node.parent)
++        node.length=uniform && (!node.leaf() || std::stoul(node.label.substr(1))>=8) ? 0. : .01;
+     const auto species=aioi::parse_newick(balanced(0,tips/8)+";",true);
+     aioi::QualityResult quality;
+@@ -212,5 +229,5 @@
+         mapping.emplace(label,"g"+std::to_string(i/8));
+         fasta+=">"+label+"\n";
+-        for(unsigned j=0;j<8;++j) fasta+="ACGT"[i<8?rng()%4:(i>>(3+j))%4];
++        for(unsigned j=0;j<8;++j) fasta+="ACGT"[i<8?rng()%4:uniform?0:(i>>(3+j))%4];
+         fasta+='\n';
+     }
+@@ -232,5 +249,7 @@
+     const auto result=[&] {
+         aioi::TimingSession timing(true);
+-        aioi::detail::CpuBudget budget({},aioi::detail::process_cpu_seconds,1.,spr_clock);
++        const auto clock=test==ProbeCase::interrupted ? probe_clock<true> :
++                         test==ProbeCase::rollback ? probe_clock<false> : spr_clock;
++        aioi::detail::CpuBudget budget({},aioi::detail::process_cpu_seconds,1.,clock);
+         return aioi::search_joint(tree,model,options);
+     }();
+@@ -249,15 +268,36 @@
+         return;
+     }
+-    const std::vector<std::string> restart{"spr-broaden","nni-before-global","spr-deferred","nni","branches",
+-                                           "nni","branches","spr-broaden"};
+-    expect(probes==1 && std::search(actions.begin(),actions.end(),restart.begin(),restart.end())!=actions.end(),
+-           "Expected one verified NNI, one improving local restart and a mandatory wide scan");
+-    // The wide prefix already contains a better SPR. A partial scan must
+-    // keep it, without claiming the remaining placements were evaluated.
+-    expect(actions.back()=="spr" && aioi::parse_json(result.trace.back()).at("objective").number()==result.score.objective &&
+-           result.budget_exhausted && result.stop_reason=="max-wall-seconds" &&
++    expect(probes==1 && result.budget_exhausted && result.stop_reason=="max-wall-seconds" &&
+            result.completed_neighborhoods==0 && result.rounds==result.completed_rounds+1 &&
+-           result.topology_candidates>1'000'000 && result.evaluations<=options.max_evaluations,
+-           "Interrupted wide scan must retain a partial result without certification");
++           result.evaluations<=options.max_evaluations &&
++           aioi::parse_json(result.trace.back()).at("objective").number()==result.score.objective,
++           "An interrupted scan must keep its incumbent without certification");
++    const auto start=std::find(actions.begin(),actions.end(),"nni-before-global");
++    const auto index=static_cast<std::size_t>(start-actions.begin());
++    const auto entry=aioi::parse_json(result.trace.at(index));
++    const auto decision=aioi::parse_json(result.trace.at(index+1));
++    const double retained=result.score.objective-entry.at("objective").number();
++    expect(decision.at("evaluation").number()>entry.at("evaluation").number(),"Uncharged NNI probe");
++    if(test==ProbeCase::interrupted) {
++        expect(actions.at(index+1)=="nni" && std::abs(retained-.04736905669)<1e-7,
++               "Interrupted probe replaced the original NNI winner");
++        return;
++    }
++    const auto gain=decision.at("nni_probe_gain").number();
++    expect(decision.at("objective").number()==entry.at("objective").number(),"Published tentative score");
++    if(test==ProbeCase::trigger) {
++        const std::vector<std::string> restart{"spr-broaden","nni-before-global","spr-deferred","nni","branches",
++                                               "spr","branches","spr-broaden"};
++        expect(gain>=.1 && std::search(actions.begin(),actions.end(),restart.begin(),restart.end())!=actions.end() &&
++               result.topology_candidates>1'000'000,"Expected one local improvement then mandatory wide SPR");
++    } else {
++        expect(actions.at(index+1)=="nni-before-global-miss" && gain>0 && gain<.1,"Unexpected deferral");
++        if(test==ProbeCase::rollback)
++            expect(actions.back()=="nni" && retained<gain && std::abs(retained-.00804680385)<1e-7,
++                   "Miss failed to restore the original NNI with its original lengths");
++        else
++            expect(actions.back()=="spr" && retained>gain && result.topology_candidates>1'000'000,
++                   "A small NNI displaced the better wide SPR");
++    }
+ }
+ void sparse_lossless_scan() {
+@@ -317,4 +357,7 @@
+     adaptive_nni(64,5);
+     adaptive_nni(4096,1);
++    adaptive_nni(4096,3,ProbeCase::trigger);
++    adaptive_nni(4096,3,ProbeCase::interrupted);
++    adaptive_nni(4096,4,ProbeCase::rollback);
+     std::mt19937 random(2026122202);auto tree=aioi::parse_newick("(((a,b),c),(d,(e,f)));",false);
+     for(unsigned iteration=0;iteration<300;++iteration) {
