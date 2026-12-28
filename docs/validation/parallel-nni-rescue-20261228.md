@@ -1,10 +1,51 @@
-# Parallel NNI stall rescue trial, 28 December 2026
+# Parallel NNI stall rescue trial, 28–29 December 2026 (JST)
 
-Apply `benchmarks/streamed_spr/r4_plateau_acceleration.patch` to the supplied
-tree, then `benchmarks/streamed_spr/parallel_nni_rescue.patch`. No probe patch
+Both Release builds used 0.1.69-dev (`eeddd769`) with
+`benchmarks/streamed_spr/r4_plateau_acceleration.patch`. The trial added
+`benchmarks/streamed_spr/parallel_nni_rescue.patch` (`c71e4f5b`). No probe patch
 is needed. The [terminal-work report](nni-terminal-work-20261227.md) describes
 why all 40 X1-A proposals still need the full sweep. The supplied 806–825 s
-at 2.68–2.94 cores motivates this trial. No 10k speedup has been measured here.
+at 2.68–2.94 cores motivated this trial.
+
+## X1-A restart at 10,000 tips
+
+Each configuration had one independent run on a shared Mac (M2 Max).
+The single simulated X1-A case had 1,000 species, 10,000 tips and 768 amino
+acid sites (768 patterns). The fixed-root LG+R4 DTLX restart used the supplied
+ML end tree and parameters with eta fixed at 0.5456547078172163.
+
+```text
+--freerate-restart --freerate-scale-step off --topology-moves nni
+--sequence-seed off --threads 8 --seed 0 --max-evaluations 1000000000000
+--max-rounds 6 --root-support off --traceback-mode off
+```
+
+Rows follow execution order. The three consecutive runs on 29 December used
+the same trial binary. Wall and CPU times cover whole runs without summing
+lane timings. Peak RSS is the maximum resident set size from `/usr/bin/time -l`.
+
+| Date | Configuration | Wall (s) | CPU (s) | Peak RSS (GiB) |
+| --- | --- | ---: | ---: | ---: |
+| 28 Dec | Plateau only | 1609.36 | 4922.09 | 7.21 |
+| 29 Dec | Trial, requested 2 | 1254.31 | 4790.17 | 11.73 |
+| 29 Dec | Trial, unset (serial) | 1606.55 | 4924.62 | 6.80 |
+| 29 Dec | Trial, requested 4 | 1165.66 | 4894.66 | 22.34 |
+
+Parallel lanes consumed 40/40 proposals at each requested width. Relative
+to the unset run, wall time fell 21.9% at width 2 and 27.44% at width 4.
+Moving from width 2 to 4 saved 88.65 s and increased peak RSS by 10.61 GiB.
+
+All runs (4/4) stopped at `free-rate-small-continuous-gain` after five rounds
+with exit 0. There were no failures, partial runs, timeouts or missing rows.
+The tree with branch lengths, trace hashes, model, scores, search,
+`substitution_Q` and reconciliation state digest matched exactly. Each run
+recorded 9,382,241 evaluations, 678,344 updates and `J = -4198557.5557076065`.
+Raw unrooted RF was 14 to truth and zero between every pair of runs.
+
+This restart cannot establish convergence from other starts or predict speed
+on other platforms, in end-to-end SPR, in transfer-positive cases or in
+production. Parallel rescue remains experimental with no default change.
+The separate standing JC refresh is in `lg-ml-panels-20261229.md`.
 
 ## Admission and accounting
 
@@ -71,7 +112,9 @@ ctest --test-dir "$build" --parallel 6 --output-on-failure
 AIOI_TRIAL_NNI_RESCUE_WORKERS=4 ctest --test-dir "$build" --parallel 6 --output-on-failure
 ```
 
-Both runs passed 88/88 with no skips or failures. The 100 compiler
+CTest passed 88/88 on the plateau-only build, 88/88 on the trial with
+`AIOI_TRIAL_NNI_RESCUE_WORKERS` unset and 88/88 on the trial with width 4
+requested. Neither trial run had skips or failures. The 100 compiler
 warnings matched the plateau-only build by file and message. The detailed test logs
 include the existing CMP0054 developer warning in `version_contract.cmake`
 and expected validation fixture warnings. Strict forward and reverse apply,
@@ -123,9 +166,3 @@ eight Brent iterations, six rounds maximum and a 10^12 evaluation cap.
   values matched bitwise across two NNI trees and 128 sampled coordinates,
   including packed derivatives, endpoints, interior trials and native root
   verification. Reported team sizes matched the caps.
-
-The parent benchmark will compare plateau-only, unset, 2 and 4
-on the complete X1-A restart, checking all 40 rescues, fitted parameters,
-tree, trace, score components, counts, stop, wall time, CPU and peak RSS.
-These local controls cover the tested Apple ARM Release build. Other
-platforms and the full 10k fit remain unmeasured.
