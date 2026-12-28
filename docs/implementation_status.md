@@ -1,3 +1,23 @@
+## 29 December 2026 JST · Native LG+R4 SPR rechecks · 0.1.71-dev
+
+The [paired ML results and regression controls](validation/lg-ml-panels-20261229.md)
+cover parts of M4/M6 for LG+R4 (RQ-08), large CPU searches (RQ-09,
+RQ-10), tree and budget reporting (RQ-11, RQ-14) and native builds,
+tests and installation (RQ-12, RQ-20). Native Release CTest passed 93/93
+at each of `38a673bf`, `8ee86c89` and the merged `79d2c88c`.
+At `79d2c88c`, the Mac Debug build with ASan/UBSan and `-O1` passed
+the targeted `spr_boundary` CTest (1/1) in 1235.55 s.
+
+At `8ee86c89`, an exact conflict on zero-length edges can save a full
+sequence recheck without changing the joint charge. The direct regression
+skipped 12/12 certified rechecks and kept 12/12 protected and 12/12
+ambiguous-model rechecks. The two installed 0.1.70-dev builds optimized
+branches on two 10,000-tip simulations with fixed roots and η = 0.
+All four pairs agreed on scores, trees and RF. Full sequence calls fell
+from 226,992 to 86,116 and total wall time from 2461.14 to 1706.76 s
+(30.65%) on the shared M2 Max. All 8/8 runs were partial at 32,021,000
+evaluations (exit 6). Convergence remains unmeasured.
+
 ## 27 December 2026 JST · FreeRate restart and LG+R4 screening · 0.1.65-dev
 
 M4/M6 checks cover [AIOI_SPEC 0.3.0](../AIOI_SPEC.md) RQ-05, RQ-06 and

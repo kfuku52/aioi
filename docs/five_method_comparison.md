@@ -1,3 +1,29 @@
+## 29 December 2026 JST · GeneRax 2.1.3 and aioi 0.1.71-dev
+
+The [fresh comparison](validation/lg-ml-panels-20261229.md) used the
+installed build of `79d2c88c` on the shared M2 Max. All 560/560 fits
+succeeded across 112 common groups from 20 families. Counts for reuse,
+partial results, timeouts, failures and missing runs were all zero.
+A sanitizer test ran concurrently, so timings are descriptive only.
+
+JC DNA searches shared the NJ start, ML, SPR radius 5, one worker and
+a 60 s wall ceiling per fit. Stopping rules differed. aioi allowed 500,000
+evaluations and 100 rounds with K = 24. The protocol did not match consumed
+time or likelihood evaluation counts. Means weight families equally.
+RF is normalized and unrooted. η MAE uses known truth only.
+
+| Method | Success | RF | Quartet error | Wall s | Peak RSS MiB | η MAE |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 112/112 | 0.1300 | 0.0628 | 0.1868 | 11.0196 | — |
+| GeneRax DTL | 112/112 | 0.0981 | 0.0466 | 0.1911 | 11.0765 | — |
+| aioi DL | 112/112 | 0.1336 | 0.0667 | 0.2833 | 7.4353 | — |
+| aioi DTL | 112/112 | 0.1046 | 0.0510 | 0.2565 | 7.6381 | — |
+| aioi DTLX | 112/112 | 0.0866 | 0.0426 | 0.6304 | 9.6021 | 0.1716 |
+
+Fresh runs on 28 December JST at `eeddd769`, `38a673bf` and `8ee86c89`
+each succeeded on 560/560 fits and matched the merged run on tree digests,
+accuracy metrics, η and objectives. JC cannot exercise protein LG+R4.
+
 ## 27 December 2026 JST · FreeRate restart and LG+R4 screening · 0.1.65-dev
 
 **GeneRax 2.1.3 and aioi 0.1.65-dev completed 560/560 fresh fits in each
