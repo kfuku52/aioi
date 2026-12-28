@@ -1,0 +1,240 @@
+diff --git a/include/aioi/likelihood.hpp b/include/aioi/likelihood.hpp
+index 4feed44..d80ceb2 100644
+--- a/include/aioi/likelihood.hpp
++++ b/include/aioi/likelihood.hpp
+@@ -161,2 +161,4 @@ private:
+     using NniRecheckBlocks=std::array<std::unique_ptr<SequenceLikelihood>,4>;
++    std::unique_ptr<SequenceLikelihood> rescue_workspace(unsigned limit) const;
++    void note_rescue_workers(unsigned workers);
+     std::unique_ptr<SequenceLikelihood> make_nni_recheck_full_width() const;
+diff --git a/src/search/nni.cpp b/src/search/nni.cpp
+index 4ecb4c7..a237d1d 100644
+--- a/src/search/nni.cpp
++++ b/src/search/nni.cpp
+@@ -1,2 +1,4 @@
+ #include <cstdlib>
++#include <cstdio>
++#include <string_view>
+ #include <map>
+@@ -942,10 +944,11 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
+     };
+-    auto optimize=[&](Tree& current,JointScore& current_score,const std::vector<NodeId>& ids,unsigned passes) {
++    auto optimize_impl=[&options,&evaluation_limit_reason](SequenceLikelihood& workspace,SearchResult& charges,
++            auto&& stopped,auto&& verify,Tree& current,JointScore& current_score,const std::vector<NodeId>& ids,unsigned passes) {
+         TimingScope timing(TimingPhase::branch_optimization);
+         ProgressPhase progress_phase("branch_optimization");
+-        if(stop_cpu()) return false;
+-        auto branch_scope=seq.branch_scope(current);
++        if(stopped()) return false;
++        auto branch_scope=workspace.branch_scope(current);
+         EdgeLikelihood profile;
+         std::vector<double> trial_scratch;
+-        const bool pack_trials=!options.mad_rooting && seq.pack_branch_trials();
++        const bool pack_trials=!options.mad_rooting && workspace.pack_branch_trials();
+         const bool reuse_endpoints=MemoryBudget::current()==nullptr;
+@@ -960,6 +963,6 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
+             for(auto id:ids) {
+-                if(stop_cpu()) return false;
++                if(stopped()) return false;
+                 if(id==current.root) continue;
+                 const double original=current.nodes[id].length.value_or(.1);
+-                seq.prepare_edge_likelihood(current,id,profile);
++                workspace.prepare_edge_likelihood(current,id,profile);
+                 const detail::BranchTrials trials(profile,pack_trials?&trial_scratch:nullptr);
+@@ -969,3 +972,3 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
+                     // Reserve one full BEAGLE verification for the best proposal.
+-                    if(result.evaluations+1>=options.max_evaluations || detail::CpuBudget::expired()) {result.budget_exhausted=true;result.stop_reason=evaluation_limit_reason();return false;}
++                    if(charges.evaluations+1>=options.max_evaluations || detail::CpuBudget::expired()) {charges.budget_exhausted=true;charges.stop_reason=evaluation_limit_reason();return false;}
+                     if(cached) objective=*cached;
+@@ -978,3 +981,3 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
+                     }
+-                    ++result.evaluations;progress_poll();
++                    ++charges.evaluations;progress_poll();
+                     if(objective>best_objective+1e-8) {best_length=length;best_objective=objective;}
+@@ -990,4 +993,4 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
+                     for(unsigned iteration=0;iteration<12;++iteration) {
+-                        if(result.evaluations+1>=options.max_evaluations || detail::CpuBudget::expired()) {complete=false;result.budget_exhausted=true;result.stop_reason=evaluation_limit_reason();break;}
+-                        const auto d=trials.derivatives(x);++result.evaluations;progress_poll();
++                        if(charges.evaluations+1>=options.max_evaluations || detail::CpuBudget::expired()) {complete=false;charges.budget_exhausted=true;charges.stop_reason=evaluation_limit_reason();break;}
++                        const auto d=trials.derivatives(x);++charges.evaluations;progress_poll();
+                         const double objective=d[0]+current_score.reconciliation+current_score.parameter_prior;
+@@ -1019,3 +1022,3 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
+                     for(unsigned iteration=0;iteration<8;++iteration) {
+-                        if(result.evaluations+1>=options.max_evaluations || detail::CpuBudget::expired()) break;
++                        if(charges.evaluations+1>=options.max_evaluations || detail::CpuBudget::expired()) break;
+                         std::optional<std::array<double,2>> mad;
+@@ -1027,3 +1030,3 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
+                         const auto d=trials.derivatives(x);
+-                        ++result.evaluations;progress_poll();
++                        ++charges.evaluations;progress_poll();
+                         timing_count(TimingCounter::mad_newton_iterations);
+@@ -1075,7 +1078,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
+                     TimingScope verification_timing(TimingPhase::branch_coordinate_verify);
+-                    seq.set_branch_length(current,id,best_length);JointScore verified;
+-                    if(!evaluate(current,verified,&current_score)) {seq.set_branch_length(current,id,original);return false;}
++                    workspace.set_branch_length(current,id,best_length);JointScore verified;
++                    if(!verify(current,verified,&current_score)) {workspace.set_branch_length(current,id,original);return false;}
+                     if(std::isfinite(verified.objective)&&std::abs(verified.objective-best_objective)>1e-7) throw Error(ExitCode::numerical,"Edge likelihood failed full BEAGLE verification");
+-                    if(verified.objective>current_score.objective+1e-8) {current_score=verified;++result.branch_updates;}
+-                    else seq.set_branch_length(current,id,original);
++                    if(verified.objective>current_score.objective+1e-8) {current_score=verified;++charges.branch_updates;}
++                    else workspace.set_branch_length(current,id,original);
+                 }
+@@ -1088,2 +1091,5 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
+     };
++    auto optimize=[&](Tree& current,JointScore& current_score,const std::vector<NodeId>& ids,unsigned passes) {
++        return optimize_impl(seq,result,stop_cpu,evaluate,current,current_score,ids,passes);
++    };
+     auto all_branches=[&](unsigned passes) {
+@@ -3088,3 +3094,79 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
+             }
+-            for(auto i:rescue) {
++            std::size_t consumed=0;
++            const char* request=std::getenv("AIOI_TRIAL_NNI_RESCUE_WORKERS");
++            const std::string_view flag=request?request:"";
++            const unsigned width=flag=="2"?2u:flag=="4"?4u:0u;
++            auto parallel_rescue=[&] {
++                if(options.topology_moves!="nni" || !options.stream_nni || options.root_search!="fixed" ||
++                   options.mad_rooting || model.local_msc || options.automatic_round_allowance ||
++                   MemoryBudget::current() || detail::CpuBudget::cpu_limited() || detail::CpuBudget::wall_remaining() ||
++                   options.spr_scoring_workers<width || rescue.size()<width || result.evaluations>=options.max_evaluations)
++                    return;
++                // One pass: 12 Newton, 2 boundaries, Brent's two endpoints,
++                // possible midpoint and iterations, then one verification.
++                const auto per_node=(options.max_evaluations-result.evaluations)/rescue.size()/current.nodes.size();
++                if(per_node<18 || options.branch_iterations>per_node-18) return;
++                auto* timing=TimingSession::current();
++                auto refine=[&optimize_impl,profile=bool(timing)](SequenceLikelihood& local,Tree proposal,JointScore score) {
++                    TimingSession session(profile);
++                    SearchResult work;
++                    auto verify=[&](const Tree& t,JointScore& checked,const JointScore* same) {
++                        checked=*same;
++                        checked.sequence=local.evaluate(t);
++                        checked.update_objective();
++                        ++work.evaluations;
++                        return true;
++                    };
++                    if(!optimize_impl(local,work,[]{return false;},verify,proposal,score,postorder(proposal),1))
++                        throw std::logic_error("Incomplete admitted NNI rescue");
++                    work.tree=std::move(proposal);
++                    work.score=score;
++                    return std::pair{std::move(work),session.worker_metrics()};
++                };
++                std::array<std::unique_ptr<SequenceLikelihood>,4> lanes;
++                for(unsigned i=0;i<width;++i) {
++                    lanes[i]=seq.rescue_workspace(std::min(8u,options.spr_scoring_workers)/width);
++                    if(!lanes[i]) return;
++                }
++                seq.release_workspace(); // No extra idle slab during the trial.
++                ProgressPhase phase("branch_optimization");
++                ProgressWork progress_rescue("candidate",rescue.size());
++                while(consumed<rescue.size()) {
++                    const auto count=std::min<std::size_t>(width,rescue.size()-consumed);
++                    // Futures join before lane destruction, including launch failures.
++                    std::array<std::future<std::pair<SearchResult,TimingSession::WorkerMetrics>>,4> jobs;
++                    for(unsigned i=0;i<count;++i) {
++                        const auto& c=ranked[rescue[consumed+i]];
++                        // Copy view (including fitted trees) on the owner thread.
++                        jobs[i]=std::async(std::launch::async,refine,std::ref(*lanes[i]),view(c),c.score);
++                    }
++                    unsigned used=0;
++                    for(unsigned i=0;i<count;++i) {
++                        if(ProgressWork::enabled())
++                            while(jobs[i].wait_for(std::chrono::milliseconds(250))!=std::future_status::ready) progress_poll();
++                        auto [work,metrics]=jobs[i].get();
++                        const auto& c=ranked[rescue[consumed]];
++                        retain(Candidate{work.score,c.eta,c.action,std::make_unique<Tree>(std::move(work.tree))});
++                        result.evaluations+=work.evaluations;
++                        result.branch_updates+=work.branch_updates;
++                        ++result.rescue_candidates;
++                        ++consumed;
++                        used+=lanes[i]->branch_rescore_workers_used();
++                        seq.note_rescue_workers(used);
++                        if(timing) timing->merge_worker(metrics,used);
++                        progress_rescue.advance();
++                    }
++                }
++            };
++            if(width) {
++                // Retain can allocate, so advance the prefix only after it succeeds.
++                try {parallel_rescue();}
++                catch(const std::bad_alloc&) {}
++                catch(const std::system_error&) {}
++                std::fprintf(stderr,"aioi: nni_rescue requested=%u workers=%u consumed=%zu total=%zu\n",
++                             width,consumed?width:0u,consumed,rescue.size());
++            }
++            // Only the consumed prefix is charged. Retry any untouched suffix.
++            for(;consumed<rescue.size();++consumed) {
++                const auto i=rescue[consumed];
+                 auto& candidate=ranked[i];++result.rescue_candidates;
+diff --git a/src/sequence/likelihood.cpp b/src/sequence/likelihood.cpp
+index 3c5834b..e798b56 100644
+--- a/src/sequence/likelihood.cpp
++++ b/src/sequence/likelihood.cpp
+@@ -688,2 +688,4 @@ public:
+             sites_=sites;
++            slices_=workers;
++            workers=std::min(workers,static_cast<unsigned>(threads_.size()+1));
+             active_=workers;
+@@ -716,3 +718,8 @@ private:
+     void run(std::size_t number) {
+-        const auto first=number*sites_/active_, last=(number+1)*sites_/active_;
++        // A rescue team can be smaller than the original partition count.
++        // Keep identical site ranges, including representative reuse boundaries.
++        for(;number<slices_;number+=active_) run_slice(number);
++    }
++    void run_slice(std::size_t number) {
++        const auto first=number*sites_/slices_, last=(number+1)*sites_/slices_;
+         if(outside_) {
+@@ -770,3 +777,3 @@ private:
+     bool stopping_=false;
+-    unsigned active_=0, pending_=0, states_=0;
++    unsigned active_=0, pending_=0, states_=0, slices_=0;
+     std::size_t generation_=0,sites_=0;
+@@ -1752,2 +1759,3 @@ struct SequenceLikelihood::Impl {
+     unsigned branch_rescore_workers_used = 1;
++    unsigned branch_thread_limit = std::numeric_limits<unsigned>::max();
+     unsigned nni_rescore_workers_used = 1;
+@@ -2446,3 +2454,3 @@ struct SequenceLikelihood::Impl {
+                 if(!branch_workers) branch_workers=std::make_unique<BranchRescoreWorkers>();
+-                branch_workers->prepare(workers);
++                branch_workers->prepare(std::min(workers,branch_thread_limit));
+                 branch_rows.clear();
+@@ -2786,4 +2794,5 @@ struct SequenceLikelihood::Impl {
+             }
+-            branch_rescore_workers_used=std::max(branch_rescore_workers_used,workers);
+-            if(auto* timing=TimingSession::current()) timing->note_concurrency(workers);
++            const auto used=std::min(workers,branch_thread_limit);
++            branch_rescore_workers_used=std::max(branch_rescore_workers_used,used);
++            if(auto* timing=TimingSession::current()) timing->note_concurrency(used);
+         }
+@@ -2849,3 +2858,3 @@ struct SequenceLikelihood::Impl {
+             if(!branch_workers) branch_workers=std::make_unique<BranchRescoreWorkers>();
+-            branch_workers->prepare(OutsidePath::workers);
++            branch_workers->prepare(std::min(OutsidePath::workers,branch_thread_limit));
+             return branch_workers->ordered_workers();
+@@ -5709,2 +5718,17 @@ unsigned SequenceLikelihood::nni_rescore_workers_used() const { return impl_->nn
+ void SequenceLikelihood::release_workspace() noexcept {impl_->release_workspace();}
++std::unique_ptr<SequenceLikelihood> SequenceLikelihood::rescue_workspace(unsigned limit) const {
++    if(!impl_->shared_root || impl_->block_patterns || !impl_->compact_native_tips ||
++       !Impl::eligible_cherry_model(impl_->substitution) || !ordered_scale_group_environment() ||
++       impl_->taxa.size()>10000 || pattern_count()>768) return {};
++    // Only immutable observations are shared. Preserve the caller's kernel
++    // choices (notably packed LG trials), limiting physical helpers separately.
++    auto copy=std::make_unique<Impl>(impl_->pattern_storage,impl_->substitution,true,true,0);
++    copy->branch_thread_limit=limit;
++    auto owner=std::unique_ptr<SequenceLikelihood>(new SequenceLikelihood(std::move(copy)));
++    owner->set_model_fit_workers(impl_->fit_threads_requested);
++    return owner;
++}
++void SequenceLikelihood::note_rescue_workers(unsigned workers) {
++    impl_->branch_rescore_workers_used=std::max(impl_->branch_rescore_workers_used,workers);
++}
+ void SequenceLikelihood::update_site_categories(const Model& model,const SubstitutionParameters& parameters) {
+@@ -5866,3 +5890,5 @@ void SequenceLikelihood::prepare_edge_likelihood(const Tree& tree,NodeId edge,Ed
+             impl_->branch_workers->dispatch(workers,static_cast<unsigned>(n),s.rates,count,{},batch);
+-            if(auto* session=TimingSession::current()) session->note_concurrency(workers);
++            const auto used=std::min(workers,impl_->branch_thread_limit);
++            if(used<workers) impl_->branch_rescore_workers_used=std::max(impl_->branch_rescore_workers_used,used);
++            if(auto* session=TimingSession::current()) session->note_concurrency(used);
+         }
