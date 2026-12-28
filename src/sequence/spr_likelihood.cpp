@@ -21,6 +21,9 @@
 #include <cstdint>
 #include <numbers>
 #include <numeric>
+#ifdef AIOI_TEST_SPR_PANEL_PROBE
+#include "spr_panel_probe.hpp"
+#endif
 #if defined(__linux__)
 #include <cerrno>
 #include <limits>
@@ -52,6 +55,12 @@
 
 namespace aioi::detail {
 namespace {
+#ifdef AIOI_TEST_SPR_PANEL_PROBE
+namespace panel_storage = panel_test;
+#else
+namespace panel_storage = std;
+#endif
+
 // One team per scan batch. Reuse it across the preparation and scoring
 // of each site block so a wide pass does not spawn threads for every block.
 class SiteBlockWorkers {
@@ -663,7 +672,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
     bool identity_projection=false,has_zero_edge=false;
     bool transfer_lg=false;
     struct Component {NodeId top,tip;};
-    std::vector<Component> components;
+    panel_storage::vector<Component> components;
     unsigned zero_classes=0; // Bit mask published only after transfer guard admission.
 #if AIOI_GNU_X86_ORDERED_PROTEIN_SPR
     bool fused_protein_projection=false;
@@ -697,7 +706,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
 #endif
     using Penalty=std::array<PenaltyValue,codes>;
     bool target_ready=false;
-    std::vector<unsigned char> target_hint;
+    panel_storage::vector<unsigned char> target_hint;
     std::vector<NodeId> context_root;
     struct Cut {
         NodeId node,anchor;
@@ -765,7 +774,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
     // On the path above a suppressed parent only the inside changes.
     // Share the opposite projections across cuts in one local site pass.
     bool local_reuse=false;
-    std::vector<std::size_t> opposite_row;
+    panel_storage::vector<std::size_t> opposite_row;
     std::vector<Site<States>> opposite_half;
     std::size_t current_cut=0;
 
@@ -883,7 +892,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         constexpr std::size_t capacity=(160ull<<20)/sizeof(Site<States>);
         if(!blocks || blocks>capacity/block) return;
         const auto sites=blocks*block;
-        if(!measured_paths) measured_paths=std::make_unique_for_overwrite<Site<States>[]>(capacity);
+        if(!measured_paths) measured_paths=panel_storage::make_unique_for_overwrite<Site<States>[]>(capacity);
         std::size_t offset=0;
         for(auto& cut:cuts) {
             std::size_t rows=1;
@@ -1154,7 +1163,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             return {power,std::max(power,inside)};
         }
     };
-    std::vector<PathScale> scales;
+    panel_storage::vector<PathScale> scales;
     std::vector<unsigned char> protected_edges;
     // The source subtree peak and the worst path inside it depend only
     // on this immutable generation. Fused edges still need a fresh walk.
@@ -1201,7 +1210,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             // Record one tip reachable *below* each node by zero edges
             // and the top of its entire component. Publish both together.
             try {
-                std::vector<Component> index(order.size());
+                panel_storage::vector<Component> index(order.size());
                 std::size_t visited=0;
                 for(auto id:order) {
                     if(visited++%256==0 && CpuBudget::expired()) return false;
@@ -1598,7 +1607,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
     void prepare_scale_cache() {
         const auto slabs=(patterns.masks.size()+block-1)/block;
         if(!source_scales && slabs<=(256ull<<20)/sizeof(PathScale)/full.size()) {
-            try {source_scales=std::make_unique_for_overwrite<PathScale[]>(slabs*full.size());}
+            try {source_scales=panel_storage::make_unique_for_overwrite<PathScale[]>(slabs*full.size());}
             catch(const std::bad_alloc&) {} // Keep the ordinary block buffer.
         }
     }

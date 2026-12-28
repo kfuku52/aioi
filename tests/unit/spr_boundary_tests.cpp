@@ -1,4 +1,5 @@
 #include "spr_boundary.hpp"
+#include "spr_panel_probe.hpp"
 #include "aioi/detail/dtl_graft.hpp"
 #include "aioi/detail/spr_dtl_neighborhood.hpp"
 #include "spr_clade.hpp"
@@ -8,49 +9,7 @@
 #include <cmath>
 #include <iostream>
 #include <random>
-#include <cstdlib>
 #include <new>
-
-// Only the coordinator allocates optional panel storage. Observe the
-// actual requests and deny a single one without changing worker behavior.
-namespace panel_test {
-struct Probe {
-    enum Fault { none, scales, hints, measured, outside, scale_cache, components };
-    static inline thread_local Probe* active=nullptr;
-    Fault fault;
-    std::size_t nodes,patterns;
-    bool bank=false,shared=false,indexed=false,denied=false;
-    Probe(Fault f,std::size_t n,std::size_t sites):fault(f),nodes(n),patterns(sites) {active=this;}
-    ~Probe() {active=nullptr;}
-    void inspect(std::size_t bytes) {
-        // A whole number of LG sites fits in the 160 MiB allocation.
-        const bool rows=bytes>(159u<<20) && bytes<=(160u<<20);
-        bank|=rows;
-        // The shared ancestor index is allocated after the measured rows.
-        const bool index=bank && bytes==nodes*sizeof(std::size_t);
-        shared|=index;
-        const bool table=bytes>=nodes*patterns && bytes<=(nodes+15)*patterns;
-        const bool all_scales=bytes==nodes*patterns*2*sizeof(int);
-        indexed|=bytes==nodes*2*sizeof(aioi::NodeId);
-        if(!denied && (fault==scales || (fault==hints && table) || (fault==scale_cache && all_scales) ||
-                       (fault==components && indexed) ||
-                       (fault==measured && rows) || (fault==outside && index))) {
-            denied=true;
-            throw std::bad_alloc();
-        }
-    }
-};
-}
-void* operator new(std::size_t bytes) {
-    if(auto* p=panel_test::Probe::active) p->inspect(bytes);
-    if(auto* p=std::malloc(bytes?bytes:1)) return p;
-    throw std::bad_alloc();
-}
-void* operator new[](std::size_t bytes) {return ::operator new(bytes);}
-void operator delete(void* p) noexcept {std::free(p);}
-void operator delete[](void* p) noexcept {std::free(p);}
-void operator delete(void* p,std::size_t) noexcept {std::free(p);}
-void operator delete[](void* p,std::size_t) noexcept {std::free(p);}
 
 namespace {
 using namespace aioi;
@@ -1516,6 +1475,11 @@ void transfer_lg(const Fixture& x,bool zero_class) {
     }
     {
         Probe probe(Probe::scales,tree.nodes.size(),patterns.masks.size());
+        // A temporary buffer like stable_sort's must leave the panel fault armed.
+        void* buffer=::operator new(64,std::nothrow);
+        require(buffer!=nullptr,"Failed ordinary nothrow allocation");
+        ::operator delete(buffer);
+        require(!probe.denied,"Ordinary allocation consumed the panel fault");
         require(!batch.enable_transfer_lg_screen() && probe.denied,"Failed scale allocation admitted transfer");
     }
     require(!batch.enable_medium_screen() && batch.enable_transfer_lg_screen(),"Transfer LG guard unavailable");

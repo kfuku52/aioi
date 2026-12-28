@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(aioi VERSION 0.1.69 LANGUAGES CXX)
+project(aioi VERSION 0.1.70 LANGUAGES CXX)
 
 include(CTest)
 include(GNUInstallDirs)
@@ -330,8 +330,12 @@ if(BUILD_TESTING)
     target_include_directories(aioi_parallel_spr_reconciliation_tests PRIVATE src/search)
     target_link_libraries(aioi_parallel_spr_reconciliation_tests PRIVATE aioi_core)
     add_test(NAME parallel_spr_reconciliation COMMAND aioi_parallel_spr_reconciliation_tests)
-    add_executable(aioi_spr_boundary_tests tests/unit/spr_boundary_tests.cpp)
-    target_include_directories(aioi_spr_boundary_tests PRIVATE src/search)
+    # Instrument only this executable's copy of the SPR panel allocations.
+    add_executable(aioi_spr_boundary_tests tests/unit/spr_boundary_tests.cpp src/sequence/spr_likelihood.cpp)
+    target_include_directories(aioi_spr_boundary_tests PRIVATE src/search tests/unit)
+    target_compile_definitions(aioi_spr_boundary_tests PRIVATE
+        AIOI_TEST_SPR_PANEL_PROBE=1 AIOI_NATIVE_AVX20_ENABLED=$<BOOL:${aioi_beagle_avx20}>)
+    set_target_properties(aioi_spr_boundary_tests PROPERTIES CXX_EXTENSIONS OFF)
     target_link_libraries(aioi_spr_boundary_tests PRIVATE aioi_core)
     add_test(NAME spr_boundary COMMAND aioi_spr_boundary_tests)
     add_executable(aioi_spr_dtl_neighborhood_tests tests/unit/spr_dtl_neighborhood_tests.cpp)
