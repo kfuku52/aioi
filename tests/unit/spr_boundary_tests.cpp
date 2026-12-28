@@ -1,6 +1,8 @@
 #include "spr_boundary.hpp"
+#include "native_lg_conflicts.hpp"
 #include "spr_panel_probe.hpp"
 #include "aioi/detail/dtl_graft.hpp"
+#include "aioi/detail/free_rate_line.hpp"
 #include "aioi/detail/spr_dtl_neighborhood.hpp"
 #include "spr_clade.hpp"
 #include "clade_hierarchy.hpp"
@@ -232,6 +234,149 @@ void compare(const SearchResult& a,const SearchResult& b) {
         require(p.parent==q.parent && p.children==q.children && p.label==q.label && p.length==q.length,
                 "Committed tree changed");
     }
+}
+
+void native_lg_controls() {
+    Fixture x(1024);
+    x.data.datatype=Datatype::aa;
+    x.data.sites=x.data.columns=1;
+    for(auto& [label,row]:x.data.masks) row={label=="g0"?1u:2u};
+    auto& tree=x.tree;
+    auto tips=postorder(tree);
+    std::erase_if(tips,[&](NodeId id){return !tree.nodes[id].leaf();});
+    const auto u=tips[0],v=tips[4];
+    tree.nodes[u].length=tree.nodes[v].length=0.;
+    SubstitutionParameters params;
+    params.free_rate_rates={0.,.25,1.,2.75};
+    params.free_rate_weights={.25,.25,.25,.25};
+    const auto model=make_substitution(parse_model("LG+R4",Datatype::aa),Datatype::aa,params);
+    SequenceLikelihood native(x.data,model,true,true);
+    auto patterns=native.compressed_patterns();
+    const SprMove move{u,v};
+    auto graft=tree;
+    apply_spr(graft,move);
+    const auto proof=[&] {return native_lg_conflict(tree,graft,patterns,move);};
+    require(native.backend()=="aioi-native-double-shared" && model.rates.front()==0. &&
+            std::isfinite(native.evaluate(tree)) && native.evaluate(graft)==-INFINITY &&
+            can_check_native_lg_conflict(-INFINITY,-1.) && proof(),"Missing native LG contradiction");
+    for(double value:{NAN,INFINITY,-1.f})
+        require(!can_check_native_lg_conflict(value,-1.),"Invalid midpoint certified");
+    for(double value:{NAN,INFINITY,-INFINITY})
+        require(!can_check_native_lg_conflict(-INFINITY,value),"Protected floor certified");
+    for(double value:{NAN,INFINITY,-1.f,0.f}) {
+        patterns.weights[0]=value;
+        require(!proof(),"Invalid weight supplied a contradiction");
+    }
+    patterns.weights[0]=1.;
+    graft.nodes[u].length=.075;
+    require(!proof() && std::isfinite(native.evaluate(graft)),"Refitted stem certified");
+    graft.nodes[u].length.reset();
+    require(!proof() && std::isfinite(native.evaluate(graft)),"Implicit stem certified");
+    tree.nodes[v].length=std::numeric_limits<double>::denorm_min();
+    graft=tree;
+    apply_spr(graft,move);
+    require(graft.nodes[v].length==0. && !proof(),"Rounded target split certified");
+
+    // The product of two tiny positive transitions can vanish numerically.
+    const SprMove tiny{u,*tree.nodes[tips[8]].parent};
+    tree.nodes[v].length=.075;
+    tree.nodes[tiny.target].length=0.;
+    tree.nodes[tips[8]].length=tree.nodes[tips[9]].length=1.e-200;
+    graft=tree;
+    apply_spr(graft,tiny);
+    require(std::isfinite(native.evaluate(tree)) && native.evaluate(graft)==-INFINITY &&
+            !native_lg_conflict(tree,graft,patterns,tiny),"Underflow certified");
+    graft.nodes[tips[8]].length=graft.nodes[tips[9]].length=1.e-120;
+    require(std::isfinite(native.evaluate(graft)),"Underflow control did not recover");
+
+    // The only incompatible tip is u, across the fused edge. Simulate
+    // flushing either subnormal summand without changing the CPU mode.
+    const SprMove fused{tips[1],tips[2]};
+    const auto parent=*tree.nodes[u].parent;
+    for(auto id:{fused.pruned,fused.target,parent,*tree.nodes[fused.target].parent})
+        tree.nodes[id].length=0.;
+    graft=tree;
+    apply_spr(graft,fused);
+    require(native_lg_conflict(tree,graft,patterns,fused),"Missed exact fused zero");
+    for(auto id:{parent,u}) {
+        tree.nodes[id].length=std::numeric_limits<double>::denorm_min();
+        require(!native_lg_conflict(tree,graft,patterns,fused),"Flushed fused edge certified");
+        tree.nodes[id].length=0.;
+    }
+}
+
+// Both budgets fund a large ML panel. Only the full-neighborhood budget
+// builds rank heaps, so its entire first panel has protected (-inf) floors.
+void native_lg_panel(Fixture x) {
+    x.options.optimize_branches=true;
+    x.options.spr_scoring_workers=4;
+    x.data.datatype=Datatype::aa;
+    x.data.sites=x.data.columns=128;
+    // Only the first cherry differs. ML fits its incoming branch, leaving
+    // the cut tip and the first twelve targets connected by exact zeros.
+    for(auto& node:x.tree.nodes) if(node.parent) node.length=0.;
+    for(auto& node:x.tree.nodes) if(node.leaf()) {
+        const auto i=std::stoul(node.label.substr(1));
+        if(!i) x.tree.nodes[*node.parent].length=.075;
+        auto& row=x.data.masks.at(node.label);
+        row.resize(x.data.sites);
+        for(std::size_t j=0;j<row.size();++j)
+            row[j]=(i+j)%151==0 ? 0xfffffu : 1u<<((j+(i<2 && j%4==0))%20);
+    }
+    const auto lg=parse_model("LG+R4",Datatype::aa);
+    const auto nni=NniCandidates(x.tree).size().value();
+    constexpr std::size_t count=12;
+    auto run=[&](const Substitution& model,bool ranked,std::size_t rechecks,const FreeRateLine* line=nullptr) {
+        x.options.max_evaluations=ranked?100'000'000:2'000'000;
+        SequenceLikelihood seq(x.data,model,true,true);
+        require(seq.backend()=="aioi-native-double-shared" && seq.pattern_count()==128,"Wrong LG panel fixture");
+        UndatedDtl dtl(x.species,x.quality,x.mapping,{.14,.008,.023});
+        TimingSession timing(true);
+        // Ignore lookahead generation. After the first completed fill only
+        // the readout cursor advances, on the coordinator thread.
+        static std::uint64_t first,before;
+        first=0;
+        CpuBudget stop({},process_cpu_seconds,1.,[] {
+            const auto& phases=TimingSession::current()->phases();
+            if(!phases[static_cast<std::size_t>(TimingPhase::spr_midpoint_scoring)].calls) return 0.;
+            if(!first) {
+                first=generated();
+                before=phases[static_cast<std::size_t>(TimingPhase::sequence_evaluate)].calls;
+            }
+            return generated()-first>=count?2.:0.;
+        });
+        SearchModel search{seq,&dtl,0.,{},{}};
+        search.free_rate_line=line;
+        auto result=search_joint(x.tree,search,x.options);
+        require(first>=160'000 && result.budget_exhausted && result.stop_reason=="max-wall-seconds" && result.branch_updates &&
+                result.topology_candidates==nni+count+1 && !result.completed_neighborhoods &&
+                !timing.counters()[static_cast<std::size_t>(TimingCounter::spr_dominated_bounds)],
+                "Wrong ML panel prefix");
+        const auto calls=timing.phases()[static_cast<std::size_t>(TimingPhase::sequence_evaluate)].calls;
+        std::cout<<"LG ML panel ranked="<<ranked<<" zero="<<(model.rates.front()==0.)<<" known="<<(line!=nullptr)
+                 <<" whole="<<calls<<" rechecks="<<calls-before<<" charged="<<result.evaluations<<'\n';
+        require(calls-before==rechecks,"Wrong whole sequence rechecks on ML panel");
+        return result;
+    };
+    const auto model=make_substitution(lg,Datatype::aa);
+    const auto protected_result=run(model,true,count);
+    compare(protected_result,run(model,false,0));
+
+    // These two models have identical stored mixtures. A zero rate alone
+    // cannot distinguish an invariant class from a genuine FreeRate class.
+    SubstitutionParameters params;
+    params.invariant_fraction=.5;
+    params.free_rate_rates={.5,1.,2.};
+    params.free_rate_weights={.5,.25,.25};
+    const auto invariant=make_substitution(parse_model("LG+R3+I",Datatype::aa),Datatype::aa,params);
+    const auto baseline=run(invariant,false,count);
+    params.free_rate_rates={0.,1.,2.,4.};
+    params.free_rate_weights={.5,.25,.125,.125};
+    const FreeRateLine line{lg,params};
+    const auto zero=make_substitution(lg,Datatype::aa,params);
+    require(invariant.free_rate && invariant.rates==zero.rates && invariant.weights==zero.weights,
+            "LG model ambiguity control changed");
+    compare(baseline,run(zero,false,0,&line));
 }
 
 // A local single-move pass has no rank screen. Exact zero conflicts
@@ -1201,6 +1346,12 @@ void transfer_identities(Tree source,Patterns mixed,const Substitution& model,
         const auto outcome=examples[j].outcome;
         require(outcome==conflict || outcome==late_conflict ? oracle[j]==-INFINITY :
                 std::isfinite(oracle[j]) && oracle[j]<0.,"Bad identity control");
+        auto graft=source;
+        apply_spr(graft,joins[j]);
+        // Check the witness independently of the midpoint, including
+        // compatible masks and the conflict just beyond the prefix.
+        require(native_lg_conflict(source,graft,mixed,joins[j])==(outcome==conflict),
+                "Wrong actual-graft LG support");
     }
     for(auto fault:{Probe::none,Probe::components}) {
         SprSequenceLikelihood trial(source,mixed,model,0,8);
@@ -1679,6 +1830,8 @@ void activated_screen() {
 int main() try {
     Fixture x;
     admission(x);
+    native_lg_controls();
+    native_lg_panel(x);
     single_dna_conflicts();
     clade_guards(x);
     clade_hierarchy(x);

@@ -27,6 +27,7 @@
 #include "spr_boundary.hpp"
 #include "spr_clade.hpp"
 #include "clade_hierarchy.hpp"
+#include "native_lg_conflicts.hpp"
 #include <algorithm>
 #include <array>
 #include <atomic>
@@ -2177,6 +2178,26 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 batch->enable_transfer_lg_screen(!can_refit && !keep_ranked && !rescore);
                 if(stop_cpu()) return false;
             }
+            // The large stream requires optimized nontriangular DTL (positive
+            // transfer). For 20 states large_broad_spr checks the LG table,
+            // four stored classes and full patterns. LG+R3+I also stores four
+            // classes, with a leading zero. Resolve that ambiguity only with
+            // the optimizer's parsed model.
+            const auto lg_r4=[&] {
+                if(substitution.states!=20 || !substitution.free_rate) return false;
+                if(!model.free_rate_line) return substitution.rates.front()>0.;
+                const auto& spec=model.free_rate_line->model;
+                return spec.base=="LG" && spec.asrv=="free-rate" && spec.categories==4 && !spec.invariant;
+            };
+            bool native_lg_panel=false;
+            if(screen_large && large && large_dtl && batch && large_broad_spr && model.eta==0. &&
+               lg_r4() && options.optimize_branches &&
+               !rescore && !adaptive && !zero_edges && !clade && std::isfinite(best.score.objective) &&
+               std::fegetround()==FE_TONEAREST) {
+                try {native_lg_panel=seq.backend()=="aioi-native-double-shared";}
+                catch(const std::bad_alloc&) {} // A backend name copy is optional.
+            }
+            std::vector<double> readout_floors;
             detail::SprIntervals intervals;
             std::vector<SprMove> panel;
             std::vector<std::optional<ReconciliationScore>> fixed_scores;
@@ -2208,7 +2229,9 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             const auto fetch=[&]() {
                 intervals={};
                 panel.clear();fixed_scores.clear();finite_scores.clear();readout=next_score=0;
-                std::vector<double> floors;
+                std::vector<double> local_floors;
+                auto& floors=native_lg_panel?readout_floors:local_floors;
+                floors.clear();
                 bool ready=true;
                 for(unsigned k=0;k<3;++k)
                     if (spr_prefixes[k].size()<shortlist_limits[k]) ready=false;
@@ -2468,7 +2491,15 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                     } else if(!clade && fixed_scores[i] && std::isfinite(fixed_scores[i]->log_likelihood)) {
                         recon=&*fixed_scores[i];
                     }
-                    if(!evaluate_placement(view,score,hit?&hit->score:&*screened[i],recon,&move)) return false;
+                    const auto* midpoint=hit?&hit->score:&*screened[i];
+                    if(native_lg_panel && !intervals.size && !hit && recon &&
+                       detail::can_check_native_lg_conflict(*midpoint,readout_floors[i]) &&
+                       detail::native_lg_conflict(current,view.tree(),seq.compressed_patterns(),move)) {
+                        // Preserve the nonfinite flag and the ordinary joint
+                        // charge. A proven zero cannot contend with the incumbent.
+                        finite_midpoints=false;
+                        if(!evaluate(view.tree(),score,nullptr,&view,midpoint,recon)) return false;
+                    } else if(!evaluate_placement(view,score,midpoint,recon,&move)) return false;
                     if(!compact_ranked) ++ordinal;
                 } else if(lossless && sparse_left) {
                     --sparse_left;
