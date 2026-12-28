@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(aioi VERSION 0.1.70 LANGUAGES CXX)
+project(aioi VERSION 0.1.71 LANGUAGES CXX)
 
 include(CTest)
 include(GNUInstallDirs)
@@ -396,6 +396,11 @@ if(BUILD_TESTING)
     add_executable(aioi_inside_reuse_tests tests/unit/inside_reuse_tests.cpp)
     target_link_libraries(aioi_inside_reuse_tests PRIVATE aioi_core)
     add_test(NAME inside_reuse_correctness COMMAND aioi_inside_reuse_tests)
+    if(AIOI_ENABLE_SANITIZERS)
+        # Reserve both CI slots to avoid contention and allow for sanitizer overhead.
+        set_tests_properties(spr_boundary inside_reuse_correctness PROPERTIES
+            TIMEOUT 4200 PROCESSORS 2)
+    endif()
     add_executable(aioi_directional_root_tests tests/unit/directional_root_tests.cpp)
     target_link_libraries(aioi_directional_root_tests PRIVATE aioi_core)
     add_test(NAME directional_root_correctness COMMAND aioi_directional_root_tests)
