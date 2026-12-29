@@ -123,10 +123,11 @@ searches with GTR+R4 and LG+R4.
 Shirokane builds 137592112 and 137593187 correspond to the runtime
 sources in `5751d31b` (A) and `f6834174` (B). They differ only in
 the refill. The GCC 13.2 Release binaries ran sequentially on the
-same eight pinned Xeon 6966P-C cores per pair, with local XFS scratch
+same eight pinned physical cores per pair, with local XFS scratch
 and GNU time. Other work can share these hosts. Array 137594176 used
 DNA and 137594178 used protein. Each repeated Mosaic and Skew in both
-orders.
+orders. DNA tasks 3 and 4 and protein task 2 used AMD EPYC 9654.
+The remaining five pairs used Intel Xeon 6966P-C.
 
 Use the [late trees](spr-paths-rescue-20261229.md) with 10,000 gene
 tips, 1,000 species, 1,536 nt or 768 amino acids. The input inventory

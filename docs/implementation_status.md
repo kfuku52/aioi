@@ -1,3 +1,13 @@
+## 30 December 2026 JST · Normal stops with partitioned log scaling · 0.1.74-dev
+
+The [full Triphyophyllum comparison](validation/partition-log-scaling-20261229.md#normal-stopping-on-ten-real-orthogroups)
+extends the M1/M4/M6 checks for RQ-08–12, RQ-14 and RQ-20. All 40
+all-root DTLX fits stopped normally. Results matched exactly in each
+of the 20 pairs. CPU time fell in every pair, by 6.86% overall.
+Elapsed time fell 0.99% across ten DNA cases and 3.86% across ten
+protein cases. The [10k endpoint report](validation/deferred-dtl-moves-20261230.md#effect-on-10k-searches)
+now identifies the three pairs that ran on EPYC alongside five on Xeon.
+
 ## 30 December 2026 JST · Deferred SPR search timings · 0.1.74-dev
 
 The [eight paired 10k searches](validation/deferred-dtl-moves-20261230.md#effect-on-10k-searches)
