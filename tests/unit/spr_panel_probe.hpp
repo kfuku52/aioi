@@ -3,6 +3,7 @@
 #include <atomic>
 #include <memory>
 #include <new>
+#include <stdexcept>
 #include <type_traits>
 #include <vector>
 
@@ -11,7 +12,7 @@
 namespace panel_test {
 struct Probe {
     enum Fault { none, scales, hints, measured, outside, scale_cache, components, threads, range,
-                 source, source_worker };
+                 source, source_worker, source_view, warm_worker };
     static inline thread_local Probe* active=nullptr;
     Fault fault;
     std::size_t nodes,patterns;
@@ -31,10 +32,24 @@ struct Probe {
             throw std::bad_alloc();
         }
     }
-    void source_row(std::size_t first,std::size_t last,bool full_hit,bool midpoint,bool half_hit) {
+    // Before dispatch mark only scratch belonging to published hits. A
+    // copy would overwrite the marker, and a stale scratch read would
+    // feed a negative value to the independent score comparison.
+    template<class Row>
+    static void mark_hit(Row* scratch,std::size_t width) {
+        for(std::size_t i=0;i<width;++i) scratch[i].values[0][0]=-1.;
+    }
+    template<class Row>
+    void source_row(std::size_t first,std::size_t last,bool full_hit,bool midpoint,bool half_hit,
+                    const Row* above,const Row* middle) {
         (full_hit?full_hits:full_builds).fetch_add(last-first,std::memory_order_relaxed);
         if(midpoint) (half_hit?half_hits:half_builds).fetch_add(last-first,std::memory_order_relaxed);
+        if(fault==source_view) for(auto i=first;i<last;++i) {
+            if((full_hit && above[i].values[0][0]!=-1.) || (half_hit && middle[i].values[0][0]!=-1.))
+                throw std::runtime_error("Warm source projection copied into scratch");
+        }
         if(fault==source_worker && first && !full_hit) throw std::bad_alloc();
+        if(fault==warm_worker && first && full_hit) throw std::bad_alloc();
     }
     void inspect(std::size_t bytes) {
         // A whole number of LG sites fits in the 160 MiB allocation.

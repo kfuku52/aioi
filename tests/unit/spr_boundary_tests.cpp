@@ -1469,7 +1469,7 @@ void skewed_transfer_panel(SprSequenceLikelihood& batch,std::span<const SprMove>
             require(failed,"Missing eight-worker transfer range failure");
         }
     }
-    Probe probe(Probe::none,nodes,sites);
+    Probe probe(width==8?Probe::source_view:Probe::none,nodes,sites);
     auto scores=batch.filter(panel,floors).value();
     require(scores.size()==panel.size() && probe.range_lanes==width && batch.workers_used()==width,
             "Skewed transfer panel did not share the surviving walk");
@@ -1526,6 +1526,7 @@ void source_generation(Tree tree,const Patterns& patterns,std::span<const SprMov
         Probe probe(Probe::source,nodes,sites);
         check(batch.filter(moves,first).value(),first);
         require(!probe.source_bytes && !probe.full_builds && !probe.full_hits,"Source bank bypassed an explicit plan");
+        require(!probe.half_builds && !probe.half_hits,"Explicit plan reused a source midpoint");
     };
     {
         MemoryPlan plan;
@@ -1558,11 +1559,29 @@ void source_generation(Tree tree,const Patterns& patterns,std::span<const SprMov
                 "Interrupted source pass published scores or retained an incomplete dispatch");
     }
     for(unsigned pass=0;pass<2;++pass) {
-        Probe probe(Probe::none,nodes,sites);
+        if(pass) {
+            // Interrupt a fully published block. Reuse the same workspace
+            // under an explicit plan with different targets before retrying.
+            {
+                Probe fault(Probe::warm_worker,nodes,sites);
+                bool failed=false;
+                try {(void)batch.filter(moves,second);}
+                catch(const std::bad_alloc&) {failed=true;}
+                require(failed && !fault.source_bytes && fault.full_hits && !fault.full_builds,
+                        "Missing isolated warm source failure");
+            }
+            MemoryPlan plan;
+            plan.limit=std::numeric_limits<std::size_t>::max();
+            MemoryBudget budget(plan);
+            planned();
+        }
+        Probe probe(Probe::source_view,nodes,sites);
         check(batch.filter(moves,second).value(),second,reference);
         require(!probe.source_bytes && probe.full_hits && probe.restored_sites &&
                 (pass ? !probe.full_builds && probe.half_hits : probe.full_builds && probe.half_builds),
                 "Wrong source coverage after a change of active targets");
+        if(pass) std::cout<<"Warm source sites with untouched scratch full="<<probe.full_hits
+                          <<" midpoint="<<probe.half_hits<<'\n';
     }
 }
 
@@ -1965,7 +1984,7 @@ void transfer_lg(const Fixture& x,bool zero_class) {
             require(fault.bank && fault.denied && !fault.shared && !fault.restored_sites &&
                     rebuilt.size()==moves.size(),"Missing transfer path fallback");
         }
-        Probe probe(Probe::none,tree.nodes.size(),patterns.masks.size());
+        Probe probe(pass?Probe::source_view:Probe::none,tree.nodes.size(),patterns.masks.size());
         {
             static unsigned calls;
             calls=0;

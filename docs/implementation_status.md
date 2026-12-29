@@ -1,3 +1,13 @@
+## 30 December 2026 JST · Read saved LG projections in place · 0.1.74-dev
+
+The [direct read checks](validation/lg-source-views-20261230.md) cover
+M1/M4/M6 and parts of RQ-04–06, RQ-08–12, RQ-14 and RQ-20. Four
+eight-core Shirokane pairs on two 10k LG+R4 trees took 16.46% less
+elapsed time and 16.90% less CPU at 84,021,000 evaluations. All
+paired scores, trees, RF and search traces matched. Mac passed
+121/121 CTests, Shirokane 92/92 and the [five-method suite](five_method_comparison.md)
+560/560 fresh fits. These measurements cover the start of one round.
+
 ## 30 December 2026 JST · Verify cached DNA branches in parallel · 0.1.74-dev
 
 The [GTR+R4 checks](validation/cached-dna-branches-20261229.md) cover
