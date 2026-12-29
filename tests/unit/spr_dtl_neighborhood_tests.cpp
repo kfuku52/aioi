@@ -198,26 +198,25 @@ struct WaitClock {
     }
 };
 
+// Rounding alone misses flush modes and exception masks. Ignore sticky flags.
+bool reusable_controls() {
+#if defined(__aarch64__) && (defined(__GNUC__) || defined(__clang__))
+    std::uint64_t fpcr;
+    __asm__ volatile("mrs %0, fpcr" : "=r"(fpcr));
+    return fpcr == 0;
+#elif defined(__x86_64__) && (defined(__GNUC__) || defined(__clang__))
+    unsigned mxcsr;
+    unsigned short x87;
+    __asm__ volatile("stmxcsr %0" : "=m"(mxcsr));
+    __asm__ volatile("fnstcw %0" : "=m"(x87));
+    return (mxcsr & 0xffc0u) == 0x1f80u && x87 == 0x037fu;
+#else
+    return false;
+#endif
+}
 void refill_workers(const aioi::Tree &genes, const aioi::UndatedDtl &model) {
     using namespace aioi;
     using allocation::Worker;
-    // Determine the expected lifetime independently of the observed threads.
-    // Rounding alone misses flush modes and exception masks. Ignore sticky flags.
-    const auto reusable_controls = [] {
-#if defined(__aarch64__) && (defined(__GNUC__) || defined(__clang__))
-        std::uint64_t fpcr;
-        __asm__ volatile("mrs %0, fpcr" : "=r"(fpcr));
-        return fpcr == 0;
-#elif defined(__x86_64__) && (defined(__GNUC__) || defined(__clang__))
-        unsigned mxcsr;
-        unsigned short x87;
-        __asm__ volatile("stmxcsr %0" : "=m"(mxcsr));
-        __asm__ volatile("fnstcw %0" : "=m"(x87));
-        return (mxcsr & 0xffc0u) == 0x1f80u && x87 == 0x037fu;
-#else
-        return false;
-#endif
-    };
     constexpr std::size_t full = 8192, long_run = 8 * full;
     const auto direct = detail::SprDtlNeighborhood::make(genes, model, 8);
     check(bool(direct), "Missing refill worker control");
@@ -983,6 +982,71 @@ void replay_rows_and_retries() {
     check(cached.workers_used() == 1 && parallel.workers_used() == 8, "Incorrect delta replay worker count");
 }
 
+void weighted_targets() {
+    using namespace aioi;
+    constexpr unsigned taxa = 256, tips = 4096;
+    constexpr std::size_t width = 8192, allowance = 128 * (2 * tips - 1);
+    const auto species = parse_newick(tree_text(0, taxa) + ";", true);
+    const auto genes = parse_newick(tree_text(0, tips) + ";", false);
+    QualityResult quality;
+    std::map<std::string, std::string> mapping;
+    for (const auto &label : species.leaf_labels())
+        quality.species[label].detection = 1.;
+    for (unsigned i = 0; i < tips; ++i) {
+        const auto index = (2 * (i / 16) + i % 2 + (i % 16 == 1 ? 2 : 0)) % taxa;
+        mapping["g" + std::to_string(i)] = "g" + std::to_string(index);
+    }
+    UndatedDtl dtl(species, quality, mapping, {.38, .00018, .016});
+    SprCandidates cursor(genes);
+    const auto control = detail::SprDtlNeighborhood::make(genes, dtl, 8);
+    check(bool(control), "Missing ordinary target scorer");
+    detail::SprNeighborhoodStream weighted(genes, dtl, cursor, 8), denied(genes, dtl, cursor, 8);
+    TimingSession timing(true);
+    const auto &used = timing.counters()[static_cast<std::size_t>(TimingCounter::spr_dtl_weighted_targets)];
+    allocation::owner = true;
+    std::vector<SprMove> moves(width);
+    for (unsigned pass = 0; pass < 2; ++pass) {
+        for (auto &move : moves) {
+            check(cursor.next_deferred(), "Short weighted cursor");
+            move = cursor.move();
+        }
+        const auto ordinary = control->score(moves);
+        check(ordinary.values.size() == width, "Missing target scores");
+        const auto compare = [&](detail::SprNeighborhoodStream &stream, bool exact) {
+            for (std::size_t j = 0; j < width; ++j) {
+                const auto score = stream.next(moves[j], allowance - pass * width - j);
+                check(score && close(score->log_likelihood, ordinary.values[j]) &&
+                          score->log_ascertainment_correction == ordinary.ascertainment &&
+                          close(score->log_unconditional, ordinary.values[j] - ordinary.ascertainment),
+                      "Weighted graft changed likelihood or scale");
+                if (exact)
+                    check(score->log_likelihood == ordinary.values[j], "Ordinary graft fallback changed");
+            }
+        };
+        if (!pass) {
+            compare(weighted, false);
+            check((used > 0) == reusable_controls(), "Wrong weighted target dispatch");
+            const auto before = used;
+            allocation::only_bytes = genes.nodes.size() * species.nodes.size() * sizeof(double);
+            allocation::on_owner = true;
+            allocation::remaining = 0;
+            compare(denied, true);
+            if (before)
+                check(allocation::remaining < 0, "Target weight allocation fault not reached");
+            allocation::remaining = -1;
+            allocation::only_bytes = 0;
+            check(used == before, "Failed table published weights");
+        } else {
+            const auto before = used;
+            MemoryPlan plan;
+            plan.limit = std::numeric_limits<std::size_t>::max();
+            MemoryBudget budget(plan);
+            compare(weighted, true);
+            check(used == before, "Installed memory plan retained target weights");
+        }
+    }
+}
+
 void repeated_cut_dots() {
     using namespace aioi;
     constexpr unsigned taxa = 64, tips = 512;
@@ -1339,6 +1403,7 @@ int main() try {
     large_refills();
     outside_replay();
     replay_rows_and_retries();
+    weighted_targets();
     repeated_cut_dots();
     repeated_species_tips();
     mapped_cuts();

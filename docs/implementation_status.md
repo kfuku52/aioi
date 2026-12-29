@@ -1,3 +1,15 @@
+## 30 December 2026 JST · DTL target coefficients · 0.1.74-dev
+
+[Reusing target coefficients](validation/dtl-weighted-targets-20261230.md)
+reduced wall time by 8.24% across four positive-transfer 10k DNA
+round pairs and by 3.24% across four protein prefix pairs. Peak RSS
+rose about 0.30 GiB. Of 798,978,972 Linux DTL scores, the largest
+absolute difference was 7.28e-12. Final results and traces matched
+for all eight pairs. These runs have explicit work limits.
+This checks parts of RQ-05–06, RQ-08–12, RQ-14 and RQ-20 at M4/M6.
+Release CTests passed 121/121 on Mac and 92/92 on Shirokane.
+All 560 fresh five-method control fits matched the reference records.
+
 ## 30 December 2026 JST · DTL gap buffer portability · 0.1.74-dev
 
 [Explicit aggregate construction](validation/dtl-gap-portability-20261230.md)

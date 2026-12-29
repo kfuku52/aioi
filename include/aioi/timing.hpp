@@ -41,7 +41,7 @@ enum class TimingCounter : std::size_t {
     spr_sister_reuses,
     spr_impossible_sequences,spr_neutral_sequences,
     spr_lg_early_targets,spr_reused_scale_blocks,spr_dtl_dot_hits,spr_dtl_source_hits,
-    dtl_spr_gap_hits,count
+    dtl_spr_gap_hits,spr_dtl_weighted_targets,count
 };
 struct TimingMetric {
     std::uint64_t calls=0,inclusive_ns=0,exclusive_ns=0,max_ns=0,unwound_calls=0;

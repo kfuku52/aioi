@@ -1707,8 +1707,7 @@ struct detail::SprDtlNeighborhood::Workspace {
         normalize(result);
         return finish(std::move(result), lane);
     }
-    Inside outside_step(const std::vector<double> &parent, const Row &sibling, const TreeTransferSolve &factor,
-                        double initial_scale) const {
+    std::vector<double> outside_source(const std::vector<double> &parent, const Row &sibling) const {
         std::vector<double> rhs(states, 0.);
 #if AIOI_ARM_OUTSIDE_SOURCE
         static const auto mode=[] {
@@ -1733,7 +1732,7 @@ struct detail::SprDtlNeighborhood::Workspace {
             for (std::size_t i = 0; i < states; ++i)
                 if (config.context->recipient_count[i])
                     sums[i] = static_cast<long double>(parent[i]) * config.pt[i] * sibling.inside.values[i] /
-                              config.context->recipient_count[i];
+                              static_cast<long double>(config.context->recipient_count[i]);
             for (const auto &f : config.context->forks)
                 sums[f.id] += sums[f.left] + sums[f.right];
             sums[config.species.root] = 0.;
@@ -1758,8 +1757,12 @@ struct detail::SprDtlNeighborhood::Workspace {
             rhs[f.left] += weight * sibling.inside.values[f.right];
             rhs[f.right] += weight * sibling.inside.values[f.left];
         }
+        return rhs;
+    }
+    Inside outside_step(const std::vector<double> &parent, const Row &sibling, const TreeTransferSolve &factor,
+                        double initial_scale) const {
         Inside result;
-        result.values = factor.solve_graft_transposed(rhs);
+        result.values = factor.solve_graft_transposed(outside_source(parent, sibling));
         result.log_scale = initial_scale;
         normalize(result);
         return result;
@@ -1779,6 +1782,114 @@ struct detail::SprDtlNeighborhood::Workspace {
     };
     std::vector<Outside> outside;
     static constexpr std::size_t row_budget = 384u * 1024 * 1024;
+
+    // For fixed target y and outside p the graft source S is linear in
+    // the cut x. p.S(x,y) = x.outside_source(p,y), before the transposed
+    // solve. Only a replayed outside row AND an unchanged inside row can
+    // use that target's coefficients. Keep the original scale additions.
+    struct CutMeans {
+        std::array<std::pair<std::size_t, double>, 16> corrections;
+        std::size_t count = 0;
+        bool eligible = true;
+    };
+    struct GraftWeights {
+        std::unique_ptr<double[]> values;
+        std::vector<CutMeans> cuts;
+    };
+    std::unique_ptr<GraftWeights> graft_weights;
+
+    // The only nonlocal term moved across the dot is the cut's recipient
+    // mean. A subtraction in its original evaluation can lose precision.
+    // Compare against positive disjoint sums over the sibling subtrees
+    // and retain the difference at exceptional donors. Use the original
+    // evaluation when the correction would be dense or poorly conditioned.
+    void prepare_cut_means(const Row &cut, CutMeans &means, std::vector<long double> &sum) const {
+        sum.assign(cut.inside.values.begin(), cut.inside.values.end());
+        for (const auto &f : config.context->forks)
+            sum[f.id] += sum[f.left] + sum[f.right];
+        sum[config.species.root] = 0.;
+        for (auto it = config.context->forks.rbegin(); it != config.context->forks.rend(); ++it) {
+            const auto left = sum[it->id] + sum[it->right], right = sum[it->id] + sum[it->left];
+            sum[it->left] = left;
+            sum[it->right] = right;
+        }
+        for (std::size_t i = 0; i < states; ++i) {
+            const auto count = config.context->recipient_count[i];
+            const auto mean = count ? sum[i] / static_cast<long double>(count) : 0.L;
+            const auto delta = cut.means[i] - mean;
+            if (std::abs(delta) <= 1.e-11L * mean)
+                continue;
+            if (means.count == means.corrections.size() || !std::isfinite(delta)) {
+                means.eligible = false;
+                return;
+            }
+            means.corrections[means.count++] = {i, static_cast<double>(delta)};
+        }
+    }
+
+    void prepare_graft_weights() {
+        constexpr std::size_t budget = 384u * 1024 * 1024;
+        if (lanes != 8 || sequence.size() < 8191 || states < 511 || states > 4095 ||
+            outside.empty() || !outside[tree.root].ready() || MemoryBudget::current() ||
+            !RefillWorkers::default_controls() || rows.size() >= budget / sizeof(CutMeans) ||
+            sequence.size() > (budget - rows.size() * sizeof(CutMeans)) / sizeof(double) / states)
+            return;
+        try {
+            auto table = std::make_unique<GraftWeights>();
+            table->values = std::make_unique_for_overwrite<double[]>(sequence.size() * states);
+            table->cuts.resize(rows.size());
+            std::vector<long double> sum;
+            for (std::size_t i = 0; i < rows.size(); ++i) {
+                if (i % 64 == 0 && stop(0))
+                    return;
+                prepare_cut_means(rows[i], table->cuts[i], sum);
+            }
+            std::vector<double> decoded;
+            for (auto id : order) {
+                if (id % 64 == 0 && stop(0))
+                    return;
+                if (!outside[id].ready())
+                    continue;
+                const auto rhs = outside_source(outside_values(outside[id], decoded), rows[ids[id]]);
+                std::copy(rhs.begin(), rhs.end(), table->values.get() + id * states);
+            }
+            graft_weights = std::move(table);
+        } catch (const std::bad_alloc &) {
+            // Keep the complete outside and dot caches.
+        }
+    }
+
+    double weighted_target(NodeId target, const Row &cut, const CutMeans &means) const {
+        const auto *g = graft_weights->values.get() + target * states;
+        const auto *x = cut.inside.values.data();
+        std::array<double, 8> sums{};
+        std::size_t i = 0;
+        for (; i + sums.size() <= states; i += sums.size())
+            for (std::size_t j = 0; j < sums.size(); ++j)
+                sums[j] += g[i + j] * x[i + j];
+        auto dot = std::accumulate(sums.begin(), sums.end(), 0.);
+        for (; i < states; ++i)
+            dot += g[i] * x[i];
+        if (!means.count)
+            return dot;
+        // The correction for donor j is p[j] * T[j] * y[j] * delta[j].
+        // Look up only the affected components of a compressed outside row.
+        const auto &entry = outside[target];
+        const auto &base = entry.base ? outside[*entry.base].row.values : entry.row.values;
+        const auto &y = rows[ids[target]].inside.values;
+        double adjustment = 0., magnitude = 0.;
+        auto it = entry.changes.begin();
+        for (std::size_t j = 0; j < means.count; ++j) {
+            const auto [id, delta] = means.corrections[j];
+            while (it != entry.changes.end() && it->first < id)
+                ++it;
+            const auto p = it != entry.changes.end() && it->first == id ? it->second : base[id];
+            const auto term = p * config.pt[id] * y[id] * delta;
+            adjustment += term;
+            magnitude += std::abs(term);
+        }
+        return magnitude <= 1.e-3 * dot ? dot + adjustment : 0.;
+    }
 
     // A delta refers directly to a full row. Copy the base only when
     // there are exact replacements to apply.
@@ -2420,10 +2531,12 @@ struct detail::SprDtlNeighborhood::Workspace {
         // The budget is thread-local. Keep the original lifetime of the
         // target RHS on every lane when the caller has a memory plan.
         const bool reuse_rhs = !MemoryBudget::current();
+        const bool weighted = graft_weights && reuse_rhs && RefillWorkers::default_controls();
+        std::array<std::size_t, max_lanes> weighted_counts{};
         if (dots)
             std::fill_n(dots->pending.begin(), moves.size(), 0.);
         auto run = [&](unsigned lane) -> std::size_t {
-            std::size_t hits = 0, source_hits = 0;
+            std::size_t hits = 0, source_hits = 0, weighted_hits = 0;
             auto *sources = reuse_rhs && dots && dots->sources ? &(*dots->sources)[lane] : nullptr;
             const auto &local = lane ? *models[lane - 1] : model;
             std::vector<const Row *> down(tree.nodes.size());
@@ -2441,6 +2554,7 @@ struct detail::SprDtlNeighborhood::Workspace {
                     return 0;
                 const auto &group = groups[g];
                 const auto cut = group.cut, anchor = group.anchor;
+                const auto *means = weighted ? &graft_weights->cuts[ids[cut]] : nullptr;
                 if (sources)
                     sources->tags.fill(rows.size());
                 const auto *entry = dots ? &dots->by_id[ids[cut]] : nullptr;
@@ -2491,11 +2605,22 @@ struct detail::SprDtlNeighborhood::Workspace {
                         const bool unchanged = down[v] == &rows[ids[v]];
                         const bool eligible = visit.reused && pending && unchanged;
                         std::vector<double> temporary;
-                        double dot;
+                        double dot = 0.;
                         if (eligible && cached && cached[v] > 0.) {
                             dot = cached[v];
                             ++hits;
-                        } else {
+                        } else if (means && means->eligible && visit.reused && unchanged) {
+                            dot = weighted_target(v, rows[ids[cut]], *means);
+                            // Nonnegative terms have no cancellation. Leave
+                            // ample headroom for underflow in either order.
+                            if (dot > 1.e-200 && std::isfinite(dot)) {
+                                ++weighted_hits;
+                                if (eligible)
+                                    pending[target[v]] = dot;
+                            } else
+                                dot = 0.;
+                        }
+                        if (dot == 0.) {
                             const auto &values = get_weights();
                             auto *rhs = reuse_rhs ? &target_rhs : &temporary;
                             // The source depends only on the fixed cut and
@@ -2554,6 +2679,7 @@ struct detail::SprDtlNeighborhood::Workspace {
             }
             if (sources)
                 sources->hits = source_hits;
+            weighted_counts[lane] = weighted_hits;
             return hits;
         };
         const auto worker_count = static_cast<unsigned>(std::min<std::size_t>(lanes, groups.size()));
@@ -2581,6 +2707,9 @@ struct detail::SprDtlNeighborhood::Workspace {
             return {};
         if (dots)
             dots->hits = static_cast<std::uint32_t>(hits);
+        if (weighted)
+            timing_count(TimingCounter::spr_dtl_weighted_targets,
+                         std::accumulate(weighted_counts.begin(), weighted_counts.end(), std::size_t{}));
         return {std::move(scores), ascertainment, worker_count};
     }
 };
@@ -2623,6 +2752,7 @@ detail::SprDtlNeighborhood::Block detail::SprDtlNeighborhood::score(std::span<co
     } catch (const std::bad_alloc &) {
         // Free optional storage before the caller retries this same cursor.
         decltype(workspace_->outside)().swap(workspace_->outside);
+        workspace_->graft_weights.reset();
         throw;
     }
 }
@@ -2645,6 +2775,7 @@ std::optional<ReconciliationScore> detail::SprNeighborhoodStream::next(SprMove m
     // A plan can be installed even while reading an already scored block.
     if (workspace_ && MemoryBudget::current()) {
         workspace_->workspace_->team.reset();
+        workspace_->workspace_->graft_weights.reset();
         if (workspace_->workspace_->dots)
             workspace_->workspace_->dots->sources.reset();
         if (index_ == moves_.size())
@@ -2701,8 +2832,11 @@ std::optional<ReconciliationScore> detail::SprNeighborhoodStream::next(SprMove m
                 workspace_ = SprDtlNeighborhood::make(tree_, model_, requested_);
                 // Reserve setup for an unrestricted stream with a budget
                 // for at least 32 tree-sized blocks of placements.
-                if (workspace_ && remaining / tree_.nodes.size() >= 32 && trial.unrestricted_size())
+                if (workspace_ && remaining / tree_.nodes.size() >= 32 && trial.unrestricted_size()) {
                     workspace_->prepare_outside();
+                    if (remaining / tree_.nodes.size() >= 128)
+                        workspace_->workspace_->prepare_graft_weights();
+                }
             }
             if (workspace_) {
                 auto &state = *workspace_->workspace_;
