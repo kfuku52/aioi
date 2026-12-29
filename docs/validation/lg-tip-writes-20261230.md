@@ -70,3 +70,30 @@ resolved this packaging error. Both Linux B builds passed 92/92.
 The [fresh five-method controls](../five_method_comparison.md)
 passed 560/560 on the isolated Mac candidate with the matched
 plugin. These small JC cases do not use protein projections.
+
+## Follow-up on the ARM tip writer
+
+The paired Mac test finished on 30 December JST. A used the installed
+decoded-tree [gap frontier](dtl-gap-frontier-20261230.md) build
+`95965a05` and B used the final direct writer `04825c70` (executable
+SHA-256 prefixes from the five-method checks). Both ran with the same
+CPU plugin. Use the [Mac protocol](lg-source-bank-20261230.md#mac)
+with 16,021,000 evaluations, eight workers and 10,000 tips per run.
+
+| Tree | Order | Wall A / B (s) | CPU A / B (s) | Peak RSS A / B (GiB) | Instructions A / B (billions) | Midpoint A / B (s) | Joint log L |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Mosaic | AB | 537.16 / 462.25 | 894.34 / 880.43 | 13.195 / 12.640 | 6681.36 / 6641.51 | 132.71 / 108.97 | -4247386.035551 |
+| Skew | BA | 253.28 / 402.17 | 717.92 / 778.42 | 13.096 / 12.967 | 6177.90 / 6137.74 | 59.43 / 72.95 | -4184095.242109 |
+| Mosaic | BA | 488.91 / 307.29 | 864.95 / 797.69 | 10.437 / 13.245 | 6683.60 / 6635.38 | 128.54 / 81.78 | -4247386.035551 |
+| Skew | AB | 511.27 / 417.12 | 810.71 / 753.22 | 8.089 / 11.819 | 6187.10 / 6143.26 | 114.40 / 130.25 | -4184095.242109 |
+
+All eight runs stopped at the evaluation cap with no missing, failed
+or timed-out fits. Within each input the scores, tree with lengths,
+search record, trace, fitted parameters and reconciliation digest
+matched in both orders. Retired instructions fell in every pair,
+by 0.67% overall. Elapsed time fell 11.27% in aggregate and process CPU
+fell 2.38%. Each improved in three of four pairs. Concurrent jobs
+and sanitizer builds overlapped this comparison. Skew BA in particular
+went from 253.28 to 402.17 s. Peak process RSS across runs rose from
+13.195 to 13.245 GiB. The timing variation is larger than the change
+in instruction count. No convergence timing is claimed.
