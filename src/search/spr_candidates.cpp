@@ -268,6 +268,24 @@ struct SprCandidates::Impl {
     std::uint64_t shape();
     std::optional<ShapeKey> adjacent_clade(NodeId cut,NodeId parent,NodeId grandparent,NodeId sibling,NodeId target) const noexcept;
     bool new_binary_neighbor(NodeId cut,NodeId parent,NodeId grandparent,NodeId sibling,NodeId target);
+    // The caller has already excluded the root, suppressed edges and
+    // pruned subtree at target_. Adjacent NNI moves must still pass
+    // through exact clade interning, in their original order.
+    template<class Rank>
+    std::size_t distinct_end(NodeId cut,NodeId grandparent,NodeId sibling,NodeId target,
+                             std::size_t room,Rank rank) const {
+        const auto& nodes=source_.nodes;
+        if(target==grandparent || nodes[target].parent==grandparent || nodes[target].parent==sibling)
+            return target_;
+        auto last=target_+std::min(room,order_.size()-1-target_);
+        const auto stop=[&](std::size_t i){if(i>target_) last=std::min(last,i);};
+        stop(subtree_begin_[cut]);
+        stop(rank(sibling));
+        stop(rank(grandparent));
+        for(auto id:nodes[grandparent].children) stop(rank(id));
+        for(auto id:nodes[sibling].children) stop(rank(id));
+        return last;
+    }
     void rollback();
 };
 std::size_t SprCandidates::Impl::ShapeHash::operator()(const ShapeKey& key) const noexcept {
@@ -276,26 +294,32 @@ std::size_t SprCandidates::Impl::ShapeHash::operator()(const ShapeKey& key) cons
     return hash&mask;
 }
 SprCandidates::Impl::Impl(const Tree& tree,std::size_t radius,std::uint64_t fingerprint_mask):source_(tree),candidate_(tree),
-    order_(postorder(tree)),order_rank_(radius?tree.nodes.size():0),subtree_begin_(tree.nodes.size()),
+    order_(postorder(tree)),subtree_begin_(tree.nodes.size()),
     distance_(radius?tree.nodes.size():0,tree.nodes.size()),
-    dependencies_(tree.nodes.size()),tokens_(tree.nodes.size()),leaves_(tree.nodes.size()),shapes_(0,ShapeHash{fingerprint_mask}),nni_clades_(0,ShapeHash{fingerprint_mask}),radius_(radius) {
+    shapes_(0,ShapeHash{fingerprint_mask}),nni_clades_(0,ShapeHash{fingerprint_mask}),radius_(radius) {
     TimingScope timing(TimingPhase::spr_generation);
-    for(std::size_t i=0;i<order_.size();++i) {
-        const auto id=order_[i];
-        if(radius_) order_rank_[id]=i;
-        const auto& children=tree.nodes[id].children;
-        subtree_begin_[id]=children.empty()?i:subtree_begin_[children.front()];
-    }
     std::unordered_map<std::string,std::uint64_t> labels;
     for(auto id:order_) if(tree.nodes[id].leaf()) {
-        const auto [entry,inserted]=labels.emplace(tree.nodes[id].label,next_token_);
-        if(inserted) ++next_token_;
-        leaves_[id]=entry->second;
+        if(labels.emplace(tree.nodes[id].label,next_token_).second) ++next_token_;
     }
     unique_binary_=labels.size()==(order_.size()+1)/2&&std::all_of(order_.begin(),order_.end(),[&](NodeId id) {
         return tree.nodes[id].leaf()||tree.nodes[id].children.size()==2;
     });
-    if(!unique_binary_) visited_.insert(shape());
+    if(radius_ || unique_binary_) order_rank_.resize(tree.nodes.size());
+    for(std::size_t i=0;i<order_.size();++i) {
+        const auto id=order_[i];
+        if(!order_rank_.empty()) order_rank_[id]=i;
+        const auto& children=tree.nodes[id].children;
+        subtree_begin_[id]=children.empty()?i:subtree_begin_[children.front()];
+    }
+    // Unique binary cursors never build canonical subtree tokens.
+    if(!unique_binary_) {
+        dependencies_.resize(tree.nodes.size());
+        tokens_.resize(tree.nodes.size());
+        leaves_.resize(tree.nodes.size());
+        for(auto id:order_) if(tree.nodes[id].leaf()) leaves_[id]=labels.at(tree.nodes[id].label);
+        visited_.insert(shape());
+    }
 }
 std::optional<SprCandidates::Impl::ShapeKey> SprCandidates::Impl::adjacent_clade(
         NodeId cut,NodeId parent,NodeId grandparent,NodeId sibling,NodeId target) const noexcept {
@@ -501,6 +525,17 @@ std::size_t SprCandidates::take_deferred(std::size_t count,std::span<const std::
             if(c.target_>=c.subtree_begin_[u] && c.target_<=c.cut_) {c.target_=c.cut_+1;continue;}
             const auto w=c.order_[c.target_];
             if(w==c.source_.root || w==p || w==v) {++c.target_;continue;}
+            if(support.empty() && count-done>1) {
+                const auto first=c.target_;
+                const auto last=c.distinct_end(u,g,v,w,count-done,[&](NodeId id){return c.order_rank_[id];});
+                if(last>first) {
+                    if(moves) for(auto i=first;i<last;++i) moves->push_back({u,c.order_[i]});
+                    c.target_=last;
+                    c.move_={u,c.order_[last-1]};
+                    done+=last-first;
+                    continue;
+                }
+            }
             if(!support.empty()) {
                 const auto& a=support[u];
                 const auto& b=support[w];
@@ -549,19 +584,11 @@ std::size_t detail::SprClade::advance(SprCandidates& cursor,const CladeRecBound&
             if(first>=c.subtree_begin_[u] && first<=c.cut_) {c.target_=c.cut_+1;continue;}
             const auto w=order[first];
             if(w==c.source_.root || w==p || w==v) {++c.target_;continue;}
-            if(w==g || nodes[w].parent==g || nodes[w].parent==v) {
+            const auto last=c.distinct_end(u,g,v,w,count-done,index);
+            if(last==first) {
                 ++c.target_;
                 if(!c.new_binary_neighbor(u,p,g,v,w)) continue;
-            } else {
-                auto last=std::min(order.size()-1,first+(count-done));
-                auto stop=[&](std::size_t i){if(i>first) last=std::min(last,i);};
-                stop(c.subtree_begin_[u]);
-                stop(index(v));
-                stop(index(g));
-                for(auto id:nodes[g].children) stop(index(id));
-                for(auto id:nodes[v].children) stop(index(id));
-                c.target_=last;
-            }
+            } else c.target_=last;
             if(runs) runs->push_back({u,first,c.target_,done,-INFINITY});
             done+=c.target_-first;
             c.move_={u,order[c.target_-1]};

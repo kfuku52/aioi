@@ -2,6 +2,7 @@
 #include "aioi/timing.hpp"
 #include "aioi/error.hpp"
 #include <iostream>
+#include <limits>
 #include <random>
 #include <stdexcept>
 
@@ -108,6 +109,39 @@ void bulk_cursors() {
     }
     aioi::SprCandidates bounded(tree,4);
     expect(!bounded.skip_deferred(999) && bounded.next(),"Bounded SPR cursor skipped a placement");
+}
+void mixed_binary_runs() {
+    std::string comb="g0";
+    for(unsigned i=1;i<71;++i) comb="("+comb+",g"+std::to_string(i)+")";
+    const auto tree=aioi::parse_newick("("+balanced(71,136)+","+comb+");",false);
+    aioi::SprCandidates reference(tree),fast(tree,0,0);
+    const auto total=reference.unrestricted_size().value();
+    std::vector<aioi::SprMove> endpoints;
+    std::size_t seen=0;
+    for(std::size_t i=0;seen<total;++i) {
+        const bool collect=i%3!=1;
+        const auto limit=i%4==0?1u:i%4==1?257u:i%4==2?1024u:2u;
+        const auto first=endpoints.size();
+        const auto n=collect?fast.append_deferred(limit,{},endpoints):fast.skip_deferred(limit);
+        expect(n==std::min<std::size_t>(total-seen,limit),"Short unfiltered binary run");
+        for(std::size_t j=0;j<n;++j) {
+            expect(reference.next_deferred(),"Binary run overran reference");
+            if(collect) {
+                const auto a=reference.move(),b=endpoints.at(first+j);
+                expect(a.pruned==b.pruned && a.target==b.target,"Binary run reordered an endpoint");
+            }
+        }
+        seen+=n;
+        const auto a=reference.move(),b=fast.move();
+        expect(a.pruned==b.pruned && a.target==b.target,"Binary run lost its final move");
+        if(i%11==0) identical(reference.tree(),fast.tree());
+        if(i==2) {
+            auto copy=fast;
+            expect(copy.skip_deferred(std::numeric_limits<std::size_t>::max())==total-seen &&
+                   !copy.next_deferred(),"Maximum allowance wrapped a binary run");
+        }
+    }
+    expect(!fast.next_deferred() && !reference.next_deferred(),"Binary run left a trailing move");
 }
 void fixed_nni_contenders() {
     // Many local improvements compete with a stronger exchange.
@@ -240,6 +274,7 @@ void sparse_lossless_scan() {
 }
 int main() {try {
     bulk_cursors();
+    mixed_binary_runs();
     fixed_nni_contenders();
     for(unsigned tips:{249u,250u,400u}) medium_nni_shortlist(tips);
     sparse_lossless_scan();

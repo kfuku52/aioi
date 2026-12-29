@@ -1,3 +1,36 @@
+## 30 December 2026 JST · Contiguous binary SPR emission
+
+The [paired validation](validation/binary-spr-runs-20261230.md) used a separate
+[registered five-method control](../benchmarks/generax/README.md)
+with the installed Mac Release aioi 0.1.74-dev and GeneRax 2.1.3.
+`benchmarks/generax/fair_compare.py --aioi <installed> --generax <2.1.3> --no-import`
+completed 560/560 fresh fits on 112 common inputs in 20 families.
+Reused, missing, failed, partial and timed-out fits were all zero.
+All saved trees matched their recorded hashes. All 560 tree hashes,
+objectives, fitted η values and accuracy records matched the 0.1.74-dev
+decoded-input control.
+
+| Method | Success | RF | Quartet error | Wall s | Peak RSS MiB | η MAE |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 112/112 | 0.1300 | 0.0628 | 0.2813 | 11.0414 | — |
+| GeneRax DTL | 112/112 | 0.0981 | 0.0466 | 0.2846 | 11.0984 | — |
+| aioi DL | 112/112 | 0.1336 | 0.0667 | 0.4479 | 7.6016 | — |
+| aioi DTL | 112/112 | 0.1046 | 0.0510 | 0.3974 | 7.8185 | — |
+| aioi DTLX | 112/112 | 0.0866 | 0.0426 | 0.9983 | 9.7251 | 0.1716 |
+
+These family-weighted means use shared Apple M2 Max hardware, DNA JC,
+ML, common NJ starts, nominal SPR radius five and one worker. RF is
+normalized and unrooted. η MAE covers cases with known truth. The
+60 s wall ceilings per fit allow different work and elapsed time.
+aioi has 500,000 evaluations, up to 100 rounds and K = 24.
+The common control checks the integrated binary. Large-stream throughput and complete move identities are checked separately.
+
+SHA-256 digests for this check
+
+- aioi `7eb3b93218b1288bd74103b3fdc8e434506f06eca1c1dfebb405cf94bd4dfcae`
+- CPU plugin `20d8d9e0afed5980ef3903b31552b81958bcd9319922e805c48dc9ae8501ac43`
+- Protocol `3e4dfb22cc6d89527dc9b4a66e9fcfb0cbedc131b3213830d7ea31bb28e2d910`
+
 ## 30 December 2026 JST · DTL updates over skipped SPR views
 
 The [paired validation](validation/dtl-gap-frontier-20261230.md) used a separate

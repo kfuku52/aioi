@@ -1,3 +1,12 @@
+## 30 December 2026 JST · Unrestricted binary SPR runs · 0.1.74-dev
+
+The [two complete move streams](validation/binary-spr-runs-20261230.md) cover
+M4/M6 and parts of RQ-08–12, RQ-14 and RQ-20. All 798,979,654
+ordered endpoints matched scalar traversal. Bulk emission CPU time
+fell 67.08% on Linux and 34.01% on Mac. This measures the cursor
+alone. Mac passed 121/121 CTests and Linux 92/92. The
+[five-method control](five_method_comparison.md) passed 560/560.
+
 ## 30 December 2026 JST · One complete LG+R4 round with retained source rows · 0.1.74-dev
 
 The [four paired 10k runs](validation/lg-source-bank-20261230.md#complete-unrestricted-rounds)
