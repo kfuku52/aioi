@@ -1,4 +1,5 @@
 #include "beagle_private_row_pad.hpp"
+#include "beagle_protein_identity.hpp"
 #include <libhmsbeagle/beagle.h>
 #include <array>
 #include <algorithm>
@@ -27,6 +28,44 @@ void reference(double* out,const int* states,const double* m1,const double* p2,c
             }
             out[v+i]=(states[site]==20?1.:m1[cat*400+i*20+states[site]])*(a+b);
         }
+    }
+}
+void check_protein_identity_range() {
+    constexpr int sites=43,begin=1,end=42;
+    std::array<double,420> tip{},identity{};
+    std::array<int,sites> states{};
+    std::array<double,sites*20> partials{},expected{},got{};
+    for(int i=0;i<20;++i) {
+        identity[i*21+i]=1.;
+        identity[i*21+20]=std::numeric_limits<double>::quiet_NaN();
+        for(int j=0;j<=20;++j) tip[i*21+j]=(1+(i*7+j*3)%29)/31.;
+    }
+    for(int s=0;s<sites;++s) {
+        states[s]=s%21;
+        for(int j=0;j<20;++j) {
+            const int k=s*20+j;
+            partials[k]=(1+k%19)/23.;
+            if(k%11==0) partials[k]=std::numeric_limits<double>::denorm_min();
+            if(s>=begin && s<end) expected[k]=tip[j*21+states[s]]*partials[k];
+        }
+    }
+    const auto run=[&](double* output) {
+        return aioi_beagle::protein_identity_states(output,states.data()+begin,partials.data()+20*begin,
+                                                     tip.data(),identity.data(),end-begin);
+    };
+    auto* dest=got.data()+20*begin;
+    if(!run(dest) || std::memcmp(expected.data(),got.data(),sizeof got))
+        throw std::runtime_error("Protein identity changed a compact state, missing pad or active range");
+    if(run(partials.data()+20*begin+1))
+        throw std::runtime_error("Protein identity accepted partial overlap");
+    for(double x:{std::numeric_limits<double>::denorm_min(),-0.}) {
+        identity[19*21+18]=x;
+        if(run(dest)) throw std::runtime_error("Protein identity accepted a different matrix");
+    }
+    identity[19*21+18]=0.;
+    for(double x:{-0.,-1.,std::numeric_limits<double>::infinity(),std::numeric_limits<double>::quiet_NaN()}) {
+        partials[end*20-1]=x;
+        if(run(dest)) throw std::runtime_error("Protein identity missed an exceptional final partial");
     }
 }
 void check_dna_states(int cats) {
@@ -247,6 +286,7 @@ int main() {try {
 #if AIOI_TEST_AVX20_ENABLED && defined(__x86_64__) && (defined(__GNUC__) || defined(__clang__))
     __builtin_cpu_init();require_vector=__builtin_cpu_supports("avx");
 #endif
+    check_protein_identity_range();
     for(int cats:{1,4,5}) check_dna_states(cats);
     for(bool vector:{false,true}) for(int patterns:{1,17,119}) for(int cats:{1,5}) {
         const long flags=BEAGLE_FLAG_PROCESSOR_CPU|BEAGLE_FLAG_PRECISION_DOUBLE|BEAGLE_FLAG_THREADING_NONE|BEAGLE_FLAG_SCALING_MANUAL|BEAGLE_FLAG_SCALERS_LOG|(vector?BEAGLE_FLAG_VECTOR_AVX:BEAGLE_FLAG_VECTOR_NONE);
@@ -262,10 +302,12 @@ int main() {try {
             const int cut=patterns/3;std::vector<int> partitions(patterns,0);
             if(cut)for(int s=cut;s<patterns;++s)partitions[s]=1;
             checked(beagleSetPatternPartitions(handle,cut?2:1,partitions.data()));
-            for(unsigned matrix_case=0;matrix_case<3;++matrix_case) {
+            for(unsigned matrix_case=0;matrix_case<5;++matrix_case) {
                 if(matrix_case) for(int cat=0;cat<cats;++cat) for(int i=0;i<20;++i) for(int j=0;j<20;++j) {
                     m1[cat*400+i*20+j]=i==j?1.:0.;m2[cat*400+i*20+j]=i==j?1.:matrix_case==2?1e-200:0.;
+                    if(matrix_case>=3) m1[cat*400+i*20+j]=(1+(cat*7+i*11+j)%31)/32.;
                 }
+                if(matrix_case==4) p2.back()=-0.25; // Replay a partially written final category.
                 checked(beagleSetTransitionMatrix(handle,0,m1.data(),1));checked(beagleSetTransitionMatrix(handle,1,m2.data(),1));
                 for(bool alias:{false,true}) for(int partition:{-1,0,1}) {
                     if(partition==1&&!cut)continue;

@@ -1,6 +1,7 @@
 // Copyright (c) 2026 aioi contributors. MIT license.
 #pragma once
 #include "beagle_scale_policy.hpp"
+#include "beagle_protein_identity.hpp"
 #include <arm_neon.h>
 #include <cstddef>
 #include <cstdint>
@@ -121,6 +122,7 @@ inline void protein_state_tile(double* dest, const int* states, const double* pa
 
 inline bool protein_states(double* dest, const int* states, const double* partials,
                            const double* tip_matrix, const double* partial_matrix, int patterns) {
+    if(protein_identity_states(dest,states,partials,tip_matrix,partial_matrix,patterns)) return true;
     int site = 0;
     for (; patterns - site >= 8; site += 8)
         protein_state_tile<8>(dest + site * 20, states + site, partials + site * 20, tip_matrix, partial_matrix);

@@ -1,3 +1,13 @@
+## 30 December 2026 JST · Identity partials beside protein tips · 0.1.74-dev
+
+[Reuse a partial row at exact identity](validation/lg-identity-partials-20261230.md)
+in the double-precision NEON and AVX20 tip kernels. M4/M6, parts of
+RQ-05–06, RQ-08–12 and RQ-20. All 12 one-round LG+R4 DTLX pairs
+matched likelihoods, trees and traces. Wall fell 8.97% on Shirokane
+and 19.91% on Mac, largely on OG0000035. The two other OGs had
+small Linux wall regressions. CTest passed 121/121 on Mac and
+92/92 on Shirokane. All 560 fresh five-method controls passed.
+
 ## 30 December 2026 JST · Zero-length branch trials · 0.1.74-dev
 
 [Use side products directly at zero](validation/zero-branch-endpoint-20261230.md)

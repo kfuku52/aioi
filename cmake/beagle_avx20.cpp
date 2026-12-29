@@ -8,6 +8,7 @@
 #include <cstdint>
 #include <cstring>
 #include "beagle_private_row_pad.hpp"
+#include "beagle_protein_identity.hpp"
 namespace {
 using Base=beagle::cpu::BeagleCPUImpl<double,1,0>;
 class Avx20 final:public Base
@@ -62,8 +63,10 @@ protected:
         alignas(32) std::array<double,400> transposed;
         for(int cat=0;cat<kCategoryCount;++cat) {
             const auto* q1=m1+cat*kMatrixSize;const auto* q2=m2+cat*kMatrixSize;
-            for(int j=0;j<20;++j) for(int i=0;i<20;++i) transposed[j*20+i]=q2[i*21+j];
             const auto offset=static_cast<std::size_t>(cat)*20*static_cast<std::size_t>(kPatternCount);
+            const auto begin=offset+static_cast<std::size_t>(start)*20;
+            if(aioi_beagle::protein_identity_states(dest+begin,states+start,p2+begin,q1,q2,end-start)) continue;
+            for(int j=0;j<20;++j) for(int i=0;i<20;++i) transposed[j*20+i]=q2[i*21+j];
             for(int site=start;site<end;++site) {
                 const auto v=offset+static_cast<std::size_t>(site)*20;const int state=states[site];
                 for(int i=0;i<20;i+=4) {
