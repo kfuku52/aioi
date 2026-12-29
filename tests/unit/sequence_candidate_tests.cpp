@@ -8,6 +8,7 @@
 #include <bit>
 #include <cmath>
 #include <iostream>
+#include <map>
 #include <random>
 #include <stdexcept>
 #include <string_view>
@@ -300,6 +301,124 @@ void check_zero_length_spr(bool protein) {
         for(const auto value:*resolved) expect(value && (*value==initial || *value==-INFINITY),"Missing resolved score");
     }
     expect(conflicts && neutral && finite,"Missing zero-edge SPR coverage");
+}
+
+void check_single_dna_neutral() {
+    using namespace aioi;
+    constexpr unsigned tips=512,sites=32;
+    auto tree=parse_newick(balanced(0,tips)+";",false);
+    auto data=alignment(tips,false,sites);
+    const auto species=parse_newick("S;",true);
+    QualityResult quality;
+    quality.species["S"].detection=1.;
+    std::map<std::string,std::string> mapping;
+    NodeId separated=tree.root,cherry=tree.root;
+    // Two copies in different cherries share a mutation. Most placements
+    // are ties, but bringing these copies together improves the likelihood.
+    for(auto& node:tree.nodes) if(node.parent) {
+        node.length=0.;
+        if(!node.leaf()) continue;
+        mapping[node.label]="S";
+        const auto i=std::stoul(node.label.substr(1));
+        if(i==8) separated=*node.parent;
+        if(i==508) cherry=*node.parent;
+        auto& row=data.masks.at(node.label);
+        for(unsigned j=0;j<sites;++j) row[j]=i==j+32 ? 15u : 1u<<(j%4);
+        if(i==0 || i==2) {
+            row[0]=2;
+            node.length=.02;
+        }
+    }
+    // Restoring a distant broken cherry can improve X1 in the protected
+    // band even though all sequence factors there are unchanged.
+    apply_nni(tree,{cherry,0});
+    // A tiny positive edge separates the g8/g9 cherry. Count the eligible
+    // radius-four moves independently, including cuts with positive stems
+    // but excluding suppression, bisection or crossing of the tiny edge.
+    tree.nodes[separated].length=1.e-13;
+    constexpr double near_eta=7.5e-9;
+    const DtlParameters rates{.2,0.,.1};
+    UndatedDtl reference(species,quality,mapping,rates);
+    const auto initial=reference.evaluate(tree,near_eta).log_likelihood;
+    SprCandidates local(tree,4);
+    std::size_t eligible=0,protected_moves=0;
+    while(local.next()) {
+        const auto [cut,target]=local.move();
+        if(tree.nodes[cut].parent==separated || tree.nodes[target].parent==separated ||
+           tree.nodes[target].length!=0.) continue;
+        ++eligible;
+        const auto gain=reference.evaluate(local.view(),near_eta).log_likelihood-initial;
+        if(gain>5e-9) {
+            expect(gain<1e-8,"Expected a near-threshold X1 gain");
+            ++protected_moves;
+        }
+    }
+    const auto sub=make_substitution(parse_model("GTR+R4",Datatype::dna),Datatype::dna);
+    struct Run {
+        SearchResult result;
+        std::uint64_t calls,neutral,reconciliations;
+    };
+    auto run=[&](unsigned workers,double eta=0.,const Substitution* fitted=nullptr) {
+        SequenceLikelihood seq(data,sub);
+        UndatedDtl dtl(species,quality,mapping,rates);
+        SearchModel model{seq,&dtl,eta,{},{}};
+        model.fit_sequence_parameters=[&](const Tree& current,JointScore& score,std::size_t& used,std::size_t limit) {
+            if(!fitted) return true;
+            if(used>=limit) return false;
+            seq.set_substitution(*fitted);
+            score.sequence=seq.evaluate(current);
+            score.update_objective();
+            ++used;
+            return true;
+        };
+        SearchOptions options;
+        options.topology_moves="spr";
+        options.spr_scoring_workers=workers;
+        options.spr_adaptive_fitting=options.spr_expand_on_stall=true;
+        options.nni_batching=options.spr_batching=false;
+        options.max_rounds=1;
+        options.max_evaluations=100'000;
+        options.branch_iterations=2;
+        options.candidate_refinements=2;
+        TimingSession timing(true);
+        auto result=search_joint(tree,model,options);
+        expect(result.stop_reason=="max-rounds" && result.spr_moves && result.branch_updates &&
+               result.score.objective>result.starting_objective,"Incomplete single DNA SPR search");
+        close(result.score.sequence,reference_sequence_log_likelihood(result.tree,seq.compressed_patterns(),fitted?*fitted:sub));
+        return Run{std::move(result),timing.phases()[static_cast<std::size_t>(TimingPhase::sequence_evaluate)].calls,
+                   timing.counters()[static_cast<std::size_t>(TimingCounter::spr_neutral_sequences)],
+                   timing.phases()[static_cast<std::size_t>(TimingPhase::reconciliation_evaluate)].calls};
+    };
+    const auto ordinary=run(7),reuse=run(8);
+    const auto& a=ordinary.result;
+    const auto& b=reuse.result;
+    expect(!ordinary.neutral && eligible>1000 && reuse.neutral==eligible &&
+           ordinary.calls==reuse.calls+reuse.neutral,
+           "Single DNA SPR did not avoid ordinary rechecks");
+    expect(ordinary.reconciliations==reuse.reconciliations && reuse.reconciliations>reuse.neutral &&
+           a.evaluations==b.evaluations && a.topology_candidates==b.topology_candidates &&
+           a.accepted_moves==b.accepted_moves && a.branch_updates==b.branch_updates,
+           "Single DNA SPR changed search work or reconciliation rechecks");
+    close(a.score.objective,b.score.objective);
+    close(a.score.reconciliation,b.score.reconciliation);
+    expect(canonical_newick(a.tree)==canonical_newick(b.tree),"Single DNA SPR fit changed");
+    const auto guarded=run(8,near_eta);
+    expect(protected_moves && guarded.neutral+protected_moves==eligible,
+           "Single DNA SPR failed to protect near-threshold improvements");
+    std::cout<<"Single DNA SPR ordinary calls "<<ordinary.calls<<" -> "<<reuse.calls
+             <<", "<<reuse.neutral<<" neutral, "<<reuse.reconciliations<<" reconciliations, "
+             <<b.topology_candidates<<" candidates, "<<b.evaluations<<" charged, "
+             <<protected_moves<<" protected at positive eta\n";
+
+    // Four classes can remain after a fit without retaining FreeRate.
+    const auto gamma=make_substitution(parse_model("GTR+G4",Datatype::dna),Datatype::dna);
+    expect(!run(8,0.,&gamma).neutral,"Reused single DNA scores after leaving FreeRate");
+
+    // Leave just one connected zero path. Near-zero neighbors must not
+    // admit this sparse tree, even though the path still allows neutral moves.
+    for(auto& node:tree.nodes) if(node.parent && node.length==0.) node.length=1.e-13;
+    for(auto id=separated;id!=tree.root;id=*tree.nodes[id].parent) tree.nodes[id].length=0.;
+    expect(!run(8).neutral,"Sparse exact zeros admitted single DNA reuse");
 }
 
 void check_midpoint_scores(bool protein) {
@@ -762,6 +881,7 @@ int main() {try {
     check_large_filtered_panels();
     check_mixed_target_bounds();
     check_zero_length_spr(false);check_zero_length_spr(true);
+    check_single_dna_neutral();
     check_midpoint_scores(false);check_midpoint_scores(true);
     check_medium_lg_limits();
     check_medium_workers(false,127);

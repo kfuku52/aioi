@@ -42,6 +42,7 @@
 #include <chrono>
 #include <condition_variable>
 #include <exception>
+#include <functional>
 #include <future>
 #include <mutex>
 #include <system_error>
@@ -1547,13 +1548,30 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
               std::ranges::equal(substitution.empirical_exchangeabilities,detail::lg_exchangeabilities)));
         const bool local_spr_scoring=nni_scoring_eligible && taxa<1000;
         std::optional<detail::ZeroLengthSpr> zero_edges;
-        // A confirmed zero is also exact for single-move DNA searches.
-        // Keep neutral reassociation exclusive to the grouped path.
         const bool single_dna=taxa>=400 && taxa<1000 && substitution.states==4 && !options.spr_batching &&
             options.spr_scoring_workers==8 && !detail::CpuBudget::cpu_limited();
         if(full_pattern_r4_spr && adaptive && (options.spr_batching || single_dna) &&
            !options.mad_rooting && !model.local_msc && !MemoryBudget::current() && std::isfinite(original_score))
             zero_edges.emplace(current,seq.compressed_patterns());
+        const bool single_neutral=[&] {
+            if(!single_dna || !zero_edges || !substitution.free_rate || std::fegetround()!=FE_TONEAREST) return false;
+            // A flushed positive length must not connect zero components.
+            volatile double tiny=std::numeric_limits<double>::denorm_min();
+            if(!(tiny+tiny>tiny)) return false;
+            // Risk reordering single-move ties only when at least a quarter of edges are zero.
+            std::size_t zeros=0;
+            for(const auto& node:current.nodes) if(node.parent && node.length==0.) ++zeros;
+            return 4*zeros>=current.nodes.size()-1;
+        }();
+        auto zero_test=[&](auto test,SprMove move) {
+            if(!zero_edges) return false;
+            try {return std::invoke(test,*zero_edges,move);}
+            catch(const std::bad_alloc&) {
+                if(!single_dna) throw;
+                zero_edges.reset();
+                return false;
+            }
+        };
         bool finite_midpoints=true;
         auto evaluate_placement=[&](const CandidateTreeView& candidate,JointScore& score,const double* sequence_score,const ReconciliationScore* reconciled=nullptr,
                                    const SprMove* placement=nullptr,
@@ -1562,14 +1580,8 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                                    detail::SprBoundary* boundary=nullptr) {
             if(sequence_score && !std::isfinite(*sequence_score)) {
                 finite_midpoints=false;
-                bool conflict=false;
-                if(*sequence_score==-std::numeric_limits<double>::infinity() && placement && zero_edges) {
-                    try {conflict=zero_edges->impossible(*placement);}
-                    catch(const std::bad_alloc&) {
-                        if(!single_dna) throw;
-                        zero_edges.reset();
-                    }
-                }
+                const bool conflict=*sequence_score==-std::numeric_limits<double>::infinity() && placement &&
+                    zero_test(&detail::ZeroLengthSpr::impossible,*placement);
                 if(conflict) timing_count(TimingCounter::spr_impossible_sequences);
                 else sequence_score=nullptr;
             }
@@ -1603,13 +1615,22 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                     score.reconciliation=exact.log_likelihood;
                     score.ascertainment_correction=exact.log_ascertainment_correction;
                 }
-                // Within one zero-length component the sequence likelihood is
-                // unchanged. Keep ordinary summation for potential improvements
-                // and for ties near the batch acceptance threshold (1e-8).
-                if(placement && options.spr_batching && zero_edges &&
-                   result.score.sequence+score.reconciliation+score.parameter_prior<=original_score+5e-9 &&
-                   std::abs(score.sequence-result.score.sequence)<5e-9 &&
-                   zero_edges->same_component(*placement)) {
+                // score.objective is still the proposal. For single moves
+                // protect the 1e-8 acceptance band before and after rechecking
+                // reconciliation, including the inherited sequence value.
+                constexpr double neutral_margin=5e-9;
+                const double ceiling=original_score+neutral_margin;
+                const bool single_tie=single_neutral && sequence_score && score.objective<=ceiling &&
+                    std::isfinite(score.reconciliation) &&
+                    score.sequence+score.reconciliation+score.parameter_prior<=ceiling;
+                // Suppressing a zero parent and splitting a zero target in
+                // the same component preserves every incident length, even
+                // a positive cut stem. Identity transitions only rebracket
+                // products, but roundoff can reorder tied single-move ranks.
+                if(placement && (options.spr_batching || single_tie) && zero_edges &&
+                   result.score.sequence+score.reconciliation+score.parameter_prior<=ceiling &&
+                   std::abs(score.sequence-result.score.sequence)<neutral_margin &&
+                   zero_test(&detail::ZeroLengthSpr::same_component,*placement)) {
                     score.sequence=result.score.sequence;
                     timing_count(TimingCounter::spr_neutral_sequences);
                 } else score.sequence=recheck_score?*recheck_score:seq.evaluate(candidate);

@@ -1,3 +1,14 @@
+## 30 December 2026 JST · Reuse neutral single DNA SPR scores · 0.1.74-dev
+
+The [zero-edge checks](validation/neutral-spr-20261230.md) cover M4/M6
+and parts of RQ-08–12, RQ-14 and RQ-20. The normal OG35 search
+used 52.78% less wall time and saved 11,745,918 ordinary calls.
+All eight capped and three finished normal pairs agreed in tree
+and scores. OG35 charged 66 fewer evaluations at normal stop.
+One normal pair was still running. Mac passed 121/121 CTests,
+Linux 92/92 and the focused Mac sanitizer test passed. All
+[560 fresh fits](five_method_comparison.md) matched their controls.
+
 ## 30 December 2026 JST · Unrestricted binary SPR runs · 0.1.74-dev
 
 The [two complete move streams](validation/binary-spr-runs-20261230.md) cover
