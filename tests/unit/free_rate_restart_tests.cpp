@@ -1,5 +1,7 @@
 #include "aioi/detail/cpu_budget.hpp"
 #include "aioi/detail/free_rate_line.hpp"
+#include <algorithm>
+#include <cfenv>
 #include <cmath>
 #include <iostream>
 #include <numeric>
@@ -204,9 +206,201 @@ void check_trial(Datatype type,bool genuine_rare,unsigned budget,bool fail=false
     probe.nodes[tree.nodes[tree.root].children[0]].length=.01;
     near(seq.evaluate(probe),reference_sequence_log_likelihood(probe,patterns,final),"stale branch cache",1e-8);
 }
+
+const detail::FreeRateRestart* observed=nullptr;
+double score_clock() {return static_cast<double>(observed->checks);}
+
+void check_projection() {
+    const auto model=parse_model("LG+R4",Datatype::aa);
+    const auto data=alignment({{"AAAAAAAA",64},{"AAAAAAAX",8}},Datatype::aa);
+    const auto patterns=compress_patterns(data);
+    const auto original=balanced(8,.1);
+    const auto edge=original.nodes[original.root].children.front();
+    const auto tip=original.nodes[original.nodes[edge].children.front()].children.front();
+    // Anchor in the middle of the sorted rates. Constant sites favor a
+    // further shift to the slow class, a reverse tilt loses at both scales.
+    SubstitutionParameters initial;
+    initial.free_rate_rates={2.4,.1,.44,1};
+    initial.free_rate_weights={1.4,.5,1.2,1};
+    auto run=[&](std::string_view kind,unsigned spare,unsigned checks,bool accept=false,double deadline=10.) {
+        auto state=initial;
+        auto tree=original;
+        if(kind=="upper") tree.nodes[tip].length=10;
+        if(kind=="zero rate") state.free_rate_rates[1]=0;
+        const auto start=state;
+        const auto basis=make_substitution(model,Datatype::aa,state);
+        SequenceLikelihood seq(data,basis);
+        SearchResult result;
+        result.tree=tree;
+        result.score=score_tree(tree,seq,nullptr,.3,2.);
+        result.evaluations=10;
+        near(seq.edge_likelihood(tree,edge).evaluate(0.),result.score.sequence,"warm edge",1e-8);
+        const auto true_score=result.score;
+        if(kind=="stale score") {
+            result.score.sequence+=.1;
+            result.score.update_objective();
+        }
+        const auto baseline=result.score;
+        auto prior=state;
+        auto from=tree;
+        prior.free_rate_weights[1]+=(kind=="loss" || kind=="upper")?.001:-.001;
+        if(kind=="flat") prior=state;
+        if(kind=="root") from.root=edge;
+        if(kind=="label") from.nodes[tip].label="other";
+        if(kind=="order") std::swap(from.nodes[from.root].children[0],from.nodes[from.root].children[1]);
+        if(kind=="cross") std::swap(prior.free_rate_rates[0],prior.free_rate_rates[1]);
+        if(kind=="tie") prior.free_rate_rates[0]=prior.free_rate_rates[1]*(1+1e-13);
+        if(kind=="zero") prior.free_rate_rates[1]=0;
+        if(kind=="weight") prior.free_rate_weights[0]=1e9;
+        if(kind=="nan") prior.free_rate_rates[1]=NAN;
+        if(kind=="anchor") prior.free_rate_rates.back()=.8;
+        if(kind=="length") from.nodes[edge].length=11;
+        if(kind=="inf") from.nodes[edge].length=INFINITY;
+        if(kind=="missing") from.nodes[edge].length.reset();
+        auto live=basis;
+        if(kind=="stale model") live.weights[0]*=.9;
+        detail::FreeRateRestart restart;
+        if(kind!="off") restart.plateau_data=&data;
+        restart.accepted=kind!="inactive";
+        restart.just_reanchored=kind=="split";
+        const detail::FreeRateLine line{model,state,&restart};
+        observed=&restart;
+        detail::CpuBudget budget({},clock_step,deadline==0?1.:deadline,deadline==0?clock_step:score_clock);
+        const int rounding=std::fegetround();
+        if(kind=="rounding") require(std::fesetround(FE_DOWNWARD)==0,"set test rounding");
+        const bool complete=line.project(seq,live,result,from,prior,.004,10+spare,
+            [&](const char* event){result.trace.emplace_back(event);});
+        if(kind=="rounding") require(std::fesetround(rounding)==0,"restore rounding");
+        budget.finish_search();
+        observed=nullptr;
+        const bool timeout=deadline<=checks;
+        require(complete!=timeout && result.budget_exhausted==timeout &&
+                (!timeout || (result.stop_reason=="max-wall-seconds" && result.trace.back()=="r4-plateau-timeout")),
+                "plateau deadline");
+        require(result.evaluations==10+checks && restart.checks==checks && restart.jumps==unsigned(accept) &&
+                result.branch_updates==(accept?8:0),"plateau work");
+        require(result.tree.root==tree.root && canonical_newick(tree,false)==canonical_newick(result.tree,false) &&
+                result.score.parameter_prior==baseline.parameter_prior && !result.accepted_moves &&
+                state.free_rate_rates==start.free_rate_rates,"plateau changed fixed terms");
+        const auto final=make_substitution(model,Datatype::aa,state);
+        if(!accept) {
+            require(state.free_rate_weights==start.free_rate_weights && canonical_newick(result.tree)==canonical_newick(tree) &&
+                    result.score.sequence==baseline.sequence && result.score.objective==baseline.objective &&
+                    restart.gain==0,"plateau rollback");
+            if(kind=="stale score") require(result.trace.back()=="r4-plateau-unverified","missed stale score");
+            if(kind=="loss" && !timeout) require(result.trace.back()=="r4-plateau-reject","missing rejection");
+        } else {
+            require(result.score.objective>baseline.objective+1e-8 && result.trace.back()=="r4-plateau-accept" &&
+                    state.free_rate_weights.back()==1,"plateau acceptance");
+            near(std::accumulate(final.weights.begin(),final.weights.end(),0.),1.,"weight sum");
+            near(std::inner_product(final.rates.begin(),final.rates.end(),final.weights.begin(),0.),1.,"rate mean");
+            for(std::size_t i=0;i<tree.nodes.size();++i) if(tree.nodes[i].parent) {
+                if(*tree.nodes[i].length==0) require(*result.tree.nodes[i].length==0,"zero edge changed");
+                for(unsigned k=0;k<4;++k)
+                    near(*result.tree.nodes[i].length*final.rates[k],*tree.nodes[i].length*basis.rates[k],"distance");
+            }
+        }
+        const double expected=accept?result.score.sequence:true_score.sequence;
+        near(reference_sequence_log_likelihood(result.tree,patterns,final),expected,"plateau score",1e-8);
+        near(seq.evaluate(result.tree),expected,"plateau stale kernel",1e-8);
+        auto probe=result.tree;
+        probe.nodes[edge].length=.03;
+        near(seq.edge_likelihood(result.tree,edge).evaluate(.03),
+             reference_sequence_log_likelihood(probe,patterns,final),"plateau stale profile",1e-8);
+    };
+    for(auto kind:{"off","inactive","split","flat","root","label","order","cross","tie","zero","zero rate",
+                   "anchor","weight","nan","length","missing","inf","upper","stale model","rounding"})
+        run(kind,3,0);
+    run("stale score",3,1);
+    run("gain",1,0);
+    run("gain",2,2,true);
+    run("loss",2,2);
+    run("loss",3,3);
+    run("gain",3,0,false,0.);
+    run("gain",3,1,false,1.);
+    run("gain",3,2,false,2.);
+    run("loss",3,3,false,3.);
+}
+
+void check_plateau_search() {
+    const auto data=alignment({{"AAAA",641},{"AILV",127}},Datatype::aa);
+    const auto tree=balanced(4,.1);
+    const auto model=parse_model("LG+R4",Datatype::aa);
+    const auto species=parse_newick("(A,B);",true);
+    QualityResult quality;
+    quality.species["A"].detection=quality.species["B"].detection=.9;
+    UndatedDtl dtl(species,quality,{{"g0","A"},{"g1","A"},{"g2","B"},{"g3","B"}},{.1,.05,.2});
+    // Exercise the search loop below the CLI size gate. Start just after
+    // recovery and take deliberately small, fully scored weight steps.
+    auto run=[&](SearchOptions options,bool enabled) {
+        SubstitutionParameters p;
+        p.free_rate_rates={.06,.22,.5,1};
+        p.free_rate_weights={.11/.23,.32/.23,.34/.23,1};
+        SequenceLikelihood seq(data,make_substitution(model,Datatype::aa,p));
+        detail::FreeRateRestart restart;
+        restart.attempted=restart.evaluated=restart.accepted=true;
+        if(enabled) restart.plateau_data=&data;
+        const detail::FreeRateLine line{model,p,&restart};
+        SearchModel search{seq,&dtl,.5};
+        search.free_rate_line=&line;
+        search.fit_sequence_parameters=[&](const Tree& t,JointScore& score,std::size_t& used,std::size_t limit) {
+            if(used>=limit) return false;
+            score=score_tree(t,seq,&dtl,.5);
+            ++used;
+            return true;
+        };
+        search.fit_parameters=[&](const Tree& t,JointScore& score,std::size_t& used,std::size_t limit) {
+            if(used>=limit) return false;
+            p.free_rate_weights[0]+=.00015;
+            seq.set_substitution(make_substitution(model,Datatype::aa,p));
+            return search.fit_sequence_parameters(t,score,used,limit);
+        };
+        auto result=search_joint(tree,search,options);
+        const auto final=make_substitution(model,Datatype::aa,p);
+        near(reference_sequence_log_likelihood(result.tree,seq.compressed_patterns(),final),
+             result.score.sequence,"plateau search model",1e-8);
+        near(score_tree(result.tree,seq,&dtl,.5).objective,result.score.objective,"plateau search score",1e-8);
+        require(result.evaluations<=options.max_evaluations,"plateau exceeded search budget");
+        return std::pair{std::move(result),restart};
+    };
+    SearchOptions options;
+    options.freerate_scale_step=true;
+    options.max_rounds=2;
+    const auto [base,off]=run(options,false);
+    require(!off.pairs && base.stop_reason=="max-rounds","unexpected control stop");
+    // Include the branch optimizer's reserved verification slot at the cap.
+    for(auto cap:{base.evaluations-1,base.evaluations,base.evaluations+1}) {
+        options.max_evaluations=cap;
+        const auto [control,unused]=run(options,false);
+        const auto [limited,state]=run(options,true);
+        require(!state.checks && !state.jumps && limited.evaluations==control.evaluations &&
+                limited.branch_updates==control.branch_updates && limited.trace==control.trace &&
+                limited.stop_reason==control.stop_reason && canonical_newick(limited.tree)==canonical_newick(control.tree),
+                "plateau changed a branch-budget checkpoint");
+    }
+    options.max_evaluations=base.evaluations+2;
+    const auto [jump,state]=run(options,true);
+    require(state.pairs==1 && state.checks==2 && state.jumps==1 && state.gain>1e-8 &&
+            jump.evaluations==options.max_evaluations && jump.stop_reason=="max-rounds" &&
+            jump.score.reconciliation==base.score.reconciliation && jump.accepted_moves==base.accepted_moves &&
+            jump.trace.size()==base.trace.size()+2 && std::equal(base.trace.begin(),base.trace.end()-1,jump.trace.begin()) &&
+            jump.trace[jump.trace.size()-2].find("r4-plateau-accept")!=std::string::npos,"missing verified jump");
+    near(jump.score.objective-base.score.objective,state.gain,"plateau gain accounting");
+    options.max_evaluations=10000;
+    options.max_rounds=3;
+    const auto [continued,next]=run(options,true);
+    require(next.pairs==1 && continued.completed_neighborhoods==3 &&
+            continued.topology_candidates>jump.topology_candidates,"jump skipped a new NNI neighborhood");
+    options.topology_moves="spr";
+    require(!run(options,true).second.pairs,"plateau reached SPR");
+    options.spr_expand_on_stall=options.spr_adaptive_fitting=true;
+    require(!run(options,true).second.pairs,"plateau reached adaptive SPR");
+}
 }
 int main() try {
     check_gate();
+    check_projection();
+    check_plateau_search();
     for(auto type:{Datatype::dna,Datatype::aa}) {
         check_proxy(type);
         check_trial(type,false,0);
@@ -214,7 +408,7 @@ int main() try {
         check_trial(type,true,1);
         check_trial(type,false,1,true);
     }
-    std::cout<<"R4 split, rare-class retention, budgets and rollback verified\n";
+    std::cout<<"R4 split, rare-class retention, plateau acceleration, budgets and rollback verified\n";
 } catch(const std::exception& error) {
     std::cerr<<error.what()<<'\n';
     return 1;

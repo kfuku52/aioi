@@ -8,6 +8,12 @@ namespace aioi::detail {
 struct FreeRateRestart {
     bool attempted=false, evaluated=false, accepted=false;
     bool just_reanchored=false;
+
+    // Only the fixed-eta primary fit can supply a verification alignment.
+    // Count these comparisons separately from the one-shot split.
+    const Alignment* plateau_data=nullptr;
+    std::size_t pairs=0,checks=0,jumps=0;
+    double gain=0,seconds=0;
 };
 
 // Given the sorted, unit-mean R4 likelihood model, replace only the optimizer
@@ -25,6 +31,9 @@ struct FreeRateLine {
     using Evaluate=std::function<bool(const Tree&,JointScore&)>;
     using Accepted=std::function<void()>;
     bool scale(SequenceLikelihood&,SearchResult&,const Evaluate&,const Accepted&) const;
+    bool project(SequenceLikelihood&,const Substitution& live,SearchResult&,const Tree& previous_tree,
+                 const SubstitutionParameters& previous,double sequence_gain,std::size_t limit,
+                 const std::function<void(const char*)>& trace) const;
     bool extend(SequenceLikelihood&,SearchResult&,const SubstitutionParameters& previous,
                 std::span<const double> previous_lengths,const Evaluate&,const Accepted&) const;
 private:

@@ -736,6 +736,12 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
     bool screen_r4_starts=infer && r4 && !free_rates_supplied && report.alignment.masks.size()>=1000;
     search_model.probe_distant_tips=ml && screen_r4_starts;
     detail::FreeRateRestart restart_state;
+    // Only the large, fixed-eta warm search has shown a long post-split
+    // NNI tail. No sequence seeds, boundary or alternate starts participate.
+    if(restart && fit_r4_line && report.model.base=="LG" && !options.sequence_seed &&
+       options.input.x_rate.starts_with("fixed:") && eta>0 && eta<1 &&
+       report.alignment.masks.size()>=8192)
+        restart_state.plateau_data=&report.alignment;
     const detail::FreeRateLine free_rate_line{report.model,substitution_parameters,restart?&restart_state:nullptr};
     if(fit_r4_line && !MemoryBudget::current())
         search_model.free_rate_line=&free_rate_line;
@@ -1613,6 +1619,10 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
     if(restart) out<<",\"freerate_restart\":{\"attempted\":"<<(restart_state.attempted?"true":"false")
                    <<",\"evaluations\":"<<unsigned(restart_state.evaluated)
                    <<",\"accepted\":"<<(restart_state.accepted?"true":"false")<<"}";
+    if(restart_state.pairs)
+        out<<",\"r4_plateau\":{\"pairs\":"<<restart_state.pairs<<",\"evaluations\":"<<restart_state.checks
+           <<",\"accepted\":"<<restart_state.jumps<<",\"gain\":"<<number(restart_state.gain)
+           <<",\"seconds\":"<<number(restart_state.seconds)<<"}";
     if(infer) out<<",\"search_budget\":{\"evaluation_mode\":"<<json_string(options.automatic_evaluations?"automatic":"fixed")
         <<",\"round_mode\":"<<json_string(options.automatic_rounds?"automatic":"fixed")
         <<",\"evaluation_ceiling\":"<<options.search.max_evaluations<<",\"round_ceiling_per_start\":"<<options.search.max_rounds

@@ -71,6 +71,9 @@ if(NOT accepted OR NOT trials EQUAL 1)
     message(FATAL_ERROR "Expected one improving restart across joint fits")
 endif()
 file(STRINGS "${work}/result.search.jsonl" rows)
+if(record MATCHES "r4_plateau" OR rows MATCHES "r4-plateau-")
+    message(FATAL_ERROR "GTR+R4 should retain the split-only search")
+endif()
 foreach(row IN LISTS rows)
     if(row MATCHES "line-lengths-rates")
         string(JSON action GET "${previous}" action)
@@ -120,6 +123,45 @@ endforeach()
 message(STATUS "R4 joint objective ${before} at ${start} evaluations, ${after} at ${finish}")
 run(6 infer ${fit} --max-evaluations ${finish})
 file(READ "${work}/result.search.jsonl" ordinary)
-if(record MATCHES "freerate_restart" OR ordinary MATCHES "line-lengths-rates")
+if(record MATCHES "freerate_restart|r4_plateau" OR ordinary MATCHES "line-lengths-rates|r4-plateau-")
     message(FATAL_ERROR "Unexpected restart without opt-in")
+endif()
+
+# P from the plateau study. The split helps, but projecting this short
+# 32-tip tail changed the topology and added a round in the trial.
+file(WRITE "${work}/warm" "(((g28:0.3565,g29:0.6645):0,((g17:0.6527,(g18:0.5888,(g16:0.3892,g19:0.4859):0.1257):0.09764):0,((g23:0.7371,(g20:0.637,(g21:0.291,g22:0.3829):0.1061):0.1167):0,(g30:0.2286,(g31:0,((g24:0.7002,g26:0.2418):0.2799,(g25:0.662,g27:0.3623):0):0.08862):0.2408):0):0):0):0,((g7:1.074,((g0:0.5806,g1:0.1998):0.05854,(g6:0.3983,(g4:0.3581,g5:1.176):0.1655):0.0297):0.07971):0,((g12:0.9024,(g10:0.3376,g11:0.4002):0.04876):0.08738,((g14:2.222,(g13:0.3914,g15:0.2111):0):0.1219,((g2:0.4606,g8:0.324):0.1344,(g3:0.3293,g9:0.4899):0.1409):0.02321):0):0):0);\n")
+file(WRITE "${work}/dtl" [=[{"duplication": 0.909081333014971, "transfer": 0, "loss": 0}]=])
+file(WRITE "${work}/aa" "")
+file(WRITE "${work}/map32" "gene\tspecies\n")
+set(i 0)
+set(sp A)
+foreach(s IN ITEMS
+    AAAAAAAAAAAAAAAAAVLLIMAS AAAAAASAAAAAAAAAAAAAMLSA AAAAAAAAAAALAATATAATAVSV AAAAAAAAAAAAAAAAASVSMAVT
+    AAAAAAAAAAAIAAATAAIAAIAL AAAASASAAAVAIVAAAIMAATTL AAATAAAAATAAAAMAAAAASLAV IAAAAAAAAATAATALAAMLVSTA
+    AAAAAAAAAAAATIMATAAAAAAT AAAAAAAAIAAAAAAAALSTAAVL AAAAAAAAAAAAATLAAAMMAAAS AAAAAAAAAAAATAATAAIIVAAA
+    AAAAAAASAAAVALALTASIAVTA AAAAAAIAAAAAAAAIASAALTAA AALAAASIAAAIVIAASTAIIALM AAAAAAAAAAAAAAAAAASALMSA
+    AAAAAAAAASAAAAASVALVAAIA ALAAAAAAIAAAASAAAAIAASAI AAAAAAAAAASAAALIAASAAAII AAAAAAAAAAAAAAAAIATSLALS
+    AAAAAAAAAAAATVTAAAALASLV AAAAAAAAVAAAAAAAAVAIMAVV AAAAAAAAAMAAAAVAAALIMTAA AAAAAAAAAAAAALAMATLASLAS
+    AAAAAAAAAISALAAAASTILTVT AAAAAAAAAAAAAAMAAAAAIISI AAAAAAAVAAAATAAAAAAVLAMT AAAAAIAALAAASAAASAATITAA
+    AAAAAAALAAAAAALAIASAAAAA AAAAAAAAAAAAAAAIAASLLMSA AAAAAAAAAAAAAAAATAAATASA AAAAAAAAAAAATAAAAAATATAA)
+    string(REPEAT "${s}" 32 row)
+    file(APPEND "${work}/aa" ">g${i}\n${row}\n")
+    if(i EQUAL 16)
+        set(sp B)
+    endif()
+    file(APPEND "${work}/map32" "g${i}\t${sp}\n")
+    math(EXPR i "${i}+1")
+endforeach()
+run(6 infer --species-tree "${work}/species" --mapping "${work}/map32"
+    --gene-tree "${work}/warm" --alignment "${work}/aa" --dtl-parameters "${work}/dtl"
+    --datatype aa --model LG+R4 --parameter-mode ml --reconciliation DTLX
+    --x-rate fixed:0.5456547078172163 --root-search fixed --root-support off --traceback-mode off
+    --sequence-seed off --threads 1 --topology-moves nni --freerate-scale-step off --freerate-restart
+    --free-rate-rates 0.18314059872289637,0.50594001912105979,1.0599076142098276,28.947515060559027
+    --free-rate-weights 0.39441050869352123,0.33552957804508604,0.25314304347568373,0.01691686978570902
+    --max-evaluations 1000000 --max-rounds 5 --prefix "${work}/small" --force)
+string(JSON accepted GET "${record}" freerate_restart accepted)
+file(READ "${work}/small.search.jsonl" actions)
+if(NOT accepted OR record MATCHES "r4_plateau" OR actions MATCHES "r4-plateau-")
+    message(FATAL_ERROR "Small LG+R4 restart should stop at the original split")
 endif()

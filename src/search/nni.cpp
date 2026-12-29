@@ -1357,6 +1357,16 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
     const bool large_adaptive_spr=adaptive && seq.compressed_patterns().taxa.size()>=4096;
     const auto* line=large_adaptive_spr && options.spr_stop_gain==0. && options.max_rounds>=32
         ? model.free_rate_line : nullptr;
+    // The adaptive SPR line has its own schedule and a different stop gain.
+    const auto* plateau=model.free_rate_line;
+    if(!plateau || !plateau->restart || !plateau->restart->plateau_data ||
+       options.topology_moves!="nni" || options.root_search!="fixed" || options.spr_adaptive_fitting ||
+       !options.freerate_scale_step || !options.optimize_branches || options.mad_rooting ||
+       !fit_free_rate || !model.fit_parameters || !model.reconciliation || model.local_msc ||
+       model.profile_root_eta || detail::CpuBudget::cpu_limited() || MemoryBudget::current() ||
+       std::fegetround()!=FE_TONEAREST) plateau=nullptr;
+    std::size_t paired_round=0;
+    double previous_gain=0;
     unsigned small_local_rounds=0,rounds_since_fit=0;
     auto refit_after_move=[&]() {
         if(!adaptive) return (!parameters_active||fit())&&all_branches(4);
@@ -3024,9 +3034,33 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             // Finish the current tree's alternating optimization before
             // spending work on broader branch-refined topology proposals.
             const double before=result.score.objective;parameters_active=true;
-            if(!fit()||!all_branches(adaptive?3:8)) return result;
+            // A discrete commit takes another path through the loop. Only
+            // adjacent, ordinary stall endpoints in this search can pair.
+            std::optional<SubstitutionParameters> previous_fit;
+            if(plateau && paired_round==result.rounds) previous_fit=plateau->parameters;
+            const double initial_sequence=result.score.sequence;
+            if(!fit()) return result;
+            const double fitted_sequence=result.score.sequence;
+            if(!all_branches(adaptive?3:8)) return result;
             const double continuous_gain=result.score.objective-before;
             if(continuous_gain>(fit_free_rate?free_rate_round_tolerance:1e-7)) {
+                // Require small, sustained sequence gains in both substeps.
+                // Never extrapolate across a split, a jump or a change in DTLX.
+                const double sequence_gain=result.score.sequence-initial_sequence;
+                if(plateau && plateau->restart->accepted && !plateau->restart->just_reanchored &&
+                   continuous_gain<.01 && std::abs(sequence_gain-continuous_gain)<=1e-7 &&
+                   fitted_sequence>initial_sequence+1e-8 && result.score.sequence>fitted_sequence+1e-8) {
+                    if(!previous_fit || continuous_gain<.8*previous_gain || previous_gain<.8*continuous_gain) {
+                        paired_round=result.rounds+1;
+                        previous_gain=continuous_gain;
+                    } else {
+                        const double begun=detail::monotonic_seconds();
+                        const bool complete=plateau->project(seq,seq.current_substitution(),result,current,
+                            *previous_fit,sequence_gain,options.max_evaluations,trace);
+                        plateau->restart->seconds+=detail::monotonic_seconds()-begun;
+                        if(!complete) return result;
+                    }
+                }
                 // No move improved the tree. Try two more alternating fits
                 // before rebuilding a large neighborhood. Even if they stall,
                 // the updated model must go through another topology search.

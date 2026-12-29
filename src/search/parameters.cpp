@@ -107,6 +107,54 @@ std::optional<std::size_t> scale_lengths(Tree& trial,long double factor) {
     }
     return changes;
 }
+
+bool valid_plateau_ratios(const SubstitutionParameters& p) {
+    const auto& r=p.free_rate_rates;
+    const auto& w=p.free_rate_weights;
+    if(r.size()!=4 || w.size()!=4 || r.back()!=1 || w.back()!=1) return false;
+    for(unsigned i=0;i<4;++i)
+        if(!(r[i]>1e-12 && r[i]<=free_rate_ratio_bound && w[i]>0 &&
+             std::abs(std::log(w[i]))<=free_rate_weight_log_bound)) return false;
+    return true;
+}
+
+long double raw_mean(const SubstitutionParameters& p) {
+    const auto& w=p.free_rate_weights;
+    return std::inner_product(w.begin(),w.end(),p.free_rate_rates.begin(),0.L)/
+           std::accumulate(w.begin(),w.end(),0.L);
+}
+
+// Project the last normalized weight displacement onto w_i (r_i / mean - 1)
+// in optimizer slot order. The unit anchor need not be the fastest class.
+std::optional<std::array<double,4>> weight_projection(const SubstitutionParameters& previous,
+        const SubstitutionParameters& current,double gain,std::size_t sites) {
+    if(!valid_plateau_ratios(previous) || !valid_plateau_ratios(current)) return {};
+    const auto& r=current.free_rate_rates;
+    const auto& old=previous.free_rate_rates;
+    const auto order=[](double a,double b) {return (a>b*(1+1e-12))-(b>a*(1+1e-12));};
+    for(unsigned i=0;i<4;++i) for(unsigned j=0;j<i;++j)
+        if(order(r[i],r[j])*order(old[i],old[j])!=1) return {};
+    const auto& w=current.free_rate_weights;
+    const auto& prior=previous.free_rate_weights;
+    const double sum=std::accumulate(w.begin(),w.end(),0.);
+    const double total=std::accumulate(prior.begin(),prior.end(),0.);
+    const double mean=static_cast<double>(raw_mean(current));
+    std::array<double,4> x;
+    double variance=0,shift=0,largest=0;
+    for(unsigned i=0;i<4;++i) {
+        x[i]=r[i]/mean-1;
+        variance+=w[i]/sum*x[i]*x[i];
+        shift+=(w[i]/sum-prior[i]/total)*x[i];
+        largest=std::max(largest,std::abs(x[i]));
+    }
+    if(!(variance>1e-10 && std::abs(shift)>1e-12)) return {};
+    // Complete-data curvature sizes the proposal only. Bound the number of
+    // fitted steps and each relative weight change before reanchoring.
+    const double steps=std::clamp(.8*gain*variance/(static_cast<double>(sites)*shift*shift),1.,256.);
+    const double tilt=std::clamp(steps*shift/variance,-.125/largest,.125/largest);
+    for(double& value:x) value*=tilt;
+    return x;
+}
 }
 detail::FreeRateLine::Step detail::FreeRateLine::try_step(SequenceLikelihood& sequence,SearchResult& result,
         SubstitutionParameters&& proposal,Tree&& trial,std::size_t changes,
@@ -188,19 +236,14 @@ bool detail::FreeRateLine::scale(SequenceLikelihood& sequence,SearchResult& resu
     if(lower_weight>=weights[fast]) return true;
     // Leave room in log weight space for subsequent fits.
     const double target_weight=std::sqrt(lower_weight*weights[fast]);
-    const auto mean=[](const SubstitutionParameters& p) {
-        const auto& w=p.free_rate_weights;
-        return std::inner_product(w.begin(),w.end(),p.free_rate_rates.begin(),0.L)/
-               std::accumulate(w.begin(),w.end(),0.L);
-    };
-    const auto old_mean=mean(parameters);
+    const auto old_mean=raw_mean(parameters);
     for(double step:{1.,.5,.25,.125,.0625}) {
         auto proposal=parameters;
         auto& r=proposal.free_rate_rates;
         auto& w=proposal.free_rate_weights;
         r[fast]=std::lerp(rates[fast],target_rate,step);
         w[fast]=std::lerp(weights[fast],target_weight,step);
-        const auto factor=mean(proposal)/old_mean;
+        const auto factor=raw_mean(proposal)/old_mean;
         for(double& x:r) x/=r.back();
         for(double& x:w) x/=w.back();
         if(!(factor>0 && factor<=1) ||
@@ -212,6 +255,108 @@ bool detail::FreeRateLine::scale(SequenceLikelihood& sequence,SearchResult& resu
         if(!changes) return true;
         const auto outcome=try_step(sequence,result,std::move(proposal),std::move(trial),*changes,evaluate,accepted);
         if(outcome!=Step::rejected) return outcome==Step::accepted;
+    }
+    return true;
+}
+
+bool detail::FreeRateLine::project(SequenceLikelihood& sequence,const Substitution& live,SearchResult& result,
+        const Tree& previous_tree,const SubstitutionParameters& previous,double sequence_gain,
+        std::size_t limit,const std::function<void(const char*)>& trace) const {
+    if(!restart || !restart->accepted || restart->just_reanchored || !restart->plateau_data ||
+       model.base!="LG" || model.asrv!="free-rate" || model.categories!=4 || model.invariant ||
+       std::fegetround()!=FE_TONEAREST) return true;
+    ++restart->pairs;
+    const auto& data=*restart->plateau_data;
+    const auto& tree=result.tree;
+    const auto& baseline=result.score;
+    if(data.datatype!=Datatype::aa || data.masks.empty() || !data.sites ||
+       !(sequence_gain>0 && std::isfinite(sequence_gain)) || result.evaluations>=limit ||
+       limit-result.evaluations<2 || !std::isfinite(baseline.objective) || !std::isfinite(baseline.sequence) ||
+       !std::isfinite(baseline.ascertainment_correction) || baseline.log_mad_root_weight!=0 ||
+       tree.unrooted || previous_tree.unrooted || tree.root!=previous_tree.root ||
+       tree.nodes.size()!=previous_tree.nodes.size()) return true;
+    for(std::size_t i=0;i<tree.nodes.size();++i) {
+        const auto& a=previous_tree.nodes[i];
+        const auto& b=tree.nodes[i];
+        if(a.parent!=b.parent || a.children!=b.children || a.label!=b.label) return true;
+        if(b.parent && !(a.length && b.length && *a.length>=0 && *a.length<=10 &&
+                          *b.length>=0 && *b.length<=10)) return true;
+    }
+    const auto direction=weight_projection(previous,parameters,sequence_gain,data.sites);
+    if(!direction) return true;
+    const auto current=make_substitution(model,Datatype::aa,parameters);
+    if(!live.free_rate || live.rates!=current.rates || live.weights!=current.weights ||
+       live.frequencies!=current.frequencies || live.q!=current.q) return true;
+
+    ProgressPhase phase("r4_plateau");
+    auto expired=[&] {
+        if(!CpuBudget::expired()) return false;
+        result.budget_exhausted=true;
+        result.stop_reason=CpuBudget::stop_reason();
+        trace("r4-plateau-timeout");
+        return true;
+    };
+    std::optional<SequenceLikelihood> fresh;
+    auto score=[&](const Tree& t) {
+        // Topology, root, D/T/L and eta are fixed. Constant undated DTLX
+        // including ascertainment and the eta prior are independent of b.
+        auto s=baseline;
+        s.sequence=fresh->evaluate(t);
+        s.update_objective();
+        ++result.evaluations;
+        ++restart->checks;
+        progress_poll();
+        return s;
+    };
+    double threshold=baseline.objective;
+    for(double fraction:{1.,.25}) {
+        if(result.evaluations>=limit) break;
+        if(expired()) return false;
+        auto proposal=parameters;
+        auto& weights=proposal.free_rate_weights;
+        for(unsigned i=0;i<4;++i) weights[i]*=1+fraction*(*direction)[i];
+        const double anchor=weights.back();
+        for(double& w:weights) w/=anchor;
+        if(!valid_plateau_ratios(proposal)) continue;
+        // With fixed raw rates, compensating for the new mean preserves
+        // every class distance. Score the actual rounded tree and model.
+        auto trial=tree;
+        const auto changes=scale_lengths(trial,raw_mean(proposal)/raw_mean(parameters));
+        if(!changes || !*changes) continue;
+        auto basis=make_substitution(model,Datatype::aa,proposal);
+        if(!fresh) {
+            // Bound partials as in final verification. Leave the incumbent
+            // kernel and all its caches alone until a full comparison wins.
+            const auto sites=(512u<<20)/data.masks.size()/current.states/4/sizeof(double);
+            const auto block=std::bit_floor(std::max<std::size_t>(1,sites));
+            fresh.emplace(data,current,false,false,block);
+            if(expired()) return false;
+            const auto check=score(tree);
+            if(expired()) return false;
+            if(!(std::abs(check.sequence-baseline.sequence)<=1e-7 &&
+                 std::abs(check.objective-baseline.objective)<=1e-7)) {
+                trace("r4-plateau-unverified");
+                return true;
+            }
+            threshold=std::max(threshold,check.objective);
+            trace("r4-plateau-base");
+        }
+        fresh->set_substitution(basis);
+        if(expired()) return false;
+        const auto candidate=score(trial);
+        if(expired()) return false;
+        if(std::isfinite(candidate.objective) && candidate.objective>threshold+1e-8) {
+            sequence.set_substitution(std::move(basis));
+            parameters=std::move(proposal);
+            result.tree=std::move(trial);
+            result.branch_updates+=*changes;
+            ++restart->jumps;
+            restart->gain+=candidate.objective-baseline.objective;
+            result.score=candidate;
+            trace("r4-plateau-accept");
+            return true;
+        }
+        trace("r4-plateau-reject");
     }
     return true;
 }
