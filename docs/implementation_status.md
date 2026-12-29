@@ -1,3 +1,17 @@
+## 29 December 2026 JST · Reusing DTL vectors · 0.1.74-dev
+
+The [positive-transfer SPR change](validation/graft-vectors-20261229.md)
+covers M4/M6 and parts of RQ-05–06, RQ-08–12, RQ-14 and RQ-20.
+It reduces copying and allocation while retaining the ordered dot
+product and path scale. On two 10k trees, all 798,978,972 streamed
+Mac scores matched. Late-slice time fell by 10.72% on Mac and 7.89%
+on Shirokane. The 32,021,000-evaluation Linux prefixes had unchanged
+results with mixed total wall (DNA −1.23%, AA +2.96%). All 16 fits
+were partial. CTests passed 121/121 on Mac and 92/92 on Shirokane.
+Ubuntu arm64 ASan/UBSan passed 2/2 targeted tests and the
+[five-method control](five_method_comparison.md) matched on 560/560
+fresh fits.
+
 ## 29 December 2026 JST · Partitioned log scaling · 0.1.74-dev
 
 The [BEAGLE scaling revision](validation/partition-log-scaling-20261229.md)

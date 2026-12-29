@@ -1,5 +1,6 @@
 #include "aioi/detail/spr_dtl_neighborhood.hpp"
 #include "aioi/detail/cpu_budget.hpp"
+#include "aioi/memory.hpp"
 #include "aioi/timing.hpp"
 #include <algorithm>
 #include <atomic>
@@ -7,23 +8,29 @@
 #include <new>
 #include <cmath>
 #include <iostream>
+#include <limits>
 #include <stdexcept>
 
 namespace allocation {
 thread_local bool owner = false;
 thread_local bool counting = false;
 thread_local std::size_t count = 0;
+// Zero selects all allocation sizes, including in the original fault tests.
+std::atomic<std::size_t> only_bytes{0};
 // A value of -1 disables injection. Only the selected thread class counts.
 std::atomic<long> remaining{-1};
 std::atomic<bool> on_owner{false};
 } // namespace allocation
 void *operator new(std::size_t bytes) {
-    if (allocation::counting)
-        ++allocation::count;
-    if (allocation::remaining.load(std::memory_order_relaxed) >= 0 &&
-        allocation::on_owner.load(std::memory_order_relaxed) == allocation::owner &&
-        allocation::remaining.fetch_sub(1, std::memory_order_relaxed) == 0)
-        throw std::bad_alloc();
+    const auto selected = allocation::only_bytes.load(std::memory_order_relaxed);
+    if (!selected || selected == bytes) {
+        if (allocation::counting)
+            ++allocation::count;
+        if (allocation::remaining.load(std::memory_order_relaxed) >= 0 &&
+            allocation::on_owner.load(std::memory_order_relaxed) == allocation::owner &&
+            allocation::remaining.fetch_sub(1, std::memory_order_relaxed) == 0)
+            throw std::bad_alloc();
+    }
     if (void *p = std::malloc(bytes ? bytes : 1))
         return p;
     throw std::bad_alloc();
@@ -241,7 +248,115 @@ void outside_replay() {
         }
         check(parallel.workers_used() == 8, "Outside replay did not exercise eight workers");
         check(cached_allocations < plain_allocations, "Outside replay failed to avoid solver allocations");
+        // Allow cursor generation to finish and cancel inside a warm refill.
+        check(cursor.next(), "Missing cancellation block");
+        detail::CpuBudget budget(256., tick);
+        check(!cached.next(cursor.move(), width) && detail::CpuBudget::expired(),
+              "Interrupted replay published a partial block");
     }
+
+    // With no duplication or loss, this same-species pair produces zero
+    // rows unless the move separates it. Replay must keep their -inf scale
+    // and advance past unavailable scores in exactly the ordinary order.
+    mapping["g3"] = "g2";
+    UndatedDtl zero(species, quality, mapping, {0., .05, 0.});
+    SprCandidates cursor(genes);
+    detail::SprNeighborhoodStream cached(genes, zero, cursor, 1), parallel(genes, zero, cursor, 8);
+    std::vector<SprMove> moves(width);
+    for (auto &move : moves) {
+        check(cursor.next(), "Short zero-row cursor");
+        move = cursor.move();
+    }
+    const auto ordinary = detail::SprDtlNeighborhood::make(genes, zero, 1);
+    check(bool(ordinary), "Missing ordinary zero-row workspace");
+    const auto block = ordinary->score(moves);
+    check(block.values.size() == width, "Incomplete zero-row control");
+    std::size_t unavailable = 0;
+    for (std::size_t j = 0; j < width; ++j) {
+        const auto a = cached.next(moves[j], count - j), b = parallel.next(moves[j], count - j);
+        if (block.values[j] == -std::numeric_limits<double>::infinity()) {
+            check(!a && !b, "Zero outside row produced a finite score");
+            ++unavailable;
+        } else {
+            check(a && b, "Finite placement lost in a block with zero outside rows");
+            check(a->log_likelihood == block.values[j] && b->log_likelihood == block.values[j],
+                  "Replay changed a finite score in a block with zero outside rows");
+        }
+    }
+    check(unavailable && unavailable < width && parallel.workers_used() == 8, "Missing mixed zero-row coverage");
+}
+
+void replay_rows_and_retries() {
+    using namespace aioi;
+    // Repeated subtrees with distinct sisters give both full and delta
+    // replays, including fresh child solves below replayed parents.
+    constexpr unsigned taxa = 128, tips = 4 * taxa;
+    const auto species = parse_newick(tree_text(0, taxa) + ";", true);
+    const auto genes = parse_newick(tree_text(0, tips) + ";", false);
+    QualityResult quality;
+    std::map<std::string, std::string> mapping;
+    for (const auto &label : species.leaf_labels())
+        quality.species[label].detection = 1.;
+    for (unsigned i = 0; i < tips; ++i)
+        mapping["g" + std::to_string(i)] = "g" + std::to_string(i % taxa);
+    UndatedDtl model(species, quality, mapping, {.38, .00018, .016});
+    const auto single = detail::SprDtlNeighborhood::make(genes, model, 1);
+    const auto multi = detail::SprDtlNeighborhood::make(genes, model, 8);
+    check(single && multi, "Missing ordinary replay controls");
+    SprCandidates cursor(genes);
+    detail::SprNeighborhoodStream cached(genes, model, cursor, 1), parallel(genes, model, cursor, 8);
+    constexpr std::size_t width = 8192, count = 4 * width;
+    std::vector<SprMove> moves(width);
+    allocation::owner = true;
+    allocation::only_bytes = species.nodes.size() * sizeof(double);
+    for (std::size_t start = 0; start < count; start += width) {
+        for (auto &move : moves) {
+            check(cursor.next(), "Short delta replay cursor");
+            move = cursor.move();
+        }
+        // Direct workspaces never prepare the outside table.
+        const auto ordinary = single->score(moves);
+        const auto threaded = multi->score(moves);
+        check(ordinary.values.size() == width && threaded.workers == 8 && ordinary.values == threaded.values,
+              "Uncached positive-transfer block changed with worker count");
+        if (start == count - width) {
+            // Fail partway through an already warm traversal. Each stream
+            // must propagate the error and retry the very same block.
+            for (auto *stream : {&cached, &parallel}) {
+                allocation::on_owner = stream == &cached;
+                allocation::remaining = 32;
+                bool failed = false;
+                try {
+                    static_cast<void>(stream->next(moves.front(), width));
+                } catch (const std::bad_alloc &) {
+                    failed = true;
+                }
+                allocation::remaining = -1;
+                check(failed, "Row allocation fault missed the warm traversal");
+            }
+        }
+        allocation::count = 0;
+        for (std::size_t j = 0; j < width; ++j) {
+            const auto remaining = count - start - j;
+            allocation::counting = start == width && j == 0;
+            const auto a = cached.next(moves[j], remaining);
+            allocation::counting = false;
+            const auto b = parallel.next(moves[j], remaining);
+            check(a && b, "Missing score during replay or retry");
+            for (const auto *score : {&*a, &*b})
+                check(score->log_likelihood == ordinary.values[j] &&
+                          score->log_unconditional == ordinary.values[j] - ordinary.ascertainment &&
+                          score->log_ascertainment_correction == ordinary.ascertainment,
+                      "Replayed outside values or path scale differed from an uncached solve");
+        }
+        // Count only a warmed, uninterrupted refill. Fresh solves still
+        // allocate, but borrowing and scratch avoid a row per placement.
+        if (start == width)
+            check(allocation::count > 0 && allocation::count < width,
+                  "Replay still allocated a state vector per placement");
+    }
+    allocation::only_bytes = 0;
+    check(cached.workers_used() == 1 && parallel.workers_used() == 8, "Incorrect delta replay worker count");
 }
 
 void one_cut_uses_multiple_workers() {
@@ -273,6 +388,26 @@ void one_cut_uses_multiple_workers() {
     check(parallel.workers > 1, "One large cut was scored by one worker");
     check(serial.values.size() == moves.size() && serial.values == parallel.values,
           "Splitting one large cut changed the ordered scores");
+    // The uncached traversal visits the same nodes for both runs. With
+    // one worker, only the lifetime of the target RHS should differ.
+    const auto count_rows = [&] {
+        allocation::only_bytes = species.nodes.size() * sizeof(double);
+        allocation::count = 0;
+        allocation::counting = true;
+        const auto block = single->score(moves);
+        allocation::counting = false;
+        allocation::only_bytes = 0;
+        check(block.values == serial.values, "Target RHS reuse changed the ordinary scores");
+        return allocation::count;
+    };
+    const auto reused = count_rows();
+    {
+        MemoryPlan plan;
+        plan.limit = std::numeric_limits<std::size_t>::max();
+        MemoryBudget budget(plan);
+        check(count_rows() == reused + moves.size() - 1, "Expected one reusable target RHS for the serial cut");
+        check(multi->score(moves).values == serial.values, "Memory-planned parallel cut changed the scores");
+    }
     for (const auto index : {std::size_t{0}, std::size_t{1024}, std::size_t{2048}, moves.size() - 1}) {
         auto candidate = genes;
         apply_spr(candidate, moves[index]);
@@ -351,6 +486,7 @@ int main() try {
           "Zero transfer entered the transpose scorer");
     stream_boundaries();
     outside_replay();
+    replay_rows_and_retries();
     repeated_species_tips();
     mapped_cuts();
     one_cut_uses_multiple_workers();

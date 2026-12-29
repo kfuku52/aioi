@@ -1604,6 +1604,8 @@ struct detail::SprDtlNeighborhood::Workspace {
     struct Visit {
         NodeId id;
         Inside adjoint;
+        // Replayed visits carry only the path scale. Resolve values by ID
+        // after popping, so moving the stack never invalidates a view.
         bool reused = false;
     };
     const Tree &tree;
@@ -1636,16 +1638,22 @@ struct detail::SprDtlNeighborhood::Workspace {
         lane.impl_->recipient_means(row.inside.values, row.means);
         return row;
     }
-    std::vector<double> source(const Row &a, const Row &b) const {
+    void fill_source(const Row &a, const Row &b, std::vector<double> &rhs) const {
         const auto &x = a.inside.values;
         const auto &y = b.inside.values;
-        std::vector<double> rhs(states);
+        // The destination is independent of both rows. Overwrite every
+        // state before accumulating the speciation terms, even on reuse.
+        rhs.resize(states);
         for (std::size_t i = 0; i < states; ++i) {
             rhs[i] = 2 * config.pd[i] * x[i] * y[i];
             rhs[i] += config.pt[i] * (x[i] * b.means[i] + y[i] * a.means[i]);
         }
         for (const auto &f : config.context->forks)
             rhs[f.id] += config.ps[f.id] * (x[f.left] * y[f.right] + y[f.left] * x[f.right]);
+    }
+    std::vector<double> source(const Row &a, const Row &b) const {
+        std::vector<double> rhs;
+        fill_source(a, b, rhs);
         return rhs;
     }
     Row join(const Row &a, const Row &b, const UndatedDtl &lane) const {
@@ -1655,8 +1663,8 @@ struct detail::SprDtlNeighborhood::Workspace {
         normalize(result);
         return finish(std::move(result), lane);
     }
-    Inside outside_child(const Inside &parent, const Row &sibling, const TreeTransferSolve &factor,
-                         bool step_only = false) const {
+    Inside outside_step(const std::vector<double> &parent, const Row &sibling, const TreeTransferSolve &factor,
+                        double initial_scale) const {
         std::vector<double> rhs(states, 0.);
 #if AIOI_ARM_OUTSIDE_SOURCE
         static const auto mode=[] {
@@ -1667,7 +1675,7 @@ struct detail::SprDtlNeighborhood::Workspace {
         std::vector<double> audited;
         if(states>=1023 && states<=8191 && mode!="off" && !MemoryBudget::current() && normal_outside_fp()) {
             timing_count(TimingCounter::arm_outside_source_checks);
-            certified=certified_outside_recipients(rhs,parent.values,config.pt,sibling.inside.values,
+            certified=certified_outside_recipients(rhs,parent,config.pt,sibling.inside.values,
                                                   config.context->recipient_count,config.context->forks,config.species.root);
             if(certified) {
                 timing_count(TimingCounter::arm_outside_source_certified);
@@ -1680,7 +1688,7 @@ struct detail::SprDtlNeighborhood::Workspace {
             std::vector<long double> sums(states);
             for (std::size_t i = 0; i < states; ++i)
                 if (config.context->recipient_count[i])
-                    sums[i] = static_cast<long double>(parent.values[i]) * config.pt[i] * sibling.inside.values[i] /
+                    sums[i] = static_cast<long double>(parent[i]) * config.pt[i] * sibling.inside.values[i] /
                               config.context->recipient_count[i];
             for (const auto &f : config.context->forks)
                 sums[f.id] += sums[f.left] + sums[f.right];
@@ -1699,19 +1707,21 @@ struct detail::SprDtlNeighborhood::Workspace {
 #endif
         for (std::size_t i = 0; i < states; ++i) {
             const auto part = 2 * config.pd[i] * sibling.inside.values[i] + config.pt[i] * sibling.means[i];
-            rhs[i] += parent.values[i] * part;
+            rhs[i] += parent[i] * part;
         }
         for (const auto &f : config.context->forks) {
-            const auto weight = parent.values[f.id] * config.ps[f.id];
+            const auto weight = parent[f.id] * config.ps[f.id];
             rhs[f.left] += weight * sibling.inside.values[f.right];
             rhs[f.right] += weight * sibling.inside.values[f.left];
         }
         Inside result;
         result.values = factor.solve_graft_transposed(rhs);
-        if (!step_only)
-            result.log_scale = parent.log_scale + sibling.inside.log_scale;
+        result.log_scale = initial_scale;
         normalize(result);
         return result;
+    }
+    Inside outside_child(const Inside &parent, const Row &sibling, const TreeTransferSolve &factor) const {
+        return outside_step(parent.values, sibling, factor, parent.log_scale + sibling.inside.log_scale);
     }
     // The normalized outside vector is independent of the accumulated log
     // scale. A pruned traversal can rejoin the original traversal once the
@@ -1726,15 +1736,18 @@ struct detail::SprDtlNeighborhood::Workspace {
     std::vector<Outside> outside;
     static constexpr std::size_t row_budget = 384u * 1024 * 1024;
 
-    Inside expand(const Outside &entry) const {
-        if (!entry.row.values.empty())
-            return entry.row;
-        Inside result;
-        result.values = outside[*entry.base].row.values;
+    // A delta refers directly to a full row. Copy the base only when
+    // there are exact replacements to apply.
+    const std::vector<double> &outside_values(const Outside &entry, std::vector<double> &decoded) const {
+        if (!entry.base)
+            return entry.row.values;
+        const auto &base = outside[*entry.base].row.values;
+        if (entry.changes.empty())
+            return base;
+        decoded = base;
         for (const auto &[i, value] : entry.changes)
-            result.values[i] = value;
-        result.log_scale = entry.row.log_scale;
-        return result;
+            decoded[i] = value;
+        return decoded;
     }
 
     void prepare_outside() {
@@ -1750,6 +1763,7 @@ struct detail::SprDtlNeighborhood::Workspace {
         outside.resize(sequence.size());
         used += outside.capacity() * sizeof(Outside);
         std::unordered_map<std::uint64_t, NodeId> last;
+        std::vector<double> decoded;
         // Fill by depth, keeping shared paths even when the table fills.
         std::vector<NodeId> queue{tree.root};
         for (std::size_t j = 0; j < queue.size(); ++j) {
@@ -1766,12 +1780,8 @@ struct detail::SprDtlNeighborhood::Workspace {
                 const auto parent = *tree.nodes[id].parent;
                 const auto &pair = tree.nodes[parent].children;
                 const auto sibling = pair[pair.front() == id];
-                const auto &above = outside[parent];
-                Inside decoded;
-                if (above.row.values.empty())
-                    decoded = expand(above);
-                entry.row = outside_child(above.row.values.empty() ? decoded : above.row,
-                                          rows[ids[sibling]], *factors.front(), true);
+                entry.row = outside_step(outside_values(outside[parent], decoded), rows[ids[sibling]],
+                                         *factors.front(), 0.);
             }
             // The last word only selects a possible base. Store every
             // differing word or retain the full vector. No delta chains.
@@ -2120,6 +2130,9 @@ struct detail::SprDtlNeighborhood::Workspace {
         }
         std::vector<double> scores(moves.size(), negative_infinity);
         std::atomic_size_t next = 0;
+        // The budget is thread-local. Keep the original lifetime of the
+        // target RHS on every lane when the caller has a memory plan.
+        const bool reuse_rhs = !MemoryBudget::current();
         auto run = [&](unsigned lane) {
             const auto &local = lane ? *models[lane - 1] : model;
             std::vector<const Row *> down(tree.nodes.size());
@@ -2128,6 +2141,10 @@ struct detail::SprDtlNeighborhood::Workspace {
             std::vector<std::size_t> mark(tree.nodes.size(), groups.size()),
                 target(tree.nodes.size(), moves.size());
             std::vector<Visit> stack;
+            // No pending visit references these buffers. Keep the dot
+            // contiguous even for deltas, since splitting it can change
+            // which multiply-adds the compiler contracts at loop tails.
+            std::vector<double> decoded, target_rhs;
             for (auto g = next.fetch_add(1); g < groups.size(); g = next.fetch_add(1)) {
                 if (stop(lane))
                     return;
@@ -2164,11 +2181,13 @@ struct detail::SprDtlNeighborhood::Workspace {
                     auto visit = std::move(stack.back());
                     stack.pop_back();
                     const auto v = visit.id;
+                    const auto &weights = visit.reused ? outside_values(outside[v], decoded) : visit.adjoint.values;
                     if (target[v] != moves.size()) {
                         // Applying the anchor adjoint to the graft RHS replaces a full root solve.
-                        const auto rhs = source(rows[ids[cut]], *down[v]);
-                        const auto dot = std::inner_product(visit.adjoint.values.begin(),
-                                                            visit.adjoint.values.end(), rhs.begin(), 0.);
+                        std::vector<double> temporary;
+                        auto &rhs = reuse_rhs ? target_rhs : temporary;
+                        fill_source(rows[ids[cut]], *down[v], rhs);
+                        const auto dot = std::inner_product(weights.begin(), weights.end(), rhs.begin(), 0.);
                         if (std::isfinite(dot) &&
                             dot > std::numeric_limits<double>::min() * static_cast<double>(states))
                             scores[target[v]] = std::log(dot) + visit.adjoint.log_scale +
@@ -2188,13 +2207,15 @@ struct detail::SprDtlNeighborhood::Workspace {
                         // the path to the anchor also invalidate the step.
                         if (same && v2 == c[side] && other != parent && opposite == &rows[ids[other]] &&
                             outside[v2].ready()) {
-                            auto next_row = expand(outside[v2]);
-                            if (next_row.log_scale != negative_infinity)
-                                next_row.log_scale = visit.adjoint.log_scale + opposite->inside.log_scale +
-                                                     next_row.log_scale;
+                            Inside next_row;
+                            const auto increment = outside[v2].row.log_scale;
+                            next_row.log_scale = increment == negative_infinity
+                                ? negative_infinity
+                                : (visit.adjoint.log_scale + opposite->inside.log_scale) + increment;
                             stack.push_back({v2, std::move(next_row), true});
                         } else {
-                            stack.push_back({v2, outside_child(visit.adjoint, *opposite, *factors[lane])});
+                            const auto scale = visit.adjoint.log_scale + opposite->inside.log_scale;
+                            stack.push_back({v2, outside_step(weights, *opposite, *factors[lane], scale)});
                         }
                     }
                 }
