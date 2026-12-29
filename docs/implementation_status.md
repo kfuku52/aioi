@@ -1,3 +1,11 @@
+## 30 December 2026 JST · Identity projection through normal stop · 0.1.74-dev
+
+All [eight DTLX runs](validation/identity-dna-20261229.md#normal-stopping-on-the-four-ogs)
+stopped normally on four real GTR+R4 inputs. Each pair matched in
+scores, tree, event counts and trace. Wall time fell 3.38% and CPU
+2.12% in aggregate. Two pairs ran faster. OG38 took 6.19% longer.
+This extends the M1/M4/M6 checks of RQ-08–12, RQ-14 and RQ-20.
+
 ## 30 December 2026 JST · Direct LG tip projections · 0.1.74-dev
 
 The [observed-tip comparison](validation/lg-tip-writes-20261230.md)

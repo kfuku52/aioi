@@ -127,3 +127,29 @@ four and five categories, mixed matrices, near-identity changes to
 each matrix element, padding, odd tails, overlap and exceptional
 values. All 560 fresh [five-method fits](../five_method_comparison.md)
 agreed on tree hashes, scores, fitted η and accuracy metrics.
+
+## Normal stopping on the four OGs
+
+30 December 2026 JST. Shirokane job 137594305 used the same
+paired builds and settings as the empirical comparison above,
+with 100,000 rounds, 10¹² evaluations and 30,000 s per fit as
+safety ceilings. All eight searches stopped normally. No missing
+runs, failures, partial results or timeouts. Every pair agreed on
+component and joint scores, η, tree with lengths, trace, evaluation
+count and event counts. Mutual unrooted RF was zero. The 600-tip
+OG35 with many zero edges benefited most. OG38 took 6.19% longer.
+
+| Task | OG | Patterns | Order | Wall A / B (s) | CPU A / B (s) | Peak RSS A / B (GiB) | Sequence A / B (s) | Joint log L |
+| --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| 137594305.1 | 35-dna | 1106 | AB | 10407.87 / 9083.31 | 22169.01 / 20913.38 | 0.592 / 0.585 | 6239.98 / 5417.83 | -20449.212904 |
+| 137594305.2 | 38-dna | 2239 | BA | 10646.13 / 11305.34 | 29968.94 / 30356.18 | 0.874 / 0.871 | 4004.11 / 4377.38 | -159754.560898 |
+| 137594305.3 | 42-dna | 1500 | AB | 3672.31 / 3456.90 | 11361.00 / 10819.50 | 1.053 / 1.050 | 1126.60 / 1010.70 | -154285.662227 |
+| 137594305.4 | 65-dna | 1281 | BA | 1299.96 / 1302.25 | 2626.59 / 2636.32 | 0.753 / 0.754 | 445.95 / 457.91 | -83026.126598 |
+
+Across these inputs, total elapsed time fell 3.38% from 26,026.27
+to 25,147.80 s, CPU fell 2.12% and inclusive sequence time fell
+4.68%. Peak RSS was 1.053 / 1.050 GiB. Two of four pairs were
+faster. Differences in other CPU use varied by task and order.
+For example, on OG38 the other activity averaged 1.9 / 2.5 core
+equivalents on the selected cores. These runs predate the separate
+[neutral score reuse](neutral-spr-20261230.md) experiment.
