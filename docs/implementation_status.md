@@ -1,3 +1,14 @@
+## 30 December 2026 JST · Direct LG tip projections · 0.1.74-dev
+
+The [observed-tip comparison](validation/lg-tip-writes-20261230.md)
+covers M1/M4/M6 and parts of RQ-04–06, RQ-08–12, RQ-14 and RQ-20.
+Four 10k Linux pairs saved 3.08% CPU and 1.99% wall time through
+84,021,000 evaluations. Trees, scores and traces matched. Mac retains
+two-lane additions after scalar code regressed. Mac Release passed
+121/121 CTests after restoring an omitted fixture in a private export.
+Linux passed 92/92, the [five-method comparison](five_method_comparison.md)
+560/560.
+
 ## 30 December 2026 JST · Reuse neutral single DNA SPR scores · 0.1.74-dev
 
 The [zero-edge checks](validation/neutral-spr-20261230.md) cover M4/M6

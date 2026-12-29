@@ -426,13 +426,23 @@ void audit_arm_projection(const Site<20>& actual,const Site<20>& expected) {
 #endif
 
 #if AIOI_ARM_PROTEIN_SPR || AIOI_GNU_X86_ORDERED_PROTEIN_SPR
-Site<20> project_observed_protein_tip(const Matrix<20>& matrix,unsigned state) {
-    Site<20> result;
+// Write the selected columns straight into the panel. Returning a Site by
+// value can put all four categories on the stack before copying them out.
+void project_observed_protein_tip(const Matrix<20>& matrix,unsigned state,Site<20>& result) {
     result.exponent=0;
-    for(unsigned category=0;category<4;++category) for(unsigned parent=0;parent<20;++parent)
+    for(unsigned category=0;category<4;++category) {
         // Addition to zero reproduces the sign of zeros in the dot product.
-        result.values[category][parent]=matrix[category][state*20+parent]+0.;
-    return result;
+#if AIOI_ARM_PROTEIN_SPR
+        // Apple Clang scalarizes the loop when writing into a caller's row.
+        for(unsigned parent=0;parent<20;parent+=2) {
+            const auto pair=vld1q_f64(&matrix[category][state*20+parent]);
+            vst1q_f64(result.values[category]+parent,vaddq_f64(pair,vdupq_n_f64(0.)));
+        }
+#else
+        for(unsigned parent=0;parent<20;++parent)
+            result.values[category][parent]=matrix[category][state*20+parent]+0.;
+#endif
+    }
 }
 #endif
 
@@ -586,7 +596,7 @@ std::optional<std::vector<std::array<double,2>>> nni_scores(const Tree& tree,con
                         if constexpr(States==20) if(observed_tips && std::has_single_bit(mask)) {
                             const auto state=static_cast<unsigned>(std::countr_zero(mask));
                             if(state<States) {
-                                full[id*block+i]=project_observed_protein_tip(edge[id],state);
+                                project_observed_protein_tip(edge[id],state,full[id*block+i]);
                                 continue;
                             }
                         }
@@ -1140,8 +1150,8 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                         auto& full_row=active_full[id*block+i];
                         auto& half_row=active_half[id*block+i];
                         if(state<States && std::has_single_bit(mask)) {
-                            full_row=project_observed_protein_tip(full_edge,state);
-                            if(midpoint) half_row=project_observed_protein_tip(half_edge,state);
+                            project_observed_protein_tip(full_edge,state,full_row);
+                            if(midpoint) project_observed_protein_tip(half_edge,state,half_row);
 #if AIOI_ARM_PROTEIN_SPR
                             if(arm_projection==ArmProteinSpr::audit) {
                                 const auto row=tip_likelihood<States>(mask);
