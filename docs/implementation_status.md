@@ -1,3 +1,20 @@
+## 29 December 2026 JST · Transfer panels and ordered rescue · 0.1.71-dev
+
+[Validation and limitations](validation/spr-paths-rescue-20261229.md)
+cover parts of M4/M6 (RQ-04–06, 08–12, 14, 16–18, 20). The LG+R4
+transfer panel reuses measured projections on the same changed path
+at `a24fedc2`. Across four 10,000-tip capped ML pairs on Shirokane,
+wall fell 1.53% and CPU fell 1.65%. Two pairs took longer. All eight
+results were partial and each pair matched on tree, trace, RF and scores.
+
+At `4c66de80`, eligible final NNI and SPR branch sweeps use private
+teams with ordered reduction and a serial fallback. A 1,024-tip LG+R4
+control saved 31.6% on NNI and 19.5% on SPR with about twice the peak RAM.
+Short DNA timing was mixed. Mac Release passed 93/93 tests and Shirokane
+Release passed 84/84 with benchmark targets disabled. The [fresh JC
+comparison](five_method_comparison.md) passed 560/560 fits. These results
+do not establish a speedup to normal termination on large all-root fits.
+
 ## 29 December 2026 JST · Native LG+R4 SPR rechecks · 0.1.71-dev
 
 The [paired ML results and regression controls](validation/lg-ml-panels-20261229.md)

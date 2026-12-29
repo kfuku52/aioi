@@ -1,3 +1,32 @@
+## 29 December 2026 JST · Ordered refinement and SPR path reuse
+
+The [paired validation](validation/spr-paths-rescue-20261229.md) used
+aioi 0.1.71-dev at `4c66de80` and GeneRax 2.1.3. A second run covered
+the wide-panel and FreeRate trials at source tree `c41039a5`. Both runs
+used the installed Mac Release executables and fresh directories with
+`benchmarks/generax/fair_compare.py --aioi <installed> --generax <2.1.3> --no-import`.
+Each finished 560/560 fits in 112 common groups from 20 families,
+with zero reuse, failures, partial results, timeouts or missing outputs.
+Every fit reproduced the corresponding tree digest, metrics, objective
+and η from the `79d2c88c` reference. The second executable SHA-256 was
+`d8a16e4e964951fe4925160140669e1e5e0d06f765788ca1d5fb0ed49d20dd63`.
+
+The standing JC DNA suite uses a shared NJ start, ML, nominal SPR radius
+five, one worker and a 60 s ceiling per process. Each program applies its
+own stopping rule. Aioi allows 500,000 evaluations and 100 rounds with
+K = 24. Neither consumed time nor evaluation counts are matched. The
+table gives equal weight to each family. RF is normalized and unrooted.
+η MAE uses only known truth. Timing on the shared M2 Max is descriptive.
+These cases exercise the unchanged control path.
+
+| Method | Success per run | RF | Quartet error | Wall s, combined / trials | Peak RSS MiB, combined / trials | η MAE |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 112/112 | 0.1300 | 0.0628 | 0.2323 / 0.1794 | 11.0313 / 11.0074 | — |
+| GeneRax DTL | 112/112 | 0.0981 | 0.0466 | 0.2419 / 0.1825 | 11.0849 / 11.0619 | — |
+| aioi DL | 112/112 | 0.1336 | 0.0667 | 0.3032 / 0.2595 | 7.4842 / 7.4854 | — |
+| aioi DTL | 112/112 | 0.1046 | 0.0510 | 0.2916 / 0.2430 | 7.8107 / 7.5967 | — |
+| aioi DTLX | 112/112 | 0.0866 | 0.0426 | 0.6907 / 0.6063 | 9.6357 / 9.5678 | 0.1716 |
+
 ## 29 December 2026 JST · GeneRax 2.1.3 and aioi 0.1.71-dev
 
 The [fresh comparison](validation/lg-ml-panels-20261229.md) used the
