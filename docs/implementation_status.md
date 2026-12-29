@@ -1,3 +1,34 @@
+## 29 December 2026 JST · 10,000-tip event histories · 0.1.72-dev
+
+The [traceback and restoration checks](validation/history-10k-20261229.md)
+cover M4/M6, RQ-06, RQ-11 and RQ-17. At `20223369`, constant undated
+history reconstruction retains one channel choice and the scores per
+observed state. It recovers the selected hidden joins on demand. Saved
+states use a fresh batched summed-likelihood check before independent
+history replay. The likelihood used in optimization is unchanged.
+
+On a shared M2 Max all 12 saved DTLX records from four 10,000-tip,
+1,000-species simulations produced verified histories in 3.18–33.30 s
+with 655.9–876.7 MiB peak RSS. Two inputs reached fit budgets and one
+was a fixed-tree evaluation. The previous version exited with code 5
+on the X1-A post-restart control. Five paired inline tests across DL,
+DLX, DTL and DTLX preserved scores, searches and trees. Restoring each
+traced file reproduced its embedded events and X blocks. Larger state
+spaces still face explicit limits. Two of five real OG inputs differed
+by one or two X blocks between Linux output and Mac restoration with
+both the old and new Mac builds.
+
+Mac Release passed 93/93 native tests. All 25 development reference
+tests passed in a Python 3.12 environment with `reference/requirements-ci.txt`
+after initial environments lacked jsonschema or NumPy. The [five-method
+suite](five_method_comparison.md) passed all 560 fresh fits. Shirokane
+Release passed 84/84 tests and all four restorations in job `137576646`.
+Those counts matched the Mac on the same inputs. In X1-A the platforms
+assigned 194 within-species X blocks differently. Four archived X1-B
+all-root searches from `137575671` stopped normally in 2,004–2,259 s
+on earlier builds. The Mac restored their histories in 3.18–3.53 s
+with identical event tables. This isolates restoration time from search.
+
 ## 29 December 2026 JST · Large SPR panels, rescue and FreeRate · 0.1.71-dev
 
 [Validation and limitations](validation/spr-paths-rescue-20261229.md)

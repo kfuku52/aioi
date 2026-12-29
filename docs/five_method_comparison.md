@@ -1,3 +1,33 @@
+## 29 December 2026 JST · Representative histories at 10,000 tips
+
+The installed Mac Release build at `20223369` (aioi 0.1.72-dev,
+SHA-256 `62cf41983cf41a7050e64d97ac83bd24321d27fda1ac9bd13ef19a952e263381`)
+ran the [standing comparison](../benchmarks/generax/README.md) with
+GeneRax 2.1.3 in a new directory using
+`benchmarks/generax/fair_compare.py --aioi <installed> --generax <2.1.3> --no-import`.
+All 560 fits succeeded before their deadlines in all 112 common groups
+from 20 families. Reused, partial, failed, timed out and missing fits
+each totaled zero. Each output tree passed its digest check. Every
+tree digest, objective, metric and η matched the integrated
+`b4ed5c34` control below.
+
+The JC DNA suite uses shared NJ starts, ML, nominal SPR radius five,
+one worker and a common 60 s ceiling per process. Consumed time and
+evaluation counts vary by method. Aioi allows 500,000 evaluations,
+100 rounds and K = 24. Each family has equal weight. RF is normalized
+and unrooted. η MAE uses only known truth. Timing on the shared M2 Max
+is descriptive. This comparison checks inference with traceback off.
+The [10,000-tip experiments](validation/history-10k-20261229.md) exercise
+event output directly.
+
+| Method | Success | RF | Quartet error | Wall s | Peak RSS MiB | η MAE |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 112/112 | 0.1300 | 0.0628 | 0.1850 | 11.0236 | — |
+| GeneRax DTL | 112/112 | 0.0981 | 0.0466 | 0.1862 | 11.0773 | — |
+| aioi DL | 112/112 | 0.1336 | 0.0667 | 0.2707 | 7.5446 | — |
+| aioi DTL | 112/112 | 0.1046 | 0.0510 | 0.2538 | 7.7100 | — |
+| aioi DTLX | 112/112 | 0.0866 | 0.0426 | 0.6298 | 9.7116 | 0.1716 |
+
 ## 29 December 2026 JST · Ordered refinement and SPR path reuse
 
 The [paired validation](validation/spr-paths-rescue-20261229.md) used

@@ -215,12 +215,33 @@ root, `--event-support off` to keep only losses or `--support-draws 0` to turn
 off both reports. The older `--loss-support-roots`, `--loss-support-draws` and
 `--loss-support-seed` names remain aliases.
 
-For one independently rescored history, request
-`--traceback-mode viterbi_derivation`. For undated DL, DLX, DTL and DTLX
-with constant branch weights, `aioi reconcile` can restore a representative
-history from the saved run with its species branch units. It writes
-`.completed.json` last. See [recovering interrupted output](output_recovery.md)
-before removing a writer lock.
+### Recover one event history
+
+For undated DL, DLX, DTL and DTLX with constant branch weights, add
+`--traceback-mode viterbi_derivation` to `infer` or `evaluate` to include
+a representative history in `outputs.reconciliation_document`.
+Traceback is off by default. To recover a history later, use a saved
+feasible run and a new output prefix. This leaves the fitted tree, rates
+and species branch units unchanged.
+
+```sh
+build/aioi reconcile --run family.run.json --prefix family-history
+```
+
+Read `family-history.history.json` for the original fit status and
+`representative_counts`. A successful restoration can come from a
+budget-limited fit. The `.events.tsv` file lists reconciliation events
+on the latent tree in `.latent_tree.nwk`. X moves appear separately in
+`transformations[].blocks` in `.reconciliation.json`. Empty boundaries
+integrate over unobserved lineages and do not identify individual losses.
+These counts describe one independently rescored Viterbi history.
+Use the support reports above for uncertainty.
+
+Check `.completed.json` for the four file digests. Aioi writes this
+marker last. See [recovering interrupted output](output_recovery.md)
+before removing a writer lock. The [10,000-tip tests](validation/history-10k-20261229.md)
+used 1,000 species. The resource checks depend on both tree sizes and
+the X rate.
 
 ## Manage long runs
 
