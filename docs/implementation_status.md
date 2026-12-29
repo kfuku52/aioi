@@ -1,3 +1,16 @@
+## 29 December 2026 JST · Partitioned log scaling · 0.1.74-dev
+
+The [BEAGLE scaling revision](validation/partition-log-scaling-20261229.md)
+covers M1/M4/M6 and parts of RQ-08–12, RQ-14 and RQ-20. The four-category
+SIMD scaler now handles eligible site partitions on CPU. Release CTests
+passed 121/121 on Mac and 92/92 on Shirokane, plus 1/1 targeted Ubuntu
+arm64 ASan/UBSan kernel test. The [five-method suite](five_method_comparison.md)
+completed 560/560 fresh fits with unchanged accuracy. At five rounds
+per search, the eight-core Shirokane OG pairs had identical trees and
+scientific results. Total elapsed time fell 5.82% for DNA and 4.66%
+for protein. One protein run was slower. Normal stopping is a separate
+comparison.
+
 ## 29 December 2026 JST · Reproducible Linux controls · 0.1.74-dev
 
 Two development tests failed on the [previous Linux CI run](https://github.com/kfuku52/aioi/actions/runs/52469948391).

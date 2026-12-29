@@ -1,3 +1,39 @@
+## 29 December 2026 JST · Partitioned log scaling
+
+The [paired validation](validation/partition-log-scaling-20261229.md) used a separate
+[registered five-method control](../benchmarks/generax/README.md)
+with the installed Mac Release aioi 0.1.74-dev and GeneRax 2.1.3.
+`benchmarks/generax/fair_compare.py --aioi <installed> --generax <2.1.3> --no-import`
+completed 560/560 fresh fits on 112 common inputs in 20 families.
+Reused, missing, failed, partial and timed-out fits were all zero.
+All saved trees matched their recorded hashes. All 560 tree hashes,
+objectives, fitted η values and accuracy records matched the 0.1.74-dev
+decoded-input control.
+
+| Method | Success | RF | Quartet error | Wall s | Peak RSS MiB | η MAE |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 112/112 | 0.1300 | 0.0628 | 0.2471 | 11.0373 | — |
+| GeneRax DTL | 112/112 | 0.0981 | 0.0466 | 0.2491 | 11.0834 | — |
+| aioi DL | 112/112 | 0.1336 | 0.0667 | 0.3196 | 7.5894 | — |
+| aioi DTL | 112/112 | 0.1046 | 0.0510 | 0.2981 | 7.8616 | — |
+| aioi DTLX | 112/112 | 0.0866 | 0.0426 | 0.7525 | 9.8607 | 0.1716 |
+
+These family-weighted means use shared Apple M2 Max hardware, DNA JC,
+ML, common NJ starts, nominal SPR radius five and one worker. RF is
+normalized and unrooted. η MAE covers cases with known truth. The
+60 s wall ceilings per fit allow different work and elapsed time.
+aioi has 500,000 evaluations, up to 100 rounds and K = 24.
+The executable is unchanged from the preceding cut-balancing check.
+The installed CPU plugin changed. Concurrent builds and diagnostic work
+limit interpretation of elapsed time. This single-worker control does
+not exercise the site partitions.
+
+SHA-256 digests for this check
+
+- aioi `9cb1ba1445c02e8dbe3f6fd99df36e963ab7d9d2c832cd9d59cd277c0b568e25`
+- CPU plugin `d73a30d78a95166176423008d763e22ba01939912b02418e4c48488a7681666b`
+- Protocol `c58720467262411e38e83f81298c9fec52ffa9e7b36f7fd9703ac36eacc5573a`
+
 ## 29 December 2026 JST · Eight-worker LG+R4 cut balancing
 
 The [paired validation](validation/lg-cut-balance-20261229.md) used a separate

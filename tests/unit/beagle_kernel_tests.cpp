@@ -1,6 +1,7 @@
 // Frozen-order regression for the pinned MIT BEAGLE PP kernel.
 // Reference arithmetic follows pinned BEAGLE's even/odd scalar accumulation.
 #include <libhmsbeagle/beagle.h>
+#include <array>
 #include <bit>
 #include <cmath>
 #include <cstdint>
@@ -20,6 +21,23 @@ void reference(double* out,const double* p1,const double* m1,const double* p2,co
   for(int j=0;j<20;j+=4){a1+=m1[c*400+i*20+j]*p1[v+j];a2+=m2[c*400+i*20+j]*p2[v+j];b1+=m1[c*400+i*20+j+1]*p1[v+j+1];b2+=m2[c*400+i*20+j+1]*p2[v+j+1];a1+=m1[c*400+i*20+j+2]*p1[v+j+2];a2+=m2[c*400+i*20+j+2]*p2[v+j+2];b1+=m1[c*400+i*20+j+3]*p1[v+j+3];b2+=m2[c*400+i*20+j+3]*p2[v+j+3];}
   out[v+i]=(a1+b1)*(a2+b2);
  }
+}
+void reference_log_scaling(double* partials,double* scales,double* sums,int states,int cats,
+                           int padded,int start,int end) {
+    const int stride=padded*states;
+    for(int site=start;site<end;++site) {
+        double maximum=0;
+        for(int category=0;category<cats;++category) for(int state=0;state<states;++state)
+            maximum=std::max(maximum,partials[category*stride+site*states+state]);
+        if(maximum==0) maximum=1;
+        const bool divide=maximum<=1./std::numeric_limits<double>::max();
+        const double inverse=divide ? 0. : 1./maximum;
+        for(int category=0;category<cats;++category) for(int state=0;state<states;++state)
+            if(auto& value=partials[category*stride+site*states+state]; divide) value/=maximum;
+            else value*=inverse;
+        scales[site]=std::log(maximum);
+        if(sums) sums[site]+=scales[site];
+    }
 }
 #if AIOI_TEST_AVX20_ENABLED && defined(__x86_64__)
 #include "beagle_x86_partials.hpp"
@@ -72,19 +90,8 @@ void check_log_scaling() {
     for(bool cumulative:{false,true}) {
         auto expected=input,actual=input;
         std::vector<double> scales(padded,-9),sums(padded,1.25),want_scales=scales,want_sums=sums;
-        for(int site=0;site<patterns;++site) {
-            double maximum=0;
-            for(int category=0;category<4;++category) for(int state=0;state<States;++state)
-                maximum=std::max(maximum,input[category*stride+site*States+state]);
-            if(maximum==0) maximum=1;
-            const bool divide=maximum<=1./std::numeric_limits<double>::max();
-            const double inverse=divide ? 0. : 1./maximum;
-            for(int category=0;category<4;++category) for(int state=0;state<States;++state)
-                if(auto& value=expected[category*stride+site*States+state]; divide) value/=maximum;
-                else value*=inverse;
-            want_scales[site]=std::log(maximum);
-            if(cumulative) want_sums[site]+=want_scales[site];
-        }
+        reference_log_scaling(expected.data(),want_scales.data(),cumulative?want_sums.data():nullptr,
+                              States,4,padded,0,patterns);
         aioi_beagle::scale_four_categories<States>(actual.data(),scales.data(),
             cumulative?sums.data():nullptr,patterns,padded);
         auto same=[](const auto& a,const auto& b){return std::memcmp(a.data(),b.data(),a.size()*sizeof(double))==0;};
@@ -93,6 +100,78 @@ void check_log_scaling() {
     }
 }
 #endif
+void check_partition_log_scaling(int states,int cats,long vector_flag=BEAGLE_FLAG_VECTOR_NONE) {
+    // The gap in the ordered partition IDs makes BEAGLE compute all boundaries
+    // (including both empty ranges) without reordering any actual sites.
+    constexpr std::array bounds{0,3,3,12,13,17,17};
+    constexpr int patterns=bounds.back(), partitions=bounds.size()-1;
+    const long flags=BEAGLE_FLAG_PROCESSOR_CPU|BEAGLE_FLAG_PRECISION_DOUBLE|vector_flag|
+        BEAGLE_FLAG_THREADING_NONE|BEAGLE_FLAG_SCALING_MANUAL|BEAGLE_FLAG_SCALERS_LOG;
+    BeagleInstanceDetails details{};
+    const int instance=beagleCreateInstance(2,3,0,states,patterns,1,1,cats,3,nullptr,0,flags,flags,&details);
+    check(instance);
+    const int width=patterns*states*cats;
+    std::vector<double> input(width,0.5),ones(width,1.),identity(cats*states*states,0.);
+    std::vector<double> weights(cats,0.),frequencies(states,0.),pattern_weights(patterns,1.);
+    weights[0]=frequencies[0]=1.;
+    for(int c=0;c<cats;++c) for(int i=0;i<states;++i) identity[(c*states+i)*states+i]=1.;
+    check(beagleSetPartials(instance,0,input.data()));
+    check(beagleSetPartials(instance,1,ones.data()));
+    check(beagleSetTransitionMatrix(instance,0,identity.data(),1.));
+    check(beagleSetCategoryWeights(instance,0,weights.data()));
+    check(beagleSetStateFrequencies(instance,0,frequencies.data()));
+    check(beagleSetPatternWeights(instance,pattern_weights.data()));
+    std::vector<int> ids(patterns);
+    for(int p=0;p<partitions;++p) std::fill(ids.begin()+bounds[p],ids.begin()+bounds[p+1],p);
+    check(beagleSetPatternPartitions(instance,partitions,ids.data()));
+
+    // Seed both scale buffers with a nonzero log factor. Identity transitions
+    // and a unit second child leave the first child's values exact before scaling.
+    const BeagleOperation seed{2,2,BEAGLE_OP_NONE,0,0,1,0};
+    check(beagleUpdatePartials(instance,&seed,1,BEAGLE_OP_NONE));
+    constexpr std::array maxima{0.,1.,0x1p-1030,0x1p-1024,0x1.8p-1023,0.7,3.25};
+    for(int c=0;c<cats;++c) for(int site=0;site<patterns;++site) for(int i=0;i<states;++i) {
+        const double fraction=c==site%cats && i==site*7%states ? 1. : (c*11+site+i)%32/32.;
+        input[(c*patterns+site)*states+i]=maxima[site%maxima.size()]*fraction;
+    }
+    check(beagleSetPartials(instance,0,input.data()));
+    for(int p=0;p<partitions;++p) for(bool cumulative:{false,true}) {
+        const int start=bounds[p],end=bounds[p+1];
+        std::vector<double> expected(width,2.),local(patterns,std::log(0.5)),sums=local;
+        check(beagleSetPartials(instance,2,expected.data()));
+        check(beagleCopyScaleFactors(instance,0,2));
+        check(beagleCopyScaleFactors(instance,1,2));
+        BeagleOperationByPartition op{2,0,BEAGLE_OP_NONE,0,0,1,0,p,cumulative?1:BEAGLE_OP_NONE};
+        check(beagleUpdatePartialsByPartition(instance,&op,1));
+        for(int c=0;c<cats;++c) {
+            const int offset=(c*patterns+start)*states;
+            std::copy_n(input.begin()+offset,(end-start)*states,expected.begin()+offset);
+        }
+        reference_log_scaling(expected.data(),local.data(),cumulative?sums.data():nullptr,
+                              states,cats,patterns,start,end);
+        auto verify=[&](const char* name,const auto& actual,const auto& want) {
+            for(std::size_t i=0;i<want.size();++i)
+                if(std::bit_cast<std::uint64_t>(actual[i])!=std::bit_cast<std::uint64_t>(want[i]))
+                    throw std::runtime_error(std::string(details.implName)+" "+name+" mismatch at "+
+                        std::to_string(i)+" cats="+std::to_string(cats)+" partition="+std::to_string(p)+
+                        " cumulative="+std::to_string(cumulative));
+        };
+        std::vector<double> actual(width);
+        check(beagleGetPartials(instance,2,BEAGLE_OP_NONE,actual.data()));
+        verify("partials",actual,expected);
+        // The pinned CPU getScaleFactors is a no-op. The all-ones child has
+        // log likelihood zero at every site, exposing each scale word directly.
+        const int root=1,zero=0;
+        for(int scale:{0,1}) {
+            double total=0.;
+            check(beagleCalculateRootLogLikelihoods(instance,&root,&zero,&zero,&scale,1,&total));
+            std::vector<double> sites(patterns);
+            check(beagleGetSiteLogLikelihoods(instance,sites.data()));
+            verify(scale?"cumulative":"local",sites,scale?sums:local);
+        }
+    }
+    check(beagleFinalizeInstance(instance));
+}
 void check_subnormal_root_likelihood() {
     for(int states:{4,20}) for(int cats:{1,4}) {
         const long flags=BEAGLE_FLAG_PROCESSOR_CPU|BEAGLE_FLAG_PRECISION_DOUBLE|
@@ -132,8 +211,13 @@ int main(int argc,char** argv){
 #endif
  try{
     check_subnormal_root_likelihood();
+    for(int states:{4,20}) for(int cats:{1,4,5}) check_partition_log_scaling(states,cats);
+    check_partition_log_scaling(5,4); // Generic CPU with an ineligible state count.
 #if AIOI_TEST_AVX20_ENABLED && defined(__x86_64__)
-    if(__builtin_cpu_supports("avx")) {check_log_scaling<4>();check_log_scaling<20>();check_dna_avx();}
+    if(__builtin_cpu_supports("avx")) {
+        check_partition_log_scaling(20,4,BEAGLE_FLAG_VECTOR_AVX);
+        check_log_scaling<4>();check_log_scaling<20>();check_dna_avx();
+    }
 #elif defined(__aarch64__) && defined(__ARM_NEON)
     check_log_scaling<4>();check_log_scaling<20>();
 #endif

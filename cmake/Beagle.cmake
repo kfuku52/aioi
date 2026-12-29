@@ -280,28 +280,54 @@ set(cpu_source "${aioi_creation_prefix}${aioi_creation_body}${aioi_creation_suff
 file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/beagle-overlay/libhmsbeagle/CPU")
 configure_file("${CMAKE_CURRENT_LIST_DIR}/beagle_scale_policy.hpp"
                "${CMAKE_BINARY_DIR}/beagle-overlay/libhmsbeagle/CPU/beagle_scale_policy.hpp" COPYONLY)
+# Both scalar methods map a zero maximum to one and use the reciprocal
+# guard below. The SIMD overloads share that policy and decline float.
 function(aioi_add_log_scaling source_name class_name states)
     set(body "${${source_name}}")
-    string(FIND "${body}" "void ${class_name}<BEAGLE_CPU_GENERIC>::rescalePartials(" start)
-    if(start LESS 0)
-        message(FATAL_ERROR "Audited BEAGLE ${class_name} scaling method changed")
-    endif()
-    string(SUBSTRING "${body}" ${start} -1 method)
-    string(FIND "${method}" "{" brace)
-    math(EXPR split "${start}+${brace}+1")
-    string(SUBSTRING "${body}" 0 ${split} prefix)
-    string(SUBSTRING "${body}" ${split} -1 suffix)
-    set(${source_name} "${prefix}
+    set(eligible "kStateCount == ${states} && P_PAD == 0 && kCategoryCount == 4 && (kFlags & BEAGLE_FLAG_SCALERS_LOG)")
+    foreach(method IN ITEMS rescalePartials rescalePartialsByPartition)
+        string(FIND "${body}" "void ${class_name}<BEAGLE_CPU_GENERIC>::${method}(" start)
+        if(start LESS 0)
+            message(FATAL_ERROR "Audited BEAGLE ${class_name}::${method} changed")
+        endif()
+        string(SUBSTRING "${body}" ${start} -1 tail)
+        if(method STREQUAL "rescalePartialsByPartition")
+            # Reuse the scalar loop's bounds. Only the first site moves within
+            # each category, whose stride still spans the full padded buffer.
+            set(marker "int startPattern = gPatternPartitionsStartPatterns[partitionIndex];
+    int endPattern = gPatternPartitionsStartPatterns[partitionIndex + 1];")
+            set(empty_check "\n    if (startPattern == endPattern) return;")
+            set(args "destP + static_cast<std::size_t>(startPattern) * ${states}, scaleFactors + startPattern,
+            cumulativeScaleFactors ? cumulativeScaleFactors + startPattern : nullptr,
+            endPattern - startPattern")
+        else()
+            set(marker "{")
+            set(empty_check "")
+            set(args "destP, scaleFactors, cumulativeScaleFactors, kPatternCount")
+        endif()
+        string(FIND "${tail}" "${marker}" offset)
+        string(FIND "${tail}" "\n}" method_end)
+        if(offset LESS 0 OR offset GREATER_EQUAL method_end)
+            message(FATAL_ERROR "Audited BEAGLE ${class_name}::${method} bounds changed")
+        endif()
+        string(LENGTH "${marker}" length)
+        math(EXPR split "${start}+${offset}+${length}")
+        string(SUBSTRING "${body}" 0 ${split} prefix)
+        string(SUBSTRING "${body}" ${split} -1 suffix)
+        set(call "aioi_beagle::scale_four_categories<${states}>(
+            ${args}, kPaddedPatternCount)")
+        set(body "${prefix}${empty_check}
 #if defined(AIOI_BEAGLE_X86_PARTIALS)
-    if (kStateCount == ${states} && P_PAD == 0 && kCategoryCount == 4 && (kFlags & BEAGLE_FLAG_SCALERS_LOG) &&
-        __builtin_cpu_supports(\"avx\") && aioi_beagle::scale_four_categories<${states}>(destP, scaleFactors, cumulativeScaleFactors, kPatternCount, kPaddedPatternCount)) return;
+    if (${eligible} &&
+        __builtin_cpu_supports(\"avx\") && ${call}) return;
 #endif
 #if defined(AIOI_BEAGLE_ARM64_PARTIALS) && defined(__aarch64__) && defined(__ARM_NEON)
-    if (kStateCount == ${states} && P_PAD == 0 && kCategoryCount == 4 && (kFlags & BEAGLE_FLAG_SCALERS_LOG) &&
-        aioi_beagle::scale_four_categories<${states}>(destP, scaleFactors, cumulativeScaleFactors,
-                                                    kPatternCount, kPaddedPatternCount)) return;
+    if (${eligible} &&
+        ${call}) return;
 #endif
-${suffix}" PARENT_SCOPE)
+${suffix}")
+    endforeach()
+    set(${source_name} "${body}" PARENT_SCOPE)
 endfunction()
 function(aioi_guard_scaling_reciprocal source_name)
     set(body "${${source_name}}")
