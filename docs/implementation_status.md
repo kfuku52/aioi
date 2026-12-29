@@ -1,3 +1,12 @@
+## 30 December 2026 JST · 10k cursor search checks · 0.1.74-dev
+
+The [eight-worker cursor comparison](validation/spr-cursor-rollback-20261230.md#paired-10k-searches)
+extends M4/M6 checks for RQ-05–06, RQ-08–12, RQ-14 and RQ-20.
+Four complete GTR+R4 first rounds took 10.01% less total elapsed time
+with rollback. The four LG+R4 prefixes took 3.01% longer despite
+a drop in exclusive search time. All 16 runs were partial as planned
+and all eight pairs matched on scores, trees, RF and search traces.
+
 ## 30 December 2026 JST · Normal stops with partitioned log scaling · 0.1.74-dev
 
 The [full Triphyophyllum comparison](validation/partition-log-scaling-20261229.md#normal-stopping-on-ten-real-orthogroups)
