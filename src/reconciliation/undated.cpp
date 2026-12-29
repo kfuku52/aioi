@@ -274,6 +274,17 @@ struct UndatedDtl::Impl {
     using Value=std::shared_ptr<const CachedInside>;
     mutable std::weak_ptr<const detail::CandidateEpoch> prepared_owner;
     mutable std::uint64_t prepared_revision=0;
+    // The producer reuses its undo array on advance. Own just the IDs for
+    // prepared_revision, never a view or a span into the producer.
+    struct SprGap {
+        static constexpr std::size_t max_edits=6;
+        std::array<NodeId,max_edits> previous{};
+        std::size_t count=0;
+        std::vector<NodeId> frontier,pending;
+        std::vector<std::uint64_t> marks;
+        std::uint64_t generation=0;
+    };
+    mutable std::optional<SprGap> spr_gap;
     bool lossless_spr=false;
     mutable std::weak_ptr<const detail::CandidateEpoch> quick_spr_owner;
     mutable std::uint64_t quick_spr_revision=0;
@@ -633,9 +644,33 @@ struct UndatedDtl::Impl {
         const bool collect=!periodic||cache_stats.topology_builds%64==0;
         if(shapes.size()>8192&&collect) for(auto it=shapes.begin();it!=shapes.end();) {if(it->second.expired()) it=shapes.erase(it);else ++it;}
     }
-    bool prepare_frontier(const Tree& tree,std::span<const NodeId> changed) const {
+    bool prepare_frontier(const Tree& tree,std::span<const NodeId> changed,
+                          std::span<const NodeId> spr_edits={}) const {
         TimingScope timing(TimingPhase::dtl_inside_prepare);
         if(plan.size()!=tree.nodes.size()||dependencies.size()!=plan.size()||plan_root!=tree.root) return false;
+        if(!spr_edits.empty()) {
+            if(plan_order.size()!=plan.size() || tree.nodes[tree.root].parent) return false;
+            // Both SPRs were applied to the same immutable source. Outside
+            // their two undo sets all child lists and tip identities agree.
+            // Follow current ancestors in full postorder so the existing
+            // transaction interns and releases shapes in the usual order.
+            auto& gap=*spr_gap;
+            std::array<NodeId,2*SprGap::max_edits> edits;
+            const auto next=std::copy_n(gap.previous.begin(),gap.count,edits.begin());
+            std::copy(spr_edits.begin(),spr_edits.end(),next);
+            const auto seeds=std::span(edits).first(gap.count+spr_edits.size());
+            try {
+                detail::candidate_postorder(tree,seeds,gap.frontier,gap.pending,gap.marks,gap.generation);
+            } catch(const std::bad_alloc&) {
+                return false; // No dependency or shape has been touched.
+            }
+            // A malformed source can have parent links that skip ancestors.
+            // Every seed was marked with a nonzero generation. Clear only
+            // those actually reached through the root's child lists.
+            for(auto id:gap.frontier) gap.marks[id]=0;
+            for(auto id:seeds) if(id>=gap.marks.size() || gap.marks[id]) return false;
+            changed=gap.frontier;
+        }
         bool same=true;
         for(auto id:changed) {
             const auto& node=tree.nodes[id];const auto& old=dependencies[id];
@@ -750,11 +785,14 @@ struct UndatedDtl::Impl {
         }
     };
     mutable std::unique_ptr<CandidateMeans> candidate_means;
-    struct CandidateMeansUnwind {
+    struct CandidateUnwind {
         const Impl& model;
         int exceptions=std::uncaught_exceptions();
-        ~CandidateMeansUnwind() {
-            if(std::uncaught_exceptions()>exceptions) model.candidate_means.reset();
+        ~CandidateUnwind() {
+            if(std::uncaught_exceptions()>exceptions) {
+                model.candidate_means.reset();
+                model.spr_gap.reset();
+            }
         }
     };
     mutable std::uint64_t fixed_root_eta=0;
@@ -3199,6 +3237,8 @@ std::size_t UndatedDtl::working_memory_bytes() const {
         for(const auto& lane:window.lanes) bytes+=lane->working_memory_bytes();
     }
     bytes+=p.quick_spr_states.capacity()*sizeof(NodeId);
+    if(p.spr_gap) bytes+=(p.spr_gap->frontier.capacity()+p.spr_gap->pending.capacity())*sizeof(NodeId)
+                        +p.spr_gap->marks.capacity()*sizeof(std::uint64_t);
     bytes+=p.root_species.capacity()*sizeof(std::size_t)+p.root_layout.capacity()*sizeof(std::vector<NodeId>);
     for(const auto& edges:p.root_layout) bytes+=edges.capacity()*sizeof(NodeId);
     for(const auto* v:std::array<const std::vector<double>*,15>{&p.ps,&p.pd,&p.pt,&p.pl,&p.e,&p.e_ext,&p.certificate,&p.dense_system,&p.diagonal,&p.left,&p.right,&p.solve_next,&p.solve_means,&p.join_means_left,&p.join_means_right}) bytes+=v->capacity()*sizeof(double);
@@ -4570,6 +4610,7 @@ ReconciliationScore UndatedDtl::evaluate_batched(const Tree& tree,double eta) co
 }
 ReconciliationScore UndatedDtl::evaluate(const Tree& tree,double eta) const {
     impl_->candidate_means.reset();
+    impl_->spr_gap.reset();
     const Impl::RootMeansScope root_means{*impl_};
     impl_->discard_leaf_observations_if_limited();
     MemoryBudget::poll();
@@ -4688,7 +4729,7 @@ bool UndatedDtl::zero_lossless_spr(const CandidateTreeView& view,double eta) con
 }
 ReconciliationScore UndatedDtl::evaluate(const CandidateTreeView& view,double eta) const {
     if(impl_->candidate_means && (!(eta>0) || MemoryBudget::current())) impl_->candidate_means.reset();
-    const Impl::CandidateMeansUnwind candidate_means_scope{*impl_};
+    const Impl::CandidateUnwind candidate_scope{*impl_};
     const Impl::RootMeansScope root_means{*impl_};
     impl_->discard_leaf_observations_if_limited();
     MemoryBudget::poll();
@@ -4811,8 +4852,15 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
     if(!large_proposal || !same_producer) impl_->retain_large_clades=false;
     const auto previous_evictions=impl_->cache_stats.lru_evictions;
     const bool consecutive=same_producer&&(view->revision_==impl_->prepared_revision||view->revision_==impl_->prepared_revision+1);
+    const bool spr=lazy && owner && !owner->roots && !view->spr_edits_.empty() &&
+        view->spr_edits_.size()<=Impl::SprGap::max_edits && !MemoryBudget::current();
+    if(!spr || !same_producer) impl_->spr_gap.reset();
+    const bool gap=spr && same_producer && !consecutive && view->revision_>impl_->prepared_revision && impl_->spr_gap;
     impl_->prepared_owner.reset();
-    const bool prepared=lazy&&consecutive&&impl_->prepare_frontier(tree,view->revision_==impl_->prepared_revision?std::span<const NodeId>{}:view->changed_);
+    bool prepared=false;
+    if(gap) prepared=impl_->prepare_frontier(tree,{},view->spr_edits_);
+    else if(lazy && consecutive)
+        prepared=impl_->prepare_frontier(tree,view->revision_==impl_->prepared_revision?std::span<const NodeId>{}:view->changed_);
     if(!prepared) impl_->prepare_inside(tree);
     impl_->prepared_owner=owner;if(view) impl_->prepared_revision=view->revision_;
     TimingScope recur(TimingPhase::dtl_inside_recur);
@@ -5091,6 +5139,13 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
         : log_probability(root_inside);
     score.log_ascertainment_correction=impl_->ascertainment?-std::log(impl_->z):0;
     score.log_likelihood=score.log_unconditional+score.log_ascertainment_correction;
+    if(spr) {
+        if(!impl_->spr_gap) impl_->spr_gap.emplace();
+        auto& saved=*impl_->spr_gap;
+        saved.count=view->spr_edits_.size();
+        std::copy(view->spr_edits_.begin(),view->spr_edits_.end(),saved.previous.begin());
+        if(gap && prepared) timing_count(TimingCounter::dtl_spr_gap_hits);
+    }
     return score;
 }
 ReconciliationScore UndatedDtl::parallel_rate_score(const Tree& tree,double eta,unsigned lanes) const {

@@ -1,3 +1,14 @@
+## 30 December 2026 JST · DTL preparation across skipped SPR views · 0.1.74-dev
+
+The [nonconsecutive SPR comparison](validation/dtl-gap-frontier-20261230.md)
+covers M4/M6 and parts of RQ-05–06, RQ-08–12, RQ-14 and RQ-20.
+Across 16 paired searches on four real OGs, DTL inside preparation
+took 19.14% less elapsed time. Total wall time fell 6.37% on DNA
+and rose 1.79% on protein. Scores, trees and traces matched through
+the two seven-round starts in all pairs. Mac passed 121/121 CTests,
+Linux 92/92, the targeted Mac sanitizer check 1/1 and the
+[five-method comparison](five_method_comparison.md) 560/560 fresh fits.
+
 ## 30 December 2026 JST · Reuse target sources within one DTL cut · 0.1.74-dev
 
 The [source reuse checks](validation/dtl-source-rows-20261230.md) cover
