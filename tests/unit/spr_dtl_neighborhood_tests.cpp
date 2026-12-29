@@ -1,5 +1,6 @@
 #include "aioi/detail/spr_dtl_neighborhood.hpp"
 #include "aioi/detail/cpu_budget.hpp"
+#include "aioi/detail/spr_equivalence.hpp"
 #include "aioi/memory.hpp"
 #include "aioi/timing.hpp"
 #include <algorithm>
@@ -717,6 +718,111 @@ void mapped_cuts() {
     }
 }
 
+void routed_blocks() {
+    using namespace aioi;
+    constexpr unsigned tips = 4096;
+    const auto genes = parse_newick(tree_text(0, tips) + ";", false);
+    const auto species = parse_newick(tree_text(0, 8) + ";", true);
+    QualityResult quality;
+    std::map<std::string, std::string> mapping;
+    for (const auto &label : species.leaf_labels())
+        quality.species[label].detection = .9;
+    for (unsigned i = 0; i < tips; ++i)
+        mapping["g" + std::to_string(i)] = "g" + std::to_string(i % 8);
+    mapping["g16"] = "g3";
+    mapping["g2049"] = mapping.at("g2048");
+    const UndatedDtl model(species, quality, mapping, {.19, .11, .23});
+    const auto indexed = detail::SprDtlNeighborhood::make(genes, model, 4);
+    const auto ordinary = detail::SprDtlNeighborhood::make(genes, model, 4);
+    check(indexed && ordinary, "Missing routing controls");
+    // Install the plan only after both workspaces have prepared twins.
+    MemoryPlan plan;
+    plan.limit = std::numeric_limits<std::size_t>::max();
+    const auto order = postorder(genes);
+    // First cuts in consecutive 16-tip subtrees occupy the same slot.
+    const auto a = order[0], b = order[detail::CutEquivalence::limit], c = order[1];
+    const auto x = order[tips - 1], twin = order[tips], y = order[tips + 2];
+    check(genes.nodes[b].label == "g16" && genes.nodes[x].label == "g2048" &&
+              genes.nodes[twin].label == "g2049", "Unexpected routing fixture order");
+    std::vector<SprMove> full;
+    for (const auto cut : {a, c}) {
+        for (std::size_t i = tips - 1; i + 1 < order.size(); ++i)
+            full.push_back({cut, order[i]});
+        full.push_back(full.back());
+    }
+    TimingSession timing(true);
+    const auto &hits = timing.counters()[static_cast<std::size_t>(TimingCounter::spr_sister_reuses)];
+    const auto compare = [&](const std::vector<SprMove> &moves, std::size_t reuses, unsigned workers) {
+        const auto before = hits;
+        const auto result = indexed->score(moves);
+        check(hits - before == reuses, "Incorrect indexed routing work");
+        MemoryBudget budget(plan);
+        const auto control = ordinary->score(moves);
+        check(hits - before == 2 * reuses && result.workers == workers && control.workers == workers,
+              "Routed block changed unique work or worker width");
+        const auto exact = [](double u, double v) {
+            return std::bit_cast<std::uint64_t>(u) == std::bit_cast<std::uint64_t>(v);
+        };
+        check(result.values.size() == moves.size() && control.values.size() == moves.size() &&
+                  exact(result.ascertainment, control.ascertainment) &&
+                  std::equal(result.values.begin(), result.values.end(), control.values.begin(), exact),
+              "Routed block changed ordered score bits");
+        return result;
+    };
+
+    // Stop on the first traversal poll, after routing but before any
+    // lane-local allocations. Each cut has a twin and a repeated endpoint.
+    const auto cancel = [&](auto &table) {
+        detail::CpuBudget stop(2., tick);
+        allocation::count = 0;
+        allocation::counting = true;
+        const auto result = table->score(full);
+        allocation::counting = false;
+        check(result.values.empty() && detail::CpuBudget::expired() && !hits,
+              "Cancelled routing published a block");
+        return allocation::count;
+    };
+    const auto compact = cancel(indexed);
+    {
+        MemoryBudget budget(plan);
+        check(cancel(ordinary) >= compact + full.size() - 4, "Still allocating one node per distinct route");
+    }
+    // x had index zero before cancellation. Reassign zero to y, then
+    // force A/B/A replacement, including the equivalent target of A.
+    const auto aba = compare({{a, y}, {a, x}, {a, twin}, {b, x}, {a, twin}, {a, x}}, 2, 3);
+    check(aba.values[0] != aba.values[1] && aba.values[1] != aba.values[3],
+          "Routing fixture failed to distinguish targets or colliding cuts");
+    // Saved A hits must not displace the pending B. B wins publication.
+    compare({{b, x}, {a, twin}, {b, twin}, {a, x}}, 3, 1);
+    compare({{b, x}, {b, twin}, {a, y}}, 3, 0);
+
+    // The index needs no optional allocation. Fail required lane storage
+    // after routing, then retry the same full block with no new saved hits.
+    const auto before = hits;
+    allocation::owner = true;
+    allocation::on_owner = true;
+    allocation::only_bytes = genes.nodes.size() * sizeof(void *);
+    allocation::remaining = 0;
+    bool failed = false;
+    try {
+        static_cast<void>(indexed->score(full));
+    } catch (const std::bad_alloc &) {
+        failed = true;
+    }
+    allocation::remaining = -1;
+    allocation::only_bytes = 0;
+    check(failed && hits == before, "Required routing retry failure was swallowed or published");
+    compare(full, 5, 4);
+    compare(full, full.size(), 0);
+    std::vector<SprMove> narrow(full.begin(), full.begin() + 1026);
+    for (auto &move : narrow)
+        move.pruned = b;
+    compare(narrow, 1, 2);
+    compare(full, full.size() - 1025, 2);
+    full.push_back({b, x});
+    compare(full, full.size() - 1, 1);
+}
+
 void outside_replay() {
     using namespace aioi;
     const auto species = parse_newick(tree_text(0, 32) + ";", true);
@@ -1177,6 +1283,7 @@ int main() try {
     repeated_cut_dots();
     repeated_species_tips();
     mapped_cuts();
+    routed_blocks();
     one_cut_uses_multiple_workers();
     check(checked > 1000, "Insufficient SPR placements checked");
     std::cout << checked << " signed SPR inspections\n";

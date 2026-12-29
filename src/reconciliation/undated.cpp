@@ -1602,6 +1602,7 @@ std::unique_ptr<UndatedDtl> UndatedDtl::with_parameters(DtlParameters p) const {
 ReconciliationCacheStatistics UndatedDtl::cache_statistics() const {auto s=impl_->cache_stats;s.entries=impl_->cache.size()+impl_->raw_cache.size()+impl_->compact_cache.size()+impl_->compact_raw.size();s.metadata_entries=impl_->shapes.size()+impl_->leaf_shapes.size();return s;}
 struct detail::SprDtlNeighborhood::Workspace {
     static constexpr unsigned max_lanes = 8;
+    static constexpr std::size_t block_size = 8192;
     struct Row {
         Inside inside;
         std::vector<double> means;
@@ -1985,9 +1986,15 @@ struct detail::SprDtlNeighborhood::Workspace {
     // Pruning either leaves the same sibling at the same position. As
     // targets, they have the same parent and the same opposite row. This
     // symmetry is specific to reconciliation, not the sequence alignment.
+    //
+    // make_workspace admits at most row_budget / sizeof(Row) internal
+    // nodes. The cut and a block index together fit in one 64-bit word.
+    static_assert(2 * (row_budget / sizeof(Row)) + 1 <= std::numeric_limits<std::uint32_t>::max());
     struct Saved {
-        NodeId cut;
+        std::uint32_t cut;
+        std::uint32_t pending = block_size;
         double value;
+        Saved(NodeId id, double score) : cut(static_cast<std::uint32_t>(id)), value(score) {}
     };
     std::vector<NodeId> representative;
     std::vector<Saved> saved;
@@ -2013,7 +2020,6 @@ struct detail::SprDtlNeighborhood::Workspace {
         }
     }
 
-    static constexpr std::size_t block_size = 8192;
     // Only an unrestricted stream keeps helpers between blocks. They own
     // no scoring scratch and borrow the dispatcher's stack until pending
     // reaches zero. Each lane always uses its original model and factor.
@@ -2215,24 +2221,40 @@ struct detail::SprDtlNeighborhood::Workspace {
             const auto target = representative[equivalent.target(m.pruned, m.target)];
             return std::pair{id, equivalent.slot(id) * tree.nodes.size() + target};
         };
-        std::unordered_map<std::size_t, std::pair<NodeId, std::size_t>> seen;
-        seen.reserve(moves.size());
+        // Keep the original map for oversized direct calls and plans
+        // installed after prepare_twins. Normal blocks need no table.
+        std::optional<std::unordered_map<std::size_t, std::pair<NodeId, std::size_t>>> seen;
+        if (moves.size() > block_size || MemoryBudget::current())
+            seen.emplace().reserve(moves.size());
         std::vector<std::size_t> indices(moves.size(), none);
         std::vector<SprMove> unique;
         unique.reserve(moves.size());
         std::vector<double> scores(moves.size());
         for (std::size_t i = 0; i < moves.size(); ++i) {
-            const auto [cut, target] = route(moves[i]);
-            if (saved[target].cut == cut) {
-                scores[i] = saved[target].value;
+            const auto key = route(moves[i]);
+            const auto [cut, target] = key;
+            auto &entry = saved[target];
+            if (entry.cut == cut) {
+                scores[i] = entry.value;
                 continue;
             }
-            auto [it, inserted] = seen.try_emplace(target, cut, unique.size());
-            if (inserted || it->second.first != cut) {
-                it->second = {cut, unique.size()};
+            if (seen) {
+                auto [it, inserted] = seen->try_emplace(target, cut, unique.size());
+                if (inserted || it->second.first != cut) {
+                    it->second = {cut, unique.size()};
+                    unique.push_back(moves[i]);
+                }
+                indices[i] = it->second.second;
+                continue;
+            }
+            // A failed block can leave a pending index. Trust it only
+            // when it points back to this exact route in the current
+            // prefix. A different cut in the same slot replaces it.
+            if (entry.pending >= unique.size() || route(unique[entry.pending]) != key) {
+                entry.pending = static_cast<std::uint32_t>(unique.size());
                 unique.push_back(moves[i]);
             }
-            indices[i] = it->second.second;
+            indices[i] = entry.pending;
         }
         auto result = score_distinct(unique);
         if (result.values.size() != unique.size() || CpuBudget::expired())

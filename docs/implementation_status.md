@@ -1,3 +1,15 @@
+## 30 December 2026 JST · Route repeated DTL placements by slot · 0.1.74-dev
+
+The [duplicate routing checks](validation/dtl-slot-routing-20261230.md)
+cover M4/M6 and parts of RQ-05–06, RQ-08–12, RQ-14 and RQ-20. Both
+Linux and Mac matched all 798,978,972 streamed DTL scores. CPU time
+for the stream fell 4.10% and 1.32% respectively. On eight 10k
+search pairs the fitted results matched. Total wall time fell 1.13%
+for one GTR+R4 round and 0.30% for the LG+R4 prefix. Search CPU time
+rose slightly. Mac passed 121/121 CTests, Linux 92/92, a targeted Mac
+sanitizer test 1/1 and the [five-method suite](five_method_comparison.md)
+560/560 fresh fits.
+
 ## 30 December 2026 JST · Complete rounds with LG source views · 0.1.74-dev
 
 The [one-round comparison](validation/lg-source-views-20261230.md#complete-unrestricted-rounds)
