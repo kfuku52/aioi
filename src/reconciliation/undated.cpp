@@ -7,7 +7,11 @@
 #include <exception>
 #include <new>
 #include <atomic>
+#include <chrono>
+#include <condition_variable>
 #include <future>
+#include <mutex>
+#include <thread>
 #include "aioi/detail/verification_workers.hpp"
 #include "aioi/reconciliation.hpp"
 #include "aioi/detail/x1_profile.hpp"
@@ -1597,6 +1601,7 @@ std::unique_ptr<UndatedDtl> UndatedDtl::with_parameters(DtlParameters p) const {
 }
 ReconciliationCacheStatistics UndatedDtl::cache_statistics() const {auto s=impl_->cache_stats;s.entries=impl_->cache.size()+impl_->raw_cache.size()+impl_->compact_cache.size()+impl_->compact_raw.size();s.metadata_entries=impl_->shapes.size()+impl_->leaf_shapes.size();return s;}
 struct detail::SprDtlNeighborhood::Workspace {
+    static constexpr unsigned max_lanes = 8;
     struct Row {
         Inside inside;
         std::vector<double> means;
@@ -1625,7 +1630,7 @@ struct detail::SprDtlNeighborhood::Workspace {
 
     Workspace(const Tree &source_tree, const UndatedDtl &source_model, unsigned requested)
         : tree(source_tree), model(source_model), config(*model.impl_), states(config.n),
-          lanes(std::clamp(requested, 1u, 8u)), order(postorder(tree)), rank(tree.nodes.size()),
+          lanes(std::clamp(requested, 1u, max_lanes)), order(postorder(tree)), rank(tree.nodes.size()),
           ids(tree.nodes.size()), depth(tree.nodes.size()) {}
     bool stop(unsigned lane) {
         if (lane == 0 && CpuBudget::expired())
@@ -2008,10 +2013,115 @@ struct detail::SprDtlNeighborhood::Workspace {
         }
     }
 
+    static constexpr std::size_t block_size = 8192;
+    // Only an unrestricted stream keeps helpers between blocks. They own
+    // no scoring scratch and borrow the dispatcher's stack until pending
+    // reaches zero. Each lane always uses its original model and factor.
+    class RefillWorkers {
+    public:
+        // Fresh threads do not inherit all FP controls on every platform.
+        // Only keep lanes under the default controls. Ignore sticky flags.
+        static bool default_controls() noexcept {
+#if defined(__aarch64__) && (defined(__GNUC__) || defined(__clang__))
+            std::uint64_t control;
+            __asm__ volatile("mrs %0, fpcr" : "=r"(control));
+            return control == 0;
+#elif defined(__x86_64__) && (defined(__GNUC__) || defined(__clang__))
+            unsigned csr;
+            unsigned short control;
+            __asm__ volatile("stmxcsr %0" : "=m"(csr));
+            __asm__ volatile("fnstcw %0" : "=m"(control));
+            return (csr & 0xffc0u) == 0x1f80u && control == 0x037fu;
+#else
+            return false;
+#endif
+        }
+
+        ~RefillWorkers() {
+            {
+                std::lock_guard lock(mutex_);
+                stopping_ = true;
+            }
+            ready_.notify_all();
+        }
+
+        template <class Run>
+        std::size_t dispatch(Workspace &owner, unsigned width, Run &run) {
+            // Grow while idle. A partial start owns no job and can resume
+            // here on retry, or join normally if the stream is discarded.
+            for (unsigned lane = 1; lane < width; ++lane)
+                if (!threads_[lane - 1].joinable())
+                    threads_[lane - 1] = std::jthread([this, lane] { work(lane); });
+
+            std::array<std::size_t, max_lanes> hits{};
+            std::array<std::exception_ptr, max_lanes> errors;
+            auto execute = [&](unsigned lane) noexcept {
+                try {
+                    hits[lane] = run(lane);
+                } catch (...) {
+                    errors[lane] = std::current_exception();
+                }
+            };
+            std::unique_lock lock(mutex_);
+            task_ = std::ref(execute);
+            pending_ = width - 1;
+            std::fill_n(assigned_.begin() + 1, pending_, true);
+            lock.unlock();
+            ready_.notify_all();
+
+            const auto idle = [&] { return pending_ == 0; };
+            try {
+                hits[0] = run(0);
+                lock.lock();
+                while (!done_.wait_for(lock, std::chrono::milliseconds(2), idle)) {
+                    lock.unlock();
+                    owner.stop(0);
+                    lock.lock();
+                }
+            } catch (...) {
+                // The owner's budget clock can throw during a timed wait.
+                errors[0] = std::current_exception();
+                owner.cancelled.store(true, std::memory_order_relaxed);
+                if (!lock.owns_lock())
+                    lock.lock();
+                done_.wait(lock, idle);
+            }
+            task_ = nullptr;
+            // Preserve the owner-first, then lane-order future.get() policy.
+            for (unsigned lane = 0; lane < width; ++lane)
+                if (errors[lane])
+                    std::rethrow_exception(errors[lane]);
+            return std::accumulate(hits.begin(), hits.begin() + width, std::size_t{});
+        }
+
+    private:
+        void work(unsigned lane) {
+            std::unique_lock lock(mutex_);
+            for (;;) {
+                ready_.wait(lock, [&] { return stopping_ || assigned_[lane]; });
+                if (stopping_)
+                    return;
+                assigned_[lane] = false;
+                lock.unlock();
+                task_(lane);
+                lock.lock();
+                if (--pending_ == 0)
+                    done_.notify_one();
+            }
+        }
+        std::mutex mutex_;
+        std::condition_variable ready_, done_;
+        bool stopping_ = false;
+        std::array<bool, max_lanes> assigned_{};
+        unsigned pending_ = 0;
+        std::function<void(unsigned)> task_;
+        // Join before destroying the synchronization state.
+        std::array<std::jthread, max_lanes - 1> threads_;
+    };
+
     // Only a stream with a prepared outside table can reuse a graft dot.
     // Both the ordered inside IDs and the target IDs belong to this one
     // tree and parameter generation. Zero denotes an unpopulated entry.
-    static constexpr std::size_t block_size = 8192;
     struct DotCache {
         struct Entry {
             std::size_t cuts = 0;
@@ -2022,6 +2132,8 @@ struct detail::SprDtlNeighborhood::Workspace {
         std::array<double, block_size> pending;
     };
     std::unique_ptr<DotCache> dots;
+    bool repeated_stream = false;
+    std::unique_ptr<RefillWorkers> team;
 
     void prepare_dots() {
         // The positive-transfer stream already requires 32 tree-sized
@@ -2335,15 +2447,25 @@ struct detail::SprDtlNeighborhood::Workspace {
             return hits;
         };
         const auto worker_count = static_cast<unsigned>(std::min<std::size_t>(lanes, groups.size()));
-        std::vector<std::future<std::size_t>> futures;
-        futures.reserve(worker_count - 1);
-        for (unsigned lane = 1; lane < worker_count; ++lane)
-            futures.push_back(std::async(std::launch::async, run, lane));
-        auto hits = run(0);
-        for (auto &task : futures) {
-            while (task.wait_for(std::chrono::milliseconds(2)) != std::future_status::ready)
-                stop(0);
-            hits += task.get();
+        std::size_t hits;
+        if (worker_count == 1) {
+            hits = run(0);
+        } else if (repeated_stream && !MemoryBudget::current() && RefillWorkers::default_controls()) {
+            if (!team)
+                team = std::make_unique<RefillWorkers>();
+            hits = team->dispatch(*this, worker_count, run);
+        } else {
+            team.reset();
+            std::vector<std::future<std::size_t>> futures;
+            futures.reserve(worker_count - 1);
+            for (unsigned lane = 1; lane < worker_count; ++lane)
+                futures.push_back(std::async(std::launch::async, run, lane));
+            hits = run(0);
+            for (auto &task : futures) {
+                while (task.wait_for(std::chrono::milliseconds(2)) != std::future_status::ready)
+                    stop(0);
+                hits += task.get();
+            }
         }
         if (stop(0))
             return {};
@@ -2410,13 +2532,20 @@ void detail::SprDtlNeighborhood::prepare_outside() {
 std::optional<ReconciliationScore> detail::SprNeighborhoodStream::next(SprMove move, std::size_t remaining) try {
     if (disabled_ || !remaining || CpuBudget::expired())
         return {};
-    if (index_ == moves_.size()) {
-        if (remaining < 1024) {
-            disabled_ = true;
-            return {};
-        }
-        if (workspace_ && MemoryBudget::current())
+    // A plan can be installed even while reading an already scored block.
+    if (workspace_ && MemoryBudget::current()) {
+        workspace_->workspace_->team.reset();
+        if (index_ == moves_.size())
             workspace_->workspace_->dots.reset();
+    }
+    if (index_ == moves_.size()) {
+        const auto disable = [&]() -> std::optional<ReconciliationScore> {
+            disabled_ = true;
+            workspace_.reset();
+            return {};
+        };
+        if (remaining < 1024)
+            return disable();
         std::vector<SprMove> moves;
         // After one complete block on a large (4096+ tip) unrestricted
         // stream, the endpoints suffice to undo a failed refill. Keep
@@ -2452,10 +2581,8 @@ std::optional<ReconciliationScore> detail::SprNeighborhoodStream::next(SprMove m
             if (CpuBudget::expired())
                 return {};
         }
-        if (moves.size() < 1024) {
-            disabled_ = true;
-            return {};
-        }
+        if (moves.size() < 1024)
+            return disable();
         SprDtlNeighborhood::Block block;
         try {
             if (!workspace_) {
@@ -2465,17 +2592,24 @@ std::optional<ReconciliationScore> detail::SprNeighborhoodStream::next(SprMove m
                 if (workspace_ && remaining / tree_.nodes.size() >= 32 && trial.unrestricted_size())
                     workspace_->prepare_outside();
             }
-            if (workspace_)
+            if (workspace_) {
+                auto &state = *workspace_->workspace_;
+                // Require an allowance for at least two full blocks. Later
+                // narrower refills can still use a subset of the team.
+                if (!state.repeated_stream && remaining >= 2 * state.block_size && moves.size() == state.block_size &&
+                    trial.unrestricted_binary())
+                    state.repeated_stream = true;
                 block = workspace_->score(moves);
+            }
         } catch (const Error &error) {
             if (error.code() != ExitCode::numerical)
                 throw;
-            disabled_ = true;
-            return {};
+            return disable();
         }
         if (block.values.empty()) {
-            disabled_ = !CpuBudget::expired();
-            return {};
+            if (CpuBudget::expired())
+                return {};
+            return disable();
         }
         if (block.values.size() != moves.size())
             throw std::logic_error("Incomplete SPR score block");

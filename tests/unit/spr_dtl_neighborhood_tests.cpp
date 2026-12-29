@@ -5,11 +5,15 @@
 #include <algorithm>
 #include <atomic>
 #include <bit>
+#include <cfenv>
+#include <chrono>
+#include <condition_variable>
 #include <cstdlib>
 #include <new>
 #include <cmath>
 #include <iostream>
 #include <limits>
+#include <mutex>
 #include <stdexcept>
 
 namespace allocation {
@@ -21,10 +25,43 @@ std::atomic<std::size_t> only_bytes{0};
 // A value of -1 disables injection. Only the selected thread class counts.
 std::atomic<long> remaining{-1};
 std::atomic<bool> on_owner{false};
+
+// Observe each thread's first lane-local allocation per refill. Thread IDs
+// alone can be recycled between two launches. Configure only between calls.
+struct Worker {
+    static inline unsigned refill = 0;
+    static inline std::atomic<unsigned> started{}, exited{}, observed{};
+    static inline std::atomic<bool> timed_out{};
+    static inline std::mutex mutex;
+    static inline std::condition_variable ready;
+    static inline bool hold = false;
+    unsigned seen = 0;
+
+    Worker() { ++started; }
+    ~Worker() {
+        std::lock_guard lock(mutex);
+        ++exited;
+        ready.notify_all();
+    }
+    void observe() {
+        if (seen == refill)
+            return;
+        seen = refill;
+        ++observed;
+        std::unique_lock lock(mutex);
+        if (!ready.wait_for(lock, std::chrono::seconds(5), [] { return !hold; }))
+            timed_out = true;
+    }
+};
+std::atomic<bool> watch{false};
 } // namespace allocation
 void *operator new(std::size_t bytes) {
     const auto selected = allocation::only_bytes.load(std::memory_order_relaxed);
     if (!selected || selected == bytes) {
+        if (selected && !allocation::owner && allocation::watch.load(std::memory_order_relaxed)) {
+            thread_local allocation::Worker worker;
+            worker.observe();
+        }
         if (allocation::counting)
             ++allocation::count;
         if (allocation::remaining.load(std::memory_order_relaxed) >= 0 &&
@@ -142,6 +179,212 @@ void offset_refills(const aioi::Tree &genes, const aioi::UndatedDtl &dtl) {
     }
 }
 
+struct WaitClock {
+    struct Failure {};
+    static inline unsigned polls;
+    static inline bool fail;
+    static double read() {
+        if (--polls)
+            return 0.;
+        {
+            std::lock_guard lock(allocation::Worker::mutex);
+            allocation::Worker::hold = false;
+        }
+        allocation::Worker::ready.notify_all();
+        if (fail)
+            throw Failure{};
+        return 1.;
+    }
+};
+
+void refill_workers(const aioi::Tree &genes, const aioi::UndatedDtl &model) {
+    using namespace aioi;
+    using allocation::Worker;
+    // Determine the expected lifetime independently of the observed threads.
+    // Rounding alone misses flush modes and exception masks. Ignore sticky flags.
+    const auto reusable_controls = [] {
+#if defined(__aarch64__) && (defined(__GNUC__) || defined(__clang__))
+        std::uint64_t fpcr;
+        __asm__ volatile("mrs %0, fpcr" : "=r"(fpcr));
+        return fpcr == 0;
+#elif defined(__x86_64__) && (defined(__GNUC__) || defined(__clang__))
+        unsigned mxcsr;
+        unsigned short x87;
+        __asm__ volatile("stmxcsr %0" : "=m"(mxcsr));
+        __asm__ volatile("fnstcw %0" : "=m"(x87));
+        return (mxcsr & 0xffc0u) == 0x1f80u && x87 == 0x037fu;
+#else
+        return false;
+#endif
+    };
+    constexpr std::size_t full = 8192, long_run = 8 * full;
+    const auto direct = detail::SprDtlNeighborhood::make(genes, model, 8);
+    check(bool(direct), "Missing refill worker control");
+    SprCandidates cursor(genes);
+    detail::SprNeighborhoodStream serial(genes, model, cursor, 1);
+    std::optional<detail::SprNeighborhoodStream> stream(std::in_place, genes, model, cursor, 8);
+    const auto drained = [] {
+        std::unique_lock lock(Worker::mutex);
+        return Worker::ready.wait_for(lock, std::chrono::seconds(5), [] {
+            return Worker::started == Worker::exited;
+        });
+    };
+    // Shrink to one lane, widen, then grow a new team from two lanes
+    // after an intervening memory-planned refill.
+    const std::size_t widths[] = {full, 2048, 1024, 3073, full, full, 1025, full, full};
+    for (std::size_t b = 0; b < std::size(widths); ++b) {
+        const auto width = widths[b], allowance = width == full ? long_run : width;
+        std::vector<SprMove> moves(width);
+        for (auto &move : moves) {
+            check(cursor.next_deferred(), "Short worker control cursor");
+            move = cursor.move();
+        }
+        const auto control = direct->score(moves);
+        check(control.values.size() == width, "Incomplete worker control block");
+        const unsigned helpers = control.workers - 1;
+        check(width == full ? helpers == 7 : helpers == (width - 1) / 1024,
+              "Expected varying effective refill widths");
+
+        // Record the last poll of the same serial traversal. Hold helpers
+        // before they claim a group so the owner performs exactly this work.
+        unsigned final_poll = 0;
+        {
+            detail::CpuBudget budget(1.e9, tick);
+            for (std::size_t j = 0; j < width; ++j) {
+                const auto score = serial.next(moves[j], allowance - j);
+                if (!j)
+                    final_poll = static_cast<unsigned>(budget.elapsed()) - 1;
+                check(score && score->log_likelihood == control.values[j], "Incorrect serial worker control");
+            }
+        }
+        std::optional<MemoryBudget> budget;
+        if (b == 5) {
+            MemoryPlan plan;
+            plan.limit = std::numeric_limits<std::size_t>::max();
+            budget.emplace(plan);
+        }
+        // The down table is allocated by every active lane before taking
+        // work, even when other lanes have already claimed all groups.
+        allocation::only_bytes = genes.nodes.size() * sizeof(void *);
+        allocation::watch = true;
+        const auto attempt = [&](auto &&run) {
+            const bool reuse = !budget && reusable_controls();
+            const unsigned before = Worker::started;
+            const unsigned retained = before - Worker::exited;
+            TimingSession timing(true);
+            ++Worker::refill;
+            Worker::observed = 0;
+            run();
+            check(Worker::observed == helpers, "Wrong active worker count");
+            check(timing.counters()[static_cast<std::size_t>(TimingCounter::spr_candidates)] == width,
+                  "Failed or complete worker refill charged incorrect endpoints");
+            if (reuse) {
+                const auto peak = std::max(retained, helpers);
+                check(Worker::started == before + peak - retained && Worker::started - Worker::exited == peak,
+                      "Repeated refills launched fresh threads or lost live workers");
+            } else {
+                check(Worker::started == before + helpers && drained(), "Fallback did not use fresh refill workers");
+            }
+        };
+        if (b == 1 && reusable_controls()) {
+            for (bool fail : {false, true}) {
+                WaitClock::polls = final_poll + 1; // Include the clock origin.
+                WaitClock::fail = fail;
+                Worker::hold = true;
+                attempt([&] {
+                    detail::CpuBudget timer(1., WaitClock::read);
+                    bool threw = false;
+                    try {
+                        check(!stream->next(moves.front(), allowance) && detail::CpuBudget::expired(),
+                              "Owner wait missed cancellation");
+                    } catch (const WaitClock::Failure &) {
+                        threw = true;
+                    }
+                    check(threw == fail && !WaitClock::polls && !Worker::timed_out,
+                          "Owner did not poll while waiting for workers");
+                });
+            }
+        }
+        const auto fault = [&](bool owner) {
+            attempt([&] {
+                allocation::on_owner = owner;
+                allocation::remaining = 0;
+                bool failed = false;
+                try {
+                    static_cast<void>(stream->next(moves.front(), allowance));
+                } catch (const std::bad_alloc &) {
+                    failed = true;
+                }
+                allocation::remaining = -1;
+                check(failed, "Missed active lane allocation failure");
+            });
+        };
+        if (b == 4) {
+            fault(true);
+            fault(false);
+        }
+#if defined(FE_DOWNWARD)
+        if (b == 8 && reusable_controls()) {
+            // Fresh threads can have different rounding from the owner.
+            // Require the original launch path and retry under normal controls.
+            std::fenv_t original;
+            if (std::fegetenv(&original) == 0 && std::fesetround(FE_DOWNWARD) == 0) {
+                fault(false);
+                check(std::fesetenv(&original) == 0, "Cannot restore rounding environment");
+            }
+        }
+#endif
+        attempt([&] {
+            const auto exact = [](double x, double y) {
+                return std::bit_cast<std::uint64_t>(x) == std::bit_cast<std::uint64_t>(y);
+            };
+            for (std::size_t j = 0; j < width; ++j) {
+                const auto value = stream->next(moves[j], allowance - j);
+                check(value && exact(value->log_likelihood, control.values[j]) &&
+                          exact(value->log_unconditional, control.values[j] - control.ascertainment) &&
+                          exact(value->log_ascertainment_correction, control.ascertainment),
+                      "Reused refill changed ordered score bits");
+            }
+        });
+        allocation::watch = false;
+        allocation::only_bytes = 0;
+        check(stream->workers_used() == 8, "Variable-width refills lost the worker peak");
+    }
+    check(cursor.next_deferred() && !stream->next(cursor.move(), 1023) && drained(),
+          "Disabled stream retained workers");
+    allocation::only_bytes = genes.nodes.size() * sizeof(void *);
+    allocation::watch = true;
+    struct Case {
+        unsigned radius;
+        std::size_t allowance;
+        bool switch_plan = false;
+    };
+    for (const auto [radius, allowance, switch_plan] :
+         {Case{0, full}, Case{32, long_run}, Case{0, long_run, true}, Case{0, long_run}}) {
+        SprCandidates source(genes, radius);
+        stream.emplace(genes, model, source, 8);
+        ++Worker::refill;
+        const unsigned before = Worker::started;
+        check(source.next_deferred() && stream->next(source.move(), allowance) && Worker::started == before + 7,
+              "Missing independent stream workers");
+        if (radius || allowance == full || !reusable_controls())
+            check(drained(), "Ineligible stream kept workers");
+        else
+            check(Worker::started - Worker::exited == 7, "Independent stream lost live workers");
+        if (switch_plan) {
+            MemoryPlan plan;
+            plan.limit = std::numeric_limits<std::size_t>::max();
+            MemoryBudget budget(plan);
+            check(source.next_deferred() && stream->next(source.move(), allowance - 1) && drained(),
+                  "Memory plan during cached readout retained workers");
+        }
+        stream.reset();
+        check(drained(), "Stream teardown left workers alive");
+    }
+    allocation::watch = false;
+    allocation::only_bytes = 0;
+}
+
 void large_refills() {
     using namespace aioi;
     constexpr unsigned tips = 4096;
@@ -155,6 +398,7 @@ void large_refills() {
         mapping["g" + std::to_string(i)] = "g" + std::to_string(i % 8);
     const UndatedDtl model(species, quality, mapping, {.19, .11, .23});
     allocation::owner = true;
+    refill_workers(genes, model);
 
     // A cursor copy owns two complete node arrays. Isolate those allocations
     // from the smaller per-row and per-endpoint allocations of the scorer.
@@ -680,6 +924,8 @@ void repeated_cut_dots() {
         check(bool(direct), "Missing uncached repeated-cut control");
         TimingSession timing(true);
         const auto &hits = timing.counters()[static_cast<std::size_t>(TimingCounter::spr_dtl_dot_hits)];
+        const auto &charged = timing.counters()[static_cast<std::size_t>(TimingCounter::spr_candidates)];
+        const auto &sisters = timing.counters()[static_cast<std::size_t>(TimingCounter::spr_sister_reuses)];
         std::optional<double> first, other;
         for (std::size_t b = 0; b < blocks; ++b) {
             const auto remaining = (blocks - b) * width;
@@ -694,10 +940,14 @@ void repeated_cut_dots() {
                 check(!serial.next(moves.front(), remaining) && detail::CpuBudget::expired() && hits == before,
                       "Cancelled refill published partial dot work");
             }
+            const auto charged_before = charged, sisters_before = sisters;
             compare(serial, remaining, ordinary);
-            const auto middle = hits;
+            const auto middle = hits, charged_middle = charged, sisters_middle = sisters;
             compare(parallel, remaining, ordinary);
             check(middle - before == hits - middle, "Dot reuse depends on scheduling or a cancelled block");
+            check(charged_middle - charged_before == width && charged - charged_middle == width &&
+                      sisters_middle - sisters_before == sisters - sisters_middle,
+                  "Threaded stream changed candidate or sister reuse counts");
             if (!b)
                 check(!hits, "A new tree or parameter generation inherited dots");
             for (std::size_t j = 0; j < width; ++j)
@@ -710,7 +960,6 @@ void repeated_cut_dots() {
         }
         check(first && other && *first != *other, "Equal cut rows did not exercise different path scales");
         check(serial.workers_used() == 1 && parallel.workers_used() == 8, "Missing repeated-cut workers");
-        const auto sisters = timing.counters()[static_cast<std::size_t>(TimingCounter::spr_sister_reuses)];
         check(hits > 0 && (sisters > 0) == twins, "Expected raw dot hits independent of sister symmetry");
         check(timing.json().find("\"spr_dtl_dot_hits\":" + std::to_string(hits)) != std::string::npos,
               "Missing dot hits in the timing report");

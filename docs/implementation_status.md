@@ -1,3 +1,16 @@
+## 30 December 2026 JST · Reuse DTL workers within an SPR scan · 0.1.74-dev
+
+The [repeated DTL refill tests](validation/dtl-worker-reuse-20261230.md)
+cover M4/M6 and parts of RQ-05–06, RQ-08–12, RQ-14 and RQ-20.
+The Mac score stream matched all 798,978,972 binary64 values. Its
+elapsed time increased under different concurrent loads. On Shirokane
+eight-core paired searches, GTR+R4 took 6.07% less elapsed time for
+one full unrestricted round and LG+R4 took 3.97% less to 84,021,000
+evaluations. All eight pairs agreed on trees, scores, RF and traces.
+Mac passed 121/121 CTests and the two focused sanitizer checks. Linux
+passed 92/92 CTests. The [five-method suite](five_method_comparison.md)
+passed all 560 fresh fits.
+
 ## 30 December 2026 JST · Internal LG source projections · 0.1.74-dev
 
 [Reuse of internal projections](validation/lg-source-bank-20261230.md)
