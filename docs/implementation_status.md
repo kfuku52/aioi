@@ -1,3 +1,13 @@
+## 30 December 2026 JST · Deferred SPR search timings · 0.1.74-dev
+
+The [eight paired 10k searches](validation/deferred-dtl-moves-20261230.md#effect-on-10k-searches)
+extend the M4/M6 checks for RQ-05–06, RQ-08–12, RQ-14 and RQ-20.
+On Shirokane, generating endpoints in bulk saved 12.96% elapsed and
+5.59% CPU across four GTR+R4 pairs completing one unrestricted round.
+Four LG+R4 pairs stopped at 84,021,000 evaluations and saved 3.07%
+elapsed with little CPU change. All 16 runs were partial as planned.
+The tree, RF, scores and search trace agreed within each pair.
+
 ## 30 December 2026 JST · Private SPR cursor rollback · 0.1.74-dev
 
 The [deferred SPR stream](validation/spr-cursor-rollback-20261230.md)
