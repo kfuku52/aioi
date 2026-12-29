@@ -85,6 +85,79 @@ The neighborhood regression checks actual hits and compares serial
 and eight-worker results bitwise to the uncached solver, with different
 path scales, sibling symmetry, two parameterizations, a changed tree,
 short and restricted scans, memory planning, interrupted refills and
-allocation failure. End-to-end Linux speed and peak RSS require
-separate whole-round comparisons. Arrays 137591689 and 137591691
-and raw stream job 137591696 were still running at this checkpoint.
+allocation failure. The following Linux checks completed on 30 December
+2026 JST.
+
+## Linux score stream
+
+Job 137591696 ran the same whole-stream driver with GCC 13.2 Release,
+GNU time and eight pinned Xeon 6966P-C cores on Shirokane. A used
+tree `a27449ba`, B used `0ec0e21e`. Both include the DNA branch
+trial. Only the dot cache, counter and tests differ. The four runs
+completed. The SHA-256 values agreed on all 798,978,972 binary64
+scores, in order. As on Mac, 682 residual scalar placements on Mosaic
+fall outside this comparison.
+
+- Mosaic `4350c05a8cbd046f3da6abf03cd88c02e3684de8451e209f96ea6c2e00e62887`
+- Skew `f631e676fa5293d9248902dcb5f04f6c1cef8fe589b31b86c504132a40971eff`
+
+| Tree | Order | Wall A / B (s) | CPU A / B (s) | Peak RSS A / B (MiB) | Other busy A / B (s) |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Mosaic | AB | 1726.64 / 1381.95 | 4665.03 / 2880.81 | 444.51 / 767.97 | 1597.03 / 2462.30 |
+| Skew | BA | 1235.53 / 903.78 | 2995.97 / 1704.22 | 367.26 / 697.10 | 2071.14 / 1022.64 |
+
+Across the two trees wall fell from 2,962.17 to 2,285.73 s (22.84%)
+and process CPU from 7,661.00 to 4,585.03 s (40.15%). The peak grew
+by 323.46 MiB. Other busy time is the increase in Linux busy ticks
+on the pinned CPUs minus the measured process CPU. It includes hashing
+and concurrent work. It varied between arms, so these are observations
+on a shared host. Sequence likelihood, root selection and convergence
+time are outside this measurement.
+
+## Whole first rounds on Shirokane
+
+The same runtime sources as in the Linux stream check ran in builds
+137590914 and 137591571. See the [positive-transfer ML protocol](deferred-dtl-moves-20261230.md#effect-on-10k-searches)
+for the two input digests and model setup. Both alphabets used a
+single unrestricted round with a ceiling of 420,000,000 evaluations
+and 19,000 s per fit. DTLX used fixed root and η = 0 with branch and
+parameter optimization. Each pair used the same eight pinned cores,
+local XFS and GNU time on a shared host. Protein tasks 1 and 4 ran
+on AMD EPYC 9654. The other six ran on Xeon 6966P-C.
+
+| Task | Data | Order | Wall A / B (s) | CPU A / B (s) | Max RSS A / B (GiB) | Round A / B (s) | Joint log L | RF to truth |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 137591689.1 | Mosaic GTR+R4 | BA | 1776.93 / 1556.76 | 4953.04 / 3600.95 | 11.266 / 11.608 | 1628.09 / 1407.78 | -4897168.248389 | 142 |
+| 137591689.2 | Mosaic GTR+R4 | AB | 1891.83 / 1575.06 | 4925.24 / 3499.68 | 11.268 / 11.608 | 1739.03 / 1426.94 | -4897168.248389 | 142 |
+| 137591689.3 | Skew GTR+R4 | AB | 1723.98 / 1446.23 | 3934.59 / 2785.50 | 11.171 / 11.530 | 1580.67 / 1305.67 | -4839774.681974 | 324 |
+| 137591689.4 | Skew GTR+R4 | BA | 1400.72 / 1189.64 | 3666.09 / 2519.89 | 11.171 / 11.530 | 1260.16 / 1050.21 | -4839774.681974 | 324 |
+| 137591691.1 | Mosaic LG+R4 | AB | 7279.71 / 6591.89 | 21492.96 / 18727.45 | 7.338 / 7.644 | 7050.26 / 6392.82 | -4247339.342099 | 186 |
+| 137591691.2 | Mosaic LG+R4 | BA | 5328.13 / 4913.88 | 18057.02 / 15928.73 | 7.333 / 7.639 | 5173.47 / 4770.06 | -4247339.342099 | 186 |
+| 137591691.3 | Skew LG+R4 | BA | 4828.86 / 5108.28 | 16659.83 / 16769.40 | 7.271 / 7.581 | 4696.69 / 4954.69 | -4184068.766019 | 446 |
+| 137591691.4 | Skew LG+R4 | AB | 6812.38 / 7370.14 | 18830.77 / 17203.19 | 7.281 / 7.589 | 6591.30 / 7151.42 | -4184068.766019 | 446 |
+
+All 16 runs completed a round (exit 6, round cap). No missing,
+failed or timed-out runs. Every pair had identical scores, trees,
+reconciliation state, models, traces and search records. RF is
+unnormalized unrooted distance to the simulated truth. Within each
+pair RF was zero. The archive and output hashes were checked.
+
+| Input | Sister reuses | Further raw dot hits |
+| --- | ---: | ---: |
+| Mosaic DNA | 62,858,711 | 212,601,464 |
+| Skew DNA | 117,216,283 | 186,348,333 |
+| Mosaic protein | 62,171,177 | 213,039,257 |
+| Skew protein | 116,959,874 | 186,595,876 |
+
+The counts in B were identical across both orders. Sister counts
+also matched A. The dot hits only save the raw calculation. The
+outside scale and the log likelihood still depend on the placement.
+
+DNA elapsed time fell 15.10% (6,793.46 to 5,767.69 s) and CPU
+fell 29.02%. Both declined in all four pairs. Protein took 1.09%
+less elapsed time overall (24,249.08 to 23,984.19 s), with two wins
+on Mosaic and two losses on Skew. Protein CPU fell 8.54% overall.
+Exclusive search time fell in all eight pairs. The separate midpoint
+phase took 6.08% longer overall on protein. Peak RSS rose by 0.340
+GiB on DNA and 0.306 GiB on protein. Automatic rooting, free η and
+later rounds are outside these measurements.

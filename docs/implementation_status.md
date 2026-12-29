@@ -1,3 +1,12 @@
+## 30 December 2026 JST · Whole rounds with raw dot reuse · 0.1.74-dev
+
+The [Linux replays](validation/graft-dots-20261229.md#linux-score-stream)
+for M4/M6, RQ-05–06, RQ-08–12, RQ-14 and RQ-20 matched all
+798,978,972 DTL scores. Raw scoring took 22.84% less elapsed time.
+All eight 10k pairs matched on scores, trees and traces. Over one
+complete fixed-root round, GTR+R4 took 15.10% less elapsed time
+and LG+R4 took 1.09% less, with two slower Skew protein pairs.
+
 ## 30 December 2026 JST · SPR batching at normal stops · 0.1.74-dev
 
 The [20 real OG comparisons](validation/normal-search-timing-20261229.md#effect-of-spr-batching-on-real-ogs)
