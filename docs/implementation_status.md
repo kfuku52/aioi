@@ -1,3 +1,14 @@
+## 30 December 2026 JST · Larger DTL refills · 0.1.74-dev
+
+[Wide DTL refills](validation/dtl-refill-size-20261230.md) reduced
+time by 21.42% for four 10k GTR+R4 first-round pairs. LG+R4 prefix
+time rose 2.43% despite 27.34% lower exclusive search time. All eight
+pairs matched in scores, trees and traces. All 798,978,972 Linux
+DTL scores were identical. These runs stop at fixed work limits.
+This checks parts of RQ-05–06, RQ-08–12, RQ-14 and RQ-20 at M4/M6.
+Release CTests passed 121/121 on Mac and 92/92 on Shirokane.
+All 560 fresh five-method control fits matched the reference records.
+
 ## 30 December 2026 JST · DTL target coefficients · 0.1.74-dev
 
 [Reusing target coefficients](validation/dtl-weighted-targets-20261230.md)

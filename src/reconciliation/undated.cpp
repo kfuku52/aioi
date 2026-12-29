@@ -1641,6 +1641,8 @@ ReconciliationCacheStatistics UndatedDtl::cache_statistics() const {auto s=impl_
 struct detail::SprDtlNeighborhood::Workspace {
     static constexpr unsigned max_lanes = 8;
     static constexpr std::size_t block_size = 8192;
+    static constexpr std::size_t wide_block_size = 8 * block_size;
+    bool wide_blocks() const { return lanes == 8 && states >= 511 && sequence.size() >= 8191; }
     struct Row {
         Inside inside;
         std::vector<double> means;
@@ -2141,7 +2143,7 @@ struct detail::SprDtlNeighborhood::Workspace {
     static_assert(2 * (row_budget / sizeof(Row)) + 1 <= std::numeric_limits<std::uint32_t>::max());
     struct Saved {
         std::uint32_t cut;
-        std::uint32_t pending = block_size;
+        std::uint32_t pending = wide_block_size;
         double value;
         Saved(NodeId id, double score) : cut(static_cast<std::uint32_t>(id)), value(score) {}
     };
@@ -2293,11 +2295,10 @@ struct detail::SprDtlNeighborhood::Workspace {
             std::unique_ptr<double[]> values;
         };
         std::vector<Entry> by_id;
-        // At most 384 MiB of doubles and one block of hits. Packing these
-        // counts keeps the original dot capacity on 64-bit builds.
+        // At most 384 MiB of doubles and one block of hits.
         std::uint32_t remaining_rows = 0, hits = 0;
         std::unique_ptr<Sources> sources;
-        std::array<double, block_size> pending;
+        std::unique_ptr<double[]> pending;
     };
     std::unique_ptr<DotCache> dots;
     bool repeated_stream = false;
@@ -2308,9 +2309,11 @@ struct detail::SprDtlNeighborhood::Workspace {
         // blocks for outside replay. Also require 256 tips and 32 species.
         // Budget the index and block scratch separately from the original
         // inside/outside rows. Divide before multiplying by either dimension.
-        constexpr std::size_t budget = 384u * 1024 * 1024 - sizeof(DotCache);
-        static_assert(budget / sizeof(double) <= UINT32_MAX && block_size <= UINT32_MAX);
-        constexpr auto max_entries = budget / sizeof(DotCache::Entry);
+        constexpr std::size_t limit = 384u * 1024 * 1024 - sizeof(DotCache);
+        static_assert(limit / sizeof(double) <= UINT32_MAX && wide_block_size < limit / sizeof(double));
+        const auto capacity = wide_blocks() ? wide_block_size : block_size;
+        const auto budget = limit - capacity * sizeof(double);
+        const auto max_entries = budget / sizeof(DotCache::Entry);
         if (outside.empty() || !outside[tree.root].ready() || MemoryBudget::current() ||
             sequence.size() < 511 || states < 63 || rows.size() == sequence.size() ||
             rows.size() > max_entries)
@@ -2333,7 +2336,9 @@ struct detail::SprDtlNeighborhood::Workspace {
                     ++repeated;
             }
             if (repeated) {
+                auto pending = std::make_unique_for_overwrite<double[]>(capacity);
                 dots = std::make_unique<DotCache>();
+                dots->pending = std::move(pending);
                 dots->by_id = std::move(entries);
                 dots->remaining_rows = static_cast<std::uint32_t>(room);
                 // Keep the original dot capacity. Allocate each lane's
@@ -2405,7 +2410,7 @@ struct detail::SprDtlNeighborhood::Workspace {
         // Keep the original map for oversized direct calls and plans
         // installed after prepare_twins. Normal blocks need no table.
         std::optional<std::unordered_map<std::size_t, std::pair<NodeId, std::size_t>>> seen;
-        if (moves.size() > block_size || MemoryBudget::current())
+        if (moves.size() > (repeated_stream ? wide_block_size : block_size) || MemoryBudget::current())
             seen.emplace().reserve(moves.size());
         std::vector<std::size_t> indices(moves.size(), none);
         std::vector<SprMove> unique;
@@ -2534,7 +2539,7 @@ struct detail::SprDtlNeighborhood::Workspace {
         const bool weighted = graft_weights && reuse_rhs && RefillWorkers::default_controls();
         std::array<std::size_t, max_lanes> weighted_counts{};
         if (dots)
-            std::fill_n(dots->pending.begin(), moves.size(), 0.);
+            std::fill_n(dots->pending.get(), moves.size(), 0.);
         auto run = [&](unsigned lane) -> std::size_t {
             std::size_t hits = 0, source_hits = 0, weighted_hits = 0;
             auto *sources = reuse_rhs && dots && dots->sources ? &(*dots->sources)[lane] : nullptr;
@@ -2560,7 +2565,7 @@ struct detail::SprDtlNeighborhood::Workspace {
                 const auto *entry = dots ? &dots->by_id[ids[cut]] : nullptr;
                 const auto *cached = entry ? entry->values.get() : nullptr;
                 auto *pending = entry && entry->cuts > 1 && (cached || dots->remaining_rows)
-                                    ? dots->pending.data() : nullptr;
+                                    ? dots->pending.get() : nullptr;
                 const auto parent = *tree.nodes[cut].parent, grandparent = *tree.nodes[parent].parent;
                 const auto &children = tree.nodes[parent].children;
                 const auto sibling = children[children[0] == cut ? 1 : 0];
@@ -2801,7 +2806,13 @@ std::optional<ReconciliationScore> detail::SprNeighborhoodStream::next(SprMove m
         else
             copy.emplace(producer_);
         auto &trial = copy ? *copy : producer_;
-        const auto limit = std::min(SprDtlNeighborhood::Workspace::block_size, remaining);
+        // Larger refills amortize the anchor solve, changed paths and
+        // per-lane tables. Keep the cold block and short allowances small.
+        // Rollback is available only on a warm, unrestricted, unplanned scan.
+        using Work = SprDtlNeighborhood::Workspace;
+        const bool wide = rollback && workspace_ && workspace_->workspace_->repeated_stream &&
+                          workspace_->workspace_->wide_blocks() && remaining >= Work::wide_block_size;
+        const auto limit = wide ? Work::wide_block_size : std::min(Work::block_size, remaining);
         moves.reserve(limit);
         // Poll after charging moves 1, 257, ... just as in the eager scan.
         for (std::size_t poll = 1; moves.size() < limit; poll += 256) {
@@ -2826,6 +2837,11 @@ std::optional<ReconciliationScore> detail::SprNeighborhoodStream::next(SprMove m
         }
         if (moves.size() < 1024)
             return disable();
+        // A short wide read can only occur at EOF. Leave the same final
+        // sub-1024 placements to the scalar scorer as ordinary refills do.
+        // Keep the undo log intact until the score transaction commits.
+        const auto tail = wide ? moves.size() % Work::block_size : 0;
+        const auto count = moves.size() - (tail < 1024 ? tail : 0);
         SprDtlNeighborhood::Block block;
         try {
             if (!workspace_) {
@@ -2845,7 +2861,7 @@ std::optional<ReconciliationScore> detail::SprNeighborhoodStream::next(SprMove m
                 if (!state.repeated_stream && remaining >= 2 * state.block_size && moves.size() == state.block_size &&
                     trial.unrestricted_binary())
                     state.repeated_stream = true;
-                block = workspace_->score(moves);
+                block = workspace_->score(std::span(moves).first(count));
             }
         } catch (const Error &error) {
             if (error.code() != ExitCode::numerical)
@@ -2857,12 +2873,13 @@ std::optional<ReconciliationScore> detail::SprNeighborhoodStream::next(SprMove m
                 return {};
             return disable();
         }
-        if (block.values.size() != moves.size())
+        if (block.values.size() != count)
             throw std::logic_error("Incomplete SPR score block");
         if (copy)
             producer_ = std::move(*copy);
         else
             rollback->commit();
+        moves.resize(count);
         workers_ = std::max(workers_, block.workers);
         moves_ = std::move(moves);
         block_ = std::move(block);

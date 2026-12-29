@@ -1045,6 +1045,44 @@ void weighted_targets() {
             check(used == before, "Installed memory plan retained target weights");
         }
     }
+
+    // Consume an ordinary cold refill, a complete wide one and a short
+    // final refill. A scalar suffix must remain available to the caller.
+    constexpr std::size_t blocks = 10, tail = 682;
+    SprCandidates late(genes);
+    const auto start = late.unrestricted_size().value() - blocks * width - tail;
+    check(late.skip_deferred(start) == start, "Missing late wide SPR cursor");
+    detail::SprNeighborhoodStream wide(genes, dtl, late, 8);
+    const auto &charged = timing.counters()[static_cast<std::size_t>(TimingCounter::spr_candidates)];
+    for (std::size_t b = 0; b < blocks; ++b) {
+        for (auto &move : moves) {
+            check(late.next_deferred(), "Short wide cursor");
+            move = late.move();
+        }
+        const auto ordinary = control->score(moves);
+        check(ordinary.values.size() == width, "Missing ordinary refill scores");
+        if (b == 1) {
+            // Cancel beyond the first 8,192 candidates. The next read
+            // must replay the same endpoints, including clade insertions.
+            const auto before = charged;
+            detail::CpuBudget budget(40., tick);
+            check(!wide.next(moves.front(), allowance) && detail::CpuBudget::expired() &&
+                      charged - before > width && charged - before < 8 * width,
+                  "Wide SPR refill missed its cancellation point");
+        }
+        const auto before = charged;
+        for (std::size_t j = 0; j < width; ++j) {
+            const auto score = wide.next(moves[j], allowance - b * width - j);
+            check(score && close(score->log_likelihood, ordinary.values[j]) &&
+                      close(score->log_unconditional, ordinary.values[j] - ordinary.ascertainment),
+                  "Wide SPR aggregation changed ordered scores");
+        }
+        const auto expected = b == 0 ? width : b == 1 ? 8 * width : b == blocks - 1 ? width + tail : 0;
+        check(charged - before == expected, "Unexpected wide SPR refill size");
+    }
+    for (std::size_t i = 0; i < tail; ++i)
+        check(late.next_deferred() && !wide.next(late.move(), allowance), "Wide SPR swallowed a scalar tail");
+    check(!late.next_deferred(), "Unexpected endpoints after wide SPR tail");
 }
 
 void repeated_cut_dots() {
