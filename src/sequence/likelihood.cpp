@@ -6380,6 +6380,28 @@ bool lg_edge_category_packets(const EdgeLikelihood& edge,double length,std::arra
 namespace {
 constexpr unsigned branch_lanes=8;
 
+// An identity edge has neither spectral decay nor a transition product.
+// Use the original side rows and preserve the scalar reduction order.
+template<unsigned States>
+bool identity_endpoint(const EdgeLikelihood& edge,double& score) {
+    if(edge.inside.size()!=edge.coefficients.size() ||
+       edge.outside.size()!=edge.coefficients.size()) return false;
+    for(std::size_t site=0;site<edge.pattern_weights.size();++site) {
+        const auto begin=site*4;
+        double sums[4]{};
+        for(unsigned k=0;k<States;++k) for(unsigned c=0;c<4;++c) {
+            const auto offset=(begin+c)*States+k;
+            sums[c]+=edge.outside[offset]*edge.inside[offset];
+        }
+        double total=0.;
+        for(unsigned c=0;c<4;++c) total+=edge.category_scales[begin+c]*sums[c];
+        if(!(total>1.e-200) || !std::isfinite(total) ||
+           !std::isfinite(edge.mixture_centers[site])) return false;
+        score+=edge.pattern_weights[site]*(std::log(total)+edge.mixture_centers[site]);
+    }
+    return true;
+}
+
 template<bool Derivatives,unsigned States,bool Repair=false>
 #if AIOI_X86_DNA_BRANCH_ROWS_AVX
 __attribute__((target("avx512f")))
@@ -6539,6 +6561,11 @@ double EdgeLikelihood::evaluate_impl(double length,const double* packed) const {
 #if AIOI_PACKED_BRANCH_TRIALS
     if(packed) {
         std::array<double,3> ordered{};
+        if(length==0.) {
+            double score=0.;
+            if(substitution.states==4 ? identity_endpoint<4>(*this,score) : identity_endpoint<20>(*this,score))
+                return score;
+        }
         if(substitution.states==4 ? packed_branch_trial<false,4>(*this,packed,length,ordered) :
                                     packed_branch_trial<false,20>(*this,packed,length,ordered)) return ordered[0];
     }

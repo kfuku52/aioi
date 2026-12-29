@@ -50,6 +50,19 @@ void check_branch_trials(const aioi::Tree& tree,bool protein) {
         edge.lg_branch_category_packets=protein;
         if(edge.pattern_weights.size()!=512) throw std::runtime_error("Unexpected branch pattern count");
         compare(edge);
+        // An identity endpoint uses the ordinary side rows, including on
+        // the last site. A tiny mixture needs the original log-space sum.
+        auto tiny=edge;
+        const auto width=4*edge.substitution.states;
+        std::fill_n(tiny.inside.end()-static_cast<std::ptrdiff_t>(width),width,1.);
+        for(double mass:{1.e-240,0.}) {
+            std::fill_n(tiny.outside.end()-static_cast<std::ptrdiff_t>(width),width,mass);
+            const aioi::detail::BranchTrials endpoint(tiny,&scratch);
+            const auto expected=tiny.evaluate(0.);
+            if(mass!=0. ? !std::isfinite(expected) : expected!=-std::numeric_limits<double>::infinity())
+                throw std::runtime_error("Missing identity endpoint fallback");
+            exact(endpoint.evaluate(0.),expected);
+        }
         // Force a late positive-product retry after many regular packets.
         std::fill_n(edge.coefficients.end()-static_cast<std::ptrdiff_t>(edge.substitution.states),
                     edge.substitution.states,0.);

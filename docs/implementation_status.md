@@ -1,3 +1,15 @@
+## 30 December 2026 JST · Zero-length branch trials · 0.1.74-dev
+
+[Use side products directly at zero](validation/zero-branch-endpoint-20261230.md)
+for eligible packed four-rate trials. M4/M6, parts of RQ-05–06,
+RQ-08–12 and RQ-20. All 48 local endpoint pairs improved. Four
+10,000-tip search pairs matched scores, trees and traces at one
+million evaluations. GTR+R4 elapsed time fell 4.61%. LG+R4 used the
+same CPU time with 1.88% more elapsed time. Normal termination was
+outside this test. Release CTests passed 121/121 on Mac and 92/92
+on Shirokane before the extra tiny-mixture cases. The registered
+comparison passed 560/560 fresh fits.
+
 ## 30 December 2026 JST · DTL work near a cut · 0.1.74-dev
 
 [Split the expensive targets near the cut and share the pruned path](validation/dtl-cut-scheduling-20261230.md)
