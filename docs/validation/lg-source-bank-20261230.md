@@ -126,3 +126,37 @@ Five new Mac samples per input found only 427 and 344 samples of
 the same samples 3,323/5,571 and 3,798/6,611 `prepare_inside`
 stacks included `_platform_memmove`. The large copy share motivates
 checking whether the scoring pass can read completed rows directly.
+
+## Complete unrestricted rounds
+
+Shirokane array 137596445 used the same two builds and paired search
+protocol as above. The ceilings per fit were one full round, 420,000,000
+evaluations and 19,000 seconds. Task 3 used eight pinned AMD EPYC 9654
+cores. The other tasks used eight pinned Intel Xeon 6966P-C cores.
+The two arms ran consecutively on the same cores. Other jobs could
+share each host.
+
+All eight fits reached the one-round limit (partial, exit 6), with
+zero missing, failed or timed-out runs. Each Mosaic fit used
+401,222,857 evaluations and each Skew fit used 401,272,532.
+All four pairs matched on sequence, reconciliation and joint scores,
+model, reconciliation state, search record, trace and tree including
+branch lengths. Archive and member digests passed. Mutual unrooted
+RF was zero. The last column is unnormalized unrooted RF to the
+simulated truth.
+
+| Task | Data | Order | Wall A / B (s) | CPU A / B (s) | Max RSS A / B (GiB) | Round A / B (s) | Joint log L | RF to truth |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 137596445.1 | Mosaic LG+R4 | AB | 4652.48 / 3165.47 | 15761.66 / 11689.69 | 7.632 / 13.437 | 4499.26 / 3026.91 | -4247339.342099 | 186 |
+| 137596445.2 | Mosaic LG+R4 | BA | 4590.73 / 3362.39 | 16939.25 / 12249.14 | 7.634 / 13.438 | 4441.24 / 3206.15 | -4247339.342099 | 186 |
+| 137596445.3 | Skew LG+R4 | BA | 5776.32 / 4200.06 | 17692.52 / 11968.16 | 7.585 / 13.389 | 5543.97 / 3941.60 | -4184068.766019 | 446 |
+| 137596445.4 | Skew LG+R4 | AB | 3871.79 / 2758.59 | 14703.06 / 10398.27 | 7.575 / 13.380 | 3736.93 / 2619.65 | -4184068.766019 | 446 |
+
+All four pairs took less elapsed and CPU time with the cache. Summed
+wall time fell from 18,891.32 to 13,486.51 s (28.61%), CPU time from
+65,096.49 to 46,305.26 s (28.87%), and midpoint scoring from
+14,889.23 to 9,644.47 s (35.23%). Maximum RSS rose by 5.804 GiB.
+These are matched amounts of search work at fixed root and η. They
+do not estimate the number of rounds to convergence. The separate
+[direct read comparison](lg-source-views-20261230.md#complete-unrestricted-rounds)
+uses this cache as its baseline.

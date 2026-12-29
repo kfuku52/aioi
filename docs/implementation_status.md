@@ -1,3 +1,12 @@
+## 30 December 2026 JST · One complete LG+R4 round with retained source rows · 0.1.74-dev
+
+The [four paired 10k runs](validation/lg-source-bank-20261230.md#complete-unrestricted-rounds)
+cover M1/M4/M6 and parts of RQ-04–06, RQ-08–12, RQ-14 and RQ-20.
+The eight fixed-root fits reached their one-round stop with
+identical scores, trees, RF and traces within each pair. Total wall
+time fell 28.61% and CPU time 28.87%. Peak RSS rose from 7.634 to
+13.438 GiB. Both trees ran in both orders.
+
 ## 30 December 2026 JST · DTL preparation across skipped SPR views · 0.1.74-dev
 
 The [nonconsecutive SPR comparison](validation/dtl-gap-frontier-20261230.md)
