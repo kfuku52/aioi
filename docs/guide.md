@@ -328,7 +328,10 @@ See the [exact conditions and output fields](file_formats.md#experimental-dtlx-b
 
 - For `infer` and `evaluate`, [`--memory-limit 64GiB`](memory_budget.md)
   sets a process memory budget for cache sizing and site-pattern streaming.
-  Check the documented limits on resident memory.
+  The [input estimate](file_formats.md#input-and-validation-contract) counts
+  decoded bytes across plain and gzip files, including optional inputs.
+  Check `decoded input` in the memory plan on stderr. Compression reduces
+  storage requirements while the RAM budget still covers the full text.
 - The default is one worker. `infer --threads 4` can parallelize final
   reconciliation verification and rate diagnostics for constant-rate
   undated DTL fits with at least 1,000 sequences. A memory limit makes

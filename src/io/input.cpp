@@ -2,6 +2,7 @@
 #include "aioi/detail/gzip.hpp"
 #include "aioi/detail/codon.hpp"
 #include "aioi/error.hpp"
+#include "aioi/memory.hpp"
 #include <algorithm>
 #include <array>
 #include <charconv>
@@ -10,6 +11,7 @@
 #include <limits>
 #include <set>
 #include <sstream>
+#include <sys/stat.h>
 
 namespace aioi {
 namespace {
@@ -87,13 +89,52 @@ std::uint64_t codon_mask(std::string_view codon) {
     return result;
 }
 }
+std::vector<std::filesystem::path> detail::validation_input_paths(const ValidationOptions& options) {
+    std::vector<std::filesystem::path> paths{options.species_tree,options.gene_tree,options.alignment,options.mapping};
+    if(options.species_quality) paths.push_back(*options.species_quality);
+    if(options.species_metadata) paths.push_back(*options.species_metadata);
+    return paths;
+}
+std::size_t detail::input_byte_limit(std::size_t limit,std::size_t resident) {
+    // Compute the decoded allowance without multiplying untrusted sizes.
+    constexpr std::size_t reserve=16*1024*1024;
+    if(resident>limit || limit-resident<reserve)
+        throw Error(ExitCode::resource,"memory-limit is below the conservative input-loading estimate");
+    return (limit-resident-reserve)/24;
+}
+std::size_t detail::remaining_after_plain_inputs(std::size_t remaining,const std::vector<std::filesystem::path>& paths) {
+    for(const auto& path:paths) {
+        if(gzip_path(path)) continue;
+        struct stat status{};
+        if(::stat(path.c_str(),&status)!=0 || !S_ISREG(status.st_mode)) continue;
+        const auto size=static_cast<std::uintmax_t>(status.st_size);
+        if(size>remaining)
+            throw Error(ExitCode::resource,"memory-limit is below the conservative input-loading estimate: "+path.string());
+        remaining-=static_cast<std::size_t>(size);
+    }
+    return remaining;
+}
 std::string read_text(const std::filesystem::path& path) {
     return read_text(path,"",nullptr);
 }
 std::string read_text(const std::filesystem::path& path, const std::string& role, InputFiles* files) {
+    auto remaining=std::numeric_limits<std::size_t>::max();
+    // The scoped plan supplies the initial RSS snapshot. Only this analysis's
+    // provenance records count against it, including earlier optional files.
+    const auto* budget=files?MemoryBudget::current():nullptr;
+    if(budget) {
+        const auto& plan=budget->plan();
+        remaining=detail::input_byte_limit(plan.limit,plan.resident);
+        for(const auto& [role_name,file]:*files) {
+            if(file.decoded_bytes>remaining)
+                throw Error(ExitCode::resource,"memory-limit is below the conservative input-loading estimate");
+            remaining-=file.decoded_bytes;
+        }
+    }
     std::string digest;
-    auto text=detail::read_bytes(path,files?&digest:nullptr);
-    if (files) (*files)[role]={std::filesystem::absolute(path),std::move(digest)};
+    auto text=detail::read_bytes(path,files?&digest:nullptr,remaining,
+                                 budget?" remaining under --memory-limit":"");
+    if (files) (*files)[role]={std::filesystem::absolute(path),std::move(digest),text.size()};
     if (text.starts_with("\xef\xbb\xbf")) text.erase(0,3);
     utf8(text);
     return text;
@@ -175,6 +216,12 @@ Alignment parse_fasta(std::string_view text, std::string_view datatype) {
     std::map<std::string, std::string> sequences;
     std::string* current=nullptr;
     while (!text.empty()) {
+        // Skip runs of blank lines without parsing one empty record per byte.
+        if(text.front()=='\n') {
+            const auto next=text.find_first_not_of('\n');
+            if(next==text.npos) break;
+            text.remove_prefix(next);
+        }
         const auto newline=text.find('\n');
         auto line=text.substr(0,newline);
         text.remove_prefix(newline==std::string_view::npos?text.size():newline+1);
@@ -261,12 +308,14 @@ Model parse_model(std::string_view text, Datatype datatype) {
 std::string json_string(std::string_view text) {
     constexpr char hex[] = "0123456789abcdef";
     std::string out = "\"";
+    out.reserve(text.size()+2);
     for (char raw : text) {
         const auto c = static_cast<unsigned char>(raw);
         if (c == '"' || c == '\\') { out += '\\'; out += static_cast<char>(c); }
         else if (c < 0x20) { out += "\\u00"; out += hex[c >> 4U]; out += hex[c & 15U]; }
         else out += static_cast<char>(c);
     }
-    return out + '"';
+    out += '"';
+    return out;
 }
 }

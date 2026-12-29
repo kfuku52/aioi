@@ -2,14 +2,19 @@
 #include "aioi/detail/streamed_output.hpp"
 #include "aioi/error.hpp"
 #include "aioi/input.hpp"
+#include "aioi/memory.hpp"
 #include "aioi/progress.hpp"
 #include "aioi/sha256.hpp"
 #include <algorithm>
 #include <array>
+#include <chrono>
 #include <csignal>
+#include <fcntl.h>
 #include <filesystem>
 #include <fstream>
+#include <future>
 #include <iostream>
+#include <optional>
 #include <random>
 #include <stdexcept>
 #include <sys/resource.h>
@@ -54,6 +59,13 @@ void pack(const std::string& path) {
     member(path+".gz",std::string_view(data).substr(0,split));
     member(path+".gz",std::string_view(data).substr(split),true);
 }
+// A valid optional header can be much larger than the decoded file.
+void comment(const std::string& path) {
+    auto frame=raw(path);
+    frame.at(3)|=16;
+    frame.insert(10,std::string(12*1024*1024,'x')+'\0');
+    save(path+".comment.gz",frame);
+}
 void unpack(const fs::path& path) {
     auto file=gzopen(path.c_str(),"rb");
     require(file && !gzdirect(file),"Expected gzip framing");
@@ -71,7 +83,134 @@ void damage(const std::string& path) {
     save(path+".crc.gz",bytes);
 }
 
+void loading_limit(const fs::path& dir) {
+    constexpr std::size_t reserve=16*1024*1024;
+    const auto maximum=std::numeric_limits<std::size_t>::max();
+    require(detail::input_byte_limit(maximum,0)==(maximum-reserve)/24,"Overflow in input allowance");
+    reject(ExitCode::resource,[&]{detail::input_byte_limit(maximum,maximum);});
+    reject(ExitCode::resource,[&]{detail::input_byte_limit(1,2);});
+    const auto plain=dir/"plain",gzip=dir/"joined.gz";
+    save(plain,"\xef\xbb\xbf>id\n");
+    member(gzip,"\xef");
+    member(gzip,"\xbb\xbf" "abc",true);
+    member(gzip,"",true);
+    const auto digest=sha256_file(gzip);
+    MemoryPlan loading;
+    loading.resident=1024*1024*1024;
+    for(auto allowance:{13U,12U}) {
+        loading.limit=loading.resident+reserve+24*allowance+23;
+        MemoryBudget scope(loading);
+        InputFiles files;
+        require(read_text(plain,"first",&files)==">id\n" && files.at("first").decoded_bytes==7,
+                "Plain BOM or header was not counted");
+        if(allowance==13) {
+            require(read_text(gzip,"second",&files)=="abc" && files.at("second").decoded_bytes==6 &&
+                    files.at("second").sha256==digest,"Exact combined decoded limit failed");
+            reject(ExitCode::resource,[&]{read_text(plain,"third",&files);});
+        } else {
+            reject(ExitCode::resource,[&]{read_text(gzip,"second",&files);});
+            require(!files.contains("second"),"Refused input acquired provenance");
+        }
+    }
+    InputFiles unlimited;
+    require(read_text(gzip,"normal",&unlimited)=="abc","Input limit survived its analysis");
+    member(gzip,"");
+    require(detail::read_bytes(gzip,nullptr,0).empty(),"Zero-byte member exceeded zero limit");
+    member(gzip,"x",true);
+    reject(ExitCode::resource,[&]{detail::read_bytes(gzip,nullptr,0);});
+
+    // The writer can keep the pipe open. Refuse from the available bytes
+    // without waiting for EOF, another buffer, or the final trailer.
+    const auto fifo=dir/"limited.gz";
+    require(::mkfifo(fifo.c_str(),0600)==0,"Cannot create limited FIFO");
+    member(gzip,std::string(1024*1024,'x'));
+    auto encoded=raw(gzip);
+    encoded.resize(encoded.size()-8);
+    auto reader=std::async(std::launch::async,[&] {
+        reject(ExitCode::resource,[&]{detail::read_bytes(fifo,nullptr,4096);});
+    });
+    std::ofstream pipe(fifo,std::ios::binary);
+    pipe<<encoded<<std::flush;
+    const auto status=reader.wait_for(std::chrono::seconds(5));
+    pipe.close();
+    reader.get();
+    require(status==std::future_status::ready,"Limit waited for EOF on a pipe");
+}
+
+void standalone_preflight(const fs::path& dir) {
+    constexpr std::size_t MiB=1024*1024;
+    const auto small=dir/"small",plain=dir/"part",gzip=dir/"part.gz",joined=dir/"members.gz";
+    save(small,"x");
+    const std::string part(2*MiB,'x');
+    save(plain,part);
+    member(gzip,part);
+    member(joined,part);
+    member(joined,"",true);
+    member(joined,part,true);
+    member(joined,"",true);
+    require(detail::count_regular_gzip(joined,4*MiB)==4*MiB,"Wrong decoded count across members");
+    reject(ExitCode::resource,[&]{detail::count_regular_gzip(joined,4*MiB-1);});
+
+    ValidationOptions options;
+    options.species_tree=options.gene_tree=options.mapping=small;
+    options.alignment=gzip;
+    std::string failures;
+    auto check=[&](std::string_view name,std::optional<ExitCode> expected={}) {
+        // Leave a MiB of decoded slack on either side of the decision so
+        // small RSS fluctuations between samples cannot change the result.
+        const auto limit=process_resident_bytes().value_or(0)+(16+24*3)*MiB;
+        std::optional<ExitCode> actual;
+        try { MemoryBudget::preflight_input(limit,options); }
+        catch(const Error& error) { actual=error.code(); }
+        if(actual!=expected) failures+="\n  "+std::string(name);
+    };
+    check("single gzip");
+    comment(gzip.string());
+    options.alignment=gzip.string()+".comment.gz";
+    check("large gzip header");
+    options.alignment=joined;
+    check("concatenated members",ExitCode::resource);
+    options.alignment=gzip;
+    options.species_quality=plain;
+    check("plain quality plus gzip alignment",ExitCode::resource);
+    options.species_quality.reset();
+    options.species_metadata=gzip;
+    check("gzip metadata plus gzip alignment",ExitCode::resource);
+    options.alignment=small;
+    check("gzip metadata within budget");
+    options.species_quality=gzip;
+    check("gzip quality plus gzip metadata",ExitCode::resource);
+    options.species_quality.reset();
+    options.species_metadata.reset();
+
+    // An oversized prefix must fail before a truncated trailer is examined.
+    fs::resize_file(joined,fs::file_size(joined)-1);
+    options.alignment=joined;
+    check("early gzip refusal",ExitCode::resource);
+    reject(ExitCode::input,[&]{detail::count_regular_gzip(joined,4*MiB);});
+    // Even a later plain input must be checked before opening damaged gzip.
+    save(joined,"bad");
+    options.mapping=plain;
+    options.species_metadata=plain;
+    check("early plain refusal",ExitCode::resource);
+    options.species_metadata.reset();
+    check("invalid gzip",ExitCode::input);
+
+    const auto fifo=dir/"defer.gz";
+    require(::mkfifo(fifo.c_str(),0600)==0,"Cannot create preflight FIFO");
+    const int pipe=::open(fifo.c_str(),O_RDWR|O_NONBLOCK);
+    require(pipe>=0 && ::write(pipe,"bad",3)==3,"Cannot prime preflight FIFO");
+    options.alignment=fifo;
+    check("deferred FIFO");
+    char bytes[3];
+    const auto n=::read(pipe,bytes,sizeof bytes);
+    ::close(pipe);
+    require(n==3 && std::string_view(bytes,3)=="bad","Preflight consumed the FIFO");
+    if(!failures.empty()) throw std::runtime_error("Incorrect MemoryBudget::preflight_input results"+failures);
+}
+
 void exercise(const fs::path& dir) {
+    loading_limit(dir);
     const auto input=dir/"data.gz";
     member(input,"abc");
     auto frame=raw(input);
@@ -123,6 +262,19 @@ void exercise(const fs::path& dir) {
     require(read_text(input,"role",&files)==text+"!"+text && files.at("role").sha256==sha256_file(input),
             "Multibuffer round trip or input provenance failed");
     const auto before=sha256_file(record);
+    const auto copy=detail::StagedCopy{0};
+    detail::write_streamed_output_bundle({{input,writer},{record,copy}},lock,true,{});
+    require(sha256_file(input)==before && sha256_file(record)==before && !fs::equivalent(input,record),
+            "Staged copy changed bytes or aliased the source");
+    auto remove_source=[&](std::ostream& out) {
+        out<<"replacement";
+        require(fs::remove(lock/"files/0.new"),"Cannot inject copy failure");
+    };
+    reject(ExitCode::resource,[&] {
+        detail::write_streamed_output_bundle({{input,writer},{dir/"extra.gz",remove_source},{record,copy}},lock,true,{});
+    });
+    require(!fs::exists(lock) && !fs::exists(dir/"extra.gz") && sha256_file(input)==before && sha256_file(record)==before,
+            "Failed copy affected the published generation");
     auto fail=[](std::ostream& out){out<<"partial";out.setstate(std::ios::badbit);};
     reject(ExitCode::resource,[&] {
         detail::write_streamed_output_bundle({{input,writer},{record,fail}},lock,true,{});
@@ -160,6 +312,7 @@ void exercise(const fs::path& dir) {
         require(read_text(log).find("\"action\":\"test\"")!=std::string::npos,"Unreadable live update");
     }
     require(read_text(log).find("\"event\":\"aborted\"")!=std::string::npos,"Missing aborted record");
+    standalone_preflight(dir);
 }
 }
 
@@ -167,6 +320,7 @@ int main(int argc,char** argv) try {
     if(argc==3) {
         const std::string mode=argv[1];
         if(mode=="pack") pack(argv[2]);
+        else if(mode=="comment") comment(argv[2]);
         else if(mode=="unpack") unpack(argv[2]);
         else if(mode=="damage") damage(argv[2]);
         else throw std::runtime_error("Unknown fixture operation");

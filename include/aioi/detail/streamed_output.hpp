@@ -3,8 +3,11 @@
 #include <functional>
 #include <map>
 #include <ostream>
+#include <variant>
 
+namespace aioi { struct Json; }
 namespace aioi::detail {
+void write_document(std::ostream& out,const Json& value);
 using FileWriter = std::function<void(std::ostream&)>;
 using OutputHashes = std::map<std::string,std::string>;
 
@@ -21,9 +24,12 @@ struct OutputPrefix {
     std::vector<std::filesystem::path> opposite_paths() const;
 };
 
+// Copy a completed earlier member within the same staging directory.
+// Each destination remains an independent file after publication.
+struct StagedCopy { std::size_t index; };
 struct StreamedOutputFile {
     std::filesystem::path path;
-    std::optional<FileWriter> contents;
+    std::optional<std::variant<FileWriter,StagedCopy>> contents;
 };
 
 // Writers run synchronously while staging. Publish the last member only after

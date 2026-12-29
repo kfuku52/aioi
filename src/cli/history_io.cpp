@@ -136,9 +136,10 @@ Json legacy_state(const Json& run){
  const auto& rates=model.at("dtl_parameters");DtlParameters p{rates.at("duplication").number(),rates.at("transfer").number(),rates.at("loss").number()};auto g=parse_newick(run.at("outputs").at("gene_tree_newick").string(),false);
  return fixed_history_state(report.species_tree,g,report.quality,report.mapping,p,options.origin,options.ascertainment=="at-least-one",eta,options.reconciliation,run.at("scores").at("log_reconciliation").number(),options.species_units);
 }
+}
 // Stream the already parsed document without building another serialized copy.
 // Keep Json::dump's ordering, escaping and numeric representation.
-void write_document(std::ostream& out,const Json& value) {
+void detail::write_document(std::ostream& out,const Json& value) {
     bool first=true;
     if(const auto* object=std::get_if<Json::Object>(&value.value)) {
         out<<'{';
@@ -158,7 +159,6 @@ void write_document(std::ostream& out,const Json& value) {
         }
         out<<']';
     } else out<<value.dump();
-}
 }
 int restore_history(int argc,char** argv)try{
  std::filesystem::path run_path;
@@ -246,7 +246,7 @@ int restore_history(int argc,char** argv)try{
      {prefix.data(".events.tsv"),write_events},
      {prefix.data(".history.json"),[&](std::ostream& out){out<<record<<'\n';}},
      {prefix.data(".latent_tree.nwk"),[&](std::ostream& out){out<<canonical_newick(history.latent_tree,false)<<'\n';}},
-     {prefix.data(".reconciliation.json"),[&](std::ostream& out){write_document(out,doc);out<<'\n';}},
+     {prefix.data(".reconciliation.json"),[&](std::ostream& out){detail::write_document(out,doc);out<<'\n';}},
      {prefix.marker(),marker}};
  detail::write_streamed_output_bundle(files,prefix.lock(),force,protected_inputs,prefix.opposite_paths(),&hashes);
  std::cout<<record<<'\n';return 0;

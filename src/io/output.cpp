@@ -6,6 +6,7 @@
 #include "aioi/json.hpp"
 #include <algorithm>
 #include <fstream>
+#include <type_traits>
 #include <unistd.h>
 
 namespace aioi {
@@ -78,7 +79,15 @@ void publish_bundle(const std::vector<File>& files, const fs::path& lock, bool f
             protected_paths.push_back(file.path);
             if (file.contents) {
                 const auto staged=slot(i,".new");
-                write_file(staged,*file.contents,detail::gzip_path(file.path));
+                const auto gzip=detail::gzip_path(file.path);
+                if constexpr(std::is_same_v<File,detail::StreamedOutputFile>) {
+                    if(const auto* copy=std::get_if<detail::StagedCopy>(&*file.contents)) {
+                        if(copy->index>=i || !files[copy->index].contents ||
+                           detail::gzip_path(files[copy->index].path)!=gzip)
+                            throw std::logic_error("Invalid staged output copy");
+                        fs::copy_file(slot(copy->index,".new"),staged);
+                    } else write_file(staged,std::get<detail::FileWriter>(*file.contents),gzip);
+                } else write_file(staged,*file.contents,gzip);
                 if(hashes && i+1<files.size()) {
                     try {
                         (*hashes)[file.path.filename().string()]=sha256_file(staged);

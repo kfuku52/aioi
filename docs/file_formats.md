@@ -6,8 +6,17 @@ Other names select plain input. aioi joins consecutive gzip members before
 parsing. Missing or incomplete members, corrupt headers or trailers, CRC
 errors and trailing bytes are input errors (exit 2). The 384 MiB saved-run
 ceiling applies to the combined decompressed bytes, including the BOM
-(exit 5 if exceeded). The memory planner's initial file-size estimate uses
-on-disk sizes, which can understate the space needed to parse gzip inputs.
+(exit 5 if exceeded).
+
+With `--memory-limit`, `infer` and `evaluate` reserve 16 MiB plus the initial
+resident memory, then allow one decoded input byte per 24 remaining bytes.
+The allowance is shared across the two trees, alignment, mapping and any
+quality, metadata, DTL parameter and initial-model files. It includes text
+headers, whitespace and each file's BOM. Gzip framing contributes no decoded
+bytes. Known plain file sizes can trigger an early refusal. During loading,
+aioi counts the bytes actually read or inflated across all members and exits
+5 as soon as they exceed the allowance. The later workspace plan and RSS
+checks still apply. This is a soft process budget.
 
 Input provenance records the absolute path as supplied, including `.gz`,
 and the SHA-256 of the bytes read from disk before decoding or BOM removal.

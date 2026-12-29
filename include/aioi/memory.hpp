@@ -37,6 +37,9 @@ public:
     std::size_t optional_workspace_bytes(std::size_t ceiling) const;
     static const MemoryBudget* current() noexcept;
     static void poll();
+    // Standalone check of regular files, streaming all .gz members to count
+    // decoded bytes. FIFOs, devices and other nonregular inputs are deferred
+    // to the reader. The CLI enforces the limit as it reads each input.
     static void preflight_input(std::size_t limit,const ValidationOptions&);
 private:
     MemoryPlan plan_;

@@ -1,4 +1,5 @@
 #include "aioi/memory.hpp"
+#include "aioi/detail/gzip.hpp"
 #include "aioi/error.hpp"
 #include <algorithm>
 #include <charconv>
@@ -178,13 +179,11 @@ std::size_t MemoryBudget::optional_workspace_bytes(std::size_t ceiling) const {
 }
 void MemoryBudget::poll() {if(active_&&((active_->polls_++&4095)==0)) active_->check();}
 void MemoryBudget::preflight_input(std::size_t limit,const ValidationOptions& options) {
-    std::size_t bytes=0;
-    for(const auto* path:{&options.species_tree,&options.gene_tree,&options.alignment,&options.mapping}) {
-        std::error_code error;const auto size=std::filesystem::file_size(*path,error);
-        if(!error) bytes=add(bytes,static_cast<std::size_t>(size));
-    }
-    const auto resident=process_resident_bytes().value_or(0);
-    if(add(add(resident,16*MiB),mul(bytes,24))>limit)
-        throw Error(ExitCode::resource,"memory-limit is below the conservative input-loading estimate");
+    const auto allowance=detail::input_byte_limit(limit,process_resident_bytes().value_or(0));
+    const auto paths=detail::validation_input_paths(options);
+    // Reject oversized plain inputs before inflating any gzip member.
+    auto remaining=detail::remaining_after_plain_inputs(allowance,paths);
+    for(const auto& path:paths)
+        if(detail::gzip_path(path)) remaining-=detail::count_regular_gzip(path,remaining);
 }
 }

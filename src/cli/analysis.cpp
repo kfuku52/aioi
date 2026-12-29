@@ -243,6 +243,16 @@ RootSupportReport conditional_roots(const Tree& tree,const ReconciliationBackend
     }
     return report;
 }
+MemoryPlan input_loading_plan(std::size_t limit,const std::vector<std::filesystem::path>& inputs) {
+    if(!limit) invalid("memory-limit must be positive");
+    // Keep this RSS baseline through the last input read. Known plain sizes
+    // permit early refusal. Every stream is also checked while reading.
+    MemoryPlan loading;
+    loading.limit=limit;
+    loading.resident=process_resident_bytes().value_or(0);
+    detail::remaining_after_plain_inputs(detail::input_byte_limit(loading.limit,loading.resident),inputs);
+    return loading;
+}
 DtlParameters read_parameters(const std::filesystem::path& path, InputFiles& files) {
     const auto rates=parse_json(read_text(path,"dtl_parameters",&files));
     if (rates.object().size()!=3 || !rates.contains("duplication") ||
@@ -278,16 +288,15 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
     }
     if(options.search.freerate_scale_step && (options.max_cpu_seconds || options.memory_limit))
         unsupported("--freerate-scale-step on cannot be combined with --max-cpu-seconds or --memory-limit");
-    if(options.memory_limit) {
-        if(!*options.memory_limit) invalid("memory-limit must be positive");
-        MemoryBudget::preflight_input(*options.memory_limit,options.input);
-    }
+    auto inputs=detail::validation_input_paths(options.input);
+    for(const auto& p:{options.dtl_parameters,options.initial_model_file})
+        if(p) inputs.push_back(*p);
+    std::optional<MemoryBudget> memory_budget;
+    if(options.memory_limit) memory_budget.emplace(input_loading_plan(*options.memory_limit,inputs));
+    if(options.x_posterior) inputs.push_back(*options.x_posterior); // Unsupported with --memory-limit.
     const bool interval_supplied=supplied("--progress-interval");
     if(!infer&&(options.progress_log||interval_supplied)) unsupported("Progress logging is an infer option");
     if(!options.progress_log&&(interval_supplied||options.progress_interval!=30)) invalid("progress-interval requires --progress-log");
-    std::vector<std::filesystem::path> inputs{options.input.species_tree,options.input.gene_tree,options.input.alignment,options.input.mapping};
-    for(const auto& p:{options.input.species_quality,options.input.species_metadata,options.dtl_parameters,options.initial_model_file,options.x_posterior})
-        if(p) inputs.push_back(*p);
     std::vector<std::filesystem::path> reserved;
     auto protected_paths=inputs;
     const detail::OutputPrefix prefix{options.prefix.value_or("").string(),options.gzip};
@@ -540,12 +549,6 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
     if(options.initial_model && options.initial_model_file)
         invalid("Choose one of --initial-model and --initial-model-file");
     if(options.initial_model_file) {
-        if(options.memory_limit) {
-            std::error_code ec;
-            const auto size=std::filesystem::file_size(*options.initial_model_file,ec);
-            if(!ec && size>*options.memory_limit)
-                throw Error(ExitCode::resource,"Initial model exceeds memory-limit");
-        }
         auto line=read_text(*options.initial_model_file,"initial_model",&report.input_files);
         if(line.ends_with('\n')) {
             line.pop_back();
@@ -605,11 +608,15 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
         std::swap(weights[index],weights.back());
     }
     auto substitution=make_substitution(report.model,report.alignment.datatype,substitution_parameters);
-    std::optional<MemoryBudget> memory_budget;
     if(options.memory_limit) {
         if(report.dtl_mode=="dated"||events_enabled||options.traceback_mode!="off"||options.local_msc!="off"||options.msc_eta!="off")
             unsupported("memory-limit currently supports undated sequence/DL/DLX/DTL/DTLX analyses without traceback, event inference or local MSC");
         if(options.search.mad_rooting) unsupported("--memory-limit does not yet account for MAD rooting workspace");
+    }
+    DtlParameters parameters{};
+    if(report.reconciliation!="none" && options.dtl_parameters)
+        parameters=read_parameters(*options.dtl_parameters,report.input_files);
+    if(options.memory_limit) {
         MemoryRequest request;
         request.limit=*options.memory_limit;request.resident=process_resident_bytes().value_or(0);
         request.sequences=report.alignment.masks.size();request.patterns=count_sequence_patterns(report.alignment);
@@ -626,18 +633,19 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
         auto plan=plan_memory(request);
         options.search.root_cache={plan.root_cache,plan.root_entries};
         options.search.inside_cache={plan.inside_cache,plan.inside_entries};
-        std::cerr<<"aioi: memory plan: limit="<<plan.limit<<" bytes, planned peak="<<plan.planned_peak
+        std::size_t decoded=0;
+        for(const auto& item:report.input_files) decoded+=item.second.decoded_bytes;
+        std::cerr<<"aioi: memory plan: limit="<<plan.limit<<" bytes, decoded input="<<decoded<<" bytes, planned peak="<<plan.planned_peak
                  <<", site block="<<plan.block_patterns<<"/"<<plan.patterns
                  <<", root/inside="<<plan.root_cache<<"/"<<plan.inside_cache
                  <<" bytes; OS hard RSS enforcement is off\n";
         memory_budget.emplace(std::move(plan));
     }
     InsideCacheBudget analysis_cache(options.search.inside_cache);
-    DtlParameters parameters{};std::unique_ptr<ReconciliationBackend> dtl;double eta=0;
+    std::unique_ptr<ReconciliationBackend> dtl;double eta=0;
     if(report.reconciliation!="none") {
         if(!options.dtl_parameters&&!ml) invalid("Fixed reconciliation requires --dtl-parameters JSON_FILE");
-        if(options.dtl_parameters) parameters=read_parameters(*options.dtl_parameters,report.input_files);
-        else {parameters={.1,reconciliation_has_transfer(report.reconciliation)?.1:0,.2};if(report.dtl_mode=="dated") {parameters.duplication/=report.time->scale;parameters.transfer/=report.time->scale;parameters.loss/=report.time->scale;}}
+        if(!options.dtl_parameters) {parameters={.1,reconciliation_has_transfer(report.reconciliation)?.1:0,.2};if(report.dtl_mode=="dated") {parameters.duplication/=report.time->scale;parameters.transfer/=report.time->scale;parameters.loss/=report.time->scale;}}
         if(!reconciliation_has_transfer(report.reconciliation)&&parameters.transfer!=0) invalid("DL/DLX requires transfer=0");
         if(reconciliation_has_x1(report.reconciliation)) {
             if(options.input.x_rate.starts_with("fixed:")) eta=parse_number(options.input.x_rate.substr(6),"X1 eta");
@@ -1454,7 +1462,16 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
             throw Error(ExitCode::numerical,"Representative failed independent replay or summed-weight bound");
         document=history_document_json(report.species_tree,result.tree,history,parameters,options.input.origin,
             options.input.ascertainment=="at-least-one",eta,report.reconciliation);
-        {auto wire=detail::parse_history_json(document);auto& trees=std::get<Json::Array>(std::get<Json::Object>(wire.value).at("trees").value);std::get<Json::Object>(trees[0].value)["branch_length_unit"]=report.species_units;document=wire.dump();}
+        {
+            auto wire=detail::parse_history_json(document);
+            auto& trees=std::get<Json::Array>(std::get<Json::Object>(wire.value).at("trees").value);
+            std::get<Json::Object>(trees[0].value)["branch_length_unit"]=report.species_units;
+            document.clear();
+            std::ostringstream formatted(std::move(document));
+            formatted.exceptions(std::ios::badbit|std::ios::failbit);
+            detail::write_document(formatted,wire);
+            document=std::move(formatted).str();
+        }
         // Preserve the legacy DL derivation and its own tie rule. Its dense
         // table is built only after the compact history engine is released.
         if(report.reconciliation=="DL")
@@ -1677,12 +1694,22 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
         out<<","<<json_string("Initialized "+std::to_string(repaired_zero_branches)+
                               " zero-length gene branches to 1e-5 because their connected tips had incompatible DNA states.");
     for(const auto& warning:report.warnings) if(warning.find("M0")==std::string::npos) out<<","<<json_string(warning);
-    out<<"],\"substitution_Q\":"<<array(substitution.q)<<",\"outputs\":{\"gene_tree_newick\":"<<json_string(canonical_newick(result.tree))<<",\"latent_tree\":"<<latent<<",\"representative_reconciliation\":"<<(report.reconciliation=="DL"?representative:document)<<",\"reconciliation_document\":"<<document;
+    out<<"],\"substitution_Q\":"<<array(substitution.q)<<",\"outputs\":{\"gene_tree_newick\":"<<json_string(canonical_newick(result.tree))<<",\"latent_tree\":"<<latent<<",\"representative_reconciliation\":";
+    // Both fields can refer to the same large document. Stream the owned
+    // strings directly instead of growing the record by two more copies.
+    const auto before_documents=std::move(out).str();
+    out.str({});
     if (!event_support.null()) out<<",\"observable_event_support\":"<<event_support.dump();
     if (!loss_support.null()) out<<",\"observable_loss_support\":"<<loss_support.dump();
-    out<<"}"<<traceback<<"}\n";
+    out<<"}"<<traceback;
+    if(dtl&&feasible&&report.dtl_mode=="undated"&&report.undated_branch_model=="constant") {
+        const auto state=fixed_history_state(report.species_tree,result.tree,report.quality,report.mapping,parameters,
+            options.input.origin,options.input.ascertainment=="at-least-one",eta,report.reconciliation,
+            result.score.reconciliation,report.species_units).dump();
+        out<<",\"reconciliation_state\":"<<state<<",\"reconciliation_state_sha256\":"<<json_string(sha256(state));
+    }
+    out<<"}\n";
     auto record=std::move(out).str();
-    if(dtl&&feasible&&report.dtl_mode=="undated"&&report.undated_branch_model=="constant") {auto state=fixed_history_state(report.species_tree,result.tree,report.quality,report.mapping,parameters,options.input.origin,options.input.ascertainment=="at-least-one",eta,report.reconciliation,result.score.reconciliation,report.species_units);record.erase(record.size()-2);record+=",\"reconciliation_state\":"+state.dump()+",\"reconciliation_state_sha256\":"+json_string(sha256(state.dump()))+"}\n";}
     if(options.max_cpu_seconds) {
         const double total_cpu=cpu.elapsed();
         record.erase(record.size()-2);
@@ -1706,7 +1733,8 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
     const detail::FileWriter write_record=[&](std::ostream& stream) {
         stream<<record_prefix;
         root_support.write(stream);
-        stream<<record;
+        stream<<before_documents<<(report.reconciliation=="DL"?representative:document)
+              <<",\"reconciliation_document\":"<<document<<record;
     };
     if(options.prefix) {
         const auto newick=canonical_newick(result.tree)+"\n";
@@ -1718,11 +1746,15 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
         std::vector<detail::StreamedOutputFile> files{{prefix.data(".gene_tree.nwk"),message(newick)},
             {prefix.data(".species_quality.used.tsv"),message(quality_text)},{prefix.data(".search.jsonl"),message(trace)},
             {prefix.data(".diagnostics.json"),write_record}};
+        const auto diagnostics=files.size()-1;
         if(options.write_model) {
             files.push_back({*options.write_model,std::nullopt});
             if(model_line) files.back().contents=message(*model_line);
         }
-        files.push_back({prefix.data(".run.json"),write_record});
+        // The run marker and diagnostics are identical. Render and compress
+        // large root and history arrays just once for both gzip files.
+        if(prefix.gzip) files.push_back({prefix.data(".run.json"),detail::StagedCopy{diagnostics}});
+        else files.push_back({prefix.data(".run.json"),write_record});
         detail::write_streamed_output_bundle(files,prefix.lock(),options.force,inputs,reserved);
     } else if(model_line) {
         write_output_bundle({{*options.write_model,*model_line}},options.write_model->string()+".writer-lock",options.force,inputs);

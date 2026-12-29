@@ -38,6 +38,7 @@ struct Table {
 struct InputFile {
     std::filesystem::path path;
     std::string sha256;
+    std::size_t decoded_bytes=0; // Before stripping the BOM or parsing text.
 };
 using InputFiles = std::map<std::string,InputFile>;
 std::string read_text(const std::filesystem::path& path, const std::string& role, InputFiles* files);
@@ -84,6 +85,11 @@ struct ValidationOptions {
     std::optional<double> default_detection, stem_length;
     double fragmented_weight = 0;
 };
+namespace detail {
+std::vector<std::filesystem::path> validation_input_paths(const ValidationOptions&);
+std::size_t input_byte_limit(std::size_t limit,std::size_t resident);
+std::size_t remaining_after_plain_inputs(std::size_t remaining,const std::vector<std::filesystem::path>&);
+}
 struct ValidationReport {
     Tree species_tree, gene_tree;
     Alignment alignment;
