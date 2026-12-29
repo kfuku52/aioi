@@ -2,7 +2,8 @@
 
 The [paired validation](validation/spr-paths-rescue-20261229.md) used
 aioi 0.1.71-dev at `4c66de80` and GeneRax 2.1.3. A second run covered
-the wide-panel and FreeRate trials at source tree `c41039a5`. Both runs
+the wide-panel and FreeRate changes at source tree `c41039a5`.
+Its code and tests match the integrated revision `b4ed5c34`. Both runs
 used the installed Mac Release executables and fresh directories with
 `benchmarks/generax/fair_compare.py --aioi <installed> --generax <2.1.3> --no-import`.
 Each finished 560/560 fits in 112 common groups from 20 families,

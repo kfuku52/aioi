@@ -1,4 +1,4 @@
-## 29 December 2026 JST · Transfer panels and ordered rescue · 0.1.71-dev
+## 29 December 2026 JST · Large SPR panels, rescue and FreeRate · 0.1.71-dev
 
 [Validation and limitations](validation/spr-paths-rescue-20261229.md)
 cover parts of M4/M6 (RQ-04–06, 08–12, 14, 16–18, 20). The LG+R4
@@ -14,6 +14,23 @@ Short DNA timing was mixed. Mac Release passed 93/93 tests and Shirokane
 Release passed 84/84 with benchmark targets disabled. The [fresh JC
 comparison](five_method_comparison.md) passed 560/560 fits. These results
 do not establish a speedup to normal termination on large all-root fits.
+
+On Shirokane the [fitted 10,000-tip NNI comparisons](validation/spr-paths-rescue-20261229.md#fitted-x1-starts)
+finished normally in both orders on both inputs. GTR+R4 wall fell
+29.26% and LG+R4 wall fell 23.06%. Mutual RF was zero in all four
+pairs and the traces matched. Peak RSS rose to 7.49 and 15.87 GiB.
+The first four of twenty real all-root comparisons matched on scores,
+trees and event counts. None invoked the new terminal branch teams.
+
+`9fc6e302` extends the opt-in restart on fixed-η, fixed-root LG+R4 NNI
+fits. Two verified evaluations moved the 10,000-tip X1-A fit past
+the six-round control by round five. Only the accelerated fit stopped
+normally. Both had RF 14. `b4ed5c34` extends selected SPR panels to
+16, 32 and 64 requested workers. In two capped LG+R4 controls the Mac
+saved 54–57% at 16 requested threads with branches fixed. Short GTR+R4
+controls showed no clear benefit. Physical scaling remains unmeasured.
+The integrated Release passed 93/93 Mac tests, 84/84 Shirokane tests
+and 560/560 fresh JC fits. The original spec bundle is unchanged.
 
 ## 29 December 2026 JST · Native LG+R4 SPR rechecks · 0.1.71-dev
 
