@@ -1,4 +1,4 @@
-name: native-build-and-reference
+name: CI
 on: [push, pull_request, workflow_dispatch]
 
 permissions:
@@ -37,11 +37,16 @@ jobs:
           key: aioi-native-${{ runner.os }}-${{ runner.arch }}-${{ steps.compiler.outputs.digest }}-${{ hashFiles('cmake/Beagle.cmake', 'dependencies.lock.json') }}-${{ github.sha }}
           restore-keys: |
             aioi-native-${{ runner.os }}-${{ runner.arch }}-${{ steps.compiler.outputs.digest }}-${{ hashFiles('cmake/Beagle.cmake', 'dependencies.lock.json') }}-
-      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON -DAIOI_BUILD_BENCHMARKS=ON -DAIOI_ENABLE_REFERENCE_TESTS=OFF -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
-      - run: cmake --build build --parallel 2
-      - run: ctest --test-dir build --output-on-failure --parallel 2
-      - run: cmake --install build --prefix "$PWD/install"
-      - run: install/bin/aioi --version
+      - name: Configure native build
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON -DAIOI_BUILD_BENCHMARKS=ON -DAIOI_ENABLE_REFERENCE_TESTS=OFF -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+      - name: Build native targets
+        run: cmake --build build --parallel 2
+      - name: Run native tests
+        run: ctest --test-dir build --output-on-failure --no-tests=error --parallel 2
+      - name: Install aioi
+        run: cmake --install build --prefix "$PWD/install"
+      - name: Check installed aioi version
+        run: install/bin/aioi --version
   safety:
     runs-on: ubuntu-latest
     timeout-minutes: 180
@@ -63,9 +68,12 @@ jobs:
           key: aioi-safety-${{ runner.os }}-${{ runner.arch }}-${{ steps.compiler.outputs.digest }}-${{ hashFiles('cmake/Beagle.cmake', 'dependencies.lock.json') }}-${{ github.sha }}
           restore-keys: |
             aioi-safety-${{ runner.os }}-${{ runner.arch }}-${{ steps.compiler.outputs.digest }}-${{ hashFiles('cmake/Beagle.cmake', 'dependencies.lock.json') }}-
-      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_FLAGS_DEBUG="-g -O1" -DAIOI_BUILD_BENCHMARKS=ON -DAIOI_ENABLE_SANITIZERS=ON -DAIOI_ENABLE_REFERENCE_TESTS=OFF -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
-      - run: cmake --build build --parallel 2
-      - run: ctest --test-dir build --output-on-failure --parallel 2
+      - name: Configure sanitizer build
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_FLAGS_DEBUG="-g -O1" -DBUILD_TESTING=ON -DAIOI_BUILD_BENCHMARKS=ON -DAIOI_ENABLE_SANITIZERS=ON -DAIOI_ENABLE_REFERENCE_TESTS=OFF -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+      - name: Build with sanitizers
+        run: cmake --build build --parallel 2
+      - name: Run tests with sanitizers
+        run: ctest --test-dir build --output-on-failure --no-tests=error --parallel 2
   reference:
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -78,7 +86,8 @@ jobs:
           python-version: '3.12'
           cache: pip
           cache-dependency-path: reference/requirements*.txt
-      - run: python -m pip install -r reference/requirements-ci.txt
+      - name: Install reference dependencies
+        run: python -m pip install -r reference/requirements-ci.txt
       - name: Install compiler cache
         run: sudo apt-get update && sudo apt-get install -y ccache
       - name: Identify compiler cache inputs
@@ -90,6 +99,9 @@ jobs:
           key: aioi-reference-${{ runner.os }}-${{ runner.arch }}-${{ steps.compiler.outputs.digest }}-${{ hashFiles('cmake/Beagle.cmake', 'dependencies.lock.json') }}-${{ github.sha }}
           restore-keys: |
             aioi-reference-${{ runner.os }}-${{ runner.arch }}-${{ steps.compiler.outputs.digest }}-${{ hashFiles('cmake/Beagle.cmake', 'dependencies.lock.json') }}-
-      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DAIOI_ENABLE_REFERENCE_TESTS=ON -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
-      - run: cmake --build build --parallel 2
-      - run: ctest --test-dir build --output-on-failure --parallel 2
+      - name: Configure with reference tests
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON -DAIOI_ENABLE_REFERENCE_TESTS=ON -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+      - name: Build reference test targets
+        run: cmake --build build --parallel 2
+      - name: Run native and reference tests
+        run: ctest --test-dir build --output-on-failure --no-tests=error --parallel 2

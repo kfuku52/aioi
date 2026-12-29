@@ -2,7 +2,9 @@
 
 # aioi
 
-[![CI](https://github.com/kfuku52/aioi/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/kfuku52/aioi/actions/workflows/ci.yml)
+[![CI](https://github.com/kfuku52/aioi/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/kfuku52/aioi/actions/workflows/ci.yml)
+[![C++20](https://img.shields.io/badge/C%2B%2B-20-blue.svg)](CMakeLists.txt)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 aioi uses maximum likelihood to infer a gene tree for one family at a time.
 Supply a fixed, rooted species tree, a starting gene tree, a sequence
