@@ -61,8 +61,9 @@ Both panels used `infer --reconciliation DTLX --parameter-mode ml
 --topology-moves spr --spr-radius 0 --spr-staging radius4-adaptive
 --x-rate auto --max-evaluations 1000000000000 --max-rounds 100000
 --freerate-scale-step off` with progress and profiling enabled.
-The OGs used `--traceback-mode viterbi_derivation --spr-batching off
---nni-batching off --sequence-seed screened --spr-stop-gain 1`.
+The OGs used `--traceback-mode viterbi_derivation --nni-batching off
+--sequence-seed screened --spr-stop-gain 1` in both arms. They used
+`--spr-batching off` for DNA and `--spr-batching on` for proteins.
 The X1 simulations used `--traceback-mode off --spr-batching on
 --nni-batching positive-start --sequence-seed off`. The latter omit
 event reconstruction. They exclude the earlier failed history run
