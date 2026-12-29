@@ -1,3 +1,32 @@
+## 29 December 2026 JST · Decoded input budget and gzip output
+
+The [file I/O revision](validation/gzip-memory-20261229.md) was checked
+with the installed Mac Release aioi 0.1.74-dev executable (SHA-256
+`7e55194146567e8bf4df99d7e3adf33176d6ce86d670886c3198b26a22e1daf1`)
+and GeneRax 2.1.3. `benchmarks/generax/fair_compare.py --aioi <installed> --generax <2.1.3> --no-import`
+used a new cache. The [registered five-method suite](../benchmarks/generax/README.md)
+completed 560/560 fresh fits across all 112 inputs in 20 families.
+There were no reused, missing, partial, failed or timed-out fits.
+We checked the tree hashes against the saved trees. All 560 hashes,
+objectives, η values and accuracy records matched the 0.1.72-dev
+scope control below.
+
+| Method | Success | RF | Quartet error | Wall s | Peak RSS MiB | η MAE |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 112/112 | 0.1300 | 0.0628 | 0.2138 | 11.0281 | — |
+| GeneRax DTL | 112/112 | 0.0981 | 0.0466 | 0.2219 | 11.0796 | — |
+| aioi DL | 112/112 | 0.1336 | 0.0667 | 0.2978 | 7.4777 | — |
+| aioi DTL | 112/112 | 0.1046 | 0.0510 | 0.2919 | 7.7889 | — |
+| aioi DTLX | 112/112 | 0.0866 | 0.0426 | 0.7033 | 9.8294 | 0.1716 |
+
+These are family-weighted means for DNA JC with ML, common NJ starts,
+nominal SPR radius five, one worker and a 60 s ceiling per fit. aioi
+uses a 500,000 evaluation limit, at most 100 rounds and K = 24. The
+methods consume different amounts of work and time. RF is normalized
+and unrooted. η error uses cases with known truth. These plain-file
+controls ran on a shared Apple M2 Max overlapping CTest and some
+sanitizer checks. Use the paired measurements for gzip performance.
+
 ## 29 December 2026 JST · Scope-specific X1 traceback
 
 For the [within-species selection experiment](validation/within-selection-20261229.md),

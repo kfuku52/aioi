@@ -1,3 +1,23 @@
+## 29 December 2026 JST · Decoded input budget · 0.1.74-dev
+
+This [gzip and memory revision](validation/gzip-memory-20261229.md)
+covers M0/M6 and parts of RQ-02, RQ-03, RQ-07, RQ-10–12 and RQ-14.
+With `--memory-limit`, the CLI checks one cumulative allowance as it
+reads the decoded inputs, including optional files and concatenated
+gzip members. It still hashes physical input bytes in that pass. The
+standalone C++ preflight counts regular gzip files in bounded space
+and defers nonregular streams. The subsequent workspace plan and RSS
+checks continue to apply. This is a soft process budget.
+
+The Release build on Apple M2 Max used AppleClang 21, CMake 3.31.8,
+pinned CPU BEAGLE and system zlib 1.2.12. All 121 CTests passed with
+benchmarks and reference tests enabled. Five relevant tests also passed
+with AddressSanitizer and UndefinedBehaviorSanitizer. Independent
+checks covered compressed and mixed inputs, FIFOs, corruption, history
+restoration and the 384 MiB decoded run ceiling. All 560 fresh fits in
+the [standing comparison](five_method_comparison.md) matched the prior
+objectives, output tree hashes, η and accuracy metrics.
+
 ## 29 December 2026 JST · Native gzip file I/O · 0.1.72-dev
 
 The [gzip options](guide.md#read-and-write-gzip-files) extend M0/M6
