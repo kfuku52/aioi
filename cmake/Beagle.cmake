@@ -373,6 +373,35 @@ foreach(method IN ITEMS calcPartialsPartials calcStatesPartials)
         set(call "dna_partials(destP,partials1,matrices1,partials2,matrices2")
     else()
         set(call "dna_states(destP,states1,matrices1,partials2,matrices2")
+        # Leave the ordinary CPU4 loop alone. In the identity-capable loop,
+        # reuse its padded offsets and its ordered projection on any refusal.
+        set(marker "        PREFETCH_MATRIX(2,matrices2,w);")
+        string(FIND "${suffix}" "${marker}" projection)
+        string(FIND "${suffix}" "\n}" method_end)
+        if(projection LESS 0 OR projection GREATER_EQUAL method_end)
+            message(FATAL_ERROR "Audited BEAGLE DNA state/partial projection changed")
+        endif()
+        string(SUBSTRING "${suffix}" 0 ${method_end} state_loop)
+        string(REPLACE "${marker}" "        if (aioi_beagle::dna_identity_states(destP + u, states1 + startPattern, matrices1 + w,
+                                                partials2 + u, matrices2 + w, endPattern - startPattern)) continue;
+${marker}" fast_loop "${state_loop}")
+        # Avoid packing five columns on short ranges. A first-word screen
+        # keeps the SIMD setup out of ordinary calls. The by-value lambda
+        # isolates that loop, which still checks all 16 entries per category.
+        set(suffix "
+#if defined(AIOI_BEAGLE_ARM64_PARTIALS) && defined(__aarch64__) && defined(__ARM_NEON)
+    if (T_PAD == 1 && P_PAD == 0 && std::is_same<REALTYPE, double>::value &&
+        endPattern - startPattern >= 8) {
+        const REALTYPE one = 1;
+        for (int category = 0; category < kCategoryCount; ++category) {
+            if (std::memcmp(matrices2 + category * kMatrixSize, &one, sizeof one)) continue;
+            return [=]() {
+${fast_loop}
+            }();
+        }
+    }
+#endif
+${suffix}")
     endif()
     set(cpu4_source "${prefix}
 #if defined(AIOI_BEAGLE_X86_PARTIALS)

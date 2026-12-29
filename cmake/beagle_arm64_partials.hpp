@@ -3,9 +3,65 @@
 #include "beagle_scale_policy.hpp"
 #include <arm_neon.h>
 #include <cstddef>
+#include <cstdint>
+#include <cstring>
 #include <cmath>
 
 namespace aioi_beagle {
+
+// CPU4 passes the active range of one category. Check the four real
+// columns bitwise (including the sign of zero), never the padding column.
+inline bool dna_identity_states(double* dest, const int* states, const double* tip,
+                                const double* partials, const double* matrix, int patterns) {
+    if (patterns <= 0) return true;
+    static const double identity[4][4] = {{1}, {0,1}, {0,0,1}, {0,0,0,1}};
+    for (int i = 0; i < 4; ++i)
+        if (std::memcmp(matrix + i * 5, identity[i], sizeof identity[i])) return false;
+
+    const auto d = reinterpret_cast<std::uintptr_t>(dest);
+    const auto p = reinterpret_cast<std::uintptr_t>(partials);
+    const auto count = static_cast<std::size_t>(patterns) * 4;
+    if ((d >= p ? d - p : p - d) < count * sizeof(double)) return false;
+
+    alignas(16) double columns[5][4];
+    for (int j = 0; j < 5; ++j)
+        for (int i = 0; i < 4; ++i) columns[j][i] = tip[5 * i + j];
+
+    // High words below 0x7ff00000 exclude -0, negatives, Inf and NaNs.
+    // On refusal CPU4 replays the category from the disjoint input.
+    const auto high = [](float64x2_t x, float64x2_t y) {
+        return vshrn_high_n_u64(vshrn_n_u64(vreinterpretq_u64_f64(x), 32),
+                                 vreinterpretq_u64_f64(y), 32);
+    };
+    const auto apply = [&](std::size_t s, float64x2_t x, float64x2_t y) {
+        const double* col = columns[states[s]];
+        // The diagonal contributes p and all other products are +0,
+        // even with FMA. Retain p + 0 before the final multiplication
+        // to honor subnormal flushing and the sign of an underflowed result.
+        const auto zero = vdupq_n_f64(0);
+        vst1q_f64(dest + s * 4, vmulq_f64(vld1q_f64(col), vaddq_f64(x, zero)));
+        vst1q_f64(dest + s * 4 + 2, vmulq_f64(vld1q_f64(col + 2), vaddq_f64(y, zero)));
+    };
+    // Share one reduction and branch across two sites.
+    std::size_t i = 0;
+    for (; i + 8 <= count; i += 8) {
+        const auto x = vld1q_f64(partials + i), y = vld1q_f64(partials + i + 2);
+        const auto a = vld1q_f64(partials + i + 4), b = vld1q_f64(partials + i + 6);
+        if (vmaxvq_u32(vmaxq_u32(high(x, y), high(a, b))) >= 0x7ff00000u) return false;
+        apply(i / 4, x, y);
+        apply(i / 4 + 1, a, b);
+    }
+    if (i < count) {
+        const auto x = vld1q_f64(partials + i), y = vld1q_f64(partials + i + 2);
+        if (vmaxvq_u32(high(x, y)) >= 0x7ff00000u) return false;
+        apply(i / 4, x, y);
+    }
+    return true;
+}
+
+inline bool dna_identity_states(float*, const int*, const float*, const float*, const float*, int) {
+    return false;
+}
 
 // One lane accumulates the even terms, the other the odd terms. These are
 // the two independent sums used by the pinned generic BEAGLE kernel.

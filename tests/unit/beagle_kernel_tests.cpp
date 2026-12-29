@@ -65,11 +65,72 @@ static void check_dna_avx() {
     if(aioi_beagle::dna_partials(a.data(),a.data(),left.data(),b.data(),right.data(),padded,cats,0,patterns)||
        aioi_beagle::dna_states(b.data(),states.data(),left.data(),b.data(),right.data(),padded,cats,0,patterns))
         throw std::runtime_error("DNA AVX must delegate overlapping buffers to the scalar kernel");
+
+    // FTZ without DAZ drops a subnormal projection even when the final
+    // product alone would be normal. The original AVX loop must still run.
+    std::fill(left.begin(),left.end(),4.);
+    std::fill(right.begin(),right.end(),0.);
+    for(int i=0;i<4;++i) right[i*5+i]=1.;
+    std::fill(b.begin(),b.end(),0x1p-1023);
+    const auto csr=_mm_getcsr();
+    _mm_setcsr((csr|_MM_FLUSH_ZERO_MASK)&~_MM_DENORMALS_ZERO_MASK);
+    const bool ok=aioi_beagle::dna_states(got.data(),states.data(),left.data(),b.data(),right.data(),
+                                           padded,1,0,patterns);
+    _mm_setcsr(csr);
+    if(!ok || !std::all_of(got.begin(),got.begin()+4*patterns,[](double x){return std::bit_cast<std::uint64_t>(x)==0;}))
+        throw std::runtime_error("DNA AVX skipped projection under flush-to-zero");
 }
 #elif defined(__aarch64__) && defined(__ARM_NEON)
 #include "beagle_arm64_partials.hpp"
 #endif
 #if (AIOI_TEST_AVX20_ENABLED && defined(__x86_64__)) || (defined(__aarch64__) && defined(__ARM_NEON))
+void check_dna_identity_range() {
+    // An odd active range, distinct padding in every row, and a category
+    // stride longer than the pattern count. Inactive input is deliberately NaN.
+    constexpr int patterns=23,padded=27,cats=4,begin=5,end=22;
+    constexpr int stride=padded*4;
+    std::array<int,patterns> states{};
+    std::array<double,20*cats> tip{},identity{};
+    std::vector<double> src(stride*cats+2,std::numeric_limits<double>::quiet_NaN());
+    std::vector<double> actual(src.size(),-8.),expected=actual;
+    for(int c=0;c<cats;++c) {
+        for(int row=0;row<4;++row) {
+            const int m=c*20+row*5;
+            identity[m+row]=1.;
+            identity[m+4]=std::numeric_limits<double>::quiet_NaN();
+            for(int j=0;j<5;++j) tip[m+j]=((m+j)%31+1)/33.;
+        }
+        for(int s=begin;s<end;++s) {
+            states[s]=(s*3)%5;
+            for(int i=0;i<4;++i) {
+                const int v=1+c*stride+s*4+i;
+                src[v]=(v%13)/17.;
+                if(s==end-1) src[v]=std::ldexp(i+1.,-1030);
+                expected[v]=tip[20*c+5*i+states[s]]*src[v];
+            }
+        }
+    }
+    const auto run=[&](double* dest) {
+#if AIOI_TEST_AVX20_ENABLED && defined(__x86_64__)
+        return aioi_beagle::dna_states(dest,states.data(),tip.data(),src.data()+1,identity.data(),
+                                       padded,cats,begin,end);
+#else
+        for(int c=0;c<cats;++c) {
+            const auto offset=c*stride+begin*4;
+            if(!aioi_beagle::dna_identity_states(dest+offset,states.data()+begin,tip.data()+20*c,
+                    src.data()+1+offset,identity.data()+20*c,end-begin)) return false;
+        }
+        return true;
+#endif
+    };
+    if(!run(actual.data()+1) || std::memcmp(actual.data(),expected.data(),expected.size()*sizeof(double)))
+        throw std::runtime_error("CPU4 identity projection changed a padded range");
+    const auto original=src;
+    for(int shift:{0,1,2})
+        if(run(src.data()+shift) || std::memcmp(src.data(),original.data(),src.size()*sizeof(double)))
+            throw std::runtime_error("CPU4 identity accepted overlapping partial buffers");
+}
+
 template<int States>
 void check_log_scaling() {
     constexpr int patterns=11, padded=13;
@@ -216,10 +277,10 @@ int main(int argc,char** argv){
 #if AIOI_TEST_AVX20_ENABLED && defined(__x86_64__)
     if(__builtin_cpu_supports("avx")) {
         check_partition_log_scaling(20,4,BEAGLE_FLAG_VECTOR_AVX);
-        check_log_scaling<4>();check_log_scaling<20>();check_dna_avx();
+        check_log_scaling<4>();check_log_scaling<20>();check_dna_avx();check_dna_identity_range();
     }
 #elif defined(__aarch64__) && defined(__ARM_NEON)
-    check_log_scaling<4>();check_log_scaling<20>();
+    check_log_scaling<4>();check_log_scaling<20>();check_dna_identity_range();
 #endif
 for(bool vector:{false,true})for(int patterns:{1,17,119,256})for(int cats:{1,5,9}){
   const long flags=BEAGLE_FLAG_PROCESSOR_CPU|BEAGLE_FLAG_PRECISION_DOUBLE|BEAGLE_FLAG_THREADING_NONE|BEAGLE_FLAG_SCALING_MANUAL|BEAGLE_FLAG_SCALERS_LOG|(vector?BEAGLE_FLAG_VECTOR_AVX:BEAGLE_FLAG_VECTOR_NONE);

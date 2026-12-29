@@ -6,7 +6,9 @@
 #include <cmath>
 #include <cstdint>
 #include <iostream>
+#include <limits>
 #include <stdexcept>
+#include <string>
 #include <string_view>
 #include <vector>
 
@@ -26,6 +28,132 @@ void reference(double* out,const int* states,const double* m1,const double* p2,c
             out[v+i]=(states[site]==20?1.:m1[cat*400+i*20+states[site]])*(a+b);
         }
     }
+}
+void check_dna_states(int cats) {
+    // Gaps make the pinned CPU compute boundaries for empty partitions too.
+    constexpr std::array bounds{0,3,3,12,13,36,37,37};
+    constexpr int patterns=bounds.back(),partitions=bounds.size()-1;
+    constexpr long flags=BEAGLE_FLAG_PROCESSOR_CPU|BEAGLE_FLAG_PRECISION_DOUBLE|
+        BEAGLE_FLAG_THREADING_NONE|BEAGLE_FLAG_SCALING_MANUAL|BEAGLE_FLAG_SCALERS_LOG|
+        BEAGLE_FLAG_VECTOR_NONE;
+    BeagleInstanceDetails info{};
+    const int handle=beagleCreateInstance(2,2,1,4,patterns,1,2,cats,1,nullptr,0,flags,flags,&info);
+    checked(handle);
+    try {
+        if(!info.implName || std::string_view(info.implName)!="CPU-4State-Double")
+            throw std::runtime_error("Expected the CPU4 double kernel");
+        std::array<int,patterns> states{},ids{};
+        for(int s=0;s<patterns;++s) states[s]=s<4?4:(s*3+s/5)%5;
+        for(int p=0;p<partitions;++p) std::fill(ids.begin()+bounds[p],ids.begin()+bounds[p+1],p);
+        std::vector<double> partials(4*patterns*cats),identity(16*cats),tip(16*cats),dense(16*cats);
+        for(int c=0;c<cats;++c) {
+            for(int j=0;j<16;++j) {
+                identity[16*c+j]=j%5==0?1.:0.;
+                tip[16*c+j]=(1+(j*11+c)%23)/29.;
+                dense[16*c+j]=(1+(j*7+c)%31)/37.;
+            }
+            for(int s=0;s<patterns;++s) for(int i=0;i<4;++i) {
+                // The first four sites expose even a one-bit off-diagonal change.
+                partials[(c*patterns+s)*4+i]=s<4 ? double(s==i) : ((11*s+5*c+i)%29)/31.;
+            }
+        }
+        // The final product at site 8 underflows to -0. Normalizing
+        // zeros after multiplication would lose that sign.
+        tip[0]=-0x1p-80;
+        tip[1]=-0.;
+        partials[4*8]=std::numeric_limits<double>::min();
+        const std::vector<double> weights(patterns,1.);
+        checked(beagleSetPatternWeights(handle,weights.data()));
+        checked(beagleSetTipStates(handle,0,states.data()));
+        checked(beagleSetPartials(handle,1,partials.data()));
+        checked(beagleSetPatternPartitions(handle,partitions,ids.data()));
+
+        const auto exercise=[&](const std::string& name,const auto& left,const auto& right,
+                                const auto& input,bool all_ranges=true) {
+            constexpr double pad=.75;
+            checked(beagleSetTransitionMatrix(handle,0,left.data(),pad));
+            checked(beagleSetTransitionMatrix(handle,1,right.data(),-3.));
+            for(int part=-1;part<(all_ranges?partitions:0);++part)
+            for(bool alias:{false,true}) for(int a:{0,1}) {
+                const int dest=alias?1:2;
+                auto expected=alias?input:std::vector<double>(input.size(),-9.);
+                checked(beagleSetPartials(handle,1,input.data()));
+                if(!alias) checked(beagleSetPartials(handle,dest,expected.data()));
+                const int begin=part<0?0:bounds[part],end=part<0?patterns:bounds[part+1];
+                for(int c=0;c<cats;++c) for(int s=begin;s<end;++s) for(int i=0;i<4;++i) {
+                    const int v=(c*patterns+s)*4,row=c*16+i*4;
+                    const double* p=input.data()+v;
+                    const double* m=right.data()+row;
+                    // Match CPU4's single left-associated expression, including
+                    // the platform's normal FP contraction within the expression.
+                    const double sum=m[0]*p[0]+m[1]*p[1]+m[2]*p[2]+m[3]*p[3];
+                    expected[v+i]=(states[s]==4?pad:left[row+states[s]])*sum;
+                }
+                const int b=1-a;
+                if(part<0) {
+                    const BeagleOperation op{dest,BEAGLE_OP_NONE,BEAGLE_OP_NONE,a,a,b,b};
+                    checked(beagleUpdatePartials(handle,&op,1,BEAGLE_OP_NONE));
+                } else {
+                    const BeagleOperationByPartition op{dest,BEAGLE_OP_NONE,BEAGLE_OP_NONE,a,a,b,b,part,BEAGLE_OP_NONE};
+                    checked(beagleUpdatePartialsByPartition(handle,&op,1));
+                }
+                std::vector<double> actual(input.size());
+                checked(beagleGetPartials(handle,dest,BEAGLE_OP_NONE,actual.data()));
+                for(std::size_t i=0;i<actual.size();++i) {
+                    ++checks;
+                    if(std::bit_cast<std::uint64_t>(actual[i])!=std::bit_cast<std::uint64_t>(expected[i]))
+                        throw std::runtime_error("CPU4 state/partial mismatch "+name+" cats="+std::to_string(cats)+
+                            " partition="+std::to_string(part)+" alias="+std::to_string(alias)+
+                            " first="+std::to_string(a)+" index="+std::to_string(i));
+                }
+            }
+        };
+        exercise("identity",tip,identity,partials);
+        exercise("both identity",identity,identity,partials);
+        exercise("tip identity",identity,dense,partials);
+        exercise("dense",tip,dense,partials);
+        const double tiny=std::numeric_limits<double>::denorm_min();
+        for(int j=0;j<16;++j) {
+            auto near=identity;
+            near[16*(cats-1)+j]=j%5==0?std::nextafter(1.,0.):tiny;
+            exercise("near identity "+std::to_string(j),tip,near,partials,false);
+        }
+        if(cats>=4) {
+            auto mixed=identity;
+            std::copy_n(dense.begin()+16,16,mixed.begin()+16);
+            mixed[32+14]=0x1p-80;
+            exercise("mixed",tip,mixed,partials);
+        }
+        auto unusual=partials;
+        constexpr double inf=std::numeric_limits<double>::infinity();
+        constexpr double nan=std::numeric_limits<double>::quiet_NaN();
+        for(int c=0;c<cats;++c) {
+            double* p=unusual.data()+4*c*patterns;
+            p[4*4+1]=tiny;
+            p[4*8+2]=-0.;
+            p[4*9+3]=-0.5;
+            p[4*13+1]=inf;
+            p[4*22+2]=-inf;
+            p[4*35]=nan;
+            p[4*36+3]=std::numeric_limits<double>::max();
+        }
+        exercise("special partials",tip,identity,unusual);
+        for(double last:{-0.,inf,nan}) {
+            auto late=partials;
+            late.back()=last;
+            exercise("exceptional tail "+std::to_string(last),tip,identity,late,false);
+        }
+        auto special_tip=tip;
+        special_tip[2]=inf;
+        special_tip[3]=nan;
+        exercise("special tip",special_tip,identity,partials);
+        auto exceptional=identity;
+        exceptional[14]=nan;
+        exercise("NaN matrix",tip,exceptional,partials);
+        exceptional[14]=inf;
+        exercise("infinite matrix",tip,exceptional,partials);
+    } catch(...) {beagleFinalizeInstance(handle);throw;}
+    checked(beagleFinalizeInstance(handle));
 }
 #if AIOI_GNU_X86_ROW_PAD && AIOI_TEST_AVX20_ENABLED
 template<int states,int patterns>
@@ -119,6 +247,7 @@ int main() {try {
 #if AIOI_TEST_AVX20_ENABLED && defined(__x86_64__) && (defined(__GNUC__) || defined(__clang__))
     __builtin_cpu_init();require_vector=__builtin_cpu_supports("avx");
 #endif
+    for(int cats:{1,4,5}) check_dna_states(cats);
     for(bool vector:{false,true}) for(int patterns:{1,17,119}) for(int cats:{1,5}) {
         const long flags=BEAGLE_FLAG_PROCESSOR_CPU|BEAGLE_FLAG_PRECISION_DOUBLE|BEAGLE_FLAG_THREADING_NONE|BEAGLE_FLAG_SCALING_MANUAL|BEAGLE_FLAG_SCALERS_LOG|(vector?BEAGLE_FLAG_VECTOR_AVX:BEAGLE_FLAG_VECTOR_NONE);
         BeagleInstanceDetails info{};int handle=beagleCreateInstance(2,2,1,20,patterns,1,2,cats,1,nullptr,0,flags,flags,&info);

@@ -4,6 +4,8 @@
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
+#include <limits>
 #include "beagle_scale_policy.hpp"
 
 namespace aioi_beagle {
@@ -72,9 +74,30 @@ AIOI_AVX inline bool dna_states(double* dest,const int* states,const double* m1,
                                 const double* p2,const double* m2,int padded,int cats,int begin,int end) {
     const auto stride=static_cast<std::size_t>(padded)*4;
     if(overlaps(dest,p2,stride*cats)) return false;
+    if(begin>=end) return true;
     for(int cat=0;cat<cats;++cat) {
-        const auto a=dna_columns(m1+cat*20),b=dna_columns(m2+cat*20);
-        for(int site=begin;site<end;++site) {
+        const auto a=dna_columns(m1+cat*20);
+        const auto* matrix=m2+cat*20;
+        static const double identity[4][4]={{1},{0,1},{0,0,1},{0,0,0,1}};
+        int row=0;
+        while(row<4 && !std::memcmp(matrix+row*5,identity[row],sizeof identity[row])) ++row;
+        int site=begin;
+        // With gradual underflow, 1*p is exact and the other products
+        // are +0. FTZ alone could drop p before the final multiply.
+        if(row==4 && !(_mm_getcsr()&_MM_FLUSH_ZERO_MASK)) {
+            const auto inf=_mm256_set1_pd(std::numeric_limits<double>::infinity());
+            for(;site<end;++site) {
+                const auto offset=cat*stride+static_cast<std::size_t>(site)*4;
+                const auto p=_mm256_loadu_pd(p2+offset);
+                // Keep the sign bits (including -0) and flag +Inf and NaNs.
+                const auto invalid=_mm256_or_pd(p,_mm256_cmp_pd(p,inf,_CMP_NLT_UQ));
+                if(_mm256_movemask_pd(invalid)) break;
+                _mm256_storeu_pd(dest+offset,_mm256_mul_pd(a.v[states[site]],p));
+            }
+            if(site==end) continue;
+        }
+        const auto b=dna_columns(matrix);
+        for(;site<end;++site) {
             const auto offset=cat*stride+static_cast<std::size_t>(site)*4;
             _mm256_storeu_pd(dest+offset,_mm256_mul_pd(a.v[states[site]],dna_project(b,p2+offset)));
         }

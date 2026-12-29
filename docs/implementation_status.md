@@ -1,3 +1,19 @@
+## 30 December 2026 JST · Exact DNA identity projections · 0.1.74-dev
+
+The CPU-4State-Double [compact DNA kernel](validation/identity-dna-20261229.md)
+can skip a projection through an exact identity matrix. This covers
+M1/M4/M6 and parts of RQ-08–12, RQ-14 and RQ-20. Seven of eight
+Shirokane OG pairs finished sooner at the same round limit.
+Total elapsed time fell 2.17% and CPU fell 2.30%. All eight pairs
+agreed on trees, likelihoods and search traces. Mac instructions
+fell 14.54–29.59% on OG35 but wall time was mixed. Release checks
+passed 121/121 on Mac, 92/92 on Shirokane and 560/560 in the
+[five-method control](five_method_comparison.md). All three focused
+ASan/UBSan tests passed. Normal-stop comparisons remain separate.
+
+The deferred SPR endpoint change in `f6834174` also passed the
+Ubuntu arm64 ASan/UBSan neighborhood test.
+
 ## 30 December 2026 JST · Deferred SPR endpoints · 0.1.74-dev
 
 The [positive-transfer stream](validation/deferred-dtl-moves-20261230.md)
