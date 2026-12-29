@@ -1,3 +1,37 @@
+## 30 December 2026 JST · Bulk endpoint delivery to the sequence screen
+
+The [paired validation](validation/spr-screen-endpoints-20261230.md) used a separate
+[registered five-method control](../benchmarks/generax/README.md)
+with the installed Mac Release aioi 0.1.74-dev and GeneRax 2.1.3.
+`benchmarks/generax/fair_compare.py --aioi <installed> --generax <2.1.3> --no-import`
+completed 560/560 fresh fits on 112 common inputs in 20 families.
+Reused, missing, failed, partial and timed-out fits were all zero.
+All saved trees matched their recorded hashes. All 560 tree hashes,
+objectives, fitted η values and accuracy records matched the 0.1.74-dev
+decoded-input control.
+
+| Method | Success | RF | Quartet error | Wall s | Peak RSS MiB | η MAE |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 112/112 | 0.1300 | 0.0628 | 0.2875 | 11.0418 | — |
+| GeneRax DTL | 112/112 | 0.0981 | 0.0466 | 0.2857 | 11.0902 | — |
+| aioi DL | 112/112 | 0.1336 | 0.0667 | 0.3932 | 7.5705 | — |
+| aioi DTL | 112/112 | 0.1046 | 0.0510 | 0.3871 | 7.8835 | — |
+| aioi DTLX | 112/112 | 0.0866 | 0.0426 | 0.9684 | 9.7336 | 0.1716 |
+
+These family-weighted means use shared Apple M2 Max hardware, DNA JC,
+ML, common NJ starts, nominal SPR radius five and one worker. RF is
+normalized and unrooted. η MAE covers cases with known truth. The
+60 s wall ceilings per fit allow different work and elapsed time.
+aioi has 500,000 evaluations, up to 100 rounds and K = 24.
+These fits cover ordinary small neighborhoods. See the paired
+10k measurements for the lookahead cursor in large DTL scans.
+
+SHA-256 digests for this check
+
+- aioi `378bfe2bff2e00288d067b343964f7a3e5beeaab63a5e8f22501d9ee544b0ff8`
+- CPU plugin `20d8d9e0afed5980ef3903b31552b81958bcd9319922e805c48dc9ae8501ac43`
+- Protocol `04c5756d46fab2734e43f2eed203f50749d158abebc95ac9b67659006c0f0515`
+
 ## 30 December 2026 JST · Skip inactive LG source subtrees with a saved projection
 
 The [paired validation](validation/lg-inactive-source-20261230.md) used a separate

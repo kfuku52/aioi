@@ -352,6 +352,8 @@ void native_lg_panel(Fixture x) {
                 result.topology_candidates==nni+count+1 && !result.completed_neighborhoods &&
                 !timing.counters()[static_cast<std::size_t>(TimingCounter::spr_dominated_bounds)],
                 "Wrong ML panel prefix");
+        require(timing.phases()[static_cast<std::size_t>(TimingPhase::spr_generation)].calls<first/8,
+                "LG lookahead reverted to advancing one candidate at a time");
         const auto calls=timing.phases()[static_cast<std::size_t>(TimingPhase::sequence_evaluate)].calls;
         std::cout<<"LG ML panel ranked="<<ranked<<" zero="<<(model.rates.front()==0.)<<" known="<<(line!=nullptr)
                  <<" whole="<<calls<<" rechecks="<<calls-before<<" charged="<<result.evaluations<<'\n';

@@ -2388,11 +2388,16 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 // residual and scale passes over wider cut panels.
                 const std::size_t panel_width=guarded ? (ready ? 131072 : 8192) : width;
                 const auto limit=std::min(panel_width,remaining);
-                if(finite_ranks) {
+                // This cursor only supplies endpoints. The DTL stream
+                // has its own cursor and checks every (cut, target) in
+                // order. Keep the charged replay cursor independent.
+                const bool bulk=screen_large && large && !check_sequence;
+                if(finite_ranks || bulk) {
                     panel.reserve(limit);
                     floors.reserve(limit);
                 }
-                while(panel.size()<limit) {
+                if(bulk) fixed_scores.reserve(limit);
+                while(floors.size()<limit) {
                     if(stop_cpu()) return false;
                     if(finite_ranks) {
                         // Species-disjoint runs need only endpoints. Protect
@@ -2407,8 +2412,18 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                             continue;
                         }
                     }
-                    if(!ahead->next_deferred()) break;
-                    const auto m=ahead->move();
+                    const auto slot=floors.size();
+                    SprMove m;
+                    if(bulk) {
+                        // Only read ahead within the existing panel. Score
+                        // and poll the budget at the original positions.
+                        if(slot==panel.size() &&
+                           !ahead->append_deferred(std::min<std::size_t>(256,limit-slot),{},panel)) break;
+                        m=panel[slot];
+                    } else {
+                        if(!ahead->next_deferred()) break;
+                        m=ahead->move();
+                    }
                     std::optional<ReconciliationScore> rec;
                     bool impossible=false;
                     if(check_sequence) {
@@ -2420,13 +2435,12 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                             impossible=rec && rec->log_likelihood==-std::numeric_limits<double>::infinity();
                         }
                     } else {
-                        rec=screen_large && large ? large->next(m,remaining-panel.size()) :
-                            grafts->score(m.pruned,m.target,remaining-panel.size());
+                        rec=bulk ? large->next(m,remaining-slot) : grafts->score(m.pruned,m.target,remaining-slot);
                         // A disabled large workspace leaves the floor open
                         // for the ordinary reconciliation on readout.
                         if(!rec && (stop_cpu() || !screen_large)) return false;
                     }
-                    const auto index=ordinal+panel.size()+streamed_spr_prefix;
+                    const auto index=ordinal+slot+streamed_spr_prefix;
                     double floor=-std::numeric_limits<double>::infinity();
                     if(impossible && finite_ranks &&
                        std::ranges::find(exploratory_ordinals,index)==exploratory_ordinals.end())
@@ -2444,8 +2458,8 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                     }
                     if(!check_sequence) fixed_scores.push_back(rec);
                     else if(rec && std::isfinite(rec->log_likelihood))
-                        finite_scores.emplace_back(panel.size(),*rec);
-                    panel.push_back(m);
+                        finite_scores.emplace_back(slot,*rec);
+                    if(!bulk) panel.push_back(m);
                     floors.push_back(floor);
                 }
                 if(screen_large && large)

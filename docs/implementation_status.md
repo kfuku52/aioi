@@ -1,3 +1,13 @@
+## 30 December 2026 JST · SPR lookahead cursor · 0.1.74-dev
+
+[Deliver up to 256 cut and target pairs together](validation/spr-screen-endpoints-20261230.md)
+in the large DTL sequence screen. This covers parts of RQ-05–06,
+RQ-08–12, RQ-14 and RQ-20 at M4/M6. Mac 121/121, Shirokane 92/92
+and 560/560 five-method fits passed. Eight paired 10k scans preserved
+scores, trees, RF and trace. Candidate generation time fell 55% in
+GTR+R4 and 53% in LG+R4. Overall wall fell 4.31% and 4.85% respectively.
+LG CPU varied by host. These are capped scans with fixed root and η.
+
 ## 30 December 2026 JST · Repeated LG transfer panels · 0.1.74-dev
 
 [Reuse path scales and omit inactive source intervals](validation/lg-inactive-source-20261230.md)
