@@ -42,7 +42,7 @@ constexpr std::array counter_names{
     "arm_recipient_single_checks","arm_recipient_single_certified","dtl_lossless_spr_checks","dtl_lossless_spr_zero","spr_zero_skipped_sequence","arm_dd_nominal_residual","spr_dominated_bounds",
     "spr_sister_reuses",
     "spr_impossible_sequences","spr_neutral_sequences",
-    "spr_lg_early_targets","spr_reused_scale_blocks","spr_dtl_dot_hits"};
+    "spr_lg_early_targets","spr_reused_scale_blocks","spr_dtl_dot_hits","spr_dtl_source_hits"};
 static_assert(phase_names.size()==static_cast<std::size_t>(TimingPhase::count));
 static_assert(counter_names.size()==static_cast<std::size_t>(TimingCounter::count));
 }

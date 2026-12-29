@@ -1,3 +1,15 @@
+## 30 December 2026 JST · Reuse target sources within one DTL cut · 0.1.74-dev
+
+The [source reuse checks](validation/dtl-source-rows-20261230.md) cover
+M4/M6 and parts of RQ-05–06, RQ-08–12, RQ-14 and RQ-20. Reusing
+unchanged target rows saved 3.89% of Linux CPU and 4.31% of Mac
+CPU for the complete streams. All 798,978,972 scores agreed on each
+platform. The eight search pairs matched on likelihoods, trees,
+RF and trace. The elapsed differences were small and varied by run.
+Mac passed 121/121 CTests, Linux 92/92, the focused sanitizer test
+1/1 and the [five-method suite](five_method_comparison.md) 560/560
+fresh fits.
+
 ## 30 December 2026 JST · Route repeated DTL placements by slot · 0.1.74-dev
 
 The [duplicate routing checks](validation/dtl-slot-routing-20261230.md)

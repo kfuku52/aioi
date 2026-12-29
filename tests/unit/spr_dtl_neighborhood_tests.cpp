@@ -842,6 +842,7 @@ void outside_replay() {
         // ordinary traversal. All three streams receive identical blocks.
         detail::SprNeighborhoodStream plain(genes, model, cursor, 1), cached(genes, model, cursor, 1),
             parallel(genes, model, cursor, 8);
+        TimingSession timing(true);
         std::size_t plain_allocations = 0, cached_allocations = 0;
         for (std::size_t i = 0; i < count; ++i) {
             check(cursor.next(), "Short outside replay cursor");
@@ -868,6 +869,8 @@ void outside_replay() {
                       "Outside replay differs from full dense evaluation");
         }
         check(parallel.workers_used() == 8, "Outside replay did not exercise eight workers");
+        check(!timing.counters()[static_cast<std::size_t>(TimingCounter::spr_dtl_source_hits)],
+              "Small state space used source rows");
         check(cached_allocations < plain_allocations, "Outside replay failed to avoid solver allocations");
         // Allow cursor generation to finish and cancel inside a warm refill.
         check(cursor.next(), "Missing cancellation block");
@@ -984,6 +987,11 @@ void repeated_cut_dots() {
     using namespace aioi;
     constexpr unsigned taxa = 64, tips = 512;
     constexpr std::size_t width = 8192;
+    // Eight lanes of eight tags and vectors, plus a hit count per lane.
+    // Distinguish this allocation from ordinary state-sized solves.
+    constexpr auto source_bytes =
+        8 * (8 * (sizeof(std::size_t) + sizeof(std::vector<double>)) + sizeof(std::size_t));
+    allocation::owner = true;
     const auto species = parse_newick(tree_text(0, taxa) + ";", true);
     const auto genes = parse_newick(tree_text(0, tips) + ";", false);
     QualityResult quality;
@@ -1030,27 +1038,51 @@ void repeated_cut_dots() {
         check(bool(direct), "Missing uncached repeated-cut control");
         TimingSession timing(true);
         const auto &hits = timing.counters()[static_cast<std::size_t>(TimingCounter::spr_dtl_dot_hits)];
+        const auto &sources = timing.counters()[static_cast<std::size_t>(TimingCounter::spr_dtl_source_hits)];
         const auto &charged = timing.counters()[static_cast<std::size_t>(TimingCounter::spr_candidates)];
         const auto &sisters = timing.counters()[static_cast<std::size_t>(TimingCounter::spr_sister_reuses)];
         std::optional<double> first, other;
         for (std::size_t b = 0; b < blocks; ++b) {
             const auto remaining = (blocks - b) * width;
             refill(cursor);
-            const auto before = hits;
+            const auto before = hits, source_before = sources;
             const auto ordinary = direct->score(moves);
-            check(hits == before, "Direct neighborhoods used stream dots");
+            check(hits == before && sources == source_before, "Direct neighborhoods used stream caches");
             if (b == 1) {
                 // Expire well into a warm traversal. A retry must see
                 // exactly the same committed rows as the uninterrupted run.
-                detail::CpuBudget budget(4096., tick);
-                check(!serial.next(moves.front(), remaining) && detail::CpuBudget::expired() && hits == before,
-                      "Cancelled refill published partial dot work");
+                {
+                    detail::CpuBudget budget(4096., tick);
+                    check(!serial.next(moves.front(), remaining) && detail::CpuBudget::expired() &&
+                              hits == before && sources == source_before,
+                          "Cancelled refill published partial cache work");
+                }
+                // Hold helpers until the owner cancels inside the traversal,
+                // then retry with all lanes and the same dot table.
+                ++allocation::Worker::refill;
+                allocation::Worker::hold = true;
+                allocation::only_bytes = tree.nodes.size() * sizeof(void *);
+                allocation::watch = true;
+                WaitClock::polls = 512;
+                WaitClock::fail = false;
+                detail::CpuBudget budget(1., WaitClock::read);
+                check(!parallel.next(moves.front(), remaining) && detail::CpuBudget::expired() &&
+                          !allocation::Worker::timed_out && hits == before && sources == source_before,
+                      "Cancelled parallel refill published partial cache work");
+                allocation::watch = false;
+                allocation::only_bytes = 0;
             }
             const auto charged_before = charged, sisters_before = sisters;
             compare(serial, remaining, ordinary);
             const auto middle = hits, charged_middle = charged, sisters_middle = sisters;
+            const auto source_middle = sources;
             compare(parallel, remaining, ordinary);
             check(middle - before == hits - middle, "Dot reuse depends on scheduling or a cancelled block");
+            // Each cut has fewer than 1024 targets, so group boundaries
+            // are identical across widths. Some targets require fresh fills.
+            check(source_middle - source_before == sources - source_middle &&
+                      (sources - source_middle) + (hits - middle) + (sisters - sisters_middle) < width,
+                  "Source hits depend on scheduling or leave no fresh fills");
             check(charged_middle - charged_before == width && charged - charged_middle == width &&
                       sisters_middle - sisters_before == sisters - sisters_middle,
                   "Threaded stream changed candidate or sister reuse counts");
@@ -1067,7 +1099,10 @@ void repeated_cut_dots() {
         check(first && other && *first != *other, "Equal cut rows did not exercise different path scales");
         check(serial.workers_used() == 1 && parallel.workers_used() == 8, "Missing repeated-cut workers");
         check(hits > 0 && (sisters > 0) == twins, "Expected raw dot hits independent of sister symmetry");
-        check(timing.json().find("\"spr_dtl_dot_hits\":" + std::to_string(hits)) != std::string::npos,
+        const auto report = timing.json();
+        check(sources > 0 && report.find("\"spr_dtl_source_hits\":" + std::to_string(sources)) != std::string::npos,
+              "Expected real source hits in the timing report");
+        check(report.find("\"spr_dtl_dot_hits\":" + std::to_string(hits)) != std::string::npos,
               "Missing dot hits in the timing report");
     };
     inspect(genes, model, 12);
@@ -1085,20 +1120,21 @@ void repeated_cut_dots() {
     // still a restricted cursor. Compare every fallback to the same rows.
     SprCandidates cursor(genes);
     detail::SprNeighborhoodStream active(genes, model, cursor, 1), fault(genes, model, cursor, 1),
+        no_sources(genes, model, cursor, 1),
         short_run(genes, model, cursor, 1), planned(genes, model, cursor, 1),
         switched(genes, model, cursor, 1), restricted(genes, model, SprCandidates(genes, 32), 1);
     const auto direct = detail::SprDtlNeighborhood::make(genes, model, 1);
     check(bool(direct), "Missing fallback control");
     TimingSession timing(true);
     const auto &hits = timing.counters()[static_cast<std::size_t>(TimingCounter::spr_dtl_dot_hits)];
-    allocation::owner = true;
+    const auto &sources = timing.counters()[static_cast<std::size_t>(TimingCounter::spr_dtl_source_hits)];
     for (std::size_t b = 0; b < 2; ++b) {
         refill(cursor);
         const auto ordinary = direct->score(moves);
         const auto remaining = (4 - b) * width;
         // The last node-sized allocation on the first serial refill is
         // a lazy dot row. Calibrate on the identical healthy stream.
-        allocation::only_bytes = (b ? species : genes).nodes.size() * sizeof(double);
+        allocation::only_bytes = b ? source_bytes : genes.nodes.size() * sizeof(double);
         const auto count = [&](auto &stream, std::size_t left) {
             allocation::count = 0;
             allocation::counting = true;
@@ -1106,38 +1142,61 @@ void repeated_cut_dots() {
             allocation::counting = false;
             return allocation::count;
         };
+        const auto start = hits, source_start = sources;
         const auto healthy = count(active, remaining);
-        const auto before = hits;
+        const auto before = hits, source_before = sources;
+        check(source_before > source_start, "Missing repeated sources on a healthy refill");
         if (!b) {
             check(healthy > 0, "Missing lazy row allocations");
             allocation::on_owner = true;
             allocation::remaining = static_cast<long>(healthy) - 1;
+        } else {
+            check(!healthy, "Warm refill allocated the source table again");
+            allocation::only_bytes = species.nodes.size() * sizeof(double);
         }
         const auto fallback = count(fault, remaining);
         check(allocation::remaining == -1, "Optional row allocation fault missed");
+        check(sources - source_before == (b ? 0 : source_before - source_start),
+              "Source rows outlived the failed dot cache");
+        const auto source_fallback = sources;
         const auto plain = count(short_run, (2 - b) * width);
         allocation::only_bytes = 0;
         if (b)
             check(hits && fallback < plain, "Dot allocation failure lost outside reuse");
-        compare(restricted, remaining, ordinary);
-        if (!b)
-            compare(switched, remaining, ordinary);
+        allocation::only_bytes = source_bytes;
+        check(!count(restricted, remaining), "Restricted stream allocated source rows");
         {
             MemoryPlan plan;
             plan.limit = std::numeric_limits<std::size_t>::max();
             MemoryBudget budget(plan);
-            compare(planned, remaining, ordinary);
+            check(!count(planned, remaining), "Explicit plan allocated source rows");
             if (b)
-                compare(switched, remaining, ordinary);
+                check(!count(switched, remaining), "Installed plan recreated source rows");
         }
-        check(hits == before, "Ineligible or allocation-limited stream reused dots");
+        check(hits == before && sources == source_fallback, "Ineligible stream reused dots or sources");
+        if (!b) {
+            for (unsigned lanes = 2; lanes < 8; ++lanes) {
+                detail::SprNeighborhoodStream stream(genes, model, SprCandidates(genes), lanes);
+                const auto prior = sources;
+                compare(stream, remaining, ordinary);
+                check(stream.workers_used() == lanes && sources - prior == source_before - source_start && !hits,
+                      "Source reuse changed at intermediate worker width");
+            }
+            check(count(switched, remaining) == 1, "Missing cold source allocation");
+            allocation::remaining = 0;
+        }
+        const auto dot_prior = hits, source_prior = sources;
+        check(count(no_sources, remaining) == (b ? 0 : 1) && allocation::remaining == -1 &&
+                  sources == source_prior && hits - dot_prior == before - start,
+              "Source allocation failure changed dot reuse or retried allocation");
+        allocation::only_bytes = 0;
     }
 
     // Fail the cursor copy itself after accumulating hits. The next
     // attempt must recompute this same block without the released cache.
     refill(cursor);
     const auto ordinary = direct->score(moves);
-    const auto before = hits;
+    const auto before = hits, source_before = sources;
     allocation::remaining = 0;
     bool failed = false;
     try {
@@ -1148,7 +1207,7 @@ void repeated_cut_dots() {
     allocation::remaining = -1;
     check(failed, "Warm cursor allocation fault missed");
     compare(active, 2 * width, ordinary);
-    check(hits == before, "Failed refill retained the dot cache");
+    check(hits == before && sources == source_before, "Failed refill retained stream caches");
 }
 
 void one_cut_uses_multiple_workers() {
