@@ -1,3 +1,11 @@
+## 30 December 2026 JST · Complete rounds with LG source views · 0.1.74-dev
+
+The [one-round comparison](validation/lg-source-views-20261230.md#complete-unrestricted-rounds)
+for M1/M4/M6, RQ-04–06, RQ-08–12, RQ-14 and RQ-20 covered both
+10k LG+R4 trees. Elapsed time fell 16.74% and CPU time fell 17.48%.
+Both pairs matched on likelihoods, branches, tree, trace and RF. All
+four fits reached the one-round stop with fixed root and η.
+
 ## 30 December 2026 JST · Whole rounds with raw dot reuse · 0.1.74-dev
 
 The [Linux replays](validation/graft-dots-20261229.md#linux-score-stream)

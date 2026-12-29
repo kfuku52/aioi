@@ -81,3 +81,23 @@ first Mosaic A process recorded a peak footprint of 13.215 GiB even
 though its maximum resident set was 7.890 GiB. Peak footprint in
 the other seven runs ranged from 13.052 to 13.211 GiB. For capacity
 planning use the full peak footprint and the Linux observations.
+
+## Complete unrestricted rounds
+
+Job 137597759 repeated the Shirokane comparison on 30 December 2026
+JST with the same builds and simulated trees, on eight pinned Xeon
+6966P-C cores. The 420,000,000 evaluation limit and 19,000 s safety
+limit per run allowed all four fits to finish the first unrestricted
+round. Mosaic used 401,222,857 evaluations and Skew 401,272,532.
+All four runs stopped at one round (exit 6), with none missing, failed
+or timed out. The same scientific comparisons passed, including
+branch lengths, likelihood components, trace and zero mutual RF.
+
+| Task | Data | Order | Wall A / B (s) | CPU A / B (s) | Max RSS A / B (GiB) | Round A / B (s) | Joint log L | RF to truth |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 137597759.1 | Mosaic LG+R4 | AB | 3584.62 / 3051.74 | 12143.17 / 10066.92 | 13.444 / 13.443 | 3446.59 / 2891.01 | -4247339.342099 | 186 |
+| 137597759.2 | Skew LG+R4 | BA | 2964.58 / 2401.38 | 10355.02 / 8499.02 | 13.383 / 13.380 | 2819.75 / 2250.14 | -4184068.766019 | 446 |
+
+Total elapsed time fell 16.74%, CPU time 17.48% and midpoint time
+23.24%. Each improved on both trees. The fixed root and η and the
+single round limit still exclude a comparison to convergence.
