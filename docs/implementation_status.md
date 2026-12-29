@@ -1,3 +1,29 @@
+## 29 December 2026 JST · Reproducible Linux controls · 0.1.74-dev
+
+Two development tests failed on the [previous Linux CI run](https://github.com/kfuku52/aioi/actions/runs/52469948391).
+This test-only change covers M4/M6 and parts of RQ-06, RQ-07, RQ-10–12
+and RQ-14. The CLI, decoder, model and runtime memory limits are unchanged.
+
+- The X1 mixed-lock fixture admits two tied rotations. GCC and AppleClang
+  chose different consumed source clades. The test now decodes the actual
+  choice independently using the leaf-set digests and checks the lock.
+  Deterministic pairs exercise a changed source with equal counts,
+  unchanged blocks, gains, losses, multiplicities and target changes.
+- The gzip test measures startup RSS on a tiny input to retain enough
+  headroom for instrumented builds. It keeps the original 128 and
+  256 MiB floors, checks the decoded size and requires early refusals
+  at the specific input and stage. In the Linux sanitizer run RSS was
+  187,834,368 bytes and the test used 243 and 372 MiB. The same binary
+  rejected the small example at 128 MiB as before.
+
+On Ubuntu 24.04 arm64 with GCC 13.3 and ASan/UBSan at `-O1`, a
+three-test reproduction on the original runtime went from 1/3 to 3/3
+(`x1_within_trial`, `gzip_streams`, `gzip_contract`). The integrated
+Release builds passed 121/121 on AppleClang 21, including references,
+and 92/92 on Shirokane GCC 13.2 x86-64 with benchmarks enabled
+(job 137589564). The Mac CLI matched the preceding five-method binary
+byte for byte. Hosted GitHub Actions has yet to run on these commits.
+
 ## 29 December 2026 JST · Eight-worker SPR load balancing · 0.1.74-dev
 
 The [LG+R4 trial](validation/lg-cut-balance-20261229.md) covers M4/M6

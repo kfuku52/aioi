@@ -2,6 +2,7 @@
 // from a trusted constant undated DTLX run. No input paths or refitting.
 #include "aioi/history_io.hpp"
 #include "aioi/reconciliation.hpp"
+#include "aioi/sha256.hpp"
 #include "event_counts.hpp"
 
 #include <algorithm>
@@ -159,8 +160,97 @@ Json trial(const Json& state) {
                         {"restricted",restricted.report()}};
 }
 
+void check(bool ok,const char* why) {
+    if(!ok) throw std::runtime_error(why);
+}
+
+void check_mixed_lock(const Json& trial_result) {
+    const auto& base=trial_result.at("baseline");
+    const auto& restricted=trial_result.at("restricted");
+    // Joining z to either internal all-A clade gives the same three
+    // duplications, B-to-A transfer and eta/4. Rounding can break the tie.
+    auto blocks=[](const Json& history,unsigned within) -> const Json::Array& {
+        const auto& result=history.at("blocks").array();
+        const auto& counts=history.at("counts");
+        const auto& scopes=counts.at("X_by_scope");
+        check(result.size()==within+1 && counts.at("X").number()==within+1 &&
+              scopes.at("within_species").number()==within && scopes.at("two_species").number()==1 &&
+              counts.at("D").number()==3 && counts.at("T2").number()==1 && history.at("cost").number()==4,
+              "Unexpected X1 block counts or event costs");
+        return result;
+    };
+    const auto& before=blocks(base,1);
+    const auto& after=blocks(restricted,0);
+    const bool within_first=before.front().at("scope").string()=="within_species";
+    const auto& within=before[within_first?0:1];
+    const auto& root=before[within_first?1:0];
+    check(within.at("scope").string()=="within_species","Missing within-species X1 block");
+
+    // Identify the actual rotations by leaf set, independently of mixed_changes.
+    const auto parent=sha256(R"(["a","b","c","d","e","z"])");
+    const auto observed="G:"+sha256(R"(["a","b","c","d","e"])");
+    const auto abz="H:"+sha256(R"(["a","b","z"])");
+    const auto cdez="H:"+sha256(R"(["c","d","e","z"])");
+    auto consumed=[&](const Json& block) {
+        const auto& h=block.at("source_nodes").array();
+        const auto& g=block.at("target_nodes").array();
+        const auto& boundary=block.at("boundaries").array();
+        const auto resolution=block.at("resolution").number();
+        check(block.at("scope").string()=="two_species" && h.size()==2 && g.size()==2 &&
+              h[0].string()=="H:"+parent && g[0].string()=="G:"+parent && g[1].string()==observed &&
+              boundary.size()==3 && boundary[2].string()=="G:"+sha256(R"(["z"])") &&
+              (resolution==1 || resolution==2),"Unexpected mixed X1 root assignment");
+        const auto& joined=boundary[resolution==1?0:1].string();
+        check((joined=="G:"+sha256(R"(["a","b"])") && h[1].string()==abz) ||
+              (joined=="G:"+sha256(R"(["c","d","e"])") && h[1].string()==cdez),
+              "Consumed H clade does not match the decoded rotation");
+        return h[1].string();
+    };
+    auto expect=[](const Json& d,int lost,int gained,const char* why) {
+        if(!(d.at("status").string()=="compared" && d.at("log_gain").number()>tolerance &&
+             d.at("strict").string()=="restricted" && d.at("nonincrease").string()=="baseline" &&
+             d.at("mixed_lost").number()==lost && d.at("mixed_gained").number()==gained &&
+             d.at("strict_lock").string()==(lost || gained ? "baseline" : "restricted")))
+            throw std::runtime_error(why+": "s+d.dump());
+    };
+    const int replaced=consumed(root)!=consumed(after.front());
+    expect(trial_result.at("selection"),replaced,replaced,"Wrong lock for decoded mixed X1 blocks");
+
+    // Exercise both decisions independently of the decoded tie. Isolate
+    // the consumed H digest, keeping even boundaries and resolution fixed.
+    auto compare=[&](Json::Array from,Json::Array to) {
+        Candidate a,b;
+        a.sum=base.at("log_reconciliation").number();
+        b.sum=restricted.at("log_reconciliation").number();
+        a.counts.d=b.counts.d=3;
+        a.counts.t2=b.counts.t2=1;
+        a.counts.x[static_cast<unsigned>(detail::XScope::two)]=from.size();
+        b.counts.x[static_cast<unsigned>(detail::XScope::two)]=to.size();
+        a.counts.add(detail::XScope::within);
+        from.push_back(within);
+        a.blocks=std::move(from);
+        b.blocks=std::move(to);
+        return selection(a,b);
+    };
+    auto first=root.object(),second=first;
+    first["source_nodes"]=Json::Array{"H:"+parent,abz};
+    second["source_nodes"]=Json::Array{"H:"+parent,cdez};
+    expect(compare({first},{first}),0,0,"Unchanged mixed X1 assignment locked");
+    expect(compare({first},{second}),1,1,"Equal mixed counts hid a changed X1 assignment");
+    expect(compare({first},{}),1,0,"Lost mixed X1 assignment did not lock");
+    expect(compare({},{first}),0,1,"Gained mixed X1 assignment did not lock");
+    expect(compare({first,first,second},{first,second,second}),1,1,"Mixed X1 multiplicity change hidden");
+
+    auto retargeted=first,moved=first;
+    retargeted["target_nodes"]=Json::Array{"G:"+parent,root.at("boundaries").array().at(0)};
+    const auto larger=sha256(R"(["a","b","c","d","e","f","z"])");
+    moved["source_nodes"]=Json::Array{"H:"+larger,abz};
+    moved["target_nodes"]=Json::Array{"G:"+larger,observed};
+    expect(compare({first},{retargeted}),1,1,"Consumed G clade ignored");
+    expect(compare({first},{moved}),1,1,"Mixed parent clade ignored");
+}
+
 void self_test() {
-    auto check=[](bool ok,const char* why) {if(!ok) throw std::runtime_error(why);};
     // 31 species nodes suffice to exercise tree elimination with transfer.
     const auto species=parse_newick("((((A,B),(C,D)),((E,F),(G,H))),(((I,J),(K,L)),((M,N),(O,P))));",true);
     const auto gene=parse_newick("((((a,b),(c,d)),z),e);",false);
@@ -218,15 +308,11 @@ void self_test() {
           decision.at("strict_lock").string()=="restricted" &&
           decision.at("strict").string()=="restricted" && decision.at("nonincrease").string()=="baseline",
           "Nested scoped channel or equal-cost gate failed");
-    // One mixed block in each history, with only its consumed H clade changed.
-    const auto changed=trial(fixture("(z,((a,b),(c,(d,e))));",.96,{.1,.03,.12}));
-    const auto& locked=changed.at("selection");
-    check(locked.at("strict").string()=="restricted" && locked.at("strict_lock").string()=="baseline" &&
-          locked.at("mixed_lost").number()==1 && locked.at("mixed_gained").number()==1,
-          "Equal mixed counts hid a changed X1 assignment");
+    const auto tied=trial(fixture("(z,((a,b),(c,(d,e))));",.96,{.1,.03,.12}));
+    check_mixed_lock(tied);
 
     const auto& x=mixed.at("baseline").at("blocks").array().at(0);
-    const auto& y=changed.at("restricted").at("blocks").array().at(0);
+    const auto& y=tied.at("restricted").at("blocks").array().at(0);
     auto reordered=y.object();
     auto boundaries=y.at("boundaries").array();
     std::swap(boundaries[0],boundaries[1]);
