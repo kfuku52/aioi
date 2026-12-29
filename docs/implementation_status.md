@@ -1,3 +1,15 @@
+## 30 December 2026 JST · DTL outside messages · 0.1.74-dev
+
+[Reuse outside weights below an unchanged DTL subtree](validation/dtl-outside-rejoin-20261230.md)
+after a componentwise check at 1e-12. In 798,978,972 Linux scores
+the maximum absolute difference was 3.638e-12. All eight capped pairs
+preserved trees, likelihoods and traces. Total GTR+R4 wall fell
+8.29% and CPU 9.37%. LG+R4 exclusive search fell 16.22%, though
+only one of four LG prefixes ran faster overall.
+This checks parts of RQ-05–06, RQ-08–12, RQ-14 and RQ-20 at M4/M6.
+Release CTests passed 121/121 on Mac and 92/92 on Shirokane.
+All 560 fresh five-method control fits matched the reference records.
+
 ## 30 December 2026 JST · SPR lookahead cursor · 0.1.74-dev
 
 [Deliver up to 256 cut and target pairs together](validation/spr-screen-endpoints-20261230.md)

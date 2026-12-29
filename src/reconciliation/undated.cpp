@@ -1987,10 +1987,28 @@ struct detail::SprDtlNeighborhood::Workspace {
     bool matches_outside(NodeId id, const Inside &current) const {
         if (outside.empty())
             return false;
-        // A fresh solve can rejoin at a full row. Deltas are only
-        // replayed below an already matched parent.
+        // Fast exact check, also used when target weights are disabled.
         const auto &values = outside[id].row.values;
         return !values.empty() && !std::memcmp(values.data(), current.values.data(), states * sizeof(double));
+    }
+
+    // Only below an unchanged subtree. Every remaining outside step
+    // and graft is a nonnegative linear map of the incoming weights.
+    // A componentwise relative bound therefore applies to the whole
+    // product, without a new allowance per edge. Zero must match zero.
+    // Keep the current scale and the current target's ordinary score.
+    bool close_outside(NodeId id, const Inside &current) const {
+        const auto &entry = outside[id];
+        if (!entry.ready())
+            return false;
+        const auto &base = entry.base ? outside[*entry.base].row.values : entry.row.values;
+        auto it = entry.changes.begin();
+        for (std::size_t i = 0; i < states; ++i) {
+            const auto old = it != entry.changes.end() && it->first == i ? (it++)->second : base[i];
+            if (!(std::abs(current.values[i] - old) <= 1.e-12 * old))
+                return false;
+        }
+        return true;
     }
 
     bool initialize(bool keep_nni_shapes) {
@@ -2549,11 +2567,11 @@ struct detail::SprDtlNeighborhood::Workspace {
         // target RHS on every lane when the caller has a memory plan.
         const bool reuse_rhs = !MemoryBudget::current();
         const bool weighted = graft_weights && reuse_rhs && RefillWorkers::default_controls();
-        std::array<std::size_t, max_lanes> weighted_counts{};
+        std::array<std::size_t, max_lanes> weighted_counts{}, rejoin_counts{};
         if (dots)
             std::fill_n(dots->pending.get(), moves.size(), 0.);
         auto run = [&](unsigned lane) -> std::size_t {
-            std::size_t hits = 0, source_hits = 0, weighted_hits = 0;
+            std::size_t hits = 0, source_hits = 0, weighted_hits = 0, rejoins = 0;
             auto *sources = reuse_rhs && dots && dots->sources ? &(*dots->sources)[lane] : nullptr;
             const auto &local = lane ? *models[lane - 1] : model;
             std::vector<const Row *> down(tree.nodes.size());
@@ -2665,7 +2683,12 @@ struct detail::SprDtlNeighborhood::Workspace {
                         target[v] = moves.size();
                     }
                     const auto &c = tree.nodes[v].children;
-                    const bool same = !c.empty() && (visit.reused || matches_outside(v, visit.adjoint));
+                    bool same = !c.empty() && (visit.reused || matches_outside(v, visit.adjoint));
+                    if (!same && !c.empty() && weighted && down[v] == &rows[ids[v]] &&
+                        close_outside(v, visit.adjoint)) {
+                        same = true;
+                        ++rejoins;
+                    }
                     for (std::size_t side = 0; side < c.size(); ++side) {
                         const auto v2 = child(c[side]);
                         if (mark[v2] != g)
@@ -2697,6 +2720,7 @@ struct detail::SprDtlNeighborhood::Workspace {
             if (sources)
                 sources->hits = source_hits;
             weighted_counts[lane] = weighted_hits;
+            rejoin_counts[lane] = rejoins;
             return hits;
         };
         const auto worker_count = static_cast<unsigned>(std::min<std::size_t>(lanes, groups.size()));
@@ -2724,9 +2748,12 @@ struct detail::SprDtlNeighborhood::Workspace {
             return {};
         if (dots)
             dots->hits = static_cast<std::uint32_t>(hits);
-        if (weighted)
+        if (weighted) {
             timing_count(TimingCounter::spr_dtl_weighted_targets,
                          std::accumulate(weighted_counts.begin(), weighted_counts.end(), std::size_t{}));
+            timing_count(TimingCounter::spr_dtl_outside_rejoins,
+                         std::accumulate(rejoin_counts.begin(), rejoin_counts.end(), std::size_t{}));
+        }
         return {std::move(scores), ascertainment, worker_count};
     }
 };

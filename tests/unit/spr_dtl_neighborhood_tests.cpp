@@ -1004,6 +1004,7 @@ void weighted_targets() {
     TimingSession timing(true);
     const auto &used = timing.counters()[static_cast<std::size_t>(TimingCounter::spr_dtl_weighted_targets)];
     const auto &saved_rows = timing.counters()[static_cast<std::size_t>(TimingCounter::spr_dtl_outside_rows)];
+    const auto &rejoins = timing.counters()[static_cast<std::size_t>(TimingCounter::spr_dtl_outside_rejoins)];
     allocation::owner = true;
     std::vector<SprMove> moves(width);
     for (unsigned pass = 0; pass < 2; ++pass) {
@@ -1027,8 +1028,10 @@ void weighted_targets() {
         if (!pass) {
             compare(weighted, false);
             check((used > 0) == reusable_controls(), "Wrong weighted target dispatch");
+            check((rejoins > 0) == reusable_controls(), "Wrong bounded outside replay dispatch");
             check(saved_rows == genes.nodes.size(), "Incomplete weighted outside reference");
             const auto before = used;
+            const auto replayed = rejoins;
             allocation::only_bytes = genes.nodes.size() * species.nodes.size() * sizeof(double);
             allocation::on_owner = true;
             allocation::remaining = 0;
@@ -1039,13 +1042,16 @@ void weighted_targets() {
             allocation::remaining = -1;
             allocation::only_bytes = 0;
             check(used == before, "Failed table published weights");
+            check(rejoins == replayed, "Failed table enabled bounded outside replay");
         } else {
             const auto before = used;
+            const auto replayed = rejoins;
             MemoryPlan plan;
             plan.limit = std::numeric_limits<std::size_t>::max();
             MemoryBudget budget(plan);
             compare(weighted, true);
             check(used == before, "Installed memory plan retained target weights");
+            check(rejoins == replayed, "Installed memory plan retained bounded outside replay");
         }
     }
 
