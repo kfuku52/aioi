@@ -1,3 +1,37 @@
+## 29 December 2026 JST · Reusing identical graft dot products
+
+The [paired validation](validation/graft-dots-20261229.md) used a separate
+[registered five-method control](../benchmarks/generax/README.md)
+with the installed Mac Release aioi 0.1.74-dev and GeneRax 2.1.3.
+`benchmarks/generax/fair_compare.py --aioi <installed> --generax <2.1.3> --no-import`
+completed 560/560 fresh fits on 112 common inputs in 20 families.
+Reused, missing, failed, partial and timed-out fits were all zero.
+All saved trees matched their recorded hashes. All 560 tree hashes,
+objectives, fitted η values and accuracy records matched the 0.1.74-dev
+decoded-input control.
+
+| Method | Success | RF | Quartet error | Wall s | Peak RSS MiB | η MAE |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 112/112 | 0.1300 | 0.0628 | 0.2916 | 11.0526 | — |
+| GeneRax DTL | 112/112 | 0.0981 | 0.0466 | 0.2946 | 11.1142 | — |
+| aioi DL | 112/112 | 0.1336 | 0.0667 | 0.4294 | 7.6274 | — |
+| aioi DTL | 112/112 | 0.1046 | 0.0510 | 0.4259 | 7.8779 | — |
+| aioi DTLX | 112/112 | 0.0866 | 0.0426 | 1.0824 | 9.9468 | 0.1716 |
+
+These family-weighted means use shared Apple M2 Max hardware, DNA JC,
+ML, common NJ starts, nominal SPR radius five and one worker. RF is
+normalized and unrooted. η MAE covers cases with known truth. The
+60 s wall ceilings per fit allow different work and elapsed time.
+aioi has 500,000 evaluations, up to 100 rounds and K = 24.
+This binary isolates the dot cache. The small suite does not represent
+long, unrestricted positive-transfer scans on 10,000 tips.
+
+SHA-256 digests for this check
+
+- aioi `1414b90fb4a7b15e79bc9c561b1b0dad1e02a00366f0b1111c4cba9aa1b8ede1`
+- CPU plugin `158a1a8673a8ee47f75e81cbad04e5e0ec86420b67676b6e7de02f8a8b497738`
+- Protocol `4c06c44fe3b3a8cb326df8f249900c132cb2571ef0cce3d306a6bfc6cf1c7140`
+
 ## 29 December 2026 JST · DTL vectors in unrestricted SPR
 
 The [paired validation](validation/graft-vectors-20261229.md) used a separate

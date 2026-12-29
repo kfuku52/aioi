@@ -1,3 +1,17 @@
+## 29 December 2026 JST · Repeated graft dot products · 0.1.74-dev
+
+[Repeated ordered cut IDs](validation/graft-dots-20261229.md) can
+reuse a raw dot when the target's normalized outside row and inside
+row are both unchanged. This covers M4/M6 and parts of RQ-05–06,
+RQ-08–12, RQ-14 and RQ-20. On two 10k Mac score streams all
+798,978,972 values matched. Elapsed time fell 22.17% and CPU fell
+36.87%. The standalone scorer's maximum RSS rose from 489 to 827 MiB.
+The optional table is limited to 384 MiB and disabled for explicit
+memory plans. Release CTests passed 121/121 on Mac and 92/92 on
+Shirokane, with targeted ASan/UBSan coverage and 560/560 fresh
+[five-method fits](five_method_comparison.md). Full Linux round
+comparisons were in progress.
+
 ## 29 December 2026 JST · Reusing DTL vectors · 0.1.74-dev
 
 The [positive-transfer SPR change](validation/graft-vectors-20261229.md)

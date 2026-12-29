@@ -4,6 +4,7 @@
 #include "aioi/timing.hpp"
 #include <algorithm>
 #include <atomic>
+#include <bit>
 #include <cstdlib>
 #include <new>
 #include <cmath>
@@ -359,6 +360,172 @@ void replay_rows_and_retries() {
     check(cached.workers_used() == 1 && parallel.workers_used() == 8, "Incorrect delta replay worker count");
 }
 
+void repeated_cut_dots() {
+    using namespace aioi;
+    constexpr unsigned taxa = 64, tips = 512;
+    constexpr std::size_t width = 8192;
+    const auto species = parse_newick(tree_text(0, taxa) + ";", true);
+    const auto genes = parse_newick(tree_text(0, tips) + ";", false);
+    QualityResult quality;
+    std::map<std::string, std::string> mapping;
+    for (const auto &label : species.leaf_labels())
+        quality.species[label].detection = 1.;
+    // Repeat both tips and ordered subtrees without any same-species
+    // sisters. In particular, g0 and g8 have different opposite rows.
+    for (unsigned i = 0; i < tips; ++i) {
+        const auto index = (2 * (i / 16) + i % 2 + (i % 16 == 1 ? 2 : 0)) % taxa;
+        mapping["g" + std::to_string(i)] = "g" + std::to_string(index);
+    }
+    UndatedDtl model(species, quality, mapping, {.38, .00018, .016});
+    std::vector<NodeId> leaves;
+    for (const auto id : postorder(genes))
+        if (genes.nodes[id].leaf())
+            leaves.push_back(id);
+    std::vector<SprMove> moves(width);
+    const auto refill = [&](SprCandidates &cursor) {
+        for (auto &move : moves) {
+            check(cursor.next(), "Short repeated-cut cursor");
+            move = cursor.move();
+        }
+    };
+    const auto compare = [&](detail::SprNeighborhoodStream &stream, std::size_t remaining,
+                             const detail::SprDtlNeighborhood::Block &ordinary) {
+        const auto exact = [](double a, double b) {
+            return std::bit_cast<std::uint64_t>(a) == std::bit_cast<std::uint64_t>(b);
+        };
+        check(ordinary.values.size() == width, "Incomplete repeated-cut control");
+        for (std::size_t j = 0; j < width; ++j) {
+            const auto score = stream.next(moves[j], remaining - j);
+            check(score && exact(score->log_likelihood, ordinary.values[j]) &&
+                      exact(score->log_unconditional, ordinary.values[j] - ordinary.ascertainment) &&
+                      exact(score->log_ascertainment_correction, ordinary.ascertainment),
+                  "Repeated cut changed an ordered score or path scale");
+        }
+    };
+
+    const auto inspect = [&](const Tree &tree, const UndatedDtl &dtl, std::size_t blocks, bool twins = false) {
+        SprCandidates cursor(tree);
+        detail::SprNeighborhoodStream serial(tree, dtl, cursor, 1), parallel(tree, dtl, cursor, 8);
+        const auto direct = detail::SprDtlNeighborhood::make(tree, dtl, 8);
+        check(bool(direct), "Missing uncached repeated-cut control");
+        TimingSession timing(true);
+        const auto &hits = timing.counters()[static_cast<std::size_t>(TimingCounter::spr_dtl_dot_hits)];
+        std::optional<double> first, other;
+        for (std::size_t b = 0; b < blocks; ++b) {
+            const auto remaining = (blocks - b) * width;
+            refill(cursor);
+            const auto before = hits;
+            const auto ordinary = direct->score(moves);
+            check(hits == before, "Direct neighborhoods used stream dots");
+            if (b == 1) {
+                // Expire well into a warm traversal. A retry must see
+                // exactly the same committed rows as the uninterrupted run.
+                detail::CpuBudget budget(4096., tick);
+                check(!serial.next(moves.front(), remaining) && detail::CpuBudget::expired() && hits == before,
+                      "Cancelled refill published partial dot work");
+            }
+            compare(serial, remaining, ordinary);
+            const auto middle = hits;
+            compare(parallel, remaining, ordinary);
+            check(middle - before == hits - middle, "Dot reuse depends on scheduling or a cancelled block");
+            if (!b)
+                check(!hits, "A new tree or parameter generation inherited dots");
+            for (std::size_t j = 0; j < width; ++j)
+                if (moves[j].target == leaves.back()) {
+                    if (moves[j].pruned == leaves[0])
+                        first = ordinary.values[j];
+                    if (moves[j].pruned == leaves[8])
+                        other = ordinary.values[j];
+                }
+        }
+        check(first && other && *first != *other, "Equal cut rows did not exercise different path scales");
+        check(serial.workers_used() == 1 && parallel.workers_used() == 8, "Missing repeated-cut workers");
+        const auto sisters = timing.counters()[static_cast<std::size_t>(TimingCounter::spr_sister_reuses)];
+        check(hits > 0 && (sisters > 0) == twins, "Expected raw dot hits independent of sister symmetry");
+        check(timing.json().find("\"spr_dtl_dot_hits\":" + std::to_string(hits)) != std::string::npos,
+              "Missing dot hits in the timing report");
+    };
+    inspect(genes, model, 12);
+    inspect(genes, *model.with_parameters({.38, .008, .016}), 4);
+    auto changed = genes;
+    apply_spr(changed, {leaves[40], leaves[1]});
+    inspect(changed, model, 4);
+    // Twin reuse compacts the moves before dot staging and remaps the
+    // results afterward. Exercise both caches in the same refill.
+    auto twins = mapping;
+    twins["g511"] = twins.at("g510");
+    inspect(genes, UndatedDtl(species, quality, twins, {.38, .00018, .016}), 4, true);
+
+    // A radius larger than the diameter gives the same moves but is
+    // still a restricted cursor. Compare every fallback to the same rows.
+    SprCandidates cursor(genes);
+    detail::SprNeighborhoodStream active(genes, model, cursor, 1), fault(genes, model, cursor, 1),
+        short_run(genes, model, cursor, 1), planned(genes, model, cursor, 1),
+        switched(genes, model, cursor, 1), restricted(genes, model, SprCandidates(genes, 32), 1);
+    const auto direct = detail::SprDtlNeighborhood::make(genes, model, 1);
+    check(bool(direct), "Missing fallback control");
+    TimingSession timing(true);
+    const auto &hits = timing.counters()[static_cast<std::size_t>(TimingCounter::spr_dtl_dot_hits)];
+    allocation::owner = true;
+    for (std::size_t b = 0; b < 2; ++b) {
+        refill(cursor);
+        const auto ordinary = direct->score(moves);
+        const auto remaining = (4 - b) * width;
+        // The last node-sized allocation on the first serial refill is
+        // a lazy dot row. Calibrate on the identical healthy stream.
+        allocation::only_bytes = (b ? species : genes).nodes.size() * sizeof(double);
+        const auto count = [&](auto &stream, std::size_t left) {
+            allocation::count = 0;
+            allocation::counting = true;
+            compare(stream, left, ordinary);
+            allocation::counting = false;
+            return allocation::count;
+        };
+        const auto healthy = count(active, remaining);
+        const auto before = hits;
+        if (!b) {
+            check(healthy > 0, "Missing lazy row allocations");
+            allocation::on_owner = true;
+            allocation::remaining = static_cast<long>(healthy) - 1;
+        }
+        const auto fallback = count(fault, remaining);
+        check(allocation::remaining == -1, "Optional row allocation fault missed");
+        const auto plain = count(short_run, (2 - b) * width);
+        allocation::only_bytes = 0;
+        if (b)
+            check(hits && fallback < plain, "Dot allocation failure lost outside reuse");
+        compare(restricted, remaining, ordinary);
+        if (!b)
+            compare(switched, remaining, ordinary);
+        {
+            MemoryPlan plan;
+            plan.limit = std::numeric_limits<std::size_t>::max();
+            MemoryBudget budget(plan);
+            compare(planned, remaining, ordinary);
+            if (b)
+                compare(switched, remaining, ordinary);
+        }
+        check(hits == before, "Ineligible or allocation-limited stream reused dots");
+    }
+
+    // Fail the cursor copy itself after accumulating hits. The next
+    // attempt must recompute this same block without the released cache.
+    refill(cursor);
+    const auto ordinary = direct->score(moves);
+    const auto before = hits;
+    allocation::remaining = 0;
+    bool failed = false;
+    try {
+        static_cast<void>(active.next(moves.front(), 2 * width));
+    } catch (const std::bad_alloc &) {
+        failed = true;
+    }
+    allocation::remaining = -1;
+    check(failed, "Warm cursor allocation fault missed");
+    compare(active, 2 * width, ordinary);
+    check(hits == before, "Failed refill retained the dot cache");
+}
+
 void one_cut_uses_multiple_workers() {
     using namespace aioi;
     const auto species = parse_newick(tree_text(0, 8) + ";", true);
@@ -487,6 +654,7 @@ int main() try {
     stream_boundaries();
     outside_replay();
     replay_rows_and_retries();
+    repeated_cut_dots();
     repeated_species_tips();
     mapped_cuts();
     one_cut_uses_multiple_workers();

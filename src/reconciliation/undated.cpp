@@ -2008,9 +2008,90 @@ struct detail::SprDtlNeighborhood::Workspace {
         }
     }
 
+    // Only a stream with a prepared outside table can reuse a graft dot.
+    // Both the ordered inside IDs and the target IDs belong to this one
+    // tree and parameter generation. Zero denotes an unpopulated entry.
+    static constexpr std::size_t block_size = 8192;
+    struct DotCache {
+        struct Entry {
+            std::size_t cuts = 0;
+            std::unique_ptr<double[]> values;
+        };
+        std::vector<Entry> by_id;
+        std::size_t remaining_rows = 0, hits = 0;
+        std::array<double, block_size> pending;
+    };
+    std::unique_ptr<DotCache> dots;
+
+    void prepare_dots() {
+        // The positive-transfer stream already requires 32 tree-sized
+        // blocks for outside replay. Also require 256 tips and 32 species.
+        // Budget the index and block scratch separately from the original
+        // inside/outside rows. Divide before multiplying by either dimension.
+        constexpr std::size_t budget = 384u * 1024 * 1024 - sizeof(DotCache);
+        constexpr auto max_entries = budget / sizeof(DotCache::Entry);
+        if (outside.empty() || !outside[tree.root].ready() || MemoryBudget::current() ||
+            sequence.size() < 511 || states < 63 || rows.size() == sequence.size() ||
+            rows.size() > max_entries)
+            return;
+        try {
+            std::vector<DotCache::Entry> entries(rows.size());
+            if (entries.capacity() > max_entries)
+                return;
+            const auto bytes = budget - entries.capacity() * sizeof(DotCache::Entry);
+            const auto room = bytes / sizeof(double) / sequence.size();
+            if (!room)
+                return;
+            bool repeated = false;
+            for (const auto cut : order) {
+                const auto parent = tree.nodes[cut].parent;
+                if (!parent || *parent == tree.root ||
+                    (!representative.empty() && equivalent.representative(cut) != cut))
+                    continue;
+                if (++entries[ids[cut]].cuts == 2)
+                    repeated = true;
+            }
+            if (repeated) {
+                dots = std::make_unique<DotCache>();
+                dots->by_id = std::move(entries);
+                dots->remaining_rows = room;
+            }
+        } catch (const std::bad_alloc &) {
+            // The outside table remains usable without a dot index.
+        }
+    }
+
+    // Workers read immutable rows and stage misses in disjoint move slots.
+    // Different actual cuts can share one ID, even in the same block.
+    void publish_dots(std::span<const SprMove> moves) {
+        if (dots->hits)
+            timing_count(TimingCounter::spr_dtl_dot_hits, dots->hits);
+        try {
+            for (std::size_t j = 0; j < moves.size(); ++j) {
+                const double dot = dots->pending[j];
+                if (!(dot > 0.) || !std::isfinite(dot))
+                    continue;
+                auto &values = dots->by_id[ids[moves[j].pruned]].values;
+                if (!values) {
+                    if (!dots->remaining_rows)
+                        continue;
+                    values = std::make_unique<double[]>(sequence.size());
+                    --dots->remaining_rows;
+                }
+                values[moves[j].target] = dot;
+            }
+        } catch (const std::bad_alloc &) {
+            dots.reset();
+        }
+    }
+
     SprDtlNeighborhood::Block score(std::span<const SprMove> moves) {
-        if (representative.empty() || moves.empty())
-            return score_distinct(moves);
+        if (representative.empty() || moves.empty()) {
+            auto result = score_distinct(moves);
+            if (dots && !result.values.empty())
+                publish_dots(moves);
+            return result;
+        }
         if (CpuBudget::expired())
             return {};
         // A slot is shared by cuts whose postorder positions differ
@@ -2053,6 +2134,8 @@ struct detail::SprDtlNeighborhood::Workspace {
             const auto [cut, target] = route(unique[i]);
             saved[target] = {cut, result.values[i]};
         }
+        if (dots && !unique.empty())
+            publish_dots(unique);
         timing_count(TimingCounter::spr_sister_reuses, moves.size() - unique.size());
         return {std::move(scores), ascertainment, result.workers};
     }
@@ -2133,7 +2216,10 @@ struct detail::SprDtlNeighborhood::Workspace {
         // The budget is thread-local. Keep the original lifetime of the
         // target RHS on every lane when the caller has a memory plan.
         const bool reuse_rhs = !MemoryBudget::current();
-        auto run = [&](unsigned lane) {
+        if (dots)
+            std::fill_n(dots->pending.begin(), moves.size(), 0.);
+        auto run = [&](unsigned lane) -> std::size_t {
+            std::size_t hits = 0;
             const auto &local = lane ? *models[lane - 1] : model;
             std::vector<const Row *> down(tree.nodes.size());
             for (auto id : order)
@@ -2147,9 +2233,13 @@ struct detail::SprDtlNeighborhood::Workspace {
             std::vector<double> decoded, target_rhs;
             for (auto g = next.fetch_add(1); g < groups.size(); g = next.fetch_add(1)) {
                 if (stop(lane))
-                    return;
+                    return 0;
                 const auto &group = groups[g];
                 const auto cut = group.cut, anchor = group.anchor;
+                const auto *entry = dots ? &dots->by_id[ids[cut]] : nullptr;
+                const auto *cached = entry ? entry->values.get() : nullptr;
+                auto *pending = entry && entry->cuts > 1 && (cached || dots->remaining_rows)
+                                    ? dots->pending.data() : nullptr;
                 const auto parent = *tree.nodes[cut].parent, grandparent = *tree.nodes[parent].parent;
                 const auto &children = tree.nodes[parent].children;
                 const auto sibling = children[children[0] == cut ? 1 : 0];
@@ -2177,17 +2267,34 @@ struct detail::SprDtlNeighborhood::Workspace {
                 stack.push_back({anchor, anchor_weights[anchor]});
                 while (!stack.empty()) {
                     if (stop(lane))
-                        return;
+                        return 0;
                     auto visit = std::move(stack.back());
                     stack.pop_back();
                     const auto v = visit.id;
-                    const auto &weights = visit.reused ? outside_values(outside[v], decoded) : visit.adjoint.values;
+                    // An exact hit may still need weights for a fresh child
+                    // solve. Decode at most once, within this visit's lifetime.
+                    const auto *weights = visit.reused ? nullptr : &visit.adjoint.values;
+                    const auto get_weights = [&]() -> const std::vector<double> & {
+                        if (!weights)
+                            weights = &outside_values(outside[v], decoded);
+                        return *weights;
+                    };
                     if (target[v] != moves.size()) {
                         // Applying the anchor adjoint to the graft RHS replaces a full root solve.
+                        const bool eligible = visit.reused && pending && down[v] == &rows[ids[v]];
                         std::vector<double> temporary;
-                        auto &rhs = reuse_rhs ? target_rhs : temporary;
-                        fill_source(rows[ids[cut]], *down[v], rhs);
-                        const auto dot = std::inner_product(weights.begin(), weights.end(), rhs.begin(), 0.);
+                        double dot;
+                        if (eligible && cached && cached[v] > 0.) {
+                            dot = cached[v];
+                            ++hits;
+                        } else {
+                            const auto &values = get_weights();
+                            auto &rhs = reuse_rhs ? target_rhs : temporary;
+                            fill_source(rows[ids[cut]], *down[v], rhs);
+                            dot = std::inner_product(values.begin(), values.end(), rhs.begin(), 0.);
+                            if (eligible)
+                                pending[target[v]] = dot;
+                        }
                         if (std::isfinite(dot) &&
                             dot > std::numeric_limits<double>::min() * static_cast<double>(states))
                             scores[target[v]] = std::log(dot) + visit.adjoint.log_scale +
@@ -2215,7 +2322,7 @@ struct detail::SprDtlNeighborhood::Workspace {
                             stack.push_back({v2, std::move(next_row), true});
                         } else {
                             const auto scale = visit.adjoint.log_scale + opposite->inside.log_scale;
-                            stack.push_back({v2, outside_step(weights, *opposite, *factors[lane], scale)});
+                            stack.push_back({v2, outside_step(get_weights(), *opposite, *factors[lane], scale)});
                         }
                     }
                 }
@@ -2225,20 +2332,23 @@ struct detail::SprDtlNeighborhood::Workspace {
                         break;
                 }
             }
+            return hits;
         };
         const auto worker_count = static_cast<unsigned>(std::min<std::size_t>(lanes, groups.size()));
-        std::vector<std::future<void>> futures;
+        std::vector<std::future<std::size_t>> futures;
         futures.reserve(worker_count - 1);
         for (unsigned lane = 1; lane < worker_count; ++lane)
             futures.push_back(std::async(std::launch::async, run, lane));
-        run(0);
+        auto hits = run(0);
         for (auto &task : futures) {
             while (task.wait_for(std::chrono::milliseconds(2)) != std::future_status::ready)
                 stop(0);
-            task.get();
+            hits += task.get();
         }
         if (stop(0))
             return {};
+        if (dots)
+            dots->hits = hits;
         return {std::move(scores), ascertainment, worker_count};
     }
 };
@@ -2287,6 +2397,7 @@ detail::SprDtlNeighborhood::Block detail::SprDtlNeighborhood::score(std::span<co
 void detail::SprDtlNeighborhood::prepare_outside() {
     try {
         workspace_->prepare_outside();
+        workspace_->prepare_dots();
         return;
     } catch (const Error &error) {
         if (error.code() != ExitCode::numerical)
@@ -2296,7 +2407,7 @@ void detail::SprDtlNeighborhood::prepare_outside() {
     }
     decltype(workspace_->outside)().swap(workspace_->outside);
 }
-std::optional<ReconciliationScore> detail::SprNeighborhoodStream::next(SprMove move, std::size_t remaining) {
+std::optional<ReconciliationScore> detail::SprNeighborhoodStream::next(SprMove move, std::size_t remaining) try {
     if (disabled_ || !remaining || CpuBudget::expired())
         return {};
     if (index_ == moves_.size()) {
@@ -2304,10 +2415,12 @@ std::optional<ReconciliationScore> detail::SprNeighborhoodStream::next(SprMove m
             disabled_ = true;
             return {};
         }
+        if (workspace_ && MemoryBudget::current())
+            workspace_->workspace_->dots.reset();
         // Publish the cursor only after the entire block succeeds. A failed refill can retry this move.
         SprCandidates trial(producer_);
         std::vector<SprMove> moves;
-        const auto limit = std::min<std::size_t>(8192, remaining);
+        const auto limit = std::min(SprDtlNeighborhood::Workspace::block_size, remaining);
         moves.reserve(limit);
         while (moves.size() < limit && trial.next()) {
             if ((moves.size() & 255) == 0 && CpuBudget::expired())
@@ -2336,7 +2449,7 @@ std::optional<ReconciliationScore> detail::SprNeighborhoodStream::next(SprMove m
             return {};
         }
         if (block.values.empty()) {
-            disabled_ = true;
+            disabled_ = !CpuBudget::expired();
             return {};
         }
         if (block.values.size() != moves.size())
@@ -2354,6 +2467,11 @@ std::optional<ReconciliationScore> detail::SprNeighborhoodStream::next(SprMove m
     if (!std::isfinite(value))
         return {};
     return ReconciliationScore{value - block_.ascertainment, block_.ascertainment, value, 0};
+} catch (const std::bad_alloc &) {
+    // A warm refill can also fail while copying the cursor, before score().
+    if (workspace_)
+        workspace_->workspace_->dots.reset();
+    throw;
 }
 
 // Only the combinatorics of these joins are invariant in eta. Keep a
