@@ -166,3 +166,55 @@ AddressSanitizer and UndefinedBehaviorSanitizer passed
 [five-method runs](../five_method_comparison.md) completed 560/560
 and reproduced the scientific records. The small controls do not
 exercise shared paths.
+
+## Combined effect of the DTL changes
+
+This comparison holds the sequence scorer, SPR cursor and gap-buffer
+implementation fixed. The earlier arm uses the same DTL source as
+the parent of the [target coefficient change](dtl-weighted-targets-20261230.md).
+The later arm matches the compiled sources and tests of `37cce969`.
+It includes those coefficients, [wider refills](dtl-refill-size-20261230.md),
+[increased reference coverage](dtl-coverage-20261230.md),
+[componentwise rejoining](dtl-outside-rejoin-20261230.md),
+[ordered AVX-512 sums](dtl-ordered-avx512-20261230.md) and the two
+changes described above. This measures their combined effect directly.
+
+### Design and results
+
+We used the [same two-cohort protocol](dtl-weighted-targets-20261230.md#paired-10k-searches)
+with Linux source snapshots `566d2581` and `09eeb794`. Each job ran both
+arms in succession on eight pinned cores. These are positive-transfer
+DTLX fits at fixed root and η zero. All 16 runs reached their
+intended caps, with eight GTR+R4 first-round limits and eight LG+R4
+prefixes of 84,021,000 evaluations. All were partial by design.
+Normal stops, failures, timeouts and missing results were zero.
+The external ceilings were 19,000 and 6,500 seconds respectively.
+Final likelihoods, trees, model, reconciliation and trace agreed
+within every pair. Mutual RF was zero.
+
+| Task | Data | Order | Wall A / B (s) | CPU A / B (s) | Max RSS A / B (GiB) | Round A / B (s) | Joint log L | RF to truth |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 137600199.1 | Mosaic GTR+R4 | BA | 1069.69 / 475.91 | 2914.16 / 1365.96 | 11.569 / 11.890 | 916.40 / 328.96 | -4897168.248389 | 142 |
+| 137600199.2 | Mosaic GTR+R4 | AB | 1630.50 / 746.02 | 4397.78 / 1962.75 | 11.577 / 11.895 | 1389.57 / 508.84 | -4897168.248389 | 142 |
+| 137600199.3 | Skew GTR+R4 | AB | 695.44 / 452.59 | 1939.58 / 1239.42 | 11.482 / 11.803 | 550.83 / 311.97 | -4839774.681974 | 324 |
+| 137600199.4 | Skew GTR+R4 | BA | 739.03 / 469.04 | 1994.09 / 1282.95 | 11.483 / 11.802 | 591.77 / 322.76 | -4839774.681974 | 324 |
+| 137600198.1 | Mosaic LG+R4 | AB | 572.76 / 499.67 | 2041.07 / 1664.63 | 13.459 / 13.770 | 436.02 / 360.11 | -4247381.512406 | 186 |
+| 137600198.2 | Mosaic LG+R4 | BA | 959.13 / 779.39 | 2469.99 / 1809.59 | 13.462 / 13.776 | 733.43 / 554.11 | -4247381.512406 | 186 |
+| 137600198.3 | Skew LG+R4 | BA | 496.78 / 437.21 | 1752.02 / 1475.57 | 13.345 / 13.657 | 354.17 / 297.21 | -4184075.509149 | 446 |
+| 137600198.4 | Skew LG+R4 | AB | 871.67 / 824.79 | 2538.08 / 2110.23 | 13.346 / 13.664 | 632.92 / 564.83 | -4184075.509149 | 446 |
+
+| Model | Wall | Faster | CPU | Round | Exclusive search | Peak A / B (GiB) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GTR+R4 | −48.16% | 4/4 | −47.97% | −57.30% | −73.85% | 11.577 / 11.895 |
+| LG+R4 | −12.39% | 4/4 | −19.78% | −17.63% | −70.73% | 13.462 / 13.776 |
+
+Tasks 137600199.2, 137600198.2 and 137600198.4 ran on EPYC 9654.
+The rest used Xeon 6966P-C. Both CPU and elapsed time fell in all
+eight pairs. The largest peak increased by about 0.32 GiB in each
+model. The new arm used 114,452,953 and 92,590,203 weighted targets
+per DNA search and 49,160,003 and 39,439,226 per protein prefix,
+in Mosaic and Skew respectively. Exclusive search wall fell by over
+70% in each model. LG midpoint scoring increased 8.18% in aggregate
+and took longer in all four pairs. This limits the saving in the
+protein run. A full search can change rates, revisit roots and enter
+different scoring paths. The paired caps do not measure that workload.

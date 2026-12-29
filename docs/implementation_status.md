@@ -8,6 +8,10 @@ Linux placement scores and passed Mac 121/121, Shirokane 92/92 and
 likelihoods and traces, exclusive search fell about 20%. Overall
 elapsed time fell 7.19% on the GTR+R4 first round and 1.86% in the
 LG+R4 prefix where CPU rose 0.27%. The runs used a fixed root and η.
+A [separate combined comparison](validation/dtl-cut-scheduling-20261230.md#combined-effect-of-the-dtl-changes)
+against the DTL implementation before target weighting found 48.16%
+lower GTR+R4 wall and 12.39% lower LG+R4 wall. All eight paired
+searches agreed on scientific results and had lower CPU time.
 
 ## 30 December 2026 JST · Ordered AVX-512 DTL sums · 0.1.74-dev
 
