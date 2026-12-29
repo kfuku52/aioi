@@ -5,8 +5,17 @@ For a prefix such as `results/family`, both analysis and history restoration use
 uses its own `<timing-path>.writer-lock/`. The live progress log can describe
 an interrupted run.
 
-The analysis publication record is `.run.json`. For `reconcile` it is
-`.completed.json`. aioi withdraws the old record before replacing any member
+The analysis publication record is `.run.json` or `.run.json.gz` with
+`--gzip`. For `reconcile` it is always the plain `.completed.json`.
+The marker lists actual filenames and SHA-256 digests of the stored bytes.
+Verify compressed files before decompressing them. Locks and receipts stay
+plain, and the receipt records the final names including any `.gz` suffix.
+
+If a prefix already has data files in the other compression mode, even
+`--force` refuses the conflict. Use a new prefix or move the old generation
+as a unit. Analysis also reserves the history filenames in both modes.
+
+aioi withdraws the old record before replacing any member
 and publishes the new record last. A normal write error restores the original
 files. A rollback or cleanup error reports the recovery directory, and
 `--force` respects an existing lock.

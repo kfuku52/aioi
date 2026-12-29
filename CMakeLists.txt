@@ -8,12 +8,14 @@ option(AIOI_ENABLE_SANITIZERS "Enable AddressSanitizer and UndefinedBehaviorSani
 option(AIOI_BUILD_BENCHMARKS "Build development-only deterministic CPU benchmark" OFF)
 option(AIOI_ENABLE_COMPACT_TIPS "Use exact compact BEAGLE states for unambiguous tips" ON)
 find_package(Threads REQUIRED)
+find_package(ZLIB REQUIRED)
 include(cmake/Beagle.cmake)
 
 add_library(aioi_core
     src/version.cpp
     src/tree/newick.cpp
     src/io/input.cpp
+    src/io/gzip.cpp
     src/io/model_start.cpp
     src/observation/quality.cpp
     src/io/validation.cpp
@@ -62,7 +64,7 @@ add_library(aioi_core
     src/numerics/tree_transfer_solve.cpp
     src/cli/analysis.cpp
 )
-target_link_libraries(aioi_core PRIVATE aioi_beagle ${CMAKE_DL_LIBS} Threads::Threads)
+target_link_libraries(aioi_core PRIVATE aioi_beagle ${CMAKE_DL_LIBS} Threads::Threads ZLIB::ZLIB)
 add_dependencies(aioi_core aioi_beagle_cpu)
 # Respect the portable SIMD option for both the plugin and native AA rows.
 target_compile_definitions(aioi_core PRIVATE AIOI_NATIVE_AVX20_ENABLED=$<BOOL:${aioi_beagle_avx20}>)
@@ -454,6 +456,12 @@ if(BUILD_TESTING)
     add_executable(aioi_input_tests tests/unit/input_tests.cpp)
     target_link_libraries(aioi_input_tests PRIVATE aioi_core)
     add_test(NAME input_contract COMMAND aioi_input_tests)
+    add_executable(aioi_gzip_tests tests/unit/gzip_tests.cpp)
+    target_link_libraries(aioi_gzip_tests PRIVATE aioi_core ZLIB::ZLIB)
+    add_test(NAME gzip_streams COMMAND aioi_gzip_tests)
+    add_test(NAME gzip_contract COMMAND "${CMAKE_COMMAND}"
+        "-DAIOI_EXECUTABLE=$<TARGET_FILE:aioi>" "-DGZIP_FIXTURE=$<TARGET_FILE:aioi_gzip_tests>"
+        -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/gzip_contract.cmake")
     set_tests_properties(input_contract PROPERTIES WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}")
     foreach(datatype IN ITEMS dna aa codon)
         if(datatype STREQUAL "dna")

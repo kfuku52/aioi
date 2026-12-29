@@ -258,6 +258,8 @@ std::string input_records_json(const InputFiles& files) {
 }
 }
 int run_analysis(const AnalysisOptions& requested,bool infer) try {
+    if(requested.gzip && !requested.prefix) invalid("--gzip requires --prefix");
+    if(requested.prefix && requested.prefix->empty()) invalid("--prefix requires a nonempty path");
     if(!requested.threads) invalid("--threads requires a positive integer");
     if(!infer && requested.threads>1) unsupported("Multiple threads are available for infer");
     if(!infer && requested.max_cpu_seconds) unsupported("max-cpu-seconds is an infer option");
@@ -284,24 +286,26 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
     if(!infer&&(options.progress_log||interval_supplied)) unsupported("Progress logging is an infer option");
     if(!options.progress_log&&(interval_supplied||options.progress_interval!=30)) invalid("progress-interval requires --progress-log");
     std::vector<std::filesystem::path> inputs{options.input.species_tree,options.input.gene_tree,options.input.alignment,options.input.mapping};
-    for(const auto& p:{options.input.species_quality,options.input.species_metadata,options.dtl_parameters,options.initial_model_file})
+    for(const auto& p:{options.input.species_quality,options.input.species_metadata,options.dtl_parameters,options.initial_model_file,options.x_posterior})
         if(p) inputs.push_back(*p);
     std::vector<std::filesystem::path> reserved;
     auto protected_paths=inputs;
+    const detail::OutputPrefix prefix{options.prefix.value_or("").string(),options.gzip};
     if(options.prefix) {
-        const auto base=options.prefix->string();
-        for(const char* suffix:{".completed.json",".latent_tree.nwk",".reconciliation.json",".events.tsv",".history.json"}) {
-            auto path=base+suffix;
-            if(std::filesystem::exists(std::filesystem::symlink_status(path))) invalid("Reserved output exists: "+path);
-            reserved.push_back(path);
+        reserved=prefix.opposite_paths();
+        reserved.emplace_back(prefix.marker());
+        for(const auto* suffix:prefix.history_suffixes) reserved.emplace_back(prefix.data(suffix));
+        for(const auto& path:reserved) {
+            if(std::filesystem::exists(std::filesystem::symlink_status(path))) invalid("Reserved output exists: "+path.string());
             protected_paths.push_back(path);
         }
-        protected_paths.push_back(base+".completed.json.writer-lock");
-        for(const char* suffix:{".gene_tree.nwk",".run.json",".diagnostics.json",".species_quality.used.tsv",".search.jsonl"}) {
-            auto path=base+suffix;
+        protected_paths.emplace_back(prefix.lock());
+        for(const auto* suffix:prefix.analysis_suffixes) {
+            auto path=prefix.data(suffix);
             check_output_path(path,options.force,protected_paths);
             protected_paths.push_back(path);
-            protected_paths.emplace_back(path+".tmp");
+            protected_paths.emplace_back(prefix.base+suffix+".tmp");
+            protected_paths.emplace_back(prefix.base+suffix+".gz.tmp");
         }
     }
     if(options.write_model) {
@@ -686,13 +690,12 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
         if(options.max_wall_seconds) add_limit("wall_budget",*options.max_wall_seconds,search_wall,cpu.wall_elapsed());
         out<<"}\n";
         if(options.prefix) {
-            const auto base=options.prefix->string();
             const auto record=out.str();
-            std::vector<OutputFile> files{{base+".gene_tree.nwk",std::nullopt},{base+".species_quality.used.tsv",std::nullopt},
-                                          {base+".search.jsonl",std::nullopt},{base+".diagnostics.json",record}};
+            std::vector<OutputFile> files{{prefix.data(".gene_tree.nwk"),std::nullopt},{prefix.data(".species_quality.used.tsv"),std::nullopt},
+                                          {prefix.data(".search.jsonl"),std::nullopt},{prefix.data(".diagnostics.json"),record}};
             if(options.write_model) files.push_back({*options.write_model,std::nullopt});
-            files.push_back({base+".run.json",record});
-            write_output_bundle(files,base+".completed.json.writer-lock",options.force,inputs,reserved);
+            files.push_back({prefix.data(".run.json"),record});
+            write_output_bundle(files,prefix.lock(),options.force,inputs,reserved);
         }
         std::cout<<out.str();
         run_timing.finish();
@@ -1706,22 +1709,21 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
         stream<<record;
     };
     if(options.prefix) {
-        const auto base=options.prefix->string();
         const auto newick=canonical_newick(result.tree)+"\n";
         std::string quality_text="species\tsource\tdetection_prob\tselected_from\n";for(const auto& [label,item]:report.quality.species) quality_text+=label+"\t"+item.source+"\t"+number(item.detection)+"\t"+item.selected_from+"\n";
         std::string trace;for(const auto& entry:result.trace) trace+=entry+"\n";
         auto message=[](std::string_view contents)->detail::FileWriter {
             return [contents](std::ostream& stream){stream<<contents;};
         };
-        std::vector<detail::StreamedOutputFile> files{{base+".gene_tree.nwk",message(newick)},
-            {base+".species_quality.used.tsv",message(quality_text)},{base+".search.jsonl",message(trace)},
-            {base+".diagnostics.json",write_record}};
+        std::vector<detail::StreamedOutputFile> files{{prefix.data(".gene_tree.nwk"),message(newick)},
+            {prefix.data(".species_quality.used.tsv"),message(quality_text)},{prefix.data(".search.jsonl"),message(trace)},
+            {prefix.data(".diagnostics.json"),write_record}};
         if(options.write_model) {
             files.push_back({*options.write_model,std::nullopt});
             if(model_line) files.back().contents=message(*model_line);
         }
-        files.push_back({base+".run.json",write_record});
-        detail::write_streamed_output_bundle(files,base+".completed.json.writer-lock",options.force,inputs,reserved);
+        files.push_back({prefix.data(".run.json"),write_record});
+        detail::write_streamed_output_bundle(files,prefix.lock(),options.force,inputs,reserved);
     } else if(model_line) {
         write_output_bundle({{*options.write_model,*model_line}},options.write_model->string()+".writer-lock",options.force,inputs);
     }

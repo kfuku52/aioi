@@ -1,5 +1,20 @@
 # Input and validation contract
 
+Every CLI file input accepts a case-sensitive `.gz` suffix, including
+optional tables, parameter and prior JSON, initial models and saved runs.
+Other names select plain input. aioi joins consecutive gzip members before
+parsing. Missing or incomplete members, corrupt headers or trailers, CRC
+errors and trailing bytes are input errors (exit 2). The 384 MiB saved-run
+ceiling applies to the combined decompressed bytes, including the BOM
+(exit 5 if exceeded). The memory planner's initial file-size estimate uses
+on-disk sizes, which can understate the space needed to parse gzip inputs.
+
+Input provenance records the absolute path as supplied, including `.gz`,
+and the SHA-256 of the bytes read from disk before decoding or BOM removal.
+Restoration reports `saved_run_path` and `saved_run_sha256` the same way.
+Recompressing an input can invalidate a legacy run's recorded digest even
+when the decoded text is identical. Compression leaves schema versions unchanged.
+
 UTF-8 text, optional UTF-8 BOM, LF or CRLF. Binary/NUL/invalid UTF-8 input is rejected.
 Newick requires exactly one semicolon-terminated tree; nested comments and quoted
 labels with doubled single quotes are supported. Every leaf has a unique nonempty

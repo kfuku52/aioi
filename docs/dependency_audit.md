@@ -34,7 +34,7 @@ CPU-4State-Double; effective threads=1. RAII releases instances on exception and
 normal paths. Both aioi and BEAGLE targets are ASan/UBSan-instrumented for tests.
 Native pruning independently checks CPU likelihoods.
 
-Local linkage: aioi, libhmsbeagle.1.dylib and libhmsbeagle-cpu.41.so depend only on
+Before gzip support, aioi, libhmsbeagle.1.dylib and libhmsbeagle-cpu.41.so depended only on
 the pinned subset, libc++ and libSystem. A relocated install is smoke-tested with
 a cleared environment and unusable PATH. This is macOS arm64 evidence, not a clean
 OS or other-platform acceptance test. 20/61 states, SIMD, Linux/Windows packaging,
@@ -73,7 +73,15 @@ d4b364521f1a3a67d02edda68a6209912afe6c9e successfully supplies the later
 independent DTL+ILS benchmark. Its GPL code remains external and unchanged;
 the zero-DTL MSC limit is independently audited, with full joint normalization
 explicitly not certified. Native product runtime dependencies remain
-BEAGLE's audited CPU subset, the C++ standard library and OS libraries.
+BEAGLE's audited CPU subset, system zlib, the C++ standard library and OS libraries.
+
+## System zlib
+
+CMake requires the system zlib headers and library (`ZLIB::ZLIB`). The platform
+supplies the version and updates. aioi links the library under the zlib
+license and ships no copy. The CLI uses zlib directly for gzip framing,
+integrity checks and compression. It requires no external gzip executable.
+The macOS Release build linked `/usr/lib/libz.1.dylib` (1.2.12).
 
 ## Empirical AA numerical data
 

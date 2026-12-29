@@ -7,7 +7,8 @@ Run the commands below from the repository root. The
 
 ## Build offline and install
 
-The native build, tests and CLI need no Python, Rust or nwkit. CMake normally
+The native build requires the system zlib headers and library. The build,
+tests and CLI need no Python, Rust or nwkit. CMake normally
 fetches the pinned BEAGLE archive and checks its SHA-256 digest. For an offline
 build, add `-DAIOI_BEAGLE_SOURCE_DIR=/path/to/pinned/beagle-source` to the
 configure command. The [dependency audit](dependency_audit.md) lists the
@@ -127,6 +128,31 @@ build/aioi evaluate --species-tree examples/species.nwk \
 See `build/aioi --help` for fixed substitution defaults and overrides.
 To estimate rates, omit `--parameter-mode fixed` and `--x-rate fixed:0.1`.
 Use `--x-rate fixed:0` to exclude X1 from the primary fit.
+
+### Read and write gzip files
+
+Use a `.gz` filename for any compressed input. You can mix plain and
+compressed inputs. Add `--gzip` with `--prefix` to compress all data files
+from `infer`, `evaluate` or `reconcile`. For example, using the rates above
+and a compressed copy of the alignment, run
+
+```sh
+build/aioi evaluate --species-tree examples/species.nwk \
+  --gene-tree examples/initial_gene.nwk --alignment family.dna.fasta.gz \
+  --mapping examples/gene_to_species.tsv --datatype dna --model JC \
+  --reconciliation DTL --parameter-mode fixed --dtl-parameters rates.json \
+  --prefix fit --gzip
+build/aioi reconcile --run fit.run.json.gz --prefix history --gzip
+```
+
+The history marker `history.completed.json`, locks, stdout and stderr stay
+plain. For `--write-model`, `--profile-timing` and `--progress-log`, the
+filename alone selects compression. For example, `--progress-log live.jsonl.gz`
+works without `--gzip`. Each flushed record is a complete gzip member.
+Use a reader that handles concatenated members.
+
+Use a fresh prefix when switching compression. Even with `--force`, aioi
+refuses conflicting [output names](output_recovery.md).
 
 ### Adjust the starting values
 

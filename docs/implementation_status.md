@@ -1,3 +1,44 @@
+## 29 December 2026 JST · Native gzip file I/O · 0.1.72-dev
+
+The [gzip options](guide.md#read-and-write-gzip-files) extend M0/M6
+(RQ-02, RQ-03, RQ-07, RQ-10–12 and RQ-14). The native CLI links system
+zlib. A lowercase `.gz` selects compressed input, including saved runs.
+`--gzip` compresses prefix data files. Explicit model, timing and
+progress paths use their own suffix. Streams to the terminal, lock
+records and the history completion marker remain plain. Input and
+output digests cover stored bytes. The restoration provenance also
+includes the absolute saved-run path. Use a fresh prefix to switch
+compression. See the [file contract](file_formats.md) and
+[recovery instructions](output_recovery.md).
+
+Release checks on an Apple M2 Max used AppleClang 21, CMake 3.31.8,
+system zlib 1.2.12 and the pinned CPU BEAGLE subset. All 121 CTests
+passed with benchmarks and reference tests enabled. Native tests covered interrupted writes
+and rollback. The installed CLI passed the guide example with mixed
+inputs, three-alphabet validation, concatenated members, overwrite
+protection and independent decoding with Python gzip and the system
+gzip utility.
+Fourteen damaged inputs were rejected with exit 2. A 385 MiB decoded
+run exceeded the 384 MiB limit and returned exit 5 without publication.
+
+The new compressed and previous plain runs agreed on the objective,
+tree and model export for GTR+R4 and LG+R4 DTLX inference on the
+example inputs. Fixed-tree evaluations on Triphyophyllum OG0000035
+(600 tips, 1,752 DNA or 584 amino acid columns) agreed with the
+archived plain runs on scores, trees, support and all 233 and 236
+representative X blocks respectively. Restoration of the saved
+10,000-tip X1-A run 137575126.1 B preserved all 2,249 X blocks.
+The four history files totaled 24,325,345 decoded and 6,364,829
+compressed bytes, excluding the marker. No changes to search,
+optimization or likelihood calculations were involved.
+
+The initial memory estimate uses on-disk sizes and can underestimate
+decoded input space. The saved-run limit applies to decoded bytes.
+The small DNA example reproduced a pre-existing FreeRate export
+outside the ML start bounds. Both plain and compressed imports reject
+those values identically. A valid GTR+R4 start and the LG+R4 export
+were accepted. No change to model parameter bounds was made.
+
 ## 29 December 2026 JST · Within-species X1 selection · 0.1.72-dev
 
 The [conditional experiment](validation/within-selection-20261229.md)

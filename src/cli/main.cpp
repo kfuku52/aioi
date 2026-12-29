@@ -27,14 +27,14 @@ Usage:
                 [--reconciliation none|DL|DLX|DTL|DTLX] [--discordance-model X1]
                 [--x-rate auto|auto-copy|fixed:FRACTION] [--origin uniform|crown]
                 [--ascertainment at-least-one|none] [--stem-length LENGTH]
-  aioi reconcile --run saved.run.json --prefix history [--force]
+  aioi reconcile --run saved.run.json --prefix history [--gzip] [--force]
   aioi models
   aioi resources
   aioi --version
 
   aioi evaluate [input options above] [--parameter-mode ml|fixed] [--mad-rooting]
                 --dtl-parameters rates.json --x-rate fixed:0.1 [--x-scope-profile on|nni|off] [--x-root-mixture on|shape|beta|off]
-                [--x-posterior PRIOR.json] [--x-draws 256]
+                [--x-posterior PRIOR.json] [--x-draws 256] [--prefix PATH] [--gzip] [--force]
                 [--conversion-profile on|ancestral|both|recurrent|off] [--conversion-mean-length N] [--conversion-distance D]
   aioi infer [evaluate options] [--root-search adaptive|all|fixed]
              [--rate-optimizer legacy|analytic] [--traceback-mode off|viterbi_derivation]
@@ -66,7 +66,7 @@ Usage:
              [--event-decoder viterbi|sampled] [--event-candidates 128] [--event-x-beta 1]
              [--event-stability 0..1]
              [--profile-timing JSON_PATH] [--progress-log JSONL_PATH]
-             [--progress-interval 30] [--prefix PATH] [--force]
+             [--progress-interval 30] [--prefix PATH] [--gzip] [--force]
 
 Numerical baseline: DNA JC/HKY/GTR and AA LG/WAG, +Gk conditional means, +Rk FreeRate and +I;
 CPU double with independent BEAGLE verification, dated and undated DL/DLX/DTL/DTLX with sampling and ascertainment.
@@ -156,6 +156,10 @@ Input-seed result is retained; both joint starts share the evaluation cap.
 Eligible DTLX infer runs finish with all-root nonreversible NNI; --terminal-nni off
 returns the ordinary search tree. Root reporting is configured independently.
 evaluate preserves the tree and requires all gene substitution branch lengths.
+All input paths, including reconcile --run, accept gzip by the .gz suffix.
+--gzip requires --prefix and appends .gz to data files, including .run.json.
+Completion markers, locks, stdout and stderr stay plain. For --write-model,
+--profile-timing and --progress-log, only an explicit .gz suffix selects gzip.
 Optional --profile-timing writes all-generation wall times/counters to a separate JSON.
 infer --progress-log writes flushed JSONL snapshots every 30 seconds by default.
 It estimates remaining wall time for the active scan or branch pass when enough work has been measured.
@@ -195,6 +199,7 @@ aioi::ValidationOptions arguments(int argc, char** argv,aioi::AnalysisOptions* a
         if (name=="--loss-support-roots" || name=="--loss-support-draws" || name=="--loss-support-seed")
             name.erase(2,5); // Canonicalise legacy aliases before duplicate checking.
         if (!seen.insert(name).second) aioi::invalid("Duplicate option: " + name);
+        if(analysis && name=="--gzip") {analysis->gzip=true;continue;}
         // This opt-in is read from the recorded command line by run_analysis.
         if(analysis && name=="--freerate-restart") {
             if(std::string_view(argv[1])!="infer") aioi::unsupported("--freerate-restart is an infer option");

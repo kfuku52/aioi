@@ -1,4 +1,5 @@
-#include "aioi/output.hpp"
+#include "aioi/detail/gzip.hpp"
+#include "aioi/detail/streamed_output.hpp"
 #include "aioi/history_io.hpp"
 #include "aioi/reconciliation.hpp"
 #include "aioi/search.hpp"
@@ -6,7 +7,6 @@
 #include "aioi/error.hpp"
 #include <algorithm>
 #include <cmath>
-#include <fstream>
 #include <iostream>
 #include <set>
 #include <string_view>
@@ -136,23 +136,51 @@ Json legacy_state(const Json& run){
  const auto& rates=model.at("dtl_parameters");DtlParameters p{rates.at("duplication").number(),rates.at("transfer").number(),rates.at("loss").number()};auto g=parse_newick(run.at("outputs").at("gene_tree_newick").string(),false);
  return fixed_history_state(report.species_tree,g,report.quality,report.mapping,p,options.origin,options.ascertainment=="at-least-one",eta,options.reconciliation,run.at("scores").at("log_reconciliation").number(),options.species_units);
 }
+// Stream the already parsed document without building another serialized copy.
+// Keep Json::dump's ordering, escaping and numeric representation.
+void write_document(std::ostream& out,const Json& value) {
+    bool first=true;
+    if(const auto* object=std::get_if<Json::Object>(&value.value)) {
+        out<<'{';
+        for(const auto& [key,item]:*object) {
+            if(!first) out<<',';
+            first=false;
+            out<<json_string(key)<<':';
+            write_document(out,item);
+        }
+        out<<'}';
+    } else if(const auto* array=std::get_if<Json::Array>(&value.value)) {
+        out<<'[';
+        for(const auto& item:*array) {
+            if(!first) out<<',';
+            first=false;
+            write_document(out,item);
+        }
+        out<<']';
+    } else out<<value.dump();
+}
 }
 int restore_history(int argc,char** argv)try{
- std::filesystem::path run_path,prefix;bool force=false;std::set<std::string> seen;
- for(int i=2;i<argc;++i){std::string key=argv[i];if(!seen.insert(key).second)invalid("Duplicate reconcile option");if(key=="--force"){force=true;continue;}if(key!="--run"&&key!="--prefix")unsupported("Unsupported reconcile option: "+key);if(++i==argc)invalid("Missing reconcile option value");if(key=="--run")run_path=argv[i];else prefix=argv[i];}
- if(run_path.empty()||prefix.empty())invalid("reconcile requires --run and --prefix");
- std::ifstream saved(run_path,std::ios::binary);
- if(!saved) invalid("Cannot open saved run");
- std::string bytes;
- std::array<char,8192> chunk{};
- while(saved) {
-     saved.read(chunk.data(),chunk.size());
-     bytes.append(chunk.data(),static_cast<std::size_t>(saved.gcount()));
-     if(bytes.size()>detail::history_json_limit) throw Error(ExitCode::resource,"Saved run exceeds 384 MiB ceiling");
+ std::filesystem::path run_path;
+ detail::OutputPrefix prefix{};
+ bool force=false;
+ std::set<std::string> seen;
+ for(int i=2;i<argc;++i) {
+     std::string key=argv[i];
+     if(!seen.insert(key).second) invalid("Duplicate reconcile option: "+key);
+     if(key=="--force") {force=true;continue;}
+     if(key=="--gzip") {prefix.gzip=true;continue;}
+     if(key!="--run" && key!="--prefix") unsupported("Unsupported reconcile option: "+key);
+     if(++i==argc || std::string_view(argv[i]).starts_with("--")) invalid("Missing value for "+key);
+     if(key=="--run") run_path=argv[i];
+     else prefix.base=argv[i];
  }
- if(saved.bad()) invalid("Cannot read saved run");
- const auto run_hash=sha256(bytes);
- auto run=bytes.starts_with("\xef\xbb\xbf")?detail::parse_history_json(bytes.substr(3)):detail::parse_history_json(bytes);
+ if(run_path.empty() || prefix.base.empty()) invalid("reconcile requires --run and --prefix");
+ const auto saved_path=std::filesystem::absolute(run_path).string();
+ std::string run_hash;
+ auto bytes=detail::read_bytes(run_path,&run_hash,detail::history_json_limit);
+ if(bytes.starts_with("\xef\xbb\xbf")) bytes.erase(0,3);
+ auto run=detail::parse_history_json(bytes);
  std::string{}.swap(bytes);
  if(run.at("schema_version").string()!="0.1.0"||run.at("software_name").string()!="aioi")unsupported("Unsupported saved run version/software");auto status=run.at("status").string();if(run.at("exit_code").number()!=(status=="success"?0:6))invalid("Saved run status/exit code mismatch");if((status!="success"&&status!="budget_exhausted")||!run.at("scores").at("feasible").boolean())invalid("Cannot restore a failed or infeasible run");
  if(run.at("model").at("dtl_mode").string()!="undated" ||
@@ -188,15 +216,39 @@ int restore_history(int argc,char** argv)try{
  const double tolerance=1e-10*std::max(1.0,std::abs(history.log_weight));
  if(!std::isfinite(difference)||difference>tolerance||history.log_weight>summed.log_likelihood+tolerance)
      throw Error(ExitCode::numerical,"Restored history failed independent replay");
- auto doc=detail::parse_history_json(history_document_json(s,g,history,p,origin,cond,eta,model));auto& trees=std::get<Json::Array>(std::get<Json::Object>(doc.value).at("trees").value);std::get<Json::Object>(trees[0].value)["branch_length_unit"]=state.at("species_units");std::get<Json::Object>(doc.value)["provenance"]=Json::Object{{"software",std::string("aioi")},{"saved_run_sha256",run_hash},{"inference_status",status},{"state_sha256",state_hash},{"refitted",false},{"side_histories",std::string("integrated_in_E")}};
- std::string events="event_id\ttype\tlower_node\tupper_node\tdonor_node\trecipient_node\tmarginalized_species\n";for(const auto& ev:doc.at("reconciliations").array()[0].at("events").array()){events+=ev.at("id").string()+"\t"+ev.at("type").string()+"\t"+ev.at("lower_node").string()+"\t"+ev.at("upper_node").string()+"\t"+(ev.contains("donor_node")?ev.at("donor_node").string():"")+"\t"+(ev.contains("recipient_node")?ev.at("recipient_node").string():"")+"\t"+(ev.contains("annotations")&&!ev.at("annotations").at("marginalized_species").null()?ev.at("annotations").at("marginalized_species").string():"")+"\n";}
- auto record=Json(Json::Object{{"kind",std::string("reconciliation_restoration")},{"schema_version",std::string("0.1.0")},{"inference_status",status},{"history_status",std::string("available")},{"saved_run_sha256",run_hash},{"state_sha256",state_hash},{"refitted",false},{"representative_counts",doc.at("reconciliations").array().front().at("summary").at("representative_counts")},{"log_reconciliation",summed.log_likelihood},{"replayed_log_weight",replay.log_weight},{"max_absolute_replay_difference",difference}}).dump();
- auto base=prefix.string();std::map<std::filesystem::path,std::string> outputs{{base+".latent_tree.nwk",canonical_newick(history.latent_tree,false)+"\n"},{base+".reconciliation.json",doc.dump()+"\n"},{base+".events.tsv",events},{base+".history.json",record+"\n"}};
- Json::Object inventory;for(const auto& [path,content]:outputs)inventory.emplace(path.filename().string(),sha256(content));auto marker=Json(Json::Object{{"kind",std::string("reconciliation_bundle")},{"schema_version",std::string("0.1.0")},{"inference_status",status},{"history_status",std::string("available")},{"files",inventory}}).dump();marker+="\n";std::vector<std::filesystem::path> protected_inputs{run_path};for(auto [key,input]:run.at("inputs").object()){(void)key;if(!input.null())protected_inputs.emplace_back(input.at("path").string());}
- std::vector<OutputFile> files;
- for(const auto& [path,content]:outputs) files.push_back({path,content});
- files.push_back({base+".completed.json",marker});
- write_output_bundle(files,base+".completed.json.writer-lock",force,protected_inputs);
+ auto doc=detail::parse_history_json(history_document_json(s,g,history,p,origin,cond,eta,model));auto& trees=std::get<Json::Array>(std::get<Json::Object>(doc.value).at("trees").value);std::get<Json::Object>(trees[0].value)["branch_length_unit"]=state.at("species_units");std::get<Json::Object>(doc.value)["provenance"]=Json::Object{{"software",std::string("aioi")},{"saved_run_path",saved_path},{"saved_run_sha256",run_hash},{"inference_status",status},{"state_sha256",state_hash},{"refitted",false},{"side_histories",std::string("integrated_in_E")}};
+ auto write_events=[&](std::ostream& out) {
+     out<<"event_id\ttype\tlower_node\tupper_node\tdonor_node\trecipient_node\tmarginalized_species\n";
+     for(const auto& ev:doc.at("reconciliations").array()[0].at("events").array()) {
+         out<<ev.at("id").string()<<'\t'<<ev.at("type").string()<<'\t'
+            <<ev.at("lower_node").string()<<'\t'<<ev.at("upper_node").string()<<'\t';
+         if(ev.contains("donor_node")) out<<ev.at("donor_node").string();
+         out<<'\t';
+         if(ev.contains("recipient_node")) out<<ev.at("recipient_node").string();
+         out<<'\t';
+         if(ev.contains("annotations") && !ev.at("annotations").at("marginalized_species").null())
+             out<<ev.at("annotations").at("marginalized_species").string();
+         out<<'\n';
+     }
+ };
+ auto record=Json(Json::Object{{"kind",std::string("reconciliation_restoration")},{"schema_version",std::string("0.1.0")},{"inference_status",status},{"history_status",std::string("available")},{"saved_run_path",saved_path},{"saved_run_sha256",run_hash},{"state_sha256",state_hash},{"refitted",false},{"representative_counts",doc.at("reconciliations").array().front().at("summary").at("representative_counts")},{"log_reconciliation",summed.log_likelihood},{"replayed_log_weight",replay.log_weight},{"max_absolute_replay_difference",difference}}).dump();
+ std::vector<std::filesystem::path> protected_inputs{run_path};
+ for(const auto& [key,input]:run.at("inputs").object()) {
+     if(!input.null()) protected_inputs.emplace_back(input.at("path").string());
+ }
+ detail::OutputHashes hashes;
+ auto marker=[&](std::ostream& out) {
+     out<<Json(Json::Object{{"kind",std::string("reconciliation_bundle")},{"schema_version",std::string("0.1.0")},
+         {"inference_status",status},{"history_status",std::string("available")},
+         {"files",Json::Object(hashes.begin(),hashes.end())}}).dump()<<'\n';
+ };
+ const std::vector<detail::StreamedOutputFile> files{
+     {prefix.data(".events.tsv"),write_events},
+     {prefix.data(".history.json"),[&](std::ostream& out){out<<record<<'\n';}},
+     {prefix.data(".latent_tree.nwk"),[&](std::ostream& out){out<<canonical_newick(history.latent_tree,false)<<'\n';}},
+     {prefix.data(".reconciliation.json"),[&](std::ostream& out){write_document(out,doc);out<<'\n';}},
+     {prefix.marker(),marker}};
+ detail::write_streamed_output_bundle(files,prefix.lock(),force,protected_inputs,prefix.opposite_paths(),&hashes);
  std::cout<<record<<'\n';return 0;
 }catch(const std::filesystem::filesystem_error& error){throw Error(ExitCode::resource,std::string("History filesystem operation failed: ")+error.what());}
 }

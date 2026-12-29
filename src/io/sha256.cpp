@@ -10,8 +10,6 @@ namespace {
 using State=std::array<std::uint32_t,8>;
 constexpr State initial_state={0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19};
 constexpr std::size_t block_size=64;
-constexpr std::size_t file_buffer_size=65536;
-static_assert(file_buffer_size%block_size==0);
 
 void compress(State& h,const char* bytes) {
     constexpr std::array<std::uint32_t,64> k={
@@ -60,30 +58,46 @@ std::string finish(State& h,std::string_view tail,std::uint64_t bytes) {
 }
 }
 
-std::string sha256(std::string_view text) {
-    State h=initial_state;
-    const auto size=text.size();
+detail::Sha256::Sha256():state_(initial_state) {}
+
+void detail::Sha256::update(std::string_view text) {
+    const auto pending=static_cast<std::size_t>(bytes_%block_size);
+    bytes_+=text.size();
+    if(pending) {
+        const auto count=std::min(block_size-pending,text.size());
+        std::copy_n(text.begin(),count,tail_.data()+pending);
+        if(pending+count<block_size) return;
+        compress(state_,tail_.data());
+        text.remove_prefix(count);
+    }
     while(text.size()>=block_size) {
-        compress(h,text.data());
+        compress(state_,text.data());
         text.remove_prefix(block_size);
     }
-    return finish(h,text,static_cast<std::uint64_t>(size));
+    std::copy(text.begin(),text.end(),tail_.begin());
+}
+
+std::string detail::Sha256::digest() const {
+    auto state=state_;
+    return finish(state,{tail_.data(),static_cast<std::size_t>(bytes_%block_size)},bytes_);
+}
+
+std::string sha256(std::string_view text) {
+    detail::Sha256 hash;
+    hash.update(text);
+    return hash.digest();
 }
 
 std::string sha256_file(const std::filesystem::path& path) {
     std::ifstream stream(path, std::ios::binary);
     if(!stream) invalid("Cannot hash input: "+path.string());
-    State h=initial_state;
-    std::uint64_t bytes=0;
-    std::array<char,file_buffer_size> chunk;
+    detail::Sha256 hash;
+    std::array<char,65536> chunk;
     while(true) {
         stream.read(chunk.data(),static_cast<std::streamsize>(chunk.size()));
         if(stream.bad() || (stream.fail() && !stream.eof())) invalid("Cannot read input for hashing: "+path.string());
-        const auto count=static_cast<std::size_t>(stream.gcount());
-        bytes+=static_cast<std::uint64_t>(count);
-        std::size_t offset=0;
-        for(;count-offset>=block_size;offset+=block_size) compress(h,chunk.data()+offset);
-        if(stream.eof()) return finish(h,{chunk.data()+offset,count-offset},bytes);
+        hash.update({chunk.data(),static_cast<std::size_t>(stream.gcount())});
+        if(stream.eof()) return hash.digest();
     }
 }
 }

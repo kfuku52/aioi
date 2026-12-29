@@ -47,6 +47,13 @@
       ],
       "excluded_provenance_source": "benchmark/linalg.cpp: MrBayes/PAUP notes; not compiled or shipped",
       "build_file_manifest": "docs/validation/beagle-candidate-selection-built-files-20261026.json"
+    },
+    {
+      "name": "zlib",
+      "source": "system",
+      "license": "Zlib",
+      "linked": true,
+      "build_configuration": "CMake FindZLIB, ZLIB::ZLIB. Version supplied by the platform."
     }
   ],
   "development_tools": [

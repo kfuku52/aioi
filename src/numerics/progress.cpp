@@ -1,4 +1,5 @@
 #include "aioi/detail/cpu_budget.hpp"
+#include "aioi/detail/gzip.hpp"
 #include "aioi/detail/nni_progress_timing.hpp"
 #include "aioi/progress.hpp"
 #include "aioi/error.hpp"
@@ -14,12 +15,14 @@
 #include <fcntl.h>
 #include <fstream>
 #include <iomanip>
+#include <limits>
 #include <mutex>
 #include <sstream>
 #include <thread>
 #include <unistd.h>
 #include <sys/resource.h>
 #include <sys/stat.h>
+#include <zlib.h>
 #ifdef __APPLE__
 #include <mach/mach.h>
 #endif
@@ -87,6 +90,7 @@ std::string timestamp() {
 }
 struct ProgressSession::Impl {
     std::unique_ptr<std::FILE,decltype(&std::fclose)> file{nullptr,&std::fclose};
+    std::unique_ptr<gzFile_s,decltype(&gzclose)> gzip{nullptr,&gzclose};
     std::mutex mutex;std::condition_variable changed;std::thread worker;
     Snapshot state,previous_record;bool stopping=false,failed=false,finished=false,have_previous=false;
     detail::NniProgressTiming nni_timing;
@@ -102,7 +106,9 @@ struct ProgressSession::Impl {
         if(fd<0) {if(errno==EEXIST) invalid("Progress output exists (use --force): "+path.string());throw Error(ExitCode::resource,"Cannot open progress log: "+path.string()+": "+std::strerror(errno));}
         struct stat info{};
         if(fstat(fd,&info)!=0||!S_ISREG(info.st_mode)) {::close(fd);invalid("Progress log must be a regular file");}
-        auto* stream=fdopen(fd,"w");if(!stream) {::close(fd);throw Error(ExitCode::resource,"Cannot open progress stream");}file.reset(stream);
+        if(detail::gzip_path(path)) gzip.reset(gzdopen(fd,"wb"));
+        else file.reset(fdopen(fd,"w"));
+        if(!file && !gzip) {::close(fd);throw Error(ExitCode::resource,"Cannot open progress stream");}
         write(state,"analysis_start");
         worker=std::thread([this] {
             try {
@@ -117,6 +123,15 @@ struct ProgressSession::Impl {
     }
     void disable() noexcept {
         try {std::lock_guard lock(mutex);failure();} catch(...) {/* A broken observer must not terminate inference. */}
+    }
+    bool write_line(std::string_view line) {
+        if(!gzip)
+            return std::fwrite(line.data(),1,line.size(),file.get())==line.size() && std::fflush(file.get())==0;
+        // Finish a member per snapshot so even a live reader sees complete
+        // records with CRCs. The next gzwrite starts another member.
+        return line.size()<=std::numeric_limits<int>::max() &&
+               gzwrite(gzip.get(),line.data(),static_cast<unsigned>(line.size()))==static_cast<int>(line.size()) &&
+               gzflush(gzip.get(),Z_FINISH)==Z_OK;
     }
     void write(const Snapshot& value,std::string_view event) noexcept {
         if(failed) return;
@@ -165,7 +180,7 @@ struct ProgressSession::Impl {
             } else out<<"null";
             const auto rss=resident_bytes(),peak=peak_bytes();
             out<<",\"rss_bytes\":"<<(rss?std::to_string(*rss):"null")<<",\"peak_rss_bytes\":"<<(peak?std::to_string(*peak):"null")<<"}\n";
-            const auto line=out.str();if(std::fwrite(line.data(),1,line.size(),file.get())!=line.size()||std::fflush(file.get())!=0) {failure();return;}
+            if(!write_line(out.view())) {failure();return;}
             previous_record=value;have_previous=true;
         } catch(...) {failure();}
     }
@@ -175,6 +190,8 @@ struct ProgressSession::Impl {
     ~Impl() {
         {std::lock_guard lock(mutex);stopping=true;if(!finished) {state.action=std::uncaught_exceptions()>exceptions?"exception":"session_closed";write(state,"aborted");}}
         changed.notify_all();if(worker.joinable()) worker.join();
+        if(gzip && gzclose(gzip.release())!=Z_OK) failure();
+        if(file && std::fclose(file.release())!=0) failure();
     }
 };
 ProgressSession::ProgressSession(const std::filesystem::path& path,double interval,std::size_t cap,bool force)

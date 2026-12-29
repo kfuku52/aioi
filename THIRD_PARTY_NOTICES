@@ -18,6 +18,10 @@ The generated CPU plugin declaration and definition return Plugin*,
 matching the dynamic loader function type; a compile-time type assertion
 guards that contract. The pinned upstream archive remains unchanged.
 
+aioi links the system zlib library for gzip input and output.
+Copyright Jean-loup Gailly and Mark Adler. zlib license.
+The project does not bundle zlib source or binaries.
+
 Other linked dependencies are the C++ standard library and OS runtime.
 CMake and optional development-only Python oracles are not runtime dependencies.
 No nwkit, binding, Rust or GPL/AGPL product source is linked in the final subset.
