@@ -1,3 +1,14 @@
+## 30 December 2026 JST · DTL work near a cut · 0.1.74-dev
+
+[Split the expensive targets near the cut and share the pruned path](validation/dtl-cut-scheduling-20261230.md)
+with coefficient rows in traversal order. M4/M6, parts of RQ-05–06,
+RQ-08–12, RQ-14 and RQ-20. The two stages each matched all 798,978,972
+Linux placement scores and passed Mac 121/121, Shirokane 92/92 and
+560/560 fresh five-method fits. In eight pairs with unchanged trees,
+likelihoods and traces, exclusive search fell about 20%. Overall
+elapsed time fell 7.19% on the GTR+R4 first round and 1.86% in the
+LG+R4 prefix where CPU rose 0.27%. The runs used a fixed root and η.
+
 ## 30 December 2026 JST · Ordered AVX-512 DTL sums · 0.1.74-dev
 
 [Keep eight DTL sums in one AVX-512 register](validation/dtl-ordered-avx512-20261230.md)

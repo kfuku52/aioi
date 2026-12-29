@@ -1039,6 +1039,7 @@ void weighted_targets() {
     const auto &used = timing.counters()[static_cast<std::size_t>(TimingCounter::spr_dtl_weighted_targets)];
     const auto &saved_rows = timing.counters()[static_cast<std::size_t>(TimingCounter::spr_dtl_outside_rows)];
     const auto &rejoins = timing.counters()[static_cast<std::size_t>(TimingCounter::spr_dtl_outside_rejoins)];
+    const auto &paths = timing.counters()[static_cast<std::size_t>(TimingCounter::spr_dtl_path_reuses)];
     allocation::owner = true;
     std::vector<SprMove> moves(width);
     for (unsigned pass = 0; pass < 2; ++pass) {
@@ -1089,6 +1090,7 @@ void weighted_targets() {
         }
     }
 
+    check(!paths, "Unexpected path sharing on a cold or memory-planned refill");
     // Consume an ordinary cold refill, a complete wide one and a short
     // final refill. A scalar suffix must remain available to the caller.
     constexpr std::size_t blocks = 10, tail = 682;
@@ -1122,6 +1124,8 @@ void weighted_targets() {
         }
         const auto expected = b == 0 ? width : b == 1 ? 8 * width : b == blocks - 1 ? width + tail : 0;
         check(charged - before == expected, "Unexpected wide SPR refill size");
+        if (b <= 1)
+            check((paths > 0) == (b && reusable_controls()), "Wrong warm pruned path dispatch");
     }
     for (std::size_t i = 0; i < tail; ++i)
         check(late.next_deferred() && !wide.next(late.move(), allowance), "Wide SPR swallowed a scalar tail");

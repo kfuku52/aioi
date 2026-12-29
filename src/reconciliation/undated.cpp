@@ -1798,6 +1798,11 @@ struct detail::SprDtlNeighborhood::Workspace {
     struct GraftWeights {
         std::unique_ptr<double[]> values;
         std::vector<CutMeans> cuts;
+        // The stack visits the right child first. Adjacent visits should
+        // stream the coefficient rows even after many topology changes.
+        double *row(std::size_t rank, std::size_t width) const {
+            return values.get() + rank * width;
+        }
     };
     std::unique_ptr<GraftWeights> graft_weights;
 
@@ -1857,13 +1862,13 @@ struct detail::SprDtlNeighborhood::Workspace {
                 prepare_cut_means(rows[i], table->cuts[i], sum);
             }
             std::vector<double> decoded;
-            for (auto id : order) {
-                if (id % 64 == 0 && stop(0))
+            for (auto id : sequence) {
+                if (rank[id] % 64 == 0 && stop(0))
                     return;
                 if (!outside[id].ready())
                     continue;
                 const auto rhs = outside_source(outside_values(outside[id], decoded), rows[ids[id]]);
-                std::copy(rhs.begin(), rhs.end(), table->values.get() + id * states);
+                std::copy(rhs.begin(), rhs.end(), table->row(rank[id], states));
             }
             graft_weights = std::move(table);
         } catch (const std::bad_alloc &) {
@@ -1888,7 +1893,7 @@ struct detail::SprDtlNeighborhood::Workspace {
     }
 
     double weighted_target(NodeId target, const Row &cut, const CutMeans &means) const {
-        const auto *g = graft_weights->values.get() + target * states;
+        const auto *g = graft_weights->row(rank[target], states);
         const auto dot = weighted_dot(g, cut.inside.values.data());
         if (!means.count)
             return dot;
@@ -2505,9 +2510,19 @@ struct detail::SprDtlNeighborhood::Workspace {
         // Mutable per-lane scratch is overwritten before every solve. A new block may retry the same cursor after
         // an allocation failure.
         cancelled.store(false, std::memory_order_relaxed);
+        // A plan is thread-local. Decide which rows may outlive a solve
+        // on the calling thread, before dispatching the block.
+        const bool reuse_rhs = !MemoryBudget::current();
+        const bool weighted = graft_weights && reuse_rhs && RefillWorkers::default_controls();
+        struct PrunedPath {
+            std::once_flag once;
+            std::vector<Row> rows;
+        };
         struct Group {
             NodeId cut, anchor;
             std::size_t begin, end;
+            PrunedPath *path = nullptr;
+            bool near_cut = false;
         };
         auto lca = [&](NodeId a, NodeId b) {
             while (depth[a] > depth[b])
@@ -2525,6 +2540,20 @@ struct detail::SprDtlNeighborhood::Workspace {
         std::vector<Group> groups;
         std::vector<bool> anchor_needed(tree.nodes.size()), path_needed(tree.nodes.size());
         const auto targets_per_worker = std::max<std::size_t>(1024, (moves.size() + lanes - 1) / lanes);
+        // Near the cut, changed siblings force fresh outside solves.
+        // Give those targets smaller groups. Share the inside path to
+        // avoid paying for those extra groups at every ancestor.
+        constexpr std::size_t min_cut = 4096, reach = 768, near_width = 384;
+        std::unique_ptr<PrunedPath[]> paths;
+        std::size_t path_count = 0, path_reuses = 0, rows_left = 0;
+        if (weighted && repeated_stream && moves.size() >= 32768) {
+            try {
+                paths = std::make_unique<PrunedPath[]>(moves.size() / min_cut);
+                rows_left = (16u * 1024 * 1024) / (sizeof(Row) + 2 * states * sizeof(double));
+            } catch (const std::bad_alloc &) {
+                // Ordinary groups need no shared storage.
+            }
+        }
         for (std::size_t begin = 0; begin < moves.size();) {
             const auto cut = moves[begin].pruned;
             const auto parent = *tree.nodes[cut].parent;
@@ -2540,16 +2569,48 @@ struct detail::SprDtlNeighborhood::Workspace {
             const auto anchor = lca(sequence[lowest], sequence[highest]);
             // An unrestricted block can hold thousands of targets for one cut.
             // Split the work while retaining the same anchor and score order.
-            for (auto first = begin; first < end;) {
-                const auto last = first + std::min(targets_per_worker, end - first);
-                groups.push_back({cut, anchor, first, last});
-                first = last;
+            const auto path_length = depth[grandparent] - depth[anchor] + 1;
+            if (paths && end - begin >= min_cut && path_length <= rows_left) {
+                auto *shared = &paths[path_count++];
+                rows_left -= path_length;
+                const auto initial = groups.size();
+                const auto near = [&](std::size_t j) {
+                    const auto x = rank[cut], y = rank[moves[j].target];
+                    return std::max(x, y) - std::min(x, y) < reach;
+                };
+                for (auto first = begin; first < end;) {
+                    const bool close = near(first);
+                    auto last = first + 1;
+                    while (last < end && near(last) == close)
+                        ++last;
+                    const auto limit = close ? near_width : block_size;
+                    const auto count = (last - first + limit - 1) / limit;
+                    const auto width = (last - first + count - 1) / count;
+                    while (first < last) {
+                        const auto until = first + std::min(width, last - first);
+                        groups.push_back({cut, anchor, first, until, shared, close});
+                        first = until;
+                    }
+                }
+                path_reuses += groups.size() - initial - 1;
+            } else {
+                for (auto first = begin; first < end;) {
+                    const auto last = first + std::min(targets_per_worker, end - first);
+                    groups.push_back({cut, anchor, first, last});
+                    first = last;
+                }
             }
             anchor_needed[anchor] = true;
             for (auto p = std::optional<NodeId>{anchor}; p && !path_needed[*p]; p = tree.nodes[*p].parent)
                 path_needed[*p] = true;
             begin = end;
         }
+        if (path_reuses)
+            std::sort(groups.begin(), groups.end(), [](const Group &a, const Group &b) {
+                if (a.near_cut != b.near_cut)
+                    return a.near_cut;
+                return a.end - a.begin > b.end - b.begin;
+            });
         // Transpose the root likelihood through the unchanged part of the tree once.
         Inside top;
         top.values = factors[0]->solve_graft_transposed(config.q);
@@ -2572,10 +2633,6 @@ struct detail::SprDtlNeighborhood::Workspace {
         }
         std::vector<double> scores(moves.size(), negative_infinity);
         std::atomic_size_t next = 0;
-        // The budget is thread-local. Keep the original lifetime of the
-        // target RHS on every lane when the caller has a memory plan.
-        const bool reuse_rhs = !MemoryBudget::current();
-        const bool weighted = graft_weights && reuse_rhs && RefillWorkers::default_controls();
         std::array<std::size_t, max_lanes> weighted_counts{}, rejoin_counts{};
         if (dots)
             std::fill_n(dots->pending.get(), moves.size(), 0.);
@@ -2611,14 +2668,31 @@ struct detail::SprDtlNeighborhood::Workspace {
                 auto child = [&](NodeId v) { return v == parent ? sibling : v; };
                 // Recompute only the inside rows between the suppressed parent and the anchor.
                 std::vector<Row> path;
-                path.reserve(depth[grandparent] - depth[anchor] + 1);
-                for (auto v = grandparent;; v = *tree.nodes[v].parent) {
-                    const auto &c = tree.nodes[v].children;
-                    path.push_back(join(*down[child(c[0])], *down[child(c[1])], local));
-                    down[v] = &path.back();
-                    if (v == anchor)
-                        break;
-                }
+                const auto build_path = [&] {
+                    path.reserve(depth[grandparent] - depth[anchor] + 1);
+                    for (auto v = grandparent;; v = *tree.nodes[v].parent) {
+                        const auto &c = tree.nodes[v].children;
+                        path.push_back(join(*down[child(c[0])], *down[child(c[1])], local));
+                        down[v] = &path.back();
+                        if (v == anchor)
+                            break;
+                    }
+                };
+                if (group.path) {
+                    // Publish only the complete path. If joining a row
+                    // throws, a retry starts with its own empty vector.
+                    std::call_once(group.path->once, [&] {
+                        build_path();
+                        group.path->rows.swap(path);
+                    });
+                    auto v = grandparent;
+                    for (const auto &row : group.path->rows) {
+                        down[v] = &row;
+                        if (v != anchor)
+                            v = *tree.nodes[v].parent;
+                    }
+                } else
+                    build_path();
                 for (auto j = group.begin; j < group.end; ++j) {
                     auto id = moves[j].target;
                     target[id] = j;
@@ -2762,6 +2836,7 @@ struct detail::SprDtlNeighborhood::Workspace {
                          std::accumulate(weighted_counts.begin(), weighted_counts.end(), std::size_t{}));
             timing_count(TimingCounter::spr_dtl_outside_rejoins,
                          std::accumulate(rejoin_counts.begin(), rejoin_counts.end(), std::size_t{}));
+            timing_count(TimingCounter::spr_dtl_path_reuses, path_reuses);
         }
         return {std::move(scores), ascertainment, worker_count};
     }

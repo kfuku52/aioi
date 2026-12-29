@@ -1,3 +1,71 @@
+## 30 December 2026 JST · Parallel scoring near the cut
+
+The [paired validation](validation/dtl-cut-scheduling-20261230.md) used a separate
+[registered five-method control](../benchmarks/generax/README.md)
+with the installed Mac Release aioi 0.1.74-dev and GeneRax 2.1.3.
+`benchmarks/generax/fair_compare.py --aioi <installed> --generax <2.1.3> --no-import`
+completed 560/560 fresh fits on 112 common inputs in 20 families.
+Reused, missing, failed, partial and timed-out fits were all zero.
+All saved trees matched their recorded hashes. All 560 tree hashes,
+objectives, fitted η values and accuracy records matched the 0.1.74-dev
+decoded-input control.
+
+| Method | Success | RF | Quartet error | Wall s | Peak RSS MiB | η MAE |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 112/112 | 0.1300 | 0.0628 | 0.3113 | 11.0392 | — |
+| GeneRax DTL | 112/112 | 0.0981 | 0.0466 | 0.3106 | 11.0935 | — |
+| aioi DL | 112/112 | 0.1336 | 0.0667 | 0.4554 | 7.6146 | — |
+| aioi DTL | 112/112 | 0.1046 | 0.0510 | 0.4388 | 7.7832 | — |
+| aioi DTLX | 112/112 | 0.0866 | 0.0426 | 1.1052 | 9.6288 | 0.1716 |
+
+These family-weighted means use shared Apple M2 Max hardware, DNA JC,
+ML, common NJ starts, nominal SPR radius five and one worker. RF is
+normalized and unrooted. η MAE covers cases with known truth. The
+60 s wall ceilings per fit allow different work and elapsed time.
+aioi has 500,000 evaluations, up to 100 rounds and K = 24.
+This is the integrated build, including the LG and endpoint changes.
+The eight-worker path is inactive on the small controls.
+
+SHA-256 digests for this check
+
+- aioi `61a8dc1deb90fedf43320074cf5e740af3dc920a239b38854de96051894a83c5`
+- CPU plugin `20d8d9e0afed5980ef3903b31552b81958bcd9319922e805c48dc9ae8501ac43`
+- Protocol `4c02c6bb98955ad39e5eca67100d12af364a20ded736e8d184e805796cc33a2c`
+
+## 30 December 2026 JST · DTL coefficient storage order
+
+The [paired validation](validation/dtl-cut-scheduling-20261230.md) used a separate
+[registered five-method control](../benchmarks/generax/README.md)
+with the installed Mac Release aioi 0.1.74-dev and GeneRax 2.1.3.
+`benchmarks/generax/fair_compare.py --aioi <installed> --generax <2.1.3> --no-import`
+completed 560/560 fresh fits on 112 common inputs in 20 families.
+Reused, missing, failed, partial and timed-out fits were all zero.
+All saved trees matched their recorded hashes. All 560 tree hashes,
+objectives, fitted η values and accuracy records matched the 0.1.74-dev
+decoded-input control.
+
+| Method | Success | RF | Quartet error | Wall s | Peak RSS MiB | η MAE |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 112/112 | 0.1300 | 0.0628 | 0.3221 | 11.0408 | — |
+| GeneRax DTL | 112/112 | 0.0981 | 0.0466 | 0.3300 | 11.0950 | — |
+| aioi DL | 112/112 | 0.1336 | 0.0667 | 0.5067 | 7.6189 | — |
+| aioi DTL | 112/112 | 0.1046 | 0.0510 | 0.4607 | 7.8319 | — |
+| aioi DTLX | 112/112 | 0.0866 | 0.0426 | 1.1959 | 9.8064 | 0.1716 |
+
+These family-weighted means use shared Apple M2 Max hardware, DNA JC,
+ML, common NJ starts, nominal SPR radius five and one worker. RF is
+normalized and unrooted. η MAE covers cases with known truth. The
+60 s wall ceilings per fit allow different work and elapsed time.
+aioi has 500,000 evaluations, up to 100 rounds and K = 24.
+The installed build includes the sequence and cursor trials. The
+large coefficient table stays inactive in this small-tree control.
+
+SHA-256 digests for this check
+
+- aioi `7ffb4d035ebce49f116f016c28bddb7b45f6909659d8989e77dbf07222f6f085`
+- CPU plugin `20d8d9e0afed5980ef3903b31552b81958bcd9319922e805c48dc9ae8501ac43`
+- Protocol `adfc292947b96acbd8335b99f4e5e555c006e48463a75d0dca02502abbd4dad4`
+
 ## 30 December 2026 JST · AVX-512 graft products in the original eight lanes
 
 The [paired validation](validation/dtl-ordered-avx512-20261230.md) used a separate

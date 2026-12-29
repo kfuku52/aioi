@@ -43,7 +43,8 @@ constexpr std::array counter_names{
     "spr_sister_reuses",
     "spr_impossible_sequences","spr_neutral_sequences",
     "spr_lg_early_targets","spr_reused_scale_blocks","spr_dtl_dot_hits","spr_dtl_source_hits",
-    "dtl_spr_gap_hits","spr_dtl_weighted_targets","spr_dtl_outside_rows","spr_dtl_outside_rejoins"};
+    "dtl_spr_gap_hits","spr_dtl_weighted_targets","spr_dtl_outside_rows","spr_dtl_outside_rejoins",
+    "spr_dtl_path_reuses"};
 static_assert(phase_names.size()==static_cast<std::size_t>(TimingPhase::count));
 static_assert(counter_names.size()==static_cast<std::size_t>(TimingCounter::count));
 }
