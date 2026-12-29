@@ -1065,9 +1065,18 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         };
     }
 
+    void index_subtrees() {
+        subtree_begin=position;
+        for(auto id:order) if(!tree.nodes[id].leaf())
+            subtree_begin[id]=subtree_begin[tree.nodes[id].children.front()];
+    }
+
     bool prepare_source_bank(std::size_t blocks) {
         if(source_bank.rows) return true;
-        constexpr std::size_t budget=6ull<<30;
+        constexpr std::size_t limit=6ull<<30;
+        const auto index_bytes=position.size()*sizeof(std::size_t);
+        if(index_bytes>=limit) return false;
+        const auto budget=limit-index_bytes;
         using Slot=typename SourceBank::Slot;
         if(!blocks || !internal_nodes || blocks>budget/sizeof(Slot)/order.size()) return false;
         const auto entries=blocks*order.size();
@@ -1080,8 +1089,10 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         try {
             std::vector<Slot> index(entries);
 #ifdef AIOI_TEST_SPR_PANEL_PROBE
-            if(auto* probe=panel_test::Probe::active) probe->allocate_source(rows*sizeof(Site<States>)+entries*sizeof(Slot));
+            if(auto* probe=panel_test::Probe::active)
+                probe->allocate_source(rows*sizeof(Site<States>)+entries*sizeof(Slot)+index_bytes);
 #endif
+            index_subtrees();
             source_bank.rows=std::make_unique_for_overwrite<Site<States>[]>(rows);
             source_bank.index=std::move(index);
             source_bank.half_left=extra;
@@ -1091,6 +1102,34 @@ struct SprSequenceLikelihood::Workspace final:Impl {
 
     bool needs_midpoint(NodeId id,bool full_only,std::span<const unsigned char> live) const {
         return !full_only && (half_needed.empty() || half_needed[id]) && (live.empty() || live[id]);
+    }
+
+    // The sparse walk marks both cut children and every surviving target.
+    // An unmarked subtree off all those paths contributes only its full
+    // root projection. Drop its entire interval on a published hit, even
+    // when it was too small to qualify as a saved region. Previously
+    // restored intervals contain no live edge either.
+    void trim_source_walk(std::size_t bid,std::vector<NodeId>& visit,
+                          std::span<const unsigned char> live) const {
+        const auto* slots=source_bank.index.data()+bid*order.size();
+        std::size_t kept=0,after_live=0;
+        for(auto id:visit) {
+            if(live[id]) after_live=position[id]+1;
+            if(slots[id].full<source_bank.ready && after_live<=subtree_begin[id]) {
+                while(kept && position[visit[kept-1]]>=subtree_begin[id]) {
+                    --kept;
+#ifdef AIOI_TEST_SPR_PANEL_PROBE
+                    if(auto* probe=panel_test::Probe::active; probe && probe->fault==panel_test::Probe::source_view) {
+                        const auto omitted=visit[kept];
+                        probe->omitted_tips+=tree.nodes[omitted].leaf();
+                        probe->mark_hit(active_full+omitted*block,block);
+                        probe->mark_hit(active_half+omitted*block,block);
+                    }
+#endif
+                }
+            } else visit[kept++]=id;
+        }
+        visit.resize(kept);
     }
 
     // Only the coordinator assigns slots. Until both preparation dispatches
@@ -2531,9 +2570,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             // interval index is complete.
             if(cache_sparse_outside && full_only && spans==(patterns.masks.size()+block-1)/block &&
                rows+internal_nodes*block<=budget/sizeof(Site<States>)/spans) {
-                subtree_begin=position;
-                for(auto id:order) if(!tree.nodes[id].leaf())
-                    subtree_begin[id]=subtree_begin[tree.nodes[id].children.front()];
+                index_subtrees();
                 cached_outside=std::make_unique_for_overwrite<Site<States>[]>(spans*internal_nodes*block);
             }
         } catch(const std::bad_alloc&) {
@@ -2598,9 +2635,11 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         // projection cache. One-panel probes retain the normal workspace.
         // Prefer the smaller subtree cache on eligible LG panels.
         if(lg_panel && regions.empty()) {
-            // Per-target checks can descend into restored regions. Keep their
-            // interior scales only if the entire bounded cache fits.
-            if(zero_classes) prepare_scale_cache();
+            // Per-target checks with a zero rate can descend into restored
+            // regions. The ordinary transfer guard also reads the same
+            // source path scales on every panel, even with positive rates.
+            // Keep a complete, bounded table or use the block fallback.
+            if(zero_classes || (transfer_lg && requested_workers==8)) prepare_scale_cache();
             try {prepare_regions();}
             catch(const std::bad_alloc&) {
                 regions.clear();
@@ -2951,6 +2990,9 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                             offset+=width;
                         }
                         sparse.insert(sparse.end(),order.data()+cursor,order.data()+order.size());
+                        // A fresh scale pass still reads every visited row.
+                        if constexpr(States==20)
+                            if(reuse_source && (!measuring || reuse_scales)) trim_source_walk(bid,sparse,live);
                         visit=sparse;
                         midpoints=live;
                     }

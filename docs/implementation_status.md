@@ -1,3 +1,14 @@
+## 30 December 2026 JST · Repeated LG transfer panels · 0.1.74-dev
+
+[Reuse path scales and omit inactive source intervals](validation/lg-inactive-source-20261230.md)
+when the saved root is published and the subtree contains no live edge.
+M1/M4/M6, parts of RQ-04–06, RQ-08–12, RQ-14 and RQ-20. The two
+stages each passed Mac 121/121, Shirokane 92/92 and 560/560 fresh
+five-method controls. In four paired 10k LG+R4 prefixes the combined
+change saved 23.03% elapsed and 16.94% CPU at 0.113 GiB higher peak RSS.
+All 24 Linux and eight Mac fits reached their evaluation budgets with
+paired scores and trees unchanged. Convergence was outside these runs.
+
 ## 30 December 2026 JST · DTL reference coverage · 0.1.74-dev
 
 [Sharing the unused coefficient allowance](validation/dtl-coverage-20261230.md)

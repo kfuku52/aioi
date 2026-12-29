@@ -20,6 +20,7 @@ struct Probe {
     // completed exact pass, including only real sites in a partial block.
     std::size_t restored_sites=0;
     std::size_t source_bytes=0;
+    std::size_t omitted_tips=0;
     std::atomic_size_t full_hits=0,full_builds=0,half_hits=0,half_builds=0;
     std::size_t range_lanes=0,source_lanes=0,cut_lanes=0;
     bool bank=false,shared=false,indexed=false,denied=false;
@@ -59,7 +60,8 @@ struct Probe {
         const bool index=bank && bytes==nodes*sizeof(std::size_t);
         shared|=index;
         const bool table=bytes>=nodes*patterns && bytes<=(nodes+15)*patterns;
-        const bool all_scales=bytes==nodes*patterns*2*sizeof(int);
+        // Large transfer panels pad the last set of path scales to eight sites.
+        const bool all_scales=bytes==nodes*((patterns+7)/8*8)*2*sizeof(int);
         indexed|=bytes==nodes*2*sizeof(aioi::NodeId);
         if(!denied && (fault==scales || (fault==hints && table) || (fault==scale_cache && all_scales) ||
                        (fault==components && indexed) ||

@@ -1580,8 +1580,11 @@ void source_generation(Tree tree,const Patterns& patterns,std::span<const SprMov
         require(!probe.source_bytes && probe.full_hits && probe.restored_sites &&
                 (pass ? !probe.full_builds && probe.half_hits : probe.full_builds && probe.half_builds),
                 "Wrong source coverage after a change of active targets");
-        if(pass) std::cout<<"Warm source sites with untouched scratch full="<<probe.full_hits
-                          <<" midpoint="<<probe.half_hits<<'\n';
+        if(pass) {
+            require(probe.omitted_tips,"Warm LG walk still projected every tip");
+            std::cout<<"Warm source sites with untouched scratch full="<<probe.full_hits
+                     <<" midpoint="<<probe.half_hits<<" omitted tips="<<probe.omitted_tips<<'\n';
+        }
     }
 }
 
@@ -1953,6 +1956,23 @@ void transfer_lg(const Fixture& x,bool zero_class) {
         }
         require(finite==1 && conflict==1 && pruned==2,"Missing mixed-edge guard coverage");
     }
+    if(!zero_class) {
+        // A positive-rate panel with a partial last block uses the same
+        // scale guard when the full table does not fit.
+        SprSequenceLikelihood fallback(tree,patterns,model,0,8);
+        require(fallback.enable_transfer_lg_screen(),"Missing positive-rate guard");
+        Probe probe(Probe::scale_cache,tree.nodes.size(),patterns.masks.size());
+        TimingSession session(true);
+        for(unsigned pass=0;pass<2;++pass) {
+            const auto values=fallback.filter(moves,floors).value();
+            require(probe.denied && values.size()==moves.size(),"Missing positive-rate scale fallback");
+            for(std::size_t j=0;j<values.size();++j)
+                require(values[j]?same(*values[j],exact[j]):std::isfinite(exact[j]) && exact[j]<floors[j],
+                        "Block scales changed a positive-rate placement");
+        }
+        require(!session.counters()[static_cast<std::size_t>(TimingCounter::spr_reused_scale_blocks)],
+                "Failed scale allocation published a table");
+    }
     {
         SprSequenceLikelihood fallback(tree,patterns,model,0,8);
         require(fallback.enable_transfer_lg_screen(),"Missing transfer fallback guard");
@@ -2004,9 +2024,9 @@ void transfer_lg(const Fixture& x,bool zero_class) {
                 values.size()==moves.size() && early>previous,"Wrong transfer LG dispatch");
         require(bool(probe.full_hits)==bool(pass) && bool(probe.half_hits)==bool(pass),
                 "Wrong transfer source reuse on protected targets or zero-rate classes");
-        if(!zero_class)
-            require(!timing.counters()[static_cast<std::size_t>(TimingCounter::spr_reused_scale_blocks)],
-                    "All-positive LG model used zero-class scale cache");
+        const auto reused=timing.counters()[static_cast<std::size_t>(TimingCounter::spr_reused_scale_blocks)];
+        require(reused==(pass?2u:0u)*((patterns.masks.size()+7)/8),
+                "Transfer guard did not reuse exactly the completed scale blocks");
         Ranks filtered;
         std::size_t conflicts=0,reopen=0;
         for(std::size_t j=0;j<moves.size();++j) {
