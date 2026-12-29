@@ -169,8 +169,13 @@ void Engine::emit(History& result) {
 
 History traceback_history(const Tree& s,const QualityResult& q,const std::map<std::string,std::string>& m,
                           DtlParameters p,const std::string& origin,bool cond,const Tree& g,double eta,
-                          std::size_t max_cells) try {
-    detail::history::Engine engine(s,q,m,p,origin,cond,g,eta,max_cells);
+                          std::size_t max_cells) {
+    return detail::traceback_history_scopes(s,q,m,p,origin,cond,g,eta,eta,max_cells);
+}
+
+History detail::traceback_history_scopes(const Tree& s,const QualityResult& q,const std::map<std::string,std::string>& m,
+    DtlParameters p,const std::string& origin,bool cond,const Tree& g,double within,double mixed,std::size_t max_cells) try {
+    detail::history::Engine engine(s,q,m,p,origin,cond,g,within,mixed,max_cells);
     History result;
     result.mapping=m;
     for(const auto& [name,item]:q.species) result.detection[name]=item.detection;

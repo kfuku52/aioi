@@ -57,7 +57,7 @@ struct Engine {
     const Tree& species;
     const Tree& observed;
     const std::size_t n;
-    const double eta;
+    const double within,mixed;
     const bool transfers;
     std::size_t cells=0;
     double z=0,bound=0;
@@ -76,9 +76,11 @@ struct Engine {
     std::size_t last=0;
 
     Engine(const Tree& s,const QualityResult& quality,const std::map<std::string,std::string>& mapping,
-           DtlParameters p,const std::string& origin,bool cond,const Tree& g,double x,std::size_t limit)
-        :species(s),observed(g),n(s.nodes.size()),eta(x),transfers(p.transfer!=0) {
-        cells=detail::checked_history_cells(s,g,eta,limit);
+           DtlParameters p,const std::string& origin,bool cond,const Tree& g,double w,double m,std::size_t limit)
+        :species(s),observed(g),n(s.nodes.size()),within(w),mixed(m),transfers(p.transfer!=0) {
+        if(!(within>=0 && within<=1 && mixed>=0 && mixed<=1)) invalid("Invalid history eta");
+        // Budget the full channel whenever either scope is active.
+        cells=detail::checked_history_cells(s,g,std::max(within,mixed),limit);
         const auto postorder=detail::derivation_postorder(s);
         const auto genes=detail::derivation_postorder(g);
         const auto sid=detail::derivation_node_ids(s,"S"),gid=detail::derivation_node_ids(g,"G");
@@ -275,6 +277,9 @@ private:
         return row;
     }
 
+    // All inverse resolutions have the direct parent's species union.
+    // The synthetic inner join is raw and never gets its own channel.
+    double eta(NodeId id) const {return rows[id].counts.size()==1 ? within : mixed;}
     struct Rotation {
         NodeId ab,first,remaining,other;
         unsigned resolution;
@@ -284,11 +289,11 @@ private:
         const auto side=(channel-1)/2,slot=(channel-1)%2;
         const auto ab=gc[id][side],remaining=gc[ab][1-slot];
         const unsigned eligible=1+!observed.nodes[remaining].leaf();
-        return {ab,gc[ab][slot],remaining,gc[id][1-side],slot+1,logp(eta/(2*eligible))};
+        return {ab,gc[ab][slot],remaining,gc[id][1-side],slot+1,logp(eta(id)/(2*eligible))};
     }
     double unchanged(NodeId id) const {
         const auto [a,b]=gc[id];
-        return logp(observed.nodes[a].leaf()&&observed.nodes[b].leaf()?1:1-eta);
+        return logp(observed.nodes[a].leaf()&&observed.nodes[b].leaf()?1:1-eta(id));
     }
     // Retain the scores needed to reconstruct a selected join and a single
     // channel byte per observed state. Discard each pair of temporary X1
@@ -298,7 +303,7 @@ private:
         if(observed.nodes[id].leaf()) {best=leaf(id,false);return;}
         const auto [a,b]=gc[id];
         best=join(rows[a],rows[b]);
-        if(eta==0) return;
+        if(eta(id)==0) return;
         const auto factor=unchanged(id);
         for(auto& score:best.score) score+=factor;
         best.channel.resize(n);

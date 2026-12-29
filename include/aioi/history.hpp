@@ -15,6 +15,11 @@ Json parse_history_json(const std::string&);
 // non-root children, across 1,999 species nodes, need 119,922,009 cells.
 inline constexpr std::size_t history_cell_limit=128000000;
 std::size_t checked_history_cells(const Tree&,const Tree&,double,std::size_t);
+// Fixed-state diagnostic in the same rate order as evaluate_x1_scopes.
+History traceback_history_scopes(const Tree&,const QualityResult&,const std::map<std::string,std::string>&,
+    DtlParameters,const std::string&,bool,const Tree&,double within,double mixed,std::size_t max_cells=history_cell_limit);
+DlReplayScore replay_history_scopes(const Tree&,const QualityResult&,const std::map<std::string,std::string>&,
+    DtlParameters,const std::string&,bool,const Tree&,double within,double mixed,const History&);
 }
 // Logical cells include every raw and outer X1 join. Persistent rows and
 // temporary species-by-species workspace have separate allocation limits.

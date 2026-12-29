@@ -40,7 +40,7 @@ struct Candidate {
     }
 };
 Candidate exhaustive(const Tree& s,const QualityResult& q,const std::map<std::string,std::string>& m,
-                     DtlParameters p,const Tree& g,double eta,const std::string& origin) {
+                     DtlParameters p,const Tree& g,double within,double mixed,const std::string& origin) {
     const auto sid=detail::derivation_node_ids(s,"S"),gid=detail::derivation_node_ids(g,"G");
     auto order=detail::derivation_postorder(s);
     std::sort(order.begin(),order.end(),[&](auto a,auto b){return sid[a]<sid[b];});
@@ -123,6 +123,7 @@ Candidate exhaustive(const Tree& s,const QualityResult& q,const std::map<std::st
         }
         const auto c=children(g.nodes[id],gid);
         v=join(inside[c[0]],inside[c[1]]);
+        const double eta=v.counts.size()==1 ? within : mixed;
         if(!g.nodes[c[0]].leaf()||!g.nodes[c[1]].leaf())
             for(auto& cell:v.cells) cell.weight+=eta==1?-std::numeric_limits<double>::infinity():std::log(1-eta);
         if(eta==0) continue;
@@ -150,14 +151,16 @@ void differential() {
     const auto g=parse_newick("(((a,b),(c,d)),((e,f),(g,h)));",false);
     QualityResult q;
     unsigned t=0,x=0,hidden=0;
-    for(const auto& placement:{"AFBEADCC","FFBBCCAA","ACDEBFAB","BCFAAAAF"}) {
+    for(const auto& placement:{"AFBEADCC","FFBBCCAA","ACDEBFAB","BCFAAAAF","AAAABAAA"}) {
         std::map<std::string,std::string> m;
         for(unsigned j=0;j<8;++j) m[std::string(1,static_cast<char>('a'+j))]=std::string(1,placement[j]);
         for(auto name:s.leaf_labels()) q.species[name].detection=1.;
-        for(double transfer:{0.,.09}) for(double eta:{0.,.3,.84,1.}) for(auto origin:{"uniform","crown"}) {
+        for(double transfer:{0.,.09}) for(auto origin:{"uniform","crown"})
+        for(auto [within,mixed]:{std::pair{0.,0.},{.3,.3},{.84,.84},{1.,1.},{0.,1.},{1.,0.},{.3,.84},{.84,.3}}) {
             const DtlParameters rates{.08,transfer,.04};
-            const auto expected=exhaustive(s,q,m,rates,g,eta,origin);
-            const auto r=traceback_history(s,q,m,rates,origin,true,g,eta);
+            const auto expected=exhaustive(s,q,m,rates,g,within,mixed,origin);
+            const auto r=within==mixed ? traceback_history(s,q,m,rates,origin,true,g,mixed) :
+                detail::traceback_history_scopes(s,q,m,rates,origin,true,g,within,mixed);
             std::map<NodeId,std::string> starts;
             for(const auto& b:r.blocks) starts.emplace(b.source,block(b.target,b.target_consumed,b.resolution));
             std::string path;
@@ -165,22 +168,23 @@ void differential() {
                 if(starts.contains(e.gene)) {path+=starts.at(e.gene);starts.erase(e.gene);}
                 path+=token(e.kind,e.species);
                 if(e.kind==HistoryKind::leaf) path+=r.latent_tree.nodes[e.gene].label;
-                if(eta>0 && transfer>0) {
+                if(mixed>0 && transfer>0) {
                     t+=e.kind==HistoryKind::transfer;
                     hidden+=e.kind==HistoryKind::hidden_transfer;
                 }
             }
-            if(transfer>0 && eta>0) x+=static_cast<unsigned>(r.blocks.size());
+            if(transfer>0 && mixed>0) x+=static_cast<unsigned>(r.blocks.size());
             require(path==expected.path && expected.weight==r.log_unconditional,"Ordered exhaustive winner mismatch");
-            require(traceback_history(s,q,m,rates,origin,true,g,eta,r.cells).log_weight==r.log_weight,
+            require(detail::traceback_history_scopes(s,q,m,rates,origin,true,g,within,mixed,r.cells).log_weight==r.log_weight,
                     "Exact logical cell limit did not admit history");
-            const auto replay=replay_history(s,q,m,rates,origin,true,g,eta,r);
+            const auto replay=within==mixed ? replay_history(s,q,m,rates,origin,true,g,mixed,r) :
+                detail::replay_history_scopes(s,q,m,rates,origin,true,g,within,mixed,r);
             require(std::abs(replay.log_weight-r.log_weight)<1e-10,"Differential replay mismatch");
             if(!r.blocks.empty()) {
                 auto bad=r;
                 bad.blocks[0].boundary[2]=bad.blocks[0].target_consumed;
                 try {
-                    replay_history(s,q,m,rates,origin,true,g,eta,bad);
+                    detail::replay_history_scopes(s,q,m,rates,origin,true,g,within,mixed,bad);
                     throw std::runtime_error("Replay accepted wrong X1 boundary");
                 } catch(const Error& e) {require(e.code()==ExitCode::numerical,"Wrong X1 error");}
             }

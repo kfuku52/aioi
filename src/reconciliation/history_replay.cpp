@@ -24,7 +24,7 @@ long double label(const Counts& a,const Counts& b){long double out=0;for(auto [n
 // both exact sibling pairs at each rotation. This proves reconstruction
 // without hashes, materialized descendant sets or a search of H per block.
 long double check_channel(const Tree& g,const History& r,const std::vector<NodeId>& ho,
-                          double eta,const std::map<std::string,std::string>& mapping,
+                          double within,double mixed,const std::map<std::string,std::string>& mapping,
                           std::vector<long double>& labels) {
     const auto& h=r.latent_tree;
     const auto n=h.nodes.size();
@@ -68,6 +68,9 @@ long double check_channel(const Tree& g,const History& r,const std::vector<NodeI
         for(const auto& [name,k]:counts[b]) counts[id][name]+=k;
         counts[b].clear();
         if(raw[id]) continue;
+        // Recover the parent scope on H after merging both subtrees, even
+        // when one child was consumed. Unchanged channels use it too.
+        const double eta=counts[id].size()==1 ? within : mixed;
         const unsigned eligible=static_cast<unsigned>(!h.nodes[a].leaf())+!h.nodes[b].leaf();
         if(!blocks[id]) {
             if(eligible) channel+=logarithm(1-eta);
@@ -94,11 +97,15 @@ long double check_channel(const Tree& g,const History& r,const std::vector<NodeI
     return channel;
 }
 }
-DlReplayScore replay_history(const Tree& s,const QualityResult& quality,const std::map<std::string,std::string>& mapping,DtlParameters p,const std::string& origin,bool cond,const Tree& g,double eta,const History& r) try {
+DlReplayScore replay_history(const Tree& s,const QualityResult& quality,const std::map<std::string,std::string>& mapping,DtlParameters p,const std::string& origin,bool cond,const Tree& g,double eta,const History& r) {
+ return detail::replay_history_scopes(s,quality,mapping,p,origin,cond,g,eta,eta,r);
+}
+DlReplayScore detail::replay_history_scopes(const Tree& s,const QualityResult& quality,const std::map<std::string,std::string>& mapping,
+ DtlParameters p,const std::string& origin,bool cond,const Tree& g,double within,double mixed,const History& r) try {
  const auto so=detail::derivation_postorder(s),ho=detail::derivation_postorder(r.latent_tree);detail::derivation_postorder(g);const auto n=s.nodes.size();
  if(n>8000000/n)throw Error(ExitCode::resource,"Replay certificate exceeds cell ceiling");
  for(auto name:s.leaf_labels())check(quality.species.contains(name),"Replay missing species detection");for(auto name:r.latent_tree.leaf_labels())check(mapping.contains(name)&&quality.species.contains(mapping.at(name)),"Replay invalid leaf mapping");
- check(r.origin<n,"Replay unknown origin");for(auto x:{p.duplication,p.transfer,p.loss})check(x>=0&&std::isfinite(x),"Replay invalid propensity");check(eta>=0&&eta<=1,"Replay invalid eta");
+ check(r.origin<n,"Replay unknown origin");for(auto x:{p.duplication,p.transfer,p.loss})check(x>=0&&std::isfinite(x),"Replay invalid propensity");check(within>=0&&within<=1&&mixed>=0&&mixed<=1,"Replay invalid eta");
  // Build ancestry independently in postorder, where descendants of i
  // occupy one interval ending at i. With T=0 no recipient list is needed.
  std::vector<NodeId> first(n),end(n);
@@ -138,7 +145,7 @@ DlReplayScore replay_history(const Tree& s,const QualityResult& quality,const st
  check(converged,"Independent replay extinction did not reach certified tolerance");
  }
  std::vector<long double> labels(ho.size());
- const auto channel=check_channel(g,r,ho,eta,mapping,labels);
+ const auto channel=check_channel(g,r,ho,within,mixed,mapping,labels);
  long double weight=logarithm(q[r.origin])+channel;std::size_t index=0,terminals=0;std::vector<std::pair<NodeId,NodeId>> pending{{r.latent_tree.root,r.origin}};
  while(!pending.empty()){auto [gene,state]=pending.back();pending.pop_back();std::set<NodeId> visited;
   while(true){check(state<n&&visited.insert(state).second,"Replay repeated hidden state/cycle");check(index<r.events.size(),"Replay missing event");const auto& ev=r.events[index++];check(ev.gene==gene&&ev.species==state,"Replay event order mismatch");const auto& sn=s.nodes[state];const auto& hn=r.latent_tree.nodes[gene];
