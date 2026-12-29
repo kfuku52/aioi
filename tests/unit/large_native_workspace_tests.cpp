@@ -1,4 +1,7 @@
 #include "aioi/parameters.hpp"
+#include "aioi/detail/cpu_budget.hpp"
+#include "aioi/timing.hpp"
+#include "../../src/search/parallel_rescue.hpp"
 #include "aioi/sha256.hpp"
 #include <algorithm>
 #include <cmath>
@@ -545,8 +548,105 @@ void large_dna_topology_pattern_pairs() {
             throw std::runtime_error("Cached groups changed the ordered BEAGLE likelihood");
     }
 }
+void same_rescue(const aioi::SearchResult& a,const aioi::SearchResult& b) {
+    if(a.trace!=b.trace || a.score.sequence!=b.score.sequence || a.score.objective!=b.score.objective ||
+       a.score.reconciliation!=b.score.reconciliation || a.score.parameter_prior!=b.score.parameter_prior ||
+       a.score.ascertainment_correction!=b.score.ascertainment_correction ||
+       a.evaluations!=b.evaluations || a.evaluation_allowance!=b.evaluation_allowance ||
+       a.accepted_moves!=b.accepted_moves || a.branch_updates!=b.branch_updates ||
+       a.rescue_candidates!=b.rescue_candidates || a.root_moves!=b.root_moves || a.spr_moves!=b.spr_moves ||
+       a.root_candidates!=b.root_candidates || a.root_eta_evaluations!=b.root_eta_evaluations ||
+       a.topology_candidates!=b.topology_candidates || a.completed_neighborhoods!=b.completed_neighborhoods ||
+       a.rounds!=b.rounds || a.completed_rounds!=b.completed_rounds ||
+       a.budget_exhausted!=b.budget_exhausted || a.stop_reason!=b.stop_reason ||
+       aioi::canonical_newick(a.tree)!=aioi::canonical_newick(b.tree))
+        throw std::runtime_error("Parallel rescue changed the ordered search result");
+}
+
+void ordered_branch_rescue(unsigned tips,bool dna,bool spr,unsigned threads) {
+    using namespace aioi;
+    auto tree=parse_newick(subtree(0,tips)+";",false);
+    Alignment alignment;
+    alignment.datatype=dna?Datatype::dna:Datatype::aa;
+    alignment.sites=alignment.columns=8;
+    std::map<std::string,std::string> mapping;
+    for(unsigned i=0;i<tips;++i) {
+        const auto name="t"+std::to_string(i);
+        auto& row=alignment.masks[name];
+        row.assign(8,1u);
+        if(spr) {
+            if(i<6) row[i]=2u;
+            if(i<3) row[6]=2u;
+        } else if(i==0) row.front()=2u;
+        mapping[name]=i<tips/2?"A":"B";
+    }
+    const auto species=parse_newick("(A,B);",true);
+    QualityResult quality;
+    for(const auto& label:species.leaf_labels()) quality.species[label].detection=.9;
+    const auto substitution=make_substitution(parse_model(dna?"GTR+R4":"LG+R4",alignment.datatype),alignment.datatype);
+    auto run=[&](unsigned workers,std::size_t cap) {
+        TimingSession timing(true);
+        SequenceLikelihood seq(alignment,substitution,true,true);
+        if(dna) detail::enable_gtr_branch_root_fold(seq);
+        seq.set_model_fit_workers(threads);
+        UndatedDtl dtl(species,quality,mapping,{.1,0.,.2});
+        SearchModel model{seq,spr?&dtl:nullptr};
+        model.eta=spr?0.:.25;
+        model.eta_precision=.5;
+        model.eta_center=.2;
+        SearchOptions options;
+        options.max_evaluations=cap;
+        options.max_rounds=spr?8:1;
+        options.automatic_round_allowance=2048*tips;
+        options.topology_moves=spr?"spr":"nni";
+        options.spr_radius=2;
+        options.root_search=spr?"all":"adaptive";
+        options.spr_scoring_workers=workers;
+        options.candidate_refinements=3;
+        options.branch_iterations=3;
+        auto result=search_joint(tree,model,options);
+        if(seq.branch_rescore_workers_used()!=1 || result.spr_scoring_workers_used>workers)
+            throw std::runtime_error("Rescue exceeded the worker request or modified the owner");
+        const auto scopes=timing.counters()[static_cast<std::size_t>(TimingCounter::sequence_branch_scopes)];
+        if(scopes<result.rescue_candidates+options.candidate_refinements)
+            throw std::runtime_error("Lost ordered rescue branch timings");
+        near(seq.evaluate(result.tree),result.score.sequence);
+        return result;
+    };
+    constexpr std::size_t ample=2000000;
+    const auto serial=run(1,ample);
+    const auto parallel=run(threads,ample);
+    // These tiny alignments never launch scan or site helpers. Only final
+    // branch rescues can contribute to this concurrency on an ordered build.
+#if defined(__aarch64__) && defined(__apple_build_version__) && __clang_major__==21 && \
+    defined(NDEBUG) && defined(__OPTIMIZE__) && !defined(__FAST_MATH__)
+    if(!__has_feature(address_sanitizer) && detail::rescue_available_memory()>(2ULL<<30) &&
+       parallel.spr_scoring_workers_used!=threads/detail::rescue_team_size)
+        throw std::runtime_error("Eligible ordered rescue was not dispatched");
+#endif
+    if(serial.rescue_candidates<4 || !serial.root_candidates || !serial.branch_updates ||
+       serial.budget_exhausted || serial.spr_scoring_workers_used!=1 ||
+       (spr && (serial.evaluation_allowance>=ample || serial.topology_candidates<=2*(tips-2))))
+        throw std::runtime_error("Missing materialized rescue candidates");
+    same_rescue(serial,parallel);
+    if(dna && !spr) {
+        const auto cap=serial.evaluations-37;
+        const auto partial=run(threads,cap);
+        same_rescue(run(1,cap),partial);
+        if(!partial.budget_exhausted || partial.stop_reason!="max-evaluations" || partial.rescue_candidates<2)
+            throw std::runtime_error("Expected a partial final rescue candidate");
+        const detail::CpuBudget deadline(std::nullopt,detail::process_cpu_seconds,3600.);
+        const auto disabled=run(threads,ample);
+        if(disabled.spr_scoring_workers_used!=1) throw std::runtime_error("Wall-limited rescue launched workers");
+        same_rescue(serial,disabled);
+    }
+}
+
 }
 int main() {try {
+    ordered_branch_rescue(400,true,true,8);
+    ordered_branch_rescue(500,false,false,16);
+    ordered_branch_rescue(1000,true,false,8);
     tiny_fixed_r4_probabilities();
     mixed_gtr_fit_scales();
     large_root_scale_accuracy();

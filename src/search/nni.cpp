@@ -28,6 +28,14 @@
 #include "spr_clade.hpp"
 #include "clade_hierarchy.hpp"
 #include "native_lg_conflicts.hpp"
+#include "parallel_rescue.hpp"
+#if defined(__APPLE__)
+#include <mach/mach.h>
+#elif defined(__linux__)
+#include <cstdio>
+#include <sys/resource.h>
+#include <unistd.h>
+#endif
 #include <algorithm>
 #include <array>
 #include <atomic>
@@ -46,6 +54,8 @@
 #include <cfenv>
 #include <numeric>
 #include <variant>
+#include <ranges>
+#include <typeinfo>
 
 namespace aioi {
 double eta_regularization(double eta,double linear,double precision,double center) {
@@ -57,6 +67,36 @@ JointScore score_tree(const Tree& tree,SequenceLikelihood& sequence,const Reconc
     score.parameter_prior=eta_regularization(eta,penalty,precision,center);
     score.update_objective();return score;
 }
+// Snapshot for optional replicas only. Unknown headroom disables the batch.
+std::uint64_t detail::rescue_available_memory() {
+#if defined(__APPLE__)
+    const auto host=mach_host_self();
+    vm_statistics64_data_t stats{};
+    mach_msg_type_number_t count=HOST_VM_INFO64_COUNT;
+    const auto status=host_statistics64(host,HOST_VM_INFO64,reinterpret_cast<host_info64_t>(&stats),&count);
+    mach_port_deallocate(mach_task_self(),host);
+    if(status==KERN_SUCCESS)
+        return (std::uint64_t{stats.free_count}+stats.inactive_count)*vm_page_size;
+#elif defined(__linux__)
+    const auto pages=sysconf(_SC_AVPHYS_PAGES),bytes=sysconf(_SC_PAGESIZE);
+    if(pages<=0 || bytes<=0) return 0;
+    const auto page_bytes=static_cast<std::uint64_t>(bytes);
+    const auto available=static_cast<std::uint64_t>(pages)*page_bytes;
+    struct rlimit limit{};
+    if(getrlimit(RLIMIT_AS,&limit)!=0) return 0;
+    if(limit.rlim_cur==RLIM_INFINITY) return available;
+    // The first statm field counts virtual pages, including nonresident mappings.
+    auto* statm=std::fopen("/proc/self/statm","r");
+    if(!statm) return 0;
+    unsigned long long mapped_pages=0;
+    const auto fields=std::fscanf(statm,"%llu",&mapped_pages);
+    std::fclose(statm);
+    if(fields!=1) return 0;
+    return rescue_memory_headroom(available,limit.rlim_cur,mapped_pages,page_bytes);
+#endif
+    return 0;
+}
+
 namespace {
 // Candidate scores are computed one move at a time on the same tree. Two
 // five-node neighborhoods with no common node can be edited in either order.
@@ -921,34 +961,51 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
     ProgressSearch progress(result,model.reconciliation?(model.eta_penalty||model.eta_precision||options.mad_rooting?"penalized_joint_tree":"joint_tree_ml"):"sequence_ml");
     auto trace=[&](const std::string& action,std::size_t batch_size=0) {std::ostringstream out;out<<std::setprecision(17)<<"{\"schema_version\":\"0.1.0\",\"software_version\":" << json_string(software_version) << ",\"model_id\":\"search-cached-verified\",\"action\":"<<json_string(action)<<",\"evaluation\":"<<result.evaluations<<",\"objective\":";if(std::isfinite(result.score.objective)) out<<result.score.objective;else out<<"null";if(batch_size) out<<(action=="spr-batch"?",\"spr_count\":":",\"nni_count\":")<<batch_size;out<<"}";result.trace.push_back(out.str());progress_mark(action);};
     trace("initial");
-    auto stop_cpu=[&] {
+    auto stop_time=[](SearchResult& charges) {
         if(!detail::CpuBudget::expired()) return false;
-        result.budget_exhausted=true;result.stop_reason=detail::CpuBudget::stop_reason();
+        charges.budget_exhausted=true;charges.stop_reason=detail::CpuBudget::stop_reason();
         return true;
     };
+    auto stop_cpu=[&] {return stop_time(result);};
     if(stop_cpu()) return result;
-    auto evaluate=[&](const Tree& candidate,JointScore& score,const JointScore* same_topology=nullptr,const CandidateTreeView* view=nullptr,const double* sequence_score=nullptr,const ReconciliationScore* reconciled=nullptr) {
-        if(result.evaluations>=options.max_evaluations || detail::CpuBudget::expired()) {result.budget_exhausted=true;result.stop_reason=evaluation_limit_reason();return false;}
-        // Undated reconciliation does not depend on substitution branch lengths.
-        if(same_topology) {score=*same_topology;score.sequence=seq.evaluate(candidate);}
-        else if(view) {
+    auto can_evaluate=[&evaluation_limit_reason](SearchResult& charges,std::size_t limit) {
+        if(charges.evaluations<limit && !detail::CpuBudget::expired()) return true;
+        charges.budget_exhausted=true;charges.stop_reason=evaluation_limit_reason();
+        return false;
+    };
+    // The reconciliation, eta prior and ascertainment belong to this exact
+    // candidate. Only the sequence term and any MAD weight change on an edge.
+    auto verify_branches=[&options,&can_evaluate](SequenceLikelihood& workspace,SearchResult& charges,
+            std::size_t limit,const Tree& candidate,JointScore& score,const JointScore& baseline) {
+        if(!can_evaluate(charges,limit)) return false;
+        score=baseline;
+        score.sequence=workspace.evaluate(candidate);
+        if(options.mad_rooting) detail::apply_mad_root_weight(score,candidate);
+        else score.update_objective();
+        ++charges.evaluations;progress_poll();return true;
+    };
+    auto evaluate=[&](const Tree& candidate,JointScore& score,const CandidateTreeView* view=nullptr,const double* sequence_score=nullptr,const ReconciliationScore* reconciled=nullptr) {
+        if(!can_evaluate(result,options.max_evaluations)) return false;
+        if(view) {
             score.sequence=sequence_score?*sequence_score:seq.evaluate(*view);
             if(model.reconciliation) {const auto r=reconciled?*reconciled:model.reconciliation->evaluate(*view,model.eta);
                 score.reconciliation=r.log_likelihood;score.ascertainment_correction=r.log_ascertainment_correction;}
             score.parameter_prior=eta_regularization(model.eta,model.eta_penalty,model.eta_precision,model.eta_center);
         } else score=score_tree(candidate,seq,model.reconciliation,model.eta,model.eta_penalty,model.eta_precision,model.eta_center);
         if(options.mad_rooting) detail::apply_mad_root_weight(score,candidate);
-        else if(same_topology||view) score.update_objective();
+        else if(view) score.update_objective();
         ++result.evaluations;progress_poll();return true;
     };
-    auto optimize=[&](Tree& current,JointScore& current_score,const std::vector<NodeId>& ids,unsigned passes) {
+    auto optimize_impl=[&options,&can_evaluate,&verify_branches,&stop_time](
+            SequenceLikelihood& workspace,SearchResult& charges,std::size_t limit,
+            Tree& current,JointScore& current_score,const std::vector<NodeId>& ids,unsigned passes) {
         TimingScope timing(TimingPhase::branch_optimization);
         ProgressPhase progress_phase("branch_optimization");
-        if(stop_cpu()) return false;
-        auto branch_scope=seq.branch_scope(current);
+        if(stop_time(charges)) return false;
+        auto branch_scope=workspace.branch_scope(current);
         EdgeLikelihood profile;
         std::vector<double> trial_scratch;
-        const bool pack_trials=!options.mad_rooting && seq.pack_branch_trials();
+        const bool pack_trials=!options.mad_rooting && workspace.pack_branch_trials();
         const bool reuse_endpoints=MemoryBudget::current()==nullptr;
         std::optional<detail::MadBranchTrials> mad_trials;
         if(options.mad_rooting) mad_trials.emplace(current);
@@ -959,16 +1016,16 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             ProgressWork work("branch",coordinates);
             const double before=current_score.objective;
             for(auto id:ids) {
-                if(stop_cpu()) return false;
+                if(stop_time(charges)) return false;
                 if(id==current.root) continue;
                 const double original=current.nodes[id].length.value_or(.1);
-                seq.prepare_edge_likelihood(current,id,profile);
+                workspace.prepare_edge_likelihood(current,id,profile);
                 const detail::BranchTrials trials(profile,pack_trials?&trial_scratch:nullptr);
                 double best_length=original,best_objective=current_score.objective;
                 auto trial=[&](double length,double& objective,const double* cached=nullptr) {
                     if(length==original) {objective=current_score.objective;return true;}
                     // Reserve one full BEAGLE verification for the best proposal.
-                    if(result.evaluations+1>=options.max_evaluations || detail::CpuBudget::expired()) {result.budget_exhausted=true;result.stop_reason=evaluation_limit_reason();return false;}
+                    if(!can_evaluate(charges,limit-1)) return false;
                     if(cached) objective=*cached;
                     else {
                         objective=trials.evaluate(length)+current_score.reconciliation+current_score.parameter_prior;
@@ -977,7 +1034,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                             objective+=mad_trials->log_weight(current,id,length);
                         }
                     }
-                    ++result.evaluations;progress_poll();
+                    ++charges.evaluations;progress_poll();
                     if(objective>best_objective+1e-8) {best_length=length;best_objective=objective;}
                     return true;
                 };
@@ -989,8 +1046,8 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 if(!options.mad_rooting) {
                     TimingScope newton_timing(TimingPhase::branch_newton);
                     for(unsigned iteration=0;iteration<12;++iteration) {
-                        if(result.evaluations+1>=options.max_evaluations || detail::CpuBudget::expired()) {complete=false;result.budget_exhausted=true;result.stop_reason=evaluation_limit_reason();break;}
-                        const auto d=trials.derivatives(x);++result.evaluations;progress_poll();
+                        if(!can_evaluate(charges,limit-1)) {complete=false;break;}
+                        const auto d=trials.derivatives(x);++charges.evaluations;progress_poll();
                         const double objective=d[0]+current_score.reconciliation+current_score.parameter_prior;
                         if(objective>best_objective+1e-8) {best_length=x;best_objective=objective;}
                         if(!std::isfinite(d[1])||!std::isfinite(d[2])) {if(x==0) {x=1e-5;continue;}break;}
@@ -1018,7 +1075,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                     constexpr double lo=1e-6, hi=10-lo;
                     x=std::clamp(original,lo,hi);
                     for(unsigned iteration=0;iteration<8;++iteration) {
-                        if(result.evaluations+1>=options.max_evaluations || detail::CpuBudget::expired()) break;
+                        if(charges.evaluations>=limit-1 || detail::CpuBudget::expired()) break;
                         std::optional<std::array<double,2>> mad;
                         {
                             TimingScope timing_mad(TimingPhase::mad_branch_derivatives);
@@ -1026,7 +1083,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                         }
                         if(!mad) break;
                         const auto d=trials.derivatives(x);
-                        ++result.evaluations;progress_poll();
+                        ++charges.evaluations;progress_poll();
                         timing_count(TimingCounter::mad_newton_iterations);
                         const double slope=d[1]+(*mad)[0], curvature=d[2]+(*mad)[1];
                         if(!std::isfinite(slope)||!std::isfinite(curvature)||curvature>=0) break;
@@ -1074,11 +1131,11 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 }
                 if(best_length!=original) {
                     TimingScope verification_timing(TimingPhase::branch_coordinate_verify);
-                    seq.set_branch_length(current,id,best_length);JointScore verified;
-                    if(!evaluate(current,verified,&current_score)) {seq.set_branch_length(current,id,original);return false;}
+                    workspace.set_branch_length(current,id,best_length);JointScore verified;
+                    if(!verify_branches(workspace,charges,limit,current,verified,current_score)) {workspace.set_branch_length(current,id,original);return false;}
                     if(std::isfinite(verified.objective)&&std::abs(verified.objective-best_objective)>1e-7) throw Error(ExitCode::numerical,"Edge likelihood failed full BEAGLE verification");
-                    if(verified.objective>current_score.objective+1e-8) {current_score=verified;++result.branch_updates;}
-                    else seq.set_branch_length(current,id,original);
+                    if(verified.objective>current_score.objective+1e-8) {current_score=verified;++charges.branch_updates;}
+                    else workspace.set_branch_length(current,id,original);
                 }
                 if(!complete) return false;
                 work.advance();
@@ -1087,11 +1144,16 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         }
         return true;
     };
+    auto optimize=[&](Tree& current,JointScore& score,const std::vector<NodeId>& ids,unsigned passes) {
+        return optimize_impl(seq,result,options.max_evaluations,current,score,ids,passes);
+    };
     auto all_branches=[&](unsigned passes) {
         if(!options.optimize_branches) return true;
         const bool complete=optimize(result.tree,result.score,postorder(result.tree),passes);trace("branches");return complete;
     };
-    auto evaluate_line=[&](const Tree& t,JointScore& s){return evaluate(t,s,&result.score);};
+    auto evaluate_line=[&](const Tree& t,JointScore& s) {
+        return verify_branches(seq,result,options.max_evaluations,t,s,result.score);
+    };
     auto accept_line=[&]{trace("line-lengths-rates");};
     auto fit=[&]() {
         ProgressPhase progress_phase("parameter_fitting");
@@ -1507,7 +1569,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 if(cold_stream) cold_stream->reset();
                 if(cold_lg) cold_lg->reset();
             }
-            if(!evaluate(candidate.tree(),score,nullptr,&candidate,sequence_score,reconciled)) return false;
+            if(!evaluate(candidate.tree(),score,&candidate,sequence_score,reconciled)) return false;
             // Recheck contenders using the usual summation order. Scoring a
             // proposal twice still consumes one joint comparison.
             // Recheck possible individual winners, and near ties at the
@@ -2498,7 +2560,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                         // Preserve the nonfinite flag and the ordinary joint
                         // charge. A proven zero cannot contend with the incumbent.
                         finite_midpoints=false;
-                        if(!evaluate(view.tree(),score,nullptr,&view,midpoint,recon)) return false;
+                        if(!evaluate(view.tree(),score,&view,midpoint,recon)) return false;
                     } else if(!evaluate_placement(view,score,midpoint,recon,&move)) return false;
                     if(!compact_ranked) ++ordinal;
                 } else if(lossless && sparse_left) {
@@ -3091,8 +3153,76 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 detail::candidate_score_prefix(ids,ranked,criterion,count);
                 for(std::size_t j=0;j<std::min(count,ids.size());++j) if(std::find(rescue.begin(),rescue.end(),ids[j])==rescue.end()) rescue.push_back(ids[j]);
             }
-            for(auto i:rescue) {
-                auto& candidate=ranked[i];++result.rescue_candidates;
+            // The shortlist is final, including any earlier root or local
+            // branch fits. No proposal in this pass depends on the incumbent
+            // selected by another proposal. Keep all reduction on this thread.
+            auto parallel_rescue=[&]() -> std::size_t {
+                if(options.spr_scoring_workers<2*detail::rescue_team_size || rescue.size()<2 ||
+                   options.mad_rooting || model.local_msc || MemoryBudget::current() ||
+                   detail::CpuBudget::cpu_limited() || detail::CpuBudget::wall_remaining() ||
+                   (model.reconciliation && typeid(*model.reconciliation)!=typeid(UndatedDtl)) ||
+                   taxa<400 || taxa>10000 || current.nodes.size()!=2*taxa-1 ||
+                   result.evaluations>=options.max_evaluations) return 0;
+                const auto branches=current.nodes.size()-1;
+                const auto affordable=(options.max_evaluations-result.evaluations)/branches/2;
+                const auto width=detail::rescue_width(options.spr_scoring_workers,std::min(rescue.size(),affordable),
+                    taxa,seq.pattern_count(),seq.current_substitution().states,detail::rescue_available_memory());
+                if(!width) return 0;
+                std::size_t label_bytes=0;
+                for(const auto& node:current.nodes) {
+                    if(node.label.size()>(1u<<20)-label_bytes) return 0;
+                    label_bytes+=node.label.size();
+                }
+                std::array<std::unique_ptr<SequenceLikelihood>,detail::max_rescue_width> lanes;
+                try {
+                    for(unsigned i=0;i<width;++i) {
+                        lanes[i]=seq.rescue_workspace(detail::rescue_team_size);
+                        if(!lanes[i]) return 0;
+                    }
+                } catch(const std::bad_alloc&) {return 0;}
+                catch(const Error& error) {
+                    if(error.code()!=ExitCode::resource) throw;
+                    return 0;
+                }
+
+                auto refine=[&optimize_impl,profile=bool(TimingSession::current())](
+                        SequenceLikelihood& local,Tree proposal,JointScore score,std::size_t share) {
+                    TimingSession session(profile);
+                    detail::RescueWork work;
+                    auto& pass=work.result;
+                    pass.tree=std::move(proposal);
+                    pass.score=score;
+                    const auto order=postorder(pass.tree);
+                    // Outside messages on compact trees are indexed by depth.
+                    // Check the actual fitted root, which may have moved.
+                    std::vector<std::size_t> depth(order.size());
+                    for(auto id:std::views::reverse(order)) {
+                        if(const auto parent=pass.tree.nodes[id].parent)
+                            depth[id]=depth[*parent]+1;
+                        if(depth[id]>detail::rescue_depth_limit)
+                            throw Error(ExitCode::resource,"Rescue outside workspace depth exceeded");
+                    }
+                    if(!optimize_impl(local,pass,share,pass.tree,pass.score,order,1))
+                        pass.budget_exhausted=true;
+                    work.workers=local.branch_rescore_workers_used();
+                    if(profile) work.metrics=session.worker_metrics();
+                    return work;
+                };
+                auto launch=[&](std::size_t index,unsigned lane,std::size_t share) {
+                    const auto& c=ranked[rescue[index]];
+                    // async copies the view before the next use of scratch.
+                    return std::async(std::launch::async,refine,std::ref(*lanes[lane]),view(c),c.score,share);
+                };
+                auto accept=[&](std::size_t index,SearchResult& pass) {
+                    const auto& c=ranked[rescue[index]];
+                    if(pass.score.objective>best.score.objective+1e-8)
+                        best={std::move(pass.tree),pass.score,c.action,c.eta};
+                };
+                return detail::ordered_rescue(result,options.max_evaluations,branches,
+                                              rescue.size(),width,launch,accept);
+            };
+            for(auto next=parallel_rescue();next<rescue.size();++next) {
+                auto& candidate=ranked[rescue[next]];++result.rescue_candidates;
                 auto& refined_tree=materialize(candidate);
                 const bool complete=optimize(refined_tree,candidate.score,postorder(refined_tree),1);retain(candidate);
                 if(!complete) {commit();return result;}

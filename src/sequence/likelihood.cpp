@@ -686,6 +686,8 @@ public:
             rates_=rates;
             rows_=rows;
             sites_=sites;
+            slices_=workers;
+            workers=std::min(workers,static_cast<unsigned>(threads_.size()+1));
             active_=workers;
             pending_=workers-1;
             ++generation_;
@@ -714,7 +716,12 @@ public:
 private:
     void integrate_root(std::size_t first,std::size_t last);
     void run(std::size_t number) {
-        const auto first=number*sites_/active_, last=(number+1)*sites_/active_;
+        // Private rescue teams can be narrower than the logical partition.
+        // Keep the original site ranges and representative reuse boundaries.
+        for(;number<slices_;number+=active_) run_slice(number);
+    }
+    void run_slice(std::size_t number) {
+        const auto first=number*sites_/slices_, last=(number+1)*sites_/slices_;
         if(outside_) {
             if(states_==4) outside_->run_dna(first,last);
             else outside_->run(first,last);
@@ -768,7 +775,7 @@ private:
     std::mutex mutex_;
     std::condition_variable primary_ready_,extra_ready_,done_;
     bool stopping_=false;
-    unsigned active_=0, pending_=0, states_=0;
+    unsigned active_=0, pending_=0, states_=0, slices_=0;
     std::size_t generation_=0,sites_=0;
     std::span<const double> rates_;
     const OutsidePath* outside_=nullptr;
@@ -1686,7 +1693,12 @@ struct SequenceLikelihood::Impl {
         Impl& owner;
         bool release_on_failure=true;
         int exceptions=std::uncaught_exceptions();
-        ~FailureGuard() {if(release_on_failure&&std::uncaught_exceptions()>exceptions) owner.release_workspace();}
+        ~FailureGuard() {
+            // Rescue replicas are discarded on failure. Only the search
+            // thread can finalize their handles, after every worker joins.
+            if(release_on_failure && !owner.rescue_workers && std::uncaught_exceptions()>exceptions)
+                owner.release_workspace();
+        }
     };
     // Trial workspaces share these observations. Only a private site block
     // replaces the contents, while it owns the storage exclusively.
@@ -1701,6 +1713,7 @@ struct SequenceLikelihood::Impl {
     const bool private_lg_nni_row_pad;
     std::vector<unsigned char> lg_padded_matrices;
     aioi_beagle::RowPadUpload* row_pad_upload=nullptr;
+    bool synchronous_cpu=false;
     bool synchronous_scalar_dna = false;
     bool incremental;
     bool shared_root; // Conservative measured large-family path; cache policy remains independent.
@@ -1750,6 +1763,13 @@ struct SequenceLikelihood::Impl {
     bool model_fit_supports_eight = false;
     unsigned model_fit_workers_used = 1;
     unsigned branch_rescore_workers_used = 1;
+    unsigned rescue_workers=0;
+    unsigned branch_team(unsigned slices) const {
+        if(!rescue_workers) return slices;
+        // Reserve the helper threads for BEAGLE on partitioned medium trees.
+        if(use_partitioned_medium_branches && fit_threads_requested==8) return 1;
+        return std::min(rescue_workers,slices);
+    }
     unsigned nni_rescore_workers_used = 1;
     bool adaptive_model_fit_classes=false,model_fit_classes_used=false;
     bool four_category_dtlx_model_fit = false;
@@ -2444,14 +2464,16 @@ struct SequenceLikelihood::Impl {
         if(parallel) {
             try {
                 if(!branch_workers) branch_workers=std::make_unique<BranchRescoreWorkers>();
-                branch_workers->prepare(workers);
+                branch_workers->prepare(branch_team(workers));
                 branch_rows.clear();
                 branch_rows.reserve(order.size());
                 if(dna_long) overflow_representatives=branch_workers->prepare_overflow_representatives();
             } catch(const std::system_error&) {
+                if(rescue_workers) throw;
                 branch_workers.reset();
                 parallel=false;
             } catch(const std::bad_alloc&) {
+                if(rescue_workers) throw;
                 branch_workers.reset();
                 parallel=false;
             }
@@ -2784,8 +2806,9 @@ struct SequenceLikelihood::Impl {
                 branch_workers->forget_rows();
                 branch_rows.clear();
             }
-            branch_rescore_workers_used=std::max(branch_rescore_workers_used,workers);
-            if(auto* timing=TimingSession::current()) timing->note_concurrency(workers);
+            const auto used=branch_team(workers);
+            branch_rescore_workers_used=std::max(branch_rescore_workers_used,used);
+            if(auto* timing=TimingSession::current()) timing->note_concurrency(used);
         }
     }
     double normalize(double* values) const {
@@ -2847,11 +2870,13 @@ struct SequenceLikelihood::Impl {
         if constexpr(OutsidePath::workers==1) return true;
         try {
             if(!branch_workers) branch_workers=std::make_unique<BranchRescoreWorkers>();
-            branch_workers->prepare(OutsidePath::workers);
+            branch_workers->prepare(branch_team(OutsidePath::workers));
             return branch_workers->ordered_workers();
         } catch(const std::system_error&) {
+            if(rescue_workers) throw;
             branch_workers.reset();
         } catch(const std::bad_alloc&) {
+            if(rescue_workers) throw;
             branch_workers.reset();
         }
 #else
@@ -3144,6 +3169,7 @@ struct SequenceLikelihood::Impl {
         const auto required=flags|BEAGLE_FLAG_COMPUTATION_SYNCH;
         const bool synchronous=(info.flags&required)==required && !(info.flags&BEAGLE_FLAG_COMPUTATION_ASYNCH);
         const std::string_view implementation=info.implName?info.implName:"";
+        synchronous_cpu=synchronous;
         synchronous_scalar_dna=synchronous && implementation=="CPU-4State-Double";
 #if AIOI_APPLE_ARM64_CLANG21_RELEASE && defined(AIOI_ORDERED_APPLE_TRANSITION) && !defined(__FAST_MATH__)
         const bool partitioned_backend=implementation=="CPU-Double" &&
@@ -4426,8 +4452,9 @@ private:
 
 struct BeagleCandidatePruning {
     static constexpr unsigned width=8;
-    BeagleCandidatePruning(int handle,std::size_t patterns)
-        : instance(beagle::getBeagleInstance(handle)),workers(width) {
+    BeagleCandidatePruning(int handle,std::size_t patterns,unsigned limit)
+        : instance(beagle::getBeagleInstance(handle)),concurrency(limit ? std::min(width,limit) : width),
+          workers(concurrency) {
         if(!instance) throw Error(ExitCode::resource,"Missing synchronous BEAGLE instance");
         std::vector<int> partitions(patterns);
         for(std::size_t site=0;site<patterns;++site)
@@ -4459,12 +4486,16 @@ struct BeagleCandidatePruning {
                         "partitioned candidate pruning");
             } catch(...) {errors[lane]=std::current_exception();}
         };
-        workers.run(run,width);
+        auto prune=[&](std::size_t worker) {
+            for(auto lane=worker;lane<width;lane+=concurrency) run(lane);
+        };
+        workers.run(prune,concurrency);
         for(const auto& error:errors) if(error) std::rethrow_exception(error);
     }
 
     beagle::BeagleImpl* const instance;
     std::array<std::vector<int>,width> batches;
+    const unsigned concurrency;
     FitTasks workers;
 };
 }
@@ -5707,6 +5738,32 @@ unsigned SequenceLikelihood::model_fit_workers_used() const { return impl_->mode
 unsigned SequenceLikelihood::branch_rescore_workers_used() const { return impl_->branch_rescore_workers_used; }
 unsigned SequenceLikelihood::nni_rescore_workers_used() const { return impl_->nni_rescore_workers_used; }
 void SequenceLikelihood::release_workspace() noexcept {impl_->release_workspace();}
+std::unique_ptr<SequenceLikelihood> SequenceLikelihood::rescue_workspace(unsigned workers) const {
+    const auto& source=*impl_;
+    const auto& model=source.substitution;
+    if(!workers || !source.incremental || !source.share_requested || source.block_patterns ||
+       source.fixed_root || source.fixed_matrices || source.branch_tree || source.rescue_workers ||
+       (!source.shared_root && (!source.synchronous_cpu || source.handle<0)) ||
+       !model.free_rate || model.rates.size()!=4 || (model.states!=4 && !Impl::eligible_cherry_model(model)) ||
+       MemoryBudget::current() || !ordered_scale_group_environment()) return {};
+#if AIOI_X86_LG_BRANCH_PROFILE_AVX
+    if(source.prefit_lg_avx_requested) return {};
+#endif
+    // Only the input patterns are shared. Construct all BEAGLE instances
+    // before launching any work so the handle registry stays read-only.
+    auto copy=std::make_unique<Impl>(source.pattern_storage,model,true,true,0);
+    if(copy->backend!=source.backend || copy->synchronous_cpu!=source.synchronous_cpu ||
+       copy->beagle_subtree_scales!=source.beagle_subtree_scales ||
+       copy->compact_native_tips!=source.compact_native_tips || copy->compact_tips!=source.compact_tips ||
+       copy->use_partitioned_medium_pruning!=source.use_partitioned_medium_pruning ||
+       copy->use_partitioned_medium_branches!=source.use_partitioned_medium_branches) return {};
+    copy->gtr_branch_root_fold=source.gtr_branch_root_fold;
+    copy->rescue_workers=workers;
+    auto replica=std::unique_ptr<SequenceLikelihood>(new SequenceLikelihood(std::move(copy)));
+    // Preserve kernel choices, including packed trials and root folding.
+    replica->set_model_fit_workers(source.fit_threads_requested);
+    return replica;
+}
 void SequenceLikelihood::update_site_categories(const Model& model,const SubstitutionParameters& parameters) {
     auto next=impl_->substitution;
     set_site_categories(next,model,parameters);
@@ -5864,7 +5921,10 @@ void SequenceLikelihood::prepare_edge_likelihood(const Tree& tree,NodeId edge,Ed
             else batch->run(0,count);
         } else {
             impl_->branch_workers->dispatch(workers,static_cast<unsigned>(n),s.rates,count,{},batch);
-            if(auto* session=TimingSession::current()) session->note_concurrency(workers);
+            const auto used=impl_->branch_team(workers);
+            if(impl_->rescue_workers)
+                impl_->branch_rescore_workers_used=std::max(impl_->branch_rescore_workers_used,used);
+            if(auto* session=TimingSession::current()) session->note_concurrency(used);
         }
         outside_timing.finish();
         if(n==20) profile.prepare_mixture();
@@ -7242,10 +7302,11 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
             impl_->fit_threads_requested>=BeagleCandidatePruning::width && !detail::CpuBudget::cpu_limited();
         if(partitioned) {
             try {
-                if(!workers) workers=std::make_shared<BeagleCandidatePruning>(impl_->handle,patterns.weights.size());
+                if(!workers) workers=std::make_shared<BeagleCandidatePruning>(
+                    impl_->handle,patterns.weights.size(),impl_->rescue_workers);
                 workers->prepare(operations.size());
             } catch(...) {
-                if(!recoverable_fit_resource_failure(std::current_exception())) throw;
+                if(impl_->rescue_workers || !recoverable_fit_resource_failure(std::current_exception())) throw;
                 impl_->use_partitioned_candidate_pruning=false;
                 impl_->use_partitioned_medium_pruning=false;
                 workers.reset();
@@ -7253,8 +7314,8 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
         }
         const bool parallel=partitioned && workers;
         if(parallel) {
-            if(auto* session=TimingSession::current()) session->note_concurrency(BeagleCandidatePruning::width);
-            if(partitioned_branch) impl_->branch_rescore_workers_used=BeagleCandidatePruning::width;
+            if(auto* session=TimingSession::current()) session->note_concurrency(workers->concurrency);
+            if(partitioned_branch) impl_->branch_rescore_workers_used=workers->concurrency;
             if(nni_endpoints) impl_->nni_rescore_workers_used=BeagleCandidatePruning::width;
             if(partitioned_fit) impl_->model_fit_workers_used=std::max(impl_->model_fit_workers_used,
                                                                       BeagleCandidatePruning::width);

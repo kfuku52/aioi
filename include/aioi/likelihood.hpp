@@ -159,6 +159,7 @@ private:
     std::optional<double> try_lg_nni_recheck(std::unique_ptr<SequenceLikelihood>&,
                                               const CandidateTreeView&) const;
     using NniRecheckBlocks=std::array<std::unique_ptr<SequenceLikelihood>,4>;
+    std::unique_ptr<SequenceLikelihood> rescue_workspace(unsigned workers) const;
     std::unique_ptr<SequenceLikelihood> make_nni_recheck_full_width() const;
     std::optional<NniRecheckBlocks> make_nni_recheck_blocks() const;
     static double score_nni_recheck_blocks(NniRecheckBlocks&,const CandidateTreeView&);
