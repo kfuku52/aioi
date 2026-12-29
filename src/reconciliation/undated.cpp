@@ -5140,7 +5140,7 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
     score.log_ascertainment_correction=impl_->ascertainment?-std::log(impl_->z):0;
     score.log_likelihood=score.log_unconditional+score.log_ascertainment_correction;
     if(spr) {
-        if(!impl_->spr_gap) impl_->spr_gap.emplace();
+        if(!impl_->spr_gap) impl_->spr_gap.emplace(Impl::SprGap{});
         auto& saved=*impl_->spr_gap;
         saved.count=view->spr_edits_.size();
         std::copy(view->spr_edits_.begin(),view->spr_edits_.end(),saved.previous.begin());

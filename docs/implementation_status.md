@@ -1,3 +1,12 @@
+## 30 December 2026 JST · DTL gap buffer portability · 0.1.74-dev
+
+[Explicit aggregate construction](validation/dtl-gap-portability-20261230.md)
+fixes the Clang 18 and libstdc++ 13 build of the M4/M6 SPR path.
+The integrated snapshot passed four targeted Linux sanitizer checks,
+121/121 Mac Release tests and 560/560 fresh five-method fits.
+The longer Linux boundary test was pending. This covers parts of
+RQ-05–06, RQ-08–12 and RQ-20.
+
 ## 30 December 2026 JST · Identity projection through normal stop · 0.1.74-dev
 
 All [eight DTLX runs](validation/identity-dna-20261229.md#normal-stopping-on-the-four-ogs)
