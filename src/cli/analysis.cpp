@@ -1447,12 +1447,17 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
         const double difference=std::max({std::abs(replay.log_unconditional-history.log_unconditional),
             std::abs(replay.log_ascertainment_correction-history.log_correction),std::abs(replay.log_weight-history.log_weight)});
         const double tolerance=1e-10*std::max(1.0,std::abs(history.log_weight));
-        if(difference>tolerance||history.log_weight>result.score.reconciliation+tolerance)
+        if(!std::isfinite(difference)||difference>tolerance||history.log_weight>result.score.reconciliation+tolerance)
             throw Error(ExitCode::numerical,"Representative failed independent replay or summed-weight bound");
         document=history_document_json(report.species_tree,result.tree,history,parameters,options.input.origin,
             options.input.ascertainment=="at-least-one",eta,report.reconciliation);
-        {auto wire=parse_json(document);auto& trees=std::get<Json::Array>(std::get<Json::Object>(wire.value).at("trees").value);std::get<Json::Object>(trees[0].value)["branch_length_unit"]=report.species_units;document=wire.dump();}
-        representative=report.reconciliation=="DL"?dl_derivation_json(dynamic_cast<const UndatedDtl&>(*final_dtl).traceback_dl(result.tree),report.species_tree):document;
+        {auto wire=detail::parse_history_json(document);auto& trees=std::get<Json::Array>(std::get<Json::Object>(wire.value).at("trees").value);std::get<Json::Object>(trees[0].value)["branch_length_unit"]=report.species_units;document=wire.dump();}
+        // Preserve the legacy DL derivation and its own tie rule. Its dense
+        // table is built only after the compact history engine is released.
+        if(report.reconciliation=="DL")
+            representative=dl_derivation_json(dynamic_cast<const UndatedDtl&>(*final_dtl)
+                .traceback_dl(result.tree,48000000),report.species_tree);
+
         latent=json_string(canonical_newick(history.latent_tree,false));
         const double duration=std::chrono::duration<double>(std::chrono::steady_clock::now()-trace_start).count();
         traceback=",\"traceback\":{\"mode\":\"viterbi_derivation\",\"state\":\"returned_tree_and_fixed_final_fitted_parameters\",\"independent_verifier\":\"independent_polynomial_extinction_ordered_events_and_X1_replay\",\"replayed_log_weight\":"+number(replay.log_weight)+",\"max_absolute_replay_difference\":"+number(difference)+",\"verification_tolerance\":"+number(tolerance)+",\"seconds\":"+number(duration)+",\"is_posterior_support\":false}";
@@ -1669,7 +1674,7 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
         out<<","<<json_string("Initialized "+std::to_string(repaired_zero_branches)+
                               " zero-length gene branches to 1e-5 because their connected tips had incompatible DNA states.");
     for(const auto& warning:report.warnings) if(warning.find("M0")==std::string::npos) out<<","<<json_string(warning);
-    out<<"],\"substitution_Q\":"<<array(substitution.q)<<",\"outputs\":{\"gene_tree_newick\":"<<json_string(canonical_newick(result.tree))<<",\"latent_tree\":"<<latent<<",\"representative_reconciliation\":"<<representative<<",\"reconciliation_document\":"<<document;
+    out<<"],\"substitution_Q\":"<<array(substitution.q)<<",\"outputs\":{\"gene_tree_newick\":"<<json_string(canonical_newick(result.tree))<<",\"latent_tree\":"<<latent<<",\"representative_reconciliation\":"<<(report.reconciliation=="DL"?representative:document)<<",\"reconciliation_document\":"<<document;
     if (!event_support.null()) out<<",\"observable_event_support\":"<<event_support.dump();
     if (!loss_support.null()) out<<",\"observable_loss_support\":"<<loss_support.dump();
     out<<"}"<<traceback<<"}\n";

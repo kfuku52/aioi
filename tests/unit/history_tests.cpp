@@ -21,11 +21,239 @@ struct RestoreLocale {
 };
 std::map<unsigned,std::vector<std::string>> cache;
 std::vector<std::string> trees(unsigned mask){if(cache.contains(mask))return cache[mask];std::vector<std::string> out;if((mask&(mask-1))==0){unsigned i=0;while((1U<<i)!=mask)++i;out.push_back("g"+std::to_string(i));}else{auto first=mask&(~mask+1);for(unsigned left=(mask-1)&mask;left;left=(left-1)&mask){auto right=mask^left;if(!right||!(left&first))continue;for(auto a:trees(left))for(auto b:trees(right))out.push_back("("+a+","+b+")");}}return cache[mask]=out;}
+
+// Small differential oracle for the original exhaustive recurrence. Keep
+// literal ordered event strings instead of backpointers and enumerate every
+// incomparable recipient in stable clade order, including ties.
+using namespace aioi;
+std::string token(HistoryKind kind,NodeId state) {
+    return std::string(1,"LDSsTt"[static_cast<unsigned>(kind)])+std::to_string(state)+":";
+}
+std::string block(NodeId target,NodeId child,unsigned resolution) {
+    return "X"+std::to_string(target)+"/"+std::to_string(child)+"/"+std::to_string(resolution)+":";
+}
+struct Candidate {
+    double weight=-std::numeric_limits<double>::infinity();
+    std::string path;
+    void take(double value,const std::string& text) {
+        if(value>weight) {weight=value;path=text;}
+    }
+};
+Candidate exhaustive(const Tree& s,const QualityResult& q,const std::map<std::string,std::string>& m,
+                     DtlParameters p,const Tree& g,double eta,const std::string& origin) {
+    const auto sid=detail::derivation_node_ids(s,"S"),gid=detail::derivation_node_ids(g,"G");
+    auto order=detail::derivation_postorder(s);
+    std::sort(order.begin(),order.end(),[&](auto a,auto b){return sid[a]<sid[b];});
+    auto children=[](const Node& node,const auto& ids) {
+        auto pair=node.children;
+        if(ids[pair[1]]<ids[pair[0]]) std::swap(pair[0],pair[1]);
+        return pair;
+    };
+    auto ancestor=[&](NodeId a,NodeId b) {
+        while(b!=a && s.nodes[b].parent) b=*s.nodes[b].parent;
+        return a==b;
+    };
+    const auto n=order.size();
+    const auto extinction=UndatedDtl(s,q,m,p,origin,true,false,false).extinction();
+    std::vector<std::vector<NodeId>> recipients(n);
+    std::vector<double> ps(n),pd(n),pt(n);
+    for(auto i:order) {
+        for(auto j:order) if(!ancestor(i,j)&&!ancestor(j,i)) recipients[i].push_back(j);
+        const auto t=recipients[i].empty()?0:p.transfer,den=1+p.duplication+t+p.loss;
+        ps[i]=std::log(1/den);
+        pd[i]=std::log(p.duplication/den);
+        if(t>0) pt[i]=std::log((t/den)/static_cast<double>(recipients[i].size()));
+    }
+    struct Values {std::map<std::string,unsigned> counts;std::vector<Candidate> cells;};
+    auto close=[&](Values& v) {
+        for(std::size_t step=1;step<n;++step) {
+            const auto prev=v.cells;
+            for(auto i:order) {
+                auto take=[&](HistoryKind kind,double factor,NodeId j) {
+                    v.cells[i].take(factor+prev[j].weight,token(kind,i)+prev[j].path);
+                };
+                if(!s.nodes[i].leaf()) {
+                    const auto c=children(s.nodes[i],sid);
+                    for(unsigned j:{0U,1U}) take(HistoryKind::hidden_speciation,
+                        ps[i]+std::log(extinction[c[1-j]]),c[j]);
+                }
+                if(p.transfer>0) for(auto j:recipients[i])
+                    take(HistoryKind::hidden_transfer,pt[i]+std::log(extinction[i]),j);
+            }
+        }
+    };
+    auto join=[&](const Values& a,const Values& b) {
+        Values out=a;
+        out.cells.assign(n,Candidate{});
+        for(const auto& [name,k]:b.counts) out.counts[name]+=k;
+        double label=0;
+        for(const auto& [name,x]:a.counts) if(b.counts.contains(name)) {
+            const auto y=b.counts.at(name);
+            label+=std::lgamma(x+1.)+std::lgamma(y+1.)-std::lgamma(x+y+1.);
+        }
+        for(auto i:order) {
+            auto take=[&](HistoryKind kind,double factor,NodeId x,NodeId y) {
+                for(bool flip:{false,true}) {
+                    const auto& l=(flip?b:a).cells[x];
+                    const auto& r=(flip?a:b).cells[y];
+                    out.cells[i].take(factor+label+l.weight+r.weight,token(kind,i)+l.path+r.path);
+                }
+            };
+            take(HistoryKind::duplication,pd[i],i,i);
+            if(!s.nodes[i].leaf()) {
+                const auto c=children(s.nodes[i],sid);
+                take(HistoryKind::speciation,ps[i],c[0],c[1]);
+            }
+            if(p.transfer>0) for(auto j:recipients[i]) take(HistoryKind::transfer,pt[i],i,j);
+        }
+        close(out);
+        return out;
+    };
+    std::vector<Values> inside(g.nodes.size());
+    for(auto id:detail::derivation_postorder(g)) {
+        auto& v=inside[id];
+        if(g.nodes[id].leaf()) {
+            const auto& name=g.nodes[id].label;
+            v.counts[m.at(name)]=1;
+            v.cells.resize(n);
+            for(auto i:order) if(s.nodes[i].label==m.at(name))
+                v.cells[i]={ps[i]+std::log(q.species.at(m.at(name)).detection),token(HistoryKind::leaf,i)+name};
+            close(v);
+            continue;
+        }
+        const auto c=children(g.nodes[id],gid);
+        v=join(inside[c[0]],inside[c[1]]);
+        if(!g.nodes[c[0]].leaf()||!g.nodes[c[1]].leaf())
+            for(auto& cell:v.cells) cell.weight+=eta==1?-std::numeric_limits<double>::infinity():std::log(1-eta);
+        if(eta==0) continue;
+        for(unsigned side:{0U,1U}) if(!g.nodes[c[side]].leaf()) {
+            const auto ab=children(g.nodes[c[side]],gid);
+            for(unsigned j:{0U,1U}) {
+                const auto raw=join(inside[ab[j]],inside[c[1-side]]);
+                const auto outer=join(raw,inside[ab[1-j]]);
+                const auto factor=std::log(eta/(g.nodes[ab[1-j]].leaf()?2:4));
+                for(auto i:order) v.cells[i].take(outer.cells[i].weight+factor,
+                    block(id,c[side],j+1)+outer.cells[i].path);
+            }
+        }
+    }
+    Candidate result;
+    for(auto i:order) if(origin=="uniform" || i==s.root) {
+        const auto& cell=inside[g.root].cells[i];
+        result.take(std::log(origin=="uniform"?1./static_cast<double>(n):1.)+cell.weight,cell.path);
+    }
+    return result;
+}
+
+void differential() {
+    const auto s=parse_newick("(((A,B),C),(D,(E,F)));",true);
+    const auto g=parse_newick("(((a,b),(c,d)),((e,f),(g,h)));",false);
+    QualityResult q;
+    unsigned t=0,x=0,hidden=0;
+    for(const auto& placement:{"AFBEADCC","FFBBCCAA","ACDEBFAB","BCFAAAAF"}) {
+        std::map<std::string,std::string> m;
+        for(unsigned j=0;j<8;++j) m[std::string(1,static_cast<char>('a'+j))]=std::string(1,placement[j]);
+        for(auto name:s.leaf_labels()) q.species[name].detection=1.;
+        for(double transfer:{0.,.09}) for(double eta:{0.,.3,.84,1.}) for(auto origin:{"uniform","crown"}) {
+            const DtlParameters rates{.08,transfer,.04};
+            const auto expected=exhaustive(s,q,m,rates,g,eta,origin);
+            const auto r=traceback_history(s,q,m,rates,origin,true,g,eta);
+            std::map<NodeId,std::string> starts;
+            for(const auto& b:r.blocks) starts.emplace(b.source,block(b.target,b.target_consumed,b.resolution));
+            std::string path;
+            for(const auto& e:r.events) {
+                if(starts.contains(e.gene)) {path+=starts.at(e.gene);starts.erase(e.gene);}
+                path+=token(e.kind,e.species);
+                if(e.kind==HistoryKind::leaf) path+=r.latent_tree.nodes[e.gene].label;
+                if(eta>0 && transfer>0) {
+                    t+=e.kind==HistoryKind::transfer;
+                    hidden+=e.kind==HistoryKind::hidden_transfer;
+                }
+            }
+            if(transfer>0 && eta>0) x+=static_cast<unsigned>(r.blocks.size());
+            require(path==expected.path && expected.weight==r.log_unconditional,"Ordered exhaustive winner mismatch");
+            require(traceback_history(s,q,m,rates,origin,true,g,eta,r.cells).log_weight==r.log_weight,
+                    "Exact logical cell limit did not admit history");
+            const auto replay=replay_history(s,q,m,rates,origin,true,g,eta,r);
+            require(std::abs(replay.log_weight-r.log_weight)<1e-10,"Differential replay mismatch");
+            if(!r.blocks.empty()) {
+                auto bad=r;
+                bad.blocks[0].boundary[2]=bad.blocks[0].target_consumed;
+                try {
+                    replay_history(s,q,m,rates,origin,true,g,eta,bad);
+                    throw std::runtime_error("Replay accepted wrong X1 boundary");
+                } catch(const Error& e) {require(e.code()==ExitCode::numerical,"Wrong X1 error");}
+            }
+        }
+    }
+    require(t && x && hidden,"Differential fixtures missed T, hidden T or X");
+}
+
+std::string balanced(char name,unsigned start,unsigned end) {
+    if(start+1==end) return name+std::to_string(start);
+    const auto mid=(start+end)/2;
+    return "("+balanced(name,start,mid)+","+balanced(name,mid,end)+")";
+}
+
+void large_history() {
+    constexpr unsigned species=512,genes=1400;
+    constexpr std::size_t cells=(species*2-1)*(genes*2-1+4*(genes-2));
+    static_assert(cells>8000000);
+    const auto s=parse_newick(balanced('S',0,species)+";",true);
+    const auto g=parse_newick(balanced('g',0,genes)+";",false);
+    QualityResult q;
+    std::map<std::string,std::string> m;
+    for(const auto& name:s.leaf_labels()) q.species[name].detection=.7;
+    for(unsigned j=0;j<genes;++j) m["g"+std::to_string(j)]="S"+std::to_string((j*7)%species);
+    for(double t:{0.,.04}) {
+        const DtlParameters p{.08,t,.15};
+        for(auto limit:{std::size_t{8000000},cells-1}) {
+            try {
+                traceback_history(s,q,m,p,"uniform",true,g,.67,limit);
+                throw std::runtime_error("Ignored explicit X1 work ceiling");
+            } catch(const Error& e) {require(e.code()==ExitCode::resource,"Wrong X1 work limit error");}
+        }
+        const auto h=traceback_history(s,q,m,p,"uniform",true,g,.67);
+        require(h.cells==cells && h.hidden_bound<1-1e-12 && !h.blocks.empty(),"Large history accounting");
+        const auto v=replay_history(s,q,m,p,"uniform",true,g,.67,h);
+        require(std::abs(h.log_weight-v.log_weight)<1e-10*std::abs(h.log_weight),"Large history replay");
+        const auto doc=parse_json(history_document_json(s,g,h,p,"uniform",true,.67,"DTLX"));
+        require(doc.at("reconciliations").array()[0].at("events").array().size()==1+h.events.size(),
+                "Missing large document events");
+        require(doc.at("transformations").array()[0].at("blocks").array().size()==h.blocks.size(),
+                "Missing large document X1 blocks");
+    }
+    auto large_species=parse_newick(balanced('S',0,1500)+";",true);
+    try {
+        traceback_history(large_species,q,m,{.08,0,.15},"uniform",true,g,.67,
+                          std::numeric_limits<std::size_t>::max());
+        throw std::runtime_error("Bypassed species workspace safeguard");
+    } catch(const Error& e) {require(e.code()==ExitCode::resource,"Wrong workspace limit error");}
+}
+
+void large_json() {
+    // Exercise the large-container path without constructing millions of
+    // nodes. Delimiters and escaped quotes inside strings are not separators.
+    const std::string pad(16*1024*1024,' ');
+    std::string text=R"({"a":[{"name":"x\",{}]"},)"+pad+"1,"+pad+"2]}";
+    const auto run=detail::parse_history_json(text);
+    require(run.at("a").array().size()==3 && run.at("a").array()[0].at("name").string()=="x\",{}]",
+            "Large JSON lost a member");
+    text.pop_back();
+    text+=R"(,"a":3})";
+    try {
+        detail::parse_history_json(text);
+        throw std::runtime_error("Accepted duplicate key in large saved run");
+    } catch(const Error& e) {require(e.code()==ExitCode::input,"Wrong large JSON error");}
+}
 }
 int main(int argc,char**)try{
  if(argc>1){std::cout<<std::setprecision(17);unsigned config=0;for(auto st:{"A;","(A,B);","(A,B);"}){auto s=aioi::parse_newick(st,true);aioi::DtlParameters p=config==0?aioi::DtlParameters{16.0/105,0,13.0/35}:config==1?aioi::DtlParameters{1.0/9,0,0}:aioi::DtlParameters{0,.25,0};aioi::QualityResult q;for(auto name:s.leaf_labels())q.species[name].detection=config==2?7.0/16:1;std::map<std::string,std::string> m;for(unsigned i=0;i<5;++i)m["g"+std::to_string(i)]=config==0?"A":(i==0||i==1||i==4?"A":"B");aioi::UndatedDtl backend(s,q,m,p);
  for(unsigned n=1;n<=5;++n)for(auto text:trees((1U<<n)-1))for(double eta:{0.0,.25,2.0/3,1.0}){auto g=aioi::parse_newick(text+";",false);if(!std::isfinite(backend.evaluate(g,eta).log_likelihood)){try{aioi::traceback_history(s,q,m,p,"uniform",true,g,eta);throw std::runtime_error("fabricated impossible history");}catch(const aioi::Error& e){require(e.code()==aioi::ExitCode::numerical,"wrong impossible exit");}std::cout<<"{\"config\":"<<config<<",\"tree\":\""<<text<<"\",\"eta\":"<<eta<<",\"maximum\":null,\"sum\":null,\"document\":null}\n";continue;}auto r=aioi::traceback_history(s,q,m,p,"uniform",true,g,eta);std::cout<<"{\"config\":"<<config<<",\"tree\":\""<<text<<"\",\"eta\":"<<eta<<",\"maximum\":"<<r.log_weight<<",\"sum\":"<<backend.evaluate(g,eta).log_likelihood<<",\"document\":"<<aioi::history_document_json(s,g,r,p,"uniform",true,eta,"DTLX")<<"}\n";}++config;}return 0;
  }
+ differential();
+ large_history();
+ large_json();
 std::size_t cases=0,blocks=0,transfers=0;double max_error=0;
  for(auto st:{"(A,B);","((A,B),C);"}){auto s=aioi::parse_newick(st,true);auto labels=s.leaf_labels();std::map<std::string,std::string> m;for(unsigned i=0;i<5;++i)m["g"+std::to_string(i)]=labels[i%labels.size()];
  for(auto p:{aioi::DtlParameters{.05,.1,.2},aioi::DtlParameters{.3,.2,.5},aioi::DtlParameters{0,0,0}})for(double rho:{.3,1.0})for(auto origin:{"uniform","crown"})for(bool cond:{false,true}){

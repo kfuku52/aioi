@@ -1,123 +1,195 @@
 #include "aioi/history.hpp"
-#include "aioi/reconciliation.hpp"
 #include "aioi/error.hpp"
+#include "history_compact.hpp"
+
 #include <algorithm>
 #include <cmath>
-#include <memory>
-#include <set>
-#include <functional>
+#include <new>
+#include <stdexcept>
+
 namespace aioi {
-namespace {
-constexpr double minus_inf=-std::numeric_limits<double>::infinity();
-double logp(double x) {return x>0?std::log(x):minus_inf;}
-using Counts=std::map<std::string,unsigned>;
-struct Trace;
-using Ptr=std::shared_ptr<const Trace>;
-struct Trace {HistoryKind kind;NodeId species=absent_node;std::string leaf;Ptr left,right;bool channel=false;NodeId target=absent_node,target_consumed=absent_node;unsigned resolution=0;};
-struct Cell {double weight=minus_inf;Ptr trace;};
-struct Values {Counts counts;std::vector<Cell> cells;};
-struct Engine {
- const Tree& species;const std::map<std::string,std::string>& mapping;const Tree& observed;
- std::vector<double> ps,pd,pt,e,rho,q;std::vector<std::vector<NodeId>> recipients;
- std::vector<double> log_ps,log_pd,log_pt,log_e,log_rho;
- std::vector<std::array<NodeId,2>> species_children;
- std::vector<NodeId> order;std::vector<std::string> sid,gid;double eta,z,bound=0;bool conditioned;
- std::size_t used=0,ceiling;std::map<NodeId,Values> cache;
- Engine(const Tree& s,const QualityResult& quality,const std::map<std::string,std::string>& m,DtlParameters p,const std::string& origin,bool cond,const Tree& g,double x,std::size_t limit):species(s),mapping(m),observed(g),eta(x),conditioned(cond),ceiling(limit) {
-  if(!(eta>=0&&eta<=1&&std::isfinite(eta))) invalid("Invalid history eta");
-  order=detail::derivation_postorder(s);detail::derivation_postorder(g);sid=detail::derivation_node_ids(s,"S");gid=detail::derivation_node_ids(g,"G");
-  std::sort(order.begin(),order.end(),[&](auto a,auto b){return sid[a]<sid[b];});
-  const auto n=s.nodes.size();if(n&&n>ceiling/n)throw Error(ExitCode::resource,"History recipient graph exceeds configured cell ceiling");recipients.resize(n);ps.resize(n);pd.resize(n);pt.resize(n);rho.resize(n);q.assign(n,origin=="uniform"?1.0/n:0);
-  if(origin=="crown") q[s.root]=1;else if(origin!="uniform") unsupported("Undefined history origin");
-  auto ancestor=[&](NodeId a,NodeId b){while(true){if(a==b)return true;if(!s.nodes[b].parent)return false;b=*s.nodes[b].parent;}};
-  for(auto i:order) {for(auto j:order)if(!ancestor(i,j)&&!ancestor(j,i))recipients[i].push_back(j);
-   double t=recipients[i].empty()?0:p.transfer,den=1+p.duplication+t+p.loss;ps[i]=1/den;pd[i]=p.duplication/den;pt[i]=t/den;
-   if(s.nodes[i].leaf())rho[i]=quality.species.at(s.nodes[i].label).detection;}
-  // A fresh native summed backend supplies E. The independent replay below
-  // instead solves its own equations and never reads these values.
-  UndatedDtl native(s,quality,m,p,origin,cond,false,false);e=native.extinction();z=native.ascertainment_probability();
-  if(!(native.finite_process_bound()<1-1e-12))throw Error(ExitCode::numerical,"History lacks a finite-process certificate");
-  // These primitive probabilities are fixed for this complete traceback. Cache
-  // libm's same log values; keep every score addition in its original order.
-  log_ps.resize(n);log_pd.resize(n);log_pt.resize(n);log_e.resize(n);log_rho.resize(n);species_children.resize(n);
-  std::vector<double> empty_mean(n);
-  for(auto i:order){log_ps[i]=logp(ps[i]);log_pd[i]=logp(pd[i]);log_pt[i]=recipients[i].empty()?minus_inf:logp(pt[i]/static_cast<double>(recipients[i].size()));log_e[i]=logp(e[i]);log_rho[i]=logp(rho[i]);
-   if(!s.nodes[i].leaf())species_children[i]=children(s,sid,i);
-   for(auto j:recipients[i])empty_mean[i]+=e[j];if(!recipients[i].empty())empty_mean[i]/=static_cast<double>(recipients[i].size());}
-  // Independent positive witness h for A_E, from Neumann iteration. A_E h<h
-  // proves every event-expanded cycle contracts; optimal paths are simple.
-  std::vector<double> h(n,1),next(n);bool certified=false;
-  for(unsigned iteration=0;iteration<100000;++iteration) {
-   double largest=0;for(auto i:order){
-    double ah=(2*pd[i]*e[i]+pt[i]*empty_mean[i])*h[i];for(auto j:recipients[i])ah+=pt[i]*e[i]*h[j]/recipients[i].size();
-    const auto& c=s.nodes[i].children;if(!c.empty())ah+=ps[i]*(e[c[1]]*h[c[0]]+e[c[0]]*h[c[1]]);next[i]=1+ah;largest=std::max(largest,ah/h[i]);}
-   if(largest<1-1e-12){bound=largest;certified=true;break;}h.swap(next);
-  }
-  if(!certified)throw Error(ExitCode::numerical,"History hidden paths lack a contraction witness");
- }
- void account() {const auto n=species.nodes.size();if(n>ceiling-used)throw Error(ExitCode::resource,"History exceeds configured cell ceiling");used+=n;}
- std::array<NodeId,2> children(const Tree& t,const std::vector<std::string>& ids,NodeId id)const {auto a=t.nodes[id].children[0],b=t.nodes[id].children[1];if(ids[b]<ids[a])std::swap(a,b);return {a,b};}
- void close(Values& v) {
-  // Synchronous max relaxation retains immutable path provenance. No inverse
-  // matrix or aggregated transfer coefficient is maximized.
-  std::vector<Cell> previous(v.cells.size());
-  for(std::size_t step=1;step<species.nodes.size();++step){previous=v.cells;bool changed=false;
-   for(auto i:order){auto take=[&](double score,HistoryKind kind,NodeId next){if(score>v.cells[i].weight){v.cells[i]={score,std::make_shared<Trace>(Trace{kind,i,"",previous[next].trace,{}})};changed=true;}};
-    if(!species.nodes[i].leaf()){auto c=species_children[i];for(unsigned j=0;j<2;++j)take(log_ps[i]+log_e[c[1-j]]+previous[c[j]].weight,HistoryKind::hidden_speciation,c[j]);}
-    for(auto j:recipients[i])take(log_pt[i]+log_e[i]+previous[j].weight,HistoryKind::hidden_transfer,j);
-    // Hidden D and donor-surviving T are self loops, each <1 under the
-    // certificate; including them would strictly decrease a positive path.
-   }if(!changed)break;
-  }
- }
- Values leaf(NodeId id) {account();Values v;v.counts[mapping.at(observed.nodes[id].label)]=1;v.cells.resize(species.nodes.size());for(auto s:order)if(species.nodes[s].leaf()&&species.nodes[s].label==mapping.at(observed.nodes[id].label))v.cells[s]={log_ps[s]+log_rho[s],std::make_shared<Trace>(Trace{HistoryKind::leaf,s,observed.nodes[id].label,{},{}})};close(v);return v;}
- Values join(const Values& u,const Values& v) {account();Values r;r.counts=u.counts;for(auto [name,k]:v.counts)r.counts[name]+=k;r.cells.resize(species.nodes.size());double label=0;
-  for(auto [name,a]:u.counts){auto b=v.counts.contains(name)?v.counts.at(name):0;if(b)label+=std::lgamma(a+1.0)+std::lgamma(b+1.0)-std::lgamma(a+b+1.0);}
-  for(auto s:order){auto take=[&](double event_log,HistoryKind kind,NodeId a,NodeId b,bool swap){const auto& l=swap?v.cells[a]:u.cells[a];const auto& rr=swap?u.cells[b]:v.cells[b];double score=event_log+label+l.weight+rr.weight;if(score>r.cells[s].weight)r.cells[s]={score,std::make_shared<Trace>(Trace{kind,s,"",l.trace,rr.trace})};};
-   for(bool flip:{false,true})take(log_pd[s],HistoryKind::duplication,s,s,flip);
-   if(!species.nodes[s].leaf()){auto c=species_children[s];for(bool flip:{false,true})take(log_ps[s],HistoryKind::speciation,c[0],c[1],flip);}
-   for(auto f:recipients[s])for(bool flip:{false,true})take(log_pt[s],HistoryKind::transfer,s,f,flip);
-  }close(r);return r;
- }
- void channel(Values& v,double factor,NodeId target,NodeId consumed=absent_node,unsigned resolution=0){const auto log_factor=logp(factor);for(auto& cell:v.cells){cell.weight+=log_factor;if(cell.trace)cell.trace=std::make_shared<Trace>(Trace{HistoryKind::leaf,absent_node,"",cell.trace,{},true,target,consumed,resolution});}}
- // Cached values are immutable; map insertion keeps existing references valid
- // while recursive X1 alternatives request more children.
- const Values& inside(NodeId id){auto found=cache.find(id);if(found!=cache.end())return found->second;auto result=compute(id);return cache.emplace(id,std::move(result)).first->second;}
- Values compute(NodeId id){if(observed.nodes[id].leaf())return leaf(id);auto c=children(observed,gid,id);const auto& l=inside(c[0]);const auto& r=inside(c[1]);auto best=join(l,r);const bool eligible=!observed.nodes[c[0]].leaf()||!observed.nodes[c[1]].leaf();channel(best,eligible?1-eta:1,id);
-  if(eta==0)return best;
-  for(unsigned side=0;side<2;++side){auto ab=c[side];if(observed.nodes[ab].leaf())continue;auto a=children(observed,gid,ab);const auto& va=inside(a[0]);const auto& vb=inside(a[1]);const auto& vc=side?l:r;
-   for(unsigned resolution=1;resolution<=2;++resolution){const auto& first=resolution==1?va:vb;const auto& remaining=resolution==1?vb:va;auto raw=join(first,vc);auto outer=join(raw,remaining);unsigned latent_eligible=1+(!observed.nodes[a[resolution==1?1:0]].leaf());channel(outer,eta/(2*latent_eligible),id,ab,resolution);
-    for(std::size_t s=0;s<best.cells.size();++s)if(outer.cells[s].weight>best.cells[s].weight)best.cells[s]=outer.cells[s];
-   }
-  }return best;
- }
- NodeId emit(const Ptr& ptr,History& r,NodeId gene=absent_node)const {
-  if(!ptr)throw Error(ExitCode::numerical,"Missing history backpointer");
-  if(ptr->channel){auto g=emit(ptr->left,r,gene);if(ptr->resolution){const auto& outer=r.latent_tree.nodes[g];NodeId raw=outer.children[0];if(r.latent_tree.nodes[raw].leaf())raw=outer.children[1];
-    // The selected reconciliation may swap event slots. Identify consumed
-    // raw clade by the union of first and C observed boundary leaf sets.
-    auto tc=children(observed,gid,ptr->target),ac=children(observed,gid,ptr->target_consumed);auto cc=tc[0]==ptr->target_consumed?tc[1]:tc[0];
-    std::function<std::set<std::string>(const Tree&,NodeId)> leaves=[&](const Tree& tree,NodeId node){std::set<std::string> out;if(tree.nodes[node].leaf())out.insert(tree.nodes[node].label);else for(auto child:tree.nodes[node].children){auto part=leaves(tree,child);out.insert(part.begin(),part.end());}return out;};
-    auto expected=leaves(observed,ac[ptr->resolution==1?0:1]);auto other=leaves(observed,cc);expected.insert(other.begin(),other.end());
-    bool located=false;for(auto child:outer.children)if(leaves(r.latent_tree,child)==expected){raw=child;located=true;}
-    if(!located)throw Error(ExitCode::numerical,"X1 consumed clade missing from selected H");
-    r.blocks.push_back({g,raw,ptr->target,ptr->target_consumed,{ac[0],ac[1],cc},ptr->resolution});}
-   return g;}
-  if(gene==absent_node){gene=r.latent_tree.nodes.size();r.latent_tree.nodes.push_back(Node{});}
-  if(ptr->kind==HistoryKind::hidden_speciation||ptr->kind==HistoryKind::hidden_transfer){auto next=ptr->left;while(next->channel)next=next->left;NodeId destination=next->species;NodeId empty=ptr->species;
-   if(ptr->kind==HistoryKind::hidden_speciation){const auto& c=species.nodes[ptr->species].children;empty=c[0]==destination?c[1]:c[0];}
-   r.events.push_back({ptr->kind,gene,ptr->species,{gene,absent_node},{destination,absent_node},empty});return emit(ptr->left,r,gene);}
-  auto position=r.events.size();r.events.push_back({ptr->kind,gene,ptr->species});
-  if(ptr->kind==HistoryKind::leaf){r.latent_tree.nodes[gene].label=ptr->leaf;return gene;}
-  auto a=emit(ptr->left,r),b=emit(ptr->right,r);r.latent_tree.nodes[gene].children={a,b};r.latent_tree.nodes[a].parent=gene;r.latent_tree.nodes[b].parent=gene;
-  auto state=[](Ptr p){while(p->channel)p=p->left;return p->species;};r.events[position].genes={a,b};r.events[position].states={state(ptr->left),state(ptr->right)};return gene;
- }
-};
+
+std::size_t detail::checked_history_cells(const Tree& s,const Tree& g,double eta,std::size_t limit) {
+    if(!(eta>=0 && eta<=1)) invalid("Invalid history eta");
+    const auto n=s.nodes.size();
+    if(!n || g.nodes.empty()) invalid("Empty history tree");
+    // Independent caps on the dense species certificate / synchronous layers
+    // and stored rows, even when max_cells is SIZE_MAX. At most 512 MB of
+    // retained scores, one choice byte per cell and sparse copy counts.
+    if(n>std::min(limit,std::size_t{8000000})/n)
+        throw Error(ExitCode::resource,"History recipient graph exceeds configured cell ceiling");
+    if(g.nodes.size()>std::min(limit,std::size_t{64000000})/n || g.nodes.size()>1000000)
+        throw Error(ExitCode::resource,"History exceeds stored cell ceiling");
+    // Every internal non-root node adds raw and outer joins for both
+    // resolutions. The row cap above bounds this addition on 32-bit too.
+    auto count=g.nodes.size();
+    if(eta>0) for(NodeId id=0;id<g.nodes.size();++id)
+        if(id!=g.root && !g.nodes[id].leaf()) count+=4;
+    if(count>limit/n) throw Error(ExitCode::resource,"History exceeds configured cell ceiling");
+    return count*n;
 }
-History traceback_history(const Tree& s,const QualityResult& q,const std::map<std::string,std::string>& m,DtlParameters p,const std::string& origin,bool cond,const Tree& g,double eta,std::size_t max_cells)try {
- Engine engine(s,q,m,p,origin,cond,g,eta,max_cells);const auto& values=engine.inside(g.root);History result;result.mapping=m;for(const auto& [name,item]:q.species)result.detection[name]=item.detection;result.log_unconditional=minus_inf;
- Ptr selected;for(auto i:engine.order){double value=logp(engine.q[i])+values.cells[i].weight;if(value>result.log_unconditional){result.log_unconditional=value;result.origin=i;selected=values.cells[i].trace;}}
- if(!std::isfinite(result.log_unconditional))throw Error(ExitCode::numerical,"No positive representative history");
- result.latent_tree.root=engine.emit(selected,result);result.log_correction=cond?-std::log(engine.z):0;result.log_weight=result.log_unconditional+result.log_correction;result.cells=engine.used;result.hidden_bound=engine.bound;return result;
-}catch(const std::bad_alloc&){throw Error(ExitCode::resource,"History allocation failed");}
+
+namespace detail::history {
+
+// Long hidden paths can expand far beyond the observed tree. Bound
+// the event buffer independently before building any JSON copies.
+static void append(History& result,HistoryEvent event) {
+    if(result.events.size()>=1000000)
+        throw Error(ExitCode::resource,"History exceeds expanded event ceiling");
+    result.events.push_back(event);
 }
+
+// Only the selected row needs provenance. Recompute it in bounded
+// scratch, following the first attaining layer at *each* hidden step.
+// A pointer to the final winner at the destination would be wrong if
+// a later improvement there rounded to a tie at the source.
+NodeId Engine::hidden(History& result,NodeId gene,NodeId state) const {
+    for(auto step=last;step>0;--step) {
+        const auto& prev=layers[step-1];
+        const auto value=layers[step][state];
+        if(prev[state]==value) continue;
+        NodeId dest=absent_node,empty=state;
+        auto kind=HistoryKind::hidden_transfer;
+        if(!species.nodes[state].leaf()) {
+            for(unsigned j=0;j<2;++j) {
+                const auto child=sc[state][j];
+                if(hidden_s[state][j]+prev[child]==value) {
+                    kind=HistoryKind::hidden_speciation;
+                    dest=child;
+                    empty=sc[state][1-j];
+                    break;
+                }
+            }
+        }
+        if(dest==absent_node) for(auto j:recipients[state])
+            if(hidden_t[state]+prev[j]==value) {dest=j;break;}
+        if(dest==absent_node) throw Error(ExitCode::numerical,"Missing hidden history edge");
+        append(result,{kind,gene,state,{gene,absent_node},{dest,absent_node},empty});
+        state=dest;
+    }
+    return state;
+}
+
+bool Engine::split(HistoryEvent& event,const Row& a,const Row& b,double label) const {
+    const auto s=event.species;
+    const auto target=layers[0][s];
+    // Replay the original strict event order, including recipient before
+    // orientation. Test the fully rounded sum, not just the right score.
+    bool flip=false;
+    auto match=[&](double event_log,HistoryKind kind,NodeId x,NodeId y) {
+        for(bool swap:{false,true}) {
+            const auto& left=swap?b:a;
+            const auto& right=swap?a:b;
+            if(event_log+label+left.score[x]+right.score[y]==target) {
+                event.kind=kind;
+                event.states={x,y};
+                flip=swap;
+                return true;
+            }
+        }
+        return false;
+    };
+    if(match(log_pd[s],HistoryKind::duplication,s,s)) return flip;
+    if(!species.nodes[s].leaf() && match(log_ps[s],HistoryKind::speciation,sc[s][0],sc[s][1])) return flip;
+    for(auto f:recipients[s]) if(match(log_pt[s],HistoryKind::transfer,s,f)) return flip;
+    throw Error(ExitCode::numerical,"Missing binary history edge");
+}
+
+void Engine::emit(History& result) {
+    // A raw task denotes the synthetic first+C child of an X1 block.
+    // The child's event slot is known even if the outer join flipped.
+    struct Task {
+        NodeId id,state,parent=absent_node;
+        unsigned slot=0,raw=0;
+        bool finish=false;
+    };
+    std::vector<Task> pending{{observed.root,result.origin}};
+    auto& nodes=result.latent_tree.nodes;
+    nodes.reserve(rows.size());
+    result.latent_tree.root=0;
+    while(!pending.empty()) {
+        const auto [id,state,parent,slot,raw,finish]=pending.back();
+        pending.pop_back();
+        if(finish) {
+            const auto x=rotation(id,raw);
+            const auto source=result.events[parent].gene;
+            result.blocks.push_back({source,nodes[source].children[slot],id,x.ab,
+                {gc[x.ab][0],gc[x.ab][1],x.other},x.resolution});
+            continue;
+        }
+        const NodeId gene=nodes.size();
+        nodes.emplace_back();
+        if(parent!=absent_node) {
+            auto& ev=result.events[parent];
+            ev.genes[slot]=gene;
+            nodes[gene].parent=ev.gene;
+            nodes[ev.gene].children.push_back(gene);
+        }
+        if(observed.nodes[id].leaf()) {
+            const auto row=leaf(id,true);
+            if(!std::isfinite(row.score[state]) || row.score[state]!=rows[id].score[state])
+                throw Error(ExitCode::numerical,"History leaf reconstruction mismatch");
+            const auto terminal=hidden(result,gene,state);
+            append(result,{HistoryKind::leaf,gene,terminal});
+            nodes[gene].label=observed.nodes[id].label;
+            continue;
+        }
+        const unsigned k=raw?raw:(rows[id].channel.empty()?0:rows[id].channel[state]);
+        Pair children=gc[id];
+        Row inner;
+        double factor=0;
+        if(k) {
+            const auto x=rotation(id,k);
+            if(raw) children={x.first,x.other};
+            else {
+                inner=join(rows[x.first],rows[x.other]);
+                children={id,x.remaining};
+                factor=x.factor;
+            }
+        } else factor=unchanged(id);
+        const auto& a=k&&!raw?inner:rows[children[0]];
+        const auto& b=rows[children[1]];
+        const auto row=join(a,b,true);
+        if(!std::isfinite(row.score[state]) || (!raw && row.score[state]+factor!=rows[id].score[state]))
+            throw Error(ExitCode::numerical,"History row reconstruction mismatch");
+        const auto terminal=hidden(result,gene,state);
+        const auto index=result.events.size();
+        append(result,{HistoryKind::leaf,gene,terminal});
+        auto& event=result.events.back();
+        const unsigned first=split(event,a,b,row.label)?1:0;
+        if(k&&!raw) pending.push_back({id,state,index,first,k,true});
+        for(unsigned j:{1U,0U}) {
+            const auto side=j^first;
+            pending.push_back({children[side],event.states[j],index,j,side==0&&!raw?k:0});
+        }
+    }
+}
+
+} // namespace detail::history
+
+History traceback_history(const Tree& s,const QualityResult& q,const std::map<std::string,std::string>& m,
+                          DtlParameters p,const std::string& origin,bool cond,const Tree& g,double eta,
+                          std::size_t max_cells) try {
+    detail::history::Engine engine(s,q,m,p,origin,cond,g,eta,max_cells);
+    History result;
+    result.mapping=m;
+    for(const auto& [name,item]:q.species) result.detection[name]=item.detection;
+    result.log_unconditional=detail::history::minus_inf;
+    for(auto i:engine.order) {
+        const double value=engine.origin_score[i]+engine.rows[g.root].score[i];
+        if(value>result.log_unconditional) {result.log_unconditional=value;result.origin=i;}
+    }
+    if(!std::isfinite(result.log_unconditional)) throw Error(ExitCode::numerical,"No positive representative history");
+    engine.emit(result);
+    result.log_correction=cond?-std::log(engine.z):0;
+    result.log_weight=result.log_unconditional+result.log_correction;
+    result.cells=engine.cells;
+    result.hidden_bound=engine.bound;
+    return result;
+} catch(const std::bad_alloc&) {
+    throw Error(ExitCode::resource,"History allocation failed");
+} catch(const std::length_error&) {
+    throw Error(ExitCode::resource,"History storage size overflow");
+}
+
+} // namespace aioi

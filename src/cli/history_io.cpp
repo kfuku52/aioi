@@ -9,7 +9,76 @@
 #include <fstream>
 #include <iostream>
 #include <set>
+#include <string_view>
 namespace aioi {
+namespace {
+constexpr std::size_t json_limit=32*1024*1024;
+
+// A traced run contains two copies of the document. Partition oversized
+// containers at complete members only. The usual parser still validates
+// every key and value (UTF-8, escapes, finite numbers, duplicates, etc.).
+// Bound both the bytes and the number of JSON values before materializing
+// a large document, including hostile inputs made of tiny array elements.
+Json history_part(std::string_view text,unsigned depth) {
+    if(text.size()<=json_limit) return parse_json(std::string(text));
+    constexpr auto space=" \t\r\n";
+    const auto start=text.find_first_not_of(space);
+    if(start==text.npos) invalid("Empty history JSON");
+    text=text.substr(start,text.find_last_not_of(space)-start+1);
+    if(text.size()<=json_limit) return parse_json(std::string(text));
+    const bool object=text.front()=='{';
+    if((!object && text.front()!='[') || text.back()!=(object?'}':']'))
+        throw Error(ExitCode::resource,"Oversized history JSON token");
+    text.remove_prefix(1);
+    text.remove_suffix(1);
+    Json::Object fields;
+    Json::Array array;
+    if(text.find_first_not_of(space)!=text.npos) {
+        unsigned nested=0;
+        bool quoted=false;
+        std::size_t begin=0,colon=text.npos;
+        for(std::size_t i=0;i<=text.size();++i) {
+            const char c=i==text.size()?',':text[i];
+            if(quoted) {
+                if(c=='\\') ++i;
+                else if(c=='"') quoted=false;
+            } else if(depth+nested==128 && c!=']' && c!='}' && std::string_view(space).find(c)==text.npos)
+                throw Error(ExitCode::resource,"JSON exceeds depth ceiling");
+            else if(c=='"') quoted=true;
+            else if(c=='[' || c=='{') {
+                if(++nested+depth>128) throw Error(ExitCode::resource,"JSON exceeds depth ceiling");
+            } else if(c==']' || c=='}') {
+                if(!nested) invalid("Unexpected history JSON delimiter");
+                --nested;
+            } else if(!nested && c==':' && object && colon==text.npos) colon=i;
+            else if(!nested && c==',') {
+                if(object) {
+                    if(colon==text.npos) invalid("Missing history JSON colon");
+                    auto key=parse_json(std::string(text.substr(begin,colon-begin))).string();
+                    auto value=history_part(text.substr(colon+1,i-colon-1),depth+1);
+                    if(!fields.emplace(std::move(key),std::move(value)).second) invalid("Duplicate history JSON key");
+                } else array.push_back(history_part(text.substr(begin,i-begin),depth+1));
+                begin=i+1;
+                colon=text.npos;
+            }
+        }
+        if(begin!=text.size()+1) invalid("Unterminated history JSON member");
+    }
+    return object?Json(std::move(fields)):Json(std::move(array));
+}
+}
+
+Json detail::parse_history_json(const std::string& text) {
+    if(text.size()<=json_limit) return parse_json(text);
+    if(text.size()>detail::history_json_limit) throw Error(ExitCode::resource,"History JSON exceeds 384 MiB ceiling");
+    // Every JSON array element or object member after the first needs
+    // a comma. Counting quoted delimiters too is conservative.
+    std::size_t values=0;
+    for(auto c:text) if(c==',' || c=='[' || c=='{') {
+        if(++values>16000000) throw Error(ExitCode::resource,"History JSON exceeds value ceiling");
+    }
+    return history_part(text,0);
+}
 namespace {
 std::string saved_tree_newick(const Tree& tree) {
  std::string out;
@@ -72,13 +141,26 @@ int restore_history(int argc,char** argv)try{
  std::filesystem::path run_path,prefix;bool force=false;std::set<std::string> seen;
  for(int i=2;i<argc;++i){std::string key=argv[i];if(!seen.insert(key).second)invalid("Duplicate reconcile option");if(key=="--force"){force=true;continue;}if(key!="--run"&&key!="--prefix")unsupported("Unsupported reconcile option: "+key);if(++i==argc)invalid("Missing reconcile option value");if(key=="--run")run_path=argv[i];else prefix=argv[i];}
  if(run_path.empty()||prefix.empty())invalid("reconcile requires --run and --prefix");
- std::ifstream saved(run_path,std::ios::binary);if(!saved)invalid("Cannot open saved run");std::string bytes;std::array<char,8192> chunk{};while(saved){saved.read(chunk.data(),chunk.size());bytes.append(chunk.data(),static_cast<std::size_t>(saved.gcount()));if(bytes.size()>32*1024*1024)throw Error(ExitCode::resource,"Saved run exceeds 32 MiB ceiling");}if(saved.bad())invalid("Cannot read saved run");auto run=parse_json(bytes.starts_with("\xef\xbb\xbf")?bytes.substr(3):bytes);
+ std::ifstream saved(run_path,std::ios::binary);
+ if(!saved) invalid("Cannot open saved run");
+ std::string bytes;
+ std::array<char,8192> chunk{};
+ while(saved) {
+     saved.read(chunk.data(),chunk.size());
+     bytes.append(chunk.data(),static_cast<std::size_t>(saved.gcount()));
+     if(bytes.size()>detail::history_json_limit) throw Error(ExitCode::resource,"Saved run exceeds 384 MiB ceiling");
+ }
+ if(saved.bad()) invalid("Cannot read saved run");
+ const auto run_hash=sha256(bytes);
+ auto run=bytes.starts_with("\xef\xbb\xbf")?detail::parse_history_json(bytes.substr(3)):detail::parse_history_json(bytes);
+ std::string{}.swap(bytes);
  if(run.at("schema_version").string()!="0.1.0"||run.at("software_name").string()!="aioi")unsupported("Unsupported saved run version/software");auto status=run.at("status").string();if(run.at("exit_code").number()!=(status=="success"?0:6))invalid("Saved run status/exit code mismatch");if((status!="success"&&status!="budget_exhausted")||!run.at("scores").at("feasible").boolean())invalid("Cannot restore a failed or infeasible run");
  if(run.at("model").at("dtl_mode").string()!="undated" ||
     (run.contains("undated_branch_model") && run.at("undated_branch_model").string()!="constant"))
      unsupported("History restoration requires constant undated reconciliation");
  auto state=run.contains("reconciliation_state")?run.at("reconciliation_state"):legacy_state(run);
- if(run.contains("reconciliation_state")&&sha256(state.dump())!=run.at("reconciliation_state_sha256").string())invalid("Saved fixed-state hash mismatch");
+ const auto state_hash=sha256(state.dump());
+ if(run.contains("reconciliation_state")&&state_hash!=run.at("reconciliation_state_sha256").string())invalid("Saved fixed-state hash mismatch");
  const std::set<std::string> fields{"kind","schema_version","species_tree","gene_tree","mapping","detection","duplication","transfer","loss","origin","ascertainment","eta","model","log_reconciliation","species_units"};for(auto [key,value]:state.object()){(void)value;if(!fields.contains(key))invalid("Unknown fixed state field: "+key);}if(state.object().size()!=fields.size()||state.at("kind").string()!="fixed_reconciliation_state"||state.at("schema_version").string()!="0.1.0")unsupported("Unsupported fixed reconciliation state");
  auto model=state.at("model").string();if(model!="DL"&&model!="DLX"&&model!="DTL"&&model!="DTLX")unsupported("Saved state must be undated DL/DLX/DTL/DTLX");
  auto s=parse_newick(state.at("species_tree").string(),true),g=parse_newick(state.at("gene_tree").string(),false);QualityResult q;std::map<std::string,std::string> m;for(auto [name,value]:state.at("detection").object())q.species[name].detection=value.number();for(auto [name,value]:state.at("mapping").object())m[name]=value.string();
@@ -89,10 +171,26 @@ int restore_history(int argc,char** argv)try{
  const auto units=state.at("species_units").string(),asc=saved_model.at("ascertainment").string();if((units!="topology"&&units!="coalescent"&&units!="time"&&units!="substitutions")||(asc!="none"&&asc!="at-least-one"))invalid("Unknown saved units/ascertainment");
  if(saved_model.at("species_units").string()!=units||run.at("scores").at("log_reconciliation").number()!=state.at("log_reconciliation").number())invalid("Saved fixed state disagrees with run units/score");
  if(saved_model.at("reconciliation").string()!=model||saved_rates.at("duplication").number()!=p.duplication||saved_rates.at("transfer").number()!=p.transfer||saved_rates.at("loss").number()!=p.loss||saved_model.at("origin").at("mode").string()!=origin||(saved_model.at("ascertainment").string()=="at-least-one")!=cond||(saved_model.at("eta").null()?0:saved_model.at("eta").number())!=eta||canonical_newick(parse_newick(run.at("outputs").at("gene_tree_newick").string(),false))!=canonical_newick(g))invalid("Saved fixed state disagrees with run model/returned tree");
- UndatedDtl native(s,q,m,p,origin,cond,false,false);auto summed=native.evaluate(g,eta);if(std::abs(summed.log_likelihood-state.at("log_reconciliation").number())>1e-8)throw Error(ExitCode::numerical,"Restored state does not reproduce saved reconciliation likelihood");auto history=traceback_history(s,q,m,p,origin,cond,g,eta);auto replay=replay_history(s,q,m,p,origin,cond,g,eta,history);double tolerance=1e-10*std::max(1.0,std::abs(history.log_weight));if(std::abs(history.log_weight-replay.log_weight)>tolerance||history.log_weight>summed.log_likelihood+tolerance)throw Error(ExitCode::numerical,"Restored history failed independent replay");
- auto doc=parse_json(history_document_json(s,g,history,p,origin,cond,eta,model));auto& trees=std::get<Json::Array>(std::get<Json::Object>(doc.value).at("trees").value);std::get<Json::Object>(trees[0].value)["branch_length_unit"]=state.at("species_units");std::get<Json::Object>(doc.value)["provenance"]=Json::Object{{"software",std::string("aioi")},{"saved_run_sha256",sha256(bytes)},{"inference_status",status},{"state_sha256",sha256(state.dump())},{"refitted",false},{"side_histories",std::string("integrated_in_E")}};
+ detail::checked_history_cells(s,g,eta,detail::history_cell_limit);
+ // Use the same fresh batched, uncached summed verifier as infer/evaluate.
+ // Release both the embedded reports and the verifier before tracing.
+ auto& outputs_json=std::get<Json::Object>(std::get<Json::Object>(run.value).at("outputs").value);
+ outputs_json.erase("reconciliation_document");
+ outputs_json.erase("representative_reconciliation");
+ const auto summed=UndatedDtl(s,q,m,p,origin,cond,false,false,
+     RecipientAggregation::positive_subtrees,ReferenceSolve::batched).evaluate(g,eta);
+ if(!std::isfinite(summed.log_likelihood)||std::abs(summed.log_likelihood-state.at("log_reconciliation").number())>1e-8)throw Error(ExitCode::numerical,"Restored state does not reproduce saved reconciliation likelihood");
+ auto history=traceback_history(s,q,m,p,origin,cond,g,eta);
+ auto replay=replay_history(s,q,m,p,origin,cond,g,eta,history);
+ const double difference=std::max({std::abs(replay.log_weight-history.log_weight),
+     std::abs(replay.log_unconditional-history.log_unconditional),
+     std::abs(replay.log_ascertainment_correction-history.log_correction)});
+ const double tolerance=1e-10*std::max(1.0,std::abs(history.log_weight));
+ if(!std::isfinite(difference)||difference>tolerance||history.log_weight>summed.log_likelihood+tolerance)
+     throw Error(ExitCode::numerical,"Restored history failed independent replay");
+ auto doc=detail::parse_history_json(history_document_json(s,g,history,p,origin,cond,eta,model));auto& trees=std::get<Json::Array>(std::get<Json::Object>(doc.value).at("trees").value);std::get<Json::Object>(trees[0].value)["branch_length_unit"]=state.at("species_units");std::get<Json::Object>(doc.value)["provenance"]=Json::Object{{"software",std::string("aioi")},{"saved_run_sha256",run_hash},{"inference_status",status},{"state_sha256",state_hash},{"refitted",false},{"side_histories",std::string("integrated_in_E")}};
  std::string events="event_id\ttype\tlower_node\tupper_node\tdonor_node\trecipient_node\tmarginalized_species\n";for(const auto& ev:doc.at("reconciliations").array()[0].at("events").array()){events+=ev.at("id").string()+"\t"+ev.at("type").string()+"\t"+ev.at("lower_node").string()+"\t"+ev.at("upper_node").string()+"\t"+(ev.contains("donor_node")?ev.at("donor_node").string():"")+"\t"+(ev.contains("recipient_node")?ev.at("recipient_node").string():"")+"\t"+(ev.contains("annotations")&&!ev.at("annotations").at("marginalized_species").null()?ev.at("annotations").at("marginalized_species").string():"")+"\n";}
- auto record=Json(Json::Object{{"kind",std::string("reconciliation_restoration")},{"schema_version",std::string("0.1.0")},{"inference_status",status},{"history_status",std::string("available")},{"saved_run_sha256",sha256(bytes)},{"state_sha256",sha256(state.dump())},{"refitted",false},{"representative_counts",doc.at("reconciliations").array().front().at("summary").at("representative_counts")},{"log_reconciliation",summed.log_likelihood},{"replayed_log_weight",replay.log_weight},{"max_absolute_replay_difference",std::abs(replay.log_weight-history.log_weight)}}).dump();
+ auto record=Json(Json::Object{{"kind",std::string("reconciliation_restoration")},{"schema_version",std::string("0.1.0")},{"inference_status",status},{"history_status",std::string("available")},{"saved_run_sha256",run_hash},{"state_sha256",state_hash},{"refitted",false},{"representative_counts",doc.at("reconciliations").array().front().at("summary").at("representative_counts")},{"log_reconciliation",summed.log_likelihood},{"replayed_log_weight",replay.log_weight},{"max_absolute_replay_difference",difference}}).dump();
  auto base=prefix.string();std::map<std::filesystem::path,std::string> outputs{{base+".latent_tree.nwk",canonical_newick(history.latent_tree,false)+"\n"},{base+".reconciliation.json",doc.dump()+"\n"},{base+".events.tsv",events},{base+".history.json",record+"\n"}};
  Json::Object inventory;for(const auto& [path,content]:outputs)inventory.emplace(path.filename().string(),sha256(content));auto marker=Json(Json::Object{{"kind",std::string("reconciliation_bundle")},{"schema_version",std::string("0.1.0")},{"inference_status",status},{"history_status",std::string("available")},{"files",inventory}}).dump();marker+="\n";std::vector<std::filesystem::path> protected_inputs{run_path};for(auto [key,input]:run.at("inputs").object()){(void)key;if(!input.null())protected_inputs.emplace_back(input.at("path").string());}
  std::vector<OutputFile> files;
