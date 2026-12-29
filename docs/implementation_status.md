@@ -1,3 +1,12 @@
+## 29 December 2026 JST · Full LG+R4 SPR round · 0.1.74-dev
+
+The follow-up to `84a3fa9b` covers M4/M6 and RQ-08–12, RQ-14
+and RQ-20. Shirokane [complete first rounds](validation/lg-cut-balance-20261229.md#complete-first-spr-round)
+on two 10k simulations took 24.41% less wall time in aggregate.
+All four pairs were faster, with 3.96% more CPU in total and
+unchanged scores, trees and traces. The eight fits reached the
+one-round limit. This does not establish convergence time.
+
 ## 29 December 2026 JST · Repeated graft dot products · 0.1.74-dev
 
 [Repeated ordered cut IDs](validation/graft-dots-20261229.md) can

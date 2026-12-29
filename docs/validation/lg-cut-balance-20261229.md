@@ -94,3 +94,36 @@ CTests. `spr_boundary` checks the rejection mask, retained scores, ties,
 mandatory placements, allocation failure, worker interruption and reuse.
 The [common five-method suite](../five_method_comparison.md) uses one
 worker and does not invoke this parallel path.
+
+## Complete first SPR round
+
+29 December 2026 JST. A second Shirokane array used the same Release
+binaries, inputs, eight-core placement and order, with a ceiling of
+420,000,000 evaluations and a 19,000 s safety timeout per arm.
+All eight fits completed the unrestricted sweep and stopped at the
+one-round limit (exit 6). They are all partial. There were no missing,
+failed or timed-out fits. Round time covers the primary search from
+`round_start` through `search_end`. The objective and RF shown are
+shared by both arms.
+
+| Task | Data | Order | Wall A / B (s) | CPU A / B (s) | Max RSS A / B (GiB) | Round A / B (s) | Joint log L | RF to truth |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 137589558.1 | Mosaic LG+R4 | AB | 6673.87 / 4952.82 | 17760.31 / 18449.63 | 7.336 / 7.331 | 6532.58 / 4815.68 | -4247339.342099 | 186 |
+| 137589558.2 | Mosaic LG+R4 | BA | 6180.47 / 4565.74 | 16553.28 / 16607.28 | 7.332 / 7.331 | 6047.60 / 4433.37 | -4247339.342099 | 186 |
+| 137589558.3 | Skew LG+R4 | BA | 6082.62 / 4921.59 | 15523.19 / 17100.23 | 7.274 / 7.271 | 5934.73 / 4768.51 | -4184068.766019 | 446 |
+| 137589558.4 | Skew LG+R4 | AB | 5730.30 / 4204.83 | 14757.13 / 14996.56 | 7.272 / 7.272 | 5588.01 / 4069.06 | -4184068.766019 | 446 |
+
+Mosaic consumed 401,222,857 charged evaluations with 399,528,134
+topology candidates including the initial NNI scan. Skew consumed
+401,272,532 evaluations with 399,491,512 candidates. The ordered search
+traces, substitution matrices, component scores, model and reconciliation
+state, complete search records and output files represented in the
+results matched within pairs. Mutual unrooted RF was zero. The input,
+output archive and member inventories passed digest verification.
+
+Across four pairs elapsed time fell from 24,667.26 to 18,644.98 s
+(24.41%). The midpoint timer fell from 18,491.30 to 12,705.38 s
+(31.29%). All four pairs used more process CPU, 64,593.91 to
+67,153.70 s in total (+3.96%). Maximum RSS across the four pairs fell from 7.336 to 7.331 GiB. These measurements cover
+one fixed-root round. Further rounds, automatic η, alternative roots
+and event tracing remain outside this comparison.
