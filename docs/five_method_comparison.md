@@ -1,3 +1,37 @@
+## 30 December 2026 JST · Rollback of large SPR cursors
+
+The [paired validation](validation/spr-cursor-rollback-20261230.md) used a separate
+[registered five-method control](../benchmarks/generax/README.md)
+with the installed Mac Release aioi 0.1.74-dev and GeneRax 2.1.3.
+`benchmarks/generax/fair_compare.py --aioi <installed> --generax <2.1.3> --no-import`
+completed 560/560 fresh fits on 112 common inputs in 20 families.
+Reused, missing, failed, partial and timed-out fits were all zero.
+All saved trees matched their recorded hashes. All 560 tree hashes,
+objectives, fitted η values and accuracy records matched the 0.1.74-dev
+decoded-input control.
+
+| Method | Success | RF | Quartet error | Wall s | Peak RSS MiB | η MAE |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 112/112 | 0.1300 | 0.0628 | 0.3034 | 11.0329 | — |
+| GeneRax DTL | 112/112 | 0.0981 | 0.0466 | 0.3131 | 11.0855 | — |
+| aioi DL | 112/112 | 0.1336 | 0.0667 | 0.4596 | 7.5807 | — |
+| aioi DTL | 112/112 | 0.1046 | 0.0510 | 0.4533 | 7.6885 | — |
+| aioi DTLX | 112/112 | 0.0866 | 0.0426 | 1.0972 | 9.6389 | 0.1716 |
+
+These family-weighted means use shared Apple M2 Max hardware, DNA JC,
+ML, common NJ starts, nominal SPR radius five and one worker. RF is
+normalized and unrooted. η MAE covers cases with known truth. The
+60 s wall ceilings per fit allow different work and elapsed time.
+aioi has 500,000 evaluations, up to 100 rounds and K = 24.
+The tested build includes the trial branch dispatch and compact-tip kernel.
+Shared Mac timing is useful only for tracking these individual runs.
+
+SHA-256 digests for this check
+
+- aioi `f514d6783fb0d18c9fc2fb2f271af177d15c1896b9e23defbc515e547e49d7ec`
+- CPU plugin `20d8d9e0afed5980ef3903b31552b81958bcd9319922e805c48dc9ae8501ac43`
+- Protocol `d5b5b37eb2142de63b6f82f00102568855480739399bbc3daf48b79053426a0b`
+
 ## 29–30 December 2026 JST · Exact identity projections for compact DNA states
 
 The [paired validation](validation/identity-dna-20261229.md) used a separate

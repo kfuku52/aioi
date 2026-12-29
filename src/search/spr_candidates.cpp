@@ -266,6 +266,7 @@ struct SprCandidates::Impl {
     bool ready_=false;
     SprMove move_;
     std::uint64_t shape();
+    std::optional<ShapeKey> adjacent_clade(NodeId cut,NodeId parent,NodeId grandparent,NodeId sibling,NodeId target) const noexcept;
     bool new_binary_neighbor(NodeId cut,NodeId parent,NodeId grandparent,NodeId sibling,NodeId target);
     void rollback();
 };
@@ -296,8 +297,8 @@ SprCandidates::Impl::Impl(const Tree& tree,std::size_t radius,std::uint64_t fing
     });
     if(!unique_binary_) visited_.insert(shape());
 }
-bool SprCandidates::Impl::new_binary_neighbor(NodeId cut,NodeId parent,NodeId grandparent,NodeId sibling,NodeId target) {
-    if(target==sibling) return false;
+std::optional<SprCandidates::Impl::ShapeKey> SprCandidates::Impl::adjacent_clade(
+        NodeId cut,NodeId parent,NodeId grandparent,NodeId sibling,NodeId target) const noexcept {
     // Suppress the original cut parent. In the remaining tree the old and
     // new graft edges can coincide after a *different* cut only when both
     // meet the parent suppressed by that cut. All nonadjacent grafts are unique.
@@ -308,11 +309,16 @@ bool SprCandidates::Impl::new_binary_neighbor(NodeId cut,NodeId parent,NodeId gr
         a=sibling;b=children[children[0]==parent?1:0];
     } else {
         const auto target_parent=*source_.nodes[target].parent;
-        if(target_parent!=sibling&&target_parent!=grandparent) return true;
+        if(target_parent!=sibling&&target_parent!=grandparent) return std::nullopt;
     }
     // The two original subtrees forming the single new clade identify this
     // NNI exactly in a tree with distinct tip labels, irrespective of the cut.
-    return nni_clades_.insert({std::min(a,b),std::max(a,b),0}).second;
+    return ShapeKey{std::min(a,b),std::max(a,b),0};
+}
+bool SprCandidates::Impl::new_binary_neighbor(NodeId cut,NodeId parent,NodeId grandparent,NodeId sibling,NodeId target) {
+    if(target==sibling) return false;
+    const auto key=adjacent_clade(cut,parent,grandparent,sibling,target);
+    return !key || nni_clades_.insert(*key).second;
 }
 std::uint64_t SprCandidates::Impl::shape() {
     // After initial interning, only edited nodes and their current ancestors
@@ -425,6 +431,29 @@ SprCandidates::SprCandidates(const SprCandidates& other):impl_(other.impl_?std::
 SprCandidates& SprCandidates::operator=(const SprCandidates& other) {if(this!=&other) {SprCandidates copy(other);impl_.swap(copy.impl_);}return *this;}
 SprCandidates::SprCandidates(SprCandidates&&) noexcept=default;
 SprCandidates& SprCandidates::operator=(SprCandidates&&) noexcept=default;
+bool SprCandidates::unrestricted_binary() const noexcept {
+    return impl_ && !impl_->radius_ && impl_->unique_binary_;
+}
+SprCandidates::DeferredRollback::DeferredRollback(SprCandidates& producer,const std::vector<SprMove>& moves) noexcept
+    :cursor_(producer.impl_.get()),moves_(moves),cut_(cursor_->cut_),target_(cursor_->target_),
+     move_(cursor_->move_),ready_(cursor_->ready_),deferred_(cursor_->deferred_),
+     view_ready_(cursor_->traversal_.epoch_->ready) {}
+SprCandidates::DeferredRollback::~DeferredRollback() {
+    if(!cursor_) return;
+    auto& c=*cursor_;
+    // The endpoint buffer doubles as the undo log. Every successful clade
+    // insertion is followed by a nonthrowing append, and duplicates never
+    // reach the buffer. Erasing by exact key also survives a set rehash.
+    const auto& nodes=c.source_.nodes;
+    for(const auto [u,w]:moves_) {
+        const auto p=*nodes[u].parent,g=*nodes[p].parent;
+        const auto v=nodes[p].children[nodes[p].children[0]==u?1:0];
+        if(const auto key=c.adjacent_clade(u,p,g,v,w)) c.nni_clades_.erase(*key);
+    }
+    c.cut_=cut_;c.target_=target_;c.ready_=ready_;
+    c.move_=move_;c.deferred_=deferred_;
+    c.traversal_.epoch_->ready=view_ready_;
+}
 bool SprCandidates::next() {
     if(!impl_) return false;
     TimingScope timing(TimingPhase::spr_generation);
@@ -448,7 +477,7 @@ std::size_t SprCandidates::append_deferred(std::size_t count,std::span<const std
 }
 std::size_t SprCandidates::take_deferred(std::size_t count,std::span<const std::array<NodeId,3>> support,
                                          std::vector<SprMove>* moves,bool count_candidates) {
-    if(!count || !impl_ || impl_->radius_ || !impl_->unique_binary_) return 0;
+    if(!count || !unrestricted_binary()) return 0;
     TimingScope timing(TimingPhase::spr_generation);
     auto& c=*impl_;
     const auto& nodes=c.source_.nodes;
@@ -555,7 +584,7 @@ bool SprCandidates::has_remaining(std::size_t minimum) const {
     return true;
 }
 std::optional<std::size_t> SprCandidates::unrestricted_size() const {
-    if(!impl_||!impl_->unique_binary_||impl_->radius_) return std::nullopt;
+    if(!unrestricted_binary()) return std::nullopt;
     const auto& tree=impl_->source_;
     const auto nodes=impl_->order_.size();
     if(nodes<=3) return 0;

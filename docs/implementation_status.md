@@ -1,3 +1,16 @@
+## 30 December 2026 JST · Private SPR cursor rollback · 0.1.74-dev
+
+The [deferred SPR stream](validation/spr-cursor-rollback-20261230.md)
+can retry a warm block by restoring its cursor and undoing adjacent
+clade insertions. This covers M4/M6 and parts of RQ-05–06, RQ-08–12,
+RQ-14 and RQ-20. Four late 10k DTL pairs on Shirokane used 9.25%
+less wall time and 2.85% less CPU in aggregate. All four improved.
+Mac agreed on all 798,978,972 scores and retired 5.48% fewer
+instructions. The original Release build passed 121/121 CTests on
+Mac and the isolated Linux build passed 92/92. The neighborhood
+ASan/UBSan test and 560/560 fresh [five-method fits](five_method_comparison.md)
+passed. Search-level tests were still running.
+
 ## 30 December 2026 JST · Exact DNA identity projections · 0.1.74-dev
 
 The CPU-4State-Double [compact DNA kernel](validation/identity-dna-20261229.md)

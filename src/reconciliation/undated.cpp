@@ -2417,9 +2417,18 @@ std::optional<ReconciliationScore> detail::SprNeighborhoodStream::next(SprMove m
         }
         if (workspace_ && MemoryBudget::current())
             workspace_->workspace_->dots.reset();
-        // Publish the cursor only after the entire block succeeds. A failed refill can retry this move.
-        SprCandidates trial(producer_);
         std::vector<SprMove> moves;
+        // After one complete block on a large (4096+ tip) unrestricted
+        // stream, the endpoints suffice to undo a failed refill. Keep
+        // the independent trial for cold, planned and scalar paths.
+        std::optional<SprCandidates> copy;
+        std::optional<SprCandidates::DeferredRollback> rollback;
+        if (!moves_.empty() && !MemoryBudget::current() && producer_.prune_scan_size() >= 8191 &&
+            producer_.unrestricted_binary())
+            rollback.emplace(producer_, moves);
+        else
+            copy.emplace(producer_);
+        auto &trial = copy ? *copy : producer_;
         const auto limit = std::min(SprDtlNeighborhood::Workspace::block_size, remaining);
         moves.reserve(limit);
         // Poll after charging moves 1, 257, ... just as in the eager scan.
@@ -2434,9 +2443,9 @@ std::optional<ReconciliationScore> detail::SprNeighborhoodStream::next(SprMove m
                 timing_count(TimingCounter::spr_candidates, moves.size() - begin);
                 throw;
             }
-            // Short runs need a scalar probe. This also handles radius limits
-            // and retains eager canonicalization on non-binary trees.
-            while (moves.size() < end && trial.next_deferred())
+            // An unfiltered unrestricted bulk run is short only at EOF.
+            // Never enter scalar rollback/materialization during a transaction.
+            while (moves.size() < end && copy && trial.next_deferred())
                 moves.push_back(trial.move());
             if (moves.size() < poll)
                 break;
@@ -2470,7 +2479,10 @@ std::optional<ReconciliationScore> detail::SprNeighborhoodStream::next(SprMove m
         }
         if (block.values.size() != moves.size())
             throw std::logic_error("Incomplete SPR score block");
-        producer_ = std::move(trial);
+        if (copy)
+            producer_ = std::move(*copy);
+        else
+            rollback->commit();
         workers_ = std::max(workers_, block.workers);
         moves_ = std::move(moves);
         block_ = std::move(block);

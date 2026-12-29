@@ -142,6 +142,174 @@ void offset_refills(const aioi::Tree &genes, const aioi::UndatedDtl &dtl) {
     }
 }
 
+void large_refills() {
+    using namespace aioi;
+    constexpr unsigned tips = 4096;
+    const auto genes = parse_newick(tree_text(0, tips) + ";", false);
+    const auto species = parse_newick(tree_text(0, 8) + ";", true);
+    QualityResult quality;
+    std::map<std::string, std::string> mapping;
+    for (const auto &label : species.leaf_labels())
+        quality.species[label].detection = .9;
+    for (unsigned i = 0; i < tips; ++i)
+        mapping["g" + std::to_string(i)] = "g" + std::to_string(i % 8);
+    const UndatedDtl model(species, quality, mapping, {.19, .11, .23});
+    allocation::owner = true;
+
+    // A cursor copy owns two complete node arrays. Isolate those allocations
+    // from the smaller per-row and per-endpoint allocations of the scorer.
+    const auto compare = [&](const Tree &tree, detail::SprNeighborhoodStream &stream,
+                             const detail::SprDtlNeighborhood::Block &control,
+                             std::span<const SprMove> moves, std::size_t allowance, bool copied, bool timed = true) {
+        check(control.values.size() == moves.size(), "Incomplete large SPR control");
+        TimingSession timing(timed);
+        const auto &charged = timing.counters()[static_cast<std::size_t>(TimingCounter::spr_candidates)];
+        allocation::only_bytes = tree.nodes.size() * sizeof(Node);
+        allocation::count = 0;
+        allocation::counting = true;
+        for (std::size_t i = 0; i < moves.size(); ++i) {
+            const auto score = stream.next(moves[i], allowance - i);
+            check(score && score->log_likelihood == control.values[i] &&
+                      score->log_unconditional == control.values[i] - control.ascertainment &&
+                      score->log_ascertainment_correction == control.ascertainment,
+                  "Large SPR refill changed an ordered score");
+            check(charged == (timed ? moves.size() : 0), "Large SPR refill charged the wrong endpoints");
+        }
+        allocation::counting = false;
+        allocation::only_bytes = 0;
+        check(copied ? allocation::count >= 2 : allocation::count == 0,
+              copied ? "Missing SPR cursor copy control" : "Warm SPR refill still copies complete trees");
+    };
+    const auto collect = [](SprCandidates &eager, std::size_t n) {
+        std::vector<SprMove> moves(n);
+        for (auto &move : moves) {
+            check(eager.next(), "Short large SPR reference");
+            move = eager.move();
+        }
+        return moves;
+    };
+
+    // Begin mid-cut with a materialized predecessor and a deferred prefix.
+    // Force clade hash collisions in the private cursor only.
+    constexpr std::size_t offset = 7077;
+    SprCandidates eager(genes), origin(genes, 0, 0);
+    for (std::size_t i = 0; i < offset; ++i)
+        check(eager.next() && (i ? origin.next_deferred() : origin.next()), "Short large SPR prefix");
+    detail::SprNeighborhoodStream stream(genes, model, origin, 3);
+    const auto view = origin.view();
+    const auto direct = detail::SprDtlNeighborhood::make(genes, model, 3);
+    check(bool(direct), "Missing large SPR control");
+    const auto cancel = [](detail::SprNeighborhoodStream &scores, SprMove first, std::size_t allowance,
+                           double polls, std::size_t expected) {
+        TimingSession timing(true);
+        detail::CpuBudget budget(polls, tick);
+        check(!scores.next(first, allowance), "Cancelled warm SPR refill published a score");
+        check(detail::CpuBudget::expired(), "Warm SPR refill did not reach cancellation");
+        check(timing.counters()[static_cast<std::size_t>(TimingCounter::spr_candidates)] == expected,
+              "Cancelled warm SPR refill charged the wrong prefix");
+    };
+    const std::size_t widths[] = {1024, 8192, 3073, 2049, 8192, 8192, 1571, 8192, 4096, 1025, 8181, 8192};
+    for (std::size_t b = 0; b < std::size(widths); ++b) {
+        const auto moves = collect(eager, widths[b]);
+        const auto control = direct->score(moves);
+        const auto allowance = widths[b] == 8192 ? std::size_t{65536} : widths[b];
+        if (b == 2) {
+            // The next cut introduces new adjacent clades before poll 257.
+            // Locate two allocations independently with scalar advances.
+            SprCandidates probe(origin);
+            const auto warm = widths[0] + widths[1];
+            check(probe.skip_deferred(warm) == warm, "Missing warm cursor prefix");
+            allocation::count = 0;
+            allocation::counting = true;
+            std::size_t prefix = 0;
+            while (prefix < 257 && probe.next_deferred() && !allocation::count)
+                ++prefix;
+            const auto inserted = allocation::count;
+            auto second = prefix + 1;
+            while (second < 257 && probe.next_deferred() && allocation::count == inserted)
+                ++second;
+            allocation::counting = false;
+            check(prefix > 1 && second < 257 && moves.front().pruned != moves[prefix].pruned,
+                  "Missing warm clade insertions");
+            const auto fault = [&](bool owner, long after, std::size_t expected) {
+                TimingSession timing(true);
+                allocation::on_owner = owner;
+                allocation::remaining = after;
+                bool failed = false;
+                try {
+                    static_cast<void>(stream.next(moves.front(), allowance));
+                } catch (const std::bad_alloc &) {
+                    failed = true;
+                }
+                allocation::remaining = -1;
+                check(failed && timing.counters()[static_cast<std::size_t>(TimingCounter::spr_candidates)] == expected,
+                      "Warm allocation failure changed SPR position or accounting");
+            };
+            fault(true, 0, 0);  // Endpoint buffer.
+            fault(true, 1, prefix);
+            fault(true, 1 + static_cast<long>(inserted), second);
+            fault(false, 0, moves.size());  // Worker after all insertions.
+            cancel(stream, moves.front(), allowance, 1., 0);
+            cancel(stream, moves.front(), allowance, 2., 1);
+            cancel(stream, moves.front(), allowance, 3., 257);
+            // Entry plus 13 generation polls. The first scoring poll is
+            // deterministic even when workers claim all remaining groups.
+            cancel(stream, moves.front(), allowance, 15., moves.size());
+        }
+        if (b == 4 || b == 6) {
+            MemoryPlan plan;
+            plan.limit = std::numeric_limits<std::size_t>::max();
+            MemoryBudget budget(plan);
+            compare(genes, stream, control, moves, allowance, true);
+        } else {
+            compare(genes, stream, control, moves, allowance, !b, b != 8);
+        }
+    }
+    check(stream.workers_used() == 3 && &view.tree() == &origin.tree(), "Private trial affected its owner");
+    check(eager.next() && !stream.next(eager.move(), 1023) && !stream.next(eager.move(), 8192),
+          "Short allowance did not disable a warm SPR stream");
+
+    // Reach exhaustion partway through a bulk run. Cancel inside serial
+    // scoring after the short read, then retry the complete final block.
+    SprCandidates tail(genes);
+    constexpr std::size_t last = 1291;
+    const auto start = tail.unrestricted_size().value() - 8192 - last;
+    check(tail.skip_deferred(start) == start, "Missing late SPR cursor");
+    detail::SprNeighborhoodStream ending(genes, model, tail, 1);
+    auto moves = collect(tail, 8192);
+    compare(genes, ending, direct->score(moves), moves, 16384, true);
+    moves = collect(tail, last);
+    check(!tail.next(), "Late SPR cursor did not end at expected placement");
+    cancel(ending, moves.front(), 8192, 18., last);
+    compare(genes, ending, direct->score(moves), moves, 8192, false);
+    {
+        TimingSession timing(true);
+        check(!ending.next(moves.back(), 8192) && !ending.next(moves.back(), 8192) &&
+                  !timing.counters()[static_cast<std::size_t>(TimingCounter::spr_candidates)],
+              "Exhausted private SPR cursor restarted");
+    }
+
+    // Exercise the old copying path with the same large layout under a
+    // radius, with duplicate labels, and with a smaller unrestricted tree.
+    const auto excluded = [&](const Tree &tree, unsigned radius) {
+        SprCandidates cursor(tree, radius);
+        detail::SprNeighborhoodStream fallback(tree, model, cursor, 1);
+        const auto reference = detail::SprDtlNeighborhood::make(tree, model, 1);
+        check(bool(reference), "Missing excluded SPR control");
+        for (unsigned i = 0; i < 3; ++i) {
+            const auto moves = collect(cursor, 8192);
+            compare(tree, fallback, reference->score(moves), moves, 65536, true);
+        }
+    };
+    excluded(genes, 32);
+    auto duplicate = genes;
+    for (auto &node : duplicate.nodes)
+        if (node.label == "g4095")
+            node.label = "g0";
+    excluded(duplicate, 0);
+    excluded(parse_newick(tree_text(0, 256) + ";", false), 0);
+}
+
 void stream_boundaries() {
     using namespace aioi;
     const auto species = parse_newick(tree_text(0, 8) + ";", true);
@@ -754,6 +922,7 @@ int main() try {
     check(!detail::SprDtlNeighborhood::supports(dl) && !detail::SprDtlNeighborhood::make(genes, dl, 2),
           "Zero transfer entered the transpose scorer");
     stream_boundaries();
+    large_refills();
     outside_replay();
     replay_rows_and_retries();
     repeated_cut_dots();

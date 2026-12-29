@@ -11,7 +11,7 @@
 #include <unordered_set>
 
 namespace aioi {
-namespace detail { struct FreeRateLine; struct SprClade; }
+namespace detail { struct FreeRateLine; struct SprClade; class SprNeighborhoodStream; }
 class LocalMscGuide;
 struct JointScore {
     double sequence=0,reconciliation=0,ascertainment_correction=0,objective=0;
@@ -159,6 +159,24 @@ public:
 private:
     struct Impl;
     friend struct detail::SprClade;
+    friend class detail::SprNeighborhoodStream;
+    // Only for an unrestricted private cursor advanced exclusively by
+    // append_deferred into one pre-reserved, initially empty block.
+    class DeferredRollback {
+    public:
+        DeferredRollback(SprCandidates&,const std::vector<SprMove>&) noexcept;
+        DeferredRollback(const DeferredRollback&)=delete;
+        DeferredRollback& operator=(const DeferredRollback&)=delete;
+        ~DeferredRollback();
+        void commit() noexcept {cursor_=nullptr;}
+    private:
+        Impl* cursor_;
+        const std::vector<SprMove>& moves_;
+        std::size_t cut_,target_;
+        SprMove move_;
+        bool ready_,deferred_,view_ready_;
+    };
+    bool unrestricted_binary() const noexcept;
     std::size_t take_deferred(std::size_t,std::span<const std::array<NodeId,3>>,std::vector<SprMove>*,
                               bool count_candidates=true);
     std::unique_ptr<Impl> impl_;
