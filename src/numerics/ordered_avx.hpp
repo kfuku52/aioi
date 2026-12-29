@@ -84,6 +84,30 @@ inline bool available_512() {
     return supported;
 }
 
+// Preserve the eight independent sums and their final scalar order.
+// A fused product would round differently from the generic x86 loop.
+#if defined(__GNUC__) && !defined(__clang__)
+__attribute__((optimize("fp-contract=off")))
+#endif
+__attribute__((target("avx512f")))
+inline double dot_512(const double* g, const double* x, std::size_t n) {
+#if defined(__clang__)
+#pragma clang fp contract(off)
+#endif
+    auto sum = _mm512_setzero_pd();
+    std::size_t i = 0;
+    for (; n - i >= 8; i += 8)
+        sum = _mm512_add_pd(sum, _mm512_mul_pd(_mm512_loadu_pd(g + i), _mm512_loadu_pd(x + i)));
+    std::array<double, 8> sums;
+    _mm512_storeu_pd(sums.data(), sum);
+    double dot = 0.;
+    for (double y : sums)
+        dot += y;
+    for (; i < n; ++i)
+        dot += g[i] * x[i];
+    return dot;
+}
+
 __attribute__((target("avx512f")))
 inline void update_lu_panel(double* row,const double* matrix,std::size_t size,
                             std::size_t begin,std::size_t end) {

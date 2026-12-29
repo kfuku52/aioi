@@ -1,4 +1,5 @@
 #include "aioi/detail/spr_dtl_neighborhood.hpp"
+#include "../../src/numerics/ordered_avx.hpp"
 #include "aioi/detail/cpu_budget.hpp"
 #include "aioi/detail/spr_equivalence.hpp"
 #include "aioi/memory.hpp"
@@ -982,6 +983,39 @@ void replay_rows_and_retries() {
     check(cached.workers_used() == 1 && parallel.workers_used() == 8, "Incorrect delta replay worker count");
 }
 
+void ordered_dot() {
+#if AIOI_NATIVE_AVX20_ENABLED
+    using namespace aioi::detail::dense_avx;
+    if (!available_512())
+        return;
+    for (std::size_t n : {1u, 7u, 8u, 9u, 15u, 16u, 17u, 511u, 1023u, 1999u, 4095u}) {
+        std::vector<double> left(n + 1), right(n + 3);
+        auto *x = left.data() + 1;
+        auto *g = right.data() + 3;
+        for (std::size_t i = 0; i < n; ++i) {
+            x[i] = 1. / static_cast<double>(1 + (13 * i) % 17);
+            g[i] = static_cast<double>(i % 23) / 29.;
+        }
+        // Force an independently rounded product even on a native FMA build.
+        const auto term = [&](std::size_t i) {
+            volatile double product = g[i] * x[i];
+            return product;
+        };
+        double expected = 0.;
+        const auto end = n - n % 8;
+        for (std::size_t j = 0; j < 8; ++j) {
+            double partial = 0.;
+            for (auto i = j; i < end; i += 8)
+                partial += term(i);
+            expected += partial;
+        }
+        for (auto i = end; i < n; ++i)
+            expected += term(i);
+        check(dot_512(g, x, n) == expected, "Changed eight-lane graft dot order");
+    }
+#endif
+}
+
 void weighted_targets() {
     using namespace aioi;
     constexpr unsigned taxa = 256, tips = 4096;
@@ -1450,6 +1484,7 @@ int main() try {
     large_refills();
     outside_replay();
     replay_rows_and_retries();
+    ordered_dot();
     weighted_targets();
     repeated_cut_dots();
     repeated_species_tips();

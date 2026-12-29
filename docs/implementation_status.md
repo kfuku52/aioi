@@ -1,3 +1,15 @@
+## 30 December 2026 JST · Ordered AVX-512 DTL sums · 0.1.74-dev
+
+[Keep eight DTL sums in one AVX-512 register](validation/dtl-ordered-avx512-20261230.md)
+on supported builds and CPUs. All 798,978,972 Linux placement
+scores matched bitwise. In four first-round GTR+R4 pairs and
+four LG+R4 prefixes, elapsed time fell 4.26% and 3.13% respectively.
+All trees, likelihoods and traces matched. The Mac used the generic
+path and showed no gain in the short test.
+This checks parts of RQ-05–06, RQ-08–12, RQ-14 and RQ-20 at M4/M6.
+Release CTests passed 121/121 on Mac and 92/92 on Shirokane.
+All 560 fresh five-method control fits matched the reference records.
+
 ## 30 December 2026 JST · DTL outside messages · 0.1.74-dev
 
 [Reuse outside weights below an unchanged DTL subtree](validation/dtl-outside-rejoin-20261230.md)

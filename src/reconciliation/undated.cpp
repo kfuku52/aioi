@@ -1,4 +1,5 @@
 #include "aioi/detail/clade_rec_bound.hpp"
+#include "../numerics/ordered_avx.hpp"
 #include "aioi/detail/root_eta_plan.hpp"
 #include "aioi/detail/spr_dtl_neighborhood.hpp"
 #include "aioi/detail/spr_equivalence.hpp"
@@ -1870,9 +1871,11 @@ struct detail::SprDtlNeighborhood::Workspace {
         }
     }
 
-    double weighted_target(NodeId target, const Row &cut, const CutMeans &means) const {
-        const auto *g = graft_weights->values.get() + target * states;
-        const auto *x = cut.inside.values.data();
+    double weighted_dot(const double *g, const double *x) const {
+#if AIOI_NATIVE_AVX20_ENABLED
+        if (dense_avx::available_512())
+            return dense_avx::dot_512(g, x, states);
+#endif
         std::array<double, 8> sums{};
         std::size_t i = 0;
         for (; i + sums.size() <= states; i += sums.size())
@@ -1881,6 +1884,12 @@ struct detail::SprDtlNeighborhood::Workspace {
         auto dot = std::accumulate(sums.begin(), sums.end(), 0.);
         for (; i < states; ++i)
             dot += g[i] * x[i];
+        return dot;
+    }
+
+    double weighted_target(NodeId target, const Row &cut, const CutMeans &means) const {
+        const auto *g = graft_weights->values.get() + target * states;
+        const auto dot = weighted_dot(g, cut.inside.values.data());
         if (!means.count)
             return dot;
         // The correction for donor j is p[j] * T[j] * y[j] * delta[j].
