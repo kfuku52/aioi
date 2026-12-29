@@ -1457,7 +1457,8 @@ void skewed_transfer_panel(SprSequenceLikelihood& batch,std::span<const SprMove>
             Probe probe(Probe::none,nodes,sites);
             CpuBudget wall({},process_cpu_seconds,1.,[] {return Probe::active->range_lanes?2.:0.;});
             require(!batch.filter(std::span(panel).last(100'000),std::span(floors).last(100'000)) &&
-                    CpuBudget::expired() && probe.range_lanes==probe.cut_lanes && probe.cut_lanes<8,
+                    CpuBudget::expired() && probe.range_lanes==probe.cut_lanes && probe.cut_lanes<8 &&
+                    !probe.full_hits && !probe.full_builds,
                     "Interrupted partial transfer panel published scores or grew the team");
         }
         {
@@ -1472,6 +1473,9 @@ void skewed_transfer_panel(SprSequenceLikelihood& batch,std::span<const SprMove>
     auto scores=batch.filter(panel,floors).value();
     require(scores.size()==panel.size() && probe.range_lanes==width && batch.workers_used()==width,
             "Skewed transfer panel did not share the surviving walk");
+    if(width==8)
+        require(!probe.source_bytes && probe.full_hits && !probe.full_builds && probe.half_hits,
+                "Repeated skewed transfer walk rebuilt internal source projections");
     std::size_t drops=0;
     for(std::size_t i=0;i<scores.size();++i) {
         if(scores[i]) require(same(*scores[i],oracle(i)),"Shifted transfer range changed midpoint bits");
@@ -1484,6 +1488,82 @@ void skewed_transfer_panel(SprSequenceLikelihood& batch,std::span<const SprMove>
                 "Transfer range drift from eight-worker whole cuts");
     }
     require(drops>panel.size()/2,"Missing transfer cut imbalance");
+}
+
+// Same dimensions as the preceding generation, with a different branch and
+// R4 mixture. Reopen different sparse targets after an interrupted exact pass.
+void source_generation(Tree tree,const Patterns& patterns,std::span<const SprMove> moves,double old_score) {
+    tree.nodes[moves[4096].target].length=.32;
+    SubstitutionParameters params;
+    params.free_rate_rates={.1,.3,1.,2.6};
+    params.free_rate_weights={.25,.25,.25,.25};
+    const auto model=make_substitution(parse_model("LG+R4",Datatype::aa),Datatype::aa,params);
+    const auto nodes=tree.nodes.size(),sites=patterns.masks.size();
+    const auto exact=SprSequenceLikelihood(tree,patterns,model,0,8).score_selected(moves).value();
+    require(sites==131 && !same(exact.front(),old_score),"Missing changed LG source or final partial block");
+    std::vector<double> first(moves.size(),0.),second(moves.size(),0.);
+    for(std::size_t j=0;j<moves.size();++j) {
+        if(j%997==0) first[j]=-INFINITY;
+        if(j%211==0) second[j]=-INFINITY;
+        else if(j%1009==0) second[j]=exact[j];
+    }
+    SprSequenceLikelihood batch(tree,patterns,model,0,8);
+    require(batch.enable_transfer_lg_screen(),"Missing next-generation transfer guard");
+    using Filtered=SprSequenceLikelihood::Filtered;
+    const auto check=[&](const Filtered& values,const std::vector<double>& floors,const Filtered& reference={}) {
+        require(values.size()==moves.size(),"Short source projection replay");
+        for(std::size_t j=0;j<values.size();++j) {
+            require(values[j]?same(*values[j],exact[j]):exact[j]<floors[j],"Source replay lost a tie or midpoint bits");
+            if(!reference.empty()) require(bool(values[j])==bool(reference.at(j)),"Source replay changed rejections");
+        }
+    };
+    {
+        Probe cold(Probe::none,nodes,sites);
+        check(batch.filter(moves,first).value(),first);
+        require(!cold.source_bytes && !cold.full_hits && cold.source_lanes==8,"Cold transfer panel stored rows");
+    }
+    const auto planned=[&] {
+        Probe probe(Probe::source,nodes,sites);
+        check(batch.filter(moves,first).value(),first);
+        require(!probe.source_bytes && !probe.full_builds && !probe.full_hits,"Source bank bypassed an explicit plan");
+    };
+    {
+        MemoryPlan plan;
+        plan.limit=std::numeric_limits<std::size_t>::max();
+        MemoryBudget budget(plan);
+        planned();
+    }
+    {
+        CpuBudget budget(600.);
+        planned();
+    }
+    Filtered reference;
+    {
+        Probe fault(Probe::source,nodes,sites);
+        reference=batch.filter(moves,second).value();
+        check(reference,second);
+        require(fault.denied && !fault.full_hits && fault.restored_sites,"Source allocation displaced cut reuse");
+    }
+    {
+        Probe fault(Probe::source_worker,nodes,sites);
+        bool failed=false;
+        try {(void)batch.filter(moves,first);}
+        catch(const std::bad_alloc&) {failed=true;}
+        require(failed && fault.full_builds && !fault.full_hits,"Missing incomplete source dispatch");
+    }
+    {
+        Probe stop(Probe::none,nodes,sites);
+        CpuBudget wall({},process_cpu_seconds,1.,[] {return Probe::active->half_builds?2.:0.;});
+        require(!batch.filter(moves,first) && CpuBudget::expired() && stop.source_bytes && stop.full_builds,
+                "Interrupted source pass published scores or retained an incomplete dispatch");
+    }
+    for(unsigned pass=0;pass<2;++pass) {
+        Probe probe(Probe::none,nodes,sites);
+        check(batch.filter(moves,second).value(),second,reference);
+        require(!probe.source_bytes && probe.full_hits && probe.restored_sites &&
+                (pass ? !probe.full_builds && probe.half_hits : probe.full_builds && probe.half_builds),
+                "Wrong source coverage after a change of active targets");
+    }
 }
 
 // Match every drop against ordinary ordered midpoints and every rank
@@ -1551,10 +1631,16 @@ void many_core_panels() {
                         probe.range_lanes==(width==8?0:width) && batch.workers_used()==width &&
                         probe.source_lanes==((lg?!pass:pass)?width:0) &&
                         bool(probe.restored_sites)==(lg && pass),"Wrong many-core dispatch");
+                if(lg && width==8 && pass)
+                    require(probe.source_bytes && probe.source_bytes<(2ull<<30) && probe.full_builds &&
+                            probe.full_hits && probe.half_builds,"Missing bounded warm source pass");
+                else require(!probe.source_bytes && !probe.full_hits && !probe.full_builds,
+                             "Source bank escaped the repeated eight-worker transfer guard");
             }
             if(lg && (width==8 || width==16))
                 skewed_transfer_panel(batch,moves,exact,nodes,sites,width,skewed);
         }
+        if(lg) source_generation(x.tree,patterns,moves,exact.front());
         // Exercise the native branch fit and the actual positive-transfer
         // dispatcher. Fund the long scan but stop after a short readout.
         const auto prefix_search=[&](unsigned width) {
@@ -1897,6 +1983,8 @@ void transfer_lg(const Fixture& x,bool zero_class) {
         const auto values=batch.filter(moves,floors).value();
         require(probe.bank==(pass!=0) && !probe.shared && probe.restored_sites==(pass?path_sites:0) &&
                 values.size()==moves.size() && early>previous,"Wrong transfer LG dispatch");
+        require(bool(probe.full_hits)==bool(pass) && bool(probe.half_hits)==bool(pass),
+                "Wrong transfer source reuse on protected targets or zero-rate classes");
         if(!zero_class)
             require(!timing.counters()[static_cast<std::size_t>(TimingCounter::spr_reused_scale_blocks)],
                     "All-positive LG model used zero-class scale cache");

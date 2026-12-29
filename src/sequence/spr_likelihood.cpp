@@ -1013,8 +1013,80 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         return product(active_full[node.children[0]*block+i],active_full[node.children[1]*block+i]);
     }
 
+    // The workspace owns one immutable source generation. Index by original
+    // site block and node, independent of the exact pass's block permutation.
+    // Reserve room for every internal full row and spend the remainder on
+    // midpoints in order of first use. Neither a skipped subtree nor a
+    // measurement-only visit implies that its midpoint has been built.
+    struct SourceBank {
+        static constexpr auto missing=std::numeric_limits<std::uint32_t>::max();
+        struct Slot {std::uint32_t full=missing,half=missing;};
+        std::vector<Slot> index;
+        std::unique_ptr<Site<States>[]> rows;
+        std::size_t ready=0,next=0,half_left=0;
+#ifdef AIOI_TEST_SPR_PANEL_PROBE
+        panel_test::Probe* probe=nullptr;
+#endif
+    };
+    SourceBank source_bank;
+
+    bool prepare_source_bank(std::size_t blocks) {
+        if(source_bank.rows) return true;
+        constexpr std::size_t budget=6ull<<30;
+        using Slot=typename SourceBank::Slot;
+        if(!blocks || !internal_nodes || blocks>budget/sizeof(Slot)/order.size()) return false;
+        const auto entries=blocks*order.size();
+        const auto capacity=(budget-entries*sizeof(Slot))/sizeof(Site<States>)/block;
+        if(blocks>capacity/internal_nodes) return false;
+        const auto full_slots=blocks*internal_nodes;
+        const auto extra=std::min(full_slots/4,capacity-full_slots);
+        const auto rows=(full_slots+extra)*block;
+        if(rows>=SourceBank::missing) return false;
+        try {
+            std::vector<Slot> index(entries);
+#ifdef AIOI_TEST_SPR_PANEL_PROBE
+            if(auto* probe=panel_test::Probe::active) probe->allocate_source(rows*sizeof(Site<States>)+entries*sizeof(Slot));
+#endif
+            source_bank.rows=std::make_unique_for_overwrite<Site<States>[]>(rows);
+            source_bank.index=std::move(index);
+            source_bank.half_left=extra;
+            return true;
+        } catch(const std::bad_alloc&) {return false;}
+    }
+
+    bool needs_midpoint(NodeId id,bool full_only,std::span<const unsigned char> live) const {
+        return !full_only && (half_needed.empty() || half_needed[id]) && (live.empty() || live[id]);
+    }
+
+    // Only the coordinator assigns slots. Until both preparation dispatches
+    // join, offsets at or above ready are write-only, even for split site
+    // ranges. A failed dispatch discards unpublished storage on unwind.
+    const typename SourceBank::Slot* plan_source_block(std::size_t bid,std::span<const NodeId> visit,
+                                                       bool full_only,std::span<const unsigned char> live) {
+        auto& bank=source_bank;
+        auto* slots=bank.index.data()+bid*order.size();
+#ifdef AIOI_TEST_SPR_PANEL_PROBE
+        bank.probe=panel_test::Probe::active;
+#endif
+        for(auto id:visit) {
+            if(id==tree.root || tree.nodes[id].leaf()) continue;
+            auto& slot=slots[id];
+            if(slot.full==SourceBank::missing) {
+                slot.full=static_cast<std::uint32_t>(bank.next);
+                bank.next+=block;
+            }
+            if(bank.half_left && slot.half==SourceBank::missing && needs_midpoint(id,full_only,live)) {
+                slot.half=static_cast<std::uint32_t>(bank.next);
+                bank.next+=block;
+                --bank.half_left;
+            }
+        }
+        return slots;
+    }
+
     void prepare_inside(std::size_t begin,std::size_t first,std::size_t last,bool full_only,
-                        std::span<const NodeId> visit,std::span<const unsigned char> live) {
+                        std::span<const NodeId> visit,std::span<const unsigned char> live,
+                        const typename SourceBank::Slot* slots=nullptr) {
 #if AIOI_ARM_PROTEIN_SPR
         const bool observed_tips=arm_projection!=ArmProteinSpr::off;
 #elif AIOI_GNU_X86_ORDERED_PROTEIN_SPR
@@ -1024,8 +1096,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         for(auto id:visit) {
             if(id==tree.root) continue;
             const auto identity=original_identity(id);
-            const bool midpoint=!full_only && (half_needed.empty() || half_needed[id]) &&
-                (live.empty() || live[id]);
+            const bool midpoint=needs_midpoint(id,full_only,live);
 #if AIOI_ARM_PROTEIN_SPR || AIOI_GNU_X86_ORDERED_PROTEIN_SPR
             if constexpr(States==20) {
                 if(observed_tips && tree.nodes[id].leaf()) {
@@ -1059,6 +1130,30 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                 }
             }
 #endif
+            if constexpr(States==20) if(slots && !tree.nodes[id].leaf()) {
+                const auto slot=slots[id];
+                const auto& bank=source_bank;
+                const bool hit=slot.full<bank.ready;
+                const bool half_hit=midpoint && slot.half<bank.ready;
+                auto* above=active_full+id*block;
+                auto* middle=active_half+id*block;
+                if(hit) std::copy_n(bank.rows.get()+slot.full+first,last-first,above+first);
+                if(half_hit) std::copy_n(bank.rows.get()+slot.half+first,last-first,middle+first);
+                if(!hit || (midpoint && !half_hit)) {
+                    for(auto i=first;i<last;++i) {
+                        const auto row=source_inside(id,begin,i);
+                        if(!hit) above[i]=graft_project(full_matrix(id),row,identity);
+                        if(midpoint && !half_hit) middle[i]=graft_project(half_matrix(id),row,identity);
+                    }
+                    if(!hit) std::copy_n(above+first,last-first,bank.rows.get()+slot.full+first);
+                    if(midpoint && !half_hit && slot.half!=SourceBank::missing)
+                        std::copy_n(middle+first,last-first,bank.rows.get()+slot.half+first);
+                }
+#ifdef AIOI_TEST_SPR_PANEL_PROBE
+                if(bank.probe) bank.probe->source_row(first,last,hit,midpoint,half_hit);
+#endif
+                continue;
+            }
             for(std::size_t i=first;i<last;++i) {
                 const auto row=source_inside(id,begin,i);
                 if(!large_local && !large_broad_protein && !cached_sites) inside[id*block+i]=row;
@@ -2734,7 +2829,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             try {split.emplace(cuts,skewed_lg?team_size:panel_lanes,schedule);}
             catch(const std::bad_alloc&) {} // Ordinary, independent whole cuts.
         }
-        bool sparse_midpoints=stream_lg;
+        bool sparse_midpoints=stream_lg,reuse_source=false;
         auto score_pass=[&]() {
             for(auto bid:order_blocks) {
                 const auto begin=bid*block;
@@ -2818,6 +2913,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                 const auto prep_workers=count>8 || wide_local || parallel_broad || medium_team || local_reuse
                     ? std::max<std::size_t>(1,std::min(count,width/2)) : count;
                 const auto scale_visit=visit;
+                const auto* source_slots=reuse_source?plan_source_block(bid,visit,omit_half,midpoints):nullptr;
                 // On the sparse pass a lane owns the entire postorder
                 // for its sites. Compute scales before the same barrier.
                 const bool measure_scales=stream_lg && !scales.empty() && cuts.front().measuring &&
@@ -2827,7 +2923,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                     wide_team->dispatch(lanes,[&](std::size_t lane) {
                         for(auto j=lane;j<regions.size();j+=lanes) {
                             const auto [lo,hi]=regions[j];
-                            prepare_inside(begin,0,width,omit_half,visit.subspan(lo,hi-lo),midpoints);
+                            prepare_inside(begin,0,width,omit_half,visit.subspan(lo,hi-lo),midpoints,source_slots);
                         }
                     });
                     if(wide) note_width(lanes);
@@ -2845,7 +2941,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                     auto prepare=[&](std::size_t worker) {
                         const auto first=worker*width/prep_workers;
                         const auto last=(worker+1)*width/prep_workers;
-                        prepare_inside(begin,first,last,omit_half,visit,midpoints);
+                        prepare_inside(begin,first,last,omit_half,visit,midpoints,source_slots);
                         if(ancestors) prepare_original_outside(first,last,ancestors);
                         if(measure_scales) prepare_scales(first,last,visit,scales.data());
                         if(!shared_path.empty()) prepare_shared_path(first,last);
@@ -2858,10 +2954,11 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                         prepare(0);
                     }
                 } else if(!ready) {
-                    prepare_inside(begin,0,width,omit_half,visit,midpoints);
+                    prepare_inside(begin,0,width,omit_half,visit,midpoints,source_slots);
                     if(ancestors) prepare_original_outside(0,width,ancestors);
                     if(!shared_path.empty()) prepare_shared_path(0,width);
                 }
+                if(source_slots) source_bank.ready=source_bank.next;
                 if(ready) for(auto& worker:workers) set_outside_root(worker.outside.data(),outside_offset[tree.root],0,width);
                 if(cached) sites_ready[slab]=true;
                 if(!measure_scales && !scales.empty() && cuts.front().measuring && !reuse_scales) {
@@ -3020,7 +3117,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                 }
             }
             for(auto& cut:cuts) cut.measuring=true;
-            // On repeat transfer panels only reuse the cut's own full
+            // On repeat transfer panels reuse the cut's own full
             // projections. Both passes use the same masks, suppressed
             // edge and child order, including zero edges and rate classes.
             // Keep the transfer scale checks and outside walk independent
@@ -3032,6 +3129,11 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                     if(plan_measured_paths(order_blocks.size())) sparse_midpoints=true;
                 } catch(const std::bad_alloc&) {} // Rebuild in ordinary worker scratch.
             }
+            // Admit only an already guarded repeat panel, after the hints,
+            // nested roots, cut paths and range schedule had first priority.
+            if constexpr(States==20)
+                reuse_source=reuse && warm_transfer && requested_workers==8 && requested.size()>=120'000 &&
+                    prepare_source_bank(order_blocks.size());
             if(!score_pass()) return false;
             // A single uncertain site protects the whole cut, including
             // targets that would otherwise disappear before that block.
@@ -3135,6 +3237,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         } catch(...) {
             cuts.clear();
             workers.clear();
+            if(source_bank.next!=source_bank.ready) source_bank={};
             throw;
         }
         std::vector<double> scores;

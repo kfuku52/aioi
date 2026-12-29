@@ -1,3 +1,16 @@
+## 30 December 2026 JST · Internal LG source projections · 0.1.74-dev
+
+[Reuse of internal projections](validation/lg-source-bank-20261230.md)
+covers M1/M4/M6 and parts of RQ-04–06, RQ-08–12, RQ-14 and RQ-20.
+On eight Shirokane cores, four paired 10k LG+R4 prefixes used 22.16%
+less wall time and 23.78% less CPU. Peak RSS rose from 7.545 to
+13.348 GiB. Explicit memory plans and CPU limits skip this cache.
+Each run stopped at 84,021,000 evaluations. All paired results matched
+on scores, RF, trees and search traces. Mac passed 121/121 CTests,
+Shirokane 92/92 and the [five-method control](five_method_comparison.md)
+560/560. The first arm64 Linux sanitizer run timed out in `spr_boundary`.
+The repeat and full first-round measurements are separate checks.
+
 ## 30 December 2026 JST · 10k cursor search checks · 0.1.74-dev
 
 The [eight-worker cursor comparison](validation/spr-cursor-rollback-20261230.md#paired-10k-searches)

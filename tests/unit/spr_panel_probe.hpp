@@ -1,5 +1,6 @@
 #pragma once
 #include "aioi/tree.hpp"
+#include <atomic>
 #include <memory>
 #include <new>
 #include <type_traits>
@@ -9,17 +10,32 @@
 // Worker fault injection reads only the immutable fault selection.
 namespace panel_test {
 struct Probe {
-    enum Fault { none, scales, hints, measured, outside, scale_cache, components, threads, range };
+    enum Fault { none, scales, hints, measured, outside, scale_cache, components, threads, range,
+                 source, source_worker };
     static inline thread_local Probe* active=nullptr;
     Fault fault;
     std::size_t nodes,patterns;
     // The coordinator totals per-cut full projections avoided on a
     // completed exact pass, including only real sites in a partial block.
     std::size_t restored_sites=0;
+    std::size_t source_bytes=0;
+    std::atomic_size_t full_hits=0,full_builds=0,half_hits=0,half_builds=0;
     std::size_t range_lanes=0,source_lanes=0,cut_lanes=0;
     bool bank=false,shared=false,indexed=false,denied=false;
     Probe(Fault f,std::size_t n,std::size_t sites):fault(f),nodes(n),patterns(sites) {active=this;}
     ~Probe() {active=nullptr;}
+    void allocate_source(std::size_t bytes) {
+        source_bytes=bytes;
+        if(fault==source) {
+            denied=true;
+            throw std::bad_alloc();
+        }
+    }
+    void source_row(std::size_t first,std::size_t last,bool full_hit,bool midpoint,bool half_hit) {
+        (full_hit?full_hits:full_builds).fetch_add(last-first,std::memory_order_relaxed);
+        if(midpoint) (half_hit?half_hits:half_builds).fetch_add(last-first,std::memory_order_relaxed);
+        if(fault==source_worker && first && !full_hit) throw std::bad_alloc();
+    }
     void inspect(std::size_t bytes) {
         // A whole number of LG sites fits in the 160 MiB allocation.
         const bool rows=bytes>(159u<<20) && bytes<=(160u<<20);
