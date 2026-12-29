@@ -97,3 +97,65 @@ and the independent Mosaic and Skew investigations.
 | X1-B | 10000 × 1536 | GTR+R4 | BA | 2259.22 / 2156.65 | 11.395 / 11.408 | 1571.66 | -6647158.920293 | 4 |
 | X1-A | 10000 × 768 | LG+R4 | AB | 5474.37 / 5196.56 | 7.288 / 16.325 | 3199.60 | -4208431.124183 | 16 |
 | X1-A | 10000 × 768 | LG+R4 | BA | 4888.98 / 4428.54 | 7.312 / 16.435 | 2642.82 | -4208431.124183 | 16 |
+
+## Effect of SPR batching on real OGs
+
+29–30 December 2026 JST. Array 137588539 compared the same 0.1.74-dev
+binary (`1e727af1`, build 137586275) with `--spr-batching off` in A
+and `--spr-batching on` in B for both models. This experiment changes
+the search trajectory. Its purpose is to quantify the cost and risk
+of grouping several SPRs in a round.
+
+Use the same ten empirical OG alignments, ML DTLX, automatic η, all
+roots, root support off, Viterbi derivation, screened sequence start,
+adaptive radius-four SPR, gain threshold one, NNI batching off,
+FreeRate scale step off and seed zero. The same limits applied to
+both arms at 100,000 rounds, a trillion evaluations and 30,000 s per
+fit. The input inventory SHA-256 is
+`b9403439b6845a2318c6a4f3b56ac9a1df188aeda5277b0d7a85286858f1fb94`.
+Runs used GCC 13.2 Release, local XFS, GNU time and eight pinned cores
+per pair on shared Shirokane hosts. Task 15 used AMD EPYC 9654, all
+others Xeon 6966P-C. Results include startup, parameter fitting, root
+and topology search and output. RF compares the two fitted unrooted
+trees, divided by the sum of their nontrivial split counts. The true
+trees are unknown. Larger joint log likelihood is better within a pair.
+
+| Task | OG | Model | Order | Wall A / B (s) | CPU A / B (s) | Max RSS A / B (GiB) | Joint log L A / B | B − A | RF between fits |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 137588539.1 | 65 | GTR+R4 | BA | 1128.01 / 269.54 | 2583.70 / 660.68 | 0.756 / 0.886 | -83026.127 / -83037.195 | -11.0679 | 0.3911 |
+| 137588539.2 | 67 | GTR+R4 | AB | 1316.94 / 466.31 | 3138.36 / 1224.23 | 0.816 / 1.004 | -272855.536 / -272856.323 | -0.7872 | 0.3317 |
+| 137588539.3 | 65 | LG+R4 | AB | 3828.98 / 405.97 | 10849.04 / 1208.02 | 1.715 / 1.982 | -59926.719 / -59964.395 | -37.6762 | 0.4059 |
+| 137588539.4 | 67 | LG+R4 | BA | 2114.27 / 623.39 | 6694.86 / 1585.43 | 1.753 / 1.921 | -192639.224 / -192633.687 | +5.5363 | 0.2764 |
+| 137588539.5 | 35 | GTR+R4 | AB | 8497.96 / 474.70 | 24260.85 / 1158.18 | 0.582 / 0.763 | -20449.213 / -20390.987 | +58.2263 | 0.7454 |
+| 137588539.6 | 38 | GTR+R4 | BA | 11854.64 / 1993.95 | 30060.19 / 4832.61 | 0.870 / 1.247 | -159754.561 / -159580.993 | +173.5676 | 0.7102 |
+| 137588539.7 | 42 | GTR+R4 | AB | 3812.76 / 735.96 | 11094.11 / 1783.51 | 1.048 / 0.892 | -154285.662 / -154272.750 | +12.9124 | 0.1343 |
+| 137588539.8 | 43 | GTR+R4 | BA | 4987.97 / 753.23 | 11001.60 / 1846.12 | 2.318 / 1.281 | -102086.847 / -102164.815 | -77.9686 | 0.3837 |
+| 137588539.9 | 50 | GTR+R4 | AB | 2143.13 / 589.25 | 5205.30 / 1574.58 | 1.554 / 2.119 | -338872.729 / -338885.538 | -12.8093 | 0.2004 |
+| 137588539.10 | 56 | GTR+R4 | BA | 1523.69 / 446.78 | 3488.98 / 1048.18 | 1.329 / 1.752 | -203663.449 / -203721.672 | -58.2234 | 0.2297 |
+| 137588539.11 | 57 | GTR+R4 | AB | 396.39 / 280.26 | 804.31 / 563.30 | 0.734 / 1.645 | -97660.649 / -97633.306 | +27.3425 | 0.0935 |
+| 137588539.12 | 68 | GTR+R4 | BA | 460.08 / 156.21 | 1127.09 / 405.48 | 0.750 / 0.883 | -75567.911 / -75570.147 | -2.2356 | 0.0882 |
+| 137588539.13 | 35 | LG+R4 | BA | 30000.05 / 857.48 | 128560.40 / 2975.04 | 1.049 / 1.606 | timeout / -14711.451 | — | — |
+| 137588539.14 | 38 | LG+R4 | AB | 27822.94 / 2516.16 | 86295.83 / 8092.83 | 1.153 / 1.889 | -119835.911 / -119824.725 | +11.1857 | 0.7428 |
+| 137588539.15 | 42 | LG+R4 | BA | 9199.08 / 853.12 | 20489.34 / 1842.14 | 0.806 / 1.287 | -80237.393 / -80258.702 | -21.3096 | 0.2465 |
+| 137588539.16 | 43 | LG+R4 | AB | 12378.71 / 1179.51 | 30662.59 / 3441.08 | 2.220 / 2.445 | -62318.672 / -62236.944 | +81.7282 | 0.4163 |
+| 137588539.17 | 50 | LG+R4 | BA | 6235.76 / 963.76 | 19628.38 / 2836.06 | 3.707 / 4.036 | -198999.839 / -199087.781 | -87.9424 | 0.2313 |
+| 137588539.18 | 56 | LG+R4 | AB | 4896.45 / 916.35 | 13495.56 / 2463.29 | 3.038 / 3.399 | -128842.544 / -128828.228 | +14.3159 | 0.2807 |
+| 137588539.19 | 57 | LG+R4 | BA | 1142.84 / 337.17 | 2585.74 / 887.98 | 2.004 / 2.190 | -49852.125 / -49854.507 | -2.3819 | 0.0818 |
+| 137588539.20 | 68 | LG+R4 | AB | 1402.81 / 413.08 | 3572.99 / 1124.10 | 1.628 / 1.755 | -44028.135 / -44047.269 | -19.1336 | 0.1083 |
+
+Of 40 runs, 39 stopped normally and one timed out. No missing or
+failed runs. For OG35 protein A timed out (exit 124). That pair is
+excluded from both time and objective summaries. All 19 completed
+pairs ran faster with batching and all 19 produced different trees.
+
+| Model | Complete pairs | Wall total A / B (s) | CPU total A / B (s) | Higher / lower B objective | Median B − A |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| GTR+R4 | 10/10 | 36,121.57 / 6,166.19 | 92,764.49 / 15,096.87 | 4 / 6 | −1.51 |
+| LG+R4 | 9/10 | 69,021.84 / 8,208.51 | 194,274.33 / 23,480.93 | 4 / 5 | −2.38 |
+
+Total elapsed time fell by 82.93% on DNA and 88.11% on protein.
+The joint objective changed by −77.97 to +173.57 on DNA and by
+−87.94 to +81.73 on protein. One run per condition cannot isolate
+host variation. With lower likelihood in 11/19 pairs and substantial
+topology differences, this comparison gives no basis for enabling
+batching unconditionally.

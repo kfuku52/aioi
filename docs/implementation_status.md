@@ -1,3 +1,11 @@
+## 30 December 2026 JST · SPR batching at normal stops · 0.1.74-dev
+
+The [20 real OG comparisons](validation/normal-search-timing-20261229.md#effect-of-spr-batching-on-real-ogs)
+cover M4/M6 and parts of RQ-08–12 and RQ-14. One unbatched LG+R4
+fit timed out after 30,000 s. Batching reduced elapsed time in all
+19 complete pairs, with lower final joint log likelihood in 11/19
+and different trees in 19/19. This comparison changes no defaults.
+
 ## 30 December 2026 JST · Read saved LG projections in place · 0.1.74-dev
 
 The [direct read checks](validation/lg-source-views-20261230.md) cover
