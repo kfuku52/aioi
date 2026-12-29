@@ -8,6 +8,12 @@ namespace aioi {struct SprMove;}
 
 namespace aioi::detail {
 class ZeroLengthSpr;
+// Requested widths for independent unrestricted panels. The workspace
+// separately bounds the number of live cut workspaces and worker threads.
+constexpr bool wide_spr_panel(unsigned threads) noexcept {
+    return threads==16 || threads==32 || threads==64;
+}
+
 // Indexed by the internal child and the index of its exchanged grandchild.
 // Requires a fixed binary tree and a four-category reversible substitution.
 std::optional<std::vector<std::array<double,2>>> nni_sequence_likelihoods(

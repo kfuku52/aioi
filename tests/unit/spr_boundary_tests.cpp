@@ -28,7 +28,7 @@ bool same(double a,double b) {
 
 std::string balanced(unsigned i,unsigned count) {
     if(count==1) return "g"+std::to_string(i);
-    return "("+balanced(i,count/2)+","+balanced(i+count/2,count/2)+")";
+    return "("+balanced(i,count/2)+","+balanced(i+count/2,count-count/2)+")";
 }
 struct Fixture {
     Tree tree,species;
@@ -1059,7 +1059,7 @@ void lg_scale_retry(const Fixture& x) {
 // Lossless ranking uses selected panels, with no interval runs or
 // boundary activity. Check the same guard on changed cuts and a short
 // final site block, including a retry after an interrupted measurement.
-void dna_panel_reuse(const Fixture& x) {
+void dna_panel_reuse(const Fixture& x,unsigned workers) {
     auto data=x.data;
     data.columns=data.sites=37;
     for(auto& [label,row]:data.masks) row.resize(data.sites);
@@ -1070,7 +1070,7 @@ void dna_panel_reuse(const Fixture& x) {
     std::vector<SprMove> moves;
     constexpr std::size_t count=120000;
     require(SprClade::append(cursor,moves,2*count),"Short DNA replay");
-    SprSequenceLikelihood batch(x.tree,patterns,x.model,0,8);
+    SprSequenceLikelihood batch(x.tree,patterns,x.model,0,workers);
     require(SprClade::supported(x.tree,x.model,960000,&batch),"Missing DNA guard");
     batch.enable_dna_panel_reuse();
     TimingSession timing(true);
@@ -1089,14 +1089,15 @@ void dna_panel_reuse(const Fixture& x) {
             // First the open seed, then a stop during table construction.
             const auto seed=batch.score_selected(panel.first(1024)).value();
             require(std::equal(seed.begin(),seed.end(),exact.begin(),same),"DNA seed drift");
-            CpuBudget stop({},process_cpu_seconds,1.,[] {
-                static int calls=0;
-                return ++calls>3?2.:0.;
-            });
+            static unsigned calls;
+            calls=0;
+            CpuBudget stop({},process_cpu_seconds,1.,[] {return ++calls>3?2.:0.;});
             require(!batch.filter(panel,floors) && !reused,"Published incomplete DNA cache");
         }
+        Probe probe(Probe::none,x.tree.nodes.size(),patterns.masks.size());
         const auto scores=batch.filter(panel,floors).value();
-        require(scores.size()==count && reused==(offset?3u:0u),"Wrong DNA scale reuse");
+        require(scores.size()==count && reused==(offset?3u:0u) &&
+                probe.source_lanes==(offset?0u:workers),"Wrong DNA scale reuse");
         std::size_t dropped=0;
         for(std::size_t j=0;j<count;++j) {
             if(scores[j]) require(same(*scores[j],exact[j]),"DNA midpoint drift");
@@ -1425,6 +1426,125 @@ void transfer_stem_support(Tree tree,Patterns patterns,const Substitution& model
 
 // Match every drop against ordinary ordered midpoints and every rank
 // against the full stream, including a zero chain and identity sisters.
+// A production-sized unrestricted panel straddles nine cuts. In particular
+// the requested width is larger than the number of private outside tables.
+void many_core_panels() {
+    Fixture x(10'000);
+    SprCandidates cursor(x.tree);
+    std::vector<SprMove> moves;
+    require(SprClade::append(cursor,moves,160'000),"Short many-core SPR fixture");
+    std::size_t cuts=1;
+    for(std::size_t i=1;i<moves.size();++i) cuts+=moves[i-1].pruned!=moves[i].pruned;
+    require(cuts==9,"Missing partial cut");
+    for(bool lg:{false,true}) {
+        auto data=x.data;
+        auto model=x.model;
+        if(lg) {
+            model=make_substitution(parse_model("LG+R4",Datatype::aa),Datatype::aa);
+            data.datatype=Datatype::aa;
+            data.sites=data.columns=131;
+            for(unsigned i=0;i<10'000;++i) {
+                auto& row=data.masks.at("g"+std::to_string(i));
+                row.resize(data.sites);
+                for(std::size_t j=0;j<row.size();++j)
+                    row[j]=(i+j)%151==0 ? 0xfffffu : 1u<<((i/16+j)%20);
+            }
+        }
+        const auto patterns=compress_patterns(data);
+        const auto nodes=x.tree.nodes.size(),sites=patterns.masks.size();
+        const auto exact=SprSequenceLikelihood(x.tree,patterns,model,0,8).score_selected(moves).value();
+        std::vector<double> floors(moves.size(),0.);
+        for(std::size_t i=0;i<moves.size();++i) {
+            if(i%8==0) floors[i]=-INFINITY;
+            else if(i%97==1) floors[i]=exact[i];
+            else if(i%101==2) floors[i]=std::nextafter(exact[i],INFINITY);
+        }
+        using Filtered=SprSequenceLikelihood::Filtered;
+        std::array<Filtered,2> control;
+        const auto check=[&](const Filtered& scores,const Filtered& reference) {
+            require(scores.size()==exact.size(),"Incomplete many-core panel");
+            std::size_t rejected=0;
+            for(std::size_t i=0;i<scores.size();++i) {
+                if(scores[i]) require(same(*scores[i],exact[i]),"Many-core midpoint drift");
+                else {
+                    ++rejected;
+                    require(std::isfinite(exact[i]) && std::nextafter(exact[i],INFINITY)<floors[i],
+                            "Many-core rejection lost a tie or a mandatory placement");
+                }
+                if(!reference.empty())
+                    require(bool(scores[i])==bool(reference.at(i)),"Changed eight-worker rejection mask");
+            }
+            require(rejected && rejected<scores.size(),"Missing mixed many-core readout");
+        };
+        for(unsigned width:{8u,16u,32u,64u}) {
+            SprSequenceLikelihood batch(x.tree,patterns,model,0,width);
+            if(lg) require(batch.enable_transfer_lg_screen(),"Missing many-core transfer guard");
+            for(unsigned pass=0;pass<2;++pass) {
+                Probe probe(Probe::none,nodes,sites);
+                auto scores=batch.filter(moves,floors).value();
+                check(scores,control[pass]);
+                if(width==8) control[pass]=std::move(scores);
+                require(probe.cut_lanes==std::min<std::size_t>(cuts,width) &&
+                        probe.range_lanes==(width==8?0:width) && batch.workers_used()==width &&
+                        probe.source_lanes==((lg?!pass:pass)?width:0) &&
+                        bool(probe.restored_sites)==(lg && pass),"Wrong many-core dispatch");
+            }
+        }
+        // Exercise the native branch fit and the actual positive-transfer
+        // dispatcher. Fund the long scan but stop after a short readout.
+        const auto prefix_search=[&](unsigned width) {
+            auto options=x.options;
+            options.optimize_branches=true;
+            options.branch_iterations=1;
+            options.spr_scoring_workers=width;
+            options.max_evaluations=6'400'000;
+            SequenceLikelihood seq(data,model,true,true,0,nullptr,8);
+            require(seq.backend()=="aioi-native-double-shared","Missing native SPR control");
+            UndatedDtl dtl(x.species,x.quality,x.mapping,{.14,.008,.023});
+            TimingSession timing(true);
+            static std::uint64_t first;
+            first=0;
+            CpuBudget stop({},process_cpu_seconds,1.,[] {
+                if(!during_fill()) return 0.;
+                if(!first) first=generated();
+                return generated()-first>=257?2.:0.;
+            });
+            Probe probe(Probe::none,nodes,sites);
+            auto result=search_nni(x.tree,seq,&dtl,0.,options);
+            require(first>=160'000 && result.branch_updates && result.stop_reason=="max-wall-seconds" &&
+                    result.spr_scoring_workers_used<=width && probe.cut_lanes==std::min<std::size_t>(cuts,width) &&
+                    (!lg || probe.source_lanes==width),"Wrong native many-core SPR prefix");
+            return result;
+        };
+        compare(prefix_search(8),prefix_search(16));
+        SprSequenceLikelihood retry(x.tree,patterns,model,0,32);
+        if(lg) require(retry.enable_transfer_lg_screen(),"Missing fallback guard");
+        {
+            Probe probe(Probe::threads,nodes,sites);
+            check(retry.filter(moves,floors).value(),control[0]);
+            require(probe.denied && probe.cut_lanes==4 && !probe.range_lanes && retry.workers_used()==4,
+                    "Partial worker launch escaped its cap");
+        }
+        {
+            Probe probe(Probe::range,nodes,sites);
+            bool failed=false;
+            try {(void)retry.filter(moves,floors);}
+            catch(const std::bad_alloc&) {failed=true;}
+            require(failed,"Range worker error was not propagated");
+        }
+        check(retry.filter(moves,floors).value(),control[1]);
+        if(lg) {
+            SprScoringActivity activity;
+            require(!SprSequenceLikelihood(x.tree,patterns,model,0,16,&activity).enable_transfer_lg_screen() &&
+                    !SprSequenceLikelihood(x.tree,patterns,model,0,12).enable_transfer_lg_screen(),
+                    "Shared or unsupported transfer width admitted");
+            CpuBudget cpu(600.);
+            require(!SprSequenceLikelihood(x.tree,patterns,model,0,32).enable_transfer_lg_screen(),
+                    "Wide transfer bypassed CPU guard");
+        }
+    }
+}
+
 void transfer_lg(const Fixture& x,bool zero_class) {
     auto tree=x.tree;
     auto tips=postorder(tree);
@@ -1556,8 +1676,9 @@ void transfer_lg(const Fixture& x,bool zero_class) {
     const DtlParameters rates{.14,.008,.023};
     // Enter through search, expire between measurement and readout and
     // compare the verified incumbent to a run funded only through NNI.
-    const auto scan_to_panel=[&](bool interrupt) {
+    const auto scan_to_panel=[&](bool interrupt,unsigned workers=8) {
         auto options=x.options;
+        options.spr_scoring_workers=workers;
         const auto prefix_count=1+NniCandidates(tree).size().value();
         options.max_evaluations=prefix_count+(interrupt?1'000'000:0);
         SequenceLikelihood sequence(data,model,true,true,0,nullptr,8);
@@ -1578,6 +1699,7 @@ void transfer_lg(const Fixture& x,bool zero_class) {
     };
     const auto nni_only=scan_to_panel(false);
     compare(nni_only,scan_to_panel(true));
+    if(!zero_class) compare(nni_only,scan_to_panel(true,16));
     const UndatedDtl dtl(x.species,x.quality,x.mapping,rates);
     std::vector<double> rec;
     {
@@ -1738,6 +1860,7 @@ void transfer_lg(const Fixture& x,bool zero_class) {
 }
 
 void activated_screen() {
+    many_core_panels();
     Fixture x(8192);
     constexpr std::size_t width=150000;
     wide_lg_stream(x);
@@ -1811,7 +1934,8 @@ void activated_screen() {
         for(unsigned i=1;i<8192;++i) if(i%4)
             x.data.masks.at("g"+std::to_string(i))=x.data.masks.at("g"+std::to_string(i-i%4));
         clade_replay(x);
-        dna_panel_reuse(x);
+        dna_panel_reuse(x,8);
+        dna_panel_reuse(x,32);
         clade_replay(x,true);
         compare(run(7,width,false),run(8,width,true));
         compare(run(7,0,false),run(8,width,true,during_fill));

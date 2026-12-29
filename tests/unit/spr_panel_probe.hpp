@@ -5,17 +5,18 @@
 #include <type_traits>
 #include <vector>
 
-// Only the coordinator allocates optional panel storage. Observe the
-// actual requests and deny a single one without changing worker behavior.
+// The coordinator observes optional allocations and dispatch widths.
+// Worker fault injection reads only the immutable fault selection.
 namespace panel_test {
 struct Probe {
-    enum Fault { none, scales, hints, measured, outside, scale_cache, components };
+    enum Fault { none, scales, hints, measured, outside, scale_cache, components, threads, range };
     static inline thread_local Probe* active=nullptr;
     Fault fault;
     std::size_t nodes,patterns;
     // The coordinator totals per-cut full projections avoided on a
     // completed exact pass, including only real sites in a partial block.
     std::size_t restored_sites=0;
+    std::size_t range_lanes=0,source_lanes=0,cut_lanes=0;
     bool bank=false,shared=false,indexed=false,denied=false;
     Probe(Fault f,std::size_t n,std::size_t sites):fault(f),nodes(n),patterns(sites) {active=this;}
     ~Probe() {active=nullptr;}

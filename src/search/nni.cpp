@@ -2225,7 +2225,8 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             // bank and the 256 MiB source scale cache, including padding.
             if((clade || check_sequence) && substitution.states==4 && finite_midpoints &&
                seq.pattern_count()<=1536 &&
-               options.spr_scoring_workers==8 && !detail::CpuBudget::cpu_limited() &&
+               (options.spr_scoring_workers==8 || detail::wide_spr_panel(options.spr_scoring_workers)) &&
+               !detail::CpuBudget::cpu_limited() &&
                std::min(*size,options.max_evaluations-result.evaluations)>=960'000 &&
                std::ranges::max(seq.current_substitution().rates)>100.) {
                 try {
@@ -2245,7 +2246,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             // reconciliation score. Only tighten the sequence ceiling here.
             // Biological extinction starts at zero and stays zero without loss.
             if(screen_large && large && large_dtl && substitution.states==20 &&
-               options.spr_scoring_workers==8 &&
+               (options.spr_scoring_workers==8 || detail::wide_spr_panel(options.spr_scoring_workers)) &&
                std::ranges::any_of(large_dtl->biological_extinction(),[](double e){return e>0.;})) {
                 batch->enable_transfer_lg_screen(!can_refit && !keep_ranked && !rescore);
                 if(stop_cpu()) return false;
