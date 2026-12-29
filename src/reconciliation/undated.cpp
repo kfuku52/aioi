@@ -2422,10 +2422,26 @@ std::optional<ReconciliationScore> detail::SprNeighborhoodStream::next(SprMove m
         std::vector<SprMove> moves;
         const auto limit = std::min(SprDtlNeighborhood::Workspace::block_size, remaining);
         moves.reserve(limit);
-        while (moves.size() < limit && trial.next()) {
-            if ((moves.size() & 255) == 0 && CpuBudget::expired())
+        // Poll after charging moves 1, 257, ... just as in the eager scan.
+        for (std::size_t poll = 1; moves.size() < limit; poll += 256) {
+            const auto end = std::min(poll, limit);
+            const auto begin = moves.size();
+            try {
+                trial.append_deferred(end - begin, {}, moves);
+            } catch (...) {
+                // Bulk accounting happens on return. Clade insertion can
+                // throw after a prefix has already been generated.
+                timing_count(TimingCounter::spr_candidates, moves.size() - begin);
+                throw;
+            }
+            // Short runs need a scalar probe. This also handles radius limits
+            // and retains eager canonicalization on non-binary trees.
+            while (moves.size() < end && trial.next_deferred())
+                moves.push_back(trial.move());
+            if (moves.size() < poll)
+                break;
+            if (CpuBudget::expired())
                 return {};
-            moves.push_back(trial.move());
         }
         if (moves.size() < 1024) {
             disabled_ = true;

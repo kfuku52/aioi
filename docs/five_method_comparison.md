@@ -1,3 +1,38 @@
+## 30 December 2026 JST · Deferred SPR endpoints
+
+The [paired validation](validation/deferred-dtl-moves-20261230.md) used a separate
+[registered five-method control](../benchmarks/generax/README.md)
+with the installed Mac Release aioi 0.1.74-dev and GeneRax 2.1.3.
+`benchmarks/generax/fair_compare.py --aioi <installed> --generax <2.1.3> --no-import`
+completed 560/560 fresh fits on 112 common inputs in 20 families.
+Reused, missing, failed, partial and timed-out fits were all zero.
+All saved trees matched their recorded hashes. All 560 tree hashes,
+objectives, fitted η values and accuracy records matched the 0.1.74-dev
+decoded-input control.
+
+| Method | Success | RF | Quartet error | Wall s | Peak RSS MiB | η MAE |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 112/112 | 0.1300 | 0.0628 | 0.3359 | 11.0361 | — |
+| GeneRax DTL | 112/112 | 0.0981 | 0.0466 | 0.3447 | 11.0909 | — |
+| aioi DL | 112/112 | 0.1336 | 0.0667 | 0.8322 | 7.5763 | — |
+| aioi DTL | 112/112 | 0.1046 | 0.0510 | 0.7504 | 7.7631 | — |
+| aioi DTLX | 112/112 | 0.0866 | 0.0426 | 2.1060 | 9.8046 | 0.1716 |
+
+These family-weighted means use shared Apple M2 Max hardware, DNA JC,
+ML, common NJ starts, nominal SPR radius five and one worker. RF is
+normalized and unrooted. η MAE covers cases with known truth. The
+60 s wall ceilings per fit allow different work and elapsed time.
+aioi has 500,000 evaluations, up to 100 rounds and K = 24.
+The Release build isolates the endpoint change. A second run with the
+DNA branch and identity kernel trials also matched across all 560 fits.
+The timings include shared load and serve only as run records.
+
+SHA-256 digests for this check
+
+- aioi `46b9ee284af7653a5737e46d4c795035a0e10cf9a2be3ae268e455289efbe014`
+- CPU plugin `00fe33fa3e0599f100bdd34d85b118c5012345068b5db21419cd96cf9b5dc469`
+- Protocol `5dd7e8c6533afc3604ba24cb466d48881f30fe388daf7ef11ffc9bbdf03a822f`
+
 ## 29 December 2026 JST · Reusing identical graft dot products
 
 The [paired validation](validation/graft-dots-20261229.md) used a separate

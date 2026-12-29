@@ -59,6 +59,89 @@ std::string tree_text(unsigned first, unsigned last) {
     return "(" + tree_text(first, middle) + "," + tree_text(middle, last) + ")";
 }
 
+void interrupt_append(const aioi::SprCandidates &origin, aioi::detail::SprNeighborhoodStream &stream,
+                      aioi::SprMove first, std::size_t width) {
+    using namespace aioi;
+    // Locate the first clade allocation with individual advances, after
+    // the same cursor copy and endpoint reservation as the refill.
+    allocation::count = 0;
+    allocation::counting = true;
+    SprCandidates probe(origin);
+    std::vector<SprMove> prefix;
+    prefix.reserve(width);
+    const auto setup = allocation::count;
+    while (prefix.size() < width && probe.next_deferred() && allocation::count == setup)
+        prefix.push_back(probe.move());
+    allocation::counting = false;
+    check(prefix.size() > 1 && prefix.size() < 257, "Expected a clade insertion during the second run");
+    TimingSession timing(true);
+    allocation::on_owner = true;
+    allocation::remaining = static_cast<long>(setup);
+    bool failed = false;
+    try {
+        static_cast<void>(stream.next(first, width));
+    } catch (const std::bad_alloc &) {
+        failed = true;
+    }
+    allocation::remaining = -1;
+    check(failed && timing.counters()[static_cast<std::size_t>(TimingCounter::spr_candidates)] == prefix.size(),
+          "Failed SPR append lost its completed prefix");
+}
+
+void offset_refills(const aioi::Tree &genes, const aioi::UndatedDtl &dtl) {
+    using namespace aioi;
+    constexpr std::size_t offset = 73, width = 8192;
+    for (unsigned radius : {0u, 4u}) {
+        SprCandidates eager(genes, radius), origin(genes, radius);
+        for (std::size_t i = 0; i < offset; ++i)
+            check(eager.next() && (i ? origin.next_deferred() : origin.next()), "Short SPR prefix");
+        // Copy the same position before and after materializing its tree.
+        detail::SprNeighborhoodStream deferred(genes, dtl, origin, 1);
+        const auto view = origin.view();
+        detail::SprNeighborhoodStream applied(genes, dtl, origin, 1);
+        const auto held = canonical_newick(eager.tree());
+        std::vector<SprMove> moves;
+        while (eager.next())
+            moves.push_back(eager.move());
+        check(moves.size() / width == (radius ? 0u : 2u) && moves.size() % width >= 1024 &&
+                  moves.front().pruned == origin.move().pruned && moves.front().pruned != moves.back().pruned,
+              "Expected a mid-cut start, cut crossings and a partial final block");
+        if (!radius)
+            interrupt_append(origin, applied, moves.front(), width);
+        const auto direct = detail::SprDtlNeighborhood::make(genes, dtl, 1);
+        check(bool(direct), "Missing eager SPR score control");
+        for (std::size_t base = 0; base < moves.size(); base += width) {
+            const auto block = std::span<const SprMove>(moves).subspan(base, std::min(width, moves.size() - base));
+            const auto control = direct->score(block);
+            check(control.values.size() == block.size(), "Incomplete eager SPR score control");
+            for (auto *stream : {&deferred, &applied}) {
+                TimingSession timing(true);
+                const auto &charged = timing.counters()[static_cast<std::size_t>(TimingCounter::spr_candidates)];
+                if (base == width || radius) {
+                    detail::CpuBudget budget(3., tick);
+                    check(!stream->next(block.front(), width) && detail::CpuBudget::expired() && charged == 257,
+                          "Cancelled refill advanced past the budget poll");
+                }
+                const auto before = charged;
+                // One allowance ends at the last move, the other runs into exhaustion.
+                const auto allowance = stream == &deferred ? width : block.size();
+                for (std::size_t j = 0; j < block.size(); ++j) {
+                    const auto score = stream->next(block[j], allowance - j);
+                    check(charged - before == block.size(), "Incorrect SPR refill move count");
+                    check(score && score->log_likelihood == control.values[j] &&
+                              score->log_unconditional == control.values[j] - control.ascertainment &&
+                              score->log_ascertainment_correction == control.ascertainment,
+                          "Refill differs from eager SPR scores");
+                }
+                const auto calls = timing.phases()[static_cast<std::size_t>(TimingPhase::spr_generation)].calls;
+                if (!radius)
+                    check(calls && calls < block.size(), "Expected aggregated SPR generation timing");
+            }
+        }
+        check(canonical_newick(view.tree()) == held, "Private refill invalidated the caller's SPR view");
+    }
+}
+
 void stream_boundaries() {
     using namespace aioi;
     const auto species = parse_newick(tree_text(0, 8) + ";", true);
@@ -107,6 +190,25 @@ void stream_boundaries() {
     }
     check(scores.workers_used() > 1 && scores.workers_used() <= 3, "Unexpected worker count");
     check(cursor.next() && !scores.next(cursor.move(), 12), "Short refill must return control to full scoring");
+    offset_refills(genes, dtl);
+
+    // Both an undersized suffix and an unsupported degree-three root
+    // return to scalar scoring after charging just the first probe.
+    for (const auto &text : {tree_text(0, 16), "(" + tree_text(0, 16) + "," + tree_text(16, 32) + ",g32)"}) {
+        const auto tree = parse_newick(text + ";", false);
+        SprCandidates eager(tree);
+        detail::SprNeighborhoodStream stream(tree, dtl, eager, 1);
+        check(eager.next(), "Missing fallback prefix");
+        const auto first = eager.move();
+        std::size_t probe_count = 1;
+        while (probe_count < 1024 && eager.next())
+            ++probe_count;
+        check((probe_count == 1024) == tree.unrooted, "Unexpected fallback cursor size");
+        TimingSession timing(true);
+        check(!stream.next(first, 1024) && !stream.next(first, 1024) && !stream.workers_used() &&
+                  timing.counters()[static_cast<std::size_t>(TimingCounter::spr_candidates)] == probe_count,
+              "Disabled refill charged the wrong prefix");
+    }
 }
 
 void repeated_species_tips() {

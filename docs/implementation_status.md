@@ -1,3 +1,17 @@
+## 30 December 2026 JST · Deferred SPR endpoints · 0.1.74-dev
+
+The [positive-transfer stream](validation/deferred-dtl-moves-20261230.md)
+can enumerate private endpoints without materializing every candidate
+tree. This covers M4/M6, RQ-05–06, RQ-08–12, RQ-14 and RQ-20.
+Ordered score digests agreed over 798,978,972 values. Whole-stream
+instructions fell 10.88% while wall rose 40.22% on a busy Mac.
+In late ABBA slices CPU fell 7.42% and wall fell 9.90%, with signs
+depending on order for wall time. Two Release builds each passed
+121/121 CTests and 560/560 fresh [five-method fits](five_method_comparison.md).
+Shirokane passed 92/92 CTests. Linux late slices on the same eight
+cores took less wall and CPU time in all four pairs (−12.62% and
+−5.50% in total). The full analysis speedup remains unmeasured.
+
 ## 29 December 2026 JST · Full LG+R4 SPR round · 0.1.74-dev
 
 The follow-up to `84a3fa9b` covers M4/M6 and RQ-08–12, RQ-14
