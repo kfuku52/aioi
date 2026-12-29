@@ -1424,6 +1424,68 @@ void transfer_stem_support(Tree tree,Patterns patterns,const Substitution& model
                 (j<2 ? kept[j] && same(*kept[j],exact[j]) : !kept[j]),"Wrong stem support boundary");
 }
 
+void skewed_transfer_panel(SprSequenceLikelihood& batch,std::span<const SprMove> moves,
+                           std::span<const double> exact,std::size_t nodes,std::size_t sites,
+                           unsigned width,SprSequenceLikelihood::Filtered& reference) {
+    // Put the busiest cut last, beyond the eight scratch slots. Keep a
+    // handful of ties and mandatory placements in the other eight cuts.
+    const auto heavy=moves.front().pruned;
+    const auto split=std::find_if(moves.begin(),moves.end(),[&](auto m){return m.pruned!=heavy;});
+    const auto shift=static_cast<std::size_t>(split-moves.begin());
+    std::vector<SprMove> panel(split,moves.end());
+    panel.insert(panel.end(),moves.begin(),split);
+    std::vector<double> floors(panel.size(),0.);
+    const auto oracle=[&](std::size_t i){return exact[(i+shift)%panel.size()];};
+    for(std::size_t i=0;i<panel.size();++i) {
+        if(i==0 || panel[i].pruned!=panel[i-1].pruned || (panel[i].pruned==heavy && i%3==0))
+            floors[i]=-INFINITY;
+        else if(i%997==0) floors[i]=oracle(i);
+        else if(i%991==0) floors[i]=std::nextafter(oracle(i),INFINITY);
+    }
+    if(width==8) {
+        {
+            // All scale, hint and path storage is warm. Deny the first
+            // instrumented allocation, now the optional range plan.
+            Probe probe(Probe::scales,nodes,sites);
+            reference=batch.filter(panel,floors).value();
+            require(probe.denied && !probe.range_lanes && reference.size()==panel.size(),
+                    "Failed transfer range plan did not fall back to whole cuts");
+        }
+        // A short last panel has fewer cuts than workers. Interrupt after
+        // the fan-out, then reuse the workspace on the full nine-cut panel.
+        {
+            Probe probe(Probe::none,nodes,sites);
+            CpuBudget wall({},process_cpu_seconds,1.,[] {return Probe::active->range_lanes?2.:0.;});
+            require(!batch.filter(std::span(panel).last(100'000),std::span(floors).last(100'000)) &&
+                    CpuBudget::expired() && probe.range_lanes==probe.cut_lanes && probe.cut_lanes<8,
+                    "Interrupted partial transfer panel published scores or grew the team");
+        }
+        {
+            Probe probe(Probe::range,nodes,sites);
+            bool failed=false;
+            try {(void)batch.filter(panel,floors);}
+            catch(const std::bad_alloc&) {failed=true;}
+            require(failed,"Missing eight-worker transfer range failure");
+        }
+    }
+    Probe probe(Probe::none,nodes,sites);
+    auto scores=batch.filter(panel,floors).value();
+    require(scores.size()==panel.size() && probe.range_lanes==width && batch.workers_used()==width,
+            "Skewed transfer panel did not share the surviving walk");
+    std::size_t drops=0;
+    for(std::size_t i=0;i<scores.size();++i) {
+        if(scores[i]) require(same(*scores[i],oracle(i)),"Shifted transfer range changed midpoint bits");
+        else {
+            ++drops;
+            require(floors[i]==0. && std::isfinite(oracle(i)) && oracle(i)<0.,
+                    "Skewed transfer panel lost a tie or required placement");
+        }
+        require(bool(scores[i])==bool(reference.at(i)) && (!scores[i] || same(*scores[i],*reference[i])),
+                "Transfer range drift from eight-worker whole cuts");
+    }
+    require(drops>panel.size()/2,"Missing transfer cut imbalance");
+}
+
 // Match every drop against ordinary ordered midpoints and every rank
 // against the full stream, including a zero chain and identity sisters.
 // A production-sized unrestricted panel straddles nine cuts. In particular
@@ -1461,6 +1523,7 @@ void many_core_panels() {
         }
         using Filtered=SprSequenceLikelihood::Filtered;
         std::array<Filtered,2> control;
+        Filtered skewed;
         const auto check=[&](const Filtered& scores,const Filtered& reference) {
             require(scores.size()==exact.size(),"Incomplete many-core panel");
             std::size_t rejected=0;
@@ -1489,6 +1552,8 @@ void many_core_panels() {
                         probe.source_lanes==((lg?!pass:pass)?width:0) &&
                         bool(probe.restored_sites)==(lg && pass),"Wrong many-core dispatch");
             }
+            if(lg && (width==8 || width==16))
+                skewed_transfer_panel(batch,moves,exact,nodes,sites,width,skewed);
         }
         // Exercise the native branch fit and the actual positive-transfer
         // dispatcher. Fund the long scan but stop after a short readout.

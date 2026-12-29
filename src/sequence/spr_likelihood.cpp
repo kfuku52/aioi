@@ -1846,7 +1846,8 @@ struct SprSequenceLikelihood::Workspace final:Impl {
     enum class Walk { ordinary, partition, range };
     struct CutRanges {
         static constexpr std::size_t grain=256;
-        static_assert(max_panel_nodes/grain+1<=std::numeric_limits<unsigned char>::max());
+        static constexpr std::size_t max_ranges=(max_panel_nodes+grain-1)/grain;
+        static_assert(max_ranges<=std::numeric_limits<unsigned char>::max());
         std::vector<unsigned char> owner; // zero for the common prefix
     };
     template<Walk walk=Walk::ordinary>
@@ -2274,23 +2275,49 @@ struct SprSequenceLikelihood::Workspace final:Impl {
     }
 
     struct RangePlan {
-        struct Job {std::size_t cut,first;};
-        std::vector<CutRanges> ranges;
+        struct Job {std::size_t slot,first;};
+        panel_storage::vector<CutRanges> ranges;
         std::vector<Job> jobs;
         std::size_t panel_lanes;
+        // Borrow the whole-cut permutation only when cuts outnumber slots.
+        std::span<std::size_t> schedule;
 
-        RangePlan(const std::vector<Cut>& panel,std::size_t lanes):ranges(panel.size()),panel_lanes(lanes) {
+        RangePlan(const std::vector<Cut>& panel,std::size_t lanes,std::span<std::size_t> indices):
+            ranges(std::min(panel.size(),lanes)),panel_lanes(lanes),schedule(indices) {
             // The walk only shrinks. Reserve every descriptor before
             // changing scores so no work queue allocation can strand a cut.
             std::size_t count=0;
             for(const auto& cut:panel)
                 count+=(cut.neighborhood.size()+CutRanges::grain-1)/CutRanges::grain;
-            jobs.reserve(count);
+            jobs.reserve(std::min(count,ranges.size()*CutRanges::max_ranges));
         }
-        bool worth_splitting(const std::vector<Cut>& panel) const {
-            std::size_t steps=0;
-            for(const auto& cut:panel) steps+=cut.neighborhood.size();
-            return steps>panel.size()*CutRanges::grain;
+        bool plan_block(const std::vector<Cut>& panel,bool first) {
+            if(panel_lanes>panel.size()) {
+                std::size_t steps=0;
+                for(const auto& cut:panel) steps+=cut.neighborhood.size();
+                return steps>panel.size()*CutRanges::grain;
+            }
+            // At eight workers a panel usually spans eight cuts plus a
+            // partial cut. After screening, one walk can dwarf the rest.
+            // Before the first compaction, stride excludes targets already
+            // rejected by measurement when ordered block sums are available.
+            const auto work=[&](const Cut& cut) {
+                return first && !cut.column.empty()?cut.stride:cut.neighborhood.size();
+            };
+            std::size_t largest=0,steps=0;
+            for(const auto& cut:panel) {
+                const auto n=work(cut);
+                largest=std::max(largest,n);
+                steps+=n;
+            }
+            // Pay for the second barrier only when a walk spans at least
+            // four ranges and carries at least twice the mean lane load.
+            if(largest<4*CutRanges::grain || largest*panel_lanes<2*steps) return false;
+            std::sort(schedule.begin(),schedule.end(),[&](auto a,auto b) {
+                const auto left=work(panel[a]),right=work(panel[b]);
+                return left==right?a<b:left>right;
+            });
+            return true;
         }
     };
 
@@ -2300,20 +2327,26 @@ struct SprSequenceLikelihood::Workspace final:Impl {
     }
 
     bool score_ranges(SiteBlockWorkers& pool,RangePlan& plan,std::size_t begin,std::size_t width) {
-        auto& [ranges,jobs,panel_lanes]=plan;
-        const auto count=cuts.size();
-        std::atomic_bool cancelled=false;
-        // One permanent scratch index per cut for both phases.
-        // dispatch joins all tasks before propagating an error.
-        auto partition=[&](std::size_t j) {
-            place<Walk::partition>(cuts[j],begin,width,workers[j],cancelled,j==0,&ranges[j]);
+        auto& [ranges,jobs,panel_lanes,schedule]=plan;
+        const auto slots=ranges.size();
+        const auto assigned=[&](std::size_t i)->Cut& {
+            return cuts[schedule.empty()?i:schedule[i]];
         };
-        pool.dispatch(count,std::ref(partition));
-        note_width(count);
+        std::atomic_bool cancelled=false;
+        // Pair the largest excess cut with the shortest reserved walk.
+        // Finish excess cuts before pinning one scratch per remaining cut
+        // across the barrier. Only the dispatch order changes.
+        auto partition=[&](std::size_t j) {
+            for(auto i=slots+(slots-1-j);i<cuts.size();i+=slots)
+                if(!place(assigned(i),begin,width,workers[j],cancelled,j==0)) return;
+            place<Walk::partition>(assigned(j),begin,width,workers[j],cancelled,j==0,&ranges[j]);
+        };
+        pool.dispatch(slots,std::ref(partition));
+        note_width(slots);
         if(cancelled.load(std::memory_order_relaxed) || CpuBudget::expired()) return false;
         jobs.clear();
-        for(std::size_t j=0;j<count;++j)
-            for(std::size_t i=0;i<cuts[j].neighborhood.size();i+=CutRanges::grain)
+        for(std::size_t j=0;j<slots;++j)
+            for(std::size_t i=0;i<assigned(j).neighborhood.size();i+=CutRanges::grain)
                 jobs.push_back({j,i});
         if(jobs.empty()) return true;
         const auto lanes=std::min(panel_lanes,jobs.size());
@@ -2327,7 +2360,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                 if(probe && probe->fault==panel_test::Probe::range && i==1) throw std::bad_alloc();
 #endif
                 const auto [j,start]=jobs[i];
-                place<Walk::range>(cuts[j],begin,width,workers[j],cancelled,false,&ranges[j],start);
+                place<Walk::range>(assigned(j),begin,width,workers[j],cancelled,false,&ranges[j],start);
                 i=next.fetch_add(1,std::memory_order_relaxed);
             }
         };
@@ -2692,8 +2725,13 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             } catch(const std::bad_alloc&) {parts.clear();}
         }
         std::optional<RangePlan> split;
-        if(panel_lanes>team_size && team_size==cuts.size()) {
-            try {split.emplace(cuts,panel_lanes);}
+        // Reuse the existing team, including a short final panel. A
+        // missing optional cut schedule leaves excess cuts unsplit.
+        const bool skewed_lg=lg_panel && transfer_lg && reuse && requested_workers==8 && team_size>1 &&
+            order.size()<=max_panel_nodes && !cache_full_only && !cached_outside &&
+            (team_size==cuts.size() || !schedule.empty());
+        if(skewed_lg || (panel_lanes>team_size && team_size==cuts.size())) {
+            try {split.emplace(cuts,skewed_lg?team_size:panel_lanes,schedule);}
             catch(const std::bad_alloc&) {} // Ordinary, independent whole cuts.
         }
         bool sparse_midpoints=stream_lg;
@@ -2881,7 +2919,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
 #ifdef AIOI_TEST_SPR_PANEL_PROBE
                 if(auto* probe=panel_test::Probe::active) probe->cut_lanes=count;
 #endif
-                if(split && !cuts.front().measuring && split->worth_splitting(cuts)) {
+                if(split && !cuts.front().measuring && split->plan_block(cuts,bid==order_blocks.front())) {
                     if(!score_ranges(*wide_team,*split,begin,width)) return false;
                     continue;
                 }

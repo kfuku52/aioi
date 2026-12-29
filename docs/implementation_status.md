@@ -1,3 +1,16 @@
+## 29 December 2026 JST · Eight-worker SPR load balancing · 0.1.74-dev
+
+The [LG+R4 trial](validation/lg-cut-balance-20261229.md) covers M4/M6
+and parts of RQ-08–12, RQ-14 and RQ-20. Eight workers can split an
+unusually long surviving cut on a screened positive-transfer panel.
+The Mac Release build passed 121/121 CTests and the Shirokane build
+passed 86/86 native tests. The [five-method control](five_method_comparison.md)
+completed 560/560 fresh fits with unchanged accuracy records. Across
+four paired Shirokane runs at 32,021,000 evaluations, elapsed time fell
+19.52% and CPU rose 1.03%. All returned trees and scores matched within
+pairs. These were fixed-root partial searches. The shorter Mac control
+showed no overall speed gain. Convergence time remains unmeasured here.
+
 ## 29 December 2026 JST · Decoded input budget · 0.1.74-dev
 
 This [gzip and memory revision](validation/gzip-memory-20261229.md)
