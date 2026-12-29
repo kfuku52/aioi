@@ -13,6 +13,9 @@ struct Probe {
     static inline thread_local Probe* active=nullptr;
     Fault fault;
     std::size_t nodes,patterns;
+    // The coordinator totals per-cut full projections avoided on a
+    // completed exact pass, including only real sites in a partial block.
+    std::size_t restored_sites=0;
     bool bank=false,shared=false,indexed=false,denied=false;
     Probe(Fault f,std::size_t n,std::size_t sites):fault(f),nodes(n),patterns(sites) {active=this;}
     ~Probe() {active=nullptr;}

@@ -723,6 +723,9 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         // Disjoint panel storage, in path order within each site block.
         Site<States>* measured=nullptr;
         std::size_t path_rows=0;
+#ifdef AIOI_TEST_SPR_PANEL_PROBE
+        std::size_t restored_sites=0;
+#endif
         std::vector<std::uint32_t> remaining_penalty{};
         std::span<const SprIntervals::Range> runs{};
         std::size_t early=0,grouped=0,largest=0;
@@ -888,21 +891,22 @@ struct SprSequenceLikelihood::Workspace final:Impl {
     // each changed ancestor up to the root. Reuse the full rows for
     // this panel only, including their exact scaling exponents.
     std::unique_ptr<Site<States>[]> measured_paths;
-    void plan_measured_paths(std::size_t blocks) {
+    bool plan_measured_paths(std::size_t blocks) {
         constexpr std::size_t capacity=(160ull<<20)/sizeof(Site<States>);
-        if(!blocks || blocks>capacity/block) return;
+        if(!blocks || blocks>capacity/block) return false;
         const auto sites=blocks*block;
-        if(!measured_paths) measured_paths=panel_storage::make_unique_for_overwrite<Site<States>[]>(capacity);
         std::size_t offset=0;
         for(auto& cut:cuts) {
             std::size_t rows=1;
             const auto parent=*tree.nodes[cut.node].parent;
             for(auto id=*tree.nodes[parent].parent;id!=tree.root;id=*tree.nodes[id].parent) ++rows;
             if(rows>(capacity-offset)/sites) continue;
+            if(!measured_paths) measured_paths=panel_storage::make_unique_for_overwrite<Site<States>[]>(capacity);
             cut.measured=measured_paths.get()+offset;
             cut.path_rows=rows;
             offset+=rows*sites;
         }
+        return offset!=0;
     }
 
     // Above a suppressed parent, the outside message on the changed
@@ -1859,7 +1863,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
         };
         // Suppress the cut parent. Only the surviving sibling edge and the
         // path from its new parent to the root have different inside messages.
-        const bool sparse_path=stream_lg && !cut.measuring;
+        const bool sparse_path=stream_lg || restore;
         changed_slot[sibling]=0;
         const bool half_sibling=!cut.measuring && (!sparse_path || cut.minimum[sibling]!=INFINITY);
         if(!restore || half_sibling) for(std::size_t i=0;i<width;++i) {
@@ -2001,6 +2005,9 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             restore_slots();
             return true;
         }
+#ifdef AIOI_TEST_SPR_PANEL_PROBE
+        if(restore) cut.restored_sites+=(path_slot+1)*width;
+#endif
         // By reversibility the tree can be scored at the graft midpoint.
         // A downward pass supplies the opposite side of every target edge.
         auto score_edge=[&](NodeId w,NodeId other,std::size_t parent_row,std::size_t node_row,double& score) {
@@ -2539,6 +2546,7 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                 }
             } catch(const std::bad_alloc&) {parts.clear();}
         }
+        bool sparse_midpoints=stream_lg;
         auto score_pass=[&]() {
             for(auto bid:order_blocks) {
                 const auto begin=bid*block;
@@ -2573,12 +2581,12 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                     // every target rejected in measurement. The ordinary
                     // scorer compacts it after the first block.
                     const bool sparse_targets=focus_lg && sparse_lg() && !measuring;
-                    if(sparse_targets && !stream_lg && bid==order_blocks.front())
+                    if(sparse_targets && !sparse_midpoints && bid==order_blocks.front())
                         for(const auto& cut:cuts) steps-=cut.early;
                     // Many cuts can share a small set of survivors.
                     // Even when every region is active, only those
                     // original edges need half projections.
-                    if(local_reuse || stream_lg || steps<order.size()/2) {
+                    if(local_reuse || sparse_midpoints || steps<order.size()/2) {
                         // A skipped subtree may supply only its full root
                         // row. Preserve the cut pair and all live targets.
                         if(local_reuse) std::copy(outside_needed.begin(),outside_needed.end(),live.begin());
@@ -2812,10 +2820,17 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                 }
             }
             for(auto& cut:cuts) cut.measuring=true;
-            if(stream_lg && reuse && team_size==8) {
+            // On repeat transfer panels only reuse the cut's own full
+            // projections. Both passes use the same masks, suppressed
+            // edge and child order, including zero edges and rate classes.
+            // Keep the transfer scale checks and outside walk independent
+            // of the singleton-only stream optimization.
+            const bool warm_transfer=transfer_lg && saved_ready && hints && target_ready;
+            if(reuse && team_size==8 && (stream_lg || warm_transfer)) {
                 if(CpuBudget::expired()) return false;
-                try {plan_measured_paths(order_blocks.size());}
-                catch(const std::bad_alloc&) {} // Rebuild in ordinary worker scratch.
+                try {
+                    if(plan_measured_paths(order_blocks.size())) sparse_midpoints=true;
+                } catch(const std::bad_alloc&) {} // Rebuild in ordinary worker scratch.
             }
             if(!score_pass()) return false;
             // A single uncertain site protects the whole cut, including
@@ -2867,6 +2882,10 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             catch(const std::bad_alloc&) {shared_path.clear();}
         }
         if(!score_pass()) return false;
+#ifdef AIOI_TEST_SPR_PANEL_PROBE
+        if(auto* probe=panel_test::Probe::active)
+            for(const auto& cut:cuts) probe->restored_sites+=cut.restored_sites;
+#endif
         if(local_reuse && reuse) saved_ready=true;
         // Reassemble surviving scores in the original summation order.
         for(auto& cut:cuts) if(!cut.ordered.empty()) {

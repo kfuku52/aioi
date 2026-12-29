@@ -1675,23 +1675,49 @@ void transfer_lg(const Fixture& x,bool zero_class) {
     }
     TimingSession timing(true);
     const auto& early=timing.counters()[static_cast<std::size_t>(TimingCounter::spr_lg_early_targets)];
+    // Each cut has a mandatory placement (every 991st floor is open).
+    // Count one fused sibling instead of the suppressed parent, then
+    // each ancestor below the root, for every real compressed pattern.
+    std::size_t path_sites=0;
+    for(std::size_t j=0;j<moves.size();++j) if(!j || moves[j-1].pruned!=moves[j].pruned)
+        for(auto id=*tree.nodes[moves[j].pruned].parent;id!=tree.root;id=*tree.nodes[id].parent)
+            path_sites+=patterns.masks.size();
     for(unsigned pass=0;pass<2;++pass) {
+        SprSequenceLikelihood::Filtered rebuilt;
+        if(pass) {
+            // The first pass populated the source and hint caches. Deny
+            // just the changed rows on the same reopened, ranked panel.
+            Probe fault(Probe::measured,tree.nodes.size(),patterns.masks.size());
+            rebuilt=batch.filter(moves,floors).value();
+            require(fault.bank && fault.denied && !fault.shared && !fault.restored_sites &&
+                    rebuilt.size()==moves.size(),"Missing transfer path fallback");
+        }
+        Probe probe(Probe::none,tree.nodes.size(),patterns.masks.size());
         {
             static unsigned calls;
             calls=0;
             CpuBudget stop({},process_cpu_seconds,1.,[] {return ++calls>5 ? 2. : 0.;});
+            // A partially written bank must not survive reassignment
+            // to different cuts, even when every block has the same size.
+            std::ranges::reverse(moves);
+            std::ranges::reverse(floors);
             require(!batch.filter(moves,floors),"Published interrupted transfer panel");
+            std::ranges::reverse(moves);
+            std::ranges::reverse(floors);
         }
+        require(!probe.restored_sites && probe.bank==(pass!=0),"Wrong interrupted path dispatch");
         const auto previous=early;
-        Probe probe(Probe::none,tree.nodes.size(),patterns.masks.size());
         const auto values=batch.filter(moves,floors).value();
-        require(!probe.bank && values.size()==moves.size() && early>previous,"Wrong transfer LG dispatch");
+        require(probe.bank==(pass!=0) && !probe.shared && probe.restored_sites==(pass?path_sites:0) &&
+                values.size()==moves.size() && early>previous,"Wrong transfer LG dispatch");
         if(!zero_class)
             require(!timing.counters()[static_cast<std::size_t>(TimingCounter::spr_reused_scale_blocks)],
                     "All-positive LG model used zero-class scale cache");
         Ranks filtered;
         std::size_t conflicts=0,reopen=0;
         for(std::size_t j=0;j<moves.size();++j) {
+            if(pass) require(values[j].has_value()==rebuilt[j].has_value() &&
+                             (!values[j] || same(*values[j],*rebuilt[j])),"Transfer path fallback drift");
             if(values[j]) {
                 require(same(*values[j],exact[j]),"Transfer LG survivor changed");
                 conflicts+=exact[j]==-INFINITY;
@@ -1706,6 +1732,8 @@ void transfer_lg(const Fixture& x,bool zero_class) {
         require(conflicts && (pass || reopen),"Missing conflict or reopened target");
         for(unsigned k=0;k<3;++k) for(std::size_t i=0;i<unfiltered[k].size();++i)
             require(unfiltered[k][i].ordinal==filtered[k].at(i).ordinal,"Transfer LG shortlist drift");
+        if(pass) std::cout<<"Transfer LG patterns="<<patterns.masks.size()<<" moves="<<moves.size()
+                          <<" restored full projections="<<probe.restored_sites<<'\n';
     }
 }
 
