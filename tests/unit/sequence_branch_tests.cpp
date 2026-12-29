@@ -1,5 +1,7 @@
 #include "aioi/search.hpp"
+#include "aioi/detail/cpu_budget.hpp"
 #include "aioi/error.hpp"
+#include "aioi/memory.hpp"
 #include "aioi/parameters.hpp"
 #include "aioi/timing.hpp"
 #include <algorithm>
@@ -123,7 +125,7 @@ void check_medium_branch_sweep(unsigned tips,aioi::Datatype datatype) {
                "Deferred ancestors survived the end of a branch sweep");
     }
 }
-void check_parallel_branch_sweep(std::size_t tips) {
+void check_parallel_branch_sweep(unsigned tips) {
     auto tree=aioi::parse_newick(shape(0,tips,false)+";",false);
     for(auto id:aioi::postorder(tree)) if(id!=tree.root) tree.nodes[id].length=.07;
     const bool medium=tips<1000;
@@ -134,22 +136,25 @@ void check_parallel_branch_sweep(std::size_t tips) {
 #else
     constexpr bool x86_site_workers=false;
 #endif
-    for(const auto datatype:{aioi::Datatype::dna,aioi::Datatype::aa}) {
+    const auto run=[&](aioi::Datatype datatype,unsigned sites,unsigned repeats=0) {
         const bool dna=datatype==aioi::Datatype::dna;
+        const bool cached_dna=subtree && dna;
         const unsigned alphabet=dna?4:20;
         aioi::Alignment alignment;
-        // The medium fixtures exceed two million tip-pattern-state entries
-        // and leave a remainder when patterns are split across eight lanes.
-        const auto sites=dna?(medium?1281u:513u):(medium?321u:193u);
-        alignment.sites=alignment.columns=sites;
+        alignment.datatype=datatype;
+        alignment.sites=alignment.columns=sites+repeats;
         std::mt19937_64 random(54);
         for(const auto& label:tree.leaf_labels()) {
             auto& row=alignment.masks[label];
             const bool variable=std::stoul(label.substr(1))%64==0;
             auto previous=std::uint64_t{1};
-            for(unsigned site=0;site<alignment.sites;++site) {
+            for(unsigned site=0;site<sites;++site) {
                 if(variable || site%3==0) previous=std::uint64_t{1}<<(random()%alphabet);
                 row.push_back(random()%79==0?(std::uint64_t{1}<<alphabet)-1:previous);
+            }
+            if(repeats) {
+                row.back()=1;
+                row.insert(row.end(),repeats,1);
             }
         }
         aioi::SubstitutionParameters parameters;
@@ -176,11 +181,16 @@ void check_parallel_branch_sweep(std::size_t tips) {
                     expect((timing.json().find("\"threads\":8,")!=std::string::npos)==(workers==8),
                            "Wrong concurrency for cached SPR checks");
             }
-            if(dna) continue;
         }
         aioi::SearchModel serial_search{serial}, parallel_search{parallel};
         aioi::SearchOptions options;
         options.max_evaluations=2200;
+        if(cached_dna) {
+            // Cover a full pass over all 998 edges, including the short
+            // paths near the root, before stopping in the second pass.
+            options.branch_iterations=3;
+            options.max_evaluations=20'000;
+        }
         options.max_rounds=1;
         const auto a=aioi::search_joint(tree,serial_search,options);
         // Reuse the likelihood owner when the configured worker count shrinks
@@ -189,11 +199,60 @@ void check_parallel_branch_sweep(std::size_t tips) {
             parallel.set_model_fit_workers(workers);
             const auto b=aioi::search_joint(tree,parallel_search,options);
             expect(a.evaluations==b.evaluations && a.branch_updates==b.branch_updates &&
+                   a.stop_reason==b.stop_reason && a.budget_exhausted==b.budget_exhausted &&
                    a.trace==b.trace && bits({a.score.sequence},{b.score.sequence}) &&
                    aioi::canonical_newick(a.tree)==aioi::canonical_newick(b.tree),
                    "Parallel branch verification changed the search path");
         };
-        if(dna) {
+        if(cached_dna) {
+            const auto patterns=serial.pattern_count();
+            expect(patterns==sites && patterns%8 && tips*patterns*alphabet>2'000'000,
+                   "Missing uneven cached DNA pattern ranges");
+            expect(a.branch_updates>tips && !a.topology_candidates && a.score.sequence>a.starting_objective &&
+                   serial.branch_rescore_workers_used()==1,"Missing serial cached DNA branch updates");
+            expect(a.starting_objective<static_cast<double>(alignment.sites)*std::log(std::numeric_limits<double>::min()),
+                   "Cached DNA fixture must require scaling");
+            const auto full=aioi::reference_sequence_log_likelihood(a.tree,serial.compressed_patterns(),model);
+            expect(std::abs(full-a.score.sequence)<1e-7,"Cached DNA branch scales failed independent pruning");
+
+            // The balanced 500-tip tree has at most nine ancestors per edge.
+            // Count compressed patterns, even when repeated columns would
+            // put the raw site count above the 10,000-update threshold.
+            const bool enough_work=9*patterns>=10'000;
+            const bool busy=enough_work && x86_site_workers && parallel.backend().ends_with(":CPU-4State-Double");
+            const auto sweep=[&](unsigned workers,bool partitioned=false) {
+                // The owner's worker count persists. A new timing session
+                // detects dispatch on this sweep even after a busy one.
+                aioi::TimingSession timing(true);
+                check(workers);
+                const auto& phases=timing.phases();
+                expect(phases[static_cast<std::size_t>(aioi::TimingPhase::edge_prepare)].calls>=tree.nodes.size() &&
+                       phases[static_cast<std::size_t>(aioi::TimingPhase::branch_coordinate_verify)].calls>=a.branch_updates,
+                       "Incomplete cached DNA branch sweep");
+                expect(timing.json().find(partitioned?"\"threads\":8,":"\"threads\":1,")!=std::string::npos,
+                       "Wrong concurrency for cached DNA branch verification");
+            };
+            sweep(8,busy);
+            expect(parallel.branch_rescore_workers_used()==(busy?8u:1u),"Wrong cached DNA branch worker count");
+            sweep(4);
+            sweep(1);
+            if(enough_work) {
+                sweep(16); // The fit code clamps this request to eight.
+                {
+                    aioi::detail::CpuBudget cpu(3600.);
+                    sweep(8);
+                }
+                {
+                    aioi::MemoryPlan plan;
+                    plan.limit=std::numeric_limits<std::size_t>::max();
+                    aioi::MemoryBudget memory(plan);
+                    sweep(8);
+                }
+                sweep(8,busy);
+                parallel.release_workspace(); // Also start without the SPR worker pool.
+            }
+            sweep(8,busy);
+        } else if(dna) {
             check(8);
 #if defined(__x86_64__) && (defined(__GNUC__) || defined(__clang__))
             expect(parallel.branch_rescore_workers_used()==(medium && !x86_site_workers?4:8),
@@ -215,7 +274,10 @@ void check_parallel_branch_sweep(std::size_t tips) {
                 check(8);
             }
         }
-    }
+    };
+    run(aioi::Datatype::dna,medium?1281u:513u);
+    if(subtree) run(aioi::Datatype::dna,1111,2);
+    run(aioi::Datatype::aa,medium?321u:193u);
 }
 
 }

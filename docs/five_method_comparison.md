@@ -1,3 +1,37 @@
+## 29 December 2026 JST · Cached DNA branch checks on eight workers
+
+The [paired validation](validation/cached-dna-branches-20261229.md) used a separate
+[registered five-method control](../benchmarks/generax/README.md)
+with the installed Mac Release aioi 0.1.74-dev and GeneRax 2.1.3.
+`benchmarks/generax/fair_compare.py --aioi <installed> --generax <2.1.3> --no-import`
+completed 560/560 fresh fits on 112 common inputs in 20 families.
+Reused, missing, failed, partial and timed-out fits were all zero.
+All saved trees matched their recorded hashes. All 560 tree hashes,
+objectives, fitted η values and accuracy records matched the 0.1.74-dev
+decoded-input control.
+
+| Method | Success | RF | Quartet error | Wall s | Peak RSS MiB | η MAE |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 112/112 | 0.1300 | 0.0628 | 0.2167 | 11.0289 | — |
+| GeneRax DTL | 112/112 | 0.0981 | 0.0466 | 0.2254 | 11.0824 | — |
+| aioi DL | 112/112 | 0.1336 | 0.0667 | 0.2967 | 7.6058 | — |
+| aioi DTL | 112/112 | 0.1046 | 0.0510 | 0.2772 | 7.7074 | — |
+| aioi DTLX | 112/112 | 0.0866 | 0.0426 | 0.6842 | 9.6928 | 0.1716 |
+
+These family-weighted means use shared Apple M2 Max hardware, DNA JC,
+ML, common NJ starts, nominal SPR radius five and one worker. RF is
+normalized and unrooted. η MAE covers cases with known truth. The
+60 s wall ceilings per fit allow different work and elapsed time.
+aioi has 500,000 evaluations, up to 100 rounds and K = 24.
+The Mac suite exercises the serial path. Shirokane exercises the
+GCC 13 x86 CPU dispatch on empirical alignments.
+
+SHA-256 digests for this check
+
+- aioi `b5ff97eae25c9bba43bbc9208741c65e4aa4daa23ce85602eeb55846afe26f0c`
+- CPU plugin `d73a30d78a95166176423008d763e22ba01939912b02418e4c48488a7681666b`
+- Protocol `1d2a170789dd3963ba716a9a8bd4f41f9d6bb3a977a51f01fce8552f38e1c09d`
+
 ## 30 December 2026 JST · Reusing DTL workers for large unrestricted SPR searches
 
 The [paired validation](validation/dtl-worker-reuse-20261230.md) used a separate

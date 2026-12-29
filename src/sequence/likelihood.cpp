@@ -3190,15 +3190,14 @@ struct SequenceLikelihood::Impl {
 #if AIOI_X86_BEAGLE_SPR_RECHECKS || AIOI_ARM_NATIVE_BRANCH_SLICES || (AIOI_APPLE_ARM64_CLANG21_RELEASE && defined(AIOI_ORDERED_APPLE_TRANSITION) && !defined(__FAST_MATH__))
         // Single-model evaluations traverse the whole tree. Short branch
         // checks need more tip-pattern work to amortize eight site ranges.
-        // With cached subtree scales both alphabets can split SPR checks.
-        // Only protein also splits branch checks on that backend.
+        // Only the x86 SPR recheck path admits cached subtree scales here.
         const bool medium_cpu=share_requested && synchronous &&
             (synchronous_scalar_dna || partitioned_backend) && patterns.taxa.size()>=250 &&
             (patterns.taxa.size()<500 || (AIOI_X86_BEAGLE_SPR_RECHECKS && beagle_subtree_scales)) &&
             patterns.weights.size()>=256;
         constexpr std::size_t minimum_states=2'000'000;
         use_partitioned_medium_branches=medium_cpu && patterns.taxa.size()>=400 &&
-            (!beagle_subtree_scales || substitution.states==20) &&
+            (!beagle_subtree_scales || substitution.states==20 || synchronous_scalar_dna) &&
             patterns.weights.size()>(minimum_states-1)/(patterns.taxa.size()*substitution.states);
 #if AIOI_ARM_NATIVE_BRANCH_SLICES || AIOI_X86_BEAGLE_SPR_RECHECKS
         use_partitioned_medium_pruning=medium_cpu;
@@ -7290,11 +7289,17 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
             impl_->fit_threads_requested==BeagleCandidatePruning::width &&
             !MemoryBudget::current() && ordered_scale_group_environment();
         const bool partitioned_fit=medium && work==FitWork::sites;
+        // Cached DNA checks need a full team and at least 1,250 dirty
+        // row-pattern pairs per worker on average to amortize dispatch.
+        // Private rescue teams are narrower than the outer thread request.
+        constexpr std::size_t minimum_cached_dna_work=10'000;
+        const bool cached_dna=subtree_scales && s.states==4;
         // Each lane verifies the same dirty path for its own sites. Local
         // scale accumulation and the root reduction stay in the original order.
         const bool partitioned_branch=medium && impl_->use_partitioned_medium_branches &&
             branch_frontier && !view && !impl_->block_patterns &&
-            operations.size()>=5 && s.free_rate && s.rates.size()==4 && (s.states==4 || s.states==20);
+            operations.size()>=5 && s.free_rate && s.rates.size()==4 && (s.states==4 || s.states==20) &&
+            (!cached_dna || (!impl_->rescue_workers && sites>(minimum_cached_dna_work-1)/operations.size()));
         const bool partitioned_spr=medium && subtree_scales && view && !view->spr_edits_.empty() &&
             operations.size()>=5 && s.free_rate && s.rates.size()==4;
         const bool partitioned=(partitioned_fit || partitioned_branch || partitioned_spr ||

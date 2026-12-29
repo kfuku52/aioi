@@ -1,3 +1,15 @@
+## 30 December 2026 JST · Verify cached DNA branches in parallel · 0.1.74-dev
+
+The [GTR+R4 checks](validation/cached-dna-branches-20261229.md) cover
+M1/M4/M6 and parts of RQ-08–12, RQ-14 and RQ-20. In three eligible
+eight-core Shirokane pairs with normal stopping, checking branch moves
+took 63.46% less elapsed time. Total wall fell 9.05%, with two wins
+and a 0.74% increase on OG35. At 18 rounds, elapsed time rose 1.36%
+across the six eligible pairs. All twelve pairs including the control
+agreed on trees, scores and search traces. Mac passed 121/121 CTests,
+Shirokane 92/92 and the [five-method suite](five_method_comparison.md)
+560/560 fresh fits. The Ubuntu arm64 sanitizer check covers fallback.
+
 ## 30 December 2026 JST · Reuse DTL workers within an SPR scan · 0.1.74-dev
 
 The [repeated DTL refill tests](validation/dtl-worker-reuse-20261230.md)
