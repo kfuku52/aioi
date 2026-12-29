@@ -1790,7 +1790,7 @@ struct detail::SprDtlNeighborhood::Workspace {
     // solve. Only a replayed outside row AND an unchanged inside row can
     // use that target's coefficients. Keep the original scale additions.
     struct CutMeans {
-        std::array<std::pair<std::size_t, double>, 16> corrections;
+        std::array<std::pair<std::size_t, double>, 48> corrections;
         std::size_t count = 0;
         bool eligible = true;
     };
@@ -1829,12 +1829,21 @@ struct detail::SprDtlNeighborhood::Workspace {
         }
     }
 
-    void prepare_graft_weights() {
+    // The coefficient array already reserves a slot for every target,
+    // including the ones beyond the outside frontier. Put the unused
+    // part of its allowance toward extending that frontier. Reserve the
+    // complete array and all corrections before sharing any bytes.
+    std::optional<std::size_t> spare_weight_bytes() const {
         constexpr std::size_t budget = 384u * 1024 * 1024;
-        if (lanes != 8 || sequence.size() < 8191 || states < 511 || states > 4095 ||
-            outside.empty() || !outside[tree.root].ready() || MemoryBudget::current() ||
+        if (!wide_blocks() || states > 4095 || MemoryBudget::current() ||
             !RefillWorkers::default_controls() || rows.size() >= budget / sizeof(CutMeans) ||
             sequence.size() > (budget - rows.size() * sizeof(CutMeans)) / sizeof(double) / states)
+            return {};
+        return budget - rows.size() * sizeof(CutMeans) - sequence.size() * states * sizeof(double);
+    }
+
+    void prepare_graft_weights() {
+        if (outside.empty() || !outside[tree.root].ready())
             return;
         try {
             auto table = std::make_unique<GraftWeights>();
@@ -1907,15 +1916,16 @@ struct detail::SprDtlNeighborhood::Workspace {
         return decoded;
     }
 
-    void prepare_outside() {
+    void prepare_outside(std::size_t extra) {
         if (MemoryBudget::current())
             return;
+        const auto budget = row_budget + extra;
         std::size_t used = rows.capacity() * sizeof(Row);
         for (const auto &row : rows) {
             used += (row.inside.values.capacity() + row.means.capacity()) * sizeof(double);
             used += row.inside.counts.capacity() * sizeof(unsigned);
         }
-        if (used >= row_budget || sequence.size() > (row_budget - used) / sizeof(Outside))
+        if (used >= budget || sequence.size() > (budget - used) / sizeof(Outside))
             return;
         outside.resize(sequence.size());
         used += outside.capacity() * sizeof(Outside);
@@ -1923,7 +1933,8 @@ struct detail::SprDtlNeighborhood::Workspace {
         std::vector<double> decoded;
         // Fill by depth, keeping shared paths even when the table fills.
         std::vector<NodeId> queue{tree.root};
-        for (std::size_t j = 0; j < queue.size(); ++j) {
+        std::size_t j = 0;
+        for (; j < queue.size(); ++j) {
             const auto id = queue[j];
             if (stop(0)) {
                 decltype(outside)().swap(outside);
@@ -1962,7 +1973,7 @@ struct detail::SprDtlNeighborhood::Workspace {
                 }
             }
             used += values.capacity() * sizeof(double) + entry.changes.capacity() * sizeof(entry.changes[0]);
-            if (used > row_budget)
+            if (used > budget)
                 break;
             if (!values.empty())
                 last[key] = id;
@@ -1970,6 +1981,7 @@ struct detail::SprDtlNeighborhood::Workspace {
             for (auto c : tree.nodes[id].children)
                 queue.push_back(c);
         }
+        timing_count(TimingCounter::spr_dtl_outside_rows, j);
     }
 
     bool matches_outside(NodeId id, const Inside &current) const {
@@ -2761,10 +2773,13 @@ detail::SprDtlNeighborhood::Block detail::SprDtlNeighborhood::score(std::span<co
         throw;
     }
 }
-void detail::SprDtlNeighborhood::prepare_outside() {
+void detail::SprDtlNeighborhood::prepare_outside(bool allow_weights) {
     try {
-        workspace_->prepare_outside();
+        const auto extra = allow_weights ? workspace_->spare_weight_bytes() : std::nullopt;
+        workspace_->prepare_outside(extra.value_or(0));
         workspace_->prepare_dots();
+        if (extra)
+            workspace_->prepare_graft_weights();
         return;
     } catch (const Error &error) {
         if (error.code() != ExitCode::numerical)
@@ -2848,11 +2863,8 @@ std::optional<ReconciliationScore> detail::SprNeighborhoodStream::next(SprMove m
                 workspace_ = SprDtlNeighborhood::make(tree_, model_, requested_);
                 // Reserve setup for an unrestricted stream with a budget
                 // for at least 32 tree-sized blocks of placements.
-                if (workspace_ && remaining / tree_.nodes.size() >= 32 && trial.unrestricted_size()) {
-                    workspace_->prepare_outside();
-                    if (remaining / tree_.nodes.size() >= 128)
-                        workspace_->workspace_->prepare_graft_weights();
-                }
+                if (workspace_ && remaining / tree_.nodes.size() >= 32 && trial.unrestricted_size())
+                    workspace_->prepare_outside(remaining / tree_.nodes.size() >= 128);
             }
             if (workspace_) {
                 auto &state = *workspace_->workspace_;

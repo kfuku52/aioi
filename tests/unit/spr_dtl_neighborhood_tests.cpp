@@ -1003,6 +1003,7 @@ void weighted_targets() {
     detail::SprNeighborhoodStream weighted(genes, dtl, cursor, 8), denied(genes, dtl, cursor, 8);
     TimingSession timing(true);
     const auto &used = timing.counters()[static_cast<std::size_t>(TimingCounter::spr_dtl_weighted_targets)];
+    const auto &saved_rows = timing.counters()[static_cast<std::size_t>(TimingCounter::spr_dtl_outside_rows)];
     allocation::owner = true;
     std::vector<SprMove> moves(width);
     for (unsigned pass = 0; pass < 2; ++pass) {
@@ -1026,11 +1027,13 @@ void weighted_targets() {
         if (!pass) {
             compare(weighted, false);
             check((used > 0) == reusable_controls(), "Wrong weighted target dispatch");
+            check(saved_rows == genes.nodes.size(), "Incomplete weighted outside reference");
             const auto before = used;
             allocation::only_bytes = genes.nodes.size() * species.nodes.size() * sizeof(double);
             allocation::on_owner = true;
             allocation::remaining = 0;
             compare(denied, true);
+            check(saved_rows == 2 * genes.nodes.size(), "Weight allocation fault lost outside rows");
             if (before)
                 check(allocation::remaining < 0, "Target weight allocation fault not reached");
             allocation::remaining = -1;

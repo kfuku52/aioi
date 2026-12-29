@@ -1,3 +1,15 @@
+## 30 December 2026 JST · DTL reference coverage · 0.1.74-dev
+
+[Sharing the unused coefficient allowance](validation/dtl-coverage-20261230.md)
+cut total time 6.37% in four GTR+R4 first-round pairs and 3.47%
+in four LG+R4 prefix pairs at 10k tips. Peak RSS grew by at most
+0.011 GiB across the model maxima. All eight pairs retained the
+scores, tree and trace. The largest absolute difference across
+798,978,972 raw Linux scores was 3.64e-12.
+This checks parts of RQ-05–06, RQ-08–12, RQ-14 and RQ-20 at M4/M6.
+Release CTests passed 121/121 on Mac and 92/92 on Shirokane.
+All 560 fresh five-method control fits matched the reference records.
+
 ## 30 December 2026 JST · Larger DTL refills · 0.1.74-dev
 
 [Wide DTL refills](validation/dtl-refill-size-20261230.md) reduced

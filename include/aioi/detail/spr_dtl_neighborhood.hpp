@@ -28,7 +28,7 @@ public:
 
 private:
     friend class SprNeighborhoodStream;
-    void prepare_outside();
+    void prepare_outside(bool allow_weights);
     struct Workspace;
     static std::unique_ptr<SprDtlNeighborhood> make_workspace(const Tree&, const UndatedDtl&,
                                                               unsigned workers, bool keep_nni_shapes);
