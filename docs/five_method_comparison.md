@@ -1,3 +1,31 @@
+## 29 December 2026 JST · Scope-specific X1 traceback
+
+For the [within-species selection experiment](validation/within-selection-20261229.md),
+the installed Mac Release aioi 0.1.72-dev binary (SHA-256
+`8a31270d4ef09e1fcba132002df08d9dd3cbf5bce42b6a1d8e95e72cdfa8be4c`)
+and GeneRax 2.1.3 completed 560/560 fresh fits in 112 common groups
+from 20 families. Reuse, partial, failed, timed-out and missing counts
+were all zero. Every fitted objective, η, accuracy metric and output
+tree digest matched the `20223369` controls below.
+
+We used `benchmarks/generax/fair_compare.py --aioi <installed> --generax <2.1.3> --no-import`
+with a fresh cache. The [standing suite](../benchmarks/generax/README.md)
+uses DNA JC, ML, a shared NJ start, nominal SPR radius five, one worker
+and a 60 s ceiling per process. Aioi allows 500,000 evaluations and
+100 rounds with K = 24. Consumed time and evaluation counts differ.
+Each family has equal weight. RF is normalized and unrooted. η MAE
+uses only known truth. Wall and RSS on the shared M2 Max are descriptive
+because testing overlapped these runs. These are default search controls.
+The diagnostic compares histories separately at a fixed gene tree.
+
+| Method | Success | RF | Quartet error | Wall s | Peak RSS MiB | η MAE |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 112/112 | 0.1300 | 0.0628 | 0.1935 | 11.0205 | — |
+| GeneRax DTL | 112/112 | 0.0981 | 0.0466 | 0.2027 | 11.0679 | — |
+| aioi DL | 112/112 | 0.1336 | 0.0667 | 0.2774 | 7.5055 | — |
+| aioi DTL | 112/112 | 0.1046 | 0.0510 | 0.2563 | 7.7013 | — |
+| aioi DTLX | 112/112 | 0.0866 | 0.0426 | 0.6394 | 9.5786 | 0.1716 |
+
 ## 29 December 2026 JST · Representative histories at 10,000 tips
 
 The installed Mac Release build at `20223369` (aioi 0.1.72-dev,

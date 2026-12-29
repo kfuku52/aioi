@@ -333,6 +333,11 @@ miss true X events. They leave the primary fit unchanged.
 | Could duplication tree shape explain a single-species result? | [`--x-root-mixture beta`](file_formats.md#continuous-split-profile) profiles the split distribution. |
 | What are the counts, intervals and individual calls for this family? | [`--x-posterior PRIOR.json`](file_formats.md#family-level-x-posterior) uses a supplied prior. |
 
+The [within-species X1 experiment](validation/within-selection-20261229.md)
+tests whether to require fewer DTL events before retaining within-species
+X1. The test lost true events even with mixed assignments protected.
+It is available only in a benchmark build.
+
 ### Test for DNA conversion
 
 For constant undated DNA DTLX, `--conversion-profile both` compares

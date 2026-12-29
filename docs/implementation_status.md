@@ -1,3 +1,28 @@
+## 29 December 2026 JST · Within-species X1 selection · 0.1.72-dev
+
+The [conditional experiment](validation/within-selection-20261229.md)
+covers M4/M6, RQ-06, RQ-11 and RQ-17. At `7dd17f9c`, the development
+target `aioi_x1_within_trial` compares shared η with within-species η
+fixed at zero. Both models retain the saved mixed η. Internal
+traceback and independent replay now accept either pair of rates.
+Standard inference, its output schema and the installed commands keep
+the shared rate. There is no new default filter.
+
+The two candidate histories tied on D, T1, T2 and empty boundaries
+in all 570 states with a within-species call. A strict cost test with
+mixed clade assignments protected removed 958 of 1,850 within-species
+calls in 20 plant fits and all 739 correct calls on 400 one-species
+positives. The study includes 2,947 saved states, five at 10,000 tips.
+It tests fixed trees and rates. There is no new topology search
+accuracy claim or calibrated threshold.
+
+Release checks on Apple M2 Max used AppleClang 21, CMake 3.31.8 and
+the pinned CPU BEAGLE build. All 119 CTests including the optional
+reference suite passed. After the benchmark-only solver and assignment
+changes, all five relevant CTests passed again. The installed aioi
+binary remained byte-identical. The [fresh five-method comparison](five_method_comparison.md)
+completed 560/560 fits with unchanged fitted results and tree digests.
+
 ## 29 December 2026 JST · 10,000-tip event histories · 0.1.72-dev
 
 The [traceback and restoration checks](validation/history-10k-20261229.md)
