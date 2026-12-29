@@ -14,8 +14,9 @@ Shirokane 92/92 and the [five-method suite](five_method_comparison.md)
 
 The [repeated DTL refill tests](validation/dtl-worker-reuse-20261230.md)
 cover M4/M6 and parts of RQ-05–06, RQ-08–12, RQ-14 and RQ-20.
-The Mac score stream matched all 798,978,972 binary64 values. Its
-elapsed time increased under different concurrent loads. On Shirokane
+The Mac and Linux controls each matched all 798,978,972 binary64
+scores. Elapsed time increased on the shared Mac and decreased by
+2.35% on eight pinned AMD cores on Shirokane. In the separate
 eight-core paired searches, GTR+R4 took 6.07% less elapsed time for
 one full unrestricted round and LG+R4 took 3.97% less to 84,021,000
 evaluations. All eight pairs agreed on trees, scores, RF and traces.
@@ -33,8 +34,8 @@ less wall time and 23.78% less CPU. Peak RSS rose from 7.545 to
 Each run stopped at 84,021,000 evaluations. All paired results matched
 on scores, RF, trees and search traces. Mac passed 121/121 CTests,
 Shirokane 92/92 and the [five-method control](five_method_comparison.md)
-560/560. The first arm64 Linux sanitizer run timed out in `spr_boundary`.
-The repeat and full first-round measurements are separate checks.
+560/560. Additional arm64 Linux sanitizer runs timed out twice on
+`spr_boundary` and `spr_stream_correctness` without a diagnostic.
 
 ## 30 December 2026 JST · 10k cursor search checks · 0.1.74-dev
 

@@ -74,7 +74,19 @@ digest computation and other jobs.
 
 The interval used 1.67% less wall time and 0.89% more CPU. The shared
 host measurements alone give weak evidence of a speed advantage.
-A separate complete Linux stream comparison is running as job 137596913.
+
+Job 137596913 used the complete Linux streams on eight pinned AMD
+EPYC 9654 cores. All four runs finished. All 798,978,972 values in
+the two ordered streams matched between arms and the earlier Linux
+control. Elapsed time decreased on each, by 2.35% overall, and CPU
+time fell 1.09%. The measured load from other processes was higher
+for B in both pairs. This single pair per input measures the DTL
+scorer alone.
+
+| Tree | Order | Wall A / B (s) | CPU A / B (s) | Peak RSS A / B (MiB) | Other busy A / B (s) |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Mosaic | AB | 1365.02 / 1329.33 | 3358.39 / 3319.71 | 768.04 / 767.33 | 4807.05 / 4855.11 |
+| Skew | BA | 757.48 / 743.39 | 1869.01 / 1850.97 | 694.27 / 693.82 | 2344.86 / 2526.83 |
 
 ## Search with sequence scoring
 

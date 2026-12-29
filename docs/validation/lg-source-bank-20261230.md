@@ -45,9 +45,10 @@ protected targets, inject allocation and worker failures, interrupt
 preparation and retry. The checks also cover wrong worker counts,
 short panels and explicit resource limits. The Mac Release build passed
 121/121 CTests. The Shirokane build passed 92/92. The separate Ubuntu
-arm64 ASan/UBSan `spr_boundary` run reached its 4,200 s timeout under
-heavy concurrent load. A repeat with the same timeout and eight
-available CPUs in place of three is in progress. All 560/560 fresh
+arm64 GCC 13.3 ASan/UBSan runs reached the 4,200 s timeout for
+`spr_boundary` and 1,500 s for `spr_stream_correctness`. Both timed
+out a second time with eight available CPUs in place of three. No
+sanitizer diagnostics appeared before those timeouts. All 560/560 fresh
 [five-method controls](../five_method_comparison.md) matched the
 decoded-input baseline on scientific results.
 
