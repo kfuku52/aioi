@@ -31,3 +31,37 @@ checkpoint. The Mac Release build with reference tests passed
 [five-method check](../five_method_comparison.md) completed 560/560
 fresh fits with the same results as the decoded-input control.
 No performance change is inferred from these tests.
+
+## Follow-up on the timeouts
+
+The Linux Clang `spr_boundary` CTest reached its 4,200 s limit
+after 4,200.19 s. The original executable and shared libraries
+passed the saved SHA-256 inventory check. A direct rerun of the
+same executable with the sanitizer checks enabled completed in
+5,441 s with exit 0. The CTest result remains 4/5 with one timeout.
+All five individual tests have now completed without a sanitizer
+diagnostic. The boundary test ran both 120,000-move transfer panels.
+
+Two Apple arm64 development snapshots passed the smaller checks.
+Their `src/sequence/spr_likelihood.cpp` files match the indicated
+commits. Other files included concurrent experiments. The rows
+identify the scorer under test, not a full build of either commit.
+The Mac builds used C++20, `-O1 -g1`, ASan and UBSan.
+
+| SPR source | Stream s | DTL neighborhood s | Sequence candidates s | Boundary CTest s | Direct boundary s | Direct max RSS bytes |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `045a3a36` | 109.22 | 35.53 | 324.45 | 4,200.14 timeout | 4,881.34 | 4,937,744,384 |
+| `5b20811e` | 111.32 | 23.94 | 228.14 | 4,200.14 timeout | 5,082.47 | 5,661,229,056 |
+
+Both Mac direct reruns passed on the same binaries as their
+respective CTests. No test size or timeout was changed. SHA-256
+digests for the three boundary executables follow in order.
+
+- Linux Clang `7a03905b90f3e152b500b029c9c2fb1106722762147c84ae4ca8fbc8be1ebfe1`
+- Mac views `4dd33831069e2ac352bb24da4213c81754b9839fa08f14786660c9d401221628`
+- Mac intervals `c2d60770a044d71f40ee3f77e2bf6f9be5c6258d1bffcae2d18e60c11e9f20c0`
+
+A separate Ubuntu arm64 GCC 13 sanitizer build exceeded both
+the stream and boundary CTest limits. Its uncapped direct stream
+test is still running at this checkpoint. The Clang result does
+not establish a pass on GCC.

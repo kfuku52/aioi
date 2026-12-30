@@ -1,3 +1,11 @@
+## 30 December 2026 JST · SPR sanitizer follow-up · 0.1.74-dev
+
+[Three boundary reruns](validation/dtl-gap-portability-20261230.md)
+finished after the original 4,200 s CTest timeouts. Linux Clang
+and two Mac development builds passed directly in 5,441, 4,881
+and 5,082 s with ASan and UBSan. The separate GCC arm64 runs
+remain unresolved. M4/M6, parts of RQ-05–06, RQ-08–12 and RQ-20.
+
 ## 30 December 2026 JST · Ordered x86 protein projections · 0.1.74-dev
 
 [Use wider projections and split product reductions](validation/wide-protein-spr-20261230.md)
