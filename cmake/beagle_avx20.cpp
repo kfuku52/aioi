@@ -107,8 +107,29 @@ protected:
                 }
                 continue;
             }
-            for(int j=0;j<20;++j) for(int i=0;i<20;++i) {t1[j*20+i]=q1[i*21+j];t2[j*20+i]=q2[i*21+j];}
             const auto offset=static_cast<std::size_t>(cat)*20*static_cast<std::size_t>(kPatternCount);
+            const auto begin=offset+static_cast<std::size_t>(start)*20;
+            const bool left=aioi_beagle::protein_identity_operand(q1,p1+begin,end-start);
+            if(left || aioi_beagle::protein_identity_operand(q2,p2+begin,end-start)) {
+                const auto* dense=left?q2:q1;
+                const auto* input=left?p2:p1;
+                const auto* fixed=left?p1:p2;
+                for(int j=0;j<20;++j) for(int i=0;i<20;++i) t1[j*20+i]=dense[i*21+j];
+                for(int site=start;site<end;++site) {
+                    const auto v=offset+static_cast<std::size_t>(site)*20;
+                    for(int i=0;i<20;i+=4) {
+                        auto even=_mm256_setzero_pd(),odd=even;
+                        for(int j=0;j<20;j+=2) {
+                            even=_mm256_add_pd(even,_mm256_mul_pd(_mm256_load_pd(t1.data()+j*20+i),_mm256_set1_pd(input[v+j])));
+                            odd=_mm256_add_pd(odd,_mm256_mul_pd(_mm256_load_pd(t1.data()+(j+1)*20+i),_mm256_set1_pd(input[v+j+1])));
+                        }
+                        const auto value=_mm256_add_pd(_mm256_loadu_pd(fixed+v+i),_mm256_setzero_pd());
+                        _mm256_storeu_pd(dest+v+i,_mm256_mul_pd(value,_mm256_add_pd(even,odd)));
+                    }
+                }
+                continue;
+            }
+            for(int j=0;j<20;++j) for(int i=0;i<20;++i) {t1[j*20+i]=q1[i*21+j];t2[j*20+i]=q2[i*21+j];}
             for(int site=start;site<end;++site) {
                 const auto v=offset+static_cast<std::size_t>(site)*20;
                 for(int i=0;i<20;i+=4) {

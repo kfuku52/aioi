@@ -1,3 +1,13 @@
+## 30 December 2026 JST · One identity protein edge · 0.1.74-dev
+
+[Skip a single identity projection](validation/single-identity-protein-20261230.md)
+in NEON and AVX20 two-child updates with an exact guard. M4/M6,
+parts of RQ-05–06, RQ-08–12 and RQ-20. All 12 Triphyophyllum
+LG+R4 search pairs matched on scores and trees. Total elapsed
+fell 3.80% on Shirokane and 8.45% on the Mac. Mac 121/121,
+Shirokane 92/92, two sanitizer regressions and all 560 fresh
+five-method fits passed.
+
 ## 30 December 2026 JST · Scale storage boundary tests · 0.1.74-dev
 
 [Extended the scale tests](validation/subtree-scale-storage-20261230.md#larger-alignments-and-dispatch-boundaries)

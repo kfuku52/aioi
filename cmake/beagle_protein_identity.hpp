@@ -29,6 +29,16 @@ inline bool bounded_protein_values(const double* row) {
     return !bad;
 }
 
+// A single identity operand replaces its projection with the input
+// plus zero. A nonfinite entry could otherwise propagate to *every*
+// parent through a zero coefficient. Refuse the whole category first.
+inline bool protein_identity_operand(const double* matrix,const double* rows,int patterns) {
+    if(patterns<8 || !protein_identity_matrix(matrix)) return false;
+    for(int site=0;site<patterns;++site,rows+=20)
+        if(!bounded_protein_values(rows)) return false;
+    return true;
+}
+
 inline bool protein_identity_tip(double* dest,const int* states,const double* partials,
                                 const double* tip,const double* matrix,int patterns) {
     if(!protein_identity_matrix(tip)) return false;

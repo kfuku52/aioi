@@ -66,7 +66,7 @@ inline bool dna_identity_states(float*, const int*, const float*, const float*, 
 
 // One lane accumulates the even terms, the other the odd terms. These are
 // the two independent sums used by the pinned generic BEAGLE kernel.
-template<int Sites>
+template<int Sites, bool FixedRight = false>
 inline void protein_partial_tile(double* dest, const double* left, const double* right,
                                  const double* lm, const double* rm) {
     for (int parent = 0; parent < 20; ++parent) {
@@ -78,16 +78,30 @@ inline void protein_partial_tile(double* dest, const double* left, const double*
             const auto b = vld1q_f64(rrow + child);
             for (int k = 0; k < Sites; ++k) {
                 ls[k] += a * vld1q_f64(left + k * 20 + child);
-                rs[k] += b * vld1q_f64(right + k * 20 + child);
+                if (!FixedRight) rs[k] += b * vld1q_f64(right + k * 20 + child);
             }
         }
         for (int k = 0; k < Sites; ++k)
-            dest[k * 20 + parent] = vaddvq_f64(ls[k]) * vaddvq_f64(rs[k]);
+            dest[k * 20 + parent] = vaddvq_f64(ls[k]) *
+                (FixedRight ? right[k * 20 + parent] + 0. : vaddvq_f64(rs[k]));
     }
 }
 
 inline bool protein_partials(double* dest, const double* left, const double* right,
                              const double* lm, const double* rm, int patterns) {
+    const bool fixed_left = protein_identity_operand(lm, left, patterns);
+    if (fixed_left || protein_identity_operand(rm, right, patterns)) {
+        const auto* x = fixed_left ? right : left;
+        const auto* y = fixed_left ? left : right;
+        const auto* matrix = fixed_left ? rm : lm;
+        const auto* identity = fixed_left ? lm : rm;
+        std::size_t offset = 0;
+        for (; patterns >= 8; patterns -= 8, offset += 8 * 20)
+            protein_partial_tile<8, true>(dest + offset, x + offset, y + offset, matrix, identity);
+        for (; patterns > 0; --patterns, offset += 20)
+            protein_partial_tile<1, true>(dest + offset, x + offset, y + offset, matrix, identity);
+        return true;
+    }
     // Share the same matrix loads across eight independent site patterns.
     std::size_t offset = 0;
     for (; patterns >= 8; patterns -= 8, offset += 8 * 20)

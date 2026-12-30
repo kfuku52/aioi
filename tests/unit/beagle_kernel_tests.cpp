@@ -294,10 +294,21 @@ for(bool vector:{false,true})for(int patterns:{1,17,119,256})for(int cats:{1,5,9
   // switching down and back up without losing partition boundaries.
   std::vector<int> single_partition(patterns,0);check(beagleSetPatternPartitions(instance,1,single_partition.data()));
   check(beagleSetPatternPartitions(instance,cut>0?2:1,partitions.data()));
-  for(int trial=0;trial<16;++trial){
+  for(int trial=0;trial<20;++trial){
    for(std::size_t k=0;k<width;++k){p1[k]=trial%4==3?std::ldexp(random_value(),-int(k%510)):random_value();p2[k]=trial%4==3?std::ldexp(random_value(),-int(k%510)):random_value();if(k%17==0)p1[k]=0;if(k%23==0)p2[k]=0;if(k%29==0)p2[k]=-0.0;}
    for(int c=0;c<cats;++c)for(int i=0;i<20;++i){double sum1=0,sum2=0;for(int j=0;j<20;++j){m1[c*400+i*20+j]=random_value();sum1+=m1[c*400+i*20+j];m2[c*400+i*20+j]=random_value();sum2+=m2[c*400+i*20+j];}for(int j=0;j<20;++j){m1[c*400+i*20+j]/=sum1;m2[c*400+i*20+j]/=sum2;}}
-   if(trial%4<3)for(int c=0;c<cats;++c)if(c==0||trial%4==2)for(int i=0;i<20;++i)for(int j=0;j<20;++j){m1[c*400+i*20+j]=i==j?1:0;if(trial%4!=1)m2[c*400+i*20+j]=i==j?1:0;}
+   if(trial<16 && trial%4<3)for(int c=0;c<cats;++c)if(c==0||trial%4==2)for(int i=0;i<20;++i)for(int j=0;j<20;++j){m1[c*400+i*20+j]=i==j?1:0;if(trial%4!=1)m2[c*400+i*20+j]=i==j?1:0;}
+   // A single zero edge can occur on either side. Include tails,
+   // partition offsets, subnormals and a late out-of-range operand.
+   if(trial>=16) {
+    auto& fixed=trial%2 ? p2 : p1;
+    auto& matrix=trial%2 ? m2 : m1;
+    for(auto& x:fixed) if(x==0.) x=0.;
+    fixed[1]=std::numeric_limits<double>::denorm_min();
+    if(trial>=18) fixed.back()=3.;
+    for(int c=0;c<cats;++c) for(int i=0;i<20;++i) for(int j=0;j<20;++j)
+     matrix[c*400+i*20+j]=i==j?1.:0.;
+   }
    // A nearly identity matrix must retain its small off-diagonal contribution.
    if(trial==14)for(int c=0;c<cats;++c){for(int i=0;i<20;++i)for(int j=0;j<20;++j)m1[c*400+i*20+j]=m2[c*400+i*20+j]=i==j?1:0;m1[c*400+1]=1e-18;}
    check(beagleSetTransitionMatrix(instance,0,m1.data(),1));check(beagleSetTransitionMatrix(instance,1,m2.data(),1));
