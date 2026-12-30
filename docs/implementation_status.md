@@ -1,3 +1,11 @@
+## 30 December 2026 JST · Positive-transfer 10k follow-up · 0.1.74-dev
+
+[Two histories in both orders](validation/combined-10k-paths-20261230.md)
+on eight Shirokane cores. M4/M6, parts of RQ-05–06, RQ-08–12, RQ-14
+and RQ-20. From `37cce969` to `e8abc275`, wall fell 4.95% for a
+GTR+R4 round and 24.29% for the LG+R4 prefix. All eight pairs
+matched. LG peak RSS rose from 13.77 to 26.51 GiB.
+
 ## 30 December 2026 JST · First round on ten real families · 0.1.74-dev
 
 [Ten Triphyophyllum OGs](validation/triphy-first-round-20261230.md)
