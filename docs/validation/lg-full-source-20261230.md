@@ -64,13 +64,21 @@ Shirokane compared 09eeb794 and f6fe7fa6 on the same inputs with
 the admission check in place. The baseline includes subsequent
 DTL changes. Both sides used the same CPU libraries.
 
-At the first readout both Mosaic orders of 137600909 had reached
-the cap. The Skew orders were still running (2/4 pairs complete).
-Wall fell from 1,219.81 to 1,022.56 s (−16.17%) and CPU from
-3,558.52 to 2,942.71 s (−17.31%). Peak RSS rose from 13.78 to
-26.51 GiB. Both pairs matched scores, trees, search traces and
-186 unrooted splits from truth. These four fits were partial.
-There were no normal, failed or timed-out fits in this readout.
+All four pairs of 137600909 reached 84,021,000 evaluations. All
+eight fits were partial. No failed, timed-out, missing or normal
+fits. Three tasks ran on Xeon 6966P-C and one on EPYC 9654.
+Wall fell from 2,100.31 to 1,821.47 s (−13.28%) and CPU from
+6,700.68 to 5,558.44 s (−17.05%). Time in midpoint scoring fell
+from 1,217.92 to 922.06 s (−24.29%). Peak RSS rose from 13.78
+to 26.51 GiB. Every pair matched scores, trees and search traces
+with zero mutual RF. This measures a search prefix.
+
+| Task | Data | Order | Wall A / B (s) | CPU A / B (s) | Max RSS A / B (GiB) | Round A / B (s) | Joint log L | RF to truth |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 137600909.1 | Mosaic LG+R4 | AB | 717.54 / 582.41 | 2042.89 / 1645.29 | 13.776 / 26.510 | 495.62 / 347.50 | -4247381.512406 | 186 |
+| 137600909.2 | Mosaic LG+R4 | BA | 502.27 / 440.15 | 1515.63 / 1297.42 | 13.772 / 26.506 | 339.67 / 270.18 | -4247381.512406 | 186 |
+| 137600909.3 | Skew LG+R4 | BA | 480.02 / 438.58 | 1682.97 / 1353.84 | 13.660 / 26.401 | 325.23 / 291.94 | -4184075.509149 | 446 |
+| 137600909.4 | Skew LG+R4 | AB | 400.48 / 360.33 | 1459.19 / 1261.89 | 13.659 / 26.400 | 257.77 / 219.13 | -4184075.509149 | 446 |
 
 ## Checks
 

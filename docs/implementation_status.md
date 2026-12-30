@@ -34,9 +34,9 @@ Shirokane 92/92 and fresh five-method fits 560/560 passed.
 [Keep full and midpoint projections together](validation/lg-full-source-20261230.md)
 on repeated eight-worker LG+R4 transfer refills when the request
 fits the workspace estimate. M4/M6, parts of RQ-05–06, RQ-08–12,
-RQ-14 and RQ-20. The guarded build reduced elapsed time by 16.17% in two
-Mosaic pairs at 84,021,000 evaluations. Both matched likelihoods,
-trees and search traces. Both Skew pairs were still running.
+RQ-14 and RQ-20. The guarded build reduced elapsed time by 13.28%
+and CPU by 17.05% across two Mosaic and two Skew pairs at 84,021,000
+evaluations. All four matched likelihoods, trees and search traces.
 Peak RSS rose from 13.78 to 26.51 GiB. Unfunded requests retain
 the smaller bank. Mac and Shirokane Release CTests passed 121/121
 and 92/92 respectively. All 560 fresh five-method controls passed.
