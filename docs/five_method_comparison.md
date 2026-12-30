@@ -1,3 +1,36 @@
+## 30 December 2026 JST · Reusing the cumulative scale slot
+
+The [paired validation](validation/subtree-scale-storage-20261230.md) used a separate
+[registered five-method control](../benchmarks/generax/README.md)
+with the installed Mac Release aioi 0.1.74-dev and GeneRax 2.1.3.
+`benchmarks/generax/fair_compare.py --aioi <installed> --generax <2.1.3> --no-import`
+completed 560/560 fresh fits on 112 common inputs in 20 families.
+Reused, missing, failed, partial and timed-out fits were all zero.
+All saved trees matched their recorded hashes. All 560 tree hashes,
+objectives, fitted η values and accuracy records matched the 0.1.74-dev
+decoded-input control.
+
+| Method | Success | RF | Quartet error | Wall s | Peak RSS MiB | η MAE |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 112/112 | 0.1300 | 0.0628 | 0.3520 | 11.0465 | — |
+| GeneRax DTL | 112/112 | 0.0981 | 0.0466 | 0.3632 | 11.0949 | — |
+| aioi DL | 112/112 | 0.1336 | 0.0667 | 0.5057 | 7.5766 | — |
+| aioi DTL | 112/112 | 0.1046 | 0.0510 | 0.4286 | 7.8140 | — |
+| aioi DTLX | 112/112 | 0.0866 | 0.0426 | 1.1170 | 9.7159 | 0.1716 |
+
+These family-weighted means use shared Apple M2 Max hardware, DNA JC,
+ML, common NJ starts, nominal SPR radius five and one worker. RF is
+normalized and unrooted. η MAE covers cases with known truth. The
+60 s wall ceilings per fit allow different work and elapsed time.
+aioi has 500,000 evaluations, up to 100 rounds and K = 24.
+The timing control uses shared hardware and small inputs.
+
+SHA-256 digests for this check
+
+- aioi `73248ce152054c8102ece7e0befc7cecbf0201e2fec540e89b0bdb79998081a8`
+- CPU plugin `345da25511dadd98e7f5695b6bbf5f8ee4552396a9d51e9f41ce2796d7af0c9e`
+- Protocol `ff60426d59430b894a9d046a73dd0bde905c89164bcafaeb8e3e48cf2118b128`
+
 ## 30 December 2026 JST · Wide protein SPR projections
 
 The [paired validation](validation/wide-protein-spr-20261230.md) used a separate

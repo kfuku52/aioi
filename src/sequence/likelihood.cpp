@@ -3163,7 +3163,8 @@ struct SequenceLikelihood::Impl {
         const int groups=cache_root_scale_groups ?
             static_cast<int>((patterns.taxa.size()-1+root_scale_group_size-1)/root_scale_group_size) :
             static_cast<int>(group_root_scales(tips));
-        const int scale_buffers=beagle_subtree_scales ? 2*tips-1 : tips+groups;
+        const bool separate_scales=beagle_subtree_scales && (fixed_root || substitution.states==4);
+        const int scale_buffers=separate_scales ? 2*tips-1 : tips+groups;
         handle=beagleCreateInstance(tips,tips+internal-compact_count,compact_count,static_cast<int>(substitution.states),static_cast<int>(patterns.masks.size()),1,matrices,static_cast<int>(substitution.rates.size()),scale_buffers,nullptr,0,flags,flags,&info);
         checked(handle,"create CPU double instance");
         const auto required=flags|BEAGLE_FLAG_COMPUTATION_SYNCH;
@@ -7298,7 +7299,14 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
         s.states==4 && s.free_rate && s.rates.size()==4 && sites<=8192 &&
         operations.size()>10 && !MemoryBudget::current() && !detail::CpuBudget::cpu_limited() &&
         ordered_scale_group_environment();
-    if(!probe) check.rows.clear();
+    const bool compact_scales=subtree_scales && !impl_->fixed_root && s.states==20;
+    if(!probe) {
+        check.rows.clear();
+        // The next SPR probe starts with empty input tags. It must
+        // write a local scale before it can skip that operation.
+        if(subtree_scales && !compact_scales && !impl_->fixed_root)
+            for(auto& op:operations) op.destinationScaleWrite=op.destinationPartials;
+    }
     const int root=buffer[tree.root];
     int cumulative=tips-1;
     if(!subtree_scales||root<tips) checked(beagleResetScaleFactors(impl_->handle,cumulative),"reset scale");
@@ -7375,19 +7383,21 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
         }
     }
     if(subtree_scales) {
-        // The postorder partial operations visit each changed subtree after its
-        // children. Cache the sum of all scales owned by that subtree beside
-        // the existing local scale, which BEAGLE rewrites with the partial.
+        // Stable protein buffers use the local slot for the total.
+        // A DNA probe may skip an ancestor partial and still need
+        // that ancestor's original scale for a new subtree total.
+        const int offset=compact_scales?tips:0;
         for(const auto& operation:operations) {
-            const int dest=operation.destinationPartials;
-            checked(beagleCopyScaleFactors(impl_->handle,dest,operation.destinationScaleWrite),"copy local subtree scale");
+            const int dest=operation.destinationPartials-offset;
+            if(dest!=operation.destinationScaleWrite)
+                checked(beagleCopyScaleFactors(impl_->handle,dest,operation.destinationScaleWrite),"copy local subtree scale");
             std::array<int,2> children;
             int count=0;
             for(const int child:{operation.child1Partials,operation.child2Partials})
-                if(child>=tips) children[static_cast<std::size_t>(count++)]=child;
+                if(child>=tips) children[static_cast<std::size_t>(count++)]=child-offset;
             if(count) checked(beagleAccumulateScaleFactors(impl_->handle,children.data(),count,dest),"accumulate child scale totals");
         }
-        if(root>=tips) cumulative=root;
+        if(root>=tips) cumulative=root-offset;
     } else if(group_root_scales(tips)) {
         // The independent CPU backend stores per-node log scale factors. Sum
         // short groups first so 10,000 consecutive additions do not lose the

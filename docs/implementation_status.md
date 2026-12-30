@@ -1,3 +1,14 @@
+## 30 December 2026 JST · Reuse subtree scale storage · 0.1.74-dev
+
+[Write subtree scales in place](validation/subtree-scale-storage-20261230.md)
+on stable non-fixed protein layouts and avoid redundant DNA copies
+between probes. M4/M6, parts of RQ-05–06, RQ-08–12 and RQ-20.
+The 500–999 tip protein path requests n scale buffers in place of
+2n − 1. All 15,336 paired scores and 24 real OG search pairs
+agreed. Direct DNA CPU fell 6.76%. Whole-run results varied by
+platform and family. Mac 121/121, Shirokane 92/92 and all 560
+fresh five-method fits passed.
+
 ## 30 December 2026 JST · SPR sanitizer follow-up · 0.1.74-dev
 
 [Three boundary reruns](validation/dtl-gap-portability-20261230.md)
