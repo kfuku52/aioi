@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <cmath>
 #include <iostream>
+#include <optional>
 #include <stdexcept>
 #include <utility>
 
@@ -56,6 +57,29 @@ void check_difference_batches() {
         expect(serial==parallel && a.x==b.x && a.value==b.value && a.complete==b.complete,
                "Batch order or optimum changed at the budget tail");
     }
+}
+
+void check_cgroup_headroom() {
+    using aioi::detail::cgroup_headroom;
+    using Value=std::optional<std::string_view>;
+    auto nested=[](std::string_view path,bool usage)->Value {
+        if(path=="/job/task") return usage?"100":"900";
+        if(path=="/job") return usage?"950":"1200";
+        if(path.empty()) return usage?"3000":"4000";
+        throw std::runtime_error("Unexpected cgroup path");
+    };
+    expect(cgroup_headroom(2000,"/job/task",nested)==250 &&
+           cgroup_headroom(200,"/job/task",nested)==200 &&
+           cgroup_headroom(2000,"/",nested)==1000 &&
+           cgroup_headroom(2000,"/../hidden",nested)==1000,
+           "Workspace ignored a parent or namespace limit");
+    auto check=[](Value limit,Value used) {
+        return cgroup_headroom(800,"/",[&](auto,bool usage){return usage?used:limit;});
+    };
+    expect(check("max",{})==800 && check({},{})==800 && check("300","150")==150 &&
+           !check("300","301") && !check("300","300") && !check("300",{}) &&
+           !check("300","") && !check("300","30x") && !check("18446744073709551616","0"),
+           "Unusable cgroup accounting admitted optional work");
 }
 
 void check_rescue_dispatch() {
@@ -178,6 +202,7 @@ int main() {try {
     expect(empty.x.empty()&&empty.value==17&&empty.complete&&calls==0,"Empty optimization must not invoke callbacks");
     check_difference_batches();
     check_rescue_dispatch();
+    check_cgroup_headroom();
     check_rescue_replay();
     std::cout<<"Optimizer workspace: append-only analytic callbacks, zero iterations, stationary state, nested fits and empty input passed\n";
 }catch(const std::exception& e) {std::cerr<<e.what()<<'\n';return 1;}}

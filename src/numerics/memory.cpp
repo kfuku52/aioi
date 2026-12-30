@@ -7,6 +7,8 @@
 #include <cstdio>
 #include <fstream>
 #include <limits>
+#include <new>
+#include <optional>
 #include <sstream>
 #include <unordered_map>
 #include <sys/resource.h>
@@ -16,6 +18,36 @@
 #endif
 
 namespace aioi {
+#if defined(__linux__)
+namespace {
+std::uint64_t cgroup_available(std::uint64_t available) {
+    // sysconf can report the host's free pages inside a container.
+    std::ifstream groups("/proc/self/cgroup");
+    std::string line;
+    while(std::getline(groups,line)) {
+        const auto begin=line.find(':');
+        if(begin==line.npos) continue;
+        const auto end=line.find(':',begin+1);
+        if(end==line.npos) continue;
+        const bool unified=line.starts_with("0::");
+        if(!unified && (","+line.substr(begin+1,end-begin-1)+",").find(",memory,")==line.npos) continue;
+        const auto read=[&](std::string_view group,bool usage)->std::optional<std::string> {
+            std::string path=unified?"/sys/fs/cgroup":"/sys/fs/cgroup/memory";
+            path+=group;
+            if(unified) path+=usage?"/memory.current":"/memory.max";
+            else path+=usage?"/memory.usage_in_bytes":"/memory.limit_in_bytes";
+            std::ifstream input(path);
+            if(!input) return std::nullopt;
+            std::string value;
+            input>>value;
+            return value;
+        };
+        available=detail::cgroup_headroom(available,std::string_view(line).substr(end+1),read);
+    }
+    return available;
+}
+}
+#endif
 // A snapshot for optional storage. The caller still handles allocation failure.
 std::uint64_t detail::available_workspace_bytes() {
 #if defined(__APPLE__)
@@ -30,7 +62,9 @@ std::uint64_t detail::available_workspace_bytes() {
     const auto pages=sysconf(_SC_AVPHYS_PAGES),bytes=sysconf(_SC_PAGESIZE);
     if(pages<=0 || bytes<=0) return 0;
     const auto page_bytes=static_cast<std::uint64_t>(bytes);
-    const auto available=static_cast<std::uint64_t>(pages)*page_bytes;
+    auto available=static_cast<std::uint64_t>(pages)*page_bytes;
+    try {available=cgroup_available(available);}
+    catch(const std::bad_alloc&) {return 0;}
     struct rlimit limit{};
     if(getrlimit(RLIMIT_AS,&limit)!=0) return 0;
     if(limit.rlim_cur==RLIM_INFINITY) return available;

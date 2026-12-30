@@ -1,3 +1,13 @@
+## 30 December 2026 JST · Linux workspace admission · 0.1.74-dev
+
+[Check available group memory](validation/workspace-headroom-20261230.md)
+before funding a large optional LG bank or parallel rescue. M4/M6,
+parts of RQ-08–12 and RQ-20. Under a 128 MiB container limit,
+the estimate fell from 425 to 125 MiB. A tighter address limit
+also took precedence. Live cgroup v2 was verified. Nonstandard
+mounts and hidden ancestors remain limitations. Mac 121/121,
+Shirokane 92/92 and fresh five-method fits 560/560 passed.
+
 ## 30 December 2026 JST · Large LG source blocks · 0.1.74-dev
 
 [Keep full and midpoint projections together](validation/lg-full-source-20261230.md)
