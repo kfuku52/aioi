@@ -1,3 +1,35 @@
+## 30 December 2026 JST · aioi 0.1.75-dev
+
+M4/M6, parts of RQ-05–06, RQ-08–12, RQ-14 and RQ-20. The push
+candidate has the source, tests and CPU kernels of `7f3a6a00`.
+The version is now 0.1.75-dev. The changes since `1e727af1` cover
+DTL message reuse, SPR candidate generation and work distribution,
+DNA and protein projections, scale storage and memory checks.
+
+- Mac Apple Clang 21 Release passed 121/121 CTests with reference
+  tests enabled in 214.00 s. The installed CLI completed the README
+  DTLX example with plain inputs and with all five inputs compressed
+  and gzip outputs enabled. Both produced joint log likelihood
+  −128.49391125524843, the same tree, model, reconciliation state
+  and search trace.
+- The [five-method control](five_method_comparison.md) used the
+  installed 0.1.75-dev binary. All 560 fresh fits agreed with the
+  0.1.74-dev decoded-input control on tree hashes, objectives, η
+  and accuracy. Shirokane x86 GCC 13.2 Release passed 92/92 on the
+  same code before the version change (job 137602775).
+- [Ten real orthogroups](validation/triphy-first-round-20261230.md)
+  and [two complex 10k histories](validation/combined-10k-paths-20261230.md)
+  used capped runs. The [real-data normal stops](validation/triphy-normal-checkpoint-20261230.md)
+  and [X1 normal stops](validation/normal-x1-replay-20261230.md)
+  are separate comparisons using earlier builds. Their timings
+  cannot be combined into an end-to-end estimate for this version.
+- [GCC arm64 sanitizer rechecks](validation/dtl-gap-portability-20261230.md)
+  on an earlier development snapshot remain separate from Release
+  results. A further experimental DNA scaling change was excluded
+  after its first Mac panel used 6.00% more total elapsed time and
+  2.28% more CPU over ten capped fits per arm. All ten pairs matched
+  on scores and trees. Other tests ran concurrently.
+
 ## 30 December 2026 JST · Four-rate DNA products on Arm · 0.1.74-dev
 
 [NEON DNA SPR products](validation/arm-dna-products-20261230.md)

@@ -1,3 +1,36 @@
+## 30 December 2026 JST · aioi 0.1.75-dev push check
+
+The final build after the [Arm DNA SPR change](validation/arm-dna-products-20261230.md) used the
+[registered five-method control](../benchmarks/generax/README.md)
+with the installed Mac Release aioi 0.1.75-dev and GeneRax 2.1.3.
+`benchmarks/generax/fair_compare.py --aioi <installed> --generax <2.1.3> --no-import`
+completed 560/560 fresh fits on 112 common inputs in 20 families.
+Reused, missing, failed, partial and timed-out fits were all zero.
+All saved trees matched their recorded hashes. All 560 tree hashes,
+objectives, fitted η values and accuracy records matched the 0.1.74-dev
+decoded-input control.
+
+| Method | Success | RF | Quartet error | Wall s | Peak RSS MiB | η MAE |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 112/112 | 0.1300 | 0.0628 | 0.2013 | 11.0319 | — |
+| GeneRax DTL | 112/112 | 0.0981 | 0.0466 | 0.2060 | 11.0813 | — |
+| aioi DL | 112/112 | 0.1336 | 0.0667 | 0.2923 | 7.4796 | — |
+| aioi DTL | 112/112 | 0.1046 | 0.0510 | 0.2728 | 7.7082 | — |
+| aioi DTLX | 112/112 | 0.0866 | 0.0426 | 0.6800 | 9.8063 | 0.1716 |
+
+These family-weighted means use shared Apple M2 Max hardware, DNA JC,
+ML, common NJ starts, nominal SPR radius five and one worker. RF is
+normalized and unrooted. η MAE covers cases with known truth. The
+60 s wall ceilings per fit allow different work and elapsed time.
+aioi has 500,000 evaluations, up to 100 rounds and K = 24.
+The 112-input control covers small JC searches. See the [10-OG panel](validation/triphy-first-round-20261230.md) and [10k histories](validation/combined-10k-paths-20261230.md) for separate R4 comparisons of the indicated snapshots.
+
+SHA-256 digests for this check
+
+- aioi `04fd6f6c4ae04d4cdff62fbd30716df946482a28cd0c196c3e040e0eb9c45f4e`
+- CPU plugin `4be5c85f8ddf041c7bd4e17d7f8d2898ef473af78bf90cdec05410a2fc124b6b`
+- Protocol `0fbf7383dab07009f8463a2b4d009dc24c08f92f429ccc022fd3567f20636810`
+
 ## 30 December 2026 JST · Four-rate DNA products on Arm
 
 The [paired validation](validation/arm-dna-products-20261230.md) used a separate
