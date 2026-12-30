@@ -406,9 +406,9 @@ Site<States> product(const Site<States>& a,const Site<States>& b) {
     out.exponent=a.exponent+b.exponent;
     double maximum=0.;
 #if AIOI_ARM_PROTEIN_SPR
-    if constexpr(States==20) {
-        // The two maxima are independent. A single scalar max chain
-        // otherwise serializes all eighty states across four classes.
+    if constexpr(States==4 || States==20) {
+        // Independent maxima avoid serializing all four rate classes.
+        // Both state counts are multiples of four.
         auto lo=vdupq_n_f64(0.),hi=lo;
         for(unsigned k=0;k<4;++k) for(unsigned j=0;j<States;j+=4) {
             const auto x=vmulq_f64(vld1q_f64(a.values[k]+j),vld1q_f64(b.values[k]+j));
@@ -779,19 +779,22 @@ int probe_protein_projection(const std::array<std::array<double,400>,4>& matrix,
     return value.exponent;
 }
 
-int probe_protein_product(const std::array<double,80>& a,const std::array<double,80>& b,
-                          std::array<double,80>& output) {
-    Site<20> left{},right{};
+template<unsigned States>
+int probe_spr_product(const std::array<double,4*States>& a,const std::array<double,4*States>& b,
+                      std::array<double,4*States>& output) {
+    Site<States> left{},right{};
     left.exponent=-17;
     right.exponent=-38;
-    for(unsigned j=0;j<80;++j) {
-        left.values[j/20][j%20]=a[j];
-        right.values[j/20][j%20]=b[j];
+    for(unsigned j=0;j<4*States;++j) {
+        left.values[j/States][j%States]=a[j];
+        right.values[j/States][j%States]=b[j];
     }
     const auto value=product(left,right);
-    for(unsigned j=0;j<80;++j) output[j]=value.values[j/20][j%20];
+    for(unsigned j=0;j<4*States;++j) output[j]=value.values[j/States][j%States];
     return value.exponent;
 }
+template int probe_spr_product<4>(const std::array<double,16>&,const std::array<double,16>&,std::array<double,16>&);
+template int probe_spr_product<20>(const std::array<double,80>&,const std::array<double,80>&,std::array<double,80>&);
 #endif
 
 std::optional<std::vector<std::array<double,2>>> nni_sequence_likelihoods(

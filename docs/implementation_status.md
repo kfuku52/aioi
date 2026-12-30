@@ -1,3 +1,12 @@
+## 30 December 2026 JST · Four-rate DNA products on Arm · 0.1.74-dev
+
+[NEON DNA SPR products](validation/arm-dna-products-20261230.md)
+reuse two independent maximum reductions. M4/M6, parts of RQ-05–06,
+RQ-08–12 and RQ-20. In 20 real pairs CPU improved throughout and
+fell 2.71% in total. Wall fell 2.20% overall. All scores, trees and
+searches agreed. Mac 121/121, Shirokane 92/92, two Arm sanitizer
+drivers and 560 fresh comparison fits passed.
+
 ## 30 December 2026 JST · Matched normal searches · 0.1.74-dev
 
 [Triphyophyllum, 18/20 complete](validation/triphy-normal-checkpoint-20261230.md)
