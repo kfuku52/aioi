@@ -49,7 +49,7 @@ static void check_dna_avx() {
     for(std::size_t i=0;i<count;++i) {a[i]=((i*17)%91)/113.;b[i]=((i*7+1)%89)/97.;}
     for(std::size_t i=0;i<left.size();++i){left[i]=((i*3+11)%41)/43.;right[i]=((i*13+2)%47)/59.;}
     for(int i=0;i<patterns;++i) states[i]=i%5;
-    for(bool compact:{false,true}) {
+    const auto check_order=[&](bool compact) {
         const auto ok=compact?aioi_beagle::dna_states(got.data(),states.data(),left.data(),b.data(),right.data(),padded,cats,2,patterns):
             aioi_beagle::dna_partials(got.data(),a.data(),left.data(),b.data(),right.data(),padded,cats,2,patterns);
         if(!ok) throw std::runtime_error("DNA AVX rejected distinct partials");
@@ -61,7 +61,20 @@ static void check_dna_avx() {
             want[pos+state]=(compact?left[m+states[i]]:x)*y;
         }
         if(std::memcmp(got.data(),want.data(),count*sizeof(double))) throw std::runtime_error("DNA AVX ordered partials mismatch");
+    };
+    for(bool compact:{false,true}) check_order(compact);
+    // One identity on either side, both identities and an almost
+    // identical matrix. Keep the padding columns nontrivial.
+    for(int k=0;k<cats;++k) for(int i=0;i<4;++i) for(int j=0;j<4;++j) {
+        const int p=k*20+i*5+j;
+        if(k!=1) left[p]=i==j?1.:0.;
+        if(k!=0) right[p]=i==j?1.:0.;
     }
+    left[3*20+18]=1.-0x1p-40;
+    a[2*4]=std::numeric_limits<double>::denorm_min();
+    a[(2*padded+patterns-2)*4+1]=-0.;
+    b[(padded+patterns-3)*4+2]=-0.;
+    check_order(false);
     if(aioi_beagle::dna_partials(a.data(),a.data(),left.data(),b.data(),right.data(),padded,cats,0,patterns)||
        aioi_beagle::dna_states(b.data(),states.data(),left.data(),b.data(),right.data(),padded,cats,0,patterns))
         throw std::runtime_error("DNA AVX must delegate overlapping buffers to the scalar kernel");
@@ -72,11 +85,16 @@ static void check_dna_avx() {
     std::fill(right.begin(),right.end(),0.);
     for(int i=0;i<4;++i) right[i*5+i]=1.;
     std::fill(b.begin(),b.end(),0x1p-1023);
+    std::fill(a.begin(),a.end(),1.);
     const auto csr=_mm_getcsr();
     _mm_setcsr((csr|_MM_FLUSH_ZERO_MASK)&~_MM_DENORMALS_ZERO_MASK);
     const bool ok=aioi_beagle::dna_states(got.data(),states.data(),left.data(),b.data(),right.data(),
                                            padded,1,0,patterns);
+    const bool pair_ok=aioi_beagle::dna_partials(want.data(),a.data(),left.data(),b.data(),right.data(),
+                                                padded,1,0,patterns);
     _mm_setcsr(csr);
+    if(!pair_ok || !std::all_of(want.begin(),want.begin()+4*patterns,[](double x){return std::bit_cast<std::uint64_t>(x)==0;}))
+        throw std::runtime_error("DNA AVX skipped pair projection under flush-to-zero");
     if(!ok || !std::all_of(got.begin(),got.begin()+4*patterns,[](double x){return std::bit_cast<std::uint64_t>(x)==0;}))
         throw std::runtime_error("DNA AVX skipped projection under flush-to-zero");
 }

@@ -1,3 +1,36 @@
+## 30 December 2026 JST · AVX identity projections for DNA partials
+
+The [paired validation](validation/dna-identity-pairs-20261230.md) used a separate
+[registered five-method control](../benchmarks/generax/README.md)
+with the installed Mac Release aioi 0.1.74-dev and GeneRax 2.1.3.
+`benchmarks/generax/fair_compare.py --aioi <installed> --generax <2.1.3> --no-import`
+completed 560/560 fresh fits on 112 common inputs in 20 families.
+Reused, missing, failed, partial and timed-out fits were all zero.
+All saved trees matched their recorded hashes. All 560 tree hashes,
+objectives, fitted η values and accuracy records matched the 0.1.74-dev
+decoded-input control.
+
+| Method | Success | RF | Quartet error | Wall s | Peak RSS MiB | η MAE |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 112/112 | 0.1300 | 0.0628 | 0.2513 | 11.0370 | — |
+| GeneRax DTL | 112/112 | 0.0981 | 0.0466 | 0.2539 | 11.0985 | — |
+| aioi DL | 112/112 | 0.1336 | 0.0667 | 0.3259 | 7.5645 | — |
+| aioi DTL | 112/112 | 0.1046 | 0.0510 | 0.3187 | 7.8443 | — |
+| aioi DTLX | 112/112 | 0.0866 | 0.0426 | 0.7602 | 9.7807 | 0.1716 |
+
+These family-weighted means use shared Apple M2 Max hardware, DNA JC,
+ML, common NJ starts, nominal SPR radius five and one worker. RF is
+normalized and unrooted. η MAE covers cases with known truth. The
+60 s wall ceilings per fit allow different work and elapsed time.
+aioi has 500,000 evaluations, up to 100 rounds and K = 24.
+The CPU4 AVX path runs on x86. This Mac result exercises the fallback and common inference code.
+
+SHA-256 digests for this check
+
+- aioi `983510488015c663bca44d41d9cbcc7b41c7357deac9b8dd38b78cff15bc12d3`
+- CPU plugin `7eea3fc4fba907b924b2a6c643491d8187a42b24b292442fd6d0cba05528326d`
+- Protocol `ad120b99f110f555e2def37b90832254ecbcc5d9bc298cf1b07d6c456c4a4e4e`
+
 ## 30 December 2026 JST · Protein partials with one zero-length edge
 
 The [paired validation](validation/single-identity-protein-20261230.md) used a separate

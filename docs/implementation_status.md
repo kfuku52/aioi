@@ -1,3 +1,13 @@
+## 30 December 2026 JST · DNA identity pairs on AVX · 0.1.74-dev
+
+[Bypass exact identity projections](validation/dna-identity-pairs-20261230.md)
+for DNA partial pairs with a fallback for invalid values and
+flush-to-zero. M4/M6, parts of RQ-05–06, RQ-08–12 and RQ-20.
+Direct CPU fell 17–19% with one identity and 39% with two.
+Eight matched GTR+R4 OG pairs had identical results. Elapsed
+fell 4.38%, CPU 0.34%. Mac 121/121, Shirokane 92/92 and 560
+fresh five-method fits passed.
+
 ## 30 December 2026 JST · One identity protein edge · 0.1.74-dev
 
 [Skip a single identity projection](validation/single-identity-protein-20261230.md)

@@ -69,13 +69,46 @@ inline bool overlaps(const double* a,const double* b,std::size_t count) {
     const auto x=reinterpret_cast<std::uintptr_t>(a),y=reinterpret_cast<std::uintptr_t>(b);
     return (x>=y?x-y:y-x)<count*sizeof(double);
 }
+inline bool exact_dna_identity(const double* matrix) {
+    static const double identity[4][4]={{1},{0,1},{0,0,1},{0,0,0,1}};
+    for(int row=0;row<4;++row)
+        if(std::memcmp(matrix+row*5,identity[row],sizeof identity[row])) return false;
+    return true;
+}
 AIOI_AVX inline bool dna_partials(double* dest,const double* p1,const double* m1,
                                   const double* p2,const double* m2,int padded,int cats,int begin,int end) {
     const auto stride=static_cast<std::size_t>(padded)*4;
     if(overlaps(dest,p1,stride*cats)||overlaps(dest,p2,stride*cats)) return false;
     for(int cat=0;cat<cats;++cat) {
-        const auto a=dna_columns(m1+cat*20),b=dna_columns(m2+cat*20);
-        for(int site=begin;site<end;++site) {
+        const auto* left=m1+cat*20;
+        const auto* right=m2+cat*20;
+        int site=begin;
+        // An identity dot is the diagonal partial for finite,
+        // nonnegative inputs under gradual underflow. Keep the sign
+        // bits in the refusal mask, including -0. On the first
+        // refusal, recompute that site and its suffix in full.
+        if(end-begin>=8 && (left[0]==1. || right[0]==1.) && !(_mm_getcsr()&_MM_FLUSH_ZERO_MASK)) {
+            const bool l=exact_dna_identity(left),r=exact_dna_identity(right);
+            if(l || r) {
+                const auto inf=_mm256_set1_pd(std::numeric_limits<double>::infinity());
+                const auto dense=dna_columns(l?right:left);
+                for(;site<end;++site) {
+                    const auto offset=cat*stride+static_cast<std::size_t>(site)*4;
+                    const auto x=_mm256_loadu_pd((l?p1:p2)+offset);
+                    auto bad=_mm256_or_pd(x,_mm256_cmp_pd(x,inf,_CMP_NLT_UQ));
+                    __m256d y;
+                    if(l && r) {
+                        y=_mm256_loadu_pd(p2+offset);
+                        bad=_mm256_or_pd(bad,_mm256_or_pd(y,_mm256_cmp_pd(y,inf,_CMP_NLT_UQ)));
+                    } else y=dna_project(dense,(l?p2:p1)+offset);
+                    if(_mm256_movemask_pd(bad)) break;
+                    _mm256_storeu_pd(dest+offset,_mm256_mul_pd(x,y));
+                }
+                if(site==end) continue;
+            }
+        }
+        const auto a=dna_columns(left),b=dna_columns(right);
+        for(;site<end;++site) {
             const auto offset=cat*stride+static_cast<std::size_t>(site)*4;
             _mm256_storeu_pd(dest+offset,_mm256_mul_pd(dna_project(a,p1+offset),dna_project(b,p2+offset)));
         }
@@ -91,13 +124,10 @@ AIOI_AVX inline bool dna_states(double* dest,const int* states,const double* m1,
     for(int cat=0;cat<cats;++cat) {
         const auto a=dna_columns(m1+cat*20);
         const auto* matrix=m2+cat*20;
-        static const double identity[4][4]={{1},{0,1},{0,0,1},{0,0,0,1}};
-        int row=0;
-        while(row<4 && !std::memcmp(matrix+row*5,identity[row],sizeof identity[row])) ++row;
         int site=begin;
         // With gradual underflow, 1*p is exact and the other products
         // are +0. FTZ alone could drop p before the final multiply.
-        if(row==4 && !(_mm_getcsr()&_MM_FLUSH_ZERO_MASK)) {
+        if(exact_dna_identity(matrix) && !(_mm_getcsr()&_MM_FLUSH_ZERO_MASK)) {
             const auto inf=_mm256_set1_pd(std::numeric_limits<double>::infinity());
             for(;site<end;++site) {
                 const auto offset=cat*stride+static_cast<std::size_t>(site)*4;
