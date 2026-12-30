@@ -1,3 +1,12 @@
+## 30 December 2026 JST · Matched normal searches · 0.1.74-dev
+
+[Triphyophyllum, 18/20 complete](validation/triphy-normal-checkpoint-20261230.md)
+at 10:47 JST. M4/M6, parts of RQ-06, RQ-08–12 and RQ-14.
+Intermediate build `6e3e1c90` changed total elapsed by -26.24%
+on DNA (-1.21% without OG35) and -3.49% on protein.
+Scores, output trees and histories matched throughout. One DNA
+trace differed only in evaluation counters.
+
 ## 30 December 2026 JST · Positive-transfer 10k follow-up · 0.1.74-dev
 
 [Two histories in both orders](validation/combined-10k-paths-20261230.md)
