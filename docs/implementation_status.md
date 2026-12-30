@@ -1,3 +1,13 @@
+## 30 December 2026 JST · Published build to shared DTL paths · 0.1.74-dev
+
+[Eight paired Shirokane runs](validation/published-10k-20261230.md)
+compare 1e727af1 with the compiled sources of 37cce969. M4/M6, parts of
+RQ-05–06, RQ-08–12, RQ-14 and RQ-20. GTR+R4 wall fell 72.07% for
+one round and LG+R4 wall fell 66.58% for 84,021,000 evaluations.
+All pairs agreed in scores, trees and search traces. Peak RSS rose
+from 11.27 to 11.90 GiB and 7.32 to 13.78 GiB respectively.
+The fixed-root and zero-η fits stopped at the caps, with traceback off.
+
 ## 30 December 2026 JST · Zero-length protein tips · 0.1.74-dev
 
 [Project just the observed parent state](validation/lg-identity-tips-20261230.md)
