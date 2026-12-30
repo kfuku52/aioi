@@ -1,3 +1,13 @@
+## 30 December 2026 JST · First round on ten real families · 0.1.74-dev
+
+[Ten Triphyophyllum OGs](validation/triphy-first-round-20261230.md)
+on Shirokane, eight cores, all roots. M4/M6, parts of RQ-05–06,
+RQ-08–12, RQ-14 and RQ-20. Relative to `1e727af1`, integrated
+`bc087ffd` reduced total wall time by 9.64% on DNA and 10.32%
+on protein. All 20 pairs reached the round cap with the same
+scores, trees and traces. Peak memory was nearly unchanged.
+The separate Apple DNA check found 3.53% less sequence time.
+
 ## 30 December 2026 JST · Four-site AVX scaling · 0.1.74-dev
 
 [Normalize four DNA sites together](validation/avx-site-normalization-20261230.md)
