@@ -92,3 +92,35 @@ Mac CTest passed 121/121 in 365.12 s with references enabled.
 Shirokane passed 92/92 in 411.27 s. The independent
 [five-method control](../five_method_comparison.md) completed
 560 fresh fits with unchanged results.
+
+## Larger alignments and dispatch boundaries
+
+The second Mac panel kept the sequence objects from the isolated
+test. Both arms now loaded the same CPU plugin from the build of
+snapshot `7d0cc174`. Its library inventory was checked, and arm
+order was reversed. Balanced inputs used (tips, sites, edits per
+type per pass) of (499, 257, 16), (500, 1,793, 159), (902, 751,
+159) and (1,000, 127, 19). A 999-tip ladder used 73 sites and 27
+edits per type. The 499 and 1,000 tip fixtures exercise other
+dispatch paths. Memory includes initial and final oracle checks.
+Timing covers only the two paired edit loops per pass.
+
+The first attempt to parse the ladder exceeded the M0 Newick
+depth limit of 512 on both builds. The completed test constructs
+the identical topology, parent links, traversal order and lengths
+as a Tree in memory. It agreed with the parsed 502-tip ladder on
+both models and arms. This exercises scoring below the parser.
+The depth limit on input files still applies.
+
+| Model | Tips | Scores | Wall s | CPU s | Max MiB |
+| --- | --- | ---: | ---: | ---: | ---: |
+| GTR+R4 | 500, 902, 999 | 5,556 | 3.3514 → 2.8403 | 1.8636 → 1.8262 | 277.73 → 277.63 |
+| GTR+R4 | 499, 1,000 | 584 | 0.0706 → 0.1005 | 0.0588 → 0.0688 | 56.08 → 56.05 |
+| LG+R4 | 500, 902, 999 | 5,556 | 13.0284 → 11.1522 | 10.1131 → 9.7382 | 1170.38 → 1162.47 |
+| LG+R4 | 499, 1,000 | 584 | 0.5096 → 0.4721 | 0.3635 → 0.3510 | 192.58 → 192.58 |
+
+All 80 scoring runs completed. All 12,280 paired scores including
+repeats were bit-identical. The largest full-reference discrepancy
+was below 1 × 10⁻⁹. For eligible inputs the CPU changes were −2.01%
+for DNA and −3.71% for protein. The larger wall differences under
+concurrent load are poor estimates of the isolated effect.

@@ -1,3 +1,12 @@
+## 30 December 2026 JST · Scale storage boundary tests · 0.1.74-dev
+
+[Extended the scale tests](validation/subtree-scale-storage-20261230.md#larger-alignments-and-dispatch-boundaries)
+to 499–1,000 tips, alignments up to 1,793 columns and an in-memory
+999-tip ladder. M4/M6, parts of RQ-05–06, RQ-08–12 and RQ-20.
+All 12,280 additional paired scores agreed, including repeats.
+The existing Newick nesting limit of 512 rejected the ladder
+before scoring in both builds.
+
 ## 30 December 2026 JST · Independent protein scale maxima · 0.1.74-dev
 
 [Reduce four category maxima independently](validation/protein-site-maxima-20261230.md)
