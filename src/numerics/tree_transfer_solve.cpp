@@ -872,8 +872,9 @@ std::vector<double> TreeTransferSolve::solve_graft_transposed(const std::vector<
         }
         for(auto id:leaves_)
             result[id]=(rhs[id]+result[id]+total[id])*work.inverse_diagonal[id][0];
-        node_source_.resize(size_);left_source_.resize(size_);
+        node_source_.resize(size_);
 #if AIOI_ARM_DD_TRANSFER
+        left_source_.resize(size_);
         timing_count(TimingCounter::arm_transpose_checks);
         if(transposed_residual_enclosed(result,rhs,1.e-12*norm)) {
             timing_count(TimingCounter::arm_transpose_certified);
@@ -883,7 +884,7 @@ std::vector<double> TreeTransferSolve::solve_graft_transposed(const std::vector<
         // Reapply the original A^T in extended precision with tenfold
         // headroom. Only a graft proposal may use this rounded solution.
         timing_count(TimingCounter::spr_x86_adjoint_checks);
-        if(transposed_residual(result,rhs)<=1.e-13*norm) {
+        if(transposed_violation(result,rhs,1.e-13*norm)==0.) {
             timing_count(TimingCounter::spr_x86_adjoint_certified);
             return result;
         }
@@ -942,41 +943,40 @@ std::vector<double> TreeTransferSolve::solve_transposed(const std::vector<double
         }
     }
 #endif
-    const auto residual=transposed_residual(result,rhs);
-    if(!std::isfinite(residual)) throw Error(ExitCode::numerical,"Nonfinite transposed tree-transfer residual");
-    if(residual>tolerance*std::max(norm,1e-100))
-        throw Error(ExitCode::numerical,"Transposed tree-transfer residual exceeds tolerance");
+    const auto limit=tolerance*std::max(norm,1e-100);
+    const auto failed=transposed_violation(result,rhs,limit);
+    if(!std::isfinite(failed)) throw Error(ExitCode::numerical,"Nonfinite transposed tree-transfer residual");
+    if(failed!=0.) throw Error(ExitCode::numerical,"Transposed tree-transfer residual exceeds tolerance");
     return result;
 }
 
-long double TreeTransferSolve::transposed_residual(const std::vector<double>& result,
-                                                  const std::vector<double>& rhs) const {
-    // A^T applies the donor-specific transfer coefficient before summing
-    // across incomparable species. The directed child couplings originate
-    // at the parent, including when the two sisters have different weights.
+// Return zero on success or the first failed row's magnitude. Both
+// child equations are available while their parent's incoming sum
+// is still live. Keep the original extended precision and term order.
+long double TreeTransferSolve::transposed_violation(const std::vector<double>& result,
+                                                   const std::vector<double>& rhs,double limit) const {
+    const long double threshold=limit==std::numeric_limits<double>::infinity()?
+        std::numeric_limits<long double>::max():limit;
     auto& sums=node_source_;
-    auto& parent_term=left_source_;
     for(auto id:leaves_) sums[id]=static_cast<long double>(recipient_[id])*result[id];
     for(const auto& f:forks_)
         sums[f.id]=static_cast<long double>(recipient_[f.id])*result[f.id]+sums[f.left]+sums[f.right];
-    sums[root_]=0.;
-    parent_term[root_]=0.;
-    long double residual=0.;
-    auto check=[&](NodeId id) {
-        const auto v=static_cast<long double>(diagonal_[id])*result[id]-parent_term[id]-sums[id]-rhs[id];
-        if(!std::isfinite(v)) residual=std::numeric_limits<long double>::infinity();
-        else residual=std::max(residual,std::abs(v));
+    const auto row=[&](NodeId id,long double parent_term,long double incoming) {
+        return std::abs(static_cast<long double>(diagonal_[id])*result[id]-parent_term-incoming-rhs[id]);
     };
+    sums[root_]=0.;
+    if(const auto root=row(root_,0.,0.); !(root<=threshold)) return root;
     for(auto it=forks_.rbegin();it!=forks_.rend();++it) {
         const auto id=it->id,l=it->left,r=it->right;
-        check(id);
         const auto for_left=sums[id]+sums[r],for_right=sums[id]+sums[l];
-        sums[l]=for_left;sums[r]=for_right;
-        parent_term[l]=static_cast<long double>(left_[id])*result[id];
-        parent_term[r]=static_cast<long double>(right_[id])*result[id];
+        const auto left=row(l,static_cast<long double>(left_[id])*result[id],for_left);
+        if(!(left<=threshold)) return left;
+        const auto right=row(r,static_cast<long double>(right_[id])*result[id],for_right);
+        if(!(right<=threshold)) return right;
+        sums[l]=for_left;
+        sums[r]=for_right;
     }
-    for(auto id:leaves_) check(id);
-    return residual;
+    return 0.;
 }
 
 std::size_t TreeTransferSolve::working_memory_bytes() const {

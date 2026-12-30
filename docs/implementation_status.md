@@ -1,3 +1,12 @@
+## 30 December 2026 JST · Transposed residual traversal · 0.1.74-dev
+
+[Check child equations before leaving their parent](validation/dtl-early-residual-20261230.md)
+without changing either tolerance. M4/M6, parts of RQ-05–06,
+RQ-08–12, RQ-14 and RQ-20. All 798,978,972 Linux and 67,108,864 Mac
+ordered comparisons matched bitwise. Linux stream elapsed fell
+5.05% and CPU fell 4.10%. Mac stream CPU fell 2.71%. Mac 121/121,
+Shirokane 92/92, two sanitizer tests and 560/560 fresh controls passed.
+
 ## 30 December 2026 JST · Transfer graft adjoints · 0.1.74-dev
 
 [Extend bounded rejoin and verify x86 adjoints](validation/dtl-adjoint-20261230.md)

@@ -74,6 +74,27 @@ void certified_positive_rounding() {
         "Arm rounding test must exercise both certification and replay");
 }
 
+void transposed_row_thresholds() {
+    // Nonrepresentable 1/49 must trip a strict residual check in each
+    // position, even when its sibling and all other rows are exact.
+    const auto tree=aioi::parse_newick("((A,B),(C,D));",true);
+    const auto n=tree.nodes.size();
+    const std::vector<double> zero(n);
+    for(auto id:aioi::postorder(tree)) {
+        std::vector<double> diagonal(n,1.),rhs(n);
+        diagonal[id]=49.;
+        rhs[id]=1.;
+        const aioi::detail::TreeTransferSolve system(tree,diagonal,zero,zero,zero);
+        const auto answer=system.solve_transposed(rhs);
+        expect(answer[id]==1./49.,"Unexpected diagonal solution");
+        bool rejected=false;
+        try {(void)system.solve_transposed(rhs,1e-19);}
+        catch(const aioi::Error& e) {rejected=e.code()==aioi::ExitCode::numerical;}
+        expect(rejected,"Missed a transposed residual violation");
+        expect(system.solve_transposed(rhs)==answer,"Early return corrupted the next solve");
+    }
+}
+
 void transposed_known_solution() {
     aioi::TimingSession timing(true);
     const auto tree=aioi::parse_newick(species(0,512,false)+";",true);
@@ -172,6 +193,7 @@ void transposed_known_solution() {
 }
 }
 int main() {try {
+    transposed_row_thresholds();
     transposed_known_solution();
     certified_positive_rounding();
     std::mt19937_64 rng(2026122201);std::uniform_real_distribution<double> uniform(0,1);

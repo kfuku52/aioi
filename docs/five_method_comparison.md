@@ -1,3 +1,36 @@
+## 30 December 2026 JST · Transposed residual checks on child pairs
+
+The [paired validation](validation/dtl-early-residual-20261230.md) used a separate
+[registered five-method control](../benchmarks/generax/README.md)
+with the installed Mac Release aioi 0.1.74-dev and GeneRax 2.1.3.
+`benchmarks/generax/fair_compare.py --aioi <installed> --generax <2.1.3> --no-import`
+completed 560/560 fresh fits on 112 common inputs in 20 families.
+Reused, missing, failed, partial and timed-out fits were all zero.
+All saved trees matched their recorded hashes. All 560 tree hashes,
+objectives, fitted η values and accuracy records matched the 0.1.74-dev
+decoded-input control.
+
+| Method | Success | RF | Quartet error | Wall s | Peak RSS MiB | η MAE |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 112/112 | 0.1300 | 0.0628 | 0.3178 | 11.0411 | — |
+| GeneRax DTL | 112/112 | 0.0981 | 0.0466 | 0.3312 | 11.0901 | — |
+| aioi DL | 112/112 | 0.1336 | 0.0667 | 0.6387 | 7.5666 | — |
+| aioi DTL | 112/112 | 0.1046 | 0.0510 | 0.5442 | 7.8057 | — |
+| aioi DTLX | 112/112 | 0.0866 | 0.0426 | 1.5306 | 9.9117 | 0.1716 |
+
+These family-weighted means use shared Apple M2 Max hardware, DNA JC,
+ML, common NJ starts, nominal SPR radius five and one worker. RF is
+normalized and unrooted. η MAE covers cases with known truth. The
+60 s wall ceilings per fit allow different work and elapsed time.
+aioi has 500,000 evaluations, up to 100 rounds and K = 24.
+Timing reflects shared load and is only a regression control.
+
+SHA-256 digests for this check
+
+- aioi `d2cf01da38737e625d62c977db208b2944ba53d459ce5ab9a17f623417e32e7f`
+- CPU plugin `345da25511dadd98e7f5695b6bbf5f8ee4552396a9d51e9f41ce2796d7af0c9e`
+- Protocol `6c5dfbe49096575f9c76a656bf3263a3721fd4b002dbdb642f52f6cd6b2e19c9`
+
 ## 30 December 2026 JST · Residual check for transfer graft adjoints
 
 The [paired validation](validation/dtl-adjoint-20261230.md) used a separate
