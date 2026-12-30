@@ -20,12 +20,18 @@ struct Probe {
     // completed exact pass, including only real sites in a partial block.
     std::size_t restored_sites=0;
     std::size_t source_bytes=0;
+    bool try_dense=false,deny_dense=false;
+    std::size_t dense_available=0,dense_bytes=0,dense_hits=0,dense_builds=0;
     std::size_t omitted_tips=0;
     std::atomic_size_t full_hits=0,full_builds=0,half_hits=0,half_builds=0;
     std::size_t range_lanes=0,source_lanes=0,cut_lanes=0;
     bool bank=false,shared=false,indexed=false,denied=false;
     Probe(Fault f,std::size_t n,std::size_t sites):fault(f),nodes(n),patterns(sites) {active=this;}
     ~Probe() {active=nullptr;}
+    void allocate_dense(std::size_t bytes) {
+        dense_bytes=bytes;
+        if(deny_dense) throw std::bad_alloc();
+    }
     void allocate_source(std::size_t bytes) {
         source_bytes=bytes;
         if(fault==source) {

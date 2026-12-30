@@ -1,5 +1,6 @@
 #pragma once
 
+#include "../numerics/workspace_memory.hpp"
 #include "aioi/error.hpp"
 #include "aioi/progress.hpp"
 #include "aioi/timing.hpp"
@@ -15,16 +16,6 @@ namespace aioi::detail {
 constexpr unsigned max_rescue_width=4;
 constexpr unsigned rescue_team_size=4; // Includes the candidate optimizer.
 constexpr std::size_t rescue_depth_limit=256;
-std::uint64_t rescue_available_memory();
-
-// A finite Linux RLIMIT_AS covers existing mappings as well as new lanes.
-// Check in pages first to avoid overflow or underflow at a reduced limit.
-inline std::uint64_t rescue_memory_headroom(std::uint64_t available,std::uint64_t address_limit,
-                                          std::uint64_t mapped_pages,std::uint64_t page_bytes) {
-    if(!mapped_pages || !page_bytes || mapped_pages>address_limit/page_bytes) return 0;
-    return std::min(available,address_limit-mapped_pages*page_bytes);
-}
-
 // Estimate additional storage, leaving the incumbent's caches in place.
 // The size limits also bound every product below, even for hostile inputs.
 inline unsigned rescue_width(unsigned threads,std::size_t count,std::size_t tips,

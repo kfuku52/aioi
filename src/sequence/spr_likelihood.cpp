@@ -2,6 +2,7 @@
 #include "aioi/detail/zero_length_spr.hpp"
 #include "aioi/detail/cpu_budget.hpp"
 #include "aioi/detail/empirical_aa.hpp"
+#include "../numerics/workspace_memory.hpp"
 #include "aioi/error.hpp"
 #include "aioi/memory.hpp"
 #include "aioi/search.hpp"
@@ -1018,13 +1019,15 @@ struct SprSequenceLikelihood::Workspace final:Impl {
 
     // The workspace owns one immutable source generation. Index by original
     // site block and node, independent of the exact pass's block permutation.
-    // Reserve room for every internal full row and spend the remainder on
-    // midpoints in order of first use. Neither a skipped subtree nor a
+    // A dense bank holds complete blocks of full and midpoint projections.
+    // The smaller bank reserves every internal full row and spends the rest
+    // on midpoints in order of first use. Neither a skipped subtree nor a
     // measurement-only visit implies that its midpoint has been built.
     struct SourceBank {
         static constexpr auto missing=std::numeric_limits<std::uint32_t>::max();
         struct Slot {std::uint32_t full=missing,half=missing;};
         std::vector<Slot> index;
+        std::vector<unsigned char> slabs;
         std::unique_ptr<Site<States>[]> rows;
         std::size_t ready=0,next=0,half_left=0;
     };
@@ -1071,8 +1074,39 @@ struct SprSequenceLikelihood::Workspace final:Impl {
             subtree_begin[id]=subtree_begin[tree.nodes[id].children.front()];
     }
 
+    // Called only after the first transfer panel has populated its guards.
+    // Check before multiplying and keep a quarter of the request in reserve.
+    bool prepare_dense_source(std::size_t blocks) {
+        constexpr auto limit=20ull<<30;
+        if(order.size()<16383 || !blocks || blocks>limit || full.empty() ||
+           full.size()>(limit/blocks-1)/2/sizeof(Site<States>)) return false;
+        const auto count=blocks*2*full.size();
+        const auto bytes=count*sizeof(Site<States>)+blocks;
+        bool large=patterns.masks.size()>=512;
+#ifdef AIOI_TEST_SPR_PANEL_PROBE
+        auto* probe=panel_test::Probe::active;
+        if(probe && probe->try_dense) large=true;
+#endif
+        if(!large) return false;
+        try {
+            auto available=available_workspace_bytes();
+#ifdef AIOI_TEST_SPR_PANEL_PROBE
+            if(probe && probe->try_dense) available=probe->dense_available;
+#endif
+            if(available<bytes+bytes/4) return false;
+#ifdef AIOI_TEST_SPR_PANEL_PROBE
+            if(probe) probe->allocate_dense(bytes);
+#endif
+            std::vector<unsigned char> ready(blocks,0);
+            auto rows=std::make_unique_for_overwrite<Site<States>[]>(count);
+            source_bank.rows=std::move(rows);
+            source_bank.slabs=std::move(ready);
+            return true;
+        } catch(const std::bad_alloc&) {return false;}
+    }
+
     bool prepare_source_bank(std::size_t blocks) {
-        if(source_bank.rows) return true;
+        if(source_bank.rows || prepare_dense_source(blocks)) return true;
         constexpr std::size_t limit=6ull<<30;
         const auto index_bytes=position.size()*sizeof(std::size_t);
         if(index_bytes>=limit) return false;
@@ -2929,20 +2963,31 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                 const auto width=std::min(block,patterns.masks.size()-begin);
                 const auto slab=begin/block;
                 const bool cached=slab<sites_ready.size();
-                const bool ready=cached && sites_ready[slab];
+                const bool grid=reuse_source && !source_bank.slabs.empty();
+                const bool ready=grid ? source_bank.slabs[slab] : cached && sites_ready[slab];
                 // The upper bound uses only residual-tree and stem rows.
                 // Filtered panels keep both projections. Sparse panels
                 // reconstruct a target midpoint from its children on demand.
-                const bool omit_half=cache_full_only ||
-                    (!cached && filtering && (!panel || intervals_ready) && (!hints || target_ready) && cuts.front().measuring && parallel_broad);
-                if(cached_sites) {
+                const bool omit_half=!grid && (cache_full_only ||
+                    (!cached && filtering && (!panel || intervals_ready) && (!hints || target_ready) && cuts.front().measuring && parallel_broad));
+                if(grid) {
+                    active_full=source_bank.rows.get()+2*slab*full.size();
+                    active_half=active_full+full.size();
+                } else if(cached_sites) {
                     active_full=cached?cached_sites.get()+(cache_full_only?1:2)*slab*full.size():full.data();
                     active_half=cached && !cache_full_only ? active_full+full.size():half.data();
+                } else if(!source_bank.slabs.empty()) {
+                    active_full=full.data();
+                    active_half=half.data();
                 }
                 std::span<const NodeId> visit=order;
                 std::span<const unsigned char> midpoints;
                 const auto base=begin*saved_regions().size();
-                if(reuse && saved_ready) {
+                if(grid) {
+                    if(!cuts.front().measuring && std::ranges::none_of(cuts,[](const auto& cut) {
+                        return !cut.neighborhood.empty();
+                    })) continue;
+                } else if(reuse && saved_ready) {
                     const bool measuring=cuts.front().measuring;
                     std::size_t steps=0;
                     if(!measuring) for(const auto& cut:cuts) steps+=cut.neighborhood.size();
@@ -3005,12 +3050,12 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                 // Only a repeat transfer pass with completed hints and saved
                 // roots can borrow rows. Shared and cached outside passes,
                 // hint construction and the dense seed keep their flat layout.
-                const auto source=reuse_source?plan_source_block(bid,visit,omit_half,midpoints):SourceView{};
+                const auto source=reuse_source && !grid?plan_source_block(bid,visit,omit_half,midpoints):SourceView{};
                 // On the sparse pass a lane owns the entire postorder
                 // for its sites. Compute scales before the same barrier.
                 const bool measure_scales=stream_lg && !scales.empty() && cuts.front().measuring &&
                     !reuse_scales && prep_workers>1 && visit.size()<order.size();
-                if(!upper_order.empty() && visit.size()==order.size()) {
+                if(!(grid && ready) && !upper_order.empty() && visit.size()==order.size()) {
                     const auto lanes=wide?std::min(source_lanes,regions.size()):count;
                     wide_team->dispatch(lanes,[&](std::size_t lane) {
                         for(auto j=lane;j<regions.size();j+=lanes) {
@@ -3052,6 +3097,15 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                 }
                 if(source.slots) source_bank.ready=source_bank.next;
                 if(ready) for(auto& worker:workers) set_outside_root(worker.outside.data(),outside_offset[tree.root],0,width);
+                // Publish both projections together only after the full
+                // postorder has joined. An interrupted pass may retry a block.
+                if(grid) {
+                    source_bank.slabs[slab]=1;
+#ifdef AIOI_TEST_SPR_PANEL_PROBE
+                    if(auto* probe=panel_test::Probe::active)
+                        ++(ready?probe->dense_hits:probe->dense_builds);
+#endif
+                }
                 if(cached) sites_ready[slab]=true;
                 if(!measure_scales && !scales.empty() && cuts.front().measuring && !reuse_scales) {
                     auto* dest=source_scales ? source_scales.get()+slab*full.size() : scales.data();

@@ -29,13 +29,6 @@
 #include "clade_hierarchy.hpp"
 #include "native_lg_conflicts.hpp"
 #include "parallel_rescue.hpp"
-#if defined(__APPLE__)
-#include <mach/mach.h>
-#elif defined(__linux__)
-#include <cstdio>
-#include <sys/resource.h>
-#include <unistd.h>
-#endif
 #include <algorithm>
 #include <array>
 #include <atomic>
@@ -67,35 +60,6 @@ JointScore score_tree(const Tree& tree,SequenceLikelihood& sequence,const Reconc
     if(dtl) {const auto r=dtl->evaluate(tree,eta);score.reconciliation=r.log_likelihood;score.ascertainment_correction=r.log_ascertainment_correction;}
     score.parameter_prior=eta_regularization(eta,penalty,precision,center);
     score.update_objective();return score;
-}
-// Snapshot for optional replicas only. Unknown headroom disables the batch.
-std::uint64_t detail::rescue_available_memory() {
-#if defined(__APPLE__)
-    const auto host=mach_host_self();
-    vm_statistics64_data_t stats{};
-    mach_msg_type_number_t count=HOST_VM_INFO64_COUNT;
-    const auto status=host_statistics64(host,HOST_VM_INFO64,reinterpret_cast<host_info64_t>(&stats),&count);
-    mach_port_deallocate(mach_task_self(),host);
-    if(status==KERN_SUCCESS)
-        return (std::uint64_t{stats.free_count}+stats.inactive_count)*vm_page_size;
-#elif defined(__linux__)
-    const auto pages=sysconf(_SC_AVPHYS_PAGES),bytes=sysconf(_SC_PAGESIZE);
-    if(pages<=0 || bytes<=0) return 0;
-    const auto page_bytes=static_cast<std::uint64_t>(bytes);
-    const auto available=static_cast<std::uint64_t>(pages)*page_bytes;
-    struct rlimit limit{};
-    if(getrlimit(RLIMIT_AS,&limit)!=0) return 0;
-    if(limit.rlim_cur==RLIM_INFINITY) return available;
-    // The first statm field counts virtual pages, including nonresident mappings.
-    auto* statm=std::fopen("/proc/self/statm","r");
-    if(!statm) return 0;
-    unsigned long long mapped_pages=0;
-    const auto fields=std::fscanf(statm,"%llu",&mapped_pages);
-    std::fclose(statm);
-    if(fields!=1) return 0;
-    return rescue_memory_headroom(available,limit.rlim_cur,mapped_pages,page_bytes);
-#endif
-    return 0;
 }
 
 namespace {
@@ -3236,7 +3200,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 const auto branches=current.nodes.size()-1;
                 const auto affordable=(options.max_evaluations-result.evaluations)/branches/2;
                 const auto width=detail::rescue_width(options.spr_scoring_workers,std::min(rescue.size(),affordable),
-                    taxa,seq.pattern_count(),seq.current_substitution().states,detail::rescue_available_memory());
+                    taxa,seq.pattern_count(),seq.current_substitution().states,detail::available_workspace_bytes());
                 if(!width) return 0;
                 std::size_t label_bytes=0;
                 for(const auto& node:current.nodes) {

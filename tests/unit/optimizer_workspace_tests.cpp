@@ -59,12 +59,12 @@ void check_difference_batches() {
 }
 
 void check_rescue_dispatch() {
-    using aioi::detail::rescue_memory_headroom;
+    using aioi::detail::workspace_headroom;
     using aioi::detail::rescue_width;
     constexpr auto gib=1ULL<<30;
     constexpr auto plenty=128*gib;
     constexpr auto page=4096ULL;
-    const auto headroom=rescue_memory_headroom(plenty,40*gib,8*gib/page,page);
+    const auto headroom=workspace_headroom(plenty,40*gib,8*gib/page,page);
     expect(headroom==32*gib && rescue_width(8,8,10000,768,20,headroom)==2,
            "Eight-worker 10k LG+R4 rescue refused with ample memory");
     expect(rescue_width(8,8,10000,1536,4,headroom)==2,
@@ -73,12 +73,12 @@ void check_rescue_dispatch() {
            !rescue_width(8,8,10000,1536,4,15*gib) &&
            !rescue_width(8,8,10000,2048,20,plenty),
            "Large rescue exceeded its share of available memory");
-    const auto limited=rescue_memory_headroom(plenty,24*gib,10*gib/page,page);
+    const auto limited=workspace_headroom(plenty,24*gib,10*gib/page,page);
     expect(limited==14*gib && !rescue_width(8,8,10000,768,20,limited) &&
            !rescue_width(8,8,10000,1536,4,limited) &&
-           rescue_memory_headroom(6*gib,40*gib,8*gib/page,page)==6*gib &&
-           !rescue_memory_headroom(plenty,8*gib,8*gib/page,page) &&
-           !rescue_memory_headroom(plenty,8*gib,std::numeric_limits<std::uint64_t>::max(),page),
+           workspace_headroom(6*gib,40*gib,8*gib/page,page)==6*gib &&
+           !workspace_headroom(plenty,8*gib,8*gib/page,page) &&
+           !workspace_headroom(plenty,8*gib,std::numeric_limits<std::uint64_t>::max(),page),
            "Rescue ignored address space already mapped or physical memory pressure");
     expect(rescue_width(8,32,10000,472,20,plenty)==2 &&
            rescue_width(16,8,10000,768,4,plenty)==4 &&

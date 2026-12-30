@@ -620,7 +620,7 @@ void ordered_branch_rescue(unsigned tips,bool dna,bool spr,unsigned threads) {
     // branch rescues can contribute to this concurrency on an ordered build.
 #if defined(__aarch64__) && defined(__apple_build_version__) && __clang_major__==21 && \
     defined(NDEBUG) && defined(__OPTIMIZE__) && !defined(__FAST_MATH__)
-    if(!__has_feature(address_sanitizer) && detail::rescue_available_memory()>(2ULL<<30) &&
+    if(!__has_feature(address_sanitizer) && detail::available_workspace_bytes()>(2ULL<<30) &&
        parallel.spr_scoring_workers_used!=threads/detail::rescue_team_size)
         throw std::runtime_error("Eligible ordered rescue was not dispatched");
 #endif

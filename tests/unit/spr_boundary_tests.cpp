@@ -1543,16 +1543,22 @@ void source_generation(Tree tree,const Patterns& patterns,std::span<const SprMov
     Filtered reference;
     {
         Probe fault(Probe::source,nodes,sites);
+        fault.try_dense=true;
+        fault.dense_available=0;
         reference=batch.filter(moves,second).value();
         check(reference,second);
-        require(fault.denied && !fault.full_hits && fault.restored_sites,"Source allocation displaced cut reuse");
+        require(fault.denied && !fault.dense_bytes && !fault.full_hits && fault.restored_sites,
+                "Source allocation displaced cut reuse");
     }
     {
         Probe fault(Probe::source_worker,nodes,sites);
+        fault.try_dense=fault.deny_dense=true;
+        fault.dense_available=std::numeric_limits<std::size_t>::max();
         bool failed=false;
         try {(void)batch.filter(moves,first);}
         catch(const std::bad_alloc&) {failed=true;}
-        require(failed && fault.full_builds && !fault.full_hits,"Missing incomplete source dispatch");
+        require(failed && fault.dense_bytes && fault.source_bytes && fault.full_builds && !fault.full_hits,
+                "Missing incomplete source dispatch after dense fallback");
     }
     {
         Probe stop(Probe::none,nodes,sites);
@@ -1664,7 +1670,44 @@ void many_core_panels() {
             if(lg && (width==8 || width==16))
                 skewed_transfer_panel(batch,moves,exact,nodes,sites,width,skewed);
         }
-        if(lg) source_generation(x.tree,patterns,moves,exact.front());
+        if(lg) {
+            source_generation(x.tree,patterns,moves,exact.front());
+            // Force the large layout on this smaller alignment. Stop after
+            // a completed block, resume and interleave a planned pass that
+            // must leave the stored projections untouched.
+            SprSequenceLikelihood batch(x.tree,patterns,model,0,8);
+            require(batch.enable_transfer_lg_screen(),"Missing dense transfer guard");
+            check(batch.filter(moves,floors).value(),control[0]);
+            std::size_t built=0;
+            {
+                Probe stop(Probe::none,nodes,sites);
+                stop.try_dense=true;
+                stop.dense_available=std::numeric_limits<std::size_t>::max();
+                CpuBudget wall({},process_cpu_seconds,1.,[] {return Probe::active->dense_builds?2.:0.;});
+                require(!batch.filter(moves,floors) && CpuBudget::expired() && stop.dense_bytes &&
+                        !stop.source_bytes && stop.dense_builds==1,"Dense source interruption missed");
+                built=stop.dense_builds;
+            }
+            const auto blocks=(sites+7)/8;
+            {
+                Probe resumed(Probe::none,nodes,sites);
+                check(batch.filter(moves,floors).value(),control[1]);
+                require(!resumed.dense_bytes && resumed.dense_builds+built==blocks && resumed.dense_hits>built,
+                        "Dense retry failed to complete and reuse the published blocks");
+            }
+            {
+                MemoryPlan plan;
+                plan.limit=std::numeric_limits<std::size_t>::max();
+                MemoryBudget budget(plan);
+                Probe planned(Probe::none,nodes,sites);
+                check(batch.filter(moves,floors).value(),{});
+                require(!planned.dense_hits && !planned.dense_builds,"Planned panel borrowed a dense source");
+            }
+            Probe warm(Probe::none,nodes,sites);
+            check(batch.filter(moves,floors).value(),control[1]);
+            require(!warm.dense_bytes && !warm.dense_builds && warm.dense_hits>blocks,
+                    "Dense source blocks did not survive an explicit plan");
+        }
         // Exercise the native branch fit and the actual positive-transfer
         // dispatcher. Fund the long scan but stop after a short readout.
         const auto prefix_search=[&](unsigned width) {
