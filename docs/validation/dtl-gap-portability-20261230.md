@@ -61,7 +61,21 @@ digests for the three boundary executables follow in order.
 - Mac views `4dd33831069e2ac352bb24da4213c81754b9839fa08f14786660c9d401221628`
 - Mac intervals `c2d60770a044d71f40ee3f77e2bf6f9be5c6258d1bffcae2d18e60c11e9f20c0`
 
-A separate Ubuntu arm64 GCC 13 sanitizer build exceeded both
-the stream and boundary CTest limits. Its uncapped direct stream
-test is still running at this checkpoint. The Clang result does
-not establish a pass on GCC.
+## GCC 13 sanitizer follow-up on Ubuntu arm64
+
+The original ASan and UBSan CTest run timed out on both
+`spr_stream_correctness` (1,500.14 s) and `spr_boundary` (4,200.19 s).
+The direct recheck uses a separate GCC 13.3 build with `-O1 -g1`.
+The sources under src, include, cmake and tests and the top-level
+CMake file match `8baed440` except for `src/sequence/likelihood.cpp`
+and `tests/unit/sequence_branch_tests.cpp`, which match `4737fab8`.
+
+Running `aioi_spr_stream_tests` directly passed all 1,548,957 checks
+of candidate layouts, order, deduplication, lengths and search
+states in 23,049.115 s. Its SHA-256 is
+`4abb892bd1da6bc53b64887d384b61dfe9ec848fe6459f2b6dca297b314b51d5`.
+The direct boundary binary started at 10:52 JST on 30 December.
+Its SHA-256 is
+`32622eef85ffd3653914c14b16dc0243e8198765882b04c881fc6358c69de50c`.
+The boundary outcome remains open at this checkpoint. Neither
+direct run changes the recorded CTest timeouts.
