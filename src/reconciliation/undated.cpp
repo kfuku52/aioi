@@ -2019,7 +2019,7 @@ struct detail::SprDtlNeighborhood::Workspace {
         auto it = entry.changes.begin();
         for (std::size_t i = 0; i < states; ++i) {
             const auto old = it != entry.changes.end() && it->first == i ? (it++)->second : base[i];
-            if (!(std::abs(current.values[i] - old) <= 1.e-12 * old))
+            if (!(std::abs(current.values[i] - old) <= 1.e-10 * old))
                 return false;
         }
         return true;

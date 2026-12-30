@@ -1,3 +1,15 @@
+## 30 December 2026 JST · Transfer graft adjoints · 0.1.74-dev
+
+[Extend bounded rejoin and verify x86 adjoints](validation/dtl-adjoint-20261230.md)
+for positive-transfer SPR. M4/M6, parts of RQ-05–06, RQ-08–12, RQ-14
+and RQ-20. Two full Linux score-stream comparisons reduced elapsed
+time by 18.72% and a further 12.46% on separate baselines. Maximum
+absolute differences were 8.731e-11 and 7.276e-12. Exclusive search
+time fell in all eight paired 10k runs. Overall GTR+R4 elapsed fell
+2.54% and LG+R4 elapsed rose 6.60%. All capped scores, search traces
+and trees agreed. Each build passed 121/121 Mac, 92/92 Shirokane
+and 560/560 fresh controls. Two Mac sanitizer tests also passed.
+
 ## 30 December 2026 JST · Published build to shared DTL paths · 0.1.74-dev
 
 [Eight paired Shirokane runs](validation/published-10k-20261230.md)

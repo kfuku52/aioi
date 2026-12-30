@@ -36,7 +36,7 @@ private:
     std::vector<long double> total_gain_,node_gain_,left_gain_,right_gain_,denominator_;
     mutable std::vector<long double> node_source_,left_source_,right_source_,incoming_;
     mutable std::vector<double> original_rhs_;
-    struct ArmPrecisionTrial {
+    struct PrecisionWork {
         using DD=std::array<double,2>;
         std::vector<DD> inverse_diagonal,inverse_fork_pivot;
         std::vector<double> solution;
@@ -44,14 +44,15 @@ private:
         std::vector<Gain> compact;
         bool eligible=true;
     };
-    mutable std::shared_ptr<ArmPrecisionTrial> arm_precision_;
-    ArmPrecisionTrial& arm_work() const;
-    ArmPrecisionTrial& graft_work() const;
+    mutable std::shared_ptr<PrecisionWork> precision_work_;
+    PrecisionWork& arm_work() const;
+    PrecisionWork& graft_work() const;
     bool graft_proposal(std::vector<double>&) const;
     bool arm_round_certified(std::vector<double>&,double,bool) const;
     std::array<double,4> residual_coefficients_{};
     void solve_impl(std::vector<double>&,double,bool verify_residual) const;
     bool nominal_residual_certified(const std::vector<double>&,const std::vector<double>&,double,double,double) const;
+    long double transposed_residual(const std::vector<double>&,const std::vector<double>&) const;
     bool transposed_residual_enclosed(const std::vector<double>&,const std::vector<double>&,double) const;
     bool residual_enclosed(const std::vector<double>&,const std::vector<double>&,double) const;
     bool provably_non_m_matrix(const std::vector<NodeId>& order,

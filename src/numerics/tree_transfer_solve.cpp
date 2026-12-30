@@ -13,6 +13,7 @@
 #include <span>
 #include <cmath>
 #include <limits>
+#include <new>
 
 #if defined(__linux__) && defined(__GNUC__) && !defined(__clang__) && defined(__x86_64__) && \
     defined(__SSE2_MATH__) && FLT_EVAL_METHOD == 0 && FLT_RADIX == 2 && \
@@ -433,9 +434,9 @@ bool dd_rounding_bin(DoubleDouble value,double relative_error) {
     return midpoint_distance-std::abs(low)>high*relative_error;
 }
 }
-TreeTransferSolve::ArmPrecisionTrial& TreeTransferSolve::arm_work() const {
-    if(!arm_precision_ || !arm_precision_.unique()) {
-        ArmPrecisionTrial work;
+TreeTransferSolve::PrecisionWork& TreeTransferSolve::arm_work() const {
+    if(!precision_work_ || !precision_work_.unique()) {
+        PrecisionWork work;
         work.inverse_diagonal.reserve(size_);
         for(double diagonal:diagonal_)
             work.inverse_diagonal.push_back(dd_coefficient(1.L/diagonal,work.eligible));
@@ -443,9 +444,9 @@ TreeTransferSolve::ArmPrecisionTrial& TreeTransferSolve::arm_work() const {
         for(const auto& fork:forks_)
             work.inverse_fork_pivot.push_back(dd_coefficient(1.L/denominator_[fork.id],work.eligible));
         if(work.eligible) work.solution.resize(size_);
-        arm_precision_=std::make_shared<ArmPrecisionTrial>(std::move(work));
+        precision_work_=std::make_shared<PrecisionWork>(std::move(work));
     }
-    return *arm_precision_;
+    return *precision_work_;
 }
 bool TreeTransferSolve::arm_round_certified(std::vector<double>& result,double tolerance,bool audit) const {
     timing_count(TimingCounter::arm_dd_attempts);
@@ -712,18 +713,42 @@ std::vector<double> TreeTransferSolve::positive_witness(double margin) const {
     for(auto id:leaves_) check(id,0.);
     return h;
 }
+#if AIOI_ARM_DD_TRANSFER || AIOI_X86_NOMINAL_RESIDUAL
+TreeTransferSolve::PrecisionWork& TreeTransferSolve::graft_work() const {
 #if AIOI_ARM_DD_TRANSFER
-TreeTransferSolve::ArmPrecisionTrial& TreeTransferSolve::graft_work() const {
     auto& work=arm_work();
+#else
+    // Copies can share a factorization but must not write each other's
+    // scratch. Publish the reciprocal tables only after all allocations.
+    if(!precision_work_ || !precision_work_.unique()) {
+        auto fresh=std::make_shared<PrecisionWork>();
+        fresh->inverse_diagonal.reserve(size_);
+        for(double d:diagonal_) fresh->inverse_diagonal.push_back({1./d,0.});
+        fresh->inverse_fork_pivot.reserve(forks_.size());
+        for(const auto& f:forks_)
+            fresh->inverse_fork_pivot.push_back({1./static_cast<double>(denominator_[f.id]),0.});
+        fresh->solution.resize(size_);
+        precision_work_=std::move(fresh);
+    }
+    auto& work=*precision_work_;
+#endif
     auto& gain=work.compact;
-    if(gain.empty()) {
+    if(gain.empty() && work.eligible) {
         gain.reserve(size_);
-        for(std::size_t i=0;i<size_;++i)
+        for(std::size_t i=0;i<size_;++i) {
+            if(std::max({node_gain_[i],total_gain_[i],left_gain_[i],right_gain_[i]})>
+               std::numeric_limits<double>::max()) {
+                work.eligible=false;
+                break;
+            }
             gain.push_back({static_cast<double>(node_gain_[i]),static_cast<double>(total_gain_[i]),
                             static_cast<double>(left_gain_[i]),static_cast<double>(right_gain_[i])});
+        }
     }
     return work;
 }
+#endif
+#if AIOI_ARM_DD_TRANSFER
 namespace {
 // Graft vectors are nonnegative. Min/max propagate NaNs. Invalid
 // vectors request the usual checked solve, including on the scalar tail.
@@ -799,17 +824,35 @@ void TreeTransferSolve::solve_graft_inplace(std::vector<double>& rhs) const {
 }
 
 std::vector<double> TreeTransferSolve::solve_graft_transposed(const std::vector<double>& rhs) const {
+#if AIOI_ARM_DD_TRANSFER || AIOI_X86_NOMINAL_RESIDUAL
 #if AIOI_ARM_DD_TRANSFER
     static const bool enabled=std::getenv("AIOI_TEST_ARM_TRANSPOSE_RESIDUAL")==nullptr;
-    if(enabled && size_>=1023 && rhs.size()==size_ && !MemoryBudget::current() && normal_arm_fp_environment()) {
-        auto& work=graft_work();
+    const bool use_compact=enabled && size_>=1023 && normal_arm_fp_environment();
+#else
+    const bool use_compact=size_>=1023 && size_<=4095 && normal_residual_fp_environment();
+#endif
+    if(use_compact && rhs.size()==size_ && !MemoryBudget::current()) {
+        PrecisionWork* scratch;
+        try { scratch=&graft_work(); }
+        catch(const std::bad_alloc&) { return solve_transposed(rhs); }
+        auto& work=*scratch;
         if(!work.eligible) return solve_transposed(rhs);
         const auto& gain=work.compact;
         auto& incoming=original_rhs_;
         incoming.resize(size_);
+#if AIOI_ARM_DD_TRANSFER
         const double norm=graft_maximum(rhs);
         if(norm<1.e-100) return solve_transposed(rhs);
         for(std::size_t i=0;i<size_;++i) incoming[i]=gain[i].node*rhs[i];
+#else
+        double norm=0.;
+        for(std::size_t i=0;i<size_;++i) {
+            if(!(rhs[i]>=0.) || !std::isfinite(rhs[i])) return solve_transposed(rhs);
+            norm=std::max(norm,rhs[i]);
+            incoming[i]=gain[i].node*rhs[i];
+        }
+        if(norm<1.e-100) return solve_transposed(rhs);
+#endif
         for(const auto& f:forks_)
             incoming[f.id]+=gain[f.id].right*incoming[f.left]+gain[f.id].left*incoming[f.right];
         std::vector<double> result(size_);
@@ -830,13 +873,21 @@ std::vector<double> TreeTransferSolve::solve_graft_transposed(const std::vector<
         for(auto id:leaves_)
             result[id]=(rhs[id]+result[id]+total[id])*work.inverse_diagonal[id][0];
         node_source_.resize(size_);left_source_.resize(size_);
-        // Require the original residual enclosure before using this
-        // lower precision proposal. Fallback solves redo the whole RHS.
+#if AIOI_ARM_DD_TRANSFER
         timing_count(TimingCounter::arm_transpose_checks);
         if(transposed_residual_enclosed(result,rhs,1.e-12*norm)) {
             timing_count(TimingCounter::arm_transpose_certified);
             return result;
         }
+#else
+        // Reapply the original A^T in extended precision with tenfold
+        // headroom. Only a graft proposal may use this rounded solution.
+        timing_count(TimingCounter::spr_x86_adjoint_checks);
+        if(transposed_residual(result,rhs)<=1.e-13*norm) {
+            timing_count(TimingCounter::spr_x86_adjoint_certified);
+            return result;
+        }
+#endif
     }
 #endif
     return solve_transposed(rhs);
@@ -891,11 +942,20 @@ std::vector<double> TreeTransferSolve::solve_transposed(const std::vector<double
         }
     }
 #endif
+    const auto residual=transposed_residual(result,rhs);
+    if(!std::isfinite(residual)) throw Error(ExitCode::numerical,"Nonfinite transposed tree-transfer residual");
+    if(residual>tolerance*std::max(norm,1e-100))
+        throw Error(ExitCode::numerical,"Transposed tree-transfer residual exceeds tolerance");
+    return result;
+}
+
+long double TreeTransferSolve::transposed_residual(const std::vector<double>& result,
+                                                  const std::vector<double>& rhs) const {
     // A^T applies the donor-specific transfer coefficient before summing
     // across incomparable species. The directed child couplings originate
     // at the parent, including when the two sisters have different weights.
-    auto& sums=node_adjoint;
-    auto& parent_term=total_adjoint;
+    auto& sums=node_source_;
+    auto& parent_term=left_source_;
     for(auto id:leaves_) sums[id]=static_cast<long double>(recipient_[id])*result[id];
     for(const auto& f:forks_)
         sums[f.id]=static_cast<long double>(recipient_[f.id])*result[f.id]+sums[f.left]+sums[f.right];
@@ -904,8 +964,8 @@ std::vector<double> TreeTransferSolve::solve_transposed(const std::vector<double
     long double residual=0.;
     auto check=[&](NodeId id) {
         const auto v=static_cast<long double>(diagonal_[id])*result[id]-parent_term[id]-sums[id]-rhs[id];
-        if(!std::isfinite(v)) throw Error(ExitCode::numerical,"Nonfinite transposed tree-transfer residual");
-        residual=std::max(residual,std::abs(v));
+        if(!std::isfinite(v)) residual=std::numeric_limits<long double>::infinity();
+        else residual=std::max(residual,std::abs(v));
     };
     for(auto it=forks_.rbegin();it!=forks_.rend();++it) {
         const auto id=it->id,l=it->left,r=it->right;
@@ -916,20 +976,18 @@ std::vector<double> TreeTransferSolve::solve_transposed(const std::vector<double
         parent_term[r]=static_cast<long double>(right_[id])*result[id];
     }
     for(auto id:leaves_) check(id);
-    if(residual>tolerance*std::max(norm,1e-100))
-        throw Error(ExitCode::numerical,"Transposed tree-transfer residual exceeds tolerance");
-    return result;
+    return residual;
 }
 
 std::size_t TreeTransferSolve::working_memory_bytes() const {
     std::size_t bytes=sizeof(*this)+leaves_.capacity()*sizeof(NodeId)+forks_.capacity()*sizeof(Fork);
     for(const auto* vector:std::array<const std::vector<double>*,5>{&diagonal_,&left_,&right_,&recipient_,&original_rhs_}) bytes+=vector->capacity()*sizeof(double);
     for(const auto* vector:std::array<const std::vector<long double>*,9>{&total_gain_,&node_gain_,&left_gain_,&right_gain_,&denominator_,&node_source_,&left_source_,&right_source_,&incoming_}) bytes+=vector->capacity()*sizeof(long double);
-    if(arm_precision_) {
-        const auto& work=*arm_precision_;
-        bytes+=work.compact.capacity()*sizeof(ArmPrecisionTrial::Gain);
-        bytes+=sizeof(ArmPrecisionTrial)+work.solution.capacity()*sizeof(double);
-        bytes+=(work.inverse_diagonal.capacity()+work.inverse_fork_pivot.capacity())*sizeof(ArmPrecisionTrial::DD);
+    if(precision_work_) {
+        const auto& work=*precision_work_;
+        bytes+=work.compact.capacity()*sizeof(PrecisionWork::Gain);
+        bytes+=sizeof(PrecisionWork)+work.solution.capacity()*sizeof(double);
+        bytes+=(work.inverse_diagonal.capacity()+work.inverse_fork_pivot.capacity())*sizeof(PrecisionWork::DD);
     }
     return bytes;
 }

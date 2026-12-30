@@ -4,6 +4,7 @@
 #include "aioi/search.hpp"
 #include "aioi/error.hpp"
 #include "aioi/timing.hpp"
+#include "aioi/memory.hpp"
 #include <algorithm>
 #include <cmath>
 #include <iostream>
@@ -138,6 +139,36 @@ void transposed_known_solution() {
         compare(copy.solve_graft_transposed(b),ref,1.e-12);
         compare(system.solve_transposed(b),ref,1.e-12);
     }
+    const auto attempts=[&] {
+        return timing.counters()[static_cast<std::size_t>(aioi::TimingCounter::spr_x86_adjoint_checks)];
+    };
+    const auto accepted_proposals=[&] {
+        return timing.counters()[static_cast<std::size_t>(aioi::TimingCounter::spr_x86_adjoint_certified)];
+    };
+    const auto before=attempts();
+    if(before) expect(before==6 && accepted_proposals()==6,"Unexpected graft adjoint eligibility");
+    {
+        aioi::MemoryPlan plan;
+        plan.limit=std::numeric_limits<std::size_t>::max();
+        aioi::MemoryBudget budget(plan);
+        std::vector<double> b(n,1.);
+        expect(system.solve_graft_transposed(b)==system.solve_transposed(b),
+               "Explicit memory plan changed the checked adjoint");
+        expect(attempts()==before,"Explicit memory plan used the optional adjoint");
+    }
+    // The rounded reciprocal of 49 makes this exact power of two
+    // miss by one ulp. Its residual requires a fresh extended solve.
+    std::vector<double> d(n,1.),l(n),zero(n),b(n);
+    const auto child=tree.nodes[tree.root].children.front();
+    d[child]=49.;
+    b[tree.root]=1.;
+    l[tree.root]=49.*0x1p20;
+    const aioi::detail::TreeTransferSolve amplified(tree,d,l,zero,zero);
+    const auto result=amplified.solve_graft_transposed(b);
+    expect(result[child]==0x1p20 && result==amplified.solve_transposed(b),
+           "Uncertified graft adjoint escaped residual replay");
+    if(before) expect(attempts()==before+1 && accepted_proposals()==before,
+                      "The amplified adjoint did not exercise residual replay");
 }
 }
 int main() {try {
