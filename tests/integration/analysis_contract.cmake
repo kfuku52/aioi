@@ -396,6 +396,17 @@ set(examples "${AIOI_SOURCE_DIR}/examples")
 set(scale_trees --species-tree "${examples}/species.nwk" --gene-tree "${examples}/initial_gene.nwk"
     --mapping "${examples}/gene_to_species.tsv")
 set(scale_dna ${scale_trees} --alignment "${examples}/family.dna.fasta" --datatype dna)
+
+# Model transfer is ML-only, even when fixed FreeRate values are missing.
+set(transfer_cmd infer ${scale_dna} --reconciliation DTLX --model GTR+R4)
+set(r4_start "GTR{2,4,6,8,10,2}+F+R4{1,4,2,3,3,2,4,1}")
+file(WRITE "${work}/start.model" "${r4_start}\n")
+expect_exit(3 ${transfer_cmd} --parameter-mode fixed --initial-model-file "${work}/start.model")
+expect_exit(3 ${transfer_cmd} --parameter-mode fixed --initial-model "${r4_start}")
+expect_exit(2 ${transfer_cmd} --initial-model "${r4_start}" --free-rate-rates 1,2,3,4 --free-rate-weights 1,1,1,1)
+expect_exit(2 ${transfer_cmd} --initial-model-file "${work}/start.model" --gamma-shape 1)
+expect_exit(2 ${transfer_cmd} --parameter-mode fixed --dtl-parameters "${work}/dtl.json" --x-rate fixed:0.1)
+
 set(scale_on infer ${scale_dna} --freerate-scale-step on --reconciliation DTLX)
 foreach(model IN ITEMS GTR+G4 GTR+R3 GTR+R4+I HKY+R4)
     expect_exit(3 ${scale_on} --model ${model})

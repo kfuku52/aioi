@@ -65,6 +65,7 @@ struct AnalysisOptions {
     // Consulted only when no explicit fraction was supplied.
     bool use_default_dtlx_boundary_wall_fraction=true;
     bool gzip=false;
+    bool monitor_signals=false;
 };
 int run_analysis(const AnalysisOptions&,bool infer);
 }

@@ -1,3 +1,4 @@
+#include "aioi/likelihood.hpp"
 #include "aioi/history.hpp"
 #include "aioi/history_io.hpp"
 #include <random>
@@ -146,6 +147,71 @@ Candidate exhaustive(const Tree& s,const QualityResult& q,const std::map<std::st
     return result;
 }
 
+void verify_correspondence(const Tree& s,const Tree& g,const History& r,DtlParameters p,
+                           const std::string& origin,double eta) {
+    const auto document=parse_json(history_document_json(s,g,r,p,origin,true,eta,"DTLX"));
+    const auto& table=document.at("annotations").at("branch_correspondence");
+    const auto& rows=table.at("rows").array();
+    const auto& events=document.at("reconciliations").array()[0].at("events").array();
+    require(rows.size()==events.size()+r.blocks.size() && table.at("support").string()=="not_evaluated",
+            "Missing representative branch rows");
+    const auto& h=r.latent_tree;
+    const auto hi=detail::derivation_node_ids(h,"H"),gi=detail::derivation_node_ids(g,"G");
+    auto descendants=[](const Tree& tree,const auto& ids) {
+        std::map<std::string,std::set<std::string>> leaves;
+        for(auto n:postorder(tree)) {
+            if(tree.nodes[n].leaf()) leaves[ids[n]].insert(tree.nodes[n].label);
+            for(auto c:tree.nodes[n].children)
+                leaves[ids[n]].insert(leaves[ids[c]].begin(),leaves[ids[c]].end());
+        }
+        return leaves;
+    };
+    const auto hl=descendants(h,hi),gl=descendants(g,gi);
+    std::set<std::string> lost,added;
+    for(std::size_t i=0;i<rows.size();++i) {
+        const auto& row=rows[i];
+        require(row.at("conditional_probability").null() && !row.at("empty_observation_is_loss").boolean(),
+                "Representative history asserted a probability or loss");
+        if(i>=events.size()) {
+            require(row.at("relation").string()=="G_only_X1" && row.at("H").null() && row.at("S").null() &&
+                row.at("event_id").null() && row.at("G_position").string()=="edge","Invented event on G-only clade");
+            added.insert(row.at("x1_block").string());
+            continue;
+        }
+        const auto& event=events[i];
+        require(row.at("event_id").string()==event.at("id").string() &&
+                row.at("S").string()==event.at("upper_node").string() &&
+                row.at("H").string()==event.at("lower_node").string(),"Broken branch/event join");
+        if(row.at("G").null()) {
+            require(row.at("relation").string()=="H_only_X1" && row.at("H_position").string()=="edge",
+                    "Unmatched H mistaken for G");
+            lost.insert(row.at("x1_block").string());
+        } else {
+            require(row.at("relation").string()=="exact_descendants" &&
+                    hl.at(row.at("H").string())==gl.at(row.at("G").string()),"Inexact clade identity");
+        }
+        if(!i) {
+            require(row.at("G_parent").null() && row.at("H_parent").null() &&
+                row.at("G_position").string()=="root" && row.at("H_position").string()=="root","Root treated as an edge");
+            continue;
+        }
+        const auto& e=r.events[i-1];
+        const bool transfer=e.kind==HistoryKind::transfer || e.kind==HistoryKind::hidden_transfer;
+        if(transfer) {
+            const bool t1=e.kind==HistoryKind::hidden_transfer;
+            require(row.at("event_type").string()==(t1?"T1":"T2") &&
+                row.at("donor_S").string()==event.at("donor_node").string() &&
+                row.at("recipient_S").string()==event.at("recipient_node").string() &&
+                row.at("recipient_H").string()==event.at("recipient_lower_node").string() &&
+                (t1?row.at("donor_H").null():row.at("donor_H").string()==hi[e.genes[0]]),
+                "Reversed donor, recipient or observed lineage");
+        }
+        require(row.at("empty_S").dump()==event.at("annotations").at("marginalized_species").dump(),
+                "Unobserved boundary not retained");
+    }
+    require(lost==added && lost.size()==r.blocks.size(),"X1 changes not paired");
+}
+
 void differential() {
     const auto s=parse_newick("(((A,B),C),(D,(E,F)));",true);
     const auto g=parse_newick("(((a,b),(c,d)),((e,f),(g,h)));",false);
@@ -174,6 +240,7 @@ void differential() {
                 }
             }
             if(transfer>0 && mixed>0) x+=static_cast<unsigned>(r.blocks.size());
+            if(within==mixed) verify_correspondence(s,g,r,rates,origin,mixed);
             require(path==expected.path && expected.weight==r.log_unconditional,"Ordered exhaustive winner mismatch");
             require(detail::traceback_history_scopes(s,q,m,rates,origin,true,g,within,mixed,r.cells).log_weight==r.log_weight,
                     "Exact logical cell limit did not admit history");
@@ -236,6 +303,8 @@ void large_history() {
 }
 
 void large_json() {
+    require(detail::json_delimiters(R"({"a":[",[{\"","\\",0]})")==4,
+            "Miscounted escaped JSON string delimiters");
     // Exercise the large-container path without constructing millions of
     // nodes. Delimiters and escaped quotes inside strings are not separators.
     const std::string pad(16*1024*1024,' ');
@@ -249,6 +318,14 @@ void large_json() {
         detail::parse_history_json(text);
         throw std::runtime_error("Accepted duplicate key in large saved run");
     } catch(const Error& e) {require(e.code()==ExitCode::input,"Wrong large JSON error");}
+    // Keep the real container ceiling ahead of parsing or allocating rows.
+    text="[\"\\\"\"";
+    for(unsigned i=0;i<16000000;++i) text+=",0";
+    text+=pad+"]";
+    try {
+        detail::parse_history_json(text);
+        throw std::runtime_error("Large JSON bypassed the value ceiling");
+    } catch(const Error& e) {require(e.code()==ExitCode::resource,"Wrong large array error");}
 }
 }
 int main(int argc,char**)try{
@@ -326,6 +403,35 @@ std::size_t cases=0,blocks=0,transfers=0;double max_error=0;
  }
  auto bad=r;bad.events.pop_back();try{aioi::replay_history(s,q,m,p,"uniform",true,g,.67,bad);throw std::runtime_error("accepted missing event");}catch(const aioi::Error&){}
  // Malformed public wire payloads must reject before indexed access.
+ auto reject_document=[&](const aioi::Tree& species,const aioi::Tree& observed,const aioi::History& history,const char* reason) {
+  try {aioi::history_document_json(species,observed,history,p,"uniform",true,.67,"DTLX");}
+  catch(const aioi::Error& e){require(e.code()==aioi::ExitCode::input,"wrong document reference error");return;}
+  throw std::runtime_error(reason);
+ };
+ for(auto id:{s.root,static_cast<aioi::NodeId>(s.nodes.size())}) {
+  auto altered=r;
+  auto leaf=std::find_if(altered.events.begin(),altered.events.end(),[](const auto& e){return e.kind==aioi::HistoryKind::leaf;});
+  require(leaf!=altered.events.end(),"Missing leaf fixture");
+  leaf->marginalized=id;
+  reject_document(s,g,altered,"Leaf accepted a marginalized branch");
+  leaf->marginalized=aioi::absent_node;
+  leaf->states[0]=id;
+  reject_document(s,g,altered,"Leaf accepted a species child");
+  leaf->states[0]=aioi::absent_node;
+  leaf->genes[1]=g.root;
+  reject_document(s,g,altered,"Leaf accepted a gene child");
+ }
+ {
+  auto species=s,observed=g;
+  auto altered=r;
+  species.root=aioi::absent_node;
+  reject_document(species,g,r,"Invalid species root");
+  observed.nodes[observed.root].children[0]=aioi::absent_node;
+  reject_document(s,observed,r,"Invalid observed child");
+  auto& h=altered.latent_tree;
+  h.nodes[h.nodes[h.root].children[0]].parent=h.nodes.size();
+  reject_document(s,g,altered,"Invalid latent parent");
+ }
  for(unsigned mutation=0;mutation<4;++mutation){auto malformed=r;if(mutation==0)malformed.origin=aioi::absent_node;else if(mutation==1)malformed.events[0].gene=aioi::absent_node;else if(mutation==2){aioi::HistoryBlock b;b.source=aioi::absent_node;malformed.blocks.push_back(b);}else malformed.events[0].kind=static_cast<aioi::HistoryKind>(999);
  try{aioi::history_document_json(s,g,malformed,p,"uniform",true,.67,"DTLX");throw std::runtime_error("serialized malformed history");}catch(const aioi::Error& e){require(e.code()==aioi::ExitCode::input,"wrong malformed document exit");}}
  auto missing_quality=q;missing_quality.species.erase("A");try{aioi::replay_history(s,missing_quality,m,p,"uniform",true,g,.67,r);throw std::runtime_error("accepted missing replay quality");}catch(const aioi::Error&){}

@@ -1,6 +1,7 @@
 #pragma once
 #include <map>
 #include <string>
+#include <string_view>
 #include <variant>
 #include <vector>
 namespace aioi {
@@ -13,4 +14,10 @@ struct Json {
  std::string dump()const;
 };
 Json parse_json(const std::string&);
+namespace detail {
+// Also recorded by best-effort sampling when a retained feature is too large.
+inline constexpr char json_size_error[]="JSON exceeds 32 MiB ceiling";
+// Count opening containers and separators outside strings before parsing.
+std::size_t json_delimiters(std::string_view);
+}
 }

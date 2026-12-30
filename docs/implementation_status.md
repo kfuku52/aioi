@@ -1,3 +1,75 @@
+## 30 December 2026 JST · aioi 0.1.76-dev
+
+M4/M6, parts of RQ-05–07, RQ-10–12, RQ-14, RQ-17 and RQ-20–21.
+[DTLX sampling and recovery](dtlx_support.md) covers explicit event and
+empty-boundary support with RAM budgets for constant undated fits,
+verified `support --run` replay from plain or gzip records, and the
+[representative S/H/G correspondence table](file_formats.md).
+The table labels X1-only clades, directed transfers and empty sides.
+Sampling estimates are separate from the representative history.
+
+- Final Release checks passed on Apple Clang 21 arm64 with 96/96 native
+  tests in 228.94 s and 127/127 with reference tests and benchmark
+  targets enabled in 339.19 s. A separate local Ubuntu 24.04 arm64
+  container with GCC 13.3 passed 90/90 native tests in 554.50 s and
+  installed the CLI. The reference suite caught a change to validation
+  order. Fixed-parameter initial model transfer again exits 3 for inline
+  and file arguments. The ordinary native suite now checks both forms.
+- Linux fork and exec tests exposed inherited parent RSS in `ru_maxrss`.
+  Budget checks, progress and run records now use the current image's
+  `VmHWM` where available. A launcher with 256 MiB of touched memory
+  started the installed CLI with a 128 MiB replay budget. Both projections
+  and sampling allocations matched direct invocation. The 1 MiB retry
+  was refused. The 40 MiB test still detects a child's own 48 MiB peak
+  after the child unmaps its pages.
+- The installed binary reproduced actual 0.1.75-dev GTR+R4 results for
+  fixed and mixed support roots. Ordinary, 512 MiB and replayed `dtx`
+  reports agreed at seed 19 and 256 draws. Scores, rates, ordered state
+  and tree matched. A zero-draw fit also reproduced both reports on replay.
+  Changed input bytes or a changed rate failed with exit 2. A 1 MiB
+  replay failed with exit 5. None published a support file.
+- In three small fixed-root examples, direct, 256 MiB and replayed
+  sampling agreed over 128 draws. The X1 rotation left one H-only and
+  one G-only clade, with no D or T. T2 votes were 79 for A → C and 45
+  for C → A. With loss rate zero and detection 0.1 for B, all 128 draws
+  had an empty B side. The table kept that boundary separate from loss.
+- The [five-method control](five_method_comparison.md) completed 560/560
+  fresh fits. Tree hashes, objectives, η and metrics matched 0.1.75-dev.
+  All 112 DTLX fits replayed with identical reports and root allocations.
+
+A separate Mac memory check used 50 species, two copies per species,
+100 DNA sites and balanced binary trees. Each copy group followed the
+species topology. The two sequences per species repeated TGCA and TGCC
+25 times. Branch lengths were 0.1. The command used `evaluate`, JC, crown
+origin, fixed D/T/L of 0.1/0.1/0.2, η = 0.1, root diagnostics off and
+fixed-root `dtx` sampling with seed 19 and 256 draws. Replay read the
+budgeted warmup's run. All ordered state digests and both reports agreed.
+An initial four repeats had variable wall times. A second run used one
+warmup per path and 24 rotating repeats on the same machine. Medians
+include process startup and file output. RSS is from `/usr/bin/time -l`.
+
+| Path | Wall ms | Peak RSS MiB |
+| --- | ---: | ---: |
+| 0.1.75-dev, ordinary | 106.84 | 8.609 |
+| 0.1.76-dev, ordinary | 112.40 | 8.625 |
+| 0.1.76-dev, 512 MiB | 113.33 | 7.938 |
+| 0.1.76-dev, 512 MiB replay | 103.17 | 7.281 |
+
+Ordinary evaluation took 5.2% longer than 0.1.75-dev on this small
+case. Budgeting added 0.8% over the new ordinary path. Its warmup
+support estimate of 83.66 MiB included the safety reserve. Replay still
+verifies the fit and samples histories. This fixed evaluation cannot
+estimate the time saved by skipping optimization.
+
+Reuse a completed fit first. A monitored SIGINT or SIGTERM can save a
+verified incumbent for explicit partial replay or a new search. Exact
+optimizer resume, SIGKILL recovery and large-scale performance targets
+remain open. The [memory policy](memory_budget.md) uses conservative
+admission and process peak checks. It does not enforce an OS cap.
+Replay needs the original input bytes at the recorded paths and a
+compatible ordered state. Sampling allows up to 65,536 draws and 2,048
+species nodes.
+
 ## 30 December 2026 JST · aioi 0.1.75-dev
 
 M4/M6, parts of RQ-05–06, RQ-08–12, RQ-14 and RQ-20. The push

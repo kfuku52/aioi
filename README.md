@@ -68,6 +68,18 @@ The inferred tree and reports appear in the current directory as `family.*`.
 [reason the search stopped](docs/guide.md#read-the-results).
 Use a new prefix for each run to keep earlier results.
 
+To sample duplication, directed transfer, X1 and empty observation
+boundaries from this fit, keep the original inputs and use a fresh prefix.
+
+```sh
+build/aioi support --run family.run.json --prefix family-calls \
+  --event-support dtx --support-draws 512 --support-seed 7 --memory-limit 2GiB
+```
+
+This verifies the saved fit and writes `family-calls.support.json` without
+running the search again. See [DTLX support](docs/dtlx_support.md) for
+partial fits, memory planning and representative branch correspondence.
+
 ## Further reading
 
 - [Prepare input files](docs/guide.md#prepare-input-files) and [choose a model](docs/guide.md#choose-a-model)

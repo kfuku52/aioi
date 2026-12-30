@@ -20,6 +20,7 @@ struct MemoryPlan {
     std::size_t patterns=0,block_patterns=0,root_cache=0,inside_cache=0,planned_peak=0;
     std::size_t root_entries=0,inside_entries=0;
     bool streaming=false,auto_cache_enlarged=false;
+    std::size_t support_peak=0;
     std::string json() const;
 };
 MemoryPlan plan_memory(const MemoryRequest&);
@@ -33,6 +34,10 @@ public:
     MemoryBudget& operator=(const MemoryBudget&)=delete;
     const MemoryPlan& plan() const {return plan_;}
     void check() const;
+    void check_peak() const;
+    // Post-search work replaces released workspace. Its baseline includes
+    // everything still resident, including caches and earlier reports.
+    void admit_support(std::size_t baseline,std::size_t additional) const;
     // Bytes available for optional storage beyond the plan and its RSS reserve.
     std::size_t optional_workspace_bytes(std::size_t ceiling) const;
     static const MemoryBudget* current() noexcept;
@@ -42,7 +47,7 @@ public:
     // to the reader. The CLI enforces the limit as it reads each input.
     static void preflight_input(std::size_t limit,const ValidationOptions&);
 private:
-    MemoryPlan plan_;
+    mutable MemoryPlan plan_;
     MemoryBudget* previous_;
     mutable std::size_t polls_=0;
     static thread_local MemoryBudget* active_;

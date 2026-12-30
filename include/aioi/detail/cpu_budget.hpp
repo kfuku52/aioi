@@ -1,5 +1,6 @@
 #pragma once
 #include <optional>
+#include <atomic>
 
 namespace aioi::detail {
 // Process user + system time, in seconds. All nested searches share the
@@ -16,7 +17,8 @@ public:
     CpuBudget& operator=(const CpuBudget&)=delete;
     double elapsed() const { return clock_()-start_; }
     double wall_elapsed() const { return wall_clock_()-wall_start_; }
-    void finish_search() { finish_boundary(); limit_.reset(); wall_limit_.reset(); reason_=nullptr; }
+    void watch(const std::atomic<int>* flag) { interrupt_=flag; }
+    void finish_search() { interrupt_=nullptr; finish_boundary(); limit_.reset(); wall_limit_.reset(); reason_=nullptr; }
     // The boundary uses the analysis origin. Releasing its local stop must
     // neither restart the clocks nor clear a previously detected global stop.
     void start_boundary(double seconds) { boundary_limit_=seconds; }
@@ -29,6 +31,10 @@ public:
     static bool boundary_reached() { return active_ && active_->boundary_reached_; }
     static bool expired() {
         if(!active_) return false;
+        if(active_->interrupt_ && active_->interrupt_->load(std::memory_order_relaxed)) {
+            active_->boundary_reached_=false;
+            active_->reason_="interrupted";
+        }
         if(!active_->reason_ && !active_->boundary_reached_) {
             const double wall=active_->wall_limit_?active_->wall_elapsed():0.;
             if(active_->wall_limit_ && wall>=*active_->wall_limit_) active_->reason_="max-wall-seconds";
@@ -64,5 +70,6 @@ private:
     std::optional<double> boundary_limit_;
     bool boundary_reached_=false;
     const char* reason_=nullptr;
+    const std::atomic<int>* interrupt_=nullptr;
 };
 }

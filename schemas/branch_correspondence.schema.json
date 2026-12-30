@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aioi:schema:branch-correspondence:1",
+  "title": "aioi representative history branch correspondence annotation",
+  "type": "object",
+  "required": ["version", "history", "support", "rows"],
+  "properties": {
+    "version": {"const": 1},
+    "history": {"const": "representative"},
+    "support": {"const": "not_evaluated"},
+    "rows": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["relation", "x1_block", "H", "H_position", "H_parent", "G", "G_position", "G_parent",
+                     "S", "S_position", "S_parent", "event_id", "event_type", "donor_S", "recipient_S",
+                     "donor_H", "recipient_H", "empty_S", "empty_observation_is_loss", "conditional_probability"],
+        "properties": {
+          "relation": {"enum": ["exact_descendants", "H_only_X1", "G_only_X1"]},
+          "x1_block": {"type": ["string", "null"], "pattern": "^X1:[0-9]+$"},
+          "H": {"$ref": "#/$defs/h"}, "H_position": {"$ref": "#/$defs/position"}, "H_parent": {"$ref": "#/$defs/h"},
+          "G": {"$ref": "#/$defs/g"}, "G_position": {"$ref": "#/$defs/position"}, "G_parent": {"$ref": "#/$defs/g"},
+          "S": {"$ref": "#/$defs/s"}, "S_position": {"$ref": "#/$defs/position"}, "S_parent": {"$ref": "#/$defs/s"},
+          "event_id": {"type": ["string", "null"], "pattern": "^(origin|event:[0-9]+)$"},
+          "event_type": {"enum": ["origin", "leaf", "duplication", "speciation", "speciation_one_observed", "T1", "T2", null]},
+          "donor_S": {"$ref": "#/$defs/s"}, "recipient_S": {"$ref": "#/$defs/s"},
+          "donor_H": {"$ref": "#/$defs/h"}, "recipient_H": {"$ref": "#/$defs/h"}, "empty_S": {"$ref": "#/$defs/s"},
+          "empty_observation_is_loss": {"const": false}, "conditional_probability": {"const": null}
+        },
+        "oneOf": [
+          {"properties": {"relation": {"const": "exact_descendants"}, "H": {"type": "string"}, "G": {"type": "string"}}},
+          {"properties": {"relation": {"const": "H_only_X1"}, "H": {"type": "string"}, "G": {"type": "null"}, "x1_block": {"type": "string"}}},
+          {"properties": {"relation": {"const": "G_only_X1"}, "G": {"type": "string"}, "H": {"type": "null"},
+                          "S": {"type": "null"}, "event_id": {"type": "null"}, "x1_block": {"type": "string"}}}
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "h": {"type": ["string", "null"], "pattern": "^H:[0-9a-f]{64}$"},
+    "g": {"type": ["string", "null"], "pattern": "^G:[0-9a-f]{64}$"},
+    "s": {"type": ["string", "null"], "pattern": "^S:[0-9a-f]{64}$"},
+    "position": {"enum": ["root", "edge", null]}
+  }
+}

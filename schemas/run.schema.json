@@ -116,6 +116,7 @@
           "type": "integer",
           "minimum": 0
         },
+        "support_phase_peak_estimate_bytes": {"type": "integer", "minimum": 0},
         "observed_process_peak_bytes": {
           "type": "integer",
           "minimum": 0
@@ -268,10 +269,12 @@
     "runtime": {"type": "object"},
     "warnings": {"type": "array", "items": {"type": "string"}},
     "reconciliation_state": {"$ref": "#/$defs/fixedReconciliationState"},
+    "support_fit_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
     "reconciliation_state_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
     "outputs": {
       "type": "object",
-      "properties": {"observable_loss_support": {"$ref": "#/$defs/observableLossSupport"},
+      "properties": {"support_sampling": {"$ref": "#/$defs/supportSampling"},
+                     "observable_loss_support": {"$ref": "#/$defs/observableLossSupport"},
                      "observable_event_support": {"$ref": "#/$defs/observableEventSupport"}}
     },
     "x1_scope_nni": {
@@ -907,6 +910,34 @@
       },
       "additionalProperties": false
     },
+    "supportSampling": {
+      "type": "object",
+      "required": ["roots", "seed", "draws_requested", "histories_drawn", "event_denominator",
+                   "loss_denominator", "event_method", "loss_method", "allocation", "root_allocations"],
+      "properties": {
+        "roots": {"enum": ["fixed", "mixed"]},
+        "seed": {"type": "integer", "minimum": 0, "maximum": 4294967295},
+        "rng": {"const": "mt19937_64"},
+        "draws_requested": {"$ref": "#/$defs/sampleCount"},
+        "histories_drawn": {"$ref": "#/$defs/sampleCount"},
+        "loss_denominator": {"$ref": "#/$defs/sampleCount"},
+        "event_denominator": {"$ref": "#/$defs/sampleCount"},
+        "loss_method": {"enum": ["sampled", "analytical_empty", "disabled", "unavailable"]},
+        "event_method": {"enum": ["sampled", "analytical_empty", "disabled", "unavailable"]},
+        "allocation": {"enum": ["returned_root", "systematic_preorder_v1", "weights_only_preorder_v1", "none"]},
+        "root_allocations": {
+          "type": "array",
+          "items": {
+            "description": "Two zero-based ordered fitted-tree preorder endpoints, probability, draw count",
+            "type": "array", "minItems": 4, "maxItems": 4,
+            "prefixItems": [{"type": "integer", "minimum": 0}, {"type": "integer", "minimum": 0},
+                            {"type": "number", "minimum": 0, "maximum": 1}, {"$ref": "#/$defs/sampleCount"}]
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "sampleCount": {"type": "integer", "minimum": 0, "maximum": 65536},
     "observableLossSupport": {
       "oneOf": [
         {"type": "object", "properties": {"status": {"const": "disabled"}}, "required": ["status"], "additionalProperties": false},

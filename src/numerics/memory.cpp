@@ -120,7 +120,32 @@ std::optional<std::size_t> process_resident_bytes() {
     return {};
 #endif
 }
+std::optional<std::size_t> detail::linux_peak_bytes(std::istream& status) {
+    constexpr std::string_view field="VmHWM:";
+    std::string line;
+    while(std::getline(status,line)) {
+        if(!line.starts_with(field)) continue;
+        const auto begin=line.find_first_not_of(" \t",field.size());
+        if(begin==line.npos) return {};
+        std::size_t kib=0;
+        const char* end=line.data()+line.size();
+        const auto [ptr,ec]=std::from_chars(line.data()+begin,end,kib);
+        if(ec!=std::errc{} || !kib || kib>std::numeric_limits<std::size_t>::max()/1024) return {};
+        const std::string_view suffix(ptr,end);
+        const auto unit=suffix.find_first_not_of(" \t");
+        if(unit==0 || unit==suffix.npos || suffix.substr(unit,2)!="kB" ||
+           suffix.find_first_not_of(" \t\r",unit+2)!=suffix.npos) return {};
+        return kib*1024;
+    }
+    return {};
+}
 std::size_t process_peak_bytes() {
+#ifdef __linux__
+    // VmHWM follows the current address space. ru_maxrss can still include
+    // the launcher's resident pages at fork even after a successful exec.
+    std::ifstream status("/proc/self/status");
+    if(const auto peak=detail::linux_peak_bytes(status)) return *peak;
+#endif
     rusage usage{};if(getrusage(RUSAGE_SELF,&usage)) return 0;
     auto bytes=static_cast<std::size_t>(usage.ru_maxrss);
 #ifndef __APPLE__
@@ -129,6 +154,11 @@ std::size_t process_peak_bytes() {
     return bytes;
 }
 std::size_t count_sequence_patterns(const Alignment& alignment,std::uint64_t fingerprint_mask) {
+    // Count patterns before the block plan exists. Each distinct column
+    // can create a hash node, bucket storage and an index vector.
+    if(const auto* budget=MemoryBudget::current())
+        budget->admit_support(process_resident_bytes().value_or(budget->plan().resident),
+            add(mul(alignment.sites,192),mul(alignment.masks.size(),16)));
     std::vector<const std::vector<std::uint64_t>*> rows;
     for(const auto& [label,masks]:alignment.masks) { (void)label;rows.push_back(&masks); }
     std::unordered_map<std::uint64_t,std::vector<std::size_t>> buckets;
@@ -220,6 +250,7 @@ std::string MemoryPlan::json() const {
        <<",\"baseline_resident_bytes\":"<<resident<<",\"safety_reserve_bytes\":"<<safety<<",\"fixed_estimate_bytes\":"<<fixed
        <<",\"sequence_workspace_estimate_bytes\":"<<sequence<<",\"reconciliation_estimate_bytes\":"<<reconciliation
        <<",\"edge_profile_estimate_bytes\":"<<profile<<",\"planned_peak_bytes\":"<<planned_peak
+       <<",\"support_phase_peak_estimate_bytes\":"<<support_peak
        <<",\"patterns\":"<<patterns<<",\"site_block_patterns\":"<<block_patterns
        <<",\"site_streaming\":"<<(streaming?"true":"false")<<",\"auto_cache_enlarged\":"<<(auto_cache_enlarged?"true":"false")
        <<",\"root_cache_bytes\":"<<root_cache<<",\"inside_cache_bytes_per_backend\":"<<inside_cache
@@ -235,6 +266,18 @@ const MemoryBudget* MemoryBudget::current() noexcept {return active_;}
 void MemoryBudget::check() const {
     if(const auto rss=process_resident_bytes();rss&&*rss>plan_.limit)
         throw Error(ExitCode::resource,"Process RSS exceeds memory-limit; no OS hard limit is installed by aioi");
+}
+void MemoryBudget::check_peak() const {
+    check();
+    if(process_peak_bytes()>plan_.limit)
+        throw Error(ExitCode::resource,"Observed process peak exceeded memory-limit");
+}
+void MemoryBudget::admit_support(std::size_t baseline,std::size_t additional) const {
+    const auto peak=add(add(baseline,plan_.safety),additional);
+    if(peak>plan_.limit)
+        throw Error(ExitCode::resource,"memory-limit cannot accommodate support workspace and reports");
+    plan_.support_peak=std::max(plan_.support_peak,peak);
+    plan_.planned_peak=std::max(plan_.planned_peak,peak);
 }
 std::size_t MemoryBudget::optional_workspace_bytes(std::size_t ceiling) const {
     if (plan_.planned_peak >= plan_.limit || plan_.safety >= plan_.limit) return 0;

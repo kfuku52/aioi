@@ -6,6 +6,18 @@
 #include <cmath>
 #include <limits>
 namespace aioi {
+std::size_t detail::json_delimiters(std::string_view text) {
+    std::size_t count=0;
+    bool quoted=false,escaped=false;
+    for(char c:text) {
+        if(escaped) escaped=false;
+        else if(quoted && c=='\\') escaped=true;
+        else if(c=='"') quoted=!quoted;
+        else if(!quoted && (c=='[' || c=='{' || c==',')) ++count;
+    }
+    return count; // At most one per input byte.
+}
+
 const Json::Object& Json::object()const{if(auto p=std::get_if<Object>(&value))return *p;invalid("Expected JSON object");}
 const Json::Array& Json::array()const{if(auto p=std::get_if<Array>(&value))return *p;invalid("Expected JSON array");}
 const std::string& Json::string()const{if(auto p=std::get_if<std::string>(&value))return *p;invalid("Expected JSON string");}
@@ -45,7 +57,7 @@ struct Reader{const std::string& text;std::size_t pos=0;
 };
 }
 Json parse_json(const std::string& text){
- if(text.size()>32*1024*1024)throw Error(ExitCode::resource,"JSON exceeds 32 MiB ceiling");
+ if(text.size()>32*1024*1024)throw Error(ExitCode::resource,detail::json_size_error);
  for(std::size_t i=0;i<text.size();){unsigned char lead=static_cast<unsigned char>(text[i++]);if(lead<128)continue;unsigned count=0,code=0,minimum=0;if(lead>=0xc2&&lead<=0xdf){count=1;code=lead&31;minimum=128;}else if(lead>=0xe0&&lead<=0xef){count=2;code=lead&15;minimum=2048;}else if(lead>=0xf0&&lead<=0xf4){count=3;code=lead&7;minimum=65536;}else invalid("Invalid UTF-8 JSON");for(unsigned k=0;k<count;++k){if(i==text.size())invalid("Truncated UTF-8 JSON");unsigned char c=static_cast<unsigned char>(text[i++]);if((c&0xc0)!=0x80)invalid("Invalid UTF-8 continuation");code=(code<<6)|(c&63);}if(code<minimum||code>0x10ffff||(code>=0xd800&&code<=0xdfff))invalid("Invalid UTF-8 code point");}
 Reader r{text};auto value=r.read();r.ws();if(r.pos!=text.size())invalid("Trailing JSON content");return value;}
 }

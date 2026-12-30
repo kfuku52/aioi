@@ -21,7 +21,10 @@ struct OutputPrefix {
     std::string data(const char* suffix) const {return base+suffix+(gzip?".gz":"");}
     std::string marker() const {return base+".completed.json";}
     std::string lock() const {return marker()+".writer-lock";}
+    OutputPrefix recovery() const {return {base+".interrupted",gzip};}
     std::vector<std::filesystem::path> opposite_paths() const;
+    std::vector<std::filesystem::path> reserved_for_analysis() const;
+    std::vector<std::filesystem::path> all_paths() const;
 };
 
 // Copy a completed earlier member within the same staging directory.
@@ -39,5 +42,6 @@ void write_streamed_output_bundle(const std::vector<StreamedOutputFile>& files,
                                   const std::filesystem::path& lock, bool force,
                                   const std::vector<std::filesystem::path>& inputs,
                                   const std::vector<std::filesystem::path>& reserved = {},
-                                  OutputHashes* hashes = nullptr);
+                                  OutputHashes* hashes = nullptr,
+                                  const std::function<void()>& before_commit = {});
 }

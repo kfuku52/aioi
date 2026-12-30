@@ -152,7 +152,7 @@ works without `--gzip`. Each flushed record is a complete gzip member.
 Use a reader that handles concatenated members.
 
 Use a fresh prefix when switching compression. Even with `--force`, aioi
-refuses conflicting [output names](output_recovery.md).
+refuses conflicting [output names](file_formats.md#publication-and-safe-retries).
 
 ### Adjust the starting values
 
@@ -220,8 +220,12 @@ to keep the ordinary search tree or `--terminal-nni on` to require a
 
 ### Read event calls and recover a history
 
-For constant-rate undated DTLX, the default reports share 256 sampled
-histories and call events at support ≥ 0.35.
+For undated DTLX with constant species branch weights, an ordinary run
+defaults to `dx`, 256 shared draws, seed 0 and a call threshold of 0.35.
+With `--memory-limit`, ask for sampling explicitly, for example with
+`--event-support dx` or `--event-support dtx`. Explicit draw, root and seed
+options also request sampling, even at the default values. Without a
+sampling option, a memory-limited fit records support as unavailable.
 
 - `outputs.observable_event_support.calls` lists
   [supported duplications and local discordances](native_event_support_20261120.md).
@@ -238,8 +242,54 @@ By default, sampling pools roots using fitted reconciliation likelihoods
 and the MAD prior if enabled. `--root-evidence joint` adds sequence evidence
 to event sampling. Use `--support-roots fixed` for the supplied or returned
 root, `--event-support off` to keep only losses or `--support-draws 0` to turn
-off both reports. The older `--loss-support-roots`, `--loss-support-draws` and
+off both reports. With zero draws omit event and root requests and any
+sampling seed unless the X posterior uses that seed. The older
+`--loss-support-roots`, `--loss-support-draws` and
 `--loss-support-seed` names remain aliases.
+
+### Sample a saved fit
+
+```sh
+build/aioi support --run family.run.json --prefix calls \
+  --event-support dtx --support-roots mixed --support-seed 7 \
+  --support-draws 512 --memory-limit 2GiB --gzip
+```
+
+Keep the original files at their recorded paths. The new file
+`calls.support.json.gz` records the source checksum, fitted state, root
+allocation and denominators. The same JSON goes to stdout. Use a fresh
+prefix each time. `support` accepts plain or gzip input independently of
+`--gzip`. It checks the original bytes and both likelihoods. No optimization
+or topology search runs. Omitted controls inherit the saved event set,
+sampling root mode, seed and positive draw count. A fit with zero draws
+starts with 256 in this command. Keep the original arguments and reports
+together. Replay checks them for consistency before applying overrides,
+including for a fit that had sampling disabled. For an `evaluate` fit the
+original tree must also reproduce the saved ordering and branch lengths.
+When a single search stage records no accepted move or terminal
+selection, replay checks the original rooted topology. A branch update
+allows lengths to change. A charged derivative alone leaves them fixed.
+Keep the ML parameter diagnostics with the run. A search can spend its
+whole allowance on branch work before trying any substitution parameters
+or reconciliation rates. Replay checks the original settings in that case.
+For a 0.1.75-dev budgeted run with `--event-support off`, the source
+loss report remains unavailable. Use `support --event-support dtx` to
+draw fresh histories for both projections from that fit.
+An earlier unbudgeted fit can also report an unavailable event projection
+after an explicit request hit a resource limit. Use `--event-support off`
+for a loss-only replay. Use trusted runs. The reader verifies the saved
+fit and checks completion evidence without repeating the search.
+Directional replay checks the saved root evidence against
+the original alignment. Keep the per-edge rate reports for UNREST,
+especially on earlier runs without the additional fit checksum.
+Choose a prefix that also leaves any interrupted fit files separate.
+If the writer reports a committed bundle and a cleanup error, inspect
+the [published files and lock](file_formats.md#publication-and-safe-retries)
+before retrying. A staged name may refer to the same file as the result.
+
+A partial fit requires `--allow-partial`. Check `source.status` before
+pooling results. See [DTLX support](dtlx_support.md) for compatibility,
+root evidence and the difference between a zero count and missing support.
 
 ### Recover one event history
 
@@ -263,8 +313,13 @@ integrate over unobserved lineages and do not identify individual losses.
 These counts describe one independently rescored Viterbi history.
 Use the support reports above for uncertainty.
 
+Both forms include `annotations.branch_correspondence` in the reconciliation
+document. Join on the stable tree, event and X1 block IDs. One H branch
+can have multiple rows. [The table contract](file_formats.md#representative-branch-correspondence)
+explains unmatched clades and transfer direction.
+
 Check `.completed.json` for the four file digests. Aioi writes this
-marker last. See [recovering interrupted output](output_recovery.md)
+marker last. See [recovering interrupted output](file_formats.md#publication-and-safe-retries)
 before removing a writer lock. The [10,000-tip tests](validation/history-10k-20261229.md)
 used 1,000 species. The resource checks depend on both tree sizes and
 the X rate.
@@ -292,6 +347,33 @@ build/aioi infer --species-tree examples/species.nwk \
 The [progress log](inference_progress.md) records the stage, round,
 evaluations, best likelihood, gains and resident memory every 30 seconds.
 During long evaluations check the age of the last safe snapshot.
+
+### Recover an interrupted search
+
+During ordinary `infer` with `--prefix` and constant undated DTLX,
+SIGINT or SIGTERM requests a stop at a safe search boundary. Leave time for
+independent final scoring and output. For a feasible, verified incumbent,
+look for `timed.interrupted.run.json` and `timed.interrupted.gene_tree.nwk`
+(with `.gz` if requested). The process exits 130 or 143 on successful
+interruption handling. Recovery uses the prefix `timed.interrupted` and
+never replaces an existing fit. Keep that prefix free of ordinary results,
+logs and recovery files. Choose a fresh prefix for a retry.
+
+With automatic η, a signal can stop the initial search while η is fixed
+at zero. In this case `x1_diagnostics.eta_estimated` is false. A fitted
+estimate of zero can also occur, so check this flag before interpreting η.
+
+```sh
+build/aioi support --run timed.interrupted.run.json --allow-partial \
+  --prefix partial-calls --event-support dtx --support-roots fixed
+```
+
+For more search, use the interrupted Newick as `--gene-tree` in a new
+`infer` with the other inputs, explicit model choices and a fresh prefix.
+The new search starts from those lengths and topology. Reapply any desired
+parameter controls. Budgets, queues, fitted parameters and random state
+do not carry across runs. The progress log contains observations only.
+`resume` remains unsupported. See [recovery limits](dtlx_support.md#interruption-and-retries).
 
 ### Reserve time for estimating η
 

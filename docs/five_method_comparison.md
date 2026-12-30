@@ -1,3 +1,43 @@
+## 30 December 2026 JST · aioi 0.1.76-dev with DTLX support replay
+
+The [registered five-method control](../benchmarks/generax/README.md)
+ran on the installed Mac Release binary with GeneRax 2.1.3.
+`benchmarks/generax/fair_compare.py --aioi <installed> --generax <2.1.3> --no-import`
+used an empty cache. The 112 frozen inputs in 20 families produced 560
+fresh successes. Each method had zero reused, missing, failed, partial or
+timed-out fits. The independent verifier checked the output inventories,
+commands, process peaks, RF distances, family means and native budgets.
+All 560 tree hashes, objectives, η fields and accuracy records matched the
+0.1.75-dev control below. Every timing here comes from the new run.
+
+| Method | Success | RF | Quartet error | Wall s | Peak RSS MiB | η MAE |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 112/112 | 0.1300 | 0.0628 | 0.1832 | 11.0144 | — |
+| GeneRax DTL | 112/112 | 0.0981 | 0.0466 | 0.1898 | 11.0675 | — |
+| aioi DL | 112/112 | 0.1336 | 0.0667 | 0.2734 | 7.6731 | — |
+| aioi DTL | 112/112 | 0.1046 | 0.0510 | 0.2567 | 7.8875 | — |
+| aioi DTLX | 112/112 | 0.0866 | 0.0426 | 0.6412 | 9.7647 | 0.1716 |
+
+Family-weighted means use the same Apple M2 Max, one worker, DNA JC,
+ML, NJ starts, seed 0 and nominal SPR radius five. RF is normalized and
+unrooted. η MAE covers the 104 inputs with known η. Each fit had a 60 s
+wall ceiling. Consumed time and likelihood counts can differ. aioi used
+up to 500,000 evaluations including a reserve of 29, 100 rounds and
+K = 24. This regression suite measures small JC searches.
+
+After timing, `aioi support --run <fit> --prefix <fresh> --memory-limit 512MiB`
+reproduced the two support reports and sampling allocations for 112/112
+DTLX records with the expected source digests. The registered fits used
+their usual event policy. Separate [directed-transfer checks](implementation_status.md)
+exercise `dtx`.
+
+SHA-256 digests for this check
+
+- aioi `3c6f458d7abcc45d041e97d98f269a7dc50ba5d4d01b49f87e9651742b81a3f2`
+- CPU plugin `cb5b6efefeab8803d684895bc79c78c2644a1738705e485e8811a03bd983ea81`
+- GeneRax `41253862cefa911e09a4f075521f3cfc5fbc982ec79fe32307ae8c35c099b4b7`
+- Protocol `9cd7147f1a6bc40566bbe92a5164752c63a7de502cc1937a6561cd618e296a85`
+
 ## 30 December 2026 JST · aioi 0.1.75-dev push check
 
 The final build after the [Arm DNA SPR change](validation/arm-dna-products-20261230.md) used the

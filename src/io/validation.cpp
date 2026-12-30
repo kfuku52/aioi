@@ -1,5 +1,6 @@
 #include "aioi/version.hpp"
 #include "aioi/input.hpp"
+#include "aioi/detail/support_memory.hpp"
 #include "aioi/dated.hpp"
 #include "aioi/error.hpp"
 #include <algorithm>
@@ -53,7 +54,8 @@ std::optional<std::vector<double>> metadata_ages(const Table& table, const Tree&
 ValidationReport validate_inputs(const ValidationOptions& options) {
     return validate_inputs(options,false);
 }
-ValidationReport validate_inputs(const ValidationOptions& options, bool record_input_files) {
+static ValidationReport validate_impl(const ValidationOptions& options, bool record_input_files,
+                                      std::map<std::string,std::string>* loaded) {
     choice(options.species_units,{std::string("time"),std::string("coalescent"),std::string("topology"),std::string("substitutions")},"species units");
     choice(options.dtl_mode,{std::string("auto"),std::string("dated"),std::string("undated")},"DTL mode");
     choice(options.reconciliation,{std::string("none"),std::string("DL"),std::string("DLX"),std::string("DTL"),std::string("DTLX")},"reconciliation");
@@ -69,16 +71,23 @@ ValidationReport validate_inputs(const ValidationOptions& options, bool record_i
     if(options.undated_branch_model=="scaled"&&(options.species_units!="substitutions"||options.dtl_mode=="dated")) invalid("Scaled undated branches require --species-units substitutions and undated mode");
     if(!(options.dated_max_step>0&&options.dated_max_step<=.1&&std::isfinite(options.dated_max_step))) invalid("dated-max-step must be in (0,0.1] normalized time units");
     ValidationReport result;
-    auto* files=record_input_files?&result.input_files:nullptr;
+    auto read=[&](const std::filesystem::path& path,const std::string& role) {
+        if(loaded) return std::move(loaded->at(role));
+        auto text=read_text(path,role,record_input_files?&result.input_files:nullptr);
+        if(const auto* budget=MemoryBudget::current();budget && record_input_files)
+            budget->admit_support(detail::support_baseline(*budget),detail::support_add(
+                detail::support_mul(24,text.size()),detail::input_structure(role,text)));
+        return text;
+    };
     result.undated_branch_model=options.undated_branch_model;result.dated_max_step=options.dated_max_step;
     result.species_units = options.species_units;
     result.reconciliation = options.reconciliation;
-    result.species_tree = parse_newick(read_text(options.species_tree,"species_tree",files),true);
-    result.gene_tree = parse_newick(read_text(options.gene_tree,"gene_tree",files),false);
-    result.alignment = parse_fasta(read_text(options.alignment,"alignment",files),options.datatype);
+    result.species_tree = parse_newick(read(options.species_tree,"species_tree"),true);
+    result.gene_tree = parse_newick(read(options.gene_tree,"gene_tree"),false);
+    result.alignment = parse_fasta(read(options.alignment,"alignment"),options.datatype);
     const auto model = options.model.empty() ? (result.alignment.datatype == Datatype::dna ? "GTR+G4" : result.alignment.datatype == Datatype::aa ? "LG+G4" : "GY94+F3X4+G4") : options.model;
     result.model = parse_model(model,result.alignment.datatype);
-    result.mapping = parse_mapping(read_text(options.mapping,"mapping",files));
+    result.mapping = parse_mapping(read(options.mapping,"mapping"));
     std::vector<std::string> alignment_ids, mapping_ids;
     for (const auto& [id,masks] : result.alignment.masks) { (void)masks; alignment_ids.push_back(id); }
     for (const auto& [id,species] : result.mapping) { (void)species; mapping_ids.push_back(id); }
@@ -91,13 +100,13 @@ ValidationReport validate_inputs(const ValidationOptions& options, bool record_i
         ++observed[sp];
     }
     std::optional<Table> quality;
-    if (options.species_quality) quality = parse_tsv(read_text(*options.species_quality,"species_quality",files));
+    if (options.species_quality) quality = parse_tsv(read(*options.species_quality,"species_quality"));
     result.quality = validate_quality(quality,species,observed,options.default_detection,options.fragmented_weight);
     result.warnings = result.quality.warnings;
     result.dtl_mode = options.dtl_mode == "auto" ? (options.species_units == "time" ? "dated" : "undated") : options.dtl_mode;
     if (result.dtl_mode == "dated" && options.species_units != "time") invalid("Dated DTL requires --species-units time; numeric lengths alone do not declare time");
     if (options.species_metadata) {
-        const auto ages = metadata_ages(parse_tsv(read_text(*options.species_metadata,"species_metadata",files)),result.species_tree,options.species_units == "time");
+        const auto ages = metadata_ages(parse_tsv(read(*options.species_metadata,"species_metadata")),result.species_tree,options.species_units == "time");
         if (ages) { result.time=TimeMetadata{};result.time->ages=*ages;result.time->source="explicit-node-ages";result.crown_height = (*ages)[result.species_tree.root]; result.warnings.push_back("Species times use the explicit node-age table; Newick branch lengths do not override it"); }
         else if (options.species_units != "time") result.warnings.push_back("Species metadata is validated but does not define time in the declared units");
     }
@@ -135,7 +144,36 @@ ValidationReport validate_inputs(const ValidationOptions& options, bool record_i
     result.warnings.push_back("M0 validates input and model syntax only; likelihood, reconciliation and inference are not implemented");
     return result;
 }
+ValidationReport validate_inputs(const ValidationOptions& options,bool record_input_files) {
+    return validate_impl(options,record_input_files,nullptr);
+}
+ValidationReport detail::validate_loaded_inputs(const ValidationOptions& options,std::map<std::string,std::string> texts) {
+    return validate_impl(options,false,&texts);
+}
 std::string time_metadata_json(const TimeMetadata& t,const Tree& tree) {
+    if(const auto* budget=MemoryBudget::current()) {
+        using detail::support_add;
+        using detail::support_mul;
+        // One clade member and one doubly escaped name per ancestor.
+        // Walk before allocating the clades or either output stream.
+        auto bytes=support_mul(4096,tree.nodes.size());
+        auto charge=[&](auto&& self,NodeId id,std::size_t depth)->void {
+            const auto& node=tree.nodes[id];
+            bytes=support_add(bytes,support_mul(64,node.label.size()));
+            if(node.leaf()) {
+                std::size_t encoded=5; // escaped quotes and separator
+                for(char c:node.label)
+                    encoded=support_add(encoded,static_cast<unsigned char>(c)<32?7:(c=='"' || c=='\\')?4:1);
+                // Vector elements, stream growth, returned string and
+                // embedding in the enclosing analysis or validation record.
+                const auto per_copy=support_add(2*sizeof(NodeId),support_mul(8,encoded));
+                bytes=support_add(bytes,support_mul(depth,per_copy));
+            }
+            for(auto child:node.children) self(self,child,support_add(depth,1));
+        };
+        charge(charge,tree.root,1);
+        budget->admit_support(detail::support_baseline(*budget),bytes);
+    }
     std::vector<std::vector<NodeId>> clades(tree.nodes.size());
     std::vector<std::string> escaped(tree.nodes.size());
     const auto by_label=[&](NodeId left,NodeId right) {return tree.nodes[left].label<tree.nodes[right].label;};
@@ -175,7 +213,7 @@ std::string time_metadata_json(const TimeMetadata& t,const Tree& tree) {
         }
         out<<"]\",\"input_label\":"<<json_string(tree.nodes[i].label)<<",\"age_original\":"<<t.ages[i]<<",\"age_internal\":"<<t.ages[i]/t.scale<<'}';
     }
-    out<<"],\"epochs_original\":[";for(std::size_t i=0;i<t.epochs.size();++i) {if(i) out<<",";out<<t.epochs[i];}return out.str()+"]}";
+    out<<"],\"epochs_original\":[";for(std::size_t i=0;i<t.epochs.size();++i) {if(i) out<<",";out<<t.epochs[i];}return std::move(out).str()+"]}";
 }
 std::string validation_json(const ValidationReport& report) {
     std::ostringstream out;

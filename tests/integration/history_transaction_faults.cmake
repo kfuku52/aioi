@@ -144,3 +144,44 @@ foreach(part IN ITEMS gene_tree.nwk species_quality.used.tsv search.jsonl)
   message(FATAL_ERROR "Committed budget record retained an obsolete ${part}")
  endif()
 endforeach()
+
+# A support report is its own publication marker. Failed installation
+# rolls back, and a killed writer leaves an inspectable lock for recovery.
+set(sampling_fit evaluate --species-tree "${work}/S.nwk" --gene-tree "${work}/G.nwk"
+    --alignment "${work}/A.fasta" --mapping "${work}/M.tsv" --datatype dna --model JC
+    --parameter-mode fixed --reconciliation DTLX --x-rate fixed:0.2 --dtl-parameters "${work}/rates.json"
+    --root-support off --support-draws 0 --prefix "${work}/sampling")
+execute_process(COMMAND "${AIOI_EXECUTABLE}" ${sampling_fit}
+    OUTPUT_QUIET COMMAND_ERROR_IS_FATAL ANY)
+set(source "${work}/sampling.run.json")
+file(SHA256 "${source}" digest)
+foreach(mode IN ITEMS support-install support-interrupt)
+    set(base "${work}/${mode}")
+    set(command support --run "${source}" --prefix "${base}" --event-support dtx)
+    execute_process(COMMAND "${CMAKE_COMMAND}" -E env "DYLD_INSERT_LIBRARIES=${FAULT_LIBRARY}"
+        "AIOI_TEST_FS_FAULT=${mode}" "${AIOI_EXECUTABLE}" ${command}
+        RESULT_VARIABLE code OUTPUT_VARIABLE output ERROR_VARIABLE error)
+    set(lock "${base}.completed.json.writer-lock")
+    if(code STREQUAL "0" OR output OR EXISTS "${base}.support.json")
+        message(FATAL_ERROR "Failed publication reported success: ${mode}")
+    endif()
+    if(mode STREQUAL "support-install")
+        if(NOT code STREQUAL "5" OR EXISTS "${lock}")
+            message(FATAL_ERROR "Failed rollback: ${error}")
+        endif()
+    else()
+        if(NOT EXISTS "${lock}/pending.json" OR NOT EXISTS "${lock}/files/0.new")
+            message(FATAL_ERROR "Lost interrupted support inventory")
+        endif()
+        execute_process(COMMAND "${AIOI_EXECUTABLE}" ${command} RESULT_VARIABLE retry OUTPUT_QUIET ERROR_QUIET)
+        if(NOT retry STREQUAL "5" OR EXISTS "${base}.support.json")
+            message(FATAL_ERROR "Retried through active lock")
+        endif()
+        file(REMOVE_RECURSE "${lock}")
+    endif()
+    execute_process(COMMAND "${AIOI_EXECUTABLE}" ${command} OUTPUT_QUIET COMMAND_ERROR_IS_FATAL ANY)
+    file(SHA256 "${source}" actual)
+    if(NOT actual STREQUAL digest OR NOT EXISTS "${base}.support.json")
+        message(FATAL_ERROR "Retry damaged source or failed to publish")
+    endif()
+endforeach()

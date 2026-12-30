@@ -6,7 +6,9 @@
 #include "aioi/detail/model_start.hpp"
 #include "aioi/detail/free_rate_line.hpp"
 #include "aioi/detail/streamed_output.hpp"
-#include "root_topology_text.hpp"
+#include "root_support.hpp"
+#include "support.hpp"
+#include "search_interrupt.hpp"
 #include "aioi/output.hpp"
 #include "aioi/detail/verification_workers.hpp"
 #include <bit>
@@ -15,7 +17,8 @@
 #include "aioi/analysis.hpp"
 #include "aioi/detail/codon.hpp"
 #include "aioi/detail/directional.hpp"
-#include "aioi/detail/event_expression_limit.hpp"
+#include "analysis_sampling.hpp"
+#include "analysis_settings.hpp"
 #include "aioi/detail/mad_rooting.hpp"
 #include "aioi/detail/nonreversible_roots.hpp"
 #include "aioi/detail/terminal_nni.hpp"
@@ -30,6 +33,7 @@
 #include "aioi/parameters.hpp"
 #include "aioi/progress.hpp"
 #include "aioi/memory.hpp"
+#include "aioi/detail/support_memory.hpp"
 #include <chrono>
 #include <algorithm>
 #include <cmath>
@@ -38,13 +42,16 @@
 #include <limits>
 #include <set>
 #include <sstream>
-#include <sys/resource.h>
 #include <sys/utsname.h>
 
 namespace aioi {
 namespace {
 std::string number(double x) {if(!std::isfinite(x)) return "null";std::ostringstream out;out<<std::setprecision(17)<<x;return out.str();}
 std::string array(const std::vector<double>& a) {std::string out="[";for(std::size_t i=0;i<a.size();++i) {if(i) out+=",";out+=number(a[i]);}return out+"]";}
+
+detail::FileWriter message(std::string_view text) {
+    return [text](std::ostream& out){out<<text;};
+}
 
 std::size_t repair_conflicting_zero_branches(Tree& tree, const Alignment& alignment,
                                              const std::vector<NodeId>& order) {
@@ -85,34 +92,89 @@ std::size_t repair_conflicting_zero_branches(Tree& tree, const Alignment& alignm
     return repaired;
 }
 
-struct RootSupportReport {
-    struct Row {
-        std::pair<NodeId, NodeId> edge;
-        std::string fields;
+std::size_t analysis_path_storage(const AnalysisOptions& options) {
+    // Preflight holds 17 reservations, their protected copies, a lock, 23
+    // recovery paths and three names per analysis member. Allow for aliases,
+    // temporaries and the publisher's second inventory after preflight.
+    std::size_t bytes=options.prefix?detail::support_mul(96,detail::path_storage(options.prefix->native())):0;
+    const auto& input=options.input;
+    auto charge=[&](const std::filesystem::path& path,std::size_t copies) {
+        bytes=detail::support_add(bytes,detail::support_mul(copies,detail::path_storage(path.native())));
     };
-    std::string header = "null";
-    std::vector<Row> rows;
-    std::optional<detail::RootTopologyText> topology;
+    // Options, input provenance, protected paths and canonicalization.
+    for(const auto* path:{&input.species_tree,&input.gene_tree,&input.alignment,&input.mapping})
+        charge(*path,12);
+    for(const auto* path:{&input.species_quality,&input.species_metadata,&options.dtl_parameters,
+                         &options.initial_model_file,&options.x_posterior})
+        if(*path) charge(**path,12);
+    // Auxiliary outputs can also have their own lock and staging directory.
+    for(const auto* path:{&options.write_model,&options.profile_timing,&options.progress_log})
+        if(*path) charge(**path,24);
+    return bytes;
+}
 
-    void write(std::ostream& output) {
-        output << header;
-        if (rows.empty()) return;
-        bool first = true;
-        for (const auto& row : rows) {
-            if (!first) output << ',';
-            first = false;
-            output << "{\"gene_tree_newick\":";
-            if (topology) output << topology->render(row.edge.first, row.edge.second);
-            output << row.fields;
-        }
-        output << "]}";
+MemoryPlan input_loading_plan(std::size_t limit,std::size_t path_bytes) {
+    if(!limit) invalid("memory-limit must be positive");
+    // Reserve the inventory before even copying AnalysisOptions. Keep the
+    // reservation in the cumulative decoded allowance through the last read.
+    MemoryPlan loading;
+    loading.limit=limit;
+    loading.resident=detail::support_add(process_resident_bytes().value_or(0),path_bytes);
+    try {
+        detail::input_byte_limit(limit,loading.resident);
+    } catch(const Error& error) {
+        throw Error(error.code(),std::string(error.what())+" (input/output path components, observed peak "+
+                    std::to_string(process_peak_bytes())+" bytes)");
     }
-};
+    return loading;
+}
+DtlParameters read_parameters(const std::filesystem::path& path, InputFiles& files) {
+    const auto data=read_text(path,"dtl_parameters",&files);
+    if(const auto* budget=MemoryBudget::current())
+        budget->admit_support(detail::support_baseline(*budget),detail::json_expansion(data));
+    const auto rates=parse_json(data);
+    if (rates.object().size()!=3 || !rates.contains("duplication") ||
+        !rates.contains("transfer") || !rates.contains("loss"))
+        invalid("DTL JSON requires exactly duplication, transfer, loss");
+    return {rates.at("duplication").number(),rates.at("transfer").number(),rates.at("loss").number()};
+}
+std::string input_records_json(const InputFiles& files) {
+    Json::Object inputs{{"species_quality",nullptr}};
+    for(const auto& [role,file] : files)
+        inputs[role]=Json::Object{{"path",file.path.string()},{"sha256",file.sha256}};
+    return Json(std::move(inputs)).dump();
+}
+}
+namespace detail {
+void RootSupportReport::write(std::ostream& output) {
+    output << header;
+    if (rows.empty()) return;
+    bool first = true;
+    for (const auto& row : rows) {
+        if (!first) output << ',';
+        first = false;
+        output << "{\"gene_tree_newick\":";
+        if (topology) output << topology->render(row.edge.first, row.edge.second);
+        output << row.fields;
+    }
+    output << "]}";
+}
+
+std::string root_report_kind(bool mad,bool sequence,const std::string& evidence,const std::string& model) {
+    std::string kind=sequence && model=="unrest" ?
+        "conditional_on_returned_unrooted_tree_and_edge_lengths_UNREST_profiled_per_root_" :
+        "conditional_on_returned_unrooted_tree_and_fixed_fitted_parameters_";
+    kind+=mad?"mad_root_weights":"equal_root_weights";
+    if(sequence && evidence=="auto") kind+="_joint_stationary_"+model+"_midpoint_reconciliation_event_weights";
+    else if(sequence) kind+="_"+evidence+"_stationary_"+model+"_midpoint";
+    return kind;
+}
+
 RootSupportReport conditional_roots(const Tree& tree,const ReconciliationBackend& dtl,double eta,bool mad_rooting,
                               bool emit_diagnostics,LossRootWeights* loss_weights,
                               const std::string& evidence,const detail::EdgeLogLikelihoods* seq,unsigned root_cycles,
                               const std::string& root_model,const detail::DirectionalFits& fits,bool dense_constant,
-                              unsigned reference_workers) {
+                              unsigned reference_workers,RootEvidenceMap* verified) {
     TimingScope timing(TimingPhase::root_diagnostics);
     RootInsideReuse reuse(&dtl,tree);
     std::optional<detail::MadRootWeights> mad_weights;
@@ -156,6 +218,7 @@ RootSupportReport conditional_roots(const Tree& tree,const ReconciliationBackend
     const auto& chosen=tree.nodes[tree.root].children;
     std::optional<std::size_t> chosen_index;
     while(roots.next()) {
+        MemoryBudget::poll();
         const auto& ends=roots.tree().nodes[roots.tree().root].children;
         if(ends==chosen || (ends.size()==2 && chosen.size()==2 && ends[0]==chosen[1] && ends[1]==chosen[0]))
             chosen_index=likelihoods.size();
@@ -195,18 +258,13 @@ RootSupportReport conditional_roots(const Tree& tree,const ReconciliationBackend
             if(chosen_index && i==*chosen_index)chosen_weight=weight;
         }
     }
-    std::string kind=mad_rooting?"mad_root_weights":"equal_root_weights";
-    if(report_only) kind+="_joint_stationary_"+root_model+"_midpoint_reconciliation_event_weights";
-    else if(seq) kind+="_"+evidence+"_stationary_"+root_model+"_midpoint";
+    const auto kind=detail::root_report_kind(mad_rooting,seq!=nullptr,evidence,root_model);
     const std::string cycle_field=seq && root_model=="circulation" ? "\"circulation_cycles\":"+std::to_string(root_cycles)+"," : "";
     std::string fields=cycle_field;
     if(seq && root_model!="circulation") fields+="\"root_model\":"+json_string(root_model)+",";
-    const std::string conditioning=seq && root_model=="unrest" ?
-        "conditional_on_returned_unrooted_tree_and_edge_lengths_UNREST_profiled_per_root_" :
-        "conditional_on_returned_unrooted_tree_and_fixed_fitted_parameters_";
     RootSupportReport report;
     if(emit_diagnostics) {
-        report.header="{"+fields+"\"kind\":\""+conditioning+kind+"\",\"parameter_uncertainty_integrated\":false,\"is_bootstrap_support\":false,\"diagnostic_evaluations\":"+std::to_string(likelihoods.size())+",\"returned_root_weight\":"+number(chosen_weight)+",\"entropy\":"+number(entropy)+",\"normalized_entropy\":"+number(likelihoods.size()>1?entropy/std::log(likelihoods.size()):0)+",\"roots\":[";
+        report.header="{"+fields+"\"kind\":\""+kind+"\",\"parameter_uncertainty_integrated\":false,\"is_bootstrap_support\":false,\"diagnostic_evaluations\":"+std::to_string(likelihoods.size())+",\"returned_root_weight\":"+number(chosen_weight)+",\"entropy\":"+number(entropy)+",\"normalized_entropy\":"+number(likelihoods.size()>1?entropy/std::log(likelihoods.size()):0)+",\"roots\":[";
         report.rows.reserve(likelihoods.size());
     }
     RootCandidates emitted(tree);std::size_t i=0;
@@ -220,6 +278,8 @@ RootSupportReport conditional_roots(const Tree& tree,const ReconciliationBackend
         else if(evidence=="sequence") sampling_weight=std::isfinite(likelihoods[i]) ?
             std::exp(logits[i]-feasible_peak)/feasible_total : 0.;
         if(loss_weights) loss_weights->emplace(edge,sampling_weight);
+        if(verified) verified->emplace(edge,RootEvidence{likelihoods[i],
+            mad_weights?mad_weights->log_weight(candidate):0.,weight,sampling_weight,returned});
         if(!emit_diagnostics) {++i;continue;}
         // The cursor presents a binary rooting even for unrooted inputs.
         // Copy its orientation once and retain only the endpoints for each row.
@@ -243,40 +303,19 @@ RootSupportReport conditional_roots(const Tree& tree,const ReconciliationBackend
     }
     return report;
 }
-MemoryPlan input_loading_plan(std::size_t limit,const std::vector<std::filesystem::path>& inputs) {
-    if(!limit) invalid("memory-limit must be positive");
-    // Keep this RSS baseline through the last input read. Known plain sizes
-    // permit early refusal. Every stream is also checked while reading.
-    MemoryPlan loading;
-    loading.limit=limit;
-    loading.resident=process_resident_bytes().value_or(0);
-    detail::remaining_after_plain_inputs(detail::input_byte_limit(loading.limit,loading.resident),inputs);
-    return loading;
+
+bool has_option(const AnalysisOptions& options,std::string_view key) {
+    return std::find(options.arguments.begin(),options.arguments.end(),key)!=options.arguments.end();
 }
-DtlParameters read_parameters(const std::filesystem::path& path, InputFiles& files) {
-    const auto rates=parse_json(read_text(path,"dtl_parameters",&files));
-    if (rates.object().size()!=3 || !rates.contains("duplication") ||
-        !rates.contains("transfer") || !rates.contains("loss"))
-        invalid("DTL JSON requires exactly duplication, transfer, loss");
-    return {rates.at("duplication").number(),rates.at("transfer").number(),rates.at("loss").number()};
-}
-std::string input_records_json(const InputFiles& files) {
-    Json::Object inputs{{"species_quality",nullptr}};
-    for(const auto& [role,file] : files)
-        inputs[role]=Json::Object{{"path",file.path.string()},{"sha256",file.sha256}};
-    return Json(std::move(inputs)).dump();
-}
-}
-int run_analysis(const AnalysisOptions& requested,bool infer) try {
-    if(requested.gzip && !requested.prefix) invalid("--gzip requires --prefix");
-    if(requested.prefix && requested.prefix->empty()) invalid("--prefix requires a nonempty path");
-    if(!requested.threads) invalid("--threads requires a positive integer");
-    if(!infer && requested.threads>1) unsupported("Multiple threads are available for infer");
-    if(!infer && requested.max_cpu_seconds) unsupported("max-cpu-seconds is an infer option");
-    if(!infer && requested.max_wall_seconds) unsupported("max-wall-seconds is an infer option");
-    detail::CpuBudget cpu(requested.max_cpu_seconds,detail::process_cpu_seconds,requested.max_wall_seconds);
-    auto options=requested;
-    auto supplied=[&](const std::string& name) {return std::find(options.arguments.begin(),options.arguments.end(),name)!=options.arguments.end();};
+
+void check_search_options(const AnalysisOptions& options,bool infer) {
+    auto supplied=[&](std::string_view key){return has_option(options,key);};
+    if(options.gzip && !options.prefix) invalid("--gzip requires --prefix");
+    if(options.prefix && options.prefix->empty()) invalid("--prefix requires a nonempty path");
+    if(!options.threads) invalid("--threads requires a positive integer");
+    if(!infer && options.threads>1) unsupported("Multiple threads are available for infer");
+    if(!infer && options.max_cpu_seconds) unsupported("max-cpu-seconds is an infer option");
+    if(!infer && options.max_wall_seconds) unsupported("max-wall-seconds is an infer option");
     const bool restart=supplied("--freerate-restart");
     if(restart && (options.search.freerate_scale_step || options.max_cpu_seconds || options.memory_limit))
         unsupported("--freerate-restart cannot be combined with --freerate-scale-step on, --max-cpu-seconds or --memory-limit");
@@ -288,103 +327,43 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
     }
     if(options.search.freerate_scale_step && (options.max_cpu_seconds || options.memory_limit))
         unsupported("--freerate-scale-step on cannot be combined with --max-cpu-seconds or --memory-limit");
-    auto inputs=detail::validation_input_paths(options.input);
-    for(const auto& p:{options.dtl_parameters,options.initial_model_file})
-        if(p) inputs.push_back(*p);
-    std::optional<MemoryBudget> memory_budget;
-    if(options.memory_limit) memory_budget.emplace(input_loading_plan(*options.memory_limit,inputs));
-    if(options.x_posterior) inputs.push_back(*options.x_posterior); // Unsupported with --memory-limit.
     const bool interval_supplied=supplied("--progress-interval");
     if(!infer&&(options.progress_log||interval_supplied)) unsupported("Progress logging is an infer option");
     if(!options.progress_log&&(interval_supplied||options.progress_interval!=30)) invalid("progress-interval requires --progress-log");
-    std::vector<std::filesystem::path> reserved;
-    auto protected_paths=inputs;
-    const detail::OutputPrefix prefix{options.prefix.value_or("").string(),options.gzip};
-    if(options.prefix) {
-        reserved=prefix.opposite_paths();
-        reserved.emplace_back(prefix.marker());
-        for(const auto* suffix:prefix.history_suffixes) reserved.emplace_back(prefix.data(suffix));
-        for(const auto& path:reserved) {
-            if(std::filesystem::exists(std::filesystem::symlink_status(path))) invalid("Reserved output exists: "+path.string());
-            protected_paths.push_back(path);
-        }
-        protected_paths.emplace_back(prefix.lock());
-        for(const auto* suffix:prefix.analysis_suffixes) {
-            auto path=prefix.data(suffix);
-            check_output_path(path,options.force,protected_paths);
-            protected_paths.push_back(path);
-            protected_paths.emplace_back(prefix.base+suffix+".tmp");
-            protected_paths.emplace_back(prefix.base+suffix+".gz.tmp");
-        }
-    }
-    if(options.write_model) {
-        check_output_path(*options.write_model,options.force,protected_paths);
-        if(options.prefix && std::filesystem::weakly_canonical(std::filesystem::absolute(*options.write_model).parent_path())!=
-                             std::filesystem::weakly_canonical(std::filesystem::absolute(*options.prefix).parent_path()))
-            invalid("--write-model must share the --prefix directory");
-        protected_paths.push_back(*options.write_model);
-        if(!options.prefix) protected_paths.emplace_back(options.write_model->string()+".writer-lock");
-    }
-    if(options.profile_timing) {
-        check_output_path(*options.profile_timing,options.force,protected_paths);
-        protected_paths.push_back(*options.profile_timing);
-        protected_paths.emplace_back(options.profile_timing->string()+".tmp");
-        protected_paths.emplace_back(options.profile_timing->string()+".writer-lock");
-    }
-    if(options.progress_log) {
-        if(!std::isfinite(options.progress_interval)||options.progress_interval<.001||options.progress_interval>86400) invalid("progress-interval must be in [0.001,86400] seconds");
-        check_output_path(*options.progress_log,options.force,protected_paths);
-    }
-    TimingSession timing_session(options.profile_timing.has_value());
-    TimingScope run_timing(TimingPhase::run);
-    auto write_timing=[&] {
-        if(options.profile_timing) {
-            const auto timing=timing_session.json();
-            write_output_bundle({{*options.profile_timing,timing}},options.profile_timing->string()+".writer-lock",options.force,inputs);
-        }
-    };
-    const auto start=std::chrono::steady_clock::now();
     if(options.parameter_mode!="fixed"&&options.parameter_mode!="ml") unsupported("Parameter mode must be fixed or ml; MAP priors are not implemented");
     const bool ml=options.parameter_mode=="ml";
     if(options.rate_optimizer!="legacy"&&options.rate_optimizer!="analytic") unsupported("rate-optimizer must be legacy or analytic");
     if(options.rate_optimizer!="legacy"&&(!ml||!infer)) unsupported("analytic rate optimizer requires ML inference");
     if(infer&&options.root_search!="fixed"&&options.root_search!="all"&&options.root_search!="adaptive") unsupported("Root search must be fixed, all or adaptive");
-    auto report=[&] {TimingScope timing(TimingPhase::input_validation);return validate_inputs(options.input,true);}();
-    const bool x1=reconciliation_has_x1(report.reconciliation);
-    const auto represented_species=[&] {
-        std::set<std::string_view> species;
-        if(x1) for(const auto& item:report.mapping) species.insert(item.second);
-        return species.size();
-    }();
+    if(infer&&options.search.topology_moves!="nni"&&options.search.topology_moves!="spr") unsupported("Topology moves must be nni or spr");
+}
+
+std::size_t prepare_x_options(AnalysisOptions& options,const ValidationReport& report) {
+    const bool ml=options.parameter_mode=="ml",x1=reconciliation_has_x1(report.reconciliation);
+    std::set<std::string_view> species;
+    if(x1) for(const auto& item:report.mapping) species.insert(item.second);
     // Keep the explicit copy-tree spelling accepted by earlier runs.
     if(options.input.x_rate=="auto-copy") {
         if(!x1 || !ml) unsupported("--x-rate auto-copy requires DLX or DTLX ML");
         options.input.x_rate="auto";
     }
     if(options.x_draws && !options.x_posterior) invalid("--x-draws requires --x-posterior");
-    std::vector<detail::X1Component> x_prior;
-    if(options.x_posterior) {
-        if(!x1 || report.dtl_mode!="undated" || report.undated_branch_model!="constant" || options.memory_limit)
-            unsupported("--x-posterior requires constant undated DLX/DTLX without --memory-limit");
-        const auto data=parse_json(read_text(*options.x_posterior,"x_prior",&report.input_files));
-        x_prior=detail::parse_x1_prior(data,represented_species);
-    }
+    if(options.x_posterior && (!x1 || report.dtl_mode!="undated" ||
+       report.undated_branch_model!="constant" || options.memory_limit))
+        unsupported("--x-posterior requires constant undated DLX/DTLX without --memory-limit");
     if(options.x_root_mixture && (!x1 || report.dtl_mode!="undated" ||
        report.undated_branch_model!="constant" || options.memory_limit))
         unsupported("--x-root-mixture requires constant undated DLX/DTLX without --memory-limit");
-    if((options.copy_background || options.beta_profile) && represented_species!=1)
+    if((options.copy_background || options.beta_profile) && species.size()!=1)
         unsupported("--x-root-mixture shape or beta requires exactly one represented species");
     if(options.x_scope_profile && (!x1 || report.dtl_mode!="undated" ||
        report.undated_branch_model!="constant" || options.memory_limit))
         unsupported("--x-scope-profile on requires constant undated DLX/DTLX without --memory-limit");
-    const bool select_conversion=options.conversion_search!="off";
-    const bool any_conversion=options.conversion_profile || options.ancestral_conversion || options.recurrent_conversion || select_conversion;
-    if(!any_conversion && (options.conversion_mean_length || options.conversion_distance))
-        invalid("Conversion parameters require an enabled conversion profile");
-    if(any_conversion && (report.reconciliation!="DTLX" || report.dtl_mode!="undated" ||
-       report.undated_branch_model!="constant" || options.memory_limit || report.alignment.datatype!=Datatype::dna))
-        unsupported("--conversion-profile requires constant undated DNA DTLX without --memory-limit");
-    const double leaves=static_cast<double>(report.alignment.masks.size());
+    return species.size();
+}
+
+void search_limits(AnalysisOptions& options,bool infer,std::size_t tips) {
+    const double leaves=static_cast<double>(tips);
     if(infer&&options.automatic_rounds)
         options.search.max_rounds=static_cast<std::size_t>(std::clamp(2*leaves,100.0,100000000.0));
     if(infer&&options.automatic_evaluations) {
@@ -394,6 +373,10 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
         options.search.automatic_round_allowance=static_cast<std::size_t>(initial);
         options.search.max_evaluations=static_cast<std::size_t>(std::min(platform_limit,initial*std::max(32.0,2*leaves)));
     }
+}
+
+void check_event_options(const AnalysisOptions& options,const ValidationReport& report,bool infer) {
+    auto supplied=[&](std::string_view key){return has_option(options,key);};
     if(options.traceback_mode!="off"&&options.traceback_mode!="viterbi_derivation") unsupported("traceback-mode must be off or viterbi_derivation");
     if(options.traceback_mode!="off"&&(report.dtl_mode=="dated"||report.undated_branch_model=="scaled")) unsupported("Saved-state traceback currently supports constant undated reconciliation only");
     if(options.traceback_mode!="off"&&report.reconciliation=="none") unsupported("Traceback requires an explicit undated reconciliation model");
@@ -416,6 +399,21 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
     if(events_enabled&&(report.dtl_mode!="undated"||report.undated_branch_model!="constant"||report.reconciliation=="none")) unsupported("Event inference requires constant-undated incomparable reconciliation");
     if(options.event_decision.mode=="marginal"&&!reconciliation_has_x1(report.reconciliation)) unsupported("Marginal event refit requires DLX/DTLX");
     if(events_enabled&&options.traceback_mode=="off") unsupported("Event inference requires explicit viterbi_derivation traceback");
+    if(!events_enabled&&(supplied("--event-draws")||supplied("--event-refit-rounds")||supplied("--event-seed")||supplied("--event-decoder")||supplied("--event-candidates")||supplied("--event-x-beta")||supplied("--event-stability"))) unsupported("Event controls require an enabled event-inference mode");
+    if(options.event_decision.decoder!="sampled"&&(supplied("--event-candidates")||supplied("--event-x-beta")||supplied("--event-stability"))) unsupported("Event candidate count and X beta require the sampled decoder");
+    if(options.event_decision.mode=="conditional"&&supplied("--event-refit-rounds")) unsupported("Event refit rounds require marginal mode");
+}
+
+bool configure_conversion(AnalysisOptions& options,ValidationReport& report,bool infer) {
+    auto supplied=[&](std::string_view key){return has_option(options,key);};
+    const bool ml=options.parameter_mode=="ml";
+    const bool select_conversion=options.conversion_search!="off";
+    const bool any_conversion=options.conversion_profile || options.ancestral_conversion || options.recurrent_conversion || select_conversion;
+    if(!any_conversion && (options.conversion_mean_length || options.conversion_distance))
+        invalid("Conversion parameters require an enabled conversion profile");
+    if(any_conversion && (report.reconciliation!="DTLX" || report.dtl_mode!="undated" ||
+       report.undated_branch_model!="constant" || options.memory_limit || report.alignment.datatype!=Datatype::dna))
+        unsupported("--conversion-profile requires constant undated DNA DTLX without --memory-limit");
     const bool search_ancestral=options.conversion_search=="ancestral" || options.conversion_search=="both" ||
         options.conversion_search=="recurrent";
     if(options.conversion_expanded && !options.ancestral_conversion && !options.recurrent_conversion && !search_ancestral)
@@ -440,27 +438,28 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
        options.search.spr_stop_gain>0 || options.local_msc=="select" || !options.search.candidate_refinements ||
        options.search.mad_rooting || options.x_penalty!=0 || (supplied("--nni-batching") && options.search.nni_batching)))
         unsupported("Conversion selection requires infer with fixed parameters or --conversion-refit on, rooted NNI or SPR, positive candidate refinements, no batching, MSC selection, early SPR stop or penalties");
-    constexpr std::size_t minimum_boundary_evaluations=200;
-    const bool boundary_wall_supported=ml && report.reconciliation=="DTLX" && options.input.x_rate=="auto" &&
-        options.root_eta_profile && !select_conversion;
-    if(fraction && !boundary_wall_supported)
-        unsupported("--dtlx-boundary-wall-fraction requires automatic DTLX ML with root eta profiling and no conversion search");
-    if(fraction && options.search.max_evaluations<minimum_boundary_evaluations)
-        unsupported("--dtlx-boundary-wall-fraction requires at least 200 search evaluations");
-    // Early global stops also report the policy. Recheck the available work
-    // after any guide has charged its actual evaluations.
-    if(!fraction && options.use_default_dtlx_boundary_wall_fraction && infer && options.max_wall_seconds &&
-       boundary_wall_supported && options.search.max_evaluations>=minimum_boundary_evaluations)
-        fraction=0.975;
-    const bool loss_model = report.reconciliation=="DTLX" && constant_undated;
+    return search_ancestral;
+}
+
+bool terminal_enabled(const AnalysisOptions& options,const ValidationReport& report,bool infer,bool loss_model) {
     const bool terminal_eligible=infer && loss_model && report.alignment.datatype==Datatype::dna &&
         report.model.asrv=="constant" && !report.model.invariant && !options.memory_limit &&
         !options.search.mad_rooting && options.root_search!="fixed";
     if(options.terminal_nni!="auto" && options.terminal_nni!="off" && options.terminal_nni!="on")
         invalid("Unsupported terminal NNI setting");
-    if(!infer && supplied("--terminal-nni")) unsupported("--terminal-nni is an infer option");
+    if(!infer && has_option(options,"--terminal-nni")) unsupported("--terminal-nni is an infer option");
     if(options.terminal_nni=="on" && !terminal_eligible)
         unsupported("Terminal NNI requires free-root constant-rate DNA, constant undated DTLX, and no MAD rooting or memory limit");
+    return terminal_eligible;
+}
+
+// The original datatype, memory mode and explicit controls decide whether
+// the diagnostic root profile was fitted. Only explicit sequence/joint
+// evidence changes the event sampling weights.
+RootPolicy root_policy(const AnalysisOptions& options,const ValidationReport& report) {
+    auto supplied=[&](std::string_view key){return has_option(options,key);};
+    const bool constant_undated=report.dtl_mode=="undated" && report.undated_branch_model=="constant";
+    const bool loss_model=constant_undated && report.reconciliation=="DTLX";
     const bool explicit_circulation=options.root_evidence=="sequence" || options.root_evidence=="joint";
     const bool alternative=options.root_model!="circulation";
     const auto required_datatype=options.root_model=="nq.pfam" ? Datatype::aa :
@@ -482,27 +481,36 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
         unsupported("Sequence root evidence requires compatible datatype and site rates (UNREST requires constant rates), mixed roots, and constant undated reconciliation without --memory-limit");
     if(circulation && !options.root_support && !(loss_model && options.loss_support_draws))
         unsupported("Sequence root evidence requires root diagnostics or mixed-root support sampling");
-    if (((supplied("--event-support") && options.supported_events!=SupportedEvents::off) ||
-         supplied("--support-roots") || supplied("--loss-support-roots") ||
-         ((supplied("--support-seed") || supplied("--loss-support-seed")) &&
-          !(options.x_posterior && options.x_draws.value_or(256)>0)) ||
-         ((supplied("--support-draws") || supplied("--loss-support-draws")) && options.loss_support_draws))
-        && (!loss_model || options.memory_limit || !options.loss_support_draws))
-        unsupported("Event and loss sampling controls require constant undated DTLX with positive draws and without --memory-limit");
-    for(const std::string name:{"--root-cache-mib","--inside-cache-mib"})
-        if(supplied(name)&&report.reconciliation=="none") unsupported(name+" requires DL, DLX, DTL or DTLX");
+    return {explicit_circulation,alternative,homogeneous,circulation};
+}
+
+void check_model_options(const AnalysisOptions& options,const ValidationReport& report,bool infer) {
+    auto supplied=[&](std::string_view key){return has_option(options,key);};
+    const bool codon=report.alignment.datatype==Datatype::codon;
     if(!infer) {
         for(const std::string name:{"--max-evaluations","--max-rounds","--spr-stop-gain","--topology-moves","--spr-radius","--candidate-refinements","--sequence-seed","--root-cache-mib","--inside-cache-mib"}) if(supplied(name)) unsupported(name+" is an infer option");
         if(supplied("--root-search")&&options.root_search!="fixed") unsupported("evaluate does not implement root search");
         if(supplied("--branch-optimization")&&options.search.optimize_branches) unsupported("evaluate does not implement explicit branch optimization yet");
     }
-    const bool codon=report.alignment.datatype==Datatype::codon;
     if(supplied("--kappa") && !codon && report.model.base!="HKY") unsupported("--kappa requires HKY or a codon model");
     if(!codon && (supplied("--omega") || supplied("--codon-frequencies"))) unsupported("Codon parameters require codon input");
     if(codon && supplied("--frequencies")) unsupported("Use --codon-frequencies for codon input");
     if(supplied("--exchangeabilities")&&report.model.base!="GTR") unsupported("--exchangeabilities applies to GTR only");
     if(supplied("--frequencies")&&report.alignment.datatype==Datatype::aa) unsupported("LG/WAG use fixed empirical state frequencies");
     if(supplied("--frequencies")&&report.model.base=="JC") unsupported("JC fixes state frequencies to one quarter");
+}
+
+// Validate explicitly requested controls before resolving automatic
+// batching. Producers report the effective flags alongside the original argv.
+SearchSettings configure_search(AnalysisOptions& options,const ValidationReport& report,bool infer) {
+    auto supplied=[&](std::string_view key){return has_option(options,key);};
+    const bool ml=options.parameter_mode=="ml",restart=supplied("--freerate-restart");
+    const bool select_conversion=options.conversion_search!="off";
+    const bool loss_model=report.reconciliation=="DTLX" && report.dtl_mode=="undated" &&
+        report.undated_branch_model=="constant";
+    for(const std::string name:{"--root-cache-mib","--inside-cache-mib"})
+        if(supplied(name)&&report.reconciliation=="none") unsupported(name+" requires DL, DLX, DTL or DTLX");
+    detail::check_model_options(options,report,infer);
     const bool free_rate=report.model.asrv=="free-rate";
     const bool r4=free_rate && report.model.categories==4 && !report.model.invariant &&
         (report.model.base=="GTR" || report.model.base=="LG");
@@ -546,17 +554,13 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
     if(options.search.spr_batching&&(!batch_eligible||report.model.categories!=4||
        (!options.search.spr_radius&&!options.search.spr_adaptive_fitting)))
         unsupported("--spr-batching on requires eligible four-category FreeRate SPR with a positive radius or adaptive staging");
-    if(options.initial_model && options.initial_model_file)
-        invalid("Choose one of --initial-model and --initial-model-file");
-    if(options.initial_model_file) {
-        auto line=read_text(*options.initial_model_file,"initial_model",&report.input_files);
-        if(line.ends_with('\n')) {
-            line.pop_back();
-            if(line.ends_with('\r')) line.pop_back();
-        }
-        options.initial_model=std::move(line);
-    }
+    return {free_rate,r4,fit_r4_line,explicit_positive_tree};
+}
+
+std::string model_start(AnalysisOptions& options,const ValidationReport& report) {
+    auto supplied=[&](std::string_view key){return has_option(options,key);};
     const bool imported=options.initial_model.has_value();
+    const bool ml=options.parameter_mode=="ml";
     if(options.initial_model_mode && !imported) invalid("--initial-model-mode requires an initial model");
     const auto start_mode=options.initial_model_mode.value_or("direct");
     if(start_mode!="direct" && start_mode!="screen") unsupported("--initial-model-mode must be direct or screen");
@@ -569,15 +573,20 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
             if(supplied(option)) invalid(std::string(option)+" conflicts with an initial model");
         options.substitution=detail::parse_model_start(*options.initial_model,report.model,report.alignment);
     }
+    // Diagnose unsupported transfers and conflicting starts before checking site rates.
+    const bool free_rate=report.model.asrv=="free-rate";
     const bool free_rates_supplied=supplied("--free-rate-rates"),free_weights_supplied=supplied("--free-rate-weights");
     if((free_rates_supplied||free_weights_supplied)&&!free_rate) unsupported("FreeRate parameters require +R");
     if(free_rate&&(free_rates_supplied!=free_weights_supplied||(!ml&&!free_rates_supplied)))
         invalid("Supply both --free-rate-rates and --free-rate-weights for fixed FreeRate or a custom ML start");
     if(supplied("--gamma-shape")&&report.model.asrv!="gamma") unsupported("--gamma-shape requires +G");
     if(supplied("--invariant-fraction")&&!report.model.invariant) unsupported("--invariant-fraction requires +I");
-    if(!events_enabled&&(supplied("--event-draws")||supplied("--event-refit-rounds")||supplied("--event-seed")||supplied("--event-decoder")||supplied("--event-candidates")||supplied("--event-x-beta")||supplied("--event-stability"))) unsupported("Event controls require an enabled event-inference mode");
-    if(options.event_decision.decoder!="sampled"&&(supplied("--event-candidates")||supplied("--event-x-beta")||supplied("--event-stability"))) unsupported("Event candidate count and X beta require the sampled decoder");
-    if(options.event_decision.mode=="conditional"&&supplied("--event-refit-rounds")) unsupported("Event refit rounds require marginal mode");
+    return start_mode;
+}
+
+void check_diagnostics(const AnalysisOptions& options,const ValidationReport& report,bool infer) {
+    auto supplied=[&](std::string_view key){return has_option(options,key);};
+    const bool ml=options.parameter_mode=="ml";
     if(supplied("--x-rate")&&!reconciliation_has_x1(report.reconciliation)) unsupported("--x-rate requires DLX or DTLX");
     if(supplied("--x-penalty")&&!reconciliation_has_x1(report.reconciliation)) unsupported("--x-penalty requires DLX or DTLX");
     if(supplied("--root-eta-profile")&&options.root_eta_profile&&(!infer||!ml||!reconciliation_has_x1(report.reconciliation)||options.input.x_rate!="auto")) unsupported("Root eta profiling requires auto-DLX/DTLX ML inference");
@@ -595,11 +604,21 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
     if(options.local_msc=="off"&&!eta_guided&&(supplied("--local-msc-mean")||supplied("--local-msc-windows"))) unsupported("local MSC controls require an enabled local-msc or msc-eta mode");
     if(options.local_msc!="off"&&(report.reconciliation!="DTLX"||report.model.text!="JC")) unsupported("initial local MSC diagnostic/selection requires DNA JC DTLX");
     if(options.local_msc=="select"&&(!infer||!options.search.optimize_branches||!options.search.candidate_refinements||options.search.max_evaluations<30)) unsupported("local MSC selection requires branch-refining inference and at least 30 evaluations");
+    if(options.memory_limit) {
+        if(report.dtl_mode=="dated"||options.event_decision.mode!="off"||options.traceback_mode!="off"||options.local_msc!="off"||options.msc_eta!="off")
+            unsupported("memory-limit currently supports undated sequence/DL/DLX/DTL/DTLX analyses without traceback, event inference or local MSC");
+        if(options.search.mad_rooting) unsupported("--memory-limit does not yet account for MAD rooting workspace");
+    }
+    if(supplied("--sequence-seed")&&!ml) unsupported("sequence-seed applies to ML inference only");
+}
+
+SubstitutionParameters initial_substitution(const AnalysisOptions& options,const ValidationReport& report,
+                                                    bool select_conversion) {
     auto substitution_parameters=options.substitution;
-    if(codon && substitution_parameters.codon_composition.empty())
+    if(report.alignment.datatype==Datatype::codon && substitution_parameters.codon_composition.empty())
         substitution_parameters.codon_composition=detail::empirical_codon_composition(report.alignment,report.model);
     initialize_free_rate(report.model,substitution_parameters);
-    if(free_rate&&ml&&!select_conversion) {
+    if(report.model.asrv=="free-rate" && options.parameter_mode=="ml" && !select_conversion) {
         auto& rates=substitution_parameters.free_rate_rates;
         auto& weights=substitution_parameters.free_rate_weights;
         const auto anchor=std::max_element(rates.begin(),rates.end());
@@ -607,12 +626,152 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
         std::swap(*anchor,rates.back());
         std::swap(weights[index],weights.back());
     }
-    auto substitution=make_substitution(report.model,report.alignment.datatype,substitution_parameters);
-    if(options.memory_limit) {
-        if(report.dtl_mode=="dated"||events_enabled||options.traceback_mode!="off"||options.local_msc!="off"||options.msc_eta!="off")
-            unsupported("memory-limit currently supports undated sequence/DL/DLX/DTL/DTLX analyses without traceback, event inference or local MSC");
-        if(options.search.mad_rooting) unsupported("--memory-limit does not yet account for MAD rooting workspace");
+    return substitution_parameters;
+}
+
+Tree initial_gene_tree(const AnalysisOptions& options,const ValidationReport& report,bool infer,
+                               std::size_t& initialized,std::size_t& repaired_zero_branches) {
+    Tree tree=report.gene_tree;
+    const auto initial_order=postorder(tree);
+    bool has_zero_branch=false;
+    for(auto id:initial_order) {
+        if(id==tree.root) continue;
+        auto& length=tree.nodes[id].length;
+        if(!length) {
+            if(!infer) invalid("evaluate requires explicit substitution length on every non-root gene branch");
+            length=.1;++initialized;
+        }
+        has_zero_branch=has_zero_branch || length==0.0;
     }
+    if(infer && options.search.optimize_branches && report.alignment.datatype==Datatype::dna && has_zero_branch)
+        repaired_zero_branches=repair_conflicting_zero_branches(tree,report.alignment,initial_order);
+    return tree;
+}
+
+void check_positive_start(const AnalysisOptions& options,std::size_t available) {
+    if(available>=200) return;
+    if(options.fitted_positive_start || has_option(options,"--positive-start-tree"))
+        unsupported("--positive-start-tree requires at least 200 evaluations");
+    if(options.batch_nni_positive_start_only)
+        unsupported("--nni-batching positive-start requires at least 200 evaluations");
+}
+}
+
+int run_analysis(const AnalysisOptions& requested,bool infer) try {
+    detail::check_search_options(requested,infer);
+    detail::CpuBudget cpu(requested.max_cpu_seconds,detail::process_cpu_seconds,requested.max_wall_seconds);
+    std::optional<MemoryBudget> memory_budget;
+    const auto path_bytes=requested.memory_limit?analysis_path_storage(requested):0;
+    if(requested.memory_limit) memory_budget.emplace(input_loading_plan(*requested.memory_limit,path_bytes));
+    auto options=requested;
+    auto supplied=[&](const std::string& name) {return std::find(options.arguments.begin(),options.arguments.end(),name)!=options.arguments.end();};
+    const bool restart=supplied("--freerate-restart");
+    auto fraction=options.dtlx_boundary_wall_fraction;
+    auto inputs=detail::validation_input_paths(options.input);
+    for(const auto* p:{&options.dtl_parameters,&options.initial_model_file})
+        if(*p) inputs.push_back(**p);
+    if(memory_budget) detail::remaining_after_plain_inputs(
+        detail::input_byte_limit(*options.memory_limit,memory_budget->plan().resident),inputs);
+    if(options.x_posterior) inputs.push_back(*options.x_posterior); // Unsupported with --memory-limit.
+    const detail::OutputPrefix prefix{options.prefix?options.prefix->string():"",options.gzip};
+    std::vector<std::filesystem::path> reserved;
+    auto protected_paths=inputs;
+    if(options.prefix) {
+        check_output_path(prefix.data(".run.json"),options.force,inputs);
+        reserved=prefix.reserved_for_analysis();
+        for(const auto& path:reserved) {
+            if(std::filesystem::exists(std::filesystem::symlink_status(path))) invalid("Reserved output exists: "+path.string());
+            protected_paths.push_back(path);
+        }
+        protected_paths.emplace_back(prefix.lock());
+        for(auto& path:prefix.recovery().all_paths()) protected_paths.push_back(std::move(path));
+        for(const auto* suffix:prefix.analysis_suffixes) {
+            auto path=prefix.data(suffix);
+            check_output_path(path,options.force,protected_paths);
+            protected_paths.push_back(path);
+            protected_paths.emplace_back(prefix.base+suffix+".tmp");
+            protected_paths.emplace_back(prefix.base+suffix+".gz.tmp");
+        }
+    }
+    if(options.write_model) {
+        check_output_path(*options.write_model,options.force,protected_paths);
+        if(options.prefix && std::filesystem::weakly_canonical(std::filesystem::absolute(*options.write_model).parent_path())!=
+                             std::filesystem::weakly_canonical(std::filesystem::absolute(*options.prefix).parent_path()))
+            invalid("--write-model must share the --prefix directory");
+        protected_paths.push_back(*options.write_model);
+        if(!options.prefix) protected_paths.emplace_back(options.write_model->string()+".writer-lock");
+    }
+    if(options.profile_timing) {
+        check_output_path(*options.profile_timing,options.force,protected_paths);
+        protected_paths.push_back(*options.profile_timing);
+        protected_paths.emplace_back(options.profile_timing->string()+".tmp");
+        protected_paths.emplace_back(options.profile_timing->string()+".writer-lock");
+    }
+    if(options.progress_log) {
+        if(!std::isfinite(options.progress_interval)||options.progress_interval<.001||options.progress_interval>86400) invalid("progress-interval must be in [0.001,86400] seconds");
+        check_output_path(*options.progress_log,options.force,protected_paths);
+    }
+    protected_paths.clear();
+    TimingSession timing_session(options.profile_timing.has_value());
+    TimingScope run_timing(TimingPhase::run);
+    auto write_timing=[&] {
+        if(options.profile_timing) {
+            const auto timing=timing_session.json();
+            write_output_bundle({{*options.profile_timing,timing}},options.profile_timing->string()+".writer-lock",options.force,inputs);
+        }
+    };
+    const auto start=std::chrono::steady_clock::now();
+    const bool ml=options.parameter_mode=="ml";
+    auto report=[&] {TimingScope timing(TimingPhase::input_validation);return validate_inputs(options.input,true);}();
+    const bool x1=reconciliation_has_x1(report.reconciliation);
+    const auto represented_species=detail::prepare_x_options(options,report);
+    std::vector<detail::X1Component> x_prior;
+    if(options.x_posterior) {
+        const auto data=parse_json(read_text(*options.x_posterior,"x_prior",&report.input_files));
+        x_prior=detail::parse_x1_prior(data,represented_species);
+    }
+    detail::search_limits(options,infer,report.alignment.masks.size());
+    detail::check_event_options(options,report,infer);
+    const bool events_enabled=options.event_decision.mode!="off";
+    const bool mad_branch_search=infer&&options.search.mad_rooting&&options.search.optimize_branches;
+    const bool constant_undated=report.dtl_mode=="undated"&&report.undated_branch_model=="constant";
+    const bool select_conversion=options.conversion_search!="off";
+    const bool search_ancestral=detail::configure_conversion(options,report,infer);
+    constexpr std::size_t minimum_boundary_evaluations=200;
+    const bool boundary_wall_supported=ml && report.reconciliation=="DTLX" && options.input.x_rate=="auto" &&
+        options.root_eta_profile && !select_conversion;
+    if(fraction && !boundary_wall_supported)
+        unsupported("--dtlx-boundary-wall-fraction requires automatic DTLX ML with root eta profiling and no conversion search");
+    if(fraction && options.search.max_evaluations<minimum_boundary_evaluations)
+        unsupported("--dtlx-boundary-wall-fraction requires at least 200 search evaluations");
+    // Early global stops also report the policy. Recheck the available work
+    // after any guide has charged its actual evaluations.
+    if(!fraction && options.use_default_dtlx_boundary_wall_fraction && infer && options.max_wall_seconds &&
+       boundary_wall_supported && options.search.max_evaluations>=minimum_boundary_evaluations)
+        fraction=0.975;
+    const bool loss_model = report.reconciliation=="DTLX" && constant_undated;
+    const bool terminal_eligible=detail::terminal_enabled(options,report,infer,loss_model);
+    const auto [explicit_circulation,alternative,homogeneous,circulation]=detail::root_policy(options,report);
+    detail::AnalysisSampling sampling_plan(options,loss_model);
+    const bool codon=report.alignment.datatype==Datatype::codon;
+    const auto [free_rate,r4,fit_r4_line,explicit_positive_tree]=detail::configure_search(options,report,infer);
+    if(options.initial_model && options.initial_model_file)
+        invalid("Choose one of --initial-model and --initial-model-file");
+    if(options.initial_model_file) {
+        auto line=read_text(*options.initial_model_file,"initial_model",&report.input_files);
+        if(line.ends_with('\n')) {
+            line.pop_back();
+            if(line.ends_with('\r')) line.pop_back();
+        }
+        options.initial_model=std::move(line);
+    }
+    const bool imported=options.initial_model.has_value();
+    const auto start_mode=detail::model_start(options,report);
+    const bool free_rates_supplied=supplied("--free-rate-rates");
+    detail::check_diagnostics(options,report,infer);
+    const bool eta_guided=options.msc_eta!="off",eta_regularized=options.msc_eta=="regularized";
+    auto substitution_parameters=detail::initial_substitution(options,report,select_conversion);
+    auto substitution=make_substitution(report.model,report.alignment.datatype,substitution_parameters);
     DtlParameters parameters{};
     if(report.reconciliation!="none" && options.dtl_parameters)
         parameters=read_parameters(*options.dtl_parameters,report.input_files);
@@ -653,23 +812,15 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
             else eta=.05;
         }
     } else if(options.dtl_parameters) invalid("DTL parameters supplied with reconciliation none");
-    Tree tree=report.gene_tree;std::size_t initialized=0;
-    const auto initial_order=postorder(tree);
-    bool has_zero_branch=false;
-    for(auto id:initial_order) {
-        if(id==tree.root) continue;
-        auto& length=tree.nodes[id].length;
-        if(!length) {
-            if(!infer) invalid("evaluate requires explicit substitution length on every non-root gene branch");
-            length=.1;++initialized;
-        }
-        has_zero_branch=has_zero_branch || length==0.0;
-    }
-    std::size_t repaired_zero_branches=0;
-    if(infer && options.search.optimize_branches && report.alignment.datatype==Datatype::dna && has_zero_branch)
-        repaired_zero_branches=repair_conflicting_zero_branches(tree,report.alignment,initial_order);
-    if(supplied("--sequence-seed")&&!ml) unsupported("sequence-seed applies to ML inference only");
+    std::size_t initialized=0,repaired_zero_branches=0;
+    Tree tree=detail::initial_gene_tree(options,report,infer,initialized,repaired_zero_branches);
     const Tree initial_tree=tree;const auto initial_rates=parameters;const double initial_eta=eta;
+    std::optional<detail::SearchInterrupt> interrupts;
+    if(options.monitor_signals && infer && options.prefix && loss_model && !select_conversion &&
+       options.msc_eta=="off" && options.local_msc=="off") {
+        interrupts.emplace();
+        cpu.watch(interrupts->flag());
+    }
     std::unique_ptr<ProgressSession> progress;
     if(options.progress_log) {
         if(!options.progress_log->parent_path().empty()) std::filesystem::create_directories(options.progress_log->parent_path());
@@ -680,6 +831,10 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
     if(fraction) boundary_wall={{"fraction",*fraction},{"deadline_seconds",boundary_deadline},
                                 {"reached",false},{"main_started",false}};
     auto no_scored_state=[&] {
+        if(interrupts && interrupts->status()) {
+            std::cerr<<"aioi: interrupted before a scored state was available\n";
+            return interrupts->status();
+        }
         const double search_cpu=cpu.elapsed(),search_wall=cpu.wall_elapsed();
         std::ostringstream out;
         out<<"{\"schema_version\":\"0.1.0\",\"software_version\":" << json_string(software_version) << ",\"software_name\":\"aioi\","
@@ -698,12 +853,15 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
         if(options.max_wall_seconds) add_limit("wall_budget",*options.max_wall_seconds,search_wall,cpu.wall_elapsed());
         out<<"}\n";
         if(options.prefix) {
+            if(memory_budget) memory_budget->admit_support(detail::support_baseline(*memory_budget),path_bytes);
             const auto record=out.str();
-            std::vector<OutputFile> files{{prefix.data(".gene_tree.nwk"),std::nullopt},{prefix.data(".species_quality.used.tsv"),std::nullopt},
-                                          {prefix.data(".search.jsonl"),std::nullopt},{prefix.data(".diagnostics.json"),record}};
+            std::vector<detail::StreamedOutputFile> files{{prefix.data(".gene_tree.nwk"),std::nullopt},
+                {prefix.data(".species_quality.used.tsv"),std::nullopt},{prefix.data(".search.jsonl"),std::nullopt},
+                {prefix.data(".diagnostics.json"),message(record)}};
             if(options.write_model) files.push_back({*options.write_model,std::nullopt});
-            files.push_back({prefix.data(".run.json"),record});
-            write_output_bundle(files,prefix.lock(),options.force,inputs,reserved);
+            files.push_back({prefix.data(".run.json"),message(record)});
+            try {detail::write_streamed_output_bundle(files,prefix.lock(),options.force,inputs,reserved,nullptr,[&]{if(interrupts) interrupts->check_report();});}
+            catch(const detail::ReportInterrupted&) {return interrupts->status();}
         }
         std::cout<<out.str();
         run_timing.finish();
@@ -792,7 +950,6 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
             if(options.conversion_refit) return estimator->fit_reconciliation(t,s,n,budget);
             if(timed_main) ++main_fits;
             const bool complete=estimator->fit(t,s,n,budget);
-            if(fraction && complete && search_model.profile_root_eta) eta_fitted=true;
             if(timed_main && complete) ++completed_main_fits;
             return complete;
         };
@@ -868,10 +1025,8 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
     // Reuse the budgeted full-score callback after a joint fit, before its
     // branch sweep. The restart replaces the scale direction only for this run.
     if(restart) effective_search.freerate_scale_step=true;
-    if(explicit_positive_tree && search_cap<200)
-        unsupported("--positive-start-tree requires at least 200 evaluations");
+    detail::check_positive_start(options,search_cap);
     if(options.batch_nni_positive_start_only) {
-        if(search_cap<200) unsupported("--nni-batching positive-start requires at least 200 evaluations");
         // Leave the primary search and its sequence seed unchanged. Only
         // the positive-eta restart tries NNI groups.
         effective_search.nni_batching=false;
@@ -1401,24 +1556,38 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
     const auto solver_stats=dtl?dtl->linear_solver_statistics():LinearSolverStatistics{};
     const auto cache_stats=dtl?dtl->cache_statistics():ReconciliationCacheStatistics{};
     const bool feasible=std::isfinite(result.score.objective);
-    if(progress) progress->analysis_state("root_support",result);
+    // The verified state survives an interrupted report. Discard its
+    // optional work and staging files before rendering the partial record.
+    auto publish=[&](int interrupted) {
+    auto check_report=[&] {if(interrupts && !interrupted) interrupts->check_report();};
+    if(interrupted) {
+        if(!feasible) {
+            std::cerr<<"aioi: interrupted without a feasible incumbent\n";
+            return interrupted;
+        }
+        result.stop_reason=interrupted==130?"SIGINT":"SIGTERM";
+        report.warnings.emplace_back("Search interrupted. Independently verified partial fit only. Post-search diagnostics and support were omitted.");
+        options.root_support=false;
+        options.traceback_mode="off";
+        options.x_posterior.reset();
+        options.x_root_mixture=options.x_scope_profile=options.x_scope_nni=false;
+        options.copy_background=options.beta_profile=false;
+        options.conversion_profile=options.ancestral_conversion=options.recurrent_conversion=false;
+        options.write_model.reset();
+    }
+    if(progress && !interrupted) progress->analysis_state("root_support",result);
     LossRootWeights loss_weights;
-    const bool mix_losses = loss_model && options.mix_loss_roots && options.loss_support_draws &&
-        !options.memory_limit && feasible;
-    const bool event_possible=options.supported_events!=SupportedEvents::off &&
-        (parameters.duplication>0 || eta>0 || (options.supported_events==SupportedEvents::dtx && parameters.transfer>0));
-    const bool sample_mixed_support = mix_losses && report.species_tree.nodes.size()<=2048 && (event_possible || parameters.loss>0 ||
-        std::any_of(report.quality.species.begin(),report.quality.species.end(),
-            [](const auto& entry){return entry.second.detection!=1;}));
-    const bool skip_mixed_weights = sample_mixed_support && !options.root_support && !circulation &&
-        !supplied("--root-evidence") && detail::event_expression_limit_unavoidable(
-            report.species_tree.nodes.size(),result.tree.nodes.size());
-    const bool need_weights = sample_mixed_support && !skip_mixed_weights;
+    const bool need_weights=sampling_plan.prepare_roots(report,result,parameters,eta,circulation,interrupted!=0);
+    if(need_weights && memory_budget) {
+        memory_budget->check_peak();
+        memory_budget->admit_support(detail::support_baseline(*memory_budget),
+            detail::support_mul(4096,result.tree.nodes.size()));
+    }
     std::optional<detail::EdgeLogLikelihoods> sequence_root_scores;
     const bool score_report=circulation && (options.root_support || need_weights);
     double confirmed=-std::numeric_limits<double>::infinity();
     detail::DirectionalFits directional_fits;
-    if((terminal_selected || (score_report && !alternative && homogeneous)) && final_dtl && feasible)
+    if(!interrupted && (terminal_selected || (score_report && !alternative && homogeneous)) && final_dtl && feasible)
         sequence_root_scores=detail::final_circulation_roots(result.tree,sequence.compressed_patterns(),
             substitution,result.score.sequence,score_report && !alternative ? options.root_cycles : 1,confirmed);
     if(score_report && final_dtl && feasible && (!homogeneous || options.root_model=="synonymous-cycle"))
@@ -1426,7 +1595,7 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
                                                    result.score.sequence,options.root_cycles);
     else if(score_report && alternative && final_dtl && feasible)
         sequence_root_scores=detail::directional_roots(result.tree,sequence.compressed_patterns(),options.root_model=="unrest",directional_fits);
-    if(terminal_selected) {
+    if(terminal_selected && !interrupted) {
         if(!std::isfinite(confirmed) || std::abs(confirmed-terminal.log_sequence)>1e-7)
             throw Error(ExitCode::numerical,"Terminal NNI sequence likelihood failed final verification");
         std::ostringstream trace;
@@ -1436,12 +1605,13 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
         result.trace.push_back(trace.str());
     }
     auto root_support=(options.root_support || need_weights) && final_dtl && feasible
-        ?conditional_roots(result.tree,*final_dtl,eta,options.search.mad_rooting,options.root_support,
-                           need_weights ? &loss_weights : nullptr,options.root_evidence,
+        ?detail::conditional_roots(result.tree,*final_dtl,eta,options.search.mad_rooting,options.root_support,
+                           (need_weights || (loss_model && explicit_circulation)) ? &loss_weights : nullptr,options.root_evidence,
                            circulation && sequence_root_scores ? &*sequence_root_scores : nullptr,options.root_cycles,options.root_model,directional_fits,
                            constant_undated && (report.reconciliation=="DL" || report.reconciliation=="DTL" || report.reconciliation=="DTLX"),
-                           verification_workers):RootSupportReport{};
-    const int code=!feasible?4:result.budget_exhausted?6:0;
+                           verification_workers):detail::RootSupportReport{};
+    const int code=interrupted?interrupted:!feasible?4:result.budget_exhausted?6:0;
+    check_report();
     if(options.local_msc=="diagnostic"&&!local_guide) prepare_guide();
     const auto local_diagnostics=local_guide?local_guide->diagnostics(result.tree,options.local_msc=="off"?"eta-"+options.msc_eta:options.local_msc):"null";
     const auto eta_diagnostics=eta_guided?eta_hint.json(options.msc_eta,options.msc_eta_strength):"null";
@@ -1483,7 +1653,8 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
         traceback=",\"traceback\":{\"mode\":\"viterbi_derivation\",\"state\":\"returned_tree_and_fixed_final_fitted_parameters\",\"independent_verifier\":\"independent_polynomial_extinction_ordered_events_and_X1_replay\",\"replayed_log_weight\":"+number(replay.log_weight)+",\"max_absolute_replay_difference\":"+number(difference)+",\"verification_tolerance\":"+number(tolerance)+",\"seconds\":"+number(duration)+",\"is_posterior_support\":false}";
     }
     std::string event_decision="null";
-    if(events_enabled&&feasible) {
+    check_report();
+    if(events_enabled&&feasible&&!interrupted) {
         event_decision=event_decision_json(report.species_tree,report.quality,report.mapping,parameters,
             options.input.origin,options.input.ascertainment=="at-least-one",result.tree,eta,report.reconciliation,options.x_penalty,options.event_decision);
     }
@@ -1543,68 +1714,27 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
                 options.conversion_distance.value_or(.01),expanded);
         } else recurrent=infeasible_profile;
     }
-    Json loss_support,event_support;
-    if (report.reconciliation=="DTLX") {
-        const Json disabled=Json::Object{{"status",std::string("disabled")}};
-        event_support=disabled;
-        if (!options.loss_support_draws) loss_support=disabled;
-        else if (!loss_model || options.memory_limit || !feasible) {
-            const std::string reason = !loss_model ? "requires_constant_undated_DTLX" :
-                options.memory_limit ? "sampling_workspace_outside_memory_plan" : "infeasible_fitted_state";
-            loss_support=Json::Object{{"status",std::string("unavailable")},{"reason",reason}};
-            if (options.supported_events!=SupportedEvents::off) event_support=loss_support;
-        } else {
-            if(progress) progress->analysis_state("observable_loss_support",result);
-            try {
-                const auto& mapping=report.mapping;
-                const bool conditioned=options.input.ascertainment=="at-least-one";
-                auto reports=observable_support(report.species_tree,report.quality,mapping,
-                    parameters,options.input.origin,conditioned,result.tree,eta,options.loss_support_draws,
-                    options.loss_support_seed,mix_losses && !skip_mixed_weights ? &loss_weights : nullptr,
-                    options.search.mad_rooting,options.supported_events);
-                loss_support=std::move(reports.losses);
-                event_support=std::move(reports.events);
-            } catch (const Error& e) {
-                if (e.code()!=ExitCode::resource) throw;
-                loss_support=Json::Object{{"status",std::string("unavailable")},{"reason",std::string(e.what())}};
-                if (options.supported_events!=SupportedEvents::off) event_support=loss_support;
-                // An analytically empty loss report remains valid even when event sampling hit a limit.
-                if (event_possible && parameters.loss==0 && std::all_of(report.quality.species.begin(),
-                    report.quality.species.end(),[](const auto& entry){return entry.second.detection==1;}))
-                    loss_support=observable_support(report.species_tree,report.quality,{},parameters,options.input.origin,
-                        options.input.ascertainment=="at-least-one",result.tree,eta,options.loss_support_draws,
-                        options.loss_support_seed,mix_losses ? &loss_weights : nullptr,options.search.mad_rooting,
-                        SupportedEvents::off).losses;
-            }
-        }
-    }
-    if(explicit_circulation) {
-        for(auto* support:{&loss_support,&event_support}) {
-            if(!support->null() && support->contains("conditioning"))
-                std::get<Json::Object>(support->value)["root_evidence"]=options.root_evidence+"_stationary_"+options.root_model+"_midpoint_feasible_roots";
-        }
-    }
-    if(progress) progress->analysis_state("parameter_diagnostics",result);
+    check_report();
+    auto [loss_support,event_support,sampling]=sampling_plan.report_calls(
+        report,result,parameters,eta,loss_weights,explicit_circulation,interrupted!=0,progress.get());
+    check_report();
+    if(progress && !interrupted) progress->analysis_state("parameter_diagnostics",result);
     std::string parameter_diagnostics="null";
-    if(estimator) {
+    if(estimator && !interrupted) {
         parameter_diagnostics=options.max_cpu_seconds
             ?estimator->diagnostics(result.tree,diagnostic_workers)
             :detail::cli_parameter_diagnostics(*estimator,result.tree,options.threads,&diagnostic_workers);
     }
+    check_report();
     const auto seconds=std::chrono::duration<double>(std::chrono::steady_clock::now()-start).count();
     TimingScope output_timing(TimingPhase::output);
-    struct rusage usage{};getrusage(RUSAGE_SELF,&usage);
-    const auto rss=static_cast<unsigned long long>(usage.ru_maxrss)
-#ifndef __APPLE__
-        *1024ULL
-#endif
-        ;
+    const auto rss=process_peak_bytes();
     struct utsname machine{};uname(&machine);
     std::ostringstream out;out<<std::setprecision(17);
     spr_scoring_workers=std::max(spr_scoring_workers,sequence.nni_rescore_workers_used());
     const bool mad=options.search.mad_rooting;
     const std::string model_id="baseline:"+std::string(report.alignment.datatype==Datatype::dna?"DNA":codon?"CODON":"AA")+":"+report.model.text+":"+report.reconciliation+":"+report.dtl_mode+":"+report.undated_branch_model+":X1"+(mad?":mad":"");
-    out<<"{\"schema_version\":\"0.1.0\",\"software_version\":" << json_string(software_version) << ",\"software_name\":\"aioi\",\"git_commit\":null,\"model_id\":"<<json_string(model_id)<<",\"status\":"<<json_string(code==0?"success":code==6?"budget_exhausted":"failed")<<",\"exit_code\":"<<code<<",\"output_contract\":\"baseline-partial\",\"inputs\":"<<input_records_json(report.input_files);
+    out<<"{\"schema_version\":\"0.1.0\",\"software_version\":" << json_string(software_version) << ",\"software_name\":\"aioi\",\"git_commit\":null,\"model_id\":"<<json_string(model_id)<<",\"status\":"<<json_string(interrupted?"interrupted":code==0?"success":code==6?"budget_exhausted":"failed")<<",\"exit_code\":"<<code<<",\"output_contract\":\"baseline-partial\",\"inputs\":"<<input_records_json(report.input_files);
     if(imported) {
         out<<",\"initial_model\":{\"source\":"<<json_string(options.initial_model_file?"file":"inline")
            <<",\"text\":"<<json_string(*options.initial_model)<<",\"mode\":"<<json_string(start_mode)
@@ -1628,16 +1758,20 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
             std::cerr<<"No model exported: "<<(feasible?"zero FreeRate category":"infeasible estimate")<<"\n";
         }
     }
+    const auto fitted_begin=out.view().size()+1;
     out<<",\"model\":{\"datatype\":"<<json_string(datatype_name(report.alignment.datatype))<<",\"substitution\":"<<json_string(report.model.text)<<",\"parameter_mode\":"<<json_string(options.parameter_mode)<<",\"criterion\":"<<json_string(mad?"mad_weighted_joint_tree":eta_regularized?"local_MSC_empirical_eta_penalty":options.x_penalty>0?"explicit_eta_penalty":"ml")<<",\"x_penalty\":"<<number(options.x_penalty)<<",\"eta_penalty_formula\":\"-lambda*eta_unnormalized\",\"frequencies\":"<<array(substitution.frequencies)<<",\"exchangeabilities\":"<<array(report.alignment.datatype==Datatype::dna?substitution_parameters.exchangeabilities:substitution.empirical_exchangeabilities)<<",\"kappa\":"<<(report.alignment.datatype==Datatype::aa?"null":number(substitution_parameters.kappa))<<(codon?",\"omega\":"+number(substitution_parameters.omega)+",\"codon_composition\":"+array(substitution_parameters.codon_composition)+",\"frequency_source\":"+json_string(supplied("--codon-frequencies")?"supplied":"empirical_unambiguous_half_count"):"")<<",\"gamma_shape\":"<<(free_rate?"null":number(substitution_parameters.gamma_shape))<<",\"invariant_fraction\":"<<(report.model.invariant?number(substitution_parameters.invariant_fraction):"0")<<",\"category_rates\":"<<array(substitution.rates)<<",\"category_weights\":"<<array(substitution.weights)<<",\"reconciliation\":"<<json_string(report.reconciliation)<<",\"dtl_mode\":"<<json_string(dtl?report.dtl_mode:"none")<<",\"discordance_model\":"<<json_string(reconciliation_has_x1(report.reconciliation)?"X1":"none")<<",\"eta\":"<<(reconciliation_has_x1(report.reconciliation)?number(eta):"null")<<",\"observation_mode\":"<<json_string(report.quality.observation_mode=="complete-assumption"?"complete-assumption":"species-probabilities")<<",\"ascertainment\":"<<json_string(options.input.ascertainment)<<",\"species_units\":"<<json_string(report.species_units)<<",\"coalescent_lengths_used\":false,\"origin\":{\"mode\":"<<json_string(options.input.origin)<<",\"includes_root_ancestor_branch\":true},\"dtl_parameters\":{\"semantics\":"<<json_string(report.dtl_mode=="dated"?"rates_per_time":"undated_dimensionless_propensities")<<",\"duplication\":"<<number(parameters.duplication)<<",\"transfer\":"<<number(parameters.transfer)<<",\"loss\":"<<number(parameters.loss)<<"}},\"scores\":{\"feasible\":"<<(feasible?"true":"false")<<",\"log_sequence\":"<<number(result.score.sequence)<<",\"log_reconciliation\":"<<number(result.score.reconciliation)<<",\"log_ascertainment_correction\":"<<number(result.score.ascertainment_correction)<<",\"log_parameter_prior\":"<<number(result.score.parameter_prior)
-       <<(mad?",\"log_mad_root_weight\":"+number(result.score.log_mad_root_weight):"")<<",\"objective_value\":"<<number(result.score.objective)<<",\"objective_kind\":"<<json_string((mad||eta_regularized||options.x_penalty>0)?"penalized_joint_tree":dtl?"joint_tree_ml":"sequence_ml")<<"},\"search\":{\"seed\":0,\"exhaustive\":false,\"stop_reason\":"<<json_string(result.stop_reason)<<",\"evaluations\":"<<result.evaluations<<",\"accepted_moves\":"<<result.accepted_moves<<",\"branch_updates\":"<<result.branch_updates<<",\"rounds\":"<<result.rounds<<",\"root_search_mode\":"<<json_string(infer?options.root_search:"fixed")<<",\"root_scan\":\"all_edges_when_enabled\",\"topology_moves\":"<<json_string(infer?options.search.topology_moves:"none")<<",\"nni_batching_enabled\":"<<(options.search.nni_batching?"true":"false")<<(options.batch_nni_positive_start_only?",\"nni_batching_policy\":\"positive-start\"":"")<<",\"nni_prefit_enabled\":"<<(options.search.nni_prefit?"true":"false")<<",\"spr_batching_enabled\":"<<(options.search.spr_batching?"true":"false")<<(options.search.spr_stop_gain>0?",\"spr_stop_gain\":"+number(options.search.spr_stop_gain):"")<<(options.search.spr_batching?",\"spr_batching_policy\":"+json_string(options.search.spr_adaptive_fitting?"greedy_recheck_each_addition":"disjoint_paths"): "")<<",\"spr_staging_enabled\":"<<((options.search.spr_staging||options.search.spr_expand_on_stall)?"true":"false")<<(options.search.spr_expand_on_stall?",\"spr_staging_mode\":"+json_string(options.search.spr_adaptive_fitting?"radius4-adaptive":"radius4-then-full"):"")<<",\"spr_radius\":"<<options.search.spr_radius<<",\"candidate_refinements\":"<<options.search.candidate_refinements<<",\"root_moves\":"<<result.root_moves<<",\"spr_moves\":"<<result.spr_moves<<",\"root_candidates\":"<<result.root_candidates<<",\"root_eta_profile_enabled\":"<<(search_model.profile_root_eta?"true":"false")<<",\"root_eta_evaluations\":"<<result.root_eta_evaluations<<",\"topology_candidates\":"<<result.topology_candidates<<",\"stall_rescue_candidates\":"<<result.rescue_candidates<<",\"branch_optimizer\":"<<json_string(sequence.backend()=="aioi-native-double-shared"?"single_edge_analytic_Newton_Brent_fallback_verified_by_native_root":"single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE")<<",\"local_msc_selected_extra\":"<<result.local_msc_selected<<",\"local_msc_selection_rounds\":"<<result.local_msc_selection_rounds<<",\"local_msc_profile_evaluations_charged\":"<<guide_evaluations<<",\"candidate_shortlist\":"<<json_string(options.conversion_local_nni?(options.conversion_guide?"joint_masked_and_local_nni":"joint_and_local_nni"):options.conversion_guide?"joint_and_masked_recipient_top_k_conversion_rescore":select_conversion?"ordinary_joint_top_k_conversion_rescore":options.local_msc=="select"?"joint_top_k_plus_sequence4_reconciliation4_localMSC4_stall_full_branch_union32_8_8":options.search.spr_adaptive_fitting?"joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union8_3_3":"joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8")<<",\"parameter_schedule\":"<<json_string(select_conversion?(options.conversion_refit?"conversion_dtl_eta_refit":options.search.optimize_branches?"fixed_conversion_branch_sweeps":options.search.topology_moves=="spr"?"fixed_conversion_spr":"fixed_conversion_nni"):options.search.spr_adaptive_fitting?"one_initial_sweep_each_side_refit_every_third_improving_round":report.alignment.datatype==Datatype::aa?"initial_AA_ASRV_fit_fixed_DTL_warmup_then_alternating_ml":"initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml")<<",\"parameter_warmup_round_cap\":5,\"final_verification_evaluations\":1,\"cache\":"<<json_string(report.dtl_mode=="dated"?"full_time_function_recomputation_no_inside_cache":"dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B")<<",\"branch_trial_bounds\":[0,10],\"initialized_branches\":"<<initialized<<"},\"runtime\":{\"seconds\":"<<number(seconds)<<",\"peak_rss_bytes\":"<<rss<<",\"system\":"<<json_string(machine.sysname)<<",\"machine\":"<<json_string(machine.machine)<<",\"threads\":"<<std::max({diagnostic_workers,verification_workers,sequence.model_fit_workers_used(),sequence.branch_rescore_workers_used(),spr_scoring_workers,root_eta_workers})<<",\"threads_requested\":"<<options.threads<<",\"spr_scoring_workers\":"<<spr_scoring_workers<<",\"model_fit_workers\":"<<sequence.model_fit_workers_used()<<",\"model_fit_pattern_classes\":"<<(sequence.model_fit_pattern_classes_used()?"true":"false")<<",\"backend\":"<<json_string(sequence.backend())<<",\"sites\":"<<report.alignment.sites<<",\"patterns\":"<<sequence.pattern_count()<<",\"species\":"<<report.species_tree.leaf_labels().size()<<",\"sequences\":"<<report.alignment.masks.size()<<"},\"solver\":{\"extinction_residual\":"<<(dtl&&report.dtl_mode=="undated"?number(dtl->extinction_residual()):"null")<<",\"mean_progeny_spectral_radius_upper_bound\":"<<(dtl&&report.dtl_mode=="undated"?number(dtl->finite_process_bound()):"null")<<",\"final_reconciliation_verifier\":"<<json_string(dtl?(report.dtl_mode=="dated"?"fresh_RK4_Hermite_half_step":"fresh_uncached_batched_dense_LU8_positive_sibling_subtree_sums"):"none")<<",\"optimized_recipient_policy\":"<<json_string(report.dtl_mode=="dated"?"epoch_contemporaneous_uniform_excluding_self_zero_hazard_if_none":"legacy_initialization_and_small_species_positive_sibling_exceptions_ge32_species")<<",\"nni_candidate_policy\":\"ordered_stream_lazy_move_materialization\",\"linear_solver_policy\":"<<json_string(report.dtl_mode=="dated"?"RK4_cubic_Hermite":"tree_elimination_large_species_certified_Neumann_same_equation_LU_fallback_exact_zero_transfer_postorder")<<",\"current_parameter_generation_solves\":{\"iterative\":"<<solver_stats.iterative<<",\"dense\":"<<solver_stats.dense<<",\"triangular\":"<<solver_stats.triangular<<",\"structured\":"<<solver_stats.structured<<",\"max_iterations\":"<<solver_stats.max_iterations<<"},\"current_parameter_generation_cache\":{\"subtree_hits\":"<<cache_stats.subtree_hits<<",\"raw_join_hits\":"<<cache_stats.raw_join_hits<<",\"joins\":"<<cache_stats.joins<<",\"clears\":"<<cache_stats.clears<<",\"lru_evictions\":"<<cache_stats.lru_evictions<<",\"entries\":"<<cache_stats.entries<<",\"accounted_bytes\":"<<cache_stats.bytes<<",\"entry_limit\":"<<options.search.inside_cache.entries
+       <<(mad?",\"log_mad_root_weight\":"+number(result.score.log_mad_root_weight):"")<<",\"objective_value\":"<<number(result.score.objective)<<",\"objective_kind\":"<<json_string((mad||eta_regularized||options.x_penalty>0)?"penalized_joint_tree":dtl?"joint_tree_ml":"sequence_ml")<<"}";
+    const auto fitted_end=out.view().size();
+    out
+       <<",\"search\":{\"seed\":0,\"exhaustive\":false,\"stop_reason\":"<<json_string(result.stop_reason)<<",\"evaluations\":"<<result.evaluations<<",\"accepted_moves\":"<<result.accepted_moves<<",\"branch_updates\":"<<result.branch_updates<<",\"rounds\":"<<result.rounds<<",\"root_search_mode\":"<<json_string(infer?options.root_search:"fixed")<<",\"root_scan\":\"all_edges_when_enabled\",\"topology_moves\":"<<json_string(infer?options.search.topology_moves:"none")<<",\"nni_batching_enabled\":"<<(options.search.nni_batching?"true":"false")<<(options.batch_nni_positive_start_only?",\"nni_batching_policy\":\"positive-start\"":"")<<",\"nni_prefit_enabled\":"<<(options.search.nni_prefit?"true":"false")<<",\"spr_batching_enabled\":"<<(options.search.spr_batching?"true":"false")<<(options.search.spr_stop_gain>0?",\"spr_stop_gain\":"+number(options.search.spr_stop_gain):"")<<(options.search.spr_batching?",\"spr_batching_policy\":"+json_string(options.search.spr_adaptive_fitting?"greedy_recheck_each_addition":"disjoint_paths"): "")<<",\"spr_staging_enabled\":"<<((options.search.spr_staging||options.search.spr_expand_on_stall)?"true":"false")<<(options.search.spr_expand_on_stall?",\"spr_staging_mode\":"+json_string(options.search.spr_adaptive_fitting?"radius4-adaptive":"radius4-then-full"):"")<<",\"spr_radius\":"<<options.search.spr_radius<<",\"candidate_refinements\":"<<options.search.candidate_refinements<<",\"root_moves\":"<<result.root_moves<<",\"spr_moves\":"<<result.spr_moves<<",\"root_candidates\":"<<result.root_candidates<<",\"root_eta_profile_enabled\":"<<(search_model.profile_root_eta?"true":"false")<<",\"root_eta_evaluations\":"<<result.root_eta_evaluations<<",\"topology_candidates\":"<<result.topology_candidates<<",\"stall_rescue_candidates\":"<<result.rescue_candidates<<",\"branch_optimizer\":"<<json_string(sequence.backend()=="aioi-native-double-shared"?"single_edge_analytic_Newton_Brent_fallback_verified_by_native_root":"single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE")<<",\"local_msc_selected_extra\":"<<result.local_msc_selected<<",\"local_msc_selection_rounds\":"<<result.local_msc_selection_rounds<<",\"local_msc_profile_evaluations_charged\":"<<guide_evaluations<<",\"candidate_shortlist\":"<<json_string(options.conversion_local_nni?(options.conversion_guide?"joint_masked_and_local_nni":"joint_and_local_nni"):options.conversion_guide?"joint_and_masked_recipient_top_k_conversion_rescore":select_conversion?"ordinary_joint_top_k_conversion_rescore":options.local_msc=="select"?"joint_top_k_plus_sequence4_reconciliation4_localMSC4_stall_full_branch_union32_8_8":options.search.spr_adaptive_fitting?"joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union8_3_3":"joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8")<<",\"parameter_schedule\":"<<json_string(select_conversion?(options.conversion_refit?"conversion_dtl_eta_refit":options.search.optimize_branches?"fixed_conversion_branch_sweeps":options.search.topology_moves=="spr"?"fixed_conversion_spr":"fixed_conversion_nni"):options.search.spr_adaptive_fitting?"one_initial_sweep_each_side_refit_every_third_improving_round":report.alignment.datatype==Datatype::aa?"initial_AA_ASRV_fit_fixed_DTL_warmup_then_alternating_ml":"initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml")<<",\"parameter_warmup_round_cap\":5,\"final_verification_evaluations\":1,\"cache\":"<<json_string(report.dtl_mode=="dated"?"full_time_function_recomputation_no_inside_cache":"dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B")<<",\"branch_trial_bounds\":[0,10],\"initialized_branches\":"<<initialized<<"},\"runtime\":{\"seconds\":"<<number(seconds)<<",\"peak_rss_bytes\":"<<rss<<",\"system\":"<<json_string(machine.sysname)<<",\"machine\":"<<json_string(machine.machine)<<",\"threads\":"<<std::max({diagnostic_workers,verification_workers,sequence.model_fit_workers_used(),sequence.branch_rescore_workers_used(),spr_scoring_workers,root_eta_workers})<<",\"threads_requested\":"<<options.threads<<",\"spr_scoring_workers\":"<<spr_scoring_workers<<",\"model_fit_workers\":"<<sequence.model_fit_workers_used()<<",\"model_fit_pattern_classes\":"<<(sequence.model_fit_pattern_classes_used()?"true":"false")<<",\"backend\":"<<json_string(sequence.backend())<<",\"sites\":"<<report.alignment.sites<<",\"patterns\":"<<sequence.pattern_count()<<",\"species\":"<<report.species_tree.leaf_labels().size()<<",\"sequences\":"<<report.alignment.masks.size()<<"},\"solver\":{\"extinction_residual\":"<<(dtl&&report.dtl_mode=="undated"?number(dtl->extinction_residual()):"null")<<",\"mean_progeny_spectral_radius_upper_bound\":"<<(dtl&&report.dtl_mode=="undated"?number(dtl->finite_process_bound()):"null")<<",\"final_reconciliation_verifier\":"<<json_string(dtl?(report.dtl_mode=="dated"?"fresh_RK4_Hermite_half_step":"fresh_uncached_batched_dense_LU8_positive_sibling_subtree_sums"):"none")<<",\"optimized_recipient_policy\":"<<json_string(report.dtl_mode=="dated"?"epoch_contemporaneous_uniform_excluding_self_zero_hazard_if_none":"legacy_initialization_and_small_species_positive_sibling_exceptions_ge32_species")<<",\"nni_candidate_policy\":\"ordered_stream_lazy_move_materialization\",\"linear_solver_policy\":"<<json_string(report.dtl_mode=="dated"?"RK4_cubic_Hermite":"tree_elimination_large_species_certified_Neumann_same_equation_LU_fallback_exact_zero_transfer_postorder")<<",\"current_parameter_generation_solves\":{\"iterative\":"<<solver_stats.iterative<<",\"dense\":"<<solver_stats.dense<<",\"triangular\":"<<solver_stats.triangular<<",\"structured\":"<<solver_stats.structured<<",\"max_iterations\":"<<solver_stats.max_iterations<<"},\"current_parameter_generation_cache\":{\"subtree_hits\":"<<cache_stats.subtree_hits<<",\"raw_join_hits\":"<<cache_stats.raw_join_hits<<",\"joins\":"<<cache_stats.joins<<",\"clears\":"<<cache_stats.clears<<",\"lru_evictions\":"<<cache_stats.lru_evictions<<",\"entries\":"<<cache_stats.entries<<",\"accounted_bytes\":"<<cache_stats.bytes<<",\"entry_limit\":"<<options.search.inside_cache.entries
        <<",\"effective_entry_limit\":"<<cache_stats.effective_entry_limit
        <<",\"accounting_limit_bytes\":"<<options.search.inside_cache.bytes<<"},\"root_directional_cache\":{\"policy\":\"scoped_lazy_directed_edges_exact_eta_generation\",\"hits\":"<<cache_stats.directional_hits<<",\"stores\":"<<cache_stats.directional_stores<<",\"evictions\":"<<cache_stats.directional_evictions<<",\"peak_accounted_bytes\":"<<cache_stats.directional_peak_bytes<<",\"entry_limit\":"<<options.search.root_cache.entries<<",\"accounting_limit_bytes\":"<<options.search.root_cache.bytes<<"},\"ascertainment_probability\":"<<(dtl?number(dtl->ascertainment_probability()):"null")<<"},\"arguments\":[";
     for(std::size_t i=0;i<options.arguments.size();++i) {if(i) out<<",";out<<json_string(options.arguments[i]);}
     out<<"],\"time_metadata\":"<<(report.time?time_metadata_json(*report.time,report.species_tree):"null")<<",\"undated_branch_model\":"<<json_string(report.undated_branch_model)<<",\"numerical_reconciliation\":"<<(dtl?dtl->numerical_diagnostics():"null")<<",\"final_reconciliation_log_difference\":"<<number(final_difference);
     if(report.undated_branch_model=="scaled") out<<",\"species_branch_weights\":"<<array(substitution_branch_weights(report.species_tree));
     if(memory_budget) {
-        memory_budget->check();
-        if(process_peak_bytes()>memory_budget->plan().limit) throw Error(ExitCode::resource,"Observed process peak exceeded memory-limit; result is not reported as budget-compliant");
+        memory_budget->check_peak();
+        memory_budget->admit_support(detail::support_baseline(*memory_budget),path_bytes);
         out<<",\"memory\":"<<memory_budget->plan().json();
     }
     if(fraction) out<<",\"dtlx_boundary_wall\":"<<Json(boundary_wall).dump();
@@ -1656,7 +1790,7 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
         const auto policy=options.input.x_rate=="auto" ? "copy_tree_ml" : "fixed";
         out<<",\"x1_diagnostics\":"<<Json(Json::Object{
             {"represented_species",double(represented_species)},{"requested_rate",requested.input.x_rate},
-            {"eta_policy",std::string(policy)},{"eta_estimated",ml && options.input.x_rate=="auto" && (!fraction || eta_fitted)},
+            {"eta_policy",std::string(policy)},{"eta_estimated",ml && options.input.x_rate=="auto" && (eta_fitted || (estimator && estimator->eta_fitted()))},
             {"eta_at_upper_bound",eta==1.},{"species_triplet_possible",represented_species>=3}}).dump();
         if(represented_species==1)
             report.warnings.emplace_back("All mapped copies belong to one species. X1 can reflect copy-tree shape alone. Eta does not estimate a gene conversion rate.");
@@ -1676,13 +1810,16 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
     if(options.ancestral_conversion) out<<",\"ancestral_conversion_profile\":"<<ancestral.dump();
     if(options.conversion_profile) out<<",\"conversion_profile\":"<<conversion.dump();
     if(events_enabled) out<<",\"event_inference\":"<<event_decision;
-    out<<",\"terminal_nni\":{\"requested\":"<<json_string(options.terminal_nni)<<",\"status\":"<<json_string(terminal_status)
+    out<<",\"terminal_nni\":";
+    const auto terminal_start=out.view().size();
+    out<<"{\"requested\":"<<json_string(options.terminal_nni)<<",\"status\":"<<json_string(terminal_status)
        <<",\"applied\":"<<(terminal_selected?"true":"false")<<",\"evaluations\":"<<terminal.evaluations
        <<",\"sweeps\":"<<terminal.sweeps<<",\"neighbors\":"<<terminal.neighbors<<",\"moves\":"<<terminal.moves
        <<",\"ordinary_objective\":"<<number(ordinary_objective)
        <<",\"initial_best_root_joint\":"<<(terminal_selected?number(terminal.initial_joint):"null")
        <<",\"selection_joint\":"<<(terminal_selected?number(terminal.joint):"null")
        <<",\"log_sequence_circulation\":"<<(terminal_selected?number(terminal.log_sequence):"null")<<"}";
+    const auto terminal_record=loss_model?parse_json(std::string(out.view().substr(terminal_start))):Json{};
     out<<",\"seed_diagnostics\":"<<seed_diagnostics<<",\"dtlx_initialization\":"<<dtlx_initialization<<",\"parameter_diagnostics\":"<<parameter_diagnostics<<",\"root_support\":";
     // The root array can be gigabytes. Keep its owned buffer and write the short
     // prefix and suffix separately instead of copying it through another stream.
@@ -1699,14 +1836,23 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
     // strings directly instead of growing the record by two more copies.
     const auto before_documents=std::move(out).str();
     out.str({});
-    if (!event_support.null()) out<<",\"observable_event_support\":"<<event_support.dump();
-    if (!loss_support.null()) out<<",\"observable_loss_support\":"<<loss_support.dump();
     out<<"}"<<traceback;
     if(dtl&&feasible&&report.dtl_mode=="undated"&&report.undated_branch_model=="constant") {
         const auto state=fixed_history_state(report.species_tree,result.tree,report.quality,report.mapping,parameters,
             options.input.origin,options.input.ascertainment=="at-least-one",eta,report.reconciliation,
             result.score.reconciliation,report.species_units).dump();
-        out<<",\"reconciliation_state\":"<<state<<",\"reconciliation_state_sha256\":"<<json_string(sha256(state));
+        const auto state_hash=sha256(state);
+        out<<",\"reconciliation_state\":"<<state<<",\"reconciliation_state_sha256\":"<<json_string(state_hash);
+        if(loss_model) {
+            const auto fields=parse_json("{"+record_prefix.substr(fitted_begin,fitted_end-fitted_begin)+"}");
+            const Json args=Json::Array(options.arguments.begin(),options.arguments.end());
+            const auto stages=infer?parse_json("["+budget_stages.str()+"]"):Json{};
+            const detail::FitOutcome outcome{double(code),result.stop_reason,double(result.evaluations),
+                double(result.accepted_moves),double(result.branch_updates),stages,terminal_record};
+            const auto digest=detail::fit_digest(state_hash,model_id,outcome,parse_json(input_records_json(report.input_files)),
+                args,fields.at("model"),fields.at("scores"),parse_json(array(substitution.q)),sampling);
+            out<<",\"support_fit_sha256\":"<<json_string(digest);
+        }
     }
     out<<"}\n";
     auto record=std::move(out).str();
@@ -1734,15 +1880,39 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
         stream<<record_prefix;
         root_support.write(stream);
         stream<<before_documents<<(report.reconciliation=="DL"?representative:document)
-              <<",\"reconciliation_document\":"<<document<<record;
+              <<",\"reconciliation_document\":"<<document;
+        auto write_report=[&](const char* key,const Json& report_value) {
+            if(report_value.null()) return;
+            stream<<','<<json_string(key)<<':';
+            detail::write_document(stream,report_value);
+        };
+        write_report("observable_event_support",event_support);
+        write_report("observable_loss_support",loss_support);
+        write_report("support_sampling",sampling);
+        if(memory_budget) memory_budget->check_peak();
+        stream<<record;
     };
+    if(interrupted) {
+        const auto target=prefix.recovery();
+        auto exclude=target.reserved_for_analysis();
+        for(const auto* suffix:{".diagnostics.json",".search.jsonl",".species_quality.used.tsv"})
+            exclude.emplace_back(target.data(suffix));
+        const auto path=target.data(".run.json");
+        detail::write_streamed_output_bundle({
+            {target.data(".gene_tree.nwk"),[&](std::ostream& out){out<<canonical_newick(result.tree)<<'\n';}},
+            {path,write_record}},target.lock(),false,inputs,exclude);
+        std::cerr<<"aioi: interrupted, verified partial fit saved to "<<path<<"\n";
+        if(progress) progress->finish(result,code);
+        return code;
+    }
     if(options.prefix) {
         const auto newick=canonical_newick(result.tree)+"\n";
-        std::string quality_text="species\tsource\tdetection_prob\tselected_from\n";for(const auto& [label,item]:report.quality.species) quality_text+=label+"\t"+item.source+"\t"+number(item.detection)+"\t"+item.selected_from+"\n";
+        std::ostringstream table;
+        table<<std::setprecision(17)<<"species\tsource\tdetection_prob\tselected_from\n";
+        for(const auto& [label,item]:report.quality.species)
+            table<<label<<'\t'<<item.source<<'\t'<<item.detection<<'\t'<<item.selected_from<<'\n';
+        const auto quality_text=std::move(table).str();
         std::string trace;for(const auto& entry:result.trace) trace+=entry+"\n";
-        auto message=[](std::string_view contents)->detail::FileWriter {
-            return [contents](std::ostream& stream){stream<<contents;};
-        };
         std::vector<detail::StreamedOutputFile> files{{prefix.data(".gene_tree.nwk"),message(newick)},
             {prefix.data(".species_quality.used.tsv"),message(quality_text)},{prefix.data(".search.jsonl"),message(trace)},
             {prefix.data(".diagnostics.json"),write_record}};
@@ -1755,7 +1925,7 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
         // large root and history arrays just once for both gzip files.
         if(prefix.gzip) files.push_back({prefix.data(".run.json"),detail::StagedCopy{diagnostics}});
         else files.push_back({prefix.data(".run.json"),write_record});
-        detail::write_streamed_output_bundle(files,prefix.lock(),options.force,inputs,reserved);
+        detail::write_streamed_output_bundle(files,prefix.lock(),options.force,inputs,reserved,nullptr,check_report);
     } else if(model_line) {
         write_output_bundle({{*options.write_model,*model_line}},options.write_model->string()+".writer-lock",options.force,inputs);
     }
@@ -1765,6 +1935,9 @@ int run_analysis(const AnalysisOptions& requested,bool infer) try {
     write_timing();
     if(progress) progress->finish(result,code);
     return code;
+    };
+    if(!interrupts) return publish(0);
+    return interrupts->publish(publish);
 } catch(const std::filesystem::filesystem_error& error) {
     throw Error(ExitCode::resource,error.what());
 }

@@ -1,4 +1,7 @@
 #include "aioi/memory.hpp"
+#include "../../src/cli/analysis_sampling.hpp"
+#include "../../src/numerics/workspace_memory.hpp"
+#include "aioi/detail/support_memory.hpp"
 #include "aioi/likelihood.hpp"
 #include "aioi/reconciliation.hpp"
 #include "aioi/search.hpp"
@@ -7,9 +10,69 @@
 #include <cmath>
 #include <iostream>
 #include <limits>
+#include <sstream>
 #include <stdexcept>
+#ifdef __linux__
+#include <cerrno>
+#include <sys/mman.h>
+#include <sys/wait.h>
+#include <unistd.h>
+#endif
 
 void expect(bool value,const char* message) {if(!value) throw std::runtime_error(message);}
+void check_peak_field() {
+    const auto parse=[](const std::string& text) {
+        std::istringstream status(text);
+        return aioi::detail::linux_peak_bytes(status);
+    };
+    expect(parse("Name:\tVmHWM:\nVmPeak:\t80000 kB\nVmHWM:\t  1340 kB\nVmRSS:\t900 kB\n")==1340*1024,
+           "Wrong Linux peak field or units");
+    expect(parse("VmHWM: 7\tkB  \n")==7168,"VmHWM whitespace");
+    for(const auto* field:{"","VmRSS: 42 kB","VmHWM:","VmHWM: 0 kB","VmHWM: -1 kB","VmHWM: 2.5 kB",
+                           "VmHWM: 42","VmHWM: 42 MB","VmHWM: 42kB","VmHWM: 42 kB extra",
+                           "VmHWM: 18446744073709551616 kB"})
+        expect(!parse(field),"Invalid or missing VmHWM prevented fallback");
+    const auto max=std::numeric_limits<std::size_t>::max()/1024;
+    expect(parse("VmHWM: "+std::to_string(max)+" kB")==max*1024 &&
+           !parse("VmHWM: "+std::to_string(max+1)+" kB"),"VmHWM byte conversion overflow");
+}
+#ifdef __linux__
+void* touch_pages(std::size_t bytes) {
+    auto* pages=mmap(nullptr,bytes,PROT_READ|PROT_WRITE,MAP_PRIVATE|MAP_ANONYMOUS,-1,0);
+    expect(pages!=MAP_FAILED,"Cannot map peak RSS fixture");
+    for(std::size_t i=0;i<bytes;i+=4096) static_cast<volatile char*>(pages)[i]=1;
+    return pages;
+}
+void check_exec_peak() {
+    aioi::MemoryPlan plan;
+    plan.limit=40*1024*1024;
+    aioi::MemoryBudget budget(plan);
+    expect(aioi::process_peak_bytes()>0,"Missing peak after exec");
+    budget.check_peak(); // The launcher's resident pages must not count.
+    const auto bytes=48*1024*1024;
+    auto* pages=touch_pages(bytes);
+    expect(munmap(pages,bytes)==0,"Cannot release peak RSS fixture");
+    budget.check();
+    try {budget.check_peak();}
+    catch(const aioi::Error& e) {if(e.code()==aioi::ExitCode::resource) return;throw;}
+    throw std::runtime_error("Lost the executable's own peak after munmap");
+}
+void launch_peak_test() {
+    // Linux can carry the fork-time RSS through exec in ru_maxrss.
+    const auto bytes=64*1024*1024;
+    auto* pages=touch_pages(bytes);
+    const auto child=fork();
+    if(child==0) {
+        execl("/proc/self/exe","aioi_memory_budget_tests","--exec-peak",static_cast<char*>(nullptr));
+        _exit(127);
+    }
+    expect(munmap(pages,bytes)==0 && child>0,"Cannot fork peak RSS fixture");
+    int status=0;
+    pid_t result;
+    do {result=waitpid(child,&status,0);} while(result<0 && errno==EINTR);
+    expect(result==child && WIFEXITED(status) && WEXITSTATUS(status)==0,"Peak RSS check after fork/exec failed");
+}
+#endif
 aioi::Alignment alignment(bool aa) {
     aioi::Alignment a;a.datatype=aa?aioi::Datatype::aa:aioi::Datatype::dna;a.sites=43;
     std::size_t taxon=0;
@@ -26,13 +89,70 @@ aioi::Alignment alignment(bool aa) {
     }
     return a;
 }
-int main() {try {
+int main(int argc,char** argv) {try {
+#ifdef __linux__
+    if(argc==2 && std::string_view(argv[1])=="--exec-peak") {check_exec_peak();return 0;}
+    launch_peak_test();
+#endif
+    check_peak_field();
     constexpr std::size_t MiB=1024*1024,GiB=1024*MiB;
+    {
+        aioi::AnalysisOptions options;
+        options.memory_limit=96*MiB;
+        using aioi::detail::AnalysisSampling;
+        expect(!AnalysisSampling(options,true).enabled(),"Budget alone requested sampling");
+        options.supported_events=aioi::SupportedEvents::dtx;
+        expect(AnalysisSampling(options,true).enabled(),"Native dtx request ignored without CLI arguments");
+        options.supported_events=aioi::SupportedEvents::dx;
+        options.mix_loss_roots=false;
+        expect(AnalysisSampling(options,true).required(),"Native fixed-root request ignored");
+        options.mix_loss_roots=true;
+        options.loss_support_draws=4;
+        expect(AnalysisSampling(options,true).required(),"Native draw count ignored");
+    }
     expect(aioi::parse_memory_size("64GiB")==64*GiB,"GiB parsing");
     expect(aioi::parse_memory_size("7MiB")==7*MiB&&aioi::parse_memory_size("512")==512,"Byte parsing");
     for(const auto* value:{"0","0GiB","-1GiB","1.5GiB","2GB","nan","18446744073709551615TiB"}) {
         bool failed=false;try {(void)aioi::parse_memory_size(value);}catch(const aioi::Error& e) {failed=e.code()==aioi::ExitCode::input;}
         expect(failed,"Malformed memory size accepted");
+    }
+    {
+        const auto max=std::numeric_limits<std::size_t>::max();
+        for(unsigned op=0;op<3;++op) {
+            bool rejected=false;
+            try {
+                aioi::MemoryPlan plan;
+                plan.limit=max;
+                plan.safety=1;
+                aioi::MemoryBudget budget(plan);
+                if(op==0) budget.admit_support(max-1,1);
+                if(op==1) (void)aioi::detail::support_mul(max/2+1,2);
+                if(op==2) (void)aioi::detail::support_add(max,1);
+            } catch(const aioi::Error& e) {rejected=e.code()==aioi::ExitCode::resource;}
+            expect(rejected,"Sampling accounting overflow");
+        }
+    }
+    {
+        const auto species=aioi::parse_newick("(A,B);",true);
+        const auto gene=aioi::parse_newick("(a,b);",false);
+        aioi::MemoryPlan plan;
+        plan.limit=std::max(aioi::process_peak_bytes(),aioi::process_resident_bytes().value_or(0))+128*MiB;
+        plan.safety=16*MiB;
+        aioi::MemoryBudget budget(plan);
+        aioi::detail::SupportMemory workspace(species,gene,true);
+        const auto headroom=plan.limit-budget.plan().support_peak;
+        workspace.begin_root(gene,species.nodes.size(),.1);
+        workspace.retain(headroom/2);
+        workspace.draw(headroom/4);
+        workspace.next_draw();
+        workspace.draw(headroom/4);
+        workspace.release_root();
+        workspace.begin_root(gene,species.nodes.size(),.1);
+        workspace.retain(headroom/4);
+        bool rejected=false;
+        try {workspace.retain(headroom/4);}
+        catch(const aioi::Error& e) {rejected=e.code()==aioi::ExitCode::resource;}
+        expect(rejected,"Report allocation forgot votes retained from a previous root");
     }
     aioi::MemoryRequest request;request.limit=64*GiB;request.resident=16*MiB;
     request.sequences=2000;request.patterns=5000;request.states=20;request.categories=5;request.species_nodes=1999;

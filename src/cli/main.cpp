@@ -2,9 +2,12 @@
 #include "aioi/input.hpp"
 #include "aioi/error.hpp"
 #include "aioi/analysis.hpp"
+#include "aioi/detail/support_memory.hpp"
 #include "aioi/memory.hpp"
 #include "aioi/history_io.hpp"
+#include "support.hpp"
 #include <algorithm>
+#include <climits>
 #include <cmath>
 #include <iostream>
 #include <limits>
@@ -27,6 +30,9 @@ Usage:
                 [--reconciliation none|DL|DLX|DTL|DTLX] [--discordance-model X1]
                 [--x-rate auto|auto-copy|fixed:FRACTION] [--origin uniform|crown]
                 [--ascertainment at-least-one|none] [--stem-length LENGTH]
+  aioi support --run saved.run.json[.gz] --prefix fresh [--event-support dx|dtx|off]
+               [--support-roots mixed|fixed] [--support-draws N] [--support-seed N]
+               [--memory-limit SIZE] [--gzip] [--allow-partial]
   aioi reconcile --run saved.run.json --prefix history [--gzip] [--force]
   aioi models
   aioi resources
@@ -169,9 +175,16 @@ Infer accepts --threads N (default 1). Eligible FreeRate model fits and SPR scor
 --memory-limit plans the whole-process budget with safety reserve, automatically
 sizes caches and streams site patterns when needed. Explicit cache sizes are
 ceilings. RSS is checked; this option does not install an OS hard RSS limit.
-The initial memory policy supports undated analyses without traceback/events/MSC.
-JTT, AA +F/+FO, MAP priors,
-resume is pending (exit 3). Undated DL/DLX/DTL/DTLX traceback is
+Memory budgets exclude traceback, event-inference, directional roots and MSC.
+For constant undated DTLX, explicitly request sampling under a memory budget.
+support verifies the saved fit and original files without searching or refitting.
+Use a fresh prefix. --allow-partial accepts verified incomplete fits.
+support inherits the event set, root treatment, seed and positive draw count
+unless specified. An unsampled fit with zero draws uses 256 by default.
+During ordinary prefixed constant undated DTLX infer, SIGINT/SIGTERM can
+save a verified partial fit as PREFIX.interrupted.run.json[.gz] (130/143).
+JTT, AA +F/+FO, MAP priors and resume remain unsupported (exit 3).
+Undated DL/DLX/DTL/DTLX traceback is
 opt-in with --traceback-mode viterbi_derivation and independently re-scored.
 Constant undated DTLX averages loss, duplication and X support over possible roots
 with 256 total draws and a 0.35 threshold. --event-support dtx also includes directed T2;
@@ -191,7 +204,7 @@ Exit codes: 0 valid input, 2 inconsistent input, 3 unsupported, 4 internal failu
 5 resource limit, 6 search budget exhausted. Validation is not inference.
 )";
 }
-aioi::ValidationOptions arguments(int argc, char** argv,aioi::AnalysisOptions* analysis=nullptr) {
+aioi::ValidationOptions arguments(int argc, char** argv,aioi::AnalysisOptions* analysis=nullptr,aioi::detail::SupportOptions* replay=nullptr) {
     aioi::ValidationOptions options;
     std::set<std::string> seen;
     for (int i = 2; i < argc; ++i) {
@@ -199,6 +212,17 @@ aioi::ValidationOptions arguments(int argc, char** argv,aioi::AnalysisOptions* a
         if (name=="--loss-support-roots" || name=="--loss-support-draws" || name=="--loss-support-seed")
             name.erase(2,5); // Canonicalise legacy aliases before duplicate checking.
         if (!seen.insert(name).second) aioi::invalid("Duplicate option: " + name);
+        if(replay) {
+            if(name=="--allow-partial") {replay->allow_partial=true;continue;}
+            if(name=="--run") {
+                if(++i==argc || std::string_view(argv[i]).starts_with("--")) aioi::invalid("Missing --run value");
+                replay->run=argv[i];
+                continue;
+            }
+            if(name!="--prefix" && name!="--memory-limit" && name!="--gzip" && name!="--event-support" &&
+               name!="--support-roots" && name!="--support-seed" && name!="--support-draws")
+                aioi::unsupported("Unsupported support option: "+name);
+        }
         if(analysis && name=="--gzip") {analysis->gzip=true;continue;}
         // This opt-in is read from the recorded command line by run_analysis.
         if(analysis && name=="--freerate-restart") {
@@ -437,6 +461,9 @@ aioi::ValidationOptions arguments(int argc, char** argv,aioi::AnalysisOptions* a
                     analysis->automatic_rounds=false;analysis->search.max_rounds=static_cast<std::size_t>(n);
                 }
             } else if(name=="--codon-frequencies"||name=="--frequencies"||name=="--exchangeabilities"||name=="--free-rate-rates"||name=="--free-rate-weights") {
+                // parse_model permits at most 1024 rate categories. Bound
+                // saved arguments before expanding a comma-separated list.
+                if(std::count(value.begin(),value.end(),',')>=1024) aioi::invalid("Too many values for "+name);
                 std::vector<double> values;std::size_t begin=0;
                 while(true) {const auto end=value.find(',',begin);values.push_back(aioi::parse_number(value.substr(begin,end==std::string::npos?end:end-begin),name));if(end==std::string::npos) break;begin=end+1;}
                 if(name=="--codon-frequencies") analysis->substitution.codon_composition=std::move(values);
@@ -450,14 +477,45 @@ aioi::ValidationOptions arguments(int argc, char** argv,aioi::AnalysisOptions* a
             else if(name=="--invariant-fraction") analysis->substitution.invariant_fraction=aioi::parse_number(value,name);
         }
     }
+    if(replay) {
+        if(replay->run.empty() || !analysis->prefix || analysis->prefix->empty())
+            aioi::invalid("support requires --run and --prefix");
+        if(!analysis->loss_support_draws) aioi::invalid("support requires positive draws");
+        return options;
+    }
     if (options.species_tree.empty() || options.gene_tree.empty() || options.alignment.empty() || options.mapping.empty())
         aioi::invalid("Requires --species-tree, --gene-tree, --alignment and --mapping");
     return options;
 }
+// A single live command can supply several component-heavy paths before
+// --memory-limit. Admit the first conversions together, without constructing
+// paths or duplicating the parser's list of path options. Saved arguments
+// have their own reservation against the replay budget.
+void check_argument_paths(int argc,char** argv) {
+    const char* limit=nullptr;
+    std::size_t bytes=0;
+    bool overlong=false;
+    for(int i=2;i<argc;++i) {
+        const std::string_view arg=argv[i];
+        if(arg=="--memory-limit" && i+1<argc && !std::string_view(argv[i+1]).starts_with("--"))
+            limit=argv[i+1];
+        if(arg.find('/')!=arg.npos) {
+            overlong|=arg.size()>=PATH_MAX;
+            bytes=aioi::detail::support_add(bytes,aioi::detail::path_storage(arg));
+        }
+    }
+    // Ordinary path arguments fit in the input-loading reserve. Preserve
+    // option-error precedence for them, even under an impossible budget.
+    if(!limit || !overlong) return;
+    if(aioi::detail::support_add(aioi::process_resident_bytes().value_or(0),bytes)>aioi::parse_memory_size(limit))
+        throw aioi::Error(aioi::ExitCode::resource,"memory-limit cannot accommodate argument path components, observed peak "+
+                          std::to_string(aioi::process_peak_bytes())+" bytes");
+}
 int run(int argc, char** argv) {
     if (argc == 1 || (argc == 2 && (std::string_view(argv[1]) == "--help" || std::string_view(argv[1]) == "-h"))) { help(); return 0; }
     const std::string command = argv[1];
-    if (argc == 3 && std::string_view(argv[2]) == "--help" && (command == "validate"||command=="evaluate"||command=="infer"||command=="reconcile")) { help(); return 0; }
+    if(command=="evaluate" || command=="infer" || command=="support") check_argument_paths(argc,argv);
+    if (argc == 3 && std::string_view(argv[2]) == "--help" && (command == "validate"||command=="evaluate"||command=="infer"||command=="reconcile"||command=="support")) { help(); return 0; }
     if (command == "--version") {
         if (argc != 2) aioi::invalid("--version takes no arguments");
         std::cout << "aioi " << aioi::software_version << " commit=unversioned backend=adaptive-CPU-double verifier=BEAGLE-4.1.0-CPU-double schema=0.1.0 spec=0.3.0 milestone=DNA-AA-undated-baseline\n";
@@ -471,7 +529,14 @@ int run(int argc, char** argv) {
         if(command=="infer"&&options.input.reconciliation=="none"&&options.search.topology_moves=="spr"&&
            std::find(options.arguments.begin(),options.arguments.end(),"--spr-radius")==options.arguments.end())
             options.search.spr_radius=4;
+        options.monitor_signals=true;
         return aioi::run_analysis(options,command=="infer");
+    } else if(command=="support") {
+        aioi::AnalysisOptions options;
+        aioi::detail::SupportOptions replay;
+        arguments(argc,argv,&options,&replay);
+        options.arguments.assign(argv,argv+argc);
+        return aioi::detail::run_support(std::move(options),replay);
     } else if (command == "reconcile") {return aioi::restore_history(argc,argv);
     } else if (command == "models") {
         if (argc != 2) aioi::unsupported("models takes no options in M0");
@@ -483,6 +548,23 @@ int run(int argc, char** argv) {
     return 0;
 }
 }
+aioi::AnalysisOptions aioi::detail::recorded_arguments(const Json& args) {
+    AnalysisOptions options;
+    if(args.array().size()<2 || args.array().size()>1024) invalid("Invalid saved argument list");
+    for(const auto& value:args.array()) {
+        if(value.string().find('\0')!=std::string::npos) invalid("Invalid saved argument");
+        options.arguments.push_back(value.string());
+    }
+    if(options.arguments[1]!="evaluate" && options.arguments[1]!="infer")
+        invalid("Expected a saved evaluate or infer run");
+    options.search.topology_moves="spr";
+    options.automatic_evaluations=options.automatic_rounds=options.arguments[1]=="infer";
+    std::vector<char*> argv;
+    for(auto& arg:options.arguments) argv.push_back(arg.data());
+    options.input=arguments(static_cast<int>(argv.size()),argv.data(),&options);
+    return options;
+}
+
 int main(int argc, char** argv) {
     try { return run(argc,argv); }
     catch (const aioi::Error& error) { std::cerr << "aioi: " << error.what() << '\n'; return static_cast<int>(error.code()); }

@@ -2,10 +2,16 @@
 
 #include <algorithm>
 #include <charconv>
+#include <cstddef>
 #include <cstdint>
+#include <iosfwd>
+#include <optional>
 #include <string_view>
 
 namespace aioi::detail {
+// VmHWM in /proc/self/status, or no value if unavailable or malformed.
+std::optional<std::size_t> linux_peak_bytes(std::istream& status);
+
 // Bytes available to optional workspaces. Zero means unknown or exhausted.
 std::uint64_t available_workspace_bytes();
 

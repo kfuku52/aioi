@@ -5,6 +5,8 @@
 namespace aioi {
 class ParameterEstimator;
 namespace detail {
+// Validate and normalize a start after make_substitution has checked its dimensions.
+void prepare_ml_start(const ValidationReport&,SubstitutionParameters&,const DtlParameters*);
 std::string cli_parameter_diagnostics(ParameterEstimator&,const Tree&,unsigned requested_workers,unsigned* workers_used=nullptr);
 }
 // Per-family ML; observation probabilities and origin prior stay fixed.
@@ -17,6 +19,7 @@ public:
     ParameterEstimator(const ValidationReport&,std::map<std::string,std::string>,
         std::string,bool,bool,SubstitutionParameters&,DtlParameters&,
         std::unique_ptr<UndatedDtl>&,SearchModel&,bool reuse_rate_trials=true,bool analytic_rates=false);
+    bool eta_fitted() const {return eta_fitted_;}
     bool fit_reconciliation(const Tree&,JointScore&,std::size_t& evaluations,std::size_t budget);
     bool fit(const Tree&,JointScore&,std::size_t& evaluations,std::size_t budget);
     struct StartScreen {
@@ -59,6 +62,7 @@ private:
     std::size_t backend_builds_=0,backend_reuses_=0;
     std::size_t eta_hint_starts_=0;
     bool reuse_rate_trials_,analytic_rates_;
+    bool eta_fitted_=false;
     std::size_t gradient_trials_=0;
     std::size_t rate_score_hits_=0,rate_backend_hits_=0,rate_evictions_=0,rate_peak_bytes_=0;
     struct RateMemo {double likelihood,correction;bool infeasible;};

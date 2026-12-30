@@ -272,6 +272,9 @@ Alignment parse_fasta(std::string_view text, std::string_view datatype) {
     return result;
 }
 Model parse_model(std::string_view text, Datatype datatype) {
+    // At most one frequency, one ASRV and one invariant modifier.
+    // Reject excess delimiters before allocating a string per token.
+    if (std::count(text.begin(),text.end(),'+')>3) invalid("Too many model modifiers");
     Model model;
     model.text = std::string(text);
     const auto parts = split(text, '+');

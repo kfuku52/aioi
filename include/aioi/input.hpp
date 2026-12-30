@@ -106,6 +106,10 @@ struct ValidationReport {
 };
 ValidationReport validate_inputs(const ValidationOptions& options, bool record_input_files);
 ValidationReport validate_inputs(const ValidationOptions& options);
+namespace detail {
+// Parse the exact bytes already read and verified by the replay caller.
+ValidationReport validate_loaded_inputs(const ValidationOptions&,std::map<std::string,std::string> texts);
+}
 std::string validation_json(const ValidationReport& report);
 std::string json_string(std::string_view text);
 }

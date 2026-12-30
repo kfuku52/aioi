@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(aioi VERSION 0.1.75 LANGUAGES CXX)
+project(aioi VERSION 0.1.76 LANGUAGES CXX)
 
 include(CTest)
 include(GNUInstallDirs)
@@ -63,8 +63,24 @@ add_library(aioi_core
     src/numerics/dense_lu.cpp
     src/numerics/tree_transfer_solve.cpp
     src/cli/analysis.cpp
+    src/cli/analysis_sampling.cpp
+    src/cli/analysis_sampling.hpp
+    src/cli/analysis_settings.hpp
+    src/cli/root_support.hpp
+    src/cli/search_interrupt.hpp
+    src/cli/support.hpp
+    include/aioi/detail/streamed_output.hpp
+    include/aioi/detail/support_memory.hpp
+    include/aioi/detail/cpu_budget.hpp
 )
 target_link_libraries(aioi_core PRIVATE aioi_beagle ${CMAKE_DL_LIBS} Threads::Threads ZLIB::ZLIB)
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    include(CheckCXXSymbolExists)
+    check_cxx_symbol_exists(renameat2 "stdio.h" AIOI_HAVE_RENAMEAT2)
+    if(AIOI_HAVE_RENAMEAT2)
+        target_compile_definitions(aioi_core PRIVATE AIOI_HAVE_RENAMEAT2=1)
+    endif()
+endif()
 add_dependencies(aioi_core aioi_beagle_cpu)
 # Respect the portable SIMD option for both the plugin and native AA rows.
 target_compile_definitions(aioi_core PRIVATE AIOI_NATIVE_AVX20_ENABLED=$<BOOL:${aioi_beagle_avx20}>)
@@ -143,7 +159,15 @@ target_compile_options(aioi_core PRIVATE
     $<$<CXX_COMPILER_ID:GNU,Clang,AppleClang>:-Wall;-Wextra;-Wpedantic;-Wconversion;-Wshadow>
 )
 
-add_executable(aioi src/cli/main.cpp)
+add_executable(aioi
+    src/cli/main.cpp
+    src/cli/support.cpp
+    src/cli/support_source.hpp
+    src/cli/support_source.cpp
+    src/cli/support_inputs.cpp
+    src/cli/support_fit.cpp
+    src/cli/support_roots.cpp
+)
 target_link_libraries(aioi PRIVATE aioi_core)
 if(BUILD_TESTING)
     add_executable(aioi_model_start_tests tests/unit/model_start_tests.cpp)
@@ -363,6 +387,14 @@ if(BUILD_TESTING)
     target_link_libraries(aioi_json_tests PRIVATE aioi_core)
     add_test(NAME json_transport_correctness COMMAND aioi_json_tests)
     add_test(NAME history_restoration_contract COMMAND "${CMAKE_COMMAND}" -DAIOI_EXECUTABLE=$<TARGET_FILE:aioi> -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/history_restoration_contract.cmake")
+    if(APPLE OR CMAKE_SYSTEM_NAME STREQUAL "Linux")
+        add_library(aioi_link_faults SHARED tests/integration/link_faults.cpp)
+        target_compile_features(aioi_link_faults PRIVATE cxx_std_20)
+        target_link_libraries(aioi_link_faults PRIVATE ${CMAKE_DL_LIBS})
+        add_test(NAME link_publication COMMAND "${CMAKE_COMMAND}"
+            "-DAIOI_EXECUTABLE=$<TARGET_FILE:aioi>" "-DFAULT_LIBRARY=$<TARGET_FILE:aioi_link_faults>"
+            -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/link_publication.cmake")
+    endif()
     if(APPLE)
         add_library(aioi_history_fs_faults SHARED tests/integration/history_fs_faults.cpp)
         target_compile_features(aioi_history_fs_faults PRIVATE cxx_std_20)
@@ -460,6 +492,25 @@ if(BUILD_TESTING)
     add_executable(aioi_gzip_tests tests/unit/gzip_tests.cpp)
     target_link_libraries(aioi_gzip_tests PRIVATE aioi_core ZLIB::ZLIB)
     add_test(NAME gzip_streams COMMAND aioi_gzip_tests)
+    add_executable(aioi_interrupted_fit_tests tests/integration/interrupted_fit.cpp)
+    target_link_libraries(aioi_interrupted_fit_tests PRIVATE aioi_core)
+    add_test(NAME interrupted_fit COMMAND aioi_interrupted_fit_tests $<TARGET_FILE:aioi>)
+    if(APPLE)
+        add_test(NAME interrupted_publication COMMAND aioi_interrupted_fit_tests
+            $<TARGET_FILE:aioi> $<TARGET_FILE:aioi_history_fs_faults>)
+        add_test(NAME support_deadline COMMAND "${CMAKE_COMMAND}"
+            "-DAIOI_EXECUTABLE=$<TARGET_FILE:aioi>" "-DFAULT_LIBRARY=$<TARGET_FILE:aioi_history_fs_faults>"
+            -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/support_deadline.cmake")
+    endif()
+    add_executable(aioi_support_evidence tests/integration/support_evidence.cpp)
+    target_link_libraries(aioi_support_evidence PRIVATE aioi_core)
+    add_test(NAME support_contract COMMAND "${CMAKE_COMMAND}"
+        "-DSUPPORT_EVIDENCE=$<TARGET_FILE:aioi_support_evidence>"
+        "-DAIOI_EXECUTABLE=$<TARGET_FILE:aioi>" "-DGZIP_FIXTURE=$<TARGET_FILE:aioi_gzip_tests>"
+        -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/support_contract.cmake")
+    add_test(NAME support_large_roots COMMAND "${CMAKE_COMMAND}"
+        "-DAIOI_EXECUTABLE=$<TARGET_FILE:aioi>" "-DGZIP_FIXTURE=$<TARGET_FILE:aioi_gzip_tests>"
+        -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/support_large_roots.cmake")
     add_test(NAME gzip_contract COMMAND "${CMAKE_COMMAND}"
         "-DAIOI_EXECUTABLE=$<TARGET_FILE:aioi>" "-DGZIP_FIXTURE=$<TARGET_FILE:aioi_gzip_tests>"
         -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/gzip_contract.cmake")

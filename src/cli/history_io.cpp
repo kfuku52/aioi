@@ -1,6 +1,7 @@
 #include "aioi/detail/gzip.hpp"
 #include "aioi/detail/streamed_output.hpp"
 #include "aioi/history_io.hpp"
+#include "aioi/memory.hpp"
 #include "aioi/reconciliation.hpp"
 #include "aioi/search.hpp"
 #include "aioi/sha256.hpp"
@@ -71,12 +72,9 @@ Json history_part(std::string_view text,unsigned depth) {
 Json detail::parse_history_json(const std::string& text) {
     if(text.size()<=json_limit) return parse_json(text);
     if(text.size()>detail::history_json_limit) throw Error(ExitCode::resource,"History JSON exceeds 384 MiB ceiling");
-    // Every JSON array element or object member after the first needs
-    // a comma. Counting quoted delimiters too is conservative.
-    std::size_t values=0;
-    for(auto c:text) if(c==',' || c=='[' || c=='{') {
-        if(++values>16000000) throw Error(ExitCode::resource,"History JSON exceeds value ceiling");
-    }
+    // A quoted Newick can contain thousands of commas per candidate root.
+    if(detail::json_delimiters(text)>16000000)
+        throw Error(ExitCode::resource,"History JSON exceeds value ceiling");
     return history_part(text,0);
 }
 namespace {
@@ -140,6 +138,7 @@ Json legacy_state(const Json& run){
 // Stream the already parsed document without building another serialized copy.
 // Keep Json::dump's ordering, escaping and numeric representation.
 void detail::write_document(std::ostream& out,const Json& value) {
+    MemoryBudget::poll();
     bool first=true;
     if(const auto* object=std::get_if<Json::Object>(&value.value)) {
         out<<'{';
@@ -248,7 +247,9 @@ int restore_history(int argc,char** argv)try{
      {prefix.data(".latent_tree.nwk"),[&](std::ostream& out){out<<canonical_newick(history.latent_tree,false)<<'\n';}},
      {prefix.data(".reconciliation.json"),[&](std::ostream& out){detail::write_document(out,doc);out<<'\n';}},
      {prefix.marker(),marker}};
- detail::write_streamed_output_bundle(files,prefix.lock(),force,protected_inputs,prefix.opposite_paths(),&hashes);
+ auto reserved=prefix.opposite_paths();
+ reserved.emplace_back(prefix.data(".support.json"));
+ detail::write_streamed_output_bundle(files,prefix.lock(),force,protected_inputs,reserved,&hashes);
  std::cout<<record<<'\n';return 0;
 }catch(const std::filesystem::filesystem_error& error){throw Error(ExitCode::resource,std::string("History filesystem operation failed: ")+error.what());}
 }

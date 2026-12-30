@@ -434,8 +434,12 @@ ParameterEstimator::ParameterEstimator(const ValidationReport& r,std::map<std::s
     report_(r),mapping_(std::move(m)),origin_(std::move(origin)),ascertainment_(ascertainment),
     estimate_eta_(estimate_eta),substitution_(s),rates_(p),dtl_(d),model_(model),reuse_rate_trials_(reuse_rate_trials),analytic_rates_(analytic_rates) {
     if(analytic_rates_&&(report_.dtl_mode=="dated"||report_.undated_branch_model=="scaled")) unsupported("Analytic rate optimization currently supports constant undated reconciliation only");
-    const double rate_upper=report_.dtl_mode=="dated"?100/report_.time->scale:20;
-    if(dtl_) for(double x:{p.duplication,p.transfer,p.loss}) if(x>rate_upper) invalid("ML starting rates exceed recorded bounds");
+    detail::prepare_ml_start(r,s,dtl_?&p:nullptr);
+}
+
+void detail::prepare_ml_start(const ValidationReport& r,SubstitutionParameters& s,const DtlParameters* p) {
+    const double rate_upper=r.dtl_mode=="dated"?100/r.time->scale:20;
+    if(p) for(double x:{p->duplication,p->transfer,p->loss}) if(x>rate_upper) invalid("ML starting rates exceed recorded bounds");
     if(s.kappa<.01||s.kappa>100||(r.alignment.datatype==Datatype::codon && (s.omega<.001 || s.omega>100))||s.invariant_fraction>.99) invalid("ML starting substitution parameters exceed recorded optimization bounds");
     if(r.alignment.datatype==Datatype::dna&&r.model.base!="JC") for(unsigned i=0;i<3;++i) if(std::abs(std::log(s.frequencies[i]/s.frequencies[3]))>11.5) invalid("ML starting frequency logratios must be within [-11.5,11.5]");
     if(r.model.asrv=="free-rate") {
@@ -673,6 +677,9 @@ bool ParameterEstimator::fit_impl(const Tree& tree,JointScore& score,std::size_t
         }
         rates_=global;model_.eta=global_eta;score=global_score;model_.reconciliation=dtl_.get();
         if(!complete) return false;
+        // This estimator travels with the retained snapshot when an
+        // alternate start is accepted or rolled back.
+        if(estimate_eta_ && !screen_only) eta_fitted_=true;
     }
     if(screen_only) return true;
     if(rates_only) {first_=false;return true;}

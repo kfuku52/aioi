@@ -3,6 +3,7 @@
 #include "aioi/detail/nni_progress_timing.hpp"
 #include "aioi/progress.hpp"
 #include "aioi/error.hpp"
+#include "aioi/memory.hpp"
 #include <algorithm>
 #include <chrono>
 #include <cerrno>
@@ -20,7 +21,6 @@
 #include <sstream>
 #include <thread>
 #include <unistd.h>
-#include <sys/resource.h>
 #include <sys/stat.h>
 #include <zlib.h>
 #ifdef __APPLE__
@@ -74,14 +74,6 @@ std::optional<std::uint64_t> resident_bytes() {
 #else
     return {};
 #endif
-}
-std::optional<std::uint64_t> peak_bytes() {
-    rusage usage{};if(getrusage(RUSAGE_SELF,&usage)!=0) return {};
-    auto value=static_cast<std::uint64_t>(usage.ru_maxrss);
-#ifndef __APPLE__
-    value*=1024;
-#endif
-    return value;
 }
 std::string timestamp() {
     const auto now=std::chrono::system_clock::now();const auto seconds=std::chrono::system_clock::to_time_t(now);
@@ -178,8 +170,9 @@ struct ProgressSession::Impl {
                 }
                 out<<'}';
             } else out<<"null";
-            const auto rss=resident_bytes(),peak=peak_bytes();
-            out<<",\"rss_bytes\":"<<(rss?std::to_string(*rss):"null")<<",\"peak_rss_bytes\":"<<(peak?std::to_string(*peak):"null")<<"}\n";
+            const auto rss=resident_bytes();
+            const auto peak=process_peak_bytes();
+            out<<",\"rss_bytes\":"<<(rss?std::to_string(*rss):"null")<<",\"peak_rss_bytes\":"<<(peak?std::to_string(peak):"null")<<"}\n";
             if(!write_line(out.view())) {failure();return;}
             previous_record=value;have_previous=true;
         } catch(...) {failure();}

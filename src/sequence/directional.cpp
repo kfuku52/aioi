@@ -253,6 +253,22 @@ double profile(RootPruning<4>& pruning,DirectionalFit& fit) {
     return ll;
 }
 }
+double fixed_unrest_score(const Tree& tree,const Patterns& patterns,const std::vector<double>& rates) {
+    // profile() returns no rates if its initial score is impossible.
+    std::vector<double> logs(11);
+    if(!rates.empty()) {
+        if(rates.size()!=12 || rates.back()!=1) invalid("Invalid UNREST relative rates");
+        for(size_t k=0;k<logs.size();++k) {
+            logs[k]=std::log(rates[k]);
+            if(!(std::abs(logs[k])<=9.21+1e-12)) invalid("UNREST rate outside profile bounds");
+        }
+    }
+    RootPruning<4> pruning(tree,patterns);
+    const double ll=pruning.evaluate(pruning.transitions(unrest_generator(logs)));
+    if(rates.empty() && std::isfinite(ll)) invalid("Missing UNREST relative rates");
+    return ll;
+}
+
 EdgeLogLikelihoods directional_roots(const Tree& tree,const Patterns& patterns,bool unrest,DirectionalFits& fits) {
     EdgeLogLikelihoods out;RootCandidates candidates(tree);
     std::map<double,Matrix<20>> protein_transitions;

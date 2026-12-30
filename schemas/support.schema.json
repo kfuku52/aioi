@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aioi:schema:support:0.1.0",
+  "title": "aioi support replay",
+  "type": "object",
+  "required": ["schema_version", "software_name", "software_version", "model_id", "kind",
+               "status", "exit_code", "refitted", "searched", "source", "arguments", "output_path",
+               "root_weight_source", "root_prior", "root_evidence", "outputs"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "software_name": {"const": "aioi"},
+    "software_version": {"type": "string"},
+    "kind": {"const": "support_replay"},
+    "model_id": {"type": "string"},
+    "status": {"const": "success"},
+    "exit_code": {"const": 0},
+    "refitted": {"const": false},
+    "searched": {"const": false},
+    "source": {
+      "type": "object",
+      "required": ["saved_run_path", "saved_run_sha256", "state_sha256", "software_version", "model_id",
+                   "status", "exit_code", "stop_reason", "arguments", "inputs", "model", "scores",
+                   "fit_checksum_verified", "reconciliation_state", "root_search_mode"],
+      "properties": {
+        "saved_run_path": {"type": "string"},
+        "saved_run_sha256": {"$ref": "#/$defs/digest"},
+        "state_sha256": {"$ref": "#/$defs/digest"},
+        "support_fit_sha256": {"$ref": "#/$defs/digest"},
+        "fit_checksum_verified": {"type": "boolean"},
+        "inputs": {"$ref": "urn:aioi:schema:run:0.1.0#/properties/inputs"},
+        "reconciliation_state": {"$ref": "urn:aioi:schema:run:0.1.0#/$defs/fixedReconciliationState"},
+        "arguments": {"type": "array", "items": {"type": "string"}},
+        "model": {"type": "object"},
+        "scores": {"type": "object", "required": ["feasible"], "properties": {"feasible": {"const": true}}},
+        "root_search_mode": {"enum": ["fixed", "adaptive", "all"]}
+      },
+      "oneOf": [
+        {"properties": {"status": {"const": "success"}, "exit_code": {"const": 0}}},
+        {"properties": {"status": {"const": "budget_exhausted"}, "exit_code": {"const": 6}}},
+        {"properties": {"status": {"const": "interrupted"}, "exit_code": {"enum": [130, 143]}}}
+      ]
+    },
+    "arguments": {"type": "array", "items": {"type": "string"}},
+    "output_path": {"type": "string"},
+    "root_weight_source": {"enum": ["fixed", "saved", "recomputed"]},
+    "root_prior": {"enum": ["fixed", "mad", "equal"]},
+    "root_evidence": {"enum": ["reconciliation", "sequence", "joint"]},
+    "memory": {"$ref": "urn:aioi:schema:run:0.1.0#/properties/memory"},
+    "outputs": {
+      "$ref": "urn:aioi:schema:run:0.1.0#/properties/outputs",
+      "required": ["support_sampling", "observable_event_support", "observable_loss_support"]
+    }
+  },
+  "$defs": {"digest": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}
+}

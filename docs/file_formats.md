@@ -6,7 +6,11 @@ Other names select plain input. aioi joins consecutive gzip members before
 parsing. Missing or incomplete members, corrupt headers or trailers, CRC
 errors and trailing bytes are input errors (exit 2). The 384 MiB saved-run
 ceiling applies to the combined decompressed bytes, including the BOM
-(exit 5 if exceeded).
+(exit 5 if exceeded). Above 32 MiB the saved-run reader also limits
+the sum of opening arrays, opening objects and separating commas to
+16,000,000. It skips quoted text, including escaped quotes and the
+commas in each conditional root's Newick. Individual JSON tokens must
+still fit the 32 MiB parser limit.
 
 With `--memory-limit`, `infer` and `evaluate` reserve 16 MiB plus the initial
 resident memory, then allow one decoded input byte per 24 remaining bytes.
@@ -603,7 +607,7 @@ passes the check can replace the incumbent. Partial trials can report a
 better score without changing the tree or η. The independent final check
 is separate. Read `model.eta` and `scores.objective_value` for the return.
 
-With a local deadline, `x1_diagnostics.eta_estimated` reflects completed fitting
+With or without a local deadline, `x1_diagnostics.eta_estimated` reflects completed fitting
 or profiling. It can be true at zero or false after an interrupted joint
 fit that changed η. Check `search.stop_reason` and the exit code. Exit 6
 still means a budget stop even if the profile completed. Earlier handoff
@@ -1044,3 +1048,195 @@ more evaluation to check the full mixture after a rate change. When
 the gain is at most 1e-8 or no budget remains for this check, the
 search restores the preceding rates and score. `rate_rollbacks` counts
 these reversions.
+
+## Saved-fit support
+
+`aioi support --run fit.run.json --prefix calls --event-support dtx`
+writes `calls.support.json` and the same record to stdout. With `--gzip`
+the file ends in `.json.gz`. Its atomic publication is the success marker
+for this one-file operation. No `.completed.json` or new inference run is
+produced. Resolve [support.schema.json](../schemas/support.schema.json)
+with the local [run schema](../schemas/run.schema.json) registered under
+`urn:aioi:schema:run:0.1.0`. The existing run schema version stays 0.1.0.
+
+| Field | Meaning |
+| --- | --- |
+| `source.saved_run_path`, `source.saved_run_sha256` | Absolute path and digest of the physical source, including gzip framing |
+| `source.reconciliation_state`, `source.state_sha256` | Fitted ordered S and G, mapping, detection, D/T/L, η, origin, conditioning and reconciliation score, with the native JSON digest |
+| `source.status`, `source.exit_code`, `source.stop_reason` | Original fit outcome, retained even if replay succeeds |
+| `source.arguments`, `source.inputs`, `source.model`, `source.scores` | Original command and input digests, fitted settings and verified scores |
+| `source.fit_checksum_verified` | True if the additional `support_fit_sha256` was verified. Earlier compatible development runs have only the fixed-state checksum |
+| `arguments`, `output_path`, `status`, `exit_code` | Replay invocation, destination and replay outcome |
+| `root_weight_source` | `fixed`, `saved` or `recomputed`. Recomputed weights use the fitted reconciliation model at each possible root |
+| `outputs.observable_event_support`, `outputs.observable_loss_support` | Same objects as ordinary sampling, including thresholded calls, votes and conditioning |
+
+For 0.1.76-dev the fit checksum binds the ordered state digest, model ID,
+exit code, stop reason, evaluation count, accepted moves, branch updates,
+search stages, terminal NNI outcome, inputs, arguments, model, scores,
+substitution matrix and sampling inventory. The complete source file
+has a separate SHA-256 digest. Neither digest authenticates an untrusted
+producer. Preserve the original run, including numerical representations.
+
+For earlier records without a fit checksum, retain the source search and
+support reports, including `parameter_diagnostics` for ML. For a single
+start, zero `trials` means the substitution model still has its normalized
+starting values. Zero `DTL_backend_builds` means the estimator could not
+have installed a different rate vector. A later estimator can inherit a
+fit from an earlier stage, so its counters alone cannot establish either
+condition for the whole search.
+
+A prior budgeted run with `--event-support off` and
+default draws has `observable_event_support.status=disabled` and
+`observable_loss_support.status=unavailable` with reason
+`sampling_workspace_outside_memory_plan`. Its 0.1.76-dev counterpart
+samples losses. Earlier unbudgeted runs could retain an unavailable
+projection after a recognized resource error even for an explicit request.
+For example, a retained event feature can exceed the 32 MiB JSON limit
+when a long label occurs in several clades. A run with this event error
+can still supply the fitted state for `support --event-support off`.
+Unknown failure reasons are rejected.
+Replay checks the source policy before applying overrides.
+A `success` label with a global wall or CPU stop in
+any search stage is inconsistent, including a final sequence seed or
+probe. Local round and evaluation caps on these probes can coexist
+with a completed main search. Replay checks stage limits and total
+charged evaluations. Both `no-improving-tested-move` and
+`free-rate-small-continuous-gain` require a completed final round without
+an accepted discrete move. The latter allows a small continuous gain.
+The total move count can establish a contradiction only when all moves
+belong to rounds of the same stage. The source digest identifies the
+supplied file. Earlier
+records leave optimizer counters and sample summaries unbound, and
+replay cannot independently certify the search path. A completed
+terminal NNI pass requires an eligible
+tree, a selection, the recorded scans, branch trials and its final charged
+rescore. A topology move in the first sweep requires a second sweep.
+The original `conditioning` and `root_evidence` must agree with the source
+arguments and root diagnostics. Automatic directional diagnostics may
+coexist with reconciliation-only event weights. For each diagnostic row,
+`gene_tree_newick` identifies the canonical rooted topology of one edge.
+Replay re-evaluates reconciliation and directional sequence scores at
+the fitted edges before deriving both weights. It uses the original
+circulation setting or the selected alternative model, including per-edge
+fitted UNREST rates when available. On older directional
+runs, a complete verified `event_sampling_weight` column supplies the
+distribution in the absence of an allocation table. A profile label alone
+is insufficient. Change sampling controls on the replay command line and
+leave the source record intact.
+
+For a prefixed ordinary analysis the final `.run.json` is the publication
+record. `.interrupted.run.json` is a separate verified partial record
+paired with `.interrupted.gene_tree.nwk`. `--gzip` appends `.gz` to both.
+`status` is `interrupted` and `exit_code` is 130 or 143. See
+[DTLX support](dtlx_support.md) for eligibility and safe retries.
+
+### Sample allocation and denominators
+
+On direct and saved sampling, `outputs.support_sampling` gives `seed`,
+`draws_requested`, `histories_drawn`, `roots`, `allocation` and
+`root_allocations`. Use `event_denominator` or `loss_denominator` for that
+projection only. The two readouts share histories. Do not add the two
+denominators. For example, 40 votes in 100 draws gives 0.4, regardless
+of the number of roots receiving draws. `event_method` and `loss_method`
+distinguish `sampled` from `analytical_empty`. Disabled or unavailable
+readouts may have no sampling object. A null probability, disabled report,
+missing thresholded call or zero denominator cannot establish sampled zero.
+
+For `systematic_preorder_v1` each row is `[endpoint_a, endpoint_b,
+probability, allocated_draws]`. Indices are zero-based preorder in
+`reconciliation_state.gene_tree` with the two edges at the root joined.
+A singleton uses `[0,0,1,N]`. The zero-weight edges remain present.
+`weights_only_preorder_v1` saves a directional profile with zero allocated
+draws. This includes analytical projections and unavailable default sampling.
+Check both method fields before interpreting zero denominators.
+`returned_root` uses the fitted root and an empty edge list.
+`none` indicates no sampled histories. These local indices apply only to
+the ordered tree with that state digest. Do not join them to a sorted
+display tree, the diagnostics array order or another run. Replay checks
+edge identities, probabilities and the systematic draw counts generated
+by the recorded seed before applying any new root or draw settings.
+
+## Representative branch correspondence
+
+The table is `annotations.branch_correspondence` inside the reconciliation
+document. Read `outputs.reconciliation_document` from a traced analysis
+or the `.reconciliation.json` produced by `reconcile`. The annotation has
+its own [schema](../schemas/branch_correspondence.schema.json) and fits
+the existing document contract. `history` is `representative`, `support`
+is `not_evaluated` and every `conditional_probability` is null.
+
+- `rows` contains one row per `H_to_S` event including origin, then a row
+  for each G-only clade. An H node can repeat over a hidden path and at
+  its visible termination. Count unique event IDs within the document.
+- `S`, `H` and `G` are node IDs in their respective `trees[].nodes`.
+  `*_position` is `root` or `edge`. An edge runs from `*_parent` to the
+  named child. A root has no parent. A missing side has null ID and
+  position. S root refers to the model's ancestral root state.
+- `exact_descendants` requires identical sets of gene tips. The parent
+  clades can still differ. `H_only_X1` and `G_only_X1` identify the local
+  clades replaced by an X1 rotation. For example, changing `((a,b),c)`
+  on H to `((a,c),b)` on G matches the three-tip root and the tips.
+  The H pair `{a,b}` and G pair `{a,c}` have separate unmatched rows.
+  A G-only row has no event or species assignment.
+- Follow `x1_block` to `transformations[id=H_to_G].blocks[].id` for both
+  local resolutions and the three boundary pairs. The matched block root
+  also references the block. Count each block once. X1 supplies no D, T,
+  ILS or loss event.
+- Join `event_id` to `reconciliations[id=H_to_S].events[].id` for ordered
+  children. `event_type` distinguishes `origin`, `leaf`, `duplication`,
+  `speciation`, `speciation_one_observed`, `T1` and `T2`. Both transfer
+  subtypes give `donor_S` → `recipient_S`. T2 gives observed `donor_H`
+  and `recipient_H` children. T1 continues on `recipient_H` with an
+  unobserved donor side, so `donor_H` is null. `empty_S` references an
+  integrated side at T1 or a one-observed speciation. Its interpretation
+  depends on extinction and detection. `empty_observation_is_loss` is false.
+- Scope joins to the source digest and history document. For sample calls,
+  compare the full feature, including oriented daughter and species clades
+  where applicable. Matching an H clade alone does not establish a sampled
+  event or a probability for that representative branch.
+
+## Publication and safe retries
+
+Use a new prefix for each support report. A prefix reserves both plain
+and gzip variants. The output writer rejects existing paths, nonregular
+files and aliases of inputs. `--force` on ordinary analysis or `reconcile`
+allows replacing regular output files within that operation. It cannot
+replace an input, bypass a writer lock or replace an interrupted fit
+during signal recovery.
+
+For recovery from prefix `p`, inspect
+`p.interrupted.completed.json.writer-lock`. The destination is shared
+with ordinary writers using `--prefix p.interrupted`. Recovery refuses
+other members under that prefix, including opposite compression variants.
+The recovery inventory lists the tree first and the partial run last.
+Fresh installs use exclusive rename where available. The fallback creates
+a hard link without replacing an existing destination. The final successful
+rename or link publishes the bundle. Cleanup of staging links and backups
+happens afterward. A cleanup error returns exit 5 and leaves the published
+generation in place.
+
+Before changing a prefix with `.completed.json.writer-lock`, verify that
+the writer is no longer active. Preserve the directory and all current
+output files for inspection. A fresh prefix avoids changing that evidence.
+
+1. Files are staged in `files/` under the lock. A failure before publication
+   normally removes this scratch space and leaves existing results untouched.
+2. `pending.json` lists members in publication order, starting at index
+   zero, with `name`, `had_original` and `write`. The writer withdraws
+   the old record first. `files/N.old` can hold the only copy of an old
+   member. `files/N.new` is a staged member. Never edit one in place.
+   It may be a hard link to the published file.
+3. The final record is installed last. With a pending receipt, the writer
+   may have stopped before or after that install. If the staged marker
+   remains, compare its device and inode with the destination. Matching
+   identities show that the link succeeded. A different file at the
+   destination could belong to another writer. A missing staged marker
+   can indicate a completed rename. A `committed.json` receipt means
+   the writer reached cleanup. Check the published record, its source
+   identity and all required members before removing any lock. For
+   history bundles verify physical digests against `.completed.json`.
+   Support has one member, `.support.json` or `.support.json.gz`.
+4. On rollback failure, keep every backup. For an uncertain generation,
+   recover a consistent set in a separate directory or regenerate from a
+   verified source using a fresh prefix. Never assume a stale lock alone
+   proves success or failure.
