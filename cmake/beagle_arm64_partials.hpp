@@ -6,18 +6,75 @@
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
+#include <initializer_list>
 #include <cmath>
 
 namespace aioi_beagle {
+
+inline bool dna_identity_matrix(const double* matrix) {
+    static const double identity[4][4] = {{1}, {0,1}, {0,0,1}, {0,0,0,1}};
+    for (int i = 0; i < 4; ++i)
+        if (std::memcmp(matrix + i * 5, identity[i], sizeof identity[i])) return false;
+    return true;
+}
+
+// High words below 0x7ff00000 exclude -0, negatives, Inf and NaNs.
+inline uint32x4_t dna_high_words(float64x2_t x, float64x2_t y) {
+    return vshrn_high_n_u64(vshrn_n_u64(vreinterpretq_u64_f64(x), 32),
+                             vreinterpretq_u64_f64(y), 32);
+}
+
+// CPU4 uses four rows of five entries. Column four is padding for
+// partials. A zero edge can be on either side of the update.
+__attribute__((noinline)) inline bool dna_identity_pair(double* dest,const double* a,const double* left,
+                              const double* b,const double* right,int patterns) {
+    if(patterns<8) return false;
+    const bool l=dna_identity_matrix(left),r=dna_identity_matrix(right);
+    if(!l && !r) return false;
+    const auto d=reinterpret_cast<std::uintptr_t>(dest);
+    const auto bytes=static_cast<std::size_t>(patterns)*4*sizeof(double);
+    for(const auto* p:{a,b}) {
+        const auto v=reinterpret_cast<std::uintptr_t>(p);
+        if((d>=v?d-v:v-d)<bytes) return false;
+    }
+    const double* x=l?a:b;
+    const double* y=l?b:a;
+    const double* m=l?right:left;
+    const auto zero=vdupq_n_f64(0.);
+    if(l && r) {
+        for(int i=0;i<patterns;++i,x+=4,y+=4,dest+=4) {
+            const auto p=vld1q_f64(x),q=vld1q_f64(x+2),s=vld1q_f64(y),t=vld1q_f64(y+2);
+            if(vmaxvq_u32(vmaxq_u32(dna_high_words(p,q),dna_high_words(s,t)))>=0x7ff00000u) return false;
+            vst1q_f64(dest,(p+zero)*(s+zero));
+            vst1q_f64(dest+2,(q+zero)*(t+zero));
+        }
+        return true;
+    }
+    alignas(16) double columns[4][4];
+    for(int j=0;j<4;++j) for(int i=0;i<4;++i) columns[j][i]=m[5*i+j];
+    for(int i=0;i<patterns;++i,x+=4,y+=4,dest+=4) {
+        const auto p=vld1q_f64(x),q=vld1q_f64(x+2);
+        if(vmaxvq_u32(dna_high_words(p,q))>=0x7ff00000u) return false;
+        // Preserve CPU4 projection order for the dense child.
+        for(int j=0;j<4;j+=2) {
+            const auto z=vld1q_f64(columns[0]+j)*y[0]+vld1q_f64(columns[1]+j)*y[1]+
+                         vld1q_f64(columns[2]+j)*y[2]+vld1q_f64(columns[3]+j)*y[3];
+            vst1q_f64(dest+j,((j?q:p)+zero)*z);
+        }
+    }
+    return true;
+}
+
+inline bool dna_identity_pair(float*, const float*, const float*, const float*, const float*, int) {
+    return false;
+}
 
 // CPU4 passes the active range of one category. Check the four real
 // columns bitwise (including the sign of zero), never the padding column.
 inline bool dna_identity_states(double* dest, const int* states, const double* tip,
                                 const double* partials, const double* matrix, int patterns) {
     if (patterns <= 0) return true;
-    static const double identity[4][4] = {{1}, {0,1}, {0,0,1}, {0,0,0,1}};
-    for (int i = 0; i < 4; ++i)
-        if (std::memcmp(matrix + i * 5, identity[i], sizeof identity[i])) return false;
+    if (!dna_identity_matrix(matrix)) return false;
 
     const auto d = reinterpret_cast<std::uintptr_t>(dest);
     const auto p = reinterpret_cast<std::uintptr_t>(partials);
@@ -28,12 +85,7 @@ inline bool dna_identity_states(double* dest, const int* states, const double* t
     for (int j = 0; j < 5; ++j)
         for (int i = 0; i < 4; ++i) columns[j][i] = tip[5 * i + j];
 
-    // High words below 0x7ff00000 exclude -0, negatives, Inf and NaNs.
     // On refusal CPU4 replays the category from the disjoint input.
-    const auto high = [](float64x2_t x, float64x2_t y) {
-        return vshrn_high_n_u64(vshrn_n_u64(vreinterpretq_u64_f64(x), 32),
-                                 vreinterpretq_u64_f64(y), 32);
-    };
     const auto apply = [&](std::size_t s, float64x2_t x, float64x2_t y) {
         const double* col = columns[states[s]];
         // The diagonal contributes p and all other products are +0,
@@ -48,13 +100,13 @@ inline bool dna_identity_states(double* dest, const int* states, const double* t
     for (; i + 8 <= count; i += 8) {
         const auto x = vld1q_f64(partials + i), y = vld1q_f64(partials + i + 2);
         const auto a = vld1q_f64(partials + i + 4), b = vld1q_f64(partials + i + 6);
-        if (vmaxvq_u32(vmaxq_u32(high(x, y), high(a, b))) >= 0x7ff00000u) return false;
+        if (vmaxvq_u32(vmaxq_u32(dna_high_words(x, y), dna_high_words(a, b))) >= 0x7ff00000u) return false;
         apply(i / 4, x, y);
         apply(i / 4 + 1, a, b);
     }
     if (i < count) {
         const auto x = vld1q_f64(partials + i), y = vld1q_f64(partials + i + 2);
-        if (vmaxvq_u32(high(x, y)) >= 0x7ff00000u) return false;
+        if (vmaxvq_u32(dna_high_words(x, y)) >= 0x7ff00000u) return false;
         apply(i / 4, x, y);
     }
     return true;

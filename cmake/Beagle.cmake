@@ -371,6 +371,22 @@ foreach(method IN ITEMS calcPartialsPartials calcStatesPartials)
     string(SUBSTRING "${cpu4_source}" ${split} -1 suffix)
     if(method STREQUAL "calcPartialsPartials")
         set(call "dna_partials(destP,partials1,matrices1,partials2,matrices2")
+        set(marker "        PREFETCH_MATRIX(1,matrices1,w);")
+        string(FIND "${suffix}" "\n}" method_end)
+        string(FIND "${suffix}" "${marker}" position)
+        if(position LESS 0 OR position GREATER_EQUAL method_end)
+            message(FATAL_ERROR "Audited BEAGLE DNA partial projection changed")
+        endif()
+        string(SUBSTRING "${suffix}" 0 ${position} before)
+        string(SUBSTRING "${suffix}" ${position} -1 after)
+        set(suffix "${before}
+#if defined(AIOI_BEAGLE_ARM64_PARTIALS) && defined(__aarch64__) && defined(__ARM_NEON)
+        if (T_PAD == 1 && P_PAD == 0 && endPattern - startPattern >= 8 &&
+            (matrices1[w] == 1. || matrices2[w] == 1.) &&
+            aioi_beagle::dna_identity_pair(destP + u, partials1 + u, matrices1 + w,
+                                          partials2 + u, matrices2 + w, endPattern - startPattern)) continue;
+#endif
+${after}")
     else()
         set(call "dna_states(destP,states1,matrices1,partials2,matrices2")
         # Leave the ordinary CPU4 loop alone. In the identity-capable loop,

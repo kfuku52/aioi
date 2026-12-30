@@ -1,3 +1,36 @@
+## 30 December 2026 JST · DNA identity pairs in CPU4 on NEON
+
+The [paired validation](validation/dna-identity-neon-20261230.md) used a separate
+[registered five-method control](../benchmarks/generax/README.md)
+with the installed Mac Release aioi 0.1.74-dev and GeneRax 2.1.3.
+`benchmarks/generax/fair_compare.py --aioi <installed> --generax <2.1.3> --no-import`
+completed 560/560 fresh fits on 112 common inputs in 20 families.
+Reused, missing, failed, partial and timed-out fits were all zero.
+All saved trees matched their recorded hashes. All 560 tree hashes,
+objectives, fitted η values and accuracy records matched the 0.1.74-dev
+decoded-input control.
+
+| Method | Success | RF | Quartet error | Wall s | Peak RSS MiB | η MAE |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 112/112 | 0.1300 | 0.0628 | 0.2161 | 11.0309 | — |
+| GeneRax DTL | 112/112 | 0.0981 | 0.0466 | 0.2113 | 11.0791 | — |
+| aioi DL | 112/112 | 0.1336 | 0.0667 | 0.2951 | 7.5639 | — |
+| aioi DTL | 112/112 | 0.1046 | 0.0510 | 0.2775 | 7.8911 | — |
+| aioi DTLX | 112/112 | 0.0866 | 0.0426 | 0.6829 | 9.7854 | 0.1716 |
+
+These family-weighted means use shared Apple M2 Max hardware, DNA JC,
+ML, common NJ starts, nominal SPR radius five and one worker. RF is
+normalized and unrooted. η MAE covers cases with known truth. The
+60 s wall ceilings per fit allow different work and elapsed time.
+aioi has 500,000 evaluations, up to 100 rounds and K = 24.
+This check used the installed NEON plugin. Shared timing is a regression control.
+
+SHA-256 digests for this check
+
+- aioi `c4032d4d0635e5faf8be09335adc7326227458380a56999ac7c9dfc7e7909039`
+- CPU plugin `7854a2e3043bc9fde17b9bc53fa991e16bd8e46d1ea96379be1e6b49dd5187e5`
+- Protocol `20ca69d04ea967c3d55343f5980ed5da81305058bba1865f9c4f4ef3444d5a79`
+
 ## 30 December 2026 JST · AVX identity projections for DNA partials
 
 The [paired validation](validation/dna-identity-pairs-20261230.md) used a separate

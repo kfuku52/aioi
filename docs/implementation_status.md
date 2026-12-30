@@ -1,3 +1,13 @@
+## 30 December 2026 JST · DNA identity pairs on NEON · 0.1.74-dev
+
+[Reuse one or two identity projections](validation/dna-identity-neon-20261230.md)
+on CPU4. M4/M6, parts of RQ-05–06, RQ-08–12 and RQ-20.
+With one identity, direct CPU fell 32–37%. Exclusive sequence
+time fell 2.74% and 5.27% on two four-family panels. Total wall
+time was mixed (+2.13%, −0.88%). All paired scores and trees
+agreed. Mac 121/121, both Mac sanitizer checks, both Linux arm64
+kernel checks and 560 fresh comparison fits passed.
+
 ## 30 December 2026 JST · DNA identity pairs on AVX · 0.1.74-dev
 
 [Bypass exact identity projections](validation/dna-identity-pairs-20261230.md)

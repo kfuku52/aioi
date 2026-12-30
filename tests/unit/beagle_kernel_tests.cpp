@@ -283,6 +283,51 @@ void check_subnormal_root_likelihood() {
             throw std::runtime_error("BEAGLE root likelihood changed after scaling subnormal partials");
     }
 }
+// A full range can bypass identity projections. Five-site partitions
+// of the same inputs always use the original CPU4 pair loop.
+static void check_dna_pair_partitions() {
+    constexpr int patterns=35,cats=4,width=patterns*4*cats;
+    const long flags=BEAGLE_FLAG_PROCESSOR_CPU|BEAGLE_FLAG_PRECISION_DOUBLE|BEAGLE_FLAG_VECTOR_NONE|
+        BEAGLE_FLAG_THREADING_NONE|BEAGLE_FLAG_SCALING_MANUAL|BEAGLE_FLAG_SCALERS_LOG;
+    BeagleInstanceDetails info{};
+    const int h=beagleCreateInstance(2,3,0,4,patterns,1,2,cats,1,nullptr,0,flags,flags,&info);
+    check(h);
+    std::vector<double> p(width),q(width),full(width),pieces(width),tips(4*patterns,1.),weights(patterns,1.);
+    std::vector<int> ids(patterns);
+    for(int i=0;i<patterns;++i) ids[i]=i/5;
+    for(int i=0;i<width;++i) {
+        p[i]=((i*7+1)%101)/103.;
+        q[i]=((i*19+3)%107)/109.;
+    }
+    p[5]=std::numeric_limits<double>::denorm_min();
+    q[2*patterns*4-2]=-0.;
+    check(beagleSetTipPartials(h,0,tips.data()));
+    check(beagleSetTipPartials(h,1,tips.data()));
+    check(beagleSetPatternWeights(h,weights.data()));
+    check(beagleSetPartials(h,0,p.data()));
+    check(beagleSetPartials(h,1,q.data()));
+    for(int side=0;side<2;++side) {
+        std::vector<double> m(16*cats);
+        for(int k=0;k<cats;++k) for(int i=0;i<4;++i) for(int j=0;j<4;++j)
+            m[k*16+4*i+j]=(k==side || k>=2)?double(i==j):double((i*41+j*19+7)%113)/119.;
+        if(side==0) m.back()=1.-0x1p-41;
+        check(beagleSetTransitionMatrix(h,side,m.data(),1.));
+    }
+    BeagleOperation whole{2,BEAGLE_OP_NONE,BEAGLE_OP_NONE,0,0,1,1};
+    check(beagleUpdatePartials(h,&whole,1,BEAGLE_OP_NONE));
+    check(beagleGetPartials(h,2,BEAGLE_OP_NONE,full.data()));
+    check(beagleSetPatternPartitions(h,7,ids.data()));
+    check(beagleSetPartials(h,2,pieces.data()));
+    for(int i=0;i<7;++i) {
+        BeagleOperationByPartition part{2,BEAGLE_OP_NONE,BEAGLE_OP_NONE,0,0,1,1,i,BEAGLE_OP_NONE};
+        check(beagleUpdatePartialsByPartition(h,&part,1));
+    }
+    check(beagleGetPartials(h,2,BEAGLE_OP_NONE,pieces.data()));
+    check(beagleFinalizeInstance(h));
+    for(int i=0;i<width;++i)
+        if(std::bit_cast<std::uint64_t>(full[i])!=std::bit_cast<std::uint64_t>(pieces[i]))
+            throw std::runtime_error("CPU4 partial pair changed with partition width");
+}
 int main(int argc,char** argv){
  std::uint64_t checks=0,mismatches=0;bool vector_seen=false;bool require_vector=argc>1&&std::string(argv[1])=="--require-vector";
 #if AIOI_TEST_AVX20_ENABLED && (defined(__x86_64__) || defined(_M_X64)) && (defined(__GNUC__) || defined(__clang__))
@@ -290,6 +335,7 @@ int main(int argc,char** argv){
 #endif
  try{
     check_subnormal_root_likelihood();
+    check_dna_pair_partitions();
     for(int states:{4,20}) for(int cats:{1,4,5}) check_partition_log_scaling(states,cats);
     check_partition_log_scaling(5,4); // Generic CPU with an ineligible state count.
 #if AIOI_TEST_AVX20_ENABLED && defined(__x86_64__)
