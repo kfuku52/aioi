@@ -67,6 +67,36 @@ void check_protein_identity_range() {
         partials[end*20-1]=x;
         if(run(dest)) throw std::runtime_error("Protein identity missed an exceptional final partial");
     }
+    // Reverse the roles. All observed states select one of twenty
+    // dense rows. The missing state still uses every row and its pad.
+    partials[end*20-1]=0.125;
+    for(int j=0;j<20;++j) identity[j*21+20]=(j+1)/32.;
+    const auto reverse=[&] {
+        return aioi_beagle::protein_identity_states(dest,states.data()+begin,partials.data()+20*begin,
+                                                     identity.data(),tip.data(),end-begin);
+    };
+    if(!reverse()) throw std::runtime_error("Protein identity tip refused observed states");
+    for(int s=begin;s<end;++s) for(int i=0;i<20;++i) {
+        double even=0.,odd=0.;
+        for(int j=0;j<20;j+=2) {
+            even+=tip[i*21+j]*partials[s*20+j];
+            odd+=tip[i*21+j+1]*partials[s*20+j+1];
+        }
+        const double result=identity[21*i+states[s]]*(even+odd);
+        if(std::bit_cast<std::uint64_t>(result)!=std::bit_cast<std::uint64_t>(got[s*20+i]))
+            throw std::runtime_error("Protein identity tip changed a projected state");
+    }
+    identity[1]=std::numeric_limits<double>::denorm_min();
+    if(reverse()) throw std::runtime_error("Protein tip skipped a nonzero coefficient");
+    identity[1]=0.;
+    partials[end*20-1]=std::numeric_limits<double>::max();
+    if(reverse()) throw std::runtime_error("Protein tip skipped an unbounded product");
+    partials[end*20-1]=1.;
+    tip[19*21+19]=-0.5;
+    if(reverse()) throw std::runtime_error("Protein tip skipped a negative coefficient");
+    tip[19*21+19]=0.;
+    std::fill(states.begin(),states.end(),20);
+    if(reverse()) throw std::runtime_error("An all-missing protein panel used observed-state work");
 }
 void check_dna_states(int cats) {
     // Gaps make the pinned CPU compute boundaries for empty partitions too.
@@ -302,12 +332,14 @@ int main() {try {
             const int cut=patterns/3;std::vector<int> partitions(patterns,0);
             if(cut)for(int s=cut;s<patterns;++s)partitions[s]=1;
             checked(beagleSetPatternPartitions(handle,cut?2:1,partitions.data()));
-            for(unsigned matrix_case=0;matrix_case<5;++matrix_case) {
+            for(unsigned matrix_case=0;matrix_case<6;++matrix_case) {
                 if(matrix_case) for(int cat=0;cat<cats;++cat) for(int i=0;i<20;++i) for(int j=0;j<20;++j) {
                     m1[cat*400+i*20+j]=i==j?1.:0.;m2[cat*400+i*20+j]=i==j?1.:matrix_case==2?1e-200:0.;
-                    if(matrix_case>=3) m1[cat*400+i*20+j]=(1+(cat*7+i*11+j)%31)/32.;
+                    if(matrix_case==3 || matrix_case==4) m1[cat*400+i*20+j]=(1+(cat*7+i*11+j)%31)/32.;
+                    if(matrix_case==5) m2[cat*400+i*20+j]=(1+(cat*5+i*7+j)%29)/31.;
                 }
                 if(matrix_case==4) p2.back()=-0.25; // Replay a partially written final category.
+                if(matrix_case==5) p2.back()=0.25;
                 checked(beagleSetTransitionMatrix(handle,0,m1.data(),1));checked(beagleSetTransitionMatrix(handle,1,m2.data(),1));
                 for(bool alias:{false,true}) for(int partition:{-1,0,1}) {
                     if(partition==1&&!cut)continue;

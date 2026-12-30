@@ -1,3 +1,14 @@
+## 30 December 2026 JST · Zero-length protein tips · 0.1.74-dev
+
+[Project just the observed parent state](validation/lg-identity-tips-20261230.md)
+at eligible identity tips. M4/M6, parts of RQ-05–06, RQ-08–12 and RQ-20.
+The isolated Mac plugin saved 59–77% elapsed when eligible. Both
+fallback controls were slower. On three real OGs Shirokane elapsed
+fell 6.43% with 0.86% less CPU. Mac elapsed rose 11.92% then fell
+0.26% in a repeat. No consistent whole-fit Mac gain. All 18 paired
+first rounds matched scores, trees and traces. Mac 121/121, Linux
+92/92, two sanitizer tests and 560/560 fresh controls passed.
+
 ## 30 December 2026 JST · Arm protein products · 0.1.74-dev
 
 [Split the maximum reduction and reuse an exact scale](validation/arm-protein-products-20261230.md)
