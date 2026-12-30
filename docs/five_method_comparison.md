@@ -1,3 +1,36 @@
+## 30 December 2026 JST · Arm64 protein SPR products
+
+The [paired validation](validation/arm-protein-products-20261230.md) used a separate
+[registered five-method control](../benchmarks/generax/README.md)
+with the installed Mac Release aioi 0.1.74-dev and GeneRax 2.1.3.
+`benchmarks/generax/fair_compare.py --aioi <installed> --generax <2.1.3> --no-import`
+completed 560/560 fresh fits on 112 common inputs in 20 families.
+Reused, missing, failed, partial and timed-out fits were all zero.
+All saved trees matched their recorded hashes. All 560 tree hashes,
+objectives, fitted η values and accuracy records matched the 0.1.74-dev
+decoded-input control.
+
+| Method | Success | RF | Quartet error | Wall s | Peak RSS MiB | η MAE |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 112/112 | 0.1300 | 0.0628 | 0.2958 | 11.0445 | — |
+| GeneRax DTL | 112/112 | 0.0981 | 0.0466 | 0.2978 | 11.1000 | — |
+| aioi DL | 112/112 | 0.1336 | 0.0667 | 0.3646 | 7.5802 | — |
+| aioi DTL | 112/112 | 0.1046 | 0.0510 | 0.3272 | 7.8566 | — |
+| aioi DTLX | 112/112 | 0.0866 | 0.0426 | 0.8197 | 9.7816 | 0.1716 |
+
+These family-weighted means use shared Apple M2 Max hardware, DNA JC,
+ML, common NJ starts, nominal SPR radius five and one worker. RF is
+normalized and unrooted. η MAE covers cases with known truth. The
+60 s wall ceilings per fit allow different work and elapsed time.
+aioi has 500,000 evaluations, up to 100 rounds and K = 24.
+Other local fits, tests and sanitizer runs overlapped. The small JC inputs use the DNA fallback.
+
+SHA-256 digests for this check
+
+- aioi `c7f7c5a8175a957de67df1600f5a522bdaa696bc285d7b9df21b299e7a23fdf0`
+- CPU plugin `20d8d9e0afed5980ef3903b31552b81958bcd9319922e805c48dc9ae8501ac43`
+- Protocol `7f582c3dbc44d568bd1f0e013f49a3efea90d9c1da56b61f71d8319ff8285d72`
+
 ## 30 December 2026 JST · Container-aware workspace estimates
 
 The [paired validation](validation/workspace-headroom-20261230.md) used a separate

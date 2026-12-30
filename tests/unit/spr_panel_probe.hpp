@@ -1,11 +1,17 @@
 #pragma once
 #include "aioi/tree.hpp"
+#include <array>
 #include <atomic>
 #include <memory>
 #include <new>
 #include <stdexcept>
 #include <type_traits>
 #include <vector>
+
+namespace aioi::detail {
+int probe_protein_product(const std::array<double,80>& a,const std::array<double,80>& b,
+                          std::array<double,80>& output);
+}
 
 // The coordinator observes optional allocations and dispatch widths.
 // Worker fault injection reads only the immutable fault selection.

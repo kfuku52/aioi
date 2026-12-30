@@ -1,3 +1,13 @@
+## 30 December 2026 JST · Arm protein products · 0.1.74-dev
+
+[Split the maximum reduction and reuse an exact scale](validation/arm-protein-products-20261230.md)
+for four-category protein SPR sites on Arm. M4/M6, parts of RQ-05–06,
+RQ-08–12 and RQ-20. On the 10,000-tip fixed scorer the first
+comparison had flat wall time and lower CPU. A repeat saved 13.01%
+wall and 11.87% CPU. All decisions matched. Six first-round OG pairs
+matched scores and trees with mixed timing. CTest passed 121/121 on
+Mac and 92/92 on the cumulative x86 build. All 560 fresh controls passed.
+
 ## 30 December 2026 JST · Linux workspace admission · 0.1.74-dev
 
 [Check available group memory](validation/workspace-headroom-20261230.md)

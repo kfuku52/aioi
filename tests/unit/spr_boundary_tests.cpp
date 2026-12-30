@@ -26,6 +26,29 @@ bool same(double a,double b) {
     return std::bit_cast<std::uint64_t>(a)==std::bit_cast<std::uint64_t>(b);
 }
 
+void protein_products() {
+    // Put the maximum in every lane, including the last rate class.
+    // Check both sides of the rescale threshold and a factor too large
+    // to represent directly. The scalar reference scales entry by entry.
+    const double tiny=std::numeric_limits<double>::denorm_min();
+    for(double peak:{0.,tiny,0x1p-1025,0x1p-1024,0x1p-1022,1e-190,
+                     std::nextafter(1e-65,0.),1e-65,0.125,1.}) {
+        for(unsigned hot=0;hot<80;++hot) {
+            std::array<double,80> a{},b{},expected{},actual{};
+            for(unsigned j=0;j<80;++j) {
+                a[j]=j==hot?peak:j%7==0?-0.:j%11==0?std::min(peak,tiny):peak;
+                b[j]=j==hot?1.:static_cast<double>(j+1)/128.;
+                expected[j]=a[j]*b[j];
+            }
+            int shift=0;
+            if(peak>0. && peak<1e-65) std::frexp(peak,&shift);
+            require(probe_protein_product(a,b,actual)==-55+shift,"Wrong protein product scale");
+            for(unsigned j=0;j<80;++j)
+                require(same(actual[j],std::ldexp(expected[j],-shift)),"Changed protein product bits");
+        }
+    }
+}
+
 std::string balanced(unsigned i,unsigned count) {
     if(count==1) return "g"+std::to_string(i);
     return "("+balanced(i,count/2)+","+balanced(i+count/2,count-count/2)+")";
@@ -2217,6 +2240,7 @@ void activated_screen() {
 }
 
 int main() try {
+    protein_products();
     Fixture x;
     admission(x);
     native_lg_controls();

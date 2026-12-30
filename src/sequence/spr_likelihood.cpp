@@ -302,7 +302,17 @@ void rescale_product(Site<States>& out,double maximum) {
     if(maximum>0.&&maximum<1e-65) {
         int exponent=0;
         std::frexp(maximum,&exponent);
-        for(auto& row:out.values) for(double& x:row) x=std::ldexp(x,-exponent);
+#if AIOI_ARM_PROTEIN_SPR
+        if(States==20 && -exponent<std::numeric_limits<double>::max_exponent) {
+            // All products are nonnegative. Scaling up by this exact power
+            // of two leaves even the largest entry below one.
+            const double factor=std::ldexp(1.,-exponent);
+            for(auto& row:out.values) for(double& x:row) x*=factor;
+        } else
+#endif
+        {
+            for(auto& row:out.values) for(double& x:row) x=std::ldexp(x,-exponent);
+        }
         out.exponent+=exponent;
     }
 }
@@ -312,6 +322,22 @@ Site<States> product(const Site<States>& a,const Site<States>& b) {
     Site<States> out;
     out.exponent=a.exponent+b.exponent;
     double maximum=0.;
+#if AIOI_ARM_PROTEIN_SPR
+    if constexpr(States==20) {
+        // The two maxima are independent. A single scalar max chain
+        // otherwise serializes all eighty states across four classes.
+        auto lo=vdupq_n_f64(0.),hi=lo;
+        for(unsigned k=0;k<4;++k) for(unsigned j=0;j<States;j+=4) {
+            const auto x=vmulq_f64(vld1q_f64(a.values[k]+j),vld1q_f64(b.values[k]+j));
+            const auto y=vmulq_f64(vld1q_f64(a.values[k]+j+2),vld1q_f64(b.values[k]+j+2));
+            vst1q_f64(out.values[k]+j,x);
+            vst1q_f64(out.values[k]+j+2,y);
+            lo=vmaxnmq_f64(lo,x);
+            hi=vmaxnmq_f64(hi,y);
+        }
+        maximum=vmaxnmvq_f64(vmaxnmq_f64(lo,hi));
+    } else
+#endif
 #if AIOI_NATIVE_AVX20_ENABLED
     if(avx_grafts_available()) maximum=product_avx(a,b,out);
     else
@@ -658,6 +684,22 @@ std::optional<std::vector<std::array<double,2>>> nni_scores(const Tree& tree,con
 }
 
 }
+
+#ifdef AIOI_TEST_SPR_PANEL_PROBE
+int probe_protein_product(const std::array<double,80>& a,const std::array<double,80>& b,
+                          std::array<double,80>& output) {
+    Site<20> left{},right{};
+    left.exponent=-17;
+    right.exponent=-38;
+    for(unsigned j=0;j<80;++j) {
+        left.values[j/20][j%20]=a[j];
+        right.values[j/20][j%20]=b[j];
+    }
+    const auto value=product(left,right);
+    for(unsigned j=0;j<80;++j) output[j]=value.values[j/20][j%20];
+    return value.exponent;
+}
+#endif
 
 std::optional<std::vector<std::array<double,2>>> nni_sequence_likelihoods(
     const Tree& tree,const Patterns& patterns,const Substitution& model,unsigned workers) {
