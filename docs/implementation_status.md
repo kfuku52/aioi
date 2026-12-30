@@ -1,3 +1,12 @@
+## 30 December 2026 JST · Paired LG ancestor projections · 0.1.74-dev
+
+[Share matrix loads at unscored ancestors](validation/paired-protein-ancestors-20261230.md)
+on the ordered AVX-512 protein path. M4/M6, parts of RQ-05–06,
+RQ-08–12 and RQ-20. On four 10k LG+R4 pairs, elapsed fell 2.57%,
+CPU 2.25% and SPR midpoint time 6.48%. Both AB runs improved and
+both BA runs slowed. All scores and trees agreed. Mac 121/121,
+Shirokane 92/92 and all 560 fresh comparison fits passed.
+
 ## 30 December 2026 JST · DNA identity pairs on NEON · 0.1.74-dev
 
 [Reuse one or two identity projections](validation/dna-identity-neon-20261230.md)

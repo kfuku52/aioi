@@ -1,3 +1,36 @@
+## 30 December 2026 JST · Two-site LG projections at unscored ancestors
+
+The [paired validation](validation/paired-protein-ancestors-20261230.md) used a separate
+[registered five-method control](../benchmarks/generax/README.md)
+with the installed Mac Release aioi 0.1.74-dev and GeneRax 2.1.3.
+`benchmarks/generax/fair_compare.py --aioi <installed> --generax <2.1.3> --no-import`
+completed 560/560 fresh fits on 112 common inputs in 20 families.
+Reused, missing, failed, partial and timed-out fits were all zero.
+All saved trees matched their recorded hashes. All 560 tree hashes,
+objectives, fitted η values and accuracy records matched the 0.1.74-dev
+decoded-input control.
+
+| Method | Success | RF | Quartet error | Wall s | Peak RSS MiB | η MAE |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 112/112 | 0.1300 | 0.0628 | 0.2941 | 11.0456 | — |
+| GeneRax DTL | 112/112 | 0.0981 | 0.0466 | 0.3056 | 11.0952 | — |
+| aioi DL | 112/112 | 0.1336 | 0.0667 | 0.3876 | 7.6063 | — |
+| aioi DTL | 112/112 | 0.1046 | 0.0510 | 0.3712 | 7.7519 | — |
+| aioi DTLX | 112/112 | 0.0866 | 0.0426 | 0.9460 | 9.7549 | 0.1716 |
+
+These family-weighted means use shared Apple M2 Max hardware, DNA JC,
+ML, common NJ starts, nominal SPR radius five and one worker. RF is
+normalized and unrooted. η MAE covers cases with known truth. The
+60 s wall ceilings per fit allow different work and elapsed time.
+aioi has 500,000 evaluations, up to 100 rounds and K = 24.
+The Mac fallback is a regression control. The AVX-512 time comparison uses Shirokane.
+
+SHA-256 digests for this check
+
+- aioi `01c41ea82c997a6f79075ba791998b68edb1dda096446eeb748bfa38bc6eab4f`
+- CPU plugin `06778f90a485836a896f1996e711fd7192309ba98cc5a98ae19f664ffccd4394`
+- Protocol `74ed256909bf7990e9a4d889a062c844eb6e85a549120c2bd3df2cd5332058e4`
+
 ## 30 December 2026 JST · DNA identity pairs in CPU4 on NEON
 
 The [paired validation](validation/dna-identity-neon-20261230.md) used a separate

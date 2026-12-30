@@ -261,6 +261,43 @@ bool avx_grafts_available() {
 }
 
 #if AIOI_GNU_X86_ORDERED_PROTEIN_SPR
+// Share the same transition rows across adjacent sites. Lanes
+// only span parent states. Each site accumulates in child order.
+__attribute__((target("avx512f")))
+void project_protein_block(const Matrix<20>& matrix,const Site<20>* source,Site<20>* out) {
+    constexpr unsigned count=2;
+    for(unsigned i=0;i<count;++i) out[i].exponent=source[i].exponent;
+    for(unsigned k=0;k<4;++k) {
+        __m512d low[count],high[count];
+        __m256d tail[count];
+        const auto* m=matrix[k].data();
+        const auto first=_mm512_loadu_pd(m),second=_mm512_loadu_pd(m+8);
+        const auto last=_mm256_loadu_pd(m+16);
+        for(unsigned i=0;i<count;++i) {
+            const auto a=_mm512_set1_pd(source[i].values[k][0]);
+            low[i]=_mm512_mul_pd(first,a);
+            high[i]=_mm512_mul_pd(second,a);
+            tail[i]=_mm256_mul_pd(last,_mm256_set1_pd(source[i].values[k][0]));
+        }
+        for(unsigned j=1;j<20;++j) {
+            m+=20;
+            const auto x=_mm512_loadu_pd(m),y=_mm512_loadu_pd(m+8);
+            const auto z=_mm256_loadu_pd(m+16);
+            for(unsigned i=0;i<count;++i) {
+                const auto v=_mm512_set1_pd(source[i].values[k][j]);
+                low[i]=_mm512_add_pd(low[i],_mm512_mul_pd(x,v));
+                high[i]=_mm512_add_pd(high[i],_mm512_mul_pd(y,v));
+                tail[i]=_mm256_add_pd(tail[i],_mm256_mul_pd(z,_mm256_set1_pd(source[i].values[k][j])));
+            }
+        }
+        for(unsigned i=0;i<count;++i) {
+            _mm512_storeu_pd(out[i].values[k],low[i]);
+            _mm512_storeu_pd(out[i].values[k]+8,high[i]);
+            _mm256_storeu_pd(out[i].values[k]+16,tail[i]);
+        }
+    }
+}
+
 // Accumulate eight, eight and four parent states independently.
 // Every parent still visits the twenty children in the same order.
 __attribute__((target("avx512f")))
@@ -2371,6 +2408,17 @@ struct SprSequenceLikelihood::Workspace final:Impl {
                 const auto& matrix=w==sibling?cut.sibling_edge.full:full_matrix(w);
                 const bool identity=w==sibling?cut.sibling_identity:original_identity(w);
                 std::size_t i=0;
+#if AIOI_GNU_X86_ORDERED_PROTEIN_SPR
+                if constexpr(States==20) if(fused_protein_projection && !identity && __builtin_cpu_supports("avx512f")) {
+                    constexpr std::size_t count=2;
+                    Site<20> group[count];
+                    for(;width-i>=count;i+=count) {
+                        for(std::size_t j=0;j<count;++j)
+                            group[j]=product(outside[parent_row+i+j],sister_rows[i+j]);
+                        project_protein_block(matrix,group,outside.data()+node_row+i);
+                    }
+                }
+#endif
 #if AIOI_ARM_PROTEIN_SPR
                 if constexpr(States==20) if(!identity && arm_projection!=ArmProteinSpr::off) {
                     for(;i+1<width;i+=2) {
