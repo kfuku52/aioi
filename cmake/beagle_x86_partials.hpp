@@ -13,7 +13,51 @@ namespace aioi_beagle {
 template<int States>
 AIOI_AVX inline bool scale_four_categories(double* partials,double* scales,double* cumulative,int patterns,int padded) {
     const auto stride=static_cast<std::size_t>(padded)*States;
-    for(int site=0;site<patterns;++site) {
+    int site=0;
+    // Four DNA sites occupy four independent AVX registers. Merge
+    // across categories in the original order, then transpose each
+    // pair of state maxima into one lane per site for the division.
+    if(States==4) for(;patterns-site>=4;site+=4) {
+        auto* first=partials+static_cast<std::size_t>(site)*4;
+        __m256d m[4]{};
+        for(int cat=0;cat<4;++cat) for(int k=0;k<4;++k)
+            m[k]=_mm256_max_pd(_mm256_loadu_pd(first+cat*stride+4*k),m[k]);
+        const auto ab=_mm256_max_pd(_mm256_unpacklo_pd(m[0],m[1]),_mm256_unpackhi_pd(m[0],m[1]));
+        const auto cd=_mm256_max_pd(_mm256_unpacklo_pd(m[2],m[3]),_mm256_unpackhi_pd(m[2],m[3]));
+        const auto top=_mm256_max_pd(_mm256_permute2f128_pd(ab,cd,0x20),_mm256_permute2f128_pd(ab,cd,0x31));
+        alignas(32) double peaks[4];
+        _mm256_store_pd(peaks,top);
+        const auto one=_mm256_set1_pd(1.);
+        const auto empty=_mm256_cmp_pd(top,_mm256_setzero_pd(),_CMP_EQ_OQ);
+        const auto flat=_mm256_or_pd(empty,_mm256_cmp_pd(top,one,_CMP_EQ_OQ));
+        const unsigned skip=_mm256_movemask_pd(flat);
+        if(skip==15) {
+            _mm256_storeu_pd(scales+site,_mm256_setzero_pd());
+            if(cumulative) _mm256_storeu_pd(cumulative+site,_mm256_add_pd(_mm256_loadu_pd(cumulative+site),_mm256_setzero_pd()));
+            continue;
+        }
+        // Avoid a reciprocal of zero or overflow for a tiny maximum.
+        // Such lanes either skip scaling or divide their rows directly.
+        const auto tiny=_mm256_cmp_pd(top,_mm256_set1_pd(1./std::numeric_limits<double>::max()),_CMP_LE_OQ);
+        alignas(32) double inverses[4];
+        _mm256_store_pd(inverses,_mm256_div_pd(one,_mm256_blendv_pd(top,one,tiny)));
+        for(int k=0;k<4;++k) {
+            double factor=0.;
+            if(!(skip&(1u<<k))) {
+                const bool div=scale_requires_division(peaks[k]);
+                const auto scale=_mm256_set1_pd(div?peaks[k]:inverses[k]);
+                for(int cat=0;cat<4;++cat) {
+                    auto* row=first+cat*stride+4*k;
+                    auto p=_mm256_loadu_pd(row);
+                    _mm256_storeu_pd(row,div?_mm256_div_pd(p,scale):_mm256_mul_pd(p,scale));
+                }
+                factor=std::log(peaks[k]);
+            }
+            scales[site+k]=factor;
+            if(cumulative) cumulative[site+k]+=factor;
+        }
+    }
+    for(;site<patterns;++site) {
         double* first=partials+static_cast<std::size_t>(site)*States;
         auto maxima=_mm256_setzero_pd();
         if(States==20) {

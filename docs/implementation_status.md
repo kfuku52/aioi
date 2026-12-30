@@ -1,3 +1,13 @@
+## 30 December 2026 JST · Four-site AVX scaling · 0.1.74-dev
+
+[Normalize four DNA sites together](validation/avx-site-normalization-20261230.md)
+in the pinned CPU4 backend. M4/M6, parts of RQ-05–06, RQ-08–12 and
+RQ-20. Direct CPU fell 18.2–18.5%. In the ten-OG repeat, exclusive
+sequence time fell 4.01%, CPU fell 0.82% and total elapsed rose
+1.33% despite faster wall time in 14/20 pairs. All 28 real pairs
+including the pilot matched. Mac 121/121, Shirokane 92/92 and
+560/560 fresh comparison fits passed.
+
 ## 30 December 2026 JST · Full X1 fits with event output · 0.1.74-dev
 
 [Both 10k X1 families](validation/normal-x1-replay-20261230.md) reached

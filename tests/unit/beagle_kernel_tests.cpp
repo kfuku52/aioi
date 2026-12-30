@@ -149,9 +149,9 @@ void check_dna_identity_range() {
             throw std::runtime_error("CPU4 identity accepted overlapping partial buffers");
 }
 
-template<int States>
+template<int States,int patterns=11>
 void check_log_scaling() {
-    constexpr int patterns=11, padded=13;
+    constexpr int padded=patterns+2;
     const int stride=padded*States;
     std::vector<double> input(4*stride,-4);
     for(int category=0;category<4;++category) for(int site=0;site<patterns;++site) {
@@ -163,6 +163,8 @@ void check_log_scaling() {
             if(site==2) value=state%2?0.:-0.;
             if(site==3) value=state%2 ? 0. : std::ldexp(1.+state/64.,-1030);
             if(site==4) value=std::ldexp(1.+state/64.,-1023);
+            // One complete four-site group needs no normalization.
+            if(site>=12 && site<16) value=site%2?1.:0.;
             input[category*stride+site*States+state]=value;
         }
     }
@@ -341,7 +343,7 @@ int main(int argc,char** argv){
 #if AIOI_TEST_AVX20_ENABLED && defined(__x86_64__)
     if(__builtin_cpu_supports("avx")) {
         check_partition_log_scaling(20,4,BEAGLE_FLAG_VECTOR_AVX);
-        check_log_scaling<4>();check_log_scaling<20>();check_dna_avx();check_dna_identity_range();
+        check_log_scaling<4>();check_log_scaling<20>();check_log_scaling<4,19>();check_dna_avx();check_dna_identity_range();
     }
 #elif defined(__aarch64__) && defined(__ARM_NEON)
     check_log_scaling<4>();check_log_scaling<20>();check_dna_identity_range();

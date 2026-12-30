@@ -1,3 +1,36 @@
+## 30 December 2026 JST · Four-site AVX DNA normalization
+
+The [paired validation](validation/avx-site-normalization-20261230.md) used a separate
+[registered five-method control](../benchmarks/generax/README.md)
+with the installed Mac Release aioi 0.1.74-dev and GeneRax 2.1.3.
+`benchmarks/generax/fair_compare.py --aioi <installed> --generax <2.1.3> --no-import`
+completed 560/560 fresh fits on 112 common inputs in 20 families.
+Reused, missing, failed, partial and timed-out fits were all zero.
+All saved trees matched their recorded hashes. All 560 tree hashes,
+objectives, fitted η values and accuracy records matched the 0.1.74-dev
+decoded-input control.
+
+| Method | Success | RF | Quartet error | Wall s | Peak RSS MiB | η MAE |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 112/112 | 0.1300 | 0.0628 | 0.1934 | 11.0252 | — |
+| GeneRax DTL | 112/112 | 0.0981 | 0.0466 | 0.2061 | 11.0796 | — |
+| aioi DL | 112/112 | 0.1336 | 0.0667 | 0.2837 | 7.5539 | — |
+| aioi DTL | 112/112 | 0.1046 | 0.0510 | 0.2688 | 7.6972 | — |
+| aioi DTLX | 112/112 | 0.0866 | 0.0426 | 0.6685 | 9.7155 | 0.1716 |
+
+These family-weighted means use shared Apple M2 Max hardware, DNA JC,
+ML, common NJ starts, nominal SPR radius five and one worker. RF is
+normalized and unrooted. η MAE covers cases with known truth. The
+60 s wall ceilings per fit allow different work and elapsed time.
+aioi has 500,000 evaluations, up to 100 rounds and K = 24.
+The Mac fallback and full integration control used the installed plugin. Shirokane exercised the AVX path.
+
+SHA-256 digests for this check
+
+- aioi `29d9375670623723163cceeed8721bace0a88ddf4c20e939a1f2a3a1a48ba74e`
+- CPU plugin `e56dc2519c3dfa772d5421f7dbefcafb54536a3447fd04417148b87c63d23bd9`
+- Protocol `f7273fa18793d5331d8ee919042f65fbff6b2854891253c209956e1cd2fc8d2c`
+
 ## 30 December 2026 JST · Two-site LG projections at unscored ancestors
 
 The [paired validation](validation/paired-protein-ancestors-20261230.md) used a separate
