@@ -1,3 +1,12 @@
+## 30 December 2026 JST · Full X1 fits with event output · 0.1.74-dev
+
+[Both 10k X1 families](validation/normal-x1-replay-20261230.md) reached
+ordinary stops in both orders with equal objectives, histories and
+trees. M4/M6, parts of RQ-06, RQ-08–12 and RQ-14. Intermediate build
+`6ae00bf7` used 6.48% less wall time on DNA and 10.74% less on
+protein. CPU reductions were only 0.22% and 1.02%. Early sampling
+left the plugin unverified. Traceback took 1.22–1.49 s.
+
 ## 30 December 2026 JST · Paired LG ancestor projections · 0.1.74-dev
 
 [Share matrix loads at unscored ancestors](validation/paired-protein-ancestors-20261230.md)
