@@ -9,6 +9,8 @@
 #include <vector>
 
 namespace aioi::detail {
+int probe_protein_projection(const std::array<std::array<double,400>,4>& matrix,
+                             const std::array<double,80>& input,std::array<double,80>& output);
 int probe_protein_product(const std::array<double,80>& a,const std::array<double,80>& b,
                           std::array<double,80>& output);
 }

@@ -1,3 +1,14 @@
+## 30 December 2026 JST · Ordered x86 protein projections · 0.1.74-dev
+
+[Use wider projections and split product reductions](validation/wide-protein-spr-20261230.md)
+on the ordered GCC 13 build. M4/M6, parts of RQ-05–06, RQ-08–12
+and RQ-20. On four 10k LG+R4 prefixes the combined code reduced
+elapsed 5.77%, CPU 6.20% and midpoint scoring 8.64%. Width alone
+reduced elapsed 8.40% in another comparison. Smaller OG results
+were mixed. Scores, trees and search records agreed in all 20
+paired searches. Mac 121/121, Shirokane 92/92 and all 560 fresh
+five-method checks passed.
+
 ## 30 December 2026 JST · Transposed residual traversal · 0.1.74-dev
 
 [Check child equations before leaving their parent](validation/dtl-early-residual-20261230.md)

@@ -26,6 +26,27 @@ bool same(double a,double b) {
     return std::bit_cast<std::uint64_t>(a)==std::bit_cast<std::uint64_t>(b);
 }
 
+void protein_projections() {
+    std::array<std::array<double,400>,4> matrix{};
+    std::array<double,80> input{},actual{};
+    std::mt19937_64 random(8921);
+    // Include every single observed state and mixtures with low bits
+    // that depend on the order of the twenty additions.
+    for(unsigned trial=0;trial<36;++trial) {
+        for(unsigned k=0;k<4;++k) {
+            for(double& x:matrix[k]) x=static_cast<double>(random()>>11)*0x1p-53;
+            for(unsigned j=0;j<20;++j)
+                input[k*20+j]=trial<20?double(j==trial):std::ldexp(1.,-static_cast<int>(random()%60));
+        }
+        require(probe_protein_projection(matrix,input,actual)==-27,"Changed protein projection scale");
+        for(unsigned k=0;k<4;++k) for(unsigned i=0;i<20;++i) {
+            double expected=0.;
+            for(unsigned j=0;j<20;++j) expected+=matrix[k][j*20+i]*input[k*20+j];
+            require(same(expected,actual[k*20+i]),"Changed ordered protein projection");
+        }
+    }
+}
+
 void protein_products() {
     // Put the maximum in every lane, including the last rate class.
     // Check both sides of the rescale threshold and a factor too large
@@ -2240,6 +2261,7 @@ void activated_screen() {
 }
 
 int main() try {
+    protein_projections();
     protein_products();
     Fixture x;
     admission(x);

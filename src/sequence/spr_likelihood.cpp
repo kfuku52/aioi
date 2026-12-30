@@ -260,9 +260,41 @@ bool avx_grafts_available() {
     return available;
 }
 
+#if AIOI_GNU_X86_ORDERED_PROTEIN_SPR
+// Accumulate eight, eight and four parent states independently.
+// Every parent still visits the twenty children in the same order.
+__attribute__((target("avx512f")))
+Site<20> project_protein_wide(const Matrix<20>& matrix,const Site<20>& inside) {
+    Site<20> out;
+    out.exponent=inside.exponent;
+    for(unsigned k=0;k<4;++k) {
+        const auto* m=matrix[k].data();
+        const auto head=_mm512_set1_pd(inside.values[k][0]);
+        auto low=_mm512_mul_pd(_mm512_loadu_pd(m),head);
+        auto high=_mm512_mul_pd(_mm512_loadu_pd(m+8),head);
+        auto tail=_mm256_mul_pd(_mm256_loadu_pd(m+16),_mm256_set1_pd(inside.values[k][0]));
+        for(unsigned j=1;j<20;++j) {
+            m+=20;
+            const auto w=_mm512_set1_pd(inside.values[k][j]);
+            low=_mm512_add_pd(low,_mm512_mul_pd(_mm512_loadu_pd(m),w));
+            high=_mm512_add_pd(high,_mm512_mul_pd(_mm512_loadu_pd(m+8),w));
+            tail=_mm256_add_pd(tail,_mm256_mul_pd(_mm256_loadu_pd(m+16),_mm256_set1_pd(inside.values[k][j])));
+        }
+        _mm512_storeu_pd(out.values[k],low);
+        _mm512_storeu_pd(out.values[k]+8,high);
+        _mm256_storeu_pd(out.values[k]+16,tail);
+    }
+    return out;
+}
+#endif
+
 template<unsigned States>
 __attribute__((target("avx")))
 Site<States> project_avx(const Matrix<States>& matrix,const Site<States>& inside) {
+#if AIOI_GNU_X86_ORDERED_PROTEIN_SPR
+    if constexpr(States==20)
+        if(__builtin_cpu_supports("avx512f")) return project_protein_wide(matrix,inside);
+#endif
     Site<States> out;
     out.exponent=inside.exponent;
     for(unsigned k=0;k<4;++k) {
@@ -285,6 +317,20 @@ Site<States> project_avx(const Matrix<States>& matrix,const Site<States>& inside
 template<unsigned States>
 __attribute__((target("avx")))
 double product_avx(const Site<States>& a,const Site<States>& b,Site<States>& out) {
+#if AIOI_GNU_X86_ORDERED_PROTEIN_SPR
+    if constexpr(States==20) {
+        auto lo=_mm256_setzero_pd(),hi=lo;
+        for(unsigned k=0;k<4;++k) for(unsigned i=0;i<20;i+=4) {
+            const auto values=_mm256_mul_pd(_mm256_loadu_pd(a.values[k]+i),_mm256_loadu_pd(b.values[k]+i));
+            _mm256_storeu_pd(out.values[k]+i,values);
+            auto& dest=i%8?hi:lo;
+            dest=_mm256_max_pd(values,dest);
+        }
+        double maxima[4];
+        _mm256_storeu_pd(maxima,_mm256_max_pd(lo,hi));
+        return std::max({maxima[0],maxima[1],maxima[2],maxima[3]});
+    }
+#endif
     auto maximum=_mm256_setzero_pd();
     for(unsigned k=0;k<4;++k) for(unsigned i=0;i<States;i+=4) {
         const auto values=_mm256_mul_pd(_mm256_loadu_pd(a.values[k]+i),_mm256_loadu_pd(b.values[k]+i));
@@ -302,7 +348,7 @@ void rescale_product(Site<States>& out,double maximum) {
     if(maximum>0.&&maximum<1e-65) {
         int exponent=0;
         std::frexp(maximum,&exponent);
-#if AIOI_ARM_PROTEIN_SPR
+#if AIOI_ARM_PROTEIN_SPR || AIOI_GNU_X86_ORDERED_PROTEIN_SPR
         if(States==20 && -exponent<std::numeric_limits<double>::max_exponent) {
             // All products are nonnegative. Scaling up by this exact power
             // of two leaves even the largest entry below one.
@@ -686,6 +732,16 @@ std::optional<std::vector<std::array<double,2>>> nni_scores(const Tree& tree,con
 }
 
 #ifdef AIOI_TEST_SPR_PANEL_PROBE
+int probe_protein_projection(const std::array<std::array<double,400>,4>& matrix,
+                             const std::array<double,80>& input,std::array<double,80>& output) {
+    Site<20> inside{};
+    inside.exponent=-27;
+    for(unsigned j=0;j<80;++j) inside.values[j/20][j%20]=input[j];
+    const auto value=project(matrix,inside);
+    for(unsigned j=0;j<80;++j) output[j]=value.values[j/20][j%20];
+    return value.exponent;
+}
+
 int probe_protein_product(const std::array<double,80>& a,const std::array<double,80>& b,
                           std::array<double,80>& output) {
     Site<20> left{},right{};
