@@ -142,10 +142,23 @@ inline bool scale_four_categories(double* partials, double* scales, double* cumu
     for (int site = 0; site < patterns; ++site) {
         double* first = partials + static_cast<std::size_t>(site) * States;
         auto maxima = vdupq_n_f64(0);
-        for (int category = 0; category < 4; ++category) {
-            const double* row = first + category * stride;
-            for (int state = 0; state < States; state += 2)
-                maxima = vmaxnmq_f64(maxima, vld1q_f64(row + state));
+        if (States == 20) {
+            // Keep four independent category maxima before reducing
+            // across the categories for this site.
+            auto second = maxima, third = maxima, fourth = maxima;
+            for (int state = 0; state < 20; state += 2) {
+                maxima = vmaxnmq_f64(maxima, vld1q_f64(first + state));
+                second = vmaxnmq_f64(second, vld1q_f64(first + stride + state));
+                third = vmaxnmq_f64(third, vld1q_f64(first + 2 * stride + state));
+                fourth = vmaxnmq_f64(fourth, vld1q_f64(first + 3 * stride + state));
+            }
+            maxima = vmaxnmq_f64(vmaxnmq_f64(maxima, second), vmaxnmq_f64(third, fourth));
+        } else {
+            for (int category = 0; category < 4; ++category) {
+                const double* row = first + category * stride;
+                for (int state = 0; state < States; state += 2)
+                    maxima = vmaxnmq_f64(maxima, vld1q_f64(row + state));
+            }
         }
         double maximum = vmaxnmvq_f64(maxima);
         if (maximum == 0) maximum = 1;

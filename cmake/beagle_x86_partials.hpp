@@ -16,9 +16,22 @@ AIOI_AVX inline bool scale_four_categories(double* partials,double* scales,doubl
     for(int site=0;site<patterns;++site) {
         double* first=partials+static_cast<std::size_t>(site)*States;
         auto maxima=_mm256_setzero_pd();
-        for(int cat=0;cat<4;++cat)
-            for(int state=0;state<States;state+=4)
-                maxima=_mm256_max_pd(_mm256_loadu_pd(first+cat*stride+state),maxima);
+        if(States==20) {
+            // Keep four independent category maxima. The running
+            // maximum stays second, including for unordered operands.
+            auto second=maxima,third=maxima,fourth=maxima;
+            for(int state=0;state<20;state+=4) {
+                maxima=_mm256_max_pd(_mm256_loadu_pd(first+state),maxima);
+                second=_mm256_max_pd(_mm256_loadu_pd(first+stride+state),second);
+                third=_mm256_max_pd(_mm256_loadu_pd(first+2*stride+state),third);
+                fourth=_mm256_max_pd(_mm256_loadu_pd(first+3*stride+state),fourth);
+            }
+            maxima=_mm256_max_pd(_mm256_max_pd(maxima,second),_mm256_max_pd(third,fourth));
+        } else {
+            for(int cat=0;cat<4;++cat)
+                for(int state=0;state<States;state+=4)
+                    maxima=_mm256_max_pd(_mm256_loadu_pd(first+cat*stride+state),maxima);
+        }
         auto halves=_mm_max_pd(_mm256_castpd256_pd128(maxima),_mm256_extractf128_pd(maxima,1));
         const auto maximum=_mm_cvtsd_f64(_mm_max_sd(halves,_mm_unpackhi_pd(halves,halves)));
         double factor=0.;

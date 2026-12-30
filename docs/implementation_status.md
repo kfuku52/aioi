@@ -1,3 +1,12 @@
+## 30 December 2026 JST · Independent protein scale maxima · 0.1.74-dev
+
+[Reduce four category maxima independently](validation/protein-site-maxima-20261230.md)
+on NEON and AVX. M4/M6, parts of RQ-05–06, RQ-08–12 and RQ-20.
+The direct 20-state test reduced wall time 14.73% on Apple and
+15.18% on Xeon. All 12 real OG search pairs matched. Elapsed
+time varied across hosts. Mac 121/121, Shirokane 92/92, three
+sanitizer checks and 560 fresh five-method fits passed.
+
 ## 30 December 2026 JST · Reuse subtree scale storage · 0.1.74-dev
 
 [Write subtree scales in place](validation/subtree-scale-storage-20261230.md)
