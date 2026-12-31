@@ -1,9 +1,39 @@
 #include "aioi/parameters.hpp"
 #include "aioi/detail/free_rate_line.hpp"
 #include "aioi/error.hpp"
+#include <cfenv>
 #include <cmath>
 #include <iostream>
+#include <limits>
 #include <stdexcept>
+
+void check_warm_r4_limits() {
+    using aioi::detail::warm_r4_trial_shape;
+    using aioi::detail::warm_r4_trial_memory;
+    constexpr auto mib=1ULL<<20, gib=1ULL<<30;
+    const int saved=std::fegetround();
+    if(saved<0 || std::fesetround(FE_DOWNWARD)) throw std::runtime_error("Cannot test directed rounding");
+    const bool directed=aioi::detail::warm_r4_trial_environment();
+    if(std::fesetround(saved) || directed) throw std::runtime_error("Warm FreeRate pairs need default rounding");
+    for(unsigned states:{4u,20u}) {
+        const auto low=states==4 ? 1024u : 512u, high=states==4 ? 1536u : 768u;
+        if(!warm_r4_trial_shape(8,8192,states,low) || !warm_r4_trial_shape(8,10000,states,high) ||
+           warm_r4_trial_shape(8,8191,states,high) || warm_r4_trial_shape(8,10001,states,high) ||
+           warm_r4_trial_shape(8,10000,states,low-1) || warm_r4_trial_shape(8,8192,states,high+1) ||
+           warm_r4_trial_shape(7,10000,states,high) || warm_r4_trial_shape(9,10000,states,high) ||
+           warm_r4_trial_shape(16,10000,states,high) || warm_r4_trial_shape(8,10000,61,high))
+            throw std::runtime_error("Warm FreeRate pair selected the wrong workload");
+        const auto row=4*(states+1)*sizeof(double);
+        const auto limit=256*mib/row, required=2*(128*mib+limit*row);
+        if(!warm_r4_trial_memory(states,limit,required,46*gib) ||
+           warm_r4_trial_memory(states,limit+1,32*gib,gib) ||
+           warm_r4_trial_memory(states,limit,required-1,gib) ||
+           warm_r4_trial_memory(states,1,0,gib) || warm_r4_trial_memory(states,1,gib,0) ||
+           warm_r4_trial_memory(states,1,gib,46*gib+1) ||
+           warm_r4_trial_memory(states,std::numeric_limits<std::size_t>::max(),32*gib,gib))
+            throw std::runtime_error("Warm FreeRate replica exceeded workspace limits");
+    }
+}
 
 void check_r4_budget(bool mismatches) {
     aioi::ValidationReport report;
@@ -178,6 +208,7 @@ void check_lg_scale() {
 }
 
 int main() {try {
+    check_warm_r4_limits();
     check_free_rate_scale();
     check_lg_scale();
     check_free_rate_line(aioi::Datatype::dna);

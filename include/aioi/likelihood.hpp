@@ -11,6 +11,21 @@ class BranchTrials;
 void enable_gtr_branch_root_fold(SequenceLikelihood&) noexcept;
 void enable_four_category_dtlx_model_fit(SequenceLikelihood&) noexcept;
 void set_prefit_lg_branch_profile_avx(SequenceLikelihood&, bool enabled) noexcept;
+bool warm_r4_trial_environment() noexcept;
+constexpr bool warm_r4_trial_shape(unsigned threads, std::size_t tips, std::size_t states, std::size_t sites) {
+    return threads==8 && tips>=8192 && tips<=10'000 &&
+           ((states==4 && sites>=1024 && sites<=1536) || (states==20 && sites>=512 && sites<=768));
+}
+// A replica shares the layout. Bound its four sets of live partials and
+// scales, reserve space for thread stacks, matrices and scratch, and use at
+// most half the available memory. Require 2 GiB free under the 48 GiB job
+// ceiling before allocating the replica.
+constexpr bool warm_r4_trial_memory(std::size_t states, std::size_t rows,
+                                    std::uint64_t available, std::uint64_t resident) {
+    if((states!=4 && states!=20) || !resident || resident>(46ULL<<30)) return false;
+    const auto row_bytes=4*(states+1)*sizeof(double);
+    return rows<=(256ULL<<20)/row_bytes && rows*row_bytes+(128ULL<<20)<=available/2;
+}
 }
 struct SearchModel;struct SearchOptions;struct SearchResult;class CandidateTreeView;
 struct SubstitutionParameters {
@@ -122,12 +137,14 @@ private:
         bool begin_scalar_refinement();
         void install(Substitution);
         unsigned default_trial_width(bool initial_fit) const;
-        std::size_t trial_width(unsigned requested);
+        bool can_pair_warm_trials() const;
+        std::size_t trial_width(unsigned requested, bool warm_pair);
         bool evaluate_trials(std::span<Substitution>,std::span<double>);
     private:
         struct BeagleBands;
         struct PatternBand;
         struct Workspace;
+        void prepare_workspace();
         bool use_parallel_serial_trials() const;
         bool use_parallel_serial_classes() const;
         bool use_parallel_arm_fit_trials() const;

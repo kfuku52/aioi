@@ -1,10 +1,12 @@
 #include "aioi/parameters.hpp"
 #include "aioi/detail/cpu_budget.hpp"
+#include "aioi/memory.hpp"
 #include "aioi/timing.hpp"
 #include "../../src/search/parallel_rescue.hpp"
 #include "aioi/sha256.hpp"
 #include <algorithm>
 #include <cmath>
+#include <cstdlib>
 #include <iostream>
 #include <numeric>
 #include <limits>
@@ -280,6 +282,104 @@ void parallel_fixed_r4_trials(unsigned tips,unsigned sites,bool adaptive_classes
         }
     }
 }
+void warm_r4_trials(aioi::Datatype datatype) {
+    using namespace aioi;
+    constexpr unsigned tips=8192;
+    const bool dna=datatype==Datatype::dna;
+    const unsigned sites=dna ? 1536 : 768;
+    const auto tree=parse_newick(subtree(0,tips)+";",false);
+    ValidationReport report;
+    report.reconciliation="DTLX";
+    report.dtl_mode="undated";
+    report.model=parse_model(dna ? "GTR+R4" : "LG+R4",datatype);
+    auto& al=report.alignment;
+    al.datatype=datatype;
+    al.sites=al.columns=sites;
+    // Keep the real global pattern count with few distinct subtree classes.
+    for(unsigned i=0;i<tips;++i) {
+        auto& row=al.masks["t"+std::to_string(i)];
+        row.assign(sites,1);
+        if(i<11) for(unsigned j=0;j<sites;++j) row[j]=(j>>i)&1 ? 2 : 1;
+    }
+    SubstitutionParameters start;
+    start.free_rate_rates={.1,.25,.5,1.};
+    start.free_rate_weights={1.,2.,3.,1.};
+    if(dna) start.frequencies={.19,.26,.24,.31};
+    const auto initial=make_substitution(report.model,datatype,start);
+    SequenceLikelihood seq(al,initial,true,true);
+    if(seq.pattern_count()!=sites || seq.backend()!="aioi-native-double-shared")
+        throw std::runtime_error("Missing native warm FreeRate fixture");
+    const double incumbent=seq.evaluate(tree);
+    SearchModel search{seq};
+    DtlParameters rates;
+    std::unique_ptr<ReconciliationBackend> backend;
+    enum class Mode {warm,cutoff,imported,cpu,memory,control};
+    const bool eligible=detail::warm_r4_trial_environment() && !std::getenv("AIOI_FIT_TRIALS");
+    auto run=[&](unsigned workers,unsigned budget,Mode mode=Mode::warm) {
+        seq.set_model_fit_workers(workers);
+        seq.set_substitution(initial);
+        auto p=start;
+        ParameterEstimator estimator(report,{},"uniform",true,false,p,rates,backend,search);
+        JointScore score;
+        score.sequence=incumbent;
+        score.reconciliation=-13.;
+        score.update_objective();
+        // A deterministic wall deadline trips between the two ordered commits.
+        static std::size_t used;
+        used=7;
+        std::optional<detail::CpuBudget> limit;
+        if(mode==Mode::cutoff)
+            limit.emplace(std::nullopt,detail::process_cpu_seconds,1.,[]{return static_cast<double>(used);});
+        if(mode==Mode::cpu) limit.emplace(3600.);
+        std::optional<MemoryBudget> memory;
+        if(mode==Mode::memory) {
+            MemoryPlan plan;
+            plan.limit=std::numeric_limits<std::size_t>::max();
+            plan.block_patterns=sites;
+            memory.emplace(plan);
+        }
+        TimingSession timing(true);
+        const auto complete=estimator.fit_sequence(tree,score,used,7+budget,mode==Mode::imported,false);
+        const auto committed=mode==Mode::cutoff ? 1u : budget;
+        if(complete || used!=7+committed || !std::isfinite(score.sequence) || score.objective!=score.sequence-13.)
+            throw std::runtime_error("Warm FreeRate trial accounting changed");
+        const auto calls=[&](TimingPhase phase) {return timing.phases()[static_cast<std::size_t>(phase)].calls;};
+        const auto pairs=calls(TimingPhase::fit_trial_dispatch);
+        const auto expected=eligible && workers==8 && (mode==Mode::warm || mode==Mode::cutoff)
+                              ? (mode==Mode::cutoff ? 1u : budget/2) : 0u;
+        const auto physical=pairs && mode==Mode::cutoff ? 2u : committed;
+        if((pairs!=expected && (pairs || detail::available_workspace_bytes()>=(1ULL<<30))) ||
+           (pairs && (seq.model_fit_workers_used()!=8 || !seq.model_fit_pattern_classes_used() ||
+                      calls(TimingPhase::fit_band_dispatch)!=physical)) ||
+           calls(TimingPhase::sequence_evaluate)!=physical)
+            throw std::runtime_error("Warm FreeRate pair dispatch or physical score count changed");
+        if(workers==8 && (mode==Mode::cutoff || (mode==Mode::warm && budget==2)))
+            near(seq.evaluate(tree),score.sequence);
+        std::string result;
+        add(result,score.sequence);
+        add(result,p.frequencies);
+        add(result,p.exchangeabilities);
+        add(result,p.free_rate_rates);
+        add(result,p.free_rate_weights);
+        return result;
+    };
+    const auto original=run(8,0), first=run(4,1), pair=run(4,2);
+    const unsigned gradient_and_step=dna ? 29 : 13;
+    // On DNA, only the second lane improves the incumbent.
+    if((dna && (first!=original || pair==original)) ||
+       run(8,1)!=first || run(8,5,Mode::cutoff)!=first || run(8,2)!=pair ||
+       run(4,5)!=run(8,5) || run(4,gradient_and_step)!=run(8,gradient_and_step) ||
+       run(4,2,Mode::imported)!=run(8,2,Mode::imported) || run(8,2,Mode::cpu)!=pair)
+        throw std::runtime_error("Warm FreeRate pair changed the best ordered prefix");
+    if(dna && run(8,2,Mode::memory)!=pair)
+        throw std::runtime_error("Memory-limited FreeRate fit changed the accepted model");
+    report.reconciliation="DTL";
+    run(8,2,Mode::control);
+    report.reconciliation="DTLX";
+    seq.enable_model_fit_pattern_classes();
+    run(8,2,Mode::control);
+}
+
 void deep_edge_profiles() {
     constexpr unsigned tips = 1000;
     auto newick = subtree(0, 875);
@@ -654,6 +754,8 @@ int main() {try {
     large_free_rate_branch_profiles();
     forest_trials(aioi::Datatype::dna);
     forest_trials(aioi::Datatype::aa);
+    warm_r4_trials(aioi::Datatype::dna);
+    warm_r4_trials(aioi::Datatype::aa);
     fixed_r4_parameter_trials();
     parallel_fixed_r4_trials(8192,16,false);
     parallel_fixed_r4_trials(127,67,true);

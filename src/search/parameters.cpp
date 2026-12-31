@@ -867,11 +867,15 @@ bool ParameterEstimator::fit_sequence(const Tree& tree,JointScore& score,std::si
         const bool explicit_batch=screen_r4_starts && batch_setting;
         const unsigned requested=explicit_batch ? (std::string_view(batch_setting)=="4" ? 4u : 2u)
                                                 : fixed.default_trial_width(screen_r4_starts);
-        if(requested && !MemoryBudget::current() && !detail::CpuBudget::cpu_limited()) {
-            differences=[&,requested](const auto& points,std::size_t first) {
+        // An imported initial fit can skip screening while retaining initial GTR scaling.
+        const bool warm_pair=!requested && !batch_setting && !initial_r4_fit && !screen_r4_starts &&
+            evaluations<budget && budget-evaluations>=2 && report_.reconciliation=="DTLX" &&
+            fixed.can_pair_warm_trials();
+        if((requested || warm_pair) && !MemoryBudget::current() && !detail::CpuBudget::cpu_limited()) {
+            differences=[&,requested,warm_pair](const auto& points,std::size_t first) {
                 std::vector<double> scores;
                 if(detail::CpuBudget::expired() || budget-evaluations<2) return scores;
-                const auto width=fixed.trial_width(requested);
+                const auto width=fixed.trial_width(requested,warm_pair);
                 const auto count=2*(std::min({width,points.size()-first,budget-evaluations})/2);
                 if(count==0) return scores;
                 std::vector<SubstitutionParameters> candidates;
