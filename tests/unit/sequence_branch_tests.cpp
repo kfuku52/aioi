@@ -11,6 +11,7 @@
 #include <limits>
 #include <random>
 #include <stdexcept>
+#include <tuple>
 
 namespace {
 std::size_t checks=0;std::uint64_t saved_rows=0;
@@ -33,6 +34,73 @@ std::vector<double> legacy_transition(const aioi::Substitution& s,double length)
     return result;
 }
 std::string shape(unsigned a,unsigned b,bool ladder) {if(b-a==1) return "g"+std::to_string(a);const auto m=ladder?b-1:(a+b)/2;return "("+shape(a,m,ladder)+","+shape(m,b,ladder)+")";}
+
+void check_flat_dna_fit(unsigned patterns, bool ladder, std::size_t budget) {
+    constexpr unsigned tips=32;
+    auto tree=aioi::parse_newick(shape(0,tips,ladder)+";",false);
+    for(auto id:aioi::postorder(tree)) if(id!=tree.root)
+        tree.nodes[id].length=id%11==0?0.:id%13==0?1e-12:.03+.001*id;
+    aioi::ValidationReport report;
+    auto& data=report.alignment;
+    data.datatype=aioi::Datatype::dna;
+    data.sites=data.columns=patterns+3;
+    for(unsigned tip=0;tip<tips;++tip) {
+        auto& row=data.masks["g"+std::to_string(tip)];
+        for(unsigned site=0;site<data.sites;++site) {
+            // Unique global patterns with unequal weights, but very few
+            // local rows. On the ladder the first tips separate all sites.
+            const auto key=site%patterns;
+            const auto digit=ladder?tip%7:tip/4;
+            auto mask=std::uint64_t{1}<<(((key>>(2*digit))+tip)%4);
+            if(tip%4==3 && tip>=8 && key%5==0) mask=key%10?5:15;
+            row.push_back(mask);
+        }
+    }
+    report.model=aioi::parse_model("GTR+R4",data.datatype);
+    report.reconciliation="none";
+    aioi::SubstitutionParameters start;
+    start.frequencies={.13,.23,.27,.37};
+    start.exchangeabilities={.5,1.3,2.1,.15,1.4,1.};
+    start.free_rate_rates={.25,0.,.25,1.};
+    start.free_rate_weights={3.,.5,2.,1.};
+    const auto model=aioi::make_substitution(report.model,data.datatype,start);
+    // Both owners use identical transition arithmetic. The unshared
+    // owner always does full-width CPU4 pruning for the trial order.
+    aioi::SequenceLikelihood reference(data,model,true,false),candidate(data,model,true,true);
+    expect(candidate.pattern_count()==patterns,"Unexpected global DNA pattern count");
+    auto run=[&](aioi::SequenceLikelihood& engine,auto& parameters,bool initial) {
+        aioi::SearchModel search{engine};
+        aioi::DtlParameters rates;
+        std::unique_ptr<aioi::ReconciliationBackend> none;
+        aioi::ParameterEstimator fitter(report,{},"uniform",true,false,parameters,rates,none,search);
+        auto score=aioi::score_tree(tree,engine,nullptr,0);
+        std::size_t used=7;
+        const bool complete=fitter.fit_sequence(tree,score,used,7+budget,initial);
+        expect(used<=7+budget && (complete || used==7+budget),"Wrong DNA fit budget tail");
+        expect(bits({score.sequence},{engine.evaluate(tree)}),"DNA fit left stale owner partials");
+        return std::tuple{complete,used,score.sequence};
+    };
+    auto a=start,b=start;
+    for(bool initial:{true,false}) {
+        const auto [done,n,x]=run(reference,a,initial);
+        const auto [finished,m,y]=run(candidate,b,initial);
+        expect(done==finished && n==m && bits({x},{y}) && bits(a.frequencies,b.frequencies) &&
+               bits(a.exchangeabilities,b.exchangeabilities) && bits(a.free_rate_rates,b.free_rate_rates) &&
+               bits(a.free_rate_weights,b.free_rate_weights),"Fixed DNA trial changed the fitted state");
+        if(initial) {
+            // Reuse the same owners across a reordering, new lengths and a
+            // warm fit with zero/duplicate rates and a different Q.
+            std::swap(tree.nodes[tree.root].children[0],tree.nodes[tree.root].children[1]);
+            tree.nodes[tree.nodes[tree.root].children[0]].length=.71;
+            a=b=start;
+            a.exchangeabilities[1]=b.exchangeabilities[1]=.86;
+            const auto next=aioi::make_substitution(report.model,data.datatype,a);
+            candidate.release_workspace();
+            candidate.set_substitution(next);
+            reference.set_substitution(next);
+        }
+    }
+}
 
 void check_ordered_parallel_model_trials(bool protein, unsigned tips=160) {
     auto tree=aioi::parse_newick(shape(0,tips,false)+";",false);
@@ -282,6 +350,9 @@ void check_parallel_branch_sweep(unsigned tips) {
 
 }
 int main() {try {
+    for(unsigned sites:{63,64,65,131,4096,4097}) check_flat_dna_fit(sites,false,sites>1000?5:33);
+    check_flat_dna_fit(131,true,31);
+    check_flat_dna_fit(65,false,4096);
     check_ordered_parallel_model_trials(false);
     check_ordered_parallel_model_trials(true);
     check_ordered_parallel_model_trials(false,253);

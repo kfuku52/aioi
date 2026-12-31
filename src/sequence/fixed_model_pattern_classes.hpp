@@ -24,6 +24,7 @@ struct FixedModelPatternClasses {
         std::size_t slot = 0;
         std::vector<std::uint64_t> masks;
         std::vector<ChildClasses> children;
+        std::size_t size() const { return masks.empty() ? children.size() : masks.size(); }
     };
     std::vector<NodeId> order;
     std::vector<NodeClasses> nodes;
@@ -31,7 +32,8 @@ struct FixedModelPatternClasses {
     std::vector<ClassId> root_classes;
 
     FixedModelPatternClasses(const Tree& tree, std::span<const std::vector<std::uint64_t>> masks,
-                             const std::map<std::string, std::size_t>& taxa)
+                             const std::map<std::string, std::size_t>& taxa,
+                             std::vector<ClassId>* scale_classes = nullptr)
         : order(postorder(tree)), nodes(tree.nodes.size()) {
         std::vector<std::size_t> available;
         std::vector<std::vector<ClassId>> site_classes;
@@ -95,6 +97,10 @@ struct FixedModelPatternClasses {
                     if (index == entry.children.size()) entry.children.push_back(pair);
                     destination[site] = index;
                 }
+                // Flat log scales are added in internal postorder for every
+                // global pattern, even when several use the same local row.
+                if (scale_classes)
+                    scale_classes->insert(scale_classes->end(), destination.begin(), destination.end());
                 available.push_back(left);
                 available.push_back(right);
             }

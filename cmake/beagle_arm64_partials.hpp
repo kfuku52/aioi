@@ -220,7 +220,7 @@ inline bool scale_four_categories(double* partials, double* scales, double* cumu
             }
             maxima = vmaxnmq_f64(vmaxnmq_f64(maxima, second), vmaxnmq_f64(third, fourth));
         } else {
-            for (int category = 0; category < 4; ++category) {
+            for (std::size_t category = 0; category < 4; ++category) {
                 const double* row = first + category * stride;
                 for (int state = 0; state < States; state += 2)
                     maxima = vmaxnmq_f64(maxima, vld1q_f64(row + state));
@@ -232,7 +232,7 @@ inline bool scale_four_categories(double* partials, double* scales, double* cumu
         if (maximum != 1) {
             const bool divide=scale_requires_division(maximum);
             const auto scale=vdupq_n_f64(divide?maximum:1./maximum);
-            for (int category = 0; category < 4; ++category) {
+            for (std::size_t category = 0; category < 4; ++category) {
                 double* row = first + category * stride;
                 for (int state = 0; state < States; state += 2) {
                     const auto values=vld1q_f64(row+state);
