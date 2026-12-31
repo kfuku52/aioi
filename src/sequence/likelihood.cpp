@@ -5579,14 +5579,15 @@ SequenceLikelihood::FixedModelFit::FixedModelFit(SequenceLikelihood& owner, cons
                      kernel.patterns.weights.size() >= 16)) &&
                    kernel.patterns.weights.size() <= std::numeric_limits<std::uint32_t>::max();
 #if AIOI_APPLE_ARM64_CLANG21_RELEASE && AIOI_ORDERED_R4
-    // Below 250 tips each model trial is serial even when several trials
-    // run together. Leave the medium-tree site partitions and the opt-in
-    // normalization and scalar refinement schedule unchanged.
+    // Several trials can run together while each prunes serially. Exclude
+    // the eight-worker team that divides a single model among site ranges.
+    const bool split_sites = kernel.use_partitioned_medium_pruning &&
+        kernel.fit_threads_requested == BeagleCandidatePruning::width;
     const bool flat_lg = flat_scales && model.base == "LG" && kernel.substitution.states == 20 &&
         !kernel.adaptive_model_fit_classes && kernel.synchronous_neon20;
     if (!use_classes_ && (flat_lg || (flat_dna && kernel.synchronous_scalar_dna && kernel.substitution.states == 4)) &&
         kernel.handle >= 0 && !kernel.fixed_root &&
-        (kernel.fit_threads_requested == 1 || kernel.taxa.size() < 250) && !kernel.block_patterns && !tree.unrooted &&
+        !split_sites && !kernel.block_patterns && !tree.unrooted &&
         !MemoryBudget::current() && !detail::CpuBudget::cpu_limited() && ordered_scale_group_environment() &&
         model.asrv == "free-rate" && model.categories == 4 && !model.invariant &&
         kernel.substitution.free_rate && kernel.substitution.rates.size() == 4 &&

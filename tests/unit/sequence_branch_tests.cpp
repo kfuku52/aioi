@@ -118,7 +118,7 @@ void check_flat_fit(bool protein, unsigned patterns, bool ladder, std::size_t bu
             // Unique global patterns with unequal weights, but very few
             // local rows. On the ladder the first tips separate all sites.
             const auto key=site%patterns;
-            const auto digit=ladder?tip%7:tip/4;
+            const auto digit=ladder?tip%7:std::min(tip/4,7u);
             const auto states=protein?20u:4u;
             auto mask=std::uint64_t{1}<<(((key>>(2*digit))+tip)%states);
             if(tip%4==3 && tip>=8 && key%5==0) {
@@ -443,6 +443,9 @@ int main() {try {
     check_flat_fit(false,4096,false,33,32,4);
     check_flat_fit(true,827,false,33,32,8);
     check_flat_fit(true,131,false,17,32,2);
+    check_flat_fit(false,515,false,23,250,8);
+    check_flat_fit(true,257,false,23,399,8);
+    check_flat_fit(true,257,false,23,400,4);
     check_ordered_parallel_model_trials(false);
     check_ordered_parallel_model_trials(true);
     check_ordered_parallel_model_trials(false,253);

@@ -73,3 +73,61 @@ and a warm restart. A 16-tip, 1,621-pattern LG gradient checks a
 single scale-map allocation across four trials. Refusing the first
 replica's root storage leaves one worker and the same 17 evaluations,
 score, rates and weights. A subsequent four-worker retry agrees.
+
+## Extension to serial pruning at 250–499 tips
+
+A second comparison uses `0794839b` as baseline. The new guard checks
+whether the backend partitions sites across an eight-worker team.
+Serial pruning can now reuse the map through 499 tips even with multiple
+requested threads. The site-partitioned path and trees with cached
+subtree scales retain their previous behavior. The regression adds
+compressible 250-, 399- and 400-tip layouts with four or eight
+requested threads, a reordered root and unscreened refits.
+
+Use the same host, inputs, probe limits and timing method as above with
+four alternating measured pairs per row. All pairs matched on every
+non-clock field. The 250-tip ladder completed 138 evaluations and the
+other probes reached 256. The trial and full builds used byte-identical
+objects across all 62 product translation units.
+
+| Model, tips, threads | Wall s | CPU s | Peak RSS MiB |
+| --- | ---: | ---: | ---: |
+| LG, 250, 8 | 1.003 → 0.611 | 1.954 → 1.159 | 213.1 → 105.2 |
+| GTR, 250, 8 | 0.367 → 0.114 | 0.863 → 0.266 | 114.0 → 60.8 |
+| LG ladder, 250, 8 | 0.771 → 0.768 | 1.032 → 1.032 | 232.7 → 194.5 |
+| GTR mixed, 250, 8 | 0.527 → 0.230 | 1.168 → 0.455 | 151.5 → 73.7 |
+| LG, 399, 8 | 1.456 → 0.974 | 3.082 → 1.961 | 308.1 → 157.6 |
+| LG, 400, 4 | 1.226 → 0.780 | 3.105 → 1.926 | 312.2 → 132.4 |
+| LG, 400, 8 | 0.828 → 0.814 | 3.714 → 3.642 | 157.2 → 183.5 |
+| LG, 499, 4 | 2.198 → 1.391 | 3.844 → 2.326 | 384.0 → 232.2 |
+| GTR, 499, 8 | 0.733 → 0.236 | 1.699 → 0.528 | 223.8 → 90.7 |
+| LG, 500, 8 | 3.946 → 4.030 | 3.878 → 3.958 | 142.3 → 142.4 |
+| GTR, 500, 8 | 1.803 → 1.771 | 1.763 → 1.725 | 116.1 → 92.9 |
+
+Each newly eligible balanced or mixed case improved in every pair on
+both clocks. At 400 tips, eight requested LG workers still divided sites,
+and peak RSS rose 16.7%. The 500-tip controls both used one worker.
+
+For the CLI use the same two-round command with 256 tips, 64 species,
+eight requested threads, `--write-model model.txt` and a 45,000-evaluation
+limit. Both methods reached the evaluation ceiling (exit 6), using four
+model trials at once. All four pairs per model agreed on the tree,
+scores, Q, model, reconciliation, trace, budget and stop.
+
+| Model | Wall s | CPU s | Peak RSS MiB | Objective |
+| --- | ---: | ---: | ---: | ---: |
+| LG+R4 | 4.324 → 3.974 | 5.005 → 4.453 | 439.1 → 398.6 | −76752.76381972626 |
+| GTR+R4 | 7.996 → 3.882 | 14.072 → 5.840 | 350.2 → 287.7 | −135118.78322551848 |
+
+LG wall time fell 8.1% and GTR 51.45%. GTR model files matched byte for
+byte. LG fitted a zero category rate, so both versions reported
+`zero_category_rate` and left the export absent. An initial baseline
+warmup assumed an export and was discarded. The rerun checked the zero
+rate, status, diagnostic and file absence in both arms.
+
+The first 500-tip LG control took 2.1% longer on the newer build.
+Six more pairs starting with the newer build gave wall medians of
+3.758 → 3.763 s (three faster), CPU 3.742 → 3.753 s and RSS
+179.6 → 142.4 MiB, in baseline → new order. Neither build took the
+new path. These results leave small timing differences and memory
+effects on the controls unresolved.
