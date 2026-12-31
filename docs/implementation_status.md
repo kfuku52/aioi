@@ -31,6 +31,21 @@ These changes cover tests and one x86 kernel, with no change to scores.
   same Mac. Neither complete test has run on AVX-512 hardware since the
   fix. The next safety job on `main` must confirm both.
 
+### Delivery checks
+
+This version also publishes the 31 December SPR, X1 and FreeRate search
+changes. See the [ordered DTLX fits](validation/ordered-dtlx-fits-20261231.md)
+for their large-tree timings through `927aff86`.
+
+- On Mac arm64 with Apple Clang 21, all 138 Release tests passed with
+  benchmarks and the reference suite enabled.
+- The 12 further ASan/UBSan tests covering the changed kernels, graft,
+  tree-transfer, sequence and root code passed on the same Mac.
+  `large_native_workspace_correctness` grew from 722 s to 1,017 s. It took
+  622 s in the last safety job, so it should stay below the 1,500 s limit.
+- The [five-method comparison](five_method_comparison.md) matched the
+  0.1.76-dev trees, scores and accuracy on all 560 fits.
+
 ## 31 December 2026 JST · aioi 0.1.77-dev
 
 M4/M6 maintenance for parts of RQ-05–07, RQ-10–12, RQ-14, RQ-17 and

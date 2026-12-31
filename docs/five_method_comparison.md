@@ -1,3 +1,41 @@
+## 1 January 2027 JST · aioi 0.1.78-dev push check
+
+The candidate includes the 31 December SPR, X1 and FreeRate search changes
+and the ordered AVX-512 dot product. The
+[registered five-method control](../benchmarks/generax/README.md)
+ran on the installed Mac Release binary with GeneRax 2.1.3.
+`benchmarks/generax/fair_compare.py --aioi <installed> --generax <2.1.3> --no-import`
+used an empty cache. The 112 frozen inputs in 20 families produced 560
+fresh successes. Each method had zero reused, missing, failed, partial or
+timed-out fits. The independent verifier checked the output inventories,
+commands, process peaks, RF distances, family means and native budgets.
+All 560 tree hashes, objectives, η fields and accuracy records matched the
+0.1.76-dev control below. Every timing here comes from the new run, which
+shared the machine with other work.
+
+| Method | Success | RF | Quartet error | Wall s | Peak RSS MiB | η MAE |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 112/112 | 0.1300 | 0.0628 | 0.2012 | 11.0252 | — |
+| GeneRax DTL | 112/112 | 0.0981 | 0.0466 | 0.2094 | 11.0793 | — |
+| aioi DL | 112/112 | 0.1336 | 0.0667 | 0.2837 | 7.7302 | — |
+| aioi DTL | 112/112 | 0.1046 | 0.0510 | 0.2692 | 7.9006 | — |
+| aioi DTLX | 112/112 | 0.0866 | 0.0426 | 0.6572 | 9.8979 | 0.1716 |
+
+Family-weighted means use the same Apple M2 Max, one worker, DNA JC,
+ML, NJ starts, seed 0 and nominal SPR radius five. RF is normalized and
+unrooted. η MAE covers the 104 inputs with known η. Each fit had a 60 s
+wall ceiling. Consumed time and likelihood counts can differ. aioi used
+up to 500,000 evaluations including a reserve of 29, 100 rounds and
+K = 24. This regression suite measures small JC searches. It does not
+exercise the large-tree paths changed in this version.
+
+SHA-256 digests for this check
+
+- aioi `f04cc3d42854cba96963f5137bb1ca83fc6b9f61a1a82eaa54aea6835740bbd8`
+- CPU plugin `74e36c87767aaada1328f339a504e56414da9ef68f99ddb19c8465d250f89f24`
+- GeneRax `41253862cefa911e09a4f075521f3cfc5fbc982ec79fe32307ae8c35c099b4b7`
+- Protocol `b4aaeaa462e9a0a9928da39c4255af2cdd6be9897aaf593ce97155c334a059c4`
+
 ## 30 December 2026 JST · aioi 0.1.76-dev with DTLX support replay
 
 The [registered five-method control](../benchmarks/generax/README.md)
