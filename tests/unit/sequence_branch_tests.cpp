@@ -222,17 +222,20 @@ void check_ordered_parallel_model_trials(bool protein, unsigned tips=160) {
            bits(a.free_rate_weights,b.free_rate_weights),"Parallel model trials changed the serial fit");
 }
 
-void check_medium_branch_sweep(unsigned tips,aioi::Datatype datatype) {
-    auto tree=aioi::parse_newick(shape(0,tips,false)+";",false);
+void check_medium_branch_sweep(unsigned tips,aioi::Datatype datatype,bool ladder=false) {
+    auto tree=aioi::parse_newick(shape(0,tips,ladder)+";",false);
     for(auto id:aioi::postorder(tree)) if(id!=tree.root) tree.nodes[id].length=.07;
     aioi::Alignment alignment;
     alignment.datatype=datatype;
     const bool dna=datatype==aioi::Datatype::dna;
-    alignment.sites=alignment.columns=17;
+    // Exercise a long dirty path with enough sites for repeated subtree
+    // patterns and a mixture of ambiguous and fully resolved observations.
+    alignment.sites=alignment.columns=ladder?83:17;
     std::mt19937_64 random(41);
     for(const auto& label:tree.leaf_labels()) {
         auto& row=alignment.masks[label];
         for(unsigned site=0;site<alignment.sites;++site) row.push_back(std::uint64_t{1}<<(random()%(dna?4:20)));
+        if(ladder) for(unsigned site=0;site<alignment.sites;site+=7) row[site]|=1;
     }
     const auto model=aioi::make_substitution(aioi::parse_model(dna?"GTR+R4":"LG+R4",datatype),datatype);
     aioi::SequenceLikelihood sequence(alignment,model,true,true);
@@ -441,6 +444,8 @@ int main() {try {
     check_ordered_parallel_model_trials(false,400);
     check_ordered_parallel_model_trials(true,400);
     check_medium_branch_sweep(127,aioi::Datatype::dna);
+    check_medium_branch_sweep(127,aioi::Datatype::aa);
+    check_medium_branch_sweep(31,aioi::Datatype::aa,true);
     check_medium_branch_sweep(250,aioi::Datatype::dna);
     check_medium_branch_sweep(499,aioi::Datatype::aa);
     check_medium_branch_sweep(500,aioi::Datatype::dna);

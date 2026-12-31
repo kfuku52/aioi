@@ -2406,7 +2406,7 @@ struct SequenceLikelihood::Impl {
         // This also holds with flat BEAGLE scaling. Keep the full path
         // when the verifier consumes the shared native root.
         const bool flat_profile=share_requested && !shared_root && !beagle_subtree_scales &&
-            taxa.size()<500 && (substitution.states==4 || (taxa.size()>=250 && substitution.states==20)) &&
+            taxa.size()<500 && (substitution.states==4 || substitution.states==20) &&
             substitution.free_rate && cats==4 && !block_patterns && !MemoryBudget::current();
         const bool defer=profile_edge && (beagle_subtree_scales || flat_profile) && frontier && !candidate_order;
         auto ancestor=defer?tree.nodes[*profile_edge].parent:std::nullopt;
