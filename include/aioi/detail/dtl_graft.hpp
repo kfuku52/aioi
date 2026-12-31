@@ -49,6 +49,7 @@ class DtlGraftLikelihood {
                                                     std::size_t workspace_bytes = default_workspace_bytes, double eta=0);
     // Minimum scan size for amortizing setup, or no value when ineligible.
     static std::optional<std::size_t> minimum_placements(const UndatedDtl&, std::size_t gene_nodes);
+    static bool supports_zero_transfer_screen(const UndatedDtl&);
     static constexpr std::size_t default_workspace_bytes = 128 * 1024 * 1024;
     // A legal move from SprCandidates on that tree and radius. An empty value
     // signals an expired search clock. A nonfinite score needs full evaluation.

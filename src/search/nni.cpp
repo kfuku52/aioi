@@ -75,11 +75,12 @@ bool medium_x1_dna(const SearchModel& model,const SearchOptions& options,std::si
     const auto& spec=model.free_rate_line->model;
     if(spec.base!="GTR" || spec.asrv!="free-rate" || spec.categories!=4 || spec.invariant) return false;
     const auto* dtl=dynamic_cast<const UndatedDtl*>(model.reconciliation);
-    // Restrict this extension to the 24-species dense graft backend.
-    // supports() excludes zero transfer. Biological extinction stays zero
-    // without loss even when detection is incomplete.
+    // The small dense graft scorer also solves triangular systems. Nonfinite
+    // grafts leave the sequence floor open and get ordinary reconciliation.
+    // Biological extinction stays zero without loss even with incomplete detection.
     return dtl && typeid(*dtl)==typeid(UndatedDtl) && dtl->extinction().size()==2*24-1 &&
-        detail::SprDtlNeighborhood::supports(*dtl) &&
+        (detail::SprDtlNeighborhood::supports(*dtl) ||
+         detail::DtlGraftLikelihood::supports_zero_transfer_screen(*dtl)) &&
         std::ranges::any_of(dtl->biological_extinction(),[](double e){return e>0.;});
 }
 

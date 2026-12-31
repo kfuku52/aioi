@@ -1511,6 +1511,11 @@ RootInsideReuse::RootInsideReuse(const ReconciliationBackend* model,const Tree& 
     }
 }
 void UndatedDtl::end_root_reuse() const {impl_->prepared_owner.reset();impl_->clear_directions();impl_->root_layout.clear();impl_->root_species.clear();impl_->root_reuse=false;}
+bool detail::DtlGraftLikelihood::supports_zero_transfer_screen(const UndatedDtl& backend) {
+    const auto& p=*backend.impl_;
+    return p.optimized && p.reuse_inside && p.triangular && p.n<=small_max_states &&
+           p.optimized_solve==OptimizedSolve::tree_elimination && p.parameters.loss>0.;
+}
 std::optional<std::size_t> detail::DtlGraftLikelihood::minimum_placements(const UndatedDtl& backend,
                                                                        std::size_t gene_nodes) {
     const auto& p=*backend.impl_;

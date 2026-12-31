@@ -486,13 +486,30 @@ void single_dna_conflicts() {
 
 void medium_x1_ranks(const Fixture& x) {
     constexpr double eta=.15;
-    UndatedDtl dtl(x.species,x.quality,x.mapping,x.rates);
+    // Without transfer or stem duplications, some crossings of the
+    // species root are impossible even with a positive X1 mixture.
+    std::vector<double> weights(x.species.nodes.size(),1.);
+    if(x.rates.transfer==0.) weights[x.species.root]=0.;
+    UndatedDtl dtl(x.species,x.quality,x.mapping,x.rates,"uniform",true,true,true,
+                   RecipientAggregation::explicit_sum,ReferenceSolve::scalar,
+                   OptimizedRecipients::positive_exceptions,weights);
+    if(x.rates.transfer==0.) {
+        const auto admitted=DtlGraftLikelihood::supports_zero_transfer_screen;
+        require(!SprDtlNeighborhood::supports(dtl) && admitted(dtl) &&
+                !admitted(*dtl.with_parameters({.10,0.,0.})) &&
+                !admitted(UndatedDtl(x.species,x.quality,x.mapping,x.rates,"uniform",true,false)) &&
+                !admitted(UndatedDtl(x.species,x.quality,x.mapping,x.rates,"uniform",true,true,false)) &&
+                !admitted(UndatedDtl(x.species,x.quality,x.mapping,x.rates,"uniform",true,true,true,
+                    RecipientAggregation::explicit_sum,ReferenceSolve::scalar,
+                    OptimizedRecipients::positive_exceptions,OptimizedSolve::legacy)),
+                "Wrong zero-transfer graft screen admission");
+    }
     auto grafts=DtlGraftLikelihood::make(dtl,x.tree,8,0,DtlGraftLikelihood::default_workspace_bytes,eta);
     SequenceLikelihood ordinary(x.data,x.model);
     const auto incumbent=score_tree(x.tree,ordinary,&dtl,eta).objective;
     const auto& patterns=ordinary.compressed_patterns();
     SprSequenceLikelihood dense(x.tree,patterns,x.model,0,8),bounded(x.tree,patterns,x.model,0,8);
-    require(grafts && bounded.enable_medium_screen(),"Missing guarded medium DNA scorer");
+    require(grafts && std::isfinite(incumbent) && bounded.enable_medium_screen(),"Missing guarded medium DNA scorer");
     SprCandidates cursor(x.tree);
     const auto total=cursor.unrestricted_size().value(),nni=NniCandidates(x.tree).size().value();
     std::array<std::size_t,4> explore{};
@@ -500,7 +517,7 @@ void medium_x1_ranks(const Fixture& x) {
     const std::map<std::size_t,double> fitted;
     Ranks ranked;
     std::vector<Rank> reference;
-    std::size_t next=0,dropped=0,contenders=0;
+    std::size_t next=0,dropped=0,contenders=0,impossible=0;
     // Seed all three heaps, cross an exploratory ordinal and finish with
     // one target on the last cut. Score every sampled placement both ways.
     auto check=[&](std::size_t start,std::size_t count) {
@@ -529,7 +546,12 @@ void medium_x1_ranks(const Fixture& x) {
             score.sequence=dense.score(m.pruned,m.target,total-i).value();
             score.reconciliation=reconciliation[j];
             score.update_objective();
-            require(std::isfinite(score.objective),"Nonfinite DNA reference");
+            if(score.reconciliation==-INFINITY) {
+                require(x.rates.transfer==0. && std::isfinite(score.sequence) && floors[j]==-INFINITY && values[j] &&
+                        dtl.evaluate(cursor.view(),eta).log_likelihood==-INFINITY,
+                        "Lost impossible DNA graft before ordinary reconciliation");
+                if(start) ++impossible;
+            } else require(std::isfinite(score.objective),"Nonfinite DNA reference");
             if(values[j]) require(same(*values[j],score.sequence),"Changed DNA midpoint bits");
             else {
                 require(screen.ranks && std::ranges::find(explore,i+nni)==explore.end() && score.sequence<floors[j] &&
@@ -554,15 +576,16 @@ void medium_x1_ranks(const Fixture& x) {
     check(explore[1]-nni-1024,8192);
     check(total-1,1);
     require(dropped && contenders && !cursor.next(),"Incomplete medium DNA rank coverage");
+    if(x.rates.transfer==0.) require(impossible,"Missing impossible graft in ranked panel");
     check_ranked(ranked,reference);
 }
 
-void medium_x1_search() {
+void medium_x1_search(double transfer=.008) {
     Fixture x(400);
     x.species=parse_newick(balanced(0,24)+";",true);
     x.quality.species.clear();
     for(const auto& label:x.species.leaf_labels()) x.quality.species[label].detection=.97;
-    x.rates={.10,.008,.023};
+    x.rates={.10,transfer,.023};
     std::mt19937 rng(173);
     x.data.sites=x.data.columns=193;
     for(unsigned i=0;i<400;++i) {
@@ -2428,6 +2451,7 @@ int main() try {
     native_lg_panel(x);
     single_dna_conflicts();
     medium_x1_search();
+    medium_x1_search(0.);
     clade_guards(x);
     clade_hierarchy(x);
     clade_replay(x);
