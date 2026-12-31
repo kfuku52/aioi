@@ -87,9 +87,7 @@ target_compile_definitions(aioi_core PRIVATE AIOI_NATIVE_AVX20_ENABLED=$<BOOL:${
 target_compile_features(aioi_core PUBLIC cxx_std_20)
 set_property(SOURCE src/version.cpp APPEND PROPERTY COMPILE_DEFINITIONS
     "AIOI_SOFTWARE_VERSION=\"${PROJECT_VERSION}-dev\"")
-if(aioi_x86_ordered_fp)
-    target_compile_options(aioi_core PUBLIC -ffp-contract=off)
-endif()
+target_compile_options(aioi_core PUBLIC ${aioi_x86_fp_options})
 # Beagle.cmake enables avx20 only on x86-64 with SIMD and compiler support.
 # Match Shirokane's entire cached flag string without parsing a shell or list.
 function(aioi_lg_branch_flags_allowed out flags avx20 version)
@@ -145,6 +143,7 @@ endif()
 if(CMAKE_CXX_COMPILER_ID STREQUAL "AppleClang" AND CMAKE_CXX_FLAGS STREQUAL "" AND NOT AIOI_ENABLE_SANITIZERS)
     if(CMAKE_CXX_FLAGS_RELEASE STREQUAL "-O3 -DNDEBUG")
         set_property(SOURCE src/sequence/likelihood.cpp src/sequence/spr_likelihood.cpp src/search/nni.cpp
+            tests/unit/sequence_branch_tests.cpp
             APPEND PROPERTY COMPILE_DEFINITIONS "$<$<CONFIG:Release>:AIOI_ORDERED_APPLE_TRANSITION=1>")
     endif()
     if(CMAKE_CXX_FLAGS_RELWITHDEBINFO STREQUAL "-O2 -g -DNDEBUG")

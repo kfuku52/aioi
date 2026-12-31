@@ -452,6 +452,51 @@ add_library(aioi_beagle SHARED
     "${CMAKE_BINARY_DIR}/beagle-overlay/Plugin.cpp"
     "${beagle_src}/plugin/UnixSharedLibrary.cpp")
 option(AIOI_ENABLE_CPU_SIMD "Enable runtime guarded 20-state CPU SIMD" ON)
+# Darwin can compile several slices regardless of CMAKE_SYSTEM_PROCESSOR.
+# The AVX sources require an all-x86 target. The NEON code also checks the
+# compiler's architecture macros, so it can participate in a universal build.
+set(aioi_cpu_archs "${CMAKE_SYSTEM_PROCESSOR}")
+if(APPLE AND CMAKE_OSX_ARCHITECTURES)
+    set(aioi_cpu_archs "${CMAKE_OSX_ARCHITECTURES}")
+endif()
+
+# Keep separate multiply/add operations without disabling the FMA ISA feature.
+# A no-fma target can reject always_inline intrinsics on an FMA-enabled baseline.
+# Ordered Apple arm64 transitions and R4 fits rely on default contraction.
+function(aioi_x86_policy archs out_x86_only out_options)
+    set(x86_archs "${archs}")
+    list(FILTER x86_archs INCLUDE REGEX "^(x86_64h?|AMD64|amd64)$")
+    set(x86_only OFF)
+    set(options "")
+    if(x86_archs AND x86_archs STREQUAL archs AND CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+        set(x86_only ON)
+        set(options -ffp-contract=off)
+    elseif(APPLE AND CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+        # Clang matches -Xarch_ exactly, including the Haswell subtype.
+        foreach(arch IN LISTS x86_archs)
+            list(APPEND options "SHELL:-Xarch_${arch} -ffp-contract=off")
+        endforeach()
+    endif()
+    set(${out_x86_only} "${x86_only}" PARENT_SCOPE)
+    set(${out_options} "${options}" PARENT_SCOPE)
+endfunction()
+aioi_x86_policy("${aioi_cpu_archs}" aioi_x86_only aioi_x86_fp_options)
+
+if(BUILD_TESTING AND APPLE AND CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+    function(aioi_expect_x86_policy archs expected_only expected_options)
+        aioi_x86_policy("${archs}" only options)
+        if(NOT only STREQUAL expected_only OR NOT options STREQUAL expected_options)
+            message(FATAL_ERROR "Unexpected x86 policy for '${archs}': all-x86=${only}, flags='${options}'")
+        endif()
+    endfunction()
+    aioi_expect_x86_policy("arm64" OFF "")
+    aioi_expect_x86_policy("x86_64h" ON "-ffp-contract=off")
+    aioi_expect_x86_policy("x86_64;x86_64h" ON "-ffp-contract=off")
+    aioi_expect_x86_policy("arm64;x86_64" OFF "SHELL:-Xarch_x86_64 -ffp-contract=off")
+    aioi_expect_x86_policy("arm64;x86_64h" OFF "SHELL:-Xarch_x86_64h -ffp-contract=off")
+    aioi_expect_x86_policy("x86_64;arm64;x86_64h" OFF
+        "SHELL:-Xarch_x86_64 -ffp-contract=off;SHELL:-Xarch_x86_64h -ffp-contract=off")
+endif()
 set(aioi_beagle_avx20 OFF)
 file(READ "${beagle_src}/CPU/BeagleCPUPlugin.cpp" cpu_plugin_source)
 string(PREPEND cpu_plugin_source "#if defined(AIOI_BEAGLE_ARM64_PARTIALS) && defined(__aarch64__) && defined(__ARM_NEON)\n#include \"beagle_arm64_partials.hpp\"\n#endif\n")
@@ -473,7 +518,7 @@ string(APPEND cpu_plugin_source [=[
 static_assert(std::is_same<decltype(&plugin_init), beagle::plugin::plugin_init_func>::value,
               "BEAGLE CPU plugin factory must match its loader function type");
 ]=])
-if(AIOI_ENABLE_CPU_SIMD AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64|amd64)$" AND CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+if(AIOI_ENABLE_CPU_SIMD AND aioi_x86_only)
     include(CheckCXXCompilerFlag)
     check_cxx_compiler_flag("-mavx" aioi_has_mavx)
     if(aioi_has_mavx)
@@ -485,7 +530,7 @@ if(AIOI_ENABLE_CPU_SIMD AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64|amd64
 endif()
 file(CONFIGURE OUTPUT "${CMAKE_BINARY_DIR}/beagle-overlay/BeagleCPUPlugin.cpp" CONTENT "${cpu_plugin_source}" @ONLY)
 add_library(aioi_beagle_cpu SHARED "${CMAKE_BINARY_DIR}/beagle-overlay/BeagleCPUPlugin.cpp")
-if(AIOI_ENABLE_CPU_SIMD AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(aarch64|arm64|ARM64)$")
+if(AIOI_ENABLE_CPU_SIMD AND aioi_cpu_archs MATCHES "(^|;)(aarch64|arm64|ARM64)(;|$)")
     target_compile_definitions(aioi_beagle_cpu PRIVATE AIOI_BEAGLE_ARM64_PARTIALS=1)
     target_include_directories(aioi_beagle_cpu PRIVATE "${CMAKE_CURRENT_LIST_DIR}")
 endif()
@@ -523,14 +568,8 @@ target_include_directories(aioi_beagle PRIVATE "${CMAKE_CURRENT_LIST_DIR}" INTER
 target_include_directories(aioi_beagle_cpu PRIVATE "${CMAKE_CURRENT_LIST_DIR}")
 target_link_libraries(aioi_beagle PRIVATE ${CMAKE_DL_LIBS})
 target_link_libraries(aioi_beagle_cpu PRIVATE aioi_beagle Threads::Threads)
-# Keep separate multiply/add operations without disabling the FMA ISA feature.
-# A no-fma target can reject always_inline intrinsics from an FMA-enabled
-# compiler baseline. Consumers include independent dense-reference tests.
-set(aioi_x86_ordered_fp OFF)
-if(CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64|amd64)$" AND CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
-    set(aioi_x86_ordered_fp ON)
-    target_compile_options(aioi_beagle PUBLIC -ffp-contract=off)
-endif()
+# Consumers include independent dense-reference tests.
+target_compile_options(aioi_beagle PUBLIC ${aioi_x86_fp_options})
 set_target_properties(aioi_beagle PROPERTIES OUTPUT_NAME hmsbeagle VERSION 1)
 if(APPLE)
     set_target_properties(aioi_beagle_cpu PROPERTIES OUTPUT_NAME hmsbeagle-cpu SUFFIX ".41.so")

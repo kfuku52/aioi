@@ -101,8 +101,7 @@ namespace aioi {
 namespace {
 struct BeagleCandidatePruning;
 #if AIOI_APPLE_ARM64_CLANG21_RELEASE && AIOI_ORDERED_R4
-// CPU-Double also names the generic plugin when SIMD is disabled or a
-// universal build targets x86_64 (which propagates -ffp-contract=off).
+// CPU-Double also names the generic plugin when SIMD is disabled.
 // The pinned plugin returns its own string literal as the implementation
 // name. Query that loaded slice, failing closed for an unknown image.
 bool has_neon20_partials(const char* implementation) {

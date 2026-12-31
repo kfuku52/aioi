@@ -71,6 +71,7 @@ void check_flat_screen(bool protein) {
         expect(bits({score.sequence},{engine.evaluate(tree)}),"Screen score disagrees with installed rates");
         return score.sequence;
     };
+    constexpr double step=.05,anchor=1+3*step;
     // Repeat on the same owners after a warm trial and a nearby control.
     for(double length:{3.25e-15,3.5e-15,3.25e-15}) {
         tree.nodes[tree.nodes[tree.root].children.front()].length=length;
@@ -80,12 +81,18 @@ void check_flat_screen(bool protein) {
             expect(bits({x},{y}) && bits(a.free_rate_rates,b.free_rate_rates) &&
                    bits(a.free_rate_weights,b.free_rate_weights) && bits(a.frequencies,b.frequencies) &&
                    bits(a.exchangeabilities,b.exchangeabilities),"First trial changed the accepted model");
+#if defined(AIOI_ORDERED_APPLE_TRANSITION) && defined(__aarch64__) && __clang_major__ == 21
+            // A leaked x86 contraction flag makes both owners tie at 3.25e-15.
+            // Default arm64 arithmetic accepts that trial and ties at 3.5e-15.
+            if(protein && screen)
+                expect(b.free_rate_rates.front()==(length==3.25e-15 ? (1-3*step)/anchor : 1.),
+                       "Ordered Apple LG screen changed its first rate");
+#endif
         }
     }
     if(protein) {
         // Installing the first screen again preserves cached CPU buffers.
         // LG must not borrow one for root integration in this case.
-        constexpr double step=.05,anchor=1+3*step;
         start.free_rate_rates={(1-3*step)/anchor,(1-step)/anchor,(1+step)/anchor,1.};
         auto a=start,b=start;
         const auto expected=run(reference,a,true);
