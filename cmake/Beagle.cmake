@@ -351,6 +351,24 @@ function(aioi_guard_scaling_reciprocal source_name)
 endfunction()
 aioi_add_log_scaling(cpu_source BeagleCPUImpl 20)
 aioi_guard_scaling_reciprocal(cpu_source)
+# Only the whole-buffer manual accumulator. Keep the upstream loop for
+# linear scale factors, aliases and the remainder of the log buffers.
+set(aioi_scale_loop [=[        REALTYPE* cumulativeScaleBuffer = gScaleBuffers[cumulativeScalingIndex];
+        for(int i=0; i<count; i++) {
+            const REALTYPE* scaleBuffer = gScaleBuffers[scalingIndices[i]];
+            for(int j=0; j<kPatternCount; j++) {]=])
+string(FIND "${cpu_source}" "${aioi_scale_loop}" aioi_scale_pos)
+if(aioi_scale_pos LESS 0)
+    message(FATAL_ERROR "Audited BEAGLE scale accumulator changed")
+endif()
+string(REPLACE "${aioi_scale_loop}" [=[        REALTYPE* cumulativeScaleBuffer = gScaleBuffers[cumulativeScalingIndex];
+        const int first = count >= 2 && kPatternCount >= 16 && (kFlags & BEAGLE_FLAG_SCALERS_LOG)
+            ? aioi_beagle::accumulate_log_groups(gScaleBuffers, scalingIndices, count,
+                                                 cumulativeScalingIndex, kPatternCount)
+            : 0;
+        for(int i=first; i<count; i++) {
+            const REALTYPE* scaleBuffer = gScaleBuffers[scalingIndices[i]];
+            for(int j=0; j<kPatternCount; j++) {]=] cpu_source "${cpu_source}")
 string(PREPEND cpu_source "#if defined(AIOI_BEAGLE_X86_PARTIALS)\n#include \"beagle_x86_partials.hpp\"\n#endif\n")
 file(SHA256 "${beagle_src}/CPU/BeagleCPU4StateImpl.hpp" aioi_cpu4_hash)
 if(NOT aioi_cpu4_hash STREQUAL "85f67b8ef6c136d43b78f021e5f11e417a19fc5bb5df38efbcd03d8f5ed074fb")

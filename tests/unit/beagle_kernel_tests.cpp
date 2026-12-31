@@ -250,6 +250,24 @@ void check_partition_log_scaling(int states,int cats,long vector_flag=BEAGLE_FLA
             check(beagleGetSiteLogLikelihoods(instance,sites.data()));
             verify(scale?"cumulative":"local",sites,scale?sums:local);
         }
+        // Buffer 2 still contains the uniform seed. Read repeated sources,
+        // partial groups and the running sum itself after a complete group.
+        const int target=1;
+        constexpr std::array sources{0,2,0,0,2,0,2,2,0,2,0,2,0,0,2};
+        for(int count:{1,2,3,4,6,7,8,15}) for(bool alias:{false,true}) {
+            auto ids=sources;
+            if(alias) ids[std::min(5,count-1)]=target;
+            check(beagleCopyScaleFactors(instance,target,2));
+            std::vector<double> expected_sum(patterns,std::log(0.5)),actual_sum(patterns);
+            for(int k=0;k<count;++k) for(int site=0;site<patterns;++site)
+                expected_sum[site]+=ids[k]==0 ? local[site] :
+                    ids[k]==target ? expected_sum[site] : std::log(0.5);
+            check(beagleAccumulateScaleFactors(instance,ids.data(),count,target));
+            double total=0.;
+            check(beagleCalculateRootLogLikelihoods(instance,&root,&zero,&zero,&target,1,&total));
+            check(beagleGetSiteLogLikelihoods(instance,actual_sum.data()));
+            verify("ordered log accumulation",actual_sum,expected_sum);
+        }
     }
     check(beagleFinalizeInstance(instance));
 }
