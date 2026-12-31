@@ -10,17 +10,18 @@ endfunction()
 function(refuse name text expected)
     set(path "${work}/${name}")
     file(WRITE "${path}.json" "${text}")
-    execute_process(COMMAND "${AIOI_EXECUTABLE}" support --run "${path}.json" --prefix "${path}"
-        --event-support dtx --support-draws 11 ${ARGN} RESULT_VARIABLE rc OUTPUT_VARIABLE out ERROR_VARIABLE err)
-    if(NOT rc MATCHES "^(${expected})$" OR NOT out STREQUAL "" OR EXISTS "${path}.support.json" OR err MATCHES "checksum mismatch")
-        message(SEND_ERROR "${name} expected ${expected}, got ${rc} ${err}")
+    run_cli("${CMAKE_CURRENT_BINARY_DIR}" support --run "${path}.json" --prefix "${path}"
+        --event-support dtx --support-draws 11 ${ARGN})
+    if(NOT code MATCHES "^(${expected})$" OR NOT output STREQUAL "" OR EXISTS "${path}.support.json" OR error MATCHES "checksum mismatch")
+        message(SEND_ERROR "${name} expected ${expected}, got ${code} ${error}")
     endif()
-    set(reason "${err}" PARENT_SCOPE)
+    set(reason "${error}" PARENT_SCOPE)
+    set(refusal_peak "${cli_peak}" PARENT_SCOPE)
 endfunction()
 
 string(REPEAT "+" 2800000 separators)
 change_option(bad "${old}" --model "JC${separators}")
-refuse(model_delimiters "${bad}" "2|3|5" --memory-limit 96MiB)
+refuse(model_delimiters "${bad}" "2|3|5" --memory-limit ${budget_96})
 if(NOT reason MATCHES "Too many model modifiers|Decoded input exceeds|support workspace")
     message(SEND_ERROR "Model reached eager token expansion: ${reason}")
 endif()
@@ -33,12 +34,22 @@ foreach(field IN ITEMS prefix input)
     else()
         string(JSON bad SET "${old}" inputs gene_tree path "\"/${components}\"")
     endif()
-    refuse("components-${field}" "${bad}" 5 --memory-limit 96MiB)
-    if(NOT reason MATCHES "saved path components, observed peak ([0-9]+) bytes" OR
-       CMAKE_MATCH_1 LESS 1 OR CMAKE_MATCH_1 GREATER 100663296)
-        message(FATAL_ERROR "Expected early path refusal within 96 MiB for ${field}: ${reason}")
+    string(LENGTH "${bad}" record_bytes)
+    saved_path_limit(path_limit "${CMAKE_HOST_SYSTEM_NAME}" ${extra} ${record_bytes})
+    refuse("components-${field}" "${bad}" 5 --memory-limit ${path_limit}MiB)
+    string(SHA256 expected "${bad}")
+    file(SHA256 "${work}/components-${field}.json" actual)
+    file(GLOB files "${work}/components-${field}*")
+    if(NOT actual STREQUAL expected OR NOT files STREQUAL "${work}/components-${field}.json")
+        message(FATAL_ERROR "Saved ${field} refusal changed the source or wrote output: ${files}")
     endif()
-    cli(0 support --run "${work}/old.json" --prefix "${work}/components-${field}" --memory-limit 96MiB)
+    # The loading allowance does not increase either measured RSS ceiling.
+    if(NOT reason MATCHES "saved path components, observed peak ([0-9]+) bytes" OR
+       CMAKE_MATCH_1 LESS 1 OR CMAKE_MATCH_1 GREATER bytes_96 OR
+       (AIOI_CLI_PEAK AND refusal_peak GREATER bytes_96))
+        message(FATAL_ERROR "Expected saved ${field} refusal at ${path_limit} MiB within ${budget_96} RSS, exit peak ${refusal_peak}: ${reason}")
+    endif()
+    cli(0 support --run "${work}/old.json" --prefix "${work}/components-${field}" --memory-limit ${sample_96})
     compare_support("${good}" "${record}")
 endforeach()
 unset(components)
@@ -55,17 +66,16 @@ foreach(mode IN ITEMS plain gzip)
         set(compress --gzip)
     endif()
     file(SHA256 "${source}" before)
-    execute_process(COMMAND "${AIOI_EXECUTABLE}" support --run "${source}" --prefix "${live_components}p"
-        --memory-limit 96MiB ${compress} WORKING_DIRECTORY "${scratch}"
-        RESULT_VARIABLE rc OUTPUT_VARIABLE out ERROR_VARIABLE err)
+    run_cli("${scratch}" support --run "${source}" --prefix "${live_components}p"
+        --memory-limit ${budget_96} ${compress})
     file(GLOB leftovers "${scratch}/*")
     file(SHA256 "${source}" after)
-    if(NOT rc STREQUAL "5" OR NOT out STREQUAL "" OR leftovers OR NOT before STREQUAL after OR
-       NOT err MATCHES "output path components, observed peak ([0-9]+) bytes" OR
-       CMAKE_MATCH_1 LESS 1 OR CMAKE_MATCH_1 GREATER 100663296)
-        message(SEND_ERROR "Expected early ${mode} prefix refusal within 96 MiB and no writes (exit ${rc})")
+    if(NOT code STREQUAL "5" OR NOT output STREQUAL "" OR leftovers OR NOT before STREQUAL after OR
+       NOT error MATCHES "output path components, observed peak ([0-9]+) bytes" OR
+       CMAKE_MATCH_1 LESS 1 OR CMAKE_MATCH_1 GREATER bytes_96)
+        message(SEND_ERROR "Expected early ${mode} prefix refusal within ${budget_96} and no writes (exit ${code}): ${error}")
     endif()
-    cli(0 support --run "${source}" --prefix "${scratch}/retry" --memory-limit 96MiB ${compress})
+    cli(0 support --run "${source}" --prefix "${scratch}/retry" --memory-limit ${sample_96} ${compress})
     compare_support("${good}" "${record}")
     if(mode STREQUAL "gzip")
         gzip_fixture(unpack "live-gzip/retry.support.json.gz")
@@ -80,15 +90,23 @@ endforeach()
 # Analysis builds both inventories before search, even for a fixed evaluation.
 # A filesystem length error alone would come too late on libstdc++.
 function(refuse_analysis_path directory)
-    execute_process(COMMAND "${AIOI_EXECUTABLE}" ${ARGN} --memory-limit 40MiB
-        WORKING_DIRECTORY "${directory}" RESULT_VARIABLE rc OUTPUT_VARIABLE out ERROR_VARIABLE err)
+    run_cli("${directory}" ${ARGN} --memory-limit ${budget_40})
     file(GLOB leftovers "${directory}/*")
-    if(NOT rc STREQUAL "5" OR NOT out STREQUAL "" OR leftovers OR
-       NOT err MATCHES "output path components, observed peak ([0-9]+) bytes" OR
-       CMAKE_MATCH_1 LESS 1 OR CMAKE_MATCH_1 GREATER 41943040)
-        message(SEND_ERROR "Expected early refusal within 40 MiB and no writes in ${directory} (exit ${rc})")
+    if(NOT code STREQUAL "5" OR NOT output STREQUAL "" OR leftovers OR
+       NOT error MATCHES "output path components, observed peak ([0-9]+) bytes" OR
+       CMAKE_MATCH_1 LESS 1 OR CMAKE_MATCH_1 GREATER bytes_40)
+        message(SEND_ERROR "Expected early refusal within ${budget_40} and no writes in ${directory} (exit ${code}): ${error}")
     endif()
 endfunction()
+# The metadata path has only 12 inventory copies. At the largest Linux
+# adjustment (230 MiB total), 60,000 components alone could reach the
+# filesystem on a cold launch below 121 MiB. Keep every component and
+# charge another 10,000 separators, still below Linux's 128 KiB per arg.
+set(metadata_path "${live_components}p")
+if(AIOI_TEST_SANITIZERS AND CMAKE_HOST_SYSTEM_NAME STREQUAL "Linux")
+    string(REPEAT "/" 10000 separators)
+    set(metadata_path "${live_components}${separators}p")
+endif()
 foreach(command IN ITEMS evaluate infer)
     set(args ${fit})
     list(REMOVE_AT args 0)
@@ -105,12 +123,12 @@ foreach(command IN ITEMS evaluate infer)
         refuse_analysis_path("${scratch}" ${args} --prefix "${live_components}p" ${compress})
         if(mode STREQUAL "plain")
             refuse_analysis_path("${scratch}" ${args} --profile-timing "${live_components}p")
-            refuse_analysis_path("${scratch}" ${args} --species-metadata "${live_components}p" --prefix retry)
+            refuse_analysis_path("${scratch}" ${args} --species-metadata "${metadata_path}" --prefix retry)
             if(command STREQUAL "infer")
                 refuse_analysis_path("${scratch}" ${args} --progress-log "${live_components}p" --prefix retry)
             endif()
         endif()
-        cli(0 ${args} --prefix "${scratch}/retry" --memory-limit 96MiB ${compress})
+        cli(0 ${args} --prefix "${scratch}/retry" --memory-limit ${sample_96} ${compress})
         compare_support("${reference_fit}" "${record}")
         if(mode STREQUAL "gzip")
             gzip_fixture(unpack "live-${command}-${mode}/retry.run.json.gz")
@@ -122,6 +140,7 @@ foreach(command IN ITEMS evaluate infer)
         endif()
     endforeach()
 endforeach()
+unset(metadata_path)
 unset(live_components)
 # Ordinary paths keep the CLI's unsupported-option precedence.
 cli(3 ${fit} --progress-log "${work}/unsupported.log" --memory-limit 1MiB)
@@ -263,19 +282,19 @@ cli(0 ${fit} --prefix "${work}/default")
 set(standalone "${record}")
 foreach(pair IN ITEMS "--event-support;dx" "--support-seed;0" "--support-roots;mixed" "--support-draws;256")
     list(GET pair 0 key)
-    cli(0 ${fit} --memory-limit 96MiB ${pair} --prefix "${work}/explicit${key}")
+    cli(0 ${fit} --memory-limit ${sample_96} ${pair} --prefix "${work}/explicit${key}")
     compare_support("${standalone}" "${record}")
     cli(0 support --run "${work}/explicit${key}.run.json" --prefix "${work}/replay${key}")
     compare_support("${standalone}" "${record}")
 endforeach()
-cli(0 ${fit} --memory-limit 96MiB --prefix "${work}/implicit")
+cli(0 ${fit} --memory-limit ${sample_96} --prefix "${work}/implicit")
 legacy_record(implicit implicit)
 file(WRITE "${work}/implicit-old.json" "${implicit}")
 cli(0 support --run "${work}/implicit-old.json" --prefix "${work}/implicit-copy")
 compare_support("${standalone}" "${record}")
 append_pair(bad "${implicit}" --support-roots fixed)
 refuse(budget-root "${bad}" 2)
-append_pair(bad "${old_unsampled}" --memory-limit 96MiB)
+append_pair(bad "${old_unsampled}" --memory-limit ${budget_96})
 refuse(phantom-budget "${bad}" 2)
 append_pair(bad "${old}" --rate-optimizer analytic)
 refuse(invalid-optimizer "${bad}" 3)
@@ -289,7 +308,7 @@ foreach(key IN ITEMS --event-support --support-roots --loss-support-roots --supp
     endif()
     cli(3 evaluate --species-tree "${work}/s" --gene-tree "${work}/g" --alignment "${work}/a.gz"
         --mapping "${work}/m" --datatype dna --model JC --reconciliation DTL --dtl-parameters "${work}/r"
-        --parameter-mode fixed --memory-limit 96MiB ${key} ${value})
+        --parameter-mode fixed --memory-limit ${budget_96} ${key} ${value})
 endforeach()
 
 function(rebind out text)
@@ -340,27 +359,44 @@ foreach(evidence IN ITEMS joint sequence)
     refuse("no-profile-${evidence}" "${no_profile}" 3)
 endforeach()
 
+# A cold replay can have much lower RSS than the sanitizer probe. Even
+# at zero RSS, at most 7/8 of the limit remains after the safety reserve.
+# Keep both original fixture sizes as floors (unchanged at 96 MiB).
+math(EXPR available_96 "${bytes_96} - ${bytes_96} / 8")
+
 # Admit original ML rate JSON before expanding arrays, even when its
-# physical digest in an older record has been updated.
+# physical digest in an older record has been updated. Each "0," adds
+# two decoded bytes and one structural value to json_expansion.
+math(EXPR rate_pairs "${available_96} / (2 * 12 + 512) + 1")
+if(rate_pairs LESS 180000)
+    set(rate_pairs 180000)
+endif()
 file(RENAME "${work}/r" "${work}/r-safe")
-string(REPEAT "0," 180000 many)
+string(REPEAT "0," ${rate_pairs} many)
 file(WRITE "${work}/r" "[${many}1]")
+unset(many)
 file(SHA256 "${work}/r" digest)
 string(JSON bad SET "${legacy_ml}" inputs dtl_parameters sha256 "\"${digest}\"")
-refuse(ml-expansion "${bad}" 5 --memory-limit 96MiB)
-if(NOT reason MATCHES "support workspace")
+refuse(ml-expansion "${bad}" 5 --memory-limit ${budget_96})
+file(RENAME "${work}/r-safe" "${work}/r")
+if(NOT reason MATCHES "memory-limit cannot accommodate support workspace and reports")
     message(FATAL_ERROR "Rate JSON reached the parser: ${reason}")
 endif()
-file(RENAME "${work}/r-safe" "${work}/r")
-cli(0 support --run "${work}/auto-old.json" --prefix "${work}/ml-expansion" --memory-limit 96MiB)
+cli(0 support --run "${work}/auto-old.json" --prefix "${work}/ml-expansion" --memory-limit ${sample_96})
 compare_support("${ml_eval}" "${record}")
 
 # Small inputs with a large 61-state category workspace. Refuse before
 # allocating likelihood matrices and keep the prefix usable for a retry.
+# plan_memory charges at least 16 MiB plus 24 bytes per matrix entry
+# per category at 2 * 5 + 1 nodes for this five-sequence alignment.
+math(EXPR categories "(${available_96} - 16 * 1048576) / (11 * 61 * 61 * 24) + 1")
+if(categories LESS 96)
+    set(categories 96)
+endif()
 set(ex "${CMAKE_CURRENT_LIST_DIR}/../../examples")
 set(codon evaluate --species-tree "${ex}/species.nwk" --gene-tree "${ex}/initial_gene.nwk"
     --alignment "${ex}/family.codon.fasta" --mapping "${ex}/gene_to_species.tsv"
-    --datatype codon --model GY94+F3X4+G96 --reconciliation DTLX --parameter-mode fixed
+    --datatype codon --model GY94+F3X4+G${categories} --reconciliation DTLX --parameter-mode fixed
     --x-rate fixed:.2 --dtl-parameters "${work}/r" --support-draws 8 --event-support dtx)
 cli(0 ${codon} --prefix "${work}/codon")
 set(codon_fit "${record}")
@@ -368,11 +404,11 @@ legacy_record(codon_legacy codon)
 file(WRITE "${work}/codon-old.json" "${codon_legacy}")
 foreach(form IN ITEMS codon.run codon-old)
     set(cmd support --run "${work}/${form}.json" --prefix "${work}/${form}-retry")
-    cli(5 ${cmd} --memory-limit 96MiB)
+    cli(5 ${cmd} --memory-limit ${budget_96})
     if(NOT diagnostic MATCHES "one-pattern workspace" OR EXISTS "${work}/${form}-retry.support.json")
         message(FATAL_ERROR "Missed codon likelihood admission: ${diagnostic}")
     endif()
-    cli(0 ${cmd} --memory-limit 512MiB)
+    cli(0 ${cmd} --memory-limit ${budget_512})
     compare_support("${codon_fit}" "${record}")
 endforeach()
 

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(aioi VERSION 0.1.76 LANGUAGES CXX)
+project(aioi VERSION 0.1.77 LANGUAGES CXX)
 
 include(CTest)
 include(GNUInstallDirs)
@@ -178,6 +178,9 @@ if(BUILD_TESTING)
     add_test(NAME cpu_budget_correctness COMMAND aioi_cpu_budget_tests)
     add_executable(aioi_memory_budget_tests tests/unit/memory_budget_tests.cpp)
     target_link_libraries(aioi_memory_budget_tests PRIVATE aioi_core)
+    if(AIOI_ENABLE_SANITIZERS)
+        target_compile_definitions(aioi_memory_budget_tests PRIVATE AIOI_TEST_SANITIZERS=1)
+    endif()
     add_test(NAME memory_budget_correctness COMMAND aioi_memory_budget_tests)
     add_executable(aioi_streaming_allocation_tests tests/unit/streaming_allocation_tests.cpp)
     target_link_libraries(aioi_streaming_allocation_tests PRIVATE aioi_core)
@@ -393,6 +396,7 @@ if(BUILD_TESTING)
         target_link_libraries(aioi_link_faults PRIVATE ${CMAKE_DL_LIBS})
         add_test(NAME link_publication COMMAND "${CMAKE_COMMAND}"
             "-DAIOI_EXECUTABLE=$<TARGET_FILE:aioi>" "-DFAULT_LIBRARY=$<TARGET_FILE:aioi_link_faults>"
+            "-DAIOI_TEST_SANITIZERS=${AIOI_ENABLE_SANITIZERS}"
             -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/link_publication.cmake")
     endif()
     if(APPLE)
@@ -504,14 +508,27 @@ if(BUILD_TESTING)
     endif()
     add_executable(aioi_support_evidence tests/integration/support_evidence.cpp)
     target_link_libraries(aioi_support_evidence PRIVATE aioi_core)
+    add_executable(aioi_support_peak tests/integration/support_peak.cpp)
+    target_link_libraries(aioi_support_peak PRIVATE aioi_core)
+    add_dependencies(aioi_support_evidence aioi_support_peak)
+    set(aioi_budget_test_args "-DAIOI_TEST_SANITIZERS=${AIOI_ENABLE_SANITIZERS}")
+    if(APPLE OR CMAKE_SYSTEM_NAME STREQUAL "Linux")
+        add_executable(aioi_cli_peak tests/integration/cli_peak.cpp)
+        target_compile_features(aioi_cli_peak PRIVATE cxx_std_20)
+        add_dependencies(aioi_gzip_tests aioi_cli_peak)
+        list(APPEND aioi_budget_test_args "-DAIOI_CLI_PEAK=$<TARGET_FILE:aioi_cli_peak>")
+    endif()
     add_test(NAME support_contract COMMAND "${CMAKE_COMMAND}"
+        ${aioi_budget_test_args}
         "-DSUPPORT_EVIDENCE=$<TARGET_FILE:aioi_support_evidence>"
+        "-DSUPPORT_PEAK=$<TARGET_FILE:aioi_support_peak>"
         "-DAIOI_EXECUTABLE=$<TARGET_FILE:aioi>" "-DGZIP_FIXTURE=$<TARGET_FILE:aioi_gzip_tests>"
         -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/support_contract.cmake")
     add_test(NAME support_large_roots COMMAND "${CMAKE_COMMAND}"
         "-DAIOI_EXECUTABLE=$<TARGET_FILE:aioi>" "-DGZIP_FIXTURE=$<TARGET_FILE:aioi_gzip_tests>"
         -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/support_large_roots.cmake")
     add_test(NAME gzip_contract COMMAND "${CMAKE_COMMAND}"
+        ${aioi_budget_test_args}
         "-DAIOI_EXECUTABLE=$<TARGET_FILE:aioi>" "-DGZIP_FIXTURE=$<TARGET_FILE:aioi_gzip_tests>"
         -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/gzip_contract.cmake")
     set_tests_properties(input_contract PROPERTIES WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}")

@@ -12,7 +12,7 @@
 #include <limits>
 #include <sstream>
 #include <stdexcept>
-#ifdef __linux__
+#if defined(__linux__) || defined(__APPLE__)
 #include <cerrno>
 #include <sys/mman.h>
 #include <sys/wait.h>
@@ -36,34 +36,57 @@ void check_peak_field() {
     expect(parse("VmHWM: "+std::to_string(max)+" kB")==max*1024 &&
            !parse("VmHWM: "+std::to_string(max+1)+" kB"),"VmHWM byte conversion overflow");
 }
-#ifdef __linux__
+#if defined(__linux__) || defined(__APPLE__)
 void* touch_pages(std::size_t bytes) {
     auto* pages=mmap(nullptr,bytes,PROT_READ|PROT_WRITE,MAP_PRIVATE|MAP_ANONYMOUS,-1,0);
     expect(pages!=MAP_FAILED,"Cannot map peak RSS fixture");
     for(std::size_t i=0;i<bytes;i+=4096) static_cast<volatile char*>(pages)[i]=1;
     return pages;
 }
-void check_exec_peak() {
+std::size_t startup_overhead() {
+#ifdef AIOI_TEST_SANITIZERS
+    constexpr std::size_t MiB=1024*1024;
+    const auto rss=aioi::process_resident_bytes().value();
+    expect(rss>0 && rss<=256*MiB,"Unexpected instrumented startup RSS");
+    return rss>12*MiB?rss-12*MiB:0;
+#else
+    return 0;
+#endif
+}
+void check_exec_peak(std::size_t launcher_rss) {
+    // Cold and warm launches can differ. Measure current RSS in this
+    // address space, never the high-water mark that we are testing.
+    const auto limit=40*1024*1024+startup_overhead();
+    expect(launcher_rss>limit,"Launcher mapping did not exceed the child's budget");
     aioi::MemoryPlan plan;
-    plan.limit=40*1024*1024;
+    plan.limit=limit;
     aioi::MemoryBudget budget(plan);
     expect(aioi::process_peak_bytes()>0,"Missing peak after exec");
     budget.check_peak(); // The launcher's resident pages must not count.
     const auto bytes=48*1024*1024;
     auto* pages=touch_pages(bytes);
+    expect(aioi::process_resident_bytes().value_or(0)>limit,"Child mapping did not exceed the budget");
     expect(munmap(pages,bytes)==0,"Cannot release peak RSS fixture");
     budget.check();
+    expect(aioi::process_peak_bytes()>limit,"Lost the executable's own peak after munmap");
     try {budget.check_peak();}
-    catch(const aioi::Error& e) {if(e.code()==aioi::ExitCode::resource) return;throw;}
-    throw std::runtime_error("Lost the executable's own peak after munmap");
+    catch(const aioi::Error& e) {
+        if(e.code()==aioi::ExitCode::resource && std::string_view(e.what())=="Observed process peak exceeded memory-limit") return;
+        throw;
+    }
+    throw std::runtime_error("Peak budget accepted the released mapping");
 }
-void launch_peak_test() {
+void launch_peak_test(const char* executable) {
+    constexpr std::size_t MiB=1024*1024;
     // Linux can carry the fork-time RSS through exec in ru_maxrss.
-    const auto bytes=64*1024*1024;
+    // Back the startup adjustment with anonymous pages as file-backed
+    // pages of the launcher need not remain resident across fork.
+    const auto bytes=64*MiB+startup_overhead();
     auto* pages=touch_pages(bytes);
+    const auto argument=std::to_string(aioi::process_resident_bytes().value());
     const auto child=fork();
     if(child==0) {
-        execl("/proc/self/exe","aioi_memory_budget_tests","--exec-peak",static_cast<char*>(nullptr));
+        execl(executable,"aioi_memory_budget_tests","--exec-peak",argument.c_str(),static_cast<char*>(nullptr));
         _exit(127);
     }
     expect(munmap(pages,bytes)==0 && child>0,"Cannot fork peak RSS fixture");
@@ -90,9 +113,13 @@ aioi::Alignment alignment(bool aa) {
     return a;
 }
 int main(int argc,char** argv) {try {
+#if defined(__linux__) || defined(__APPLE__)
+    if(argc==3 && std::string_view(argv[1])=="--exec-peak") {check_exec_peak(aioi::parse_memory_size(argv[2]));return 0;}
 #ifdef __linux__
-    if(argc==2 && std::string_view(argv[1])=="--exec-peak") {check_exec_peak();return 0;}
-    launch_peak_test();
+    launch_peak_test("/proc/self/exe");
+#else
+    launch_peak_test(argv[0]);
+#endif
 #endif
     check_peak_field();
     constexpr std::size_t MiB=1024*1024,GiB=1024*MiB;

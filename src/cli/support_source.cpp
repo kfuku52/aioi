@@ -48,19 +48,27 @@ Json load_run(const fs::path& path,std::string& hash,std::optional<MemoryBudget>
     return parse_history_json(text);
 }
 
-int source_status(const Json& run,bool partial) {
+unsigned development_patch(std::string_view version) {
+    if(!version.starts_with("0.1.") || !version.ends_with("-dev") || version.size()<=8 || version[4]=='0')
+        unsupported("Unsupported saved software version");
+    unsigned patch=0;
+    const auto end=version.data()+version.size()-4;
+    const auto parsed=std::from_chars(version.data()+4,end,patch);
+    if(parsed.ptr!=end || parsed.ec!=std::errc{})
+        unsupported("Unsupported saved software version");
+    return patch;
+}
+
+bool checksummed_source(const Json& run) {
     if(run.at("software_name").string()!="aioi" || run.at("schema_version").string()!="0.1.0")
         unsupported("Unsupported saved software or schema");
-    const auto& version=run.at("software_version").string();
-    if(version!=software_version) {
-        unsigned patch=0;
-        if(!version.starts_with("0.1.") || !version.ends_with("-dev") || version.size()<=8)
-            unsupported("Unsupported saved software version");
-        const auto end=version.data()+version.size()-4;
-        const auto parsed=std::from_chars(version.data()+4,end,patch);
-        if(parsed.ptr!=end || parsed.ec!=std::errc{} || !patch || patch>75 || version[4]=='0')
-            unsupported("Unsupported saved software version");
-    }
+    const auto patch=development_patch(run.at("software_version").string());
+    if(patch>development_patch(software_version)) unsupported("Unsupported saved software version");
+    // The fit digest and bound sampling inventory were introduced together.
+    return patch>=76;
+}
+
+int source_status(const Json& run,bool partial) {
     const auto& status=run.at("status").string();
     const auto code=run.at("exit_code").number();
     if(!((status=="success" && code==0) ||
@@ -386,19 +394,19 @@ void verify_completion(const SupportSource& saved,const AnalysisOptions& source,
 SupportSource read_source(const SupportOptions& replay,std::optional<MemoryBudget>& budget) {
     std::string run_hash;
     auto run=load_run(replay.run,run_hash,budget);
+    const bool bound=checksummed_source(run);
     const auto code=source_status(run,replay.allow_partial);
     const auto& model=run.at("model");
     if(model.at("reconciliation").string()!="DTLX" || model.at("dtl_mode").string()!="undated" ||
        run.at("undated_branch_model").string()!="constant") unsupported("support requires constant undated DTLX");
-    const bool current=run.at("software_version").string()==software_version;
-    if(current!=run.contains("support_fit_sha256") ||
-       (!current && (run.at("outputs").contains("support_sampling") || code==130 || code==143)))
+    if(bound!=run.contains("support_fit_sha256") ||
+       (!bound && (run.at("outputs").contains("support_sampling") || code==130 || code==143)))
         invalid("Saved fit lacks the expected version-specific evidence");
     if(!run.contains("reconciliation_state")) unsupported("Missing ordered fitted state");
     const auto& state=run.at("reconciliation_state");
     const auto& state_hash=run.at("reconciliation_state_sha256").string();
     if(sha256(state.dump())!=state_hash) invalid("Fitted state checksum mismatch");
-    if(current && fit_digest(run)!=run.at("support_fit_sha256").string())
+    if(bound && fit_digest(run)!=run.at("support_fit_sha256").string())
         invalid("Saved fit checksum mismatch");
     if(budget) {
         budget->check_peak();
@@ -415,6 +423,6 @@ SupportSource read_source(const SupportOptions& replay,std::optional<MemoryBudge
     if(source.memory_limit.has_value()!=run.contains("memory") ||
        (source.memory_limit && run.at("memory").at("limit_bytes").number()!=double(*source.memory_limit)))
         invalid("Inconsistent saved memory policy");
-    return {std::move(run),std::move(run_hash),std::move(source),code,current};
+    return {std::move(run),std::move(run_hash),std::move(source),code,bound};
 }
 }

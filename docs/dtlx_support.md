@@ -132,7 +132,13 @@ X1 feature can repeat a long label in several clades and exceed the 32 MiB
 JSON parser limit. Use `--event-support off` to request just the loss
 projection from such a fit. The event estimate remains unavailable in the
 source. Replay rejects unknown failure reasons.
-In 0.1.76-dev explicit sampling fails on resource exhaustion. Active reports must agree with the recorded
+
+Both 0.1.76-dev and 0.1.77-dev require the same fit checksum. The
+0.1.77-dev reader verifies it for either producer, including partial
+fits, and preserves the producer version in `source.software_version`.
+A missing or damaged checksum is an input error (exit 2). A newer
+producer version is unsupported (exit 3). In both versions explicit
+sampling fails on resource exhaustion. Active reports must agree with the recorded
 conditioning, directional evidence, event set, seed and draw counts.
 The reader derives the expected profile from the original datatype,
 site model, memory mode and root controls. It matches diagnostic rows
@@ -142,7 +148,7 @@ Circulation uses the recorded cycle count. UNREST uses the fitted rates
 for each edge. Both diagnostic and sampling weights are checked against
 these scores. A sorted output tree alone
 cannot recover the saved ordering.
-0.1.76 adds a fit checksum binding those conditions, the sampling
+The fit checksum binds those conditions, the sampling
 inventory, search stages, accepted moves, branch updates and terminal
 NNI outcome. Replay checks the ordered edges and regenerates systematic
 allocations with the original seed. Mixed replay reuses verified sampling

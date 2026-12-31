@@ -1,11 +1,11 @@
 cmake_minimum_required(VERSION 3.20)
+include("${CMAKE_CURRENT_LIST_DIR}/memory_budget.cmake")
 set(work "${CMAKE_CURRENT_BINARY_DIR}/gzip-contract")
 file(REMOVE_RECURSE "${work}")
 file(MAKE_DIRECTORY "${work}")
 
 function(cli expected)
-    execute_process(COMMAND "${AIOI_EXECUTABLE}" ${ARGN} RESULT_VARIABLE code
-        OUTPUT_VARIABLE output ERROR_VARIABLE error)
+    run_cli("${CMAKE_CURRENT_BINARY_DIR}" ${ARGN})
     if(NOT code STREQUAL expected OR (expected MATCHES "^[235]$" AND NOT output STREQUAL ""))
         message(FATAL_ERROR "Expected ${expected}, got ${code} for ${ARGN}\n${error}")
     endif()
@@ -174,28 +174,28 @@ foreach(name IN ITEMS S G A M Q T rates)
     math(EXPR total "${total}+${bytes}")
 endforeach()
 
-# Use the tiny input's post-parse RSS to estimate process overhead. Keep
+# Use the shared startup estimate from the tiny input's post-parse RSS. Keep
 # the original 128/256 MiB limits whenever they leave enough headroom.
-cli(0 evaluate ${inputs} --dtl-parameters "${work}/rates.gz" ${fixed_dtl} --memory-limit 1GiB)
-string(JSON resident GET "${result}" memory baseline_resident_bytes)
-if(NOT resident MATCHES "^[0-9]+$")
-    message(FATAL_ERROR "Invalid baseline_resident_bytes in gzip probe")
-endif()
+probe_memory(resident sampled extra evaluate ${inputs} --dtl-parameters "${work}/rates.gz" ${fixed_dtl})
 set(mib 1048576)
 math(EXPR rss_mib "(${resident} + ${mib} - 1) / ${mib}")
 # The planner reserves 1/8 of the limit. Leave 32 MiB after that for
 # its 16 MiB fixed allowance, the tiny model and variation between runs.
 math(EXPR small_mib "(8 * (${rss_mib} + 32) + 6) / 7")
-if(small_mib LESS 128)
-    set(small_mib 128)
+# Instrumentation can fault in more pages during model setup and reporting.
+# Keep at most the native 128 MiB above the measured startup adjustment.
+math(EXPR small_floor "128 + ${extra}")
+if(small_mib LESS small_floor)
+    set(small_mib ${small_floor})
 endif()
-# Loading reserves 16 MiB and charges 24 bytes per decoded byte. With
-# 192-256 MiB above RSS the allowance is about 7.3-10 MiB, between 6 and 12.
+# Loading reserves 16 MiB and charges 24 bytes per decoded byte. Even
+# across the Linux cold/warm range, a 383-394 MiB budget admits 6 MiB
+# at 202 MiB RSS and refuses 12 MiB at 126 MiB RSS.
 math(EXPR mixed_mib "${rss_mib} + 192")
 if(mixed_mib LESS 256)
     set(mixed_mib 256)
 endif()
-message(STATUS "Gzip probe RSS ${resident} bytes, testing limits of ${small_mib} and ${mixed_mib} MiB")
+message(STATUS "Gzip startup estimate ${resident} bytes, testing limits of ${small_mib} and ${mixed_mib} MiB")
 set(limited --memory-limit ${small_mib}MiB ${fixed_dtl})
 set(mixed_options --memory-limit ${mixed_mib}MiB ${fixed_dtl})
 foreach(ext IN ITEMS "" ".gz")
@@ -247,13 +247,19 @@ foreach(ext IN ITEMS "" ".gz")
 endforeach()
 string(REPLACE "/A.gz" "/A.pad" mixed "${budget_inputs}")
 refuse_input(large.gz evaluate ${large} ${mixed_options})
-cli(0 evaluate ${mixed} ${mixed_options})
-check_input(alignment "${work}/A.pad")
-check_input(mapping "${work}/M.gz")
 math(EXPR padded_total "${total}+${half}")
-if(NOT diagnostic MATCHES "decoded input=${padded_total} bytes")
-    message(FATAL_ERROR "Wrong mixed plain/gzip byte count: ${diagnostic}")
-endif()
+foreach(ext IN ITEMS "" ".gz")
+    string(REPLACE "/A.gz" "/A.pad${ext}" padded "${budget_inputs}")
+    cli(0 evaluate ${padded} ${mixed_options})
+    check_input(alignment "${work}/A.pad${ext}")
+    check_input(mapping "${work}/M.gz")
+    string(JSON scores GET "${result}" scores)
+    string(JSON state GET "${result}" reconciliation_state_sha256)
+    if(NOT diagnostic MATCHES "decoded input=${padded_total} bytes" OR
+       NOT scores STREQUAL budget_scores OR NOT state STREQUAL budget_state)
+        message(FATAL_ERROR "Padded alignment changed byte count or evaluation: ${diagnostic}")
+    endif()
+endforeach()
 foreach(name IN ITEMS M Q T rates)
     string(REPLACE "/${name}.gz" "/${name}.pad.gz" pair "${mixed}")
     refuse_input("${name}.pad.gz" evaluate ${pair} ${mixed_options})

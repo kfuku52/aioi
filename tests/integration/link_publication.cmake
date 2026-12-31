@@ -2,10 +2,26 @@ cmake_minimum_required(VERSION 3.20)
 set(work "${CMAKE_CURRENT_BINARY_DIR}/link-publication")
 file(REMOVE_RECURSE "${work}")
 file(MAKE_DIRECTORY "${work}")
+set(preload "${FAULT_LIBRARY}")
 if(APPLE)
     set(loader DYLD_INSERT_LIBRARIES)
 else()
     set(loader LD_PRELOAD)
+    if(AIOI_TEST_SANITIZERS)
+        # Prepend exactly the dynamic runtime linked by the CLI. A statically
+        # linked ASan (e.g. Clang's default) needs no second runtime.
+        file(GET_RUNTIME_DEPENDENCIES EXECUTABLES "${AIOI_EXECUTABLE}"
+            RESOLVED_DEPENDENCIES_VAR runtime
+            PRE_INCLUDE_REGEXES "^libasan[.]so" "^libclang_rt[.]asan-.*[.]so"
+            PRE_EXCLUDE_REGEXES ".*")
+        if(runtime)
+            list(LENGTH runtime count)
+            if(NOT count EQUAL 1)
+                message(FATAL_ERROR "Ambiguous ASan runtimes for ${AIOI_EXECUTABLE}: ${runtime}")
+            endif()
+            set(preload "${runtime}:${preload}")
+        endif()
+    endif()
 endif()
 file(WRITE "${work}/s" "(A,B);")
 file(WRITE "${work}/g" "(a:.1,b:.1);")
@@ -62,7 +78,7 @@ function(publish kind fault suffix)
             list(APPEND command --gzip)
         endif()
     endif()
-    set(inject "${CMAKE_COMMAND}" -E env "${loader}=${FAULT_LIBRARY}"
+    set(inject "${CMAKE_COMMAND}" -E env "${loader}=${preload}"
         "AIOI_LINK_SIGNAL=${signal}" "AIOI_LINK_MARKER=${path}" "AIOI_LINK_SLOT=${last}.new")
     execute_process(COMMAND ${inject} "AIOI_LINK_FAULT=${fault}" "${AIOI_EXECUTABLE}" ${command}
         RESULT_VARIABLE code OUTPUT_VARIABLE output ERROR_VARIABLE err)

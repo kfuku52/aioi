@@ -177,7 +177,7 @@ cli(0 ${big} --event-support off --prefix "${work}/explicit-failed")
 foreach(memory IN ITEMS implicit budget)
     set(limit)
     if(memory STREQUAL budget)
-        set(limit --memory-limit 96MiB)
+        set(limit --memory-limit ${sample_96})
     endif()
     cli(0 evaluate --species-tree "${work}/s" --gene-tree "${work}/g" --alignment "${work}/a.gz"
         --mapping "${work}/m" --datatype dna --model JC --reconciliation DTL --dtl-parameters "${work}/r"
@@ -205,7 +205,7 @@ list(TRANSFORM empty REPLACE "^.*/large[.]m$" "${work}/same.m")
 foreach(mode IN ITEMS conditional off)
     cli(0 ${empty} --root-support ${mode} --prefix "${work}/empty-${mode}")
     set(direct "${record}")
-    cli(0 support --run "${work}/empty-${mode}.run.json" --memory-limit 96MiB --prefix "${work}/empty-${mode}-copy")
+    cli(0 support --run "${work}/empty-${mode}.run.json" --memory-limit ${sample_96} --prefix "${work}/empty-${mode}-copy")
     compare_support("${direct}" "${record}")
     legacy_record(prior "empty-${mode}")
     if(mode STREQUAL conditional)
@@ -219,7 +219,7 @@ endforeach()
 
 # UNREST verification uses the saved per-edge rates, never the optimizer.
 cli(0 ${fit} --root-model unrest --root-evidence joint --prefix "${work}/unrest-fit")
-verify_forms(unrest-fit --memory-limit 96MiB)
+verify_forms(unrest-fit --memory-limit ${sample_96})
 string(JSON bad SET "${previous}" root_support roots 0 unrest_relative_rates 11 2)
 refuse(unrest-anchor "${bad}" 2)
 foreach(case IN ITEMS nq.pfam synonymous-cycle)
@@ -235,7 +235,7 @@ foreach(case IN ITEMS nq.pfam synonymous-cycle)
         --datatype ${datatype} --model ${model} --reconciliation DTLX --parameter-mode fixed
         --x-rate fixed:.2 --dtl-parameters "${work}/r" --support-draws 8 --event-support dtx
         --root-model ${case} --root-evidence sequence --prefix "${work}/${case}")
-    verify_forms("${case}" --memory-limit 256MiB)
+    verify_forms("${case}" --memory-limit ${budget_256})
     string(REPLACE "." "_" field "${case}")
     string(REPLACE "-" "_" field "${field}")
     string(JSON bad SET "${previous}" root_support roots 0 log_sequence_${field} 0)
@@ -388,7 +388,7 @@ check_fit(0 one-round ${nni})
 # Budgeted time clade identifiers repeat a deep label at every ancestor.
 # Failure must precede expansion and leave the prefix available.
 file(WRITE "${work}/low.r" [=[{"duplication":0.001,"transfer":0,"loss":0.01}]=])
-set(timed ${fit} --species-units time --dtl-mode undated --memory-limit 96MiB
+set(timed ${fit} --species-units time --dtl-mode undated --memory-limit ${sample_96}
     --root-support off --prefix "${work}/timed")
 list(TRANSFORM timed REPLACE "^.*/s$" "${work}/times")
 list(TRANSFORM timed REPLACE "^.*/r$" "${work}/low.r")
@@ -410,10 +410,10 @@ compare_support("${timed_record}" "${record}")
 
 # The preceding budget policy always omitted loss draws. Project the
 # old off report using the producer's unchanged omission diagnostic.
-cli(0 ${fit} --memory-limit 96MiB --prefix "${work}/budget-implicit")
+cli(0 ${fit} --memory-limit ${sample_96} --prefix "${work}/budget-implicit")
 legacy_record(implicit_budget budget-implicit)
 string(JSON omitted GET "${implicit_budget}" outputs observable_loss_support)
-cli(0 ${fit} --memory-limit 96MiB --event-support off --prefix "${work}/budget-off")
+cli(0 ${fit} --memory-limit ${sample_96} --event-support off --prefix "${work}/budget-off")
 string(JSON method GET "${record}" outputs support_sampling loss_method)
 if(NOT method STREQUAL "sampled")
     message(FATAL_ERROR "Current explicit off must sample losses")

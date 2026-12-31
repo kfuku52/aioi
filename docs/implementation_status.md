@@ -1,3 +1,44 @@
+## 31 December 2026 JST · aioi 0.1.77-dev
+
+M4/M6 maintenance for parts of RQ-05–07, RQ-10–12, RQ-14, RQ-17 and
+RQ-20–21. At `38e43dda`, the [safety job](https://github.com/kfuku52/aioi/actions/runs/52751481542/job/163269276558)
+failed four checks that also failed locally on Ubuntu 26.04 arm64 with
+GCC 15.2 and ASan/UBSan. The separate `spr_boundary` timeout after
+4,200 s remains outside this change.
+
+- Instrumentation made startup RSS larger and variable. The
+  [budget fixtures](memory_budget.md) account for that cost before the
+  tests run. They retain the native limits, verify refusal reasons and
+  measure CLI peaks through exit. Oversized inputs for negative tests
+  must exceed the calculated allowance even on a cold start. The link
+  fault test now loads the CLI's dynamic ASan runtime first on Linux.
+  No production memory limits, CI flags, test selection or timeouts changed.
+- The version bump exposed a reader that accepted checksummed fits only
+  from the running version. The [support reader](dtlx_support.md) now
+  verifies the same checksums for both 0.1.76-dev and 0.1.77-dev.
+  A cross-build check used real 0.1.76-dev plain, gzip, budget-exhausted
+  and interrupted records. Partial fits required `--allow-partial`.
+  Damaged checksums and changed input bytes were rejected without output.
+- Installed CLI replay preserved the event and loss reports, sampling
+  allocations and ordered state hash for all 112 archived 0.1.76-dev
+  DTLX fits, four gzip GTR+R4 cases and a legacy 0.1.75-dev gzip case.
+  The five-method comparison was not rerun. This patch changes tests
+  and saved-version validation only, with no changes to inference,
+  optimization or performance.
+- On Mac arm64 with Apple Clang 21, Release passed 102/102 with
+  benchmarks enabled (245.64 s) and 127/127 with the reference suite
+  also enabled (253.24 s). ASan/UBSan passed 5/5 (138.98 s).
+- The same five checks passed on Linux arm64 with the safety job's
+  sanitizer settings, including leak detection. These were
+  `memory_budget_correctness`, `memory_budget_contract`,
+  `link_publication`, `support_contract` and `gzip_contract`.
+  GCC 13.3 on Ubuntu 24.04 took 1,232.03 s and GCC 15.2 on Ubuntu
+  26.04 took 355.71 s. Both ran concurrently. Two further consecutive
+  runs of each test on GCC 15.2 passed (455.69 s combined).
+  For the long-label tree, both ordinary and budgeted support requested
+  216 KiB in allocations of at least 64 KiB. The expanded-key control
+  exceeded the 80 MiB cap in all three sanitizer builds.
+
 ## 30 December 2026 JST · aioi 0.1.76-dev
 
 M4/M6, parts of RQ-05–07, RQ-10–12, RQ-14, RQ-17 and RQ-20–21.

@@ -2,6 +2,47 @@ cmake_minimum_required(VERSION 3.20)
 if(NOT DEFINED AIOI_EXECUTABLE)
     message(FATAL_ERROR "AIOI_EXECUTABLE required")
 endif()
+
+# Exercise the Linux calibration on every host. Both the byte estimate
+# used by gzip and the MiB adjustment used by support must be bounded.
+include("${CMAKE_CURRENT_LIST_DIR}/sanitizer_budget.cmake")
+function(check_startup system expected adjustment)
+    sanitizer_startup(resident extra "${system}" ${ARGN})
+    if(NOT resident EQUAL expected OR NOT extra EQUAL adjustment)
+        message(FATAL_ERROR "${system} RSS samples ${ARGN}: got ${resident} bytes, adjustment ${extra} MiB")
+    endif()
+endfunction()
+# With two cold samples the uncorrected 215 MiB budget left only
+# 197263360 bytes for a replay that reached 203415552 before input checks.
+check_startup(Linux 200278016 179 132984832 136531968 137699328 211488768)
+check_startup(Linux 200278016 179 132984832 136531968 137699328 132984832)
+check_startup(Linux 209784832 188 132984832 211566592 208379904 209784832)
+check_startup(Linux 211812352 190 132984832 225443840 268435456 211488768)
+check_startup(Linux 35356672 21 35274752 35356672 35274752 35356672)
+check_startup(Darwin 137699328 119 132984832 136531968 137699328 211488768)
+
+# The two cold samples predict 275 MiB. At 195 MiB that admits only
+# 2,796,202 bytes, short of even the path in the 2,814,589-byte record.
+function(check_saved_path adjustment size expected)
+    saved_path_limit(limit Linux ${adjustment} ${size})
+    if(NOT limit EQUAL expected)
+        message(FATAL_ERROR "Unexpected saved-path limit ${limit} MiB for ${size} bytes")
+    endif()
+    foreach(loading IN LISTS ARGN)
+        math(EXPR decoded "(${limit} - ${loading} - 16) * 1048576 / 24")
+        if(decoded LESS size)
+            message(FATAL_ERROR "Only ${decoded} bytes available for ${size} bytes at ${loading} MiB")
+        endif()
+    endforeach()
+endfunction()
+sanitizer_startup(resident adjustment Linux 132984832 136531968 137699328 211488768)
+check_saved_path(${adjustment} 2814589 283 126 195 202)
+# One more byte of JSON needs the next MiB at the warm boundary.
+check_saved_path(${adjustment} 2839893 283 202)
+check_saved_path(${adjustment} 2839894 284 202)
+check_saved_path(190 2814589 286 126 202)
+check_saved_path(0 2814589 96 12)
+
 set(work "${CMAKE_CURRENT_BINARY_DIR}/memory-budget-contract")
 file(MAKE_DIRECTORY "${work}")
 file(WRITE "${work}/species.nwk" "((A,B),(C,D));\n")
