@@ -4781,7 +4781,14 @@ struct SequenceLikelihood::FixedModelFit::Workspace {
                 kernel.shared_root && tree.nodes.size() >= 8191 && first->classes.root_classes.size() <= 2048 &&
                 ordered_scale_group_environment();
 #if AIOI_X86_DNA_BRANCH_ROWS_AVX
-            first->projected_dna = first->projected_dna && first->frontier_end && native_avx20_available();
+            // Each of four category workers owns a full postorder's slots,
+            // even when two warm trials share the immutable class layout.
+            const auto tips = kernel.taxa.size();
+            const bool whole_tree = workers == 4 && tips >= 8192 && tips <= 16384 &&
+                tree.nodes.size() == 2 * tips - 1 && first->classes.root_classes.size() >= 512 &&
+                !MemoryBudget::current() && !detail::CpuBudget::cpu_limited();
+            first->projected_dna = first->projected_dna && (first->frontier_end || whole_tree) &&
+                native_avx20_available();
 #endif
 #endif
             if (second) second->defer_scaling = first->defer_scaling;

@@ -605,7 +605,11 @@ void forest_trials(aioi::Datatype datatype) {
         add(state,p.free_rate_weights);
         return state;
     };
-    if(run(1)!=run(8)) throw std::runtime_error("Parallel FreeRate forest changed the fitted state");
+    const auto serial = run(1);
+    if(serial!=run(8)) throw std::runtime_error("Parallel FreeRate forest changed the fitted state");
+    // Four DNA workers each traverse the whole tree without a frontier.
+    // Compare both deferred and warm fits with the ordinary four-rate rows.
+    if(dna && serial!=run(4)) throw std::runtime_error("Single-band GTR fit changed the fitted state");
 
     // Give two tied identity categories nonempty intersections at the root.
     // Include a duplicated pattern, a multi-state intersection and a late
@@ -624,6 +628,10 @@ void forest_trials(aioi::Datatype datatype) {
     report.alignment.columns += 5;
     auto probe = [&](unsigned workers) {
         aioi::SubstitutionParameters p;
+        if (dna) {
+            p.frequencies = {.17, .23, .29, .31};
+            p.exchangeabilities = {.7, 2.1, .4, 1.3, 3.2, 1.};
+        }
         p.free_rate_rates = {0., 0., .25, 1.};
         p.free_rate_weights = {2., 3., 1., 1.};
         aioi::SequenceLikelihood seq(report.alignment, aioi::make_substitution(report.model, datatype, p), true, true);
@@ -645,12 +653,17 @@ void forest_trials(aioi::Datatype datatype) {
             if (fit.fit_sequence(trial, score, used, 1) || used != 1 || !std::isfinite(score.sequence) ||
                 p.free_rate_rates[0] != 0 || p.free_rate_rates[1] != 0)
                 throw std::runtime_error("Identity probe lost a category or budget stop");
+            if (dna && aioi::detail::warm_r4_trial_environment() &&
+                (!seq.model_fit_pattern_classes_used() || seq.model_fit_workers_used() != workers))
+                throw std::runtime_error("GTR probe missed the requested class workers");
             add(state, score.sequence);
             add(state, p.free_rate_weights);
         }
         return state;
     };
-    if (probe(1) != probe(8)) throw std::runtime_error("FreeRate identity or log fallback changed the fit");
+    const auto ordinary = probe(1);
+    if (ordinary != probe(8)) throw std::runtime_error("FreeRate identity or log fallback changed the fit");
+    if (dna && ordinary != probe(4)) throw std::runtime_error("Single-band GTR identity or log fallback changed the fit");
 }
 void large_dna_topology_pattern_pairs() {
     constexpr unsigned tips=4096,sites=256;
