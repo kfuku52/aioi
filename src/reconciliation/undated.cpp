@@ -182,7 +182,7 @@ struct UndatedDtl::Impl {
         std::vector<std::size_t> depth, subtree_begin, subtree_end;
         std::vector<std::size_t> recipient_count;
         std::vector<double> branch_weights;
-        bool complete_detection=true;
+        bool complete_detection=true,unique_postorder=true;
         NodeId lca(NodeId a,NodeId b) const {
             while(depth[a]>depth[b]) a=*species.nodes[a].parent;
             while(depth[b]>depth[a]) b=*species.nodes[b].parent;
@@ -200,8 +200,13 @@ struct UndatedDtl::Impl {
             for(double w:branch_weights) if(!(w>=0&&std::isfinite(w))) invalid("Undated branch weights must be finite and nonnegative");
             TimingScope timing(TimingPhase::dtl_context);
             left_child.assign(s.nodes.size(),s.nodes.size());right_child=left_child;
+            // Public Tree objects can have repeated or unreachable nodes. Use
+            // the as-yet unfilled counts to check for a permutation once.
             recipient_count.resize(s.nodes.size());
-            for(auto id:order) if(!s.nodes[id].leaf()) {
+            unique_postorder=order.size()==s.nodes.size();
+            for(auto id:order) {
+                if(++recipient_count[id]!=1) unique_postorder=false;
+                if(s.nodes[id].leaf()) continue;
                 if(s.nodes[id].children.size()!=2) unsupported("Undated DTL requires binary species tree");
                 left_child[id]=s.nodes[id].children[0];right_child[id]=s.nodes[id].children[1];
                 forks.push_back({id,left_child[id],right_child[id]});
@@ -1051,7 +1056,12 @@ struct UndatedDtl::Impl {
         }
         ++statistics.triangular;
         timing_count(TimingCounter::dtl_triangular_solves);
-        std::vector<double> result(n);
+        // The RHS belongs to this solve. In a tree each slot is read once
+        // before its solution is needed by its parent. Keep distinct storage
+        // for non-tree layouts, where a slot may be revisited or never set.
+        std::vector<double> separate;
+        if(!context->unique_postorder) separate.resize(n);
+        auto& result=context->unique_postorder?source:separate;
         double solve_residual=0,norm=0;
         for(auto i:order) {
             // Both children already have their final values in postorder,
@@ -1061,16 +1071,18 @@ struct UndatedDtl::Impl {
             if(fork)
                 children=left[i]*result[context->left_child[i]]+
                          right[i]*result[context->right_child[i]];
-            double numerator=source[i];
+            const double rhs=source[i];
+            double numerator=rhs;
             if(fork) numerator+=children;
             result[i]=numerator/diagonal[i];
-            double residual=diagonal[i]*result[i];
-            if(fork) residual-=children;
-            solve_residual=std::max(solve_residual,std::abs(residual-source[i]));
-            norm=std::max(norm,std::abs(source[i]));
+            double reconstructed=diagonal[i]*result[i];
+            if(fork) reconstructed-=children;
+            solve_residual=std::max(solve_residual,std::abs(reconstructed-rhs));
+            norm=std::max(norm,std::abs(rhs));
         }
         if(solve_residual>1e-10*std::max(norm,1e-100)) throw Error(ExitCode::numerical,"Triangular reconciliation solve residual exceeds tolerance");
-        return result;
+        if(!context->unique_postorder) return separate;
+        return source;
     }
     double combine_counts(Inside& result,const Inside& u,const Inside& v) const {
         result.counts.resize(u.counts.size());
@@ -3615,10 +3627,15 @@ void UndatedDtl::Impl::join_into(const Impl& p,Inside& result,const Inside& u,co
             right_means=vm;
         }
     }
-    if(skip_recipient_means) {
-        // Zero transfer leaves only the duplication product and the direct
-        // speciation term at binary species nodes.
-        for(std::size_t i=0;i<p.n;++i) source[i]=2*p.pd[i]*u.values[i]*v.values[i];
+    if(skip_recipient_means || (p.optimized && p.context->unique_postorder)) {
+        // Compute independent row products in a contiguous pass. Add the
+        // speciation term last, once per fork in the checked layout.
+        if(skip_recipient_means) {
+            for(std::size_t i=0;i<p.n;++i) source[i]=2*p.pd[i]*u.values[i]*v.values[i];
+        } else {
+            for(std::size_t i=0;i<p.n;++i)
+                source[i]=2*p.pd[i]*u.values[i]*v.values[i]+p.pt[i]*(u.values[i]*right_means[i]+v.values[i]*left_means[i]);
+        }
         for(const auto& f:p.context->forks)
             source[f.id]+=p.ps[f.id]*(u.values[f.left]*v.values[f.right]+v.values[f.left]*u.values[f.right]);
     } else {

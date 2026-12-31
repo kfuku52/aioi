@@ -586,12 +586,17 @@ void TreeTransferSolve::solve_impl(std::vector<double>& result,double tolerance,
             }
 #endif
             valid&=std::isfinite(source[id]);norm=std::max(norm,std::abs(source[id]));
-            left_source_[id]=(total_source[l]+total_gain_[l]*total_source[r])/denominator_[id];
-            right_source_[id]=reuse?left_source_[id]:
+            // Finish the fork in registers before publishing its three
+            // sources. Neither child depends on a store to the parent.
+            const long double left=(total_source[l]+total_gain_[l]*total_source[r])/denominator_[id];
+            const long double right=reuse?left:
                 (total_source[r]+total_gain_[r]*total_source[l])/denominator_[id];
-            node_source_[id]=(source[id]+left_[id]*(node_gain_[l]*right_source_[id]+node_source_[l])+
-                right_[id]*(node_gain_[r]*left_source_[id]+node_source_[r]))/diagonal_[id];
-            total_source[id]=node_source_[id]+left_source_[id]+right_source_[id];
+            const long double node=(source[id]+left_[id]*(node_gain_[l]*right+node_source_[l])+
+                right_[id]*(node_gain_[r]*left+node_source_[r]))/diagonal_[id];
+            left_source_[id]=left;
+            right_source_[id]=right;
+            node_source_[id]=node;
+            total_source[id]=node+left+right;
             valid&=std::isfinite(total_source[id]);
         }
     };
@@ -655,12 +660,9 @@ void TreeTransferSolve::solve_impl(std::vector<double>& result,double tolerance,
     // After the subtree sums are formed, the parent consumes both child
     // sums together. Their slots can then hold their incomparable sums.
     auto& sums=node_source_;
-    auto subtotal=[&](NodeId id,bool leaf) {
-        return leaf?static_cast<long double>(result[id]):sums[id];
-    };
+    for(auto id:leaves_) sums[id]=result[id];
     for(const auto& fork:forks_)
-        sums[fork.id]=static_cast<long double>(result[fork.id])+
-            subtotal(fork.left,fork.left_leaf)+subtotal(fork.right,fork.right_leaf);
+        sums[fork.id]=static_cast<long double>(result[fork.id])+sums[fork.left]+sums[fork.right];
     sums[root_]=0;
     long double residual=0;
     auto check_leaf=[&](NodeId id,long double incoming) {
@@ -671,8 +673,8 @@ void TreeTransferSolve::solve_impl(std::vector<double>& result,double tolerance,
     for(auto it=forks_.rbegin();it!=forks_.rend();++it) {
         const auto id=it->id,l=it->left,r=it->right;
         const auto incoming=sums[id];
-        const long double left_incoming=incoming+subtotal(r,it->right_leaf);
-        const long double right_incoming=incoming+subtotal(l,it->left_leaf);
+        const long double left_incoming=incoming+sums[r];
+        const long double right_incoming=incoming+sums[l];
         long double value=static_cast<long double>(diagonal_[id])*result[id]-recipient_[id]*incoming;
         value-=static_cast<long double>(left_[id])*result[l];value-=static_cast<long double>(right_[id])*result[r];
         valid&=std::isfinite(value);

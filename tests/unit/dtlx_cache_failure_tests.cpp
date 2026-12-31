@@ -1,5 +1,6 @@
 // Exercise interrupted LRU insertions and recovery on the same model object.
 #include "aioi/reconciliation.hpp"
+#include "aioi/error.hpp"
 #include "aioi/search.hpp"
 #include "aioi/detail/transfer_handoff.hpp"
 #include <atomic>
@@ -13,12 +14,18 @@ namespace allocation {bool tracking=false;long count=0,fail=-1;}
 namespace allocation {
 std::atomic_bool fail_worker=false;
 const auto coordinator=std::this_thread::get_id();
+std::size_t row_size=0,rows=0;
 }
 void* operator new(std::size_t n) {
     if(n==513*sizeof(double) && allocation::fail_worker &&
        std::this_thread::get_id()!=allocation::coordinator && allocation::fail_worker.exchange(false))
         throw std::bad_alloc();
-    if(allocation::tracking) {++allocation::count;if(allocation::fail==0) throw std::bad_alloc();if(allocation::fail>0)--allocation::fail;}
+    if(allocation::tracking) {
+        ++allocation::count;
+        if(n==allocation::row_size) ++allocation::rows;
+        if(allocation::fail==0) throw std::bad_alloc();
+        if(allocation::fail>0) --allocation::fail;
+    }
     if(auto p=std::malloc(n?n:1)) return p;throw std::bad_alloc();
 }
 void* operator new[](std::size_t n) {return ::operator new(n);}
@@ -29,6 +36,59 @@ void operator delete[](void* p,std::size_t) noexcept {std::free(p);}
 std::string balanced(unsigned a,unsigned b) {
     if(b-a==1)return "g"+std::to_string(a);auto m=(a+b)/2;
     return "("+balanced(a,m)+","+balanced(m,b)+")";
+}
+void check_triangular_rows() {
+    using namespace aioi;
+    const auto species=parse_newick(balanced(0,17)+";",true);
+    QualityResult quality;
+    for(const auto& s:species.leaf_labels()) quality.species[s].detection=.81;
+    UndatedDtl model(species,quality,{{"a","g0"},{"b","g16"}},{.09,0.,.2});
+    const auto u=model.leaf("a"),v=model.leaf("b");
+    const auto expected=model.join(u,v); // Warm the public join's recipient scratch.
+    const auto check=[&](auto produce,const Inside& original) {
+        allocation::row_size=species.nodes.size()*sizeof(double);
+        allocation::rows=0;
+        allocation::count=0;
+        allocation::tracking=true;
+        const auto result=produce();
+        allocation::tracking=false;
+        allocation::row_size=0;
+        if(allocation::rows!=1) throw std::runtime_error("Expected one owned row per triangular solve");
+        if(result.values!=original.values || result.log_scale!=original.log_scale ||
+           result.counts!=original.counts || result.values.data()==original.values.data())
+            throw std::runtime_error("Triangular result lost independent ownership or changed on retry");
+    };
+    check([&]{return model.leaf("a");},u);
+    check([&]{return model.join(u,v);},expected);
+    const auto allocations=allocation::count;
+    for(long point=0;point<allocations;++point) {
+        allocation::fail=point;
+        allocation::tracking=true;
+        bool failed=false;
+        try {model.join(u,v);}
+        catch(const std::bad_alloc&) {failed=true;}
+        allocation::tracking=false;
+        allocation::fail=-1;
+        if(!failed) throw std::runtime_error("Missed triangular join allocation fault");
+        check([&]{return model.join(u,v);},expected);
+    }
+    auto negative=u;
+    for(auto& x:negative.values) x=-x;
+    bool rejected=false;
+    try {model.join(negative,v);}
+    catch(const Error& error) {rejected=error.code()==ExitCode::numerical;}
+    if(!rejected) throw std::runtime_error("Negative triangular inside value accepted");
+    check([&]{return model.join(u,v);},expected);
+
+    // A manually supplied graph can visit one tip twice and omit another
+    // even when its postorder has exactly as many entries as there are nodes.
+    auto repeated=parse_newick("(g0,g1);",true);
+    auto& tips=repeated.nodes[repeated.root].children;
+    tips[1]=tips[0];
+    UndatedDtl graph(repeated,quality,{{"a","g0"},{"b","g1"}},{.09,0.,.2});
+    const auto omitted=graph.leaf("b");
+    if(omitted.values!=std::vector<double>(repeated.nodes.size(),0.))
+        throw std::runtime_error("Unvisited slot retained its triangular RHS");
 }
 // Keep canonical entries disabled so every node of the first root has exactly
 // one directional store, including after the interrupted evaluation is retried.
@@ -138,6 +198,7 @@ void check_handoff_levels() {
     trial(.15,1,false);
 }
 int main() {try {
+    check_triangular_rows();
     check_handoff_levels();
     check_handoff_allocation_recovery();
     check_direction_allocation_recovery();

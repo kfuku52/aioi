@@ -66,8 +66,29 @@ void check_residual_boundary(const aioi::detail::LegacyTreeTransferSolve& refere
     solver.solve_inplace(result,pass);
     expect(exact(result,expected),"Solver missed the first passing tolerance after rollback");
 }
+void check_interleaved_residuals() {
+    // Both leaf/fork orientations occur. In particular the residual must
+    // start from rounded leaf results after other uses of the same scratch.
+    const auto species=reversed_ids(aioi::parse_newick("((A,(B,C)),((D,E),F));",true));
+    const auto n=species.nodes.size();
+    std::vector<double> a(n,.91),l(n,.12),r(n,.07),c(n,.003),rhs(n);
+    for(std::size_t i=0;i<n;++i) rhs[i]=(i%2 ? -1. : 1.)/(i+1.);
+    aioi::detail::TreeTransferSolve solver(species,a,l,r,c);
+    aioi::detail::LegacyTreeTransferSolve reference(species,a,l,r,c);
+    const auto expected=reference.solve(rhs,1e-12);
+    for(unsigned i=0;i<2;++i) {
+        const auto witness=solver.positive_witness(1e-12);
+        solver.solve_transposed(witness);
+        check_residual_boundary(reference,solver,rhs,expected);
+        std::vector<double> zeros(n,-0.);
+        const auto empty=reference.solve(zeros,1e-12);
+        solver.solve_inplace(zeros,1e-12);
+        expect(exact(zeros,empty),"Previous solve leaked into a zero RHS");
+    }
+}
 }
 int main() {try {
+    check_interleaved_residuals();
     std::mt19937_64 rng(2026101607);std::uniform_real_distribution<double> uniform(0,1);
     for(unsigned leaves:{1U,2U,4U,8U,32U,64U,128U,1000U}) for(bool ladder:{false,true}) for(bool reverse:{false,true}) {
         const auto parsed=ladder&&leaves>128?native_ladder(leaves):aioi::parse_newick(tree(0,leaves,ladder)+";",true);
