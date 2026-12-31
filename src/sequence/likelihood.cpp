@@ -4546,28 +4546,30 @@ struct SequenceLikelihood::FixedModelFit::Workspace {
     // Unlike the shared-root evaluator, it must never sum subtree totals
     // or normalize categories separately. Keep only the observation plan
     // across trials. Every projected vector is overwritten after install.
-    std::vector<PatternBand::Layout::ClassId> scale_classes;
     std::vector<double> flat_scales;
 
     Workspace() : workers(1), recover_lane_resources(false), persistent_category_workers(false) {}
 
     bool prepare_flat(const Tree& tree, const Impl& kernel) {
         const auto sites = kernel.patterns.masks.size();
-        scale_classes.reserve(sites * (kernel.taxa.size() - 1));
         auto layout = std::make_shared<PatternBand::Layout>(
-            tree, kernel.patterns.masks, kernel.taxa, &scale_classes);
+            tree, kernel.patterns.masks, kernel.taxa, true);
         std::size_t rows = 0;
         for (const auto& node : layout->nodes) rows += node.children.size();
         // On a comb almost every internal row can be unique. Avoid the
         // indexed gathers unless they remove at least half the rows.
-        if (!rows || rows > scale_classes.size() / 2) return false;
+        if (!rows || rows > layout->scale_classes.size() / 2) return false;
         // Upload LG root rows directly in BEAGLE pattern order. Interning
         // gives consecutive first-occurrence IDs, so this requires unique
         // root patterns, as supplied by global pattern compression.
         if (kernel.substitution.states == 20 && layout->nodes[tree.root].size() != sites) return false;
-        flat_scales.resize(sites);
-        first.emplace(tree, kernel, kernel.patterns.masks, true, std::move(layout));
+        attach_flat(tree, kernel, std::move(layout));
         return true;
+    }
+
+    void attach_flat(const Tree& tree, const Impl& kernel, std::shared_ptr<const PatternBand::Layout> layout) {
+        flat_scales.resize(kernel.patterns.masks.size());
+        first.emplace(tree, kernel, kernel.patterns.masks, true, std::move(layout));
     }
 
     // Match the pinned CPU4 expression, including contraction of its
@@ -4631,7 +4633,7 @@ struct SequenceLikelihood::FixedModelFit::Workspace {
         const auto& model = kernel.substitution;
         const auto& layout = first->classes;
         auto& slots = first->serial.slots;
-        const auto* indices = scale_classes.data();
+        const auto* indices = layout.scale_classes.data();
         std::fill(flat_scales.begin(), flat_scales.end(), 0.);
         for (const auto id : layout.order) {
             const auto& node = tree.nodes[id];
@@ -5577,13 +5579,14 @@ SequenceLikelihood::FixedModelFit::FixedModelFit(SequenceLikelihood& owner, cons
                      kernel.patterns.weights.size() >= 16)) &&
                    kernel.patterns.weights.size() <= std::numeric_limits<std::uint32_t>::max();
 #if AIOI_APPLE_ARM64_CLANG21_RELEASE && AIOI_ORDERED_R4
-    // Memoize only the ordinary serial CPU fit. The opt-in compact mode
-    // has a different normalization and scalar refinement schedule.
+    // Below 250 tips each model trial is serial even when several trials
+    // run together. Leave the medium-tree site partitions and the opt-in
+    // normalization and scalar refinement schedule unchanged.
     const bool flat_lg = flat_scales && model.base == "LG" && kernel.substitution.states == 20 &&
         !kernel.adaptive_model_fit_classes && kernel.synchronous_neon20;
     if (!use_classes_ && (flat_lg || (flat_dna && kernel.synchronous_scalar_dna && kernel.substitution.states == 4)) &&
         kernel.handle >= 0 && !kernel.fixed_root &&
-        kernel.fit_threads_requested == 1 && !kernel.block_patterns && !tree.unrooted &&
+        (kernel.fit_threads_requested == 1 || kernel.taxa.size() < 250) && !kernel.block_patterns && !tree.unrooted &&
         !MemoryBudget::current() && !detail::CpuBudget::cpu_limited() && ordered_scale_group_environment() &&
         model.asrv == "free-rate" && model.categories == 4 && !model.invariant &&
         kernel.substitution.free_rate && kernel.substitution.rates.size() == 4 &&
@@ -5790,7 +5793,7 @@ std::size_t SequenceLikelihood::FixedModelFit::trial_width(unsigned requested,bo
     const bool independent_primary=use_independent_gradient_trials();
     const bool gtr_band_trials=use_parallel_gtr_band_trials();
     if(!serial_trials && !arm_trials && !independent_primary && !gtr_band_trials &&
-       ((!beagle_bands_ && !workspace_) ||
+       ((!beagle_bands_ && (!workspace_ || !use_classes_)) ||
         (kernel.fit_threads_requested<16 && !use_parallel_serial_classes() && !category_trials))) return 0;
     const auto lane_width=independent_primary || gtr_band_trials ? 4u : arm_trials ? 2u :
                           beagle_bands_ ? kernel.model_fit_workers :
@@ -5810,6 +5813,12 @@ std::size_t SequenceLikelihood::FixedModelFit::trial_width(unsigned requested,bo
                 return 0;
             }
         }
+#if AIOI_APPLE_ARM64_CLANG21_RELEASE && AIOI_ORDERED_R4
+        // An unscreened fit may start with a gradient. Build at most one
+        // observation map before launching the trial team.
+        if(serial_trials && workspace_ && !workspace_->first &&
+           !workspace_->prepare_flat(tree_,kernel)) workspace_.reset();
+#endif
         auto group=std::make_unique<TrialLanes>(width,independent_primary);
         std::shared_ptr<const PatternBand::Layout> gradient_layout;
         std::shared_ptr<const FixedRootPartials> trial_partials;
@@ -5850,6 +5859,14 @@ std::size_t SequenceLikelihood::FixedModelFit::trial_width(unsigned requested,bo
                     // Scalar and line-search trials keep their site bands.
                     replica.fit->workspace_=std::make_unique<Workspace>(tree_,state,4,true,true,gradient_layout);
                     gradient_layout=replica.fit->workspace_->first->layout;
+#if AIOI_APPLE_ARM64_CLANG21_RELEASE && AIOI_ORDERED_R4
+                } else if(serial_trials) {
+                    // Respect each handle's CPU capabilities. The local
+                    // scaling sums and all numeric rows stay lane-private.
+                    if(!workspace_) replica.fit->workspace_.reset();
+                    else if(replica.fit->workspace_)
+                        replica.fit->workspace_->attach_flat(tree_,state,workspace_->first->layout);
+#endif
                 } else if(workspace_ && (workspace_->workers==1 || category_trials)) {
                     // A stencil shares observations and tree shape. Matrices,
                     // scaling and pruning buffers belong to each trial.

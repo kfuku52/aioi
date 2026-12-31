@@ -21,8 +21,10 @@
 namespace {
 std::atomic<long> fail_after{-1};
 std::atomic<std::size_t> fail_size{0};
+std::atomic<std::size_t> count_size{0}, allocations{0}, refuse_match{0};
 }
 void* operator new(std::size_t n) {
+    if(n && n==count_size.load() && ++allocations==refuse_match.load()) throw std::bad_alloc();
     if(n && n==fail_size.load()) {fail_size=0;throw std::bad_alloc();}
     if(fail_after.load()>=0&&fail_after.fetch_sub(1)==0) {fail_after=-1;throw std::bad_alloc();}
     if(auto* p=std::malloc(n?n:1)) return p;
@@ -117,6 +119,39 @@ bool flat_fit_recovery(bool protein,bool dna_projected=false) {
     catch(const aioi::Error& e) {rejected=e.code()==aioi::ExitCode::input;}
     if(!rejected || used!=1 || fit()!=baseline || projected!=used_plan)
         throw std::runtime_error("Invalid transition did not propagate or recover");
+    if(protein && used_plan) {
+        // A warm gradient can create replicas before the first scalar
+        // trial. Their flat-scale maps must have a single owner.
+        data.sites=data.columns=1621;
+        for(unsigned tip=0;tip<16;++tip) {
+            auto& row=data.masks[std::string(1,static_cast<char>('a'+tip))];
+            row.clear();
+            for(unsigned site=0;site<data.sites;++site)
+                row.push_back(std::uint64_t{1}<<((site>>(4*(tip/4)))%16));
+        }
+        const auto refit=[&](bool reject_replica) {
+            aioi::SequenceLikelihood team(data,model,true,true);
+            team.set_model_fit_workers(4);
+            aioi::SearchModel grouped{team};
+            aioi::SubstitutionParameters parameters;
+            aioi::ParameterEstimator fitter(report,{},"uniform",true,false,parameters,rates,none,grouped);
+            auto score=aioi::score_tree(tree,team,nullptr,0);
+            used=0;
+            allocations=0;
+            // Keep the owner's root row. Refuse the first replica's row.
+            refuse_match=reject_replica?2:0;
+            count_size=reject_replica ? 4*model.states*data.sites*sizeof(double) : 15*data.sites*sizeof(std::uint32_t);
+            fitter.fit_sequence(tree,score,used,17,false);
+            count_size=0;
+            if(allocations!=(reject_replica?2u:1u) || used!=17 ||
+               team.model_fit_workers_used()!=(reject_replica?1u:4u) || team.evaluate(tree)!=score.sequence)
+                throw std::runtime_error("Flat trial replicas failed to share the scale map or recover a refused row");
+            return std::tuple{score.sequence,parameters.free_rate_rates,parameters.free_rate_weights};
+        };
+        const auto team_result=refit(false);
+        if(refit(true)!=team_result || refit(false)!=team_result)
+            throw std::runtime_error("Replica allocation refusal changed the fit");
+    }
     return used_plan;
 }
 void single_tip_checks() {

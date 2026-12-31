@@ -104,7 +104,7 @@ void check_flat_screen(bool protein) {
     }
 }
 
-void check_flat_fit(bool protein, unsigned patterns, bool ladder, std::size_t budget, unsigned tips=32) {
+void check_flat_fit(bool protein, unsigned patterns, bool ladder, std::size_t budget, unsigned tips=32, unsigned workers=1) {
     auto tree=aioi::parse_newick(shape(0,tips,ladder)+";",false);
     for(auto id:aioi::postorder(tree)) if(id!=tree.root)
         tree.nodes[id].length=id%11==0?0.:id%13==0?1e-12:.03+.001*id;
@@ -139,6 +139,7 @@ void check_flat_fit(bool protein, unsigned patterns, bool ladder, std::size_t bu
     // Both owners use identical transition arithmetic. The unshared
     // owner always does full-width CPU pruning for the trial order.
     aioi::SequenceLikelihood reference(data,model,true,false),candidate(data,model,true,true);
+    candidate.set_model_fit_workers(workers);
     expect(candidate.pattern_count()==patterns,"Unexpected global pattern count");
     auto run=[&](aioi::SequenceLikelihood& engine,auto& parameters,bool initial) {
         aioi::SearchModel search{engine};
@@ -437,6 +438,11 @@ int main() {try {
     }
     check_flat_fit(true,83,false,1,15);
     check_flat_fit(true,83,false,9,16);
+    // Cross the independent trial threshold with a compressible layout.
+    // Cover an odd budget, an unscreened refit and a reordered root.
+    check_flat_fit(false,4096,false,33,32,4);
+    check_flat_fit(true,827,false,33,32,8);
+    check_flat_fit(true,131,false,17,32,2);
     check_ordered_parallel_model_trials(false);
     check_ordered_parallel_model_trials(true);
     check_ordered_parallel_model_trials(false,253);

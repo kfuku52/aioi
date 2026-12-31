@@ -30,11 +30,15 @@ struct FixedModelPatternClasses {
     std::vector<NodeClasses> nodes;
     std::vector<std::size_t> slot_sizes;
     std::vector<ClassId> root_classes;
+    // Like the child pairs, this map depends only on the fixed tree and
+    // observations. Flat-scale trials share it across independent models.
+    std::vector<ClassId> scale_classes;
 
     FixedModelPatternClasses(const Tree& tree, std::span<const std::vector<std::uint64_t>> masks,
                              const std::map<std::string, std::size_t>& taxa,
-                             std::vector<ClassId>* scale_classes = nullptr)
+                             bool flat_scales = false)
         : order(postorder(tree)), nodes(tree.nodes.size()) {
+        if (flat_scales) scale_classes.reserve(masks.size() * (taxa.size() - 1));
         std::vector<std::size_t> available;
         std::vector<std::vector<ClassId>> site_classes;
         std::unordered_map<std::uint64_t, ClassId> classes;
@@ -99,8 +103,8 @@ struct FixedModelPatternClasses {
                 }
                 // Flat log scales are added in internal postorder for every
                 // global pattern, even when several use the same local row.
-                if (scale_classes)
-                    scale_classes->insert(scale_classes->end(), destination.begin(), destination.end());
+                if (flat_scales)
+                    scale_classes.insert(scale_classes.end(), destination.begin(), destination.end());
                 available.push_back(left);
                 available.push_back(right);
             }
