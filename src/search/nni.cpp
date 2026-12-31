@@ -63,6 +63,26 @@ JointScore score_tree(const Tree& tree,SequenceLikelihood& sequence,const Reconc
 }
 
 namespace {
+// The ML caller supplies the parsed model. Four stored categories alone
+// cannot distinguish GTR+R4 from a mixture with an invariant category.
+bool medium_x1_dna(const SearchModel& model,const SearchOptions& options,std::size_t taxa) {
+    if(taxa>600 || !options.spr_batching || !model.free_rate_line ||
+       !(model.eta>0.) || model.eta_penalty!=0. || model.eta_precision!=0. ||
+       options.inside_cache.bytes!=InsideCacheLimits{}.bytes ||
+       options.inside_cache.entries!=InsideCacheLimits{}.entries ||
+       options.root_cache.bytes!=RootCacheLimits{}.bytes ||
+       options.root_cache.entries!=RootCacheLimits{}.entries) return false;
+    const auto& spec=model.free_rate_line->model;
+    if(spec.base!="GTR" || spec.asrv!="free-rate" || spec.categories!=4 || spec.invariant) return false;
+    const auto* dtl=dynamic_cast<const UndatedDtl*>(model.reconciliation);
+    // Restrict this extension to the 24-species dense graft backend.
+    // supports() excludes zero transfer. Biological extinction stays zero
+    // without loss even when detection is incomplete.
+    return dtl && typeid(*dtl)==typeid(UndatedDtl) && dtl->extinction().size()==2*24-1 &&
+        detail::SprDtlNeighborhood::supports(*dtl) &&
+        std::ranges::any_of(dtl->biological_extinction(),[](double e){return e>0.;});
+}
+
 // Candidate scores are computed one move at a time on the same tree. Two
 // five-node neighborhoods with no common node can be edited in either order.
 std::vector<NniMove> disjoint_nnis(const Tree& tree,std::vector<std::pair<double,NniMove>>& improving) {
@@ -1826,6 +1846,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         std::size_t streamed_spr_prefix=0;
         bool recheck_small_spr_ranks=false;
         bool ordinary_lg_replay=false;
+        bool streamed_x1_dna=false;
         bool invalid_streamed_score=false;
         const auto component_refinements=std::min<std::size_t>(4,options.candidate_refinements);
         const std::array<std::size_t,3> shortlist_limits{
@@ -1878,7 +1899,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         auto evaluate_spr=[&](const CandidateTreeView& candidate,SprMove move,JointScore& score,
                               std::optional<detail::SprSequenceLikelihood>& batch,detail::DtlGraftLikelihood* grafts=nullptr,
                               detail::SprDtlScores* parallel=nullptr, detail::SprNeighborhoodStream* large=nullptr,
-                              detail::SprBoundary* boundary=nullptr) {
+                              detail::SprBoundary* boundary=nullptr,const ReconciliationScore* saved_graft=nullptr) {
             std::optional<double> likelihood;
             if(parallel && prefetch_spr)
                 parallel->prefetch(options.max_evaluations-result.evaluations);
@@ -1890,7 +1911,8 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             }
             std::optional<ReconciliationScore> reconciliation;
             if(grafts && result.evaluations<options.max_evaluations) {
-                reconciliation=grafts->score(move.pruned,move.target,options.max_evaluations-result.evaluations);
+                if(saved_graft) reconciliation=*saved_graft;
+                else reconciliation=grafts->score(move.pruned,move.target,options.max_evaluations-result.evaluations);
                 if(!reconciliation) {stop_cpu();return false;}
                 if(!std::isfinite(reconciliation->log_likelihood)) reconciliation.reset();
             }
@@ -1948,6 +1970,18 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 options.max_evaluations-result.evaluations>=small_spr_minimum &&
                 has_placements(small_spr_minimum);
         };
+        // Full-list replay chooses its backend at the first inherited SPR,
+        // after charging any leading fitted trees against the new budget.
+        auto prepare_ranked_replay=[&](const SprCandidates& replay,auto&& has_placements,
+                                       auto& batch,auto& grafts) {
+            const auto radius=*ranked_spr_radius;
+            recheck_small_spr_ranks=small_spr_has_work(radius,has_placements,true);
+            const auto* dtl=current_large_dtl();
+            const bool lossless=dtl && dtl->can_screen_lossless_spr(current,model.eta);
+            if(can_batch_spr(radius,replay.unrestricted_size(),lossless) || recheck_small_spr_ranks)
+                batch.emplace(current,seq.compressed_patterns(),seq.current_substitution(),radius,options.spr_scoring_workers);
+            grafts=prepare_dtl_grafts(bool(batch),radius,has_placements);
+        };
         std::map<std::size_t,Candidate> fitted_spr;
         auto scan_spr=[&](std::size_t radius, bool learn, bool filter, ProgressWork* rescore=nullptr) {
             std::optional<ProgressPhase> progress_phase;
@@ -1975,10 +2009,12 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 return size ? *size-fitted_spr.size()>=minimum : candidates.has_remaining(minimum);
             };
             const bool use_batches=!rescore || ranked_spr_radius.has_value();
+            bool pending_dna_replay=rescore && streamed_x1_dna;
             const bool small_spr_batch=use_batches && !filter && small_spr_has_work(radius,has_placements,rescore!=nullptr);
             if(keep_ranked) recheck_small_spr_ranks=small_spr_batch;
-            const bool batch_sequence=use_batches && (can_batch_spr(radius,size,lossless_broad) || small_spr_batch);
-            const bool medium_positive_spr=taxa<500 && !(rescore && ordinary_lg_replay) && fit_free_rate &&
+            const bool batch_sequence=use_batches && !pending_dna_replay &&
+                (can_batch_spr(radius,size,lossless_broad) || small_spr_batch);
+            const bool medium_positive_spr=taxa<500 && !pending_dna_replay && !(rescore && ordinary_lg_replay) && fit_free_rate &&
                 (substitution.states==4 || (taxa>=253 && substitution.states==20)) && substitution.rates.size()==4 &&
                 seq.site_block_patterns()==seq.pattern_count() && !MemoryBudget::current() &&
                 size && *size>=8192 && options.max_evaluations-result.evaluations>=8192 &&
@@ -2025,8 +2061,8 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                !lossless_broad && !parallel && !x1_grafts && std::isfinite(original_score))
                 boundary=detail::SprBoundary::make(*large_dtl,options,model.eta,current.nodes.size(),
                     std::min(*size,options.max_evaluations-result.evaluations));
-            const auto make_batch=[&] {
-                if(batch_sequence || parallel || x1_grafts)
+            const auto make_batch=[&](bool graft_batch=false) {
+                if(batch_sequence || parallel || graft_batch)
                     batch.emplace(current,seq.compressed_patterns(),seq.current_substitution(),radius,
                                   parallel?sequence_lanes:options.spr_scoring_workers,
                                   parallel?&parallel->activity():boundary?&boundary->activity():nullptr);
@@ -2045,7 +2081,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                     else lossless=dtl;
                 }
             }
-            if(!lossless) make_batch();
+            if(!lossless) make_batch(bool(x1_grafts));
             std::optional<detail::SprNeighborhoodStream> large;
             if(!filter && nni_scoring_eligible && taxa>=4096 && model.eta==0 && !options.mad_rooting &&
                options.inside_cache.bytes==InsideCacheLimits{}.bytes && options.inside_cache.entries==InsideCacheLimits{}.entries &&
@@ -2142,10 +2178,14 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 !MemoryBudget::current() && std::isfinite(original_score);
             // These passes already use graft scores at the current eta.
             // Enable pruning only after checking the actual projections.
-            const bool guarded=medium && !radius && keep_ranked && options.spr_scoring_workers==8 &&
+            const bool ranked_medium=medium && !radius && keep_ranked && options.spr_scoring_workers==8;
+            const bool x1_dna=ranked_medium && !rescore && size && substitution.states==4 &&
+                full_pattern_r4_spr && std::isfinite(best.score.objective) && medium_x1_dna(model,options,taxa) &&
+                batch->enable_medium_screen();
+            const bool guarded=x1_dna || (ranked_medium &&
                 ((single_dna && model.eta==0) ||
                  (options.spr_batching && small_lg_spr && model.eta>0)) &&
-                batch->enable_medium_screen();
+                batch->enable_medium_screen());
             const bool can_screen=guarded || (medium && options.spr_batching && model.eta==0);
             // Full SPR scans can visit hundreds of millions of placements.
             // Only the rank prefixes, the original exploratory positions and
@@ -2161,7 +2201,8 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 // Below 500 tips the positive LG scan can create its
                 // sequence batch via X1 grafts alone. The old full-list
                 // replay requires independent batch eligibility.
-                ordinary_lg_replay=guarded && !batch_sequence;
+                ordinary_lg_replay=guarded && small_lg_spr && !batch_sequence;
+                streamed_x1_dna=x1_dna;
                 streamed_spr_total=*size;
                 streamed_spr_prefix=ranked.size();
                 if(options.candidate_refinements) {
@@ -2407,7 +2448,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 if(bulk) fixed_scores.reserve(limit);
                 // A root at another eta must never raise the recheck or greedy
                 // threshold. Use the inherited prior and all three live heaps.
-                const bool rounded_bounds=x1_lg_screen || screen_profile;
+                const bool rounded_bounds=x1_lg_screen || screen_profile || x1_dna;
                 detail::SprClade bounds{screen_profile?std::min(original_score,best.score.objective):original_score,prior};
                 if(rounded_bounds && compact_ranked && ready)
                     bounds.ranks=std::array{spr_prefixes[0].front().score.objective,
@@ -2415,6 +2456,23 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 // Match the unfiltered DTL refill width even at the end of a
                 // fully funded neighborhood. The cursor handles short tails.
                 const auto allowance=screen_profile?options.max_evaluations-result.evaluations:remaining;
+                if(x1_dna) {
+                    // Only the canonical cursor charges candidates. Give each
+                    // graft the ordinary remaining budget, even on a short cut.
+                    if(!detail::SprClade::append(*ahead,panel,limit)) {stop_cpu();return false;}
+                    fixed_scores.reserve(limit);
+                    floors.assign(limit,-INFINITY);
+                    for(std::size_t i=0;i<limit;++i) {
+                        const auto m=panel[i];
+                        auto rec=grafts->score(m.pruned,m.target,options.max_evaluations-result.evaluations-i);
+                        if(!rec) {stop_cpu();return false;}
+                        if(bounds.ranks) floors[i]=bounds.floor(rec->log_likelihood);
+                        fixed_scores.push_back(rec);
+                    }
+                    detail::SprClade::protect(floors,ordinal,streamed_spr_prefix,
+                                              exploratory_ordinals,fitted,fitted_spr.end());
+                    return filter_panel(floors);
+                }
                 while(floors.size()<limit) {
                     if(stop_cpu()) return false;
                     if(finite_ranks) {
@@ -2539,13 +2597,17 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                         intervals={};
                         ahead.reset();
                         batch.reset();
-                        std::vector<SprMove>().swap(panel);
-                        if(guarded) {
-                            std::vector<std::optional<ReconciliationScore>>().swap(fixed_scores);
-                            if(zero_edges) zero_edges.emplace(current,seq.compressed_patterns());
+                        // A failed sequence panel can still have a completed
+                        // prefix of DNA grafts. Consume it once, in order.
+                        if(!x1_dna || fixed_scores.empty()) {
+                            std::vector<SprMove>().swap(panel);
+                            if(guarded) std::vector<std::optional<ReconciliationScore>>().swap(fixed_scores);
                         }
+                        if(guarded && zero_edges) zero_edges.emplace(current,seq.compressed_patterns());
                         detail::SprSequenceLikelihood::Filtered().swap(screened);
-                        make_batch();
+                        // Below 500 tips the moved X1 graft workspace can
+                        // have been the only reason for making this batch.
+                        make_batch(x1_dna);
                         from_panel=false;
                     };
                     try {
@@ -2561,6 +2623,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                         fallback();
                     }
                 }
+                const bool retry_graft=x1_dna && !from_panel && readout<fixed_scores.size();
                 const detail::SprIntervals::Hit* hit=nullptr;
                 if(from_panel && intervals.size) {
                     if(next_score<intervals.hits.size() && intervals.hits[next_score].offset==readout) {
@@ -2569,7 +2632,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                             throw Error(ExitCode::numerical,"SPR interval cursor mismatch");
                     } else if(fitted!=fitted_spr.end() && fitted->first==ordinal)
                         throw Error(ExitCode::numerical,"Lost fitted SPR placement");
-                } else if(from_panel) {
+                } else if(from_panel || retry_graft) {
                     if(readout>=panel.size() || panel[readout].pruned!=move.pruned || panel[readout].target!=move.target)
                         throw Error(ExitCode::numerical,"SPR block cursor mismatch");
                 }
@@ -2664,6 +2727,10 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                     // tree path during rescoring.
                     if(!evaluate(candidates.tree(),score)) return false;
                 } else {
+                    if(pending_dna_replay) {
+                        prepare_ranked_replay(candidates,has_placements,batch,grafts);
+                        pending_dna_replay=false;
+                    }
                     detail::SprBoundary* shared=nullptr;
                     if(boundary) {
                         // Fixed scans need no ordinal heap. Every unfiltered
@@ -2675,7 +2742,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                         else if(stop_cpu()) return false;
                     }
                     if(!evaluate_spr(candidates.view(),move,score,batch,grafts.get(),parallel.get(),
-                                     large?&*large:nullptr,shared)) return false;
+                                     large?&*large:nullptr,shared,retry_graft?&*fixed_scores[readout++]:nullptr)) return false;
                 }
                 if(learn) {
                     auto& seen=nearby_scores[move.pruned][direction(move)];
@@ -3191,14 +3258,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                                     if(std::holds_alternative<SprMove>(entry.source) && !--minimum) return true;
                                 return false;
                             };
-                            const bool small_spr_batch=small_spr_has_work(*ranked_spr_radius,has_placements,true);
-                            recheck_small_spr_ranks=small_spr_batch;
-                            const auto* dtl=current_large_dtl();
-                            const bool lossless=dtl && dtl->can_screen_lossless_spr(current,model.eta);
-                            if(can_batch_spr(*ranked_spr_radius,replay->unrestricted_size(),lossless) || small_spr_batch)
-                                batch.emplace(current,seq.compressed_patterns(),seq.current_substitution(),*ranked_spr_radius,options.spr_scoring_workers);
-                            grafts=prepare_dtl_grafts(bool(batch),
-                                *ranked_spr_radius,has_placements);
+                            prepare_ranked_replay(*replay,has_placements,batch,grafts);
                         }
                         // Materialized candidates carry their own fitted branches or
                         // roots. Seek past those and any moves skipped by screening.

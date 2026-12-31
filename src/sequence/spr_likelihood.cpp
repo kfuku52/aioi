@@ -79,7 +79,8 @@ public:
         // every earlier dispatch, even if its thread starts immediately.
         for(std::size_t worker=threads_.size()+1;worker<width;++worker) {
 #ifdef AIOI_TEST_SPR_PANEL_PROBE
-            if(auto* p=panel_test::Probe::active; p && p->fault==panel_test::Probe::threads && worker==4) {
+            // Inject a single launch failure so an ordinary retry can run.
+            if(auto* p=panel_test::Probe::active; p && p->fault==panel_test::Probe::threads && !p->denied && worker==4) {
                 p->denied=true;
                 throw std::system_error(std::make_error_code(std::errc::resource_unavailable_try_again));
             }

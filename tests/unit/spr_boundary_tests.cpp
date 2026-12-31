@@ -12,6 +12,7 @@
 #include <iostream>
 #include <random>
 #include <new>
+#include <tuple>
 
 namespace {
 using namespace aioi;
@@ -147,6 +148,26 @@ void admission(const Fixture& x) {
 
 struct Rank {std::size_t ordinal; JointScore score;};
 using Ranks=std::array<std::vector<Rank>,3>;
+
+void check_ranked(Ranks& ranked,std::vector<Rank>& reference,bool require_tie=false) {
+    for(unsigned k=0;k<3;++k) {
+        // Independent successive stable sorts of the entire unfiltered stream.
+        std::stable_sort(reference.begin(),reference.end(),[k](const Rank& a,const Rank& b) {
+            return candidate_component(a.score,k)>candidate_component(b.score,k);
+        });
+        std::sort(ranked[k].begin(),ranked[k].end(),[k](const Rank& a,const Rank& b) {
+            return candidate_score_precedes(a.score,a.ordinal,b.score,b.ordinal,k);
+        });
+        require(ranked[k].size()==(k?4u:8u),"Short heap");
+        if(require_tie && k==2) require(reference[3].score.reconciliation==reference[4].score.reconciliation,
+                                        "Missing binding reconciliation tie");
+        for(std::size_t j=0;j<ranked[k].size();++j)
+            require(ranked[k][j].ordinal==reference[j].ordinal &&
+                    same(ranked[k][j].score.sequence,reference[j].score.sequence) &&
+                    same(ranked[k][j].score.reconciliation,reference[j].score.reconciliation) &&
+                    same(ranked[k][j].score.objective,reference[j].score.objective),"Lost ranked position");
+    }
+}
 
 // Replay from a new generation. Compare every inherited value and all three
 // stable heaps against a serial cursor, with fitted positions and a short tail.
@@ -463,6 +484,148 @@ void single_dna_conflicts() {
     compare(run(7),run(8));
 }
 
+void medium_x1_ranks(const Fixture& x) {
+    constexpr double eta=.15;
+    UndatedDtl dtl(x.species,x.quality,x.mapping,x.rates);
+    auto grafts=DtlGraftLikelihood::make(dtl,x.tree,8,0,DtlGraftLikelihood::default_workspace_bytes,eta);
+    SequenceLikelihood ordinary(x.data,x.model);
+    const auto incumbent=score_tree(x.tree,ordinary,&dtl,eta).objective;
+    const auto& patterns=ordinary.compressed_patterns();
+    SprSequenceLikelihood dense(x.tree,patterns,x.model,0,8),bounded(x.tree,patterns,x.model,0,8);
+    require(grafts && bounded.enable_medium_screen(),"Missing guarded medium DNA scorer");
+    SprCandidates cursor(x.tree);
+    const auto total=cursor.unrestricted_size().value(),nni=NniCandidates(x.tree).size().value();
+    std::array<std::size_t,4> explore{};
+    for(std::size_t i=0;i<explore.size();++i) explore[i]=i*(total+nni)/4;
+    const std::map<std::size_t,double> fitted;
+    Ranks ranked;
+    std::vector<Rank> reference;
+    std::size_t next=0,dropped=0,contenders=0;
+    // Seed all three heaps, cross an exploratory ordinal and finish with
+    // one target on the last cut. Score every sampled placement both ways.
+    auto check=[&](std::size_t start,std::size_t count) {
+        require(cursor.skip_deferred(start-next)==start-next,"Short DNA rank cursor");
+        auto ahead=cursor;
+        std::vector<SprMove> panel;
+        require(SprClade::append(ahead,panel,count),"Short DNA rank panel");
+        SprClade screen{incumbent,0.};
+        if(start) screen.ranks=std::array{ranked[0].front().score.objective,
+            ranked[1].front().score.sequence,ranked[2].front().score.reconciliation};
+        std::vector<double> floors(count,-INFINITY),reconciliation(count);
+        for(std::size_t j=0;j<count;++j) {
+            const auto m=panel[j];
+            reconciliation[j]=grafts->score(m.pruned,m.target,total-start-j).value().log_likelihood;
+            if(start) floors[j]=screen.floor(reconciliation[j]);
+        }
+        SprClade::protect(floors,start,nni,explore,fitted.begin(),fitted.end());
+        const auto values=bounded.filter(panel,floors).value();
+        require(values.size()==count,"Short DNA rank readout");
+        for(std::size_t j=0;j<count;++j) {
+            const auto i=start+j;
+            require(cursor.next() && cursor.move().pruned==panel[j].pruned &&
+                    cursor.move().target==panel[j].target,"DNA rank cursor drift");
+            const auto m=cursor.move();
+            JointScore score;
+            score.sequence=dense.score(m.pruned,m.target,total-i).value();
+            score.reconciliation=reconciliation[j];
+            score.update_objective();
+            require(std::isfinite(score.objective),"Nonfinite DNA reference");
+            if(values[j]) require(same(*values[j],score.sequence),"Changed DNA midpoint bits");
+            else {
+                require(screen.ranks && std::ranges::find(explore,i+nni)==explore.end() && score.sequence<floors[j] &&
+                        score.objective<incumbent-1.e-6,"Lost exploratory or greedy SPR");
+                for(unsigned k=0;k<3;++k)
+                    require(candidate_component(score,k)<(*screen.ranks)[k]-1.e-6,"Lost DNA rank or tie");
+                ++dropped;
+            }
+            if(score.objective>=incumbent-1.e-6) {
+                score.sequence=ordinary.evaluate(cursor.view());
+                score.reconciliation=dtl.evaluate(cursor.view(),eta).log_likelihood;
+                score.update_objective();
+                ++contenders;
+            }
+            reference.push_back({i,score});
+            if(values[j]) for(unsigned k=0;k<3;++k)
+                keep_candidate_score_prefix(ranked[k],reference.back(),k,k?4:8);
+        }
+        next=start+count;
+    };
+    check(0,8192);
+    check(explore[1]-nni-1024,8192);
+    check(total-1,1);
+    require(dropped && contenders && !cursor.next(),"Incomplete medium DNA rank coverage");
+    check_ranked(ranked,reference);
+}
+
+void medium_x1_search() {
+    Fixture x(400);
+    x.species=parse_newick(balanced(0,24)+";",true);
+    x.quality.species.clear();
+    for(const auto& label:x.species.leaf_labels()) x.quality.species[label].detection=.97;
+    x.rates={.10,.008,.023};
+    std::mt19937 rng(173);
+    x.data.sites=x.data.columns=193;
+    for(unsigned i=0;i<400;++i) {
+        const auto label="g"+std::to_string(i);
+        x.mapping[label]="g"+std::to_string(i*24/400);
+        auto& row=x.data.masks.at(label);
+        row.resize(x.data.sites);
+        for(auto& mask:row) mask=1u<<(rng()%4);
+    }
+    medium_x1_ranks(x);
+
+    // Repeated observations within species produce zero edges, tied
+    // placements and greedy additions. The last block contains one site.
+    x.data.sites=x.data.columns=65;
+    rng.seed(173);
+    for(unsigned i=0;i<400;++i) {
+        auto& row=x.data.masks.at("g"+std::to_string(i));
+        row.resize(x.data.sites);
+        for(unsigned j=0;j<row.size();++j) row[j]=rng()%4==0?15u:1u<<(i*24/400==j%24);
+    }
+    auto run=[&](Probe::Fault fault) {
+        const auto spec=parse_model("GTR+R4",Datatype::dna);
+        SubstitutionParameters parameters;
+        const FreeRateLine line{spec,parameters};
+        SequenceLikelihood seq(x.data,x.model);
+        UndatedDtl dtl(x.species,x.quality,x.mapping,x.rates);
+        SearchModel model{seq,&dtl,.15,{},{}};
+        model.free_rate_line=&line;
+        model.fit_sequence_parameters=[](const auto&,auto&,auto&,auto){return true;};
+        auto options=x.options;
+        options.optimize_branches=options.spr_batching=true;
+        options.spr_expand_on_stall=options.spr_adaptive_fitting=true;
+        options.nni_batching=false;
+        options.candidate_refinements=2;
+        options.branch_iterations=1;
+        options.max_rounds=7;
+        options.max_evaluations=1'000'000;
+        TimingSession timing(true);
+        Probe probe(fault,x.tree.nodes.size(),seq.pattern_count());
+        auto result=search_joint(x.tree,model,options);
+        const auto count=[&](TimingCounter k){return timing.counters()[static_cast<std::size_t>(k)];};
+        const auto drops=count(TimingCounter::spr_dominated_bounds);
+        const auto group=[](const std::string& step){return step.find("\"spr-batch\"")!=std::string::npos;};
+        require(probe.denied==(fault!=Probe::none) && (drops>0)==(fault==Probe::none) && result.completed_neighborhoods &&
+                result.spr_scoring_workers_used==8 && std::ranges::any_of(result.trace,group) &&
+                count(TimingCounter::dtl_graft_scores) && count(TimingCounter::spr_impossible_sequences),
+                "Missing grouped X1 DNA scan, pruning or allocation fallback");
+        return std::tuple{std::move(result),generated(),count(TimingCounter::dtl_graft_scores),
+                          count(TimingCounter::spr_impossible_sequences)};
+    };
+    // Denying the scale table keeps the original full list. A thread
+    // failure occurs later, after the seed panel has already scored grafts.
+    const auto [full,placements,grafts,conflicts]=run(Probe::scales);
+    for(auto fault:{Probe::none,Probe::threads}) {
+        const auto [bounded,charged,scored,zeros]=run(fault);
+        compare(full,bounded);
+        require(placements==charged && grafts==scored && conflicts==zeros &&
+                full.stop_reason==bounded.stop_reason && full.budget_exhausted==bounded.budget_exhausted &&
+                full.branch_updates==bounded.branch_updates && full.rescue_candidates==bounded.rescue_candidates &&
+                full.completed_rounds==bounded.completed_rounds,"Grouped X1 DNA accounting changed");
+    }
+}
+
 // Exercise the same factory used after a fit, including unsupported and
 // numerically unsafe rate generations. None may supply pruning thresholds.
 void clade_guards(const Fixture& x) {
@@ -740,21 +903,7 @@ void clade_replay(const Fixture& x,bool ranges=false) {
         }
         require(dropped && protected_count==6 && (mask.empty() || affected),
                 "Missing ranked drops or replay protections");
-        for(unsigned k=0;k<3;++k) {
-            // Independent successive stable sorts of the entire unfiltered stream.
-            std::stable_sort(reference.begin(),reference.end(),[k](const Rank& a,const Rank& b) {
-                return candidate_component(a.score,k)>candidate_component(b.score,k);
-            });
-            std::sort(ranked[k].begin(),ranked[k].end(),[k](const Rank& a,const Rank& b) {
-                return candidate_score_precedes(a.score,a.ordinal,b.score,b.ordinal,k);
-            });
-            require(ranked[k].size()==(k?4u:8u),"Short heap");
-            if(high && k==2) require(reference[3].score.reconciliation==reference[4].score.reconciliation,
-                                    "Missing binding reconciliation tie");
-            for(std::size_t j=0;j<ranked[k].size();++j)
-                require(ranked[k][j].ordinal==reference[j].ordinal &&
-                        same(ranked[k][j].score.objective,reference[j].score.objective),"Lost ranked position");
-        }
+        check_ranked(ranked,reference,high);
     }
 }
 
@@ -2278,6 +2427,7 @@ int main() try {
     native_lg_controls();
     native_lg_panel(x);
     single_dna_conflicts();
+    medium_x1_search();
     clade_guards(x);
     clade_hierarchy(x);
     clade_replay(x);
