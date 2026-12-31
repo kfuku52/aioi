@@ -122,7 +122,7 @@ replay_previous(limited budget_exhausted "${PREVIOUS_BUILD}" "${fits}/limited.ru
 file(READ "${fits}/mixed-dtx.run.json" fit)
 string(JSON missing REMOVE "${fit}" support_fit_sha256)
 string(JSON stripped REMOVE "${missing}" outputs support_sampling)
-string(JSON future SET "${fit}" software_version "\"0.1.78-dev\"")
+string(JSON future SET "${fit}" software_version "\"0.1.79-dev\"")
 string(JSON malformed SET "${fit}" software_version "\"0.1.076-dev\"")
 string(JSON mislabeled SET "${fit}" software_version "\"0.1.75-dev\"")
 string(JSON legacy SET "${stripped}" software_version "\"0.1.75-dev\"")
