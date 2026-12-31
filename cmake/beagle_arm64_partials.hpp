@@ -123,27 +123,40 @@ inline bool dna_identity_states(float*, const int*, const float*, const float*, 
     return false;
 }
 
-// One lane accumulates the even terms, the other the odd terms. These are
-// the two independent sums used by the pinned generic BEAGLE kernel.
-template<int Sites, bool FixedRight = false>
-inline void protein_partial_tile(double* dest, const double* left, const double* right,
-                                 const double* lm, const double* rm) {
-    for (int parent = 0; parent < 20; ++parent) {
-        const double* lrow = lm + parent * 21;
-        const double* rrow = rm + parent * 21;
-        float64x2_t ls[Sites]{}, rs[Sites]{};
+// Reuse each partial across parent states and each coefficient across
+// sites. Keep even and odd children in separate lanes, as in CPU-Double.
+// The plugin has a padding column for a missing tip. The fit uses stride 20.
+template<int Sites, int Parents, int Stride, class Emit>
+inline void protein_project_tile(const double* rows, const double* matrix, Emit emit) {
+    static_assert(20 % Parents == 0, "A tile must cover complete parent groups");
+    for (int parent = 0; parent < 20; parent += Parents) {
+        float64x2_t sums[Sites][Parents]{};
         for (int child = 0; child < 20; child += 2) {
-            const auto a = vld1q_f64(lrow + child);
-            const auto b = vld1q_f64(rrow + child);
             for (int k = 0; k < Sites; ++k) {
-                ls[k] += a * vld1q_f64(left + k * 20 + child);
-                if (!FixedRight) rs[k] += b * vld1q_f64(right + k * 20 + child);
+                const auto values = vld1q_f64(rows + k * 20 + child);
+                for (int p = 0; p < Parents; ++p)
+                    sums[k][p] += vld1q_f64(matrix + (parent + p) * Stride + child) * values;
             }
         }
         for (int k = 0; k < Sites; ++k)
-            dest[k * 20 + parent] = vaddvq_f64(ls[k]) *
-                (FixedRight ? right[k * 20 + parent] + 0. : vaddvq_f64(rs[k]));
+            for (int p = 0; p < Parents; ++p)
+                emit(k, parent + p, vaddvq_f64(sums[k][p]));
     }
+}
+
+template<int Sites, bool FixedRight = false>
+inline void protein_partial_tile(double* dest, const double* left, const double* right,
+                                 const double* lm, const double* rm) {
+    // The CPU plugin checks that dest aliases neither input. Use that
+    // space for the left projection while the right one is computed.
+    protein_project_tile<Sites, 4, 21>(left, lm, [&](int k, int p, double sum) {
+        const int i = k * 20 + p;
+        dest[i] = FixedRight ? sum * (right[i] + 0.) : sum;
+    });
+    if (!FixedRight)
+        protein_project_tile<Sites, 4, 21>(right, rm, [&](int k, int p, double sum) {
+            dest[k * 20 + p] *= sum;
+        });
 }
 
 inline bool protein_partials(double* dest, const double* left, const double* right,
@@ -155,16 +168,15 @@ inline bool protein_partials(double* dest, const double* left, const double* rig
         const auto* matrix = fixed_left ? rm : lm;
         const auto* identity = fixed_left ? lm : rm;
         std::size_t offset = 0;
-        for (; patterns >= 8; patterns -= 8, offset += 8 * 20)
-            protein_partial_tile<8, true>(dest + offset, x + offset, y + offset, matrix, identity);
+        for (; patterns >= 4; patterns -= 4, offset += 4 * 20)
+            protein_partial_tile<4, true>(dest + offset, x + offset, y + offset, matrix, identity);
         for (; patterns > 0; --patterns, offset += 20)
             protein_partial_tile<1, true>(dest + offset, x + offset, y + offset, matrix, identity);
         return true;
     }
-    // Share the same matrix loads across eight independent site patterns.
     std::size_t offset = 0;
-    for (; patterns >= 8; patterns -= 8, offset += 8 * 20)
-        protein_partial_tile<8>(dest + offset, left + offset, right + offset, lm, rm);
+    for (; patterns >= 4; patterns -= 4, offset += 4 * 20)
+        protein_partial_tile<4>(dest + offset, left + offset, right + offset, lm, rm);
     for (; patterns > 0; --patterns, offset += 20)
         protein_partial_tile<1>(dest + offset, left + offset, right + offset, lm, rm);
     return true;
@@ -180,25 +192,17 @@ inline bool protein_partials(float*, const float*, const float*, const float*, c
 template<int Sites>
 inline void protein_state_tile(double* dest, const int* states, const double* partials,
                                const double* tip_matrix, const double* partial_matrix) {
-    for (int parent = 0; parent < 20; ++parent) {
-        const double* row = partial_matrix + parent * 21;
-        float64x2_t sums[Sites]{};
-        for (int child = 0; child < 20; child += 2) {
-            const auto coefficient = vld1q_f64(row + child);
-            for (int k = 0; k < Sites; ++k)
-                sums[k] += coefficient * vld1q_f64(partials + k * 20 + child);
-        }
-        for (int k = 0; k < Sites; ++k)
-            dest[k * 20 + parent] = tip_matrix[parent * 21 + states[k]] * vaddvq_f64(sums[k]);
-    }
+    protein_project_tile<Sites, 4, 21>(partials, partial_matrix, [&](int k, int p, double sum) {
+        dest[k * 20 + p] = tip_matrix[p * 21 + states[k]] * sum;
+    });
 }
 
 inline bool protein_states(double* dest, const int* states, const double* partials,
                            const double* tip_matrix, const double* partial_matrix, int patterns) {
     if(protein_identity_states(dest,states,partials,tip_matrix,partial_matrix,patterns)) return true;
     int site = 0;
-    for (; patterns - site >= 8; site += 8)
-        protein_state_tile<8>(dest + site * 20, states + site, partials + site * 20, tip_matrix, partial_matrix);
+    for (; patterns - site >= 4; site += 4)
+        protein_state_tile<4>(dest + site * 20, states + site, partials + site * 20, tip_matrix, partial_matrix);
     for (; site < patterns; ++site)
         protein_state_tile<1>(dest + site * 20, states + site, partials + site * 20, tip_matrix, partial_matrix);
     return true;

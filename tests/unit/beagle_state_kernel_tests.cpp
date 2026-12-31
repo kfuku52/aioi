@@ -318,7 +318,7 @@ int main() {try {
 #endif
     check_protein_identity_range();
     for(int cats:{1,4,5}) check_dna_states(cats);
-    for(bool vector:{false,true}) for(int patterns:{1,17,119}) for(int cats:{1,5}) {
+    for(bool vector:{false,true}) for(int patterns:{1,4,6,11,17,119}) for(int cats:{1,5}) {
         const long flags=BEAGLE_FLAG_PROCESSOR_CPU|BEAGLE_FLAG_PRECISION_DOUBLE|BEAGLE_FLAG_THREADING_NONE|BEAGLE_FLAG_SCALING_MANUAL|BEAGLE_FLAG_SCALERS_LOG|(vector?BEAGLE_FLAG_VECTOR_AVX:BEAGLE_FLAG_VECTOR_NONE);
         BeagleInstanceDetails info{};int handle=beagleCreateInstance(2,2,1,20,patterns,1,2,cats,1,nullptr,0,flags,flags,&info);
         if(handle<0&&vector&&!require_vector) continue;

@@ -4598,25 +4598,14 @@ struct SequenceLikelihood::FixedModelFit::Workspace {
         }
     }
 
-    // CPU-Double accumulates even and odd input states in separate sums.
-    // Share matrix and partial loads across four rows and five parent states,
-    // with the same reduction for the final one to three rows.
+    // The compact fit projects in place. Finish the entire tile before
+    // overwriting any input needed for the remaining parent states.
     template<unsigned Rows>
     static void project_lg_tile(double* rows, const double* matrix) {
         double out[Rows*20];
-        for (unsigned i = 0; i < 20; i += 5) {
-            float64x2_t sums[Rows][5]{};
-            for (unsigned j = 0; j < 20; j += 2) {
-                for (unsigned k = 0; k < Rows; ++k) {
-                    const auto values = vld1q_f64(rows + 20*k + j);
-                    for (unsigned l = 0; l < 5; ++l)
-                        sums[k][l] += vld1q_f64(matrix + 20*(i+l) + j) * values;
-                }
-            }
-            for (unsigned k = 0; k < Rows; ++k)
-                for (unsigned l = 0; l < 5; ++l)
-                    out[20*k+i+l] = vaddvq_f64(sums[k][l]);
-        }
+        aioi_beagle::protein_project_tile<Rows, 5, 20>(rows, matrix, [&](int k, int p, double sum) {
+            out[k*20+p] = sum;
+        });
         std::copy_n(out, Rows*20, rows);
     }
 

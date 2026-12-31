@@ -348,7 +348,7 @@ int main(int argc,char** argv){
 #elif defined(__aarch64__) && defined(__ARM_NEON)
     check_log_scaling<4>();check_log_scaling<20>();check_dna_identity_range();
 #endif
-for(bool vector:{false,true})for(int patterns:{1,17,119,256})for(int cats:{1,5,9}){
+for(bool vector:{false,true})for(int patterns:{1,4,6,11,17,119,256})for(int cats:{1,5,9}){
   const long flags=BEAGLE_FLAG_PROCESSOR_CPU|BEAGLE_FLAG_PRECISION_DOUBLE|BEAGLE_FLAG_THREADING_NONE|BEAGLE_FLAG_SCALING_MANUAL|BEAGLE_FLAG_SCALERS_LOG|(vector?BEAGLE_FLAG_VECTOR_AVX:BEAGLE_FLAG_VECTOR_NONE);
   BeagleInstanceDetails details{};int instance=beagleCreateInstance(2,3,0,20,patterns,1,2,cats,1,nullptr,0,flags,flags,&details);
   if(instance<0&&vector){if(require_vector)throw std::runtime_error("Required vector resource unavailable");continue;}check(instance);
