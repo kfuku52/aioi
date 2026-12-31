@@ -33,6 +33,7 @@ struct DtlGraftModel {
     NodeId species_root = 0;
     double ascertainment = 0, eta = 0;
     const TreeTransferSolve* factor = nullptr;
+    bool allow_rejoin = false;
 };
 class DtlGraftLikelihood {
   public:
@@ -56,7 +57,7 @@ class DtlGraftLikelihood {
 private:
     static constexpr std::size_t small_max_states = 63;
     static bool workspace_fits(const Tree&, std::size_t species_nodes, unsigned workers, std::size_t radius,
-                               const TreeTransferSolve*, std::size_t budget, bool x1);
+                               std::size_t budget, DtlGraftModel&);
     static std::unique_ptr<DtlGraftLikelihood> build(const Tree&, DtlGraftModel, unsigned workers, std::size_t radius);
 };
 }

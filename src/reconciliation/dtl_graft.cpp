@@ -14,6 +14,7 @@
 #include <future>
 #include <limits>
 #include <map>
+#include <new>
 #include <numeric>
 #include <system_error>
 #include <type_traits>
@@ -21,7 +22,8 @@
 namespace aioi::detail {
 namespace {
 constexpr double impossible = -std::numeric_limits<double>::infinity();
-unsigned graft_lanes(unsigned requested, bool large_x1) {return std::clamp(requested,1u,large_x1?8u:4u);}
+constexpr unsigned max_graft_lanes=8;
+unsigned graft_lanes(unsigned requested, bool large_x1) {return std::clamp(requested,1u,large_x1?max_graft_lanes:4u);}
 std::size_t graft_window(unsigned lanes,bool local_x1) {
     return local_x1 && lanes>1 ? 8u*lanes : lanes;
 }
@@ -72,6 +74,21 @@ private:
     std::vector<InsideRow> direct_, uncle_;
     OutsideRow root_;
     std::vector<OutsideRow> outside_;
+    // Immutable linear forms on the cut's inside row, indexed by target.
+    struct TargetRows {OutsideRow leaf,internal;};
+    std::vector<TargetRows> targets_;
+    struct TargetIndex {NodeId id,group;};
+    std::vector<TargetIndex> by_shape_;
+    bool prepare_rejoins();
+    bool cut_rotations(NodeId,NodeId,unsigned,InsideRow&,InsideRow&,Row&) const;
+    bool same_weights(const OutsideRow& a,const OutsideRow& b) const {
+        for(std::size_t i=0;i<count_;++i) {
+            const double x=a.adjoint[i],y=b.adjoint[i];
+            if(!(x>=0. && y>=0. && std::isfinite(x) && std::isfinite(y))) return false;
+            if(x!=y && (!(x>0. && y>0.) || std::abs(x-y)/std::min(x,y)>1.e-12)) return false;
+        }
+        return true;
+    }
     std::size_t radius_;
     std::vector<NodeId> order_, cuts_;
     std::vector<std::vector<double>> scores_;
@@ -181,8 +198,9 @@ private:
     };
     template<bool Local>
     using DownRows = std::conditional_t<Local,LocalDown,std::vector<const InsideRow*>>;
+    struct RejoinCounts {std::size_t rejoins=0,targets=0;};
     template<bool Local>
-    CutTable<Local,double> score_x1(NodeId,unsigned) const;
+    CutTable<Local,double> score_x1(NodeId,unsigned,RejoinCounts*) const;
     template<bool Local=false>
     InsideRow mixed(NodeId,NodeId,const DownRows<Local>&,NodeId,NodeId,unsigned,bool=false,
                     CutTable<Local,InsideRow>* =nullptr,InsideRow* =nullptr,
@@ -223,7 +241,7 @@ private:
         projected.scale=incoming.scale+normalize(projected.adjoint);
     }
     void outside_child(const OutsideRow&, const InsideRow&, OutsideRow&, unsigned lane, bool project=true) const;
-    std::vector<double> score_cut(NodeId, unsigned lane) const;
+    std::vector<double> score_cut(NodeId, unsigned lane,RejoinCounts&) const;
 };
 
 template<std::size_t Width>
@@ -564,8 +582,98 @@ SprDtlNeighborhood::NniScores DtlGraftWorkspace<Width>::nni_scores() const {
 }
 
 template<std::size_t Width>
+bool DtlGraftWorkspace<Width>::prepare_rejoins() {
+    // Build privately. A clock stop or a failed optional solve must not
+    // expose a partial reference traversal, even on a later retry.
+    std::vector<OutsideRow> weights(inside_.size());
+    std::vector<TargetRows> targets(inside_.size());
+    weights[tree_.root]=root_;
+    const auto visit=[&](NodeId t,unsigned lane) {
+        if(t==tree_.root) return;
+        const auto p=*tree_.nodes[t].parent;
+        const auto& pair=tree_.nodes[p].children;
+        const auto s=pair[pair[0]==t?1:0];
+        // Even a terminal target would be replaced by an internal graft.
+        x1_outside(weights,t,lane);
+        const auto& wt=weights[t];
+        const auto& wp=weights[p];
+        const auto back=[&](const OutsideRow& w,const InsideRow& f,bool project=false) {
+            OutsideRow r;
+            outside_child(w,f,r,lane,project);
+            if(!std::isfinite(r.scale))
+                throw Error(ExitCode::numerical,"Degenerate X1 target projection");
+            return r;
+        };
+        const auto add=[&](OutsideRow& dest,const OutsideRow& term,double factor) {
+            combine(dest.adjoint,dest.scale,term.adjoint,term.scale,factor);
+        };
+        // Pull the two bypasses Wp.S(B(x,Fs),Ft) and Wp.S(direct[p],x)
+        // back to x. Start with the weights for an internal cut.
+        auto& [leaf,internal]=targets[t];
+        internal=back(back(wp,inside_[t],true),inside_[s]);
+        internal.scale+=std::log(weight(t));
+        leaf=back(wp,direct_[p]);
+        leaf.scale+=std::log(model_.eta/4.);
+        add(internal,leaf,1.);
+
+        // Add Wt.S(x,Ft) and each Wt.S(B(x,Fa),Fb). Only the inner
+        // join in a rotation requires the inverse transpose.
+        const auto direct=back(wt,inside_[t]);
+        add(internal,direct,1.-model_.eta);
+        const auto& kids=tree_.nodes[t].children;
+        for(auto b:kids) {
+            const auto a=kids[kids[0]==b?1:0];
+            add(internal,back(back(wt,inside_[b],true),inside_[a]),weight(b));
+        }
+        // A leaf cut doubles the second bypass and, for a cherry,
+        // restores the direct weight to one. Both changes are additive.
+        if(kids.empty()) add(leaf,direct,model_.eta);
+        add(leaf,internal,1.);
+    };
+    if(!traverse(false,visit)) return false;
+    // Group identical inputs to the cut rotations. Shape alone can
+    // hide rounding differences after a reversal of the child order.
+    std::vector<TargetIndex> by_shape;
+    by_shape.reserve(order_.size());
+    for(auto t:order_) if(t!=tree_.root) by_shape.push_back({t,t});
+    std::sort(by_shape.begin(),by_shape.end(),[&](auto a,auto b){return shape_[a.id]<shape_[b.id];});
+    for(std::size_t i=1;i<by_shape.size();++i) {
+        if(CpuBudget::expired()) return false;
+        auto& [t,group]=by_shape[i];
+        const auto last=by_shape[i-1].group;
+        const auto& a=inside_[t];
+        const auto& b=inside_[last];
+        if(shape_[t]==shape_[last] && a.scale==b.scale && a.value==b.value && a.means==b.means) group=last;
+    }
+    outside_=std::move(weights);
+    targets_=std::move(targets);
+    by_shape_=std::move(by_shape);
+    timing_count(TimingCounter::dtl_graft_reference_rows,targets_.size()-1);
+    return true;
+}
+
+template<std::size_t Width>
+bool DtlGraftWorkspace<Width>::cut_rotations(NodeId cut,NodeId t,unsigned lane,InsideRow& result,
+                                           InsideRow& inner,Row& rhs) const {
+    // Sum the two sources S(B(Fa,Ft),Fb) before applying Wt.
+    const auto& kids=tree_.nodes[cut].children;
+    for(unsigned side=0;side<2;++side) {
+        const auto a=kids[side],b=kids[1-side];
+        source(inside_[a],inside_[t],inner.value);
+        factors_[lane].solve_graft_inplace(inner.value);
+        const auto scale=inside_[a].scale+inside_[t].scale+normalize(inner.value)+inside_[b].scale;
+        if(!std::isfinite(scale)) return false;
+        means(inner);
+        source(inner,inside_[b],side?rhs:result.value);
+        if(!side) result.scale=scale+std::log(weight(b));
+        else combine(result.value,result.scale,rhs,scale,weight(b));
+    }
+    return true;
+}
+
+template<std::size_t Width>
 template<bool Local>
-CutTable<Local,double> DtlGraftWorkspace<Width>::score_x1(NodeId cut,unsigned lane) const {
+CutTable<Local,double> DtlGraftWorkspace<Width>::score_x1(NodeId cut,unsigned lane,RejoinCounts* reuse) const {
     const auto parent=*tree_.nodes[cut].parent;
     const auto& arms=tree_.nodes[parent].children;
     const auto other=arms[arms[0]==cut?1:0];
@@ -635,11 +743,16 @@ CutTable<Local,double> DtlGraftWorkspace<Width>::score_x1(NodeId cut,unsigned la
     const auto add=[&](OutsideRow& o,const OutsideRow& v,double factor) {
         combine(o.adjoint,o.scale,v.adjoint,v.scale,factor);
     };
-    const auto dot=[&](const OutsideRow& w,const InsideRow& r) {
+    const auto dot=[&](const OutsideRow& w,const InsideRow& r,double minimum=0.) {
         if (!std::isfinite(w.scale+r.scale)) return impossible;
         double total=0;
         for (std::size_t i=0;i<count_;++i) total+=w.adjoint[i]*r.value[i];
-        return total>0 ? w.scale+r.scale+std::log(total) : impossible;
+        return total>minimum ? w.scale+r.scale+std::log(total) : impossible;
+    };
+    const auto logadd=[](double a,double b) {
+        if (!std::isfinite(a)) return b;
+        if (!std::isfinite(b)) return a;
+        return std::max(a,b)+std::log1p(std::exp(-std::abs(a-b)));
     };
     // Each sibling rotation also needs the inner projection for a
     // grandchild bypass at the next level. Consume it there exactly once.
@@ -656,6 +769,12 @@ CutTable<Local,double> DtlGraftWorkspace<Width>::score_x1(NodeId cut,unsigned la
     // Two equal residual sister subtrees have corresponding scores
     // throughout. Track pairs until the first subtree has been visited.
     std::vector<std::pair<NodeId,NodeId>> mirrors;
+    std::conditional_t<Width==0 && !Local,std::vector<double>,std::nullptr_t> shifts{};
+    const auto mark_children=[&](const auto& pair,double shift) {
+        shifts[pair[0]]=shift;
+        if(shape_[pair[0]]==shape_[pair[1]]) mirrors.emplace_back(pair[1],pair[0]);
+        else shifts[pair[1]]=shift;
+    };
     const auto matched=[&](NodeId a,NodeId b,unsigned side) {
         const auto& x=tree_.nodes[a].children;
         const auto& y=tree_.nodes[b].children;
@@ -686,6 +805,28 @@ CutTable<Local,double> DtlGraftWorkspace<Width>::score_x1(NodeId cut,unsigned la
         stack.pop_back();
         const auto& pair=tree_.nodes[p].children;
         if (pair.empty()) continue;
+        const auto release=[&] {
+            for(auto v:pair) rotated[child(v)]=InsideRow{};
+            if(!readers[p]) outside[p].adjoint=Row{};
+            if(p!=tree_.root && !--readers[g]) outside[g].adjoint=Row{};
+        };
+        // p is already scored. Below p, rotations that skip it depend
+        // on g too. An unchanged subtree at g fixes all sibling and
+        // child-uncle pairs. Each remaining step is nonnegative and
+        // linear in this pair of adjoints with a common scale shift.
+        if constexpr (Width==0 && !Local) if(reuse && p!=tree_.root && down[g]==&inside_[g] && tree_.nodes[p].parent==g) {
+            const auto shift=outside[p].scale-outside_[p].scale;
+            const auto parent_shift=outside[g].scale-outside_[g].scale;
+            if(std::abs(shift-parent_shift)<=1.e-11 &&
+               same_weights(outside[p],outside_[p]) && same_weights(outside[g],outside_[g])) {
+                if(shifts.empty()) shifts.assign(inside_.size(),impossible);
+                mark_children(pair,shift);
+                ++reuse->rejoins;
+                for(auto v:pair) bypass[v].adjoint=Row{};
+                release();
+                continue;
+            }
+        }
         // Only ancestors of this cut have a different child pair.
         InsideRow recomputed;
         const auto& via2=Width==0 && down[p]==&inside_[p] ? direct_[p] :
@@ -694,11 +835,6 @@ CutTable<Local,double> DtlGraftWorkspace<Width>::score_x1(NodeId cut,unsigned la
             source(a,b,rhs.value);
             rhs.scale=a.scale+b.scale;
             return dot(w,rhs);
-        };
-        auto logadd=[](double a,double b) {
-            if (!std::isfinite(a)) return b;
-            if (!std::isfinite(b)) return a;
-            return std::max(a,b)+std::log1p(std::exp(-std::abs(a-b)));
         };
         const auto common=raw_dot(outside[p],via2,*down[cut])+std::log(weight(cut));
         // Each residual grandchild has one uncle. An edited grandparent
@@ -819,11 +955,43 @@ CutTable<Local,double> DtlGraftWorkspace<Width>::score_x1(NodeId cut,unsigned la
                                    common);
             scores[t]=logadd(dot(projected,graft),skip)+label_factor_;
         }
-        if constexpr (Width==0) {
-            for(auto v:pair) rotated[child(v)]=InsideRow{};
-            if(!readers[p]) outside[p].adjoint=Row{};
-            if(p!=tree_.root && !--readers[g]) outside[g].adjoint=Row{};
+        if constexpr (Width==0) release();
+    }
+    if constexpr (Width==0 && !Local) if(!shifts.empty()) {
+        // Propagate a single shift to strict descendants. No reused
+        // message participates in another rejoin test.
+        for(auto it=order_.rbegin();it!=order_.rend();++it)
+            if(shifts[*it]!=impossible && !tree_.nodes[*it].leaf())
+                mark_children(tree_.nodes[*it].children,shifts[*it]);
+        // Only rotations internal to the cut still require solves. Visit
+        // like shapes together so a single pair of solves can serve all
+        // identical targets, each with its own original outside weights.
+        const bool leaf=tree_.nodes[cut].leaf();
+        InsideRow inner,sum;
+        if(!leaf) {inner.value=row();inner.means=row();sum.value=row();}
+        auto last=tree_.root;
+        std::size_t filled=0;
+        // Leave headroom for underflow in either order of evaluation.
+        constexpr double minimum_dot=1.e-100;
+        for(auto [t,group]:by_shape_) {
+            if(shifts[t]==impossible) continue;
+            const auto& r=targets_[t];
+            auto total=dot(leaf?r.leaf:r.internal,inside_[cut],minimum_dot);
+            if(!std::isfinite(total)) return {};
+            if(!leaf) {
+                if(group!=last) {
+                    if(!cut_rotations(cut,t,lane,sum,inner,rhs.value)) return {};
+                    last=group;
+                }
+                const auto term=dot(outside_[t],sum,minimum_dot);
+                if(!std::isfinite(term)) return {};
+                total=logadd(total,term);
+            }
+            scores[t]=total+shifts[t]+label_factor_;
+            if(!std::isfinite(scores[t])) return {};
+            ++filled;
         }
+        reuse->targets+=filled;
     }
     if constexpr (Width==0 && !Local) while(!mirrors.empty()) {
         const auto [dst,src]=mirrors.back();
@@ -837,8 +1005,17 @@ CutTable<Local,double> DtlGraftWorkspace<Width>::score_x1(NodeId cut,unsigned la
 }
 
 template<std::size_t Width>
-std::vector<double> DtlGraftWorkspace<Width>::score_cut(NodeId cut, unsigned lane) const {
-    if (model_.eta>0) return score_x1<false>(cut,lane);
+std::vector<double> DtlGraftWorkspace<Width>::score_cut(NodeId cut, unsigned lane,RejoinCounts& reuse) const {
+    if (model_.eta>0) {
+        if constexpr (Width==0) if(!targets_.empty()) {
+            auto scores=score_x1<false>(cut,lane,&reuse);
+            if(!scores.empty()) return scores;
+            // A degenerate projection or tiny dot invalidates the whole
+            // attempt. Retry after releasing all scratch for this cut.
+            reuse={};
+        }
+        return score_x1<false>(cut,lane,nullptr);
+    }
     const auto parent = *tree_.nodes[cut].parent;
     const auto& arms = tree_.nodes[parent].children;
     const auto sibling = arms[arms[0] == cut ? 1 : 0];
@@ -945,6 +1122,19 @@ std::optional<ReconciliationScore> DtlGraftWorkspace<Width>::score(NodeId cut, N
         found = std::find(cuts_.begin(), cuts_.end(), cut);
         if (found == cuts_.end())
             throw std::logic_error("Ineligible DTL cut");
+        // NNI uses this same workspace. Defer the extra pass until an
+        // unrestricted SPR scan can afford at least eight full cuts.
+        if constexpr (Width==0) if(model_.allow_rejoin && remaining/inside_.size()>=8) {
+            try {
+                if(!prepare_rejoins()) return {};
+            } catch(const Error& error) {
+                if(error.code()!=ExitCode::numerical) throw;
+            } catch(const std::bad_alloc&) {
+                // The ordinary factored workspace remains usable.
+            }
+            model_.allow_rejoin=false;
+            if(CpuBudget::expired()) return {};
+        }
         if constexpr (Width==0) if(!radius_ && model_.eta>0)
             for(std::size_t j=0;j<ready_;++j) equivalent_.retain(cuts_[first_cut_+j],scores_[j]);
         first_cut_ = static_cast<std::size_t>(found - cuts_.begin());
@@ -964,13 +1154,14 @@ std::optional<ReconciliationScore> DtlGraftWorkspace<Width>::score(NodeId cut, N
         if(local) local_scores_.resize(count);
         else scores_.resize(count);
         try {
+            std::array<RejoinCounts,max_graft_lanes> reuse{};
             std::atomic<std::size_t> next{lanes};
             const auto work=[&](unsigned lane) {
                 std::size_t index=lane;
                 do {
                     const auto id=cuts_[first_cut_+index];
-                    if(!local) scores_[index]=score_cut(id,lane);
-                    else if constexpr (Width==0) local_scores_[index]=score_x1<true>(id,lane);
+                    if(!local) scores_[index]=score_cut(id,lane,reuse[lane]);
+                    else if constexpr (Width==0) local_scores_[index]=score_x1<true>(id,lane,nullptr);
                     if(count==lanes) return;
                     // The submitting thread owns the clock. Do not
                     // publish a partially populated set of scores.
@@ -987,6 +1178,10 @@ std::optional<ReconciliationScore> DtlGraftWorkspace<Width>::score(NodeId cut, N
             work(0);
             for(auto& task:tasks) task.get();
             if(count>lanes && CpuBudget::expired()) return {};
+            if constexpr (Width==0) if(!targets_.empty()) for(const auto& r:reuse) {
+                timing_count(TimingCounter::dtl_graft_rejoins,r.rejoins);
+                timing_count(TimingCounter::dtl_graft_reused_targets,r.targets);
+            }
         } catch (const Error& error) {
             if (error.code()!=ExitCode::numerical) throw;
             // One failed factored block invalidates this optional scorer.
@@ -1009,7 +1204,9 @@ std::optional<ReconciliationScore> DtlGraftWorkspace<Width>::score(NodeId cut, N
 } // namespace
 
 bool DtlGraftLikelihood::workspace_fits(const Tree& tree, std::size_t states, unsigned workers, std::size_t radius,
-                                       const TreeTransferSolve* factor, std::size_t budget,bool x1) {
+                                       std::size_t budget,DtlGraftModel& model) {
+    const auto* factor=model.factor;
+    const bool x1=model.eta>0;
     auto charge = [&](std::size_t count, std::size_t bytes) {
         if (count>budget/bytes) return false;
         budget-=count*bytes;
@@ -1059,7 +1256,13 @@ bool DtlGraftLikelihood::workspace_fits(const Tree& tree, std::size_t states, un
             if(!charge(nodes,4*row_bytes+lanes*224) || !charge(lanes*(11*depth+48),row_bytes)) return false;
         } else if(!charge(nodes,lanes*(row_bytes+64)) || !charge(lanes*48,row_bytes)) return false;
     }
-    return charge(lanes*(5*depth+16),row_bytes);
+    if(!charge(lanes*(5*depth+16),row_bytes)) return false;
+    // Keep the ordinary workspace when the optional reference adjoint,
+    // two target rows, traversal order and per-lane shifts and rotation
+    // scratch do not fit.
+    model.allow_rejoin=factor && x1 && !radius && nodes>=512 && model.eta<.95 && std::isnormal(model.eta/4.) &&
+        charge(nodes,3*row_bytes+2*sizeof(NodeId)+lanes*sizeof(double)) && charge(lanes,4*row_bytes);
+    return true;
 }
 
 std::unique_ptr<DtlGraftLikelihood> DtlGraftLikelihood::build(const Tree& tree, DtlGraftModel model,

@@ -1534,11 +1534,12 @@ std::unique_ptr<detail::DtlGraftLikelihood> detail::DtlGraftLikelihood::make(
     }
     if(radius>4 || !minimum_placements(backend,tree.nodes.size())) return {};
     const auto& p=*backend.impl_;
-    const auto* factor=p.n>dense_max_states ? p.tree_solver.get() : nullptr;
+    detail::DtlGraftModel model;
+    model.eta=eta;
+    model.factor=p.n>dense_max_states ? p.tree_solver.get() : nullptr;
     if(const auto* budget=MemoryBudget::current())
         workspace_bytes=budget->optional_workspace_bytes(workspace_bytes);
-    if(!workspace_fits(tree,p.n,workers,radius,factor,workspace_bytes,eta>0)) return {};
-    detail::DtlGraftModel model; model.eta=eta;
+    if(!workspace_fits(tree,p.n,workers,radius,workspace_bytes,model)) return {};
     model.speciation=p.ps;model.duplication=p.pd;model.transfer=p.pt;model.origin=p.q;
     model.detection=p.rho;model.species_root=p.species.root;model.species_order=p.order;
     model.recipients=p.context->recipient_count;
@@ -1554,8 +1555,7 @@ std::unique_ptr<detail::DtlGraftLikelihood> detail::DtlGraftLikelihood::make(
     for(std::size_t i=0;i<tree.nodes.size();++i)
         if(tree.nodes[i].leaf()) model.gene_species[i]=tips.at(p.mapping.at(tree.nodes[i].label));
     model.ascertainment=p.ascertainment?-std::log(p.z):0;
-    if(factor) {
-        model.factor=factor;
+    if(model.factor) {
         try {return build(tree,std::move(model),workers,radius);}
         catch(const Error& error) {
             if(error.code()!=ExitCode::numerical) throw;

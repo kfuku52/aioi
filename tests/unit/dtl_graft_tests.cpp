@@ -4,9 +4,11 @@
 #include "aioi/likelihood.hpp"
 #include "aioi/search.hpp"
 #include "aioi/timing.hpp"
+#include <algorithm>
 #include <array>
 #include <cmath>
 #include <iostream>
+#include <limits>
 #include <stdexcept>
 
 namespace {
@@ -123,6 +125,141 @@ void check_local_windows(const aioi::Tree& genes, const aioi::UndatedDtl& model)
     }
 }
 
+void check_rejoins(const aioi::Tree& species,const aioi::QualityResult& quality,const aioi::Tree& genes) {
+    using Graft=aioi::detail::DtlGraftLikelihood;
+    using Counter=aioi::TimingCounter;
+    // One half follows the species tree. The other contains reversed
+    // copies, including mirrors inside the cut-equivalence window.
+    std::map<std::string,std::string> mapping;
+    for(unsigned i=0;i<512;++i) {
+        auto id=i;
+        if(i>=256) {
+            id=i%128<64?i%64:63-i%64;
+            if(id>=8 && id<16) id=15-id;
+        }
+        mapping.emplace("s"+std::to_string(i),"s"+std::to_string(id));
+    }
+    aioi::UndatedDtl model(species,quality,mapping,{.14,.13,.16});
+    const auto order=aioi::postorder(genes);
+    // A leaf, two cherries with different outside contexts, a large
+    // interior cut and two mirrored cuts. Replay out of postorder.
+    const std::array cuts{order[0],order[257],order[2],order[254],order[511],order[511+26]};
+    std::array<std::vector<aioi::SprMove>,cuts.size()> moves;
+    aioi::SprCandidates cursor(genes);
+    while(cursor.next_deferred()) {
+        const auto move=cursor.move();
+        const auto it=std::find(cuts.begin(),cuts.end(),move.pruned);
+        if(it!=cuts.end()) moves[it-cuts.begin()].push_back(move);
+    }
+    for(const auto& group:moves) if(group.size()<750) throw std::runtime_error("Incomplete X1 cut fixture");
+    const auto wide=cursor.unrestricted_size().value();
+    const auto first=moves[0].front();
+    const auto count=[](Counter c){return aioi::TimingSession::current()->counters()[static_cast<std::size_t>(c)];};
+    for(double eta:{.02,.2,.95,1.}) {
+        // Two ordinary lanes fit in 40 MiB. The three reference rows
+        // per node do not. Both paths must keep the same candidate set.
+        auto old=Graft::make(model,genes,2,0,40u<<20,eta);
+        auto fast=Graft::make(model,genes,2,0,Graft::default_workspace_bytes,eta);
+        if(!old || !fast) throw std::runtime_error("Lost an eligible factored scorer");
+        aioi::TimingSession timing(true);
+        if(eta==.2 && fast->nni_scores().values!=old->nni_scores().values)
+            throw std::runtime_error("Changed NNI table before X1 scan");
+        const auto reference=old->score(first.pruned,first.target,wide);
+        if(!reference || !std::isfinite(reference->log_likelihood) || count(Counter::dtl_graft_reference_rows))
+            throw std::runtime_error("X1 optional workspace exceeded its allowance");
+        const auto brief=moves[2].back();
+        const auto brief_score=old->score(brief.pruned,brief.target,1).value();
+        check_score(fast->score(brief.pruned,brief.target,1),brief_score);
+        if(count(Counter::dtl_graft_reference_rows)) throw std::runtime_error("Speculative short-scan setup");
+        if(eta==.02) {
+            // Stop during the reference traversal, then retry on the
+            // same object. No partial cache or cut may have been published.
+            static unsigned polls;
+            polls=0;
+            aioi::detail::CpuBudget clock(1.,[]{return ++polls>5?2.:0.;});
+            if(fast->score(first.pruned,first.target,wide) || !clock.expired() ||
+               count(Counter::dtl_graft_reference_rows))
+                throw std::runtime_error("Interrupted X1 setup published results");
+        }
+        check_score(fast->score(brief.pruned,brief.target,1),brief_score);
+        check_score(fast->score(first.pruned,first.target,wide),*reference);
+        const auto active=eta<.95;
+        if(count(Counter::dtl_graft_reference_rows)!=(active?genes.nodes.size()-1:0) ||
+           (active && (!count(Counter::dtl_graft_rejoins) || !count(Counter::dtl_graft_reused_targets))))
+            throw std::runtime_error("Wrong X1 rejoin dispatch");
+        unsigned direct=0;
+        for(std::size_t j=0;j<moves.size();++j) {
+            const auto before=count(Counter::dtl_graft_reused_targets);
+            // Seek backwards within each cut. A one-placement budget now
+            // isolates the interior cut from the neighboring leaf lanes.
+            for(auto it=moves[j].rbegin();it!=moves[j].rend();++it) {
+                const auto expected=old->score(it->pruned,it->target,1);
+                if(!expected || !std::isfinite(expected->log_likelihood))
+                    throw std::runtime_error("Missing ordinary X1 target");
+                const auto value=fast->score(it->pruned,it->target,1);
+                check_score(value,*expected);
+                if(j<2 && (it->target==order[511] || it->target==order[513])) {
+                    auto candidate=genes;
+                    aioi::apply_spr(candidate,*it);
+                    check_score(value,model.evaluate(candidate,eta));
+                    ++direct;
+                }
+            }
+            if(active && j==1) {
+                const auto reused=count(Counter::dtl_graft_reused_targets)-before;
+                if(!reused || reused>=moves[j].size()) throw std::runtime_error("Missing mixed X1 traversal");
+            }
+        }
+        if(direct!=4) throw std::runtime_error("Incomplete direct X1 coverage");
+        check_score(fast->score(first.pruned,first.target,1),*reference);
+        if(count(Counter::dtl_graft_reference_rows)!=(active?genes.nodes.size()-1:0))
+            throw std::runtime_error("Repeated X1 reference setup");
+    }
+    for(unsigned radius:{0,4}) {
+        const double eta=radius?.2:0.;
+        auto scorer=Graft::make(model,genes,2,radius,Graft::default_workspace_bytes,eta);
+        aioi::SprCandidates local(genes,radius);
+        if(!scorer || !local.next_deferred()) throw std::runtime_error("Missing graft control");
+        const auto move=local.move();
+        aioi::TimingSession timing(true);
+        check_score(scorer->score(move.pruned,move.target,wide),model.evaluate(local.view(),eta));
+        if(count(Counter::dtl_graft_reference_rows)) throw std::runtime_error("Unexpected X1 reference setup");
+    }
+    // The reference pass succeeds here, but a tiny target dot makes
+    // the reassociated terms unsafe. Retry the entire cut unchanged.
+    {
+        aioi::UndatedDtl tiny(species,quality,mapping,{.02,1.e-108,0.});
+        auto old=Graft::make(tiny,genes,2,0,40u<<20,.2);
+        auto fast=Graft::make(tiny,genes,2,0,Graft::default_workspace_bytes,.2);
+        if(!old || !fast) throw std::runtime_error("Missing tiny-transfer scorer");
+        aioi::TimingSession timing(true);
+        for(auto j:{0,1}) for(auto m:moves[j]) {
+            const auto a=old->score(m.pruned,m.target,wide);
+            const auto b=fast->score(m.pruned,m.target,wide);
+            if(!a || !b || !std::isfinite(a->log_likelihood) || a->log_likelihood!=b->log_likelihood)
+                throw std::runtime_error("Tiny X1 projection changed an ordinary score");
+        }
+        if(!count(Counter::dtl_graft_reference_rows) || count(Counter::dtl_graft_reused_targets))
+            throw std::runtime_error("Unsafe tiny X1 projection");
+    }
+    // Degenerate rows must not yield a speculative finite score. The
+    // cursor relies on the nonfinite signal to run full reconciliation.
+    for(double detection:{0.,1.e-310}) {
+        auto q=quality;
+        q.species["s0"].detection=detection;
+        aioi::UndatedDtl sparse(species,q,mapping,{.14,.13,.16});
+        auto scorer=Graft::make(sparse,genes,2,0,Graft::default_workspace_bytes,.2);
+        if(!scorer) throw std::runtime_error("Missing sparse X1 workspace");
+        aioi::TimingSession timing(true);
+        for(auto m:{first,moves[1].back()}) {
+            const auto score=scorer->score(m.pruned,m.target,wide);
+            if(!score || score->log_likelihood!=-std::numeric_limits<double>::infinity() ||
+               count(Counter::dtl_graft_reference_rows))
+                throw std::runtime_error("Unsafe X1 target reuse");
+        }
+    }
+}
+
 void check_workspace_widths(const aioi::Tree& genes) {
     auto species_subtree = [](auto&& self, unsigned first, unsigned last) -> std::string {
         if (last-first == 1) return "s" + std::to_string(first);
@@ -159,6 +296,7 @@ void check_workspace_widths(const aioi::Tree& genes) {
         check_neighborhood(genes,model,model,0,.25);
         if(tips>256) check_neighborhood(genes,model,model,4,.25);
         if(tips==257) {
+            check_rejoins(species,quality,aioi::parse_newick(species_subtree(species_subtree,0,512)+";",false));
             check_neighborhood(genes,model,model,0,1.);
             // Repeated sister cuts, targets and new sister leaves formed
             // by suppressing a cut parent. Revisit prior blocks in reverse.
