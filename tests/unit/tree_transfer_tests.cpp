@@ -6,7 +6,10 @@
 #include "aioi/timing.hpp"
 #include "aioi/memory.hpp"
 #include <algorithm>
+#include <cfenv>
 #include <cmath>
+#include <cstring>
+#include <future>
 #include <iostream>
 #include <limits>
 #include <random>
@@ -95,6 +98,161 @@ void transposed_row_thresholds() {
     }
 }
 
+void forward_graft_equations() {
+    for(bool ladder:{false,true}) {
+        const auto tree=aioi::parse_newick("("+species(0,500,ladder)+","+species(500,1000,ladder)+");",true);
+        const auto n=tree.nodes.size();
+        // Explicit ancestry, independent of the elimination and residual sweeps.
+        // All terms in A*x below are dyadic and their sums fit in binary64.
+        std::vector<unsigned char> related(n*n);
+        std::vector<double> d(n),l(n),r(n),c(n),expected(n),rhs(n);
+        for(std::size_t i=0;i<n;++i) {
+            related[i*n+i]=1;
+            for(auto p=tree.nodes[i].parent;p;p=tree.nodes[*p].parent)
+                related[i*n+*p]=related[*p*n+i]=1;
+            d[i]=1.+(i%31)*0x1p-5;
+            l[i]=(1+i%5)*0x1p-6;
+            r[i]=(1+i%3)*0x1p-5;
+            c[i]=(1+i%7)*0x1p-18;
+            expected[i]=1.+(i*73%127)*0x1p-7;
+        }
+        const auto row=[&](std::size_t i,const std::vector<double>& x) {
+            long double sum=0.;
+            for(std::size_t j=0;j<n;++j) if(!related[i*n+j]) sum+=x[j];
+            long double value=static_cast<long double>(d[i])*x[i]-c[i]*sum;
+            const auto& children=tree.nodes[i].children;
+            if(!children.empty()) {
+                value-=static_cast<long double>(l[i])*x[children[0]];
+                value-=static_cast<long double>(r[i])*x[children[1]];
+            }
+            return value;
+        };
+        for(std::size_t i=0;i<n;++i) rhs[i]=static_cast<double>(row(i,expected));
+        const aioi::detail::TreeTransferSolve system(tree,d,l,r,c);
+        auto result=rhs;
+        system.solve_graft_inplace(result);
+        compare(result,expected,1.e-12);
+        const double threshold=1.e-12 * *std::max_element(rhs.begin(),rhs.end());
+        for(std::size_t i=0;i<n;++i)
+            expect(std::abs(row(i,result)-rhs[i])<=threshold,"Graft residual exceeds original threshold");
+
+        // The scorer copies one warmed factor into independent worker lanes.
+        std::vector<std::future<std::vector<double>>> lanes;
+        for(unsigned k=0;k<8;++k) {
+            lanes.push_back(std::async(std::launch::async,[copy=system,rhs,k]() mutable {
+                for(double& x:rhs) x*=k+1;
+                copy.solve_graft_inplace(rhs);
+                return rhs;
+            }));
+        }
+        for(unsigned k=0;k<lanes.size();++k) {
+            auto scaled=expected;
+            for(double& x:scaled) x*=k+1;
+            compare(lanes[k].get(),scaled,1.e-12);
+        }
+    }
+}
+
+void forward_graft_replay() {
+    const auto tree=aioi::parse_newick(species(0,1000)+";",true);
+    const auto n=tree.nodes.size(),root=tree.root,child=tree.nodes[root].children.front();
+    std::vector<double> d(n,1.),l(n),zero(n),b(n);
+    d[root]=49.;
+    b[child]=1.;
+    // Multiplication by the rounded reciprocal misses by one ulp here.
+    // Amplification makes the proposal fail, while division gives 2^20 exactly.
+    l[root]=49.*0x1p20;
+    const aioi::detail::TreeTransferSolve amplified(tree,d,l,zero,zero);
+    auto result=b;
+    amplified.solve_graft_inplace(result);
+    expect(result[root]==0x1p20 && result==amplified.solve(b,1.e-12),"Uncertified forward graft escaped replay");
+
+    l[root]=0x1p20;
+    const aioi::detail::TreeTransferSolve failing(tree,d,l,zero,zero);
+    const auto reject=[&](std::vector<double> rhs) {
+        const auto original=rhs;
+        bool rejected=false;
+        try {failing.solve_graft_inplace(rhs);}
+        catch(const aioi::Error& e) {rejected=e.code()==aioi::ExitCode::numerical;}
+        expect(rejected && rhs.size()==original.size() &&
+               !std::memcmp(rhs.data(),original.data(),rhs.size()*sizeof(double)),
+               "Failed forward graft did not preserve the original RHS");
+    };
+    reject(b); // Even the rounded extended solution violates the threshold.
+    reject(std::vector<double>(n-1,1.));
+    reject(std::vector<double>(n+1,1.));
+    b[child]=std::numeric_limits<double>::max();
+    reject(b);
+    b[child]=0.;
+    b[root]=49.;
+    failing.solve_graft_inplace(b);
+    expect(b[root]==1.,"Forward graft retry used stale workspace");
+
+    if constexpr(std::numeric_limits<long double>::max_exponent>std::numeric_limits<double>::max_exponent) {
+        // Only the extended replay can hold these finite subtree totals.
+        const std::vector<double> ones(n,1.),huge(n,std::numeric_limits<double>::max()/2.);
+        const aioi::detail::TreeTransferSolve identity(tree,ones,zero,zero,zero);
+        result=huge;
+        identity.solve_graft_inplace(result);
+        expect(result==huge,"Overflowing graft totals escaped the extended solver");
+
+        // A gain outside binary64 must disable compact work, even on a retry.
+        auto c=zero;
+        d[child]=.125;
+        c[child]=std::numeric_limits<double>::max();
+        const aioi::detail::TreeTransferSolve wide(tree,d,zero,zero,c);
+        for(int k=0;k<2;++k) {
+            result=zero;
+            result[root]=49.;
+            wide.solve_graft_inplace(result);
+            expect(result==b,"Unrepresentable graft gain contaminated the solution");
+        }
+    }
+}
+
+void x86_forward_dispatch() {
+    // A distinguishable, certifiable result exercises dispatch without counters.
+    const double proposed=49.*(1./49.);
+    expect(proposed!=1.,"Invalid graft dispatch probe");
+    for(unsigned tips:{511u,512u,1000u,2048u,2049u}) {
+        const auto tree=aioi::parse_newick("(S0,"+species(1,tips)+");",true);
+        const auto n=tree.nodes.size();
+        const std::vector<double> d(n,49.),zero(n);
+        auto c=zero;
+        const auto& children=tree.nodes[tree.root].children;
+        c[children[1]]=.125; // Only the single tip is incomparable to this entire clade.
+        const aioi::detail::TreeTransferSolve system(tree,d,zero,zero,c);
+        const auto solve=[&](double peak,double tail) {
+            auto b=zero;
+            b[tree.root]=b[children[0]]=peak;
+            b.back()=tail;
+            system.solve_graft_inplace(b);
+            return b[tree.root];
+        };
+        expect(solve(49.,0.)==(n>=1023 && n<=4095?proposed:1.),"Wrong x86 forward graft size dispatch");
+        if(tips!=1000) continue;
+        const auto retained=system.working_memory_bytes();
+        auto adjoint=zero;
+        adjoint[tree.root]=49.;
+        (void)system.solve_graft_transposed(adjoint);
+        expect(system.working_memory_bytes()==retained,"Forward and adjoint scratch were not shared");
+        expect(solve(49.,-1.)==1. && solve(49.,-0.)==1.,"Signed graft input used the positive proposal");
+        expect(solve(49.*0x1p-338,0.)==0x1p-338 && solve(49.*0x1p-337,0.)==proposed*0x1p-337,
+               "Wrong x86 forward graft norm cutoff");
+        {
+            aioi::MemoryPlan plan;
+            plan.limit=std::numeric_limits<std::size_t>::max();
+            aioi::MemoryBudget budget(plan);
+            expect(solve(49.,0.)==1.,"Memory-planned forward graft used optional scratch");
+        }
+        const int prior=std::fegetround();
+        expect(prior==FE_TONEAREST && !std::fesetround(FE_DOWNWARD),"Could not select directed rounding");
+        const double directed=solve(49.,0.);
+        expect(!std::fesetround(prior) && directed==1.,"Directed rounding used the forward proposal");
+        expect(solve(49.,0.)==proposed,"Forward graft did not resume after fallback");
+    }
+}
+
 void transposed_known_solution() {
     aioi::TimingSession timing(true);
     const auto tree=aioi::parse_newick(species(0,512,false)+";",true);
@@ -136,6 +294,7 @@ void transposed_known_solution() {
             for(bool transpose : {false,true}) {
                 auto b=std::vector<double>(n,1.);
                 b[index]=value;
+                const auto original=b;
                 bool rejected=false;
                 try {
                     if(transpose) (void)system.solve_graft_transposed(b);
@@ -143,7 +302,8 @@ void transposed_known_solution() {
                 } catch(const aioi::Error& e) {
                     rejected=e.code()==aioi::ExitCode::numerical;
                 }
-                expect(rejected,"Nonfinite graft RHS escaped numerical validation");
+                expect(rejected && !std::memcmp(b.data(),original.data(),n*sizeof(double)),
+                       "Nonfinite graft RHS escaped validation or changed on failure");
             }
         }
     }
@@ -190,11 +350,14 @@ void transposed_known_solution() {
            "Uncertified graft adjoint escaped residual replay");
     if(before) expect(attempts()==before+1 && accepted_proposals()==before,
                       "The amplified adjoint did not exercise residual replay");
+    if(before) x86_forward_dispatch();
 }
 }
 int main() {try {
     transposed_row_thresholds();
     transposed_known_solution();
+    forward_graft_equations();
+    forward_graft_replay();
     certified_positive_rounding();
     std::mt19937_64 rng(2026122201);std::uniform_real_distribution<double> uniform(0,1);
     for(unsigned leaves:{1U,2U,4U,8U,16U,32U,64U}) for(bool ladder:{false,true}) for(unsigned trial=0;trial<3;++trial) {

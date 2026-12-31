@@ -1,6 +1,7 @@
 #pragma once
 #include "aioi/tree.hpp"
 #include <array>
+#include <cstdint>
 #include <memory>
 
 namespace aioi::detail {
@@ -43,6 +44,9 @@ private:
         struct Gain { double node,total,left,right; };
         std::vector<Gain> compact;
         bool eligible=true;
+        // Largest |c_i| * recipient count in the bounded x86 graft path.
+        // A zero count marks an uninitialized pair.
+        std::uint16_t graft_row=0,graft_count=0;
     };
     mutable std::shared_ptr<PrecisionWork> precision_work_;
     PrecisionWork& arm_work() const;
@@ -51,6 +55,7 @@ private:
     bool arm_round_certified(std::vector<double>&,double,bool) const;
     std::array<double,4> residual_coefficients_{};
     void solve_impl(std::vector<double>&,double,bool verify_residual) const;
+    template<bool graft=false>
     bool nominal_residual_certified(const std::vector<double>&,const std::vector<double>&,double,double,double) const;
     long double transposed_violation(const std::vector<double>&,const std::vector<double>&,double) const;
     bool transposed_residual_enclosed(const std::vector<double>&,const std::vector<double>&,double) const;

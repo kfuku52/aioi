@@ -284,6 +284,22 @@ bool normal_residual_fp_environment() noexcept {
 #endif
 #if AIOI_X86_NOMINAL_RESIDUAL || AIOI_ARM_DD_TRANSFER
 namespace {
+// Both ABIs have room for two binary64 values in each dead extended
+// scratch slot. Access their representations only through byte copies.
+using DoubleDouble = std::array<double,2>;
+struct DoubleDoubleScratch {
+    std::vector<long double>& storage;
+    void put(NodeId id,DoubleDouble value) const {
+        std::memcpy(storage.data()+id,&value,sizeof(value));
+    }
+    DoubleDouble get(NodeId id) const {
+        DoubleDouble value;
+        std::memcpy(&value,storage.data()+id,sizeof(value));
+        return value;
+    }
+};
+static_assert(sizeof(DoubleDouble)==sizeof(long double));
+
 double residual_up(double value) noexcept {
 #if AIOI_ARM_DD_TRANSFER
     return ResidualBound::up(value);
@@ -294,6 +310,7 @@ double residual_up(double value) noexcept {
 double upper_add(double a,double b) noexcept { return residual_up(a+b); }
 double upper_mul(double a,double b) noexcept { return residual_up(a*b); }
 }
+template<bool graft>
 bool TreeTransferSolve::nominal_residual_certified(const std::vector<double>& x,const std::vector<double>& rhs,
                                                    double maximum,double rhs_max,double threshold) const {
     if(!(threshold>0. && std::isfinite(threshold)) || size_>(std::uint64_t{1}<<48)-8)
@@ -302,7 +319,12 @@ bool TreeTransferSolve::nominal_residual_certified(const std::vector<double>& x,
     const double n=static_cast<double>(size_);
     const double additions=2*n+16.;
     const double incoming=upper_mul(n,maximum);
-    const double remote=upper_mul(recipient,incoming);
+    double remote;
+    if constexpr(graft) {
+        const auto& work=*precision_work_;
+        const double mass=upper_mul(std::abs(recipient_[work.graft_row]),work.graft_count);
+        remote=upper_mul(mass,maximum);
+    } else remote=upper_mul(recipient,incoming);
     const double local=upper_mul(upper_add(upper_add(diagonal,left),right),maximum);
     // Limit every nominal intermediate well below binary64 overflow.
     if(!(upper_add(upper_add(local,remote),rhs_max)<std::numeric_limits<double>::max()/4.) ||
@@ -362,7 +384,6 @@ bool TreeTransferSolve::nominal_residual_certified(const std::vector<double>& x,
 namespace {
 // Two binary64 numbers store the high part and its correction. Propagate
 // only nonnegative quantities, as in the ordinary upward/downward replay.
-using DoubleDouble = std::array<double,2>;
 constexpr double minimum_dd_magnitude=0x1p-500;
 constexpr double maximum_dd_magnitude=0x1p500;
 
@@ -410,18 +431,6 @@ DoubleDouble dd_coefficient(long double value,bool& eligible) {
     const auto scale=std::bit_cast<double>(std::uint64_t(exponent+1023-112)<<52);
     return {std::bit_cast<double>(nominal+round_up),static_cast<double>(correction)*scale};
 }
-struct DoubleDoubleScratch {
-    std::vector<long double>& storage;
-    void put(NodeId id,DoubleDouble value) const {
-        std::memcpy(storage.data()+id,&value,sizeof(value));
-    }
-    DoubleDouble get(NodeId id) const {
-        DoubleDouble value;
-        std::memcpy(&value,storage.data()+id,sizeof(value));
-        return value;
-    }
-};
-static_assert(sizeof(DoubleDouble)==sizeof(long double));
 bool dd_rounding_bin(DoubleDouble value,double relative_error) {
     const auto [high,low]=value;
     if(high==0.) return low==0.;
@@ -747,9 +756,8 @@ TreeTransferSolve::PrecisionWork& TreeTransferSolve::graft_work() const {
     }
     return work;
 }
-#endif
-#if AIOI_ARM_DD_TRANSFER
 namespace {
+#if AIOI_ARM_DD_TRANSFER
 // Graft vectors are nonnegative. Min/max propagate NaNs. Invalid
 // vectors request the usual checked solve, including on the scalar tail.
 double graft_maximum(const std::vector<double>& row) {
@@ -770,6 +778,22 @@ double graft_maximum(const std::vector<double>& row) {
     }
     return peak;
 }
+#else
+// Nonnegative finite binary64 values have the same unsigned order.
+// Any sign bit (including -0), infinity or NaN sorts above them all.
+struct GraftMaximum {
+    std::uint64_t peak=0;
+    void add(double x) {peak=std::max(peak,std::bit_cast<std::uint64_t>(x));}
+    double value() const {
+        return peak>=0x7ff0000000000000ULL ? -1. : std::bit_cast<double>(peak);
+    }
+};
+double graft_maximum(const std::vector<double>& row) {
+    GraftMaximum maximum;
+    for(double x:row) maximum.add(x);
+    return maximum.value();
+}
+#endif
 }
 bool TreeTransferSolve::graft_proposal(std::vector<double>& rhs) const {
     auto& work=graft_work();
@@ -782,6 +806,30 @@ bool TreeTransferSolve::graft_proposal(std::vector<double>& rhs) const {
     total.resize(size_);
     node_source_.resize(size_);
     const DoubleDoubleScratch pairs{node_source_};
+#if AIOI_X86_NOMINAL_RESIDUAL
+    if(!work.graft_count) {
+        // The largest |c_i| may multiply just one recipient. Count the
+        // incomparable nodes in each row once, exactly at these sizes.
+        // Rounding the largest product upward bounds every |c_i|*count_i.
+        for(auto id:leaves_) total[id]=1.;
+        for(const auto& f:forks_) total[f.id]=1.+total[f.left]+total[f.right];
+        total[root_]=0.;
+        for(auto it=forks_.rbegin();it!=forks_.rend();++it) {
+            const double left=total[it->id]+total[it->right];
+            total[it->right]=total[it->id]+total[it->left];
+            total[it->left]=left;
+        }
+        auto row=leaves_.front(); // Positive count even when all coefficients vanish.
+        double mass=0.;
+        for(std::size_t i=0;i<size_;++i) {
+            const double value=total[i]*std::abs(recipient_[i]);
+            if(value>mass) {mass=value;row=i;}
+        }
+        // The x86 proposal is limited to 4095 states.
+        work.graft_row=static_cast<std::uint16_t>(row);
+        work.graft_count=static_cast<std::uint16_t>(total[row]);
+    }
+#endif
     for(auto id:leaves_)
         node[id]=total[id]=rhs[id]*work.inverse_diagonal[id][0];
     for(std::size_t k=0;k<forks_.size();++k) {
@@ -796,6 +844,7 @@ bool TreeTransferSolve::graft_proposal(std::vector<double>& rhs) const {
         total[id]=node[id]+ul+ur;
     }
     total[root_]=0.;
+#if AIOI_ARM_DD_TRANSFER
     for(auto it=forks_.rbegin();it!=forks_.rend();++it) {
         const auto id=it->id;
         const auto incoming=total[id];
@@ -805,11 +854,37 @@ bool TreeTransferSolve::graft_proposal(std::vector<double>& rhs) const {
     }
     for(std::size_t i=0;i<size_;++i) node[i]+=gain[i].node*total[i];
     const double largest=graft_maximum(node);
+#else
+    // As in solve_impl, finish leaves at their parent. Collect the
+    // solution norm here so neither total nor node needs another pass.
+    GraftMaximum maximum;
+    const auto materialize=[&](NodeId id,double incoming) {
+        node[id]+=gain[id].node*incoming;
+        maximum.add(node[id]);
+    };
+    for(auto it=forks_.rbegin();it!=forks_.rend();++it) {
+        const auto id=it->id;
+        const auto incoming=total[id];
+        const auto [ul,ur]=pairs.get(id);
+        materialize(id,incoming);
+        const double l=gain[id].right*incoming+ur;
+        const double r=gain[id].left*incoming+ul;
+        if(it->left_leaf) materialize(it->left,l);
+        else total[it->left]=l;
+        if(it->right_leaf) materialize(it->right,r);
+        else total[it->right]=r;
+    }
+    const double largest=maximum.value();
+#endif
     if(largest<0.) return false;
     // The RHS stays unmodified until the result passes an independent
     // residual check at the same tolerance as the full-precision solver.
+#if AIOI_ARM_DD_TRANSFER
     if(!nominal_residual_certified(node,rhs,largest,norm,1.e-12*norm) &&
        !residual_enclosed(node,rhs,1.e-12*norm)) return false;
+#else
+    if(!nominal_residual_certified<true>(node,rhs,largest,norm,1.e-12*norm)) return false;
+#endif
     std::copy(node.begin(),node.end(),rhs.begin());
     return true;
 }
@@ -819,6 +894,17 @@ void TreeTransferSolve::solve_graft_inplace(std::vector<double>& rhs) const {
     static const bool enabled=std::getenv("AIOI_TEST_ARM_DD_SOLVE")==nullptr;
     if(enabled && size_>=1023 && rhs.size()==size_ && !MemoryBudget::current() &&
        normal_arm_fp_environment() && graft_proposal(rhs)) return;
+#elif AIOI_X86_NOMINAL_RESIDUAL
+    if(size_>=1023 && size_<=4095 && rhs.size()==size_ && !MemoryBudget::current() &&
+       normal_residual_fp_environment()) {
+        // Reuse the adjoint's per-lane compact tables and solution, plus
+        // existing solve scratch. No additional rows need to be retained.
+        try { if(graft_proposal(rhs)) return; }
+        catch(const std::bad_alloc&) {
+            // Release any partial tables before retrying the intact RHS.
+            precision_work_.reset();
+        }
+    }
 #endif
     solve_inplace(rhs,1.e-12);
 }
