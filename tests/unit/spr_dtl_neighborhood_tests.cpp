@@ -988,14 +988,7 @@ void ordered_dot() {
     using namespace aioi::detail::dense_avx;
     if (!available_512())
         return;
-    for (std::size_t n : {1u, 7u, 8u, 9u, 15u, 16u, 17u, 511u, 1023u, 1999u, 4095u}) {
-        std::vector<double> left(n + 1), right(n + 3);
-        auto *x = left.data() + 1;
-        auto *g = right.data() + 3;
-        for (std::size_t i = 0; i < n; ++i) {
-            x[i] = 1. / static_cast<double>(1 + (13 * i) % 17);
-            g[i] = static_cast<double>(i % 23) / 29.;
-        }
+    const auto verify = [](const double *g, const double *x, std::size_t n) {
         // Force an independently rounded product even on a native FMA build.
         const auto term = [&](std::size_t i) {
             volatile double product = g[i] * x[i];
@@ -1011,8 +1004,28 @@ void ordered_dot() {
         }
         for (auto i = end; i < n; ++i)
             expected += term(i);
-        check(dot_512(g, x, n) == expected, "Changed eight-lane graft dot order");
+        check(std::bit_cast<std::uint64_t>(dot_512(g, x, n)) == std::bit_cast<std::uint64_t>(expected),
+              "Changed eight-lane graft dot order");
+    };
+    for (std::size_t n : {0u, 1u, 7u, 8u, 9u, 15u, 16u, 17u, 511u, 1023u, 1999u, 4095u}) {
+        std::vector<double> left(n + 1), right(n + 3);
+        auto *x = left.data() + 1;
+        auto *g = right.data() + 3;
+        for (std::size_t i = 0; i < n; ++i) {
+            x[i] = 1. / static_cast<double>(1 + (13 * i) % 17);
+            g[i] = static_cast<double>(i % 23) / 29.;
+        }
+        verify(g, x, n);
     }
+    // Offset both inputs by one double. The large terms straddle a block
+    // boundary so lane 0 absorbs six additions of 2 before lane 7 cancels it.
+    alignas(64) std::array<double, 24> g, x;
+    g.fill(1.);
+    x.fill(1.);
+    g[8] = -0x1p54;
+    g[9] = 0x1p54;
+    for (std::size_t tail = 0; tail < 8; ++tail)
+        verify(g.data() + 1, x.data() + 1, 16 + tail);
 #endif
 }
 
