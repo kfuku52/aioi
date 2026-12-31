@@ -2247,6 +2247,13 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 const auto& spec=model.free_rate_line->model;
                 return spec.base=="LG" && spec.asrv=="free-rate" && spec.categories==4 && !spec.invariant;
             };
+            bool x1_lg_screen=false;
+            if(screen_large && screen_x1 && large_dtl && lg_r4() &&
+               detail::can_screen_x1_lg(*large_dtl,options,best.score.objective,rescore!=nullptr)) {
+                // Even a fixed X1 pass needs the general path guard.
+                x1_lg_screen=batch->enable_transfer_lg_screen(false);
+                if(stop_cpu()) return false;
+            }
             bool native_lg_panel=false;
             if(screen_large && large && large_dtl && batch && large_broad_spr && model.eta==0. &&
                lg_r4() && options.optimize_branches &&
@@ -2361,6 +2368,12 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                     floors.reserve(limit);
                 }
                 if(bulk) fixed_scores.reserve(limit);
+                // Check the rounded joint ceiling in objective order, including
+                // the eta prior. Seed panels and exploratory scores stay open.
+                detail::SprClade x1_bounds{original_score,prior};
+                if(x1_lg_screen && compact_ranked && ready)
+                    x1_bounds.ranks=std::array{spr_prefixes[0].front().score.objective,
+                        spr_prefixes[1].front().score.sequence,spr_prefixes[2].front().score.reconciliation};
                 while(floors.size()<limit) {
                     if(stop_cpu()) return false;
                     if(finite_ranks) {
@@ -2406,7 +2419,11 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                     }
                     const auto index=ordinal+slot+streamed_spr_prefix;
                     double floor=-std::numeric_limits<double>::infinity();
-                    if(impossible && finite_ranks &&
+                    if(x1_lg_screen) {
+                        if(rec && (!compact_ranked || (ready &&
+                           std::ranges::find(exploratory_ordinals,index)==exploratory_ordinals.end())))
+                            floor=x1_bounds.floor(rec->log_likelihood);
+                    } else if(impossible && finite_ranks &&
                        std::ranges::find(exploratory_ordinals,index)==exploratory_ordinals.end())
                         floor=spr_prefixes[1].front().score.sequence-1.e-5;
                     else if(!compact_ranked && rec && std::isfinite(rec->log_likelihood))

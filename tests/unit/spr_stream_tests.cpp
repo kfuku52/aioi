@@ -1,6 +1,7 @@
 #include "aioi/search.hpp"
 #include "aioi/timing.hpp"
 #include "aioi/error.hpp"
+#include "../../src/search/spr_boundary.hpp"
 #include <iostream>
 #include <limits>
 #include <random>
@@ -223,6 +224,29 @@ void medium_nni_shortlist(unsigned tips) {
            serial.topology_candidates==batched.topology_candidates,"Medium NNI result changed");
     identical(serial.tree,batched.tree);
 }
+void x1_lg_admission() {
+    // Use a factored species solver without building a large gene panel.
+    const auto species=aioi::parse_newick(balanced(0,257)+";",true);
+    aioi::QualityResult quality;
+    for(const auto& label:species.leaf_labels()) quality.species[label].detection=.9;
+    const std::map<std::string,std::string> mapping{{"a","g0"},{"b","g1"}};
+    const aioi::UndatedDtl dtl(species,quality,mapping,{.14,.008,.023});
+    aioi::SearchOptions options;
+    options.spr_scoring_workers=8;
+    using aioi::detail::can_screen_x1_lg;
+    expect(can_screen_x1_lg(dtl,options,-50.,false),"Missing X1 LG screen");
+    expect(!can_screen_x1_lg(dtl,options,-50.,true) &&
+           !can_screen_x1_lg(dtl,options,-std::numeric_limits<double>::infinity(),false),
+           "X1 LG screen admitted replay or a missing incumbent");
+    for(auto rates:{aioi::DtlParameters{.14,0.,.023},aioi::DtlParameters{.14,.008,0.}})
+        expect(!can_screen_x1_lg(*dtl.with_parameters(rates),options,-50.,false),
+               "X1 LG screen requires transfer and biological loss");
+    options.spr_scoring_workers=16;
+    expect(!can_screen_x1_lg(dtl,options,-50.,false),"Wide X1 LG screen");
+    options.spr_scoring_workers=8;
+    --options.root_cache.entries;
+    expect(!can_screen_x1_lg(dtl,options,-50.,false),"X1 LG screen bypassed cache limits");
+}
 void sparse_lossless_scan() {
     // The first 128 species have one copy each. The other 128 have 31
     // copies each, so most placements of the early cuts are impossible.
@@ -277,6 +301,7 @@ int main() {try {
     mixed_binary_runs();
     fixed_nni_contenders();
     for(unsigned tips:{249u,250u,400u}) medium_nni_shortlist(tips);
+    x1_lg_admission();
     sparse_lossless_scan();
     std::mt19937 random(2026122202);auto tree=aioi::parse_newick("(((a,b),c),(d,(e,f)));",false);
     for(unsigned iteration=0;iteration<300;++iteration) {

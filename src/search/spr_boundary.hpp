@@ -8,6 +8,7 @@
 #include <algorithm>
 #include <array>
 #include <chrono>
+#include <cmath>
 #include <condition_variable>
 #include <exception>
 #include <mutex>
@@ -16,6 +17,18 @@
 #include <typeinfo>
 
 namespace aioi::detail {
+
+// The unrestricted X1 graft stream already requires the factored transfer
+// solver, default inside cache and no CPU or memory limit. Keep fitted
+// replay on its original filter, even if the new incumbent is finite.
+inline bool can_screen_x1_lg(const UndatedDtl& model,const SearchOptions& options,
+                             double incumbent,bool replay) {
+    return !replay && std::isfinite(incumbent) && options.spr_scoring_workers==8 &&
+        options.root_cache.bytes==RootCacheLimits{}.bytes &&
+        options.root_cache.entries==RootCacheLimits{}.entries &&
+        typeid(model)==typeid(UndatedDtl) && model.supports_positive_nni_workers() &&
+        std::ranges::any_of(model.biological_extinction(),[](double e){return e>0.;});
+}
 
 // Ordered reconciliation lookahead for a single immutable, unrestricted R4
 // scan. The caller alone advances the search cursor and charges evaluations.
