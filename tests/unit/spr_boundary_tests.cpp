@@ -1820,7 +1820,8 @@ void transfer_lg(const Fixture& x,bool zero_class) {
         params.free_rate_rates={0.,.25,1.,2.75};
         params.free_rate_weights={.25,.25,.25,.25};
     }
-    const auto model=make_substitution(parse_model("LG+R4",Datatype::aa),Datatype::aa,params);
+    const auto spec=parse_model("LG+R4",Datatype::aa);
+    const auto model=make_substitution(spec,Datatype::aa,params);
     auto data=x.data;
     data.datatype=Datatype::aa;
     data.sites=data.columns=zero_class?137:131;
@@ -1940,7 +1941,7 @@ void transfer_lg(const Fixture& x,bool zero_class) {
     const DtlParameters rates{.14,.008,.023};
     // Enter through search, expire between measurement and readout and
     // compare the verified incumbent to a run funded only through NNI.
-    const auto scan_to_panel=[&](bool interrupt,unsigned workers=8) {
+    const auto scan_to_panel=[&](bool interrupt,unsigned workers=8,bool profile=false) {
         auto options=x.options;
         options.spr_scoring_workers=workers;
         const auto prefix_count=1+NniCandidates(tree).size().value();
@@ -1954,7 +1955,11 @@ void transfer_lg(const Fixture& x,bool zero_class) {
             return counters[static_cast<std::size_t>(TimingCounter::spr_lg_early_targets)]?2.:0.;
         };
         CpuBudget clock({},process_cpu_seconds,1.,after_measurement);
-        const auto result=search_nni(tree,sequence,&backend,0.,options);
+        SearchModel search{sequence,&backend,0.,{},{}};
+        const FreeRateLine line{spec,params};
+        search.profile_root_eta=profile;
+        if(profile) search.free_rate_line=&line;
+        const auto result=search_joint(tree,search,options);
         require(result.budget_exhausted && result.evaluations==prefix_count &&
                 result.stop_reason==(interrupt?"max-wall-seconds":"max-evaluations") &&
                 !session.counters()[static_cast<std::size_t>(TimingCounter::spr_dominated_bounds)] &&
@@ -1964,6 +1969,9 @@ void transfer_lg(const Fixture& x,bool zero_class) {
     const auto nni_only=scan_to_panel(false);
     compare(nni_only,scan_to_panel(true));
     if(!zero_class) compare(nni_only,scan_to_panel(true,16));
+    // A genuine zero FreeRate class must still reach the guarded LG panel
+    // when profiling is configured. Stop before any lookahead is charged.
+    if(zero_class) compare(nni_only,scan_to_panel(true,8,true));
     const UndatedDtl dtl(x.species,x.quality,x.mapping,rates);
     std::vector<double> rec;
     {

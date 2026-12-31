@@ -2173,10 +2173,24 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             // reconciliation before sequence scoring. When a pass cannot
             // produce a shortlist, only the incumbent's recheck band matters.
             const bool screen_x1=grafts && model.eta>0 && taxa>=8192;
+            // Root trials fit a local eta. A root's eta reaches the model
+            // only at commit. Check the live generation again after a refit.
+            // Require the parsed R4 model: R3+I also stores four classes.
+            const auto can_screen_profiled_zero=[&] {
+                if(!large || !large_dtl || model.eta!=0. || taxa<8192 || !model.free_rate_line ||
+                   detail::CpuBudget::cpu_limited() || std::fegetround()!=FE_TONEAREST ||
+                   !detail::can_screen_transfer(*large_dtl,options,best.score.objective)) return false;
+                const auto& spec=model.free_rate_line->model;
+                const auto& sub=seq.current_substitution();
+                return sub.free_rate && spec.asrv=="free-rate" && spec.categories==4 && !spec.invariant &&
+                    ((sub.states==4 && spec.base=="GTR") || (sub.states==20 && spec.base=="LG"));
+            };
             const bool screen_large=(large || screen_x1) && batch && size && !radius && !filter && !learn &&
-                !model.profile_root_eta && !model.local_msc && !options.mad_rooting && !MemoryBudget::current() &&
+                !model.local_msc && !options.mad_rooting && !MemoryBudget::current() &&
                 (compact_ranked || !keep_ranked) && std::isfinite(original_score) &&
-                options.max_evaluations-result.evaluations>=(screen_x1?640'000:1'000'000);
+                options.max_evaluations-result.evaluations>=(screen_x1?640'000:1'000'000) &&
+                (!model.profile_root_eta || can_screen_profiled_zero());
+            const bool screen_profile=screen_large && model.profile_root_eta;
             // Impossible joins can still be nominated on sequence
             // alone. Preserve that list and every exploratory position.
             const bool check_sequence=compact_ranked && lossless_broad && batch && !parallel &&
@@ -2188,7 +2202,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             }
             if((compact_ranked && can_screen) || screen_large || check_sequence) {
                 try {ahead.emplace(candidates);}
-                catch(const std::bad_alloc&) {if(!guarded) throw;}
+                catch(const std::bad_alloc&) {if(!guarded && !screen_profile) throw;}
             }
             // Rebuild from the current rate generation, including on replay.
             // Boundary admission already checks the model, caches, budgets,
@@ -2205,13 +2219,13 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                     if(clade) {
                         clade_protected=detail::SprClade::protected_edges(current);
                         ahead.emplace(candidates);
-                        if(rescore && options.candidate_refinements)
-                            for(std::size_t i=0;i<4;++i)
-                                exploratory_ordinals[i]=i*(streamed_spr_prefix+*size)/4;
                     }
                 } catch(const std::bad_alloc&) {clade.reset();}
                 if(stop_cpu()) return false;
             }
+            if((clade || screen_profile) && rescore && options.candidate_refinements)
+                for(std::size_t i=0;i<4;++i)
+                    exploratory_ordinals[i]=i*(streamed_spr_prefix+*size)/4;
             // The lossless pass still ranks impossible joins by sequence.
             // A single-rate conditional bound needs the same source and
             // path checks as the high-rate boundary scan, also on replay.
@@ -2239,10 +2253,13 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             // The nontriangular neighborhood stream already supplies each
             // reconciliation score. Only tighten the sequence ceiling here.
             // Biological extinction starts at zero and stays zero without loss.
-            if(screen_large && large && large_dtl && substitution.states==20 &&
+            if(ahead && screen_large && large && large_dtl && substitution.states==20 &&
                (options.spr_scoring_workers==8 || detail::wide_spr_panel(options.spr_scoring_workers)) &&
                std::ranges::any_of(large_dtl->biological_extinction(),[](double e){return e>0.;})) {
-                batch->enable_transfer_lg_screen(!can_refit && !keep_ranked && !rescore);
+                // If the LG projections cannot be certified, resume the
+                // profiled scan before either DTL or search cursor advances.
+                const bool enabled=batch->enable_transfer_lg_screen(!can_refit && !keep_ranked && !rescore);
+                if(screen_profile && !enabled) ahead.reset();
                 if(stop_cpu()) return false;
             }
             // The large stream requires optimized nontriangular DTL (positive
@@ -2377,12 +2394,16 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                     floors.reserve(limit);
                 }
                 if(bulk) fixed_scores.reserve(limit);
-                // Check the rounded joint ceiling in objective order, including
-                // the eta prior. Seed panels and exploratory scores stay open.
-                detail::SprClade x1_bounds{original_score,prior};
-                if(x1_lg_screen && compact_ranked && ready)
-                    x1_bounds.ranks=std::array{spr_prefixes[0].front().score.objective,
+                // A root at another eta must never raise the recheck or greedy
+                // threshold. Use the inherited prior and all three live heaps.
+                const bool rounded_bounds=x1_lg_screen || screen_profile;
+                detail::SprClade bounds{screen_profile?std::min(original_score,best.score.objective):original_score,prior};
+                if(rounded_bounds && compact_ranked && ready)
+                    bounds.ranks=std::array{spr_prefixes[0].front().score.objective,
                         spr_prefixes[1].front().score.sequence,spr_prefixes[2].front().score.reconciliation};
+                // Match the unfiltered DTL refill width even at the end of a
+                // fully funded neighborhood. The cursor handles short tails.
+                const auto allowance=screen_profile?options.max_evaluations-result.evaluations:remaining;
                 while(floors.size()<limit) {
                     if(stop_cpu()) return false;
                     if(finite_ranks) {
@@ -2421,17 +2442,17 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                             impossible=rec && rec->log_likelihood==-std::numeric_limits<double>::infinity();
                         }
                     } else {
-                        rec=bulk ? large->next(m,remaining-slot) : grafts->score(m.pruned,m.target,remaining-slot);
+                        rec=bulk ? large->next(m,allowance-slot) : grafts->score(m.pruned,m.target,remaining-slot);
                         // A disabled large workspace leaves the floor open
                         // for the ordinary reconciliation on readout.
                         if(!rec && (stop_cpu() || !screen_large)) return false;
                     }
                     const auto index=ordinal+slot+streamed_spr_prefix;
                     double floor=-std::numeric_limits<double>::infinity();
-                    if(x1_lg_screen) {
+                    if(rounded_bounds) {
                         if(rec && (!compact_ranked || (ready &&
                            std::ranges::find(exploratory_ordinals,index)==exploratory_ordinals.end())))
-                            floor=x1_bounds.floor(rec->log_likelihood);
+                            floor=bounds.floor(rec->log_likelihood);
                     } else if(impossible && finite_ranks &&
                        std::ranges::find(exploratory_ordinals,index)==exploratory_ordinals.end())
                         floor=spr_prefixes[1].front().score.sequence-1.e-5;
@@ -2454,6 +2475,9 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 }
                 if(screen_large && large)
                     result.spr_scoring_workers_used=std::max(result.spr_scoring_workers_used,large->workers_used());
+                if(screen_profile && rescore)
+                    detail::SprClade::protect(floors,ordinal,streamed_spr_prefix,
+                                              exploratory_ordinals,fitted,fitted_spr.end());
                 return filter_panel(floors);
             };
 #if defined(__linux__) && defined(__aarch64__) && defined(__GNUC__) && !defined(__clang__) && \

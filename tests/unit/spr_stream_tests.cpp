@@ -1,6 +1,7 @@
 #include "aioi/search.hpp"
 #include "aioi/timing.hpp"
 #include "aioi/error.hpp"
+#include "aioi/detail/free_rate_line.hpp"
 #include "../../src/search/spr_boundary.hpp"
 #include <iostream>
 #include <limits>
@@ -261,6 +262,66 @@ void x1_lg_admission() {
     expect(!share(gtr,8192),"Profiled NNI bypassed root cache limits");
     expect(!can_screen_x1_lg(dtl,options,-50.,false),"X1 LG screen bypassed cache limits");
 }
+void profiled_zero_scan() {
+    using namespace aioi;
+    constexpr unsigned tips=8192;
+    const auto species=parse_newick(balanced(0,256)+";",true);
+    auto genes=parse_newick(balanced(0,tips)+";",false);
+    for(auto& n:genes.nodes) if(n.parent) n.length=.075;
+    QualityResult quality;
+    for(const auto& label:species.leaf_labels()) quality.species[label].detection=1.;
+    std::map<std::string,std::string> mapping;
+    Alignment data;
+    data.sites=data.columns=2;
+    for(unsigned i=0;i<tips;++i) {
+        const auto label="g"+std::to_string(i);
+        const auto s=i?i/32:97; // One misplaced copy in the first cut.
+        mapping.emplace(label,"g"+std::to_string(s));
+        data.masks[label]={1u<<(s%4),1u<<((s/4)%4)};
+    }
+    const auto spec=parse_model("GTR+R4",data.datatype);
+    SubstitutionParameters params;
+    const detail::FreeRateLine line{spec,params};
+    const auto nni=NniCandidates(genes).size().value();
+    const auto roots=RootCandidates(genes).size().value();
+    // The last 576 DNA placements cannot refill the DTL stream.
+    constexpr std::size_t count=1'000'000;
+    const auto run=[&](bool allow) {
+        SequenceLikelihood seq(data,make_substitution(spec,data.datatype,params),true,true,0,nullptr,8);
+        UndatedDtl dtl(species,quality,mapping,{.14,.008,.023});
+        SearchModel model{seq,&dtl,0.,{},{}};
+        model.profile_root_eta=true;
+        model.free_rate_line=&line;
+        model.eta_precision=3.;
+        model.eta_center=.25;
+        // As in the first ML round, defer fitting until after this scan.
+        model.fit_parameters=[](const auto&,auto&,auto&,auto)->bool {throw std::logic_error("Unexpected refit");};
+        SearchOptions options;
+        options.optimize_branches=false;
+        options.topology_moves="spr";
+        options.root_search="all";
+        options.spr_scoring_workers=8;
+        options.max_rounds=1;
+        options.max_evaluations=1+roots+nni+count;
+        if(!allow) --options.root_cache.entries; // Keep the same DTL and sequence workers.
+        TimingSession timing(true);
+        const auto result=search_joint(genes,model,options);
+        const auto dropped=timing.counters()[static_cast<std::size_t>(TimingCounter::spr_dominated_bounds)];
+        expect(result.budget_exhausted && result.stop_reason=="max-evaluations" &&
+               result.evaluations==options.max_evaluations && result.root_candidates==roots &&
+               result.topology_candidates==nni+count+1 && !result.completed_neighborhoods &&
+               model.eta==0. && result.score.parameter_prior==-.1875,"Profiled SPR accounting changed");
+        expect((dropped!=0)==allow && dropped<=count-576,"Wrong profiled zero screening dispatch");
+        return result;
+    };
+    const auto reference=run(false),screened=run(true);
+    expect(reference.trace==screened.trace && reference.spr_moves==1 && screened.spr_moves==1 &&
+           reference.score.sequence==screened.score.sequence &&
+           reference.score.reconciliation==screened.score.reconciliation &&
+           reference.score.ascertainment_correction==screened.score.ascertainment_correction &&
+           reference.score.objective==screened.score.objective,"Profiled SPR changed the winner");
+    identical(reference.tree,screened.tree);
+}
 void sparse_lossless_scan() {
     // The first 128 species have one copy each. The other 128 have 31
     // copies each, so most placements of the early cuts are impossible.
@@ -316,6 +377,7 @@ int main() {try {
     fixed_nni_contenders();
     for(unsigned tips:{249u,250u,400u}) medium_nni_shortlist(tips);
     x1_lg_admission();
+    profiled_zero_scan();
     sparse_lossless_scan();
     std::mt19937 random(2026122202);auto tree=aioi::parse_newick("(((a,b),c),(d,(e,f)));",false);
     for(unsigned iteration=0;iteration<300;++iteration) {

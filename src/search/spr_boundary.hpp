@@ -19,16 +19,20 @@
 
 namespace aioi::detail {
 
-// The unrestricted X1 graft stream already requires the factored transfer
-// solver, default inside cache and no CPU or memory limit. Keep fitted
-// replay on its original filter, even if the new incumbent is finite.
-inline bool can_screen_x1_lg(const UndatedDtl& model,const SearchOptions& options,
-                             double incumbent,bool replay) {
-    return !replay && std::isfinite(incumbent) && options.spr_scoring_workers==8 &&
+// Both unrestricted transfer streams already require the default inside cache.
+// Biological extinction iterated from zero stays zero without loss.
+inline bool can_screen_transfer(const UndatedDtl& model,const SearchOptions& options,double incumbent) {
+    return std::isfinite(incumbent) && options.spr_scoring_workers==8 &&
         options.root_cache.bytes==RootCacheLimits{}.bytes &&
         options.root_cache.entries==RootCacheLimits{}.entries &&
         typeid(model)==typeid(UndatedDtl) && model.supports_positive_nni_workers() &&
         std::ranges::any_of(model.biological_extinction(),[](double e){return e>0.;});
+}
+
+// Keep fitted X1 replay on its original filter, even if the new incumbent is finite.
+inline bool can_screen_x1_lg(const UndatedDtl& model,const SearchOptions& options,
+                             double incumbent,bool replay) {
+    return !replay && can_screen_transfer(model,options,incumbent);
 }
 
 // The cached positive NNI scan already checks the inside cache and budgets.
