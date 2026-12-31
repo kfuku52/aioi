@@ -92,12 +92,28 @@
 
 #if AIOI_APPLE_ARM64_CLANG21_RELEASE && AIOI_ORDERED_R4
 #include "beagle_arm64_partials.hpp"
+#include <dlfcn.h>
+#include <mach-o/getsect.h>
 #endif
 
 namespace beagle { BeagleImpl* getBeagleInstance(int instance); }
 namespace aioi {
 namespace {
 struct BeagleCandidatePruning;
+#if AIOI_APPLE_ARM64_CLANG21_RELEASE && AIOI_ORDERED_R4
+// CPU-Double also names the generic plugin when SIMD is disabled or a
+// universal build targets x86_64 (which propagates -ffp-contract=off).
+// The pinned plugin returns its own string literal as the implementation
+// name. Query that loaded slice, failing closed for an unknown image.
+bool has_neon20_partials(const char* implementation) {
+    Dl_info image{};
+    if (!dladdr(implementation, &image) || !image.dli_fbase) return false;
+    unsigned long size = 0;
+    const auto* version = getsectiondata(static_cast<const mach_header_64*>(image.dli_fbase),
+                                         "__TEXT", "__aioi_neon20", &size);
+    return version && size == 1 && *version == 1;
+}
+#endif
 // A second scale buffer keeps long sums of BEAGLE's per-node log factors
 // accurate on large trees in both cached and fresh evaluations.
 bool group_root_scales(int tips) {return tips>=1000;}
@@ -1719,6 +1735,9 @@ struct SequenceLikelihood::Impl {
     std::vector<unsigned char> lg_padded_matrices;
     aioi_beagle::RowPadUpload* row_pad_upload=nullptr;
     bool synchronous_cpu=false;
+#if AIOI_APPLE_ARM64_CLANG21_RELEASE && AIOI_ORDERED_R4
+    bool synchronous_neon20=false;
+#endif
     bool synchronous_scalar_dna = false;
     bool incremental;
     bool shared_root; // Conservative measured large-family path; cache policy remains independent.
@@ -3183,6 +3202,7 @@ struct SequenceLikelihood::Impl {
 #if AIOI_APPLE_ARM64_CLANG21_RELEASE && defined(AIOI_ORDERED_APPLE_TRANSITION) && !defined(__FAST_MATH__)
         const bool partitioned_backend=implementation=="CPU-Double" &&
             std::string_view(info.resourceName?info.resourceName:"")=="CPU (arm64)";
+        synchronous_neon20=synchronous && partitioned_backend && has_neon20_partials(info.implName);
 #elif defined(__linux__) && defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__) && \
       __GNUC__==13 && AIOI_NATIVE_AVX20_ENABLED && defined(NDEBUG) && !defined(__FAST_MATH__)
         const bool partitioned_backend=implementation=="CPU-AVX20-Double";
@@ -4523,7 +4543,7 @@ struct SequenceLikelihood::FixedModelFit::Workspace {
     std::unique_ptr<FitTasks> pruning_workers;
 
 #if AIOI_APPLE_ARM64_CLANG21_RELEASE && AIOI_ORDERED_R4
-    // The serial CPU4 fit uses one local scale across all 16 values.
+    // The serial CPU fit uses one local scale across all four categories.
     // Unlike the shared-root evaluator, it must never sum subtree totals
     // or normalize categories separately. Keep only the observation plan
     // across trials. Every projected vector is overwritten after install.
@@ -4532,7 +4552,7 @@ struct SequenceLikelihood::FixedModelFit::Workspace {
 
     Workspace() : workers(1), recover_lane_resources(false), persistent_category_workers(false) {}
 
-    bool prepare_flat_dna(const Tree& tree, const Impl& kernel) {
+    bool prepare_flat(const Tree& tree, const Impl& kernel) {
         const auto sites = kernel.patterns.masks.size();
         scale_classes.reserve(sites * (kernel.taxa.size() - 1));
         auto layout = std::make_shared<PatternBand::Layout>(
@@ -4542,6 +4562,10 @@ struct SequenceLikelihood::FixedModelFit::Workspace {
         // On a comb almost every internal row can be unique. Avoid the
         // indexed gathers unless they remove at least half the rows.
         if (!rows || rows > scale_classes.size() / 2) return false;
+        // Upload LG root rows directly in BEAGLE pattern order. Interning
+        // gives consecutive first-occurrence IDs, so this requires unique
+        // root patterns, as supplied by global pattern compression.
+        if (kernel.substitution.states == 20 && layout->nodes[tree.root].size() != sites) return false;
         flat_scales.resize(sites);
         first.emplace(tree, kernel, kernel.patterns.masks, true, std::move(layout));
         return true;
@@ -4575,7 +4599,47 @@ struct SequenceLikelihood::FixedModelFit::Workspace {
         }
     }
 
-    double score_flat_dna(const Tree& tree, Impl& kernel) {
+    // CPU-Double accumulates even and odd input states in separate sums.
+    // Share matrix and partial loads across four rows and five parent states,
+    // with the same reduction for the final one to three rows.
+    template<unsigned Rows>
+    static void project_lg_tile(double* rows, const double* matrix) {
+        double out[Rows*20];
+        for (unsigned i = 0; i < 20; i += 5) {
+            float64x2_t sums[Rows][5]{};
+            for (unsigned j = 0; j < 20; j += 2) {
+                for (unsigned k = 0; k < Rows; ++k) {
+                    const auto values = vld1q_f64(rows + 20*k + j);
+                    for (unsigned l = 0; l < 5; ++l)
+                        sums[k][l] += vld1q_f64(matrix + 20*(i+l) + j) * values;
+                }
+            }
+            for (unsigned k = 0; k < Rows; ++k)
+                for (unsigned l = 0; l < 5; ++l)
+                    out[20*k+i+l] = vaddvq_f64(sums[k][l]);
+        }
+        std::copy_n(out, Rows*20, rows);
+    }
+
+    static void project_flat_lg(double* rows, const PatternBand::Layout::NodeClasses& entry,
+                                const std::array<double,400>& matrix, bool compact) {
+        const auto count = entry.size();
+        if (compact) {
+            const auto columns = transpose_native<20>(matrix.data());
+            for (std::size_t k = 0; k < count; ++k)
+                std::copy_n(columns.data() + 20*std::countr_zero(entry.masks[k]), 20, rows + k*20);
+            return;
+        }
+        for (std::size_t k = 0; k < entry.masks.size(); ++k)
+            for (unsigned j = 0; j < 20; ++j) rows[k*20+j] = (entry.masks[k] >> j) & 1u;
+
+        std::size_t k = 0;
+        for (; k+4 <= count; k+=4) project_lg_tile<4>(rows + 20*k, matrix.data());
+        for (; k < count; ++k) project_lg_tile<1>(rows + 20*k, matrix.data());
+    }
+
+    template<std::size_t States>
+    double score_flat(const Tree& tree, Impl& kernel) {
         const auto& model = kernel.substitution;
         const auto& layout = first->classes;
         auto& slots = first->serial.slots;
@@ -4590,16 +4654,16 @@ struct SequenceLikelihood::FixedModelFit::Workspace {
                 const auto& left = layout.nodes[node.children[0]];
                 const auto& right = layout.nodes[node.children[1]];
                 for (std::size_t cat = 0; cat < 4; ++cat) {
-                    const auto* a = slots[left.slot].partials.data() + cat*left.size()*4;
-                    const auto* b = slots[right.slot].partials.data() + cat*right.size()*4;
-                    auto* out = dst.partials.data() + cat*count*4;
+                    const auto* a = slots[left.slot].partials.data() + cat*left.size()*States;
+                    const auto* b = slots[right.slot].partials.data() + cat*right.size()*States;
+                    auto* out = dst.partials.data() + cat*count*States;
                     for (std::size_t k = 0; k < count; ++k) {
                         const auto [l,r] = entry.children[k];
-                        for (unsigned i = 0; i < 4; ++i) out[k*4+i] = a[l*4+i]*b[r*4+i];
+                        for (unsigned i = 0; i < States; ++i) out[k*States+i] = a[l*States+i]*b[r*States+i];
                     }
                 }
-                aioi_beagle::scale_four_categories<4>(dst.partials.data(), dst.scales.data(), nullptr,
-                                                       static_cast<int>(count), static_cast<int>(count));
+                aioi_beagle::scale_four_categories<States>(dst.partials.data(), dst.scales.data(), nullptr,
+                                                          static_cast<int>(count), static_cast<int>(count));
                 for (auto& sum : flat_scales) sum += dst.scales[*indices++];
             }
             if (id == tree.root) break;
@@ -4607,27 +4671,43 @@ struct SequenceLikelihood::FixedModelFit::Workspace {
             // A mixed tip uses dense partials even at its singleton sites.
             const bool compact = node.leaf() && kernel.compact_tips[kernel.taxa.at(node.label)];
             for (std::size_t cat = 0; cat < 4; ++cat) {
-                std::array<double,16> matrix;
+                std::array<double,States*States> matrix;
                 kernel.copy_transition(node.length.value_or(.1)*model.rates[cat], matrix);
-                project_flat_dna(dst.partials.data() + cat*count*4, entry, matrix, compact);
+                auto* rows = dst.partials.data() + cat*count*States;
+                if constexpr (States == 4) project_flat_dna(rows, entry, matrix, compact);
+                else project_flat_lg(rows, entry, matrix, compact);
             }
         }
         timing_count(TimingCounter::native_matrices, layout.order.size()-1);
         timing_count(TimingCounter::native_partials, layout.order.size()/2);
-        // CPU4 first integrates categories, then states. Expand in original
-        // pattern order before applying site weights to the scaled logs.
         const auto& root = layout.nodes[tree.root];
-        const auto* partials = slots[root.slot].partials.data();
-        const auto stride = 4 * root.children.size();
+        auto& output = slots[root.slot];
+        const auto* partials = output.partials.data();
         double score = 0;
-        for (std::size_t site = 0; site < flat_scales.size(); ++site) {
-            const auto* row = partials + 4 * layout.root_classes[site];
-            std::array<double,4> integrated;
-            for (unsigned i = 0; i < 4; ++i) integrated[i] = row[i]*model.weights[0];
-            for (unsigned cat = 1; cat < 4; ++cat)
-                for (unsigned i = 0; i < 4; ++i) integrated[i] += row[cat*stride+i]*model.weights[cat];
-            const double sum = cpu4_dot(model.frequencies.data(), integrated.data());
-            score += (std::log(sum) + flat_scales[site])*kernel.patterns.weights[site];
+        if constexpr (States == 20) {
+            // Let CPU-Double integrate categories and frequencies with its
+            // actual contraction order. The model change invalidated all
+            // internal buffers. Reuse one and leave its cache key invalid.
+            const int buffer = static_cast<int>(kernel.taxa.size()), zero = 0, none = BEAGLE_OP_NONE;
+            checked(beagleSetPartials(kernel.handle,buffer,partials),"root partials");
+            double unscaled = 0;
+            checked(beagleCalculateRootLogLikelihoods(kernel.handle,&buffer,&zero,&zero,&none,1,&unscaled),
+                    "root likelihood");
+            auto* logs = output.scales.data(); // local scales already consumed
+            checked(beagleGetSiteLogLikelihoods(kernel.handle,logs),"root site likelihoods");
+            for (std::size_t site = 0; site < flat_scales.size(); ++site)
+                score += (logs[site] + flat_scales[site])*kernel.patterns.weights[site];
+        } else {
+            const auto stride = States * root.children.size();
+            for (std::size_t site = 0; site < flat_scales.size(); ++site) {
+                const auto* row = partials + States * layout.root_classes[site];
+                std::array<double,States> integrated;
+                for (unsigned i = 0; i < States; ++i) integrated[i] = row[i]*model.weights[0];
+                for (unsigned cat = 1; cat < 4; ++cat)
+                    for (unsigned i = 0; i < States; ++i) integrated[i] += row[cat*stride+i]*model.weights[cat];
+                const double sum = cpu4_dot(model.frequencies.data(), integrated.data());
+                score += (std::log(sum) + flat_scales[site])*kernel.patterns.weights[site];
+            }
         }
         if (std::isnan(score)) checked(BEAGLE_ERROR_FLOATING_POINT,"root likelihood");
         if (score == std::numeric_limits<double>::infinity())
@@ -5475,8 +5555,8 @@ SequenceLikelihood::FixedModelFit::FixedModelFit(SequenceLikelihood& owner, cons
     const auto& kernel = *owner.impl_;
     // Model trials use a fixed tree. The compact workspace can also group
     // identical DNA subpatterns when branch verification uses flat scales.
-    const bool flat_dna=kernel.incremental && kernel.share_requested &&
-        kernel.taxa.size()<500 && model.base=="GTR";
+    const bool flat_scales = kernel.incremental && kernel.share_requested && kernel.taxa.size() < 500;
+    const bool flat_dna = flat_scales && model.base == "GTR";
     const bool eligible_backend=kernel.shared_root ||
         (kernel.adaptive_model_fit_classes && (kernel.beagle_subtree_scales || flat_dna));
     beagle_matrix_fit_=!kernel.shared_root && !kernel.block_patterns && !MemoryBudget::current() &&
@@ -5509,19 +5589,22 @@ SequenceLikelihood::FixedModelFit::FixedModelFit(SequenceLikelihood& owner, cons
                      kernel.patterns.weights.size() >= 16)) &&
                    kernel.patterns.weights.size() <= std::numeric_limits<std::uint32_t>::max();
 #if AIOI_APPLE_ARM64_CLANG21_RELEASE && AIOI_ORDERED_R4
-    // Memoize only the ordinary serial CPU4 fit. The opt-in compact mode
+    // Memoize only the ordinary serial CPU fit. The opt-in compact mode
     // has a different normalization and scalar refinement schedule.
-    if (!use_classes_ && flat_dna && kernel.handle >= 0 && kernel.synchronous_scalar_dna && !kernel.fixed_root &&
+    const bool flat_lg = flat_scales && model.base == "LG" && kernel.substitution.states == 20 &&
+        !kernel.adaptive_model_fit_classes && kernel.synchronous_neon20;
+    if (!use_classes_ && (flat_lg || (flat_dna && kernel.synchronous_scalar_dna && kernel.substitution.states == 4)) &&
+        kernel.handle >= 0 && !kernel.fixed_root &&
         kernel.fit_threads_requested == 1 && !kernel.block_patterns && !tree.unrooted &&
         !MemoryBudget::current() && !detail::CpuBudget::cpu_limited() && ordered_scale_group_environment() &&
         model.asrv == "free-rate" && model.categories == 4 && !model.invariant &&
-        kernel.substitution.states == 4 && kernel.substitution.free_rate && kernel.substitution.rates.size() == 4 &&
+        kernel.substitution.free_rate && kernel.substitution.rates.size() == 4 &&
         kernel.taxa.size() >= 16 && tree.nodes.size() == 2*kernel.taxa.size()-1 &&
         kernel.patterns.weights.size() >= 64 && kernel.patterns.weights.size() <= 4096) {
         try {
             workspace_ = std::make_unique<Workspace>();
         } catch (const std::bad_alloc&) {
-            // The ordinary CPU4 fit needs no extra layout.
+            // The ordinary CPU fit needs no extra layout.
         }
     }
 #endif
@@ -5905,19 +5988,23 @@ double SequenceLikelihood::FixedModelFit::evaluate(bool batched) {
     }
     if (!use_classes_) {
 #if AIOI_APPLE_ARM64_CLANG21_RELEASE && AIOI_ORDERED_R4
-        if (workspace_ && !MemoryBudget::current() && ordered_scale_group_environment()) {
+        // A repeated install may retain valid CPU partials. Never borrow a
+        // buffer for LG integration while any cached rows could be reused.
+        if (workspace_ && !MemoryBudget::current() && ordered_scale_group_environment() &&
+            (owner_.impl_->substitution.states == 4 || owner_.impl_->beagle_keys.empty())) {
             auto& kernel = *owner_.impl_;
             Impl::FailureGuard recovery{kernel};
             if (!workspace_->first) {
                 try {
-                    if (!workspace_->prepare_flat_dna(tree_,kernel)) workspace_.reset();
+                    if (!workspace_->prepare_flat(tree_,kernel)) workspace_.reset();
                 } catch (const std::bad_alloc&) {
                     workspace_.reset();
                 }
             }
             if (workspace_) {
                 TimingScope timing(TimingPhase::sequence_evaluate);
-                return workspace_->score_flat_dna(tree_,kernel);
+                return kernel.substitution.states == 4 ? workspace_->score_flat<4>(tree_,kernel)
+                                                       : workspace_->score_flat<20>(tree_,kernel);
             }
         }
 #endif

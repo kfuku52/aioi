@@ -11,6 +11,13 @@
 
 namespace aioi_beagle {
 
+#if defined(AIOI_BEAGLE_ARM64_PARTIALS) && defined(__apple_build_version__) && __clang_major__ == 21 && \
+    defined(NDEBUG) && defined(__OPTIMIZE__) && !defined(__FAST_MATH__)
+// Only the SIMD plugin includes this header with AIOI_BEAGLE_ARM64_PARTIALS.
+// Mark this Mach-O slice privately without changing CPU-Double's name or ABI.
+__attribute__((used, section("__TEXT,__aioi_neon20"))) static const unsigned char neon20_version = 1;
+#endif
+
 inline bool dna_identity_matrix(const double* matrix) {
     static const double identity[4][4] = {{1}, {0,1}, {0,0,1}, {0,0,0,1}};
     for (int i = 0; i < 4; ++i)
