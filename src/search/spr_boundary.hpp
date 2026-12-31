@@ -1,6 +1,7 @@
 #pragma once
 
 #include "aioi/detail/cpu_budget.hpp"
+#include "aioi/detail/dtl_graft.hpp"
 #include "aioi/detail/spr_likelihood.hpp"
 #include "aioi/memory.hpp"
 #include "aioi/progress.hpp"
@@ -28,6 +29,17 @@ inline bool can_screen_x1_lg(const UndatedDtl& model,const SearchOptions& option
         options.root_cache.entries==RootCacheLimits{}.entries &&
         typeid(model)==typeid(UndatedDtl) && model.supports_positive_nni_workers() &&
         std::ranges::any_of(model.biological_extinction(),[](double e){return e>0.;});
+}
+
+// The cached positive NNI scan already checks the inside cache and budgets.
+// Reuse the X1 screen's backend, root cache, worker and first-pass guards.
+inline bool can_share_profiled_nni(const UndatedDtl& dtl,const SearchOptions& options,
+                                   const Model& spec,std::size_t taxa,double incumbent,bool replay) {
+    return taxa>=8192 && taxa<=10'000 && options.root_search=="all" &&
+        (spec.base=="GTR" || spec.base=="LG") && spec.asrv=="free-rate" &&
+        spec.categories==4 && !spec.invariant &&
+        dtl.extinction().size()>DtlGraftLikelihood::dense_max_states &&
+        can_screen_x1_lg(dtl,options,incumbent,replay);
 }
 
 // Ordered reconciliation lookahead for a single immutable, unrestricted R4

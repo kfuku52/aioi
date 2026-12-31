@@ -1641,12 +1641,19 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             std::unique_ptr<PositiveNniScores> positive_nni;
             const UndatedDtl* positive_dtl=nullptr;
             std::optional<detail::LosslessSprScore> one_state;
-            if(cached && taxa>=4096 && model.eta>0 && !options.mad_rooting && !model.profile_root_eta &&
+            if(cached && taxa>=4096 && model.eta>0 && !options.mad_rooting &&
                options.spr_scoring_workers>=4 && !detail::CpuBudget::cpu_limited() &&
                options.inside_cache.bytes==InsideCacheLimits{}.bytes &&
                options.inside_cache.entries==InsideCacheLimits{}.entries) {
                 const auto* dtl=dynamic_cast<const UndatedDtl*>(model.reconciliation);
-                if(dtl && dtl->can_screen_lossless_spr(current,model.eta)) one_state.emplace(*dtl,model.eta);
+                // Root trials use a local eta. The NNI cursor keeps model.eta
+                // until commit, including its prior and ordinary contender rechecks.
+                if(model.profile_root_eta) {
+                    if(dtl && model.eta<=1. && !model.local_msc && model.free_rate_line &&
+                       detail::can_share_profiled_nni(*dtl,options,model.free_rate_line->model,
+                                                      taxa,original_score,rescore!=nullptr))
+                        positive_dtl=dtl;
+                } else if(dtl && dtl->can_screen_lossless_spr(current,model.eta)) one_state.emplace(*dtl,model.eta);
                 else if(dtl && dtl->supports_positive_nni_workers()) positive_dtl=dtl;
             }
             unsigned positive_worker_limit=8;
@@ -1687,6 +1694,8 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                             if(detail::CpuBudget::expired()) return;
                         }
                     }
+                    // A declined or empty table leaves profiled scans on the ordinary cursor.
+                    if(model.profile_root_eta) return;
                     positive_nni=std::make_unique<PositiveNniScores>(current,candidates,*positive_dtl,
                         model.eta,*count-begin,positive_workers);
                     positive_begin=begin;

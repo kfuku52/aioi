@@ -354,6 +354,12 @@ void check_workspace_widths(const aioi::Tree& genes) {
             const auto all=Graft::make(parallel,species,8,0,Graft::default_workspace_bytes,.35);
             const auto one=Graft::make(parallel,species,1,0,Graft::default_workspace_bytes,.35);
             if(!all || !one) throw std::runtime_error("Missing factored NNI workspace");
+            {
+                aioi::detail::CpuBudget clock({},aioi::detail::process_cpu_seconds,5.,
+                    []{static double tick=0.;return ++tick;});
+                if(!all->nni_scores().values.empty() || !clock.expired())
+                    throw std::runtime_error("Interrupted X1 NNI table published scores");
+            }
             const auto table=all->nni_scores();
             if(table.values.size()!=species.nodes.size() || table.values!=one->nni_scores().values)
                 throw std::runtime_error("Parallel positive-eta NNI table mismatch");

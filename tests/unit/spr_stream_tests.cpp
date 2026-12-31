@@ -234,6 +234,18 @@ void x1_lg_admission() {
     aioi::SearchOptions options;
     options.spr_scoring_workers=8;
     using aioi::detail::can_screen_x1_lg;
+    const auto gtr=aioi::parse_model("GTR+R4",aioi::Datatype::dna);
+    const auto lg=aioi::parse_model("LG+R4",aioi::Datatype::aa);
+    const auto share=[&](const aioi::Model& spec,std::size_t tips,bool replay=false) {
+        return aioi::detail::can_share_profiled_nni(dtl,options,spec,tips,-50.,replay);
+    };
+    expect(!share(gtr,8192),"Profiled NNI table outside all-root search");
+    options.root_search="all";
+    expect(share(gtr,8192) && share(lg,10'000) && !share(gtr,8191) &&
+           !share(lg,10'001) && !share(gtr,8192,true),
+           "Profiled NNI table crossed a size or replay boundary");
+    expect(!share(aioi::parse_model("LG+R3+I",aioi::Datatype::aa),10'000),
+           "Invariant category counted as a fourth free rate");
     expect(can_screen_x1_lg(dtl,options,-50.,false),"Missing X1 LG screen");
     expect(!can_screen_x1_lg(dtl,options,-50.,true) &&
            !can_screen_x1_lg(dtl,options,-std::numeric_limits<double>::infinity(),false),
@@ -242,9 +254,11 @@ void x1_lg_admission() {
         expect(!can_screen_x1_lg(*dtl.with_parameters(rates),options,-50.,false),
                "X1 LG screen requires transfer and biological loss");
     options.spr_scoring_workers=16;
+    expect(!share(lg,8192),"Profiled NNI admitted extra workers");
     expect(!can_screen_x1_lg(dtl,options,-50.,false),"Wide X1 LG screen");
     options.spr_scoring_workers=8;
     --options.root_cache.entries;
+    expect(!share(gtr,8192),"Profiled NNI bypassed root cache limits");
     expect(!can_screen_x1_lg(dtl,options,-50.,false),"X1 LG screen bypassed cache limits");
 }
 void sparse_lossless_scan() {
