@@ -19,6 +19,16 @@
 
 namespace aioi::detail {
 
+// large_broad_spr has already checked the LG exchangeabilities and four
+// stored classes. Without parsed metadata a zero rate can also mean +R3+I,
+// and four DNA states alone cannot distinguish GTR from HKY or JC.
+inline bool large_spr_r4(const Substitution& live,const Model* spec,bool allow_gtr) {
+    if(!live.free_rate || live.rates.size()!=4) return false;
+    if(!spec) return live.states==20 && live.rates.front()>0.;
+    return spec->asrv=="free-rate" && spec->categories==4 && !spec->invariant &&
+        ((live.states==20 && spec->base=="LG") || (allow_gtr && live.states==4 && spec->base=="GTR"));
+}
+
 // Both unrestricted transfer streams already require the default inside cache.
 // Biological extinction iterated from zero stays zero without loss.
 inline bool can_screen_transfer(const UndatedDtl& model,const SearchOptions& options,double incumbent) {
@@ -30,8 +40,8 @@ inline bool can_screen_transfer(const UndatedDtl& model,const SearchOptions& opt
 }
 
 // Keep fitted X1 replay on its original filter, even if the new incumbent is finite.
-inline bool can_screen_x1_lg(const UndatedDtl& model,const SearchOptions& options,
-                             double incumbent,bool replay) {
+inline bool can_screen_x1(const UndatedDtl& model,const SearchOptions& options,
+                          double incumbent,bool replay) {
     return !replay && can_screen_transfer(model,options,incumbent);
 }
 
@@ -43,7 +53,7 @@ inline bool can_share_profiled_nni(const UndatedDtl& dtl,const SearchOptions& op
         (spec.base=="GTR" || spec.base=="LG") && spec.asrv=="free-rate" &&
         spec.categories==4 && !spec.invariant &&
         dtl.extinction().size()>DtlGraftLikelihood::dense_max_states &&
-        can_screen_x1_lg(dtl,options,incumbent,replay);
+        can_screen_x1(dtl,options,incumbent,replay);
 }
 
 // Ordered reconciliation lookahead for a single immutable, unrestricted R4

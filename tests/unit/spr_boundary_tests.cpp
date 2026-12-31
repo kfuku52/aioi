@@ -2113,10 +2113,11 @@ void transfer_lg(const Fixture& x,bool zero_class) {
     const DtlParameters rates{.14,.008,.023};
     // Enter through search, expire between measurement and readout and
     // compare the verified incumbent to a run funded only through NNI.
-    const auto scan_to_panel=[&](bool interrupt,unsigned workers=8,bool profile=false) {
+    const auto scan_to_panel=[&](const Tree& source,bool interrupt,unsigned workers=8,
+                                 std::optional<double> profiled_eta={}) {
         auto options=x.options;
         options.spr_scoring_workers=workers;
-        const auto prefix_count=1+NniCandidates(tree).size().value();
+        const auto prefix_count=1+NniCandidates(source).size().value();
         options.max_evaluations=prefix_count+(interrupt?1'000'000:0);
         SequenceLikelihood sequence(data,model,true,true,0,nullptr,8);
         sequence.set_model_fit_workers(8);
@@ -2127,23 +2128,43 @@ void transfer_lg(const Fixture& x,bool zero_class) {
             return counters[static_cast<std::size_t>(TimingCounter::spr_lg_early_targets)]?2.:0.;
         };
         CpuBudget clock({},process_cpu_seconds,1.,after_measurement);
-        SearchModel search{sequence,&backend,0.,{},{}};
-        const FreeRateLine line{spec,params};
-        search.profile_root_eta=profile;
-        if(profile) search.free_rate_line=&line;
-        const auto result=search_joint(tree,search,options);
+        SearchResult result;
+        if(profiled_eta) {
+            if(*profiled_eta>0.) options.nni_batching=false;
+            const FreeRateLine line{spec,params};
+            SearchModel search{sequence,&backend,*profiled_eta,{},{}};
+            search.profile_root_eta=true;
+            search.free_rate_line=&line;
+            result=search_joint(source,search,options);
+            if(*profiled_eta>0.)
+                require(std::isfinite(result.starting_objective) &&
+                        session.counters()[static_cast<std::size_t>(TimingCounter::dtl_graft_scores)]==
+                            (interrupt?160000u:0u),"Unexpected profiled LG lookahead");
+        } else result=search_nni(source,sequence,&backend,0.,options);
         require(result.budget_exhausted && result.evaluations==prefix_count &&
                 result.stop_reason==(interrupt?"max-wall-seconds":"max-evaluations") &&
                 !session.counters()[static_cast<std::size_t>(TimingCounter::spr_dominated_bounds)] &&
                 (after_measurement()>0.)==interrupt,"Incorrect transfer LG activation or speculative charge");
         return result;
     };
-    const auto nni_only=scan_to_panel(false);
-    compare(nni_only,scan_to_panel(true));
-    if(!zero_class) compare(nni_only,scan_to_panel(true,16));
-    // A genuine zero FreeRate class must still reach the guarded LG panel
-    // when profiling is configured. Stop before any lookahead is charged.
-    if(zero_class) compare(nni_only,scan_to_panel(true,8,true));
+    const auto nni_only=scan_to_panel(tree,false);
+    compare(nni_only,scan_to_panel(tree,true));
+    if(zero_class) {
+        // A genuine zero FreeRate class must still reach the guarded LG panel
+        // when profiling is configured. Stop before any lookahead is charged.
+        compare(nni_only,scan_to_panel(tree,true,8,0.));
+    } else {
+        compare(nni_only,scan_to_panel(tree,true,16));
+        // A positive parent edge separates g16 from g0 and g1 until the NNI
+        // puts all three on an identity path. SPR must still reach measurement.
+        auto conflict=tree;
+        conflict.nodes[tips[2]].length=0.;
+        std::swap(conflict.nodes[tips[2]].label,conflict.nodes[tips[16]].label);
+        const auto scores=nni_sequence_likelihoods(conflict,patterns,model,8).value();
+        require(scores[*conflict.nodes[tips[2]].parent][1]==-INFINITY,"Missing LG NNI conflict");
+        const auto baseline=scan_to_panel(conflict,false,8,.2);
+        compare(baseline,scan_to_panel(conflict,true,8,.2));
+    }
     const UndatedDtl dtl(x.species,x.quality,x.mapping,rates);
     std::vector<double> rec;
     {
@@ -2322,9 +2343,77 @@ void transfer_lg(const Fixture& x,bool zero_class) {
     }
 }
 
+void profiled_x1(Fixture x,bool conflict=false) {
+    auto& data=x.data;
+    for(unsigned i=1;i<8192;++i) if(i%4)
+        data.masks.at("g"+std::to_string(i))=data.masks.at("g"+std::to_string(i-i%4));
+    if(conflict) {
+        // The source separates g0 from the zero path to g2. Exchanging
+        // g1 with that path makes the first cherry impossible. A distant
+        // zero target also forces an ordinary SPR recheck in the first cut.
+        auto tips=postorder(x.tree);
+        std::erase_if(tips,[&](auto id){return !x.tree.nodes[id].leaf();});
+        for(auto id:{tips[0],tips[2],*x.tree.nodes[tips[2]].parent,tips[16]})
+            x.tree.nodes[id].length=0.;
+        data.masks.at("g2").back()=data.masks.at("g0").back()==1?2:1;
+        data.masks.at("g16").back()=data.masks.at("g2").back();
+        x.options.nni_batching=false;
+        const auto patterns=compress_patterns(data);
+        const auto nni_scores=nni_sequence_likelihoods(x.tree,patterns,x.model,8).value();
+        require(nni_scores[*x.tree.nodes[tips[0]].parent][1]==-INFINITY &&
+                ZeroLengthSpr(x.tree,patterns).impossible({tips[0],tips[16]}),
+                "Missing conflicting NNI or SPR midpoint");
+    }
+    const auto spec=parse_model("GTR+R4",Datatype::dna);
+    const auto nni=NniCandidates(x.tree).size().value();
+    // Stop three placements into a new cut, where the ordinary scan
+    // switches from graft scores to direct reconciliation.
+    SprCandidates cursor(x.tree);
+    std::size_t count=cursor.skip_deferred(640'000);
+    const auto cut=cursor.move().pruned;
+    while(cursor.next_deferred() && cursor.move().pruned==cut) ++count;
+    count+=3;
+    std::uint64_t rechecks=0;
+    const auto run=[&](bool allow,Probe::Fault fault=Probe::none) {
+        auto options=x.options;
+        if(!allow) --options.root_cache.entries; // No root trials in this scan.
+        options.max_evaluations=1+nni+count;
+        SequenceLikelihood seq(data,x.model,true,true,0,nullptr,8);
+        if(conflict) seq.set_model_fit_workers(8);
+        UndatedDtl dtl(x.species,x.quality,x.mapping,{.14,.008,.023});
+        SubstitutionParameters parameters;
+        const FreeRateLine line{spec,parameters};
+        SearchModel model{seq,&dtl,.2,{},{}};
+        model.free_rate_line=&line;
+        model.profile_root_eta=true;
+        model.eta_penalty=.41;model.eta_precision=3.5;model.eta_center=.37;
+        TimingSession timing(true);
+        Probe probe(fault,x.tree.nodes.size(),seq.pattern_count());
+        const auto result=search_joint(x.tree,model,options);
+        const auto calls=timing.phases()[static_cast<std::size_t>(TimingPhase::sequence_evaluate)].calls;
+        if(!allow) rechecks=calls;
+        require(std::isfinite(result.starting_objective) && calls==rechecks,
+                "Profiled X1 lost a full sequence recheck");
+        const auto drops=timing.counters()[static_cast<std::size_t>(TimingCounter::spr_dominated_bounds)];
+        const auto grafts=timing.counters()[static_cast<std::size_t>(TimingCounter::dtl_graft_scores)];
+        std::cout<<"Profiled X1 allowed="<<allow<<" generated="<<generated()<<" grafts="<<grafts<<" dropped="<<drops<<" objective="<<result.score.objective<<std::endl;
+        require(probe.denied==(fault!=Probe::none) &&
+                (allow && !probe.denied ? drops && drops<count : !drops),"Unexpected profiled X1 dispatch");
+        require(grafts==count-3 && generated()==count+1 && result.topology_candidates==nni+generated() &&
+                result.evaluations==options.max_evaluations && result.stop_reason=="max-evaluations",
+                "Profiled X1 accounting changed");
+        return result;
+    };
+    const auto exact=run(false);
+    compare(exact,run(true));
+    if(conflict) compare(exact,run(true,Probe::scales));
+}
+
 void activated_screen() {
     many_core_panels();
     Fixture x(8192);
+    profiled_x1(x);
+    profiled_x1(x,true);
     constexpr std::size_t width=150000;
     wide_lg_stream(x);
     transfer_lg(x,false);

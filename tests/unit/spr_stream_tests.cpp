@@ -225,7 +225,22 @@ void medium_nni_shortlist(unsigned tips) {
            serial.topology_candidates==batched.topology_candidates,"Medium NNI result changed");
     identical(serial.tree,batched.tree);
 }
-void x1_lg_admission() {
+void x1_screen_admission() {
+    using aioi::detail::large_spr_r4;
+    const auto gtr=aioi::parse_model("GTR+R4",aioi::Datatype::dna);
+    const auto hky=aioi::parse_model("HKY+R4",aioi::Datatype::dna);
+    const auto dna=aioi::make_substitution(gtr,aioi::Datatype::dna);
+    expect(large_spr_r4(dna,&gtr,true) && !large_spr_r4(dna,&gtr,false) &&
+           !large_spr_r4(dna,nullptr,true) && !large_spr_r4(dna,&hky,true),
+           "Ambiguous or unsupported four-state X1 screen");
+    const auto lg=aioi::parse_model("LG+R4",aioi::Datatype::aa);
+    const auto invariant=aioi::parse_model("LG+R3+I",aioi::Datatype::aa);
+    const auto protein=aioi::make_substitution(lg,aioi::Datatype::aa);
+    const auto mixed=aioi::make_substitution(invariant,aioi::Datatype::aa);
+    for(bool profile:{false,true})
+        expect(large_spr_r4(protein,&lg,profile) && large_spr_r4(protein,nullptr,profile) &&
+               !large_spr_r4(mixed,&invariant,profile) && !large_spr_r4(mixed,nullptr,profile),
+               "X1 screen confused LG+R4 with LG+R3+I");
     // Use a factored species solver without building a large gene panel.
     const auto species=aioi::parse_newick(balanced(0,257)+";",true);
     aioi::QualityResult quality;
@@ -234,9 +249,7 @@ void x1_lg_admission() {
     const aioi::UndatedDtl dtl(species,quality,mapping,{.14,.008,.023});
     aioi::SearchOptions options;
     options.spr_scoring_workers=8;
-    using aioi::detail::can_screen_x1_lg;
-    const auto gtr=aioi::parse_model("GTR+R4",aioi::Datatype::dna);
-    const auto lg=aioi::parse_model("LG+R4",aioi::Datatype::aa);
+    using aioi::detail::can_screen_x1;
     const auto share=[&](const aioi::Model& spec,std::size_t tips,bool replay=false) {
         return aioi::detail::can_share_profiled_nni(dtl,options,spec,tips,-50.,replay);
     };
@@ -245,22 +258,22 @@ void x1_lg_admission() {
     expect(share(gtr,8192) && share(lg,10'000) && !share(gtr,8191) &&
            !share(lg,10'001) && !share(gtr,8192,true),
            "Profiled NNI table crossed a size or replay boundary");
-    expect(!share(aioi::parse_model("LG+R3+I",aioi::Datatype::aa),10'000),
+    expect(!share(invariant,10'000),
            "Invariant category counted as a fourth free rate");
-    expect(can_screen_x1_lg(dtl,options,-50.,false),"Missing X1 LG screen");
-    expect(!can_screen_x1_lg(dtl,options,-50.,true) &&
-           !can_screen_x1_lg(dtl,options,-std::numeric_limits<double>::infinity(),false),
-           "X1 LG screen admitted replay or a missing incumbent");
+    expect(can_screen_x1(dtl,options,-50.,false),"Missing X1 screen");
+    expect(!can_screen_x1(dtl,options,-50.,true) &&
+           !can_screen_x1(dtl,options,-std::numeric_limits<double>::infinity(),false),
+           "X1 screen admitted replay or a missing incumbent");
     for(auto rates:{aioi::DtlParameters{.14,0.,.023},aioi::DtlParameters{.14,.008,0.}})
-        expect(!can_screen_x1_lg(*dtl.with_parameters(rates),options,-50.,false),
-               "X1 LG screen requires transfer and biological loss");
+        expect(!can_screen_x1(*dtl.with_parameters(rates),options,-50.,false),
+               "X1 screen requires transfer and biological loss");
     options.spr_scoring_workers=16;
     expect(!share(lg,8192),"Profiled NNI admitted extra workers");
-    expect(!can_screen_x1_lg(dtl,options,-50.,false),"Wide X1 LG screen");
+    expect(!can_screen_x1(dtl,options,-50.,false),"Wide X1 screen");
     options.spr_scoring_workers=8;
     --options.root_cache.entries;
     expect(!share(gtr,8192),"Profiled NNI bypassed root cache limits");
-    expect(!can_screen_x1_lg(dtl,options,-50.,false),"X1 LG screen bypassed cache limits");
+    expect(!can_screen_x1(dtl,options,-50.,false),"X1 screen bypassed cache limits");
 }
 void profiled_zero_scan() {
     using namespace aioi;
@@ -376,7 +389,7 @@ int main() {try {
     mixed_binary_runs();
     fixed_nni_contenders();
     for(unsigned tips:{249u,250u,400u}) medium_nni_shortlist(tips);
-    x1_lg_admission();
+    x1_screen_admission();
     profiled_zero_scan();
     sparse_lossless_scan();
     std::mt19937 random(2026122202);auto tree=aioi::parse_newick("(((a,b),c),(d,(e,f)));",false);
