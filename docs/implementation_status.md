@@ -1,3 +1,36 @@
+## 31 December 2026 JST · aioi 0.1.78-dev
+
+M4/M6 maintenance.
+
+### SPR sanitizer failures
+
+The [safety job at `f25ea759`](https://github.com/kfuku52/aioi/actions/runs/52873060635/job/163683015200)
+failed `spr_boundary` and `spr_dtl_neighborhood` with the same ASan SEGV.
+These changes cover tests and one x86 kernel, with no change to scores.
+
+- GCC 15.2 at `-O1` with ASan stored the eight `dot_512` lanes with an
+  aligned 64-byte instruction in a 32-byte aligned sanitizer frame.
+  `f18e2ac2` reads the lanes directly. A separate check under an emulated
+  AVX-512 CPU reproduced the SEGV with the previous header. With the new
+  header, 1,048 dot products matched a scalar oracle bit for bit. The
+  other three AVX-512 kernels in `ordered_avx.hpp` passed with both.
+- `spr_boundary` had also reached its 4,200 s limit at `38e43dda`. It ran
+  every section in one process. CTest now registers 12 independent
+  `spr_boundary_*` tests from the same executable. All checks and the
+  limit per test are unchanged. Sections never run concurrently, and the
+  executable rejects a section count that differs from its own table.
+  Without arguments it still runs every section.
+- On Mac arm64 with Apple Clang 21, all 12 sections passed in Release and
+  under ASan/UBSan with the safety job's optimization flags. Sanitizer
+  wall times summed to about 5,200 s, so one process would have exceeded
+  the limit. The longest were `many_core_lg` (2,044 s), `profiled_x1`
+  (1,043 s) and `kernels` (856 s), measured on a loaded machine.
+  `kernels`, `profiled_x1` and `activated_screen` used about one core and
+  no longer reserve both CTest slots.
+- `spr_dtl_neighborhood` passed in Release and under ASan/UBSan on the
+  same Mac. Neither complete test has run on AVX-512 hardware since the
+  fix. The next safety job on `main` must confirm both.
+
 ## 31 December 2026 JST · aioi 0.1.77-dev
 
 M4/M6 maintenance for parts of RQ-05–07, RQ-10–12, RQ-14, RQ-17 and

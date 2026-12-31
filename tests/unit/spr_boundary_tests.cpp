@@ -9,9 +9,12 @@
 #include "aioi/detail/candidate_selection.hpp"
 #include <bit>
 #include <cmath>
+#include <initializer_list>
 #include <iostream>
+#include <iterator>
 #include <random>
 #include <new>
+#include <string_view>
 #include <tuple>
 
 namespace {
@@ -1818,7 +1821,7 @@ void source_generation(Tree tree,const Patterns& patterns,std::span<const SprMov
 // against the full stream, including a zero chain and identity sisters.
 // A production-sized unrestricted panel straddles nine cuts. In particular
 // the requested width is larger than the number of private outside tables.
-void many_core_panels() {
+void many_core_panels(std::initializer_list<bool> panels) {
     Fixture x(10'000);
     SprCandidates cursor(x.tree);
     std::vector<SprMove> moves;
@@ -1826,7 +1829,7 @@ void many_core_panels() {
     std::size_t cuts=1;
     for(std::size_t i=1;i<moves.size();++i) cuts+=moves[i-1].pruned!=moves[i].pruned;
     require(cuts==9,"Missing partial cut");
-    for(bool lg:{false,true}) {
+    for(bool lg:panels) {
         auto data=x.data;
         auto model=x.model;
         if(lg) {
@@ -2410,16 +2413,8 @@ void profiled_x1(Fixture x,bool conflict=false) {
 }
 
 void activated_screen() {
-    many_core_panels();
     Fixture x(8192);
-    profiled_x1(x);
-    profiled_x1(x,true);
     constexpr std::size_t width=150000;
-    wide_lg_stream(x);
-    transfer_lg(x,false);
-    transfer_lg(x,true);
-    lg_certificates(x);
-    lg_scale_retry(x);
     auto lg=make_substitution(parse_model("LG+R4",Datatype::aa),Datatype::aa);
     const auto wag=make_substitution(parse_model("WAG+R4",Datatype::aa),Datatype::aa);
     require(SprClade::supported(x.tree,lg,width) && !SprClade::supported(x.tree,wag,width),
@@ -2529,22 +2524,8 @@ void activated_screen() {
     compare(run(7,width,false),run(8,width,true));
 }
 
-}
-
-int main() try {
-    protein_projections();
-    spr_products<4>();spr_products<20>();
+void worker_limits() {
     Fixture x;
-    admission(x);
-    native_lg_controls();
-    native_lg_panel(x);
-    single_dna_conflicts();
-    medium_x1_search();
-    medium_x1_search(0.);
-    clade_guards(x);
-    clade_hierarchy(x);
-    clade_replay(x);
-    activated_screen();
     grow_team(x);
     replay(x);
     const auto old=scan(x,prefix,false);
@@ -2559,7 +2540,47 @@ int main() try {
     for(auto& node:x.tree.nodes) if(node.parent && !node.leaf() && zeros<4) {node.length=0.;++zeros;}
     require(zeros==4,"Missing zero branches");
     compare(scan(x,prefix,false),scan(x,prefix,true));
-    std::cout<<"SPR worker limits, 60000 midpoints, clade screening, fitted replay, rechecks, budgets and zero branches passed\n";
+}
+
+// Sections share no state, so CTest can run each in its own process.
+struct Section {std::string_view name;void (*run)();};
+constexpr Section sections[]{
+    {"kernels",[] {
+        protein_projections();
+        spr_products<4>();spr_products<20>();
+        Fixture x;
+        admission(x);
+        native_lg_controls();
+        native_lg_panel(x);
+        single_dna_conflicts();
+    }},
+    {"medium_x1",[] {medium_x1_search();medium_x1_search(0.);}},
+    {"clades",[] {Fixture x;clade_guards(x);clade_hierarchy(x);clade_replay(x);}},
+    {"many_core_dna",[] {many_core_panels({false});}},
+    {"many_core_lg",[] {many_core_panels({true});}},
+    {"profiled_x1",[] {Fixture x(8192);profiled_x1(x);profiled_x1(x,true);}},
+    {"wide_lg",[] {wide_lg_stream(Fixture(8192));}},
+    {"transfer_lg",[] {transfer_lg(Fixture(8192),false);}},
+    {"transfer_lg_zero",[] {transfer_lg(Fixture(8192),true);}},
+    {"lg_certificates",[] {Fixture x(8192);lg_certificates(x);lg_scale_retry(x);}},
+    {"activated_screen",activated_screen},
+    {"worker_limits",worker_limits},
+};
+
+}
+
+// Without arguments, run every section. CTest passes one section and the
+// number it registered, so a section missing from CMake fails the suite.
+int main(int argc,char** argv) try {
+    require(argc==1 || argc==3,"Expected no arguments or a section and the section count");
+    require(argc==1 || std::to_string(std::size(sections))==argv[2],"CTest and spr_boundary sections differ");
+    bool found=false;
+    for(const auto& section:sections) if(argc==1 || section.name==argv[1]) {
+        found=true;
+        section.run();
+        std::cout<<"SPR boundary section "<<section.name<<" passed"<<std::endl;
+    }
+    require(found,"Unknown spr_boundary section");
     return 0;
 } catch(const std::exception& e) {
     std::cerr<<e.what()<<'\n';

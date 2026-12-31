@@ -372,7 +372,18 @@ if(BUILD_TESTING)
         AIOI_TEST_SPR_PANEL_PROBE=1 AIOI_NATIVE_AVX20_ENABLED=$<BOOL:${aioi_beagle_avx20}>)
     set_target_properties(aioi_spr_boundary_tests PROPERTIES CXX_EXTENSIONS OFF)
     target_link_libraries(aioi_spr_boundary_tests PRIVATE aioi_core)
-    add_test(NAME spr_boundary COMMAND aioi_spr_boundary_tests)
+    # Each independent section gets its own time limit. Run one at a time, as
+    # the largest needs several GiB. The executable rejects a stale list.
+    set(aioi_spr_boundary_sections kernels medium_x1 clades many_core_dna many_core_lg profiled_x1
+        wide_lg transfer_lg transfer_lg_zero lg_certificates activated_screen worker_limits)
+    list(LENGTH aioi_spr_boundary_sections aioi_spr_boundary_count)
+    set(aioi_spr_boundary_names "")
+    foreach(section IN LISTS aioi_spr_boundary_sections)
+        add_test(NAME spr_boundary_${section}
+            COMMAND aioi_spr_boundary_tests ${section} ${aioi_spr_boundary_count})
+        list(APPEND aioi_spr_boundary_names spr_boundary_${section})
+    endforeach()
+    set_tests_properties(${aioi_spr_boundary_names} PROPERTIES RESOURCE_LOCK spr_boundary)
     add_executable(aioi_spr_dtl_neighborhood_tests tests/unit/spr_dtl_neighborhood_tests.cpp)
     target_compile_definitions(aioi_spr_dtl_neighborhood_tests PRIVATE AIOI_NATIVE_AVX20_ENABLED=$<BOOL:${aioi_beagle_avx20}>)
     target_link_libraries(aioi_spr_dtl_neighborhood_tests PRIVATE aioi_core)
@@ -443,8 +454,11 @@ if(BUILD_TESTING)
     add_test(NAME inside_reuse_correctness COMMAND aioi_inside_reuse_tests)
     if(AIOI_ENABLE_SANITIZERS)
         # Reserve both CI slots to avoid contention and allow for sanitizer overhead.
-        set_tests_properties(spr_boundary inside_reuse_correctness PROPERTIES
+        set_tests_properties(${aioi_spr_boundary_names} inside_reuse_correctness PROPERTIES
             TIMEOUT 4200 PROCESSORS 2)
+        # These sections use about one core and can share the job with other tests.
+        set_tests_properties(spr_boundary_kernels spr_boundary_profiled_x1 spr_boundary_activated_screen
+            PROPERTIES PROCESSORS 1)
     endif()
     add_executable(aioi_directional_root_tests tests/unit/directional_root_tests.cpp)
     target_link_libraries(aioi_directional_root_tests PRIVATE aioi_core)
