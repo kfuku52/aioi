@@ -303,9 +303,9 @@ void check_subnormal_root_likelihood() {
             throw std::runtime_error("BEAGLE root likelihood changed after scaling subnormal partials");
     }
 }
-// A full range can bypass identity projections. Five-site partitions
-// of the same inputs always use the original CPU4 pair loop.
-static void check_dna_pair_partitions() {
+// A full range can bypass identity projections or use dense NEON.
+// Five-site partitions use the original CPU4 pair loop on Arm.
+static void check_dna_pair_partitions(bool dense) {
     constexpr int patterns=35,cats=4,width=patterns*4*cats;
     const long flags=BEAGLE_FLAG_PROCESSOR_CPU|BEAGLE_FLAG_PRECISION_DOUBLE|BEAGLE_FLAG_VECTOR_NONE|
         BEAGLE_FLAG_THREADING_NONE|BEAGLE_FLAG_SCALING_MANUAL|BEAGLE_FLAG_SCALERS_LOG;
@@ -329,7 +329,8 @@ static void check_dna_pair_partitions() {
     for(int side=0;side<2;++side) {
         std::vector<double> m(16*cats);
         for(int k=0;k<cats;++k) for(int i=0;i<4;++i) for(int j=0;j<4;++j)
-            m[k*16+4*i+j]=(k==side || k>=2)?double(i==j):double((i*41+j*19+7)%113)/119.;
+            m[k*16+4*i+j]=dense ? double((k*11+side*5+i*41+j*19+7)%113)/119. :
+                (k==side || k>=2)?double(i==j):double((i*41+j*19+7)%113)/119.;
         if(side==0) m.back()=1.-0x1p-41;
         check(beagleSetTransitionMatrix(h,side,m.data(),1.));
     }
@@ -355,7 +356,8 @@ int main(int argc,char** argv){
 #endif
  try{
     check_subnormal_root_likelihood();
-    check_dna_pair_partitions();
+    check_dna_pair_partitions(false);
+    check_dna_pair_partitions(true);
     for(int states:{4,20}) for(int cats:{1,4,5}) check_partition_log_scaling(states,cats);
     check_partition_log_scaling(5,4); // Generic CPU with an ineligible state count.
 #if AIOI_TEST_AVX20_ENABLED && defined(__x86_64__)
@@ -365,6 +367,16 @@ int main(int argc,char** argv){
     }
 #elif defined(__aarch64__) && defined(__ARM_NEON)
     check_log_scaling<4>();check_log_scaling<20>();check_dna_identity_range();
+    {
+        std::array<double,34> a{},b{};
+        a.fill(0.5);
+        b.fill(0.75);
+        const auto original=a;
+        for(int shift:{0,1,2})
+            if(aioi_beagle::dna_dense_pair(a.data()+shift,a.data(),b.data(),b.data(),b.data(),8) ||
+               aioi_beagle::dna_dense_pair(a.data()+shift,b.data(),b.data(),a.data(),b.data(),8) ||
+               a!=original) throw std::runtime_error("Dense CPU4 accepted overlapping partials");
+    }
 #endif
 for(bool vector:{false,true})for(int patterns:{1,4,6,11,17,119,256})for(int cats:{1,5,9}){
   const long flags=BEAGLE_FLAG_PROCESSOR_CPU|BEAGLE_FLAG_PRECISION_DOUBLE|BEAGLE_FLAG_THREADING_NONE|BEAGLE_FLAG_SCALING_MANUAL|BEAGLE_FLAG_SCALERS_LOG|(vector?BEAGLE_FLAG_VECTOR_AVX:BEAGLE_FLAG_VECTOR_NONE);

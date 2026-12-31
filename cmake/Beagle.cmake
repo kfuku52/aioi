@@ -403,6 +403,11 @@ foreach(method IN ITEMS calcPartialsPartials calcStatesPartials)
             (matrices1[w] == 1. || matrices2[w] == 1.) &&
             aioi_beagle::dna_identity_pair(destP + u, partials1 + u, matrices1 + w,
                                           partials2 + u, matrices2 + w, endPattern - startPattern)) continue;
+#if defined(__apple_build_version__) && __clang_major__ == 21 && defined(NDEBUG) && defined(__OPTIMIZE__) && !defined(__FAST_MATH__)
+        if (T_PAD == 1 && P_PAD == 0 && endPattern - startPattern >= 8 &&
+            aioi_beagle::dna_dense_pair(destP + u, partials1 + u, matrices1 + w,
+                                       partials2 + u, matrices2 + w, endPattern - startPattern)) continue;
+#endif
 #endif
 ${after}")
     else()

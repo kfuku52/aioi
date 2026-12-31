@@ -31,19 +31,23 @@ inline uint32x4_t dna_high_words(float64x2_t x, float64x2_t y) {
                              vreinterpretq_u64_f64(y), 32);
 }
 
-// CPU4 uses four rows of five entries. Column four is padding for
-// partials. A zero edge can be on either side of the update.
-__attribute__((noinline)) inline bool dna_identity_pair(double* dest,const double* a,const double* left,
-                              const double* b,const double* right,int patterns) {
-    if(patterns<8) return false;
-    const bool l=dna_identity_matrix(left),r=dna_identity_matrix(right);
-    if(!l && !r) return false;
+inline bool dna_pair_disjoint(const double* dest,const double* a,const double* b,int patterns) {
     const auto d=reinterpret_cast<std::uintptr_t>(dest);
     const auto bytes=static_cast<std::size_t>(patterns)*4*sizeof(double);
     for(const auto* p:{a,b}) {
         const auto v=reinterpret_cast<std::uintptr_t>(p);
         if((d>=v?d-v:v-d)<bytes) return false;
     }
+    return true;
+}
+
+// CPU4 uses four rows of five entries. Column four is padding for
+// partials. A zero edge can be on either side of the update.
+__attribute__((noinline)) inline bool dna_identity_pair(double* dest,const double* a,const double* left,
+                              const double* b,const double* right,int patterns) {
+    if(patterns<8) return false;
+    const bool l=dna_identity_matrix(left),r=dna_identity_matrix(right);
+    if((!l && !r) || !dna_pair_disjoint(dest,a,b,patterns)) return false;
     const double* x=l?a:b;
     const double* y=l?b:a;
     const double* m=l?right:left;
@@ -73,6 +77,46 @@ __attribute__((noinline)) inline bool dna_identity_pair(double* dest,const doubl
 }
 
 inline bool dna_identity_pair(float*, const float*, const float*, const float*, const float*, int) {
+    return false;
+}
+
+// Pair parent states so that each site stays contiguous. Load the four
+// real columns once per category, ignoring the fifth (padding) entry.
+struct DnaColumns {
+    float64x2_t columns[2][4];
+
+    explicit DnaColumns(const double* matrix) {
+        for (int pair = 0; pair < 2; ++pair) {
+            const double* row = matrix + pair * 10;
+            for (int j = 0; j < 4; j += 2) {
+                const auto a = vld1q_f64(row + j), b = vld1q_f64(row + 5 + j);
+                columns[pair][j] = vzip1q_f64(a, b);
+                columns[pair][j + 1] = vzip2q_f64(a, b);
+            }
+        }
+    }
+
+    float64x2_t project(int pair, float64x2_t low, float64x2_t high) const {
+        const auto* c = columns[pair];
+        // Match the CPU4 expression, including its initial contraction.
+        return c[0]*low[0] + c[1]*low[1] + c[2]*high[0] + c[3]*high[1];
+    }
+};
+
+__attribute__((noinline)) inline bool dna_dense_pair(double* dest, const double* a, const double* left,
+                                                     const double* b, const double* right, int patterns) {
+    if (patterns < 8 || !dna_pair_disjoint(dest, a, b, patterns)) return false;
+    const DnaColumns lm(left), rm(right);
+    for (int i = 0; i < patterns; ++i, a += 4, b += 4, dest += 4) {
+        const auto al = vld1q_f64(a), ah = vld1q_f64(a + 2);
+        const auto bl = vld1q_f64(b), bh = vld1q_f64(b + 2);
+        for (int pair = 0; pair < 2; ++pair)
+            vst1q_f64(dest + pair*2, lm.project(pair, al, ah) * rm.project(pair, bl, bh));
+    }
+    return true;
+}
+
+inline bool dna_dense_pair(float*, const float*, const float*, const float*, const float*, int) {
     return false;
 }
 
