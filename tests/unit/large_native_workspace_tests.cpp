@@ -380,6 +380,61 @@ void warm_r4_trials(aioi::Datatype datatype) {
     run(8,2,Mode::control);
 }
 
+void compact_gradient_trials(aioi::Datatype datatype,unsigned tips) {
+    using namespace aioi;
+    const auto tree=parse_newick(subtree(0,tips)+";",false);
+    ValidationReport report;
+    auto& data=report.alignment;
+    data.datatype=datatype;
+    data.columns=data.sites=501;
+    const bool dna=datatype==Datatype::dna;
+    report.model=parse_model(dna?"GTR+R4":"LG+R4",datatype);
+    report.reconciliation="none";
+    std::mt19937 rng(52237);
+    for(unsigned tip=0;tip<tips;++tip) {
+        auto& row=data.masks["t"+std::to_string(tip)];
+        for(unsigned site=0;site<data.sites;++site)
+            row.push_back(std::uint64_t{1}<<(rng()%(dna?4:20)));
+        row.back()=row.front();
+    }
+    auto run=[&](unsigned workers) {
+        SubstitutionParameters p;
+        SequenceLikelihood seq(data,make_substitution(report.model,datatype,p),true,true);
+        if(seq.pattern_count()!=500) throw std::runtime_error("Unexpected compact trial pattern count");
+        seq.enable_model_fit_pattern_classes();
+        seq.set_model_fit_workers(workers);
+        SearchModel search{seq};
+        DtlParameters rates;
+        std::unique_ptr<ReconciliationBackend> rec;
+        ParameterEstimator fit(report,{},"uniform",true,false,p,rates,rec,search);
+        auto score=score_tree(tree,seq,nullptr,0);
+        std::string state;
+        auto check=[&](bool initial,bool limited) {
+            TimingSession timing(true);
+            std::size_t used=0;
+            // Two screening scores (or an unbatched first pair on refit),
+            // two ordered pairs and an odd scalar tail.
+            if(fit.fit_sequence(tree,score,used,7,initial) || used!=7 || !std::isfinite(score.sequence))
+                throw std::runtime_error("Compact trial budget stop changed");
+            const bool paired=workers==8 && !limited && detail::compact_trial_environment();
+            const auto calls=[&](TimingPhase phase) { return timing.phases()[static_cast<std::size_t>(phase)].calls; };
+            if((paired || seq.model_fit_pattern_classes_used()) &&
+               (calls(TimingPhase::fit_trial_dispatch)!=(paired?2u:0u) ||
+                calls(TimingPhase::sequence_evaluate)!=7 || calls(TimingPhase::native_prepare)!=28 ||
+                timing.json().find(paired?"\"threads\":8,":"\"threads\":4,")==std::string::npos ||
+                seq.model_fit_workers_used()!=(paired?8u:4u)))
+                throw std::runtime_error("Wrong compact gradient dispatch or worker accounting");
+            add(state,score.sequence);add(state,seq.evaluate(tree));
+            add(state,p.frequencies);add(state,p.exchangeabilities);
+            add(state,p.free_rate_rates);add(state,p.free_rate_weights);
+        };
+        { const detail::CpuBudget limit(3600.); check(false,true); }
+        check(true,false);
+        check(false,false);
+        return state;
+    };
+    if(run(4)!=run(8)) throw std::runtime_error("Paired compact gradients changed the four-worker fit");
+}
 void deep_edge_profiles() {
     constexpr unsigned tips = 1000;
     auto newick = subtree(0, 875);
@@ -757,6 +812,8 @@ int main() {try {
     warm_r4_trials(aioi::Datatype::dna);
     warm_r4_trials(aioi::Datatype::aa);
     fixed_r4_parameter_trials();
+    compact_gradient_trials(aioi::Datatype::dna,400);
+    compact_gradient_trials(aioi::Datatype::aa,600);
     parallel_fixed_r4_trials(8192,16,false);
     parallel_fixed_r4_trials(127,67,true);
     parallel_fixed_r4_trials(253,67,true);

@@ -10,6 +10,7 @@ namespace detail {
 class BranchTrials;
 void enable_gtr_branch_root_fold(SequenceLikelihood&) noexcept;
 void enable_four_category_dtlx_model_fit(SequenceLikelihood&) noexcept;
+bool compact_trial_environment() noexcept;
 void set_prefit_lg_branch_profile_avx(SequenceLikelihood&, bool enabled) noexcept;
 bool warm_r4_trial_environment() noexcept;
 constexpr bool warm_r4_trial_shape(unsigned threads, std::size_t tips, std::size_t states, std::size_t sites) {
@@ -147,6 +148,7 @@ private:
         void prepare_workspace();
         bool use_parallel_serial_trials() const;
         bool use_parallel_serial_classes() const;
+        bool use_parallel_compact_trials() const;
         bool use_parallel_arm_fit_trials() const;
         bool use_parallel_gtr_band_trials() const;
         bool use_independent_gradient_trials() const;

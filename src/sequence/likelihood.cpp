@@ -3043,8 +3043,11 @@ struct SequenceLikelihood::Impl {
     Impl(std::shared_ptr<Patterns> p,Substitution s,bool cache,bool share,std::size_t maximum_block,
          std::shared_ptr<const FixedRootPartials> plan={},bool private_band=false,
          std::shared_ptr<const FixedRootMatrixIds> matrix_plan={},bool row_pad=false,
-         bool lg_row_pad=false,bool lg_nni_row_pad=false):pattern_storage(std::move(p)),patterns(*pattern_storage),substitution(std::move(s)),
-        fixed_root(std::move(plan)),fixed_matrices(std::move(matrix_plan)),private_fit_band(private_band),private_nni_row_pad(row_pad),private_lg_row_pad(lg_row_pad),private_lg_nni_row_pad(lg_nni_row_pad),incremental(cache),shared_root(cache && share && patterns.taxa.size()>=1000),share_requested(share),
+         bool lg_row_pad=false,bool lg_nni_row_pad=false,bool compact_trial=false):pattern_storage(std::move(p)),patterns(*pattern_storage),substitution(std::move(s)),
+        fixed_root(std::move(plan)),fixed_matrices(std::move(matrix_plan)),private_fit_band(private_band),private_nni_row_pad(row_pad),private_lg_row_pad(lg_row_pad),private_lg_nni_row_pad(lg_nni_row_pad),incremental(cache),
+        // A private compact trial uses only native partials. It never needs
+        // a second full-tree BEAGLE allocation or a concurrent backend install.
+        shared_root(cache && share && (compact_trial || patterns.taxa.size()>=1000)),share_requested(share),
         beagle_subtree_scales(cache&&share&&!shared_root&&!maximum_block&&!MemoryBudget::current()&&
                             patterns.taxa.size()>=500&&substitution.free_rate&&substitution.rates.size()==4&&
                             (substitution.states==4||substitution.states==20)),
@@ -5396,6 +5399,23 @@ struct SequenceLikelihood::FixedModelFit::TrialLanes {
 
 SequenceLikelihood::FixedModelFit::~FixedModelFit() = default;
 
+bool detail::compact_trial_environment() noexcept {
+#if AIOI_ORDERED_R4 && AIOI_X86_LG_BRANCH_PROFILE_AVX
+    return native_avx20_available() && ordered_scale_group_environment();
+#else
+    return false;
+#endif
+}
+
+bool SequenceLikelihood::FixedModelFit::use_parallel_compact_trials() const {
+    const auto& kernel=*owner_.impl_;
+    const auto patterns=kernel.patterns.weights.size();
+    return use_classes_ && kernel.adaptive_model_fit_classes && allow_category_trials_ &&
+           kernel.fit_threads_requested==8 && kernel.taxa.size()>=400 && kernel.taxa.size()<=600 &&
+           patterns>=500 && patterns<=2500 && !MemoryBudget::current() &&
+           !detail::CpuBudget::cpu_limited() && detail::compact_trial_environment();
+}
+
 bool SequenceLikelihood::FixedModelFit::use_independent_gradient_trials() const {
 #if AIOI_APPLE_ARM64_CLANG21_RELEASE && defined(AIOI_ORDERED_APPLE_TRANSITION)
     const auto& kernel=*owner_.impl_;
@@ -5415,6 +5435,9 @@ bool SequenceLikelihood::FixedModelFit::use_independent_gradient_trials() const 
 
 unsigned SequenceLikelihood::FixedModelFit::default_trial_width(bool initial_fit) const {
     const auto& kernel=*owner_.impl_;
+    // Refits have no screening pass. Request pairs now and let trial_width
+    // wait for the first scalar pair to establish the four-category layout.
+    if(use_parallel_compact_trials()) return 2;
     if(initial_fit && use_parallel_gtr_band_trials()) return 2;
     if(initial_fit && workspace_ && workspace_->persistent_category_workers &&
        kernel.fit_threads_requested/workspace_->workers>=2) return 2;
@@ -5548,7 +5571,8 @@ std::size_t SequenceLikelihood::FixedModelFit::trial_width(unsigned requested,bo
     }
     const auto& kernel=*owner_.impl_;
     const bool serial_trials=use_parallel_serial_trials();
-    const bool category_trials=workspace_ && workspace_->persistent_category_workers;
+    const bool compact_trials=workspace_ && workspace_->workers==4 && use_parallel_compact_trials();
+    const bool category_trials=compact_trials || (workspace_ && workspace_->persistent_category_workers);
     const bool arm_trials=use_parallel_arm_fit_trials();
     const bool independent_primary=use_independent_gradient_trials();
     const bool gtr_band_trials=use_parallel_gtr_band_trials();
@@ -5598,7 +5622,7 @@ std::size_t SequenceLikelihood::FixedModelFit::trial_width(unsigned requested,bo
             } else {
                 replica.sequence.reset(new SequenceLikelihood(std::make_unique<Impl>(
                     kernel.pattern_storage,kernel.substitution,kernel.incremental,
-                    kernel.share_requested,0,trial_partials,bool(trial_partials))));
+                    kernel.share_requested,0,trial_partials,bool(trial_partials),nullptr,false,false,false,compact_trials)));
                 auto& state=*replica.sequence->impl_;
                 state.model_fit_workers=kernel.model_fit_workers;
                 state.model_fit_supports_eight=kernel.model_fit_supports_eight;
