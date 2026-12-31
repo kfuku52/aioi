@@ -153,6 +153,38 @@ void forward_graft_equations() {
     }
 }
 
+void check_inside_normalization() {
+    // Full observation with neither transfer nor loss gives zero
+    // extinction. Two operands supported on one branch then have a
+    // single duplication term and no hidden propagation.
+    for(unsigned tips:{2u,3u,4u,5u,16u,17u}) {
+        const auto tree=aioi::parse_newick(species(0,tips)+";",true);
+        aioi::QualityResult quality;
+        for(const auto& label:tree.leaf_labels()) quality.species[label].detection=1.;
+        aioi::UndatedDtl model(tree,quality,{{"x","S0"},{"y","S1"}},{.125,0.,0.});
+        auto x=model.leaf("x"),y=model.leaf("y");
+        for(std::size_t i=0;i<tree.nodes.size();++i) {
+            std::fill(y.values.begin(),y.values.end(),0.);
+            y.values[i]=1.;
+            x.values=y.values;
+            x.values[i]=-1.;
+            bool rejected=false;
+            try {model.join(x,y);}
+            catch(const aioi::Error& error) {rejected=error.code()==aioi::ExitCode::numerical;}
+            expect(rejected,"Negative inside entry escaped validation");
+            x.values[i]=-1.e-12;
+            const auto zero=model.join(x,y);
+            expect(zero.log_scale==-std::numeric_limits<double>::infinity() &&
+                   std::all_of(zero.values.begin(),zero.values.end(),[](double v){return v==0. && !std::signbit(v);}),
+                   "Negative roundoff did not normalize to positive zero");
+            x.values[i]=0x1p-900;
+            const auto scaled=model.join(x,y);
+            expect(std::isfinite(scaled.log_scale) && scaled.values==y.values,
+                   "Inside normalization missed a tiny maximum");
+        }
+    }
+}
+
 void forward_graft_replay() {
     const auto tree=aioi::parse_newick(species(0,1000)+";",true);
     const auto n=tree.nodes.size(),root=tree.root,child=tree.nodes[root].children.front();
@@ -354,6 +386,7 @@ void transposed_known_solution() {
 }
 }
 int main() {try {
+    check_inside_normalization();
     transposed_row_thresholds();
     transposed_known_solution();
     forward_graft_equations();

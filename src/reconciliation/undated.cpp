@@ -30,6 +30,7 @@
 #include "aioi/detail/dtl_graft.hpp"
 #include "aioi/detail/dense_lu.hpp"
 #include <algorithm>
+#include <array>
 #include <bit>
 #include <cmath>
 #include <functional>
@@ -129,8 +130,28 @@ std::vector<double> identity_minus(std::vector<double> matrix,std::size_t n) {
     for(double& x:matrix) x=-x;for(std::size_t i=0;i<n;++i) matrix[i*n+i]+=1;return matrix;
 }
 void normalize(Inside& inside) {
-    double maximum=0;
-    for(double& x:inside.values) {if(x < -1e-11) throw Error(ExitCode::numerical,"Negative reconciliation inside value");x=std::max(0.0,x);maximum=std::max(maximum,x);}
+    // Independent maxima shorten the dependency chain on wide rows.
+    // Test the original values before clipping negative roundoff.
+    std::array<double,4> peaks{};
+    const auto n=inside.values.size();
+    std::size_t i=0;
+    bool negative=false;
+    for(;n-i>=peaks.size();i+=peaks.size()) {
+        for(std::size_t k=0;k<peaks.size();++k) {
+            auto& x=inside.values[i+k];
+            negative|=x < -1e-11;
+            x=std::max(0.,x);
+            peaks[k]=std::max(peaks[k],x);
+        }
+    }
+    double maximum=*std::max_element(peaks.begin(),peaks.end());
+    for(;i<n;++i) {
+        auto& x=inside.values[i];
+        negative|=x < -1e-11;
+        x=std::max(0.,x);
+        maximum=std::max(maximum,x);
+    }
+    if(negative) throw Error(ExitCode::numerical,"Negative reconciliation inside value");
     if(maximum==0) {inside.log_scale=negative_infinity;return;}
     for(double& x:inside.values) x/=maximum;inside.log_scale+=std::log(maximum);
 }

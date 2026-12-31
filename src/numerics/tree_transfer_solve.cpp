@@ -562,12 +562,13 @@ void TreeTransferSolve::solve_impl(std::vector<double>& result,double tolerance,
     const auto replay_upward=[&]<bool paired_leaves>() {
         if constexpr(!paired_leaves)
             for(auto id:leaves_) replay_leaf(id);
+        else if(forks_.empty()) replay_leaf(root_);
         for(const auto& fork:forks_) {
             const auto id=fork.id,l=fork.left,r=fork.right;
             bool reuse=false;
-#if AIOI_X86_NOMINAL_RESIDUAL
             if constexpr(paired_leaves) {
                 // Every leaf has one parent and is needed first by that parent.
+#if AIOI_X86_NOMINAL_RESIDUAL
                 if(fork.symmetric_cherry) {
                     const auto bits=std::bit_cast<std::uint64_t>(source[l]);
                     constexpr auto exponent=std::uint64_t{0x7ff0000000000000ULL};
@@ -579,12 +580,13 @@ void TreeTransferSolve::solve_impl(std::vector<double>& result,double tolerance,
                     norm=std::max(norm,std::abs(source[l]));
                     const auto quotient=source[l]/static_cast<long double>(diagonal_[l]);
                     node_source_[l]=total_source[l]=node_source_[r]=total_source[r]=quotient;
-                } else {
+                }
+#endif
+                if(!reuse) {
                     if(fork.left_leaf) replay_leaf(l);
                     if(fork.right_leaf) replay_leaf(r);
                 }
             }
-#endif
             valid&=std::isfinite(source[id]);norm=std::max(norm,std::abs(source[id]));
             // Finish the fork in registers before publishing its three
             // sources. Neither child depends on a store to the parent.
@@ -600,12 +602,18 @@ void TreeTransferSolve::solve_impl(std::vector<double>& result,double tolerance,
             valid&=std::isfinite(total_source[id]);
         }
     };
+#if defined(__APPLE__) && defined(__aarch64__)
+    // Feed each leaf quotient directly to its fork. Keep the individual
+    // divisions on Apple arm64, including for equal sibling inputs.
+    replay_upward.template operator()<true>();
+#else
 #if AIOI_X86_NOMINAL_RESIDUAL
     const bool normal_fp=size_>=47 && normal_residual_fp_environment();
     if(normal_fp) replay_upward.template operator()<true>();
     else
 #endif
         replay_upward.template operator()<false>();
+#endif
     if(!valid) throw Error(ExitCode::numerical,"Nonfinite tree-transfer RHS elimination value");
     original_rhs_.resize(size_);
     const auto rhs_bytes=size_*sizeof(double);
@@ -664,11 +672,13 @@ void TreeTransferSolve::solve_impl(std::vector<double>& result,double tolerance,
     for(const auto& fork:forks_)
         sums[fork.id]=static_cast<long double>(result[fork.id])+sums[fork.left]+sums[fork.right];
     sums[root_]=0;
-    long double residual=0;
+    // The leaf and internal equations are independent. Accumulate their
+    // nonnegative residual maxima separately until the final check.
+    long double residual=0,leaf_residual=0;
     auto check_leaf=[&](NodeId id,long double incoming) {
         const long double value=static_cast<long double>(diagonal_[id])*result[id]-recipient_[id]*incoming;
         valid&=std::isfinite(value);
-        residual=std::max(residual,std::abs(value-static_cast<long double>(original_rhs_[id])));
+        leaf_residual=std::max(leaf_residual,std::abs(value-static_cast<long double>(original_rhs_[id])));
     };
     for(auto it=forks_.rbegin();it!=forks_.rend();++it) {
         const auto id=it->id,l=it->left,r=it->right;
@@ -686,7 +696,7 @@ void TreeTransferSolve::solve_impl(std::vector<double>& result,double tolerance,
     }
     if(forks_.empty()) check_leaf(root_,0.);
     if(!valid) throw Error(ExitCode::numerical,"Nonfinite tree-transfer residual value");
-    if(residual>tolerance*std::max(norm,1e-100)) throw Error(ExitCode::numerical,"Tree-transfer linear solve residual exceeds tolerance");
+    if(std::max(residual,leaf_residual)>tolerance*std::max(norm,1e-100)) throw Error(ExitCode::numerical,"Tree-transfer linear solve residual exceeds tolerance");
     restore.committed=true;
 }
 std::vector<double> TreeTransferSolve::positive_witness(double margin) const {
