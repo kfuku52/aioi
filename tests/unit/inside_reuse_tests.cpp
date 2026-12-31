@@ -1,5 +1,6 @@
 #include "aioi/reconciliation.hpp"
 #include "aioi/detail/cpu_budget.hpp"
+#include "aioi/detail/free_rate_line.hpp"
 #include "aioi/detail/root_eta_screen.hpp"
 #include "aioi/detail/root_eta_plan.hpp"
 #include "aioi/detail/transfer_handoff.hpp"
@@ -10,10 +11,12 @@
 #include "aioi/search.hpp"
 #include "aioi/timing.hpp"
 #include <cmath>
+#include <functional>
 #include <iostream>
 #include <thread>
 #include <random>
 #include <stdexcept>
+#include <system_error>
 
 namespace {
 std::size_t checks=0;
@@ -236,6 +239,136 @@ void check_eta_waves(const aioi::SearchModel& model) {
     }
 }
 
+void check_eta_refinements(aioi::SearchModel model) {
+    constexpr std::size_t count=67;
+    model.eta=.2;
+    model.eta_penalty=3.;
+    model.eta_precision=4.;
+    model.eta_center=.3;
+    aioi::JointScore base;
+    base.sequence=-1.e7;
+    const auto likelihood=[](std::size_t r,double eta) {return -50000.-r-(100.+r)*eta;};
+    const auto objective=[&](double eta,double score) {
+        return base.sequence+score+aioi::eta_regularization(eta,model.eta_penalty,model.eta_precision,model.eta_center);
+    };
+    EtaScreen screen;
+    for(double eta:{.2,0.,.5,1.}) {
+        auto& scores=screen.seeds.emplace_back(eta,std::vector<double>(count)).second;
+        for(std::size_t r=0;r<count;++r) scores[r]=likelihood(r,eta);
+    }
+    screen.first_knot={EtaScreen::large_grid().front(),std::vector<double>(count)};
+    for(std::size_t r=0;r<count;++r) screen.first_knot.second[r]=likelihood(r,screen.first_knot.first);
+    const auto starts=screen.seeds;
+    std::vector<std::size_t> survivors;
+    std::atomic<unsigned> calls=0,workers=0;
+    const auto caller=std::this_thread::get_id();
+    const auto sample=[&](std::size_t lane,double eta,EtaScreen::Mask mask,unsigned width)->EtaScreen::Samples {
+        ++calls;workers+=width;
+        if(lane>=8 || !width || width>4 || (eta>.0002 && width!=1) ||
+           (lane==0)!=(std::this_thread::get_id()==caller) || mask.size()!=count)
+            throw std::runtime_error("Unexpected Brent sampling team");
+        std::vector<double> values(count,std::numeric_limits<double>::quiet_NaN());
+        for(std::size_t r=0;r<count;++r) {
+            if(mask[r]!=!screen.omitted[r]) throw std::runtime_error("Incorrect survivor mask");
+            if(mask[r]) values[r]=likelihood(r,eta);
+        }
+        return values;
+    };
+    for(std::size_t n:{8,9,11,23,32,33}) {
+        screen.omitted.assign(count,1);
+        survivors.clear();
+        for(std::size_t i=0;i<n;++i) {
+            survivors.push_back(2*i+1);
+            screen.omitted[survivors.back()]=0;
+        }
+        calls=0;workers=0;
+        const auto rows=screen.sample_brent(model,base,survivors,8,sample);
+        if(n==8 || n==33) {
+            expect(!calls && rows.empty(),"Unprofitable survivor count sampled extra columns");
+            continue;
+        }
+        expect(calls==11 && workers==16 && rows.size()==n && screen.seeds==starts,
+               "Changed start charge or shared work");
+        for(std::size_t i=0;i<n;++i) {
+            const auto r=survivors[i];
+            const auto& row=rows[i];
+            std::size_t k=0;
+            const auto best=objective(0.,likelihood(r,0.));
+            const auto fit=aioi::maximize_bounded(0.,1.,0.,best,[&](double x,double& value) {
+                value=objective(x,likelihood(r,x));
+                if(x>0. && x<1.) {
+                    expect(row.trials.at(k++).first==x && row.lookup(r,x)==likelihood(r,x) &&
+                           !row.lookup(r+1,x) && !row.lookup(r,std::nextafter(x,1.)),
+                           "Brent trial order, root or exact eta key changed");
+                }
+                return true;
+            },2e-5,24);
+            expect(fit.complete && fit.x==0 && fit.value==best && fit.trials==13 && k==row.trials.size(),
+                   "Unexpected boundary optimum or trial count");
+        }
+    }
+    survivors.resize(11);
+    for(std::size_t r=22;r<count;++r) screen.omitted[r]=1;
+    const auto skipped=[&](std::size_t lanes=8) {
+        calls=0;
+        expect(screen.sample_brent(model,base,survivors,lanes,sample).empty() && !calls,"Ineligible prefetch");
+    };
+    skipped(7);
+    {aioi::detail::CpuBudget cpu(60.);skipped();}
+    {aioi::detail::CpuBudget wall({},aioi::detail::process_cpu_seconds,899.);skipped();}
+    {aioi::MemoryPlan plan;plan.limit=plan.planned_peak=std::numeric_limits<std::size_t>::max();
+     aioi::MemoryBudget memory(plan);skipped();}
+    base.sequence=-1.e12;skipped();base.sequence=-1.e7;
+    model.eta_precision=1000.;skipped();model.eta_precision=4.;
+    screen.first_knot.second[1]=likelihood(1,0.)+.1;
+    skipped();screen.first_knot.second[1]=likelihood(1,screen.first_knot.first);
+    screen.seeds.front().second[1]=std::numeric_limits<double>::quiet_NaN();
+    skipped();screen.seeds=starts;
+    const auto reject=[&](const std::function<void(EtaScreen::Samples&)>& corrupt,unsigned attempts=11) {
+        const auto fail=[&](std::size_t lane,double eta,EtaScreen::Mask mask,unsigned width) {
+            auto scores=sample(lane,eta,mask,width);
+            if(lane==1 && eta<.001) corrupt(scores);
+            return scores;
+        };
+        calls=0;
+        expect(screen.sample_brent(model,base,survivors,8,fail).empty() && calls==attempts && screen.seeds==starts,
+               "Bad second wave published partial rows or damaged starts");
+    };
+    reject([](auto& scores) {scores.reset();},12); // Includes one serial retry.
+    reject([](auto& scores) {scores->pop_back();},12);
+    reject([](auto&) {throw std::bad_alloc();});
+    reject([](auto&) {throw std::system_error(std::make_error_code(std::errc::resource_unavailable_try_again));});
+    reject([](auto&) {throw aioi::Error(aioi::ExitCode::numerical,"Failed optional column");});
+    reject([](auto& scores) {(*scores)[1]=std::numeric_limits<double>::quiet_NaN();});
+    reject([&](auto& scores) {(*scores)[1]=likelihood(1,0.);});        // Near tie with prior.
+    reject([&](auto& scores) {(*scores)[1]=likelihood(1,0.)-.003;});  // Steep curvature.
+    reject([](auto& scores) {(*scores)[1]-=1.;});                     // Nonmonotone.
+    {
+        std::atomic<int> stop=0;
+        aioi::detail::CpuBudget budget({});
+        budget.watch(&stop);
+        calls=0;
+        const auto interrupt=[&](std::size_t lane,double eta,EtaScreen::Mask mask,unsigned width) {
+            if(lane==0) stop=1;
+            return sample(lane,eta,mask,width);
+        };
+        expect(screen.sample_brent(model,base,survivors,8,interrupt).empty() && calls==8 &&
+               aioi::detail::CpuBudget::expired(),"Interrupted first wave launched more work");
+    }
+    const auto retry=screen.sample_brent(model,base,survivors,8,sample);
+    expect(retry.size()==11,"Failed wave poisoned retry");
+    // A hint equal to a golden request is both a charged start and a
+    // charged Brent trial, but its likelihood has already been sampled.
+    const auto hint=retry.front().trials.front().first;
+    model.eta_hint=hint;
+    auto& column=screen.seeds.emplace_back(hint,std::vector<double>(count)).second;
+    for(std::size_t r=0;r<count;++r) column[r]=likelihood(r,hint);
+    calls=0;
+    const auto overlap=screen.sample_brent(model,base,survivors,8,sample);
+    expect(calls==10 && overlap.size()==retry.size() && overlap.front().trials==retry.front().trials &&
+           screen.seeds.size()==5,"Repeated a hint column or changed Brent order");
+}
+
 // Independent fixed-32 decision for a nonnegative linear penalty. Use the
 // previous prefix cutoff and maximize every adjacent secant, including both
 // exterior intervals, regardless of the adaptive sampling order.
@@ -281,6 +414,7 @@ void check_adaptive_eta_screen() {
     aioi::UndatedDtl backend(species,quality(species,1.),mapping,{.1,.1,.2});
     aioi::SearchModel model{sequence,&backend,.35,{},{}};
     check_eta_waves(model);
+    check_eta_refinements(model);
     const aioi::RootCandidates roots(gene);
     constexpr std::size_t count=133;
     const auto grid=EtaScreen::large_grid();
@@ -361,6 +495,36 @@ void check_adaptive_eta_screen() {
             ++r;
         }
         expect(r==count && incumbent>base.objective,"Incomplete or uncompetitive scalar fixture");
+
+        // Compare every interior sample, including ones that cannot win.
+        // The prior changes the optimum, not the fixed-rate likelihoods.
+        auto boundary=model;
+        boundary.eta_penalty=1500.;
+        auto subset=*screen;
+        subset.omitted.assign(count,1);
+        std::array<std::size_t,11> selected{};
+        for(std::size_t j=0;j<selected.size();++j) {
+            selected[j]=j*(count-1)/(selected.size()-1);
+            subset.omitted[selected[j]]=0;
+        }
+        const auto rows=subset.sample_brent(boundary,base,selected,workers.size(),
+            [&](std::size_t lane,double x,EtaScreen::Mask mask,unsigned width) {
+                return EtaScreen::sample(*workers.at(lane),roots,x,mask,width);
+            });
+        expect(rows.size()==selected.size(),"Missing native Brent samples");
+        aioi::RootCandidates other(gene);
+        std::size_t next=0,used=0;
+        for(const auto& row:rows) {
+            while(next<=row.root) {expect(other.next(),"Missing selected edge");++next;}
+            const auto fit=aioi::profile_root_eta(other.view(),backend,base,model.eta,
+                boundary.eta_penalty,used,64*selected.size());
+            expect(fit.complete && fit.eta==0. && fit.evaluations==starts.size()+2+row.trials.size(),
+                   "Native boundary profile diverged");
+            for(auto [x,value]:row.trials)
+                expect(std::abs(backend.evaluate(other.view(),x).log_likelihood-value)<1e-9,
+                       "Shared likelihood differs from scalar trial");
+        }
+        expect(used==selected.size()*(starts.size()+13),"Changed aggregate scalar trial count");
     }
 
     // A constant log likelihood with degree bound one clears every finest
@@ -486,6 +650,55 @@ void check_parallel_root_profiles(unsigned species_tips=32,unsigned tips=253) {
     expect(screened.score.objective==serial.score.objective && screened_eta==serial_eta &&
            aioi::canonical_newick(screened.tree,true)==aioi::canonical_newick(serial.tree,true),
            "Root envelope changed the selected fitted tree");
+}
+
+void check_large_root_profiles() {
+    using namespace aioi;
+    // Eight repeated blocks, with four copies per observed species. The
+    // scalar worker scan keeps 29 edges and takes 13 Brent trials on each.
+    constexpr unsigned tips=8192,roots=2*tips-3,kept=29;
+    const auto species=parse_newick(balanced(0,257)+";",true);
+    const auto gene=parse_newick(balanced(0,tips)+";",false);
+    std::map<std::string,std::string> mapping;
+    Alignment data;
+    data.datatype=Datatype::dna;
+    data.columns=data.sites=4;
+    for(unsigned i=0;i<tips;++i) {
+        const auto label="g"+std::to_string(i);
+        mapping[label]="g"+std::to_string((i%1024)/4);
+        for(unsigned j=0;j<4;++j) data.masks[label].push_back(1U<<((i+j+i/(j+1))%4));
+    }
+    const auto spec=parse_model("GTR+R4",data.datatype);
+    SubstitutionParameters params;
+    const detail::FreeRateLine line{spec,params};
+    SequenceLikelihood sequence(data,make_substitution(spec,data.datatype));
+    UndatedDtl backend(species,quality(species,1.),mapping,{.1,.05,.2});
+    SearchModel model{sequence,&backend,0.,{},{}};
+    model.eta_penalty=1500.;
+    model.profile_root_eta=true;
+    model.free_rate_line=&line;
+    SearchOptions options;
+    options.root_search="all";
+    options.optimize_branches=false;
+    options.spr_scoring_workers=8;
+    options.parallel_root_profiles=true;
+    options.max_evaluations=1+64*roots;
+    options.max_rounds=1;
+
+    // End the fixture at the next neighborhood, after consuming every root.
+    TimingSession timing(true);
+    detail::CpuBudget budget({},detail::process_cpu_seconds,2000.,[] {
+        const auto* t=TimingSession::current();
+        return t && t->phases()[static_cast<std::size_t>(TimingPhase::nni_generation)].calls?2000.:0.;
+    });
+    const auto result=search_joint(gene,model,options);
+    expect(result.stop_reason=="max-wall-seconds" && result.root_candidates==roots &&
+           result.root_eta_evaluations==roots*(32+4)+kept*13 && result.evaluations==1+result.root_eta_evaluations &&
+           result.root_eta_workers_used==8 && model.eta==0. && result.score.objective==result.starting_objective &&
+           !result.root_moves,"Shared Brent profiles changed charges, root selection or exit");
+    expect(timing.phases()[static_cast<std::size_t>(TimingPhase::root_eta_profile)].calls==kept &&
+           timing.phases()[static_cast<std::size_t>(TimingPhase::reconciliation_evaluate)].calls==1,
+           "Expected only the initial scalar evaluation and all ordered survivor profiles");
 }
 
 void check_small_profile_evictions() {
@@ -923,6 +1136,7 @@ int main() {try {
     check_parallel_root_profiles(32,247);
     check_parallel_root_profiles(24);
     check_parallel_root_profiles(24,258);
+    check_large_root_profiles();
     check_small_profile_evictions();
     check_transfer_handoff();
     check_verified_rates();

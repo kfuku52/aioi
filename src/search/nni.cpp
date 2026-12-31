@@ -262,18 +262,17 @@ private:
     unsigned workers_used_=1;
 };
 
-constexpr std::size_t root_eta_brent_steps=24;
-
 // All columns belong to this root pass and this rate generation. A seed
 // appears once even when the current eta or the hint is also a fixed start.
 using RootEtaSeeds=detail::RootEtaScreen::Seeds;
+using RootEtaRefinement=detail::RootEtaScreen::Refinement;
 
 template<class Input,class Plan=detail::RootEtaPlan>
 RootEtaProfile profile_root_eta_impl(const Input& tree,const ReconciliationBackend& dtl,const JointScore& baseline,
     double eta,double penalty,std::size_t& evaluations,std::size_t budget,
     double precision,double center,std::optional<double> hint,EtaSeedWorkers* workers=nullptr,
     const std::atomic_bool* cancelled=nullptr,const RootEtaSeeds* samples=nullptr,
-    std::size_t ordinal=0,Plan* plan=nullptr) {
+    std::size_t ordinal=0,Plan* plan=nullptr,const RootEtaRefinement* refinement=nullptr) {
     TimingScope timing(TimingPhase::root_eta_profile);
     struct Join {EtaSeedWorkers* workers; ~Join() {if(workers) workers->finish();}} join{workers};
     if(workers && evaluations<budget && !detail::CpuBudget::expired())
@@ -290,6 +289,8 @@ RootEtaProfile profile_root_eta_impl(const Input& tree,const ReconciliationBacke
         if(samples && cached!=samples->end()) {
             // The ascertainment correction depends on the rate generation only.
             s.reconciliation=cached->second[ordinal];
+        } else if(const auto shared=refinement?refinement->lookup(ordinal,value):std::nullopt) {
+            s.reconciliation=*shared;
         } else {
             const auto seed=workers?workers->take(value):std::nullopt;
             const auto r=seed?*seed:plan?plan->score(value):dtl.evaluate(tree,value);
@@ -304,7 +305,8 @@ RootEtaProfile profile_root_eta_impl(const Input& tree,const ReconciliationBacke
     for(double start:{0.,.2,.5,1.}) if(start!=eta&&!trial(start,value)) return best;
     if(hint&&*hint!=eta&&*hint!=0&&*hint!=.2&&*hint!=.5&&*hint!=1&&!trial(*hint,value)) return best;
     if(std::isfinite(best.score.objective)) {
-        const auto fit=maximize_bounded(0,1,best.eta,best.score.objective,trial,2e-5,root_eta_brent_steps);
+        const auto fit=maximize_bounded(0,1,best.eta,best.score.objective,trial,
+            detail::RootEtaScreen::brent_tolerance,detail::RootEtaScreen::brent_steps);
         best.complete=fit.complete;
     }
     return best;
@@ -315,7 +317,7 @@ RootEtaProfile profile_root_eta_impl(const Input& tree,const ReconciliationBacke
 // tie policy and evaluation limit. Each mutable backend belongs to one lane.
 class RootProfileWorkers {
     // Five seeds, one hint, two endpoints and at most 24 Brent steps.
-    static constexpr std::size_t max_trials=8+root_eta_brent_steps;
+    static constexpr std::size_t max_trials=8+detail::RootEtaScreen::brent_steps;
     static constexpr std::size_t lookahead_batches=2;
     static constexpr std::size_t roots_per_group=2;
     static constexpr auto large_knot_count=detail::RootEtaScreen::large_knot_count;
@@ -341,7 +343,7 @@ class RootProfileWorkers {
 public:
     RootProfileWorkers(const SearchModel& model,const SearchOptions& options,
                        const Tree& tree,std::optional<std::size_t> count) :
-        model_(model),root_limits_(options.root_cache),inside_limits_(options.inside_cache),
+        model_(model),options_(options),root_limits_(options.root_cache),inside_limits_(options.inside_cache),
         count_(count.value_or(0)) {
         // Even below 250 tips, profiling every root can dominate an ML run.
         // Require a full group per lane at the maximum supported width.
@@ -558,8 +560,8 @@ private:
             // A canonical history can use one mixture at every noncherry
             // interior vertex. A rotation drops the mixture of its child,
             // and placing the root on a pendant edge can break one cherry.
-            const auto degree=static_cast<long double>(tree.nodes.size()-tree.leaf_labels().size()-
-                (cherries?cherries-1:0));
+            const auto tips=tree.leaf_labels().size();
+            const auto degree=static_cast<long double>(tree.nodes.size()-tips-(cherries?cherries-1:0));
             if(degree<=0) return;
             const auto sample=[&](std::size_t lane,double eta,detail::RootEtaScreen::Mask mask,unsigned workers) {
                 auto& backend=*lanes_[lane]->backend;
@@ -574,10 +576,16 @@ private:
             if(large_) {
                 survivors_.reserve(count_-pruned);
                 for(std::size_t i=0;i<count_;++i) if(!screen->omitted[i]) survivors_.push_back(i);
+                // This fully funded scan has the same R4, positive transfer
+                // and loss requirements as the profiled NNI scorer.
+                if(!model_.local_msc && model_.free_rate_line &&
+                   detail::can_share_profiled_nni(*dtl,options_,model_.free_rate_line->model,tips,
+                                                  feasible.objective,false))
+                    refinements_=screen->sample_brent(model_,feasible,survivors_,lanes_.size(),sample);
             }
             screened_=std::move(screen->omitted);
             seeds_=std::move(screen->seeds);
-            caller_lane_=screen->shared_refinement;
+            caller_lane_=screen->shared_refinement || !refinements_.empty();
             // With fewer than two survivors per lane, start independent
             // fits immediately. Keep paired cursor locality for long scans.
             if(large_ && survivors_.size()<lanes_.size()*roots_per_group) group_=1;
@@ -655,7 +663,8 @@ private:
                         detail::RootEtaPlan::make(*lane.backend,lane.cursor) : nullptr;
                     completed.profile=profile_root_eta_impl(lane.cursor.view(),*lane.backend,baseline,eta,
                         penalty,evaluations,max_trials,precision,center,hint,nullptr,&cancelled_,
-                        seeds_.empty()?nullptr:&seeds_,root,plan.get());
+                        seeds_.empty()?nullptr:&seeds_,root,plan.get(),
+                        refinements_.empty()?nullptr:&refinements_[target]);
                     completed.profile.evaluations+=screen_charge();
                 }
                 if(profile_timing)
@@ -686,8 +695,10 @@ private:
         lanes_.clear();
     }
     const SearchModel& model_;
+    const SearchOptions& options_;
     bool large_=false,zero_transfer_=false,caller_lane_=false;
     RootEtaSeeds seeds_;
+    std::vector<RootEtaRefinement> refinements_;
     std::size_t skipped_=0,zero_trials_=0;
     std::vector<std::size_t> survivors_;
     std::vector<unsigned char> screened_;

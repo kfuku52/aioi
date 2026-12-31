@@ -1,6 +1,9 @@
 #pragma once
 
 #include "aioi/detail/cpu_budget.hpp"
+#include "aioi/error.hpp"
+#include "aioi/memory.hpp"
+#include "aioi/optimize.hpp"
 #include "aioi/search.hpp"
 #include "aioi/timing.hpp"
 #include <algorithm>
@@ -8,15 +11,17 @@
 #include <cmath>
 #include <future>
 #include <limits>
+#include <new>
 #include <optional>
 #include <span>
+#include <system_error>
 #include <utility>
 #include <vector>
 
 namespace aioi::detail {
 
 // A screen is published only after every required column has succeeded.
-// Only the distinct scalar starts survive into the ordered Brent profiles.
+// Keep the charged starts separate from optional samples of Brent trials.
 struct RootEtaScreen {
     using Seeds=std::vector<std::pair<double,std::vector<double>>>;
     using Mask=std::span<const unsigned char>;
@@ -24,6 +29,19 @@ struct RootEtaScreen {
     std::vector<unsigned char> omitted;
     Seeds seeds;
     bool shared_refinement=false;
+    Seeds::value_type first_knot;
+
+    static constexpr std::size_t brent_steps=24;
+    static constexpr double brent_tolerance=2e-5;
+    struct Refinement {
+        std::size_t root;
+        std::vector<std::pair<double,double>> trials;
+        std::optional<double> lookup(std::size_t ordinal,double eta) const {
+            if(ordinal==root)
+                for(auto [x,value]:trials) if(x==eta) return value;
+            return {};
+        }
+    };
 
     static constexpr std::size_t large_knot_count=32;
     static auto large_grid() {
@@ -50,9 +68,28 @@ private:
         bool requested(std::size_t r) const {return mask.empty() || mask[r];}
     };
 
+    // A masked pass still needs at least one direction per edge.
+    // Allow for the additional directions and X1 terms at selected
+    // edges. Split the heaviest remaining load, in column order on
+    // ties. Each caller counts as one of its (at most four) lanes.
+    static void split_lanes(std::span<Column> table,std::span<const std::size_t> columns,
+                            std::size_t count,std::size_t lanes) {
+        for(auto used=columns.size();used<lanes;++used) {
+            Column* best=nullptr;
+            for(auto index:columns) {
+                auto& column=table[index];
+                if(column.workers==4) continue;
+                if(!best || (count+5*column.selected)*best->workers >
+                            (count+5*best->selected)*column.workers) best=&column;
+            }
+            if(!best) break;
+            ++best->workers;
+        }
+    }
+
     template<std::size_t Width,class Sample>
     static bool gather(std::span<Column> table,std::span<const std::size_t> columns,
-            std::size_t count,std::optional<double> deadline,Sample& sample_column) {
+            std::size_t count,std::optional<double> deadline,Sample& sample_column,double minimum_wall=0.) {
         const auto sample=[&](std::size_t lane,std::size_t k) -> Samples {
             const auto remaining=deadline?std::optional(*deadline-monotonic_seconds()):std::nullopt;
             if(remaining && *remaining<=0.) return {};
@@ -66,6 +103,9 @@ private:
             return scores;
         };
         for(std::size_t first=0;first<columns.size();first+=Width) {
+            if(minimum_wall>0. && (CpuBudget::expired() ||
+               CpuBudget::wall_remaining().value_or(minimum_wall)<minimum_wall))
+                return false;
             const auto n=std::min(Width,columns.size()-first);
             // The futures join on unwind, including launch and get failures,
             // before any borrowed mask, lane or closure can be destroyed.
@@ -87,6 +127,105 @@ private:
     }
 
 public:
+    // Only after compute has joined all lanes. Publish all rows or none so
+    // a declined prediction leaves even the scalar cache visit order intact.
+    template<class Sample>
+    std::vector<Refinement> sample_brent(const SearchModel& model,const JointScore& base,
+            std::span<const std::size_t> survivors,std::size_t lanes,Sample&& sample_column) const try {
+        constexpr std::size_t width=8;
+        constexpr double minimum_wall=900.;
+        // Target the last few groups, but require more than one full wave.
+        if(lanes!=width || survivors.size()<=width || survivors.size()>4*width ||
+           CpuBudget::cpu_limited() || MemoryBudget::current() || CpuBudget::expired()) return {};
+        const auto wall=CpuBudget::wall_remaining();
+        if(wall && *wall<minimum_wall) return {};
+        const auto deadline=wall?std::optional(monotonic_seconds()+*wall):std::nullopt;
+        const auto zero=std::ranges::find(seeds,0.,&Seeds::value_type::first);
+        if(zero==seeds.end() || first_knot.second.size()!=omitted.size()) return {};
+        for(const auto& seed:seeds) if(seed.second.size()!=omitted.size()) return {};
+        const auto objective=[&](double eta,double likelihood) {
+            auto score=base;
+            score.reconciliation=likelihood;
+            score.parameter_prior=eta_regularization(eta,model.eta_penalty,model.eta_precision,model.eta_center);
+            score.update_objective();
+            return score.objective;
+        };
+        // Directional joins use the same recurrence, but the scalar LRU
+        // can reuse a reversed mapped cherry. Protect each loss by 100
+        // times the ordinary root-table recheck band and allow for rounding
+        // when adding a large common sequence term.
+        const double margin=std::max(1.e-4,32*std::numeric_limits<double>::epsilon()*
+            std::max(std::abs(base.sequence),std::abs(base.objective)));
+        std::vector<unsigned char> mask(omitted.size());
+        for(auto r:survivors) {
+            if(r>=mask.size() || omitted[r] || mask[r]) return {};
+            mask[r]=1;
+            const auto best=objective(0.,zero->second[r]);
+            // The already sampled leftmost knot catches an interior mode
+            // hidden between zero and the next start before any extra work.
+            const auto near=objective(first_knot.first,first_knot.second[r]);
+            if(!std::isfinite(best) || !std::isfinite(near) || !(best-near>margin)) return {};
+            for(const auto& [eta,scores]:seeds) if(eta!=0.) {
+                const auto value=objective(eta,scores[r]);
+                if(!std::isfinite(value) || !(best-value>margin)) return {};
+            }
+        }
+
+        // A linear descent predicts just the abscissae of golden fallback.
+        // Only actual directional likelihoods enter the real optimizer.
+        std::vector<Column> table;
+        std::vector<std::size_t> columns;
+        maximize_bounded(0.,1.,0.,0.,[&](double x,double& y) {
+            y=-x;
+            if(x>0. && x<1.) {
+                auto& column=table.emplace_back(x);
+                const auto seed=std::ranges::find(seeds,x,&Seeds::value_type::first);
+                if(seed!=seeds.end()) column.scores=seed->second;
+                else {
+                    column.mask=mask;
+                    column.selected=survivors.size();
+                    columns.push_back(table.size()-1);
+                }
+            }
+            return true;
+        },brent_tolerance,brent_steps);
+        if(const auto tail=columns.size()%width)
+            split_lanes(table,std::span(columns).last(tail),mask.size(),width);
+        if(!gather<width>(table,columns,mask.size(),deadline,sample_column,minimum_wall) || CpuBudget::expired())
+            return {};
+
+        std::vector<Refinement> rows;
+        rows.reserve(survivors.size());
+        for(auto r:survivors) {
+            const auto best=objective(0.,zero->second[r]);
+            auto& row=rows.emplace_back(Refinement{r,{}});
+            row.trials.reserve(table.size());
+            double previous=0.;
+            for(const auto& column:table) {
+                const auto value=(*column.scores)[r];
+                const auto loss=best-objective(column.eta,value);
+                if(!std::isfinite(loss) || loss<=margin) return {};
+                // With x=0 and successive points v>2w, require 0<D(w)<D(v)<4D(w)
+                // for losses D perturbed by up to margin. Brent's vertex
+                // (v²D(w)-w²D(v))/(2(vD(w)-wD(v))) is then negative, undefined
+                // or beyond v/2>w. It cannot displace golden fallback in (0,w).
+                if(!row.trials.empty() && (row.trials.back().first<=2*column.eta ||
+                   loss+margin>=previous-margin || previous+margin>=4*(loss-margin)))
+                    return {};
+                row.trials.emplace_back(column.eta,value);
+                previous=loss;
+            }
+        }
+        return rows;
+    } catch(const std::bad_alloc&) {
+        return {};
+    } catch(const std::system_error&) {
+        return {};
+    } catch(const Error& error) {
+        if(error.code()!=ExitCode::resource && error.code()!=ExitCode::numerical) throw;
+        return {};
+    }
+
     template<std::size_t N,class Sample>
     static std::optional<RootEtaScreen> compute(const SearchModel& model,const JointScore& feasible,
             std::size_t count,long double degree,const std::array<double,N>& knots,Sample&& sample_column) {
@@ -220,29 +359,16 @@ public:
                 next.push_back({i,mid});
                 next.push_back({mid,j});
             }
-            // A masked pass still needs at least one direction per edge.
-            // Allow for the additional directions and X1 terms at selected
-            // edges. Split the heaviest remaining load, in column order on
-            // ties. Each caller counts as one of its (at most four) lanes.
             const auto n=columns.size();
             if(large && lanes==8 && n && n<lanes && !CpuBudget::cpu_limited() &&
                (!deadline || *deadline-monotonic_seconds()>=900.)) {
                 result.shared_refinement=true;
-                for(auto used=n;used<lanes;++used) {
-                    Column* best=nullptr;
-                    for(auto index:columns) {
-                        auto& column=table[index];
-                        if(column.workers==4) continue;
-                        if(!best || (count+5*column.selected)*best->workers >
-                                    (count+5*best->selected)*column.workers) best=&column;
-                    }
-                    if(!best) break;
-                    ++best->workers;
-                }
+                split_lanes(table,columns,count,lanes);
             }
             if(!gather<width>(table,columns,count,deadline,sample_column)) return std::nullopt;
             active=std::move(next);
         }
+        if constexpr(large) result.first_knot={knots.front(),std::move(*table.front().scores)};
         for(std::size_t i=N;i<table.size();++i)
             result.seeds.emplace_back(table[i].eta,std::move(*table[i].scores));
         return result;
