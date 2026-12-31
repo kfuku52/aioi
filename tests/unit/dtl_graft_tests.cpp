@@ -1,7 +1,9 @@
+#include "aioi/detail/cpu_budget.hpp"
 #include "aioi/detail/dtl_graft.hpp"
 #include "aioi/detail/spr_equivalence.hpp"
 #include "aioi/likelihood.hpp"
 #include "aioi/search.hpp"
+#include "aioi/timing.hpp"
 #include <array>
 #include <cmath>
 #include <iostream>
@@ -58,6 +60,69 @@ std::size_t check_neighborhood(const aioi::Tree& genes, const aioi::UndatedDtl& 
     }
     return checked + replay.size();
 }
+
+void check_local_windows(const aioi::Tree& genes, const aioi::UndatedDtl& model) {
+    using Graft = aioi::detail::DtlGraftLikelihood;
+    constexpr double eta = .35;
+    constexpr auto bytes = Graft::default_workspace_bytes;
+    auto batch = Graft::make(model,genes,8,4,bytes,eta);
+    auto single = Graft::make(model,genes,1,4,bytes,eta);
+    if (!batch || !single || !batch->nni_scores().values.empty() || Graft::make(model,genes,8,2,bytes,eta))
+        throw std::runtime_error("Incorrect local X1 admission");
+
+    // A full window holds 64 cuts. Check every target against a single
+    // cut at a time, including the short final window and internal targets.
+    aioi::SprCandidates cursor(genes,4);
+    std::vector<std::pair<aioi::SprMove,aioi::ReconciliationScore>> replay;
+    std::size_t cuts=0, placements=0;
+    auto previous=genes.root;
+    while (cursor.next()) {
+        const auto move=cursor.move();
+        if (move.pruned!=previous) {
+            previous=move.pruned;
+            ++cuts;
+        }
+        const auto fast=batch->score(move.pruned,move.target,100000);
+        const auto one=single->score(move.pruned,move.target,1);
+        if (!fast || !one || !std::isfinite(fast->log_likelihood) ||
+            fast->log_unconditional!=one->log_unconditional || fast->log_likelihood!=one->log_likelihood ||
+            fast->log_ascertainment_correction!=one->log_ascertainment_correction)
+            throw std::runtime_error("Local X1 score changed across windows");
+        if (placements++%277==0) {
+            aioi::InsideCacheBudget uncached({0,0});
+            const auto full=model.evaluate(cursor.tree(),eta);
+            check_score(fast,full);
+            replay.emplace_back(move,full);
+        }
+    }
+    if (cuts<=128 || replay.size()<10) throw std::runtime_error("Missing local X1 windows");
+
+    // Expire during a refill, after the cut count has been charged. No
+    // target in the unfinished window should be published on retry.
+    const auto [first,expected]=replay.front();
+    {
+        aioi::TimingSession timing(true);
+        constexpr auto index=static_cast<std::size_t>(aioi::TimingCounter::dtl_graft_cuts);
+        const auto clock=[] {
+            return aioi::TimingSession::current()->counters()[index] ? 2. : 0.;
+        };
+        aioi::detail::CpuBudget timer({},aioi::detail::process_cpu_seconds,1.,clock);
+        if (batch->score(first.pruned,first.target,100000) || !timer.expired())
+            throw std::runtime_error("Expired local X1 refill returned a score");
+        const auto interrupted=timing.counters()[index];
+        timer.finish_search();
+        check_score(batch->score(first.pruned,first.target,1),expected);
+        if (timing.counters()[index]!=interrupted+1)
+            throw std::runtime_error("Retry used a partially published X1 window");
+    }
+    // Seek backwards with both single-cut and uneven multi-lane budgets.
+    constexpr std::array<std::size_t,4> budgets{1,92,460,100000};
+    for (auto it=replay.rbegin();it!=replay.rend();++it) {
+        const auto move=it->first;
+        check_score(batch->score(move.pruned,move.target,budgets[placements++%budgets.size()]),it->second);
+    }
+}
+
 void check_workspace_widths(const aioi::Tree& genes) {
     auto species_subtree = [](auto&& self, unsigned first, unsigned last) -> std::string {
         if (last-first == 1) return "s" + std::to_string(first);
@@ -111,6 +176,16 @@ void check_workspace_widths(const aioi::Tree& genes) {
             check_neighborhood(ladder,twins,twins,4,.999999);
             check_neighborhood(ladder,twins,twins,4,.35);
             check_neighborhood(ladder,twins,twins,4,1.);
+            // With complete detection and no duplication or loss, leaves
+            // from one species cannot produce a finite placement.
+            auto complete=quality;
+            for(auto& entry:complete.species) entry.second.detection=1.;
+            auto copies=mapping;
+            for(auto& entry:copies) entry.second="s0";
+            aioi::UndatedDtl zero(species,complete,copies,{0.,.1,0.});
+            if (std::isfinite(zero.evaluate(ladder,1.).log_likelihood))
+                throw std::runtime_error("Expected impossible local X1 scores");
+            check_neighborhood(ladder,zero,zero,4,1.);
             // The two halves match after species mapping and child reversal.
             // The target IDs inside the residual tree must be permuted too.
             const auto mirror=aioi::parse_newick("((((a,b),(c,d)),((e,f),(g,h))),(i,j));",false);
@@ -137,6 +212,7 @@ void check_workspace_widths(const aioi::Tree& genes) {
             std::map<std::string,std::string> direct;
             for(const auto& label:species.leaf_labels()) direct.emplace(label,label);
             aioi::UndatedDtl parallel(species,quality,direct,{.1,.1,.2});
+            check_local_windows(species,parallel);
             const auto all=Graft::make(parallel,species,8,0,Graft::default_workspace_bytes,.35);
             const auto one=Graft::make(parallel,species,1,0,Graft::default_workspace_bytes,.35);
             if(!all || !one) throw std::runtime_error("Missing factored NNI workspace");
